@@ -5,3 +5,7 @@
 {"run_id": "p1-smoke-K3-ALL16", "event": "eta", "eta": "2026-12-15T07:30"}
 {"run_id": "E-0130-p1-bench130", "event": "eta", "eta": "2026-12-15T07:30"}
 {"run_id": "p1-K3-ALL16", "event": "eta", "eta": "2026-12-15T07:30"}
+{"run_id": "p1-smoke-K3-ALL16", "exp": "E-0130", "event": "end", "status": "done", "rc": 0, "start": 1797275599, "end": 1797276099, "gpu": 0, "note": "end approximated = run seconds from run121 'done' line + ~90 s engine load; GPU-h ~0.14"}
+{"run_id": "p1-K3-ALL16", "exp": "E-0130", "event": "end", "status": "done", "rc": 0, "start": 1797276101, "end": 1797276871, "gpu": 0, "note": "end approximated = run seconds from run121 'done' line + ~90 s engine load; GPU-h ~0.21"}
+{"run_id": "p1-PK-ALL16", "exp": "E-0130", "event": "end", "status": "done", "rc": 0, "start": 1797276133, "end": 1797276953, "gpu": 5, "note": "end approximated = run seconds from run121 'done' line + ~90 s engine load; GPU-h ~0.23"}
+{"run_id": "E-0130-p1-bench130", "exp": "E-0130", "event": "end", "status": "done", "rc": 0, "start": 1797276101, "end": 1797276109, "gpu": 5, "note": "also failed try 1 (59 s): wp assert on code-less plans, fixed; gs15 copy in results/gs15_jobs.jsonl"}

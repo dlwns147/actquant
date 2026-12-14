@@ -126,3 +126,5 @@ FP16 on prose, "grid" = memory-corrected grid). Single greedy run per configurat
 - 12-15 04:15 E-0131 p1 (K2 First test): RETIRE first-demotion path, 0 GPU-h; state write precision deterministic in every schedule (0 two-way points). Open lead: a policy that reorders the ladder by live query.
 - 12-15 04:25 batch 0145 accept_if confirm: K1, K3 REFUSE -> not adopted (unchanged).
 - 12-15 04:4x E-0126 p4: KV-flush batching + fused conv (bitwise oracles pass): steady intervals K2S5 7.2-8.0K, JK128L16 5.9-6.6K tok/s; whole 600 s window 4.6K / 4.0K (prefill ~100 s + unexplained late drop). -> p5: measure the drop, refill/prefill overlap, sampler sync, qpack, state codec.
+- 12-15 04:5x gs15 GPU 5 idle: E-0128 p3b v1 unit costs nearly done (532 cells / 533 claims) -> its picks' accuracy runs come next and take GPU 0/5; not filled with filler.
+- 12-15 04:5x batch 0145 K2 (history-dependent split): Codex repair dropped it (no selector clears +3 pp over the best fixed recipe in existing paired outcomes) -> not adopted. Batch 0145 closed: 0 adopted.

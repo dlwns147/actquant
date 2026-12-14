@@ -1,0 +1,5 @@
+START 1797277024 163f1ef530de GPUS=7
+plan S5 {'file': '/SSD/actquant_rloop/E-0126/p3/plans/gga_plan.pt', 'ms_step': {'base_stx': 67.758, 'base': 67.783, 'dx': 61.87, 'fqfd': 52.24, 'rcdxwpfq': 32.529, 'auto_be': 61.87, 'auto_nc': 46.393, 'auto_max': 25.944}, 'na': {}}
+plan S20 {'file': '/SSD/actquant_rloop/E-0126/p3/plans/plan_S20.pt', 'ms_step': {'base_stx': 46.075, 'base': 46.216, 'dx': 42.38, 'fqfd': 39.334, 'rcdxwpfq': 26.336, 'auto_be': 42.376, 'auto_nc': 36.15, 'auto_max': 24.952}, 'na': {}}
+AssertionError: WP needs 4-byte aligned code rows
+EXIT 0 1797277770
