@@ -1,0 +1,11 @@
+# Findings digests (newest first)
+
+## 2026-12-15 04:3x (first digest: last 24 h)
+- E-0121 p1d (dev probe, single run per cell, unaudited): head-mixed state wins at the tightest cap — K3-S20 78.1% @96 MB vs K3-fp32 71.4 (+6.7) and PK 53.1; at 128/160 MB the top cells tie (PK432-S20 80.3 / K3-S20 79.7 / K3-fp32 78.6; PK432-S30 81.4 / K3-fp32 80.8). Matters: D1 — the state budget is worth spending only when memory is tight; the "joint" gain is cap-dependent.
+- E-0124 p2 (dev, 1-3 seeds, unaudited): JSD-calibrated knapsack picks do not beat the best static cell at any cap (96: −2.8±2.0 vs K3-S20; 128: −2.5±4.0 vs PK432-S20; 160: −7.5±3.6 vs K3-fp32). Matters: a short-calibration additive cost is not a good enough objective -> E-0128 v1 costs / propagation DP.
+- E-0128 p2 (dev, unaudited): chunk-boundary state quantization (seg64) does not rank plans (Spearman −0.07); token-level teacher-forced fast128 does (0.979 vs existing reference, 21 s/plan). Matters: a seconds-scale evaluator without decode (D-108) exists; provisional.
+- E-0128 p3: the 2-D MCKP DP with v0 costs reproduces the E-0124/JNT byte splits — no new information until v1 costs.
+- E-0129 p1 (records only): KV overtakes fp32 state at 4.9K (KV4) – 9.3K (KV2) tokens; PK JSD grows ×103 from 0-2K to 8-16K while state-quant JSD grows ×1.6; state sensitivity is heavy-tailed (top 5% heads = 86% cost, cost vs decay ρ 0.90); the best cell changes across 15 (cap, length) slots (8 winners). Counter-evidence: separable scores lose only 1.5e-5..4.4e-5 nats/token (E-0082/E-0117) — joint WIDTHS are motivated, a joint SCORE is not (yet).
+- E-0125 p1 (unaudited): in-place fast state path doubles S20/S30 throughput (≈2.0-2.4K tok/s), JSD equal, but accuracy −1.9 (±1.5-2.3) vs old path, cause open.
+- E-0126 p3: packed engine K2S5 4.9-5.2K tok/s, joint JK128L16 3.9-4.5K — below the 6K D3 target.
+- Gates: batch 0145 (math model) 0 adopted (K1 propagation-cost DP blocked by missing same-split static control; model term kept as E-0128 p3c fact probe). Batch 0400: K1 (compress running state under pool pressure) -> First test E-0130 running; K2 (state-codec-conditioned KV demotion) retired by E-0131: schedules are deterministic, 0 decision points with two legal state writes.

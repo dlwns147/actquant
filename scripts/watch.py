@@ -21,13 +21,13 @@ Wakes (prints `WAKE <time> <what>` lines and exits 0) when:
     end and is never judged) or a running job's log has not changed for stall_min / job_stall_min -> stalled;
   - runs of an experiment whose executor call is still alive are left to that executor (its stream shows if it is stuck);
   - a site line appears, or an "idle" lane stays idle for idle_min minutes;
-  - the time limit is reached (the hourly check), listing what is still pending;
+  - the time limit is reached ("wait ended, no event": GPU checker, re-arm; not the hourly check), listing what is still pending;
   - a process of the project older than 2 h that no record owns appears (a forgotten loop or driver).
 Helpers started with `bg` (scripts/kit.sh, process/helpers.txt) are ended here when their experiment closes.
 An end or stall that already holds when the wait starts wakes at once: handle it (read the result and remove the
 call's line from calls_running.txt, write the run's end line, end a stalled process) or pass --ok with a substring of
 the condition once its reason is written in RESEARCH.md Now. Defaults: kit.json "watch": {"stall_min": 20,
-"job_stall_min": 30, "idle_min": 10}. --now prints the current conditions and exits.
+"job_stall_min": 30, "idle_min": 10, "gather_s": 120} (events within gather_s of the first one wake together). --now prints the current conditions and exits.
 """
 import argparse
 import datetime as dt
@@ -41,7 +41,7 @@ import sys
 import time
 from pathlib import Path
 
-CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 10}
+CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 10, "gather_s": 120}
 
 
 def jsonl(p):
@@ -704,6 +704,10 @@ def lanes() -> int:
             n = sum(1 for ln in act.splitlines() if ln.startswith("- "))
             print(f"DIRECTIVES Active is {len(act.encode()) / 1024:.1f} KB, {n} entries (> 3 KB): merge and retire in "
                   "this check (PROCESS.md \"Directives\"), dropping no requirement")
+    fd = Path("process/findings.md")                  # findings digest every 4 h (PROCESS.md Hourly check; user 12-15)
+    if Path("CHARTER.md").exists() and (not fd.exists() or time.time() - fd.stat().st_mtime > 4 * 3600):
+        age = f"last {(time.time() - fd.stat().st_mtime) / 3600:.1f} h ago" if fd.exists() else "none yet"
+        print(f"FINDINGS DIGEST due ({age}): write it in this check (PROCESS.md \"Hourly check\")")
     idle = [ln for ln in ls if ln.startswith("idle")]
     print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
     if idle:
@@ -779,6 +783,7 @@ def main(argv=None) -> int:
     if a.lanes:
         return lanes()
     cfg = {**CFG, **(json.loads(Path("kit.json").read_text()).get("watch", {}) if Path("kit.json").exists() else {})}
+    cfg["gather_s"] = float(os.environ.get("KIT_WATCH_GATHER_S", cfg["gather_s"]))   # tests set 0
     stamp = lambda: dt.datetime.now().strftime("%H:%M")
     blanket = [s for s in a.ok if s.strip().lower().rstrip(":") in ("idle", "idle lane", "idle lanes", "shared", "gs")]
     if blanket:                                         # 12-14: `--ok idle` silenced every idle lane for hours
@@ -797,7 +802,8 @@ def main(argv=None) -> int:
         print("watch.py refused: its output goes to /dev/null, so its wake reaches no session. Start it as a "
               "background task of the PI session (Bash run_in_background: true), not with nohup / &.", file=sys.stderr)
         return 2
-    if not a.now and deadline - time.time() > 35 * 60:
+    capped = not a.now and deadline - time.time() > 35 * 60
+    if capped:
         deadline = time.time() + 30 * 60                # a wait is at most 30 min (templates/CLAUDE.md); the hourly
         print("wait capped at 30 min (PROCESS.md: <= 30 min ahead)")   # check comes from cron anyway
     base = snapshot(cfg)
@@ -810,9 +816,9 @@ def main(argv=None) -> int:
     if now:
         print("\n".join(f"WAKE {stamp()} {m}" for m in now))
         return 0
-    seen_idle = {}
-    while time.time() < deadline:
-        time.sleep(max(1, min(a.poll, deadline - time.time())))
+    seen_idle, got, gather_end = {}, [], None
+    while time.time() < deadline or got:
+        time.sleep(max(1, min(a.poll, (gather_end or deadline) - time.time())))
         cur = settle_ends(snapshot(cfg))
         wake = []
         for k, m in cur.items():
@@ -825,13 +831,21 @@ def main(argv=None) -> int:
             elif k not in base:
                 wake.append(m)
         seen_idle = {k: t for k, t in seen_idle.items() if k in cur}
-        if wake:
+        for m in wake:                                  # 12-15: events close together wake the PI once (gather_s)
+            if m not in got:
+                got.append(m)
+        if got and gather_end is None:
+            gather_end = min(deadline, time.time() + cfg["gather_s"])
+        if got and time.time() >= gather_end:
+            wake = got
             pend = [v for k, v in cur.items() if k.startswith(("end:", "stall:", "away:")) and v not in wake and not ok(k, v)]
             print("\n".join(f"WAKE {stamp()} {m}" for m in wake + pend))
             print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
             return 0
     pend = snapshot(cfg)
-    print(f"WAKE {stamp()} hourly check")
+    # 12-15: this timeout was labelled "hourly check", so a PI could run the full check at every 30-min wait end
+    print(f"WAKE {stamp()} wait ended, no event{' (30 min cap)' if capped else ''}: GPU checker, re-arm; the hourly "
+          "check comes only from its scheduled prompt")
     print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
     print("\n".join(f"- ended: {m}" for m in REAPED))
     print("\n".join(f"- still: {v}" for v in pend.values()) or "- nothing pending")

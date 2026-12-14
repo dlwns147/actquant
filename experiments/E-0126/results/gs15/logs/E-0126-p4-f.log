@@ -1,0 +1,10 @@
+START 1797274954 163f1ef530de GPUS=7
+[conv126] first call (8, 8192, 1) (8, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+{"arm": "K2", "kv": "U2", "sec": 10.636610269546509, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640
+{"a": "/SSD/actquant_rloop/E-0126/p4/kv/eng_K2_p1.pt", "b": "/SSD/actquant_rloop/E-0126/p4/kv/eng_K2_p1c1.pt", "all_equal": true, "items": {"40": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_eq
+[conv126] first call (8, 8192, 1) (8, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+{"arm": "JK128L16", "kv": "KH:/SSD/actquant_rloop/E-0126/plans/kv_J128L16.json", "sec": 15.634480953216553, "calls": 639
+{"a": "/SSD/actquant_rloop/E-0126/p4/kv/eng_JK128L16_p1.pt", "b": "/SSD/actquant_rloop/E-0126/p4/kv/eng_JK128L16_p1c1.pt", "all_equal": true, "items": {"40": {"n": 640, "gen_equal": true, "tv_equal": 
+[p98u-p4f_K2S5_smax_pc] finished 600s 2754044 tok 4590 tok/s MF 512 B 512 peak 62.8 GiB
+[p98u-p4f_JK128L16_smax_pc] finished 600s 2386599 tok 3977 tok/s MF 512 B 512 peak 77.9 GiB
+EXIT 0 1797276237

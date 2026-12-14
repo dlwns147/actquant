@@ -6,17 +6,17 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
 - Method in use: none adopted for D1. Strongest measured cells (dev probes, unreviewed): head-mixed state S20/S30 (+9..+15 pt vs PK at 96-160 MB); uniform KIVI K3 g128 + fp32 state (+18.3 @96, +9.2 @128, +1.7 @160 vs PK).
 - Search line (D-103/104/106): ONE search, no lambda, no per-cap search; PoC = 2-D MCKP DP over (KV B/tok, state B) -> one front, caps/lengths = lookups. NSGA deferred (helper stopped).
 - Running:
-  - E-0128 p2 seconds-scale JSD evaluator (fast128 teacher-forced prefill; fidelity vs full protocol on gs15 GPU 0/5; ~02:30).
-  - E-0128 p3b DP PoC: v1 unit costs (513 plans) -> front -> additivity -> picks at 96-192 MB, 16K -> accuracy vs K3-fp32/S20/S30/PK (exec_p3b).
-  - E-0128 p3d propagation DP (D-107): CPU parts built, waits fast128; next call adds the accumulated-error DP state (now only depth weights + cross terms).
-  - E-0124 p1 JSD 30/31 -> picks + accuracy (~06:00; data + comparison rows).
-  - E-0126 p3 engine tok/s queue (GPU 7 / Slurm; ~05:30). Best so far K2S5 4,863-5,151, joint JK128L16 3,863-4,479 (< 6,000).
-  - Batch scouts/261215-0145-jointmodel (D-105 math model of joint KV x state error): literature reader -> two scouts (leads L1 additivity, L2 GDN error propagation, L3 rate-distortion) -> next: pre-gate attack, both gates.
-  - E-0122 waits for GPU 2,4 (after E-0128).
-- Just finished: E-0121 p1d (03:0x): KV x head-mixed state best per cap = K3-S20 78.1 @96 (+6.7 vs K3-fp32), 128/160 ties (80.3 / 81.4 vs K3-fp32 78.6 / 80.8). E-0125 p1 fast state path 2x (S20 1,970-2,025, S30 2,192-2,356 tok/s; JSD equal; acc -1.9 +- 1.5..2.3, cause open). E-0127 p1 online ladder tooling (p2 dropped). E-0123 rebuild not adopted. E-0128 p1 tooling (strat40 traces rho 0.9993 vs full).
+  - E-0128 p3b DP PoC: v1 unit costs (513 plans, fast128 token-level, GPU 1) -> front -> additivity -> picks 96-192 MB @16K -> accuracy vs E-0121 best cells (~09:30).
+  - E-0128 p2s strided JSD (stride 8/32/128, Slurm RTXPro6000): fidelity vs existing accuracy/JSD (D-108: no decode).
+  - E-0128 p3d propagation DP (D-107): waits v1 costs; next adds the accumulated-error DP state.
+  - E-0130 p1 First test (batch 0400 K1): compress the RUNNING state under shared-pool pressure? 6 arms {K3,PK}x{fp32,fp16,S20} @96 MB + engine roofline + goodput model (gs15 GPU 0/5, <=6 GPU-h, ~07:30).
+  - E-0126 p4 speed lane (GPU 7): missing p3 stages, then push toward 6,000 tok/s.
+  - E-0122 cells (GPU 2,4, drive122j; ~07:00): long-JSD table for the remaining PK/state cells.
+  - batch 0145 follow-up: Sonnet confirm of Claude's accept_if for K1 (propagation-cost DP) / K3 (SR16) vs Codex objections (confirm.sh).
+- Just finished: E-0124 p2 — lambda=4 knapsack picks lose to the best static cell at every cap (96 -2.8, 128 -2.5, 160 -7.5) -> closed as data. E-0131 (K2) retired: state writes are deterministic in every schedule. E-0129 p1 motivation (KV overtakes state with length; state sensitivity heavy-tailed; best cell moves with cap/length; separable scores nearly lossless). Findings digest: process/findings.md.
 - gs15 GPU 7 = speed lane (D-102). Idle Slurm A100/H200 and H200-ZT/B200: no eligible work (numbers must be RTX PRO 6000; dev jobs queue 15 h+).
-- Armed wait: `python3 scripts/watch.py --until 02:10`.
-- Open decisions: none. Codex window 89% (full ~12-15 14:00, reset 12-19) -> keep Codex to gates/readers.
+- Armed wait: `python3 scripts/watch.py --until 05:00`.
+- Open decisions: none. Codex window 92% (full ~12-15 12:21, reset 12-19 13:02) -> keep Codex to gates/readers.
 
 ## Standing
 - Goal: CHARTER 1.1 D1 (G-31 b) — joint KV + recurrent-state allocation on Qwen3.5-4B W4 (awqclipstd), beat KIVI g128 / GGA+PW / PM-KVQ at equal measured memory on long output (MATH, cap 16K), no long-input loss. D2 paused (D-089); D3 packed engine (bar 6K tok/s).

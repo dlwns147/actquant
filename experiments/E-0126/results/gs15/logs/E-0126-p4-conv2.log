@@ -1,0 +1,4 @@
+START 1797274943 163f1ef530de GPUS=7
+[conv126] first call (512, 8192, 1) (512, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+{'fma=True': {'out_differ': 0, 'of': 16250880, 'state_differ': 0}, 'fma=False': {'out_differ': 0, 'of': 16250880, 'state_differ': 0}}
+EXIT 0 1797274947

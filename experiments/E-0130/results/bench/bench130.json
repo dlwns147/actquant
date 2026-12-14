@@ -1,0 +1,159 @@
+{
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "BW": 1800000000000.0,
+ "auto_file": "/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json",
+ "rows": {
+  "J@32": {
+   "plan": "J",
+   "R": 32,
+   "ms_step": 2.824,
+   "bytes": 1225261056.0,
+   "roofline_ms": 0.681,
+   "roofline_over_measured": 0.241,
+   "widths_per_all_layers": {
+    "16": 331,
+    "8": 279,
+    "32": 19,
+    "6": 95,
+    "4": 36,
+    "2": 8
+   }
+  },
+  "R16@32": {
+   "plan": "R16",
+   "R": 32,
+   "ms_step": 1.047,
+   "bytes": 1660944384.0,
+   "roofline_ms": 0.923,
+   "roofline_over_measured": 0.881,
+   "widths_per_all_layers": {
+    "16": 768
+   }
+  },
+  "R32@32": {
+   "plan": "R32",
+   "R": 32,
+   "ms_step": 0.686,
+   "bytes": 3221225472.0,
+   "roofline_ms": 1.79,
+   "roofline_over_measured": 2.608,
+   "widths_per_all_layers": {
+    "32": 768
+   }
+  },
+  "J@64": {
+   "plan": "J",
+   "R": 64,
+   "ms_step": 4.131,
+   "bytes": 2450522112.0,
+   "roofline_ms": 1.361,
+   "roofline_over_measured": 0.33,
+   "widths_per_all_layers": {
+    "16": 331,
+    "8": 279,
+    "32": 19,
+    "6": 95,
+    "4": 36,
+    "2": 8
+   }
+  },
+  "R16@64": {
+   "plan": "R16",
+   "R": 64,
+   "ms_step": 1.799,
+   "bytes": 3321888768.0,
+   "roofline_ms": 1.845,
+   "roofline_over_measured": 1.026,
+   "widths_per_all_layers": {
+    "16": 768
+   }
+  },
+  "R32@64": {
+   "plan": "R32",
+   "R": 64,
+   "ms_step": 3.023,
+   "bytes": 6442450944.0,
+   "roofline_ms": 3.579,
+   "roofline_over_measured": 1.184,
+   "widths_per_all_layers": {
+    "32": 768
+   }
+  },
+  "J@128": {
+   "plan": "J",
+   "R": 128,
+   "ms_step": 7.027,
+   "bytes": 4901044224.0,
+   "roofline_ms": 2.723,
+   "roofline_over_measured": 0.387,
+   "widths_per_all_layers": {
+    "16": 331,
+    "8": 279,
+    "32": 19,
+    "6": 95,
+    "4": 36,
+    "2": 8
+   }
+  },
+  "R16@128": {
+   "plan": "R16",
+   "R": 128,
+   "ms_step": 4.496,
+   "bytes": 6643777536.0,
+   "roofline_ms": 3.691,
+   "roofline_over_measured": 0.821,
+   "widths_per_all_layers": {
+    "16": 768
+   }
+  },
+  "R32@128": {
+   "plan": "R32",
+   "R": 128,
+   "ms_step": 8.997,
+   "bytes": 12884901888.0,
+   "roofline_ms": 7.158,
+   "roofline_over_measured": 0.796,
+   "widths_per_all_layers": {
+    "32": 768
+   }
+  },
+  "J@256": {
+   "plan": "J",
+   "R": 256,
+   "ms_step": 13.819,
+   "bytes": 9802088448.0,
+   "roofline_ms": 5.446,
+   "roofline_over_measured": 0.394,
+   "widths_per_all_layers": {
+    "16": 331,
+    "8": 279,
+    "32": 19,
+    "6": 95,
+    "4": 36,
+    "2": 8
+   }
+  },
+  "R16@256": {
+   "plan": "R16",
+   "R": 256,
+   "ms_step": 9.692,
+   "bytes": 13287555072.0,
+   "roofline_ms": 7.382,
+   "roofline_over_measured": 0.762,
+   "widths_per_all_layers": {
+    "16": 768
+   }
+  },
+  "R32@256": {
+   "plan": "R32",
+   "R": 256,
+   "ms_step": 17.879,
+   "bytes": 25769803776.0,
+   "roofline_ms": 14.317,
+   "roofline_over_measured": 0.801,
+   "widths_per_all_layers": {
+    "32": 768
+   }
+  }
+ }
+}

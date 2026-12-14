@@ -499,3 +499,49 @@ cls {"base_stx": {"2": 0.63, "4": 0.1575, "6": 0.5895, "8": 0.7594, "16": 0.0888
 #### codec oracle (test126 known: 2 items x 128 tokens, MF 128)
 | dir / arm | GDN calls | bitwise vs engine98x cls1: bytes differing (of) | o differing / max abs | quantized heads: values differing / heads differing / max code steps | fp32 heads: values differing / max abs (ref max) |
 |---|---|---|---|---|---|
+
+### helper 집계 p4 (자동, 12-15 04:01; 표만)
+#### tok/s (512 MATH items, cap 16,384, 600-s window, bar 6,000)
+| run | MF | peak GiB | first 3 intervals >= 95 % live (tok/s) | ms / step | window tok/s | prefill s | GPU | conf y |
+|---|---|---|---|---|---|---|---|---|
+| P4_JK_smax_prof | 512 | 77.9 | 5200 / 4175 / 562 | 377.4 | 1727 | 100 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| P4_JK_smax_prof2 | 512 | 77.9 | 5231 / 4265 / 395 | 504.7 | 1574 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| P4_K2S5_smax_prof | 512 | 62.8 | 7198 / 4729 / 6411 | 86.0 | 2938 | 104 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4a_JK128L16_smax_pack | 512 | 77.9 | 5839 / 5477 / 2414 | 130.9 | 3148 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4a_K2S5_smax_pack | 512 | 62.8 | 7068 / 6658 / 4204 | 89.9 | 3868 | 102 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4b_JK128L16_py | 512 | 77.9 | 5801 / 5458 / 2327 | 133.8 | 3111 | 97 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4b_K2S5_py | 512 | 62.8 | 7062 / 6658 / 4217 | 89.8 | 3877 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4c_JK128L16_pin | 512 | 77.9 | 6345 / 5927 / 2895 | 114.5 | 3441 | 97 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4c_K2S5_pin | 512 | 62.8 | 7598 / 6582 / 4574 | 85.2 | 4071 | 104 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4d_JK128L16_smax_pack | 512 | 77.9 | 6348 / 5938 / 5783 | 84.8 | 3867 | 97 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4d_K2S5_smax_pack | 512 | 62.8 | 7592 / 7231 / 6890 | 70.3 | 4468 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4e_JK128L16_smax_pc | 512 | 77.9 | 6367 / 5947 / 5789 | 84.6 | 3876 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4e_K2S5_smax_pc | 512 | 62.8 | 7592 / 7231 / 6888 | 70.3 | 4468 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+
+#### codec oracle (test126 known: 2 items x 128 tokens, MF 128)
+| dir / arm | GDN calls | bitwise vs engine98x cls1: bytes differing (of) | o differing / max abs | quantized heads: values differing / heads differing / max code steps | fp32 heads: values differing / max abs (ref max) |
+|---|---|---|---|---|---|
+
+### helper 집계 p4 (자동, 12-15 04:24; 표만)
+#### tok/s (512 MATH items, cap 16,384, 600-s window, bar 6,000)
+| run | MF | peak GiB | first 3 intervals >= 95 % live (tok/s) | ms / step | window tok/s | prefill s | GPU | conf y |
+|---|---|---|---|---|---|---|---|---|
+| P4_JK_smax_prof | 512 | 77.9 | 5200 / 4175 / 562 | 377.4 | 1727 | 100 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| P4_JK_smax_prof2 | 512 | 77.9 | 5231 / 4265 / 395 | 504.7 | 1574 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| P4_K2S5_smax_prof | 512 | 62.8 | 7198 / 4729 / 6411 | 86.0 | 2938 | 104 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4a_JK128L16_smax_pack | 512 | 77.9 | 5839 / 5477 / 2414 | 130.9 | 3148 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4a_K2S5_smax_pack | 512 | 62.8 | 7068 / 6658 / 4204 | 89.9 | 3868 | 102 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4b_JK128L16_py | 512 | 77.9 | 5801 / 5458 / 2327 | 133.8 | 3111 | 97 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4b_K2S5_py | 512 | 62.8 | 7062 / 6658 / 4217 | 89.8 | 3877 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4c_JK128L16_pin | 512 | 77.9 | 6345 / 5927 / 2895 | 114.5 | 3441 | 97 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4c_K2S5_pin | 512 | 62.8 | 7598 / 6582 / 4574 | 85.2 | 4071 | 104 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4d_JK128L16_smax_pack | 512 | 77.9 | 6348 / 5938 / 5783 | 84.8 | 3867 | 97 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4d_K2S5_smax_pack | 512 | 62.8 | 7592 / 7231 / 6890 | 70.3 | 4468 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4e_JK128L16_smax_pc | 512 | 77.9 | 6367 / 5947 / 5789 | 84.6 | 3876 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4e_K2S5_smax_pc | 512 | 62.8 | 7592 / 7231 / 6888 | 70.3 | 4468 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4f_JK128L16_smax_pc | 512 | 77.9 | 6633 / 6192 / 5946 | 81.6 | 3977 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4f_K2S5_smax_pc | 512 | 62.8 | 7966 / 7559 / 7158 | 67.2 | 4590 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+
+#### codec oracle (test126 known: 2 items x 128 tokens, MF 128)
+| dir / arm | GDN calls | bitwise vs engine98x cls1: bytes differing (of) | o differing / max abs | quantized heads: values differing / heads differing / max code steps | fp32 heads: values differing / max abs (ref max) |
+|---|---|---|---|---|---|

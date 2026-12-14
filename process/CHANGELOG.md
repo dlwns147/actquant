@@ -145,3 +145,5 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 12-15 01:2x kit 0ac245e -> 04fb390: packet.py, PROCESS.md, templates/prereg.md (baseline/feasibility lock without review)
 - 12-15 03:4x kit 04fb390 -> 5eb2e6a: kit.sh, watch.py, directives.py, install_hook.py, launch-guard.py, tidy_directives.md, PROCESS.md, CLAUDE.md patched (cron line ends 'status summary.'), directives header; dtidy started
 - 12-15 03:5x kit 5eb2e6a -> 3197d9e: kit.sh (dtidy abs path), watch.py (CHECKERS line), PROCESS.md
+- 12-15 04:2x kit 3197d9e -> 9810d23: watch.py wait-end label, findings digest every 4 h (process/findings.md), scripts/hourly.py + new cron text, watch gather 120 s, CLAUDE.md rule 4
+- 12-15 04:3x directives hand-merge (PI): dtidy pass-2 output + renumbered merged ids D-111..D-114 (pass 2 had reused D-109..D-112) + user D-109/D-110 folded into D-114; every entry line survives (directives.py --check), Active 24 KB -> 5.1 KB (cap 3 KB not yet met). Old file archive/directives.pre1215_0430.md.

@@ -122,6 +122,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited (a log). A PI inference is never written as a user requirement without the user's confirmation | |
 | `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 4.5 KB (kit part ~3.8 KB) |
 | `RESEARCH.md` | PI, rewritten after every decision (Queue reconciled with finished work and current directives, superseded lines archived; `watch.py --lanes` warns above 5 KB): **Now** (the method in use, what runs with run ids, assigned GPUs and etas, what to do when each ends, what just finished, any reply owed, what will wake you, next action) / Standing / Queue / Recent (last 10) | <= 5 KB |
+| `process/findings.md` | PI, every 4 h (Hourly check "Findings digest"): newest first, `## <date time>` per digest | |
 | `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md); rules below the table | active <= 3 KB |
 | `process/sites.md` | PI: one block per machine / container the project runs on (root, Claude binary, compute and our GPUs, assets, template clone, site notes, probe, container create line; templates/sites.md); the hook prints this machine's block | |
 | `process/memory.md` | PI: the project's memory (lessons, user preferences on how to work, pointers), one line each; travels with git and is printed in every Resume; Claude's own auto-memory is never used for the project (it stays on one machine and folder) | <= 3 KB |
@@ -263,7 +264,8 @@ state).
   - a call's streamed output (`ex`, `cx` logs; never a json receipt) or a run's log stops changing (stalled: 20 / 30
     min; runs of an experiment whose executor is alive are left to it);
   - a lane of ours stays idle (10 min);
-  - the check time comes.
+  - the wait time ends ("wait ended, no event": the GPU checker and a re-arm, not the hourly check, which only its
+    scheduled prompt starts).
   kit.json `"watch"` changes the minutes.
 - An end or stall that already holds when the wait starts wakes at once: handle it, or pass `--ok "<text>"` (a piece
   of the printed line, never a blanket word such as `idle`) once its reason is in Now. An explained idle or stall stays
@@ -297,7 +299,11 @@ state).
    names the next event and what follows it.
 
 ### Hourly check
-On the scheduled check (also on any wake that has time), in this order:
+On the scheduled check (also on any wake that has time). First one call, `python3 scripts/hourly.py`: every fact
+below in one labelled block (`watch.py --lanes` with CHECKERS, results and follow-ups; slots; issues; spend;
+storage; the last dtidy; RESEARCH.md Now and Queue); a part shown `UNKNOWN` is checked by hand, never taken as fine.
+Then act on it, in this order, with the maintenance commands (cleanup, kit pull, history.py, commit / push) batched
+in one call:
 - **Watch and lanes**: when `--lanes` printed `UNARMED`, the first act is to start `python3 scripts/watch.py --until
   <next check>` in the background; then the GPU checker in the check line, the ready buffer and the idle order
   ("GPU lanes" below).
@@ -330,6 +336,12 @@ On the scheduled check (also on any wake that has time), in this order:
 - **Commit and push** the records (`git add -A; git diff --cached --quiet || git commit -qm "records <time>"; git
   push -q`, which also pushes an earlier commit whose push failed); also right after a decision or a user instruction
   you would not want to lose with the session.
+- **Findings digest**, when `--lanes` prints `FINDINGS DIGEST due` (none in the last 4 h): the important findings
+  since the last digest, newest first at the top of process/findings.md under `## <date time>`, and in this check's
+  reply: what was learned (scored verdicts and their `finding` lines, First test go / retire / in-between results,
+  gate adoptions and retirements, audit corrections, a premise that failed), why it matters (the thesis or decision it
+  moves), how sure (audited, single run, unaudited); `none` when nothing new was learned. Facts only from report.md,
+  verdict.json, audits and dispositions, never from memory; runs and calls without a result are not findings.
 - **Status summary**, the check's reply (in the user's language, short): one line per thing in progress (runs,
   executor calls, reviews, batches): what it is, why (the question or thesis it serves, in plain words), when it
   ends (eta or the event it waits for); then the next decision and anything the user must answer; last, the
@@ -1149,6 +1161,12 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   decisions in under 9,000 characters (a longer hook output reaches the model only as a 2 KB preview); when it says
   more exist, or the preview note appears, run `bash hooks/session-start.sh .`.
 - Numbers you report come from report.md / verdict.json, never from the summary.
+- **Fewer calls per turn.** Every tool call re-reads the whole context (~200k tokens): collect independent facts in
+  one Bash call (label each part, keep each exit status visible) and batch independent record edits and launches once
+  decided; never batch across a step whose command depends on an earlier result.
+- **Short output.** Records change by small edits (Edit, appended lines), not by rewriting a file you have not
+  changed; routine replies and acknowledgments are a line or two; hypotheses, alternatives, uncertainty and decisive
+  tests are never cut short.
 
 ## Keeping up with the kit
 Nobody updates a project for you; the template only publishes.

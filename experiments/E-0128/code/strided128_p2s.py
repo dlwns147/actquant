@@ -111,29 +111,30 @@ for t in TS:
 gens = [t['gen_ids'][:a.tmax] if a.tmax else t['gen_ids'] for t in TS]
 full = [prompts[i] + gens[i] for i in range(nT)]
 MML = (max(len(x) for x in full) + 8 + 1023) // 1024 * 1024
-H = dict(live=False, layout=None, done=[0] * nT, res=None, cnt=None, strideval=128, step=0, byid={}, calls=0)
+H = dict(ins=False, live=False, layout=None, done=[0] * nT, res=None, cnt=None, strideval=128, step=0, byid={}, calls=0)
 
 # ---------------------------------------------------------------------------------------------------------------- scheduler: prompt whole at step 0, then `stride` tokens / request / step
-_ntws = Request.num_tokens_with_spec.fget
+_ntws = Request.num_tokens_with_spec.fget; _ntok = Request.num_tokens.fget
 
 
-def ntws(self):
-    n = _ntws(self)
-    if H['live']:
+def _cap(self, n):
+    if H['ins']:
         ni = self.sampling_params.extra_args['n_in']
         if self.num_computed_tokens < ni: return ni
     return n
 
 
-Request.num_tokens_with_spec = property(ntws)
+Request.num_tokens_with_spec = property(lambda self: _cap(self, _ntws(self)))
+Request.num_tokens = property(lambda self: _cap(self, _ntok(self)))
 _sched = SS.Scheduler.schedule
 
 
 def schedule(self, *sa, **sk):
     self.scheduler_config.long_prefill_token_threshold = 0 if H['step'] == 0 else H['strideval']
-    H['step'] += 1
-    out = _sched(self, *sa, **sk)
-    if H['step'] <= 3 or H['step'] % 50 == 0: print(f'[sched] step {H["step"]} cls {type(self).__name__} thr {self.scheduler_config.long_prefill_token_threshold} chunked {self.scheduler_config.enable_chunked_prefill} total {out.total_num_scheduled_tokens} reqs {len(out.num_scheduled_tokens)} budget {self.max_num_scheduled_tokens}', flush=True)
+    H['step'] += 1; H['ins'] = H['live']
+    try: out = _sched(self, *sa, **sk)
+    finally: H['ins'] = False
+    if H['step'] <= 3 or H['step'] % 100 == 0: print(f'[sched] step {H["step"]} cls {type(self).__name__} thr {self.scheduler_config.long_prefill_token_threshold} total {out.total_num_scheduled_tokens} reqs {len(out.num_scheduled_tokens)}', flush=True)
     return out
 
 
@@ -186,7 +187,7 @@ def install_score(model):
 
 print(f'[strided128] traces {nT} tokens {sum(len(x) for x in full)} MML {MML} cells {CELLS} strides {STRIDES}', flush=True)
 llm = LLM(model=a.model, dtype='bfloat16', max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=max(nT, 8), max_num_batched_tokens=65536,
-          enable_prefix_caching=False, enable_chunked_prefill=True, mamba_ssm_cache_dtype='float32', seed=0,
+          enable_prefix_caching=False, enable_chunked_prefill=True, async_scheduling=False, mamba_ssm_cache_dtype='float32', seed=0,
           limit_mm_per_prompt={'image': 0, 'video': 0}, attention_backend='TRITON_ATTN', enforce_eager=True, additional_config={'gdn_prefill_backend': 'triton'})
 eng = llm.llm_engine
 llm.apply_model(lambda m: install_score(m))

@@ -77,3 +77,5 @@
 {"run_id": "E-0128-p2-cmp8b", "event": "eta", "eta": "2026-12-15T06:00", "note": "PI default"}
 {"run_id": "E-0128-p2-tok32", "event": "end", "status": "failed", "note": "PermissionError (outside container) -> illegal address gt 262144 -> GPU 1 taken by another job (cache OOM); no results; relaunch cmd in report ## probe p2"}
 {"run_id": "E-0128-p3b-v1-g1", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 1", "cmd": "fast128 token-level (W 100000, gt 140000, sub16) serve worker over run_p3/inbox, 513 unit plans", "eta": "2026-12-15T09:30", "note": "E-0128 goes before E-0122 on gs15 GPU 1 (PI D-106/continuation 2)"}
+{"run_id": "E-0128-p2s-dev3", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1784986"}
+{"run_id": "E-0128-p2s-dev3", "event": "end", "status": "done", "rc": 0, "start": 1797274904, "end": 1797275101, "slurm": "1784986"}

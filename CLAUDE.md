@@ -33,6 +33,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
    never nohup / &: `python3 scripts/watch.py --until <next check>`, <= 30 min). Failures, stalls, idle lanes are
    handled in the wake that reports them; idle lanes get important new questions to first tests, never filler.
    Preregs ahead, reviews in parallel; dedicated servers first, the shared queue to its limit (PROCESS.md).
+4. Batch independent commands in one Bash call (each call re-reads all context); routine output short.
 
 ## Record before acting
 - A user instruction is recorded at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md
@@ -41,19 +42,19 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 - An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8 checklist, outcomes,
   claims, `python scripts/history.py`, RESEARCH.md Recent.
 - Kit gap (a kit file misbehaves or lacks a rule or helper) -> `python scripts/issue.py report` first.
-- Every task cleans up its temp files, caches, remote copies and `bg` loops, you too.
+- Every task cleans up its temp files, caches, remote copies, `bg` loops.
 - RESEARCH.md: rewritten, <= 5 KB. Compaction can hit any turn: Now is current before every turn ends (method in use,
   what just finished, reply owed, next action).
 
 ## Site and memory
-- Machine facts (root, Claude binary, compute and our GPUs, assets, template clone, site notes) live only in this
+- Machine facts (root, Claude binary, our GPUs, assets, template clone, site notes) live only in this
   machine's block of process/sites.md; the Resume prints it. "NEW SITE" there -> PROCESS.md "Moving" first.
 - Memory travels with git: lessons, preferences, pointers -> process/memory.md, never Claude's own memory.
 
 ## Hourly check and kit update
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
-> Hourly PI check (kit): `python3 scripts/watch.py --lanes`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with run_in_background (never nohup); then PROCESS.md "Hourly check" in full; pull the template clone and apply UPGRADING.md rows after Kit:; status summary.
+> Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with run_in_background (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 3197d9e
+- Kit: 9810d23
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

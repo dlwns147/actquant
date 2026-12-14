@@ -1,1 +1,6 @@
 START 1797273624 163f1ef530de GPUS=7
+{"arm": "K2", "kv": "U2", "sec": 10.712527513504028, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640, "104": 640, "134": 640, "143": 640, "244": 640}}
+{"a": "/SSD/actquant_rloop/E-0126/p4/kv/eng_K2_p1.pt", "b": "/SSD/actquant_rloop/E-0126/p4/kv/eng_K2_p1c1.pt", "all_equal": true, "items": {"40": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_eq
+[p98u-p4e_K2S5_smax_pc] finished 600s 2681001 tok 4468 tok/s MF 512 B 512 peak 62.8 GiB
+[p98u-p4e_JK128L16_smax_pc] finished 600s 2326212 tok 3876 tok/s MF 512 B 512 peak 77.9 GiB
+EXIT 0 1797274876
