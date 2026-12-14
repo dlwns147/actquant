@@ -1,0 +1,188 @@
+[
+ {
+  "id": "j-A0stud",
+  "est_h": 0.12,
+  "kind": "kat",
+  "cmd": "python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv A0 --state fp32 --out cells/A0stud.pt"
+ },
+ {
+  "id": "j-PK-S20_m128",
+  "est_h": 0.3,
+  "kind": "corner",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv PK --mb 128 --state S20 --s32 plans/plan_S20.pt --out cells/PK-S20_m128.pt"
+ },
+ {
+  "id": "j-K3-fp32_m128",
+  "est_h": 0.2,
+  "kind": "corner",
+  "cmd": "python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv K3 --mb 128 --state fp32 --out cells/K3-fp32_m128.pt"
+ },
+ {
+  "id": "j-PK-fp32_m128",
+  "est_h": 0.2,
+  "kind": "corner",
+  "cmd": "python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv PK --mb 128 --state fp32 --out cells/PK-fp32_m128.pt"
+ },
+ {
+  "id": "j-PK-S30_m128",
+  "est_h": 0.3,
+  "kind": "corner",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv PK --mb 128 --state S30 --s32 plans/plan_S30.pt --out cells/PK-S30_m128.pt"
+ },
+ {
+  "id": "j-PK-S20_m96",
+  "est_h": 0.3,
+  "kind": "corner",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv PK --mb 96 --state S20 --s32 plans/plan_S20.pt --out cells/PK-S20_m96.pt"
+ },
+ {
+  "id": "j-K3-fp32_m96",
+  "est_h": 0.2,
+  "kind": "corner",
+  "cmd": "python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv K3 --mb 96 --state fp32 --out cells/K3-fp32_m96.pt"
+ },
+ {
+  "id": "j-PK-fp32_m96",
+  "est_h": 0.2,
+  "kind": "corner",
+  "cmd": "python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv PK --mb 96 --state fp32 --out cells/PK-fp32_m96.pt"
+ },
+ {
+  "id": "j-PK-S30_m96",
+  "est_h": 0.3,
+  "kind": "corner",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv PK --mb 96 --state S30 --s32 plans/plan_S30.pt --out cells/PK-S30_m96.pt"
+ },
+ {
+  "id": "j-PK-S20_m160",
+  "est_h": 0.3,
+  "kind": "corner",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv PK --mb 160 --state S20 --s32 plans/plan_S20.pt --out cells/PK-S20_m160.pt"
+ },
+ {
+  "id": "j-K3-fp32_m160",
+  "est_h": 0.2,
+  "kind": "corner",
+  "cmd": "python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv K3 --mb 160 --state fp32 --out cells/K3-fp32_m160.pt"
+ },
+ {
+  "id": "j-PK-fp32_m160",
+  "est_h": 0.2,
+  "kind": "corner",
+  "cmd": "python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv PK --mb 160 --state fp32 --out cells/PK-fp32_m160.pt"
+ },
+ {
+  "id": "j-PK-S30_m160",
+  "est_h": 0.3,
+  "kind": "corner",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv PK --mb 160 --state S30 --s32 plans/plan_S30.pt --out cells/PK-S30_m160.pt"
+ },
+ {
+  "id": "j-M96_L8K_lam1o16",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 96 --state JM96L8Klam1o16 --kvplan plans_j/kv_J96L8x1o16.json --s32 plans_j/plan_J96L8x1o16.pt --state-bytes 11130464 --out cells/M96_L8K_lam1o16.pt"
+ },
+ {
+  "id": "j-M96_L8K_lam1o4",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 96 --state JM96L8Klam1o4 --kvplan plans_j/kv_J96L8x1o4.json --s32 plans_j/plan_J96L8x1o4.pt --state-bytes 12441184 --out cells/M96_L8K_lam1o4.pt"
+ },
+ {
+  "id": "j-M96_L8K_lam1",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 96 --state JM96L8Klam1 --kvplan plans_j/kv_J96L8x1.json --s32 plans_j/plan_J96L8x1.pt --state-bytes 13751392 --out cells/M96_L8K_lam1.pt"
+ },
+ {
+  "id": "j-M96_L8K_lam4",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 96 --state JM96L8Klam4 --kvplan plans_j/kv_J96L8x4.json --s32 plans_j/plan_J96L8x4.pt --state-bytes 15586656 --out cells/M96_L8K_lam4.pt"
+ },
+ {
+  "id": "j-M96_L8K_lam16",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 96 --state JM96L8Klam16 --kvplan plans_j/kv_J96L8x16.json --s32 plans_j/plan_J96L8x16.pt --state-bytes 17421920 --out cells/M96_L8K_lam16.pt"
+ },
+ {
+  "id": "j-M96_L16K_lam1o16",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 96 --state JM96L16Klam1o16 --kvplan plans_j/kv_J96L16x1o16.json --s32 plans_j/plan_J96L16x1o16.pt --state-bytes 6214752 --out cells/M96_L16K_lam1o16.pt"
+ },
+ {
+  "id": "j-M128_L8K_lam1o16",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 128 --state JM128L8Klam1o16 --kvplan plans_j/kv_J128L8x1o16.json --s32 plans_j/plan_J128L8x1o16.pt --state-bytes 41817696 --out cells/M128_L8K_lam1o16.pt"
+ },
+ {
+  "id": "j-M128_L16K_lam1o16",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 128 --state JM128L16Klam1o16 --kvplan plans_j/kv_J128L16x1o16.json --s32 plans_j/plan_J128L16x1o16.pt --state-bytes 9838176 --out cells/M128_L16K_lam1o16.pt"
+ },
+ {
+  "id": "j-M128_L16K_lam1o4",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 128 --state JM128L16Klam1o4 --kvplan plans_j/kv_J128L16x1o4.json --s32 plans_j/plan_J128L16x1o4.pt --state-bytes 10886496 --out cells/M128_L16K_lam1o4.pt"
+ },
+ {
+  "id": "j-M128_L16K_lam1",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 128 --state JM128L16Klam1 --kvplan plans_j/kv_J128L16x1.json --s32 plans_j/plan_J128L16x1.pt --state-bytes 12459104 --out cells/M128_L16K_lam1.pt"
+ },
+ {
+  "id": "j-M128_L16K_lam4",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 128 --state JM128L16Klam4 --kvplan plans_j/kv_J128L16x4.json --s32 plans_j/plan_J128L16x4.pt --state-bytes 14032224 --out cells/M128_L16K_lam4.pt"
+ },
+ {
+  "id": "j-M128_L16K_lam16",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 128 --state JM128L16Klam16 --kvplan plans_j/kv_J128L16x16.json --s32 plans_j/plan_J128L16x16.pt --state-bytes 16129632 --out cells/M128_L16K_lam16.pt"
+ },
+ {
+  "id": "j-M160_L8K_lam1o16",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 160 --state fp32 --kvplan plans_j/kv_J160L8x1o16.json --out cells/M160_L8K_lam1o16.pt"
+ },
+ {
+  "id": "j-M160_L16K_lam1o16",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 160 --state JM160L16Klam1o16 --kvplan plans_j/kv_J160L16x1o16.json --s32 plans_j/plan_J160L16x1o16.pt --state-bytes 11429216 --out cells/M160_L16K_lam1o16.pt"
+ },
+ {
+  "id": "j-M160_L16K_lam1o4",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 160 --state JM160L16Klam1o4 --kvplan plans_j/kv_J160L16x1o4.json --s32 plans_j/plan_J160L16x1o4.pt --state-bytes 13002336 --out cells/M160_L16K_lam1o4.pt"
+ },
+ {
+  "id": "j-M160_L16K_lam1",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 160 --state JM160L16Klam1 --kvplan plans_j/kv_J160L16x1.json --s32 plans_j/plan_J160L16x1.pt --state-bytes 14575200 --out cells/M160_L16K_lam1.pt"
+ },
+ {
+  "id": "j-M160_L16K_lam4",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 160 --state JM160L16Klam4 --kvplan plans_j/kv_J160L16x4.json --s32 plans_j/plan_J160L16x4.pt --state-bytes 16672352 --out cells/M160_L16K_lam4.pt"
+ },
+ {
+  "id": "j-M160_L16K_lam16",
+  "est_h": 0.3,
+  "kind": "joint",
+  "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd124.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --util 0.75 --kv MIX --mb 160 --state JM160L16Klam16 --kvplan plans_j/kv_J160L16x16.json --s32 plans_j/plan_J160L16x16.pt --state-bytes 18769504 --out cells/M160_L16K_lam16.pt"
+ }
+]

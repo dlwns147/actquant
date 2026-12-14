@@ -74,9 +74,9 @@ def _jit_demote():
 
 # ---------------------------------------------------------------------------------------------------------------- harness
 class Harness:
-    def __init__(self, llm, model_path, dev='cuda', win=WIN_DEFAULT, seg=SEG_DEFAULT):
+    def __init__(self, llm, model_path, dev='cuda', win=WIN_DEFAULT, seg=SEG_DEFAULT, hg=8):
         import vllm111r as V
-        self.V = V; self.dev = torch.device(dev); self.win, self.seg = win, seg
+        self.V = V; self.dev = torch.device(dev); self.win, self.seg, self.hg = win, seg, hg      # hg = value heads per recurrence call (heads are independent: exact)
         self.lm, self.cfg = load_hf(model_path, dev)
         self.inv, self.rot = rope_tab(self.cfg, self.dev)
         self.types = list(self.cfg.layer_types); self.NL = len(self.types)
@@ -188,7 +188,12 @@ class Harness:
         q = y[:, :kd].view(1, T, -1, ga.head_k_dim); k = y[:, kd:2 * kd].view(1, T, -1, ga.head_k_dim); v = y[:, 2 * kd:].view(1, T, -1, ga.head_v_dim)
         beta = b.sigmoid()[None]; g = (-ga.A_log.float().exp() * F.softplus(a.float() + ga.dt_bias.float()))[None]
         fn = torch_chunk_gated_delta_rule if prec == 'bf16' else torch_recurrent_gated_delta_rule
-        o, S = fn(q, k, v, g=g, beta=beta, initial_state=S, output_final_state=True, use_qk_l2norm_in_kernel=True)
+        Hv = v.shape[2]; rep = Hv // q.shape[2]; hg = min(self.hg, Hv); os_, Ss = [], []
+        for h0 in range(0, Hv, hg):                                                 # value heads [h0, h0 + hg) read key heads [h0 // rep, (h0 + hg) // rep)
+            o_, S_ = fn(q[:, :, h0 // rep:(h0 + hg) // rep], k[:, :, h0 // rep:(h0 + hg) // rep], v[:, :, h0:h0 + hg], g=g[:, :, h0:h0 + hg], beta=beta[:, :, h0:h0 + hg],
+                        initial_state=None if S is None else S[:, h0:h0 + hg], output_final_state=True, use_qk_l2norm_in_kernel=True)
+            os_.append(o_); Ss.append(S_)
+        o = torch.cat(os_, 2); S = torch.cat(Ss, 1)
         o = ga.norm(o.reshape(-1, ga.head_v_dim), z.reshape(-1, ga.head_v_dim)).reshape(T, -1)
         return _lin(o, ga.out_proj, prec), new_tail, S
 

@@ -11,7 +11,7 @@ import argparse, json, os, sys, time
 os.environ.setdefault('VLLM_ENABLE_V1_MULTIPROCESSING', '0'); os.environ.setdefault('VLLM_ENABLE_FLA_PACKED_RECURRENT_DECODE', '0')
 p = argparse.ArgumentParser()
 p.add_argument('--items', required=True); p.add_argument('--n', type=int, default=3); p.add_argument('--at', type=int, default=1200)
-p.add_argument('--win', type=int, default=512); p.add_argument('--seg', type=int, default=128); p.add_argument('--out', default='kat')
+p.add_argument('--win', type=int, default=512); p.add_argument('--seg', type=int, default=128); p.add_argument('--hg', type=int, default=8); p.add_argument('--out', default='kat')
 p.add_argument('--model', default='/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); p.add_argument('--util', type=float, default=0.6)
 a = p.parse_args()
 os.environ['E111_LSTAR'] = '0'
@@ -50,7 +50,7 @@ MML = (max(len(j[1]) + j[2].max_tokens for j in jobs) + 16 + 1023) // 1024 * 102
 llm = LLM(model=a.model, dtype='bfloat16', max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=8, max_num_batched_tokens=MML, enable_prefix_caching=False,
           enable_chunked_prefill=False, mamba_ssm_cache_dtype='float32', seed=0, limit_mm_per_prompt={'image': 0, 'video': 0}, attention_backend='TRITON_ATTN',
           compilation_config={'cudagraph_mode': 'PIECEWISE'}, async_scheduling=False)
-H = rebuild123.Harness(llm, a.model, win=a.win, seg=a.seg)
+H = rebuild123.Harness(llm, a.model, win=a.win, seg=a.seg, hg=a.hg)
 eng = llm.llm_engine
 for rid, ids, sp in jobs: eng.add_request(rid, TokensPrompt(prompt_token_ids=ids), sp)
 byid = {rid: ids for rid, ids, sp in jobs}; done = set()

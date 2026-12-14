@@ -18,7 +18,7 @@ p.add_argument('--ids-file', default=''); p.add_argument('--k', default='0'); p.
 p.add_argument('--cap', type=int, default=16384); p.add_argument('--tag', default=''); p.add_argument('--util', type=float, default=0.85); p.add_argument('--max-seqs', type=int, default=96)
 p.add_argument('--res', default='code/reservation.json'); p.add_argument('--n', type=int, default=0)
 p.add_argument('--trace', default=''); p.add_argument('--prompt-len', type=int, default=128); p.add_argument('--teacher', default=''); p.add_argument('--jsd', default=''); p.add_argument('--topk', type=int, default=64); p.add_argument('--ntrace', type=int, default=0)
-p.add_argument('--rebuild', type=int, default=0); p.add_argument('--sync', type=int, default=0); p.add_argument('--win', type=int, default=512); p.add_argument('--seg', type=int, default=128)
+p.add_argument('--rebuild', type=int, default=0); p.add_argument('--sync', type=int, default=0); p.add_argument('--win', type=int, default=512); p.add_argument('--seg', type=int, default=128); p.add_argument('--hg', type=int, default=8)
 p.add_argument('--verify', type=int, default=0); p.add_argument('--trig-n', type=int, default=0, help='rebuild only the first N triggering requests (0 = all); the others pass the trigger untouched')
 p.add_argument('--model', default='/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); p.add_argument('--attn', default='TRITON_ATTN')
 a = p.parse_args()
@@ -127,8 +127,8 @@ print(f'[run123] async_scheduling {llm.llm_engine.vllm_config.scheduler_config.a
 HN = None; TRIG = SCH.T[0] if (SCH is not None and getattr(SCH, 'T', None) and KV == 'PK' and not a.trace) else None
 if a.rebuild:
     assert TRIG is not None and a.state == 'SPK' and a.sync, 'rebuild needs --kv PK --state SPK --sync 1'
-    import rebuild123; HN = rebuild123.Harness(llm, a.model, win=a.win, seg=a.seg)
-    print(f'[run123] harness ready, trigger length T0 = {TRIG}, win {a.win} seg {a.seg}, gpu mem {torch.cuda.memory_allocated() / 1e9:.1f} GB', flush=True)
+    import rebuild123; HN = rebuild123.Harness(llm, a.model, win=a.win, seg=a.seg, hg=a.hg)
+    print(f'[run123] harness ready, trigger length T0 = {TRIG}, win {a.win} seg {a.seg} hg {a.hg}, gpu mem {torch.cuda.memory_allocated() / 1e9:.1f} GB', flush=True)
 EV = []; TRIGSEEN = {}; TLAST = {}; XEST = [None]
 if a.s32: __import__('s32r').S['live'] = True
 eng = llm.llm_engine; byid = {}
