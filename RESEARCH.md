@@ -9,12 +9,11 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
   - E-0128 p2 seconds-scale JSD evaluator (fast128 teacher-forced prefill; fidelity vs full protocol on gs15 GPU 0/5; ~02:30).
   - E-0128 p3b DP PoC: v1 unit costs (513 plans) -> front -> additivity -> picks at 96-192 MB, 16K -> accuracy vs K3-fp32/S20/S30/PK (exec_p3b).
   - E-0128 p3d propagation DP (D-107): CPU parts built, waits fast128; next call adds the accumulated-error DP state (now only depth weights + cross terms).
-  - E-0121 p1d 20 KV x S20/S30 cells (GPU 1,2,4; ~03:00).
   - E-0124 p1 JSD 30/31 -> picks + accuracy (~06:00; data + comparison rows).
   - E-0126 p3 engine tok/s queue (GPU 7 / Slurm; ~05:30). Best so far K2S5 4,863-5,151, joint JK128L16 3,863-4,479 (< 6,000).
   - Batch scouts/261215-0145-jointmodel (D-105 math model of joint KV x state error): literature reader -> two scouts (leads L1 additivity, L2 GDN error propagation, L3 rate-distortion) -> next: pre-gate attack, both gates.
   - E-0122 waits for GPU 2,4 (after E-0128).
-- Just finished: E-0125 p1 fast state path 2x (S20 1,970-2,025, S30 2,192-2,356 tok/s; JSD equal; acc -1.9 +- 1.5..2.3, cause open). E-0127 p1 online ladder tooling (p2 dropped). E-0123 rebuild not adopted. E-0128 p1 tooling (strat40 traces rho 0.9993 vs full).
+- Just finished: E-0121 p1d (03:0x): KV x head-mixed state best per cap = K3-S20 78.1 @96 (+6.7 vs K3-fp32), 128/160 ties (80.3 / 81.4 vs K3-fp32 78.6 / 80.8). E-0125 p1 fast state path 2x (S20 1,970-2,025, S30 2,192-2,356 tok/s; JSD equal; acc -1.9 +- 1.5..2.3, cause open). E-0127 p1 online ladder tooling (p2 dropped). E-0123 rebuild not adopted. E-0128 p1 tooling (strat40 traces rho 0.9993 vs full).
 - gs15 GPU 7 = speed lane (D-102). Idle Slurm A100/H200 and H200-ZT/B200: no eligible work (numbers must be RTX PRO 6000; dev jobs queue 15 h+).
 - Armed wait: `python3 scripts/watch.py --until 02:10`.
 - Open decisions: none. Codex window 89% (full ~12-15 14:00, reset 12-19) -> keep Codex to gates/readers.

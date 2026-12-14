@@ -1,0 +1,139 @@
+PK-fp32@96000000 {'rows': 360, 'missing': 0, 'acc': 0.531, 'mean_n_gen': 10290.442, 'hit_cap': 169, 'evicted_rows': 263, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95726688, 'preempted_rows': 0} {'2-4K': 0.833, '4-8K': 0.744, '8-12K': 0.222, '12-16K': 0.322}
+PK-S20@96000000 {'rows': 360, 'missing': 0, 'acc': 0.664, 'mean_n_gen': 9087.878, 'hit_cap': 119, 'evicted_rows': 144, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95942848, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.878, '8-12K': 0.411, '12-16K': 0.433}
+PK432-fp32@96000000 {'rows': 360, 'missing': 0, 'acc': 0.486, 'mean_n_gen': 10501.564, 'hit_cap': 180, 'evicted_rows': 264, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95726688, 'preempted_rows': 0} {'2-4K': 0.8, '4-8K': 0.689, '8-12K': 0.233, '12-16K': 0.222}
+PK432-SPK@96000000 {'rows': 360, 'missing': 0, 'acc': 0.669, 'mean_n_gen': 8708.186, 'hit_cap': 113, 'evicted_rows': 124, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95999872, 'preempted_rows': 0} {'2-4K': 0.967, '4-8K': 0.878, '8-12K': 0.467, '12-16K': 0.367}
+PK432-S20@96000000 {'rows': 360, 'missing': 0, 'acc': 0.664, 'mean_n_gen': 9252.55, 'hit_cap': 118, 'evicted_rows': 147, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95942848, 'preempted_rows': 0} {'2-4K': 0.922, '4-8K': 0.811, '8-12K': 0.467, '12-16K': 0.456}
+PK432-S30@96000000 {'rows': 360, 'missing': 0, 'acc': 0.583, 'mean_n_gen': 9575.864, 'hit_cap': 148, 'evicted_rows': 176, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95619776, 'preempted_rows': 0} {'2-4K': 0.889, '4-8K': 0.767, '8-12K': 0.356, '12-16K': 0.322}
+K3-fp32@96000000 {'rows': 360, 'missing': 0, 'acc': 0.714, 'mean_n_gen': 9000.322, 'hit_cap': 96, 'evicted_rows': 289, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95587424, 'preempted_rows': 0} {'2-4K': 0.978, '4-8K': 0.844, '8-12K': 0.567, '12-16K': 0.467}
+K3-SPK@96000000 {'rows': 360, 'missing': 0, 'acc': 0.694, 'mean_n_gen': 9024.789, 'hit_cap': 108, 'evicted_rows': 165, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95787104, 'preempted_rows': 0} {'2-4K': 0.978, '4-8K': 0.889, '8-12K': 0.422, '12-16K': 0.489}
+K3-S20@96000000 {'rows': 360, 'missing': 0, 'acc': 0.781, 'mean_n_gen': 8625.803, 'hit_cap': 75, 'evicted_rows': 195, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95475904, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.933, '8-12K': 0.622, '12-16K': 0.611}
+K3-S30@96000000 {'rows': 360, 'missing': 0, 'acc': 0.758, 'mean_n_gen': 8804.5, 'hit_cap': 83, 'evicted_rows': 227, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95374016, 'preempted_rows': 0} {'2-4K': 0.978, '4-8K': 0.889, '8-12K': 0.567, '12-16K': 0.6}
+Kmix-fp32@96000000 {'rows': 360, 'missing': 0, 'acc': 0.536, 'mean_n_gen': 10561.811, 'hit_cap': 166, 'evicted_rows': 290, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95751264, 'preempted_rows': 0} {'2-4K': 0.9, '4-8K': 0.722, '8-12K': 0.333, '12-16K': 0.189}
+Kmix-SPK@96000000 {'rows': 360, 'missing': 0, 'acc': 0.65, 'mean_n_gen': 9338.328, 'hit_cap': 123, 'evicted_rows': 164, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95328352, 'preempted_rows': 0} {'2-4K': 0.944, '4-8K': 0.878, '8-12K': 0.411, '12-16K': 0.367}
+Kmix-S20@96000000 {'rows': 360, 'missing': 0, 'acc': 0.65, 'mean_n_gen': 9620.264, 'hit_cap': 123, 'evicted_rows': 189, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95336640, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.833, '8-12K': 0.422, '12-16K': 0.389}
+Kmix-S30@96000000 {'rows': 360, 'missing': 0, 'acc': 0.658, 'mean_n_gen': 9648.753, 'hit_cap': 120, 'evicted_rows': 215, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95423168, 'preempted_rows': 0} {'2-4K': 0.9, '4-8K': 0.844, '8-12K': 0.411, '12-16K': 0.478}
+JNT-JNT@96000000 {'rows': 360, 'missing': 0, 'acc': 0.094, 'mean_n_gen': 15238.969, 'hit_cap': 323, 'evicted_rows': 324, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95920320, 'preempted_rows': 0} {'2-4K': 0.167, '4-8K': 0.167, '8-12K': 0.033, '12-16K': 0.011}
+PK-fp32@128000000 {'rows': 360, 'missing': 0, 'acc': 0.694, 'mean_n_gen': 9170.125, 'hit_cap': 109, 'evicted_rows': 142, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127552608, 'preempted_rows': 0} {'2-4K': 0.922, '4-8K': 0.856, '8-12K': 0.489, '12-16K': 0.511}
+PK-S20@128000000 {'rows': 360, 'missing': 0, 'acc': 0.789, 'mean_n_gen': 8391.781, 'hit_cap': 73, 'evicted_rows': 87, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127768736, 'preempted_rows': 0} {'2-4K': 0.944, '4-8K': 0.933, '8-12K': 0.633, '12-16K': 0.644}
+PK432-fp32@128000000 {'rows': 360, 'missing': 0, 'acc': 0.694, 'mean_n_gen': 8942.561, 'hit_cap': 108, 'evicted_rows': 126, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127552608, 'preempted_rows': 0} {'2-4K': 0.9, '4-8K': 0.856, '8-12K': 0.522, '12-16K': 0.5}
+PK432-SPK@128000000 {'rows': 360, 'missing': 0, 'acc': 0.753, 'mean_n_gen': 8637.736, 'hit_cap': 83, 'evicted_rows': 87, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 128000000, 'preempted_rows': 0} {'2-4K': 0.967, '4-8K': 0.944, '8-12K': 0.589, '12-16K': 0.511}
+PK432-S20@128000000 {'rows': 360, 'missing': 0, 'acc': 0.803, 'mean_n_gen': 8611.778, 'hit_cap': 67, 'evicted_rows': 79, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127768672, 'preempted_rows': 0} {'2-4K': 0.922, '4-8K': 0.911, '8-12K': 0.667, '12-16K': 0.711}
+PK432-S30@128000000 {'rows': 360, 'missing': 0, 'acc': 0.758, 'mean_n_gen': 8699.869, 'hit_cap': 84, 'evicted_rows': 97, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127445696, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.856, '8-12K': 0.689, '12-16K': 0.556}
+K3-fp32@128000000 {'rows': 360, 'missing': 0, 'acc': 0.786, 'mean_n_gen': 8644.997, 'hit_cap': 76, 'evicted_rows': 187, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127999968, 'preempted_rows': 0} {'2-4K': 0.967, '4-8K': 0.956, '8-12K': 0.656, '12-16K': 0.567}
+K3-SPK@128000000 {'rows': 360, 'missing': 0, 'acc': 0.747, 'mean_n_gen': 8675.042, 'hit_cap': 89, 'evicted_rows': 120, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127211552, 'preempted_rows': 0} {'2-4K': 0.989, '4-8K': 0.844, '8-12K': 0.589, '12-16K': 0.567}
+K3-S20@128000000 {'rows': 360, 'missing': 0, 'acc': 0.797, 'mean_n_gen': 8509.061, 'hit_cap': 70, 'evicted_rows': 115, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127999968, 'preempted_rows': 0} {'2-4K': 0.922, '4-8K': 0.911, '8-12K': 0.667, '12-16K': 0.689}
+K3-S30@128000000 {'rows': 360, 'missing': 0, 'acc': 0.794, 'mean_n_gen': 8559.644, 'hit_cap': 72, 'evicted_rows': 132, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127920832, 'preempted_rows': 0} {'2-4K': 0.967, '4-8K': 0.9, '8-12K': 0.656, '12-16K': 0.656}
+Kmix-fp32@128000000 {'rows': 360, 'missing': 0, 'acc': 0.669, 'mean_n_gen': 9775.614, 'hit_cap': 117, 'evicted_rows': 188, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127470688, 'preempted_rows': 0} {'2-4K': 0.911, '4-8K': 0.856, '8-12K': 0.533, '12-16K': 0.378}
+Kmix-SPK@128000000 {'rows': 360, 'missing': 0, 'acc': 0.744, 'mean_n_gen': 8546.15, 'hit_cap': 88, 'evicted_rows': 129, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127989856, 'preempted_rows': 0} {'2-4K': 0.978, '4-8K': 0.922, '8-12K': 0.522, '12-16K': 0.556}
+Kmix-S20@128000000 {'rows': 360, 'missing': 0, 'acc': 0.775, 'mean_n_gen': 8799.036, 'hit_cap': 78, 'evicted_rows': 139, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127621312, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.944, '8-12K': 0.556, '12-16K': 0.644}
+Kmix-S30@128000000 {'rows': 360, 'missing': 0, 'acc': 0.797, 'mean_n_gen': 8590.572, 'hit_cap': 66, 'evicted_rows': 130, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127920832, 'preempted_rows': 0} {'2-4K': 0.944, '4-8K': 0.9, '8-12K': 0.656, '12-16K': 0.689}
+JNT-JNT@128000000 {'rows': 360, 'missing': 0, 'acc': 0.764, 'mean_n_gen': 8839.731, 'hit_cap': 81, 'evicted_rows': 110, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127723648, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.9, '8-12K': 0.578, '12-16K': 0.622}
+PK-fp32@160000000 {'rows': 360, 'missing': 0, 'acc': 0.792, 'mean_n_gen': 8317.186, 'hit_cap': 74, 'evicted_rows': 83, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 160000000, 'preempted_rows': 0} {'2-4K': 0.967, '4-8K': 0.933, '8-12K': 0.622, '12-16K': 0.644}
+PK-S30@160000000 {'rows': 360, 'missing': 0, 'acc': 0.767, 'mean_n_gen': 8901.142, 'hit_cap': 78, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 158580640, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.889, '8-12K': 0.622, '12-16K': 0.6}
+PK432-fp32@160000000 {'rows': 360, 'missing': 0, 'acc': 0.753, 'mean_n_gen': 8780.006, 'hit_cap': 87, 'evicted_rows': 92, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 160000000, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.867, '8-12K': 0.622, '12-16K': 0.589}
+PK432-SPK@160000000 {'rows': 360, 'missing': 0, 'acc': 0.772, 'mean_n_gen': 8504.525, 'hit_cap': 78, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 158838080, 'preempted_rows': 0} {'2-4K': 0.989, '4-8K': 0.933, '8-12K': 0.622, '12-16K': 0.544}
+PK432-S20@160000000 {'rows': 360, 'missing': 0, 'acc': 0.806, 'mean_n_gen': 8734.531, 'hit_cap': 64, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 158608800, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.922, '8-12K': 0.667, '12-16K': 0.7}
+PK432-S30@160000000 {'rows': 360, 'missing': 0, 'acc': 0.814, 'mean_n_gen': 8312.378, 'hit_cap': 63, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 158580640, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.911, '8-12K': 0.689, '12-16K': 0.7}
+K3-fp32@160000000 {'rows': 360, 'missing': 0, 'acc': 0.808, 'mean_n_gen': 8528.214, 'hit_cap': 65, 'evicted_rows': 111, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 159558688, 'preempted_rows': 0} {'2-4K': 0.978, '4-8K': 0.911, '8-12K': 0.711, '12-16K': 0.633}
+K3-SPK@160000000 {'rows': 360, 'missing': 0, 'acc': 0.731, 'mean_n_gen': 8827.756, 'hit_cap': 96, 'evicted_rows': 101, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 159758432, 'preempted_rows': 0} {'2-4K': 0.989, '4-8K': 0.878, '8-12K': 0.578, '12-16K': 0.478}
+K3-S20@160000000 {'rows': 360, 'missing': 0, 'acc': 0.797, 'mean_n_gen': 8576.317, 'hit_cap': 72, 'evicted_rows': 86, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 159447232, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.9, '8-12K': 0.656, '12-16K': 0.7}
+Kmix-fp32@160000000 {'rows': 360, 'missing': 0, 'acc': 0.806, 'mean_n_gen': 8610.961, 'hit_cap': 65, 'evicted_rows': 136, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 159550560, 'preempted_rows': 0} {'2-4K': 0.922, '4-8K': 0.922, '8-12K': 0.722, '12-16K': 0.656}
+Kmix-SPK@160000000 {'rows': 360, 'missing': 0, 'acc': 0.733, 'mean_n_gen': 8642.308, 'hit_cap': 92, 'evicted_rows': 114, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 159324192, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.9, '8-12K': 0.533, '12-16K': 0.544}
+Kmix-S20@160000000 {'rows': 360, 'missing': 0, 'acc': 0.794, 'mean_n_gen': 8581.683, 'hit_cap': 69, 'evicted_rows': 93, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 159999968, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.9, '8-12K': 0.678, '12-16K': 0.667}
+JNT-JNT@160000000 {'rows': 360, 'missing': 0, 'acc': 0.775, 'mean_n_gen': 8627.508, 'hit_cap': 75, 'evicted_rows': 98, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 159760896, 'preempted_rows': 0} {'2-4K': 0.944, '4-8K': 0.878, '8-12K': 0.656, '12-16K': 0.622}
+PK-S20 vs PK-fp32@96000000 13.3 se 2.6 sd 28.5 disc 69 21 {'2-4K': 10.0, '4-8K': 13.3, '8-12K': 18.9, '12-16K': 11.1}
+PK432-fp32 vs PK-fp32@96000000 -4.4 se 2.55 sd 28.0 disc 35 51 {'2-4K': -3.3, '4-8K': -5.6, '8-12K': 1.1, '12-16K': -10.0}
+PK432-SPK vs PK-fp32@96000000 13.9 se 2.45 sd 26.8 disc 65 15 {'2-4K': 13.3, '4-8K': 13.3, '8-12K': 24.4, '12-16K': 4.4}
+PK432-S20 vs PK-fp32@96000000 13.3 se 2.83 sd 31.0 disc 72 24 {'2-4K': 8.9, '4-8K': 6.7, '8-12K': 24.4, '12-16K': 13.3}
+PK432-S30 vs PK-fp32@96000000 5.3 se 3.03 sd 33.2 disc 53 34 {'2-4K': 5.6, '4-8K': 2.2, '8-12K': 13.3, '12-16K': 0.0}
+K3-fp32 vs PK-fp32@96000000 18.3 se 2.67 sd 29.3 disc 79 13 {'2-4K': 14.4, '4-8K': 10.0, '8-12K': 34.4, '12-16K': 14.4}
+K3-SPK vs PK-fp32@96000000 16.4 se 2.7 sd 29.6 disc 82 23 {'2-4K': 14.4, '4-8K': 14.4, '8-12K': 20.0, '12-16K': 16.7}
+K3-S20 vs PK-fp32@96000000 25.0 se 2.65 sd 29.1 disc 97 7 {'2-4K': 12.2, '4-8K': 18.9, '8-12K': 40.0, '12-16K': 28.9}
+K3-S30 vs PK-fp32@96000000 22.8 se 2.56 sd 28.0 disc 89 7 {'2-4K': 14.4, '4-8K': 14.4, '8-12K': 34.4, '12-16K': 27.8}
+Kmix-fp32 vs PK-fp32@96000000 0.6 se 2.76 sd 30.2 disc 42 40 {'2-4K': 6.7, '4-8K': -2.2, '8-12K': 11.1, '12-16K': -13.3}
+Kmix-SPK vs PK-fp32@96000000 11.9 se 2.7 sd 29.6 disc 66 23 {'2-4K': 11.1, '4-8K': 13.3, '8-12K': 18.9, '12-16K': 4.4}
+Kmix-S20 vs PK-fp32@96000000 11.9 se 2.7 sd 29.6 disc 64 21 {'2-4K': 12.2, '4-8K': 8.9, '8-12K': 20.0, '12-16K': 6.7}
+Kmix-S30 vs PK-fp32@96000000 12.8 se 2.68 sd 29.4 disc 68 22 {'2-4K': 6.7, '4-8K': 10.0, '8-12K': 18.9, '12-16K': 15.6}
+JNT-JNT vs PK-fp32@96000000 -43.6 se 3.52 sd 38.6 disc 6 163 {'2-4K': -66.7, '4-8K': -57.8, '8-12K': -18.9, '12-16K': -31.1}
+PK-fp32 vs PK-S20@96000000 -13.3 se 2.6 sd 28.5 disc 21 69 {'2-4K': -10.0, '4-8K': -13.3, '8-12K': -18.9, '12-16K': -11.1}
+PK432-fp32 vs PK-S20@96000000 -17.8 se 2.95 sd 32.3 disc 20 84 {'2-4K': -13.3, '4-8K': -18.9, '8-12K': -17.8, '12-16K': -21.1}
+PK432-SPK vs PK-S20@96000000 0.6 se 2.3 sd 25.2 disc 35 33 {'2-4K': 3.3, '4-8K': 0.0, '8-12K': 5.6, '12-16K': -6.7}
+PK432-S20 vs PK-S20@96000000 -0.0 se 2.62 sd 28.7 disc 38 38 {'2-4K': -1.1, '4-8K': -6.7, '8-12K': 5.6, '12-16K': 2.2}
+PK432-S30 vs PK-S20@96000000 -8.1 se 2.53 sd 27.7 disc 27 56 {'2-4K': -4.4, '4-8K': -11.1, '8-12K': -5.6, '12-16K': -11.1}
+K3-fp32 vs PK-S20@96000000 5.0 se 2.55 sd 27.9 disc 45 27 {'2-4K': 4.4, '4-8K': -3.3, '8-12K': 15.6, '12-16K': 3.3}
+K3-SPK vs PK-S20@96000000 3.1 se 2.59 sd 28.3 disc 43 32 {'2-4K': 4.4, '4-8K': 1.1, '8-12K': 1.1, '12-16K': 5.6}
+K3-S20 vs PK-S20@96000000 11.7 se 2.52 sd 27.6 disc 59 17 {'2-4K': 2.2, '4-8K': 5.6, '8-12K': 21.1, '12-16K': 17.8}
+K3-S30 vs PK-S20@96000000 9.4 se 2.31 sd 25.3 disc 50 16 {'2-4K': 4.4, '4-8K': 1.1, '8-12K': 15.6, '12-16K': 16.7}
+Kmix-fp32 vs PK-S20@96000000 -12.8 se 2.88 sd 31.5 disc 21 67 {'2-4K': -3.3, '4-8K': -15.6, '8-12K': -7.8, '12-16K': -24.4}
+Kmix-SPK vs PK-S20@96000000 -1.4 se 2.48 sd 27.1 disc 30 35 {'2-4K': 1.1, '4-8K': 0.0, '8-12K': 0.0, '12-16K': -6.7}
+Kmix-S20 vs PK-S20@96000000 -1.4 se 2.31 sd 25.3 disc 33 38 {'2-4K': 2.2, '4-8K': -4.4, '8-12K': 1.1, '12-16K': -4.4}
+Kmix-S30 vs PK-S20@96000000 -0.6 se 2.4 sd 26.3 disc 33 35 {'2-4K': -3.3, '4-8K': -3.3, '8-12K': 0.0, '12-16K': 4.4}
+JNT-JNT vs PK-S20@96000000 -56.9 se 3.62 sd 39.7 disc 5 210 {'2-4K': -76.7, '4-8K': -71.1, '8-12K': -37.8, '12-16K': -42.2}
+PK-S20 vs PK-fp32@128000000 9.4 se 2.47 sd 27.1 disc 54 20 {'2-4K': 2.2, '4-8K': 7.8, '8-12K': 14.4, '12-16K': 13.3}
+PK432-fp32 vs PK-fp32@128000000 -0.0 se 2.4 sd 26.3 disc 39 39 {'2-4K': -2.2, '4-8K': 0.0, '8-12K': 3.3, '12-16K': -1.1}
+PK432-SPK vs PK-fp32@128000000 5.8 se 2.11 sd 23.1 disc 45 24 {'2-4K': 4.4, '4-8K': 8.9, '8-12K': 10.0, '12-16K': -0.0}
+PK432-S20 vs PK-fp32@128000000 10.8 se 2.5 sd 27.4 disc 55 16 {'2-4K': 0.0, '4-8K': 5.6, '8-12K': 17.8, '12-16K': 20.0}
+PK432-S30 vs PK-fp32@128000000 6.4 se 2.54 sd 27.8 disc 55 32 {'2-4K': 1.1, '4-8K': 0.0, '8-12K': 20.0, '12-16K': 4.4}
+K3-fp32 vs PK-fp32@128000000 9.2 se 2.12 sd 23.3 disc 52 19 {'2-4K': 4.4, '4-8K': 10.0, '8-12K': 16.7, '12-16K': 5.6}
+K3-SPK vs PK-fp32@128000000 5.3 se 2.76 sd 30.2 disc 51 32 {'2-4K': 6.7, '4-8K': -1.1, '8-12K': 10.0, '12-16K': 5.6}
+K3-S20 vs PK-fp32@128000000 10.3 se 2.49 sd 27.3 disc 57 20 {'2-4K': 0.0, '4-8K': 5.6, '8-12K': 17.8, '12-16K': 17.8}
+K3-S30 vs PK-fp32@128000000 10.0 se 2.48 sd 27.2 disc 53 17 {'2-4K': 4.4, '4-8K': 4.4, '8-12K': 16.7, '12-16K': 14.4}
+Kmix-fp32 vs PK-fp32@128000000 -2.5 se 2.59 sd 28.4 disc 35 44 {'2-4K': -1.1, '4-8K': 0.0, '8-12K': 4.4, '12-16K': -13.3}
+Kmix-SPK vs PK-fp32@128000000 5.0 se 2.32 sd 25.4 disc 42 24 {'2-4K': 5.6, '4-8K': 6.7, '8-12K': 3.3, '12-16K': 4.4}
+Kmix-S20 vs PK-fp32@128000000 8.1 se 2.43 sd 26.6 disc 48 19 {'2-4K': 3.3, '4-8K': 8.9, '8-12K': 6.7, '12-16K': 13.3}
+Kmix-S30 vs PK-fp32@128000000 10.3 se 2.39 sd 26.2 disc 53 16 {'2-4K': 2.2, '4-8K': 4.4, '8-12K': 16.7, '12-16K': 17.8}
+JNT-JNT vs PK-fp32@128000000 6.9 se 2.46 sd 27.0 disc 51 26 {'2-4K': 3.3, '4-8K': 4.4, '8-12K': 8.9, '12-16K': 11.1}
+PK-fp32 vs PK-S20@128000000 -9.4 se 2.47 sd 27.1 disc 20 54 {'2-4K': -2.2, '4-8K': -7.8, '8-12K': -14.4, '12-16K': -13.3}
+PK432-fp32 vs PK-S20@128000000 -9.4 se 2.41 sd 26.4 disc 22 56 {'2-4K': -4.4, '4-8K': -7.8, '8-12K': -11.1, '12-16K': -14.4}
+PK432-SPK vs PK-S20@128000000 -3.6 se 2.19 sd 24.0 disc 24 37 {'2-4K': 2.2, '4-8K': 1.1, '8-12K': -4.4, '12-16K': -13.3}
+PK432-S20 vs PK-S20@128000000 1.4 se 1.99 sd 21.8 disc 27 22 {'2-4K': -2.2, '4-8K': -2.2, '8-12K': 3.3, '12-16K': 6.7}
+PK432-S30 vs PK-S20@128000000 -3.1 se 2.2 sd 24.1 disc 32 43 {'2-4K': -1.1, '4-8K': -7.8, '8-12K': 5.6, '12-16K': -8.9}
+K3-fp32 vs PK-S20@128000000 -0.3 se 2.25 sd 24.6 disc 32 33 {'2-4K': 2.2, '4-8K': 2.2, '8-12K': 2.2, '12-16K': -7.8}
+K3-SPK vs PK-S20@128000000 -4.2 se 2.48 sd 27.2 disc 24 39 {'2-4K': 4.4, '4-8K': -8.9, '8-12K': -4.4, '12-16K': -7.8}
+K3-S20 vs PK-S20@128000000 0.8 se 2.03 sd 22.2 disc 33 30 {'2-4K': -2.2, '4-8K': -2.2, '8-12K': 3.3, '12-16K': 4.4}
+K3-S30 vs PK-S20@128000000 0.6 se 2.01 sd 22.0 disc 26 24 {'2-4K': 2.2, '4-8K': -3.3, '8-12K': 2.2, '12-16K': 1.1}
+Kmix-fp32 vs PK-S20@128000000 -11.9 se 2.61 sd 28.6 disc 17 60 {'2-4K': -3.3, '4-8K': -7.8, '8-12K': -10.0, '12-16K': -26.7}
+Kmix-SPK vs PK-S20@128000000 -4.4 se 2.26 sd 24.8 disc 24 40 {'2-4K': 3.3, '4-8K': -1.1, '8-12K': -11.1, '12-16K': -8.9}
+Kmix-S20 vs PK-S20@128000000 -1.4 se 2.41 sd 26.4 disc 30 35 {'2-4K': 1.1, '4-8K': 1.1, '8-12K': -7.8, '12-16K': 0.0}
+Kmix-S30 vs PK-S20@128000000 0.8 se 2.07 sd 22.6 disc 33 30 {'2-4K': 0.0, '4-8K': -3.3, '8-12K': 2.2, '12-16K': 4.4}
+JNT-JNT vs PK-S20@128000000 -2.5 se 2.13 sd 23.3 disc 22 31 {'2-4K': 1.1, '4-8K': -3.3, '8-12K': -5.6, '12-16K': -2.2}
+PK-S30 vs PK-fp32@160000000 -2.5 se 2.09 sd 22.9 disc 27 36 {'2-4K': -1.1, '4-8K': -4.4, '8-12K': -0.0, '12-16K': -4.4}
+PK432-fp32 vs PK-fp32@160000000 -3.9 se 2.13 sd 23.3 disc 22 36 {'2-4K': -3.3, '4-8K': -6.7, '8-12K': 0.0, '12-16K': -5.6}
+PK432-SPK vs PK-fp32@160000000 -1.9 se 2.28 sd 24.9 disc 26 33 {'2-4K': 2.2, '4-8K': 0.0, '8-12K': 0.0, '12-16K': -10.0}
+PK432-S20 vs PK-fp32@160000000 1.4 se 2.28 sd 25.0 disc 32 27 {'2-4K': -3.3, '4-8K': -1.1, '8-12K': 4.4, '12-16K': 5.6}
+PK432-S30 vs PK-fp32@160000000 2.2 se 1.84 sd 20.1 disc 31 23 {'2-4K': -1.1, '4-8K': -2.2, '8-12K': 6.7, '12-16K': 5.6}
+K3-fp32 vs PK-fp32@160000000 1.7 se 1.67 sd 18.3 disc 28 22 {'2-4K': 1.1, '4-8K': -2.2, '8-12K': 8.9, '12-16K': -1.1}
+K3-SPK vs PK-fp32@160000000 -6.1 se 2.68 sd 29.3 disc 24 46 {'2-4K': 2.2, '4-8K': -5.6, '8-12K': -4.4, '12-16K': -16.7}
+K3-S20 vs PK-fp32@160000000 0.6 se 2.27 sd 24.8 disc 32 30 {'2-4K': -3.3, '4-8K': -3.3, '8-12K': 3.3, '12-16K': 5.6}
+Kmix-fp32 vs PK-fp32@160000000 1.4 se 2.28 sd 25.0 disc 34 29 {'2-4K': -4.4, '4-8K': -1.1, '8-12K': 10.0, '12-16K': 1.1}
+Kmix-SPK vs PK-fp32@160000000 -5.8 se 2.48 sd 27.2 disc 26 47 {'2-4K': -1.1, '4-8K': -3.3, '8-12K': -8.9, '12-16K': -10.0}
+Kmix-S20 vs PK-fp32@160000000 0.3 se 2.32 sd 25.4 disc 32 31 {'2-4K': -3.3, '4-8K': -3.3, '8-12K': 5.6, '12-16K': 2.2}
+JNT-JNT vs PK-fp32@160000000 -1.7 se 2.39 sd 26.2 disc 29 35 {'2-4K': -2.2, '4-8K': -5.6, '8-12K': 3.3, '12-16K': -2.2}
+PK-fp32 vs PK-S30@160000000 2.5 se 2.09 sd 22.9 disc 36 27 {'2-4K': 1.1, '4-8K': 4.4, '8-12K': 0.0, '12-16K': 4.4}
+PK432-fp32 vs PK-S30@160000000 -1.4 se 2.17 sd 23.8 disc 33 38 {'2-4K': -2.2, '4-8K': -2.2, '8-12K': 0.0, '12-16K': -1.1}
+PK432-SPK vs PK-S30@160000000 0.6 se 2.27 sd 24.8 disc 31 29 {'2-4K': 3.3, '4-8K': 4.4, '8-12K': 0.0, '12-16K': -5.6}
+PK432-S20 vs PK-S30@160000000 3.9 se 2.27 sd 24.9 disc 43 29 {'2-4K': -2.2, '4-8K': 3.3, '8-12K': 4.4, '12-16K': 10.0}
+PK432-S30 vs PK-S30@160000000 4.7 se 2.17 sd 23.8 disc 42 25 {'2-4K': 0.0, '4-8K': 2.2, '8-12K': 6.7, '12-16K': 10.0}
+K3-fp32 vs PK-S30@160000000 4.2 se 1.99 sd 21.8 disc 36 21 {'2-4K': 2.2, '4-8K': 2.2, '8-12K': 8.9, '12-16K': 3.3}
+K3-SPK vs PK-S30@160000000 -3.6 se 2.76 sd 30.2 disc 32 45 {'2-4K': 3.3, '4-8K': -1.1, '8-12K': -4.4, '12-16K': -12.2}
+K3-S20 vs PK-S30@160000000 3.1 se 2.2 sd 24.1 disc 41 30 {'2-4K': -2.2, '4-8K': 1.1, '8-12K': 3.3, '12-16K': 10.0}
+Kmix-fp32 vs PK-S30@160000000 3.9 se 2.27 sd 24.9 disc 42 28 {'2-4K': -3.3, '4-8K': 3.3, '8-12K': 10.0, '12-16K': 5.6}
+Kmix-SPK vs PK-S30@160000000 -3.3 se 2.66 sd 29.1 disc 34 46 {'2-4K': 0.0, '4-8K': 1.1, '8-12K': -8.9, '12-16K': -5.6}
+Kmix-S20 vs PK-S30@160000000 2.8 se 2.11 sd 23.1 disc 37 27 {'2-4K': -2.2, '4-8K': 1.1, '8-12K': 5.6, '12-16K': 6.7}
+JNT-JNT vs PK-S30@160000000 0.8 se 2.07 sd 22.6 disc 35 32 {'2-4K': -1.1, '4-8K': -1.1, '8-12K': 3.3, '12-16K': 2.2}
+96000000|2-4K K3-fp32 97.8 vs K3-SPK margin 0.0 se 2.3
+96000000|4-8K K3-S20 93.3 vs K3-S30 margin 4.4 se 4.4
+96000000|8-12K K3-S20 62.2 vs K3-fp32 margin 5.6 se 5.3
+96000000|12-16K K3-S20 61.1 vs K3-S30 margin 1.1 se 4.4
+96000000|all K3-S20 78.1 vs K3-S30 margin 2.2 se 2.2
+128000000|2-4K K3-SPK 98.9 vs Kmix-SPK margin 1.1 se 1.9
+128000000|4-8K K3-fp32 95.6 vs PK432-SPK margin 1.1 se 1.9
+128000000|8-12K PK432-S30 68.9 vs PK432-S20 margin 2.2 se 3.5
+128000000|12-16K PK432-S20 71.1 vs K3-S20 margin 2.2 se 3.2
+128000000|all PK432-S20 80.3 vs K3-S20 margin 0.6 se 1.8
+160000000|2-4K PK432-SPK 98.9 vs K3-SPK margin 0.0 se 1.6
+160000000|4-8K PK-fp32 93.3 vs PK432-SPK margin -0.0 se 3.6
+160000000|8-12K Kmix-fp32 72.2 vs K3-fp32 margin 1.1 se 4.4
+160000000|12-16K PK432-S20 70.0 vs PK432-S30 margin 0.0 se 6.0
+160000000|all PK432-S30 81.4 vs K3-fp32 margin 0.6 se 1.9
+{'JNT-JNT': {'min': 1543, 'max': 1823, 'mean': 1713, 'jobs': 3}, 'K3-S20': {'min': 1499, 'max': 1527, 'mean': 1512, 'jobs': 3}, 'K3-S30': {'min': 1320, 'max': 1348, 'mean': 1334, 'jobs': 2}, 'K3-SPK': {'min': 1798, 'max': 1851, 'mean': 1823, 'jobs': 3}, 'K3-fp32': {'min': 2881, 'max': 3166, 'mean': 2987, 'jobs': 3}, 'Kmix-S20': {'min': 1486, 'max': 1545, 'mean': 1509, 'jobs': 3}, 'Kmix-S30': {'min': 1286, 'max': 1311, 'mean': 1298, 'jobs': 2}, 'Kmix-SPK': {'min': 1753, 'max': 1812, 'mean': 1776, 'jobs': 3}, 'Kmix-fp32': {'min': 2730, 'max': 3044, 'mean': 2884, 'jobs': 3}, 'PK-S20': {'min': 1444, 'max': 1490, 'mean': 1467, 'jobs': 2}, 'PK-fp32': {'min': 2712, 'max': 2892, 'mean': 2826, 'jobs': 3}, 'PK432-S20': {'min': 1433, 'max': 1592, 'mean': 1504, 'jobs': 3}, 'PK432-S30': {'min': 1237, 'max': 1341, 'mean': 1277, 'jobs': 3}, 'PK432-SPK': {'min': 1660, 'max': 1867, 'mean': 1794, 'jobs': 3}, 'PK432-fp32': {'min': 2551, 'max': 2775, 'mean': 2664, 'jobs': 3}, 'PK-S30': {'min': 1354, 'max': 1354, 'mean': 1354, 'jobs': 1}}

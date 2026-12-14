@@ -61,7 +61,8 @@ def _flush(s, sl, groups):
     W, dev = EF.W, s.dev
     for (i, wk, wv, T, n), lst in groups.items():
         Ly = sl.cache.layers[i]; nkv, D = Ly.nkv, Ly.D
-        rows = torch.tensor([r for r, _ in lst], device=dev); d0 = torch.tensor([d for _, d in lst], device=dev)
+        rd = torch.tensor([[r for r, _ in lst], [d for _, d in lst]], dtype=torch.long).pin_memory().to(dev, non_blocking=True)   # no host sync: the CPU runs ahead of the decode graph
+        rows, d0 = rd[0], rd[1]
         pos = (d0[:, None] + _ar(n, dev)[None, :]) % W                          # [B, n]
         Xk = Ly.wk[rows[:, None], :, pos].permute(0, 2, 1, 3); Xv = Ly.wv[rows[:, None], :, pos].permute(0, 2, 1, 3)   # [B, nkv, n, D]
         ph = getattr(Ly, 'ph', None)

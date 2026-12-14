@@ -129,3 +129,9 @@
 [fin1d] 12-15 02:53:35 workers_finished 2/3 acc_running 0 pu_files 18
 [fin1d] 12-15 02:55:35 workers_finished 2/3 acc_running 0 pu_files 18
 [fin1d] 12-15 02:57:36 workers_finished 2/3 acc_running 0 pu_files 18
+[fin1d] 12-15 02:59:36 workers_finished 2/3 acc_running 0 pu_files 18
+[fin1d] 12-15 03:01:36 workers_finished 3/3 acc_running 0 pu_files 19
+final121d done: 43 cells, 167 table lines
+S20 / S30 cells: p1d rows only (grid1d, dead-slot reclaim). Other cells: p1 (JNT-JNT@96: p1c). E-0118 p5 best state plan (same 120 items x 3 seeds): S20@96 67.5, S20@128 79.4, S30@160 83.1.
+p1d GPU-h (sum of d-* job start..end in jobs_gs15.jsonl, gs15 RTX PRO 6000): 13.40 h over 23 jobs (0 with rc != 0).
+[fin1d] final done Tue Dec 15 03:02:42 KST 2026

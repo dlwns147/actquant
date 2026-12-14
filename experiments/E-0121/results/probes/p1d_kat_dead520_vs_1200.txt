@@ -1,0 +1,1 @@
+old rows 360 new rows 360 in both 360 gen_ids bit-equal 360  differing 0
