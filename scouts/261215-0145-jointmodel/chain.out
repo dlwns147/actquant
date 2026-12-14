@@ -1,2 +1,7 @@
 searches +5, refs 14, papers 14 -> map 439 rows
 recurrent state; kv cache; quantization error model; error propagation; bit allocation: 107 papers, newest 2026-12, 40 searches -> scouts/261215-0145-jointmodel/literature.md
+searches +3, refs 8, papers 4 -> map 442 rows
+searches +2, refs 4, papers 2 -> map 442 rows
+searches +4, refs 8, papers 4 -> map 442 rows
+searches +2, refs 3, papers 2 -> map 442 rows
+ended 01:46: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261215-0145-jointmodel

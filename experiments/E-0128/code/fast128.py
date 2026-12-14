@@ -166,16 +166,16 @@ class SegGDN:
             if fill is not None: y = torch.where(valid.view(N, Tp, *[1] * (y.dim() - 2)), y, torch.full_like(y, fill))
             return y
         qp, kp, vp = pad(q), pad(k), pad(v); gp = pad(g, 0.0); bp = pad(beta, 0.0)
-        st = initial_state.clone() if initial_state is not None else torch.zeros(N, v.shape[2], v.shape[3], k.shape[3], dtype=torch.float32, device=q.device)
-        assert st.shape[0] == N and st.dtype == torch.float32 and st.is_contiguous(), (st.shape, st.dtype)
-        ridx = torch.arange(N, dtype=torch.int32, device=q.device); outs = []
+        st = torch.zeros(N + 1, v.shape[2], v.shape[3], k.shape[3], dtype=torch.float32, device=q.device)       # row 0 = vLLM's null slot (fq125 kernels skip slot <= 0)
+        if initial_state is not None: st[1:] = initial_state
+        ridx = torch.arange(1, N + 1, dtype=torch.int32, device=q.device); outs = []
         T0 = ns * C
         for s in range(ns):
             sl = slice(s * C, (s + 1) * C)
-            o, st = self.fla(q=qp[:, sl].contiguous(), k=kp[:, sl].contiguous(), v=vp[:, sl].contiguous(), g=gp[:, sl].contiguous(), beta=bp[:, sl].contiguous(), initial_state=st,
+            o, sn = self.fla(q=qp[:, sl].contiguous(), k=kp[:, sl].contiguous(), v=vp[:, sl].contiguous(), g=gp[:, sl].contiguous(), beta=bp[:, sl].contiguous(), initial_state=st[1:].contiguous(),
                              output_final_state=True, cu_seqlens=None, use_qk_l2norm_in_kernel=use_qk_l2norm_in_kernel)
-            outs.append(o)
-            st = st.contiguous(); fq125.apply_prefill(st, ridx, j)                         # chunk-boundary fake quant (GGA, empty PW queue)
+            outs.append(o); st[1:] = sn
+            fq125.apply_prefill(st, ridx, j)                         # chunk-boundary fake quant (GGA, empty PW queue)
             ST['stats']['gdn_seg'] += 1
         if Wt > 0:                                                                          # token level = decode semantics (GGA + PW queue every token, fq125 fused kernel)
             if ns == 0: fq125.apply_prefill(st, ridx, j)
@@ -186,7 +186,7 @@ class SegGDN:
             outs.append(ot.transpose(0, 1))
         o = torch.cat(outs, 1)                                                              # [N, Tp, H, V]
         flat = torch.cat([o[i, Tp - lens[i]:] for i in range(N)], 0).unsqueeze(0)
-        return flat, st
+        return flat, st[1:]
 
 
 def patch_gdn(model):

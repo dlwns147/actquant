@@ -18,3 +18,16 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 [e98t] 200s calls 1566 live 448 pool 45 tok 702035 rate 5366 tok/s prefill 467 (42s) tiers {448: 1566} peak 76.5 GiB
 [e98t] 230s calls 1919 live 448 pool 40 tok 860184 rate 5261 tok/s prefill 472 (43s) tiers {448: 1919} peak 76.5 GiB
 [e98t] 260s calls 2259 live 448 pool 33 tok 1012511 rate 5066 tok/s prefill 479 (44s) tiers {448: 2259} peak 76.5 GiB
+[e98t] 290s calls 2595 live 448 pool 28 tok 1163044 rate 5016 tok/s prefill 484 (44s) tiers {448: 2595} peak 76.5 GiB
+[e98t] 320s calls 2917 live 448 pool 22 tok 1307306 rate 4800 tok/s prefill 490 (45s) tiers {448: 2917} peak 76.5 GiB
+[e98t] 350s calls 3234 live 448 pool 14 tok 1449330 rate 4726 tok/s prefill 498 (45s) tiers {448: 3234} peak 76.5 GiB
+[e98t] 380s calls 3541 live 448 pool 8 tok 1586872 rate 4578 tok/s prefill 504 (46s) tiers {448: 3541} peak 76.5 GiB
+[e98t] 410s calls 3844 live 446 pool 0 tok 1722576 rate 4515 tok/s prefill 512 (47s) tiers {448: 3844} peak 76.5 GiB
+[e98t] 440s calls 4148 live 438 pool 0 tok 1857166 rate 4479 tok/s prefill 512 (47s) tiers {448: 4148} peak 76.5 GiB
+[e98t] 470s calls 4445 live 433 pool 0 tok 1986494 rate 4303 tok/s prefill 512 (47s) tiers {448: 4445} peak 76.5 GiB
+[e98t] 500s calls 4741 live 423 pool 0 tok 2112849 rate 4199 tok/s prefill 512 (47s) tiers {448: 4741} peak 76.5 GiB
+[e98t] 530s calls 5032 live 413 pool 0 tok 2234449 rate 4045 tok/s prefill 512 (47s) tiers {448: 5032} peak 76.5 GiB
+[e98t] 560s calls 5318 live 400 pool 0 tok 2350911 rate 3875 tok/s prefill 512 (47s) tiers {448: 5318} peak 76.5 GiB
+[e98t] 590s calls 5604 live 393 pool 0 tok 2463843 rate 3760 tok/s prefill 512 (47s) tiers {448: 5604} peak 76.5 GiB
+[p98u-K3S20_snc] finished 600s 2499907 tok 4166 tok/s MF 448 B 448 peak 76.5 GiB
+EXIT 0 1797266750
