@@ -1,0 +1,6 @@
+# E-0128 p3f — propagation-aware DP with v1 costs (D-107) + p3c fact probe (formula vs measured)
+Read experiments/E-0128/prereg.md (p3c, p3d bullets) and report.md "## probe p3b", "p3d". Inputs: results/costs_v1.npz (513 unit costs, fast128 token-level), abar (p3d), dpprop128.
+1. p3c fact probe (CPU): fit the closed-form costs c_h(c,T) = F_h[σ²(1−ā^{2T})/(1−ā²) + μ²((1−ā^T)/(1−ā))²] and c_l(b,T) = F_l D_l(b) ρ_l(T) to the measured unit costs; report rank correlation per component, residuals, and whether the formula predicts the measured 34 front points better than the additive sum (p3b: Spearman 0.9976, measured up to 1.7x above predicted at the cheap end).
+2. p3d (D-107): implement the accumulated-error DP state (non-additive objective: depth gain on incoming error, state steady-state accumulation, KV x state cross term), solve, and compare its front with the additive v1 front: which plans change at 96/128/160/192 MB @16K (96 @8K).
+3. Measure only the changed picks with fast128 token-level (GPU 1 when free, fresh-free check; never 0, 2-7 while p3e owns 0/5; <= 1 GPU-h). If a propagation pick beats the additive pick on measured JSD at a cap, queue it into p3e's accuracy list (write it to experiments/E-0128/results/p3f_picks.json; p3e reads it).
+4. Korean section "probe p3f". D-108: no decode replay.
