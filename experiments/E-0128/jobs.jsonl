@@ -135,3 +135,15 @@
 {"run_id": "E-0128-p2u-slurm-twins", "event": "cancelled", "note": "scancel 1785261-1785265 pending; full128 running on gs15 GPU 2"}
 {"run_id": "E-0128-p2u-chain", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2", "cmd": "chain: full32, s40_8, s40_16, s40_128_32 sequentially after full128 (GPU 4 not used: p3g still running)", "eta": "~3 h"}
 {"run_id": "E-0128-p2u-chain", "event": "eta", "eta": "2026-12-15T10:30", "note": "gs15 GPU 2 chain full128 -> full32 -> s40_8 -> s40_16 -> s40_128_32; then exec p2u-ana (ana_p2s.py)"}
+{"run_id": "E-0128-p3b-acc-g0", "event": "end", "status": "done", "note": "workers exited; completeness checked by p3h"}
+{"run_id": "E-0128-p3b-acc-g5", "event": "end", "status": "done", "note": "workers exited; completeness checked by p3h"}
+{"run_id": "E-0128-p2s-s128", "event": "eta", "eta": "2026-12-15T09:30"}
+{"run_id": "E-0128-p2s-s32", "event": "eta", "eta": "2026-12-15T09:30"}
+{"run_id": "E-0128-p2s-s8-sub40", "event": "eta", "eta": "2026-12-15T09:30"}
+{"run_id": "E-0128-p2s-s16-sub40", "event": "eta", "eta": "2026-12-15T09:30"}
+{"run_id": "E-0128-p2s-s40-small", "event": "eta", "eta": "2026-12-15T09:30"}
+{"run_id": "E-0128-p3e-workers", "event": "end", "status": "done", "note": "workers exited; completeness checked by p3h"}
+{"run_id": "E-0128-p3f", "event": "eta", "eta": "2026-12-15T09:30"}
+{"run_id": "E-0128-p2u-full128", "event": "eta", "eta": "2026-12-15T10:30"}
+{"run_id": "E-0128-p2u-slurm-twins", "event": "end", "status": "cancelled", "note": "Slurm 1785261-65 scancelled by p2u"}
+{"run_id": "E-0128-p2u-chain", "event": "eta", "eta": "2026-12-15T10:30"}

@@ -1,1 +1,1 @@
-{"picks": [], "status": "none: no propagation pick measured (GPU 1 not free; CPU model gives no supported change)", "date": "2026-12-15"}
+{"picks": [], "status": "none (p3g, 12-15): 3 caps where the cross-term DP differs from the additive pick (96/8K, 128, 160) measured WORSE with fast128 tok16 (2.44e-4 vs 1.73e-4; 7.09e-4 vs 4.84e-4; 1.88e-4 vs 1.77e-4); cap 192 identical; no propagation pick supported", "date": "2026-12-15"}

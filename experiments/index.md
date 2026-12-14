@@ -121,7 +121,7 @@
 - E-0119 · - · E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state carry a generated operand after… · ESTIMAND MISSING
 - E-0120 · - · E-0120 — PARK check (breadth K2): does a KV-read error written into the fp32 GDN state persist afte… · ESTIMAND MISSING
 - E-0121 · - · E-0121 — KV {4,3,2} + mixed-precision KV x state plan surface (probe container, no verdict) · ESTIMAND MISSING
-- E-0122 — long-JSD score on non-benchmark traces: p2 done — 32/41 cells; new-trace last512 vs p6 rho +0.970, vs accuracy −0.945 (= p6); pos8-16K argmin = accuracy argmax 6/7 caps; 30 traces enough for pooled rho (old trace-replay protocol, D-108)
+- E-0122 · running · E-0122 — does the long-horizon JSD score transfer to non-benchmark traces? (probe container, no ver… · ESTIMAND MISSING
 - E-0123 · - · E-0123 — PARK feasibility check for batch 261214-1800-method K2 (state rebuild at the first forced … · ESTIMAND MISSING
 - E-0124 · - · E-0124 — joint KV x state plan search per cap (probe container, no verdict) · ESTIMAND MISSING
 - E-0125 · - · E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and the cheapest exact sp… · ESTIMAND MISSING
