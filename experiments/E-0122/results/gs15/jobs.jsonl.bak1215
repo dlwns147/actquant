@@ -1,0 +1,59 @@
+{"run_id": "E-0122-p1-gen-s0", "event": "submitted", "pid": 1201740, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0122-p1-gen-s0", "event": "end", "status": "failed", "rc": 2, "start": 1797241608, "end": 1797241608}
+{"run_id": "E-0122-p1-gen-s1", "event": "submitted", "pid": 1201762, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0122-p1-gen-s1", "event": "end", "status": "failed", "rc": 2, "start": 1797241608, "end": 1797241608}
+{"run_id": "E-0122-p1-gen-s2", "event": "submitted", "pid": 1201784, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-gen-s2", "event": "end", "status": "failed", "rc": 2, "start": 1797241608, "end": 1797241608}
+{"run_id": "E-0122-p1-gen-s3", "event": "submitted", "pid": 1201806, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0122-p1-gen-s3", "event": "end", "status": "failed", "rc": 2, "start": 1797241609, "end": 1797241609}
+{"run_id": "E-0122-p1-gen-s4", "event": "submitted", "pid": 1201828, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0122-p1-gen-s4", "event": "end", "status": "failed", "rc": 2, "start": 1797241610, "end": 1797241610}
+{"run_id": "E-0122-p1-gen-s5", "event": "submitted", "pid": 1201850, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0122-p1-gen-s5", "event": "end", "status": "failed", "rc": 2, "start": 1797241610, "end": 1797241610}
+{"run_id": "E-0122-p1-gen2-s0", "event": "submitted", "pid": 1205817, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0122-p1-gen2-s1", "event": "submitted", "pid": 1205901, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0122-p1-gen2-s2", "event": "submitted", "pid": 1205921, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-gen2-s3", "event": "submitted", "pid": 1206005, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0122-p1-gen2-s4", "event": "submitted", "pid": 1206091, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0122-p1-gen2-s5", "event": "submitted", "pid": 1206240, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0122-p1-gen2-s0", "event": "end", "status": "failed", "rc": 1, "start": 1797241763, "end": 1797241772}
+{"run_id": "E-0122-p1-gen2-s1", "event": "end", "status": "failed", "rc": 1, "start": 1797241763, "end": 1797241774}
+{"run_id": "E-0122-p1-gen2-s2", "event": "end", "status": "failed", "rc": 1, "start": 1797241764, "end": 1797241774}
+{"run_id": "E-0122-p1-gen2-s3", "event": "end", "status": "failed", "rc": 1, "start": 1797241764, "end": 1797241774}
+{"run_id": "E-0122-p1-gen2-s4", "event": "end", "status": "failed", "rc": 1, "start": 1797241764, "end": 1797241775}
+{"run_id": "E-0122-p1-gen2-s5", "event": "end", "status": "failed", "rc": 1, "start": 1797241765, "end": 1797241775}
+{"run_id": "E-0122-p1-gen3-s0", "event": "submitted", "pid": 1212979, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0122-p1-gen3-s1", "event": "submitted", "pid": 1213121, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0122-p1-gen3-s1", "event": "end", "status": "failed", "rc": 1, "start": 1797247073, "end": 1797247112}
+{"run_id": "E-0122-p1-gen4-s0", "event": "submitted", "pid": 1220820, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0122-p1-gen4-s1", "event": "submitted", "pid": 1220904, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0122-p1-gen3-s0", "event": "end", "status": "cancelled", "start": 1797247072, "end": 1797248820}
+{"run_id": "E-0122-p1-gen4-s2", "event": "submitted", "pid": 1221501, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0122-p1-gen4-s0", "event": "end", "status": "done", "rc": 0, "start": 1797252216, "end": 1797252675}
+{"run_id": "E-0122-p1-gen4-s3", "event": "submitted", "pid": 1221871, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0122-p1-gen4-s1", "event": "end", "status": "done", "rc": 0, "start": 1797252217, "end": 1797253213}
+{"run_id": "E-0122-p1-gen4-s2", "event": "end", "status": "done", "rc": 0, "start": 1797252310, "end": 1797253300}
+{"run_id": "E-0122-p1-gen4-s3", "event": "end", "status": "done", "rc": 0, "start": 1797252734, "end": 1797253766}
+{"run_id": "E-0122-p1-gen4-s4", "event": "submitted", "pid": 1269478, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-gen4-s5", "event": "submitted", "pid": 1269562, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0122-p1-gen4-s5", "event": "end", "status": "done", "rc": 0, "start": 1797270020, "end": 1797270947}
+{"run_id": "E-0122-p1-gen4-s4", "event": "end", "status": "done", "rc": 0, "start": 1797270019, "end": 1797270974}
+{"run_id": "E-0122-p1-smoke", "event": "submitted", "pid": 1272615, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-smoke", "event": "end", "status": "done", "rc": 0, "start": 1797271010, "end": 1797271258}
+{"run_id": "E-0122-p1-teacher", "event": "submitted", "pid": 1275360, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-PK-m80", "event": "submitted", "pid": 1275446, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0122-p1-PK-m80", "event": "end", "status": "failed", "rc": 1, "start": 1797271324, "end": 1797271334}
+{"run_id": "E-0122-p1-PK-m96", "event": "submitted", "pid": 1276377, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0122-p1-PK-m96", "event": "end", "status": "failed", "rc": 1, "start": 1797271446, "end": 1797271456}
+{"run_id": "E-0122-p1-PK-m112", "event": "submitted", "pid": 1276958, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0122-p1-PK-m112", "event": "end", "status": "failed", "rc": 1, "start": 1797271568, "end": 1797271578}
+{"run_id": "E-0122-p1-PK-m128", "event": "submitted", "pid": 1277179, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0122-p1-PK-m128", "event": "end", "status": "failed", "rc": 1, "start": 1797271689, "end": 1797271700}
+{"run_id": "E-0122-p1-teacher", "event": "end", "status": "done", "rc": 0, "start": 1797271322, "end": 1797271810}
+{"run_id": "E-0122-p1-PK-m144", "event": "submitted", "pid": 1277565, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0122-p1-PK-m160", "event": "submitted", "pid": 1277902, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-PK-m144", "event": "end", "status": "done", "rc": 0, "start": 1797271810, "end": 1797272382}
+{"run_id": "E-0122-p1-PK-m160", "event": "end", "status": "done", "rc": 0, "start": 1797271871, "end": 1797272410}
+{"run_id": "E-0122-p1-PK-m192", "event": "submitted", "pid": 1279747, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0122-p1-ALL16-m128", "event": "submitted", "pid": 1279831, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-ALL16-m160", "event": "submitted", "pid": 1279915, "host": "163f1ef530de", "gpu": 4}

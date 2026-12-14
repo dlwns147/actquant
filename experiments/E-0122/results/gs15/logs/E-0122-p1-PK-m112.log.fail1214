@@ -1,0 +1,18 @@
+START 1797271568 163f1ef530de GPUS=4
+[vllm113] patched TritonAttentionImpl bits 2 scorer snap lut (7007, 5117)
+[vllm118] arm PK PK {"bits": [8, 4, 2], "T": {"0": [1664, 2816, 5504], "1": [1664, 2816, 5504], "2": [1664, 2816, 5504], "3": [1664, 2816, 5504], "4": [1664, 2816, 5504], "5": [1664, 2816, 5504], "6": [1664, 2816, 5504], lut (7034, 5117)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0122/code/jsd122.py", line 66, in <module>
+    tf = torch.load(a.teacher_file, map_location='cpu', weights_only=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/venvs/vllm/lib/python3.12/site-packages/torch/serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/venvs/vllm/lib/python3.12/site-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/venvs/vllm/lib/python3.12/site-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'p1/gs15/teacher_A0.pt'
+EXIT 1 1797271578

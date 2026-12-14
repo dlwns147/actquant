@@ -1,5 +1,9 @@
 # Findings digests (newest first)
 
+## 2026-12-15 07:1x
+- E-0122 p2 (32/41 cells, unaudited; old trace-replay protocol): the long-horizon JSD score transfers to non-benchmark traces — rho +0.970 vs the MATH-trace score and −0.945 vs accuracy (same as on MATH traces); window 8-16K picks the accuracy-best cell in 6/7 caps; 30 traces suffice for the pooled rank. Matters: a search score can be calibrated without benchmark data (D-005); the no-decode replacement (fast128 / strided) must now match this.
+- E-0126 p7: serving throughput K2S5 5,254 / JK128L16 3,672 tok/s after batched refill prefill; remaining gap needs new attention and state-codec kernels (p8 running).
+
 ## 2026-12-15 05:4x
 - Correction (E-0128 p3e audit of records): E-0121 K3-S30 @160 MB 98.0% is a partial file (98 rows, 43 easy items); every "vs best cell" at 160 MB in E-0124 p2 (−13.3) and p3b (−10.5) is invalid. 96/128 unaffected.
 - E-0128 p3b (dev, unaudited): additive v1 unit costs predict measured plan JSD rank almost exactly (Spearman 0.998 on 34 front points); measured JSD is a superlinear but monotone function of the sum (p3f: exponent 1.15), and depth weights do not beat a constant — so far no evidence that a propagation-aware DP would pick different plans (cross terms untested). Matters: D-107 — the non-additive model has not yet shown a decision it changes.

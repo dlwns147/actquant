@@ -1,0 +1,10 @@
+START 1797241764 163f1ef530de GPUS=5
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0122/code/gen122.py", line 54, in <module>
+    s = 'pz'; ids = tok(template(tok, x), add_special_tokens=False).input_ids
+                        ^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e108_code/code/tasks_tmpl.py", line 3, in template
+    return tok.apply_chat_template(x['messages'], tokenize=False, add_generation_prompt=True, enable_thinking=x['think']) + x['prefix']
+                                   ~^^^^^^^^^^^^
+KeyError: 'messages'
+EXIT 1 1797241775
