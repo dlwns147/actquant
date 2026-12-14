@@ -11,6 +11,10 @@ survives them and is among your strongest (say `lead L<n>` in `first_pass`); oth
 `L<n>: dropped - <the specific reason>`. Every lead gets one of the two answers. Your first-pass entries are not
 displaced by a lead because it came from the PI.
 
+**Earlier batches on these areas.** When `stage2/prior_dispositions.md` is there, it holds the dispositions of the
+last batches on the same areas: each candidate, both gates' verdicts and why it died. Do not propose one of them again
+in other words; a gap that revisits one names it and the measured fact that changed since.
+
 **Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
 association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the

@@ -70,7 +70,23 @@ cxok() { grep -q '^```' "$1" 2>/dev/null && return 0; echo "Codex call failed (n
 # the full-run audit of a verdict whose analysis code is new. The old
 # engine measured one astra call at ~10x the plan-window share of one sol call (reference/engine/rloop/models.py).
 cxm() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
-cxmr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
+# big <prev.jsonl>: refuse to resume a Codex thread whose last call already read over 1.5M input tokens: each resume
+# re-reads the whole thread (12-14: a launch recheck chain grew 0.4M -> 3.0M per call, re-gates 0.8M -> 3.0M). Start a
+# fresh call on a new packet (the diff, the open issues) instead.
+big() { python3 - "$1" <<'PY' || { echo "resume refused: $1 already read over 1.5M input tokens; start a fresh call on a new packet (what changed + the open issues)" >&2; return 1; }
+import json, sys
+n = 0
+for ln in open(sys.argv[1], errors="ignore"):
+    try:
+        x = json.loads(ln)
+    except ValueError:
+        continue
+    if isinstance(x, dict) and x.get("type") == "turn.completed":
+        n += int((x.get("usage") or {}).get("input_tokens", 0))
+sys.exit(1 if n > 1_500_000 else 0)
+PY
+}
+cxmr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.2-sol -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 # cls / clsr: the Claude read-only call on Sonnet (scout repairs, frontier reader); cl / clr stay Opus (scouts, gates)
@@ -86,11 +102,11 @@ cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMP
 clr() { sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
   FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." --resume "$sid" --model "${CL_MODEL:-opus}" --effort medium \
   $RO < /dev/null > "$3") && cresult "$3" "$2"; }
-cxr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
+cxr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.3-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 # cxlr: resume a finished Codex call light (effort low, no search): re-checks that only need what changed
-cxlr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"disabled\" \
+cxlr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"disabled\" \
   -m gpt-6.2-sol -c model_reasoning_effort=low -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-recheck/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 
@@ -101,10 +117,10 @@ cxlr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(jso
 # at once; when the machine is busy the call waits for a slot in the background (its .err says so).
 ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   [ "$M" = haiku ] && M=sonnet && X=low          # no-code calls: Sonnet at low effort (user 12-12: not Haiku)
-  # Opus only with the brief's reason line (PROCESS step 5: new code no test can check, or the same failure twice /
+  # Opus only with the brief's reason line (PROCESS step 5: `untestable:` new code no test can check, or the same failure twice /
   # an audit logic finding); otherwise Sonnet (12-12: 98 of 170 executor calls ran on Opus, 4x Sonnet's cost).
-  if [ "$M" = opus ] && ! grep -qiE '^\W*Executor: *opus *[—-]+ *(new code|same failure|audit finding)' "$D/calls/exec_$2.PROMPT.md" 2>/dev/null; then
-    echo "ex: no 'Executor: opus — new code ... | same failure ... | audit finding ...' line in the brief: running sonnet" >&2; M=sonnet; fi
+  if [ "$M" = opus ] && ! grep -qiE '^\W*Executor: *opus *[—-]+ *(untestable:|same failure|audit finding)' "$D/calls/exec_$2.PROMPT.md" 2>/dev/null; then
+    echo "ex: no 'Executor: opus — untestable: <why no test can check it> | same failure ... | audit finding ...' line in the brief: running sonnet (code a test checks is the Sonnet tier)" >&2; M=sonnet; fi
   case "$2" in p[0-9]*) ;; *) python3 "$(dirname "$SLOTS")/packet.py" --lock-ok "$D" || return 1;; esac   # runs need a passed lock
   case "$CLAUDE" in */*) ;; ?*) CLAUDE=$(command -v "$CLAUDE" || echo "$CLAUDE");; esac
   [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }

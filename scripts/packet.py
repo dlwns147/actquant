@@ -12,6 +12,9 @@
   VERDICT_RE, the verdict strings scorers and logs print (`"verdict": "kill"`, `VERDICT: PROMOTE`), so an audit packet
   never shows an earlier verdict even inside a log or a nested results folder.
 - Prints the files copied (and how many matches were redacted), so the PI can check the list before the call.
+- Size: a file over --max-mb (default 20) is not copied; it is listed in the packet's LARGE_FILES.md (path, size, lines)
+  so the reader says what it could not check. A packet over 200 MB in all is refused: name the files the role needs,
+  not whole results folders (12-14: an audit packet of 2.0 GB, gate packets of 4 MB; every reader turn re-reads them).
 - A prereg review packet `experiments/E/calls/review_N` (N >= 2) is refused while an issue of review N-1 has no
   `- Review N-1 issue k:` disposition in prereg.md, or asks for a `probe` and has neither a `results/probes/` file newer
   than that review nor a rejected / removed disposition (PROCESS step 3: decide each issue, measure before resubmitting).
@@ -38,7 +41,11 @@ def _inside(p: Path, root: Path) -> bool:
         return False
 
 
-def build(out: Path, paths: list[str], root: Path, exclude: list[str], redact: list[str] | None = None) -> list[str]:
+MAX_TOTAL_MB = 200
+
+
+def build(out: Path, paths: list[str], root: Path, exclude: list[str], redact: list[str] | None = None,
+          max_mb: float = 20) -> list[str]:
     root = root.resolve()
     if out.exists():
         raise SystemExit(f"{out} exists: build each packet in a new folder")
@@ -48,7 +55,7 @@ def build(out: Path, paths: list[str], root: Path, exclude: list[str], redact: l
     missing = [p for p in paths if not (root / p).exists()]
     if missing:
         raise SystemExit(f"not found: {', '.join(missing)}")
-    copied = []
+    copied, large, total = [], [], 0
 
     def skip(name: str) -> bool:
         return any(fnmatch.fnmatch(name, g) for g in exclude)
@@ -62,6 +69,20 @@ def build(out: Path, paths: list[str], root: Path, exclude: list[str], redact: l
                 continue
             if f.is_symlink() and not _inside(f, root):
                 continue
+            size = f.resolve().stat().st_size
+            if size > max_mb * 1e6:
+                try:
+                    with open(f.resolve(), "rb") as fh:
+                        lines = sum(1 for _ in fh)
+                except OSError:
+                    lines = "?"
+                large.append(f"- {rel.as_posix()}: {size / 1e6:.0f} MB, {lines} lines (not copied: over {max_mb:g} MB)")
+                continue
+            total += size
+            if total > MAX_TOTAL_MB * 1e6:
+                shutil.rmtree(out, ignore_errors=True)
+                raise SystemExit(f"refused: the packet passes {MAX_TOTAL_MB} MB at {rel}: name the files the role needs, "
+                                 "not whole folders (results data, logs)")
             dst = out / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f.resolve(), dst)
@@ -81,6 +102,10 @@ def build(out: Path, paths: list[str], root: Path, exclude: list[str], redact: l
                         note = f"  ({n} redacted)"
             copied.append(rel.as_posix() + note)
     out.mkdir(parents=True, exist_ok=True)
+    if large:
+        (out / "LARGE_FILES.md").write_text("# Files left out of this packet for size (the PI has them)\n"
+                                            + "\n".join(large) + "\n")
+        copied += [x[2:] for x in large]
     return copied
 
 
@@ -151,12 +176,13 @@ def main(argv=None) -> int:
     ap.add_argument("--exclude", action="append", default=[], help="extra glob to leave out (repeatable)")
     ap.add_argument("--redact", action="append", default=[], help="regex replaced by [redacted] in text files")
     ap.add_argument("--blind", action="store_true", help="also redact verdict strings (VERDICT_RE); use for audits")
+    ap.add_argument("--max-mb", type=float, default=20, help="files over this size are listed, not copied")
     a = ap.parse_args(argv)
     bad = review_ready(Path(a.out), Path(a.root).resolve())
     if bad:
         raise SystemExit("not ready for the next review (PROCESS step 3):\n  " + "\n  ".join(bad))
     for f in build(Path(a.out), a.paths, Path(a.root), DEFAULT_EXCLUDE + a.exclude,
-                   a.redact + ([VERDICT_RE] if a.blind else [])):
+                   a.redact + ([VERDICT_RE] if a.blind else []), a.max_mb):
         print(f)
     return 0
 

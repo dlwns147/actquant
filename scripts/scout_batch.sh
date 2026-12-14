@@ -10,7 +10,9 @@
 # literature reader first (PROCESS.md "Inputs"), or name other areas.
 # What it does: rotates the seats from the last roles.txt (literature / observations), writes the literature slice
 # (warns under 10 papers), builds both packets (the PI's leads.md in stage 2 only), runs both scouts in two stages,
-# files every searches block with literature.py add (searches / refs / map.jsonl), marks a failed seat <seat>.FAILED.
+# files every searches block with literature.py add (searches / refs / map.jsonl), marks a failed seat <seat>.FAILED
+# and a seat with no gap <seat>.EMPTY. It stops (exit 5) when the last two batches on the same areas adopted nothing and
+# $B/areas.md has no `- New fact:` line; the dispositions of the last two go to stage 2 (scripts/candidates.py --prior).
 set -u
 B=${1:?batch dir}; A=${2:?areas}
 cd "$(dirname "$0")/.." 2>/dev/null && [ -f scripts/kit.sh ] || { echo "run from a project with scripts/kit.sh" >&2; exit 2; }
@@ -18,6 +20,8 @@ source scripts/kit.sh
 mkdir -p "$B"
 track "batch/$(basename "$B")" "$B/batch.done" $$
 f=$(python3 scripts/frontier_check.py 2>&1) || { echo "STOP (frontier first): $f" | tee "$B/batch.done"; exit 4; }
+# earlier batches on the same areas: their dispositions go to stage 2; two dry ones in a row need a new fact (exit 5)
+PRIOR=$(python3 scripts/candidates.py "$B" --prior "$A" 2>"$B/prior.err") || { echo "$(cat "$B/prior.err")" | tee "$B/batch.done"; exit 5; }
 last=$(ls -d scouts/*/roles.txt 2>/dev/null | grep -v "^$B/" | sort | tail -1)
 grep -q 'codex=literature' "${last:-/dev/null}" && { L=claude; O=codex; } || { L=codex; O=claude; }
 echo "$L=literature $O=observations | areas: $A" > "$B/roles.txt"
@@ -44,7 +48,9 @@ echo "Your source: literature. Your areas: $A" >> "$B/pk_$L/PROMPT.md"
 echo "Your source: observations. Search the literature in: $A" >> "$B/pk_$O/PROMPT.md"
 for m in $L $O; do echo "These areas bind: a gap outside them is discarded unread." >> "$B/pk_$m/PROMPT.md"; done
 stage2() { mkdir -p "$B/pk_$1/stage2"; cp prompts/scout_stage2.md "$B/pk_$1/stage2/PROMPT.md"; cp "$2" "$B/pk_$1/stage2/"
-  [ -s "$B/leads.md" ] && cp "$B/leads.md" "$B/pk_$1/stage2/"; true; }   # the PI's leads: stage 2 only, after the blind first pass
+  [ -s "$B/leads.md" ] && cp "$B/leads.md" "$B/pk_$1/stage2/"
+  for d in $PRIOR; do echo "## $(basename "$(dirname "$d")")"; cat "$d"; echo; done > "$B/pk_$1/stage2/prior_dispositions.md"
+  [ -s "$B/pk_$1/stage2/prior_dispositions.md" ] || rm -f "$B/pk_$1/stage2/prior_dispositions.md"; true; }   # the PI's leads: stage 2 only, after the blind first pass
 other() { [ "$L" = "$1" ] && echo "$B/observations.md" || echo "$B/literature.md"; }   # the batch's scoped copies
 # both stages always run: an empty first pass still gets the second source (12-13: empty seats ended at stage 1)
 ( cxm "$PWD/$B/pk_codex" "$PWD/$B/codex_1.md" "$PWD/$B/codex_1.jsonl" &&
@@ -57,6 +63,9 @@ else
 fi
 wait $P1 || touch "$B/codex.FAILED"; [ -z "$P2" ] || wait $P2 || touch "$B/claude.FAILED"
 [ -s "$B/codex.md" ] || touch "$B/codex.FAILED"; [ -s "$B/claude.md" ] || touch "$B/claude.FAILED"
+# a seat that ran both stages and proposed nothing is said aloud (12-14: one project's Claude seat was empty 8 times running)
+EMPTY=; for m in codex claude; do [ -e "$B/$m.FAILED" ] || [ "$m" = claude -a -n "${CODEX_ONLY:-}" ] && continue
+  python3 -c 'import sys; sys.path.insert(0, "scripts"); import candidates as c; g = c.block(open(sys.argv[1]).read(), "gaps"); sys.exit(1 if not (g or {}).get("gaps") else 0)' "$B/$m.md" 2>/dev/null || { touch "$B/$m.EMPTY"; EMPTY="$EMPTY $m"; }; done
 for m in codex claude; do for f in "$B/${m}_1.md" "$B/$m.md"; do
   [ -s "$f" ] && python3 scripts/literature.py add "$f" --batch "$B" --by $m; done; done
-echo "ended $(date +%H:%M): codex $([ -e "$B/codex.FAILED" ] && echo FAILED || echo ok), claude $([ -e "$B/claude.FAILED" ] && echo FAILED || echo ok); next: python3 scripts/candidates.py $B" | tee "$B/batch.done"
+echo "ended $(date +%H:%M): codex $([ -e "$B/codex.FAILED" ] && echo FAILED || echo ok), claude $([ -e "$B/claude.FAILED" ] && echo FAILED || echo ok)${EMPTY:+; EMPTY (no gap after both stages):$EMPTY -> read its last answer and err file before the next batch}; next: python3 scripts/candidates.py $B" | tee "$B/batch.done"

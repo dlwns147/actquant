@@ -1,0 +1,9 @@
+PK_m1536.jsonl vs PKref_m1536.jsonl: 8/8 token-identical; differing (id, first diff, len A, len B): []
+ALL32f_m768L64.jsonl vs PK_m768L64.jsonl: 8/8 token-identical; differing (id, first diff, len A, len B): []
+ALL32f_m768L64: rows 8 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+PK_m1536: rows 8 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+PK_m512: rows 8 evicted tokens run-time 503030 vs ledger sim 503030 (OK), rows 8 vs 8; check_ok 64 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 64 over_rows 0 preempted 0 over_M 0 -> PASS
+PK_m768L64: rows 8 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+PKref_m1536: rows 8 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+S30_m768: rows 8 evicted tokens run-time 177206 vs ledger sim 177206 (OK), rows 8 vs 8; check_ok 64 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 64 over_rows 0 preempted 0 over_M 0 -> PASS
+ALL PASS

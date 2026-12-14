@@ -436,6 +436,11 @@ A batch's areas come from a current map of the best methods; never pick a target
   (paper id) and open point each area comes from, and per area **the measured baseline record** copied from our
   records: the strongest eligible recipe, its matched cost, its executed outcome on our units, the residual damage it
   leaves and where the damaged units are (experiment id, results path). Both scouts get it.
+  - Same areas again (the same area keys as an earlier batch): stage 2 gets the last two batches' dispositions, and
+    after two batches on them that adopted nothing, scout_batch.sh stops (exit 5) until `$B/areas.md` has a `- New
+    fact:` line (a measured result or fact new since those batches); otherwise name other areas. A seat that
+    proposed nothing after both stages is marked `<seat>.EMPTY` and named in batch.done: read why before the next
+    batch.
   - Required before adopting a method whose value is repairing a deficit (a question from papers or a prediction may
     be scouted before it).
   - For a claimed contradiction of a paper, the record includes a reproduction of its closest row within a tolerance;
@@ -878,9 +883,9 @@ Three tiers by importance (user 12-12); the brief's line `Executor: sonnet-low |
 |---|---|---|
 | **Sonnet / low** | calls that write no code: submit a smoked job, collect finished results, re-score, fill report.md from results, cleanup | `ex $E N sonnet <cap> low` |
 | **Sonnet** / medium | probes, settings / memory fixes, a crash with a traceback, `small` code and new code whose correctness a smoke or known-answer test checks | `ex $E N sonnet <cap>` |
-| **Opus** / medium | only with one of three reasons written after the dash: `new code` that such a test cannot check (a new algorithm or estimator, numerics, concurrency, a shared helper other experiments read), `same failure` (a Sonnet fix round already failed on it once), or `audit finding` (a logic finding of an audit) | `ex $E N opus <cap>` with the brief's reason line |
+| **Opus** / medium | only with one of three reasons written after the dash: `untestable:` new code that no smoke, known-answer, oracle or identity test can check (say why: a new estimator, numerics, concurrency, a shared helper other experiments read), `same failure` (a Sonnet fix round already failed on it once), or `audit finding` (a logic finding of an audit) | `ex $E N opus <cap>` with the brief's reason line |
 
-`ex` runs Sonnet unless the brief carries the Opus line.
+`ex` runs Sonnet unless the brief's Opus line starts with `untestable:`, `same failure` or `audit finding` (12-14: 83% of one project's executor spend was Opus on code "a test must certify", which is the Sonnet row).
 
 ### Step 5: Write the brief and start the executor
 - The brief is the executor prompt plus what this call needs. Point it at exact files instead of letting it search:
@@ -919,8 +924,10 @@ source scripts/kit.sh; ex $E 1 sonnet 10      # background, streams to calls/exe
   lines, the issues the last check raised; "check each raised issue and every changed function; do not re-trace
   unchanged code"), copy the changed files into `$D/calls/launch_1/` and `cxlr "$PWD/$D/calls/launch_1"
   "$PWD/$D/launch_N.md" "$PWD/$D/calls/launch_N.jsonl" "$PWD/$D/calls/<last jsonl of this thread>"
-  recheck_N/PROMPT.md`. An unchanged passing check is not repeated.
-- `ok_to_launch: true` for the hash in smoke.md -> you run `bash $D/code/launch.sh` (registered jobs whose code passed
+  recheck_N/PROMPT.md`. An unchanged passing check is not repeated. The resume functions refuse a thread whose last
+  call read over 1.5M input tokens: then a fresh `cxl` on a new packet (what changed, the open issues).
+- `ok_to_launch: true` for the hash in smoke.md -> you run `bash experiments/<E>/code/launch.sh`, the path written out
+  (hooks/launch-guard.py refuses it without a passing lock and a passing check newer than code/) (registered jobs whose code passed
   its smoke) and set `status: running`; false -> a fix round, smoke again, check again.
 
 ### 6. Score

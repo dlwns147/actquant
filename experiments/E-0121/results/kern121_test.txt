@@ -1,0 +1,2 @@
+{'K4': {'prefill_equal': True, 'decode_equal': True, 'regroup_equal': True}, 'K3': {'prefill_equal': True, 'decode_equal': True, 'regroup_equal': True}, 'K2': {'prefill_equal': True, 'decode_equal': True, 'regroup_equal': True}, 'mixed': {'W': [[3, 3], [2, 3], [4, 3], [3, 3]], 'groups_off_planned_width': 0, 'groups_matching_another_width': 0, 'groups_checked': 32, 'uncoded_untouched': True}}
+KERNEL KNOWN-ANSWER PASS

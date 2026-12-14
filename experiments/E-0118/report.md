@@ -692,3 +692,190 @@
   - 바꾼 파일: `experiments/E-0118/report.md`(## probe p4 추가), `jobs.jsonl`.
   - 새로 만든 파일: `code/{feas118p4.py, vllm118L.py, run118L.py, score118p4.py, cmp118p4.py, ana118p4.py, tok118p4.py, p4chains.py, post118p4.sh}`, `results/p4/*`, `results/probes/p4_tables.md`, `results/gs15/{p4/, p4smoke/, ana118p4.json, ana118p4.txt, logs/E-0118-p4-*}`.
   - E-0118 폴더 밖의 파일: `process/helpers.txt`와 `process/helpers/E-0118-post118p4.log`(kit bg가 자동으로 기록, helper는 끝남).
+
+## probe p7
+상태: **실행 중(smoke 진행 중, 판정 없음).** smkA는 10:13에 B200(n126)에서 시작했습니다. smkB는 10:21 기준으로 B200 자리를 기다리고 있습니다.
+- **smkA에서 지금까지 본 것(로그 `/data-store1/.../slurm_logs/aqrl_E0118_p7-smkA_1774596.out`):**
+  - A0 screen 50행(64K)이 끝났습니다. 105초, prefill 30,907 tok/s, init 위 GPU peak 4.6 GiB입니다.
+  - PK 128K 1,536 MB 8행이 끝났습니다. **128K 프롬프트도 한 번에 prefill됩니다**(18,118 tok/s, init 위 peak 12.5 GiB). 그래서 chunked prefill은 만들지 않았고, p4 규칙을 그대로 씁니다.
+  - 이 속도로 본 실행 30작업은 약 13–15 GPU-h로 추정합니다(≤ 20).
+- **실행 중인 것:**
+  - smoke: `E-0118-p7-smkA`(Slurm 1774596), `E-0118-p7-smkB`(Slurm 1774597), 둘 다 B200-ZT입니다.
+  - 이어서 하는 helper: `p7drive`(kit bg, pid **1492798**@gsai-login-2, 12-15 02:08까지). 로그는 `process/helpers/E-0118-p7drive.log`이고, 2분마다 한 줄을 씁니다.
+    - 처음 띄운 pid 1486449는 제가 1분 뒤 멈췄습니다. screen 행 수 검사를 넣으려고 멈춘 것이고, `helpers.txt`의 그 줄은 끝난 helper입니다.
+- **helper가 순서대로 하는 일(`code/p7drive.sh`):**
+  1. smoke가 끝나기를 기다립니다.
+  2. 정답 검사(`cmp118p7.py`)를 합니다. 하나라도 틀리면 `results/p7/STOP.md`를 쓰고 멈춥니다(본 실행 없음).
+  3. A0 screen을 채점하고, 미리 적어 둔 규칙으로 과제를 고릅니다 → `results/p7/task_choice.md`.
+  4. 고른 과제로 가능성 표를 만듭니다 → `results/p7/feas118p7.md`.
+  5. 본 실행 30작업을 B200에 냅니다. p7 작업은 한 번에 3개 이하, 풀 전체 aqrl_ 작업은 4개 이하입니다. 실패한 작업은 한 번만 다시 냅니다.
+  6. 채점, 표, counter 검사를 합니다 → `results/probes/p7_tables.md`. 행은 `results/p7/rows/`로 복사하고, kernel-plan 사본은 지웁니다.
+- **다음 호출이 할 일:**
+  - helper 로그 끝 줄이 `done`이면 `results/probes/p7_tables.md`를 읽고 사실 (2)·(3)을 여기에 씁니다.
+  - `STOP.md`가 있으면 smoke 실패를 고칩니다.
+
+### 지금까지 확인한 사실
+- **문항(`code/items118p7.py`):** E-0106 `items106.ruler`와 같은 생성기, 같은 seed 106106입니다. 과제를 더 넣었습니다.
+  - 기본 4과제: mk3, vt, cwe, qa2
+  - screen 후보: mk2 = niah_multikey_2, mv = niah_multivalue, mq = niah_multiquery, fwe, qa1 = qa_squad
+  - 64K와 128K 모두 과제마다 50문항입니다. 64K 후보는 60문항을 만들어 50–59번(10개)을 screen에 쓰고, 0–49번을 평가에 씁니다. 그래서 screen 문항과 평가 문항이 겹치지 않습니다.
+  - essay 바탕 과제(mv, mq)는 오프라인 사본에 원문 파일이 없었습니다. 그래서 공개 데이터 `baber/paul_graham_essays`(rev 792d672b, sha256 825448033be0…)를 받아 같은 처리 코드로 읽었습니다.
+  - **정답 검사:**
+    - 다시 만든 64K 기본 4과제가 E-0106의 `ru_*@64k` 문항과 **200/200 같습니다**(메시지, 정답 모두).
+    - 18칸 모두 gold 1.0 / 빈 출력 0.0입니다.
+  - **입력 길이(토큰):**
+    - 64K: 52,475(fwe)–65,700
+    - 128K: 111,859(fwe)–131,049
+    - 128K에서 qa1·qa2·fwe를 뺀 과제는 128,720–131,026입니다.
+  - 문항은 `/data-store1/.../E-0118/items/p7`(357 MB)에 있습니다. 해시는 `results/p7/items_sha256.txt`, 길이는 `results/p7/items_info.jsonl`에 있습니다.
+- **채점기(`code/score118p7.py`):** E-0106/E-0099와 같은 RULER `common_utils.py` 파일을 그대로 실행합니다(sha 78d7b77e…, gs15 사본과 같음). qa1은 qa2처럼 부분 일치로 채점합니다.
+  - 확인: p4의 6,000행을 다시 채점했더니 차이가 **0행**입니다.
+- **원장 코드의 한계 1건(고쳐서 씀):** `sched118.Sched.Bb`는 예산 N을 65,536토큰까지만 찾습니다(32K 이하용).
+  - 768 MB 이상에서는 실제 N이 더 크지만 65,536에서 멈춥니다.
+  - p7은 sched118을 고치지 않았습니다(p5/p6가 쓰는 중). 대신 `feas118p7.Sched7`에서 탐색 범위만 2^20으로 넓혔습니다.
+  - 그 결과 PK의 N은 768 MB에서 104,703, 1,536 MB에서 219,007입니다. 이 한계는 p4의 ≤ 384 MB 칸에는 영향이 없습니다(N ≤ 53,375).
+- **가능성 미리보기(기본 4과제, 200행, `results/p7/feas118p7_hardset_preview.md`):** 각 칸은 퇴출하는 행 / 퇴출 프롬프트 토큰 최대 비율입니다.
+
+| 입력 | M (MB) | PK | S-9 | S20 | S30 | ALL16 | KV 폭 |
+|---|---|---|---|---|---|---|---|
+| 64K | 384 | 200 / 28% | 200 / 19% | 200 / 21% | 200 / 23% | 200 / 23% | 2 b |
+| 64K | 448 | 200 / 13% | 188 / 4% | 199 / 7% | 200 / 9% | 200 / 8% | 2 b |
+| 64K | 512 | 0 | 0 | 0 | 0 | 0 | 2 b |
+| 64K | 768 | 0 | 0 | 0 | 0 | 0 | 4 b |
+| 128K | 768 | 200 / 20% | 200 / 16% | 200 / 17% | 200 / 18% | 200 / 18% | 2 b |
+| 128K | 832 | 200 / 13% | 200 / 8% | 200 / 10% | 200 / 11% | 200 / 10% | 2 b |
+| 128K | 1024 | 0 | 0 | 0 | 0 | 0 | 2 b |
+| 128K | 1536 | 0 | 0 | 0 | 0 | 0 | 4 b |
+
+  - 64K에서 2 b와 4 b가 섞이는 칸은 없습니다. 512 MB까지 2 b, 768 MB에서 4 b입니다.
+  - 퇴출 규칙(보호를 끈 규칙)에서 불가능한 칸은 없습니다. 원장 최대값이 M을 넘는 행도 0입니다.
+  - 보호 규칙에서는 퇴출 칸이 모두 불가능입니다.
+
+### 결정과 기록(D-052, 채점 전, `results/p7/rules.md`)
+- **과제 선택:** A0 screen(64K, 10문항) 정확도가 30–90%인 후보를 모두 넣습니다.
+  - 4개 이상이면 60%에 가까운 3개를 넣습니다.
+  - 2개 미만이면 구간에 가까운 순서로 2개까지 채웁니다.
+  - 128K에도 같은 과제를 씁니다.
+- **캡:**
+  - 작은 캡: PK가 모든 행에서 프롬프트를 최대 13% 퇴출하는 캡입니다(p4 경계 칸 16K@160, 32K@256과 같은 13%). 64K는 **448 MB**, 128K는 **832 MB**입니다.
+  - 큰 캡: 어떤 팔도 퇴출하지 않는 가장 작은 캡입니다. 64K는 **512 MB**, 128K는 **1,024 MB**이고, 모든 팔이 2 b KV입니다.
+  - 768/1,536 MB(4 b)보다 2 b를 고른 이유: 퇴출 없이 codec에 가장 민감한 지점이기 때문입니다.
+- **prefill:** p4와 같이 한 번에 prefill합니다. 첫 decode에서 고전 SnapKV로 줄이고, 원장은 스트리밍 정상 상태를 셉니다.
+  - B200 smoke에서 128K를 한 번에 prefill할 수 있는지 봅니다. 할 수 없으면 helper가 멈추고, chunked prefill은 다음 호출이 만듭니다.
+  - 한 번에 prefill할 때 잠시 생기는 bf16 프롬프트 KV는 runner가 "GPU peak above init"으로 따로 잽니다.
+- **GPU:** 모든 길이·팔을 B200 한 종류에서 돌립니다(D-065).
+  - util 0.75, max-seqs 24입니다. 캡이 있는 팔에는 `E113_CHECK=1`을 켭니다.
+  - S20/S30은 shadow 행 때문에 과제를 반씩 나눠 두 작업으로 돌립니다.
+  - 작업은 30개입니다(`code/p7jobs.py`). 예산은 ≤ 20 GPU-h입니다. 실제 속도는 smoke 시간으로 확인합니다.
+- **smoke 정답 검사(요청 2건, 과제마다 2문항):**
+  - 128K, 1,536 MB(퇴출 없음, 4 b): PK(vllm118L) = PKref(vllm111 PK만), 토큰 일치.
+  - 64K, 768 MB: ALL32f(모든 헤드 fp32, s32 경로) = PK, 토큰 일치.
+  - 128K, 512 MB의 PK와 128K, 768 MB의 S30(퇴출 있음): 실행 중 퇴출 토큰 수 = 원장 시뮬레이션, 압축·slot·ring·초과 검사 0.
+  - A0 screen 50행도 같은 작업(smkA)에서 돕니다.
+
+### 정리(지금까지)
+- gs15에 만든 문항 사본(357 MB), essay 파일, 생성 로그, `code/items118p7.py` 사본을 지웠습니다. 컨테이너 안에서 만든 파일은 컨테이너 안에서 지웠습니다.
+- 남긴 것: `/data-store1/.../E-0118/items/p7`(357 MB)와 `p7ru/essays.parquet`(1.2 MB)입니다. 실행 중인 작업과 재실행이 읽기 때문입니다.
+
+### 호출 기록
+- 2026-12-14 exec_p7 (opus): 문항 생성과 검사, 채점기 검사, 원장 한계 확인, 규칙 기록, smoke 제출, helper 시작까지 했습니다.
+  - 새로 만든 파일: `code/{items118p7.py, feas118p7.py, run118p7.py, score118p7.py, cmp118p7.py, select118p7.py, ana118p7.py, p7jobs.py, p7drive.sh}`, `results/p7/{rules.md, items_info.jsonl, items_sha256.txt, feas118p7_hardset_preview.*}`
+  - 바꾼 파일: `report.md`(## probe p7), `jobs.jsonl`
+  - E-0118 폴더 밖의 파일: `process/helpers.txt`와 `process/helpers/E-0118-p7drive.log`(kit bg가 자동으로 기록)
+
+## probe p6
+상태: **smoke_pending(판정 없음).** run id `p6smk_hp`(slurm 1774690) / `p6smk_zt`(1774691), 칸 체인 `p6c0`–`p6c3`(1774692–1774695), helper `post118p6`. 코드, 입력, 작업 제출, 마무리 helper까지 끝냈습니다. Slurm H200 대기열에서 smoke가 아직 시작하지 않았습니다(10:10 KST 기준, H200-ZT 예상 시작 13:51). 결과 표는 helper가 `results/probes/p6_tables.md`에 씁니다. 아래 "사실"은 방법과 지금까지 확인한 것만입니다. 점수가 정확도처럼 줄을 세우는지는 아직 모릅니다.
+- **사용 자원(계획):** Slurm **H200(SXM) 한 종류**입니다. smoke+teacher 1작업(≤ 1.5 h) + 칸 체인 4작업(각 ≤ 3.5 h, 시간 상한으로 끊김)이라 최대 **약 15.5 GPU-h**(≤ 16)입니다. 실제 값은 `jobs.jsonl`의 `p6smk_*`, `p6c0`–`p6c3` end 줄(start/end)의 합입니다.
+- **코드(`code/`, 모두 새 파일. p1–p5 코드는 고치지 않았습니다):**
+  - `trace118p6.py`: A0 trace 추출(gs15에서 실행).
+  - `jsd118.py`: teacher-forced JSD runner입니다. run118의 팔 설치 부분(sched118, vllm118, s32_118)을 그대로 복사했습니다.
+  - `chk118p6.py`: 정답 검사(smoke, 쌍 비교).
+  - `p6chains.py`, `sub118p6.sh`: 칸 체인 구성과 제출.
+  - `ana118p6.py`: 분석과 표.
+  - `post118p6.sh`: 마무리 helper.
+
+### 사실 (1) trace와 teacher
+- **trace:** pilot 120문항 각각의 A0 스크리닝 행입니다(bf16 KV + fp32 상태, k 0, gs15 `screen/A0_s0..s5_pm.jsonl`). 행을 다시 만들지 않았습니다.
+  - 모든 행이 `finish = stop`이고, 길이 = strata118의 a0_len입니다. 길이는 2,217–16,159라 16,384에서 자른 행은 없습니다. 합계 **993,276토큰**이고, 프롬프트 길이는 38–400입니다.
+  - 120행 모두 `<|im_end|>`(248046)로 끝납니다. 이 토큰도 점수에 넣습니다.
+  - 파일은 `/data-store1/.../E-0118/p6/traces118p6.json`(sha256 `967877c0…0e96`)입니다. gs15의 임시 사본은 지웠습니다.
+- **teacher:** 같은 runner로 A0(`vllm111.install('A0')`)를 같은 trace에 강제로 돌린 로짓입니다. 칸들과 **같은 GPU 종류, 같은 배치 구성**입니다.
+
+### 사실 (2) 강제 디코딩 방법 (실행 경로는 run118과 같음)
+- **강제:** vLLM 0.35에 들어 있는 trace replay를 씁니다(`LLM(enable_trace_replay=True)`, `SamplingParams(trace_decode_token_ids=trace, ignore_eos=True, max_tokens=len(trace))`).
+  - 모든 생성 위치가 그 팔의 보통 decode 단계로 돌아갑니다. 즉 KV는 sched118 임계값(T)에 따라 폭이 바뀌고, B_b에서 SnapKV-D 퇴출이 일어나며, 상태는 토큰 0부터 그 칸의 플랜(GGA 코덱 + fp32 헤드 s32 경로)입니다.
+  - 다른 점은 하나입니다. 샘플된 토큰을 엔진 자신의 커널이 trace 토큰으로 바꿔 씁니다.
+- **로짓 읽기:** `Sampler.__call__`을 감싸서, 원래 샘플러가 돌기 **전에** 원 로짓을 읽기만 합니다(수정하지 않음).
+  - 행 → 요청 slot은 `idx_mapping`으로 찾습니다. 위치는 `total_len − prompt_len`인데, replay 커널이 쓰는 것과 같은 값입니다.
+  - 모든 계산이 GPU에 남아 단계마다 host 동기화가 없습니다. 위치마다 쓰인 횟수를 세어, 끝에 정확히 1이어야 합니다.
+- **토큰별 값:**
+  - **JSD(nats):** teacher top-128 토큰 + "나머지" 1칸, 모두 129칸 위의 JSD입니다. 분포를 묶은 것이므로 전체 어휘 JSD 이하입니다. teacher의 나머지 질량 평균은 helper 표에 적힙니다.
+  - 그 밖에 trace 토큰의 NLL(teacher 대비 dNLL)과 top-1 일치도 같이 저장합니다.
+- **배치:** 120 trace를 한 번에, 매번 같은 순서로 넣습니다(max-seqs 120). 길이가 강제되므로 단계마다 배치 구성이 모든 실행에서 같습니다. 그래서 teacher와 칸 사이에 배치 모양 잡음이 없습니다.
+- **설정:** util 0.75(모든 칸 같음)입니다. s32 팔은 `E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400`(p3–p5와 같은 고친 경로)입니다. 선점이 1행이라도 생기면 그 칸은 분석에서 거부합니다.
+- **정답 검사(계획, 모두 자동):**
+  - smoke(8 trace × 1,024토큰, 같은 작업 안):
+    - A0를 학생으로 돌린 값 = teacher와 **JSD 정확히 0, NLL 비트 일치, top-1 1.0**이어야 합니다.
+    - teacher 정렬 검사: trace 토큰이 teacher top-128 안에 있는 비율이 > 0.99여야 합니다(위치가 한 칸 밀리면 크게 떨어짐).
+    - PK@80·S20@80·SPK@80은 돌아가고 JSD > 0이어야 합니다.
+    - 모든 실행에서 강제 토큰 = trace, 위치별 쓰기 1회, 선점 0이어야 합니다.
+    - 하나라도 실패하면 `SMOKE_FAIL`을 남기고 체인을 시작하지 않습니다.
+  - **ALL32f(모든 헤드 fp32, s32 경로) @ PK 스케줄 128 MB vs PK@128:** 위치별 |ΔJSD| ≤ 1e-6이어야 합니다.
+  - **PKref@192(vllm111 KV 스케줄만, 퇴출 훅 없음) vs PK@192:** PK@192는 B_b ≥ 18,645 > 최장 trace 16,159라 상한이 걸리지 않습니다. 따라서 |ΔJSD| ≤ 1e-6이어야 합니다.
+
+### 사실 (3) 칸과 점수 (분석 규칙, 결과 보기 전에 고정)
+- **칸 50개:**
+  - 80·96 MB × {PK, S-9, S20, S30}
+  - 128·160 MB × {PK, S-9, S20, S30, ALL16, S15, S25, S40, S50}
+  - 112·144·192 MB × {PK, S-9, S15, S20, S25, S30, S40, S50}
+  - 여기에 정답 검사 2칸(ALL32f@128, PKref@192)이 더해져 실행은 52개입니다.
+  - p5 칸은 p5 채점 행(`results/gs15/pilot5/per_unit.jsonl`)이 생기면 분석에 들어갑니다. 360행이 모두 있는 칸만 씁니다.
+- **정확도:** 칸마다 문항별 3-seed 평균을 120문항에 대해 평균한 것입니다(p1–p3 per_unit, p5).
+- **점수 변형:** 모두 같은 토큰별 JSD에서 나오며, 문항별 평균을 다시 문항에 대해 평균합니다(문항 가중치 같음).
+  - whole: 전체 trace
+  - last512: 각 문항의 마지막 512토큰(칸마다 30문항이라 칸 평균과 같음)
+  - strided: 512토큰마다 32토큰 한 덩어리(g mod 512 < 32)
+  - pre512: 처음 512 생성 토큰
+  - 위치 구간 평균: 0–2K, 2–4K, 4–8K, 8–16K
+  - 덧붙여 dNLL(whole)과 1 − top-1 일치
+- **보고 항목:**
+  - 모든 칸에 대한 Spearman·Kendall(점수 대 정확도, 음수면 같은 순서)
+  - cap마다 argmin-점수 플랜과 가장 정확한 플랜, 그리고 regret(pt)과 문항 대응 SE(3-seed 평균, n 120)
+  - A0 길이 칸별 순위 상관
+  - 칸당 GPU-초
+- **GPU-초 정의:** 한 GPU에서 프로세스 시작부터, 그 변형이 필요한 마지막 위치까지 decode한 시간입니다.
+  - pre512는 512, 0–2K는 2,048, 2–4K는 4,096, 4–8K는 8,192까지입니다. 나머지는 끝까지입니다.
+  - 이 경로에서는 위치 t의 캐시 상태를 얻으려면 t까지 decode해야 합니다. 그래서 **strided와 last512도 전체 trace 비용**이 듭니다. strided가 줄이는 것은 JSD 계산뿐입니다.
+
+### 남은 일
+- **작업(모두 `jobs.jsonl`에 기록):**
+  - smoke+teacher: `p6smk_hp`(slurm 1774690, H200 add_hpgpu)와 `p6smk_zt`(1774691, H200-ZT zt)입니다. 같은 명령이고 시작 잠금이 있어, 먼저 시작한 쪽만 돌고 나머지는 helper가 취소합니다.
+  - 칸 체인: `p6c0`–`p6c3`(1774692–1774695)입니다. 의존성은 `afterok:smoke_hp?afterok:smoke_zt`이고, 각 13칸입니다. p1–p3 칸과 정답 검사 칸이 먼저, p5 칸이 뒤입니다. 칸 파일이 이미 있으면 건너뜁니다.
+- **마무리 helper:** `bg E-0118 post118p6 24 bash experiments/E-0118/code/post118p6.sh`(process/helpers.txt에 등록, 24 h 상한, 2분 poll마다 한 줄)입니다. 하는 일은 다음과 같습니다.
+  1. 진 쪽 smoke를 취소합니다. smoke가 실패하면 체인을 취소하고 멈춥니다.
+  2. 체인이 끝나면 정답 검사 쌍(`results/p6/known_answer.txt`)과 smoke 검사(`results/p6/smoke_check.txt`)를 돌립니다.
+  3. p5 채점 행을 기다립니다. 그동안 p1–p3 칸만으로 중간 표 `results/probes/p6_tables_interim.md`를 씁니다.
+  4. 최종 `ana118p6` → `results/p6/ana118p6.json`, `results/probes/p6_tables.md`를 씁니다.
+  5. 로그를 `results/p6/logs/`로 옮기고, 임시 파일(smoke 출력, 커널 플랜 사본, 잠금, chains.json, e67 사본)을 지웁니다.
+- **다음 실행자 또는 PI가 할 일:** `p6_tables.md`(또는 interim)를 읽고 이 절 위에 "사실 (4) 결과"를 덧붙입니다.
+  - 들어갈 것: 정답 검사 통과 여부, teacher 나머지 질량과 top-128 포함률, 변형별 Spearman/Kendall, cap별 regret(SE), GPU-초.
+  - 그리고 상태 줄과 GPU-h 합계를 고칩니다.
+  - 칸 파일(`/data-store1/.../E-0118/p6/h200/cells/*.pt`, 각 약 13 MB)과 teacher(`teacher_A0.pt`, 약 1 GB)는 결과라서 자산 폴더에 남깁니다.
+
+### 결정과 기록(D-052)
+- **B200이 아니라 H200(SXM)에서 돌립니다.** 10:05에 B200-ZT의 예상 시작이 12-16 21:59였습니다(GPU 8개가 모두 쓰이는 중이고 대기 18개, p7 smoke도 그 뒤에 있음). H200은 12-14 13:25–13:51이었습니다.
+  - 프롬프트가 지킨 조건은 "이 probe의 모든 칸은 한 GPU 종류"(D-065)입니다. 이 조건은 그대로 지킵니다. teacher도 같은 종류에서 만듭니다.
+  - 처음 넣은 B200 smoke(1774603)와 잠금 없는 H200 smoke(1774610, 1774611)는 시작 전에 취소했습니다.
+- **S20/S30 칸은 행 0 수정 경로(ROW0FIX)로 JSD를 잽니다.** p2의 정확도 행은 수정 전 경로였습니다. 그러나 영향받은 요청(152)은 모든 팔·캡·seed에서 0점이었으므로(p3 사실 1), 정확도 쪽은 바뀌지 않습니다.
+- **JSD는 129칸(teacher top-128 + 나머지)으로 잽니다.** 전체 어휘(약 24.8만)의 teacher 분포를 993K 위치만큼 저장할 수 없기 때문입니다. 같은 묶음을 모든 칸에 쓰므로 순위 비교에는 같은 기준입니다.
+- **점수는 문항 가중치가 같은 평균**입니다. 정확도가 문항 평균이기 때문입니다. 토큰 가중 평균(`jsd_tok_mean`)도 칸 정보에 남깁니다.
+- **강제 실행의 샘플링 설정은 greedy(temperature 0)**입니다. 샘플 결과는 trace로 덮어쓰이므로 점수에 영향이 없습니다. JSD는 원 로짓(T = 1)의 분포로 잽니다.
+- **칸 파일마다 `.json`(정보)과 `.npz`(토큰별 jsd·nll·top1, teacher는 tok_lp)를 함께 씁니다.** 로그인 노드의 python3에는 torch가 없기 때문입니다. helper의 `chk118p6.py`와 `ana118p6.py`는 numpy만 씁니다. 두 스크립트는 실제 trace 구조와 p1–p3 정확도 행에 가짜 칸 값을 넣어 끝까지 돌려 봤습니다(표 형식, 순위 상관, cap별 regret, 쌍 검사 PASS/FAIL 동작 확인. 가짜 값이라 결과 수는 의미 없음).
+- **helper를 한 번 다시 띄웠습니다.** 상한을 10 h에서 24 h로 늘리려고 제 PID 1487491만 kill했습니다. 첫 로그는 `process/helpers/E-0118-post118p6.try1.log`입니다.
+
+### 호출 기록
+- 2026-12-14 exec_p6 (opus): 위 (1)–(3)을 준비하고 작업을 제출했습니다. 결과 표는 helper로 넘겼습니다.
+  - 바꾼 파일: `experiments/E-0118/report.md`(## probe p6 추가), `jobs.jsonl`.
+  - 새로 만든 파일: `code/{trace118p6.py, jsd118.py, chk118p6.py, p6chains.py, sub118p6.sh, post118p6.sh, ana118p6.py}`.
+  - 클러스터 자산(`/data-store1/.../E-0118`)에 넣은 것: `p6/traces118p6.json`, `p6/e67/results/gga_plan.pt`(gs15 E-0067 GGA 플랜의 바이트 사본, S-9 팔용, sha256 `2b36c4cb…22ca`), `plans/plan_{ALL16,ALL32f,S15,S25,S40,S50}.pt`(gs15 사본, sha256 일치 확인), `code/` 갱신.
+  - E-0118 폴더 밖의 파일: `process/helpers.txt`와 `process/helpers/E-0118-post118p6{,.try1}.log`(kit bg가 자동으로 기록).

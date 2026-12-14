@@ -1,0 +1,113 @@
+{
+ "pairs": {
+  "PK_m1536.jsonl vs PKref_m1536.jsonl": {
+   "n": 8,
+   "identical": 8,
+   "diffs": []
+  },
+  "ALL32f_m768L64.jsonl vs PK_m768L64.jsonl": {
+   "n": 8,
+   "identical": 8,
+   "diffs": []
+  }
+ },
+ "counters": {
+  "ALL32f_m768L64": {
+   "rt": 0,
+   "sim": 0,
+   "rows_rt": 0,
+   "rows_sim": 0,
+   "check_ok": 0,
+   "check_fail": 0,
+   "slot_mismatch": 0,
+   "ring_zero": 0,
+   "ring_ok": 0,
+   "over_rows": 0,
+   "preempted": 0,
+   "over_M": 0,
+   "max_c_minus_p": 0,
+   "ok": true
+  },
+  "PK_m1536": {
+   "rt": 0,
+   "sim": 0,
+   "rows_rt": 0,
+   "rows_sim": 0,
+   "check_ok": 0,
+   "check_fail": 0,
+   "slot_mismatch": 0,
+   "ring_zero": 0,
+   "ring_ok": 0,
+   "over_rows": 0,
+   "preempted": 0,
+   "over_M": 0,
+   "max_c_minus_p": 0,
+   "ok": true
+  },
+  "PK_m512": {
+   "rt": 503030,
+   "sim": 503030,
+   "rows_rt": 8,
+   "rows_sim": 8,
+   "check_ok": 64,
+   "check_fail": 0,
+   "slot_mismatch": 0,
+   "ring_zero": 0,
+   "ring_ok": 64,
+   "over_rows": 0,
+   "preempted": 0,
+   "over_M": 0,
+   "max_c_minus_p": 131018,
+   "ok": true
+  },
+  "PK_m768L64": {
+   "rt": 0,
+   "sim": 0,
+   "rows_rt": 0,
+   "rows_sim": 0,
+   "check_ok": 0,
+   "check_fail": 0,
+   "slot_mismatch": 0,
+   "ring_zero": 0,
+   "ring_ok": 0,
+   "over_rows": 0,
+   "preempted": 0,
+   "over_M": 0,
+   "max_c_minus_p": 0,
+   "ok": true
+  },
+  "PKref_m1536": {
+   "rt": 0,
+   "sim": 0,
+   "rows_rt": 0,
+   "rows_sim": 0,
+   "check_ok": 0,
+   "check_fail": 0,
+   "slot_mismatch": 0,
+   "ring_zero": 0,
+   "ring_ok": 0,
+   "over_rows": 0,
+   "preempted": 0,
+   "over_M": 0,
+   "max_c_minus_p": 0,
+   "ok": true
+  },
+  "S30_m768": {
+   "rt": 177206,
+   "sim": 177206,
+   "rows_rt": 8,
+   "rows_sim": 8,
+   "check_ok": 64,
+   "check_fail": 0,
+   "slot_mismatch": 0,
+   "ring_zero": 0,
+   "ring_ok": 64,
+   "over_rows": 0,
+   "preempted": 0,
+   "over_M": 0,
+   "max_c_minus_p": 131018,
+   "ok": true
+  }
+ },
+ "failed": []
+}

@@ -183,6 +183,77 @@ def codex_window():
     return None
 
 
+# Codex API list prices, $ per 1M tokens: input, cached input, output (third-party listings 2026-12; Codex itself runs
+# on the plan window, so this only puts Codex next to Claude's $ in one unit)
+CODEX_PRICE = {"astra": (8.0, 0.40, 40.0), "sol": (2.0, 0.10, 10.0)}
+
+
+def codex_usage(hours: float = 24, root: Path | None = None) -> str:
+    """One line for the hourly check: the window (used %, its rise per hour over the last 6 h from the session records,
+    when it fills vs when it resets), and the last `hours` of Codex use by model on this account (fresh input + output
+    tokens, API-equivalent $), with this project's share when root is given. Reads ~/.codex/sessions only."""
+    cut, now = time.time() - hours * 3600, time.time()
+    use, pts, mine = {}, [], 0.0
+    for f in glob.glob(os.path.expanduser("~/.codex/sessions/*/*/*/*.jsonl")):
+        try:
+            if os.path.getmtime(f) < min(cut, now - 6 * 3600):
+                continue
+            lines = open(f, encoding="utf-8", errors="replace").read().splitlines()
+        except OSError:
+            continue
+        model, cwd, tot = "", "", None
+        for ln in lines:
+            if '"turn_context"' in ln or '"session_meta"' in ln:
+                try:
+                    pl = json.loads(ln).get("payload") or {}
+                except ValueError:
+                    continue
+                model, cwd = pl.get("model") or model, cwd or pl.get("cwd") or ""
+            elif '"token_count"' in ln:
+                try:
+                    x = json.loads(ln)
+                    ts = dt.datetime.fromisoformat(x["timestamp"].replace("Z", "+00:00")).timestamp()
+                except (ValueError, KeyError):
+                    continue
+                pl = x.get("payload") or {}
+                pr = (pl.get("rate_limits") or {}).get("primary") or {}
+                if pr.get("used_percent") is not None:
+                    pts.append((ts, float(pr["used_percent"]), pr.get("resets_at")))
+                if ts >= cut and (pl.get("info") or {}).get("total_token_usage"):
+                    tot = pl["info"]["total_token_usage"]
+        if not tot or os.path.getmtime(f) < cut:
+            continue
+        fam = "astra" if "astra" in model else "sol" if "sol" in model else model or "?"
+        fi, ca, ou = tot.get("input_tokens", 0) - tot.get("cached_input_tokens", 0), tot.get("cached_input_tokens", 0), tot.get("output_tokens", 0)
+        pr_ = CODEX_PRICE.get(fam, (0, 0, 0))
+        usd = (fi * pr_[0] + ca * pr_[1] + ou * pr_[2]) / 1e6
+        u = use.setdefault(fam, [0, 0.0])
+        u[0] += fi + ou
+        u[1] += usd
+        if root and cwd.startswith(str(root)):
+            mine += usd
+    pts.sort()
+    w = codex_window()
+    s = "Codex: "
+    if w:
+        s += f"window {w[0]:.0f}% of {w[1] / 1440:.0f} d, resets {dt.datetime.fromtimestamp(w[2]).strftime('%m-%d %H:%M')}"
+        rec = [p for p in pts if p[0] >= now - 6 * 3600 and p[2] == w[2]]
+        if len(rec) >= 2 and rec[-1][0] - rec[0][0] > 1800:
+            r = (rec[-1][1] - rec[0][1]) / ((rec[-1][0] - rec[0][0]) / 3600)
+            s += f", {r:+.1f}%/h over the last {(rec[-1][0] - rec[0][0]) / 3600:.0f} h"
+            if r > 0:
+                full = now + (100 - w[0]) / r * 3600
+                s += (f", full {dt.datetime.fromtimestamp(full).strftime('%m-%d %H:%M')}"
+                      + (" BEFORE the reset" if full < w[2] else ""))
+    else:
+        s += "window unknown"
+    tot_usd = sum(u[1] for u in use.values())
+    s += f"; last {hours:.0f} h: " + (", ".join(f"{k} {v[0] / 1e6:.1f}M tok ${v[1]:.0f}" for k, v in sorted(use.items()))
+                                     or "no calls") + f" (API-equivalent ${tot_usd:.0f}"
+    s += (f", this project ${mine:.0f})" if root else ")")
+    return s
+
+
 def dated(path: Path, cut: float) -> int:
     n = 0
     for ln in (path.read_text(encoding="utf-8", errors="replace").splitlines() if path.exists() else []):

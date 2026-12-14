@@ -529,6 +529,10 @@ def _gate_rows(f: str) -> list:
     return [r for r in rows or [] if isinstance(r, dict)]
 
 
+FOLLOWUPS_SINCE = 1797168654   # 2026-12-13 22:30 KST, when this check came: batches started before it are not re-opened
+#                                (12-14: it set off 28 re-gates of closed batches within 21 min)
+
+
 def followups(days: float = 3, grace_h: float = 2) -> list:
     """Gate outcomes nobody acted on (12-13 audit: of 17 valuable candidates not adopted, 8 died on a fix or a cheap
     measurement already named): no dispositions, a repair never re-gated, an accept_if not applied, a PARK whose
@@ -537,7 +541,16 @@ def followups(days: float = 3, grace_h: float = 2) -> list:
     for b in sorted(glob.glob("scouts/*/")):
         gates = glob.glob(b + "*gate*.md")
         born = b + "candidates.md"
-        if not gates or now - os.path.getmtime(born if os.path.exists(born) else min(gates, key=os.path.getmtime)) > days * 86400:
+        if not gates:
+            continue
+        t0 = os.path.getmtime(born if os.path.exists(born) else min(gates, key=os.path.getmtime))
+        m = re.match(r"(\d{6})-(\d{4})", b.rstrip("/").split("/")[-1])
+        if m:                                          # the batch's name is its start
+            try:
+                t0 = min(t0, time.mktime(time.strptime(m.group(1) + m.group(2), "%y%m%d%H%M")))
+            except ValueError:
+                pass
+        if now - t0 > days * 86400 or t0 < FOLLOWUPS_SINCE:
             continue
         last_gate = max(os.path.getmtime(f) for f in gates)
         if now - last_gate < grace_h * 3600:
@@ -594,6 +607,12 @@ def lanes() -> int:
     ua = unarmed()
     if ua:
         print(ua)
+    try:                                               # Codex use at every check (user 12-14)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import cost
+        print(cost.codex_usage(24, Path.cwd().resolve()))
+    except Exception as e:                             # noqa: BLE001
+        print(f"Codex use: not measured ({e})")
     fu = followups()
     for ln in fu[:12]:
         print(ln)

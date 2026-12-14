@@ -9,6 +9,11 @@ Assemble: every entry of the ```gaps block in <batch>/codex.md and <batch>/claud
 without one is skipped and named), plus --add sections (idea-board claims, graveyard entries), in random order as
 `## K<n>` without source or rank; keys.md maps K -> source outside the packet. Refuses to overwrite candidates.md
 (a gate may already have read it) unless --force.
+--prior: run by scout_batch.sh before a batch (no decision). Earlier batches on the same areas (the same set of
+comma-separated area keys in their roles.txt) are found; their adoptions are counted from knowledge/claims.jsonl
+(claims whose source / gate names the batch). Prints the dispositions.md files of the last two, which the scouts get
+in stage 2; exits 5 when the last two finished batches on these areas adopted nothing and <batch>/areas.md has no
+`- New fact:` line (12-14 audit: 97 batches in two days, ~9% adopted, the same areas re-scouted up to 21 times).
 --claude: from the ```gate block of <batch>/gate_codex.md, the K sections Codex rated strong / moderate with a verdict
 other than REJECT, and every MERGE, ids unchanged (PROCESS.md "Value gate"). Prints the ids; none -> no Claude call.
 """
@@ -101,6 +106,37 @@ def claude_subset(b: Path) -> int:
     return 0
 
 
+def area_keys(a: str) -> frozenset:
+    return frozenset(x.strip().lower() for x in re.split(r"[,;]", a) if x.strip() and not x.strip().startswith("#"))
+
+
+def prior(b: Path, areas: str, root: Path = Path(".")) -> int:
+    keys = area_keys(areas)
+    if not keys:
+        return 0
+    claims = (root / "knowledge" / "claims.jsonl")
+    ctext = claims.read_text(errors="ignore") if claims.exists() else ""
+    same = []
+    for r in sorted((root / "scouts").glob("*/roles.txt")):
+        d = r.parent
+        if d.resolve() == b.resolve() or not (d / "dispositions.md").exists():
+            continue
+        m = re.search(r"areas:\s*(.*)", r.read_text(errors="ignore").splitlines()[0] if r.read_text(errors="ignore") else "")
+        if m and area_keys(m.group(1)) == keys:
+            same.append(d)
+    last = same[-2:]
+    for d in last:
+        print(d / "dispositions.md")
+    dry = len(last) == 2 and all(not re.search(rf"scouts/{re.escape(d.name)}\b", ctext) for d in last)
+    am = b / "areas.md"
+    if dry and not re.search(r"(?m)^\s*-\s*New fact:", am.read_text(errors="ignore") if am.exists() else ""):
+        print(f"STOP: the last two batches on '{','.join(sorted(keys))}' ({', '.join(d.name for d in last)}) adopted "
+              f"nothing: write the measured fact or result that is new since then as a `- New fact:` line in {am}, "
+              "or name other areas", file=sys.stderr)
+        return 5
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("batch")
@@ -109,8 +145,11 @@ def main(argv=None) -> int:
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--repair", action="store_true", help="--add of already-gated candidates (no Codex attempt needed)")
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--prior", metavar="AREAS", help="earlier batches on these areas (scout_batch.sh)")
     a = ap.parse_args(argv)
     b = Path(a.batch)
+    if a.prior is not None:
+        return prior(b, a.prior)
     return claude_subset(b) if a.claude else assemble(b, a.add, a.force, a.seed, a.repair)
 
 

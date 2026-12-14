@@ -3,6 +3,7 @@
 Updated: 2026-12-12 06:1x KST (PI on gsai-login-2; previous page: archive/RESEARCH.pre1212.md)
 
 ## Now
+- 12-14 10:5x: kit -> f8645f6 (launch guard, Opus briefs need 'untestable:' reason, scout dry-batch stop, Codex resume cap). p5 on gs15 (144 MB cells running); p6 smoke queued on H200 (est. 13:25-13:51); p7 smoke on B200 (A0 64K screen + PK 128K one-shot prefill OK, 18K tok/s); E-0121 p1 anchors running on H200-ZT. statemix repairs -> Codex re-gate 1.
 - 12-14 10:xx (D-097): KV menu {4,3,2} + mixed KV. New probe container E-0121 (E-0118 near 64 GPU-h): p1 = uniform K4/K3/K2 + PK432, mixed KV knapsack (64 KV head units x {2,3,4}), joint KV x state knapsack per (cap, length), accuracy grid state {fp32,S-9,S20,S30} x KV {PK432,K3,Kmix,joint} at 96/128/160 MB on H200.
 - 12-14 10:xx (D-096): user asks 64K/128K long input and a JSD / strided-JSD score for the search. Probe p6 (score validation: per-token JSD vs A0 teacher through each cell's own cap path; whole / last-512 / strided / per-position variants; Spearman vs cell accuracy and within-cap argmin regret) and p7 (RULER 64K/128K with unsaturated tasks picked from an A0 screen, 2 caps per length) started on Slurm B200 (opus, <=16 / <=20 GPU-h). p5 still on gs15.
 - 12-14 09:4x: p5 running on gs15 (6 GPUs busy). Batch statemix: Codex gate REJECT strong x2 (K1 cannot-fail, K2 strawman-rival) -> author repairs running. Slurm smokes H200 / RTXPro6000 still pending. Next: p5 surface -> PI candidate (cap-sized head-mixed state plan as the D1 method contest) + E-0118 revision 3.
