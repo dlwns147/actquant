@@ -6,3 +6,5 @@
 [score118] 120 rows -> fq/acc/PK-S30-m160k2-fq_pu.jsonl
 [score118] 120 rows -> fq/acc/PK-S30-m160k3-fq_pu.jsonl
 [score118] 120 rows -> old/acc/PK-S30-m160k3-old_pu.jsonl
+[score118] 120 rows -> fq/acc/PK-S30-m160k4-fq_pu.jsonl
+[score118] 120 rows -> old/acc/PK-S30-m160k4-old_pu.jsonl

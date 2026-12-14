@@ -26,3 +26,6 @@
 {"run_id": "smoke", "event": "started", "node": "n125", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1783059"}
 {"run_id": "smoke", "event": "eta", "eta": "2026-12-15T01:30"}
 {"run_id": "kad", "event": "eta", "eta": "2026-12-15T02:30"}
+{"run_id": "smoke", "event": "end", "status": "done", "rc": 0, "start": 1797262105, "end": 1797263080, "slurm": "1783059"}
+{"run_id": "kad", "event": "started", "node": "n125", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1783060"}
+{"run_id": "kad", "event": "end", "status": "done", "rc": 0, "start": 1797263100, "end": 1797263492, "slurm": "1783060"}

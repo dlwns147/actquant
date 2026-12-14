@@ -1,0 +1,2 @@
+{"run_id": "E-0128-p1-dev1", "exp": "E-0128", "event": "launch", "where": "slurm H200,H200-ZT", "cmd": "eval128 dev: 4 plans in one loaded model (machinery + speed)", "eta": "queue unknown, see squeue"}
+{"run_id": "E-0128-p1-search", "exp": "E-0128", "event": "launch", "where": "gs15:aqrl_main (no GPU)", "cmd": "search128.py --n 12 --doe-sobol 30", "eta": "64 GPU-h cap or HV stop"}

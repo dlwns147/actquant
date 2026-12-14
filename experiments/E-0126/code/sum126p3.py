@@ -1,5 +1,5 @@
 """E-0126 p3 summary (stdlib only). usage: python3 sum126p3.py <copy of /data-store1/.../E-0126/p3> [<results/gs15/p3>] [log dir]
-tok/s (bench/timing_*.jsonl, both dirs) + kernel bench json + codec oracle (known/*/known_*.json, kvh/known_be) + top-1 (acc/*.json) +
+tok/s (bench/timing_*.jsonl, both dirs) + kernel bench json + codec oracle (known/*/known_*.json; kvh/known_* via sum126 on kvh/) + top-1 (acc/*.json) +
 kvh126 unit oracle (kvh/unit.json) + engine logits compare lines (log E-0126-p3-kvh.log, '"all_equal"')."""
 import glob, json, os, sys, subprocess
 
@@ -8,7 +8,7 @@ for d in ds:
     print(f'\n### {d}')
     for d2 in (d, f'{d}/kvh'):
         if os.path.isdir(f'{d2}/bench'): sys.stdout.flush(); subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sum126.py'), d2])
-    for f in sorted(glob.glob(f'{d}/known/*/known_*.json') + glob.glob(f'{d}/kvh/known_*/known_*.json')):
+    for f in sorted(glob.glob(f'{d}/known/*/known_*.json')):
         r = json.load(open(f)); y, o = r['ycmp'], r['orc']
         by = ', '.join(f"{k} {v}/{y['numel'].get(k)}" for k, v in y['bytes'].items()) if y['calls'] else 'n/a (width 32)'
         print(f"| {os.path.relpath(os.path.dirname(f), d)}/{r['arm']} | {r['stats']['y']} | {by} | {y['o_differ']} / {y['o_values']}, {y['o_max_abs']:.2g} | "

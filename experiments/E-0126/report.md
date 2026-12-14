@@ -243,7 +243,7 @@ best_nw {}
 cls {}
 
 ## probe p3 (2026-12-15, exec_p3, opus): RTX PRO 6000 측정 경로 + KV 유닛별 폭 + vLLM top-1 기준 — 판정 없음 (D3 도구 작업)
-status: **running** (작성 시점 12-15 00:2x). 아래에는 아직 측정 수가 없음: 모든 단계가 RTXPro6000 Slurm 대기 또는 gs15 GPU 7 대기 중. 끝나면 helper (E-0126-p3-helper-all)가 이 파일 끝에 "helper 집계 p3 all" 표를 붙임.
+status: **running** (작성 시점 12-15 00:2x; 00:4x에 "측정 (중간)" 추가). s1 / K2S5-sbe / top1은 끝남, 나머지 14단계는 RTXPro6000 Slurm 또는 gs15 GPU 7 대기 중. 끝나면 helper (E-0126-p3-helper-all)가 이 파일 끝에 "helper 집계 p3 all" 표를 붙임.
 
 ### 사실 (작성 시점)
 1. **RTX에서 바로 재기 (지시 1)**
@@ -291,12 +291,56 @@ status: **running** (작성 시점 12-15 00:2x). 아래에는 아직 측정 수�
      - 비교 8개: S20 base / sbe / smax vs K4-S20, K3S20 sbe / smax vs K3-S20, S20 sbe vs PK-S20, JK128L16 sbe / smax vs J128L16.
    - 같은 GPU 조건: 기준과 엔진을 **한 작업 (같은 할당) 안에서** 차례로 돌림 (단계 "top1"; RTX PRO 6000).
    - H200 / H200-PCIe에 먼저 넣었으나, 예상 시작이 12-16 11:37이라 취소하고 RTX로 옮김. auto 설정은 RTX s1 json을 씀.
-   - 이 경로 (jsd126 MIX, acc126, kvh126, kvt126)는 GPU에서 아직 한 번도 돌지 않았음 (login node py_compile만).
+   - (00:2x 작성 당시) 이 경로는 GPU에서 돌기 전이었음. 00:4x: jsd126 / acc126 / kvh126은 top1 단계에서 오류 없이 돌았음 (아래 "측정 (중간)"). kvt126 (KV oracle)은 아직 안 돌았음.
+
+### 측정 (중간, 12-15 00:4x; exec_p3가 Slurm 결과 파일에서 직접 읽음. 나머지는 helper 집계)
+작성 직후 RTXPro6000 slot 하나가 비어 s1 → K2S5-sbe → top1이 Slurm n99에서 차례로 돌았음 (race는 셋 다 Slurm에 맡김).
+
+**1. 커널 (s1, bench126s, RTX PRO 6000 n99; exec_15 dump S5 layer 0)**
+
+| 설정 | RTX가 고른 class별 설정 (폭: 변형, NW) | 층 ms 128행 | 층 ms 512행 | dump 3 step, base 대비 다른 것 |
+|---|---|---|---|---|
+| base (gdn126s 모두 off) | — | 0.748 | 2.361 | — |
+| auto_be | 2/4/6/8: dx NW 4, 16: base NW 4 | 0.669 | 2.072 | **0** (o, codes, aux, 큐 모두) |
+| auto_nc | 2/8: dxfq NW 4, 4/6: wp NW 4, 16: base | 0.531 | 1.653 | o 256개 (o1 192, o3 64), 저장 상태 0 |
+| auto_max | 2: fqfd NW 2, 4/8: rcwpfqfd NW 2, 6: rcwpfqfd NW 4, 16: base | 0.327 | **1.032** | codes 10,624 byte (최대 2 step), aux 3,328, qp 3,072, qps 18,304, o 34,624 |
+
+- 512행 층 ms를 base와 비교하면 auto_be 0.88배, auto_nc 0.70배, auto_max 0.44배.
+
+**2. 엔진 tok/s (bench98t workload, RTX PRO 6000 Slurm n99)**
+
+| run | MF | 첫 3 구간 (tok/s) | ms/step | 600 s window tok/s | peak GiB |
+|---|---|---|---|---|---|
+| K2S5 auto_be | 512 | 5,151 / 4,915 / 4,863 | 102.8 | 3,394 | 62.8 |
+
+- 같은 잣대의 E-0098 exec_22 engine98x K2S5 (gs15)는 4,580 tok/s.
+- **6,000 bar 아래.** 나머지 8개 (S20 / K3S20 sbe, 세 arm의 snc / smax)와 K2S5-base는 대기 중.
+
+**3. top-1 vs vLLM fake-quant (top1 단계, Slurm n99 RTX PRO 6000 한 작업 안에서 기준 → 엔진; 8 trace × 1,024 = 8,192 step, bar 98 %)**
+- vLLM 기준 4개: 모두 token mismatch 0, 선점 0 (jsd126 + fq125, 각 1–2분).
+
+| 엔진 arm (설정) | vLLM 기준 | top-1 일치 | 불일치 | 그중 기준 margin ≤ 0.5 | top-1 log-prob 차 평균 / 최대 |
+|---|---|---|---|---|---|
+| S20 (gdn126 base) | K4-S20 @128 | **99.66 %** | 28 | 28 | 0.0059 / 0.17 |
+| S20 auto_be | K4-S20 @128 | **99.61 %** | 32 | 32 | 0.0059 / 0.17 |
+| S20 auto_max | K4-S20 @128 | **99.54 %** | 38 | 38 | 0.0059 / 0.16 |
+| K3S20 auto_be | K3-S20 @128 | **99.48 %** | 43 | 42 | 0.0072 / 0.37 |
+| K3S20 auto_max | K3-S20 @128 | **99.44 %** | 46 | 45 | 0.0072 / 0.30 |
+| S20 auto_be | PK-S20 @128 (KV 경로가 다름, 참고) | 99.49 % | 42 | 42 | 0.0069 / 0.25 |
+| **JK128L16 auto_be** (KV head별 폭 + 상태 joint) | J128L16 MIX @128 | **99.06 %** | 77 | 76 | 0.0104 / 1.23 |
+| **JK128L16 auto_max** | J128L16 MIX @128 | **99.23 %** | 63 | 62 | 0.0104 / 1.88 |
+
+- 8개 모두 98 % 이상.
+- S20 base와 auto_be가 같은 수가 아님 (28 vs 32 불일치). dump 커널 bench에서는 auto_be가 base와 bytes-equal이었으므로, 엔진 안에서 어디가 갈리는지 (S20의 fp32 / fp16 head 경로 등)는 아직 확인하지 않음. known 단계의 S20 auto_be oracle이 이를 보여줄 것.
+- JK128L16 행은 kvh126 경로 (KV head별 폭 arena + `_attn_split_h`)로 끝까지 돌았음 (오류 없음). 그 KV oracle (unit / HU4 vs R)은 kvh 단계에서 아직 대기 중.
+
+**GPU-h (중간)**: s1 0.06 h, K2S5-sbe 0.17 h, top1 0.17 h → 0.39 h (jobs.jsonl end − start).
 
 ### 작업 (jobs.jsonl)
 | run id | 어디 | 상태 (작성 시점) |
 |---|---|---|
-| E-0126-p3-{s1, top1, K2S5/S20/K3S20 × sbe/snc/smax, kvh, JK128L16-sbe/smax, known, K2S5-base, s1plans} | Slurm RTXPro6000 1782833–1782845, 1782898–1782899, 1782947–1782948 (또는 race로 gs15 GPU 7) | pending |
+| E-0126-p3-s1 / -K2S5-sbe / -top1 | Slurm RTXPro6000 n99 (1782833 / 1782834 / 1782947) | done (00:4x) |
+| E-0126-p3-{S20/K3S20 sbe, 세 arm × snc/smax, kvh, JK128L16-sbe/smax, known, K2S5-base, s1plans} | Slurm RTXPro6000 1782835–1782845, 1782898–1782899, 1782948 (또는 race로 gs15 GPU 7) | pending (top1 / kvh 외에는 nice 100으로 순서를 뒤로 미룸) |
 | E-0126-p3-race2 | login nohup (race126.sh stages126p3b.txt) | running |
 | E-0126-p3-helper-all | login nohup (helper126p3.sh) | running: race done 줄 + Slurm 17개가 끝나면 results/p3/summary_all.md → 이 파일 끝 |
 | E-0126-p3-vref / -acc / -kvh (1782860/61/97), -top1 / -kvh2 (1782917/18) | Slurm H200 | 시작 전 취소 (대기 35 h) |
