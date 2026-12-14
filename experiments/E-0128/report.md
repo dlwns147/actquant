@@ -181,3 +181,40 @@ fast128 통과(p2 보고 또는 jobs.jsonl) 확인 뒤, gs15에서(`$R` = `/SSD/
 
 ### 호출 기록
 - 2026-12-15 exec_p2 (sonnet, continuation 2): 코드 변경 없음. gs15 작업 3개 실패(위), 임시 파일 없음. jobs.jsonl에 `E-0128-p2-tok32` launch 줄.
+
+## probe p2s
+
+**상태 (12-15 04:xx, exec_p2s): `waiting_queue` — 평가기는 만들어 8 trace로 시험했고, 120 trace 본 실행 5개는 Slurm RTXPro6000 큐에서 시작을 기다립니다. 충실도 결과와 판정은 아직 없습니다. 쓴 GPU-h ≈ 0.25(시험만).**
+
+### 사실 (1) 만든 것 (`code/strided128_p2s.py`, 새 파일; search/나 다른 실험 코드는 고치지 않았음)
+- 프로토콜 = search의 `eval_loss`(prefill_prompt + stride)를 vLLM 러너로 옮긴 것입니다. decode replay는 쓰지 않습니다(D-108). stride 1 실행도 없습니다.
+  - 요청 하나 = 프롬프트 + A0 trace 전체, `max_tokens=1`. **chunked prefill의 chunk 크기는 `scheduler_config.long_prefill_token_threshold = stride`**로 정합니다(요청마다 엔진 단계당 정확히 stride 토큰, 예산 `max_num_batched_tokens` 65536 ≥ 120 × stride). trace-replay API는 쓰지 않았습니다(한 단계에 1 토큰뿐).
+  - **프롬프트는 통째로 한 단계에 prefill**합니다(search의 `model(prompt_input)`와 같음). 스케줄러 `schedule()`을 감싸 첫 단계만 threshold 0, `Request.num_tokens` / `num_tokens_with_spec`를 그 호출 안에서만 n_in으로 보이게 했습니다. 시험 로그: step 1 = 732 토큰(8 trace 프롬프트), step 2부터 8 × 32 = 256 토큰. 비동기 스케줄링은 끕니다(`async_scheduling=False`; 켜면 chunk가 안 나뉨).
+  - KV: vllm121 PK 경로(KIVI g128 + Hadamard, sched121 PK 진행 폭 스케줄)에 vllm111 `_kvq_prog`의 **chunk 이어붙임 판**을 넣었습니다: chunk가 덮는 [s, e)에서 group g < (e−1)//128 − 1 중 아직 안 코딩된 것을 코딩하고, 단계가 chunk 안에서 바뀌면 전부 새 폭으로 다시 코딩합니다(s = 0이면 vllm111과 같음). **SnapKV-D 압축은 끕니다**(LUT 무한대): 이 점수는 양자화만 잽니다. 칸마다 "실제 실행에서 압축이 일어났을 trace 수"(`n_trace_would_compact`)를 기록합니다.
+  - 상태: fq125 제자리 fake quant(E125_FQ=1 경로). fq125의 `_forward_core` 래퍼가 prefill 행마다 매 forward 뒤 `apply_prefill`(GGA, PW 큐 비움)을 하므로 **매 chunk 뒤에 상태가 양자화**됩니다. 마지막 chunk가 1 토큰이면 fused decode 커널이 처리합니다. PK 칸은 plan_ALL32f(fp32 상태).
+  - 점수: trace 마지막 512 위치의 hidden state를 `model.forward` 안에서 골라 로짓 → p6와 같은 JSD(teacher top-128 + 나머지, E-0118 p6 `teacher_A0.pt`). 행 배치는 러너의 `sort_batch_req_ids`를 감싸 받습니다. 모든 위치가 정확히 1번 써졌는지(`count_not_one`)와 선점(`preempted`)을 칸마다 검사합니다.
+  - **한 모델에 칸 여러 개**: 칸(PK 임계값 T, fq125 플랜)을 프로세스 안에서 바꿉니다(모델 로드 140–190 s는 한 번).
+- 분석: `code/ana_p2s.py <cells 루트>`(numpy만). p6 정확도·저장된 last512는 `results/p2s/p6_stored.json`(E-0118 ana118p6.json에서 뽑음). 칸 목록 `results/p2s/cells.txt` = p6의 SPK / ALL32f / PKref를 뺀 43칸 + A0 (정확도가 있는 칸 34).
+
+### 사실 (2) 8 trace 시험 (`sub8.json`, gs15 GPU 0, RTX PRO 6000; `p2s/dev4`)
+| 칸 | stride 128 last512 | stride 32 last512 | 비고 |
+|---|---:|---:|---|
+| A0 (양자화 없음) | 3.18e-5 | 3.60e-5 | **정답 검사: 0이 아님.** 같은 가중치·같은 trace인데 teacher는 decode 커널, 이쪽은 chunked prefill 커널이라 bf16 수치 차이가 남은 하한입니다. p6 PK@192(9.7e-5)보다 작습니다. |
+| PK@128 | 5.91e-4 | 6.20e-4 | 8 trace 중 3개는 실제 실행에서 압축이 일어날 trace(여기서는 압축 없음) |
+| S20@128 | 4.15e-4 | 4.54e-4 | |
+- 모든 실행 `count_not_one` 0, 선점 0. 속도(8 trace, 68K 토큰): stride 32 칸당 15 s(425 단계), stride 128 칸당 4–10 s. 120 trace 속도는 본 실행에서 잽니다.
+- 이 값은 판정 근거가 아닙니다(8 trace, 압축 없음이라 p6 저장값과도 같은 잣대가 아님).
+
+### 사실 (3) 큐 상태 (이 호출 종료 시점)
+- gs15 GPU는 0·1·2·4·5가 다른 작업, 3·6·7은 쓰지 않는 GPU였고(7만 비었으나 금지) 빈 GPU가 없어 Slurm RTXPro6000(gs15와 같은 RTX PRO 6000)에 5개를 냈습니다: 1785261(stride 128, 120 trace), 1785262(stride 32, 120 trace), 1785263(stride 8, strat40), 1785264(stride 16, strat40), 1785265(strat40 stride 128·32). 모두 PENDING(예상 시작 12-15 17:21). 충실도 비교는 gs15와 Slurm이 같은 GPU 종류라 가능합니다(dev 시험은 gs15, 본 실행은 Slurm).
+- 예상 GPU-h: 칸 44개 × (128: ~40 s, 32: ~90 s, strat40 stride 8: ~80 s, 16: ~45 s) + 모델 로드 5 × 3 분 ≈ 4 GPU-h (예산 6 이내).
+
+### 다음 호출이 할 일
+1. 결과: Slurm 작업이 끝나면 `/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128/p2s/{full128,full32,s40_8,s40_16,s40_128_32}/*.json`(칸별 json)이 생깁니다. `python3 code/ana_p2s.py /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128/p2s > results/p2s/tables.md`.
+2. 판정 규칙(사전 고정): 정확도 Spearman이 저장된 last512(−0.947, 같은 칸에서는 표가 같이 냄)보다 0.05 이내로 강하고(≤ −0.897) cap별 argmin이 측정된 최고 칸과 같은 가장 싼 stride를 고릅니다. 정확도와의 비교는 압축이 없는 칸(표의 "no-compaction cells")과 전체 칸을 둘 다 냅니다 — 압축이 있는 칸의 정확도에는 압축 손실이 들어 있어 양자화만 재는 이 점수와 같은 잣대가 아닙니다.
+3. 통과하면 p3b / p3d의 fast128 자리에 쓸 명령(칸 = 플랜 하나 단위로 `--cells`에 넣는 현재 형태는 p6 칸 전용입니다. 단위 플랜(W, 상태 비트)을 받는 입력은 아직 없습니다 — KV 정적 폭 맵용 커널 `_kvq_mix`와 enc128 → fq125 플랜 변환을 이어붙여야 합니다):
+   `python -u code/strided128_p2s.py --traces p6/traces118p6.json --teacher-file p6/teacher_A0.pt --cells <arm:M,...> --strides <stride> [--sub sub40.json] --out <dir>`
+4. 통과하지 못하면 p3b/p3d의 단위 비용을 이 평가기로 구하지 않습니다(D-108: decode 대체 없음).
+
+### 호출 기록
+- 2026-12-15 exec_p2s (sonnet): 새 파일 `code/{strided128_p2s.py, ana_p2s.py}`, `results/p2s/{p6_stored.json, cells.txt}`. gs15 GPU 0 시험 1회(dev4, 2.4 분), Slurm 시험 3회(dev1 = schedule() 인자 오류, dev2 = chunk가 안 나뉨 확인, dev3 = 스케줄러 로그) ≈ 0.25 GPU-h. 임시 파일(scratchpad t/)은 정리함.

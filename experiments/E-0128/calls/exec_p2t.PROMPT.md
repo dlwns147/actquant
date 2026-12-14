@@ -1,0 +1,6 @@
+# E-0128 p2t — run the p2s strided-JSD fidelity jobs on gs15 now (Slurm queue says 17:21) and analyze
+Read experiments/E-0128/report.md "## probe p2s" (what was built, the 5 run definitions, the exact command, ana_p2s.py). D-108: no decode replay.
+1. gs15 GPUs 0 and 5 are free now (E-0130 finished). Fresh-free check each (no process, < 1 GiB) right before launch; never GPUs 1,2,3,4,6,7.
+2. Run the same 5 runs there (full128 + full32 first, one per GPU; then s40_8, s40_16, s40_128_32), same code/teacher/cells/out layout (out under the gs15 E-0128 tree, then copy results to /data-store1/.../E-0128/p2s or point ana_p2s.py at the gs15 copy). Log launch/end lines in experiments/E-0128/jobs.jsonl.
+3. Once both 120-trace runs are running on gs15, scancel ONLY our pending Slurm jobs 1785261 1785262 1785263 1785264 1785265 (exact ids; never others).
+4. When done: `python3 code/ana_p2s.py <cells root> > results/p2s/tables.md`; report Spearman vs accuracy (all / no-compaction cells), per-cap argmin vs accuracy argmin, Spearman vs stored p6 last512, seconds per plan per stride. Apply the p2 acceptance used for fast128 (rank fidelity vs existing numbers) and write the verdict line: which stride (if any) replaces fast128 as the search score. Korean section "probe p2t" in report.md. Budget <= 5 GPU-h.

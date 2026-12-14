@@ -89,3 +89,4 @@
 {"run_id": "E-0128-p2s-s16-sub40", "exp": "E-0128", "event": "launch", "where": "slurm RTXPro6000 1785264", "cmd": "strided128_p2s.py 44 cells --strides 16 --sub sub40.json", "eta": "~40 min + queue (pool full, est start unknown)"}
 {"run_id": "E-0128-p2s-s40-small", "exp": "E-0128", "event": "launch", "where": "slurm RTXPro6000 1785265", "cmd": "strided128_p2s.py 44 cells --strides 128,32 --sub sub40.json", "eta": "~30 min + queue (pool full, est start unknown)"}
 {"run_id": "E-0128-p3b-acc-g0", "event": "note", "note": "M128L16 k0 OOM on GPU 0 (other user 66 GB); claim removed + requeued"}
+{"run_id": "E-0128-p3b-v1-g1", "event": "note", "note": "34 front plans measured (additivity); now 29 dm_* plans (DP front point at each measured plan bytes) on the same worker"}
