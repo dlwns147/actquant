@@ -122,3 +122,4 @@
 - E-0120 · - · E-0120 — PARK check (breadth K2): does a KV-read error written into the fp32 GDN state persist afte… · ESTIMAND MISSING
 - E-0121 · probe container (D-097): KV {4,3,2} + mixed KV x state plans, joint knapsack, accuracy grid at 96/128/160 MB · p1 running (opus, Slurm H200, <=30 GPU-h) · author claude
 - E-0122 · probe container (D-096 / D-005): long-horizon JSD score on non-benchmark traces, 41 E-0118 p6 cells · p1 running (sonnet, gs15, <=10 GPU-h) · author claude
+- E-0123 · PARK feasibility (batch 261214-1800-method K2): token-ID 512-token GDN state rebuild at first forced KV demotion — peak bytes, transition gap, tok/s at 112/160 MB · p1 running (sonnet, <=8 GPU-h) · author claude

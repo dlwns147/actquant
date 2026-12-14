@@ -1,0 +1,7 @@
+# E-0123 — PARK feasibility check for batch 261214-1800-method K2 (state rebuild at the first forced KV demotion)
+- Status: feasibility probe only (no result on the question). Not locked; no WIN / KILL on accuracy.
+- Gate (Codex re-gate 1, verbatim in gate_K2_park.md): PARK strong. missing = whether a token-ID-based 512-token rebuild of the active GDN state meets the serving-cost conditions at both caps (112 / 160 MB): one-request transition check, then up to 64 non-verdict requests per cap measuring overlapped peak bytes, the inter-token gap at the transition, and throughput at the same load (6,000 tok/s is the CHARTER D3 bar; the existing state path is 3.5-3.8K, the new one unmeasured).
+- Decisions as the gate named them: both caps pass -> fix the verdict size from eligible rivals and per-item discordance within 64 GPU-h (then a prereg); fail -> stop the deployment test of this rebuild implementation, accuracy conclusion reserved.
+- Our-tooling rule (PROCESS PARK): a failure of our own tooling (crash, too-coarse implementation) records the failed configuration and the redesign / resource it needs; the question stays open.
+- Units: non-verdict development requests (generated task-format, not MATH verdict items, not E-0118 strata).
+- Budget <= 8 GPU-h; RTX PRO 6000 (gs15 when free, else Slurm RTXPro6000 via tools/slurm/vllm_job.sbatch) so throughput matches the other arms' GPU type.
