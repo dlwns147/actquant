@@ -61,7 +61,7 @@ def _ref(hidden_states, conv_state, weight, bias=None, activation=None):
     return out.to(hidden_states.dtype)
 
 
-if os.environ.get('E126_CONV') == '1':
+if os.environ.get('E126_CONV', '1') == '1':
     import transformers.models.qwen3_5.modeling_qwen3_5 as M
     M.causal_conv1d_update = causal_conv1d_update
 

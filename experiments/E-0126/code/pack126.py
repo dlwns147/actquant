@@ -10,7 +10,7 @@ import engine98f as EF
 import score98 as S8
 import engine98i as EI                                           # noqa: F401
 
-ON = os.environ.get('E126_PACK', '0') == '1'
+ON = os.environ.get('E126_PACK', '1') == '1'
 STATS = dict(rows=0, groups=0)
 Q = P.Q
 _AR = {}
@@ -35,26 +35,47 @@ def _dst(a, off, w, T, role, nkv, D):
             a[:, off + n1 + n2:off + n1 + 2 * n2].view(torch.bfloat16).view(shs))
 
 
-def _put_batch(a, off, role, w, T, X, rows, d0, nkv, D):
-    """X [B, nkv, n, D] rotated bf16 (ring order already resolved) -> positions [d0_b, d0_b + n) of rows; same bytes as ArenaLayer.put per row."""
-    G = P.G; dev = X.device; B, _, n, _ = X.shape
-    c, mx, mn = _dst(a, off, w, T, role, nkv, D)
+def _store(a, off, role, w, T, qc, qx, qn, rows, d0, nkv, D, n):
+    """write quantised (codes, mx, mn) of [B, nkv, ...] into the arena block at byte offset off (same indices as the per-row put)."""
+    G = P.G; dev = qc.device
     ri = rows[:, None, None, None]; hi = _ar(nkv, dev)[None, :, None, None]
-    tok = d0[:, None] + _ar(n, dev)[None, :]                                  # [B, n]
-    if role == 'K': X = X.transpose(2, 3)
-    if w == 16:
-        if role == 'K': c[ri, hi, _ar(D, dev)[None, None, :, None], tok[:, None, None, :]] = X
-        else: c[ri, hi, tok[:, None, :, None], _ar(D, dev)[None, None, None, :]] = X
-        return
-    qc, qx, qn = Q.qpack(X.contiguous(), w)
+    c, mx, mn = _dst(a, off, w, T, role, nkv, D)
     if role == 'K':
         di = _ar(D, dev)[None, None, :, None]
         cc = (d0 * w // 32)[:, None] + _ar(n * w // 32, dev)[None, :]; sc = (d0 // G)[:, None] + _ar(n // G, dev)[None, :]
         c[ri, hi, di, cc[:, None, None, :]] = qc; mx[ri, hi, di, sc[:, None, None, :]] = qx; mn[ri, hi, di, sc[:, None, None, :]] = qn
     else:
-        ti = tok[:, None, :, None]
+        tok = d0[:, None] + _ar(n, dev)[None, :]; ti = tok[:, None, :, None]
         c[ri, hi, ti, _ar(D * w // 32, dev)[None, None, None, :]] = qc
         mx[ri, hi, ti, _ar(D // G, dev)[None, None, None, :]] = qx; mn[ri, hi, ti, _ar(D // G, dev)[None, None, None, :]] = qn
+
+
+def _put_batch(a, off, role, w, T, X, rows, d0, nkv, D):
+    """X [B, nkv, n, D] rotated bf16 (ring order already resolved) -> positions [d0_b, d0_b + n) of rows; same bytes as ArenaLayer.put per row."""
+    dev = X.device; B, _, n, _ = X.shape
+    if w == 16:
+        c, _, _ = _dst(a, off, w, T, role, nkv, D)
+        ri = rows[:, None, None, None]; hi = _ar(nkv, dev)[None, :, None, None]; tok = d0[:, None] + _ar(n, dev)[None, :]
+        if role == 'K': c[ri, hi, _ar(D, dev)[None, None, :, None], tok[:, None, None, :]] = X.transpose(2, 3)
+        else: c[ri, hi, tok[:, None, :, None], _ar(D, dev)[None, None, None, :]] = X
+        return
+    if role == 'K': X = X.transpose(2, 3)
+    qc, qx, qn = Q.qpack(X.contiguous(), w)
+    _store(a, off, role, w, T, qc, qx, qn, rows, d0, nkv, D, n)
+
+
+def _put_heads(a, offs, role, ws, T, X, rows, d0, D):
+    """per-head layer: heads of equal width share ONE qpack (leading dims only -> bitwise equal to one call per head), stores per head."""
+    n = X.shape[2]; by = {}
+    for h, w in enumerate(ws): by.setdefault(w, []).append(h)
+    for w, hs in by.items():
+        if w == 16 or len(hs) == 1:
+            for h in hs: _put_batch(a, offs[h], role, w, T, X[:, h:h + 1], rows, d0, 1, D)
+            continue
+        Xs = X[:, hs]
+        if role == 'K': Xs = Xs.transpose(2, 3)
+        qc, qx, qn = Q.qpack(Xs.contiguous(), w)
+        for j, h in enumerate(hs): _store(a, offs[h], role, w, T, qc[:, j:j + 1], qx[:, j:j + 1], qn[:, j:j + 1], rows, d0, 1, D, n)
 
 
 def _flush(s, sl, groups):
@@ -69,7 +90,7 @@ def _flush(s, sl, groups):
         for role, w, X, a in (('K', wk, Xk, Ly.ak), ('V', wv, Xv, Ly.av)):
             if isinstance(w, tuple):
                 offs = Ly.ok_ if role == 'K' else Ly.ov_
-                for h, wh in enumerate(w): _put_batch(a, offs[h], role, wh, T, X[:, h:h + 1], rows, d0, 1, D)
+                _put_heads(a, offs, role, w, T, X, rows, d0, D)
             else: _put_batch(a, 0, role, w, T, X, rows, d0, nkv, D)
         STATS['groups'] += 1
 
