@@ -1,0 +1,10 @@
+{"run_id": "j-teacher", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797253893, "note": "A0 teacher re-made with jsd124 (the 1 GB E-0118 teacher copy to gs15 runs at 0.3 MB/s); cross-check vs E-0118 teacher_A0.npz", "lines": "gs15 /SSD/actquant_rloop/E-0124/jobs_gs15.jsonl"}
+{"run_id": "j-teacher", "event": "eta", "eta": "2026-12-14T22:23"}
+{"run_id": "j-teacher", "event": "end", "status": "not_run", "why": "job124.sh was not on gs15 yet (exit at once, no GPU time); the 1 GB E-0118 teacher copy finished (sha ok), so p6/teacher_A0.pt is used and no teacher is re-made", "t": 1797253939}
+{"run_id": "j-A0stud", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797253945, "kind": "jsd known-answer"}
+{"run_id": "j-PK-S20_m128", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [5], "gpu_type": "RTX PRO 6000", "t": 1797253945, "kind": "jsd known-answer"}
+{"run_id": "j-KAT", "event": "eta", "eta": "2026-12-14T22:37"}
+{"run_id": "E-0124-disp124b", "event": "helper", "note": "bg helper pid 380850 (log process/helpers/E-0124-disp124b.log, 60 s/line, 12 h cap): phase 1 = JSD queue (31 jobs, ~8.5 GPU-h est), then ana124 picks, phase 2 = accuracy (6 plans x 3 seeds), GPUs 0,5 + any free of 1,2,4 (after 3 free polls); never 3, 6, 7; first helper pid 380351 killed after 1 poll (it would have taken GPU 7)", "t": 1797254083}
+{"run_id": "E-0124-jsd-queue", "event": "eta", "eta": "2026-12-15T04:00", "note": "2 GPUs until E-0121 p1c/p1d end (~23:30), then up to 5; accuracy phase after"}
+{"run_id": "j-A0stud", "event": "end", "status": "done", "rc": 0, "gpu": 0, "start": 1797253945, "end": 1797254323, "gpu_h": 0.105}
+{"run_id": "j-K3-fp32_m128", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797254380, "kind": "corner", "est_h": 0.2}

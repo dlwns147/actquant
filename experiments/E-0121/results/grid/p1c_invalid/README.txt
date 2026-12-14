@@ -1,0 +1,1 @@
+p1c S20 / S30 rows: INVALID (p1d: the p1c row-recycling rule took shadow rows from live requests; report.md ## probe p1d). Kept for the record. Flat copies (cap levels overwrite each other, as final121c.sh copied them). ana121_p1c.* = the p1c analysis (includes these invalid cells).

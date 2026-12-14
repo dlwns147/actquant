@@ -1,0 +1,6 @@
+# E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict)
+- User D-100 (12-14 22:2x): "kv state joint 패킹 커널 최적화도 진행해 slurm 으로 하든가 gs15로 하든가". D3 acceptance (CHARTER 1.1): codec oracle pass and >= 6,000 generated tok/s per RTX PRO 6000 for every joint arm.
+- Start: E-0098 engine98x (exec_22, 12-13): KV arms K2 6,253 / K 5,696 / R 5,685; state arms K2S5 4,580, K3S5 4,486, S5 4,332 tok/s (early-window, 416-512 live rows, gs15); K2S5 top-1 97.99 % vs 98 % bar; supports fixed S5-type state rows only.
+- Missing for D1: (a) mixed per-head state plans with fp32 heads (S20 / S30, E-0124 joint plans: widths {2,4,6,8,16,32} per head), (b) KIVI g128 KV per-unit widths {2,3,4} (K3, PK432, Kmix, joint maps) with the cap schedule, (c) state arms >= 6,000.
+- Acceptance per arm: codec oracle (packed codes == reference codec codes / fake-quant values on a fixed trace, as E-0098's acceptance) and top-1 agreement vs the vLLM fake-quant arm >= 98 % on 8,192 steps; tok/s on the bench98t workload (512 MATH items, cap 16,384, 600-s window, first-3-interval and window rates), gs15 RTX PRO 6000 (or Slurm RTXPro6000 = bitwise gs15) for the final numbers.
+- Budget <= 20 GPU-h.

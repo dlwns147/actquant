@@ -61,15 +61,16 @@ def apply_rope(x, pos, inv, rot):
 
 
 # ---------------------------------------------------------------------------------------------------------------- kernels used for partial demotion
-def _jit_demote():
-    import vllm111r as V
+from vllm111r import _fq_group_rt                       # module-level so triton resolves it as a global jit function
 
-    @triton.jit
-    def _demote(Kc, Vc, BT, lo, hi, qmax, bt_stride, BS, sKb, sKt, sKh, sVb, sVt, sVh, G: tl.constexpr, D: tl.constexpr):
-        h = tl.program_id(0)
-        for g in range(lo, hi):
-            V._fq_group_rt(Kc, Vc, BT, 0, g, h, bt_stride, BS, sKb, sKt, sKh, sVb, sVt, sVh, qmax, G, D)
-    return _demote
+
+@triton.jit
+def _demote(Kc, Vc, BT, lo, hi, qmax, bt_stride, BS, sKb, sKt, sKh, sVb, sVt, sVh, G: tl.constexpr, D: tl.constexpr):
+    """groups [lo, hi) of the single block-table row BT[0] re-quantized at qmax (the first demotion width), per KV head (program_id 0)."""
+    h = tl.program_id(0)
+    rr = h * 0
+    for g in range(lo, hi):
+        _fq_group_rt(Kc, Vc, BT, rr, g, h, bt_stride, BS, sKb, sKt, sKh, sVb, sVt, sVh, qmax, G, D)
 
 
 # ---------------------------------------------------------------------------------------------------------------- harness
@@ -138,11 +139,10 @@ class Harness:
     # ---- partial demotion (bytes funding): groups [0, k) of every attention layer at qmax
     def demote_groups(self, ab, k, bits=8):
         if k <= 0: return
-        if self._demote is None: self._demote = _jit_demote()
         for i, blocks in ab.items():
             K, Vv = self.attn_views(i)
             bt = torch.tensor([blocks], dtype=torch.int32, device=self.dev)
-            self._demote[(K.shape[2],)](K, Vv, bt, 0, k, float(2 ** bits - 1), bt.stride(0), K.shape[1], K.stride(0), K.stride(1), K.stride(2),
+            _demote[(K.shape[2],)](K, Vv, bt, 0, k, float(2 ** bits - 1), bt.stride(0), K.shape[1], K.stride(0), K.stride(1), K.stride(2),
                                         Vv.stride(0), Vv.stride(1), Vv.stride(2), G=self.V.KVG, D=K.shape[3], num_warps=8, enable_fp_fusion=False)
 
     # ---- replay pieces
@@ -250,8 +250,9 @@ class Harness:
         name, mod = self.layers[i]; c = mod.kv_cache[0]
         return c if self.conv_first else c.transpose(-1, -2)
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def commit(self, rep, gs):
+        """the engine's cache tensors are inference tensors: in-place writes need inference mode."""
         V = self.V; st = V.ST['store']
         for j, sub in rep['stage'].items():
             i = j + j // 3; slot = gs[i]; d = st.d[j]

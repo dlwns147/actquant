@@ -26,3 +26,21 @@
 {"run_id": "p2-kat3", "event": "end_note", "note": "slurm 1781378 done: KAT_II numbers recorded in report; added full-window control, relaunched as p2-kat4"}
 {"run_id": "p2-kat4", "exp": "E-0123", "event": "launch", "t": 1797253088, "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "known-answer (ii) + full-window correctness control"}
 {"run_id": "p2-kat4", "event": "eta", "eta": "2026-12-14T22:58"}
+{"run_id": "p2-rb1b", "event": "end", "status": "done", "rc": 0, "start": 1797253081, "end": 1797253868, "slurm": "1781379"}
+{"run_id": "p2-kat4", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781388"}
+{"run_id": "p2-rb1b", "event": "end_note", "note": "slurm 1781379 done (SEG128): slots ok; 112 MB preflight fails (transient 60.4 MB > headroom); 160 MB plan ok but _demote kernel CompilationError (closure jit) -> fixed; redesign: head-group recurrence + seg 64"}
+{"run_id": "p2-rb2", "exp": "E-0123", "event": "launch", "t": 1797253900, "slurm": "1781500", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "one-request rebuild + ledger 112/160 MB, seg 64 hg 8, demote kernel fixed"}
+{"run_id": "p2-rb2", "event": "eta", "eta": "2026-12-14T23:51"}
+{"run_id": "p2-rb3", "exp": "E-0123", "event": "launch", "t": 1797253900, "slurm": "1781501", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "one-request rebuild + ledger 112/160 MB, seg 64 hg 4, demote kernel fixed"}
+{"run_id": "p2-rb3", "event": "eta", "eta": "2026-12-14T23:51"}
+{"run_id": "p2-kat4", "event": "end", "status": "done", "rc": 0, "start": 1797253893, "end": 1797254019, "slurm": "1781388"}
+{"run_id": "p2-rb2", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781500"}
+{"run_id": "p2-rb2", "event": "end_note", "note": "slurm 1781500 ran 112 MB: replay + demote worked, commit failed (inference tensor in-place write); both rb2 (1781500) and rb3 (1781501) cancelled by scancel on exact ids; fix = torch.inference_mode in commit; relaunched as rb4 / rb5"}
+{"run_id": "p2-rb4", "exp": "E-0123", "event": "launch", "t": 1797254229, "slurm": "1781543", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "one-request rebuild + ledger 112/160 MB, seg 64 hg 8, commit fixed"}
+{"run_id": "p2-rb4", "event": "eta", "eta": "2026-12-14T23:57"}
+{"run_id": "p2-rb5", "exp": "E-0123", "event": "launch", "t": 1797254229, "slurm": "1781544", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "one-request rebuild + ledger 112/160 MB, seg 64 hg 4, commit fixed"}
+{"run_id": "p2-rb5", "event": "eta", "eta": "2026-12-14T23:57"}
+{"run_id": "p2-meas112", "exp": "E-0123", "event": "launch", "t": 1797254242, "slurm": "1781548", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "measurement M=112 MB: 64 dev requests, twin then rebuild arm, same load (code/meas123.sh); cancel if p2-rb4 shows a commit bug"}
+{"run_id": "p2-meas112", "event": "eta", "eta": "2026-12-15T00:47"}
+{"run_id": "p2-meas160", "exp": "E-0123", "event": "launch", "t": 1797254242, "slurm": "1781549", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "measurement M=160 MB: 64 dev requests, twin then rebuild arm, same load (code/meas123.sh); cancel if p2-rb4 shows a commit bug"}
+{"run_id": "p2-meas160", "event": "eta", "eta": "2026-12-15T00:47"}

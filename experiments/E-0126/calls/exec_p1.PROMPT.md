@@ -1,0 +1,11 @@
+# Executor: E-0126 probe p1 (packed joint KV x state engine + speed; tooling, no verdict)
+Executor: opus — same failure: state arms of the packed engine stayed below the 6,000 tok/s bar across E-0098 exec_19 and exec_22 (3.6-3.8K, then 4.3-4.6K)
+Read experiments/E-0126/prereg.md, experiments/E-0098/report.md sections exec_16, exec_19, exec_21, exec_22 (engine98t / u / x, gdn98x class kernel, bench22, accept22, Hand-over), and experiments/E-0121/code/{plan121.py, sched121.py, statecodecs.py} (joint plan format, KIVI g128 KV maps, state plan widths incl. 32 = fp32).
+1. Profile engine98x's state arm step (K2S5 at 512 rows) and name where the time goes vs K2 (codec pass 1/2, PW queue, per-class launches, attention, sampler). Cheapest changes first toward >= 6,000 (fewer launches, fusing passes, CUDA graph of the step, larger MF if memory allows).
+2. Extend the engine (new files engine98y.py etc. in experiments/E-0126/code; never edit E-0098 files) to read E-0121 / E-0124 joint plans: per-head state width classes incl. fp32 heads stored uncompressed (no codec work for them), KIVI g128 per-unit KV widths {2,3,4} with static and progressive (PK432) schedules at the cap.
+3. Acceptance per new arm (S20, S30, K3-S20, a joint plan from experiments/E-0121/anchors or E-0124 when present): codec oracle and top-1 >= 98 % vs the vLLM fake-quant arm on 8,192 steps; then bench tok/s.
+4. report.md "## probe p1" (Korean, facts only: profile, changes, acceptance, tok/s per arm vs 6,000, GPU-h).
+GPU: Slurm first (B200 / H200 via tools/slurm/vllm_job.sbatch or E-0098's slurm98.sbatch for development; RTXPro6000 for final numbers — bitwise gs15); gs15 only GPUs with < 1 GB used (E-0121 p1d 1,2,4; E-0124 0,5; E-0122 7 have priority). Budget <= 20 GPU-h. Launch + eta lines in experiments/E-0126/jobs.jsonl. Foreground waits <= 10 min, ~90 min per call; a helper finishes (test its wait condition on a real line).
+Write only in experiments/E-0126, gs15 /SSD/actquant_rloop/E-0126, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0126.
+Rules: never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs / Slurm ids you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json. No docker prune.
+- Korean, plain words (D-050, D-075); never wait for the user (D-052). Clean temp files.

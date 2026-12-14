@@ -13,4 +13,8 @@ case $1 in
             E118_S32_ROWS=400 E121_S32_RECLAIM=dead E121_S32_OWNERCHK=1 python -u code/run121.py --kv PK --state S20 --s32 plans/plan_S20.pt --mb 128 \
               --items items/pilot118.json --k 0 --cap 16384 --max-seqs 96 --util 0.85 --out acc1d/e118 --tag PK-S20-e118 > acc1d/e118/run.log 2>&1
             echo "rc $?"; rm -rf acc1d/e118/e67_*;;
+  e118b)    mkdir -p acc1d/e118b                                   # repeat of e118 (same settings) for the one differing row
+            E118_S32_ROWS=400 E121_S32_RECLAIM=dead E121_S32_OWNERCHK=1 python -u code/run121.py --kv PK --state S20 --s32 plans/plan_S20.pt --mb 128 \
+              --items items/pilot118.json --k 0 --cap 16384 --max-seqs 96 --util 0.85 --out acc1d/e118b --tag PK-S20-e118 > acc1d/e118b/run.log 2>&1
+            echo "rc $?"; rm -rf acc1d/e118b/e67_*;;
 esac

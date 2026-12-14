@@ -55,3 +55,6 @@
 {"run_id": "d-acc-bugchk", "exp": "E-0121", "event": "end", "status": "done", "t": 1797253289, "why": "aborted by design at the first live decode slot without a shadow row (owner check), 22:01; see report p1d"}
 {"run_id": "d-acc-e118", "exp": "E-0121", "event": "launch", "status": "running", "host": "gs15", "gpus": [1], "gpu_type": "RTX PRO 6000", "t": 1797253289, "cmd": "code/acc1d.sh e118: PK-S20@128 k0, E118_S32_ROWS=400 (no ROW0FIX / SKIPINIT), max-seqs 96, util 0.85, dead-slot reclaim, out acc1d/e118"}
 {"run_id": "d-acc-e118", "event": "eta", "eta": "2026-12-14T22:30"}
+{"run_id": "d-acc-e118", "exp": "E-0121", "event": "end", "status": "done", "t": 1797254375, "why": "120/120 rows, 968 s engine; vs E-0118 pilot2 SPK_S20m128k0: 119/120 gen_ids bit-equal"}
+{"run_id": "d-acc-e118b", "exp": "E-0121", "event": "launch", "status": "running", "host": "gs15", "gpus": [1], "gpu_type": "RTX PRO 6000", "t": 1797254375, "cmd": "code/acc1d.sh e118b = repeat of d-acc-e118 (same settings), out acc1d/e118b"}
+{"run_id": "d-acc-e118b", "event": "eta", "eta": "2026-12-14T22:42"}
