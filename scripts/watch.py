@@ -524,6 +524,44 @@ def unarmed() -> str:
             "as a background task (Bash run_in_background) now, first act of this check")
 
 
+def checkers(lane_lines: list) -> str:
+    """One CHECKERS line for the status summary (user 12-15): is each watcher of this project working? The wait
+    (watch.py armed, until when), the GPU checker (this probe), the cron wake (crontab line, this root registered),
+    the `bg` helpers (alive / dead). No decision: a part that is not ok says what restores it."""
+    root = os.getcwd()
+    until = ""
+    for pid, (_, argv, cwd, _) in procs().items():
+        if pid != os.getpid() and cwd == root and any("watch.py" in a for a in argv) and not _detached(pid) \
+                and not any(f in argv for f in ("--lanes", "--now", "--reconcile")):
+            until = argv[argv.index("--until") + 1] if "--until" in argv[:-1] else "armed"
+    parts = [f"wait armed until {until}" if until and until != "armed" else ("wait armed" if until else
+                                                                              "wait UNARMED (arm it now)")]
+    idle = sum(1 for ln in lane_lines if ln.startswith("idle"))
+    parts.append(f"GPU checker ok ({len(lane_lines)} lines, {idle} idle)")
+    try:
+        cron = subprocess.run(["crontab", "-l"], capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        cron = ""
+    reg = Path(os.environ.get("KIT_WAKE_DIR") or Path.home() / ".cache/rloop/wake") / "roots.txt"
+    real = os.path.realpath(root)
+    registered = reg.exists() and any(os.path.realpath(ln.split("\t")[0]) == real
+                                      for ln in reg.read_text(errors="ignore").splitlines() if ln.strip())
+    if "wake.py" not in cron:
+        parts.append("cron wake MISSING (template clone: python3 scripts/install_hook.py --cron-only)")
+    elif not registered:
+        parts.append("cron wake on, this root NOT registered (the session-start hook registers it: a session folder above several "
+                     "roots needs a .kit-root file naming this root, then a session restart)")
+    else:
+        parts.append("cron wake ok")
+    hf = Path("process/helpers.txt")
+    if hf.exists():
+        hs = [ln.split() for ln in hf.read_text(errors="ignore").splitlines() if ln.split()]
+        mine = [h for h in hs if ours(pidhost(h[0])[1])]
+        dead = [f"{h[1]}/{h[2]}" for h in mine if len(h) > 2 and not alive(pidhost(h[0])[0])]
+        parts.append(f"helpers {len(mine) - len(dead)} alive" + (f", DEAD: {', '.join(dead[:4])}" if dead else ""))
+    return "CHECKERS: " + "; ".join(parts)
+
+
 def _gate_rows(f: str) -> list:
     m = re.findall(r"```gate\s*\n(.*?)```", open(f, errors="ignore").read(), re.S)
     if not m:
@@ -673,6 +711,10 @@ def lanes() -> int:
     ua = unarmed()
     if ua:
         print(ua)
+    try:
+        print(checkers(ls))
+    except Exception as e:                             # noqa: BLE001
+        print(f"CHECKERS: not read ({e})")
     try:                                               # Codex use at every check (user 12-14)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import cost

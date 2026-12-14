@@ -332,8 +332,10 @@ On the scheduled check (also on any wake that has time), in this order:
   you would not want to lose with the session.
 - **Status summary**, the check's reply (in the user's language, short): one line per thing in progress (runs,
   executor calls, reviews, batches): what it is, why (the question or thesis it serves, in plain words), when it
-  ends (eta or the event it waits for); then the next decision and anything the user must answer. It comes from
-  RESEARCH.md Now; an item with no why or no end is a missing record: write it in Now first.
+  ends (eta or the event it waits for); then the next decision and anything the user must answer; last, the
+  `CHECKERS` line of `--lanes` (wait armed and until when, GPU checker, cron wake, `bg` helpers), each part ok or
+  what was done about it (a part not ok is restored in this check, before the summary). It comes from RESEARCH.md
+  Now; an item with no why or no end is a missing record: write it in Now first.
 
 ### Jobs: end lines, results, pausing
 - Per run_id the latest line with a `status` gives its state, the latest `submitted` event its job id or pid, the

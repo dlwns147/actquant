@@ -92,9 +92,12 @@ cxmr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'impo
 # dtidy: tidy process/directives.md in the background on Sonnet (user 12-15: housekeeping is not the PI's model):
 # the call gets a copy in process/tidy/, `directives.py --check` verifies every entry line survived and Active <= 3 KB,
 # and only then the tidied file replaces process/directives.md; otherwise process/tidy/check.txt says why, nothing changes.
-dtidy() { local T=process/tidy; mkdir -p "$T" && cp process/directives.md "$T/directives.md" && cp prompts/tidy_directives.md "$T/PROMPT.md" || return 1
-  ( CL_MODEL=sonnet cl "$T" "$T/directives.new.md" "$T/call.json" && python3 scripts/directives.py --check process/directives.md \
-    "$T/directives.new.md" > "$T/check.txt" 2>&1 && cp "$T/directives.new.md" process/directives.md ) > /dev/null 2>&1 &
+dtidy() { local T=$PWD/process/tidy; mkdir -p "$T" && rm -f "$T/directives.new.md" "$T/check.txt" &&
+  cp process/directives.md "$T/directives.md" && cp prompts/tidy_directives.md "$T/PROMPT.md" || return 1
+  ( if CL_MODEL=sonnet cl "$T" "$T/directives.new.md" "$T/call.json" > "$T/call.err" 2>&1; then   # cl cds into $T: paths absolute
+      python3 scripts/directives.py --check process/directives.md "$T/directives.new.md" > "$T/check.txt" 2>&1 &&
+        cp "$T/directives.new.md" process/directives.md
+    else echo "call failed (see process/tidy/call.err, call.json): process/directives.md unchanged" > "$T/check.txt"; fi ) > /dev/null 2>&1 &
   track dtidy "$T/check.txt"; echo "dtidy started (pid $!): process/tidy/check.txt when done"; }
 # cls / clsr: the Claude read-only call on Sonnet (scout repairs, frontier reader); cl / clr stay Opus (scouts, gates)
 cls() { CL_MODEL=sonnet cl "$@"; }

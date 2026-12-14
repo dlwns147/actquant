@@ -132,7 +132,9 @@ _sched = SS.Scheduler.schedule
 def schedule(self, *sa, **sk):
     self.scheduler_config.long_prefill_token_threshold = 0 if H['step'] == 0 else H['strideval']
     H['step'] += 1
-    return _sched(self, *sa, **sk)
+    out = _sched(self, *sa, **sk)
+    if H['step'] <= 3 or H['step'] % 50 == 0: print(f'[sched] step {H["step"]} cls {type(self).__name__} thr {self.scheduler_config.long_prefill_token_threshold} chunked {self.scheduler_config.enable_chunked_prefill} total {out.total_num_scheduled_tokens} reqs {len(out.num_scheduled_tokens)} budget {self.max_num_scheduled_tokens}', flush=True)
+    return out
 
 
 SS.Scheduler.schedule = schedule

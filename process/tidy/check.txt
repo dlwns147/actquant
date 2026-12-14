@@ -1,2 +1,3 @@
-Active still 5.4 KB (> 3 KB)
+lost: - D-109 · 2026-12-15 03:4x · all · "λ 공동 계획 31개 <- 이거 베이스라인 없어서 돌리는 건가? 많이 안돌려도 될거 같은데 GPU 가 남아돌지 않는
+Active still 4.9 KB (> 3 KB)
 rc=1
