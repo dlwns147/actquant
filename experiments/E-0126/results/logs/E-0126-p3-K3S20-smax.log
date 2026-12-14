@@ -16,3 +16,8 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 [e98t] 142s calls 944 live 448 pool 63 tok 423361 rate 6808 tok/s prefill 449 (41s) tiers {448: 944} peak 76.5 GiB
 [e98t] 172s calls 1357 live 448 pool 52 tok 608396 rate 6167 tok/s prefill 460 (42s) tiers {448: 1357} peak 76.5 GiB
 [e98t] 202s calls 1757 live 448 pool 41 tok 787607 rate 5967 tok/s prefill 471 (43s) tiers {448: 1757} peak 76.5 GiB
+[e98t] 232s calls 2141 live 448 pool 30 tok 959650 rate 5721 tok/s prefill 482 (44s) tiers {448: 2141} peak 76.5 GiB
+[e98t] 262s calls 2513 live 448 pool 19 tok 1126317 rate 5544 tok/s prefill 493 (45s) tiers {448: 2513} peak 76.5 GiB
+[e98t] 292s calls 2876 live 448 pool 9 tok 1288951 rate 5411 tok/s prefill 503 (46s) tiers {448: 2876} peak 76.5 GiB
+[e98t] 322s calls 3230 live 448 pool 0 tok 1447552 rate 5277 tok/s prefill 512 (47s) tiers {448: 3230} peak 76.5 GiB
+[e98t] 352s calls 3581 live 439 pool 0 tok 1603280 rate 5187 tok/s prefill 512 (47s) tiers {448: 3581} peak 76.5 GiB
