@@ -2,7 +2,7 @@
 
 ## probe p1
 
-**상태 (12-15 00:55, exec_p1): 도구는 다 만들었고 GPU 대기 중입니다.** gs15 GPU 0·5는 E-0124가, 1·2·4는 E-0121 p1d가 쓰는 중이라(약 03:00에 비는 것으로 알고 있음) 아직 GPU 실행 결과가 하나도 없습니다. Slurm H200 / B200 개발 작업은 시작 예상이 12-15 16:13 ~ 12-16 11:37이라 취소했습니다(gs15가 먼저 빔). 아래는 CPU에서 확인한 사실과, 아직 안 돌려 본 것의 구분입니다.
+**상태 (12-15 01:40, exec_p1): `running_waiting_gpu` — 도구는 다 만들었고 helper가 GPU를 기다리는데, 지금은 막혀 있습니다.** (a) gs15 GPU는 이 호출 내내 꽉 찼습니다(0·5 E-0124, 1·2·4 E-0121 p1d, 7 다른 작업. 01:04에 GPU 4가 잠깐 비었지만 곧 다른 작업이 잡음). (b) 01:07에 p2 호출이 `code/BLOCK128` 파일을 만들어 내 helper(`E-0128/disp128`, pid 1101444, 12 h, `process/helpers/E-0128-disp128.log`)가 GPU를 새로 잡지 못하게 해 두었습니다(내가 넣은 안전장치를 p2가 쓴 것으로 보고 그대로 둠, 지우지 않음). p2의 fast128이 충실도 검사를 통과하면 탐색은 그 평가기로 바꾸는 편이 맞습니다(아래 "전환"). 그래서 **GPU 실행 결과는 아직 하나도 없습니다**: 평가기 속도 전 / 후, known-answer, 탐색 반복, front, 선택표, GPU-h는 모두 비어 있고, 지금까지 쓴 GPU-h는 0입니다. Slurm H200 / B200 개발 작업(1783302, 1783318)은 시작 예상이 12-15 16:13 ~ 12-16 11:37이라 내가 취소했습니다.
 
 ### 사실 (1) 인코딩과 바이트 장부 (끝남, `code/enc128.py`, `code/check128.py`)
 - 변수 112개: attention 층 8개 × (K 비트, V 비트) = 16개(각 {4, 3, 2}. 16비트는 vllm121 / sched121의 정적 KIVI 지도가 {2, 3, 4}만 지원해서 뺐습니다) + GDN 층 24개 × 헤드 그룹 4개 = 96개(폭 {fp32, 16, 8, 6, 4, 2}). 헤드 그룹: calib118의 2비트 비용으로 층 안에서 헤드를 순위 매겨 8개씩 묶음(G = 4 그대로).
@@ -36,6 +36,10 @@
 ### 돌리는 방법
 - helper `E-0128/disp128` (`bg`, pid 1101444, 12 h): 60초마다 gs15 GPU를 보고, 1 GB 미만으로 3번 연속 비어 있는 GPU(3·6·7 제외)에 순서대로 ① `tm128.sh full`(3 플랜 한 모델 속도), ② `tm128.sh sub`(trace 40개), ③ `ka128.sh`(known-answer 4개: A0, PK-fp32@128, K3-fp32@128, PK-S20@128), 그 뒤부터 탐색 worker를 넣습니다. ①②가 끝나면 `decide128.py`가 `run/protocol.json`을 써야 worker가 시작합니다. 검색 driver(`search128.py`, GPU 없음)는 gs15 aqrl_main에서 이미 돌고 DOE 48개를 `run/inbox`에 올렸습니다. worker가 3번 빨리 실패하면 helper가 새 worker를 막습니다.
 - 아직 GPU에서 한 번도 안 돌려 봤으므로 위 eval128 / ka / tm 코드는 **py_compile만** 통과했습니다.
+
+### 전환 (p2가 통과했을 때)
+- `code/BLOCK128`을 지우면 helper가 ①tm-full ②tm-sub ③ka(known-answer 4개)를 빈 GPU에 차례로 넣고, ①②가 끝나면 `decide128.py`가 `run/protocol.json`을 써서 탐색 worker(`eval128`)가 시작합니다. 탐색 driver는 이미 돌고 있어 DOE 48점이 `run/inbox`에 쌓여 있습니다.
+- fast128로 바꾸려면: `run/inbox`의 평가를 맡는 worker를 fast128 기반으로 교체하면 됩니다(입력 json = `{id, W[8][4][2], state_bits[24][32]}` 그대로, 출력 `cells/<id>.json`의 `last512`, `whole`, `pos8_16K`, `sec`, `top1_mean`, `count_not_one`, `token_mismatch`, `preempted`, `over_rows`, `per_item`). driver(`search128.py`)는 평가기를 모르므로 수정이 필요 없습니다. 단 f1의 잣대가 eval128(전체 decode replay)과 다르면 archive를 섞지 말고 새 `--root`로 시작해야 합니다.
 
 ### 호출 기록
 - 2026-12-15 exec_p1 (sonnet, 이번 호출): 위 도구 작성 · CPU 검증. 새 파일 `experiments/E-0128/code/*`(vllm111 / 113 / 121, sched118 / 121, bytes116, s32_118, fq125, reservation.json는 E-0125 코드의 복사본, 고치지 않음), `results/{calib128.npz, cheap128.json, sub40.json}`. gs15 `/SSD/actquant_rloop/E-0128`(teacher_A0.pt 1 GB 복사, calib118.pt, items, p6, run/, ka/, tm/), 데이터 저장소 `/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128`(Slurm 개발용 복사 + cells124/ = E-0124 칸 npz 복사본, 끝나면 지울 것).
