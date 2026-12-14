@@ -247,3 +247,7 @@ GPU 7 has a process
 {"run_id": "E-0122-p1-S30-m96", "event": "end", "status": "not_run", "note": "driver budget stop 07:04 (10 GPU-h)"}
 {"run_id": "E-0122-p1-S30-m112", "event": "end", "status": "not_run", "note": "driver budget stop 07:04 (10 GPU-h)"}
 {"run_id": "E-0122-p1-S30-m128", "event": "end", "status": "not_run", "note": "driver budget stop 07:04 (10 GPU-h)"}
+{"run_id": "E-0122-p1-PK-m80", "event": "end", "status": "done", "note": "cell finished on gs15; analysed in E-0122 p2 (PI reconcile)"}
+{"run_id": "E-0122-p1-PK-m96", "event": "end", "status": "done", "note": "cell finished on gs15; analysed in E-0122 p2 (PI reconcile)"}
+{"run_id": "E-0122-p1-PK-m112", "event": "end", "status": "done", "note": "cell finished on gs15; analysed in E-0122 p2 (PI reconcile)"}
+{"run_id": "E-0122-p1-PK-m128", "event": "end", "status": "done", "note": "cell finished on gs15; analysed in E-0122 p2 (PI reconcile)"}
