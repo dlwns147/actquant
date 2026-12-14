@@ -1,5 +1,8 @@
 # Findings digests (newest first)
 
+## 2026-12-15 07:3x
+- E-0128 p3g (dev, unaudited, fast128 JSD): the D-107 propagation / cross-term model does not improve the joint DP. Closed-form costs fail for KV units and predict measured plans worse than the plain sum of measured unit costs; measured KV x state pair interaction is ~0 (within 4%); adding fitted cross terms changes the 96/128/160 MB picks to plans that measure worse (up to +46% JSD). Matters: D1 method — measured additive unit costs + one DP front is the search; the "joint" content is in the joint byte split, not a joint error model (agrees with E-0129's separability evidence).
+
 ## 2026-12-15 07:1x
 - E-0122 p2 (32/41 cells, unaudited; old trace-replay protocol): the long-horizon JSD score transfers to non-benchmark traces — rho +0.970 vs the MATH-trace score and −0.945 vs accuracy (same as on MATH traces); window 8-16K picks the accuracy-best cell in 6/7 caps; 30 traces suffice for the pooled rank. Matters: a search score can be calibrated without benchmark data (D-005); the no-decode replacement (fast128 / strided) must now match this.
 - E-0126 p7: serving throughput K2S5 5,254 / JK128L16 3,672 tok/s after batched refill prefill; remaining gap needs new attention and state-codec kernels (p8 running).

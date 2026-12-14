@@ -9,9 +9,8 @@ while read KV ST MB K; do
   mkdir claims/${TAG}_k$K 2>/dev/null || continue
   s=$(date +%s); echo "{\"run_id\": \"E-0128-p3e-${TAG}-k$K\", \"event\": \"started\", \"t\": $s, \"gpu\": $G}" >> $X/jobs_gs15.jsonl
   ( source $X/code125/env128a.sh; export TRITON_CACHE_DIR=/tmp/triton128c_${G}
-    export E125_FQ=1
-    EXTRA=(--state fp32)
-    if [ $ST != fp32 ]; then EXTRA=(--state $ST --s32 /SSD/actquant_rloop/E-0121/plans/plan_$ST.pt); export E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=520 E121_S32_RECLAIM=dead E121_S32_OWNERCHK=1; fi
+    EXTRA=(--state fp32)  # fp32 state = vLLM native, no FQ (E125_FQ=1 asserts --s32 plan; p3h fix)
+    if [ $ST != fp32 ]; then export E125_FQ=1; EXTRA=(--state $ST --s32 /SSD/actquant_rloop/E-0121/plans/plan_$ST.pt); export E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=520 E121_S32_RECLAIM=dead E121_S32_OWNERCHK=1; fi
     python -u $X/code125/run125.py --kv $KV "${EXTRA[@]}" --mb $MB --res $X/code125/reservation.json --items items/pilot118.json --k $K --cap 16384 --max-seqs 128 --util 0.85 --out acc --tag ${TAG}_k$K > logs/${TAG}_k$K.log 2>&1 && rm -rf acc/e67_* && \
     ( source $X/code125/env128as.sh; python $X/code125/score121.py acc/${TAG}_k${K}_pm.jsonl --out acc/pu_${TAG}_k$K.jsonl ) >> logs/${TAG}_k$K.log 2>&1 )
   rc=$?; echo "{\"run_id\": \"E-0128-p3e-${TAG}-k$K\", \"event\": \"end\", \"rc\": $rc, \"t\": $(date +%s), \"start\": $s, \"gpu\": $G}" >> $X/jobs_gs15.jsonl
