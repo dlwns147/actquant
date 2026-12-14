@@ -45,3 +45,5 @@
 {"run_id": "p2-meas160", "exp": "E-0123", "event": "launch", "t": 1797254242, "slurm": "1781549", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "measurement M=160 MB: 64 dev requests, twin then rebuild arm, same load (code/meas123.sh); cancel if p2-rb4 shows a commit bug"}
 {"run_id": "p2-meas160", "event": "eta", "eta": "2026-12-15T00:47"}
 {"run_id": "p2-rb4", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781543"}
+{"run_id": "p2-rb4", "event": "end", "status": "done", "rc": 0, "start": 1797255918, "end": 1797256970, "slurm": "1781543"}
+{"run_id": "p2-rb5", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781544"}

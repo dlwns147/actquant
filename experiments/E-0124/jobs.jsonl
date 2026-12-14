@@ -22,3 +22,5 @@
 {"run_id": "j-PK-fp32_m96", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797256248, "kind": "corner", "est_h": 0.2}
 {"run_id": "j-K3-fp32_m96", "event": "end", "status": "done", "rc": 0, "gpu": 5, "start": 1797255887, "end": 1797256290, "gpu_h": 0.112}
 {"run_id": "j-PK-S30_m96", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [5], "gpu_type": "RTX PRO 6000", "t": 1797256309, "kind": "corner", "est_h": 0.3}
+{"run_id": "j-PK-fp32_m96", "event": "end", "status": "done", "rc": 0, "gpu": 0, "start": 1797256249, "end": 1797256666, "gpu_h": 0.116}
+{"run_id": "j-PK-S20_m160", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797256670, "kind": "corner", "est_h": 0.3}

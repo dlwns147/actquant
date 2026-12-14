@@ -4,8 +4,10 @@
   S5 / K3S5 / K2S5 / K / K2 / R ... = arms100 unchanged (E126_SPLAN unset -> gga_plan.pt)."""
 import os, sys
 R = os.environ.get('RLOOP', '/SSD/actquant_rloop/work/rloop') + '/experiments'
+PD = os.environ.get('E126_PLANDIR', '')        # gs15: /SSD/actquant_rloop/E-0126/plans (copies; the gs15 rloop checkout has no E-0121 results)
 PLANS = dict(S20=f'{R}/E-0121/results/plans/plan_S20.pt', S30=f'{R}/E-0121/results/plans/plan_S30.pt',
              J128L16=f'{R}/E-0121/results/anchors/plan_J128L16.pt', J96L8=f'{R}/E-0121/results/anchors/plan_J96L8.pt')
+if PD: PLANS = {k: f'{PD}/' + v.rsplit('/', 1)[1] for k, v in PLANS.items()}
 ROWS = {'S20': ('U4', 'S20'), 'S30': ('U4', 'S30'), 'K3S20': ('U3', 'S20'), 'K3S30': ('U3', 'S30'), 'K2S20': ('U2', 'S20'),
         'SJ128L16': ('U4', 'J128L16'), 'SJ96L8': ('U4', 'J96L8')}
 

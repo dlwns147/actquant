@@ -7,3 +7,4 @@
 - Caveat: dev items for traces and accuracy (in-sample, as p6); D-005 transfer is E-0122.
 - Depends on: E-0121 p1d's fixed s32 path (fp32 heads; run one seed / <= 120 requests per job so rows never recycle).
 - Budget <= 20 GPU-h, gs15 RTX PRO 6000 only.
+- Addendum 12-14 23:1x (D-103, before any JSD result was read): also read the ONE-policy view — lambda is cap-agnostic: pick the single lambda (and L rule) that minimizes the mean rank / mean normalized last512 JSD over the three caps, and report its accuracy per cap next to the per-cap argmin. Next design (not in p1): one joint downgrade ladder (order of KV-unit and state-head width cuts by marginal JSD per byte, computed once) applied online as KV grows under any cap.

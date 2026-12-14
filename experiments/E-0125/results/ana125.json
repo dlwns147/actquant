@@ -1,0 +1,203 @@
+{
+ "tok": {
+  "new": {
+   "PK-S20-m128-fq": {
+    "sec": 542.4796783924103,
+    "gen": 1087887,
+    "tps": 2005.396779514129,
+    "finished": 120,
+    "n": 120,
+    "fq": {
+     "nw": 8,
+     "fast": true,
+     "fused": true
+    }
+   },
+   "PK-S30-m160-fq": {
+    "sec": 487.7878222465515,
+    "gen": 1093657,
+    "tps": 2242.075242803444,
+    "finished": 120,
+    "n": 120,
+    "fq": {
+     "nw": 8,
+     "fast": true,
+     "fused": true
+    }
+   }
+  },
+  "old": {
+   "old E-0118 SPK_S20m128k0": {
+    "sec": 917.0,
+    "gen": 1014607,
+    "tps": 1106.4416575790622,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot2/timing_SPK_S20m128k0_all.jsonl (sec rounded)"
+   },
+   "old E-0118 SPK_S20m128k1": {
+    "sec": 890.0,
+    "gen": 977712,
+    "tps": 1098.5528089887641,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot2/timing_SPK_S20m128k1_all.jsonl (sec rounded)"
+   },
+   "old E-0118 SPK_S20m128k2": {
+    "sec": 897.0,
+    "gen": 1032121,
+    "tps": 1150.6365663322185,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot2/timing_SPK_S20m128k2_all.jsonl (sec rounded)"
+   },
+   "old E-0118 SPK_S30m160k0": {
+    "sec": 979.0,
+    "gen": 1022757,
+    "tps": 1044.6956077630234,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot2/timing_SPK_S30m160k0_all.jsonl (sec rounded)"
+   },
+   "old E-0118 SPK_S30m160k1": {
+    "sec": 878.0,
+    "gen": 986288,
+    "tps": 1123.3348519362187,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot2/timing_SPK_S30m160k1_all.jsonl (sec rounded)"
+   },
+   "old E-0118 SPK_S30m160k2": {
+    "sec": 1019.0,
+    "gen": 997792,
+    "tps": 979.1874386653582,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot2/timing_SPK_S30m160k2_all.jsonl (sec rounded)"
+   },
+   "old E-0118 PK_m128k0": {
+    "sec": 487.0,
+    "gen": 1113583,
+    "tps": 2286.618069815195,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot2/timing_PK_m128k0_all.jsonl (sec rounded)"
+   },
+   "old E-0118 PK_m128k1": {
+    "sec": 473.0,
+    "gen": 1057425,
+    "tps": 2235.5708245243127,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot2/timing_PK_m128k1_all.jsonl (sec rounded)"
+   },
+   "old E-0118 PK_m128k2": {
+    "sec": 470.0,
+    "gen": 1078418,
+    "tps": 2294.506382978723,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot2/timing_PK_m128k2_all.jsonl (sec rounded)"
+   },
+   "old E-0118 PK_m160k0": {
+    "sec": 470.0,
+    "gen": 1107209,
+    "tps": 2355.763829787234,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot/timing_PK_m160k0_all.jsonl (sec rounded)"
+   },
+   "old E-0118 PK_m160k1": {
+    "sec": 422.0,
+    "gen": 1010176,
+    "tps": 2393.781990521327,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot/timing_PK_m160k1_all.jsonl (sec rounded)"
+   },
+   "old E-0118 PK_m160k2": {
+    "sec": 463.0,
+    "gen": 1090089,
+    "tps": 2354.403887688985,
+    "src": "gs15 /SSD/actquant_rloop/E-0118/pilot/timing_PK_m160k2_all.jsonl (sec rounded)"
+   }
+  }
+ },
+ "jsd": {
+  "PK-S20@128": {
+   "new_mean": 0.00010408421621449221,
+   "old_mean": 0.00010422965119076091,
+   "new_top1": 0.9945610531207999,
+   "old_top1": 0.9946332793206969,
+   "new_nll": 0.32773879170417786,
+   "old_nll": 0.32776254415512085,
+   "paired_seq_diff": -2.6449075024514264e-07,
+   "paired_seq_se": 3.672402421031391e-07,
+   "n_traces": 64,
+   "positions": 318444,
+   "seq_rho": 0.9939823647542466,
+   "bins": {
+    "0-512": {
+     "new": 6.694645675052991e-05,
+     "old": 6.769715583545999e-05
+    },
+    "512-2048": {
+     "new": 8.920261801064443e-05,
+     "old": 9.026435655346429e-05
+    },
+    "2048-8192": {
+     "new": 0.00010774607074221621,
+     "old": 0.0001083308308283377
+    },
+    "8192-end": {
+     "new": 0.00033163396803334127,
+     "old": 0.0003106323356879967
+    }
+   },
+   "new_sec": 191.7122287750244,
+   "old_sec": 439.30963683128357,
+   "new_mism": 0,
+   "old_mism": 0,
+   "old120_first64_mean": 0.00010467263521488032,
+   "old64_minus_old120_seq_diff": -5.090499717836987e-07,
+   "old64_minus_old120_seq_se": 3.826745903161315e-07
+  }
+ },
+ "acc": {},
+ "div": {
+  "S20m128k0 new-vs-old": {
+   "new": "fq/tok/PK-S20-m128-fq_pm.jsonl",
+   "ref": "/SSD/actquant_rloop/E-0118/pilot2/SPK_S20m128k0_pm.jsonl",
+   "n": 120,
+   "identical": 0,
+   "diverged": 120,
+   "first_div_min": 0,
+   "first_div_q25": 72,
+   "first_div_median": 163,
+   "first_div_q75": 303,
+   "first_div_max": 1756,
+   "first_div_lt256": 84,
+   "first_div_lt1024": 119
+  },
+  "S30m160k0 new-vs-old": {
+   "new": "fq/tok/PK-S30-m160-fq_pm.jsonl",
+   "ref": "/SSD/actquant_rloop/E-0118/pilot2/SPK_S30m160k0_pm.jsonl",
+   "n": 120,
+   "identical": 0,
+   "diverged": 120,
+   "first_div_min": 2,
+   "first_div_q25": 97,
+   "first_div_median": 195,
+   "first_div_q75": 461,
+   "first_div_max": 1376,
+   "first_div_lt256": 70,
+   "first_div_lt1024": 118
+  },
+  "S20m128k0 old-rerun-vs-old (E-0121 acc1d e118)": {
+   "new": "/SSD/actquant_rloop/E-0121/acc1d/e118/PK-S20-e118_pm.jsonl",
+   "ref": "/SSD/actquant_rloop/E-0118/pilot2/SPK_S20m128k0_pm.jsonl",
+   "n": 120,
+   "identical": 119,
+   "diverged": 1,
+   "first_div_min": 43,
+   "first_div_q25": 43,
+   "first_div_median": 43,
+   "first_div_q75": 43,
+   "first_div_max": 43,
+   "first_div_lt256": 1,
+   "first_div_lt1024": 1
+  },
+  "PKm128k0 E-0121-K-anchor? skip": {
+   "new": "/dev/null",
+   "ref": "/dev/null",
+   "n": 0,
+   "identical": 0,
+   "diverged": 0,
+   "first_div_min": null,
+   "first_div_q25": null,
+   "first_div_median": null,
+   "first_div_q75": null,
+   "first_div_max": null,
+   "first_div_lt256": 0,
+   "first_div_lt1024": 0
+  }
+ }
+}
