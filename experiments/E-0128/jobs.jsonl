@@ -29,3 +29,5 @@
 {"run_id": "E-0128-p2-nw16", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "dev3_p2.sh 16", "eta": "~4 min"}
 {"run_id": "E-0128-p2-d1", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "token-level kernel profile DBG 1,2", "eta": "~5 min"}
 {"run_id": "E-0128-p2-d3", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "token-level kernel profile DBG 3", "eta": "~3 min"}
+{"run_id": "E-0128-p2-tok24", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "tok_p2.sh 24: token-level fast128, 24 strat traces, 29 plans", "eta": "~30 min"}
+{"run_id": "E-0128-p2-seg64", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "seg_p2.sh 64: chunk-boundary C=64, 120 traces, 29 plans + A0 floor", "eta": "~40 min"}
