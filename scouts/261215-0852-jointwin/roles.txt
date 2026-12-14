@@ -1,0 +1,13 @@
+codex=literature claude=observations | areas: joint KV x recurrent-state memory allocation on hybrid linear-attention models: length-adaptive / online / per-request allocation, when joint beats static
+# Areas (batch jointwin; facts only)
+- Goal: CHARTER D1 (G-31 b): joint KV + recurrent-state allocation on Qwen3.5-4B (W4 AWQ fixed; 24 Gated-DeltaNet + 8 full-attention layers); beat KIVI g128, GGA+PW, PM-KVQ at equal measured runtime memory on long output (MATH, cap 16K), no loss on long input. User D-104/D-106: ONE multi-objective search (no lambda sweep, no per-cap search), DP PoC first. D-108: no decode replay for scoring.
+- Question of this batch: where (cap, output length, request mix, time within a generation, per-request adaptivity) can a JOINT KV x state allocation beat the best static (KV width, state plan) cell — and what would show it cannot.
+- New fact: E-0128 p3h (dev 120 x 3 seeds, same fast path, exploratory): the one-search DP pick (measured additive unit costs -> one Pareto front, caps = lookups) ties the best static cell: 96 MB @8K 75.6 vs K3-S30 78.1 (-2.5 +- 2.2), 128 80.0 vs K3-fp32 81.4 (-1.4 +- 2.5), 160 83.1 vs 82.8 (+0.3 +- 1.7), 192 85.0 vs 81.7 (+3.3 +- 2.2). No cap separates at 2 SE. At 16K the 96 MB cap has no feasible static plan of the search space.
+- New fact: E-0128 p3b/p3g: additive measured unit costs predict plan JSD rank (Spearman 0.998); KV x state pair interaction ~0 (within 4%); same-layer state x state +7..+30%, same-layer KV x KV +9..+18%; a fitted cross-term DP picks plans that measure worse; closed-form propagation costs fail for KV units.
+- New fact: E-0130 p1: at 96 MB, head-mixed state S20 beats fp32 state by +6.7 (K3 KV) only through freed pool bytes; K3 fixed beats progressive KV demotion (PK) at every state precision; S20 state kernel at 0.39 of roofline.
+- New fact: E-0122 p2: long-horizon JSD on non-benchmark traces ranks cells like accuracy (-0.945); window 8-16K argmin = accuracy argmax in 6/7 caps.
+- New fact: E-0129 p1: KV overtakes fp32 state at 4.9K-9.3K tokens; per-position JSD of progressive KV grows x103 from 0-2K to 8-16K, state quantization x1.6; best cell changes across 15 (cap, length) slots (8 winners); separable scores lose only 1.5e-5..4.4e-5 nats/token.
+- Bytes: KV bytes/token = 2,048 b + 512 (g128); fp32 GDN state 50.33 MB per request, conv 1.18 MB.
+- Running already (not to propose again): E-0128 p2u strided-JSD fidelity; E-0126 p8 engine kernels (state codec, attention).
+WARN: no '- Families:' line in scouts/261215-0852-jointwin/areas.md: a method batch first lists up to three standard recipe families with their measured rows (PROCESS.md 'Standard families first')
+WARN: only 7 papers in the slice (< 10): consider a literature reader first

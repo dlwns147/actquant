@@ -11,6 +11,8 @@ import score98 as S8
 import engine98i as EI                                           # noqa: F401
 
 ON = os.environ.get('E126_PACK', '1') == '1'
+FL = os.environ.get('E126_FL', '1') == '1'          # p8: fused flush kernel (fl126.py)
+if FL: import fl126 as FLK
 STATS = dict(rows=0, groups=0)
 Q = P.Q
 _AR = {}
@@ -84,6 +86,8 @@ def _flush(s, sl, groups):
         Ly = sl.cache.layers[i]; nkv, D = Ly.nkv, Ly.D
         rd = torch.tensor([[r for r, _ in lst], [d for _, d in lst]], dtype=torch.long).pin_memory().to(dev, non_blocking=True)   # no host sync: the CPU runs ahead of the decode graph
         rows, d0 = rd[0], rd[1]
+        if FL:
+            FLK.flush(Ly, 'K', wk, T, rows, d0, n); FLK.flush(Ly, 'V', wv, T, rows, d0, n); STATS['groups'] += 1; continue
         pos = (d0[:, None] + _ar(n, dev)[None, :]) % W                          # [B, n]
         Xk = Ly.wk[rows[:, None], :, pos].permute(0, 2, 1, 3); Xv = Ly.wv[rows[:, None], :, pos].permute(0, 2, 1, 3)   # [B, nkv, n, D]
         ph = getattr(Ly, 'ph', None)

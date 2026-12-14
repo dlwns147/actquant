@@ -21,7 +21,7 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
 - Facts: long-horizon trace-replay JSD ranks cells like accuracy (last512 rho -0.947; short windows fail); no long-input loss 8K-128K for state plans; batch shared budget +0..3 pt (batch = M / B).
 
 ## Queue
-- D-104/D-106 (user 12-15, top): one search -> DP PoC. Done when: DP picks' accuracy vs K3-fp32 / S20/S30 / PK at 96-192 MB. Next: E-0128 p3e table.
+- D-104/D-106 (user 12-15, top): one search -> DP PoC. DONE 08:5x (E-0128 p3h): DP pick ties best static at 96-192 MB (-2.5..+3.3, all within ~1 SE). Next: batch 261215-0852-jointwin (where joint beats static).
 - D-105 (user 12-15): math model of joint KV x state quantization via the kit process. Done when: gated candidates -> First test. Batch 0145 closed (0 adopted); model term = E-0128 p3c/p3f.
 - D-099 / D-094..D-097: joint KV x state per cap; contest vs static best, K3-fp32, S20/S30, PK, SPK, PM-KVQ, KIVI on fresh items. Next: after p3b picks -> method contest prereg -> review.
 - D-100/101 packed joint engine at the limit: E-0126 p6.

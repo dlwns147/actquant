@@ -10,6 +10,7 @@ def _prof():
     time.sleep(AT)
     with profile(activities=[ProfilerActivity.CUDA, ProfilerActivity.CPU]) as p:
         time.sleep(DUR)
+    if os.environ.get('E126_PROF_TRACE'): p.export_chrome_trace(os.environ['E126_PROF_TRACE'])
     ev = [e for e in p.key_averages() if e.device_time_total > 0]
     tot = sum(e.self_device_time_total for e in ev)
     with open(OUT, 'w') as f:

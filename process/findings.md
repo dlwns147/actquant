@@ -1,5 +1,8 @@
 # Findings digests (newest first)
 
+## 2026-12-15 08:5x
+- E-0128 p3h (DP PoC, dev, exploratory): the one-search DP pick ties the best static (KV width, state plan) cell — 96 MB @8K −2.5±2.2, 128 −1.4±2.5, 160 +0.3±1.7, 192 +3.3±2.2 points; no cap separates at 2 SE. Matters: D-104/D-106 PoC works end to end (one front, caps = lookups) but shows no accuracy advantage over the best static cell yet; the D1 method needs a source of gain the static grid lacks -> scout batch 261215-0852-jointwin.
+
 ## 2026-12-15 07:3x
 - E-0128 p3g (dev, unaudited, fast128 JSD): the D-107 propagation / cross-term model does not improve the joint DP. Closed-form costs fail for KV units and predict measured plans worse than the plain sum of measured unit costs; measured KV x state pair interaction is ~0 (within 4%); adding fitted cross terms changes the 96/128/160 MB picks to plans that measure worse (up to +46% JSD). Matters: D1 method — measured additive unit costs + one DP front is the search; the "joint" content is in the joint byte split, not a joint error model (agrees with E-0129's separability evidence).
 
