@@ -1,0 +1,4 @@
+{"run_id": "E-0130-p1-bench130", "event": "started", "t": 1797275742, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0130-p1-bench130", "event": "end", "status": "failed", "rc": 1, "start": 1797275742, "end": 1797275801, "where": "gs15 gpu 5"}
+{"run_id": "E-0130-p1-bench130", "event": "started", "t": 1797276101, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0130-p1-bench130", "event": "end", "status": "done", "rc": 0, "start": 1797276101, "end": 1797276109, "where": "gs15 gpu 5"}

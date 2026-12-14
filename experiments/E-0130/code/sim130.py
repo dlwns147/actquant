@@ -45,14 +45,15 @@ def run(reqs, plan, B, scen, c_prof, t_pref, t_dem, passes=8, seed=0):
     lo, hi = int(0.25 * N), int(0.75 * N); cs = np.sort(done_t); dt = cs[hi] - cs[lo]
     done_ord = np.argsort(done_t); first = done_ord[lo:hi]
     return dict(req_per_s=round((hi - lo) / dt, 4), correct_per_s=round(float(val[first].sum()) / dt, 4), tok_per_s=round(float(n_gen[first].sum()) / dt, 1), steps=steps)
-res = {}
-for B in (64, 128, 256):
-    for scen in ('engine', 'device'):
-        for arm, rows in ROWS['reqs'].items():
-            reqs = [tuple(r) for r in rows]
-            plan = {'fp32': 'R32', 'ALL16': 'R16', 'S20': 'J'}[arm.split('-')[1]]
-            kw = dict(c_prof=ROWS['c_prof'], t_pref=ROWS['t_pref_s'])
-            for tag, tdem in (('', 0.14e0), ('_dem10', 1.4)):
-                res[f'{arm}|B{B}|{scen}{tag}'] = run(reqs, plan, B, scen, t_dem=tdem, **kw)
-    print('B', B, 'done', flush=True)
-json.dump(res, open(OUT, 'w'), indent=1)
+if __name__ == '__main__':
+    res = {}
+    for B in (64, 128, 256):
+        for scen in ('engine', 'device'):
+            for arm, rows in ROWS['reqs'].items():
+                reqs = [tuple(r) for r in rows]
+                plan = {'fp32': 'R32', 'ALL16': 'R16', 'S20': 'J'}[arm.split('-')[1]]
+                kw = dict(c_prof=ROWS['c_prof'], t_pref=ROWS['t_pref_s'])
+                for tag, tdem in (('', 0.14e0), ('_dem10', 1.4)):
+                    res[f'{arm}|B{B}|{scen}{tag}'] = run(reqs, plan, B, scen, t_dem=tdem, **kw)
+        print('B', B, 'done', flush=True)
+    json.dump(res, open(OUT, 'w'), indent=1)

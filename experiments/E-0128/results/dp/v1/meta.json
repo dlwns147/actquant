@@ -1,0 +1,9 @@
+{
+ "costs": "results/costs_v1.npz",
+ "n_before": 97185,
+ "sec_dp": 0.05099129676818848,
+ "sec": 0.05442643165588379,
+ "n_kv_front": 33,
+ "n_st_front": 2945,
+ "n_front": 97185
+}

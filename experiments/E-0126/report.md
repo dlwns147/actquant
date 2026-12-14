@@ -545,3 +545,137 @@ cls {"base_stx": {"2": 0.63, "4": 0.1575, "6": 0.5895, "8": 0.7594, "16": 0.0888
 #### codec oracle (test126 known: 2 items x 128 tokens, MF 128)
 | dir / arm | GDN calls | bitwise vs engine98x cls1: bytes differing (of) | o differing / max abs | quantized heads: values differing / heads differing / max code steps | fp32 heads: values differing / max abs (ref max) |
 |---|---|---|---|---|---|
+
+### helper 집계 p4 (자동, 12-15 04:35; 표만)
+#### tok/s (512 MATH items, cap 16,384, 600-s window, bar 6,000)
+| run | MF | peak GiB | first 3 intervals >= 95 % live (tok/s) | ms / step | window tok/s | prefill s | GPU | conf y |
+|---|---|---|---|---|---|---|---|---|
+| P4_JK_smax_prof | 512 | 77.9 | 5200 / 4175 / 562 | 377.4 | 1727 | 100 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| P4_JK_smax_prof2 | 512 | 77.9 | 5231 / 4265 / 395 | 504.7 | 1574 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| P4_K2S5_smax_prof | 512 | 62.8 | 7198 / 4729 / 6411 | 86.0 | 2938 | 104 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4a_JK128L16_smax_pack | 512 | 77.9 | 5839 / 5477 / 2414 | 130.9 | 3148 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4a_K2S5_smax_pack | 512 | 62.8 | 7068 / 6658 / 4204 | 89.9 | 3868 | 102 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4b_JK128L16_py | 512 | 77.9 | 5801 / 5458 / 2327 | 133.8 | 3111 | 97 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4b_K2S5_py | 512 | 62.8 | 7062 / 6658 / 4217 | 89.8 | 3877 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4c_JK128L16_pin | 512 | 77.9 | 6345 / 5927 / 2895 | 114.5 | 3441 | 97 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4c_K2S5_pin | 512 | 62.8 | 7598 / 6582 / 4574 | 85.2 | 4071 | 104 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4d_JK128L16_smax_pack | 512 | 77.9 | 6348 / 5938 / 5783 | 84.8 | 3867 | 97 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4d_K2S5_smax_pack | 512 | 62.8 | 7592 / 7231 / 6890 | 70.3 | 4468 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4e_JK128L16_smax_pc | 512 | 77.9 | 6367 / 5947 / 5789 | 84.6 | 3876 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4e_K2S5_smax_pc | 512 | 62.8 | 7592 / 7231 / 6888 | 70.3 | 4468 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4f_JK128L16_smax_pc | 512 | 77.9 | 6633 / 6192 / 5946 | 81.6 | 3977 | 96 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4f_K2S5_smax_pc | 512 | 62.8 | 7966 / 7559 / 7158 | 67.2 | 4590 | 101 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+| p4g_JK128L16_pc | 512 | 77.9 | 6604 / 6142 / 2462 | 122.8 | 3471 | 99 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'8': 211, '6': 202, '16': 81, '4': 168, '2': 106}} |
+| p4g_K2S5_pc | 512 | 62.8 | 7993 / 5217 / 7205 | 77.2 | 4237 | 105 | NVIDIA RTX PRO 6000 Bl | {'fq': 0, 'fd': 0, 'one': 0, 'plan_hist': {'6': 160, '2': 356, '8': 66, '4': 154, '16': 32}} |
+
+#### codec oracle (test126 known: 2 items x 128 tokens, MF 128)
+| dir / arm | GDN calls | bitwise vs engine98x cls1: bytes differing (of) | o differing / max abs | quantized heads: values differing / heads differing / max code steps | fp32 heads: values differing / max abs (ref max) |
+|---|---|---|---|---|---|
+
+
+## probe p4 (12-15 02:3x–05:0x, exec_p4; 사실만, 판정 없음)
+
+### 1. p3 정리 (reconcile)
+- stages126p3b.txt의 18개 단계 모두 jobs.jsonl에 end 줄이 있음:
+  - done 17개: s1, top1, kvh, K2S5-sbe/-snc/-smax/-base, S20-snc/-smax, S20-sbe-r, K3S20-sbe/-snc/-smax, JK128L16-sbe/-smax, known.
+  - failed 1개: **s1plans** (Slurm 1782845, rc 1). `bench126s.py`가 plan S30 (또는 그 뒤 plan)의 층에서 `assert L.NB % 4 == 0` (WP는 코드 행이 4 byte 정렬이어야 함)에 걸림. S5, S20 plan 표는 그 전에 나왔음 (S5 base_stx 67.98 → auto_max 25.93 ms/step, S20 46.24 → 24.83).
+  - S20-sbe (gs15 첫 시도)는 14초 만에 failed (`_execv` 버그, 01:12에 고침) → S20-sbe-r이 대신 done. 별도 단계 없음.
+  - **never ran 없음.**
+- race2 (pid 936621)는 end 줄 없이 사라짐. PI가 `unknown` end를 씀. 내가 더 쓴 줄 없음.
+- helper-all (pid 938069)은 02:27에 스스로 끝남 (summary_all.md → report.md에 붙임, end 줄 done). **내가 kill한 PID 없음.**
+- 빠진 p3 단계: s1plans만. p4h에서 다시 돌림 (아래 6.).
+
+### 2. p3 표 (RTX PRO 6000, 512 MATH items, cap 16,384, 600 s 창, ≥95 % live 구간 앞 3개)
+| 행 | arm | MF | 앞 3 구간 tok/s | ms/step | 창 전체 tok/s | peak GiB | 어디서 |
+|---|---|---|---|---|---|---|---|
+| K2S5 | base | 512 | 4921 / 4727 / 4616 | 107.6 | 3274 | 62.8 | Slurm n99 |
+| K2S5 | auto_be | 512 | 5151 / 4915 / 4863 | 102.8 | 3394 | 62.8 | Slurm |
+| K2S5 | auto_nc | 512 | 5984 / 5779 / 5574 | 88.5 | 3827 | 62.8 | Slurm |
+| K2S5 | auto_max | 512 | 7161 / 6672 / 6414 | 75.6 | 3837 | 62.8 | gs15 GPU 7 |
+| S20 | auto_be | 352 | 5411 / 5204 / 4925 | 68.1 | 3826 | 74.6 | gs15 |
+| S20 | auto_nc | 352 | 6221 / 5844 / 5564 | 60.0 | 4107 | 74.6 | Slurm |
+| S20 | auto_max | 352 | 6570 / 6109 / 5713 | 57.6 | 4089 | 74.6 | gs15 |
+| K3S20 | auto_be | 448 | 5482 / 5101 / 5059 | 86.0 | 3415 | 76.5 | gs15 |
+| K3S20 | auto_nc | 448 | 6393 / 5916 / 5647 | 75.0 | 4166 | 76.5 | Slurm |
+| K3S20 | auto_max | 448 | 7262 / 6808 / 6167 | 66.7 | 4455 | 76.5 | Slurm |
+| JK128L16 | auto_be | 512 | 3832 / 3533 / 3095 | 147.9 | 2367 | 77.9 | gs15 |
+| JK128L16 | auto_max | 512 | 5194 / 4224 / 4132 | 114.5 | 3042 | 77.9 | gs15 |
+
+- 오라클 (known, 2 items × 128 토큰): auto_be는 codes byte 0–1개, aux byte 1–47개만 다름 (K2S5: codes 1, aux 47; S20 / K3S20: codes 0, aux 1; JK128L16: codes 0, aux 15). 출력 o는 0 값 다름. auto_nc / auto_max는 byte 단위로 같지 않음 (설계상; code step 최대 1–2, o 최대 |Δ| 1.2e-4). fp32 head (S20 / K3S20): 20.4–20.7M / 79M 값 다름, 최대 |Δ| 4.8e-7 (ref 최대 2.57).
+- top-1 vs vLLM (8,192 step, 기준 98 %): 8개 모두 99.06–99.66 % (JK128L16 sbe 99.06, smax 99.23; K3S20 99.48 / 99.44; S20 base 99.66, sbe 99.61, smax 99.54).
+- kvh: unit all_bitwise True; 엔진 HU4 vs R, HU2 vs K2 all_equal true.
+- s1plans: 위 1. 참고.
+
+### 3. 속도 작업 (D-101): 어디서 시간이 가는가
+GPU 7 (RTX PRO 6000), K2S5 auto_max, 512 행, torch.profiler 3 초 창 (decode 43 step). 단위: GPU 커널 시간 / step.
+
+| 범주 | K2S5 (p3 코드) | K2S5 (p4 최종) | JK128L16 (p3 코드, 20 step) | JK128L16 (p4 최종, 36 step) |
+|---|---|---|---|---|
+| 상태 codec `_sts` | 24.7 ms | 24.7 | 26.6 | 26.3 |
+| weight GEMM | 17.1 | 17.0 | 17.5 | 17.1 |
+| attention (`_attn_*`) | 7.1 | 9.4 | 8.0 | 9.5 |
+| conv update (cat + depthwise) | 4.3 | 0.2 | 4.6 | 0.2 |
+| sampler (topk / softmax) | 3.1 | 3.1 | 3.1 | 3.2 |
+| 나머지 (elementwise, copy, norm …) | 9.4 | 10.6 | 18.2 | 11.9 |
+| GPU 커널 합 | 65.7 | 65.0 | 78.1 | 68.0 |
+| 3 초 창 GPU 점유 | 94 % | 94 % | **52 %** | 82 % |
+
+- attention 7.1 → 9.4는 프로파일을 찍은 시점의 문맥 길이 차이 (p4 창은 170 s, p3 창은 150 s); 코드 변경 없음.
+- 핵심 발견: **K2S5는 GPU 가 거의 꽉 차 있음 (94 %). JK128L16은 host가 병목**이었음: step당 GPU 78 ms인데 wall 150 ms. 원인은 `_pack_rows` (KV flush): 행마다 × 층마다 × (KV head마다) `qpack` 약 25개 작은 커널 → CUDA graph 밖 커널 launch가 step당 약 15,000개 (JK128L16, 3 초 창에서 170,537 launch / 11 step). K2S5는 head 단위 반복이 없어 덜했음.
+- host 쪽 두 번째 병목: flush 인덱스 텐서를 `torch.tensor(list, device=cuda)`로 만들면 decode graph가 끝날 때까지 CPU가 기다림 (main thread 샘플의 51 %가 그 한 줄).
+
+### 4. 변경별 결과 (gs15 GPU 7, auto_max, 같은 items / cap / MF)
+앞 3 구간 = 600 s 창 (또는 300 s) 안 ≥95 % live 구간의 처음 3개, ms/step = 그 3개 평균 (wall). *표시는 프로파일러 창이 구간에 걸려 있음 (참고용).
+
+| 변경 | 행 | 앞 3 구간 tok/s | ms/step | 창 전체 tok/s | peak GiB | 오라클 |
+|---|---|---|---|---|---|---|
+| p3 기준 (smax) | K2S5 | 7161 / 6672 / 6414 | 75.6 | 3837 | 62.8 | — |
+| + `pack126` (flush 일괄 처리) | K2S5 | 7068 / 6658 / 4204* | (89.9*) | 3868 (300 s) | 62.8 | KV 엔진 bitwise 같음 |
+| + 비동기 인덱스 (pinned, host sync 제거) (p4d) | K2S5 | **7592 / 7231 / 6890** | 70.3 | 4468 | 62.8 | 같음 |
+| + `convk126` (conv update 한 커널) (p4f) | K2S5 | **7966 / 7559 / 7158** | 67.2 | 4590 | 62.8 | 같음 (엔진 + 단위) |
+| p3 기준 (smax) | JK128L16 | 5194 / 4224 / 4132 | 114.5 | 3042 | 77.9 | — |
+| + `pack126` | JK128L16 | 5839 / 5477 / 2414* | (130.9*) | 3148 (300 s) | 77.9 | 같음 |
+| + 비동기 인덱스 (p4d) | JK128L16 | 6348 / 5938 / 5783 | 84.8 | 3867 | 77.9 | 같음 |
+| + `convk126` (p4f) | JK128L16 | **6633 / 6192 / 5946** | 81.6 | 3977 | 77.9 | 같음 |
+
+- 목표 6,000 tok/s (≥95 % live 구간 기준): K2S5는 앞 3 구간 모두 넘음 (7,158–7,966). JK128L16은 앞 2 구간은 넘고 (6,633 / 6,192) 3번째가 5,946으로 못 미침; 3개 평균 6,257.
+- 창 전체 tok/s (4,590 / 3,977)는 600 s 안에 prefill 약 100 s를 포함하고, 창이 끝날 때 K2S5 360개 / JK128L16 371개 항목이 안 끝났음 (live 362 / 382). 후반 구간 rate는 K2S5 7,966 → 3,931 tok/s (live 512 → 362), JK128L16 → 3,556. 왜 내려가는지 (문맥 길이에 따른 attention / 상태 비용 vs live 행 수)는 이번에 안 쟀음. 창 전체는 6,000에 못 미침.
+- p4e의 K2S5 / JK 결과는 p4d와 소수점까지 같음: 이때 conv 패치가 실제로는 적용되지 않았음 (엔진 conv state 길이가 3이 아니라 4라서 `convk126`이 torch fallback으로 빠졌음; 이 설정의 "같음" 오라클은 의미 없었음). 길이 3 / 4 모두 처리하게 고친 뒤 p4f로 다시 잼. p4e 줄은 표에서 뺐음.
+
+**오라클 (D-101: codec 오라클 + top-1 ≥ 98 % 유지)**
+- `pack126` (KV flush 일괄): `kvt126 eng` (8 items × 640 토큰, graph on): K2 / HU2 / JK128L16, E126_PACK=0 vs 1 → 세 arm 모두 all_equal true (뽑은 토큰, top-32 logit 값·id 최대 |Δ| 0). 수식은 행·head 단위 qpack과 같고 (leading dim만 늘림) 쓰는 위치만 index_put으로 바꿈.
+- `convk126` (conv update): 단위 시험 (bf16 무작위, B 512 / 7 / 64, C 6,144–10,240, state 길이 4 / 3, fma 켬 / 끔) 1,625만 값에서 출력·state 모두 torch fallback과 byte 단위로 같음 (다른 값 0). 엔진 `kvt126 eng` K2, JK128L16 E126_CONV=1 vs 0 all_equal true.
+- 두 변경 모두 KV bytes와 conv 출력이 bitwise 같으므로 top-1 (99.06–99.66 %)은 p3 값 그대로임 (다시 재지 않음).
+- codec 오라클 (known)은 상태 codec을 안 건드렸으므로 다시 돌리지 않음.
+
+### 5. 아직 안 한 것 (codex_speed 순서)
+- **꼬리 채우기 (pooling)**: 안 함 (job 수준 변경). 초반 구간 ~7,500 tok/s인데 창 전체는 4,590; 차이 = prefill 약 100 s + 후반 rate 하락 (위 4.). 후반 하락 원인을 먼저 재야 함.
+- host sync 제거: sampler 쪽 `.cpu().tolist()` (step당 1회) 남음. JK128L16의 `_pack_rows`는 아직 head 단위 qpack 호출 (층 8 × K/V × head 4). 3초 창에서 CPU launch 약 56,000회 / 36 step ≈ 1,560회/step. Triton qpack + scatter 한 커널로 합치는 것은 안 함.
+- fp32 head를 codec에서 빼기: K2S5 / JK128L16 계획에는 fp32 head 없음 (폭 16 = bf16 head). S20 / K3S20에서만 의미. 안 함.
+- `_sts` (24.7 ms/step, GPU 시간의 38 %)와 weight GEMM (17 ms, 26 %)은 건드리지 않음.
+- 전체 6,000 tok/s (창 전체 기준)는 아직 아님.
+
+### 6. 작업과 GPU-h
+| run id | 내용 | 결과 |
+|---|---|---|
+| E-0126-p4-prof0 / prof1 / prof2 | K2S5, JK128L16 커널·CPU 프로파일 (p3 코드) | done |
+| E-0126-p4-pack0 | pack126 bitwise 오라클 (K2, HU2, JK128L16 × PACK 0/1) | done, all_equal |
+| E-0126-p4-a / b / c | pack126 (+ python 샘플링, + pinned 인덱스) 300 s 시험 + 프로파일 | done |
+| E-0126-p4-d | pack126 + pinned, 600 s (K2S5, JK128L16) | done |
+| E-0126-p4-conv0/1/2 | convk126 단위 시험 (conv1은 state 길이 4 발견) | done |
+| E-0126-p4-e | conv 패치가 안 먹은 600 s (결과 버림, 위 4. 참고) | done (무효) |
+| E-0126-p4-f | convk126 오라클 + 600 s (K2S5, JK128L16) | done |
+| E-0126-p4-g | 최종 코드 프로파일 (위 3.) | done |
+| E-0126-p4-h | s1plans 다시 (bench126s: 정렬 안 되는 층은 n/a로 건너뜀) | **running**, eta 05:10 |
+
+- GPU-h (jobs.jsonl end − start, gs15 GPU 7): p4-prof0..g 합 2.0 h (h 제외; p4-h 약 0.25 h 더). 예산 10 h.
+- helper126p4.sh (pid 2046403, 로그인 노드 nohup)가 p4-h 끝나면 pull + 표를 이 파일에 붙임. 아래 "helper 집계 p4" 블록은 helper가 실행마다 붙인 것이라 같은 표가 여러 번 있음 (마지막 것이 전체).
+- 내가 kill한 PID / scancel한 id: 없음. sacct, 패턴 kill, find / 안 씀. HF_TOKEN, ~/.ssh 내용, ~/.claude, ~/.codex는 안 읽음.
+
+### 파일 (p4, code/)
+- 새 파일: `pack126.py` (KV flush 일괄 + pinned 인덱스), `convk126.py` (conv update Triton 커널, 단위 시험 `python convk126.py test`), `prof126.py` (profiler 창 + main thread 샘플러), `b4.sh` (300 s + profile), `b4c.sh` (600 s), `helper126p4.sh`.
+- 수정: `arms126.py` (E126_PACK=1, E126_CONV=1 import), `bench126s.py` (WP 정렬 안 되는 층 n/a).
+- 켜는 법: `E126_PACK=1 E126_CONV=1` (기본 꺼짐; p3 결과는 그대로).
+- gs15 /SSD/actquant_rloop/E-0126/{code, p4/...}; 로그 results/gs15/logs.
+
+**상태: running** (p4-h, eta 05:10). 다음 호출: ① 꼬리 채우기 (pooling), ② JK128L16 qpack + scatter Triton 한 커널, ③ sampler `.cpu()` 줄이기.

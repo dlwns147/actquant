@@ -1,0 +1,7 @@
+# E-0126 p5 — D3: reach >= 6,000 tok/s over the WHOLE window for every joint arm (speed lane gs15 GPU 7; D-101/D-102)
+Read experiments/E-0126/prereg.md and report.md (probe p3, probe p4) first. p4 state: steady intervals K2S5 7.2-8.0K, JK128L16 5.9-6.6K tok/s, but whole 600 s window 4.6K / 4.0K (≈100 s prefill + late-window rate drop, cause unmeasured). Acceptance is the whole-window number at matched requests.
+Order (measure before fixing; one change per run; keep the p4 oracles: engine logits/tokens bitwise vs switches off, codec oracle):
+1. Wait for E-0126-p4-h to end (helper126p4 appends its table); then turn E126_PACK=1 E126_CONV=1 on as the default for new runs.
+2. Measure the late-window drop: per-interval live rows, batch occupancy, step ms split (state codec, weight GEMM, attention, flush, sampler, host gaps) over the 600 s window. Name the cause.
+3. Fix in order of measured share: (a) tail / pool refill (continuous admission so live rows stay >= 95 %), (b) prefill overlap / chunked prefill with decode, (c) sampler `.cpu()` per step removed, (d) JK128L16 single Triton qpack+scatter kernel, (e) state codec kernel (24.7 ms/step on K2S5) toward roofline.
+4. Report the whole-window tok/s for K2S5, JK128L16 and the S20 state arm (E-0125 fast path) at the p3 configs, with the bitwise oracle per change. Budget 10 GPU-h on GPU 7 only (fresh-free check; never other GPUs). Korean report section "probe p5".

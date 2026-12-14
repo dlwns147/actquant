@@ -125,3 +125,4 @@ FP16 on prose, "grid" = memory-corrected grid). Single greedy run per configurat
 - 12-15 04:1x batch 0400 K2 re-gate: Codex strong / Claude moderate (value split resolved), test objections only -> First test E-0131 p1 (schedule determinism CPU check first).
 - 12-15 04:15 E-0131 p1 (K2 First test): RETIRE first-demotion path, 0 GPU-h; state write precision deterministic in every schedule (0 two-way points). Open lead: a policy that reorders the ladder by live query.
 - 12-15 04:25 batch 0145 accept_if confirm: K1, K3 REFUSE -> not adopted (unchanged).
+- 12-15 04:4x E-0126 p4: KV-flush batching + fused conv (bitwise oracles pass): steady intervals K2S5 7.2-8.0K, JK128L16 5.9-6.6K tok/s; whole 600 s window 4.6K / 4.0K (prefill ~100 s + unexplained late drop). -> p5: measure the drop, refill/prefill overlap, sampler sync, qpack, state codec.

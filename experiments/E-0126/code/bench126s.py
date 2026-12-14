@@ -126,8 +126,10 @@ for lab, pf in PLANS:
         for name, v in VAR.items():
             if name not in PV: continue         # plans: NC (heads per class) is constexpr -> every layer x variant compiles; keep the list short
             tot[name] = tot.get(name, 0.0) + timeit(lambda: run(E, L, d, v), n=10)
-        for name, per in AUTO.items(): tot[name] = tot.get(name, 0.0) + timeit(lambda: run(E, L, d, {}, per=per), n=10)
-    res['plans'][lab] = dict(file=pf, ms_step={k: round(v, 3) for k, v in tot.items()})
+        for name, per in AUTO.items():          # p4: a layer whose code rows are not 4-byte aligned cannot run WP -> that variant is n/a for the plan (counted, not summed)
+            try: tot[name] = tot.get(name, 0.0) + timeit(lambda: run(E, L, d, {}, per=per), n=10)
+            except AssertionError as ex: tot.setdefault('na_' + name, []).append(k); print('n/a', lab, k, name, str(ex)[:60], flush=True)
+    res['plans'][lab] = dict(file=pf, ms_step={k: round(v, 3) for k, v in tot.items() if not k.startswith('na_')}, na={k: v for k, v in tot.items() if k.startswith('na_')})
     print('plan', lab, res['plans'][lab], flush=True)
 json.dump(res, open(out, 'w'), indent=1)
 print('done', out)
