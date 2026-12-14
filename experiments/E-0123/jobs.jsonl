@@ -49,3 +49,5 @@
 {"run_id": "p2-rb5", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781544"}
 {"run_id": "p2-rb5", "event": "end", "status": "done", "rc": 0, "start": 1797256971, "end": 1797257867, "slurm": "1781544"}
 {"run_id": "p2-meas112", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781548"}
+{"run_id": "p2-meas112", "event": "end", "status": "done", "rc": 0, "start": 1797257867, "end": 1797259383, "slurm": "1781548"}
+{"run_id": "p2-meas160", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781549"}

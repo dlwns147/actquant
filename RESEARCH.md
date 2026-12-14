@@ -10,6 +10,7 @@ Updated: 2026-12-14 21:3x KST (PI on gsai-login-2; previous page with the 12-13/
 - Next: E-0121 p1c tables -> with E-0122 decide the D1 contest arms (Families line first, kit df9524e), then the method contest prereg (new E, E-0118 rev 3 lineage) -> review.
 - D-099 (21:5x, user): mix KV and state in ONE plan -> E-0124 p1 (joint plan family per cap by exchange-rate sweep, long-JSD pick, accuracy of picks vs corners; GPUs 0,5 + freed ones). E-0122 limited to GPU 7 (lower priority).
 - gs15 GPU 7 = speed lane (D-102: E-0125 / E-0126 only).
+- Idle excused (23:4x): Slurm A100-80GB,H200 and H200-ZT/B200-ZT partly idle — no further eligible work (accuracy/JSD rows must be RTX PRO 6000; E-0126 / E-0127 tooling submit there as they need).
 - Open decisions: none.
 
 ## Standing
