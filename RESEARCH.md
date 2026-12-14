@@ -16,7 +16,7 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
 - Just finished: E-0124 p2 — lambda=4 knapsack picks lose to the best static cell at every cap (96 -2.8, 128 -2.5, 160 -7.5) -> closed as data. E-0131 (K2) retired: state writes are deterministic in every schedule. E-0129 p1 motivation (KV overtakes state with length; state sensitivity heavy-tailed; best cell moves with cap/length; separable scores nearly lossless). Findings digest: process/findings.md.
 - gs15 GPU 7 = speed lane (D-102). Idle Slurm A100/H200 and H200-ZT/B200: no eligible work (numbers must be RTX PRO 6000; dev jobs queue 15 h+).
 - Armed wait: `python3 scripts/watch.py --until 05:00`.
-- Open decisions: none. Codex window 92% (full ~12-15 12:21, reset 12-19 13:02) -> keep Codex to gates/readers.
+- Open decisions: none. Codex window 92% (full ~12-15 12:21, reset 12-19 13:02) -> Codex for every role anyway (D-098/D-115), report only when full.
 
 ## Standing
 - Goal: CHARTER 1.1 D1 (G-31 b) — joint KV + recurrent-state allocation on Qwen3.5-4B W4 (awqclipstd), beat KIVI g128 / GGA+PW / PM-KVQ at equal measured memory on long output (MATH, cap 16K), no long-input loss. D2 paused (D-089); D3 packed engine (bar 6K tok/s).
