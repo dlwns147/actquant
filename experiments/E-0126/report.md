@@ -83,7 +83,7 @@ gdn126.py (`_stx` class launch, `_sta` 한 launch, `_head`, `_enc_d`, `Lay`), be
 - 임시 파일 없음. dump 사본(first.pt)은 커널 bench 재실행용으로 남김.
 
 ## probe p2 (2026-12-14, exec_p2, opus): packed 엔진 속도 (codec 연산) + gs15 GPU 7 벤치 — 판정 없음 (D3 도구 작업)
-status: **running** (작성 시점 12-15 00:0x). 커널 결과는 H200 개발 실행만 있음 (아래 표). gs15 GPU 7 chain (커널 bench + 엔진 tok/s 8개 + oracle)은 E-0125 chain이 GPU 7을 쓰는 동안 대기 중; 끝나면 chain126이 results/gs15를 가져오고 results/p2/summary_gs15.md를 씀. D-101: bar가 아니라 한계까지. D-102: gs15 GPU 7.
+status: **running** (작성 시점 12-15 00:1x). 커널 결과는 H200 개발 실행만 있음 (아래 표: E-0126-p2-s3hp 변형별, -s4hp auto 설정 포함). gs15 GPU 7 chain (커널 bench + 엔진 tok/s 8개 + oracle)은 E-0125 chain이 GPU 7을 쓰는 동안 대기 중; 끝나면 chain126이 results/gs15를 가져오고 results/p2/summary_gs15.md를 씀. D-101: bar가 아니라 한계까지. D-102: gs15 GPU 7.
 
 ### 먼저 읽을 것 (H200 개발 수치; RTX PRO 6000 수치는 gs15 s1 대기)
 1. **DX (Markstein 보정 나눗셈)는 bytes-equal이고 FD만큼 빠름.** 512행 dump 3 step: codes / aux / 큐 / o 모두 0 차이. 층 ms 3.17 → 2.67 (−16 %); FD 2.57 (codes 5,568 byte 바뀜). → FD 대신 DX를 쓰면 저장 상태를 바꾸지 않고 FD 속도의 대부분을 얻음.
@@ -108,8 +108,14 @@ status: **running** (작성 시점 12-15 00:0x). 커널 결과는 H200 개발 �
 | FQ+FD | codes 5,568, o 576 | 2.14 | 1.68 | 0.59 |
 | RC+WP+FQ+FD | codes 10,880 (최대 2 step), o 768 | 1.79 | **1.61** | 0.49 |
 | RC+DX+WP+FQ | codes 5,312 (최대 2 step), o 448 | 1.88 | 1.76 | 0.52 |
+| DX+FQ | o 256 (codes 0) | 2.20 | 1.79 | 0.61 |
+| **auto_be** (class별: 모두 DX NW 4) | **0** | **2.66** | — | 0.75 |
+| **auto_nc** (2/4/8-bit DX+FQ, 6-bit WP, NW 4) | o 256, 저장 상태 0 | **2.15** | — | 0.60 |
+| **auto_max** (2/8-bit FQ+FD NW 2, 4/6-bit RC+WP+FQ+FD NW 2, 16 DX NW 4) | codes 7,872 (최대 1 step), aux 1,728, qp 3,072, qps 22,848, o 34,368 | **1.43** | — | 0.46 |
 - codes 전체 226,492,416개 (3 step × 512행). FD 이외 변형의 codes 차이는 모두 최대 1–2 step.
-- H200은 RTX PRO 6000과 다른 GPU (p1 RTX base 2.35 ms vs H200 3.17 ms): 순위만 참고. 최종 수치는 gs15 s1.
+- H200은 RTX PRO 6000과 다른 GPU (p1 RTX base 2.35 ms vs H200 3.17 ms): 순위만 참고. 최종 수치는 gs15 s1 (같은 auto 규칙으로 RTX에서 다시 고름).
+- auto_* = bench126s가 class ms에서 고른 class별 설정: auto_be = eq에서 모든 byte가 같았던 변형 중 (NW 4), auto_nc = 저장 상태(codes / aux / 큐) byte가 같았던 변형 중 (NW 4; o는 다를 수 있음), auto_max = 모든 변형 × NW 2/4/8. auto_max의 큐 scale 차이는 NW 2가 _fp8 축소 순서를 바꾼 것 (p1 NW 2와 같은 종류).
+- 선형 투영 (측정 아님): p1 RTX 계획 codec S5 base 67.7 ms/step에 H200 비율 (auto_be 0.84, auto_nc 0.68, auto_max 0.45)을 곱하면 57 / 46 / 30 ms → K2S5 step 116 ms 기준 약 106 / 95 / 79 ms (약 4,800 / 5,400 / 6,500 tok/s). RTX에서 비율이 같다는 보장 없음 → gs15 엔진 bench로 확인.
 
 ### 이번 call에서 한 것
 1. **gs15 GPU 7 실행 경로** (code/x126.sh, job126.sh, chain126.sh, stages126p2.txt)
@@ -124,6 +130,7 @@ status: **running** (작성 시점 12-15 00:0x). 커널 결과는 H200 개발 �
      | E-0126-p2-g-{K2S5, S20, K3S20}-sbe | gdn126s, s1이 고른 auto_be (eq에서 bytes-equal이었던 변형 중 class별 최속, NW 4) |
      | E-0126-p2-g-{K2S5, S20, K3S20}-smax | gdn126s, s1이 고른 auto_max (모든 변형 × NW 2/4/8 중 class별 최속) |
      | E-0126-p2-g-known | codec oracle, auto_be / auto_max × K2S5 / S20 (2 items × 128 tokens) |
+     | E-0126-p2-g-{K2S5, S20}-snc | gdn126s, auto_nc (00:0x에 끝에 추가) |
      s1이 done일 때만 sbe / smax / known 실행. (처음 넣은 sbe = RC+DX+WP, smax = RC+WP+FQ+FD 고정 설정은 H200 결과를 보고 chain 시작 전에 auto 설정으로 바꿈; 첫 줄은 그대로.)
 2. **codec 연산 줄이기: gdn126s.py** (gdn126._stx 복사 + constexpr switch; 모두 off = gdn126 base와 bitwise 같음, 측정 확인)
    - **RC**: 4/6/8-bit head가 O′를 fp32 scratch X에 쓰지 않음 (head-row당 64 KiB 쓰기 + 읽기 제거). pass 2에서 옛 codes를 다시 decode해 같은 식으로 O′를 다시 계산. 행 factor 저장은 마지막 block 뒤로. (k / bk를 두 번째 loop에서 다시 쓰면 Triton RemoveLayoutConversions가 "operand does not dominate" 오류 → k를 다시 load.)
@@ -132,8 +139,12 @@ status: **running** (작성 시점 12-15 00:0x). 커널 결과는 H200 개발 �
    - FQ, FD (p1과 같음), class별 num_warps, class별 전체 설정 (`per`, `VARS`, `per_from`).
    - bench126s.py: 변형 12개 (위 + DX+FQ) × eq (o, tensor별 byte, codes 차이 개수 / 최대 step, aux 값) / class ms (NW 2/4/8) / 층 ms (128, 512행) / auto 설정 3개 / 계획별 codec ms/step (S5 / S20 / S30 / J128L16; 계획 부분은 NC가 constexpr라 층 × 변형마다 compile → B126_PLANVARS로 base, dx, fqfd, rcdxwpfq + auto만).
    - engine98y: E126_S=1이면 gdn126s (E126_RC / E126_DX / E126_WP / E126_NWC, 또는 E126_AUTO="<bench126s json>:<auto_be|auto_nc|auto_max>"), 기본값 off → p1 동작 그대로.
-3. **Slurm hp (개발, H200 n125)**: E-0126-p2-s1hp, -s2hp (bench126s; RC compile 오류로 실패 2번), -s3hp (수정 후, 위 표; 계획 부분 진행 중), E-0126-p2-knownhp (엔진 oracle, sbe = RC+DX+WP로 K2S5 / S20 / K3S20, smax = RC+WP+FQ+FD로 K2S5 / S20; done, 표는 파일 끝).
+3. **Slurm hp (개발, H200 n125)**: E-0126-p2-s1hp, -s2hp (bench126s; RC compile 오류로 실패 2번), -s3hp (수정 후, 위 표; 계획 부분은 층마다 compile이라 22분에 취소, json 없음 — 값은 log), -s4hp (auto 설정 추가판, 계획 없이, done 4 min), E-0126-p2-knownhp (엔진 oracle, sbe = RC+DX+WP로 K2S5 / S20 / K3S20, smax = RC+WP+FQ+FD로 K2S5 / S20; done, 표는 파일 끝).
 4. p1에서 Slurm RTXPro6000에 대기하던 엔진 벤치 4개 (1781711–1781714)는 시작 전이라 취소하고 gs15 chain으로 옮김 (jobs.jsonl에 cancelled 줄). E-0126-p1-k3rtx (커널 bench, 한 launch 변형)는 그대로 대기.
+
+### 다음 call
+1. results/p2/summary_gs15.md (chain126가 씀) 읽기: RTX에서 고른 auto_be / auto_nc / auto_max, 계획별 codec ms/step, 엔진 tok/s (K2S5 base / FQ+FD / sbe / snc / smax, S20 / K3S20 sbe / smax, S20 snc), oracle (results/gs15/p2/known_auto_*).
+2. NC를 runtime 인자로 바꿔 계획별 compile 수 줄이기 (엔진 warm-up과 bench 시간).
 
 ### 하지 않은 것 (다음 call)
 - **KV 유닛별 폭 {2,3,4} g128 (층, head, K/V)**: 코드 변경 없음. 필요한 곳 (확인한 위치):
@@ -146,7 +157,7 @@ status: **running** (작성 시점 12-15 00:0x). 커널 결과는 H200 개발 �
 - 스트림으로 codec과 attention 겹치기: 시도 안 함 (한 step 안에서 GDN 층과 attention 층은 순서 의존이 있어 batch를 둘로 나누는 pipelining이 필요).
 
 ### GPU-h (작성 시점)
-- p2 사용: Slurm H200 knownhp 0.13 h, s1hp / s2hp < 0.01 h, s3hp 약 0.4 h (진행 중) → 약 0.55 h. 예상 추가: gs15 chain 약 2.5 h (커널 bench ~0.4 h + 엔진 8개 × ~0.25 h + oracle ~0.1 h). 합 약 3 h (예산 15 h).
+- p2 사용: Slurm H200 knownhp 0.13 h, s1hp / s2hp < 0.01 h, s3hp 0.36 h, s4hp 0.07 h → 약 0.57 h. 예상 추가: gs15 chain 약 3 h (커널 bench ~0.4 h + 엔진 10개 × ~0.25 h + oracle ~0.1 h). 합 약 3.6 h (예산 15 h).
 
 ### 파일 (p2에서 추가 / 수정, code/)
 새 파일: gdn126s.py, bench126s.py, x126.sh, job126.sh, chain126.sh, stages126p2.txt, helper126p2.sh. 수정: engine98y.py (E126_S / E126_AUTO switch), arms126.py (E126_PLANDIR), run126.py (E98C), sum126.py (best_nw / cls 출력).
@@ -175,17 +186,4 @@ status: **running** (작성 시점 12-15 00:0x). 커널 결과는 H200 개발 �
 | known_smax/K2S5 | 3048 | codes 1593/1464860672, aux 1438/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 1274 / 24969216, 6.1e-05 | 431933 / 3062890496, 3873 / 186944, 2 | 0 / 0, 0 (0) |
 | known_smax/S20 | 3048 | codes 2892/868720640, aux 1096/1431893504, qp 0/108199936, qps 0/3381248, qv 0/108199936, qvs 0/3381248 | 371 / 13524992, 0.00012 | 319786 / 1739522048, 2990 / 106172, 1 | 20331348 / 79069184, 4.77e-07 (2.57) |
 
-### helper 집계 p2 Slurm (자동, 12-14 23:56; 해석 없음, 표만)
-## 2026-12-14T23:56:27+09:00 helper126p2: E-0126-p2-s3hp:1782282
-#### tok/s (512 MATH items, cap 16,384, 600-s window, bar 6,000)
-| run | MF | peak GiB | first 3 intervals >= 95 % live (tok/s) | ms / step | window tok/s | prefill s | GPU | conf y |
-|---|---|---|---|---|---|---|---|---|
-
-#### codec oracle (test126 known: 2 items x 128 tokens, MF 128)
-| dir / arm | GDN calls | bitwise vs engine98x cls1: bytes differing (of) | o differing / max abs | quantized heads: values differing / heads differing / max code steps | fp32 heads: values differing / max abs (ref max) |
-|---|---|---|---|---|---|
-| known_sbe/K2S5 | 3048 | codes 908/1464860672, aux 1167/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 484 / 24969216, 3.1e-05 | 393002 / 3062890496, 3275 / 186944, 2 | 0 / 0, 0 (0) |
-| known_sbe/K3S20 | 3048 | codes 1514/868720640, aux 778/1431893504, qp 0/108199936, qps 0/3381248, qv 0/108199936, qvs 0/3381248 | 231 / 13524992, 6.1e-05 | 259316 / 1739522048, 1636 / 106172, 1 | 20797052 / 79069184, 4.77e-07 (2.57) |
-| known_sbe/S20 | 3048 | codes 1514/868720640, aux 778/1431893504, qp 0/108199936, qps 0/3381248, qv 0/108199936, qvs 0/3381248 | 231 / 13524992, 6.1e-05 | 259316 / 1739522048, 1636 / 106172, 1 | 20797052 / 79069184, 4.77e-07 (2.57) |
-| known_smax/K2S5 | 3048 | codes 1593/1464860672, aux 1438/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 1274 / 24969216, 6.1e-05 | 431933 / 3062890496, 3873 / 186944, 2 | 0 / 0, 0 (0) |
-| known_smax/S20 | 3048 | codes 2892/868720640, aux 1096/1431893504, qp 0/108199936, qps 0/3381248, qv 0/108199936, qvs 0/3381248 | 371 / 13524992, 0.00012 | 319786 / 1739522048, 2990 / 106172, 1 | 20331348 / 79069184, 4.77e-07 (2.57) |
+### helper 집계 p2 Slurm (자동, 12-14 23:56): 위 23:27 표와 같은 내용 (s3hp는 취소되어 json 없음) → 중복이라 지움. s4hp json은 exec_p2가 results/p2/slurm/bench126s_hp4.json으로 복사.

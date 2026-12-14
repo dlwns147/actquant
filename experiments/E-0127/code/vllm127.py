@@ -107,6 +107,7 @@ def kv_fq127(impl, kv_cache, md, mode, nkv, D):
 
 
 # ------------------------------------------------------------------------------------------------ host-called cuts
+@torch.inference_mode()
 def kv_cut(l, b0, h, kk, w_new, blocks, n_coded_groups):
     """unit (layer l, KV head h, kk 0 = K / 1 = V) of the request whose first attention block is b0: new width, re-quantize the coded groups from stored values."""
     q = float(2 ** w_new - 1)
@@ -145,6 +146,7 @@ def state_fq(j, slots, heads, bits, count_cut=False):
     else: STATS['wb_pairs'] += int(slots.numel())
 
 
+@torch.inference_mode()
 def state_cut(j, items):
     """items: list of (slot, head, w_new) of ONE layer j. Writes the widths and re-encodes each (slot, head) once at its final width."""
     final = {}
@@ -204,6 +206,7 @@ def _hook_free():
         bl = list(ordered_blocks); r = of(self, bl, *a, **kw)
         ids = [int(b.block_id) for b in bl if not b.is_null and b.ref_cnt == 0]
         if ids and (KV['QMT'] is not None or STATE['WST'] is not None):
+          with torch.inference_mode():
             ix = torch.tensor(ids, dtype=torch.long, device=(KV['QMT'] if KV['QMT'] is not None else STATE['WST']).device)
             if KV['QMT'] is not None: KV['QMT'][:, ix] = 2.0 ** KV['start'] - 1.0
             if STATE['WST'] is not None: STATE['WST'][:, ix] = 32
