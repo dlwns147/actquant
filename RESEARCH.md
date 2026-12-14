@@ -8,6 +8,7 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
 - Running:
   - E-0128 p2 seconds-scale JSD evaluator (fast128 teacher-forced prefill; fidelity vs full protocol on gs15 GPU 0/5; ~02:30).
   - E-0128 p3b DP PoC: v1 unit costs (513 plans) -> front -> additivity -> picks at 96-192 MB, 16K -> accuracy vs K3-fp32/S20/S30/PK (exec_p3b).
+  - E-0128 p3d propagation DP (D-107): CPU parts built, waits fast128; next call adds the accumulated-error DP state (now only depth weights + cross terms).
   - E-0121 p1d 20 KV x S20/S30 cells (GPU 1,2,4; ~03:00).
   - E-0124 p1 JSD 30/31 -> picks + accuracy (~06:00; data + comparison rows).
   - E-0126 p3 engine tok/s queue (GPU 7 / Slurm; ~05:30). Best so far K2S5 4,863-5,151, joint JK128L16 3,863-4,479 (< 6,000).

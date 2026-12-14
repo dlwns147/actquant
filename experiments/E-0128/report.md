@@ -98,3 +98,22 @@ fast128 통과(p2 보고 또는 jobs.jsonl) 확인 뒤, gs15에서(`$R` = `/SSD/
 
 ### 호출 기록
 - 2026-12-15 exec_p3 (sonnet): 새 파일 `code/{dp128.py, unit128.py, addit128.py}`, `results/{dp/v0/, kvcal121_cost.npz}`. CPU만 사용(GPU-h 0). 로그인 노드 scratchpad에 CPU torch를 임시로 설치해 kvcal121.pt를 읽었고, 임시 파일은 정리했습니다.
+
+## probe p3d
+
+**상태 (12-15, exec_p3d): `waiting_fast128`.** CPU로 되는 부분(ā, DP 코드)만 했고, GPU 단계(깊이 gain g_l, 쌍 상호작용, σ/μ 2K 패스)와 v1 비교는 하지 않았습니다. 이유: 이 호출 시점에 p2 보고(`## probe p2`)와 p3b 보고가 없고 jobs.jsonl에 fast128 충실도 통과 줄도 없습니다(fast128은 p2에서 아직 수정·시험 중). 새 평가기는 만들지 않았습니다. 쓴 GPU-h: 0. 판정 없음.
+
+### 사실
+- (1) ā: `code/abar_p3d.py`가 gs15 컨테이너에서 Qwen3.5-4B 가중치의 A_log, dt_bias를 읽어 ā = exp(−exp(A_log)·softplus(dt_bias))를 냅니다(입력 항 a = 0으로 둔 대용값; 2K 패스에서 잰 평균으로 바꿀 예정). GDN 24층 × 32헤드: ā 최소 3.5e-5, 중앙값 0.965, 최대 0.99989, ā > 0.999인 헤드 8.98 %. 결과 `/SSD/actquant_rloop/E-0128/p3d/abar.npz`(A_log, dt_bias, abar0, lin_layers). 층 배치는 config의 layer_types(attention = 3, 7, …, 31)와 일치.
+- (2) `code/dpprop128.py`(CPU, numpy, py_compile 통과): 모델 J(x) = Σ w_l c_u + ½ Σ C_uu' d_u d_u', w_l = Π_{m>l} g_m² (이후 층들의 gain 곱), d_u = √c_u, C = 측정한 쌍 상호작용. 깊이 부분은 w가 고정이라 dp128의 2-D DP를 비용만 바꿔 그대로 쓰고, 교차항은 현재 선택에서 선형화해 비용에 더하고 DP를 2–3번 다시 돌립니다. 자체 시험: g = 1, C = 0이면 가법 DP front와 완전히 같음(합성 비용, 55,591점) — 통과.
+- **정직하게 적어 둘 점:** 오차가 스칼라 에너지로 선형 전파되면 깊이 전파는 층별 고정 가중치(w_l)로 줄어서, 가법 DP와 달라지는 것은 가중치와 교차항뿐입니다. 선택에 따라 g_l 자체가 바뀌는지(비선형)는 gain 측정에서 같은 층을 두 폭으로 재서 확인해야 하고, 지금 코드는 그것을 넣지 않았습니다.
+
+### 대기 단계: 정확한 명령 (fast128 통과 + p3b v1 비용 확인 뒤)
+1. σ/μ, F_h, KV ρ_l: 비벤치(wikitext) 2K 패스 1번(GPU ≈ 0.3 h, 아직 스크립트 없음 = `pieces_p3d.py` 작성 필요).
+2. g_l: 32개 층 출력에 작은 고정 섭동 주입 플랜을 fast128 inbox에 넣고 출력 JSD 읽기 → `gains.npz`(`g` [32]); 쌍 6–10개 → `pairs.npz`(`C` [112,112]).
+3. `python3 code/dpprop128.py --costs results/costs_v1.npz --gains gains.npz [--pairs pairs.npz] --out results/dp/prop`
+4. 20–30점 predicted vs measured JSD(Spearman, MAE)는 `addit128.py`의 cells를 재사용; 캡 96/128/160/192 MB × 16K의 서로 다른 선택은 `results/dp/prop/picks/`와 jobs.jsonl 한 줄로 p3b에 넘김.
+- 예상 GPU-h: 2K 패스 0.3 + gain 32점 + 쌍 10점 + front 점 30개 ≈ fast128 플랜 약 75개 → 6 GPU-h 안.
+
+### 호출 기록
+- 2026-12-15 exec_p3d (sonnet): 새 파일 `code/{abar_p3d.py, dpprop128.py}`; gs15 `/SSD/actquant_rloop/E-0128/p3d/{abar_p3d.py, abar.npz}`. 임시 파일 정리함(gs15 /tmp에 잘못 복사한 스크립트 1개도 바로 지움).
