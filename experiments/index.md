@@ -128,3 +128,4 @@
 - E-0126 · running · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
 - E-0127 · - · E-0127 — one cap- and length-agnostic joint downgrade ladder (KV units + state heads), applied onli… · ESTIMAND MISSING
 - E-0128 · - · E-0128 — ONE multi-objective search over joint KV x state plans (Pareto archive; caps and lengths a… · ESTIMAND MISSING
+- E-0129 — motivation study: length analysis, component-wise sensitivity, why joint KV x state (D-110) — p1 running

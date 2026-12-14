@@ -1,0 +1,13 @@
+# E-0129 — motivation study for joint KV x recurrent-state quantization on the hybrid (analysis container, no verdict)
+- User D-110 (12-15 03:5x, verbatim): "그리고 뭐가 필요하면 KV state joint optimization 에 대한 근거나 motivation 같은게 필요함 길이별 분석이나 구성요소별 양자화 민감도 같은거 갑자기 우리 method 를 써야한다고 들이대는 건 이상하잖아". D-108: no decode replay for scoring.
+- Model: Qwen3.5-4B W4 AWQ (24 GDN + 8 full-attention layers), MATH long output (cap 16K) and long input.
+- (A) Length analysis
+  - A1 memory: KV bytes vs state bytes vs output length L per KV width / state width (analytic ledger; crossover L where KV overtakes state; share at 4K/8K/16K/32K; batch effect M/B).
+  - A2 error vs position: JSD by generation position bin (0-2K ... 12-16K) for KV-only quantization (K4/K3/K2, fp32 state), state-only (widths / S20 / S30, bf16 KV) and joint cells — from stored E-0118 p6 per-position JSD first; new cells only with the prefill / strided evaluator (E-0128 p2 / p2s) once it passes.
+  - A3 accuracy vs length: accuracy and cap-hit / unfinished rates by A0 length bin for KV-only, state-only and joint cells (E-0108, E-0118 p1-p5, E-0121 p1/p1d rows; no new runs).
+- (B) Component-wise sensitivity
+  - B1 KV: per attention layer, K vs V, per width (kvcal121 costs, E-0121 Kmix maps); K/V asymmetry; layer ranking.
+  - B2 state: per GDN layer and head, per width (calib118 costs, GGA energies); heavy tail (share of total cost in top 1/5/10% heads); decay ā (E-0128 p3d abar.npz) vs sensitivity; conv state.
+  - B3 cross: KV-unit vs state-head cost on one scale (bytes-normalized cost per MB saved) -> which component is cheaper to compress at each budget.
+- (C) Why joint: best (KV width, state plan) cell per cap and per length from existing grids (E-0108, E-0118 p5, E-0121 p1d): the argmax moves with cap and length; separate allocation (KV-only optimum + state-only optimum) vs the best joint cell at equal bytes; interaction evidence (E-0082 / E-0117 separability results, E-0121 Kmix x state).
+- Output: report.md with tables + figures (results/fig_*.png), Korean, each claim with its source rows; a 1-page "motivation" summary at the top. Analysis of existing records first (CPU); GPU only for A2 cells via the passed prefill evaluator (<= 4 GPU-h).
