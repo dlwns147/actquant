@@ -1,0 +1,10 @@
+# Areas (batch 261215-0145-jointmodel; facts only)
+- Goal: CHARTER D1 (G-31 b): joint KV + recurrent-state allocation on Qwen3.5-4B (W4 AWQ fixed; 24 Gated-DeltaNet layers + 8 full-attention layers); beat KIVI g128, GGA+PW, PM-KVQ at equal measured runtime memory on long output (MATH, cap 16K), no loss on long input.
+- User D-105 (12-15 01:4x, verbatim): "그리고 state kv joint quantization 에 대한 수학적인 모델링이 필요함 관련 연구를 찾아서 프로세스 밟아봐". Form of answer asked: a mathematical model of joint state + KV quantization (how the two errors arise, propagate through the GDN recurrence and attention over long generation, and combine), grounded in related work.
+- User D-104 (12-15 00:4x, verbatim): "lambda 탐색도 별로임 multi obj opt처럼 한번의 탐색만 해야함". D-103: "탐색 자체는 메모리나 길이를 고려안하는게 낫지 않나? 메모리 길이마다 탐색을 할순 없잖아". D-099: mix KV and state in one plan.
+- Areas: recurrent state; kv cache; quantization error model; error propagation; bit allocation.
+- New fact: E-0121 p1 (observations): additive knapsacks with short-calibration unit costs (Kmix over KV units; JNT joint KV+state with one fitted alpha/beta exchange rate) did not beat static uniform KIVI 3-bit g128 + fp32 state (K3-fp32: +18.3 / +9.2 / +1.7 pt vs PK at 96 / 128 / 160 MB; JNT 76.4 / 77.5 at 128 / 160).
+- New fact: E-0128 p3: a 2-D multiple-choice-knapsack DP over (KV bytes/token, state bytes) with those short-calibration costs gives the whole front in 0.08 s CPU and reproduces the E-0124 / JNT byte splits (e.g. 128 MB / 16K: KV 109.05 MB, state 15.80 MB).
+- New fact: E-0118 p6: long-horizon trace-replay JSD (last 512 tokens of 16K generations) ranks 41 measured cells with Spearman -0.95 vs accuracy; short windows (first 512, 0-2K) do not (+0.07 / -0.16); rank agreement grows with position (2-4K -0.24, 4-8K -0.52, 8-12K -0.94).
+- New fact: E-0118 p5: best head-mixed state plan per cap beats PK at every cap 80-160 MB; accuracy is non-monotone in state bytes at a cap.
+- Bytes: KV bytes/token = 2,048 b + 512 (b = mean bits, g128); fp32 GDN state 50.33 MB per request, conv 1.18 MB.
