@@ -1,5 +1,9 @@
 # Findings digests (newest first)
 
+## 2026-12-15 05:4x
+- Correction (E-0128 p3e audit of records): E-0121 K3-S30 @160 MB 98.0% is a partial file (98 rows, 43 easy items); every "vs best cell" at 160 MB in E-0124 p2 (−13.3) and p3b (−10.5) is invalid. 96/128 unaffected.
+- E-0128 p3b (dev, unaudited): additive v1 unit costs predict measured plan JSD rank almost exactly (Spearman 0.998 on 34 front points); measured JSD is a superlinear but monotone function of the sum (p3f: exponent 1.15), and depth weights do not beat a constant — so far no evidence that a propagation-aware DP would pick different plans (cross terms untested). Matters: D-107 — the non-additive model has not yet shown a decision it changes.
+
 ## 2026-12-15 05:0x
 - E-0130 p1 (First test K1, dev, unaudited): compressing the running state (S20) at 96 MB gains accuracy (+6.7 vs fp32, +11.7 vs fp16 seed 0) only by freeing pool bytes for KV; modeled goodput gain is 1.10x vs fp32 (needs 1.15) because the S20 state kernel runs at 39% of its roofline (fp16/fp32 at ~80%). Matters: D3 + D1 — the state codec kernel, not the allocation, now limits running-state compression; result = kernel work, no verdict.
 - E-0126 p4 (unaudited): batched KV flush + fused conv lift steady throughput to 7.2-8.0K (K2S5) / 5.9-6.6K (JK128L16) tok/s, but the whole 600 s window stays at 4.6K / 4.0K (prefill + late drop). Matters: D3 bar is a scheduling/tail problem now, not per-step.

@@ -262,3 +262,4 @@
 {"run_id": "E-0126-p6-attn3", "event": "end", "status": "done", "rc": 0, "start": 1797278991, "end": 1797279005, "where": "gs15 gpu 7"}
 {"run_id": "E-0126-p6-s0", "event": "started", "t": 1797279042, "gpu": 7, "gpu_type": "RTX PRO 6000"}
 {"run_id": "E-0126-p6-s0", "event": "end", "status": "done", "rc": 0, "start": 1797279042, "end": 1797280271, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p7-t0", "exp": "E-0126", "event": "launch", "launched": "2026-12-15T05:35:23+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "log": "gs15:/SSD/actquant_rloop/E-0126/logs/E-0126-p7-t0.log", "cmd": "W6=120 bash $E126C/b6.sh p7t0_K2S5 K2S5 auto_max 2048 E126_TIM=1", "code_rev": "26e1ee7f7fed99f4", "status": "running", "note": "started / end lines in the gs15 copy /SSD/actquant_rloop/E-0126/jobs.jsonl (pull copies them)"}

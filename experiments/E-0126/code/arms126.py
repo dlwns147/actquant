@@ -35,4 +35,5 @@ def add():
     if os.environ.get('E126_KVH') == '1': import kvh126   # noqa: F401  (after engine98y)
     if os.environ.get('E126_PACK', '1') == '1': import pack126   # noqa: F401  (p4: batched KV flush; after kvh126)
     if os.environ.get('E126_CONV', '1') == '1': import convk126   # noqa: F401  (p4: one-launch causal_conv1d_update)
+    if os.environ.get('E126_TIM') == '1': import tim126   # noqa: F401  (p7 probe)
     return arms100
