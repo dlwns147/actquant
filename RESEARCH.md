@@ -8,6 +8,7 @@ Updated: 2026-12-14 21:3x KST (PI on gsai-login-2; previous page with the 12-13/
 - Just finished: batch 261214-1800-method closed (K1 PI table REJECT incremental: per-cap table vs static S20 ceiling +2.2 @160, 0 elsewhere; K2 PARK strong -> E-0123). Shared-budget (batch) headroom offline +0..3 pt -> batch handled as M = pool / B. Kit -> f7f668f. p1c valid part: K3-fp32 / SPK / JNT rows unchanged; JNT@96 9.4 with 0 preemption.
 - Armed wait: `python3 scripts/watch.py --until 21:50` (re-arm each check).
 - Next: E-0121 p1c tables -> with E-0122 decide the D1 contest arms (Families line first, kit df9524e), then the method contest prereg (new E, E-0118 rev 3 lineage) -> review.
+- D-099 (21:5x, user): mix KV and state in ONE plan -> E-0124 p1 (joint plan family per cap by exchange-rate sweep, long-JSD pick, accuracy of picks vs corners; GPUs 0,5 + freed ones). E-0122 limited to GPU 7 (lower priority).
 - Open decisions: none.
 
 ## Standing
@@ -15,6 +16,7 @@ Updated: 2026-12-14 21:3x KST (PI on gsai-login-2; previous page with the 12-13/
 - Facts (dev probes, observations.md): long-horizon trace-replay JSD ranks cells like accuracy (last512 rho -0.947; short windows fail); no long-input loss 8K-128K for state plans; batch shared budget +0..3 pt only.
 
 ## Queue
+- D-099 (user 12-14 21:5x, top): joint KV x state plans, not KV grid x state grid. Done when: E-0124 p1 tables (JSD pick per cap + accuracy vs K3-fp32 / S20/S30 / PK). Next: E-0124 p1 running.
 - D-094 / D-095 / D-096 (user 12-13/14): KV x state jointly per cap as output grows + a search method + a JSD score. Done when: a locked method contest on fresh strata items passes audit. Last 19:4x: per-cap search has ~no headroom over one static plan; score validated on dev traces (p6). Next: E-0121 p1c + E-0122 -> contest arms (static best pair, K3-fp32, S20/S30, PK, SPK, PM-KVQ, KIVI) -> prereg.
 - D-097 (12-14): KV {4,3,2} g128 + mixed. Done when: E-0121 grid complete and read. Last 18:5x: K3-fp32 strong, Kmix no gain; KV x state cells rerunning (p1c). Next: read p1c.
 - D-096 64K/128K: done (p7). D-096 score: done on dev traces (p6); non-benchmark transfer = E-0122.

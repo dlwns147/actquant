@@ -107,7 +107,7 @@ class Harness:
         m = self.sch.kv_cache_manager; ids = m.get_block_ids(rid)
         d = dict(mgr=type(m).__name__, n_groups=len(ids), lens=[len(x) for x in ids], heads=[x[:3] for x in ids],
                  group_sizes=[len(g.layer_names) for g in self.sch.kv_cache_config.kv_cache_groups],
-                 group_first=[g.layer_names[:2] for g in self.sch.kv_cache_config.kv_cache_groups], group_spec=[type(g.kv_cache_spec).__name__ for g in self.sch.kv_cache_config.kv_cache_groups],
+                 group_first=[g.layer_names[:2] for g in self.sch.kv_cache_config.kv_cache_groups], group_spec=[str(g.kv_cache_specs)[:120] for g in self.sch.kv_cache_config.kv_cache_groups],
                  sample_group_of={i: self.group_of.get(self._kv(i)[0]) for i in (0, 1, 2, 3, 4, 31)}, req_keys=[k for k in list(self.sch.requests)[:6]])
         return d
 

@@ -32,4 +32,6 @@ else:
         args += ['--s32', f'plans/plan_{st}.pt']; env = 'E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=520'
     tag = f'{tag_kv}-{tag_st}'
 args += ['--mb', str(M)]
+import os
+if env and os.environ.get('S32_EXTRA'): env += ' ' + os.environ['S32_EXTRA']      # p1d: e.g. E121_S32_RECLAIM=dead E121_S32_OWNERCHK=1 (later assignments win in `env`)
 print(f"{tag}|{' '.join(args)}|{env}")

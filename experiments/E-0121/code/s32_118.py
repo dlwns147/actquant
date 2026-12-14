@@ -19,6 +19,13 @@ p3 (0) FOUND: vLLM's fused_sigmoid_gating kernel treats state index 0 as NULL_BL
   compact row map gives row 0 to the first slot seen -> the request owning shadow row 0 runs its fp32 heads (in the layers of that slot's GDN
   layer group) from a zero state at every decode step. Env E118_S32_ROW0FIX=1 starts the compact rows at 1 (row 0 never used); default (unset)
   = the p2 path, unchanged.
+E-0121 p1d: env E121_S32_RECLAIM selects how rows come back when the 'ROWS' fresh rows run out:
+  'p1c' (default, the p1c rule, kept for reproduction) = rows whose slot was not in the last decode step (found WRONG in p1d: the step counter
+  moves at the first fp32-head layer, so the rows of the other GDN groups of LIVE requests look stale inside a forward).
+  'dead' = only rows whose slot vLLM's BlockPool.free_blocks returned (ref_cnt 0: request finished / preempted; prefix caching is off) and
+  that no prefill has taken again since. Until the fresh rows run out both rules leave the p1 / E-0118 row map unchanged.
+  Owner check (always on): STATS dec_unmapped = decode slots (>= 0) with no shadow row, dec_dead = decode slots vLLM had freed (only with
+  E121_S32_OWNERCHK=1, costs a host sync); E121_S32_OWNERCHK=abort raises at the first unmapped decode slot (prints j, step, counts).
 usage: s32_118.install(plan_path) after vllm118.install('SPK', lut) and with E67 pointing at a dir whose results/gga_plan.pt is the kernel plan."""
 import os
 import torch
@@ -26,7 +33,22 @@ import vllm111 as V
 
 STATS = dict(pre_rows=0, dec_calls=0, dec_rows=0, check_ok=0, check_fail=0, max_abs_diff=0.0)
 S = dict(h32={}, shadow={}, ctx=None, ofs=None, check=os.environ.get('E118_S32_CHECK', '0') == '1', rowmap=None, nrows=int(os.environ.get('E118_S32_ROW0FIX', '0') == '1'), cap=int(os.environ.get('E118_S32_ROWS', '160')), step=0,
-         live=os.environ.get('E118_S32_SKIPINIT', '0') != '1')
+         live=os.environ.get('E118_S32_SKIPINIT', '0') != '1', reclaim=os.environ.get('E121_S32_RECLAIM', 'p1c'), dead=set(),
+         ownerchk=os.environ.get('E121_S32_OWNERCHK', '0'))
+
+
+def _hook_free():
+    """p1d: mark GDN state slots that vLLM frees (BlockPool.free_blocks, block ref_cnt -> 0). Single process (VLLM_ENABLE_V1_MULTIPROCESSING=0)."""
+    from vllm.v1.core.block_pool import BlockPool
+    if getattr(BlockPool, '_e121_free', False): return
+    of = BlockPool.free_blocks
+    def free_blocks(self, ordered_blocks, *a, **kw):
+        bl = list(ordered_blocks); r = of(self, bl, *a, **kw)
+        for b in bl:
+            if not b.is_null and b.ref_cnt == 0: S['dead'].add(int(b.block_id))
+        STATS['freed_blocks'] = STATS.get('freed_blocks', 0) + len(bl)
+        return r
+    BlockPool.free_blocks = free_blocks; BlockPool._e121_free = True
 
 
 def _rows(ix):
@@ -66,6 +88,17 @@ def install(plan_path):
         ix = idx.long(); m = torch.isin(c['slot'], ix); assert torch.equal(c['slot'][m], ix)
         h = S['h32'][j].to(q.device); Hv, Hk = v.shape[1], k.shape[1]; rep = Hv // Hk; kh = h // rep; N = ix.numel()
         sh = S['shadow'][j]; rix = _rows(ix)
+        nu = int(((ix > 0) & (rix < 0)).sum())                             # p1d owner check (slot 0 = vLLM's null block / padding)
+        if nu:
+            STATS['dec_unmapped'] = STATS.get('dec_unmapped', 0) + nu; STATS.setdefault('dec_unmapped_first', dict(j=j, step=S['step'], n=nu, N=int(ix.numel())))
+            if S['ownerchk'] == 'abort':
+                us = ix[(ix > 0) & (rix < 0)].tolist()
+                raise AssertionError(('p1d owner check: live decode slots without a shadow row', dict(j=j, step=S['step'], n=nu, N=int(ix.numel()),
+                                      slots_dead=sum(s in S['dead'] for s in us), recycles=STATS.get('recycles'), rows_recycled=STATS.get('rows_recycled'),
+                                      rows_hwm=STATS.get('rows_hwm'), pre_rows=STATS['pre_rows'])))
+        if S['ownerchk'] in ('1', 'abort'):
+            dd = sum(s in S['dead'] for s in ix.tolist() if s > 0)
+            if dd: STATS['dec_dead'] = STATS.get('dec_dead', 0) + dd
         if j == min(S['h32']): S['step'] += 1
         S['last'][rix[rix >= 0]] = S['step']
         q32 = q[:, kh].contiguous()[None]; k32 = k[:, kh].contiguous()[None]; v32 = v[:, h].contiguous()[None]
@@ -105,13 +138,18 @@ def install(plan_path):
                 S['rowmap'] = torch.full((ssm_state.shape[0],), -1, dtype=torch.long, device=dv)
                 S['rowslot'] = torch.full((S['cap'],), -1, dtype=torch.long, device=dv); S['last'] = torch.full((S['cap'],), -1, dtype=torch.long, device=dv)
                 S['free'] = []                                              # p1c: rows given back by finished / preempted requests
+            if S['dead']: S['dead'].difference_update(ix.tolist())         # p1d: slots prefilled now are live again
             new = ix[S['rowmap'][ix] < 0].unique()
             if new.numel():
                 n = int(new.numel()); take = []
                 while S['free'] and len(take) < n: take.append(S['free'].pop())
                 fresh = min(n - len(take), S['cap'] - S['nrows'])
-                if len(take) + fresh < n:                                   # p1c recycle: a row whose slot was not in the last decode step belongs to a finished / preempted request
-                    stale = torch.nonzero((S['rowslot'] >= 0) & (S['last'] < S['step'])).flatten()
+                if len(take) + fresh < n:
+                    if S['reclaim'] == 'dead':                              # p1d: rows of slots vLLM freed and nobody prefilled again
+                        dl = torch.tensor(sorted(S['dead']), dtype=torch.long, device=ix.device); dl = dl[(dl >= 0) & (dl < S['rowmap'].numel())]
+                        dr = S['rowmap'][dl]; stale = dr[dr >= 0]
+                    else:                                                   # p1c recycle: a row whose slot was not in the last decode step (WRONG, see header)
+                        stale = torch.nonzero((S['rowslot'] >= 0) & (S['last'] < S['step'])).flatten()
                     STATS['recycles'] = STATS.get('recycles', 0) + 1
                     if stale.numel(): S['rowmap'][S['rowslot'][stale]] = -1; S['rowslot'][stale] = -1; S['free'] += stale.tolist(); STATS['rows_recycled'] = STATS.get('rows_recycled', 0) + int(stale.numel())
                     while S['free'] and len(take) < n: take.append(S['free'].pop())
@@ -131,7 +169,8 @@ def install(plan_path):
         return old_pre(ssm_state, idx, j)
 
     V._ls_decode = ls_decode; V.gdn_decode = gdn_decode; V.gdn_prefill_encode = prefill_encode
-    print(f'[s32_118] fp32 heads per layer { {j: int(h.numel()) for j, h in S["h32"].items()} } check {S["check"]}', flush=True)
+    _hook_free(); STATS['reclaim'] = S['reclaim']
+    print(f'[s32_118] fp32 heads per layer { {j: int(h.numel()) for j, h in S["h32"].items()} } check {S["check"]} reclaim {S["reclaim"]} ownerchk {S["ownerchk"]} rows {S["cap"]}', flush=True)
 
 
 def capture():

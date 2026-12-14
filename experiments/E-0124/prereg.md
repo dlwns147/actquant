@@ -1,0 +1,9 @@
+# E-0124 — joint KV x state plan search per cap (probe container, no verdict)
+- Status: probes only (D-099). Not locked; no WIN / KILL.
+- User words D-099 (12-14 21:5x): "왜 계속 실험을 KV 따로 state 따로 진행하려는 거임 제발 섞어서 보셈". Also D-094/D-095/D-096/D-097.
+- What exists: E-0121's joint knapsack (`plan121.py joint`: KV 64 units {2,3,4} g128 x state 768 heads {2,4,6,8,16,32} at cap M and target length L, ONE exchange rate alpha/beta fitted from additive unit costs, fit121b) gave JNT 76.4 @128 / 77.5 @160 (below K3-fp32 78.6 / 80.8 and E-0118 S20/S30 79.4 / 83.1) and 9.4 @96 (p1c run, s32 recycle bug -> invalid). Kmix showed additive unit costs mis-rank plans. E-0118 p6: last-512 trace-replay JSD ranks cells like accuracy (rho -0.947).
+- Design: per cap M in {96, 128, 160} MB, a family of JOINT plans from the same exact knapsack with the exchange rate swept (lambda x fitted alpha/beta, lambda in {1/16, 1/4, 1, 4, 16}) and L in {8192, 16384} (10 joint plans per cap, dedup identical), plus corners measured on the same path: K3-fp32, PK-S20 / PK-S30 (= E-0118 S20/S30), PK-fp32, JNT. Every plan scored by last512 (and pos8-16K) trace-replay JSD on the 120 E-0118 p6 dev traces (A0 teacher, same pipeline); per cap the JSD argmin and runner-up joint plans get accuracy (120 dev items x 3 seeds, same settings as E-0121).
+- Read (facts, no threshold decides): per cap accuracy of the JSD-picked joint plan vs K3-fp32, best E-0118 state plan, PK; JSD-vs-accuracy agreement on the joint plans; how the picked plan splits bytes between KV and state and how that moves with M.
+- Caveat: dev items for traces and accuracy (in-sample, as p6); D-005 transfer is E-0122.
+- Depends on: E-0121 p1d's fixed s32 path (fp32 heads; run one seed / <= 120 requests per job so rows never recycle).
+- Budget <= 20 GPU-h, gs15 RTX PRO 6000 only.
