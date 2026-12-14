@@ -14,3 +14,4 @@
 {"run_id": "E-0128-p3-v1", "exp": "E-0128", "event": "eta", "eta": "waiting for p2 fast128 fidelity pass", "note": "commands in report p3"}
 {"run_id": "E-0128-p2-ref8", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "eval128 (decode replay, static map mb 400) 5 plans x 8 traces = reference for exactness", "eta": "~40 min"}
 {"run_id": "E-0128-p2-fid64", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "fid_p2.sh 64: fast128 120 traces x 29 plans (C=64) + A0 floor", "eta": "~45 min"}
+{"run_id": "E-0128-p1-search", "event": "end", "status": "killed", "time": "2026-12-15T01:55", "note": "D-106: NSGA deferred; PI killed helper disp128 pid 1101444 (exact pid)"}
