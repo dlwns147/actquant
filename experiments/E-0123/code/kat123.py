@@ -70,15 +70,19 @@ def test(rid, gen):
         trueconv[j] = H.conv_view(i)[gs[i]].clone()
     rb = H.replay(ids[:T], T, ab, 'bf16', keep_fp32=True, encode=False)
     rf = H.replay(ids[:T], T, ab, 'fp32', keep_fp32=True, encode=False)
-    out = dict(rid=rid, T=T, win=rb['win'], peak_bytes_bf16=rb['peak_bytes'], sec_bf16=round(rb['sec'], 3), sec_fp32_ref=round(rf['sec'], 3), layers={})
+    w0 = H.win; H.win = T                                                   # full-prefix replay (window = every cached token, zero start = the true start): the correctness control
+    rfull = H.replay(ids[:T], T, ab, 'bf16', keep_fp32=True, encode=False); H.win = w0
+    out = dict(rid=rid, T=T, win=rb['win'], peak_bytes_bf16_with_fp32_copies=rb['peak_bytes'], sec_bf16=round(rb['sec'], 3), sec_fp32_ref=round(rf['sec'], 3), layers={})
     for j in sorted(true):
         out['layers'][j] = dict(rebuilt_vs_ref=err(rb['fp32'][j], rf['fp32'][j]), rebuilt_vs_true=err(rb['fp32'][j], true[j]), ref_vs_true=err(rf['fp32'][j], true[j]),
-                                conv_rebuilt_vs_true=err(rb['tails'][j], trueconv[j]), conv_ref_vs_true=err(rf['tails'][j], trueconv[j]))
+                                conv_rebuilt_vs_true=err(rb['tails'][j], trueconv[j]), conv_ref_vs_true=err(rf['tails'][j], trueconv[j]),
+                                full_vs_true=err(rfull['fp32'][j], true[j]), conv_full_vs_true=err(rfull['tails'][j], trueconv[j]))
     ls = out['layers']
     agg = lambda k, f: max(v[k][f] for v in ls.values())
     out['summary'] = dict(rebuilt_vs_ref_max_abs=agg('rebuilt_vs_ref', 'max_abs'), rebuilt_vs_ref_max_rel=agg('rebuilt_vs_ref', 'rel'),
                           rebuilt_vs_true_max_rel=agg('rebuilt_vs_true', 'rel'), ref_vs_true_max_rel=agg('ref_vs_true', 'rel'),
-                          conv_rebuilt_vs_true_max_abs=agg('conv_rebuilt_vs_true', 'max_abs'), conv_ref_vs_true_max_abs=agg('conv_ref_vs_true', 'max_abs'))
+                          conv_rebuilt_vs_true_max_abs=agg('conv_rebuilt_vs_true', 'max_abs'), conv_ref_vs_true_max_abs=agg('conv_ref_vs_true', 'max_abs'),
+                          full_window_vs_true_max_rel=agg('full_vs_true', 'rel'), full_window_vs_true_max_abs=agg('full_vs_true', 'max_abs'), conv_full_vs_true_max_abs=agg('conv_full_vs_true', 'max_abs'))
     print('KAT_II', rid, 'T', T, json.dumps(out['summary']), flush=True); R['reqs'].append(out)
 
 seen = set(); t0 = time.time()

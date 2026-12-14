@@ -52,3 +52,6 @@
 {"run_id": "p1c-workers", "event": "eta", "eta": "2026-12-14T23:30"}
 {"run_id": "p1d-acc", "exp": "E-0121", "event": "launch", "status": "running", "host": "gs15", "gpus": [1, 2, 4], "gpu_type": "RTX PRO 6000", "t": 1797252778, "jobs": "d-acc-bugchk (GPU 1, K3-S20@96 p1c rule + owner-check abort), d-acc-dead520 (GPU 2, K3-S20@96 dead-slot reclaim ROWS 520 -> grid1d), d-acc-dead1200 (GPU 4, same with ROWS 1200 = no reclaim reference); then d-acc-e118 (GPU 1)", "code": "code/{s32_118.py, cell121.py, job1d.sh, acc1d.sh, x1d.sh}", "lines": "gs15 /SSD/actquant_rloop/E-0121/jobs_gs15.jsonl (d-* run ids)"}
 {"run_id": "p1d-acc", "event": "eta", "eta": "2026-12-14T22:45", "note": "bugchk aborts ~22:05; dead520 / dead1200 full cells ~45-50 min"}
+{"run_id": "d-acc-bugchk", "exp": "E-0121", "event": "end", "status": "done", "t": 1797253289, "why": "aborted by design at the first live decode slot without a shadow row (owner check), 22:01; see report p1d"}
+{"run_id": "d-acc-e118", "exp": "E-0121", "event": "launch", "status": "running", "host": "gs15", "gpus": [1], "gpu_type": "RTX PRO 6000", "t": 1797253289, "cmd": "code/acc1d.sh e118: PK-S20@128 k0, E118_S32_ROWS=400 (no ROW0FIX / SKIPINIT), max-seqs 96, util 0.85, dead-slot reclaim, out acc1d/e118"}
+{"run_id": "d-acc-e118", "event": "eta", "eta": "2026-12-14T22:30"}

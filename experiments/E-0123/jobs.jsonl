@@ -14,3 +14,15 @@
 {"run_id": "p2-rb1", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1780913"}
 {"run_id": "p2-rb1", "event": "end_note", "note": "attempt 1 (slurm 1780913) cancelled by scancel on exact id after the first trigger: Harness.slots() empty block ids (same bug as p2-kat) and describe() AttributeError; code fixed, to relaunch"}
 {"run_id": "p2-kat2", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781169"}
+{"run_id": "p2-kat2", "event": "end", "status": "done", "rc": 0, "start": 1797252781, "end": 1797252900, "slurm": "1781169"}
+{"run_id": "p2-kat2", "event": "end_note", "note": "slurm 1781169 ran: unit check passed, stopped at slots(): scheduler key is '<id>-<hex>', get_block_ids(<id>) returned empty; fixed (Harness.sid)"}
+{"run_id": "p2-kat3", "exp": "E-0123", "event": "launch", "t": 1797252921, "slurm": "1781378", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "known-answer (ii) with scheduler-key fix"}
+{"run_id": "p2-kat3", "event": "eta", "eta": "2026-12-14T22:55"}
+{"run_id": "p2-rb1b", "exp": "E-0123", "event": "launch", "t": 1797252921, "slurm": "1781379", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "one-request rebuild + ledger at 112 and 160 MB, scheduler-key fix"}
+{"run_id": "p2-rb1b", "event": "eta", "eta": "2026-12-14T23:25"}
+{"run_id": "p2-kat3", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781378"}
+{"run_id": "p2-kat3", "event": "end", "status": "done", "rc": 0, "start": 1797252931, "end": 1797253053, "slurm": "1781378"}
+{"run_id": "p2-rb1b", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781379"}
+{"run_id": "p2-kat3", "event": "end_note", "note": "slurm 1781378 done: KAT_II numbers recorded in report; added full-window control, relaunched as p2-kat4"}
+{"run_id": "p2-kat4", "exp": "E-0123", "event": "launch", "t": 1797253088, "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "known-answer (ii) + full-window correctness control"}
+{"run_id": "p2-kat4", "event": "eta", "eta": "2026-12-14T22:58"}

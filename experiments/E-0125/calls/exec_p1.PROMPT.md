@@ -1,0 +1,10 @@
+# Executor: E-0125 probe p1 (speed of the state fake-quant arms; tooling, no verdict)
+Executor: opus — untestable: CUDA-graph / kernel-fusion changes inside vLLM's GDN path need profiling judgement; bit-equality is tested but which change to make is not
+Read experiments/E-0125/prereg.md, then the runner code in experiments/E-0121/code (run121.py, vllm111.py, vllm121.py, s32_118.py, statecodecs.py, sched121.py) and E-0118 report throughput lines.
+1. Profile (copy code to experiments/E-0125/code; never edit other experiments' code): S20@128 and PK@128, ~64 requests, decode-heavy slice; per-step time split (codec encode/decode, s32 shadow path, graph-break eager segments, GDN kernel, attention + KV fake quant, sampler), plus batch occupancy over time (tail). Write the table.
+2. Implement the cheapest exact speed-up(s) for the biggest share (e.g. fuse codec + shadow ops, run them inside the graph / torch.compile, vectorize per-head loops, raise max-seqs if memory allows, run several cells/seeds in one process so the tail overlaps). Each change: bit-equal gen_ids vs existing rows (same seeds, >= 20 requests, S20@128 and PK@128; E-0118 / E-0121 rows) and tok/s before/after on the same GPU.
+3. report.md "## probe p1" (Korean, facts only: profile table, changes, exactness, tok/s). If a change is exact and faster, say how E-0121 / E-0124 runners pick it up (a drop-in file + env flag), without editing their code.
+GPU: Slurm B200 via tools/slurm/vllm_job.sbatch for profiling (relative shares), and one gs15 RTX PRO 6000 only when one has < 1 GB used (E-0121 p1d / E-0124 / E-0122 have priority there) for the final tok/s. Budget <= 4 GPU-h. Launch + eta lines in experiments/E-0125/jobs.jsonl.
+Write only in experiments/E-0125, gs15 /SSD/actquant_rloop/E-0125, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0125.
+Rules: never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs / Slurm ids you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json. No docker prune.
+- Korean, plain words (D-050, D-075); never wait for the user (D-052). Clean temp files.

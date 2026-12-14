@@ -102,9 +102,16 @@ class Harness:
         if isinstance(kc, (list, tuple)) and torch.is_tensor(kc[0]) and kc[0].dim() >= 4 and len(kc) == 1: kc = kc[0]
         return name, kc
 
+    def sid(self, rid):
+        """engine request id (as returned in outputs) -> the scheduler's key ('<id>-<hex suffix>')."""
+        reqs = self.sch.requests
+        if rid in reqs: return rid
+        c = [k for k in reqs if k.startswith(rid + '-')]
+        assert len(c) == 1, (rid, c[:4]); return c[0]
+
     def describe(self, rid):
         """diagnostic dump of the scheduler's block ids for a request and the layer -> group map."""
-        m = self.sch.kv_cache_manager; ids = m.get_block_ids(rid)
+        m = self.sch.kv_cache_manager; ids = m.get_block_ids(self.sid(rid))
         d = dict(mgr=type(m).__name__, n_groups=len(ids), lens=[len(x) for x in ids], heads=[x[:3] for x in ids],
                  group_sizes=[len(g.layer_names) for g in self.sch.kv_cache_config.kv_cache_groups],
                  group_first=[g.layer_names[:2] for g in self.sch.kv_cache_config.kv_cache_groups], group_spec=[str(g.kv_cache_specs)[:120] for g in self.sch.kv_cache_config.kv_cache_groups],
@@ -113,7 +120,7 @@ class Harness:
 
     def slots(self, rid):
         """-> ({gdn layer index: slot}, {attn layer index: block id list}) for a running request."""
-        ids = self.sch.kv_cache_manager.get_block_ids(rid)
+        ids = self.sch.kv_cache_manager.get_block_ids(self.sid(rid))
         gs, ab = {}, {}
         for i, t in enumerate(self.types):
             name, kc = self._kv(i); g = self.group_of[name]

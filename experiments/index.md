@@ -124,3 +124,4 @@
 - E-0122 · probe container (D-096 / D-005): long-horizon JSD score on non-benchmark traces, 41 E-0118 p6 cells · p1 running (sonnet, gs15, <=10 GPU-h) · author claude
 - E-0123 · PARK feasibility (batch 261214-1800-method K2): token-ID 512-token GDN state rebuild at first forced KV demotion — peak bytes, transition gap, tok/s at 112/160 MB · p1 running (sonnet, <=8 GPU-h) · author claude
 - E-0124 · probe container (D-099): joint KV x state plan family per cap (exchange-rate sweep) scored by long-horizon JSD, accuracy of the picks vs corners · p1 running (sonnet, gs15, <=20 GPU-h) · author claude
+- E-0125 · tooling probe (user 12-14 22:0x speed): profile + exact speed-up of state fake-quant arms (~1.1K vs A0 3.5K tok/s) · p1 running (opus, <=4 GPU-h) · author claude

@@ -142,6 +142,7 @@ def key(rid):
 def do_rebuild(o, rk, ev):
     ids = list(byid[rk][3]) + list(o.outputs[0].token_ids); T = TRIG; assert len(ids) == T + 1
     gs, ab = HN.slots(o.request_id)
+    ev['slots'] = dict(gdn_first=[gs[0], gs[1], gs[2]], n_attn_blocks=len(ab[3]), lens=[len(x) for x in HN.sch.kv_cache_manager.get_block_ids(HN.sid(o.request_id))])
     if XEST[0] is None:                                    # first trigger: dry replay (no demotion, no commit) measures the transient bytes
         dry = HN.replay(ids[:T], T, ab); XEST[0] = dry['peak_bytes']; ev['dry_peak'] = dry['peak_bytes']; ev['dry_sec'] = round(dry['sec'], 3); del dry
     pl = HN.plan_demotion(SCH, T, int(XEST[0] * 1.02) + 1); ev['plan'] = pl; ev['x_est'] = XEST[0]

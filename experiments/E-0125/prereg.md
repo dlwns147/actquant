@@ -1,0 +1,7 @@
+# E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and the cheapest exact speed-up (tooling probe, no verdict)
+- User 12-14 22:0x: "왜 1100 밖에 안나옴? vllm 쓰는 거아닌가?" + D-077 / D-081 / D-087 (speed first, exactness required).
+- Facts: same vLLM 0.35 runner, gs15 RTX PRO 6000, 120 items x 3 seeds, cap 16K: A0 3,452-3,524 tok/s, PK 2,565, S-9 1,374, S20 1,141, S30 1,009, S50 924, ALL32 930 (E-0118 p2/p3/p5). Slower with more fp32 heads.
+- Suspects (unmeasured): per decode step and GDN layer, the state codec (dequant -> vLLM GDN kernel -> re-encode, GGA+PW) and the s32 fp32-head shadow path (index_select / index_copy, a second GDN kernel call) run as many small PyTorch ops outside CUDA graphs (breakable cudagraph eager segments); and the tail of each job (few long 16K sequences left) for every arm.
+- Probe: profile one S20@128 job slice and one PK slice (torch profiler / nsys or per-op timers): share of step time in codec, s32 path, graph breaks, attention, tail. Then implement the cheapest change that keeps outputs bit-equal (fuse codec + shadow into one Triton/torch.compile region, keep everything in CUDA graphs, larger max-seqs, or mixing cells in one process to fill the tail) and measure tok/s.
+- Acceptance: bit-equal gen_ids vs existing rows on the same seeds for S20@128 and PK@128 (>= 20 requests each); tok/s gain reported per change.
+- Budget <= 4 GPU-h.
