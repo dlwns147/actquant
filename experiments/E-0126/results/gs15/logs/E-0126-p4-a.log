@@ -1,0 +1,34 @@
+START 1797270426 163f1ef530de GPUS=7
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:07,  6.31it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 157.61it/s]Loading 
+[p98u-p4a_K2S5_smax_pack] kvg 128 kv U2 state S2_GGA_PW MF 512 (asked 512) B 512 Tmax 18432 per_row 97.7 MiB scratch 1.03 GiB free 80.4 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 512,
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. 
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments 
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inpu
+[e98t] 102s calls 1 live 512 pool 0 tok 1024 rate 10 tok/s prefill 512 (102s) tiers {512: 1} peak 62.8 GiB
+[e98t] 132s calls 416 live 512 pool 0 tok 213504 rate 7068 tok/s prefill 512 (102s) tiers {512: 416} peak 62.8 GiB
+  _warn_once(
+[e98t] 162s calls 807 live 510 pool 0 tok 413250 rate 6658 tok/s prefill 512 (102s) tiers {512: 807} peak 62.8 GiB
+[prof126] wrote /SSD/actquant_rloop/E-0126/p4/prof_p4a_K2S5_smax_pack.txt
+[e98t] 192s calls 1055 live 507 pool 0 tok 539562 rate 4204 tok/s prefill 512 (102s) tiers {512: 1055} peak 62.8 GiB
+[e98t] 222s calls 1420 live 500 pool 0 tok 723405 rate 6119 tok/s prefill 512 (102s) tiers {512: 1420} peak 62.8 GiB
+[e98t] 252s calls 1774 live 489 pool 0 tok 898960 rate 5851 tok/s prefill 512 (102s) tiers {512: 1774} peak 62.8 GiB
+[e98t] 282s calls 2120 live 476 pool 0 tok 1065703 rate 5550 tok/s prefill 512 (102s) tiers {512: 2120} peak 62.8 GiB
+[p98u-p4a_K2S5_smax_pack] finished 300s 1160476 tok 3868 tok/s MF 512 B 512 peak 62.8 GiB
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:03,  6.72it/s]Loading weights:   8%|▊         | 35/426 [00:00<00:02, 162.39it/s]Loading 
+[p98u-p4a_JK128L16_smax_pack] kvg 128 kv KH:/SSD/actquant_rloop/E-0126/plans/kv_J128L16.json state S2_GGA_PW MF 512 (asked 512) B 512 Tmax 18432 per_row 127.9 MiB scratch 1.03 GiB free 78.7 GiB graph 
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. 
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments 
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inpu
+[e98t] 97s calls 1 live 512 pool 0 tok 1024 rate 11 tok/s prefill 512 (96s) tiers {512: 1} peak 77.9 GiB
+[e98t] 127s calls 344 live 512 pool 0 tok 176640 rate 5839 tok/s prefill 512 (96s) tiers {512: 344} peak 77.9 GiB
+[e98t] 157s calls 666 live 511 pool 0 tok 341426 rate 5477 tok/s prefill 512 (96s) tiers {512: 666} peak 77.9 GiB
+  _warn_once(
+[prof126] wrote /SSD/actquant_rloop/E-0126/p4/prof_p4a_JK128L16_smax_pack.txt
+[e98t] 187s calls 808 live 511 pool 0 tok 413988 rate 2414 tok/s prefill 512 (96s) tiers {512: 808} peak 77.9 GiB
+[e98t] 217s calls 1097 live 506 pool 0 tok 561276 rate 4904 tok/s prefill 512 (96s) tiers {512: 1097} peak 77.9 GiB
+[e98t] 247s calls 1383 live 497 pool 0 tok 704641 rate 4777 tok/s prefill 512 (96s) tiers {512: 1383} peak 77.9 GiB
+[e98t] 277s calls 1665 live 490 pool 0 tok 843822 rate 4625 tok/s prefill 512 (96s) tiers {512: 1665} peak 77.9 GiB
+[p98u-p4a_JK128L16_smax_pack] finished 300s 944609 tok 3148 tok/s MF 512 B 512 peak 77.9 GiB
+EXIT 0 1797271058

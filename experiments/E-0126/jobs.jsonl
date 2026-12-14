@@ -197,3 +197,23 @@
 {"run_id": "E-0126-p4-helper", "exp": "E-0126", "event": "launch", "launched": "2026-12-15T03:19+09:00", "where": "login node nohup", "cmd": "bash code/helper126p4.sh E-0126-p4-d", "eta": "2026-12-15T03:50+09:00"}
 {"run_id": "E-0126-p4-conv0", "exp": "E-0126", "event": "launch", "launched": "2026-12-15T03:40:12+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "log": "gs15:/SSD/actquant_rloop/E-0126/logs/E-0126-p4-conv0.log", "cmd": "python -u $E126C/convk126.py test 2>&1 | tail -5", "code_rev": "9e2f55e8c9fc8cd0", "status": "running", "note": "started / end lines in the gs15 copy /SSD/actquant_rloop/E-0126/jobs.jsonl (pull copies them)"}
 {"run_id": "E-0126-p4-e", "exp": "E-0126", "event": "launch", "launched": "2026-12-15T03:40:23+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "log": "gs15:/SSD/actquant_rloop/E-0126/logs/E-0126-p4-e.log", "cmd": "E126_PACK=1 E126_CONV=1 python -u $E126C/kvt126.py eng K2 $A126/p4/kv/eng_K2_p1c1.pt 640 8 2>&1 | tail -1 | cut -c1-200; python -u $E126C/kvt126.py cmp $A126/p4/kv/eng_K2_p1.pt $A126/p4/kv/eng_K2_p1c1.pt | cut -c1-200; bash $E126C/b4c.sh p4e_K2S5_smax_pc K2S5 auto_max E126_PACK=1 E126_CONV=1; bash $E126C/b4c.sh p4e_JK128L16_smax_pc JK128L16 auto_max E126_PACK=1 E126_CONV=1", "code_rev": "9e2f55e8c9fc8cd0", "status": "running", "note": "started / end lines in the gs15 copy /SSD/actquant_rloop/E-0126/jobs.jsonl (pull copies them)"}
+{"run_id": "E-0126-p4-prof0", "event": "started", "t": 1797269369, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-prof0", "event": "end", "status": "done", "rc": 0, "start": 1797269369, "end": 1797269584, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p4-prof1", "event": "started", "t": 1797269598, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-prof1", "event": "end", "status": "done", "rc": 0, "start": 1797269598, "end": 1797269816, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p4-prof2", "event": "started", "t": 1797269851, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-prof2", "event": "end", "status": "done", "rc": 0, "start": 1797269851, "end": 1797270058, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p4-pack0", "event": "started", "t": 1797270168, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-pack0", "event": "end", "status": "done", "rc": 0, "start": 1797270168, "end": 1797270402, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p4-a", "event": "started", "t": 1797270426, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-a", "event": "end", "status": "done", "rc": 0, "start": 1797270426, "end": 1797271058, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p4-b", "event": "started", "t": 1797271082, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-b", "event": "end", "status": "done", "rc": 0, "start": 1797271082, "end": 1797271713, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p4-c", "event": "started", "t": 1797271732, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-c", "event": "end", "status": "done", "rc": 0, "start": 1797271732, "end": 1797272364, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p4-d", "event": "started", "t": 1797272378, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-d", "event": "end", "status": "done", "rc": 0, "start": 1797272378, "end": 1797273606, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p4-conv0", "event": "started", "t": 1797273613, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-conv0", "event": "end", "status": "done", "rc": 0, "start": 1797273613, "end": 1797273616, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p4-e", "event": "started", "t": 1797273624, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p4-helper", "event": "end", "status": "done", "end": 1797273639, "note": "p4 table appended to report.md"}

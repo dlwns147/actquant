@@ -1,0 +1,34 @@
+START 1797271082 163f1ef530de GPUS=7
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:07,  6.27it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 128.99it/s]Loading 
+[p98u-p4b_JK128L16_py] kvg 128 kv KH:/SSD/actquant_rloop/E-0126/plans/kv_J128L16.json state S2_GGA_PW MF 512 (asked 512) B 512 Tmax 18432 per_row 127.9 MiB scratch 1.03 GiB free 78.7 GiB graph True co
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. 
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments 
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inpu
+[e98t] 98s calls 1 live 512 pool 0 tok 1024 rate 10 tok/s prefill 512 (97s) tiers {512: 1} peak 77.9 GiB
+[e98t] 128s calls 341 live 512 pool 0 tok 175104 rate 5801 tok/s prefill 512 (97s) tiers {512: 341} peak 77.9 GiB
+[e98t] 158s calls 661 live 511 pool 0 tok 338871 rate 5458 tok/s prefill 512 (97s) tiers {512: 661} peak 77.9 GiB
+  _warn_once(
+[prof126] wrote /SSD/actquant_rloop/E-0126/p4/prof_p4b_JK128L16_py.txt
+[e98t] 188s calls 798 live 511 pool 0 tok 408878 rate 2327 tok/s prefill 512 (97s) tiers {512: 798} peak 77.9 GiB
+[e98t] 218s calls 1085 live 507 pool 0 tok 555194 rate 4870 tok/s prefill 512 (97s) tiers {512: 1085} peak 77.9 GiB
+[e98t] 248s calls 1369 live 497 pool 0 tok 697683 rate 4737 tok/s prefill 512 (97s) tiers {512: 1369} peak 77.9 GiB
+[e98t] 278s calls 1650 live 490 pool 0 tok 836472 rate 4625 tok/s prefill 512 (97s) tiers {512: 1650} peak 77.9 GiB
+[p98u-p4b_JK128L16_py] finished 300s 933566 tok 3111 tok/s MF 512 B 512 peak 77.9 GiB
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:12,  5.85it/s]Loading weights:   9%|▉         | 40/426 [00:00<00:02, 169.39it/s]Loading 
+[p98u-p4b_K2S5_py] kvg 128 kv U2 state S2_GGA_PW MF 512 (asked 512) B 512 Tmax 18432 per_row 97.7 MiB scratch 1.03 GiB free 80.4 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 512, 'kvg':
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. 
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments 
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inpu
+[e98t] 101s calls 1 live 512 pool 0 tok 1024 rate 10 tok/s prefill 512 (101s) tiers {512: 1} peak 62.8 GiB
+[e98t] 131s calls 415 live 512 pool 0 tok 212992 rate 7062 tok/s prefill 512 (101s) tiers {512: 415} peak 62.8 GiB
+  _warn_once(
+[e98t] 161s calls 806 live 510 pool 0 tok 412740 rate 6658 tok/s prefill 512 (101s) tiers {512: 806} peak 62.8 GiB
+[prof126] wrote /SSD/actquant_rloop/E-0126/p4/prof_p4b_K2S5_py.txt
+[e98t] 192s calls 1055 live 507 pool 0 tok 539562 rate 4217 tok/s prefill 512 (101s) tiers {512: 1055} peak 62.8 GiB
+[e98t] 222s calls 1419 live 500 pool 0 tok 722905 rate 6096 tok/s prefill 512 (101s) tiers {512: 1419} peak 62.8 GiB
+[e98t] 252s calls 1773 live 489 pool 0 tok 898471 rate 5838 tok/s prefill 512 (101s) tiers {512: 1773} peak 62.8 GiB
+[e98t] 282s calls 2118 live 476 pool 0 tok 1064751 rate 5542 tok/s prefill 512 (101s) tiers {512: 2118} peak 62.8 GiB
+[p98u-p4b_K2S5_py] finished 300s 1163308 tok 3877 tok/s MF 512 B 512 peak 62.8 GiB
+EXIT 0 1797271713

@@ -1,0 +1,3 @@
+START 1797273613 163f1ef530de GPUS=7
+{'fma=True': {'out_differ': 0, 'of': 14678016, 'state_differ': 0}, 'fma=False': {'out_differ': 0, 'of': 14678016, 'state_differ': 0}}
+EXIT 0 1797273616

@@ -76,7 +76,7 @@ while True:
     for i in g: streak[i] = streak.get(i, 0) + 1 if g[i] < 1024 else 0
     launched = []
     for i in sorted(g):
-        if i in BLOCK or i in busy or not todo or g[i] >= 1024 or len(run) + len(launched) >= 2: continue  # p2: at most 2 GPUs at once
+        if i in BLOCK or i in busy or not todo or g[i] >= 1024 or len(run) + len(launched) >= 1: continue  # PI 12-15 03:5x (user): at most 1 GPU, only free ones
         if not (streak[i] >= 3 or (i in mine and streak[i] >= 1)): continue
         q = todo[0]
         if used + q['est_h'] * (len(run) + len(launched) + 1) > BUDGET: continue

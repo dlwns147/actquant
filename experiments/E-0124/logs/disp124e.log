@@ -13,3 +13,6 @@
 12-15 03:37:48 phase 1 used 6.13 GPU-h running [('a-M96_L8K_lam4-k0', 5), ('a-M96_L8K_lam4-k1', 0)] launched [] done 0/12 todo 10 gpus-free [1] slurm-worker ''
 12-15 03:38:48 phase 1 used 6.16 GPU-h running [('a-M96_L8K_lam4-k0', 5), ('a-M96_L8K_lam4-k1', 0)] launched [] done 0/12 todo 10 gpus-free [1] slurm-worker ''
 12-15 03:39:48 phase 1 used 6.19 GPU-h running [('a-M96_L8K_lam4-k0', 5), ('a-M96_L8K_lam4-k1', 0)] launched [] done 0/12 todo 10 gpus-free [] slurm-worker ''
+12-15 03:40:48 phase 1 used 6.23 GPU-h running [('a-M96_L8K_lam4-k0', 5), ('a-M96_L8K_lam4-k1', 0)] launched [] done 0/12 todo 10 gpus-free [7] slurm-worker ''
+12-15 03:41:49 phase 1 used 6.25 GPU-h running [('a-M96_L8K_lam4-k1', 0)] launched [('a-M96_L8K_lam4-k2', 5)] done 1/12 todo 9 gpus-free [5] slurm-worker ''
+12-15 03:42:50 phase 1 used 6.28 GPU-h running [('a-M96_L8K_lam4-k2', 5)] launched [('a-M128_L16K_lam4-k0', 0)] done 2/12 todo 8 gpus-free [0] slurm-worker ''

@@ -1,0 +1,4 @@
+START 1797272378 163f1ef530de GPUS=7
+[p98u-p4d_K2S5_smax_pack] finished 600s 2681001 tok 4468 tok/s MF 512 B 512 peak 62.8 GiB
+[p98u-p4d_JK128L16_smax_pack] finished 600s 2320116 tok 3867 tok/s MF 512 B 512 peak 77.9 GiB
+EXIT 0 1797273606

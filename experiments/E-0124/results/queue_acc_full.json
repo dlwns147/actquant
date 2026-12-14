@@ -1,0 +1,98 @@
+[
+ {
+  "id": "a-M96_L8K_lam4-k0",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "argmin+lambda_star",
+  "cap": 96,
+  "cmd": "bash code/acc124.sh M96_L8K_lam4 0 --kv MIX --kvplan plans_j/kv_J96L8x4.json --mb 96 --state JM96L8Klam4 --s32 plans_j/plan_J96L8x4.pt --state-bytes 15586656"
+ },
+ {
+  "id": "a-M96_L8K_lam4-k1",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "argmin+lambda_star",
+  "cap": 96,
+  "cmd": "bash code/acc124.sh M96_L8K_lam4 1 --kv MIX --kvplan plans_j/kv_J96L8x4.json --mb 96 --state JM96L8Klam4 --s32 plans_j/plan_J96L8x4.pt --state-bytes 15586656"
+ },
+ {
+  "id": "a-M96_L8K_lam4-k2",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "argmin+lambda_star",
+  "cap": 96,
+  "cmd": "bash code/acc124.sh M96_L8K_lam4 2 --kv MIX --kvplan plans_j/kv_J96L8x4.json --mb 96 --state JM96L8Klam4 --s32 plans_j/plan_J96L8x4.pt --state-bytes 15586656"
+ },
+ {
+  "id": "a-M128_L16K_lam4-k0",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "argmin+lambda_star",
+  "cap": 128,
+  "cmd": "bash code/acc124.sh M128_L16K_lam4 0 --kv MIX --kvplan plans_j/kv_J128L16x4.json --mb 128 --state JM128L16Klam4 --s32 plans_j/plan_J128L16x4.pt --state-bytes 14032224"
+ },
+ {
+  "id": "a-M128_L16K_lam4-k1",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "argmin+lambda_star",
+  "cap": 128,
+  "cmd": "bash code/acc124.sh M128_L16K_lam4 1 --kv MIX --kvplan plans_j/kv_J128L16x4.json --mb 128 --state JM128L16Klam4 --s32 plans_j/plan_J128L16x4.pt --state-bytes 14032224"
+ },
+ {
+  "id": "a-M128_L16K_lam4-k2",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "argmin+lambda_star",
+  "cap": 128,
+  "cmd": "bash code/acc124.sh M128_L16K_lam4 2 --kv MIX --kvplan plans_j/kv_J128L16x4.json --mb 128 --state JM128L16Klam4 --s32 plans_j/plan_J128L16x4.pt --state-bytes 14032224"
+ },
+ {
+  "id": "a-M160_L16K_lam16-k0",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "argmin",
+  "cap": 160,
+  "cmd": "bash code/acc124.sh M160_L16K_lam16 0 --kv MIX --kvplan plans_j/kv_J160L16x16.json --mb 160 --state JM160L16Klam16 --s32 plans_j/plan_J160L16x16.pt --state-bytes 18769504"
+ },
+ {
+  "id": "a-M160_L16K_lam16-k1",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "argmin",
+  "cap": 160,
+  "cmd": "bash code/acc124.sh M160_L16K_lam16 1 --kv MIX --kvplan plans_j/kv_J160L16x16.json --mb 160 --state JM160L16Klam16 --s32 plans_j/plan_J160L16x16.pt --state-bytes 18769504"
+ },
+ {
+  "id": "a-M160_L16K_lam16-k2",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "argmin",
+  "cap": 160,
+  "cmd": "bash code/acc124.sh M160_L16K_lam16 2 --kv MIX --kvplan plans_j/kv_J160L16x16.json --mb 160 --state JM160L16Klam16 --s32 plans_j/plan_J160L16x16.pt --state-bytes 18769504"
+ },
+ {
+  "id": "a-M160_L16K_lam4-k0",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "lambda_star",
+  "cap": 160,
+  "cmd": "bash code/acc124.sh M160_L16K_lam4 0 --kv MIX --kvplan plans_j/kv_J160L16x4.json --mb 160 --state JM160L16Klam4 --s32 plans_j/plan_J160L16x4.pt --state-bytes 16672352"
+ },
+ {
+  "id": "a-M160_L16K_lam4-k1",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "lambda_star",
+  "cap": 160,
+  "cmd": "bash code/acc124.sh M160_L16K_lam4 1 --kv MIX --kvplan plans_j/kv_J160L16x4.json --mb 160 --state JM160L16Klam4 --s32 plans_j/plan_J160L16x4.pt --state-bytes 16672352"
+ },
+ {
+  "id": "a-M160_L16K_lam4-k2",
+  "est_h": 0.5,
+  "kind": "acc",
+  "pick": "lambda_star",
+  "cap": 160,
+  "cmd": "bash code/acc124.sh M160_L16K_lam4 2 --kv MIX --kvplan plans_j/kv_J160L16x4.json --mb 160 --state JM160L16Klam4 --s32 plans_j/plan_J160L16x4.pt --state-bytes 16672352"
+ }
+]

@@ -1,0 +1,23 @@
+START 1797270168 163f1ef530de GPUS=7
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"arm": "K2", "kv": "U2", "sec": 11.194382190704346, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640, "104": 640, "134": 640, "143": 640, "244": 640}}
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"arm": "K2", "kv": "U2", "sec": 11.052553176879883, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640, "104": 640, "134": 640, "143": 640, "244": 640}}
+{"a": "/SSD/actquant_rloop/E-0126/p4/kv/eng_K2_p0.pt", "b": "/SSD/actquant_rloop/E-0126/p4/kv/eng_K2_p1.pt", "all_equal": true, "items": {"40": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_equal": true, "max_abs": 0.0}, "90": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_equal": true, "
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"arm": "HU2", "kv": "U2", "sec": 10.782114505767822, "calls": 639, "kvh": {"ph_layers": 8, "ph_calls": 16}, "lens": {"40": 640, "90": 640, "91": 640, "99": 640, "104": 640, "134": 640, "143": 640, "244": 640}}
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"arm": "HU2", "kv": "U2", "sec": 11.287765741348267, "calls": 639, "kvh": {"ph_layers": 8, "ph_calls": 16}, "lens": {"40": 640, "90": 640, "91": 640, "99": 640, "104": 640, "134": 640, "143": 640, "244": 640}}
+{"a": "/SSD/actquant_rloop/E-0126/p4/kv/eng_HU2_p0.pt", "b": "/SSD/actquant_rloop/E-0126/p4/kv/eng_HU2_p1.pt", "all_equal": true, "items": {"40": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_equal": true, "max_abs": 0.0}, "90": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_equal": true,
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"arm": "JK128L16", "kv": "KH:/SSD/actquant_rloop/E-0126/plans/kv_J128L16.json", "sec": 91.96749663352966, "calls": 639, "kvh": {"ph_layers": 8, "ph_calls": 16}, "lens": {"40": 640, "90": 640, "91": 640, "99": 640, "104": 640, "134": 640, "143": 640, "244": 640}}
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"arm": "JK128L16", "kv": "KH:/SSD/actquant_rloop/E-0126/plans/kv_J128L16.json", "sec": 15.981037616729736, "calls": 639, "kvh": {"ph_layers": 8, "ph_calls": 16}, "lens": {"40": 640, "90": 640, "91": 640, "99": 640, "104": 640, "134": 640, "143": 640, "244": 640}}
+{"a": "/SSD/actquant_rloop/E-0126/p4/kv/eng_JK128L16_p0.pt", "b": "/SSD/actquant_rloop/E-0126/p4/kv/eng_JK128L16_p1.pt", "all_equal": true, "items": {"40": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_equal": true, "max_abs": 0.0}, "90": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_equ
+EXIT 0 1797270402
