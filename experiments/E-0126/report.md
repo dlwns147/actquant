@@ -243,7 +243,7 @@ best_nw {}
 cls {}
 
 ## probe p3 (2026-12-15, exec_p3, opus): RTX PRO 6000 측정 경로 + KV 유닛별 폭 + vLLM top-1 기준 — 판정 없음 (D3 도구 작업)
-status: **running** (작성 시점 12-15 00:2x; 00:4x에 "측정 (중간)" 추가). s1 / K2S5-sbe / top1은 끝남, 나머지 14단계는 RTXPro6000 Slurm 또는 gs15 GPU 7 대기 중. 끝나면 helper (E-0126-p3-helper-all)가 이 파일 끝에 "helper 집계 p3 all" 표를 붙임.
+status: **running** (작성 시점 12-15 00:2x; 00:4x에 "측정 (중간)" 추가). s1 / K2S5-sbe / top1 / kvh는 끝남, 나머지 13단계는 RTXPro6000 Slurm 또는 gs15 GPU 7 대기 중. 끝나면 helper (E-0126-p3-helper-all)가 이 파일 끝에 "helper 집계 p3 all" 표를 붙임.
 
 ### 사실 (작성 시점)
 1. **RTX에서 바로 재기 (지시 1)**
@@ -275,10 +275,10 @@ status: **running** (작성 시점 12-15 00:2x; 00:4x에 "측정 (중간)" 추�
      - JK128L16 = E-0121 / E-0124 joint 계획 M128_L16384 (JNT; kv_J128L16.json + plan_J128L16)
      - JK96L8
      - oracle 행 HU4 / HU3 / HU2 (균일 폭을 head별 배치로)
-   - **oracle (code/kvt126.py, 아직 안 돌림)**:
+   - **oracle (code/kvt126.py; 00:4x에 통과, 아래 "측정 (중간)" 4.)**:
      - unit: 폭 지도 3개 (K 2/3/4/4 · V 4/3/3/2, 모두 3, K 4/2/16/8 · V 8/4/2/3)에서 head별 arena와 각 폭의 균일 arena를 비교. head마다 저장 bytes, get() 값, attention 출력 (K·V 폭이 같은 head)이 bytes 단위로 같아야 함. K·V 폭이 다른 head는 torch 참조와의 차이를 적음.
      - 엔진: HU4 vs R, HU2 vs K2 (4 items × 640 토큰, graph on). 로짓 top-32와 뽑힌 토큰이 bitwise 같아야 함.
-     - JK128L16의 상태 codec oracle (test126 known, auto_be / auto_max)과 300 s 벤치는 "kvh" 단계에 들어 있음. RTX tok/s는 JK128L16-sbe / -smax 단계에서 잼.
+     - JK128L16의 상태 codec oracle (test126 known, auto_be / auto_max)과 300 s 벤치는 "kvh" 단계에 들어 있음 (결과는 아래 "측정 (중간)" 4.). RTX tok/s는 JK128L16-sbe / -smax 단계에서 잼.
 3. **top-1 ≥ 98 % vs vLLM (지시 3)**
    - vLLM 기준: code/jsd126.py = E-0125 jsd125 (fq125 fast path, `E125_FQ=1`) + `--kv K4 | K2 | MIX --kvplan` + `--state-bytes`. teacher-forced trace replay로 위치마다 top-128 log-prob를 저장.
    - trace: E-0118 p6 traces 앞 8개 × 1,024 토큰 = 8,192 step. 8개 모두 ≥ 2,349 토큰. sha256 967877c0…, gs15에는 p3/tr에 복사.
@@ -291,7 +291,7 @@ status: **running** (작성 시점 12-15 00:2x; 00:4x에 "측정 (중간)" 추�
      - 비교 8개: S20 base / sbe / smax vs K4-S20, K3S20 sbe / smax vs K3-S20, S20 sbe vs PK-S20, JK128L16 sbe / smax vs J128L16.
    - 같은 GPU 조건: 기준과 엔진을 **한 작업 (같은 할당) 안에서** 차례로 돌림 (단계 "top1"; RTX PRO 6000).
    - H200 / H200-PCIe에 먼저 넣었으나, 예상 시작이 12-16 11:37이라 취소하고 RTX로 옮김. auto 설정은 RTX s1 json을 씀.
-   - (00:2x 작성 당시) 이 경로는 GPU에서 돌기 전이었음. 00:4x: jsd126 / acc126 / kvh126은 top1 단계에서 오류 없이 돌았음 (아래 "측정 (중간)"). kvt126 (KV oracle)은 아직 안 돌았음.
+   - (00:2x 작성 당시) 이 경로는 GPU에서 돌기 전이었음. 00:4x: jsd126 / acc126 / kvh126은 top1 단계에서 오류 없이 돌았음 (아래 "측정 (중간)"). kvt126 (KV oracle)은 kvh 단계에서 돌았음 (통과).
 
 ### 측정 (중간, 12-15 00:4x; exec_p3가 Slurm 결과 파일에서 직접 읽음. 나머지는 helper 집계)
 작성 직후 RTXPro6000 slot 하나가 비어 s1 → K2S5-sbe → top1이 Slurm n99에서 차례로 돌았음 (race는 셋 다 Slurm에 맡김).
@@ -336,11 +336,36 @@ status: **running** (작성 시점 12-15 00:2x; 00:4x에 "측정 (중간)" 추�
 
 **GPU-h (중간)**: s1 0.06 h, K2S5-sbe 0.17 h, top1 0.17 h → 0.39 h (jobs.jsonl end − start).
 
+**4. KV 유닛별 폭 oracle과 joint 계획 end-to-end (kvh 단계, Slurm n99 RTX PRO 6000, 0.17 h, 00:4x–00:53)**
+- **unit (kvt126 unit)**: `all_bitwise = True`.
+  - 폭 지도 3개 모두: head마다 저장 bytes와 get() 값이 해당 폭의 균일 arena와 같음.
+    - mix1: K 2/3/4/4 · V 4/3/3/2
+    - u3: 모두 3
+    - mix2: K 4/2/16/8 · V 8/4/2/3
+  - K·V 폭이 같은 head의 attention 출력은 균일 kernel과 bytes 단위로 같음 (max |Δ| 0).
+  - K·V 폭이 다른 head는 torch fp32 참조와 비교: max |Δ| 1.1e-4 – 3.2e-4 (출력 최대 0.15–0.24; kernel은 tf32 dot).
+  - arena 크기 (Tcap 4,096, 행·층당): mix1 K 1,835,008 / V 1,703,936 byte, u3 1,703,936 / 1,703,936, mix2 4,030,464 / 2,359,296.
+- **엔진 (kvt126 eng, 4 items × 640 토큰, graph on, B 4)**: HU4 vs R, HU2 vs K2 모두 `all_equal = true`. 4 item 전부 뽑힌 토큰, top-32 로짓 값, id가 같음 (max |Δ| 0). head별 배치 층 8개.
+- **JK128L16 상태 codec oracle (test126 known, 2 items × 128 토큰, MF 128)**:
+
+  | 설정 | GDN 호출 | vs engine98x cls1: 다른 byte | o 다른 값 / 최대 \|Δ\| | 양자화 head: 다른 값 / 다른 head / 최대 code step |
+  |---|---|---|---|---|
+  | auto_be | 3,048 | codes 0 / 1.97G, **aux 15** / 784M, 큐 0 | 0 / 25.0M | 370,620 / 2.86G, 2,261 / 174,498, 2 |
+  | auto_max | 3,048 | codes 5,363, aux 3,342, qp 4,241, qps 64,138 | 1,646 / 25.0M, 1.2e-4 | 465,894 / 2.86G, 4,036 / 174,498, 2 |
+
+  - auto_be는 엔진 안에서 cls1과 완전히 bytes-equal이 아님 (aux 15 byte). dump bench (S5 layer 0)에서는 0이었음. 위 3.의 S20 base / auto_be top-1 차이와 같은 종류로 보이나, 원인 (어느 class / 층)은 확인하지 않음.
+- **JK128L16 auto_be 엔진 tok/s (300 s window, 600 s 아님; MF 512)**: 첫 3 구간 4,479 / 3,890 / 3,863 tok/s, 126.0 ms/step, peak 77.9 GiB. 상태 계획 J128L16 (폭 2/4/6/8/16 = 106/168/202/211/81)이 S5보다 무겁다. 600 s RTX 수치는 JK128L16-sbe / -smax 단계에서 잼.
+- GPU-h 중간 합: 0.39 + kvh 0.17 = **0.56 h**.
+
+**5. 대기열 (00:53)**
+- Slurm RTXPro6000의 나머지 13개는 예상 시작이 12-16 00:55. 00:3x에 순서를 바꾸려고 nice 100을 줬다가 00:53에 0으로 되돌렸음. 우선순위는 591로 돌아왔으나 예상 시작은 그대로임.
+- race2는 GPU 7이 비면 (E-0125 g7c eta 01:05) S20-sbe부터 하나씩 gs15에서 돌림. 13단계 × 약 17분 → 약 05:00 예상.
+
 ### 작업 (jobs.jsonl)
 | run id | 어디 | 상태 (작성 시점) |
 |---|---|---|
-| E-0126-p3-s1 / -K2S5-sbe / -top1 | Slurm RTXPro6000 n99 (1782833 / 1782834 / 1782947) | done (00:4x) |
-| E-0126-p3-{S20/K3S20 sbe, 세 arm × snc/smax, kvh, JK128L16-sbe/smax, known, K2S5-base, s1plans} | Slurm RTXPro6000 1782835–1782845, 1782898–1782899, 1782948 (또는 race로 gs15 GPU 7) | pending (top1 / kvh 외에는 nice 100으로 순서를 뒤로 미룸) |
+| E-0126-p3-s1 / -K2S5-sbe / -top1 / -kvh | Slurm RTXPro6000 n99 (1782833 / 1782834 / 1782947 / 1782948) | done (00:2x–00:53) |
+| E-0126-p3-{S20/K3S20 sbe, 세 arm × snc/smax, JK128L16-sbe/smax, known, K2S5-base, s1plans} | Slurm RTXPro6000 1782835–1782845, 1782898–1782899 (또는 race로 gs15 GPU 7) | pending |
 | E-0126-p3-race2 | login nohup (race126.sh stages126p3b.txt) | running |
 | E-0126-p3-helper-all | login nohup (helper126p3.sh) | running: race done 줄 + Slurm 17개가 끝나면 results/p3/summary_all.md → 이 파일 끝 |
 | E-0126-p3-vref / -acc / -kvh (1782860/61/97), -top1 / -kvh2 (1782917/18) | Slurm H200 | 시작 전 취소 (대기 35 h) |
