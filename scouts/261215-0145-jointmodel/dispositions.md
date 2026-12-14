@@ -1,0 +1,2 @@
+# Dispositions (batch 261215-0145-jointmodel)
+- K2 (codex #1; writer/receiver history reversal): gate 1 Codex PARK, Claude REJECT incremental (measurement-only). Repair call refused (codex thread over 1.5M input tokens). PI: not re-sent as a fresh call — diagnostic only, no recipe, and the Codex window is at 89% (full ~14:00); the question re-enters a later batch's leads if E-0128 shows history dependence. Not adopted.

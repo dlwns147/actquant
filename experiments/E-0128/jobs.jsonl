@@ -27,3 +27,5 @@
 {"run_id": "E-0128-p2-fid64", "exp": "E-0128", "event": "note", "msg": "killed by me (pid 1256030): fast128 had a bug (fq125 kernels skip state row 0 = null slot); rerun after fix"}
 {"run_id": "E-0128-p2-nw4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "dev3_p2.sh 4 (token-level speed vs num_warps)", "eta": "~4 min"}
 {"run_id": "E-0128-p2-nw16", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "dev3_p2.sh 16", "eta": "~4 min"}
+{"run_id": "E-0128-p2-d1", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "token-level kernel profile DBG 1,2", "eta": "~5 min"}
+{"run_id": "E-0128-p2-d3", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "token-level kernel profile DBG 3", "eta": "~3 min"}

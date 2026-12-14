@@ -87,5 +87,5 @@ def loop_decode(ssm, idx, j, q, k, v, g, beta):
     assert q.is_contiguous() and k.is_contiguous() and v.is_contiguous() and g.is_contiguous() and beta.is_contiguous() and K == K2
     o = torch.empty(TT, N, H, V, dtype=v.dtype, device=v.device); QP, QPS, QV, QVS = _queue(j, ssm)
     _fdecT[(N * H,)](ssm, ssm.stride(0), ssm.stride(1), TT, N * HK * K, N * HK * K, N * H * V, N * H, N * H, N * H * V, idx, L['BW'], L['WT'], q, k, v, K * HK, K, K * HK, K, V * H, V, g, beta, o,
-                     QP, QPS, QV, QVS, K ** -0.5, H=H, REP=H // HK, K=K, V=V, M=M_PW, FAST=S['fast'], DBG=0, num_warps=S['nw'], enable_fp_fusion=False)
+                     QP, QPS, QV, QVS, K ** -0.5, H=H, REP=H // HK, K=K, V=V, M=M_PW, FAST=S['fast'], DBG=int(__import__('os').environ.get('E128_DBG', '0')), num_warps=S['nw'], enable_fp_fusion=False)
     return o

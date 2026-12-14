@@ -7,3 +7,13 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 112s calls 1 live 512 pool 0 tok 1024 rate 9 tok/s prefill 512 (61s) tiers {512: 1} peak 62.8 GiB
+[e98t] 142s calls 290 live 512 pool 0 tok 148992 rate 4921 tok/s prefill 512 (61s) tiers {512: 290} peak 62.8 GiB
+[e98t] 173s calls 568 live 512 pool 0 tok 291328 rate 4727 tok/s prefill 512 (61s) tiers {512: 568} peak 62.8 GiB
+[e98t] 203s calls 840 live 510 pool 0 tok 430251 rate 4616 tok/s prefill 512 (61s) tiers {512: 840} peak 62.8 GiB
+[e98t] 233s calls 1108 live 508 pool 0 tok 566731 rate 4547 tok/s prefill 512 (61s) tiers {512: 1108} peak 62.8 GiB
+[e98t] 263s calls 1372 live 499 pool 0 tok 699662 rate 4422 tok/s prefill 512 (61s) tiers {512: 1372} peak 62.8 GiB
+[e98t] 293s calls 1632 live 493 pool 0 tok 828409 rate 4287 tok/s prefill 512 (61s) tiers {512: 1632} peak 62.8 GiB
+[e98t] 323s calls 1889 live 484 pool 0 tok 953770 rate 4171 tok/s prefill 512 (61s) tiers {512: 1889} peak 62.8 GiB
