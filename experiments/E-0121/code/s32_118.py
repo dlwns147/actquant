@@ -25,7 +25,7 @@ import torch
 import vllm111 as V
 
 STATS = dict(pre_rows=0, dec_calls=0, dec_rows=0, check_ok=0, check_fail=0, max_abs_diff=0.0)
-S = dict(h32={}, shadow={}, ctx=None, ofs=None, check=os.environ.get('E118_S32_CHECK', '0') == '1', rowmap=None, nrows=int(os.environ.get('E118_S32_ROW0FIX', '0') == '1'), cap=int(os.environ.get('E118_S32_ROWS', '160')),
+S = dict(h32={}, shadow={}, ctx=None, ofs=None, check=os.environ.get('E118_S32_CHECK', '0') == '1', rowmap=None, nrows=int(os.environ.get('E118_S32_ROW0FIX', '0') == '1'), cap=int(os.environ.get('E118_S32_ROWS', '160')), step=0,
          live=os.environ.get('E118_S32_SKIPINIT', '0') != '1')
 
 
@@ -66,6 +66,8 @@ def install(plan_path):
         ix = idx.long(); m = torch.isin(c['slot'], ix); assert torch.equal(c['slot'][m], ix)
         h = S['h32'][j].to(q.device); Hv, Hk = v.shape[1], k.shape[1]; rep = Hv // Hk; kh = h // rep; N = ix.numel()
         sh = S['shadow'][j]; rix = _rows(ix)
+        if j == min(S['h32']): S['step'] += 1
+        S['last'][rix[rix >= 0]] = S['step']
         q32 = q[:, kh].contiguous()[None]; k32 = k[:, kh].contiguous()[None]; v32 = v[:, h].contiguous()[None]
         a32 = c['a'][m][:, h].contiguous(); b32 = c['b'][m][:, h].contiguous()
         cu = torch.arange(N + 1, dtype=torch.int32, device=q.device)
@@ -98,11 +100,28 @@ def install(plan_path):
     def prefill_encode(ssm_state, idx, j):
         if j in S['h32'] and S['live']:
             ix = idx.long(); h = S['h32'][j].to(ssm_state.device)
-            if S['rowmap'] is None: S['rowmap'] = torch.full((ssm_state.shape[0],), -1, dtype=torch.long, device=ssm_state.device)
+            if S['rowmap'] is None:
+                S['cap'] = int(S['cap']); dv = ssm_state.device
+                S['rowmap'] = torch.full((ssm_state.shape[0],), -1, dtype=torch.long, device=dv)
+                S['rowslot'] = torch.full((S['cap'],), -1, dtype=torch.long, device=dv); S['last'] = torch.full((S['cap'],), -1, dtype=torch.long, device=dv)
+                S['free'] = []                                              # p1c: rows given back by finished / preempted requests
             new = ix[S['rowmap'][ix] < 0].unique()
             if new.numel():
-                S['rowmap'][new] = torch.arange(S['nrows'], S['nrows'] + new.numel(), device=ix.device); S['nrows'] += int(new.numel())
-                assert S['nrows'] <= S['cap'], ('E118_S32_ROWS too small', S['nrows'], S['cap'])
+                n = int(new.numel()); take = []
+                while S['free'] and len(take) < n: take.append(S['free'].pop())
+                fresh = min(n - len(take), S['cap'] - S['nrows'])
+                if len(take) + fresh < n:                                   # p1c recycle: a row whose slot was not in the last decode step belongs to a finished / preempted request
+                    stale = torch.nonzero((S['rowslot'] >= 0) & (S['last'] < S['step'])).flatten()
+                    STATS['recycles'] = STATS.get('recycles', 0) + 1
+                    if stale.numel(): S['rowmap'][S['rowslot'][stale]] = -1; S['rowslot'][stale] = -1; S['free'] += stale.tolist(); STATS['rows_recycled'] = STATS.get('rows_recycled', 0) + int(stale.numel())
+                    while S['free'] and len(take) < n: take.append(S['free'].pop())
+                    fresh = min(n - len(take), S['cap'] - S['nrows'])
+                assert len(take) + fresh == n, ('E118_S32_ROWS too small even after recycling', S['nrows'], S['cap'], n)
+                rows = take + list(range(S['nrows'], S['nrows'] + fresh)); S['nrows'] += fresh
+                rr = torch.tensor(rows, dtype=torch.long, device=ix.device)
+                S['rowmap'][new] = rr; S['rowslot'][rr] = new; S['last'][rr] = S['step']
+                STATS['rows_hwm'] = max(STATS.get('rows_hwm', 0), S['nrows'] - len(S['free'])); STATS['rows_cap'] = S['cap']
+            S['last'][S['rowmap'][ix]] = S['step']                          # p1c: rows prefilled now are live (also a reused slot that still maps to its old row)
             if j not in S['shadow']:
                 S['shadow'][j] = torch.zeros(S['cap'], h.numel(), *ssm_state.shape[2:], dtype=torch.float32, device=ssm_state.device)
             S['shadow'][j].index_copy_(0, S['rowmap'][ix], ssm_state.index_select(0, ix)[:, h].float())

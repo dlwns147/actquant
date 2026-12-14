@@ -174,3 +174,13 @@
   - 바꾼 파일: `experiments/E-0121/{report.md, jobs.jsonl, code/*, items/{pilot118.json, smoke20.json}, results/{calib118.pt, calib_ids.pt, kern121_test.txt, plans/, p1/}}`
   - E-0121 폴더 밖의 파일: `process/helpers.txt`, `process/helpers/E-0121-disp121.log`, `process/helpers/E-0121-disp121b.log`(kit bg가 자동으로 기록)
 - 2026-12-14 exec_p1b (sonnet): H200 → gs15 이전. 새 파일 `code/{env121g.sh, wk121.sh, x121g.sh, fin121g.sh, cells121g.txt}`. gs15 GPU 1, 2, 4에서 작업자 3개와 helper `fin121g`를 시작했습니다(12:46). 격자 결과는 아직 없습니다. H200 쪽 `grid/ anchors/ plans/`는 /data-store1의 `h200_stale/`로 옮겼습니다.
+
+## probe p1c (12-14, exec_p1c) — 상태: running (판정 없음)
+상태 (12-14 약 19:10): **S20 / S30 칸 재실행 중. 끝난 결과는 아직 없습니다.**
+- **원인(사실):** S20 / S30 칸이 ~98 / 360행에서 멈춘 것은 shadow 행이 부족해서입니다. 요청 1건이 GDN 층 그룹 3개(block_ids 4개 중 3개)에서 상태 슬롯을 3개 새로 받고, 끝난 슬롯은 vLLM이 FIFO로 돌려주므로 풀(3,510개)이 한 바퀴 돌기 전까지는 새 슬롯이 계속 나옵니다. 슬롯 → 행 표가 슬롯별이고 회수가 없어 175번째 요청 근처에서 521행이 되어 `E118_S32_ROWS=520`을 넘었습니다. wrapper는 rc 1인데도 부분 파일을 채점했습니다(`rows360=false`로 jobs에 남음).
+- **시도 1 (버림):** 슬롯 전부에 행을 두는 `ROWS=auto`(3,510행)는 첫 prefill에서 GPU 메모리 초과(층 하나 2.4 GiB). 6개 작업 약 4분, 결과 없음.
+- **고침 (`code/s32_118.py`):** 행 회수. 직전 decode 스텝에 나오지 않은 슬롯의 행(끝났거나 preempt된 요청)을 `free` 목록으로 돌려 씁니다. 행 값은 prefill에서 복사하므로 행 번호가 달라도 값은 같습니다. 행 0 보정(ROW0FIX) 유지, `ROWS=520`은 그대로이고 최대 사용 행 `rows_hwm`, `recycles`, `rows_recycled`가 결과의 `s32` 통계에 남습니다. 상한 근거: 동시 실행 ≤ 128요청 × 3 그룹 = 384 + 1스텝 지연 < 520.
+- **재실행:** `code/wk1c.sh`(작업자 c1–c6, gs15 GPU 0,1,2,4,5,7, RTX PRO 6000), `code/cells1c.txt`(S20/S30 21칸 + JNT-JNT@96). 새 출력 폴더 `grid1c`(p1의 부분 `_pm` 이어받기 없음, 이전 부분 파일은 `grid/`에 그대로). JNT-JNT@96은 `--max-seqs` 96(실패 시 64)로, `MAXSEQS` / `UTIL` / `OUTROOT` 환경변수는 `grid121.sh`에 추가. K3-S20@96 등 6개 칸이 기존 실패 지점(요청 175개째, ~540 s)을 오류 없이 지났습니다(600 s, 79 / 360 완료 확인 시점).
+- **끝낼 때 자동으로 되는 것 (helper `code/fin1c.sh`, 로그 `results/probes/fin1c.log`, 6 작업자 모두 "all cells finished"를 기다림):** (a) known-answer `results/probes/p1c_kat.txt` = K3-S20@96의 새 행 vs p1의 부분 행(같은 시드)의 gen_ids 비교(`code/kat1c.py`), (b) `code/final121c.sh`: p1의 360행 칸 + p1c 칸을 합쳐 `results/probes/p1_tables.md`, `results/grid/ana121.*`, 그리고 `results/probes/p1c_vs_p5.md`(PK-fp32 대비, E-0118 p5 best 대비(S20@96 67.5, S20@128 79.4, S30@160 83.1), preempted 행, GPU-h), (c) gs15의 vllm_cache / lock / e67_* 정리.
+- **아직 안 된 것:** 위 결과 확인과 이 절의 표 · GPU-h · E-0121 총 GPU-h 기록(D-097은 사용자 지정이라 30 초과 가능), JNT-JNT@96 preempt 0 확인. 예상 GPU-h ≈ 11–12(예산 14). helper가 끝났는지는 `fin1c.log` 마지막 줄 `final done`으로 봅니다.
+- 갱신: `code/{s32_118.py, cell121.py, grid121.sh, wk1c.sh, cells1c.txt, x1c.sh, fin1c.sh, final121c.sh, kat1c.py}`, `jobs.jsonl`.
