@@ -1,0 +1,27 @@
+START 1797278855 163f1ef530de GPUS=7
+baseline split1024 bt64 nw8: 11.586 ms  (285 GB/s of ~1500)
+split512 bt64 nw8 ns1: 12.418 ms  266 GB/s  maxdiff 1.50e-05
+split512 bt64 nw8 ns2: 12.424 ms  266 GB/s  maxdiff 1.50e-05
+split512 bt64 nw8 ns3: 12.439 ms  266 GB/s  maxdiff 1.50e-05
+split512 bt64 nw8 ns4: 12.425 ms  266 GB/s  maxdiff 1.50e-05
+split512 bt64 nw16 ns1: 21.952 ms  151 GB/s  maxdiff 1.50e-05
+split512 bt64 nw16 ns2: 21.959 ms  151 GB/s  maxdiff 1.50e-05
+split512 bt64 nw16 ns3: 21.982 ms  150 GB/s  maxdiff 1.50e-05
+split512 bt64 nw16 ns4: 21.963 ms  151 GB/s  maxdiff 1.50e-05
+split1024 bt64 nw8 ns1: 11.599 ms  285 GB/s  maxdiff 0.00e+00
+split1024 bt64 nw8 ns2: 11.596 ms  285 GB/s  maxdiff 0.00e+00
+split1024 bt64 nw8 ns3: 11.614 ms  285 GB/s  maxdiff 0.00e+00
+split1024 bt64 nw8 ns4: 11.596 ms  285 GB/s  maxdiff 0.00e+00
+split1024 bt64 nw16 ns1: 18.486 ms  179 GB/s  maxdiff 0.00e+00
+split1024 bt64 nw16 ns2: 18.474 ms  179 GB/s  maxdiff 0.00e+00
+split1024 bt64 nw16 ns3: 18.468 ms  179 GB/s  maxdiff 0.00e+00
+split1024 bt64 nw16 ns4: 18.506 ms  179 GB/s  maxdiff 0.00e+00
+split2048 bt64 nw8 ns1: 11.297 ms  293 GB/s  maxdiff 1.53e-05
+split2048 bt64 nw8 ns2: 11.279 ms  293 GB/s  maxdiff 1.53e-05
+split2048 bt64 nw8 ns3: 11.287 ms  293 GB/s  maxdiff 1.53e-05
+split2048 bt64 nw8 ns4: 11.284 ms  293 GB/s  maxdiff 1.53e-05
+split2048 bt64 nw16 ns1: 17.237 ms  192 GB/s  maxdiff 1.53e-05
+split2048 bt64 nw16 ns2: 17.237 ms  192 GB/s  maxdiff 1.53e-05
+split2048 bt64 nw16 ns3: 17.238 ms  192 GB/s  maxdiff 1.53e-05
+split2048 bt64 nw16 ns4: 17.237 ms  192 GB/s  maxdiff 1.53e-05
+EXIT 0 1797278901

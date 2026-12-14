@@ -92,3 +92,41 @@
 {"run_id": "E-0128-p3b-v1-g1", "event": "note", "note": "34 front plans measured (additivity); now 29 dm_* plans (DP front point at each measured plan bytes) on the same worker"}
 {"run_id": "E-0128-p3b-acc-g0", "event": "eta", "eta": "2026-12-15T06:30", "note": "6/12 acc jobs done at 05:30; workers on GPU 0,5"}
 {"run_id": "E-0128-p3b-acc-g5", "event": "eta", "eta": "2026-12-15T06:30"}
+{"run_id": "E-0128-p3e-workers", "exp": "E-0128", "event": "launch", "where": "gs15 aqrl_main GPU 0,1,5 (each waits for fresh-free, <1500 MiB and no p3b acc128 worker)", "cmd": "code/acc128c.sh <gpu>; queue p3e/queue.txt 48 jobs = {PK-fp32,K3-fp32,K3-S20,K3-S30} x cap {192,96,128,160} x seed 0-2, fast path E125_FQ=1", "eta": "starts when p3b workers exit (~06:30); ~48 x 9 min / 3 GPUs ~ 2.5-3 h"}
+{"run_id": "E-0128-p3f", "exp": "E-0128", "event": "note", "note": "p3f CPU done (p3c abar-only fit, 63-plan nonadditivity); GPU stages blocked: GPU 1 held 61 GB by another user; p3f_picks.json empty"}
+{"run_id": "E-0128-p1-dev1", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-dev1g", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-dev2", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-dev3", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-ref8", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-fid64", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-dev4", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-dev5", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-nw4", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-nw16", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-d1", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-d3", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-tok24", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-seg64", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-tok24b", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-tok24c", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-tok24d", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-tok24e", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-tok16", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-kv16", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p3b-v1", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-cmp8", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-nw2", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2-cmp8b", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p3b-v1-g1", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p3b-acc-g0", "event": "eta", "eta": "2026-12-15T09:00", "note": "p3b acc queue then p3e same-path comparison cells"}
+{"run_id": "E-0128-p3b-acc-g5", "event": "eta", "eta": "2026-12-15T09:00", "note": "p3b acc queue then p3e same-path comparison cells"}
+{"run_id": "E-0128-p2s-dev4", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2s-a", "event": "end", "status": "done", "note": "dev/cost runs reported in report.md (p1, p2, p2s, p3b); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0128-p2s-s128", "event": "eta", "eta": "2026-12-15T19:00", "note": "Slurm RTXPro6000 pending, start ~17:21"}
+{"run_id": "E-0128-p2s-s32", "event": "eta", "eta": "2026-12-15T19:00", "note": "Slurm RTXPro6000 pending, start ~17:21"}
+{"run_id": "E-0128-p2s-s8-sub40", "event": "eta", "eta": "2026-12-15T19:00", "note": "Slurm RTXPro6000 pending, start ~17:21"}
+{"run_id": "E-0128-p2s-s16-sub40", "event": "eta", "eta": "2026-12-15T19:00", "note": "Slurm RTXPro6000 pending, start ~17:21"}
+{"run_id": "E-0128-p2s-s40-small", "event": "eta", "eta": "2026-12-15T19:00", "note": "Slurm RTXPro6000 pending, start ~17:21"}
+{"run_id": "E-0128-p3e-workers", "event": "eta", "eta": "2026-12-15T09:00", "note": "p3b acc queue then p3e same-path comparison cells"}
+{"run_id": "E-0128-p3f", "event": "eta", "eta": "2026-12-15T08:00"}

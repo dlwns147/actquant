@@ -166,3 +166,42 @@ GPU 7 has a process
 {"run_id": "E-0122-p1-S20-m128", "event": "submitted", "pid": 1300547, "host": "163f1ef530de", "gpu": 4}
 {"run_id": "E-0122-p1-S15-m144", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T05:18:44+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400 python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 144 --out p1/gs15/cells/S15_m144.pt --arm SPK --sched-arm S15 --s32 plans/plan_S15.pt", "status": "running"}
 {"run_id": "E-0122-p1-S15-m144", "event": "submitted", "pid": 1301058, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-gen-s0", "event": "end", "status": "failed", "rc": 2, "start": 1797241608, "end": 1797241608, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen-s1", "event": "end", "status": "failed", "rc": 2, "start": 1797241608, "end": 1797241608, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen-s2", "event": "end", "status": "failed", "rc": 2, "start": 1797241608, "end": 1797241608, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen-s3", "event": "end", "status": "failed", "rc": 2, "start": 1797241609, "end": 1797241609, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen-s4", "event": "end", "status": "failed", "rc": 2, "start": 1797241610, "end": 1797241610, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen-s5", "event": "end", "status": "failed", "rc": 2, "start": 1797241610, "end": 1797241610, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen2-s0", "event": "end", "status": "failed", "rc": 1, "start": 1797241763, "end": 1797241772, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen2-s1", "event": "end", "status": "failed", "rc": 1, "start": 1797241763, "end": 1797241774, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen2-s2", "event": "end", "status": "failed", "rc": 1, "start": 1797241764, "end": 1797241774, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen2-s3", "event": "end", "status": "failed", "rc": 1, "start": 1797241764, "end": 1797241774, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen2-s4", "event": "end", "status": "failed", "rc": 1, "start": 1797241764, "end": 1797241775, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen2-s5", "event": "end", "status": "failed", "rc": 1, "start": 1797241765, "end": 1797241775, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-note", "event": "end", "status": "superseded", "note": "replaced by gen4 / note line; PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "E-0122-p1-gen4-s0", "event": "end", "status": "done", "rc": 0, "start": 1797252216, "end": 1797252675, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen4-s1", "event": "end", "status": "done", "rc": 0, "start": 1797252217, "end": 1797253213, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen4-s2", "event": "end", "status": "done", "rc": 0, "start": 1797252310, "end": 1797253300, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen4-s3", "event": "end", "status": "done", "rc": 0, "start": 1797252734, "end": 1797253766, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen4-s4", "event": "end", "status": "done", "rc": 0, "start": 1797270019, "end": 1797270974, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-gen4-s5", "event": "end", "status": "done", "rc": 0, "start": 1797270020, "end": 1797270947, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-smoke", "event": "end", "status": "done", "rc": 0, "start": 1797271010, "end": 1797271258, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-teacher", "event": "end", "status": "done", "rc": 0, "start": 1797271322, "end": 1797271810, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-PK-m144", "event": "end", "status": "done", "rc": 0, "start": 1797271810, "end": 1797272382, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-PK-m160", "event": "end", "status": "done", "rc": 0, "start": 1797271871, "end": 1797272410, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-PK-m192", "event": "end", "status": "done", "rc": 0, "start": 1797272423, "end": 1797272953, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-ALL16-m128", "event": "end", "status": "done", "rc": 0, "start": 1797272424, "end": 1797273260, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-ALL16-m160", "event": "end", "status": "done", "rc": 0, "start": 1797272425, "end": 1797273235, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-SPK-m80", "event": "end", "status": "done", "rc": 0, "start": 1797273423, "end": 1797274303, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-SPK-m96", "event": "end", "status": "done", "rc": 0, "start": 1797273424, "end": 1797274291, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-SPK-m112", "event": "end", "status": "done", "rc": 0, "start": 1797273545, "end": 1797274392, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-SPK-m128", "event": "end", "status": "done", "rc": 0, "start": 1797274331, "end": 1797275147, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-SPK-m144", "event": "end", "status": "done", "rc": 0, "start": 1797274331, "end": 1797275157, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-SPK-m160", "event": "end", "status": "done", "rc": 0, "start": 1797276562, "end": 1797277383, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-SPK-m192", "event": "end", "status": "done", "rc": 0, "start": 1797276623, "end": 1797277438, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-S20-m80", "event": "end", "status": "done", "rc": 0, "start": 1797277408, "end": 1797278436, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-S20-m96", "event": "end", "status": "done", "rc": 0, "start": 1797277469, "end": 1797278487, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-S20-m112", "event": "end", "status": "done", "rc": 0, "start": 1797278496, "end": 1797279504, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-S15-m112", "event": "end", "status": "done", "rc": 0, "start": 1797278497, "end": 1797279358, "note": "synced from gs15 jobs.jsonl"}
+{"run_id": "E-0122-p1-S20-m128", "event": "eta", "eta": "2026-12-15T08:00", "note": "drive122j cell queue on GPU 2,4"}
+{"run_id": "E-0122-p1-S15-m144", "event": "eta", "eta": "2026-12-15T08:00", "note": "drive122j cell queue on GPU 2,4"}

@@ -243,10 +243,10 @@ def codex_usage(hours: float = 24, root: Path | None = None) -> str:
             s += f", {r:+.1f}%/h over the last {(rec[-1][0] - rec[0][0]) / 3600:.0f} h"
             if r > 0:
                 full = now + (100 - w[0]) / r * 3600
-                s += (f", full {dt.datetime.fromtimestamp(full).strftime('%m-%d %H:%M')}"
-                      + (" BEFORE the reset" if full < w[2] else ""))
+                s += f", full ~{dt.datetime.fromtimestamp(full).strftime('%m-%d %H:%M')}"
     else:
         s += "window unknown"
+    s += " (information only: never ration Codex for it, PROCESS.md \"Roles and models\")"
     tot_usd = sum(u[1] for u in use.values())
     s += f"; last {hours:.0f} h: " + (", ".join(f"{k} {v[0] / 1e6:.1f}M tok ${v[1]:.0f}" for k, v in sorted(use.items()))
                                      or "no calls") + f" (API-equivalent ${tot_usd:.0f}"

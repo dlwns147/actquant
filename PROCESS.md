@@ -111,6 +111,10 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 - Mechanical calls (launch checks, decision reviews) run at low.
 - The PI session too: `effortLevel: "medium"` in `.claude/settings.json` (templates/claude_settings.json).
 - Codex never runs code or experiments.
+- **Codex is never rationed for its usage window** (user, repeated in every project 12-13..15): no Codex seat moves to
+  Claude, no astra seat to sol, no Codex call is skipped, delayed, merged or left unsent because the window is high or
+  projected to fill. Only a call that actually fails on the limit changes anything: that seat runs on Claude (the
+  same role, `cl` / `cls`) until the reset, with one line in Now and one note to the user.
 - Claude calls start with `--setting-sources user`: they never load the project's CLAUDE.md or its hook, so everything
   they need (directives in their scope, site notes, GPUs) goes into their brief.
 
@@ -332,7 +336,7 @@ in one call:
   the model spend of the last 24 h from scripts/cost.py (Claude calls by role, the PI session's own spend, Codex fresh
   / cached tokens by role and the Codex plan window with its rise per hour, $ per claim adopted and per experiment
   closed) and appends it to process/spend.jsonl. Put it in the check line; a role whose spend bought nothing for a day
-  is the next thing to change; a Codex window that would fill before it resets is reported to the user.
+  is the next thing to change. The Codex window figure is information only (see "Roles and models").
 - **Commit and push** the records (`git add -A; git diff --cached --quiet || git commit -qm "records <time>"; git
   push -q`, which also pushes an earlier commit whose push failed); also right after a decision or a user instruction
   you would not want to lose with the session.

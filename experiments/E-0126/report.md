@@ -732,3 +732,27 @@ GPU 7 (RTX PRO 6000), K2S5 auto_max, 512 행, torch.profiler 3 초 창 (decode 4
 - GPU-h: p5-a 약 0.17 h (gs15 GPU 7). 누적 p5 0.17 / 10 h. 죽인 PID / scancel 없음.
 
 **상태: 부분 완료 (측정 단계까지)**. 6,000 tok/s (창 전체) 미달성: K2S5 4.6 K, JK128L16 4.0 K (p4f).
+
+## probe p6 (12-15, exec_p6; D3 계속: serving 처리량 정의 + 느린 attention 조사; 진행 중, 판정 없음)
+- prereg.md에 PI 정의 (serving tok/s = 600 s 창, pool n ≥ 2,048, 연속 admission, 같은 item stream; n = 512 closed-batch 수치는 p4f 값으로 병기) 날짜 있는 amendment 줄 추가함.
+- **발견: sched98t는 이미 연속 refill을 함** (해제된 행을 pool에서 즉시 채움). p4의 "창 끝에 live 362"는 pool이 512개뿐이었기 때문. 그래서 단계 2 = 새 코드 아님, pool을 2,048로 늘린 실행 (`mkpool126.py`: p4 stream 512개 + 같은 item을 새 id / idx(=다른 sampling seed)로 반복; `b6.sh`). 단, 이 pool의 뒤 1,536개는 반복 item이라 "같은 MATH item set"을 따름; 요청 수는 arm 간 같지 않고 창 시간이 같음.
+- **serving 기준선 (gs15 GPU 7, auto_max, p4 코드 + PACK/CONV 기본 켬, 600 s 창, n 2,048):**
+  | arm | serving tok/s (창 전체) | n = 512 closed (p4f) | live 행 | prefill (창 안) | tier |
+  |---|---|---|---|---|---|
+  | K2S5 | **4,452** | 4,590 | 512 내내 (≥ 95 % 충족) | 130 s (642개) | 512 고정 |
+  | JK128L16 | **3,175** | 3,977 | 512 내내 | 약 112 s (598개) | 512 고정 |
+  - 연속 admission으로 live는 유지됐지만 serving 수치는 closed-batch보다 **낮음**: refill마다 한 item prefill (직렬, 약 0.2 s)이 decode를 멈춤 (창의 약 20 %), 그리고 문맥이 길어지며 step이 느려짐 (K2S5 5,521 → 4,485 tok/s 순간 rate). JK128L16은 3,175로 더 낮음 (host 병목 일부 + 같은 이유).
+  - 6,000 tok/s 미달성: K2S5 4,452, JK128L16 3,175 (둘 다 serving 정의). 그 외 arm (S20 등)은 이번에 안 쟀음.
+- **단계 1 (`_attn_split_t`)**: 미달성 (late-window ≤ 10 ms/step 목표 못 맞춤). 마이크로벤치 (`attn126.py`, `attn126b.py`, `attn126p.py`; B 512, K/V 2-bit, nkv 4, D 256, done 약 12,000, 레이어 1회 호출 = split + ring + merge):
+  - 기준 11.6 ms/call, 약 285 GB/s (RTX PRO 6000 가용 대역폭 ~1.5 TB/s 대비 약 19 %). memory-bound가 아니라 **load 지연 + unpack ALU 바운드**.
+  - split 128–2048, BT 32/64 (128은 shared memory 초과), num_warps 4/8/16, num_stages 1–4 전부 훑음: 최선이 기준 (split 1,024, BT 64, nw 8)과 같거나 (2,048은 11.3 ms, −3 %) 더 나쁨. 작은 split은 더 느림. num_stages는 효과 0 (이 루프는 파이프라이닝이 안 걸림).
+  - 제거 실험 (커널 일부만 실행, 시간만): 2-bit V unpack + PV dot 4.7 ms, K unpack + QK dot 7.5 ms, dot만 (load 없음) 1.06 ms → **unpack / load가 시간의 약 90 %**, dot은 아님. (unpack만 단독 시험은 reduction 오버헤드로 무의미, 버림.)
+  - 다음 타일의 word / scale load를 미리 발행하는 register prefetch 변형 (`_attn_split_p`): 출력 bitwise 같음 (w2) 하지만 **더 느림** (25 ms; register 압력). w4는 bitwise 아님 (원인 미확인) + 70 ms. 폐기, 엔진에 연결 안 함.
+  - 남은 방향 (안 함): K 타일을 d-행 16 B 조각이 아니라 더 긴 연속 읽기로 (BT 128+ 은 tf32 dot 타일이 shared memory를 넘으므로 bf16 / fp16 dot 필요 = 수치 변경 → bitwise 오라클 불가), 또는 word 단위 dot 분해 (합 순서 변경 → bitwise 불가). 둘 다 새 오라클 정의가 필요해서 이번에 시작 안 함.
+- **단계 3 (prefill 겹침)**: 안 함. 위 측정으로 창의 약 20 % (K2S5 130 s)이므로 다음 호출에서 가장 큰 쉬운 몫으로 보임 (chunked prefill 또는 prefill을 별도 stream에서 graph 밖으로).
+- **단계 4 (sampler `.cpu()`, JK qpack+scatter 한 커널, S20 상태 codec 커널)**: 안 함.
+- 오라클: 엔진에 들어간 코드 변경 없음 (새 파일 = 벤치 / pool 스크립트뿐; `_attn_split_p`는 연결 안 함). 엔진 출력은 p4f와 같음.
+- GPU-h (gs15 GPU 7): attn0–3 약 0.1 h, s0 (K2S5 + JK128L16 serving) 약 0.34 h. 누적 p6 약 0.45 / 9.8 h. 죽인 PID / scancel 없음.
+- run id: E-0126-p6-attn0, attn1, attn2, attn3, s0 (모두 done). 결과 gs15 /SSD/actquant_rloop/E-0126/p6/bench, results/gs15.
+
+**상태: 부분 완료.** serving 정의 amendment + serving 기준선 (K2S5 4,452 / JK128L16 3,175 tok/s) + attention 병목 위치 (load / unpack 지연, split / BT / warps 조정으로 안 풀림). 6,000 serving tok/s 미달성. 다음: ① chunked prefill (창의 약 20 %), ② attention K/V unpack 재설계 (새 수치 오라클 필요), ③ sampler `.cpu()` / JK 한 커널 / S20 codec.

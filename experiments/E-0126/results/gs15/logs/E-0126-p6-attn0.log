@@ -1,0 +1,27 @@
+START 1797278711 163f1ef530de GPUS=7
+baseline split1024 bt64 nw8: 11.601 ms  (285 GB/s of ~1500)
+split128 bt32 nw4: 23.631 ms  140 GB/s  maxdiff 3.89e-03
+split128 bt32 nw8: 20.115 ms  164 GB/s  maxdiff 3.89e-03
+split128 bt64 nw4: 27.983 ms  118 GB/s  maxdiff 2.21e-05
+split128 bt64 nw8: 17.467 ms  189 GB/s  maxdiff 2.21e-05
+128 128 4 ERR out of resource: shared memory, Required: 155648, Hardware limit: 101376. Reduci
+128 128 8 ERR out of resource: shared memory, Required: 156160, Hardware limit: 101376. Reduci
+split256 bt32 nw4: 21.001 ms  158 GB/s  maxdiff 3.90e-03
+split256 bt32 nw8: 17.818 ms  186 GB/s  maxdiff 3.90e-03
+split256 bt64 nw4: 20.167 ms  164 GB/s  maxdiff 1.93e-05
+split256 bt64 nw8: 14.088 ms  235 GB/s  maxdiff 1.93e-05
+256 128 4 ERR out of resource: shared memory, Required: 155648, Hardware limit: 101376. Reduci
+256 128 8 ERR out of resource: shared memory, Required: 156160, Hardware limit: 101376. Reduci
+split512 bt32 nw4: 19.682 ms  168 GB/s  maxdiff 3.90e-03
+split512 bt32 nw8: 16.663 ms  199 GB/s  maxdiff 3.90e-03
+split512 bt64 nw4: 16.315 ms  203 GB/s  maxdiff 1.50e-05
+split512 bt64 nw8: 12.461 ms  265 GB/s  maxdiff 1.50e-05
+512 128 4 ERR out of resource: shared memory, Required: 155648, Hardware limit: 101376. Reduci
+512 128 8 ERR out of resource: shared memory, Required: 156160, Hardware limit: 101376. Reduci
+split1024 bt32 nw4: 19.039 ms  174 GB/s  maxdiff 3.90e-03
+split1024 bt32 nw8: 16.076 ms  206 GB/s  maxdiff 3.90e-03
+split1024 bt64 nw4: 14.151 ms  234 GB/s  maxdiff 1.79e-07
+split1024 bt64 nw8: 11.636 ms  284 GB/s  maxdiff 0.00e+00
+1024 128 4 ERR out of resource: shared memory, Required: 155648, Hardware limit: 101376. Reduci
+1024 128 8 ERR out of resource: shared memory, Required: 156160, Hardware limit: 101376. Reduci
+EXIT 0 1797278837

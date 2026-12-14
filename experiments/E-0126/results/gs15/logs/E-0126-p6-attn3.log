@@ -1,0 +1,4 @@
+START 1797278991 163f1ef530de GPUS=7
+w2 _attn_split_t 11.595 ms | _attn_split_p 25.042 ms | bitwise True maxdiff 0.00e+00
+w4 _attn_split_t 13.069 ms | _attn_split_p 69.905 ms | bitwise False maxdiff 1.86e-05
+EXIT 0 1797279005

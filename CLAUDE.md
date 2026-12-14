@@ -16,13 +16,14 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   the value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis; zero adoptions is normal.
 - A user's request for a gap, model or status is answered that turn: gap -> hypothesis -> design, or the obstacle;
   a batch only for missing ideas (PROCESS.md "When to run a batch").
-- PROCESS.md is looked up: before a step, `grep -n '^###' PROCESS.md`, then read that whole sub-section.
+- PROCESS.md: before a step, `grep -n '^###' PROCESS.md`, then read that whole sub-section.
 - Language: files in English; replies to the user in Korean, in plain words.
 - Other roles never see this file; briefs carry directives, site facts.
-- A session started from a PROMPT file is not the PI; it follows only that prompt.
+- A session started from a PROMPT file is not the PI; it follows that prompt.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
-- Models: each role's tier is PROCESS.md "Roles and models"; top models: effort <= medium. Codex never runs code.
+- Models: each role's tier is PROCESS.md "Roles and models"; top models: effort <= medium. Codex never runs code;
+  never ration it for its window (a call failing on the limit: seat -> Claude).
 
 ## Resume and wake
 1. Start, compaction, missing state: the hook's "# Resume" (missing or a preview -> `bash hooks/session-start.sh .`);
@@ -41,13 +42,13 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 - Before long work -> Now: run ids, why, what to do when each ends.
 - An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8 checklist, outcomes,
   claims, `python scripts/history.py`, RESEARCH.md Recent.
-- Kit gap (a kit file misbehaves or lacks a rule or helper) -> `python scripts/issue.py report` first.
+- Kit gap (a kit file misbehaves or lacks a rule) -> `python scripts/issue.py report` first.
 - Every task cleans up its temp files, caches, remote copies, `bg` loops.
-- RESEARCH.md: rewritten, <= 5 KB. Compaction can hit any turn: Now is current before every turn ends (method in use,
-  what just finished, reply owed, next action).
+- RESEARCH.md: rewritten, <= 5 KB. Now is current at every turn end (method in use, what just finished,
+  reply owed, next action).
 
 ## Site and memory
-- Machine facts (root, Claude binary, our GPUs, assets, template clone, site notes) live only in this
+- Machine facts (root, Claude binary, GPUs, assets, template clone) live only in this
   machine's block of process/sites.md; the Resume prints it. "NEW SITE" there -> PROCESS.md "Moving" first.
 - Memory travels with git: lessons, preferences, pointers -> process/memory.md, never Claude's own memory.
 
@@ -55,6 +56,6 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with run_in_background (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 9810d23
+- Kit: ca72b0d
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

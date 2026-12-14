@@ -120,12 +120,12 @@
 - E-0118 · - · E-0118 — does the KV-vs-state trade-off reverse across memory caps? (PK vs state-compressed PK at b… · ESTIMAND MISSING
 - E-0119 · - · E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state carry a generated operand after… · ESTIMAND MISSING
 - E-0120 · - · E-0120 — PARK check (breadth K2): does a KV-read error written into the fp32 GDN state persist afte… · ESTIMAND MISSING
-- E-0121 · running · E-0121 — KV {4,3,2} + mixed-precision KV x state plan surface (probe container, no verdict) · ESTIMAND MISSING
+- E-0121 · - · E-0121 — KV {4,3,2} + mixed-precision KV x state plan surface (probe container, no verdict) · ESTIMAND MISSING
 - E-0122 · running · E-0122 — does the long-horizon JSD score transfer to non-benchmark traces? (probe container, no ver… · ESTIMAND MISSING
 - E-0123 · - · E-0123 — PARK feasibility check for batch 261214-1800-method K2 (state rebuild at the first forced … · ESTIMAND MISSING
-- E-0124 · running · E-0124 — joint KV x state plan search per cap (probe container, no verdict) · ESTIMAND MISSING
+- E-0124 · - · E-0124 — joint KV x state plan search per cap (probe container, no verdict) · ESTIMAND MISSING
 - E-0125 · - · E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and the cheapest exact sp… · ESTIMAND MISSING
-- E-0126 · running · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
+- E-0126 · - · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
 - E-0127 · - · E-0127 — one cap- and length-agnostic joint downgrade ladder (KV units + state heads), applied onli… · ESTIMAND MISSING
 - E-0128 · - · E-0128 — ONE multi-objective search over joint KV x state plans (Pareto archive; caps and lengths a… · ESTIMAND MISSING
 - E-0129 · - · E-0129 — motivation study for joint KV x recurrent-state quantization on the hybrid (analysis conta… · ESTIMAND MISSING

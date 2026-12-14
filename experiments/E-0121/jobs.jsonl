@@ -66,3 +66,8 @@
 {"run_id": "p1d-grid", "event": "launch", "status": "running", "t": 1797255408, "gpus": [1], "workers": "code/wk1d.sh dd1 (GPU 1) added"}
 {"run_id": "p1d-fin1d", "exp": "E-0121", "event": "started", "status": "running", "host": "login node", "pid": 497229, "t": 1797255443, "cmd": "kit spawn: timeout 10h nice bash code/fin1d.sh, log results/probes/fin1d.log (120 s per line; wait = 3 logs_dd*.log with all cells finished and no running d-acc-*; then kat, final121d.sh, gs15 cleanup)"}
 {"run_id": "p1d-fin1d", "event": "eta", "eta": "2026-12-15T03:00", "why": "PI: 20 S20/S30 cells on 3 GPUs"}
+{"run_id": "p1b-gs15", "event": "end", "status": "done", "note": "p1d finished 03:0x (report.md probe p1d); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "p1c-workers", "event": "end", "status": "done", "note": "p1d finished 03:0x (report.md probe p1d); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "p1d-acc", "event": "end", "status": "done", "note": "p1d finished 03:0x (report.md probe p1d); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "p1d-grid", "event": "end", "status": "done", "note": "p1d finished 03:0x (report.md probe p1d); PI reconcile", "at": "2026-12-15T05:31"}
+{"run_id": "p1d-fin1d", "event": "end", "status": "done", "note": "p1d finished 03:0x (report.md probe p1d); PI reconcile", "at": "2026-12-15T05:31"}
