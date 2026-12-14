@@ -128,3 +128,7 @@ GPU 7 has a process
 {"run_id": "E-0122-p1-SPK-m80", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
 {"run_id": "E-0122-p1-SPK-m96", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
 {"run_id": "E-0122-p1-SPK-m112", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-SPK-m128", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T03:52:10+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 128 --out p1/gs15/cells/SPK_m128.pt --arm SPK", "status": "running"}
+{"run_id": "E-0122-p1-SPK-m128", "event": "submitted", "pid": 1286625, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-SPK-m144", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T03:52:11+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 144 --out p1/gs15/cells/SPK_m144.pt --arm SPK", "status": "running"}
+{"run_id": "E-0122-p1-SPK-m144", "event": "submitted", "pid": 1286709, "host": "163f1ef530de", "gpu": 4}

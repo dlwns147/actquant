@@ -32,10 +32,15 @@ def _conv_upd(X, S, Wt, O, C, sxb, sxc, ssb, ssc, ssk, swc, swk, sob, soc, BC: t
     tl.store(S + b * ssb + c * ssc, s1, mask=m); tl.store(S + b * ssb + c * ssc + ssk, s2, mask=m); tl.store(S + b * ssb + c * ssc + 2 * ssk, x, mask=m)
 
 
+STATS = dict(calls=0, ref=0)
+
+
 def causal_conv1d_update(hidden_states, conv_state, weight, bias=None, activation=None):
-    B, C, T = hidden_states.shape
+    B, C, T = hidden_states.shape; STATS['calls'] += 1
+    if STATS['calls'] == 1: print('[conv126] first call', tuple(hidden_states.shape), tuple(conv_state.shape), tuple(weight.shape), hidden_states.dtype, conv_state.dtype, bias is None, activation, flush=True)
     if T != 1 or bias is not None or conv_state.shape[-1] != 3 or weight.shape[-1] != 4 or hidden_states.dtype != torch.bfloat16 or weight.dtype != torch.bfloat16 \
             or activation not in (None, 'silu') or conv_state.dtype != torch.bfloat16:
+        STATS['ref'] += 1
         return _ref(hidden_states, conv_state, weight, bias, activation)
     out = torch.empty(B, C, 1, dtype=torch.bfloat16, device=hidden_states.device)
     _conv_upd[(B, triton.cdiv(C, 1024))](hidden_states, conv_state, weight, out, C, hidden_states.stride(0), hidden_states.stride(1), conv_state.stride(0), conv_state.stride(1),

@@ -147,3 +147,37 @@ fast128 통과(p2 보고 또는 jobs.jsonl) 확인 뒤, gs15에서(`$R` = `/SSD/
 
 ### 호출 기록
 - 2026-12-15 exec_p3b (sonnet): 새 파일 `code/mkrun128.py`. gs15에 `run_p3/inbox`(513 플랜), `p3b/`. GPU-h 0. 임시 파일은 정리함.
+
+## probe p2
+
+**상태 (12-15 03:5x, exec_p2 continuation 2): `running_waiting_gpu` — D-108 기준(정확도 기준 충실도)의 통과 / 실패는 아직 판정하지 않습니다.** 이 호출에서 새로 끝난 GPU 결과는 없습니다(GPU-h 0.0x: 시작 직후 죽은 작업 3개뿐).
+
+### 사실 (1) 이전 호출에서 나온 수치 (D-108 이전에 만든 것; decode replay 기준이라 통과 근거로 쓰지 않음)
+- `results/p2/ana8.json` (21개 플랜 중 12개 비교, sub8 = 8 trace, 기준 = `ref8` decode replay 값):
+
+| 변형 | Spearman | Kendall | fast/기준 비율 중앙값 (최소–최대) | 플랜당 초 (중앙값, 최소–최대) |
+|---|---|---|---|---|
+| 토큰 단위 전체 (`--W 100000`) | 0.979 | 0.939 | 1.004 (0.60–1.28) | 21.4 (2.2–29.0) |
+| hybrid 1024 (chunk 경계 C=64 + 마지막 1024 토큰만 토큰 단위) | 0.958 | 0.879 | 0.675 (0.33–1.04) | 5.3 (2.2–8.7) |
+- `results/p2/ana_seg64.json`: chunk 경계 C=64 (120 trace)는 E-0124 칸 17개에서 Spearman −0.074 → 실패(p3b 보고와 같은 수치). seg64 단독은 쓸 수 없습니다.
+- `ref8` decode replay 기준 비교는 D-108로 더 늘리지 않습니다(ref8b는 PI가 종료).
+
+### 사실 (2) D-108 기준의 한계 (코드와 표를 읽고 확인한 것)
+- fast128은 **정적 KV 폭표 + 압축(퇴출) 없음**입니다. 정확도가 있는 칸 중 fast128로 표현되는 것은 E-0121 K3-fp32 / K3-S20 / Kmix / JNT 계열(PK·SPK는 진행형 스케줄이라 불가)뿐이고, 이 칸들은 cap 96 / 128 / 160에서 퇴출 행이 65–324 / 360개 있습니다(`E-0121 p1d_vs_p5.md`). fast128의 K3-fp32는 cap과 무관하게 한 값이라 cap별 순위를 줄 수 없습니다.
+- E-0118 p6 저장값 last512(Spearman −0.947, 41칸)는 PK / S-x 스케줄(진행형 KV)과 cap 퇴출 칸이어서 fast128로 같은 칸을 재현하지 못합니다. 퇴출이 없는 칸(PK@192 등)만 비교 가능한데 PK는 표현 불가입니다.
+- 따라서 "정확도와의 Spearman이 −0.947 − 0.05 이상"을 줄 수 있는 칸 집합은 E-0124 acc-p2(4개 플랜 × seed 3, `E-0124-acc-p2`, ETA 12-15 09:00) 결과가 나온 뒤에야 만들 수 있고, 그것도 플랜이 4개뿐이라 Spearman은 약합니다. 이 한계를 PI가 알아야 합니다. (판정 아님)
+
+### 사실 (3) 이 호출의 실행 (E-0128-p2-tok32: 토큰 단위, 32 trace, plans_p2 29개, 목적 = 초 / 플랜과 점수 표)
+1. gs15에서 컨테이너 없이 실행 → 모델 파일이 root 전용이라 `PermissionError` (`aqrl_main`에서 `docker exec`로 실행해야 함).
+2. `tok_p2.sh` 기본 `--gt 262144` → fast128 첫 forward에서 `cudaErrorIllegalAddress`(int32 overflow; 이전 기록대로 한 prefill step ≤ ~170K 토큰). `--gt 140000`으로 다시 실행.
+3. 그 사이 gs15 GPU 1을 다른 작업이 76 GB로 잡아 `No available memory for the cache blocks`(util 0.6)로 종료. 이 시각 gs15 GPU는 0·1·5·7이 70 GB 이상, 2·4는 3.5 GB(기동 중), 3·6 제외.
+- 결과 파일 없음(`tok32/` 비어 있음). 다른 실행은 시작하지 않았습니다.
+
+### 다음 호출이 할 일 (정확한 명령)
+- 빈 GPU(`tools/gs15/free_gpus.sh`, 3·6 제외) `G`가 있으면 gs15에서:
+  `docker exec -d -e CUDA_VISIBLE_DEVICES=$G aqrl_main bash -c "cd /SSD/actquant_rloop/E-0128 && source code/env128g.sh && nohup bash code/tok_p2.sh 32 tok32 plans_p2 140000 > logs/p2_tok32.log 2>&1"`
+  (플랜 29개, 32 trace, 모델 한 번 로드 후 루프; 끝나면 `ana_p2.py`는 decode 기준을 요구하므로 쓰지 말고, 칸 json의 `last512`와 `sec`를 E-0124 acc-p2 정확도 / K3-fp32 · K3-S20 정확도와 비교하는 스크립트를 새로 쓸 것).
+- 통과하지 못하거나 칸이 모자라면 p2s(strided, 러너)가 다른 후보입니다. p1 탐색 전환은 아직 안내하지 않습니다(통과 전).
+
+### 호출 기록
+- 2026-12-15 exec_p2 (sonnet, continuation 2): 코드 변경 없음. gs15 작업 3개 실패(위), 임시 파일 없음. jobs.jsonl에 `E-0128-p2-tok32` launch 줄.

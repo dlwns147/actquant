@@ -1,0 +1,13 @@
+claude=literature codex=observations | areas: recurrent state; kv cache; quantization sensitivity; long generation; motivation analysis
+# Areas (batch 261215-0400-motivation; facts only)
+- Goal: CHARTER D1 (G-31 b): joint KV + recurrent-state allocation on Qwen3.5-4B (W4 AWQ fixed; 24 Gated-DeltaNet + 8 full-attention layers); beat KIVI g128, GGA+PW, PM-KVQ at equal measured runtime memory on long output (MATH, cap 16K), no loss on long input.
+- User D-110 (12-15 03:5x, verbatim): "그리고 뭐가 필요하면 KV state joint optimization 에 대한 근거나 motivation 같은게 필요함 길이별 분석이나 구성요소별 양자화 민감도 같은거 갑자기 우리 method 를 써야한다고 들이대는 건 이상하잖아".
+- User 12-15 04:0x (verbatim): "내가 제안한거 말고도 프로세스 밟아서 니들도 제안해". Form of answer asked: further evidence / analyses / measurements (beyond the user's length analysis and component-wise sensitivity, which E-0129 already runs) that would motivate and justify a joint KV x recurrent-state quantization method — each a measurable question whose answer could also argue AGAINST a joint method.
+- User D-108: no token-by-token decode replay for any scoring; prefill / strided teacher forcing only. Accuracy still needs generation.
+- New fact: E-0121 p1d (120 dev x 3 seeds): best cell per cap — 96 MB K3-S20 78.1 (K3-fp32 71.4, PK 53.1); 128 MB PK432-S20 80.3 / K3-S20 79.7 / K3-fp32 78.6 (within ~1 SE 2.2); 160 MB PK432-S30 81.4 / K3-fp32 80.8. Joint KV x head-mixed state beats KV-only + fp32 state only at the tightest cap.
+- New fact: E-0118 p6: last-512 JSD of 16K traces ranks cells like accuracy (Spearman -0.947); short windows do not (pre512 +0.07, 0-2K -0.16); per-position rank agreement grows with position.
+- New fact: E-0128 p3d: GDN per-head decay a-bar from weights: median 0.965, 9% of heads > 0.999.
+- New fact: E-0121 p1: short-calibration additive knapsacks (Kmix, JNT) did not beat uniform K3-fp32; JNT@96 9.4%.
+- Bytes: KV bytes/token = 2,048 b + 512 (g128); fp32 GDN state 50.33 MB per request, conv 1.18 MB.
+- Running already (not to propose again): E-0129 (A) memory share / error vs position / accuracy vs length; (B) per-layer KV K/V and per-head state sensitivity, decay vs sensitivity, bytes-normalized cost; (C) best cell per cap/length, separate vs joint optimum.
+WARN: no '- Families:' line in scouts/261215-0400-motivation/areas.md: a method batch first lists up to three standard recipe families with their measured rows (PROCESS.md 'Standard families first')

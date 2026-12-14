@@ -1,0 +1,46 @@
+96 MB 개발 표본에서 K3-S20은 78.1%, K3-FP32는 71.4%였다. 128·160 MB에서는 차이가 약 1 SE 이내였다. 아래 세 질문은 이 차이가 **상태가 만든 질의 오류**, **필요한 KV 기록의 유실**, **정답을 얻은 뒤의 종료 실패** 중 어디에서 생기는지 가른다. 판단을 바꿀 최소 차이는 탐색 기준으로 3%p를 제안한다. 12월 9일 이후 공개된 Trans-KV는 강한 KV 비교 후보지만, Gemma-4의 문서 기반 평가와 논리 KV 바이트를 사용했다. Qwen3.5-4B의 장문 생성에서 실측 피크 메모리가 같은 공동 배치 비교는 확인되지 않았다. [Trans-KV §5.3 및 디코드 비용](https://arxiv.org/html/2612.16389v1)
+
+```first_pass
+first_pass:
+- question: "같은 메모리 상한에서 상태 양자화가 현재 attention 질의를 바꿔, 어떤 KV 그룹에 정밀도를 줄지 함께 결정해야 할 만큼 정답률을 3%p 이상 움직이는가?"
+  source: "observations.md 14행 E-0117에서 동일 바이트 절감 행동의 1순위가 자주 달랐지만 512토큰 손실 차이는 작았고, 118행 E-0121 p1d에서 공동 배치의 개발 정답률 이득은 96 MB에 집중됐다. 가장 가까운 시도인 E-0120(12행)은 반대 방향인 KV 읽기→후속 상태를 개입했다. Frontier 하이브리드 #1 HybridQuant, #2 GGA+PW."
+  rival: "HybridQuant §1의 약한 결합 해석과 RefineKV의 질의별 복원 기준이 주는 실무적 예측은, FP32 상태에서 고른 KV 그룹도 저정밀 상태에서 대체로 같은 결정을 지지한다는 것이다. 경쟁 설명은 저정밀 상태가 질의 방향을 바꿔 정답에 필요한 과거 행과 경쟁 행의 순서를 뒤집는다는 것이다."
+  test: "독립 진단 문제에서 같은 토큰 접두사와 같은 KV 행을 고정한다. 스트라이드 teacher forcing으로 선택한 attention 읽기에서 저정밀 상태가 만든 Q만 같은 접두사의 FP32 상태 Q로 바꾼다. K·V, 게이트, 잔차는 고정하고, 같은 크기의 무관한 헤드 Q 교체를 대조로 둔다. 필요한 행과 경쟁 행의 attention 순서, 정답 후보 로짓 차이, 같은 바이트의 KV 그룹 보호 선택이 함께 돌아오는지 본다. 그 결과를 사전에 고정한 실행 가능 배치의 짝지은 생성에서 확인한다. 선택이 뒤집히고 더 나은 선택이 3%p 이상을 회복하면 상태 조건부 KV 배치를 연구한다. 질의 교체가 로짓을 개선해도 배치 선택이나 정답률이 그대로면 독립 배치를 유지할 근거다. 진단용 Q 교체는 배포 성능에 산입하지 않는다."
+- question: "96 MB에서 상태를 압축해 얻은 이득 중 3%p 이상을, FP32 상태를 유지하면서 풀이에 꼭 필요한 KV 그룹만 같은 바이트로 보존해 되찾을 수 있는가?"
+  source: "observations.md 118행 E-0121 p1d의 96 MB +6.7%p와 7행 E-0118 p7의 입력 KV 퇴거량 차이. p7은 장문 입력에서 퇴거량을 셌지만 어떤 기록을 잃었는지는 개입하지 않았다. 가장 가까운 의미 개입인 E-0119(13행)는 단일 피연산자 이식이었다. Frontier 하이브리드 #1 HybridQuant, dense #5 PM-KVQ."
+  rival: "PM-KVQ는 길이에 따라 비트 폭을 낮추고 블록에 정밀도를 배정한다. ProofKV §1은 문서 QA에서 필요한 기록의 개수보다 증거 사슬의 완전성이 중요하다는 결과를 보였다. 여기서 검증할 예측은 생성된 풀이에서도 여러 중간 결과 중 하나의 누락이 병목이며, 필요한 그룹을 모두 남기면 FP32 상태 배치가 공동 배치의 이득을 따라잡는다는 것이다. 경쟁 설명은 같은 기록을 남겨도 실행 중 상태 정밀도와 KV 정밀도의 배분이 성능을 좌우한다는 것이다."
+  test: "독립 생성형 문제에서 같은 수의 KV 그룹에 놓인 두 중간 결과가 모두 필요한 풀이와, 같은 길이에서 한 결과만 필요한 짝을 만든다. 메모리가 처음 차는 시점에 필요한 그룹을 보존하고 같은 인코딩 크기의 무관한 그룹을 내보내는 진단과, 반대 교환 및 원래 정책을 비교한다. 저정밀화와 퇴거는 실제 정책이 취한 동작대로 재현한다. FP32 상태와 사전에 고정한 혼합 상태를 각각 실행해 중간 결과 검증, 정답 후보 로짓, 최종 정답률을 잰다. 필요한 그룹을 보존한 FP32 상태가 3%p 이상을 회복해 공동 배치와의 차이를 그 기준 안으로 줄이면 KV 보존이 우선이다. 같은 기록을 보존한 뒤에도 공동 배치가 3%p 이상 앞서면 단순한 KV 보존 범위로는 이득을 설명하기 어렵다. 생성 로그로 실제 96 MB 손실에서 해당 동작이 발생하는지 먼저 확인한다."
+- question: "같은 상한에서 공동 배치가 3%p 이상 더 많은 문제의 풀이를 완성시키는가, 아니면 이미 답을 얻은 문제를 더 자주 정상 종료시키는가?"
+  source: "observations.md 22–24행 E-0100·E-0104·E-0097에서 상태 압축과 KV2의 손실이 주로 미완료였으며, 50행 E-0073의 종료 위치 로짓 변화는 일부 코덱에서 방향도 맞지 않았다. 가장 가까운 시도인 E-0073은 종료 토큰을 읽었고, E-0111(17행)의 후기 상태 전환은 강한 KV 기준선을 이기지 못했다. Frontier 하이브리드 #2 GGA+PW 및 §6."
+  rival: "How Compression Breaks Long Chain-of-Thought §6의 강한 설명은, 압축으로 끝나지 않은 추론의 상당수에서 단순히 답을 요구해도 손실이 회복되지 않는다는 것이다. 경쟁 설명은 KV·상태 양자화가 풀이의 내용보다 종료 결정을 더 크게 손상시켜, 토큰 한도 이전에 이미 정답을 읽을 수 있는 요청이 실질적으로 많다는 것이다."
+  test: "고정된 배치의 원래 16,384토큰 생성에서 독립 문제별로 사전에 정한 위치의 접두사를 얻는다. 각 접두사에 같은 답안 읽기용 문구를 붙인 뒤, 정답과 그 문제의 그럴듯한 오답 후보의 조건부 로짓을 한 번의 prefill로 비교한다. 정답이 아직 도출될 수 없는 접두사와 도출이 검증된 접두사로 읽기의 유효성을 먼저 확인한다. 원래 생성에서는 정답, 오답, 반복, 비반복 미완료와 토큰 수를 기록한다. 공동 배치가 읽어낼 수 있는 정답 자체를 3%p 이상 늘리면 풀이 보존이 배치의 근거다. 두 배치에서 정답을 비슷하게 읽을 수 있는데 완료율만 3%p 이상 차이 나면 종료 안정성으로 근거를 좁힌다. 둘 다 기준 미만이면 이 관측은 공동 배치를 지지하지 않는다."
+```
+
+세 비교 모두 Qwen3.5-4B W4 고정, **96·128·160 MB 각각**에서 수행한다. 현행 최선의 정적 셀, KIVI g128 + FP32 상태, PM-KVQ 계열 + FP32 상태, KIVI + GGA/PW를 같은 배치와 GPU에서 비교하고, 각 상한에서 가장 강한 실행 가능 기준선을 쓴다. 진단은 prefill 또는 스트라이드 teacher forcing으로 하고, 판정은 설정을 고정한 뒤 별도 문항의 원래 길이 생성으로 한다. MATH와 ZebraLogic의 정답률·출력 유형·토큰 수·로짓을 따로 보고하고 HELMET/RULER-hard 장문 입력 손실을 확인한다. 배포 비교에는 큐와 작업 공간을 포함한 packed 피크 메모리와 처리량을 사용한다. [HybridQuant](https://arxiv.org/abs/2611.38968), [GGA+PW](https://arxiv.org/abs/2610.39931), [PM-KVQ](https://arxiv.org/abs/2505.18610)
+
+```searches
+searches:
+- {query: "hybrid recurrent state KV cache quantization after:2026-12-09 before:2026-12-16 arxiv active running Gated DeltaNet", where: "웹 검색 및 arXiv 원문", hits: ["arXiv:2612.07603 Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving", "arXiv:2612.17776 Premix: Towards Optimal Caching for Hybrid LLM Serving"], open: "실행 상태를 FP32로 유지하는 비교 근거와 접두사 캐시의 공동 관리 결과를 확인했다. 단일 활성 요청의 생성 중 정밀도 선택은 남는다."}
+- {query: "KV cache quantization long reasoning quality query perturbation attention ranking after:2026-12-09 before:2026-12-16 arxiv", where: "웹 검색 및 arXiv 원문", hits: ["arXiv:2612.16389 Trans-KV: Geometry-Decoupled Dual-Regime Streaming Quantization for Heterogeneous Long-Context KV Caches", "arXiv:2612.14415 ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA"], open: "새 KV 기준선과 증거 사슬 보존 실험을 찾았다. 양쪽 다 활성 GDN 상태와 함께 생성 정확도를 검증할 여지가 있다."}
+- {query: "query adaptive KV cache quantization RefineKV attention query error arxiv Read What Matters 2610.11245", where: "웹 검색 및 arXiv 원문", hits: ["arXiv:2611.28171 RefineKV: Query-Adaptive KV Cache Compression via Attention-Error Bounds"], open: "같은 KV에서 질의별로 읽을 위치를 고르는 강한 근거를 찾았다. 질의 자체가 상태 양자화로 바뀔 때 보호 선택이 바뀌는지는 미검증이다."}
+- {query: "arxiv reasoning token forcing continuation compression quantization correct answer already in trace forced stop Right On Q loop dilation cap ranking causal", where: "웹 검색 및 arXiv 원문", hits: ["arXiv:2612.11997 How Compression Breaks Long Chain-of-Thought: Collapse, Dilation and Non-Termination"], open: "강제 답변과 동일 접두사 실험을 확인했다. W4 고정 하이브리드의 KV·상태 배치에서는 답의 도출과 종료를 따로 검증할 여지가 있다."}
+refs:
+- {id: "arXiv:2611.38968", title: "Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs", url: "https://arxiv.org/abs/2611.38968", checked: "2026-12-15"}
+- {id: "arXiv:2610.39931", title: "Low-Bit GDN Recurrent-State Quantization: Global Gradient-aware Allocation and Pure-Write Sliding Windows", url: "https://arxiv.org/abs/2610.39931", checked: "2026-12-15"}
+- {id: "arXiv:2612.07603", title: "Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving", url: "https://arxiv.org/abs/2612.07603", checked: "2026-12-15"}
+- {id: "arXiv:2612.17776", title: "Premix: Towards Optimal Caching for Hybrid LLM Serving", url: "https://arxiv.org/abs/2612.17776", checked: "2026-12-15"}
+- {id: "arXiv:2612.16389", title: "Trans-KV: Geometry-Decoupled Dual-Regime Streaming Quantization for Heterogeneous Long-Context KV Caches", url: "https://arxiv.org/abs/2612.16389", checked: "2026-12-15"}
+- {id: "arXiv:2612.14415", title: "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA", url: "https://arxiv.org/abs/2612.14415", checked: "2026-12-15"}
+- {id: "arXiv:2611.28171", title: "RefineKV: Query-Adaptive KV Cache Compression via Attention-Error Bounds", url: "https://arxiv.org/abs/2611.28171", checked: "2026-12-15"}
+- {id: "arXiv:2612.11997", title: "How Compression Breaks Long Chain-of-Thought: Collapse, Dilation and Non-Termination", url: "https://arxiv.org/abs/2612.11997", checked: "2026-12-15"}
+papers:
+- {id: "arXiv:2612.07603", title: "Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving", date: "2026-12", result: "실행 상태 압축에서 최대 11%p 추론 손실을 보고하고 활성 상태는 FP32, 보관 사본은 INT8로 유지했다.", assumption: "활성 상태는 매 토큰 다시 쓰이고 보관 사본은 한 번 반올림된다.", endpoint: "하이브리드 추론 정확도와 서빙 메모리 및 동시성.", open: "활성 상태와 KV를 요청별로 함께 압축해야 하는 빠듯한 상한의 장문 생성.", contradicts: ""}
+- {id: "arXiv:2612.16389", title: "Trans-KV: Geometry-Decoupled Dual-Regime Streaming Quantization for Heterogeneous Long-Context KV Caches", date: "2026-12", result: "384 B/토큰/KV 헤드에서 KIVI형 2비트 대비 attention 출력 NMSE 64.8%·81.2% 감소, greedy 열 일치율 +4.77·+7.64%p. 128K E4B 참조 디코드는 332.42 ms/토큰, BF16은 100.59 ms/토큰.", assumption: "관측된 접두사 질의로 채널·위치별 비트를 배정하고 모든 KV 위치를 보존한다.", endpoint: "Gemma-4 dense/MoE의 최대 16K 문맥 생성 품질과 별도 장문 서빙 비용.", open: "GDN 상태가 만드는 질의 변화 및 같은 실측 피크·처리량의 장문 추론.", contradicts: ""}
+- {id: "arXiv:2612.14415", title: "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA", date: "2026-12", result: "MuSiQue 500문항에서 512토큰으로 완전한 정답 증거 사슬을 보존한 비율은 46.0%, 같은 점수로 구간을 독립 순위화하면 27.0%.", assumption: "답을 내려면 증거 사슬 전체가 필요하다.", endpoint: "문서 QA의 증거 사슬 보존율과 답변 F1.", open: "모델이 생성한 중간 계산과 활성 recurrent state가 함께 있을 때도 사슬 보존으로 충분한지.", contradicts: ""}
+- {id: "arXiv:2611.28171", title: "RefineKV: Query-Adaptive KV Cache Compression via Attention-Error Bounds", date: "2026-11", result: "WikiText-2에서 질의 하나의 attention 질량 90%를 담는 항목은 17.6%, 질의별 집합의 합집합은 96.4%.", assumption: "현재 질의와 그룹 요약으로 정확히 읽을 KV 그룹을 고를 수 있다.", endpoint: "질의별 attention 근사 오차와 KV 디코드 품질·지연.", open: "양자화된 실행 상태가 질의와 유효한 복원 선택을 바꾸는지.", contradicts: ""}
+- {id: "arXiv:2612.11997", title: "How Compression Breaks Long Chain-of-Thought: Collapse, Dilation and Non-Termination", date: "2026-12", result: "84개 모델·과제 조건을 조사했다. 반복에 빠진 심한 압축 출력은 토큰 한도를 두 배로 늘려도 약 1%만 해결됐고, GPTQ 3비트의 긴 비반복 출력은 더 자주 완료됐다.", assumption: "동일 접두사, 강제 답변, 생성 연장으로 서로 다른 미완료 원인을 가를 수 있다.", endpoint: "최종 정답률, 반복, 비반복 미완료 및 강제 답변의 회복률.", open: "가중치 고정 하이브리드에서 KV·실행 상태 배치를 바꿨을 때의 답 도출과 종료.", contradicts: ""}
+```
+
+`leads:`
+
+- 접두사 재사용이 주력인 서빙에서는 Premix의 KV·상태 공동 퇴거가 별도 비교 대상이다. 이 결과는 활성 요청의 정밀도 배치에 대한 근거로 쓰지 않았다. [Premix](https://arxiv.org/abs/2612.17776)

@@ -11,3 +11,8 @@ GPU: gs15 free GPUs as they free (E-0121 p1d holds 1,2,4 to ~03:00; E-0122 waits
 Write only in experiments/E-0128, gs15 /SSD/actquant_rloop/E-0128, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128.
 Rules: never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs / Slurm ids you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json. No docker prune.
 - Korean, plain words (D-050, D-075); never wait for the user (D-052). Clean temp files.
+
+## Continuation 2 (12-15 04:0x, PI)
+- Evaluator: token-level fast128, gt 140000, launched via `docker exec aqrl_main` (p2 report "다음 호출이 할 일"), taken provisionally (prereg last bullet). User D-108: NO decode replay anywhere (no eval128, no fallback); if fast128 cannot run, stop with the reason.
+- GPU: gs15 GPU 1 is reserved for E-0128 from now (E-0122 moved to 2,4); also GPU 0/5 when E-0124's single job frees one; Slurm RTXPro6000 after a bit-equal fast128 known-answer (A0 -> 0 and 3 plans equal to the gs15 values).
+- Then steps 2-4 of this brief (513 unit costs -> dp128 front v1 -> additivity on 20-30 points -> picks at 96/128/160/192 x 16K -> accuracy vs E-0121 p1d best cells on the p1d runner path). Also hand the v1 costs to p3d (results/costs_v1.npz).

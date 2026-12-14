@@ -75,3 +75,4 @@
 {"run_id": "E-0128-p2-cmp8", "event": "eta", "eta": "2026-12-15T06:00", "note": "PI default"}
 {"run_id": "E-0128-p2-nw2", "event": "eta", "eta": "2026-12-15T06:00", "note": "PI default"}
 {"run_id": "E-0128-p2-cmp8b", "event": "eta", "eta": "2026-12-15T06:00", "note": "PI default"}
+{"run_id": "E-0128-p2-tok32", "event": "end", "status": "failed", "note": "PermissionError (outside container) -> illegal address gt 262144 -> GPU 1 taken by another job (cache OOM); no results; relaunch cmd in report ## probe p2"}
