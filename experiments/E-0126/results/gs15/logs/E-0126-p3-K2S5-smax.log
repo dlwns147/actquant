@@ -1,0 +1,27 @@
+START 1797265525 163f1ef530de GPUS=7
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:10,  6.02it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 127.70it/s]Loading weights:  13%|█▎        | 54/426 [00:00<00:02, 179.42it/s]Loading weights:  19%|█▉        | 81/426 [00:00<00:01, 205.72it/s]Loading weights:  25%|██▍       | 106/426 [00:00<00:01, 215.74it/s]Loading weights:  31%|███       | 133/426 [00:00<00:01, 223.66it/s]Loading weights:  37%|███▋      | 159/426 [00:00<00:01, 234.60it/s]Loading weights:  44%|████▎     | 186/426 [00:00<00:00, 245.28it/s]Loading weights:  50%|████▉     | 211/426 [00:01<00:00, 241.41it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 241.12it/s]Loading weights:  62%|██████▏   | 264/426 [00:01<00:00, 240.86it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 248.18it/s]Loading weights:  75%|███████▍  | 318/426 [00:01<00:00, 247.68it/s]Loading weights:  81%|████████  | 343/426 [00:01<00:00, 239.56it/s]Loading weights:  87%|████████▋ | 371/426 [00:01<00:00, 250.82it/s]Loading weights:  95%|█████████▌| 406/426 [00:01<00:00, 271.82it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 231.81it/s]
+[p98u-K2S5_smax] kvg 128 kv U2 state S2_GGA_PW MF 512 (asked 512) B 512 Tmax 18432 per_row 97.7 MiB scratch 1.03 GiB free 80.4 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 512, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False, 'x': {'on': True, 'one': True, 'nw': 4}, 'y': {'on': True, 'nw': 4, 'fq': 0, 'fd': 0, 'one': 0, 'splan': '', 's': 1, 'rc': 0, 'dx': 0, 'wp': 0, 'nwc': {}, 'auto': {'file': '/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json', 'key': 'auto_max', 'per': {2: {'fq': 1, 'fd': 1, 'nw': 2}, 4: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 6: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 4}, 8: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 16: {'nw': 4}}}, 'plan_hist': {6: 160, 2: 356, 8: 66, 4: 154, 16: 32}}} ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 172s calls 1 live 512 pool 0 tok 1024 rate 6 tok/s prefill 512 (104s) tiers {512: 1} peak 62.8 GiB
+[e98t] 202s calls 421 live 512 pool 0 tok 216064 rate 7161 tok/s prefill 512 (104s) tiers {512: 421} peak 62.8 GiB
+[e98t] 232s calls 813 live 510 pool 0 tok 416310 rate 6672 tok/s prefill 512 (104s) tiers {512: 813} peak 62.8 GiB
+[e98t] 262s calls 1192 live 505 pool 0 tok 608975 rate 6414 tok/s prefill 512 (104s) tiers {512: 1192} peak 62.8 GiB
+[e98t] 292s calls 1558 live 497 pool 0 tok 792160 rate 6094 tok/s prefill 512 (104s) tiers {512: 1558} peak 62.8 GiB
+[e98t] 322s calls 1914 live 485 pool 0 tok 967041 rate 5820 tok/s prefill 512 (104s) tiers {512: 1914} peak 62.8 GiB
+[e98t] 352s calls 2262 live 473 pool 0 tok 1133091 rate 5530 tok/s prefill 512 (104s) tiers {512: 2262} peak 62.8 GiB
+[e98t] 382s calls 2608 live 465 pool 0 tok 1295433 rate 5403 tok/s prefill 512 (104s) tiers {512: 2608} peak 62.8 GiB
+[e98t] 412s calls 2942 live 454 pool 0 tok 1449520 rate 5129 tok/s prefill 512 (104s) tiers {512: 2942} peak 62.8 GiB
+[e98t] 442s calls 3271 live 449 pool 0 tok 1598174 rate 4941 tok/s prefill 512 (104s) tiers {512: 3271} peak 62.8 GiB
+[e98t] 472s calls 3597 live 438 pool 0 tok 1742386 rate 4804 tok/s prefill 512 (104s) tiers {512: 3597} peak 62.8 GiB
+[e98t] 502s calls 3913 live 432 pool 0 tok 1879939 rate 4578 tok/s prefill 512 (104s) tiers {512: 3913} peak 62.8 GiB
+[e98t] 532s calls 4230 live 426 pool 0 tok 2015584 rate 4514 tok/s prefill 512 (104s) tiers {512: 4230} peak 62.8 GiB
+[e98t] 562s calls 4540 live 413 pool 0 tok 2146243 rate 4340 tok/s prefill 512 (104s) tiers {512: 4540} peak 62.8 GiB
+[e98t] 592s calls 4847 live 402 pool 0 tok 2271087 rate 4154 tok/s prefill 512 (104s) tiers {512: 4847} peak 62.8 GiB
+[p98u-K2S5_smax] finished 600s 2302611 tok 3837 tok/s MF 512 B 512 peak 62.8 GiB
+EXIT 0 1797266140

@@ -11,3 +11,4 @@
 {"run_id": "E-0126-p3-JK128L16-smax", "event": "started", "t": 1797267688, "gpu": 7, "gpu_type": "RTX PRO 6000"}
 {"run_id": "E-0126-p3-JK128L16-smax", "event": "end", "status": "done", "rc": 0, "start": 1797267688, "end": 1797268301, "where": "gs15 gpu 7"}
 {"run_id": "E-0126-p3-S20-sbe-r", "event": "started", "t": 1797268409, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p3-S20-sbe-r", "event": "end", "status": "done", "rc": 0, "start": 1797268409, "end": 1797269034, "where": "gs15 gpu 7"}

@@ -20,7 +20,7 @@ p.add_argument('--C', type=int, default=64); p.add_argument('--W', type=int, def
 p.add_argument('--nwin', type=int, default=512); p.add_argument('--K', type=int, default=128); p.add_argument('--gt', type=int, default=65536, help='tokens per prefill step')
 p.add_argument('--util', type=float, default=0.6); p.add_argument('--repeat', type=int, default=1); p.add_argument('--tag', default='f')
 p.add_argument('--model', default='/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); p.add_argument('--items', default='items/pilot118.json')
-p.add_argument('--keep', action='store_true', help='save per-position jsd')
+p.add_argument('--seqs', type=int, default=0); p.add_argument('--keep', action='store_true', help='save per-position jsd')
 a = p.parse_args()
 os.environ.setdefault('E111_LSTAR', '0')
 import torch, triton, triton.language as tl
@@ -249,7 +249,7 @@ for i in order:
 if cur: groups.append(cur)
 print(f'[fast128] traces {nT} tokens {sum(len(x) for x in full)} MML {MML} groups {[len(g) for g in groups]} kv {a.kv} state {a.state} C {a.C}', flush=True)
 patch_attention()
-llm = LLM(model=a.model, dtype='bfloat16', max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=max(len(g) for g in groups), max_num_batched_tokens=max(MML, a.gt),
+llm = LLM(model=a.model, dtype='bfloat16', max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=a.seqs or max(len(g) for g in groups), max_num_batched_tokens=max(MML, a.gt),
           enable_prefix_caching=False, enable_chunked_prefill=False, mamba_ssm_cache_dtype='float32', seed=0, limit_mm_per_prompt={'image': 0, 'video': 0},
           attention_backend='TRITON_ATTN', enforce_eager=True, additional_config={'gdn_prefill_backend': 'triton'})
 eng = llm.llm_engine

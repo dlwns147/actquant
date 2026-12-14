@@ -37,3 +37,5 @@
 {"run_id": "E-0128-p3d-abar", "exp": "E-0128", "event": "launch", "where": "gs15 container CPU", "cmd": "abar_p3d.py (A_log, dt_bias -> abar)", "eta": "done, seconds"}
 {"run_id": "E-0128-p3d-abar", "event": "end", "status": "ok", "note": "results in gs15 /SSD/actquant_rloop/E-0128/p3d/abar.npz"}
 {"run_id": "E-0128-p3d-dp", "event": "end", "status": "waiting_fast128", "note": "dpprop128.py selftest ok; gains / pairs / v1 costs need fast128 (p2 not passed) and p3b v1; 0 GPU-h so far"}
+{"run_id": "E-0128-p2-tok24c", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "tok_p2.sh 24 util 0.6 (util 0.7 + 262144 tokens: illegal address at profile run)", "eta": "~30 min"}
+{"run_id": "E-0128-p2-tok24d", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "tok_p2.sh 24 with --seqs 32 (dummy-run illegal address with 19 seqs)", "eta": "~30 min"}

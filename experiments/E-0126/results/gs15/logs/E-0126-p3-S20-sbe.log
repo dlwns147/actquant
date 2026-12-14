@@ -1,0 +1,20 @@
+START 1797264684 163f1ef530de GPUS=7
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:13,  5.79it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 156.43it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:01, 196.52it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 219.69it/s]Loading weights:  28%|██▊       | 120/426 [00:00<00:01, 230.45it/s]Loading weights:  35%|███▍      | 147/426 [00:00<00:01, 242.20it/s]Loading weights:  42%|████▏     | 179/426 [00:00<00:00, 262.72it/s]Loading weights:  48%|████▊     | 206/426 [00:00<00:00, 249.11it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 265.07it/s]Loading weights:  62%|██████▏   | 266/426 [00:01<00:00, 258.34it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 258.41it/s]Loading weights:  75%|███████▌  | 320/426 [00:01<00:00, 259.61it/s]Loading weights:  81%|████████▏ | 347/426 [00:01<00:00, 258.21it/s]Loading weights:  88%|████████▊ | 373/426 [00:01<00:00, 256.13it/s]Loading weights:  94%|█████████▎| 399/426 [00:01<00:00, 252.74it/s]Loading weights: 100%|█████████▉| 425/426 [00:01<00:00, 252.87it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 239.07it/s]
+[p98u-S20_sbe] MF 512 does not fit (per_row 180 MiB, free 75.1 GiB, scratch 1.03 GiB, fit 375) -> re-exec at MF 352
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0126/p3/code/run126.py", line 17, in <module>
+    runpy.run_path(_U, run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/SSD/actquant_rloop/work/e98u_code/code/run98u.py", line 73, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/run98u.py", line 49, in main
+    os.environ.update(E93_MF=str(mf), E98U_REEXEC=str(EF.MF)); os.execv(sys.executable, [sys.executable] + sys.argv)
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0126/p3/code/run126.py", line 13, in _execv_y
+    return _execv(path, [(_ME if (isinstance(a, str) and os.path.abspath(a) == _U) else a) for a in args])
+           ^^^^^^
+NameError: name '_execv' is not defined. Did you mean: '_execv_y'?
+EXIT 1 1797264698
