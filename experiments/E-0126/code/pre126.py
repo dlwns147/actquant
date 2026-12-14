@@ -12,7 +12,7 @@ import sched98t
 import state98f as SF
 import packed98 as P
 import engine98f as EF
-VJ = os.environ.get('E126_VJ', '0') == '1'; BP = os.environ.get('E126_BP', '0') == '1'; BPN = int(os.environ.get('E126_BPN', '8')); BPMAX = int(os.environ.get('E126_BPMAX', '16'))
+VJ = os.environ.get('E126_VJ', '1') == '1'; BP = os.environ.get('E126_BP', '1') == '1'; BPN = int(os.environ.get('E126_BPN', '8')); BPMAX = int(os.environ.get('E126_BPMAX', '16'))
 PRETEST = os.environ.get('E126_PRETEST', '0') == '1'
 _o = SF.FastStore.join
 _PL = {}
