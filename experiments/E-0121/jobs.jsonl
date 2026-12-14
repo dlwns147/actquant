@@ -58,3 +58,7 @@
 {"run_id": "d-acc-e118", "exp": "E-0121", "event": "end", "status": "done", "t": 1797254375, "why": "120/120 rows, 968 s engine; vs E-0118 pilot2 SPK_S20m128k0: 119/120 gen_ids bit-equal"}
 {"run_id": "d-acc-e118b", "exp": "E-0121", "event": "launch", "status": "running", "host": "gs15", "gpus": [1], "gpu_type": "RTX PRO 6000", "t": 1797254375, "cmd": "code/acc1d.sh e118b = repeat of d-acc-e118 (same settings), out acc1d/e118b"}
 {"run_id": "d-acc-e118b", "event": "eta", "eta": "2026-12-14T22:42"}
+{"run_id": "d-acc-dead520", "exp": "E-0121", "event": "end", "status": "done", "t": 1797254917, "why": "K3-S20@96 360/360 (grid1d cell), 2033 s engine; 3 reclaims / 543 rows; vs dead1200 360/360 gen_ids bit-equal; dec_unmapped 0"}
+{"run_id": "d-acc-dead1200", "exp": "E-0121", "event": "end", "status": "done", "t": 1797254917, "why": "reference, ROWS 1200, no reclaim (rows_hwm 962), 2048 s engine"}
+{"run_id": "p1d-grid", "exp": "E-0121", "event": "launch", "status": "running", "host": "gs15", "gpus": [2, 4], "gpu_type": "RTX PRO 6000", "t": 1797254917, "workers": "code/wk1d.sh dd2 (GPU 2), dd4 (GPU 4); dd1 (GPU 1) after d-acc-e118b", "cells": "code/cells1d.txt (20 S20/S30 cells, priority order; K3-S20@96 = d-acc-dead520), out grid1d, E121_S32_RECLAIM=dead E121_S32_OWNERCHK=1, budget guard 14 GPU-h incl. d-acc-*", "lines": "gs15 jobs_gs15.jsonl (d-* run ids)"}
+{"run_id": "p1d-grid", "event": "eta", "eta": "2026-12-15T04:30", "note": "~0.75 GPU-h per cell; the guard stops launching when the projection passes 14 GPU-h"}

@@ -1,4 +1,6 @@
-"""E-0121 p1 runner = COPY of E-0118 run118.py (same prompts, sampler, seeds 64000 + idx + k, engine settings, row fields) with the KV menu of
+"""E-0125 p1: COPY of E-0121 run121.py + env E125_FQ=1: state plans (--s32 <plan>) run on fq125 (in-place fake quant on vLLM's native fp32 state,
+fused decode kernel) instead of vllm111 codec store + s32_118 shadow; --state SPK with E125_FQ=1 needs --s32 <S-9 plan>. Everything else unchanged.
+E-0121 docstring: E-0121 p1 runner = COPY of E-0118 run118.py (same prompts, sampler, seeds 64000 + idx + k, engine settings, row fields) with the KV menu of
 D-097 and the joint plans: --kv PK | PK432 | K4 | K3 | K2 | MIX (--kvplan <json W [8][4][2]>) | REF2 | REF3 | REF4 (E-0113 uniform path) | NONE;
 --state fp32 | SPK (S-9, GGA@4+PW) | S20 | S30 | <name> (any GGA plan with fp32 heads via s32_118: --s32 <plan.pt> --state-bytes <plan bytes>).
 KV schedule + SnapKV-D fallback per (kv, state, M) from sched121 (bytes116 ledger); --mb 0 = no cap (lut None, nothing evicted).
@@ -41,13 +43,16 @@ import torch
 LUT = None
 if a.mb > 0 and SCH is not None:
     LUT = torch.tensor([SCH.Bb(P) if SCH.Bb(P) >= 128 else 128 for P in range(2048)], dtype=torch.int64, device='cuda')
-STATE = None if a.state == 'fp32' else 'SPK'
-if a.s32:
+FQ = os.environ.get('E125_FQ', '0') == '1'
+if FQ: assert a.s32, 'E125_FQ=1 needs the plan file (--s32)'
+STATE = None if (a.state == 'fp32' or FQ) else 'SPK'
+if a.s32 and not FQ:
     import s32_118; kd = f'{a.out}/e67_{os.path.basename(a.s32)[:-3]}'; os.makedirs(f'{kd}/results', exist_ok=True)
     s32_118.kernel_plan(a.s32, f'{kd}/results/gga_plan.pt'); vllm111.E67 = kd; s32_118.capture()
 import vllm121
 vllm121.install('M' if KV in ('MIX', 'K4', 'K3', 'K2') else KV, STATE, LUT, W=(SCH.W if KV in ('MIX', 'K4', 'K3', 'K2') else None))
-if a.s32: s32_118.install(a.s32)
+if a.s32 and FQ: import fq125; fq125.install(a.s32)
+elif a.s32: s32_118.install(a.s32)
 from vllm import LLM, SamplingParams
 from vllm.inputs import TokensPrompt
 from transformers import AutoTokenizer
@@ -121,7 +126,7 @@ print(f'[run121] {LBL} kv {KV} state {a.state} M {a.mb} sched {SCH.info() if SCH
 llm = LLM(model=a.model, dtype='bfloat16', max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=a.max_seqs, max_num_batched_tokens=MML,
           enable_prefix_caching=False, enable_chunked_prefill=False, mamba_ssm_cache_dtype='float32', seed=0, enable_trace_replay=bool(a.trace),
           limit_mm_per_prompt={'image': 0, 'video': 0}, attention_backend=a.attn, compilation_config={'cudagraph_mode': 'PIECEWISE'})
-if a.s32: __import__('s32_118').S['live'] = True
+if a.s32 and not FQ: __import__('s32_118').S['live'] = True
 eng = llm.llm_engine; byid = {}
 for n, j in enumerate(jobs):
     rq = f'e121t{n}' if a.trace else f'e121r{n}'
@@ -142,7 +147,7 @@ while done_n < len(jobs):
         g = list(o.outputs[0].token_ids); stop = bool(g) and g[-1] in (IM_END, tok.eos_token_id)
         pre = sum(1 for r in vllm111.PREEMPTED if r == o.request_id or r.startswith(rk + '-'))
         sim = SCH.simulate(len(ids), len(g)) if (SCH is not None and LUT is not None) else None
-        row = dict(exp='E-0121', engine='v121-fake', arm=LBL, kv=KV, state=a.state, kvplan=a.kvplan or None, s32=a.s32 or None, M=int(a.mb * 1e6), T=SCH.T if SCH else None,
+        row = dict(exp='E-0125', engine='v125-fq' if FQ else 'v121-fake', fq=FQ, arm=LBL, kv=KV, state=a.state, kvplan=a.kvplan or None, s32=a.s32 or None, M=int(a.mb * 1e6), T=SCH.T if SCH else None,
                    sim=sim, ran_on=torch.cuda.get_device_name(), contest='math', set=s_, id=x['id'], idx=x['idx'], k=k, seed=sp.seed, n_in=len(ids), n_tokens=len(g), n_gen=len(g),
                    cap=sp.max_tokens, hit_cap=not stop, finish=o.outputs[0].finish_reason, preempted=pre, t_done=round(time.time() - t0, 1), gen_ids=g,
                    text=tok.decode(g[:-1] if stop else g, skip_special_tokens=False), bench='math', gold=x['gold'], level=x['level'], subject=x['subject'], prompt_len=len(ids))
@@ -153,7 +158,7 @@ while done_n < len(jobs):
         print(f'[run121] {tlast - t0:.0f}s gen {gen} ({gen / (tlast - t0):.0f} tok/s) finished {done_n}/{len(jobs)} v111 {dict(vllm111.STATS)} e113 {__import__("vllm113").STATS} v121 {vllm121.STATS}', flush=True)
 sec = time.time() - t0
 rec = dict(arm=LBL, kv=KV, state=a.state, M=a.mb, finished=done_n, n=len(jobs), sec=sec, gen_tokens=sum(cur.values()), stats=dict(vllm111.STATS), e113=__import__('vllm113').STATS,
-           v121=vllm121.STATS, s32=__import__('s32_118').STATS if a.s32 else None, gpu=torch.cuda.get_device_name(), sched=SCH.info() if SCH else None)
+           v121=vllm121.STATS, s32=(__import__('s32_118').STATS if not FQ else None) if a.s32 else None, fq=__import__('fq125').STATS if FQ else None, fq_cfg={k: v for k, v in __import__('fq125').S.items() if k in ('nw', 'fast', 'fused')} if FQ else None, gpu=torch.cuda.get_device_name(), sched=SCH.info() if SCH else None)
 if a.trace:
     if a.teacher:
         assert bool(TT['seen'].all()), int((~TT['seen']).sum()); TT.pop('TRg', None); torch.save(dict(TT, prompt_len=PL), a.teacher)

@@ -1,4 +1,7 @@
-"""E-0118 p6: teacher-forced per-token JSD through the REAL cache path (run118's arms: PK schedule + SnapKV-D fallback at B_b, state plan
+"""E-0125 p1: COPY of E-0118 jsd118.py with (1) --kv PK | K3 (K3 = vllm121 static uniform 3-bit map + sched121, as run121 --kv K3), all arms
+through vllm121.install (= the E-0121 runner path); (2) env E125_FQ=1: the --s32 plan runs on fq125 instead of vllm111 codec + s32_118.
+(3) --items path. Everything else (forcing, logits hook, JSD math, outputs) unchanged.
+E-0118 docstring: E-0118 p6: teacher-forced per-token JSD through the REAL cache path (run118's arms: PK schedule + SnapKV-D fallback at B_b, state plan
 from token 0) along the A0 traces (bf16 KV + fp32 state, k 0, screening rows; p6/traces118p6.json).
 Forcing: vLLM 0.35 trace replay (LLM(enable_trace_replay=True), SamplingParams.trace_decode_token_ids = the A0 trace, ignore_eos,
   max_tokens = trace length): every generated position is a normal decode step of the arm's cache path; the sampled token is overwritten
@@ -22,27 +25,36 @@ p = argparse.ArgumentParser()
 p.add_argument('--arm', required=True, choices=['A0', 'PK', 'SPK', 'PKref']); p.add_argument('--mb', type=float, default=0); p.add_argument('--s32', default=''); p.add_argument('--sched-arm', default='')
 p.add_argument('--traces', required=True); p.add_argument('--teacher', action='store_true'); p.add_argument('--teacher-file', default=''); p.add_argument('--out', required=True)
 p.add_argument('--n', type=int, default=0); p.add_argument('--tmax', type=int, default=0); p.add_argument('--K', type=int, default=128)
-p.add_argument('--util', type=float, default=0.75); p.add_argument('--res', default='/SSD/actquant_rloop/E-0118/code/reservation.json')
+p.add_argument('--util', type=float, default=0.75); p.add_argument('--res', default='/SSD/actquant_rloop/E-0125/code/reservation.json')
+p.add_argument('--kv', default='PK', choices=['PK', 'K3']); p.add_argument('--items', default='/SSD/actquant_rloop/E-0118/items/pilot118.json')
 p.add_argument('--model', default='/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); p.add_argument('--attn', default='TRITON_ATTN')
 a = p.parse_args()
 assert a.teacher != bool(a.teacher_file)
 os.environ['E111_LSTAR'] = '0'
-import sched118
-SCH = None
+import sched121
+FQ = os.environ.get('E125_FQ', '0') == '1'
+SCH = None; SARM = a.sched_arm or ('SPK' if a.arm == 'SPK' else 'PK')
 if a.arm != 'A0':
-    SCH = sched118.Sched(json.load(open(a.res))['model'], a.sched_arm or ('SPK' if a.arm == 'SPK' else 'PK'), a.mb * 1e6)
-    os.environ['E111_PK'] = json.dumps(dict(bits=[8, 4, 2], T={str(l): SCH.T for l in range(8)}))
+    MODEL = json.load(open(a.res))['model']
+    if a.kv == 'PK':
+        SCH = sched121.Sched(MODEL, 'PK', SARM, a.mb * 1e6)
+        os.environ['E111_PK'] = json.dumps(dict(bits=[8, 4, 2], T={str(l): SCH.T for l in range(8)}))
+    else:
+        SCH = sched121.Sched(MODEL, 'static', SARM, a.mb * 1e6, W=sched121.uniform(3))
+    SCH.arm = SARM
 import vllm111
 if a.arm == 'A0': vllm111.install('A0')
 elif a.arm == 'PKref': vllm111.install('PK')
 import torch
 if a.arm in ('PK', 'SPK'):
     LUT = torch.tensor([SCH.Bb(P) if SCH.Bb(P) >= 128 else 128 for P in range(2048)], dtype=torch.int64, device='cuda')
-    if a.s32:
+    if a.s32 and not FQ:
         import s32_118; kd = f'{os.path.dirname(a.out)}/e67_{os.path.basename(a.out)[:-3]}'; os.makedirs(f'{kd}/results', exist_ok=True)
         s32_118.kernel_plan(a.s32, f'{kd}/results/gga_plan.pt'); vllm111.E67 = kd; s32_118.capture()
-    import vllm118; vllm118.install(a.arm, LUT)
-    if a.s32: s32_118.install(a.s32)
+    STATE = 'SPK' if (a.arm == 'SPK' and not FQ) else None
+    import vllm121; vllm121.install('PK' if a.kv == 'PK' else 'M', STATE, LUT, W=None if a.kv == 'PK' else SCH.W)
+    if a.s32 and FQ: import fq125; fq125.install(a.s32)
+    elif a.s32: s32_118.install(a.s32)
 from vllm import LLM, SamplingParams
 from vllm.inputs import TokensPrompt
 from transformers import AutoTokenizer
@@ -51,7 +63,7 @@ import vllm.v1.worker.gpu.sample.sampler as SM
 TR = json.load(open(a.traces))
 if a.n: TR = TR[:a.n]
 if a.tmax: TR = [dict(t, gen_ids=t['gen_ids'][:a.tmax]) for t in TR]
-items = {x['id']: x for x in json.load(open('/SSD/actquant_rloop/E-0118/items/pilot118.json'))}
+items = {x['id']: x for x in json.load(open(a.items))}
 tok = AutoTokenizer.from_pretrained(a.model)
 lens = [len(t['gen_ids']) for t in TR]; base = [0]
 for n_ in lens: base.append(base[-1] + n_)
@@ -118,11 +130,11 @@ for j, t in enumerate(TR):
                         trace_decode_token_ids=[int(g) for g in t['gen_ids']], extra_args=dict(p6_base=base[j], p6_len=lens[j]))
     jobs.append((j, ids, sp))
 MML = (max(len(ids) + sp.max_tokens for _, ids, sp in jobs) + 16 + 1023) // 1024 * 1024
-print(f'[jsd118] arm {a.arm} mb {a.mb} s32 {a.s32} sched {SCH.arm if SCH else None} T {SCH.T if SCH else None} teacher {a.teacher} traces {len(TR)} N {N} MML {MML}', flush=True)
+print(f'[jsd125] kv {a.kv} fq {FQ} arm {a.arm} mb {a.mb} s32 {a.s32} sched {SCH.arm if SCH else None} T {SCH.T if SCH else None} teacher {a.teacher} traces {len(TR)} N {N} MML {MML}', flush=True)
 llm = LLM(model=a.model, dtype='bfloat16', max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=max(len(jobs), 8), max_num_batched_tokens=MML,
           enable_prefix_caching=False, enable_chunked_prefill=False, mamba_ssm_cache_dtype='float32', seed=0, enable_trace_replay=True,
           limit_mm_per_prompt={'image': 0, 'video': 0}, attention_backend=a.attn, compilation_config={'cudagraph_mode': 'PIECEWISE'})
-if a.s32: __import__('s32_118').S['live'] = True
+if a.s32 and not FQ: __import__('s32_118').S['live'] = True
 H['live'] = True
 eng = llm.llm_engine; byid = {}
 for j, ids, sp in jobs:
@@ -146,8 +158,8 @@ c = CNT[:N].cpu(); bad = int((c != 1).sum())
 pre = len(vllm111.PREEMPTED)
 st = dict(arm=a.arm, mb=a.mb, s32_plan=a.s32 or None, sched_arm=SCH.arm if SCH else None, T=SCH.T if SCH else None, M=int(a.mb * 1e6), N=N, n=len(TR), sec=sec, calls=H['calls'],
           proc_sec=time.time() - T_PROC, count_not_one=bad, sink_writes=int(CNT[N]), token_mismatch=mism[:20], n_token_mismatch=len(mism), preempted=pre, gpu=torch.cuda.get_device_name(),
-          stats=dict(vllm111.STATS), e113=__import__('vllm113').STATS if a.arm in ('PK', 'SPK') else None, e118=__import__('vllm118').STATS if a.arm in ('PK', 'SPK') else None,
-          s32=__import__('s32_118').STATS if a.s32 else None, finish_sec=fin,
+          stats=dict(vllm111.STATS), e113=__import__('vllm113').STATS if a.arm in ('PK', 'SPK') else None, v121=__import__('vllm121').STATS if a.arm in ('PK', 'SPK') else None, kv=a.kv, fq=FQ, fq_stats=__import__('fq125').STATS if FQ else None,
+          s32=__import__('s32_118').STATS if (a.s32 and not FQ) else None, finish_sec=fin,
           reach={str(s): next((t for t, l in tl if l >= s), None) for s in (512, 2048, 4096, 8192)}, timeline=tl[::max(1, len(tl) // 4000)])
 if SCH is not None: st['sim'] = [SCH.simulate(t['n_in'], len(t['gen_ids'])) for t in TR]
 out = dict(ids=[t['id'] for t in TR], lens=lens, base=base, N=N, info=st)

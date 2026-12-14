@@ -165,4 +165,8 @@ for nm, pl in ((f'layer{J}', F.S['plan'][J]), ('all8', (torch.full((H,), 8), F.S
 ssm.copy_(x0)
 res['fused 24 layers plan (ms)'] = bench(lambda: [F.fused_decode(ssm, idx, jj, A_log, a, bb, dt_bias, q[0], k[0], v[0]) for jj in range(24)], 20)
 res['vllm 24 layers (ms)'] = 24 * bench(run_v)
+for dbg in (1, 2, 3):
+    F.S['dbg'] = dbg; F.S['plan'][300] = (torch.full((H,), 8), F.S['plan'][J][1]); F.S['lay'].pop(300, None); F.S['q'].pop(300, None); ssm.copy_(x0)
+    res[f'fused all8 dbg{dbg}'] = bench(lambda: F.fused_decode(ssm, idx, 300, A_log, a, bb, dt_bias, q[0], k[0], v[0]))
+F.S['dbg'] = 0
 print('[bench fused ms, N=%d]' % N, {kk: round(vv, 4) for kk, vv in res.items()}, 'num_warps', F.S['nw'], 'fast', F.S['fast'], flush=True)

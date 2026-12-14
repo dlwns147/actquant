@@ -32,7 +32,7 @@ from triton.language.extra import libdevice
 
 M_PW = 8
 STATS = dict(dec_launch=0, pre_launch=0, layers_c=0, heads_c=0, heads_16=0, heads_32=0)
-S = dict(plan=None, lay={}, q={}, cur=None, nw=int(os.environ.get('E125_NW', '16')), fast=os.environ.get('E125_FAST', '1') == '1',
+S = dict(plan=None, lay={}, q={}, cur=None, nw=int(os.environ.get('E125_NW', '8')), fast=os.environ.get('E125_FAST', '1') == '1',
          fused=os.environ.get('E125_FUSED', '1') == '1')
 
 
@@ -173,7 +173,7 @@ def _fq(SSM, s_n, s_h, IDX, HL, BL, WT, Qp, Kp, Vp, sq_n, sq_h, sk_n, sk_h, sv_n
 
 @triton.jit
 def _fdec(SSM, s_n, s_h, IDX, BW, WT, Qp, Kp, Vp, sq_n, sq_h, sk_n, sk_h, sv_n, sv_h, Gp, Bp, Op, QP, QPS, QV, QVS, scale,
-          H: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr, FAST: tl.constexpr):
+          H: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr, FAST: tl.constexpr, DBG: tl.constexpr = 0):
     """fused decode (E125_FUSED=1): ONE kernel per GDN layer for all rows x heads replaces vLLM's fused_sigmoid_gating_delta_rule_update:
     GDN step (S <- S e^g; delta = (v - S^T k) beta; S <- S + k delta^T; o = S^T q, q / k l2-normed (eps 1e-6), q scaled; index <= 0 ->
     zero initial state, no store, as vLLM's NULL_BLOCK_ID), then per head width: 32 store S, 16 store fp16(S), else the PW + GGA step of _fq
@@ -214,27 +214,23 @@ def _fdec(SSM, s_n, s_h, IDX, BW, WT, Qp, Kp, Vp, sq_n, sq_h, sk_n, sk_h, sv_n, 
         P = Pc.to(tl.float8e4nv, bitcast=True).to(tl.float32) * Ps[:, None]
         Vb = Vc.to(tl.float8e4nv, bitcast=True).to(tl.float32) * Vs[:, None]
         Ap = a * (P - bk[None, :] * tl.sum(k[None, :] * P, 1)[:, None])
-        Rc, Rs = _fp8(Ap, 1)                                                    # 2-D copy only for the queue shift below
-        ao = st - bk[:, None] * vnew[None, :]
-        dl = tl.zeros([V], tl.float32)
-        for j in tl.static_range(M):                                            # 1-D reloads (L1) instead of row extraction from 2-D tiles
-            qi = (slot * M + j) * H + h
-            p = tl.load(QP + qi * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qi)
-            vj = tl.load(QV + qi * V + vv).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qi)
-            apj = a * (p - bk * tl.sum(k * p, 0))
-            rcj, rsj = _fp8(apj, 0); rj = rcj.to(tl.float32) * rsj
-            dl = dl + tl.sum((rj - apj) * q, 0) * vj
-            ao = ao - apj[:, None] * vj[None, :]
-            if j == 0:
-                ao = ao + rj[:, None] * vj[None, :]
-        xs = _gga(ao, w, b, K, V, FAST)
-        for j in tl.static_range(1, M):
-            qi = (slot * M + j) * H + h
-            p = tl.load(QP + qi * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qi)
-            vj = tl.load(QV + qi * V + vv).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qi)
-            apj = a * (p - bk * tl.sum(k * p, 0))
-            rcj, rsj = _fp8(apj, 0)
-            xs = xs + (rcj.to(tl.float32) * rsj)[:, None] * vj[None, :]
+        Rc, Rs = _fp8(Ap, 1)
+        Rv = Rc.to(tl.float32) * Rs[:, None]
+        cj = tl.sum((Rv - Ap) * q[None, :], 1)
+        dl = tl.sum(cj[:, None] * Vb, 0)
+        ao = st
+        if (DBG != 2) and (DBG != 3):
+            for j in tl.static_range(M):
+                ao = ao - _row(Ap, jj, j)[:, None] * _row(Vb, jj, j)[None, :]
+            ao = ao - bk[:, None] * vnew[None, :]
+            ao = ao + _row(Rv, jj, 0)[:, None] * _row(Vb, jj, 0)[None, :]
+        if (DBG == 1) or (DBG == 3):
+            xs = ao
+        else:
+            xs = _gga(ao, w, b, K, V, FAST)
+        if (DBG != 2) and (DBG != 3):
+            for j in tl.static_range(1, M):
+                xs = xs + _row(Rv, jj, j)[:, None] * _row(Vb, jj, j)[None, :]
         pc, ps = _fp8(bk, 0)
         vc, vs = _fp8(vnew, 0)
         xs = xs + (pc.to(tl.float32) * ps)[:, None] * (vc.to(tl.float32) * vs)[None, :]
@@ -263,7 +259,7 @@ def fused_decode(ssm, idx, j, A_log, a, b, dt_bias, q, k, v):
     QP, QPS, QV, QVS = _queue(j, ssm)
     _fdec[(N * H,)](ssm, ssm.stride(0), ssm.stride(1), idx, L['BW'], L['WT'], q, k, v, q.stride(0), q.stride(1), k.stride(0), k.stride(1),
                     v.stride(0), v.stride(1), g, beta, o, QP, QPS, QV, QVS, K ** -0.5,
-                    H=H, REP=H // HK, K=K, V=V, M=M_PW, FAST=S['fast'], num_warps=S['nw'], enable_fp_fusion=False)
+                    H=H, REP=H // HK, K=K, V=V, M=M_PW, FAST=S['fast'], DBG=S.get('dbg', 0), num_warps=S['nw'], enable_fp_fusion=False)
     STATS['dec_launch'] += 1
     return o
 

@@ -6,7 +6,7 @@
 Free GPU = < 1 GiB used, no process, none of our jobs on it, allowed set 0 1 2 4 5 7 (3 and 6 are other users').   usage: python3 drive122b.py <TOTAL_GPU_H>"""
 import json, subprocess, sys, time
 X = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0122'; G = '/SSD/actquant_rloop/E-0122'
-SSH = ['ssh', '-n', '-F', '/login2-data/leesangjun/.ssh/origin.conf', 'gs02-gs15']; ALLOW = [7]; TOTAL = float(sys.argv[1])  # PI 12-14 21:5x: GPUs 1,2,4 go to E-0121 p1d
+SSH = ['ssh', '-n', '-F', '/login2-data/leesangjun/.ssh/origin.conf', 'gs02-gs15']; ALLOW = [2, 4]; TOTAL = float(sys.argv[1])  # PI 12-14 21:5x: GPUs 1,2,4 go to E-0121 p1d
 def ssh(c): return subprocess.run(SSH + [c], capture_output=True, text=True, timeout=180).stdout
 def ex(c): return ssh(f"docker exec aqrl_main bash -c 'cd {G} && {c}'")
 def state():
