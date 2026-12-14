@@ -25,3 +25,5 @@
 {"run_id": "E-0128-p2-dev4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "dev2_p2.sh: token-level tail W in {0,512,all} on sub8 vs decode ref8", "eta": "~15 min"}
 {"run_id": "E-0128-p2-dev5", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "dev2_p2.sh after fix (state row 0 = null slot bug)", "eta": "~15 min"}
 {"run_id": "E-0128-p2-fid64", "exp": "E-0128", "event": "note", "msg": "killed by me (pid 1256030): fast128 had a bug (fq125 kernels skip state row 0 = null slot); rerun after fix"}
+{"run_id": "E-0128-p2-nw4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "dev3_p2.sh 4 (token-level speed vs num_warps)", "eta": "~4 min"}
+{"run_id": "E-0128-p2-nw16", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "dev3_p2.sh 16", "eta": "~4 min"}
