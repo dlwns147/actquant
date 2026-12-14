@@ -1,0 +1,6 @@
+teacher {"N": 8192, "sec": 9.040595769882202, "proc_sec": 52.1283802986145, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "tail_mass_mean": 9.352037135837359e-05, "tail_mass_p99": 0.002145192141679907, "trace_tok_in_topK": 1.0, "trace_tok_rank_le20": 1.0, "trace_nll_mean": 0.19834531746791462, "reach": {"512": 4.591, "2048": null, "4096": null, "8192": null}}
+A0-as-student: max|JSD| 0.0 max|NLL + teacher tok_lp| 0.0 top1 1.0
+PK80.pt jsd_mean 6.463479756738264e-05 max 0.004175333438484072 nll_mean 0.19866539364432412 top1 0.9971923828125 sec 11.8 proc_sec 38.1 s32 None
+S20_80.pt jsd_mean 6.788208026945215e-05 max 0.00695653624404592 nll_mean 0.19846894066473048 top1 0.9971923828125 sec 33.9 proc_sec 62.4 s32 {'pre_rows': 8, 'dec_calls': 11253, 'dec_rows': 90024, 'check_ok': 0, 'check_fail': 0, 'max_abs_diff': 0.0, 'inputs_changed_by_codec': 0}
+SPK80.pt jsd_mean 0.0016217025089130365 max 0.40885627362992233 nll_mean 0.20494199551951936 top1 0.981201171875 sec 27.2 proc_sec 52.2 s32 None
+CHECK PASS

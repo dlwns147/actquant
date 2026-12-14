@@ -1,0 +1,4 @@
+  File "/SSD/actquant_rloop/E-0118/code/jsd118.py", line 150
+    s32=__import__('s32_118').STATS if a.s32 else None, finish_sec=fin,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: keyword argument repeated: s32

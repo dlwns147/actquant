@@ -1,0 +1,4 @@
+pair ALL32f_m128.pt PK_m128.pt max|dJSD| 0.0 positions > tol 0 / 993276 max|dNLL| 0.0 bit-equal JSD True jsd means 0.0021403236504582133 0.0021403236504582133
+CHECK PASS
+pair PKref_m192.pt PK_m192.pt max|dJSD| 0.0 positions > tol 0 / 993276 max|dNLL| 0.0 bit-equal JSD True jsd means 9.73444495572963e-05 9.73444495572963e-05
+CHECK PASS
