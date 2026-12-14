@@ -1,0 +1,2122 @@
+{
+ "PK@112": {
+  "info": {
+   "arm": "PK",
+   "M": 112000000,
+   "fixed": 51511296,
+   "kv_budget": 57342976,
+   "T": [
+    1664,
+    2816,
+    5504
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 10496
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 7070,
+    "feasible": true,
+    "ok": true,
+    "peak": 111999200,
+    "first_evict_step": 7198
+   },
+   {
+    "P": 128,
+    "Bb": 7007,
+    "feasible": true,
+    "ok": true,
+    "peak": 111999264,
+    "first_evict_step": 7135
+   },
+   {
+    "P": 256,
+    "Bb": 6881,
+    "feasible": true,
+    "ok": true,
+    "peak": 111999392,
+    "first_evict_step": 7009
+   },
+   {
+    "P": 400,
+    "Bb": 6739,
+    "feasible": true,
+    "ok": true,
+    "peak": 111999008,
+    "first_evict_step": 6867
+   }
+  ]
+ },
+ "SPK@112": {
+  "info": {
+   "arm": "SPK",
+   "M": 112000000,
+   "fixed": 12430336,
+   "kv_budget": 96423936,
+   "T": [
+    2816,
+    5120,
+    10112
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 19072
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 12863,
+    "feasible": true,
+    "ok": true,
+    "peak": 111695136,
+    "first_evict_step": 12991
+   },
+   {
+    "P": 128,
+    "Bb": 12799,
+    "feasible": true,
+    "ok": true,
+    "peak": 111693088,
+    "first_evict_step": 12927
+   },
+   {
+    "P": 256,
+    "Bb": 12671,
+    "feasible": true,
+    "ok": true,
+    "peak": 111688992,
+    "first_evict_step": 12799
+   },
+   {
+    "P": 400,
+    "Bb": 12527,
+    "feasible": true,
+    "ok": true,
+    "peak": 111684384,
+    "first_evict_step": 12655
+   }
+  ]
+ },
+ "S15@112": {
+  "info": {
+   "arm": "S15",
+   "M": 112000000,
+   "fixed": 18342240,
+   "kv_budget": 90512032,
+   "T": [
+    2688,
+    4736,
+    9344
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 17792
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 11967,
+    "feasible": true,
+    "ok": true,
+    "peak": 111585920,
+    "first_evict_step": 12095
+   },
+   {
+    "P": 128,
+    "Bb": 11903,
+    "feasible": true,
+    "ok": true,
+    "peak": 111583872,
+    "first_evict_step": 12031
+   },
+   {
+    "P": 256,
+    "Bb": 11775,
+    "feasible": true,
+    "ok": true,
+    "peak": 111579776,
+    "first_evict_step": 11903
+   },
+   {
+    "P": 400,
+    "Bb": 11631,
+    "feasible": true,
+    "ok": true,
+    "peak": 111575168,
+    "first_evict_step": 11759
+   }
+  ]
+ },
+ "S20@112": {
+  "info": {
+   "arm": "S20",
+   "M": 112000000,
+   "fixed": 23342176,
+   "kv_budget": 85512096,
+   "T": [
+    2560,
+    4480,
+    8832
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 16640
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 11199,
+    "feasible": true,
+    "ok": true,
+    "peak": 111424896,
+    "first_evict_step": 11327
+   },
+   {
+    "P": 128,
+    "Bb": 11135,
+    "feasible": true,
+    "ok": true,
+    "peak": 111422848,
+    "first_evict_step": 11263
+   },
+   {
+    "P": 256,
+    "Bb": 11007,
+    "feasible": true,
+    "ok": true,
+    "peak": 111418752,
+    "first_evict_step": 11135
+   },
+   {
+    "P": 400,
+    "Bb": 10863,
+    "feasible": true,
+    "ok": true,
+    "peak": 111414144,
+    "first_evict_step": 10991
+   }
+  ]
+ },
+ "S25@112": {
+  "info": {
+   "arm": "S25",
+   "M": 112000000,
+   "fixed": 28340320,
+   "kv_budget": 80513952,
+   "T": [
+    2432,
+    4224,
+    8192
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 15616
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 10501,
+    "feasible": true,
+    "ok": true,
+    "peak": 111999744,
+    "first_evict_step": 10629
+   },
+   {
+    "P": 128,
+    "Bb": 10438,
+    "feasible": true,
+    "ok": true,
+    "peak": 111999808,
+    "first_evict_step": 10566
+   },
+   {
+    "P": 256,
+    "Bb": 10312,
+    "feasible": true,
+    "ok": true,
+    "peak": 111999936,
+    "first_evict_step": 10440
+   },
+   {
+    "P": 400,
+    "Bb": 10170,
+    "feasible": true,
+    "ok": true,
+    "peak": 111999552,
+    "first_evict_step": 10298
+   }
+  ]
+ },
+ "S30@112": {
+  "info": {
+   "arm": "S30",
+   "M": 112000000,
+   "fixed": 33341024,
+   "kv_budget": 75513248,
+   "T": [
+    2304,
+    3968,
+    7680
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 14464
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 9791,
+    "feasible": true,
+    "ok": true,
+    "peak": 111961984,
+    "first_evict_step": 9919
+   },
+   {
+    "P": 128,
+    "Bb": 9727,
+    "feasible": true,
+    "ok": true,
+    "peak": 111959936,
+    "first_evict_step": 9855
+   },
+   {
+    "P": 256,
+    "Bb": 9599,
+    "feasible": true,
+    "ok": true,
+    "peak": 111955840,
+    "first_evict_step": 9727
+   },
+   {
+    "P": 400,
+    "Bb": 9455,
+    "feasible": true,
+    "ok": true,
+    "peak": 111951232,
+    "first_evict_step": 9583
+   }
+  ]
+ },
+ "S40@112": {
+  "info": {
+   "arm": "S40",
+   "M": 112000000,
+   "fixed": 43340896,
+   "kv_budget": 65513376,
+   "T": [
+    1920,
+    3328,
+    6528
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 12288
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 8255,
+    "feasible": true,
+    "ok": true,
+    "peak": 111639936,
+    "first_evict_step": 8383
+   },
+   {
+    "P": 128,
+    "Bb": 8191,
+    "feasible": true,
+    "ok": true,
+    "peak": 111637888,
+    "first_evict_step": 8319
+   },
+   {
+    "P": 256,
+    "Bb": 8063,
+    "feasible": true,
+    "ok": true,
+    "peak": 111633792,
+    "first_evict_step": 8191
+   },
+   {
+    "P": 400,
+    "Bb": 7919,
+    "feasible": true,
+    "ok": true,
+    "peak": 111629184,
+    "first_evict_step": 8047
+   }
+  ]
+ },
+ "S50@112": {
+  "info": {
+   "arm": "S50",
+   "M": 112000000,
+   "fixed": 53330016,
+   "kv_budget": 55524256,
+   "T": [
+    1664,
+    2688,
+    5376
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 10112
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 6767,
+    "feasible": true,
+    "ok": true,
+    "peak": 111998336,
+    "first_evict_step": 6895
+   },
+   {
+    "P": 128,
+    "Bb": 6704,
+    "feasible": true,
+    "ok": true,
+    "peak": 111998400,
+    "first_evict_step": 6832
+   },
+   {
+    "P": 256,
+    "Bb": 6578,
+    "feasible": true,
+    "ok": true,
+    "peak": 111998528,
+    "first_evict_step": 6706
+   },
+   {
+    "P": 400,
+    "Bb": 6436,
+    "feasible": true,
+    "ok": true,
+    "peak": 111998144,
+    "first_evict_step": 6564
+   }
+  ]
+ },
+ "PK@128": {
+  "info": {
+   "arm": "PK",
+   "M": 128000000,
+   "fixed": 51511296,
+   "kv_budget": 73342976,
+   "T": [
+    2176,
+    3840,
+    7424
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 14080
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 9407,
+    "feasible": true,
+    "ok": true,
+    "peak": 127551776,
+    "first_evict_step": 9535
+   },
+   {
+    "P": 128,
+    "Bb": 9343,
+    "feasible": true,
+    "ok": true,
+    "peak": 127549728,
+    "first_evict_step": 9471
+   },
+   {
+    "P": 256,
+    "Bb": 9215,
+    "feasible": true,
+    "ok": true,
+    "peak": 127545632,
+    "first_evict_step": 9343
+   },
+   {
+    "P": 400,
+    "Bb": 9071,
+    "feasible": true,
+    "ok": true,
+    "peak": 127541024,
+    "first_evict_step": 9199
+   }
+  ]
+ },
+ "SPK@128": {
+  "info": {
+   "arm": "SPK",
+   "M": 128000000,
+   "fixed": 12430336,
+   "kv_budget": 112423936,
+   "T": [
+    3328,
+    6144,
+    11904
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 22528
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 15276,
+    "feasible": true,
+    "ok": true,
+    "peak": 127998048,
+    "first_evict_step": 15404
+   },
+   {
+    "P": 128,
+    "Bb": 15213,
+    "feasible": true,
+    "ok": true,
+    "peak": 127998112,
+    "first_evict_step": 15341
+   },
+   {
+    "P": 256,
+    "Bb": 15087,
+    "feasible": true,
+    "ok": true,
+    "peak": 127998240,
+    "first_evict_step": 15215
+   },
+   {
+    "P": 400,
+    "Bb": 14946,
+    "feasible": true,
+    "ok": true,
+    "peak": 127999968,
+    "first_evict_step": 15074
+   }
+  ]
+ },
+ "S15@128": {
+  "info": {
+   "arm": "S15",
+   "M": 128000000,
+   "fixed": 18342240,
+   "kv_budget": 106512032,
+   "T": [
+    3200,
+    5760,
+    11264
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 21248
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 14399,
+    "feasible": true,
+    "ok": true,
+    "peak": 127928960,
+    "first_evict_step": 14527
+   },
+   {
+    "P": 128,
+    "Bb": 14335,
+    "feasible": true,
+    "ok": true,
+    "peak": 127926912,
+    "first_evict_step": 14463
+   },
+   {
+    "P": 256,
+    "Bb": 14207,
+    "feasible": true,
+    "ok": true,
+    "peak": 127922816,
+    "first_evict_step": 14335
+   },
+   {
+    "P": 400,
+    "Bb": 14063,
+    "feasible": true,
+    "ok": true,
+    "peak": 127918208,
+    "first_evict_step": 14191
+   }
+  ]
+ },
+ "S20@128": {
+  "info": {
+   "arm": "S20",
+   "M": 128000000,
+   "fixed": 23342176,
+   "kv_budget": 101512096,
+   "T": [
+    3072,
+    5504,
+    10624
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 20096
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 13631,
+    "feasible": true,
+    "ok": true,
+    "peak": 127767936,
+    "first_evict_step": 13759
+   },
+   {
+    "P": 128,
+    "Bb": 13567,
+    "feasible": true,
+    "ok": true,
+    "peak": 127765888,
+    "first_evict_step": 13695
+   },
+   {
+    "P": 256,
+    "Bb": 13439,
+    "feasible": true,
+    "ok": true,
+    "peak": 127761792,
+    "first_evict_step": 13567
+   },
+   {
+    "P": 400,
+    "Bb": 13295,
+    "feasible": true,
+    "ok": true,
+    "peak": 127757184,
+    "first_evict_step": 13423
+   }
+  ]
+ },
+ "S25@128": {
+  "info": {
+   "arm": "S25",
+   "M": 128000000,
+   "fixed": 28340320,
+   "kv_budget": 96513952,
+   "T": [
+    2944,
+    5120,
+    10112
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 19072
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 12863,
+    "feasible": true,
+    "ok": true,
+    "peak": 127605120,
+    "first_evict_step": 12991
+   },
+   {
+    "P": 128,
+    "Bb": 12799,
+    "feasible": true,
+    "ok": true,
+    "peak": 127603072,
+    "first_evict_step": 12927
+   },
+   {
+    "P": 256,
+    "Bb": 12671,
+    "feasible": true,
+    "ok": true,
+    "peak": 127598976,
+    "first_evict_step": 12799
+   },
+   {
+    "P": 400,
+    "Bb": 12527,
+    "feasible": true,
+    "ok": true,
+    "peak": 127594368,
+    "first_evict_step": 12655
+   }
+  ]
+ },
+ "S30@128": {
+  "info": {
+   "arm": "S30",
+   "M": 128000000,
+   "fixed": 33341024,
+   "kv_budget": 91513248,
+   "T": [
+    2688,
+    4864,
+    9472
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 17920
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 12095,
+    "feasible": true,
+    "ok": true,
+    "peak": 127444864,
+    "first_evict_step": 12223
+   },
+   {
+    "P": 128,
+    "Bb": 12031,
+    "feasible": true,
+    "ok": true,
+    "peak": 127442816,
+    "first_evict_step": 12159
+   },
+   {
+    "P": 256,
+    "Bb": 11903,
+    "feasible": true,
+    "ok": true,
+    "peak": 127438720,
+    "first_evict_step": 12031
+   },
+   {
+    "P": 400,
+    "Bb": 11759,
+    "feasible": true,
+    "ok": true,
+    "peak": 127434112,
+    "first_evict_step": 11887
+   }
+  ]
+ },
+ "S40@128": {
+  "info": {
+   "arm": "S40",
+   "M": 128000000,
+   "fixed": 43340896,
+   "kv_budget": 81513376,
+   "T": [
+    2432,
+    4224,
+    8320
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 15744
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 10687,
+    "feasible": true,
+    "ok": true,
+    "peak": 127982976,
+    "first_evict_step": 10815
+   },
+   {
+    "P": 128,
+    "Bb": 10623,
+    "feasible": true,
+    "ok": true,
+    "peak": 127980928,
+    "first_evict_step": 10751
+   },
+   {
+    "P": 256,
+    "Bb": 10495,
+    "feasible": true,
+    "ok": true,
+    "peak": 127976832,
+    "first_evict_step": 10623
+   },
+   {
+    "P": 400,
+    "Bb": 10351,
+    "feasible": true,
+    "ok": true,
+    "peak": 127972224,
+    "first_evict_step": 10479
+   }
+  ]
+ },
+ "S50@128": {
+  "info": {
+   "arm": "S50",
+   "M": 128000000,
+   "fixed": 53330016,
+   "kv_budget": 71524256,
+   "T": [
+    2176,
+    3712,
+    7168
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 13696
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 9151,
+    "feasible": true,
+    "ok": true,
+    "peak": 127650176,
+    "first_evict_step": 9279
+   },
+   {
+    "P": 128,
+    "Bb": 9087,
+    "feasible": true,
+    "ok": true,
+    "peak": 127648128,
+    "first_evict_step": 9215
+   },
+   {
+    "P": 256,
+    "Bb": 8959,
+    "feasible": true,
+    "ok": true,
+    "peak": 127644032,
+    "first_evict_step": 9087
+   },
+   {
+    "P": 400,
+    "Bb": 8815,
+    "feasible": true,
+    "ok": true,
+    "peak": 127639424,
+    "first_evict_step": 8943
+   }
+  ]
+ },
+ "PK@144": {
+  "info": {
+   "arm": "PK",
+   "M": 144000000,
+   "fixed": 51511296,
+   "kv_budget": 89342976,
+   "T": [
+    2688,
+    4736,
+    9216
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 17536
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 11839,
+    "feasible": true,
+    "ok": true,
+    "peak": 143894816,
+    "first_evict_step": 11967
+   },
+   {
+    "P": 128,
+    "Bb": 11775,
+    "feasible": true,
+    "ok": true,
+    "peak": 143892768,
+    "first_evict_step": 11903
+   },
+   {
+    "P": 256,
+    "Bb": 11647,
+    "feasible": true,
+    "ok": true,
+    "peak": 143888672,
+    "first_evict_step": 11775
+   },
+   {
+    "P": 400,
+    "Bb": 11503,
+    "feasible": true,
+    "ok": true,
+    "peak": 143884064,
+    "first_evict_step": 11631
+   }
+  ]
+ },
+ "SPK@144": {
+  "info": {
+   "arm": "SPK",
+   "M": 144000000,
+   "fixed": 12430336,
+   "kv_budget": 128423936,
+   "T": [
+    3840,
+    7040,
+    13696
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 25984
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 17599,
+    "feasible": true,
+    "ok": true,
+    "peak": 142126400,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 17535,
+    "feasible": true,
+    "ok": true,
+    "peak": 142126400,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 17407,
+    "feasible": true,
+    "ok": true,
+    "peak": 142126400,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 17263,
+    "feasible": true,
+    "ok": true,
+    "peak": 142126400,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S15@144": {
+  "info": {
+   "arm": "S15",
+   "M": 144000000,
+   "fixed": 18342240,
+   "kv_budget": 122512032,
+   "T": [
+    3712,
+    6656,
+    13056
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 24704
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 16703,
+    "feasible": true,
+    "ok": true,
+    "peak": 142467744,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 16639,
+    "feasible": true,
+    "ok": true,
+    "peak": 142467744,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 16513,
+    "feasible": true,
+    "ok": true,
+    "peak": 142467744,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 16371,
+    "feasible": true,
+    "ok": true,
+    "peak": 142467744,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S20@144": {
+  "info": {
+   "arm": "S20",
+   "M": 144000000,
+   "fixed": 23342176,
+   "kv_budget": 117512096,
+   "T": [
+    3584,
+    6400,
+    12416
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 23680
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 16010,
+    "feasible": true,
+    "ok": true,
+    "peak": 143999040,
+    "first_evict_step": 16138
+   },
+   {
+    "P": 128,
+    "Bb": 15947,
+    "feasible": true,
+    "ok": true,
+    "peak": 143999104,
+    "first_evict_step": 16075
+   },
+   {
+    "P": 256,
+    "Bb": 15821,
+    "feasible": true,
+    "ok": true,
+    "peak": 143999232,
+    "first_evict_step": 15949
+   },
+   {
+    "P": 400,
+    "Bb": 15679,
+    "feasible": true,
+    "ok": true,
+    "peak": 143998848,
+    "first_evict_step": 15807
+   }
+  ]
+ },
+ "S25@144": {
+  "info": {
+   "arm": "S25",
+   "M": 144000000,
+   "fixed": 28340320,
+   "kv_budget": 112513952,
+   "T": [
+    3328,
+    6144,
+    11904
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 22528
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 15295,
+    "feasible": true,
+    "ok": true,
+    "peak": 143948160,
+    "first_evict_step": 15423
+   },
+   {
+    "P": 128,
+    "Bb": 15231,
+    "feasible": true,
+    "ok": true,
+    "peak": 143946112,
+    "first_evict_step": 15359
+   },
+   {
+    "P": 256,
+    "Bb": 15103,
+    "feasible": true,
+    "ok": true,
+    "peak": 143942016,
+    "first_evict_step": 15231
+   },
+   {
+    "P": 400,
+    "Bb": 14959,
+    "feasible": true,
+    "ok": true,
+    "peak": 143937408,
+    "first_evict_step": 15087
+   }
+  ]
+ },
+ "S30@144": {
+  "info": {
+   "arm": "S30",
+   "M": 144000000,
+   "fixed": 33341024,
+   "kv_budget": 107513248,
+   "T": [
+    3200,
+    5760,
+    11264
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 21504
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 14527,
+    "feasible": true,
+    "ok": true,
+    "peak": 143787904,
+    "first_evict_step": 14655
+   },
+   {
+    "P": 128,
+    "Bb": 14463,
+    "feasible": true,
+    "ok": true,
+    "peak": 143785856,
+    "first_evict_step": 14591
+   },
+   {
+    "P": 256,
+    "Bb": 14335,
+    "feasible": true,
+    "ok": true,
+    "peak": 143781760,
+    "first_evict_step": 14463
+   },
+   {
+    "P": 400,
+    "Bb": 14191,
+    "feasible": true,
+    "ok": true,
+    "peak": 143777152,
+    "first_evict_step": 14319
+   }
+  ]
+ },
+ "S40@144": {
+  "info": {
+   "arm": "S40",
+   "M": 144000000,
+   "fixed": 43340896,
+   "kv_budget": 97513376,
+   "T": [
+    2944,
+    5248,
+    10112
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 19328
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 12991,
+    "feasible": true,
+    "ok": true,
+    "peak": 143465856,
+    "first_evict_step": 13119
+   },
+   {
+    "P": 128,
+    "Bb": 12927,
+    "feasible": true,
+    "ok": true,
+    "peak": 143463808,
+    "first_evict_step": 13055
+   },
+   {
+    "P": 256,
+    "Bb": 12799,
+    "feasible": true,
+    "ok": true,
+    "peak": 143459712,
+    "first_evict_step": 12927
+   },
+   {
+    "P": 400,
+    "Bb": 12655,
+    "feasible": true,
+    "ok": true,
+    "peak": 143455104,
+    "first_evict_step": 12783
+   }
+  ]
+ },
+ "S50@144": {
+  "info": {
+   "arm": "S50",
+   "M": 144000000,
+   "fixed": 53330016,
+   "kv_budget": 87524256,
+   "T": [
+    2560,
+    4608,
+    9088
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 17152
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 11583,
+    "feasible": true,
+    "ok": true,
+    "peak": 143993216,
+    "first_evict_step": 11711
+   },
+   {
+    "P": 128,
+    "Bb": 11519,
+    "feasible": true,
+    "ok": true,
+    "peak": 143991168,
+    "first_evict_step": 11647
+   },
+   {
+    "P": 256,
+    "Bb": 11391,
+    "feasible": true,
+    "ok": true,
+    "peak": 143987072,
+    "first_evict_step": 11519
+   },
+   {
+    "P": 400,
+    "Bb": 11247,
+    "feasible": true,
+    "ok": true,
+    "peak": 143982464,
+    "first_evict_step": 11375
+   }
+  ]
+ },
+ "PK@160": {
+  "info": {
+   "arm": "PK",
+   "M": 160000000,
+   "fixed": 51511296,
+   "kv_budget": 105342976,
+   "T": [
+    3200,
+    5632,
+    11136
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 20992
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 14158,
+    "feasible": true,
+    "ok": true,
+    "peak": 159999200,
+    "first_evict_step": 14286
+   },
+   {
+    "P": 128,
+    "Bb": 14095,
+    "feasible": true,
+    "ok": true,
+    "peak": 159999264,
+    "first_evict_step": 14223
+   },
+   {
+    "P": 256,
+    "Bb": 13969,
+    "feasible": true,
+    "ok": true,
+    "peak": 159999392,
+    "first_evict_step": 14097
+   },
+   {
+    "P": 400,
+    "Bb": 13827,
+    "feasible": true,
+    "ok": true,
+    "peak": 159999008,
+    "first_evict_step": 13955
+   }
+  ]
+ },
+ "SPK@160": {
+  "info": {
+   "arm": "SPK",
+   "M": 160000000,
+   "fixed": 12430336,
+   "kv_budget": 144423936,
+   "T": [
+    4352,
+    7936,
+    15616
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 29440
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 20031,
+    "feasible": true,
+    "ok": true,
+    "peak": 158838080,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 19967,
+    "feasible": true,
+    "ok": true,
+    "peak": 158838080,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 19839,
+    "feasible": true,
+    "ok": true,
+    "peak": 158838080,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 19695,
+    "feasible": true,
+    "ok": true,
+    "peak": 158838080,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S15@160": {
+  "info": {
+   "arm": "S15",
+   "M": 160000000,
+   "fixed": 18342240,
+   "kv_budget": 138512032,
+   "T": [
+    4224,
+    7680,
+    14848
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 28160
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 19135,
+    "feasible": true,
+    "ok": true,
+    "peak": 158851424,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 19071,
+    "feasible": true,
+    "ok": true,
+    "peak": 158851424,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 18943,
+    "feasible": true,
+    "ok": true,
+    "peak": 158851424,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 18799,
+    "feasible": true,
+    "ok": true,
+    "peak": 158851424,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S20@160": {
+  "info": {
+   "arm": "S20",
+   "M": 160000000,
+   "fixed": 23342176,
+   "kv_budget": 133512096,
+   "T": [
+    3968,
+    7296,
+    14336
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 27136
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 18367,
+    "feasible": true,
+    "ok": true,
+    "peak": 158608800,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 18303,
+    "feasible": true,
+    "ok": true,
+    "peak": 158608800,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 18175,
+    "feasible": true,
+    "ok": true,
+    "peak": 158608800,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 18031,
+    "feasible": true,
+    "ok": true,
+    "peak": 158608800,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S25@160": {
+  "info": {
+   "arm": "S25",
+   "M": 160000000,
+   "fixed": 28340320,
+   "kv_budget": 128513952,
+   "T": [
+    3840,
+    7040,
+    13696
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 25984
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 17599,
+    "feasible": true,
+    "ok": true,
+    "peak": 158036384,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 17535,
+    "feasible": true,
+    "ok": true,
+    "peak": 158036384,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 17407,
+    "feasible": true,
+    "ok": true,
+    "peak": 158036384,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 17263,
+    "feasible": true,
+    "ok": true,
+    "peak": 158036384,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S30@160": {
+  "info": {
+   "arm": "S30",
+   "M": 160000000,
+   "fixed": 33341024,
+   "kv_budget": 123513248,
+   "T": [
+    3712,
+    6784,
+    13184
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 24960
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 16897,
+    "feasible": true,
+    "ok": true,
+    "peak": 158580640,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 16833,
+    "feasible": true,
+    "ok": true,
+    "peak": 158580640,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 16707,
+    "feasible": true,
+    "ok": true,
+    "peak": 158580640,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 16566,
+    "feasible": true,
+    "ok": true,
+    "peak": 158580640,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S40@160": {
+  "info": {
+   "arm": "S40",
+   "M": 160000000,
+   "fixed": 43340896,
+   "kv_budget": 113513376,
+   "T": [
+    3456,
+    6144,
+    12032
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 22784
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 15423,
+    "feasible": true,
+    "ok": true,
+    "peak": 159808896,
+    "first_evict_step": 15551
+   },
+   {
+    "P": 128,
+    "Bb": 15359,
+    "feasible": true,
+    "ok": true,
+    "peak": 159806848,
+    "first_evict_step": 15487
+   },
+   {
+    "P": 256,
+    "Bb": 15231,
+    "feasible": true,
+    "ok": true,
+    "peak": 159802752,
+    "first_evict_step": 15359
+   },
+   {
+    "P": 400,
+    "Bb": 15087,
+    "feasible": true,
+    "ok": true,
+    "peak": 159798144,
+    "first_evict_step": 15215
+   }
+  ]
+ },
+ "S50@160": {
+  "info": {
+   "arm": "S50",
+   "M": 160000000,
+   "fixed": 53330016,
+   "kv_budget": 103524256,
+   "T": [
+    3072,
+    5504,
+    10880
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 20608
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 13887,
+    "feasible": true,
+    "ok": true,
+    "peak": 159476096,
+    "first_evict_step": 14015
+   },
+   {
+    "P": 128,
+    "Bb": 13823,
+    "feasible": true,
+    "ok": true,
+    "peak": 159474048,
+    "first_evict_step": 13951
+   },
+   {
+    "P": 256,
+    "Bb": 13695,
+    "feasible": true,
+    "ok": true,
+    "peak": 159469952,
+    "first_evict_step": 13823
+   },
+   {
+    "P": 400,
+    "Bb": 13551,
+    "feasible": true,
+    "ok": true,
+    "peak": 159465344,
+    "first_evict_step": 13679
+   }
+  ]
+ },
+ "PK@192": {
+  "info": {
+   "arm": "PK",
+   "M": 192000000,
+   "fixed": 51511296,
+   "kv_budget": 137342976,
+   "T": [
+    4096,
+    7552,
+    14720
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 27904
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 18976,
+    "feasible": true,
+    "ok": true,
+    "peak": 190120256,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 18913,
+    "feasible": true,
+    "ok": true,
+    "peak": 190120256,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 18787,
+    "feasible": true,
+    "ok": true,
+    "peak": 190120256,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 18645,
+    "feasible": true,
+    "ok": true,
+    "peak": 190120256,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "SPK@192": {
+  "info": {
+   "arm": "SPK",
+   "M": 192000000,
+   "fixed": 12430336,
+   "kv_budget": 176423936,
+   "T": [
+    5376,
+    9856,
+    19200
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 36352
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 24767,
+    "feasible": true,
+    "ok": true,
+    "peak": 190688256,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 24703,
+    "feasible": true,
+    "ok": true,
+    "peak": 190688256,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 24575,
+    "feasible": true,
+    "ok": true,
+    "peak": 190688256,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 24431,
+    "feasible": true,
+    "ok": true,
+    "peak": 190688256,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S15@192": {
+  "info": {
+   "arm": "S15",
+   "M": 192000000,
+   "fixed": 18342240,
+   "kv_budget": 170512032,
+   "T": [
+    5120,
+    9472,
+    18560
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 35072
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 23871,
+    "feasible": true,
+    "ok": true,
+    "peak": 188867232,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 23807,
+    "feasible": true,
+    "ok": true,
+    "peak": 188867232,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 23679,
+    "feasible": true,
+    "ok": true,
+    "peak": 188867232,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 23535,
+    "feasible": true,
+    "ok": true,
+    "peak": 188867232,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S20@192": {
+  "info": {
+   "arm": "S20",
+   "M": 192000000,
+   "fixed": 23342176,
+   "kv_budget": 165512096,
+   "T": [
+    4992,
+    9216,
+    18048
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 34048
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 23103,
+    "feasible": true,
+    "ok": true,
+    "peak": 189541792,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 23039,
+    "feasible": true,
+    "ok": true,
+    "peak": 189541792,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 22911,
+    "feasible": true,
+    "ok": true,
+    "peak": 189541792,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 22767,
+    "feasible": true,
+    "ok": true,
+    "peak": 189541792,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S25@192": {
+  "info": {
+   "arm": "S25",
+   "M": 192000000,
+   "fixed": 28340320,
+   "kv_budget": 160513952,
+   "T": [
+    4864,
+    8960,
+    17408
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 32896
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 22407,
+    "feasible": true,
+    "ok": true,
+    "peak": 190214560,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 22344,
+    "feasible": true,
+    "ok": true,
+    "peak": 190214560,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 22218,
+    "feasible": true,
+    "ok": true,
+    "peak": 190214560,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 22076,
+    "feasible": true,
+    "ok": true,
+    "peak": 190214560,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S30@192": {
+  "info": {
+   "arm": "S30",
+   "M": 192000000,
+   "fixed": 33341024,
+   "kv_budget": 155513248,
+   "T": [
+    4736,
+    8704,
+    16896
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 31872
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 21695,
+    "feasible": true,
+    "ok": true,
+    "peak": 190889888,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 21631,
+    "feasible": true,
+    "ok": true,
+    "peak": 190889888,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 21503,
+    "feasible": true,
+    "ok": true,
+    "peak": 190889888,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 21359,
+    "feasible": true,
+    "ok": true,
+    "peak": 190889888,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S40@192": {
+  "info": {
+   "arm": "S40",
+   "M": 192000000,
+   "fixed": 43340896,
+   "kv_budget": 145513376,
+   "T": [
+    4352,
+    8064,
+    15744
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 29696
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 20159,
+    "feasible": true,
+    "ok": true,
+    "peak": 190862752,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 20095,
+    "feasible": true,
+    "ok": true,
+    "peak": 190862752,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 19967,
+    "feasible": true,
+    "ok": true,
+    "peak": 190862752,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 19823,
+    "feasible": true,
+    "ok": true,
+    "peak": 190862752,
+    "first_evict_step": null
+   }
+  ]
+ },
+ "S50@192": {
+  "info": {
+   "arm": "S50",
+   "M": 192000000,
+   "fixed": 53330016,
+   "kv_budget": 135524256,
+   "T": [
+    4096,
+    7424,
+    14592
+   ],
+   "bits": [
+    8,
+    4,
+    2
+   ],
+   "tokens_at_2b": 27520
+  },
+  "sims": [
+   {
+    "P": 64,
+    "Bb": 18674,
+    "feasible": true,
+    "ok": true,
+    "peak": 190824864,
+    "first_evict_step": null
+   },
+   {
+    "P": 128,
+    "Bb": 18611,
+    "feasible": true,
+    "ok": true,
+    "peak": 190824864,
+    "first_evict_step": null
+   },
+   {
+    "P": 256,
+    "Bb": 18485,
+    "feasible": true,
+    "ok": true,
+    "peak": 190824864,
+    "first_evict_step": null
+   },
+   {
+    "P": 400,
+    "Bb": 18343,
+    "feasible": true,
+    "ok": true,
+    "peak": 190824864,
+    "first_evict_step": null
+   }
+  ]
+ }
+}

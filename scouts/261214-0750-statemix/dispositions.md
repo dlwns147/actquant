@@ -1,0 +1,2 @@
+# Dispositions (batch 261214-0750-statemix)
+- 12-14 09:4x Codex gate: K1 (codex #1, split -> arrival at later compression) REJECT strong cannot-fail (equal arrival rates can still WIN; repair = compare two searches, shared vs split-specific arrival, after a retrospective upper bound); K2 (claude #1, SR vs RTN escape-head menu) REJECT strong strawman-rival (adoption rule picks SR over better LoReS / RTN ties; 80 MB infeasible for full-retention PK; no early stop by uniform widths) -> author repairs running.
