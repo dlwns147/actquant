@@ -20,8 +20,8 @@ def jl(name):
     if not os.path.exists(p + '.npz'): return None
     z = np.load(p + '.npz'); j = json.load(open(p + '.json')); return z, j
 jsd = {}
-for kv in ('PK', 'K3'):
-    a, b = jl(f'fq_{kv}_S20_m128'), jl(f'old_{kv}_S20_m128')
+for kv, cell in (('PK', 'S20_m128'), ('K3', 'S20_m128'), ('PK', 'S30_m160')):
+    a, b = jl(f'fq_{kv}_{cell}'), jl(f'old_{kv}_{cell}')
     if not (a and b): continue
     base = a[1]['base']; assert base == b[1]['base']
     n = len(base) - 1; seq = lambda z: np.array([z['jsd'][base[i]:base[i + 1]].mean() for i in range(n)])
@@ -31,12 +31,12 @@ for kv in ('PK', 'K3'):
     for lo, hi in ((0, 512), (512, 2048), (2048, 8192), (8192, 10 ** 9)):
         m = (pos >= lo) & (pos < hi)
         if m.any(): bins[f'{lo}-{hi if hi < 10 ** 9 else "end"}'] = dict(new=float(a[0]['jsd'][m].mean()), old=float(b[0]['jsd'][m].mean()))
-    jsd[f'{kv}-S20@128'] = dict(new_mean=float(a[0]['jsd'].mean()), old_mean=float(b[0]['jsd'].mean()), new_top1=float(a[0]['top1'].mean()), old_top1=float(b[0]['top1'].mean()),
+    jsd[f'{kv}-{cell.replace("_m", "@")}'] = dict(new_mean=float(a[0]['jsd'].mean()), old_mean=float(b[0]['jsd'].mean()), new_top1=float(a[0]['top1'].mean()), old_top1=float(b[0]['top1'].mean()),
                                 new_nll=float(a[0]['nll'].mean()), old_nll=float(b[0]['nll'].mean()), paired_seq_diff=float(d.mean()), paired_seq_se=float(d.std(ddof=1) / math.sqrt(n)),
                                 n_traces=n, positions=int(base[-1]), seq_rho=float(np.corrcoef(sa, sb)[0, 1]), bins=bins,
                                 new_sec=a[1]['info']['sec'], old_sec=b[1]['info']['sec'], new_mism=a[1]['info']['n_token_mismatch'], old_mism=b[1]['info']['n_token_mismatch'])
     ref = f'/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0118/p6/gs15/cells/S20_m128.npz'
-    if kv == 'PK' and os.path.exists(ref):
+    if kv == 'PK' and cell == 'S20_m128' and os.path.exists(ref):
         rz = np.load(ref); rs = np.array([rz['jsd'][base[i]:base[i + 1]].mean() for i in range(n)]); d2 = sb - rs
         jsd['PK-S20@128']['old120_first64_mean'] = float(rz['jsd'][:base[-1]].mean())
         jsd['PK-S20@128']['old64_minus_old120_seq_diff'] = float(d2.mean()); jsd['PK-S20@128']['old64_minus_old120_seq_se'] = float(d2.std(ddof=1) / math.sqrt(n))

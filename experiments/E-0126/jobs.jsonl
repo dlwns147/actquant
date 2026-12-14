@@ -54,3 +54,8 @@
 {"run_id": "E-0126-p2-helper3", "exp": "E-0126", "event": "launch", "launched": "2026-12-14T23:28:28+09:00", "where": "login node nohup", "pid": 713666, "cmd": "bash code/helper126p2.sh E-0126-p2-s3hp:1782282", "eta": "when s3hp ends (~20 min after start); timeout 14 h; its end line carries run_id E-0126-p2-helper", "note": "helper2 (pid 671794) already ended done after s2hp failed + knownhp done; its table is in report.md"}
 {"run_id": "E-0126-p2-s3hp", "event": "started", "node": "n125", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1782282"}
 {"exp": "E-0126", "event": "eta", "eta": "2026-12-15T02:00", "why": "PI: p2 benches on GPU 7 + Slurm"}
+{"run_id": "E-0126-p2-s3hp", "event": "end", "status": "cancelled", "slurm": "1782282", "note": "exec_p2: cancelled at ~22 min in the plan part (per-layer compiles); eq / cls / ms lines are in the log and report; no json"}
+{"run_id": "E-0126-p2-s4hp", "exp": "E-0126", "event": "launch", "launched": "2026-12-14T23:55:19+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "H200,H200-PCIe-ZT,B200-ZT", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0126/results/logs/E-0126-p2-s4hp.log", "cmd": "python -u $E126C/bench126s.py $A126/dump/first.pt $A126/p2/bench126s_hp4.json ''", "code_rev": "801149fad91406ca", "status": "running"}
+{"run_id": "E-0126-p2-s4hp", "event": "submitted", "job_id": "1782595", "host": "gsai-login-2"}
+{"run_id": "E-0126-p2-helper", "event": "end", "status": "done", "end": 1797260187, "note": "results/p2/summary_slurm.md, appended to report.md"}
+{"run_id": "E-0126-p2-s4hp", "event": "started", "node": "n125", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1782595"}

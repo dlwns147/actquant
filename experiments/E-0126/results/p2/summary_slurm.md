@@ -1,4 +1,4 @@
-## 2026-12-14T23:27:58+09:00 helper126p2: E-0126-p2-s2hp:1782111 E-0126-p2-knownhp:1781995
+## 2026-12-14T23:56:27+09:00 helper126p2: E-0126-p2-s3hp:1782282
 #### tok/s (512 MATH items, cap 16,384, 600-s window, bar 6,000)
 | run | MF | peak GiB | first 3 intervals >= 95 % live (tok/s) | ms / step | window tok/s | prefill s | GPU | conf y |
 |---|---|---|---|---|---|---|---|---|

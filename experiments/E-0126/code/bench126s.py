@@ -111,6 +111,7 @@ for R in (128, 512):
     for name, per in AUTO.items(): r[name] = timeit(lambda: run(E, Ld, d, {}, per=per))
     res['ms'][R] = r; print('ms', R, r, flush=True)
 R = 512; E = inputs(R); M = 8
+PV = os.environ.get('B126_PLANVARS', 'base,dx,fqfd,rcdxwpfq').split(',')
 for lab, pf in PLANS:
     Pl = torch.load(pf, map_location='cpu', weights_only=False)['plan']; tot = {}
     for k in sorted(Pl):
@@ -123,8 +124,8 @@ for lab, pf in PLANS:
             if b == 32: d['aux'][:, ao:ao + na] = (torch.rand(R, na // 2, device='cuda') * 0.02).view(torch.float16)
         tot['base_stx'] = tot.get('base_stx', 0.0) + timeit(lambda: run(E, L, d, None), n=10)
         for name, v in VAR.items():
+            if name not in PV: continue         # plans: NC (heads per class) is constexpr -> every layer x variant compiles; keep the list short
             tot[name] = tot.get(name, 0.0) + timeit(lambda: run(E, L, d, v), n=10)
-            tot[name + '_bestnw'] = tot.get(name + '_bestnw', 0.0) + timeit(lambda: run(E, L, d, v, nw=best[name]), n=10)
         for name, per in AUTO.items(): tot[name] = tot.get(name, 0.0) + timeit(lambda: run(E, L, d, {}, per=per), n=10)
     res['plans'][lab] = dict(file=pf, ms_step={k: round(v, 3) for k, v in tot.items()})
     print('plan', lab, res['plans'][lab], flush=True)

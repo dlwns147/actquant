@@ -19,3 +19,7 @@
 {"run_id": "E-0125-p1-acc-S30m160k2-fq", "exp": "E-0125", "event": "started", "t": 1797258621, "gpu": 7, "gpu_type": "RTX PRO 6000"}
 {"run_id": "E-0125-p1-acc-S30m160k2-fq", "exp": "E-0125", "event": "end", "status": "done", "t": 1797259110, "gpu": 7, "gpu_type": "RTX PRO 6000", "rc": 0, "start": 1797258621, "end": 1797259110}
 {"run_id": "E-0125-p1-score", "event": "end", "status": "done", "t": 1797259145}
+{"run_id": "E-0125-p1-jsd-fq-PK-S30m160", "exp": "E-0125", "event": "started", "t": 1797259180, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0125-p1-jsd-fq-PK-S30m160", "exp": "E-0125", "event": "end", "status": "done", "t": 1797259395, "gpu": 7, "gpu_type": "RTX PRO 6000", "rc": 0, "start": 1797259180, "end": 1797259395}
+{"run_id": "E-0125-p1-jsd-old-PK-S30m160", "exp": "E-0125", "event": "started", "t": 1797259395, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0125-p1-jsd-old-PK-S30m160", "exp": "E-0125", "event": "end", "status": "done", "t": 1797259965, "gpu": 7, "gpu_type": "RTX PRO 6000", "rc": 0, "start": 1797259395, "end": 1797259965}
