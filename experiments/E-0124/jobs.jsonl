@@ -177,3 +177,4 @@
 {"run_id": "a-M96_L8K_lam4-k2", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797273709, "end": 1797274462, "gpu_h": 0.209}
 {"run_id": "a-M128_L16K_lam4-k0", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797273770, "end": 1797274511, "gpu_h": 0.206}
 {"run_id": "a-M160_L16K_lam4-k0", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797274566, "kind": "acc", "est_h": 0.5}
+{"run_id": "a-M160_L16K_lam4-k0", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797274566, "end": 1797275328, "gpu_h": 0.212}
