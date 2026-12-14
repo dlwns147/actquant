@@ -564,7 +564,7 @@ source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.
   quota applies.
 
 ### Step 1: Value gate
-Fresh calls, blind to each other, try to retire each candidate: Codex on **every** candidate, Claude as below.
+Fresh calls, blind to each other, try to retire each candidate: Codex and Claude, each on every candidate.
 - Input: both lists, and any candidate the PI adds (an own idea, an idea-board claim or a graveyard entry it takes up;
   **PI leads and candidates**, below).
 - `python3 scripts/candidates.py $B [--add pi.md]` writes `$B/candidates.md` (each candidate as `## K<n>` with its gaps
@@ -584,14 +584,11 @@ cp $B/candidates.md $B/gate_codex/; cp prompts/value_gate.md $B/gate_codex/PROMP
 python3 scripts/directives.py gate > $B/gate_codex/directives.md   # the user's rules for gates, whole entries
 cx "$PWD/$B/gate_codex" "$PWD/$B/gate_codex.md" "$PWD/$B/gate_codex.jsonl"
 ```
-Then the Claude gate, blind to Codex's answer:
-- It judges the candidates Codex rated strong or moderate with a verdict other than REJECT (adoption needs both) and
-  every candidate Codex called MERGE (a MERGE is a factual claim about a parent; a second reader checks what the
-  parent tested and whether it is open).
-- `python3 scripts/candidates.py $B --claude` copies those `## K<n>` sections, ids unchanged, into
-  `$B/candidates_claude.md`; none -> no Claude call.
-- A Codex REJECT is not sent: it goes to repair (below) or ends as settled.
-- On calibration batches (below) it judges every candidate (copy `$B/candidates.md` into its packet instead).
+The Claude gate judges **every** candidate too, blind to Codex's answer and in parallel with it (user 12-14: with
+Claude seeing only what Codex passed, one model's REJECT ended most candidates; where both had judged, Claude rated 41
+of 103 Codex REJECTs PASS / PARK / MERGE). Batches gated from 12-14 on.
+- `python3 scripts/candidates.py $B --claude` copies every `## K<n>` section, ids unchanged, into
+  `$B/candidates_claude.md`.
 ```
 python scripts/packet.py $B/gate_claude CHARTER.md process/frontier.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
   knowledge/graveyard.jsonl knowledge/outcomes.jsonl knowledge/literature
@@ -665,8 +662,8 @@ with its text carried verbatim into the prereg.
   - write `$B/gate_codex/revise_N/candidate.md` (the revised section, the old id, a 3-line diff: what changed, which
     reason it answers) and `objections.md`, `cp prompts/value_gate_revise.md $B/gate_codex/revise_N/PROMPT.md`, then
     `cxr "$PWD/$B/gate_codex" "$PWD/$B/regate_N.md" "$PWD/$B/regate_N.jsonl" "$PWD/$B/<last jsonl of this thread>"
-    revise_N/PROMPT.md`; the Claude gate the same way with `clr` when it judged it, or when Codex now rates it strong
-    or moderate. Each stays blind to the other; the packet says `last repair`.
+    revise_N/PROMPT.md`; the Claude gate the same way with `clr` (a fresh `cl` when it never judged it). Each stays
+    blind to the other; the packet says `last repair`.
   - Recorded in the original batch's dispositions.md; a fresh batch only for a new question or a thread older than
     7 days.
 

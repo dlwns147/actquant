@@ -23,4 +23,4 @@ for f in sorted(glob.glob(f'{d}/known*/known_*.json')):
     print(f"| {os.path.basename(os.path.dirname(f))}/{r['arm']} | {r['stats']['y']} | {by} | {y['o_differ']} / {y['o_values']}, {y['o_max_abs']:.2g} | "
           f"{o['q_differ']} / {o['q_values']}, {o['q_heads_differ']} / {o['q_heads']}, {o['q_code_step_max']:.3g} | {o['f32_differ']} / {o['f32_values']}, {o['f32_max_abs']:.3g} ({o['f32_ref_max']:.3g}) |")
 for f in sorted(glob.glob(f'{d}/bench126*.json')):
-    r = json.load(open(f)); print(f"\n#### {os.path.basename(f)} ({r['gpu']})"); print('eq', json.dumps(r['eq'])); print('ms', json.dumps(r['ms'])); print('plans', json.dumps({k: v.get('ms_step') for k, v in r['plans'].items()}))
+    r = json.load(open(f)); print(f"\n#### {os.path.basename(f)} ({r['gpu']})"); print('eq', json.dumps(r['eq'])); print('ms', json.dumps(r['ms'])); print('plans', json.dumps({k: v.get('ms_step') for k, v in r['plans'].items()})); print('best_nw', json.dumps(r.get('best_nw', {}))); print('cls', json.dumps(r.get('cls', {})))

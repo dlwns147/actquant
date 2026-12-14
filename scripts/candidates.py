@@ -14,8 +14,8 @@ comma-separated area keys in their roles.txt) are found; their adoptions are cou
 (claims whose source / gate names the batch). Prints the dispositions.md files of the last two, which the scouts get
 in stage 2; exits 5 when the last two finished batches on these areas adopted nothing and <batch>/areas.md has no
 `- New fact:` line (12-14 audit: 97 batches in two days, ~9% adopted, the same areas re-scouted up to 21 times).
---claude: from the ```gate block of <batch>/gate_codex.md, the K sections Codex rated strong / moderate with a verdict
-other than REJECT, and every MERGE, ids unchanged (PROCESS.md "Value gate"). Prints the ids; none -> no Claude call.
+--claude: every K section, ids unchanged, for the Claude gate (both gates judge every candidate, blind, in parallel;
+PROCESS.md "Value gate"). Prints the ids; none -> no Claude call.
 """
 from __future__ import annotations
 
@@ -87,16 +87,11 @@ def assemble(b: Path, add: list[str], force: bool, seed: int | None, repair: boo
 
 
 def claude_subset(b: Path) -> int:
-    g = block((b / "gate_codex.md").read_text(errors="ignore"), "gate")
-    if not g or not g.get("gate"):
-        raise SystemExit(f"no ```gate block in {b}/gate_codex.md")
-    ids = [r["id"] for r in g["gate"] if str(r.get("verdict", "")).upper() == "MERGE"
-           or (str(r.get("class", "")).lower() in ("strong", "moderate") and str(r.get("verdict", "")).upper() != "REJECT")]
+    """Every candidate (user 12-14: a Codex REJECT used to end a candidate without the Claude gate, which rated 41 of
+    103 Codex REJECTs PASS / PARK / MERGE where both judged). Both gates judge all, blind, in parallel."""
     secs = {m.group(1): m.group(0) for m in re.finditer(r"(?ms)^## (K\d+)\n.*?(?=^## K\d+\n|\Z)",
                                                           (b / "candidates.md").read_text())}
-    missing = [i for i in ids if i not in secs]
-    if missing:
-        raise SystemExit(f"gate names ids not in candidates.md: {missing}")
+    ids = list(secs)
     if not ids:
         print("none: no Claude gate call")
         return 0
