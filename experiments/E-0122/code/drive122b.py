@@ -72,7 +72,7 @@ if ssh(f'ls {G}/p1/traces122.json').strip() == '': print('[drive122b] not enough
 SM = [('E-0122-p1-smoke', 'bash code/smk122.sh')]
 run_stage('smoke', SM)
 if ssh(f'ls {G}/p1/gs15/SMOKE_FAIL 2>/dev/null').strip(): print('[drive122b] smoke failed -> stop', flush=True); sys.exit(5)
-NTOK = int(ex("python -c \"import json;print(sum(len(t['gen_ids']) for t in json.load(open('p1/traces122.json'))))\"").strip().split()[-1])
+NTOK = 1461524  # PI 12-15 03:0x: trace122 printed 'traces 120 tokens 1461524'; the inline python broke on nested quotes
 sys.argv = ['disp122', '0', str(NTOK)]
 src = open(f'{X}/code/disp122.py').read().split('def ssh')[0]; ns = {}; exec(src, ns)
 Q = [(r, c) for r, a, c in ns['Q']]; est = lambda r: ns['est_h'](ns['ARM'][r])

@@ -22,6 +22,27 @@ def _prof():
     print('[prof126] wrote', OUT, flush=True)
 
 
+def _pysample():
+    import collections, traceback
+    time.sleep(AT + DUR + 15); main = threading.main_thread().ident; inc = collections.Counter(); leaf = collections.Counter(); n = 0
+    t_end = time.time() + 20
+    while time.time() < t_end:
+        fr = sys._current_frames().get(main); n += 1; seen = set()
+        if fr is not None:
+            leaf[f'{os.path.basename(fr.f_code.co_filename)}:{fr.f_lineno} {fr.f_code.co_name}'] += 1
+            while fr is not None:
+                k = f'{os.path.basename(fr.f_code.co_filename)}:{fr.f_code.co_name}'
+                if k not in seen: inc[k] += 1; seen.add(k)
+                fr = fr.f_back
+        time.sleep(0.005)
+    with open(OUT + '.py', 'w') as f:
+        f.write(f'{n} samples (main thread, 5 ms)\n-- inclusive\n')
+        for k, v in inc.most_common(45): f.write(f'{100 * v / n:5.1f} % {k}\n')
+        f.write('-- leaf line\n')
+        for k, v in leaf.most_common(30): f.write(f'{100 * v / n:5.1f} % {k}\n')
+
+
+if os.environ.get('E126_PROF_PY') == '1': threading.Thread(target=_pysample, daemon=True).start()
 threading.Thread(target=_prof, daemon=True).start()
 sys.argv[0] = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run126.py')
 runpy.run_path(sys.argv[0], run_name='__main__')

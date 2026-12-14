@@ -75,3 +75,6 @@ GPU 7 has a process
 {"run_id": "E-0122-p1-gen4-s5", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T02:40:20+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen122.py --arm A0 --items items/pool122.json --ids-file items/ids_g1.json --out screen --shard 5/6 --k 0 --seed-base 122000 --cap 16384 --max-seqs 256 --tag s5 --res /SSD/actquant_rloop/E-0111/code/reservation.json", "status": "running"}
 {"run_id": "E-0122-p1-gen4-s5", "event": "submitted", "pid": 1269562, "host": "163f1ef530de", "gpu": 4}
 {"run_id": "E-0122-p1-gen4-s4", "event": "eta", "eta": "2026-12-15T04:30"}
+{"run_id": "E-0122-p1-smoke", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T02:56:50+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "bash code/smk122.sh", "status": "running"}
+{"run_id": "E-0122-p1-smoke", "event": "submitted", "pid": 1272615, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-smoke", "event": "eta", "eta": "2026-12-15T03:30"}
