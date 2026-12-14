@@ -81,3 +81,53 @@ gdn126.py (`_stx` class launch, `_sta` 한 launch, `_head`, `_enc_d`, `Lay`), be
 
 ## Cleanup (exec_p1)
 - 임시 파일 없음. dump 사본(first.pt)은 커널 bench 재실행용으로 남김.
+
+## probe p2 (2026-12-14, exec_p2, opus): packed 엔진 속도 (codec 연산) + gs15 GPU 7 벤치 — 판정 없음 (D3 도구 작업)
+status: **running** (작성 시점 23:2x: 측정값 아직 없음. 아래 작업 4개가 대기 중이고, helper 2개가 끝나면 표를 이 파일 끝에 붙임). D-101: bar가 아니라 한계까지. D-102: gs15 GPU 7 사용.
+
+### 이번 call에서 한 것
+1. **gs15 GPU 7 실행 경로** (code/x126.sh, job126.sh, chain126.sh, stages126p2.txt)
+   - gs15 aqrl_main 안에서 E-0098 env_x19.sh (e98u_code = 클러스터 E-0098/code, 12-14 rsync -c로 파일 내용이 같음을 확인) + E-0126 code를 앞에 둠. 결과는 gs15 /SSD/actquant_rloop/E-0126/p2.
+   - gs15 rloop checkout에는 E-0121 계획이 없어 plan_S20 / S30 / J128L16 / J96L8을 gs15 /SSD/actquant_rloop/E-0126/plans로 복사, arms126은 env E126_PLANDIR로 그 경로를 씀. run126은 E98C(e98u_code)의 run98u.py를 씀.
+   - chain126.sh (login node nohup, E-0126-p2-chain): 단계마다 GPU 7이 < 1 GiB 이고 compute process가 없을 때까지 기다린 뒤 하나씩 실행 (E-0125와 공유, D-102). 대기 조건은 실제 줄로 확인함: jobs.jsonl의 E-0126-p1-known → done, E-0126-p1-b-S20-fqfd → cancelled, 끝 줄 없음 → 빈 값; GPU 7 → busy (E-0125 chain, 73.6 GB).
+   - 단계 (9개, bench98t workload: 512 MATH items, cap 16,384, 600 s window, MF 512):
+     | run id | 내용 |
+     |---|---|
+     | E-0126-p2-g-s1 | bench126s 커널 bench (아래 2.) |
+     | E-0126-p2-g-K2S5-base / -fqfd | p1 엔진 (gdn126) FQ/FD off / on |
+     | E-0126-p2-g-K2S5-sbe, S20-sbe, K3S20-sbe | gdn126s RC + DX + WP (bytes-equal 후보) |
+     | E-0126-p2-g-K2S5-smax, S20-smax, K3S20-smax | gdn126s RC + WP + FQ + FD (수치 바뀜) |
+     sbe / smax 단계는 s1이 done일 때만 실행.
+2. **codec 연산 줄이기: gdn126s.py** (gdn126._stx 복사 + constexpr switch; 모두 off = gdn126 base 식과 같음)
+   - **RC** (bytes-equal 의도): 4/6/8-bit head가 O′를 fp32 scratch X에 쓰지 않음 (head-row당 64 KiB 쓰기 + 읽기 제거). pass 2에서 옛 codes를 다시 decode해 같은 식으로 O′를 다시 계산. 행 factor 저장(뒤 block decode가 읽음)은 마지막 block 뒤로 옮김.
+   - **DX** (정확한 나눗셈 의도): encoder의 원소별 IEEE 나눗셈 3개를 y = RN(1/d) (행/열당 1번) + q0 = x·y, q = fma(fma(−q0, d, x), y, q0) (Markstein 보정)으로. 이론상 under/overflow가 없으면 div_rn과 같은 값; 측정으로 확인 예정.
+   - **WP** (bytes-equal 의도): codes를 int32 word로 pack / unpack (8-bit 4개, 4-bit 8개, 2-bit 16개, 6-bit 16개 = word 3개). 원래는 원소마다 byte gather 1–2번, pack은 byte store BC/2번. CPU에서 packed98.pack_codes byte 배치와 같은 word가 나오는 것을 numpy로 확인 (2/4/6/8-bit 모두 일치).
+   - FQ, FD (p1과 같음), class별 num_warps (`nw={class: NW}`; p1에서 NW 2/8은 codes를 바꿈 → bytes-equal 아님).
+   - bench126s.py: 512행 dump 3 step 연속으로 변형 11개 × (o 차이, 저장 tensor별 byte 차이, codes 차이 개수 / 최대 code step, aux 값 차이), class별 ms (NW 2/4/8), 층 ms (128 / 512행), 계획별 codec ms/step (S5 / S20 / S30 / J128L16), class별 최적 NW.
+   - engine98y: env E126_S=1이면 gdn126s 사용 (E126_RC / E126_DX / E126_WP / E126_NWC="2:4,8:8"), 기본값 off → p1 동작 그대로.
+3. **Slurm (hp, 개발용 H200 계열)**: E-0126-p2-s1hp (bench126s, 컴파일 + bytes-equal 확인), E-0126-p2-knownhp (codec oracle: sbe로 K2S5 / S20 / K3S20, smax로 K2S5 / S20; 2 items × 128 tokens, MF 128). helper126p2.sh가 끝나면 results/p2/slurm + summary_slurm.md + 이 파일 끝에 표.
+4. p1에서 Slurm RTXPro6000에 대기하던 엔진 벤치 4개 (1781711–1781714)는 시작 전이라 취소하고 gs15 chain으로 옮김 (jobs.jsonl에 cancelled 줄). E-0126-p1-k3rtx (커널 bench, 한 launch 변형)는 그대로 대기.
+
+### 하지 않은 것 (다음 call)
+- **KV 유닛별 폭 {2,3,4} g128 (층, head, K/V)**: 코드 변경 없음. 필요한 곳 (확인한 위치):
+  packed98.part_bytes / ArenaLayer(nbk, nbv, view, put, get: 지금은 행 하나의 KV head 전부가 같은 폭 w로 [nkv, D, T·w/32] 한 덩어리),
+  stages_of (지금 'static' / 'chain' 스케줄은 층당 (wk, wv, T) 하나 → head별 폭 목록 필요; PK 진행형 'chain'은 이미 있음),
+  engine98f.set_meta (META = 행당 (wk, wv, T) 3개 → 행 × head별 폭 / offset),
+  engine98t._attn_split_t / _ktv / _vtv (주소 h·D·TW → head별 offset 표; 폭 분기는 이미 run-time w로 2/3/4/8 처리),
+  단계 변경 재양자화 (head별 폭으로 get / put), seq_bytes (B 공식).
+- **top-1 ≥ 98 % (8,192 step) vs vLLM fake-quant arm**: 돌리지 않음. S20 / K3S20 / joint 계획의 vLLM teacher-forced 기준 토큰 파일이 아직 없음 (E-0125 fast path가 생기면 그걸로, 아니면 E-0121 runner로 만들어야 함).
+- 스트림으로 codec과 attention 겹치기: 시도 안 함 (한 step 안에서 GDN 층과 attention 층은 순서 의존이 있어 batch를 둘로 나누는 pipelining이 필요).
+
+### GPU-h (작성 시점)
+- p2 사용 0 h (모두 대기). 예상: gs15 chain 약 2.2 h (커널 bench ~0.25 h + 엔진 8개 × ~0.25 h), Slurm hp 2개 약 1 h. 합 약 3.2 h (예산 15 h).
+
+### 파일 (p2에서 추가 / 수정, code/)
+새 파일: gdn126s.py, bench126s.py, x126.sh, job126.sh, chain126.sh, stages126p2.txt, helper126p2.sh. 수정: engine98y.py (E126_S switch), arms126.py (E126_PLANDIR), run126.py (E98C), sum126.py (best_nw / cls 출력).
+
+## Calls (exec_p2)
+- 2026-12-14 exec_p2 (22:57–): gs15 실행 경로, gdn126s 속도 변형 + bench, Slurm 2개 제출, Slurm 4개 취소, chain 1개 + helper 1개.
+- 규칙 위반 1건: helper 프로세스 확인에 `pgrep -f`를 한 번 씀 (조회만, 아무것도 kill하지 않음). 이후에는 `ps -u`로 확인.
+- 프로젝트 밖: gs15 /SSD/actquant_rloop/E-0126/{code, plans, dump/first.pt (79 MB 사본), logs, p2}; /data-store1/.../E-0126/p2.
+
+## Cleanup (exec_p2)
+- 임시 파일: chain126의 results/.gj126.jsonl (gs15 jobs.jsonl 복사본)은 chain 끝에 지움. scratchpad 파일 없음.

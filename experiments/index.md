@@ -126,3 +126,4 @@
 - E-0124 · probe container (D-099): joint KV x state plan family per cap (exchange-rate sweep) scored by long-horizon JSD, accuracy of the picks vs corners · p1 running (sonnet, gs15, <=20 GPU-h) · author claude
 - E-0125 · tooling probe (user 12-14 22:0x speed): profile + exact speed-up of state fake-quant arms (~1.1K vs A0 3.5K tok/s) · p1 running (opus, <=4 GPU-h) · author claude
 - E-0126 · D3 tooling (D-100): packed KV x state engine for joint plans (mixed state widths incl. fp32 heads, KIVI g128 KV maps) + speed to >= 6,000 tok/s · p1 running (opus, Slurm/gs15, <=20 GPU-h) · author claude
+- E-0127 · probe container (D-103): one cap/length-agnostic joint downgrade ladder over KV units + state heads applied online · p1 tooling running (sonnet, Slurm, <=6 GPU-h) · author claude
