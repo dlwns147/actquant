@@ -12,3 +12,6 @@ GPU: Slurm H200 / B200 for development (tools/slurm/vllm_job.sbatch or a plain s
 Write only in experiments/E-0128, gs15 /SSD/actquant_rloop/E-0128, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128.
 Rules: never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs / Slurm ids you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json. No docker prune.
 - Korean, plain words (D-050, D-075); never wait for the user (D-052). Clean temp files.
+
+## Continuation 2 (12-15 03:4x, PI)
+User D-108: decode replay is never used for scoring — no eval128 decode runs, no stride-1 runs, no decode references. The PI killed your ref8b decode-replay job and this call's earlier session. Continue p2 from report.md / jobs.jsonl state: the token-level fast128 kernel only. Fidelity reference = accuracy of already measured cells (E-0121 p1d 43 cells, E-0118 p5) and stored p6 last512 JSD on no-compaction cells; no new decode runs. Same pass rule (Spearman with accuracy at least as strong as stored last512's -0.947 within 0.05, same per-cap argmin). p2s (strided via the runner, running in parallel on Slurm RTXPro6000) is the other candidate; do not duplicate it.
