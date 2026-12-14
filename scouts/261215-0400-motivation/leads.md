@@ -1,0 +1,2 @@
+## L1
+Source: user D-110 + E-0129 scope. Question: which measurement, not already in E-0129, would most convince a skeptical reviewer that KV and recurrent state must be allocated jointly (or show they need not be)? E.g. failure-mode attribution (unfinished thinking / loops) to KV vs state error, error coupling through layers, batch / serving memory regimes, long-input vs long-output asymmetry, other hybrid models.
