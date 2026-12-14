@@ -16,3 +16,13 @@
 {"run_id": "kac", "exp": "E-0127", "event": "launch", "launched": "2026-12-15T00:08:08+09:00", "where": "slurm", "pool": "-p H200,H200-ZT -q add_hpgpu", "eta_min": 40, "cmd": "bash code/ka127c.sh"}
 {"run_id": "kac", "event": "submitted", "job_id": "1782848"}
 {"run_id": "kaa", "event": "started", "node": "n125", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1782847"}
+{"run_id": "kaa", "event": "end", "status": "done", "rc": 0, "start": 1797260901, "end": 1797261556, "slurm": "1782847"}
+{"run_id": "kac", "event": "started", "node": "n125", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1782848"}
+{"run_id": "kac", "event": "end", "status": "done", "rc": 0, "start": 1797261564, "end": 1797262083, "slurm": "1782848"}
+{"run_id": "smoke", "exp": "E-0127", "event": "launch", "launched": "2026-12-15T00:28:15+09:00", "where": "slurm", "pool": "-p H200,H200-ZT -q add_hpgpu", "eta_min": 60, "cmd": "bash code/smoke127.sh"}
+{"run_id": "smoke", "event": "submitted", "job_id": "1783059"}
+{"run_id": "kad", "exp": "E-0127", "event": "launch", "launched": "2026-12-15T00:28:15+09:00", "where": "slurm", "pool": "-p H200,H200-ZT -q add_hpgpu", "eta_min": 20, "cmd": "bash code/ka127d.sh"}
+{"run_id": "kad", "event": "submitted", "job_id": "1783060"}
+{"run_id": "smoke", "event": "started", "node": "n125", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1783059"}
+{"run_id": "smoke", "event": "eta", "eta": "2026-12-15T01:30"}
+{"run_id": "kad", "event": "eta", "eta": "2026-12-15T02:30"}

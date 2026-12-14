@@ -1,7 +1,11 @@
 """E-0126 arms: E-0100 arms100 rows + state-plan rows. Call pre(row) BEFORE importing engine98y (sets E126_SPLAN), add() after arms100 is importable.
   S20 / S30      = U4 KV + E-0121 plan_S20 / plan_S30 (GGA+PW, widths {2..16} + fp32 heads)
   K3S20 / K3S30  = U3 KV + the same state plans;  K2S20 = U2 + S20
-  S5 / K3S5 / K2S5 / K / K2 / R ... = arms100 unchanged (E126_SPLAN unset -> gga_plan.pt)."""
+  S5 / K3S5 / K2S5 / K / K2 / R ... = arms100 unchanged (E126_SPLAN unset -> gga_plan.pt).
+p3 (kvh126, KV widths per attention layer x KV head x K/V; env E126_KVH=1 set by pre()):
+  JK128L16 = E-0121/E-0124 joint plan M128_L16384 (JNT): KV map kv_J128L16.json + state plan_J128L16
+  JK96L8   = joint plan M96_L8192: kv_J96L8.json + plan_J96L8
+  HU4 / HU3 / HU2 = U4 / U3 / U2 KV in the per-head layout (oracle rows: must equal R / K / K2 bitwise), fp32 state"""
 import os, sys
 R = os.environ.get('RLOOP', '/SSD/actquant_rloop/work/rloop') + '/experiments'
 PD = os.environ.get('E126_PLANDIR', '')        # gs15: /SSD/actquant_rloop/E-0126/plans (copies; the gs15 rloop checkout has no E-0121 results)
@@ -10,14 +14,23 @@ PLANS = dict(S20=f'{R}/E-0121/results/plans/plan_S20.pt', S30=f'{R}/E-0121/resul
 if PD: PLANS = {k: f'{PD}/' + v.rsplit('/', 1)[1] for k, v in PLANS.items()}
 ROWS = {'S20': ('U4', 'S20'), 'S30': ('U4', 'S30'), 'K3S20': ('U3', 'S20'), 'K3S30': ('U3', 'S30'), 'K2S20': ('U2', 'S20'),
         'SJ128L16': ('U4', 'J128L16'), 'SJ96L8': ('U4', 'J96L8')}
+KVJ = dict(J128L16=f'{R}/E-0121/results/anchors/joint121_plans/kv_J128L16.json', J96L8=f'{R}/E-0121/results/anchors/joint121_plans/kv_J96L8.json')
+if PD: KVJ = {k: f'{PD}/' + v.rsplit('/', 1)[1] for k, v in KVJ.items()}
+KROWS = {'JK128L16': ('KH:' + KVJ['J128L16'], 'J128L16'), 'JK96L8': ('KH:' + KVJ['J96L8'], 'J96L8')}
+HROWS = {'HU4': 'U4', 'HU3': 'U3', 'HU2': 'U2'}
 
 
 def pre(row):
     if row in ROWS: os.environ['E126_SPLAN'] = PLANS[ROWS[row][1]]
+    if row in KROWS: os.environ['E126_SPLAN'] = PLANS[KROWS[row][1]]; os.environ['E126_KVH'] = '1'
+    if row in HROWS: os.environ['E126_KVH'] = '1'; os.environ['E126_KVH_FORCE'] = '1'
 
 
 def add():
     sys.path.insert(0, os.environ.get('E100C', '/SSD/actquant_rloop/work/rloop/experiments/E-0100/code'))
     import arms100
     for r, (kv, _) in ROWS.items(): arms100.ARMS[r] = (kv, None, 'S2_GGA_PW')
+    for r, (kv, _) in KROWS.items(): arms100.ARMS[r] = (kv, None, 'S2_GGA_PW')
+    for r, kv in HROWS.items(): arms100.ARMS[r] = (kv, None, None)
+    if os.environ.get('E126_KVH') == '1': import kvh126   # noqa: F401  (after engine98y)
     return arms100

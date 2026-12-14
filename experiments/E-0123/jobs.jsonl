@@ -54,3 +54,6 @@
 {"run_id": "p2-meas160", "event": "end", "status": "done", "rc": 0, "start": 1797259384, "end": 1797260813, "slurm": "1781549"}
 {"run_id": "p2-meas112", "event": "end_note", "note": "done: 64 twin + 64 rebuild at 112 MB, results/meas_*_m112.jsonl"}
 {"run_id": "p2-meas160", "event": "end_note", "note": "done: 64 twin + 64 rebuild at 160 MB, results/meas_*_m160.jsonl; p2 total GPU-h about 2.3 incl. 2 cancelled jobs"}
+{"run_id": "p2-rb1", "event": "end", "status": "done", "time": "2026-12-15T00:30", "note": "left slurm queue; results in report.md p2 (PI reconcile)"}
+{"run_id": "p2-rb2", "event": "end", "status": "done", "time": "2026-12-15T00:30", "note": "left slurm queue; results in report.md p2 (PI reconcile)"}
+{"run_id": "p2-rb3", "event": "end", "status": "done", "time": "2026-12-15T00:30", "note": "left slurm queue; results in report.md p2 (PI reconcile)"}

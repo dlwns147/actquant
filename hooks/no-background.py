@@ -16,6 +16,6 @@ if (t == "Bash" and i.get("run_in_background")) or t in ("Monitor", "ScheduleWak
         "permissionDecisionReason":
             "You run as one non-interactive turn; nothing re-invokes you, so a background task or monitor is never "
             "read. Wait in the foreground (a sleep loop, each command <= 10 min) for a smoke that ends within ~20 min; "
-            "otherwise detach the job (rules 4-6), set report.md status smoke_pending / running with its run id, "
-            "and end. A helper that must outlive you starts only with `bg` (rule 12b)."}}))
+            "otherwise detach the job (rules 5-7), set report.md status smoke_pending / running with its run id, "
+            "and end. A helper that must outlive you starts only with `bg` (rule 15)."}}))
 sys.exit(0)

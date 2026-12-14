@@ -13,9 +13,8 @@ only route to a goal that has had no first test. Check the Portfolio rule and th
 Portfolio rule: before a fourth discretionary start on one topic within the last six first tests, the next start goes
 to a qualified first test of the longest-waiting goal (the user's parallel goals first; if none qualifies, the next
 batch is scoped to that goal). After two follow-ups on one object (design turns at the gate count too), the next
-discretionary start goes to another topic; a strong or moderate candidate whose rejection names a concrete design flaw
-keeps being revised in parallel and takes the next start after the outside test; after a second rejection for the same
-kind of flaw, no third verbal revision (the cheap probe the gate names, or a matched-cost method comparison). A
+discretionary start goes to another topic; a candidate the gates rate strong or moderate is not dropped: it goes on by
+its First test, repair or PARK route and takes the next start after the outside test. A
 registered decisive step, a validity repair or a run the user asked for is finished first, with its basis quoted.
 Never a quota of GPU-hours, never seeds, model swaps or renamed arms as another topic, never a lower bar for the
 outside test. Name a missing option when a stronger one is visible in the records (a goal with

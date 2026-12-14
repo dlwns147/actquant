@@ -187,3 +187,135 @@ status: **running** (작성 시점 12-15 00:1x). 커널 결과는 H200 개발 �
 | known_smax/S20 | 3048 | codes 2892/868720640, aux 1096/1431893504, qp 0/108199936, qps 0/3381248, qv 0/108199936, qvs 0/3381248 | 371 / 13524992, 0.00012 | 319786 / 1739522048, 2990 / 106172, 1 | 20331348 / 79069184, 4.77e-07 (2.57) |
 
 ### helper 집계 p2 Slurm (자동, 12-14 23:56): 위 23:27 표와 같은 내용 (s3hp는 취소되어 json 없음) → 중복이라 지움. s4hp json은 exec_p2가 results/p2/slurm/bench126s_hp4.json으로 복사.
+
+### helper 집계 (자동, 12-15 00:13; 해석 없음, 표만)
+## 2026-12-15T00:13:24+09:00 helper126: E-0126-p1-k2rtx:1781684 E-0126-p1-k3rtx:1781722 E-0126-p1-known:1781710 E-0126-p1-knownhp:1781729 E-0126-p1-b-K2S5-fqfd:1781711 E-0126-p1-b-K2S5-base:1781712 E-0126-p1-b-S20-fqfd:1781713 E-0126-p1-b-K3S20-fqfd:1781714
+### results/p1/p1
+#### tok/s (512 MATH items, cap 16,384, 600-s window, bar 6,000)
+| run | MF | peak GiB | first 3 intervals >= 95 % live (tok/s) | ms / step | window tok/s | prefill s | GPU | conf y |
+|---|---|---|---|---|---|---|---|---|
+
+#### codec oracle (test126 known: 2 items x 128 tokens, MF 128)
+| dir / arm | GDN calls | bitwise vs engine98x cls1: bytes differing (of) | o differing / max abs | quantized heads: values differing / heads differing / max code steps | fp32 heads: values differing / max abs (ref max) |
+|---|---|---|---|---|---|
+| known/K2S5 | 3048 | codes 1/1464860672, aux 47/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 0 / 24969216, 0 | 387476 / 3062890496, 3085 / 186944, 2 | 0 / 0, 0 (0) |
+| known/K3S20 | 3048 | codes 0/868720640, aux 1/1431893504, qp 0/108199936, qps 0/3381248, qv 0/108199936, qvs 0/3381248 | 0 / 13524992, 0 | 210158 / 1739522048, 1173 / 106172, 1.3 | 20368950 / 79069184, 4.77e-07 (2.57) |
+| known/S20 | 3048 | codes 0/868720640, aux 1/1431893504, qp 0/108199936, qps 0/3381248, qv 0/108199936, qvs 0/3381248 | 0 / 13524992, 0 | 210158 / 1739522048, 1173 / 106172, 1.3 | 20368950 / 79069184, 4.77e-07 (2.57) |
+| known/S30 | 3048 | codes 0/139411456, aux 0/520452096, qp 0/24969216, qps 0/780288, qv 0/24969216, qvs 0/780288 | 0 / 3121152, 0 | 39248 / 495222784, 238 / 30226, 0.999 | 177948836 / 657522688, 9.54e-07 (7.73) |
+| known/S5 | 3048 | codes 1/1464860672, aux 47/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 0 / 24969216, 0 | 387476 / 3062890496, 3085 / 186944, 2 | 0 / 0, 0 (0) |
+| known_fq/K2S5 | 3048 | codes 141/1464860672, aux 343/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 1218 / 24969216, 0.00012 | 393309 / 3062890496, 3149 / 186944, 2 | 0 / 0, 0 (0) |
+| known_fqfd/K2S5 | 3048 | codes 981/1464860672, aux 744/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 1185 / 24969216, 6.1e-05 | 406734 / 3062890496, 3674 / 186944, 2 | 0 / 0, 0 (0) |
+### results/p1/p1h
+#### tok/s (512 MATH items, cap 16,384, 600-s window, bar 6,000)
+| run | MF | peak GiB | first 3 intervals >= 95 % live (tok/s) | ms / step | window tok/s | prefill s | GPU | conf y |
+|---|---|---|---|---|---|---|---|---|
+
+#### codec oracle (test126 known: 2 items x 128 tokens, MF 128)
+| dir / arm | GDN calls | bitwise vs engine98x cls1: bytes differing (of) | o differing / max abs | quantized heads: values differing / heads differing / max code steps | fp32 heads: values differing / max abs (ref max) |
+|---|---|---|---|---|---|
+| known/K2S5 | 3048 | codes 0/1464860672, aux 0/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 0 / 24969216, 0 | 395620 / 3062890496, 3222 / 186944, 2 | 0 / 0, 0 (0) |
+| known/K3S20 | 3048 | codes 0/868720640, aux 0/1431893504, qp 0/108199936, qps 0/3381248, qv 0/108199936, qvs 0/3381248 | 0 / 13524992, 0 | 209642 / 1739522048, 1184 / 106172, 2 | 20636815 / 79069184, 4.77e-07 (2.57) |
+| known/S20 | 3048 | codes 0/868720640, aux 0/1431893504, qp 0/108199936, qps 0/3381248, qv 0/108199936, qvs 0/3381248 | 0 / 13524992, 0 | 209642 / 1739522048, 1184 / 106172, 2 | 20636815 / 79069184, 4.77e-07 (2.57) |
+| known/S30 | 3048 | codes 0/139411456, aux 0/520452096, qp 0/24969216, qps 0/780288, qv 0/24969216, qvs 0/780288 | 0 / 3121152, 0 | 48812 / 495222784, 264 / 30226, 0.999 | 179166015 / 657522688, 1.43e-06 (7.73) |
+| known/S5 | 3048 | codes 0/1464860672, aux 0/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 0 / 24969216, 0 | 395620 / 3062890496, 3222 / 186944, 2 | 0 / 0, 0 (0) |
+| known_fq/K2S5 | 3048 | codes 0/1464860672, aux 0/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 1198 / 24969216, 0.00012 | 383557 / 3062890496, 3148 / 186944, 2 | 0 / 0, 0 (0) |
+| known_fqfd/K2S5 | 3048 | codes 862/1464860672, aux 280/431499264, qp 0/199753728, qps 0/6242304, qv 0/199753728, qvs 0/6242304 | 1186 / 24969216, 6.1e-05 | 429950 / 3062890496, 3727 / 186944, 2 | 0 / 0, 0 (0) |
+### kernel benches
+#### bench126_NVIDIARTXPRO6000BlackwellServerEdition.json (NVIDIA RTX PRO 6000 Blackwell Server Edition)
+eq {"fused_nw4": {"o1": 0, "o2": 0, "o3": 0, "codes": 0, "aux": 0, "qp": 0, "qps": 0, "qv": 0, "qvs": 0}, "fused_nw2": {"o1": 192, "o2": 11776, "o3": 22272, "codes": 4928, "aux": 5632, "qp": 3200, "qps": 22848, "qv": 0, "qvs": 0}, "fused_nw8": {"o1": 0, "o2": 0, "o3": 320, "codes": 5632, "aux": 4672, "qp": 0, "qps": 12736, "qv": 0, "qvs": 0}}
+ms {"128": {"cls1": 0.6836, "fused_nw2": 0.8571, "fused_nw4": 0.8051, "fused_nw8": 0.9786, "cls2_cls1": 0.1485, "cls2_fused": 0.1677, "cls4_cls1": 0.0427, "cls4_fused": 0.0606, "cls6_cls1": 0.1785, "cls6_fused": 0.1877, "cls8_cls1": 0.1816, "cls8_fused": 0.2242, "cls16_cls1": 0.0343, "cls16_fused": 0.0306}, "416": {"cls1": 2.0713, "fused_nw2": 2.1285, "fused_nw4": 2.1057, "fused_nw8": 2.9438, "cls2_cls1": 0.4555, "cls2_fused": 0.5157, "cls4_cls1": 0.1028, "cls4_fused": 0.1302, "cls6_cls1": 0.5225, "cls6_fused": 0.4712, "cls8_cls1": 0.8202, "cls8_fused": 0.7339, "cls16_cls1": 0.0947, "cls16_fused": 0.078}, "512": {"cls1": 2.5561, "fused_nw2": 2.5209, "fused_nw4": 2.5175, "fused_nw8": 3.5524, "cls2_cls1": 0.5603, "cls2_fused": 0.6191, "cls4_cls1": 0.1212, "cls4_fused": 0.1461, "cls6_cls1": 0.6553, "cls6_fused": 0.5805, "cls8_cls1": 1.015, "cls8_fused": 0.8893, "cls16_cls1": 0.116, "cls16_fused": 0.0907}}
+plans {"S5": {"fused": 68.505, "cls1": 71.265}, "S20": {"fused": 50.787}, "S30": {"fused": 33.306}, "J128L16": {"fused": 70.611, "cls1": 78.391}, "J96L8": {"fused": 68.763, "cls1": 77.157}}
+best_nw {}
+cls {}
+
+#### bench126b_rtx.json (NVIDIA RTX PRO 6000 Blackwell Server Edition)
+eq {"base": {"o1": 0, "o1_maxabs": 0.0, "o1_refmax": 0.40234375, "o2": 0, "o2_maxabs": 0.0, "o2_refmax": 0.40234375, "o3": 0, "o3_maxabs": 0.0, "o3_refmax": 0.404296875, "codes": 0, "aux": 0, "qp": 0, "qps": 0, "qv": 0, "qvs": 0}, "fq": {"o1": 192, "o1_maxabs": 3.814697265625e-06, "o1_refmax": 0.40234375, "o2": 0, "o2_maxabs": 0.0, "o2_refmax": 0.40234375, "o3": 64, "o3_maxabs": 7.275957614183426e-12, "o3_refmax": 0.404296875, "codes": 0, "aux": 0, "qp": 0, "qps": 0, "qv": 0, "qvs": 0}, "fd": {"o1": 0, "o1_maxabs": 0.0, "o1_refmax": 0.40234375, "o2": 0, "o2_maxabs": 0.0, "o2_refmax": 0.40234375, "o3": 320, "o3_maxabs": 1.9073486328125e-06, "o3_refmax": 0.404296875, "codes": 5568, "aux": 1088, "qp": 0, "qps": 0, "qv": 0, "qvs": 0}, "fqfd": {"o1": 192, "o1_maxabs": 3.814697265625e-06, "o1_refmax": 0.40234375, "o2": 0, "o2_maxabs": 0.0, "o2_refmax": 0.40234375, "o3": 384, "o3_maxabs": 1.9073486328125e-06, "o3_refmax": 0.404296875, "codes": 5632, "aux": 1088, "qp": 0, "qps": 0, "qv": 0, "qvs": 0}}
+ms {"128": {"cls1": 0.675, "base": 0.7447, "fq": 0.6512, "fd": 0.6504, "fqfd": 0.5563}, "512": {"cls1": 2.5561, "base": 2.3492, "fq": 2.0988, "fd": 2.0791, "fqfd": 1.8565}}
+plans {"S5": {"base": 67.685, "fq": 58.081, "fd": 60.791, "fqfd": 52.123}, "S20": {"base": 46.011, "fq": 43.201, "fd": 41.82, "fqfd": 39.275}, "S30": {"base": 29.537, "fq": 28.897, "fd": 28.109, "fqfd": 27.517}, "J128L16": {"base": 68.165, "fq": 60.891, "fd": 62.189, "fqfd": 55.655}}
+best_nw {}
+cls {}
+
+#### bench126c_rtx.json (NVIDIA RTX PRO 6000 Blackwell Server Edition)
+eq {"base": {"o1": 0, "o1_maxabs": 0.0, "o1_refmax": 0.40234375, "o2": 0, "o2_maxabs": 0.0, "o2_refmax": 0.40234375, "o3": 0, "o3_maxabs": 0.0, "o3_refmax": 0.404296875, "codes": 0, "aux": 0, "qp": 0, "qps": 0, "qv": 0, "qvs": 0}, "fqfd": {"o1": 192, "o1_maxabs": 3.814697265625e-06, "o1_refmax": 0.40234375, "o2": 0, "o2_maxabs": 0.0, "o2_refmax": 0.40234375, "o3": 384, "o3_maxabs": 1.9073486328125e-06, "o3_refmax": 0.404296875, "codes": 5632, "aux": 1088, "qp": 0, "qps": 0, "qv": 0, "qvs": 0}, "one": {"o1": 0, "o1_maxabs": 0.0, "o1_refmax": 0.40234375, "o2": 0, "o2_maxabs": 0.0, "o2_refmax": 0.40234375, "o3": 0, "o3_maxabs": 0.0, "o3_refmax": 0.404296875, "codes": 0, "aux": 2816, "qp": 0, "qps": 0, "qv": 0, "qvs": 0}, "one_fqfd": {"o1": 192, "o1_maxabs": 3.814697265625e-06, "o1_refmax": 0.40234375, "o2": 0, "o2_maxabs": 0.0, "o2_refmax": 0.40234375, "o3": 384, "o3_maxabs": 1.9073486328125e-06, "o3_refmax": 0.404296875, "codes": 5632, "aux": 3904, "qp": 0, "qps": 0, "qv": 0, "qvs": 0}}
+ms {"128": {"cls1": 0.6743, "base": 0.7451, "fqfd": 0.5567, "one": 0.6771, "one_fqfd": 0.4365}, "512": {"cls1": 2.5154, "base": 2.2792, "fqfd": 1.812, "one": 2.4842, "one_fqfd": 1.5847}}
+plans {"S5": {"base": 67.616, "fqfd": 52.061, "one": 73.26, "one_fqfd": 46.827}, "S20": {"base": 46.03, "fqfd": 39.281, "one": 46.149, "one_fqfd": 35.122}, "J96L8": {"base": 66.199, "fqfd": 54.91, "one": 70.099, "one_fqfd": 48.588}}
+best_nw {}
+cls {}
+
+## probe p3 (2026-12-15, exec_p3, opus): RTX PRO 6000 측정 경로 + KV 유닛별 폭 + vLLM top-1 기준 — 판정 없음 (D3 도구 작업)
+status: **running** (작성 시점 12-15 00:2x). 아래에는 아직 측정 수가 없음: 모든 단계가 RTXPro6000 Slurm 대기 또는 gs15 GPU 7 대기 중. 끝나면 helper (E-0126-p3-helper-all)가 이 파일 끝에 "helper 집계 p3 all" 표를 붙임.
+
+### 사실 (작성 시점)
+1. **RTX에서 바로 재기 (지시 1)**
+   - Slurm RTXPro6000 16장이 모두 사용 중 (n98 / n99 각 8/8, 대부분 다른 사용자의 3일 작업). Slurm 예상 시작: s1 01:11, 그 뒤 작업당 약 50분씩 (마지막 12:32). E-0124 KA 작업도 같은 이유로 대기 중.
+   - gs15 GPU 7은 E-0125 chain g7c가 사용 중 (eta 01:05).
+   - 그래서 **두 곳에 같은 단계를 걸어 두고 먼저 시작하는 쪽을 씀** (code/race126.sh, run id E-0126-p3-race2):
+     - 단계 17개 = 모두 Slurm RTXPro6000 작업으로 제출 (stages126p3b.txt).
+     - race126이 순서대로 봄. Slurm 쪽이 PENDING을 벗어나면 그쪽에 맡김. GPU 7이 비었고 (< 1 GiB, compute process 없음) Slurm 쪽이 아직 PENDING이면, 그 Slurm 작업을 scancel하고 GPU 7에서 돌림 (한 번에 하나, E-0125와 공유).
+     - s1 json이 필요한 단계: json이 있는 쪽에서 다른 쪽으로 복사함 (Slurm 작업은 json을 20분 기다림).
+   - p2 chain126 (E-0126-p2-chain)은 GPU 7을 한 번도 못 얻어 단계를 하나도 시작하지 않았음 → 끄고 race로 바꿈 (jobs.jsonl에 cancelled 줄).
+   - 대기 중 작업이 코드 수정의 영향을 받지 않도록 스냅숏으로 돌림: /data-store1/.../E-0126/p3/code (커널·엔진 벤치), p3/code4 (kvh126 포함). gs15도 같은 경로.
+   - 단계:
+     - s1: bench126s, RTX에서 auto_be / auto_nc / auto_max 고르기 (계획 부분 없음)
+     - top1
+     - {K2S5, S20, K3S20} × {sbe, snc, smax} 엔진 tok/s (bench98t workload: 512 MATH items, cap 16,384, 600 s window, MF 512)
+     - kvh
+     - JK128L16 sbe / smax
+     - known: codec oracle 9개 (3 auto × 3 arm)
+     - K2S5-base
+     - s1plans: 계획별 codec ms/step (auto만)
+2. **KV 유닛별 폭 {2,3,4} g128 (지시 2): code/kvh126.py (새 파일)**
+   - 층 × KV head × K/V마다 폭 (2/3/4, 그리고 8/16). spec 'static' + bk / bv = head별 목록.
+   - arena: 그런 층은 행 안에서 head마다 [codes | mx | mn] 블록을 차례로 둠 (= packed98 한 role 배치를 NKV 1로). 균일 층은 기존 배치 그대로.
+   - META: 그런 층은 행 META = (−1, −1, T). 층마다 상수 표 HT [nkv, 4] = (wk_h, wv_h, K offset_h, V offset_h).
+   - attention: `_attn_split_h`는 engine98t `_attn_split_t`와 몸체가 같음. 프로그램 (행, head)이 HT에서 폭과 offset을 읽고, 같은 `_ktv` / `_vtv`를 head 블록 기준 (NKV 1)으로 부름 → codes / scale / 산술이 같음.
+   - put / get (prompt 끝 join, 128 토큰마다 pack)은 head마다 함. seq_bytes (MF 자동 축소 공식)는 head별 합.
+   - 재양자화: 정적 head별 폭은 단계가 하나라 재양자화가 없음. 진행형 chain (PK432)과 head별 폭을 같이 쓰는 것은 **지원 안 함** (assert).
+   - arms126 새 행:
+     - JK128L16 = E-0121 / E-0124 joint 계획 M128_L16384 (JNT; kv_J128L16.json + plan_J128L16)
+     - JK96L8
+     - oracle 행 HU4 / HU3 / HU2 (균일 폭을 head별 배치로)
+   - **oracle (code/kvt126.py, 아직 안 돌림)**:
+     - unit: 폭 지도 3개 (K 2/3/4/4 · V 4/3/3/2, 모두 3, K 4/2/16/8 · V 8/4/2/3)에서 head별 arena와 각 폭의 균일 arena를 비교. head마다 저장 bytes, get() 값, attention 출력 (K·V 폭이 같은 head)이 bytes 단위로 같아야 함. K·V 폭이 다른 head는 torch 참조와의 차이를 적음.
+     - 엔진: HU4 vs R, HU2 vs K2 (4 items × 640 토큰, graph on). 로짓 top-32와 뽑힌 토큰이 bitwise 같아야 함.
+     - JK128L16의 상태 codec oracle (test126 known, auto_be / auto_max)과 300 s 벤치는 "kvh" 단계에 들어 있음. RTX tok/s는 JK128L16-sbe / -smax 단계에서 잼.
+3. **top-1 ≥ 98 % vs vLLM (지시 3)**
+   - vLLM 기준: code/jsd126.py = E-0125 jsd125 (fq125 fast path, `E125_FQ=1`) + `--kv K4 | K2 | MIX --kvplan` + `--state-bytes`. teacher-forced trace replay로 위치마다 top-128 log-prob를 저장.
+   - trace: E-0118 p6 traces 앞 8개 × 1,024 토큰 = 8,192 step. 8개 모두 ≥ 2,349 토큰. sha256 967877c0…, gs15에는 p3/tr에 복사.
+   - 기준 4개 (M 128 MB):
+     - K4-S20: 엔진 S20 (= U4)과 같은 KV
+     - K3-S20: 엔진 K3S20
+     - PK-S20: 프롬프트의 "S20@128" = E-0125 칸. 엔진에는 PK 진행형 + 상태 행이 없어 참고용
+     - J128L16: MIX + plan_J128L16, state bytes 12,459,104
+   - 엔진 쪽: code/acc126.py. 같은 8 trace를 B 8로 강제함. step마다 엔진 argmax vs vLLM top-1, top-1 log-prob 차, 불일치 위치의 기준 margin을 적음.
+     - 비교 8개: S20 base / sbe / smax vs K4-S20, K3S20 sbe / smax vs K3-S20, S20 sbe vs PK-S20, JK128L16 sbe / smax vs J128L16.
+   - 같은 GPU 조건: 기준과 엔진을 **한 작업 (같은 할당) 안에서** 차례로 돌림 (단계 "top1"; RTX PRO 6000).
+   - H200 / H200-PCIe에 먼저 넣었으나, 예상 시작이 12-16 11:37이라 취소하고 RTX로 옮김. auto 설정은 RTX s1 json을 씀.
+   - 이 경로 (jsd126 MIX, acc126, kvh126, kvt126)는 GPU에서 아직 한 번도 돌지 않았음 (login node py_compile만).
+
+### 작업 (jobs.jsonl)
+| run id | 어디 | 상태 (작성 시점) |
+|---|---|---|
+| E-0126-p3-{s1, top1, K2S5/S20/K3S20 × sbe/snc/smax, kvh, JK128L16-sbe/smax, known, K2S5-base, s1plans} | Slurm RTXPro6000 1782833–1782845, 1782898–1782899, 1782947–1782948 (또는 race로 gs15 GPU 7) | pending |
+| E-0126-p3-race2 | login nohup (race126.sh stages126p3b.txt) | running |
+| E-0126-p3-helper-all | login nohup (helper126p3.sh) | running: race done 줄 + Slurm 17개가 끝나면 results/p3/summary_all.md → 이 파일 끝 |
+| E-0126-p3-vref / -acc / -kvh (1782860/61/97), -top1 / -kvh2 (1782917/18) | Slurm H200 | 시작 전 취소 (대기 35 h) |
+| E-0126-p2-chain | login nohup | 취소 (시작한 단계 0개) |
+
+### GPU-h
+- p3 사용: 0 (작성 시점까지 시작한 GPU 작업 없음).
+- 예상: 단계 17개 약 5–6 GPU-h (엔진 벤치 12개 × ~0.25 h, top1 ~1 h, kvh ~1 h, known ~0.5 h, s1 + plans ~0.5 h). 예산 12 GPU-h.
+
+### 파일 (p3, code/)
+- 새 파일: kvh126.py, kvt126.py, acc126.py, jsd126.py, env126v.sh, race126.sh, helper126p3.sh, sum126p3.py, stages126p3.txt (첫 목록), stages126p3b.txt (지금 목록).
+- 수정: arms126.py (JK / HU 행, E126_KVH).
+- 프로젝트 밖: /data-store1/.../E-0126/{code/env126v.sh, p3/{code, code4, vcode, plans, tr}}, gs15 /SSD/actquant_rloop/E-0126/{code/env126v.sh, p3/...}.
+
+## Calls (exec_p3)
+- 2026-12-15 exec_p3 (00:04–): 위 작업 제출, race + helper.
+- 규칙: sacct와 패턴 kill은 쓰지 않음.
+  - kill은 이 실험의 정확한 PID만: p2 chain 597579, 그리고 내가 띄운 race / helper 890771, 922491, 922501, 926612, 936710.
+  - scancel은 내가 낸 1782860/61/97, 1782917/18만.
+
+## Cleanup (exec_p3)
+- scratchpad 파일은 지움. 스냅숏 code 디렉터리는 대기 중 작업이 쓰므로 남김.

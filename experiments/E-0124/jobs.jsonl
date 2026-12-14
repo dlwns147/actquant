@@ -76,3 +76,11 @@
 {"run_id": "j-M128_L8K_lam1o16", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [5], "gpu_type": "RTX PRO 6000", "t": 1797260222, "kind": "joint", "est_h": 0.3}
 {"run_id": "j-M96_L16K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797260102, "end": 1797260789, "gpu_h": 0.191}
 {"run_id": "j-M128_L16K_lam1o16", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797260825, "kind": "joint", "est_h": 0.3}
+{"run_id": "j-PK-fp32_m128-slKA", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1782363"}
+{"run_id": "j-M128_L8K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797260223, "end": 1797261273, "gpu_h": 0.292}
+{"run_id": "j-M128_L16K_lam1o4", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [5], "gpu_type": "RTX PRO 6000", "t": 1797261307, "kind": "joint", "est_h": 0.3}
+{"run_id": "j-M128_L16K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797260826, "end": 1797261514, "gpu_h": 0.191}
+{"run_id": "j-M128_L16K_lam1", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797261550, "kind": "joint", "est_h": 0.3}
+{"run_id": "j-PK-fp32_m128-slKA", "event": "end", "status": "done", "rc": 0, "start": 1797261091, "end": 1797261576, "slurm": "1782363"}
+{"run_id": "j-M128_L16K_lam1o4", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797261309, "end": 1797261997, "gpu_h": 0.191}
+{"run_id": "j-M128_L16K_lam4", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [5], "gpu_type": "RTX PRO 6000", "t": 1797262032, "kind": "joint", "est_h": 0.3}

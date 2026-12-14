@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-14 05:44 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-15 00:30 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 120 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 176 · measured GPU-h 721.5 · claims 165 · graveyard 171 · open decisions 42
+Experiments 127 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 60 · measured GPU-h 736.1 · claims 165 · graveyard 171 · open decisions 42
 
 ## Decisions (newest first)
 
@@ -130,27 +130,34 @@ Experiments 120 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0127](experiments/E-0127/) | E-0127 — one cap- and length-agnostic joint downgrade ladder (KV unit… |  |  | – | – | – | – | – | 7 |
+| [E-0126](experiments/E-0126/) | E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 … |  |  | – | – | – | – | – | 46 (16 running) |
+| [E-0125](experiments/E-0125/) | E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on v… |  |  | – | – | – | – | – | 4 |
+| [E-0124](experiments/E-0124/) | E-0124 — joint KV x state plan search per cap (probe container, no ve… |  |  | – | – | – | – | – | 30 (2 running) |
+| [E-0123](experiments/E-0123/) | E-0123 — PARK feasibility check for batch 261214-1800-method K2 (stat… |  |  | – | – | – | – | – | 13 |
+| [E-0122](experiments/E-0122/) | E-0122 — does the long-horizon JSD score transfer to non-benchmark tr… |  |  | – | – | – | – | – | 23 (16 running) |
+| [E-0121](experiments/E-0121/) | E-0121 — KV {4,3,2} + mixed-precision KV x state plan surface (probe … |  |  | – | – | – | – | – | 30 (4 running) |
 | [E-0120](experiments/E-0120/) | E-0120 — PARK check (breadth K2): does a KV-read error written into t… |  |  | – | – | – | – | – | 11 |
 | [E-0119](experiments/E-0119/) | E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state c… |  |  | – | – | – | – | – | 13 |
-| [E-0118](experiments/E-0118/) | E-0118 — does the KV-vs-state trade-off reverse across memory caps? (… |  | small (cap per item from the formula into run111b reservation; PK + SnapKV-D fallback = vllm111 PK path + vllm113 eviction hook, copied) | – | – | – | – | – | 47 |
-| [E-0117](experiments/E-0117/) | E-0117 — PARK feasibility check (no verdict): does a joint (state hea… |  |  | – | – | – | – | – | 28 (28 running) |
+| [E-0118](experiments/E-0118/) | E-0118 — does the KV-vs-state trade-off reverse across memory caps? (… |  | small (cap per item from the formula into run111b reservation; PK + SnapKV-D fallback = vllm111 PK path + vllm113 eviction hook, copied) | – | – | – | – | – | 251 |
+| [E-0117](experiments/E-0117/) | E-0117 — PARK feasibility check (no verdict): does a joint (state hea… |  |  | – | – | – | – | – | 28 |
 | [E-0116](experiments/E-0116/) | E-0116 — Breadth or depth on the hybrid at fixed bytes: calibrated ev… | item-clustered paired difference in within-16,384-token cor… | new (E-0113 eviction runner, byte audit) | ✓ | – | – | – | – | 9 |
-| [E-0115](experiments/E-0115/) | E-0115 — calibration + precision pilot for the evict+quantize vs PK q… |  |  | – | – | – | – | – | 5 (5 running) |
+| [E-0115](experiments/E-0115/) | E-0115 — calibration + precision pilot for the evict+quantize vs PK q… |  |  | – | – | – | – | – | 5 |
 | [E-0114](experiments/E-0114/) | E-0114 — Breadth or depth on the hybrid at fixed bytes: calibrated ev… | item-clustered paired difference in within-16,384-token cor… | new (E-0113 eviction runner, byte audit) | ✓ | – | – | – | – | 0 |
 | [E-0113](experiments/E-0113/) | E-0113 — engineering readiness (no verdict): decode-time KV eviction … |  |  | – | – | – | – | – | 20 |
 | [E-0112](experiments/E-0112/) | E-0112 — PARK check (CPU, zero GPU): admission upper bound of early G… |  |  | – | – | done | – | – | 0 |
-| [E-0111](experiments/E-0111/) | E-0111 — method contest: reservation-derived late state switch (fp32 … |  |  | ✓ | ✓ | running | – | pass (kill) | 21 (20 running) |
-| [E-0110](experiments/E-0110/) | E-0110 — PARK check (<= 2 GPU-h per kit 616e7e0): late whole-state sw… |  |  | – | – | ready | – | – | 14 (14 running) |
-| [E-0109](experiments/E-0109/) | E-0109 — GGA+PW state at other bit budgets (quick test; user 12-13 04… | (question) does re-planning GGA at a larger integer budget … |  | – | – | running | – | – | 5 (5 running) |
-| [E-0108](experiments/E-0108/) | E-0108 — joint KV x recurrent-state allocation by length on the vLLM … |  |  | – | – | ready | – | – | 48 (29 running) |
+| [E-0111](experiments/E-0111/) | E-0111 — method contest: reservation-derived late state switch (fp32 … |  |  | ✓ | ✓ | running | – | pass (kill) | 21 |
+| [E-0110](experiments/E-0110/) | E-0110 — PARK check (<= 2 GPU-h per kit 616e7e0): late whole-state sw… |  |  | – | – | ready | – | – | 14 |
+| [E-0109](experiments/E-0109/) | E-0109 — GGA+PW state at other bit budgets (quick test; user 12-13 04… | (question) does re-planning GGA at a larger integer budget … |  | – | – | running | – | – | 5 |
+| [E-0108](experiments/E-0108/) | E-0108 — joint KV x recurrent-state allocation by length on the vLLM … |  |  | – | – | ready | – | – | 48 |
 | [E-0107](experiments/E-0107/) | E-0107 — a fast length-resolved screen: teacher-forced dNLL by positi… |  |  | – | – | running | – | – | 13 |
 | [E-0106](experiments/E-0106/) | E-0106 — length-resolved cost of KIVI g128 low-bit KV vs recurrent-st… | per (task, bin), paired mean score difference of each step … |  | – | – | smoke_pending | – | – | 81 |
-| [E-0105](experiments/E-0105/) | Preregistration — E-0105: Is recurrent-state compression damage recov… | (question) On items where a GGA+PW-compressed state makes t… | small-to-new (engine98i: per-row state codec switch at generated step t; re-prefill continuation runner) | – | – | running | – | – | 14 (2 running) |
+| [E-0105](experiments/E-0105/) | Preregistration — E-0105: Is recurrent-state compression damage recov… | (question) On items where a GGA+PW-compressed state makes t… | small-to-new (engine98i: per-row state codec switch at generated step t; re-prefill continuation runner) | – | – | running | – | – | 14 |
 | [E-0104](experiments/E-0104/) | E-0104 — measurement: how KV quantization (and state compression) tur… |  |  | – | – | done_exec_1 | – | – | 0 |
 | [E-0103](experiments/E-0103/) | E-0103 — PoC (PI-21): does a termination-hazard calibration score ran… |  |  | – | – | – | – | – | 0 |
 | [E-0102](experiments/E-0102/) | E-0102 — PoC (PI-20): does promoting recent-KV precision at loop onse… |  |  | – | – | – | – | – | 0 |
 | [E-0099](experiments/E-0099/) | E-0099 — benchmark suite beyond MATH: long-input and long-output task… |  | small (scorer fixes; the Tmax fix in every engine; RULER scorer import fix; launch glue). | ✓ | – | done | – | – | 52 |
-| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 203 (51 running) |
+| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 203 |
 | [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-q… |  |  | ✓ | ✓ | running | – | – | 0 |
 | [E-0088](experiments/E-0088/) | E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the projec… |  |  | ✓ | ✓ | cancelled | – | – | 0 |
 | [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression re… |  |  | – | ✓ | running | – | – | 5 |
@@ -268,6 +275,22 @@ Graveyard entries with a revive condition (check whether it is now met): G-0148 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
 | lit-261213-0612-dynalloc | – | – | – | – | 0 |
+| 261214-1800-method (claude=literature codex=observations | areas: recurrent state; mixed precision; kv cache; memory budget; allocation search
+# Areas (batch 261214-1800-method; facts only)
+- Goal: CHARTER D1 (G-31 b): joint KV + recurrent-state allocation on Qwen3.5-4B (W4 AWQ fixed); beat KIVI g128, GGA+PW, PM-KVQ at equal measured runtime memory on long output (MATH, cap 16K), no loss on long input. User D-094 / D-095 / D-096 / D-097 (process/directives.md).
+- Areas: recurrent state; mixed precision; kv cache; memory budget; allocation search.
+- New fact: E-0118 p5 (observations): the best state plan per cap beats PK at every cap 80-160 MB (+29 ... +7.2), +1.4 at 192 MB; accuracy is non-monotone in state bytes at a cap.
+- New fact: E-0118 p6: long-horizon trace-replay JSD (last512 / pos8-16K) ranks 41 measured cells with Spearman -0.95 vs accuracy; short windows (pre512, pos0-2K) do not (+0.07 / -0.16).
+- New fact: E-0118 p7: no long-input loss of the state plans vs PK at equal cap at 64K and 128K.
+- Byte facts and frontier rows as in scouts/261214-0750-statemix/areas.md.) | [1 gaps](scouts/261214-1800-method/codex.md) (bridge 1) | [0 gaps](scouts/261214-1800-method/claude.md) | [codex](scouts/261214-1800-method/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
+| 261214-0750-statemix (codex=literature claude=observations | areas: recurrent state; mixed precision; kv cache; memory budget; allocation search
+# Areas (batch 261214-0750-statemix; facts only)
+- Goal: CHARTER D1 (G-31 b) joint KV + recurrent-state allocation on Qwen3.5-4B (W4 AWQ fixed; 24 GDN + 8 attention layers); win = beat KIVI g128, GGA+PW, PM-KVQ at equal measured runtime memory on long output (MATH, cap 16K), no loss on long input.
+- User words D-094: a family of per-sequence memory caps; KV and state re-optimized jointly as output grows. D-095: "kv state 세팅과 별개로 어떻게 특정 메모리 및 늘어나는 토큰 수에 맞춘 최적의 KV state 최적화 세팅을 탐색할건지에 대한 방법도 필요함".
+- Areas: recurrent state; mixed precision; kv cache; memory budget; allocation search.
+- Frontier rows: PM-KVQ (dense row 5), HqeKV, MultiAlloc (dense 1 / 2); GGA+PW (hybrid row 2), arXiv:2611.38968 HybridQuant (hybrid row 1); StateTier arXiv:2612.07603; Lost in Rounding arXiv:2611.12127; BreadthKV, R-KV.
+- Byte facts: KV bytes/token (8 attention layers) = 2,048*b + 512; fp32 GDN state 50,331,648 B (768 heads, 65,536 B each); conv 1,179,648 B; GGA@4+PW 9.09 MB; all-fp16 heads + PW queue 26.79 MB.
+- Measured records: see observations.md (E-0118 probes p1-p3 at caps 64-160 MB, E-0111, E-0100, E-0109, E-0117, E-0119, E-0120).) | [1 gaps](scouts/261214-0750-statemix/codex.md) (bridge 1) | [1 gaps](scouts/261214-0750-statemix/claude.md) (bridge 1) | [codex](scouts/261214-0750-statemix/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261214-0300-search (claude=literature codex=observations | areas: allocation search; memory budget; kv cache; recurrent state; mixed precision
 # Batch 261214-0300-search — areas (facts only)
 
@@ -287,7 +310,7 @@ Measured baseline record (ours; status in brackets):
 - Static cells by cap (scored as if capped at L(M)): MATH best cell K2S5 <= 50 MB, K3S5 60-150 MB, KV4+fp32 >= 200 MB [E-0108, re-read 12-13]; static cells stop generating at L(M).
 - Per-MB cost (state minus KV, points per MB): +0.84 at 4-8K, +1.64 at 8-16K, +1.12 at 16-32K (resolved), <4K +0.07 [-0.51, +0.46] [E-0100, audited hold].
 - Byte facts: KV 2,048 b + 512 B per token over 8 attention layers (bf16 32,768); fp32 GDN state 50,331,648 B; conv 1,179,648 B; GGA+PW 9.09 MB (5.78 b), 10.5 MB (6.70 b), 12.0 MB (7.60 b) [E-0116 ledger, E-0109].
-- Runner: vLLM 0.35 with KV / state fake quant, ~3.5K generated tok/s per arm per RTX PRO 6000 [E-0111].) | [1 gaps](scouts/261214-0300-search/codex.md) (bridge 1) | [1 gaps](scouts/261214-0300-search/claude.md) (bridge 1) | [codex](scouts/261214-0300-search/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
+- Runner: vLLM 0.35 with KV / state fake quant, ~3.5K generated tok/s per arm per RTX PRO 6000 [E-0111].) | [1 gaps](scouts/261214-0300-search/codex.md) (bridge 1) | [1 gaps](scouts/261214-0300-search/claude.md) (bridge 1) | [claude](scouts/261214-0300-search/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261214-0300-search/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 1; codex: ; split 0 | 0 |
 | 261213-2340-jointbudget (codex=literature claude=observations | areas: kv cache; recurrent state; hybrid; mixed precision; memory budget
 WARN: no scouts/261213-2340-jointbudget/areas.md (frontier row behind each area)) | [1 gaps](scouts/261213-2340-jointbudget/codex.md) (bridge 1) | [1 gaps](scouts/261213-2340-jointbudget/claude.md) (bridge 1) | [claude](scouts/261213-2340-jointbudget/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-2340-jointbudget/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | 0 |
 | 261213-2330-twin (claude=literature codex=observations | areas: kv cache; eviction; hybrid; dense; reasoning
@@ -359,13 +382,8 @@ Goal: Hybrid W / KV / recurrent-state allocation (process/frontier.md), restrict
 3. Dense row 5 (PM-KVQ 2505.18610) + recent dynamic KV (MixKVQ ACL 2026, SemKV 2608.28911, KVC-Q, Kitty 2511.18643, QEvict 2608.05326, MultiAlloc 2610.18642): open point = dynamic precision is per request with a fixed budget and one-way demotion; no allocation across requests in a shared batch / pool; importance from current attention / query, not from accumulated long-generation drift; packed-kernel and metadata cost not in the accounting; no comparison with a strong static allocator at equal memory; nothing for hybrids.
 Scope: KV + state only (weights fixed at W4 or BF16); Qwen3.5-4B / 2B hybrid and Qwen3-8B dense; long input (>= 16K) and long output (thinking 8-32K); batch > 1 allowed (batch-invariant engines exist); measured peak memory.) | [0 gaps](scouts/261210-1516-hyb-kvdyn-0R5m/codex.md) | [1 gaps](scouts/261210-1516-hyb-kvdyn-0R5m/claude.md) (bridge 1) | [codex](scouts/261210-1516-hyb-kvdyn-0R5m/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261210-0443-pi-tracescore-CnPu | – | – | [codex](scouts/261210-0443-pi-tracescore-CnPu/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
-| 261210-0413-dense-search-VWie (claude=literature codex=observations | areas: kvtuner; knapsack; mixed-precision; pareto; think
-# Areas (from process/frontier.md, 2026-12-09; goal 2 only)
-- Goal 2 rows 1-2 (HqeKV, MultiAlloc): KV-only searches with weights fixed; the ranking reverses between workloads.
-- Goal 2 row 4 (KV Pareto) and "what no method demonstrates": W and KV searched under one measured peak, 16-128K, against grid and an unchanged knapsack.) | [0 gaps](scouts/261210-0413-dense-search-VWie/codex.md) | [0 gaps](scouts/261210-0413-dense-search-VWie/claude.md) | – | – | 0 |
-| 261210-0306-pi-dense2-OKSr | – | – | [codex](scouts/261210-0306-pi-dense2-OKSr/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 
-Last 30 batches: 15 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0 adopted.
+Last 30 batches: 16 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -373,9 +391,16 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0127](experiments/E-0127/) | E-0127 — one cap- and length-agnostic joint downgrade ladder (KV units + state … | – | – | – | 0.00 |
+| [E-0126](experiments/E-0126/) | E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 … | – | – | – | 0.88 |
+| [E-0125](experiments/E-0125/) | E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and t… | – | – | – | 0.00 |
+| [E-0124](experiments/E-0124/) | E-0124 — joint KV x state plan search per cap (probe container, no verdict) | – | – | – | 4.16 |
+| [E-0123](experiments/E-0123/) | E-0123 — PARK feasibility check for batch 261214-1800-method K2 (state rebuild … | – | – | – | 0.00 |
+| [E-0122](experiments/E-0122/) | E-0122 — does the long-horizon JSD score transfer to non-benchmark traces? (pro… | – | – | – | 0.00 |
+| [E-0121](experiments/E-0121/) | E-0121 — KV {4,3,2} + mixed-precision KV x state plan surface (probe container,… | – | – | – | 0.00 |
 | [E-0120](experiments/E-0120/) | E-0120 — PARK check (breadth K2): does a KV-read error written into the fp32 GD… | – | – | – | 0.00 |
 | [E-0119](experiments/E-0119/) | E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state carry a gen… | – | – | – | 0.00 |
-| [E-0118](experiments/E-0118/) | E-0118 — does the KV-vs-state trade-off reverse across memory caps? (PK vs stat… | – | – | – | 0.00 |
+| [E-0118](experiments/E-0118/) | E-0118 — does the KV-vs-state trade-off reverse across memory caps? (PK vs stat… | – | – | – | 9.54 |
 | [E-0117](experiments/E-0117/) | E-0117 — PARK feasibility check (no verdict): does a joint (state head + K bloc… | – | – | – | 0.00 |
 | [E-0116](experiments/E-0116/) | E-0116 — Breadth or depth on the hybrid at fixed bytes: calibrated evict+quanti… | – | – | – | 0.00 |
 | [E-0115](experiments/E-0115/) | E-0115 — calibration + precision pilot for the evict+quantize vs PK question (d… | – | – | – | 0.00 |

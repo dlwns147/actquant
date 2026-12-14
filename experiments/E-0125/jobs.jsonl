@@ -3,3 +3,4 @@
 {"run_id": "E-0125-p1-chain-g7b", "exp": "E-0125", "event": "launch", "launched": "2026-12-14T23:39:40+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "cmd": "code/chain125.sh 7 jsd30", "eta": "+12 min"}
 {"run_id": "E-0125-p1-tok-S20m128-fq", "event": "eta", "eta": "2026-12-15T00:30", "why": "PI estimate"}
 {"run_id": "E-0125-p1-chain-g7c", "exp": "E-0125", "event": "launch", "launched": "2026-12-14T23:53:21+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "cmd": "code/chain125.sh 7 acc30x", "eta": "2026-12-15T01:05+09:00"}
+{"run_id": "E-0125-p1-chain-g7b", "event": "eta", "eta": "2026-12-15T01:05"}

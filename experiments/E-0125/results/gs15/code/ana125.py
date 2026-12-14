@@ -58,8 +58,9 @@ for cell, arm_old, M in (('S20@128', 'S20_S20m128k', 128), ('S30@160', 'S30_S30m
     new = pu(nf); o = {}
     for r in oldpu:
         if r['arm'].startswith(arm_old) and r['M'] == M * 10 ** 6: o.setdefault(r['id'], {})[r['k']] = r['value']
-    ids = sorted(i for i in o if i in new and len(new[i]) == 3 and len(o[i]) == 3)
-    ks = sorted({k for i in ids for k in new[i]})
+    for i, kv_ in pu(sorted(glob.glob(f'{G}/old/acc/{tag}k*-old_pu.jsonl'))).items(): o.setdefault(i, {}).update(kv_)   # E-0125 old-path extra seeds
+    ks = sorted(set.intersection(*[set(new[i]) & set(o.get(i, {})) for i in new]))
+    ids = sorted(i for i in o if i in new and all(k in new[i] and k in o[i] for k in ks))
     a_ = np.array([np.mean([new[i][k] for k in ks]) for i in ids]); b_ = np.array([np.mean([o[i][k] for k in ks]) for i in ids]); d = a_ - b_
     per_k = {k: dict(new=100 * float(np.mean([new[i][k] for i in ids])), old=100 * float(np.mean([o[i][k] for i in ids]))) for k in ks}
     acc[cell] = dict(n_items=len(ids), seeds=ks, new=100 * float(a_.mean()), old=100 * float(b_.mean()), diff=100 * float(d.mean()), paired_se=100 * float(d.std(ddof=1) / math.sqrt(len(ids))),

@@ -7,3 +7,7 @@ eq one_fqfd {'o1': 192, 'o1_maxabs': 3.814697265625e-06, 'o1_refmax': 0.40234375
 ms 128 {'cls1': 0.6743, 'base': 0.7451, 'fqfd': 0.5567, 'one': 0.6771, 'one_fqfd': 0.4365}
 ms 512 {'cls1': 2.5154, 'base': 2.2792, 'fqfd': 1.812, 'one': 2.4842, 'one_fqfd': 1.5847}
 plan S5 {'file': '/SSD/actquant_rloop/work/rloop/experiments/E-0067/results/gga_plan.pt', 'ms_step': {'base': 67.616, 'fqfd': 52.061, 'one': 73.26, 'one_fqfd': 46.827}}
+plan S20 {'file': '/SSD/actquant_rloop/work/rloop/experiments/E-0121/results/plans/plan_S20.pt', 'ms_step': {'base': 46.03, 'fqfd': 39.281, 'one': 46.149, 'one_fqfd': 35.122}}
+plan J96L8 {'file': '/SSD/actquant_rloop/work/rloop/experiments/E-0121/results/anchors/plan_J96L8.pt', 'ms_step': {'base': 66.199, 'fqfd': 54.91, 'one': 70.099, 'one_fqfd': 48.588}}
+done /SSD/actquant_rloop/E-0126/bench126c_rtx.json
+EXIT 0 1797261089

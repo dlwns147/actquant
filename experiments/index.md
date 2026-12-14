@@ -107,23 +107,23 @@
 - E-0105 · running · Preregistration — E-0105: Is recurrent-state compression damage recoverable by promoting the state … · (question) On items where a GGA+PW-compressed state makes the run cap but fp32 state finishes correctly, what share
 - E-0106 · smoke_pending · E-0106 — length-resolved cost of KIVI g128 low-bit KV vs recurrent-state quantization on separate l… · per (task, bin), paired mean score difference of each step (A0->K4, K4->K3, K3->K2, K4->S5, K2->K2S5, S5->K2S5)
 - E-0107 · running · E-0107 — a fast length-resolved screen: teacher-forced dNLL by position on fixed long reasoning tra… · ESTIMAND MISSING
-- E-0108 · running · E-0108 — joint KV x recurrent-state allocation by length on the vLLM fake-quant runner (hybrid Qwen… · ESTIMAND MISSING
+- E-0108 · ready · E-0108 — joint KV x recurrent-state allocation by length on the vLLM fake-quant runner (hybrid Qwen… · ESTIMAND MISSING
 - E-0109 · running · E-0109 — GGA+PW state at other bit budgets (quick test; user 12-13 04:1x "간단히 테스트 해봐 ggapw는") · (question) does re-planning GGA at a larger integer budget (5, 6 bits nominal; + PW queue) give intermediate state leve…
-- E-0110 · running · E-0110 — PARK check (<= 2 GPU-h per kit 616e7e0): late whole-state switch fp32 -> GGA+PW at the bud… · ESTIMAND MISSING
+- E-0110 · ready · E-0110 — PARK check (<= 2 GPU-h per kit 616e7e0): late whole-state switch fp32 -> GGA+PW at the bud… · ESTIMAND MISSING
 - E-0111 · running · E-0111 — method contest: reservation-derived late state switch (fp32 -> GGA+PW) vs the strongest st… · ESTIMAND MISSING
 - E-0112 · done · E-0112 — PARK check (CPU, zero GPU): admission upper bound of early GGA+PW running state under cont… · ESTIMAND MISSING
 - E-0113 · - · E-0113 — engineering readiness (no verdict): decode-time KV eviction (SnapKV-D, R-KV scorer) + quan… · ESTIMAND MISSING
 - E-0114 · - · E-0114 — Breadth or depth on the hybrid at fixed bytes: calibrated evict+quantize (BreadthKV recipe… · item-clustered paired difference in within-16,384-token correct rate, calibrated SnapKV-D minus PK, all 1086 E-0111 pm …
-- E-0115 · running · E-0115 — calibration + precision pilot for the evict+quantize vs PK question (disjoint train items;… · ESTIMAND MISSING
+- E-0115 · - · E-0115 — calibration + precision pilot for the evict+quantize vs PK question (disjoint train items;… · ESTIMAND MISSING
 - E-0116 · - · E-0116 — Breadth or depth on the hybrid at fixed bytes: calibrated evict+quantize (BreadthKV recipe… · item-clustered paired difference in within-16,384-token correct rate, calibrated SnapKV-D minus PK, all 1086 E-0111 pm …
-- E-0117 · running · E-0117 — PARK feasibility check (no verdict): does a joint (state head + K block) demotion score ch… · ESTIMAND MISSING
+- E-0117 · - · E-0117 — PARK feasibility check (no verdict): does a joint (state head + K block) demotion score ch… · ESTIMAND MISSING
 - E-0118 · - · E-0118 — does the KV-vs-state trade-off reverse across memory caps? (PK vs state-compressed PK at b… · ESTIMAND MISSING
 - E-0119 · - · E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state carry a generated operand after… · ESTIMAND MISSING
 - E-0120 · - · E-0120 — PARK check (breadth K2): does a KV-read error written into the fp32 GDN state persist afte… · ESTIMAND MISSING
-- E-0121 · probe container (D-097): KV {4,3,2} + mixed KV x state plans, joint knapsack, accuracy grid at 96/128/160 MB · p1 running (opus, Slurm H200, <=30 GPU-h) · author claude
-- E-0122 · probe container (D-096 / D-005): long-horizon JSD score on non-benchmark traces, 41 E-0118 p6 cells · p1 running (sonnet, gs15, <=10 GPU-h) · author claude
-- E-0123 · PARK feasibility (batch 261214-1800-method K2): token-ID 512-token GDN state rebuild at first forced KV demotion — peak bytes, transition gap, tok/s at 112/160 MB · p1 running (sonnet, <=8 GPU-h) · author claude
-- E-0124 · probe container (D-099): joint KV x state plan family per cap (exchange-rate sweep) scored by long-horizon JSD, accuracy of the picks vs corners · p1 running (sonnet, gs15, <=20 GPU-h) · author claude
-- E-0125 · tooling probe (user 12-14 22:0x speed): profile + exact speed-up of state fake-quant arms (~1.1K vs A0 3.5K tok/s) · p1 running (opus, <=4 GPU-h) · author claude
-- E-0126 · D3 tooling (D-100): packed KV x state engine for joint plans (mixed state widths incl. fp32 heads, KIVI g128 KV maps) + speed to >= 6,000 tok/s · p1 running (opus, Slurm/gs15, <=20 GPU-h) · author claude
-- E-0127 · probe container (D-103): one cap/length-agnostic joint downgrade ladder over KV units + state heads applied online · p1 tooling running (sonnet, Slurm, <=6 GPU-h) · author claude
+- E-0121 · running · E-0121 — KV {4,3,2} + mixed-precision KV x state plan surface (probe container, no verdict) · ESTIMAND MISSING
+- E-0122 · running · E-0122 — does the long-horizon JSD score transfer to non-benchmark traces? (probe container, no ver… · ESTIMAND MISSING
+- E-0123 · - · E-0123 — PARK feasibility check for batch 261214-1800-method K2 (state rebuild at the first forced … · ESTIMAND MISSING
+- E-0124 · running · E-0124 — joint KV x state plan search per cap (probe container, no verdict) · ESTIMAND MISSING
+- E-0125 · - · E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and the cheapest exact sp… · ESTIMAND MISSING
+- E-0126 · running · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
+- E-0127 · - · E-0127 — one cap- and length-agnostic joint downgrade ladder (KV units + state heads), applied onli… · ESTIMAND MISSING

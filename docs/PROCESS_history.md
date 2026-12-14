@@ -109,3 +109,25 @@ Evidence moved out of PROCESS.md, quoted as it was, under the section and paragr
 ### templates/site_status.example.sh
 - "a fresh multi-hop connection per poll was what loaded the login node on 12-07, not the polling itself"
 - "(12-07: the home quota hit its limit and the kit's own inbox could not write)"
+
+## Moved 12-15 (cleanup of dated asides)
+### Roles and models
+- Scouts: "(`cxmr`; user 12-13: astra in stage 2 plus the gates would fill the Codex window)"
+### Step 1: Theses and user directions
+- Request row: "(12-14: a user asked about twelve times for a gap or a model and got another batch each time)"
+### Step 1: Frontier and choosing a batch's areas
+- Families: "(user 12-14: a standard recipe first measured after weeks of candidates beat the incumbent they were gated against by ~30 points)"
+### Step 1: When to run a batch
+- Before another batch: "(12-14: projects answered every request, precision shortfall and design defect with a new batch)"
+### Step 1: Value gate
+- Claude gate on every candidate: "(user 12-14: with Claude seeing only what Codex passed, one model's REJECT ended most candidates; where both had judged, Claude rated 41 of 103 Codex REJECTs PASS / PARK / MERGE). Batches gated from 12-14 on."
+### Step 1: Apply the gate verdicts
+- First test: "(user 12-14: valuable questions died on test design and repairs narrowed them into trivial comparisons; the unreviewed probes produced the results that changed decisions). Candidates gated from 12-14 on; it replaces the earlier design-repair-with-data and split-PARK routes."
+### Step 1: PI leads and candidates
+- "(user 12-14: the PI's picture had taken the place of the scouts' proposals; the same day, a design the user asked for had no way in)"
+### 2. New experiment
+- "(12-14: six claims merged into one prereg ended with one tested, five unresolved)"
+### Step 3: Round cap
+- "(12-14: one prereg went through 23 rounds; four for preregs started 12-14 before the commit that set two, two after it, as a trial)"
+### Step 5: Executor model tier
+- "(12-14: 83% of one project's executor spend was Opus on code 'a test must certify', which is the Sonnet row)"
