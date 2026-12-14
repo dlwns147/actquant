@@ -58,3 +58,5 @@
 {"run_id": "E-0128-p2-tok16", "event": "eta", "eta": "2026-12-15T04:00", "note": "PI default (executor gave none / relative)"}
 {"run_id": "E-0128-p2-kv16", "event": "eta", "eta": "2026-12-15T04:00", "note": "PI default (executor gave none / relative)"}
 {"run_id": "E-0128-p2-ref8b", "event": "eta", "eta": "2026-12-15T04:00", "note": "PI default (executor gave none / relative)"}
+{"run_id": "E-0128-p3b-v1", "event": "eta", "eta": "waiting for p2 fast128 verdict (seg64 fails: Spearman -0.07; tok16 not yet judged by p2); 513 unit plans staged at gs15 run_p3/inbox; eval128 fallback ~28-140 GPU-h, over budget", "note": "GPU order: E-0128 p3b goes before E-0122 on gs15 2,4"}
+{"run_id": "E-0128-p2-cmp8", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "cmp8_p2.sh: fast128 tok / seg64 / hybrid1024 / kv-only on 21 plans x sub8", "eta": "~25 min"}

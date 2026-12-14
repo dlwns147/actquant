@@ -117,3 +117,33 @@ fast128 통과(p2 보고 또는 jobs.jsonl) 확인 뒤, gs15에서(`$R` = `/SSD/
 
 ### 호출 기록
 - 2026-12-15 exec_p3d (sonnet): 새 파일 `code/{abar_p3d.py, dpprop128.py}`; gs15 `/SSD/actquant_rloop/E-0128/p3d/{abar_p3d.py, abar.npz}`. 임시 파일 정리함(gs15 /tmp에 잘못 복사한 스크립트 1개도 바로 지움).
+
+## probe p3b
+
+**상태 (12-15 02:50, exec_p3b): `waiting_p2` — 평가기가 아직 정해지지 않아 GPU 실행은 하나도 하지 않았습니다 (0 GPU-h). 판정 없음.**
+
+### 사실 (1) 평가기 선택 (단계 1): p2 보고가 이 호출 안에 나오지 않았습니다 (01:36 ~ 02:50 대기)
+- p2 보고(`## probe p2`)와 fast128 통과 줄은 02:50까지 없습니다. p2는 그동안 fast128을 고치고 있었습니다(01:5x fid64를 p2가 직접 끔: fq125 커널이 상태 행 0(null 슬롯)을 건너뛰는 버그; 이후 tok24 → tok16 재시도 중).
+- 아래 두 결과는 p2 gs15 `/SSD/actquant_rloop/E-0128/{seg64,tok16}`의 산출물을 내가 `ana_p2.py` 방식으로 다시 읽은 것입니다(p2의 판정이 아님).
+
+| fast128 변형 | 비교 칸 | Spearman | Kendall | 칸당 같은 argmin | 비고 |
+|---|---:|---:|---:|---|---|
+| seg64 (chunk 경계 C=64, 120 trace) | 17 (E-0124 칸) | −0.074 | −0.082 | 96 / 128 / 160 모두 다름 | fast / 기준 비율 중앙값 0.25 (0.07–0.68) |
+| tok16 (토큰 단위, strat 16 trace) | 16 | 0.053 | 0.093 | 128 다름, 160 같음, 96 다름 | 비율 중앙값 0.60 |
+
+- **seg64는 통과 기준(Spearman ≥ 0.95)에 크게 못 미칩니다.** tok16의 낮은 수치는 기준의 문제도 큽니다: E-0124 L8K 칸 · K3-fp32 칸은 cap 때문에 8K 이후 KV 압축이 일어나는데 fast128은 압축 없는 정적 KV라서(p1 사실 2와 같은 이유) 같은 잣대가 아닙니다(K3-fp32 세 cap이 fast에서 모두 2.497e-4로 같음). cap 압축이 없는 L16K 칸끼리만 보면 tok16은 순서가 기준과 같습니다(M128 L16K 5개: 기준 0.787 < 0.819 < 0.819 < 0.925 < 1.32 ×1e-3, fast 0.564 < 0.582 < 0.598 < 0.746 < 1.036; M160 L16K 2개도 같음). 단 표본이 7개뿐이라 통과 근거가 아닙니다. 통과 여부는 p2 보고를 기다립니다.
+- eval128 decode replay로 바꾸는 길은 예산이 안 됩니다: 측정 속도 8 trace(67K 토큰) 190–210 s / 플랜(`ref8`). 단위 플랜 513개 × 8 trace = 약 28 GPU-h, strat40(토큰 0.33) ≈ 1,000 s / 플랜 × 513 ≈ 140 GPU-h (예산 24 GPU-h). fast128 tok16은 29–32 s / 플랜(16 trace) → 513개 ≈ 4.4 GPU-h. 그래서 fast128이 통과하지 않으면 513개 단위 비용은 이 예산으로 못 구하고, 단위 수를 줄이는 결정(예: 상태 그룹 96 → 대표만)이 따로 필요합니다.
+- gs15 GPU: 이 호출 동안 3·6 제외 전부 다른 작업이 잡고 있었고 GPU 4·5·7이 02:13부터 가끔 비었으나 p2가 5를 계속 씀. 나는 GPU를 쓰지 않았습니다.
+
+### 사실 (2) 준비해 둔 것 (CPU / 짧은 확인만, 단계 4 도구)
+- `code/mkrun128.py`: DP 플랜 json(enc128: W, state_bits, f2, f3) → E-0124 러너 형식(`kv_<tag>.json` = `{W, avg}`, `plan_<tag>.pt` = GGA 플랜(E-0124 `plan124.joint`와 같은 구조, 층 이름 · 폭 w는 `calib118.pt`)) + `runs.json`(`--state J<tag> --s32 --state-bytes`, 전부 fp32이면 `--state fp32`). **바이트 장부 확인을 내장**: 러너 상태 바이트(헤드 바이트 합 + 큐 768헤드 + 4×24)가 enc128 `f3 − SCR − CONV`와 같아야 하고 KV B/token Σ(32w+8)이 `f2`와 같아야 멈추지 않음. gs15 aqrl_main에서 DP v0 플랜 2개로 실행: `ledger_ok: true` 2 / 2 (KV 4608 B/tok; f3 14,553,184 / 9,093,216).
+- 단위 플랜 513개(`unit128.py mk`)를 gs15 `/SSD/actquant_rloop/E-0128/run_p3/inbox`에 올려 두었습니다(base 1 + KV 32 + 상태 480). 시험용 `p3b/`(플랜 46개 + mkrun128.py)도 gs15에 있습니다.
+- 정확도 실행은 E-0124 `acc124.sh`와 같되 `E125_FQ=1 python -u code/run125.py`(E-0125 빠른 경로)로 바꿉니다(`--cap 16384 --items items/pilot118.json --k <seed> --max-seqs 128 --util 0.85`). 비교 칸 K3-fp32 / S20 / S30 / PK는 E-0121 p1 / p1d `pu_*.jsonl`(cap 96 / 128 / 160만 있음; **cap 192는 E-0121에 없어서** 192 칸은 같은 cap의 비교 칸을 새로 돌려야 함). 이 줄들은 아직 실행하지 않았습니다.
+
+### 다음 호출이 할 일 (순서)
+1. p2 보고 또는 jobs.jsonl 통과 줄 확인. 통과 → 아래 2. 실패 / 변형 확정 못 함 → 단위 수 줄이기 결정(예: 상태 헤드그룹당 폭 2·6만 측정 + 나머지 보간)을 PI에게 기록(D-052, 기다리지 않음)하고 같은 평가기 하나로 진행.
+2. `R=/SSD/actquant_rloop/E-0128/run_p3`에서 fast128 한 모델 연속 실행으로 513개(`--inbox $R/inbox --out $R/cells`, p2의 최종 인자) → `unit128.py col` → `dp128.py --costs results/costs_v1.npz --out results/dp/v1` → 20–30개 front 점 재측정 → `addit128.py` → `mkrun128.py` → run125 정확도(120 item × 3 seed).
+3. 예상 GPU-h(fast128 tok16 기준): 단위 4.4 + 가법성 ~0.4 + 정확도 4 plan × 3 seed × ~0.5 ≈ 6 + 비교 칸 192 ≈ 1.5 → 약 12 GPU-h(예산 24 안).
+
+### 호출 기록
+- 2026-12-15 exec_p3b (sonnet): 새 파일 `code/mkrun128.py`. gs15에 `run_p3/inbox`(513 플랜), `p3b/`. GPU-h 0. 임시 파일은 정리함.

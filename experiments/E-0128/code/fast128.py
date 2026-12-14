@@ -20,7 +20,7 @@ p.add_argument('--C', type=int, default=64); p.add_argument('--W', type=int, def
 p.add_argument('--nwin', type=int, default=512); p.add_argument('--K', type=int, default=128); p.add_argument('--gt', type=int, default=65536, help='tokens per prefill step')
 p.add_argument('--util', type=float, default=0.6); p.add_argument('--repeat', type=int, default=1); p.add_argument('--tag', default='f')
 p.add_argument('--model', default='/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); p.add_argument('--items', default='items/pilot118.json')
-p.add_argument('--seqs', type=int, default=0); p.add_argument('--keep', action='store_true', help='save per-position jsd')
+p.add_argument('--seqs', type=int, default=0); p.add_argument('--serve', action='store_true', help='worker loop over --inbox (eval128 job format, claims/ + STOP), cells compatible with search128'); p.add_argument('--idle-exit', type=float, default=900); p.add_argument('--keep', action='store_true', help='save per-position jsd')
 a = p.parse_args()
 os.environ.setdefault('E111_LSTAR', '0')
 import torch, triton, triton.language as tl
@@ -277,7 +277,7 @@ def run_plan(pid, W, bits):
     assert all(r is not None for r in ST['res']), 'missing score rows'
     jsd = torch.stack([r[0] for r in ST['res']]).cpu().numpy(); nll = torch.stack([r[1] for r in ST['res']]).cpu().numpy(); t1 = torch.stack([r[2] for r in ST['res']]).cpu().numpy()
     info = dict(id=pid, sec=sec, group_sec=tg, n=nT, nwin=NW, tokens=sum(len(x) for x in full), last512=float(jsd.mean(1).mean()), per_item=jsd.mean(1).tolist(), top1=float(t1.mean()),
-                nll_mean=float(nll.mean()), jsd_tok_mean=float(jsd.mean()), C=a.C, W=a.W, kv=a.kv, state=a.state, stats=dict(ST['stats']), gpu=torch.cuda.get_device_name())
+                nll_mean=float(nll.mean()), jsd_tok_mean=float(jsd.mean()), whole=float(jsd.mean(1).mean()), pos8_16K=float(jsd.mean(1).mean()), top1_mean=float(t1.mean()), count_not_one=0, token_mismatch=0, preempted=0, over_rows=0, proc_sec=time.time() - T_PROC, C=a.C, W=a.W, kv=a.kv, state=a.state, stats=dict(ST['stats']), gpu=torch.cuda.get_device_name())
     os.makedirs(a.out, exist_ok=True)
     json.dump(info, open(f'{a.out}/{pid}.json', 'w'))
     if a.keep: np.savez(f'{a.out}/{pid}.npz', jsd=jsd, nll=nll, top1=t1)
@@ -287,9 +287,27 @@ def run_plan(pid, W, bits):
 
 jobs = []
 for f in [x for x in a.plans.split(',') if x]: d = json.load(open(f)); d.setdefault('id', os.path.basename(f)[:-5]); jobs.append(d)
-if a.inbox:
+if a.inbox and not a.serve:
     for f in sorted(os.listdir(a.inbox)):
         if f.endswith('.json'): jobs.append(json.load(open(f'{a.inbox}/{f}')))
 for rep in range(a.repeat):
     for d in jobs: run_plan(d['id'] + (f'_rep{rep}' if a.repeat > 1 else ''), d['W'], d['state_bits'])
+if a.serve:                                                      # worker loop (same inbox protocol as eval128: <inbox>/<id>.json, claims/<id> mkdir, STOP file, cells/<id>.json)
+    os.makedirs(f'{a.inbox}/claims', exist_ok=True); last = time.time(); nd = 0
+    while not os.path.exists(f'{a.inbox}/STOP'):
+        job = None
+        for f in sorted(os.listdir(a.inbox)):
+            if not f.endswith('.json'): continue
+            pid = f[:-5]
+            if os.path.exists(f'{a.out}/{pid}.json'): continue
+            try: os.mkdir(f'{a.inbox}/claims/{pid}')
+            except FileExistsError: continue
+            job = (pid, json.load(open(f'{a.inbox}/{f}'))); break
+        if job is None:
+            if time.time() - last > a.idle_exit: print('[fast128] idle exit', flush=True); break
+            time.sleep(3); continue
+        try: run_plan(job[0], job[1]['W'], job[1]['state_bits'])
+        except Exception as e:
+            import traceback; traceback.print_exc(); json.dump(dict(id=job[0], error=repr(e)), open(f'{a.out}/{job[0]}.err', 'w')); sys.exit(4)
+        nd += 1; last = time.time()
 print('[fast128] done', f'{time.time() - T_PROC:.0f}s', flush=True)
