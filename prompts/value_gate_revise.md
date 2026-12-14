@@ -22,7 +22,7 @@ You judged this candidate earlier in this conversation, or, if it is new to you,
    rule, a precision one measurement decides), not the question (no cited result, derivation or unit-level record
    shows it settled or unresolvable), fill `design` with the first test: "decision: <the field decision>; rival /
    controls: <each rival or comparator you named, as a control arm>; contrast: <the cheapest arms and units that
-   could decide it, development units>; cost: <GPU-h>; go if: <result>; retire if: <result>". Your verdict and
+   could decide it, development units>; cost: <GPU-h, wall clock within the Cycle>; go if: <result>; retire if: <result>". Your verdict and
    objections stay as they are. Leave `design` empty when the revision changed the question into one the original
    root question does not need, or when the question itself fails.
 

@@ -34,3 +34,35 @@
 {"run_id": "j-M96_L8K_lam1o16", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797257937, "kind": "joint", "est_h": 0.3}
 {"run_id": "j-M96_L8K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "start": 1797257937, "end": 1797258644, "gpu_h": 0.196}
 {"run_id": "j-M96_L8K_lam1o4", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797258660, "kind": "joint", "est_h": 0.3}
+{"run_id": "j-PK-fp32_m128-slKA", "exp": "E-0124", "event": "submitted", "kind": "known-answer-slurm", "job_id": "1782363", "pool": "RTXPro6000"}
+{"run_id": "j-PK-S30_m160", "event": "end", "status": "done", "rc": 0, "gpu": 5, "start": 1797257756, "end": 1797258726, "gpu_h": 0.269}
+{"run_id": "j-M96_L8K_lam1", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [5], "gpu_type": "RTX PRO 6000", "t": 1797258780, "kind": "joint", "est_h": 0.3}
+{"run_id": "j-A0stud", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797253945, "end": 1797254323, "gpu_h": 0.105}
+{"run_id": "j-PK-S20_m128", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797253945, "end": 1797254807, "gpu_h": 0.239}
+{"run_id": "j-K3-fp32_m128", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797254380, "end": 1797254807, "gpu_h": 0.119}
+{"run_id": "j-PK-fp32_m128", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797254862, "end": 1797255295, "gpu_h": 0.12}
+{"run_id": "j-PK-S30_m128", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797254862, "end": 1797255850, "gpu_h": 0.274}
+{"run_id": "j-PK-S20_m96", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797255345, "end": 1797256193, "gpu_h": 0.236}
+{"run_id": "j-K3-fp32_m96", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797255887, "end": 1797256290, "gpu_h": 0.112}
+{"run_id": "j-PK-fp32_m96", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797256249, "end": 1797256666, "gpu_h": 0.116}
+{"run_id": "j-PK-S30_m96", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797256309, "end": 1797257304, "gpu_h": 0.276}
+{"run_id": "j-PK-S20_m160", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797256671, "end": 1797257499, "gpu_h": 0.23}
+{"run_id": "j-K3-fp32_m160", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797257333, "end": 1797257743, "gpu_h": 0.114}
+{"run_id": "j-PK-fp32_m160", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797257515, "end": 1797257916, "gpu_h": 0.111}
+{"run_id": "j-M96_L8K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797257937, "end": 1797258644, "gpu_h": 0.196}
+{"run_id": "j-PK-S30_m160", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797257756, "end": 1797258726, "gpu_h": 0.269}
+{"run_id": "p1b-slurm-lane", "exp": "E-0124", "event": "eta", "t": 1797259060, "note": "Slurm RTXPro6000 lane built (disp124c replaces disp124b, claims by mkdir, worker slworker124.py) but pool is full of other users jobs: KA job 1782363 est start 12-16 00:55 KST, later than the gs15 queues. JSD eta ~03:00 and accuracy eta ~06:00 (gs15 only) unchanged; Slurm workers are submitted only when a pool slot is free."}
+{"run_id": "j-A0stud", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797253945, "end": 1797254323, "gpu_h": 0.105}
+{"run_id": "j-PK-S20_m128", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797253945, "end": 1797254807, "gpu_h": 0.239}
+{"run_id": "j-K3-fp32_m128", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797254380, "end": 1797254807, "gpu_h": 0.119}
+{"run_id": "j-PK-fp32_m128", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797254862, "end": 1797255295, "gpu_h": 0.12}
+{"run_id": "j-PK-S30_m128", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797254862, "end": 1797255850, "gpu_h": 0.274}
+{"run_id": "j-PK-S20_m96", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797255345, "end": 1797256193, "gpu_h": 0.236}
+{"run_id": "j-K3-fp32_m96", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797255887, "end": 1797256290, "gpu_h": 0.112}
+{"run_id": "j-PK-fp32_m96", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797256249, "end": 1797256666, "gpu_h": 0.116}
+{"run_id": "j-PK-S30_m96", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797256309, "end": 1797257304, "gpu_h": 0.276}
+{"run_id": "j-PK-S20_m160", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797256671, "end": 1797257499, "gpu_h": 0.23}
+{"run_id": "j-K3-fp32_m160", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797257333, "end": 1797257743, "gpu_h": 0.114}
+{"run_id": "j-PK-fp32_m160", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797257515, "end": 1797257916, "gpu_h": 0.111}
+{"run_id": "j-M96_L8K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797257937, "end": 1797258644, "gpu_h": 0.196}
+{"run_id": "j-PK-S30_m160", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797257756, "end": 1797258726, "gpu_h": 0.269}

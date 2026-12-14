@@ -290,10 +290,21 @@ def _sts(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, Q
             tl.store(QV + ql * V + vall, vc.to(tl.uint8, bitcast=True)); tl.store(QVS + ql, vs * live)
 
 
-def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, only=None, chk=False, fq=0, fd=0, dx=0, wp=0, rc=0, nw=None):
-    """one GDN layer call, one _sts launch per bit class. nw = {class: num_warps} overrides NW per class."""
+VARS = dict(base={}, rc=dict(rc=1), dx=dict(dx=1), wp=dict(wp=1), rcwp=dict(rc=1, wp=1), rcdxwp=dict(rc=1, dx=1, wp=1),
+            fd=dict(fd=1), fq=dict(fq=1), fqfd=dict(fq=1, fd=1), rcwpfqfd=dict(rc=1, wp=1, fq=1, fd=1), rcdxwpfq=dict(rc=1, dx=1, wp=1, fq=1),
+            dxfq=dict(dx=1, fq=1))
+
+
+def per_from(auto):
+    """{class: [variant name, nw]} (bench126s 'auto_*') -> per-class switch dicts for step(per=...)."""
+    return {int(c): dict(VARS[v], nw=int(n)) for c, (v, n) in auto.items()}
+
+
+def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, only=None, chk=False, fq=0, fd=0, dx=0, wp=0, rc=0, nw=None, per=None):
+    """one GDN layer call, one _sts launch per bit class. nw = {class: num_warps} overrides NW per class;
+    per = {class: dict(rc, dx, wp, fq, fd, nw)} overrides every switch per class (class-specialised kernels)."""
     a32 = d['aux'].view(torch.float32)
-    if wp:
+    if wp or (per and any(z.get('wp') for z in per.values())):
         assert L.NB % 4 == 0 and all(co % 4 == 0 for _, co, _, _, _ in L.heads) and d['codes'].is_contiguous(), 'WP needs 4-byte aligned code rows'
         c32 = d['codes'].view(torch.int32)
     else:
@@ -301,6 +312,12 @@ def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, o
     for c, hl in cls:
         if only is not None and c != only: continue
         nc = hl.numel(); w_ = (nw or {}).get(c, NW)
+        if per and c in per:
+            z = per[c]; w_ = z.get('nw', w_)
+            _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, DK ** -0.5,
+                            H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=32, NC=nc, BC=c, CHK=int(chk), FQ=z.get('fq', 0), FD=z.get('fd', 0),
+                            DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), num_warps=w_, enable_fp_fusion=False)
+            continue
         _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, DK ** -0.5,
                         H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=32, NC=nc, BC=c, CHK=int(chk), FQ=fq, FD=fd, DX=dx, WP=wp if c < 16 else 0,
                         RC=rc, num_warps=w_, enable_fp_fusion=False)

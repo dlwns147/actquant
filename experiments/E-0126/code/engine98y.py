@@ -32,8 +32,12 @@ SPLAN = os.environ.get('E126_SPLAN', '')
 S2 = int(os.environ.get('E126_S', '0')); RC = int(os.environ.get('E126_RC', '0')); DX = int(os.environ.get('E126_DX', '0')); WP = int(os.environ.get('E126_WP', '0'))
 NWC = {int(x.split(':')[0]): int(x.split(':')[1]) for x in os.environ.get('E126_NWC', '').split(',') if x}
 INFO = dict(on=ON, nw=NW, fq=FQ, fd=FD, one=ONE, splan=SPLAN, s=S2, rc=RC, dx=DX, wp=WP, nwc=NWC)
+PER = None
 if S2:
     import gdn126s as GS
+    if os.environ.get('E126_AUTO'):        # "<bench126s json>:<auto_be | auto_nc | auto_max>" -> class-specialised switches
+        import json as _js
+        _f, _k = os.environ['E126_AUTO'].rsplit(':', 1); PER = GS.per_from(_js.load(open(_f))[_k]); INFO['auto'] = dict(file=_f, key=_k, per=PER)
 STATS = dict(y=0, fallback=0)
 YCMP = dict(calls=0, o_values=0, o_differ=0, o_max_abs=0.0, bytes={}, numel={})
 ORC = dict(calls=0, q_values=0, q_differ=0, q_heads=0, q_heads_differ=0, q_code_step_max=0.0, f32_values=0, f32_differ=0, f32_max_abs=0.0, f32_ref_max=0.0)
@@ -133,7 +137,7 @@ def _fused_y(s, args, kw):
             finally: sl.state['S'][j] = d; s.check = True
             EX.STATS['x'] -= 1; EK.STATS['fused'] -= 1
     if S2:
-        GS.step(qc, kc, vc, gc, bc, o, L, d, SS, L.xcls, l2, m, Hh, Hk, DK, DV, SF.M_PW, NW=NW, chk=chk, fq=FQ, fd=FD, dx=DX, wp=WP, rc=RC, nw=NWC)
+        GS.step(qc, kc, vc, gc, bc, o, L, d, SS, L.xcls, l2, m, Hh, Hk, DK, DV, SF.M_PW, NW=NW, chk=chk, fq=FQ, fd=FD, dx=DX, wp=WP, rc=RC, nw=NWC, per=PER)
     else:
         G.step(qc, kc, vc, gc, bc, o, L, d, SS, L.xcls, l2, m, Hh, Hk, DK, DV, SF.M_PW, NW=NW, chk=chk, fq=FQ, fd=FD, one=ONE)
     if chk:

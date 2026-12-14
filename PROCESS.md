@@ -623,7 +623,8 @@ it replaces the earlier design-repair-with-data and split-PARK routes.
   records can.
 - Otherwise the author writes a probe brief from both gates' `design` lines: the cheapest contrast on development units,
   every rival or comparator the gates named as a control arm, its cost (2 GPU-h on one lane by default, up to 8 when
-  both lines price it so), and, before any run, the result that goes on and the one that retires it.
+  both lines price it so, spread over lanes so it still returns within the Cycle), and, before any run, the result
+  that goes on and the one that retires it.
 - It runs as an exploratory probe: no design review, no lock; every comparison and the units looked at are recorded.
 - Its result is applied as the brief said: retire -> closed with its result and `finding` line; go -> a provisional
   claim (`- Design route: <batch> K<n>` in claim and prereg) and a confirmatory prereg on untouched units whose
@@ -699,7 +700,8 @@ Further GPU work on an existing line needs the gates again; PARK checks have a f
 - **PARK and First test budget**:
   - check records and derivations first;
   - then one development measurement per distinct missing fact, 2 GPU-h on one lane (a First test up to 8 when both
-    gates price it so), only when both gates agree on the fact and the two different actions; its result is reused
+    gates price it so, over parallel lanes within the Cycle), only when both gates agree on the fact and the two
+    different actions; its result is reused
     wherever the same assumptions hold;
   - apply the recorded decision at once;
   - a further measurement needs new evidence and a fresh gate.

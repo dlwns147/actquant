@@ -65,3 +65,4 @@
 {"run_id": "d-acc-e118b", "exp": "E-0121", "event": "end", "status": "done", "t": 1797255408, "why": "repeat of d-acc-e118: 120/120 gen_ids bit-equal to d-acc-e118; vs E-0118 the same 1 row differs"}
 {"run_id": "p1d-grid", "event": "launch", "status": "running", "t": 1797255408, "gpus": [1], "workers": "code/wk1d.sh dd1 (GPU 1) added"}
 {"run_id": "p1d-fin1d", "exp": "E-0121", "event": "started", "status": "running", "host": "login node", "pid": 497229, "t": 1797255443, "cmd": "kit spawn: timeout 10h nice bash code/fin1d.sh, log results/probes/fin1d.log (120 s per line; wait = 3 logs_dd*.log with all cells finished and no running d-acc-*; then kat, final121d.sh, gs15 cleanup)"}
+{"run_id": "p1d-fin1d", "event": "eta", "eta": "2026-12-15T03:00", "why": "PI: 20 S20/S30 cells on 3 GPUs"}

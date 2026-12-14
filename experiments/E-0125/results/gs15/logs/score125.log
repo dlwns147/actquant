@@ -1,0 +1,6 @@
+[score118] 120 rows -> fq/tok/PK-S20-m128-fq_pu.jsonl
+[score118] 120 rows -> fq/tok/PK-S30-m160-fq_pu.jsonl
+[score118] 120 rows -> fq/acc/PK-S20-m128k1-fq_pu.jsonl
+[score118] 120 rows -> fq/acc/PK-S20-m128k2-fq_pu.jsonl
+[score118] 120 rows -> fq/acc/PK-S30-m160k1-fq_pu.jsonl
+[score118] 120 rows -> fq/acc/PK-S30-m160k2-fq_pu.jsonl

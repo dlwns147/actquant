@@ -11,3 +11,11 @@
 {"run_id": "E-0125-p1-jsd-old-K3-S20m128", "exp": "E-0125", "event": "started", "t": 1797256623, "gpu": 7, "gpu_type": "RTX PRO 6000"}
 {"run_id": "E-0125-p1-jsd-old-K3-S20m128", "exp": "E-0125", "event": "end", "status": "done", "t": 1797257095, "gpu": 7, "gpu_type": "RTX PRO 6000", "rc": 0, "start": 1797256623, "end": 1797257095}
 {"run_id": "E-0125-p1-acc-S20m128k1-fq", "exp": "E-0125", "event": "started", "t": 1797257095, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0125-p1-acc-S20m128k1-fq", "exp": "E-0125", "event": "end", "status": "done", "t": 1797257632, "gpu": 7, "gpu_type": "RTX PRO 6000", "rc": 0, "start": 1797257095, "end": 1797257632}
+{"run_id": "E-0125-p1-acc-S30m160k1-fq", "exp": "E-0125", "event": "started", "t": 1797257632, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0125-p1-acc-S30m160k1-fq", "exp": "E-0125", "event": "end", "status": "done", "t": 1797258078, "gpu": 7, "gpu_type": "RTX PRO 6000", "rc": 0, "start": 1797257632, "end": 1797258078}
+{"run_id": "E-0125-p1-acc-S20m128k2-fq", "exp": "E-0125", "event": "started", "t": 1797258078, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0125-p1-acc-S20m128k2-fq", "exp": "E-0125", "event": "end", "status": "done", "t": 1797258621, "gpu": 7, "gpu_type": "RTX PRO 6000", "rc": 0, "start": 1797258078, "end": 1797258621}
+{"run_id": "E-0125-p1-acc-S30m160k2-fq", "exp": "E-0125", "event": "started", "t": 1797258621, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0125-p1-acc-S30m160k2-fq", "exp": "E-0125", "event": "end", "status": "done", "t": 1797259110, "gpu": 7, "gpu_type": "RTX PRO 6000", "rc": 0, "start": 1797258621, "end": 1797259110}
+{"run_id": "E-0125-p1-score", "event": "end", "status": "done", "t": 1797259145}

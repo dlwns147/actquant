@@ -14,8 +14,7 @@ import packed98 as P
 
 f, out = sys.argv[1], sys.argv[2]
 PLANS = [x.split('=', 1) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 and sys.argv[3] else []
-VAR = dict(base={}, rc=dict(rc=1), dx=dict(dx=1), wp=dict(wp=1), rcwp=dict(rc=1, wp=1), rcdxwp=dict(rc=1, dx=1, wp=1),
-           fd=dict(fd=1), fq=dict(fq=1), fqfd=dict(fq=1, fd=1), rcwpfqfd=dict(rc=1, wp=1, fq=1, fd=1), rcdxwpfq=dict(rc=1, dx=1, wp=1, fq=1))
+VAR = dict(G.VARS)
 if len(sys.argv) > 4: VAR = {k: VAR[k] for k in sys.argv[4].split(',')}
 D = torch.load(f, map_location='cuda')
 l2 = D['l2']
@@ -37,12 +36,12 @@ def dump_state(R):
     return {n: t.repeat(rep, *([1] * (t.dim() - 1)))[:R].contiguous() for n, t in sb.items()}
 
 
-def run(E, L, d, v, NW=4, only=None, nw=None):
+def run(E, L, d, v, NW=4, only=None, nw=None, per=None):
     M = d['qp'].shape[1]
     if v is None:
         return G0.step(E['qc'], E['kc'], E['vc'], E['gc'], E['bc'], E['o'], L, d, E['X'], L.xcls, l2, E['R'], E['Hh'], E['Hk'], E['DK'], E['DV'], M, NW=NW, only=only)
     return G.step(E['qc'], E['kc'], E['vc'], E['gc'], E['bc'], E['o'], L, d, E['X'], L.xcls, l2, E['R'], E['Hh'], E['Hk'], E['DK'], E['DV'], M, NW=NW,
-                  only=only, nw=nw, **v)
+                  only=only, nw=nw, per=per, **v)
 
 
 def timeit(fn, n=20):
@@ -88,11 +87,28 @@ for name, v in VAR.items():
 # best NW per class for each variant
 best = {name: {c: min((2, 4, 8), key=lambda nw: res['cls'][f'{name}_nw{nw}'][c]) for c, _ in Ld.xcls} for name in VAR}
 res['best_nw'] = best
+# class-specialised configs: per class the fastest (variant, NW) -- auto_max over every variant; auto_be over the variants that were
+# bytes-equal to base in 'eq' above at NW 4 (NW 2 / 8 changed bytes in p1); auto_nc over variants that left codes / aux / queue bytes equal (o may differ)
+okbe = [n for n in VAR if all(res['eq'][n][k] == 0 for k in ('o1', 'o2', 'o3', 'codes', 'aux', 'qp', 'qps', 'qv', 'qvs'))]
+oknc = [n for n in VAR if all(res['eq'][n][k] == 0 for k in ('codes', 'aux', 'qp', 'qps', 'qv', 'qvs'))]
+pick = lambda names, nws: {c: list(min(((n, w) for n in names for w in nws), key=lambda x: res['cls'][f'{x[0]}_nw{x[1]}'][c])) for c, _ in Ld.xcls}
+res['auto_be'] = pick(okbe, (4,)); res['auto_nc'] = pick(oknc, (4,)); res['auto_max'] = pick(list(VAR), (2, 4, 8))
+AUTO = {k: G.per_from(res[k]) for k in ('auto_be', 'auto_nc', 'auto_max')}
+print('auto', {k: res[k] for k in AUTO}, flush=True)
+R = 512; E = inputs(R); st0 = dump_state(R); ref = {n: t.clone() for n, t in st0.items()}; oref = [run(E, Ld, ref, None).clone() for _ in range(3)]
+for name, per in AUTO.items():
+    d = {n: t.clone() for n, t in st0.items()}; dif = {}
+    for s in range(3):
+        o = run(E, Ld, d, {}, per=per).clone(); dif[f'o{s + 1}'] = int((o.view(torch.int16) != oref[s].view(torch.int16)).sum())
+    dif.update({n: int((d[n].view(torch.uint8) != ref[n].view(torch.uint8)).sum()) for n in d}); dif.update(code_diff(Ld, d, ref))
+    res['eq'][name] = dif; print('eq', name, dif, flush=True)
+del ref, st0
 for R in (128, 512):
     E = inputs(R); d = dump_state(R)
     r = dict(base_stx=timeit(lambda: run(E, Ld, d, None)))
     for name, v in VAR.items():
         r[name] = timeit(lambda: run(E, Ld, d, v)); r[name + '_bestnw'] = timeit(lambda: run(E, Ld, d, v, nw=best[name]))
+    for name, per in AUTO.items(): r[name] = timeit(lambda: run(E, Ld, d, {}, per=per))
     res['ms'][R] = r; print('ms', R, r, flush=True)
 R = 512; E = inputs(R); M = 8
 for lab, pf in PLANS:
@@ -109,6 +125,7 @@ for lab, pf in PLANS:
         for name, v in VAR.items():
             tot[name] = tot.get(name, 0.0) + timeit(lambda: run(E, L, d, v), n=10)
             tot[name + '_bestnw'] = tot.get(name + '_bestnw', 0.0) + timeit(lambda: run(E, L, d, v, nw=best[name]), n=10)
+        for name, per in AUTO.items(): tot[name] = tot.get(name, 0.0) + timeit(lambda: run(E, L, d, {}, per=per), n=10)
     res['plans'][lab] = dict(file=pf, ms_step={k: round(v, 3) for k, v in tot.items()})
     print('plan', lab, res['plans'][lab], flush=True)
 json.dump(res, open(out, 'w'), indent=1)

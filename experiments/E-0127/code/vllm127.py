@@ -85,9 +85,10 @@ def _requant_v(Vc, BT, ng, bt_stride, BS, sVb, sVt, sVh, qv, h, G: tl.constexpr,
 
 
 def _tables(nb, dev):
-    if KV['QMT'] is None:
-        KV['QMT'] = torch.full((8, nb, 4, 2), 2.0 ** KV['start'] - 1.0, dtype=torch.float32, device=dev); KV['nb'] = nb
-    assert KV['nb'] == nb, (KV['nb'], nb)
+    if KV['QMT'] is None or nb > KV['nb']:                  # the profiling run and the real cache differ in block count: grow, never shrink (ids index into the table)
+        new = torch.full((8, nb, 4, 2), 2.0 ** KV['start'] - 1.0, dtype=torch.float32, device=dev)
+        if KV['QMT'] is not None: new[:, :KV['nb']] = KV['QMT']
+        KV['QMT'] = new; KV['nb'] = nb
 
 
 def kv_fq127(impl, kv_cache, md, mode, nkv, D):
@@ -127,9 +128,10 @@ def _fit():
 
 
 def _state_tabs(nb, dev):
-    if STATE['WST'] is None:
-        STATE['WST'] = torch.full((24, nb, 32), 32, dtype=torch.int8, device=dev); STATE['nb'] = nb
-    assert STATE['nb'] == nb
+    if STATE['WST'] is None or nb > STATE['nb']:
+        new = torch.full((24, nb, 32), 32, dtype=torch.int8, device=dev)
+        if STATE['WST'] is not None: new[:, :STATE['nb']] = STATE['WST']
+        STATE['WST'] = new; STATE['nb'] = nb
 
 
 def state_fq(j, slots, heads, bits, count_cut=False):
