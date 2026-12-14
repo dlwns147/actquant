@@ -50,7 +50,8 @@ the question. End `pN.md` with `status: probed` (or `failed` and why).
    `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/{E}/jobs.jsonl; exit $rc' > <log> 2>&1`
    (in an sbatch script: the same lines around the command). A job on a server that cannot see the project folder
    leaves only the log stamps; the PI adds its line at the check.
-7. **Smoke first**, after writing `code/launch.sh` and `code/finalize.sh` (rule 8): the smoke runs the decision cases
+7. **Smoke first**, after writing `code/launch.sh` and `code/finalize.sh` (rule 8), from its own `code/smoke.sh` (never
+   through launch.sh, which the kit guard refuses before the lock and the launch check): the smoke runs the decision cases
    through that finalize.sh (one foreground command runs the sanity case, the production-scored units and the decision cases
    and saves every output; on failure report the first failed step, expected vs actual, exit code and evidence path).
    Write `results/smoke/manifest.md`: for each registered quantity and win / kill row, the file:line of the function

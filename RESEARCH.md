@@ -4,8 +4,8 @@ Updated: 2026-12-14 21:3x KST (PI on gsai-login-2; previous page with the 12-13/
 
 ## Now
 - Method in use: none adopted for D1. Strongest measured cells (E-0118/E-0121 dev probes, unreviewed): cap-sized head-mixed state S20/S30 (+9..+15 pt vs PK at 96-160 MB) and uniform KIVI K3 g128 + fp32 state (+18.3 @96, +9.2 @128, +1.7 @160 vs PK; 3x the state plans' tok/s).
-- Running: E-0121 p1c (18 KV x S20/S30 cells, s32 row fix; gs15 GPU 0,1,2,4,5,7; eta 23:30) -> read p1c_vs_p5.md: does any KV x state pair beat K3-fp32 and S20/S30. E-0122 p1b (JSD score on non-benchmark traces; waits for p1c, then <1 GB GPUs; eta 12-15 04:30) -> transfer yes/no decides the selection source. E-0123 p2 (sonnet: build state-rebuild replay harness + known-answer tests, then K2 PARK measurement; <= 8 GPU-h; eta 22:22).
-- Just finished: batch 261214-1800-method closed (K1 PI table REJECT incremental: per-cap table vs static S20 ceiling +2.2 @160, 0 elsewhere; K2 PARK strong -> E-0123). Shared-budget (batch) headroom offline +0..3 pt -> batch handled as M = pool / B. Kit -> ba5a2df.
+- Running: E-0121 p1d (opus: p1c's s32 row recycling corrupted every KV x S20/S30 cell -- PK-S20@128 38.9 vs E-0118 S20@128 79.4, 48/99 known-answer rows diverge; fix + rerun on gs15 GPU 1,2,4). E-0122 p1b (JSD on non-benchmark traces; gen running on GPU 0,5,7; eta 12-15 04:30). E-0123 p2 (sonnet: rebuild harness; eta 22:30).
+- Just finished: batch 261214-1800-method closed (K1 PI table REJECT incremental: per-cap table vs static S20 ceiling +2.2 @160, 0 elsewhere; K2 PARK strong -> E-0123). Shared-budget (batch) headroom offline +0..3 pt -> batch handled as M = pool / B. Kit -> f7f668f. p1c valid part: K3-fp32 / SPK / JNT rows unchanged; JNT@96 9.4 with 0 preemption.
 - Armed wait: `python3 scripts/watch.py --until 21:50` (re-arm each check).
 - Next: E-0121 p1c tables -> with E-0122 decide the D1 contest arms (Families line first, kit df9524e), then the method contest prereg (new E, E-0118 rev 3 lineage) -> review.
 - Open decisions: none.

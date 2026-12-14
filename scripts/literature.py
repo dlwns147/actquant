@@ -101,9 +101,25 @@ def _add(a) -> None:
           f" -> map {len(mp)} rows")
 
 
+STOP = {"with", "from", "that", "this", "after", "before", "into", "over", "under", "between", "which", "their",
+        "models", "model", "method", "methods", "based", "using", "via", "versus", "against", "when", "where"}
+
+
 def slice_(a) -> None:
     terms = [t.strip().lower() for t in re.split(r"[;,]", a.areas) if t.strip()]
-    hit = lambda r: any(t in json.dumps(r, ensure_ascii=False).lower() for t in terms)
+    # a short key matches as a phrase; a descriptive phrase (> 3 words) matches when half of its content words do
+    # (12-14 subset: phrase-length areas matched 2 rows of 165 relevant)
+    words = {t: [w for w in re.findall(r"[a-z0-9][a-z0-9+.-]{2,}", t) if w not in STOP] for t in terms}
+
+    def hit(r) -> bool:
+        s = json.dumps(r, ensure_ascii=False).lower()
+        for t in terms:
+            if t in s:
+                return True
+            w = words[t]
+            if len(t.split()) > 3 and w and sum(x in s for x in w) * 2 >= len(w):
+                return True
+        return False
     rows = sorted((r for r in load(LIT / "map.jsonl") if hit(r)), key=month, reverse=True)
     qs = [q for q in load(LIT / "searches.jsonl") if hit({"q": q.get("query")})][-a.max:]
     L = [f"# Literature map: {a.areas}", "", f"{len(rows)} papers (newest {month(rows[0]) if rows else 'none'}); "

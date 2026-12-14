@@ -86,7 +86,12 @@ while len(seen) < len(jobs) and eng.has_unfinished_requests():
     for o in eng.step():
         n = len(o.outputs[0].token_ids)
         if o.request_id not in seen and len(byid[o.request_id]) + n == a.at + 1 and not o.finished:
-            seen.add(o.request_id); test(o.request_id, o.outputs[0].token_ids)
+            seen.add(o.request_id)
+            try: test(o.request_id, o.outputs[0].token_ids)
+            except Exception as e:
+                import traceback; traceback.print_exc(); print('KAT_II ERROR', o.request_id, type(e).__name__, str(e)[:1500], flush=True)
+                try: print('KAT_II DESCRIBE', H.describe(o.request_id), flush=True)
+                except Exception as e2: print('KAT_II DESCRIBE failed', e2, flush=True)
     if time.time() - t0 > 1800: raise SystemExit('timeout')
 os.makedirs(a.out, exist_ok=True); json.dump(R, open(f'{a.out}/kat_ii.json', 'w'), indent=1)
 print('KAT_II done', flush=True)

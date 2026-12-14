@@ -180,13 +180,14 @@ def score(ed: Path, boot: int = 2000, seed: int = 0, results: str = "results") -
     data = units(ed / results / "per_unit.jsonl", problems)
     by = strata(ed / results / "per_unit.jsonl")
     rng = random.Random(seed)
-    t = re.search(r"^- Runs on:\s*(\S+)", pre, re.M)
-    if t and t.group(1).lower() not in ("any", "none"):
+    t = re.search(r"^- Runs on:[ \t]*([^(\n]*)", pre, re.M)   # the full target up to "(" (12-14 qtopics: first word only)
+    want = t.group(1).strip().rstrip(".;,").strip() if t else ""
+    if want and want.lower() not in ("any", "none"):
         f = ed / results / "per_unit.jsonl"
         bad = [n for n, ln in enumerate(f.read_text(encoding="utf-8").splitlines() if f.exists() else [], 1)
-               if ln.strip() and _ran_on(ln) != t.group(1)]
+               if ln.strip() and (_ran_on(ln) or "").strip().lower() != want.lower()]
         if bad:
-            problems.append(f"{len(bad)} row(s) not recorded as run on {t.group(1)} (`ran_on`), e.g. line {bad[0]}")
+            problems.append(f"{len(bad)} row(s) not recorded as run on {want} (`ran_on`), e.g. line {bad[0]}")
     m = re.search(r"^- Units per arm:\s*([\d,]+)", pre, re.M)
     need = int(m.group(1).replace(",", "")) if m else 0
     rows = rows_of(pre)

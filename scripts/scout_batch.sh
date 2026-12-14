@@ -34,6 +34,10 @@ if [ "${n:-0}" = 0 ]; then
   echo "STOP: the literature slice of '$A' has 0 papers -> refresh it with a literature reader or name other areas" | tee "$B/batch.done"
   exit 3
 fi
+if [ "${n:-0}" -lt 5 ]; then
+  echo "STOP: the literature slice of '$A' has only $n papers (< 5): areas are slice keys (short terms, ';'-separated) -> shorter keys, a literature reader, or other areas" | tee "$B/batch.done"
+  exit 3
+fi
 [ "${n:-0}" -lt 10 ] && echo "WARN: only $n papers in the slice (< 10): consider a literature reader first" >> "$B/roles.txt"
 if [ ! -s "$B/observations.md" ]; then
   cp process/observations.md "$B/observations.md"

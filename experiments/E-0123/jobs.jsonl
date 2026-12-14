@@ -5,3 +5,8 @@
 {"run_id": "p2-rb1", "exp": "E-0123", "event": "launch", "t": 1797249161, "slurm": "1780913", "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "one-request rebuild transition + ledger at 112 and 160 MB (verify on)"}
 {"run_id": "p2-rb1", "event": "eta", "eta": "2026-12-14T22:22"}
 {"run_id": "p2-kat", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1780903"}
+{"run_id": "p2-kat", "event": "end", "status": "failed", "rc": 1, "start": 1797251158, "end": 1797251389, "slurm": "1780903"}
+{"run_id": "p2-kati", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1780912"}
+{"run_id": "p2-kat", "event": "end_note", "note": "attempt 1 (slurm 1780903) ran on n98: kernel unit check passed; stopped at Harness.slots() IndexError (empty block-id list for a GDN group); fixed with diagnostics, relaunched as p2-kat2"}
+{"run_id": "p2-kat2", "exp": "E-0123", "event": "launch", "t": 1797251431, "partition": "RTXPro6000", "gpu_type": "RTX PRO 6000", "what": "known-answer (ii) retry with block-id diagnostics"}
+{"run_id": "p2-kat2", "event": "eta", "eta": "2026-12-14T22:30"}

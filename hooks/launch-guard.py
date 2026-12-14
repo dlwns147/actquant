@@ -23,6 +23,8 @@ RUN = re.compile(r"(?:^|[;&|(`\n])\s*(?:(?:nohup|setsid|exec|time|timeout\s+\S+|
                  r"(?:(?:bash|sh)\s+((?:-\S+\s+)*))?([^\s;&|)`'\"]*launch\.sh)(?=$|[\s;&|)`'\"])")
 
 
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2(?=\n|$)", re.S)
+QUOTED = re.compile(r"(-c\s+)?(?:'[^']*'|\"(?:[^\"\\]|\\.)*\")")
 DL = re.compile(r"\b(?:hf|huggingface-cli)\s+download\b|snapshot_download|HF_XET_HIGH_PERFORMANCE")
 ELSEWHERE = re.compile(r"\b(?:srun|sbatch|salloc|ssh)\b")
 KILL = re.compile(r"(?:^|[;&|(`\s])(?:pkill\s+(?:[^;&|]*\s)?-\w*f|killall\s)")
@@ -134,6 +136,8 @@ def main() -> None:
             deny(why)
     if "launch.sh" not in cmd:
         return
+    cmd = HEREDOC.sub("", cmd)                          # text written into a file or issue body is not a command
+    cmd = QUOTED.sub(lambda q: q.group(0) if q.group(1) else "''", cmd)
     for m in RUN.finditer(cmd):
         flags, path = m.group(1) or "", m.group(2)
         if re.search(r"(?:^|\s)-\w*n", flags):        # bash -n: a syntax check

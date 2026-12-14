@@ -1,0 +1,15 @@
+# Executor: E-0121 probe p1d (S20 / S30 cells are invalid again; fix and rerun; no verdict)
+Executor: opus — same failure: the s32 fp32-head shadow path failed twice in E-0121 (p1: rows exhausted at 521 > 520; p1c: the row-recycling fix corrupts state)
+Read report.md "## probe p1c" and results/probes/{p1c_vs_p5.md, p1c_kat.txt, fin1c.log}.
+PI facts (21:4x): the p1c S20 / S30 cells cannot be right.
+- PK-S20@128 = 38.9 %, but E-0118 p5's S20@128 (PK KV ladder + S20 state, same 120 items x 3 seeds, same GPU type) = 79.4 %; K3-S20 = 36.7 at both 96 and 128 MB; PK432-S20@160 57.8 with 0 evicted rows; only some cells look sane (Kmix-S20@128 77.5).
+- known-answer p1c_kat.txt: of 99 K3-S20@96 rows present in both the p1 partial run (before rows ran out) and p1c, only 51 have bit-equal gen_ids; 48 diverge early (first diff token 65-820). p1/E-0118 s32 runs had 0 such divergences.
+- Suspect: the recycle rule in code/s32_118.py ("a row whose slot was not in the last decode step belongs to a finished / preempted request") frees rows of LIVE requests (a request in a prefill / chunked-prefill step, waiting, or a GDN slot group not in that step), so another request overwrites its fp32 heads. Confirm or refute with a direct check (e.g. E118_S32_CHECK or a row-owner assertion) before choosing a fix.
+Fix options, simplest proven first: (a) E-0118's shape — one seed per job (120 requests -> <= 361 rows < ROWS 400/520, no recycling at all), as E-0118 p5 ran (arm_m<M>k<seed>); (b) free rows only on vLLM's request-finished / preemption event. Record the choice.
+Acceptance before the grid: PK-S20@128 seed 0 through the fixed E-0121 path reproduces E-0118's S20@128 k0 rows (bit-equal gen_ids, or explain every difference by a recorded engine-setting difference); and K3-S20@96 rows equal the p1 partial rows (99 rows, same seeds).
+Then rerun every *-S20 / *-S30 cell of cells1c.txt (all three caps, 3 seeds) and rebuild p1_tables.md / p1c_vs_p5.md (rename to p1d_*). Mark the p1c S20/S30 numbers INVALID in report.md (keep them, say why). Facts only, no verdict; GPU-h from jobs end lines.
+GPUs: gs15 GPUs 1, 2, 4 only (E-0122 p1b has 0, 5, 7 from 21:4x; 3 and 6 are other users'). One job per GPU; check < 1 GB used right before each launch. Budget <= 14 GPU-h for p1d (E-0121 total is past 30; D-097 is a user assignment; record the total). Every launched run: launch + eta lines in experiments/E-0121/jobs.jsonl. A finisher helper (kit spawn, a line per poll; test its wait condition on a real log line first — fin121g's `set -- $L` bug looped 1 h).
+Foreground waits <= 10 min each, ~90 min in all.
+Write only in experiments/E-0121, gs15 /SSD/actquant_rloop/E-0121, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0121.
+Rules: never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json. No docker prune.
+- Korean, plain words (D-050, D-075); never wait for the user (D-052). Clean temp files (gs15 triton / vllm_cache / lock / e67_*).
