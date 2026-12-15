@@ -1,0 +1,9 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+Codex call failed (no result block): work/1216-e137prereg/answer.md: # E-0137 — D1 confirmatory method contest
+
+- Claim: on Qwen3.5-4B (AWQ W4 awqclipstd), D improves held-out MATH accuracy over the strongest published comparator at matched mean peak memory at both ~
+done
