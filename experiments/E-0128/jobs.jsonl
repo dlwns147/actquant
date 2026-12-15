@@ -409,3 +409,17 @@
 {"run_id": "E-0128-p17-g0", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T00:40"}
 {"run_id": "E-0128-p17-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797347750, "where": "gs15 aqrl_main GPU 7", "note": "PI: G82fr seeds 2,3 on p11 fresh120 items"}
 {"run_id": "E-0128-p17-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T00:40"}
+{"run_id": "E-0128-p18-g4b", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797347954, "where": "gs15 aqrl_main GPU 4", "note": "p18 MATH PK arms (shares claims with g5)"}
+{"run_id": "E-0128-p17-g5", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797348729, "by": "PI"}
+{"run_id": "E-0128-p17-g0", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797348729, "by": "PI"}
+{"run_id": "E-0128-p17-g7", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797348729, "by": "PI"}
+{"run_id": "E-0128-p18-smoke", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T02:00"}
+{"run_id": "E-0128-p18-g1", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T02:00"}
+{"run_id": "E-0128-p18-g2", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T02:00"}
+{"run_id": "E-0128-p18-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T02:00"}
+{"run_id": "E-0128-p18-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T02:00"}
+{"run_id": "E-0128-p18-g4b", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T02:00"}
+{"run_id": "E-0128-p19-g0", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797348729, "where": "gs15 aqrl_main GPU 0", "note": "PI: A15k3 K3 + 15 MB state, p12 items seeds 0,1"}
+{"run_id": "E-0128-p19-g0", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:00"}
+{"run_id": "E-0128-p19-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797348729, "where": "gs15 aqrl_main GPU 7", "note": "PI: G15k3 K3 + 15 MB state, p12 items seeds 0,1"}
+{"run_id": "E-0128-p19-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:00"}

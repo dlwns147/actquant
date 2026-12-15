@@ -49,16 +49,16 @@ for d in sorted(glob.glob("experiments/*/")):
 PY
 )
 is_removable() { echo "$removable" | grep -qx "$1"; }
+gone() { python3 "$ROOT/scripts/unused.py" "$@" && rm -rf -- "$@"; }   # never deletes what is in use
 # 1. scratch folders of closed experiments (site_notes: executors work in results/tmp/)
 for e in $removable; do
-  d="$ROOT/experiments/$e/results/tmp"; [ -d "$d" ] && echo "tmp $d $(du -sh "$d" | cut -f1)" && rm -rf "$d"
+  d="$ROOT/experiments/$e/results/tmp"; [ -d "$d" ] && s=$(du -sh "$d" | cut -f1) && gone "$d" && echo "tmp $d $s"
 done
 # 2. our job temp files on the login node older than a day
-n=$(find /tmp -maxdepth 1 -user "${USER:-$(id -un)}" -name 'aqrl_*' -mtime +1 2>/dev/null | wc -l)
-find /tmp -maxdepth 1 -user "${USER:-$(id -un)}" -name 'aqrl_*' -mtime +1 -exec rm -rf {} + 2>/dev/null; echo "tmp /tmp/aqrl_*: $n removed"
+n=0; for f in $(find /tmp -maxdepth 1 -user "${USER:-$(id -un)}" -name 'aqrl_*' -mtime +1 2>/dev/null); do gone "$f" && n=$((n + 1)); done; echo "tmp /tmp/aqrl_*: $n removed (in-use kept)"
 # 3. one-off venvs made for an experiment, once it is closed (name -> experiment)
 for pair in "tf4cpu:E-0045" "tf5cpu:E-0045"; do v=/login2-data/leesangjun/venvs/${pair%%:*}; e=${pair##*:}
   is_removable "$e" || continue
-  [ -d "$v" ] && echo "venv $v $(du -sh "$v" | cut -f1)" && rm -rf "$v"
+  [ -d "$v" ] && s=$(du -sh "$v" | cut -f1) && gone "$v" && echo "venv $v $s"
 done
 exit 0

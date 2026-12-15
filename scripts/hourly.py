@@ -81,7 +81,10 @@ def main() -> int:
     run("kit issues (issue.py list)", [py, str(HERE / "issue.py"), "list"], 90)
     run("Claude spend, last 24 h (cost.py)", [py, str(HERE / "cost.py"), "--hours", "24"], 180)
     cl = cleanup_script()
-    if cl:
+    if cl and "unused.py" not in Path(cl).read_text(errors="replace"):
+        print(f"=== temp files ===\nNOT RUN: {cl} deletes without the in-use check -> route every delete through "
+              "scripts/unused.py (gone / rgone in templates/site_cleanup.example.sh), then it runs here every hour")
+    elif cl:
         run(f"temp files deleted ({cl})", ["bash", cl], 600)
     else:
         print("=== temp files ===\nNO CLEANUP SCRIPT: write process/site_cleanup.sh from "

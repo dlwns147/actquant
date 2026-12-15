@@ -334,7 +334,9 @@ in one call:
   is still open.
 - **Storage**: hourly.py runs this site's cleanup script (process/site_cleanup.<site>.sh, else site_cleanup.sh: our
   temporary files, caches, copies of closed experiments on other servers, task-only downloads) and prints what it
-  freed; put the freed space in the check line. `NO CLEANUP SCRIPT` -> write one in this check
+  freed; put the freed space in the check line. Every delete in it goes through `scripts/unused.py` (nothing open,
+  running from, named by an open run or live call, or changed in the last 30 min is removed; `--ssh` on a server);
+  a script without it is not run (`NOT RUN`). `NO CLEANUP SCRIPT` -> write one in this check
   (templates/site_cleanup.example.sh). A temporary file or folder of ours the script missed (seen in df, the probe, a
   report's Cleanup list) is deleted now and its place added to the script, so the next check deletes it by itself. Storage over 90% of a disk or
   quota is handled before anything else is started.
