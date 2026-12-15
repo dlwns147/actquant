@@ -1,0 +1,2 @@
+{"run_id": "E-0135-p1", "exp": "E-0135", "event": "launch", "launched": "2026-12-15T15:00:00+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 2, "gpu_ids": "4,5", "gpu_type": "RTX PRO 6000", "note": "step 0 uncapped K3-S30 pilot118 seeds 0,1 (code/p0.sh); smoke passed"}
+{"run_id": "E-0135-p1", "event": "end", "status": "done", "rc": 0, "note": "step 0 STOP: capped-uncapped -2.1 +- 1.8 > -3; ~0.3 GPU-h"}

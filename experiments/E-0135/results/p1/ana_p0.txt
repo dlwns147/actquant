@@ -1,0 +1,5 @@
+uncapped rows 240 acc 82.1; capped seeds0-1 rows 240 acc 80.0; capped seeds0-2 rows 360 acc 78.1
+capped - uncapped (paired, 120 items, 240 rows): -2.1 +- 1.8 pt
+uncapped hit_cap % 16.666666666666664 capped hit_cap % 18.333333333333332
+capped evict rounds mean 26.1625 n_gen mean unc 8317.475
+STOP (rule: STOP if capped - uncapped > -3)

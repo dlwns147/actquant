@@ -134,4 +134,4 @@
 - E-0132 · - · (p3 12-15: K3-LS20 NO GO on fresh items, +0.8±1.6/+0.2±1.0 vs best static) E-0132 — First test, batch 261215-0852-jointwin K2: length-integrated (eviction-priced) lookup on t… · (question) does pricing each DP-front plan by the eviction / forced-quality loss its bytes cause over the output-length…
 - E-0133 · - · E-0133 — PARK feasibility check for C-0166 (batch 261215-0852-jointwin K1): does write-merge releas… · ESTIMAND MISSING
 - E-0134 · - · E-0134 — First test, batch 261215-1152-headroom K1: response-fitted compact GDN recurrence vs S30 / SPARE-PCA / Plane at 96 MB (step 0 packed feasibility first) · running
-- E-0135 · - · E-0135 — First test, batch 261215-1152-headroom K3: AvoKV-E + GDN write term vs SnapKV-D / AvoKV-E / R-KV / random eviction at 96 MB (ceiling + AUC screen first) · running
+- E-0135 · - · (p1 12-15: STOP, eviction ceiling −2.1±1.8 pt at K3-S30 96 MB) E-0135 — First test, batch 261215-1152-headroom K3: AvoKV-E + GDN write term vs SnapKV-D / AvoKV-E / R-KV / random eviction at 96 MB (ceiling + AUC screen first)
