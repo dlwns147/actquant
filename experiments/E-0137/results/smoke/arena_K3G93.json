@@ -1,0 +1,114 @@
+{
+ "row": "K3G93",
+ "label": "U3",
+ "state": "S2_GGA_PW",
+ "n_in": 51,
+ "n_gen_forced": 1997,
+ "Tmax": 2048,
+ "splan": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+ "state_kind": "S2_GGA_PW",
+ "plan_sha256": "8bfdfe8bc9d7b293310919db288ee887e0502841e17c8470913dae9efdd99364",
+ "kv_seq_bytes_2048": 22020096,
+ "state_bytes_per_seq": 19998208,
+ "slice_rows_MF": 32,
+ "slice_alloc_delta_bytes": 1344590336,
+ "slice_alloc_per_row": 42018448.0,
+ "slice_buffers_by_group": {
+  "slice.cache.layers.ak|torch.uint8": {
+   "n": 8,
+   "bytes": 218103808
+  },
+  "slice.cache.layers.av|torch.uint8": {
+   "n": 8,
+   "bytes": 218103808
+  },
+  "slice.cache.layers.wk|torch.bfloat16": {
+   "n": 8,
+   "bytes": 134217728
+  },
+  "slice.cache.layers.wv|torch.bfloat16": {
+   "n": 8,
+   "bytes": 134217728
+  },
+  "slice.done_dev|torch.int64": {
+   "n": 1,
+   "bytes": 256
+  },
+  "slice.state/S/codes|torch.uint8": {
+   "n": 24,
+   "bytes": 223477760
+  },
+  "slice.state/S/aux|torch.float16": {
+   "n": 24,
+   "bytes": 364560384
+  },
+  "slice.state/S/qp|torch.uint8": {
+   "n": 24,
+   "bytes": 25165824
+  },
+  "slice.state/S/qps|torch.float32": {
+   "n": 24,
+   "bytes": 786432
+  },
+  "slice.state/S/qv|torch.uint8": {
+   "n": 24,
+   "bytes": 25165824
+  },
+  "slice.state/S/qvs|torch.float32": {
+   "n": 24,
+   "bytes": 786432
+  },
+  "slice.meta_d|torch.int32": {
+   "n": 1,
+   "bytes": 3072
+  },
+  "slice.lens_dev|torch.int64": {
+   "n": 1,
+   "bytes": 256
+  },
+  "slice.toks_dev|torch.int64": {
+   "n": 1,
+   "bytes": 256
+  }
+ },
+ "slice_tensor_bytes_total": 1344589568,
+ "slice_tensor_bytes_per_row": 42018424.0,
+ "n_slice_tensors": 180,
+ "scratch_bytes_MF32": 69206016,
+ "scratch_bytes_per_row": 2162688.0,
+ "n_gdn_layers": 24,
+ "conv_state_bytes_per_row": 1572864,
+ "conv_state_dtype": "torch.bfloat16",
+ "conv_state_len": 4,
+ "recurrent_state_resident": "packed codes/aux/queue (slice.state, uint8+fp16+fp8-queue uint8+fp32 scales) + fp32 decode scratch SS/SO (MF rows)",
+ "recurrent_state_fp32_bytes_per_row_if_dense": 50331648,
+ "state_dtype": "packed GGA codes uint8 + fp16 aux + PW queue uint8(FP8 e4m3)+fp32 scale; width-32 heads = fp32 in aux row",
+ "arena_bytes_2048": 45754000.0,
+ "plan_head_bits_hist": {
+  "16": 341,
+  "8": 424,
+  "6": 3
+ },
+ "plan_path_loaded_by_engine": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+ "kv_bytes_by_tcap": {
+  "1024": 15204352,
+  "2048": 22020096,
+  "3072": 28835840,
+  "4096": 35651584,
+  "8192": 62914560,
+  "12288": 90177536,
+  "16384": 117440512,
+  "17408": 124256256
+ },
+ "kv_bytes_per_token": 6656.0,
+ "kv_slope_linear_check": true,
+ "weights_bytes": 3206154240,
+ "alloc_before_run": 11681886720,
+ "alloc_after_run": 13506094592,
+ "peak_run": 13537895424,
+ "n_gen": 1997,
+ "wall": 31.83986473083496,
+ "engine_conf": "{'t': {'ATT': 'tc', 'HOST': True, 'MF': 32, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False, 'x': {'on': True, 'one': True, 'nw': 4}, 'y': {'on': True, 'nw': 4, 'fq': 0, 'fd': 0, 'one': 0, 'splan': '/SSD/actquant_rloop/E-0136/plans/plan_G20.pt', 's': 1, 'rc': 0, 'dx': 0, 'wp': 0, 'nwc': {}, 'auto': {'file': '/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json', 'key': 'auto_max', 'per': {2: {'fq': 1, 'fd': 1, 'nw': 2}, 4: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 6: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 4}, 8: {'rc",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "attn_impl": "sdpa"
+}

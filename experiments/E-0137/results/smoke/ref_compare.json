@@ -1,0 +1,206 @@
+[
+ {
+  "arm": "D93",
+  "id": "mathtrain|algebra|1168",
+  "k": 0,
+  "gold": "\\frac{1}{3}",
+  "n_in": [
+   34,
+   34
+  ],
+  "n_gen": [
+   1263,
+   1115
+  ],
+  "value": [
+   1.0,
+   1.0
+  ],
+  "hit_cap": [
+   false,
+   false
+  ],
+  "same_tokens": false,
+  "common_prefix_tokens": 265,
+  "answer_tail_new": "$$\n\nBoth methods yield the same result.\n\n\\boxed{\\frac{1}{3}}",
+  "answer_tail_old": "} $$\n\nThus, the value is $\\frac{1}{3}$.\n\n\\boxed{\\frac{1}{3}}",
+  "state_bytes_arg": 20004192,
+  "meta_new": {
+   "kv": "K3",
+   "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+   "fq": true,
+   "engine": "v125-fq",
+   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "finish": "stop",
+   "prompt_len": 34,
+   "cap": 16384,
+   "M": 0,
+   "T": []
+  },
+  "meta_old": {
+   "kv": "K3",
+   "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+   "fq": true,
+   "engine": "v125-fq",
+   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "finish": "stop",
+   "prompt_len": 34,
+   "cap": 16384,
+   "M": 0,
+   "T": []
+  }
+ },
+ {
+  "arm": "D93",
+  "id": "mathtrain|algebra|770",
+  "k": 0,
+  "gold": "60",
+  "n_in": [
+   51,
+   51
+  ],
+  "n_gen": [
+   1112,
+   1069
+  ],
+  "value": [
+   1.0,
+   1.0
+  ],
+  "hit_cap": [
+   false,
+   false
+  ],
+  "same_tokens": false,
+  "common_prefix_tokens": 135,
+  "answer_tail_new": " + 36 = 60$$\n\nThe value of the expression is 60.\n\n\\boxed{60}",
+  "answer_tail_old": "= 60$$\n\nThus, the value of the expression is 60.\n\n\\boxed{60}",
+  "state_bytes_arg": 20004192,
+  "meta_new": {
+   "kv": "K3",
+   "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+   "fq": true,
+   "engine": "v125-fq",
+   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "finish": "stop",
+   "prompt_len": 51,
+   "cap": 16384,
+   "M": 0,
+   "T": []
+  },
+  "meta_old": {
+   "kv": "K3",
+   "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+   "fq": true,
+   "engine": "v125-fq",
+   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "finish": "stop",
+   "prompt_len": 51,
+   "cap": 16384,
+   "M": 0,
+   "T": []
+  }
+ },
+ {
+  "arm": "G93",
+  "id": "mathtrain|algebra|1168",
+  "k": 0,
+  "gold": "\\frac{1}{3}",
+  "n_in": [
+   34,
+   34
+  ],
+  "n_gen": [
+   1613,
+   1819
+  ],
+  "value": [
+   1.0,
+   1.0
+  ],
+  "hit_cap": [
+   false,
+   false
+  ],
+  "same_tokens": false,
+  "common_prefix_tokens": 265,
+  "answer_tail_new": "$$\n\nBoth methods yield the same result.\n\n\\boxed{\\frac{1}{3}}",
+  "answer_tail_old": "= \\frac{\\ln 2}{3 \\ln 2} = \\frac{1}{3}$$\n\n\\boxed{\\frac{1}{3}}",
+  "state_bytes_arg": 19998304,
+  "meta_new": {
+   "kv": "K3",
+   "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+   "fq": true,
+   "engine": "v125-fq",
+   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "finish": "stop",
+   "prompt_len": 34,
+   "cap": 16384,
+   "M": 0,
+   "T": []
+  },
+  "meta_old": {
+   "kv": "K3",
+   "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+   "fq": true,
+   "engine": "v125-fq",
+   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "finish": "stop",
+   "prompt_len": 34,
+   "cap": 16384,
+   "M": 0,
+   "T": []
+  }
+ },
+ {
+  "arm": "G93",
+  "id": "mathtrain|algebra|770",
+  "k": 0,
+  "gold": "60",
+  "n_in": [
+   51,
+   51
+  ],
+  "n_gen": [
+   1007,
+   668
+  ],
+  "value": [
+   1.0,
+   1.0
+  ],
+  "hit_cap": [
+   false,
+   false
+  ],
+  "same_tokens": false,
+  "common_prefix_tokens": 97,
+  "answer_tail_new": " 36 = 60$$\n\nThe value of the expression is $60$.\n\n\\boxed{60}",
+  "answer_tail_old": "\n    $$24 + 36 = 60$$\n\nThe final result is $60$.\n\n\\boxed{60}",
+  "state_bytes_arg": 19998304,
+  "meta_new": {
+   "kv": "K3",
+   "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+   "fq": true,
+   "engine": "v125-fq",
+   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "finish": "stop",
+   "prompt_len": 51,
+   "cap": 16384,
+   "M": 0,
+   "T": []
+  },
+  "meta_old": {
+   "kv": "K3",
+   "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+   "fq": true,
+   "engine": "v125-fq",
+   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "finish": "stop",
+   "prompt_len": 51,
+   "cap": 16384,
+   "M": 0,
+   "T": []
+  }
+ }
+]

@@ -1,27 +1,32 @@
 """E-0137 stage-1 analyzer. usage: python analyze137.py --items <items.json> --d "<pu files>" --g "<pu files>" --dargs "K3 DK93 20004192" --gargs "K3 JG20 19998304" --reservation <reservation.json> --nseeds 4 --out verdict_record.json [--perunit per_unit.jsonl]
-Run where sched121 is importable (gs15 aqrl_main, env128a). Mean peak per row = state_bytes + EX + QRING + KV(n_in+n_gen) from sched121 (cummax), as ana_p12.py.
-Decision (prereg): memory qualifies = D peak <= 96 MB and G peak >= D peak - 3 MB; accept if qualifies and one-sided 95% lower bound of mean paired D-G > 0; defeat if qualifies and upper bound <= 0; else unconfirmed (not_qualified if memory fails).
+Run where sched121 is importable (gs15 aqrl_main, env128a). --arena <arena.json> (arena137.py / mkarena.py): GATING peak per row = arena_bytes_2048 + (n_in + n_gen - 2048) x kv_bytes_per_token (packed engine, per arm, E-0126);
+ledger_peak per row = state_bytes + EX + QRING + KV(n_in+n_gen) from sched121 (cummax), as ana_p12.py, reported only (dev-comparable column). Dev-to-held-out peak errors: --devd/--devg = dev pu files (E-0128 p12 rows, same arms), compared with the held-out mean ledger peak.
+Decision (prereg): memory qualifies = gating D peak <= 96 MB and gating G peak >= gating D peak - 3 MB; accept if qualifies and one-sided 95% lower bound of mean paired D-G > 0; defeat if qualifies and upper bound <= 0; else unconfirmed; 'unconfirmed (memory)' if memory fails; 'incomplete' if any item x seed is missing.
 Bootstrap: within-stratum (bin) resampling of items, 10000 draws, seed 137; estimate = pooled item mean of (D - G), each item = mean over seeds."""
 import json, sys, os, argparse
 os.environ['E111_LSTAR'] = '0'
 import numpy as np
 p = argparse.ArgumentParser()
-for a in ('items', 'd', 'g', 'dargs', 'gargs', 'reservation', 'out'): p.add_argument('--' + a, required=True)
+for a in ('items', 'd', 'g', 'dargs', 'gargs', 'reservation', 'out', 'arena'): p.add_argument('--' + a, required=True)
+p.add_argument('--devd', default=''); p.add_argument('--devg', default='')
 p.add_argument('--nseeds', type=int, default=4); p.add_argument('--perunit', default=''); p.add_argument('--boot', type=int, default=10000)
 A = p.parse_args()
 import sched121 as S
+ARENA = json.load(open(A.arena))
 MODEL = json.load(open(A.reservation))['model']; EX = S.S118.SCR + S.S118.CONV
 def peakfn(args):
     kv, _, sb = args.split(); fx = int(sb) + EX; s = S.Sched(MODEL, kv, 'X', 1e9, fixed=fx)
     cm = np.maximum.accumulate(np.array([s.kvL(128 * k) for k in range(1, 140)], float) + fx + S.QRING)
     return lambda L: cm[-(-L // 128) - 1] / 1e6
 items = {x['id']: x for x in json.load(open(A.items))}
-def load(files, args, arm):
-    pk = peakfn(args); rows = {}
+def load(files, args, arm, filt=True):
+    pk = peakfn(args); rows = {}; ar = ARENA.get({'D': 'D93', 'G': 'G93'}[arm[0]]) if arm in ('D', 'G') else None
     for f in files.split(','):
         for l in open(f):
             r = json.loads(l)
-            if r['id'] in items: rows.setdefault(r['id'], {})[r['k']] = dict(v=r['value'], peak=pk(r['n_in'] + r['n_gen']), n_gen=r['n_gen'], cap=bool(r['hit_cap']), arm=arm)
+            if (r['id'] in items) or not filt:
+                L = r['n_in'] + r['n_gen']; gp = (ar['arena_bytes_2048'] + (L - 2048) * ar['kv_bytes_per_token']) / 1e6 if ar else float('nan')
+                rows.setdefault(r['id'], {})[r['k']] = dict(v=r['value'], peak=gp, ledger_peak=pk(L), n_gen=r['n_gen'], cap=bool(r['hit_cap']), arm=arm)
     return rows
 D = load(A.d, A.dargs, 'D'); G = load(A.g, A.gargs, 'G')
 ok = sorted(i for i in items if i in D and i in G and len(D[i]) == A.nseeds and len(G[i]) == A.nseeds)
@@ -39,16 +44,25 @@ allrows = lambda R: [x for i in ok for x in R[i].values()]
 pkD = float(np.mean([x['peak'] for x in allrows(D)])) if ok else float('nan'); pkG = float(np.mean([x['peak'] for x in allrows(G)])) if ok else float('nan')
 qual = bool(ok) and pkD <= 96 and pkG >= pkD - 3
 complete = len(miss) == 0
-verdict = 'incomplete' if not complete else ('not_qualified' if not qual else ('accept' if lo > 0 else ('defeat' if hi <= 0 else 'unconfirmed')))
-rec = dict(n_items=len(ok), n_missing=len(miss), missing_ids=miss[:20], nseeds=A.nseeds, mean_diff_pt=est, se_boot=float(bs.std()), lower95_onesided=lo, upper95_onesided=hi, peak_D_MB=pkD, peak_G_MB=pkG,
+verdict = 'incomplete' if not complete else ('unconfirmed (memory)' if not qual else ('accept' if lo > 0 else ('defeat' if hi <= 0 else 'unconfirmed')))
+ledD = float(np.mean([x['ledger_peak'] for x in allrows(D)])) if ok else float('nan'); ledG = float(np.mean([x['ledger_peak'] for x in allrows(G)])) if ok else float('nan')
+rec = dict(registered_verdict_of_record='analyze137.py (prereg Verdict of record; scripts/score.py has no predictions block for E-0137)', n_items=len(ok), n_missing=len(miss), missing_ids=miss[:20], nseeds=A.nseeds, mean_diff_pt=est, se_boot=float(bs.std()), lower95_onesided=lo, upper95_onesided=hi, peak_D_MB=pkD, peak_G_MB=pkG, gating_peak_D_MB=pkD, gating_peak_G_MB=pkG, ledger_peak_D_MB=ledD, ledger_peak_G_MB=ledG, gating_minus_ledger_D_MB=pkD - ledD, gating_minus_ledger_G_MB=pkG - ledG, arena_plan_sha256=dict(D=ARENA['D93']['plan_sha256'], G=ARENA['G93']['plan_sha256']), arena_file=os.path.abspath(A.arena),
+           gate_D_le_96=bool(pkD <= 96), gate_G_ge_D_minus_3=bool(pkG >= pkD - 3),
            memory_qualifies=qual, verdict=verdict, per_stratum={}, per_arm={})
 for b in bins:
     ii = [i for i in ok if bin_of[i] == b]
     if ii: rec['per_stratum'][b] = dict(n=len(ii), accD=float(np.mean([im(D, i) for i in ii])), accG=float(np.mean([im(G, i) for i in ii])), diff=float(np.mean([d[i] for i in ii])))
 for nm, R in (('D', D), ('G', G)):
     rr = allrows(R)
-    if rr: rec['per_arm'][nm] = dict(acc=float(np.mean([x['v'] for x in rr])) * 100, cap_hits=int(sum(x['cap'] for x in rr)), rows=len(rr), mean_n_gen=float(np.mean([x['n_gen'] for x in rr])), mean_peak_MB=float(np.mean([x['peak'] for x in rr])),
+    if rr: rec['per_arm'][nm] = dict(acc=float(np.mean([x['v'] for x in rr])) * 100, cap_hits=int(sum(x['cap'] for x in rr)), rows=len(rr), mean_n_gen=float(np.mean([x['n_gen'] for x in rr])), mean_peak_MB=float(np.mean([x['peak'] for x in rr])), mean_ledger_peak_MB=float(np.mean([x['ledger_peak'] for x in rr])),
                                     per_bin={b: dict(acc=float(np.mean([x['v'] for i in ok if bin_of[i] == b for x in R[i].values()])) * 100, cap_hits=int(sum(x['cap'] for i in ok if bin_of[i] == b for x in R[i].values())), mean_n_gen=float(np.mean([x['n_gen'] for i in ok if bin_of[i] == b for x in R[i].values()]))) for b in bins if any(bin_of[i] == b for i in ok)})
+if A.devd and A.devg:
+    dd, dg = load(A.devd, A.dargs, 'D', False), load(A.devg, A.gargs, 'G', False); m = lambda R, k: float(np.mean([x[k] for r in R.values() for x in r.values()]))
+    rec['dev_to_heldout'] = dict(dev_rows_D=sum(len(r) for r in dd.values()), dev_rows_G=sum(len(r) for r in dg.values()),
+        dev_ledger_D=m(dd, 'ledger_peak'), dev_ledger_G=m(dg, 'ledger_peak'), dev_gating_D=m(dd, 'peak'), dev_gating_G=m(dg, 'peak'),
+        heldout_ledger_D=ledD, heldout_ledger_G=ledG, heldout_gating_D=pkD, heldout_gating_G=pkG)
+    q = rec['dev_to_heldout']; q['err_ledger_D_dev_minus_heldout'] = q['dev_ledger_D'] - ledD; q['err_ledger_G_dev_minus_heldout'] = q['dev_ledger_G'] - ledG
+    q['err_dev_ledger_vs_heldout_gating_D'] = q['dev_ledger_D'] - pkD; q['err_dev_ledger_vs_heldout_gating_G'] = q['dev_ledger_G'] - pkG
 json.dump(rec, open(A.out, 'w'), indent=1); print(json.dumps(rec, indent=1))
 if A.perunit:
     with open(A.perunit, 'w') as f:

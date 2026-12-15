@@ -1,0 +1,20 @@
+{
+ "D93": {
+  "arena_bytes_2048": 45759888.0,
+  "kv_bytes_per_token": 6656.0,
+  "plan_sha256": "1f55d24c6f0ad7ab993d4ac136bc8ea3500615e6e50aa951d8593034dec8dd7b",
+  "state_bytes_per_seq": 20004096
+ },
+ "G93": {
+  "arena_bytes_2048": 45754000.0,
+  "kv_bytes_per_token": 6656.0,
+  "plan_sha256": "8bfdfe8bc9d7b293310919db288ee887e0502841e17c8470913dae9efdd99364",
+  "state_bytes_per_seq": 19998208
+ },
+ "K3": {
+  "arena_bytes_2048": 73924752.0,
+  "kv_bytes_per_token": 6656.0,
+  "plan_sha256": null,
+  "state_bytes_per_seq": 0
+ }
+}

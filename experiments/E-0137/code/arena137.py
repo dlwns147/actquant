@@ -1,0 +1,84 @@
+"""E-0137 issue 1: packed-engine arena measurement for ONE 2,048-token request per arm (E-0126 engine98y + arms126 rows).
+usage (gs15 aqrl_main, env_x19.sh, CUDA_VISIBLE_DEVICES set): python arena137.py <ROW: K3D93|K3G93|K> <out.json>
+Verifies the loaded plan path + sha256 (engine98y.SPLAN), the resident state dtype and every persistent buffer in the per-sequence state slice (PW queues included), the KV arena bytes
+(packed98.seq_bytes at Tcap 2048) and the measured torch peak of the one request (minus weights, B=1, MF=32 scratch reported separately)."""
+import os, sys, json, hashlib
+PL = dict(K3D93='/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt', K3G93='/SSD/actquant_rloop/E-0136/plans/plan_G20.pt')
+row, out = sys.argv[1], sys.argv[2]
+os.environ['E93_MF'] = '32'; os.environ['E126_S'] = '1'; os.environ['E126_AUTO'] = '/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json:auto_max'
+import arms126
+if row in PL: arms126.PLANS[row] = PL[row]; arms126.ROWS[row] = ('U3', row)
+arms126.pre(row)
+import engine98y as EY
+arms126.add()
+import engine98u as EU, engine98t as ET, engine98i as EI, engine98f as EF, engine98j as EJ, packed98 as P, torch, time
+import hyb93b as H, gen98 as G98, lib97, mathscore as M, sched98t
+from sampler import SEED_BASE
+from run98t import load_items
+its = load_items('/SSD/actquant_rloop/E-0132/items/fresh120_p12.json', 1)
+label, kv_pick, state, entry = G98.resolve(row)
+model, tok, rt, wck = lib97.load(); att = H.Engine(model).att
+torch.cuda.synchronize(); w0 = torch.cuda.memory_allocated()
+eng, ctx = EI.build(model, tok, att, label, kv_pick, state, graph=True)
+x = its[0]; ids = tok(tok.apply_chat_template([{'role': 'user', 'content': x['user']}], tokenize=False, add_generation_prompt=True, enable_thinking=True), add_special_tokens=False).input_ids
+n_in = len(ids); NGEN = 2048 - n_in
+it = dict(ids=ids, cap=NGEN, key=x['idx'], x=x, stops=(), ent=[], marg=[], lp=[], gen=torch.Generator().manual_seed(SEED_BASE + int(x['idx'])))
+Tmax = 2048
+st = eng.state_store; rec = dict(row=row, label=label, state=str(state), n_in=n_in, n_gen_forced=NGEN, Tmax=Tmax, splan=EY.SPLAN, state_kind=getattr(st, 'fast_kind', getattr(st, 'kind', None)))
+if EY.SPLAN: rec['plan_sha256'] = hashlib.sha256(open(EY.SPLAN, 'rb').read()).hexdigest()
+rec['kv_seq_bytes_2048'] = int(P.seq_bytes(eng, P.up(Tmax, 1024)))
+rec['state_bytes_per_seq'] = int(st.bytes_per_seq()) if hasattr(st, 'bytes_per_seq') else 0
+if hasattr(st, 'slices'): st.slices = []
+import gc; gc.collect(); torch.cuda.synchronize(); d0 = torch.cuda.memory_allocated()
+sl = eng.slice_cls(eng, P.up(Tmax, 1024)); torch.cuda.synchronize(); d1 = torch.cuda.memory_allocated()
+seen = set(); bufs = {}
+def walk(o, pre, depth=0):
+    if depth > 8 or id(o) in seen: return
+    if torch.is_tensor(o):
+        if o.is_cuda and o.data_ptr() not in seen: seen.add(o.data_ptr()); bufs[pre] = dict(shape=list(o.shape), dtype=str(o.dtype), bytes=o.numel() * o.element_size())
+        return
+    seen.add(id(o))
+    if isinstance(o, dict):
+        for k, v in o.items(): walk(v, f'{pre}/{k}', depth + 1)
+    elif isinstance(o, (list, tuple)):
+        for i, v in enumerate(o[:200]): walk(v, f'{pre}[{i}]', depth + 1)
+    elif hasattr(o, '__dict__') and type(o).__module__ != 'builtins':
+        for k, v in vars(o).items():
+            if k in ('e', 'eng', 'items', 'model', 'views', 'graph', '_g', '_gout'): continue
+            walk(v, f'{pre}.{k}', depth + 1)
+walk(sl, 'slice')
+import re
+agg = {}
+for k, v in bufs.items():
+    g = re.sub(r'\[\d+\]|/\d+|\.layers/\d+', '', k); g = re.sub(r'/\d+', '', g); a_ = agg.setdefault(g + '|' + v['dtype'], dict(n=0, bytes=0)); a_['n'] += 1; a_['bytes'] += v['bytes']
+rec['slice_rows_MF'] = EF.MF; rec['slice_alloc_delta_bytes'] = int(d1 - d0); rec['slice_alloc_per_row'] = (d1 - d0) / EF.MF
+rec['slice_buffers_by_group'] = agg; rec['slice_tensor_bytes_total'] = sum(v['bytes'] for v in bufs.values()); rec['slice_tensor_bytes_per_row'] = rec['slice_tensor_bytes_total'] / EF.MF; rec['n_slice_tensors'] = len(bufs)
+pass
+rec['scratch_bytes_MF32'] = int(EU.scratch_bytes(eng)) if st is not None else 0; rec['scratch_bytes_per_row'] = rec['scratch_bytes_MF32'] / EF.MF
+import state98f as SF2
+gd = [m for m in model.modules() if type(m).__name__.endswith('GatedDeltaNet')]
+rec['n_gdn_layers'] = len(gd)
+rec['conv_state_bytes_per_row'] = int(sum(m.conv1d.weight.shape[0] * m.conv1d.weight.shape[2] * m.conv1d.weight.element_size() for m in gd)); rec['conv_state_dtype'] = str(gd[0].conv1d.weight.dtype); rec['conv_state_len'] = int(gd[0].conv1d.weight.shape[2])
+fp32_rec = int(sum(SF2._nh(m) * SF2.KD * SF2.VD * 4 for m in gd))
+rec['recurrent_state_resident'] = ('fp32 [H,128,128] per GDN layer, allocated in HF cache at join: %d B/row' % fp32_rec) if st is None else 'packed codes/aux/queue (slice.state, uint8+fp16+fp8-queue uint8+fp32 scales) + fp32 decode scratch SS/SO (MF rows)'
+rec['recurrent_state_fp32_bytes_per_row_if_dense'] = fp32_rec
+rec['state_dtype'] = 'fp32' if st is None else 'packed GGA codes uint8 + fp16 aux + PW queue uint8(FP8 e4m3)+fp32 scale; width-32 heads = fp32 in aux row'
+rec['arena_bytes_2048'] = rec['slice_alloc_per_row'] + rec['scratch_bytes_per_row'] + rec['conv_state_bytes_per_row'] + (fp32_rec if st is None else 0)
+if row in PL:
+    _pl = torch.load(PL[row], map_location='cpu', weights_only=False)['plan']; hist = {}
+    for _l, (_b, _w) in _pl.items():
+        for _x in _b.tolist(): hist[int(_x)] = hist.get(int(_x), 0) + 1
+    rec['plan_head_bits_hist'] = hist; rec['plan_path_loaded_by_engine'] = EY.SPLAN
+del sl; gc.collect()
+rec['kv_bytes_by_tcap'] = {str(T): int(P.seq_bytes(eng, T)) for T in (1024, 2048, 3072, 4096, 8192, 12288, 16384, 17408)}
+rec['kv_bytes_per_token'] = (rec['kv_bytes_by_tcap']['16384'] - rec['kv_bytes_by_tcap']['2048']) / (16384 - 2048)
+rec['kv_slope_linear_check'] = all(abs((rec['kv_bytes_by_tcap'][str(T)] - rec['kv_bytes_by_tcap']['2048']) - rec['kv_bytes_per_token'] * (T - 2048)) < 1 for T in (3072, 4096, 8192, 12288, 17408))
+
+torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize(); a0 = torch.cuda.memory_allocated()
+smp = ET.Sampler('prod'); t0 = time.time()
+with torch.no_grad(), rt.context(), ctx():
+    res = sched98t.run(eng, [it], 1, Tmax, smp, on_done=None, window=0.0, log=lambda m: None)
+torch.cuda.synchronize()
+rec.update(weights_bytes=int(w0), alloc_before_run=int(a0), alloc_after_run=int(torch.cuda.memory_allocated()), peak_run=int(torch.cuda.max_memory_allocated()), n_gen=len(it.get('_gen', [])), wall=time.time() - t0,
+           engine_conf=str(EU.INFO)[:600], gpu=torch.cuda.get_device_name(), attn_impl=str(getattr(model.config, '_attn_implementation', None)))
+json.dump(rec, open(out, 'w'), indent=1, default=str); print(json.dumps(rec, indent=1, default=str)[:4000])
