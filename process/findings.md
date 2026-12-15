@@ -1,5 +1,8 @@
 # Findings digests (newest first)
 
+## 2026-12-15 12:2x
+- E-0132 p4 (fresh items, unaudited): against the published methods at equal memory, our best fixed cells (K3 KV + head-mixed state) clearly beat PM-KVQ (+7..+22 pt) and KIVI at 96 MB (+5..+7, 3–4 SE), tie KIVI at 128 MB, and are not separable from GGA+PW (+0.8..+3.3, < 1.3 SE). Matters: GGA+PW is the rival D1 must beat; a new method needs ≥ 3 pt over it, which allocation alone has not shown. Next: E-0134 (compact GDN recurrence) and E-0135 (recurrent-signal eviction) first tests.
+
 ## 2026-12-15 11:5x
 - E-0132 p3 (fresh items, unaudited): the late switch K3-LS20's +3 pt dev lead disappears on 120 new items — pooled +0.8±1.6 pt at 96 MB and +0.2±1.0 at 128 MB over the best fixed setting. Matters: no joint or time-varying KV×state plan tried so far (λ picks, DP front, length ladder, late switch) beats simply choosing the best fixed setting per memory cap; D1 still has no method. Next: a new idea batch asking where real headroom exists.
 
