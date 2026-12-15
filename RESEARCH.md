@@ -15,7 +15,7 @@ Updated: 2026-12-16 00:3x KST (previous: archive/RESEARCH.pre1216_0030.md)
 - Study design (D-126): no eviction / no hard cap, trend curves vs mean peak memory; proxy chunked JSD vs original bf16 teacher; MATH p12 items (fresh120_p12) + p11 fresh120 as second set.
 - Running:
   - E-0128 p20 (PI): ZebraLogic seeds 2,3 for D/G/KIVI (gs15 0,1,2,5,7; eta 01:50); p19 15 MB state seeds 2,3 (gs15 4).
-  - E-0137 prereg (method contest for D): Codex authoring (work/1216-e137prereg).
+  - E-0137 (LOCKED 02:0x, Codex author, Sonnet reviews 1-2 + fix check): stage 1 = D93 vs K3 + GGA+PW-rule state (same bytes), 240 new MATH items x 4 seeds, one-sided 95% bound; scope = state-allocation contest at K3, 93 MB. exec_1 (smoke + launch.sh) running.
 - Next: after p18 -> method-contest prereg for D (fresh MATH + ZebraLogic, PM-KVQ / KIVI / GGA+PW at matched memory, long-input guardrail, D3 serving); state below 9 MB and <75 MB budgets as the joint-split regime.
 - Armed wait: `python3 scripts/watch.py --until 01:25`.
 - Open decisions: none (the 'adaptive split' claim narrows to low memory; report to user with the contest prereg).

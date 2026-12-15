@@ -29,3 +29,4 @@ Report MATH D−G at 82 MB (~9 MB state), PM-KVQ+rule at both state budgets and 
 ## Revision history
 - Revision 1 (12-16 01:4x, Codex author): r1 (prereg.r1.md) had a min over 4 pairs at 2 budgets, two-sided 3 MB matching, a static-cell clause and a 2 pp point guardrail; superseded per review_1.
 - Revision 2 (12-16 02:0x, PI applying review_2 fixes verbatim): guardrail no longer gates acceptance; one-sided D peak; scope line.
+- Fix-checked: fixcheck_2, sha256 e6f48e3fdcfd613f
