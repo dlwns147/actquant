@@ -66,3 +66,4 @@
 {"run_id": "E-0136-p3", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797333879, "note": "22 jobs ok, ~4.4 GPU-h"}
 {"run_id": "E-0136-p3-k2", "exp": "E-0136", "event": "eta", "eta": "2026-12-15T20:55"}
 {"run_id": "E-0136-p3", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797334304, "by": "PI check"}
+{"run_id": "E-0136-p3-k2", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797337890, "note": "third seed A12/G12 finished; reported in exec_p3 answer (+0.8\u00b13.6)", "by": "PI check"}

@@ -336,3 +336,7 @@
 {"run_id": "E-0128-p12r-g0", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:00"}
 {"run_id": "E-0128-p12r-g2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797337036, "where": "gs15 aqrl_main GPU 2", "note": "PI: p12 replication seeds 2,3 (J72r D72r) via /SSD/actquant_rloop/E-0128/p12/p12acc.sh"}
 {"run_id": "E-0128-p12r-g2", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:00"}
+{"run_id": "E-0128-p12r-g5b", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797337970, "where": "gs15 aqrl_main GPU 5", "note": "PI: KIVI K4 + fp32 state on p12 items (F4 seeds 0,1) via p12acc.sh"}
+{"run_id": "E-0128-p12r-g5b", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:05"}
+{"run_id": "E-0128-p12r-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797337970, "where": "gs15 aqrl_main GPU 7", "note": "PI: KIVI K4 + fp32 state on p12 items (F4r seeds 2,3) via p12acc.sh"}
+{"run_id": "E-0128-p12r-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:05"}

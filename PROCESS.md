@@ -146,7 +146,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | `experiments/E/jobs.jsonl` | launch line by whoever submits (executor or PI) before each launch, end line by the job itself; the PI fills only lines still `running` | |
 | `process/calls_running.txt` | `pid@host name output` per background call (`track` / `ex`); the PI removes a line once it has read the call; machine state, not in git | |
 | `process/site_status.<site>.sh` | optional probe of remote runs and our GPU lanes for watch.py, per site (`process/site_status.sh` when one probe serves every site; templates/site_status.example.sh) | |
-| `process/site_cleanup.sh` | optional: deletes our temporary files, caches and closed experiments' remote copies; run at every hourly check (templates/site_cleanup.example.sh) | |
+| `process/site_cleanup.sh` | deletes our temporary files, caches and closed experiments' remote copies (one per site: `site_cleanup.<site>.sh`); hourly.py runs it at every hourly check (templates/site_cleanup.example.sh) | |
 | `experiments/E/results/` | the executor (`smoke/`, per_unit.jsonl, metrics.json, logs); `code/finalize.sh` aggregates | |
 | `experiments/E/verdict.json` | `scripts/score.py` | |
 | `knowledge/` | PI: claims, graveyard, outcomes, literature (templates/knowledge/SCHEMA.md) | |
@@ -332,8 +332,11 @@ in one call:
 - **Jobs and processes**: ended runs get their end lines ("Jobs" below); `python3 scripts/slots.py status` in the
   check line; every `stray` line handled (ended, or restarted with `bg`); helpers.txt holds only helpers whose purpose
   is still open.
-- **Storage**: `bash process/site_cleanup.sh` when the project has one (our temporary files, caches, copies of closed
-  experiments on other servers, task-only downloads); the freed space in the check line. Storage over 90% of a disk or
+- **Storage**: hourly.py runs this site's cleanup script (process/site_cleanup.<site>.sh, else site_cleanup.sh: our
+  temporary files, caches, copies of closed experiments on other servers, task-only downloads) and prints what it
+  freed; put the freed space in the check line. `NO CLEANUP SCRIPT` -> write one in this check
+  (templates/site_cleanup.example.sh). A temporary file or folder of ours the script missed (seen in df, the probe, a
+  report's Cleanup list) is deleted now and its place added to the script, so the next check deletes it by itself. Storage over 90% of a disk or
   quota is handled before anything else is started.
 - **Kit and spend**: `python scripts/issue.py list`; a kit rule that slowed the work since the last check (idle
   lanes, waiting work) -> `issue.py report` ("Problems with the kit itself"); `git -C <template clone> pull && python3 <template

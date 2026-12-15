@@ -12,12 +12,13 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 - E-0136 p2 (18:4x): state-only, same codec/bytes: our DP state beats GGA+PW's rule at 6-9 MB on JSD; accuracy +18.3±3.4 pt at 7 MB, +5.8±2.1 at 12 MB; ties on JSD >= 12 MB. Per-head costs are the recipe (group re-measures are noise).
 - E-0128 p10 (18:4x): joint J wins on JSD only at low memory (8K/80 MB +0.17e-3), ties >= 96 MB; accuracy does not confirm (8K/96 +3.8±2.5, 8K/80 −2.1; 2K plans −13 pt because outputs run ~9K tokens, past the plan's design length).
 - Running:
-  - E-0128 p12r (PI): seeds 2,3 of D82/G82/D93/G93/F3 on the p12 items (gs15 1,4,5; eta 21:45).
+  - E-0128 p12r (PI): seeds 2,3 of D/G/J/F3 + KIVI K4 (F4) on the p12 items (gs15 0,1,2,4,5,7; eta 22:05).
+  - E-0126 p11 (engine vs vLLM equivalence) queued: blocked by login-node user-memory slot gate (editor windows ~5 GB).
   - E-0126 p11: engine vs vLLM paired accuracy equivalence on K3 + A/G state plans at 7/12 MB (move accuracy runs to the 6K tok/s engine?) (gs15 0,2,7).
 - E-0128 p9 (17:3x): joint length schedule wins only at low memory (2K/40 MB +30, 4K/60 MB +22 pt; 8K/90 MB −2.1); PM-KVQ progressive KV better at higher memory; state unit costs mostly noise (65-86% within 2 SE); old bug hit no accuracy cell.
 - E-0136 p1 (12-15 16:3x): state-only, 9.09 MB, same codec: our E-0118 DP head allocation beats GGA+PW's own rule (JSD ~6 SE lower, +3.8±2.2 pt); DP on re-measured costs (A2) loses −14.6 -> cost measurement matters; 20/30 MB all tie.
 - D3 (packed engine): S20 6,008 / K2S5 6,858 / JK128L16 6,471 tok/s (2 repeats) >= 6,000; K3-LS20 5.0K (fp32 slab halves batch). GPU 7 = speed lane.
-- Armed wait: `python3 scripts/watch.py --until 21:16`.
+- Armed wait: `python3 scripts/watch.py --until 22:00`.
 - Open decisions: none.
 
 ## Standing

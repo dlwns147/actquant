@@ -10,7 +10,9 @@ A call may start when all hold:
   - running calls started from this project     < max(1, cap // 2)                 (env RLOOP_MAX_CALLS_PROJECT)
   - 1-minute load average                       < 0.5 x cores                      (env RLOOP_MAX_LOAD, a fraction)
   - available memory                            >= min(16 GB, 10% of total)
-  - this user's memory cgroup, when capped: unreclaimable use (anon, kernel, shmem) < 80% of memory.high / max
+  - this user's memory cgroup, when capped: unreclaimable use (anon, kernel, shmem) + 512 MB for the new call
+    <= 92% of memory.high / max (12-15: 80% held calls 50 min at 12.0 of 14 GB, mostly editor windows, GPUs idle);
+    when no call of this user runs on the machine, one may start up to 97% (else every project stalls behind editors)
 A call mostly waits on the network (12-12, 48 cores: ~0.8% CPU and ~280 MB each), so the load and memory checks,
 not the count, protect the machine; cores // 8 (6 here) left calls waiting 25 min at load 2 of 48.
 There is no limit on how many calls a project makes in a day; the gate only spaces them by what the machine can take.
@@ -23,6 +25,7 @@ import sys
 import time
 
 CACHE = os.path.expanduser("~/.cache/rloop/slots")
+CALL_MB = 512        # a call's own memory (~280 MB measured 12-12), doubled
 
 
 def limits():
@@ -111,7 +114,7 @@ def user_mem():
 
 
 def mem_ok():
-    """Machine: available memory >= min(16 GB, 10%). User cgroup (when capped): unreclaimable use < 80% of its limit."""
+    """Machine: available memory >= min(16 GB, 10%). User cgroup (when capped): unreclaimable use + the call <= 92%."""
     m = {}
     try:
         for ln in open("/proc/meminfo"):
@@ -121,7 +124,7 @@ def mem_ok():
         return True, -1, None
     avail, total = m.get("MemAvailable", 0), m.get("MemTotal", 0)
     um = user_mem()
-    return (avail >= min(16 * 1024, total // 10) and (um is None or um[0] < 0.8 * um[1])), avail, um
+    return (avail >= min(16 * 1024, total // 10) and (um is None or um[0] + CALL_MB <= 0.92 * um[1])), avail, um
 
 
 def check(root):
@@ -137,6 +140,8 @@ def check(root):
         why.append(f"{here + rhere}/{pcap} calls of this project")
     if load >= maxload:
         why.append(f"load {load:.0f} >= {maxload:.0f}")
+    if not ok_mem and n + rn == 0 and um and um[0] + CALL_MB < 0.97 * um[1]:
+        ok_mem = True               # 12-15: nothing of ours runs, yet editors filled the cap: one call always may start
     if not ok_mem:
         why.append(f"memory {avail // 1024} GB available" + (f", this user {um[0] / 1024:.1f} of {um[1] / 1024:.0f} GB"
                                                             " (close editor windows / helpers you do not use)" if um else ""))

@@ -6,8 +6,10 @@
 Runs the existing collectors, each with a timeout, and prints one labelled section per part, so the PI reads the
 whole check in one call and then acts (PROCESS.md "Hourly check"; user 12-15: every PI call re-reads its whole
 context, and checks took 6-18 calls). A part that fails or times out prints `UNKNOWN` with the reason: a missing
-fact is never shown as a healthy one. Maintenance with side effects (site cleanup, kit pull and upgrade, history.py,
-commit / push, dtidy) stays the PI's own explicit command.
+fact is never shown as a healthy one. One side effect: it runs this site's own cleanup script (process/site_cleanup.
+<site>.sh, else process/site_cleanup.sh; the project's list of its temporary files, caches and closed experiments'
+copies; user 12-15: every check deletes temp files), printing what was freed. Other maintenance (kit pull and upgrade,
+history.py, commit / push, dtidy) stays the PI's own explicit command.
 """
 from __future__ import annotations
 
@@ -51,6 +53,24 @@ def section(path: str, names: tuple) -> str:
     return "\n".join(out)
 
 
+def cleanup_script() -> str:
+    """This site's cleanup script: site_cleanup.<block name>.sh, site_cleanup.<host>.sh, else site_cleanup.sh."""
+    names = []
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("kit_sites", HERE / "sites.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        k, _ = m.mine()
+        names = ([k[0]] if k and k[0] != "CLAUDE.md" else []) + [m.name()]
+    except Exception:                                  # noqa: BLE001
+        pass
+    for f in [f"process/site_cleanup.{n}.sh" for n in names] + ["process/site_cleanup.sh"]:
+        if Path(f).exists():
+            return f
+    return ""
+
+
 def main() -> int:
     if not Path("CHARTER.md").exists():
         print("hourly.py: run it from the project root (no CHARTER.md here)")
@@ -60,6 +80,12 @@ def main() -> int:
     run("call slots (slots.py status)", [py, str(HERE / "slots.py"), "status"], 60)
     run("kit issues (issue.py list)", [py, str(HERE / "issue.py"), "list"], 90)
     run("Claude spend, last 24 h (cost.py)", [py, str(HERE / "cost.py"), "--hours", "24"], 180)
+    cl = cleanup_script()
+    if cl:
+        run(f"temp files deleted ({cl})", ["bash", cl], 600)
+    else:
+        print("=== temp files ===\nNO CLEANUP SCRIPT: write process/site_cleanup.sh from "
+              "<template clone>/templates/site_cleanup.example.sh (PROCESS.md 'Hourly check', Storage)")
     run("storage (df)", ["df", "-h", "--output=pcent,avail,target", "."], 30)
     tidy = Path("process/tidy/check.txt")
     if tidy.exists():

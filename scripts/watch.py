@@ -289,6 +289,16 @@ def snapshot(cfg) -> dict:
             c[f"end:call {name}"] = f"call {name} (pid {pid}) ended -> read {out or 'its output'}, then remove its line"
         elif "exec" in name:
             busy |= set(re.findall(r"E-\d+", name))
+        err = re.sub(r"\.jsonl?$", ".err", out) if out else ""
+        if alive(pid) and err != out and os.path.exists(err):   # a call still held by the slot gate (slots.py wait)
+            try:
+                el = [ln for ln in open(err, errors="replace").read().splitlines() if "slot" in ln]
+            except OSError:
+                el = []
+            a = age_min(err)
+            if el and el[-1].startswith("waiting for a slot") and a is not None and a > 5:
+                c[f"stall:slot {name}"] = (f"call {name} has waited {a:.0f} min for a slot ({el[-1][len('waiting for a slot: '):]}) "
+                                           f"-> free memory / calls (close unused editor windows, end helpers) or start it elsewhere")
         if alive(pid) and out.endswith(".jsonl"):   # only streamed outputs grow while the call works
             a = age_min(out)
             if a is not None and a > cfg["stall_min"]:
@@ -784,6 +794,17 @@ def lanes() -> int:
         probe = sites().probe()
     except Exception:                                  # noqa: BLE001
         probe = "process/site_status.sh" if os.path.exists("process/site_status.sh") else ""
+    try:                                               # 12-15: calls held by the user memory cap stalled every project
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("kit_slots", Path(__file__).with_name("slots.py"))
+        sl = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sl)
+        why, _ = sl.check(os.getcwd())
+        if any("this user" in w for w in why):
+            print(f"BLOCKED: new model calls wait for memory ({'; '.join(why)}) -> tell the user: close unused editor "
+                  "windows on this machine (the kit cannot free them)")
+    except Exception:                                  # noqa: BLE001
+        pass
     if not probe:
         print("NO GPU PROBE: our lanes are unchecked -> write process/site_status.sh (templates/site_status.example.sh)")
         return 1
