@@ -1,0 +1,12 @@
+REF4|F|K4|0
+P72_K2u0|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P72_K2u0.json SP72_K2u0 /SSD/actquant_rloop/E-0128/p26/plans/plan_P72_K2u0.pt 17140320|0,1
+P72_K2u4|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P72_K2u4.json SP72_K2u4 /SSD/actquant_rloop/E-0128/p26/plans/plan_P72_K2u4.pt 12580960|0,1
+P72_K2u8|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P72_K2u8.json SP72_K2u8 /SSD/actquant_rloop/E-0128/p26/plans/plan_P72_K2u8.pt 8022368|0,1
+P82_K2u0|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P82_K2u0.json SP82_K2u0 /SSD/actquant_rloop/E-0128/p26/plans/plan_P82_K2u0.pt 27320416|0,1
+P82_K2u8|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P82_K2u8.json SP82_K2u8 /SSD/actquant_rloop/E-0128/p26/plans/plan_P82_K2u8.pt 18202464|0,1
+P82_K3u0|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P82_K3u0.json SP82_K3u0 /SSD/actquant_rloop/E-0128/p26/plans/plan_P82_K3u0.pt 9084000|0,1
+P82_K3u2|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P82_K3u2.json SP82_K3u2 /SSD/actquant_rloop/E-0128/p26/plans/plan_P82_K3u2.pt 6804576|0,1
+P93_K2u8|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P93_K2u8.json SP93_K2u8 /SSD/actquant_rloop/E-0128/p26/plans/plan_P93_K2u8.pt 29120096|0,1
+P93_K3u0|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P93_K3u0.json SP93_K3u0 /SSD/actquant_rloop/E-0128/p26/plans/plan_P93_K3u0.pt 20004192|0,1
+P93_K3u8|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P93_K3u8.json SP93_K3u8 /SSD/actquant_rloop/E-0128/p26/plans/plan_P93_K3u8.pt 10886240|0,1
+P93_K3u12|M|/SSD/actquant_rloop/E-0128/p26/plans/kv_P93_K3u12.json SP93_K3u12 /SSD/actquant_rloop/E-0128/p26/plans/plan_P93_K3u12.pt 6326624|0,1

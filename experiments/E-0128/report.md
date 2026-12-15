@@ -833,3 +833,18 @@ finding: 같은 메모리에서 KV:상태 바이트 비의 최선값은 **길이
 - 단계 3(가법성)은 `code/p24addr_w16.sh`로 분리 실행되게 걸어 두었습니다: 스윕이 끝나고 GPU 0·1·2·4가 비면 K3D82 · K3D93 · JOINT82 · JOINT93 전체 plan을 같은 W16 학생 · bf16 교사로 잽니다(`p24/addr_w16`, 상태 파일 `logs/p24addr_w16.status`).
 - 남은 일: 단계 2 분석(mkwin24 → mkcosts9 → ana24), 단계 3 합 비교, 단계 4 joint DP(J24_82/93 · DJ82/93), 단계 5 정확도(W4 배포, seed 0-3)와 쌍체 비교. 이 호출에서는 어느 것도 결과가 아닙니다.
 - GPU: 교사 0.04 GPU-h + 스윕 약 9 GPU-h 예상 + 가법성 약 0.2 GPU-h, 예산 18 GPU-h 이내.
+
+## probe p26 — (A) KV:state 분할의 길이 구간별 상한, (B) JSD 비용 상태 할당이 정확도에서 지는 이유 (2026-12-16)
+
+상태: running (run id `E-0128-p26ref4` 완료, `E-0128-p26accA` 11 plan × 2 seed 실행 중, `E-0128-p26b` 실행 중; 아직 probe 하지 않음). 결과는 아직 없습니다.
+
+**Part A 준비 (끝남)**
+- 항목: `E-0132/items/e137_math240.json` 240개(p12 · pilot118 · fresh120와 id·문제문 겹침 0). 기준 길이 = `REF4`(KIVI K4 + fp32 상태, seed 0, 240개 전부 완료, 36개 cap 도달) 구간 <4K / 4-8K / 8-16K = 44 / 90 / 106개.
+- plan 11개(`code/mkp26.py`, p12 builder의 `mkjoint12` DP 재사용; 상태 규칙은 전부 같은 하나: 기울기(Eq. 8) 비용 × α 4.6e-4, KV를 정한 뒤 남은 바이트에 대한 상태만의 multi-choice DP). KV 배치 = 균일 폭 + 일부 단위를 한 단계 올림(올릴 단위는 builder의 KV 비용 감소 순). 72 MB: K2, K2+4 K3, K2+8 K3. 82.18 MB: K2, K2+8 K3, K3, K3+2 K4. 93.10 MB: K2+8 K3, K3, K3+8 K4, K3+12 K4. (K2/K3 균일은 p12 K2D72 · K3D82 · K3D93와 바이트까지 같음.) 82에서 K3+3 K4 이상, 72에서 K2+10 K3 이상은 상태가 들어가지 않아 불가능. 목록: `results/p26plans/plans26.json`.
+- 실행: `code/p26acc.sh`(p12acc.sh 사본, 항목 e137_math240, 출력 gs15 `E-0132/acc26`), GPU 1, 2, 4, 5, 7, seed 0,1.
+
+**Part B (실행 중 / 일부 끝남)**
+- 단계 5(계획 비교, GPU 불필요) 끝남: `results/p26b/step5.md`(`code/ana_p26b5.py`). 쌍마다 768 머리 중 약 230개 폭이 다릅니다. JSD 비용 plan(JW72, DW82)은 96개 8머리 그룹 단위로 균일하고 기울기 plan(J72, D82)은 머리 단위라는 입도 차이도 있습니다. JSD plan은 기울기 비용이 큰 머리(주로 GDN 층 0, 2, 4) 92-97개를 좁히고(기울기 비용 합 약 5e-6 → 2.6e-4), 기울기 비용이 작은 머리 135-138개를 넓힙니다. 두 비용표의 그룹 순위 Spearman은 폭 2, 4에서 0.87-0.94, 폭 8, 16에서 0.14-0.44.
+- 단계 4(전체 plan JSD, 120 비용 trace, W4 · W16 학생)와 (ii) 학생 생성 trace(plan마다 30개): `code/p26b.sh`(GPU 0, 상태 파일 gs15 `E-0128/logs/p26b.status`).
+
+**남은 일(다음 호출)**: acc26 pu_*.jsonl을 가져와 `python3 code/ana_p26a.py <acc26> results/probes/p26_partA.md`(아직 데이터에 돌려 보지 않았음); Part B 칸(`p26/addrB_w4`, `addrB_w16`, `gen_w4`, `gen_w16`)에서 plan 쌍의 trace별 JSD를 길이 구간별로 비교(쌍체 SE); `results/probes/p26.md` 작성. 방법 주장 없음.
