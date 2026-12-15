@@ -6,6 +6,7 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 - Method in use: none adopted for D1. Claim to show (D-125): one memory budget shared by KV and recurrent state; the best KV:state split moves with budget and output length; a re-splitting method beats any single fixed split (KIVI, GGA+PW, PM-KVQ, one ratio everywhere).
 - Evidence so far (dev, unreviewed): E-0128 p8 — best split ratio 0.9 (2K) -> 3.9 (16K), falls with budget; but the static joint DP front (old fast128 costs, no length schedule) loses to PM-KVQ-style progressive KV at 19/27 matched-memory points. E-0132 p6 — uncapped ceiling 80.8%; quantization loss <= ~2 pt; gap to GGA+PW (+7 @96 MB) is mostly memory running out. Our K3 + head-mixed state cells: beat KIVI @96 (+5..+8 MATH/Zebra) and PM-KVQ, level with GGA+PW.
 - Study design now (D-125): no eviction / no hard cap (trend curves); proxy = JSD by 128-token chunked forward through the real cache path; teacher = original bf16 Qwen3.5-4B (/SSD/huggingface/Qwen/Qwen3.5-4B); K and V separate units; state per head group with GGA+PW codec (PW queue on).
+- State-budget curve at K3 (23:1x): our state − GGA+PW: 6 MB tie (both collapse), 7 MB +16.2±2.5, ~9 MB +3.5±1.7, 12 MB −1.0±1.7, ~20 MB +4.6±1.7; 2nd item set +1.7±2.2 (82 MB), +5.4±2.4 (93 MB).
 - E-0128 p12 4-seed (21:5x): K3 + our DP state beats K3 + GGA+PW state +3.5±1.7 (82 MB) / +4.6±1.7 (93 MB); at 92 MB it equals KIVI K3/K4 with fp32 state (79.0%) that use 121-137 MB; joint K/V mixing adds nothing.
 - E-0128 p12 (21:0x): K3 + our DP state (D) is the best fixed recipe: +5.0±2.4 / +6.7±2.8 pt over K3 + GGA+PW state at 82 / 93 MB, 78.8% vs KIVI K3 fp32-state 75.0% at 29 MB less; static joint K/V mixing ties D (only helps at 72 MB where K3 cannot fit).
 - E-0136 p3 (20:3x): state-allocation win replicates on fresh MATH at 7 MB (+16.2±2.9 pt) and 9.09 MB (+4.2±2.3); 12 MB gain not confirmed (+2.2±1.8, 3 seeds); ZebraLogic mostly capped (7 MB +3.3±1.4). No data overlap.
@@ -13,13 +14,13 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 - E-0136 p2 (18:4x): state-only, same codec/bytes: our DP state beats GGA+PW's rule at 6-9 MB on JSD; accuracy +18.3±3.4 pt at 7 MB, +5.8±2.1 at 12 MB; ties on JSD >= 12 MB. Per-head costs are the recipe (group re-measures are noise).
 - E-0128 p10 (18:4x): joint J wins on JSD only at low memory (8K/80 MB +0.17e-3), ties >= 96 MB; accuracy does not confirm (8K/96 +3.8±2.5, 8K/80 −2.1; 2K plans −13 pt because outputs run ~9K tokens, past the plan's design length).
 - Running:
-  - E-0128 p13/p14 (PI): K3 + our DP state vs K3 + GGA+PW state at 6 and 12 MB state, p12 items, 4 seeds (gs15 1,2,4,5,7; eta 23:15). 7 MB done: +16.2±2.5 pt.
+  - E-0128 p16 (PI): K4 KV + 6/7 MB our state (~96 MB) vs K3 + 20 MB state (D93), p12 items, 4 seeds (gs15 1,2,4,5; eta 23:35).
   - E-0126 p11: engine vs vLLM equivalence (started 22:3x after kit slot fix; gs15 0, 2, 7).
   - E-0126 p11: engine vs vLLM paired accuracy equivalence on K3 + A/G state plans at 7/12 MB (move accuracy runs to the 6K tok/s engine?) (gs15 0,2,7).
 - E-0128 p9 (17:3x): joint length schedule wins only at low memory (2K/40 MB +30, 4K/60 MB +22 pt; 8K/90 MB −2.1); PM-KVQ progressive KV better at higher memory; state unit costs mostly noise (65-86% within 2 SE); old bug hit no accuracy cell.
 - E-0136 p1 (12-15 16:3x): state-only, 9.09 MB, same codec: our E-0118 DP head allocation beats GGA+PW's own rule (JSD ~6 SE lower, +3.8±2.2 pt); DP on re-measured costs (A2) loses −14.6 -> cost measurement matters; 20/30 MB all tie.
 - D3 (packed engine): S20 6,008 / K2S5 6,858 / JK128L16 6,471 tok/s (2 repeats) >= 6,000; K3-LS20 5.0K (fp32 slab halves batch). GPU 7 = speed lane.
-- Armed wait: `python3 scripts/watch.py --until 22:55`.
+- Armed wait: `python3 scripts/watch.py --until 23:35`.
 - Open decisions: none.
 
 ## Standing

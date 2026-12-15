@@ -379,3 +379,15 @@
 {"run_id": "E-0128-p15-g1", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:15"}
 {"run_id": "E-0128-p15-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797342879, "where": "gs15 aqrl_main GPU 4", "note": "PI: D93f = K3 + our DP state on the p11 fresh120 items seeds 0,1, paired with p11 K3G9/K3G20/KF3 (second item set)"}
 {"run_id": "E-0128-p15-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:15"}
+{"run_id": "E-0128-p13-g2", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797343780, "by": "PI"}
+{"run_id": "E-0128-p14-g5", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797343780, "by": "PI"}
+{"run_id": "E-0128-p15-g1", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797343780, "by": "PI"}
+{"run_id": "E-0128-p15-g4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797343780, "by": "PI"}
+{"run_id": "E-0128-p16-g1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797343780, "where": "gs15 aqrl_main GPU 1", "note": "PI: K4A6 K4 KV + small our-DP state"}
+{"run_id": "E-0128-p16-g1", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:35"}
+{"run_id": "E-0128-p16-g2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797343780, "where": "gs15 aqrl_main GPU 2", "note": "PI: K4A6r K4 KV + small our-DP state"}
+{"run_id": "E-0128-p16-g2", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:35"}
+{"run_id": "E-0128-p16-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797343780, "where": "gs15 aqrl_main GPU 4", "note": "PI: K4A7 K4 KV + small our-DP state"}
+{"run_id": "E-0128-p16-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:35"}
+{"run_id": "E-0128-p16-g5", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797343780, "where": "gs15 aqrl_main GPU 5", "note": "PI: K4A7r K4 KV + small our-DP state"}
+{"run_id": "E-0128-p16-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:35"}
