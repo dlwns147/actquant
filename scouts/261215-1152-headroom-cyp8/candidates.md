@@ -18,12 +18,15 @@
 - **arithmetic** — At rank 24, FP32 coefficients cost 9.44 MB per request and FP32 projector weights cost 9.44 MB per loaded replica. At occupancy 16 the latter contributes about 0.59 MB per request to the batch-normalized budget. Two projections cost about 9.44 million FLOPs per emitted token across 768 heads before the reduced update. Measure actual reads, temporary buffers and occupancy effects. The nominal S30 comparison leaves at most 19.97 MB, about 3,000 K3 slots at 6,656 B/token, before workspace and scorer costs. At 6,000 generated tok/s, 800 items × 2 seeds × 16,384 tokens are about 1.21 GPU-hours of decode per arm at the output ceiling, before prefill, calibration and profiling. Budget 2–4 GPU-hours for the cheap screen and 4–8 for the packed measurement after implementation. Target 24–40 for confirmation and guardrails if the smoke supports it. Porting and GateSight training costs remain unmeasured and count toward the 64 GPU-hour experiment limit. E-0132’s 2.4-point SE at 120 items × 2 seeds projects to 0.93 at 800 under comparable item-level discordance, before simultaneous adjustment. A near-zero result needs an effective 95% half-width below 3 points to retire the proposed gain. If the affordable sample cannot reach it, report the test as inconclusive.
 
 ## K2
-- Claim: the D1 win is already in the cell, not in the schedule: K3 KV + head-mixed state (S20/S30, per-head precision chosen once by the measured unit costs) beats KIVI g128 (fp32 state), GGA+PW and PM-KVQ at 96 MB (fp32 state worst cell there: LS20 +6.2±2.3 fresh) — test whether this holds at 96/128/160 MB on fresh items against all three published baselines.
-- Unit: paired item rows on fresh 120 + dev 120 (E-0132 p3/p4).
-- WIN: best search-picked static cell − best published baseline >= +3 pt at 96 and 128 MB, 2 SE pooled; no long-input loss (LongBench guardrail).
-- Kill: < 1 SE at either cap, or the head-mixed codec loses on long input.
-
-
+- title: Head-mixed state codec + per-cap static pick as the D1 method, contested against PACE as well as the published KV/state methods
+- Claim: the D1 win sits in the cell, not the schedule: K3 KV + head-mixed state (S20/S30, per-head precision chosen once from measured unit costs, the one-search front read at each cap) beats KIVI g128 (fp32 state), GGA+PW, PM-KVQ and PACE-4 / PACE-4/8 (arXiv:2610.29545, StateQuant code) at equal measured runtime memory on long-output MATH (cap 16K), with no long-input loss.
+- Evidence: fp32 state is the worst static cell at 96 MB (E-0132 p3 fresh: LS20 − K3-fp32 +6.2±2.3); S20 wins only through freed pool bytes (E-0130); every time-varying plan ties the best static cell (E-0124, E-0128 p3h/p4, E-0132 p3).
+- Unit: paired item rows, fresh 120 + dev 120 (E-0132 p3/p4) at 96 / 128 / 160 MB, 2 seeds.
+- Byte ledger (repair to the attack): every arm is charged resident codes + scales/zero points + recent windows + conv state + queues/buffers (PACE INT8 buffer, GGA pure-write window) + peak kernel scratch + per-head scale metadata of S20/S30; LS-type switches charge their transient peak. Cells that exceed the cap at peak are infeasible.
+- Arms: best search-picked static cell (K3 x {S20, S30, fp32, PACE-4, PACE-4/8 state}, PACE entering the SAME one-search front as a state option) vs KIVI g128, GGA+PW, PM-KVQ, PACE-4 with KIVI K3. If PACE is the better state codec, the method adopts it as a front option (the claim is the front + per-cap pick, not S20 itself).
+- WIN: best front pick − best published baseline (incl. PACE+K3) >= +3 pt at 96 and 128 MB, simultaneous paired lower bound > 0 over 240 items; LongBench long-input within 1 SE.
+- KILL: < 1 SE at either cap, or the pick is a published recipe (e.g. PACE+K3 itself) -> no D1 method from this candidate; or long-input loss.
+- Cost: published baselines on fresh 120 already running (E-0132 p4, <= 6 GPU-h); PACE port + smoke <= 4 GPU-h; LongBench guardrail ~3 GPU-h.
 
 ## K3
 - **title:** Does a recurrent (GDN) write signal add eviction value over the strongest attention-based reasoning evictor in a hybrid's attention layers under a byte cap?
