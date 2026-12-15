@@ -446,3 +446,10 @@
 {"run_id": "E-0126-p10-b1", "event": "end", "status": "done", "rc": 0, "start": 1797302289, "end": 1797302305, "where": "gs15 gpu 7"}
 {"run_id": "E-0126-p10-c1", "event": "started", "t": 1797302434, "gpu": 7, "gpu_type": "RTX PRO 6000"}
 {"run_id": "E-0126-p10-c1", "event": "eta", "eta": "2026-12-15T14:00", "note": "p10 serving x2 + _sts on GPU 7"}
+{"run_id": "E-0126-p10-c1", "event": "end", "status": "failed", "rc": 1, "note": "PI: S20 serving 5,309 tok/s done; K3LS96 serving OOM (94.9 GiB) -> exec_p10 must shrink pool/MF for LS"}
+{"run_id": "E-0126-p10-c1", "event": "end", "status": "done", "rc": 0, "start": 1797302434, "end": 1797305444, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p10-c2", "exp": "E-0126", "event": "launch", "launched": "2026-12-15T12:49:21+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "log": "gs15:/SSD/actquant_rloop/E-0126/logs/E-0126-p10-c2.log", "cmd": "bash $E126C/p10_chain2.sh", "code_rev": "fe1259d111cdf5e5", "status": "running", "note": "started / end lines in the gs15 copy /SSD/actquant_rloop/E-0126/jobs.jsonl (pull copies them)"}
+{"run_id": "E-0126-p10-c2", "event": "started", "t": 1797306562, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p10-c2", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: c2 K3LS128 serving done 4,984 tok/s; LS96 repeats r2 running"}
+{"run_id": "E-0126-p10-c2", "event": "end", "status": "done", "rc": 0, "start": 1797306562, "end": 1797309070, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p10-t1", "exp": "E-0126", "event": "launch", "launched": "2026-12-15T13:31:37+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "log": "gs15:/SSD/actquant_rloop/E-0126/logs/E-0126-p10-t1.log", "cmd": "bash $E126C/p10_teacher.sh 400", "code_rev": "91b50a1bb661aea8", "status": "running", "note": "started / end lines in the gs15 copy /SSD/actquant_rloop/E-0126/jobs.jsonl (pull copies them)"}

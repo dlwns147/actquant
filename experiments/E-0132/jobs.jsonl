@@ -10,3 +10,7 @@
 {"run_id": "E-0132-p4", "event": "end", "status": "done", "rc": 0, "note": "p4: 8 jobs PK-fp32 + K3-ALL16 x 96/128 x 2 seeds, ~1.2 GPU-h; KIVI = K3-fp32 reused from p3"}
 {"run_id": "E-0132-p3", "event": "end", "status": "done", "rc": 0, "note": "PI: 18 jobs rc 0 (exec_p3 result)"}
 {"run_id": "E-0132-p4", "event": "end", "status": "done", "rc": 0, "note": "PI: 8 jobs rc 0 (exec_p4 result)"}
+{"run_id": "E-0132-p5-smoke", "exp": "E-0132", "event": "launch", "launched": "2026-12-15T12:34:01+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 2, "gpu_ids": "2,4", "note": "p5 smoke: 2 zebra items cap 1024, S20 + ALL16 at 96 MB"}
+{"run_id": "E-0132-p5", "exp": "E-0132", "event": "launch", "launched": "2026-12-15T12:36:25+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 3, "gpu_ids": "2,4,5", "gpu_type": "RTX PRO 6000", "note": "8-job queue (K3-S20/S30/fp32/ALL16 x 96/128 MB; 120 fresh zebra items x seeds 0,1, cap 16384), 3 workers, smoke passed"}
+{"run_id": "E-0132-p5-smoke", "event": "end", "status": "done", "rc": 0}
+{"run_id": "E-0132-p5", "event": "eta", "eta": "2026-12-15T15:00", "note": "ZebraLogic 8 arm x cap jobs on gs15 2/4/5"}

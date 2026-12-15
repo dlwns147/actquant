@@ -157,3 +157,6 @@
 {"run_id": "E-0126-p10-b1", "event": "started", "t": 1797302289, "gpu": 7, "gpu_type": "RTX PRO 6000"}
 {"run_id": "E-0126-p10-b1", "event": "end", "status": "done", "rc": 0, "start": 1797302289, "end": 1797302305, "where": "gs15 gpu 7"}
 {"run_id": "E-0126-p10-c1", "event": "started", "t": 1797302434, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p10-c1", "event": "end", "status": "done", "rc": 0, "start": 1797302434, "end": 1797305444, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p10-c2", "event": "started", "t": 1797306562, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p10-c2", "event": "end", "status": "done", "rc": 0, "start": 1797306562, "end": 1797309070, "where": "gs15 gpu 7"}

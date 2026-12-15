@@ -18,3 +18,11 @@
 {"run_id":"E-0134-p1-step0fit44","event":"end","rc":0,"note":"r=44 fit/verify ok, 227 s on GPU 0"}
 {"run_id":"E-0134-p1-step0kern","event":"end","rc":0,"note":"kernel timing r=24/44/48 ok (GPU 1)"}
 {"run_id":"E-0134-p1-step1b","event":"end","ended":"2026-12-15T13:12:57+09:00","rc":0,"note":"4 jobs rc 0 (RFIT44/RPCA44 x seeds 0,1), 0.77 GPU-h; total p1 about 2.0 GPU-h incl. killed slow attempt (~0.8) and smokes"}
+{"run_id": "E-0134-p1-smoke0", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished (RETIRE); step1 first attempt killed by executor"}
+{"run_id": "E-0134-p1-smoke1", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished (RETIRE); step1 first attempt killed by executor"}
+{"run_id": "E-0134-p1-smoke2", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished (RETIRE); step1 first attempt killed by executor"}
+{"run_id": "E-0134-p1-step0fit", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished (RETIRE); step1 first attempt killed by executor"}
+{"run_id": "E-0134-p1-step0kern", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished (RETIRE); step1 first attempt killed by executor"}
+{"run_id": "E-0134-p1-step0fit44", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished (RETIRE); step1 first attempt killed by executor"}
+{"run_id": "E-0134-p1-step1", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished (RETIRE); step1 first attempt killed by executor"}
+{"run_id": "E-0134-p1-step1b", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished (RETIRE); step1 first attempt killed by executor"}

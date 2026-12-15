@@ -50,3 +50,6 @@ START 1797302434 163f1ef530de GPUS=7
 [e98t] 541s calls 7580 live 377 pool 1504 tok 2887972 rate 5099 tok/s prefill 544 (20s, 44 groups) tiers {384: 7580} peak 88.8 GiB
 [e98t] 571s calls 7978 live 377 pool 1496 tok 3039342 rate 5036 tok/s prefill 552 (21s, 45 groups) tiers {384: 7978} peak 88.8 GiB
 [p98u-p10s1_S20sp] finished 600s 3185181 tok 5309 tok/s MF 384 B 384 peak 88.8 GiB
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 41.62 MiB is free. Including non-PyTorch memory, this process has 94.92 GiB memory in use. Of the allocated memory 94.00 GiB is allocated 
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 41.62 MiB is free. Including non-PyTorch memory, this process has 94.92 GiB memory in use. Of the allocated memory 94.00 GiB is allocated 
+EXIT 0 1797305444
