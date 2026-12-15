@@ -59,7 +59,8 @@ End `pN.md` with `status: probed` (or `failed` and why).
    experiment's jobs.jsonl when it ends, and it exits with the workload's own code:
    `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/{E}/jobs.jsonl; exit $rc' > <log> 2>&1`
    (in an sbatch script: the same lines around the command). A job on a server that cannot see the project folder
-   leaves only the log stamps; the PI adds its line at the check.
+   leaves only the log stamps: its launch line names `"end_file": "<abs path of that log on the server>"` (one file
+   per run, never a glob), which watch.py reads to write the end line.
 
 ## Smoke, then hand over
 8. **Smoke first.** Write `code/launch.sh` and `code/finalize.sh` (rule 9) first, then run the smoke from its own

@@ -13,7 +13,7 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
   - E-0122 cells (GPU 2,4, drive122j; ~08:00).
 - Just finished: E-0128 p3b (v1 costs, DP front 97K pts, additivity rho 0.998, DP >= 22/29 measured plans). E-0130 (K1) in between -> kernel work. E-0126 p5: late drop = attention kernel. Batch 0145 closed 0 adopted. E-0124 p2 — lambda=4 knapsack picks lose to the best static cell at every cap (96 -2.8, 128 -2.5, 160 -7.5) -> closed as data. E-0131 (K2) retired: state writes are deterministic in every schedule. E-0129 p1 motivation (KV overtakes state with length; state sensitivity heavy-tailed; best cell moves with cap/length; separable scores nearly lossless). Findings digest: process/findings.md.
 - gs15 GPU 7 = speed lane (D-102). Idle Slurm A100/H200 and H200-ZT/B200: no eligible work (numbers must be RTX PRO 6000; dev jobs queue 15 h+).
-- Armed wait: `python3 scripts/watch.py --until 08:35`.
+- Armed wait: `python3 scripts/watch.py --until 10:00`.
 - Open decisions: none. Codex never rationed (kit 29cd03e).
 
 ## Standing

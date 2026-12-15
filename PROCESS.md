@@ -361,7 +361,9 @@ in one call:
     where sacct works, else from the log stamps (`START <epoch> <host> GPUS=..`, `EXIT <rc> <epoch>`).
   - ssh / local: `kill -0` on the host, else the log.
 - `python3 scripts/watch.py --reconcile` does this for every ended Slurm / local run (and any run whose local log has
-  its EXIT stamp) and prints what it wrote; ssh runs with remote logs come from the probe's "end" lines.
+  its EXIT stamp) and prints what it wrote. An ssh run's launch line names `end_file` (the absolute path on the
+  server of the file with its START / EXIT stamps); watch.py reads it each minute (here when the path exists, else
+  through this site's `Ssh <host>:` line in process/sites.md, default `ssh <host>`) and its end wakes like any other.
 - By hand otherwise: append the end line with `"by": "PI check"` and the evidence (`"from": "sacct"` / `"log"`);
   nothing anywhere -> `"status": "unknown"`. An unknown run stays on the hook's list until you confirm the job /
   process is gone (then an end line `"status": "abandoned"`).

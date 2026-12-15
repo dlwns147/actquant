@@ -8,7 +8,8 @@ Reads everything from the records, so nothing has to be typed in by hand:
   - calls in process/calls_running.txt (`pid@host name [output file]`, written by `track` / `ex` in scripts/kit.sh;
     a pid of another machine is never judged here, it wakes once as a site line);
   - runs still open in experiments/*/jobs.jsonl (last line per run_id; experiments with an outcome are skipped);
-    SLURM ids from `job_id` or `where: slurm:<id>`; local pids from `pid`;
+    SLURM ids from `job_id` or `where: slurm:<id>`; local pids from `pid`; ssh runs (`where: ssh:<host>`) from the
+    START / EXIT stamps in their `end_file` on the server (sites.md "Ssh <host>:" gives the route, default `ssh <host>`);
   - optional process/site_status.<site>.sh, else process/site_status.sh (the project's own probe of remote servers and GPU lanes): every output line is a
     condition: "idle <lane>" = one of our GPU lanes has no work (or a job on it uses none), "end <run_id> ..." = a remote
     run finished but has no end line yet, "stall <what>" = something stuck; any other line wakes when it appears.
@@ -35,6 +36,7 @@ import glob
 import json
 import os
 import re
+import shlex
 import socket
 import subprocess
 import sys
@@ -314,9 +316,13 @@ def snapshot(cfg) -> dict:
         for rid, j in sid.items():
             c[f"away:slurm {rid}"] = (f"Slurm is not reachable from {HOST}: run {rid} (job {j}) -> check it where it "
                                       f"was submitted, or record the move (PROCESS.md 'Moving')")
+    far = remote_ends([(rid, x) for _, rid, x in runs])
     for exp, rid, x in runs:
         state = None
-        if rid in sid and q is not None:
+        if rid in far:
+            c[f"end:job {rid}"] = (f"run {exp} {rid} on {str(x.get('where'))[4:].split(':')[0]} wrote EXIT {far[rid][0]} in "
+                                   f"{x.get('end_file')} with no end line -> watch.py --reconcile")
+        elif rid in sid and q is not None:
             state = q.get(sid[rid])
             if state is None:
                 c[f"end:job {rid}"] = f"run {exp} {rid} (slurm {sid[rid]}) left the queue with no end line -> reconcile"
@@ -402,10 +408,71 @@ def log_end(log):
     return int(e[-1][0]), int(e[-1][1]), int(st[0]) if st else None
 
 
+def stamps(t, launched=None):
+    """(rc, end_epoch, start_epoch) from START / EXIT stamps in text t, the last EXIT not older than the launch."""
+    try:
+        t0 = dt.datetime.fromisoformat(str(launched)).timestamp() - 120 if launched else 0
+    except ValueError:
+        t0 = 0
+    e = [(int(c), int(ep)) for c, ep in re.findall(r"^EXIT (-?\d+) (\d+)", t, re.M) if int(ep) >= t0]
+    if not e:
+        return None
+    st = [int(x) for x in re.findall(r"^START (\d+)", t, re.M) if t0 <= int(x) <= e[-1][1]]
+    return e[-1][0], e[-1][1], st[-1] if st else None
+
+
+def remote_ends(runs):
+    """{run_id: (rc, end, start)} for ssh runs (`where: ssh:<host>`) whose `end_file` (absolute path on the server of
+    the file that gets the job's START / EXIT stamps) holds an EXIT written after the launch. Read here when the path
+    exists on this machine, else with one ssh call per host: this site's "Ssh <host>:" field in process/sites.md
+    (the command that reaches it), default `ssh <host>`. Unreachable or no stamp -> nothing (decides nothing)."""
+    by, out = {}, {}
+    for rid, x in runs:
+        w, f = str(x.get("where", "")), str(x.get("end_file", "")).strip()
+        if w.startswith("ssh:") and f.startswith("/"):
+            by.setdefault(w[4:].split(":")[0].strip(), []).append((rid, x, f))
+    for host, items in by.items():
+        texts = {}
+        for _, _, f in items:
+            if os.path.exists(f):
+                try:
+                    texts[f] = open(f, encoding="utf-8", errors="replace").read()
+                except OSError:
+                    pass
+        far = sorted({f for _, _, f in items if f not in texts})
+        if far:
+            try:
+                s = sites()
+                cmd = s.field(s.mine()[1], f"Ssh {host}") or f"ssh {host}"
+            except Exception:                          # noqa: BLE001
+                cmd = f"ssh {host}"
+            argv = shlex.split(cmd)
+            if os.path.basename(argv[0]) == "ssh":
+                argv[1:1] = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=15"]
+            script = "; ".join(f"echo '=== {i}'; grep -a -E '^(START|EXIT) ' {shlex.quote(f)} 2>/dev/null"
+                               for i, f in enumerate(far))
+            try:
+                r = subprocess.run(argv + [script], capture_output=True, text=True, timeout=60)
+                cur = None
+                for ln in r.stdout.splitlines():
+                    if re.fullmatch(r"=== \d+", ln) and int(ln[4:]) < len(far):
+                        cur = far[int(ln[4:])]
+                        texts[cur] = ""
+                    elif cur:
+                        texts[cur] += ln + "\n"
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        for rid, x, f in items:
+            le = stamps(texts.get(f, ""), x.get("launched"))
+            if le:
+                out[rid] = le
+    return out
+
+
 def reconcile():
     """Append end lines for runs that have ended (Slurm job left the queue, local pid gone, or the log carries its EXIT
-    stamp), from sacct or the log stamps; nothing found -> "unknown". Never edits a line. ssh runs whose log is on
-    the server are left to site_status.sh ("end ..." lines). Prints what it wrote and what still runs."""
+    stamp, or an ssh run's `end_file` on its server does), from sacct or the log stamps; nothing found -> "unknown".
+    Never edits a line. Prints what it wrote and what still runs."""
     wrote, still = [], []
     runs = open_runs({o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")})
     ids = {}
@@ -415,9 +482,10 @@ def reconcile():
         if j.isdigit() and not w.startswith(("ssh", "local")) and ours(x.get("host")):
             ids[rid] = j
     q = squeue(sorted(set(ids.values())))
+    far = remote_ends([(rid, x) for _, rid, x, _ in runs])
     for exp, rid, x, f in runs:
         w = str(x.get("where", ""))
-        le = log_end(x["log"]) if x.get("log") else None
+        le = far.get(rid) or (log_end(x["log"]) if x.get("log") else None)
         if not ours(x.get("host")) and not le:       # another machine's run: only its own EXIT stamp closes it here
             still.append(f"{exp} {rid} (on {x.get('host')}: check it there)")
             continue

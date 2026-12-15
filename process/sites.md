@@ -23,6 +23,7 @@ facts here; research state stays in the other files. -->
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template (pull with GIT_SSH_COMMAND="ssh -i ~/.ssh/sj_key_2 -o IdentitiesOnly=yes")
 - Site notes: process/site_notes.md "## gsai-login-2"
 - Probe: process/site_status.sh
+- Ssh gs15: ssh -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15
 
 ## gs15
 - Download: inside aqrl_main (`docker exec aqrl_main ...`) to /SSD/huggingface (D-051); HF_TOKEN from the container env, never printed
