@@ -13,7 +13,7 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 - E-0136 p2 (18:4x): state-only, same codec/bytes: our DP state beats GGA+PW's rule at 6-9 MB on JSD; accuracy +18.3±3.4 pt at 7 MB, +5.8±2.1 at 12 MB; ties on JSD >= 12 MB. Per-head costs are the recipe (group re-measures are noise).
 - E-0128 p10 (18:4x): joint J wins on JSD only at low memory (8K/80 MB +0.17e-3), ties >= 96 MB; accuracy does not confirm (8K/96 +3.8±2.5, 8K/80 −2.1; 2K plans −13 pt because outputs run ~9K tokens, past the plan's design length).
 - Running:
-  - E-0128 p13 (PI): K3 + our DP state vs K3 + GGA+PW state at 6-7 MB state (~74-76 MB), p12 items, 4 seeds at 7 MB (gs15 0,1,4,5,7; eta 22:25-22:45).
+  - E-0128 p13/p14 (PI): K3 + our DP state vs K3 + GGA+PW state at 6 and 12 MB state, p12 items, 4 seeds (gs15 1,2,4,5,7; eta 23:15). 7 MB done: +16.2±2.5 pt.
   - E-0126 p11: engine vs vLLM equivalence (started 22:3x after kit slot fix; gs15 0, 2, 7).
   - E-0126 p11: engine vs vLLM paired accuracy equivalence on K3 + A/G state plans at 7/12 MB (move accuracy runs to the 6K tok/s engine?) (gs15 0,2,7).
 - E-0128 p9 (17:3x): joint length schedule wins only at low memory (2K/40 MB +30, 4K/60 MB +22 pt; 8K/90 MB −2.1); PM-KVQ progressive KV better at higher memory; state unit costs mostly noise (65-86% within 2 SE); old bug hit no accuracy cell.
