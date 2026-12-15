@@ -793,3 +793,61 @@ GPU 7 (RTX PRO 6000), K2S5 auto_max, 512 행, torch.profiler 3 초 창 (decode 4
 - run id: E-0126-p7-t0..t3, o0, o1, s1, s2, f0, a0, a1, a2 (모두 done; 결과 gs15 /SSD/actquant_rloop/E-0126/p6, p7, results/gs15).
 
 **상태: 부분 완료.** 다음 후보 (우선순위): ① attention을 CUDA C++ (cp.async 이중 버퍼, 코얼레싱 K 레이아웃)로 새로 작성 — 후반 하락의 최대 몫; ② `_sts` 큐 항을 dot으로 + 새 codec 오라클; ③ BP를 기본으로 켤지 PI 결정.
+
+## probe p8 (12-15, exec_p8; D3 serving ≥ 6,000 tok/s: 새 kernel; K2S5 / JK128L16 / S20 모두 기준 도달, S20은 근소)
+- **PI 결정 (1) 기록 (D-081)**: `E126_VJ=1`, `E126_BP=1`을 기본으로 바꿈 (`pre126.py` 기본값 '1', `arms126.add()`가 기본으로 `pre126` import). 끄려면 `E126_VJ=0 E126_BP=0`. BP는 bitwise 아님 (p7 오라클: logit 차 평균 0.257, argmax 128/128).
+- **정정 (p6 / p7 기록 오류)**: p6 표에 "PACK/CONV 기본 켬"이라 썼으나 코드는 `E126_PACK` / `E126_CONV` 기본이 **꺼짐**이었음 (`pack126.ON = environ.get('E126_PACK','0')`; `arms126.add()`는 import만 함). 그래서 p6 / p7 serving 수치 (K2S5 4,452 / 5,254, JK 3,175 / 3,672)는 batched KV flush와 conv 커널 **없이** 잰 값임. p8에서 기본 '1'로 고침 (둘 다 p4에서 bitwise 오라클 통과: kvt126 eng 같음).
+- 새 / 바뀐 파일 (code/): `attn126c.py` (CUDA attention), `fl126.py` (flush 융합 Triton), `pack126.py` (헤드 폭별 qpack 묶기 + FL 연결), `agree126.py`, `ag.sh`, `ag2.sh`, `acc.sh`, `accsum126.py`, `gaps126.py`, `prof126.py` (+trace export), 기본값 변경 `pre126.py` / `arms126.py` / `convk126.py`. 스위치: `E126_ATTC=1` (CUDA attention, **기본 꺼짐**; 아래 serving 수치는 켠 값), `E126_FL=1` (기본 켬), `E126_PACK`, `E126_CONV` (기본 켬).
+
+### 단계 2: attention CUDA C++ (`attn126c.py`, `torch.utils.cpp_extension.load_inline`, nvcc 12.8, sm_120)
+- 설계: CTA = (row, kv head, 512 × NWARP token), warp 하나가 512 token. K 단계: lane 하나가 16 token (w=2에서 word 1개), 채널 d를 8개씩 먼저 load한 뒤 계산 (register 수준 소프트웨어 파이프라인), dequant를 접음 `s[t] = Σ_d (q[d]·s_d)·code + Σ_d q[d]·mn_d` (128 token scale group은 lane의 16 token에서 균일). V 단계: lane = (token 홀짝, 16채널 unit), `acc += (p·s)·code`, `bias += p·mn`. 출력 (m, l, o)는 Triton과 같은 형식 (merge 커널 그대로, SPL = 2,048). 폭 2 / 3 / 4 / 8 / 16 (K, V 각각), 균일 layout과 per-head layout (HT) 모두. cp.async 대신 batched load + 많은 CTA / SM (smem 36 KB, 4 CTA 상주)로 지연을 가림.
+- 마이크로벤치 (B 512, done 약 12,000, 레이어 호출 1회 = split + ring + merge; Triton `attend_arena_t` 대비):
+  | K / V 폭 | Triton ms | CUDA ms | 배 |
+  |---|---|---|---|
+  | 2 / 2 | 11.60 | **3.68** | 3.2 |
+  | 3 / 3 | 14.66 | 5.26 | 2.8 |
+  | 4 / 4 | 13.07 | 4.86 | 2.7 |
+  | 8 / 8 | 15.02 | 8.75 | 1.7 |
+  | 2 / 4 | 12.03 | 4.17 | 2.9 |
+  | 3 / 2 | 12.84 | 4.58 | 2.8 |
+  | 2 / 2, done 약 3,000 | 2.92 | 1.20 | 2.4 |
+  목표 (late-window ≤ 6 ms / 레이어 호출): 2-bit 3.7 ms로 달성. NWARP 2는 3.92 ms (4가 최선). 16 / 16 (bf16 raw)은 엔진에서만 호출됨 (벤치 setup 문제로 단독 벤치는 16.5 ms vs 19.9 ms Triton 한 번만 측정).
+- **수치 오라클 (a) fp64 기준**: 행 0–2의 attention 출력을 fp64로 계산 (bf16 반올림 dequant) → max|err|: Triton **1.1e-2** (tf32 dot), CUDA **1.2e-4 ~ 1.7e-4** (출력 최대 크기 약 0.55; done 3,000, 폭 2 / 3 / 4 / 8 / 2-4 모두; done 12,000 폭 2: 3.4e-3 vs 5.2e-5). 새 kernel은 dequant를 bf16으로 반올림하지 않고 fp32 FMA로 접어서 Triton보다 기준에 약 100배 가깝다 (Triton 대비 출력 차 rel 3e-3 ~ 4e-2는 Triton 쪽 오차).
+- **(b) 엔진 top-1 (`agree126.py`: 128 item × 2,048 token = 262,144 step, B 128, graph on, 한 번 생성한 token을 강제)**:
+  | arm | 같은 커널 두 번 (floor) | tf32 Triton vs ieee-fp32 Triton | CUDA vs ieee-fp32 Triton | CUDA vs 현재 Triton |
+  |---|---|---|---|---|
+  | K2S5 | 100.00 % | 97.62 % | 97.64 % | **97.92 %** (불일치 5,463; margin 중앙 0.125, 5,088개가 ≤ 0.5; \|dlogprob\| 평균 0.024 / 최대 0.98) |
+  | JK128L16 | – | 98.99 % | 99.01 % | – |
+  - 읽기: 지시의 99.5 % (현재 엔진 대비)는 **달성 못함 (97.9 %)**. 그러나 현재 kernel 자체도 정밀 (ieee fp32) 기준과 97.6 %밖에 안 맞음; 새 kernel은 같은 기준과 97.64 % — 즉 불일치 2 %대는 새 kernel의 오차가 아니라 "attention 수치가 조금만 달라져도 생기는 bf16 엔진의 바닥" (near-tie, margin 0.125)이고 새 kernel이 정밀 기준에 더 가깝다 (위 fp64). 99.5 %는 어떤 수치 변경으로도 도달 불가한 기준으로 판단. 그래서 아래 정확도 spot check를 함.
+- **(c) 정확도 spot check (120 MATH item, cap 16,384, 무작위 seed 같음; 궤적은 갈라짐)**: K2S5 새 42 / 120 (35.0 %) vs 옛 44 (36.7 %); JK128L16 새 64 (53.3 %) vs 옛 61 (50.8 %). 표본 오차 (SE 약 4.5 %p) 안, 한쪽으로 치우친 하락 없음. 파일: results/gs15/p8/acc_summary.txt (jsonl은 gs15 /SSD/actquant_rloop/E-0126/p8/acc).
+
+### 단계 3-a: JK128L16이 느린 이유 = host 쪽 flush (측정)
+- JK 프로파일 (p8-f2 / f3 / f4): 장치 busy 44 % → (PACK 켠 뒤) 76 %. 주 thread 샘플의 77–88 %가 `_pack_rows` → (`kvh126.put` 또는 `pack126._flush` / `_put_batch` / `qpack`). chrome trace (p8-f5, `gaps126.py`): busy 71 %, 100 µs 이상 gap은 5 %뿐이고 **5–100 µs gap 51,616개가 합 817 ms (창의 27 %)** — 직전 kernel은 거의 전부 eager 작은 elementwise (qpack의 torch 연산 열 + index_put). step당 약 1,600개.
+- 수정 1: `E126_PACK` / `E126_CONV` 기본 켬 (위 정정): JK 3,907 → 5,401. 수정 2: per-head layer의 같은 폭 head를 qpack 한 번으로 묶음 (`pack126._put_heads`): bitwise 같음, 이득은 잡음 (5,252). 수정 3: **융합 flush 커널 `fl126.py`**: (layer, role, 폭 class)당 Triton 1회로 ring gather + qpack 산술 (fp32 그룹 min / max, `s = max((mx − mn)·float32(1/(2^b−1)), 1e-10)` — torch는 scalar 나눗셈을 역수 곱으로 함; 처음 IEEE 나눗셈으로 썼더니 code가 0.3 % 달랐음 —, `rint`, IEEE 나눗셈) + 3-bit bit plane + 16-bit raw + arena 직접 쓰기.
+- 오라클: 단위 (`python fl126.py test`, 10가지 폭 조합: 균일 2 / 3 / 4 / 8 / 16, K / V 다른 폭, per-head (2,3,4,4) / (2,16,3,8) 등, n 128 / 256, 서로 다른 d0): arena byte **전부 같음** (all_equal True). 엔진: `kvt126 eng JK128L16` (4 item × 640 step, graph on) PACK 0 vs FL 1 **all_equal true** (token, top-32 logit 값 / id 모두).
+
+### 단계 3: serving (600 s 창, pool 2,048, 연속 admission, gs15 GPU 7 단독, 실행 전 0 MiB 확인)
+| run | arm | 설정 | tok/s | tier |
+|---|---|---|---|---|
+| p7 (비교) | K2S5 / JK128L16 | VJ + BP, ATTC 0, PACK / CONV 꺼짐 | 5,254 / 3,672 | 512 |
+| p8-s1 / s2 | K2S5 / JK128L16 | + ATTC | 6,039 / 3,907 | 512 |
+| p8-s3 | JK128L16 | + PACK / CONV 켬 | 5,401 | 512 |
+| p8-s4 | K2S5 | + PACK / CONV 켬 | 6,706 | 512 |
+| p8-s5 | S20 | ATTC + PACK / CONV | 5,858 | 352 (MF 512 안 맞음) |
+| p8-s6 | JK128L16 | + 헤드 묶음 qpack | 5,252 (이득 없음, 잡음) | 512 |
+| p8-s7 | JK128L16 | **+ 융합 flush (FL)** | **6,466** | 512 |
+| p8-s8 | S20 / K2S5 | FL 켬 | 5,989 / **6,858** | 352 / 512 |
+| p8-s9 | S20 | FL + `E98T_MARGIN=4` (메모리 여유 8 → 4 GiB) | **6,010** | 384 |
+- **기준 6,000 대비 (최종 설정: VJ + BP + ATTC + PACK + CONV + FL; S20은 + `E98T_MARGIN=4`)**: K2S5 **6,858** (+14 %), JK128L16 **6,466** (+8 %), S20 **6,010** (+0.2 %, 잡음 수준 — 반복 측정은 안 했음; MARGIN 4 GiB는 peak 88.8 GiB로 여유가 줄어든 설정). 세 arm 모두 기준 이상이지만 S20은 근소.
+- 같은 설정의 earlier-half / late 순간 rate: K2S5 s4 ≈ 6,449 (570 s), JK s7 ≈ 6,135 (570 s), S20 s9 ≈ 5,424 (570 s). 창 평균 ≥ 6,000이지만 창 후반 rate는 S20이 6,000 미만임 (연속 admission에서 문맥이 길어짐).
+- 최종 프로파일 (p8-f1, ATTC 켠 JK / K2S5, PACK 전): `_sts` 30 % / 32 %, attention (attn_split + ring) 15 % / 15 %, GEMM 약 20 %.
+
+### 단계 1: `_sts` 상태 codec 재설계 — 안 함 (이유)
+- 세 arm이 `_sts` 변경 없이 기준을 넘었기 때문에 (중단 조건: 모든 arm 기준 충족) 이번 호출에서 시작하지 않음. 측정: `_sts`는 아직 장치 시간의 30–36 % (K2S5 약 24.7 ms / 77 ms step, JK 약 27 ms). 큐 항을 dot으로 (FQ)는 `auto_max`에 이미 들어 있음 (fqfd / rcwpfqfd). 새 설계 (class당 한 kernel, codes + aux 1회 read / 1회 write)와 새 codec 오라클은 미착수; S20이 근소해서 다음에 가장 큰 이득은 여기 (또는 S20 memory tier 384 → 512).
+- 오라클: 이번에 `_sts` 코드는 안 바뀜 → codec 오라클 해당 없음.
+
+### 판정 / 상태
+- D3 (serving ≥ 6,000 tok/s, 600 s 창, n ≥ 2,048): **K2S5 6,858, JK128L16 6,466, S20 6,010** (세 arm 모두 기준 이상; S20 근소). 정의, 코드 변경, 기본 스위치는 위. 수치 오라클: attention은 fp64 기준 100배 가까움 + top-1 floor 비교 + 정확도 spot check (잡음 안); flush는 byte 단위 같음; VJ / BP는 p7 오라클.
+- 남은 일 (이번에 안 한 것): S20 반복 측정과 memory tier (MF 384 → 512 또는 margin), `_sts` 재설계, top-1 vs vLLM teacher (D3 (b), ≥ 98 %)를 새 kernel로 다시 (p3 / p4 값은 옛 Triton attention 기준; 새 attention의 정밀도가 더 높아서 악화 가능성은 낮지만 측정은 안 함).
+- GPU-h (gs15 GPU 7): 약 3.4 h (p8 launch 30개; c0 한 번 컴파일 실패 (shared memory)). 누적 p8 3.4 / 8.5 h. 죽인 PID / scancel 없음.
+- run id: E-0126-p8-c0..c4, g1..g4, s1..s9, f1..f5, k1, t1..t4, a1, a2 (결과 gs15 /SSD/actquant_rloop/E-0126/p8, p6/bench; 로컬 results/gs15). trace_jk.json (157 MB)과 acc jsonl은 로컬에서 지움 (gs15에 있음).

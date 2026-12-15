@@ -1,5 +1,8 @@
 # Findings digests (newest first)
 
+## 2026-12-15 10:2x
+- E-0126 p8 (single runs, unaudited): the packed engine reaches the D3 serving bar — K2S5 6,858, JK128L16 6,466, S20 6,010 tok/s per RTX PRO 6000 (600 s window, continuous admission). Matters: D3 within reach for every arm; S20 margin is thin (one run, +0.2%); repeats + state-codec kernel in p9.
+
 ## 2026-12-15 10:1x
 - E-0132 p2 (dev 120x3, fast path, unaudited): a length-adaptive joint allocation — K3 KV with fp32 state until it no longer fits, then S20 (K3-LS20) — is the best measured cell at 96 MB (78.9%, +3.1±2.2 vs K3-S20, +3.3±2.1 vs the one-search DP pick) and 128 MB (82.2%, +3.9 vs K3-S20, +0.8 vs K3-fp32); no comparison at 2 SE. Matters: D1 — the first sign of a gain source the static grid lacks is TIME (switching the state precision as output grows), consistent with E-0129 (best cell moves with length) -> E-0128 p4 (front as length ladder).
 - E-0128 p2u: strided JSD (stride 8-128) ranks the 44 cells like accuracy pooled (rho −0.94) but picks the accuracy-best cell at only 4/7 caps (regret +2.2..+3.1 pt); cheapest setting stride 128 x 40 traces, 13 s/plan. Matters: per-cap selection still needs accuracy confirmation; the score is a screen, not a selector.
