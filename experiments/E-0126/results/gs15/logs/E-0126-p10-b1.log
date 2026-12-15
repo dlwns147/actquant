@@ -1,0 +1,15 @@
+START 1797302289 163f1ef530de GPUS=7
+4 4 {'ms': 0.0707, 'codes_differ': 0, 'codes_of': 8388608, 'code_step_max': 0, 'aux_differ': 64, 'o_differ': 0}
+4 8 {'ms': 0.0631, 'codes_differ': 0, 'codes_of': 8388608, 'code_step_max': 0, 'aux_differ': 0, 'o_differ': 0}
+4 16 {'ms': 0.0592, 'codes_differ': 0, 'codes_of': 8388608, 'code_step_max': 0, 'aux_differ': 0, 'o_differ': 0}
+class 4 {'base_nw': 2, 'base_ms': 0.0447, 'sp_nw4': {'ms': 0.0707, 'codes_differ': 0, 'codes_of': 8388608, 'code_step_max': 0, 'aux_differ': 64, 'o_differ': 0}, 'sp_nw8': {'ms': 0.0631, 'codes_differ': 0, 'codes_of': 8388608, 'code_step_max': 0, 'aux_differ': 0, 'o_differ': 0}, 'sp_nw16': {'ms': 0.0592, 'codes_differ': 0, 'codes_of': 8388608, 'code_step_max': 0, 'aux_differ': 0, 'o_differ': 0}}
+6 4 {'ms': 0.2509, 'codes_differ': 2688, 'codes_of': 33554432, 'code_step_max': 2, 'aux_differ': 1600, 'o_differ': 256}
+6 8 {'ms': 0.2586, 'codes_differ': 0, 'codes_of': 33554432, 'code_step_max': 0, 'aux_differ': 64, 'o_differ': 0}
+6 16 {'ms': 0.2481, 'codes_differ': 512, 'codes_of': 33554432, 'code_step_max': 1, 'aux_differ': 512, 'o_differ': 128}
+class 6 {'base_nw': 4, 'base_ms': 0.1676, 'sp_nw4': {'ms': 0.2509, 'codes_differ': 2688, 'codes_of': 33554432, 'code_step_max': 2, 'aux_differ': 1600, 'o_differ': 256}, 'sp_nw8': {'ms': 0.2586, 'codes_differ': 0, 'codes_of': 33554432, 'code_step_max': 0, 'aux_differ': 64, 'o_differ': 0}, 'sp_nw16': {'ms': 0.2481, 'codes_differ': 512, 'codes_of': 33554432, 'code_step_max': 1, 'aux_differ': 512, 'o_differ': 128}}
+8 4 {'ms': 0.6385, 'codes_differ': 384, 'codes_of': 100663296, 'code_step_max': 1, 'aux_differ': 128, 'o_differ': 17472}
+8 8 {'ms': 0.7456, 'codes_differ': 1152, 'codes_of': 100663296, 'code_step_max': 1, 'aux_differ': 192, 'o_differ': 17792}
+8 16 {'ms': 0.6674, 'codes_differ': 1152, 'codes_of': 100663296, 'code_step_max': 1, 'aux_differ': 192, 'o_differ': 17792}
+class 8 {'base_nw': 2, 'base_ms': 0.3974, 'sp_nw4': {'ms': 0.6385, 'codes_differ': 384, 'codes_of': 100663296, 'code_step_max': 1, 'aux_differ': 128, 'o_differ': 17472}, 'sp_nw8': {'ms': 0.7456, 'codes_differ': 1152, 'codes_of': 100663296, 'code_step_max': 1, 'aux_differ': 192, 'o_differ': 17792}, 'sp_nw16': {'ms': 0.6674, 'codes_differ': 1152, 'codes_of': 100663296, 'code_step_max': 1, 'aux_differ': 192, 'o_differ': 17792}}
+done /SSD/actquant_rloop/E-0126/p10/bench_sp.json
+EXIT 0 1797302305

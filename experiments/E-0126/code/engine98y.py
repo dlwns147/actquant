@@ -38,6 +38,10 @@ if S2:
     if os.environ.get('E126_AUTO'):        # "<bench126s json>:<auto_be | auto_nc | auto_max>" -> class-specialised switches
         import json as _js
         _f, _k = os.environ['E126_AUTO'].rsplit(':', 1); PER = GS.per_from(_js.load(open(_f))[_k]); INFO['auto'] = dict(file=_f, key=_k, per=PER)
+if PER is not None and os.environ.get('E126_SP', '0') == '1':      # p10 step 2: single-read state codec (gdn126s SP) for the 4 / 6 / 8-bit classes; E126_SPNW = num_warps
+    for _c in (4, 6, 8):
+        if _c in PER: PER[_c] = dict(PER[_c], sp=1, rc=1, wp=1, nw=int(os.environ.get('E126_SPNW', '8')))
+    INFO['sp'] = {c: PER[c] for c in (4, 6, 8) if c in PER}
 STATS = dict(y=0, fallback=0)
 YCMP = dict(calls=0, o_values=0, o_differ=0, o_max_abs=0.0, bytes={}, numel={})
 ORC = dict(calls=0, q_values=0, q_differ=0, q_heads=0, q_heads_differ=0, q_code_step_max=0.0, f32_values=0, f32_differ=0, f32_max_abs=0.0, f32_ref_max=0.0)

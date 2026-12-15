@@ -12,7 +12,8 @@ import os
 import torch
 LS = int(os.environ.get('E126_LS', '0'))
 LSB = os.environ.get('E126_LSB', '1') == '1'      # 1 = one fit_codes call for all rows switching in a step; 0 = one call per row (bitwise = join's batch-1 codec)
-STATS = dict(switches=0, reencode_s=0.0, calls=0)
+CHK = os.environ.get('E126_LSCHK', '0') == '1'
+STATS = dict(switches=0, reencode_s=0.0, calls=0, chk_bytes=0, chk_differ=0, join_bytes=0, join_differ=0)
 _C = {}
 
 
@@ -38,17 +39,13 @@ def _plan(s, j):
     return s.base._pd.get((j, s.dev)) or (s.base.plan[j][0].to(s.dev), s.base.plan[j][1].to(s.dev))
 
 
-@torch.no_grad()
-def reencode(s, sl, rows):
-    """exact fp32 state of rows -> S-plan codes / aux (same codec call + packing as join / vjoin), queue emptied, mode 1."""
+def _write(ss, st, groups):
     import statecodecs as C, packed98 as P, pre126 as PR
-    st = sl.state; ia = torch.tensor(rows, dtype=torch.long, device=s.state_store.dev)
-    groups = [ia] if LSB else [ia[i:i + 1] for i in range(len(rows))]
     for j in st['S']:
-        d = st['S'][j]; L = s.state_store.lay[j]; bits, w = _plan(s.state_store, j)
+        d = st['S'][j]; L = ss.lay[j]; bits, w = _plan(ss, j)
         for g in groups:
             x = d['f32'][g]; R = g.numel()
-            _, z, r_full, c, _i = C.fit_codes(x, bits, w, s.state_store.base.group, None)
+            _, z, r_full, c, _i = C.fit_codes(x, bits, w, ss.base.group, None)
             for b, (hs, cidx, aidx) in PR._plan(L, x.device).items():
                 n = hs.numel()
                 if b == 32: val = x[:, hs].float().contiguous().view(torch.float16).reshape(R, n, -1); d['aux'][g[:, None, None], aidx[None]] = val; continue
@@ -57,6 +54,20 @@ def reencode(s, sl, rows):
                 d['codes'][g[:, None, None], cidx[None]] = P.pack_codes(off.reshape(R * n, *off.shape[2:]), b).reshape(R, n, -1)
                 rr = r_full[:, hs][..., ::32] if b == 2 else r_full[:, hs][..., :1]
                 d['aux'][g[:, None, None], aidx[None]] = torch.cat([rr.half().reshape(R, n, -1), c[:, hs].half().reshape(R, n, -1)], 2)
+
+
+@torch.no_grad()
+def reencode(s, sl, rows):
+    """exact fp32 state of rows -> S-plan codes / aux (same codec call + packing as join / vjoin), queue emptied, mode 1.
+    E126_LSCHK=1: also redo it one row at a time (= join's batch-1 codec call) and count the bytes that differ (STATS chk_*)."""
+    st = sl.state; ia = torch.tensor(rows, dtype=torch.long, device=s.state_store.dev)
+    _write(s.state_store, st, [ia] if LSB else [ia[i:i + 1] for i in range(len(rows))])
+    if CHK:
+        for j, d in st['S'].items():
+            a0, c0 = d['aux'][ia].clone(), d['codes'][ia].clone()
+            _write(s.state_store, {'S': {j: d}}, [ia[i:i + 1] for i in range(len(rows))])
+            STATS['chk_bytes'] += a0.numel() * 2 + c0.numel(); STATS['chk_differ'] += int((a0.view(torch.uint8) != d['aux'][ia].view(torch.uint8)).sum()) + int((c0 != d['codes'][ia]).sum())
+    for j, d in st['S'].items():
         for nme in ('qp', 'qps', 'qv', 'qvs'): d[nme][ia] = 0
     next(iter(st['S'].values()))['mode'][ia] = 1
 
@@ -81,12 +92,48 @@ def install():
     _join = SF.FastStore.join
 
     def join(s, sl, r, c1):
-        _join(s, sl, r, c1)                    # S-plan codes of the prompt-end state (the f32 copy below is read before the original frees nothing it needs)
+        _join(s, sl, r, c1)                    # S-plan codes of the prompt-end state
         if s.fast_kind != 'S2_GGA_PW': return
+        # the EXACT prompt-end state = the S the prefill hands to the codec (captured by build()'s quantize wrapper); c1's / prefill_pw's state of a
+        # quantized head is the codec reconstruction. Batched prefill: row index set by pre126.point_state (wrapped below)
         for j in range(len(s.eng_rec)):
-            d = sl.state['S'][j]; d['f32'][r] = s.prefill_pw[s.li_of[j]]['O'][0].float()
+            S = s._ex[s.li_of[j]]; b = s._exb if S.shape[0] > 1 else 0
+            sl.state['S'][j]['f32'][r] = S[b].float()
         next(iter(sl.state['S'].values()))['mode'][r] = 0 if getattr(sl, '_ls_L', 0) < LS else 1
+        if CHK:       # oracle: re-encoding the exact state (f32 slab) into row r must give the bytes the S-plan join just wrote
+            ia = torch.tensor([r], dtype=torch.long, device=s.dev)
+            for j, d in sl.state['S'].items():
+                a0, c0 = d['aux'][ia].clone(), d['codes'][ia].clone(); _write(s, {'S': {j: d}}, [ia])
+                STATS['join_bytes'] += a0.numel() * 2 + c0.numel()
+                STATS['join_differ'] += int((a0.view(torch.uint8) != d['aux'][ia].view(torch.uint8)).sum()) + int((c0 != d['codes'][ia]).sum())
     SF.FastStore.join = join
+    import pre126 as PR
+    _ps = PR.point_state
+
+    def point_state(s, bf, n):
+        if s.state_store is not None: s.state_store._exb = bf or 0
+        return _ps(s, bf, n)
+    PR.point_state = point_state
+    _build = EI.build
+
+    def build(*a, **kw):
+        eng, ctx = _build(*a, **kw); st = eng.state_store
+        if getattr(st, 'fast_kind', None) == 'S2_GGA_PW':
+            st._ex = {}; st._exb = 0; q0 = st.base.quantize
+
+            def q(S, layer):
+                if st.cur is None: st._ex[layer] = S.detach()
+                return q0(S, layer)
+            st.base.quantize = q
+        return eng, ctx
+    EI.build = build
+    _bps = SF.FastStore.bytes_per_seq
+
+    def bytes_per_seq(s):                      # the sizing call builds a throw-away MF-row slice (incl. the 48 MiB / row f32 slab) that stays in s.slices: free it
+        had = bool(s.slices); r = _bps(s)
+        if not had and s.slices: s.slices.pop(); torch.cuda.empty_cache()
+        return r
+    SF.FastStore.bytes_per_seq = bytes_per_seq
     _step = EI.EngineI.step
 
     def step(s, sl, toks, m=None):

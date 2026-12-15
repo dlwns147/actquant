@@ -676,10 +676,9 @@ def followups(days: float = 3, grace_h: float = 2) -> list:
             out.append(f"FOLLOW-UP {name}: no dispositions.md")
             continue
         reps = [f for f in glob.glob(b + "repair_*.md") + glob.glob(b + "pk_*/repair_*.md")]
-        regs = [f for f in gates if os.path.basename(f).startswith("regate")]
-        if reps and max(map(os.path.getmtime, reps)) > max(map(os.path.getmtime, regs), default=0) \
+        if reps and max(map(os.path.getmtime, reps)) > last_gate \
                 and not re.search(r"(?i)dropped|withdrawn|withdrew", dis):
-            out.append(f"FOLLOW-UP {name}: a repair is newer than every re-gate -> re-gate it (last repair included)")
+            out.append(f"FOLLOW-UP {name}: a repair is newer than every gate -> re-gate it (last repair included)")
         last = {}
         for f in sorted(gates, key=os.path.getmtime):
             for r in _gate_rows(f):

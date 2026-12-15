@@ -1,0 +1,22 @@
+START 1797302145 163f1ef530de GPUS=7
+  File "/SSD/actquant_rloop/E-0126/code/ls126.py", line 45, in _write
+AttributeError: 'FastStoreK' object has no attribute 'state_store'
+[ls126] LS 300 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+{"arm": "K3S20", "kv": "U3", "sec": 12.049743413925171, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+[ls126] LS 500 STATS {'switches': 4, 'reencode_s': 0.19701457023620605, 'calls': 4, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0126/code/lscmp.py", line 4, in <module>
+    a, b = torch.load(sys.argv[1]), torch.load(sys.argv[2]); r = {}
+                                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0126/p10/ls/ls300.pt'
+{"label": "LS=500 vs K3F32", "a": "/SSD/actquant_rloop/E-0126/p10/ls/f32.pt", "b": "/SSD/actquant_rloop/E-0126/p10/ls/ls500.pt", "all_equal": false, "items": {"40": {"n": 640, "first_diff": 431, "n_len": [640, 640]}, "90": {"n": 640, "first_diff": 442, "n_len": [640, 640]}, "91": {"n": 640, "first_diff": 360, "n_len": [640, 640]}, "99": {"n": 640, "first_diff": 429, "n_len": [640, 640]}}}
+EXIT 0 1797302187

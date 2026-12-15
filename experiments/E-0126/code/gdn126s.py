@@ -171,7 +171,7 @@ def _enc(x, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr,
 def _sts(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, HL, Wt, MODE, scale,
          H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr,
          L2: tl.constexpr, CB: tl.constexpr, NC: tl.constexpr, BC: tl.constexpr, QSH: tl.constexpr = 1, CHK: tl.constexpr = 0,
-         FQ: tl.constexpr = 0, FD: tl.constexpr = 0, DX: tl.constexpr = 0, WP: tl.constexpr = 0, RC: tl.constexpr = 0, MSEL: tl.constexpr = -1):
+         FQ: tl.constexpr = 0, FD: tl.constexpr = 0, DX: tl.constexpr = 0, WP: tl.constexpr = 0, RC: tl.constexpr = 0, MSEL: tl.constexpr = -1, SP: tl.constexpr = 0):
     i = tl.program_id(0)
     r = i // NC; h = tl.load(HL + i % NC)
     pid = r * H + h
@@ -214,6 +214,8 @@ def _sts(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, Q
         if BC != 16 and BC != 2:
             w = tl.load(Wt + h * K + kk)
             rs = tl.zeros([K], tl.float32)
+            if SP:
+                omk = tl.zeros([K, CB], tl.float32)
         for cb in range(0, NBK):
             cc_ = cb * CB + tl.arange(0, CB); off2 = kk[:, None] * V + cc_[None, :]
             x = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP)
@@ -252,10 +254,17 @@ def _sts(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, Q
                 if CHK or not RC:
                     tl.store(X + xbase + off2, om)
                 rs = rs + tl.sum(tl.abs(om), 1)
+                if SP:
+                    omk = om
         if BC != 16 and BC != 2:
             tl.debug_barrier()
             rfv = _half(tl.math.sqrt_rn(tl.div_rn(tl.maximum(rs * (1.0 / V), 1e-20), w)))
-            for cb in range(0, NBK):
+            if SP:        # p10: CB == V, one block: O' stays in registers, the row factor is the K-wise sum over the whole V extent, codes are read once
+                if NBK > 0:
+                    _enc(omk, w, rfv, CODES, C32, AUX, cbase, abase, kk, tl.arange(0, CB), 0, K, V, CB, BC, FD, DX, WP, 1)
+                    tl.debug_barrier()
+                    tl.store(AUX + abase + kk, rfv.to(tl.float16))
+            for cb in range(0, 0 if SP else NBK):
                 cc_ = cb * CB + tl.arange(0, CB)
                 if RC:
                     x2 = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP)
@@ -272,7 +281,7 @@ def _sts(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, Q
                 else:
                     om2 = tl.load(X + xbase + kk[:, None] * V + cc_[None, :])
                 _enc(om2, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, RC)
-            if RC:
+            if RC and not SP:
                 tl.debug_barrier()
                 tl.store(AUX + abase + kk, rfv.to(tl.float16))
         if QSH:
@@ -293,7 +302,7 @@ def _sts(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, Q
             tl.store(QV + ql * V + vall, vc.to(tl.uint8, bitcast=True)); tl.store(QVS + ql, vs * live)
 
 
-VARS = dict(base={}, rc=dict(rc=1), dx=dict(dx=1), wp=dict(wp=1), rcwp=dict(rc=1, wp=1), rcdxwp=dict(rc=1, dx=1, wp=1),
+VARS = dict(base={}, sp=dict(sp=1, rc=1, wp=1, fq=1, fd=1), spdx=dict(sp=1, rc=1, wp=1, dx=1, fq=1), rc=dict(rc=1), dx=dict(dx=1), wp=dict(wp=1), rcwp=dict(rc=1, wp=1), rcdxwp=dict(rc=1, dx=1, wp=1),
             fd=dict(fd=1), fq=dict(fq=1), fqfd=dict(fq=1, fd=1), rcwpfqfd=dict(rc=1, wp=1, fq=1, fd=1), rcdxwpfq=dict(rc=1, dx=1, wp=1, fq=1),
             dxfq=dict(dx=1, fq=1))
 
@@ -303,7 +312,7 @@ def per_from(auto):
     return {int(c): dict(VARS[v], nw=int(n)) for c, (v, n) in auto.items()}
 
 
-def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, only=None, chk=False, fq=0, fd=0, dx=0, wp=0, rc=0, nw=None, per=None, mode=None, msel=-1, qsh=1):
+def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, only=None, chk=False, fq=0, fd=0, dx=0, wp=0, rc=0, nw=None, per=None, mode=None, msel=-1, qsh=1, sp=0):
     """one GDN layer call, one _sts launch per bit class. nw = {class: num_warps} overrides NW per class;
     per = {class: dict(rc, dx, wp, fq, fd, nw)} overrides every switch per class (class-specialised kernels)."""
     a32 = d['aux'].view(torch.float32)
@@ -318,10 +327,10 @@ def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, o
         if per and c in per:
             z = per[c]; w_ = z.get('nw', w_)
             _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, (mode if mode is not None else L.meta), DK ** -0.5,
-                            H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=32, NC=nc, BC=c, CHK=int(chk), FQ=z.get('fq', 0), FD=z.get('fd', 0),
-                            DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, num_warps=w_, enable_fp_fusion=False)
+                            H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=(128 if z.get('sp', 0) and c in (4, 6, 8) else 32), NC=nc, BC=c, CHK=int(chk), FQ=z.get('fq', 0), FD=z.get('fd', 0),
+                            DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, SP=int(bool(z.get('sp', 0)) and c in (4, 6, 8)), num_warps=w_, enable_fp_fusion=False)
             continue
         _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, (mode if mode is not None else L.meta), DK ** -0.5,
-                        H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=32, NC=nc, BC=c, CHK=int(chk), FQ=fq, FD=fd, DX=dx, WP=wp if c < 16 else 0,
-                        RC=rc, MSEL=msel, QSH=qsh, num_warps=w_, enable_fp_fusion=False)
+                        H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=(128 if sp and c in (4, 6, 8) else 32), NC=nc, BC=c, CHK=int(chk), FQ=fq, FD=fd, DX=dx, WP=wp if c < 16 else 0,
+                        RC=rc, MSEL=msel, QSH=qsh, SP=int(bool(sp) and c in (4, 6, 8)), num_warps=w_, enable_fp_fusion=False)
     return o

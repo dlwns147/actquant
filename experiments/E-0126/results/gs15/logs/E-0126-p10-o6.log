@@ -1,0 +1,8 @@
+START 1797302212 163f1ef530de GPUS=7
+{"arm": "K3S20", "kv": "U3", "sec": 12.669067144393921, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+[ls126] LS 300 STATS {'switches': 4, 'reencode_s': 0.32988524436950684, 'calls': 4, 'chk_bytes': 73510912, 'chk_differ': 0, 'join_bytes': 73510912, 'join_differ': 0}
+{"arm": "K3S20", "kv": "U3", "sec": 12.00293779373169, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+[ls126] LS 500 STATS {'switches': 4, 'reencode_s': 0.20194649696350098, 'calls': 4, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+{"label": "LS=300 vs K3F32", "a": "/SSD/actquant_rloop/E-0126/p10/ls/f32.pt", "b": "/SSD/actquant_rloop/E-0126/p10/ls/ls300.pt", "all_equal": false, "items": {"40": {"n": 640, "first_diff": 231, "n_len": [640, 640]}, "90": {"n": 640, "first_diff": 242, "n_len": [640, 640]}, "91": {"n": 640, "first_diff": 160, "n_len": [640, 640]}, "99": {"n": 640, "first_diff": 229, "n_len": [640, 640]}}}
+{"label": "LS=500 vs K3F32", "a": "/SSD/actquant_rloop/E-0126/p10/ls/f32.pt", "b": "/SSD/actquant_rloop/E-0126/p10/ls/ls500.pt", "all_equal": false, "items": {"40": {"n": 640, "first_diff": 431, "n_len": [640, 640]}, "90": {"n": 640, "first_diff": 442, "n_len": [640, 640]}, "91": {"n": 640, "first_diff": 360, "n_len": [640, 640]}, "99": {"n": 640, "first_diff": 429, "n_len": [640, 640]}}}
+EXIT 0 1797302266

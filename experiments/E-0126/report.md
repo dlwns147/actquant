@@ -852,7 +852,7 @@ GPU 7 (RTX PRO 6000), K2S5 auto_max, 512 행, torch.profiler 3 초 창 (decode 4
 - GPU-h (gs15 GPU 7): 약 3.4 h (p8 launch 30개; c0 한 번 컴파일 실패 (shared memory)). 누적 p8 3.4 / 8.5 h. 죽인 PID / scancel 없음.
 - run id: E-0126-p8-c0..c4, g1..g4, s1..s9, f1..f5, k1, t1..t4, a1, a2 (결과 gs15 /SSD/actquant_rloop/E-0126/p8, p6/bench; 로컬 results/gs15). trace_jk.json (157 MB)과 acc jsonl은 로컬에서 지움 (gs15에 있음).
 
-## probe p9 (12-15, exec_p9; 상태: **running** — serving 반복 측정 E-0126-p9-s1 진행 중, 단계 2 / K3-LS20 미착수)
+## probe p9 (12-15, exec_p9; 상태: **done** (serving 반복 측정 E-0126-p9-s1 끝, p10에서 표 기입); 단계 2 / K3-LS20은 p10으로 이월)
 - **단계 1 (기본값 + 오라클) 완료.** 기본값 기록 (amendment): `E126_ATTC` 기본 '0' → **'1'** (`arms126.py` 39행); `E126_PACK` / `E126_CONV` / `E126_FL`은 p8에서 이미 기본 '1'. 끄려면 `E126_ATTC=0` 등. gs15 code push 후 확인.
 - top-1 vs vLLM fake-quant teacher (acc126.py, 8 traces × 1,024 = 8,192 step, B 128, 새 attention + FL + PACK + CONV, gs15 GPU 7, run E-0126-p9-o1, 기준 98 %):
   | arm | teacher | top-1 일치 | 불일치 | margin ≤ 0.5 불일치 | 비고 |
@@ -866,3 +866,12 @@ GPU 7 (RTX PRO 6000), K2S5 auto_max, 512 행, torch.profiler 3 초 창 (decode 4
 - **단계 2 (`_sts` 재설계): 미착수.** 읽은 결과: 현재 `gdn126s._sts`는 이미 row-factor 때문에 4 / 6 / 8-bit에서 codes를 두 번 읽음 (RC: pass 1 decode → rs 누적, pass 2 re-decode + 재인코딩); 한 번 읽기 융합은 row factor (전체 V에 대한 |om| 합)가 인코딩 전에 필요해서 단순 융합이 안 되고 (2-bit는 그룹 단위라 이미 단일 pass), 같은 codes를 만들려면 SM 공유 메모리에 [K, V] om 타일을 두는 설계가 필요함. 이번 호출에서 설계 / 오라클 / 측정까지 못 끝냄; roofline 0.6 목표와 codec 오라클 (128 item, top-1 ≥ 99.5 %)은 **미달성 (미실행)**.
 - **K3-LS20 arm: 미착수.** 현 코드는 vLLM 경로 (E-0132 fq125.py / run125.py / ls132.sh)에만 있고 packed 엔진에는 한 방향 state re-encode (fp32 → S20 codes)가 없음. 이 arm의 serving 수치와 "전환 전 token 동일" 오라클 없음.
 - GPU-h (gs15 GPU 7): o1 약 0.1 h + s1 약 1.2 h 예정. 죽인 PID / scancel 없음.
+
+### p9 serving 반복 표 (E-0126-p9-s1, 끝: 12-15 11:2x, rc 0; p10에서 기입; 600 s 창, pool 2,048, ATTC + PACK / CONV / FL + VJ / BP, gs15 GPU 7)
+| arm | 1회 tok/s | 2회 tok/s | 평균 | 편차 (max − min) | MF (tier) | peak GiB | 기준 6,000 |
+|---|---|---|---|---|---|---|---|
+| S20 (`E98T_MARGIN=4`) | 6,008.1 | 6,008.1 | **6,008.1** | 0.0 (두 회 모두 token 3,604,963, calls 9,463 — 궤적이 같고 창이 같은 step에서 끝남) | 384 | 88.8 | 이상 (+0.1 %) |
+| K2S5 | 6,858.3 | 6,857.2 | **6,857.8** | 1.2 | 512 | 70.3 | 이상 (+14 %) |
+| JK128L16 | 6,469.8 | 6,472.9 | **6,471.3** | 3.1 | 512 | 85.4 | 이상 (+8 %) |
+- 읽기: 세 arm 모두 두 번 반복해도 p8 단일 값 (6,010 / 6,858 / 6,466)과 같다 (편차 ≤ 3 tok/s). S20은 기준을 +8 tok/s로 넘는 근소한 값이고, 이 설정은 MARGIN 4 GiB (peak 88.8 GiB)에서만 성립한다. 궤적이 결정적이어서 편차는 "측정 잡음"이라기보다 창 끝 step 차이다.
+

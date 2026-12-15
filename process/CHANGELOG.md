@@ -149,3 +149,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 12-15 04:3x directives hand-merge (PI): dtidy pass-2 output + renumbered merged ids D-111..D-114 (pass 2 had reused D-109..D-112) + user D-109/D-110 folded into D-114; every entry line survives (directives.py --check), Active 24 KB -> 5.1 KB (cap 3 KB not yet met). Old file archive/directives.pre1215_0430.md.
 - 12-15 05:3x kit 9810d23 -> ca72b0d: Codex never rationed (PROCESS Roles, cost.py 'information only', CLAUDE.md Models line); D-098/D-115 now kit rule 29cd03e
 - 12-15 09:3x kit ca72b0d -> e3bed88: watch.py closes ssh runs via end_file (START/EXIT stamps), Ssh route line in sites.md
+- 12-15 12:3x kit e3bed88 -> 1e47c3f: copied scripts/watch.py (8bc24f7 follow-up repair check).

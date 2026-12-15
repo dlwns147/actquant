@@ -1,0 +1,5 @@
+START 1797301785 163f1ef530de GPUS=7
+{"arm": "K3F32", "kv": "U3", "sec": 10.833805322647095, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+{"label": "LS=inf vs K3F32 arm (must be equal)", "a": "/SSD/actquant_rloop/E-0126/p10/ls/f32.pt", "b": "/SSD/actquant_rloop/E-0126/p10/ls/lsinf.pt", "all_equal": false, "items": {"40": {"n": 640, "first_diff": 1, "n_len": [640, 640]}, "90": {"n": 640, "first_diff": 1, "n_len": [640, 640]}, "91": {"n": 640, "first_diff": 1, "n_len": [640, 640]}, "99": {"n": 640, "first_diff": 1, "n_len": [640, 640]}}}
+{"label": "LS=400 vs K3F32 (equal until the switch)", "a": "/SSD/actquant_rloop/E-0126/p10/ls/f32.pt", "b": "/SSD/actquant_rloop/E-0126/p10/ls/lsmid.pt", "all_equal": false, "items": {"40": {"n": 640, "first_diff": 1, "n_len": [640, 640]}, "90": {"n": 640, "first_diff": 1, "n_len": [640, 640]}, "91": {"n": 640, "first_diff": 1, "n_len": [640, 640]}, "99": {"n": 640, "first_diff": 1, "n_len": [640, 640]}}}
+EXIT 0 1797301812

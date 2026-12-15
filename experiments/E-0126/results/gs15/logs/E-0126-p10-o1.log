@@ -1,0 +1,42 @@
+START 1797301524 163f1ef530de GPUS=7
+ok 24
+{"arm": "K3S20", "kv": "U3", "sec": 69.29083561897278, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+{"arm": "K3S20", "kv": "U3", "sec": 69.36373901367188, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+[ls126] LS 1 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0}
+Traceback (most recent call last):
+AssertionError: WP needs 4-byte aligned code rows
+{"arm": "K3S20", "kv": "U3", "sec": 11.328605651855469, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+[ls126] LS 1000000000 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0}
+{"arm": "K3S20", "kv": "U3", "sec": 12.412965059280396, "calls": 639, "kvh": null, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+[ls126] LS 400 STATS {'switches': 4, 'reencode_s': 0.34032225608825684, 'calls': 4, 'chk_bytes': 73510912, 'chk_differ': 0}
+{"label": "LS=1 vs S20 arm (must be equal)", "a": "/SSD/actquant_rloop/E-0126/p10/ls/s20.pt", "b": "/SSD/actquant_rloop/E-0126/p10/ls/ls1.pt", "all_equal": true, "items": {"40": {"n": 640, "first_diff": null, "n_len": [640, 640]}, "90": {"n": 640, "first_diff": null, "n_len": [640, 640]}, "91": {"n": 640, "first_diff": null, "n_len": [640, 640]}, "99": {"n": 640, "first_diff": null, "n_len": [640, 640]}}}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0126/code/lscmp.py", line 4, in <module>
+    a, b = torch.load(sys.argv[1]), torch.load(sys.argv[2]); r = {}
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0126/p10/ls/f32.pt'
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0126/code/lscmp.py", line 4, in <module>
+    a, b = torch.load(sys.argv[1]), torch.load(sys.argv[2]); r = {}
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0126/p10/ls/f32.pt'
+{"label": "LS=400 vs S20 arm (diverges)", "a": "/SSD/actquant_rloop/E-0126/p10/ls/s20.pt", "b": "/SSD/actquant_rloop/E-0126/p10/ls/lsmid.pt", "all_equal": false, "items": {"40": {"n": 640, "first_diff": 2, "n_len": [640, 640]}, "90": {"n": 640, "first_diff": 1, "n_len": [640, 640]}, "91": {"n": 640, "first_diff": 1, "n_len": [640, 640]}, "99": {"n": 640, "first_diff": 1, "n_len": [640, 640]}}}
+EXIT 0 1797301760

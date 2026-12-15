@@ -1,0 +1,6 @@
+# E-0132 p5 — ZebraLogic rows (second long-output task, CHARTER bench: MATH alone not enough) for our best cells and the binding published rivals
+Read experiments/E-0132/report.md "probe p3"/"probe p4", experiments/E-0117 and E-0106/E-0109 for the existing ZebraLogic loader / scoring / item pool on the fast path, process/sites.md.
+1. ZebraLogic: 120 items not used in any earlier experiment (write ids + selection rule + seed to results/p5/items.json first), cap 16,384, 2 seeds, same fast path as p3/p4.
+2. Arms at 96 and 128 MB: K3-S20, K3-S30, KIVI g128 (K3-fp32), GGA+PW (K3-ALL16). (8 arm x cap jobs.)
+3. All GPU work INSIDE our container aqrl_main (`docker exec aqrl_main bash -lc '...'`), CUDA_VISIBLE_DEVICES per run; never chmod/sudo host files, never touch other containers. gs15 GPUs 2, 4, 5 ONLY (0/1 belong to E-0134, 7 to the speed lane, 3/6 other users); free-check each launch. Smoke one item first. Launch/end lines in experiments/E-0132/jobs.jsonl.
+4. Paired table per cap: each of ours minus KIVI and minus GGA+PW, pt ± paired SE over items; by length bin (<4K/4-8K/8-16K/capped). Korean section "probe p5" in E-0132 report.md. Budget <= 6 GPU-h. Work through all steps; no questions; wait for your own runs in this call.

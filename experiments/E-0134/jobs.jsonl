@@ -1,0 +1,13 @@
+{"run_id":"E-0134-p1-smoke0","exp":"E-0134","event":"launch","launched":"2026-12-15T12:18:40+09:00","where":"gs15:aqrl_main","gpu_ids":"4","note":"step0 fit/verify smoke (T=512, 1 fit doc, 1 val doc)"}
+{"run_id":"E-0134-p1-smoke0","event":"end","ended":"2026-12-15T12:18:52+09:00","note":"killed by me within seconds: GPU 4 was taken by another job after my free check (launch race); relaunch on GPU 0 with check in-command"}
+{"run_id":"E-0134-p1-smoke1","exp":"E-0134","event":"launch","launched":"2026-12-15T12:20:38+09:00","where":"gs15:aqrl_main","gpu_ids":"0","note":"step0 fit/verify smoke, GPU 0 checked free in-script"}
+{"run_id":"E-0134-p1-step0fit","exp":"E-0134","event":"launch","launched":"2026-12-15T12:20:50+09:00","where":"gs15:aqrl_main","gpu_ids":"0","note":"step0 fit+verify full: T2048 P512, 12 fit docs, 4 val docs, ranks 24/32/48; smoke1 ok rc0 (18 s)"}
+{"run_id":"E-0134-p1-step0kern","exp":"E-0134","event":"launch","launched":"2026-12-15T12:23:05+09:00","where":"gs15:aqrl_main","gpu_ids":"1","note":"step0 fixed-basis kernel check + timing vs fused dense/S30"}
+{"run_id":"E-0134-p1-smoke2","exp":"E-0134","event":"launch","launched":"2026-12-15T12:27:02+09:00","where":"gs15:aqrl_main","gpu_ids":"0","note":"step1 smoke: RFIT48 96 MB cap 1024, 6 jobs, pilot118"}
+{"run_id":"E-0134-p1-step0fit44","exp":"E-0134","event":"launch","launched":"2026-12-15T12:30:49+09:00","where":"gs15:aqrl_main","gpu_ids":"0,1","note":"step0 redo at r=44: r=48 gives kv_budget +9.945 MB = +1,494 K3 slots < 1,500 (smoke ledger: fixed 23,396,352 vs S30 33,341,024); r=44 -> +1,746. Rerun fit/verify (GPU0) + kernel timing (GPU1)"}
+{"run_id": "E-0134-p1-smoke0", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: step 0 + step 1 smoke"}
+{"run_id": "E-0134-p1-smoke1", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: step 0 + step 1 smoke"}
+{"run_id": "E-0134-p1-step0fit", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: step 0 + step 1 smoke"}
+{"run_id": "E-0134-p1-step0kern", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: step 0 + step 1 smoke"}
+{"run_id": "E-0134-p1-smoke2", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: step 0 + step 1 smoke"}
+{"run_id": "E-0134-p1-step0fit44", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: step 0 + step 1 smoke"}

@@ -1,0 +1,62 @@
+{
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "check_r24": {
+  "out_rel": 0.0016569503350183368,
+  "state_rel": 1.365787909435312e-07,
+  "untouched_ok": true
+ },
+ "check_r48": {
+  "out_rel": 0.0016664154827594757,
+  "state_rel": 1.3938242204858398e-07,
+  "untouched_ok": true
+ },
+ "ms_per_layer_N16": {
+  "dense_fp32": 0.08509984016418456,
+  "S30": 0.09309056282043457,
+  "S30_sched": true,
+  "rank24": 0.02229248046875,
+  "rank48": 0.02165600061416626
+ },
+ "ms_per_step_24layers_N16": {
+  "dense_fp32": 2.0423961639404293,
+  "S30": 2.2341735076904294,
+  "rank24": 0.53501953125,
+  "rank48": 0.5197440147399903
+ },
+ "ms_per_layer_N64": {
+  "dense_fp32": 0.18840063095092774,
+  "S30": 0.2498236846923828,
+  "S30_sched": true,
+  "rank24": 0.021851201057434082,
+  "rank48": 0.029065599441528322
+ },
+ "ms_per_step_24layers_N64": {
+  "dense_fp32": 4.521615142822266,
+  "S30": 5.995768432617187,
+  "rank24": 0.524428825378418,
+  "rank48": 0.6975743865966797
+ },
+ "ms_per_layer_N128": {
+  "dense_fp32": 0.3935750579833984,
+  "S30": 0.46404224395751953,
+  "S30_sched": true,
+  "rank24": 0.03106719970703125,
+  "rank48": 0.056670398712158204
+ },
+ "ms_per_step_24layers_N128": {
+  "dense_fp32": 9.445801391601563,
+  "S30": 11.137013854980468,
+  "rank24": 0.7456127929687499,
+  "rank48": 1.360089569091797
+ },
+ "bytes": {
+  "dense_fp32_per_req": 50331648,
+  "rank24_coef_per_req": 9437184,
+  "rank24_proj_per_replica": 9437184,
+  "rank32_coef_per_req": 12582912,
+  "rank32_proj_per_replica": 12582912,
+  "rank48_coef_per_req": 18874368,
+  "rank48_proj_per_replica": 18874368,
+  "alloc_check_rank48_160slots_MB": 3019.89888
+ }
+}
