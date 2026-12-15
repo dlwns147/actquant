@@ -165,3 +165,5 @@
 {"run_id": "E-0128-p5-smoke", "event": "end", "status": "killed", "rc": -1, "note": "PI: p5/p6 stopped to switch the DP proxy to capped strided JSD (user 14:4x)"}
 {"run_id": "E-0128-p7-smoke1", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 1 (docker exec aqrl_main)", "cmd": "strided128_p7.py sub8 PK:128! + PK:128 stride 128", "eta": "~10 min"}
 {"run_id": "E-0128-p7-smoke1", "event": "end", "status": "killed", "rc": -1, "note": "PI: p7 stopped; user 14:5x drop eviction/cap -> p8"}
+{"run_id": "E-0128-p8-smoke", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "strided128_p8.py PLAN smoke sub8 2 cells", "eta": "~8 min"}
+{"run_id": "E-0128-p8-smoke", "event": "end", "status": "killed", "rc": -1, "note": "PI: teacher switched to original bf16 Qwen3.5-4B (user 15:1x)"}

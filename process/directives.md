@@ -9,6 +9,7 @@
 > D-002..D-014 were carried over from the engine-era file (archive/engine/process/directives_engine.md) on 12-07;
 
 ## Active
+- D-123 · 2026-12-15 15:1x · all · "teacher는 원본 모델로 하셈 W4 아닌거" — PI reading: every JSD proxy (strided, DP costs) uses the original bf16 Qwen3.5-4B as teacher, not the W4 model A0; the W4-only plan is the floor. Applied to E-0128 p8 and E-0136 p1 (restarted).
 - D-122 · 2026-12-15 15:0x · all · "우리 state dp 기반 state mixed precision 이랑 GGWPW 기반 state mixed precision 성능을 비교하라고 아오" — PI reading: run the direct state-only contest: our DP head-mixed state allocation vs GGA+PW's own mixed-precision allocation, same codec, same state bytes, identical KV (bf16, no cap): E-0136.
 - D-121 · 2026-12-15 14:5x · all · "퇴출은 좀 버리고 한도를 넘는게 지금 많이 중요해? 대충 경향만 보면 되잖아" — PI reading: drop KV eviction and the hard per-request cap for now; show the trend (quality vs memory at several output lengths: joint front vs fixed-split families, how the best KV:state split moves). Replaces the capped design of D-120 (proxy stays strided chunked JSD, eviction off). E-0128 p8.
 - D-120 · 2026-12-15 14:4x · all · "strided 로 해서 chunk 단위로 forward 한걸로 하지?" — PI reading: the performance proxy for the search = strided chunked-forward JSD through the real cache path WITH the memory cap (eviction) applied, so the KV:state budget trade-off is in the objective (p2u had eviction off; v1 DP costs were uncapped fast128). E-0128 p7.
