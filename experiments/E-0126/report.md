@@ -851,3 +851,18 @@ GPU 7 (RTX PRO 6000), K2S5 auto_max, 512 행, torch.profiler 3 초 창 (decode 4
 - 남은 일 (이번에 안 한 것): S20 반복 측정과 memory tier (MF 384 → 512 또는 margin), `_sts` 재설계, top-1 vs vLLM teacher (D3 (b), ≥ 98 %)를 새 kernel로 다시 (p3 / p4 값은 옛 Triton attention 기준; 새 attention의 정밀도가 더 높아서 악화 가능성은 낮지만 측정은 안 함).
 - GPU-h (gs15 GPU 7): 약 3.4 h (p8 launch 30개; c0 한 번 컴파일 실패 (shared memory)). 누적 p8 3.4 / 8.5 h. 죽인 PID / scancel 없음.
 - run id: E-0126-p8-c0..c4, g1..g4, s1..s9, f1..f5, k1, t1..t4, a1, a2 (결과 gs15 /SSD/actquant_rloop/E-0126/p8, p6/bench; 로컬 results/gs15). trace_jk.json (157 MB)과 acc jsonl은 로컬에서 지움 (gs15에 있음).
+
+## probe p9 (12-15, exec_p9; 상태: **running** — serving 반복 측정 E-0126-p9-s1 진행 중, 단계 2 / K3-LS20 미착수)
+- **단계 1 (기본값 + 오라클) 완료.** 기본값 기록 (amendment): `E126_ATTC` 기본 '0' → **'1'** (`arms126.py` 39행); `E126_PACK` / `E126_CONV` / `E126_FL`은 p8에서 이미 기본 '1'. 끄려면 `E126_ATTC=0` 등. gs15 code push 후 확인.
+- top-1 vs vLLM fake-quant teacher (acc126.py, 8 traces × 1,024 = 8,192 step, B 128, 새 attention + FL + PACK + CONV, gs15 GPU 7, run E-0126-p9-o1, 기준 98 %):
+  | arm | teacher | top-1 일치 | 불일치 | margin ≤ 0.5 불일치 | 비고 |
+  |---|---|---|---|---|---|
+  | JK128L16 | T_J128L16_m128 | **99.11 %** | 73 | 73 | p3: 99.06 / 99.23 % |
+  | S20 | T_K4S20_m128 | **99.58 %** | 34 | 34 | p3: 99.54 / 99.66 % |
+  | K2S5 | — | **측정 못함** | – | – | K2 KV + S5 state의 vLLM fake-quant teacher 파일이 없음 (E-0121 `plan_S5.pt`도 없고 S5는 E-0098 고정 state row 형식이라 jsd126 / fq125 경로에 없음). 대체 근거: p8 (b) 같은 build 두 번 100 %, 새 vs 현재 Triton 97.92 %, E-0098 K2S5 97.99 %. 이 arm의 D3 (b) ≥ 98 %는 아직 닫히지 않음. |
+  정확도 spot check는 두 arm 모두 기준 이상이라 하지 않음 (지시: 기준 미달일 때만).
+- teacher 파일 (cluster /data-store1/.../E-0126/p3/vref)을 gs15 `$A126/p3/vref`에 복사 (rsync가 디렉터리 mtime만 실패, 파일은 12개 모두 도착).
+- **단계 3 진행 중**: E-0126-p9-s1 = {S20 (`E98T_MARGIN=4`), K2S5, JK128L16} × 2회 (p9s1_*, p9s2_*), 600 s, pool 2,048, 연속 admission, ATTC 켬. 결과: gs15 `$A126/p6/bench/timing_p9s*`; 끝나면 `bash code/x126.sh pull` 후 평균 / 편차 기입 필요.
+- **단계 2 (`_sts` 재설계): 미착수.** 읽은 결과: 현재 `gdn126s._sts`는 이미 row-factor 때문에 4 / 6 / 8-bit에서 codes를 두 번 읽음 (RC: pass 1 decode → rs 누적, pass 2 re-decode + 재인코딩); 한 번 읽기 융합은 row factor (전체 V에 대한 |om| 합)가 인코딩 전에 필요해서 단순 융합이 안 되고 (2-bit는 그룹 단위라 이미 단일 pass), 같은 codes를 만들려면 SM 공유 메모리에 [K, V] om 타일을 두는 설계가 필요함. 이번 호출에서 설계 / 오라클 / 측정까지 못 끝냄; roofline 0.6 목표와 codec 오라클 (128 item, top-1 ≥ 99.5 %)은 **미달성 (미실행)**.
+- **K3-LS20 arm: 미착수.** 현 코드는 vLLM 경로 (E-0132 fq125.py / run125.py / ls132.sh)에만 있고 packed 엔진에는 한 방향 state re-encode (fp32 → S20 codes)가 없음. 이 arm의 serving 수치와 "전환 전 token 동일" 오라클 없음.
+- GPU-h (gs15 GPU 7): o1 약 0.1 h + s1 약 1.2 h 예정. 죽인 PID / scancel 없음.
