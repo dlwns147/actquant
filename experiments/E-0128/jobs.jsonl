@@ -475,3 +475,5 @@
 {"run_id": "E-0128-p25", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797358631, "where": "gs15 aqrl_main GPU 7", "eta": "2026-12-16T04:10", "note": "PI: unit JSD costs with W16 (original bf16) student vs W4 student, same harness/teacher/sub40 as p9 (b): A0, U_base, 30 state units (5 layers x 2 groups x {2,4,8}), 6 KV units; base replicates W16 x2, W4 x1"}
 {"run_id": "E-0128-p24u", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797359072, "where": "gs15 aqrl_main GPUs 0,1,2,4,5", "note": "p24 unit sweep 529 cells x 120 traces (shards s00-s11, run ids E-0128-p24u-sNN in gs15 jobs_gs15.jsonl); continuation: results/probes/p24.md Pending"}
 {"run_id": "E-0128-p25", "exp": "E-0128", "event": "end", "status": "done"}
+{"run_id": "E-0128-p24u", "exp": "E-0128", "event": "end", "status": "done", "note": "killed by PI at 126/529 cells: W4 teacher (D-123 violation); cells kept as p24/cells_w4teacher"}
+{"run_id": "E-0128-p24w16u", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T05:50", "why": "529 cells x 46 s on 5 GPUs + additivity cells"}

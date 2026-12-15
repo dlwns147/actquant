@@ -821,3 +821,15 @@ finding: 같은 메모리에서 KV:상태 바이트 비의 최선값은 **길이
 - 해석(PI 분석 수정): p9의 "바닥"은 하네스 잡음이 아니라, 결정론적이지만 카오스적인 반응의 trace 간 쌍체 산포입니다(상태에 작은 섭동만 줘도 이후 bf16 반올림이 달라져 trace별 효과가 임의 부호로 바닥 크기만큼 나옴). 그래서 base를 여러 번 재는 것은 도움이 안 되고, trace 수를 늘려 SE를 줄이는 것(40 → 120, 약 1.7배)과 2 SE 판정이 남은 수단입니다. 16/8/6비트 상태 그룹이 120 trace에서 풀리는지는 단계 2 결과로 판단합니다(미완).
 - 코드(gs15와 로컬 `code/`): `strided24.py`, `p24units.sh`, `mkwin24.py`(p9 칸에서 `units_win.npz`를 정확히 재현함을 확인), `mkjoint24.py`(α = 1, 상태 96그룹 + KV 16단위, KV와 같은 구간 가중 · 단조 보정 · 0 하한; p9 비용으로만 스모크, p24 plan은 아직 없음), `ana24.py`. 자세한 대기 목록과 명령은 `results/probes/p24.md`.
 - 한계: 비용 · 가법성 · DP · 정확도 모두 아직 없음. GPU 사용 ≈ 0.4 GPU-h(결정론 4칸) + 진행 중인 529칸 ≈ 6.8 GPU-h 예상, 예산 20 GPU-h 안.
+
+### p24b — 단위 비용 재측정: W16 학생 vs 원본 bf16 교사 (2026-12-16)
+
+**상태: `running`** — 단위 529칸이 gs15 GPU 0·1·2·4·5에서 도는 중입니다(run id `E-0128-p24w16u-s00` … `s11`). 결과는 아직 없습니다.
+
+- 정정: p24 1차의 교사(`teacher_orig120.pt`)는 `--model` 없이 만들어져 W4 모델에서 나왔습니다(D-123 위반). 그 126칸은 `p24/cells_w4teacher`로 이름을 바꿔 두었고 DP에는 쓰지 않습니다. 잘못된 교사 파일은 `teacher_w4model120_WRONG.pt`로 바꿨습니다.
+- 결정(PI, p25): 단위 비용(KV · 상태 모두 같은 규칙) = W16 학생(`Qwen3.5-4B`) vs 원본 bf16 교사.
+- 단계 1 완료: `p24/teacher_bf16_120.pt` 재생성(`--model Qwen3.5-4B`, 같은 120 trace). `src` = `/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B`, 120개 id, top-128 확인.
+- 노트 수정: `strided24.py` · `strided128_p8.py`가 `note`에 실제로 로드한 `--model`을 쓰도록 고쳤습니다(`src`는 이미 `a.model`이었고 `note` 문자열만 고정돼 있었음).
+- 단계 3(가법성)은 `code/p24addr_w16.sh`로 분리 실행되게 걸어 두었습니다: 스윕이 끝나고 GPU 0·1·2·4가 비면 K3D82 · K3D93 · JOINT82 · JOINT93 전체 plan을 같은 W16 학생 · bf16 교사로 잽니다(`p24/addr_w16`, 상태 파일 `logs/p24addr_w16.status`).
+- 남은 일: 단계 2 분석(mkwin24 → mkcosts9 → ana24), 단계 3 합 비교, 단계 4 joint DP(J24_82/93 · DJ82/93), 단계 5 정확도(W4 배포, seed 0-3)와 쌍체 비교. 이 호출에서는 어느 것도 결과가 아닙니다.
+- GPU: 교사 0.04 GPU-h + 스윕 약 9 GPU-h 예상 + 가법성 약 0.2 GPU-h, 예산 18 GPU-h 이내.
