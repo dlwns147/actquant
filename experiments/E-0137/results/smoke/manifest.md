@@ -1,4 +1,4 @@
-# E-0137 smoke manifest (call exec_2; code hash b89f7f092ba6d8d39485a250f9c0e1f7d5dd0b852870ed18165e4fc5a6e1786a)
+# E-0137 smoke manifest (calls exec_2 / exec_3; code hash 64e4f6c14bd57f68f851cdd0ebb60b58c29a6b40ebcb01fa0fad4076284d7448)
 Registered quantities -> code (file:function/lines; all in experiments/E-0137/code/):
 - Paired D−G per item (mean over seeds 0–3), pooled mean: analyze137.py `d = {i: im(D,i) - im(G,i)}`, `est`; scorer = E-0128 code125/score121.py (Suite v1 MATH scoring, run by e137acc.sh after run131.py).
 - Within-stratum bootstrap (10,000 draws, rng seed 137, one-sided 5th/95th percentiles): analyze137.py `bs` loop, `lo`, `hi`.
@@ -14,3 +14,9 @@ Frozen A0 bins of the smoke items: algebra|1013 = 2-4K, precalculus|631 = 12-16K
 Launch commands: code/launch.sh -> per free GPU (0 1 2 5 7 4) `docker exec -d aqrl_main bash code/e137acc.sh <gpu> <8 tags>`; tags in code/accjobs.txt, each `run131.py --kv K3 --state {DK93|JG20} --s32 <plan> --state-bytes {20004192|19998304} --mb 0 --cap 16384 --max-seqs 128 --util 0.85 --k <seeds>`. Finalize after all 8 ended: `bash experiments/E-0137/code/finalize.sh`.
 Smoke commands: `bash experiments/E-0137/code/smoke.sh gpu` then `... smoke.sh check`; arena: arena137.py {K3D93,K3G93,K} (E126_S=1, E126_AUTO auto_max, E93_MF=32, one 2,048-token request, B=1); reference rows: accjobs_ref.txt via e137acc.sh (OUTD=acc137ref, CAPV default 16384).
 Loaded configs: E-0128 code125/env128a.sh (accuracy path) and code125/reservation.json; plans /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt (sha256 1f55d24c…dd7b) and /SSD/actquant_rloop/E-0136/plans/plan_G20.pt (sha256 8bfdfe8b…9364), checked equal to the plan the engine loaded (arena.json plan_sha256). Engine env: e98u_code/env_x19.sh, E-0126 code (arms126, engine98y).
+
+
+## exec_3 additions (launch_2)
+- Reference inputs: code/ref_inputs.py (input ids sha256 per side, checkpoint hashes, runtime dtypes from the vLLM log) -> results/smoke/ref_inputs.json; code/ref_compare.py (exit 1 on any mismatch) -> results/smoke/ref_compare.json; code/mkref2.py builds e137_ref2.json.
+- Arena gate: code/arena137.py (resident layout from live st.lay + slice tensors) -> mkarena.py -> arena.json; code/analyze137.py (arena gate block after `ARENA = json.load`, exit 8) with code/frozen_plans.json.
+- code/finalize.sh full branch (exit 10-13, finalize.done last); decision cases l-p, o0-o3 in code/decision_cases.py.

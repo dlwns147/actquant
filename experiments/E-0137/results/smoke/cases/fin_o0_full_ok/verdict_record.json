@@ -1,0 +1,137 @@
+{
+ "registered_verdict_of_record": "analyze137.py (prereg Verdict of record; scripts/score.py has no predictions block for E-0137)",
+ "n_items": 240,
+ "n_missing": 0,
+ "missing_ids": [],
+ "nseeds": 4,
+ "mean_diff_pt": 10.3125,
+ "se_boot": 1.9976210695474754,
+ "lower95_onesided": 6.979166666666667,
+ "upper95_onesided": 13.541666666666666,
+ "peak_D_MB": 86.04199999999999,
+ "peak_G_MB": 86.036112,
+ "gating_peak_D_MB": 86.04199999999999,
+ "gating_peak_G_MB": 86.036112,
+ "ledger_peak_D_MB": 88.35855999999997,
+ "ledger_peak_G_MB": 88.352672,
+ "gating_minus_ledger_D_MB": -2.3165599999999813,
+ "gating_minus_ledger_G_MB": -2.3165599999999955,
+ "arena_plan_sha256": {
+  "D": "1f55d24c6f0ad7ab993d4ac136bc8ea3500615e6e50aa951d8593034dec8dd7b",
+  "G": "8bfdfe8bc9d7b293310919db288ee887e0502841e17c8470913dae9efdd99364"
+ },
+ "arena_resident_layout_sha256": {
+  "D": "5d68e61fa548004f35a583a152dad071707b691d944914e0b16b49ae2b350965",
+  "G": "612ff7d2a04493fd2ea68b3e1c1ae7c5968f74b212c60cdd83b2ee7e16f0e94a"
+ },
+ "arena_gate": "plan sha256 == frozen, resident check pass, calib 2048, KV slope ok",
+ "arena_file": "/SSD/actquant_rloop/E-0132/cases137full_e/arena.json",
+ "gate_D_le_96": true,
+ "gate_G_ge_D_minus_3": true,
+ "memory_qualifies": true,
+ "verdict": "accept",
+ "per_stratum": {
+  "2-4K": {
+   "n": 60,
+   "accD": 70.41666666666667,
+   "accG": 64.16666666666667,
+   "diff": 6.25
+  },
+  "4-8K": {
+   "n": 60,
+   "accD": 77.5,
+   "accG": 61.666666666666664,
+   "diff": 15.833333333333334
+  },
+  "8-12K": {
+   "n": 60,
+   "accD": 76.25,
+   "accG": 61.666666666666664,
+   "diff": 14.583333333333334
+  },
+  "12-16K": {
+   "n": 60,
+   "accD": 76.25,
+   "accG": 71.66666666666667,
+   "diff": 4.583333333333333
+  }
+ },
+ "per_arm": {
+  "D": {
+   "acc": 75.10416666666667,
+   "cap_hits": 0,
+   "rows": 960,
+   "mean_n_gen": 8000.0,
+   "mean_peak_MB": 86.04199999999999,
+   "mean_ledger_peak_MB": 88.35855999999997,
+   "per_bin": {
+    "2-4K": {
+     "acc": 70.41666666666667,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "4-8K": {
+     "acc": 77.5,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "8-12K": {
+     "acc": 76.25,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "12-16K": {
+     "acc": 76.25,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    }
+   }
+  },
+  "G": {
+   "acc": 64.79166666666667,
+   "cap_hits": 0,
+   "rows": 960,
+   "mean_n_gen": 8000.0,
+   "mean_peak_MB": 86.036112,
+   "mean_ledger_peak_MB": 88.352672,
+   "per_bin": {
+    "2-4K": {
+     "acc": 64.16666666666667,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "4-8K": {
+     "acc": 61.66666666666667,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "8-12K": {
+     "acc": 61.66666666666667,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "12-16K": {
+     "acc": 71.66666666666667,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    }
+   }
+  }
+ },
+ "dev_to_heldout": {
+  "dev_rows_D": 480,
+  "dev_rows_G": 480,
+  "dev_ledger_D": 91.28010026666668,
+  "dev_ledger_G": 94.875552,
+  "dev_gating_D": 89.16426026666666,
+  "dev_gating_G": 92.75205759999999,
+  "heldout_ledger_D": 88.35855999999997,
+  "heldout_ledger_G": 88.352672,
+  "heldout_gating_D": 86.04199999999999,
+  "heldout_gating_G": 86.036112,
+  "err_ledger_D_dev_minus_heldout": 2.9215402666667103,
+  "err_ledger_G_dev_minus_heldout": 6.522880000000001,
+  "err_dev_ledger_vs_heldout_gating_D": 5.238100266666692,
+  "err_dev_ledger_vs_heldout_gating_G": 8.839439999999996
+ }
+}

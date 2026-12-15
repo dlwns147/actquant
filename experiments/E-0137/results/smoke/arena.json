@@ -85,7 +85,28 @@
   "n_gen": 1997,
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
   "attn_impl": "sdpa",
-  "kv_slope_linear_check": true
+  "kv_slope_linear_check": true,
+  "resident": {
+   "kind": "S2_GGA_PW",
+   "n_layers_live": 24,
+   "resident_head_bits_hist": {
+    "2": 7,
+    "4": 37,
+    "6": 95,
+    "8": 281,
+    "16": 328,
+    "32": 20
+   },
+   "resident_state_row_bytes": 18382080,
+   "resident_layout_sha256": "5d68e61fa548004f35a583a152dad071707b691d944914e0b16b49ae2b350965",
+   "fails": [],
+   "pass": true
+  },
+  "resident_check_pass": true,
+  "resident_layout_sha256": "5d68e61fa548004f35a583a152dad071707b691d944914e0b16b49ae2b350965",
+  "arena_row": "K3D93",
+  "calib_tokens": 2048,
+  "calib_tokens_requested": 2048
  },
  "G93": {
   "arena_bytes_2048": 45754000.0,
@@ -170,7 +191,25 @@
   "n_gen": 1997,
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
   "attn_impl": "sdpa",
-  "kv_slope_linear_check": true
+  "kv_slope_linear_check": true,
+  "resident": {
+   "kind": "S2_GGA_PW",
+   "n_layers_live": 24,
+   "resident_head_bits_hist": {
+    "6": 3,
+    "8": 424,
+    "16": 341
+   },
+   "resident_state_row_bytes": 18376192,
+   "resident_layout_sha256": "612ff7d2a04493fd2ea68b3e1c1ae7c5968f74b212c60cdd83b2ee7e16f0e94a",
+   "fails": [],
+   "pass": true
+  },
+  "resident_check_pass": true,
+  "resident_layout_sha256": "612ff7d2a04493fd2ea68b3e1c1ae7c5968f74b212c60cdd83b2ee7e16f0e94a",
+  "arena_row": "K3G93",
+  "calib_tokens": 2048,
+  "calib_tokens_requested": 2048
  },
  "K3": {
   "arena_bytes_2048": 73924752.0,
@@ -231,6 +270,17 @@
   "n_gen": 1997,
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
   "attn_impl": "sdpa",
-  "kv_slope_linear_check": true
+  "kv_slope_linear_check": true,
+  "resident": {
+   "kind": "dense fp32 (no plan)",
+   "note": "dense fp32 recurrent state, no plan",
+   "fails": [],
+   "pass": true
+  },
+  "resident_check_pass": true,
+  "resident_layout_sha256": null,
+  "arena_row": "K",
+  "calib_tokens": 2048,
+  "calib_tokens_requested": 2048
  }
 }

@@ -1,0 +1,282 @@
+{
+ "checkpoint": {
+  "path": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+  "realpath": "/SSD/huggingface/actquant/q35_4b_w4awqclipstd_bf16",
+  "config_json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+  "safetensors_index": "76407b29346b197c195d956860e11921c59f0c9e3f479030a2411c5cbf10a2b5",
+  "tokenizer_json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "chat_template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+  "shards": {
+   "model.safetensors-00001-of-00002.safetensors": {
+    "bytes": 5329398720,
+    "mtime": 1797089280
+   },
+   "model.safetensors-00002-of-00002.safetensors": {
+    "bytes": 3990429440,
+    "mtime": 1797089283
+   }
+  },
+  "e98_export": "{\n \"src\": \"/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B\",\n \"w4\": \"/SSD/huggingface/actquant_E-0095/qweights/q35_4b/w4-awqclipstd/w4.safetensors\",\n \"w4_sha16_first16MiB\": \"e20db73a51ecf59f\",\n \"replaced\": 200,\n \"kept\": 538\n}"
+ },
+ "run131_py_sha256": "8705aaf1b3715f2fc15cfc9d98ab1a4a3aba698225b5f2c78fbd0e5339a71cab",
+ "run131_py_mtime": 1797328171,
+ "note": "run131.py hard-codes LLM(dtype=bfloat16, mamba_ssm_cache_dtype=float32, attention_backend=TRITON_ATTN) for both sides; p12acc.sh and e137acc.sh both call it",
+ "pairs": [
+  {
+   "arm": "D93",
+   "side": "new",
+   "id": "mathtrain|algebra|1168",
+   "k": 0,
+   "n_in": 34,
+   "input_ids_sha256": "bb09aecf24710eaa8bb8fd403861efd0bfa6d646f6bed0a72f7672b0a1d55b1c",
+   "input_ids_head": [
+    248045,
+    846,
+    198,
+    79503,
+    56014,
+    813,
+    62,
+    23
+   ],
+   "pm_prompt_len": 34,
+   "runtime": {
+    "log": "logs137/acc_D93ref.log",
+    "vllm": "0.35.0",
+    "model_arg": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "revision": "None",
+    "quantization": "None",
+    "max_seq_len": "17408",
+    "mamba_ssm_cache_dtype_in_log": true,
+    "engine_line_found": true
+   },
+   "ids_source": "regenerated from items file + tokenizer dir (same builder as run131.py:114)"
+  },
+  {
+   "arm": "D93",
+   "side": "new",
+   "id": "mathtrain|algebra|770",
+   "k": 0,
+   "n_in": 51,
+   "input_ids_sha256": "8ef5e4159424cb297dbedc0a9861d3cd58dc68ad8ebcd882308553a0fe9b116f",
+   "input_ids_head": [
+    248045,
+    846,
+    198,
+    79503,
+    393,
+    18,
+    87,
+    61
+   ],
+   "pm_prompt_len": 51,
+   "runtime": {
+    "log": "logs137/acc_D93ref.log",
+    "vllm": "0.35.0",
+    "model_arg": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "revision": "None",
+    "quantization": "None",
+    "max_seq_len": "17408",
+    "mamba_ssm_cache_dtype_in_log": true,
+    "engine_line_found": true
+   },
+   "ids_source": "regenerated from items file + tokenizer dir (same builder as run131.py:114)"
+  },
+  {
+   "arm": "D93",
+   "side": "old",
+   "id": "mathtrain|algebra|1168",
+   "k": 0,
+   "n_in": 34,
+   "input_ids_sha256": "bb09aecf24710eaa8bb8fd403861efd0bfa6d646f6bed0a72f7672b0a1d55b1c",
+   "input_ids_head": [
+    248045,
+    846,
+    198,
+    79503,
+    56014,
+    813,
+    62,
+    23
+   ],
+   "pm_prompt_len": 34,
+   "runtime": {
+    "log": "logs12/p12acc_D93.log",
+    "vllm": "0.35.0",
+    "model_arg": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "revision": "None",
+    "quantization": "None",
+    "max_seq_len": "17408",
+    "mamba_ssm_cache_dtype_in_log": true,
+    "engine_line_found": true
+   },
+   "ids_source": "regenerated from items file + tokenizer dir (same builder as run131.py:114)"
+  },
+  {
+   "arm": "D93",
+   "side": "old",
+   "id": "mathtrain|algebra|770",
+   "k": 0,
+   "n_in": 51,
+   "input_ids_sha256": "8ef5e4159424cb297dbedc0a9861d3cd58dc68ad8ebcd882308553a0fe9b116f",
+   "input_ids_head": [
+    248045,
+    846,
+    198,
+    79503,
+    393,
+    18,
+    87,
+    61
+   ],
+   "pm_prompt_len": 51,
+   "runtime": {
+    "log": "logs12/p12acc_D93.log",
+    "vllm": "0.35.0",
+    "model_arg": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "revision": "None",
+    "quantization": "None",
+    "max_seq_len": "17408",
+    "mamba_ssm_cache_dtype_in_log": true,
+    "engine_line_found": true
+   },
+   "ids_source": "regenerated from items file + tokenizer dir (same builder as run131.py:114)"
+  },
+  {
+   "arm": "G93",
+   "side": "new",
+   "id": "mathtrain|algebra|1168",
+   "k": 0,
+   "n_in": 34,
+   "input_ids_sha256": "bb09aecf24710eaa8bb8fd403861efd0bfa6d646f6bed0a72f7672b0a1d55b1c",
+   "input_ids_head": [
+    248045,
+    846,
+    198,
+    79503,
+    56014,
+    813,
+    62,
+    23
+   ],
+   "pm_prompt_len": 34,
+   "runtime": {
+    "log": "logs137/acc_G93ref.log",
+    "vllm": "0.35.0",
+    "model_arg": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "revision": "None",
+    "quantization": "None",
+    "max_seq_len": "17408",
+    "mamba_ssm_cache_dtype_in_log": true,
+    "engine_line_found": true
+   },
+   "ids_source": "regenerated from items file + tokenizer dir (same builder as run131.py:114)"
+  },
+  {
+   "arm": "G93",
+   "side": "new",
+   "id": "mathtrain|algebra|770",
+   "k": 0,
+   "n_in": 51,
+   "input_ids_sha256": "8ef5e4159424cb297dbedc0a9861d3cd58dc68ad8ebcd882308553a0fe9b116f",
+   "input_ids_head": [
+    248045,
+    846,
+    198,
+    79503,
+    393,
+    18,
+    87,
+    61
+   ],
+   "pm_prompt_len": 51,
+   "runtime": {
+    "log": "logs137/acc_G93ref.log",
+    "vllm": "0.35.0",
+    "model_arg": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "revision": "None",
+    "quantization": "None",
+    "max_seq_len": "17408",
+    "mamba_ssm_cache_dtype_in_log": true,
+    "engine_line_found": true
+   },
+   "ids_source": "regenerated from items file + tokenizer dir (same builder as run131.py:114)"
+  },
+  {
+   "arm": "G93",
+   "side": "old",
+   "id": "mathtrain|algebra|1168",
+   "k": 0,
+   "n_in": 34,
+   "input_ids_sha256": "bb09aecf24710eaa8bb8fd403861efd0bfa6d646f6bed0a72f7672b0a1d55b1c",
+   "input_ids_head": [
+    248045,
+    846,
+    198,
+    79503,
+    56014,
+    813,
+    62,
+    23
+   ],
+   "pm_prompt_len": 34,
+   "runtime": {
+    "log": "logs12/p12acc_G93.log",
+    "vllm": "0.35.0",
+    "model_arg": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "revision": "None",
+    "quantization": "None",
+    "max_seq_len": "17408",
+    "mamba_ssm_cache_dtype_in_log": true,
+    "engine_line_found": true
+   },
+   "ids_source": "regenerated from items file + tokenizer dir (same builder as run131.py:114)"
+  },
+  {
+   "arm": "G93",
+   "side": "old",
+   "id": "mathtrain|algebra|770",
+   "k": 0,
+   "n_in": 51,
+   "input_ids_sha256": "8ef5e4159424cb297dbedc0a9861d3cd58dc68ad8ebcd882308553a0fe9b116f",
+   "input_ids_head": [
+    248045,
+    846,
+    198,
+    79503,
+    393,
+    18,
+    87,
+    61
+   ],
+   "pm_prompt_len": 51,
+   "runtime": {
+    "log": "logs12/p12acc_G93.log",
+    "vllm": "0.35.0",
+    "model_arg": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "revision": "None",
+    "quantization": "None",
+    "max_seq_len": "17408",
+    "mamba_ssm_cache_dtype_in_log": true,
+    "engine_line_found": true
+   },
+   "ids_source": "regenerated from items file + tokenizer dir (same builder as run131.py:114)"
+  }
+ ]
+}

@@ -13,6 +13,19 @@ p.add_argument('--nseeds', type=int, default=4); p.add_argument('--perunit', def
 A = p.parse_args()
 import sched121 as S
 ARENA = json.load(open(A.arena))
+# arena gate (launch_2 issue 2): refuse (exit 8, no verdict file) an arena record whose plan sha256 differs from the frozen plan files (code/frozen_plans.json), whose resident-layout check
+# (arena137.py: live state layout vs frozen plan) is missing or failed, or whose 2,048-token calibration / KV linear-slope check fails.
+FROZEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frozen_plans.json')))
+def arena_refuse(why): print('ARENA REFUSED: ' + why, file=sys.stderr); sys.exit(8)
+for _arm, _row in (('D93', 'K3D93'), ('G93', 'K3G93')):
+    _r = ARENA.get(_arm)
+    if not isinstance(_r, dict): arena_refuse(f'{_arm} missing')
+    if _r.get('arena_row') != _row: arena_refuse(f'{_arm}: arena_row {_r.get("arena_row")} != {_row}')
+    if _r.get('plan_sha256') != FROZEN[_arm]['sha256']: arena_refuse(f'{_arm}: plan sha256 {_r.get("plan_sha256")} != frozen {FROZEN[_arm]["sha256"]}')
+    if _r.get('plan_path') != FROZEN[_arm]['path']: arena_refuse(f'{_arm}: plan path differs')
+    if _r.get('resident_check_pass') is not True or not isinstance(_r.get('resident'), dict) or _r['resident'].get('pass') is not True or not _r['resident'].get('resident_layout_sha256'): arena_refuse(f'{_arm}: resident layout check missing or failed')
+    if _r.get('calib_tokens') != 2048 or _r.get('calib_tokens_requested') != 2048: arena_refuse(f'{_arm}: calibration tokens {_r.get("calib_tokens")} != 2048')
+    if _r.get('kv_slope_linear_check') is not True: arena_refuse(f'{_arm}: KV slope check failed')
 MODEL = json.load(open(A.reservation))['model']; EX = S.S118.SCR + S.S118.CONV
 def peakfn(args):
     kv, _, sb = args.split(); fx = int(sb) + EX; s = S.Sched(MODEL, kv, 'X', 1e9, fixed=fx)
@@ -46,7 +59,7 @@ qual = bool(ok) and pkD <= 96 and pkG >= pkD - 3
 complete = len(miss) == 0
 verdict = 'incomplete' if not complete else ('unconfirmed (memory)' if not qual else ('accept' if lo > 0 else ('defeat' if hi <= 0 else 'unconfirmed')))
 ledD = float(np.mean([x['ledger_peak'] for x in allrows(D)])) if ok else float('nan'); ledG = float(np.mean([x['ledger_peak'] for x in allrows(G)])) if ok else float('nan')
-rec = dict(registered_verdict_of_record='analyze137.py (prereg Verdict of record; scripts/score.py has no predictions block for E-0137)', n_items=len(ok), n_missing=len(miss), missing_ids=miss[:20], nseeds=A.nseeds, mean_diff_pt=est, se_boot=float(bs.std()), lower95_onesided=lo, upper95_onesided=hi, peak_D_MB=pkD, peak_G_MB=pkG, gating_peak_D_MB=pkD, gating_peak_G_MB=pkG, ledger_peak_D_MB=ledD, ledger_peak_G_MB=ledG, gating_minus_ledger_D_MB=pkD - ledD, gating_minus_ledger_G_MB=pkG - ledG, arena_plan_sha256=dict(D=ARENA['D93']['plan_sha256'], G=ARENA['G93']['plan_sha256']), arena_file=os.path.abspath(A.arena),
+rec = dict(registered_verdict_of_record='analyze137.py (prereg Verdict of record; scripts/score.py has no predictions block for E-0137)', n_items=len(ok), n_missing=len(miss), missing_ids=miss[:20], nseeds=A.nseeds, mean_diff_pt=est, se_boot=float(bs.std()), lower95_onesided=lo, upper95_onesided=hi, peak_D_MB=pkD, peak_G_MB=pkG, gating_peak_D_MB=pkD, gating_peak_G_MB=pkG, ledger_peak_D_MB=ledD, ledger_peak_G_MB=ledG, gating_minus_ledger_D_MB=pkD - ledD, gating_minus_ledger_G_MB=pkG - ledG, arena_plan_sha256=dict(D=ARENA['D93']['plan_sha256'], G=ARENA['G93']['plan_sha256']), arena_resident_layout_sha256=dict(D=ARENA['D93']['resident_layout_sha256'], G=ARENA['G93']['resident_layout_sha256']), arena_gate='plan sha256 == frozen, resident check pass, calib 2048, KV slope ok', arena_file=os.path.abspath(A.arena),
            gate_D_le_96=bool(pkD <= 96), gate_G_ge_D_minus_3=bool(pkG >= pkD - 3),
            memory_qualifies=qual, verdict=verdict, per_stratum={}, per_arm={})
 for b in bins:

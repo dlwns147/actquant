@@ -20,6 +20,11 @@
   "D": "1f55d24c6f0ad7ab993d4ac136bc8ea3500615e6e50aa951d8593034dec8dd7b",
   "G": "8bfdfe8bc9d7b293310919db288ee887e0502841e17c8470913dae9efdd99364"
  },
+ "arena_resident_layout_sha256": {
+  "D": "5d68e61fa548004f35a583a152dad071707b691d944914e0b16b49ae2b350965",
+  "G": "612ff7d2a04493fd2ea68b3e1c1ae7c5968f74b212c60cdd83b2ee7e16f0e94a"
+ },
+ "arena_gate": "plan sha256 == frozen, resident check pass, calib 2048, KV slope ok",
  "arena_file": "/SSD/actquant_rloop/E-0132/cases137/arena_a_accept.json",
  "gate_D_le_96": true,
  "gate_G_ge_D_minus_3": true,

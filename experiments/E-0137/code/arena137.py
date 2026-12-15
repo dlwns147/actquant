@@ -69,6 +69,33 @@ if row in PL:
     for _l, (_b, _w) in _pl.items():
         for _x in _b.tolist(): hist[int(_x)] = hist.get(int(_x), 0) + 1
     rec['plan_head_bits_hist'] = hist; rec['plan_path_loaded_by_engine'] = EY.SPLAN
+# RESIDENT layout check (launch_2 issue 2): the per-head bit widths and byte counts are read from the LIVE state object (st.lay[j].heads = (bits, code off, aux off, code bytes, aux elems))
+# and from the shapes of the live slice tensors (sl.state['S'][j]), then compared with the frozen plan; the plan file is read only to give the reference per-layer bit lists.
+fails = []; res = dict(kind='dense fp32 (no plan)' if st is None else str(rec['state_kind']))
+if st is not None and row in PL:
+    lay = getattr(st, 'lay', None)
+    if not lay: fails.append('live state has no .lay (resident layout not inspectable)')
+    else:
+        keys = sorted(lay); live = [[int(h[0]) for h in lay[j].heads] for j in keys]; res['n_layers_live'] = len(keys)
+        pbits = [[int(x) for x in _pl[k][0].tolist()] for k in sorted(_pl)]
+        if live != pbits: fails.append('live per-head bits differ from the frozen plan (layer/head order)')
+        lh = {}
+        for L in live:
+            for b in L: lh[b] = lh.get(b, 0) + 1
+        res['resident_head_bits_hist'] = {str(k): v for k, v in sorted(lh.items())}
+        if {int(k): v for k, v in lh.items()} != rec['plan_head_bits_hist']: fails.append('resident bits histogram != plan histogram')
+        Sd = sl.state['S']; per = []
+        for n_, j in enumerate(keys):
+            hs = lay[j].heads; nb = sum(int(h[3]) for h in hs); na = sum(int(h[4]) for h in hs); d = Sd[j] if isinstance(Sd, dict) else Sd[n_]
+            cb, ab = int(d['codes'].shape[-1]) * d['codes'].element_size(), int(d['aux'].shape[-1])
+            if int(d['codes'].shape[-1]) != nb or ab != na or d['codes'].dtype != torch.uint8 or d['aux'].dtype != torch.float16: fails.append(f'layer {j}: live tensor shape/dtype != layout bytes (codes {tuple(d["codes"].shape)} vs {nb}, aux {tuple(d["aux"].shape)} vs {na})')
+            per.append([[int(x) for x in h] for h in hs])
+        res['resident_state_row_bytes'] = int(sum(int(d['codes'].shape[-1]) + 2 * int(d['aux'].shape[-1]) for d in (Sd.values() if isinstance(Sd, dict) else Sd)))
+        res['resident_layout_sha256'] = hashlib.sha256(json.dumps(per).encode()).hexdigest()
+elif st is None: res['note'] = 'dense fp32 recurrent state, no plan'
+else: fails.append('plan row but no plan loaded')
+if rec['n_in'] + rec['n_gen_forced'] != 2048: fails.append('calibration length != 2048')
+res['fails'] = fails; res['pass'] = not fails; rec['resident'] = res; rec['resident_check_pass'] = not fails; rec['resident_layout_sha256'] = res.get('resident_layout_sha256')
 del sl; gc.collect()
 rec['kv_bytes_by_tcap'] = {str(T): int(P.seq_bytes(eng, T)) for T in (1024, 2048, 3072, 4096, 8192, 12288, 16384, 17408)}
 rec['kv_bytes_per_token'] = (rec['kv_bytes_by_tcap']['16384'] - rec['kv_bytes_by_tcap']['2048']) / (16384 - 2048)

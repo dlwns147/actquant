@@ -93,6 +93,24 @@
   "2": 7
  },
  "plan_path_loaded_by_engine": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+ "resident": {
+  "kind": "S2_GGA_PW",
+  "n_layers_live": 24,
+  "resident_head_bits_hist": {
+   "2": 7,
+   "4": 37,
+   "6": 95,
+   "8": 281,
+   "16": 328,
+   "32": 20
+  },
+  "resident_state_row_bytes": 18382080,
+  "resident_layout_sha256": "5d68e61fa548004f35a583a152dad071707b691d944914e0b16b49ae2b350965",
+  "fails": [],
+  "pass": true
+ },
+ "resident_check_pass": true,
+ "resident_layout_sha256": "5d68e61fa548004f35a583a152dad071707b691d944914e0b16b49ae2b350965",
  "kv_bytes_by_tcap": {
   "1024": 15204352,
   "2048": 22020096,
@@ -110,7 +128,7 @@
  "alloc_after_run": 13503023616,
  "peak_run": 13534824448,
  "n_gen": 1997,
- "wall": 34.50088024139404,
+ "wall": 92.0015196800232,
  "engine_conf": "{'t': {'ATT': 'tc', 'HOST': True, 'MF': 32, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False, 'x': {'on': True, 'one': True, 'nw': 4}, 'y': {'on': True, 'nw': 4, 'fq': 0, 'fd': 0, 'one': 0, 'splan': '/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt', 's': 1, 'rc': 0, 'dx': 0, 'wp': 0, 'nwc': {}, 'auto': {'file': '/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json', 'key': 'auto_max', 'per': {2: {'fq': 1, 'fd': 1, 'nw': 2}, 4: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 6: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 4}, 8",
  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
  "attn_impl": "sdpa"

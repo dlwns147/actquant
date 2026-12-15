@@ -67,3 +67,8 @@ Where the project stands: we are trying to show that, on a hybrid model (Qwen3.5
 - E-0125 p1 (unaudited): in-place fast state path doubles S20/S30 throughput (≈2.0-2.4K tok/s), JSD equal, but accuracy −1.9 (±1.5-2.3) vs old path, cause open.
 - E-0126 p3: packed engine K2S5 4.9-5.2K tok/s, joint JK128L16 3.9-4.5K — below the 6K D3 target.
 - Gates: batch 0145 (math model) 0 adopted (K1 propagation-cost DP blocked by missing same-split static control; model term kept as E-0128 p3c fact probe). Batch 0400: K1 (compress running state under pool pressure) -> First test E-0130 running; K2 (state-codec-conditioned KV demotion) retired by E-0131: schedules are deterministic, 0 decision points with two legal state writes.
+
+## Digest 12-16 02:3x (for an outsider)
+- PM-KVQ comparison now at 4 seeds: our method D (3-bit KV + per-head optimized recurrent-state bytes) beats PM-KVQ-style progressive KV + rule-based state by +6.0±1.7 pt (82 MB) and +9.4±2.0 pt (93 MB) on 120 MATH items. Dev data, not reviewed.
+- A design flaw was found in the earlier "mixed-precision KV loses to uniform 3-bit KV" result: the mixed plan also cut the state budget by half, so the two effects were mixed together. A clean test (same state plan, same KV bytes, only the KV bit layout differs) is running (E-0128 p22, result ~04:00).
+- The confirmatory test E-0137 (240 new MATH items, D vs rule-based state at the same bytes) has a locked plan; its memory gate now uses measured engine memory. Two code-fix rounds addressed the pre-launch checker; a third check is running.

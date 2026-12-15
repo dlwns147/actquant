@@ -59,6 +59,14 @@
  "recurrent_state_fp32_bytes_per_row_if_dense": 50331648,
  "state_dtype": "fp32",
  "arena_bytes_2048": 73924752.0,
+ "resident": {
+  "kind": "dense fp32 (no plan)",
+  "note": "dense fp32 recurrent state, no plan",
+  "fails": [],
+  "pass": true
+ },
+ "resident_check_pass": true,
+ "resident_layout_sha256": null,
  "kv_bytes_by_tcap": {
   "1024": 15204352,
   "2048": 22020096,
@@ -76,7 +84,7 @@
  "alloc_after_run": 13515629056,
  "peak_run": 13547429888,
  "n_gen": 1997,
- "wall": 29.64064383506775,
+ "wall": 29.556665897369385,
  "engine_conf": "{'t': {'ATT': 'tc', 'HOST': True, 'MF': 32, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False, 'x': {'on': True, 'one': True, 'nw': 4}, 'y': {'on': True, 'nw': 4, 'fq': 0, 'fd': 0, 'one': 0, 'splan': '', 's': 1, 'rc': 0, 'dx': 0, 'wp': 0, 'nwc': {}, 'auto': {'file': '/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json', 'key': 'auto_max', 'per': {2: {'fq': 1, 'fd': 1, 'nw': 2}, 4: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 6: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 4}, 8: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 1",
  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
  "attn_impl": "sdpa"

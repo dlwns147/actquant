@@ -1,206 +1,391 @@
-[
- {
-  "arm": "D93",
-  "id": "mathtrain|algebra|1168",
-  "k": 0,
-  "gold": "\\frac{1}{3}",
-  "n_in": [
-   34,
-   34
-  ],
-  "n_gen": [
-   1263,
-   1115
-  ],
-  "value": [
-   1.0,
-   1.0
-  ],
-  "hit_cap": [
-   false,
-   false
-  ],
-  "same_tokens": false,
-  "common_prefix_tokens": 265,
-  "answer_tail_new": "$$\n\nBoth methods yield the same result.\n\n\\boxed{\\frac{1}{3}}",
-  "answer_tail_old": "} $$\n\nThus, the value is $\\frac{1}{3}$.\n\n\\boxed{\\frac{1}{3}}",
-  "state_bytes_arg": 20004192,
-  "meta_new": {
-   "kv": "K3",
-   "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
-   "fq": true,
-   "engine": "v125-fq",
-   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "finish": "stop",
-   "prompt_len": 34,
-   "cap": 16384,
-   "M": 0,
-   "T": []
+{
+ "pairs": [
+  {
+   "inputs": {
+    "new_sha256": "bb09aecf24710eaa8bb8fd403861efd0bfa6d646f6bed0a72f7672b0a1d55b1c",
+    "old_sha256": "bb09aecf24710eaa8bb8fd403861efd0bfa6d646f6bed0a72f7672b0a1d55b1c",
+    "same": true,
+    "n_in": [
+     34,
+     34
+    ],
+    "prompt_len_in_rows": [
+     34,
+     34
+    ],
+    "dtype": [
+     "torch.bfloat16",
+     "torch.bfloat16"
+    ],
+    "kv_cache_dtype": [
+     "auto",
+     "auto"
+    ],
+    "model_arg": [
+     "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+     "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16"
+    ],
+    "revision": [
+     "None",
+     "None"
+    ],
+    "vllm": [
+     "0.35.0",
+     "0.35.0"
+    ],
+    "engine_line_found": [
+     true,
+     true
+    ]
+   },
+   "pair_inputs_ok": true,
+   "checkpoint_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+   "checkpoint_index_sha256": "76407b29346b197c195d956860e11921c59f0c9e3f479030a2411c5cbf10a2b5",
+   "arm": "D93",
+   "id": "mathtrain|algebra|1168",
+   "k": 0,
+   "gold": "\\frac{1}{3}",
+   "n_in": [
+    34,
+    34
+   ],
+   "n_gen": [
+    1263,
+    1115
+   ],
+   "value": [
+    1.0,
+    1.0
+   ],
+   "hit_cap": [
+    false,
+    false
+   ],
+   "same_tokens": false,
+   "common_prefix_tokens": 265,
+   "answer_tail_new": "$$\n\nBoth methods yield the same result.\n\n\\boxed{\\frac{1}{3}}",
+   "answer_tail_old": "} $$\n\nThus, the value is $\\frac{1}{3}$.\n\n\\boxed{\\frac{1}{3}}",
+   "state_bytes_arg": 20004192,
+   "meta_new": {
+    "kv": "K3",
+    "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+    "fq": true,
+    "engine": "v125-fq",
+    "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "finish": "stop",
+    "prompt_len": 34,
+    "cap": 16384,
+    "M": 0,
+    "T": []
+   },
+   "meta_old": {
+    "kv": "K3",
+    "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+    "fq": true,
+    "engine": "v125-fq",
+    "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "finish": "stop",
+    "prompt_len": 34,
+    "cap": 16384,
+    "M": 0,
+    "T": []
+   }
   },
-  "meta_old": {
-   "kv": "K3",
-   "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
-   "fq": true,
-   "engine": "v125-fq",
-   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "finish": "stop",
-   "prompt_len": 34,
-   "cap": 16384,
-   "M": 0,
-   "T": []
+  {
+   "inputs": {
+    "new_sha256": "8ef5e4159424cb297dbedc0a9861d3cd58dc68ad8ebcd882308553a0fe9b116f",
+    "old_sha256": "8ef5e4159424cb297dbedc0a9861d3cd58dc68ad8ebcd882308553a0fe9b116f",
+    "same": true,
+    "n_in": [
+     51,
+     51
+    ],
+    "prompt_len_in_rows": [
+     51,
+     51
+    ],
+    "dtype": [
+     "torch.bfloat16",
+     "torch.bfloat16"
+    ],
+    "kv_cache_dtype": [
+     "auto",
+     "auto"
+    ],
+    "model_arg": [
+     "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+     "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16"
+    ],
+    "revision": [
+     "None",
+     "None"
+    ],
+    "vllm": [
+     "0.35.0",
+     "0.35.0"
+    ],
+    "engine_line_found": [
+     true,
+     true
+    ]
+   },
+   "pair_inputs_ok": true,
+   "checkpoint_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+   "checkpoint_index_sha256": "76407b29346b197c195d956860e11921c59f0c9e3f479030a2411c5cbf10a2b5",
+   "arm": "D93",
+   "id": "mathtrain|algebra|770",
+   "k": 0,
+   "gold": "60",
+   "n_in": [
+    51,
+    51
+   ],
+   "n_gen": [
+    1112,
+    1069
+   ],
+   "value": [
+    1.0,
+    1.0
+   ],
+   "hit_cap": [
+    false,
+    false
+   ],
+   "same_tokens": false,
+   "common_prefix_tokens": 135,
+   "answer_tail_new": " + 36 = 60$$\n\nThe value of the expression is 60.\n\n\\boxed{60}",
+   "answer_tail_old": "= 60$$\n\nThus, the value of the expression is 60.\n\n\\boxed{60}",
+   "state_bytes_arg": 20004192,
+   "meta_new": {
+    "kv": "K3",
+    "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+    "fq": true,
+    "engine": "v125-fq",
+    "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "finish": "stop",
+    "prompt_len": 51,
+    "cap": 16384,
+    "M": 0,
+    "T": []
+   },
+   "meta_old": {
+    "kv": "K3",
+    "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+    "fq": true,
+    "engine": "v125-fq",
+    "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "finish": "stop",
+    "prompt_len": 51,
+    "cap": 16384,
+    "M": 0,
+    "T": []
+   }
+  },
+  {
+   "inputs": {
+    "new_sha256": "bb09aecf24710eaa8bb8fd403861efd0bfa6d646f6bed0a72f7672b0a1d55b1c",
+    "old_sha256": "bb09aecf24710eaa8bb8fd403861efd0bfa6d646f6bed0a72f7672b0a1d55b1c",
+    "same": true,
+    "n_in": [
+     34,
+     34
+    ],
+    "prompt_len_in_rows": [
+     34,
+     34
+    ],
+    "dtype": [
+     "torch.bfloat16",
+     "torch.bfloat16"
+    ],
+    "kv_cache_dtype": [
+     "auto",
+     "auto"
+    ],
+    "model_arg": [
+     "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+     "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16"
+    ],
+    "revision": [
+     "None",
+     "None"
+    ],
+    "vllm": [
+     "0.35.0",
+     "0.35.0"
+    ],
+    "engine_line_found": [
+     true,
+     true
+    ]
+   },
+   "pair_inputs_ok": true,
+   "checkpoint_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+   "checkpoint_index_sha256": "76407b29346b197c195d956860e11921c59f0c9e3f479030a2411c5cbf10a2b5",
+   "arm": "G93",
+   "id": "mathtrain|algebra|1168",
+   "k": 0,
+   "gold": "\\frac{1}{3}",
+   "n_in": [
+    34,
+    34
+   ],
+   "n_gen": [
+    1613,
+    1819
+   ],
+   "value": [
+    1.0,
+    1.0
+   ],
+   "hit_cap": [
+    false,
+    false
+   ],
+   "same_tokens": false,
+   "common_prefix_tokens": 265,
+   "answer_tail_new": "$$\n\nBoth methods yield the same result.\n\n\\boxed{\\frac{1}{3}}",
+   "answer_tail_old": "= \\frac{\\ln 2}{3 \\ln 2} = \\frac{1}{3}$$\n\n\\boxed{\\frac{1}{3}}",
+   "state_bytes_arg": 19998304,
+   "meta_new": {
+    "kv": "K3",
+    "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+    "fq": true,
+    "engine": "v125-fq",
+    "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "finish": "stop",
+    "prompt_len": 34,
+    "cap": 16384,
+    "M": 0,
+    "T": []
+   },
+   "meta_old": {
+    "kv": "K3",
+    "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+    "fq": true,
+    "engine": "v125-fq",
+    "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "finish": "stop",
+    "prompt_len": 34,
+    "cap": 16384,
+    "M": 0,
+    "T": []
+   }
+  },
+  {
+   "inputs": {
+    "new_sha256": "8ef5e4159424cb297dbedc0a9861d3cd58dc68ad8ebcd882308553a0fe9b116f",
+    "old_sha256": "8ef5e4159424cb297dbedc0a9861d3cd58dc68ad8ebcd882308553a0fe9b116f",
+    "same": true,
+    "n_in": [
+     51,
+     51
+    ],
+    "prompt_len_in_rows": [
+     51,
+     51
+    ],
+    "dtype": [
+     "torch.bfloat16",
+     "torch.bfloat16"
+    ],
+    "kv_cache_dtype": [
+     "auto",
+     "auto"
+    ],
+    "model_arg": [
+     "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+     "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16"
+    ],
+    "revision": [
+     "None",
+     "None"
+    ],
+    "vllm": [
+     "0.35.0",
+     "0.35.0"
+    ],
+    "engine_line_found": [
+     true,
+     true
+    ]
+   },
+   "pair_inputs_ok": true,
+   "checkpoint_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+   "checkpoint_index_sha256": "76407b29346b197c195d956860e11921c59f0c9e3f479030a2411c5cbf10a2b5",
+   "arm": "G93",
+   "id": "mathtrain|algebra|770",
+   "k": 0,
+   "gold": "60",
+   "n_in": [
+    51,
+    51
+   ],
+   "n_gen": [
+    1007,
+    668
+   ],
+   "value": [
+    1.0,
+    1.0
+   ],
+   "hit_cap": [
+    false,
+    false
+   ],
+   "same_tokens": false,
+   "common_prefix_tokens": 97,
+   "answer_tail_new": " 36 = 60$$\n\nThe value of the expression is $60$.\n\n\\boxed{60}",
+   "answer_tail_old": "\n    $$24 + 36 = 60$$\n\nThe final result is $60$.\n\n\\boxed{60}",
+   "state_bytes_arg": 19998304,
+   "meta_new": {
+    "kv": "K3",
+    "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+    "fq": true,
+    "engine": "v125-fq",
+    "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "finish": "stop",
+    "prompt_len": 51,
+    "cap": 16384,
+    "M": 0,
+    "T": []
+   },
+   "meta_old": {
+    "kv": "K3",
+    "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+    "fq": true,
+    "engine": "v125-fq",
+    "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "finish": "stop",
+    "prompt_len": 51,
+    "cap": 16384,
+    "M": 0,
+    "T": []
+   }
   }
+ ],
+ "checkpoint": {
+  "path": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16",
+  "realpath": "/SSD/huggingface/actquant/q35_4b_w4awqclipstd_bf16",
+  "config_json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+  "safetensors_index": "76407b29346b197c195d956860e11921c59f0c9e3f479030a2411c5cbf10a2b5",
+  "tokenizer_json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "chat_template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+  "shards": {
+   "model.safetensors-00001-of-00002.safetensors": {
+    "bytes": 5329398720,
+    "mtime": 1797089280
+   },
+   "model.safetensors-00002-of-00002.safetensors": {
+    "bytes": 3990429440,
+    "mtime": 1797089283
+   }
+  },
+  "e98_export": "{\n \"src\": \"/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B\",\n \"w4\": \"/SSD/huggingface/actquant_E-0095/qweights/q35_4b/w4-awqclipstd/w4.safetensors\",\n \"w4_sha16_first16MiB\": \"e20db73a51ecf59f\",\n \"replaced\": 200,\n \"kept\": 538\n}"
  },
- {
-  "arm": "D93",
-  "id": "mathtrain|algebra|770",
-  "k": 0,
-  "gold": "60",
-  "n_in": [
-   51,
-   51
-  ],
-  "n_gen": [
-   1112,
-   1069
-  ],
-  "value": [
-   1.0,
-   1.0
-  ],
-  "hit_cap": [
-   false,
-   false
-  ],
-  "same_tokens": false,
-  "common_prefix_tokens": 135,
-  "answer_tail_new": " + 36 = 60$$\n\nThe value of the expression is 60.\n\n\\boxed{60}",
-  "answer_tail_old": "= 60$$\n\nThus, the value of the expression is 60.\n\n\\boxed{60}",
-  "state_bytes_arg": 20004192,
-  "meta_new": {
-   "kv": "K3",
-   "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
-   "fq": true,
-   "engine": "v125-fq",
-   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "finish": "stop",
-   "prompt_len": 51,
-   "cap": 16384,
-   "M": 0,
-   "T": []
-  },
-  "meta_old": {
-   "kv": "K3",
-   "s32": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
-   "fq": true,
-   "engine": "v125-fq",
-   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "finish": "stop",
-   "prompt_len": 51,
-   "cap": 16384,
-   "M": 0,
-   "T": []
-  }
- },
- {
-  "arm": "G93",
-  "id": "mathtrain|algebra|1168",
-  "k": 0,
-  "gold": "\\frac{1}{3}",
-  "n_in": [
-   34,
-   34
-  ],
-  "n_gen": [
-   1613,
-   1819
-  ],
-  "value": [
-   1.0,
-   1.0
-  ],
-  "hit_cap": [
-   false,
-   false
-  ],
-  "same_tokens": false,
-  "common_prefix_tokens": 265,
-  "answer_tail_new": "$$\n\nBoth methods yield the same result.\n\n\\boxed{\\frac{1}{3}}",
-  "answer_tail_old": "= \\frac{\\ln 2}{3 \\ln 2} = \\frac{1}{3}$$\n\n\\boxed{\\frac{1}{3}}",
-  "state_bytes_arg": 19998304,
-  "meta_new": {
-   "kv": "K3",
-   "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
-   "fq": true,
-   "engine": "v125-fq",
-   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "finish": "stop",
-   "prompt_len": 34,
-   "cap": 16384,
-   "M": 0,
-   "T": []
-  },
-  "meta_old": {
-   "kv": "K3",
-   "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
-   "fq": true,
-   "engine": "v125-fq",
-   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "finish": "stop",
-   "prompt_len": 34,
-   "cap": 16384,
-   "M": 0,
-   "T": []
-  }
- },
- {
-  "arm": "G93",
-  "id": "mathtrain|algebra|770",
-  "k": 0,
-  "gold": "60",
-  "n_in": [
-   51,
-   51
-  ],
-  "n_gen": [
-   1007,
-   668
-  ],
-  "value": [
-   1.0,
-   1.0
-  ],
-  "hit_cap": [
-   false,
-   false
-  ],
-  "same_tokens": false,
-  "common_prefix_tokens": 97,
-  "answer_tail_new": " 36 = 60$$\n\nThe value of the expression is $60$.\n\n\\boxed{60}",
-  "answer_tail_old": "\n    $$24 + 36 = 60$$\n\nThe final result is $60$.\n\n\\boxed{60}",
-  "state_bytes_arg": 19998304,
-  "meta_new": {
-   "kv": "K3",
-   "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
-   "fq": true,
-   "engine": "v125-fq",
-   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "finish": "stop",
-   "prompt_len": 51,
-   "cap": 16384,
-   "M": 0,
-   "T": []
-  },
-  "meta_old": {
-   "kv": "K3",
-   "s32": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
-   "fq": true,
-   "engine": "v125-fq",
-   "ran_on": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "finish": "stop",
-   "prompt_len": 51,
-   "cap": 16384,
-   "M": 0,
-   "T": []
-  }
- }
-]
+ "run131_py_sha256": "8705aaf1b3715f2fc15cfc9d98ab1a4a3aba698225b5f2c78fbd0e5339a71cab",
+ "run131_py_mtime": 1797328171,
+ "inputs_all_ok": true,
+ "bad_pairs": []
+}

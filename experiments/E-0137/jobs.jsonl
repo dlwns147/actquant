@@ -38,3 +38,8 @@
 {"run_id": "E-0137-smoke3-D93sm", "where": "gs15:5", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0137/smoke_D93sm.log", "end_file": "/SSD/actquant_rloop/E-0137/smoke_D93sm.log", "cmd": "code/smoke.sh gpu", "code_rev": "fb6041d7", "status": "running", "host": "gs15", "eta": "2026-12-16T02:09"}
 {"run_id": "E-0137-smoke3-G93sm", "where": "gs15:7", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0137/smoke_G93sm.log", "end_file": "/SSD/actquant_rloop/E-0137/smoke_G93sm.log", "cmd": "code/smoke.sh gpu", "code_rev": "fb6041d7", "status": "running", "host": "gs15", "eta": "2026-12-16T02:09"}
 {"exp": "E-0137", "event": "release", "lanes": "gs15:0, gs15:1, gs15:2, gs15:5, gs15:7", "call": "exec_2", "at": "2026-12-16T01:59"}
+{"run_id": "E-0137-smoke-fix2", "where": "gs15:0,1,2,5,7", "gpus": 5, "gpu_ids": "0,1,2,5,7", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0137/smoke_*.log", "cmd": "bash code/smoke.sh gpu", "code_rev": "fb6041d7+wt", "status": "running", "host": "gs15", "eta": "2026-12-16T+15min"}
+{"run_id": "E-0137-smoke-fix2b", "where": "gs15:0,1,2,5,7", "gpus": 5, "gpu_ids": "0,1,2,5,7", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0137/smoke_*.log", "cmd": "bash code/smoke.sh gpu (rerun after arena137 fix)", "code_rev": "fb6041d7+wt", "status": "running", "host": "gs15", "eta": "+10min"}
+{"run_id": "E-0137-smoke-fix2b", "status": "done", "rc": 0, "start": 1797354816, "end": 1797355020}
+{"exp": "E-0137", "event": "release", "lanes": "gs15:0, gs15:1, gs15:2, gs15:5, gs15:7", "call": "exec_3", "at": "2026-12-16T02:17"}
+{"run_id": "E-0137-smoke-fix2", "status": "done", "note": "superseded by smoke-fix2b (rerun after arena137 fix)"}
