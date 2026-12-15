@@ -3,3 +3,5 @@
 {"run_id": "E-0132-p2", "exp": "E-0132", "event": "end", "status": "done", "note": "p2: LS20 rows, eviction loss c, p2u verdict; total ~1.1 GPU-h"}
 {"run_id": "E-0132-p2-smoke", "event": "end", "status": "done", "rc": 0, "note": "PI: end line with status"}
 {"run_id": "E-0132-p2-LS20", "event": "end", "status": "done", "rc": 0, "note": "PI: end line with status"}
+{"run_id": "E-0132-p3", "exp": "E-0132", "event": "launch", "launched": "2026-12-15T11:20:00+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 5, "gpu_ids": "0,1,2,4,5", "gpu_type": "RTX PRO 6000", "note": "18-job queue queue_p3.txt, own log jobs3_gs15.jsonl"}
+{"run_id": "E-0132-p3", "event": "eta", "eta": "2026-12-15T13:30", "note": "~2.6 GPU-h over 5 GPUs incl. long-tail items"}
