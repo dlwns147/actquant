@@ -14,6 +14,7 @@ Updated: 2026-12-16 00:3x KST (previous: archive/RESEARCH.pre1216_0030.md)
 - ZebraLogic 4 seeds (01:3x): D − G +3.5±1.7 / +2.6±1.9 (cell), D93 = KIVI K3 fp32. Caution: E-0136 A plans at 12/15 MB tie/lose to G (−1.0±1.7, −3.8±1.6): the win is plan-builder/budget dependent (p12 DK plans win at 9 and 20 MB).
 - Engine: E-0126 p11 PASS — packed engine = vLLM accuracy (max 1.3 SE), but only 1.2-1.4x faster for 120-item runs (no refill).
 - Study design (D-126): no eviction / no hard cap, trend curves vs mean peak memory; proxy chunked JSD vs original bf16 teacher; MATH p12 items (fresh120_p12) + p11 fresh120 as second set.
+- CAUTION (03:1x, p23): at K3, G accuracy vs state bytes is non-monotone (72.3 / 77.1 / 76.2 / 74.2 at 9 / 12 / 15 / 20 MB) while D is ~flat (75.8 / 77.3 / 75.8 / 78.8); D − G at 12 / 15 MB = +0.2±1.5 / −0.4±1.9. D's wins sit on G's dips; vs the best G at <= equal memory D93 is ~+1.7 (noise). E-0137 (D93 vs G20) held: comparator to be revised before data.
 - Running:
   - E-0128 p21 done: D − PM-KVQ+GGA state 4 seeds +6.0±1.7 (82) / +9.4±2.0 (93).
   - E-0137 (LOCKED 02:0x, Codex author, Sonnet reviews 1-2 + fix check): stage 1 = D93 vs K3 + GGA+PW-rule state (same bytes), 240 new MATH items x 4 seeds, one-sided 95% bound; scope = state-allocation contest at K3, 93 MB. revision 3 relocked (packed-arena memory gate); exec_4 ready; launch recheck 3 running; then launch on gs15 0,1,2,4,5,7.
