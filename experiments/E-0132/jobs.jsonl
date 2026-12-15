@@ -14,3 +14,6 @@
 {"run_id": "E-0132-p5", "exp": "E-0132", "event": "launch", "launched": "2026-12-15T12:36:25+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 3, "gpu_ids": "2,4,5", "gpu_type": "RTX PRO 6000", "note": "8-job queue (K3-S20/S30/fp32/ALL16 x 96/128 MB; 120 fresh zebra items x seeds 0,1, cap 16384), 3 workers, smoke passed"}
 {"run_id": "E-0132-p5-smoke", "event": "end", "status": "done", "rc": 0}
 {"run_id": "E-0132-p5", "event": "eta", "eta": "2026-12-15T15:00", "note": "ZebraLogic 8 arm x cap jobs on gs15 2/4/5"}
+{"run_id": "E-0132-p6-smoke", "exp": "E-0132", "event": "launch", "launched": "2026-12-15T13:36:25+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "0", "note": "p6 smoke: 2 items cap 1024, BF16S30 + K3FP uncapped"}
+{"run_id": "E-0132-p6", "exp": "E-0132", "event": "launch", "launched": "2026-12-15T13:36:37+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "RTX PRO 6000", "note": "8 jobs: uncapped fresh120 x seeds 0,1 cap 16384: bf16KV+fp32, bf16KV+S30, K3+fp32, K3+S30; smoke passed"}
+{"run_id": "E-0132-p6-g5", "exp": "E-0132", "event": "launch", "launched": "2026-12-15T14:01:00+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTX PRO 6000", "note": "PI: 3rd claim-queue worker for p6 (K3S30 k1/k0) on idle GPU 5"}
