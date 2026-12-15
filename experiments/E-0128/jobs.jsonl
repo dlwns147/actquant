@@ -372,3 +372,10 @@
 {"run_id": "E-0128-p14-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:15"}
 {"run_id": "E-0128-p13-g7b", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797341126, "where": "gs15 aqrl_main GPU 7", "note": "PI: G6k3 (second tag of p13-g7, still running)"}
 {"run_id": "E-0128-p13-g7b", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:50"}
+{"run_id": "E-0128-p14-g1", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797342879, "by": "PI"}
+{"run_id": "E-0128-p14-g4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797342879, "by": "PI"}
+{"run_id": "E-0128-p13-g7b", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797342879, "by": "PI"}
+{"run_id": "E-0128-p15-g1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797342879, "where": "gs15 aqrl_main GPU 1", "note": "PI: D82f = K3 + our DP state on the p11 fresh120 items seeds 0,1, paired with p11 K3G9/K3G20/KF3 (second item set)"}
+{"run_id": "E-0128-p15-g1", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:15"}
+{"run_id": "E-0128-p15-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797342879, "where": "gs15 aqrl_main GPU 4", "note": "PI: D93f = K3 + our DP state on the p11 fresh120 items seeds 0,1, paired with p11 K3G9/K3G20/KF3 (second item set)"}
+{"run_id": "E-0128-p15-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:15"}
