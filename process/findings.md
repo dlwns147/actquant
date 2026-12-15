@@ -83,3 +83,6 @@ For an outsider: we pick how many bits each piece of the model's runtime memory 
 
 ## 12-16 07:3x digest
 For an outsider: a state plan built from short-text damage scores lost ~4 points to an older gradient-based plan, but the two also differ in granularity (groups of 8 heads vs single heads), so the cause is not yet known. Running now: (A) does the best split of memory between KV cache and recurrent state change with answer length, on 240 fresh MATH items; (B) does damage measured on the model's own generated answers rank state plans the way accuracy does. One process slip: an exploratory run briefly used the held-out item set of a pre-registered test; those items are now dev items and that test will redraw.
+
+## 12-16 08:3x digest
+For an outsider: on the same training-like text, the memory plan chosen by our damage score really does change the model's next-word predictions less, yet it answers ~4 points fewer math problems. So for deciding which recurrent-state heads get more bits, this damage score points the wrong way. A test now separates whether the score type or the coarser grouping of heads is to blame; a length test of the KV-vs-state split runs alongside.
