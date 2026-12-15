@@ -256,3 +256,21 @@
 {"run_id": "E-0128-p9acc-w4", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, pu_*.jsonl in results/p9/acc9"}
 {"run_id": "E-0128-p9acc-w5", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, pu_*.jsonl in results/p9/acc9"}
 {"run_id": "E-0128-p9acc-w7", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, pu_*.jsonl in results/p9/acc9"}
+{"run_id": "E-0128-p10-a", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "p10jsd.sh 0 a: strided130 chunked JSD sub40, teacher orig bf16; PK+JS9+JS15 x 9 caps", "eta": "~25 min"}
+{"run_id": "E-0128-p10-b", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 1 (docker exec aqrl_main)", "cmd": "p10jsd.sh 1 b: strided130 chunked JSD sub40, teacher orig bf16; JS20/30/40 x 9 caps", "eta": "~25 min"}
+{"run_id": "E-0128-p10-c", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2 (docker exec aqrl_main)", "cmd": "p10jsd.sh 2 c: strided130 chunked JSD sub40, teacher orig bf16; JG9/20/30 x 9 caps", "eta": "~25 min"}
+{"run_id": "E-0128-p10-d", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 4 (docker exec aqrl_main)", "cmd": "p10jsd.sh 4 d: strided130 chunked JSD sub40, teacher orig bf16; K3 + GGA+PW-rule G9/G20/G30 PLAN cells", "eta": "~25 min"}
+{"run_id": "E-0128-p10acc-gpu0", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "p10acc.sh 0 A_J A_C: fresh120 x seeds 0,1 uncapped", "eta": "~50 min"}
+{"run_id": "E-0128-p10acc-gpu1", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 1 (docker exec aqrl_main)", "cmd": "p10acc.sh 1 B_J B_C: fresh120 x seeds 0,1 uncapped", "eta": "~50 min"}
+{"run_id": "E-0128-p10acc-gpu2", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2 (docker exec aqrl_main)", "cmd": "p10acc.sh 2 C_J C_C: fresh120 x seeds 0,1 uncapped", "eta": "~50 min"}
+{"run_id": "E-0128-p10acc-gpu4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 4 (docker exec aqrl_main)", "cmd": "p10acc.sh 4 D_J D_C: fresh120 x seeds 0,1 uncapped", "eta": "~50 min"}
+{"run_id": "E-0128-p10acc-gpu0", "exp": "E-0128", "event": "end", "status": "aborted", "note": "GPU 0 was held by another user (70-90 GB) at launch; killed my jobs within 2 min, relaunched elsewhere"}
+{"run_id": "E-0128-p10acc-gpu1", "exp": "E-0128", "event": "end", "status": "aborted", "note": "GPU 1 was held by another user (70-90 GB) at launch; killed my jobs within 2 min, relaunched elsewhere"}
+{"run_id": "E-0128-p10acc-gpu2", "exp": "E-0128", "event": "end", "status": "aborted", "note": "GPU 2 was held by another user (70-90 GB) at launch; killed my jobs within 2 min, relaunched elsewhere"}
+{"run_id": "E-0128-p10acc-C", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5 (C_J), GPU 7 (C_C)", "cmd": "p10acc.sh C_J / C_C fresh120 x seeds 0,1", "eta": "~17 min"}
+{"run_id": "E-0128-p10-a", "event": "eta", "eta": "2026-12-15T20:00", "note": "PI hourly"}
+{"run_id": "E-0128-p10-b", "event": "eta", "eta": "2026-12-15T20:00", "note": "PI hourly"}
+{"run_id": "E-0128-p10-c", "event": "eta", "eta": "2026-12-15T20:00", "note": "PI hourly"}
+{"run_id": "E-0128-p10-d", "event": "eta", "eta": "2026-12-15T20:00", "note": "PI hourly"}
+{"run_id": "E-0128-p10acc-gpu4", "event": "eta", "eta": "2026-12-15T20:00", "note": "PI hourly"}
+{"run_id": "E-0128-p10acc-C", "event": "eta", "eta": "2026-12-15T20:00", "note": "PI hourly"}

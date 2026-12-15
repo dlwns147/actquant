@@ -12,7 +12,7 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 - E-0128 p9 (17:3x): joint length schedule wins only at low memory (2K/40 MB +30, 4K/60 MB +22 pt; 8K/90 MB −2.1); PM-KVQ progressive KV better at higher memory; state unit costs mostly noise (65-86% within 2 SE); old bug hit no accuracy cell.
 - E-0136 p1 (12-15 16:3x): state-only, 9.09 MB, same codec: our E-0118 DP head allocation beats GGA+PW's own rule (JSD ~6 SE lower, +3.8±2.2 pt); DP on re-measured costs (A2) loses −14.6 -> cost measurement matters; 20/30 MB all tie.
 - D3 (packed engine): S20 6,008 / K2S5 6,858 / JK128L16 6,471 tok/s (2 repeats) >= 6,000; K3-LS20 5.0K (fp32 slab halves batch). GPU 7 = speed lane.
-- Armed wait: `python3 scripts/watch.py --until 18:00`.
+- Armed wait: `python3 scripts/watch.py --until 18:47`.
 - Open decisions: none.
 
 ## Standing

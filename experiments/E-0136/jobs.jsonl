@@ -17,3 +17,5 @@
 {"run_id": "E-0136-p1-acc1", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}
 {"run_id": "E-0136-p1-units", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}
 {"run_id": "E-0136-p1-A2", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}
+{"run_id": "E-0136-p2-launch", "event": "started", "t": 1797323880, "note": "chain136p2 GPU0 + p136p2 workers GPU0/1/2, waiting for free GPUs"}
+{"run_id": "E-0136-p2-launch", "event": "eta", "eta": "2026-12-15T19:30", "note": "PI hourly"}

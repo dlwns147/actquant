@@ -1,0 +1,4 @@
+A7 0 /SSD/actquant_rloop/E-0136/plans2/plan_A7.pt 6999648
+G12 0 /SSD/actquant_rloop/E-0136/plans2/plan_G12.pt 11996000
+A7 1 /SSD/actquant_rloop/E-0136/plans2/plan_A7.pt 6999648
+G12 1 /SSD/actquant_rloop/E-0136/plans2/plan_G12.pt 11996000

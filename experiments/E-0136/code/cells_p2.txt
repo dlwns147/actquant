@@ -1,0 +1,15 @@
+A6:/SSD/actquant_rloop/E-0136/plans2/plan_A6.pt
+G6:/SSD/actquant_rloop/E-0136/plans2/plan_G6.pt
+U6:/SSD/actquant_rloop/E-0136/plans2/plan_U6.pt
+A7:/SSD/actquant_rloop/E-0136/plans2/plan_A7.pt
+G7:/SSD/actquant_rloop/E-0136/plans2/plan_G7.pt
+U7:/SSD/actquant_rloop/E-0136/plans2/plan_U7.pt
+A9p088096:/SSD/actquant_rloop/E-0136/plans2/plan_A9p088096.pt
+G9p088096:/SSD/actquant_rloop/E-0136/plans2/plan_G9p088096.pt
+U9p088096:/SSD/actquant_rloop/E-0136/plans2/plan_U9p088096.pt
+A12:/SSD/actquant_rloop/E-0136/plans2/plan_A12.pt
+G12:/SSD/actquant_rloop/E-0136/plans2/plan_G12.pt
+U12:/SSD/actquant_rloop/E-0136/plans2/plan_U12.pt
+A15:/SSD/actquant_rloop/E-0136/plans2/plan_A15.pt
+G15:/SSD/actquant_rloop/E-0136/plans2/plan_G15.pt
+U15:/SSD/actquant_rloop/E-0136/plans2/plan_U15.pt
