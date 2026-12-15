@@ -1,0 +1,6 @@
+A2_9 0 /SSD/actquant_rloop/E-0136/plans/plan_A2_9.pt 9087072
+A2_20 0 /SSD/actquant_rloop/E-0136/plans/plan_A2_20.pt 19998816
+A2_30 0 /SSD/actquant_rloop/E-0136/plans/plan_A2_30.pt 29976672
+A2_9 1 /SSD/actquant_rloop/E-0136/plans/plan_A2_9.pt 9087072
+A2_20 1 /SSD/actquant_rloop/E-0136/plans/plan_A2_20.pt 19998816
+A2_30 1 /SSD/actquant_rloop/E-0136/plans/plan_A2_30.pt 29976672

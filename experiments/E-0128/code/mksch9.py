@@ -9,13 +9,13 @@ files: <out>/<tag>.json (T, Wp [4][8][4][2], x per phase, mem MB at L, Lmax), <o
 import json, os, sys
 import numpy as np, torch
 sys.path.insert(0, 'code'); import enc128 as E, dp128 as D
-z = np.load(sys.argv[1]); out = sys.argv[2]; Ms = [float(m) for m in sys.argv[3].split(',')]; kat = sys.argv[4:]
+NOC = sys.argv[1] == '-'; z = None if NOC else np.load(sys.argv[1]); out = sys.argv[2]; Ms = [] if NOC else [float(m) for m in sys.argv[3].split(',')]; kat = sys.argv[4:]
 os.makedirs(out, exist_ok=True); E.set_ring('code/reservation.json'); rank = E.load_rank('results/calib128.npz'); Cs = torch.load('calib118.pt', weights_only=False); names = Cs['names']
 LS = (2048, 4096, 8192, 16384); T = [2048, 4096, 8192]; EDG = [0, 2048, 4096, 8192, 16384]
-fr = [D.run(z['kv'][w], z['st'][w], rank, None) for w in range(4)]
+fr = [] if NOC else [D.run(z['kv'][w], z['st'][w], rank, None) for w in range(4)]
 print('window fronts', [len(f['cost']) for f in fr])
 cumw = lambda L: np.array([max(0, min(EDG[w + 1], L) - EDG[w]) for w in range(4)], float) / L
-frc = {L: D.run((cumw(L)[:, None, None] * z['kv']).sum(0), (cumw(L)[:, None, None] * z['st']).sum(0), rank, None) for L in LS}
+frc = {} if NOC else {L: D.run((cumw(L)[:, None, None] * z['kv']).sum(0), (cumw(L)[:, None, None] * z['st']).sum(0), rank, None) for L in LS}
 idx = {}
 def tot(f, L): return f['f3'] + E.RING + E.up(L) * f['f2'] + E.QRING + E.STAGE
 def pick(f, M, L):

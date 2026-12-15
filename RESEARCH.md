@@ -8,9 +8,9 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 - Study design now (D-125): no eviction / no hard cap (trend curves); proxy = JSD by 128-token chunked forward through the real cache path; teacher = original bf16 Qwen3.5-4B (/SSD/huggingface/Qwen/Qwen3.5-4B); K and V separate units; state per head group with GGA+PW codec (PW queue on).
 - Running:
   - E-0128 p9: _kvq_mix bug-impact audit; chunk-measured length-resolved unit costs; joint front + joint length schedule (KV and state demoted together) vs PM-KVQ / GGA+PW / KIVI; accuracy on 3 pairs.
-  - E-0136 p1: our DP head-mixed state allocation vs GGA+PW's own allocation, same codec and bytes (9/20/30 MB), bf16 KV.
+- E-0136 p1 (12-15 16:3x): state-only, 9.09 MB, same codec: our E-0118 DP head allocation beats GGA+PW's own rule (JSD ~6 SE lower, +3.8±2.2 pt); DP on re-measured costs (A2) loses −14.6 -> cost measurement matters; 20/30 MB all tie.
 - D3 (packed engine): S20 6,008 / K2S5 6,858 / JK128L16 6,471 tok/s (2 repeats) >= 6,000; K3-LS20 5.0K (fp32 slab halves batch). GPU 7 = speed lane.
-- Armed wait: `python3 scripts/watch.py --until 16:00`.
+- Armed wait: `python3 scripts/watch.py --until 16:47`.
 - Open decisions: none.
 
 ## Standing

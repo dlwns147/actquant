@@ -1,0 +1,888 @@
+[vllm113] patched TritonAttentionImpl bits 2 scorer snap lut (1048576, 1048576)
+[vllm121] kv PK state None PK {"bits": [8, 4, 2], "T": {"0": [268435456, 268435456, 268435456], "1": [268435456, 268435456, 268435456], "2": [268435456, 268435456, 268435456], "3": [268435456, 268435456, 268435456], "4": [26843545 W None lut (1048576, 1048576) CFG {'kv_bits': 'P', 'state': None, 'rot': True, 'arm': 'EV2'}
+[fq125] in-place state fake quant: plan /SSD/actquant_rloop/E-0118/plans/plan_ALL32f.pt {'dec_launch': 0, 'pre_launch': 0, 'layers_c': 0, 'heads_c': 0, 'heads_16': 0, 'heads_32': 768} num_warps 8 fast True fused True
+[strided128] traces 40 tokens 332084 MML 16384 cells ['u2_2:UNIT:2:2', 'u2_4:UNIT:2:4', 'u2_6:UNIT:2:6', 'u2_8:UNIT:2:8', 'u2_16:UNIT:2:16', 'u5_2:UNIT:5:2', 'u5_4:UNIT:5:4', 'u5_6:UNIT:5:6', 'u5_8:UNIT:5:8', 'u5_16:UNIT:5:16', 'u8_2:UNIT:8:2', 'u8_4:UNIT:8:4', 'u8_6:UNIT:8:6', 'u8_8:UNIT:8:8', 'u8_16:UNIT:8:16', 'u11_2:UNIT:11:2', 'u11_4:UNIT:11:4', 'u11_6:UNIT:11:6', 'u11_8:UNIT:11:8', 'u11_16:UNIT:11:16', 'u14_2:UNIT:14:2', 'u14_4:UNIT:14:4', 'u14_6:UNIT:14:6', 'u14_8:UNIT:14:8', 'u14_16:UNIT:14:16', 'u17_2:UNIT:17:2', 'u17_4:UNIT:17:4', 'u17_6:UNIT:17:6', 'u17_8:UNIT:17:8', 'u17_16:UNIT:17:16', 'u20_2:UNIT:20:2', 'u20_4:UNIT:20:4', 'u20_6:UNIT:20:6', 'u20_8:UNIT:20:8', 'u20_16:UNIT:20:16', 'u23_2:UNIT:23:2', 'u23_4:UNIT:23:4', 'u23_6:UNIT:23:6', 'u23_8:UNIT:23:8', 'u23_16:UNIT:23:16', 'u26_2:UNIT:26:2', 'u26_4:UNIT:26:4', 'u26_6:UNIT:26:6', 'u26_8:UNIT:26:8', 'u26_16:UNIT:26:16', 'u29_2:UNIT:29:2', 'u29_4:UNIT:29:4', 'u29_6:UNIT:29:6', 'u29_8:UNIT:29:8', 'u29_16:UNIT:29:16', 'u32_2:UNIT:32:2', 'u32_4:UNIT:32:4', 'u32_6:UNIT:32:6', 'u32_8:UNIT:32:8', 'u32_16:UNIT:32:16', 'u35_2:UNIT:35:2', 'u35_4:UNIT:35:4', 'u35_6:UNIT:35:6', 'u35_8:UNIT:35:8', 'u35_16:UNIT:35:16', 'u38_2:UNIT:38:2', 'u38_4:UNIT:38:4', 'u38_6:UNIT:38:6', 'u38_8:UNIT:38:8', 'u38_16:UNIT:38:16', 'u41_2:UNIT:41:2', 'u41_4:UNIT:41:4', 'u41_6:UNIT:41:6', 'u41_8:UNIT:41:8', 'u41_16:UNIT:41:16', 'u44_2:UNIT:44:2', 'u44_4:UNIT:44:4', 'u44_6:UNIT:44:6', 'u44_8:UNIT:44:8', 'u44_16:UNIT:44:16', 'u47_2:UNIT:47:2', 'u47_4:UNIT:47:4', 'u47_6:UNIT:47:6', 'u47_8:UNIT:47:8', 'u47_16:UNIT:47:16', 'u50_2:UNIT:50:2', 'u50_4:UNIT:50:4', 'u50_6:UNIT:50:6', 'u50_8:UNIT:50:8', 'u50_16:UNIT:50:16', 'u53_2:UNIT:53:2', 'u53_4:UNIT:53:4', 'u53_6:UNIT:53:6', 'u53_8:UNIT:53:8', 'u53_16:UNIT:53:16', 'u56_2:UNIT:56:2', 'u56_4:UNIT:56:4', 'u56_6:UNIT:56:6', 'u56_8:UNIT:56:8', 'u56_16:UNIT:56:16', 'u59_2:UNIT:59:2', 'u59_4:UNIT:59:4', 'u59_6:UNIT:59:6', 'u59_8:UNIT:59:8', 'u59_16:UNIT:59:16', 'u62_2:UNIT:62:2', 'u62_4:UNIT:62:4', 'u62_6:UNIT:62:6', 'u62_8:UNIT:62:8', 'u62_16:UNIT:62:16', 'u65_2:UNIT:65:2', 'u65_4:UNIT:65:4', 'u65_6:UNIT:65:6', 'u65_8:UNIT:65:8', 'u65_16:UNIT:65:16', 'u68_2:UNIT:68:2', 'u68_4:UNIT:68:4', 'u68_6:UNIT:68:6', 'u68_8:UNIT:68:8', 'u68_16:UNIT:68:16', 'u71_2:UNIT:71:2', 'u71_4:UNIT:71:4', 'u71_6:UNIT:71:6', 'u71_8:UNIT:71:8', 'u71_16:UNIT:71:16', 'u74_2:UNIT:74:2', 'u74_4:UNIT:74:4', 'u74_6:UNIT:74:6', 'u74_8:UNIT:74:8', 'u74_16:UNIT:74:16', 'u77_2:UNIT:77:2', 'u77_4:UNIT:77:4', 'u77_6:UNIT:77:6', 'u77_8:UNIT:77:8', 'u77_16:UNIT:77:16', 'u80_2:UNIT:80:2', 'u80_4:UNIT:80:4', 'u80_6:UNIT:80:6', 'u80_8:UNIT:80:8', 'u80_16:UNIT:80:16', 'u83_2:UNIT:83:2', 'u83_4:UNIT:83:4', 'u83_6:UNIT:83:6', 'u83_8:UNIT:83:8', 'u83_16:UNIT:83:16', 'u86_2:UNIT:86:2', 'u86_4:UNIT:86:4', 'u86_6:UNIT:86:6', 'u86_8:UNIT:86:8', 'u86_16:UNIT:86:16', 'u89_2:UNIT:89:2', 'u89_4:UNIT:89:4', 'u89_6:UNIT:89:6', 'u89_8:UNIT:89:8', 'u89_16:UNIT:89:16', 'u92_2:UNIT:92:2', 'u92_4:UNIT:92:4', 'u92_6:UNIT:92:6', 'u92_8:UNIT:92:8', 'u92_16:UNIT:92:16', 'u95_2:UNIT:95:2', 'u95_4:UNIT:95:4', 'u95_6:UNIT:95:6', 'u95_8:UNIT:95:8', 'u95_16:UNIT:95:16'] strides [128]
+(MainProcess pid=1427926) INFO 12-15 05:49:45 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 16384, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.8, 'max_num_batched_tokens': 65536, 'max_num_seqs': 40, 'disable_log_stats': True, 'enforce_eager': True, 'limit_mm_per_prompt': {'image': 0, 'video': 0}, 'renderer_num_workers': 1, 'enable_chunked_prefill': True, 'attention_backend': 'TRITON_ATTN', 'mamba_ssm_cache_dtype': 'float32', 'additional_config': {'gdn_prefill_backend': 'triton'}, 'async_scheduling': False, 'model': '/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'}
+(MainProcess pid=1427926) WARNING 12-15 05:49:45 [arg_utils.py:2024] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=1427926) INFO 12-15 05:49:45 [model.py:788] Resolved architecture: Qwen3_5ForConditionalGeneration
+(MainProcess pid=1427926) INFO 12-15 05:49:45 [model.py:2434] Using max model len 16384
+(MainProcess pid=1427926) INFO 12-15 05:49:47 [model.py:1040] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=1427926) INFO 12-15 05:49:47 [model.py:1097] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=1427926) INFO 12-15 05:49:47 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=65536.
+(MainProcess pid=1427926) WARNING 12-15 05:49:47 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=1427926) INFO 12-15 05:49:47 [vllm.py:936] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(MainProcess pid=1427926) INFO 12-15 05:49:47 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+(MainProcess pid=1427926) INFO 12-15 05:49:47 [vllm.py:2125] Cudagraph is disabled under eager mode
+(MainProcess pid=1427926) INFO 12-15 05:49:47 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=1427926) INFO 12-15 05:49:50 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16', speculative_config=None, tokenizer='/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [65536], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': True, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(MainProcess pid=1427926) INFO 12-15 05:49:50 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_9d7e137de48e43c19c188ae3f4c8e7c4 backend=nccl
+(MainProcess pid=1427926) INFO 12-15 05:49:52 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(MainProcess pid=1427926) WARNING 12-15 05:49:52 [flashinfer.py:151] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.6.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(MainProcess pid=1427926) INFO 12-15 05:49:52 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(MainProcess pid=1427926) INFO 12-15 05:49:52 [model_runner.py:421] Loading model from scratch...
+(MainProcess pid=1427926) INFO 12-15 05:49:52 [qwen_gdn_linear_attn.py:405] Using Triton/FLA GDN prefill kernel (requested=triton, head_k_dim=128).
+(MainProcess pid=1427926) INFO 12-15 05:49:53 [base_loader.py:149] Initializing model took 0.237657 seconds
+(MainProcess pid=1427926) INFO 12-15 05:49:53 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 8.68 GiB. Available RAM: 469.85 GiB.
+(MainProcess pid=1427926) INFO 12-15 05:49:53 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  1.23it/s]
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.0.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.1.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.10.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.12.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.13.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.14.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.16.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.17.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.18.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.2.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.20.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.21.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.22.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.24.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.25.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.26.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.28.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.29.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.30.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.4.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.5.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.6.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.8.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1427926) WARNING 12-15 05:49:54 [utils.py:344] Attempted to load weight layers.9.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.34it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.32it/s]
+
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [default_loader.py:572] Loading weights took 1.60 seconds
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [utils.py:415] Backends selected for Qwen3_5ForConditionalGeneration (/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16):
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [utils.py:415]   layer     | count | backend                  | modules
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [utils.py:415]   attention |    24 | GDN_ATTN                 | language_model.model.layers.[0-30 (24)].linear_attn
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [utils.py:415]   attention |     8 | TRITON_ATTN              | language_model.model.layers.[3-31 (8)].self_attn.attn
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [utils.py:415]   linear    |   177 | unquantized [w=bfloat16] | language_model.model.embed_tokens, language_model.model.layers.[0-30 (24)].linear_attn.{conv1d,in_proj_qkvz,in_proj_ba,out_proj}, language_model.model.layers.[0-31].mlp.{gate_up_proj,down_proj}, language_model.model.layers.[3-31 (8)].self_attn.{qkv_proj,o_proj}
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [model_runner.py:461] Model loading took 7.92 GiB memory and 1.866825 seconds
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [torch_utils.py:302] Reducing Torch threads from 64 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [interface.py:1206] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [interface.py:1233] Padding mamba page size by 9.92% to ensure that mamba page size and attention page size are exactly equal.
+(MainProcess pid=1427926) INFO 12-15 05:49:54 [utils.py:428] Using LBNHC KV cache layout.
+(MainProcess pid=1427926) INFO 12-15 05:50:49 [gpu_worker.py:866] Available KV cache memory: 61.7 GiB
+(MainProcess pid=1427926) INFO 12-15 05:50:49 [kv_cache_utils.py:908] kv cache group sizes (16384, 16384, 16384, 576)
+(MainProcess pid=1427926) INFO 12-15 05:50:49 [kv_cache_utils.py:909] kv lcm block sizes 147456
+(MainProcess pid=1427926) INFO 12-15 05:50:49 [qwen_triton_warmup.py:408] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(MainProcess pid=1427926) WARNING 12-15 05:50:51 [deep_gemm.py:184] DeepGEMM kernels are disabled: DeepGEMM's JIT needs nvcc 12.9 or newer, found 12.8 at /usr/local/cuda/bin/nvcc. Set CUDA_HOME to a newer CUDA toolkit to enable them.
+(MainProcess pid=1427926) INFO 12-15 05:50:51 [kernel_warmup.py:656] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(MainProcess pid=1427926) INFO 12-15 05:50:51 [kernel_warmup.py:669] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-15 05:50:51,587 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 05:50:51,718 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/root/.cache/flashinfer/autotune/v2/24df5ad68827c387', hits=0, misses=0)
+(MainProcess pid=1427926) INFO 12-15 05:50:51 [kernel_warmup.py:554] Running FlashInfer autotune with 65536 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384, 32768, 65536).
+2026-12-15 05:50:55,585 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(MainProcess pid=1427926) INFO 12-15 05:51:05 [gpu_worker.py:1237] Free memory on device (93.6/94.97 GiB) on startup. Desired GPU memory utilization is (0.8, 75.98 GiB). Actual usage is 8.03 GiB for consumed memory (weights + non-torch), 6.25 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=66092634522` (61.55 GiB) to fit into requested memory, or `--kv-cache-memory=85017098240` (79.18 GiB) to fully utilize gpu memory. Current kv cache memory in use is 61.7 GiB.
+(MainProcess pid=1427926) WARNING 12-15 05:51:09 [extensible_kv_cache.py:679] gpu_memory_utilization=0.8 caps this instance at 75.98 GiB, keeping 11.68 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(MainProcess pid=1427926) INFO 12-15 05:51:09 [extensible_kv_cache.py:710] Memory after warmup: 70.68 GiB free, 2.42 GiB committed to the KV cache, 10.13 GiB kept for transient activations (7.93 GiB allocated at peak, 10.13 GiB of torch reservation growth); 2579 KV cache blocks (45.33 GiB) fit within the requested 75.98 GiB. Torch may reserve up to 48.41 GiB.
+(MainProcess pid=1427926) INFO 12-15 05:51:09 [kv_cache_utils.py:1218] GPU KV cache size: 1,320,448 tokens, Maximum concurrency for 16,384 tokens per request: 80.59x
+(MainProcess pid=1427926) INFO 12-15 05:51:09 [extensible_kv_cache.py:546] Extended KV cache to 2579 blocks (45.34 GiB).
+(MainProcess pid=1427926) INFO 12-15 05:51:09 [core.py:452] init engine (profile, create kv cache, warmup model) took 74.95 s
+(MainProcess pid=1427926) INFO 12-15 05:51:10 [hf.py:762] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+[strided128] model loaded 96s
+(MainProcess pid=1427926) WARNING 12-15 05:51:10 [input_processor.py:432] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u2_2_s128 all 5.019856e-03 last512 2.957271e-03 sec 18.3 steps 124 bad 0 pre 0 top1 0.9566
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u2_4_s128 all 4.973143e-03 last512 2.920103e-03 sec 15.7 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u2_6_s128 all 4.962838e-03 last512 2.898912e-03 sec 15.7 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u2_8_s128 all 4.958984e-03 last512 2.881385e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u2_16_s128 all 4.961227e-03 last512 2.887805e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u5_2_s128 all 5.054088e-03 last512 3.006476e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9565
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u5_4_s128 all 4.991727e-03 last512 2.939857e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u5_6_s128 all 4.964969e-03 last512 2.907968e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u5_8_s128 all 4.966517e-03 last512 2.894379e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u5_16_s128 all 4.964651e-03 last512 2.889317e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u8_2_s128 all 4.985054e-03 last512 2.924652e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u8_4_s128 all 4.962093e-03 last512 2.889940e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9571
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u8_6_s128 all 4.960312e-03 last512 2.889684e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u8_8_s128 all 4.962886e-03 last512 2.892435e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u8_16_s128 all 4.965870e-03 last512 2.896720e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u11_2_s128 all 4.981991e-03 last512 2.907142e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u11_4_s128 all 4.965912e-03 last512 2.898718e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u11_6_s128 all 4.963700e-03 last512 2.897270e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u11_8_s128 all 4.961704e-03 last512 2.888067e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u11_16_s128 all 4.963463e-03 last512 2.898678e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u14_2_s128 all 4.961165e-03 last512 2.885902e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u14_4_s128 all 4.961905e-03 last512 2.899367e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u14_6_s128 all 4.964036e-03 last512 2.885971e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u14_8_s128 all 4.962008e-03 last512 2.885575e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u14_16_s128 all 4.962219e-03 last512 2.879388e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u17_2_s128 all 4.980778e-03 last512 2.909652e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u17_4_s128 all 4.966347e-03 last512 2.896989e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u17_6_s128 all 4.961775e-03 last512 2.891265e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u17_8_s128 all 4.962356e-03 last512 2.901558e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u17_16_s128 all 4.963133e-03 last512 2.894497e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u20_2_s128 all 4.973442e-03 last512 2.894180e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u20_4_s128 all 4.963452e-03 last512 2.898335e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u20_6_s128 all 4.963690e-03 last512 2.893185e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u20_8_s128 all 4.962957e-03 last512 2.897608e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u20_16_s128 all 4.965893e-03 last512 2.902283e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u23_2_s128 all 5.028578e-03 last512 2.966080e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9566
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u23_4_s128 all 4.995412e-03 last512 2.927391e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u23_6_s128 all 4.971806e-03 last512 2.894821e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u23_8_s128 all 4.964506e-03 last512 2.890895e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u23_16_s128 all 4.966345e-03 last512 2.889833e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u26_2_s128 all 5.058264e-03 last512 2.959969e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9566
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u26_4_s128 all 4.965847e-03 last512 2.888249e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u26_6_s128 all 4.964698e-03 last512 2.892152e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u26_8_s128 all 4.962891e-03 last512 2.890442e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u26_16_s128 all 4.961195e-03 last512 2.897492e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u29_2_s128 all 5.002240e-03 last512 2.900373e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u29_4_s128 all 4.970767e-03 last512 2.891635e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u29_6_s128 all 4.965808e-03 last512 2.896649e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u29_8_s128 all 4.963105e-03 last512 2.896692e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u29_16_s128 all 4.964063e-03 last512 2.899045e-03 sec 15.7 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u32_2_s128 all 5.021389e-03 last512 2.921271e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9566
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u32_4_s128 all 4.971721e-03 last512 2.899012e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u32_6_s128 all 4.961088e-03 last512 2.895903e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u32_8_s128 all 4.960897e-03 last512 2.899283e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u32_16_s128 all 4.962592e-03 last512 2.899972e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u35_2_s128 all 4.987430e-03 last512 2.890992e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u35_4_s128 all 4.992303e-03 last512 2.897399e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u35_6_s128 all 4.975786e-03 last512 2.893445e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u35_8_s128 all 4.964078e-03 last512 2.891544e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u35_16_s128 all 4.964438e-03 last512 2.901220e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u38_2_s128 all 5.052400e-03 last512 2.957599e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9565
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u38_4_s128 all 4.972654e-03 last512 2.894850e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u38_6_s128 all 4.966091e-03 last512 2.889886e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u38_8_s128 all 4.960910e-03 last512 2.898154e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9571
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u38_16_s128 all 4.962830e-03 last512 2.889222e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u41_2_s128 all 5.017770e-03 last512 2.917518e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u41_4_s128 all 4.972794e-03 last512 2.899719e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u41_6_s128 all 4.961954e-03 last512 2.893311e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u41_8_s128 all 4.962196e-03 last512 2.887727e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u41_16_s128 all 4.960389e-03 last512 2.881651e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u44_2_s128 all 4.967971e-03 last512 2.899380e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u44_4_s128 all 4.965352e-03 last512 2.898544e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u44_6_s128 all 4.960012e-03 last512 2.892861e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u44_8_s128 all 4.965964e-03 last512 2.897458e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u44_16_s128 all 4.962660e-03 last512 2.900391e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u47_2_s128 all 5.035551e-03 last512 2.931416e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u47_4_s128 all 4.976222e-03 last512 2.910335e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u47_6_s128 all 4.963553e-03 last512 2.897529e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u47_8_s128 all 4.963596e-03 last512 2.889452e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u47_16_s128 all 4.965204e-03 last512 2.897221e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u50_2_s128 all 5.005514e-03 last512 2.887716e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u50_4_s128 all 4.959099e-03 last512 2.883416e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u50_6_s128 all 4.960459e-03 last512 2.892329e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u50_8_s128 all 4.959245e-03 last512 2.901149e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u50_16_s128 all 4.961162e-03 last512 2.891714e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u53_2_s128 all 4.987292e-03 last512 2.913096e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u53_4_s128 all 4.964592e-03 last512 2.900532e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u53_6_s128 all 4.961621e-03 last512 2.885909e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u53_8_s128 all 4.962047e-03 last512 2.889792e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u53_16_s128 all 4.962689e-03 last512 2.893393e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u56_2_s128 all 5.156773e-03 last512 2.953660e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9559
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u56_4_s128 all 5.020757e-03 last512 2.917867e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9565
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u56_6_s128 all 4.965239e-03 last512 2.895539e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u56_8_s128 all 4.963583e-03 last512 2.897963e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u56_16_s128 all 4.961852e-03 last512 2.896347e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u59_2_s128 all 4.966857e-03 last512 2.898148e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u59_4_s128 all 4.962332e-03 last512 2.896621e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u59_6_s128 all 4.962729e-03 last512 2.897078e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u59_8_s128 all 4.961043e-03 last512 2.894924e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u59_16_s128 all 4.966070e-03 last512 2.898327e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u62_2_s128 all 5.693043e-03 last512 3.136114e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9548
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u62_4_s128 all 4.984675e-03 last512 2.894648e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u62_6_s128 all 4.964869e-03 last512 2.898011e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u62_8_s128 all 4.961967e-03 last512 2.892006e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u62_16_s128 all 4.965052e-03 last512 2.894271e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u65_2_s128 all 4.988809e-03 last512 2.904590e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u65_4_s128 all 4.965524e-03 last512 2.897453e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u65_6_s128 all 4.964578e-03 last512 2.891194e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u65_8_s128 all 4.963230e-03 last512 2.894498e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u65_16_s128 all 4.962788e-03 last512 2.898907e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u68_2_s128 all 4.965791e-03 last512 2.893323e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u68_4_s128 all 4.965244e-03 last512 2.896160e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u68_6_s128 all 4.964043e-03 last512 2.896971e-03 sec 15.7 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u68_8_s128 all 4.962513e-03 last512 2.895693e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u68_16_s128 all 4.963314e-03 last512 2.889463e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u71_2_s128 all 4.988512e-03 last512 2.898125e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u71_4_s128 all 4.968821e-03 last512 2.892520e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u71_6_s128 all 4.962456e-03 last512 2.905549e-03 sec 15.7 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u71_8_s128 all 4.961633e-03 last512 2.894684e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u71_16_s128 all 4.963635e-03 last512 2.892195e-03 sec 15.7 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u74_2_s128 all 4.988760e-03 last512 2.919556e-03 sec 15.7 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u74_4_s128 all 4.962480e-03 last512 2.899877e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u74_6_s128 all 4.964084e-03 last512 2.899465e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u74_8_s128 all 4.959443e-03 last512 2.893472e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u74_16_s128 all 4.960834e-03 last512 2.895194e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u77_2_s128 all 4.979511e-03 last512 2.910155e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u77_4_s128 all 4.963492e-03 last512 2.897408e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u77_6_s128 all 4.963741e-03 last512 2.896724e-03 sec 15.7 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u77_8_s128 all 4.964236e-03 last512 2.896978e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u77_16_s128 all 4.962036e-03 last512 2.896342e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u80_2_s128 all 4.963150e-03 last512 2.890876e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u80_4_s128 all 4.962194e-03 last512 2.897314e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u80_6_s128 all 4.961484e-03 last512 2.893672e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u80_8_s128 all 4.961463e-03 last512 2.888322e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u80_16_s128 all 4.963835e-03 last512 2.896318e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u83_2_s128 all 4.982480e-03 last512 2.910812e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u83_4_s128 all 4.965069e-03 last512 2.900283e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u83_6_s128 all 4.962959e-03 last512 2.896370e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u83_8_s128 all 4.961132e-03 last512 2.891614e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u83_16_s128 all 4.961492e-03 last512 2.889566e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u86_2_s128 all 5.037651e-03 last512 2.932725e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9566
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u86_4_s128 all 4.968657e-03 last512 2.897878e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u86_6_s128 all 4.965662e-03 last512 2.895934e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u86_8_s128 all 4.961947e-03 last512 2.892862e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u86_16_s128 all 4.962749e-03 last512 2.895274e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9571
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u89_2_s128 all 4.969970e-03 last512 2.894842e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u89_4_s128 all 4.962629e-03 last512 2.897369e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u89_6_s128 all 4.962149e-03 last512 2.893124e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u89_8_s128 all 4.960683e-03 last512 2.898510e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u89_16_s128 all 4.960933e-03 last512 2.897328e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u92_2_s128 all 4.964140e-03 last512 2.894664e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u92_4_s128 all 4.963450e-03 last512 2.889457e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9569
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u92_6_s128 all 4.962432e-03 last512 2.896007e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u92_8_s128 all 4.961770e-03 last512 2.889715e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u92_16_s128 all 4.961713e-03 last512 2.895646e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u95_2_s128 all 4.989450e-03 last512 2.893815e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9567
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u95_4_s128 all 4.960840e-03 last512 2.885651e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9568
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u95_6_s128 all 4.960912e-03 last512 2.889903e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u95_8_s128 all 4.962586e-03 last512 2.892616e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[sched] step 1 cls Scheduler thr 0 total 3039 reqs 40
+[sched] step 2 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 3 cls Scheduler thr 128 total 5120 reqs 40
+[sched] step 100 cls Scheduler thr 128 total 1101 reqs 9
+[strided136] u95_16_s128 all 4.962767e-03 last512 2.891008e-03 sec 15.8 steps 124 bad 0 pre 0 top1 0.9570
+[strided136] done 2624s

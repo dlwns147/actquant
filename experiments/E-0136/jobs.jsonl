@@ -9,3 +9,11 @@
 {"run_id": "E-0136-p1-acc-smoke", "event": "eta", "eta": "2026-12-15T17:30", "note": "PI: E-0136 p1 chains"}
 {"run_id": "E-0136-p1-acc1", "event": "eta", "eta": "2026-12-15T17:30", "note": "PI: E-0136 p1 chains"}
 {"run_id": "E-0136-p1-units", "event": "eta", "eta": "2026-12-15T17:30", "note": "PI: E-0136 p1 chains"}
+{"run_id": "E-0136-p1-A2", "exp": "E-0136", "event": "launch", "note": "score A2_9/20/30 (measured-unit-cost DP) chunked JSD on GPU 1; accuracy queue_acc2 (6 jobs) workers"}
+{"run_id": "E-0136-p1", "exp": "E-0136", "event": "end", "status": "done", "note": "teacher(orig) + 480 unit plans + 9 plan scores + 16 accuracy jobs (+2 reused E-0132 p6 rows); ~4.5 GPU-h; gs15 jobs136_gs15.jsonl copied to results/"}
+{"run_id": "E-0136-p1-smoke-teacher", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}
+{"run_id": "E-0136-p1-chain1", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}
+{"run_id": "E-0136-p1-acc-smoke", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}
+{"run_id": "E-0136-p1-acc1", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}
+{"run_id": "E-0136-p1-units", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}
+{"run_id": "E-0136-p1-A2", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}

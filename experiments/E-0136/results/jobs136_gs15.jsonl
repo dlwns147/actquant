@@ -1,0 +1,50 @@
+{"run_id": "smoke_teacher", "exp": "E-0136", "event": "started", "t": 1797312602, "gpu": 1}
+{"run_id": "smoke_teacher", "exp": "E-0136", "event": "end", "t": 1797312693, "gpu": 1, "rc": 0, "start": 1797312602}
+{"run_id": "smoke_score", "exp": "E-0136", "event": "started", "t": 1797312713, "gpu": 1}
+{"run_id": "smoke_score", "exp": "E-0136", "event": "end", "t": 1797312835, "gpu": 1, "rc": 0, "start": 1797312713}
+{"run_id": "p1-teacher", "exp": "E-0136", "event": "started", "t": 1797313188, "gpu": 1}
+{"run_id": "E-0136-p1-acc-G20_unc_k0", "exp": "E-0136", "event": "started", "t": 1797313260, "gpu": 2}
+{"run_id": "p1-teacher", "exp": "E-0136", "event": "end", "t": 1797313307, "gpu": 1, "rc": 0, "start": 1797313188}
+{"run_id": "p1-plans", "exp": "E-0136", "event": "started", "t": 1797313322, "gpu": 1}
+{"run_id": "E-0136-p1-acc-G20_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797313330, "start": 1797313260, "gpu": 2}
+{"run_id": "p1-plans", "exp": "E-0136", "event": "end", "t": 1797313557, "gpu": 1, "rc": 0, "start": 1797313322}
+{"run_id": "p1-units0", "exp": "E-0136", "event": "started", "t": 1797313593, "gpu": 1}
+{"run_id": "p1-units2", "exp": "E-0136", "event": "started", "t": 1797313774, "gpu": 5}
+{"run_id": "p1-units1", "exp": "E-0136", "event": "started", "t": 1797314315, "gpu": 0}
+{"run_id": "E-0136-p1-acc-A1_9_unc_k0", "exp": "E-0136", "event": "started", "t": 1797314719, "gpu": 4}
+{"run_id": "E-0136-p1-acc-A1_9_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797315187, "start": 1797314719, "gpu": 4}
+{"run_id": "E-0136-p1-acc-A1_20_unc_k0", "exp": "E-0136", "event": "started", "t": 1797315200, "gpu": 2}
+{"run_id": "E-0136-p1-acc-G9_unc_k0", "exp": "E-0136", "event": "started", "t": 1797315308, "gpu": 4}
+{"run_id": "E-0136-p1-acc-A1_20_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797315663, "start": 1797315200, "gpu": 2}
+{"run_id": "E-0136-p1-acc-G20_unc_k0", "exp": "E-0136", "event": "started", "t": 1797315724, "gpu": 2}
+{"run_id": "E-0136-p1-acc-G9_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797315806, "start": 1797315308, "gpu": 4}
+{"run_id": "E-0136-p1-acc-G20_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797316197, "start": 1797315724, "gpu": 2}
+{"run_id": "p1-units0", "exp": "E-0136", "event": "end", "t": 1797316214, "gpu": 1, "rc": 0, "start": 1797313593}
+{"run_id": "p1-units2", "exp": "E-0136", "event": "end", "t": 1797316403, "gpu": 5, "rc": 0, "start": 1797313774}
+{"run_id": "p1-units1", "exp": "E-0136", "event": "end", "t": 1797316915, "gpu": 0, "rc": 0, "start": 1797314315}
+{"run_id": "p1-A2score", "exp": "E-0136", "event": "started", "t": 1797316968, "gpu": 1}
+{"run_id": "E-0136-p1-acc-A2_9_unc_k0", "exp": "E-0136", "event": "started", "t": 1797317013, "gpu": 5}
+{"run_id": "p1-A2score", "exp": "E-0136", "event": "end", "t": 1797317123, "gpu": 1, "rc": 0, "start": 1797316968}
+{"run_id": "E-0136-p1-acc-A2_9_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797317568, "start": 1797317013, "gpu": 5}
+{"run_id": "E-0136-p1-acc-G30_unc_k0", "exp": "E-0136", "event": "started", "t": 1797317604, "gpu": 0}
+{"run_id": "E-0136-p1-acc-A2_20_unc_k0", "exp": "E-0136", "event": "started", "t": 1797317604, "gpu": 1}
+{"run_id": "E-0136-p1-acc-A2_30_unc_k0", "exp": "E-0136", "event": "started", "t": 1797317688, "gpu": 5}
+{"run_id": "E-0136-p1-acc-G30_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797318028, "start": 1797317604, "gpu": 0}
+{"run_id": "E-0136-p1-acc-A2_20_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797318084, "start": 1797317604, "gpu": 1}
+{"run_id": "E-0136-p1-acc-A1_9_unc_k1", "exp": "E-0136", "event": "started", "t": 1797318088, "gpu": 0}
+{"run_id": "E-0136-p1-acc-A2_30_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797318140, "start": 1797317688, "gpu": 5}
+{"run_id": "E-0136-p1-acc-A2_9_unc_k1", "exp": "E-0136", "event": "started", "t": 1797318144, "gpu": 1}
+{"run_id": "E-0136-p1-acc-A2_20_unc_k1", "exp": "E-0136", "event": "started", "t": 1797318261, "gpu": 5}
+{"run_id": "E-0136-p1-acc-A1_9_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797318552, "start": 1797318088, "gpu": 0}
+{"run_id": "E-0136-p1-acc-A1_20_unc_k1", "exp": "E-0136", "event": "started", "t": 1797318612, "gpu": 0}
+{"run_id": "E-0136-p1-acc-A2_9_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797318715, "start": 1797318144, "gpu": 1}
+{"run_id": "E-0136-p1-acc-A2_20_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797318761, "start": 1797318261, "gpu": 5}
+{"run_id": "E-0136-p1-acc-A2_30_unc_k1", "exp": "E-0136", "event": "started", "t": 1797318775, "gpu": 1}
+{"run_id": "E-0136-p1-acc-A1_20_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797319081, "start": 1797318612, "gpu": 0}
+{"run_id": "E-0136-p1-acc-G9_unc_k1", "exp": "E-0136", "event": "started", "t": 1797319133, "gpu": 4}
+{"run_id": "E-0136-p1-acc-G20_unc_k1", "exp": "E-0136", "event": "started", "t": 1797319201, "gpu": 0}
+{"run_id": "E-0136-p1-acc-A2_30_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797319228, "start": 1797318775, "gpu": 1}
+{"run_id": "E-0136-p1-acc-G30_unc_k1", "exp": "E-0136", "event": "started", "t": 1797319288, "gpu": 1}
+{"run_id": "E-0136-p1-acc-G9_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797319622, "start": 1797319133, "gpu": 4}
+{"run_id": "E-0136-p1-acc-G20_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797319681, "start": 1797319201, "gpu": 0}
+{"run_id": "E-0136-p1-acc-G30_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797319710, "start": 1797319288, "gpu": 1}

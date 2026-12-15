@@ -18,6 +18,8 @@ Wakes (prints `WAKE <time> <what>` lines and exits 0) when:
   - a call ends, or a run leaves the queue / its process is gone without an end line         -> handle it now
     (a run that ended cleanly while other runs of its experiment still run gets its end line written and does not
     wake: the wake comes on the last end, a failed or unknown end, and is listed as "recorded without waking");
+  - an end line appears in jobs.jsonl during the wait (written by the job itself) with failed / unknown / killed, or
+    the experiment's last open run gets one                                                    -> read the log / finalize;
   - a call's streamed output (*.jsonl: `ex` stream-json, `cx --json` logs; a plain json receipt is written only at the
     end and is never judged) or a running job's log has not changed for stall_min / job_stall_min -> stalled;
   - runs of an experiment whose executor call is still alive are left to that executor (its stream shows if it is stuck);
@@ -111,7 +113,7 @@ def holder(path: str) -> str:
             cmd = open(f"/proc/{d}/cmdline", "rb").read().replace(b"\0", b" ").decode(errors="replace")
         except OSError:
             continue
-        if (base in cmd or path in cmd) and "watch.py" not in cmd and not ended(d):
+        if (base in cmd or path in cmd.split()) and "watch.py" not in cmd and not ended(d):   # a relative path: a whole word
             return d
     return ""
 
@@ -266,6 +268,7 @@ def strays(known, min_h=2):
 
 def snapshot(cfg) -> dict:
     """{condition: message}; condition keys start with end:, stall:, away: (a record of another machine, or Slurm unreachable here),
+    ended: (an end line already in jobs.jsonl, e.g. written by the job: wakes only when it appears during the wait),
     site:, stray: or idle:."""
     c, busy = {}, set()          # busy: experiments with a live executor call (it owns its runs' ends)
     for ln in (open("process/calls_running.txt").read().splitlines() if os.path.exists("process/calls_running.txt") else []):
@@ -320,7 +323,7 @@ def snapshot(cfg) -> dict:
     for exp, rid, x in runs:
         state = None
         if rid in far:
-            c[f"end:job {rid}"] = (f"run {exp} {rid} on {str(x.get('where'))[4:].split(':')[0]} wrote EXIT {far[rid][0]} in "
+            c[f"end:job {rid}"] = (f"run {exp} {rid} on {x.get('where')} wrote EXIT {far[rid][0]} in "
                                    f"{x.get('end_file')} with no end line -> watch.py --reconcile")
         elif rid in sid and q is not None:
             state = q.get(sid[rid])
@@ -348,6 +351,22 @@ def snapshot(cfg) -> dict:
             if (x.get("event") != "end" and x.get("status") not in ("done", "failed", "unknown", "killed", "abandoned")
                     and str(x.get("pid", "")).isdigit() and ours(x.get("host"))):
                 known.add(int(x["pid"]))
+    for f in sorted(glob.glob("experiments/*/jobs.jsonl")):  # ends the job wrote itself (no queue / pid event to see)
+        exp = f.split("/")[1]
+        if exp in closed or exp in busy:
+            continue
+        last = {}
+        for x in jsonl(f):
+            if x.get("run_id"):
+                last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
+        t = os.path.getmtime(f)
+        recent = lambda x: time.time() - (x["end"] if isinstance(x.get("end"), (int, float)) else t) < 86400
+        for rid, x in last.items():
+            if x.get("status") in ("failed", "unknown", "killed") and recent(x):
+                c[f"ended:job {rid}"] = f"run {exp} {rid} ended {x['status']} rc={x.get('rc')} -> read its log"
+        if last and not any(x.get("status") in (None, "running", "launched") for x in last.values()) \
+                and any(recent(x) for x in last.values()):
+            c[f"ended:exp {exp}"] = f"all runs of {exp} have end lines -> finalize / read the results"
     for pid, m in strays(known).items():
         c[f"stray:{pid}"] = f"unregistered process {pid} ({m}) -> start helpers with `bg` (kit.sh) or end it"
     try:
@@ -422,15 +441,16 @@ def stamps(t, launched=None):
 
 
 def remote_ends(runs):
-    """{run_id: (rc, end, start)} for ssh runs (`where: ssh:<host>`) whose `end_file` (absolute path on the server of
+    """{run_id: (rc, end, start)} for runs (on a server: `where: [ssh:]<host>`) whose `end_file` (absolute path on the server of
     the file that gets the job's START / EXIT stamps) holds an EXIT written after the launch. Read here when the path
     exists on this machine, else with one ssh call per host: this site's "Ssh <host>:" field in process/sites.md
     (the command that reaches it), default `ssh <host>`. Unreachable or no stamp -> nothing (decides nothing)."""
     by, out = {}, {}
     for rid, x in runs:
         w, f = str(x.get("where", "")), str(x.get("end_file", "")).strip()
-        if w.startswith("ssh:") and f.startswith("/"):
-            by.setdefault(w[4:].split(":")[0].strip(), []).append((rid, x, f))
+        if f.startswith("/"):                          # where: "ssh:<host>[:..]", "<host>[:..]", slurm / local (read here)
+            h = (w[4:] if w.startswith("ssh:") else w).split(":")[0].strip()
+            by.setdefault("" if h in ("slurm", "local") else h, []).append((rid, x, f))
     for host, items in by.items():
         texts = {}
         for _, _, f in items:
@@ -440,7 +460,7 @@ def remote_ends(runs):
                 except OSError:
                     pass
         far = sorted({f for _, _, f in items if f not in texts})
-        if far:
+        if far and host:
             try:
                 s = sites()
                 cmd = s.field(s.mine()[1], f"Ssh {host}") or f"ssh {host}"
@@ -915,7 +935,7 @@ def main(argv=None) -> int:
           "check comes only from its scheduled prompt")
     print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
     print("\n".join(f"- ended: {m}" for m in REAPED))
-    print("\n".join(f"- still: {v}" for v in pend.values()) or "- nothing pending")
+    print("\n".join(f"- still: {v}" for k, v in pend.items() if not k.startswith("ended:")) or "- nothing pending")
     return 0
 
 

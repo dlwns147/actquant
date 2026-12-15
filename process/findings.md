@@ -1,5 +1,10 @@
 # Findings digests (newest first)
 
+## 2026-12-15 16:3x
+Where the project stands: we are testing whether splitting one memory budget between the attention cache and the recurrent state, and re-splitting it by budget and answer length, beats fixed published recipes on a hybrid 4B model. Today's first clean win is on the state side.
+
+- Does our way of choosing a bit width per recurrent-state head beat the published method's own choice (GGA+PW) at the same state memory? Both use the same state compressor and the same attention cache; only which heads get more bits differs. At about 9 MB of state per request, ours is closer to the original model's outputs (divergence lower by about six standard errors) and scores +3.8 ± 2.2 points higher on 120 new math problems (two runs each). At 20 and 30 MB the state is near-lossless for every choice, so there is nothing to win there. A second version of our chooser, built on freshly re-measured per-head costs, did much worse (−14.6 points), so the gain depends on how the per-head costs are measured; that has to be understood before the method is fixed. [E-0136 p1]
+
 ## 2026-12-15 14:3x
 Where the project stands: we are trying to show that, on a hybrid model (Qwen3.5-4B with 4-bit weights) whose memory per request is split between the attention cache and the recurrent state, re-dividing that memory by budget and output length beats fixed recipes. So far our best fixed settings beat two published methods clearly but are level with the strongest one (GGA+PW).
 

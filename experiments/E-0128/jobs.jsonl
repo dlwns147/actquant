@@ -215,3 +215,17 @@
 {"run_id": "E-0128-p9u-w7", "event": "eta", "eta": "2026-12-15T18:00", "note": "PI: p8 acc done by exec_p8 / p9 running"}
 {"run_id": "E-0128-p9u-w4", "event": "eta", "eta": "2026-12-15T18:00", "note": "PI: p8 acc done by exec_p8 / p9 running"}
 {"run_id": "E-0128-p9u-w2b", "event": "eta", "eta": "2026-12-15T18:00", "note": "PI: p8 acc done by exec_p8 / p9 running"}
+{"run_id": "E-0128-p9-ka", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "strided129.py known-answer: p8 joint plans J53917/J60101/J66350 as static SCH cells (fq129 phase path, E125_FUSED=0) vs p8 PLAN cells", "eta": "~10 min"}
+{"run_id": "E-0128-p9-ka", "event": "end", "status": "failed", "rc": 1, "note": "GPU 0 taken by another process (OOM at start); rerun on own GPU after unit workers finish"}
+{"run_id": "E-0128-p9-ka2", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 7 (docker exec aqrl_main)", "cmd": "strided129.py known-answer (rerun of p9-ka)", "eta": "~10 min"}
+{"run_id": "E-0128-p9-ka2", "event": "end", "status": "failed", "rc": 1, "note": "job128.sh does not set CUDA_VISIBLE_DEVICES: ran on GPU 0 (occupied)"}
+{"run_id": "E-0128-p9-ka3", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 7 (docker exec aqrl_main, CUDA_VISIBLE_DEVICES=7)", "cmd": "strided129.py known-answer p8 J plans as static SCH cells", "eta": "~10 min"}
+{"run_id": "E-0128-p9c-sch", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5 (docker exec aqrl_main)", "cmd": "strided129.py 5 joint length-schedule cells S_M{40,60,90,130,200} (window-front lookups, one-way demotion)", "eta": "~10 min"}
+{"run_id": "E-0128-p9c-st", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2 (docker exec aqrl_main)", "cmd": "strided129.py 16 static picks ST9_L*_M* from the new chunk-measured cumulative front", "eta": "~15 min"}
+{"run_id": "E-0128-p9u-w7", "event": "eta", "eta": "2026-12-15T18:30", "note": "PI: p9 running"}
+{"run_id": "E-0128-p9u-w4", "event": "eta", "eta": "2026-12-15T18:30", "note": "PI: p9 running"}
+{"run_id": "E-0128-p9u-w2b", "event": "eta", "eta": "2026-12-15T18:30", "note": "PI: p9 running"}
+{"run_id": "E-0128-p9-ka3", "event": "eta", "eta": "2026-12-15T18:30", "note": "PI: p9 running"}
+{"run_id": "E-0128-p9c-sch", "event": "eta", "eta": "2026-12-15T18:30", "note": "PI: p9 running"}
+{"run_id": "E-0128-p9c-st", "event": "eta", "eta": "2026-12-15T18:30", "note": "PI: p9 running"}
+{"run_id": "E-0128-p9acc-smoke", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 7 (docker exec aqrl_main)", "cmd": "p9acc.sh smoke: S_M90 k0 n=6 (run129 schedule generation path, E129_DBG phase histogram)", "eta": "~10 min"}

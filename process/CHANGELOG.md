@@ -152,3 +152,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 12-15 12:3x kit e3bed88 -> 1e47c3f: copied scripts/watch.py (8bc24f7 follow-up repair check).
 - 12-15 14:3x kit 1e47c3f -> a0deb65: PROCESS.md, scripts/watch.py (findings digest for outside readers).
 - 12-15 15:3x kit a0deb65 -> 5fc83ee: prompts/launch_check.md (baseline brief lock line).
+- 12-15 16:3x kit 5fc83ee -> c056e49: scripts/watch.py (job-written end lines wake the PI).

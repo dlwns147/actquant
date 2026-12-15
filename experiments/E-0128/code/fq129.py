@@ -297,8 +297,13 @@ def _phase(ssm, idx, ql, j, fresh):
     if fresh is not None: pos[sl] = torch.where(fresh, torch.zeros_like(pos[sl]), pos[sl])
     e = pos[sl] + ql
     T = S['T']; ph = ((e > T[0]).int() + (e > T[1]).int() + (e > T[2]).int())
+    if os.environ.get('E129_DBG') and j == 0:
+        h_ = S.setdefault('hist', torch.zeros(4, dtype=torch.int64)); h_ += torch.bincount(ph.cpu().long(), minlength=4)[:4]
     if j == 23: pos[sl] = e
     return ph.to(torch.int32)
+
+
+import atexit; atexit.register(lambda: print('[fq129] phase histogram (rows x steps at layer 0):', S.get('hist'), 'STATS', STATS, flush=True) if os.environ.get('E129_DBG') else None)
 
 
 def apply_prefill(ssm, idx, j, ql=None, fresh=None):
