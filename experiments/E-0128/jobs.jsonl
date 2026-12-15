@@ -391,3 +391,9 @@
 {"run_id": "E-0128-p16-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:35"}
 {"run_id": "E-0128-p16-g5", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797343780, "where": "gs15 aqrl_main GPU 5", "note": "PI: K4A7r K4 KV + small our-DP state"}
 {"run_id": "E-0128-p16-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:35"}
+{"run_id": "E-0128-p16-g4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797345383, "by": "PI"}
+{"run_id": "E-0128-p16-g5", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797345383, "by": "PI"}
+{"run_id": "E-0128-p17-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797345383, "where": "gs15 aqrl_main GPU 4", "note": "PI: D93fr seeds 2,3 on p11 fresh120 items"}
+{"run_id": "E-0128-p17-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T00:00"}
+{"run_id": "E-0128-p17-g5", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797345383, "where": "gs15 aqrl_main GPU 5", "note": "PI: G93fr seeds 2,3 on p11 fresh120 items"}
+{"run_id": "E-0128-p17-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T00:00"}
