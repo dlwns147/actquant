@@ -1,0 +1,6 @@
+# E-0136 p3 — confirm the state-allocation win (our DP vs GGA+PW rule) on fresh items and a second task
+Read experiments/E-0136/report.md p1-p2 and results/tables_p2.md, process/directives.md D-126. p2: at 7 MB our per-head DP state plan (A, E-0118 costs) beat the GGA+PW rule (G) by +18.3±3.4 pt on MATH; +5.8±2.1 at 12 MB where JSD shows no gap.
+1. Check that the E-0118 calibration traces and the 40 JSD traces and the p2 accuracy items are disjoint; report overlaps.
+2. Accuracy A vs G (same codec with PW, same bytes, bf16 KV) on FRESH items not used in p1/p2: MATH 120 x 2 seeds at 7, 9.09 and 12 MB, and ZebraLogic 120 x 2 seeds at 7 and 12 MB. Paired SE; also accuracy by n_gen bin.
+3. If 12 MB again shows a gap that JSD does not, re-run that point with a third seed and report whether it holds.
+All GPU work INSIDE aqrl_main (`docker exec aqrl_main bash -lc '...'`, CUDA_VISIBLE_DEVICES set explicitly), never chmod/sudo, never touch other containers. Use only gs15 GPU 0 (and any of 1, 2, 4, 5, 7 that E-0128 p11 leaves at 0 MiB; check with nvidia-smi immediately before each launch). Launch/end lines in experiments/E-0136/jobs.jsonl. Korean section "probe p3" in report.md. Budget <= 10 GPU-h. Work through all steps; no questions; wait for your own runs.

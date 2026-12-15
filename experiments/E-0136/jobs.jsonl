@@ -19,3 +19,29 @@
 {"run_id": "E-0136-p1-A2", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p1 finished"}
 {"run_id": "E-0136-p2-launch", "event": "started", "t": 1797323880, "note": "chain136p2 GPU0 + p136p2 workers GPU0/1/2, waiting for free GPUs"}
 {"run_id": "E-0136-p2-launch", "event": "eta", "eta": "2026-12-15T19:30", "note": "PI hourly"}
+{"run_id": "p2-jsd", "exp": "E-0136", "event": "started", "t": 1797324161, "gpu": 0}
+{"run_id": "E-0136-p2-acc-G6_unc_k0", "exp": "E-0136", "event": "started", "t": 1797324236, "gpu": 1}
+{"run_id": "E-0136-p2-acc-A7_unc_k0", "exp": "E-0136", "event": "started", "t": 1797324236, "gpu": 2}
+{"run_id": "p2-jsd", "exp": "E-0136", "event": "end", "t": 1797324502, "gpu": 0, "rc": 0, "start": 1797324161}
+{"run_id": "E-0136-p2-acc-A6_unc_k0", "exp": "E-0136", "event": "started", "t": 1797324563, "gpu": 0}
+{"run_id": "E-0136-p2-acc-A7_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797324846, "start": 1797324236, "gpu": 2}
+{"run_id": "E-0136-p2-acc-G12_unc_k0", "exp": "E-0136", "event": "started", "t": 1797324907, "gpu": 2}
+{"run_id": "E-0136-p2-acc-G6_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797325022, "start": 1797324236, "gpu": 1}
+{"run_id": "E-0136-p2-acc-A12_unc_k0", "exp": "E-0136", "event": "started", "t": 1797325082, "gpu": 1}
+{"run_id": "E-0136-p2-acc-A6_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797325360, "start": 1797324563, "gpu": 0}
+{"run_id": "E-0136-p2-acc-G12_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797325419, "start": 1797324907, "gpu": 2}
+{"run_id": "E-0136-p2-acc-G7_unc_k0", "exp": "E-0136", "event": "started", "t": 1797325421, "gpu": 0}
+{"run_id": "E-0136-p2-acc-A7_unc_k1", "exp": "E-0136", "event": "started", "t": 1797325479, "gpu": 2}
+{"run_id": "E-0136-p2-acc-A12_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797325549, "start": 1797325082, "gpu": 1}
+{"run_id": "E-0136-p2-acc-G6_unc_k1", "exp": "E-0136", "event": "started", "t": 1797325609, "gpu": 1}
+{"run_id": "E-0136-p2-acc-G7_unc_k0", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797326095, "start": 1797325421, "gpu": 0}
+{"run_id": "E-0136-p2-acc-A7_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797326115, "start": 1797325479, "gpu": 2}
+{"run_id": "E-0136-p2-acc-A6_unc_k1", "exp": "E-0136", "event": "started", "t": 1797326155, "gpu": 0}
+{"run_id": "E-0136-p2-acc-G12_unc_k1", "exp": "E-0136", "event": "started", "t": 1797326176, "gpu": 2}
+{"run_id": "E-0136-p2-acc-G6_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797326401, "start": 1797325609, "gpu": 1}
+{"run_id": "E-0136-p2-acc-A12_unc_k1", "exp": "E-0136", "event": "started", "t": 1797326462, "gpu": 1}
+{"run_id": "E-0136-p2-acc-G12_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797326672, "start": 1797326176, "gpu": 2}
+{"run_id": "E-0136-p2-acc-A12_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797326939, "start": 1797326462, "gpu": 1}
+{"run_id": "E-0136-p2-acc-A6_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797326947, "start": 1797326155, "gpu": 0}
+{"run_id": "E-0136-p2-acc-G7_unc_k1", "exp": "E-0136", "event": "started", "t": 1797327007, "gpu": 0}
+{"run_id": "E-0136-p2-acc-G7_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797327722, "start": 1797327007, "gpu": 0}
