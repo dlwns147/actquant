@@ -325,3 +325,10 @@
 {"run_id": "E-0128-p11acc-KF2", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 5, 0.72 h, results/p11/acc11/"}
 {"run_id": "E-0128-p12acc", "exp": "E-0128", "event": "start", "status": "running", "note": "p12 accuracy: 11 arms x seeds 0,1 on fresh120_p12 (new items), workers on gs15 GPU 1,4,5 (aqrl_main, each 0 MiB at launch); per-arm start/end in E-0132/jobs12_gs15.jsonl; smoke SMK (2 items, JOINT82) ok"}
 {"run_id": "E-0128-p12acc", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:00"}
+{"run_id": "E-0128-p12acc", "exp": "E-0128", "event": "end", "status": "done", "note": "p12: 11 arms x seeds 0,1 on fresh120_p12, all rc 0, gs15 GPU 1/4/5/7, ~2.8 GPU-h; joint ~ K3+DP state (-1.2+-2.2 @82, -3.8+-2.7 @93), +7.9+-2.9 vs K2+DP @72; DP state > GGA+PW rule at K3 (+5.0+-2.4, +6.7+-2.8); results/p12/acc_p12.md"}
+{"run_id": "E-0128-p12r-g1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797336439, "where": "gs15 aqrl_main GPU 1", "note": "PI: p12 replication seeds 2,3 on fresh120_p12 (D82r G82r / D93r G93r / F3r) via /SSD/actquant_rloop/E-0128/p12/p12acc.sh; per-tag lines in /SSD/actquant_rloop/E-0132/jobs12_gs15.jsonl"}
+{"run_id": "E-0128-p12r-g1", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:45"}
+{"run_id": "E-0128-p12r-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797336439, "where": "gs15 aqrl_main GPU 4", "note": "PI: p12 replication seeds 2,3 on fresh120_p12 (D82r G82r / D93r G93r / F3r) via /SSD/actquant_rloop/E-0128/p12/p12acc.sh; per-tag lines in /SSD/actquant_rloop/E-0132/jobs12_gs15.jsonl"}
+{"run_id": "E-0128-p12r-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:45"}
+{"run_id": "E-0128-p12r-g5", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797336439, "where": "gs15 aqrl_main GPU 5", "note": "PI: p12 replication seeds 2,3 on fresh120_p12 (D82r G82r / D93r G93r / F3r) via /SSD/actquant_rloop/E-0128/p12/p12acc.sh; per-tag lines in /SSD/actquant_rloop/E-0132/jobs12_gs15.jsonl"}
+{"run_id": "E-0128-p12r-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:45"}

@@ -1,0 +1,24 @@
+{"run_id": "E-0128-p12acc-SMK", "event": "started", "t": 1797333080, "gpu": 1}
+{"run_id": "E-0128-p12acc-SMK", "event": "end", "rc": 0, "t": 1797333214, "start": 1797333080, "gpu": 1}
+{"run_id": "E-0128-p12acc-J82", "event": "started", "t": 1797333225, "gpu": 1}
+{"run_id": "E-0128-p12acc-D82", "event": "started", "t": 1797333228, "gpu": 4}
+{"run_id": "E-0128-p12acc-G82", "event": "started", "t": 1797333229, "gpu": 5}
+{"run_id": "E-0128-p12acc-J93", "event": "started", "t": 1797333287, "gpu": 7}
+{"run_id": "E-0128-p12acc-D82", "event": "end", "rc": 0, "t": 1797334088, "start": 1797333228, "gpu": 4}
+{"run_id": "E-0128-p12acc-D93", "event": "started", "t": 1797334089, "gpu": 4}
+{"run_id": "E-0128-p12acc-J82", "event": "end", "rc": 0, "t": 1797334110, "start": 1797333225, "gpu": 1}
+{"run_id": "E-0128-p12acc-G93", "event": "started", "t": 1797334110, "gpu": 1}
+{"run_id": "E-0128-p12acc-G82", "event": "end", "rc": 0, "t": 1797334169, "start": 1797333229, "gpu": 5}
+{"run_id": "E-0128-p12acc-J72", "event": "started", "t": 1797334170, "gpu": 5}
+{"run_id": "E-0128-p12acc-J93", "event": "end", "rc": 0, "t": 1797334212, "start": 1797333287, "gpu": 7}
+{"run_id": "E-0128-p12acc-D72", "event": "started", "t": 1797334212, "gpu": 7}
+{"run_id": "E-0128-p12acc-D93", "event": "end", "rc": 0, "t": 1797334949, "start": 1797334089, "gpu": 4}
+{"run_id": "E-0128-p12acc-F3", "event": "started", "t": 1797334950, "gpu": 4}
+{"run_id": "E-0128-p12acc-G93", "event": "end", "rc": 0, "t": 1797335041, "start": 1797334110, "gpu": 1}
+{"run_id": "E-0128-p12acc-JLO82", "event": "started", "t": 1797335041, "gpu": 1}
+{"run_id": "E-0128-p12acc-J72", "event": "end", "rc": 0, "t": 1797335111, "start": 1797334170, "gpu": 5}
+{"run_id": "E-0128-p12acc-JHI82", "event": "started", "t": 1797335112, "gpu": 5}
+{"run_id": "E-0128-p12acc-D72", "event": "end", "rc": 0, "t": 1797335289, "start": 1797334212, "gpu": 7}
+{"run_id": "E-0128-p12acc-F3", "event": "end", "rc": 0, "t": 1797335718, "start": 1797334950, "gpu": 4}
+{"run_id": "E-0128-p12acc-JLO82", "event": "end", "rc": 0, "t": 1797335929, "start": 1797335041, "gpu": 1}
+{"run_id": "E-0128-p12acc-JHI82", "event": "end", "rc": 0, "t": 1797335998, "start": 1797335112, "gpu": 5}

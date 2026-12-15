@@ -1,0 +1,11 @@
+J72|M|/SSD/actquant_rloop/E-0128/p12/plans/kv_JOINT72.json JX72 /SSD/actquant_rloop/E-0128/p12/plans/plan_JOINT72.pt 9161568|0,1
+D72|J|K2 DK72 /SSD/actquant_rloop/E-0128/p12/plans/plan_K2D72.pt 17140320 -|0,1
+J82|M|/SSD/actquant_rloop/E-0128/p12/plans/kv_JOINT82.json JX82 /SSD/actquant_rloop/E-0128/p12/plans/plan_JOINT82.pt 10224224|0,1
+D82|J|K3 DK82 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D82.pt 9084000 -|0,1
+G82|J|K3 JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096 -|0,1
+J93|M|/SSD/actquant_rloop/E-0128/p12/plans/kv_JOINT93.json JX93 /SSD/actquant_rloop/E-0128/p12/plans/plan_JOINT93.pt 10886496|0,1
+D93|J|K3 DK93 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt 20004192 -|0,1
+G93|J|K3 JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304 -|0,1
+F3|F|K3|0,1
+JLO82|M|/SSD/actquant_rloop/E-0128/p12/plans/kv_JLO82.json JXL82 /SSD/actquant_rloop/E-0128/p12/plans/plan_JLO82.pt 9084512|0,1
+JHI82|M|/SSD/actquant_rloop/E-0128/p12/plans/kv_JHI82.json JXH82 /SSD/actquant_rloop/E-0128/p12/plans/plan_JHI82.pt 11363936|0,1
