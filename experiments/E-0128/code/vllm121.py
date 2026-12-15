@@ -70,7 +70,7 @@ def _kvq_mix(Kc, Vc, BT, QSL, SL, NR, bt_stride, BS, sKb, sKt, sKh, sVb, sVt, sV
             if ql > 1:
                 hi = (e - 1) // G - 1
                 lo = 0
-                if s > 0: lo = (s - 1) // G - 1
+                if s > 0: lo = tl.maximum((s - 1) // G - 1, 0)   # p8 fix: s <= 128 gave lo = -1 -> group -1 read garbage (NaN) on the 2nd chunk
                 for g in range(lo, hi):
                     _fq_group_kv(Kc, Vc, BT, r, g, h, bt_stride, BS, sKb, sKt, sKh, sVb, sVt, sVh, qk, qv, G, D)
                     if h == 0: tl.atomic_add(CNT + 1, 1)

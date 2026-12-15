@@ -177,3 +177,29 @@
 {"run_id": "E-0128-p8-g2", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: p8 chunked strided JSD curves vs original teacher"}
 {"run_id": "E-0128-p8-g4", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: p8 chunked strided JSD curves vs original teacher"}
 {"run_id": "E-0128-p8-g5", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: p8 chunked strided JSD curves vs original teacher"}
+{"run_id": "E-0128-p8-r0", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "strided128_p8.py PLAN cells (rerun after vllm121 _kvq_mix lo<0 fix)", "eta": "~15 min"}
+{"run_id": "E-0128-p8-r1", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 1 (docker exec aqrl_main)", "cmd": "strided128_p8.py PLAN cells (rerun after vllm121 _kvq_mix lo<0 fix)", "eta": "~15 min"}
+{"run_id": "E-0128-p8-r2", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2 (docker exec aqrl_main)", "cmd": "strided128_p8.py PLAN cells (rerun after vllm121 _kvq_mix lo<0 fix)", "eta": "~15 min"}
+{"run_id": "E-0128-p8-r4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 4 (docker exec aqrl_main)", "cmd": "strided128_p8.py PLAN cells (rerun after vllm121 _kvq_mix lo<0 fix)", "eta": "~15 min"}
+{"run_id": "E-0128-p8-r5", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5 (docker exec aqrl_main)", "cmd": "strided128_p8.py PLAN cells (rerun after vllm121 _kvq_mix lo<0 fix)", "eta": "~15 min"}
+{"run_id": "E-0128-p8acc-g0", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "p8acc.sh 0 J53917 J66350 (fresh120 x1 seed, uncapped, cap 16384)", "eta": "~1-2 h"}
+{"run_id": "E-0128-p8acc-g2", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2 (docker exec aqrl_main)", "cmd": "p8acc.sh 2 ST_K4_u4 GGA_K3_ALL16 (fresh120 x1 seed, uncapped, cap 16384)", "eta": "~1-2 h"}
+{"run_id": "E-0128-p8acc-g4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 4 (docker exec aqrl_main)", "cmd": "p8acc.sh 4 J60101 ST_K4_u2 (fresh120 x1 seed, uncapped, cap 16384)", "eta": "~1-2 h"}
+{"run_id": "E-0128-p8acc-g5", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5 (docker exec aqrl_main)", "cmd": "p8acc.sh 5 GGA_K3_S20 (fresh120 x1 seed, uncapped, cap 16384)", "eta": "~1-2 h"}
+{"run_id": "E-0128-p8-teacher", "event": "end", "status": "done", "rc": 0, "note": "teacher logits, original bf16 Qwen3.5-4B, chunked 128"}
+{"run_id": "E-0128-p8-g0", "event": "end", "status": "done", "rc": 0, "note": "floor + PK cells (valid)"}
+{"run_id": "E-0128-p8-g2", "event": "end", "status": "done", "rc": 0, "note": "PLAN cells: NaN (vllm121 _kvq_mix lo<0), discarded"}
+{"run_id": "E-0128-p8-g4", "event": "end", "status": "done", "rc": 0, "note": "PLAN cells: NaN, discarded"}
+{"run_id": "E-0128-p8-g5", "event": "end", "status": "done", "rc": 0, "note": "PLAN cells: NaN, discarded"}
+{"run_id": "E-0128-p8-r0", "event": "end", "status": "done", "rc": 0, "note": "PLAN cells after fix (valid)"}
+{"run_id": "E-0128-p8-r1", "event": "end", "status": "done", "rc": 0, "note": "PLAN cells after fix (valid)"}
+{"run_id": "E-0128-p8-r2", "event": "end", "status": "done", "rc": 0, "note": "PLAN cells after fix (valid)"}
+{"run_id": "E-0128-p8-r4", "event": "end", "status": "done", "rc": 0, "note": "PLAN cells after fix (valid)"}
+{"run_id": "E-0128-p8-r5", "event": "end", "status": "done", "rc": 0, "note": "PLAN cells after fix (valid)"}
+{"run_id": "E-0128-p8acc-J53917", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}
+{"run_id": "E-0128-p8acc-J66350", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}
+{"run_id": "E-0128-p8acc-ST_K4_u4", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}
+{"run_id": "E-0128-p8acc-GGA_K3_ALL16", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}
+{"run_id": "E-0128-p8acc-J60101", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}
+{"run_id": "E-0128-p8acc-ST_K4_u2", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}
+{"run_id": "E-0128-p8acc-GGA_K3_S20", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}

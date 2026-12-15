@@ -1,0 +1,14 @@
+{"run_id": "E-0128-p8acc-J53917", "event": "started", "t": 1797313260, "gpu": 0}
+{"run_id": "E-0128-p8acc-ST_K4_u4", "event": "started", "t": 1797313261, "gpu": 2}
+{"run_id": "E-0128-p8acc-J60101", "event": "started", "t": 1797313261, "gpu": 4}
+{"run_id": "E-0128-p8acc-GGA_K3_S20", "event": "started", "t": 1797313261, "gpu": 5}
+{"run_id": "E-0128-p8acc-GGA_K3_S20", "event": "end", "rc": 0, "t": 1797313762, "start": 1797313261, "gpu": 5}
+{"run_id": "E-0128-p8acc-J53917", "event": "end", "rc": 0, "t": 1797313788, "start": 1797313260, "gpu": 0}
+{"run_id": "E-0128-p8acc-J66350", "event": "started", "t": 1797313788, "gpu": 0}
+{"run_id": "E-0128-p8acc-J60101", "event": "end", "rc": 0, "t": 1797313789, "start": 1797313261, "gpu": 4}
+{"run_id": "E-0128-p8acc-ST_K4_u2", "event": "started", "t": 1797313789, "gpu": 4}
+{"run_id": "E-0128-p8acc-J66350", "event": "end", "rc": 0, "t": 1797314271, "start": 1797313788, "gpu": 0}
+{"run_id": "E-0128-p8acc-ST_K4_u4", "event": "end", "rc": 0, "t": 1797314578, "start": 1797313261, "gpu": 2}
+{"run_id": "E-0128-p8acc-GGA_K3_ALL16", "event": "started", "t": 1797314578, "gpu": 2}
+{"run_id": "E-0128-p8acc-ST_K4_u2", "event": "end", "rc": 0, "t": 1797314658, "start": 1797313789, "gpu": 4}
+{"run_id": "E-0128-p8acc-GGA_K3_ALL16", "event": "end", "rc": 0, "t": 1797315035, "start": 1797314578, "gpu": 2}
