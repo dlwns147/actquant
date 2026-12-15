@@ -127,7 +127,7 @@
 - E-0125 · - · E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and the cheapest exact sp… · ESTIMAND MISSING
 - E-0126 · running · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
 - E-0127 · - · E-0127 — one cap- and length-agnostic joint downgrade ladder (KV units + state heads), applied onli… · ESTIMAND MISSING
-- E-0128 · - · E-0128 — ONE multi-objective search over joint KV x state plans (Pareto archive; caps and lengths a… · ESTIMAND MISSING
+- E-0128 · - · (p4 12-15: front length ladder loses to K3-LS20 by 3.6-8.9 pt) E-0128 — ONE multi-objective search over joint KV x state plans (Pareto archive; caps and lengths a… · ESTIMAND MISSING
 - E-0129 · - · E-0129 — motivation study for joint KV x recurrent-state quantization on the hybrid (analysis conta… · ESTIMAND MISSING
 - E-0130 · - · E-0130 — First test, batch 261215-0400-motivation K1: compress the RUNNING state under shared-pool … · ESTIMAND MISSING
 - E-0131 · - · E-0131 — First test, batch 261215-0400-motivation K2: should the KV demotion choice use the schedul… · ESTIMAND MISSING

@@ -1,0 +1,38 @@
+cap 96
+ LAD: acc 70.0 hit_cap 29.4 mean tot 9112 median 7353
+   tot [0,5120) rows 109 acc 100.0
+   tot [5120,9216) rows 103 acc 98.1
+   tot [9216,13312) rows 37 acc 100.0
+   tot [13312,99999) rows 111 acc 4.5
+ LS20: acc 78.9 hit_cap 20.6 mean tot 8622 median 6967
+   tot [0,5120) rows 112 acc 100.0
+   tot [5120,9216) rows 117 acc 100.0
+   tot [9216,13312) rows 35 acc 97.1
+   tot [13312,99999) rows 96 acc 21.9
+ fp32: acc 70.8 hit_cap 28.3 mean tot 9290 median 7614
+   tot [0,5120) rows 109 acc 100.0
+   tot [5120,9216) rows 94 acc 98.9
+   tot [9216,13312) rows 37 acc 97.3
+   tot [13312,99999) rows 120 acc 14.2
+  by fp32 length [0,5120): n 109 LAD 89.0 fp32 100.0 LS20 100.0
+  by fp32 length [5120,10240): n 104 LAD 84.6 fp32 99.0 LS20 95.2
+  by fp32 length [10240,99999): n 147 LAD 45.6 fp32 29.3 LS20 51.7
+cap 128
+ LAD: acc 78.6 hit_cap 20.6 mean tot 8821 median 7598
+   tot [0,5120) rows 109 acc 100.0
+   tot [5120,9216) rows 103 acc 99.0
+   tot [9216,13312) rows 56 acc 98.2
+   tot [13312,99999) rows 92 acc 18.5
+ LS20: acc 82.2 hit_cap 16.7 mean tot 8427 median 6944
+   tot [0,5120) rows 112 acc 100.0
+   tot [5120,9216) rows 112 acc 99.1
+   tot [9216,13312) rows 56 acc 96.4
+   tot [13312,99999) rows 80 acc 23.8
+ fp32: acc 81.4 hit_cap 17.8 mean tot 8468 median 6944
+   tot [0,5120) rows 112 acc 100.0
+   tot [5120,9216) rows 115 acc 98.3
+   tot [9216,13312) rows 52 acc 98.1
+   tot [13312,99999) rows 81 acc 21.0
+  by fp32 length [0,5120): n 112 LAD 92.0 fp32 100.0 LS20 100.0
+  by fp32 length [5120,10240): n 129 LAD 87.6 fp32 98.4 LS20 97.7
+  by fp32 length [10240,99999): n 119 LAD 56.3 fp32 45.4 LS20 48.7

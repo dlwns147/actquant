@@ -1,5 +1,8 @@
 # Findings digests (newest first)
 
+## 2026-12-15 10:5x
+- E-0128 p4 (dev, unaudited): reading the one-search front as a length ladder (re-plan every 1K tokens, one-way demotions) loses to the simple late switch K3-LS20 — 96 MB −8.9±2.4 pt, 128 MB −3.6±1.8; its first-stage plan already quantizes the state, costing short answers 8–11 pt. Matters: keeping the state exact until memory binds is what the late switch gets right; the front-ladder line is dropped. Next: K3-LS20 replicate on fresh items (E-0132 p3) decides whether to preregister the method contest.
+
 ## 2026-12-15 10:2x
 - E-0126 p8 (single runs, unaudited): the packed engine reaches the D3 serving bar — K2S5 6,858, JK128L16 6,466, S20 6,010 tok/s per RTX PRO 6000 (600 s window, continuous admission). Matters: D3 within reach for every arm; S20 margin is thin (one run, +0.2%); repeats + state-codec kernel in p9.
 

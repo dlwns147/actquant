@@ -1,0 +1,12 @@
+{"run_id": "E-0128-p4-LAD_m96_k0", "event": "started", "t": 1797298162, "gpu": 0}
+{"run_id": "E-0128-p4-LAD_m128_k0", "event": "started", "t": 1797298225, "gpu": 1}
+{"run_id": "E-0128-p4-LAD_m96_k1", "event": "started", "t": 1797298289, "gpu": 4}
+{"run_id": "E-0128-p4-LAD_m128_k1", "event": "started", "t": 1797298352, "gpu": 5}
+{"run_id": "E-0128-p4-LAD_m96_k0", "event": "end", "rc": 0, "t": 1797298770, "start": 1797298162, "gpu": 0}
+{"run_id": "E-0128-p4-LAD_m128_k0", "event": "end", "rc": 0, "t": 1797298791, "start": 1797298225, "gpu": 1}
+{"run_id": "E-0128-p4-LAD_m96_k2", "event": "started", "t": 1797298831, "gpu": 0}
+{"run_id": "E-0128-p4-LAD_m96_k1", "event": "end", "rc": 0, "t": 1797298885, "start": 1797298289, "gpu": 4}
+{"run_id": "E-0128-p4-LAD_m128_k2", "event": "started", "t": 1797298911, "gpu": 1}
+{"run_id": "E-0128-p4-LAD_m128_k1", "event": "end", "rc": 0, "t": 1797298916, "start": 1797298352, "gpu": 5}
+{"run_id": "E-0128-p4-LAD_m96_k2", "event": "end", "rc": 0, "t": 1797299427, "start": 1797298831, "gpu": 0}
+{"run_id": "E-0128-p4-LAD_m128_k2", "event": "end", "rc": 0, "t": 1797299457, "start": 1797298911, "gpu": 1}
