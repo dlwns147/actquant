@@ -499,3 +499,4 @@
 {"run_id": "E-0128-p26cref4", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T09:40"}
 {"run_id": "E-0128-p26cacc", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T09:40"}
 {"run_id": "E-0128-exec_p26c", "exp": "E-0128", "event": "end", "status": "done", "t": 1797373885, "note": "call done: burned outputs moved, p26_math240 frozen, p26cref4 + p26cacc launched (detached, running on gs15 GPUs 1,2,4,5,7); results pending"}
+{"run_id": "E-0128-p26b2", "exp": "E-0128", "event": "end", "status": "done", "t": 1797376552, "note": "Part B done: teacher-forced JSD prefers JSD-cost plans (resolved), accuracy prefers gradient plans; on-policy traces flip sign but unresolved (n=30)"}
