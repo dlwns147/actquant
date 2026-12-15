@@ -9,6 +9,7 @@
 > D-002..D-014 were carried over from the engine-era file (archive/engine/process/directives_engine.md) on 12-07;
 
 ## Active
+- D-120 · 2026-12-15 14:4x · all · "strided 로 해서 chunk 단위로 forward 한걸로 하지?" — PI reading: the performance proxy for the search = strided chunked-forward JSD through the real cache path WITH the memory cap (eviction) applied, so the KV:state budget trade-off is in the objective (p2u had eviction off; v1 DP costs were uncapped fast128). E-0128 p7.
 - D-119 · 2026-12-15 14:3x · all · "같은 메모리 예산을 KV와 상태가 나눠 쓰고, 그 최적 비율이 한도와 길이에 따라 바뀐다 <- 가 우리가 원하는 거잖아" — PI reading: this IS the D1 claim: the method = re-split one budget between KV and state per cap and length (one-search front lookups); its control is ANY single fixed split used at every cap/length (incl. KIVI, GGA+PW), not the per-cap best static cell (which is itself a per-cap split). Test: E-0128 p6 (caps 64-256 MB, length bins).
 - D-118 · 2026-12-15 14:1x · all · "아니 왜 또 하나만 고려하고있냐고 둘다 joint 하게 고려하라고 아오진짜" — PI reading: repeat of D-099; the PI answered D-117 with a KV-width grid x two state options (E-0132 p7, killed). Never fix or sweep one axis: every D1 plan is ONE joint KV x state allocation chosen together per cap and length (E-0128 p5 joint ladder v2 on the full joint front).
 - D-117 · 2026-12-15 14:0x · all · "그니까 왜 KV를 3비트로 고정하냐고" — PI reading: KV width was never shown optimal (static grid had only K3 and PK; later probes held K3 fixed); every D1 comparison sweeps KV widths {2,3,4} incl. K/V split per cap, not K3 alone (E-0132 p7).

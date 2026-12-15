@@ -162,3 +162,4 @@
 {"run_id": "E-0128-p4", "event": "end", "status": "done", "note": "6 jobs rc 0, ~1.2 GPU-h; ladder < K3-LS20 at both caps (report probe p4)"}
 {"run_id": "E-0128-p5-smoke", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 1,4 (docker exec aqrl_main)", "cmd": "p5 smoke: t_p4.sh oracle 1-step ladder vs static m96_s0 (A,B) + real ladders m96 / m128 (C,D), 3 items", "eta": "~15 min"}
 {"run_id": "E-0128-p5-smoke", "event": "note", "note": "first launch used t_p4.sh (hard-coded p4 dir) and was killed after ~1 min; it overwrote p4/logs/t_A.log, t_C.log and deleted p4/test/A_pm.jsonl, C_pm.jsonl (p4 smoke raw outputs; summaries remain in results/p4/smoke_A_*.txt). Relaunched with t_p5.sh in p5/."}
+{"run_id": "E-0128-p5-smoke", "event": "end", "status": "killed", "rc": -1, "note": "PI: p5/p6 stopped to switch the DP proxy to capped strided JSD (user 14:4x)"}
