@@ -214,3 +214,4 @@ FP16 on prose, "grid" = memory-corrected grid). Single greedy run per configurat
 - 77 MB: JW77 72.7 (between JW72 67.1 and JW82 77.5). 87 MB: JW87 77.9 vs DW87 79.4: −1.5±1.9 (tie).
 - 82 MB with 6 seeds: JW82 78.6 vs D82 77.5: +1.1±1.4 (tie); seeds 4,5 alone 0.0±2.2. JW82 − G82 +6.3±1.6.
 - Reading: the one-score joint plan helps at the KV choice (JW72 > K2 DP), ties D at >= 82 MB, and its state half is worse than gradient-cost at low state bytes. Next: seeds 4,5 for J72/JW72 (launched), then a state unit cost that sees long generation under the SAME score for KV and state (JSD on late-bin positions / student-rollout traces), not a score swap.
+- (06:4x) DW82x done: 6 seeds DW82 73.6 vs D82 77.5: −3.9±1.5 (JSD-cost state < gradient-cost state at equal bytes, now 2.6 SE). JW82 − DW82 +5.0±1.5.
