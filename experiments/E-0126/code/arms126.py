@@ -9,10 +9,10 @@ p3 (kvh126, KV widths per attention layer x KV head x K/V; env E126_KVH=1 set by
 import os, sys
 R = os.environ.get('RLOOP', '/SSD/actquant_rloop/work/rloop') + '/experiments'
 PD = os.environ.get('E126_PLANDIR', '')        # gs15: /SSD/actquant_rloop/E-0126/plans (copies; the gs15 rloop checkout has no E-0121 results)
-PLANS = dict(S20=f'{R}/E-0121/results/plans/plan_S20.pt', S30=f'{R}/E-0121/results/plans/plan_S30.pt',
+PLANS = dict(S20=f'{R}/E-0121/results/plans/plan_S20.pt', S30=f'{R}/E-0121/results/plans/plan_S30.pt', F32=f'{R}/E-0121/results/plans/plan_F32.pt',
              J128L16=f'{R}/E-0121/results/anchors/plan_J128L16.pt', J96L8=f'{R}/E-0121/results/anchors/plan_J96L8.pt')
 if PD: PLANS = {k: f'{PD}/' + v.rsplit('/', 1)[1] for k, v in PLANS.items()}
-ROWS = {'S20': ('U4', 'S20'), 'S30': ('U4', 'S30'), 'K3S20': ('U3', 'S20'), 'K3S30': ('U3', 'S30'), 'K2S20': ('U2', 'S20'),
+ROWS = {'S20': ('U4', 'S20'), 'S30': ('U4', 'S30'), 'K3S20': ('U3', 'S20'), 'K3S30': ('U3', 'S30'), 'K2S20': ('U2', 'S20'), 'K3F32': ('U3', 'F32'),
         'SJ128L16': ('U4', 'J128L16'), 'SJ96L8': ('U4', 'J96L8')}
 KVJ = dict(J128L16=f'{R}/E-0121/results/anchors/joint121_plans/kv_J128L16.json', J96L8=f'{R}/E-0121/results/anchors/joint121_plans/kv_J96L8.json')
 if PD: KVJ = {k: f'{PD}/' + v.rsplit('/', 1)[1] for k, v in KVJ.items()}
@@ -36,6 +36,7 @@ def add():
     if os.environ.get('E126_PACK', '1') == '1': import pack126   # noqa: F401  (p4: batched KV flush; after kvh126)
     if os.environ.get('E126_CONV', '1') == '1': import convk126   # noqa: F401  (p4: one-launch causal_conv1d_update)
     if os.environ.get('E126_PRETEST') == '1' or os.environ.get('E126_VJ', '1') == '1' or os.environ.get('E126_BP', '1') == '1': import pre126   # noqa: F401  (p7: vectorised state join, batched refill prefill, oracle)
+    if os.environ.get('E126_LS', '0') != '0': import ls126; ls126.install()   # p10: K3-LS20 (late switch fp32 -> S plan; after pre126's join)
     if os.environ.get('E126_ATTC', '1') == '1': import attn126c; attn126c.mod(); attn126c.install()   # p8: CUDA split attention (after kvh126 / pre126)
     if os.environ.get('E126_TIM') == '1': import tim126   # noqa: F401  (p7 probe)
     return arms100

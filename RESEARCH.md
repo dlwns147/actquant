@@ -6,11 +6,11 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
 - Method in use: none adopted for D1. Strongest measured cells (dev probes, unreviewed): head-mixed state S20/S30 (+9..+15 pt vs PK at 96-160 MB); uniform KIVI K3 g128 + fp32 state (+18.3 @96, +9.2 @128, +1.7 @160 vs PK).
 - Search line (D-103/104/106): ONE search, no lambda, no per-cap search; PoC = 2-D MCKP DP over (KV B/tok, state B) -> one front, caps/lengths = lookups. NSGA deferred (helper stopped).
 - Running:
-  - E-0132 p2: K3-LS20 (late switch) row at 96/128 MB on the p3h path (gs15 GPU 0/1/4/5) + eviction loss c from records + E-0128 p2u analysis when its GPU-2 chain ends (~10:30) -> K2 step 2 (~12:00).
-  - E-0126 p8 (GPU 7): new state-codec and attention kernels for D3 6,000 tok/s serving (~12:00).
-- Just finished: E-0128 p3h DP PoC = parity with best static (96 -2.5, 128 -1.4, 160 +0.3, 192 +3.3; all ~1 SE). E-0128 p3g: propagation/cross-term DP worse than additive; KV x state interaction ~0. Batch jointwin: K1 -> C-0166 killed by PARK check (E-0133: merge frees ~0 KV units); K2 -> E-0132 (pick depends on unmeasured c). E-0122 p2: long JSD transfers to non-benchmark traces. E-0126 p7: serving 5,254 / 3,672 tok/s. Findings: process/findings.md.
+  - E-0128 p4: the one-search front as a LENGTH ladder (front lookups at 1K steps, one-way demotions) vs K3-LS20 / static at 96, 128 MB (gs15 GPU 0/1/4/5; ~13:00).
+  - E-0126 p9 serving repeats (GPU 7, ~11:40) then p10: K3-LS20 in the packed engine + _sts state-codec kernel (D3 margin).
+- Just finished: E-0132 p2 K3-LS20 (late switch) best measured cell: 96 MB 78.9% (+3.1 vs K3-S20, +3.3 vs DP pick), 128 MB 82.2% (+3.9 vs K3-S20, +0.8 vs K3-fp32), all < 2 SE. E-0126 p8 D3 bar reached in single runs (K2S5 6,858, JK128L16 6,466, S20 6,010 tok/s); p9 teacher top-1 99.1-99.6%. E-0128 p3h DP PoC parity; p2u strided per-cap argmin 4/7. C-0166 killed. Findings: process/findings.md.
 - gs15 GPU 7 = speed lane (D-102). Idle Slurm A100/H200 and H200-ZT/B200: no eligible work (numbers must be RTX PRO 6000; dev jobs queue 15 h+).
-- Armed wait: `python3 scripts/watch.py --until 10:00`.
+- Armed wait: `python3 scripts/watch.py --until 11:00`.
 - Open decisions: none. Codex never rationed (kit 29cd03e).
 
 ## Standing

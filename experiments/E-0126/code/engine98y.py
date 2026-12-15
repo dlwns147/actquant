@@ -137,7 +137,11 @@ def _fused_y(s, args, kw):
             finally: sl.state['S'][j] = d; s.check = True
             EX.STATS['x'] -= 1; EK.STATS['fused'] -= 1
     if S2:
-        GS.step(qc, kc, vc, gc, bc, o, L, d, SS, L.xcls, l2, m, Hh, Hk, DK, DV, SF.M_PW, NW=NW, chk=chk, fq=FQ, fd=FD, dx=DX, wp=WP, rc=RC, nw=NWC, per=PER)
+        if 'f32' in d:                       # p10 K3-LS20: rows in the fp32 phase (mode 0) on the f32 slab, the others on the S plan (mode 1)
+            import ls126
+            ls126.step_ls(GS, s, j, qc, kc, vc, gc, bc, o, L, d, SS, l2, m, Hh, Hk, DK, DV, SF.M_PW, NW, NWC, PER)
+        else:
+            GS.step(qc, kc, vc, gc, bc, o, L, d, SS, L.xcls, l2, m, Hh, Hk, DK, DV, SF.M_PW, NW=NW, chk=chk, fq=FQ, fd=FD, dx=DX, wp=WP, rc=RC, nw=NWC, per=PER)
     else:
         G.step(qc, kc, vc, gc, bc, o, L, d, SS, L.xcls, l2, m, Hh, Hk, DK, DV, SF.M_PW, NW=NW, chk=chk, fq=FQ, fd=FD, one=ONE)
     if chk:
