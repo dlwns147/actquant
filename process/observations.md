@@ -225,3 +225,7 @@ FP16 on prose, "grid" = memory-corrected grid). Single greedy run per configurat
   - On-policy (each plan's own generations on 30 p26_math30 items, teacher-forced on that text): sign flips toward accuracy (DW82 − D82 +2.3e-4±1.5e-4 W4, +1.7e-5±1.4e-5 W16; JW72 − J72 +9e-6±1.4e-4 W4, −3e-6±3.5e-5 W16) but unresolved: different texts per plan, n=30.
   - Granularity confound (96 groups vs per head) does not explain the JSD side (the coarser plan reached LOWER JSD); it may still explain accuracy.
   - Bearing on D-126 (proxy = chunked-128 JSD vs bf16 teacher): for KV:state splits JSD and accuracy agreed (JW ≥ D); for within-state allocation at ~9 MB they disagree in sign. To report to the user; not a reason to swap scores silently.
+- (08:5x) p27 first results (p12 items; same K3 / same KV plan, same state bytes): gradient costs POOLED to the same 96 groups as the JSD plans:
+  - DG82 80.4 (4 seeds) vs D82 (gradient per head) 75.8 same seeds: +4.6±1.8; vs DW82 (JSD, 96 groups) +9.0±1.8; vs G82 +8.1±1.9. (vs 6-seed D82 +2.9±1.5.)
+  - JG72 75.0 (seeds 0,1) vs J72 same seeds +4.6±2.5; vs JW72 +8.3±2.7.
+  - So granularity is NOT why the JSD plans lose: at equal 96-group granularity the cost source alone is worth ~8-9 pt (gradient > teacher-forced JSD). Pooling gradient costs to groups also beats per-head gradient by ~4 pt (both budgets) — coarser units smooth noisy per-head gradient costs, or fewer units fit the DP better; untested. DG82 at 82 MB (80.4) sits above every 93 MB arm (~79): dev, selected among several arms — seeds 4,5 launched (DG82x/y, JG72x).

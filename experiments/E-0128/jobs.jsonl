@@ -503,3 +503,4 @@
 {"run_id": "E-0128-p27acc", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T11:30"}
 {"run_id": "E-0128-exec_p27", "exp": "E-0128", "event": "end", "status": "done", "t": 1797377066, "note": "call done: DG82/JG72 plans built (bytes within 0.06 %), 4 accuracy cells launched detached on gs15 GPU 0 (E-0128-p12acc-DG82, DG82r, JG72, JG72r); results pending"}
 {"run_id": "E-0128-p27acc-pi", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797377538, "where": "gs15 GPU 2 (JG72), GPU 7 (DG82r) extra p12acc workers (PI); claims shared with GPU 0 worker", "eta": "2026-12-16T09:40"}
+{"run_id": "E-0128-p27x", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797378426, "where": "gs15 GPU 4 (DG82x s4), 7 (DG82y s5), 2 (JG72x s4,5)", "eta": "2026-12-16T09:40", "note": "PI: seeds 4,5 for the pooled-gradient state plans"}
