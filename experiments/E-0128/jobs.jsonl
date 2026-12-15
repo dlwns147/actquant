@@ -340,3 +340,19 @@
 {"run_id": "E-0128-p12r-g5b", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:05"}
 {"run_id": "E-0128-p12r-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797337970, "where": "gs15 aqrl_main GPU 7", "note": "PI: KIVI K4 + fp32 state on p12 items (F4r seeds 2,3) via p12acc.sh"}
 {"run_id": "E-0128-p12r-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:05"}
+{"run_id": "E-0128-p12r-g0", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797338988, "by": "PI (per-tag ends rc 0 in E-0132/jobs12_gs15.jsonl)"}
+{"run_id": "E-0128-p12r-g1", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797338988, "by": "PI (per-tag ends rc 0 in E-0132/jobs12_gs15.jsonl)"}
+{"run_id": "E-0128-p12r-g4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797338988, "by": "PI (per-tag ends rc 0 in E-0132/jobs12_gs15.jsonl)"}
+{"run_id": "E-0128-p12r-g5", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797338988, "by": "PI (per-tag ends rc 0 in E-0132/jobs12_gs15.jsonl)"}
+{"run_id": "E-0128-p12r-g5b", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797338988, "by": "PI (per-tag ends rc 0 in E-0132/jobs12_gs15.jsonl)"}
+{"run_id": "E-0128-p12r-g7", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797338988, "by": "PI (per-tag ends rc 0 in E-0132/jobs12_gs15.jsonl)"}
+{"run_id": "E-0128-p13-g0", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797338988, "where": "gs15 aqrl_main GPU 0", "note": "PI: K3 KV + E-0136 A/G state plans at 6-7 MB on p12 items (A7k3) via p12acc.sh"}
+{"run_id": "E-0128-p13-g0", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:25"}
+{"run_id": "E-0128-p13-g1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797338988, "where": "gs15 aqrl_main GPU 1", "note": "PI: K3 KV + E-0136 A/G state plans at 6-7 MB on p12 items (G7k3) via p12acc.sh"}
+{"run_id": "E-0128-p13-g1", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:25"}
+{"run_id": "E-0128-p13-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797338988, "where": "gs15 aqrl_main GPU 4", "note": "PI: K3 KV + E-0136 A/G state plans at 6-7 MB on p12 items (A7k3r) via p12acc.sh"}
+{"run_id": "E-0128-p13-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:25"}
+{"run_id": "E-0128-p13-g5", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797338988, "where": "gs15 aqrl_main GPU 5", "note": "PI: K3 KV + E-0136 A/G state plans at 6-7 MB on p12 items (G7k3r) via p12acc.sh"}
+{"run_id": "E-0128-p13-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:25"}
+{"run_id": "E-0128-p13-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797338988, "where": "gs15 aqrl_main GPU 7", "note": "PI: K3 KV + E-0136 A/G state plans at 6-7 MB on p12 items (A6k3 G6k3) via p12acc.sh"}
+{"run_id": "E-0128-p13-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:45"}
