@@ -445,3 +445,6 @@
 {"run_id": "E-0128-p20-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:50"}
 {"run_id": "E-0128-p20-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797350171, "where": "gs15 aqrl_main GPU 7", "note": "PI: ZebraLogic ZF3r seeds 2,3 (ITEMS=zebra120.json SCORER=zebra)"}
 {"run_id": "E-0128-p20-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:50"}
+{"run_id": "E-0128-p19-g4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797351890, "by": "PI"}
+{"run_id": "E-0128-p21-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797351890, "where": "gs15 aqrl_main GPU 4", "note": "PI: PKG82r PKG93r seeds 2,3 (PM-KVQ + GGA state, p12 items)"}
+{"run_id": "E-0128-p21-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T02:00"}
