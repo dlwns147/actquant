@@ -479,3 +479,4 @@
 {"run_id": "E-0128-p24w16u", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T05:50", "why": "529 cells x 46 s on 5 GPUs + additivity cells"}
 {"run_id": "E-0128-p24w16u", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T05:20", "why": "352/529 cells at 04:32, 5/12 shards done"}
 {"run_id": "E-0128-p24acc", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797366136, "where": "gs15 aqrl_main GPU 5 (JW93 JW82 JW93r), GPU 7 (DW93 DW82 DW93r); JW82r DW82r to add on 0-4 after additivity", "eta": "2026-12-16T06:30", "note": "PI: accuracy of one-score (W16 JSD) plans JOINT82/93 (JW) and K3 + JSD-state DP (DW) vs D, G, p12 items"}
+{"run_id": "E-0128-p24addr2", "exp": "E-0128", "event": "end", "status": "done"}
