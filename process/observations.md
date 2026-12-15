@@ -166,3 +166,4 @@ FP16 on prose, "grid" = memory-corrected grid). Single greedy run per configurat
 - 12-15 15:0x user D-122: E-0136 p1 dispatched — state-only allocation contest (our DP S-9/S-20/S-30 vs GGA+PW's own rule, same codec/bytes, bf16 KV).
 - 12-15 15:1x user D-123: JSD teacher = original bf16 Qwen3.5-4B (not W4 A0). E-0128 p8 and E-0136 p1 stopped (p8 smoke killed) and restarted with the new teacher.
 - 12-15 15:2x user D-124: chunked forward for every JSD (no one-shot / fast128); E-0128 p8 and E-0136 p1 restarted with it.
+- 12-15 15:2x user: models belong in /SSD/huggingface (D-116 'models /SSD/huggingface'). Moved on gs15: Qwen3.5-4B -> /SSD/huggingface/Qwen/Qwen3.5-4B, W4 q35_4b_w4awqclipstd_bf16 -> /SSD/huggingface/actquant/ (symlinks at old paths so running jobs/scripts keep working); Llama-3.1-8B-Instruct and Qwen3-8B copies being byte-compared with the existing /SSD/huggingface copies, replaced by symlinks if identical (log models/dedup.log).

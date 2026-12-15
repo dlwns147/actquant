@@ -35,7 +35,7 @@ facts here; research state stays in the other files. -->
 - Claude binary: auto (install Claude Code + codex inside aqrl_main)
 - Compute: local GPUs 0-7, shared with other users and the NLP project: only GPUs free at launch; every run is a
   process in aqrl_main (actquant:tf5-gs15; /NAS:/NAS, /SSD:/SSD), CUDA_VISIBLE_DEVICES per run; no Slurm from here
-- Assets: models and large downloads ONLY on /SSD (/SSD/actquant_rloop/models: Qwen3-8B, Qwen3.5-4B, Llama-3.1-8B; D-043);
+- Assets: models ONLY in /SSD/huggingface/<org>/<name> (Qwen/Qwen3.5-4B original, actquant/q35_4b_w4awqclipstd_bf16 = our W4; moved 12-15, user); /SSD/actquant_rloop/models holds only symlinks for old scripts — new briefs use the /SSD/huggingface paths;
   large raw outputs on /SSD too; /NAS holds only code and records;
   /SSD/huggingface shared, never written by us
 - Template clone: /NAS/SJ/ai-research-loop-template (git clone; pull hourly)
@@ -57,7 +57,7 @@ facts here; research state stays in the other files. -->
   processes (nohup, CUDA_VISIBLE_DEVICES, START / EXIT stamps); no docker CLI here; Slurm through ssh ai_cluster_23
   (gsai-login-2: remote -> lab_desktop -> 141.223.25.23, /root/.ssh/config, key gs15nas_ed25519); gs14 / gs15 host via gs02
 - Stack: torch 2.11.0+cu128, transformers 5.26 (= tf5) installed in the container itself; git + ssh installed by apt 12-09
-- Assets: models in /SSD/huggingface/<org>/<name> (D-051; new downloads go there, e.g. Qwen/Qwen3.5-2B); /SSD/actquant_rloop = per-experiment copies + legacy models/ (moves after current runs)
+- Assets: models in /SSD/huggingface/<org>/<name> (D-051; new downloads go there, e.g. Qwen/Qwen3.5-2B); /SSD/actquant_rloop = per-experiment files; models/ = symlinks only (moved 12-15)
 - Template clone: /NAS/SJ/ai-research-loop-template (git pull; github.com -> sj_key_2)
 - GitHub push: sj_key_2 (root-only, /root/.ssh); NOTE /NAS here is NOT the login node's /home1 (different filesystems)
 - Site notes: process/site_notes.md "## gs15-nas"
