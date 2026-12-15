@@ -1,0 +1,38 @@
+{
+ "GK3_G9": {
+  "kvplan": "kv_GK3_G9.json",
+  "f2": 6656,
+  "f3": 12430432,
+  "L_used": null,
+  "idx": "GK3_G9",
+  "cost": null,
+  "state": "JG9",
+  "s32": "plan_G9.pt",
+  "state_bytes": 9088096,
+  "ledger_ok": true
+ },
+ "GK3_G20": {
+  "kvplan": "kv_GK3_G20.json",
+  "f2": 6656,
+  "f3": 23340640,
+  "L_used": null,
+  "idx": "GK3_G20",
+  "cost": null,
+  "state": "JG20",
+  "s32": "plan_G20.pt",
+  "state_bytes": 19998304,
+  "ledger_ok": true
+ },
+ "GK3_G30": {
+  "kvplan": "kv_GK3_G30.json",
+  "f2": 6656,
+  "f3": 33341536,
+  "L_used": null,
+  "idx": "GK3_G30",
+  "cost": null,
+  "state": "JG30",
+  "s32": "plan_G30.pt",
+  "state_bytes": 29999200,
+  "ledger_ok": true
+ }
+}

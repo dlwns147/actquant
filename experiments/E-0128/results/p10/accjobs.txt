@@ -1,0 +1,8 @@
+A_J|J|96 JS15 /SSD/actquant_rloop/E-0118/plans/plan_S15.pt 14999904|0,1
+A_C|J|96 JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304|0,1
+B_J|J|160 JS9 /SSD/actquant_rloop/E-0118/plans/plan_S9.pt 9087840|0,1
+B_C|J|160 JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096|0,1
+C_J|J|64 JS15 /SSD/actquant_rloop/E-0118/plans/plan_S15.pt 14999904|0,1
+C_C|P8|ST_K4_u8|0,1
+D_J|J|40 JS9 /SSD/actquant_rloop/E-0118/plans/plan_S9.pt 9087840|0,1
+D_C|P9S|p9/schA/ST9A_L2K_M40|0,1

@@ -6,13 +6,14 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 - Method in use: none adopted for D1. Claim to show (D-125): one memory budget shared by KV and recurrent state; the best KV:state split moves with budget and output length; a re-splitting method beats any single fixed split (KIVI, GGA+PW, PM-KVQ, one ratio everywhere).
 - Evidence so far (dev, unreviewed): E-0128 p8 — best split ratio 0.9 (2K) -> 3.9 (16K), falls with budget; but the static joint DP front (old fast128 costs, no length schedule) loses to PM-KVQ-style progressive KV at 19/27 matched-memory points. E-0132 p6 — uncapped ceiling 80.8%; quantization loss <= ~2 pt; gap to GGA+PW (+7 @96 MB) is mostly memory running out. Our K3 + head-mixed state cells: beat KIVI @96 (+5..+8 MATH/Zebra) and PM-KVQ, level with GGA+PW.
 - Study design now (D-125): no eviction / no hard cap (trend curves); proxy = JSD by 128-token chunked forward through the real cache path; teacher = original bf16 Qwen3.5-4B (/SSD/huggingface/Qwen/Qwen3.5-4B); K and V separate units; state per head group with GGA+PW codec (PW queue on).
+- E-0128 p10 (18:4x): joint J wins on JSD only at low memory (8K/80 MB +0.17e-3), ties >= 96 MB; accuracy does not confirm (8K/96 +3.8±2.5, 8K/80 −2.1; 2K plans −13 pt because outputs run ~9K tokens, past the plan's design length).
 - Running:
-  - E-0128 p10: joint = progressive KV + our DP state plan, split per (M, L) vs PM-KVQ / GGA+PW / KIVI / PM-KVQ+GGA-state (gs15 4,5,7).
+  - E-0128 p11: J sized for the real output length vs PM-KVQ+GGA-state / GGA+PW / KIVI at matched PEAK memory (48, 80 MB); CPU length-bin + repetition analysis of p10 losses (gs15 1,2,4,5,7).
   - E-0136 p2: state-only budget sweep 5-15 MB (our DP vs GGA rule vs uniform) + why one cost recipe works and the other fails (gs15 0,1,2).
 - E-0128 p9 (17:3x): joint length schedule wins only at low memory (2K/40 MB +30, 4K/60 MB +22 pt; 8K/90 MB −2.1); PM-KVQ progressive KV better at higher memory; state unit costs mostly noise (65-86% within 2 SE); old bug hit no accuracy cell.
 - E-0136 p1 (12-15 16:3x): state-only, 9.09 MB, same codec: our E-0118 DP head allocation beats GGA+PW's own rule (JSD ~6 SE lower, +3.8±2.2 pt); DP on re-measured costs (A2) loses −14.6 -> cost measurement matters; 20/30 MB all tie.
 - D3 (packed engine): S20 6,008 / K2S5 6,858 / JK128L16 6,471 tok/s (2 repeats) >= 6,000; K3-LS20 5.0K (fp32 slab halves batch). GPU 7 = speed lane.
-- Armed wait: `python3 scripts/watch.py --until 18:47`.
+- Armed wait: `python3 scripts/watch.py --until 19:09`.
 - Open decisions: none.
 
 ## Standing

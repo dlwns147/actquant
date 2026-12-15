@@ -274,3 +274,15 @@
 {"run_id": "E-0128-p10-d", "event": "eta", "eta": "2026-12-15T20:00", "note": "PI hourly"}
 {"run_id": "E-0128-p10acc-gpu4", "event": "eta", "eta": "2026-12-15T20:00", "note": "PI hourly"}
 {"run_id": "E-0128-p10acc-C", "event": "eta", "eta": "2026-12-15T20:00", "note": "PI hourly"}
+{"run_id": "E-0128-p10-a", "exp": "E-0128", "event": "end", "status": "done", "note": "rc 0, gs15 GPU 0, cells in results/p10/cells"}
+{"run_id": "E-0128-p10-b", "exp": "E-0128", "event": "end", "status": "done", "note": "rc 0, gs15 GPU 1, cells in results/p10/cells"}
+{"run_id": "E-0128-p10-c", "exp": "E-0128", "event": "end", "status": "done", "note": "rc 0, gs15 GPU 2, cells in results/p10/cells"}
+{"run_id": "E-0128-p10-d", "exp": "E-0128", "event": "end", "status": "done", "note": "rc 0, gs15 GPU 4, cells in results/p10/cells"}
+{"run_id": "E-0128-p10acc-A_J", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 5, results/p10/acc10/pu_A_J.jsonl"}
+{"run_id": "E-0128-p10acc-A_C", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 5, results/p10/acc10/pu_A_C.jsonl"}
+{"run_id": "E-0128-p10acc-B_J", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 7, results/p10/acc10/pu_B_J.jsonl"}
+{"run_id": "E-0128-p10acc-B_C", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 7, results/p10/acc10/pu_B_C.jsonl"}
+{"run_id": "E-0128-p10acc-C_J", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 5, results/p10/acc10/pu_C_J.jsonl"}
+{"run_id": "E-0128-p10acc-C_C", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 7, results/p10/acc10/pu_C_C.jsonl"}
+{"run_id": "E-0128-p10acc-D_J", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 4, results/p10/acc10/pu_D_J.jsonl"}
+{"run_id": "E-0128-p10acc-D_C", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 4, results/p10/acc10/pu_D_C.jsonl"}
