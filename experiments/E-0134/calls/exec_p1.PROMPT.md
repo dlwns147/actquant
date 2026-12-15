@@ -1,0 +1,6 @@
+# E-0134 p1 — First test (exploratory): follow experiments/E-0134/prereg.md step by step
+Read experiments/E-0134/prereg.md, the candidate and both gate answers in scouts/261215-1152-headroom-cyp8/ (candidates.md, gate_codex.md, gate_claude.md), experiments/E-0132/report.md (p3; fresh/dev items, fast path acc128c / run125, K3-S30 cells) and process/sites.md. Reuse existing rows where the setting matches exactly (say which).
+- Stop rules in the prereg are binding: if step 0 stops, write the result and stop.
+- All gs15 GPU work runs as processes INSIDE our container aqrl_main (`docker exec aqrl_main bash -lc '...'`, CUDA_VISIBLE_DEVICES per run); never chmod/sudo host files, never touch other containers. gs15 GPUs 0, 1, 2, 4, 5 only, and only when free at launch (E-0132 p4 may hold some: wait/queue, never share a busy GPU). Smoke one item first. Launch/end lines to experiments/E-0134/jobs.jsonl.
+- Papers: fetch on the login node only via web (no hf downloads on the login node); code clones go to the project, not /tmp.
+- Korean section "probe p1" in experiments/E-0134/report.md with the decision line (STOP / GO / RETIRE / BETWEEN, numbers, GPU-h). Budget <= 8 GPU-h. Work through all steps; no questions; wait for your own runs in this call.

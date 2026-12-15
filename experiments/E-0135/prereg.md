@@ -1,0 +1,11 @@
+# E-0135 — First test, batch 261215-1152-headroom K3: recurrent-write term added to attention-layer KV eviction (AvoKV-E + G) at 96 MB (exploratory, no lock)
+- Design route: scouts/261215-1152-headroom-cyp8 K3 (Codex REJECT strong, Claude REJECT moderate; remaining objections about the test: SnapKV-D in the primary max, exact AvoKV-E, GateSight learned-scorer comparator, loss restricted to the tested term) -> First test.
+- Candidate: scouts/261215-1152-headroom-cyp8/candidates.md ## K3; gates: gate_codex.md / gate_claude.md.
+- Setting: K3-S30 at 96 MB, cap 16,384, finalize87; prompt / sink / recency protection identical across arms; all score storage, compaction scratch and retained rows charged to peak.
+- Step 0 (ceiling): uncapped vs capped (SnapKV-D) on 120 dev x 2 seeds (reuse existing rows where they match); STOP if capped − uncapped > −3 (no eviction headroom).
+- Step 1 (cheap screen, prefill teacher forcing only, no decode replay): on step-0 uncapped traces label tokens attention re-reads (mass > p90 after >= 2K silent tokens); AUC of AvoKV-E alone vs AvoKV-E + N(g) vs AvoKV-E + GateSight-port (port only if its pilot projects <= 12 GPU-h; else price it and skip). Retire the training-free term without generation if ΔAUC < 0.02.
+- Step 2 (generation, same 120 x 2): SnapKV-D (reused), prompt-protected per-head random, R-KV (released code), exact AvoKV-E (§5.2, smoke-reproduced on one published row), A+G, A+GateSight-port if built.
+- GO (to fresh 240 x 2): best GDN arm − max(SnapKV-D, AvoKV-E, R-KV, random) >= +3 with paired LB > 0 and step time <= +5% vs AvoKV-E.
+- RETIRE: UB < +3 for every GDN arm tested (retires the tested term at this cap only); the cheapest non-GDN rule within 1 pt of the best replaces SnapKV-D.
+- BETWEEN: inconclusive, recorded.
+- Budget <= 8 GPU-h (both gates priced 6-10); D-108.
