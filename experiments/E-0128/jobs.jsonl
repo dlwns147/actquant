@@ -477,3 +477,4 @@
 {"run_id": "E-0128-p25", "exp": "E-0128", "event": "end", "status": "done"}
 {"run_id": "E-0128-p24u", "exp": "E-0128", "event": "end", "status": "done", "note": "killed by PI at 126/529 cells: W4 teacher (D-123 violation); cells kept as p24/cells_w4teacher"}
 {"run_id": "E-0128-p24w16u", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T05:50", "why": "529 cells x 46 s on 5 GPUs + additivity cells"}
+{"run_id": "E-0128-p24w16u", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T05:20", "why": "352/529 cells at 04:32, 5/12 shards done"}

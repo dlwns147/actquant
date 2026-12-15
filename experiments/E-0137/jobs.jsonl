@@ -51,3 +51,21 @@
 {"run_id": "E-0137-exec5-gpu7", "event": "submitted", "job_id": "docker-exec-aqrl_main"}
 {"exp": "E-0137", "event": "release", "lanes": "gs15:7", "call": "exec_5", "at": "2026-12-16T03:01"}
 {"run_id": "E-0137-exec5-gpu7", "status": "done", "rc": 0, "start": 1797357103, "end": 1797357670}
+{"run_id": "E-0137-arena-K3D93", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-arena-K3G93", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-arena-K", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-arena2-K3D93", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-arena2-K3G93", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-arena2-K", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-ref-D93ref", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-ref-G93ref", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke2-arena(K3D93,K3G93,K)", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke2-D93ref", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke2-G93ref", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke2-D93sm", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke2-G93sm", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke3-arena(K3D93,K3G93,K)", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke3-D93ref", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke3-G93ref", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke3-D93sm", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}
+{"run_id": "E-0137-smoke3-G93sm", "status": "done", "note": "smoke/arena/ref run of exec_2..exec_5 (calls ended, results in results/smoke); closed by PI 04:3x"}

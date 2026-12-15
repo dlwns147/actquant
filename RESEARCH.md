@@ -1,39 +1,29 @@
 # RESEARCH.md — actquant rloop (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-16 00:3x KST (previous: archive/RESEARCH.pre1216_0030.md)
+Updated: 2026-12-16 04:3x KST (previous: archive/RESEARCH.pre1216_0430.md)
 
 ## Now
-- Method in use: none adopted. Candidate for D1: **D = K3 KV (KIVI g128) + our per-head DP state allocation** (E-0118 per-head costs, GGA+PW codec with PW), sized to the memory budget. Adaptive KV:state re-splitting (progressive KV, length schedule, per-layer K/V mixing) does not beat D above ~75 MB.
-- Why D (dev, unreviewed, MATH, paired over 120 items):
-  - D − K3 + GGA+PW-rule state, same bytes: 82 MB +3.5±1.7 / +1.5±1.8 (two item sets, 4 seeds each); 93 MB +4.6±1.7 / +4.4±1.7. State 7 MB +16.2±2.5 (cliff); 12 MB (E-0136 plans) −1.0±1.7.
-  - D93 (92 MB) 78.8% = KIVI K3/K4 + fp32 state 79.0% (121-137 MB); second set +0.4±2.3.
-  - K4 = K3 at equal state (+2.7±1.9) but K3 + 20 MB state beats K4 + 7 MB state by 36.7±3.4 at equal memory: K3 is the KV floor that frees bytes for state; below ~9 MB state accuracy collapses; K2 KV −13 pt.
-  - Joint per-layer K/V mixing − D: −0.4±1.6 (82), −3.3±1.9 (93); helps only at 72 MB where K3 cannot fit (+7.9±2.9 vs K2 + DP). CONFOUNDED: J93 cut state to 10.9 MB (D93 20 MB) to buy K4. p22 (same state plan, same KV bytes): mixed − uniform K3 = −1.0±1.6 (93), +1.0±1.6 (82): tie; the lever is state bytes, not KV layout.
-  - Progressive KV to 2-bit (PM-KVQ style, our J) loses to fixed K3 + GGA state (−5.8±2.6 at 80 MB).
-- p18 (00:5x): D beats PM-KVQ + GGA state by +6.2±2.4 (82 MB) / +11..12 (93 MB); PM-KVQ + fp32 floor 103 MB; ZebraLogic D − K3+GGA +3.4±2.3 / +4.6±3.2, D − KIVI K3 fp32 +1.1±2.7 (2 seeds).
-- ZebraLogic 4 seeds (01:3x): D − G +3.5±1.7 / +2.6±1.9 (cell), D93 = KIVI K3 fp32. Caution: E-0136 A plans at 12/15 MB tie/lose to G (−1.0±1.7, −3.8±1.6): the win is plan-builder/budget dependent (p12 DK plans win at 9 and 20 MB).
-- Engine: E-0126 p11 PASS — packed engine = vLLM accuracy (max 1.3 SE), but only 1.2-1.4x faster for 120-item runs (no refill).
-- Study design (D-126): no eviction / no hard cap, trend curves vs mean peak memory; proxy chunked JSD vs original bf16 teacher; MATH p12 items (fresh120_p12) + p11 fresh120 as second set.
-- CAUTION (03:1x, p23): at K3, G accuracy vs state bytes is non-monotone (72.3 / 77.1 / 76.2 / 74.2 at 9 / 12 / 15 / 20 MB) while D is ~flat (75.8 / 77.3 / 75.8 / 78.8); D − G at 12 / 15 MB = +0.2±1.5 / −0.4±1.9. D's wins sit on G's dips; vs the best G at <= equal memory D93 is ~+1.7 (noise). E-0137 (D93 vs G20) held: comparator to be revised before data.
-- p25 (03:4x): unit JSD costs are resolved with a W16 student (SE 4-8x smaller, all positive), not with the W4 student (first-order random-sign response); harness deterministic. Unit costs for every joint DP = W16 student vs original bf16 teacher, same rule for KV and state.
+- Method in use: none adopted. Candidate for D1: **D = K3 KV (KIVI g128) + per-head DP state allocation** (GGA+PW codec with PW). Dev, unreviewed.
+- Evidence (MATH p12 items, 120 items, 4 seeds, paired SE; reading process/readings/E-0128-k3chain):
+  - State curve at K3, D vs G (GGA+PW rule) at equal bytes: 9 MB +3.5±1.7, 12 MB +0.2±1.5, 15 MB −0.4±1.9, 20 MB +4.6±1.7. G is non-monotone (72.3 / 77.1 / 76.2 / 74.2), D ~flat (75.8 / 77.3 / 75.8 / 78.8): D's wins sit on G's dips; G20 is our local extension beyond the paper's range. vs the best G at <= equal memory D93 is ~+1.7 (noise).
+  - D − PM-KVQ + G state: +6.0±1.7 (82 MB), +9.4±2.0 (93 MB). D93 (92 MB) = KIVI K3/K4 + fp32 state (121-137 MB).
+  - KV layout at fixed state (p22): mixed K/V widths − uniform K3 = −1.0±1.6 (93), +1.0±1.6 (82): tie. Above K3 the lever is state bytes (K3 + 20 MB state beats K4 + 7 MB by 36.7±3.4).
+  - p12 joint J lost (−0.4 / −3.3) because its DP mixed JSD KV costs with gradient state costs x fitted alpha (PI error, DEC-1216-a); not evidence against joint plans.
+- Unit-cost protocol (p25, p24): harness deterministic; unit costs resolve with a W16 (bf16) student vs the original bf16 teacher (SE 4-8x below the W4 student, all positive); same rule for KV and state. Unit rank is length-insensitive (Spearman 0-2K vs later bins 0.95; state 0.92-0.93), but the KV:state cost ratio moves ~3x with length (2.6 at 2-4K, 0.8 at 8-16K). Default from now: short traces (first 2K tokens) for unit costs + a few long traces for the KV:state ratio by length.
 - Running:
-  - E-0128 p24b (exec): one-score unit costs (W16 student, bf16 teacher, 120 traces) -> joint DP J24 / DJ at 82, 93 MB -> accuracy vs D, G (gs15 0,1,2,4,5).
-  - Reading process/readings/E-0128-k3chain (cx) on the K3 premise chain.
-  - E-0128 p21 done: D − PM-KVQ+GGA state 4 seeds +6.0±1.7 (82) / +9.4±2.0 (93).
-  - E-0137 (LOCKED 02:0x, Codex author, Sonnet reviews 1-2 + fix check): stage 1 = D93 vs K3 + GGA+PW-rule state (same bytes), 240 new MATH items x 4 seeds, one-sided 95% bound; scope = state-allocation contest at K3, 93 MB. revision 3 relocked (packed-arena memory gate); exec_4 ready; launch recheck 3 running; then launch on gs15 0,1,2,4,5,7.
-- Next: after p18 -> method-contest prereg for D (fresh MATH + ZebraLogic, PM-KVQ / KIVI / GGA+PW at matched memory, long-input guardrail, D3 serving); state below 9 MB and <75 MB budgets as the joint-split regime.
-- Armed wait: `python3 scripts/watch.py --until 04:25`.
-- Open decisions: none (the 'adaptive split' claim narrows to low memory; report to user with the contest prereg).
-
-## Standing
-- Goal: CHARTER 1.1 D1 (G-31 b) — joint KV + recurrent-state allocation on Qwen3.5-4B W4 (awqclipstd), beat KIVI g128 / GGA+PW / PM-KVQ at equal measured memory on long output (MATH + ZebraLogic, cap 16K), no long-input loss. D2 paused (D-089). D3 packed engine >= 6,000 tok/s (met: S20 6,008 / K2S5 6,858 / JK128L16 6,471).
-- Models: /SSD/huggingface only. PI accuracy runs: /SSD/actquant_rloop/E-0128/p12/p12acc.sh (jobs in p12/accjobs.txt, write via docker exec), outputs E-0132/acc12/pu_<TAG>.jsonl.
+  - E-0128 p24b: W16-student unit sweep (529 cells, 120 traces, bf16 teacher), 352/529 at 04:32, eta ~05:20; then additivity cells (chained), then a follow-up call: costs, one-score joint DP J24 / DJ at 82, 93 MB, accuracy vs D, G. Also compare plans from 0-2K-only costs vs all-length costs.
+  - E-0137 (locked rev 3, exec_5 ready): HELD. Comparator G20 is a weak local extension; revise before any data to the dev-selected best GGA+PW plan at <= D's memory, with a `Held fixed:` line (kit ac23571).
+- Next (DEC-1216-b): after p24b, the length-bin upper-bound test of the D-126 claim: one joint plan set, cross-split dev items, per-length-bin best plan vs the best common fixed split at several packed-measured budgets; K3, MATH length distribution, W4/uncapped/16K cap named as held-fixed premises or varied.
+- Armed wait: `python3 scripts/watch.py --until 04:50`.
+- Open decisions: DEC-1216-b (order: p24b -> length-bin test -> E-0137 relaunch).
 
 ## Queue
-- Method-contest prereg for D (after p18).
-- Closed (no adoption): λ picks (E-0124), DP static pick, front ladder, late switch K3-LS20 (E-0132 p3), write-merge, compact GDN state (E-0134), eviction (E-0135), progressive/length-schedule joint J (E-0128 p9-p11), per-layer K/V joint plan (p12).
+- E-0137 revision (comparator = best G at <= equal memory; Held fixed line) -> review -> lock -> launch check.
+- Length-bin upper-bound test (DEC-1216-b).
+- Method-contest prereg for D (PM-KVQ / KIVI / GGA+PW at matched packed memory, MATH + ZebraLogic, long-input guardrail, D3 serving).
+- Closed (no adoption): λ picks (E-0124), DP static pick, front ladder, late switch K3-LS20 (E-0132 p3), write-merge, compact GDN state (E-0134), eviction (E-0135), progressive/length-schedule joint (E-0128 p9-p11), per-layer K/V mixing at fixed state (p22).
 
 ## Recent
-- 12-15 E-0136 p1-p3: our per-head state allocation beats GGA+PW's own rule at 7-9 MB (bf16 KV), replicated on fresh items; 12 MB not confirmed.
-- 12-15 user D-117..D-126: joint only, K/V separate, adaptive vs fixed split, chunked proxy, original teacher, no eviction, state-allocation contest.
-- 12-14 E-0118 p1-p7: state plans beat PK at every cap 80-192 MB; long input no loss.
+- 12-16 p22-p25: KV layout ties at fixed state; DK12/15 tie G; W16 unit costs; p24 W4-teacher bug caught and redone.
+- 12-15 E-0136 p1-p3: per-head state DP beats GGA+PW rule at 7-9 MB (bf16 KV); 12 MB not confirmed.
+- 12-15 user D-117..D-126: joint only, K/V separate, chunked proxy, original teacher, no eviction, state contest.
