@@ -6,3 +6,8 @@ New fact: E-0132 p2: accuracy loss per 1K evicted tokens c = -2.79+-0.28 pt (-5.
 New fact: E-0130 p1: S20 beats fp32 state at 96 MB only through freed pool bytes; E-0129: KV overtakes fp32 state at 4.9-9.3K tokens; per-position JSD of progressive KV grows x103 from 0-2K to 8-16K.
 Bytes: KV bytes/token = 2,048 b + 512 (g128); fp32 GDN state 50.33 MB per request, conv 1.18 MB. Noise: per-item SE ~2.4 pt with 2 seeds; 240 pooled items give ~1.0-1.6 pt SE.
 Running already (not to propose again): E-0126 p10 packed engine K3-LS20 + state codec kernel.: 18 papers, newest 2026-11, 7 searches -> scouts/261215-1152-headroom-cyp8/literature.md
+searches +3, refs 9, papers 6 -> map 449 rows
+searches +2, refs 4, papers 4 -> map 452 rows
+searches +7, refs 8, papers 6 -> map 453 rows
+searches +2, refs 3, papers 2 -> map 453 rows
+ended 11:58: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261215-1152-headroom-cyp8
