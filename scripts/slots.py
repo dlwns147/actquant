@@ -140,7 +140,7 @@ def check(root):
         why.append(f"{here + rhere}/{pcap} calls of this project")
     if load >= maxload:
         why.append(f"load {load:.0f} >= {maxload:.0f}")
-    if not ok_mem and n + rn == 0 and um and um[0] + CALL_MB < 0.97 * um[1]:
+    if not ok_mem and n + rn == 0 and um and avail >= 16 * 1024 and um[0] + CALL_MB < 0.97 * um[1]:
         ok_mem = True               # 12-15: nothing of ours runs, yet editors filled the cap: one call always may start
     if not ok_mem:
         why.append(f"memory {avail // 1024} GB available" + (f", this user {um[0] / 1024:.1f} of {um[1] / 1024:.0f} GB"

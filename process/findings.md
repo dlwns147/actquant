@@ -1,5 +1,11 @@
 # Findings digests (newest first)
 
+## 2026-12-15 22:3x
+Where the project stands: the strongest result so far is a fixed recipe, not an adaptive one: keep the attention cache at 3 bits and give the recurrent state's limited bytes to the heads that need them most, chosen by our per-head cost measurement. Re-dividing the budget between cache and state by length has not beaten it.
+
+- Does our per-head state allocation still win when the attention cache is really quantized to 3 bits (not kept at full precision)? On 120 new math problems run four times each, against the published method's own allocation rule (GGA+PW) with the same state compressor and the same bytes: +16.2 ± 2.5 points at 7 MB of state (39.4% vs 23.1%), +3.5 ± 1.7 at about 9 MB and +4.6 ± 1.7 at about 20 MB (± is one paired standard error over problems; all three are two or more standard errors). With about 20 MB of state it scores 78.8%, the same as KIVI 3-bit or 4-bit with an uncompressed state (79.0%), which needs 29-45 MB more memory per request. Changes: this recipe is the candidate method for the comparison against published methods. Fairly sure on one problem set; not yet reviewed, and a second task is still needed. [E-0128 p12-p13, PI replication]
+- Does choosing 4, 3 or 2 bits separately for each layer's keys and values, with the rest of the budget given to the state, beat that fixed recipe? No: −0.4 ± 1.6 and −3.3 ± 1.9 points at 82 and 93 MB; the plans it picks are almost all 3-bit anyway. It only helps below about 75 MB, where 3 bits no longer fit (+7.9 ± 2.9 over 2-bit, with the comparison using 8 MB more memory). Lowering the cache precision step by step as the answer grows is worse still (−5.8 ± 2.6 at 80 MB) because 2-bit cache late in long answers hurts. Changes: the 'adaptive split' claim holds, at most, only at very low memory. Fairly sure. [E-0128 p11-p12]
+
 ## 2026-12-15 19:2x
 Where the project stands: on a hybrid 4B model whose per-request memory is split between the attention cache and the recurrent state, the state side now has a clear win; the claim that re-splitting the whole budget by memory and answer length beats fixed recipes is not yet shown.
 
