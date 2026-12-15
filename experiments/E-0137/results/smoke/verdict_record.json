@@ -1,0 +1,68 @@
+{
+ "n_items": 2,
+ "n_missing": 0,
+ "missing_ids": [],
+ "nseeds": 1,
+ "mean_diff_pt": 0.0,
+ "se_boot": 0.0,
+ "lower95_onesided": 0.0,
+ "upper95_onesided": 0.0,
+ "peak_D_MB": 41.50032,
+ "peak_G_MB": 41.494432,
+ "memory_qualifies": true,
+ "verdict": "defeat",
+ "per_stratum": {
+  "2-4K": {
+   "n": 1,
+   "accD": 0.0,
+   "accG": 0.0,
+   "diff": 0.0
+  },
+  "12-16K": {
+   "n": 1,
+   "accD": 0.0,
+   "accG": 0.0,
+   "diff": 0.0
+  }
+ },
+ "per_arm": {
+  "D": {
+   "acc": 0.0,
+   "cap_hits": 2,
+   "rows": 2,
+   "mean_n_gen": 1024.0,
+   "mean_peak_MB": 41.50032,
+   "per_bin": {
+    "2-4K": {
+     "acc": 0.0,
+     "cap_hits": 1,
+     "mean_n_gen": 1024.0
+    },
+    "12-16K": {
+     "acc": 0.0,
+     "cap_hits": 1,
+     "mean_n_gen": 1024.0
+    }
+   }
+  },
+  "G": {
+   "acc": 0.0,
+   "cap_hits": 2,
+   "rows": 2,
+   "mean_n_gen": 1024.0,
+   "mean_peak_MB": 41.494432,
+   "per_bin": {
+    "2-4K": {
+     "acc": 0.0,
+     "cap_hits": 1,
+     "mean_n_gen": 1024.0
+    },
+    "12-16K": {
+     "acc": 0.0,
+     "cap_hits": 1,
+     "mean_n_gen": 1024.0
+    }
+   }
+  }
+ }
+}

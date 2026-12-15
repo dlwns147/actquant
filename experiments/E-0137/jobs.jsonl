@@ -1,0 +1,10 @@
+{"run_id": "E-0137-smoke-D93sm", "where": "gs15:0", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0132/logs137/acc_D93sm.log", "cmd": "e137acc.sh 0 D93sm (cap 1024, 2 items, seed 0)", "code_rev": "3cd90acf", "status": "running", "host": "gs15", "eta": "2026-12-16T01:57"}
+{"run_id": "E-0137-smoke-G93sm", "where": "gs15:1", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0132/logs137/acc_G93sm.log", "cmd": "e137acc.sh 1 G93sm (cap 1024, 2 items, seed 0)", "code_rev": "3cd90acf", "status": "running", "host": "gs15", "eta": "2026-12-16T01:57"}
+{"exp": "E-0137", "event": "release", "lanes": "gs15:0, gs15:1", "call": "exec_1", "at": "2026-12-16T01:34"}
+{"run_id": "E-0137-smoke-D93sm", "status": "done", "rc": 0}
+{"run_id": "E-0137-smoke-G93sm", "status": "done", "rc": 0}
+{"run_id": "E-0137-smoke-D93sm2", "where": "gs15:0", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0132/logs137/acc_D93sm.log", "cmd": "smoke rerun on final code", "code_rev": "0c94b4a5", "status": "running", "host": "gs15", "eta": "2026-12-16T01:42"}
+{"run_id": "E-0137-smoke-G93sm2", "where": "gs15:1", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0132/logs137/acc_G93sm.log", "cmd": "smoke rerun on final code", "code_rev": "0c94b4a5", "status": "running", "host": "gs15", "eta": "2026-12-16T01:42"}
+{"run_id": "E-0137-smoke-D93sm2", "status": "done", "rc": 0}
+{"run_id": "E-0137-smoke-G93sm2", "status": "done", "rc": 0}
+{"exp": "E-0137", "event": "release", "lanes": "gs15:0, gs15:1", "call": "exec_1", "at": "2026-12-16T01:36"}

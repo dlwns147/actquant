@@ -1,0 +1,8 @@
+D93s01a|J|K3 DK93 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt 20004192 -|0,1|e137_math240_a.json
+D93s01b|J|K3 DK93 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt 20004192 -|0,1|e137_math240_b.json
+D93s23a|J|K3 DK93 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt 20004192 -|2,3|e137_math240_a.json
+D93s23b|J|K3 DK93 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt 20004192 -|2,3|e137_math240_b.json
+G93s01a|J|K3 JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304 -|0,1|e137_math240_a.json
+G93s01b|J|K3 JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304 -|0,1|e137_math240_b.json
+G93s23a|J|K3 JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304 -|2,3|e137_math240_a.json
+G93s23b|J|K3 JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304 -|2,3|e137_math240_b.json

@@ -1,0 +1,36 @@
+{
+ "report": {
+  "2-4K": {
+   "pool": 404,
+   "excluded": 117,
+   "eligible": 287,
+   "drawn": 60
+  },
+  "4-8K": {
+   "pool": 973,
+   "excluded": 119,
+   "eligible": 854,
+   "drawn": 60
+  },
+  "8-12K": {
+   "pool": 488,
+   "excluded": 118,
+   "eligible": 370,
+   "drawn": 60
+  },
+  "12-16K": {
+   "pool": 313,
+   "excluded": 117,
+   "eligible": 196,
+   "drawn": 60
+  }
+ },
+ "sha256": {
+  "e137_math240": "1cafb2569abc04667d02cbc6e27bf40df0d0c9bcae80d2836007536b6e17f641",
+  "e137_math240_a": "6da9a3cd22a1c8b8668a85cffe2b87eb4931637e137f833ecccb1d1bac875f75",
+  "e137_math240_b": "a879ca437ad20b9f9de497a0a9a07f0bc8c5ceddb4626d5059ce8ecf79e5bdc4",
+  "e137_smoke2": "788c8ad890dc9c57d0f011e46d10e751264ced941f6ea1202eee8dcab8426467"
+ },
+ "n": 240,
+ "n_excluded_ids": 473
+}

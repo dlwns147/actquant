@@ -1,0 +1,6 @@
+{"metric": "acc_pt", "group": "D", "unit": "mathtrain|algebra|1013", "value": 0.0, "by": {"arm": "D", "bin": "2-4K", "budget": "93MB"}, "split": "eval"}
+{"metric": "acc_pt", "group": "D", "unit": "mathtrain|precalculus|631", "value": 0.0, "by": {"arm": "D", "bin": "12-16K", "budget": "93MB"}, "split": "eval"}
+{"metric": "acc_pt", "group": "G", "unit": "mathtrain|algebra|1013", "value": 0.0, "by": {"arm": "G", "bin": "2-4K", "budget": "93MB"}, "split": "eval"}
+{"metric": "acc_pt", "group": "G", "unit": "mathtrain|precalculus|631", "value": 0.0, "by": {"arm": "G", "bin": "12-16K", "budget": "93MB"}, "split": "eval"}
+{"metric": "diff_pt", "group": "D-G", "unit": "mathtrain|algebra|1013", "value": 0.0, "by": {"arm": "D-G", "bin": "2-4K", "budget": "93MB"}, "split": "eval"}
+{"metric": "diff_pt", "group": "D-G", "unit": "mathtrain|precalculus|631", "value": 0.0, "by": {"arm": "D-G", "bin": "12-16K", "budget": "93MB"}, "split": "eval"}

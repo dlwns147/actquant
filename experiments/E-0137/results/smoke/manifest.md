@@ -1,0 +1,12 @@
+# E-0137 smoke manifest (code hash 6e2513d533f1d26d704ab5251242bb688400866f1401b3a9b064dff275c28d27)
+Registered quantities -> code:
+- Paired D−G per item (mean over seeds 0–3), pooled mean: code/analyze137.py `d = {i: im(D,i) - im(G,i)}`, `est` (lines ~38-40); scorer = E-0128 code125/score121.py (Suite v1 MATH scoring, run by code/e137acc.sh).
+- Within-stratum bootstrap (10,000 draws, rng seed 137, one-sided 5th/95th percentiles): analyze137.py `bs` loop, `lo`, `hi`.
+- Peak per row = state_bytes + EX + QRING + KV(n_in+n_gen) (sched121, cummax), mean per arm; memory rule D ≤ 96 MB and G ≥ D − 3 MB: analyze137.py `peakfn`, `qual`.
+- Verdict (accept / defeat / unconfirmed; plus not_qualified, incomplete): analyze137.py `verdict`. Per-stratum accuracy, cap hits, mean n_gen: `rec['per_stratum']`, `rec['per_arm']`.
+- Output: results/verdict_record.json, per_unit.jsonl (metric acc_pt per arm/unit, diff_pt per unit; split eval; by arm/bin/budget), outputs.jsonl (code/outputs137.py).
+- NOTE: prereg.md has no `predictions` block, so scripts/score.py reports verdict none / "no predictions block" (results/smoke: python scripts/score.py experiments/E-0137 --results results/smoke). The decision is applied by analyze137.py from the prereg's Decision line.
+Items: results/items/ (also gs15 /SSD/actquant_rloop/E-0137/items/ and E-0132/items/); sha256 e137_math240 = 1cafb2569abc04667d02cbc6e27bf40df0d0c9bcae80d2836007536b6e17f641; _a = 6da9a3cd22a1c8b8668a85cffe2b87eb4931637e137f833ecccb1d1bac875f75; _b = a879ca437ad20b9f9de497a0a9a07f0bc8c5ceddb4626d5059ce8ecf79e5bdc4; smoke2 = 788c8ad890dc9c57d0f011e46d10e751264ced941f6ea1202eee8dcab8426467.
+Eligible per bin (pool − excluded): 2-4K 404−117=287, 4-8K 973−119=854, 8-12K 488−118=370, 12-16K 313−117=196; 60 drawn per bin (no shortfall). Exclusions = ids in E-0132 items/*.json (fresh120, fresh120_p12, pilot118, smoke11, zebra*) + E-0136 results json/jsonl ids (reproduces p1 counts).
+Launch commands: code/launch.sh -> per free GPU (0 1 2 5 7 4) `docker exec -d aqrl_main bash code/e137acc.sh <gpu> <8 tags>`; tags in code/accjobs.txt (D93/G93 x seeds 0,1|2,3 x item half a|b), each `run131.py --kv K3 --state {DK93|JG20} --s32 <plan> --state-bytes {20004192|19998304} --mb 0 --cap 16384 --max-seqs 128 --util 0.85 --k <seeds>`.
+Loaded configs: E-0128 code125/env128a.sh, code125/reservation.json, plans /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt and E-0136/plans/plan_G20.pt (plans unchanged since p12).

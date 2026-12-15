@@ -1,0 +1,91 @@
+{
+ "a_accept": {
+  "expected": "accept",
+  "actual": "accept",
+  "diff": 9.9,
+  "lo": 6.35,
+  "hi": 13.33,
+  "pkD": 88.4,
+  "pkG": 88.4,
+  "n_items": 240,
+  "pass_": true
+ },
+ "b_defeat": {
+  "expected": "defeat",
+  "actual": "defeat",
+  "diff": -16.15,
+  "lo": -19.69,
+  "hi": -12.6,
+  "pkD": 88.4,
+  "pkG": 88.4,
+  "n_items": 240,
+  "pass_": true
+ },
+ "c_equal": {
+  "expected": "unconfirmed",
+  "actual": "unconfirmed",
+  "diff": 1.04,
+  "lo": -2.5,
+  "hi": 4.58,
+  "pkD": 88.4,
+  "pkG": 88.4,
+  "n_items": 240,
+  "pass_": true
+ },
+ "d_Dpeak_over96": {
+  "expected": "not_qualified",
+  "actual": "not_qualified",
+  "diff": 18.54,
+  "lo": 15.31,
+  "hi": 21.88,
+  "pkD": 100.4,
+  "pkG": 100.4,
+  "n_items": 240,
+  "pass_": true
+ },
+ "e_Gpeak_low": {
+  "expected": "not_qualified",
+  "actual": "not_qualified",
+  "diff": 19.48,
+  "lo": 16.35,
+  "hi": 22.6,
+  "pkD": 88.4,
+  "pkG": 82.4,
+  "n_items": 240,
+  "pass_": true
+ },
+ "f_missing_seed": {
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "diff": 25.11,
+  "lo": 21.74,
+  "hi": 28.48,
+  "pkD": 88.4,
+  "pkG": 88.4,
+  "n_items": 230,
+  "pass_": true
+ },
+ "g_small_gap": {
+  "expected": "unconfirmed",
+  "actual": "unconfirmed",
+  "diff": 1.35,
+  "lo": -2.08,
+  "hi": 4.79,
+  "pkD": 88.4,
+  "pkG": 88.4,
+  "n_items": 240,
+  "pass_": true
+ },
+ "h_known20": {
+  "expected": "accept",
+  "actual": "accept",
+  "diff": 19.9,
+  "lo": 16.35,
+  "hi": 23.44,
+  "pkD": 88.4,
+  "pkG": 88.4,
+  "n_items": 240,
+  "pass_": true,
+  "known_answer_ok": true
+ }
+}
