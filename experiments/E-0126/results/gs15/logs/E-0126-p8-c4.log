@@ -1,0 +1,14 @@
+START 1797284834 163f1ef530de GPUS=7
+fp64-ref max|err| rows0-2: triton 1.10e-02  cuda 1.19e-04   (|out| max 5.86e-01)
+wk2 wv2 done~3000: triton 2.928 ms | cuda NW4 1.205 ms | max|diff| 2.71e-02 rel-to-max 4.53e-02 mean|diff| 1.50e-03
+fp64-ref max|err| rows0-2: triton 1.12e-02  cuda 1.36e-04   (|out| max 5.55e-01)
+wk3 wv3 done~3000: triton 3.664 ms | cuda NW4 1.689 ms | max|diff| 1.98e-02 rel-to-max 3.38e-02 mean|diff| 1.27e-03
+fp64-ref max|err| rows0-2: triton 8.98e-03  cuda 1.56e-04   (|out| max 5.66e-01)
+wk4 wv4 done~3000: triton 3.277 ms | cuda NW4 1.474 ms | max|diff| 1.54e-02 rel-to-max 2.66e-02 mean|diff| 1.19e-03
+fp64-ref max|err| rows0-2: triton 8.74e-03  cuda 1.49e-04   (|out| max 5.47e-01)
+wk8 wv8 done~3000: triton 3.769 ms | cuda NW4 2.345 ms | max|diff| 1.39e-02 rel-to-max 2.46e-02 mean|diff| 1.13e-03
+fp64-ref max|err| rows0-2: triton 9.42e-03  cuda 1.69e-04   (|out| max 5.61e-01)
+wk2 wv4 done~3000: triton 3.025 ms | cuda NW4 1.319 ms | max|diff| 1.78e-02 rel-to-max 3.07e-02 mean|diff| 1.25e-03
+fp64-ref max|err| rows0-2: triton 3.40e-03  cuda 5.19e-05   (|out| max 5.39e-01)
+wk2 wv2 done~12000: triton 11.601 ms | cuda NW4 3.677 ms | max|diff| 4.68e-03 rel-to-max 8.53e-03 mean|diff| 4.02e-04
+EXIT 0 1797284868

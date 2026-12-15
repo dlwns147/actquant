@@ -1,0 +1,3 @@
+{"run_id": "E-0132-p2-smoke", "exp": "E-0132", "event": "end", "note": "t132.sh 5 smoke: LS=1e9 == fp32 and LS=1 == S20 token-identical (3 items x 1500 tok); LS=600 diverges after switch; ~0.25 GPU-h, gs15 GPU 0,1,4,5", "rc": 0}
+{"run_id": "E-0132-p2-LS20", "exp": "E-0132", "event": "end", "note": "K3-LS20 96/128 MB x 3 seeds x 120 items, 6 jobs on gs15 GPU 0,1,4,5, ~8 min each (~0.85 GPU-h); L*=6392/11245", "rc": 0}
+{"run_id": "E-0132-p2", "exp": "E-0132", "event": "end", "status": "done", "note": "p2: LS20 rows, eviction loss c, p2u verdict; total ~1.1 GPU-h"}

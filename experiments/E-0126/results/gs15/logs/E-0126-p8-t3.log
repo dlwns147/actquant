@@ -1,0 +1,16 @@
+START 1797291924 163f1ef530de GPUS=7
+wk 2 wv 2: bytes equal False (differ 484)
+  K codes 264 mx 0 mn 0
+   idx [1, 0, 5, 6] 0x59555665 0x59595665
+   idx [1, 0, 68, 8] 0x58655565 0x58655566
+   idx [1, 0, 72, 1] 0xaaae9a96 0xaaae9a9a
+  V codes 217 mx 0 mn 0
+wk 3 wv 3: bytes equal False (differ 2082)
+  K codes 1167 mx 0 mn 0
+   idx [1, 0, 3, 7] 0xc010f0c3 0xc010f003
+   idx [1, 0, 3, 8] 0x7736f97c 0x773ef97c
+   idx [1, 0, 22, 1] 0xd5df76de 0xd51f76de
+  V codes 886 mx 0 mn 0
+wk 4 wv 4: bytes equal False (differ 1746)
+  K codes 867 mx 0 mn 0
+EXIT 0 1797291929

@@ -356,22 +356,35 @@ finding: 한 번의 탐색(DP) 픽은 cap 128 / 160 / 192에서 최고 완전 �
 
 ## probe p2u
 
-**상태 (12-15, exec_p2u): `running` — p2s 120 trace 본 실행을 gs15 GPU 2에서 시작했고(full128 실행 중, 칸 json이 쌓이는 중), 나머지 4개는 같은 GPU 2에서 순차 체인으로 대기합니다. 충실도 결과·판정은 아직 없습니다.**
+**상태 (12-15, exec_p2 of E-0132가 마무리): `done` — 5개 실행 모두 rc 0 (full128, full32, s40_8, s40_16, s40_128_32), `code/ana_p2s.py`로 분석, 표 `results/p2s/tables.md`, 칸 json `results/p2s/cells/`. 사전 고정 판정: 전체 Spearman 기준은 모든 stride가 통과하지만, "cap별 argmin이 측정된 최고 칸과 일치" 기준은 모든 stride에서 7개 cap 중 4개만 맞아 통과하지 못합니다 (저장된 decode-replay last512는 5개).**
 
-### 사실
-- GPU 2 fresh-free 확인(프로세스 없음, 0 MiB) 후 `p2u-full128` 시작(`code/job128.sh`, 명령 = p2s의 정확한 명령, 칸 44개 `results/p2s/cells.txt`, `--strides 128`, out `p2s/full128`). 칸당 약 42 s → 약 31 분 예상. 시험 로그에 선점 0·`bad 0`.
-- Slurm 대기 작업 1785261–1785265(전부 PENDING이었음)을 정확한 id로 scancel 했습니다. 다른 작업은 건드리지 않았습니다.
-- GPU 4는 쓰지 않았습니다: `p3g-pairs`가 gpu 4에서 started 됐고 end 줄이 아직 없습니다(nvidia-smi는 비어 보였지만 규칙대로 대기).
-- 체인 `code/chain_p2u.sh`(gs15 aqrl_main, 로그 `logs/chain_p2u.log`): full128 end 줄을 기다린 뒤, 각 실행 직전 GPU 2 < 1 GiB 확인 후 순서대로 full32(`--strides 32`), s40_8(`--sub sub40.json --strides 8`), s40_16(`--strides 16`), s40_128_32(`--strides 128,32`). 예상 총 ≈ 3 h GPU 2 (예산 5 GPU-h 이내). 각 실행의 launch/end는 gs15 `jobs_gs15.jsonl`의 `p2u-<이름>` 줄.
+finding: stride(8–128)와 trace 수(40 / 120)는 순위를 거의 바꾸지 않으므로(정확도 Spearman −0.935 … −0.938, 저장 last512 −0.940, 모두 기준 −0.897 통과) 가장 싼 stride 128 · 40 trace(칸당 13 s)로 충분하지만, 이 점수는 cap 112 · 144 · 160에서 최고 정확도 칸을 못 고르고(후회 +3.1 / +2.5 / +2.2 pt) 그 오류는 저장된 last512(5개 일치, 후회 같은 크기)와 같은 수준이어서, cap별 이득 ≥ +3을 예측하는 점수로는 쓸 수 없습니다.
 
-### 다음 호출이 할 일
-1. gs15 `jobs_gs15.jsonl`에서 `p2u-*` end 줄(rc 0) 확인; 결과는 gs15 `/SSD/actquant_rloop/E-0128/p2s/{full128,full32,s40_8,s40_16,s40_128_32}/*.json`. 필요하면 p3g 종료 후 GPU 4(fresh-free)에서 남은 실행을 나눠 돌림.
-2. 결과를 `/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128/p2s/`로 복사 후 `python3 code/ana_p2s.py <root> > results/p2s/tables.md`.
-3. p2s의 사전 고정 판정 규칙(Spearman ≤ −0.897, cap별 argmin 일치, 가장 싼 stride)으로 verdict 줄 작성; 정확도 Spearman(전체/압축 없는 칸), cap별 argmin, p6 last512 Spearman, stride별 s/plan 보고.
-- D-108 준수: decode replay 없음.
+### 사실 (모두 gs15 GPU 2 한 개, 칸 44개, D-108: decode replay 없음; 예측 JSD는 양자화만 재고 SnapKV-D 퇴출은 끔)
+| 실행 | stride | trace | 칸당 s | Spearman(새 점수, 정확도) n = 34 | 저장 last512 (같은 칸) | 압축 없는 칸(n = 7) | Spearman(새, 저장) n = 43 | cap별 argmin 일치 / 7 |
+|---|---|---|---|---|---|---|---|---|
+| full128 | 128 | 120 | 36.4 | −0.936 | −0.940 | −0.393 | +0.996 | 4 |
+| full32 | 32 | 120 | 49.1 | −0.938 | −0.940 | −0.393 | +0.997 | 4 |
+| s40_8 | 8 | 40 | 74.6 | −0.938 | −0.940 | −0.393 | +0.998 | 4 |
+| s40_16 | 16 | 40 | 38.0 | −0.936 | −0.940 | −0.393 | +0.997 | 4 |
+| s40_128_32 (128) | 128 | 40 | 13.4 | −0.935 | −0.940 | −0.321 | +0.996 | 4 |
+| s40_128_32 (32) | 32 | 40 | 21.2 | −0.938 | −0.940 | −0.393 | +0.996 | 4 |
+- A0 하한(last512): 3.5–3.7e-5 (모든 실행; p2 하한 3e-5와 같은 크기). 모든 실행 `count_not_one` 0, 선점 0.
+- cap별 argmin(전 실행 동일): cap 80 · 96 · 128은 S20, 192는 S30으로 정확도 최고 칸과 일치. cap 112(S15 대 S20, 후회 +3.1), cap 144(S15 대 S20, +2.5; 저장 last512는 S20을 골라 맞음), cap 160(S20 대 S30, +2.2; 저장도 같은 오류)에서 틀림. 즉 새 점수의 오류는 저장 점수의 오류보다 많지 않지만 cap 144에서 하나 더 틀립니다.
+- 압축 없는 칸 7개(주로 cap 160 · 192)에서는 정확도와의 Spearman이 −0.39(저장 점수와 동일)로 약합니다: 정확도 차이가 1–3 pt로 작고 120문항 SE(~2 pt)에 묻힙니다 — 이 칸들의 순위는 정확도 쪽 잡음이 큰 것이지 점수의 결함이라고 단정할 수 없습니다.
+
+### 판정 (사전 고정 규칙)
+- "정확도 Spearman ≤ −0.897": 통과 (모든 stride).
+- "cap별 argmin = 측정된 최고 칸": 7개 중 4개 — **통과 못 함** (저장 last512는 5개; 후회 크기는 같음).
+- 가장 싼 stride: 128 (40 trace 칸당 13 s, 120 trace 36 s). stride 8–128 사이에 순위 차이 없음.
+- 결론: 빠른 점수는 저장된 decode-replay last512를 대체하는 데는 충분하지만 "cap별 순위를 맞히는 점수"는 아닙니다. 이 점수는 퇴출(KV 용량 초과)도 재지 않아서 E-0132 Step 2(K2 픽)의 예측 이득 근거로 쓰지 않았습니다 (E-0132 report "probe p2").
+
+### 한계
+- 정확도 칸 34개 중 압축이 있는 칸의 정확도에는 압축 손실이 들어 있어 양자화만 재는 점수와 같은 잣대가 아닙니다(사전 등록대로 둘 다 보고). 정확도는 E-0118 p6(칸당 120문항)이라 cap별 1–3 pt 차이는 SE 안.
+- 새 점수는 PK / S-플랜 칸 전용(단위 플랜 입력 없음)이라 p3b DP 픽에는 적용 못 했습니다.
 
 ### 호출 기록
-- 2026-12-15 exec_p2u (sonnet): 코드 변경 없음(`code/chain_p2u.sh`만 gs15에 추가). Slurm 5개 취소. 사용 GPU-h ≈ 0.1(진행 중).
+- 2026-12-15 exec_p2u (sonnet): (p2u 시작·Slurm 취소·체인 설정은 이 섹션의 이전 판에 있었고 이 호출에서 요약만 남김: GPU 2 단일 체인 5개 실행, Slurm 1785261–1785265 취소.) 2026-12-15 E-0132 exec_p2 (sonnet): 체인 종료 확인(end 줄 `p2u-s40_128_32` rc 0), 결과를 `results/p2s/cells/`와 `/data-store1/…/E-0128/p2s/`에 복사, `ana_p2s.py` → `results/p2s/tables.md`, 판정 작성. 이 호출의 GPU 사용 0 (GPU 2는 p2u 체인 소유, 체인 총 ≈ 2.9 GPU-h).
 
 ## probe p3g
 

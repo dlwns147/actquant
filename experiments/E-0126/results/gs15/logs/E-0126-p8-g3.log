@@ -1,0 +1,5 @@
+START 1797285430 163f1ef530de GPUS=7
+[agree] gen done 183.27448391914368 262144
+[agree] {"arm": "K2S5", "steps": 262144, "top1_agree": 0.9761734008789062, "n_disagree": 6246, "late_agree_beyond256": 0.9746660505022321, "margin_le_0p5": 5691, "margin_median": 0.125, "dlp_mean": 0.026744719594717026, "dlp_max": 1.0795173645019531, "sec": 130.72461676597595, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition
+[agree] {"arm": "K2S5", "steps": 262144, "top1_agree": 0.9763870239257812, "n_disagree": 6190, "late_agree_beyond256": 0.9749407087053571, "margin_le_0p5": 5609, "margin_median": 0.125, "dlp_mean": 0.026868896558880806, "dlp_max": 1.2128915786743164, "sec": 128.63273525238037, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition
+EXIT 0 1797285913

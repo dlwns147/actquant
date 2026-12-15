@@ -1,0 +1,8 @@
+START 1797296122 163f1ef530de GPUS=7
+[p98u-accJK_new] finished 471s 1356641 tok 2878 tok/s MF 512 B 120 peak 85.4 GiB
+[p98u-accJK_old] finished 714s 1397339 tok 1956 tok/s MF 512 B 120 peak 85.4 GiB
+accK2S5_new.jsonl: n 120 correct 42 (35.0 %) hit_cap 78 mean tok 12856
+accK2S5_old.jsonl: n 120 correct 44 (36.7 %) hit_cap 75 mean tok 12492
+accJK_new.jsonl: n 120 correct 64 (53.3 %) hit_cap 53 mean tok 11305
+accJK_old.jsonl: n 120 correct 61 (50.8 %) hit_cap 56 mean tok 11644
+EXIT 0 1797297344

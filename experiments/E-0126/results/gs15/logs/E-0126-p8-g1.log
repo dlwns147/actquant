@@ -1,0 +1,9 @@
+START 1797284933 163f1ef530de GPUS=7
+[agree] gen done 130.56001949310303 262144
+  File "/SSD/actquant_rloop/E-0126/code/agree126.py", line 42, in <module>
+  File "/SSD/actquant_rloop/E-0126/code/agree126.py", line 36, in choose
+KeyError: 0
+  File "/SSD/actquant_rloop/E-0126/code/agree126.py", line 42, in <module>
+  File "/SSD/actquant_rloop/E-0126/code/agree126.py", line 36, in choose
+KeyError: 0
+EXIT 0 1797285104

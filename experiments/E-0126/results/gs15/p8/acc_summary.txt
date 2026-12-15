@@ -1,0 +1,6 @@
+accsum126.py output (job E-0126-p8-a2 log; first 120 E-0090 MATH items, cap 16,384, B 120; rows jsonl kept on gs15 /SSD/actquant_rloop/E-0126/p8/acc)
+accK2S5_new.jsonl: n 120 correct 42 (35.0 %) hit_cap 78 mean tok 12856
+accK2S5_old.jsonl: n 120 correct 44 (36.7 %) hit_cap 75 mean tok 12492
+accJK_new.jsonl: n 120 correct 64 (53.3 %) hit_cap 53 mean tok 11305
+accJK_old.jsonl: n 120 correct 61 (50.8 %) hit_cap 56 mean tok 11644
+new = E126_ATTC=1 + fused flush (E126_FL=1) + PACK/CONV; old K2S5 = ATTC 0, FL 0, PACK 0, CONV 0; old JK = ATTC 0, FL 0 (PACK / CONV on)

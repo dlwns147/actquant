@@ -1,0 +1,12 @@
+{"run_id": "E-0132-p2-K3-LS20_m96_k0", "event": "started", "t": 1797295161, "gpu": 0}
+{"run_id": "E-0132-p2-K3-LS20_m128_k0", "event": "started", "t": 1797295223, "gpu": 1}
+{"run_id": "E-0132-p2-K3-LS20_m96_k1", "event": "started", "t": 1797295286, "gpu": 4}
+{"run_id": "E-0132-p2-K3-LS20_m128_k1", "event": "started", "t": 1797295348, "gpu": 5}
+{"run_id": "E-0132-p2-K3-LS20_m96_k0", "event": "end", "rc": 0, "t": 1797295680, "start": 1797295161, "gpu": 0}
+{"run_id": "E-0132-p2-K3-LS20_m128_k0", "event": "end", "rc": 0, "t": 1797295735, "start": 1797295223, "gpu": 1}
+{"run_id": "E-0132-p2-K3-LS20_m96_k2", "event": "started", "t": 1797295740, "gpu": 0}
+{"run_id": "E-0132-p2-K3-LS20_m96_k1", "event": "end", "rc": 0, "t": 1797295823, "start": 1797295286, "gpu": 4}
+{"run_id": "E-0132-p2-K3-LS20_m128_k2", "event": "started", "t": 1797295856, "gpu": 1}
+{"run_id": "E-0132-p2-K3-LS20_m128_k1", "event": "end", "rc": 0, "t": 1797295870, "start": 1797295348, "gpu": 5}
+{"run_id": "E-0132-p2-K3-LS20_m96_k2", "event": "end", "rc": 0, "t": 1797296291, "start": 1797295740, "gpu": 0}
+{"run_id": "E-0132-p2-K3-LS20_m128_k2", "event": "end", "rc": 0, "t": 1797296377, "start": 1797295856, "gpu": 1}

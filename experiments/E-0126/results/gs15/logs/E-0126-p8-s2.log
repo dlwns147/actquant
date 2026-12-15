@@ -1,0 +1,14 @@
+START 1797286559 163f1ef530de GPUS=7
+[e98t] 270s calls 2069 live 507 pool 1504 tok 1055082 rate 4040 tok/s prefill 544 (24s, 36 groups) tiers {512: 2069} peak 85.4 GiB
+[e98t] 301s calls 2302 live 507 pool 1495 tok 1173551 rate 3945 tok/s prefill 553 (24s, 37 groups) tiers {512: 2302} peak 85.4 GiB
+[e98t] 331s calls 2529 live 509 pool 1487 tok 1289159 rate 3846 tok/s prefill 561 (24s, 38 groups) tiers {512: 2529} peak 85.4 GiB
+[e98t] 361s calls 2764 live 506 pool 1487 tok 1408509 rate 3960 tok/s prefill 561 (24s, 38 groups) tiers {512: 2764} peak 85.4 GiB
+[e98t] 391s calls 3006 live 506 pool 1479 tok 1531527 rate 4086 tok/s prefill 569 (24s, 39 groups) tiers {512: 3006} peak 85.4 GiB
+[e98t] 421s calls 3240 live 510 pool 1471 tok 1650480 rate 3958 tok/s prefill 577 (25s, 40 groups) tiers {512: 3240} peak 85.4 GiB
+[e98t] 451s calls 3469 live 510 pool 1463 tok 1767013 rate 3870 tok/s prefill 585 (26s, 41 groups) tiers {512: 3469} peak 85.4 GiB
+[e98t] 481s calls 3693 live 509 pool 1455 tok 1881059 rate 3799 tok/s prefill 593 (26s, 42 groups) tiers {512: 3693} peak 85.4 GiB
+[e98t] 511s calls 3920 live 506 pool 1447 tok 1996103 rate 3825 tok/s prefill 601 (27s, 43 groups) tiers {512: 3920} peak 85.4 GiB
+[e98t] 541s calls 4158 live 508 pool 1439 tok 2116911 rate 4010 tok/s prefill 609 (27s, 44 groups) tiers {512: 4158} peak 85.4 GiB
+[e98t] 571s calls 4393 live 505 pool 1431 tok 2236146 rate 3970 tok/s prefill 617 (27s, 45 groups) tiers {512: 4393} peak 85.4 GiB
+[p98u-p8s2_JK128L16] finished 600s 2344496 tok 3907 tok/s MF 512 B 512 peak 85.4 GiB
+EXIT 0 1797287174

@@ -1,0 +1,7 @@
+START 1797290808 163f1ef530de GPUS=7
+[conv126] first call (8, 8192, 1) (8, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+{"arm": "JK128L16", "kv": "KH:/SSD/actquant_rloop/E-0126/plans/kv_J128L16.json", "sec": 14.075737476348877, "calls": 639, "kvh": {"ph_layers": 8, "ph_calls": 16}, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+[conv126] first call (8, 8192, 1) (8, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+{"arm": "JK128L16", "kv": "KH:/SSD/actquant_rloop/E-0126/plans/kv_J128L16.json", "sec": 14.349584817886353, "calls": 639, "kvh": {"ph_layers": 8, "ph_calls": 16}, "lens": {"40": 640, "90": 640, "91": 640, "99": 640}}
+{"a": "/SSD/actquant_rloop/E-0126/p8/kv_pack0.pt", "b": "/SSD/actquant_rloop/E-0126/p8/kv_pack1.pt", "all_equal": true, "items": {"40": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_equal": true, "max_abs": 0.0}, "90": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_equal": true, "max_abs"
+EXIT 0 1797290864

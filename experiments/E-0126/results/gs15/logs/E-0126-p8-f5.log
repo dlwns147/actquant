@@ -1,0 +1,24 @@
+START 1797291517 163f1ef530de GPUS=7
+[e98t] 30s calls 98 live 512 pool 1536 tok 50688 rate 1689 tok/s prefill 512 (23s, 32 groups) tiers {512: 98} peak 85.4 GiB
+[e98t] 60s calls 457 live 511 pool 1536 tok 234494 rate 6112 tok/s prefill 512 (23s, 32 groups) tiers {512: 457} peak 85.4 GiB
+[e98t] 90s calls 808 live 510 pool 1536 tok 413722 rate 5961 tok/s prefill 512 (23s, 32 groups) tiers {512: 808} peak 85.4 GiB
+[e98t] 120s calls 1154 live 510 pool 1528 tok 589818 rate 5857 tok/s prefill 520 (23s, 33 groups) tiers {512: 1154} peak 85.4 GiB
+[e98t] 150s calls 1493 live 512 pool 1512 tok 761904 rate 5719 tok/s prefill 536 (24s, 35 groups) tiers {512: 1493} peak 85.4 GiB
+[e98t] 180s calls 1835 live 512 pool 1504 tok 936191 rate 5806 tok/s prefill 544 (24s, 36 groups) tiers {512: 1835} peak 85.4 GiB
+[e98t] 210s calls 1981 live 507 pool 1504 tok 1010466 rate 2471 tok/s prefill 544 (24s, 36 groups) tiers {512: 1981} peak 85.4 GiB
+[p98u-p8f5_JK128L16] finished 230s 1114922 tok 4847 tok/s MF 512 B 512 peak 85.4 GiB
+span 3005.6 ms, busy 71.0 %, gaps >= 100.0 us: n=156 total 156.5 ms
+    80.5 ms n=  30  void at::native::index_elementwise_kernel<128, 4, at::native -> void at::native::mbtopk::fill<unsigned int, unsigned int>(un
+    43.0 ms n=  31  Memcpy DtoH (Device -> Pageable) -> Memcpy HtoD (Pageable -> Device)
+    14.0 ms n=  31  Memcpy HtoD (Pageable -> Device) -> void at::native::vectorized_gather_kernel<16, long>(char*, c
+     8.0 ms n=  27  void at::native::elementwise_kernel<128, 2, at::native::gpu_ -> void at::native::index_elementwise_kernel<128, 4, at::native
+     4.3 ms n=   3  void at::native::elementwise_kernel<128, 2, at::native::gpu_ -> void at::native::elementwise_kernel<128, 2, at::native::gpu_
+     3.2 ms n=  27  Memcpy HtoD (Pageable -> Device) -> void at::native::index_elementwise_kernel<128, 4, at::native
+     2.1 ms n=   1  void at::native::elementwise_kernel<128, 2, at::native::gpu_ -> void at::native::vectorized_elementwise_kernel<2, at::native
+     0.6 ms n=   1  void at::native::vectorized_elementwise_kernel<4, at::native -> void at::native::vectorized_elementwise_kernel<4, at::native
+     0.2 ms n=   1  void at::native::index_elementwise_kernel<128, 4, at::native -> void at::native::elementwise_kernel<128, 2, at::native::gpu_
+     0.2 ms n=   2  void at::native::vectorized_elementwise_kernel<4, at::native -> void at::native::vectorized_elementwise_kernel<2, at::native
+     0.2 ms n=   1  void at::native::index_elementwise_kernel<128, 4, at::native -> void at::native::vectorized_elementwise_kernel<2, at::native
+     0.1 ms n=   1  Memcpy HtoD (Pageable -> Device) -> void at::native::elementwise_kernel<128, 2, at::native::gpu_
+gap length decades (us upper): {1000: 92, 10000: 64}
+EXIT 0 1797291769

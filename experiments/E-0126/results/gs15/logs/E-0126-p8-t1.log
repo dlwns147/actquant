@@ -1,0 +1,27 @@
+START 1797291888 163f1ef530de GPUS=7
+    flush(Lb, 'K', wk, Tc, rows, d0, n); flush(Lb, 'V', wv, Tc, rows, d0, n)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0126/code/fl126.py", line 134, in flush
+    _vflush[(B, nh, n // TB, D // G)](ring, rows, d0, hl, cw, mxo, mno, a32, abf, rowa, n, WR, T, NKV=nkv, D=D, W=wd, TB=TB, num_warps=4)
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 720, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 849, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 304, in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 80, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 3:77:
+def _vflush(RING, ROWS, D0, HL, CW, MXO, MNO, A32, ABF, rowa, n, WR, T, NKV: tl.constexpr, D: tl.constexpr, W: tl.constexpr, TB: tl.constexpr):
+    """V role: program (b, head-in-class, token chunk of TB, channel group (128))."""
+    b = tl.program_id(0); hi = tl.program_id(1); tc = tl.program_id(2); dg = tl.program_id(3)
+                                                                             ^
+program_id axis must be 0, 1, or 2 but got 3
+EXIT 0 1797291894

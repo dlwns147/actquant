@@ -1,0 +1,13 @@
+START 1797291903 163f1ef530de GPUS=7
+wk 2 wv 2: bytes equal False (differ 484)
+wk 3 wv 3: bytes equal False (differ 2082)
+wk 4 wv 4: bytes equal False (differ 1746)
+wk 8 wv 8: bytes equal False (differ 2232)
+wk 16 wv 16: bytes equal True (differ 0)
+wk 2 wv 4: bytes equal False (differ 1143)
+wk 3 wv 2: bytes equal False (differ 1376)
+wk (2, 3, 4, 4) wv (4, 3, 3, 2): bytes equal False (differ 1512)
+wk (2, 16, 3, 8) wv (16, 4, 2, 3): bytes equal False (differ 1076)
+wk (4, 4, 4, 4) wv (2, 2, 2, 2): bytes equal False (differ 1119)
+FL126 TEST all_equal False
+EXIT 0 1797291912

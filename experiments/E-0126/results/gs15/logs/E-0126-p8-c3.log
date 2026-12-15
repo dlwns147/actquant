@@ -1,0 +1,9 @@
+START 1797284766 163f1ef530de GPUS=7
+wk2 wv2 done~3000: triton 2.922 ms | cuda NW4 1.205 ms | max|diff| 5.03e-02 rel-to-max 2.83e-02 mean|diff| 2.82e-03
+wk3 wv3 done~3000: triton 3.680 ms | cuda NW4 1.687 ms | max|diff| 1.75e+00 rel-to-max 2.76e-01 mean|diff| 1.30e-02
+wk4 wv4 done~3000: triton 3.278 ms | cuda NW4 1.474 ms | max|diff| 1.16e+01 rel-to-max 7.71e-01 mean|diff| 4.26e-02
+wk8 wv8 done~3000: triton 3.766 ms | cuda NW4 2.344 ms | max|diff| 2.55e+02 rel-to-max 1.00e+00 mean|diff| 1.01e+00
+wk2 wv4 done~3000: triton 3.028 ms | cuda NW4 1.319 ms | max|diff| 1.93e-01 rel-to-max 2.31e-02 mean|diff| 1.21e-02
+wk2 wv2 done~12000: triton 11.596 ms | cuda NW4 3.672 ms | max|diff| 1.78e-02 rel-to-max 1.11e-02 mean|diff| 8.38e-04
+wk16 wv16 done~12000: triton 19.932 ms | cuda NW4 16.494 ms | max|diff| 2.21e-03 rel-to-max 8.66e-02 mean|diff| 1.98e-04
+EXIT 0 1797284807

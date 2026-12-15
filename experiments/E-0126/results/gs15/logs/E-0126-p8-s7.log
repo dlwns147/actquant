@@ -1,0 +1,16 @@
+START 1797291966 163f1ef530de GPUS=7
+{"arm": "JK128L16", "kv": "KH:/SSD/actquant_rloop/E-0126/plans/kv_J128L16.json", "sec": 15.342618227005005, "calls": 639
+{"a": "/SSD/actquant_rloop/E-0126/p8/kv_pack0.pt", "b": "/SSD/actquant_rloop/E-0126/p8/kv_fl1.pt", "all_equal": true, "items": {"40": {"n": 640, "gen_equal": true, "tv_equal": true, "ti_equal": true, 
+[e98t] 270s calls 3501 live 509 pool 1463 tok 1783321 rate 6581 tok/s prefill 585 (26s, 41 groups) tiers {512: 3501} peak 85.4 GiB
+[e98t] 300s calls 3898 live 506 pool 1447 tok 1984971 rate 6709 tok/s prefill 601 (27s, 43 groups) tiers {512: 3898} peak 85.4 GiB
+[e98t] 330s calls 4295 live 506 pool 1439 tok 2186384 rate 6699 tok/s prefill 609 (27s, 44 groups) tiers {512: 4295} peak 85.4 GiB
+[e98t] 360s calls 4673 live 512 pool 1415 tok 2378437 rate 6390 tok/s prefill 633 (28s, 47 groups) tiers {512: 4673} peak 85.4 GiB
+[e98t] 391s calls 5054 live 506 pool 1407 tok 2572052 rate 6446 tok/s prefill 641 (28s, 48 groups) tiers {512: 5054} peak 85.4 GiB
+[e98t] 421s calls 5428 live 511 pool 1383 tok 2761987 rate 6329 tok/s prefill 665 (29s, 51 groups) tiers {512: 5428} peak 85.4 GiB
+[e98t] 451s calls 5808 live 507 pool 1375 tok 2955006 rate 6428 tok/s prefill 673 (30s, 52 groups) tiers {512: 5808} peak 85.4 GiB
+[e98t] 481s calls 6184 live 507 pool 1359 tok 3146150 rate 6359 tok/s prefill 689 (30s, 54 groups) tiers {512: 6184} peak 85.4 GiB
+[e98t] 511s calls 6550 live 505 pool 1343 tok 3331500 rate 6168 tok/s prefill 705 (31s, 56 groups) tiers {512: 6550} peak 85.4 GiB
+[e98t] 541s calls 6913 live 508 pool 1327 tok 3516366 rate 6146 tok/s prefill 721 (32s, 58 groups) tiers {512: 6913} peak 85.4 GiB
+[e98t] 571s calls 7276 live 508 pool 1311 tok 3700911 rate 6135 tok/s prefill 737 (32s, 60 groups) tiers {512: 7276} peak 85.4 GiB
+[p98u-p8s7_JK128L16] finished 600s 3880030 tok 6466 tok/s MF 512 B 512 peak 85.4 GiB
+EXIT 0 1797292610

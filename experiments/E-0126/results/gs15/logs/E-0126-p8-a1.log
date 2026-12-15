@@ -1,0 +1,4 @@
+START 1797295002 163f1ef530de GPUS=7
+[p98u-accK2S5_new] finished 476s 1542752 tok 3243 tok/s MF 512 B 120 peak 70.3 GiB
+[p98u-accK2S5_old] finished 609s 1499081 tok 2463 tok/s MF 512 B 120 peak 70.3 GiB
+EXIT 0 1797296115

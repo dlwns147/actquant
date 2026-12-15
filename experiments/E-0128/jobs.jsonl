@@ -149,3 +149,4 @@
 {"run_id": "E-0128-p2u-chain", "event": "eta", "eta": "2026-12-15T10:30"}
 {"run_id": "E-0128-p3h", "exp": "E-0128", "event": "end", "note": "p3e fp32 24 cells rerun (E125_FQ fix), ana128e done; cap96 DP-best -2.5+-2.2", "rc": 0}
 {"run_id": "E-0128-p3h", "event": "end", "status": "done", "note": "p3h analysis + reruns done 08:51"}
+{"run_id": "E-0128-p2u", "exp": "E-0128", "event": "end", "status": "done", "note": "p2u chain ended (5 runs rc 0); ana_p2s done; verdict in report"}

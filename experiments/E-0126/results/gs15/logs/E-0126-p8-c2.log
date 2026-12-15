@@ -1,0 +1,15 @@
+START 1797284692 163f1ef530de GPUS=7
+wk3 wv3 done~12000: triton 14.664 ms | cuda NW4 5.263 ms | max|diff| 4.73e-03 rel-to-max 8.76e-03 mean|diff| 3.38e-04
+wk4 wv4 done~12000: triton 13.072 ms | cuda NW4 4.858 ms | max|diff| 3.65e-03 rel-to-max 6.78e-03 mean|diff| 3.16e-04
+wk8 wv8 done~12000: triton 15.023 ms | cuda NW4 8.747 ms | max|diff| 3.51e-03 rel-to-max 6.57e-03 mean|diff| 3.06e-04
+    for a in (Ly.ak, Ly.av): a.view(torch.bfloat16).copy_((torch.randn(a.numel() // 2, device=dev) * 0.5).to(torch.bfloat16))
+                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 GiB. GPU 0 has a total capacity of 94.97 GiB of which 29.83 GiB is free. Including non-PyTorch memory, this process has 65.14 GiB memory in use. Of the allocated memory 64.50 GiB is allocated by PyTorch, and 12.00 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+wk2 wv4 done~12000: triton 12.030 ms | cuda NW4 4.165 ms | max|diff| 3.66e-03 rel-to-max 6.79e-03 mean|diff| 3.32e-04
+wk3 wv2 done~12000: triton 12.844 ms | cuda NW4 4.578 ms | max|diff| 4.20e-03 rel-to-max 7.66e-03 mean|diff| 3.76e-04
+    for a in (Ly.ak, Ly.av): a.view(torch.bfloat16).copy_((torch.randn(a.numel() // 2, device=dev) * 0.5).to(torch.bfloat16))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The size of tensor a (2359296) must match the size of tensor b (1207959552) at non-singleton dimension 1
+wk2 wv2 done~12000: triton 11.604 ms | cuda NW2 3.920 ms | max|diff| 4.68e-03 rel-to-max 8.53e-03 mean|diff| 4.02e-04
+wk2 wv2 done~3000: triton 2.923 ms | cuda NW4 1.200 ms | max|diff| 2.71e-02 rel-to-max 4.53e-02 mean|diff| 1.50e-03
+EXIT 0 1797284745
