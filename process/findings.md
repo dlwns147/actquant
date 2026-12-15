@@ -1,5 +1,8 @@
 # Findings digests (newest first)
 
+## 2026-12-15 11:5x
+- E-0132 p3 (fresh items, unaudited): the late switch K3-LS20's +3 pt dev lead disappears on 120 new items — pooled +0.8±1.6 pt at 96 MB and +0.2±1.0 at 128 MB over the best fixed setting. Matters: no joint or time-varying KV×state plan tried so far (λ picks, DP front, length ladder, late switch) beats simply choosing the best fixed setting per memory cap; D1 still has no method. Next: a new idea batch asking where real headroom exists.
+
 ## 2026-12-15 10:5x
 - E-0128 p4 (dev, unaudited): reading the one-search front as a length ladder (re-plan every 1K tokens, one-way demotions) loses to the simple late switch K3-LS20 — 96 MB −8.9±2.4 pt, 128 MB −3.6±1.8; its first-stage plan already quantizes the state, costing short answers 8–11 pt. Matters: keeping the state exact until memory binds is what the late switch gets right; the front-ladder line is dropped. Next: K3-LS20 replicate on fresh items (E-0132 p3) decides whether to preregister the method contest.
 

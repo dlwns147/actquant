@@ -131,5 +131,5 @@
 - E-0129 · - · E-0129 — motivation study for joint KV x recurrent-state quantization on the hybrid (analysis conta… · ESTIMAND MISSING
 - E-0130 · - · E-0130 — First test, batch 261215-0400-motivation K1: compress the RUNNING state under shared-pool … · ESTIMAND MISSING
 - E-0131 · - · E-0131 — First test, batch 261215-0400-motivation K2: should the KV demotion choice use the schedul… · ESTIMAND MISSING
-- E-0132 · - · E-0132 — First test, batch 261215-0852-jointwin K2: length-integrated (eviction-priced) lookup on t… · (question) does pricing each DP-front plan by the eviction / forced-quality loss its bytes cause over the output-length…
+- E-0132 · - · (p3 12-15: K3-LS20 NO GO on fresh items, +0.8±1.6/+0.2±1.0 vs best static) E-0132 — First test, batch 261215-0852-jointwin K2: length-integrated (eviction-priced) lookup on t… · (question) does pricing each DP-front plan by the eviction / forced-quality loss its bytes cause over the output-length…
 - E-0133 · - · E-0133 — PARK feasibility check for C-0166 (batch 261215-0852-jointwin K1): does write-merge releas… · ESTIMAND MISSING

@@ -6,9 +6,8 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
 - Method in use: none adopted for D1. Strongest measured cells (dev probes, unreviewed): head-mixed state S20/S30 (+9..+15 pt vs PK at 96-160 MB); uniform KIVI K3 g128 + fp32 state (+18.3 @96, +9.2 @128, +1.7 @160 vs PK).
 - Search line (D-103/104/106): ONE search, no lambda, no per-cap search; PoC = 2-D MCKP DP over (KV B/tok, state B) -> one front, caps/lengths = lookups. NSGA deferred (helper stopped).
 - Running:
-  - E-0132 p3: K3-LS20 / LS30 replicate on 120 fresh items vs K3-S20/S30/fp32 at 96, 128 MB (gs15 GPU 0/1/2/4/5; decides the method-contest prereg).
   - E-0126 p10 (p9 repeats done): K3-LS20 in the packed engine + _sts state-codec kernel (D3 margin).
-- Just finished: E-0128 p4 front length ladder loses to K3-LS20 (−8.9 @96, −3.6 @128; stage 0 not fp32) -> dropped. E-0132 p2 K3-LS20 (late switch) best measured cell: 96 MB 78.9% (+3.1 vs K3-S20, +3.3 vs DP pick), 128 MB 82.2% (+3.9 vs K3-S20, +0.8 vs K3-fp32), all < 2 SE. E-0126 p8 D3 bar reached in single runs (K2S5 6,858, JK128L16 6,466, S20 6,010 tok/s); p9 teacher top-1 99.1-99.6%. E-0128 p3h DP PoC parity; p2u strided per-cap argmin 4/7. C-0166 killed. Findings: process/findings.md.
+- Just finished: E-0132 p3 NO GO — K3-LS20 does not replicate on fresh items (pooled +0.8±1.6 @96, +0.2±1.0 @128 vs best static); every joint/dynamic plan so far ties best static. E-0128 p4 front length ladder loses to K3-LS20 (−8.9 @96, −3.6 @128; stage 0 not fp32) -> dropped. E-0132 p2 K3-LS20 (late switch) best measured cell: 96 MB 78.9% (+3.1 vs K3-S20, +3.3 vs DP pick), 128 MB 82.2% (+3.9 vs K3-S20, +0.8 vs K3-fp32), all < 2 SE. E-0126 p8 D3 bar reached in single runs (K2S5 6,858, JK128L16 6,466, S20 6,010 tok/s); p9 teacher top-1 99.1-99.6%. E-0128 p3h DP PoC parity; p2u strided per-cap argmin 4/7. C-0166 killed. Findings: process/findings.md.
 - gs15 GPU 7 = speed lane (D-102). Idle Slurm A100/H200 and H200-ZT/B200: no eligible work (numbers must be RTX PRO 6000; dev jobs queue 15 h+).
 - Armed wait: `python3 scripts/watch.py --until 12:00`.
 - Open decisions: none. Codex never rationed (kit 29cd03e).
