@@ -1,0 +1,2 @@
+A7 0 /SSD/actquant_rloop/E-0136/plans2/plan_A7.pt 6999648 zebra
+A9p088096 0 /SSD/actquant_rloop/E-0136/plans2/plan_A9p088096.pt 9088096 math

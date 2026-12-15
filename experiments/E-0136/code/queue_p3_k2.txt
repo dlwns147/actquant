@@ -1,0 +1,2 @@
+A12 2 /SSD/actquant_rloop/E-0136/plans2/plan_A12.pt 11999840 math
+G12 2 /SSD/actquant_rloop/E-0136/plans2/plan_G12.pt 11996000 math

@@ -1,0 +1,17 @@
+{
+ "n_pilot118": 120,
+ "n_fresh120": 120,
+ "n_traces": 120,
+ "n_sub40": 40,
+ "traces_and_pilot118": 120,
+ "traces_and_fresh120": 0,
+ "pilot118_and_fresh120": 0,
+ "strata": 2178,
+ "excluded": 260,
+ "pool": 1938,
+ "smoke": 20,
+ "sel": 120,
+ "sel_and_P": 0,
+ "sel_and_F": 0,
+ "sel_and_T": 0
+}
