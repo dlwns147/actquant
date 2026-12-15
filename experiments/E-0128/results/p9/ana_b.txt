@@ -1,0 +1,67 @@
+noise: median SE of a unit delta per window (x1e-6): [3.56, 4.39, 3.89, 5.19]
+window 0: KV units mean 5.30e-05 max 3.35e-04 | state units mean 1.07e-05 max 5.45e-04; share with |delta| < 2 SE: KV 0.25 state 0.83; negative: KV 0.08 state 0.30
+   state width 16: mean 5.68e-08 median 2.33e-07 within 2SE 1.00
+   state width 8: mean 7.38e-07 median 6.77e-07 within 2SE 0.95
+   state width 6: mean 1.21e-06 median 1.33e-06 within 2SE 0.98
+   state width 4: mean 4.08e-06 median 2.18e-06 within 2SE 0.79
+   state width 2: mean 4.75e-05 median 9.72e-06 within 2SE 0.45
+   KV width 4: mean 4.57e-06 max 1.18e-05
+   KV width 3: mean 2.12e-05 max 4.88e-05
+   KV width 2: mean 1.33e-04 max 3.35e-04
+   Spearman vs v1 raw: KV 0.922  state 0.500   (v1 raw includes negatives, no clip)
+window 1: KV units mean 6.23e-05 max 3.95e-04 | state units mean 1.36e-05 max 8.41e-04; share with |delta| < 2 SE: KV 0.42 state 0.86; negative: KV 0.08 state 0.62
+   state width 16: mean -1.59e-06 median -1.39e-06 within 2SE 0.99
+   state width 8: mean -2.28e-06 median -2.49e-06 within 2SE 0.97
+   state width 6: mean -2.16e-06 median -2.27e-06 within 2SE 1.00
+   state width 4: mean 4.43e-06 median -6.64e-07 within 2SE 0.77
+   state width 2: mean 6.96e-05 median 3.23e-06 within 2SE 0.55
+   KV width 4: mean 2.85e-06 max 1.05e-05
+   KV width 3: mean 1.70e-05 max 4.02e-05
+   KV width 2: mean 1.67e-04 max 3.95e-04
+   Spearman vs v1 raw: KV 0.932  state 0.368   (v1 raw includes negatives, no clip)
+window 2: KV units mean 6.50e-05 max 4.93e-04 | state units mean 2.13e-05 max 9.11e-04; share with |delta| < 2 SE: KV 0.33 state 0.82; negative: KV 0.06 state 0.23
+   state width 16: mean 1.10e-06 median 9.66e-07 within 2SE 0.97
+   state width 8: mean 1.38e-06 median 1.29e-06 within 2SE 0.98
+   state width 6: mean 2.23e-06 median 1.90e-06 within 2SE 0.96
+   state width 4: mean 1.26e-05 median 2.82e-06 within 2SE 0.72
+   state width 2: mean 8.91e-05 median 9.67e-06 within 2SE 0.50
+   KV width 4: mean 4.86e-06 max 1.27e-05
+   KV width 3: mean 2.09e-05 max 6.19e-05
+   KV width 2: mean 1.69e-04 max 4.93e-04
+   Spearman vs v1 raw: KV 0.919  state 0.489   (v1 raw includes negatives, no clip)
+window 3: KV units mean 6.13e-05 max 4.01e-04 | state units mean 2.68e-05 max 9.27e-04; share with |delta| < 2 SE: KV 0.25 state 0.65; negative: KV 0.00 state 0.04
+   state width 16: mean 7.10e-06 median 7.15e-06 within 2SE 0.70
+   state width 8: mean 6.44e-06 median 6.32e-06 within 2SE 0.84
+   state width 6: mean 7.94e-06 median 6.60e-06 within 2SE 0.76
+   state width 4: mean 2.09e-05 median 8.97e-06 within 2SE 0.58
+   state width 2: mean 9.15e-05 median 1.53e-05 within 2SE 0.39
+   KV width 4: mean 1.15e-05 max 2.11e-05
+   KV width 3: mean 2.30e-05 max 5.42e-05
+   KV width 2: mean 1.50e-04 max 4.01e-04
+   Spearman vs v1 raw: KV 0.811  state 0.496   (v1 raw includes negatives, no clip)
+window 0 KV 2-bit cost x1e-6 by layer [K, V]: [[35.5, 24.1], [132.1, 63.6], [218.6, 116.4], [335.4, 122.8], [282.1, 128.5], [134.7, 31.6], [170.6, 75.0], [67.9, 191.5]]
+window 3 KV 2-bit cost x1e-6 by layer [K, V]: [[49.3, 48.2], [162.3, 60.2], [259.7, 139.9], [315.4, 104.6], [270.2, 104.3], [116.0, 46.9], [153.8, 73.1], [87.4, 401.0]]
+window 0 front 40590 pts, L=2K: min bytes 30.1 MB
+   M 40: pred cost 9.069e-05 KV 23.6 MB state 13.2 MB ratio 1.78
+   M 60: pred cost -1.616e-04 KV 26.2 MB state 25.9 MB ratio 1.01
+   M 90: pred cost -1.616e-04 KV 26.2 MB state 25.9 MB ratio 1.01
+   M 130: pred cost -1.616e-04 KV 26.2 MB state 25.9 MB ratio 1.01
+   M 200: pred cost -1.616e-04 KV 26.2 MB state 25.9 MB ratio 1.01
+window 1 front 26598 pts, L=4K: min bytes 39.5 MB
+   M 40: pred cost 4.308e-03 KV 27.3 MB state 9.6 MB ratio 2.85
+   M 60: pred cost -4.373e-04 KV 40.9 MB state 15.9 MB ratio 2.56
+   M 90: pred cost -4.752e-04 KV 44.0 MB state 18.5 MB ratio 2.38
+   M 130: pred cost -4.752e-04 KV 44.0 MB state 18.5 MB ratio 2.38
+   M 200: pred cost -4.752e-04 KV 44.0 MB state 18.5 MB ratio 2.38
+window 2 front 36960 pts, L=8K: min bytes 58.4 MB
+   M 40: infeasible
+   M 60: pred cost 3.216e-03 KV 46.1 MB state 10.7 MB ratio 4.31
+   M 90: pred cost 2.638e-05 KV 70.3 MB state 16.6 MB ratio 4.24
+   M 130: pred cost -8.860e-05 KV 76.5 MB state 28.7 MB ratio 2.67
+   M 200: pred cost -8.860e-05 KV 76.5 MB state 28.7 MB ratio 2.67
+window 3 front 62040 pts, L=16K: min bytes 96.1 MB
+   M 40: infeasible
+   M 60: infeasible
+   M 90: infeasible
+   M 130: pred cost 7.704e-04 KV 111.1 MB state 15.7 MB ratio 7.08
+   M 200: pred cost 1.353e-04 KV 144.7 MB state 47.8 MB ratio 3.03

@@ -10,6 +10,10 @@ import json, os, sys
 import numpy as np, torch
 sys.path.insert(0, 'code'); import enc128 as E, dp128 as D
 NOC = sys.argv[1] == '-'; z = None if NOC else np.load(sys.argv[1]); out = sys.argv[2]; Ms = [] if NOC else [float(m) for m in sys.argv[3].split(',')]; kat = sys.argv[4:]
+ADJ = bool(os.environ.get('P9ADJ'))      # noise-aware costs: cost = max(delta, SE) per unit-width (no unit is free), made non-decreasing as the width falls
+PRE = 'A' if ADJ else ''
+if ADJ and z is not None:
+    z = dict(kv=np.maximum.accumulate(np.maximum(z['kv'], z['kv_se']), axis=-1), st=np.concatenate([np.zeros_like(z['st'][..., :1]), np.maximum.accumulate(np.maximum(z['st'][..., 1:], z['st_se'][..., 1:]), axis=-1)], -1))
 os.makedirs(out, exist_ok=True); E.set_ring('code/reservation.json'); rank = E.load_rank('results/calib128.npz'); Cs = torch.load('calib118.pt', weights_only=False); names = Cs['names']
 LS = (2048, 4096, 8192, 16384); T = [2048, 4096, 8192]; EDG = [0, 2048, 4096, 8192, 16384]
 fr = [] if NOC else [D.run(z['kv'][w], z['st'][w], rank, None) for w in range(4)]
@@ -42,12 +46,12 @@ for M in Ms:
     if not xs: print('M', M, 'infeasible at 2K'); continue
     over = len(xs) < 4
     while len(xs) < 4: xs.append(xs[-1])
-    write(f'S_M{int(M)}', xs, dict(kind='sched', M=M, Lmax=Lmax, over=over, pred=[float(fr[p]['cost'][pick(fr[p], M, LS[p])]) if pick(fr[p], M, LS[p]) is not None else None for p in range(4)]))
+    write(f'S_{PRE}M{int(M)}', xs, dict(kind='sched', M=M, Lmax=Lmax, over=over, pred=[float(fr[p]['cost'][pick(fr[p], M, LS[p])]) if pick(fr[p], M, LS[p]) is not None else None for p in range(4)]))
     print('sched M', M, 'Lmax', Lmax, [E.total(xs[min(3, sum(L > t for t in T))], L) / 1e6 for L in LS])
     for L in LS:
         i = pick(frc[L], M, L)
         if i is None: continue
-        x = D.X_of(frc[L], i); write(f'ST9_L{L // 1024}K_M{int(M)}', [x] * 4, dict(kind='static', M=M, L=L, pred=float(frc[L]['cost'][i])))
+        x = D.X_of(frc[L], i); write(f'ST9{PRE}_L{L // 1024}K_M{int(M)}', [x] * 4, dict(kind='static', M=M, L=L, pred=float(frc[L]['cost'][i])))
 for tg in kat:
     p = json.load(open(f'p8/plans/{tg}.json')); x = np.array(p['x'])
     write(f'KA_{tg}', [x] * 4, dict(kind='ka', src=tg))

@@ -229,3 +229,30 @@
 {"run_id": "E-0128-p9c-sch", "event": "eta", "eta": "2026-12-15T18:30", "note": "PI: p9 running"}
 {"run_id": "E-0128-p9c-st", "event": "eta", "eta": "2026-12-15T18:30", "note": "PI: p9 running"}
 {"run_id": "E-0128-p9acc-smoke", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 7 (docker exec aqrl_main)", "cmd": "p9acc.sh smoke: S_M90 k0 n=6 (run129 schedule generation path, E129_DBG phase histogram)", "eta": "~10 min"}
+{"run_id": "E-0128-p9acc-smoke", "event": "end", "status": "done", "note": "ran, but phase histogram showed per-slot counter bug (state slots move at block boundaries): fq129 now takes the phase from attention seq_lens; sched cells p9c-sch invalid (kept in p9/cells_sch_bad), rerun"}
+{"run_id": "E-0128-p9c-sch2", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5 (docker exec aqrl_main)", "cmd": "strided129.py 5 schedule cells rerun with seq_lens-based state phase (E129_DBG phase histogram)", "eta": "~10 min"}
+{"run_id": "E-0128-p9acc-smoke2", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 7 (docker exec aqrl_main)", "cmd": "p9acc.sh smoke2: S_M90 k0 n=6 with the fixed phase", "eta": "~6 min"}
+{"run_id": "E-0128-p9acc-w0", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "p9acc.sh 0 p9/sch/S_M40:0,1 (fresh120 x seeds 0,1, uncapped, cap 16K tokens)", "eta": "~40 min"}
+{"run_id": "E-0128-p9acc-w1", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 1 (docker exec aqrl_main)", "cmd": "p9acc.sh 1 p8/run/ST_K4_u2:0,1 (fresh120 x seeds 0,1, uncapped, cap 16K tokens)", "eta": "~40 min"}
+{"run_id": "E-0128-p9acc-w2", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2 (docker exec aqrl_main)", "cmd": "p9acc.sh 2 p9/sch/S_M60:0,1 (fresh120 x seeds 0,1, uncapped, cap 16K tokens)", "eta": "~40 min"}
+{"run_id": "E-0128-p9acc-w4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 4 (docker exec aqrl_main)", "cmd": "p9acc.sh 4 p8/run/ST_K4_u4:0,1 (fresh120 x seeds 0,1, uncapped, cap 16K tokens)", "eta": "~40 min"}
+{"run_id": "E-0128-p9acc-w5", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5 (docker exec aqrl_main)", "cmd": "p9acc.sh 5 p9/sch/S_M90:0,1 (fresh120 x seeds 0,1, uncapped, cap 16K tokens)", "eta": "~40 min"}
+{"run_id": "E-0128-p9acc-w7", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 7 (docker exec aqrl_main)", "cmd": "p9acc.sh 7 p8/run/GGA_K3_S20:0,1 (fresh120 x seeds 0,1, uncapped, cap 16K tokens)", "eta": "~40 min"}
+{"run_id": "E-0128-p9cA-sch", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5 (docker exec aqrl_main)", "cmd": "strided129.py noise-aware schedule cells S_AM{40..200} (cost = max(delta, SE), monotone in width)", "eta": "~10 min"}
+{"run_id": "E-0128-p9cA-st", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 7 (docker exec aqrl_main)", "cmd": "strided129.py static picks ST9A_* from the noise-aware cumulative front", "eta": "~12 min"}
+{"run_id": "E-0128-p9u-w7", "event": "end", "status": "done", "note": "12 claim shards worker; 529 unit cells total with w4,w2b"}
+{"run_id": "E-0128-p9u-w4", "event": "end", "status": "done", "note": "shards s01.. (see jobs_gs15 p9u-s*)"}
+{"run_id": "E-0128-p9u-w2b", "event": "end", "status": "done", "note": "shards (see jobs_gs15)"}
+{"run_id": "E-0128-p9-ka3", "event": "end", "status": "done", "note": "KA: p8 J plans as static SCH cells match p8 PLAN whole JSD within 4e-6 (J53917 5.2208 vs 5.2221e-3, J60101 5.1827 vs 5.1786, J66350 5.1405 vs 5.1363)"}
+{"run_id": "E-0128-p9c-sch", "event": "end", "status": "superseded", "note": "state phase used a per-slot counter (bug); cells moved to p9/cells_sch_bad"}
+{"run_id": "E-0128-p9c-st", "event": "end", "status": "done", "note": "16 static picks ST9_* (unaffected by phase bug: same plan in all phases)"}
+{"run_id": "E-0128-p9c-sch2", "event": "end", "status": "done", "note": "5 schedule cells with seq_lens phase"}
+{"run_id": "E-0128-p9cA-sch", "event": "end", "status": "done", "note": "5 noise-aware schedule cells"}
+{"run_id": "E-0128-p9cA-st", "event": "end", "status": "done", "note": "static picks ST9A_*"}
+{"run_id": "E-0128-p9acc-smoke2", "event": "end", "status": "done", "note": "S_M90 n=6 phase histogram [15389,12288,18997,31454]"}
+{"run_id": "E-0128-p9acc-w0", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, pu_*.jsonl in results/p9/acc9"}
+{"run_id": "E-0128-p9acc-w1", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, pu_*.jsonl in results/p9/acc9"}
+{"run_id": "E-0128-p9acc-w2", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, pu_*.jsonl in results/p9/acc9"}
+{"run_id": "E-0128-p9acc-w4", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, pu_*.jsonl in results/p9/acc9"}
+{"run_id": "E-0128-p9acc-w5", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, pu_*.jsonl in results/p9/acc9"}
+{"run_id": "E-0128-p9acc-w7", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, pu_*.jsonl in results/p9/acc9"}

@@ -288,29 +288,35 @@ def _queue(j, ssm):
     return Q
 
 
-def _phase(ssm, idx, ql, j, fresh):
-    """schedule phase of every row (end position e = tokens fed to the row's state slot so far + ql; thresholds S['T']); counter bumped after the LAST GDN layer."""
-    if not S.get('plan_ph'): return torch.zeros(idx.shape[0], dtype=torch.int32, device=ssm.device)
-    NS = ssm.shape[0]
-    if S.get('pos') is None or S['pos'].shape[0] != NS: S['pos'] = torch.zeros(NS, dtype=torch.int64, device=ssm.device)
-    sl = idx.long().clamp(0, NS - 1); pos = S['pos']
-    if fresh is not None: pos[sl] = torch.where(fresh, torch.zeros_like(pos[sl]), pos[sl])
-    e = pos[sl] + ql
-    T = S['T']; ph = ((e > T[0]).int() + (e > T[1]).int() + (e > T[2]).int())
-    if os.environ.get('E129_DBG') and j == 0:
-        h_ = S.setdefault('hist', torch.zeros(4, dtype=torch.int64)); h_ += torch.bincount(ph.cpu().long(), minlength=4)[:4]
-    if j == 23: pos[sl] = e
-    return ph.to(torch.int32)
+def _row_phase(ssm_dev):
+    """schedule phase of every batch row from the attention metadata of this step (seq_lens = row length after this chunk = the KV kernel's e; row order = batch order, decodes first like the GDN
+    metadata); thresholds S['T']. None when no schedule is installed. (A per-state-slot counter does not work: vLLM moves a request's state slot at block boundaries.)"""
+    if not S.get('plan_ph'): return None
+    from vllm.forward_context import get_forward_context
+    for m in get_forward_context().attn_metadata.values():
+        if hasattr(m, 'seq_lens') and hasattr(m, 'query_start_loc') and m.seq_lens is not None:
+            e = m.seq_lens.long(); T = S['T']
+            return ((e > T[0]).int() + (e > T[1]).int() + (e > T[2]).int()).to(torch.int32).contiguous()
+    return None
+
+
+def _phase(ssm, n, lo):
+    """phase of rows [lo, lo + n) of the current step's batch (zeros without a schedule)."""
+    pr = S.get('ph_rows')
+    if pr is None: return torch.zeros(n, dtype=torch.int32, device=ssm.device)
+    if os.environ.get('E129_DBG') and S.get('cur') == 0:
+        h_ = S.setdefault('hist', torch.zeros(4, dtype=torch.int64)); h_ += torch.bincount(pr[lo:lo + n].cpu().long(), minlength=4)[:4]
+    return pr[lo:lo + n].contiguous()
 
 
 import atexit; atexit.register(lambda: print('[fq129] phase histogram (rows x steps at layer 0):', S.get('hist'), 'STATS', STATS, flush=True) if os.environ.get('E129_DBG') else None)
 
 
-def apply_prefill(ssm, idx, j, ql=None, fresh=None):
+def apply_prefill(ssm, idx, j, lo=0):
     L = _layer(j, ssm.device)
     if L['HC'] == 0 or idx.numel() == 0: return
     NS, H, V, K = ssm.shape; assert ssm.stride(3) == 1 and ssm.stride(2) == K and ssm.dtype == torch.float32
-    QP, QPS, QV, QVS = _queue(j, ssm); d = ssm; ph = _phase(ssm, idx, ql, j, fresh)
+    QP, QPS, QV, QVS = _queue(j, ssm); d = ssm; ph = _phase(ssm, idx.shape[0], lo)
     _fq[(idx.shape[0] * L['HC'],)](ssm, ssm.stride(0), ssm.stride(1), idx, L['HL'], L['BL'], ph, L['WT'], d, d, d, 0, 0, 0, 0, 0, 0, d, d, d, 0, 0,
                                    QP, QPS, QV, QVS, 1.0, HC=L['HC'], H=H, REP=1, K=K, V=V, M=M_PW, MODE=0, FAST=S['fast'], num_warps=S['nw'], enable_fp_fusion=False)
     STATS['pre_launch'] += 1
@@ -324,7 +330,7 @@ def apply_decode(ssm, idx, j, A_log, a, b, dt_bias, q, k, v, o):
     assert q.stride(2) == 1 and k.stride(2) == 1 and v.stride(2) == 1 and o.stride(2) == 1 and v.shape[1] == H
     g = (-A_log.float().exp() * torch.nn.functional.softplus(a[:N].float() + dt_bias.float())).contiguous()
     beta = b[:N].float().sigmoid().contiguous()
-    QP, QPS, QV, QVS = _queue(j, ssm); ph = _phase(ssm, idx[:N], torch.ones(N, dtype=torch.int64, device=ssm.device), j, None)
+    QP, QPS, QV, QVS = _queue(j, ssm); ph = _phase(ssm, N, 0)
     _fq[(N * L['HC'],)](ssm, ssm.stride(0), ssm.stride(1), idx, L['HL'], L['BL'], ph, L['WT'], q, k, v, q.stride(0), q.stride(1), k.stride(0), k.stride(1),
                         v.stride(0), v.stride(1), g, beta, o, o.stride(0), o.stride(1), QP, QPS, QV, QVS, K ** -0.5,
                         HC=L['HC'], H=H, REP=H // HK, K=K, V=V, M=M_PW, MODE=1, FAST=S['fast'], num_warps=S['nw'], enable_fp_fusion=False)
@@ -338,7 +344,7 @@ def _layer_j(prefix):
 
 def load_plan(plan_path):
     d = torch.load(plan_path, map_location='cpu'); keys = sorted(d['plan'])
-    S['plan_ph'] = None; S['pos'] = None; S['T'] = None
+    S['plan_ph'] = None; S['ph_rows'] = None; S['T'] = None
     if 'plan_ph' in d:                                                   # p9 schedule: d['plan_ph'][p][layer key] = bits [H]; d['T'] = 3 thresholds (tokens)
         S['plan_ph'] = {j: [d['plan_ph'][p][k].clone() for p in range(len(d['plan_ph']))] for j, k in enumerate(keys)}; S['T'] = list(d['T'])
         assert not S['fused'], 'schedule needs E125_FUSED=0 (decode through _fq)'
@@ -385,12 +391,11 @@ def install(plan_path):
         if md is None: return ofc(self, mixed_qkv, b, a, core_attn_out)
         assert not (self.use_replayssm or self.enable_packed_recurrent_decode or self.enable_fused_gdn_spec_decode), 'unsupported GDN path'
         assert md.spec_sequence_masks is None
-        j = _layer_j(self.prefix); S['cur'] = j
+        j = _layer_j(self.prefix); S['cur'] = j; S['ph_rows'] = _row_phase(self.kv_cache[1].device)
         try: r = ofc(self, mixed_qkv, b, a, core_attn_out)
         finally: S['cur'] = None
         if md.num_prefills > 0:
-            pq = md.prefill_query_start_loc; qlr = (pq[1:] - pq[:-1]).long(); hi_ = md.prefill_has_initial_state
-            apply_prefill(self.kv_cache[1], md.prefill_state_indices, j, qlr, None if hi_ is None else ~hi_)
+            apply_prefill(self.kv_cache[1], md.prefill_state_indices, j, md.num_decodes)
         return r
     C._forward_core = core; C._e125 = True
     print(f'[fq125] in-place state fake quant: plan {plan_path} {STATS} num_warps {S["nw"]} fast {S["fast"]} fused {S["fused"]}', flush=True)

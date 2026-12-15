@@ -6,7 +6,10 @@ import json, glob, sys
 import numpy as np
 sys.path.insert(0, 'code'); import enc128 as E, sched121 as S
 E.set_ring('code/reservation.json'); MODEL = json.load(open('code/reservation.json'))['model']; LS = (2048, 4096, 8192, 16384)
-lens = np.array(json.load(open('results/p8/lens40.json'))); runs = json.load(open('p8/run/runs.json')); idx8 = json.load(open('p8/plans/index.json')); idx9 = json.load(open('p9/sch/index.json'))
+lens = np.array(json.load(open('results/p8/lens40.json'))); runs = json.load(open('p8/run/runs.json')); idx8 = json.load(open('p8/plans/index.json')); import os
+PRE = sys.argv[3] if len(sys.argv) > 3 else ''
+idx9 = json.load(open('p9/sch/index.json'))
+if os.path.exists('p9/schA/index.json'): idx9.update(json.load(open('p9/schA/index.json')))
 def vec(z, L): return np.array([z[i, :min(L, lens[i])].mean() for i in range(len(lens)) if lens[i] >= L // 2])
 cells = {}
 for f in sorted(glob.glob('p8/cells/*.json')):
@@ -20,6 +23,7 @@ for f in sorted(glob.glob('p8/cells/*.json')):
     cells[n] = dict(fam=fam, lab=lab, z=z, src='p8')
 for f in sorted(glob.glob('p9/cells_sch/SCH_*.json')):
     j = json.load(open(f)); z = np.load(f.replace('.json', '.npz'))['jsd']; t = j['tag']; m = idx9[t]
+    if m['kind'] == 'sched' and not t.startswith(f'S_{PRE}M'): continue
     fam = {'sched': 'sched', 'static': 'joint9', 'ka': 'ka'}[m['kind']]; cells['SCH_' + t] = dict(fam=fam, lab=t, z=z, src='p9', meta=m)
 def mem(n, L):
     c = cells[n]
@@ -33,7 +37,7 @@ out = []; md = ['# p9 (c): joint length schedule vs fixed-split families at matc
 for L in LS:
     md.append(f'\n## L = {L // 1024}K (n = {len(floor[L])} traces)\n\n| budget M MB | schedule (bytes MB) excess | best static joint9 (excess) | best comparator family (plan, bytes MB, excess) | gap sched vs best fixed-split (+-SE) | gap sched vs best joint8/9 static | other families best |\n|---|---|---|---|---|---|---|')
     for M in (40, 60, 90, 130, 200):
-        sn = f'SCH_S_M{M}'
+        sn = f'SCH_S_{PRE}M{M}'
         if sn not in cells: continue
         sv = vec(cells[sn]['z'], L); sb = mem(sn, L); over = sb > M * 1e6 * 1.0005
         def best(fams):
