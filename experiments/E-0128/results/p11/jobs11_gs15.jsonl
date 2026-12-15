@@ -1,0 +1,22 @@
+{"run_id": "E-0128-p11acc-J66", "event": "started", "t": 1797328437, "gpu": 1}
+{"run_id": "E-0128-p11acc-J80", "event": "started", "t": 1797328437, "gpu": 2}
+{"run_id": "E-0128-p11acc-J96", "event": "started", "t": 1797328437, "gpu": 4}
+{"run_id": "E-0128-p11acc-K3G9", "event": "started", "t": 1797328438, "gpu": 5}
+{"run_id": "E-0128-p11acc-K3G20", "event": "started", "t": 1797328438, "gpu": 7}
+{"run_id": "E-0128-p11acc-J96", "event": "end", "rc": 0, "t": 1797329311, "start": 1797328437, "gpu": 4}
+{"run_id": "E-0128-p11acc-P96", "event": "started", "t": 1797329311, "gpu": 4}
+{"run_id": "E-0128-p11acc-K3G20", "event": "end", "rc": 0, "t": 1797329341, "start": 1797328438, "gpu": 7}
+{"run_id": "E-0128-p11acc-J80", "event": "end", "rc": 0, "t": 1797329358, "start": 1797328437, "gpu": 2}
+{"run_id": "E-0128-p11acc-P80", "event": "started", "t": 1797329358, "gpu": 2}
+{"run_id": "E-0128-p11acc-K3G9", "event": "end", "rc": 0, "t": 1797329363, "start": 1797328438, "gpu": 5}
+{"run_id": "E-0128-p11acc-J66", "event": "end", "rc": 0, "t": 1797329424, "start": 1797328437, "gpu": 1}
+{"run_id": "E-0128-p11acc-P66", "event": "started", "t": 1797329424, "gpu": 1}
+{"run_id": "E-0128-p11acc-KF2", "event": "started", "t": 1797329545, "gpu": 5}
+{"run_id": "E-0128-p11acc-KF3", "event": "started", "t": 1797329545, "gpu": 7}
+{"run_id": "E-0128-p11acc-P96", "event": "end", "rc": 0, "t": 1797330264, "start": 1797329311, "gpu": 4}
+{"run_id": "E-0128-p11acc-KF4", "event": "started", "t": 1797330264, "gpu": 4}
+{"run_id": "E-0128-p11acc-KF3", "event": "end", "rc": 0, "t": 1797330301, "start": 1797329545, "gpu": 7}
+{"run_id": "E-0128-p11acc-P80", "event": "end", "rc": 0, "t": 1797330338, "start": 1797329358, "gpu": 2}
+{"run_id": "E-0128-p11acc-P66", "event": "end", "rc": 0, "t": 1797330509, "start": 1797329424, "gpu": 1}
+{"run_id": "E-0128-p11acc-KF4", "event": "end", "rc": 0, "t": 1797330997, "start": 1797330264, "gpu": 4}
+{"run_id": "E-0128-p11acc-KF2", "event": "end", "rc": 0, "t": 1797332147, "start": 1797329545, "gpu": 5}

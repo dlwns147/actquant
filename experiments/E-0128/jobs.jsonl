@@ -312,3 +312,14 @@
 {"run_id": "E-0128-p11acc-K3G20", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
 {"run_id": "E-0128-p10acc-gpu4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
 {"run_id": "E-0128-p10acc-C", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0128-p11acc-J96", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 4, 0.24 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-K3G20", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 7, 0.25 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-J80", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 2, 0.26 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-K3G9", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 5, 0.26 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-J66", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 1, 0.27 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-P96", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 4, 0.26 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-KF3", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 7, 0.21 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-P80", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 2, 0.27 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-P66", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 1, 0.30 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-KF4", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 4, 0.20 h, results/p11/acc11/"}
+{"run_id": "E-0128-p11acc-KF2", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 5, 0.72 h, results/p11/acc11/"}

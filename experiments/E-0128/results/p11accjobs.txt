@@ -1,0 +1,11 @@
+J66|J|PK432 S9 /SSD/actquant_rloop/E-0118/plans/plan_S9.pt 9087840 2432,3200|0,1
+J80|J|PK432 S15 /SSD/actquant_rloop/E-0118/plans/plan_S15.pt 14999904 6528,8576|0,1
+J96|J|PK432 S9 /SSD/actquant_rloop/E-0118/plans/plan_S9.pt 9087840 14848,19456|0,1
+P66|J|PK JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096 768,1152,2176|0,1
+P80|J|PK JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304 1024,1664,3200|0,1
+P96|J|PK JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096 2560,4608,8960|0,1
+K3G9|J|K3 JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096 -|0,1
+K3G20|J|K3 JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304 -|0,1
+KF2|F|K2|0,1
+KF3|F|K3|0,1
+KF4|F|K4|0,1
