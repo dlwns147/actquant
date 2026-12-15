@@ -131,3 +131,4 @@
 - E-0129 · - · E-0129 — motivation study for joint KV x recurrent-state quantization on the hybrid (analysis conta… · ESTIMAND MISSING
 - E-0130 · - · E-0130 — First test, batch 261215-0400-motivation K1: compress the RUNNING state under shared-pool … · ESTIMAND MISSING
 - E-0131 · - · E-0131 — First test, batch 261215-0400-motivation K2: should the KV demotion choice use the schedul… · ESTIMAND MISSING
+- E-0132 — First test K2 (batch jointwin): eviction-priced (length-integrated) lookup on the DP archive — p1 running
