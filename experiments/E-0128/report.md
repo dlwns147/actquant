@@ -836,7 +836,7 @@ finding: 같은 메모리에서 KV:상태 바이트 비의 최선값은 **길이
 
 ## probe p26 — (A) KV:state 분할의 길이 구간별 상한, (B) JSD 비용 상태 할당이 정확도에서 지는 이유 (2026-12-16)
 
-상태: running (run id `E-0128-p26ref4` 완료, `E-0128-p26accA` 11 plan × 2 seed 실행 중, `E-0128-p26b` 실행 중; 아직 probe 하지 않음). 결과는 아직 없습니다.
+상태: running (p26c, 아직 probe 하지 않음). 첫 Part A(`E-0128-p26ref4`, `E-0128-p26accA`)는 E-0137의 보류 확인 항목 e137_math240을 써서 PI가 중단했고, 그 출력은 gs15 `E-0128/p26/burned_e137/`로 옮겼으며 쓰지 않습니다(e137_math240 id 240개는 이제 dev id). p26c: 새 항목 `E-0132/items/p26_math240.json`(E-0118 풀에서 모든 dev id 제외, 구간당 60개 × 4, Random(126), sha256 a86a5915…25a5, 겹침 0)에서 `E-0128-p26cref4`와 `E-0128-p26cacc`(11 plan × 2 seed, GPU 1,2,4,5,7) 실행 중, `E-0128-p26b`(GPU 0) 별도 실행 중. 결과는 아직 없습니다.
 
 **Part A 준비 (끝남)**
 - 항목: `E-0132/items/e137_math240.json` 240개(p12 · pilot118 · fresh120와 id·문제문 겹침 0). 기준 길이 = `REF4`(KIVI K4 + fp32 상태, seed 0, 240개 전부 완료, 36개 cap 도달) 구간 <4K / 4-8K / 8-16K = 44 / 90 / 106개.
@@ -847,4 +847,4 @@ finding: 같은 메모리에서 KV:상태 바이트 비의 최선값은 **길이
 - 단계 5(계획 비교, GPU 불필요) 끝남: `results/p26b/step5.md`(`code/ana_p26b5.py`). 쌍마다 768 머리 중 약 230개 폭이 다릅니다. JSD 비용 plan(JW72, DW82)은 96개 8머리 그룹 단위로 균일하고 기울기 plan(J72, D82)은 머리 단위라는 입도 차이도 있습니다. JSD plan은 기울기 비용이 큰 머리(주로 GDN 층 0, 2, 4) 92-97개를 좁히고(기울기 비용 합 약 5e-6 → 2.6e-4), 기울기 비용이 작은 머리 135-138개를 넓힙니다. 두 비용표의 그룹 순위 Spearman은 폭 2, 4에서 0.87-0.94, 폭 8, 16에서 0.14-0.44.
 - 단계 4(전체 plan JSD, 120 비용 trace, W4 · W16 학생)와 (ii) 학생 생성 trace(plan마다 30개): `code/p26b.sh`(GPU 0, 상태 파일 gs15 `E-0128/logs/p26b.status`).
 
-**남은 일(다음 호출)**: acc26 pu_*.jsonl을 가져와 `python3 code/ana_p26a.py <acc26> results/probes/p26_partA.md`(아직 데이터에 돌려 보지 않았음); Part B 칸(`p26/addrB_w4`, `addrB_w16`, `gen_w4`, `gen_w16`)에서 plan 쌍의 trace별 JSD를 길이 구간별로 비교(쌍체 SE); `results/probes/p26.md` 작성. 방법 주장 없음.
+**남은 일(다음 호출)**: (p26c) acc26 pu_*.jsonl(REF4 포함 12개 TAG 모두 end 줄이 `E-0132/jobs26_gs15.jsonl`에 생긴 뒤)을 가져와 `python3 code/ana_p26a.py <acc26> results/probes/p26_partA.md`(아직 데이터에 돌려 보지 않았음); Part B 칸(`p26/addrB_w4`, `addrB_w16`, `gen_w4`, `gen_w16`)에서 plan 쌍의 trace별 JSD를 길이 구간별로 비교(쌍체 SE); `results/probes/p26.md` 작성. 방법 주장 없음.

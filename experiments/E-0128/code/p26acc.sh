@@ -10,7 +10,7 @@ for TAG in "$@"; do
   s=$(date +%s); echo "{\"run_id\": \"E-0128-p26acc-${TAG}\", \"event\": \"started\", \"t\": $s, \"gpu\": $G}" >> $X/jobs26_gs15.jsonl
   ( source $R/code125/env128a.sh; export PYTHONPATH=$X/code:$PYTHONPATH TRITON_CACHE_DIR=/tmp/triton128p26a_${G}
     export E125_FQ=1 E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=520 E121_S32_RECLAIM=dead E121_S32_OWNERCHK=1 E132_LS=0
-    COMMON=(--mb 0 --res $R/code125/reservation.json --items items/${ITEMS:-e137_math240.json} --k $KS --cap 16384 --max-seqs 128 --util 0.85 --out $OUT --tag $TAG)
+    COMMON=(--mb 0 --res $R/code125/reservation.json --items items/${ITEMS:-p26_math240.json} --k $KS --cap 16384 --max-seqs 128 --util 0.85 --out $OUT --tag $TAG)
     set -- $ARGS
     case $MODE in
       J) EX=(); [ "$5" != "-" ] && EX=(--T $5); CMD=(python -u $X/code/run131.py --kv $1 --state $2 --s32 $3 --state-bytes $4 "${EX[@]}" "${COMMON[@]}");;

@@ -498,3 +498,4 @@
 {"run_id": "E-0128-p26b2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797373757, "where": "gs15 GPU 0 aqrl_main code/p26b2.sh (PI)", "eta": "2026-12-16T09:30", "note": "Part B (ii) redo on p26_math30 (every 8th of p26_math240); step (i) reused"}
 {"run_id": "E-0128-p26cref4", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T09:40"}
 {"run_id": "E-0128-p26cacc", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T09:40"}
+{"run_id": "E-0128-exec_p26c", "exp": "E-0128", "event": "end", "status": "done", "t": 1797373885, "note": "call done: burned outputs moved, p26_math240 frozen, p26cref4 + p26cacc launched (detached, running on gs15 GPUs 1,2,4,5,7); results pending"}
