@@ -203,3 +203,15 @@
 {"run_id": "E-0128-p8acc-J60101", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}
 {"run_id": "E-0128-p8acc-ST_K4_u2", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}
 {"run_id": "E-0128-p8acc-GGA_K3_S20", "event": "end", "status": "done", "rc": 0, "note": "accuracy spot check fresh120 x1"}
+{"run_id": "E-0128-p9u-w7", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 7 (docker exec aqrl_main)", "cmd": "p9units.sh 7 (529 chunked unit cells in 12 claim shards, strided128_p8 PLAN, teacher_orig)", "eta": "~4 h per GPU"}
+{"run_id": "E-0128-p9u-w2", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2 (docker exec aqrl_main)", "cmd": "p9units.sh 2 (same claim queue)", "eta": "~4 h"}
+{"run_id": "E-0128-p9u-w2", "event": "end", "status": "killed", "note": "GPU 2 taken by another process (no KV memory); shards unclaimed"}
+{"run_id": "E-0128-p9u-w4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 4 (docker exec aqrl_main)", "cmd": "p9units.sh 4 (same claim queue)", "eta": "~4 h"}
+{"run_id": "E-0128-p9u-w2b", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2 (docker exec aqrl_main)", "cmd": "p9units.sh 2 (same claim queue; stops on rc != 0)", "eta": "~1 h"}
+{"run_id": "E-0128-p8acc-g0", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p8 finished"}
+{"run_id": "E-0128-p8acc-g2", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p8 finished"}
+{"run_id": "E-0128-p8acc-g4", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p8 finished"}
+{"run_id": "E-0128-p8acc-g5", "event": "end", "status": "done", "rc": 0, "note": "PI: exec_p8 finished"}
+{"run_id": "E-0128-p9u-w7", "event": "eta", "eta": "2026-12-15T18:00", "note": "PI: p8 acc done by exec_p8 / p9 running"}
+{"run_id": "E-0128-p9u-w4", "event": "eta", "eta": "2026-12-15T18:00", "note": "PI: p8 acc done by exec_p8 / p9 running"}
+{"run_id": "E-0128-p9u-w2b", "event": "eta", "eta": "2026-12-15T18:00", "note": "PI: p8 acc done by exec_p8 / p9 running"}

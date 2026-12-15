@@ -22,3 +22,4 @@
 {"run_id": "E-0132-p6", "event": "end", "status": "done", "rc": 0, "note": "8 jobs rc 0; ~0.9 GPU-h; K3S30_k1 ran on gpu 5 via another p6.sh process (disclosed in report)"}
 {"run_id": "E-0132-p6-smoke", "event": "end", "status": "done", "rc": 0}
 {"run_id": "E-0132-p6-g5", "event": "eta", "eta": "2026-12-15T15:30", "note": "PI: K3S30 uncapped worker"}
+{"run_id": "E-0132-p6-g5", "event": "end", "status": "done", "rc": 0, "note": "PI: K3S30 rows in p6 (exec_p6 done)"}

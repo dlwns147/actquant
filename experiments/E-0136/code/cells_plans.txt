@@ -1,0 +1,7 @@
+FLOOR
+A1_9:/SSD/actquant_rloop/E-0118/plans/plan_S9.pt
+A1_20:/SSD/actquant_rloop/E-0118/plans/plan_S20.pt
+A1_30:/SSD/actquant_rloop/E-0118/plans/plan_S30.pt
+G9:/SSD/actquant_rloop/E-0136/plans/plan_G9.pt
+G20:/SSD/actquant_rloop/E-0136/plans/plan_G20.pt
+G30:/SSD/actquant_rloop/E-0136/plans/plan_G30.pt

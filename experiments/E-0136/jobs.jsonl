@@ -1,2 +1,11 @@
 {"run_id": "E-0136-p1-smoke-teacher", "exp": "E-0136", "event": "launch", "note": "smoke strided136 teacher (original model, 4 traces, 600 tok) on gs15 GPU 2 via docker exec aqrl_main"}
 {"run_id": "E-0136-p1-smoke-teacher", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: E-0136 p1 teacher + arms"}
+{"run_id": "E-0136-p1-chain1", "exp": "E-0136", "event": "launch", "note": "teacher(orig, sub40) -> FLOOR+6 plans -> 480 unit cells, gs15 GPU 1 via docker exec aqrl_main; jobs136_gs15.jsonl on gs15 has started/end"}
+{"run_id": "E-0136-p1-acc-smoke", "exp": "E-0136", "event": "launch", "note": "p136.sh smoke G20 2 items cap 1024 GPU 2"}
+{"run_id": "E-0136-p1-acc1", "exp": "E-0136", "event": "launch", "note": "10 accuracy jobs (A1_9,A1_20,G9,G20,G30 x seeds 0,1) workers on gs15 GPU 2 and 4, claim queue; reuse E-0132 p6 BF16FP + BF16S30 rows for floor and A1_30"}
+{"run_id": "E-0136-p1-units", "exp": "E-0136", "event": "launch", "note": "480 unit plans (96 groups x widths 2,4,6,8,16) chunked-forward JSD vs original teacher, 3 shards on gs15 GPUs 1 / 0 / 5 (shard waits until GPU free); first chain killed after plans job to shard it"}
+{"run_id": "E-0136-p1-smoke-teacher", "event": "eta", "eta": "2026-12-15T17:30", "note": "PI: E-0136 p1 chains"}
+{"run_id": "E-0136-p1-chain1", "event": "eta", "eta": "2026-12-15T17:30", "note": "PI: E-0136 p1 chains"}
+{"run_id": "E-0136-p1-acc-smoke", "event": "eta", "eta": "2026-12-15T17:30", "note": "PI: E-0136 p1 chains"}
+{"run_id": "E-0136-p1-acc1", "event": "eta", "eta": "2026-12-15T17:30", "note": "PI: E-0136 p1 chains"}
+{"run_id": "E-0136-p1-units", "event": "eta", "eta": "2026-12-15T17:30", "note": "PI: E-0136 p1 chains"}
