@@ -2,7 +2,7 @@
 usage (gs15 aqrl_main, env_x19.sh, CUDA_VISIBLE_DEVICES set): python arena137.py <ROW: K3D93|K3G93|K> <out.json>
 Verifies the loaded plan path + sha256 (engine98y.SPLAN), the resident state dtype and every persistent buffer in the per-sequence state slice (PW queues included), the KV arena bytes
 (packed98.seq_bytes at Tcap 2048) and the measured torch peak of the one request (minus weights, B=1, MF=32 scratch reported separately)."""
-import os, sys, json, hashlib
+import os, sys, json, hashlib, math
 PL = dict(K3D93='/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt', K3G93='/SSD/actquant_rloop/E-0136/plans/plan_G20.pt')
 row, out = sys.argv[1], sys.argv[2]
 os.environ['E93_MF'] = '32'; os.environ['E126_S'] = '1'; os.environ['E126_AUTO'] = '/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json:auto_max'
@@ -90,6 +90,20 @@ if st is not None and row in PL:
             cb, ab = int(d['codes'].shape[-1]) * d['codes'].element_size(), int(d['aux'].shape[-1])
             if int(d['codes'].shape[-1]) != nb or ab != na or d['codes'].dtype != torch.uint8 or d['aux'].dtype != torch.float16: fails.append(f'layer {j}: live tensor shape/dtype != layout bytes (codes {tuple(d["codes"].shape)} vs {nb}, aux {tuple(d["aux"].shape)} vs {na})')
             per.append([[int(x) for x in h] for h in hs])
+        # launch_4 issue 3: LIVE PW queue tensors (qp, qps, qv, qvs of every GDN layer) against the frozen layout (frozen_plans.json pw_queue + heads_per_layer): shape, dtype, bytes; any mismatch fails the resident check
+        FZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frozen_plans.json'))); Q = FZ['pw_queue']; arm_ = 'D93' if row == 'K3D93' else 'G93'; Hf = FZ[arm_]['heads_per_layer']; MFq = int(EF.MF); pwq = []; qtot = 0
+        if len(keys) != len(Hf): fails.append(f'PW queue: {len(keys)} live layers != frozen {len(Hf)}')
+        if MFq != Q['MF']: fails.append(f'PW queue: live slice rows {MFq} != frozen {Q["MF"]}')
+        for n_, j in enumerate(keys):
+            d = Sd[j] if isinstance(Sd, dict) else Sd[n_]; Hn = Hf[n_] if n_ < len(Hf) else -1; ex = dict(qp=((MFq, Q['M_PW'], Hn, Q['K']), 1), qps=((MFq, Q['M_PW'], Hn), 4), qv=((MFq, Q['M_PW'], Hn, Q['V']), 1), qvs=((MFq, Q['M_PW'], Hn), 4)); ent = dict(layer=int(j), H=Hn)
+            for nm, (shp, eb) in ex.items():
+                t = d.get(nm) if hasattr(d, 'get') else None
+                if t is None: fails.append(f'layer {j}: PW queue tensor {nm} missing'); continue
+                live = dict(shape=list(t.shape), dtype=str(t.dtype), bytes=int(t.numel() * t.element_size())); expb = int(math.prod(shp) * eb); ent[nm] = live; qtot += live['bytes']
+                if tuple(t.shape) != shp or live['dtype'] != Q['dtypes'][nm] or live['bytes'] != expb or not t.is_cuda: fails.append(f'layer {j}: PW queue {nm} live {live} != frozen shape {list(shp)} dtype {Q["dtypes"][nm]} bytes {expb}')
+            pwq.append(ent)
+        res['pw_queue'] = dict(layers=pwq, bytes_total_slice=int(qtot), bytes_per_row=qtot / MFq, expected_bytes_per_row=int(sum(Q['M_PW'] * h * (Q['K'] + Q['V'] + 8) for h in Hf)), M_PW=Q['M_PW'])
+        if abs(res['pw_queue']['bytes_per_row'] - res['pw_queue']['expected_bytes_per_row']) > 0: fails.append('PW queue bytes per row != frozen layout')
         res['resident_state_row_bytes'] = int(sum(int(d['codes'].shape[-1]) + 2 * int(d['aux'].shape[-1]) for d in (Sd.values() if isinstance(Sd, dict) else Sd)))
         res['resident_layout_sha256'] = hashlib.sha256(json.dumps(per).encode()).hexdigest()
 elif st is None: res['note'] = 'dense fp32 recurrent state, no plan'

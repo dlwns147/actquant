@@ -34,6 +34,7 @@ if [ $MODE = full ]; then
   OSRC="gs02-gs15:$ET/outputs.jsonl"; [ "$FIN_FORCE_FAIL" = outcopy ] && OSRC="gs02-gs15:$ET/NOPE_outputs.jsonl"
   $SC "$OSRC" $RES/outputs.jsonl || { echo "outputs copy failed"; exit 12; }
   echo "full pm files (gen_ids, text): gs15 $X/acc137/*_pm.jsonl" > $RES/outputs_pointer.txt || exit 12
+  [ "$V" = incomplete ] && { echo "verdict incomplete: no finalize.done"; exit 5; }   # (launch_4 issue 5: also when no complete pair exists and per_unit.jsonl is empty)
   for f in $RES/per_unit.jsonl $RES/verdict_record.json $RES/outputs.jsonl $RES/jobs137_gs15.jsonl; do [ -s $f ] || { echo "required output missing: $f"; exit 13; }; done
   [ "$(ls $RES/raw/pu_*.jsonl | wc -l)" = 8 ] || { echo "raw rows != 8"; exit 13; }
   [ "$V" = incomplete ] && { echo "verdict incomplete: no finalize.done"; exit 5; }

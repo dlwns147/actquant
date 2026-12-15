@@ -1,0 +1,42 @@
+{
+ "registered_verdict_of_record": "analyze137.py",
+ "verdict": "incomplete",
+ "n_items": 0,
+ "n_missing": 240,
+ "missing_ids": [
+  "mathtrain|algebra|1013",
+  "mathtrain|algebra|1057",
+  "mathtrain|algebra|106",
+  "mathtrain|algebra|1078",
+  "mathtrain|algebra|1085",
+  "mathtrain|algebra|1090",
+  "mathtrain|algebra|1179",
+  "mathtrain|algebra|1241",
+  "mathtrain|algebra|1247",
+  "mathtrain|algebra|1254",
+  "mathtrain|algebra|1266",
+  "mathtrain|algebra|1283",
+  "mathtrain|algebra|1287",
+  "mathtrain|algebra|1317",
+  "mathtrain|algebra|1338",
+  "mathtrain|algebra|1346",
+  "mathtrain|algebra|1371",
+  "mathtrain|algebra|151",
+  "mathtrain|algebra|1539",
+  "mathtrain|algebra|1549"
+ ],
+ "nseeds": 4,
+ "expected_seeds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "note": "no item has exactly the registered seed set in both arms",
+ "duplicate_cells": {},
+ "comparator": null,
+ "mean_diff_pt": null,
+ "lower95_onesided": null,
+ "upper95_onesided": null,
+ "memory_qualifies": false
+}

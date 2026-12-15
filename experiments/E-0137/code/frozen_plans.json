@@ -1,10 +1,83 @@
 {
  "D93": {
   "path": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
-  "sha256": "1f55d24c6f0ad7ab993d4ac136bc8ea3500615e6e50aa951d8593034dec8dd7b"
+  "sha256": "1f55d24c6f0ad7ab993d4ac136bc8ea3500615e6e50aa951d8593034dec8dd7b",
+  "heads_per_layer": [
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32
+  ],
+  "n_layers": 24,
+  "label": "D93: E-0128 p12 DP state allocation plan_K3D93.pt (our DP, GGA+PW codec) with K3 g128 KV",
+  "ledger_state_bytes": 20004192
  },
  "G93": {
   "path": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
-  "sha256": "8bfdfe8bc9d7b293310919db288ee887e0502841e17c8470913dae9efdd99364"
+  "sha256": "8bfdfe8bc9d7b293310919db288ee887e0502841e17c8470913dae9efdd99364",
+  "heads_per_layer": [
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32
+  ],
+  "n_layers": 24,
+  "label": "E-0136 GGA+PW G20 local extension (341 fp16 pivots; beyond the paper's budget range)",
+  "source": "E-0136 plans/plan_G20.pt (/SSD/actquant_rloop/E-0136/plans/plan_G20.pt): the GGA+PW allocation rule run locally with 341 fp16 pivots in place of the paper's 32 to reach the 93 MB budget; NOT the published rule at a published budget",
+  "ledger_state_bytes": 19998304
+ },
+ "pw_queue": {
+  "M_PW": 8,
+  "K": 128,
+  "V": 128,
+  "mf_rows_dim0": "slice rows = E93_MF = 32",
+  "dtypes": {
+   "qp": "torch.uint8",
+   "qps": "torch.float32",
+   "qv": "torch.uint8",
+   "qvs": "torch.float32"
+  },
+  "shapes": "qp (MF, M_PW, H, K); qps (MF, M_PW, H); qv (MF, M_PW, H, V); qvs (MF, M_PW, H); H = heads of the layer in the frozen plan",
+  "MF": 32
  }
 }

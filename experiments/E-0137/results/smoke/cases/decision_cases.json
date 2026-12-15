@@ -2,11 +2,23 @@
  "a_accept": {
   "expected": "accept",
   "expected_exit": 0,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "accept",
   "exit": 0,
   "diff": 9.9,
   "lo": 6.35,
-  "hi": 13.33,
+  "hi": 13.44,
   "gatingD": 86.0,
   "gatingG": 86.0,
   "ledgerD": 88.4,
@@ -17,11 +29,23 @@
  "b_defeat": {
   "expected": "defeat",
   "expected_exit": 0,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "defeat",
   "exit": 0,
-  "diff": -16.15,
-  "lo": -19.69,
-  "hi": -12.6,
+  "diff": -11.98,
+  "lo": -15.31,
+  "hi": -8.65,
   "gatingD": 86.0,
   "gatingG": 86.0,
   "ledgerD": 88.4,
@@ -32,11 +56,23 @@
  "c_equal": {
   "expected": "unconfirmed",
   "expected_exit": 0,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "unconfirmed",
   "exit": 0,
-  "diff": 1.04,
-  "lo": -2.5,
-  "hi": 4.58,
+  "diff": 1.98,
+  "lo": -1.67,
+  "hi": 5.52,
   "gatingD": 86.0,
   "gatingG": 86.0,
   "ledgerD": 88.4,
@@ -47,11 +83,23 @@
  "d_gating_Dpeak_over96": {
   "expected": "unconfirmed (memory)",
   "expected_exit": 0,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "unconfirmed (memory)",
   "exit": 0,
-  "diff": 18.54,
-  "lo": 15.31,
-  "hi": 21.88,
+  "diff": 20.83,
+  "lo": 17.5,
+  "hi": 24.17,
   "gatingD": 97.0,
   "gatingG": 97.0,
   "ledgerD": 88.4,
@@ -62,11 +110,23 @@
  "e_gating_Gpeak_low": {
   "expected": "unconfirmed (memory)",
   "expected_exit": 0,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "unconfirmed (memory)",
   "exit": 0,
-  "diff": 19.48,
-  "lo": 16.35,
-  "hi": 22.6,
+  "diff": 20.21,
+  "lo": 17.08,
+  "hi": 23.33,
   "gatingD": 86.0,
   "gatingG": 80.0,
   "ledgerD": 88.4,
@@ -77,11 +137,23 @@
  "f_missing_seed": {
   "expected": "incomplete",
   "expected_exit": 5,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "incomplete",
   "exit": 5,
-  "diff": 25.11,
-  "lo": 21.74,
-  "hi": 28.48,
+  "diff": 18.7,
+  "lo": 15.22,
+  "hi": 22.17,
   "gatingD": 86.0,
   "gatingG": 86.0,
   "ledgerD": 88.4,
@@ -92,11 +164,23 @@
  "g_small_gap": {
   "expected": "unconfirmed",
   "expected_exit": 0,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "unconfirmed",
   "exit": 0,
-  "diff": 1.35,
-  "lo": -2.08,
-  "hi": 4.79,
+  "diff": -0.42,
+  "lo": -3.85,
+  "hi": 2.92,
   "gatingD": 86.0,
   "gatingG": 86.0,
   "ledgerD": 88.4,
@@ -107,11 +191,23 @@
  "h_known20": {
   "expected": "accept",
   "expected_exit": 0,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "accept",
   "exit": 0,
-  "diff": 19.9,
-  "lo": 16.35,
-  "hi": 23.44,
+  "diff": 22.29,
+  "lo": 19.27,
+  "hi": 25.42,
   "gatingD": 86.0,
   "gatingG": 86.0,
   "ledgerD": 88.4,
@@ -120,14 +216,132 @@
   "stderr_tail": "",
   "known_answer_ok": true
  },
+ "c0_identical_pairs_defeat_upper0": {
+  "expected": "defeat",
+  "expected_exit": 0,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
+  "actual": "defeat",
+  "exit": 0,
+  "diff": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "gatingD": 86.0,
+  "gatingG": 86.0,
+  "ledgerD": 88.4,
+  "n_items": 240,
+  "pass_": true,
+  "stderr_tail": ""
+ },
+ "v_seed_replaced": {
+  "expected": "incomplete",
+  "expected_exit": 5,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
+  "actual": "incomplete",
+  "exit": 5,
+  "diff": 22.28,
+  "lo": 19.02,
+  "hi": 25.54,
+  "gatingD": 86.0,
+  "gatingG": 86.0,
+  "ledgerD": 88.4,
+  "n_items": 230,
+  "pass_": true,
+  "stderr_tail": ""
+ },
+ "w_no_complete_pairs": {
+  "expected": "incomplete",
+  "expected_exit": 5,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
+  "actual": "incomplete",
+  "exit": 5,
+  "diff": null,
+  "lo": null,
+  "hi": null,
+  "gatingD": null,
+  "gatingG": null,
+  "ledgerD": null,
+  "n_items": 0,
+  "pass_": true,
+  "stderr_tail": ""
+ },
+ "x_duplicate_cell": {
+  "expected": "incomplete",
+  "expected_exit": 5,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
+  "actual": "incomplete",
+  "exit": 5,
+  "diff": 22.61,
+  "lo": 19.35,
+  "hi": 25.87,
+  "gatingD": 86.0,
+  "gatingG": 86.0,
+  "ledgerD": 88.4,
+  "n_items": 230,
+  "pass_": true,
+  "stderr_tail": ""
+ },
  "i_ledger_fails_gating_ok": {
   "expected": "accept",
   "expected_exit": 0,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "accept",
   "exit": 0,
-  "diff": 17.6,
-  "lo": 14.27,
-  "hi": 20.94,
+  "diff": 16.15,
+  "lo": 12.81,
+  "hi": 19.48,
   "gatingD": 86.0,
   "gatingG": 86.0,
   "ledgerD": 100.4,
@@ -138,6 +352,16 @@
  "j_G_arm_missing": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -153,11 +377,23 @@
  "k_G_partial_items": {
   "expected": "incomplete",
   "expected_exit": 5,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": "none",
+   "actual_problems": [
+    "no ```predictions block with rows in prereg.md"
+   ],
+   "rc": 0,
+   "ran": true,
+   "note": null
+  },
+  "comparator_label_ok": true,
   "actual": "incomplete",
   "exit": 5,
-  "diff": 17.17,
-  "lo": 13.91,
-  "hi": 20.54,
+  "diff": 23.48,
+  "lo": 20.11,
+  "hi": 26.74,
   "gatingD": 86.0,
   "gatingG": 86.0,
   "ledgerD": 88.4,
@@ -168,6 +404,16 @@
  "l_plan_sha_mismatch": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -183,6 +429,16 @@
  "m_resident_check_missing": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -198,6 +454,16 @@
  "m2_resident_check_failed": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -213,6 +479,16 @@
  "n_calib_1024": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -228,6 +504,16 @@
  "q_zero_slope_stored_flag_ok": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -243,6 +529,16 @@
  "r_arena_stored_mismatch": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -258,6 +554,16 @@
  "s_zero_slope_consistent": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -273,6 +579,16 @@
  "t_components_missing": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -288,6 +604,16 @@
  "u_slope_double": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -303,6 +629,16 @@
  "p_kv_slope_fail": {
   "expected": null,
   "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
   "actual": null,
   "exit": 4,
   "diff": null,
@@ -314,6 +650,156 @@
   "n_items": null,
   "pass_": true,
   "stderr_tail": "ARENA REFUSED: G93: KV slope check failed\n"
+ },
+ "y_nan_arena_stored": {
+  "expected": null,
+  "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
+  "actual": null,
+  "exit": 4,
+  "diff": null,
+  "lo": null,
+  "hi": null,
+  "gatingD": null,
+  "gatingG": null,
+  "ledgerD": null,
+  "n_items": null,
+  "pass_": true,
+  "stderr_tail": "ARENA REFUSED: D93.arena_bytes_2048 is not a finite number: nan\n"
+ },
+ "y2_nan_kv_endpoint": {
+  "expected": null,
+  "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
+  "actual": null,
+  "exit": 4,
+  "diff": null,
+  "lo": null,
+  "hi": null,
+  "gatingD": null,
+  "gatingG": null,
+  "ledgerD": null,
+  "n_items": null,
+  "pass_": true,
+  "stderr_tail": "ARENA REFUSED: G93.kv16384 is not a finite number: nan\n"
+ },
+ "z_pwq_shape": {
+  "expected": null,
+  "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
+  "actual": null,
+  "exit": 4,
+  "diff": null,
+  "lo": null,
+  "hi": null,
+  "gatingD": null,
+  "gatingG": null,
+  "ledgerD": null,
+  "n_items": null,
+  "pass_": true,
+  "stderr_tail": "ARENA REFUSED: D93: PW queue layer 3 qp live {'shape': [32, 8, 31, 128], 'dtype': 'torch.uint8', 'bytes': 1048576} != frozen shape (32, 8, 32, 128) dtype torch.uint8\n"
+ },
+ "z2_pwq_dtype": {
+  "expected": null,
+  "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
+  "actual": null,
+  "exit": 4,
+  "diff": null,
+  "lo": null,
+  "hi": null,
+  "gatingD": null,
+  "gatingG": null,
+  "ledgerD": null,
+  "n_items": null,
+  "pass_": true,
+  "stderr_tail": "ARENA REFUSED: G93: PW queue layer 0 qps live {'shape': [32, 8, 32], 'dtype': 'torch.float16', 'bytes': 32768} != frozen shape (32, 8, 32) dtype torch.float32\n"
+ },
+ "z3_pwq_missing": {
+  "expected": null,
+  "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
+  "actual": null,
+  "exit": 4,
+  "diff": null,
+  "lo": null,
+  "hi": null,
+  "gatingD": null,
+  "gatingG": null,
+  "ledgerD": null,
+  "n_items": null,
+  "pass_": true,
+  "stderr_tail": "ARENA REFUSED: D93: PW queue record missing / inconsistent / wrong layer count\n"
+ },
+ "z4_pwq_bytes": {
+  "expected": null,
+  "expected_exit": 4,
+  "score_py": {
+   "expected_verdict": "none",
+   "expected_problem": "no predictions block",
+   "actual_verdict": null,
+   "actual_problems": null,
+   "rc": null,
+   "ran": false,
+   "note": "not run: no per_unit.jsonl (analyzer refused / no pairs / arm missing)"
+  },
+  "comparator_label_ok": null,
+  "actual": null,
+  "exit": 4,
+  "diff": null,
+  "lo": null,
+  "hi": null,
+  "gatingD": null,
+  "gatingG": null,
+  "ledgerD": null,
+  "n_items": null,
+  "pass_": true,
+  "stderr_tail": "ARENA REFUSED: G93: PW queue layer 5 qv live {'shape': [32, 8, 32, 128], 'dtype': 'torch.uint8', 'bytes': 1} != frozen shape (32, 8, 32, 128) dtype torch.uint8\n"
  },
  "o0_full_ok": {
   "expected": null,

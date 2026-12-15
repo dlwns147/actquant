@@ -98,6 +98,1022 @@
    "8": 424,
    "16": 341
   },
+  "pw_queue": {
+   "layers": [
+    {
+     "layer": 0,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 1,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 2,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 3,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 4,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 5,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 6,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 7,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 8,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 9,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 10,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 11,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 12,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 13,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 14,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 15,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 16,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 17,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 18,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 19,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 20,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 21,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 22,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    },
+    {
+     "layer": 23,
+     "H": 32,
+     "qp": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qps": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     },
+     "qv": {
+      "shape": [
+       32,
+       8,
+       32,
+       128
+      ],
+      "dtype": "torch.uint8",
+      "bytes": 1048576
+     },
+     "qvs": {
+      "shape": [
+       32,
+       8,
+       32
+      ],
+      "dtype": "torch.float32",
+      "bytes": 32768
+     }
+    }
+   ],
+   "bytes_total_slice": 51904512,
+   "bytes_per_row": 1622016.0,
+   "expected_bytes_per_row": 1622016,
+   "M_PW": 8
+  },
   "resident_state_row_bytes": 18376192,
   "resident_layout_sha256": "612ff7d2a04493fd2ea68b3e1c1ae7c5968f74b212c60cdd83b2ee7e16f0e94a",
   "fails": [],
@@ -122,7 +1138,7 @@
  "alloc_after_run": 13506094592,
  "peak_run": 13537895424,
  "n_gen": 1997,
- "wall": 40.967665672302246,
+ "wall": 31.91336417198181,
  "engine_conf": "{'t': {'ATT': 'tc', 'HOST': True, 'MF': 32, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False, 'x': {'on': True, 'one': True, 'nw': 4}, 'y': {'on': True, 'nw': 4, 'fq': 0, 'fd': 0, 'one': 0, 'splan': '/SSD/actquant_rloop/E-0136/plans/plan_G20.pt', 's': 1, 'rc': 0, 'dx': 0, 'wp': 0, 'nwc': {}, 'auto': {'file': '/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json', 'key': 'auto_max', 'per': {2: {'fq': 1, 'fd': 1, 'nw': 2}, 4: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 6: {'rc': 1, 'wp': 1, 'fq': 1, 'fd': 1, 'nw': 4}, 8: {'rc",
  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
  "attn_impl": "sdpa"

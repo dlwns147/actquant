@@ -1,0 +1,186 @@
+{
+ "registered_verdict_of_record": "analyze137.py (prereg Verdict of record; scripts/score.py has no predictions block for E-0137)",
+ "n_items": 230,
+ "n_missing": 10,
+ "missing_ids": [
+  "mathtrain|algebra|1013",
+  "mathtrain|algebra|106",
+  "mathtrain|algebra|1078",
+  "mathtrain|algebra|1179",
+  "mathtrain|algebra|1283",
+  "mathtrain|algebra|1317",
+  "mathtrain|algebra|151",
+  "mathtrain|algebra|1549",
+  "mathtrain|algebra|1711",
+  "mathtrain|algebra|331"
+ ],
+ "nseeds": 4,
+ "mean_diff_pt": 22.282608695652176,
+ "se_boot": 1.9875299215150872,
+ "lower95_onesided": 19.02173913043478,
+ "upper95_onesided": 25.543478260869566,
+ "peak_D_MB": 86.042,
+ "peak_G_MB": 86.036112,
+ "gating_peak_D_MB": 86.042,
+ "gating_peak_G_MB": 86.036112,
+ "ledger_peak_D_MB": 88.35855999999998,
+ "ledger_peak_G_MB": 88.35267200000001,
+ "gating_minus_ledger_D_MB": -2.3165599999999813,
+ "gating_minus_ledger_G_MB": -2.3165600000000097,
+ "arena_plan_sha256": {
+  "D": "1f55d24c6f0ad7ab993d4ac136bc8ea3500615e6e50aa951d8593034dec8dd7b",
+  "G": "8bfdfe8bc9d7b293310919db288ee887e0502841e17c8470913dae9efdd99364"
+ },
+ "arena_resident_layout_sha256": {
+  "D": "5d68e61fa548004f35a583a152dad071707b691d944914e0b16b49ae2b350965",
+  "G": "612ff7d2a04493fd2ea68b3e1c1ae7c5968f74b212c60cdd83b2ee7e16f0e94a"
+ },
+ "arena_gate": "plan sha256 == frozen, resident check pass (incl. live PW queue tensors == frozen layout), calib 2048, KV slope ok, all numbers finite; gate on recomputed arena + slope",
+ "arena_file": "/SSD/actquant_rloop/E-0132/cases137/arena_v_seed_replaced.json",
+ "expected_seeds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "duplicate_cells": {},
+ "gate_arena_recomputed": {
+  "D93": {
+   "arena_bytes_2048": 45759888.0,
+   "kv_bytes_per_token": 6656.0,
+   "pw_queue_bytes_per_row": 1622016.0
+  },
+  "G93": {
+   "arena_bytes_2048": 45754000.0,
+   "kv_bytes_per_token": 6656.0,
+   "pw_queue_bytes_per_row": 1622016.0
+  }
+ },
+ "comparator": {
+  "D93": {
+   "label": "D93: E-0128 p12 DP state allocation plan_K3D93.pt (our DP, GGA+PW codec) with K3 g128 KV",
+   "plan_path": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+   "plan_sha256": "1f55d24c6f0ad7ab993d4ac136bc8ea3500615e6e50aa951d8593034dec8dd7b",
+   "ledger_state_bytes_arg": 20004192,
+   "measured_state_bytes_per_seq": 20004096,
+   "measured_resident_state_row_bytes": 18382080
+  },
+  "G93": {
+   "label": "E-0136 GGA+PW G20 local extension (341 fp16 pivots; beyond the paper's budget range)",
+   "source": "E-0136 plans/plan_G20.pt (/SSD/actquant_rloop/E-0136/plans/plan_G20.pt): the GGA+PW allocation rule run locally with 341 fp16 pivots in place of the paper's 32 to reach the 93 MB budget; NOT the published rule at a published budget",
+   "plan_path": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+   "plan_sha256": "8bfdfe8bc9d7b293310919db288ee887e0502841e17c8470913dae9efdd99364",
+   "ledger_state_bytes_arg": 19998304,
+   "measured_state_bytes_per_seq": 19998208,
+   "measured_resident_state_row_bytes": 18376192
+  }
+ },
+ "gate_D_le_96": true,
+ "gate_G_ge_D_minus_3": true,
+ "memory_qualifies": true,
+ "verdict": "incomplete",
+ "per_stratum": {
+  "2-4K": {
+   "n": 50,
+   "accD": 84.5,
+   "accG": 61.0,
+   "diff": 23.5
+  },
+  "4-8K": {
+   "n": 60,
+   "accD": 75.41666666666667,
+   "accG": 58.333333333333336,
+   "diff": 17.083333333333332
+  },
+  "8-12K": {
+   "n": 60,
+   "accD": 79.16666666666667,
+   "accG": 55.833333333333336,
+   "diff": 23.333333333333332
+  },
+  "12-16K": {
+   "n": 60,
+   "accD": 80.83333333333333,
+   "accG": 55.416666666666664,
+   "diff": 25.416666666666668
+  }
+ },
+ "per_arm": {
+  "D": {
+   "acc": 79.78260869565217,
+   "cap_hits": 0,
+   "rows": 920,
+   "mean_n_gen": 8000.0,
+   "mean_peak_MB": 86.042,
+   "mean_ledger_peak_MB": 88.35855999999998,
+   "per_bin": {
+    "2-4K": {
+     "acc": 84.5,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "4-8K": {
+     "acc": 75.41666666666667,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "8-12K": {
+     "acc": 79.16666666666666,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "12-16K": {
+     "acc": 80.83333333333333,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    }
+   }
+  },
+  "G": {
+   "acc": 57.49999999999999,
+   "cap_hits": 0,
+   "rows": 920,
+   "mean_n_gen": 8000.0,
+   "mean_peak_MB": 86.036112,
+   "mean_ledger_peak_MB": 88.35267200000001,
+   "per_bin": {
+    "2-4K": {
+     "acc": 61.0,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "4-8K": {
+     "acc": 58.333333333333336,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "8-12K": {
+     "acc": 55.833333333333336,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    },
+    "12-16K": {
+     "acc": 55.41666666666667,
+     "cap_hits": 0,
+     "mean_n_gen": 8000.0
+    }
+   }
+  }
+ },
+ "dev_to_heldout": {
+  "dev_rows_D": 480,
+  "dev_rows_G": 480,
+  "dev_ledger_D": 91.28010026666668,
+  "dev_ledger_G": 94.875552,
+  "dev_gating_D": 89.16426026666666,
+  "dev_gating_G": 92.75205759999999,
+  "heldout_ledger_D": 88.35855999999998,
+  "heldout_ledger_G": 88.35267200000001,
+  "heldout_gating_D": 86.042,
+  "heldout_gating_G": 86.036112,
+  "err_ledger_D_dev_minus_heldout": 2.921540266666696,
+  "err_ledger_G_dev_minus_heldout": 6.5228799999999865,
+  "err_dev_ledger_vs_heldout_gating_D": 5.238100266666677,
+  "err_dev_ledger_vs_heldout_gating_G": 8.839439999999996
+ }
+}

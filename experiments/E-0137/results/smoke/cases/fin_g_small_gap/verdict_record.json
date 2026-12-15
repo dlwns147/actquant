@@ -4,10 +4,10 @@
  "n_missing": 0,
  "missing_ids": [],
  "nseeds": 4,
- "mean_diff_pt": 1.3541666666666667,
- "se_boot": 2.07878789007089,
- "lower95_onesided": -2.0833333333333335,
- "upper95_onesided": 4.791666666666667,
+ "mean_diff_pt": -0.4166666666666667,
+ "se_boot": 2.0633179859155506,
+ "lower95_onesided": -3.8541666666666665,
+ "upper95_onesided": 2.9166666666666665,
  "peak_D_MB": 86.04199999999999,
  "peak_G_MB": 86.036112,
  "gating_peak_D_MB": 86.04199999999999,
@@ -24,8 +24,46 @@
   "D": "5d68e61fa548004f35a583a152dad071707b691d944914e0b16b49ae2b350965",
   "G": "612ff7d2a04493fd2ea68b3e1c1ae7c5968f74b212c60cdd83b2ee7e16f0e94a"
  },
- "arena_gate": "plan sha256 == frozen, resident check pass, calib 2048, KV slope ok",
+ "arena_gate": "plan sha256 == frozen, resident check pass (incl. live PW queue tensors == frozen layout), calib 2048, KV slope ok, all numbers finite; gate on recomputed arena + slope",
  "arena_file": "/SSD/actquant_rloop/E-0132/cases137/arena_g_small_gap.json",
+ "expected_seeds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "duplicate_cells": {},
+ "gate_arena_recomputed": {
+  "D93": {
+   "arena_bytes_2048": 45759888.0,
+   "kv_bytes_per_token": 6656.0,
+   "pw_queue_bytes_per_row": 1622016.0
+  },
+  "G93": {
+   "arena_bytes_2048": 45754000.0,
+   "kv_bytes_per_token": 6656.0,
+   "pw_queue_bytes_per_row": 1622016.0
+  }
+ },
+ "comparator": {
+  "D93": {
+   "label": "D93: E-0128 p12 DP state allocation plan_K3D93.pt (our DP, GGA+PW codec) with K3 g128 KV",
+   "plan_path": "/SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt",
+   "plan_sha256": "1f55d24c6f0ad7ab993d4ac136bc8ea3500615e6e50aa951d8593034dec8dd7b",
+   "ledger_state_bytes_arg": 20004192,
+   "measured_state_bytes_per_seq": 20004096,
+   "measured_resident_state_row_bytes": 18382080
+  },
+  "G93": {
+   "label": "E-0136 GGA+PW G20 local extension (341 fp16 pivots; beyond the paper's budget range)",
+   "source": "E-0136 plans/plan_G20.pt (/SSD/actquant_rloop/E-0136/plans/plan_G20.pt): the GGA+PW allocation rule run locally with 341 fp16 pivots in place of the paper's 32 to reach the 93 MB budget; NOT the published rule at a published budget",
+   "plan_path": "/SSD/actquant_rloop/E-0136/plans/plan_G20.pt",
+   "plan_sha256": "8bfdfe8bc9d7b293310919db288ee887e0502841e17c8470913dae9efdd99364",
+   "ledger_state_bytes_arg": 19998304,
+   "measured_state_bytes_per_seq": 19998208,
+   "measured_resident_state_row_bytes": 18376192
+  }
+ },
  "gate_D_le_96": true,
  "gate_G_ge_D_minus_3": true,
  "memory_qualifies": true,
@@ -33,32 +71,32 @@
  "per_stratum": {
   "2-4K": {
    "n": 60,
-   "accD": 73.75,
-   "accG": 68.33333333333333,
-   "diff": 5.416666666666667
+   "accD": 69.16666666666667,
+   "accG": 70.83333333333333,
+   "diff": -1.6666666666666667
   },
   "4-8K": {
    "n": 60,
-   "accD": 67.08333333333333,
-   "accG": 69.16666666666667,
-   "diff": -2.0833333333333335
+   "accD": 70.0,
+   "accG": 70.83333333333333,
+   "diff": -0.8333333333333334
   },
   "8-12K": {
    "n": 60,
-   "accD": 72.08333333333333,
-   "accG": 73.33333333333333,
-   "diff": -1.25
+   "accD": 74.16666666666667,
+   "accG": 72.91666666666667,
+   "diff": 1.25
   },
   "12-16K": {
    "n": 60,
-   "accD": 70.0,
-   "accG": 66.66666666666667,
-   "diff": 3.3333333333333335
+   "accD": 67.91666666666667,
+   "accG": 68.33333333333333,
+   "diff": -0.4166666666666667
   }
  },
  "per_arm": {
   "D": {
-   "acc": 70.72916666666667,
+   "acc": 70.3125,
    "cap_hits": 0,
    "rows": 960,
    "mean_n_gen": 8000.0,
@@ -66,29 +104,29 @@
    "mean_ledger_peak_MB": 88.35855999999997,
    "per_bin": {
     "2-4K": {
-     "acc": 73.75,
+     "acc": 69.16666666666667,
      "cap_hits": 0,
      "mean_n_gen": 8000.0
     },
     "4-8K": {
-     "acc": 67.08333333333333,
+     "acc": 70.0,
      "cap_hits": 0,
      "mean_n_gen": 8000.0
     },
     "8-12K": {
-     "acc": 72.08333333333333,
+     "acc": 74.16666666666667,
      "cap_hits": 0,
      "mean_n_gen": 8000.0
     },
     "12-16K": {
-     "acc": 70.0,
+     "acc": 67.91666666666667,
      "cap_hits": 0,
      "mean_n_gen": 8000.0
     }
    }
   },
   "G": {
-   "acc": 69.375,
+   "acc": 70.72916666666667,
    "cap_hits": 0,
    "rows": 960,
    "mean_n_gen": 8000.0,
@@ -96,22 +134,22 @@
    "mean_ledger_peak_MB": 88.352672,
    "per_bin": {
     "2-4K": {
-     "acc": 68.33333333333333,
+     "acc": 70.83333333333334,
      "cap_hits": 0,
      "mean_n_gen": 8000.0
     },
     "4-8K": {
-     "acc": 69.16666666666667,
+     "acc": 70.83333333333334,
      "cap_hits": 0,
      "mean_n_gen": 8000.0
     },
     "8-12K": {
-     "acc": 73.33333333333333,
+     "acc": 72.91666666666666,
      "cap_hits": 0,
      "mean_n_gen": 8000.0
     },
     "12-16K": {
-     "acc": 66.66666666666666,
+     "acc": 68.33333333333333,
      "cap_hits": 0,
      "mean_n_gen": 8000.0
     }

@@ -472,3 +472,4 @@
 {"run_id": "E-0128-p23-DK12r", "exp": "E-0128", "event": "end", "status": "done"}
 {"run_id": "E-0128-p23-DK15", "exp": "E-0128", "event": "end", "status": "done"}
 {"run_id": "E-0128-p23-DK15r", "exp": "E-0128", "event": "end", "status": "done"}
+{"run_id": "E-0128-p25", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797358631, "where": "gs15 aqrl_main GPU 7", "eta": "2026-12-16T04:10", "note": "PI: unit JSD costs with W16 (original bf16) student vs W4 student, same harness/teacher/sub40 as p9 (b): A0, U_base, 30 state units (5 layers x 2 groups x {2,4,8}), 6 KV units; base replicates W16 x2, W4 x1"}

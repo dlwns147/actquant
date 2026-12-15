@@ -47,3 +47,7 @@
 {"run_id": "E-0137-ref137", "event": "submitted", "job_id": "docker-exec-aqrl_main"}
 {"exp": "E-0137", "event": "release", "lanes": "gs15:7", "call": "exec_4", "at": "2026-12-16T02:39"}
 {"run_id": "E-0137-ref137", "status": "done", "rc": 0, "start": 1797356043, "end": 1797356363}
+{"run_id": "E-0137-exec5-gpu7", "where": "gs15:7", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0137/chain7.log", "end_file": "/SSD/actquant_rloop/E-0137/chain7.log", "cmd": "chain7.sh (ref137_run.sh 7 REF137D5:old REF137G5:old D93ref5:new G93ref5:new; arena137.py K3D93 K3G93; e137acc.sh 7 D93sm G93sm)", "code_rev": "ab27a1d9+wt", "status": "running", "host": "gsai-login-2", "eta": "2026-12-16T03:16"}
+{"run_id": "E-0137-exec5-gpu7", "event": "submitted", "job_id": "docker-exec-aqrl_main"}
+{"exp": "E-0137", "event": "release", "lanes": "gs15:7", "call": "exec_5", "at": "2026-12-16T03:01"}
+{"run_id": "E-0137-exec5-gpu7", "status": "done", "rc": 0, "start": 1797357103, "end": 1797357670}
