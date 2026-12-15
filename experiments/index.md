@@ -121,7 +121,7 @@
 - E-0119 · - · E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state carry a generated operand after… · ESTIMAND MISSING
 - E-0120 · - · E-0120 — PARK check (breadth K2): does a KV-read error written into the fp32 GDN state persist afte… · ESTIMAND MISSING
 - E-0121 · - · E-0121 — KV {4,3,2} + mixed-precision KV x state plan surface (probe container, no verdict) · ESTIMAND MISSING
-- E-0122 · running · E-0122 — does the long-horizon JSD score transfer to non-benchmark traces? (probe container, no ver… · ESTIMAND MISSING
+- E-0122 · - · E-0122 — does the long-horizon JSD score transfer to non-benchmark traces? (probe container, no ver… · ESTIMAND MISSING
 - E-0123 · - · E-0123 — PARK feasibility check for batch 261214-1800-method K2 (state rebuild at the first forced … · ESTIMAND MISSING
 - E-0124 · - · E-0124 — joint KV x state plan search per cap (probe container, no verdict) · ESTIMAND MISSING
 - E-0125 · - · E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and the cheapest exact sp… · ESTIMAND MISSING
@@ -131,5 +131,5 @@
 - E-0129 · - · E-0129 — motivation study for joint KV x recurrent-state quantization on the hybrid (analysis conta… · ESTIMAND MISSING
 - E-0130 · - · E-0130 — First test, batch 261215-0400-motivation K1: compress the RUNNING state under shared-pool … · ESTIMAND MISSING
 - E-0131 · - · E-0131 — First test, batch 261215-0400-motivation K2: should the KV demotion choice use the schedul… · ESTIMAND MISSING
-- E-0132 — First test K2 (batch jointwin): eviction-priced (length-integrated) lookup on the DP archive — p1 running
-- E-0133 — PARK check C-0166 (batch jointwin K1): does write-merge release reusable KV units at 96 MB shortfalls — p1 running
+- E-0132 · - · E-0132 — First test, batch 261215-0852-jointwin K2: length-integrated (eviction-priced) lookup on t… · (question) does pricing each DP-front plan by the eviction / forced-quality loss its bytes cause over the output-length…
+- E-0133 · - · E-0133 — PARK feasibility check for C-0166 (batch 261215-0852-jointwin K1): does write-merge releas… · ESTIMAND MISSING

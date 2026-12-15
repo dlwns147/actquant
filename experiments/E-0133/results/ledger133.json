@@ -1,0 +1,475 @@
+{
+ "M": 96000000,
+ "gran_B": 851968,
+ "queue_B": 1622112,
+ "queue_granules": 1.9039588341346154,
+ "n_switch": 4352,
+ "conv_peak_at_switch": 95860846,
+ "n_post_cap": 9088,
+ "pool_binding": 585,
+ "fp32_cap_tokens": 4864,
+ "s20_state_freed": 28169120,
+ "merge_units_once": 1,
+ "merge_units_per_event_median": 0,
+ "refine_B_per_group": 262144,
+ "refine_groups_needed_per_shortfall": 3.25,
+ "events_median": 26.0,
+ "events_min": 3,
+ "events_max": 55,
+ "bins": {
+  "8-12K": 32,
+  "12-16K": 32,
+  "4-8K": 0,
+  "2-4K": 0
+ },
+ "rows": [
+  {
+   "id": "mathtrain|algebra|67",
+   "bin": "8-12K",
+   "P": 79,
+   "L": 10735,
+   "events": 13
+  },
+  {
+   "id": "mathtrain|number_theory|5",
+   "bin": "8-12K",
+   "P": 40,
+   "L": 11644,
+   "events": 20
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|340",
+   "bin": "12-16K",
+   "P": 72,
+   "L": 13575,
+   "events": 36
+  },
+  {
+   "id": "mathtrain|algebra|917",
+   "bin": "12-16K",
+   "P": 124,
+   "L": 13775,
+   "events": 37
+  },
+  {
+   "id": "mathtrain|geometry|578",
+   "bin": "12-16K",
+   "P": 53,
+   "L": 14258,
+   "events": 41
+  },
+  {
+   "id": "mathtrain|algebra|1121",
+   "bin": "8-12K",
+   "P": 109,
+   "L": 11386,
+   "events": 18
+  },
+  {
+   "id": "mathtrain|prealgebra|91",
+   "bin": "12-16K",
+   "P": 62,
+   "L": 16020,
+   "events": 55
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|507",
+   "bin": "8-12K",
+   "P": 66,
+   "L": 9467,
+   "events": 3
+  },
+  {
+   "id": "mathtrain|algebra|149",
+   "bin": "12-16K",
+   "P": 103,
+   "L": 15767,
+   "events": 53
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|901",
+   "bin": "12-16K",
+   "P": 78,
+   "L": 15168,
+   "events": 48
+  },
+  {
+   "id": "mathtrain|algebra|530",
+   "bin": "12-16K",
+   "P": 79,
+   "L": 15079,
+   "events": 47
+  },
+  {
+   "id": "mathtrain|precalculus|531",
+   "bin": "8-12K",
+   "P": 130,
+   "L": 10844,
+   "events": 14
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|1124",
+   "bin": "12-16K",
+   "P": 98,
+   "L": 14631,
+   "events": 44
+  },
+  {
+   "id": "mathtrain|number_theory|759",
+   "bin": "12-16K",
+   "P": 59,
+   "L": 15035,
+   "events": 47
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|80",
+   "bin": "12-16K",
+   "P": 55,
+   "L": 12614,
+   "events": 28
+  },
+  {
+   "id": "mathtrain|prealgebra|903",
+   "bin": "12-16K",
+   "P": 78,
+   "L": 14653,
+   "events": 44
+  },
+  {
+   "id": "mathtrain|prealgebra|270",
+   "bin": "8-12K",
+   "P": 80,
+   "L": 9626,
+   "events": 5
+  },
+  {
+   "id": "mathtrain|counting_and_probability|596",
+   "bin": "12-16K",
+   "P": 93,
+   "L": 12734,
+   "events": 29
+  },
+  {
+   "id": "mathtrain|prealgebra|1139",
+   "bin": "8-12K",
+   "P": 185,
+   "L": 10512,
+   "events": 12
+  },
+  {
+   "id": "mathtrain|prealgebra|881",
+   "bin": "8-12K",
+   "P": 88,
+   "L": 9880,
+   "events": 7
+  },
+  {
+   "id": "mathtrain|number_theory|249",
+   "bin": "8-12K",
+   "P": 46,
+   "L": 10152,
+   "events": 9
+  },
+  {
+   "id": "mathtrain|algebra|793",
+   "bin": "8-12K",
+   "P": 78,
+   "L": 10952,
+   "events": 15
+  },
+  {
+   "id": "mathtrain|counting_and_probability|559",
+   "bin": "8-12K",
+   "P": 64,
+   "L": 11408,
+   "events": 19
+  },
+  {
+   "id": "mathtrain|prealgebra|320",
+   "bin": "12-16K",
+   "P": 199,
+   "L": 14016,
+   "events": 39
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|925",
+   "bin": "12-16K",
+   "P": 87,
+   "L": 15347,
+   "events": 49
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|1081",
+   "bin": "8-12K",
+   "P": 90,
+   "L": 12324,
+   "events": 26
+  },
+  {
+   "id": "mathtrain|number_theory|371",
+   "bin": "8-12K",
+   "P": 64,
+   "L": 11013,
+   "events": 16
+  },
+  {
+   "id": "mathtrain|algebra|1184",
+   "bin": "8-12K",
+   "P": 58,
+   "L": 11792,
+   "events": 22
+  },
+  {
+   "id": "mathtrain|number_theory|36",
+   "bin": "8-12K",
+   "P": 49,
+   "L": 11498,
+   "events": 19
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|65",
+   "bin": "12-16K",
+   "P": 184,
+   "L": 14292,
+   "events": 41
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|1106",
+   "bin": "8-12K",
+   "P": 65,
+   "L": 10379,
+   "events": 11
+  },
+  {
+   "id": "mathtrain|prealgebra|322",
+   "bin": "8-12K",
+   "P": 49,
+   "L": 10688,
+   "events": 13
+  },
+  {
+   "id": "mathtrain|prealgebra|965",
+   "bin": "8-12K",
+   "P": 60,
+   "L": 10387,
+   "events": 11
+  },
+  {
+   "id": "mathtrain|precalculus|647",
+   "bin": "8-12K",
+   "P": 127,
+   "L": 11860,
+   "events": 22
+  },
+  {
+   "id": "mathtrain|precalculus|586",
+   "bin": "12-16K",
+   "P": 96,
+   "L": 14129,
+   "events": 40
+  },
+  {
+   "id": "mathtrain|algebra|634",
+   "bin": "12-16K",
+   "P": 48,
+   "L": 13159,
+   "events": 32
+  },
+  {
+   "id": "mathtrain|algebra|1456",
+   "bin": "8-12K",
+   "P": 63,
+   "L": 11599,
+   "events": 20
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|240",
+   "bin": "12-16K",
+   "P": 75,
+   "L": 14535,
+   "events": 43
+  },
+  {
+   "id": "mathtrain|geometry|853",
+   "bin": "8-12K",
+   "P": 71,
+   "L": 11379,
+   "events": 18
+  },
+  {
+   "id": "mathtrain|number_theory|255",
+   "bin": "12-16K",
+   "P": 64,
+   "L": 13147,
+   "events": 32
+  },
+  {
+   "id": "mathtrain|prealgebra|46",
+   "bin": "12-16K",
+   "P": 60,
+   "L": 14416,
+   "events": 42
+  },
+  {
+   "id": "mathtrain|algebra|155",
+   "bin": "8-12K",
+   "P": 66,
+   "L": 10890,
+   "events": 15
+  },
+  {
+   "id": "mathtrain|geometry|831",
+   "bin": "12-16K",
+   "P": 87,
+   "L": 12766,
+   "events": 29
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|297",
+   "bin": "12-16K",
+   "P": 82,
+   "L": 12647,
+   "events": 28
+  },
+  {
+   "id": "mathtrain|algebra|848",
+   "bin": "8-12K",
+   "P": 92,
+   "L": 10027,
+   "events": 8
+  },
+  {
+   "id": "mathtrain|number_theory|282",
+   "bin": "8-12K",
+   "P": 107,
+   "L": 10646,
+   "events": 13
+  },
+  {
+   "id": "mathtrain|counting_and_probability|170",
+   "bin": "12-16K",
+   "P": 66,
+   "L": 12543,
+   "events": 27
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|105",
+   "bin": "12-16K",
+   "P": 72,
+   "L": 13501,
+   "events": 35
+  },
+  {
+   "id": "mathtrain|precalculus|276",
+   "bin": "12-16K",
+   "P": 79,
+   "L": 15180,
+   "events": 48
+  },
+  {
+   "id": "mathtrain|algebra|367",
+   "bin": "12-16K",
+   "P": 124,
+   "L": 15050,
+   "events": 47
+  },
+  {
+   "id": "mathtrain|geometry|287",
+   "bin": "8-12K",
+   "P": 99,
+   "L": 10985,
+   "events": 15
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|591",
+   "bin": "12-16K",
+   "P": 80,
+   "L": 12858,
+   "events": 30
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|730",
+   "bin": "8-12K",
+   "P": 68,
+   "L": 12034,
+   "events": 24
+  },
+  {
+   "id": "mathtrain|precalculus|349",
+   "bin": "8-12K",
+   "P": 80,
+   "L": 11670,
+   "events": 21
+  },
+  {
+   "id": "mathtrain|prealgebra|414",
+   "bin": "8-12K",
+   "P": 93,
+   "L": 10013,
+   "events": 8
+  },
+  {
+   "id": "mathtrain|number_theory|316",
+   "bin": "12-16K",
+   "P": 61,
+   "L": 12374,
+   "events": 26
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|1089",
+   "bin": "8-12K",
+   "P": 86,
+   "L": 12144,
+   "events": 24
+  },
+  {
+   "id": "mathtrain|geometry|31",
+   "bin": "8-12K",
+   "P": 98,
+   "L": 11551,
+   "events": 20
+  },
+  {
+   "id": "mathtrain|algebra|1038",
+   "bin": "8-12K",
+   "P": 72,
+   "L": 10164,
+   "events": 9
+  },
+  {
+   "id": "mathtrain|algebra|62",
+   "bin": "12-16K",
+   "P": 379,
+   "L": 14442,
+   "events": 42
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|1197",
+   "bin": "12-16K",
+   "P": 75,
+   "L": 15171,
+   "events": 48
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|122",
+   "bin": "12-16K",
+   "P": 89,
+   "L": 12517,
+   "events": 27
+  },
+  {
+   "id": "mathtrain|precalculus|216",
+   "bin": "12-16K",
+   "P": 247,
+   "L": 12604,
+   "events": 28
+  },
+  {
+   "id": "mathtrain|intermediate_algebra|1149",
+   "bin": "8-12K",
+   "P": 104,
+   "L": 12236,
+   "events": 25
+  }
+ ]
+}

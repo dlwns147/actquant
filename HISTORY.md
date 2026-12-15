@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-15 08:30 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-15 09:21 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 131 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 45 · measured GPU-h 745.1 · claims 165 · graveyard 171 · open decisions 42
+Experiments 133 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 49 · measured GPU-h 745.1 · claims 166 · graveyard 171 · open decisions 42
 
 ## Decisions (newest first)
 
@@ -130,16 +130,18 @@ Experiments 131 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0133](experiments/E-0133/) | E-0133 — PARK feasibility check for C-0166 (batch 261215-0852-jointwi… |  |  | – | – | – | – | – | 0 |
+| [E-0132](experiments/E-0132/) | E-0132 — First test, batch 261215-0852-jointwin K2: length-integrated… | (question) does pricing each DP-front plan by the eviction … |  | – | – | – | – | – | 0 |
 | [E-0131](experiments/E-0131/) | E-0131 — First test, batch 261215-0400-motivation K2: should the KV d… |  |  | – | – | – | – | – | 0 |
 | [E-0130](experiments/E-0130/) | E-0130 — First test, batch 261215-0400-motivation K1: compress the RU… |  |  | – | – | – | – | – | 4 |
 | [E-0129](experiments/E-0129/) | E-0129 — motivation study for joint KV x recurrent-state quantization… |  |  | – | – | – | – | – | 0 |
-| [E-0128](experiments/E-0128/) | E-0128 — ONE multi-objective search over joint KV x state plans (Pare… |  |  | – | – | – | – | – | 50 |
+| [E-0128](experiments/E-0128/) | E-0128 — ONE multi-objective search over joint KV x state plans (Pare… |  |  | – | – | – | – | – | 51 |
 | [E-0127](experiments/E-0127/) | E-0127 — one cap- and length-agnostic joint downgrade ladder (KV unit… |  |  | – | – | – | – | – | 7 |
-| [E-0126](experiments/E-0126/) | E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 … |  |  | – | – | – | – | – | 100 (19 running) |
+| [E-0126](experiments/E-0126/) | E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 … |  |  | – | – | – | – | – | 108 (27 running) |
 | [E-0125](experiments/E-0125/) | E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on v… |  |  | – | – | – | – | – | 4 |
 | [E-0124](experiments/E-0124/) | E-0124 — joint KV x state plan search per cap (probe container, no ve… |  |  | – | – | – | – | – | 44 |
 | [E-0123](experiments/E-0123/) | E-0123 — PARK feasibility check for batch 261214-1800-method K2 (stat… |  |  | – | – | – | – | – | 13 |
-| [E-0122](experiments/E-0122/) | E-0122 — does the long-horizon JSD score transfer to non-benchmark tr… |  |  | – | – | – | – | – | 55 (4 running) |
+| [E-0122](experiments/E-0122/) | E-0122 — does the long-horizon JSD score transfer to non-benchmark tr… |  |  | – | – | – | – | – | 55 |
 | [E-0121](experiments/E-0121/) | E-0121 — KV {4,3,2} + mixed-precision KV x state plan surface (probe … |  |  | – | – | – | – | – | 30 |
 | [E-0120](experiments/E-0120/) | E-0120 — PARK check (breadth K2): does a KV-read error written into t… |  |  | – | – | – | – | – | 11 |
 | [E-0119](experiments/E-0119/) | E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state c… |  |  | – | – | – | – | – | 13 |
@@ -270,7 +272,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0148 
 
 **parked** (62): C-0062 Extreme observations determine total error; C-0063 Knapsack error grows more slowly with context; C-0071 Competitor projection merely tracks total error; C-0072 Energy orderings disagree across spaces; C-0098 Redundant evidence and allocation ranking; C-0099 Second copy reverses allocation ranking; C-0100 Redundancy rescues all allocations equally; C-0101 Apparent redundancy gain is nearest-copy recency; C-0103 Low-bit weight base floors UUID retrieval; C-0111 Check answer completion before cap hits; C-0120 Feasible allocation coverage improves batch yield; C-0123 Pruning deletes rotated K-quantization noise; C-0136 Shared value errors and allocation ranking; C-0141 Joint value screen beats independent-head screen; C-0147 Quantization as accidental contextual calibration on class-decision t…; C-0149 Hybrid wrong records come from GDN key producers, not stored K; C-0150 Hybrid retrieval under weight rounding is bought by the pre-attention…; C-0152 KV2 reasoning collapse is a softmax Jensen bias, removable at zero by…; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…; C-0156 Stopping-decision sensitivity prices hybrid W/KV/state components bet…; C-0157 Low-bit state damage to hybrid reasoning sits in short-time-constant …; C-0158 Loss-weighted second-order state-error model (cross-time covariance, …; C-0159 Progressive KV precision protects long reasoning through the written …
 
-**killed** (6): C-0038 Small pool plus noise hides winners; C-0039 Error projected onto answer-discriminating directions; C-0096 Task-specific allocation gains transfer; C-0124 Transferred query moments beat prompt-tail mask; C-0135 Compound byte-balanced compression exchanges; C-0160 KV2 damage in a hybrid is inherited through written history, relayed …
+**killed** (7): C-0038 Small pool plus noise hides winners; C-0039 Error projected onto answer-discriminating directions; C-0096 Task-specific allocation gains transfer; C-0124 Transferred query moments beat prompt-tail mask; C-0135 Compound byte-balanced compression exchanges; C-0160 KV2 damage in a hybrid is inherited through written history, relayed …; C-0166 Post-conversion write-vs-refinement exchange at 96 MB: a shared alloc…
 
 **provisional** (1): C-0165 On hybrid Qwen3.5-4B W4 at 144.83 MB with fp32 state, a calibrated ev…
 
@@ -279,6 +281,19 @@ Graveyard entries with a revive condition (check whether it is now met): G-0148 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
 | lit-261213-0612-dynalloc | – | – | – | – | 0 |
+| 261215-0852-jointwin (codex=literature claude=observations | areas: joint KV x recurrent-state memory allocation on hybrid linear-attention models: length-adaptive / online / per-request allocation, when joint beats static
+# Areas (batch jointwin; facts only)
+- Goal: CHARTER D1 (G-31 b): joint KV + recurrent-state allocation on Qwen3.5-4B (W4 AWQ fixed; 24 Gated-DeltaNet + 8 full-attention layers); beat KIVI g128, GGA+PW, PM-KVQ at equal measured runtime memory on long output (MATH, cap 16K), no loss on long input. User D-104/D-106: ONE multi-objective search (no lambda sweep, no per-cap search), DP PoC first. D-108: no decode replay for scoring.
+- Question of this batch: where (cap, output length, request mix, time within a generation, per-request adaptivity) can a JOINT KV x state allocation beat the best static (KV width, state plan) cell — and what would show it cannot.
+- New fact: E-0128 p3h (dev 120 x 3 seeds, same fast path, exploratory): the one-search DP pick (measured additive unit costs -> one Pareto front, caps = lookups) ties the best static cell: 96 MB @8K 75.6 vs K3-S30 78.1 (-2.5 +- 2.2), 128 80.0 vs K3-fp32 81.4 (-1.4 +- 2.5), 160 83.1 vs 82.8 (+0.3 +- 1.7), 192 85.0 vs 81.7 (+3.3 +- 2.2). No cap separates at 2 SE. At 16K the 96 MB cap has no feasible static plan of the search space.
+- New fact: E-0128 p3b/p3g: additive measured unit costs predict plan JSD rank (Spearman 0.998); KV x state pair interaction ~0 (within 4%); same-layer state x state +7..+30%, same-layer KV x KV +9..+18%; a fitted cross-term DP picks plans that measure worse; closed-form propagation costs fail for KV units.
+- New fact: E-0130 p1: at 96 MB, head-mixed state S20 beats fp32 state by +6.7 (K3 KV) only through freed pool bytes; K3 fixed beats progressive KV demotion (PK) at every state precision; S20 state kernel at 0.39 of roofline.
+- New fact: E-0122 p2: long-horizon JSD on non-benchmark traces ranks cells like accuracy (-0.945); window 8-16K argmin = accuracy argmax in 6/7 caps.
+- New fact: E-0129 p1: KV overtakes fp32 state at 4.9K-9.3K tokens; per-position JSD of progressive KV grows x103 from 0-2K to 8-16K, state quantization x1.6; best cell changes across 15 (cap, length) slots (8 winners); separable scores lose only 1.5e-5..4.4e-5 nats/token.
+- Bytes: KV bytes/token = 2,048 b + 512 (g128); fp32 GDN state 50.33 MB per request, conv 1.18 MB.
+- Running already (not to propose again): E-0128 p2u strided-JSD fidelity; E-0126 p8 engine kernels (state codec, attention).
+WARN: no '- Families:' line in scouts/261215-0852-jointwin/areas.md: a method batch first lists up to three standard recipe families with their measured rows (PROCESS.md 'Standard families first')
+WARN: only 7 papers in the slice (< 10): consider a literature reader first) | [1 gaps](scouts/261215-0852-jointwin/codex.md) (bridge 1) | [1 gaps](scouts/261215-0852-jointwin/claude.md) (bridge 1) | [claude](scouts/261215-0852-jointwin/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261215-0852-jointwin/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | C-0166 |
 | 261215-0400-motivation (claude=literature codex=observations | areas: recurrent state; kv cache; quantization sensitivity; long generation; motivation analysis
 # Areas (batch 261215-0400-motivation; facts only)
 - Goal: CHARTER D1 (G-31 b): joint KV + recurrent-state allocation on Qwen3.5-4B (W4 AWQ fixed; 24 Gated-DeltaNet + 8 full-attention layers); beat KIVI g128, GGA+PW, PM-KVQ at equal measured runtime memory on long output (MATH, cap 16K), no loss on long input.
@@ -397,14 +412,8 @@ WARN: observations.md copied unordered (the PI did not prepare scouts/261212-030
 | 261211-0440-pi-jointkvstate3 | – | – | [claude](scouts/261211-0440-pi-jointkvstate3/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261211-0440-pi-jointkvstate3/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 1; codex: ; split 0 | 0 |
 | 261211-0440-pi-jointkvstate2 | – | – | [codex](scouts/261211-0440-pi-jointkvstate2/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261211-0440-pi-jointkvstate | – | – | [codex](scouts/261211-0440-pi-jointkvstate/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
-| 261210-1526-kvdyn2-ef0u (claude=literature codex=observations | areas: kv cache quantization; mixed-precision kv; dynamic precision; progressive; eviction; recurrent state; hybrid; repetition
-# Areas (batch 2 of the user request 2026-12-10 KST 00:00: "hybrid model state kv joint 최적화, kv 동적 할당/양자화 에 대해 codex와 함께 gap 을 제안하고 진행해봐"; weights excluded). Batch 1 (261210-1516-hyb-kvdyn-0R5m) adopted 0: its K1 (2x2 KV-cache vs state-donor swap) was rejected (strawman rival: an early KV2 wrong token enters both histories; a donor rescue is not a deployable correction). Do not re-propose donor swaps.
-Goal: KV (+ recurrent state for hybrids) precision allocation that beats the best static allocation at equal measured peak memory on long generation; weights fixed.
-1. Dynamic KV precision during decoding (PM-KVQ 2505.18610, MixKVQ, SemKV 2608.28911, KVC-Q, Kitty 2511.18643, QEvict 2608.05326, MultiAlloc 2610.18642): open = per-request fixed budget with one-way demotion; no allocation across requests sharing one pool at batch > 1; importance from the current query, not from long-generation failure (repetition loops, unfinished thinking, E-0091 / E-0087); kernel + metadata cost unaccounted; no comparison with a strong static allocator (knapsack over layers / groups / pruning) at equal peak.
-2. Hybrid KV + state (joint 2611.38968, GGA+PW 2610.39931, PACE 2610.29545): open (gate, batch 1) = can a correction computed from information available in the low-bit run itself beat the best feasible cache-side allocation (e.g. KV3 where it fits) on answer accuracy at equal peak memory; KV vs state byte split under batch x length growth.
-Scope: Qwen3-8B dense and Qwen3.5-4B / 2B hybrid; long output (thinking 8-32K) and long input (>= 16K); batch > 1 (batch-invariant packed engines exist: KIVI 2/3/4 + Hadamard, per-layer bits, ThinK pruning, groups 32/64/128); measured peak memory; answers scored per task.) | [0 gaps](scouts/261210-1526-kvdyn2-ef0u/codex.md) | [1 gaps](scouts/261210-1526-kvdyn2-ef0u/claude.md) (bridge 1) | [codex](scouts/261210-1526-kvdyn2-ef0u/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 
-Last 30 batches: 21 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0 adopted.
+Last 30 batches: 23 gate verdicts, 0 PASS, 0 candidates the two gates split on, 1 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -412,6 +421,8 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0133](experiments/E-0133/) | E-0133 — PARK feasibility check for C-0166 (batch 261215-0852-jointwin K1): doe… | – | – | – | 0.00 |
+| [E-0132](experiments/E-0132/) | E-0132 — First test, batch 261215-0852-jointwin K2: length-integrated (eviction… | – | – | – | 0.00 |
 | [E-0131](experiments/E-0131/) | E-0131 — First test, batch 261215-0400-motivation K2: should the KV demotion ch… | – | – | – | 0.00 |
 | [E-0130](experiments/E-0130/) | E-0130 — First test, batch 261215-0400-motivation K1: compress the RUNNING stat… | – | – | – | 0.00 |
 | [E-0129](experiments/E-0129/) | E-0129 — motivation study for joint KV x recurrent-state quantization on the hy… | – | – | – | 0.00 |
