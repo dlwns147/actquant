@@ -1,0 +1,11 @@
+# E-0128 p8 — trend only, NO eviction, NO hard cap (user 12-15 14:5x: "퇴출은 좀 버리고 한도를 넘는게 지금 많이 중요해? 대충 경향만 보면 되잖아")
+Goal: show the TREND behind D1 (D-119): KV and state share one memory budget and the best KV:state split moves with the budget and with output length. Quality vs memory curves, not a capped contest.
+Read experiments/E-0128/report.md (p2s/p2u strided evaluator, p3b DP front v1, p3h), E-0132 report p3/p4, process/sites.md. Reuse the p2s strided evaluator (chunked forward, stride 128, teacher A0) with eviction OFF and no cap (every token kept). No decode replay (D-108).
+1. Memory axis per plan at output length L: bytes = state bytes + L x KV bytes/token (KIVI g128 ledger incl. scales/residual). L in {2K, 4K, 8K, 16K}.
+2. Plans (strided JSD, 40 traces, last512 + per-length-window JSD 0-2K/2-4K/4-8K/8-16K):
+   (a) joint: the DP front plans (K and V separate per layer x {4,3,2}; state per head group x {fp32,16,8,6,4,2}) — sample ~30 front points spanning the byte range, plus the max-precision plan;
+   (b) fixed-split families: KV-only quantization (state fp32) at K4/K3/K2 and K/V splits; state-only quantization (KV bf16 or K4) at S-widths; KIVI g128 (state fp32); GGA+PW (K3 + fp16 state/PW); PM-KVQ-style progressive KV (fp32 state).
+3. Plot/table: JSD vs memory at each L; for each memory level and L, which family/plan is best and its KV:state byte ratio. Report how the best ratio moves with memory and with L, and the gap between the joint front and the best fixed-split family at equal memory (in JSD and, via the measured JSD-accuracy relation from E-0122/p2u, in predicted accuracy points).
+4. Accuracy spot check (only if the trend shows a gap): fresh 120 items (E-0132 results/p3/pilot_fresh120.json) x 1 seed, uncapped, cap 16,384 tokens, for 3-4 matched-memory pairs (joint pick vs best fixed family) where the predicted gap is largest.
+All GPU work INSIDE aqrl_main (`docker exec aqrl_main bash -lc '...'`), never chmod/sudo, never touch other containers; gs15 GPUs 0,1,2,4,5 only when free (E-0132 p5/p6 hold some; wait). Launch/end lines in experiments/E-0128/jobs.jsonl. Reuse p7 partial code (strided128_p7.py) after checking it.
+Korean section "probe p8" with the figure paths. Budget <= 8 GPU-h. Work through all steps; no questions; wait for your own runs.
