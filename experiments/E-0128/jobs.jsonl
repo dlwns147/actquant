@@ -426,3 +426,22 @@
 {"exp": "E-0128", "event": "release", "lanes": [4], "call": "exec_p18", "at": "2026-12-16T00:38:08+09:00"}
 {"run_id": "E-0128-p19-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797349248, "where": "gs15 aqrl_main GPU 4", "note": "PI: A15k3r G15k3r seeds 2,3 (lane released by p18)"}
 {"run_id": "E-0128-p19-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:20"}
+{"run_id": "E-0128-p18-g1", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797349936}
+{"run_id": "E-0128-p18-g2", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797349936}
+{"run_id": "E-0128-p18-g4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797349936}
+{"run_id": "E-0128-p18-g5", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797349936}
+{"run_id": "E-0128-p18-g4b", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797349936}
+{"run_id": "E-0128-p18-smoke", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797349936}
+{"exp": "E-0128", "event": "release", "lanes": [1, 2, 4, 5], "call": "exec_p18", "at": "2026-12-16T00:52:16+09:00"}
+{"run_id": "E-0128-p19-g0", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797350171, "by": "PI"}
+{"run_id": "E-0128-p19-g7", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797350171, "by": "PI"}
+{"run_id": "E-0128-p20-g0", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797350171, "where": "gs15 aqrl_main GPU 0", "note": "PI: ZebraLogic ZD82r seeds 2,3 (ITEMS=zebra120.json SCORER=zebra)"}
+{"run_id": "E-0128-p20-g0", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:50"}
+{"run_id": "E-0128-p20-g1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797350171, "where": "gs15 aqrl_main GPU 1", "note": "PI: ZebraLogic ZG82r seeds 2,3 (ITEMS=zebra120.json SCORER=zebra)"}
+{"run_id": "E-0128-p20-g1", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:50"}
+{"run_id": "E-0128-p20-g2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797350171, "where": "gs15 aqrl_main GPU 2", "note": "PI: ZebraLogic ZD93r seeds 2,3 (ITEMS=zebra120.json SCORER=zebra)"}
+{"run_id": "E-0128-p20-g2", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:50"}
+{"run_id": "E-0128-p20-g5", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797350171, "where": "gs15 aqrl_main GPU 5", "note": "PI: ZebraLogic ZG93r seeds 2,3 (ITEMS=zebra120.json SCORER=zebra)"}
+{"run_id": "E-0128-p20-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:50"}
+{"run_id": "E-0128-p20-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797350171, "where": "gs15 aqrl_main GPU 7", "note": "PI: ZebraLogic ZF3r seeds 2,3 (ITEMS=zebra120.json SCORER=zebra)"}
+{"run_id": "E-0128-p20-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:50"}

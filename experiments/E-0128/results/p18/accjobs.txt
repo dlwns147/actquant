@@ -1,0 +1,10 @@
+ZD82|J|K3 DK82 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D82.pt 9084000 -|0,1
+ZD93|J|K3 DK93 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt 20004192 -|0,1
+ZG82|J|K3 JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096 -|0,1
+ZG93|J|K3 JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304 -|0,1
+ZF3|F|K3|0,1
+ZSM|J|K3 DK82 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D82.pt 9084000 -|0
+PKG82|J|PK JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096 1792,3072,6144|0,1
+PKG93|J|PK JG20 /SSD/actquant_rloop/E-0136/plans/plan_G20.pt 19998304 1792,3072,6144|0,1
+PKG93b|J|PK JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096 2432,4224,8320|0,1
+PKF|P|0,0,0|0,1
