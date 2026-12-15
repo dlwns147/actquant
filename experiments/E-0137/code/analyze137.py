@@ -26,6 +26,14 @@ for _arm, _row in (('D93', 'K3D93'), ('G93', 'K3G93')):
     if _r.get('resident_check_pass') is not True or not isinstance(_r.get('resident'), dict) or _r['resident'].get('pass') is not True or not _r['resident'].get('resident_layout_sha256'): arena_refuse(f'{_arm}: resident layout check missing or failed')
     if _r.get('calib_tokens') != 2048 or _r.get('calib_tokens_requested') != 2048: arena_refuse(f'{_arm}: calibration tokens {_r.get("calib_tokens")} != 2048')
     if _r.get('kv_slope_linear_check') is not True: arena_refuse(f'{_arm}: KV slope check failed')
+    # launch_3 issue 2: recompute the numbers the gate uses from the measured components and refuse a record whose stored numbers disagree or whose slope is far from the analytic K3 g128 slope (6,656 B/token)
+    _c = _r.get('components')
+    if not isinstance(_c, dict) or _c.get('kv_endpoint_tokens') != [2048, 16384]: arena_refuse(f'{_arm}: measured components / KV endpoint counts missing')
+    try: _a2048 = float(_c['slice_alloc_per_row']) + float(_c['scratch_bytes_per_row']) + float(_c['conv_state_bytes_per_row']) + float(_c['recurrent_fp32_bytes_per_row']); _slope = (float(_c['kv_bytes_at_16384']) - float(_c['kv_bytes_at_2048'])) / (16384 - 2048)
+    except (KeyError, TypeError, ValueError): arena_refuse(f'{_arm}: components incomplete')
+    if abs(_a2048 - float(_r.get('arena_bytes_2048', -1))) > 1 or abs(_slope - float(_r.get('kv_bytes_per_token', -1))) > 1e-6: arena_refuse(f'{_arm}: stored arena_bytes_2048 / kv_bytes_per_token ({_r.get("arena_bytes_2048")}, {_r.get("kv_bytes_per_token")}) != recomputed from components ({_a2048}, {_slope})')
+    if not (0.9 * 6656 <= _slope <= 1.1 * 6656): arena_refuse(f'{_arm}: KV slope {_slope} B/token outside [0.9, 1.1] x 6656 (analytic K3 g128)')
+    if not 1e6 < _a2048 < 2e8: arena_refuse(f'{_arm}: arena at 2,048 tokens {_a2048} implausible')
 MODEL = json.load(open(A.reservation))['model']; EX = S.S118.SCR + S.S118.CONV
 def peakfn(args):
     kv, _, sb = args.split(); fx = int(sb) + EX; s = S.Sched(MODEL, kv, 'X', 1e9, fixed=fx)

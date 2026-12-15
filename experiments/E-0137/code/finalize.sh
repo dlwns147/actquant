@@ -1,7 +1,8 @@
 #!/bin/bash
 # E-0137 finalize = the production path that issues the registered verdict (prereg "Verdict of record": analyze137.py -> results/verdict_record.json; scripts/score.py has no predictions block).
 # Run from the rloop root after all 8 stage-1 jobs ended. Default mode (FIN_MODE=full): pulls pu_*.jsonl from gs15, runs analyze137.py on gs15 (aqrl_main) with the packed arena file (results/smoke/arena.json, measured by arena137.py), writes results/{per_unit.jsonl,
-# verdict_record.json,outputs.jsonl,finalize.done}. Exit codes: 4 = an input file is missing or analyze137.py refused (arena gate, exit 8 inside; no verdict), 7 = verdict files not retrievable, 10-13 = full-mode artifact step failed (10 raw/jobs copy, 11 outputs generator, 12 outputs copy, 13 required output missing; no finalize.done), 5 = verdict 'incomplete' (verdict_record written, no finalize.done), 0 otherwise.
+# verdict_record.json,outputs.jsonl,finalize.done}. Exit codes: 4 = an input file is missing or analyze137.py refused (arena gate, exit 8 inside; no verdict), 7 = verdict files not retrievable, 14 = stale finalize.done not removable, 6 = arena upload failed, 10-13 = full-mode artifact step failed (10 raw/jobs copy, 11 outputs generator, 12 outputs copy, 13 required output missing; no finalize.done), 5 = verdict 'incomplete' (verdict_record written, no finalize.done), 0 otherwise.
+# Full mode first deletes any previous finalize.done (exit 14 if it cannot).
 # FIN_MODE=case|ref (decision_cases.py / smoke reference contrast): same analysis step on other inputs; env FIN_ITEMS FIN_D FIN_G (comma lists relative to gs15 E-0132) FIN_DARGS FIN_GARGS FIN_NSEEDS FIN_ARENA (gs15 path) FIN_OUT (gs15 dir) FIN_LOCAL (local dir).
 P=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0137; CF=/login2-data/leesangjun/.ssh/origin.conf; SSHC="ssh -n -F $CF gs02-gs15"; SC="scp -q -o ControlMaster=no -o ControlPath=none -F $CF"; X=/SSD/actquant_rloop/E-0132; E=/SSD/actquant_rloop/E-0137
 MODE=${FIN_MODE:-full}
@@ -10,6 +11,8 @@ ACC=${FIN_ACC:-acc137}; ET=${FIN_E:-$E}; RES=${FIN_RES:-$P/results}
 if [ $MODE = full ]; then
   FILES(){ for s in s01 s23; do for h in a b; do echo -n "$ACC/pu_$1$s$h.jsonl,"; done; done | sed 's/,$//'; }
   FIN_ITEMS=items/e137_math240.json; FIN_D=$(FILES D93); FIN_G=$(FILES G93); FIN_DARGS="K3 DK93 20004192"; FIN_GARGS="K3 JG20 19998304"; FIN_NSEEDS=4; FIN_ARENA=$ET/arena.json; FIN_OUT=$ET/final; FIN_LOCAL=$RES
+  # launch_3 issue 3: invalidate any previous completion marker before the first fallible step and check the removal
+  rm -f $RES/finalize.done; [ -e $RES/finalize.done ] && { echo "cannot remove stale finalize.done"; exit 14; }
   $SC ${FIN_ARENA_SRC:-$P/results/smoke/arena.json} gs02-gs15:$FIN_ARENA || exit 6
 fi
 mkdir -p $FIN_LOCAL

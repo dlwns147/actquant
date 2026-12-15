@@ -459,3 +459,8 @@
 {"run_id": "E-0128-p22-MX82", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797355619, "where": "gs15 aqrl_main GPU 2", "eta": "2026-12-16T04:00", "note": "PI attribution: mixed KV (KV-only DP, sum widths 48 = K3 bytes) vs uniform K3, SAME state plan (DK93 20 MB / DK82 9 MB), p12 items"}
 {"run_id": "E-0128-p22-MX82r", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797355619, "where": "gs15 aqrl_main GPU 4", "eta": "2026-12-16T04:00", "note": "PI attribution: mixed KV (KV-only DP, sum widths 48 = K3 bytes) vs uniform K3, SAME state plan (DK93 20 MB / DK82 9 MB), p12 items"}
 {"run_id": "E-0128-p22-UM93", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797355619, "where": "gs15 aqrl_main GPU 5", "eta": "2026-12-16T04:00", "note": "PI attribution: mixed KV (KV-only DP, sum widths 48 = K3 bytes) vs uniform K3, SAME state plan (DK93 20 MB / DK82 9 MB), p12 items"}
+{"run_id": "E-0128-p22-MX93", "exp": "E-0128", "event": "end", "status": "done"}
+{"run_id": "E-0128-p22-MX93r", "exp": "E-0128", "event": "end", "status": "done"}
+{"run_id": "E-0128-p22-MX82", "exp": "E-0128", "event": "end", "status": "done"}
+{"run_id": "E-0128-p22-MX82r", "exp": "E-0128", "event": "end", "status": "done"}
+{"run_id": "E-0128-p22-UM93", "exp": "E-0128", "event": "end", "status": "done", "note": "UM93 s0,1 bitwise = D93 (path control); UM93r killed as redundant"}

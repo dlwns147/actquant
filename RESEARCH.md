@@ -8,16 +8,15 @@ Updated: 2026-12-16 00:3x KST (previous: archive/RESEARCH.pre1216_0030.md)
   - D − K3 + GGA+PW-rule state, same bytes: 82 MB +3.5±1.7 / +1.5±1.8 (two item sets, 4 seeds each); 93 MB +4.6±1.7 / +4.4±1.7. State 7 MB +16.2±2.5 (cliff); 12 MB (E-0136 plans) −1.0±1.7.
   - D93 (92 MB) 78.8% = KIVI K3/K4 + fp32 state 79.0% (121-137 MB); second set +0.4±2.3.
   - K4 = K3 at equal state (+2.7±1.9) but K3 + 20 MB state beats K4 + 7 MB state by 36.7±3.4 at equal memory: K3 is the KV floor that frees bytes for state; below ~9 MB state accuracy collapses; K2 KV −13 pt.
-  - Joint per-layer K/V mixing − D: −0.4±1.6 (82), −3.3±1.9 (93); helps only at 72 MB where K3 cannot fit (+7.9±2.9 vs K2 + DP). CONFOUNDED: J93 cut state to 10.9 MB (D93 20 MB) to buy K4; the mixed-vs-uniform KV effect at a fixed state is p22 (running).
+  - Joint per-layer K/V mixing − D: −0.4±1.6 (82), −3.3±1.9 (93); helps only at 72 MB where K3 cannot fit (+7.9±2.9 vs K2 + DP). CONFOUNDED: J93 cut state to 10.9 MB (D93 20 MB) to buy K4. p22 (same state plan, same KV bytes): mixed − uniform K3 = −1.0±1.6 (93), +1.0±1.6 (82): tie; the lever is state bytes, not KV layout.
   - Progressive KV to 2-bit (PM-KVQ style, our J) loses to fixed K3 + GGA state (−5.8±2.6 at 80 MB).
 - p18 (00:5x): D beats PM-KVQ + GGA state by +6.2±2.4 (82 MB) / +11..12 (93 MB); PM-KVQ + fp32 floor 103 MB; ZebraLogic D − K3+GGA +3.4±2.3 / +4.6±3.2, D − KIVI K3 fp32 +1.1±2.7 (2 seeds).
 - ZebraLogic 4 seeds (01:3x): D − G +3.5±1.7 / +2.6±1.9 (cell), D93 = KIVI K3 fp32. Caution: E-0136 A plans at 12/15 MB tie/lose to G (−1.0±1.7, −3.8±1.6): the win is plan-builder/budget dependent (p12 DK plans win at 9 and 20 MB).
 - Engine: E-0126 p11 PASS — packed engine = vLLM accuracy (max 1.3 SE), but only 1.2-1.4x faster for 120-item runs (no refill).
 - Study design (D-126): no eviction / no hard cap, trend curves vs mean peak memory; proxy chunked JSD vs original bf16 teacher; MATH p12 items (fresh120_p12) + p11 fresh120 as second set.
 - Running:
-  - E-0128 p22 (PI, attribution, eta 04:00): mixed KV (KV-only DP, same KV bytes) vs uniform K3 with the SAME state plan (DK93 / DK82), seeds 0-3, gs15 0,1,2,4,5.
   - E-0128 p21 done: D − PM-KVQ+GGA state 4 seeds +6.0±1.7 (82) / +9.4±2.0 (93).
-  - E-0137 (LOCKED 02:0x, Codex author, Sonnet reviews 1-2 + fix check): stage 1 = D93 vs K3 + GGA+PW-rule state (same bytes), 240 new MATH items x 4 seeds, one-sided 95% bound; scope = state-allocation contest at K3, 93 MB. revision 3 relocked (packed-arena memory gate); exec_3 ready (3 launch_2 issues fixed); launch recheck 2 running; launch on gs15 7 first, rest as p22 frees (~04:00).
+  - E-0137 (LOCKED 02:0x, Codex author, Sonnet reviews 1-2 + fix check): stage 1 = D93 vs K3 + GGA+PW-rule state (same bytes), 240 new MATH items x 4 seeds, one-sided 95% bound; scope = state-allocation contest at K3, 93 MB. revision 3 relocked (packed-arena memory gate); exec_4 ready; launch recheck 3 running; then launch on gs15 0,1,2,4,5,7.
 - Next: after p18 -> method-contest prereg for D (fresh MATH + ZebraLogic, PM-KVQ / KIVI / GGA+PW at matched memory, long-input guardrail, D3 serving); state below 9 MB and <75 MB budgets as the joint-split regime.
 - Armed wait: `python3 scripts/watch.py --until 03:25`.
 - Open decisions: none (the 'adaptive split' claim narrows to low memory; report to user with the contest prereg).

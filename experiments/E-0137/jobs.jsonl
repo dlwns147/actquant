@@ -43,3 +43,7 @@
 {"run_id": "E-0137-smoke-fix2b", "status": "done", "rc": 0, "start": 1797354816, "end": 1797355020}
 {"exp": "E-0137", "event": "release", "lanes": "gs15:0, gs15:1, gs15:2, gs15:5, gs15:7", "call": "exec_3", "at": "2026-12-16T02:17"}
 {"run_id": "E-0137-smoke-fix2", "status": "done", "note": "superseded by smoke-fix2b (rerun after arena137 fix)"}
+{"run_id": "E-0137-ref137", "where": "gs15:7", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0137/ref137.log", "end_file": "/SSD/actquant_rloop/E-0137/ref137.log", "cmd": "ref137_run.sh 7 REF137D:old REF137G:old D93ref:new G93ref:new", "code_rev": "71e56305+wt", "status": "running", "host": "gsai-login-2", "eta": "2026-12-16T02:59"}
+{"run_id": "E-0137-ref137", "event": "submitted", "job_id": "docker-exec-aqrl_main"}
+{"exp": "E-0137", "event": "release", "lanes": "gs15:7", "call": "exec_4", "at": "2026-12-16T02:39"}
+{"run_id": "E-0137-ref137", "status": "done", "rc": 0, "start": 1797356043, "end": 1797356363}

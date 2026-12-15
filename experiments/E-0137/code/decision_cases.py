@@ -3,8 +3,8 @@ Synthetic pu rows on the 240 frozen items x 4 seeds (n_in 100, n_gen 8000, no ca
 Cases (expected verdict): a D>G clear -> accept; b D<G clear -> defeat; c equal -> unconfirmed; d gating D peak > 96 (arena +11 MB both arms, ledger args unchanged) -> unconfirmed (memory);
 e gating G peak < D - 3 (G arena -6 MB, ledger unchanged) -> unconfirmed (memory); f a G seed missing for 10 items -> incomplete (exit 5); g D>G but lower bound <= 0 -> unconfirmed; h known answer p .80 vs .60 -> accept, diff within 3 SE of +20;
 i ledger args fail (D state +12 MB) but gating passes -> accept (the ledger is report-only); j whole G arm missing -> finalize exit 4, no verdict; k G arm partial (one of four files... 10 items drop all seeds) -> incomplete;
-l-p arena gate (launch_2 issue 2): l plan sha256 != frozen, m resident check missing, m2 resident check failed, n calibration 1024 tokens, p KV slope check failed -> analyze137.py refuses (exit 4 from finalize.sh, no verdict file);
-o0-o3 FULL mode (launch_2 issue 3) on synthetic 8-file rows in gs15 E-0132/cases137full: o0 all ok -> exit 0 + finalize.done; o1 raw-row copy fails, o2 outputs generator fails, o3 outputs copy fails -> exit 10 / 11 / 12 and NO finalize.done."""
+l-p arena gate (+ q-u launch_3 issue 2: zero slope with flags intact, stored arena != components, consistent zero slope, components missing, slope 2x) (launch_2 issue 2): l plan sha256 != frozen, m resident check missing, m2 resident check failed, n calibration 1024 tokens, p KV slope check failed -> analyze137.py refuses (exit 4 from finalize.sh, no verdict file);
+o0-o3 (+ o4/o5 stale-marker cases, launch_3 issue 3) FULL mode (launch_2 issue 3) on synthetic 8-file rows in gs15 E-0132/cases137full: o0 all ok -> exit 0 + finalize.done; o1 raw-row copy fails, o2 outputs generator fails, o3 outputs copy fails -> exit 10 / 11 / 12 and NO finalize.done."""
 import json, sys, os, subprocess, shutil, numpy as np
 P = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0137'; CF = '/login2-data/leesangjun/.ssh/origin.conf'; out = sys.argv[1]; rd = sys.argv[2] if len(sys.argv) > 2 else 'cases137'
 X = '/SSD/actquant_rloop/E-0132'; os.makedirs(out, exist_ok=True)
@@ -22,9 +22,12 @@ def rows(f, p, drop_seed=0, drop_items=0):
 base = json.load(open(f'{P}/results/smoke/arena.json'))
 MUT = {'l_plan_sha_mismatch': lambda a: a['D93'].__setitem__('plan_sha256', '0' * 64), 'm_resident_check_missing': lambda a: a['G93'].pop('resident_check_pass'),
        'm2_resident_check_failed': lambda a: (a['D93'].__setitem__('resident_check_pass', False), a['D93']['resident'].__setitem__('pass', False)), 'n_calib_1024': lambda a: a['D93'].__setitem__('calib_tokens', 1024),
+       'q_zero_slope_stored_flag_ok': lambda a: a['D93'].__setitem__('kv_bytes_per_token', 0.0), 'r_arena_stored_mismatch': lambda a: a['G93'].__setitem__('arena_bytes_2048', 46000000.0),
+       's_zero_slope_consistent': lambda a: (a['D93']['components'].__setitem__('kv_bytes_at_16384', a['D93']['components']['kv_bytes_at_2048']), a['D93'].__setitem__('kv_bytes_per_token', 0.0)),
+       't_components_missing': lambda a: a['G93'].pop('components'), 'u_slope_double': lambda a: (a['G93']['components'].__setitem__('kv_bytes_at_16384', 2 * a['G93']['components']['kv_bytes_at_16384'] - a['G93']['components']['kv_bytes_at_2048']), a['G93'].__setitem__('kv_bytes_per_token', 2 * 6656.0)),
        'p_kv_slope_fail': lambda a: a['G93'].__setitem__('kv_slope_linear_check', False)}
 def arena(c, dD=0, dG=0):
-    a = json.loads(json.dumps(base)); MUT[c](a) if c in MUT else None; a['D93']['arena_bytes_2048'] += dD; a['G93']['arena_bytes_2048'] += dG; f = f'{out}/arena_{c}.json'; json.dump(a, open(f, 'w')); return f
+    a = json.loads(json.dumps(base)); a['D93']['arena_bytes_2048'] += dD; a['G93']['arena_bytes_2048'] += dG; a['D93']['components']['slice_alloc_per_row'] += dD; a['G93']['components']['slice_alloc_per_row'] += dG; MUT[c](a) if c in MUT else None; f = f'{out}/arena_{c}.json'; json.dump(a, open(f, 'w')); return f
 D0 = 'K3 DK93 20004192'; G0 = 'K3 JG20 19998304'; Dled = 'K3 DK93 32004192'
 # case: (pD, pG, dargs, gargs, dD, dG, drop_seed, drop_items, g_missing, expected verdict, expected exit)
 cases = {'a_accept': (.75, .65, D0, G0, 0, 0, 0, 0, 0, 'accept', 0), 'b_defeat': (.60, .75, D0, G0, 0, 0, 0, 0, 0, 'defeat', 0), 'c_equal': (.70, .70, D0, G0, 0, 0, 0, 0, 0, 'unconfirmed', 0),
@@ -69,6 +72,12 @@ for c, ff, expx in (('o0_full_ok', '', 0), ('o1_rawrow_copy_fails', 'copy', 10),
     r = subprocess.run(['bash', f'{P}/code/finalize.sh'], env=env, capture_output=True, text=True); done = os.path.exists(f'{rd_}/finalize.done')
     res[c] = dict(expected=None, expected_exit=expx, actual=None, exit=r.returncode, finalize_done_exists=done, expected_finalize_done=(expx == 0), outputs_exists=os.path.exists(f'{rd_}/outputs.jsonl'),
                   verdict=(json.load(open(f'{rd_}/verdict_record.json'))['verdict'] if os.path.exists(f'{rd_}/verdict_record.json') else None), pass_=(r.returncode == expx and done == (expx == 0)), stderr_tail=(r.stdout + r.stderr)[-200:])
+# launch_3 issue 3: a previous finalize.done is present and a step fails early -> no marker afterwards (o4 arena upload fails, exit 6; o5 input file missing, exit 4)
+for c, kw, expx in (('o4_stale_marker_arena_upload_fails', dict(FIN_ARENA_SRC=f'{out}/NO_SUCH_ARENA.json'), 6), ('o5_stale_marker_input_missing', dict(FIN_ACC='cases137full_nodir'), 4)):
+    rd_ = f'{out}/fin_{c}'; shutil.rmtree(rd_, ignore_errors=True); os.makedirs(rd_); open(f'{rd_}/finalize.done', 'w').write('STALE from an earlier run\n'); ssh(f'docker exec aqrl_main rm -rf {FE}/final {FE}/outputs.jsonl {FE}/arena.json')
+    env = dict(os.environ, FIN_MODE='full', FIN_ACC=FA, FIN_E=FE, FIN_RES=rd_, FIN_ARENA_SRC=f'{P}/results/smoke/arena.json'); env.update(kw)
+    r = subprocess.run(['bash', f'{P}/code/finalize.sh'], env=env, capture_output=True, text=True); done = os.path.exists(f'{rd_}/finalize.done')
+    res[c] = dict(expected=None, expected_exit=expx, actual=None, exit=r.returncode, finalize_done_exists=done, expected_finalize_done=False, stale_marker_present_before=True, pass_=(r.returncode == expx and not done), stderr_tail=(r.stdout + r.stderr)[-200:])
 res['h_known20']['known_answer_ok'] = abs(res['h_known20']['diff'] - 20) < 3 * 1.2 + 1
 res['all_pass'] = all(v['pass_'] for k, v in res.items() if k != 'all_pass') and res['h_known20']['known_answer_ok']
 json.dump(res, open(f'{out}/decision_cases.json', 'w'), indent=1); print(json.dumps(res, indent=1))

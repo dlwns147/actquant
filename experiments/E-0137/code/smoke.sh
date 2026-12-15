@@ -20,10 +20,11 @@ if [ "$1" = gpu ]; then
   $S "tail -qn 2 $E/smoke_*.log"; [ "$n" -ge 5 ] || { echo "not all ended"; exit 9; }
 elif [ "$1" = check ]; then
   mkdir -p $P/results/smoke; R=$P/results/smoke
-  for r in K3D93 K3G93 K; do $SC gs02-gs15:$E/arena/$r.json $R/arena_$r.json || exit 1; done
+  # (exec_4: the GPU step's remote outputs were cleaned after exec_3; the local copies in results/smoke are the measured ones, pulled only when missing)
+  for r in K3D93 K3G93 K; do [ -s $R/arena_$r.json ] || $SC gs02-gs15:$E/arena/$r.json $R/arena_$r.json || exit 1; done
   python3 $P/code/mkarena.py $R $R/arena.json > $R/arena.out || exit 1; $SC $R/arena.json gs02-gs15:$E/arena_smoke.json
-  $SC gs02-gs15:$X/acc137smoke/pu_D93sm.jsonl gs02-gs15:$X/acc137smoke/pu_G93sm.jsonl gs02-gs15:$X/acc137smoke/D93sm_pm.jsonl gs02-gs15:$X/acc137smoke/G93sm_pm.jsonl $R/
-  $SC gs02-gs15:$X/acc137ref/pu_D93ref.jsonl gs02-gs15:$X/acc137ref/pu_G93ref.jsonl gs02-gs15:$X/acc137ref/D93ref_pm.jsonl gs02-gs15:$X/acc137ref/G93ref_pm.jsonl $R/
+  if [ -s $R/pu_D93sm.jsonl ]; then $S "mkdir -p $X/acc137smoke"; $SC $R/pu_D93sm.jsonl $R/pu_G93sm.jsonl gs02-gs15:$X/acc137smoke/; else $SC gs02-gs15:$X/acc137smoke/pu_D93sm.jsonl gs02-gs15:$X/acc137smoke/pu_G93sm.jsonl gs02-gs15:$X/acc137smoke/D93sm_pm.jsonl gs02-gs15:$X/acc137smoke/G93sm_pm.jsonl $R/; fi
+  $SC gs02-gs15:$X/acc137ref/pu_D93ref.jsonl gs02-gs15:$X/acc137ref/pu_G93ref.jsonl gs02-gs15:$X/acc137ref/D93ref_pm.jsonl gs02-gs15:$X/acc137ref/G93ref_pm.jsonl $R/   # fresh rows of exec_4's reference job (code/ref137_run.sh; ident files refid137/<TAG>.json, p12 side rows acc12/REF137{D,G}_*)
   $SC $P/code/*.py $P/code/*.sh $P/code/*.json gs02-gs15:$E/code/   # (ref_inputs.py / ref_compare.py fixed after the gpu step)
   # reference pairs: input token ids + checkpoint + runtime dtypes on both sides, then the comparison (exit 1 if any pair's inputs differ)
   $S "docker exec aqrl_main bash -c 'source /SSD/actquant_rloop/E-0128/code125/env128a.sh; cd $X; python3 $E/code/ref_inputs.py $E/ref_inputs.json && python3 $E/code/ref_compare.py $E/ref_compare.json $E/ref_inputs.json'" > $R/ref_compare.out 2>&1; echo "ref_compare rc $?"

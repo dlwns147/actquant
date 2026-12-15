@@ -1,7 +1,7 @@
 status: ready
 
-# E-0137 report (stage 1 prepared after fix round 3; no full run started)
-Code hash (inside experiments/E-0137, `find code -type f | sort | xargs sha256sum | sha256sum`): 64e4f6c14bd57f68f851cdd0ebb60b58c29a6b40ebcb01fa0fad4076284d7448. Smoke passed on this code (results/smoke/smoke.md, manifest.md). Launch: `bash experiments/E-0137/code/launch.sh` (after the pre-launch check; stage 1 only), finalize: `bash experiments/E-0137/code/finalize.sh` when all 8 jobs end.
+# E-0137 report (stage 1 prepared after fix round 4 (exec_4); no full run started)
+Code hash (inside experiments/E-0137, `find code -type f | sort | xargs sha256sum | sha256sum`): 3bbe58b70adf0301033a8adefc6fce83a188e44bef897e43c3c4a07c1784a03e. Smoke passed on this code (results/smoke/smoke.md, manifest.md). Launch: `bash experiments/E-0137/code/launch.sh` (after the pre-launch check; stage 1 only), finalize: `bash experiments/E-0137/code/finalize.sh` when all 8 jobs end.
 
 ## Milestones
 - [x] code written (code/: make_items, analyze137, e137acc.sh, accjobs*.txt, launch.sh, finalize.sh, outputs137, decision_cases, smoke.sh, arena137, mkarena, ref_compare)
@@ -28,6 +28,7 @@ Code hash (inside experiments/E-0137, `find code -type f | sort | xargs sha256su
 Smoke rows (cap 1024, 2 items x 1 seed): all four rows hit the cap (value 0), so no accuracy breakdown is informative; per-bin table in results/smoke/verdict_record.json (algebra|1013 = 2-4K, precalculus|631 = 12-16K). Reference rows: both items 2-4K, all correct (see smoke.md table). Outputs: results/smoke/outputs.jsonl (smoke + reference rows).
 
 ## Calls
+- 2026-12-16 · exec_4 · fix round for launch_3 (3 issues). (1) fresh reference: 4 runs on gs15 GPU 7 (~5 min, 0.09 GPU-h; job E-0137-ref137): the unmodified E-0128 p12 worker p12acc.sh (tags REF137D / REF137G appended to E-0128/p12/accjobs.txt, ITEMS=e137_ref2.json, seed 0) and the E-0137 worker rerun (D93ref / G93ref), each wrapped by ref_ident.py pre/post (run-time prompt token-id sha256, checkpoint identity read before and after the run); ref_inputs.py / ref_compare.py bind each side to its own ident file and fail on any inequality. (2) mkarena.py stores the measured components; analyze137.py recomputes arena_2048 and slope, refuses mismatch or slope outside [0.9,1.1] x 6,656; 5 new cases. (3) finalize.sh deletes finalize.done first (exit 14 if not removable); cases o4 / o5. Files changed: experiments/E-0137/code/{ref_ident.py (new), ref137_run.sh (new), ref_inputs.py, ref_compare.py, mkarena.py, analyze137.py, finalize.sh, decision_cases.py, smoke.sh}, results/smoke/*, jobs.jsonl, report.md; outside the folder: gs15 E-0128/p12/accjobs.txt (2 lines appended), gs15 E-0132/{acc12/REF137*, logs12/p12acc_REF137*, refid137/, acc137ref/}.
 - 2026-12-16 · exec_1 · froze 240 items (60/bin, no shortfall), wrote analyzer/worker/launch/finalize, smoked (GPU 0, 1; ~0.01 GPU-h), released GPUs · files: experiments/E-0137/{code/*, results/items, results/smoke, jobs.jsonl, report.md}; on gs15 (outside project): /SSD/actquant_rloop/E-0137/{code,items,accjobs*.txt,ka,smoke}, copies of e137_*.json into /SSD/actquant_rloop/E-0132/items/, dirs E-0132/claims137, logs137, acc137 (worker outputs); no project code edited.
 - 2026-12-16 · exec_2 · fix round for launch_1 (6 issues) on prereg r3: packed-engine arena measurement (3 arms), gating peak + ledger column + dev-to-held-out errors in the analyzer, same-input reference rows (2 items x 2 arms), finalize.sh as the verdict path, 11 decision cases through finalize.sh, bin labels fixed, re-smoke; GPUs gs15 0,1,2,5,7 released (~0.1 GPU-h) · files changed: experiments/E-0137/{code/analyze137.py, finalize.sh, decision_cases.py, smoke.sh; new code/arena137.py, mkarena.py, ref_compare.py, accjobs_ref.txt; removed code/smoke_check.sh; results/smoke/*; jobs.jsonl; report.md}; on gs15 (outside project, all cleaned): /SSD/actquant_rloop/E-0137/code (pushed copies); no project code outside E-0137 edited.
 
@@ -39,6 +40,12 @@ Smoke rows (cap 1024, 2 items x 1 seed): all four rows hit the cap (value 0), so
 - 이슈 3: finalize.sh가 analyze137.py를 실행해 results/verdict_record.json을 쓰고, decision_cases.py 11개 사례가 모두 finalize.sh를 거쳐 기대한 판정과 종료 코드로 통과했습니다. scripts/score.py는 이 prereg에 predictions 블록이 없어 verdict none이며, verdict_record.json이 판정 기록입니다.
 - 이슈 4: launch.sh는 단계 1만 시작합니다(manifest.md에 명시). 단계 2와 보조 팔은 단계 1 이후 별도 실행이며 이번에 새 경로를 추가하지 않았습니다. 이슈 5: 해당 없음. 이슈 6: smoke.md의 구간 표기를 algebra|1013 = 2-4K, precalculus|631 = 12-16K로 바로잡았습니다.
 - known-answer 대조는 +4.583 pt(기대 +4.6)로 통과했습니다. 사용 GPU 약 0.1 GPU-h, 모두 반납했습니다. 전체 실행은 시작하지 않았고 PI의 launch check 후 launch.sh를 실행하면 됩니다.
+
+## 한국어 요약 (fix round exec_4, launch_3 수정 3건)
+- 이슈 1(참조 비교): gs15 GPU 7에서 수정 없는 E-0128 p12 워커(p12acc.sh, 태그 REF137D/REF137G)와 E-0137 워커(D93ref/G93ref)를 새로 실행(약 5분). 각 실행 직전에 프롬프트 토큰 id sha256과 체크포인트 식별자(config/index sha256, shard 크기·mtime)를 런타임에 기록하고 실행 후 다시 읽어 불변을 확인. ref_compare는 양쪽을 각자의 런타임 해시에 묶고 하나라도 다르면 실패. 결과: 4/4 쌍 입력 해시·체크포인트 동일, 토큰 경로까지 동일(n_gen 1263/1112/1613/1007 양쪽 같음).
+- 이슈 2(아레나): arena.json에 측정 성분(slice/scratch/conv/재귀 상태, 2,048·16,384 토큰 KV 바이트)을 저장; analyze137.py가 arena_2048과 기울기를 다시 계산하고, 저장값 불일치 또는 기울기가 6,656 B/token의 [0.9,1.1]배 밖이면 거부(exit 8→finalize 4). 새 케이스 5건(q–u) 모두 의도한 사유로 거부.
+- 이슈 3(finalize.done): full 모드가 첫 실패 가능 단계 전에 이전 finalize.done을 삭제하고 삭제를 확인(exit 14). 케이스 o4(아레나 업로드 실패, exit 6), o5(입력 누락, exit 4): 낡은 마커가 있어도 종료 후 마커 없음.
+- 결정 케이스 27/27 통과, known-answer +4.583 pt 유지. 코드 해시 3bbe58b70adf0301033a8adefc6fce83a188e44bef897e43c3c4a07c1784a03e.
 
 ## 한국어 요약 (fix round exec_3)
 - launch_2의 3개 이슈를 처리했습니다. 이슈 1: 기준 쌍(2문항 x D93/G93)마다 입력 토큰 id의 sha256, 체크포인트(경로, config.json / safetensors index / tokenizer 해시, 샤드 크기), 런타임 dtype(bf16)과 vLLM 버전을 양쪽에서 기록·비교합니다. E-0128 p12 쪽은 입력 해시가 저장되어 있지 않아 같은 프롬프트 생성 코드와 토크나이저로 다시 만들어 비교했고(smoke.md에 명시), 4쌍 모두 입력이 같고 dtype과 모델 경로가 같습니다.
@@ -62,6 +69,7 @@ Unchanged from exec_1: 8 jobs = {D93,G93} x seeds {0,1 | 2,3} x item halves {a,b
 - Root-owned files created in the container block eco_user from deleting them over ssh; cleanup used `docker exec aqrl_main rm`.
 
 ## Cleanup
+exec_4: kept on purpose (cited by smoke.md / ref_compare.json): gs15 E-0132/{acc12/REF137{D,G}_pm.jsonl + pu_, logs12/p12acc_REF137*, refid137/, acc137ref/} and E-0137/{ref137.log, ref_inputs.json, ref_compare.json}; they are deleted when E-0137 closes. Deleted: local code/__pycache__, results/smoke/ref/origin.conf (stray copy of an ssh config from a mistyped scp, removed at once), scratch check.out in the scratchpad; gs15 E-0132/cases137* were recreated by decision_cases.py and are small (<4 MB, same as exec_3, deleted by the next smoke). GPU 7 released.
 exec_3: deleted gs15 E-0132/{cases137, cases137full, cases137full_e, fin137, acc137ref, acc137smoke, claims137/acc137*, items/e137_ref2.json} and E-0137/{arena, smoke_*.log, ref_*.json, arena_smoke.json} (all created by this call or the smoke; a few MB), local code/__pycache__, results/smoke/cases/{D,G}_*.jsonl synthetic inputs. Kept: gs15 E-0137/{code (current, same files as local code/), items, accjobs*.txt, jobs137_gs15.jsonl (holds smoke start/end lines; the full run appends)}, results/smoke/ref/acc_*ref.log (evidence).
 
 exec_2 cleanup:
