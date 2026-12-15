@@ -400,3 +400,12 @@
 {"run_id": "E-0128-p16-g1", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797346241, "by": "PI"}
 {"run_id": "E-0128-p16-g2", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797346241, "by": "PI"}
 {"run_id": "E-0128-p17-g4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797346241, "by": "PI"}
+{"run_id": "E-0128-p18-smoke", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797346403, "where": "gs15 aqrl_main GPU 5", "note": "p18 ZebraLogic smoke 1 item"}
+{"run_id": "E-0128-p18-g1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797346532, "where": "gs15 aqrl_main GPU 1", "note": "p18 ZD82 ZD93"}
+{"run_id": "E-0128-p18-g2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797346532, "where": "gs15 aqrl_main GPU 2", "note": "p18 ZG82 ZG93"}
+{"run_id": "E-0128-p18-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797346532, "where": "gs15 aqrl_main GPU 4", "note": "p18 ZF3"}
+{"run_id": "E-0128-p18-g5", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797346532, "where": "gs15 aqrl_main GPU 5", "note": "p18 PKF PKG82 PKG93 PKG93b"}
+{"run_id": "E-0128-p17-g0", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797347750, "where": "gs15 aqrl_main GPU 0", "note": "PI: D82fr seeds 2,3 on p11 fresh120 items"}
+{"run_id": "E-0128-p17-g0", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T00:40"}
+{"run_id": "E-0128-p17-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797347750, "where": "gs15 aqrl_main GPU 7", "note": "PI: G82fr seeds 2,3 on p11 fresh120 items"}
+{"run_id": "E-0128-p17-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T00:40"}

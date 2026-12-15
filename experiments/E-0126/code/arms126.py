@@ -10,10 +10,12 @@ import os, sys
 R = os.environ.get('RLOOP', '/SSD/actquant_rloop/work/rloop') + '/experiments'
 PD = os.environ.get('E126_PLANDIR', '')        # gs15: /SSD/actquant_rloop/E-0126/plans (copies; the gs15 rloop checkout has no E-0121 results)
 PLANS = dict(S20=f'{R}/E-0121/results/plans/plan_S20.pt', S30=f'{R}/E-0121/results/plans/plan_S30.pt', F32=f'{R}/E-0121/results/plans/plan_F32.pt',
-             J128L16=f'{R}/E-0121/results/anchors/plan_J128L16.pt', J96L8=f'{R}/E-0121/results/anchors/plan_J96L8.pt')
+             J128L16=f'{R}/E-0121/results/anchors/plan_J128L16.pt', J96L8=f'{R}/E-0121/results/anchors/plan_J96L8.pt',
+             A7=f'{R}/E-0136/plans2/plan_A7.pt', G7=f'{R}/E-0136/plans2/plan_G7.pt', A12=f'{R}/E-0136/plans2/plan_A12.pt', G12=f'{R}/E-0136/plans2/plan_G12.pt')   # p11: E-0136 p2 plans (gs15 copies in E126_PLANDIR)
 if PD: PLANS = {k: f'{PD}/' + v.rsplit('/', 1)[1] for k, v in PLANS.items()}
 ROWS = {'S20': ('U4', 'S20'), 'S30': ('U4', 'S30'), 'K3S20': ('U3', 'S20'), 'K3S30': ('U3', 'S30'), 'K2S20': ('U2', 'S20'), 'K3F32': ('U3', 'F32'),
-        'SJ128L16': ('U4', 'J128L16'), 'SJ96L8': ('U4', 'J96L8')}
+        'SJ128L16': ('U4', 'J128L16'), 'SJ96L8': ('U4', 'J96L8'),
+        'K3A7': ('U3', 'A7'), 'K3G7': ('U3', 'G7'), 'K3A12': ('U3', 'A12'), 'K3G12': ('U3', 'G12')}   # p11
 KVJ = dict(J128L16=f'{R}/E-0121/results/anchors/joint121_plans/kv_J128L16.json', J96L8=f'{R}/E-0121/results/anchors/joint121_plans/kv_J96L8.json')
 if PD: KVJ = {k: f'{PD}/' + v.rsplit('/', 1)[1] for k, v in KVJ.items()}
 KROWS = {'JK128L16': ('KH:' + KVJ['J128L16'], 'J128L16'), 'JK96L8': ('KH:' + KVJ['J96L8'], 'J96L8')}

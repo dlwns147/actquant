@@ -1,0 +1,18 @@
+START 1797341563 163f1ef530de GPUS=0
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"arm": "K3A7", "kv": "U3", "state": "S2_GGA_PW", "ntok": 256, "nit": 2, "sec": 199.4285409450531, "calls": 255, "info": {"on": true, "nw": 4, "fq": 0, "fd": 0, "one": 0, "splan": "/SSD/actquant_rloop/E-0126/plans/plan_A7.pt", "s": 1, "rc": 0, "dx": 0, "wp": 0, "nwc": {}, "auto": {"file": "/SSD/actq
+TEXT0 The user wants to find the possible values of $m$ such that the quadratic equation $2x^2 + mx + 8 = 0$ has two distinct real roots.  1.  **Identify the coefficients:**     The quadratic equation is $2x^2 + mx + 8 = 0$.     The coefficients are:     $a = 2$     $b = m$     $c = 8$  2.  **Recall
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"arm": "K3G7", "kv": "U3", "state": "S2_GGA_PW", "ntok": 256, "nit": 2, "sec": 100.64404940605164, "calls": 255, "info": {"on": true, "nw": 4, "fq": 0, "fd": 0, "one": 0, "splan": "/SSD/actquant_rloop/E-0126/plans/plan_G7.pt", "s": 1, "rc": 0, "dx": 0, "wp": 0, "nwc": {}, "auto": {"file": "/SSD/act
+TEXT0 The user wants to find the possible values of $m$ such that the quadratic equation $2x^2 + mx + 8 = 0$ has two distinct real roots.  1.  **Identify the coefficients of the quadratic equation.**     The equation is $2x^2 + mx + 8 = 0$.     Here, $a = 2$, $b = m$, and $c = 8$.  2.  **Determine t
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"arm": "K3A12", "kv": "U3", "state": "S2_GGA_PW", "ntok": 256, "nit": 2, "sec": 165.73694229125977, "calls": 255, "info": {"on": true, "nw": 4, "fq": 0, "fd": 0, "one": 0, "splan": "/SSD/actquant_rloop/E-0126/plans/plan_A12.pt", "s": 1, "rc": 0, "dx": 0, "wp": 0, "nwc": {}, "auto": {"file": "/SSD/a
+TEXT0 The user wants to find the possible values of $m$ such that the quadratic equation $2x^2 + mx + 8 = 0$ has two distinct real roots.  1.  **Identify the coefficients:**     The quadratic equation is in the form $ax^2 + bx + c = 0$.     Comparing $2x^2 + mx + 8 = 0$ with the standard form:     $
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"arm": "K3G12", "kv": "U3", "state": "S2_GGA_PW", "ntok": 256, "nit": 2, "sec": 118.17751955986023, "calls": 255, "info": {"on": true, "nw": 4, "fq": 0, "fd": 0, "one": 0, "splan": "/SSD/actquant_rloop/E-0126/plans/plan_G12.pt", "s": 1, "rc": 0, "dx": 0, "wp": 0, "nwc": {}, "auto": {"file": "/SSD/a
+TEXT0 The user wants to find the possible values of $m$ such that the quadratic equation $2x^2 + mx + 8 = 0$ has two distinct real roots.  1.  **Identify the coefficients:**     The quadratic equation is in the form $ax^2 + bx + c = 0$.     Comparing $2x^2 + mx + 8 = 0$ with the standard form:     $
+EXIT 0 1797342199
