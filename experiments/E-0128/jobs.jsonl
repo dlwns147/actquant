@@ -423,3 +423,6 @@
 {"run_id": "E-0128-p19-g0", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:00"}
 {"run_id": "E-0128-p19-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797348729, "where": "gs15 aqrl_main GPU 7", "note": "PI: G15k3 K3 + 15 MB state, p12 items seeds 0,1"}
 {"run_id": "E-0128-p19-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:00"}
+{"exp": "E-0128", "event": "release", "lanes": [4], "call": "exec_p18", "at": "2026-12-16T00:38:08+09:00"}
+{"run_id": "E-0128-p19-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797349248, "where": "gs15 aqrl_main GPU 4", "note": "PI: A15k3r G15k3r seeds 2,3 (lane released by p18)"}
+{"run_id": "E-0128-p19-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T01:20"}
