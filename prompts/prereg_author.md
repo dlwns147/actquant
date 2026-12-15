@@ -26,7 +26,10 @@ unit-level rows, with the file) and check that the smallest detectable differenc
 kill thresholds; if the records cannot give it, do not guess a bound: name the probe that measures it on development
 units (`Probes needed` line), and the PI runs it before review 1. Fill the decision table (every outcome region ->
 its action; if every reachable outcome leads to the same action, unless the measurement itself is a required deliverable, say
-so and stop: the prereg should not run). Quote
+so and stop: the prereg should not run). Fill `Held fixed`: for each
+setting inherited from an earlier run, a default or a best development cell that could change adoption, cite the
+comparison that varied it or mark it untested; when the charter or a directive (`directives.md`) asks to vary or
+choose it, vary it here or say why this narrower test comes first and which decision it leaves open. Quote
 every open gate objection under `Gate objections` with the body clause or measurement that answers it. Use the
 smallest decisive design with a standard test; no fallback branches.
 

@@ -98,6 +98,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Value gate | both, fresh calls, blind to each other (re-gates resume: `cxr` / `clr`) | Codex gpt-6.3-astra / medium; Claude Opus / medium | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
 | Prereg author | the model whose scout proposed the candidate; otherwise Codex for odd E numbers, Claude for even (step 2) | Codex gpt-6.2-sol / medium; Claude = the PI | the claim, gate lines, records | `experiments/E/prereg.md` (saved by the PI) |
 | Reviewer, fix check | the model that did not author the prereg, read-only | Codex: sol medium (`cxm`), fix check sol low (`cxl`); Claude: Sonnet (`cls`) | a review packet | `experiments/E/review_N.md`, `fixcheck_N.md` |
+| Result reader | `codex exec`, read-only, blind to the PI's notes ("Result reading") | gpt-6.3-astra / medium (`cx`) | the result, its brief, earlier probes, charter, directives | `process/readings/<E>-<pN>/reading.md` |
 | Executor | `claude -p`, a fresh call per brief | three tiers (step 5); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium (`cx`) for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed at the same commit (other setting), other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
@@ -155,6 +156,10 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 **Directives** (`process/directives.md`):
 - Each entry: id, date, scope, the user's words verbatim. Your reading goes on a separate `PI reading:` line; a
   reading that narrows scope beyond the words waits for the user's confirmation, as a decisions row.
+- **A repeated direction is a miss.** When the user repeats a direction or asks why a setting was fixed ("why X?",
+  "I asked for Y"), the earlier one was not carried out: a decisions row (what was done instead, why it slipped),
+  then check every open design, brief and Queue line against it and record in Now which one now answers it (vary
+  the setting, add the arm) or why none can yet; a lesson line in process/memory.md.
 - **One current set.** Every original entry is kept verbatim (id, date, scope, words), Active or Retired.
 - Compare a new directive with every active one. A later instruction replaces only the clauses it explicitly changes;
   unaffected obligations, exceptions and scopes stay: rewrite the old entry's current reading, citing both ids. Move
@@ -170,7 +175,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 - Every role gets its directives whole: `python3 scripts/directives.py <scope>` (scopes PI, exec, audit, scout, gate;
   `all` always included) goes into the executor brief and the scout, gate and audit packets; a reviewer, fix-check,
   launch-check or reader packet gets `python3 scripts/directives.py all > <packet>/directives.md` when the file has
-  entries.
+  entries; so does a Codex author packet (`$D/calls/author/directives.md`).
 
 State lives in these files, never only in the conversation or on one machine. Templates: `templates/`. The project is
 a git repository with a remote (templates/gitignore): everything above is committed except machine state
@@ -220,7 +225,7 @@ state).
 
 | Helper | What it runs |
 |---|---|
-| `cx` / `cxr` | Codex astra medium, read-only (gates, new-code audits): `cx <packet> <out.md> <log>`; `cxr` resumes a thread |
+| `cx` / `cxr` | Codex astra medium, read-only (gates, result readings, new-code audits): `cx <packet> <out.md> <log>`; `cxr` resumes a thread |
 | `cxm` / `cxmr` | Codex sol medium (scouts, prereg author, reviews, other audits, scout repairs) |
 | `cxl` / `cxlr` | Codex sol low, no search (fix, launch and decision checks) |
 | `cxs` | Codex sol low with live search (literature and frontier readers) |
@@ -487,6 +492,33 @@ Codex reviews what the PI chooses next; the PI still decides.
   next decision.
 - Once a week (a Now line), count the disagreements and which side later results supported.
 
+### Result reading
+Codex reads every exploratory result before the PI uses it (user 12-16: probe chains were read by the PI alone, and a
+setting fixed once for convenience became the "best" one without a test that varied it). The PI still decides.
+- When: a First test result, and a probe result the PI is about to use outside a review: to choose or fix a setting,
+  drop an option, start the next design on it, or write a `finding`, candidate, "method in use" or digest line. A fact
+  probe that answers a review issue goes into the next review packet instead (the reviewer reads it). Results that
+  arrive together go in one call. Scored experiments have their audit instead.
+- Model: astra (`cx`), as for gates: the reading fixes what later designs rest on.
+- Packet (blind: never RESEARCH.md, the PI's notes, findings.md):
+```
+R=process/readings/<E>-<pN>; mkdir -p $R/results $R/briefs $R/earlier
+cp $D/results/probes/pN.md $R/results/; cp $D/calls/exec_pN.PROMPT.md $R/briefs/; cp $D/results/probes/p<earlier>.md $R/earlier/
+cp CHARTER.md $R/; python3 scripts/directives.py pi > $R/directives.md
+cp prompts/result_reading.md $R/PROMPT.md; source scripts/kit.sh
+cx "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading" "$PWD/$R/reading.md"
+```
+- While it runs, write your own reading in Now (`reading <E>-<pN>: shows ... / next ...`), then read `reading.md`
+  and compare:
+  - every `fixed_untested` item with `conclusion_rests_on_it: true` and every confounded comparison is either tested
+    in the next design (vary the setting, or the matched comparison) or kept as a named premise in that design's
+    brief with the reason; never carried silently;
+  - `answers_request: narrower` with a quoted directive: the next design answers the user's question, or Now says why
+    the narrower step comes first;
+  - a different `shows` or `next` -> a decisions.jsonl row with both readings and the one you act on.
+- A finding, candidate or "method in use" line cites the reading (`process/readings/<id>`) it agrees with or answers.
+- The next dependent design waits for the reading at most 15 min; work that does not depend on it goes on.
+
 ## One idea, end to end
 
 ### 1. Questions
@@ -751,11 +783,12 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
 | **First test** | the cheapest contrast from both gates' `design` lines, every rival or comparator they named as a control arm | 2 GPU-h on one lane by default, up to 8 GPU-h when both gates price it so, spread over lanes so it returns within the Cycle | the brief's go / retire / in-between result (below) |
 
 - **The First test brief** (the author writes it from both gates' `design` lines): the contrast, its control arms, its
-  cost, and before any run three results: go on, retire, and in between (default for in between: stop with the
+  cost, a `Held fixed:` line (as in templates/prereg.md), and before any run three results: go on, retire, and in between (default for in between: stop with the
   `finding` line; the question and the new fact go to the next batch's leads). It runs as an exploratory probe
   (`ex $E pN sonnet <cap>`): no design review, no lock; every comparison and the units looked at are recorded.
 - Either result is applied at once and reused wherever the same assumptions hold.
-- Its result is applied as the brief said, never a second probe of the same contrast:
+- Its result is applied as the brief said (which of go / retire / in between it is: after its Result reading), never
+  a second probe of the same contrast:
   - retire -> closed with its result and `finding` line;
   - in between -> what the brief said;
   - go -> a provisional claim (`- Design route: <batch> K<n>` in claim and prereg) and a confirmatory prereg on
@@ -852,7 +885,8 @@ python3 scripts/literature.py slice --areas "<comparator and rival paper ids / n
 - Codex author: the PI writes `$D/gate.md` (the claim, both gates' shown / open / design lines, every open objection),
   then `python scripts/packet.py $D/calls/author $D/gate.md $D/related.md templates/prereg.md CHARTER.md
   process/frontier.md process/theses.md experiments/index.md <records the claim cites>`, `sed "s/{E}/$E/g"
-  prompts/prereg_author.md > $D/calls/author/PROMPT.md`, `cxm "$PWD/$D/calls/author" "$PWD/$D/calls/author_0.md"
+  prompts/prereg_author.md > $D/calls/author/PROMPT.md`, `python3 scripts/directives.py all >
+  $D/calls/author/directives.md`, `cxm "$PWD/$D/calls/author" "$PWD/$D/calls/author_0.md"
   "$PWD/$D/calls/author_0.jsonl"`; save the ```prereg block verbatim as `$D/prereg.md` and fill only `Where` and the
   claim link.
 - Codex revisions continue that thread: copy `review_N.md` (and any new `results/probes/pN.md`) into
@@ -920,14 +954,16 @@ tests, exploratory probes).
 - A review issue or your own doubt that turns on a measurable fact (eligible units, whether a needed tier /
   combination exists and how many, a stored dtype, time or memory per unit, a quantity that may be empty or constant)
   is probed, not argued over rounds: `ex $E pN sonnet 3` (brief in `calls/exec_pN.PROMPT.md`: the executor prompt,
-  built as in step 5, plus the facts and how to measure each, development units only).
+  built as in step 5, plus the facts and how to measure each, development units only; a probe that compares
+  settings or methods adds a `Held fixed:` line as in templates/prereg.md).
 - **One probe call carries every open fact** of the experiment: collect what the review, the design and your own
   doubts leave open, and give each fact its follow-up per possible answer ("if fewer than N units, also count ...;
   if the dtype is X, also measure ..."), so an answer does not need another call. Before another `pN` of the same
   experiment, name in the brief the new fact and the earlier probe file that does not answer it. No cap on probes:
   a needed fact is always measured; a chain of one-fact calls is what this avoids (each costs an executor start and
   a PI wake).
-- It writes `results/probes/pN.md`; the PI checks the receipt and that file (no file = the probe failed). The next
+- It writes `results/probes/pN.md`; the PI checks the receipt and that file (no file = the probe failed), and starts
+  its Result reading (below) before the result moves the plan. The next
   review round (or fix check) starts only with that file in its packet: never resubmit with the measurement promised
   or argued.
 - **Exploratory results.** Record every exploratory comparison, the failed ones and the units looked at included. A

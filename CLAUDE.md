@@ -18,6 +18,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   a batch only for missing ideas (PROCESS.md "When to run a batch").
 - PROCESS.md: before a step, `grep -n '^###' PROCESS.md`, then read that whole sub-section.
 - Language: files in English; replies to the user in Korean, in plain words.
+- Probe / First test results get a Codex Result reading before they move the plan.
 - Other roles never see this file; briefs carry directives, site facts.
 - A session started from a PROMPT file is not the PI; it follows that prompt.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
@@ -56,6 +57,6 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with run_in_background (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: b15474d
+- Kit: bb03733
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

@@ -809,3 +809,15 @@ finding: 같은 메모리에서 KV:상태 바이트 비의 최선값은 **길이
 
 ### 산출물
 `code/{cal_p18.py, ana_p18.py}`, `results/p18cal.json`, `results/p18/{accjobs.txt, acc18/(pu_*.jsonl, *_pm.jsonl), acc_p18.md}`. gs15: `p12/accjobs.txt`에 Z* · PK* 줄 추가, `p12/p12acc.sh`(모드 P, SCORER), `E-0132/items/{zebra120.json, zebra_smoke1.json}`, `E-0132/acc12/{Z*, PK*}`. 모든 GPU 작업은 `docker exec aqrl_main`, 해제 줄은 `jobs.jsonl`에 기록.
+
+
+## probe p24 — 상태 단위 비용을 KV와 똑같이(chunked-128 JSD) 120 trace로 재고, 그 한 점수로 joint DP (2026-12-16)
+
+**상태 (12-16, exec_p24 1차): `running` — 단위 529칸 측정이 gs15 GPU 0·1·2·4·5에서 도는 중이고(run id `E-0128-p24u-s00` … `s11`), 결정론 점검(0a)은 끝났습니다. 비용·DP·정확도(단계 2–5)는 측정이 끝난 뒤 이어서 합니다.**
+
+- 교사: 이전 호출이 시작한 `p24/teacher_orig120.pt`는 완성본입니다(로드됨, 120 trace · 993,276행 · 순서가 `traces118p6.json`과 같음, 만든 프로세스는 이미 끝남). 그대로 씁니다.
+- 단계 1: trace 120개 전부 유지. fresh120_p12, E-0132 items(fresh120 · zebra120 · e137_* · smoke), E-0137 items와 겹치는 trace 0개. (`pilot118.json`은 이 trace들을 뽑은 풀 자체라 120개 모두 겹치지만 벤치 항목이 아니므로 제외 기준으로 쓰지 않았습니다. 문자 그대로 적용하면 전부 빠집니다.)
+- **0a 결정론: 하네스에는 실행 간 잡음이 없습니다.** 같은 120 trace의 U_base를 한 프로세스에서 3번(GPU 0) + 새 프로세스 1번(GPU 1) 돌렸고 JSD · NLL · top1 배열이 **비트 단위로 같습니다**(최대 차이 0.0; last512 3.312162e-05, whole 6.049043e-05). 고칠 것이 없고 시간 비용도 없습니다(칸당 46 s). 따라서 0b "U_base ≥ 3회 평균"은 한 번의 base와 같고 제거할 공통 모드 편향은 0입니다.
+- 해석(PI 분석 수정): p9의 "바닥"은 하네스 잡음이 아니라, 결정론적이지만 카오스적인 반응의 trace 간 쌍체 산포입니다(상태에 작은 섭동만 줘도 이후 bf16 반올림이 달라져 trace별 효과가 임의 부호로 바닥 크기만큼 나옴). 그래서 base를 여러 번 재는 것은 도움이 안 되고, trace 수를 늘려 SE를 줄이는 것(40 → 120, 약 1.7배)과 2 SE 판정이 남은 수단입니다. 16/8/6비트 상태 그룹이 120 trace에서 풀리는지는 단계 2 결과로 판단합니다(미완).
+- 코드(gs15와 로컬 `code/`): `strided24.py`, `p24units.sh`, `mkwin24.py`(p9 칸에서 `units_win.npz`를 정확히 재현함을 확인), `mkjoint24.py`(α = 1, 상태 96그룹 + KV 16단위, KV와 같은 구간 가중 · 단조 보정 · 0 하한; p9 비용으로만 스모크, p24 plan은 아직 없음), `ana24.py`. 자세한 대기 목록과 명령은 `results/probes/p24.md`.
+- 한계: 비용 · 가법성 · DP · 정확도 모두 아직 없음. GPU 사용 ≈ 0.4 GPU-h(결정론 4칸) + 진행 중인 529칸 ≈ 6.8 GPU-h 예상, 예산 20 GPU-h 안.

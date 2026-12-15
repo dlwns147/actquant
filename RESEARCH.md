@@ -15,11 +15,14 @@ Updated: 2026-12-16 00:3x KST (previous: archive/RESEARCH.pre1216_0030.md)
 - Engine: E-0126 p11 PASS — packed engine = vLLM accuracy (max 1.3 SE), but only 1.2-1.4x faster for 120-item runs (no refill).
 - Study design (D-126): no eviction / no hard cap, trend curves vs mean peak memory; proxy chunked JSD vs original bf16 teacher; MATH p12 items (fresh120_p12) + p11 fresh120 as second set.
 - CAUTION (03:1x, p23): at K3, G accuracy vs state bytes is non-monotone (72.3 / 77.1 / 76.2 / 74.2 at 9 / 12 / 15 / 20 MB) while D is ~flat (75.8 / 77.3 / 75.8 / 78.8); D − G at 12 / 15 MB = +0.2±1.5 / −0.4±1.9. D's wins sit on G's dips; vs the best G at <= equal memory D93 is ~+1.7 (noise). E-0137 (D93 vs G20) held: comparator to be revised before data.
+- p25 (03:4x): unit JSD costs are resolved with a W16 student (SE 4-8x smaller, all positive), not with the W4 student (first-order random-sign response); harness deterministic. Unit costs for every joint DP = W16 student vs original bf16 teacher, same rule for KV and state.
 - Running:
+  - E-0128 p24b (exec): one-score unit costs (W16 student, bf16 teacher, 120 traces) -> joint DP J24 / DJ at 82, 93 MB -> accuracy vs D, G (gs15 0,1,2,4,5).
+  - Reading process/readings/E-0128-k3chain (cx) on the K3 premise chain.
   - E-0128 p21 done: D − PM-KVQ+GGA state 4 seeds +6.0±1.7 (82) / +9.4±2.0 (93).
   - E-0137 (LOCKED 02:0x, Codex author, Sonnet reviews 1-2 + fix check): stage 1 = D93 vs K3 + GGA+PW-rule state (same bytes), 240 new MATH items x 4 seeds, one-sided 95% bound; scope = state-allocation contest at K3, 93 MB. revision 3 relocked (packed-arena memory gate); exec_4 ready; launch recheck 3 running; then launch on gs15 0,1,2,4,5,7.
 - Next: after p18 -> method-contest prereg for D (fresh MATH + ZebraLogic, PM-KVQ / KIVI / GGA+PW at matched memory, long-input guardrail, D3 serving); state below 9 MB and <75 MB budgets as the joint-split regime.
-- Armed wait: `python3 scripts/watch.py --until 03:25`.
+- Armed wait: `python3 scripts/watch.py --until 04:25`.
 - Open decisions: none (the 'adaptive split' claim narrows to low memory; report to user with the contest prereg).
 
 ## Standing

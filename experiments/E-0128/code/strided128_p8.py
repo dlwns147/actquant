@@ -375,7 +375,7 @@ def run(cell, stride):
         ok = all(int((H['cnt'][i, :Ls[i]] != 1).sum()) == 0 for i in range(nT)); assert ok, 'teacher rows not all written once'
         base_ = [0]
         for i in range(nT): base_.append(base_[-1] + Ls[i])
-        torch.save(dict(ids=[t['id'] for t in TS], base=base_, top_ids=torch.cat([x.cpu() for x in T_IDS]), top_lp=torch.cat([x.cpu() for x in T_LP]), K=K, src=a.model, note='D-123/D-124 chunked stride-%d forward, original bf16 model' % stride), a.dump_teacher)
+        torch.save(dict(ids=[t['id'] for t in TS], base=base_, top_ids=torch.cat([x.cpu() for x in T_IDS]), top_lp=torch.cat([x.cpu() for x in T_LP]), K=K, src=a.model, note='D-123/D-124 chunked stride-%d forward, model=%s' % (stride, a.model)), a.dump_teacher)
         print('[strided128-p8] teacher written', a.dump_teacher, flush=True); return
     os.makedirs(a.out, exist_ok=True); json.dump(info, open(f'{a.out}/{tg}.json', 'w'))
     if a.keep: np.savez(f'{a.out}/{tg}.npz', jsd=jsd, nll=nll, top1=t1)
