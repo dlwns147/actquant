@@ -267,7 +267,7 @@ state).
   - a call ends; a run ends or leaves the queue without an end line;
   - a call's streamed output (`ex`, `cx` logs; never a json receipt) or a run's log stops changing (stalled: 20 / 30
     min; runs of an experiment whose executor is alive are left to it);
-  - a lane of ours stays idle (10 min);
+  - a lane of ours stays idle (10 min), or an executor releases lanes while it still runs (`release` line);
   - the wait time ends ("wait ended, no event": the GPU checker and a re-arm, not the hourly check, which only its
     scheduled prompt starts).
   Events close together wake once: 2 min after the first, or up to 10 min while every event so far is an ended call
@@ -335,7 +335,8 @@ in one call:
 - **Storage**: `bash process/site_cleanup.sh` when the project has one (our temporary files, caches, copies of closed
   experiments on other servers, task-only downloads); the freed space in the check line. Storage over 90% of a disk or
   quota is handled before anything else is started.
-- **Kit and spend**: `python scripts/issue.py list`; `git -C <template clone> pull && python3 <template
+- **Kit and spend**: `python scripts/issue.py list`; a kit rule that slowed the work since the last check (idle
+  lanes, waiting work) -> `issue.py report` ("Problems with the kit itself"); `git -C <template clone> pull && python3 <template
   clone>/scripts/install_hook.py --no-push-only` (user notification settings off, applied without a restart) -> newer
   than `Kit:`? follow the clone's UPGRADING.md ("Keeping up with the kit"). `python scripts/history.py`: it also prints
   the model spend of the last 24 h from scripts/cost.py (Claude calls by role, the PI session's own spend, Codex fresh
@@ -389,9 +390,19 @@ in one call:
   Now says what resumes it. A paused experiment is open: cleanup never touches its copies or results.
 
 ### GPU lanes: ready buffer, where GPU work runs, the idle order
-**Ready buffer.** Keep several preregs written ahead (about one per lane of ours) and run their reviews in parallel,
-never one after another, so a lane that frees takes a locked experiment at once. When to scout for more: "When to run
-a batch" (step 1).
+**Ready buffer.** Keep GPU work ready ahead, about one item per lane of ours (dedicated lanes plus shared slots), so
+a lane that frees takes work at once instead of waiting hours for scout -> gate -> brief -> code:
+- gated First tests and qualified PARK checks (step 1) whose code is written and smoked by an executor call ahead of
+  time: the call stops at `ready` with the launch command in its report and starts nothing (its brief says "prepare
+  only; no launch"); these need no review or lock, so they are the main stock;
+- preregs written ahead, their reviews run in parallel, never one after another, up to the lock and launch check.
+Each item is listed in RESEARCH.md Queue with its priority letter (idle order), GPUs it needs and launch command. A
+freed or released lane takes the highest one at once (recheck in Now that its question is still open); then the
+buffer is refilled. When to scout for more: "When to run a batch" (step 1).
+
+**Released lanes.** An executor releases a lane as soon as its last run on it in that call ends (a `release` line in
+jobs.jsonl, prompts/executor.md rule 6); watch.py wakes on it while the executor still runs. A released lane is free:
+fill it from the ready buffer; it is never kept or `--ok`ed for the executor that released it.
 
 **Where GPU work runs**: two kinds of compute, used at the same time.
 - **Dedicated** (servers or GPUs held for us: ssh servers, local GPUs) is used first: a ready run goes to a free
@@ -1202,7 +1213,11 @@ Nobody updates a project for you; the template only publishes.
 - `watch.py --lanes` prints `KIT BEHIND` on every wake until this is done.
 
 ## Problems with the kit itself
-Report every kit gap, at once: a kit file that misbehaves, and any helper script, workaround or standing rule you are
-about to add because the kit lacks it:
+Report every kit gap, at once: a kit file that misbehaves; any helper script, workaround or standing rule you are
+about to add because the kit lacks it; and any bottleneck a kit rule, prompt or script puts on the research (GPUs
+idle or work waiting because of how the kit sequences steps, holds lanes, gathers wakes or routes calls; calls or
+rounds the kit requires that add nothing; a check that blocks valid work). A bottleneck report names the rule or
+file, the time or GPU-hours lost with evidence (run ids, timestamps) and the smallest fix; the hourly check asks
+each time whether a kit rule slowed the work since the last check:
 `python scripts/issue.py report "title" --body-file f.md` with what happened, the evidence and the smallest fix; then
 work around it locally. The template session answers with `fixed`; adopt it, then `python scripts/issue.py done <id>`.

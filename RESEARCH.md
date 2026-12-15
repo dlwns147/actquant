@@ -11,11 +11,12 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 - E-0128 p10 (18:4x): joint J wins on JSD only at low memory (8K/80 MB +0.17e-3), ties >= 96 MB; accuracy does not confirm (8K/96 +3.8±2.5, 8K/80 −2.1; 2K plans −13 pt because outputs run ~9K tokens, past the plan's design length).
 - Running:
   - E-0128 p12: static joint plan (K/V per layer {4,3,2} + our per-head state, sized for real length) and K3 + our DP state vs K3 + GGA+PW state / KIVI K3 at 72/80/96 MB peak (gs15 1,4,5,7).
+  - E-0126 p11: engine vs vLLM paired accuracy equivalence on K3 + A/G state plans at 7/12 MB (move accuracy runs to the 6K tok/s engine?) (gs15 0,2,7).
   - E-0136 p3: confirm our DP state vs GGA+PW rule on fresh MATH (7/9.09/12 MB) + ZebraLogic (7/12 MB), trace-overlap check (gs15 0).
 - E-0128 p9 (17:3x): joint length schedule wins only at low memory (2K/40 MB +30, 4K/60 MB +22 pt; 8K/90 MB −2.1); PM-KVQ progressive KV better at higher memory; state unit costs mostly noise (65-86% within 2 SE); old bug hit no accuracy cell.
 - E-0136 p1 (12-15 16:3x): state-only, 9.09 MB, same codec: our E-0118 DP head allocation beats GGA+PW's own rule (JSD ~6 SE lower, +3.8±2.2 pt); DP on re-measured costs (A2) loses −14.6 -> cost measurement matters; 20/30 MB all tie.
 - D3 (packed engine): S20 6,008 / K2S5 6,858 / JK128L16 6,471 tok/s (2 repeats) >= 6,000; K3-LS20 5.0K (fp32 slab halves batch). GPU 7 = speed lane.
-- Armed wait: `python3 scripts/watch.py --until 20:30`.
+- Armed wait: `python3 scripts/watch.py --until 21:00`.
 - Open decisions: none.
 
 ## Standing

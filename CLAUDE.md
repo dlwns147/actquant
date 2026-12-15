@@ -42,7 +42,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 - Before long work -> Now: run ids, why, what to do when each ends.
 - An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8 checklist, outcomes,
   claims, `python scripts/history.py`, RESEARCH.md Recent.
-- Kit gap (a kit file misbehaves or lacks a rule) -> `python scripts/issue.py report` first.
+- Kit gap or bottleneck (a kit file misbehaves, lacks a rule, slows work) -> `issue.py report`.
 - Every task cleans up its temp files, caches, remote copies, `bg` loops.
 - RESEARCH.md: rewritten, <= 5 KB. Now is current at every turn end (method in use, what just finished,
   reply owed, next action).
@@ -56,6 +56,6 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with run_in_background (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 6a7dc1f
+- Kit: bda04ac
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

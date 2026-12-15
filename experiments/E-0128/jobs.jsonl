@@ -323,3 +323,5 @@
 {"run_id": "E-0128-p11acc-P66", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 1, 0.30 h, results/p11/acc11/"}
 {"run_id": "E-0128-p11acc-KF4", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 4, 0.20 h, results/p11/acc11/"}
 {"run_id": "E-0128-p11acc-KF2", "exp": "E-0128", "event": "end", "status": "done", "note": "p11 fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 5, 0.72 h, results/p11/acc11/"}
+{"run_id": "E-0128-p12acc", "exp": "E-0128", "event": "start", "status": "running", "note": "p12 accuracy: 11 arms x seeds 0,1 on fresh120_p12 (new items), workers on gs15 GPU 1,4,5 (aqrl_main, each 0 MiB at launch); per-arm start/end in E-0132/jobs12_gs15.jsonl; smoke SMK (2 items, JOINT82) ok"}
+{"run_id": "E-0128-p12acc", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:00"}

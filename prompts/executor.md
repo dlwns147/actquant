@@ -22,6 +22,8 @@ finalize, `ready`, the prereg's units and budget) do not apply, and what other r
 status, the Cleanup list) goes into `results/probes/pN.md`; stay within the brief's development units, resources and
 cap, with the least code. Write `results/probes/pN.md`: what was measured, the numbers, how, and a "Cleanup" list as
 in rule 16. Never run evaluation units. Two kinds of brief:
+- a **prepare-only** brief ("prepare only; no launch"): write and smoke the code, put the exact launch command(s),
+  GPUs needed and expected time under "Launch" in `results/probes/pN.md`, and start nothing on GPUs beyond the smoke;
 - a **fact probe** names its facts (a count, a dtype, a cost) and the follow-up for each possible answer: measure
   each, and its follow-up when the answer calls for it; report no result on the question;
 - a **First test** names a contrast with its control arms: run exactly those arms on the named development units and
@@ -58,7 +60,10 @@ End `pN.md` with `status: probed` (or `failed` and why).
      "eta": ..., "why": ...}`; the last eta counts.
 6. **Use only the GPUs the PI assigned** in the prereg's `Where` line or your brief (`CUDA_VISIBLE_DEVICES`), or let
    SLURM allocate. Never take another GPU because it looks idle; before starting on one, check with `watch.py --lanes`
-   that it is ours and idle.
+   that it is ours and idle. When the last run you planned on an assigned GPU (or shared slot) in this call has ended,
+   release it at once, before your analysis: append `{"exp": "{E}", "event": "release", "lanes": "<host:gpu, ...>",
+   "call": "<this call id>", "at": "<local ISO time>"}` to experiments/{E}/jobs.jsonl; never use a released GPU again
+   in this call.
 7. **Every job records its own end.** Its log starts and ends with stamps, it appends its result line to the
    experiment's jobs.jsonl when it ends, and it exits with the workload's own code:
    `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/{E}/jobs.jsonl; exit $rc' > <log> 2>&1`

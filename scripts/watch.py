@@ -20,6 +20,7 @@ Wakes (prints `WAKE <time> <what>` lines and exits 0) when:
     wake: the wake comes on the last end, a failed or unknown end, and is listed as "recorded without waking");
   - an end line appears in jobs.jsonl during the wait (written by the job itself) with failed / unknown / killed, or
     the experiment's last open run gets one                                                    -> read the log / finalize;
+  - an executor releases lanes (a `release` line in jobs.jsonl) while it still runs                -> fill them;
   - a call's streamed output (*.jsonl: `ex` stream-json, `cx --json` logs; a plain json receipt is written only at the
     end and is never judged) or a running job's log has not changed for stall_min / job_stall_min -> stalled;
   - runs of an experiment whose executor call is still alive are left to that executor (its stream shows if it is stuck);
@@ -369,6 +370,19 @@ def snapshot(cfg) -> dict:
         if last and not any(x.get("status") in (None, "running", "launched") for x in last.values()) \
                 and any(recent(x) for x in last.values()):
             c[f"ended:exp {exp}"] = f"all runs of {exp} have end lines -> finalize / read the results"
+    for f in sorted(glob.glob("experiments/*/jobs.jsonl")):  # lanes an executor released while it still runs
+        if f.split("/")[1] in closed:
+            continue
+        for x in jsonl(f):
+            if x.get("event") == "release" and x.get("lanes"):
+                try:
+                    old = time.time() - dt.datetime.fromisoformat(str(x.get("at"))).timestamp() > 6 * 3600
+                except ValueError:
+                    old = False
+                if not old:
+                    c[f"released:{f.split('/')[1]} {x.get('call', '')} {x['lanes']}"] = (
+                        f"lanes {x['lanes']} released by {f.split('/')[1]} {x.get('call', '')} -> fill from the ready "
+                        f"buffer (PROCESS.md 'GPU lanes')")
     for pid, m in strays(known).items():
         c[f"stray:{pid}"] = f"unregistered process {pid} ({m}) -> start helpers with `bg` (kit.sh) or end it"
     try:
@@ -985,7 +999,7 @@ def main(argv=None) -> int:
           "check comes only from its scheduled prompt")
     print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
     print("\n".join(f"- ended: {m}" for m in REAPED))
-    print("\n".join(f"- still: {v}" for k, v in pend.items() if not k.startswith("ended:")) or "- nothing pending")
+    print("\n".join(f"- still: {v}" for k, v in pend.items() if not k.startswith(("ended:", "released:"))) or "- nothing pending")
     return 0
 
 
