@@ -67,7 +67,11 @@ End `pN.md` with `status: probed` (or `failed` and why).
 7. **Every job records its own end.** Its log starts and ends with stamps, it appends its result line to the
    experiment's jobs.jsonl when it ends, and it exits with the workload's own code:
    `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/{E}/jobs.jsonl; exit $rc' > <log> 2>&1`
-   (in an sbatch script: the same lines around the command). A job on a server that cannot see the project folder
+   (in an sbatch script: the same lines around the command). Where the brief's `Job scratch:` line names one (a disk
+   local to the compute node), a queued job writes its scheduler output, logs, outputs and caches there, never
+   repeatedly to the project's network disk; on exit (a `trap ... EXIT`, so a failure copies too) it copies the log
+   and only the results the prereg needs to `experiments/{E}/results/`, removes its scratch folder, and still appends
+   its end line to jobs.jsonl as above (the launch line's `log` names the copied log). A job on a server that cannot see the project folder
    leaves only the log stamps: its launch line names `"end_file": "<abs path of that log on the server>"` (one file
    per run, never a glob), which watch.py reads to write the end line.
 

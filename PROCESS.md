@@ -417,6 +417,10 @@ fill it from the ready buffer; it is never kept or `--ok`ed for the executor tha
   the dedicated lanes. A queue slot of ours with no job queued or running is an idle lane (`--lanes` prints
   `idle shared:<queue> (k of N)`). A run that has waited in the queue longer than it would take on a dedicated lane soon to
   free may move there (cancel the queued job first, one end line).
+- **Job scratch.** When the site block names `Job scratch:` (a compute-node local disk), queued jobs write logs,
+  outputs and caches there and copy only the log and needed results into the project at exit (prompts/executor.md
+  rule 7); a job that writes to the shared network disk all through its run loads the login node for everyone.
+  Its end comes from the queue (squeue / sacct), not from the log.
 
 **Eligibility.** An idle lane is never an accepted state, and filling it never means filler.
 - "Keep the GPUs busy" (from the user or this rule) asks for **more important questions taken through the process**
@@ -1011,6 +1015,7 @@ Three tiers by importance; the brief's line `Executor: sonnet-low | sonnet | opu
   traceback. Unknown items are written "unknown" (the executor finds them), never left out.
 ```
 { sed "s/{E}/$E/g" prompts/executor.md; echo; echo "## Site notes"; python3 scripts/sites.py notes;
+  echo "## Job scratch: $(python3 scripts/sites.py get 'Job scratch' || true)";
   echo "## Charter limits"; awk '/^## /{f=(tolower($0) ~ /scope|weak|resource|limit/)} f' CHARTER.md;
   echo "## Directives for executors"; python3 scripts/directives.py exec;
   echo "## GPUs: <assigned>"; echo "## This call"; echo "Start from: <closest working code; entry command + expected output; smoke test; files to read / change; fix round: status line, failed command, traceback end>"; } > $D/calls/exec_1.PROMPT.md

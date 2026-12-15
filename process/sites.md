@@ -18,6 +18,7 @@ facts here; research state stays in the other files. -->
   vLLM 0.35 runs on Slurm (12-14, user "이미지를 새로만들면되잖아"): tools/slurm/vllm_job.sbatch = image actquant:tf5-gs15 + the gs15 venv copied to
   /data-store1/.../actquant_rloop/venvs/vllm (mounted at the gs15 path; `import vllm` verified in that image on gs15), plus work/e108_code and
   models/q35_4b_w4awqclipstd_bf16; gs15 env*v.sh run unchanged. Smoke jobs 1773112 (RTXPro6000, queue est. start 12-15 17:21), 1773141 (H200), 1773142 (B200-ZT) pending.
+- Job scratch: /local-data/user-data/leesangjun/job_<job id> on each compute node (cluster admin notice 12-16): Slurm jobs write logs, outputs and caches there (`#SBATCH --output=/local-data/user-data/%u/job_%j/slurm/%x_%j.out`, example /shared-data/example/sbatch_example.sh) and copy only the log and needed results back at exit (trap EXIT). gs15 runs are unaffected.
 - Assets: /data-store1/leesangjun/SSD/SJ/actquant_rloop/<E> (files > 50 MB); images /data-store1/leesangjun/images (tf5:
   actquant_tf5_261208.tar); gs15 /SSD/actquant_rloop
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template (pull with GIT_SSH_COMMAND="ssh -i ~/.ssh/sj_key_2 -o IdentitiesOnly=yes")

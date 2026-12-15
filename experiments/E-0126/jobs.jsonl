@@ -510,3 +510,4 @@
 {"exp": "E-0126", "event": "release", "lanes": "gs15 GPU 0, 7 (2 unused)", "call": "exec_p11", "at": "2026-12-16T00:11:59+09:00"}
 {"run_id": "E-0126-p11-w0", "exp": "E-0126", "event": "end", "status": "done", "rc": 0, "t": 1797348729, "by": "PI (exec_p11 answer: 17 jobs ok)"}
 {"run_id": "E-0126-p11-w7", "exp": "E-0126", "event": "end", "status": "done", "rc": 0, "t": 1797348729, "by": "PI (exec_p11 answer: 17 jobs ok)"}
+{"run_id": "E-0126-p11-t1", "exp": "E-0126", "event": "end", "status": "done", "rc": 0, "t": 1797352308, "by": "PI (exec_p11 answer: all jobs ok)"}
