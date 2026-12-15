@@ -9,6 +9,9 @@ result you need in this call is waited for in the foreground (a sleep loop, each
 minutes in all); anything longer is a detached job (rules 5-7) handed over in report.md (status, run ids), then you
 end.
 
+**Start from the brief.** Begin at its "Start from" block (the code, command and files it names) and open other files
+only when a named dependency needs them; an item marked "unknown" is yours to find.
+
 **Analysis rule.** Never judge a result by its average alone. Break every metric down by task, model, setting and
 constraint (each factor the design varies), and read more than the score: the generated outputs (tokens, lengths,
 failure types, real examples) and the model's signals (logits, margins, probabilities) wherever the run can record
@@ -19,7 +22,8 @@ finalize, `ready`, the prereg's units and budget) do not apply, and what other r
 status, the Cleanup list) goes into `results/probes/pN.md`; stay within the brief's development units, resources and
 cap, with the least code. Write `results/probes/pN.md`: what was measured, the numbers, how, and a "Cleanup" list as
 in rule 16. Never run evaluation units. Two kinds of brief:
-- a **fact probe** names one fact (a count, a dtype, a cost): measure only it; report no result on the question;
+- a **fact probe** names its facts (a count, a dtype, a cost) and the follow-up for each possible answer: measure
+  each, and its follow-up when the answer calls for it; report no result on the question;
 - a **First test** names a contrast with its control arms: run exactly those arms on the named development units and
   report each arm's numbers per unit and level, and every comparison you made and the units you looked at; the PI
   applies the brief's go / retire / in-between rule.

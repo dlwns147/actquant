@@ -1,5 +1,11 @@
 # Findings digests (newest first)
 
+## 2026-12-15 19:2x
+Where the project stands: on a hybrid 4B model whose per-request memory is split between the attention cache and the recurrent state, the state side now has a clear win; the claim that re-splitting the whole budget by memory and answer length beats fixed recipes is not yet shown.
+
+- Does our per-head choice of state bit widths beat the published method's own choice (GGA+PW), with the same state compressor, the same bytes, and an uncompressed attention cache? At 6-9 MB of state per request, ours stays much closer to the original model's outputs (divergence lower by 7 to 16 standard errors), and on 120 math problems run twice it scores +18.3 ± 3.4 points at 7 MB (± is one paired standard error, so this is about five standard errors). At 12 MB the outputs are equally close but accuracy differs by +5.8 ± 2.1 points, which the divergence does not explain and may be noise. Re-measuring costs per group of eight heads gave mostly noise, so per-head measurement is what makes it work. Changes: the state allocation is a contribution on its own; it is being re-tested on new problems and a logic-puzzle task. Moderately sure (one item set, not yet reviewed). [E-0136 p2]
+- Does a combined method (cache precision lowered step by step as the answer grows, plus our state allocation, with the split chosen per memory and length) beat the best fixed recipe at equal memory? On output divergence it wins only at low memory (8K tokens, 80 MB) and ties above 96 MB. On accuracy it does not win: +3.8 ± 2.5 points at 96 MB (not significant), −2.1 ± 2.9 at 80 MB, and −13 to −14 points for plans sized for 2K-token answers, because real answers run about 9K tokens and those plans fell to 2-bit cache. Changes: the test was mis-sized; it is being rerun with plans sized for the real answer length and memory matched at its actual peak. Not yet a result. [E-0128 p10]
+
 ## 2026-12-15 16:3x
 Where the project stands: we are testing whether splitting one memory budget between the attention cache and the recurrent state, and re-splitting it by budget and answer length, beats fixed published recipes on a hybrid 4B model. Today's first clean win is on the state side.
 

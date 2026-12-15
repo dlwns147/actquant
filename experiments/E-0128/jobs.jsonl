@@ -286,3 +286,29 @@
 {"run_id": "E-0128-p10acc-C_C", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 7, results/p10/acc10/pu_C_C.jsonl"}
 {"run_id": "E-0128-p10acc-D_J", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 4, results/p10/acc10/pu_D_J.jsonl"}
 {"run_id": "E-0128-p10acc-D_C", "exp": "E-0128", "event": "end", "status": "done", "note": "fresh120 x seeds 0,1 uncapped; rc 0, gs15 GPU 4, results/p10/acc10/pu_D_C.jsonl"}
+{"run_id": "E-0128-p11acc-J66", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 1 (queue J66 P66 KF2); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-P66", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 1 (queue J66 P66 KF2); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-KF2", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 1 (queue J66 P66 KF2); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-J80", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 2 (queue J80 P80 KF3); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-P80", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 2 (queue J80 P80 KF3); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-KF3", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 2 (queue J80 P80 KF3); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-J96", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 4 (queue J96 P96 KF4); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-P96", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 4 (queue J96 P96 KF4); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-KF4", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 4 (queue J96 P96 KF4); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-K3G9", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 5 (queue K3G9); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p11acc-K3G20", "exp": "E-0128", "event": "launch", "note": "p11 fresh120 x seeds 0,1 uncapped; gs15 aqrl_main GPU 7 (queue K3G20); code11/p11acc.sh run131.py; results acc11/", "t": 1797328438}
+{"run_id": "E-0128-p10acc-gpu4", "exp": "E-0128", "event": "end", "rc": 0, "t": 1797330718, "note": "p10 accuracy finished (exec_p10 answer: all 8 jobs rc 0); closed by PI"}
+{"run_id": "E-0128-p10acc-C", "exp": "E-0128", "event": "end", "rc": 0, "t": 1797330718, "note": "p10 accuracy finished (exec_p10 answer: all 8 jobs rc 0); closed by PI"}
+{"run_id": "E-0128-p11acc-J66", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-P66", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-KF2", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-J80", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-P80", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-KF3", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-J96", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-P96", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-KF4", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-K3G9", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p11acc-K3G20", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:30"}
+{"run_id": "E-0128-p10acc-gpu4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0128-p10acc-C", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}

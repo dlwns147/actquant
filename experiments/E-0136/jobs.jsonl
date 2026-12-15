@@ -45,3 +45,20 @@
 {"run_id": "E-0136-p2-acc-A6_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797326947, "start": 1797326155, "gpu": 0}
 {"run_id": "E-0136-p2-acc-G7_unc_k1", "exp": "E-0136", "event": "started", "t": 1797327007, "gpu": 0}
 {"run_id": "E-0136-p2-acc-G7_unc_k1", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797327722, "start": 1797327007, "gpu": 0}
+{"run_id": "E-0136-p3", "exp": "E-0136", "event": "launch", "t": 1797328378, "gpus": [0,1,2,4,5], "jobs": 20, "note": "p3 A vs G fresh120b MATH 7/9.09/12 MB x2 seeds + zebra120 7/12 MB x2 seeds; per-job lines in jobs136_gs15.jsonl (gs15 /SSD/actquant_rloop/E-0136)"}
+{"run_id": "E-0136-p2-launch", "exp": "E-0136", "event": "end", "rc": 0, "t": 1797330718, "note": "p2 finished (exec_p2 answer: all 12 acc + jsd rc 0); closed by PI"}
+{"run_id": "E-0136-p3", "exp": "E-0136", "event": "eta", "eta": "2026-12-15T21:00"}
+{"run_id": "E-0136-p2-launch", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "p2-jsd", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-G6_unc_k0", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-A7_unc_k0", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-A6_unc_k0", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-G12_unc_k0", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-A12_unc_k0", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-G7_unc_k0", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-A7_unc_k1", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-G6_unc_k1", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-A6_unc_k1", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-G12_unc_k1", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-A12_unc_k1", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}
+{"run_id": "E-0136-p2-acc-G7_unc_k1", "exp": "E-0136", "event": "end", "status": "done", "rc": 0, "t": 1797330744, "by": "PI check (status from end line)"}

@@ -30,7 +30,9 @@ Helpers started with `bg` (scripts/kit.sh, process/helpers.txt) are ended here w
 An end or stall that already holds when the wait starts wakes at once: handle it (read the result and remove the
 call's line from calls_running.txt, write the run's end line, end a stalled process) or pass --ok with a substring of
 the condition once its reason is written in RESEARCH.md Now. Defaults: kit.json "watch": {"stall_min": 20,
-"job_stall_min": 30, "idle_min": 10, "gather_s": 120} (events within gather_s of the first one wake together). --now prints the current conditions and exits.
+"job_stall_min": 30, "idle_min": 10, "gather_s": 120, "calm_gather_s": 600} (events within gather_s of the first one wake
+together; when every event so far is an ended call, up to calm_gather_s: failures, runs, stalls and lanes keep gather_s).
+A wake prints, under its WAKE lines, the end of each ended call's answer and the lanes the probe reports now. --now prints the current conditions and exits.
 """
 import argparse
 import datetime as dt
@@ -45,7 +47,7 @@ import sys
 import time
 from pathlib import Path
 
-CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 10, "gather_s": 120}
+CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 10, "gather_s": 120, "calm_gather_s": 600}
 
 
 def jsonl(p):
@@ -825,6 +827,49 @@ def lanes() -> int:
     return 0
 
 
+def answer_tail(out: str, n: int = 12, width: int = 1500) -> str:
+    """The end of a call's answer, so a wake carries what the PI would read next: the `result` of a Claude stream /
+    receipt, Codex's last agent message, else the file's last lines. '' when nothing is there. Decides nothing."""
+    try:
+        t = open(out, encoding="utf-8", errors="replace").read()
+    except (OSError, TypeError):
+        return ""
+    r, err = "", False
+    if out.endswith((".jsonl", ".json")):
+        for ln in (t.splitlines() if out.endswith(".jsonl") else [t]):
+            try:
+                x = json.loads(ln)
+            except ValueError:
+                continue
+            if not isinstance(x, dict):
+                continue
+            if x.get("type") == "result":
+                r, err = str(x.get("result") or ""), bool(x.get("is_error"))
+            it = x.get("item") or {}
+            if isinstance(it, dict) and it.get("type") == "agent_message" and it.get("text"):
+                r = str(it["text"])
+    else:
+        r = t
+    lines = [ln for ln in r.strip().splitlines() if ln.strip()][-n:]
+    txt = "\n".join(lines)[-width:]
+    return ("(is_error) " if err else "") + txt
+
+
+def wake_facts(keys_msgs, cur: dict) -> list:
+    """Lines printed under the WAKE lines: each ended call's answer end, then the lanes the probe reports now."""
+    out = []
+    for k, m in keys_msgs:
+        if k.startswith("end:call "):
+            mm = re.search(r"-> read (\S+\.(?:jsonl|json|md|txt))", m)
+            tail = answer_tail(mm.group(1)) if mm else ""
+            if tail:
+                out.append(f"--- {k[9:]} answer (end):\n" + "\n".join("  " + ln for ln in tail.splitlines()))
+    idle = [v for k, v in cur.items() if k.startswith("idle:")]
+    out.append("--- lanes now: " + ("; ".join(idle[:8]) if idle else "no idle lane reported by the probe"))
+    out.append("(act on these facts; fetch only what is missing; batch independent commands; re-arm)")
+    return out
+
+
 def settle_ends(msgs: dict) -> dict:
     """Ends that need no PI turn: a local / Slurm run that ended cleanly while other runs of its experiment still run.
     Their end lines are written now (reconcile), so the record is complete; the PI wakes on the experiment's last end,
@@ -871,6 +916,7 @@ def main(argv=None) -> int:
         return lanes()
     cfg = {**CFG, **(json.loads(Path("kit.json").read_text()).get("watch", {}) if Path("kit.json").exists() else {})}
     cfg["gather_s"] = float(os.environ.get("KIT_WATCH_GATHER_S", cfg["gather_s"]))   # tests set 0
+    cfg["calm_gather_s"] = float(os.environ.get("KIT_WATCH_GATHER_S", cfg["calm_gather_s"]))
     stamp = lambda: dt.datetime.now().strftime("%H:%M")
     blanket = [s for s in a.ok if s.strip().lower().rstrip(":") in ("idle", "idle lane", "idle lanes", "shared", "gs")]
     if blanket:                                         # 12-14: `--ok idle` silenced every idle lane for hours
@@ -899,11 +945,12 @@ def main(argv=None) -> int:
         return 0
     base = settle_ends(base)
     first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k])) for k in base}
-    now = [base[k] for k, v in first.items() if v]
+    now = [(k, base[k]) for k, v in first.items() if v]
     if now:
-        print("\n".join(f"WAKE {stamp()} {m}" for m in now))
+        print("\n".join(f"WAKE {stamp()} {m}" for _, m in now))
+        print("\n".join(wake_facts(now, base)))
         return 0
-    seen_idle, got, gather_end = {}, [], None
+    seen_idle, got, gather_end, t_first = {}, [], None, None
     while time.time() < deadline or got:
         time.sleep(max(1, min(a.poll, (gather_end or deadline) - time.time())))
         cur = settle_ends(snapshot(cfg))
@@ -914,19 +961,22 @@ def main(argv=None) -> int:
             if k.startswith("idle:"):
                 seen_idle.setdefault(k, time.time())
                 if time.time() - seen_idle[k] >= cfg["idle_min"] * 60:
-                    wake.append(f"{m} for {cfg['idle_min']}+ min -> fill it (PROCESS.md idle order)")
+                    wake.append((k, f"{m} for {cfg['idle_min']}+ min -> fill it (PROCESS.md idle order)"))
             elif k not in base:
-                wake.append(m)
+                wake.append((k, m))
         seen_idle = {k: t for k, t in seen_idle.items() if k in cur}
-        for m in wake:                                  # 12-15: events close together wake the PI once (gather_s)
-            if m not in got:
-                got.append(m)
-        if got and gather_end is None:
-            gather_end = min(deadline, time.time() + cfg["gather_s"])
+        for km in wake:                                 # 12-15: events close together wake the PI once (gather_s)
+            if km[1] not in [m for _, m in got]:
+                got.append(km)
+        if got:                                         # only ended calls so far: gather up to calm_gather_s;
+            t_first = t_first or time.time()           # a failure, run end, stall or lane keeps gather_s
+            calm = all(k.startswith("end:call ") for k, _ in got)
+            gather_end = min(deadline, t_first + (cfg["calm_gather_s"] if calm else cfg["gather_s"]))
         if got and time.time() >= gather_end:
-            wake = got
-            pend = [v for k, v in cur.items() if k.startswith(("end:", "stall:", "away:")) and v not in wake and not ok(k, v)]
-            print("\n".join(f"WAKE {stamp()} {m}" for m in wake + pend))
+            pend = [(k, v) for k, v in cur.items() if k.startswith(("end:", "stall:", "away:")) and v not in [m for _, m in got]
+                    and not ok(k, v)]
+            print("\n".join(f"WAKE {stamp()} {m}" for _, m in got + pend))
+            print("\n".join(wake_facts(got + pend, cur)))
             print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
             return 0
     pend = snapshot(cfg)

@@ -14,7 +14,7 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 - E-0128 p9 (17:3x): joint length schedule wins only at low memory (2K/40 MB +30, 4K/60 MB +22 pt; 8K/90 MB −2.1); PM-KVQ progressive KV better at higher memory; state unit costs mostly noise (65-86% within 2 SE); old bug hit no accuracy cell.
 - E-0136 p1 (12-15 16:3x): state-only, 9.09 MB, same codec: our E-0118 DP head allocation beats GGA+PW's own rule (JSD ~6 SE lower, +3.8±2.2 pt); DP on re-measured costs (A2) loses −14.6 -> cost measurement matters; 20/30 MB all tie.
 - D3 (packed engine): S20 6,008 / K2S5 6,858 / JK128L16 6,471 tok/s (2 repeats) >= 6,000; K3-LS20 5.0K (fp32 slab halves batch). GPU 7 = speed lane.
-- Armed wait: `python3 scripts/watch.py --until 19:09`.
+- Armed wait: `python3 scripts/watch.py --until 19:45`.
 - Open decisions: none.
 
 ## Standing
@@ -24,7 +24,6 @@ Updated: 2026-12-15 15:3x KST (previous: archive/RESEARCH.pre1215_1530.md)
 ## Queue
 - After E-0128 p9 / E-0136: if the joint schedule beats the best fixed family at matched memory on JSD and accuracy -> method-contest prereg (fresh MATH + ZebraLogic, long-input guardrail, D3 serving); else decision row for the user.
 - Closed today (no adoption): λ picks (E-0124), DP static pick (E-0128 p3h, now under bug audit), front ladder (p4), late switch K3-LS20 (E-0132 p3 fresh NO GO), write-merge (C-0166), compact GDN state (E-0134), eviction rule (E-0135 ceiling).
-- Process debt: process/directives.md Active 4.2 KB (cap 3 KB).
 
 ## Recent
 - 12-15 user D-117..D-125: joint only, K/V separate, adaptive vs fixed split, chunked proxy, original teacher, no eviction, state-allocation contest. Kit -> 5fc83ee.

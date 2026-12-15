@@ -270,7 +270,10 @@ state).
   - a lane of ours stays idle (10 min);
   - the wait time ends ("wait ended, no event": the GPU checker and a re-arm, not the hourly check, which only its
     scheduled prompt starts).
-  kit.json `"watch"` changes the minutes.
+  Events close together wake once: 2 min after the first, or up to 10 min while every event so far is an ended call
+  (a failure, run end, stall or idle lane keeps 2 min). kit.json `"watch"` changes the minutes (`gather_s`,
+  `calm_gather_s`). Under the WAKE lines it prints the end of each ended call's answer and the lanes the probe reports
+  now.
 - An end or stall that already holds when the wait starts wakes at once: handle it, or pass `--ok "<text>"` (a piece
   of the printed line, never a blanket word such as `idle`) once its reason is in Now. An explained idle or stall stays
   `--ok` until the dependency Now names for it changes.
@@ -283,11 +286,13 @@ state).
 
 ### On every wake
 1. Read the hook / RESEARCH.md Now. What to read: a continuing session's ordinary wake reads only Now, the WAKE lines
-   and the result section of each changed id (a report's verdict lines, a call's answer block); the full Resume is for
+   and the facts printed under them (each ended call's answer end, the lanes now); fetch only what they leave open
+   (a report's verdict lines, a probe file), all in one Bash call; the full Resume is for
    a session start, a compaction or missing state. A wake whose conditions are all already explained in Now (`--ok`),
    with nothing else changed, is one short turn: the GPU checker, re-arm, end; no re-reading of records.
 2. **Run the GPU checker**: `python3 scripts/watch.py --lanes`, its idle / busy line in Now (idle lanes first),
-   whatever the wake is about, and again before ending any wake. A project with GPUs and no probe (`NO GPU PROBE`)
+   once per wake, before re-arming (the wake's own "lanes now" line serves until then; with that line missing, run it
+   first too). A project with GPUs and no probe (`NO GPU PROBE`)
    writes process/site_status.<site>.sh (or process/site_status.sh) before anything else; "no idle lane" is never assumed without this output.
 3. **Handle in this wake**, never at a later check, what the wake is about when it is a failure, a stall, a freed lane
    or a completion other work waits on:
@@ -895,7 +900,13 @@ tests, exploratory probes).
 - A review issue or your own doubt that turns on a measurable fact (eligible units, whether a needed tier /
   combination exists and how many, a stored dtype, time or memory per unit, a quantity that may be empty or constant)
   is probed, not argued over rounds: `ex $E pN sonnet 3` (brief in `calls/exec_pN.PROMPT.md`: the executor prompt,
-  built as in step 5, plus the one fact and how to measure it, development units only).
+  built as in step 5, plus the facts and how to measure each, development units only).
+- **One probe call carries every open fact** of the experiment: collect what the review, the design and your own
+  doubts leave open, and give each fact its follow-up per possible answer ("if fewer than N units, also count ...;
+  if the dtype is X, also measure ..."), so an answer does not need another call. Before another `pN` of the same
+  experiment, name in the brief the new fact and the earlier probe file that does not answer it. No cap on probes:
+  a needed fact is always measured; a chain of one-fact calls is what this avoids (each costs an executor start and
+  a PI wake).
 - It writes `results/probes/pN.md`; the PI checks the receipt and that file (no file = the probe failed). The next
   review round (or fix check) starts only with that file in its packet: never resubmit with the measurement promised
   or argued.
@@ -977,14 +988,16 @@ Three tiers by importance; the brief's line `Executor: sonnet-low | sonnet | opu
 `ex` runs Sonnet unless the brief's Opus line starts with one of these three reasons.
 
 ### Step 5: Write the brief and start the executor
-- The brief is the executor prompt plus what this call needs. Point it at exact files instead of letting it search:
-  name the files to read or change (prereg lines, code paths, the helper that failed); for a fix round quote the
-  previous report's status line and the failing step.
+- The brief is the executor prompt plus what this call needs. Point it at exact files instead of letting it search;
+  its "This call" section has a **Start from** block: the closest working code to start from (path, function), the
+  entry command and its expected output, the smoke test that applies, the files to read or change (prereg lines,
+  helpers); for a fix round the previous report's status line, the failed command and the last lines of its
+  traceback. Unknown items are written "unknown" (the executor finds them), never left out.
 ```
 { sed "s/{E}/$E/g" prompts/executor.md; echo; echo "## Site notes"; python3 scripts/sites.py notes;
   echo "## Charter limits"; awk '/^## /{f=(tolower($0) ~ /scope|weak|resource|limit/)} f' CHARTER.md;
   echo "## Directives for executors"; python3 scripts/directives.py exec;
-  echo "## GPUs: <assigned>"; echo "## This call"; echo "<files to read / change; for a fix round: previous status line and failing step>"; } > $D/calls/exec_1.PROMPT.md
+  echo "## GPUs: <assigned>"; echo "## This call"; echo "Start from: <closest working code; entry command + expected output; smoke test; files to read / change; fix round: status line, failed command, traceback end>"; } > $D/calls/exec_1.PROMPT.md
 source scripts/kit.sh; ex $E 1 sonnet 10      # background, streams to calls/exec_1.jsonl, registered for the wait
 ```
 - When it ends: `cresult $D/calls/exec_N.jsonl /dev/null` (exit 1 = an error or a budget stop: record it in Now) and
