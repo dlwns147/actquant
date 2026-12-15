@@ -332,3 +332,7 @@
 {"run_id": "E-0128-p12r-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:45"}
 {"run_id": "E-0128-p12r-g5", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797336439, "where": "gs15 aqrl_main GPU 5", "note": "PI: p12 replication seeds 2,3 on fresh120_p12 (D82r G82r / D93r G93r / F3r) via /SSD/actquant_rloop/E-0128/p12/p12acc.sh; per-tag lines in /SSD/actquant_rloop/E-0132/jobs12_gs15.jsonl"}
 {"run_id": "E-0128-p12r-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T21:45"}
+{"run_id": "E-0128-p12r-g0", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797337036, "where": "gs15 aqrl_main GPU 0", "note": "PI: p12 replication seeds 2,3 (J82r J93r) via /SSD/actquant_rloop/E-0128/p12/p12acc.sh"}
+{"run_id": "E-0128-p12r-g0", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:00"}
+{"run_id": "E-0128-p12r-g2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797337036, "where": "gs15 aqrl_main GPU 2", "note": "PI: p12 replication seeds 2,3 (J72r D72r) via /SSD/actquant_rloop/E-0128/p12/p12acc.sh"}
+{"run_id": "E-0128-p12r-g2", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:00"}
