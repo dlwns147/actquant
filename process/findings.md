@@ -80,3 +80,6 @@ Where the project stands: we are trying to show that, on a hybrid model (Qwen3.5
 
 ## 12-16 06:4x digest
 For an outsider: we pick how many bits each piece of the model's runtime memory (KV cache, recurrent state) gets. A plan built from one measured score for every piece now ties our earlier best plan at 82-93 MB and beats a 2-bit-KV plan at 72 MB by ~5 points of MATH accuracy. But twice the state part of that plan lost ~4 points to an older gradient-based state plan at the same bytes, even though both damage the next-token distribution equally on short text. Our guess: state errors grow over long answers, and short-text scores do not see that. More seeds are running; the next test measures the same score late in long answers.
+
+## 12-16 07:3x digest
+For an outsider: a state plan built from short-text damage scores lost ~4 points to an older gradient-based plan, but the two also differ in granularity (groups of 8 heads vs single heads), so the cause is not yet known. Running now: (A) does the best split of memory between KV cache and recurrent state change with answer length, on 240 fresh MATH items; (B) does damage measured on the model's own generated answers rank state plans the way accuracy does. One process slip: an exploratory run briefly used the held-out item set of a pre-registered test; those items are now dev items and that test will redraw.

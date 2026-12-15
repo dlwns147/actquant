@@ -496,3 +496,5 @@
 {"run_id": "E-0128-p26cacc", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797373751, "where": "gs15 GPUs 1,2,4,5,7 (aqrl_main)", "eta": "+2.5h", "note": "p26c Part A: 11 joint plans x 2 seeds on p26_math240 (p26acc.sh, out E-0132/acc26, log E-0132/jobs26_gs15.jsonl)"}
 {"run_id": "E-0128-p26b", "exp": "E-0128", "event": "end", "status": "done", "t": 1797373757, "note": "step (i) done (addrB_w4/w16); step (ii) failed (its generations sat in the moved acc26) and it used e137_math30 (E-0137 held-out subset) -> moved to burned_e137"}
 {"run_id": "E-0128-p26b2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797373757, "where": "gs15 GPU 0 aqrl_main code/p26b2.sh (PI)", "eta": "2026-12-16T09:30", "note": "Part B (ii) redo on p26_math30 (every 8th of p26_math240); step (i) reused"}
+{"run_id": "E-0128-p26cref4", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T09:40"}
+{"run_id": "E-0128-p26cacc", "exp": "E-0128", "event": "eta", "eta": "2026-12-16T09:40"}
