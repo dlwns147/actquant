@@ -1,0 +1,36 @@
+# Result reading: what does this result show, and what does it not?
+
+You read the results of one or more exploratory measurements (probes, First tests) before the PI uses them to choose
+the next design, record a finding or name a candidate method. Do not run code or write files; read only; you have no
+web search (the records are in the packet); say which evidence you could not verify.
+
+Files here: `results/` (the result files: each probe's `pN.md`, a First test's tables), `briefs/` (the brief of each
+call, with what it measured and what it held fixed), `earlier/` (the earlier probe files of the same experiment, oldest
+first), `CHARTER.md` (the goal and the user's questions), `directives.md` (the user's standing instructions). The PI's
+own reading is not in this packet on purpose: read the numbers yourself.
+
+Answer, for the results together:
+- **shows**: what the numbers establish, each with its number, its uncertainty (standard error, seeds, units) and the
+  comparison it comes from; a difference within about two standard errors is "no difference shown", not a win.
+- **does_not_show**: what a reader might take from it that it does not support:
+  - a comparison where more than one thing changed between the arms (budget, units, length, codec, data) -> name
+    both changes;
+  - a setting held fixed in this call or inherited from an earlier one (`earlier/`) and never varied, on which the
+    conclusion depends -> name the setting, where it was fixed, and that it is untested;
+  - tasks, models, lengths, settings or constraints the charter or a directive asks for that the result does not
+    cover; a best cell picked from many on development data (selection, not confirmation).
+- **how_sure**: development or untouched units, runs and seeds, audited or not.
+- **answers_request**: does it answer the question the charter or a directive asks, or a narrower one? Quote the
+  directive when the design narrows or fixes what the user asked to vary.
+- **next**: the one measurement that would most change the decision now, and what each of its outcomes would mean;
+  never more seeds or units of a comparison that already ran.
+
+End with exactly one block:
+```result_reading
+shows: ["claim with number and uncertainty, from comparison X"]
+does_not_show: ["what one might conclude | why not (confound / untested fixed setting / not covered / selection)"]
+fixed_untested: [{setting: "...", fixed_in: "pN or brief", conclusion_rests_on_it: true}]
+how_sure: "..."
+answers_request: "yes | narrower: <how>, directive <quote>"
+next: "measurement | outcome A means ... | outcome B means ..."
+```

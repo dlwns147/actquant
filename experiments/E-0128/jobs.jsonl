@@ -486,3 +486,4 @@
 {"run_id": "E-0128-p24accx-part", "exp": "E-0128", "event": "end", "status": "done", "t": 1797370443, "note": "JW82x, D82x done (seeds 4,5): 6-seed JW82 78.6 vs D82 77.5 +1.1±1.4; DW82x still running GPU 5"}
 {"run_id": "E-0128-p24accy", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797370443, "where": "gs15 GPU 0 (JW72x), GPU 1 (J72x)", "eta": "2026-12-16T07:40", "note": "PI: seeds 4,5 for JSD-cost vs gradient-cost state at the same KV plan, 72 MB"}
 {"run_id": "E-0128-p24accx", "exp": "E-0128", "event": "end", "status": "done", "t": 1797371266, "note": "6 seeds: DW82 73.6 vs D82 77.5 -3.9±1.5; JW82 - DW82 +5.0±1.5"}
+{"run_id": "E-0128-p24accy", "exp": "E-0128", "event": "end", "status": "done", "t": 1797372132, "note": "6 seeds: JW72 67.5 vs J72 71.5 -4.0±1.6 (same KV, same state bytes)"}
