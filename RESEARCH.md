@@ -6,12 +6,9 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
 - Method in use: none adopted for D1. Strongest measured cells (dev probes, unreviewed): head-mixed state S20/S30 (+9..+15 pt vs PK at 96-160 MB); uniform KIVI K3 g128 + fp32 state (+18.3 @96, +9.2 @128, +1.7 @160 vs PK).
 - Search line (D-103/104/106): ONE search, no lambda, no per-cap search; PoC = 2-D MCKP DP over (KV B/tok, state B) -> one front, caps/lengths = lookups. NSGA deferred (helper stopped).
 - Running:
-  - E-0128 p3e: DP picks' accuracy (4 picks x 3 seeds) + same-path (E-0125 fast path) comparison cells K3-fp32/K3-S20/K3-S30/PK at 96/128/160/192 MB -> PoC decision (~09:00).
-  - E-0128 p3f: p3c fact probe (closed-form propagation costs vs measured v1 unit costs) + propagation-aware DP (D-107) -> changed picks to p3e.
-  - E-0128 p2u strided JSD fidelity: gs15 GPU 2 chain (5 runs, ~10:30; Slurm jobs cancelled) -> then analysis call (ana_p2s.py, verdict which stride).
-  - E-0126 p6 (GPU 7): D3 serving tok/s with continuous admission; attention split-K (late-window 6.6->28 ms/step), refill, chunked prefill, sampler sync, qpack, S20 codec kernel (E-0130: 0.39 of roofline).
-  - E-0122 cells (GPU 2,4, drive122j; ~08:00).
-- Just finished: E-0128 p3b (v1 costs, DP front 97K pts, additivity rho 0.998, DP >= 22/29 measured plans). E-0130 (K1) in between -> kernel work. E-0126 p5: late drop = attention kernel. Batch 0145 closed 0 adopted. E-0124 p2 — lambda=4 knapsack picks lose to the best static cell at every cap (96 -2.8, 128 -2.5, 160 -7.5) -> closed as data. E-0131 (K2) retired: state writes are deterministic in every schedule. E-0129 p1 motivation (KV overtakes state with length; state sensitivity heavy-tailed; best cell moves with cap/length; separable scores nearly lossless). Findings digest: process/findings.md.
+  - E-0132 p2: K3-LS20 (late switch) row at 96/128 MB on the p3h path (gs15 GPU 0/1/4/5) + eviction loss c from records + E-0128 p2u analysis when its GPU-2 chain ends (~10:30) -> K2 step 2 (~12:00).
+  - E-0126 p8 (GPU 7): new state-codec and attention kernels for D3 6,000 tok/s serving (~12:00).
+- Just finished: E-0128 p3h DP PoC = parity with best static (96 -2.5, 128 -1.4, 160 +0.3, 192 +3.3; all ~1 SE). E-0128 p3g: propagation/cross-term DP worse than additive; KV x state interaction ~0. Batch jointwin: K1 -> C-0166 killed by PARK check (E-0133: merge frees ~0 KV units); K2 -> E-0132 (pick depends on unmeasured c). E-0122 p2: long JSD transfers to non-benchmark traces. E-0126 p7: serving 5,254 / 3,672 tok/s. Findings: process/findings.md.
 - gs15 GPU 7 = speed lane (D-102). Idle Slurm A100/H200 and H200-ZT/B200: no eligible work (numbers must be RTX PRO 6000; dev jobs queue 15 h+).
 - Armed wait: `python3 scripts/watch.py --until 10:00`.
 - Open decisions: none. Codex never rationed (kit 29cd03e).
