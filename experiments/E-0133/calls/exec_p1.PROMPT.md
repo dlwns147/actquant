@@ -1,0 +1,5 @@
+# E-0133 p1 — PARK feasibility check for C-0166 (write-vs-refinement exchange, 96 MB)
+Read experiments/E-0133/prereg.md, scouts/261215-0852-jointwin/candidates.md (## K1), regate_1_codex.md and regate_1_claude.md (missing / design lines), and the packed engine / GGA+PW queue code they cite (E-0126 engine, E-0121/E-0118 S20/PW paths, E-0110 late switch).
+1. Build the smallest instrumented path that reaches the first common post-switch shortfall at 96 MB on 64 fresh non-verdict binding dev requests (not the 120 dev items used for picks), snapshot the pre-action state, branch into (a) merge pending recurrent writes, (b) discard KV refinement; count immediately reusable KV allocation units after page rounding, metadata, scratch, conversion overlap and fragmentation; conversion peak; legality. Smoke one request first.
+2. gs15 GPU 1 or 4 only (fresh-free check); <= 2 GPU-h. D-108: no decode replay for scoring (generation to reach the state is fine).
+3. Apply the prereg decision verbatim; Korean report.md with the decision row and a `finding:` line. Work through all steps; no questions.

@@ -132,3 +132,4 @@
 - E-0130 · - · E-0130 — First test, batch 261215-0400-motivation K1: compress the RUNNING state under shared-pool … · ESTIMAND MISSING
 - E-0131 · - · E-0131 — First test, batch 261215-0400-motivation K2: should the KV demotion choice use the schedul… · ESTIMAND MISSING
 - E-0132 — First test K2 (batch jointwin): eviction-priced (length-integrated) lookup on the DP archive — p1 running
+- E-0133 — PARK check C-0166 (batch jointwin K1): does write-merge release reusable KV units at 96 MB shortfalls — p1 running
