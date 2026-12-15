@@ -1,7 +1,8 @@
 """E-0134 p1 step 1: fixed-basis rank-r GDN recurrence run IN PLACE on vLLM's own fp32 ssm_state (accuracy emulation, as fq125 for GGA/PW).
 The state of every GDN head always lies in span(U_h) (U [K, r] orthonormal, per layer / head, fitted once): stored S = U C.
  prompt end : S <- U (U^T S)                       (vLLM's native chunked prefill, then projection of the terminal state)
- decode     : C = U^T S; C <- a C; kv = C^T p; C <- C + p ((v - kv) beta)^T; o = C^T z; S <- U C     (p = U^T k, z = U^T q; q, k l2-normed eps 1e-6, q * K^-0.5)
+ decode     : C <- a C; kv = C^T p; C <- C + p ((v - kv) beta)^T; o = C^T z   (p = U^T k, z = U^T q; q, k l2-normed eps 1e-6, q * K^-0.5), carried as S = U C in vLLM's buffer:
+             S <- a S; kv = S^T k_p; S <- S + k_p ((v - kv) beta)^T; o = S^T q_p with k_p = U p, q_p = U z (exact identity while S in span U)
 Exactly the reduced recurrence of step0_fit.red_run / step0_kernel._rdec (the C <-> S round trip is exact up to fp32 rounding since S in span U).
 Byte ledger (not realised here, as for fq125): fp32 coefficients r*V per head + projector share, charged via --state-bytes.
 usage: fqr134.install(bases_pt, name) with name e.g. 'fit:48' / 'pca:48', BEFORE vllm.LLM(...)."""
@@ -27,14 +28,13 @@ def _rd(SSM, s_n, s_h, IDX, U, u_h, Qp, Kp, Vp, sq_n, sq_h, sk_n, sk_h, sv_n, sv
     vnew = tl.load(Vp + n * sv_n + h * sv_h + vv).to(tl.float32)
     Um = tl.load(U + h * u_h + kk[:, None] * R + rr[None, :], mask=rm[None, :], other=0.0)
     p = tl.sum(Um * k[:, None], 0); z = tl.sum(Um * q[:, None], 0)
+    kp = tl.sum(Um * p[None, :], 1); qp = tl.sum(Um * z[None, :], 1)            # k_p = U U^T k, q_p = U U^T q  (S = U C stays in span U)
     x = tl.load(SSM + base + off, mask=ok & (off >= 0), other=0.0)
-    C = tl.dot(tl.trans(Um), x, input_precision='ieee')
-    C = C * a
-    kv = tl.sum(C * p[:, None], 0)
-    C = C + p[:, None] * ((vnew - kv) * beta)[None, :]
-    o = tl.sum(C * z[:, None], 0)
-    xs = tl.dot(Um, C, input_precision='ieee')
-    tl.store(SSM + base + off, xs, mask=ok & (off >= 0))
+    st = x * a
+    kv = tl.sum(st * kp[:, None], 0)                                           # = C^T p
+    st = st + kp[:, None] * ((vnew - kv) * beta)[None, :]                      # S <- aS + k_p delta^T  (= U (C + p delta^T))
+    o = tl.sum(st * qp[:, None], 0)                                            # = C^T z
+    tl.store(SSM + base + off, st, mask=ok & (off >= 0))
     tl.store(Op + (n * H + h) * V + vv, o.to(tl.bfloat16))
 
 def _U(j, dev):

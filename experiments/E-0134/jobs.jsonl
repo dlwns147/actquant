@@ -11,3 +11,10 @@
 {"run_id": "E-0134-p1-step0kern", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: step 0 + step 1 smoke"}
 {"run_id": "E-0134-p1-smoke2", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: step 0 + step 1 smoke"}
 {"run_id": "E-0134-p1-step0fit44", "event": "eta", "eta": "2026-12-15T14:30", "note": "PI: step 0 + step 1 smoke"}
+{"run_id":"E-0134-p1-step1","exp":"E-0134","event":"launch","launched":"2026-12-15T12:34:58+09:00","where":"gs15:aqrl_main","host":"gs15","gpus":4,"gpu_ids":"0,1,2,4","gpu_type":"RTX PRO 6000","note":"step1: RFIT44 / RPCA44 x seeds 0,1 at 96 MB on dev pilot118 (4 jobs, one per GPU, ~10-20 min); S30 reused from E-0128 p3e (same items/seeds/path)"}
+{"run_id":"E-0134-p1-step1","event":"end","ended":"2026-12-15T12:45:43+09:00","rc":"killed","note":"killed by me after ~12 min: emulation kernel _rd (two ieee tl.dot per head) gave 0.42 s/step (263 tok/s, S30 path ~2,500); rewritten to the exact vector form S <- aS + k_p delta^T, o = S^T q_p with k_p = U U^T k, q_p = U U^T q (S stays in span U); relaunch after equivalence check. No rows used."}
+{"run_id":"E-0134-p1-step1b","exp":"E-0134","event":"launch","launched":"2026-12-15T12:46:25+09:00","where":"gs15:aqrl_main","host":"gs15","gpu_ids":"0,1,2,4,5 (workers share queue_p1.txt by claims; each waits until its GPU is fresh-free)","note":"step1 relaunch with vector-form emulation kernel (eq134: out rel 1.6e-3 bf16, state 2.3e-7 vs C-form reference; 9.5 ms/step x24 = dense fp32 speed)"}
+{"run_id":"E-0134-p1-step0fit","event":"end","ended":"2026-12-15T12:30:00+09:00","rc":0,"note":"r=48 result (kept as evidence); r=48 fails the +1,500 slot rule by 6 slots"}
+{"run_id":"E-0134-p1-step0fit44","event":"end","rc":0,"note":"r=44 fit/verify ok, 227 s on GPU 0"}
+{"run_id":"E-0134-p1-step0kern","event":"end","rc":0,"note":"kernel timing r=24/44/48 ok (GPU 1)"}
+{"run_id":"E-0134-p1-step1b","event":"end","ended":"2026-12-15T13:12:57+09:00","rc":0,"note":"4 jobs rc 0 (RFIT44/RPCA44 x seeds 0,1), 0.77 GPU-h; total p1 about 2.0 GPU-h incl. killed slow attempt (~0.8) and smokes"}
