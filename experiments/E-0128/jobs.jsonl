@@ -356,3 +356,19 @@
 {"run_id": "E-0128-p13-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:25"}
 {"run_id": "E-0128-p13-g7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797338988, "where": "gs15 aqrl_main GPU 7", "note": "PI: K3 KV + E-0136 A/G state plans at 6-7 MB on p12 items (A6k3 G6k3) via p12acc.sh"}
 {"run_id": "E-0128-p13-g7", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:45"}
+{"run_id": "E-0128-p12r-g2", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797339874, "by": "PI"}
+{"run_id": "E-0128-p13-g2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797339874, "where": "gs15 aqrl_main GPU 2", "note": "PI: A6k3r G6k3r seeds 2,3"}
+{"run_id": "E-0128-p13-g2", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:40"}
+{"run_id": "E-0128-p13-g0", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797341119, "by": "PI"}
+{"run_id": "E-0128-p13-g1", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797341119, "by": "PI"}
+{"run_id": "E-0128-p13-g4", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797341119, "by": "PI"}
+{"run_id": "E-0128-p13-g5", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797341119, "by": "PI"}
+{"run_id": "E-0128-p13-g7", "exp": "E-0128", "event": "end", "status": "done", "rc": 0, "t": 1797341119, "by": "PI"}
+{"run_id": "E-0128-p14-g1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797341119, "where": "gs15 aqrl_main GPU 1", "note": "PI: K3 + A/G 12 MB state, p12 items (A12k3)"}
+{"run_id": "E-0128-p14-g1", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:50"}
+{"run_id": "E-0128-p14-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797341119, "where": "gs15 aqrl_main GPU 4", "note": "PI: K3 + A/G 12 MB state, p12 items (G12k3)"}
+{"run_id": "E-0128-p14-g4", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:50"}
+{"run_id": "E-0128-p14-g5", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797341119, "where": "gs15 aqrl_main GPU 5", "note": "PI: K3 + A/G 12 MB state, p12 items (A12k3r G12k3r)"}
+{"run_id": "E-0128-p14-g5", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T23:15"}
+{"run_id": "E-0128-p13-g7b", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797341126, "where": "gs15 aqrl_main GPU 7", "note": "PI: G6k3 (second tag of p13-g7, still running)"}
+{"run_id": "E-0128-p13-g7b", "exp": "E-0128", "event": "eta", "eta": "2026-12-15T22:50"}
