@@ -167,3 +167,13 @@
 {"run_id": "E-0128-p7-smoke1", "event": "end", "status": "killed", "rc": -1, "note": "PI: p7 stopped; user 14:5x drop eviction/cap -> p8"}
 {"run_id": "E-0128-p8-smoke", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "strided128_p8.py PLAN smoke sub8 2 cells", "eta": "~8 min"}
 {"run_id": "E-0128-p8-smoke", "event": "end", "status": "killed", "rc": -1, "note": "PI: teacher switched to original bf16 Qwen3.5-4B (user 15:1x)"}
+{"run_id": "E-0128-p8-teacher", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "strided128_p8.py --dump-teacher (original bf16 Qwen3.5-4B, chunked stride 128, sub40)", "eta": "~15 min"}
+{"run_id": "E-0128-p8-g2", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2 (docker exec aqrl_main)", "cmd": "python -u code/strided128_p8.py --traces p6/traces118p6.json --teacher-file p8/teacher_orig.pt --sub sub40.json --strides 128 --keep --out p8/cells --cells PLAN=p8/run=GGA_K3_ALL16:1000,PLAN=p8/run=J1...", "eta": "~1-2 h"}
+{"run_id": "E-0128-p8-g4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 4 (docker exec aqrl_main)", "cmd": "python -u code/strided128_p8.py --traces p6/traces118p6.json --teacher-file p8/teacher_orig.pt --sub sub40.json --strides 128 --keep --out p8/cells --cells PLAN=p8/run=GGA_K3_S20:1000,PLAN=p8/run=J156...", "eta": "~1-2 h"}
+{"run_id": "E-0128-p8-g5", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5 (docker exec aqrl_main)", "cmd": "python -u code/strided128_p8.py --traces p6/traces118p6.json --teacher-file p8/teacher_orig.pt --sub sub40.json --strides 128 --keep --out p8/cells --cells PLAN=p8/run=J0:1000,PLAN=p8/run=J15861:1000,...", "eta": "~1-2 h"}
+{"run_id": "E-0128-p8-g0", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (docker exec aqrl_main)", "cmd": "python -u code/strided128_p8.py --traces p6/traces118p6.json --teacher-file p8/teacher_orig.pt --sub sub40.json --strides 128 --keep --out p8/cells --cells A0:0,PK:64,PK:96,PK:128,PK:192,PK:256,PK:384...", "eta": "~1-2 h"}
+{"run_id": "E-0128-p8-teacher", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: p8 chunked strided JSD curves vs original teacher"}
+{"run_id": "E-0128-p8-g0", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: p8 chunked strided JSD curves vs original teacher"}
+{"run_id": "E-0128-p8-g2", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: p8 chunked strided JSD curves vs original teacher"}
+{"run_id": "E-0128-p8-g4", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: p8 chunked strided JSD curves vs original teacher"}
+{"run_id": "E-0128-p8-g5", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: p8 chunked strided JSD curves vs original teacher"}

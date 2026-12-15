@@ -1,0 +1,2 @@
+{"run_id": "E-0136-p1-smoke-teacher", "exp": "E-0136", "event": "launch", "note": "smoke strided136 teacher (original model, 4 traces, 600 tok) on gs15 GPU 2 via docker exec aqrl_main"}
+{"run_id": "E-0136-p1-smoke-teacher", "event": "eta", "eta": "2026-12-15T16:30", "note": "PI: E-0136 p1 teacher + arms"}

@@ -1,5 +1,11 @@
 # Findings digests (newest first)
 
+## 2026-12-15 14:3x
+Where the project stands: we are trying to show that, on a hybrid model (Qwen3.5-4B with 4-bit weights) whose memory per request is split between the attention cache and the recurrent state, re-dividing that memory by budget and output length beats fixed recipes. So far our best fixed settings beat two published methods clearly but are level with the strongest one (GGA+PW).
+
+- How much better than the strongest published method could any memory-allocation method be? We ran the same 120 new math problems twice with no memory limit at all: the 4-bit model scores 80.8%, versus 73.8% (96 MB per request) and 75.0% (128 MB) for GGA+PW under the limit. Most of that 6–7 point gap is lost because long answers run out of memory and old cache entries are thrown away; quantizing the cache to 3 bits or the state to a mixed format costs at most ~2 points, within noise (±2.5 points is one standard error here). What it changes: the gain has to come from fitting more of the answer into the same memory, not from finer bit choices. Fairly sure on the direction, the per-factor sizes are noisy. [E-0132 p6]
+- Does the picture hold on a second long-output task (logic grid puzzles)? On 120 hard puzzles, our 3-bit-cache + mixed-state settings beat KIVI by 7–8 points at 96 MB and are level with GGA+PW (0.6–1.8 points, under one standard error), except one setting at 128 MB that leads by 5.5 ± 3.0 points (weak). Most puzzles hit the 16K-token output limit, so only the paired differences mean anything. [E-0132 p5]
+
 ## 2026-12-15 12:2x
 - E-0132 p4 (fresh items, unaudited): against the published methods at equal memory, our best fixed cells (K3 KV + head-mixed state) clearly beat PM-KVQ (+7..+22 pt) and KIVI at 96 MB (+5..+7, 3–4 SE), tie KIVI at 128 MB, and are not separable from GGA+PW (+0.8..+3.3, < 1.3 SE). Matters: GGA+PW is the rival D1 must beat; a new method needs ≥ 3 pt over it, which allocation alone has not shown. Next: E-0134 (compact GDN recurrence) and E-0135 (recurrent-signal eviction) first tests.
 

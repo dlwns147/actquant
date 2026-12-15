@@ -342,10 +342,16 @@ in one call:
   you would not want to lose with the session.
 - **Findings digest**, when `--lanes` prints `FINDINGS DIGEST due` (none in the last 4 h): the important findings
   since the last digest, newest first at the top of process/findings.md under `## <date time>`, and in this check's
-  reply: what was learned (scored verdicts and their `finding` lines, First test go / retire / in-between results,
-  gate adoptions and retirements, audit corrections, a premise that failed), why it matters (the thesis or decision it
-  moves), how sure (audited, single run, unaudited); `none` when nothing new was learned. Facts only from report.md,
-  verdict.json, audits and dispositions, never from memory; runs and calls without a result are not findings.
+  reply. Written for a reader outside the project (an advisor, a colleague) who knows the field but has never seen
+  the records: it opens with two or three sentences on where the project stands (the goal and what is still missing);
+  then one short paragraph per finding: the question in plain words; what was compared, each method or setting named
+  by what it does (never only a code such as an experiment id, a setting label, a directive or thesis id, an internal
+  abbreviation; ids go only in a trailing bracket for lookup); the result with numbers, their units and what the
+  uncertainty means (e.g. "+3 points, within noise"); what it changes for the project (the decision or next step);
+  how sure (audited, single run, unaudited). What counts: scored verdicts and their `finding` lines, First test go /
+  retire / in-between results, gate adoptions and retirements, audit corrections, a premise that failed; `none` when
+  nothing new was learned. Facts only from report.md, verdict.json, audits and dispositions, never from memory; runs
+  and calls without a result are not findings.
 - **Status summary**, the check's reply (in the user's language, short): one line per thing in progress (runs,
   executor calls, reviews, batches): what it is, why (the question or thesis it serves, in plain words), when it
   ends (eta or the event it waits for); then the next decision and anything the user must answer; last, the

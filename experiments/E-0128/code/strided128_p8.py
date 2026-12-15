@@ -16,7 +16,7 @@ import argparse, json, os, sys, time
 T_PROC = time.time()
 os.environ.setdefault('VLLM_ENABLE_V1_MULTIPROCESSING', '0'); os.environ.setdefault('VLLM_ENABLE_FLA_PACKED_RECURRENT_DECODE', '0')
 p = argparse.ArgumentParser()
-p.add_argument('--traces', required=True); p.add_argument('--teacher-file', required=True); p.add_argument('--cells', required=True, help='arm:M[,arm:M]; arm PK | S15..S50 | ALL16 | A0 (no quantization; M ignored)')
+p.add_argument('--traces', required=True); p.add_argument('--teacher-file', default=''); p.add_argument('--dump-teacher', default=''); p.add_argument('--cells', required=True, help='arm:M[,arm:M]; arm PK | S15..S50 | ALL16 | A0 (no quantization; M ignored)')
 p.add_argument('--strides', default='128'); p.add_argument('--out', required=True); p.add_argument('--sub', default=''); p.add_argument('--n', type=int, default=0)
 p.add_argument('--nwin', type=int, default=512); p.add_argument('--K', type=int, default=128); p.add_argument('--util', type=float, default=0.8); p.add_argument('--keep', action='store_true'); p.add_argument('--noscore-whole', action='store_true')
 p.add_argument('--plans', default='/SSD/actquant_rloop/E-0118/plans'); p.add_argument('--res', default='/SSD/actquant_rloop/E-0128/code/reservation.json')
@@ -116,12 +116,18 @@ V._kvq_prog = _kvq_prog2
 TR = json.load(open(a.traces))
 SUB = json.load(open(a.sub)) if a.sub else list(range(len(TR)))
 if a.n: SUB = SUB[:a.n]
-tf = torch.load(a.teacher_file, map_location='cpu', weights_only=False)
-assert tf['ids'] == [x['id'] for x in TR], 'teacher file does not match these traces'
+DUMP = bool(a.dump_teacher)
 dev = torch.device('cuda'); NW = a.nwin; K = a.K
-TS = [TR[i] for i in SUB]; nT = len(TS); base = tf['base']
-for i in SUB: assert base[i + 1] - base[i] == len(TR[i]['gen_ids']), ('teacher rows != trace length', i)
-T_IDS = [tf['top_ids'][base[i]:base[i + 1]].to(torch.int32).to(dev) for i in SUB]; T_LP = [tf['top_lp'][base[i]:base[i + 1]].float().to(dev) for i in SUB]; del tf
+TS = [TR[i] for i in SUB]; nT = len(TS)
+if DUMP:
+    assert not a.teacher_file
+    T_IDS = [torch.zeros(len(TR[i]['gen_ids']), K, dtype=torch.int32, device=dev) for i in SUB]; T_LP = [torch.zeros(len(TR[i]['gen_ids']), K, dtype=torch.float32, device=dev) for i in SUB]
+else:
+    tf = torch.load(a.teacher_file, map_location='cpu', weights_only=False)
+    pos = {x: k for k, x in enumerate(tf['ids'])}; base = tf['base']
+    KK = [pos[TR[i]['id']] for i in SUB]
+    for i, k in zip(SUB, KK): assert base[k + 1] - base[k] == len(TR[i]['gen_ids']), ('teacher rows != trace length', i)
+    T_IDS = [tf['top_ids'][base[k]:base[k + 1]].to(torch.int32).to(dev) for k in KK]; T_LP = [tf['top_lp'][base[k]:base[k + 1]].float().to(dev) for k in KK]; del tf
 TOKS = [torch.tensor(t['gen_ids'], dtype=torch.int64, device=dev) for t in TS]
 assert all(len(t['gen_ids']) >= NW for t in TS)
 items = {x['id']: x for x in json.load(open(a.items))}
@@ -279,6 +285,8 @@ def install_score(model):
                 sel = hs[off + (a0 - s): off + (a1 - s)]
                 lg = model.compute_logits(sel).float(); lp = torch.log_softmax(lg, -1)
                 ws = slice(a0 - w0, a1 - w0)
+                if DUMP:
+                    tv, ti = lp.topk(K, -1); T_IDS[i][ws] = ti.to(torch.int32); T_LP[i][ws] = tv; H['cnt'][i, ws] += 1; continue
                 ids = T_IDS[i][ws].long(); Pm = T_LP[i][ws].double().exp(); Q = lp.gather(1, ids).double().exp()
                 Pm = torch.cat([Pm, (1 - Pm.sum(1, keepdim=True)).clamp_min(0)], 1); Q = torch.cat([Q, (1 - Q.sum(1, keepdim=True)).clamp_min(0)], 1)
                 M = 0.5 * (Pm + Q)
@@ -363,6 +371,12 @@ def run(cell, stride):
                 whole=None if whole is None else float(whole.mean()), per_item_whole=None if whole is None else whole.tolist(), top1_512=t1_512, nll512=nll512, count_not_one=bad, preempted=len(V.PREEMPTED) - pre0,
                 T=T, evict_rows=ES['evict_rows'] - ev0, evict_expected=sum(exp.values()), evict_match=(got == exp), over_chunks=EV['over'], first_evict_j=sorted(got)[:3], proc_sec=time.time() - T_PROC,
                 gpu=torch.cuda.get_device_name(), over_rows=getattr(vllm121, 'STATS', {}).get('over_rows'))
+    if DUMP:
+        ok = all(int((H['cnt'][i, :Ls[i]] != 1).sum()) == 0 for i in range(nT)); assert ok, 'teacher rows not all written once'
+        base_ = [0]
+        for i in range(nT): base_.append(base_[-1] + Ls[i])
+        torch.save(dict(ids=[t['id'] for t in TS], base=base_, top_ids=torch.cat([x.cpu() for x in T_IDS]), top_lp=torch.cat([x.cpu() for x in T_LP]), K=K, src=a.model, note='D-123/D-124 chunked stride-%d forward, original bf16 model' % stride), a.dump_teacher)
+        print('[strided128-p8] teacher written', a.dump_teacher, flush=True); return
     os.makedirs(a.out, exist_ok=True); json.dump(info, open(f'{a.out}/{tg}.json', 'w'))
     if a.keep: np.savez(f'{a.out}/{tg}.npz', jsd=jsd, nll=nll, top1=t1)
     print(f'[strided128-p8] {tg} last512 {info["last512"]:.6e} whole {info["whole"]} sec {sec:.1f} steps {nst} bad {bad} pre {info["preempted"]} T {T} evict {info["evict_rows"]}/{info["evict_expected"]} match {info["evict_match"]} over {EV["over"]} top1 {t1_512:.4f}', flush=True)

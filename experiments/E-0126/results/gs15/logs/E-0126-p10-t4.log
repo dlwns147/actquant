@@ -1,0 +1,4 @@
+START 1797310510 163f1ef530de GPUS=7
+{"arm": "K3S20", "kv": "U3", "state": "S2_GGA_PW", "teacher": "/SSD/actquant_rloop/E-0126/p10/vref/T_K3LS400_m128.pt", "steps": 8192, "top1_agree": 0.9945068359375, "n_disagree": 45, "ref_margin_at_disagree_median": 0.12499994039535522, "ref_margin_le_0p5": 44, "dlogprob_top1_mean_abs": 0.0069572469
+[ls126] LS 400 STATS {'switches': 8, 'reencode_s': 0.3515005111694336, 'calls': 7, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+EXIT 0 1797310544

@@ -774,7 +774,7 @@ def lanes() -> int:
     fd = Path("process/findings.md")                  # findings digest every 4 h (PROCESS.md Hourly check; user 12-15)
     if Path("CHARTER.md").exists() and (not fd.exists() or time.time() - fd.stat().st_mtime > 4 * 3600):
         age = f"last {(time.time() - fd.stat().st_mtime) / 3600:.1f} h ago" if fd.exists() else "none yet"
-        print(f"FINDINGS DIGEST due ({age}): write it in this check (PROCESS.md \"Hourly check\")")
+        print(f"FINDINGS DIGEST due ({age}): write it in this check for a reader outside the project: plain words, no bare ids or codes (PROCESS.md \"Hourly check\")")
     idle = [ln for ln in ls if ln.startswith("idle")]
     print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
     if idle:

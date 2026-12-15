@@ -1,0 +1,20 @@
+{"run_id": "E-0132-p5-K3-S20_m96", "event": "started", "t": 1797305702, "gpu": 2}
+{"run_id": "E-0132-p5-K3-ALL16_m96", "event": "started", "t": 1797305702, "gpu": 4}
+{"run_id": "E-0132-p5-K3-ALL16_m96", "event": "end", "rc": 0, "t": 1797305772, "start": 1797305702, "gpu": 4}
+{"run_id": "E-0132-p5-K3-S20_m96", "event": "end", "rc": 0, "t": 1797305777, "start": 1797305702, "gpu": 2}
+{"run_id": "E-0132-p5-K3-S20_m96", "event": "started", "t": 1797305845, "gpu": 2}
+{"run_id": "E-0132-p5-K3-S20_m128", "event": "started", "t": 1797305845, "gpu": 4}
+{"run_id": "E-0132-p5-K3-S30_m96", "event": "started", "t": 1797305845, "gpu": 5}
+{"run_id": "E-0132-p5-K3-S30_m96", "event": "end", "rc": 0, "t": 1797307365, "start": 1797305845, "gpu": 5}
+{"run_id": "E-0132-p5-K3-fp32_m128", "event": "started", "t": 1797307425, "gpu": 5}
+{"run_id": "E-0132-p5-K3-S20_m96", "event": "end", "rc": 0, "t": 1797307937, "start": 1797305845, "gpu": 2}
+{"run_id": "E-0132-p5-K3-S20_m128", "event": "end", "rc": 0, "t": 1797307996, "start": 1797305845, "gpu": 4}
+{"run_id": "E-0132-p5-K3-S30_m128", "event": "started", "t": 1797307997, "gpu": 2}
+{"run_id": "E-0132-p5-K3-fp32_m96", "event": "started", "t": 1797308057, "gpu": 4}
+{"run_id": "E-0132-p5-K3-fp32_m128", "event": "end", "rc": 0, "t": 1797308881, "start": 1797307425, "gpu": 5}
+{"run_id": "E-0132-p5-K3-fp32_m96", "event": "end", "rc": 0, "t": 1797309303, "start": 1797308057, "gpu": 4}
+{"run_id": "E-0132-p5-K3-ALL16_m128", "event": "started", "t": 1797309363, "gpu": 4}
+{"run_id": "E-0132-p5-K3-S30_m128", "event": "end", "rc": 0, "t": 1797309643, "start": 1797307997, "gpu": 2}
+{"run_id": "E-0132-p5-K3-ALL16_m96", "event": "started", "t": 1797309703, "gpu": 2}
+{"run_id": "E-0132-p5-K3-ALL16_m128", "event": "end", "rc": 0, "t": 1797310942, "start": 1797309363, "gpu": 4}
+{"run_id": "E-0132-p5-K3-ALL16_m96", "event": "end", "rc": 0, "t": 1797311174, "start": 1797309703, "gpu": 2}

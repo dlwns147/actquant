@@ -1,0 +1,13 @@
+START 1797309474 163f1ef530de GPUS=7
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0126/p10/vcode/jsd126.py", line 69, in <module>
+    TR = json.load(open(a.traces))
+                   ^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0118/p6/traces118p6.json'
+Traceback (most recent call last):
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0118/p6/traces118p6.json'
+Traceback (most recent call last):
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0118/p6/traces118p6.json'
+Traceback (most recent call last):
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0118/p6/traces118p6.json'
+EXIT 0 1797309522

@@ -875,3 +875,50 @@ GPU 7 (RTX PRO 6000), K2S5 auto_max, 512 행, torch.profiler 3 초 창 (decode 4
 | JK128L16 | 6,469.8 | 6,472.9 | **6,471.3** | 3.1 | 512 | 85.4 | 이상 (+8 %) |
 - 읽기: 세 arm 모두 두 번 반복해도 p8 단일 값 (6,010 / 6,858 / 6,466)과 같다 (편차 ≤ 3 tok/s). S20은 기준을 +8 tok/s로 넘는 근소한 값이고, 이 설정은 MARGIN 4 GiB (peak 88.8 GiB)에서만 성립한다. 궤적이 결정적이어서 편차는 "측정 잡음"이라기보다 창 끝 step 차이다.
 
+
+## probe p10 (12-15, exec_p10; 상태: **done** — K3-LS20 packed engine 구현 + 오라클 통과, serving 기준 6,000 미달; `_sts` 단일 read 커널은 기준 미달 + 더 느림, 채택 안 함)
+GPU-h (gs15 GPU 7만, 작업마다 0 MiB 확인): **1.74 h** (예산 6 h 이내; 오라클 o1–o6 약 8 min, 커널 bench 0.3 min, serving chain c1 50 min + c2 42 min, vLLM teacher + top-1 t2–t4 4 min). 죽인 PID / scancel 없음. p9 serving chain은 11:2x에 끝났고 (x126.sh pull, 0 MiB 확인) p9 평균 / 편차 표를 먼저 채움 (위 "p9 serving 반복 표").
+
+### 단계 1: K3-LS20 (K3 KV + fp32 상태 → 요청별 한 방향 S20 재인코딩), packed engine
+- **설계 (`code/ls126.py`, 켜기: `E126_LS=<L*>`, 행 `K3S20`; 없으면 S20 arm 그대로)**: E-0132 fq125와 같은 의미 — 행이 처리한 token 수 (prompt + decode step, `sl.lens[r]`)가 L* 미만이면 정확한 fp32 상태, L*번째 token을 처리한 직후 상태를 S20 plan으로 **한 번** 인코딩하고 PW queue를 비운 뒤 이후는 S20 step. 저장: 행마다 S20 저장소(codes / aux / queue) + `f32` fp32 [MF, H, K, V] + `mode` int32 [MF] (모든 layer가 한 tensor 공유; 0 = fp32 구간, 1 = S plan). 한 layer 호출에서 `_sts`를 두 번 launch (CUDA graph 안): S plan 클래스는 `MSEL=1`, 전부 width 32인 layout (`gdn126.Lay([32]*H)`, `_sts`의 BC 32 분기 = fp32 arm과 같은 산술)은 `MSEL=0`; 모드가 다른 행의 program은 loop를 0번 돈다 (`gdn126s._sts`에 `MODE` 인자와 constexpr `MSEL` 추가, 기본 −1 = 기존 동작). 전환은 graph 밖 (`EngineI.step` wrapper)에서 `lens == L*`인 행들을 모아 layer마다 `fit_codes` + `vjoin`과 같은 packing으로 codes / aux에 쓰고 queue 0, mode 1 — **전환 비용은 serving 창 안에서 그대로 부담** (host sync 포함). 새 행의 join: 원래 join이 prompt-end S plan codes를 쓰고 (prompt ≥ L*면 mode 1로 바로 시작), f32 slab에는 정확한 prompt-end 상태를 씀. `_move` (compaction)는 d의 모든 key를 옮기므로 f32 / mode도 따라감. memory tier (`bytes_per_seq`)는 f32를 행당 48 MiB로 셈 (per_row 192 MiB; K3S20 144, S20 180).
+- **구현 중 찾은 오류 두 개 (고침)**: (1) 처음엔 정확한 prompt-end 상태를 `prefill_pw['O']`에서 읽었는데, 양자화 head의 `O`는 codec **복원값**이라 fp32 arm과 첫 decode step부터 logit이 0.125–0.25 달랐음 (`dif126.py`). 정확한 상태는 prefill이 codec에 넘기는 `S` — `build()` 뒤에 `st.base.quantize`를 한 겹 감싸 `S`를 잡음 (batched prefill은 `pre126.point_state`로 행 index). (2) sizing 호출 `FastStore.bytes_per_seq`가 MF행 임시 slice를 만들어 `s.slices`에 남김 → f32 slab 때문에 이 임시 slice가 약 25 GiB를 붙잡아 MF가 224로 줄었음 (첫 serving 두 번, 아래 "구버전"). 임시 slice를 pop하도록 고침 (LS 켠 때만; S20 / K2S5 arm 동작은 안 바뀜).
+- **오라클 (kvt126 eng: 4 item × 640 step, graph on, 운영 sampler; 한 step당 top-32 logit 값 / id / 뽑힌 token을 bitwise 비교; run E-0126-p10-o1 … o6)**:
+  | 비교 | 결과 |
+  |---|---|
+  | `E126_LS=1` (모든 행이 join에서 mode 1) vs 기존 S20 arm (`K3S20`) | **전부 같음** (4 / 4 item, 640 step) |
+  | `E126_LS=10^9` (끝까지 fp32 구간) vs fp32 arm (`K3F32` = plan_S20의 모든 width를 32로 바꾼 plan, 새 `code/mkplanf32.py`) | **전부 같음** (4 / 4, 640 step) |
+  | `E126_LS` = 300 / 400 / 500 vs `K3F32` | 같다가 전환 뒤 갈라짐: 첫 차이 step item 40 / 90 / 91 / 99 = **231 / 242 / 160 / 229** (LS 300), **331 / 342 / 260 / 329** (400), **431 / 442 / 360 / 429** (500) — LS를 100 올리면 정확히 100 step 뒤로 감 (전환 위치 정확) |
+  | 전환 재인코딩 (한 호출에서 여러 행, `E126_LSCHK=1`) vs 행 하나씩 (= join의 batch-1 codec 호출) | codes / aux 73,510,912 byte 비교, **차이 0** |
+  | join이 쓴 S plan codes / aux vs 같은 행의 정확한 상태를 재인코딩한 byte (`E126_LSCHK=1`, LS 300) | 73,510,912 byte 비교, **차이 0** (= 재인코딩은 정확한 상태의 codec) |
+  | top-1 vs vLLM teacher (E-0132 `fq125` + `E132_LS=400`, K3, S20 plan, mb 128, p3의 8 trace × 1,024 = 8,192 step; 새 teacher `p10/vref/T_K3LS400_m128.pt`) | LS400 engine (8 행 모두 전환, 8 switches) **99.45 %** (불일치 45, margin ≤ 0.5가 44; |Δlogprob| 평균 0.007 / 최대 0.39), 기준 98 % 이상. 대조: LS 없는 `K3S20` engine vs p3 `T_K3S20` teacher 99.51 %, vs 이 LS teacher 99.51 % (LS400과 S20이 이 trace에서는 top-1로 구분되지 않음) |
+  - 한계: 오라클 trace가 짧아 (640 / 1,024 token) 전환이 L* = 300–500에서만 시험됨; L* = 6,392 / 11,245는 serving 실행에서 전환 횟수 / 재인코딩 시간만 확인 (token 단위 오라클 없음).
+- **Serving (600 s 창, pool 2,048, 연속 admission, ATTC + PACK / CONV / FL + VJ / BP, `auto_max`, gs15 GPU 7 단독; 결과 `results/gs15/p6/bench/timing_p10*.jsonl`)**:
+  | run | arm | MF (tier) | tok/s (1회 / 2회) | 평균 | 편차 | 전환 | 비고 |
+  |---|---|---|---|---|---|---|---|
+  | p10s3r1 / r2 | K3-LS20, L* = 6,392 (cap 96 MB) | 320 | 5,075.0 / 5,074.9 | **5,075.0** | 0.1 | 260 행 / 131 호출, 재인코딩 합 11.6 s (창의 1.9 %, 호출당 약 89 ms) | `E98T_MARGIN=18`, peak 82.0 GiB |
+  | p10s3r1 / r2 | K3-LS20, L* = 11,245 (cap 128 MB) | 320 | 4,983.8 / 4,983.9 | **4,983.9** | 0.1 | **0** (600 s 안에 11,245 token에 닿는 행 없음: 9,438 step) | 같은 설정 |
+  | p10s1 | K3S20 (LS 없음, 비교) | 480 | 6,462.7 (1회) | – | – | – | MARGIN 4, peak 88.9 |
+  | p9 | S20 (비교) | 384 | 6,008.1 / 6,008.1 | 6,008.1 | 0.0 | – | MARGIN 4 |
+  | 구버전 (임시 slice 누수; 대체됨) p10s1 | K3-LS20 L* 6,392 / 11,245 | 224 | 4,784.7 / 4,685.0 (1회씩) | – | – | 215 / 107 행 | peak 63.8 GiB |
+  - 두 반복의 token 수가 같다 (결정적 궤적, p9와 같은 현상): 편차는 잡음이 아니라 창 끝 step 차이.
+  - **읽기: K3-LS20은 이 구현에서 기준 6,000 tok/s에 못 미친다 (5,075 / 4,984).** 원인은 memory tier: f32 slab 48 MiB / 행 때문에 MF가 K3S20의 480에서 320으로 줄고 (peak 82 GiB에서 MARGIN 4로는 MF 416이 첫 prefill에서 OOM이라 MARGIN 18로 올림), step당 약 62 ms (K3S20 MF 480은 74 ms)로 한 step의 token 수가 317 vs 477. 전환 재인코딩 자체는 창의 약 2 %. 즉 "fp32 상태를 모든 행에 상주시키는" 이 설계의 가격은 행 수이고, 이 창에서는 줄어든 MF가 이득 (S20 상태 대신 fp32 상태)보다 크다.
+  - **창 한계**: 600 s 창은 빈 상태에서 시작하므로 L* = 11,245 행은 창 안에 전환에 닿지 못해 이 값은 "fp32 구간만" 잰 것이고, 창 평균은 정상상태 (오래 사는 행이 섞인 상태)를 대표하지 않는다. cap 96 값도 전환 260개 중 대부분이 창 후반이다.
+  - 가능한 개선 (안 함): f32 slab을 전 행 상주가 아니라 fp32 구간 행 수에 맞춘 풀 (admission이 풀을 기다림)로 하면 MF를 되돌릴 수 있으나 scheduler 변경이 필요. 이번 호출에서는 안 했고 효과도 측정 안 함.
+
+### 단계 2: `_sts` 상태 codec 단일 read — 구현 + 측정, **채택 안 함**
+- 설계 (`gdn126s._sts`, 새 constexpr `SP`, 켜기 `E126_SP=1 E126_SPNW=<warps>`, 4 / 6 / 8-bit 클래스만): CB = V = 128로 O' 전체 [K, V] tile을 레지스터에 두고 한 번에 처리 — codes는 decode 때 **한 번만** 읽고, row factor는 tile 전체에 대한 K별 합 (cooperative 합은 Triton의 cross-warp reduction), 곧바로 같은 `_enc` (RC 변형)로 레지스터에서 재인코딩 (second pass의 re-decode / `QV` 재읽기 없음). SMEM 직접 관리는 Triton에서 안 되므로 SMEM 대신 레지스터 상주.
+- **codec 오라클 / 마이크로벤치 (`bench126sp.py`, exec_15 dump 512 행, 3 step 연쇄, 같은 상태에서 `rcwpfqfd` 대비; run E-0126-p10-b1)**:
+  | 클래스 | 현재 최고 (rcwpfqfd, nw) ms | SP nw 4 / 8 / 16 ms | codes 차이 / 전체 (nw 4 / 8 / 16) | max \|code step\| |
+  |---|---|---|---|---|
+  | 4-bit | 0.0447 (nw 2) | 0.0707 / 0.0631 / 0.0592 | 0 / 0 / 0 of 8.4 M | 0 |
+  | 6-bit | 0.1676 (nw 4) | 0.2509 / 0.2586 / 0.2481 | 2,688 / 0 / 512 of 33.6 M | 2 / 0 / 1 |
+  | 8-bit | 0.3974 (nw 2) | 0.6385 / 0.7456 / 0.6674 | 384 / 1,152 / 1,152 of 100.7 M | 1 |
+  → **SP는 모든 클래스에서 더 느림 (1.3–1.9배)**. 이유 (추정, 프로파일은 안 함): codes 두 번 읽기는 L2에 걸려서 비용이 작고, [128, 128] tile 전체를 레지스터에 두면 occupancy / 레지스터 압박이 커져 이득을 지움. 코드는 거의 같음 (row sum 순서가 달라 fp16 row factor가 드물게 1 ulp 달라질 때만 ±1 ~ 2 code).
+- engine top-1 (`ag.sh S20 p10sp "E126_SP=1 E126_SPNW=8"`, 128 item × 2,048 = 262,144 step, B 128): 같은 build 두 번 (floor) 100 %; SP vs 현재 **99.448 %** (불일치 1,446, 전부 margin ≤ 0.5, margin 중앙 0.125, \|Δlogprob\| 평균 0.007 / 최대 0.29) — 기준 99.5 %에 0.05 %p 모자람.
+- serving (`E-0126-p10-c1`, S20 + SP nw 8, 600 s 1회): **5,308.5 tok/s** vs 같은 설정 SP 없음 6,008.1 (−11.6 %). SP가 느려서 K3-LS20 serving 재측정은 안 함 (기준 "통과하면"에 해당 안 됨: codec 오라클 미달 + 더 느림). 기본 꺼짐 (`E126_SP` 없으면 코드 경로 불변: SP constexpr 0).
+- 읽기: 한 번 read 융합은 Triton 레지스터 tile로는 이득이 없다. 남은 방법은 hand-written CUDA (tile을 SMEM에 두고 warp 단위 협력 max / 합)이며 이번엔 안 함 — `_sts`의 비용은 메모리 read가 아니라 ALU / reduction / 나눗셈 쪽이라는 쪽의 정황 (read를 절반으로 줄여도 안 빨라짐).
+
+### 판정 / 상태 / 다음
+- 단계 1: 기능 · 오라클 통과 (LS=1 ≡ S20, LS=∞ ≡ fp32 arm, 전환 위치 정확, 재인코딩 = 정확한 상태의 codec, vLLM teacher top-1 99.45 %). D3 serving (≥ 6,000)은 **미달** (5,075 / 4,984; 원인 memory tier MF 320). 단계 2: 미채택 (느림, top-1 99.448 %).
+- p9에서 남았던 K2S5의 vLLM teacher top-1 (D3 (b))은 이번에도 못 닫음 (teacher 없음).
+- 파일 (code/): `ls126.py`, `mkplanf32.py`, `lscmp.py`, `dif126.py`, `ls_oracle{,2,3,4}.sh`, `bench126sp.py`, `p10_chain{,2}.sh`, `p10_teacher.sh`, `p10_chk.sh`; 변경 `gdn126s.py` (MODE / MSEL / SP / QSH 인자), `engine98y.py` (`f32` 있으면 `ls126.step_ls`, `E126_SP`), `arms126.py` (행 `K3F32`, `E126_LS` 훅). run id: E-0126-p10-o1..o6, b1, c1, c2, t1 (스크립트를 push 안 해서 rc 127), t2 (traces 경로 오류), t3, t4. 결과: `results/gs15/p10/{bench_sp.json, acc/, vref/}`, `results/gs15/p8/p10sp_{floor,var}.json`, timing `results/gs15/p6/bench/timing_p10s*.jsonl` (token 단위 오라클 .pt는 gs15 `/SSD/actquant_rloop/E-0126/p10/ls`).

@@ -150,3 +150,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 12-15 05:3x kit 9810d23 -> ca72b0d: Codex never rationed (PROCESS Roles, cost.py 'information only', CLAUDE.md Models line); D-098/D-115 now kit rule 29cd03e
 - 12-15 09:3x kit ca72b0d -> e3bed88: watch.py closes ssh runs via end_file (START/EXIT stamps), Ssh route line in sites.md
 - 12-15 12:3x kit e3bed88 -> 1e47c3f: copied scripts/watch.py (8bc24f7 follow-up repair check).
+- 12-15 14:3x kit 1e47c3f -> a0deb65: PROCESS.md, scripts/watch.py (findings digest for outside readers).
