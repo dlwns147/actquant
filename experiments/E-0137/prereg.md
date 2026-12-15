@@ -1,10 +1,26 @@
-# E-0137 — D1 confirmatory method contest
+# E-0137 — D1 confirmation at 93 MB
 
-- Claim: on Qwen3.5-4B (AWQ W4 awqclipstd), D improves held-out MATH accuracy over the strongest published comparator at matched mean peak memory at both ~82 and ~93 MB.
-- D = KIVI g128 K3 KV + E-0118 cost-based per-head DP state allocation. Nearest prior work is GGA+PW. D keeps its codec and pure-write queue and replaces its pivot rule with budget-constrained DP over head widths.
-- Arms at both points: D, K3 + GGA+PW rule at identical state bytes (~9/20 MB), and PM-KVQ + rule state at those bytes. Run KIVI g128 K3/K4 + fp32 state and PM-KVQ + fp32 at its all-2-bit floor. Include the E-0108 static cells for D1, reusing overlapping arms.
-- Freeze plans and PM-KVQ thresholds by closest target on the dev ledger. Measure mean per-run peak ledger bytes from state, queue, and KV through `n_in + n_gen`, including KV metadata. Require D within 3 MB of each MATH target and matched comparator means within 3 MB of D. Report fp32 arms above budget at their measured floors. A missed match for either rule-state comparator makes the verdict inconclusive. ZebraLogic uses the MATH state budgets and the same 3 MB pairwise tolerance.
-- MATH: 240 items from the E-0118 pool (60 per length stratum), excluding pilot118, smoke20, fresh120, fresh120_p12 and all other dev IDs. ZebraLogic: 120 unused Suite v1 items excluding zebra120 and other dev IDs. If fewer remain, report the shortfall and use all eligible items. Draw without replacement from sorted IDs with seed 137 and freeze manifests before runs. Use shared decode seeds 0/1, cap 16,384 tokens, no eviction or memory cap.
-- Primary endpoint: the smaller of the two paired MATH accuracy gains over the highest-accuracy matched published arm at each budget. Average seeds per item. Use 10,000 paired item bootstraps within strata (seed 137) and take the smallest pairwise lower 95% bound across matched arms and budgets. Win requires this bound >0, also beating the matched static cells for D1, and ZebraLogic cell accuracy within 2 pt of the best matched arm or better at both points.
-- Long-input guardrail: both D plans vs KIVI K3 + fp32 on RULER-hard (E-0106 tasks, 50 new items/task at 32K, seed 137, greedy). Require paired mean loss ≤2 pt for each plan.
-- Budget ≤40 GPU-h. A nonpositive matched MATH gain or either guardrail losing >2 pt defeats the claim. A positive gain with lower bound ≤0 leaves it unconfirmed.
+**Stage 1.** On Qwen3.5-4B AWQ W4 (awqclipstd), compare held-out MATH accuracy for D vs G at 93 MB. Both use KIVI g128 K3 KV and the GGA+PW codec and queue at identical state bytes (~20 MB). D allocates head widths by E-0118 cost-based DP and G uses the GGA+PW rule.
+
+**Lock and measure.** Freeze plans and PM-KVQ thresholds from the dev ledger before decoding. On the packed engine, measure mean per-run peak bytes through `n_in + n_gen`, including state, queue, KV payload and metadata. Require D within 3 MB of 93 MB and G peak ≥ D peak − 3 MB. Report dev-to-held-out peak errors.
+
+**MATH.** Use Suite v1 decoding and scoring, cap 16,384, no eviction or memory cap. From the E-0118 pool exclude pilot118, smoke20, fresh120, fresh120_p12 and all other dev IDs. Count eligible items in frozen A0 length bins (2–4K, 4–8K, 8–12K, 12–16K). Draw 60/bin from sorted IDs without replacement (seed 137), taking all in any short bin. Freeze manifests and report shortfalls.
+
+**Decision.** Average shared seeds 0–3 per item in stage 1. Bootstrap the mean paired D−G difference within strata (10,000 draws, seed 137). Accept D1 at 93 MB if memory qualifies, the one-sided 95% lower bound is >0 and the guardrail passes. A qualified MATH upper 95% bound ≤0 or a guardrail lower bound >5 pp defeats D1. Otherwise D1 is unconfirmed. At 240 items × 4 seeds, paired SD ≈18.6 pp (1.7×√120, p11 fresh120), SE ≈1.2 pp and 80%-power MDE ≈3.0 pp vs +4.4 pp observed.
+
+**Stage 2.** RULER-hard uses D93 vs KIVI K3+fp32 at measured peaks, greedy string match on 50 new 32K items per E-0106 task (seed 137). For paired loss (reference−D), pass if loss + 1.645×task-stratified paired SE ≤5 pp. Report SE (planned 2.5–3 pp) and bounds.
+
+Report MATH D−G at 82 MB (~9 MB state), PM-KVQ+rule at both state budgets and KIVI K3/K4+fp32 and PM-KVQ+fp32 at measured floors (PM-KVQ all-2-bit). Report ZebraLogic cell accuracy for D/G at both state budgets and KIVI K3+fp32 on up to 120 Suite v1 items drawn from sorted IDs without replacement (seed 137), excluding zebra120 and all dev IDs. Use shared seeds 0/1 for secondary comparisons. Report peak MB, per-stratum accuracy, cap-hit counts and mean `n_gen` per arm.
+
+**Budget.** Stage 1 ≤4 h wall on 6 GPUs (≤24 GPU-h), stage 2 ≤16 GPU-h with RULER first, total ≤40 GPU-h. At a cutoff, report completed cells and shortfalls.
+## Review dispositions
+- Review 1 issue 1: accepted — primary narrowed to D93 vs G93 (stage 1, 4 seeds, MDE ≈3.0 pp); 82 MB and PM-KVQ reported only.
+- Review 1 issue 2: accepted — guardrail is a one-sided non-inferiority bound (loss + 1.645·SE ≤ 5 pp), stage 2.
+- Review 1 issue 3: accepted — one-sided tolerance (G peak ≥ D peak − 3 MB); probe p1 (results/probes/p1.md): eligible items 196–854 per bin (≥60), dev-ledger vs measured peak −4.7..+3.0 MB.
+- Review 1 issue 4: removed — the static-cell clause.
+- Review 1 issue 5: accepted — ZebraLogic report-only.
+- Review 1 issue 6: accepted — per-stratum accuracy, cap hits and mean n_gen per arm registered.
+- Review 1 issue 7: accepted — the result decides D1 acceptance at 93 MB; 82 MB stays a secondary estimate.
+
+## Revision history
+- Revision 1 (12-16 01:4x, Codex author): r1 (prereg.r1.md) had a min over 4 pairs at 2 budgets, two-sided 3 MB matching, a static-cell clause and a 2 pp point guardrail; superseded per review_1.
