@@ -1,1 +1,6 @@
 joint KV x recurrent-state memory allocation on hybrid linear-attention models: length-adaptive / online / per-request allocation, when joint beats static: 7 papers, newest 2026-12, 3 searches -> scouts/261215-0852-jointwin/literature.md
+searches +3, refs 9, papers 6 -> map 445 rows
+searches +2, refs 7, papers 6 -> map 445 rows
+searches +6, refs 9, papers 6 -> map 448 rows
+searches +1, refs 0, papers 0 -> map 448 rows
+ended 08:58: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261215-0852-jointwin
