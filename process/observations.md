@@ -165,3 +165,4 @@ FP16 on prose, "grid" = memory-corrected grid). Single greedy run per configurat
 - 12-15 14:5x user D-121: no eviction / no hard cap, trend only. E-0128 p7 stopped; p8 = strided JSD vs memory curves (joint front vs KV-only/state-only/KIVI/GGA+PW/PM-KVQ families) at L 2-16K, accuracy spot check only where a gap shows.
 - 12-15 15:0x user D-122: E-0136 p1 dispatched — state-only allocation contest (our DP S-9/S-20/S-30 vs GGA+PW's own rule, same codec/bytes, bf16 KV).
 - 12-15 15:1x user D-123: JSD teacher = original bf16 Qwen3.5-4B (not W4 A0). E-0128 p8 and E-0136 p1 stopped (p8 smoke killed) and restarted with the new teacher.
+- 12-15 15:2x user D-124: chunked forward for every JSD (no one-shot / fast128); E-0128 p8 and E-0136 p1 restarted with it.
