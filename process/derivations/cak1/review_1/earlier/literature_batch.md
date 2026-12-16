@@ -1,0 +1,251 @@
+# Literature map: hybrid KV x recurrent-state mixed-precision cost models (second-order loss, per-token re-rounding of the state, error accumulation, KV vs state commensurable costs)
+
+83 papers (newest 2026-12); showing 40. Ids listed here need not be searched again.
+
+- arXiv:2612.02307 (2026-12) Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual
+  - result: 4B Plane gives 7.21x persistent-state compression, RULER -0.04 and LongBench -0.12 points.
+  - assumption: Fixed weights, shared basis and adaptive residual, 4K prompts.
+  - endpoint: Persistent bytes and benchmark points.
+  - open: Small direct STEP comparison and overlapping 2B development prompts.
+  - contradicts: No established quality win over PACE-4 or STEPQuant. The PACE footprint was estimated, and the STEPQuant comparison covered 130 RULER prompts. A fully adaptive control also scored slightly higher on RULER.
+- NeurIPS2026-LCFM-173810 (2026-12) When Dynamic Scaling Fails: A Scale–State Feedback Governs Recurrent-State Quantization in Linear-Attention and SSM LLMs
+  - result: scale-state feedback causes norm explosion; scale yoking recovers 1.8 of 5.4 nats; plain persistent group-wise INT4 wins at matched rate; learned per-layer allocation collapses to protecting the first layers under article-disjoint splits; to 32K decode the policy is worth no more than dropping the state
+  - assumption: the remaining loss is a resolution problem
+  - endpoint: nats, synthetic recall vs decode horizon
+  - open: what recovers the remaining 3.6 nats; whether allocation helps at any specific horizon
+  - contradicts: arXiv:2610.39931, arXiv:2609.30950
+- rStation:kv_cache_pareto_frontier/8 (2026-12) Rerunning the supplied Qwen3.5-4B KV baselines on fresh items: a frontier with explicit cost premises
+  - result: On fresh Qwen3.5-4B items, packed four-bit KV with 20% sparse reads scored −0.98 points versus xKV-512 on 512 SQuAD items, interval [−2.54, +0.39], and −1.30 on 384 variable-tracking items [−2.86, 0.00]. Relative to SGLang FP8 at 16K and 32K, the authors report 40–42% fewer resident bytes and 1.73× and 2.12× synthetic decode throughput.
+  - assumption: The comparison matches BF16 recurrent state. The four-bit arm uses an in-place recurrent update and selects pages at every decode step. Throughput uses different synthetic timing procedures across stacks.
+  - endpoint: Generated short-answer task scores, allocated resident bytes, and decode tokens/s at 4K–32K. See abstract and fresh-item comparisons in v2.
+  - open: At 4K, the throughput ratio fell to 0.98×. Reading 20% covered too few pages there. Dense reads and a 51-page budget recovered the full-cache score. Long-answer reasoning and end-to-end latency were unmeasured.
+  - contradicts: Qualifies a blanket throughput advantage over xKV-512. The claimed joint advantage depends on serialized execution of the comparator. Its overlap bound crosses the measured result.
+- arXiv:2612.07603 (2026-12) Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving
+  - result: Up to 2.2× exact SGLang throughput with exact live state and compressed checkpoints. BF16 live state costs 11 MATH-500 points on Qwen3.5-9B.
+  - assumption: One restoration error contracts while repeated live writeback injects fresh errors
+  - endpoint: Multi-turn throughput and reasoning accuracy
+  - open: Whether a temporary live precision trade can beat exact-state pooling at matched cap and throughput
+  - contradicts: our E-0121 p1d (S20 active state ties fp32 with 25% fewer bytes)
+- arXiv:2612.08134 (2026-12) Locating Visual Information in Hybrid Linear-Attention Vision-Language Models: Training-Free Interventions on the KV Cache, Recurrent State and Convolution Cache
+  - result: In a 100-sample Qwen3.5-4B check, removing visual KV left at most 6% of the image-derived reading gain. Clearing recurrent state while retaining convolution cache preserved the gain.
+  - assumption: A one-time intervention after image ingestion can identify which stored memory supports the subsequent answer.
+  - endpoint: Fraction of the image-derived task accuracy gain retained after intervention.
+  - open: A memory that carries little visual evidence after ingestion could still carry harmful attention-read errors written during reasoning.
+  - contradicts: Directly beats equal-cost visual-token dropping on these reading tasks. The benefit of error feedback seen in HybridQuant's long reasoning decode did not appear after this one-time visual intervention.
+- rStation:kv_cache_pareto_frontier/9 (2026-12) What sets decode cost for sparse low-bit KV reads on a hybrid model: a held-out grid, the recurrent-state crossover, and prefix sharing
+  - result: At 16K on Qwen3.5-4B, 128 questions sharing one document gave SGLang FP8 5,747 tok/s at 127 concurrent requests. The non-sharing low-bit harness achieved 5,588 tok/s on unique prompts. On the held-out grid, adding attended-token count reduced dense K4V4 step-time prediction error from 14.7% to 2.7% RMS.
+  - assumption: Synthetic decode, 4K–32K, batch 8–64. SGLang can share prefix KV and recurrent snapshots.
+  - endpoint: Decode tok/s, concurrent requests, RMS step-time error. Abstract and §§1, 4.
+  - open: The low-bit arm lacked prefix sharing. The inferred byte-read term was not measured with DRAM counters.
+  - contradicts: Limits the generality of rStation /8's throughput lead to its unique-prefix workload.
+- arXiv:2612.01267 (2026-12) How Do Recurrent and Attention Layers Divide Labor in Hybrid Language Models?
+  - result: Appendix codec ablations report about 9.4 MiB for the dual-slab state codec and gains of 3.85–10.89 points in 256-step position agreement for Ruiz codec variants over STEPQuant.
+  - assumption: Weak state channels survive bilateral scaling, and short closed-loop agreement reveals drift obscured by teacher forcing.
+  - endpoint: Qwen3.5 hybrid codec benchmarks, including short AIME-2025 and MuSiQue free rollouts.
+  - open: 16K final-answer accuracy under a shared, measured KV and state cap.
+  - contradicts: At nearly equal payload, the paper's KIVI comparator reaches 90.55%/92.05% at 22.4 MiB with 2-bit KV. This is a hybrid comparison with the same recurrent codec, not a refutation of KIVI's original Transformer results.
+- arXiv:2612.12635 (2026-12) Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution
+  - result: forcing the terminator at a preset threshold cuts truncations 9→2 on 2-bit Qwen3
+  - assumption: the quantization loss is non-termination
+  - endpoint: truncation count and speed
+  - open: no interaction with memory-cap allocation; shortens generation
+- arXiv:2612.12939 (2026-12) Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention
+  - result: GDN 4비트 GGA에서 2K 캘리브레이션의 RULER-2K 점수 41.59가 보정 후 45.78로 상승했다. 32K 캘리브레이션은 45.82였다.
+  - assumption: 짧은 캘리브레이션은 긴 수명의 head를 과소평가한다.
+  - endpoint: 표 5의 동비트 GDN 비교와 별도의 Qwen3.5-2B 검색 실험.
+  - open: 보정된 GGA가 PW 및 공동 KV 배분을 포함한 긴 자연 생성에서도 우세한가.
+- arXiv:2612.16243 (2026-12) KVCC: Compiling KV Cache Optimizations into Production Inference Engines
+  - result: Random Attention raised Qwen3.5-9B MATH-500 serving throughput up to 1.43x. The authors used an 8,192-token KV budget to stay near lossless.
+  - assumption: Compiled eviction can retain its accuracy while engine integration reduces overhead.
+  - endpoint: Hybrid MATH-500 serving throughput on H200, section 5.6.
+  - open: Fixed W4, measured joint state/KV caps, and a 4B accuracy win.
+- arXiv:2612.17776 (2026-12) Premix: Towards Optimal Caching for Hybrid LLM Serving
+  - result: 2.8–7.1× throughput over serving baselines across three hybrids
+  - assumption: Prefix reuse value depends on linked caches and their recovery cost
+  - endpoint: Serving throughput and time to first token on agentic traces
+  - open: Accuracy from trading active state precision against live KV precision
+- arXiv:2611.10096 (2026-11) Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems
+  - result: 68.35% average accuracy at 3 bits on Gemma-4-31B-it, 0.59 points above its strongest quantized comparator
+  - assumption: Recent attention statistics estimate sensitivity of incoming blocks under a shared budget
+  - endpoint: Four multi-agent benchmarks across three backbones
+  - open: Whether active recurrent-state bytes can buy an additional accuracy gain under the same pool cap
+  - contradicts: The mean favors CoMixKV over TurboQuant in this setting. The task-wise reversal on GPQA limits any claim of per-task dominance.
+- arXiv:2611.38968 (2026-11) Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs (추가 구절)
+  - result: §3.3 Qwen3.5-4B에서 KV와 상태의 크기가 T*≈768 토큰에서 같아진다. §6.6 'Reasoning is bounded by the state', 검색은 KV가 결정하지만 KV2+state8은 GSM8K 0.030. §7.1 두 메모리는 거의 독립적으로 배분할 수 있다(약한 초가산). §7.2 감쇠 반감기는 층 순서를 설명하지 못했고, 0번 층이 단일층 효과 합의 38%(+0.2175 nats).
+  - assumption: 512토큰 LM loss와 GSM8K 200문항, 시뮬레이션 양자화.
+  - endpoint: nats/token, GSM8K, needle.
+  - open: 자기 예측(감쇠 순서)이 실패한 이유, 긴 출력에서도 분업이 유지되는지.
+  - contradicts: arXiv:2609.04098, arXiv:2612.00550
+- arXiv:2611.01909 (2026-11) Who Asks, Who Answers: Linear Attention Builds the Query in Hybrid Language Models
+  - result: Final-position Address output transplantation redirected Qwen3.5-9B retrieval in 97–99% across prompt formats. Transplanting the relevant recurrent state redirected 99% in the reported state experiment.
+  - assumption: Linear-attention blocks construct the address used by a later softmax reader.
+  - endpoint: Dictionary retrieval, reader attention and answer changes under activation and state interventions.
+  - open: Magnitude under actual state codecs, equal-byte KV choices and long-output reasoning.
+  - contradicts: Qualifies an attention-only interpretation of split-prefill. Attention can store the answer while a recurrent block constructs the query that selects it. The two interventions are compatible.
+- arXiv:2611.35589 (2026-11) Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models
+  - result: Table 3. On LLaMA-3-8B at 3 average weight bits, uniform GPTQ scored 402 PPL. The HAWQ-style knapsack using Fisher trace times measured layer quantization error scored 19.34 ± 0.38 PPL and gained 10.8 zero-shot accuracy points.
+  - assumption: A local second-order loss approximation and a block-diagonal Fisher treat cross-layer terms as negligible. The headline quantization result uses measured quantization error as well as Fisher sensitivity.
+  - endpoint: WikiText-2 perplexity and seven-task zero-shot accuracy at a specified average weight precision.
+  - open: Every tested 2-bit allocation failed. On LLaMA-2, integer rounding produced identical bit maps for several rules. There is no KV allocation in Table 3.
+  - contradicts: The measured-error knapsack beats the smoother Fisher rules for GPTQ. Bolaco is a cited Bayesian rival for low-rank allocation. Its search-cost comparison does not establish superiority over Bayesian search for KV bits.
+- arXiv:2611.36893 (2026-11) WEAVE: Compressing State Changes Along Native Evolution in Linear Attention LLMs
+  - result: Recurrent prefix checkpoints compress up to 4.26x at held quality; reported to beat INT8 and INT4 on six benchmarks
+  - assumption: State changes are lower-rank than states
+  - endpoint: Task quality and TTFT, Qwen3.5-35B-A3B and Kimi-Linear-48B (abstract only)
+  - open: Live decode state; useful horizon
+  - contradicts: WEAVE beats the tested per-column INT8 and INT4 checkpoint baselines on all six downstream tasks. INT8 still gives lower native-query readout error on both models.
+- arXiv:2611.14246 (2026-11) SinkState: On-the-Fly SVD of Recurrent States for Efficient Hybrid LLM Serving
+  - result: Up to 2.6× lower peak recurrent memory and 1.58× faster decoding across four hybrids
+  - assumption: Live state admits an adaptive low-rank representation
+  - endpoint: Recurrent-state memory, decoding speed and accuracy
+  - open: 16K generation accuracy with live KV and state sharing the same hard cap
+  - contradicts: Provides a low-rank alternative to dense state quantization. I found no equal-byte comparison against PACE or GGA establishing a conflicting quality ranking.
+- arXiv:2611.04169 (2026-11) Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval
+  - result: 126,473 trials, five models: neutral filler keeps accuracy .97-1.00 (to 32K on Qwen2.5-1.5B); conflicting statements at the same positions drop it to .11-.21 at 8K-32K. log(1/evidence attention) explains 35-58% of loss variance, log length at most 8%.
+  - assumption: Attention from the final query token over eight evidence heads stands for retrieval
+  - endpoint: Synthetic key-value retrieval accuracy and loss
+  - open: No quantization; no intervention on attention; predictor models at most 3B
+  - contradicts: Length-driven accounts of retrieval loss
+- arXiv:2611.23388 (2026-11) QDA: Closed-Loop LLM Quantization Design with Agents
+  - result: agent-designed PTQ beats the best public recipe by +0.9/+1.4/+2.2 pp (W4A16/W4A8/W3A16), 64 GPU-h per search; layer-wise error ranked GPTQ above AWQ on Qwen3.5-9B although AWQ was +5.1 pts
+  - assumption: whole-model KL plus long-generation checks select recipes
+  - endpoint: reasoning accuracy
+  - open: no KV/state allocation
+- arXiv:2611.41395 (2026-11) HeadMem: Turning an LLM’s Retrieval Heads into a Compact Memory for Later Question
+  - result: On 128K variable tracking, oracle inclusion raised Llama from 35.8 to 98.8 and Qwen2.5 from 23.0 to 92.2. Their full-cache scores were 60.8 and 39.5.
+  - assumption: A question-independent key index selects text for a bounded reader. Oracle inclusion supplies all five chain statements inside the same reader budget.
+  - endpoint: Variable-tracking score at 128K with 2,048 selected tokens.
+  - open: Whether native compressed prefill preserves cross-passage bindings when evidence availability is held fixed.
+- arXiv:2611.01735 (2026-11) CacheWeave: Learning to Recompute for Efficient Position-Independent KV Caching
+  - result: At 5% recomputation, CacheWeave gained 7.2 accuracy points over CacheBlend and 3.5 over ProphetKV across three models and four tasks.
+  - assumption: An adapted backbone and a query-aware selector can identify cached blocks worth recomputing.
+  - endpoint: QA and retrieval quality at a fixed fraction of recomputed tokens.
+  - open: A selected block can matter for several reasons. The comparison does not identify which answer its contextual state carries.
+- arXiv:2611.11201 (2026-11) When Self-Consistency Hurts: The Hidden Cost of Majority Voting in Small Language Models
+  - result: n=200 per cell: voting gain falls from FP16 to Q4 in 3 of 4 cells (e.g. Gemma-3-1B GSM8K +7.0 to +2.5; Qwen-0.5B MATH-500 +1.5 to -3.0)
+  - assumption: N=5, one seed, weight-only Q4
+  - endpoint: greedy vs SC@5 accuracy
+  - open: other N; invalid or truncated outputs; KV / state quantization; models above 1B
+- arXiv:2612.11121 (2026-11) Later-Use Memory: Attention While Watching Decides What a Streaming Video Model Keeps
+  - result: At equal memory, its attention-based retention scores at least five points above random retention and the paper's DeltaS implementation on LVBench.
+  - assumption: Short-horizon attention after a frame predicts later relevance.
+  - endpoint: Hour-long video QA on Qwen3.5-2B and 9B.
+  - open: State precision and text reasoning during decode.
+- arXiv:2606.27510 (2026-11) The Curse of Multiple Mediators: Hidden Interaction Effects in Activation Patching
+  - result: Derives how ordinary patching effects include dependence on other active paths and demonstrates failures of attribution in the GPT-2 indirect-object identification circuit.
+  - assumption: The response to one mediator can depend on the state of other mediators.
+  - endpoint: Formal patching estimands and controlled GPT-2 circuit interventions.
+  - open: Whether such effects are consequential at hybrid-cache allocation boundaries.
+- arXiv:2610.36617 (2026-11) Balanced State Subspaces with Spectral Rank Allocation for Mamba-2 State Compression
+  - result: At half state dimension, BASS+SPAR reports +0.3 WikiText-2 perplexity points versus +1.6 for GHOST and retains 97% of dense five-digit recall.
+  - assumption: A scalar-identity transition permits a basis change without changing the recurrence's form.
+  - endpoint: Mamba-2 checkpoints from 130M through 2.7B, perplexity and recall.
+  - open: Key-conditioned, ordered erasures in GDN and joint KV/state long-output accuracy.
+- arXiv:2607.29591 (2026-11) ResKV: Reconstructing Omitted Attention Contributions for Fixed-Budget KV Cache Compression
+  - result: Reports improvements across LongBench and RULER at a shared retained KV budget, with a compact residual branch in the same attention normalizer.
+  - assumption: The omitted attention contribution is recoverable from a small per-query residual representation.
+  - endpoint: LongBench and RULER quality, peak memory and throughput under long-context decode.
+  - open: Natural 16K reasoning and packed joint state/KV comparison on the target hybrid.
+- arXiv:2610.11245 (2026-10) Read What Matters: Query-Adaptive Quantization for KV Caches
+  - result: Reading four bits on average from an eight-bit stored cache raises C4 perplexity by at most 0.66% across six base models
+  - assumption: Queries can choose how many retained refinement bits to fetch
+  - endpoint: Perplexity, long-context tasks and logical bytes read
+  - open: A shared retained-capacity decision with live recurrent state
+  - contradicts: The restricted-reader ablation shows that nominal bit rates alone do not predict retrieval. Against TurboQuant, the QA intervals leave the ordering unresolved.
+- arXiv:2610.19605 (2026-10) PN-Mix: Pair-Norm Guided Mixed-Precision Key Cache Quantization for Efficient Long-Output LLM Inference
+  - result: At 2.26 average key bits, PN-Mix stayed within one point of FP16 on the standard-task average across four models. Uniform two-bit KIVI lost 5.0–9.7 points. PN-Mix achieved the highest non-FP16 mean in five of six AIME model–benchmark settings, with the pattern also observed under two-bit values.
+  - assumption: Pair-norm-based channel importance supports mixed key precision without recomputing saliency during decoding.
+  - endpoint: GSM8K, MATH-Algebra, HumanEval and GPQA-Diamond with a 4096-token limit on four dense models. AIME 2024/2025 with a 32768-token limit and ten responses per question on three reasoning models.
+  - open: Whether key saliency and the resulting precision ordering remain useful when the upstream recurrent state that produces the query is itself quantized. The published comparison matches approximate key-bit budgets and does not establish equal whole-runtime peak.
+- arXiv:2610.29545 (2026-10) PACE: Periodic and Channel-Aligned Encoding of Four-Bit Recurrent States
+  - result: At 6.44 state bits/value, 4B MATH-500 62.6 versus DAMP 58.2; RULER-32K tied at 100.
+  - assumption: Periodic rounding and buffered updates.
+  - endpoint: Per-benchmark score at equal resident state cost.
+  - open: Task gains differ even at equal state bytes.
+  - contradicts: Beats the authors' DSQ implementation at equal resident bits on all four backbones. DSQ omits original Q-Mamba fine-tuning. The default mixed buffer helps on the three larger models and loses on 4B.
+- arXiv:2610.15709 (2026-10) Preserving Updates in Low-Bit Recurrent State Quantization
+  - result: Up to 5.3× lower state memory and 1.9× higher decoding speed versus FP32 state
+  - assumption: Small updates lost at rounding can be retained in a low-rank bypass
+  - endpoint: State cost, decoding speed and quality across four recurrent architecture families
+  - open: Whether merging by propagated decision impact improves a joint capacity contest
+  - contradicts: our E-0050 (reversal removal at fixed norm: no effect)
+- arXiv:2610.13778 (2026-10) ReplaySSM: Cache SSM Inputs, Not State
+  - result: 1.20–1.47× standard decoding throughput over tuned vLLM at batch 256 across four hybrids
+  - assumption: Buffered inputs and separate read and update checkpoints amortize state writes
+  - endpoint: Hybrid decoding throughput and accuracy
+  - open: Whether active write buffers should compete with retained KV refinements
+  - contradicts: A low-precision read alone cannot explain the shared-checkpoint loss: protecting the recurrent update recovers most of it on three models.
+- arXiv:2610.14754 (2026-10) GateSight
+  - result: Qwen3.8-27B AIME24/25 32K decode, per-head caps 4096/3072/2048: 93.3/91.7/86.7 (FullKV 95.0); KVzap mean 86.1 (76.7 at 2K), TriAttention 81.7, SnapKV/StreamingLLM 54.4
+  - assumption: GDN write/decay/value-norm signals predict which tokens attention will need later; GDN states unpruned and unquantized; MLP scorer trained on generic text
+  - endpoint: AIME accuracy, SCBench/RULER at entry-count budgets
+  - open: no random-eviction arm, no equal-byte quantization arm, no small hybrid (4B), no quantized state, no redundancy test of the GDN layers
+  - contradicts: arXiv:2609.03430, arXiv:2610.05685 (scorer importance)
+- 2026.wmt-1.129 (2026-10) Probe Before you Answer! Answerability Probing for Abstention in Cross-Lingual Context-Based Question Answering
+  - result: Systems separating an answerability probe from an answer generator scored 67.5% and 62.0% accuracy, versus 81.6% for the best submission.
+  - assumption: Answerability can be read from a frozen model and evaluated separately from answer generation.
+  - endpoint: Cross-lingual document-QA accuracy and answerability decisions.
+  - open: The separate generator does not establish what the original decoder could answer from its own pre-refusal state.
+- 2026.findings-emnlp.2061 (2026-10) What Attention Recalls and Recurrence Controls in Hybrid Language Models
+  - result: KV-only generation retains 64–98% of intact exact-retrieval accuracy. Recurrence alone scores zero on exact retrieval but retains 70–80% on language and persona.
+  - assumption: Cache swaps preserve enough compatibility between donors to locate the source of a generated answer.
+  - endpoint: Retrieved value, output language, and persona after split-prefill or state swap on Qwen3.5 and Falcon-H1.
+  - open: Whether an exact value follows recurrent memory when the competing KV record is weak.
+- arXiv:2610.10062 (2026-10) Loud Failures, Quiet Failures: Fault Detection and Recovery in Tool-Using Language Model Agents
+  - result: Two fault-free runs reached the same terminal state 63.3% of the time. Missing-tool recovery was 39.9%, while corruption remained within run-to-run variation.
+  - assumption: A fault-free repeat estimates background trajectory variation.
+  - endpoint: Detection, plan change, and terminal recovery after controlled tool faults.
+  - open: How much terminal disagreement is attributable to a particular mixed-precision allocation.
+- arXiv:2608.30310 (2026-10) Tail-Replay: Escaping the Curse of Linear Attention in Prefix Caching for Hybrid LLMs
+  - result: On Qwen3.5-4B, 5% prefix replay retained 98.9% of full-prefill LongBench and 99.9% of RULER scores.
+  - assumption: Reuse exact attention KV for a matched prefix and rebuild GDN state from the suffix.
+  - endpoint: Long-input benchmark scores and time to first token.
+  - open: Live-state refresh with compressed KV, equal packed peak memory and 16K sampled output.
+- zenodo:23137174 (2026-10) RER-Q: Reading a Quantized KV Cache with Fresh Samples at Every Decoding Step
+  - result: A fixed seed gives about 12x the per-token KL that fresh draws add along a sequence.
+  - assumption: Sampled decoding; attention-proportional reads
+  - endpoint: KL, speed, LongBench / RULER at five items per task
+  - open: No reasoning benchmark
+- OpenReview:b47jrUdTcU (2026-10) StacKV: Spatio-Temporally Aware Compression of KV Caches in Hybrid Language Models
+  - result: The mirrored abstract reports over 95% of full-cache performance on average for each model at 25% retention and 1.69× throughput versus full cache.
+  - assumption: Low-magnitude recurrent updates identify some useful entries missed by attention, and age quotas preserve local context.
+  - endpoint: Five tasks across three hybrid models, including Qwen3.5-4B, with rolling decode eviction.
+  - open: The opposite emphasis on write magnitude from GateSight is suggestive. The studies use different signals, policies and models, and the StacKV result does not isolate state content from age quotas.
+- arXiv:2610.37921 (2026-10) FAD-KV: Adaptive Dictionary KV Caching for Efficient Reasoning Decoding
+  - result: On Llama-3.1-8B-Instruct, fixed-size FAD-KV GM scored 65.0% LongReason versus fixed Lexico 61.0% and append-style GM 66.0%. On Llama-3.2-3B-Instruct GSM8K, fixed GM scored 22.0% versus Lexico 28.4%.
+  - assumption: Screen a candidate atom pool, sparsely encode incoming KV vectors and replace inactive atoms to keep dictionary size fixed. The per-token sparse codes still consume space.
+  - endpoint: Reasoning accuracy in percent in §§5.1–5.2 and Table 1. §5.3 separately evaluates selected RULER tasks at 8K and 16K.
+  - open: The fixed-dictionary policy sometimes gives up the benefit of append-style growth. The comparison fixes dictionary capacity and does not report a generation-length-independent cap on total KV storage.
+  - contradicts: No direct contradiction. Append-style GM and PL are stronger on some Table 1 cells when dictionary growth is allowed.
+- arXiv:2609.25053 (2026-09) LatentPort: Beyond KV Cache - Cross-Model Transfer of Recurrent Memory in Hybrid Language Models: A 4B-to-9B Hybrid-State Handoff Without Target Prefix Replay
+  - result: Adding recurrent and convolution state to translated KV lowered loss on all 64 PG19 documents, by 0.747 nats/token on average, paired 95% interval [0.6921, 0.8047].
+  - assumption: One geometry-matched Qwen3.5 model pair supports direct recurrent and convolution-state reuse.
+  - endpoint: Document-level teacher-forced continuation loss at 4K.
+  - open: Whether within-model rounding differences persist in recurrent memory or in KV written from it.
+
+## Searches already made
+
+- quantized LLM multi step reasoning error accumulation autoregressive trajectory token perturbation recover self correction quantization generated prefix teacher forcing -> Shared-prefix recovery across joint allocations remained unresolved.
+- recurrent state quantization error accumulation decode horizon stochastic rounding linear attention 2026 arXiv -> Disagreement on SR (helps: 2611.01864, 2611.12127; does not: 2609.38166, 2610.15139); no equal-MSE bias-vs-noise test
+- Targeted full-text checks for prefill, packed boundary states, reserved slots and Table E7 in the STEPQuant paper identified by the stage-2 map -> The serving path permits the proposed causal route. Its reported compression and task averages do not measure how often that route changes retrieved record identity.
+- delta rule key normalization quantization error self-correcting associative memory linear attention state rounding theory -> No theory links write/erase key consistency to the effect of weight rounding.
+- weight quantization error accumulation Gated DeltaNet key projection recurrence static vs dynamic error linear attention quantized weights state drift -> No static-versus-repeated comparison isolates key-projection weights. The flat 32K state error under W4A4 already separates static perturbation from repeated rounding.
+- Gated DeltaNet Qwen3.5 recurrent state quantization long context error accumulation state cache quantization chunk boundaries hybrid arxiv 2026 -> Window frequency, outlier treatment and lifetime-aware precision already have published methods. The unresolved issue is whether an error leaves the recurrence through a persistent attention write.
+- quantization recurrent state Gated DeltaNet hybrid model error accumulation long context -> The flat-plateau claim (2609.04098, context up to 32K) and the decode-accumulation claims (2611.38968, 2610.15139) have not been reconciled. The difference may be context length vs decode requantization count.
+- Low-Discrepancy Dither for Quantized Recurrent State Caches -> Not opened. Claims golden-ratio dither beats SR.
+- recurrent state quantization linear attention Gated DeltaNet low-bit state cache error accumulation -> no paper separates update loss (swamping) from recency precision or per-write variance as the cause of the gains
+- Gated DeltaNet 4-bit recurrent state dither OR error feedback OR sigma-delta sliding window equal bytes Qwen3.5 December 2026 -> no dither/EF vs buffer comparison at equal bytes; delta-rule self-correction vs GDN state fragility not reconciled
+- Gated DeltaNet state quantization low-bit recurrent state error accumulation arXiv -> Decay-based allocation (four papers) against the half-life null in 2611.38968. Stochastic rounding adopted (LoReS) against rejected (2611.38968).
+- hybrid recurrent LLM quantization state perturbation downstream layers feedback fixed input frozen replay amplification KV cache resumed state cross layer theorem perturbation Qwen3.5 quantization functional error -> The joint study supplies a direct hybrid allocation baseline. The checkpoint study measures action agreement after resumption. Neither endpoint distinguishes an obsolete recipient value from a donor value.
+- stochastic rounding vs round-to-nearest recurrent state low bit variance accumulation contraction time constant crossover dither hurts 4-bit -> no bit-width or time-constant crossover model; ReplaySSM appendix: RTN drives FP8/NVFP4 GDN state non-finite by 128K/64K, SR stays finite
+- quantization recurrent state Gated DeltaNet Mamba hybrid state cache quantization error accumulation 2025 arXiv -> all use lifetime/decay weighting or teacher-forced NLL; first-layer concentration unexplained; none tests on-policy termination
+- leak decay recurrent state quantization error accumulation bounded linear attention Qwen3.5 forced forgetting stochastic rounding INT4 state -> decay is read to allocate precision, not imposed to bound error
+- noise shaping recurrent state quantization delta rule key subspace erasure slow directions error accumulation linear attention hybrid arXiv 2612 -> no key-direction noise shaping found
+- KV cache quantization long chain-of-thought error accumulation trajectory divergence vs cache error swap full-precision prefix recovery reasoning 2026 -> No crossing of who wrote the prefix with the precision of the cache holding it
+- hybrid linear attention Gated DeltaNet state slow heads decay retention quantization error accumulation BF16 rounding bias long generation reasoning loops -> Decay rounding and write rounding not separated
+- KVTuner layer-wise mixed precision KV error accumulation long reasoning follow-up -> dense only; no 2026 KVTuner follow-up found
+- chunked prefill quantized KV cache error propagation subsequent chunks prefill attention quantization error accumulation dense LLM mixed precision allocation KVTuner -> TideKV already addresses premature eviction. The unresolved endpoint is reversal of a precision-pair ordering under compressed prefix reads.
+- quantized KV cache long chain-of-thought repetition self-verification loops error accumulation decode tokens 2026 -> accumulation mechanism argued from proxies; cap-hit mechanism not explained
+- recurrent state quantization long generation error accumulation Gated DeltaNet hybrid 2026 -> whether state error saturates (2611.38968, 2609.04098) or builds up (2609.38166, 2609.39185) on long decoding; no test that changes the codec partway through a run
+- recurrent state quantization error accumulation decay time constant gated DeltaNet rounding bias -> 모두 state만 다룸. KV 상한 아래의 공동 할당, 16 b에서 편향과 분산이 바뀌는 지점, 4B 추론에서의 정확도는 다루지 않음
+- After the December 9 refresh, hybrid Gated DeltaNet live KV and recurrent-state allocation, and streaming KV quantization -> The results cover reusable prefix caches and streaming KV coding. Neither evaluation resolves cap-matched live KV × state precision allocation.
