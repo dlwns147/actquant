@@ -26,7 +26,8 @@ unit-level rows, with the file) and check that the smallest detectable differenc
 kill thresholds; if the records cannot give it, do not guess a bound: name the probe that measures it on development
 units (`Probes needed` line), and the PI runs it before review 1. Fill the decision table (every outcome region ->
 its action; if every reachable outcome leads to the same action, unless the measurement itself is a required deliverable, say
-so and stop: the prereg should not run). Fill `Contrast`: its kind
+so and stop: the prereg should not run). Fill `Reference`: the original, unmodified system unless the question needs
+another, with the reason. Fill `Contrast`: its kind
 against the charter's `Component structure` (parts that share a budget chosen jointly; one part's effect with the
 others matched; part costs combined only on the converted unit); for each setting inherited from an earlier run, a
 default or a best development cell that could change adoption, cite the comparison that varied it or mark it

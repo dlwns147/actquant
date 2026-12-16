@@ -22,7 +22,7 @@ Updated: {date}
 
 ## Queue
 <!-- One line per open user request or deliverable, best first: source, completion condition, last substantive
-progress and time, next action or blocker, and when there is one the locked test and its design reviews so far.
+progress and time (no progress for 6 h -> its next step at the next wake, before new work), next action or blocker, and when there is one the locked test and its design reviews so far.
 Gaps / hypotheses waiting for a prereg or a GPU lane, one line each with the source. -->
 
 ## Recent

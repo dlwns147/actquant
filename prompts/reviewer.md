@@ -79,6 +79,8 @@ blocking issue.
   CHARTER.md (section 1, the user's goal and areas) name — a convenient substitute that changes what the result
   means for that setting (a different format, model family, scale or data regime than the one the question is
   about) is blocking unless the prereg argues why the result transfers;
+- the `Reference` line: a reference other than the original, unmodified system with no reason, or arms scored by
+  different measures (each part scored by its own metric where the claim compares them) is an R issue;
 - the `Contrast` line against CHARTER `Component structure` and `directives.md` (R issues): a setting held fixed that
   the request, the charter or the claim is about, with no comparison that varied it (could a WIN leave the requested
   decision unchanged?); an attribution whose other parts are not matched; a joint selection that leaves a shared part

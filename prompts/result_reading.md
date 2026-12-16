@@ -20,7 +20,12 @@ Answer, for the results together:
   - a result on one part of a shared budget read as a joint conclusion, or a joint plan whose part costs are not on
     one validated unit (CHARTER `Component structure`);
   - tasks, models, lengths, settings or constraints the charter or a directive asks for that the result does not
-    cover; a best cell picked from many on development data (selection, not confirmation).
+    cover; a best cell picked from many on development data (selection, not confirmation);
+  - a general negative ("X cannot ...", "no method using X works") from measurements: they show "not seen in these
+    settings"; the general claim needs a derivation;
+  - a reference other than the original, unmodified system, or arms scored by different measures.
+- **kind** of each `shows` line: observation (measured here), hypothesis (an explanation not yet tested) or proof (a
+  derivation the packet cites).
 - **how_sure**: development or untouched units, runs and seeds, audited or not.
 - **answers_request**: does it answer the question the charter or a directive asks, or a narrower one? Quote the
   directive when the design narrows or fixes what the user asked to vary.
@@ -32,7 +37,7 @@ Answer, for the results together:
 
 End with exactly one block:
 ```result_reading
-shows: ["claim with number and uncertainty, from comparison X"]
+shows: ["observation | hypothesis | proof: claim with number and uncertainty, from comparison X"]
 does_not_show: ["what one might conclude | why not (confound / untested fixed setting / not covered / selection)"]
 fixed_untested: [{setting: "...", fixed_in: "pN or brief", conclusion_rests_on_it: true}]
 how_sure: "..."

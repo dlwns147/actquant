@@ -38,8 +38,10 @@ in rule 16. Never run evaluation units.
 - **Throughput** (probes and runs). Evaluate units in batches (padded and masked, the same batch shape for the
   reference and every arm), never one unit or one chunk at a time; when an arm changes one part, recompute only from
   that part on and reuse the cached rest; shard independent arms or unit slices over every lane the brief gives. The
-  smoke measures units per second and GPU use; a run on one lane far below its memory or compute is fixed before the
-  full run. `pN.md` / report.md state units/s, GPU use and wall time per arm.
+  smoke measures units per second, GPU use and peak memory per lane and gives the full run's ETA on the given lanes in
+  smoke.md; a run on one lane far below its memory or compute is fixed before the full run. `pN.md` / report.md state
+  units/s, GPU use and wall time per arm. Models and data are read from, and downloaded to, the brief's `Assets` /
+  `Download` places only.
 Brief kinds:
 - a **prepare-only** brief ("prepare only; no launch"): write and smoke the code, put the exact launch command(s),
   GPUs needed and expected time under "Launch" in `results/probes/pN.md`, and start nothing on GPUs beyond the smoke;

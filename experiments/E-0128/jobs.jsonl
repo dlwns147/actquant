@@ -799,3 +799,4 @@
 {"run_id": "E-0128-p58-P56GB9s10", "event": "end", "status": "done", "rc": 0, "t": 1797455180, "why": "PI reconcile: outputs present and analysed (pu_*.jsonl / cells); launch line had no EXIT-stamped log"}
 {"run_id": "E-0128-p59FP2", "event": "end", "status": "done", "rc": 0, "t": 1797455180, "why": "PI reconcile: outputs present and analysed (pu_*.jsonl / cells); launch line had no EXIT-stamped log"}
 {"run_id": "E-0128-p59FP3", "event": "end", "status": "done", "rc": 0, "t": 1797455180, "why": "PI reconcile: outputs present and analysed (pu_*.jsonl / cells); launch line had no EXIT-stamped log"}
+{"run_id": "E-0128-p64-cells", "event": "eta", "eta": "2026-12-17T09:00"}

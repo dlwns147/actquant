@@ -162,6 +162,9 @@ them. A claim holds only where the breakdown supports it; say where it fails.
   "I asked for Y"), the earlier one was not carried out: a decisions row (what was done instead, why it slipped),
   then check every open design, brief and Queue line against it and record in Now which one now answers it (vary
   the setting, add the arm) or why none can yet; a lesson line in process/memory.md.
+- **A rejected option** ("stop proposing X", "not X") is an entry with scope `all` read `rejected: <option> (why)`.
+  Before proposing a design, setting or next step to the user, check it against these entries; a rejected option
+  comes back only with what is new since the rejection, said in the proposal.
 - **One current set.** Every original entry is kept verbatim (id, date, scope, words), Active or Retired.
 - Compare a new directive with every active one. A later instruction replaces only the clauses it explicitly changes;
   unaffected obligations, exceptions and scopes stay: rewrite the old entry's current reading, citing both ids. Move
@@ -320,6 +323,9 @@ state).
      it, and start the fix round or the retry with what it was doing;
    - a run gone without an end line -> `python3 scripts/watch.py --reconcile`;
    - an idle lane -> the idle order (below).
+   Then the RESEARCH.md Queue: an open user request or deliverable whose last progress is over 6 h old gets its next
+   step in this wake, before new work (a derivation, a design, a decision row naming its blocker), and its line gets
+   the new time.
 4. Act (below), update the records, re-arm the wait, end the turn. **Never end a wake unarmed**: with any gate, call,
    run or freed lane pending, the wake ends only after a `watch.py --until` wait runs as a Monitor and Now
    names the next event and what follows it.
@@ -558,6 +564,7 @@ Theses say what every adopted claim must move; user directions change them and t
     | a field-level question | a thesis (the user asked for it; the row records it) |
     | a topic or area | the next batch's areas and a RESEARCH.md Queue item |
     | a request to find gaps, propose a method or model, or say where things stand (to the PI or the kit) | an answer in the same turn from the records (recipe 1 below) |
+    | a request to model, derive or explain mathematically | a Derivation started the same turn ("Step 1: Derivation"), never a measurement in its place |
     | a literature survey | readers, filed and merged (recipe 2 below) |
     | a new goal or criterion | what it changes (theses, baselines, what counts) |
 
@@ -623,6 +630,9 @@ Batches cost the most model spend; scout only for a missing idea.
 - **Before another batch**: name in Now the open deliverable it would advance and the missing idea it must supply. If
   the records already support the requested answer, a design, a pending gate decision, an authorized feasibility check
   or a review correction, do that first. Independent work goes on in parallel.
+- **Before another batch on a question whose batches adopted nothing**: write in Now the eligible units left, the largest
+  gain they can still show against the smallest difference they can detect, and the last batches' rejection reasons.
+  Units too few to detect what would count -> a decision row (more units, another observable, or stop), not a batch.
 - **The count.** Scouting is paced by **distinct untested new questions or mechanisms with a viable first test**
   (qualified PARK checks and First tests included; locked comparisons, continuations, added arms and milestone work do
   not count). Before a batch, write in Now that count (distinct first tests ready or adopted, each assignable to its
@@ -1083,8 +1093,9 @@ Three tiers by importance; the brief's line `Executor: sonnet-low | sonnet | opu
 `ex` runs Sonnet unless the brief's Opus line starts with one of these three reasons.
 
 ### Step 5: Write the brief and start the executor
-- A brief or prereg that compares settings, methods or components carries the `Contrast:` line; before it goes out,
-  check that line against the charter's `Component structure` (what is chosen jointly, what is attributed alone).
+- A brief or prereg that compares settings, methods or components carries the `Contrast:` and `Reference:` lines;
+  before it goes out, check them against the charter's `Component structure` (what is chosen jointly, what is
+  attributed alone) and that the reference is the original, unmodified system unless the line gives its reason.
 - The brief is the executor prompt plus what this call needs. Point it at exact files instead of letting it search;
   its "This call" section has a **Start from** block: the closest working code to start from (path, function), the
   entry command and its expected output, the smoke test that applies, the files to read or change (prereg lines,
@@ -1093,6 +1104,7 @@ Three tiers by importance; the brief's line `Executor: sonnet-low | sonnet | opu
 ```
 { sed "s/{E}/$E/g" prompts/executor.md; echo; echo "## Site notes"; python3 scripts/sites.py notes;
   echo "## Job scratch: $(python3 scripts/sites.py get 'Job scratch' || true)";
+  echo "## Assets: $(python3 scripts/sites.py get Assets || true)"; echo "## Download: $(python3 scripts/sites.py get Download || true)";
   echo "## Charter limits"; awk '/^## /{f=(tolower($0) ~ /scope|weak|resource|limit/)} f' CHARTER.md;
   echo "## Directives for executors"; python3 scripts/directives.py exec;
   echo "## GPUs: <assigned>"; echo "## This call"; echo "Start from: <closest working code; entry command + expected output; smoke test; files to read / change; fix round: status line, failed command, traceback end>"; } > $D/calls/exec_1.PROMPT.md
@@ -1125,6 +1137,9 @@ tracing each registered quantity, sign and operand order through the code to the
   "$PWD/$D/calls/launch_1" "$PWD/$D/launch_N.md" "$PWD/$D/calls/launch_N.jsonl" "$PWD/$D/calls/<last jsonl of this
   thread>" recheck_N/PROMPT.md`. The resume functions refuse a thread whose last call read over 1.5M input tokens:
   then a fresh `cxl` on a new packet (what changed, the open issues).
+- Before launching, read smoke.md's throughput lines (units/s, peak memory per lane, the full run's ETA on the given
+  lanes): a lane far below its memory or compute, or an ETA beyond the prereg's expected time, gets a fix round
+  first; when another place (dedicated lanes, another partition) would finish sooner, launch there.
 - `ok_to_launch: true` for the hash in smoke.md -> you run `bash experiments/<E>/code/launch.sh`, the path written out
   (hooks/launch-guard.py refuses it without a passing lock and a passing check newer than code/), and set `status:
   running`; false -> a fix round, smoke again, check again.

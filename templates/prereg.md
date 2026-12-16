@@ -10,6 +10,8 @@
   or the claim is about, or that could change adoption: value, basis = user constraint | control | comparison
   <E/pN> that varied it | default, untested, and what the result then cannot decide) | the shared budget and the one
   unit part costs are converted to (charter `Component structure`)
+- Reference: what every arm is compared to: the original, unmodified system by default; any other (a reduced,
+  tuned or earlier variant) with its reason and what the result then cannot say about the original
 - Author: codex | claude (PROCESS.md step 2; the reviewer is the other model)
 - Design route: <batch> K<n>, or none   # PROCESS.md step 1, First test (a go result)
 - accept_if: the gates' accept_if text, verbatim (none)

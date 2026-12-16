@@ -131,3 +131,31 @@ Evidence moved out of PROCESS.md, quoted as it was, under the section and paragr
 - "(12-14: one prereg went through 23 rounds; four for preregs started 12-14 before the commit that set two, two after it, as a trial)"
 ### Step 5: Executor model tier
 - "(12-14: 83% of one project's executor spend was Opus on code 'a test must certify', which is the Sonnet row)"
+
+## 12-16
+### On every wake
+- "(12-16: 7.4 model calls per wake; wakes were 60% of PI spend; 16% of wakes came < 1.5 min after arming)"
+- "(12-16, day-2 wakes: 6.27 calls per wake: reading the wake output file 0.98 (the background-task notice carries only its path), deleting the ended call's calls_running line 0.91 writes, ssh log tails 0.22. A Monitor event carries the text itself but shows only ~3000 characters, hence the 2800-character wake and process/last_wake.txt)"
+### Step 3: Probe
+- "(12-16 qtopics: each probe wrote fresh generation code, 5-9 of 12-15 jobs failed, arms looping to the cap took most GPU time)"
+- "(12-16: 73 of 344 probes in 48 h were re-runs; two experiments ran 30-probe chains; each probe costs an executor start and a PI wake)"
+### Result reading
+- "(user 12-16: probe chains were read by the PI alone, and a setting fixed once for convenience became the 'best' one without a test that varied it)"
+### Step 1: Derivation (math components)
+- "(user 12-16: a project asked to work mathematically kept turning each derivation into a probe and retiring it when an archived number disagreed)"
+### Contrast line and Component structure
+- "(user 12-16, actquant: KV and state merged where separate measures were needed — p12, p28, DEC-1216-a — and one axis fixed where a joint choice was needed — K3 chain, E-0132 p7)"
+
+## 12-17 (progress review of four projects, 30 h; work/1217-progress)
+### On every wake (stale Queue items) / Step 1: Theses and user directions (model or derive)
+- "(12-17 qtopics: the user asked for mathematical modeling 4+ times; the PI noted 'the same instruction three times' and still ran no derivation for 4 h; subset and actquant similar)"
+### Reference line / Result reading (kind, general negatives)
+- "(12-17 actquant: a W4 model used as the reference instead of the original; mixed vs uniform compared with state not fixed; KV and state scored by different measures. subset: 'pre-recovery information cannot work' generalized from measurements)"
+### Replies to the user
+- "(12-17: users asked 'what is X' about internal ids ~15 times in 30 h; English replies after compactions)"
+### Directives: rejected options
+- "(12-17 actquant: an option the user rejected ('stop proposing stride 1') proposed again three times)"
+### Step 1: When to run a batch (units left)
+- "(12-17 nlp: five batches adopted nothing before the 3-15 eligible units were named as the obstacle)"
+### Pre-launch check / brief Assets lines
+- "(12-17: subset E-0103 failed three times on memory, E-0089 waited 2 h on login-node memory; the model location and temp cleanup were pointed out twice by users)"
