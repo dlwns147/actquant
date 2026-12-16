@@ -1,0 +1,29 @@
+# E-0128 p59 — Reproduce the GGA+PW paper's accuracy (arXiv:2610.39931) and compare with its published numbers
+User (12-17 01:5x): "GGA 정확도 원문 비교 해봐". Executor: sonnet. Budget <= 30 GPU-h. Write results/probes/p59.md
+(Korean) + report.md p59 section; jobs lines (launch with eta, end_file). Executors cannot wait: launch detached, end;
+the PI relaunches you.
+Why: every "ours beats GGA+PW" result so far is against OUR reimplementation (Eq. 8 from StateQuant
+methods_ext/gga.py, a third-party port by the PACE author; serving codec fq125 / engine98u ours). The paper's numbers
+were never reproduced (E-0054 only matched trace NLL to our E-0049 port). Paper (Qwen3.5-4B): GGA@4 + PW-S8 at 5.784
+bit/value: AIME 74.00 %, HMMT 57.58 %; STEP@4 + PW-S8 54.67 / 37.58; seven-task macro 69.83 %; 100K generation cap;
+cap-hit (Table 8) GGA@4+PW-S8 4.61 %, FP32 4.54 %; calibration 32 x 2048 tokens.
+Steps:
+0. Protocol (CPU, no GPU): read the paper (https://arxiv.org/html/2610.39931v1; curl on the login node is fine; save the
+   needed passages to knowledge/literature/2610.39931.md) and write the exact protocol table: tasks and item counts
+   (which AIME years, HMMT set), samples per item, decoding (temperature, top-p, seed), chat template / thinking mode,
+   max tokens (100K), weights precision (BF16 or quantized), KV precision, the state bit plan (GGA@4 target, PW-S8 queue,
+   pivot rule), calibration set, metric (pass@1 mean over samples?). Mark every item the paper does not state.
+   Compare it line by line with our setup (W4 AWQ weights, K3 KV, MATH p12, cap 16,384): "differs / same".
+1. Cost estimate from the paper's mean output length (29.07K for GGA@4+PW-S8) x items x samples, at our measured
+   engine throughput; pick the cheapest arm set that tests reproduction: FP32-state control + GGA@4+PW-S8 (paper bit
+   plan via our Eq. 8 / StateQuant port) on AIME and HMMT, paper weights/KV precision, paper decoding, 100K cap if the
+   engine supports it (else the longest supported and say so). If the full sample count does not fit 30 GPU-h, use
+   fewer samples per item and state the resulting CI.
+2. Smoke one item per arm (D-113), then run: shared Slurm pools (RTXPro6000, A100/H200; jobs aqrl_*; 4 CPUs/GPU; no
+   --time; the model path inside Slurm containers is /SSD/huggingface/Qwen/Qwen3.5-4B, p57 found the other path
+   missing) and any gs15 GPU free twice 40 s apart (never 3, 6).
+3. Report: our accuracy vs the paper's per task with binomial / bootstrap CI over items x samples, the FP32 control vs
+   the paper's FP32, cap-hit vs Table 8, measured state bit/value vs 5.784. Verdict per task: reproduced (paper value
+   inside our CI), not reproduced (outside), or not comparable (protocol difference named).
+Rules: no filesystem-wide grep/find; never sacct, pkill -f, pgrep -f; never read HF_TOKEN; no HF downloads on the
+login node (a missing dataset: fetch on gs15 inside aqrl_main or a CPU Slurm job).
