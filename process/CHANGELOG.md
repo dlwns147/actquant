@@ -157,3 +157,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-16 11:2x kit 3f38d38 applied (family harness with arguments, small-slice screen of every arm, prepare-and-launch briefs; PROCESS.md + prompts/executor.md patched).
 - 2026-12-16 11:3x kit c1fee59 applied (watch.py wake-once state, directives.py every, Contrast: line replaces Held fixed:, CHARTER Component structure pending user text).
 - 2026-12-16 12:1x kit c955763 applied (wake by Monitor, wake text <= 2800 chars + process/last_wake.txt, ended calls moved to process/calls_ended.txt by watch.py; CLAUDE.md patched, hourly cron replaced, wait re-armed with Monitor).
+- 2026-12-16 17:2x kit c7be23f -> daa074e: copied scripts/watch.py (server runs close only by EXIT stamp), scripts/issue.py (wait retries fetch timeouts).

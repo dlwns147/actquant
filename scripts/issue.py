@@ -279,12 +279,17 @@ def wait(poll_s: float | None = None, max_s: float | None = None) -> list[dict]:
         seen = set(json.loads(_seen_path().read_text(encoding="utf-8")))
     except (OSError, ValueError):
         seen = set()
-    t0 = time.time()
+    t0, fails = time.time(), 0
     while True:
         try:
             new = [i for i in waiting() if f"{i['number']}@{i['updated']}" not in seen]
+            fails = 0
         except (SystemExit, OSError, subprocess.TimeoutExpired) as e:  # network / key problem: say it, do not hang
-            print(f"inbox not reachable: {e}")
+            fails += 1                     # 12-16: single fetch timeouts (a busy login node) ended the wait 3 times
+            if fails < 5 and not isinstance(e, SystemExit):
+                time.sleep(poll)
+                continue
+            print(f"inbox not reachable ({fails} tries): {e}")
             return []
         if new:
             seen |= {f"{i['number']}@{i['updated']}" for i in new}

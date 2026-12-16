@@ -144,7 +144,7 @@ def open_exps() -> set:
             out |= set(re.findall(r"E-\d+", p[1]))
     for exp, _, x, _ in open_runs():
         pid = str(x.get("pid", ""))
-        if pid.isdigit() and ours(x.get("host")) and not str(x.get("where", "")).startswith("ssh") and group_alive(pid):
+        if pid.isdigit() and ours(x.get("host")) and not remote_host(x) and group_alive(pid):
             out.add(exp)
     return out
 
@@ -157,6 +157,17 @@ def pidhost(tok: str):
     """'1234@gs14' -> ('1234', 'gs14'); a bare pid (older lines) belongs to this machine."""
     pid, _, host = str(tok).partition("@")
     return pid, host or HOST
+
+
+def remote_host(x: dict) -> str:
+    """The server a run lives on when its `where` names one (`ssh:<host>[:..]` or a bare `<host>[:..]`), else ''
+    (slurm, local, this machine). A remote run's pid is its launcher here (an ssh / docker start that exits at once):
+    it closes only by its end_file's EXIT stamp, never by that pid (issue 261216-1442-qtopics-10ab)."""
+    w = str(x.get("where", "")).strip()
+    h = (w[4:] if w.startswith("ssh:") else w).split(":")[0].strip()
+    if not h or h in ("slurm", "local") or w.startswith("slurm"):
+        return ""
+    return "" if h in (HOST, socket.gethostname()) else h
 
 
 def ours(host) -> bool:
@@ -346,18 +357,18 @@ def snapshot(cfg) -> dict:
             state = q.get(sid[rid])
             if state is None:
                 c[f"end:job {rid}"] = f"run {exp} {rid} (slurm {sid[rid]}) left the queue with no end line -> reconcile"
-        elif x.get("pid") and not str(x.get("where", "")).startswith("ssh") and not ours(x.get("host")):
+        elif x.get("pid") and not remote_host(x) and not ours(x.get("host")):
             c[f"away:job {rid}"] = f"run {exp} {rid} (pid {x['pid']}) runs on {x.get('host')}, not here -> check it there"
-        elif x.get("pid") and not str(x.get("where", "")).startswith("ssh") and not group_alive(str(x["pid"])):
+        elif x.get("pid") and not remote_host(x) and not group_alive(str(x["pid"])):
             c[f"end:job {rid}"] = f"run {exp} {rid} (pid {x['pid']}) is gone with no end line -> watch.py --reconcile"
-        elif x.get("pid") and not str(x.get("where", "")).startswith("ssh"):
+        elif x.get("pid") and not remote_host(x):
             state = "RUNNING"
         if state == "RUNNING" and x.get("log"):
             a = age_min(x["log"])
             if a is not None and a > cfg["job_stall_min"]:
                 c[f"stall:job {rid}"] = f"run {exp} {rid} stalled: its log is unchanged for {a:.0f} min"
     for x in (x for _, _, x in runs):
-        if str(x.get("pid", "")).isdigit() and ours(x.get("host")) and not str(x.get("where", "")).startswith("ssh"):
+        if str(x.get("pid", "")).isdigit() and ours(x.get("host")) and not remote_host(x):
             known.add(int(x["pid"]))
     for f in glob.glob("experiments/*/jobs.jsonl"):          # every run not ended owns its pid, whatever its status
         last = {}                                             # word or whether an executor still owns the experiment
@@ -534,7 +545,7 @@ def reconcile():
             continue
         if rid in ids:
             gone = q is not None and ids[rid] not in q
-        elif str(x.get("pid", "")).isdigit() and not w.startswith("ssh"):
+        elif str(x.get("pid", "")).isdigit() and not remote_host(x):
             gone = ours(x.get("host")) and not group_alive(str(x["pid"]))
             a = age_min(x["log"]) if gone and x.get("log") else None
             if a is not None and a < 10:              # its log still grows: something of the run lives on
@@ -1007,7 +1018,7 @@ def _log_tail(rid: str, n: int = 6) -> str:
             return ""
     else:
         w = str(x.get("where", ""))
-        host = (w[4:] if w.startswith("ssh:") else "").split(":")[0].strip()
+        host = remote_host(x)
         if not host:
             return ""
         try:
