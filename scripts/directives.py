@@ -4,7 +4,8 @@
   python3 scripts/directives.py <scope> [<scope> ...] [--file process/directives.md] [--readings]
   python3 scripts/directives.py --check <old> <new>   (a tidy kept every entry line; exit 1 names the lost ones)
 
-Prints every entry under `## Active` whose scope field (`- D-n · date · scope · ...`) is one of the scopes or `all`,
+Prints every entry under `## Active` whose scope field (`- D-n · date · scope · ...`) is one of the scopes or `all`
+(the scope `every` prints every Active entry),
 with its continuation lines (indented lines under the entry). `PI reading:` lines are left out unless --readings.
 """
 from __future__ import annotations
@@ -65,9 +66,10 @@ def main(argv=None) -> int:
     if not f.exists():
         return 0
     want = {s.lower() for s in a.scopes} | {"all"}
+    every = "every" in want                            # every Active entry, whatever its scope (derivation packets)
     for e in entries(f.read_text(encoding="utf-8", errors="replace")):
         sc = set(re.split(r"[ ,/+]+", scope_of(e[0])))
-        if sc & want:
+        if every or sc & want:
             print("\n".join(ln for ln in e if a.readings or "PI reading" not in ln))
     return 0
 

@@ -17,6 +17,8 @@ Answer, for the results together:
     both changes;
   - a setting held fixed in this call or inherited from an earlier one (`earlier/`) and never varied, on which the
     conclusion depends -> name the setting, where it was fixed, and that it is untested;
+  - a result on one part of a shared budget read as a joint conclusion, or a joint plan whose part costs are not on
+    one validated unit (CHARTER `Component structure`);
   - tasks, models, lengths, settings or constraints the charter or a directive asks for that the result does not
     cover; a best cell picked from many on development data (selection, not confirmation).
 - **how_sure**: development or untouched units, runs and seeds, audited or not.

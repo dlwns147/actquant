@@ -5,9 +5,11 @@
 - Parent: the claim / experiment this continues and what it leaves open (none for a new question); a variant of the
   parent says why its answer could change the parent's conclusion
 - Premises: measured numbers this design rests on, each with its source experiment and audit status (none)
-- Held fixed: each setting the user's request, the charter or the claim is about, or that could change adoption, and
-  that this design does not vary: value | basis (user constraint | control | comparison <E/pN> that varied it |
-  default or convenience, untested) | what the result then cannot decide (none)
+- Contrast: kind (attribution: one part's effect, the other parts matched | interaction | joint selection: every
+  part of a shared budget chosen together) | what varies | what is held fixed (each setting the request, the charter
+  or the claim is about, or that could change adoption: value, basis = user constraint | control | comparison
+  <E/pN> that varied it | default, untested, and what the result then cannot decide) | the shared budget and the one
+  unit part costs are converted to (charter `Component structure`)
 - Author: codex | claude (PROCESS.md step 2; the reviewer is the other model)
 - Design route: <batch> K<n>, or none   # PROCESS.md step 1, First test (a go result)
 - accept_if: the gates' accept_if text, verbatim (none)

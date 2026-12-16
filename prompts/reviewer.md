@@ -79,10 +79,11 @@ blocking issue.
   CHARTER.md (section 1, the user's goal and areas) name — a convenient substitute that changes what the result
   means for that setting (a different format, model family, scale or data regime than the one the question is
   about) is blocking unless the prereg argues why the result transfers;
-- a setting held fixed that the user's request, the charter or the claim is about (a default, an earlier grid's
-  choice, a best development cell), with no comparison that varied it: could a WIN leave the requested decision
-  unchanged? Then it is an R issue (check `Held fixed` against `directives.md`); give the concrete alternative arm
-  and the action it changes; the fix varies it or narrows the registered action openly;
+- the `Contrast` line against CHARTER `Component structure` and `directives.md` (R issues): a setting held fixed that
+  the request, the charter or the claim is about, with no comparison that varied it (could a WIN leave the requested
+  decision unchanged?); an attribution whose other parts are not matched; a joint selection that leaves a shared part
+  fixed; part costs combined without the converted unit. Give the concrete alternative arm and the action it
+  changes; the fix varies it, matches it, or narrows the registered action openly;
 - the design shrank the question: the PoC tests a narrower or easier claim than the adopted one (a stratum, a proxy,
   a feasibility check) without saying so;
 - the result would be read from an average: no `Breakdown` factors where a win could come from one task, model or

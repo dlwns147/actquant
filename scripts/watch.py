@@ -898,6 +898,40 @@ def idle_lanes_report() -> bool:
         return False
 
 
+REPORTED = "process/watch_reported.txt"
+
+
+def reported_keys(base: dict) -> set:
+    """ended: / released: keys a wake already printed. 12-16 (qtopics): a job's failed end line written just before
+    the PI re-armed sat in the wait's baseline and woke nobody for 80 min. First use: today's keys count as reported."""
+    if not os.path.exists(REPORTED):
+        mark_reported(base.items())
+    try:
+        return set(open(REPORTED).read().splitlines())
+    except OSError:
+        return set()
+
+
+def mark_reported(items) -> None:
+    """Record the printed wake items; a reported run end also covers the end lines its reconcile writes next."""
+    keys = []
+    for k, m in items:
+        keys.append(k)
+        if k.startswith("end:job "):
+            rid = k[len("end:job "):]
+            keys.append(f"ended:job {rid}")
+            mm = re.match(r"run (\S+) ", m or "")
+            if mm:
+                keys.append(f"ended:exp {mm.group(1)}")
+    try:
+        old = open(REPORTED).read().splitlines() if os.path.exists(REPORTED) else []
+        new = [k for k in dict.fromkeys(keys) if k.startswith(("ended:", "released:")) and k not in old]
+        with open(REPORTED, "w") as fh:
+            fh.write("\n".join((old + new)[-500:]) + "\n")
+    except OSError:
+        pass
+
+
 def group_of(name: str) -> str:
     """The experiment or batch a call belongs to: E-0001/exec_p3 -> E-0001; scouts/261215-1533-40UV/gate -> the batch."""
     m = re.search(r"E-\d+|\d{6}-\d{4}-[\w.-]+?(?=/|$)", name)
@@ -1027,15 +1061,19 @@ def main(argv=None) -> int:
     base = settle_ends(base)
     first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k])) for k in base}
     now = [(k, base[k]) for k, v in first.items() if v]
+    seen_before = reported_keys(base)
+    unseen = [(k, m) for k, m in base.items() if k.startswith(("ended:", "released:")) and k not in seen_before
+              and not ok(k, m)]
     if any(not k.startswith("end:call ") for k, _ in now):   # something else wakes now: the ended calls come along
-        print("\n".join(f"WAKE {stamp()} {m}" for _, m in now))
-        print("\n".join(wake_facts(now, base)))
+        print("\n".join(f"WAKE {stamp()} {m}" for _, m in now + unseen))
+        print("\n".join(wake_facts(now + unseen, base)))
+        mark_reported(now + unseen)
         return 0
     # 12-16: a call that ended while the PI was still in its turn (16% of wakes came < 1.5 min after arming) starts
     # the calm gather instead of an instant wake, so it shares one wake with the next ends
     seen_idle, gather_end, t_first = {}, None, None
     idle_report = idle_lanes_report()
-    got = [(k, base[k]) for k, v in first.items() if v and k.startswith("end:call ")]
+    got = [(k, base[k]) for k, v in first.items() if v and k.startswith("end:call ")] + unseen
     while time.time() < deadline or got:
         time.sleep(max(1, min(a.poll, (gather_end or deadline) - time.time())))
         cur = settle_ends(snapshot(cfg))
@@ -1066,6 +1104,7 @@ def main(argv=None) -> int:
                     and not ok(k, v)]
             print("\n".join(f"WAKE {stamp()} {m}" for _, m in got + pend))
             print("\n".join(wake_facts(got + pend, cur)))
+            mark_reported(got + pend)
             print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
             return 0
     pend = snapshot(cfg)

@@ -170,7 +170,8 @@ them. A claim holds only where the breakdown supports it; say where it fails.
   dropping no restriction.
 - Retire a clause as `kit <commit>` only when that commit covers its full scope for every affected role.
 - Never drop a requirement to meet the size cap: merge overlapping entries instead. A merge is one new Active entry
-  `- D-n · date · scope · merged D-a, D-b, ... — <the current rule, every obligation of each kept>`; the originals
+  `- D-n · date · scope · merged D-a, D-b, ... — <the current rule, every obligation of each kept with its own scope
+  and exceptions ("D-a, KV only: ...")>`; the originals
   move to Retired verbatim with `merged into D-n`.
 - Tidied by `dtidy` from the hourly check ("Hourly check"); the hook prints `DIRECTIVES INCOMPLETE` when not all of Active
   fits: read the whole file before any decision, dispatch or launch, and consolidate in that wake.
@@ -293,11 +294,10 @@ state).
   interactive turn arms one.
 
 ### On every wake
-1. **Three model calls for an ordinary wake** (each call re-reads the whole context; 12-16: 7.4 per wake, 60% of PI
-   spend in wakes): (a) read the wake output: the WAKE lines and the facts under them (each ended call's answer end,
+1. **Three model calls for an ordinary wake** (each call re-reads the whole context): (a) read the wake output: the WAKE lines and the facts under them (each ended call's answer end,
    the lanes now, Now), with whatever they leave open (a report's verdict lines, a probe file) in the same Bash call;
    (b) decide, then send in one message, as parallel tool calls, every record write, start, `--lanes` and the re-arm;
-   (c) act on what `--lanes` showed, or end. Take more calls only for what (a) showed is missing. the full Resume is for
+   (c) act on what `--lanes` showed, or end. Take more calls only for what (a) showed is missing. The full Resume is for
    a session start, a compaction or missing state. A wake whose conditions are all already explained in Now (`--ok`),
    with nothing else changed, is one short turn: the GPU checker, re-arm, end; no re-reading of records.
 2. **Run the GPU checker**: `python3 scripts/watch.py --lanes`, its idle / busy line in Now (idle lanes first),
@@ -502,13 +502,11 @@ Codex reviews what the PI chooses next; the PI still decides.
 - Once a week (a Now line), count the disagreements and which side later results supported.
 
 ### Result reading
-Codex reads every exploratory result before the PI uses it (user 12-16: probe chains were read by the PI alone, and a
-setting fixed once for convenience became the "best" one without a test that varied it). The PI still decides.
-- When: a First test result, and a probe result the PI is about to use outside a review: to choose or fix a setting,
-  drop an option, start the next design on it, or write a `finding`, candidate, "method in use" or digest line. A fact
-  probe that answers a review issue goes into the next review packet instead (the reviewer reads it). Results that
-  arrive together go in one call. Scored experiments have their audit instead.
-- Model: astra (`cx`), as for gates: the reading fixes what later designs rest on.
+Codex reads an exploratory result before the PI uses it; the PI still decides.
+- When: a First test result, and a probe result about to be used outside a review (to choose or fix a setting, drop
+  an option, start the next design on it, or write a `finding`, candidate, "method in use" or digest line). A fact
+  probe for a review goes to the reviewer instead; results that arrive together go in one call; scored experiments
+  have their audit. Model: astra (`cx`).
 - Packet (blind: never RESEARCH.md, the PI's notes, findings.md):
 ```
 R=process/readings/<E>-<pN>; mkdir -p $R/results $R/briefs $R/earlier
@@ -517,17 +515,15 @@ cp CHARTER.md $R/; python3 scripts/directives.py pi > $R/directives.md
 cp prompts/result_reading.md $R/PROMPT.md; source scripts/kit.sh
 cx "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading" "$PWD/$R/reading.md"
 ```
-- While it runs, write your own reading in Now (`reading <E>-<pN>: shows ... / next ...`), then read `reading.md`
-  and compare:
-  - every `fixed_untested` item with `conclusion_rests_on_it: true` and every confounded comparison is either tested
-    in the next design (vary the setting, or the matched comparison) or kept as a named premise in that design's
-    brief with the reason; never carried silently;
-  - `answers_request: narrower` with a quoted directive: the next design answers the user's question, or Now says why
-    the narrower step comes first;
+- While it runs, write your own reading in Now (`reading <E>-<pN>: shows ... / next ...`); then compare:
+  - each `fixed_untested` item the conclusion rests on, each confounded comparison and each component result read as
+    a joint one is tested in the next design or kept there as a named premise with its reason;
+  - `answers_request: narrower`: the next design answers the user's question, or Now says why the narrower step
+    comes first;
   - a different `shows` or `next` -> a decisions.jsonl row with both readings and the one you act on.
-- A finding, candidate or "method in use" line cites the reading (`process/readings/<id>`) it agrees with or answers.
-- The next dependent design waits for the reading at most 15 min; work that does not depend on it goes on, and so
-  does the next probe of the `Plan:` or grid a brief already named (start it in the same message as the reading).
+- A finding, candidate or "method in use" line cites its reading (`process/readings/<id>`).
+- The next dependent design waits for it at most 15 min; independent work goes on, and so does the next probe of a
+  `Plan:` or grid a brief already named (started in the same message as the reading).
 
 ## One idea, end to end
 
@@ -794,7 +790,7 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
 | **First test** | the cheapest contrast from both gates' `design` lines, every rival or comparator they named as a control arm | 2 GPU-h on one lane by default, up to 8 GPU-h when both gates price it so, spread over lanes so it returns within the Cycle | the brief's go / retire / in-between result (below) |
 
 - **The First test brief** (the author writes it from both gates' `design` lines): the contrast, its control arms, its
-  cost, a `Held fixed:` line (as in templates/prereg.md), and before any run three results: go on, retire, and in between (default for in between: stop with the
+  cost, a `Contrast:` line (templates/prereg.md), and before any run three results: go on, retire, and in between (default for in between: stop with the
   `finding` line; the question and the new fact go to the next batch's leads). It runs as an exploratory probe
   (`ex $E pN sonnet <cap>`): no design review, no lock; every comparison and the units looked at are recorded.
 - Either result is applied at once and reused wherever the same assumptions hold.
@@ -813,13 +809,12 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
   probe reaches a claim only through a confirmatory experiment on untouched units.
 
 ### Step 1: Derivation (math components)
-For a component the charter marks `deliverable: math` (user 12-16: a project asked to work mathematically kept turning
-each derivation into a probe and retiring it when an archived number disagreed). The result is a reviewed derivation;
-measurements serve it and never close it.
+For a component the charter marks `deliverable: math`: the result is a reviewed derivation; measurements serve it
+and never close it.
 - **Start**: a valuable gate result on such a component ("Apply the gate verdicts"), or a derivation the user or the PI
   asks for (it still passes the value gate as a PI candidate). The gates' `design` line is the proof plan.
 - **Packet** `P=process/derivations/<id>`: `task.md` (the question, the gate lines, the decision it serves), CHARTER.md,
-  `directives.md` (`python3 scripts/directives.py all`), `earlier/` (earlier derivations of the component and their
+  `directives.md` (`python3 scripts/directives.py every`), `earlier/` (earlier derivations of the component and their
   reviews), `facts/` (measured facts with criterion, units, scope); `sed "s/{id}/<id>/g" prompts/derivation.md >
   $P/PROMPT.md`; author `cx` (Codex) or `cl` (Claude) to `$P/derivation.md`; save its block.
 - **Proof review** by the other model, fresh: `$P/review_N/` with the same files plus `derivation.md`,
@@ -988,31 +983,21 @@ tests, exploratory probes).
 - What goes back to review and what to a fix check: "4. Fix check, then Lock".
 
 ### Step 3: Probe
-- A review issue or your own doubt that turns on a measurable fact (eligible units, whether a needed tier /
-  combination exists and how many, a stored dtype, time or memory per unit, a quantity that may be empty or constant)
-  is probed, not argued over rounds: `ex $E pN sonnet 3` (brief in `calls/exec_pN.PROMPT.md`: the executor prompt,
-  built as in step 5, plus the facts and how to measure each, development units only; a probe that compares
-  settings or methods adds a `Held fixed:` line as in templates/prereg.md).
-- **Family harness and screening** (prompts/executor.md "Probe call"; 12-16 qtopics: each probe wrote fresh
-  generation code, 5-9 of 12-15 jobs failed, and arms looping to the cap took most GPU time): probes of one family
-  call one smoked, versioned harness with arguments, which the brief's "Start from" names once it exists; every arm
-  is screened on a small slice before the full generation, and a degenerate arm is reported, not run in full.
-- **One probe call carries every open fact** of the experiment: collect what the review, the design and your own
-  doubts leave open, and give each fact its follow-up per possible answer ("if fewer than N units, also count ...;
-  if the dtype is X, also measure ..."), so an answer does not need another call. A probe that compares settings or
-  methods runs every arm of the comparison in that one call (the grid, not one arm per call), and checks its own
-  outputs before it returns (empty or constant outputs, an invalid configuration, a missing control arm).
-- Later probes of the same experiment (`ex` checks both, for briefs written since its 12-16 commit):
-  - the brief has `Already measured: <earlier probe files, what each answered, the fact they leave open>`; a re-run
-    of a probe (p3b after p3) says there why the earlier one did not answer;
-  - from the fifth on, the experiment has a Result reading and the brief a `Plan: <the facts still open, all in this
-    call, what each answer changes>` line.
-  No cap on probes: a needed fact is always measured; a chain of one-fact calls is what this avoids (12-16: 73 of
-  344 probes were re-runs, two experiments ran 30-probe chains; each probe costs an executor start and a PI wake).
-- It writes `results/probes/pN.md`; the PI checks the receipt and that file (no file = the probe failed), and starts
-  its Result reading (below) before the result moves the plan. The next
-  review round (or fix check) starts only with that file in its packet: never resubmit with the measurement promised
-  or argued.
+- A review issue or a doubt that turns on a measurable fact (eligible units, whether a needed tier / combination
+  exists and how many, a stored dtype, time or memory per unit, a quantity that may be empty or constant) is probed,
+  not argued over rounds: `ex $E pN sonnet 3`, brief `calls/exec_pN.PROMPT.md` = the executor prompt (step 5) plus
+  the facts, how to measure each and the follow-up per possible answer, development units only. A probe that
+  compares settings, methods or components carries the `Contrast:` line (templates/prereg.md) and runs every arm of
+  the comparison in that one call.
+- **One call carries every open fact** of the experiment. A later probe of it adds `Already measured: <earlier probe
+  files, what each answered, the fact they leave open>` (a re-run says why the earlier one did not answer); from the
+  fifth on, also `Plan: <the facts still open, all in this call, what each answer changes>` and the experiment's
+  Result reading exist (`ex` checks both). No cap: a needed fact is always measured.
+- The executor builds it on the family harness, screens every arm first and keeps what later probes reuse
+  (prompts/executor.md "Probe call").
+- It writes `results/probes/pN.md` (no file = the probe failed); its Result reading comes before the result moves
+  the plan; the next review round (or fix check) starts only with that file in its packet, never with the
+  measurement promised or argued.
 - **Exploratory results.** Record every exploratory comparison, the failed ones and the units looked at included. A
   promising one goes first to the next gate or prereg, citing the result and how it was selected; its confirmation
   uses untouched units, and review, lock and audit rules stay.
@@ -1091,6 +1076,8 @@ Three tiers by importance; the brief's line `Executor: sonnet-low | sonnet | opu
 `ex` runs Sonnet unless the brief's Opus line starts with one of these three reasons.
 
 ### Step 5: Write the brief and start the executor
+- A brief or prereg that compares settings, methods or components carries the `Contrast:` line; before it goes out,
+  check that line against the charter's `Component structure` (what is chosen jointly, what is attributed alone).
 - The brief is the executor prompt plus what this call needs. Point it at exact files instead of letting it search;
   its "This call" section has a **Start from** block: the closest working code to start from (path, function), the
   entry command and its expected output, the smoke test that applies, the files to read or change (prereg lines,

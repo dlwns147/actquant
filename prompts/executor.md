@@ -25,8 +25,12 @@ in rule 16. Never run evaluation units.
 - **Family harness.** Probes of one family (the same generation / scoring path; other arms, variants, data sets or
   units) call one shared harness that takes those as arguments: the one the brief's "Start from" names, else
   `experiments/<E>/code/harness/` you write now as that harness (arguments, not copies per probe), smoke once with a
-  known-answer check, and tag with a version in `pN.md`. Later probes pass arguments; a change to the harness is a
-  new version with its own smoke. Never a new per-probe generation script when a harness covers the arms.
+  known-answer check, and tag with a version in `pN.md`. Its smoke starts with a preflight: paths and mounts exist,
+  imports load, every input an arm swaps in is complete, each step fits in memory, every expected arm is configured,
+  and the scorer reads the smoke outputs. Later probes pass arguments; a change to the harness is a new version with
+  its own smoke. Never a new per-probe generation script when a harness covers the arms. A rerun skips arms whose
+  outputs exist and validate for the same configuration; per-unit results and builds the family reuses stay (list
+  them under Cleanup as kept).
 - **Screen, then the full run.** Before generating on all units, run every arm on a small slice (32 units by default,
   the real generation cap) and check its outputs: share that hit the cap, loops / repetition, empty or constant
   outputs. An arm whose screen is degenerate (most outputs at the cap or looping) is reported with its screen numbers
