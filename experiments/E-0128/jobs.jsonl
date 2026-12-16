@@ -827,3 +827,22 @@
 {"run_id": "E-0128-p64-acc", "event": "started", "t": 1797463093, "why": "P64JD7/JD9/JD7s10/JD9s10 on gs15 GPUs 0,1,2 via code/p52acc.sh"}
 {"run_id": "E-0128-p65s2", "event": "end", "status": "done", "rc": 0, "start": 1797462641, "end": 1797463642, "slurm": "1817858"}
 {"run_id": "E-0128-p65s3", "event": "end", "status": "done", "rc": 0, "start": 1797462652, "end": 1797463678, "slurm": "1817859"}
+{"run_id": "E-0128-p65s4-gs15", "event": "end", "status": "done", "rc": 0, "t": 1797464730, "why": "PI: chain log EXIT rc=0"}
+{"run_id": "E-0128-p65s5-gs15", "event": "end", "status": "done", "rc": 0, "t": 1797464730, "why": "PI: chain log EXIT rc=0"}
+{"run_id": "E-0128-p65s6-gs15", "event": "end", "status": "done", "rc": 0, "t": 1797464730, "why": "PI: chain log EXIT rc=0"}
+{"run_id": "E-0128-p65s7-gs15", "event": "end", "status": "done", "rc": 0, "t": 1797464730, "why": "PI: chain log EXIT rc=0"}
+{"run_id": "E-0128-p60-P60U8N", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p60-P60U8Ns10", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p62-P62C72", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p62-P62C82", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p62-P62C93", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p62-P62JG72s10", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p62-P62D93s10", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p62-P62C72s10", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p62-P62C82s10", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p62-P62C93s10", "event": "end", "status": "done", "rc": 0, "t": 1797464740, "why": "PI reconcile: results read (p60 / p62 analysed)"}
+{"run_id": "E-0128-p65s4", "event": "end", "status": "cancelled", "rc": 0, "t": 1797464740, "why": "Slurm shard cancelled; rerun on gs15 as p65s4-gs15 (done)"}
+{"run_id": "E-0128-p65s5", "event": "end", "status": "cancelled", "rc": 0, "t": 1797464740, "why": "Slurm shard cancelled; rerun on gs15 as p65s5-gs15 (done)"}
+{"run_id": "E-0128-p65s6", "event": "end", "status": "cancelled", "rc": 0, "t": 1797464740, "why": "Slurm shard cancelled; rerun on gs15 as p65s6-gs15 (done)"}
+{"run_id": "E-0128-p65s7", "event": "end", "status": "cancelled", "rc": 0, "t": 1797464740, "why": "Slurm shard cancelled; rerun on gs15 as p65s7-gs15 (done)"}
+{"run_id": "E-0128-p64-acc", "event": "eta", "eta": "2026-12-17T11:30"}

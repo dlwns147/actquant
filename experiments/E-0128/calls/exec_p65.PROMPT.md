@@ -25,3 +25,8 @@ gs15 GPUs 4, 5, 7 are now free and reserved for p65 (p64 analysis/accuracy uses 
 aqrl_main (as root; each its own new log), keep 1817858/1817859 running. When all 8 shards are done (or in a detached
 waiter), run ana_p65.py and mkp65.py, then launch the accuracy runs on gs15 GPUs 4/5/7 with p52acc.sh (seeds 6-9 and
 10-13). End after launching; the PI relaunches you for the read.
+
+## Continuation 2 (PI, 12-17 08:4x)
+All 8 shards are done (Slurm s0-s3 rc 0; gs15 chains s4-s7 EXIT rc 0). Now: run ana_p65.py and mkp65.py, write the
+results, then launch accuracy on gs15 GPUs 4, 5, 7 (p52acc.sh; seeds 6-9 and 10-13; 72 / 82 / 93 MB plans), plus Slurm
+pools if a Slurm accuracy path exists. Append an eta line per accuracy run. End after launching.
