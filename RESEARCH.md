@@ -17,6 +17,7 @@ Updated: 2026-12-16 11:3x KST (previous: archive/RESEARCH.pre1216_1130.md)
   - Gate 261216-1044-ABl1 done: K1, K2 valuable (Codex strong / Claude moderate), objections on the test -> First tests: p35 (K2 stage 0: 2x2 score x corpus, MATH-train W16 traces) and p36 (K1 headroom: fp32-state ceilings at 72/82 MB), launching on free lanes / Slurm A100-H200.
 - New (11:4x): p34 W16 traces keep the JSD ranking (DW82 < DG82); p36 DG82 = fp32-state ceiling at 82 MB (−1.5±1.8) -> 82 MB has no state headroom; C72 waits for a GPU.
 - Cause hypotheses for DG82 > DW82 (G-39), each with its test: rejected - cadence, 8/16-bit noise, plan-level memory length (p29), trace source for whole-plan JSD (p34 1-2); running - tail/flip/EOS (p33), W16-trace plan accuracy (p34 3-4), score x corpus (p35), items/cap share, on-policy drift, teacher-token direction, W4 interaction, state range growth, PW queue (p37, GPU 5).
+- p39 jobs queued on GPU 5 after the p37 chain (~2 GPU-h); when its jobs end -> follow-up executor runs code/p39_div.py + code/ana_p39.py and writes p39.md (scripts parse-checked only).
 - To raise with the user: D-126 proxy (chunked JSD) mis-ranks state plans vs accuracy; no length-dependent split gain on MATH.
 - Next: p34 + p33 results -> Result readings -> state score decision; gate verdicts -> First test; E-0137 revision (comparator best G at <= D memory; redraw items).
 - Open decisions: DEC-1216-b, -c, -d.

@@ -1,0 +1,20 @@
+{
+ "G_wiki": {
+  "state_bytes": 9078880,
+  "ref_bytes": 9084000,
+  "mean_peak": 82.17453866666668,
+  "hist": {
+   "2": 280,
+   "4": 184,
+   "6": 192,
+   "8": 112,
+   "16": 0,
+   "32": 0
+  },
+  "groups_differ_vs_DG82": 0,
+  "heads_differ_vs_DG82": 0,
+  "groups_differ_vs_DW82": 24,
+  "heads_differ_vs_DW82": 192,
+  "pooled_cost": 7.845645747872943e-05
+ }
+}

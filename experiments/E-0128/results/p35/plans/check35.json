@@ -1,0 +1,121 @@
+{
+ "G_wiki": {
+  "state_bytes": 9078880,
+  "ref_bytes": 9084000,
+  "mean_peak": 82.17453866666668,
+  "hist": {
+   "2": 280,
+   "4": 184,
+   "6": 192,
+   "8": 112,
+   "16": 0,
+   "32": 0
+  },
+  "groups_differ_vs_DG82": 0,
+  "heads_differ_vs_DG82": 0,
+  "groups_differ_vs_DW82": 24,
+  "heads_differ_vs_DW82": 192,
+  "pooled_cost": 7.864425820421642e-05
+ },
+ "G_math": {
+  "state_bytes": 9080928,
+  "ref_bytes": 9084000,
+  "mean_peak": 82.17658666666667,
+  "hist": {
+   "2": 240,
+   "4": 176,
+   "6": 320,
+   "8": 32,
+   "16": 0,
+   "32": 0
+  },
+  "groups_differ_vs_DG82": 27,
+  "heads_differ_vs_DG82": 216,
+  "groups_differ_vs_DW82": 31,
+  "heads_differ_vs_DW82": 248,
+  "pooled_cost": 8.831181543306066e-06
+ },
+ "J_wiki": {
+  "state_bytes": 9066592,
+  "ref_bytes": 9084000,
+  "mean_peak": 82.16225066666667,
+  "hist": {
+   "2": 264,
+   "4": 192,
+   "6": 224,
+   "8": 88,
+   "16": 0,
+   "32": 0
+  },
+  "groups_differ_vs_DG82": 12,
+  "heads_differ_vs_DG82": 96,
+  "groups_differ_vs_DW82": 24,
+  "heads_differ_vs_DW82": 192,
+  "pooled_cost": 0.0020505713672643723
+ },
+ "J_math": {
+  "state_bytes": 9080928,
+  "ref_bytes": 9084000,
+  "mean_peak": 82.17658666666667,
+  "hist": {
+   "2": 240,
+   "4": 192,
+   "6": 288,
+   "8": 48,
+   "16": 0,
+   "32": 0
+  },
+  "groups_differ_vs_DG82": 27,
+  "heads_differ_vs_DG82": 216,
+  "groups_differ_vs_DW82": 23,
+  "heads_differ_vs_DW82": 184,
+  "pooled_cost": 0.000554693149144263
+ },
+ "groups_differ_G_wiki_G_math": 27,
+ "groups_differ_G_wiki_J_wiki": 12,
+ "groups_differ_G_wiki_J_math": 27,
+ "groups_differ_G_math_J_wiki": 23,
+ "groups_differ_G_math_J_math": 18,
+ "groups_differ_J_wiki_J_math": 23,
+ "eq8_wiki_recomputed_vs_calib118_maxrel": 0.0038718423935156076,
+ "spearman_w2": {
+  "G_wiki~G_math": 0.9714188822571893,
+  "J_wiki~J_math": 0.9451844818231144,
+  "G_wiki~J_wiki": 0.9525230602278892,
+  "G_math~J_math": 0.9362316874660879,
+  "G_wiki~J_math": 0.9369099294628324,
+  "G_math~J_wiki": 0.9198589256646772
+ },
+ "spearman_w4": {
+  "G_wiki~G_math": 0.9707948996201845,
+  "J_wiki~J_math": 0.9617607162235486,
+  "G_wiki~J_wiki": 0.8267498643516006,
+  "G_math~J_math": 0.8324606619641889,
+  "G_wiki~J_math": 0.8462561041779707,
+  "G_math~J_wiki": 0.7875203472599024
+ },
+ "spearman_w6": {
+  "G_wiki~G_math": 0.9706456863809007,
+  "J_wiki~J_math": 0.9591833966359198,
+  "G_wiki~J_wiki": 0.5226668475311992,
+  "G_math~J_math": 0.45416440586001083,
+  "G_wiki~J_math": 0.4894329896907217,
+  "G_math~J_wiki": 0.4759495387954422
+ },
+ "spearman_w8": {
+  "G_wiki~G_math": 0.9702658708627238,
+  "J_wiki~J_math": 0.938890396093326,
+  "G_wiki~J_wiki": 0.37704829083016816,
+  "G_math~J_math": 0.2955778621812262,
+  "G_wiki~J_math": 0.34093868692349427,
+  "G_math~J_wiki": 0.31962832338578406
+ },
+ "spearman_w16": {
+  "G_wiki~G_math": 0.9734536082474227,
+  "J_wiki~J_math": 0.8782284319045036,
+  "G_wiki~J_wiki": 0.3544899620184482,
+  "G_math~J_math": 0.3236842105263158,
+  "G_wiki~J_math": 0.35782691264243077,
+  "G_math~J_wiki": 0.3095225176342919
+ }
+}
