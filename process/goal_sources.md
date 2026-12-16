@@ -82,3 +82,4 @@
 - G-47 (2026-12-17 00:2x) "gradient 도 확정은 아니니까 grdient, jsd 둘다 고려해봐" -> cak1 task R4 rewritten: both Eq. 8 and unit JSD are approximations to derive from the model, with their validity regimes; author call restarted.
 - G-48 (2026-12-17 01:5x) "GGA 정확도 원문 비교 해봐" -> exec_p59: reproduce GGA@4+PW-S8 and FP32-state accuracy on the paper protocol (AIME, HMMT, 100K cap) and compare with the published numbers.
 - G-49 (2026-12-17 02:0x) "state 상한 비트를 정하고 싶은데 8 16 uniform state 가 원본 state 랑 차이가 얼마나는지 프로세스를 밟든 해봐" -> exec_p60: uniform state 16 / 8 / 6 bit vs fp32 state (K3 KV, W4, MATH p12 dev, 8 seeds).
+- G-50 (2026-12-17 02:0x) "stride 1은 좀 아닌거 같은데 stride 1 할거면 decode token 수가 적어야 함" -> refines G-44: stride 1 only over a short decode window after prefill (D <= 128); exec_p61 tests cak1 A3 that way.
