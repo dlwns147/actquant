@@ -10,12 +10,14 @@ Updated: 2026-12-16 04:3x KST (previous: archive/RESEARCH.pre1216_0430.md)
   - KV layout at fixed state (p22): mixed K/V widths − uniform K3 = −1.0±1.6 (93), +1.0±1.6 (82): tie. Above K3 the lever is state bytes (K3 + 20 MB state beats K4 + 7 MB by 36.7±3.4).
   - p12 joint J lost (−0.4 / −3.3) because its DP mixed JSD KV costs with gradient state costs x fitted alpha (PI error, DEC-1216-a); not evidence against joint plans.
 - Unit-cost protocol (p25, p24): harness deterministic; unit costs resolve with a W16 (bf16) student vs the original bf16 teacher (SE 4-8x below the W4 student, all positive); same rule for KV and state. Unit rank is length-insensitive (Spearman 0-2K vs later bins 0.95; state 0.92-0.93), but the KV:state cost ratio moves ~3x with length (2.6 at 2-4K, 0.8 at 8-16K). Default from now: short traces (first 2K tokens) for unit costs + a few long traces for the KV:state ratio by length.
-- Running:
-  - E-0128 p24b: W16-student unit sweep (529 cells, 120 traces, bf16 teacher), 352/529 at 04:32, eta ~05:20; then additivity cells (chained), then a follow-up call: costs, one-score joint DP J24 / DJ at 82, 93 MB, accuracy vs D, G. Also compare plans from 0-2K-only costs vs all-length costs.
-  - E-0137 (locked rev 3, exec_5 ready): HELD. Comparator G20 is a weak local extension; revise before any data to the dev-selected best GGA+PW plan at <= D's memory, with a `Held fixed:` line (kit ac23571).
-- Next (DEC-1216-b): after p24b, the length-bin upper-bound test of the D-126 claim: one joint plan set, cross-split dev items, per-length-bin best plan vs the best common fixed split at several packed-measured budgets; K3, MATH length distribution, W4/uncapped/16K cap named as held-fixed premises or varied.
-- Armed wait: `python3 scripts/watch.py --until 04:50`.
-- Open decisions: DEC-1216-b (order: p24b -> length-bin test -> E-0137 relaunch).
+- Since 05:00 (dev, MATH, paired SE; readings E-0128-p24, E-0128-p27; results/probes/p26a_tables.md):
+  - State allocation score: at equal bytes and 96-group granularity, gradient (Eq. 8) costs beat teacher-forced chunked-JSD costs by 5.7±1.4 (82 MB) / 7.4±1.7 (72 MB), 6 seeds, although the JSD plans have LOWER whole-plan teacher-forced JSD (3-8 SE). Granularity is not the cause; pooled vs per-head gradient +1.8±1.3 / +3.3±1.5 (open).
+  - Length (D-126 claim): on 240 fresh items, the best single KV:state plan is best in every length bin at 72/82/93 MB (per-bin choice gain 0.0/0.0/+0.4, CV negative). No evidence the split should move with length on MATH. State cliff ~7 MB (plans at 6.3-6.8 MB collapse to 20-34 %).
+  - Best dev plans: 82 MB K3 + pooled-gradient state DG82 79.3 (6 seeds; vs G82 +7.0±1.7, vs D93 +0.6±1.4).
+- Running: E-0128 p28 one-score GRADIENT joint (KV Eq. 8 costs, alpha 1): GJ72/82/93 put only 6.8-7.5 MB in state (unit normalisation KV cache vs state snapshot) -> likely at the cliff; accuracy on gs15 0,1,2,4,5,7, eta ~11:00.
+- To raise with the user: D-126 proxy (chunked JSD) mis-ranks state allocations vs accuracy; the length-dependent split claim has no support on MATH.
+- Next: after p28, decide the state score with the user's rule in view; E-0137 revision (comparator = best G at <= D memory, redraw items: e137_math240 is now dev).
+- Open decisions: DEC-1216-b, -c, -d.
 
 ## Queue
 - E-0137 revision (comparator = best G at <= equal memory; Held fixed line) -> review -> lock -> launch check.

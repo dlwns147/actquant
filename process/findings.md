@@ -86,3 +86,6 @@ For an outsider: a state plan built from short-text damage scores lost ~4 points
 
 ## 12-16 08:3x digest
 For an outsider: on the same training-like text, the memory plan chosen by our damage score really does change the model's next-word predictions less, yet it answers ~4 points fewer math problems. So for deciding which recurrent-state heads get more bits, this damage score points the wrong way. A test now separates whether the score type or the coarser grouping of heads is to blame; a length test of the KV-vs-state split runs alongside.
+
+## 12-16 09:3x digest
+For an outsider: (1) splitting memory between KV cache and recurrent state by answer length did not help on MATH: the best fixed split was best for short and long answers alike. (2) Giving the recurrent state less than ~7 MB makes the model collapse (20-34 % accuracy). (3) For deciding which state heads get more bits, a gradient-based sensitivity score beats our next-token-damage score by 6-7 points. A test using the gradient score for both KV and state is running.
