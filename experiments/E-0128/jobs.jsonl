@@ -547,3 +547,10 @@
 {"run_id": "E-0128-p32jsd-w4-g7-s128_1", "exp": "E-0128", "event": "end", "status": "done", "t": 1797391412, "note": "STOPPED by PI 12:2x (user: find the state cause first; CAK plan JSD not on that path); GPUs given to p35"}
 {"run_id": "E-0128-p35w1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797391412, "where": "gs15 GPU 1 (docker exec aqrl_main, code/p35run.sh 1, PI-added claim worker)", "eta": "2026-12-16T17:00", "note": "extra p35 claim worker (score x corpus 2x2 unit costs)"}
 {"run_id": "E-0128-p35w7", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797391412, "where": "gs15 GPU 7 (docker exec aqrl_main, code/p35run.sh 7, PI-added claim worker)", "eta": "2026-12-16T17:00", "note": "extra p35 claim worker (score x corpus 2x2 unit costs)"}
+{"run_id": "E-0128-p35screen", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797392599, "where": "gs15 GPUs 1,2,7 (p12acc.sh, ITEMS=screen8_p35.json, S35GM/S35JW/S35JM)", "eta": "2026-12-16T13:10", "note": "p35 step 3 screen: 8 items x seed 0 per new plan"}
+{"run_id": "E-0128-p30acc", "exp": "E-0128", "event": "end", "status": "done", "t": 1797392864, "note": "done: JG82/JG93/DG93 x 4 seeds, 240 rows each; analysed in observations 12:4x"}
+{"run_id": "E-0128-p31phi", "exp": "E-0128", "event": "end", "status": "done", "t": 1797392864, "note": "stopped with exec_p31 (CAK replaced by p32)"}
+{"run_id": "E-0128-p32g2", "exp": "E-0128", "event": "end", "status": "done", "t": 1797392864, "note": "p32 step 0 job finished before p32 was stopped"}
+{"run_id": "E-0128-p32res-g1", "exp": "E-0128", "event": "end", "status": "done", "t": 1797392864, "note": "p32 step 0 done"}
+{"run_id": "E-0128-p32res-g4", "exp": "E-0128", "event": "end", "status": "done", "t": 1797392864, "note": "p32 step 0 done"}
+{"run_id": "E-0128-p32res-g7", "exp": "E-0128", "event": "end", "status": "done", "t": 1797392864, "note": "p32 step 0 done"}

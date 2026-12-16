@@ -96,3 +96,4 @@ For an outsider: we wrote down a cost model in which the KV cache and the recurr
 - (12-16 11:3x digest) kit 3f38d38; G-36 p33 / G-37 p34 dispatched (p34 W16 traces: 115/120 stop, 5 cap; unit sweep sharded to GPUs 0+4); G-38 comparison rule; JW72>D72 withdrawn; gate on 261216-1044-ABl1 running; RESEARCH rewritten.
 - (12-16 11:4x digest) kit c1fee59 (Contrast: line, Component structure draft in CHARTER for user confirmation); p33/p34/p32 running; gates running.
 - (12-16 11:5x) Gate 261216-1044-ABl1 applied (dispositions.md): K1, K2 -> First tests exec_p35, exec_p36.
+- (12-16 12:4x digest) p38: no setup difference between seed batches, yet DG82 − DW82 +9.0 (s0-3) vs −0.8 (s4-5), p 0.002; p30: pooled-vs-per-head gradient flips sign 82 vs 93 MB; p32 stopped (off cause path); p39 reproducibility running; shared Slurm lanes left idle (harness not ported; cross-hardware rows not comparable, p36 note).
