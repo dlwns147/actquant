@@ -48,3 +48,10 @@ AutoTokenizer.from_pretrained(a.model) -> "Couldn't instantiate the backend toke
 shards does not hold the BF16 model inside the Slurm container (same failure as p57; the smoke used a path that worked:
 use that one, check it exists in the container before launching, /SSD/huggingface/Qwen/Qwen3.5-4B is mounted read-only).
 Fix, smoke one shard for 2 min, then relaunch all shards over gs15 free GPUs + Slurm. End after launching.
+
+## Continuation 4 (PI, 12-17 06:0x)
+All 8 shards are done: gs15 /SSD/actquant_rloop/E-0128/p59/acc pu_{G1,G2,G3,FP2,FP3} and Slurm assets
+.../E-0128/p59/acc pu_{G0,FP0,FP1}. Merge, score and write the comparison with the paper (step 3): per task (AIME 2026,
+HMMT Feb 2026) accuracy of FP32 state and GGA@4+PW-S8 with CIs over items x samples vs the paper's values, cap-hit vs
+Table 8, mean output length vs the paper's, measured state bit/value; verdict per task (reproduced / not / not
+comparable, naming the protocol difference). Write p59.md + report.md section. No new GPU work.

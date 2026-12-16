@@ -354,7 +354,8 @@ def snapshot(cfg) -> dict:
         for rid, j in sid.items():
             c[f"away:slurm {rid}"] = (f"Slurm is not reachable from {HOST}: run {rid} (job {j}) -> check it where it "
                                       f"was submitted, or record the move (PROCESS.md 'Moving')")
-    far = remote_ends([(rid, x) for _, rid, x in runs])
+    lag = {}
+    far = remote_ends([(rid, x) for _, rid, x in runs], lag)
     for exp, rid, x in runs:
         state = None
         if rid in far:
@@ -374,6 +375,9 @@ def snapshot(cfg) -> dict:
             a = age_min(x["log"])
             if a is not None and a > cfg["job_stall_min"]:
                 c[f"stall:job {rid}"] = f"run {exp} {rid} stalled: its log is unchanged for {a:.0f} min"
+        elif rid not in far and remote_host(x) and lag.get(rid, 0) > cfg["job_stall_min"]:
+            c[f"stall:job {rid}"] = (f"run {exp} {rid} on {x.get('where')} stalled: its log is unchanged for "
+                                     f"{lag[rid]:.0f} min (waiting on a gone pid or a GPU list fixed at launch?)")
     for x in (x for _, _, x in runs):
         if str(x.get("pid", "")).isdigit() and ours(x.get("host")) and not remote_host(x):
             known.add(int(x["pid"]))
@@ -490,6 +494,7 @@ def log_end(log):
         t = open(log, encoding="utf-8", errors="replace").read()
     except OSError:
         return None
+    t = _from_last_start(t)
     e = re.findall(r"^EXIT (-?\d+) (\d+)", t, re.M) or [(c, ep) for ep, c in re.findall(r"RLOOP_END_EPOCH (\d+) rc=(-?\d+)", t)]
     if not e:
         return None
@@ -497,8 +502,18 @@ def log_end(log):
     return int(e[-1][0]), int(e[-1][1]), int(st[0]) if st else None
 
 
+def _from_last_start(t: str) -> str:
+    """The text from the last START stamp on: a log or end_file that a later job reuses (a chain after a data job, a
+    copy of an earlier log) carries the earlier job's EXIT before the new START, and that EXIT never ends the new run
+    (issue 261217-0509-subset-a107)."""
+    m = list(re.finditer(r"^(?:START|RLOOP_START_EPOCH) \d+", t, re.M))
+    return t[m[-1].start():] if m else t
+
+
 def stamps(t, launched=None):
-    """(rc, end_epoch, start_epoch) from START / EXIT stamps in text t, the last EXIT not older than the launch."""
+    """(rc, end_epoch, start_epoch) from START / EXIT stamps in text t, the last EXIT after the last START and not
+    older than the launch."""
+    t = _from_last_start(t)
     try:
         t0 = dt.datetime.fromisoformat(str(launched)).timestamp() - 120 if launched else 0
     except ValueError:
@@ -510,11 +525,13 @@ def stamps(t, launched=None):
     return e[-1][0], e[-1][1], st[-1] if st else None
 
 
-def remote_ends(runs):
+def remote_ends(runs, ages=None):
     """{run_id: (rc, end, start)} for runs (on a server: `where: [ssh:]<host>`) whose `end_file` (absolute path on the server of
     the file that gets the job's START / EXIT stamps) holds an EXIT written after the launch. Read here when the path
     exists on this machine, else with one ssh call per host: this site's "Ssh <host>:" field in process/sites.md
-    (the command that reaches it), default `ssh <host>`. Unreachable or no stamp -> nothing (decides nothing)."""
+    (the command that reaches it), default `ssh <host>`. Unreachable or no stamp -> nothing (decides nothing).
+    With `ages` (a dict) the same read fills {run_id: minutes since its log (else end_file) last changed}, so a remote
+    run is checked for a stall like a local one (issue 261217-0454-qtopics-00b5)."""
     by, out = {}, {}
     for rid, x in runs:
         w, f = str(x.get("where", "")), str(x.get("end_file", "")).strip()
@@ -522,17 +539,20 @@ def remote_ends(runs):
             h = _host_of(w)
             by.setdefault("" if h in ("slurm", "local") else h, []).append((rid, x, f))
     for host, items in by.items():
-        texts = {}
+        texts, lage = {}, {}
+        lg = {f: (str(x.get("log", "")).strip() if str(x.get("log", "")).startswith("/") else f) for _, x, f in items}
         for _, _, f in items:
             if os.path.exists(f):
                 try:
                     texts[f] = open(f, encoding="utf-8", errors="replace").read()
+                    lage[f] = age_min(lg[f])
                 except OSError:
                     pass
         far = sorted({f for _, _, f in items if f not in texts})
         if far and host:
             argv = _ssh_argv(host)
-            script = "; ".join(f"echo '=== {i}'; grep -a -E '^(START|EXIT) ' {shlex.quote(f)} 2>/dev/null"
+            script = "; ".join(f"echo '=== {i}'; grep -a -E '^(START|EXIT) ' {shlex.quote(f)} 2>/dev/null; "
+                               f"m=$(stat -c %Y {shlex.quote(lg[f])} 2>/dev/null) && echo \"@AGE $(( $(date +%s) - m ))\""
                                for i, f in enumerate(far))
             try:
                 r = subprocess.run(argv + [script], capture_output=True, text=True, timeout=60)
@@ -541,11 +561,15 @@ def remote_ends(runs):
                     if re.fullmatch(r"=== \d+", ln) and int(ln[4:]) < len(far):
                         cur = far[int(ln[4:])]
                         texts[cur] = ""
+                    elif cur and re.fullmatch(r"@AGE -?\d+", ln):
+                        lage[cur] = int(ln[5:]) / 60
                     elif cur:
                         texts[cur] += ln + "\n"
             except (OSError, subprocess.TimeoutExpired):
                 pass
         for rid, x, f in items:
+            if ages is not None and lage.get(f) is not None:
+                ages[rid] = lage[f]
             le = stamps(texts.get(f, ""), x.get("launched"))
             if le:
                 out[rid] = le

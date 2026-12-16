@@ -85,11 +85,13 @@ End `pN.md` with `status: probed` (or `failed` and why).
    that it is ours and idle. When the last run you planned on an assigned GPU (or shared slot) in this call has ended,
    release it at once, before your analysis: append `{"exp": "{E}", "event": "release", "lanes": "<host:gpu, ...>",
    "call": "<this call id>", "at": "<local ISO time>"}` to experiments/{E}/jobs.jsonl; never use a released GPU again
-   in this call.
+   in this call. A chain of stages picks each stage's GPUs when that stage starts, from the brief's lanes free then
+   (nvidia-smi on its server), never from a list fixed at launch; it waits for an earlier step by its end file or done
+   marker, never by `kill -0 <pid>` (true for a zombie: a container's PID 1 may not reap it).
 7. **Every job records its own end.** Its log starts and ends with stamps, it appends its result line to the
    experiment's jobs.jsonl when it ends, and it exits with the workload's own code:
    `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/{E}/jobs.jsonl; exit $rc' > <log> 2>&1`
-   (in an sbatch script: the same lines around the command). Where the brief's `Job scratch:` line names one (a disk
+   (in an sbatch script: the same lines around the command). Each job gets its own new log, never one an earlier job wrote. Where the brief's `Job scratch:` line names one (a disk
    local to the compute node), a queued job writes its scheduler output, logs, outputs and caches there, never
    repeatedly to the project's network disk; on exit (a `trap ... EXIT`, so a failure copies too) it copies the log
    and only the results the prereg needs to `experiments/{E}/results/`, removes its scratch folder, and still appends

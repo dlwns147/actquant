@@ -160,3 +160,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-16 17:2x kit c7be23f -> daa074e: copied scripts/watch.py (server runs close only by EXIT stamp), scripts/issue.py (wait retries fetch timeouts).
 - (12-17 00:0x) kit daa074e -> 959e668: copied scripts/watch.py (reconcile from probe EXIT lines).
 - (12-17 02:5x) kit 959e668 -> 81ce266: copied prompts/executor.md (Throughput rule).
+- (12-17 06:0x) kit 81ce266 -> 021c474: copied scripts/watch.py, prompts/executor.md (remote log stall, EXIT after last START, own log per job).
