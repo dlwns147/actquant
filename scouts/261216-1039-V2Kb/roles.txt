@@ -1,0 +1,3 @@
+claude=literature codex=observations | areas: cause of gradient-cost vs teacher-forced-JSD state allocation gap in hybrid GDN models (exposure, persistence, precision range, calibration domain)
+WARN: no scouts/261216-1039-V2Kb/areas.md (frontier row behind each area)
+WARN: no '- Families:' line in scouts/261216-1039-V2Kb/areas.md: a method batch first lists up to three standard recipe families with their measured rows (PROCESS.md 'Standard families first')

@@ -14,9 +14,11 @@ Updated: 2026-12-16 04:3x KST (previous: archive/RESEARCH.pre1216_0430.md)
   - State allocation score: at equal bytes and 96-group granularity, gradient (Eq. 8) costs beat teacher-forced chunked-JSD costs by 5.7±1.4 (82 MB) / 7.4±1.7 (72 MB), 6 seeds, although the JSD plans have LOWER whole-plan teacher-forced JSD (3-8 SE). Granularity is not the cause; pooled vs per-head gradient +1.8±1.3 / +3.3±1.5 (open).
   - Length (D-126 claim): on 240 fresh items, the best single KV:state plan is best in every length bin at 72/82/93 MB (per-bin choice gain 0.0/0.0/+0.4, CV negative). No evidence the split should move with length on MATH. State cliff ~7 MB (plans at 6.3-6.8 MB collapse to 20-34 %).
   - Best dev plans: 82 MB K3 + pooled-gradient state DG82 79.3 (6 seeds; vs G82 +7.0±1.7, vs D93 +0.6±1.4).
-- Running: E-0128 p28 one-score GRADIENT joint (KV Eq. 8 costs, alpha 1): GJ72/82/93 put only 6.8-7.5 MB in state (unit normalisation KV cache vs state snapshot) -> likely at the cliff; accuracy on gs15 0,1,2,4,5,7, eta ~11:00.
+- p28 done: one-score raw gradient joint GJ72/82/93 = 16.2/19.0/46.9 (state 6.8-7.5 MB, at the cliff; KV cost summed over T vs state per snapshot).
+- reading E-0128-p29 (PI, Codex reading running): shows whole-plan JSD ranks DW82 < D82 <= DG82 at every stride 128..1 (stride 1 = deployed decode path; gap grows 22->344e-6), opposite to accuracy; cadence (H1), 8/16-bit cost noise (H3, <=8/96 groups move) and memory length (H4, plan level) do not explain the gradient win; free-running DW82 repeats more (14 vs 8/60, ~1.8 SE) and runs longer (+1263+-541 tok). next: transplant test (G-35 candidate, scouts/261216-1044-ABl1 + gate) to find which state groups carry the gap.
+- Running: E-0128 p32 (CAK First test, GPUs 0,1,4,7); scout batch 261216-1044-ABl1 (CODEX_ONLY, why-gradient; earlier batch V2Kb stopped on a 3-paper literature slice).
 - To raise with the user: D-126 proxy (chunked JSD) mis-ranks state allocations vs accuracy; the length-dependent split claim has no support on MATH.
-- Next: after p28, decide the state score with the user's rule in view; E-0137 revision (comparator = best G at <= D memory, redraw items: e137_math240 is now dev).
+- Next: after p32 and the why-gradient gate, decide the state score with the user's rule in view; E-0137 revision (comparator = best G at <= D memory, redraw items: e137_math240 is now dev).
 - Open decisions: DEC-1216-b, -c, -d.
 
 ## Queue
