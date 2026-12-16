@@ -1049,8 +1049,17 @@ Slurm 1816087 실패 원인: 로그는 `logs/E-0128-p57calib.log`에 있었고(s
 ### p57 결과 (12-17, CPU 분석; 상세 `results/probes/p57.md`, `results/p57/ana.json`)
 96그룹 순위: Eq. 8 vs pseudo-label 좌표합/방향곱 Spearman 0.990–0.993 (SE ≈ 0.002), 모든 폭. 비율 (b2)/(a): median ≈ 0.49–0.50, 폭 간 공통(spread 1.02) 그러나 그룹 간 IQR/median ≈ 0.73(비용 큰 그룹일수록 작음, ρ ≈ −0.7). 총합 비율 0.10–0.13. A5: 순위용 Eq. 8 사용 가능, 절대 크기/그룹 간 가중은 그룹별 보정 필요. 라벨 효과(≈1/2)가 지배, 방향곱 vs 좌표합 효과는 작음(c/a≈1). 정규화: Fisher 보정으로 ×272 격차 중 약 ×8–9 설명(1/8 기준), ×28–34 잔존. 4항 KV는 dL/dK,dV 미노출로 생략.
 
-## p59 — GGA+PW 논문(arXiv:2610.39931) 정확도 재현 (12-17, 진행 중)
-측정값 없음. 논문 프로토콜 표·비용 추정(34M 토큰, 30 GPU-h 안에 들려면 ≥315 tok/s/GPU)은 `results/probes/p59.md`. 논문 발췌 `knowledge/literature/2610.39931.md`. smoke 잡 Slurm 1816503(arm G)·1816504(arm FP) 대기 중. 논문과 다른 점: 프롬프트 문구·seed·반복 탐지·엔진(vLLM)·GGA 계획(우리 Eq. 8 포트).
+## p59 — GGA+PW 논문(arXiv:2610.39931) 정확도 재현 (12-17, 완료; 상세 `results/probes/p59.md` §5–6)
+BF16 가중치, KV 16bit, cap 100K, T=1/0.95/20, 문항 × 5표본(arm당 315행), plan_G9(≈5.78 bit/value). 95 % CI(문항+표본 부트스트랩); 11.4 GPU-h.
+
+| 과제 | arm | 우리 [CI] | 논문 | 판정 |
+|---|---|---|---|---|
+| AIME26 | FP32 | 84.67 [73.3, 94.0] | 86.67 | reproduced |
+| AIME26 | GGA@4+PW-S8 | 77.33 [62.7, 90.0] | 74.00 | reproduced |
+| HMMT26 | FP32 | 59.39 [43.6, 74.5] | 63.64 | reproduced |
+| HMMT26 | GGA@4+PW-S8 | 49.70 [33.9, 65.5] | 57.58 | reproduced (점추정 −7.9p) |
+
+G−FP 쌍 차: AIME −7.3p [−15.3, 0.0], HMMT −9.7p [−18.8, −1.2] (논문 −12.7 / −6.1 모두 CI 안). 출력 길이 우리/논문: FP 41.9K/39.8K·54.1K/53.1K, G 57.9K/54.1K·68.6K/67.5K. cap-hit 우리 FP 11.1 %, G 26.0 % vs 논문 Table 8 4.5 % / 4.6 %: not comparable(7과제 집계, 반복 탐지 유무). 한계: CI ±15p로 검정력 낮음; 프롬프트·seed·채점기·엔진·계획 파일 차이; G 샤드 preemption 98행(영향 미검증); bit/value 실측 없음(계획 값). 결론: 우리 Eq. 8 포트의 GGA+PW 는 논문 정확도와 모순되지 않음.
 
 ## p60 (launched 12-17 02:0x; analysis pending)
 Uniform state width ceiling: F32 / U16 / U8 / U6 (all 768 heads the same width), K3 KV, W4, fresh120_p12, cap 16,384, p52 pipeline, seeds 6-9 and 10-13 (8 jobs `P60{F32,U16,U8,U6}[s10]`, detached waiter `code/p60wait.sh`, plans from `results/p60/conv/bits_U*.npy` via conv_p12). fq125 supports width 16 as per-write fp16 rounding (no PW queue on those heads). No reusable F32+K3 seeds 6-9 existed (p12 F3 is seeds 0-3, older code). Analysis `code/ana_p60.py` → `results/probes/p60.md` once `pu_P60*.jsonl` exist. Details: results/probes/p60.md.

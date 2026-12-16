@@ -777,3 +777,4 @@
 {"run_id": "E-0128-p59G0", "event": "end", "status": "done", "rc": 0, "start": 1797443627, "end": 1797452131, "slurm": "1816771"}
 {"run_id": "E-0128-p63-cells", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797453413, "where": "ssh:gs15 container aqrl_main gpus 0,4 (code/p63w.sh, claim-based; more workers can join: bash code/p63w.sh <gpu>)", "note": "p63: smoke (D=128, 8 windows, base+2 cells), 4 teacher dumps, merge, 15 shards x 4 batches stride-1 cells (336 unit plans: 48 unmeasured groups x {2,3,4} + 96 x {6,8}); logs/E-0128-p63-*.log, done markers p63/done"}
 {"run_id": "E-0128-p63-cells", "event": "end", "status": "cancelled", "why": "user G-51: no stride 1; no p63 worker process found on gs15", "t": 1797453957}
+{"run_id": "E-0128-p59", "event": "end", "status": "done", "why": "analysis of 8 shards written to results/probes/p59.md + report.md; no GPU work"}
