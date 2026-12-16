@@ -1,0 +1,27 @@
+seeds0-3 rows 480 DG 80.4 DW 71.5 gap 8.96 ± 1.84 (item-cluster SE) cap DG 16.2 DW 24.6
+    cap in either n=138 gap-sum 4000 (93% of total 4300)
+    only DW cap n=60 gap-sum 5700 (133% of total 4300)
+    only DG cap n=20 gap-sum -1700 (-40% of total 4300)
+    both cap n=58 gap-sum 0 (0% of total 4300)
+    neither cap n=342 gap-sum 300 (7% of total 4300)
+seeds4-5 rows 240 DG 77.1 DW 77.9 gap -0.83 ± 2.29 (item-cluster SE) cap DG 18.3 DW 18.8
+    cap in either n=63 gap-sum -200 (100% of total -200)
+    only DW cap n=19 gap-sum 1600 (-800% of total -200)
+    only DG cap n=18 gap-sum -1800 (900% of total -200)
+    both cap n=26 gap-sum 0 (-0% of total -200)
+    neither cap n=177 gap-sum 0 (-0% of total -200)
+seeds0-5 rows 720 DG 79.3 DW 73.6 gap 5.69 ± 1.39 (item-cluster SE) cap DG 16.9 DW 22.6
+    cap in either n=201 gap-sum 3800 (93% of total 4100)
+    only DW cap n=79 gap-sum 7300 (178% of total 4100)
+    only DG cap n=38 gap-sum -3500 (-85% of total 4100)
+    both cap n=84 gap-sum 0 (0% of total 4100)
+    neither cap n=519 gap-sum 300 (7% of total 4100)
+seed 0 DG 81.7 DW 70.0 D82 74.2
+seed 1 DG 77.5 DW 71.7 D82 78.3
+seed 2 DG 80.8 DW 70.8 D82 75.8
+seed 3 DG 81.7 DW 73.3 D82 75.0
+seed 4 DG 77.5 DW 79.2 D82 81.7
+seed 5 DG 76.7 DW 76.7 D82 80.0
+tercile 0 n items 40 gap 3.8 ± 1.5 cap DG 1.2 DW 3.8
+tercile 1 n items 40 gap 6.7 ± 2.0 cap DG 3.3 DW 9.6
+tercile 2 n items 40 gap 6.7 ± 3.4 cap DG 46.2 DW 54.6

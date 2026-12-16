@@ -1,0 +1,10 @@
+rows 120 stop 115 cap-hit 5 tokens 703508 last tokens [248046]
+W16 len pct(0,10,25,50,75,90,100) [1037, 1753, 3256, 5678, 7591, 12373, 16159] mean 6117.0
+W4  len (same ids)  [2217, 2827, 4018, 8114, 12160, 14507, 15850] mean 8209.0
+W4 all 120 [2217, 2838, 4181, 8231, 12095, 14642, 16159] mean 8277.0 tokens 993276
+paired len W16-W4: mean -2091 SE 371; corr 0.527; identical gen_ids: 0
+bin 12-16K n 29 W16 mean 8663.0 W4 mean 14027.0
+bin 2-4K n 30 W16 mean 4236.0 W4 mean 3100.0
+bin 4-8K n 29 W16 mean 3989.0 W4 mean 6144.0
+bin 8-12K n 27 W16 mean 7761.0 W4 mean 9853.0
+cap-hit ids ['mathtrain|intermediate_algebra|662', 'mathtrain|prealgebra|1026', 'mathtrain|algebra|1073', 'mathtrain|prealgebra|1198', 'mathtrain|number_theory|677'] with W4 len [16159, 8325, 5598, 8745, 10436]

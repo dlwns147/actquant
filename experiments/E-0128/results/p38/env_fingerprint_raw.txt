@@ -1,0 +1,124 @@
+J72|M|/SSD/actquant_rloop/E-0128/p12/plans/kv_JOINT72.json JX72 /SSD/actquant_rloop/E-0128/p12/plans/plan_JOINT72.pt 9161568|0,1
+D82|J|K3 DK82 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D82.pt 9084000 -|0,1
+G82|J|K3 JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096 -|0,1
+D93|J|K3 DK93 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt 20004192 -|0,1
+D82r|J|K3 DK82 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D82.pt 9084000 -|2,3
+G82r|J|K3 JG9 /SSD/actquant_rloop/E-0136/plans/plan_G9.pt 9088096 -|2,3
+D93r|J|K3 DK93 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D93.pt 20004192 -|2,3
+J72r|M|/SSD/actquant_rloop/E-0128/p12/plans/kv_JOINT72.json JX72 /SSD/actquant_rloop/E-0128/p12/plans/plan_JOINT72.pt 9161568|2,3
+JW82|M|/SSD/actquant_rloop/E-0128/p24/plans_w16/kv_JOINT82.json JW82 /SSD/actquant_rloop/E-0128/p24/plans_w16/plan_JOINT82.pt 10217568|0,1
+JW82r|M|/SSD/actquant_rloop/E-0128/p24/plans_w16/kv_JOINT82.json JW82 /SSD/actquant_rloop/E-0128/p24/plans_w16/plan_JOINT82.pt 10217568|2,3
+DW82|J|K3 DW82 /SSD/actquant_rloop/E-0128/p24/plans_w16/plan_K3D82.pt 9078880 -|0,1
+DW82r|J|K3 DW82 /SSD/actquant_rloop/E-0128/p24/plans_w16/plan_K3D82.pt 9078880 -|2,3
+JW72|M|/SSD/actquant_rloop/E-0128/p24/plans_w16b/kv_JOINT72.json JW72 /SSD/actquant_rloop/E-0128/p24/plans_w16b/plan_JOINT72.pt 9158752|0,1
+JW72r|M|/SSD/actquant_rloop/E-0128/p24/plans_w16b/kv_JOINT72.json JW72 /SSD/actquant_rloop/E-0128/p24/plans_w16b/plan_JOINT72.pt 9158752|2,3
+JW82x|M|/SSD/actquant_rloop/E-0128/p24/plans_w16/kv_JOINT82.json JW82 /SSD/actquant_rloop/E-0128/p24/plans_w16/plan_JOINT82.pt 10217568|4,5
+D82x|J|K3 DK82 /SSD/actquant_rloop/E-0128/p12/plans/plan_K3D82.pt 9084000 -|4,5
+DW82x|J|K3 DW82 /SSD/actquant_rloop/E-0128/p24/plans_w16/plan_K3D82.pt 9078880 -|4,5
+J72x|M|/SSD/actquant_rloop/E-0128/p12/plans/kv_JOINT72.json JX72 /SSD/actquant_rloop/E-0128/p12/plans/plan_JOINT72.pt 9161568|4,5
+JW72x|M|/SSD/actquant_rloop/E-0128/p24/plans_w16b/kv_JOINT72.json JW72 /SSD/actquant_rloop/E-0128/p24/plans_w16b/plan_JOINT72.pt 9158752|4,5
+DG82|J|K3 DG82 /SSD/actquant_rloop/E-0128/p27/plan_DG82.pt 9078880 -|0,1
+DG82r|J|K3 DG82 /SSD/actquant_rloop/E-0128/p27/plan_DG82.pt 9078880 -|2,3
+JG72|M|/SSD/actquant_rloop/E-0128/p27/kv_JG72.json JG72 /SSD/actquant_rloop/E-0128/p27/plan_JG72.pt 9156704|0,1
+JG72r|M|/SSD/actquant_rloop/E-0128/p27/kv_JG72.json JG72 /SSD/actquant_rloop/E-0128/p27/plan_JG72.pt 9156704|2,3
+DG82x|J|K3 DG82 /SSD/actquant_rloop/E-0128/p27/plan_DG82.pt 9078880 -|4
+DG82y|J|K3 DG82 /SSD/actquant_rloop/E-0128/p27/plan_DG82.pt 9078880 -|5
+JG72x|M|/SSD/actquant_rloop/E-0128/p27/kv_JG72.json JG72 /SSD/actquant_rloop/E-0128/p27/plan_JG72.pt 9156704|4,5
+---
+2026-12-15 00:12:29.981515049 code/k2_lookup.py
+2026-12-15 00:32:29.658579114 code/run125.py
+2026-12-15 00:32:29.739581289 code/fq125.py
+2026-12-15 00:37:10.595121147 code/cmp_t.py
+2026-12-15 03:36:47.757870455 code/score_p5.py
+2026-12-15 03:36:47.757870455 code/score_p5.py
+2026-12-15 07:31:35.043454804 code/run129.py
+2026-12-15 07:31:35.043454804 code/vllm129.py
+2026-12-15 07:38:11.754657277 code/fq129.py
+2026-12-15 08:45:50.918192547 code/run130.py
+2026-12-15 09:49:31.983498245 code/run131.py
+2026-12-15 09:49:31.983498245 code/run131.py
+  
+2026-12-14 19:54:13.140032819 env128a.sh
+2026-12-14 19:54:13.142032872 env128as.sh
+2026-12-14 19:54:13.156606276 bytes116.py
+2026-12-14 19:54:13.156606276 env125.sh
+2026-12-14 19:54:13.156606276 job125.sh
+2026-12-14 19:54:13.156606276 reservation.json
+2026-12-14 19:54:13.156606276 run125.py
+2026-12-14 19:54:13.156606276 s32_118.py
+2026-12-14 19:54:13.156606276 sched118.py
+2026-12-14 19:54:13.156606276 sched121.py
+2026-12-14 19:54:13.156606276 score118.py
+2026-12-14 19:54:13.156606276 score121.py
+2026-12-14 19:54:13.156606276 slice125.py
+2026-12-14 19:54:13.156606276 test125.py
+2026-12-14 19:54:13.156606276 vllm111.py
+2026-12-14 19:54:13.156606276 vllm113.py
+2026-12-14 19:54:13.156606276 vllm121.py
+2026-12-14 19:54:13.156606276 x125.sh
+2026-12-14 19:54:13.157606268 ana125.py
+2026-12-14 19:54:13.157606268 chain125.sh
+2026-12-14 19:54:13.157606268 div125.py
+2026-12-14 19:54:13.157606268 env125s.sh
+2026-12-14 19:54:13.157606268 fq125.py
+2026-12-14 19:54:13.157606268 jsd125.py
+2026-12-14 19:54:21.855531939 .
+2026-12-14 19:57:50.572672018 __pycache__
+2026-12-16 02:47:51.013595186 ..
+---
+91ce0df12fc6f72e21a77409f6f9fdeb  code/run131.py
+ec9203af10fee28e997b9510b8d05324  /SSD/actquant_rloop/E-0128/code125/env128a.sh
+c12a8dc7a207d0fc46d0a8704347c4c1  /SSD/actquant_rloop/E-0128/code125/ana125.py
+c05cba3ab5920278be910d3204242f4f  /SSD/actquant_rloop/E-0128/code125/bytes116.py
+c9d990065cfc6f598a8a62865b9bf089  /SSD/actquant_rloop/E-0128/code125/div125.py
+63882a577e78af4db7d0b9c99cec352f  /SSD/actquant_rloop/E-0128/code125/fq125.py
+0cbc798b16c059d74df6da46219d8574  /SSD/actquant_rloop/E-0128/code125/jsd125.py
+8712fc2492ca3341b1507db74a049230  /SSD/actquant_rloop/E-0128/code125/run125.py
+4ccc59b263d4075881dd5ca8a26479d0  /SSD/actquant_rloop/E-0128/code125/s32_118.py
+497165d97c9641b8350796c5945e19af  /SSD/actquant_rloop/E-0128/code125/sched118.py
+4716536e1733210ca900f18842bf6df4  /SSD/actquant_rloop/E-0128/code125/sched121.py
+159aa3560dcc136e00c92cd6f6be78b3  /SSD/actquant_rloop/E-0128/code125/score118.py
+e63b4b437754467502538688a4254754  /SSD/actquant_rloop/E-0128/code125/score121.py
+f69a22ced636f3ef11e8546aec3ebe84  /SSD/actquant_rloop/E-0128/code125/slice125.py
+4ee2f91a852affc0f7a1eacc11e108d1  /SSD/actquant_rloop/E-0128/code125/test125.py
+c1c2658deff677be75d008daab84175d  /SSD/actquant_rloop/E-0128/code125/vllm111.py
+96efe3208de546a6a363a46e87c167f4  /SSD/actquant_rloop/E-0128/code125/vllm113.py
+890e41419b4687e0f536c008e811a83f  /SSD/actquant_rloop/E-0128/code125/vllm121.py
+-rw-r--r-- 1 9112 5001 2677 2026-12-15 14:53:07.242664231 +0000 /SSD/actquant_rloop/E-0128/p12/p12acc.sh
+-rw-r--r-- 1 root root 2451 2026-12-15 14:53:07.231664354 +0000 /SSD/actquant_rloop/E-0128/p12/p12acc.sh.bak_p18
+== $t
+== $t
+== $t
+== $t
+== $t
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+== $t
+== $t
+== $t
+== $t
+== $t
+== $t
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+== $t
+== $t
+== $t
+== $t
+== $t
+== $t
+== $t
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
+head: cannot open 'logs12/p12acc_$t.log' for reading: No such file or directory
