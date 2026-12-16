@@ -1,0 +1,3 @@
+P52JA7|J|K3 JA7 /SSD/actquant_rloop/E-0128/p52/jconv/plan_JA7.pt 6998112 -|6,7,8,9
+P52JB7|J|K3 JB7 /SSD/actquant_rloop/E-0128/p52/jconv/plan_JB7.pt 6996064 -|6,7,8,9
+P52JB9|J|K3 JB9p09 /SSD/actquant_rloop/E-0128/p52/jconv/plan_JB9p09.pt 9085024 -|6,7,8,9
