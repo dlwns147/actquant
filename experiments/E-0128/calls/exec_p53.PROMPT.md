@@ -1,0 +1,10 @@
+# E-0128 p53 — Bring gs14 (L40S) up as an accuracy lane for the p12acc pipeline
+User (21:4x): "커널 패킹 최적화로 빼논 GPU 써봐" = use gs14 (8x L40S 48 GB, until now kernel tests only, D-033) for this work.
+Host: ssh -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs14. GPUs: only those < 100 MiB at launch (at 21:4x GPUs 2 and 7 were free; 0,1,3,4,5,6 are other users' jobs: never touch them, their processes, containers or files). Executor: sonnet. Budget <= 6 GPU-h. Write results/probes/p53.md (Korean) + report.md p53 section; jobs lines (launch with eta, end "status":"done").
+Facts: gs14 has no actquant image (gs15 aqrl_main runs actquant:tf5-gs15), no /SSD/actquant_rloop, no Qwen3.5-4B / W4 model; /SSD there is 87 % full (254 GB free): put our files under /SSD/actquant_rloop only and keep them small. Never docker prune / system-wide cleanup (process/memory.md). gs15 assets: /SSD/actquant_rloop/E-0128 (code, p12 items, plans), /SSD/actquant_rloop/E-0132/code (run131.py), model q35_4b_w4awqclipstd_bf16 and base Qwen3.5-4B under /SSD/huggingface or models/ (find the paths p12acc.sh uses). Copy by tar over ssh via gs02 (gs15 -> gs14), no downloads.
+Do:
+1. Image: docker save actquant:tf5-gs15 on gs15 | ssh | docker load on gs14 (or the leaner route if one exists); container aqrl_main_gs14 with the same mounts layout (/SSD:/SSD), GPU visibility per run.
+2. Assets: model dirs, E-0128 p12 items + plans + code, E-0132 code needed by p12acc.sh / run131.py; same paths as on gs15 so the scripts run unchanged.
+3. Smoke one item (SP53, seed 6) with plan P50D7's arm on a free gs14 GPU.
+4. Reproducibility: rerun P50D7 (480 rows, seeds 6-9) on gs14; compare row by row with gs15 P50D7 (identical generations? accuracy, cap-hit, paired diff). State plainly whether gs14 rows may be paired with gs15 rows or only with other gs14 rows (as E-0098 found H200 does not reproduce gs15).
+5. Leave the lane ready: one line in process/sites.md under gs14 (how to launch a p12acc job there) — the PI commits it.

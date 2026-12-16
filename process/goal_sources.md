@@ -77,3 +77,4 @@
 - G-42 2026-12-16 [all, KST 16:0x]: "원인들 이제 중요도 좀 내려도됨" -> cause work deprioritised: p45 stopped; already-built p42 (GPU 0 chain) and p43 accuracy jobs finish on their GPUs; main line resumes: joint KV x state one-score DP (exec_p46).
 - G-43 (2026-12-16 18:3x) "아니 일단 DP state mixed 가 기존 ggwpw 보다 잘나오는지 확인해봐야지" / "여러 state 예산에서 좀 비교해봐" / "GGAPW도 DP 아닌가? 같은 gradient DP 아님? 같은 DP라도 비용을 실측 단위 비용으로 바꾼 DP 가 뭔데 JSD DP 임?"
 - G-44 (2026-12-16 18:5x) "stride 1은 그만좀 제안하셈"
+- G-45 (2026-12-16 21:4x) "커널 패킹 최적화로 뺴논 GPU 써봐"
