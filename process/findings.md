@@ -89,3 +89,6 @@ For an outsider: on the same training-like text, the memory plan chosen by our d
 
 ## 12-16 09:3x digest
 For an outsider: (1) splitting memory between KV cache and recurrent state by answer length did not help on MATH: the best fixed split was best for short and long answers alike. (2) Giving the recurrent state less than ~7 MB makes the model collapse (20-34 % accuracy). (3) For deciding which state heads get more bits, a gradient-based sensitivity score beats our next-token-damage score by 6-7 points. A test using the gradient score for both KV and state is running.
+
+## 12-16 10:3x digest
+For an outsider: we wrote down a cost model in which the KV cache and the recurrent state are priced in the same unit (expected next-word divergence per generated token). It explains why our first "one score for both" plan collapsed: the state was re-quantized every token but priced as if once, so it looked ~2,000x too cheap. It also predicts a second failure source — tiny state updates erased by repeated rounding — which a November 2026 preprint (arXiv 2611.38968) independently saw as answers that repeat until the length limit. The model and an efficient implementation (one calibration pass, a seconds-long allocation, existing kernels) are now under review and first tests.
