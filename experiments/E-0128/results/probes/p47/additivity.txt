@@ -1,0 +1,12 @@
+s128 U_base 1.517 (x1e-4)
+  W_DG82     obs   14.414 ± 0.804 | KV clip  17.610 state clip   6.009 | pred raw   23.242 clip   23.619 | ratio raw 0.620 clip 0.610
+  W_AQ82s    obs   14.128 ± 0.779 | KV clip  17.610 state clip   5.637 | pred raw   22.942 clip   23.247 | ratio raw 0.616 clip 0.608
+  W_AQJ72s   obs   36.909 ± 1.489 | KV clip  43.264 state clip   5.460 | pred raw   48.419 clip   48.724 | ratio raw 0.762 clip 0.758
+  W_AQJ82s   obs   14.748 ± 0.793 | KV clip  18.634 state clip   3.790 | pred raw   22.045 clip   22.424 | ratio raw 0.669 clip 0.658
+  W_AQJ93s   obs    8.483 ± 0.463 | KV clip  10.303 state clip   1.197 | pred raw   11.006 clip   11.500 | ratio raw 0.771 clip 0.738
+s1 U_base 2.393 (x1e-4)
+  W_DG82     obs   28.496 ± 1.103 | KV clip  17.610 state clip   6.009 | pred raw   23.242 clip   23.619 | ratio raw 1.226 clip 1.206
+  W_AQ82s    obs   28.775 ± 1.050 | KV clip  17.610 state clip   5.637 | pred raw   22.942 clip   23.247 | ratio raw 1.254 clip 1.238
+  W_AQJ72s   obs   51.605 ± 1.594 | KV clip  43.264 state clip   5.460 | pred raw   48.419 clip   48.724 | ratio raw 1.066 clip 1.059
+  W_AQJ82s   obs   25.775 ± 1.053 | KV clip  18.634 state clip   3.790 | pred raw   22.045 clip   22.424 | ratio raw 1.169 clip 1.149
+  W_AQJ93s   obs   16.799 ± 0.834 | KV clip  10.303 state clip   1.197 | pred raw   11.006 clip   11.500 | ratio raw 1.526 clip 1.461
