@@ -1,0 +1,119 @@
+{
+ "G_wiki": {
+  "state_bytes": 9078880,
+  "ref_bytes": 9084000,
+  "mean_peak": 82.17453866666668,
+  "hist": {
+   "2": 280,
+   "4": 184,
+   "6": 192,
+   "8": 112,
+   "16": 0,
+   "32": 0
+  },
+  "groups_differ_vs_DG82": 0,
+  "heads_differ_vs_DG82": 0,
+  "groups_differ_vs_DW82": 24,
+  "heads_differ_vs_DW82": 192,
+  "groups_differ_vs_G_math": 27,
+  "pooled_cost": 7.864425820421642e-05
+ },
+ "G_wiki_s1": {
+  "state_bytes": 9078880,
+  "ref_bytes": 9084000,
+  "mean_peak": 82.17453866666668,
+  "hist": {
+   "2": 280,
+   "4": 184,
+   "6": 192,
+   "8": 112,
+   "16": 0,
+   "32": 0
+  },
+  "groups_differ_vs_DG82": 2,
+  "heads_differ_vs_DG82": 16,
+  "groups_differ_vs_DW82": 26,
+  "heads_differ_vs_DW82": 208,
+  "groups_differ_vs_G_math": 27,
+  "pooled_cost": 0.00010436711941901635
+ },
+ "G_mathall": {
+  "state_bytes": 9080928,
+  "ref_bytes": 9084000,
+  "mean_peak": 82.17658666666667,
+  "hist": {
+   "2": 240,
+   "4": 208,
+   "6": 256,
+   "8": 64,
+   "16": 0,
+   "32": 0
+  },
+  "groups_differ_vs_DG82": 21,
+  "heads_differ_vs_DG82": 168,
+  "groups_differ_vs_DW82": 38,
+  "heads_differ_vs_DW82": 304,
+  "groups_differ_vs_G_math": 22,
+  "pooled_cost": 1.2246884939251783e-05
+ },
+ "G_math": {
+  "state_bytes": 9080928,
+  "ref_bytes": 9084000,
+  "mean_peak": 82.17658666666667,
+  "hist": {
+   "2": 240,
+   "4": 176,
+   "6": 320,
+   "8": 32,
+   "16": 0,
+   "32": 0
+  },
+  "groups_differ_vs_DG82": 27,
+  "heads_differ_vs_DG82": 216,
+  "groups_differ_vs_DW82": 31,
+  "heads_differ_vs_DW82": 248,
+  "groups_differ_vs_G_math": 0,
+  "pooled_cost": 8.831181543306066e-06
+ },
+ "groups_differ_G_wiki_G_wiki_s1": 2,
+ "groups_differ_G_wiki_G_mathall": 21,
+ "groups_differ_G_wiki_G_math": 27,
+ "groups_differ_G_wiki_s1_G_mathall": 21,
+ "groups_differ_G_wiki_s1_G_math": 27,
+ "groups_differ_G_mathall_G_math": 22,
+ "spearman_w2": {
+  "G_wiki~G_wiki_s1": 0.9934617471513836,
+  "G_wiki~G_mathall": 0.9728567552902876,
+  "G_math~G_mathall": 0.973290830168204,
+  "G_wiki~G_math": 0.9714188822571893,
+  "G_wiki_s1~G_mathall": 0.9683125339120998
+ },
+ "spearman_w4": {
+  "G_wiki~G_wiki_s1": 0.9947911014650026,
+  "G_wiki~G_mathall": 0.9700895279435703,
+  "G_math~G_mathall": 0.9754340748779166,
+  "G_wiki~G_math": 0.9707948996201845,
+  "G_wiki_s1~G_mathall": 0.9678377645143788
+ },
+ "spearman_w6": {
+  "G_wiki~G_wiki_s1": 0.995740640260445,
+  "G_wiki~G_mathall": 0.9717580032555616,
+  "G_math~G_mathall": 0.9759088442756376,
+  "G_wiki~G_math": 0.9706456863809007,
+  "G_wiki_s1~G_mathall": 0.9700623982637004
+ },
+ "spearman_w8": {
+  "G_wiki~G_wiki_s1": 0.9960390667390124,
+  "G_wiki~G_mathall": 0.9720157352143245,
+  "G_math~G_mathall": 0.975854584915898,
+  "G_wiki~G_math": 0.9702658708627238,
+  "G_wiki_s1~G_mathall": 0.970849158979924
+ },
+ "spearman_w16": {
+  "G_wiki~G_wiki_s1": 0.989744981009224,
+  "G_wiki~G_mathall": 0.9716087900162779,
+  "G_math~G_mathall": 0.9795577862181225,
+  "G_wiki~G_math": 0.9734536082474227,
+  "G_wiki_s1~G_mathall": 0.9661285946825826
+ }
+}

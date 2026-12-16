@@ -921,12 +921,13 @@ W16 학생, sub40 비용 trace 40개, bf16 teacher, 전체 trace 평균 JSD(×1e
 
 
 ## probe p34
-상태: **running** (1단계와 2단계 stride 128 끝, 나머지는 gs15 GPU 0에서 자동 진행). 자세한 수치: `results/probes/p34.md`.
+상태: **완료** (p40에서 마무리, 2026-12-16). 자세한 수치: `results/probes/p34.md`.
 - 질문(사용자 G-37): p24/p26b/p29의 JSD 비용 trace는 W4 AWQ 모델이 만든 것이었습니다. 원본 W16 모델이 만든 trace로 바꾸면 JSD 비용 plan(DW82, JW72)이 기울기 비용 plan(DG82, JG72)과 같아지거나 순서가 뒤집히는가.
 - 1단계: W16(bf16 가중치, bf16 KV, fp32 상태) 생성, 같은 120문항·seed·샘플링·cap. stop 115 / cap 5. 평균 길이 6,117 (같은 문항 W4 8,209), 짝 차이 −2,091±371.
 - 2단계(stride 128, sub40 중 W16이 stop으로 끝낸 37개): DW82 − DG82 −17.9±4.2 (W4 trace −22.1±2.8), JW72 − JG72 −16.8±5.9 (−19.1±4.7). 순서 DW82 < D82 < DG82 불변. stride 1은 대기.
-- 3·4단계: 상태 480셀 재측정(약 4.4 h) → DP → DW16_82 → 정확도 `DW16`/`DW16r`. gs15 `p34run.sh`가 이어서 합니다(run id `E-0128-p34w0`).
-- 남은 일: `p34/fin.status`가 done이면 gs15 `p34/{units.md,step2.md,step4.md}`를 가져와 `results/probes/p34.md` 3·4단계와 stride 1 칸을 채웁니다. 판정 규칙(프롬프트): JSD가 W16 trace에서 DG82를 위로 올리거나 DW16_82가 DG82와 정확도가 같으면 trace 출처가 원인, 아니면 제외.
+- stride 1(37 trace): DW82 16.39 < D82 18.27 < DG82 18.87 (×1e-4); DW82 − DG82 −248.5 ± 30.8 (×1e-6). 정확도 순서와 반대, stride 128과 같은 순서.
+- 3·4단계: 상태 단위 비용(W16 trace)은 p24와 Spearman 폭 2 1.00 / 폭 4 0.99 / 폭 6 0.94 / 폭 8·16 0.86. **DW16_82 plan = DW82 (768머리 모두 같음)**, 정확도 DW16 = DW82 행 완전 동일(71.5 ± 3.3), DG82 − DW16 = +9.0 ± 1.8. accDW16·accDW16r의 'failed'는 p12acc.sh 마지막 줄의 종료 코드(rc 0 → exit 1) 문제였고 job은 정상 완료.
+- 판정(프롬프트 규칙): JSD가 W16 trace에서 DG82를 위로 올리지 않았고(DW82 < D82 < DG82 그대로), DW16_82는 DW82와 같은 plan이라 DG82와 정확도가 같지 않음(−9.0) → **trace 출처(W4 대 W16)는 DG82 > DW82 정확도 격차의 원인에서 제외**.
 
 ## probe p36 — K1 step 0: 상태 가격의 여유 (2026-12-16, 상태: C82 완료 / C72 GPU 대기)
 - K3 + fp32 상태 16,384 cap 행이 기존에 있음(`pu_F3`, `pu_F3r`: p12 문항 120, seed 0-3). C82 − DG82 = **−1.5 ± 1.8 pt**(79.0 vs 80.4, cap hit 16.7 vs 16.2 %) → 82 MB에서 천장 − 기준 < 4 pt.
@@ -970,5 +971,14 @@ W16 학생, sub40 비용 trace 40개, bf16 teacher, 전체 trace 평균 JSD(×1e
 - 점수 효과: 위키 +2.9 ± 1.7, 수학 −0.2 ± 1.7 (2 SE 넘는 곳 없음). 말뭉치 효과: Eq. 8 −6.0 ± 1.7, JSD −2.9 ± 1.8. 상호작용 −3.1 ± 2.2. 점수 해석은 지지되지 않고 말뭉치 방향이 우세하나 JSD 쪽은 1.6 SE.
 - 한계: 수학 말뭉치 1개 표본(cap 도달 · 짧은 문항 제외 선택 편향), 위키 JSD 행의 빈 프롬프트, impact factor 고정.
 
-### p39b (status: running, 2026-12-16 04:23 gs15)
-p39 fresh-seed jobs (P39DG6/DW6/D6 on GPUs 1/2/5) and exact reruns (P39DW01 → P39DG45 on GPU 7) are running. No p39 result yet. Pending after they finish: p39_div.py + ana_p39.py, p37 C/D/B refresh (p37/CD_all.md and p37/B2.md already exist on gs15, including the W16 sections; p37.md C/D/B not yet refreshed), p33acc.sh on the first freed GPU.
+### p39 (status: done, 2026-12-16; 상세 `results/probes/p39.md`)
+- 재현성: 같은 job 모양 재실행 DW82 seed 0–1 = 240/240 동일(정확도 70.83 = 70.83). job 모양이 다른 재실행 DG82 seed 4–5(240행 1 job, 원본은 seed별 120행 job) = 0/240 동일, 첫 불일치 토큰 중앙값 98.5(사분위 55–153), 정확도 79.17 vs 77.08(+2.1 ± 2.3), 정답이 바뀐 행 37/240.
+- 새 seed 6–9(세 plan 480행 job): DG82 78.5, DW82 74.4, D82 73.3. DG82 − DW82 +4.2 ± 1.6, DG82 − D82 +5.2 ± 1.8, D82 − DW82 −1.0 ± 1.9 (seed 0–5에서는 +5.7 / +1.8 / +3.9).
+- job 묶음 4개의 DG82 − DW82: +8.75, +9.17, −0.83, +4.17; Q 10.8(df 3), τ 3.6; 무작위효과 +5.06 ± 2.15, 고정효과 +4.55 ± 1.07.
+- 남은 일: p37 C/D/B refresh(p37/CD_all.md, p37/B2.md가 gs15에 있음)는 이 호출에서 하지 않았음.
+
+
+## probe p40 — p34 · p39 마무리 + 말뭉치 후속 (2026-12-16, 완료; 상세 `results/probes/p40.md`)
+- (c) 보정 표본 후속(Eq. 8 → 같은 DP · 9.08 MB · K3, W4 정확도 p12 120문항 seed 0–3): G_wiki(=DG82) 80.4 ± 3.0, **G_wiki_s1(위키 seed 1) 76.5 ± 3.0**, **G_mathall(MATH, cap 11개 포함) 70.8 ± 3.4**, G_math(p35) 74.4 ± 3.2, DW82 71.5 ± 3.3.
+- G_wiki_s1 − G_wiki = **−4.0 ± 1.9**(≥ 3 pt: 규칙상 보정 표본 잡음, 말뭉치 결론은 말뭉치당 표본 ≥ 2개 필요), 단 plan은 2그룹만 다름(재실행 잡음과 분리 안 됨). G_mathall − G_wiki −9.6 ± 1.9 (회복 없음 → cap 도달 텍스트 제외가 원인이 아님), G_mathall − G_wiki_s1 −5.6 ± 2.0.
+- 참고: PI가 P41GM6 / P41JW6(seed 6–9)을 GPU 0·2에 올려 둠; p40 결과가 아님.
