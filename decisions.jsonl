@@ -73,3 +73,4 @@
 {"id": "DEC-1216-p", "t": "2026-12-16T23:2x", "decision": "p54: state menu {2,3,4} vs {2,3,4,6,8}, gradient head/group DP, 7 / 9.09 MB", "why": "user: remove 6/8 and test"}
 {"id": "DEC-1216-q", "t": "2026-12-16T23:3x", "decision": "p55: head-level JSD width-3 cells + JSD head/group DP with menu {2,3,4} at 7 / 9.09 MB", "why": "user request"}
 {"id": "DEC-1216-r", "t": "2026-12-16T23:4x", "decision": "p56: GGA+PW paper rule with menus {2,3,4} and {2,3,4,6,8} at 7 / 9.09 MB", "why": "user"}
+{"id":"DEC-1217-a","date":"2026-12-17","by":"PI","decision":"p57: resolve cak1 obligation A5 (Eq. 8 vs pseudo-label Fisher) and the Eq.8->nats normalisation, gradients only (G-44)","why":"cak1 valid; its ranking claim for Eq. 8 rests on A5; idle shared lanes"}
