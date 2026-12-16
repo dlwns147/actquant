@@ -6,7 +6,7 @@ Updated: 2026-12-16 11:3x KST (previous: archive/RESEARCH.pre1216_1130.md)
 - Method in use: none adopted. Dev candidate for D1: K3 KV (KIVI g128) + per-head/group DP state (GGA+PW codec). Best dev plan DG82 (82 MB, K3 + pooled-gradient state 9.08 MB) 79.3 (6 seeds; vs G82 +7.0±1.7, vs D93 +0.6±1.4).
 - Comparison rule (G-38, process/memory.md): every line states differs/same; bundles get no single-factor credit.
 - Facts (MATH p12 dev, paired SE):
-  - State score: DG82 − DW82 +5.7±1.4, JG72 − JW72 +7.4±1.7. differs: score AND calibration corpus (Eq. 8 WikiText-2 vs JSD on W4-generated MATH traces) AND student precision; same: KV plan, state bytes, 96 groups, codec. Whole-plan teacher-forced JSD ranks the other way at every stride 128..1 (p29; reading process/readings/E-0128-p29). Cause open.
+  - State score (p35 2x2, reading process/readings/E-0128-p35, seeds 0-3): no score effect (Eq. 8 − JSD: wiki +2.9±1.7, math −0.2±1.7); calibration corpus matters (MATH − wiki: Eq. 8 −6.0±1.7, JSD −2.9±1.8). The old DG82 − DW82 gap is unstable across seed batches (+9.0 s0-3 / −0.8 s4-5, p38); p39 reproducibility running on GPUs 1, 2, 5, 7.
   - KV score: no matched test exists (JW72 > D72 withdrawn: bundle of KV layout, both scores, bytes, D72 real peak 79 MB). KV layout at fixed state ties (p22).
   - Length: best single KV:state plan is best in every length bin at 72/82/93 MB (p26A); state cliff ~7 MB.
   - One-score raw gradient joint collapses (p28, KV cost summed over T starves state).

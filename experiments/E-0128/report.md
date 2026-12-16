@@ -969,3 +969,6 @@ W16 학생, sub40 비용 trace 40개, bf16 teacher, 전체 trace 평균 JSD(×1e
 - 정확도(p12 dev 120문항, seed 0–3, 문항 짝 SE): G_wiki(=DG82) 80.4 ± 3.0, G_math 74.4 ± 3.2, J_wiki 77.5 ± 3.2, J_math 74.6 ± 3.4, DW82 71.5 ± 3.3.
 - 점수 효과: 위키 +2.9 ± 1.7, 수학 −0.2 ± 1.7 (2 SE 넘는 곳 없음). 말뭉치 효과: Eq. 8 −6.0 ± 1.7, JSD −2.9 ± 1.8. 상호작용 −3.1 ± 2.2. 점수 해석은 지지되지 않고 말뭉치 방향이 우세하나 JSD 쪽은 1.6 SE.
 - 한계: 수학 말뭉치 1개 표본(cap 도달 · 짧은 문항 제외 선택 편향), 위키 JSD 행의 빈 프롬프트, impact factor 고정.
+
+### p39b (status: running, 2026-12-16 04:23 gs15)
+p39 fresh-seed jobs (P39DG6/DW6/D6 on GPUs 1/2/5) and exact reruns (P39DW01 → P39DG45 on GPU 7) are running. No p39 result yet. Pending after they finish: p39_div.py + ana_p39.py, p37 C/D/B refresh (p37/CD_all.md and p37/B2.md already exist on gs15, including the W16 sections; p37.md C/D/B not yet refreshed), p33acc.sh on the first freed GPU.
