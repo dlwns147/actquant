@@ -75,3 +75,4 @@
 - G-40 2026-12-16 [all, KST 15:3x]: "math 로 벤치마크하는데 왜 w2를 사용하는게 성능이 더 좋은데" -> causal question: why WikiText-2 calibration beats MATH calibration on a MATH benchmark; exec_p43 separates human-written vs self-generated text and domain.
 - G-41 2026-12-16 [all, KST 15:4x]: "actquant no chat w2 setting으로 dp 해봐 state 먼저해서 gradient state 랑 비교해" -> exec_p44: state unit costs with the actquant wt2_jsd_pp512_s128 protocol (no chat), same DP, compare with gradient-state DG82 at equal bytes.
 - G-42 2026-12-16 [all, KST 16:0x]: "원인들 이제 중요도 좀 내려도됨" -> cause work deprioritised: p45 stopped; already-built p42 (GPU 0 chain) and p43 accuracy jobs finish on their GPUs; main line resumes: joint KV x state one-score DP (exec_p46).
+- G-43 (2026-12-16 18:3x) "아니 일단 DP state mixed 가 기존 ggwpw 보다 잘나오는지 확인해봐야지" / "여러 state 예산에서 좀 비교해봐" / "GGAPW도 DP 아닌가? 같은 gradient DP 아님? 같은 DP라도 비용을 실측 단위 비용으로 바꾼 DP 가 뭔데 JSD DP 임?"
