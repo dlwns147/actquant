@@ -28,12 +28,16 @@ Wakes (prints `WAKE <time> <what>` lines and exits 0) when:
   - the time limit is reached ("wait ended, no event": GPU checker, re-arm; not the hourly check), listing what is still pending;
   - a process of the project older than 2 h that no record owns appears (a forgotten loop or driver).
 Helpers started with `bg` (scripts/kit.sh, process/helpers.txt) are ended here when their experiment closes.
-An end or stall that already holds when the wait starts wakes at once: handle it (read the result and remove the
-call's line from calls_running.txt, write the run's end line, end a stalled process) or pass --ok with a substring of
+An end or stall that already holds when the wait starts wakes at once: handle it (write the run's end line, end a
+stalled process) or pass --ok with a substring of
 the condition once its reason is written in RESEARCH.md Now. Defaults: kit.json "watch": {"stall_min": 20,
 "job_stall_min": 30, "idle_min": 10, "gather_s": 120, "calm_gather_s": 600} (events within gather_s of the first one wake
 together; when every event so far is an ended call, up to calm_gather_s: failures, runs, stalls and lanes keep gather_s).
-A wake prints, under its WAKE lines, the end of each ended call's answer and the lanes the probe reports now. --now prints the current conditions and exits.
+A wake prints, under its WAKE lines, the end of each ended call's answer, the experiment's decision lines, the log
+end of a failed or stalled run, the lanes the probe reports now and RESEARCH.md Now, all at once and within
+WAKE_BUDGET characters (the PI arms the wait with the Monitor tool, whose event carries ~3000 characters: 12-16); the
+full text goes to process/last_wake.txt. A reported ended call's line moves from calls_running.txt to
+process/calls_ended.txt. --now prints the current conditions and exits.
 """
 import argparse
 import datetime as dt
@@ -286,7 +290,7 @@ def snapshot(cfg) -> dict:
         if ended(pid) and out and holder(out):   # a wrapper pid was tracked; the real call still holds its output path
             pid = holder(out)
         if ended(pid):
-            c[f"end:call {name}"] = f"call {name} (pid {pid}) ended -> read {out or 'its output'}, then remove its line"
+            c[f"end:call {name}"] = f"call {name} (pid {pid}) ended; full answer: {out or '(no output file)'}"
         elif "exec" in name:
             busy |= set(re.findall(r"E-\d+", name))
         err = re.sub(r"\.jsonl?$", ".err", out) if out else ""
@@ -487,14 +491,7 @@ def remote_ends(runs):
                     pass
         far = sorted({f for _, _, f in items if f not in texts})
         if far and host:
-            try:
-                s = sites()
-                cmd = s.field(s.mine()[1], f"Ssh {host}") or f"ssh {host}"
-            except Exception:                          # noqa: BLE001
-                cmd = f"ssh {host}"
-            argv = shlex.split(cmd)
-            if os.path.basename(argv[0]) == "ssh":
-                argv[1:1] = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=15"]
+            argv = _ssh_argv(host)
             script = "; ".join(f"echo '=== {i}'; grep -a -E '^(START|EXIT) ' {shlex.quote(f)} 2>/dev/null"
                                for i, f in enumerate(far))
             try:
@@ -635,7 +632,7 @@ def unarmed() -> str:
             return ""
     return ("UNARMED: no watch.py waits in this project (a `nohup ... >/dev/null &` watch wakes nobody), so an ended "
             "call or run waits for the next scheduled prompt -> start `python3 scripts/watch.py --until <next check>` "
-            "as a background task (Bash run_in_background) now, first act of this check")
+            "with the Monitor tool (timeout_ms 1800000) now, first act of this check")
 
 
 def checkers(lane_lines: list) -> str:
@@ -965,23 +962,150 @@ def now_section(limit: int = 1500) -> str:
     return (m.group(0).strip()[:limit]) if m else ""
 
 
-def wake_facts(keys_msgs, cur: dict) -> list:
-    """Lines printed under the WAKE lines: each ended call's answer end, then the lanes the probe reports now."""
+WAKE_BUDGET = 2800          # characters of one Monitor event the PI sees (its notification cuts at ~3000)
+LAST_WAKE = "process/last_wake.txt"
+
+
+def _ssh_argv(host: str) -> list:
+    """The command that reaches a server: this site's "Ssh <host>:" field in process/sites.md, default `ssh <host>`."""
+    try:
+        s = sites()
+        cmd = s.field(s.mine()[1], f"Ssh {host}") or f"ssh {host}"
+    except Exception:                                  # noqa: BLE001
+        cmd = f"ssh {host}"
+    argv = shlex.split(cmd)
+    if os.path.basename(argv[0]) == "ssh":
+        argv[1:1] = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=15"]
+    return argv
+
+
+def run_log_tail(rid: str, width: int = 500) -> str:
+    """The last lines of a run's log (local, or one ssh `tail` on its server), so a failed or stalled run's wake needs
+    no separate ssh call (12-16: 0.22 ssh calls per wake). '' when unknown or unreachable. Decides nothing."""
+    if rid not in _TAILS:
+        _TAILS[rid] = _log_tail(rid)
+    return _TAILS[rid][-width:]
+
+
+_TAILS = {}
+
+
+def _log_tail(rid: str, n: int = 6) -> str:
+    x = {}
+    for f in glob.glob("experiments/*/jobs.jsonl"):
+        for y in jsonl(f):
+            if y.get("run_id") == rid:
+                x = {**x, **y}
+    path = str(x.get("end_file") or str(x.get("log", "")).split(" (")[0]).strip()
+    if not path:
+        return ""
+    t = ""
+    if os.path.exists(path):
+        try:
+            t = "\n".join(open(path, encoding="utf-8", errors="replace").read().splitlines()[-n:])
+        except OSError:
+            return ""
+    else:
+        w = str(x.get("where", ""))
+        host = (w[4:] if w.startswith("ssh:") else "").split(":")[0].strip()
+        if not host:
+            return ""
+        try:
+            r = subprocess.run(_ssh_argv(host) + [f"tail -n {n} {shlex.quote(path)}"], capture_output=True,
+                               text=True, timeout=30)
+            t = r.stdout.strip()
+        except (OSError, subprocess.TimeoutExpired):
+            return ""
+    return t
+
+
+def decision_lines(exp: str, width: int = 300) -> list:
+    """The prereg lines an ended call of the experiment is read against (Decision table, Probes needed)."""
+    try:
+        t = open(f"experiments/{exp}/prereg.md", errors="replace").read()
+    except OSError:
+        return []
     out = []
-    for k, m in keys_msgs:
-        if k.startswith("end:call "):
-            mm = re.search(r"-> read (\S+\.(?:jsonl|json|md|txt))", m)
-            tail = answer_tail(mm.group(1)) if mm else ""
-            if tail:
-                out.append(f"--- {k[9:]} answer (end):\n" + "\n".join("  " + ln for ln in tail.splitlines()))
+    for field in ("Decision table", "Probes needed"):
+        m = re.search(rf"^\W*{field}:(.*(?:\n(?!\W*[A-Z][\w /-]*:)(?!#).*)*)", t, re.M)
+        if m and m.group(1).strip():
+            out.append(f"  {field}: " + " ".join(m.group(1).split())[:width])
+    return out
+
+
+def wake_facts(keys_msgs, cur: dict, budget=None) -> list:
+    """Lines printed under the WAKE lines: each ended call's answer end (and its experiment's decision lines), the log
+    end of a failed or stalled run, the lanes the probe reports now, RESEARCH.md Now. With a budget (characters) the
+    answers share about half of it and Now gets what is left; without one, the full text (process/last_wake.txt)."""
+    out, seen_exp = [], set()
+    calls = [(k, m) for k, m in keys_msgs if k.startswith("end:call ")]
+    width = 1500 if budget is None else max(300, int(budget * 0.5) // max(1, len(calls)))
+    for k, m in calls:
+        mm = re.search(r"full answer: (\S+\.(?:jsonl|json|md|txt))", m)
+        tail = answer_tail(mm.group(1), width=width) if mm else ""
+        if tail:
+            out.append(f"--- {k[9:]} answer (end):\n" + "\n".join("  " + ln for ln in tail.splitlines()))
+        exp = re.search(r"E-\d+", k)
+        if exp and exp.group(0) not in seen_exp and "/exec_" in k:
+            seen_exp.add(exp.group(0))
+            out += decision_lines(exp.group(0), 300 if budget is None else 200)
+    runs = [k.split(" ", 1)[1] for k, m in keys_msgs if k.startswith(("end:job ", "stall:job "))
+            or (k.startswith("ended:job ") and re.search(r"ended (failed|unknown|killed)", m or ""))]
+    for rid in runs[:3]:
+        lt = run_log_tail(rid, width=500 if budget is None else 300)
+        if lt:
+            out.append(f"--- {rid} log (end):\n" + "\n".join("  " + ln for ln in lt.splitlines()))
     idle = [v for k, v in cur.items() if k.startswith("idle:")]
     out.append("--- lanes now: " + ("; ".join(idle[:8]) if idle else "no idle lane reported by the probe"))
-    now = now_section()
+    used = len("\n".join(out))
+    lim = 1500 if budget is None else min(1500, budget - used - 250)
+    now = now_section(lim) if lim >= 200 else ""
     if now:
         out.append("--- RESEARCH.md " + now)
+    elif budget is not None:
+        out.append(f"--- RESEARCH.md Now: in {LAST_WAKE}")
     out.append("(act on these facts; fetch only what is missing; then one message: every record write, start, "
                "`--lanes` and the re-arm as parallel tool calls)")
     return out
+
+
+def retire_calls(items) -> None:
+    """A reported ended call leaves calls_running.txt (12-16: the PI spent 0.91 record writes per wake deleting it);
+    its line goes to process/calls_ended.txt with the time, so the record stays complete."""
+    names = {k[9:] for k, _ in items if k.startswith("end:call ")}
+    f = Path("process/calls_running.txt")
+    if not names or not f.exists():
+        return
+    try:
+        lines = f.read_text().splitlines()
+        gone = [ln for ln in lines if len(ln.split()) > 1 and ln.split()[1] in names]
+        if not gone:
+            return
+        with open("process/calls_ended.txt", "a") as fh:
+            fh.write("".join(f"{dt.datetime.now():%Y-%m-%d %H:%M} {ln}\n" for ln in gone))
+        lines = f.read_text().splitlines()          # re-read: a `track` may have appended meanwhile
+        f.write_text("".join(ln + "\n" for ln in lines if ln not in gone))
+    except OSError:
+        pass
+
+
+def emit(head: list, items=None, cur=None, tail=()) -> None:
+    """Print one wake at once (one Monitor event) within WAKE_BUDGET; the full text goes to process/last_wake.txt."""
+    tail = list(tail)
+    full = head + (wake_facts(items, cur) if items is not None else []) + tail
+    room = WAKE_BUDGET - len("\n".join(head + tail)) - 120
+    short = head + (wake_facts(items, cur, budget=max(600, room)) if items is not None else []) + tail
+    try:
+        Path("process").mkdir(exist_ok=True)
+        Path(LAST_WAKE).write_text("\n".join(full) + "\n")
+    except OSError:
+        pass
+    text = "\n".join(short)
+    if len(text) > WAKE_BUDGET:
+        text = text[:WAKE_BUDGET - 90] + f"\n... (cut: the rest is in {LAST_WAKE})"
+    print(text + f"\n--- end of wake (full text: {LAST_WAKE})", flush=True)
+    if items is not None:
+        retire_calls(items)
 
 
 def settle_ends(msgs: dict) -> dict:
@@ -1012,6 +1136,7 @@ def settle_ends(msgs: dict) -> dict:
 
 
 SETTLED = []
+NOTES = []          # said in the wake itself, never before it: a line printed at start would be a Monitor event
 
 
 def main(argv=None) -> int:
@@ -1035,7 +1160,7 @@ def main(argv=None) -> int:
     stamp = lambda: dt.datetime.now().strftime("%H:%M")
     blanket = [s for s in a.ok if s.strip().lower().rstrip(":") in ("idle", "idle lane", "idle lanes", "shared", "gs")]
     if blanket:                                         # 12-14: `--ok idle` silenced every idle lane for hours
-        print(f"--ok {blanket} ignored: an idle lane is excused only by name (e.g. --ok 'idle gs11:0'), with its "
+        NOTES.append(f"--ok {blanket} ignored: an idle lane is excused only by name (e.g. --ok 'idle gs11:0'), with its "
               "reason in Now; fill the others (PROCESS.md idle order)")
         a.ok = [s for s in a.ok if s not in blanket]
     ok = lambda k, m="": any(s in k or s in m for s in a.ok)   # a substring of the key or of the printed message
@@ -1047,16 +1172,16 @@ def main(argv=None) -> int:
             t += dt.timedelta(days=1)
         deadline = min(t.timestamp(), time.time() + 3600)
     if not a.now and _detached(os.getpid()):          # 12-14: detached watches; the PI reacted only hourly
-        print("watch.py refused: its output goes to /dev/null, so its wake reaches no session. Start it as a "
-              "background task of the PI session (Bash run_in_background: true), not with nohup / &.", file=sys.stderr)
+        print("watch.py refused: its output goes to /dev/null, so its wake reaches no session. Start it with "
+              "the Monitor tool of the PI session (timeout_ms 1800000), not with nohup / &.", file=sys.stderr)
         return 2
-    capped = not a.now and deadline - time.time() > 35 * 60
-    if capped:
-        deadline = time.time() + 30 * 60                # a wait is at most 30 min (templates/CLAUDE.md); the hourly
-        print("wait capped at 30 min (PROCESS.md: <= 30 min ahead)")   # check comes from cron anyway
+    capped = not a.now and deadline - time.time() > 29 * 60
+    if capped:                                          # a wait is at most 30 min (templates/CLAUDE.md); 29 so it
+        deadline = time.time() + 29 * 60                # prints before the Monitor's 30-min timeout ends it
+        NOTES.append("wait capped at 29 min (a Monitor ends at 30)")
     base = snapshot(cfg)
     if a.now:
-        print("\n".join(f"- {v}" for v in base.values()) or "- nothing pending")
+        print("\n".join(NOTES + [f"- {v}" for v in base.values()]) or "- nothing pending")
         return 0
     base = settle_ends(base)
     first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k])) for k in base}
@@ -1065,8 +1190,7 @@ def main(argv=None) -> int:
     unseen = [(k, m) for k, m in base.items() if k.startswith(("ended:", "released:")) and k not in seen_before
               and not ok(k, m)]
     if any(not k.startswith("end:call ") for k, _ in now):   # something else wakes now: the ended calls come along
-        print("\n".join(f"WAKE {stamp()} {m}" for _, m in now + unseen))
-        print("\n".join(wake_facts(now + unseen, base)))
+        emit([f"WAKE {stamp()} {m}" for _, m in now + unseen] + NOTES, now + unseen, base)
         mark_reported(now + unseen)
         return 0
     # 12-16: a call that ended while the PI was still in its turn (16% of wakes came < 1.5 min after arming) starts
@@ -1102,18 +1226,16 @@ def main(argv=None) -> int:
         if got and time.time() >= gather_end:
             pend = [(k, v) for k, v in cur.items() if k.startswith(("end:", "stall:", "away:")) and v not in [m for _, m in got]
                     and not ok(k, v)]
-            print("\n".join(f"WAKE {stamp()} {m}" for _, m in got + pend))
-            print("\n".join(wake_facts(got + pend, cur)))
+            emit([f"WAKE {stamp()} {m}" for _, m in got + pend] + NOTES, got + pend, cur,
+                 [f"- recorded without waking: {s}" for s in SETTLED])
             mark_reported(got + pend)
-            print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
             return 0
     pend = snapshot(cfg)
     # 12-15: this timeout was labelled "hourly check", so a PI could run the full check at every 30-min wait end
-    print(f"WAKE {stamp()} wait ended, no event{' (30 min cap)' if capped else ''}: GPU checker, re-arm; the hourly "
-          "check comes only from its scheduled prompt")
-    print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
-    print("\n".join(f"- ended: {m}" for m in REAPED))
-    print("\n".join(f"- still: {v}" for k, v in pend.items() if not k.startswith(("ended:", "released:"))) or "- nothing pending")
+    still = [f"- still: {v}" for k, v in pend.items() if not k.startswith(("ended:", "released:"))]
+    emit([f"WAKE {stamp()} wait ended, no event{' (29 min cap)' if capped else ''}: GPU checker, re-arm; the hourly "
+          "check comes only from its scheduled prompt"] + NOTES + [f"- recorded without waking: {s}" for s in SETTLED]
+         + [f"- ended: {m}" for m in REAPED] + (still or ["- nothing pending"]))
     return 0
 
 

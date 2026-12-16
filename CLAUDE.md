@@ -18,7 +18,7 @@ it is in every turn. -->
 - Probe / First test results get a Codex Result reading before they move the plan. A `deliverable: math` component
   closes by a reviewed derivation (PROCESS.md "Step 1: Derivation"), never by a measurement.
 - Language: files in English; replies to the user in plain Korean.
-- Other roles never see this file; a session started from a PROMPT file is not the PI (it follows that prompt).
+- Other roles never see this file; a session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
 - Models: each role's tier is PROCESS.md "Roles and models"; top models: effort <= medium. Codex never runs code;
@@ -30,14 +30,14 @@ it is in every turn. -->
 2. Do the recorded next action. Never re-read code, logs or old documents to rebuild state: a fact missing from the
    records is a missing record: write it first. Helpers: `source scripts/kit.sh`.
 3. Every wake and turn end: `--lanes` and one wait (`python3 scripts/watch.py --until <next check>`, <= 30 min,
-   Bash run_in_background, never nohup / &). Failures, stalls, idle lanes are handled in the wake that reports them; idle lanes get important new questions to first tests, never filler.
-   Preregs ahead, reviews in parallel; dedicated servers first, the shared queue to its limit (PROCESS.md).
-4. A wake is 3 model calls: read its output (answers, lanes, Now); one message of parallel tool calls (record
-   writes, starts, `--lanes`, re-arm); act on the lanes or end.
+   Monitor tool, timeout_ms 1800000; never nohup / &). Failures, stalls, idle lanes: handled in the wake that reports them; idle lanes get new important questions to first tests, never filler.
+   Preregs ahead, reviews in parallel; dedicated servers first, then the shared queue.
+4. A wake is 2 model calls: its Monitor event is the wake (answers, lanes, Now; process/last_wake.txt only if cut);
+   one message of parallel tool calls (record writes, starts, `--lanes`, re-arm); act on the lanes or end.
 
 ## Record before acting
 - A user instruction is recorded at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md
-  section 1 (organized, not appended) with the words verbatim in process/goal_sources.md; how to work -> `process/directives.md`.
+  section 1 (organized, not appended), words verbatim in process/goal_sources.md; how to work -> `process/directives.md`.
 - Before long work -> Now: run ids, why, what to do when each ends.
 - An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8 checklist, outcomes,
   claims, `python scripts/history.py`, RESEARCH.md Recent.
@@ -53,8 +53,8 @@ it is in every turn. -->
 
 ## Hourly check and kit update
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
-> Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with run_in_background (never nohup); then PROCESS.md "Hourly check" in full; status summary.
+> Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: c1fee59
+- Kit: c955763
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

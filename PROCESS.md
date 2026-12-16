@@ -147,7 +147,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | `experiments/E/calls/` | every brief (`exec_N.PROMPT.md`), packet and raw JSON receipt of the calls for E | |
 | `experiments/E/report.md` | the executor, from its first minute | 1 page |
 | `experiments/E/jobs.jsonl` | launch line by whoever submits (executor or PI) before each launch, end line by the job itself; the PI fills only lines still `running` | |
-| `process/calls_running.txt` | `pid@host name output` per background call (`track` / `ex`); the PI removes a line once it has read the call; machine state, not in git | |
+| `process/calls_running.txt` | `pid@host name output` per background call (`track` / `ex`); the wake that reports a call's end moves its line to process/calls_ended.txt; machine state, not in git | |
 | `process/site_status.<site>.sh` | optional probe of remote runs and our GPU lanes for watch.py, per site (`process/site_status.sh` when one probe serves every site; templates/site_status.example.sh) | |
 | `process/site_cleanup.sh` | deletes our temporary files, caches and closed experiments' remote copies (one per site: `site_cleanup.<site>.sh`); hourly.py runs it at every hourly check (templates/site_cleanup.example.sh) | |
 | `experiments/E/results/` | the executor (`smoke/`, per_unit.jsonl, metrics.json, logs); `code/finalize.sh` aggregates | |
@@ -251,7 +251,7 @@ state).
   that did not write it); same disposition rule as a review.
 - **A finished call**: Claude -> `cresult receipt.json out.md`; Codex -> the `--output-last-message` .md (missing or
   empty = failed). A failed call did not deliver: record it and decide whether to retry (a new numbered attempt).
-  Read only the produced .md, then remove its line from `process/calls_running.txt`.
+  Read only the produced .md (the wake already prints its end).
 - **Background helpers** that are not a call or a run (watch loops, queue drivers, pollers, syncs) start only with
   `bg` (registered in process/helpers.txt, ended by `timeout` after <hours>). watch.py ends a helper when its
   experiment closes (an outcomes row, no live call naming it and no live run of it; a local run lives while any
@@ -268,8 +268,10 @@ state).
 
 ### The wait (watch.py)
 - In the interactive session exactly one background wait is armed at any time, none longer than **30 minutes**:
-  `python3 scripts/watch.py --until <next check HH:MM>`, started with the Bash tool's run_in_background (never `nohup`
-  or `&`: a detached watch wakes nobody, and watch.py refuses it). Write in RESEARCH.md Now what the armed wait is.
+  `python3 scripts/watch.py --until <next check HH:MM>`, started with the Monitor tool (timeout_ms 1800000; the wait
+  stops at 29 min, before the Monitor does). Its one event is the wake text itself, so no call is spent reading an output
+  file; Bash run_in_background also works but costs that call. Never `nohup` or `&`: a detached watch wakes nobody,
+  and watch.py refuses it. Write in RESEARCH.md Now what the armed wait is.
 - It reads the records (calls in `process/calls_running.txt`, open runs in jobs.jsonl, this site's probe of remote
   servers and our GPU lanes) and wakes you when:
   - a call ends; a run ends or leaves the queue without an end line;
@@ -281,7 +283,10 @@ state).
   Events close together wake once: 2 min after the first, or up to 10 min while every event so far is an ended call,
   15 min while another call of the same experiment or batch still runs (a failure, run end, stall or idle lane keeps
   2 min). kit.json `"watch"` changes the minutes (`gather_s`, `calm_gather_s`, `sibling_gather_s`). Under the WAKE
-  lines it prints the end of each ended call's answer, the lanes the probe reports now and RESEARCH.md Now.
+  lines it prints the end of each ended call's answer, its experiment's Decision table / Probes needed lines, the log
+  end of a failed or stalled run (local or one ssh `tail`), the lanes now and RESEARCH.md Now, cut to ~2800 characters
+  (what a Monitor event shows); the full text is in process/last_wake.txt, read only when the event says cut or a
+  fact is missing.
 - A call that ended while you were still in your turn starts that gathering (it shares the next wake). Any other end,
   stall or away notice that already holds when the wait starts wakes at once: handle it, or pass `--ok "<text>"` (a piece
   of the printed line, never a blanket word such as `idle`) once its reason is in Now. An explained idle or stall stays
@@ -294,10 +299,11 @@ state).
   interactive turn arms one.
 
 ### On every wake
-1. **Three model calls for an ordinary wake** (each call re-reads the whole context): (a) read the wake output: the WAKE lines and the facts under them (each ended call's answer end,
-   the lanes now, Now), with whatever they leave open (a report's verdict lines, a probe file) in the same Bash call;
-   (b) decide, then send in one message, as parallel tool calls, every record write, start, `--lanes` and the re-arm;
-   (c) act on what `--lanes` showed, or end. Take more calls only for what (a) showed is missing. The full Resume is for
+1. **Two model calls for an ordinary wake** (each call re-reads the whole context): (a) the Monitor event is the
+   wake output (WAKE lines, each ended call's answer end, decision lines, a failed run's log end, the lanes now, Now):
+   decide, then send in one message, as parallel tool calls, every record write, start, `--lanes`, whatever the wake
+   left open (a report's verdict lines, a probe file) and the re-arm; (b) act on what those showed, or end. Take more
+   calls only for what (a) showed is missing. The full Resume is for
    a session start, a compaction or missing state. A wake whose conditions are all already explained in Now (`--ok`),
    with nothing else changed, is one short turn: the GPU checker, re-arm, end; no re-reading of records.
 2. **Run the GPU checker**: `python3 scripts/watch.py --lanes`, its idle / busy line in Now (idle lanes first),
@@ -306,15 +312,16 @@ state).
    writes process/site_status.<site>.sh (or process/site_status.sh) before anything else; "no idle lane" is never assumed without this output.
 3. **Handle in this wake**, never at a later check, what the wake is about when it is a failure, a stall, a freed lane
    or a completion other work waits on:
-   - a call that ended -> read it ("A finished call"), act on its status; a call with nothing waiting on it (one gate
-     of a round still running, a reader whose merge needs the other) -> one line in Now and `--ok` for that call only;
-     it is read with its round, at the latest by the next hourly check;
+   - a call that ended -> its answer end is in the wake (the whole answer: "A finished call"), act on its status; a
+     call with nothing waiting on it (one gate of a round still running, a reader whose merge needs the other) -> one
+     line in Now; it is read with its round, at the latest by the next hourly check (the wake already moved its line
+     to process/calls_ended.txt, so it does not wake again);
    - a stalled call or run -> confirm with one look at its last output lines, end it by its exact pid / job id, record
      it, and start the fix round or the retry with what it was doing;
    - a run gone without an end line -> `python3 scripts/watch.py --reconcile`;
    - an idle lane -> the idle order (below).
 4. Act (below), update the records, re-arm the wait, end the turn. **Never end a wake unarmed**: with any gate, call,
-   run or freed lane pending, the wake ends only after a `watch.py --until` wait is running in the background and Now
+   run or freed lane pending, the wake ends only after a `watch.py --until` wait runs as a Monitor and Now
    names the next event and what follows it.
 
 ### Hourly check

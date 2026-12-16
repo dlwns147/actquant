@@ -35,3 +35,5 @@ experiments/E-0111/results/gs15/prod2/*_pm.jsonl
 experiments/E-0111/results/gs15/screen/A0_s*_pm.jsonl
 experiments/E-0126/results/gs15/p8/trace_jk.json
 process/watch_reported.txt
+process/calls_ended.txt
+process/last_wake.txt
