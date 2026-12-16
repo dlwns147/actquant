@@ -321,7 +321,7 @@ def load_plan(plan_path):
     assert d.get('group', 32) == 32
     S['plan'] = {j: (d['plan'][k][0].clone(), d['plan'][k][1].clone()) for j, k in enumerate(keys)}
     for j, (bits, w) in S['plan'].items():
-        bl = bits.tolist(); assert all(x in (2, 4, 6, 8, 16, 32) for x in bl), bl
+        bl = bits.tolist(); assert all(x in (2, 3, 4, 6, 8, 16, 32) for x in bl), bl
         STATS['heads_32'] += sum(x == 32 for x in bl); STATS['heads_16'] += sum(x == 16 for x in bl); STATS['heads_c'] += sum(x not in (16, 32) for x in bl)
         STATS['layers_c'] += any(x != 32 for x in bl)
 

@@ -12,4 +12,5 @@ case $ARM in
 esac
 "${CMD[@]}" > p59/logs/${TAG}.log 2>&1 && ( python $R/code/score59.py $OUT/${TAG}_pm.jsonl --out $OUT/pu_${TAG}.jsonl ) >> p59/logs/${TAG}.log 2>&1
 rc=$?; echo "{\"run_id\": \"E-0128-p59-${TAG}\", \"event\": \"end\", \"rc\": $rc, \"t\": $(date +%s), \"start\": $s, \"gpu\": $G}" >> $R/jobs_gs15.jsonl
+echo "=== tail p59/logs/${TAG}.log ==="; tail -40 p59/logs/${TAG}.log | cut -c1-300
 rm -rf /tmp/triton59_${G}; exit $rc

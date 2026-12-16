@@ -11,7 +11,7 @@ run() { N=$1; shift; [ -e p61/done/$N ] && return 0; mkdir p61/claim/$N 2>/dev/n
   s=$(date +%s); echo "{\"run_id\": \"E-0128-p61-$N\", \"exp\": \"E-0128\", \"event\": \"started\", \"t\": $s, \"gpu\": $G}" >> $JL
   ( "$@" ) > logs/E-0128-p61-$N.log 2>&1; rc=$?
   echo "{\"run_id\": \"E-0128-p61-$N\", \"exp\": \"E-0128\", \"event\": \"end\", \"t\": $(date +%s), \"gpu\": $G, \"rc\": $rc, \"start\": $s}" >> $JL
-  if [ $rc -eq 0 ]; then touch p61/done/$N; else echo "step $N failed rc $rc"; rmdir p61/claim/$N; exit 1; fi; }
+  if [ $rc -eq 0 ]; then touch p61/done/$N; else echo "step $N failed rc $rc"; tail -n 40 logs/E-0128-p61-$N.log; rmdir p61/claim/$N; exit 1; fi; }
 teach() { D=$1; h=$2; python -u code/strided128_p44.py --traces p61/traces_D$D.json --items p61/items_D$D.json --cells A0:0 --model $W4 --nwin $D --sub p61/sub_b$h.json --dump-teacher p61/teacher_D${D}_b$h.pt --strides 1 --out p61/tmp_teacher_D${D}_b$h; }
 cells() { D=$1; ST=$2; B=$3; SH=$4; CELLS=$(sed 's#.*#PLAN=p61/urun=&:1000#' p61/shards/s$SH.txt | paste -sd,); SUB=""; OUT=p61/cells_D${D}_s${ST}
   [ "$B" != "all" ] && { SUB="--sub p61/sub_b$B.json"; OUT=${OUT}_b$B; }; [ "$ST" = "D" ] && ST=$D

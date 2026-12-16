@@ -3,7 +3,7 @@ E-0118 p1 scorer = E-0111 score111b MATH path only (finalize87.score(row, 16384,
   python score118.py <rows.jsonl>[,<rows.jsonl>...] --out per_unit.jsonl
 -> per_unit rows: arm, M, id, idx, k, value, hit_cap, n_in, n_gen, preempted, feasible, Bb, evict_rounds, first_evict_step, ledger_peak, ok, src, ran_on."""
 import json, sys
-sys.path[:0] = ['/SSD/actquant_rloop/work/rloop/experiments/E-0087/code', '/SSD/actquant_rloop/work/rloop/experiments/E-0074/code',
+sys.path[:0] = ['/SSD/actquant_rloop/E-0054/hybridquant/src', '/SSD/actquant_rloop/work/rloop/experiments/E-0087/code', '/SSD/actquant_rloop/work/rloop/experiments/E-0074/code',
                 '/SSD/actquant_rloop/work/rloop/experiments/E-0068/code']
 import finalize87 as F
 from transformers import AutoTokenizer
