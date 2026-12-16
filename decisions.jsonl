@@ -72,3 +72,4 @@
 {"id": "DEC-1216-o", "t": "2026-12-16T21:5x", "decision": "p52 extended: menu {2,3,4,6,8} with gradient (Eq. 8) DP and JSD DP (group), 7 / 9.09 MB, vs menu {2,4,6,8}", "why": "user 21:5x"}
 {"id": "DEC-1216-p", "t": "2026-12-16T23:2x", "decision": "p54: state menu {2,3,4} vs {2,3,4,6,8}, gradient head/group DP, 7 / 9.09 MB", "why": "user: remove 6/8 and test"}
 {"id": "DEC-1216-q", "t": "2026-12-16T23:3x", "decision": "p55: head-level JSD width-3 cells + JSD head/group DP with menu {2,3,4} at 7 / 9.09 MB", "why": "user request"}
+{"id": "DEC-1216-r", "t": "2026-12-16T23:4x", "decision": "p56: GGA+PW paper rule with menus {2,3,4} and {2,3,4,6,8} at 7 / 9.09 MB", "why": "user"}

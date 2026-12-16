@@ -1,0 +1,7 @@
+# E-0128 p56 — GGA+PW paper allocation rule with menus {2,3,4} and {2,3,4,6,8}
+User (23:4x): "gga 2 3 4, 2 3 4 6 8도 쟀나?" -> measure them. Executor: sonnet. Budget <= 6 GPU-h. Write results/probes/p56.md (Korean, paired SE) + report.md p56 section; jobs lines (launch with eta, end_file).
+GPUs: gs15 GPUs < 100 MiB (twice 40 s apart); p52/p54/p55 hold GPUs until ~01:00-02:00; never 3, 6. Executors cannot wait in the background: build plans now (CPU), launch DETACHED waiter scripts in aqrl_main, jobs lines with end_file, end the call; the PI relaunches you for the analysis.
+Contrast: kind allocation rule x menu. Same as p50 G arm (E-0136 mkplans136.py GGA+PW paper rule: stage-1 DP, P fp16 pivots by risk, stage-2 DP; Eq. 8 cost) but with the p52 width-3 costs (p52/calib152.npz) and menus C = {2,3,4} and B = {2,3,4,6,8} (pivots stay fp16 as in the paper; P = 32 where it fits, reduced as p50 did at 7 MB: say P). Pipeline: p52 copy (p52acc.sh, code52 3-bit fq125), K3 KV, seeds 6-9, 480-row jobs.
+Do:
+1. Plans GC7, GC9, GB7, GB9 (state 7 MB and 9.09 MB, bytes within 0.2 % of the matching p52/p54 gradient-DP plans). Width histograms + pivots.
+2. Accuracy 4 jobs. Paired: GB vs P50G7 / P46G82 (menu effect within the GGA rule: differs menu only), GB vs P52DB / P52DGB (rule effect at menu B), GC vs p54 menu-C DP plans (rule effect at menu C). Each line "differs: ...; same: ...". Cap-hit, measured mean peak MB.
