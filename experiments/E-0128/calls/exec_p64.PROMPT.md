@@ -23,3 +23,10 @@ gradient fill-in anywhere in the plan. Then build head-DP state plans from these
 10-13) vs P52DB7 / P52DB9 (+ s10) (gradient head DP, menu B). Each line "differs: ...; same: ...".
 Lanes: gs15 GPUs 0, 1, 4 free now (< 100 MiB twice 40 s; never 3, 6) + Slurm pools (model /SSD/huggingface/Qwen/Qwen3.5-4B).
 Rules: no filesystem-wide grep/find; never sacct, pkill -f, pgrep -f; never read HF_TOKEN; each job its own new log.
+
+## Continuation (PI, 12-17 08:1x)
+All p64 cells are done (85 done markers; gs15 workers exited). Now: run code/p64ana.py inside aqrl_main and write the
+report items above; build the JSD-only head-DP state plans (menu {2,3,4,6,8}) at 7 MB and 9.09 MB (same bytes as
+P52DB7 / P52DB9p09; use stride-16 gains where measured, else stride 128, say which); launch accuracy (p52 pipeline, K3,
+seeds 6-9 and 10-13) vs P52DB7 / P52DB9 (+ s10) on gs15 GPUs 0, 1, 2 ONLY (GPUs 4, 5, 7 are reserved for p65's accuracy;
+never 3, 6). If the gains are mostly noise (under 2 SE), still run the plans but say so first.

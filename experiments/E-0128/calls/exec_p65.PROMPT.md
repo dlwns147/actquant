@@ -18,3 +18,10 @@ D93. Every comparison line starts "differs: ...; same: ..." (here differs: state
 budgets, items, seeds). State the measured peak of each plan.
 Rules: no filesystem-wide grep/find; never sacct, scontrol write batch_script, pkill -f, pgrep -f; never read HF_TOKEN;
 kill exact PIDs, cancel only own jobs; each job its own new log; delete own temp files.
+
+## Continuation (PI, 12-17 08:1x)
+gs15 GPUs 4, 5, 7 are now free and reserved for p65 (p64 analysis/accuracy uses 0, 1, 2; never 3, 6). Your Slurm shards
+1817860-1817863 are still PENDING: cancel those four (own jobs only) and run the same shards on gs15 GPUs 4/5/7 inside
+aqrl_main (as root; each its own new log), keep 1817858/1817859 running. When all 8 shards are done (or in a detached
+waiter), run ana_p65.py and mkp65.py, then launch the accuracy runs on gs15 GPUs 4/5/7 with p52acc.sh (seeds 6-9 and
+10-13). End after launching; the PI relaunches you for the read.
