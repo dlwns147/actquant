@@ -7,3 +7,9 @@ Do:
 2. Eq. 8 costs at width 3 (calib119 with WIDTHS incl. 3, same calibration sample as calib118 / DG82); report median cost per width and whether cost(3) lies between cost(2) and cost(4) for every head.
 3. Plans at state 7 MB and 9.09 MB (bytes within 0.2 %), head DP and group DP (as p50 D/DG): menu A = {2,4,6,8}, menu B = {2,3,4,6,8}. Width histograms.
 4. Accuracy seeds 6-9 (one job each): the menu-B plans (4 jobs); menu A reuses P50D7, P50DG7, and for 9.09 MB P39DG6 (group); build + run menu-A head plan at 9.09 MB too (D9p09 exists in results/p50plans). Paired B - A per budget and granularity; each line "differs: menu only; same: ...". Cap-hit, measured mean peak MB.
+
+Added (user 21:5x: "비트 2 3 4 6 8 GGA랑 JSD DP 해봐"): with menu B = {2,3,4,6,8}, compare the two state COSTS under the same DP:
+6. JSD width-3 unit cells: 96 state groups x width 3 on the p47 128-window sample (same harness strided128_p44.py, stride 128, actquant wt2 protocol; NEVER stride 1), added to the p47 group table (widths 2/4/6/8 reused; 16/32 dropped, DEC-1216-l). If p51's per-head table is done in time, also per-head width 3 is NOT needed (skip).
+7. Plans menu B, state-only, K3 KV, bytes within 0.2 %: JB-group (JSD cost DP, 96 groups) at 7 and 9.09 MB, next to the gradient (GGA Eq. 8) cost DP plans of step 3 (head and group). Width histograms; group-level agreement JSD vs gradient plan.
+8. Accuracy seeds 6-9 for the JSD menu-B plans (2 jobs). Report one table: rows = cost (gradient-head, gradient-group, JSD-group) x menu (A, B), columns = 7 / 9.09 MB, with paired diffs; each line "differs: ...; same: ...". Menu-A JSD-group at 9.09 MB = P47AQ82s (seeds 6-9); at 7 MB build + run it too.
+Order on GPU 7: calibration (step 2) and JSD width-3 cells (step 6) first, then accuracy jobs 7 MB before 9.09 MB.
