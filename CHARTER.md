@@ -13,7 +13,7 @@
   output length: K3S5 below 8K, R at 8-16K) and its test — in progress.
   (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
   derived, reviewed as a proof, with measurements only resolving its assumptions — `deliverable: math` for that part
-  pending the user's confirmation.
+  (confirmed by the user 2026-12-17, G-46; derivation process/derivations/cak1).
 - D2 (G-31 a): dynamic KV allocation / quantization on a dense model — acceptance: same rule on dense — missing: everything — open (paused by
   D-089 scope).
 - D3 (D-087): a packed engine that measures the runtime memory of every D1 arm at serving throughput — acceptance: codec oracle pass and
