@@ -1,0 +1,4 @@
+P56GC7|J|K3 GC7 /SSD/actquant_rloop/E-0128/p56/conv/plan_GC7.pt 6997600 -|6,7,8,9
+P56GB7|J|K3 GB7 /SSD/actquant_rloop/E-0128/p56/conv/plan_GB7.pt 6996576 -|6,7,8,9
+P56GC9|J|K3 GC9p09 /SSD/actquant_rloop/E-0128/p56/conv/plan_GC9p09.pt 9076832 -|6,7,8,9
+P56GB9|J|K3 GB9p09 /SSD/actquant_rloop/E-0128/p56/conv/plan_GB9p09.pt 9088096 -|6,7,8,9

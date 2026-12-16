@@ -1026,3 +1026,13 @@ W16 학생, sub40 비용 trace 40개, bf16 teacher, 전체 trace 평균 JSD(×1e
 
 ## p54 (launched; analysis pending)
 Menu C {2,3,4} plans built with `code/mkp54.py` (p52 gradient Eq. 8 costs, `results/p54/`): DC7 6,998,368 B (hist 2:339 3:88 4:341), DGC7 6,998,112 B (2:344 3:80 4:344), both equal to the B plans' bytes. At 9.09 MB menu C cannot spend the budget: all-4-bit = 8,306,784 B (8.6 % fewer bytes than B), so DC9p09 = DGC9p09 = all 4-bit (one job, P54DC9, covers both granularities). Jobs P54DC7, P54DGC7, P54DC9 (seeds 6-9, p52acc.sh) via detached waiter `code/p54wait.sh`; analysis (p54.md) follows once pu_P54*.jsonl exist.
+
+## p56 (launched; analysis pending)
+GGA+PW paper rule (E-0136 `paper`: stage-1 DP, 32 fp16 pivots by risk, stage-2 DP; pivot charged 8, Bb search to the largest true bytes <= ref) with the p52 width-3 Eq. 8 costs, built by `code/mkp56.py` (`results/p56/`). P = 32 in all four plans.
+| plan | bytes | vs ref | hist (non-pivot) |
+|---|---|---|---|
+| GC7 (menu {2,3,4}, ref 6,998,368) | 6,997,600 | -0.011 % | 2:602 3:37 4:97, 16:32 |
+| GB7 (menu {2,3,4,6,8}) | 6,996,576 | -0.026 % | 2:638 3:37 4:32 6:29, 16:32 |
+| GC9p09 (menu C, ref 9,088,096) | 9,076,832 | -0.124 % | 4:736, 16:32 (all non-pivot at 4 bit; pivots spend the remainder) |
+| GB9p09 (menu B) | 9,088,096 | 0 | 2:324 3:62 4:124 6:155 8:71, 16:32 |
+Jobs P56GB7, P56GC7, P56GB9, P56GC9 (K3 KV, seeds 6-9, p52acc.sh) via detached waiter `code/p56wait.sh`. Pairs to report in p56.md: GB vs P50G7/P46G82 (menu effect), GB vs P52DB/P52DGB (rule effect, menu B), GC vs P54DC/DGC (rule effect, menu C); cap-hit and measured mean peak.
