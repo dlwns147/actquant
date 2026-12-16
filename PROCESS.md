@@ -409,7 +409,8 @@ in one call:
 a lane that frees takes work at once instead of waiting hours for scout -> gate -> brief -> code:
 - gated First tests and qualified PARK checks (step 1) whose code is written and smoked by an executor call ahead of
   time: the call stops at `ready` with the launch command in its report and starts nothing (its brief says "prepare
-  only; no launch"); these need no review or lock, so they are the main stock;
+  only; no launch"); these need no review or lock, so they are the main stock. When a lane is free as you write the
+  brief, say "prepare, then launch on <lanes>": the executor starts its smoked run itself (no second PI wake);
 - preregs written ahead, their reviews run in parallel, never one after another, up to the lock and launch check.
 Each item is listed in RESEARCH.md Queue with its priority letter (idle order), GPUs it needs and launch command. A
 freed or released lane takes the highest one at once (recheck in Now that its question is still open); then the
@@ -525,7 +526,8 @@ cx "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading" 
     the narrower step comes first;
   - a different `shows` or `next` -> a decisions.jsonl row with both readings and the one you act on.
 - A finding, candidate or "method in use" line cites the reading (`process/readings/<id>`) it agrees with or answers.
-- The next dependent design waits for the reading at most 15 min; work that does not depend on it goes on.
+- The next dependent design waits for the reading at most 15 min; work that does not depend on it goes on, and so
+  does the next probe of the `Plan:` or grid a brief already named (start it in the same message as the reading).
 
 ## One idea, end to end
 
@@ -991,6 +993,10 @@ tests, exploratory probes).
   is probed, not argued over rounds: `ex $E pN sonnet 3` (brief in `calls/exec_pN.PROMPT.md`: the executor prompt,
   built as in step 5, plus the facts and how to measure each, development units only; a probe that compares
   settings or methods adds a `Held fixed:` line as in templates/prereg.md).
+- **Family harness and screening** (prompts/executor.md "Probe call"; 12-16 qtopics: each probe wrote fresh
+  generation code, 5-9 of 12-15 jobs failed, and arms looping to the cap took most GPU time): probes of one family
+  call one smoked, versioned harness with arguments, which the brief's "Start from" names once it exists; every arm
+  is screened on a small slice before the full generation, and a degenerate arm is reported, not run in full.
 - **One probe call carries every open fact** of the experiment: collect what the review, the design and your own
   doubts leave open, and give each fact its follow-up per possible answer ("if fewer than N units, also count ...;
   if the dtype is X, also measure ..."), so an answer does not need another call. A probe that compares settings or

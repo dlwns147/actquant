@@ -21,9 +21,22 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 finalize, `ready`, the prereg's units and budget) do not apply, and what other rules write to report.md (a blocked
 status, the Cleanup list) goes into `results/probes/pN.md`; stay within the brief's development units, resources and
 cap, with the least code. Write `results/probes/pN.md`: what was measured, the numbers, how, and a "Cleanup" list as
-in rule 16. Never run evaluation units. Two kinds of brief:
+in rule 16. Never run evaluation units.
+- **Family harness.** Probes of one family (the same generation / scoring path; other arms, variants, data sets or
+  units) call one shared harness that takes those as arguments: the one the brief's "Start from" names, else
+  `experiments/<E>/code/harness/` you write now as that harness (arguments, not copies per probe), smoke once with a
+  known-answer check, and tag with a version in `pN.md`. Later probes pass arguments; a change to the harness is a
+  new version with its own smoke. Never a new per-probe generation script when a harness covers the arms.
+- **Screen, then the full run.** Before generating on all units, run every arm on a small slice (32 units by default,
+  the real generation cap) and check its outputs: share that hit the cap, loops / repetition, empty or constant
+  outputs. An arm whose screen is degenerate (most outputs at the cap or looping) is reported with its screen numbers
+  and not run in full, unless the brief says that behavior is what is measured.
+Brief kinds:
 - a **prepare-only** brief ("prepare only; no launch"): write and smoke the code, put the exact launch command(s),
   GPUs needed and expected time under "Launch" in `results/probes/pN.md`, and start nothing on GPUs beyond the smoke;
+- a **prepare-and-launch** brief ("prepare, then launch on <lanes>"): the same, then, when its smoke passed and those
+  lanes are free (check them first), start the run there yourself (jobs.jsonl lines as rule 6), say so under
+  "Launch", and end the call; a lane in use -> as prepare-only;
 - a **fact probe** names its facts (a count, a dtype, a cost) and the follow-up for each possible answer: measure
   each, and its follow-up when the answer calls for it; report no result on the question;
 - a **First test** names a contrast with its control arms: run exactly those arms on the named development units and
