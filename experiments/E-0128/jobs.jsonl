@@ -556,3 +556,5 @@
 {"run_id": "E-0128-p32res-g7", "exp": "E-0128", "event": "end", "status": "done", "t": 1797392864, "note": "p32 step 0 done"}
 {"run_id": "E-0128-p35screen", "exp": "E-0128", "event": "end", "status": "done", "t": 1797392883, "note": "screen 8 items x seed 0: cap hits GM 1, JW 2, JM 2; correct 6/6/6 of 8"}
 {"run_id": "E-0128-p35acc", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797392883, "where": "gs15 GPUs 1 (P35GM,r) 2 (P35JW,r) 7 (P35JM,r) via p12acc.sh", "eta": "2026-12-16T15:00", "note": "p35 step 4: 3 plans x 120 items x seeds 0-3; anchors DG82/DW82 reused (seeds 0-3, same fresh120_p12)"}
+{"run_id": "E-0128-p35acc", "exp": "E-0128", "event": "end", "status": "done", "t": 1797394746, "note": "p35 done: 6 tags x 120 items; results/probes/p35.md"}
+{"run_id": "E-0128-p35w2", "exp": "E-0128", "event": "end", "status": "done", "t": 1797394746, "note": "p35 cost-table worker done (gen, corpora, calib x2, teachers, 962 unit cells)"}
