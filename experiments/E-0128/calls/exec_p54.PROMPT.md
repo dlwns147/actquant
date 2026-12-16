@@ -1,0 +1,7 @@
+# E-0128 p54 — State menu without 6/8: {2,3,4} vs {2,3,4,6,8}
+User (23:2x): "6 8뺀거 해봐". Executor: sonnet. Budget <= 6 GPU-h. Write results/probes/p54.md (Korean, paired SE) + report.md p54 section; jobs lines (launch with eta, end_file).
+GPUs: gs15, whichever is < 100 MiB (twice 40 s apart); at 23:2x all p52 jobs run until ~00:30 (GPUs 0,1,2,4,5,7); never 3, 6. Executors cannot wait in the background: build plans now (CPU), then launch DETACHED waiter scripts in aqrl_main (as p52wait.sh did) that start each job when a GPU frees, write jobs lines with end_file, and end the call; the PI relaunches you for the analysis.
+Contrast: kind state bit menu. Same as p52 (code/mkp52.py, p52/calib152.npz gradient Eq. 8 costs, p52 copied pipeline code/p52acc.sh + p52/accjobs.txt + code52 3-bit fq125, K3 KV, W4, MATH p12 dev, seeds 6-9, 480-row jobs) except the menu: C = {2,3,4}.
+Do:
+1. Plans menu C at state 7 MB and 9.09 MB, gradient cost, head DP and group DP (4 plans), bytes within 0.2 % of the p52 menu-B plans (DB7, DGB7, DB9p09, DGB9p09). If 9.09 MB cannot be spent with max 4 bits (all-4-bit ~8.3 MB), build the plan at the largest feasible bytes and say so (that arm then has fewer bytes: state it).
+2. Accuracy (4 jobs) via p52acc.sh. Paired C - B per budget x granularity vs P52DB7, P52DGB7, P52DB9, P52DGB9; each line "differs: menu only (6/8 removed); same: ...". Cap-hit, measured mean peak MB, width histograms.
