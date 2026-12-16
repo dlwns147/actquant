@@ -1,1 +1,4 @@
 hybrid KV x recurrent-state mixed-precision cost models (second-order loss, per-token re-rounding of the state, error accumulation, KV vs state commensurable costs): 83 papers, newest 2026-12, 24 searches -> scouts/261216-1019-SkeA/literature.md
+searches +3, refs 7, papers 4 -> map 455 rows
+searches +2, refs 4, papers 2 -> map 455 rows
+ended 10:24: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261216-1019-SkeA

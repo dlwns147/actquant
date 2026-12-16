@@ -20,7 +20,7 @@ Updated: 2026-12-16 04:3x KST (previous: archive/RESEARCH.pre1216_0430.md)
 - Open decisions: DEC-1216-b, -c, -d.
 
 ## Queue
-- R: G-32 state/KV mixed-precision cost model — PI candidate process/pi_candidates/2612161040_cadence_kl.md -> CODEX_ONLY scout batch + value gate -> derivation (prompts/derivation.md) + proof review once D1 math part confirmed `deliverable: math`. Done when: a reviewed derivation (valid / gap) is recorded.
+- R: G-32/33/34 KV x state cost model + implementation + tests: PI candidate process/pi_candidates/2612161040_cadence_kl.md (CAK-DP; tiers T0 model validity -> T1 stride-1 KL screen -> T2 MATH dev accuracy -> T3 packed memory/throughput -> T4 preregistered held-out vs KIVI+GGA+PW, PM-KVQ, uniform KV4+S6+EF charged). Gate running on scouts/261216-1019-SkeA (K1 = PI, K2 = codex). p31 runs T0/T2 now (G-33). Valuable -> new experiment prereg. Done when: gate verdict applied and, if valuable, prereg locked.
 - E-0137 revision (comparator = best G at <= equal memory; Held fixed line) -> review -> lock -> launch check.
 - Length-bin upper-bound test (DEC-1216-b).
 - Method-contest prereg for D (PM-KVQ / KIVI / GGA+PW at matched packed memory, MATH + ZebraLogic, long-input guardrail, D3 serving).
