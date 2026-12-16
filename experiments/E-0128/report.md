@@ -1039,3 +1039,18 @@ Jobs P56GB7, P56GC7, P56GB9, P56GC9 (K3 KV, seeds 6-9, p52acc.sh) via detached w
 
 ## p55 (JSD head/group DP, menu C {2,3,4}; costs + plans done, accuracy launched 12-17 00:4x)
 768 head width-3 cells done: fraction |cost| < 2 SE = 55.5 % (w2 46.2 %, w4 68.4 %); raw monotonicity cost(2) ≥ cost(3) ≥ cost(4) holds for 443/768 heads. Plans (state-only, K3): JHC7 6,998,368 B hist 2/3/4 = 323/114/331; JGC7 6,996,064 B 320/120/328; 9.09 MB infeasible at max 4 bits → 8,306,784 target, JSD DP leaves budget unspent (JHC9 7.34 MB, JGC9 7.78 MB). Jobs P55JH7/JG7/JH9/JG9 queued in a detached waiter (GPU 1 free now). Details: results/probes/p55.md. Analysis pending.
+
+## p57 (cak1 A5: Eq. 8 vs Fisher pseudo-label) — 잡 대기 중, 결과 없음
+`code/calib157.py`(calib152와 같은 trace·snapshot·codec, 실제 라벨 1 + 모델 샘플 pseudo-label 4 draw, coordinate-wise와 방향곱 동시 저장)와 `code/ana_p57.py`를 만들었고 합성 입력으로만 실행을 확인했다. GPU 측정은 아직 없다. Slurm 1816087 (RTXPro6000) 대기, gs15 GPU 전부 사용 중이었다. 4항(KV)은 GGA gradient 코드가 dL/dK, dL/dV를 내지 않아 생략. 주의: calib152의 입력 모델은 BF16 `Qwen3.5-4B`이며 프롬프트의 "W4"와 다르다(동일 모델 우선). 상세: `results/probes/p57.md`.
+
+### p57 재시작 (12-17)
+Slurm 1816087 실패 원인: 로그는 `logs/E-0128-p57calib.log`에 있었고(slurm .out에는 안 나옴), `--model /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B`가 Slurm 컨테이너에 없어 tokenizer 로드가 `ValueError`로 죽었다(코드 버그 아님). 모델 경로를 컨테이너에 마운트된 `/SSD/huggingface/Qwen/Qwen3.5-4B`로 바꾸고, 같은 job 안에서 1 trace smoke(n=1, K=2) 후 본 실행(32 trace)이 이어지게 했으며 종료 시 로그 끝 40줄을 slurm .out에 출력한다. 새 job 1816271 (대기). 가중치가 gs15 사본과 동일한지는 해시로 확인하지 않았다.
+
+## p59 — GGA+PW 논문(arXiv:2610.39931) 정확도 재현 (12-17, 진행 중)
+측정값 없음. 논문 프로토콜 표·비용 추정(34M 토큰, 30 GPU-h 안에 들려면 ≥315 tok/s/GPU)은 `results/probes/p59.md`. 논문 발췌 `knowledge/literature/2610.39931.md`. smoke 잡 Slurm 1816503(arm G)·1816504(arm FP) 대기 중. 논문과 다른 점: 프롬프트 문구·seed·반복 탐지·엔진(vLLM)·GGA 계획(우리 Eq. 8 포트).
+
+## p60 (launched 12-17 02:0x; analysis pending)
+Uniform state width ceiling: F32 / U16 / U8 / U6 (all 768 heads the same width), K3 KV, W4, fresh120_p12, cap 16,384, p52 pipeline, seeds 6-9 and 10-13 (8 jobs `P60{F32,U16,U8,U6}[s10]`, detached waiter `code/p60wait.sh`, plans from `results/p60/conv/bits_U*.npy` via conv_p12). fq125 supports width 16 as per-write fp16 rounding (no PW queue on those heads). No reusable F32+K3 seeds 6-9 existed (p12 F3 is seeds 0-3, older code). Analysis `code/ana_p60.py` → `results/probes/p60.md` once `pu_P60*.jsonl` exist. Details: results/probes/p60.md.
+
+## p61 (cak1 A3: one-step reference estimate vs deployed per-token re-rounding; jobs queued 12-17 02:2x, no results)
+Setup: 128 p47 windows cut as prefill 2048−D + D stride-1 teacher-forced decode tokens, D ∈ {32, 128}; W4 student, K3 KV, fq125 GGA+PW state; one group u (48 of 96: j even → g {0,2}, j odd → g {1,3}) at width {2,3,4}, rest fp32; teacher = same W4 unquantized. (a) stride-1 cost = JSD(plan) − JSD(U_base), paired over windows (4 batches of 32 because of the fq125 >32-request assert); (d) stride D. (b)/(c)/phi from `code/calib161.py` (HF, pseudo-label adjoint, GGA fit without PW queue, deployed-like trajectory with fixed layer inputs, first 64 windows; phi uses a range-based Δ proxy). Jobs Slurm 1816506 (calib161), 1816507/1816508 (`code/p61w.sh` workers). gs15 GPUs were all taken by other users at launch. Analysis `code/ana_p61.py` once cells + `p61/calib161.npz` exist. Smoke runs not yet seen. Details and limits: results/probes/p61.md.
