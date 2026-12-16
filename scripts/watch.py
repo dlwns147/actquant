@@ -159,12 +159,19 @@ def pidhost(tok: str):
     return pid, host or HOST
 
 
+def _host_of(where: str) -> str:
+    """'ssh:gs11 container c1' / 'gs14:docker' / 'gs15' -> the host (first word before ':' or a space)."""
+    w = str(where).strip()
+    w = w[4:] if w.startswith("ssh:") else w
+    return re.split(r"[:\s]", w, maxsplit=1)[0].strip() if w else ""
+
+
 def remote_host(x: dict) -> str:
     """The server a run lives on when its `where` names one (`ssh:<host>[:..]` or a bare `<host>[:..]`), else ''
     (slurm, local, this machine). A remote run's pid is its launcher here (an ssh / docker start that exits at once):
     it closes only by its end_file's EXIT stamp, never by that pid (issue 261216-1442-qtopics-10ab)."""
     w = str(x.get("where", "")).strip()
-    h = (w[4:] if w.startswith("ssh:") else w).split(":")[0].strip()
+    h = _host_of(w)
     if not h or h in ("slurm", "local") or w.startswith("slurm"):
         return ""
     return "" if h in (HOST, socket.gethostname()) else h
@@ -410,10 +417,7 @@ def snapshot(cfg) -> dict:
                         f"buffer (PROCESS.md 'GPU lanes')")
     for pid, m in strays(known).items():
         c[f"stray:{pid}"] = f"unregistered process {pid} ({m}) -> start helpers with `bg` (kit.sh) or end it"
-    try:
-        probe = sites().probe()
-    except Exception:                                  # noqa: BLE001 — an old project without sites.py
-        probe = "process/site_status.sh" if os.path.exists("process/site_status.sh") else ""
+    probe = probe_path()
     if probe:
         try:
             r = subprocess.run(["bash", probe], capture_output=True, text=True, timeout=120)
@@ -427,6 +431,31 @@ def snapshot(cfg) -> dict:
         except (OSError, subprocess.TimeoutExpired):
             pass
     return c
+
+
+def probe_path() -> str:
+    try:
+        return sites().probe()
+    except Exception:                                  # noqa: BLE001 — an old project without sites.py
+        return "process/site_status.sh" if os.path.exists("process/site_status.sh") else ""
+
+
+def probe_exits() -> dict:
+    """{run_id: (rc, end_epoch, None)} from the site probe's `end <run_id> ... EXIT <rc> ... <epoch>` lines: the stamp
+    the probe read where this process cannot (issue 261216-2236-subset-05aa: a wake reported EXIT 0 from the probe,
+    --reconcile wrote nothing and the PI appended the end lines by hand)."""
+    probe, out = probe_path(), {}
+    if not probe:
+        return out
+    try:
+        r = subprocess.run(["bash", probe], capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        return out
+    for ln in r.stdout.splitlines():
+        m = re.match(r"\s*end (\S+)\b.*?\bEXIT (-?\d+)\D+?(\d{9,11})\b", ln)
+        if m:
+            out[m.group(1)] = (int(m.group(2)), int(m.group(3)), None)
+    return out
 
 
 def open_runs(closed=()):
@@ -490,7 +519,7 @@ def remote_ends(runs):
     for rid, x in runs:
         w, f = str(x.get("where", "")), str(x.get("end_file", "")).strip()
         if f.startswith("/"):                          # where: "ssh:<host>[:..]", "<host>[:..]", slurm / local (read here)
-            h = (w[4:] if w.startswith("ssh:") else w).split(":")[0].strip()
+            h = _host_of(w)
             by.setdefault("" if h in ("slurm", "local") else h, []).append((rid, x, f))
     for host, items in by.items():
         texts = {}
@@ -537,9 +566,15 @@ def reconcile():
             ids[rid] = j
     q = squeue(sorted(set(ids.values())))
     far = remote_ends([(rid, x) for _, rid, x, _ in runs])
+    les = {rid: far.get(rid) or (log_end(x["log"]) if x.get("log") else None) for _, rid, x, _ in runs}
+    via_probe = set()
+    if any(not les[rid] and remote_host(x) for _, rid, x, _ in runs):
+        pe = probe_exits()
+        via_probe = {rid for rid, v in les.items() if not v and rid in pe}
+        les = {rid: v or pe.get(rid) for rid, v in les.items()}
     for exp, rid, x, f in runs:
         w = str(x.get("where", ""))
-        le = far.get(rid) or (log_end(x["log"]) if x.get("log") else None)
+        le = les[rid]
         if not ours(x.get("host")) and not le:       # another machine's run: only its own EXIT stamp closes it here
             still.append(f"{exp} {rid} (on {x.get('host')}: check it there)")
             continue
@@ -562,7 +597,8 @@ def reconcile():
                         **({"end": int(sa[3])} if sa[3] else {}), **({"start": int(sa[3]) - sa[2]} if sa[3] and sa[2] else {}),
                         **{"from": "sacct"})
         elif le:
-            line.update(status="done" if le[0] == 0 else "failed", rc=le[0], end=le[1], **{"from": "log"})
+            line.update(status="done" if le[0] == 0 else "failed", rc=le[0], end=le[1],
+                        **{"from": "site probe EXIT line" if rid in via_probe else "log"})
             if le[2]:
                 line["start"] = le[2]
         else:
