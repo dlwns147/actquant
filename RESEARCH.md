@@ -16,8 +16,8 @@ Updated: 2026-12-17 01:5x KST (previous: archive/RESEARCH.pre1217_0150.md)
 
 ## Queue (last progress)
 - [12-17 06:2x p62] 72/93 MB joint failure (now ties): per-budget KV:state exchange from cak1 (C directly) or a joint plan near the best single split; test vs JG72 / D93 at matched measured peak.
-- [12-16] E-0137 revision (comparator = best G at <= equal memory, or the reproduced GGA+PW; redraw items).
-- [12-16] Method-contest prereg for D1 (PM-KVQ / KIVI / GGA+PW at matched measured memory, MATH + ZebraLogic, long-input guardrail).
+- [12-17 07:2x: blocked until a D1 method beats the incumbent on dev (p62 ties, p64 running); then redraw items] E-0137 revision (comparator = best G at <= equal memory, or the reproduced GGA+PW; redraw items).
+- [12-17 07:2x: blocked on the same method choice; comparators settled: GGA+PW reproduced (p59), state ceiling 8 bit + PW (p60)] Method-contest prereg for D1 (PM-KVQ / KIVI / GGA+PW at matched measured memory, MATH + ZebraLogic, long-input guardrail).
 - Closed (no adoption): lambda picks, DP static pick, front ladder, late switch, write-merge, compact GDN state, eviction, length-schedule joint, per-layer K/V mixing at fixed state, cause work DG82 > DW82, stride-1 costs (user stop), head-level JSD state DP (p51), state menu {2,3,4} (p54/p55).
 
 ## Recent
