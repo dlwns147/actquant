@@ -1,34 +1,30 @@
 # RESEARCH.md — actquant rloop (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-16 11:3x KST (previous: archive/RESEARCH.pre1216_1130.md)
+Updated: 2026-12-16 19:2x KST (previous: archive/RESEARCH.pre1216_1920.md)
 
 ## Now
-- Method in use: none adopted. Dev candidate for D1: K3 KV (KIVI g128) + per-head/group DP state (GGA+PW codec). Best dev plan DG82 (82 MB, K3 + pooled-gradient state 9.08 MB) 79.3 (6 seeds; vs G82 +7.0±1.7, vs D93 +0.6±1.4).
-- State contest (our DP vs GGA+PW paper rule; same codec, same Eq. 8 cost + WikiText 32x2048 calibration, bytes within 0.1 %, same KV): 82 MB (K3 KV) DG82 79.5 vs G82 73.0 +6.5±1.3 (8 seeds, batches +8.1/+4.8); 93 MB DG93 vs G93 +0.2±1.7 (tie, no state loss there); state-only bf16 KV (E-0136 p3, new items): 7 MB +16.2±2.9, 9.09 MB +4.2±2.3, 12 MB +2.2±1.8, ZebraLogic 7 MB +3.3±1.4 / 12 MB -1.2±3.2. Gain sits in capped (long) items.
-- Comparison rule (G-38, process/memory.md): every line states differs/same; bundles get no single-factor credit.
-- Facts (MATH p12 dev, paired SE):
-  - State score: the 'gradient beats JSD' gap is a CALIBRATION-CORPUS effect, not the score: WikiText-calibrated plans (Eq. 8 DG82 78.5, JSD J_wiki 77.7) vs MATH-calibrated (G_math 74.4, DW82 74.4), seeds 6-9 matched jobs, replicating p35 (seeds 0-3); score effect within a corpus ~0. Job-level noise tau ~3.6 pt (p39). p42 locates the groups.
-  - KV score (p33 step 4): JSD KV plan ties uniform K3 (0.0±1.4); Eq. 8 KV plan −6.5±2.0.
-  - Length: best single KV:state plan is best in every length bin at 72/82/93 MB (p26A); state cliff ~7 MB.
-  - One-score raw gradient joint collapses (p28, KV cost summed over T starves state).
-- Joint result (18:0x: 82 MB win replicated, 12 seeds +2.6±1.2; p47 done, results/probes/p47.md): 128 real windows fixed the p44/p46 collapse (sample size was the cause). One-score JSD joint DP: 82 MB AQJ82s 80.8 at measured mean peak 75.1 MB vs DG82 78.5 at 77.9 MB (+2.4±1.3 over 8 seeds, less memory); 72 MB AQJ72s 69.8 (73.2 MB) vs JG72 76.9 (70.5 MB) -7.1±1.75 (fails the 2-SE stop rule; 9/16 KV units at 2 bit); 93 MB AQJ93s 76.0 (89.5 MB) vs D93 79.2 (91.2 MB) -3.1±1.9. Additivity: unit sums over-predict whole JSD at stride 128 (ratio 0.61-0.76) and under-predict at stride 1 (1.06-1.46), ratio differs by plan.
-- p48 (JSD part): 72 MB JSD loss sits in the KV plan (X72kv vs X72st); 3-bit KV floor infeasible at 70.5 MB. p48 accuracy finishing (A72f3 on GPU 2). p49 (stride-1 costs) cancelled by the user (G-44): the cost protocol stays actquant w2 stride 128. Running: p50 state contest G/D/DG at 6/7/12/15 MB (workers on gs15, ETA ~03:00).
-- New (11:4x): p34 W16 traces keep the JSD ranking (DW82 < DG82); p36 DG82 = fp32-state ceiling at 82 MB (−1.5±1.8) -> 82 MB has no state headroom; C72 waits for a GPU.
-- Cause hypotheses for DG82 > DW82 (G-39), each with its test: rejected - cadence, 8/16-bit noise, plan-level memory length (p29), trace source for whole-plan JSD (p34 1-2); running - tail/flip/EOS (p33), W16-trace plan accuracy (p34 3-4), score x corpus (p35), items/cap share, on-policy drift, teacher-token direction, W4 interaction, state range growth, PW queue (p37, GPU 5).
-- p39 jobs queued on GPU 5 after the p37 chain (~2 GPU-h); when its jobs end -> follow-up executor runs code/p39_div.py + code/ana_p39.py and writes p39.md (scripts parse-checked only).
-- p46 follow-up (PI, 16:1x): costs use strided JSD (stride 128); state error grows with re-quantization count (p29: whole JSD x4-5 from s128 to s1) while KV does not, so the KV:state exchange rate may shift at the deployed stride 1 -> after p46 step 2, measure 4-6 whole plans at stride 1 and rescale state unit costs by the measured s1/s128 ratio before the final DP if the split changes.
-- To raise with the user: D-126 proxy (chunked JSD) mis-ranks state plans vs accuracy; no length-dependent split gain on MATH.
-- Next: p34 + p33 results -> Result readings -> state score decision; gate verdicts -> First test; E-0137 revision (comparator best G at <= D memory; redraw items).
+- Method in use: none adopted. Dev candidates for D1 (MATH p12 dev, paired SE, matched 480-row jobs; job noise tau ~3.6 pt):
+  - State DP (Eq. 8 gradient cost pooled to 96 groups, GGA+PW codec): DG82 (K3 KV) beats the GGA+PW paper rule G82 +6.5±1.3 (8 seeds; same cost, calibration, codec, bytes); D82 (per-head DP) - G82 +3.5±1.7; DG82 - D82 +4.6±1.8. 93 MB DG93 = G93 (+0.2±1.7). State-only (E-0136): +16.2 (7 MB), +4.2 (9.09), +2.2 (12). p50 maps this over state 6/7/12/15 MB (running).
+  - One-score w2-JSD joint DP (KV + state, actquant wt2 no-chat protocol, 128 contiguous windows, stride 128): AQJ82s beats DG82 +2.6±1.2 (12 seeds, 3 batches +2.3/+2.5/+3.1) at lower measured peak (75.1 vs 77.9 MB). Fails at 72 MB (AQJ72s -7.1±1.75 vs JG72) and 93 MB (-3.1±1.9 vs D93).
+- Facts:
+  - State score: w2-JSD state DP (AQ82s, K3) = DG82 (-0.6±1.3, 8 seeds), > G82 +4.4±1.7. The earlier "gradient beats JSD" gap was the calibration corpus (MATH-generated vs WikiText), not the score.
+  - 4-window actquant loader (search/utils/data.py get_wikitext2_trainenc) -> collapsed plans (p44/p46); 128 windows fix it (p47). Sample size vs contiguity not separated.
+  - 72 MB 2x2 (p48, seeds 6-9): JG72 76.9; X72kv (AQJ72s KV + JG72 state) 72.5 (-4.4±1.6); X72st (JG72 KV + AQJ72s state) 72.9 (-4.0±1.9); AQJ72s 69.8. Both components lose ~4 pt, about additive; stride-128 whole JSD saw only the KV part. 3-bit KV floor infeasible at 70.5 MB. A93f3 (AQJ93s + 1.8 MB) 78.1 vs D93 -1.0±1.9.
+  - Additivity: unit sums over-predict whole JSD at stride 128 (0.61-0.76), plan-dependent.
+  - KV score (p33): JSD KV plan ties uniform K3; Eq. 8 KV plan -6.5±2.0. Raw-gradient joint (p28) collapses; alpha-scaled joint (J72) rests on an uncalibrated alpha.
+  - User rules: G-38 differs/same on every comparison; G-42 causes deprioritised; G-44 never propose stride-1 measurement.
+- Running: p50 (G vs D vs DG state, K3, 6/7/12/15 MB, gs15 workers, ETA ~03:00); A72f3 job stopped at 136/480 rows (not same budget; not rerun).
+- Next: p50 -> state-contest curve; then the 72/93 MB joint failure: state units under-priced at 72 MB too (X72st) -> candidate fixes within stride 128: per-budget recalibration of the KV:state exchange, or a joint plan constrained near the best single split; test vs JG72 / D93 at matched measured peak.
+- To raise with the user: `deliverable: math` + CHARTER Component structure draft await confirmation.
 - Open decisions: DEC-1216-b, -c, -d.
 
 ## Queue
-- R: G-32/33/34 KV x state cost model + implementation + tests: PI candidate process/pi_candidates/2612161040_cadence_kl.md (CAK-DP; tiers T0 model validity -> T1 stride-1 KL screen -> T2 MATH dev accuracy -> T3 packed memory/throughput -> T4 preregistered held-out vs KIVI+GGA+PW, PM-KVQ, uniform KV4+S6+EF charged). (G-33). Valuable -> new experiment prereg. Done when: gate verdict applied and, if valuable, prereg locked.
-- E-0137 revision (comparator = best G at <= equal memory; Held fixed line) -> review -> lock -> launch check.
-- Length-bin upper-bound test (DEC-1216-b).
-- Method-contest prereg for D (PM-KVQ / KIVI / GGA+PW at matched packed memory, MATH + ZebraLogic, long-input guardrail, D3 serving).
-- Closed (no adoption): λ picks (E-0124), DP static pick, front ladder, late switch K3-LS20 (E-0132 p3), write-merge, compact GDN state (E-0134), eviction (E-0135), progressive/length-schedule joint (E-0128 p9-p11), per-layer K/V mixing at fixed state (p22).
+- R: G-32/33/34 KV x state cost model (CAK-DP candidate process/pi_candidates/2612161040_cadence_kl.md; its stride-1 tier dropped per G-44).
+- E-0137 revision (comparator = best G at <= equal memory; redraw items; e137_math240 is now dev).
+- Method-contest prereg for D1 (PM-KVQ / KIVI / GGA+PW at matched measured memory, MATH + ZebraLogic, long-input guardrail).
+- Closed (no adoption): lambda picks (E-0124), DP static pick, front ladder, late switch (E-0132 p3), write-merge, compact GDN state (E-0134), eviction (E-0135), length-schedule joint (p9-p11), per-layer K/V mixing at fixed state (p22), cause work for DG82 > DW82 (p29-p42), stride-1 costs (p49, user stop).
 
 ## Recent
-- 12-16 p22-p25: KV layout ties at fixed state; DK12/15 tie G; W16 unit costs; p24 W4-teacher bug caught and redone.
-- 12-15 E-0136 p1-p3: per-head state DP beats GGA+PW rule at 7-9 MB (bf16 KV); 12 MB not confirmed.
+- 12-16 p33-p48: corpus not score explains state gap; one-score w2-JSD joint wins at 82 MB only; 72 MB loss in both components.
+- 12-15 E-0136 p1-p3: per-head state DP beats GGA+PW rule at 7-9 MB (bf16 KV).
 - 12-15 user D-117..D-126: joint only, K/V separate, chunked proxy, original teacher, no eviction, state contest.
