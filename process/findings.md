@@ -95,3 +95,4 @@ For an outsider: we wrote down a cost model in which the KV cache and the recurr
 - (12-16 10:5x) p29 reading (cx): rank reversal holds at stride 1 (deployed path); not cadence/noise/plan-level memory; open confound = calibration corpus + student precision differ between the two scores (Eq. 8 WikiText-2 vs JSD MATH traces). DEC-1216-e: 2x2 score x corpus becomes stage 0 of the why-gradient candidate.
 - (12-16 11:3x digest) kit 3f38d38; G-36 p33 / G-37 p34 dispatched (p34 W16 traces: 115/120 stop, 5 cap; unit sweep sharded to GPUs 0+4); G-38 comparison rule; JW72>D72 withdrawn; gate on 261216-1044-ABl1 running; RESEARCH rewritten.
 - (12-16 11:4x digest) kit c1fee59 (Contrast: line, Component structure draft in CHARTER for user confirmation); p33/p34/p32 running; gates running.
+- (12-16 11:5x) Gate 261216-1044-ABl1 applied (dispositions.md): K1, K2 -> First tests exec_p35, exec_p36.
