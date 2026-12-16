@@ -519,3 +519,4 @@
 {"run_id": "E-0128-p29gen1", "exp": "E-0128", "event": "end", "status": "done", "t": 1797382243}
 {"run_id": "E-0128-p29jsd-s1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797382258, "where": "gs15 GPU 2,4", "eta": "2026-12-16T16:00", "note": "step 4 strides 4,1 all six plans"}
 {"run_id": "E-0128-p28acc", "exp": "E-0128", "event": "end", "status": "done", "t": 1797382524, "note": "GJ72 16.2, GJ82 19.0, GJ93 46.9 (4 seeds): collapse, cap-hit 83/80/50 %"}
+{"run_id": "E-0128-p30acc", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797383559, "where": "gs15 GPU 5 (chain JG82 JG82r JG93 JG93r DG93 DG93r)", "eta": "2026-12-16T12:12", "note": "p30: JG82/JG93/DG93 plans bytes within 0.1 %"}

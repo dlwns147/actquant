@@ -872,3 +872,9 @@ finding: 같은 메모리에서 KV:상태 바이트 비의 최선값은 **길이
 - 한계: "단위 = trace 전체 캐시(KV) vs 상태 스냅샷 하나(상태)"라는 E-0118 추정량의 정규화가 KV:상태 분할을 정합니다(α = 1 지정이라 바꾸지 않음). JG82 · JG93 · DG93 plan은 없어서 GJ93의 풀링 상태 비교 대상이 없고 G72도 없음.
 - 다음: 여섯 end 줄 뒤 `pu_GJ*.jsonl`을 가져와 `python3 code/ana_p28.py <acc12> results/probes/p28_acc.md`(작성·컴파일 확인, 데이터에는 아직 안 돌림). 자세한 내용은 `results/probes/p28.md`. GPU ≈ 0.1 GPU-h(비용) + 정확도 약 3 GPU-h 예상, 예산 20 안.
 
+
+## probe p30 — 모든 예산에서 하이브리드: JSD joint plan의 KV + 풀링 기울기 상태 (2026-12-16) [status: running, 결과 없음]
+- 방법 질문, 두 점수 사용(KV:상태 분할 = JSD joint plan, 상태 내부 = 풀링 기울기) — 전제로 명시.
+- plan(끝남, `code/mkp30.py` = mkp27 변형, `.pt`는 mkplan27.py, gs15 `E-0128/p30/`): JG82 = JW82 KV + 풀링 기울기 상태 10,217,568 B(JW82와 동일, 0 %). JG93 = JW93 KV + 상태 10,866,784 B(JW93 10,868,832, −0.019 %). DG93 = K3 + 풀링 기울기 상태 19,984,480 B(D93 20,004,192, −0.099 %). 모두 0.1 % 이내. 평균 최고 82.17 / 93.08 / 93.08 MB.
+- 정확도 6칸(JG82 JG82r JG93 JG93r DG93 DG93r, seed 0–3, p12 dev 120 항목)이 gs15 GPU 5 한 장에서 순차 실행 중(run id `E-0128-p30acc`, 약 1.5 GPU-h). p29가 쓰는 GPU 0·1·2·4·7과 3·6은 피함.
+- 다음: 여섯 end 줄 뒤 `pu_*.jsonl`을 가져와 `python3 code/ana_p30.py <acc12> results/probes/p30_acc.md`(컴파일 확인, 데이터에는 아직 안 돌림). G82·G93·JW·D 기준 pu는 이미 있음. 결과를 주장하지 않음.
