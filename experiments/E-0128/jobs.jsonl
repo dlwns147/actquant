@@ -758,3 +758,8 @@
 {"run_id": "E-0128-p61w3", "event": "eta", "eta": "2026-12-17T05:30"}
 {"run_id": "E-0128-p61w4", "event": "eta", "eta": "2026-12-17T05:30"}
 {"run_id": "E-0128-p61hf", "event": "eta", "eta": "2026-12-17T05:30"}
+{"run_id": "E-0128-p59FP1", "event": "end", "status": "done", "rc": 0, "start": 1797445382, "end": 1797448449, "slurm": "1816773"}
+{"run_id": "E-0128-p61w4", "event": "end", "status": "done", "rc": 0, "start": 1797442806, "end": 1797448674, "slurm": "1816616"}
+{"run_id": "E-0128-p61w3", "event": "end", "status": "done", "rc": 0, "start": 1797442235, "end": 1797448701, "slurm": "1816615"}
+{"run_id": "E-0128-p59FP0", "event": "end", "status": "done", "rc": 0, "start": 1797444785, "end": 1797448942, "slurm": "1816772"}
+{"run_id": "E-0128-p61ana", "event": "end", "status": "done", "rc": 0, "note": "ana_p61.py on 81/81 cells; results/probes/p61.md"}

@@ -20,7 +20,7 @@ def cell(D, st, tag):
             if x is None: return None
             out[h::4] = x
         return out
-    return ld(f'{R}/cells_D{D}_s{D}/PLAN_{tag}_m1000_s{D}.json')
+    return ld(f'{R}/cells_D{D}_sD/PLAN_{tag}_m1000_s{D}.json')
 def hsum(x):                                   # [win, Dn, 24, 32, nw] -> [win, Dn, 96, nw]
     n = x.shape[0]; y = np.zeros((n, x.shape[1], 96, x.shape[-1])); xx = x.reshape(n, x.shape[1], 24 * 32, -1)
     for h in range(24 * 32): y[:, :, gid[h], :] += xx[:, :, h, :]
