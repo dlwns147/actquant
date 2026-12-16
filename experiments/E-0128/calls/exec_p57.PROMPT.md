@@ -28,3 +28,8 @@ First pass: calls/exec_p57_try1.jsonl. Slurm job 1816087 (calib157.py) FAILED rc
 error output is not captured: fix the job so stderr reaches the log, smoke calib157.py on one trace first (D-113), find
 the cause, relaunch (Slurm or a free gs15 GPU), write jobs lines, end. Rule: no filesystem-wide grep/find (never search
 from /; search only the named code dirs).
+
+## Continuation 2 (PI, 12-17 03:5x)
+The calibration job (Slurm 1816271) ended rc 0 at 01:09: /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128/p57/calib157.npz.
+Run the analysis (code/ana_p57.py) and write results/probes/p57.md + report.md p57 section (steps 2-4 of the brief).
+CPU only unless a step truly needs a GPU (gs15 GPU 5 is free).
