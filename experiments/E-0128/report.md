@@ -988,3 +988,10 @@ W16 학생, sub40 비용 trace 40개, bf16 teacher, 전체 trace 평균 JSD(×1e
 - 예측: H-self이면 G_mathhuman ≈ 78, G_wikigen ≈ 74; H-domain이면 반대(74 / 78).
 - 지금까지: 사람 MATH 말뭉치 만들었음(풀이 239개 사용, 32행). 나머지는 gs15에서 자동 진행(GPU 4: wikigen 생성 → Eq. 8 보정 2개 → CE → plan → 화면 8문항 × seed 0; 이후 GPU 5 / 7에서 P43MH6 / P43WG6). GPU 4·5·7은 P41 잡이 끝나는 약 16:10에 비면 시작. **이 호출에서는 plan·정확도 수치가 아직 없음.**
 - 마무리 할 일: `p43/prep.done` · `p43/screens.done` 확인 → `p43/ce.json`, `p43/plans/check43.json`(상태 바이트, 그룹 차이, 상위 10그룹 비용 점유, Spearman 폭 4·8) 가져오기 → job 끝나면 `code/ana_p43_acc.py <acc12 dir> out.md` → results/probes/p43.md 작성.
+
+## probe p44 — actquant WikiText-2 no-chat JSD 상태 비용 (user G-41) (2026-12-16, 완료; 상세 `results/probes/p44.md`)
+- 실제 actquant 로더(`get_wikitext2_trainenc`, seed 0, 128 행 연결)는 **2048 토큰 창 4개**(점수 위치 2,048개)이지 128개가 아님; 그대로 재현해 사용. no-chat, 프롬프트 1536 + 512 stride-128 chunk, 매 chunk 상태 fake-quant, W16 학생.
+- 비용 표 Spearman(AQ~Eq.8 위키 / AQ~J_wiki): 폭 2 0.85/0.90, 4 0.53/0.74, 6 0.28/0.63, 8 0.11/0.37, 16 0.03/0.18. AQ 비용은 폭 4 이상에서 |비용|/SE ≈ 1(잡음 수준).
+- plan AQ82(상태 9,076,832 B): DG82와 40그룹, J_wiki와 44그룹, DW82와 49그룹 다름(폭 16 헤드 16개 포함).
+- 정확도(seed 6–9, 480행): AQ82 56.5 ± 3.7 (cap 40.4 %); AQ82 − DG82 −22.1 ± 2.5, − J_wiki −21.2 ± 2.6, − DW82 −17.9 ± 2.5. 프로토콜 정의와 표본 크기(4창) 효과는 분리 안 됨.
+- 비용: 단위 셀 약 0.35 s, 전체 약 0.81 GPU-h(GPU 2).
