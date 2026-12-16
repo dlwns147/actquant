@@ -41,3 +41,10 @@ MAXSEQS=64, choose samples per item for 30 GPU-h, launch the full FP and G runs.
 free now (check < 100 MiB twice 40 s apart; never 3, 6; ssh -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15,
 work inside docker aqrl_main as root) plus Slurm RTXPro6000 / A100 / H200. Shard items over every free lane
 (prompts/executor.md Throughput rule). End after launching.
+
+## Continuation 3 (PI, 12-17 03:0x)
+All full-run shards failed within 10-16 s (Slurm 1816742-1816746): the .out shows run131.py
+AutoTokenizer.from_pretrained(a.model) -> "Couldn't instantiate the backend tokenizer" = the model path given to the
+shards does not hold the BF16 model inside the Slurm container (same failure as p57; the smoke used a path that worked:
+use that one, check it exists in the container before launching, /SSD/huggingface/Qwen/Qwen3.5-4B is mounted read-only).
+Fix, smoke one shard for 2 min, then relaunch all shards over gs15 free GPUs + Slurm. End after launching.

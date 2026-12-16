@@ -15,6 +15,7 @@ for TAG in "$@"; do
     case $MODE in
       J) EX=(); [ "$5" != "-" ] && EX=(--T $5); CMD=(python -u $R/code52/run131.py --kv $1 --state $2 --s32 $3 --state-bytes $4 "${EX[@]}" "${COMMON[@]}");;
       M) CMD=(python -u $R/code52/run131.py --kv MIX --kvplan $1 --state $2 --s32 $3 --state-bytes $4 "${COMMON[@]}");;
+      N) export E125_NOPW=1 E125_FUSED=0; EX=(); [ "$5" != "-" ] && EX=(--T $5); CMD=(python -u $R/code52/run131.py --kv $1 --state $2 --s32 $3 --state-bytes $4 "${EX[@]}" "${COMMON[@]}");;   # p60: J without the PW queue (U8N)
       F) export E125_FQ=0; CMD=(python -u $R/code52/run131.py --kv $1 --state fp32 "${COMMON[@]}");;
     esac
     "${CMD[@]}" > logs52/p12acc_${TAG}.log 2>&1 && rm -rf $OUT/e67_* && \
