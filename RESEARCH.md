@@ -15,6 +15,7 @@ Updated: 2026-12-16 11:3x KST (previous: archive/RESEARCH.pre1216_1130.md)
   - p34 (GPUs 0, 4): JSD with traces from the ORIGINAL bf16 model (G-37): whole-plan JSD rerank, re-measured state units, DW16_82 accuracy vs DG82. differs from DW82: trace source only.
   - p32 (GPUs 1, 7): CAK First test.
   - Gate 261216-1044-ABl1 done: K1, K2 valuable (Codex strong / Claude moderate), objections on the test -> First tests: p35 (K2 stage 0: 2x2 score x corpus, MATH-train W16 traces) and p36 (K1 headroom: fp32-state ceilings at 72/82 MB), launching on free lanes / Slurm A100-H200.
+- New (11:4x): p34 W16 traces keep the JSD ranking (DW82 < DG82); p36 DG82 = fp32-state ceiling at 82 MB (−1.5±1.8) -> 82 MB has no state headroom; C72 waits for a GPU.
 - To raise with the user: D-126 proxy (chunked JSD) mis-ranks state plans vs accuracy; no length-dependent split gain on MATH.
 - Next: p34 + p33 results -> Result readings -> state score decision; gate verdicts -> First test; E-0137 revision (comparator best G at <= D memory; redraw items).
 - Open decisions: DEC-1216-b, -c, -d.
