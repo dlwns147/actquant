@@ -4,6 +4,7 @@ Updated: 2026-12-16 11:3x KST (previous: archive/RESEARCH.pre1216_1130.md)
 
 ## Now
 - Method in use: none adopted. Dev candidate for D1: K3 KV (KIVI g128) + per-head/group DP state (GGA+PW codec). Best dev plan DG82 (82 MB, K3 + pooled-gradient state 9.08 MB) 79.3 (6 seeds; vs G82 +7.0±1.7, vs D93 +0.6±1.4).
+- State contest (our DP vs GGA+PW paper rule; same codec, same Eq. 8 cost + WikiText 32x2048 calibration, bytes within 0.1 %, same KV): 82 MB (K3 KV) DG82 79.5 vs G82 73.0 +6.5±1.3 (8 seeds, batches +8.1/+4.8); 93 MB DG93 vs G93 +0.2±1.7 (tie, no state loss there); state-only bf16 KV (E-0136 p3, new items): 7 MB +16.2±2.9, 9.09 MB +4.2±2.3, 12 MB +2.2±1.8, ZebraLogic 7 MB +3.3±1.4 / 12 MB -1.2±3.2. Gain sits in capped (long) items.
 - Comparison rule (G-38, process/memory.md): every line states differs/same; bundles get no single-factor credit.
 - Facts (MATH p12 dev, paired SE):
   - State score: the 'gradient beats JSD' gap is a CALIBRATION-CORPUS effect, not the score: WikiText-calibrated plans (Eq. 8 DG82 78.5, JSD J_wiki 77.7) vs MATH-calibrated (G_math 74.4, DW82 74.4), seeds 6-9 matched jobs, replicating p35 (seeds 0-3); score effect within a corpus ~0. Job-level noise tau ~3.6 pt (p39). p42 locates the groups.
