@@ -1,0 +1,3 @@
+S1: adjusted non-C/N groups (group, step): [(3, 1, 2, 4), (17, -1, 6, 4)]; bytes 9,085,024 (+0.068 %); groups differing from base: 8; vs DG82 20, vs DW82 8
+S2: adjusted non-C/N groups (group, step): [(17, 1, 6, 8), (42, -1, 4, 2)]; bytes 9,072,736 (-0.068 %); groups differing from base: 8; vs DG82 8, vs DW82 20
+S1a: adjusted non-C/N groups (group, step): [(17, -1, 6, 4), (25, -1, 6, 4), (29, -1, 6, 4)]; bytes 9,078,880 (+0.000 %); groups differing from base: 6; vs DG82 24, vs DW82 6

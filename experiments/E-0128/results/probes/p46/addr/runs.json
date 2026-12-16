@@ -1,0 +1,74 @@
+{
+ "W_K3FP": {
+  "kvplan": "kv_K3.json",
+  "state": "fp32",
+  "s32": null,
+  "state_bytes": null,
+  "f2": 0,
+  "f3": 0,
+  "idx": "W_K3FP",
+  "cost": null,
+  "L_used": null,
+  "ledger_ok": true
+ },
+ "W_DG82": {
+  "kvplan": "kv_K3.json",
+  "state": "W46WDG82",
+  "s32": "plan_W_DG82.pt",
+  "state_bytes": 9078880,
+  "f2": 0,
+  "f3": 0,
+  "idx": "W_DG82",
+  "cost": null,
+  "L_used": null,
+  "ledger_ok": true
+ },
+ "W_D93": {
+  "kvplan": "kv_K3.json",
+  "state": "W46WD93",
+  "s32": "plan_W_D93.pt",
+  "state_bytes": 20004192,
+  "f2": 0,
+  "f3": 0,
+  "idx": "W_D93",
+  "cost": null,
+  "L_used": null,
+  "ledger_ok": true
+ },
+ "W_D82": {
+  "kvplan": "kv_K3.json",
+  "state": "W46WD82",
+  "s32": "plan_W_D82.pt",
+  "state_bytes": 9084000,
+  "f2": 0,
+  "f3": 0,
+  "idx": "W_D82",
+  "cost": null,
+  "L_used": null,
+  "ledger_ok": true
+ },
+ "W_JW72": {
+  "kvplan": "kv_JW72.json",
+  "state": "W46WJW72",
+  "s32": "plan_W_JW72.pt",
+  "state_bytes": 9158752,
+  "f2": 0,
+  "f3": 0,
+  "idx": "W_JW72",
+  "cost": null,
+  "L_used": null,
+  "ledger_ok": true
+ },
+ "W_JG72": {
+  "kvplan": "kv_JG72.json",
+  "state": "W46WJG72",
+  "s32": "plan_W_JG72.pt",
+  "state_bytes": 9156704,
+  "f2": 0,
+  "f3": 0,
+  "idx": "W_JG72",
+  "cost": null,
+  "L_used": null,
+  "ledger_ok": true
+ }
+}

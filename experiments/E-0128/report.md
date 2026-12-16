@@ -982,3 +982,9 @@ W16 학생, sub40 비용 trace 40개, bf16 teacher, 전체 trace 평균 JSD(×1e
 - (c) 보정 표본 후속(Eq. 8 → 같은 DP · 9.08 MB · K3, W4 정확도 p12 120문항 seed 0–3): G_wiki(=DG82) 80.4 ± 3.0, **G_wiki_s1(위키 seed 1) 76.5 ± 3.0**, **G_mathall(MATH, cap 11개 포함) 70.8 ± 3.4**, G_math(p35) 74.4 ± 3.2, DW82 71.5 ± 3.3.
 - G_wiki_s1 − G_wiki = **−4.0 ± 1.9**(≥ 3 pt: 규칙상 보정 표본 잡음, 말뭉치 결론은 말뭉치당 표본 ≥ 2개 필요), 단 plan은 2그룹만 다름(재실행 잡음과 분리 안 됨). G_mathall − G_wiki −9.6 ± 1.9 (회복 없음 → cap 도달 텍스트 제외가 원인이 아님), G_mathall − G_wiki_s1 −5.6 ± 2.0.
 - 참고: PI가 P41GM6 / P41JW6(seed 6–9)을 GPU 0·2에 올려 둠; p40 결과가 아님.
+
+## probe p43 — 위키가 MATH보다 나은 이유: 사람이 쓴 글 vs 모델이 만든 글 (user G-40) (2026-12-16, 상태: **running**; 상세 `results/probes/p43.md`)
+- 설계(프롬프트 그대로): Eq. 8 보정 텍스트만 바꿈. G_mathhuman = MATH train 풀이(문제 + 정답 풀이, 2048 토큰으로 이어붙임, p12·p26·e137·pilot118 항목 제외; 32 × 2048), G_wikigen = 위키 32행의 앞 256 토큰(사람) + bf16 모델 생성 1792 토큰(T 1, top-p .95). 같은 DP · K3 KV · 상태 9.08 MB · 같은 impact factor. 정확도 = p12 120문항 seed 6–9, plan당 480행 job 1개(P39DG6 · P41GM6 · P41WS6 · P41MA6과 같은 모양).
+- 예측: H-self이면 G_mathhuman ≈ 78, G_wikigen ≈ 74; H-domain이면 반대(74 / 78).
+- 지금까지: 사람 MATH 말뭉치 만들었음(풀이 239개 사용, 32행). 나머지는 gs15에서 자동 진행(GPU 4: wikigen 생성 → Eq. 8 보정 2개 → CE → plan → 화면 8문항 × seed 0; 이후 GPU 5 / 7에서 P43MH6 / P43WG6). GPU 4·5·7은 P41 잡이 끝나는 약 16:10에 비면 시작. **이 호출에서는 plan·정확도 수치가 아직 없음.**
+- 마무리 할 일: `p43/prep.done` · `p43/screens.done` 확인 → `p43/ce.json`, `p43/plans/check43.json`(상태 바이트, 그룹 차이, 상위 10그룹 비용 점유, Spearman 폭 4·8) 가져오기 → job 끝나면 `code/ana_p43_acc.py <acc12 dir> out.md` → results/probes/p43.md 작성.
