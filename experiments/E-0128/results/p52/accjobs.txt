@@ -1,0 +1,5 @@
+P52DB7|J|K3 DB7 /SSD/actquant_rloop/E-0128/p52/conv/plan_DB7.pt 6998368 -|6,7,8,9
+P52DGB7|J|K3 DGB7 /SSD/actquant_rloop/E-0128/p52/conv/plan_DGB7.pt 6998112 -|6,7,8,9
+P52DB9|J|K3 DB9p09 /SSD/actquant_rloop/E-0128/p52/conv/plan_DB9p09.pt 9088096 -|6,7,8,9
+P52DGB9|J|K3 DGB9p09 /SSD/actquant_rloop/E-0128/p52/conv/plan_DGB9p09.pt 9087072 -|6,7,8,9
+P52DA9|J|K3 DA9p09 /SSD/actquant_rloop/E-0128/p52/conv/plan_DA9p09.pt 9087840 -|6,7,8,9
