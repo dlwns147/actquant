@@ -79,3 +79,4 @@
 - G-44 (2026-12-16 18:5x) "stride 1은 그만좀 제안하셈"
 - G-45 (2026-12-16 21:4x) "커널 패킹 최적화로 뺴논 GPU 써봐"
 - G-46 (2026-12-17 00:1x) "cak 계속 진행해봐" -> confirms `deliverable: math` for the D1 KV x state cost model; derivation cak1 (Codex author, Claude proof review), measurements only at stride >= 128 / gradients / one-step write statistics (G-44).
+- G-47 (2026-12-17 00:2x) "gradient 도 확정은 아니니까 grdient, jsd 둘다 고려해봐" -> cak1 task R4 rewritten: both Eq. 8 and unit JSD are approximations to derive from the model, with their validity regimes; author call restarted.
