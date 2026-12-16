@@ -13,7 +13,7 @@ Updated: 2026-12-16 11:3x KST (previous: archive/RESEARCH.pre1216_1130.md)
 - Running:
   - p33 (GPU 2): per-token logit signature of KV-only vs state-only error (tail, flips, EOS, position) + matched KV-score arm (G-36).
   - p34 (GPUs 0, 4): JSD with traces from the ORIGINAL bf16 model (G-37): whole-plan JSD rerank, re-measured state units, DW16_82 accuracy vs DG82. differs from DW82: trace source only.
-  - p32 (GPUs 1, 7): CAK First test.
+  - p32 CAK First test STOPPED 12:2x (not on the cause path); GPUs 1, 7 -> p35.
   - Gate 261216-1044-ABl1 done: K1, K2 valuable (Codex strong / Claude moderate), objections on the test -> First tests: p35 (K2 stage 0: 2x2 score x corpus, MATH-train W16 traces) and p36 (K1 headroom: fp32-state ceilings at 72/82 MB), launching on free lanes / Slurm A100-H200.
 - New (11:4x): p34 W16 traces keep the JSD ranking (DW82 < DG82); p36 DG82 = fp32-state ceiling at 82 MB (−1.5±1.8) -> 82 MB has no state headroom; C72 waits for a GPU.
 - Cause hypotheses for DG82 > DW82 (G-39), each with its test: rejected - cadence, 8/16-bit noise, plan-level memory length (p29), trace source for whole-plan JSD (p34 1-2); running - tail/flip/EOS (p33), W16-trace plan accuracy (p34 3-4), score x corpus (p35), items/cap share, on-policy drift, teacher-token direction, W4 interaction, state range growth, PW queue (p37, GPU 5).
