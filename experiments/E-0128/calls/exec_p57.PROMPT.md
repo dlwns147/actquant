@@ -21,3 +21,10 @@ Do:
    for J72 (alpha = 4.6e-4) and say how much of the x272 gap (ideal 1/8 vs 4.6e-4) the actual normalisation explains.
 4. Same for the 16 KV units x {2,3,4} if the gradient code already exposes dL/dK, dL/dV (else skip and say so).
 No accuracy jobs. Each comparison line "differs: ...; same: ...".
+
+## Continuation (PI, 12-17 01:1x)
+First pass: calls/exec_p57_try1.jsonl. Slurm job 1816087 (calib157.py) FAILED rc=1 in 4 s on n99; its log
+(/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0128_p57_1816087.out) shows only START/EXIT 1, so the
+error output is not captured: fix the job so stderr reaches the log, smoke calib157.py on one trace first (D-113), find
+the cause, relaunch (Slurm or a free gs15 GPU), write jobs lines, end. Rule: no filesystem-wide grep/find (never search
+from /; search only the named code dirs).
