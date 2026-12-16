@@ -97,3 +97,4 @@ For an outsider: we wrote down a cost model in which the KV cache and the recurr
 - (12-16 11:4x digest) kit c1fee59 (Contrast: line, Component structure draft in CHARTER for user confirmation); p33/p34/p32 running; gates running.
 - (12-16 11:5x) Gate 261216-1044-ABl1 applied (dispositions.md): K1, K2 -> First tests exec_p35, exec_p36.
 - (12-16 12:4x digest) p38: no setup difference between seed batches, yet DG82 − DW82 +9.0 (s0-3) vs −0.8 (s4-5), p 0.002; p30: pooled-vs-per-head gradient flips sign 82 vs 93 MB; p32 stopped (off cause path); p39 reproducibility running; shared Slurm lanes left idle (harness not ported; cross-hardware rows not comparable, p36 note).
+- (12-16 13:4x digest) kit c7be23f (no file change); p35 reading agrees (corpus, not score); p39: fresh seeds 6-9 running on GPUs 1,2,5; DW82 s0-1 rerun done; DG82 s4-5 rerun launched by PI on GPU 7 (chain had stalled); p33acc next free GPU.
