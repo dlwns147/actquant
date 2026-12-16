@@ -511,3 +511,11 @@
 {"run_id": "E-0128-p28kv", "exp": "E-0128", "event": "end", "status": "done", "t": 1797380254, "note": "KV Eq.8 costs seeds 0,1 + GJ72/82/93 plans built"}
 {"run_id": "E-0128-p26cacc", "exp": "E-0128", "event": "end", "status": "done", "t": 1797380533, "note": "Part A done; ana_p26a run by PI -> results/probes/p26a_tables.md"}
 {"run_id": "E-0128-p26cref4", "exp": "E-0128", "event": "end", "status": "done", "t": 1797380533}
+{"run_id": "E-0128-p29jsd-D", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797381756, "where": "gs15 GPU 0", "eta": "2026-12-16T16:00", "note": "step 4 stride 128,32,8 DG82 DW82 D82 sub40 W16"}
+{"run_id": "E-0128-p29jsd-J", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797381756, "where": "gs15 GPU 2", "eta": "2026-12-16T16:00", "note": "step 4 JG72 JW72"}
+{"run_id": "E-0128-p29gen", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797381756, "where": "gs15 GPU 7", "eta": "2026-12-16T16:00", "note": "step 5 DG82 DW82 p26_math30 seeds 0,1 W4"}
+{"run_id": "E-0128-p29gen1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797381827, "where": "gs15 GPU 1", "eta": "2026-12-16T16:00", "note": "step 5 DW82 gen (claims G29_DW82)"}
+{"run_id": "E-0128-p29gen", "exp": "E-0128", "event": "end", "status": "done", "t": 1797382243, "note": "step 5 gens done (DG82, DW82, 60 rows each); teacher dumps launched GPU 7,1"}
+{"run_id": "E-0128-p29gen1", "exp": "E-0128", "event": "end", "status": "done", "t": 1797382243}
+{"run_id": "E-0128-p29jsd-s1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797382258, "where": "gs15 GPU 2,4", "eta": "2026-12-16T16:00", "note": "step 4 strides 4,1 all six plans"}
+{"run_id": "E-0128-p28acc", "exp": "E-0128", "event": "end", "status": "done", "t": 1797382524, "note": "GJ72 16.2, GJ82 19.0, GJ93 46.9 (4 seeds): collapse, cap-hit 83/80/50 %"}
