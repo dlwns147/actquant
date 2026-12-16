@@ -27,3 +27,10 @@ Steps:
    inside our CI), not reproduced (outside), or not comparable (protocol difference named).
 Rules: no filesystem-wide grep/find; never sacct, pkill -f, pgrep -f; never read HF_TOKEN; no HF downloads on the
 login node (a missing dataset: fetch on gs15 inside aqrl_main or a CPU Slurm job).
+
+## Continuation (PI, 12-17 02:3x)
+First pass: calls/exec_p59_try1.jsonl. Both smoke jobs FAILED rc=1 after 4-9 min (Slurm 1816503 arm G on n98, 1816504
+arm FP on n99); the Slurm .out has only START/EXIT, so read the job's own log (as p57 found: the Python error sits in the
+run log, not the .out). Find the cause (vLLM 100K max-model-length memory? --kv NONE + fq125 path? Triton compile?
+paths inside the container?), fix, make the job print the last 40 log lines into the .out, re-smoke, then launch the
+full runs if the smoke passes (measure tok/s; choose samples per item to fit the 30 GPU-h budget). End after launching.
