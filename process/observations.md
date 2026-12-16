@@ -297,3 +297,10 @@ FP16 on prose, "grid" = memory-corrected grid). Single greedy run per configurat
 - (12-17 02:5x) p60 uniform state (W4, K3, p52 pipeline, seeds 6-9 unless noted; differs: state width; same: everything else, but U16 = fp16 rounding without PW while U8/U6 use the PW-S8 queue -> U16 vs U8 is a bundle): F32 76.0; U16 74.2 (-1.9±2.3; s10 -4.8±2.2 vs F32s10 77.7); U8 76.5 (+0.4±1.9); U6 72.1 (-4.0±2.2; U6-U8 -4.4±2.1). Uniform 8 bit with PW = fp32 state; fp16 without PW loses ~2-5 pt (swamping of small writes in fp16, as cak1 / 2611.38968 RTN idempotence predict) -> the queue, not width, may be what matters above 8 bit. 2x2 (U16 with PW, U8 without PW) added to p60.
 - (12-17 02:5x) P56GB7 (GGA rule, menu B, 7 MB) 23.8 vs P50G7 (menu A) 22.9 (+0.8±1.9): 3-bit adds nothing to the paper rule; ours menu B 43.5-46.7 (-19.8 / -22.9 for GGA).
 - (12-17 03:1x) p59 relaunched with MODEL=/SSD/huggingface/Qwen/Qwen3.5-4B (tokenizer check, exit 4 if missing): G1-G3 on gs15 2/4/7, G0 Slurm 1816771 running (max_model_len 101376), FP0-3 Slurm 1816772-75 pending; 16 items x 5 samples per shard, MAXSEQS 64, 100K cap.
+- (12-17 03:3x) p60 complete for widths (W4, K3, p52 pipeline, two seed sets 6-9 / 10-13; differs: state width or PW; same: rest):
+  - U8 (PW on) vs F32: +0.4±1.9 / +0.0±2.1 -> 8 bit with the PW queue = unquantized state.
+  - U8N (8 bit, PW off) vs U8: -8.3±2.1 / -10.2±2.0 -> the PW queue is worth ~9 pt at 8 bit (one factor).
+  - U6 (PW on) vs F32: -4.0±2.2 / -8.5±2.3 -> 6 bit loses.
+  - U16 (fp16 rounding; codec cannot add PW at 16 bit: no GGA residual) vs F32: -1.9±2.3 / -4.8±2.2 -> fp16 without a queue still loses ~3 pt; U8N vs U16 -6.0 / -5.4.
+  Verdict: state ceiling = 8 bit WITH PW (no need for 16 in the menu); without PW even 16 bit is not enough. Consistent with the cak1 swamping term (small writes erased by per-token rounding; the queue keeps them).
+- (12-17 03:3x) gs15 GPUs 0/1 idle: PI cancelled own pending Slurm p59FP2/FP3 (1816774/5) and ran those shards on gs15 0/1.
