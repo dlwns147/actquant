@@ -636,3 +636,13 @@
 {"run_id": "E-0128-p51c4", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1812549"}
 {"run_id": "E-0128-p51c4", "event": "end", "status": "failed", "rc": 1, "start": 1797419614, "end": 1797419626, "slurm": "1812549"}
 {"run_id": "E-0128-p51wall", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797420619, "where": "gs15 GPUs 0,1,2,4,5,7 (code/p51wall.sh, waits for a free GPU)", "eta": "2026-12-16T23:30", "note": "PI: Slurm p51c1-c4 exited rc=1 in 17 s (cd /SSD fails off gs15: assets only on gs15); gs15 workers now take all 48 shards"}
+{"run_id": "E-0128-p51d1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797420680, "where": "Slurm RTXPro6000 aqrl_E0128_p51d1 (code/p51ws.sh, shards 47 down to 24; fix of p51c: model path /SSD/huggingface/Qwen/Qwen3.5-4B)", "eta": "queue-dependent", "note": "p51 head cells, duplicates gs15 shards at the end; scancel when gs15 done"}
+{"run_id": "E-0128-p51d2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797420680, "where": "Slurm RTXPro6000 aqrl_E0128_p51d2 (code/p51ws.sh, shards 47 down to 24; fix of p51c: model path /SSD/huggingface/Qwen/Qwen3.5-4B)", "eta": "queue-dependent", "note": "p51 head cells, duplicates gs15 shards at the end; scancel when gs15 done"}
+{"run_id": "E-0128-p51d3", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797420680, "where": "Slurm RTXPro6000 aqrl_E0128_p51d3 (code/p51ws.sh, shards 47 down to 24; fix of p51c: model path /SSD/huggingface/Qwen/Qwen3.5-4B)", "eta": "queue-dependent", "note": "p51 head cells, duplicates gs15 shards at the end; scancel when gs15 done"}
+{"run_id": "E-0128-p51d4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797420680, "where": "Slurm RTXPro6000 aqrl_E0128_p51d4 (code/p51ws.sh, shards 47 down to 24; fix of p51c: model path /SSD/huggingface/Qwen/Qwen3.5-4B)", "eta": "queue-dependent", "note": "p51 head cells, duplicates gs15 shards at the end; scancel when gs15 done"}
+{"run_id": "E-0128-p50", "exp": "E-0128", "event": "end", "status": "done", "t": 1797421557, "note": "PI: all 12 arms done; G/D/DG 6 MB 8.1/8.1/6.5, 7 MB 22.9/40.6/27.5, 12 MB 77.1/76.2/78.8, 15 MB 76.0/77.1/73.5"}
+{"run_id": "E-0128-p50S10", "exp": "E-0128", "event": "end", "status": "done", "t": 1797421557, "note": "DG12s10 76.9 vs G12s10 75.0 +1.9±1.8"}
+{"run_id": "E-0128-p51d1", "event": "eta", "eta": "2026-12-16T23:30"}
+{"run_id": "E-0128-p51d2", "event": "eta", "eta": "2026-12-16T23:30"}
+{"run_id": "E-0128-p51d3", "event": "eta", "eta": "2026-12-16T23:30"}
+{"run_id": "E-0128-p51d4", "event": "eta", "eta": "2026-12-16T23:30"}

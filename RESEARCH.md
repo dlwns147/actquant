@@ -4,7 +4,7 @@ Updated: 2026-12-16 19:2x KST (previous: archive/RESEARCH.pre1216_1920.md)
 
 ## Now
 - Method in use: none adopted. Dev candidates for D1 (MATH p12 dev, paired SE, matched 480-row jobs; job noise tau ~3.6 pt):
-  - State DP (Eq. 8 gradient cost pooled to 96 groups, GGA+PW codec): DG82 (K3 KV) beats the GGA+PW paper rule G82 +6.5±1.3 (8 seeds; same cost, calibration, codec, bytes); D82 (per-head DP) - G82 +3.5±1.7; DG82 - D82 +4.6±1.8. 93 MB DG93 = G93 (+0.2±1.7). State-only (E-0136): +16.2 (7 MB), +4.2 (9.09), +2.2 (12). p50 maps this over state 6/7/12/15 MB (running).
+  - State DP vs GGA+PW paper rule (same Eq. 8 cost, calibration, codec, bytes; K3 KV; p50 G/D-head/DG-group): 7 MB 22.9/40.6/27.5; 9.09 MB 73.8/-/78.5 (DG-G +6.5±1.3, 8 seeds); 12 MB 77.1/76.2/78.8 (DG-G +1.8±1.3, 8 seeds); 15 MB 76.0/77.1/73.5; 6 MB all collapse; ~20 MB DG93=G93. Our DP wins where state is scarce (7-12 MB); head vs group granularity flips by budget (p51 head-level w2-JSD running).
   - One-score w2-JSD joint DP (KV + state, actquant wt2 no-chat protocol, 128 contiguous windows, stride 128): AQJ82s beats DG82 +2.6±1.2 (12 seeds, 3 batches +2.3/+2.5/+3.1) at lower measured peak (75.1 vs 77.9 MB). Fails at 72 MB (AQJ72s -7.1±1.75 vs JG72) and 93 MB (-3.1±1.9 vs D93).
 - Facts:
   - State score: w2-JSD state DP (AQ82s, K3) = DG82 (-0.6±1.3, 8 seeds), > G82 +4.4±1.7. The earlier "gradient beats JSD" gap was the calibration corpus (MATH-generated vs WikiText), not the score.
@@ -13,7 +13,7 @@ Updated: 2026-12-16 19:2x KST (previous: archive/RESEARCH.pre1216_1920.md)
   - Additivity: unit sums over-predict whole JSD at stride 128 (0.61-0.76), plan-dependent.
   - KV score (p33): JSD KV plan ties uniform K3; Eq. 8 KV plan -6.5±2.0. Raw-gradient joint (p28) collapses; alpha-scaled joint (J72) rests on an uncalibrated alpha.
   - User rules: G-38 differs/same on every comparison; G-42 causes deprioritised; G-44 never propose stride-1 measurement.
-- Running: p50 (G vs D vs DG state, K3, 6/7/12/15 MB, gs15 workers, ETA ~03:00); A72f3 job stopped at 136/480 rows (not same budget; not rerun).
+- Running: p51 head-level w2-JSD state costs (48 shards; gs15 GPUs 0,1,2,4,5,7 via p51wall.sh + Slurm RTXPro6000 p51d1-4; ETA ~23:30) -> AH82s / AHJ82s accuracy.
 - Next: p50 -> state-contest curve; then the 72/93 MB joint failure: state units under-priced at 72 MB too (X72st) -> candidate fixes within stride 128: per-budget recalibration of the KV:state exchange, or a joint plan constrained near the best single split; test vs JG72 / D93 at matched measured peak.
 - To raise with the user: `deliverable: math` + CHARTER Component structure draft await confirmation.
 - Open decisions: DEC-1216-b, -c, -d.
