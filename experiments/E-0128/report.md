@@ -1008,3 +1008,12 @@ W16 학생, sub40 비용 trace 40개, bf16 teacher, 전체 trace 평균 JSD(×1e
 - 전체 JSD(×1e-4, − U_base): JG72 35.2/48.1, D93 13.1/13.4, G82 14.8/34.8, DW82 14.5/31.1 (stride 128/1); X72kv 36.4/51.8, X72st 34.7/48.4. 짝 차이: KV plan 교체(X72kv − JG72) +1.2 ± 0.65 / **+3.6 ± 0.60**, 상태 plan 교체(X72st − JG72) −0.5 ± 0.3 / +0.3 ± 0.4 → JSD상 72 MB 손실은 KV plan 쪽.
 - 9 arm 정확도 대 (−전체 JSD): stride 128 Spearman +0.45 / Kendall +0.33, stride 1 +0.72 / +0.61. stride 128이 어긋나는 arm: AQJ93s, AQJ82s, JG72.
 - KV ≥ 3 하한: **JG72 측정 peak 70.46 MB에서는 불가능**(KV 전부 폭 3 + 상태 전부 2비트가 ledger 78.85 MB). A72f3는 ledger 80.0(D93 길이 측정 78.1 MB)로 대체 — 같은 예산 비교가 아님. A93f3는 ledger 93.33(측정 91.2 MB), 93 MB에서는 AQJ93s도 이미 폭 2 KV가 0개라 하한이 제약이 아님.
+
+## probe p50 — 상태 예산별 할당 규칙 비교: GGA+PW(G) vs gradient DP(D, DG) (2026-12-16, 상태: **running**; 상세 `results/probes/p50.md`)
+- **상태: `running`(GPU 대기)** — plan 15개(G/D/DG × 6, 7, 9.09, 12, 15 MB 상태)는 만들었고 바이트는 arm 간 ≤ 0.12 % 차이, 9.09 MB G는 기존 P46G82와 바이트 일치. 6 MB의 G는 pivot P=9(32개는 6 MB 초과, E-0136 p2 방식). 정확도 12 arm(seed 6–9, 480행 job 1개씩, run id `E-0128-p50`, 태그 `P50{G,D,DG}{6,7,12,15}`)은 gs15 GPU 0·1·2·4·5·7이 p48 / p49 소속이라 `code/p50run.sh` worker 6개가 빈 GPU를 기다리며 시작(스모크 1문항 후 본 job, 첫 스모크 통과).
+- **결과(DG−G, D−G, DG−D, 이득이 사라지는 예산)는 아직 없음.** 마무리: `python3 code/ana_p50.py <acc12>`(gs15) → `results/probes/p50.md` §3 채우기, jobs.jsonl에 `"status":"done"` 줄.
+- 한계(미리): arm당 1 job(τ ≈ 3.6 pt), G 6 MB는 pivot 9개라 논문 규칙과 정확히 같지 않음.
+
+## probe p49 — stride 1 단위 비용으로 joint DP 재구성 (2026-12-16, 상태: **running**; 상세 `results/probes/p49.md`)
+- 상태: 18:20 KST 시작. gs15 GPU 4·7에서 KV 48칸 stride 1(32창 × 4묶음) 진행 중, GPU 0·1·2·5는 p48 정확도가 끝나는 19:10 KST 뒤 상태 폭 2·4 stride 1 칸을 이어받음. 모든 후속 단계(표 → Spearman → DP S72/S82/S93 → 전체 plan s1/s128 → 정확도 seed 6–9)는 `code/p49b.sh`가 자동으로 이어 감(run id `E-0128-p49`).
+- 측정: stride 1 한 칸 ≈ 140 s(stride 128의 약 14배), 전체 상태 표 481칸 ≈ 18.7 GPU-h > 한도 10 → **상태는 폭 2·4만 stride 1**, 폭 6/8/16은 stride 128 × 폭 4 비율. 합계 단위 칸 약 239 ≈ 9.3 GPU-h; 정확도 3–4 job 약 4–5 GPU-h → 약 14 GPU-h(한도 16).
