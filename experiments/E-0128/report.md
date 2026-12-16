@@ -1002,3 +1002,9 @@ W16 학생, sub40 비용 trace 40개, bf16 teacher, 전체 trace 평균 JSD(×1e
 - 합산성(whole − U_base / 단위 비용 합): stride 128 0.61–0.76(과대 예측), stride 1 1.06–1.46(과소 예측); plan마다 달라 상수 환산 안 됨.
 - 정확도 seed 6–9(480행 job 1개씩): AQ82s 78.1, AQJ72s 69.8, AQJ82s 80.8, AQJ93s 76.0; 기준 DG82 78.5, JW82 77.7, DW82 74.4, G82 73.8, D93 79.2, JG72 76.9. AQ82s − DG82 −0.4 ± 1.6; AQJ82s − DG82 +2.3 ± 1.6, − DW82 +6.5 ± 1.5, − AQ82s +2.7 ± 1.7; **AQJ72s − JG72 −7.1 ± 1.75**; AQJ93s − D93 −3.1 ± 1.9. cap-hit 15.6–26.5 %(p44/p46 40–47 %).
 - 결론: p44/p46 붕괴는 4창 표본 크기 때문이었고 128창에서 사라짐. joint DP는 82 MB에서 비김–약한 우위(1.4 SE), 72 MB에서 −4 SE로 짐 → D1 후보 규칙으로는 72 MB 실패. 한계: arm당 1 job(τ ≈ 3.6 pt), KV-only / state-only 합산성은 미측정, stride 1은 32창 단위로만 실행됨(128 요청 stride 1은 fq125 decode 경로 device assert).
+
+## probe p48 — 72 MB(와 93 MB)에서 한 점수 joint plan이 지는 이유: KV와 상태 분리, KV 3비트 하한 (2026-12-16, 상태: **running**; 상세 `results/probes/p48.md`)
+- **상태: `running`** — 전체 plan JSD(stride 128, 1)는 끝났고, 정확도 4칸(seed 6–9)이 gs15 GPU 0·1·2·5에서 도는 중입니다(run id `E-0128-P48X72kv`, `P48X72st`, `P48A72f3`, `P48A93f3`; 종료 예상 ≈ 19:10 KST). 정확도 · 2×2 결론은 아직 없음. 분석 명령: `code/ana_p48.py`(p48.md 끝 참고).
+- 전체 JSD(×1e-4, − U_base): JG72 35.2/48.1, D93 13.1/13.4, G82 14.8/34.8, DW82 14.5/31.1 (stride 128/1); X72kv 36.4/51.8, X72st 34.7/48.4. 짝 차이: KV plan 교체(X72kv − JG72) +1.2 ± 0.65 / **+3.6 ± 0.60**, 상태 plan 교체(X72st − JG72) −0.5 ± 0.3 / +0.3 ± 0.4 → JSD상 72 MB 손실은 KV plan 쪽.
+- 9 arm 정확도 대 (−전체 JSD): stride 128 Spearman +0.45 / Kendall +0.33, stride 1 +0.72 / +0.61. stride 128이 어긋나는 arm: AQJ93s, AQJ82s, JG72.
+- KV ≥ 3 하한: **JG72 측정 peak 70.46 MB에서는 불가능**(KV 전부 폭 3 + 상태 전부 2비트가 ledger 78.85 MB). A72f3는 ledger 80.0(D93 길이 측정 78.1 MB)로 대체 — 같은 예산 비교가 아님. A93f3는 ledger 93.33(측정 91.2 MB), 93 MB에서는 AQJ93s도 이미 폭 2 KV가 0개라 하한이 제약이 아님.
