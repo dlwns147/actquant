@@ -23,3 +23,9 @@ like the deployed cost (rho >= 0.8 with SE) -> state 2-4 bit costs usable inside
 Limit to state: decay windows 1/(1-gamma) longer than D are not covered; report the share of heads with 1/(1-gamma) > D.
 GPUs: gs15 free GPUs (< 100 MiB twice 40 s apart; never 3, 6) or shared Slurm (model /SSD/huggingface/Qwen/Qwen3.5-4B).
 Rules: no filesystem-wide grep/find; never sacct, pkill -f, pgrep -f; never read HF_TOKEN.
+
+## Continuation (PI, 12-17 02:3x)
+First pass: calls/exec_p61_try1.jsonl. Worker p61w1 (Slurm 1816507, n98) FAILED: its .out says "step smoke failed rc 1"
+after ~3 min; p61hf (1816506) and p61w2 (1816508) state unknown to me. Read the job's own log, find and fix the cause,
+make failures print the last 40 log lines into the .out, re-smoke, relaunch the workers (Slurm or free gs15 GPUs,
+never 3, 6), jobs lines, end. If p57 (calib157, model-sampled-label gradients) is done, use it for (b).
