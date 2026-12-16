@@ -620,3 +620,19 @@
 {"run_id": "E-0128-p47A", "exp": "E-0128", "event": "end", "status": "done", "t": 1797417954, "by": "PI 19:4x", "note": "closed: no process on gs15 (only p50 workers run); results already read in observations/probe notes"}
 {"run_id": "E-0128-p47S1", "exp": "E-0128", "event": "end", "status": "done", "t": 1797417954, "by": "PI 19:4x", "note": "closed: no process on gs15 (only p50 workers run); results already read in observations/probe notes"}
 {"run_id": "E-0128-p50S10", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797417966, "where": "gs15 GPUs 1 (P50DG12s10), 7 (P50G12s10)", "eta": "2026-12-16T21:00", "end_file": "/SSD/actquant_rloop/E-0132/claims12/P50G12s10", "note": "PI idle fill: 12 MB state DG vs G seeds 10-13 (seeds 6-9 +1.7±1.8)"}
+{"run_id": "E-0128-p51-pilot", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797418199, "where": "gs15 GPU 4 (code/p51u.sh)", "eta": "2026-12-16T20:14", "note": "p51 pilot: layer0 group0 8 heads x w{2,4,6,8,16} + U_base; repeats after"}
+{"run_id": "E-0128-p51c1", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797418738, "where": "Slurm RTXPro6000 aqrl_E0128_p51c1", "eta": "queue-dependent; ~1.5 h after start", "note": "p51 full head cells shards h00-h23"}
+{"run_id": "E-0128-p51c2", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797418738, "where": "Slurm RTXPro6000 aqrl_E0128_p51c2", "eta": "queue-dependent; ~1.5 h after start", "note": "p51 full head cells shards h00-h23"}
+{"run_id": "E-0128-p51c3", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797418738, "where": "Slurm RTXPro6000 aqrl_E0128_p51c3", "eta": "queue-dependent; ~1.5 h after start", "note": "p51 full head cells shards h00-h23"}
+{"run_id": "E-0128-p51c4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797418738, "where": "Slurm RTXPro6000 aqrl_E0128_p51c4", "eta": "queue-dependent; ~1.5 h after start", "note": "p51 full head cells shards h00-h23"}
+{"run_id": "E-0128-p51g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797418738, "where": "gs15 GPU 4 (p51w.sh 4 24 47)", "eta": "2026-12-16T22:30", "note": "p51 full head cells shards h24-h47"}
+{"run_id": "E-0128-p51gw", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797419456, "where": "gs15 GPUs 0,1,2,5,7 waiters (code/p51wait.sh; start when < 100 MiB twice)", "eta": "2026-12-16T23:00", "note": "p51 head cells shards h24-h47 as GPUs free"}
+{"run_id": "E-0128-p51c1", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1812546"}
+{"run_id": "E-0128-p51c1", "event": "end", "status": "failed", "rc": 1, "start": 1797419568, "end": 1797419585, "slurm": "1812546"}
+{"run_id": "E-0128-p51c2", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1812547"}
+{"run_id": "E-0128-p51c2", "event": "end", "status": "failed", "rc": 1, "start": 1797419587, "end": 1797419600, "slurm": "1812547"}
+{"run_id": "E-0128-p51c3", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1812548"}
+{"run_id": "E-0128-p51c3", "event": "end", "status": "failed", "rc": 1, "start": 1797419601, "end": 1797419613, "slurm": "1812548"}
+{"run_id": "E-0128-p51c4", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1812549"}
+{"run_id": "E-0128-p51c4", "event": "end", "status": "failed", "rc": 1, "start": 1797419614, "end": 1797419626, "slurm": "1812549"}
+{"run_id": "E-0128-p51wall", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797420619, "where": "gs15 GPUs 0,1,2,4,5,7 (code/p51wall.sh, waits for a free GPU)", "eta": "2026-12-16T23:30", "note": "PI: Slurm p51c1-c4 exited rc=1 in 17 s (cd /SSD fails off gs15: assets only on gs15); gs15 workers now take all 48 shards"}
