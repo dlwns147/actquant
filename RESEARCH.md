@@ -14,6 +14,7 @@ Updated: 2026-12-16 19:2x KST (previous: archive/RESEARCH.pre1216_1920.md)
   - KV score (p33): JSD KV plan ties uniform K3; Eq. 8 KV plan -6.5±2.0. Raw-gradient joint (p28) collapses; alpha-scaled joint (J72) rests on an uncalibrated alpha.
   - User rules: G-38 differs/same on every comparison; G-42 causes deprioritised; G-44 never propose stride-1 measurement.
 - Running: p51 head-level w2-JSD state costs (48 shards; gs15 GPUs 0,1,2,4,5,7 via p51wall.sh + Slurm RTXPro6000 p51d1-4; ETA ~23:30) -> AH82s / AHJ82s accuracy.
+- Next (after p51): menu test at 9.09 MB state, K3 KV, seeds 6-9 (user 21:0x 'why mix 6/8/16?'): DG82 (menu 2-32) vs same DP with menu {2,4,8} vs uniform 4-bit state (8.3 MB) + bytes to KV; one factor each.
 - Next: p50 -> state-contest curve; then the 72/93 MB joint failure: state units under-priced at 72 MB too (X72st) -> candidate fixes within stride 128: per-budget recalibration of the KV:state exchange, or a joint plan constrained near the best single split; test vs JG72 / D93 at matched measured peak.
 - To raise with the user: `deliverable: math` + CHARTER Component structure draft await confirmation.
 - Open decisions: DEC-1216-b, -c, -d.
