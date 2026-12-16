@@ -11,6 +11,9 @@
   equal measured runtime memory over the best static KV x state cell and the strongest published KV / state methods (KIVI g128, GGA+PW,
   PM-KVQ) on the Suite v1 long-output bench, no loss on long input — missing: the method (the E-0108 grid shows the best cell changes with
   output length: K3S5 below 8K, R at 8-16K) and its test — in progress.
+  (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
+  derived, reviewed as a proof, with measurements only resolving its assumptions — `deliverable: math` for that part
+  pending the user's confirmation.
 - D2 (G-31 a): dynamic KV allocation / quantization on a dense model — acceptance: same rule on dense — missing: everything — open (paused by
   D-089 scope).
 - D3 (D-087): a packed engine that measures the runtime memory of every D1 arm at serving throughput — acceptance: codec oracle pass and

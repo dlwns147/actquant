@@ -1,0 +1,4 @@
+codex=literature claude=observations | areas: hybrid KV x recurrent-state mixed-precision cost models (second-order loss, per-token re-rounding of the state, error accumulation, KV vs state commensurable costs)
+WARN: no scouts/261216-1019-SkeA/areas.md (frontier row behind each area)
+WARN: no '- Families:' line in scouts/261216-1019-SkeA/areas.md: a method batch first lists up to three standard recipe families with their measured rows (PROCESS.md 'Standard families first')
+WARN: observations.md copied unordered (the PI did not prepare scouts/261216-1019-SkeA/observations.md)
