@@ -33,7 +33,9 @@ from triton.language.extra import libdevice
 M_PW = 8
 STATS = dict(dec_launch=0, pre_launch=0, layers_c=0, heads_c=0, heads_16=0, heads_32=0)
 S = dict(plan=None, lay={}, q={}, cur=None, nw=int(os.environ.get('E125_NW', '8')), fast=os.environ.get('E125_FAST', '1') == '1',
-         fused=os.environ.get('E125_FUSED', '1') == '1')
+         fused=os.environ.get('E125_FUSED', '1') == '1', ls=int(os.environ.get('E132_LS', '0')), cnt={})
+# E-0132 late switch (K3-LS20): state after t processed tokens is fp32 (vLLM native) while t < LS and S-plan fake-quant (GGA + PW) once t >= LS.
+# per (layer, state slot) token counter; crossing rows: native decode step, then MODE 0 encode (queue empty); later rows: fused decode.
 
 
 @triton.jit
@@ -286,7 +288,22 @@ def _queue(j, ssm):
     return Q
 
 
-def apply_prefill(ssm, idx, j):
+def _cnt(j, ssm):
+    c = S['cnt'].get(j)
+    if c is None or c.shape[0] != ssm.shape[0]:
+        c = torch.zeros(ssm.shape[0], dtype=torch.int64, device=ssm.device); S['cnt'][j] = c
+    return c
+
+
+def apply_prefill(ssm, idx, j, lens=None):
+    if S['ls'] > 0:
+        c = _cnt(j, ssm); ok = idx > 0
+        c[torch.where(ok, idx.long(), 0)] = torch.where(ok, lens.long(), c[0])      # slot 0 = scratch
+        idx = torch.where(lens.long() >= S['ls'], idx, torch.zeros_like(idx))
+    apply_prefill_raw(ssm, idx, j)
+
+
+def apply_prefill_raw(ssm, idx, j):
     L = _layer(j, ssm.device)
     if L['HC'] == 0 or idx.numel() == 0: return
     NS, H, V, K = ssm.shape; assert ssm.stride(3) == 1 and ssm.stride(2) == K and ssm.dtype == torch.float32
@@ -338,6 +355,20 @@ def install(plan_path):
     def fsg(A_log, a, b, dt_bias, q, k, v, initial_state=None, inplace_final_state=True, cu_seqlens=None, ssm_state_indices=None,
             num_accepted_tokens=None, use_qk_l2norm_in_kernel=False, beta_scale=1.0, **kw):
         j = S['cur']
+        if S['ls'] > 0 and j is not None and num_accepted_tokens is None:
+            assert S['fused'] and use_qk_l2norm_in_kernel and float(beta_scale) == 1.0 and q.shape[0] == 1 and inplace_final_state
+            N = q.shape[1]; idx = ssm_state_indices[:N]; c = _cnt(j, initial_state); cn = c[idx.long().clamp_min(0)] + 1   # tokens processed after this step
+            z = torch.zeros_like(idx)
+            nat = cn <= S['ls']; fus = ~nat
+            r = ofs(A_log=A_log, a=a, b=b, dt_bias=dt_bias, q=q, k=k, v=v, initial_state=initial_state, inplace_final_state=inplace_final_state,
+                    cu_seqlens=cu_seqlens, ssm_state_indices=torch.where(nat, idx, z) if ssm_state_indices.dim() == 1 else None,
+                    num_accepted_tokens=num_accepted_tokens, use_qk_l2norm_in_kernel=use_qk_l2norm_in_kernel, beta_scale=beta_scale, **kw)
+            of = fused_decode(initial_state, torch.where(fus, idx, z), j, A_log, a, b, dt_bias, q[0], k[0], v[0])
+            o = torch.where(fus[None, :, None, None], of, r[0])
+            xi = torch.where(cn == S['ls'], idx, z)
+            apply_prefill_raw(initial_state, xi, j)
+            c[idx.long().clamp_min(0)] += 1
+            return o, r[1]
         if S['fused'] and j is not None and num_accepted_tokens is None:
             assert use_qk_l2norm_in_kernel and float(beta_scale) == 1.0 and q.shape[0] == 1 and inplace_final_state, (use_qk_l2norm_in_kernel, beta_scale, q.shape)
             N = q.shape[1]
@@ -365,7 +396,7 @@ def install(plan_path):
         try: r = ofc(self, mixed_qkv, b, a, core_attn_out)
         finally: S['cur'] = None
         if md.num_prefills > 0:
-            apply_prefill(self.kv_cache[1], md.prefill_state_indices, j)
+            apply_prefill(self.kv_cache[1], md.prefill_state_indices, j, (md.prefill_query_start_loc[1:] - md.prefill_query_start_loc[:-1]) if S['ls'] > 0 else None)
         return r
     C._forward_core = core; C._e125 = True
     print(f'[fq125] in-place state fake quant: plan {plan_path} {STATS} num_warps {S["nw"]} fast {S["fast"]} fused {S["fused"]}', flush=True)
