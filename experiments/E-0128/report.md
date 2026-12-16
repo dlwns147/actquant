@@ -1046,6 +1046,9 @@ Jobs P56GB7, P56GC7, P56GB9, P56GC9 (K3 KV, seeds 6-9, p52acc.sh) via detached w
 ### p57 재시작 (12-17)
 Slurm 1816087 실패 원인: 로그는 `logs/E-0128-p57calib.log`에 있었고(slurm .out에는 안 나옴), `--model /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B`가 Slurm 컨테이너에 없어 tokenizer 로드가 `ValueError`로 죽었다(코드 버그 아님). 모델 경로를 컨테이너에 마운트된 `/SSD/huggingface/Qwen/Qwen3.5-4B`로 바꾸고, 같은 job 안에서 1 trace smoke(n=1, K=2) 후 본 실행(32 trace)이 이어지게 했으며 종료 시 로그 끝 40줄을 slurm .out에 출력한다. 새 job 1816271 (대기). 가중치가 gs15 사본과 동일한지는 해시로 확인하지 않았다.
 
+### p57 결과 (12-17, CPU 분석; 상세 `results/probes/p57.md`, `results/p57/ana.json`)
+96그룹 순위: Eq. 8 vs pseudo-label 좌표합/방향곱 Spearman 0.990–0.993 (SE ≈ 0.002), 모든 폭. 비율 (b2)/(a): median ≈ 0.49–0.50, 폭 간 공통(spread 1.02) 그러나 그룹 간 IQR/median ≈ 0.73(비용 큰 그룹일수록 작음, ρ ≈ −0.7). 총합 비율 0.10–0.13. A5: 순위용 Eq. 8 사용 가능, 절대 크기/그룹 간 가중은 그룹별 보정 필요. 라벨 효과(≈1/2)가 지배, 방향곱 vs 좌표합 효과는 작음(c/a≈1). 정규화: Fisher 보정으로 ×272 격차 중 약 ×8–9 설명(1/8 기준), ×28–34 잔존. 4항 KV는 dL/dK,dV 미노출로 생략.
+
 ## p59 — GGA+PW 논문(arXiv:2610.39931) 정확도 재현 (12-17, 진행 중)
 측정값 없음. 논문 프로토콜 표·비용 추정(34M 토큰, 30 GPU-h 안에 들려면 ≥315 tok/s/GPU)은 `results/probes/p59.md`. 논문 발췌 `knowledge/literature/2610.39931.md`. smoke 잡 Slurm 1816503(arm G)·1816504(arm FP) 대기 중. 논문과 다른 점: 프롬프트 문구·seed·반복 탐지·엔진(vLLM)·GGA 계획(우리 Eq. 8 포트).
 
