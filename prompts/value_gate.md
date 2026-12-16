@@ -68,7 +68,9 @@ nothing by itself.
    incremental. A value reason that an account is held by nobody cites who holds the
    alternative.
 4. **Can the test decide.** Eligible independent units and attainable precision (paired or clustered uncertainty,
-   every arm charged to the cap); for a method, that its assumptions and derivation support a new way past a named
+   every arm charged to the cap; for a component the charter marks `deliverable: math`: can the proposition be proved
+   under assumptions plausible here, and does it change the named decision; `design` is then the proof plan and its
+   assumption checks, and no contrast is needed); for a method, that its assumptions and derivation support a new way past a named
    limit and that the matched-cost contest separates the choices; for a causal claim, that the rival's prediction
    differs on the same units by more than the noise. A design that tries to attribute a cause through one outcome
    score usually lets the rival satisfy WIN too: say so, and say which form would decide (a method comparison at

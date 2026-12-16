@@ -18,11 +18,13 @@ One line = one claim.
 - `title`: at most ~8 words, used as the label in graphs, boards and tables (the statement is the full claim).
 - `kind`: observation | problem | hypothesis | solution | fact | question
 - `status`: open | observed | hypothesized | supported | refuted | parked | killed
-- `evidence[].type`: experiment (ref = E-id) | citation (ref = id in refs.jsonl) | log (ref = path) | reasoning
+- `evidence[].type`: experiment (ref = E-id) | citation (ref = id in refs.jsonl) | derivation (ref = id in derivations.jsonl) | log (ref = path) | reasoning
 - **Rule (the PI's close checklist):** to become `supported`/`refuted`, at least one evidence item must be
   - `experiment` whose last `experiments/<E>/audit_N.md` says `pass: true` (legacy experiments: `audit.json`), and the
     evidence supports this claim in this direction, or
   - `citation` with `verified: true` in `literature/refs.jsonl`.
+  - `derivation` whose last proof review in `process/derivations/<id>/` says `verdict: valid`; the claim is then
+    supported under that derivation's assumptions, in the scope where none is marked violated.
   **Agreement between the two models is not evidence.**
 
 ## graveyard.jsonl — killed / parked ideas

@@ -153,3 +153,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 12-15 14:3x kit 1e47c3f -> a0deb65: PROCESS.md, scripts/watch.py (findings digest for outside readers).
 - 12-15 15:3x kit a0deb65 -> 5fc83ee: prompts/launch_check.md (baseline brief lock line).
 - 12-15 16:3x kit 5fc83ee -> c056e49: scripts/watch.py (job-written end lines wake the PI).
+- 2026-12-16: kit bb03733 -> b383fd3 (c05cd63 fewer PI calls per wake / probe brief lines `Already measured:` and `Plan:`; 014b692 derivation route for `deliverable: math` components). Copied PROCESS.md, watch.py, kit.sh, prompts (derivation, proof_review, scout, scout_stage2, value_gate, result_reading), templates/knowledge/SCHEMA.md, CLAUDE.md PI + Resume sections. Charter `deliverable:` fields and `Idle lanes:` unchanged pending the user's confirmation.

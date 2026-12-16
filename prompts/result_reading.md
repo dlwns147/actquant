@@ -22,6 +22,9 @@ Answer, for the results together:
 - **how_sure**: development or untouched units, runs and seeds, audited or not.
 - **answers_request**: does it answer the question the charter or a directive asks, or a narrower one? Quote the
   directive when the design narrows or fixes what the user asked to vary.
+- **derivation**: when a brief names `Resolves: <derivation id> A<k> | constant`, say whether the result shows that
+  assumption holds or is violated, and in what scope; a violated assumption narrows the derivation's scope, it does not
+  show the derivation wrong.
 - **next**: the one measurement that would most change the decision now, and what each of its outcomes would mean;
   never more seeds or units of a comparison that already ran.
 

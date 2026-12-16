@@ -125,6 +125,18 @@ cxlr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'impo
 # with the brief's `Executor: opus — <reason>` line (else sonnet); haiku means sonnet at effort low.
 # It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns
 # at once; when the machine is busy the call waits for a slot in the background (its .err says so).
+# 12-16 (user: cut spend by call counts): 73 of 344 probes in 48 h were lettered re-runs and two experiments ran
+# 30-probe chains. A later probe of an experiment names what the earlier ones measured; from the fifth on it also
+# carries a Plan line and the experiment has a Result reading. Briefs written before PROBE_SINCE do not count.
+PROBE_SINCE="2026-12-16 09:30 +0900"
+probe_check() { local D=$1 B=$1/calls/exec_$2.PROMPT.md n
+  [ -f "$B" ] || return 0
+  n=$(find "$D/calls" -maxdepth 1 -name 'exec_p*.PROMPT.md' ! -name "exec_$2.PROMPT.md" -newermt "$PROBE_SINCE" 2>/dev/null | wc -l)
+  if [ "$n" -ge 1 ] && ! grep -qE '^\W*Already measured:' "$B"; then
+    echo "ex: probe $2 of ${D##*/} refused: an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>' (PROCESS.md 'Step 3: Probe')" >&2; return 1; fi
+  if [ "$n" -ge 4 ] && { ! grep -qE '^\W*Plan:' "$B" || ! ls -d "process/readings/${D##*/}-"* >/dev/null 2>&1; }; then
+    echo "ex: probe $2 of ${D##*/} refused: probe 5+ of one experiment needs its Result reading (process/readings/${D##*/}-*) and a 'Plan:' line (the facts still open, one call for all, what each answer changes)" >&2; return 1; fi
+  return 0; }
 ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   [ "$M" = haiku ] && M=sonnet && X=low          # no-code calls: Sonnet at low effort (user 12-12: not Haiku)
   # Opus only with the brief's reason line (PROCESS step 5: `untestable:` new code no test can check, or the same failure twice /
@@ -132,7 +144,7 @@ ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   if [ "$M" = opus ] && ! grep -qiE '^\W*Executor: *opus *[—-]+ *(untestable:|same failure|audit finding)' "$D/calls/exec_$2.PROMPT.md" 2>/dev/null; then
     echo "ex: no 'Executor: opus — untestable: <why no test can check it> | same failure ... | audit finding ...' line in the brief: running sonnet (code a test checks is the Sonnet tier)" >&2; M=sonnet; fi
   [ "$M" = opus ] && case "$X" in low|medium) ;; *) echo "ex: opus at effort '$X' refused: a top model runs at medium at most (PROCESS.md \"Effort cap\"): running medium" >&2; X=medium;; esac
-  case "$2" in p[0-9]*) ;; *) python3 "$(dirname "$SLOTS")/packet.py" --lock-ok "$D" || return 1;; esac   # runs need a passed lock
+  case "$2" in p[0-9]*) probe_check "$D" "$2" || return 1;; *) python3 "$(dirname "$SLOTS")/packet.py" --lock-ok "$D" || return 1;; esac   # runs need a passed lock
   case "$CLAUDE" in */*) ;; ?*) CLAUDE=$(command -v "$CLAUDE" || echo "$CLAUDE");; esac
   [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }
   : > "$D/calls/exec_$2.jsonl"

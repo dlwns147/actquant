@@ -54,7 +54,9 @@ recipe or stated deviations, its tuning and calibration allowance, matched cost)
 its own setting (reproduce the closest published row within a tolerance first), or it fails in a setting practitioners
 actually use that the paper did not test (cite why the setting matters), or an intervention separates the rival
 explanations on fresh units. First check that an existing remedy, an implementation fix or a simple control does not
-remove the deficit; otherwise it is a local engineering issue, not a gap. A theory goal the charter sets keeps its route (prediction before method).
+remove the deficit; otherwise it is a local engineering issue, not a gap. A theory goal the charter sets keeps its route (prediction before method). For a component the charter marks
+`deliverable: math`, the candidate is a statement to prove: the model, the proposition, its assumptions and a proof
+sketch; measurements appear only as checks of named assumptions or constants, never as the test of the candidate.
 
 **Build goals.** When the charter goal or the user's direction is to build something (a model, a method, an
 optimizer, a system), seek a design that addresses a named limit: its equation or algorithm, the principle it

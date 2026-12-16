@@ -84,7 +84,7 @@ gaps:
   hypothesis: "the mechanism and its quantitative prediction; for a build goal the equation or algorithm, its derivation or principle, assumptions and the prediction that differs from the incumbent"
   rival: "the strongest matched-cost published or simplest account, its different prediction on the same units and endpoint, and one outcome possible under it that your WIN excludes (for a method: the strongest eligible alternative at matched cost and the outcome that selects it)"
   estimand: "the one quantity the PoC estimates"
-  poc: "units (eligible count), arms, scorer, precision at that size, GPU-hours, wall clock (within the charter's Cycle: the smallest decisive slice first)"
+  poc: "(a `deliverable: math` component: the proof plan and the assumption / constant checks instead) units (eligible count), arms, scorer, precision at that size, GPU-hours, wall clock (within the charter's Cycle: the smallest decisive slice first)"
   win_kill: "the contest only: thresholds, their basis, and the exact choice that differs after WIN versus KILL (if the decisive comparison is deferred to a later test, why this one must come first)"
   secondary: "mechanism / cause reads measured alongside; never needed for WIN"
   arithmetic: "cost (resource units as the charter defines them) of each arm and the paired precision on the proposed units; every borrowed effect size labelled with its source intervention and population"

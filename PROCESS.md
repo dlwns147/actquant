@@ -41,6 +41,7 @@ Grep `^##` for this map. Sections and what they cover:
   - Step 1: Value gate
   - Step 1: Apply the gate verdicts
   - Step 1: First test and PARK
+  - Step 1: Derivation (math components)
   - Step 1: Repair and re-gate
   - Step 1: Record dispositions and adopted claims
   - Step 1: Continuations
@@ -99,6 +100,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Prereg author | the model whose scout proposed the candidate; otherwise Codex for odd E numbers, Claude for even (step 2) | Codex gpt-6.2-sol / medium; Claude = the PI | the claim, gate lines, records | `experiments/E/prereg.md` (saved by the PI) |
 | Reviewer, fix check | the model that did not author the prereg, read-only | Codex: sol medium (`cxm`), fix check sol low (`cxl`); Claude: Sonnet (`cls`) | a review packet | `experiments/E/review_N.md`, `fixcheck_N.md` |
 | Result reader | `codex exec`, read-only, blind to the PI's notes ("Result reading") | gpt-6.3-astra / medium (`cx`) | the result, its brief, earlier probes, charter, directives | `process/readings/<E>-<pN>/reading.md` |
+| Derivation author, proof reviewer | the model whose scout proposed it (PI / user: Codex), the other model reviews; read-only | Codex gpt-6.3-astra / medium (`cx`, revisions `cxr`); Claude Opus / medium (`cl`, `clr`) | a derivation packet ("Step 1: Derivation") | `process/derivations/<id>/derivation.md`, `review_N.md` |
 | Executor | `claude -p`, a fresh call per brief | three tiers (step 5); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium (`cx`) for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed at the same commit (other setting), other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
@@ -275,11 +277,12 @@ state).
   - a lane of ours stays idle (10 min), or an executor releases lanes while it still runs (`release` line);
   - the wait time ends ("wait ended, no event": the GPU checker and a re-arm, not the hourly check, which only its
     scheduled prompt starts).
-  Events close together wake once: 2 min after the first, or up to 10 min while every event so far is an ended call
-  (a failure, run end, stall or idle lane keeps 2 min). kit.json `"watch"` changes the minutes (`gather_s`,
-  `calm_gather_s`). Under the WAKE lines it prints the end of each ended call's answer and the lanes the probe reports
-  now.
-- An end or stall that already holds when the wait starts wakes at once: handle it, or pass `--ok "<text>"` (a piece
+  Events close together wake once: 2 min after the first, or up to 10 min while every event so far is an ended call,
+  15 min while another call of the same experiment or batch still runs (a failure, run end, stall or idle lane keeps
+  2 min). kit.json `"watch"` changes the minutes (`gather_s`, `calm_gather_s`, `sibling_gather_s`). Under the WAKE
+  lines it prints the end of each ended call's answer, the lanes the probe reports now and RESEARCH.md Now.
+- A call that ended while you were still in your turn starts that gathering (it shares the next wake). Any other end,
+  stall or away notice that already holds when the wait starts wakes at once: handle it, or pass `--ok "<text>"` (a piece
   of the printed line, never a blanket word such as `idle`) once its reason is in Now. An explained idle or stall stays
   `--ok` until the dependency Now names for it changes.
 - **Backstops.** The hourly check is one recurring scheduled job of the session, created at every session start with
@@ -290,13 +293,15 @@ state).
   interactive turn arms one.
 
 ### On every wake
-1. Read the hook / RESEARCH.md Now. What to read: a continuing session's ordinary wake reads only Now, the WAKE lines
-   and the facts printed under them (each ended call's answer end, the lanes now); fetch only what they leave open
-   (a report's verdict lines, a probe file), all in one Bash call; the full Resume is for
+1. **Three model calls for an ordinary wake** (each call re-reads the whole context; 12-16: 7.4 per wake, 60% of PI
+   spend in wakes): (a) read the wake output: the WAKE lines and the facts under them (each ended call's answer end,
+   the lanes now, Now), with whatever they leave open (a report's verdict lines, a probe file) in the same Bash call;
+   (b) decide, then send in one message, as parallel tool calls, every record write, start, `--lanes` and the re-arm;
+   (c) act on what `--lanes` showed, or end. Take more calls only for what (a) showed is missing. the full Resume is for
    a session start, a compaction or missing state. A wake whose conditions are all already explained in Now (`--ok`),
    with nothing else changed, is one short turn: the GPU checker, re-arm, end; no re-reading of records.
 2. **Run the GPU checker**: `python3 scripts/watch.py --lanes`, its idle / busy line in Now (idle lanes first),
-   once per wake, before re-arming (the wake's own "lanes now" line serves until then; with that line missing, run it
+   once per wake, with the re-arm (the wake's own "lanes now" line serves until then; with that line missing, run it
    first too). A project with GPUs and no probe (`NO GPU PROBE`)
    writes process/site_status.<site>.sh (or process/site_status.sh) before anything else; "no idle lane" is never assumed without this output.
 3. **Handle in this wake**, never at a later check, what the wake is about when it is a failure, a stall, a freed lane
@@ -428,6 +433,9 @@ fill it from the ready buffer; it is never kept or `--ok`ed for the executor tha
   Its end comes from the queue (squeue / sacct), not from the log.
 
 **Eligibility.** An idle lane is never an accepted state, and filling it never means filler.
+- **Idle lanes: report.** A charter whose `- Idle lanes:` line (section 4) says `report` (a project whose components
+  are mostly `deliverable: math`) keeps idle lanes as a Now line: watch.py does not wake on them, and no batch, First
+  test or probe starts because a lane is idle; the rest of this section applies to its experiments. Default `fill`.
 - "Keep the GPUs busy" (from the user or this rule) asks for **more important questions taken through the process**
   (scouts, value gate, prereg, review) to their first tests; never runs picked because they fit the lane (sweeps,
   extra settings, re-measurements, more seeds or units of a test that ran, tooling or measurement fixes with no claim
@@ -755,6 +763,7 @@ verdict, no overrides). "Valuable" = both gates rate the question strong or mode
 |---|---|
 | `repair: settled` (cited evidence answers it, or a cited bound shows it unresolvable under every permitted design), or `dropped` by the author | not adopted, at once |
 | valuable, verdict PASS / MERGE / PARK with its `missing` fact | **Adopt** (verdicts below; zero adoptions in a batch is normal) |
+| valuable, for a component the charter marks `deliverable: math` | **Derivation** ("Step 1: Derivation"), no First test |
 | valuable, and every remaining objection is about the test (a rival that can satisfy WIN, a comparator, precision, cost, a design defect) | **First test** ("First test and PARK"), no repair round |
 | one gate strong / moderate, the other incremental or superficial | **Value split**: both threads re-gate with value_gate_revise.md and the other gate's deciding citation in `objections.md`; a shown duplicate or a decision no outcome changes retires it, a decision left open makes it valuable and the rows above apply |
 | anything else (both incremental or superficial, a REJECT of the question) | **Repair** ("Repair and re-gate"), then the re-gate's answer goes through this table again; still not adoptable -> not adopted, the open question recorded |
@@ -800,6 +809,32 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
 - A later prereg that rests on an unchecked feasibility number lists it under `Premises`, and its review checks how
   it was produced. A feasibility number is relied on only after its audit (step 7); a First test or exploratory
   probe reaches a claim only through a confirmatory experiment on untouched units.
+
+### Step 1: Derivation (math components)
+For a component the charter marks `deliverable: math` (user 12-16: a project asked to work mathematically kept turning
+each derivation into a probe and retiring it when an archived number disagreed). The result is a reviewed derivation;
+measurements serve it and never close it.
+- **Start**: a valuable gate result on such a component ("Apply the gate verdicts"), or a derivation the user or the PI
+  asks for (it still passes the value gate as a PI candidate). The gates' `design` line is the proof plan.
+- **Packet** `P=process/derivations/<id>`: `task.md` (the question, the gate lines, the decision it serves), CHARTER.md,
+  `directives.md` (`python3 scripts/directives.py all`), `earlier/` (earlier derivations of the component and their
+  reviews), `facts/` (measured facts with criterion, units, scope); `sed "s/{id}/<id>/g" prompts/derivation.md >
+  $P/PROMPT.md`; author `cx` (Codex) or `cl` (Claude) to `$P/derivation.md`; save its block.
+- **Proof review** by the other model, fresh: `$P/review_N/` with the same files plus `derivation.md`,
+  `prompts/proof_review.md` as PROMPT.md, `cl` or `cx` to `$P/review_N.md`. `gap` -> the author revises in its thread
+  (`cxr` / `clr`, `rev_N/` holding the review), then review again; at most three rounds, then the open step goes to
+  Now as the component's blocker. `invalid` -> the counterexample is recorded, the author revises the statement or
+  stops. `known` -> cite and stop. `valid` -> recorded.
+- **Record**: `knowledge/derivations.jsonl` `{id, component, claim, file, assumptions:[{id, status: assumed | holds
+  (ref) | violated (ref)}], statement, review, verdict, date}`; the claim cites it as evidence
+  (`{"type":"derivation","ref":"<id>"}`), scoped "under A1..An".
+- **Measurements** only for its `obligations`: a probe or First test brief names `Resolves: <id> A2 | constant c`. A
+  result marks that assumption holds or violated in its scope (its Result reading says which); a violated assumption
+  narrows the statement's scope or starts a new derivation; it never retires a valid proof, and no general claim on the
+  component is stated from a measurement (a measurement is a fact with its criterion, units and scope). The charter's
+  final acceptance test (if it names one) still runs as an experiment.
+- Several derivations of one component may run in parallel (different models, assumptions or routes); the GPU
+  lanes do not set their pace ("Idle lanes: report" in "GPU lanes").
 
 ### Step 1: Repair and re-gate
 - **The author repairs**, not the PI (`keys.md` names the source): one repair per candidate, one more only with new
@@ -958,10 +993,16 @@ tests, exploratory probes).
   settings or methods adds a `Held fixed:` line as in templates/prereg.md).
 - **One probe call carries every open fact** of the experiment: collect what the review, the design and your own
   doubts leave open, and give each fact its follow-up per possible answer ("if fewer than N units, also count ...;
-  if the dtype is X, also measure ..."), so an answer does not need another call. Before another `pN` of the same
-  experiment, name in the brief the new fact and the earlier probe file that does not answer it. No cap on probes:
-  a needed fact is always measured; a chain of one-fact calls is what this avoids (each costs an executor start and
-  a PI wake).
+  if the dtype is X, also measure ..."), so an answer does not need another call. A probe that compares settings or
+  methods runs every arm of the comparison in that one call (the grid, not one arm per call), and checks its own
+  outputs before it returns (empty or constant outputs, an invalid configuration, a missing control arm).
+- Later probes of the same experiment (`ex` checks both, for briefs written since its 12-16 commit):
+  - the brief has `Already measured: <earlier probe files, what each answered, the fact they leave open>`; a re-run
+    of a probe (p3b after p3) says there why the earlier one did not answer;
+  - from the fifth on, the experiment has a Result reading and the brief a `Plan: <the facts still open, all in this
+    call, what each answer changes>` line.
+  No cap on probes: a needed fact is always measured; a chain of one-fact calls is what this avoids (12-16: 73 of
+  344 probes were re-runs, two experiments ran 30-probe chains; each probe costs an executor start and a PI wake).
 - It writes `results/probes/pN.md`; the PI checks the receipt and that file (no file = the probe failed), and starts
   its Result reading (below) before the result moves the plan. The next
   review round (or fix check) starts only with that file in its packet: never resubmit with the measurement promised

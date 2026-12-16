@@ -48,7 +48,7 @@ import sys
 import time
 from pathlib import Path
 
-CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 10, "gather_s": 120, "calm_gather_s": 600}
+CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 10, "gather_s": 120, "calm_gather_s": 600, "sibling_gather_s": 900}
 
 
 def jsonl(p):
@@ -890,6 +890,47 @@ def answer_tail(out: str, n: int = 12, width: int = 1500) -> str:
     return ("(is_error) " if err else "") + txt
 
 
+def idle_lanes_report() -> bool:
+    """CHARTER.md says `- Idle lanes: report`: idle lanes are a Now line, never a wake (PROCESS.md 'GPU lanes')."""
+    try:
+        return bool(re.search(r"^\s*-\s*Idle lanes:\s*report\b", open("CHARTER.md", errors="replace").read(), re.M | re.I))
+    except OSError:
+        return False
+
+
+def group_of(name: str) -> str:
+    """The experiment or batch a call belongs to: E-0001/exec_p3 -> E-0001; scouts/261215-1533-40UV/gate -> the batch."""
+    m = re.search(r"E-\d+|\d{6}-\d{4}-[\w.-]+?(?=/|$)", name)
+    return m.group(0) if m else name
+
+
+def siblings_live(ended_names) -> bool:
+    """True while another tracked call of the same experiment or batch as an ended one still runs here."""
+    groups = {group_of(n) for n in ended_names}
+    try:
+        lines = open("process/calls_running.txt").read().splitlines()
+    except OSError:
+        return False
+    for ln in lines:
+        p = ln.split()
+        if len(p) < 2 or p[1] in ended_names or not pidhost(p[0])[0].isdigit() or not ours(pidhost(p[0])[1]):
+            continue
+        pid = pidhost(p[0])[0]
+        if not ended(pid) and group_of(p[1]) in groups:
+            return True
+    return False
+
+
+def now_section(limit: int = 1500) -> str:
+    """RESEARCH.md's Now section (bounded), printed in a wake so the PI need not read it separately."""
+    try:
+        t = open("RESEARCH.md", errors="replace").read()
+    except OSError:
+        return ""
+    m = re.search(r"^##+ *Now\b.*?(?=^##+ |\Z)", t, re.M | re.S)
+    return (m.group(0).strip()[:limit]) if m else ""
+
+
 def wake_facts(keys_msgs, cur: dict) -> list:
     """Lines printed under the WAKE lines: each ended call's answer end, then the lanes the probe reports now."""
     out = []
@@ -901,7 +942,11 @@ def wake_facts(keys_msgs, cur: dict) -> list:
                 out.append(f"--- {k[9:]} answer (end):\n" + "\n".join("  " + ln for ln in tail.splitlines()))
     idle = [v for k, v in cur.items() if k.startswith("idle:")]
     out.append("--- lanes now: " + ("; ".join(idle[:8]) if idle else "no idle lane reported by the probe"))
-    out.append("(act on these facts; fetch only what is missing; batch independent commands; re-arm)")
+    now = now_section()
+    if now:
+        out.append("--- RESEARCH.md " + now)
+    out.append("(act on these facts; fetch only what is missing; then one message: every record write, start, "
+               "`--lanes` and the re-arm as parallel tool calls)")
     return out
 
 
@@ -952,6 +997,7 @@ def main(argv=None) -> int:
     cfg = {**CFG, **(json.loads(Path("kit.json").read_text()).get("watch", {}) if Path("kit.json").exists() else {})}
     cfg["gather_s"] = float(os.environ.get("KIT_WATCH_GATHER_S", cfg["gather_s"]))   # tests set 0
     cfg["calm_gather_s"] = float(os.environ.get("KIT_WATCH_GATHER_S", cfg["calm_gather_s"]))
+    cfg["sibling_gather_s"] = float(os.environ.get("KIT_WATCH_GATHER_S", cfg["sibling_gather_s"]))
     stamp = lambda: dt.datetime.now().strftime("%H:%M")
     blanket = [s for s in a.ok if s.strip().lower().rstrip(":") in ("idle", "idle lane", "idle lanes", "shared", "gs")]
     if blanket:                                         # 12-14: `--ok idle` silenced every idle lane for hours
@@ -981,11 +1027,15 @@ def main(argv=None) -> int:
     base = settle_ends(base)
     first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k])) for k in base}
     now = [(k, base[k]) for k, v in first.items() if v]
-    if now:
+    if any(not k.startswith("end:call ") for k, _ in now):   # something else wakes now: the ended calls come along
         print("\n".join(f"WAKE {stamp()} {m}" for _, m in now))
         print("\n".join(wake_facts(now, base)))
         return 0
-    seen_idle, got, gather_end, t_first = {}, [], None, None
+    # 12-16: a call that ended while the PI was still in its turn (16% of wakes came < 1.5 min after arming) starts
+    # the calm gather instead of an instant wake, so it shares one wake with the next ends
+    seen_idle, gather_end, t_first = {}, None, None
+    idle_report = idle_lanes_report()
+    got = [(k, base[k]) for k, v in first.items() if v and k.startswith("end:call ")]
     while time.time() < deadline or got:
         time.sleep(max(1, min(a.poll, (gather_end or deadline) - time.time())))
         cur = settle_ends(snapshot(cfg))
@@ -994,6 +1044,8 @@ def main(argv=None) -> int:
             if ok(k, m):
                 continue
             if k.startswith("idle:"):
+                if idle_report:                         # 12-16: CHARTER "Idle lanes: report" (math-first project)
+                    continue
                 seen_idle.setdefault(k, time.time())
                 if time.time() - seen_idle[k] >= cfg["idle_min"] * 60:
                     wake.append((k, f"{m} for {cfg['idle_min']}+ min -> fill it (PROCESS.md idle order)"))
@@ -1006,7 +1058,9 @@ def main(argv=None) -> int:
         if got:                                         # only ended calls so far: gather up to calm_gather_s;
             t_first = t_first or time.time()           # a failure, run end, stall or lane keeps gather_s
             calm = all(k.startswith("end:call ") for k, _ in got)
-            gather_end = min(deadline, t_first + (cfg["calm_gather_s"] if calm else cfg["gather_s"]))
+            sib = calm and siblings_live([k[9:] for k, _ in got])     # 12-16: more calls of the same experiment / batch
+            gather_end = min(deadline, t_first + (cfg["sibling_gather_s"] if sib else cfg["calm_gather_s"] if calm
+                                                  else cfg["gather_s"]))
         if got and time.time() >= gather_end:
             pend = [(k, v) for k, v in cur.items() if k.startswith(("end:", "stall:", "away:")) and v not in [m for _, m in got]
                     and not ok(k, v)]
