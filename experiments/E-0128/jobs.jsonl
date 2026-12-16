@@ -506,3 +506,8 @@
 {"run_id": "E-0128-p27x", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797378426, "where": "gs15 GPU 4 (DG82x s4), 7 (DG82y s5), 2 (JG72x s4,5)", "eta": "2026-12-16T09:40", "note": "PI: seeds 4,5 for the pooled-gradient state plans"}
 {"run_id": "E-0128-p27x", "exp": "E-0128", "event": "end", "status": "done", "t": 1797379466, "note": "6 seeds: DG82 79.3 vs D82 +1.8±1.3, vs DW82 +5.7±1.4; JG72 74.9 vs J72 +3.3±1.5, vs JW72 +7.4±1.7"}
 {"run_id": "E-0128-p27acc", "exp": "E-0128", "event": "end", "status": "done", "t": 1797379466}
+{"run_id": "E-0128-p28kv", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797379820, "where": "gs15 GPU 0", "eta": "2026-12-16T11:00", "note": "p28 KV Eq.8 costs seeds 0,1"}
+{"run_id": "E-0128-p28acc", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797380207, "where": "gs15 GPU 0,1,2,4,7 p12acc workers (shared claims), tags GJ72/82/93 + r", "eta": "2026-12-16T13:30"}
+{"run_id": "E-0128-p28kv", "exp": "E-0128", "event": "end", "status": "done", "t": 1797380254, "note": "KV Eq.8 costs seeds 0,1 + GJ72/82/93 plans built"}
+{"run_id": "E-0128-p26cacc", "exp": "E-0128", "event": "end", "status": "done", "t": 1797380533, "note": "Part A done; ana_p26a run by PI -> results/probes/p26a_tables.md"}
+{"run_id": "E-0128-p26cref4", "exp": "E-0128", "event": "end", "status": "done", "t": 1797380533}

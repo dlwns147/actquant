@@ -848,3 +848,27 @@ finding: 같은 메모리에서 KV:상태 바이트 비의 최선값은 **길이
 - 단계 4(전체 plan JSD, 120 비용 trace, W4 · W16 학생)와 (ii) 학생 생성 trace(plan마다 30개): `code/p26b.sh`(GPU 0, 상태 파일 gs15 `E-0128/logs/p26b.status`).
 
 **남은 일(다음 호출)**: (p26c) acc26 pu_*.jsonl(REF4 포함 12개 TAG 모두 end 줄이 `E-0132/jobs26_gs15.jsonl`에 생긴 뒤)을 가져와 `python3 code/ana_p26a.py <acc26> results/probes/p26_partA.md`(아직 데이터에 돌려 보지 않았음); Part B 칸(`p26/addrB_w4`, `addrB_w16`, `gen_w4`, `gen_w16`)에서 plan 쌍의 trace별 JSD를 길이 구간별로 비교(쌍체 SE); `results/probes/p26.md` 작성. 방법 주장 없음.
+
+## probe p27 — 상태 할당에서 비용 출처와 입도 분리 (2026-12-16)
+
+**상태: `running`** — 정확도 4칸이 gs15 GPU 0에서 순서대로 도는 중입니다(run id `E-0128-p12acc-DG82`, `DG82r`, `JG72`, `JG72r`, 로그 gs15 `E-0132/jobs12_gs15.jsonl`, 종료 예상 ≈ 09:30 KST). 정확도 결과는 아직 없습니다.
+
+- 질문: D82/J72(머리 768개, 기울기 Eq. 8 비용)가 DW82/JW72(96그룹, JSD 비용)보다 정확도가 −3.9/−4.0 높은 원인이 비용 출처인가 입도인가.
+- plan(끝남, `code/mkp27.py`, 로그인 노드 numpy): 기울기 비용(`calib118_cost.npz` × α 4.6e-4, p12 builder와 같은 값)을 p26 step 5와 같은 96그룹(calib128 rank로 8머리씩)으로 폭별 합산하고, builder의 `mkjoint12.dp`를 그룹 96개(그룹당 8머리 단위 바이트)에 그대로 적용. KV는 D82 / J72 것을 그대로 복사(`kv_DG82.json` = K3 균일, `kv_JG72.json` = J72의 KV plan). 예산 = 기준 plan 바이트 이하 중 최대가 되는 첫 DP 예산.
+  - DG82: 9,078,880 B vs D82 9,084,000 B (−0.056 %), 평균 피크 82.175 MB. 폭 분포 {2:280, 4:184, 6:192, 8:112, 16:0}. D82와 149개 머리의 폭이 다름.
+  - JG72: 9,156,704 B vs J72 9,161,568 B (−0.053 %), 평균 피크 71.995 MB. 폭 분포 {2:296, 4:136, 6:224, 8:112}. J72와 152개 머리 폭이 다름.
+  - 둘 다 0.1 % 이내. (b)항 비용 새로 재기는 하지 않음(머리별 JSD 비용 없음).
+- plan 파일: `code/mkplan27.py`(aqrl_main, E-0124 GGA 형식, 기존 `plan_K3D82.pt`와 같은 bits에서 텐서 일치 확인 후 사용), gs15 `E-0128/p27/{plan,bits,kv}_{DG82,JG72}`, 로컬 `results/p27plans/{bits,kv}_*, check27.json`.
+- 정확도: `p12acc.sh 0 DG82 DG82r JG72 JG72r`(`p12/accjobs.txt`에 4줄 추가, W4 AWQ, fresh120_p12, 항목 120개, seed 0,1 / 2,3). 첫 시도는 accjobs 줄 추가가 권한 거부로 실패해 4초 만에 rc=1로 끝났고(claim 정리됨) docker exec(root)로 줄을 넣고 다시 시작했습니다.
+- 분석: 끝난 뒤 gs15 `E-0132/acc12/pu_{D82,D82r,DW82,DW82r,DG82,DG82r,J72,J72r,JW72,JW72r,JG72,JG72r}.jsonl`을 가져와 `python3 code/ana_p27.py <dir> results/probes/p27_acc.md`(아직 데이터에 돌려 보지 않았음). 읽는 법: DG ≈ D → 비용 출처가 원인, DG ≈ DW → 96그룹 입도가 원인.
+- GPU: 약 1 GPU-h 예상(예산 10 이내).
+
+## probe p28 — KV와 상태에 같은 기울기(Eq. 8) 점수 하나로 joint DP (2026-12-16)
+
+**상태: `running`** — KV 비용 측정과 plan은 끝났고, 정확도 6칸(`E-0128-p12acc-GJ72`, `GJ72r`, `GJ82`, `GJ82r`, `GJ93`, `GJ93r`)이 gs15 GPU 0 · 1 · 2 · 4 · 7에서 도는 중입니다(실행 전 모두 0 MiB, GPU 5 미사용). 정확도 결과는 아직 없습니다.
+
+- KV 비용(끝남, `code/calib_kv28.py`): calib118과 같은 모델(M4B), 같은 데이터(WikiText-2 32×2048, seed 0), 같은 손실(합 CE), 같은 추정량 C = 1/(2N) Σ‖G⊙(Q_b(X)−X)‖²_F. 다른 것은 섭동 텐서뿐: 8 attention 층의 K 또는 V 캐시(Hadamard-256 회전 후 bf16)를 KIVI g128 폭 4/3/2로 흔듦. G = autograd dL/dX. 단위 하나 = trace 하나의 전체 캐시(N = 32). 단위별 상대 SE 중앙값 0.14, seed 0과 1의 로그 상관 0.995, trace 반반 0.98. 층 0이 다른 층의 10–100배.
+- joint DP(끝남, `code/mkp28.py`): 상태 96그룹(p27과 같은 풀링) + KV 16단위, 두 쪽 모두 기울기 원값, α = 1. plan: GJ72 KV `4 4 3 3 3 3 2 2 2 2 2 2 2 2 2 3` 상태 6.87 MB, GJ82 `4 4 4 4 3 3 3 3 3 3 2 2 3 2 3 4` 상태 6.80 MB, GJ93 `4 4 4 4 4 4 4 4 4 4 3 3 3 3 3 4` 상태 7.47 MB. 기존 plan과 같은 것 없음(재사용 없음). 상태 폭 2가 560/768(72, 82). 평균 최고 71.99 / 82.18 / 93.10 MB.
+- 한계: "단위 = trace 전체 캐시(KV) vs 상태 스냅샷 하나(상태)"라는 E-0118 추정량의 정규화가 KV:상태 분할을 정합니다(α = 1 지정이라 바꾸지 않음). JG82 · JG93 · DG93 plan은 없어서 GJ93의 풀링 상태 비교 대상이 없고 G72도 없음.
+- 다음: 여섯 end 줄 뒤 `pu_GJ*.jsonl`을 가져와 `python3 code/ana_p28.py <acc12> results/probes/p28_acc.md`(작성·컴파일 확인, 데이터에는 아직 안 돌림). 자세한 내용은 `results/probes/p28.md`. GPU ≈ 0.1 GPU-h(비용) + 정확도 약 3 GPU-h 예상, 예산 20 안.
+

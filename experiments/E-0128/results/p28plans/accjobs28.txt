@@ -1,0 +1,6 @@
+GJ72|M|/SSD/actquant_rloop/E-0128/p28/plans/kv_GJ72.json GJ72 /SSD/actquant_rloop/E-0128/p28/plans/plan_GJ72.pt 6869088|0,1
+GJ72r|M|/SSD/actquant_rloop/E-0128/p28/plans/kv_GJ72.json GJ72 /SSD/actquant_rloop/E-0128/p28/plans/plan_GJ72.pt 6869088|2,3
+GJ82|M|/SSD/actquant_rloop/E-0128/p28/plans/kv_GJ82.json GJ82 /SSD/actquant_rloop/E-0128/p28/plans/plan_GJ82.pt 6803552|0,1
+GJ82r|M|/SSD/actquant_rloop/E-0128/p28/plans/kv_GJ82.json GJ82 /SSD/actquant_rloop/E-0128/p28/plans/plan_GJ82.pt 6803552|2,3
+GJ93|M|/SSD/actquant_rloop/E-0128/p28/plans/kv_GJ93.json GJ93 /SSD/actquant_rloop/E-0128/p28/plans/plan_GJ93.pt 7465056|0,1
+GJ93r|M|/SSD/actquant_rloop/E-0128/p28/plans/kv_GJ93.json GJ93 /SSD/actquant_rloop/E-0128/p28/plans/plan_GJ93.pt 7465056|2,3
