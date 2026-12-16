@@ -159,3 +159,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-16 12:1x kit c955763 applied (wake by Monitor, wake text <= 2800 chars + process/last_wake.txt, ended calls moved to process/calls_ended.txt by watch.py; CLAUDE.md patched, hourly cron replaced, wait re-armed with Monitor).
 - 2026-12-16 17:2x kit c7be23f -> daa074e: copied scripts/watch.py (server runs close only by EXIT stamp), scripts/issue.py (wait retries fetch timeouts).
 - (12-17 00:0x) kit daa074e -> 959e668: copied scripts/watch.py (reconcile from probe EXIT lines).
+- (12-17 02:5x) kit 959e668 -> 81ce266: copied prompts/executor.md (Throughput rule).

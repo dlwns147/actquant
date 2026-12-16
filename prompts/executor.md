@@ -35,6 +35,11 @@ in rule 16. Never run evaluation units.
   the real generation cap) and check its outputs: share that hit the cap, loops / repetition, empty or constant
   outputs. An arm whose screen is degenerate (most outputs at the cap or looping) is reported with its screen numbers
   and not run in full, unless the brief says that behavior is what is measured.
+- **Throughput** (probes and runs). Evaluate units in batches (padded and masked, the same batch shape for the
+  reference and every arm), never one unit or one chunk at a time; when an arm changes one part, recompute only from
+  that part on and reuse the cached rest; shard independent arms or unit slices over every lane the brief gives. The
+  smoke measures units per second and GPU use; a run on one lane far below its memory or compute is fixed before the
+  full run. `pN.md` / report.md state units/s, GPU use and wall time per arm.
 Brief kinds:
 - a **prepare-only** brief ("prepare only; no launch"): write and smoke the code, put the exact launch command(s),
   GPUs needed and expected time under "Launch" in `results/probes/pN.md`, and start nothing on GPUs beyond the smoke;

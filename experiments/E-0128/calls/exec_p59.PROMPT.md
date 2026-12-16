@@ -34,3 +34,10 @@ arm FP on n99); the Slurm .out has only START/EXIT, so read the job's own log (a
 run log, not the .out). Find the cause (vLLM 100K max-model-length memory? --kv NONE + fq125 path? Triton compile?
 paths inside the container?), fix, make the job print the last 40 log lines into the .out, re-smoke, then launch the
 full runs if the smoke passes (measure tok/s; choose samples per item to fit the 30 GPU-h budget). End after launching.
+
+## Continuation 2 (PI, 12-17 02:5x)
+Rescore job p59rs (Slurm 1816601) ended rc 0: read p59/acc/pu_SMF.jsonl / pu_SMG.jsonl. Then measure throughput at
+MAXSEQS=64, choose samples per item for 30 GPU-h, launch the full FP and G runs. Lanes: gs15 GPUs 2, 4, 7 (and 0) are
+free now (check < 100 MiB twice 40 s apart; never 3, 6; ssh -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15,
+work inside docker aqrl_main as root) plus Slurm RTXPro6000 / A100 / H200. Shard items over every free lane
+(prompts/executor.md Throughput rule). End after launching.

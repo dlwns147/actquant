@@ -20,3 +20,13 @@ cap-hit, mean n_gen, measured state bytes and mean peak MB. Verdict for the ceil
 GPUs: gs15 free GPUs (< 100 MiB twice 40 s apart; never 3, 6; p58 jobs hold 1, 2, 4, 7 until ~03:10) and shared Slurm
 pools (RTXPro6000, A100/H200; model path inside Slurm containers /SSD/huggingface/Qwen/Qwen3.5-4B; check the W4
 weights path the same way). Rules: no filesystem-wide grep/find; never sacct, pkill -f, pgrep -f; never read HF_TOKEN.
+
+## Continuation (PI, 12-17 02:5x)
+Done (seeds 6-9 all, s10 F32/U16): PI paired read: U16 74.2 vs F32 76.0 (-1.9±2.3), s10 72.9 vs 77.7 (-4.8±2.2);
+U8 76.5 (+0.4±1.9 vs F32); U6 72.1 (-4.0±2.2). U16 is plain fp16 rounding WITHOUT the PW queue while U8/U6 use PW, so
+U16 vs U8 is a bundle (width + PW). Running: U8s10, U6s10. Do now:
+1. Add the 2x2 cells that separate width from the PW queue: U16P (every head 16 bit WITH the PW-S8 queue, if the codec
+   can do it; else say exactly why not) and U8N (every head 8 bit WITHOUT PW). Same everything else; seeds 6-9 and
+   10-13. Lanes: gs15 GPUs 0, 2, 4, 7 free now (< 100 MiB twice 40 s; never 3, 6) and Slurm pools; shard over them.
+2. When all pu_P60* exist (relaunch), run ana_p60.py: per-arm, paired contrasts with 8 seeds, cap-hit, n_gen, bytes,
+   and the 2x2 reading (width effect at fixed PW, PW effect at fixed width; differs/same per line).
