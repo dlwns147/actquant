@@ -1023,3 +1023,6 @@ W16 학생, sub40 비용 trace 40개, bf16 teacher, 전체 trace 평균 JSD(×1e
 - 측정: 전 헤드 표의 미해상(|비용| < 2 SE) 비율 폭 2/4/6/8 = 46 / 68 / 86 / 87 %(파일럿 0 %는 가장 민감한 그룹이라 낙관적). 그룹 합 vs p47 Spearman 0.97 / 0.90 / 0.75 / 0.71.
 - 정확도(seed 6–9, 1 job씩): AH82s 61.25, AHJ82s 65.42(AQ82s 78.12, AQJ82s 80.83, DG82 78.54, G82 73.75). AH82s − AQ82s −16.9 ± 2.4, − DG82 −17.3 ± 2.4; AHJ82s − AQJ82s −15.4 ± 2.4, − DG82 −13.1 ± 2.2. 헤드 단위 DP가 그룹 단위보다 13–17 pt 낮음. 원인은 미검증(잡음 비용의 0 절단 과적합 vs 헤드 비용 비가법성).
 - 한계: arm당 1 job, 측정 peak는 길어진 생성 때문에 plan 정의 peak보다 큼(86–93 MB), 폭 16 미측정.
+
+## p54 (launched; analysis pending)
+Menu C {2,3,4} plans built with `code/mkp54.py` (p52 gradient Eq. 8 costs, `results/p54/`): DC7 6,998,368 B (hist 2:339 3:88 4:341), DGC7 6,998,112 B (2:344 3:80 4:344), both equal to the B plans' bytes. At 9.09 MB menu C cannot spend the budget: all-4-bit = 8,306,784 B (8.6 % fewer bytes than B), so DC9p09 = DGC9p09 = all 4-bit (one job, P54DC9, covers both granularities). Jobs P54DC7, P54DGC7, P54DC9 (seeds 6-9, p52acc.sh) via detached waiter `code/p54wait.sh`; analysis (p54.md) follows once pu_P54*.jsonl exist.

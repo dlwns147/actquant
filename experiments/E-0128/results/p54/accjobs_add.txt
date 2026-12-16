@@ -1,0 +1,3 @@
+P54DC7|J|K3 DC7 /SSD/actquant_rloop/E-0128/p54/conv/plan_DC7.pt 6998368 -|6,7,8,9
+P54DGC7|J|K3 DGC7 /SSD/actquant_rloop/E-0128/p54/conv/plan_DGC7.pt 6998112 -|6,7,8,9
+P54DC9|J|K3 DC9p09 /SSD/actquant_rloop/E-0128/p54/conv/plan_DC9p09.pt 8306784 -|6,7,8,9
