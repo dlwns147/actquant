@@ -646,3 +646,5 @@
 {"run_id": "E-0128-p51d2", "event": "eta", "eta": "2026-12-16T23:30"}
 {"run_id": "E-0128-p51d3", "event": "eta", "eta": "2026-12-16T23:30"}
 {"run_id": "E-0128-p51d4", "event": "eta", "eta": "2026-12-16T23:30"}
+{"run_id": "E-0128-p51d1", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1812943"}
+{"run_id": "E-0128-p53", "exp": "E-0128", "event": "end", "status": "cancelled", "t": 1797423953, "note": "PI: user meant gs15 GPU 7 (D-102 reserved for kernel/packing), not gs14; executor + copy pipes killed, gs14 /SSD/actquant_rloop (created 21:21 by p53) removed"}
