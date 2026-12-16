@@ -820,3 +820,10 @@
 {"run_id": "E-0128-p65s1", "event": "end", "status": "done", "rc": 0, "start": 1797461687, "end": 1797462650, "slurm": "1817857"}
 {"run_id": "E-0128-p65s3", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1817859"}
 {"run_id": "E-0128-p64-cells", "event": "end", "status": "done", "rc": 0, "t": 1797462911, "why": "PI: 85 done markers, workers exited"}
+{"run_id": "E-0128-p65s4-gs15", "event": "started", "site": "gs15 aqrl_main", "gpu": 4, "root": "/SSD/actquant_rloop/E-0128p65", "log": "E-0128p65/logs/p65_g15_s4_g4.log", "note": "Slurm 1817860-63 cancelled; chain g4: s4->s7, g5: s5, g7: s6", "t": 1797462992}
+{"run_id": "E-0128-p65s5-gs15", "event": "started", "site": "gs15 aqrl_main", "gpu": 5, "root": "/SSD/actquant_rloop/E-0128p65", "log": "E-0128p65/logs/p65_g15_s5_g5.log", "note": "Slurm 1817860-63 cancelled; chain g4: s4->s7, g5: s5, g7: s6", "t": 1797462992}
+{"run_id": "E-0128-p65s6-gs15", "event": "started", "site": "gs15 aqrl_main", "gpu": 7, "root": "/SSD/actquant_rloop/E-0128p65", "log": "E-0128p65/logs/p65_g15_s6_g7.log", "note": "Slurm 1817860-63 cancelled; chain g4: s4->s7, g5: s5, g7: s6", "t": 1797462992}
+{"run_id": "E-0128-p65s7-gs15", "event": "queued", "site": "gs15 aqrl_main", "gpu": 4, "root": "/SSD/actquant_rloop/E-0128p65", "log": "E-0128p65/logs/p65_g15_s7_g4.log", "note": "Slurm 1817860-63 cancelled; chain g4: s4->s7, g5: s5, g7: s6", "t": 1797462992}
+{"run_id": "E-0128-p64-acc", "event": "started", "t": 1797463093, "why": "P64JD7/JD9/JD7s10/JD9s10 on gs15 GPUs 0,1,2 via code/p52acc.sh"}
+{"run_id": "E-0128-p65s2", "event": "end", "status": "done", "rc": 0, "start": 1797462641, "end": 1797463642, "slurm": "1817858"}
+{"run_id": "E-0128-p65s3", "event": "end", "status": "done", "rc": 0, "start": 1797462652, "end": 1797463678, "slurm": "1817859"}
