@@ -65,3 +65,4 @@
 - 2026-12-11 (kit 099c50c, user words of 12-11 via the template): no total GPU-hour / $ budget; CHARTER 1500 GPU-h total and the "60 % spent" stop removed; per-experiment cap stays.
 - G-?? 2026-12-12 [all]: "4는 gap 이 뭔지 정확히 파악하고 그에 따라서 진행" -> survey knowledge/surveys/2026-12-12-termination-under-compression.md
 - G-32 2026-12-16 [all, KST 10:3x]: "템플릿 업데이트 하고 수학적으로 state mixed precision quant 모델링 하는거 프로세스 밟아서 제안해봐" -> kit b383fd3 applied; CHARTER 1.1 D1: a mathematical model of (state) mixed-precision quantization cost; PI candidate process/pi_candidates/2612161040_cadence_kl.md to the value gate; derivation route once the user confirms D1's math part as `deliverable: math`.
+- G-33 2026-12-16 [all, KST 10:4x]: "수학적 모델링 좀 제안해서 시험해보고 실험적으로 테스트해봐" -> the G-32 model (process/pi_candidates/2612161040_cadence_kl.md) is tested experimentally now (exec_p31, E-0128), not only by derivation; the gate batch runs in parallel.
