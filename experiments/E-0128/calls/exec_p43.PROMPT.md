@@ -1,0 +1,9 @@
+# E-0128 p43 — Why does WikiText-2 calibration beat MATH calibration on the MATH benchmark? (user G-40)
+GPUs: prepare now; launch on gs15 GPUs 4, 5, 7 when the P41 jobs there end (~16:10; check < 100 MiB), never 0-2 (p42), 3, 6. Executor: sonnet. Budget <= 8 GPU-h. Write results/probes/p43.md (Korean, paired SE) + report.md p43 section; jobs lines. Accuracy: p12 items, seeds 6-9, one 480-row job per arm (same job shape as P39DG6/P41*).
+Contrast: kind attribution. Varied: the calibration text only (Eq. 8, calib119.py --corpus, pooled to 96 groups, same DP, K3 KV, state bytes 9,078,880 ±0.15 %, same impact factors as p35). Held: 32 x 2048 tokens, bf16 model, everything else.
+Already measured: WikiText-calibrated plans 78.5 (Eq. 8) / 77.7 (JSD) vs MATH-calibrated 74.4 / 74.4 on seeds 6-9 (P39/P41), replicating p35 seeds 0-3; both MATH corpora were MODEL-GENERATED (bf16 MATH-train generations, or W4 traces), WikiText is HUMAN-written. A second WikiText sample and MATH-incl.-capped are running (P41WS6, P41MA6).
+Hypotheses and arms (each one plan + accuracy):
+- H-self (model-generated text is low-surprise, so the cost marks few heads as sensitive): G_mathhuman = Eq. 8 on HUMAN-written math text: MATH train reference solutions (problem + solution concatenated, packed to 2048 tokens; never p12/p26/e137/pilot118 items) . G_wikigen = Eq. 8 on bf16-model-GENERATED continuations of 32 WikiText prompts (first 256 human tokens, then model continuation to 2048; T 1, top-p .95).
+  Prediction H-self: G_mathhuman ~ wiki level (78), G_wikigen ~ math level (74). Prediction H-domain: G_mathhuman ~ 74, G_wikigen ~ 78.
+- Also report per corpus: mean next-token CE of the bf16 model on the calibration text, the share of the total Eq. 8 cost held by the top 10 groups, and the Spearman of each new cost table with the wiki and MATH tables at widths 4, 8.
+Plan: one call. Two plans, two 480-row jobs; screen 8 items x 1 seed each first.
