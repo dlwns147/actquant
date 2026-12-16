@@ -29,3 +29,9 @@ First pass: calls/exec_p61_try1.jsonl. Worker p61w1 (Slurm 1816507, n98) FAILED:
 after ~3 min; p61hf (1816506) and p61w2 (1816508) state unknown to me. Read the job's own log, find and fix the cause,
 make failures print the last 40 log lines into the .out, re-smoke, relaunch the workers (Slurm or free gs15 GPUs,
 never 3, 6), jobs lines, end. If p57 (calib157, model-sampled-label gradients) is done, use it for (b).
+
+## Continuation 2 (PI, 12-17 04:3x)
+Workers ended rc 0: p61hf (1816506), p61w3 (1816615), p61w4 (1816616); p61/done holds 81 markers. Check the cell set is
+complete (else relaunch the missing shards on gs15 GPUs 2, 5, 7, free now, never 3 / 6), then run ana_p61.py and write
+results/probes/p61.md + the report.md p61 section with the A3 outcome. p57 is done (A5 holds for ranking: Eq. 8 vs
+model-sampled-label Fisher Spearman 0.99): use its calib157.npz for (b) if your code supports it, else Eq. 8, say which.
