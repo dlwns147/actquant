@@ -672,3 +672,4 @@
 {"run_id": "E-0128-P51AH82s", "event": "end", "status": "done", "t": 1797427018, "note": "480 rows, acc 61.25"}
 {"run_id": "E-0128-p51-pilot", "event": "end", "status": "done", "t": 1797427018, "note": "pilot + repeats done, bit-identical"}
 {"run_id": "E-0128-p51g4", "event": "end", "status": "done", "t": 1797427018, "note": "3072 head cells done"}
+{"run_id": "E-0128-p52s10", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797429109, "where": "gs15 GPUs 0 (P52DGA7s10 = p50 DG7 menu A), 1 (P52DGB7s10 menu B); both via the p52 copied pipeline", "eta": "2026-12-17T00:00", "end_file": "/SSD/actquant_rloop/E-0132/acc52/pu_P52DGB7s10.jsonl", "note": "PI idle fill: 7 MB group DP menu A vs B on seeds 10-13, same pipeline (removes the code-copy confound of the +16.0)"}
