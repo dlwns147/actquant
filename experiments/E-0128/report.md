@@ -1081,5 +1081,8 @@ Plans (stride-128 gains only, clip>=0 + cummax isotonic as mkp52j, menu {2,3,4,6
 Accuracy (p52 pipeline, K3): P64JD7, P64JD9 (seeds 6-9), P64JD7s10, P64JD9s10 (10-13) launched on gs15 GPUs 0, 1, 2 (2 runs chained on GPU 2); no accuracy result yet; compare with P52DB7 / P52DB9 (+s10). Details: `results/probes/p64.md`.
 Calls: 12-17 p64 continuation: code/p64gain.py, code/mkp64dp.py, results/p64/{ana.json,gains128.npz,dp/}, gs15 p64/conv plans, 4 lines added to p52/accjobs.txt.
 
-## p65 (one-currency joint DP, ALL state costs = stride-16 JSD; cells running, analysis + DP + accuracy pending)
-- 480 state unit cells (96 groups × widths 2/3/4/6/8) + base, stride 16, D=128, 128 windows, W4+K3; smoke passed (monotone in width, ~12 s/cell). 8 Slurm RTXPro6000 jobs 1817856–1817863 (`p65s0..s7`), est. ~2 GPU-h total. Details and next steps: `results/probes/p65.md`. Accuracy runs not started. Update 12-17 ~08:2x: Slurm s4–s7 cancelled; s4→s7 (GPU 4), s5 (GPU 5), s6 (GPU 7) now running on gs15 aqrl_main (root `/SSD/actquant_rloop/E-0128p65`, same code52 as Slurm); s0/s1 done, s2/s3 still on Slurm. Next: pull cells, ana_p65.py, mkp65.py, accuracy (seeds 6–9, 10–13) — see `results/probes/p65.md` §3b.
+## p65 (one-currency joint DP, ALL state costs = stride-16 JSD; cells + analysis + plans done, accuracy running)
+- 480 셀 완료. 2 SE 미만 비율 폭 2/3/4/6/8 = 33/52/69/94/100 %; 단조 위반 2 SE 초과 0건; Spearman vs p62 stride-1 (48 그룹) 0.90/0.76/0.59 (폭 2/3/4), vs Eq. 8 0.91/0.82/0.72 (진단). stride-16 비용 / stride-1 비용 중앙값 1.7-2.2.
+- 계획 C72/C82/C93 (code/mkp65.py): 측정 peak 71.99 / 82.18 / 93.09 MB. differs: state cost source; same: KV costs, DP, codec, budgets.
+- 정확도: P65C72/C82/C93 (+s10) gs15 GPU 4/5/7 launched 08:48, eta 12:30 / 16:00 (unverified). 결과 없음. 상세 `results/probes/p65.md`.
+Calls: 12-17 p65 continuation 2: ran code/ana_p65.py, code/mkp65.py; copied gs15 shard 4-7 cells to the shared store; results/p65/*, 6 lines in p52/accjobs.txt, 6 launch lines in jobs.jsonl.

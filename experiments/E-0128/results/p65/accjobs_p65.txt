@@ -1,0 +1,6 @@
+P65C72|M|/SSD/actquant_rloop/E-0128/p65/conv/kv_C72.json C72 /SSD/actquant_rloop/E-0128/p65/conv/plan_C72.pt 10295392|6,7,8,9
+P65C82|M|/SSD/actquant_rloop/E-0128/p65/conv/kv_C82.json C82 /SSD/actquant_rloop/E-0128/p65/conv/plan_C82.pt 10223712|6,7,8,9
+P65C93|M|/SSD/actquant_rloop/E-0128/p65/conv/kv_C93.json C93 /SSD/actquant_rloop/E-0128/p65/conv/plan_C93.pt 12013664|6,7,8,9
+P65C72s10|M|/SSD/actquant_rloop/E-0128/p65/conv/kv_C72.json C72 /SSD/actquant_rloop/E-0128/p65/conv/plan_C72.pt 10295392|10,11,12,13
+P65C82s10|M|/SSD/actquant_rloop/E-0128/p65/conv/kv_C82.json C82 /SSD/actquant_rloop/E-0128/p65/conv/plan_C82.pt 10223712|10,11,12,13
+P65C93s10|M|/SSD/actquant_rloop/E-0128/p65/conv/kv_C93.json C93 /SSD/actquant_rloop/E-0128/p65/conv/plan_C93.pt 12013664|10,11,12,13
