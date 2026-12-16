@@ -1,0 +1,4 @@
+P55JH7|J|K3 JHC7 /SSD/actquant_rloop/E-0128/p55/conv/plan_JHC7.pt 6998368 -|6,7,8,9
+P55JG7|J|K3 JGC7 /SSD/actquant_rloop/E-0128/p55/conv/plan_JGC7.pt 6996064 -|6,7,8,9
+P55JH9|J|K3 JHC9p09 /SSD/actquant_rloop/E-0128/p55/conv/plan_JHC9p09.pt 7340128 -|6,7,8,9
+P55JG9|J|K3 JGC9p09 /SSD/actquant_rloop/E-0128/p55/conv/plan_JGC9p09.pt 7776352 -|6,7,8,9

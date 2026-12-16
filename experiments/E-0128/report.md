@@ -1036,3 +1036,6 @@ GGA+PW paper rule (E-0136 `paper`: stage-1 DP, 32 fp16 pivots by risk, stage-2 D
 | GC9p09 (menu C, ref 9,088,096) | 9,076,832 | -0.124 % | 4:736, 16:32 (all non-pivot at 4 bit; pivots spend the remainder) |
 | GB9p09 (menu B) | 9,088,096 | 0 | 2:324 3:62 4:124 6:155 8:71, 16:32 |
 Jobs P56GB7, P56GC7, P56GB9, P56GC9 (K3 KV, seeds 6-9, p52acc.sh) via detached waiter `code/p56wait.sh`. Pairs to report in p56.md: GB vs P50G7/P46G82 (menu effect), GB vs P52DB/P52DGB (rule effect, menu B), GC vs P54DC/DGC (rule effect, menu C); cap-hit and measured mean peak.
+
+## p55 (JSD head/group DP, menu C {2,3,4}; costs + plans done, accuracy launched 12-17 00:4x)
+768 head width-3 cells done: fraction |cost| < 2 SE = 55.5 % (w2 46.2 %, w4 68.4 %); raw monotonicity cost(2) ≥ cost(3) ≥ cost(4) holds for 443/768 heads. Plans (state-only, K3): JHC7 6,998,368 B hist 2/3/4 = 323/114/331; JGC7 6,996,064 B 320/120/328; 9.09 MB infeasible at max 4 bits → 8,306,784 target, JSD DP leaves budget unspent (JHC9 7.34 MB, JGC9 7.78 MB). Jobs P55JH7/JG7/JH9/JG9 queued in a detached waiter (GPU 1 free now). Details: results/probes/p55.md. Analysis pending.
