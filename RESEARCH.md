@@ -10,7 +10,7 @@ Updated: 2026-12-16 11:3x KST (previous: archive/RESEARCH.pre1216_1130.md)
   - KV score (p33 step 4): JSD KV plan ties uniform K3 (0.0±1.4); Eq. 8 KV plan −6.5±2.0.
   - Length: best single KV:state plan is best in every length bin at 72/82/93 MB (p26A); state cliff ~7 MB.
   - One-score raw gradient joint collapses (p28, KV cost summed over T starves state).
-- Running (16:0x, G-42 cause work deprioritised): p46 joint KV x state one-score DP (actquant wt2 no-chat JSD for both; KV unit table, additivity, AQJ72/82/93 accuracy on seeds 6-9 vs matched baselines); p44 state table for it (GPU 2); leftovers finishing: p42 swap chain (GPU 0), p43 human/generated text (GPUs 5, 7), P41DW10. p45 stopped.
+- Running (16:4x): p47 one-score joint KV x state DP redone on 128 real WikiText-2 windows (p44/p46 used the actquant loader's 4 windows and collapsed: AQ82 56.5, AQJ72 50.0); cause work closed (p42: no localized groups).
 - New (11:4x): p34 W16 traces keep the JSD ranking (DW82 < DG82); p36 DG82 = fp32-state ceiling at 82 MB (−1.5±1.8) -> 82 MB has no state headroom; C72 waits for a GPU.
 - Cause hypotheses for DG82 > DW82 (G-39), each with its test: rejected - cadence, 8/16-bit noise, plan-level memory length (p29), trace source for whole-plan JSD (p34 1-2); running - tail/flip/EOS (p33), W16-trace plan accuracy (p34 3-4), score x corpus (p35), items/cap share, on-policy drift, teacher-token direction, W4 interaction, state range growth, PW queue (p37, GPU 5).
 - p39 jobs queued on GPU 5 after the p37 chain (~2 GPU-h); when its jobs end -> follow-up executor runs code/p39_div.py + code/ana_p39.py and writes p39.md (scripts parse-checked only).
