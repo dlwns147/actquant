@@ -17,3 +17,5 @@ C72/C82/C93 and the incumbents JG72 / DG82 / D93. Every comparison: "differs: ..
 Rules: no filesystem-wide grep/find; never sacct, pkill -f, pgrep -f; never read HF_TOKEN; kill exact PIDs; own new logs;
 stage files only inside your scratchpad or stream them (tar | ssh | docker exec -i tar); delete own temp files.
 Launch each step when the previous ends via a detached chain; end after launching the chain.
+
+## User rule (12-17 18:3x, G-62): no head groups anywhere; state units are single heads (p69 costs), never groups.

@@ -24,3 +24,6 @@ Use prefix reuse; 64 windows; profile first. End with: which hypothesis explains
 (e.g. price at the deployed cadence, add measured pair terms) - no group rescaling unless the data say so.
 Rules: no filesystem-wide grep/find; never sacct, pkill -f, pgrep -f; never read HF_TOKEN; kill exact PIDs; own new logs;
 stage only inside your scratchpad or stream files; delete own temp files.
+
+## User rule (12-17 18:3x, G-62 "왜 계쏙 group 을 쓸려고하는거임대체:?"): no head groups anywhere - no group costs, no
+group rescaling, no group DP. HG7 is only a data point to compare against; every proposed fix is head-level.

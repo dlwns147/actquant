@@ -94,3 +94,4 @@
 - G-59 (2026-12-17 14:1x) "bf16을 굳이 재야하나? 이미 성능이 잘 안나오는 걸 알지 않나" -> p69: drop the bf16-compute arm; fp32 compute only.
 - G-60 (2026-12-17 18:1x) "아 state 끼리만 보고할 떄는 비트 단위로 말해 그냥" -> D-130: state-only budgets reported as average bits per state value (7.00 MB = 4.45 bits, 9.09 MB = 5.78 bits incl. scales + PW queue).
 - G-61 (2026-12-17 18:2x) "그니까 왜 굳이 그렇게 해야 하는데? head 단위로 안된 이유를 분석해야지" -> diagnose why the head-only plan (H7) fails at 4.45 bits instead of patching it with group rescaling: exec_p71.
+- G-62 (2026-12-17 18:3x) "왜 계쏙 group 을 쓸려고하는거임대체:?" -> rejected: head groups in state costs or plans (group costs, group rescaling, group DP); head level only.
