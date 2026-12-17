@@ -33,3 +33,11 @@ that keeps the per-head ranking from c_u inside each group but rescales each gro
 equals that group's p65 cost (stride-16 group JSD measured with the rest quantized = operating point). Plans P68H (c_u
 only) and P68HG (c_u rescaled to group costs) at 7 MB and 9.09 MB; report how many heads change between them. Accuracy as
 above for both arms.
+
+## Note (PI, 12-17 12:4x): precedent p51
+p51 already measured one head quantized with everything else original (W16 student, no KV quant), but against a bf16
+teacher from a different forward path (full forward) while the student ran the stride-128 chunked cache path: the
+unquantized student already sat at U_base 1.5e-4 from the teacher, head costs (width 4-8 median ~0.003e-4) were
+JSD(cell) - U_base, and 68-87 % were unresolved, 41-65 % negative. p68's reference MUST be the same model, same chunked
+path, same stride, unquantized state, so that JSD(reference, reference) is exactly 0 - verify that first in the smoke
+(print it). Report p68 vs p51 head costs (Spearman, resolution) to show what the shared path changes.
