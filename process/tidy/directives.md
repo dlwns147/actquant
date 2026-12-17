@@ -8,7 +8,7 @@
 > Tidied at every hourly check: overlapping entries merged into one (`merged D-a, D-b — <rule>`), Active <= 3 KB.
 
 ## Active
-- D-137 · 12-18 · PI · "실험에 의존하지 말고 최신 최선 연구의 gap 및 수학적 모델링 프로세스에 집중" - focus on gaps of the latest best research and mathematical modeling (derivation route); start no new GPU experiment to discover things; running ones finish.
+- D-138 · 12-18 · PI · "실험은 모델링에 필요하면 해" (refines D-137 "실험에 의존하지 말고 최신 최선 연구의 gap 및 수학적 모델링 프로세스에 집중", verbatim in Retired) - focus on gaps of the latest best research and mathematical modeling; experiments run when the modeling needs them (a derivation obligation, an assumption check, a prediction test), not to discover things without a model.
 - D-136 · 12-18 · PI · merged D-133, D-134 (verbatim: Retired) - Slurm / login node down: the PI runs on gs15 (163f1ef530de) from 12-18 02:20 KST; GPUs 3 and 6 usable.
 - D-135 · 12-18 · PI · merged D-131, D-132 (verbatim: Retired) - scout batches keep running on latest-literature modeling gaps (Codex picks areas), not only user co-proposals; beyond quantization: compression, pruning, eviction, low-rank state, memory management, associative-memory / dynamical-systems theory, long-CoT failure.
 - D-130 · 12-17 · PI · "state 끼리만 보고할 떄는 비트 단위로 말해 그냥"
@@ -18,6 +18,7 @@
 - D-113 · 12-15 · exec · merged D-010, D-011 - smoke every probe on one item; probes L40S (QOS normal); benchmarks A100-80GB/H200 (QOS add_hpgpu, exclude n65,n84,n49,n80,n60), RTXPro6000 ok (D-064); 4 CPUs/GPU; no --time; never sacct, scontrol write batch_script, pkill -f, pgrep -f, find /; kill exact PIDs, cancel own jobs; ghost-container cleanup after scancel of docker job; never read HF_TOKEN, ~/.ssh, ~/.claude, ~/.codex/auth.json; never edit running jobs' files; LONGBENCH_MAXLEN=16384; commit only when asked.
 
 ## Retired
+- D-137 · 12-18 · PI · "실험에 의존하지 말고 최신 최선 연구의 gap 및 수학적 모델링 프로세스에 집중" (superseded by D-138)
 - D-134 · 12-18 · PI · "써도됨" (reply to: GPUs 3 and 6 were kept free by cluster briefs with no recorded reason) - GPUs 3 and 6 on gs15 may be used. (superseded by D-136)
 - D-133 · 12-18 · PI · "템플릿, 깃허브 업데이트 하고 여기서 PI 역할 진행해봐" + "slurm 서버가 잠시 맛이 간거 같아서 여기서 PI 역할 진행해봐" - Slurm / login node is down: the PI runs on gs15 (container 163f1ef530de) from 12-18 02:20 KST; template and GitHub synced first. (superseded by D-136)
 - D-132 · 12-18 · PI · "quant 만 보지말고 좀 넓게봐라" - scouting and literature not limited to quantization: compression / pruning / eviction / low-rank state, memory management, associative-memory and dynamical-systems theory, long-CoT failure mechanisms. (superseded by D-135)
