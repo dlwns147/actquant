@@ -861,3 +861,8 @@
 {"run_id": "E-0128-p66-cells-g4", "exp": "E-0128", "event": "launch", "status": "running", "t": 1797467073, "where": "gs15 GPU 4 (code/p66w.sh, core shards s00-s12 x w3,4,8 = 1872 cells; s13-s16 pre-marked done, remove p66/done/c_s1[3-6]_* to extend)", "eta": "2026-12-17T12:14", "note": "smoke 9.1 s/cell JSD 0.014016 vs B2 0.014971; ~5.5 GPU-h core"}
 {"run_id": "E-0128-p66-cells-g1", "event": "started", "site": "gs15 aqrl_main", "gpu": 1, "log": "E-0128/logs/pi_p66w_g1.log", "note": "PI: extra claim-based p66w.sh worker", "t": 1797467823}
 {"run_id": "E-0128-p66-cells-g1", "event": "eta", "eta": "2026-12-17T12:14"}
+{"run_id": "E-0128-p66-cells-g5", "event": "started", "site": "gs15 aqrl_main", "gpu": 5, "log": "E-0128/logs/pi_p66w_g5.log", "note": "PI: extra claim-based p66w.sh worker", "t": 1797468370}
+{"run_id": "E-0128-p66-cells-g5", "event": "eta", "eta": "2026-12-17T11:30"}
+{"run_id": "E-0128-p66-cells-g7", "event": "started", "site": "gs15 aqrl_main", "gpu": 7, "log": "E-0128/logs/pi_p66w_g7.log", "note": "PI: extra claim-based p66w.sh worker", "t": 1797468370}
+{"run_id": "E-0128-p66-cells-g7", "event": "eta", "eta": "2026-12-17T11:30"}
+{"run_id": "E-0128-p65-acc-g1", "event": "end", "status": "done", "rc": 0, "t": 1797468370, "why": "PI: all six P65 accuracy files 480 rows, read"}
