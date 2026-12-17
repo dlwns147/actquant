@@ -581,7 +581,7 @@ def reconcile():
     stamp, or an ssh run's `end_file` on its server does), from sacct or the log stamps; nothing found -> "unknown".
     Never edits a line. Prints what it wrote and what still runs."""
     wrote, still = [], []
-    runs = open_runs({o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")})
+    runs = open_runs()      # every experiment: one with an outcomes row (a probe result) still has runs to close (261217-1040)
     ids = {}
     for exp, rid, x, f in runs:
         w = str(x.get("where", ""))

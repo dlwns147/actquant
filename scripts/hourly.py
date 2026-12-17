@@ -71,6 +71,41 @@ def cleanup_script() -> str:
     return ""
 
 
+GENERAL_SINCE = "2026-12-17"   # rows and digests dated before this commit are not checked (not retroactive)
+GENERAL = re.compile(r"\b(does not|doesn't|do not|cannot|can't|never) (change|reorder|affect|matter|help|depend|work|"
+                     r"improve|move)\b|\bno (effect|influence|role)\b|\bsuffices?\b|\bis sufficient\b|"
+                     r"\bis optimal\b|\bis what the data support\b", re.I)
+SCOPED = re.compile(r"\bdrv-\d+|\bscope:|measured (on|in) .{0,60}only|not (proven|shown|a proof|results)|open until|superseding|correction", re.I)
+
+
+def unscoped_general() -> list:
+    """Sentences in decisions.jsonl rows, process/findings.md digests (both dated >= GENERAL_SINCE) and RESEARCH.md
+    that state a general effect (or its absence) with no derivation id or scope (PROCESS.md "General statements";
+    issue 261217-1101-subset-888d). A list for the PI; decides nothing."""
+    texts = []
+    for ln in (Path("decisions.jsonl").read_text(errors="replace").splitlines() if Path("decisions.jsonl").exists() else []):
+        try:
+            r = __import__("json").loads(ln)
+        except ValueError:
+            continue
+        if isinstance(r, dict) and str(r.get("date", "")) >= GENERAL_SINCE and not r.get("superseded_by"):
+            texts += [(f"decisions {r.get('id', '?')}", str(v)) for v in r.values() if isinstance(v, str)]
+    f = Path("process/findings.md")
+    if f.exists():
+        for blk in re.split(r"(?m)^## ", f.read_text(errors="replace"))[1:]:
+            d = re.search(r"\d{4}-\d{2}-\d{2}", blk.splitlines()[0])
+            if d and d.group() >= GENERAL_SINCE:
+                texts.append((f"findings {blk.splitlines()[0].strip()}", blk))
+    if Path("RESEARCH.md").exists():
+        texts.append(("RESEARCH.md", Path("RESEARCH.md").read_text(errors="replace")))
+    out = []
+    for where, t in texts:
+        for sent in re.split(r"(?<=[.;!?])\s+|\n", t):
+            if GENERAL.search(sent) and not SCOPED.search(sent):
+                out.append(f"- {where}: {sent.strip()[:200]}")
+    return out
+
+
 def main() -> int:
     if not Path("CHARTER.md").exists():
         print("hourly.py: run it from the project root (no CHARTER.md here)")
@@ -94,6 +129,11 @@ def main() -> int:
     if tidy.exists():
         print(f"=== last dtidy ({(time.time() - tidy.stat().st_mtime) / 3600:.1f} h ago) ===")
         print(tidy.read_text(errors="replace").strip() or "(empty: still running?)")
+    ug = unscoped_general()
+    if ug:
+        print(f"=== UNSCOPED GENERAL ({len(ug)}): add `drv-n` or `scope: ...`, or write 'measured on ... only' "
+              "(PROCESS.md 'General statements') ===")
+        print("\n".join(ug[:MAXL]))
     print("=== RESEARCH.md Now and Queue ===")
     print(section("RESEARCH.md", ("Now", "Queue")))
     return 0

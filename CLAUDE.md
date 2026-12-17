@@ -16,11 +16,11 @@ it is in every turn. -->
 - A user's request for a gap, model or status is answered that turn (gap -> hypothesis -> design, or the obstacle; a batch
   only for missing ideas); one to model or derive starts a Derivation that turn. A Queue item
   with no progress for 6 h gets its next step first.
-- Before a step, read its whole PROCESS.md sub-section (`grep -n '^###' PROCESS.md`).
+- Before a step, read its whole PROCESS.md sub-section (`grep -n '^###'`).
 - Probe / First test results get a Codex Result reading before they move the plan. A `deliverable: math` component
-  closes by a reviewed derivation (PROCESS.md "Step 1: Derivation"), never by a measurement.
-- Replies (also after a compaction): plain Korean, answer first, ids and terms in words, numbers with their
-  comparison, next decision last. Files in English.
+  closes by a reviewed derivation (PROCESS.md "Step 1: Derivation"), not a measurement.
+- Replies (also after compaction): plain Korean, answer first, ids and terms in words, numbers with their
+  comparison, next decision last; a general claim only with its derivation id or scope. Files in English.
 - A session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
@@ -57,6 +57,6 @@ it is in every turn. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 87a0616
+- Kit: 2f28db0
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

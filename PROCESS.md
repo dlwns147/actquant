@@ -137,7 +137,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | `process/milestones.md` | optional, user-set: milestones and blockers ("Project track") | |
 | `process/site_notes.md` | PI: site rules every brief carries (servers, GPUs, containers, asset folder, cleanup), one `## <site>` section per site | |
 | `process/CHANGELOG.md` | PI: every change of a project rule or of the kit version (date, what, why, superseded directive) | |
-| `decisions.jsonl` | PI: questions for the user and deferred decisions (templates/decisions.example.jsonl); rows are updated by id, closed rows stay | |
+| `decisions.jsonl` | PI: questions for the user and deferred decisions (templates/decisions.example.jsonl); rows are updated by id, closed rows stay; an overreaching row gets `superseded_by` | |
 | `process/theses.md` | PI: the 1-4 directions every adopted claim must move (templates/theses.md) | |
 | `process/observations.md` | PI, at every close: our measured results that no claim explains yet; the only project input scouts read (templates/observations.md) | |
 | `scouts/<batch>/` | the two scouts' lists, `areas.md`, `leads.md`, `candidates.md` + `keys.md`, the gates' `gate_codex.md` / `gate_claude.md`, the PI's `dispositions.md` | |
@@ -182,6 +182,12 @@ them. A claim holds only where the breakdown supports it; say where it fails.
   `all` always included) goes into the executor brief and the scout, gate and audit packets; a reviewer, fix-check,
   launch-check or reader packet gets `python3 scripts/directives.py all > <packet>/directives.md` when the file has
   entries; so does a Codex author packet (`$D/calls/author/directives.md`).
+
+**General statements** (decisions, findings digest, claims, Now, replies): a sentence saying what something does or
+does not change, suffices for, or is optimal for, beyond the runs that measured it, cites a reviewed derivation
+(`drv-n`) or carries its scope (`scope: <models, settings, n units or builds, criterion>`); unproved, it is written as
+"measured on ... only". A row that overreached gets `superseded_by` (a decisions field) and its sentence is never
+reused as a premise. The hourly check prints unscoped ones (`UNSCOPED GENERAL`): rewrite each in that check.
 
 State lives in these files, never only in the conversation or on one machine. Templates: `templates/`. The project is
 a git repository with a remote (templates/gitignore): everything above is committed except machine state

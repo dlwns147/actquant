@@ -885,3 +885,14 @@
 {"run_id": "E-0128-p67-pi-g2", "event": "eta", "eta": "2026-12-17T14:30"}
 {"run_id": "E-0128-p67-pi-g4", "event": "started", "site": "gs15 aqrl_main", "gpu": 4, "log": "E-0128/logs/pi_p67_g4.log", "note": "PI: extra claim-based p67w.sh then p67dw.sh", "t": 1797474956}
 {"run_id": "E-0128-p67-pi-g4", "event": "eta", "eta": "2026-12-17T14:30"}
+{"run_id": "E-0128-p66-cells-g0", "event": "end", "status": "done", "rc": 0, "t": 1797475545, "why": "PI reconcile: outputs read (p66 closed 11:4x)"}
+{"run_id": "E-0128-p66-cells-g2", "event": "end", "status": "done", "rc": 0, "t": 1797475545, "why": "PI reconcile: outputs read (p66 closed 11:4x)"}
+{"run_id": "E-0128-p66-cells-g4", "event": "end", "status": "done", "rc": 0, "t": 1797475545, "why": "PI reconcile: outputs read (p66 closed 11:4x)"}
+{"run_id": "E-0128-p66acc-P66RG7", "event": "end", "status": "done", "rc": 0, "t": 1797475545, "why": "PI reconcile: outputs read (p66 closed 11:4x)"}
+{"run_id": "E-0128-p66acc-P66RG9", "event": "end", "status": "done", "rc": 0, "t": 1797475545, "why": "PI reconcile: outputs read (p66 closed 11:4x)"}
+{"run_id": "E-0128-p66acc-P66RG7s10", "event": "end", "status": "done", "rc": 0, "t": 1797475545, "why": "PI reconcile: outputs read (p66 closed 11:4x)"}
+{"run_id": "E-0128-p66acc-P66RG9s10", "event": "end", "status": "done", "rc": 0, "t": 1797475545, "why": "PI reconcile: outputs read (p66 closed 11:4x)"}
+{"run_id": "E-0128-p67-cells-g5", "event": "eta", "eta": "2026-12-17T14:30"}
+{"run_id": "E-0128-p67-cells-g7", "event": "eta", "eta": "2026-12-17T14:30"}
+{"run_id": "E-0128-p67d-worker-g5", "event": "eta", "eta": "2026-12-17T14:30"}
+{"run_id": "E-0128-p67d-worker-g7", "event": "eta", "eta": "2026-12-17T14:30"}

@@ -159,3 +159,5 @@ Evidence moved out of PROCESS.md, quoted as it was, under the section and paragr
 - "(12-17 nlp: five batches adopted nothing before the 3-15 eligible units were named as the obstacle)"
 ### Pre-launch check / brief Assets lines
 - "(12-17: subset E-0103 failed three times on memory, E-0089 waited 2 h on login-node memory; the model location and temp cleanup were pointed out twice by users)"
+### General statements
+- "(12-16/12-17 subset: three user corrections for general statements from 8 maps / 8 builds in decisions, the findings digest and replies, with the proof directive active; an earlier decision's sentence was re-read as a premise)"

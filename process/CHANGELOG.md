@@ -162,3 +162,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - (12-17 02:5x) kit 959e668 -> 81ce266: copied prompts/executor.md (Throughput rule).
 - (12-17 06:0x) kit 81ce266 -> 021c474: copied scripts/watch.py, prompts/executor.md (remote log stall, EXIT after last START, own log per job).
 - (12-17 06:5x) kit 021c474 -> 87a0616 (progress review 12-17): copied PROCESS.md, templates, prompts (executor, prereg_author, reviewer, result_reading), hooks/session-start.sh; CLAUDE.md hunks applied (Derivation on request, stale Queue items, reply format, rejected: directives); D-127 / D-128 rejected: entries added.
+- 2026-12-17 11:5x: kit 87a0616 -> 2f28db0 (watch.py --reconcile all experiments; general statements cite drv id or scope; hourly.py UNSCOPED GENERAL). CLAUDE.md hunk 2 (wording only) not applied: local lines carry site additions.
