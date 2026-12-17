@@ -993,3 +993,32 @@
 {"run_id": "E-0128-p68grid14", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
 {"run_id": "E-0128-p68grid15", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
 {"run_id": "E-0128-p68grid16", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid04", "event": "note", "why": "p68 grid shard 04 resubmitted to Slurm RTXPro6000 (cont.3); eta ~45 min after start", "slurm": "1820884"}
+{"run_id": "E-0128-p68grid05", "event": "note", "why": "p68 grid shard 05 resubmitted to Slurm RTXPro6000 (cont.3); eta ~45 min after start", "slurm": "1820885"}
+{"run_id": "E-0128-p68grid06", "event": "note", "why": "p68 grid shard 06 resubmitted to Slurm RTXPro6000 (cont.3); eta ~45 min after start", "slurm": "1820886"}
+{"run_id": "E-0128-p68grid07", "event": "note", "why": "p68 grid shard 07 resubmitted to Slurm RTXPro6000 (cont.3); eta ~45 min after start", "slurm": "1820887"}
+{"run_id": "E-0128-p68grid08", "event": "note", "why": "p68 grid shard 08 resubmitted to Slurm RTXPro6000 (cont.3); eta ~45 min after start", "slurm": "1820888"}
+{"run_id": "E-0128-p68grid09", "event": "note", "why": "p68 grid shard 09 resubmitted to Slurm RTXPro6000 (cont.3); eta ~45 min after start", "slurm": "1820889"}
+{"run_id": "E-0128-p68bit1", "event": "end", "status": "done", "rc": 0, "why": "bit-identity: S_0_0_2 s128 on gs15 GPU2 vs Slurm grid01: whole, per_item_whole, top1, nll all exactly equal"}
+{"run_id": "E-0128-p68grid10", "event": "note", "why": "p68 grid shard 10 on gs15 (claim workers GPU 2,5,7, x68 tree, logs x68/logs/p68_grid10_gpu*.log), ~45 min/shard, 7 shards/3 GPUs"}
+{"run_id": "E-0128-p68grid10", "event": "eta", "eta": "2026-12-17T16:31"}
+{"run_id": "E-0128-p68grid11", "event": "note", "why": "p68 grid shard 11 on gs15 (claim workers GPU 2,5,7, x68 tree, logs x68/logs/p68_grid11_gpu*.log), ~45 min/shard, 7 shards/3 GPUs"}
+{"run_id": "E-0128-p68grid11", "event": "eta", "eta": "2026-12-17T16:31"}
+{"run_id": "E-0128-p68grid12", "event": "note", "why": "p68 grid shard 12 on gs15 (claim workers GPU 2,5,7, x68 tree, logs x68/logs/p68_grid12_gpu*.log), ~45 min/shard, 7 shards/3 GPUs"}
+{"run_id": "E-0128-p68grid12", "event": "eta", "eta": "2026-12-17T16:31"}
+{"run_id": "E-0128-p68grid13", "event": "note", "why": "p68 grid shard 13 on gs15 (claim workers GPU 2,5,7, x68 tree, logs x68/logs/p68_grid13_gpu*.log), ~45 min/shard, 7 shards/3 GPUs"}
+{"run_id": "E-0128-p68grid13", "event": "eta", "eta": "2026-12-17T16:31"}
+{"run_id": "E-0128-p68grid14", "event": "note", "why": "p68 grid shard 14 on gs15 (claim workers GPU 2,5,7, x68 tree, logs x68/logs/p68_grid14_gpu*.log), ~45 min/shard, 7 shards/3 GPUs"}
+{"run_id": "E-0128-p68grid14", "event": "eta", "eta": "2026-12-17T16:31"}
+{"run_id": "E-0128-p68grid15", "event": "note", "why": "p68 grid shard 15 on gs15 (claim workers GPU 2,5,7, x68 tree, logs x68/logs/p68_grid15_gpu*.log), ~45 min/shard, 7 shards/3 GPUs"}
+{"run_id": "E-0128-p68grid15", "event": "eta", "eta": "2026-12-17T16:31"}
+{"run_id": "E-0128-p68grid16", "event": "note", "why": "p68 grid shard 16 on gs15 (claim workers GPU 2,5,7, x68 tree, logs x68/logs/p68_grid16_gpu*.log), ~45 min/shard, 7 shards/3 GPUs"}
+{"run_id": "E-0128-p68grid16", "event": "eta", "eta": "2026-12-17T16:31"}
+{"run_id": "E-0128-p68grid04", "event": "eta", "eta": "2026-12-17T16:31", "slurm": "1820884"}
+{"run_id": "E-0128-p68grid05", "event": "eta", "eta": "2026-12-17T16:31", "slurm": "1820885"}
+{"run_id": "E-0128-p68grid06", "event": "eta", "eta": "2026-12-17T16:31", "slurm": "1820886"}
+{"run_id": "E-0128-p68grid07", "event": "eta", "eta": "2026-12-17T16:31", "slurm": "1820887"}
+{"run_id": "E-0128-p68grid08", "event": "eta", "eta": "2026-12-17T16:31", "slurm": "1820888"}
+{"run_id": "E-0128-p68grid09", "event": "eta", "eta": "2026-12-17T16:31", "slurm": "1820889"}
+{"run_id": "E-0128-p68grid01", "event": "end", "status": "done", "rc": 0, "start": 1797481290, "end": 1797483825, "slurm": "1820319"}
+{"run_id": "E-0128-p68grid04", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820884"}
