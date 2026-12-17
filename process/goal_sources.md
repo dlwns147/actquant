@@ -95,3 +95,4 @@
 - G-60 (2026-12-17 18:1x) "아 state 끼리만 보고할 떄는 비트 단위로 말해 그냥" -> D-130: state-only budgets reported as average bits per state value (7.00 MB = 4.45 bits, 9.09 MB = 5.78 bits incl. scales + PW queue).
 - G-61 (2026-12-17 18:2x) "그니까 왜 굳이 그렇게 해야 하는데? head 단위로 안된 이유를 분석해야지" -> diagnose why the head-only plan (H7) fails at 4.45 bits instead of patching it with group rescaling: exec_p71.
 - G-62 (2026-12-17 18:3x) "왜 계쏙 group 을 쓸려고하는거임대체:?" -> rejected: head groups in state costs or plans (group costs, group rescaling, group DP); head level only.
+- G-63 · 12-17 18:4x · "아니 그리고 생성한 거나 topk 로짓정도만 저장하게 하면 안됨? 만들어 놓은 토큰을 분석하든지 하면 되지 않나?" -> p72 (teacher-forced JSD on saved MATH generations)
