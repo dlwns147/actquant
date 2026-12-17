@@ -123,3 +123,13 @@ For an outsider: we wrote down a cost model in which the KV cache and the recurr
 - (12-16 13:4x digest) kit c7be23f (no file change); p35 reading agrees (corpus, not score); p39: fresh seeds 6-9 running on GPUs 1,2,5; DW82 s0-1 rerun done; DG82 s4-5 rerun launched by PI on GPU 7 (chain had stalled); p33acc next free GPU.
 - (12-16 14:4x digest) C72 no headroom (K1 retired); PG33 Eq.8-KV plan −6.5±1.8 vs K3 uniform; p40 corpus follow-up, P41 fresh-seed checks, PJ33r running.
 - (12-16 15:4x digest) p46 joint one-score DP: KV units + DP done, accuracy AQJ72/82/93 + baselines on GPUs 1, 4 (eta 17:15); p42 screens only (C=3, N=3 groups) -> full seeds 6-9 for S1/S2 launched on idle GPUs 0, 5; p43 waits for its screens (GPU 4 busy).
+
+## 2026-12-17 10:4x
+For an outsider: we tried to choose state bit-widths using only our own damage measurement (no gradients, which is the
+competitor's score). Measuring one head at a time is too noisy (84-89 % of heads under 2 SE even from an all-2-bit
+starting point), and a plan built from it collapses (-26 to -33 points). Measuring 8-head groups works and gives a joint
+KV + state plan that ties the earlier plan at 82 / 93 MB but loses ~3 points at 72 MB. Now testing whether measuring
+random 64-head bundles and solving for each head by regression recovers usable per-head costs (p66).
+- p64: JSD-only head DP 7 MB -26.2 / -24.2, 9.09 MB -33.1 vs gradient head DP (differs: cost source only).
+- p65: stride-16 group JSD joint plan vs p62, 8 seeds: 72 -3.3±1.4, 82 -1.5±1.2, 93 +0.8±1.3 (differs: state cost source only).
+- User question 10:4x "why bundle heads?": answered - bundles are for measurement only, the plan stays per head.
