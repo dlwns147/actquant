@@ -158,11 +158,16 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 **Directives** (`process/directives.md`):
 - Each entry: id, date, scope, the user's words verbatim. Your reading goes on a separate `PI reading:` line; a
   reading that narrows scope beyond the words waits for the user's confirmation, as a decisions row.
+- **Only the user's instructions and rejections are entries.** A user's question ("should we X?", "isn't Y
+  better?") is answered, never recorded as an instruction or a rejection; the PI's own choices go to decisions.jsonl
+  with their reason, never here. A preference ("if possible", "prefer") stays a preference in the reading, never a
+  prohibition.
 - **A repeated direction is a miss.** When the user repeats a direction or asks why a setting was fixed ("why X?",
   "I asked for Y"), the earlier one was not carried out: a decisions row (what was done instead, why it slipped),
   then check every open design, brief and Queue line against it and record in Now which one now answers it (vary
   the setting, add the arm) or why none can yet; a lesson line in process/memory.md.
-- **A rejected option** ("stop proposing X", "not X") is an entry with scope `all` read `rejected: <option> (why)`.
+- **A rejected option** (the user's own words: "stop proposing X", "not X") is an entry with scope `all` read
+  `rejected: <option> (the user's words; why)`.
   Before proposing a design, setting or next step to the user, check it against these entries; a rejected option
   comes back only with what is new since the rejection, said in the proposal.
 - **One current set.** Every original entry is kept verbatim (id, date, scope, words), Active or Retired.
@@ -1299,11 +1304,14 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
 - The PI cannot run `/compact`; the session compacts itself when the context is full. .claude/settings.json sets
   `CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000` (compact at ~400k instead of up to 1M); it takes effect when the session
   next starts, and only for a session opened at the project root.
-- So the records are current before every turn ends, and Now carries what a summary loses: the method in use (one
-  line), what just finished, any reply owed to the user, the next action. The user may open a fresh session daily.
-- After a compaction the hook brings back Now, the newest active directives (first line each), open runs and open
-  decisions in under 9,000 characters (a longer hook output reaches the model only as a 2 KB preview); when it says
-  more exist, or the preview note appears, run `bash hooks/session-start.sh .`.
+- So the records are current before every turn ends, and Now opens with five short lines a summary loses:
+  `Method in use`, `Reply owed` (or none), `Running` (and what to do when each ends), `Next` (and why), `Ruled out`
+  (with why); the Resume names a missing one (`NOW INCOMPLETE`). The user may open a fresh session daily.
+- After a compaction the hook brings back, in this order and under 9,000 characters (a longer output reaches the
+  model only as a 2 KB preview): Now, the active directives (rejections always, omitted ids named), the Queue, open
+  runs, open decisions, the goal, the site and memory. The first action after a compaction with no `# Resume` block
+  above it is `bash hooks/session-start.sh .` (12-17: most compactions of three projects got none); so is one whose
+  Resume says entries were omitted. `hourly.py` shows the hook's last runs for the project.
 - Numbers you report come from report.md / verdict.json, never from the summary.
 - **Fewer calls per turn.** Every tool call re-reads the whole context (~200k tokens): collect independent facts in
   one Bash call (label each part, keep each exit status visible) and batch independent record edits and launches once

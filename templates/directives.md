@@ -11,7 +11,8 @@
 - D-001 · 2026-12-05 · all · "the user's words, verbatim"
   - PI reading: how you apply it (a reading that narrows scope beyond the words waits for the user's confirmation)
 
-- D-002 · 2026-12-05 · all · "stop proposing X" — rejected: X (the user's reason); checked before any proposal
+- D-002 · 2026-12-05 · all · "stop proposing X" — rejected: X (the user's words; why); checked before any proposal
+  (a user's question is not a rejection; the PI's own choices go to decisions.jsonl)
 
 ## Retired
 - D-000 · date · scope · text — superseded by D-xxx | merged into D-xxx | kit <commit>

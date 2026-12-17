@@ -38,42 +38,31 @@ out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any su
        "HOURLY JOB: CronList now; if the kit's hourly check job is missing, CronCreate it with the verbatim text in "
        "the template's templates/CLAUDE.md \"Hourly check and kit update\" (17 * * * *, recurring), replacing any other.",
        "REPLIES: plain Korean, answer first, ids and terms in words (CLAUDE.md); files in English."]
-import subprocess
-try:                                    # this machine's block of process/sites.md, or a NEW SITE note (scripts/sites.py)
-    site = subprocess.run(["python3", os.environ["SITEPY"] if os.path.exists(os.environ.get("SITEPY", "")) else "scripts/sites.py"], capture_output=True, text=True, timeout=20).stdout.strip()
-except (OSError, subprocess.TimeoutExpired):
-    site = ""
-if site:
-    out += ["", "## Site", cap(site, 900, "process/sites.md")]
+import re, subprocess
+
+def section(text, name):
+    body, f = [], False
+    for ln in text.splitlines():
+        if ln.startswith("## "):
+            f = ln[3:].strip().lower().startswith(name)
+            continue
+        if f:
+            body.append(ln)
+    return "\n".join(ln for ln in body if not ln.lstrip().startswith(("<!--", "-->"))).strip()
+
+# Order = what a compacted PI must not lose (12-17 review: Queue was never printed, directives and Now were cut,
+# rejections and stale requests came after long narrative): Now, directives (rejections first), Queue, jobs,
+# decisions, then goal, site and memory. The total is capped at the end, so the last parts give way first.
 r = read("RESEARCH.md")
 if r is None:
     out += ["", "(no RESEARCH.md: write it from templates/RESEARCH.md)"]
 else:
-    now, f = [], False
-    for ln in r.splitlines():
-        if ln.startswith("## "):
-            f = ln.startswith("## Now")
-            continue
-        if f:
-            now.append(ln)
-    out += ["", "## RESEARCH.md — Now", cap("\n".join(now).strip(), 3500, "RESEARCH.md")]
-
-ch = read("CHARTER.md")                 # the goal and the research directions the user added drive the work
-if ch is not None:
-    sec, cur = {}, None
-    for ln in ch.splitlines():
-        if ln.startswith("## "):
-            cur = ln[3:].strip().lower()
-            sec[cur] = []
-        elif cur is not None and ln.strip() and not ln.lstrip().startswith(("<!--", "-->")):
-            sec[cur].append(ln)
-    goal = next((v for k, v in sec.items() if "goal" in k), [])
-    dirs = next((v for k, v in sec.items() if "directions the user added" in k), [])
-    out += ["", "## CHARTER.md — goal (section 1: main goal, areas, how work is chosen, rules)",
-            cap("\n".join(goal).strip(), 1800, "CHARTER.md")]
-    if dirs:
-        out += ["", "## CHARTER.md — directions the user added (act on them: PROCESS.md, Theses)",
-                cap("\n".join(dirs).strip(), 1200, "CHARTER.md")]
+    now = section(r, "now")
+    need = ["Method in use", "Reply owed", "Running", "Next", "Ruled out"]
+    miss = [k for k in need if not re.search(r"^\s*-\s*" + re.escape(k) + r"\b", now, re.M | re.I)]
+    if miss:
+        out += ["", f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now (templates/RESEARCH.md): write them first"]
+    out += ["", "## RESEARCH.md — Now", cap(now, 2600, "RESEARCH.md")]
 
 d = read("process/directives.md")
 if d is not None:
@@ -85,29 +74,26 @@ if d is not None:
         elif ents and ln.strip() and ln[:1] in " \t" and "PI reading" not in ln:
             ents[-1].append(ln)
     items = ["\n".join(e) for e in ents]
+    rej = [e for e in items if re.search(r"\brejected:", e, re.I)]
+    rest = [e for e in items if e not in rej]
     keep, n = [], 0
-    for e in reversed(items):                                         # newest last in the file: keep the newest
-        if n + len(e) > 2000:
-            break
-        keep.insert(0, e); n += len(e) + 1
+    for e in rej + rest[::-1]:                                        # rejections, then the newest first
+        if n + len(e) > 2300:
+            continue
+        keep.append(e); n += len(e) + 1
+    keep = [e for e in items if e in keep]                            # file order
+    gone = [re.match(r"-\s*(\S+)", e).group(1) for e in items if e not in keep and re.match(r"-\s*(\S+)", e)]
     size = len("\n".join(act).encode())
-    if len(keep) < len(items) or size > 3072:                         # say so first, before the list
-        out += ["", f"DIRECTIVES INCOMPLETE: {len(items)} active, {size // 1024} KB (cap 3 KB), {len(items) - len(keep)} not shown"
-                " -> read process/directives.md in full before deciding, dispatching or launching, and consolidate it now"
-                " (PROCESS.md, the process/directives.md row)"]
-    out += ["", "## Active directives (whole entries; the PI's own readings are in the file)"] + keep
+    out += ["", "## Active directives (whole entries, rejections always; the PI's readings are in the file)"] + keep
+    if gone or size > 3072:
+        out.append(f"DIRECTIVES INCOMPLETE: {len(gone)} of {len(items)} active not shown ({', '.join(gone)[:300]}); "
+                   f"active part {size // 1024} KB (cap 3 KB): grep those ids in process/directives.md before deciding, "
+                   "and consolidate it now")
 
-m = read("process/memory.md")          # the project's portable memory (lessons, preferences, pointers): travels with git
-if m is not None:
-    items = [ln for ln in m.splitlines() if ln.startswith("- ")]
-    keep, n = [], 0
-    for ln in reversed(items):                                        # newest last in the file: keep the newest whole
-        if n + len(ln) > 1800:
-            break
-        keep.insert(0, ln); n += len(ln) + 1
-    out += ["", "## Project memory (process/memory.md)"] + keep
-    if len(keep) < len(items):
-        out.append(f"... {len(items) - len(keep)} older items: read process/memory.md")
+if r is not None:
+    q = section(r, "queue")
+    if q:
+        out += ["", "## RESEARCH.md — Queue (an item with no progress for 6 h gets its next step first)", cap(q, 1300, "RESEARCH.md")]
 
 closed = {o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")}
 run, stale = [], {}
@@ -123,11 +109,13 @@ for f in sorted(glob.glob("experiments/*/jobs.jsonl")):
                 stale.setdefault(exp, []).append(rid)
             else:
                 run.append(f"- {exp} {rid} {x.get('where', '')} {x.get('status') or ''}".rstrip())
-out += ["", "## Jobs not reconciled yet (experiments/*/jobs.jsonl)"] + (run[-15:] or ["- none"])
-if len(run) > 15:
-    out.append(f"... {len(run) - 15} more: read experiments/*/jobs.jsonl")
-for exp, ids in stale.items():
-    out.append(f"- {exp} {', '.join(ids[:4])}{' ...' if len(ids) > 4 else ''} <- E is CLOSED: fix these {len(ids)} lines")
+out += ["", "## Jobs not reconciled yet (experiments/*/jobs.jsonl)"] + (run[-12:] or ["- none"])
+if len(run) > 12:
+    out.append(f"... {len(run) - 12} more: read experiments/*/jobs.jsonl")
+if stale:                               # one line: a long list here pushed decisions and the goal out of the Resume
+    lst = ", ".join(f"{e} ({len(i)})" for e, i in stale.items())
+    out.append(f"- CLOSED experiments with open run lines: {lst[:300]}{' ...' if len(lst) > 300 else ''} -> "
+               "`python3 scripts/watch.py --reconcile`")
 
 byid = {}
 for x in jsonl("decisions.jsonl"):
@@ -137,6 +125,42 @@ dec = [f"- {k} {x.get('what', '')}"[:200] for k, x in byid.items() if x.get("sta
 out += ["", "## Open decisions (decisions.jsonl)"] + (dec[-10:] or ["- none"])
 if len(dec) > 10:
     out.append(f"... {len(dec) - 10} more: read decisions.jsonl")
+
+ch = read("CHARTER.md")                 # the goal and the research directions the user added drive the work
+if ch is not None:
+    sec, cur = {}, None
+    for ln in ch.splitlines():
+        if ln.startswith("## "):
+            cur = ln[3:].strip().lower()
+            sec[cur] = []
+        elif cur is not None and ln.strip() and not ln.lstrip().startswith(("<!--", "-->")):
+            sec[cur].append(ln)
+    goal = next((v for k, v in sec.items() if "goal" in k), [])
+    dirs = next((v for k, v in sec.items() if "directions the user added" in k), [])
+    out += ["", "## CHARTER.md — goal (section 1: main goal, areas, how work is chosen, rules)",
+            cap("\n".join(goal).strip(), 1500, "CHARTER.md")]
+    if dirs:
+        out += ["", "## CHARTER.md — directions the user added (act on them: PROCESS.md, Theses)",
+                cap("\n".join(dirs).strip(), 1000, "CHARTER.md")]
+
+try:                                    # this machine's block of process/sites.md, or a NEW SITE note (scripts/sites.py)
+    site = subprocess.run(["python3", os.environ["SITEPY"] if os.path.exists(os.environ.get("SITEPY", "")) else "scripts/sites.py"], capture_output=True, text=True, timeout=20).stdout.strip()
+except (OSError, subprocess.TimeoutExpired):
+    site = ""
+if site:
+    out += ["", "## Site", cap(site, 800, "process/sites.md")]
+
+m = read("process/memory.md")          # the project's portable memory (lessons, preferences, pointers): travels with git
+if m is not None:
+    items = [ln for ln in m.splitlines() if ln.startswith("- ")]
+    keep, n = [], 0
+    for ln in reversed(items):                                        # newest last in the file: keep the newest whole
+        if n + len(ln) > 1200:
+            break
+        keep.insert(0, ln); n += len(ln) + 1
+    out += ["", "## Project memory (process/memory.md)"] + keep
+    if len(keep) < len(items):
+        out.append(f"... {len(items) - len(keep)} older items: read process/memory.md")
 out += ["", "Helpers: `source scripts/kit.sh` (cl, cx, ex, cresult). Wait: `python3 scripts/watch.py --until <next check, <= 30 min>` (PROCESS.md, The loop)."]
 
 text = cap("\n".join(out), LIMIT - 200, "RESEARCH.md / process/directives.md")

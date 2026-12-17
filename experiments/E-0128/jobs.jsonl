@@ -956,3 +956,27 @@
 {"run_id": "E-0128-p68grid16", "event": "note", "why": "p68 grid shard 16: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820334"}
 {"run_id": "E-0128-p68grid01", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820319"}
 {"run_id": "E-0128-p68grid02", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820320"}
+{"run_id": "E-0128-p68grid03", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820321"}
+{"run_id": "E-0128-p69t_A16", "event": "end", "why": "p69 A16 teacher (orig W16 weights, bf16 compute, KV bf16, state fp32), gs15 GPU 0, 107 s", "rc": 0}
+{"run_id": "E-0128-p69s_A16", "event": "end", "why": "p69 A16 smoke 24 cells (4 heads x w32/16/8/4/3/2), gs15 GPU 0, ~5 min", "rc": 0}
+{"run_id": "E-0128-p69t_A32", "event": "end", "why": "p69 A32 teacher (orig W16 weights, fp32 compute via p69_gdn32 fp32 GDN prefill + TRITON_F32_DEFAULT=ieee), gs15 GPU 1, 341 s", "rc": 0}
+{"run_id": "E-0128-p69t_A432", "event": "end", "why": "p69 A432 teacher (W4 weights, fp32 compute), gs15 GPU 2, 348 s", "rc": 0}
+{"run_id": "E-0128-p69s_A32", "event": "started", "why": "p69 A32 smoke 24 cells at ~44 s/cell, gs15 GPU 1; eta ~20 min after start (04:42 UTC start)"}
+{"run_id": "E-0128-p69s_A432", "event": "started", "why": "p69 A432 smoke 24 cells at ~44 s/cell, gs15 GPU 4; eta ~25 min after start (04:46 UTC start)"}
+{"run_id": "E-0128-p68grid01", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid02", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid03", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid04", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid05", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid06", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid07", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid08", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid09", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid10", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid11", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid12", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid13", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid14", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid15", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68grid16", "event": "eta", "eta": "2026-12-17T16:45"}
+{"run_id": "E-0128-p68diag2", "event": "end", "status": "done", "rc": 0, "t": 1797482767, "why": "PI: diagnostic read by exec_p68 (slurm log)"}

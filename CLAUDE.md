@@ -28,7 +28,7 @@ it is in every turn. -->
   never ration it (a call failing on the limit: seat -> Claude).
 
 ## Resume and wake
-1. Start, compaction, missing state: the hook's "# Resume" (missing or a preview -> `bash hooks/session-start.sh .`).
+1. Start or compaction: no "# Resume" above, a preview or ids omitted -> first `bash hooks/session-start.sh .`.
    Numbers from report.md / verdict.json.
 2. Do the recorded next action. Never re-read code, logs or old documents to rebuild state: a fact missing from the
    records is a missing record: write it first. Helpers: `source scripts/kit.sh`.
@@ -43,10 +43,11 @@ it is in every turn. -->
 - Before long work -> Now: run ids, why, what to do when each ends.
 - An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8 checklist, outcomes,
   claims, `python scripts/history.py`, RESEARCH.md Recent.
-- An option the user rejected -> directives.md `rejected: <option> (why)`; check that list before proposing.
+- An option the user rejected (their words; a question is none) -> directives.md `rejected: <option> (why)`; check
+  it before proposing.
 - Kit gap or bottleneck (a kit file misbehaves, slows work) -> `issue.py report`.
 - Every task cleans up its temp files, caches, remote copies, `bg` loops.
-- RESEARCH.md: rewritten, <= 5 KB; Now current at every turn end.
+- RESEARCH.md <= 5 KB; Now current at every turn end.
 
 ## Site and memory
 - Machine facts (root, Claude binary, GPUs, assets, template clone) live only in this
@@ -57,6 +58,6 @@ it is in every turn. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 2f28db0
+- Kit: 67d3bb6
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

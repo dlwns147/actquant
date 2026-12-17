@@ -161,3 +161,9 @@ Evidence moved out of PROCESS.md, quoted as it was, under the section and paragr
 - "(12-17: subset E-0103 failed three times on memory, E-0089 waited 2 h on login-node memory; the model location and temp cleanup were pointed out twice by users)"
 ### General statements
 - "(12-16/12-17 subset: three user corrections for general statements from 8 maps / 8 builds in decisions, the findings digest and replies, with the proof directive active; an earlier decision's sentence was re-read as a premise)"
+
+## 12-17 (compaction review: work/1217-compact)
+### Context (Resume after a compaction)
+- "(12-17: no Resume hook output after any of qtopics' 13 compactions since 12-14, 8 of subset's last 9, nlp's 6 since 12-08; actquant 16/16; the hooks run fine by hand in 0.1-1.6 s; PIs ran session-start.sh themselves after ~1 of 64 compactions. The Resume never printed the Queue, cut Now at 3.5 KB and dropped older directives such as consolidated method rules)"
+### Directives: only the user's instructions and rejections
+- "(12-17 subset: a user's question became a 'rejected' entry; 'use existing data if possible' became a prohibition that stopped two experiments)"

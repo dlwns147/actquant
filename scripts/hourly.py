@@ -106,6 +106,19 @@ def unscoped_general() -> list:
     return out
 
 
+def resume_runs() -> str:
+    """The last Resume hook runs for this project (12-17: most compactions of 3 projects showed no Resume): a fact for
+    the PI, who after a compaction with no '# Resume' block above runs `bash hooks/session-start.sh .` itself."""
+    import os
+    f = Path(os.environ.get("KIT_WAKE_DIR") or Path.home() / ".cache" / "rloop" / "wake") / "hook.log"
+    here = str(Path.cwd().resolve())
+    try:
+        rows = [ln for ln in f.read_text(errors="replace").splitlines() if ln.split("\t")[2:3] == [here]]
+    except OSError:
+        rows = []
+    return "\n".join(rows[-3:]) or "none logged for this project (the hook did not run here since the kit logged it)"
+
+
 def main() -> int:
     if not Path("CHARTER.md").exists():
         print("hourly.py: run it from the project root (no CHARTER.md here)")
@@ -129,6 +142,8 @@ def main() -> int:
     if tidy.exists():
         print(f"=== last dtidy ({(time.time() - tidy.stat().st_mtime) / 3600:.1f} h ago) ===")
         print(tidy.read_text(errors="replace").strip() or "(empty: still running?)")
+    print("=== Resume hook (kit-hook.sh log: time, trigger, root, folder, bytes, seconds) ===")
+    print(resume_runs())
     ug = unscoped_general()
     if ug:
         print(f"=== UNSCOPED GENERAL ({len(ug)}): add `drv-n` or `scope: ...`, or write 'measured on ... only' "

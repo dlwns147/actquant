@@ -3,15 +3,17 @@
 Updated: {date}
 
 ## Now
-<!-- What runs and why, what to do when it ends, the next action. Overwrite every time. -->
+<!-- The first five lines are required (the Resume names a missing one); short; overwrite every time. -->
 - Method in use: (one line: what "ours" is right now; a summary loses this first)
+- Reply owed: (the answer the user is still owed, or none)
 - Running: (experiment, run ids, assigned GPUs and their release condition, when each result is expected (eta),
   executor / Codex calls — and what to do when each ends)
+- Next: (the next action, its trigger and why)
+- Ruled out: (options dropped, each with why and by whom: user rejection id or decision id)
 - Portfolio: (topic of each of the last six first tests; per active goal its last first test and the last decision it
   changed)
-- Just finished / reply owed: (the last thing done; any answer the user is still owed)
+- Just finished: (the last thing done)
 - Armed wait: (`python3 scripts/watch.py --until HH:MM [--ok ...]`)
-- Next: (the next action and its trigger)
 - Open decisions: (ids in decisions.jsonl)
 
 ## Standing
