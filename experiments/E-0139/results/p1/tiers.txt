@@ -1,0 +1,53 @@
+{
+ "n_test": 5000,
+ "n_math500": 500,
+ "listed_anywhere (held119 pool listing, pool2048, mathheld76, sel119, acc*, pilot)": 2470,
+ "T1_strict_untouched = test - every id mentioned in any E-0118..E-0139 manifest incl. pool listings": {
+  "n": 2530,
+  "math500": 0,
+  "other": 2530,
+  "by_level": {
+   "Level 1": 25,
+   "Level 2": 63,
+   "Level 3": 796,
+   "Level 4": 808,
+   "Level 5": 838
+  },
+  "level345": 2442
+ },
+ "T2_untouched_by_selection/calibration/dev/verdict (pool listing held119 NOT counted; ids used: sel119 32, pool2048 test part 512, acc*, mathheld76 120)": {
+  "n": 4338,
+  "math500": 370,
+  "other": 3968,
+  "by_level": {
+   "Level 1": 391,
+   "Level 2": 785,
+   "Level 3": 951,
+   "Level 4": 1070,
+   "Level 5": 1141
+  },
+  "level345": 3162
+ },
+ "T3_held119_pool_not_used_downstream = held119 - T2-used (A0 traces were generated for these in E-0119; never selected/calibrated/dev/verdict)": {
+  "n": 1808,
+  "math500": 370,
+  "other": 1438,
+  "by_level": {
+   "Level 1": 366,
+   "Level 2": 722,
+   "Level 3": 155,
+   "Level 4": 262,
+   "Level 5": 303
+  },
+  "level345": 720
+ },
+ "sets": {
+  "held119": 1958,
+  "pool2048_test_part": 512,
+  "mathheld76": 120,
+  "mathheld76_in_held119": 120,
+  "nonpool_ids": 544,
+  "pool2048_in_held119": 0,
+  "sel119_or_acc_in_held119": 32
+ }
+}

@@ -1,0 +1,4 @@
+{"run_id":"E-0139-p1-smoke","where":"gs15:gpu4","gpus":1,"gpu_ids":[4],"gpu_type":"RTX PRO 6000 Blackwell","log":"/SSD/actquant_rloop/E-0139/logs/smoke.log","cmd":"run139.sh 2 out_smoke CHK","code_rev":"uncommitted","status":"running","host":"gs15"}
+{"run_id":"E-0139-p1-full8","where":"gs15:gpu4","gpus":1,"gpu_ids":[4],"gpu_type":"RTX PRO 6000 Blackwell","log":"/SSD/actquant_rloop/E-0139/logs/full.log","cmd":"run139.sh 8 out_full (8 c24 traces, widths 2,3)","code_rev":"uncommitted","status":"running","host":"gs15","eta":"2026-12-18T01:30"}
+{"run_id":"E-0139-p1-smoke","event":"end","status":"ok","note":"2 traces CHK; ref-vs-ref 0"}
+{"run_id":"E-0139-p1-full8","event":"end","status":"ok","note":"8 traces, widths 2,3; ~17 min"}

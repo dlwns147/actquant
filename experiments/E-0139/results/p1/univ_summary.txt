@@ -1,0 +1,21 @@
+{
+ "n_test": 5000,
+ "n_math500_matched": 500,
+ "n_used_idx": 2470,
+ "n_used_in_math500": 500,
+ "n_files": 82,
+ "untouched_all": 2530,
+ "untouched_math500": 0,
+ "untouched_other": 2530,
+ "untouched_by_level": {
+  "Level 1": 25,
+  "Level 2": 63,
+  "Level 3": 796,
+  "Level 4": 808,
+  "Level 5": 838
+ },
+ "used_by_experiment": {
+  "E-0119": 1958,
+  "E-0126": 512
+ }
+}
