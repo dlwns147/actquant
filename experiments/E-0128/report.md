@@ -1161,3 +1161,12 @@ Calls: 12-17 p72: gs15 GPU 5/0/1, code/p72/*, ana_p72.py, results/p72.
 
 ## p74 — PW 포함 배포-정확 chunk 경로 (12-17)
 상세: results/probes/p74.md. 요약: (1) replay vs 토큰별 배포 경로 = 1 ulp 흔든 대조와 같은 혼돈 발산(버그 아님; fp32 허용 일치는 원리적으로 불가). (2) 단일 head 비용은 PW+토큰별 반올림에서도 깊이에 따라 단조 감소(0 ≫ 6 > 12 > 18) — 12-17층 상승 재현 안 됨. (3) whole-plan JSD: HG7 < H7 < DB7 (replay K3 off 6.46/7.31/8.66, K3 on 7.46/8.43/9.44 e-3); DB7−H7 = +1.35±0.17 / +1.01±0.19 → 정확도 순서(H7<DB7<HG7)의 DB7/H7 역전 그대로. (4) 지시대로 grid/DP/MATH 미실행. 상태: done_negative.
+
+## p76 (12-17) — 긴 추론 trace(calibration, 비벤치) 위 head 상태 비용: 단계 1·3 완료, 격자 실행 중 (launched)
+- 답: **비벤치 calibration trace 24개(326,610 토큰, 15개 상한 도달) 위에서 계획 전체 JSD 순서 = 정확도 순서 (H7 7.42e-3 > DB7 6.24e-3 > HG7 5.50e-3; H7−DB7 +1.18e-3, z 8.7, 24/24 trace; HG7−DB7 −0.75e-3).** 위치별 p72와 같은 모양: H7이 0–2K에서는 낫고(−0.23e-3) 2–8K +1.02, 8–16K +1.81e-3로 나빠지며, HG7=DB7 at 8–16K (−0.17e-3, z −1.1). 단계 3 통과 (한계: 계획 3개, trace 24개).
+- 프롬프트: DeepScaleR-Preview (AIME≤2023/AMC/Omni-MATH/STILL)에서 MATH train+test·MATH-500·AIME24/25·E-0132 모든 문항과 8-gram 겹침 > 20 %인 10,487개를 제거한 뒤 96개 (D-126 준수). 생성 = fp32 상태 + W4 + K3, cap 16,384, 192행 (133행 상한 도달). KV 풀 416 K 토큰 → 한 번에 24행이 최대 (48행은 선점으로 실패).
+- 설정 점검(스모크 1회, 20셀): 참조 vs 참조 = 0 (정확히); 접두 재사용 = 전체 forward (비트 동일); cast-only(w16)는 0이 아님 (층 0 head 5 1.5e-5 = 그 head w2의 9 %, 층 12 0.8 %, 층 18 0.4 %); 폭 단조: 층 6/12/18 모든 단계 z 6–26, 층 0은 w3→w2 비단조 (z −1.3). 배포와의 차이 8개 표: `results/probes/p76.md` (fp32 연산, 16 토큰 chunk 상태 코덱, teacher-forced, top-128+rest, 5번째 위치 점수 등).
+- 속도: 셀 시간 고정비의 원인 = 요청별 점수 커널 launch; 점수를 step 단위로 모아 층 23 셀 70 → 26 s (JSD 동일). width 2 × 768 head = 평균 75 s/셀 = **16.4 GPU-h** (wall 3–5.5 h, 빈 GPU 수에 따름). **폭 3, 4, 6을 전부 재면 +48 GPU-h로 예산(24) 초과** → 단계 B 범위는 w2 결과 후 결정 필요 (상위 비용 head 154 × {3,4,6} = +9.6 GPU-h, 또는 `--fill` 보간). 지금까지 ≈ 2.5 GPU-h.
+- 실행 중: run id `E-0128-p76-wA` (gs15 GPU 2/4/0, 빈 GPU가 생기면 `wait76.sh`가 워커 추가; 층 shard 24개, 완료 `p76/claim_c24_wA/L*/done`). 단계 4(DP) 스크립트 `code/p76/mkp76dp.py`는 p69 비용으로 H7/H9를 비트 단위로 재현함을 확인 (미실행: 비용 대기). 단계 5 준비: 보류 MATH-500 표본 120문항 `E-0132/items/mathheld76.json`, 체인 `code/p76/p76chain2.sh` (**미실행**, 11개 정확도 작업).
+- status: launched (단계 2 실행 중; 4–5 미실행). 상세 `results/probes/p76.md`.
+Calls: 12-17 p76: gs15 GPU 1/7 (생성, 스모크, 프로파일, 계획 점검), 격자 GPU 2/4/0+; code/p76/*, results/p76.
