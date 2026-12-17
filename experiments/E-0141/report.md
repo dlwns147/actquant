@@ -1,4 +1,4 @@
-status: REJECT — K1 (off-subspace write ring) 는 1.5배 기준 미달 (DEC-1218-f). 커널·screen 진행 안 함.
+status: done        # REJECT (feasibility oracle); closed 12-18 03:35 KST, outcome in knowledge/outcomes.jsonl
 
 # E-0141
 

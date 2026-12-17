@@ -139,5 +139,5 @@
 - E-0138 · - · E-0138 — First test (batch 261217-2304-req-h15F K1+K2): long-horizon state pricing (Eq. 8 on 16K traces / 2612.12939 corrected 2K Fisher / cap-probability) vs 2K Eq. 8 at 4.45 bits/value
 - E-0139 · - · E-0139 — First test step 0 (batch 261217-2354-req-KSlo K2): exact codec replay vs one-step residual head ranking at 2-3 bits (overwrite-preserving allocation) + untouched item inventory · running
 - E-0140 · - · E-0140 — First test (batch 261218-0011-req-Hmqn K1): backward-free / short-backward long-horizon state prices (forward R x per-layer sensitivity, 2609.30950 Gramian) vs B / C plans, paired long-trace replay · running
-- E-0141 · - · E-0141 — feasibility oracle (batch 261218-0109-ChTN K1, C-0167): fixed key basis r=16 + 4-entry ring of recent off-subspace writes vs equal-byte static rank, fp32 GDN recurrence on 24 p76 traces (REJECT if < 1.5x in 2-16K) · running
+- E-0141 · - · E-0141 — feasibility oracle (batch 261218-0109-ChTN K1, C-0167): fixed key basis r=16 + 4-entry ring of recent off-subspace writes vs equal-byte static rank, fp32 GDN recurrence on 24 p76 traces (REJECT if < 1.5x in 2-16K) · closed: REJECT (G-0172)
 - E-0142 · - · E-0142 — step 0 (batch 261218-0109-ChTN K2, C-0168): fp32 GDN state (FF) vs carried 7 MB DB7 state (QQ) from t0=4096 on open-at-4K dev traces, KILL-traj if FF-QQ ub < +5 · running
