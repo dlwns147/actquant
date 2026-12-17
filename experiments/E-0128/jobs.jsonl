@@ -1026,3 +1026,20 @@
 {"run_id": "E-0128-p69s_A432", "event": "end", "why": "p69 A432 smoke 24 cells done, 43.7 s/cell, rc 0", "rc": 0}
 {"run_id": "E-0128-p69grid", "event": "note", "why": "NOT started: 3840 cells x 43.7 s = 46.6 GPU-h (6 gs15 GPUs ~7.8 h wall) vs budget 10 GPU-h; PI decision needed (arm A432 recommended)"}
 {"run_id": "E-0128-p68grid02", "event": "end", "status": "done", "rc": 0, "start": 1797481290, "end": 1797484371, "slurm": "1820320"}
+{"run_id": "E-0128-p68stop", "event": "end", "why": "DEC-1217-e: p68 stopped; own Slurm 1820319-21,1820884-89 scancel'd; gs15 x68 claim/p68w/python PIDs killed by exact PID (GPUs 2,5,7 freed)"}
+{"run_id": "E-0128-p69f_test", "event": "end", "why": "prefix-reuse test, 128 windows: S_12_5_2/S_12_5_4/S_23_31_2/S_0_0_2 per-window JSD bit-identical (max diff 0.0) to the full-forward smoke; s/cell 43.7 (L0, no prefix) / 24.5 (layer 12) / 6.6 (layer 23); lm-head scoring of whole trace is not the cost (--noscore-whole no gain)", "rc": 0}
+{"run_id": "E-0128-p69f_grid", "event": "started", "why": "A432 grid 768 heads x {2,3,4,6,8} = 3840 cells, 64 windows, prefix reuse, claim workers per layer shard on gs15 GPUs 0,1,2,4,5,7 (code69/claimf.sh; logs/p69f_claim_gpu*.log; out p69/A432/cellsf64)", "start": 1797485618, "eta": 1797493500, "eta_note": "est 11.6 s/cell avg x 3840 / 6 GPUs = ~2.1 h; layer 0-2 cells ~22 s (no prefix)"}
+{"run_id": "E-0128-p69chain", "event": "started", "why": "detached login-node chain code/chain69.sh (pid 3120449): grid done -> 12 group cells (GL6/12/18 on gpus 0,1,2) -> pull + ana_p69g.py -> mkp69dp.py -> conv + accjobs + p52acc.sh x8 on gpus 0,1,2,4,5,7; log results/p69/chain.log", "start": 1797485843, "eta": 1797493800}
+{"run_id": "E-0128-p68grid03", "event": "end", "status": "done", "rc": 0, "t": 1797486359, "why": "PI reconcile: p69 smoke read / p68 stopped (DEC-1217-e)"}
+{"run_id": "E-0128-p69t_A16", "event": "end", "status": "done", "rc": 0, "t": 1797486359, "why": "PI reconcile: p69 smoke read / p68 stopped (DEC-1217-e)"}
+{"run_id": "E-0128-p69s_A16", "event": "end", "status": "done", "rc": 0, "t": 1797486359, "why": "PI reconcile: p69 smoke read / p68 stopped (DEC-1217-e)"}
+{"run_id": "E-0128-p69t_A32", "event": "end", "status": "done", "rc": 0, "t": 1797486359, "why": "PI reconcile: p69 smoke read / p68 stopped (DEC-1217-e)"}
+{"run_id": "E-0128-p69t_A432", "event": "end", "status": "done", "rc": 0, "t": 1797486359, "why": "PI reconcile: p69 smoke read / p68 stopped (DEC-1217-e)"}
+{"run_id": "E-0128-p69s_A32", "event": "end", "status": "done", "rc": 0, "t": 1797486359, "why": "PI reconcile: p69 smoke read / p68 stopped (DEC-1217-e)"}
+{"run_id": "E-0128-p69s_A432", "event": "end", "status": "done", "rc": 0, "t": 1797486359, "why": "PI reconcile: p69 smoke read / p68 stopped (DEC-1217-e)"}
+{"run_id": "E-0128-p69grid", "event": "eta", "eta": "2026-12-17T17:00"}
+{"run_id": "E-0128-p68stop", "event": "end", "status": "done", "rc": 0, "t": 1797486359, "why": "PI reconcile: p69 smoke read / p68 stopped (DEC-1217-e)"}
+{"run_id": "E-0128-p69f_test", "event": "eta", "eta": "2026-12-17T17:00"}
+{"run_id": "E-0128-p69f_grid", "event": "eta", "eta": "2026-12-17T17:00"}
+{"run_id": "E-0128-p69chain", "event": "eta", "eta": "2026-12-17T17:00"}
+{"run_id": "E-0128-p69f_test", "event": "end", "status": "done", "rc": 0, "t": 1797486364, "why": "PI: prefix-reuse test read (bit-identical)"}
