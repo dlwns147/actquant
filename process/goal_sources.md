@@ -109,3 +109,4 @@
 - G-74 · 12-17 23:5x · "2612.12939를 개선하는게 목표가 될수 잇지 않나?" -> req batch scouts/261217-2354-req-KSlo; DEC-1218-a (E-0138 p2, E-0139 p1).
 - G-75 · 12-18 00:3x · "16k gradient 를 해도 되는데 맨날 gradeint 를 잴수 있는 건 아니잖아 그거까지 확장하면 좋겠는데" -> R: gradient-free (or one-time short gradient) long-horizon state pricing; req batch scouts/261218-0011-req-Hmqn -> value gate.
 - G-76 · 12-18 01:2x · "그니까 관련 최신 연구를 바탕으로 계속 gap 으로 모델링 제안을 하라고 프로세스를 밟아서" -> scout batches (literature-grounded modeling gaps) run continuously through the process; areas by Codex decision review process/decisions_calls/1218-areas.
+- G-77 · 12-18 01:3x · "quant 만 보지말고 좀 넓게봐라" -> two broader literature readers (process/lit/1218-areas/r4 state compression beyond quantization; r5 memory / recurrence-error theory, long-CoT failure mechanisms); batch areas widened accordingly.

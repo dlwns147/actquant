@@ -8,6 +8,7 @@
 > Tidied at every hourly check: overlapping entries merged into one (`merged D-a, D-b — <rule>`), Active <= 3 KB.
 
 ## Active
+- D-132 · 12-18 · PI · "quant 만 보지말고 좀 넓게봐라" - scouting and literature not limited to quantization: compression / pruning / eviction / low-rank state, memory management, associative-memory and dynamical-systems theory, long-CoT failure mechanisms.
 - D-131 · 12-18 · PI · "그니까 관련 최신 연구를 바탕으로 계속 gap 으로 모델링 제안을 하라고 프로세스를 밟아서" - keep scout batches running (latest-literature modeling gaps, areas by Codex decision review), not only user-request co-proposals.
 - D-130 · 12-17 · PI · "state 끼리만 보고할 떄는 비트 단위로 말해 그냥"
 - D-129 · 12-17 · all · merged D-127, D-128 - rejected: stride 1 (any length; use 16-32); cost from a 2-bit base (G-57); head groups in state costs / plans (G-62)
