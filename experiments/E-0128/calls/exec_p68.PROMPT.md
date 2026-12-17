@@ -67,3 +67,12 @@ Blackwell). Cancel the PENDING grid jobs (own job ids only; leave RUNNING ones),
 and the fq125 copy into the container path you need; never edit files a running job uses). First check bit-identity: one
 cell run on gs15 vs the same cell from a finished Slurm shard (or the smoke) must match exactly; if not, say so and use
 gs15 only for whole shards with their own reference dumped on gs15. Each job its own log; eta lines. End after launching.
+
+## Continuation 3 (PI, 12-17 14:0x)
+The 13 cancelled shards (grid04-16) now run nowhere - restore them first. No staging folder outside your scratchpad:
+stream files straight into the container, e.g. `tar -C <slurm assets dir> -cf - <files> | ssh -F
+/login2-data/leesangjun/.ssh/origin.conf gs02-gs15 "docker exec -i aqrl_main tar -xf - -C /SSD/actquant_rloop/E-0128/x68"`
+then rename code52 -> code68 INSIDE the container (docker exec ... sed). If a command is denied, split it into single
+steps and say which step was denied. GPU 1 and 4 on gs15 are p69's (ours), 3 and 6 are other users'. Run the bit-identity
+check on GPU 2 (one cell vs grid01's same cell), then shards on gs15 GPUs 2, 5, 7 (claim-based, own logs) AND resubmit the
+rest to Slurm RTXPro6000 (1 free slot now; more as grid01-03 end) so that every shard has a lane. eta lines. End.

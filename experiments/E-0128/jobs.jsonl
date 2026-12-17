@@ -980,3 +980,16 @@
 {"run_id": "E-0128-p68grid15", "event": "eta", "eta": "2026-12-17T16:45"}
 {"run_id": "E-0128-p68grid16", "event": "eta", "eta": "2026-12-17T16:45"}
 {"run_id": "E-0128-p68diag2", "event": "end", "status": "done", "rc": 0, "t": 1797482767, "why": "PI: diagnostic read by exec_p68 (slurm log)"}
+{"run_id": "E-0128-p68grid04", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid05", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid06", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid07", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid08", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid09", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid10", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid11", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid12", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid13", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid14", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid15", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
+{"run_id": "E-0128-p68grid16", "event": "end", "status": "cancelled", "rc": 0, "t": 1797483343, "why": "pending Slurm job cancelled to rehome on gs15 (exec_p68 cont.2)"}
