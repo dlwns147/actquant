@@ -99,3 +99,4 @@
 - G-64 · 12-17 18:5x · "아 그니까 왜 그룹 보정이 이기는지 분석을 하라고" + "아니 좀 실험 결과만 띡 내놓지 말고 잘안되면 원인을 분석하든가 해야 개선을 하지" -> p73
 - G-65 · 12-17 18:5x · "지금 state 도 확정못하는데 왜 계속 KV+state 까지하려고하는데" -> p70 accuracy runs killed; state only until settled
 - G-66 · 12-17 19:5x · "768개 head 전부를 KV 3비트를 켠 상태로 ... 이걸 또 왜해 3비트 고정하고 재는게 목표인가?" -> PI answered: K3 = the KV of every state comparison so far (state-only contest vs gradient / GGA+PW at K3); p75 + p69 (KV off) = two KV levels per head = the measured KV x state interaction; not a goal to fix K3.
+- G-67 · 12-17 19:5x · "아니 최종적으로는 kv3 을 고정해서 쓸게 아니잖아, 생성 길이 문제는 어케 해결할수 잇는데? 관련 연구는 뭐지? 지금 대부분의 선택을 pi가 하나 코덱스 없이?" -> Codex reading + decision review + literature reader started; PI hypothesis: GDN gate memory length (per-step rounding noise steady-state ~ 1/(1-a^2)) under-priced by 512-token windows.
