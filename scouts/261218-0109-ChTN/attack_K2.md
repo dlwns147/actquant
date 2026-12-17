@@ -1,0 +1,7 @@
+```attack
+A fresh pending-write queue can improve future rounding. At token 4,096, suppose the carried and rebuilt GDN matrices agree in the directions that matter for closing the answer. QQ inherits a populated PW queue. RQ starts with an empty queue because the fp32 prefill and one-time encode create no backlog. When the codec processes the next write, a queued residual in QQ can push it across a rounding threshold and suppress a likely closing token. On some prefixes, that one token choice sends the continuation wandering to the cap. RQ avoids those early misses, while FF also avoids rounding misses later in the continuation.
+
+On the same still-open MATH dev prefixes with Qwen3.5-4B W4 AWQ and K3 KV, suppose QQ, RQ and FF score 30%, 42% and 50%, with cap-hit rates of 60%, 48% and 40% at 16,384 tokens. RQ gains 12 points and recovers 60% of the FF gap. With the planned 2.5-point standard error, its 95% lower bound is about +7 points. The WIN fires even though no accumulated error in the carried matrix drives the result.
+
+Add one arm that starts from QQ and empties only its PW queue at token 4,096. Keep the matrix codes and scales, allocated 7 MB, K3 KV, codec and paired seeds fixed. The queue account predicts roughly 42% accuracy and 48% cap hits. If this arm stays near QQ while RQ wins, the queue reset alone cannot explain the recovery.
+```
