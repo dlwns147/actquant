@@ -1086,3 +1086,10 @@ Calls: 12-17 p64 continuation: code/p64gain.py, code/mkp64dp.py, results/p64/{an
 - 계획 C72/C82/C93 (code/mkp65.py): 측정 peak 71.99 / 82.18 / 93.09 MB. differs: state cost source; same: KV costs, DP, codec, budgets.
 - 정확도: P65C72/C82/C93 (+s10) gs15 GPU 4/5/7 launched 08:48, eta 12:30 / 16:00 (unverified). 결과 없음. 상세 `results/probes/p65.md`.
 Calls: 12-17 p65 continuation 2: ran code/ana_p65.py, code/mkp65.py; copied gs15 shard 4-7 cells to the shared store; results/p65/*, 6 lines in p52/accjobs.txt, 6 launch lines in jobs.jsonl.
+
+## p66 (head state costs by regression over random 64-head bundles, JSD only; cells running)
+- 설계: B2(전 head 2 bit) 기준, 셀 = 무작위 64 head를 폭 w ∈ {3,4,8}로 올림(768 head 균형 순열 12셀/순열, 각 head 순열 수만큼 등장), stride 128, p64 하네스·teacher·B2 셀 재사용. 핵심 624셀/폭(52 순열, head당 52회) = 1872셀; 추가 shard s13-s16(폭당 192셀)는 done 표지를 미리 만들어 둠(제거하면 실행). 스모크 R3_0: 9.1 s/셀, JSD 0.014016 (B2 0.014971 → 이득 9.5e-4, 64 head 번들은 측정 가능).
+- 예상: 1872 × 9.1 s + 39 shard × ~60 s ≈ 5.3 GPU-h (예산 10), GPU 0/2/4 3개 → 약 1.8 h (jobs.jsonl eta 12:14 KST, 비검증).
+- 주의: 폭당 셀 수(624) < head 수(768)라 회귀는 미결정계(ridge 필수). 추가 shard(816셀)로 늘리면 개선되는지 CV R²로 판단.
+- 코드: code/p66mk.py, p66w.sh, ana_p66.py(ridge CV, bootstrap, Spearman), mkp66dp.py(회귀 이득 head DP, 폭 6 = 4와 8의 중간 보간). 정확도(RG7/RG9p09 vs P52DB7/9, P64JD7/9)는 셀·분석 후.
+Calls: 12-17 p66 call 1: smoke, launched 3 workers (gs15 GPU 0/2/4), wrote analysis/DP scripts; no results yet.
