@@ -85,3 +85,4 @@
 - G-50 (2026-12-17 02:0x) "stride 1은 좀 아닌거 같은데 stride 1 할거면 decode token 수가 적어야 함" -> refines G-44: stride 1 only over a short decode window after prefill (D <= 128); exec_p61 tests cak1 A3 that way.
 - G-51 (2026-12-17 06:0x) "기준점 해봐 그래도 좀차이가 많이 날거 같은데, stride 1은 그만 좀 제안하고 다른 값으로 테스트 해보든지" -> p64: head JSD costs from a low-bit (all-2-bit) base, measured at strides 128 and 16 (no stride 1); p63 (stride-1 cells) cancelled and re-briefed at stride 16.
 - G-52 (2026-12-17 06:1x) "gradient로 계속하면 GGA랑 차이점이 안나올수 있음" -> plans must rest on our measured JSD costs, not GGA Eq. 8; gradient only as comparator/diagnostic. p64 re-briefed: 2-bit-base head JSD gains at widths 3/4/6/8, no gradient fill-in.
+- G-53 (2026-12-17 11:0x) "아 그럼 answer length 를 늘려서 측정하든 stride를 줄여서 측정하든 하면되지 왜 계속 head를 묶어서 보려는 거임 대체" -> single-head costs by a longer measured answer window (and smaller non-1 stride) instead of bundles; exec_p67 pilot on gs15 5/7.
