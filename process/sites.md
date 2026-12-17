@@ -64,4 +64,4 @@ facts here; research state stays in the other files. -->
 - GitHub push: sj_key_2 (root-only, /root/.ssh); NOTE /NAS here is NOT the login node's /home1 (different filesystems)
 - Site notes: process/site_notes.md "## gs15-nas"
 - Probe: process/site_status.gs15-nas.sh (free local GPUs -> idle lanes, /SSD > 97%; D-049)
-- Kit exception (12-18 06:35 KST): row 899d053 (install_hook.py --machine from hooks/session-start.sh) not applied here: it writes ~/.claude/settings.json and ~/.ssh, which D-113 forbids reading; wake stays the session cron.
+- Machine settings (12-18 06:5x KST): kit 899d053 applied after the user asked why not (install_hook.py --machine: launch guard, effort cap, pushes off, user hook, ssh reuse, wake registration); wake.py list shows this root watched.

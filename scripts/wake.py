@@ -153,7 +153,7 @@ def tick(idle: int, dry: bool) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["tick", "list"])
+    ap.add_argument("cmd", choices=["tick", "list", "loop"])
     ap.add_argument("--idle-min", type=int, default=45)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args(argv)
@@ -162,7 +162,31 @@ def main(argv=None) -> int:
         for root, cwd in roots().items():
             print(f"{root} ({cwd}): {state(root, cwd, ps, a.idle_min)}")
         return 0
+    if a.cmd == "loop":
+        return loop(a.idle_min)
     return tick(a.idle_min, a.dry)
+
+
+def loop(idle: int) -> int:
+    """Where cron does not work (containers): tick every 15 min for as long as the machine runs. One per machine: a
+    second start finds the lock held and exits. install_hook.py --machine starts it at every session start."""
+    import fcntl
+    DIR.mkdir(parents=True, exist_ok=True)
+    lock = open(DIR / "loop.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return 0
+    lock.write(f"{os.getpid()}\n")
+    lock.flush()
+    while True:
+        try:
+            print(time.strftime("%Y-%m-%d %H:%M:%S"), flush=True)
+            tick(idle, False)
+        except Exception as e:                         # noqa: BLE001  a bad tick never ends the loop
+            print(f"tick failed: {e}", flush=True)
+        sys.stdout.flush()
+        time.sleep(900)
 
 
 if __name__ == "__main__":

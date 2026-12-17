@@ -168,7 +168,10 @@ Work from the project root (the folder with CHARTER.md); every command below ass
    (hooks/kit-hook.sh) and, where crontab exists, a cron line for scripts/wake.py (below, "The wait"); `"wake": false`
    in kit.json turns the cron off. The hook finds the project from the session's folder (the root, one root up to
    three folders below, or the root named in a `.kit-root` file of the session folder) and prints its Resume at
-   startup and after every compaction; it stays silent in `claude -p` calls and packet folders.
+   startup and after every compaction; it stays silent in `claude -p` calls and packet folders. The project's own
+   hooks/session-start.sh also runs `install_hook.py --machine` from the template clone (sites.md `Template clone`)
+   at every start, so a new machine or container gets the hook, the launch guard, the effort cap and the wake
+   without this step.
 4. `python scripts/history.py`, then open a fresh session and check that "# Resume" appears.
 
 **Containers** the project creates (for a session or for runs) get `-e IS_SANDBOX=1`, so the Claude CLI accepts
@@ -258,7 +261,8 @@ state).
   `--ok` until the dependency Now names for it changes.
 - **Backstops.** The hourly check is one recurring scheduled job of the session, created at every session start with
   the fixed text in templates/CLAUDE.md "Hourly check and kit update" (the PI never writes its own version); its text
-  says "re-arm watch.py". Outside the session, cron runs scripts/wake.py every 15 min: a project with no live watch
+  says "re-arm watch.py". Outside the session, cron runs scripts/wake.py every 15 min (where cron does not work, as in most
+  containers, one `wake.py loop` per machine started by session-start.sh does the same): a project with no live watch
   whose session sat idle 45 min gets one PI turn (`claude -p --continue`). That turn does the hourly check and ends
   without arming a wait (it cannot hold one; the rules below on arming apply to interactive turns), and the next
   interactive turn arms one.

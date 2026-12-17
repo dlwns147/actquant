@@ -23,6 +23,7 @@ import re
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 HOOK = Path(__file__).resolve().parent.parent / "hooks" / "kit-hook.sh"
@@ -156,6 +157,79 @@ def cap_effort(path: Path) -> None:
         pass
 
 
+def cron_works() -> bool:
+    """crontab exists and a cron daemon runs (containers usually have neither)."""
+    if not shutil.which("crontab"):
+        return False
+    for d in Path("/proc").glob("[0-9]*"):
+        try:
+            if (d / "comm").read_text().strip() in ("cron", "crond", "busybox-crond"):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def wake_loop() -> None:
+    """No working cron: one detached `wake.py loop` per machine (it holds a lock, so a second start exits at once)."""
+    wake = Path(__file__).resolve().with_name("wake.py")
+    d = Path(os.environ.get("KIT_WAKE_DIR", Path.home() / ".cache" / "rloop" / "wake"))
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / "loop.log", "a") as log:
+        subprocess.Popen([sys.executable, str(wake), "loop"], stdin=subprocess.DEVNULL, stdout=log,
+                         stderr=subprocess.STDOUT, start_new_session=True)
+
+
+def register(root: str, cwd: str) -> None:
+    """The same line kit-hook.sh writes: wake.py wakes this root's session folder after a lost watch."""
+    d = Path(os.environ.get("KIT_WAKE_DIR", Path.home() / ".cache" / "rloop" / "wake"))
+    d.mkdir(parents=True, exist_ok=True)
+    f, line = d / "roots.txt", f"{root}\t{cwd}"
+    old = [ln for ln in (f.read_text().splitlines() if f.exists() else []) if ln != line]
+    t = d / "roots.tmp"
+    t.write_text("".join(x + "\n" for x in old + [line]))
+    os.replace(t, f)
+
+
+def session_hook(path: Path) -> None:
+    """The user-level kit hook, added only when missing (no rewrite, no .bak, when it is there)."""
+    try:
+        s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
+        groups = s.setdefault("hooks", {}).setdefault("SessionStart", [])
+        if any(f"bash {HOOK}" == h.get("command") for g in groups for h in g.get("hooks", [])):
+            return
+        for g in groups:
+            g["hooks"] = [h for h in g.get("hooks", []) if "kit-hook.sh" not in h.get("command", "")]
+        groups[:] = [g for g in groups if g.get("hooks")]
+        groups.append({"hooks": [{"type": "command", "command": f"bash {HOOK}", "timeout": 30}]})
+        path.parent.mkdir(parents=True, exist_ok=True)
+        t = path.with_name(path.name + ".rloop_tmp")
+        t.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
+        os.replace(t, path)
+    except (OSError, ValueError):
+        pass
+
+
+def machine(root: str, cwd: str, a) -> int:
+    """Everything a machine needs, run by a project's session-start.sh at every start (no manual step on a new
+    machine or container): ssh reuse, launch guard, effort cap, pushes off, the user-level hook, the wake (cron, or a
+    wake loop where cron does not work) and this root's wake registration."""
+    p = Path(a.settings).expanduser()
+    ssh_reuse(Path(a.ssh_dir).expanduser(), True)
+    guard(p)
+    cap_effort(p)
+    no_push(p, Path(a.global_config).expanduser())
+    session_hook(p)
+    if root and os.path.isfile(os.path.join(root, "CHARTER.md")):
+        register(os.path.abspath(root), os.path.abspath(cwd or root))
+    if not a.no_cron:
+        if cron_works():
+            cron(quiet=True)
+        else:
+            wake_loop()
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-push-only", action="store_true", help="only turn agent push notifications off")
@@ -168,6 +242,8 @@ def main(argv=None) -> int:
     ap.add_argument("--no-cron", action="store_true")
     ap.add_argument("--cron-only", action="store_true", help="the hook runs this at each session start (idempotent)")
     ap.add_argument("--guard-only", action="store_true", help="only (re)install the launch guard (session start runs it)")
+    ap.add_argument("--machine", metavar="ROOT", help="all machine settings + wake registration of ROOT (session-start.sh runs it)")
+    ap.add_argument("--cwd", default="", help="with --machine: the session folder of ROOT")
     a = ap.parse_args(argv)
     if (HOOK.parent.parent / "CHARTER.md").exists():   # a project's copy of the kit, not the template clone
         # 12-13: a project ran its copy; every session's hook and the cron wake then ran that project's old kit
@@ -175,6 +251,8 @@ def main(argv=None) -> int:
             print(f"refused: {HOOK.parent.parent} is a project; run the template clone's scripts/install_hook.py")
             return 1
         return 0
+    if a.machine:
+        return machine(a.machine, a.cwd, a)
     if a.cron_only:
         cron(quiet=True)
         return 0

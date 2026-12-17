@@ -12,6 +12,16 @@
 SITEPY="$(cd "$(dirname "${BASH_SOURCE[0]}")/../scripts" 2>/dev/null && pwd)/sites.py"   # the kit's copy next to this hook
 root="${1:-.}"; cd "$root" || exit 0
 RULES=0; [ "$2" = "--with-rules" ] && RULES=1
+# Machine settings from the template clone, every start (12-17: aqrl_main, qtopics_rl and subset819sb ran with no
+# launch guard, no effort cap and no wake: their sessions load this project hook, so the user-level kit hook that
+# installs them never ran there). install_hook.py --machine is idempotent and runs detached after the Resume.
+if [ -z "$KIT_NO_MAINT" ]; then
+  ( clone=$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import sites; print(sites.get("template clone") or sites.template_found())' \
+      "$(dirname "$SITEPY")" 2>/dev/null)
+    [ -f "$clone/scripts/install_hook.py" ] && [ ! -f "$clone/CHARTER.md" ] &&
+      python3 "$clone/scripts/install_hook.py" --machine "$(pwd)" --cwd "${CLAUDE_PROJECT_DIR:-$(pwd)}" --quiet
+  ) </dev/null >/dev/null 2>&1 &
+fi
 SITEPY="$SITEPY" ROOT="$root" RULES=$RULES LIMIT="${KIT_HOOK_LIMIT:-9000}" python3 - <<'PY' 2>/dev/null || echo "# Resume: hook failed; read RESEARCH.md Now, process/directives.md, decisions.jsonl"
 import datetime as dt, glob, json, os
 LIMIT = int(os.environ["LIMIT"]); root = os.environ["ROOT"]
