@@ -137,3 +137,4 @@
 - E-0135 · - · (p1 12-15: STOP, eviction ceiling −2.1±1.8 pt at K3-S30 96 MB) E-0135 — First test, batch 261215-1152-headroom K3: AvoKV-E + GDN write term vs SnapKV-D / AvoKV-E / R-KV / random eviction at 96 MB (ceiling + AUC screen first)
 - E-0136 · - · E-0136 — state-only allocation: our DP head-mixed state vs GGA+PW's own mixed-precision allocation, same codec, same bytes (9/20/30 MB), bf16 KV, JSD + fresh accuracy · running
 - E-0138 · - · E-0138 — First test (batch 261217-2304-req-h15F K1+K2): long-horizon state pricing (Eq. 8 on 16K traces / 2612.12939 corrected 2K Fisher / cap-probability) vs 2K Eq. 8 at 4.45 bits/value
+- E-0139 · - · E-0139 — First test step 0 (batch 261217-2354-req-KSlo K2): exact codec replay vs one-step residual head ranking at 2-3 bits (overwrite-preserving allocation) + untouched item inventory · running
