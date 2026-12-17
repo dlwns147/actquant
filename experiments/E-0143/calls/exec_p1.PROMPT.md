@@ -1,8 +1,8 @@
-# E-0139 p5 — STB-M1: fit stb1's per-region growth constants and the rival's contraction constants on NON-held-out heads (derivation obligation)
+# E-0143 p1 — STB-M1: fit stb1's per-region growth constants and the rival's contraction constants on NON-held-out heads (derivation obligation)
 Basis: review process/derivations/stb1/review_2.md (verdict gap; predictive not ready: "No l+/- or J_max/s_min is fitted on non-held-out W4 heads at 2-3 bits"); the measurement is stb1's own obligation "단일 최소 측정 STB-M1" (process/derivations/stb1/derivation.md, obligations[0], read it in full).
 Follows: stb1 obligation STB-M1 and its A2 homogeneity check (same first group).
 Differs from p1-p4: per-token radial-growth aggregates (no full states), widths 2/3/4, all non-held-out heads; held-out heads excluded.
-Already measured: results/probes/p1.md (replay vs one-step prices, widths 2-3), p3.md (4 heads diverge under replay), p4.md (continuous replay, L21 h1/h29 widths 4/6, V/U/C^W) — none records the per-token radial quantities stb1 needs.
+Already measured (E-0139, harness to reuse: experiments/E-0139/code): experiments/E-0139/results/probes/p1.md (replay vs one-step prices, widths 2-3), p3.md (4 heads diverge under replay), p4.md (continuous replay, L21 h1/h29 widths 4/6, V/U/C^W) — none records the per-token radial quantities stb1 needs.
 Grounding: none — an obligation measurement of the reviewed derivation stb1 (user D-138: experiments the modeling needs).
 Analysis: stb1 certifies a (head, width) cell safe / exceed at T = 4,096 / 16,384 only when its per-region bounds on relative log growth are narrow enough (stage 1: Delta-l or (L+ - L-)/P below 5.62155e-4 at 4,096, 1.40539e-4 at 16,384). Without fitted constants every cell is undecided under both stb1 and the rival.
 Derivation: stb1 (STB-M1; A2, A3, A4).
