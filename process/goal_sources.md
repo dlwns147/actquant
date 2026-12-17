@@ -92,3 +92,4 @@
 - G-57 (2026-12-17 13:1x) "2비트 기준 모델을 쓰지말라니까? 이미 손상이 많이되서 정보를 얻을수가 없는데" -> rejected: cost measurements from an all-2-bit (or otherwise heavily quantized) base; costs are measured from the unquantized model (p68).
 - G-58 (2026-12-17 13:2x) "아 그냥 weight 도 16으로 해놓고 측정해보든가" -> exec_p69: single-head cost with W16 weights (bf16) and with W16 + fp32 compute, floor arm (w16 cast) should vanish if the floor is bf16 rounding.
 - G-59 (2026-12-17 14:1x) "bf16을 굳이 재야하나? 이미 성능이 잘 안나오는 걸 알지 않나" -> p69: drop the bf16-compute arm; fp32 compute only.
+- G-60 (2026-12-17 18:1x) "아 state 끼리만 보고할 떄는 비트 단위로 말해 그냥" -> D-130: state-only budgets reported as average bits per state value (7.00 MB = 4.45 bits, 9.09 MB = 5.78 bits incl. scales + PW queue).
