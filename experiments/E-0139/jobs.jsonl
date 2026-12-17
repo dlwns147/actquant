@@ -2,3 +2,6 @@
 {"run_id":"E-0139-p1-full8","where":"gs15:gpu4","gpus":1,"gpu_ids":[4],"gpu_type":"RTX PRO 6000 Blackwell","log":"/SSD/actquant_rloop/E-0139/logs/full.log","cmd":"run139.sh 8 out_full (8 c24 traces, widths 2,3)","code_rev":"uncommitted","status":"running","host":"gs15","eta":"2026-12-18T01:30"}
 {"run_id":"E-0139-p1-smoke","event":"end","status":"ok","note":"2 traces CHK; ref-vs-ref 0"}
 {"run_id":"E-0139-p1-full8","event":"end","status":"ok","note":"8 traces, widths 2,3; ~17 min"}
+{"run_id":"E-0139-p2-full8","where":"gs15:gpu3","gpus":1,"gpu_ids":[3],"gpu_type":"RTX PRO 6000 Blackwell","log":"/SSD/actquant_rloop/E-0139/logs/p2_full.log","cmd":"E139_LAYER=21 code/run139b.sh 8 out_p2","code_rev":"uncommitted","status":"running","host":"gs15"}
+{"run_id":"E-0139-p2-full8","event":"end","status":"ok","note":"8 traces, layer 21, widths 2,3,4,6,8; checks pass; ~6.5 min"}
+{"run_id":"E-0139-p2-jsd4","event":"end","status":"ok","where":"gs15:gpu3","gpus":1,"log":"/SSD/actquant_rloop/E-0139/logs/p2_jsd.log","cmd":"code/jsd139b.sh (BASE, BASE2, X1, X2)","note":"4 traces; ~6.5 min"}
