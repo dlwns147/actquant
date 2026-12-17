@@ -62,7 +62,7 @@ import vllm121; import vllm113 as E113
 if PLANMODE: vllm121.install('M', None, LUT, W=SCH0.W)
 if PLANMODE and os.environ.get('P68_NOKV') == '1':
     V.kv_fq = lambda *a_, **k_: None; print('[p68] KV fake-quant hook disabled (bf16 KV)', flush=True)
-else: vllm121.install('PK', None, LUT)
+elif not PLANMODE: vllm121.install('PK', None, LUT)   # p73: PLANMODE + KV on = static 'M' install only
 import fq125; fq125.install(f'{a.plans}/plan_ALL32f.pt'); import p69_gdn32; p69_gdn32.install()
 from vllm import LLM, SamplingParams
 from vllm.inputs import TokensPrompt

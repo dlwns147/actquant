@@ -1148,3 +1148,16 @@ State-equality check (replay chunk 16 vs token-by-token deployed path) FAILS on 
 - 수정안: head 비용 × (밴드, 폭) 비율(s16+K3)로 DP → HK7/HK9: 밴드 평균 폭은 HG7 방향이나 head 수준 일치 40 %; 정확도 미실행(예산·근거 부족). 한계: 밴드당 4 head, B 1 시드 세트.
 - status: done. 상세 `results/probes/p73.md`.
 Calls: 12-17 p73: gs15 GPU 2/4 accuracy P73HX1017/P73HX0, GPU 7 smoke + KV-on cells; code/p73/*; plans p73/conv.
+
+## p72 (12-17) — MATH 생성 위 teacher-forced 점수: 순서가 정확도와 일치 (done)
+- 답: **H7 6.83e-3 > DB7 5.49e-3 > HG7 4.94e-3 (전체 JSD, 4.45 bits/value) = 정확도 순서(37.9 < 46.7 < 53.5) 그대로.** WikiText stride-16 (p71)은 H7을 DB7보다 낫다고 봤으나, MATH 생성 위에서는 H7이 2K 이후에 갈라지고 길수록 벌어짐 (H7−DB7: 0–512 −0.28, 2–8K +1.37, 8–16K +2.27 e-3; 앞 512는 H7이 낫다). HG7은 앞 2K에서 DB7보다 −1.1e-3, 8K 이후 같음. 9 MB(≈5.78 bits): H9 0.549 vs DB9 0.471e-3 (+0.08, 작음).
+- 방법: 참조 = P60F32 생성 (fp32 상태 + W4 + K3 KV, seeds 6–8의 360행, 3.17 M 토큰, 길이 ≤ 16,384 전체), 프롬프트 1 chunk + 생성 16-토큰 chunk teacher-forced, fq125 + PW + K3 KV, fp32 연산. top-1 flip: H7 4.89 / DB7 4.33 / HG7 4.16 %.
+- 층: H7은 DB7 대비 층 0–5 +0.1–0.6 폭 (층 0, 1, 3, 5는 +0.4–0.6), 층 9–16 −0.2–0.4 폭 (p73 층 10–17 결과와 일치). 층별 ablation은 비용 때문에 미실행 (head/층 인과 주장 없음).
+- 비용 프록시: head 비용은 MATH 생성 위치 분포(2K+가 77 %)로 가중해 매겨야 함; 이 teacher-forced 하네스가 대체 프록시. 한계: 참조 토큰 위 점수 (계획 자신의 생성 아님), 계획 3개(n=3), seed 9 생략, CI는 행 부트스트랩(문항 내 seeds 비독립).
+- top-k(k=5) 덤프: `code/p72/run131_p72.py` (`E72_TOPK=5`), 검증 안 됨.
+- status: done. 3.2 GPU-h (예산 4). 상세 `results/probes/p72.md`.
+Calls: 12-17 p72: gs15 GPU 5/0/1, code/p72/*, ana_p72.py, results/p72.
+
+
+## p74 — PW 포함 배포-정확 chunk 경로 (12-17)
+상세: results/probes/p74.md. 요약: (1) replay vs 토큰별 배포 경로 = 1 ulp 흔든 대조와 같은 혼돈 발산(버그 아님; fp32 허용 일치는 원리적으로 불가). (2) 단일 head 비용은 PW+토큰별 반올림에서도 깊이에 따라 단조 감소(0 ≫ 6 > 12 > 18) — 12-17층 상승 재현 안 됨. (3) whole-plan JSD: HG7 < H7 < DB7 (replay K3 off 6.46/7.31/8.66, K3 on 7.46/8.43/9.44 e-3); DB7−H7 = +1.35±0.17 / +1.01±0.19 → 정확도 순서(H7<DB7<HG7)의 DB7/H7 역전 그대로. (4) 지시대로 grid/DP/MATH 미실행. 상태: done_negative.

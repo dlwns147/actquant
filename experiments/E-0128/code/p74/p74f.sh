@@ -8,6 +8,9 @@ if [ "$KV" = 1 ]; then unset P68_NOKV; else export P68_NOKV=1; fi
 [ -e p74/done/${NM}_s$S ] && { echo already done; exit 0; }
 TS=$S; [ $S = 1 ] && TS=16
 U=p74/urun_${NM}_s$S; rm -rf $U; python3 code71/p71mk.py $TF $U || exit 1
-CELLS=$(sed "s#.*#PLAN=$U=&:1000#" $TF | paste -sd,); [ -n "$EXTRA" ] && CELLS="A0:0,$CELLS"
-python -u code74/strided128_p74.py --traces p47/traces_wt2.json --items p47/items_wt2.json --teacher-file p71/teacher_s$TS.pt --model $M --strides $S --n $NW --noscore-whole --pfx --out $OUT --cells "$CELLS"; rc=$?
+CELLS=$(sed "s#.*#PLAN=$U=&:1000#" $TF | paste -sd,)
+RUN="python3 -u code74/strided128_p74.py --traces p47/traces_wt2.json --items p47/items_wt2.json --teacher-file p71/teacher_s$TS.pt --model $M --strides $S --n $NW --noscore-whole --pfx"
+# p74: A0 in its own process (mixing A0 with PLAN cells tripped an assertion)
+if [ -n "$EXTRA" ]; then ${RUN% --pfx} --out $OUT/a0 --cells "A0:0"; rc=$?; [ $rc = 0 ] || { rm -rf $U; exit $rc; }; fi
+$RUN --out $OUT --cells "$CELLS"; rc=$?
 rm -rf $U; [ $rc = 0 ] && touch p74/done/${NM}_s$S; exit $rc
