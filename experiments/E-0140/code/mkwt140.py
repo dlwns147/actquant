@@ -8,7 +8,7 @@ ids = tok(text, return_tensors="pt").input_ids[0]
 starts = torch.randint(0, len(ids) - 2048, (32,), generator=torch.Generator().manual_seed(0))
 tr, it = [], []
 for s in starts.tolist():
-    i = f"wt2@{s}"; x = ids[s:s + 2048].tolist()
-    tr.append(dict(id=i, n_in=1, gen_ids=x[1:])); it.append(dict(id=i, prompt_ids=x[:1]))
+    i = f"wt2@{s}"; x = ids[s:s + 2048].tolist()  # prompt = first 64 tokens (a 1-token prompt breaks the harness bookkeeping)
+    tr.append(dict(id=i, n_in=64, gen_ids=x[64:])); it.append(dict(id=i, prompt_ids=x[:64]))
 json.dump(tr, open(sys.argv[1] + '_traces.json', 'w')); json.dump(it, open(sys.argv[1] + '_items.json', 'w'))
 print(len(tr), sum(len(t['gen_ids']) for t in tr))

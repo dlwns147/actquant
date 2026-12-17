@@ -16,7 +16,7 @@ MODE = os.environ.get('HK140_MODE', 'off')
 OUT = os.environ.get('HK140_OUT', '')
 TMPL = '/SSD/actquant_rloop/E-0128/p52/urun/plan_U_st_0_0_3.pt'
 WID = [2, 3, 4, 6, 8]
-S = dict(G=None, buf={}, fd=None, R=None, D=None, M={}, st={}, o2={}, L={}, inj={}, ntok={}, q={})
+S = dict(G=None, buf={}, fd=None, R=None, D=None, M={}, st={}, o2={}, L={}, inj={}, ntok={}, q={}, mx={}, tag=None)
 dev = 'cuda'
 
 
@@ -48,7 +48,7 @@ def install(G):
 
 def cell(tag):
     if MODE == 'off': return
-    S['fd'] = None
+    S['fd'] = None; S['tag'] = tag
     if MODE == 'fd' and tag and tag.startswith('FD'):
         l, m = tag[2:].split('x'); S['fd'] = (int(l), int(m) / 100.0)
 
@@ -209,6 +209,10 @@ def retain(j, kw, o, fin):
         ot = decode(L, ssm, qu, idx, q[pos].contiguous(), k[pos].contiguous(), v[pos].contiguous(), g[pos].float().contiguous(), beta[pos].float().contiguous())
         o[0, pos[act]] = ot[act].to(o.dtype)
     fin[torch.tensor(chk, device=dev)] = ssm[slot.long()]
+    mx = ssm[slot.long()].abs().amax(dim=(0, 2, 3))              # per head max |state| (divergence record)
+    mx = torch.where(torch.isfinite(mx), mx, torch.full_like(mx, float('inf')))
+    if (j, S['tag']) not in S['mx']: S['mx'][(j, S['tag'])] = mx
+    else: S['mx'][(j, S['tag'])] = torch.maximum(S['mx'][(j, S['tag'])], mx)
 
 
 # ------------------------------------------------------------------------------------------------------------- finite difference
@@ -227,6 +231,10 @@ def fd(j, kw, o, fin):
 
 
 def save():
+    if MODE == 'retain' and S['mx'] and OUT and not S.get('saved'):
+        S['saved'] = True
+        np.savez(OUT, **{f'{t}__L{j}': v.cpu().numpy() for (j, t), v in S['mx'].items()})
+        return
     if MODE != 'capture' or S['R'] is None or S.get('saved'): return
     S['saved'] = True
     G = S['G']

@@ -1,2 +1,8 @@
 {"t": "2026-12-17 17:41", "by": {"end:call": 1, "idle:idle": 2, "deferred call": 1}}
 {"t": "2026-12-17 17:54", "by": {"end:call": 4, "ended:job": 2}}
+{"t": "2026-12-17 18:11", "by": {"end:call": 4, "idle:idle": 4, "deferred call": 1}}
+{"t": "2026-12-17 18:24", "by": {"end:call": 3, "idle:idle": 2}}
+{"t": "2026-12-17 18:30", "by": {"end:call": 2, "end:job": 1}}
+{"t": "2026-12-17 18:44", "by": {"idle:idle": 3}}
+{"t": "2026-12-17 18:56", "by": {"end:call": 2, "idle:idle": 1}}
+{"t": "2026-12-17 19:02", "by": {"end:call": 3, "ended:exp": 1}}

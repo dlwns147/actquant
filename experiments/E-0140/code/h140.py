@@ -432,7 +432,7 @@ def run(cell, stride):
         _cp.disable(); import pstats, io; _o = io.StringIO(); pstats.Stats(_cp, stream=_o).sort_stats('tottime').print_stats(22); print('[p76-cprof]\n' + _o.getvalue()[:6000], flush=True)
     print('[p76-prof] sec %.1f eng.step total %.1f of which model.forward(body, no scoring) %.1f' % (sec, PROF['step'], PROF['fwd_body']), flush=True); PROF.update(fwd_body=0.0, step=0.0)
     if PF['mode'] == 1: print(f'[p69f] captured layer {PF["L"]} calls {PF["cc"]} in {sec:.1f}s', flush=True); return
-    assert all(H['done'][i] == len(full[i]) for i in range(nT)), 'a trace was not fully fed'
+    assert all(H['done'][i] == len(full[i]) for i in range(nT)), ('a trace was not fully fed', len(V.PREEMPTED) - pre0, [(H['done'][i], len(full[i])) for i in range(nT)][:6])
     cnt = H['cnt'].cpu(); jsd = H['res'][0].cpu().numpy(); nll = H['res'][1].cpu().numpy(); t1 = H['res'][2].cpu().numpy()
     Ls = [len(g) for g in gens]; lo_w = 0 if not a.noscore_whole else None
     bad = 0

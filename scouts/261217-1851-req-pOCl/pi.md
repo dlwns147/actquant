@@ -30,6 +30,11 @@ gaps:
   estimand: "(a) rank agreement of predicted vs measured (fake-quant) layer-output error per (l,h,K|V,b) on p76 traces; (b) whole-model JSD of the model's plan vs each rival's at equal KV bytes (state fp32 / fixed); (c) MATH dev accuracy at 2-3 average KV bits."
   win_kill: "WIN: predicted cost ranks measured output error with Spearman >= 0.8 and the plan beats the best rival on JSD by > 2 SE and on dev accuracy. KILL: Spearman < 0.5 or plan ties KIVI within SE."
   arithmetic: "statistics from one forward over 24 traces: < 0.5 GPU-h; JSD screen: ~2 GPU-h; dev accuracy: ~10 GPU-h."
+```
+
+## PI-3 (state, after G-80/G-81, blind to codex.md)
+```gaps
+gaps:
 - title: "State: re-injection-corrected gradient price (sensitivity x replayed injection, width-dependent) instead of GGA's one-step gradient-weighted rounding error"
   root_question: "Does pricing a GDN head's state width by its gradient sensitivity times the exactly replayed codec injection (which E-0139 showed is 130-270x below one-step and width-dependent) give better state plans than GGA+PW's one-step gradient-weighted allocation at 4-6 bits/value?"
   contribution: "GGA, STEP and PACE score state precision by one-step rounding error (optionally gradient-weighted). Coherent re-rounding of a gridded state makes the real injection far smaller and non-uniform across heads (top-20% set changes 28-33% in layers 6-11); a price that uses the replayed injection and the measured lifetime corrects exactly those heads."
