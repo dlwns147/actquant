@@ -87,3 +87,4 @@
 - G-52 (2026-12-17 06:1x) "gradient로 계속하면 GGA랑 차이점이 안나올수 있음" -> plans must rest on our measured JSD costs, not GGA Eq. 8; gradient only as comparator/diagnostic. p64 re-briefed: 2-bit-base head JSD gains at widths 3/4/6/8, no gradient fill-in.
 - G-53 (2026-12-17 11:0x) "아 그럼 answer length 를 늘려서 측정하든 stride를 줄여서 측정하든 하면되지 왜 계속 head를 묶어서 보려는 거임 대체" -> single-head costs by a longer measured answer window (and smaller non-1 stride) instead of bundles; exec_p67 pilot on gs15 5/7.
 - G-54 (2026-12-17 11:1x) "노이즈 이상으로 하게할 생각을 해여지" -> design measurements so single-head signal exceeds noise; p67 adds a direct-divergence arm (base vs cell output, no teacher difference) next to longer windows.
+- G-55 (2026-12-17 12:2x) "왜 jsd-jsd 를쓰는 거임 원본에서 head 만 낮춘걸 쓰는게 아니라?" -> single-head cost = JSD(original, original with only that head quantized) directly: no base subtraction, no other quantized units (no rounding cascade). exec_p68 on idle Slurm pools.
