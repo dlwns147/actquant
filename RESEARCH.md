@@ -4,7 +4,7 @@ Updated: 2026-12-17 13:5x KST (previous: archive/RESEARCH.pre1217_1350.md)
 
 ## Now
 - Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB pooled head +3.7±1.2, group +2.8±1.3; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
-- Reply owed: none (last 20:2x: p72/p74 results, p76 start).
+- Reply owed: none (23:5x: 2612.12939-as-goal request -> PI draft given; Codex co-proposal scouts/261217-2354-req-KSlo running -> value gate; kit issue 261217-2352 filed: cost-aware Codex wakes).
 - Running: E-0138 p1 First test (batch 261217-2304-req-h15F, gates: both valuable, objections = rivals): at 4.45 bits/value K3, 2K Eq. 8 (DB7) vs 2K Eq. 8 x c(tau,W)^2 (arXiv:2612.12939) vs Eq. 8 on 24 non-bench 16K traces vs cap-probability prices (if its feasibility smoke passes); accuracy on dev items split by output length. lht1 proof review_1 valid (scope limits). Analysis note 1218-gradfree (forward-only proxy) done.
 - Next: E-0138 GO -> confirmatory prereg on untouched items (B vs C); RETIRE -> 2K Eq. 8 stays; then the outside start (D3 throughput, DEC-1217-h).
 - Ruled out: stride 1 (G-44/G-51 user); costs from a 2-bit base (G-57 user; p64/p66/p67 collapsed: head plans -22..-42 vs gradient); head groups in state costs / plans (G-62 user; HG kept only as a data point); longer / more windows for 2-bit-base gains (p67, no signal); direct divergence at a 2-bit base (p67: cascade size); gradient costs as OUR method (DEC-1217-d, PI after G-52); WikiText whole-plan JSD as the low-bit selector (p71 partial).
