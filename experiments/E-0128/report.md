@@ -1123,3 +1123,11 @@ Calls: 12-17 p68: wrote p68 harness/plan scripts, 3 Slurm smokes (1819952 invali
 - 후속 체인(`code/chain69.sh`, 로그 `results/p69/chain.log`): 그리드 완료 → 12 그룹 셀(층 6/12/18 × 그룹 0–3 × 폭 2,4) → 분석(`ana_p69g.py`: 해상도, 단조성, 가산성, Eq. 8 / p65 그룹 / p51 Spearman) → head DP 계획 H(비용만)·HG(p65 그룹 비용으로 재스케일, G-56) 7 MB / 9.09 MB (`mkp69dp.py`) → p52acc.sh K3 8회(P69H7/H9/HG7/HG9 × seeds 6-9, 10-13) 자동 시작. 결과는 그 다음 호출.
 - status: grid_running (+chain). 상세 `results/probes/p69.md`.
 Calls: 12-17 p69: gs15 jobs p69t_A16/A32/A432 (teachers), p69s_A16/A32/A432 (smokes), p69g_test (fp32 GDN check).
+
+## p70 (12-17) — KV × 상태 한 통화 joint DP (KV 단위 비용 측정 완료, 정확도 실행 중)
+- 질문(METHOD): KV 단위와 상태 head를 같은 점수(JSD, 기준 = 양자화 없는 모델, 셀 = 단위 하나만 양자화, 같은 fp32 경로, W4 가중치, 64창 stride 128)로 매기면 joint 플랜이 p62 C와 얼마나 다른가.
+- 설정 점검 4개(스모크 한 번): 기준 vs 자기 = 2.3e-11, 캐스트만(16 bit) 4.8e-7, 3개 층 K/V × 폭{4,3,2} 18/18 단조·> 2 SE, 층 l 셀당 20.2 → 2.7 s (prefix 재사용), 그리드 wall ≈ 13 min.
+- KV 그리드 48셀: 100 % > 2 SE (최소 z 2.58/4.22/6.37), 단조 16/16, 단위 평균 e-6 31.8 / 113 / 605 (폭 4/3/2). **가산성 ≠ 1**: 전체 / 단위 합 = 0.75–0.92 (K4/K3/K2-all, C72/82/93의 KV 부분; z −1.9…−3.1).
+- joint DP(알파 없음) 플랜 측정 peak 72.0 / 82.18 / 93.10 MB: P70J72/82/93, 상태 8.02 / 9.08 / 9.75 MB (C: 10.30 / 10.22 / 12.03), KV 폭이 C와 2 / 1 / 2 단위 다름. differs: 비용 출처·상태 해상도(head vs 그룹)·상태 바이트(묶음); same: DP, ledger, 메뉴, peak.
+- 정확도 P70J72/82/93 × seed 6-9, 10-13: gs15 `code/p70wait.sh`로 6 job 시작, eta 23:30 KST (미검증). 결과 없음 — 비교(C72/C82/C93, JG72/DG82/D93)는 결과 후. 상세 `results/probes/p70.md`.
+Calls: 12-17 p70: wrote code/p70/*, ana_p70.py, mkp70.py, p70wait.sh; gs15 jobs p70smoke / p70grid / p70add (GPU 5, 7), p70acc (6 accuracy jobs queued); jobs.jsonl lines.

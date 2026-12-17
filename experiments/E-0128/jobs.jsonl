@@ -1052,3 +1052,10 @@
 {"run_id": "E-0128-p69acc-HG7s14", "event": "eta", "eta": "2026-12-17T19:45"}
 {"run_id": "E-0128-p52acc-DB7s14", "event": "started", "site": "gs15 aqrl_main", "gpu": 2, "log": "E-0128/logs/pi_p52acc_g2.log", "note": "PI: paired comparator P52DB7 on seeds 14-17", "t": 1797497947}
 {"run_id": "E-0128-p52acc-DB7s14", "event": "eta", "eta": "2026-12-17T19:45"}
+{"run_id": "E-0128-p70grid", "event": "started", "t": 1797498670, "eta_min": 25, "why": "p70 KV unit grid (16 units x w4,3,2, 64 win) / additivity cells; gs15 GPU 5 / 7"}
+{"run_id": "E-0128-p70add", "event": "started", "t": 1797498670, "eta_min": 25, "why": "p70 KV unit grid (16 units x w4,3,2, 64 win) / additivity cells; gs15 GPU 5 / 7"}
+{"run_id": "E-0128-p70acc", "event": "started", "t": 1797499473, "eta_min": 240, "why": "p70 accuracy 6 runs (P70J72/82/93 x seeds 6-9,10-13) via code/p70wait.sh, GPUs 5,7 then 0,1,2,4 as they free"}
+{"run_id": "E-0128-p70acc", "event": "eta", "eta": "2026-12-17T23:30"}
+{"run_id": "E-0128-p70smoke", "event": "end", "status": "done", "rc": 0, "t": 1797499473}
+{"run_id": "E-0128-p70grid", "event": "end", "status": "done", "rc": 0, "t": 1797499473}
+{"run_id": "E-0128-p70add", "event": "end", "status": "done", "rc": 0, "t": 1797499473}
