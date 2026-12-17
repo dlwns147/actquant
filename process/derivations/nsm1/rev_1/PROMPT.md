@@ -1,0 +1,8 @@
+# nsm1 revision 1 (predictive readiness; one revision)
+The proof review (rev_1/review_1.md, fresh Claude) judged your derivation `valid`, `predictive: not ready`. Revise derivation.md once, in the same format and result block, for the missing part only:
+1. Derived numbers: fraction of same-layer 3->4 exchanges where Delta0 > B_ex; kappa / L_prod; per-head AM/GM gain; D_r at the feasible rank (rank <= 1.2 at B=1, <= 3.6 as B -> inf at 4.45 b). Mark each derived or judgment, with uncertainty.
+2. Fit your constants on facts in facts/ and predict one held-out fact: explain or bound E-0138 p1 (-18.75 for C) and the E-0139 replay / one-step ratios 0.0037 / 0.0075; say which fact you held out.
+3. The rival's predictions on the same facts (channel-aware diagonal Gramian 2609.30950 = L_diag; fixed-Hadamard uniform width) and where they diverge from yours.
+4. Apply the review's points: restrict local certification to same-layer (same-band) exchanges (A7 contradicted across layers by p73 / E-0138 / p76) and say which certificate applies to the first exchange; fix the step-10 mean (raw vs centered second moment); either give an a-priori bound on ||Xi_j|| from codec parameters or drop the L0 -> L_diag -> L_dir -> L ladder and use the exact replay L as the local price.
+New fact since your draft: E-0138 p3 (offline, experiments facts in this packet if present): layer scale alone does not explain C's worse plan; within-layer optimal assignments differ between the 2K (A) and 16K (C) price matrices in 24/24 layers; no positive per-layer multiplier makes A's assignment optimal under C.
+Write the full revised derivation to the output file.
