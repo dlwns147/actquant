@@ -30,3 +30,8 @@ the reference hidden states / states at each layer input once per window batch a
 (prefix reuse); group cells of the same layer into one batched forward where shapes allow. Report s/cell before vs after.
 If fp32 compute removes the floor, drop the w16 floor arm (1/6 of cells). Use every free gs15 GPU (0, 1, 2, 4, 5, 7) with
 claim-based workers; target: the 768 x 5 grid in under 1 hour wall clock.
+
+## Scope cut (PI, 12-17 14:1x; user: "bf16을 굳이 재야하나? 이미 성능이 잘 안나오는 걸 알지 않나")
+Drop the A16 (bf16 compute) arm everywhere after the smoke: bf16 compute is known to give the floor (p68). Grid, plans and
+accuracy use the fp32-compute arm only (A32, or A4-32 if it also removes the floor - prefer A4-32 as it is the deployed
+weights).
