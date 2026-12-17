@@ -223,7 +223,8 @@ state).
   servers and our GPU lanes) and wakes you when:
   - a call ends; a run ends or leaves the queue without an end line;
   - a call's streamed output (`ex`, `cx` logs; never a json receipt) or a run's log stops changing (stalled: 20 / 30
-    min; runs of an experiment whose executor is alive are left to it);
+    min; runs of an experiment whose executor is alive are left to it; a run whose launch line names `after` run ids
+    is not stalled while one of them runs; three or more quiet runs of one experiment wake as one line);
   - a lane of ours stays idle (10 min), or an executor releases lanes while it still runs (`release` line);
   - the wait time ends ("wait ended, no event": the GPU checker and a re-arm, not the hourly check, which only its
     scheduled prompt starts).

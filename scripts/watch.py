@@ -356,6 +356,10 @@ def snapshot(cfg) -> dict:
                                       f"was submitted, or record the move (PROCESS.md 'Moving')")
     lag = {}
     far = remote_ends([(rid, x) for _, rid, x in runs], lag)
+    live = {rid for _, rid, _ in runs} - set(far)
+    def waiting(x):   # a run that declared `after` (run ids it waits on) is quiet while one of them still runs (issue 261217-2113)
+        a = x.get("after") or []
+        return any(r in live for r in ([a] if isinstance(a, str) else a))
     for exp, rid, x in runs:
         state = None
         if rid in far:
@@ -373,11 +377,20 @@ def snapshot(cfg) -> dict:
             state = "RUNNING"
         if state == "RUNNING" and x.get("log"):
             a = age_min(x["log"])
-            if a is not None and a > cfg["job_stall_min"]:
+            if a is not None and a > cfg["job_stall_min"] and not waiting(x):
                 c[f"stall:job {rid}"] = f"run {exp} {rid} stalled: its log is unchanged for {a:.0f} min"
-        elif rid not in far and remote_host(x) and lag.get(rid, 0) > cfg["job_stall_min"]:
+        elif rid not in far and remote_host(x) and lag.get(rid, 0) > cfg["job_stall_min"] and not waiting(x):
             c[f"stall:job {rid}"] = (f"run {exp} {rid} on {x.get('where')} stalled: its log is unchanged for "
                                      f"{lag[rid]:.0f} min (waiting on a gone pid or a GPU list fixed at launch?)")
+    by_exp = {}
+    for k in [k for k in c if k.startswith("stall:job ")]:
+        by_exp.setdefault(next((e for e, r, _ in runs if r == k[10:]), "?"), []).append(k)
+    for exp, ks in by_exp.items():          # several quiet runs of one experiment: one line (issue 261217-2113)
+        if len(ks) > 2:
+            for k in ks:
+                del c[k]
+            c[f"stall:job {exp}"] = (f"runs of {exp} stalled ({len(ks)}): {', '.join(k[10:] for k in ks)}: logs unchanged "
+                                     f"for over {cfg['job_stall_min']} min (a run waiting on another names it in `after`)")
     for x in (x for _, _, x in runs):
         if str(x.get("pid", "")).isdigit() and ours(x.get("host")) and not remote_host(x):
             known.add(int(x["pid"]))

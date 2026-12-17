@@ -90,7 +90,8 @@ End `pN.md` with its status: `prepared` or `launched` (above), `probed` when the
    "call": "<this call id>", "at": "<local ISO time>"}` to experiments/{E}/jobs.jsonl; never use a released GPU again
    in this call. A chain of stages picks each stage's GPUs when that stage starts, from the brief's lanes free then
    (nvidia-smi on its server), never from a list fixed at launch; it waits for an earlier step by its end file or done
-   marker, never by `kill -0 <pid>` (true for a zombie: a container's PID 1 may not reap it).
+   marker, never by `kill -0 <pid>` (true for a zombie: a container's PID 1 may not reap it); its launch line names
+   them as `"after": ["<run_id>", ...]`, so its quiet log is not taken for a stall while they run.
 7. **Every job records its own end.** Its log starts and ends with stamps, it appends its result line to the
    experiment's jobs.jsonl when it ends, and it exits with the workload's own code:
    `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/{E}/jobs.jsonl; exit $rc' > <log> 2>&1`
