@@ -4,9 +4,10 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 
 ## Now
 - Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB head +3.7±1.2; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
-- Reply owed: none (02:0x: E-0138 p1 reading -> p3 offline layer-scale analysis (DEC-1218-d), p2 decode held; G-78 -> derivation nsm1 (Codex author, deferred) (DEC-1218-e); ChTN value gates running).
+- Reply owed: none.
 - Site 12-18 02:20: login node died; its calls restarted here (E-0140 p1, E-0138 p3, nsm1, ChTN answer_K2). Local gs15 state of 12-11..17 in git stash.
 - 03:40: K1 closed (E-0141 REJECT, C-0167 killed, G-0172). Running: E-0142 p1 (K2 FF vs QQ at 4K, GPUs 1/7; KILL-traj if ub < +5) -> Codex reading; E-0139 p2 (nsm1 A7 cross-term check, GPU 3) -> reading, then decide E-0138 plans/decode and E-0140 p2 (DEC-1218-j).
+- 03:50 count: 2 untested questions in flight (E-0142, E-0140) vs 8 lanes (4 idle) -> one larger batch; new input E-0141 close + nsm1 review_3; areas by Codex (process/decisions_calls/1218-areas2) -> then scout_batch.sh. PI's lean: KV side + joint split (last two batches state-only).
 - nsm1: review_3 valid, predictive not ready (A7 cross terms, A1 emitted read top open) -> no First test rests on it; E-0139 p2 checks A7. Directives Active 3.2 KB (dtidy failed twice; rest is D-126).
 - Running: E-0140 p1 (restarted 02:40); E-0139 p1 DONE (replay vs one-step: global rho 0.95 but band 6-11 top set 28-33% changed; replay price = 0.4-0.7% of one-step: re-rounding a gridded state barely injects error) -> note 1218-overwrite done: survival after full PW turnover is reachable at 3 bit (constructed pair); the 130-270x gap is NOT evidence for it (coherent reference rounding alone explains any gap); cheapest check = one coupled-prefix test at a disputed exchange -> queued with E-0140 p2 (same disputed exchange), no other GPU; when E-0140 p1 ends: Codex reading, then E-0140 p2 (K2 probes, regate_1_*.md designs) only on a disputed exchange.
 - E-0138: p2 cost tables done (E_h2048, F4_h4096); plans + decode cancelled until the same-layer sign is identifiable (E-0139 p2).
