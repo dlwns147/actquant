@@ -50,7 +50,7 @@ facts here; research state stays in the other files. -->
 ## gs15-nas (5db169831d83, 163f1ef530de)
 - Arrived again: 2026-12-18 02:20 KST (D-133: Slurm / login node down; PI here). Local uncommitted gs15 state of 12-11..12-17 kept in `git stash` ('gs15 local state before 12-17 sync'); origin had the same files except a few gs15-only logs.
 - Left: 2026-12-11 21:10 KST (D-062 / D-063: PI moves back to the cluster); jobs launched here keep running in container 163f1ef530de and write their end lines into this checkout (commit + push them from here; handover process/handover_gs15_to_cluster.md).
-- Cron wake: container 163f1ef530de has no crontab binary, so `install_hook.py --cron-only` cannot register it and `--lanes` reports "cron wake MISSING"; the session cron job (CronCreate 17 * * * *) plus the Monitor watcher are the wake here (2026-12-18).
+- Cron wake: container 163f1ef530de has no crontab binary, so `install_hook.py --cron-only` cannot register it and `--lanes` reports "cron wake MISSING"; the kit's `wake.py loop` (pid 2111442, started by install_hook --machine; keep it) plus the session cron job and the Monitor watcher are the wake here (2026-12-18).
 - Arrived: 2026-12-09 04:30 KST (user: "slurm 에서 진행되던 search 를 여기서 진행"); the login-node PI session is not used from now on (one PI at a time).
 - Session opened at: /NAS/SJ/actquant/search (cwd only; a container on gs15 with the cluster NAS mounted at /NAS by cifs)
 - Project root: /SSD/actquant_rloop/work/rloop (git clone of rloop-records on the LOCAL gs15 SSD; /NAS is unstable / slow, D-041 "최대한 빨리" 12-09 06:4x); code: /SSD/actquant_rloop/work/search_tf5 (branch search-tf5); the /NAS/SJ/actquant/{rloop,search_tf5} copies are stale / partly deleted: do not use
