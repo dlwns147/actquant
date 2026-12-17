@@ -104,3 +104,4 @@
 - G-69 · 12-17 23:2x · "긴걸할거면 그에대한 근거를 가지고 하고 할때도 최소한으로 하는걸 제안해야지" -> p79 minimal length / trace count from existing p72/p76 data; PI reading of p72 curve: H7 > DB7 already in the 1-2K bin (5.19 vs 4.80 e-3), below 1K reversed.
 - G-70 · 12-17 23:3x · "왤케 계속 실험적으로 뭔가를 파악하려 하는거 같지? 그래서 이거바꿔서 조금하고 저거바꿔서 조금하는 경우가 굉장히 많음" -> Derivation lht1 (Codex author, Claude review): long-horizon cost of per-token state rounding; no new knob probes; p77/p78/p79 already running become its checks.
 - G-71 · 12-17 23:4x · "니혼자 결정하지말라고 codex 랑 간단하게 논의를 하든사" + "맨날 이거좀바꿔서 벤치마크 돌렸다 저거좀 바꿔서 벤치마크 돌렸다 이거만 계속 반복하면 머 어쩌라는거임" -> DEC-1217-h with Codex (A: derivation first, p77 stopped, D3 next).
+- G-72 · 12-17 23:5x · "코덱스랑 논의해서 진행해봐 프로세스로" (after "그니까 길게하는 걸 상관없는데 타겟이 16K가 꼭 아니라는 거잖아") -> R: value gate on K1 (PI length-resolved adjoint prices) + K2 (Codex cap-probability adjoint); lht1 proof review running. Done when: gate verdicts applied and the chosen design delivered.
