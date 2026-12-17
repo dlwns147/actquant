@@ -13,3 +13,7 @@
 ## p3 (status: probed) — answer: C's plan change is NOT a layer-scale effect alone. results/probes/p3.md
 - 2026-12-17: offline, CPU only, no decode. A and C have no common within-layer optimum in 24/24 layers at both A's and C's layer totals (median excess of one matrix's optimum under the other 35-64 %; split-half controls 0-6 %). A's layer totals cannot be made exactly optimal under C by positive layer multipliers (exact two-layer certificate; split-half controls also mostly fail, by a smaller margin). Does not establish the cause of the accuracy loss.
 - Calls: p3 wrote code/{p3,p3_ctl,p3_cyc}.py and results/probes/p3*.{md,json}; nothing outside the project.
+
+## p4 (status: probed) — answer: the horizon does flip some equal-byte width exchanges, rarely and mostly near ties. results/probes/p4.md
+- 2026-12-17: offline, CPU only, no decode. E (H=2048) vs F4 (H=4096) share all 237 (trace, t0) cuts (193 have different windows). Sign reversals reproducing in both trace-parity halves: 3 of 164 p3 >=4-bit exchanges, 27 of 11,904 4<->6 pairs, 23 of 11,904 6<->8 pairs; margins small (median relative margin 0.04-0.06). The pre-set stop condition (no reproducible reversal) is therefore not met. Per-width Spearman E~F4 0.999, not below split-half. C (16K) reversals are more frequent but C's positions are not matched, so they are not attributable to horizon. No claim about accuracy or windows beyond 4K.
+- Calls: p4 wrote code/p4.py, results/probes/p4.{md,json}; nothing outside the project.
