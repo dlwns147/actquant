@@ -1,1 +1,6 @@
 recurrent state; gated deltanet; linear attention; low-rank; repetition: 67 papers, newest 2026-12, 40 searches -> scouts/261218-0109-ChTN/literature.md
+searches +3, refs 10, papers 10 -> map 473 rows
+searches +2, refs 4, papers 3 -> map 474 rows
+searches +6, refs 8, papers 5 -> map 474 rows
+searches +2, refs 3, papers 3 -> map 475 rows
+ended 01:17: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261218-0109-ChTN
