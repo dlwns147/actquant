@@ -1076,3 +1076,4 @@
 {"run_id": "E-0128-p76-claim-g1g7", "event": "started", "t": 1797514815, "host": "gs15", "gpus": [1,7], "note": "PI added claim76 workers for stage wA (idle GPUs)", "after": []}
 {"run_id": "E-0128-p76-wA", "event": "eta", "eta": "2026-12-18T01:45"}
 {"run_id": "E-0128-p76-claim-g1g7", "event": "eta", "eta": "2026-12-18T01:45", "after": ["E-0128-p76-wA"]}
+{"run_id": "E-0128-p77", "event": "end", "status": "cancelled", "note": "DEC-1217-h", "t": 1797516597}
