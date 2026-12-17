@@ -1043,3 +1043,5 @@
 {"run_id": "E-0128-p69f_grid", "event": "eta", "eta": "2026-12-17T17:00"}
 {"run_id": "E-0128-p69chain", "event": "eta", "eta": "2026-12-17T17:00"}
 {"run_id": "E-0128-p69f_test", "event": "end", "status": "done", "rc": 0, "t": 1797486364, "why": "PI: prefix-reuse test read (bit-identical)"}
+{"run_id": "E-0128-p69f_grid", "event": "eta", "eta": "2026-12-17T18:30", "why": "PI: 761/3840 cells after ~50 min"}
+{"run_id": "E-0128-p69chain", "event": "eta", "eta": "2026-12-17T21:00"}
