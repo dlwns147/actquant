@@ -35,3 +35,18 @@ claim-based workers; target: the 768 x 5 grid in under 1 hour wall clock.
 Drop the A16 (bf16 compute) arm everywhere after the smoke: bf16 compute is known to give the floor (p68). Grid, plans and
 accuracy use the fp32-compute arm only (A32, or A4-32 if it also removes the floor - prefer A4-32 as it is the deployed
 weights).
+
+## Continuation (PI, 12-17 14:2x): decision = A432 grid, made fast; p68 stopped
+fp32 compute removed the floor (A432 = A32; monotone; layer 12 z 13-18). Decision (DEC-1217-e): run the A432 grid and STOP
+p68 (its bf16 floor-difference costs are superseded): cancel your own p68 Slurm jobs (running 1820319-21 and pending
+1820884-89; own ids only) and stop the p68 gs15 workers by exact PID (x68 workers on GPUs 2, 5, 7). Then:
+  1. Speed first (user asked twice): prefix reuse - reference activations / states cached at each layer input once, each
+     cell runs from its head's layer only; batch the heads of one layer that share widths where the kernel allows. Measure
+     s/cell after; report the speedup. Target <= 15 s/cell.
+  2. Windows: 64 (layer-12 z 13-18 at 128 -> ~9 at 64); keep 128 for layer 0-2 heads if their z falls below 2 at 64.
+  3. Widths {2, 3, 4, 6, 8} (w6 now measured).
+  4. Lanes: gs15 GPUs 0, 1, 2, 4, 5, 7 (claim-based workers) + Slurm RTXPro6000 if the fp32 path runs there bit-identically
+     (check one cell); eta lines.
+Then analysis (resolution, monotonicity, additivity on 12 groups, Spearman vs Eq. 8 / p65 groups / p51), plans P69H (costs
+only) and P69HG (rescaled to p65 group costs, G-56) at 7 MB and 9.09 MB, accuracy (p52acc.sh, K3, seeds 6-9 and 10-13) vs
+P52DB7 / P52DB9 (+ s10) - launch each step when the previous ends via a detached chain; end after launching the chain.

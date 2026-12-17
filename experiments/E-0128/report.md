@@ -1114,3 +1114,10 @@ Calls: 12-17 p67 continuation 2: ran p67ana.py, read dana.json, wrote code/p67ca
 - 결과: 직접 JSD는 100 % 창에서 양수이나 폭과 거의 무관 (S_12_5: w2 1.095e-4 … w8 1.073e-4, SE 0.09e-5; S_0_0 2.4e-4 / 2.0e-4; 바닥은 층/head별 3e-5–2e-4). 폭 의존분은 바닥의 2–11 %. p67 직접 발산 결과와 같은 현상이며 이제 기준이 비양자화. 전체 3840셀은 시작하지 않음(PI 결정). 상세 `results/probes/p68.md`.
 - 12-17 계속: 바닥 진단(diag1–5) — 바닥은 head 하나의 값이 비트 단위로만 바뀌어도 생기는 bf16 반올림 잡음(폭·head 수 무관, 층 상수: 층 0 ~2e-4, 12 ~1.07e-4, 23 ~3e-5; w16 캐스트만으로도 동일, 4 head 동시 = 1 head). 비용 = JSD(w) − JSD(같은 head w16): 층 12 head 5에서 w2 +0.22 ± 0.06e-5, w≥3 은 0과 구분 안 됨; 층 0은 SE ≈ 신호. 항등 커널 + 비동기 경합 하나 발견(동기화 하면 0; 실폭 값은 불변)해서 `E125_SYNC=1` 기본. 그리드 768 × {16,2,3,4,6,8} = 4608셀을 Slurm RTXPro6000 16 job(grid01–16, job당 ~45 min, 합 ~11.6 GPU-h)으로 발사, 분석·계획·정확도는 PI 재호출. `results/probes/p68.md`.
 Calls: 12-17 p68: wrote p68 harness/plan scripts, 3 Slurm smokes (1819952 invalid KV, 1820004, 1820027), p68.md; diagnostics 1820116, 1820228/9, 1820253, 1820259, 1820298; grid 1820319-1820334.
+
+## p69 (12-17) — W16 가중치 + fp32 연산으로 bf16 바닥 제거, 스모크만
+- 한 줄: **fp32 연산이 바닥을 없앤다.** A32(원본 W16, fp32 연산) / A432(W4, fp32 연산)의 w16 캐스트 셀 JSD ≤ 2.7e-10 (A16 = bf16 연산은 층 12 head 5에서 1.04e-4로 p68과 같은 바닥). fp32 위에서 폭 비용은 단조(8 head×팔 모두 w8 ≤ w4 ≤ w3 ≤ w2)이고 (head, 폭 8/4/3/2) 16셀 중 12셀이 짝 2 SE 초과(A32·A432 각각; 층 12 z 13–18, 층 0은 두꺼운 꼬리로 z 1.3–4.7). all-fp32 plan = 정확히 0.
+- 방법: vLLM GDN prefill의 fp32 assert를 venv를 건드리지 않고 우회(`code/p69_gdn32.py`, 소스 사본에서 assert만 제거 + `TRITON_F32_DEFAULT=ieee`), float64 정확 재귀 대비 상대오차 4e-7. gs15 GPU 0/1/4, 코드 `code/strided128_p69.py`, `p69mk.py`, `p69w.sh`, `ana_p69.py`.
+- **미결정 (PI)**: fp32 셀 43.7 s(A16 8.2 s의 5.3배) → 그리드 3840셀 = 46.6 GPU-h (6 GPU ≈ 7.8 h) vs 예산 ≤ 10 GPU-h; 사용 ≈ 1.2 GPU-h. 그리드·DP 계획·정확도 시작 안 함. 선택지 `results/probes/p69.md` §3.
+- status: smoke_done. 상세 `results/probes/p69.md`.
+Calls: 12-17 p69: gs15 jobs p69t_A16/A32/A432 (teachers), p69s_A16/A32/A432 (smokes), p69g_test (fp32 GDN check).

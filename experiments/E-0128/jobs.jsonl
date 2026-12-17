@@ -1022,3 +1022,7 @@
 {"run_id": "E-0128-p68grid09", "event": "eta", "eta": "2026-12-17T16:31", "slurm": "1820889"}
 {"run_id": "E-0128-p68grid01", "event": "end", "status": "done", "rc": 0, "start": 1797481290, "end": 1797483825, "slurm": "1820319"}
 {"run_id": "E-0128-p68grid04", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820884"}
+{"run_id": "E-0128-p69s_A32", "event": "end", "why": "p69 A32 smoke 24 cells done, 43.7 s/cell, rc 0", "rc": 0}
+{"run_id": "E-0128-p69s_A432", "event": "end", "why": "p69 A432 smoke 24 cells done, 43.7 s/cell, rc 0", "rc": 0}
+{"run_id": "E-0128-p69grid", "event": "note", "why": "NOT started: 3840 cells x 43.7 s = 46.6 GPU-h (6 gs15 GPUs ~7.8 h wall) vs budget 10 GPU-h; PI decision needed (arm A432 recommended)"}
+{"run_id": "E-0128-p68grid02", "event": "end", "status": "done", "rc": 0, "start": 1797481290, "end": 1797484371, "slurm": "1820320"}
