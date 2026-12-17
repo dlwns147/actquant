@@ -1,0 +1,8 @@
+{
+ "violation_lower_bound": -0.0,
+ "upper": 0.0022739473409684186,
+ "converged": false,
+ "iterations": 1002,
+ "n_zero_m": 0,
+ "farkas": null
+}

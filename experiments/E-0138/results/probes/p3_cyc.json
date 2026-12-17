@@ -1,0 +1,104 @@
+{
+ "A_totals_under_C": {
+  "feasible_two_layer": false,
+  "max_mean_cycle_log": 4.231007507770244,
+  "discount_factor": 68.78650020739292,
+  "infeasible_pairs": 179,
+  "pairs": 276,
+  "moves_improving_for_any_m": 236,
+  "worst_pair": {
+   "a": 3,
+   "b": 4,
+   "log_excess": 8.462015015540494,
+   "move_a_units": 34,
+   "move_b_units": 8
+  }
+ },
+ "C_totals_under_A": {
+  "feasible_two_layer": false,
+  "max_mean_cycle_log": 4.101757725924465,
+  "discount_factor": 60.44644255348934,
+  "infeasible_pairs": 179,
+  "pairs": 276,
+  "moves_improving_for_any_m": 232,
+  "worst_pair": {
+   "a": 10,
+   "b": 16,
+   "log_excess": 8.203515451848936,
+   "move_a_units": 34,
+   "move_b_units": 4
+  }
+ },
+ "A_totals_under_A": {
+  "feasible_two_layer": true,
+  "max_mean_cycle_log": -0.04845921786852253,
+  "discount_factor": 0.9526961914949316,
+  "infeasible_pairs": 0,
+  "pairs": 276,
+  "moves_improving_for_any_m": 0,
+  "worst_pair": null
+ },
+ "C_totals_under_C": {
+  "feasible_two_layer": true,
+  "max_mean_cycle_log": -0.009459666896471125,
+  "discount_factor": 0.9905849350019272,
+  "infeasible_pairs": 0,
+  "pairs": 276,
+  "moves_improving_for_any_m": 0,
+  "worst_pair": null
+ },
+ "A_totals_under_Ahalf_a": {
+  "feasible_two_layer": false,
+  "max_mean_cycle_log": 1.8476258184112062,
+  "discount_factor": 6.3447380663253155,
+  "infeasible_pairs": 39,
+  "pairs": 276,
+  "moves_improving_for_any_m": 16,
+  "worst_pair": {
+   "a": 7,
+   "b": 22,
+   "log_excess": 3.695251636822417,
+   "move_a_units": 12,
+   "move_b_units": 4
+  }
+ },
+ "A_totals_under_Ahalf_b": {
+  "feasible_two_layer": false,
+  "max_mean_cycle_log": 0.3207689988925022,
+  "discount_factor": 1.3781871813546145,
+  "infeasible_pairs": 9,
+  "pairs": 276,
+  "moves_improving_for_any_m": 0,
+  "worst_pair": {
+   "a": 15,
+   "b": 21,
+   "log_excess": 0.6415379977850048,
+   "move_a_units": 10,
+   "move_b_units": 6
+  }
+ },
+ "C_totals_under_Chalf_a": {
+  "feasible_two_layer": false,
+  "max_mean_cycle_log": 0.4571043234015375,
+  "discount_factor": 1.579493653805303,
+  "infeasible_pairs": 23,
+  "pairs": 276,
+  "moves_improving_for_any_m": 0,
+  "worst_pair": {
+   "a": 2,
+   "b": 20,
+   "log_excess": 0.914208646803075,
+   "move_a_units": 10,
+   "move_b_units": 6
+  }
+ },
+ "C_totals_under_Chalf_b": {
+  "feasible_two_layer": true,
+  "max_mean_cycle_log": -0.032250419229127025,
+  "discount_factor": 0.9682640797723965,
+  "infeasible_pairs": 0,
+  "pairs": 276,
+  "moves_improving_for_any_m": 0,
+  "worst_pair": null
+ }
+}
