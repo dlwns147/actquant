@@ -17,3 +17,24 @@ gaps:
   secondary: "per-age KV bit schedule (old tokens lower) as a by-product of w_l(age); interaction with PW window (recent writes exact)."
   arithmetic: "derivation: CPU; constants: ~1 GPU-h on existing p76 traces; retrospective check: CPU; dev run if passed: ~30 GPU-h."
 ```
+
+## PI-2 (after the user's G-80, still blind to codex.md)
+```gaps
+gaps:
+- title: "KV: attention-statistics rate-distortion model that gives K and V their own bits per layer, per head and per token age from the softmax read (K error moves logits, V error is averaged by the attention weights)"
+  root_question: "On Qwen3.5-4B's full-attention layers, does a closed-form KV cost from attention statistics predict accuracy-relevant KV error and allocate K/V bits better than KIVI's fixed K-per-channel / V-per-token split, KVmix's gradient layer scores and PM-KVQ's length schedule at equal KV bytes?"
+  contribution: "Published KV mixed precision allocates by layer importance (gradient / KL / output error) or by length, with K and V treated alike or fixed by heuristic. The softmax read gives different laws: for small independent errors, V output error E||sum_i p_i dv_i||^2 = sigma_V^2 * sum_i p_i^2 (scales with attention concentration), while K error enters as logit noise q.dk_i/sqrt(d) and output error ~ (sigma_K^2 ||q||^2/d) * Var_p(v) (scales with attention spread times value spread). Peaked heads need V bits, diffuse heads with spread values need K bits; token age enters through p_i(age). This gives per-(layer, head, K|V, age) bits by reverse water-filling without gradients."
+  source_type: "theory x papers (KIVI 2402.02750 K/V asymmetry; PM-KVQ 2505.18610; KVmix; MultiAlloc 2610.18642)"
+  hypothesis: "cost_KV(l,h,X,b) = G_X(l,h) * 2^{-2b}, G_V = E_q[sum_i p_i^2] * sigma_V^2 * n, G_K = E_q[||q||^2/d * Var_p(v)] * sigma_K^2 * n (per age bucket); bits b = 0.5 log2(G / lambda)."
+  rival: "KIVI fixed split + uniform bits; KVmix gradient layer scores; PM-KVQ progressive by length."
+  estimand: "(a) rank agreement of predicted vs measured (fake-quant) layer-output error per (l,h,K|V,b) on p76 traces; (b) whole-model JSD of the model's plan vs each rival's at equal KV bytes (state fp32 / fixed); (c) MATH dev accuracy at 2-3 average KV bits."
+  win_kill: "WIN: predicted cost ranks measured output error with Spearman >= 0.8 and the plan beats the best rival on JSD by > 2 SE and on dev accuracy. KILL: Spearman < 0.5 or plan ties KIVI within SE."
+  arithmetic: "statistics from one forward over 24 traces: < 0.5 GPU-h; JSD screen: ~2 GPU-h; dev accuracy: ~10 GPU-h."
+- title: "State: re-injection-corrected gradient price (sensitivity x replayed injection, width-dependent) instead of GGA's one-step gradient-weighted rounding error"
+  root_question: "Does pricing a GDN head's state width by its gradient sensitivity times the exactly replayed codec injection (which E-0139 showed is 130-270x below one-step and width-dependent) give better state plans than GGA+PW's one-step gradient-weighted allocation at 4-6 bits/value?"
+  contribution: "GGA, STEP and PACE score state precision by one-step rounding error (optionally gradient-weighted). Coherent re-rounding of a gridded state makes the real injection far smaller and non-uniform across heads (top-20% set changes 28-33% in layers 6-11); a price that uses the replayed injection and the measured lifetime corrects exactly those heads."
+  hypothesis: "price_h(b) = sum_t g_t^T Cov(replayed injection_h,b) g_t (2K Eq. 8 sensitivity, replayed injection); DP over heads at fixed bytes."
+  rival: "GGA+PW rule; our 2K Eq. 8 one-step DP (current best: +3.7 at 9.09 MB, +16..19 at 7 MB group)."
+  win_kill: "WIN: beats 2K Eq. 8 one-step DP on MATH dev at 7 and 9 MB by > 2 SE. KILL: ties within SE (then injection correction adds nothing at deployable widths)."
+  arithmetic: "replay prices exist for widths 2-3 (E-0139 p1); widths 4-8 ~1 GPU-h; dev runs ~8 GPU-h."
+```

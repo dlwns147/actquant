@@ -4,7 +4,7 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 
 ## Now
 - Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB head +3.7±1.2; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
-- Reply owed: G-79 (KV/state/joint mixed-precision gap + math model): Codex co-proposal scouts/261217-1851-req-pOCl running; PI draft pi.md (length-dependent rate-distortion split law) -> when Codex ends: candidates.py --add pi.md, value gate both, reply comparing.
+- Reply owed: G-79/G-80 (short term: state model and KV model, each beating the best published modeling on its axis; joint later): Codex first answer done, follow-up new_1 (per axis) running; PI pi.md (PI: joint split law; PI-2: KV softmax-read model, state replay-corrected price) -> when Codex ends: candidates.py --add pi.md, value gate both, reply comparing.
 - Site 12-18 02:20: login node died; its calls restarted here (E-0140 p1, E-0138 p3, nsm1, ChTN answer_K2). Local gs15 state of 12-11..17 in git stash.
 - 03:40: K1 closed (E-0141 REJECT, C-0167 killed, G-0172). Running: E-0142 p1 (K2 FF vs QQ at 4K, GPUs 1/7; KILL-traj if ub < +5) -> Codex reading; E-0139 p2 (nsm1 A7 cross-term check, GPU 3) -> reading, then decide E-0138 plans/decode and E-0140 p2 (DEC-1218-j).
 - 03:50 count: 2 untested questions in flight (E-0142, E-0140) vs 8 lanes (4 idle) -> one larger batch; new input E-0141 close + nsm1 review_3; areas by Codex (process/decisions_calls/1218-areas2) -> then scout_batch.sh. PI's lean: KV side + joint split (last two batches state-only).
@@ -22,7 +22,7 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d. To raise with the user: CHARTER Component structure draft.
 
 ## Queue (last progress)
-- [12-18 04:0x] R: G-79 KV/state/joint mixed-precision gap + math model -> done when both designs are gated and the reply compares them.
+- [12-18 04:0x] R: G-79/G-80 per-axis (state, KV) mixed-precision models beating the best published modeling -> done when both designs are gated and the reply compares them.
 - [12-17 13:5x p68/p69] clean single-head state costs from the unquantized model -> head DP -> accuracy vs gradient head DP.
 - [12-17 09:5x p65] 72 MB joint loss: interaction term (G-56: head costs rescaled to operating-point group costs, P68HG).
 - [12-17 07:2x: blocked until a D1 method beats the incumbent on dev] E-0137 revision; Method-contest prereg for D1 (PM-KVQ / KIVI / GGA+PW at matched measured memory, MATH + ZebraLogic, long-input guardrail).
