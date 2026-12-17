@@ -24,3 +24,4 @@
 {"run_id":"E-0138-D_k2_8","event":"end","status":"done","rc":0}
 {"run_id":"E-0138-smoke1b","event":"end","status":"done","rc":0}
 {"run_id":"E-0138-smoke3","event":"end","status":"done","rc":0}
+{"run_id":"E-0138-p2_E_h2048","event":"end","status":"done","rc":0,"by":"PI 12-18 02:5x KST: log EXIT 0, 768 heads, tau_med 34.3"}

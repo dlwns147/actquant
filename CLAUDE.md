@@ -35,7 +35,7 @@
    record: write it first.
 3. Every wake and turn end: `--lanes` and one wait (`python3 scripts/watch.py --until <next check>`, <= 30 min,
    Monitor tool, timeout_ms 1800000; never nohup / &). Failures, stalls, idle lanes and Queue items with no progress
-   for 6 h: handled in that wake; idle lanes (charter `fill`) = too few questions in flight: move more to first tests, never filler.
+   for 6 h: handled in that wake; idle lanes (`fill`): too few questions in flight; more to first tests.
 4. A wake is 2 model calls: read its Monitor event (process/last_wake.txt only if cut); one message of parallel
    tool calls (records, starts, `--lanes`, re-arm); act or end.
 
@@ -55,5 +55,5 @@
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 674b426
+- Kit: c1bc98d
 <!-- /project:kit -->

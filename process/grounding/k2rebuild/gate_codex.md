@@ -1,0 +1,60 @@
+```gate
+gate:
+- id: K1
+  verdict: PARK
+  class: strong
+  pattern: ""
+  parent: ""
+  missing: "Can the incumbent packed serving path reach the required throughput at the proposed occupancy? Load P69HG7 and time the unchanged W4/K3 engine on the registered batch and length buckets, including refills, with its actual allocation. The charter reports 3.5–3.8K generated tokens/s against a required 6K. If HG7 clears 6K within peak, proceed to the structural codec feasibility screen. Otherwise defer the contest to the engine workstream until the common path clears the floor. This is a prerequisite for this particular matched-throughput comparison."
+  searched: "2026-12-17. Reused literature searches on GDN compact recurrence state PCA balanced truncation controllability observability SPARE BASS, Gated DeltaNet buffered writes recurrent checkpoint reconstruction and adaptive state rank, and the packet's 2026-12-18 search on 2612.02307 recurrent state quantization SPARE Gated DeltaNet low rank compression. Live search through today for Gated DeltaNet orthogonal recent writes low rank residual FIFO state compression after:2026-12-14. Checked Plane §3, SPARE heterogeneous allocation, GGA+PW and ReplaySSM. Internal searches covered key subspace, projection, low-rank state, Plane, HG7, DB7 and HX1017."
+  nearest: "arXiv:2612.02307 §3, projected recurrence and adaptive value residual, https://arxiv.org/html/2612.02307v1#S3; arXiv:2610.39931 §4.3 and Appendix B.5, https://arxiv.org/html/2610.39931v1; arXiv:2611.07552v3 §3 and Table 1, https://arxiv.org/html/2611.07552v3; E-0134 RETIRE, E-0096 HOLD, P69HG7 and p73 HX1017 development results."
+  shown: "Plane's value projection commutes with the left-acting delta transition, so its shared coordinates have a closed recurrence. The proposed key projection does not. GGA+PW propagates recent pure writes through the full transition and subsequently merges them into historical state. Its 4B seven-task macro is 69.83% at 5.784 bits/value. SPARE already buys heterogeneous permanent rank. E-0134's fitted rank-44 recurrence scored 36.7% against S30's 80.0% at 96 MB. The index records no recent orthogonal-write arm. E-0096's PACE deficit does not establish headroom against HG7 or HX1017."
+  open: "Whether a fixed key basis plus finite committed complement writes can overcome the failure of compact recurrence and outperform the best eligible permanent-rank, adaptive-residual or quantized-history recipe on 16K completion at common measured peak and serving speed."
+  reason: "The distinction from Plane is consequential. For P=UUᵀ, the next projected state depends on Uᵀk kᵀ(I−P)S whenever the current key spans both subspaces. The ring approximates precisely that missing interaction. Expired contributions can still corrupt later committed writes, so a failure is quite plausible. Neither the prior compact recurrence failure nor the existing PW comparison tests this intervention. The revised comparator set addresses the original HG7 omission. The immediate obstacle is that the common packed engine is documented at only 58–63% of the mandatory throughput floor. At the proposed 512 independent items and assumed 20% discordance, the approximate 95% half-width is 3.9 points, requiring an observed gain near 7 points to establish the adoption margin. This is a projection, not an empirical impossibility bound."
+  contribution: "A win would establish that recent discarded key directions are a better use of scarce serving memory than permanent rank or quantized full-history storage for frozen 4B long reasoning. A valid loss would retire this finite-history approximation at the tested budget and preserve the incumbent allocation strategy."
+  repair: ""
+  accept_if: ""
+  design: "After the incumbent speed check, use the saved HG7, DB7 and HX1017 artifacts on development items. Screen the four-entry ring against a same-basis permanent-rank purchase, heterogeneous SPARE, and eligible GGA+PW, PACE, Plane and replay recipes. Exclude a recipe only by measured resource failure or an applicable storage lower bound. Charge basis fitting, actual shared occupancy, scratch, calibration and decode. Use the proposed eight-GPU-hour development ceiling. Verify complete-history equivalence and measure finite-history errors on long continuations. Advance only with plausible headroom and packed eligibility. Retire the tested implementation on a demonstrated resource miss, and retain an unresolved accuracy result as inconclusive. Keep erase-only and read-only removals as separate diagnostics."
+
+- id: K2
+  verdict: REJECT
+  class: strong
+  pattern: strawman-rival
+  parent: ""
+  missing: ""
+  searched: "2026-12-17. Reused the packet's searches for hybrid Gated DeltaNet recurrent state quantization recover rounding drift re-prefill replay regenerate checkpointless token history state reset long reasoning KV budget, and after:2026-12-09 recurrent state replay quantization KV live decoding Gated DeltaNet rounding state reconstruction. Live search through today for recurrent state reset re-prefill rounding GDN long generation after:2026-12-14. Checked 2610.15139 Table 1 and surrounding intervention text, GGA+PW §4.3 and Appendix B.5, ReplaySSM, and 2612.23920 §§3–4. Internal searches covered state rebuild, reset, replay, recomputation, drift, DB7 and HG7."
+  nearest: "arXiv:2610.15139 Table 1 and preceding paragraph, https://arxiv.org/html/2610.15139v1; arXiv:2610.13778 Table 12, https://arxiv.org/abs/2610.13778; arXiv:2612.23920 §4.1 Fig. 3, https://arxiv.org/html/2612.23920v1#S4.SS1; E-0123 PARK feasibility entry, estimand missing in index. E-0064 HOLD on Weyl versus feedback, C-0151. E-0067 feasibility, C-0153/C-0155."
+  shown: "The published reset actually zeroes recurrence every 128 steps and reduces dynamic INT4 excess NLL from 5.47 to 3.38 at horizon 2048. It does not establish single-reset reasoning gains. ReplaySSM's high-precision recurrence protects against feedback at a different storage cost. The newer hybrid intervention paper finds that on Qwen3.5-9B exact retrieval, replacing final recurrence reverses zero of 300 answer preferences per task while replacing KV reverses all 300. Earlier recurrence can already have committed information into KV. E-0123's available index entry supplies no result settling this branch contest."
+  open: "Whether replaying a still-open low-bit prefix produces a practically superior continuation to every deployable cheap state intervention, and whether any remaining loss is recoverable through rebuilding the accompanying KV history."
+  reason: "QK requires the norm of the rebuilt minus carried state separately for each head and trace. Computing its prescribed perturbation therefore requires the expensive rebuild it is supposed to replace. For example, QQ=30%, QE=31%, QZ=25%, QK=42%, RQ=44% with sufficiently tight intervals selects QK and retires RQ, although QK pays the rebuild cost and loses two points. Moreover, QE changes both queue and encoding. A queue-only reset could score 45%, QE 32%, QK 33%, QZ 25% and RQ 42%, satisfying WIN-rebuild while the cheaper queue-only intervention wins. There is no demonstrated identity between re-encoding and preserving the original codes and scales. Finally, FF retains deployed KV and cannot establish trajectory irreversibility. Its null could reflect recoverable contamination already written into KV. The arithmetic also treats repeated traces of 120 items as independent. At SD 0.6 and 300 independent trace means the SE would be 3.46 points, before item dependence, so the claimed 2.5-point precision requires additional covariance evidence. No applicable paired rows are supplied to establish an impossibility bound."
+  contribution: "A win would justify testing token recomputation as a substitute for recurrent-state storage in long reasoning. A loss to an actually inexpensive intervention would redirect that effort to codec resets, while a loss confined to retained-KV branches would identify a limit of state-only repair."
+  repair: "Separate queue-only clearing from re-encoding. Replace the oracle-sized jolt in the eligible cheap set with a perturbation scaled from disjoint calibration data or currently available codec statistics. Keep the oracle jolt as a charged diagnostic. Require positive evidence that the cheaper arm is competitive before retiring rebuild. Test jointly rebuilt KV and recurrence before interpreting failure as trajectory damage. Preserve the distinction between selecting a branch intervention and demonstrating a deployable periodic recipe."
+  accept_if: ""
+  design: "First test on the existing DB7 development prefixes still open at 4096, with the original 16384 cap and paired continuation keys. Run carried QQ, queue-only clear retaining codes and scales, QE, calibrated deployable jolt, QZ, RQ, FF with original KV, and FF with jointly rebuilt KV. Hold convolution state fixed in the state-only contrasts. Verify replay against actual carried state and validate a genuine FP32-to-codec transition. Cluster by original item, retaining all prefix and continuation seeds within item. At the proposed 600 continuations per arm and borrowed 3M tokens/GPU-hour, eight arms cost approximately 12.8 GPU-hours at 8K mean suffix or 19.7 at maximum suffix, plus measured prefix reconstruction, validation and workspace. FP32 continuation requires 48 MiB of recurrent matrices per sequence and is diagnostic. Advance rebuild if it beats every deployable cheap arm by at least five points with positive paired lower bounds and improves on QQ. Advance a cheap arm only if it improves on QQ and the upper bound on rebuild's advantage over it excludes five points, accounting for selection among cheap arms. Retire the single state-only rebuild if its upper gain bound against QQ is below five points. A joint-rebuild rescue redirects work to KV contamination. A joint null bounds rescue on these fixed prefixes only. Other outcomes remain inconclusive. Test selected periodic recipes against additional state bytes on fresh DB7 and HG7 workloads with measured equal peak and charged throughput."
+```
+
+```searches
+searches:
+- query: "Gated DeltaNet orthogonal recent writes low rank residual FIFO state compression after:2026-12-14"
+  where: "Web and arXiv"
+  hits: ["arXiv:2612.02307 Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual"]
+  open: "No located comparison of a committed key-complement FIFO against matched permanent rank and GGA+PW."
+- query: "recurrent state reset re-prefill rounding GDN long generation after:2026-12-14"
+  where: "Web and arXiv"
+  hits: ["arXiv:2612.23920 Compute, Commit, Retrieve: How Recurrent Computation Reaches Attention Memory in Hybrid Language Models"]
+  open: "Does rebuilding KV together with recurrent state recover long reasoning continuations that state-only replay cannot recover?"
+refs:
+- id: "arXiv:2612.23920"
+  title: "Compute, Commit, Retrieve: How Recurrent Computation Reaches Attention Memory in Hybrid Language Models"
+  url: "https://arxiv.org/html/2612.23920v1"
+  checked: "2026-12-17"
+papers:
+- id: "arXiv:2612.23920"
+  title: "Compute, Commit, Retrieve: How Recurrent Computation Reaches Attention Memory in Hybrid Language Models"
+  date: "2026-12"
+  result: "On Qwen3.5-9B exact retrieval, a complete KV swap reversed answer preference in all 300 pairs of each task, while a final recurrent-state swap reversed none. Replacing recurrent contributions during prefill reversed every pair, versus at most 10% for attention contributions."
+  assumption: "Paired contexts and intervention points isolate information committed during prefill from information retained in the final recurrent state."
+  endpoint: "Answer-preference reversals under memory swaps and prefill interventions in hybrid models."
+  open: "Quantized 4B long reasoning, fixed-prefix recovery, joint KV and state rebuilding, and matched serving cost."
+  contradicts: ""
+```
