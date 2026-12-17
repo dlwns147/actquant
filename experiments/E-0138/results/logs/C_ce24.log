@@ -1,0 +1,60 @@
+START 1797519592 163f1ef530de GPUS=0
+sequences 24 tokens 329072 capped 15
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:03,  6.73it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 167.71it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:01, 212.80it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 221.83it/s]Loading weights:  27%|██▋       | 114/426 [00:00<00:01, 229.15it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:01, 239.46it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:01, 242.31it/s]Loading weights:  46%|████▌     | 194/426 [00:00<00:00, 242.65it/s]Loading weights:  51%|█████▏    | 219/426 [00:00<00:00, 244.00it/s]Loading weights:  58%|█████▊    | 248/426 [00:01<00:00, 253.23it/s]Loading weights:  64%|██████▍   | 274/426 [00:01<00:00, 250.80it/s]Loading weights:  71%|███████   | 302/426 [00:01<00:00, 256.32it/s]Loading weights:  77%|███████▋  | 328/426 [00:01<00:00, 255.88it/s]Loading weights:  83%|████████▎ | 354/426 [00:01<00:00, 256.57it/s]Loading weights:  89%|████████▉ | 380/426 [00:01<00:00, 252.14it/s]Loading weights:  96%|█████████▌| 407/426 [00:01<00:00, 252.42it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 236.02it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/SSD/actquant_rloop/E-0138/code/calib138.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  self.fin_stats.append(dict(id=sq_["id"], loss=float(tot)))
+seq 0 cal76|32358#1 T=7362 loss=1735 55s peak=18.9G
+seq 1 cal76|14138#1 T=16484 loss=4887 92s peak=29.3G
+seq 2 cal76|610#1 T=16472 loss=7791 89s peak=29.3G
+seq 3 cal76|15507#0 T=16516 loss=4874 93s peak=29.3G
+seq 4 cal76|6464#1 T=10914 loss=3043 55s peak=29.3G
+seq 5 cal76|10945#1 T=12201 loss=4537 61s peak=29.3G
+seq 6 cal76|26033#1 T=9367 loss=2755 45s peak=29.3G
+seq 7 cal76|18784#1 T=16464 loss=5912 89s peak=29.3G
+seq 8 cal76|30704#0 T=16438 loss=5233 88s peak=29.3G
+seq 9 cal76|31565#1 T=16455 loss=2794 88s peak=29.3G
+seq 10 cal76|18493#0 T=7667 loss=2996 34s peak=29.3G
+seq 11 cal76|20964#1 T=4681 loss=1935 20s peak=29.3G
+seq 12 cal76|9382#1 T=16429 loss=7289 87s peak=29.3G
+seq 13 cal76|28864#0 T=16434 loss=1.009e+04 87s peak=29.3G
+seq 14 cal76|7534#0 T=16445 loss=6239 87s peak=29.3G
+seq 15 cal76|27852#0 T=16543 loss=6730 88s peak=29.4G
+seq 16 cal76|32482#1 T=16555 loss=5511 87s peak=29.4G
+seq 17 cal76|12355#0 T=9463 loss=3844 44s peak=29.4G
+seq 18 cal76|28465#0 T=16446 loss=7638 86s peak=29.4G
+seq 19 cal76|21502#1 T=14116 loss=4044 72s peak=29.4G
+seq 20 cal76|9877#1 T=16479 loss=4708 87s peak=29.4G
+seq 21 cal76|21802#1 T=5945 loss=3018 25s peak=29.4G
+seq 22 cal76|8136#1 T=16483 loss=6741 87s peak=29.4G
+seq 23 cal76|7064#0 T=16713 loss=8171 89s peak=29.6G
+final 0 256
+final 1 256
+final 2 256
+final 3 256
+final 4 256
+final 5 256
+final 6 256
+final 7 256
+final 8 256
+final 9 256
+final 10 256
+final 11 256
+final 12 256
+final 13 256
+final 14 256
+final 15 256
+final 16 256
+final 17 256
+final 18 256
+final 19 256
+final 20 256
+final 21 256
+final 22 256
+final 23 256
+{"heads": 768, "wall_s": 1784.0460515022278, "mean_cost": {"2": 0.015050888783714087, "3": 0.004427610863012512, "4": 0.001096118866736527, "6": 6.974082448235457e-05, "8": 4.751676420239473e-06, "16": 3.829783850600585e-09, "32": 0.0}, "tau_med": 34.176211000411286}
+EXIT 0 1797521388

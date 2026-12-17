@@ -1,0 +1,44 @@
+START 1797519593 163f1ef530de GPUS=2
+sequences 8 tokens 105780 capped 4
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:05,  6.45it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 170.65it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:01, 208.67it/s]Loading weights:  22%|██▏       | 94/426 [00:00<00:01, 235.41it/s]Loading weights:  30%|██▉       | 126/426 [00:00<00:01, 256.37it/s]Loading weights:  36%|███▌      | 153/426 [00:00<00:01, 251.76it/s]Loading weights:  42%|████▏     | 179/426 [00:00<00:00, 252.21it/s]Loading weights:  48%|████▊     | 205/426 [00:00<00:00, 246.29it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 264.62it/s]Loading weights:  63%|██████▎   | 268/426 [00:01<00:00, 274.88it/s]Loading weights:  70%|███████   | 300/426 [00:01<00:00, 285.44it/s]Loading weights:  77%|███████▋  | 330/426 [00:01<00:00, 284.77it/s]Loading weights:  84%|████████▍ | 359/426 [00:01<00:00, 277.18it/s]Loading weights:  93%|█████████▎| 397/426 [00:01<00:00, 299.69it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 257.81it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/SSD/actquant_rloop/E-0138/code/calib138.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  self.fin_stats.append(dict(id=sq_["id"], loss=float(tot)))
+seq 0 cal76|32358#1 T=7362 loss=870.2 55s peak=19.3G
+seq 1 cal76|14138#1 T=16484 loss=-1692 95s peak=29.3G
+seq 2 cal76|610#1 T=16472 loss=-2566 90s peak=29.3G
+seq 3 cal76|15507#0 T=16516 loss=-1430 91s peak=29.3G
+seq 4 cal76|6464#1 T=10914 loss=1738 55s peak=29.3G
+seq 5 cal76|10945#1 T=12201 loss=2660 61s peak=29.3G
+seq 6 cal76|26033#1 T=9367 loss=1449 44s peak=29.3G
+seq 7 cal76|18784#1 T=16464 loss=-1916 88s peak=29.3G
+final 0 256
+final 1 256
+final 2 256
+final 3 256
+final 4 256
+final 5 256
+final 6 256
+final 7 256
+final 8 256
+final 9 256
+final 10 256
+final 11 256
+final 12 256
+final 13 256
+final 14 256
+final 15 256
+final 16 256
+final 17 256
+final 18 256
+final 19 256
+final 20 256
+final 21 256
+final 22 256
+final 23 256
+{"heads": 768, "wall_s": 628.9914176464081, "mean_cost": {"2": 0.0008833832368881404, "3": 6.0205753242844776e-05, "4": -1.2006985404088783e-05, "6": 8.179878298182922e-06, "8": 4.751185713570214e-06, "16": 5.6616708066317475e-08, "32": 0.0}, "tau_med": 35.09306413926712}
+EXIT 0 1797520233

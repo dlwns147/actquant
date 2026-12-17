@@ -1,0 +1,1 @@
+run: ssh gs15 'docker exec aqrl_main bash /SSD/actquant_rloop/E-0138/code/job138.sh <rid> <gpu> "<cmd>"'

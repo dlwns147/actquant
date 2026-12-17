@@ -1,0 +1,71 @@
+START 1797519592 163f1ef530de GPUS=1
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2504609 > 262144). Running this sequence through the model will result in indexing errors
+sequences 32 tokens 65536 capped 0
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:02,  6.75it/s]Loading weights:   8%|▊         | 35/426 [00:00<00:02, 166.13it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:01, 214.10it/s]Loading weights:  22%|██▏       | 92/426 [00:00<00:01, 236.59it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:01, 238.70it/s]Loading weights:  34%|███▍      | 146/426 [00:00<00:01, 250.70it/s]Loading weights:  40%|████      | 172/426 [00:00<00:01, 237.12it/s]Loading weights:  47%|████▋     | 200/426 [00:00<00:00, 247.83it/s]Loading weights:  53%|█████▎    | 226/426 [00:01<00:00, 242.82it/s]Loading weights:  60%|█████▉    | 254/426 [00:01<00:00, 248.20it/s]Loading weights:  66%|██████▌   | 280/426 [00:01<00:00, 250.50it/s]Loading weights:  72%|███████▏  | 307/426 [00:01<00:00, 250.54it/s]Loading weights:  78%|███████▊  | 333/426 [00:01<00:00, 243.89it/s]Loading weights:  84%|████████▍ | 359/426 [00:01<00:00, 244.22it/s]Loading weights:  90%|█████████ | 384/426 [00:01<00:00, 229.05it/s]Loading weights:  97%|█████████▋| 412/426 [00:01<00:00, 235.37it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 233.61it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/SSD/actquant_rloop/E-0138/code/calib138.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  self.fin_stats.append(dict(id=sq_["id"], loss=float(tot)))
+seq 0 wt2@2226143 T=2048 loss=4965 14s peak=15.0G
+seq 1 wt2@1143702 T=2048 loss=3748 9s peak=15.0G
+seq 2 wt2@1072586 T=2048 loss=5236 8s peak=15.0G
+seq 3 wt2@2385432 T=2048 loss=4900 8s peak=15.0G
+seq 4 wt2@1200889 T=2048 loss=5063 9s peak=15.0G
+seq 5 wt2@1078587 T=2048 loss=5173 8s peak=15.0G
+seq 6 wt2@360892 T=2048 loss=5979 8s peak=15.0G
+seq 7 wt2@194809 T=2048 loss=5226 8s peak=15.0G
+seq 8 wt2@221650 T=2048 loss=4805 8s peak=15.0G
+seq 9 wt2@445413 T=2048 loss=4925 8s peak=15.0G
+seq 10 wt2@1256513 T=2048 loss=4325 8s peak=15.0G
+seq 11 wt2@1719167 T=2048 loss=4701 8s peak=15.0G
+seq 12 wt2@2502006 T=2048 loss=4717 8s peak=15.0G
+seq 13 wt2@1595289 T=2048 loss=5070 8s peak=15.0G
+seq 14 wt2@1217548 T=2048 loss=5823 8s peak=15.0G
+seq 15 wt2@831959 T=2048 loss=5363 8s peak=15.0G
+seq 16 wt2@2166723 T=2048 loss=4568 8s peak=15.0G
+seq 17 wt2@2353881 T=2048 loss=3537 8s peak=15.0G
+seq 18 wt2@183656 T=2048 loss=5215 8s peak=15.0G
+seq 19 wt2@1958574 T=2048 loss=4544 8s peak=15.0G
+seq 20 wt2@1955288 T=2048 loss=4366 8s peak=15.0G
+seq 21 wt2@2170646 T=2048 loss=4628 8s peak=15.0G
+seq 22 wt2@1763564 T=2048 loss=5551 8s peak=15.0G
+seq 23 wt2@1878551 T=2048 loss=4340 8s peak=15.0G
+seq 24 wt2@2238410 T=2048 loss=5246 8s peak=15.0G
+seq 25 wt2@271727 T=2048 loss=4698 8s peak=15.0G
+seq 26 wt2@1340401 T=2048 loss=3490 8s peak=15.0G
+seq 27 wt2@2258495 T=2048 loss=4888 8s peak=15.0G
+seq 28 wt2@2287668 T=2048 loss=4635 8s peak=15.0G
+seq 29 wt2@122661 T=2048 loss=3758 8s peak=15.0G
+seq 30 wt2@1335892 T=2048 loss=4294 8s peak=15.0G
+seq 31 wt2@1029180 T=2048 loss=4759 8s peak=15.0G
+final 0 64
+final 1 64
+final 2 64
+final 3 64
+final 4 64
+final 5 64
+final 6 64
+final 7 64
+final 8 64
+final 9 64
+final 10 64
+final 11 64
+final 12 64
+final 13 64
+final 14 64
+final 15 64
+final 16 64
+final 17 64
+final 18 64
+final 19 64
+final 20 64
+final 21 64
+final 22 64
+final 23 64
+{"heads": 768, "wall_s": 277.32090950012207, "mean_cost": {"2": 0.3665214385781698, "3": 0.11364392122754709, "4": 0.026407399911518383, "6": 0.0014532664971823935, "8": 8.713491046333185e-05, "16": 1.0506972490990542e-07, "32": 0.0}, "tau_med": 34.21077071374538}
+EXIT 0 1797519890

@@ -1,0 +1,35 @@
+START 1797519108 163f1ef530de GPUS=1
+sequences 1 tokens 4266 capped 0
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:02,  6.79it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 168.96it/s]Loading weights:  15%|█▍        | 63/426 [00:00<00:01, 201.88it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 224.94it/s]Loading weights:  28%|██▊       | 120/426 [00:00<00:01, 237.62it/s]Loading weights:  35%|███▌      | 151/426 [00:00<00:01, 254.17it/s]Loading weights:  43%|████▎     | 183/426 [00:00<00:00, 273.10it/s]Loading weights:  50%|████▉     | 211/426 [00:00<00:00, 258.39it/s]Loading weights:  58%|█████▊    | 248/426 [00:01<00:00, 284.65it/s]Loading weights:  65%|██████▌   | 277/426 [00:01<00:00, 278.43it/s]Loading weights:  72%|███████▏  | 306/426 [00:01<00:00, 278.01it/s]Loading weights:  78%|███████▊  | 334/426 [00:01<00:00, 276.73it/s]Loading weights:  85%|████████▌ | 363/426 [00:01<00:00, 276.03it/s]Loading weights:  93%|█████████▎| 396/426 [00:01<00:00, 291.30it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 275.47it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 255.61it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/SSD/actquant_rloop/E-0138/code/calib138.py:132: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  self.fin_stats.append(dict(id=sq_["id"], loss=float(tot)))
+seq 0 cal76|32358#1 T=4266 loss=994.5 25s peak=60.5G
+final 0 64
+final 1 64
+final 2 64
+final 3 64
+final 4 64
+final 5 64
+final 6 64
+final 7 64
+final 8 64
+final 9 64
+final 10 64
+final 11 64
+final 12 64
+final 13 64
+final 14 64
+final 15 64
+final 16 64
+final 17 64
+final 18 64
+final 19 64
+final 20 64
+final 21 64
+final 22 64
+final 23 64
+{"heads": 768, "wall_s": 36.524840116500854, "mean_cost": {"2": 0.004072958022151472, "3": 0.0012434643287679026, "4": 0.00028587484838858425, "6": 1.7256756310041838e-05, "8": 1.0613180720250904e-06, "16": 1.2274066695347635e-09, "32": 0.0}, "tau_med": 33.573085278905666}
+EXIT 0 1797519154

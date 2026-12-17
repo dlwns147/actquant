@@ -11,3 +11,16 @@
 {"run_id":"E-0138-p2_E_h2048","where":"gs15:gpu1","gpus":1,"gpu_ids":[1],"gpu_type":"RTX PRO 6000 Blackwell","log":"/SSD/actquant_rloop/E-0138/logs/p2_E_h2048.log","end_file":"/SSD/actquant_rloop/E-0138/logs/p2_E_h2048.log","cmd":"p2 calib138h horizon 2048, 24 traces x 10 cuts","code_rev":"uncommitted (code/p2/calib138h.py)","status":"running","host":"gs15","eta":"2026-12-18T04:30"}
 {"run_id":"E-0138-p2_F4_h4096","where":"gs15:gpu5","gpus":1,"gpu_ids":[5],"gpu_type":"RTX PRO 6000 Blackwell","log":"/SSD/actquant_rloop/E-0138/logs/p2_F4_h4096.log","end_file":"/SSD/actquant_rloop/E-0138/logs/p2_F4_h4096.log","cmd":"p2 calib138h horizon 4096, 24 traces x 10 cuts","code_rev":"uncommitted (code/p2/calib138h.py)","status":"running","host":"gs15","eta":"2026-12-18T04:30"}
 {"run_id":"E-0138-p2_chk","event":"end","status":"ok","rc":0,"note":"prefix-forward vs full-forward masked window: Spearman >=0.99997 per width"}
+{"run_id":"E-0138-acc_P138A","where":"gs15:gpu0","gpus":1,"gpu_ids":[0],"gpu_type":"RTX PRO 6000 Blackwell","log":"/SSD/actquant_rloop/E-0138/logs/acc_P138A.log","end_file":"/SSD/actquant_rloop/E-0138/logs/acc_P138A.log","cmd":"p138acc.sh 0 P138A (MATH fresh120_p12, K3, seeds 6-9, plan A at 6,998,368 B)","code_rev":"uncommitted (code/p138acc.sh over E-0128 code52)","status":"running","host":"gs15","eta":"2026-12-18T01:45"}
+{"run_id":"E-0138-acc_P138B","where":"gs15:gpu2","gpus":1,"gpu_ids":[2],"gpu_type":"RTX PRO 6000 Blackwell","log":"/SSD/actquant_rloop/E-0138/logs/acc_P138B.log","end_file":"/SSD/actquant_rloop/E-0138/logs/acc_P138B.log","cmd":"p138acc.sh 2 P138B (MATH fresh120_p12, K3, seeds 6-9, plan B at 6,998,368 B)","code_rev":"uncommitted (code/p138acc.sh over E-0128 code52)","status":"running","host":"gs15","eta":"2026-12-18T01:45"}
+{"run_id":"E-0138-acc_P138C","where":"gs15:gpu7","gpus":1,"gpu_ids":[7],"gpu_type":"RTX PRO 6000 Blackwell","log":"/SSD/actquant_rloop/E-0138/logs/acc_P138C.log","end_file":"/SSD/actquant_rloop/E-0138/logs/acc_P138C.log","cmd":"p138acc.sh 7 P138C (MATH fresh120_p12, K3, seeds 6-9, plan C at 6,998,368 B)","code_rev":"uncommitted (code/p138acc.sh over E-0128 code52)","status":"running","host":"gs15","eta":"2026-12-18T01:45"}
+{"exp": "E-0138", "event": "release", "lanes": "gs15:gpu1", "call": "p1", "at": "2026-12-18T01:10"}
+{"exp": "E-0138", "event": "release", "lanes": "gs15:gpu0, gs15:gpu2, gs15:gpu7", "call": "p1", "at": "2026-12-18T01:18"}
+{"run_id":"E-0138-acc_P138A","event":"end","status":"done","rc":0}
+{"run_id":"E-0138-acc_P138B","event":"end","status":"done","rc":0}
+{"run_id":"E-0138-acc_P138C","event":"end","status":"done","rc":0}
+{"run_id":"E-0138-A_wt2","event":"end","status":"done","rc":0}
+{"run_id":"E-0138-C_ce24","event":"end","status":"done","rc":0}
+{"run_id":"E-0138-D_k2_8","event":"end","status":"done","rc":0}
+{"run_id":"E-0138-smoke1b","event":"end","status":"done","rc":0}
+{"run_id":"E-0138-smoke3","event":"end","status":"done","rc":0}
