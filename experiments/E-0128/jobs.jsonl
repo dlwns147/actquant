@@ -921,3 +921,38 @@
 {"run_id": "E-0128-p68smoke3", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820027"}
 {"run_id": "E-0128-p68smoke3", "event": "end", "status": "done", "rc": 0, "start": 1797479318, "end": 1797479531, "slurm": "1820027"}
 {"run_id": "E-0128-p68smoke3", "event": "note", "why": "p68 smoke done; full 3840-cell launch withheld pending PI (width-flat floor)"}
+{"run_id": "E-0128-p68diag1", "event": "note", "why": "p68 floor diagnostic, 25 cells s128, eta ~8 min after start", "slurm": "1820113"}
+{"run_id": "E-0128-p68diag1", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820113"}
+{"run_id": "E-0128-p68diag1", "event": "end", "status": "failed", "rc": 1, "start": 1797479852, "end": 1797479852, "slurm": "1820113"}
+{"run_id": "E-0128-p68diag1", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820116"}
+{"run_id": "E-0128-p68diag1", "event": "end", "status": "done", "rc": 0, "start": 1797479868, "end": 1797480274, "slurm": "1820116"}
+{"run_id": "E-0128-p68diag2i2", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820229"}
+{"run_id": "E-0128-p68diag2i1", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820228"}
+{"run_id": "E-0128-p68diag2", "event": "note", "why": "ident diag E125_IDENT=1/2, 3 cells, eta ~3 min after start; cells json overwrite (read logs)", "slurm": "1820228"}
+{"run_id": "E-0128-p68diag2", "event": "note", "why": "ident diag E125_IDENT=1/2, 3 cells, eta ~3 min after start; cells json overwrite (read logs)", "slurm": "1820229"}
+{"run_id": "E-0128-p68diag2i1", "event": "end", "status": "done", "rc": 0, "start": 1797480313, "end": 1797480469, "slurm": "1820228"}
+{"run_id": "E-0128-p68diag2i2", "event": "end", "status": "done", "rc": 0, "start": 1797480312, "end": 1797480491, "slurm": "1820229"}
+{"run_id": "E-0128-p68diag3", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820253"}
+{"run_id": "E-0128-p68diag3", "event": "end", "status": "done", "rc": 0, "start": 1797480534, "end": 1797480679, "slurm": "1820253"}
+{"run_id": "E-0128-p68diag4", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820259"}
+{"run_id": "E-0128-p68diag4", "event": "end", "status": "done", "rc": 0, "start": 1797480705, "end": 1797480904, "slurm": "1820259"}
+{"run_id": "E-0128-p68diag5", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820298"}
+{"run_id": "E-0128-p68diag5", "event": "end", "status": "done", "rc": 0, "start": 1797480928, "end": 1797481235, "slurm": "1820298"}
+{"run_id": "E-0128-p68grid01", "event": "note", "why": "p68 grid shard 01: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820319"}
+{"run_id": "E-0128-p68grid02", "event": "note", "why": "p68 grid shard 02: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820320"}
+{"run_id": "E-0128-p68grid03", "event": "note", "why": "p68 grid shard 03: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820321"}
+{"run_id": "E-0128-p68grid04", "event": "note", "why": "p68 grid shard 04: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820322"}
+{"run_id": "E-0128-p68grid05", "event": "note", "why": "p68 grid shard 05: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820323"}
+{"run_id": "E-0128-p68grid06", "event": "note", "why": "p68 grid shard 06: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820324"}
+{"run_id": "E-0128-p68grid07", "event": "note", "why": "p68 grid shard 07: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820325"}
+{"run_id": "E-0128-p68grid08", "event": "note", "why": "p68 grid shard 08: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820326"}
+{"run_id": "E-0128-p68grid09", "event": "note", "why": "p68 grid shard 09: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820327"}
+{"run_id": "E-0128-p68grid10", "event": "note", "why": "p68 grid shard 10: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820328"}
+{"run_id": "E-0128-p68grid11", "event": "note", "why": "p68 grid shard 11: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820329"}
+{"run_id": "E-0128-p68grid12", "event": "note", "why": "p68 grid shard 12: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820330"}
+{"run_id": "E-0128-p68grid13", "event": "note", "why": "p68 grid shard 13: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820331"}
+{"run_id": "E-0128-p68grid14", "event": "note", "why": "p68 grid shard 14: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820332"}
+{"run_id": "E-0128-p68grid15", "event": "note", "why": "p68 grid shard 15: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820333"}
+{"run_id": "E-0128-p68grid16", "event": "note", "why": "p68 grid shard 16: 48 heads x {16 floor arm,2,3,4,6,8} = 288 cells s128, eta ~45 min after start (8.3 s/cell + 25-200 s load); RTXPro6000 only (teacher GPU type)", "slurm": "1820334"}
+{"run_id": "E-0128-p68grid01", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820319"}
+{"run_id": "E-0128-p68grid02", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820320"}
