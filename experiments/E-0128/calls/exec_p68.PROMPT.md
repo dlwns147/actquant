@@ -25,3 +25,11 @@ Every comparison line: "differs: state cost source (direct single-head JSD vs ..
 codec, items, seeds".
 Rules: no filesystem-wide grep/find; never sacct, scontrol write batch_script, pkill -f, pgrep -f; never read HF_TOKEN;
 kill exact PIDs; cancel only own jobs; own new logs; delete own temp files.
+
+## Addition (PI, 12-17 12:3x; user G-56 "state 오차를 반영하는게 더 좋은 모델링 아닌가?")
+The direct cost c_u is measured at the unquantized point; the deployed cost also has interaction with the other quantized
+state (cak1: C = sum c_u + sum x_uv + rho; unit sums over-predicted whole JSD by 0.61-0.76 before). Build a SECOND plan arm
+that keeps the per-head ranking from c_u inside each group but rescales each group's head costs per width so their sum
+equals that group's p65 cost (stride-16 group JSD measured with the rest quantized = operating point). Plans P68H (c_u
+only) and P68HG (c_u rescaled to group costs) at 7 MB and 9.09 MB; report how many heads change between them. Accuracy as
+above for both arms.
