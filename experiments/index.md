@@ -136,3 +136,4 @@
 - E-0134 · - · (p1 12-15: RETIRE, fitted rank-44 state 36.7% vs S30 80.0% at 96 MB) E-0134 — First test, batch 261215-1152-headroom K1: response-fitted compact GDN recurrence vs S30 / SPARE-PCA / Plane at 96 MB (step 0 packed feasibility first)
 - E-0135 · - · (p1 12-15: STOP, eviction ceiling −2.1±1.8 pt at K3-S30 96 MB) E-0135 — First test, batch 261215-1152-headroom K3: AvoKV-E + GDN write term vs SnapKV-D / AvoKV-E / R-KV / random eviction at 96 MB (ceiling + AUC screen first)
 - E-0136 · - · E-0136 — state-only allocation: our DP head-mixed state vs GGA+PW's own mixed-precision allocation, same codec, same bytes (9/20/30 MB), bf16 KV, JSD + fresh accuracy · running
+- E-0138 · - · E-0138 — First test (batch 261217-2304-req-h15F K1+K2): long-horizon state pricing (Eq. 8 on 16K traces / 2612.12939 corrected 2K Fisher / cap-probability) vs 2K Eq. 8 at 4.45 bits/value
