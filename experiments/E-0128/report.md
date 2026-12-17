@@ -1097,7 +1097,7 @@ Calls: 12-17 p66 call 1: smoke, launched 3 workers (gs15 GPU 0/2/4), wrote analy
 ## p66 (12-17) — 무작위 64-head 번들 회귀 head 상태 비용
 CV R² 0.56/0.49/0.53 (w3/4/8), head 효과 2 SE 미만 75/72/70 % (p64 단일 84–89 %), 보류 가법 기울기 1.00–1.07. Spearman(p64 단일) 0.30–0.37, (p65 그룹) 0.63–0.69. 회귀 효과만으로 head DP RG7 / RG9p09 구축(bytes = P52DB7 / P52DB9p09 이하), 정확도 P66RG7/9 (+s10) 실행 중 — 결과는 후속. 상세: results/probes/p66.md.
 
-## p67 (12-17) — 단일 head 이득, 더 긴 측정 창 파일럿 (셀 실행 중)
+## p67 (12-17) — 단일 head 이득, 더 긴 측정 창 파일럿 (완료)
 - 질문: 창을 늘리면(이력 6K 토큰 / 점수 토큰 수 증가) 단일 head JSD 이득이 2 SE 위로 올라오는가. head 묶음 없음, stride 128(+32), JSD만.
 - 설계: p64 하네스·플랜 그대로, 창 8192 = prompt 1536 + 점수 6656 (WikiText-2 train, p47과 같은 스트림 8192 격자 128창), head 96개(p64 |z| 상위 64 + 무작위 32, `p67/heads.json`) × 폭 {3, 8}. 팔: L2k(p64 재사용) / L8k 32창 / L8k 128창(4배 토큰) / L8k 32창 stride 32. 구간: whole, last2048, first512.
 - 스모크 통과(셀 11–12 s, 32창 × 8192, bad 0). B2 JSD: 8192 창 whole 0.0201 vs p64 2048 창 0.0150.
@@ -1105,3 +1105,6 @@ CV R² 0.56/0.49/0.53 (w3/4/8), head 효과 2 SE 미만 75/72/70 % (p64 단일 8
 Calls: 12-17 p67 call 1: wrote code/p67corpus.py, p67w.sh, p67ana.py, results/probes/p67.md; downloaded wikitext-2 train parquet (public) to gs15 p67/; smoke on GPU 5; launched 2 workers (GPU 5, 7); 2 lines in jobs.jsonl.
 - 직접 발산 팔(PI G-54): JSD(B2, 셀) (B2 자체 top-128 덤프를 teacher로), L8k 32창 + L2k 128×2048, `code/p67dw.sh` GPU 5/7 대기 중(본 워커 30단계 claim 후 시작, eta 약 330 min 미검증). 스모크(단일 셀 D/SE)는 체인 첫 단계라 결과 아직 없음. 상세 `results/probes/p67.md`.
 Calls: 12-17 p67 continuation: wrote code/p67dw.sh, code/p67dana.py; launched 2 waiting workers (GPU 5, 7); 2 jobs lines.
+- 결과 (1) 긴 창은 차이 팔 신호를 올리지 못함: 무작위 32 head 중앙 z −0.7…+1.0, 2 SE 미만 78–100 % (L2k 94–100 %); all96의 양의 z는 L2k로 상위 64를 고른 승자의 저주. last2048(이력 6K) 이득은 first512의 ~2배지만 SE도 같이 커서 z 동일 (w8 0.88 vs 0.99); 128창은 중앙 SE를 줄이지 못함 (2.09e-5 vs 1.21e-5); stride 32도 개선 없음. 2 SE 초과 최대 0.60 (all96), rand32 최대 0.16.
+- 결과 (2) 직접 발산 팔 D=JSD(B2, 셀)는 100 % head가 2 SE 초과 (z 18–35)지만 cascade 크기 측정: D(8)/D(3) 중앙 0.95–0.99 (폭 무관), layer가 D 분산의 94–98 % 설명 (Spearman −0.94), 차이 이득과 Spearman 0.03–0.35. 단일 head 비용(c_u)으로 쓰지 않음. 상세 `results/probes/p67.md` §3–4, `code/p67casc.py`, gs15 `p67/{ana,dana,casc}.json`.
+Calls: 12-17 p67 continuation 2: ran p67ana.py, read dana.json, wrote code/p67casc.py (cascade test) and filled p67.md §3–4 + report.md; no new GPU runs.
