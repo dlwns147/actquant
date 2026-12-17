@@ -23,3 +23,12 @@ and with p66 regression effects. Answer in one line first: does a longer window 
 (target: most heads above 2 SE) — via larger gains (history) or smaller SE (tokens)?
 Rules: no filesystem-wide grep/find; never sacct, pkill -f, pgrep -f; never read HF_TOKEN; kill exact PIDs; own new logs;
 delete own temp files.
+
+## Addition (PI, 12-17 11:1x; user G-54 "노이즈 이상으로 하게할 생각을 해야지": design the measurement to get above noise)
+Add, in the same runs where possible, a DIRECT-DIVERGENCE arm: per window, score JSD (and KL) between the base B2 output
+and the cell output (only that head raised), instead of the difference JSD(B2, teacher) - JSD(cell, teacher). The
+difference of two large near-equal numbers is what drowns a single head (median gain ~0.4 SE); the direct divergence is
+always >= 0 and its SE is set by the head's own effect (this is cak1's unit cost c_u, measured at the plan's operating
+point). Report its fraction above 2 SE, its Spearman with the difference-gains, with p66 regression effects and p65 group
+costs, and it at 2048 vs 8192 tokens. If the direct arm is above 2 SE for most heads, say so first: it becomes the
+single-head cost for the next head DP (accuracy vs P52DB7 / P52DB9).
