@@ -929,6 +929,10 @@ def lanes() -> int:
         age = f"last {(time.time() - fd.stat().st_mtime) / 3600:.1f} h ago" if fd.exists() else "none yet"
         print(f"FINDINGS DIGEST due ({age}): write it in this check for a reader outside the project: plain words, no bare ids or codes (PROCESS.md \"Hourly check\")")
     idle = [ln for ln in ls if ln.startswith("idle")]
+    if not ls:                                        # issue 261213-1940: an empty probe is not "busy"
+        print(f"PROBE LISTS NO LANES ({probe}): lanes unchecked -> make the probe print one line per lane "
+              "(templates/site_status.example.sh)")
+        return 1
     print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
     if idle:
         print(f"{len(idle)} idle lane(s) -> fill now (PROCESS.md idle order)")

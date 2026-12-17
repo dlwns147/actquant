@@ -138,16 +138,24 @@ cxlr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'impo
 #     (`Resolves:` counts as the first form; the derivation dir or the note's note.md must exist); a reading basis also
 #     `Follows: next` or `Differs: process/decisions_calls/<id>` (a non-empty review.md), and no other brief of E names
 #     that reading.
+#   written after ADDED_SINCE, a First test brief ("First test" in its first lines, or a Basis review of a scouts/ gate):
+#     `Added: none | <choices not in either gate's design>`; an addition marked [verdict] names
+#     process/decisions_calls/<id> with a non-empty review.md.
+#   written after PRED_SINCE, a First test brief: `Prediction: <model vs rival, precision> | none — <the missing fact>`.
+#   written after GROUND_SINCE: `Grounding: process/grounding/<id>` (its grounding.md non-empty) | `none — <why>`.
 PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
 BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
 NEXT_SINCE=${NEXT_SINCE:-"2026-12-18 00:00 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" <<'PYEOF'
+ADDED_SINCE=${ADDED_SINCE:-"2026-12-18 02:00 +0900"}
+GROUND_SINCE=${GROUND_SINCE:-"2026-12-18 03:00 +0900"}
+PRED_SINCE=${PRED_SINCE:-"2026-12-18 03:00 +0900"}
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" <<'PYEOF'
 import re, sys
 from datetime import datetime
 from pathlib import Path
 D, pid = Path(sys.argv[1]), sys.argv[2]
 ts = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M %z").timestamp()
-probe_since, basis_since, next_since = map(ts, sys.argv[3:6])
+probe_since, basis_since, next_since, added_since, ground_since, pred_since = map(ts, sys.argv[3:9])
 B = D / "calls" / f"exec_{pid}.PROMPT.md"
 if not B.is_file():
     sys.exit(0)
@@ -181,6 +189,40 @@ if new:
             refuse(f"Derivation note {nd} has no note.md yet (PROCESS.md 'Step 1: Derivation', analysis note)")
     elif not (Path("process/derivations") / kind.rstrip(",;")).is_dir():
         refuse(f"Derivation {kind} not found in process/derivations/")
+if B.stat().st_mtime >= ground_since:
+    gr = line("Grounding")
+    if not gr:
+        refuse("add 'Grounding: process/grounding/<id> | none — <why: a setup or tooling fact>' (PROCESS.md 'Step 1: "
+               "Grounding a question': theory and current research first)")
+    g = gr.group(1).strip()
+    if re.match(r"none\b", g):
+        if len(re.sub(r"^none\W*", "", g)) < 10:
+            refuse("'Grounding: none' needs its reason")
+    else:
+        gp = Path(g.split()[0].rstrip(",;|"))
+        gf = gp / "grounding.md" if gp.is_dir() else gp
+        if not gf.is_file() or gf.stat().st_size == 0:
+            refuse(f"Grounding {g.split()[0]} has no grounding.md yet (run the grounding call first)")
+first_test = ("First test" in "\n".join(text.splitlines()[:3])
+              or re.search(r"^\W*Basis:\s*review\s+\S*scouts/\S*gate", text, re.M))
+if first_test and B.stat().st_mtime >= added_since:
+    ad = line("Added")
+    if not ad:
+        refuse("a First test brief needs 'Added: none | <each choice not in either gate's design line>' (an addition "
+               "that can change the result marked [verdict], naming the decision review that chose it)")
+    if "[verdict]" in ad.group(1):
+        rv = re.search(r"process/decisions_calls/[\w.-]+", ad.group(1))
+        f = Path(rv.group(0)) / "review.md" if rv else None
+        if not f or not f.is_file() or f.stat().st_size == 0:
+            refuse("an Added [verdict] choice needs a Codex decision review first: name process/decisions_calls/<id> "
+                   "(with its review.md) on the Added line (PROCESS.md 'Step 1: First test and PARK')")
+if first_test and B.stat().st_mtime >= pred_since:
+    pr = line("Prediction")
+    if not pr:
+        refuse("a First test brief needs 'Prediction: <the model's predicted value and source> vs <the rival's>; <units> "
+               "give SE <x>' or 'Prediction: none — <the one missing fact it measures>' (PROCESS.md 'Step 1: First test')")
+    if re.match(r"none\b", pr.group(1).strip()) and len(re.sub(r"^none\W*", "", pr.group(1).strip())) < 10:
+        refuse("'Prediction: none' needs the missing fact it measures")
 if n >= 1 and not line("Already measured"):
     refuse("an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>'")
 if n >= 4 and not line("Plan"):

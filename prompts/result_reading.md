@@ -53,6 +53,8 @@ Answer, for the results together:
   competing explanations, what each predicts on the data already in hand, and the one test (or derivation) that
   separates them.
 
+**Grounding** (`grounding.md`, when present: what theory and the best current research say on this question): name any stronger existing account, method or result than the one acted on, and say when a proposed experiment would measure what theory or published work already settles; a published result under other assumptions is a prior, not a proof.
+
 End with exactly one block:
 ```result_reading
 shows: ["observation | hypothesis | proof: claim with number and uncertainty, from comparison X"]

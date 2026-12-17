@@ -25,6 +25,8 @@ outside test. Name a missing option when a stronger one is visible in the record
 no first test, a frontier row nobody holds, a parked claim whose `revive_if` is now met). Never prefer an option for
 being cheap or ready alone; never rank seeds, larger runs or renamed arms as new.
 
+**Grounding** (`grounding.md`, when present: what theory and the best current research say on this question): name any stronger existing account, method or result than the one acted on, and say when a proposed experiment would measure what theory or published work already settles; a published result under other assumptions is a prior, not a proof.
+
 End with exactly one block:
 ```decision_review
 own: {choice: "your option (an area list for a batch)", why: "the decision it changes, value, cost"}

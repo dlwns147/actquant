@@ -13,6 +13,7 @@ history.py, commit / push, dtidy) stays the PI's own explicit command.
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -20,6 +21,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+RULES_SINCE = 1797508800.0           # 2026-12-17 21:00 KST: later probe briefs name a Basis
+DECISION_CODEX_SINCE = 1797526800.0  # 2026-12-18 02:00 KST: decisions.jsonl rows name their codex source
 MAXL = 25            # lines per part: the block stays small in the PI context
 
 
@@ -112,8 +115,10 @@ def consult(hours: float = 24) -> str:
     reviews, batches with a Direction line, user-request co-proposals. Counts files; decides nothing."""
     cut = time.time() - hours * 3600
     new = lambda fs: [f for f in fs if f.stat().st_mtime >= cut]
+    rules = max(cut, RULES_SINCE)          # briefs and decision rows count only from when their rules held
+    since = lambda fs: [f for f in fs if f.stat().st_mtime >= rules]
     res = new(Path("experiments").glob("E-*/results/probes/p*.md"))
-    briefs = [b for b in new(Path("experiments").glob("E-*/calls/exec_p*.PROMPT.md")) if b.name != "exec_p1.PROMPT.md"]
+    briefs = [b for b in since(Path("experiments").glob("E-*/calls/exec_p*.PROMPT.md")) if b.name != "exec_p1.PROMPT.md"]
     kinds = {"reading": 0, "committed": 0, "review": 0, "retry": 0, "none": 0}
     for b in briefs:
         m = re.search(r"^\W*Basis:\s*(reading|committed|review|retry)\b", b.read_text(errors="replace"), re.M)
@@ -125,10 +130,29 @@ def consult(hours: float = 24) -> str:
                                                if (d / "areas.md").exists() else "")]
     req = [d for d in Path("scouts").glob("*-req-*") if d.is_dir() and d.stat().st_mtime >= cut]
     alone = kinds["none"]
+    consults = new(Path("process/consults").glob("*/answer.md"))
+    day = time.strftime("%Y-%m-%d", time.localtime(max(cut, DECISION_CODEX_SINCE)))
+    rows = []
+    try:
+        for ln in Path("decisions.jsonl").read_text(errors="replace").splitlines():
+            try:
+                r = json.loads(ln)
+            except ValueError:
+                continue
+            when = str(r.get("t") or r.get("date") or "")[:10]
+            if when >= day:
+                rows.append(r)
+    except OSError:
+        pass
+    nocodex = [str(r.get("id", "?")) for r in rows if not any(k in r for k in ("codex", "codex_review"))]
     return (f"probe results {len(res)}; Codex readings {len(reads)}; later probe briefs {len(briefs)} by basis: reading "
             f"{kinds['reading']}, committed {kinds['committed']}, review {kinds['review']}, retry {kinds['retry']}, none "
             f"{alone}\ndecision reviews {len(reviews)}; scout batches {len(batches)}, with a Direction {len(directed)}; "
-            f"user-request co-proposals {len(req)}" + (f"\nPI ALONE: {alone} probe briefs name no basis" if alone else ""))
+            f"user-request co-proposals {len(req)}; question consults {len(consults)}; decisions.jsonl rows since {day}: "
+            f"{len(rows)}, with no codex source {len(nocodex)}"
+            + (f"\nPI ALONE: {alone} probe briefs name no basis" if alone else "")
+            + (f"\nPI ALONE: decisions {', '.join(nocodex[:8])} name no codex source (PROCESS.md 'Decision review')"
+               if nocodex else ""))
 
 
 def resume_runs() -> str:

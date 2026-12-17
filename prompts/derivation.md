@@ -16,10 +16,18 @@ Write the derivation:
   by id). No step "by experiment": a measured number enters only as a named constant.
 - **Consequences**: what the statement implies for the decision in `task.md` (the allocation, the objective, the
   search), and what it does not imply.
+- **Predictions**: what the model predicts for the decision, as numbers: a value or interval for each quantity an
+  experiment would see, how it follows from the statement (constants from the facts named), its uncertainty, and the
+  result that would show the model wrong. Fit the constants on facts already in `facts/` first and predict one fact
+  you did not fit. Give the strongest alternative model's prediction for the same quantities and where the two
+  diverge. Keep a decision threshold (a cut chosen for a test) apart from a prediction; a number you cannot derive is
+  marked as judgment.
 - **Obligations**: the constants to measure and the assumptions to check, each with the cheapest check and what each
   outcome means for the scope (a violated assumption narrows the scope or needs a new derivation; it does not refute a
   correct proof).
 - On a revision (`rev_N/` holds the review): answer each review point (fixed at step k | rejected, why) first.
+
+**Grounding** (`grounding.md`, when present: what theory and the best current research say on this question): name any stronger existing account, method or result than the one acted on, and say when a proposed experiment would measure what theory or published work already settles; a published result under other assumptions is a prior, not a proof.
 
 End with exactly one block:
 ```derivation
@@ -29,5 +37,7 @@ statement: "..."
 proof: "step 1 ... (A1) ... step k ..."
 consequences: ["for the decision: ..."]
 does_not_imply: ["..."]
+predictions: [{quantity: "...", value: "number or interval", from: "derived (steps) | judgment", uncertainty: "...", refuted_if: "..."}]
+rival: {model: "...", predictions: "...", diverges_at: "..."}
 obligations: [{what: "constant c | assumption A2", check: "...", outcomes: "..."}]
 ```

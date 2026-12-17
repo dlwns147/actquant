@@ -22,6 +22,8 @@ alternative, and the cheapest test that would decide it (for a `deliverable: mat
 assumption checks). One candidate that answers the request well is better than three weak ones; if the request cannot
 be answered yet, say what is missing instead.
 
+**Grounding** (`grounding.md`, when present: what theory and the best current research say on this question): name any stronger existing account, method or result than the one acted on, and say when a proposed experiment would measure what theory or published work already settles; a published result under other assumptions is a prior, not a proof.
+
 End with the ```gaps block (the same fields the scouts use), then a ```searches block for what you read:
 ```gaps
 gaps:

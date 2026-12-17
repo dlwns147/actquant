@@ -17,6 +17,11 @@ Check, in order:
 6. **Open assumptions**: rank the assumptions not yet shown to hold by the decision each changes; for each, its
    cheapest check (an argument, data in hand, or a measurement).
 
+7. **Predictive readiness**, judged apart from validity: does the derivation give numerical predictions that follow
+   from it (not judgment), with uncertainty and a refuting result; are its constants fitted on the facts and does it
+   predict a fact it did not fit; does it state the strongest alternative model's prediction on the same facts and
+   where they diverge? A valid proof that cannot yet tell the two models apart is `not ready`, with what is missing.
+
 Raise only points that change validity, scope or the decision; no wording points.
 
 End with exactly one block:
@@ -26,4 +31,5 @@ points: [{at: "step k | A2 | statement | consequence", issue: "...", fix: "..."}
 counterexample: "... or none"
 scope: "where the statement holds given the facts"
 open: [{assumption: "A2", decision_it_changes: "...", cheapest_check: "..."}]
+predictive: "ready | not ready: what is missing (derived numbers, fitted constants, a held-out fact, the rival's prediction)"
 ```

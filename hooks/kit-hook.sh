@@ -20,30 +20,43 @@ for _ in 1 2 3 4 5 6; do
 done
 in=$(cat 2>/dev/null)
 cwd=$(printf '%s' "$in" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("cwd",""))' 2>/dev/null)
+src=$(printf '%s' "$in" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("source","?"))' 2>/dev/null)
 cwd=${cwd:-$PWD}
+T0=$(date +%s.%N)
 # the folder's own settings already run a session-start.sh that exists here (an old path from another machine does not count)
 for f in "$cwd/.claude/settings.json" "$cwd/.claude/settings.local.json"; do
   for h in $(grep -hso '[^" ]*hooks/session-start\.sh' "$f" | sed "s#^\\\$CLAUDE_PROJECT_DIR#$cwd#; s#^\\\${CLAUDE_PROJECT_DIR}#$cwd#"); do { [ -f "$h" ] || [ -f "$cwd/$h" ]; } && exit 0; done
 done
 KIT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   # the template clone's hook is always the newest one
-[ -n "${KIT_SSH_DIR:-$HOME/.ssh}" ] && python3 "$KIT/../scripts/install_hook.py" --ssh-only --quiet \
-  --ssh-dir "${KIT_SSH_DIR:-$HOME/.ssh}" >/dev/null 2>&1   # machine setting: reuse ssh connections (idempotent)
+maint() {                                          # machine settings (idempotent), run after the Resume is printed
+  [ -n "${KIT_SSH_DIR:-$HOME/.ssh}" ] && python3 "$KIT/../scripts/install_hook.py" --ssh-only --quiet \
+    --ssh-dir "${KIT_SSH_DIR:-$HOME/.ssh}" >/dev/null 2>&1   # reuse ssh connections
+  [ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --no-push-only >/dev/null 2>&1   # push notifications off (user)
+  [ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --cron-only >/dev/null 2>&1   # cron wake line
+  [ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --guard-only >/dev/null 2>&1  # launch guard (PreToolUse)
+}
+resume() {                                         # print the Resume, log the run (12-17: 3 of 4 projects showed no Resume
+  # after most compactions; the log says whether the hook ran, when, for what and how much it printed)
+  out=$(bash "$KIT/session-start.sh" "$@"); printf '%s\n' "$out"
+  d=${KIT_WAKE_DIR:-$HOME/.cache/rloop/wake}; mkdir -p "$d" 2>/dev/null
+  printf '%s\t%s\t%s\t%s\t%s bytes\t%.1f s\n' "$(date '+%F %T')" "$src" "$1" "$cwd" "${#out}" \
+    "$(echo "$(date +%s.%N) - $T0" | bc 2>/dev/null || echo 0)" >> "$d/hook.log" 2>/dev/null
+  ( maint ) </dev/null >/dev/null 2>&1 &
+  exit 0
+}
 reg() {                                            # register for scripts/wake.py (cron wake after a lost watch)
   d=${KIT_WAKE_DIR:-$HOME/.cache/rloop/wake}; mkdir -p "$d" 2>/dev/null &&
     { grep -vxF "$(printf '%s\t%s' "$1" "$cwd")" "$d/roots.txt" 2>/dev/null; printf '%s\t%s\n' "$1" "$cwd"; } > "$d/roots.tmp" &&
     mv "$d/roots.tmp" "$d/roots.txt"
 }
-[ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --no-push-only >/dev/null 2>&1   # push notifications off (user)
-[ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --cron-only >/dev/null 2>&1   # cron wake line (idempotent)
-[ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --guard-only >/dev/null 2>&1  # launch guard (PreToolUse, idempotent)
 if [ -f "$cwd/.kit-root" ]; then                   # a pointer: the project root is elsewhere (e.g. a sibling folder)
   r=$(head -1 "$cwd/.kit-root" | tr -d '\r'); case "$r" in /*) ;; *) r="$cwd/$r";; esac
   r=$(cd "$r" 2>/dev/null && pwd)
-  [ -n "$r" ] && [ -f "$r/CHARTER.md" ] && { reg "$r"; exec bash "$KIT/session-start.sh" "$r" --with-rules; }
-  echo "# .kit-root in $cwd does not name a project root (a folder with CHARTER.md)"; exit 0
+  [ -n "$r" ] && [ -f "$r/CHARTER.md" ] && { reg "$r"; resume "$r" --with-rules; }
+  echo "# .kit-root in $cwd does not name a project root (a folder with CHARTER.md)"; ( maint ) </dev/null >/dev/null 2>&1 & exit 0
 fi
 if [ -f "$cwd/CHARTER.md" ] && [ -f "$cwd/hooks/session-start.sh" ]; then
-  reg "$cwd"; exec bash "$KIT/session-start.sh" "$cwd"
+  reg "$cwd"; resume "$cwd"
 fi
 roots=$(timeout 4 find "$cwd" -maxdepth 4 \( -name '.*' -o -name node_modules -o -name archive -o -name reference \
   -o -name experiments -o -name data -o -name results -o -name scouts -o -name knowledge \) -prune \
@@ -51,16 +64,17 @@ roots=$(timeout 4 find "$cwd" -maxdepth 4 \( -name '.*' -o -name node_modules -o
   while read -r r; do [ -f "$r/CHARTER.md" ] && echo "$r"; done)
 n=$(printf '%s' "$roots" | grep -c .)
 if [ "$n" = 1 ]; then
-  reg "$roots"; exec bash "$KIT/session-start.sh" "$roots" --with-rules
+  reg "$roots"; resume "$roots" --with-rules
 elif [ "$n" -gt 1 ]; then
   # one live root among stale copies (12-14: qtopics' session folder also held an old engine copy, so the session got
   # no Resume and was never registered for the cron wake): the only root whose RESEARCH.md changed in the last 2 days
   live=$(printf '%s\n' "$roots" | while read -r r; do [ -n "$(find "$r/RESEARCH.md" -mmin -2880 2>/dev/null)" ] && echo "$r"; done)
   if [ "$(printf '%s' "$live" | grep -c .)" = 1 ]; then
     echo "# Several project roots below; the live one (RESEARCH.md changed in 2 days) is $live (pin it with a .kit-root file here)"
-    reg "$live"; exec bash "$KIT/session-start.sh" "$live" --with-rules
+    reg "$live"; resume "$live" --with-rules
   fi
   echo "# Research projects below this folder (open the one you work on, or run its hooks/session-start.sh):"
   printf '%s\n' "$roots" | head -10 | sed 's/^/- /'
 fi
+( maint ) </dev/null >/dev/null 2>&1 &
 exit 0

@@ -2,6 +2,9 @@
 # history, ideas, context, memory, code, results summaries); it leaves out machine state and large raw files.
 # --- machine state (pids and probes of the machine that wrote them) ---
 process/calls_running.txt
+process/watch_reported.txt
+process/calls_ended.txt
+process/last_wake.txt
 process/helpers.txt
 process/helpers/
 process/*.lock

@@ -15,7 +15,15 @@ criterion and the evidence still missing. A component must be necessary to satis
 comparison, setting, benchmark or intermediate claim is not a component unless the user explicitly requires that
 output. The PI records status and evidence in RESEARCH.md Now and revalidates components and assignments whenever the
 goal changes.
-<!-- - D1 (G-..): <artifact / answer> — acceptance: ... — missing: ... — open | in progress | done (evidence) -->
+Each component also says how it is closed: `deliverable: experiment` (the default: a measured result) or
+`deliverable: math` (a derivation reviewed as a proof: assumptions, statement, proof; measurements only for its
+constants and assumption checks, and the final acceptance test if this line names one; PROCESS.md "Step 1:
+Derivation").
+**Component structure** (when a goal has several parts that share a budget or interact): the parts and the decision
+unit of each; what is shared (budget, memory, time); the measure that fits each part and how it was validated for
+that part; how part costs convert to one objective (and its check); known interactions. Designs choose the shared
+parts jointly and attribute one part's effect with the others matched (prereg `Contrast:`).
+<!-- - D1 (G-..): <artifact / answer> — deliverable: experiment | math — acceptance: ... — missing: ... — open | in progress | done (evidence) -->
 ### 1.2 Areas
 <!-- the sub-goals / areas in scope, each one line with its priority and the user's source id -->
 ### 1.3 How work is chosen
@@ -46,6 +54,7 @@ runtime it must run on; rows that are smoke-only or proxies, marked. A change bu
 
 ## 4. Resources
 - Compute: <!-- e.g. SLURM partition, ssh server gs15 GPUs 6-7 -->
+- Idle lanes: fill  <!-- fill | report: report keeps idle GPU lanes as a Now line (no wake, no batch for them); for math-first projects -->
 - Cycle: 4 h  <!-- wall clock from submission to a readable result per run; a longer value needs a reason -->
 - Per-experiment cap: <!-- GPU-hours, the owner's number (e.g. 24); the PI never invents or tightens it -->
 - Model budget: <!-- e.g. executor <= $10 per call -->

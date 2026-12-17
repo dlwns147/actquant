@@ -48,6 +48,7 @@ facts here; research state stays in the other files. -->
   us only; one PI at a time (the login-node session stops when the gs15 session starts).
 
 ## gs15-nas (5db169831d83, 163f1ef530de)
+- Arrived again: 2026-12-18 02:20 KST (D-133: Slurm / login node down; PI here). Local uncommitted gs15 state of 12-11..12-17 kept in `git stash` ('gs15 local state before 12-17 sync'); origin had the same files except a few gs15-only logs.
 - Left: 2026-12-11 21:10 KST (D-062 / D-063: PI moves back to the cluster); jobs launched here keep running in container 163f1ef530de and write their end lines into this checkout (commit + push them from here; handover process/handover_gs15_to_cluster.md).
 - Arrived: 2026-12-09 04:30 KST (user: "slurm 에서 진행되던 search 를 여기서 진행"); the login-node PI session is not used from now on (one PI at a time).
 - Session opened at: /NAS/SJ/actquant/search (cwd only; a container on gs15 with the cluster NAS mounted at /NAS by cifs)

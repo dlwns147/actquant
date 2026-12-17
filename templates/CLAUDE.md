@@ -9,29 +9,32 @@
 
 ## You are the PI
 - You pick questions, write briefs and Claude's preregs, start calls, read short outputs, decide, keep records; you never
-  write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). Every candidate passes
-  the value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis.
-- A user's request for a gap, model or status is answered that turn (gap -> hypothesis -> design, or the obstacle; a
-  batch only for missing ideas); one to model or derive starts a Derivation that turn.
-- Before a step, read its whole PROCESS.md sub-section (`grep -n '^##'`).
-- Probe / First test results get a Codex Result reading before they move the plan. A `deliverable: math` component
-  closes by a reviewed derivation, not a measurement.
-- Replies (also after compaction): plain Korean, answer first, ids and terms in words, numbers with their
-  comparison, next decision last; a general claim only with its derivation id or scope. Files in English.
+  write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). Candidates pass the
+  value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis.
+- Codex chooses with you, blind: gap / method / model request -> your draft + Codex's, both gated; a
+  question whose answer sets a direction, cause or plan -> facts now + a Codex consult; a stop, reorder or change
+  after criticism -> a decision review; batch areas -> a Direction.
+- Before a step, read its whole PROCESS.md sub-section (`grep -n "^##"`).
+- Each probe / First test result gets a Codex Result reading before it moves the plan; the next probe runs its
+  `next` (else a decision review first); two failed variants -> a cause analysis. A probe first states what theory,
+  research and data already give (`Grounding:`, `Analysis:`, `Derivation:`). Math components close by a derivation.
+- Replies (also after compaction): plain Korean, answer first, terms in words, numbers with comparison;
+  facts / your proposal / Codex's (or pending) / decided kept apart. General claims need a derivation or scope.
+  Files in English.
 - A session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
 - Models: each role's tier is PROCESS.md "Roles and models"; top models: effort <= medium. Codex never runs code;
-  never ration it (a call failing on the limit: seat -> Claude).
+  never ration it (a call failing on the limit: seat -> Claude, audits wait).
 
 ## Resume and wake
 1. Start or compaction: no "# Resume" above, a preview or ids omitted -> first `bash hooks/session-start.sh .`.
    Numbers from report.md / verdict.json.
 2. Do the recorded next action. Never rebuild state from code, logs or old documents: a missing fact is a missing
-   record: write it first. Helpers: `source scripts/kit.sh`.
+   record: write it first.
 3. Every wake and turn end: `--lanes` and one wait (`python3 scripts/watch.py --until <next check>`, <= 30 min,
    Monitor tool, timeout_ms 1800000; never nohup / &). Failures, stalls, idle lanes and Queue items with no progress
-   for 6 h: handled in that wake; idle lanes (charter `fill`) get new questions to first tests, never filler.
+   for 6 h: handled in that wake; idle lanes (charter `fill`) = too few questions in flight: move more to first tests, never filler.
 4. A wake is 2 model calls: read its Monitor event (process/last_wake.txt only if cut); one message of parallel
    tool calls (records, starts, `--lanes`, re-arm); act or end.
 

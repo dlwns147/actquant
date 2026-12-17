@@ -16,7 +16,13 @@ Do, in order, only what applies:
 5. **Competing causes**: for each explanation in `task.md` or one you add, what it predicts on the data already in
    hand; which existing number separates them.
 
+6. **Model on the data in hand**: fit each candidate model's constants on the facts already measured, check how
+   sensitive its conclusion is to them, and predict one fact you did not fit. A model that misses it by more than
+   the decision's margin is revised here, before any new measurement is asked for.
+
 Say which steps are exact under stated assumptions and which are approximations. Do not propose more seeds or units.
+
+**Grounding** (`grounding.md`, when present: what theory and the best current research say on this question): name any stronger existing account, method or result than the one acted on, and say when a proposed experiment would measure what theory or published work already settles; a published result under other assumptions is a prior, not a proof.
 
 End with exactly one block:
 ```analysis_note
@@ -25,4 +31,5 @@ unknown: "the one quantity still unknown that decides the question"
 cheapest_check: "the smallest measurement (or derivation) that determines it, and the result that would change the decision"
 not_worth_measuring: ["planned measurements this shows cannot answer the question, and why"]
 needs_derivation: "none | the general claim that needs a full derivation and proof review"
+predictions: [{model: "...", quantity: "...", value: "fitted / predicted, with uncertainty", held_out_fact: "predicted vs measured"}]
 ```

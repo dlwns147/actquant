@@ -11,6 +11,9 @@ machine (the kit guard prints it when it refuses a download on a capped login no
 - Claude binary: auto
 - Compute: dedicated: our GPUs on server-b: 4-7 (via ssh), used first; shared: Slurm partitions p1, p2 (48 GB
   cards); never another GPU
+- Ssh server-b: ssh -F /home/user/.ssh/cfg server-b (how watch.py reaches a server for ssh runs' end_file; default `ssh <host>`)
+- Job scratch: /local/user/job_<job id> on each compute node (the cluster's rule: queued jobs write logs and outputs
+  there and copy only results back at the end; scheduler output too: `#SBATCH --output=/local/user/job_%j/%x_%j.out`)
 - Shared queue: p1 at most 4 jobs queued or running per user, p2 at most 2 (the cluster's limits; keep them filled)
 - Assets: /data/user/proj-assets (never > 1 GB under the project root)
 - Download: models and datasets never on this login node (shared; each user's memory is capped): a CPU Slurm job,

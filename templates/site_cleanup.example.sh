@@ -1,6 +1,6 @@
 #!/bin/bash
-# Copy to process/site_cleanup.sh and fill in the project's places. The PI runs it at every hourly check and at
-# every experiment close (PROCESS.md). It deletes only what THIS project created and nothing still reads; it prints
+# Copy to process/site_cleanup.sh (or site_cleanup.<site>.sh per machine) and fill in the project's places.
+# scripts/hourly.py runs it at every hourly check; the PI also runs it at every experiment close (PROCESS.md). It deletes only what THIS project created and nothing still reads; it prints
 # one line per place with the space freed. Never point it at shared folders, another project's or session's files,
 # or anything a running or paused experiment uses (only experiments in $removable below).
 set -u
@@ -55,20 +55,24 @@ PY
 )
 
 freed() { du -sh "$1" 2>/dev/null | cut -f1; }
+# Every delete goes through gone(): nothing still open, running from, named by an open run / live call, or changed in
+# the last 30 min is removed (scripts/unused.py; hourly.py refuses a cleanup script that does not use it).
+gone() { python3 "$ROOT/scripts/unused.py" "$@" && rm -rf -- "$@"; }                       # local paths
+rgone() { local h=$1; shift; python3 "$ROOT/scripts/unused.py" --ssh "$h" "$@" && $h "rm -rf -- $(printf '%q ' "$@")"; }   # on a server
 
 # 1. Our temporary files older than a day (pick the folders your calls write to).
 for d in "$ROOT/tmp" "/tmp/${USER:-$(id -un)}-project-name"; do
   [ -d "$d" ] || continue
-  n=$(find "$d" -mindepth 1 -mtime +1 | wc -l)
-  find "$d" -mindepth 1 -mtime +1 -delete 2>/dev/null; echo "tmp $d: $n entries older than 1 day removed"
+  n=0; for f in $(find "$d" -mindepth 1 -maxdepth 1 -mtime +1); do gone "$f" && n=$((n + 1)); done
+  echo "tmp $d: $n entries older than 1 day removed (in-use ones kept)"
 done
 
 # 2. Copies of finished experiments on another server (example: a remote working copy per experiment).
 # for e in $removable; do
-#   ssh server-a "rm -rf /remote/project/experiments/$e" && echo "remote copy of $e removed"; done
+#   rgone "ssh server-a" "/remote/project/experiments/$e" && echo "remote copy of $e removed"; done
 
 # 3. Task-only assets of finished experiments (models, datasets, checkpoints named after the experiment).
-# for e in $removable; do for f in /assets/project/${e}_*; do [ -e "$f" ] && echo "asset $f $(freed "$f")" && rm -rf "$f"; done; done
+# for e in $removable; do for f in /assets/project/${e}_*; do [ -e "$f" ] && s=$(freed "$f") && gone "$f" && echo "asset $f $s"; done; done
 
 # 4. Caches this project made (pip / model downloads in a project cache folder), when over a size you choose.
 exit 0

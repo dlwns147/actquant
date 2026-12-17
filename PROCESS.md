@@ -44,7 +44,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Prereg author | the model whose scout proposed the candidate; otherwise Codex for odd E numbers, Claude for even (step 2) | Codex gpt-6.2-sol / medium; Claude = the PI | the claim, gate lines, records | `experiments/E/prereg.md` (saved by the PI) |
 | Reviewer, fix check | the model that did not author the prereg, read-only | Codex: sol medium (`cxm`), fix check sol low (`cxl`); Claude: Sonnet (`cls`) | a review packet | `experiments/E/review_N.md`, `fixcheck_N.md` |
 | Result reader | `codex exec`, read-only, blind to the PI's notes ("Result reading"); its `next` is Codex's own proposal for the next step | gpt-6.2-sol / medium (`cxm`, resumed per experiment: `cxmr`) when it picks the next probe; gpt-6.3-astra / medium (`cx`, `cxr`) for a First test result or a result about to become a finding, candidate, method in use or digest line | the new results, their briefs, earlier probes, charter, directives | `process/readings/<E>-<pN>/reading.md` |
-| Design co-proposer | `codex exec`, read-only, blind to the PI's draft ("Theses and user directions", recipe 1) | gpt-6.2-sol / medium (`cxm`) | the user's request, charter, frontier, observations, attached results | `scouts/<date>-req-<x>/codex.md` |
+| Design co-proposer, consultant | `codex exec`, read-only, blind to the PI's draft ("Theses and user directions", recipe 1; "Directives", Consult on a question) | gpt-6.2-sol / medium (`cxm`) | the user's request, charter, frontier, observations, attached results | `scouts/<date>-req-<x>/codex.md` |
 | Analysis note | `codex exec`, read-only, before a measurement is chosen ("Step 1: Derivation", analysis note) | gpt-6.2-sol / medium (`cxm`) | `task.md` with the question, the decision and the facts | `process/notes/<id>/note.md` |
 | Derivation author, proof reviewer | the model whose scout proposed it (PI / user: Codex), the other model reviews; read-only | Codex gpt-6.3-astra / medium (`cx`, revisions `cxr`); Claude Opus / medium (`cl`, `clr`) | a derivation packet ("Step 1: Derivation") | `process/derivations/<id>/derivation.md`, `review_N.md` |
 | Executor | `claude -p`, a fresh call per brief | three tiers (step 5); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
@@ -105,9 +105,20 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 |---|---|
 | gives an instruction | id, date, scope, the words verbatim; your reading on a separate `PI reading:` line (a reading narrower than the words waits for the user's confirmation, as a decisions row) |
 | rejects an option in their own words ("stop proposing X", "not X") | scope `all`: `rejected: <option> (the user's words; why)`; check proposals against it; the option comes back only with what is new since, said in the proposal |
-| asks a question ("should we X?", "isn't Y better?", "why ...?") | none: answer it from the records (what was measured, what it shows, the cause analysis); a new measurement only when the user asks for one to run, or the answer needs a fact no record holds (say which probe would give it). A preference ("if possible", "prefer") stays a preference in the reading, never a prohibition; the PI's own choices go to decisions.jsonl |
+| asks a question ("should we X?", "isn't Y better?", "why ...?") | none: what the answer would change decides the route. Facts only (what was measured, what it shows): answer from the records. An answer that would set a direction, a cause, a criterion, a design or a plan: answer the facts now and consult Codex blind the same turn ("Consult on a question" below); the recommendation comes from the comparison, never from the PI alone. A new measurement only when the user asks for one to run, or the answer needs a fact no record holds (say which probe would give it). A preference ("if possible", "prefer") stays a preference in the reading, never a prohibition; the PI's own choices go to decisions.jsonl |
 | repeats a direction or asks why a setting was fixed | A repeated direction is a miss: a decisions row (what was done instead, why it slipped), every open design, brief and Queue line checked against it, Now says which one now answers it (vary the setting, add the arm) or why none can yet; a lesson in process/memory.md |
 
+- **Consult on a question.** `C=process/consults/<MMDD-HHMM>`: `$C/question.md` = the user's words verbatim and the
+  facts the answer rests on (files, numbers with scope, the decision it serves); CHARTER.md, `directives.py all`,
+  the named result files; `cp prompts/consult.md $C/PROMPT.md`; `cxm "$PWD/$C" "$PWD/$C/answer.md"
+  "$PWD/$C/answer.jsonl" & track "consult/<id>" "$PWD/$C/answer.md"` (sol medium). A follow-up question of the same
+  thread resumes it (`cxmr`, the new question as `new_<n>/PROMPT.md`), so a cluster of questions costs one thread.
+  Before reading answer.md write your own position in `$C/pi.md`. The reply that turn gives the facts, your position
+  marked as yours and that Codex's is coming; the next reply compares the two and says what is decided. A gap,
+  method or model request takes recipe 1 ("Step 1: Theses and user directions") instead; a request to run something
+  is carried out.
+- **Replies** separate four things: measured facts; the PI's proposal; Codex's position (or that it is pending); what
+  is decided. A plan is "decided" only after the comparison or a user instruction.
 - **One current set.** Every original entry is kept verbatim, Active or Retired. A later instruction replaces only the
   clauses it explicitly changes: rewrite the old entry's current reading, citing both ids; only a fully replaced entry
   moves to Retired (`superseded by D-n`). Precedence ambiguous -> a decisions row; meanwhile compatible work goes on,
@@ -299,7 +310,8 @@ in one call:
   - every `FOLLOW-UP` line `--lanes` prints (it names the case) is acted on by the step-1 rules: re-gate, apply,
     assign the check, or record why it stops;
   - every `RESULT` line (an experiment's eta, `OVERDUE` or a missing eta: "Jobs" below);
-  - the `Codex in the choices` block: `PI ALONE` probe briefs, results with no reading, or batches with no Direction
+  - the `Codex in the choices` block (since the rules held, at most 24 h): `PI ALONE` probe briefs, decisions.jsonl
+    rows with no `codex` source, results with no reading, or batches with no Direction
     -> the missing reading or review starts in this check, and the status summary says how many choices were made
     alone and why.
 - **Directives**: `DIRECTIVES` (Active over 3 KB) -> `dtidy` (a background Sonnet call, "Directives" rules; the file
@@ -397,9 +409,12 @@ fill it from the ready buffer; it is never kept or `--ok`ed for the executor tha
   rule 7); a job that writes to the shared network disk all through its run loads the login node for everyone.
   Its end comes from the queue (squeue / sacct), not from the log.
 
-**Eligibility.** Under `fill` an idle lane is never an accepted state, and filling it never means filler.
-- "Keep the GPUs busy" (from the user or this rule) asks for **more important questions taken through the process**
-  (scouts, value gate, prereg, review) to their first tests; never runs picked because they fit the lane (sweeps,
+**Eligibility.** The goal is **questions in flight, not GPUs in use**: many important questions moving through
+scouts -> value gate -> prereg -> review -> first test at once. Under `fill` an idle lane is a signal that this
+pipeline is thin, never an accepted state: answer it by moving more questions forward (scouts, gates, prepare-only
+probes). A run starts because a gated question is ready, never because a lane is free.
+- "Keep the GPUs busy" (from the user or this rule) means the same: more important questions to first tests; never
+  runs picked because they fit the lane (sweeps,
   extra settings, re-measurements, more seeds or units of a test that ran, tooling or measurement fixes with no claim
   behind them, tests the gate would rate incremental). Only gated work runs (never a candidate the gate did not
   pass), apart from the user exceptions (an explicit bounded user assignment; a user-approved milestone's acceptance
@@ -451,14 +466,18 @@ Codex makes its own choice at the points where the direction is set, before it s
 - **A batch's areas** (every batch; `scout_batch.sh` stops, exit 6, without it): Codex picks the areas itself from the
   frontier, with no options given; `$B/areas.md` names its answer as `- Direction: process/decisions_calls/<id>`.
 - **Also**: the next start for a free lane when more than one qualified option exists and no reading's `next` covers
-  it; continuing a line after a HOLD / KILL or past the Portfolio follow-up limit; the scope of a user direction.
+  it; continuing a line after a HOLD / KILL or past the Portfolio follow-up limit; the scope of a user direction; a
+  discretionary stop or replacement of running work, a change of Queue order, and a setup or method change made in
+  answer to a user's criticism (options: the change and keeping the current plan). Not for a stop the brief's `Stop
+  if:` fixed, a failure, or cleanup. Several such choices of one wake go in one call.
 - Write `process/decisions_calls/<id>/decision.md`: the decision and, except for areas, 2-4 options (one of them the
   best option on another goal or topic), each with the decision it would change, readiness and cost, and the
   Portfolio lines; **not** the PI's choice. Write your own choice in Now first. Copy CHARTER.md, process/frontier.md,
   RESEARCH.md, process/directives.md there, `cp prompts/decision_review.md <dir>/PROMPT.md`, `cxl <dir>
   <dir>/review.md <dir>/review.jsonl` (sol low, no search: the records are in the packet).
 - Compare its `own` choice and ranking with yours: the same -> go; different -> a decisions.jsonl row with both
-  reasons, the PI decides; a `violations` line is fixed or overridden with the quoted basis.
+  reasons, the PI decides (every decisions.jsonl row names its Codex source: `"codex": "<review / reading / gate /
+  consult dir>"`, or `"codex": "none: <why none was needed>"`, and its `"grounding"` record when it has one); a `violations` line is fixed or overridden with the quoted basis.
 - A free lane takes the ready buffer meanwhile; once a week (a Now line), count the disagreements and which side
   later results supported.
 
@@ -475,7 +494,7 @@ Codex reads every exploratory result blind and proposes the next step itself; th
 ```
 R=process/readings/<E>-<pN>; mkdir -p $R/results $R/briefs $R/earlier
 cp $D/results/probes/pN.md $R/results/; cp $D/calls/exec_pN.PROMPT.md $R/briefs/; cp $D/results/probes/p<earlier>.md $R/earlier/
-cp CHARTER.md $R/; cp knowledge/derivations.jsonl $R/ 2>/dev/null; python3 scripts/directives.py pi > $R/directives.md
+cp CHARTER.md $R/; cp knowledge/derivations.jsonl $R/ 2>/dev/null; cp process/grounding/<id>/grounding.md $R/ 2>/dev/null; python3 scripts/directives.py pi > $R/directives.md
 cp prompts/result_reading.md $R/PROMPT.md; source scripts/kit.sh
 cxm "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading" "$PWD/$R/reading.md"   # astra: cx
 ```
@@ -558,8 +577,8 @@ component first and then look for gaps in it.
 - `process/frontier.md` (templates/frontier.md) must be current before areas are chosen: for each charter goal, the
   methods that work best now on its metric at matched cost, with numbers, what limits each, and what no method does
   yet. Scouts and gates get it and judge every gap against it.
-- **Refresh** it when it is older than about two weeks, when the user asks for the latest work, or when a scout, gate
-  or the user names a method that beats a row:
+- **Refresh** it when it is older than about two weeks, when the user asks for the latest work, or when a scout, gate,
+  grounding call ("Grounding a question") or the user names a method that beats a row:
   - two independent literature readers in frontier mode, Codex and Claude, each blind to the other: one packet =
     CHARTER.md + process/frontier.md when present + templates/frontier.md, the PROMPT ending in "frontier";
   - `cxs <dir> <dir>/codex.md <dir>/codex.jsonl` and `cls <dir> <dir>/claude.md <dir>/claude.json` in parallel;
@@ -593,6 +612,24 @@ component first and then look for gaps in it.
   candidates in that area; a question from papers or a prediction may be scouted before it. A claimed contradiction of
   a paper includes a reproduction of its closest row within a tolerance; a new setting says why it matters.
 - scout_batch.sh exit 4 = refresh the frontier, then choose areas; exit 3 = refresh the chosen area's literature slice.
+
+### Step 1: Grounding a question
+A decision rests on the strongest theory and the best current research first, and on a new experiment only for what
+they leave open.
+- **When**: before opening a research question (a new line of probes, a First test, a design, a consult answer that
+  sets a direction) or changing one materially (a new mechanism, estimator, comparator or target); reused while its
+  premises hold. Not for a setup or tooling fact.
+- **Packet** `G=process/grounding/<id>`: `$G/question.md` (the question, the decision, the facts with files);
+  CHARTER.md; `python3 scripts/literature.py slice --areas "<the question's key terms>" --out $G/literature.md`;
+  `cp knowledge/derivations.jsonl $G/` (when present); `directives.py all`; `cp prompts/grounding.md $G/PROMPT.md`;
+  `cxm "$PWD/$G" "$PWD/$G/grounding.md" "$PWD/$G/grounding.jsonl" & track "grounding/<id>" "$PWD/$G/grounding.md"`
+  (sol medium, web search); then `literature.py add $G/grounding.md --batch $G --by codex`. A `frontier_change` line
+  updates that frontier row now (the 14-day refresh stays the backstop).
+- **Use**: every probe and First test brief carries `Grounding: process/grounding/<id> | none — <why: a setup or
+  tooling fact>` (`ex` checks the record); the grounding.md goes into the packets of the Result reading, Decision
+  review, consult, analysis note, derivation and design co-proposal on that question, whose prompts ask for any
+  stronger existing account or result than the one acted on; a decisions.jsonl row on it names `"grounding": "<id>"`.
+  The design follows its `implication`; an experiment spends only on its `open` line, or the brief says why not.
 
 ### Step 1: When to run a batch
 Batches cost the most model spend; scout only for a missing idea.
@@ -772,7 +809,13 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
 
 - **The First test brief** (the author writes it from both gates' `design` lines): the contrast, its control arms, its
   cost, the `Contrast:` and `Reference:` lines (templates/prereg.md), and before any run three results: go on, retire, and in between (default for in between: stop with the
-  `finding` line; the question and the new fact go to the next batch's leads). It runs as an exploratory probe
+  `finding` line; the question and the new fact go to the next batch's leads), and `Added: none | <each choice not in
+  either gate's design line (an arm, a threshold, a stage, a stop rule)>`; an addition that can change the go /
+  retire result is marked `[verdict]` and the line names the decision review that chose it (`process/decisions_calls/
+  <id>`, "Decision review"); `ex` checks the line and the named review. A First test that tests a model carries
+  `Prediction: <the model's predicted value or interval and its source> vs <the strongest rival's>; <units> give a
+  standard error of <x>, enough to separate them` (from the derivation or note), or `Prediction: none — <the one
+  missing fact this measures>`; thresholds come from the predictions, not chosen by feel; `ex` checks the line. It runs as an exploratory probe
   (`ex $E pN sonnet <cap>`): no design review, no lock; every comparison and the units looked at are recorded.
 - Its result is applied at once as the brief said (which of go / retire / in between it is: after its Result
   reading) and reused wherever the same assumptions hold; never a second probe of the same contrast:
@@ -809,7 +852,8 @@ and never close it. In every component, analysis comes before measurement.
 
   | Verdict | Next |
   |---|---|
-  | `valid` | recorded (below) |
+  | `valid`, `predictive: ready` | recorded (below) |
+  | `valid`, `predictive: not ready` | recorded with its scope; when the decision rests on its predictions, one revision in the author's thread for the missing part (derived numbers, fitted constants, a held-out fact, the rival's prediction), then a fresh review; still not ready -> no First test rests on it, only the cheapest check of what it lacks |
   | `gap` | the author revises in its thread (`cxr` / `clr`, `rev_N/` holding the review), then a fresh review; after three rounds the open step goes to Now as the component's blocker |
   | `invalid` | the counterexample is recorded; the author revises the statement (a new round) or stops |
   | `known` | cite it and stop |
