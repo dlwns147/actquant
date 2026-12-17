@@ -532,3 +532,19 @@
 {"run_id": "E-0100-j4-K3S5-e90", "event": "end", "status": "failed", "rc": 143, "note": "PI stopped 12-13 00:2x (D-087: benchmarks stopped; engine throughput first); rows kept"}
 {"run_id": "E-0100-j4h-K3S5-new200", "event": "end", "status": "failed", "rc": 143, "note": "PI stopped 12-13 00:2x (D-087: benchmarks stopped; engine throughput first); rows kept"}
 {"run_id": "E-0100-j4g-K3S5-short200", "event": "end", "status": "failed", "rc": 143, "note": "PI stopped 12-13 00:2x (D-087: benchmarks stopped; engine throughput first); rows kept"}
+{"run_id": "E-0100-g2-S-e90", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-g2-S-new200", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-g2-S5-e90", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-g2-S5-new200", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-g2-Sb-e90", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-g2-Sb-new200", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-y2-K3S5-e90a", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-y2-K3Sb-e90a", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-y2-K3Sb-e90b", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-y2-K2S5-e90a", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-y2-K2S5-e90b", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-y2-K2Sb-e90a", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-y2-K2Sb-e90b", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-i-R-short200", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-i-K-short200", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0100-i-K2-short200", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}

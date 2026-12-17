@@ -113,3 +113,5 @@
 {"run_id": "E-0097-Tc-3-new200", "event": "end", "status": "done", "rc": 0, "start": 1796985733, "end": 1797003752}
 {"run_id": "E-0097-Tc-2-new200", "event": "end", "status": "done", "rc": 0, "start": 1796986791, "end": 1797004445}
 {"run_id": "E-0097-Tc-4_knap_long", "event": "end", "status": "done", "rc": 0, "start": 1796970950, "end": 1797007830}
+{"run_id": "E-0097-Tc-3-e90", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0097-Tc-2-e90", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}

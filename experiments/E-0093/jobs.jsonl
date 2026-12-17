@@ -156,3 +156,7 @@
 {"run_id": "E-0093-s15bench", "status": "done", "rc": 0, "start": 1796938294, "end": 1796938387}
 {"run_id": "E-0093-s15accept", "status": "done", "rc": 0, "start": 1796938294, "end": 1796940017}
 {"run_id": "test_hybrid93_cpu", "event": "end", "status": "done", "rc": 0, "note": "reconciled 12-11 from the gs15 log (EXIT 0)"}
+{"run_id": "E-0093-s9kunit", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0093-s9laneB2", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0093-s9attrib", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
+{"run_id": "E-0093-s13lane6b", "event": "end", "status": "unknown", "rc": 0, "t": 1797479131, "why": "PI reconcile: experiment closed long ago; run never got an end line"}
