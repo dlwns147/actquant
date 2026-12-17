@@ -21,3 +21,13 @@ Task:
  4. If 2 and 3 say yes: full head grid (768 heads, widths {2,3,4,6}, 2-bit first, then the rest only for heads with a
     measurable 2-bit cost), head DP at 4.45 and 5.78 bits/value; accuracy MATH p12 dev K3 seeds 6-9 vs DB7 / DB9.
 Write results/probes/p74.md (Korean) + report.md p74 section; answer first, differs/same per comparison.
+
+## Continuation (PI, 12-17 19:2x)
+Your first call built code74 (replay_chunk, strided128_p74.py, p74f.sh, cmp74.py, chain74s.sh) and started the poller
+chain74s.sh in aqrl_main; it had not found a GPU. GPU 7 is free now (p72 holds 0/1/5-ish, p73 accuracy holds 2/4).
+Read your own answer in calls/exec_p74_try*.jsonl and the memory note p74-replay-harness.md first; do not rebuild.
+To wait, use a background Bash `until` loop (run_in_background) on p74/smoke results, never a foreground sleep.
+Then do steps 1-5 of your own "Next steps". New context from p71 (results/probes/p71.md): wrong MATH answers are 94-96%
+16,384-token cap hits (wandering, not exact loops); cap rate H7 0.598 > DB7 0.508 > HG7 0.435 matches the accuracy order;
+WikiText stride-16 whole JSD orders HG7 4.13 < H7 4.93 < DB7 5.61 (e-3) - DB7/H7 reversed. So the whole-plan check in
+task 3 must say whether the replay path fixes the DB7/H7 order.
