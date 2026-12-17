@@ -1066,3 +1066,6 @@
 {"run_id": "E-0128-p70-P70J72", "event": "end", "rc": "killed by PI (G-65: state first)", "t": 1797501014}
 {"run_id": "E-0128-p70-P70J82", "event": "end", "rc": "killed by PI (G-65: state first)", "t": 1797501014}
 {"run_id": "E-0128-p70-P70J93", "event": "end", "rc": "killed by PI (G-65: state first)", "t": 1797501014}
+{"run_id": "E-0128-p70-P70J72", "event": "end", "status": "cancelled", "t": 1797504318}
+{"run_id": "E-0128-p70-P70J82", "event": "end", "status": "cancelled", "t": 1797504318}
+{"run_id": "E-0128-p70-P70J93", "event": "end", "status": "cancelled", "t": 1797504318}
