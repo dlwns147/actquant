@@ -1,0 +1,17 @@
+```K1
+Rival mechanism: K3 changes the operating point of the attention read, even when the state perturbation never enters the stored KV rows. Suppose the rows in the designated live window receive most of the attention mass. Quantizing their baseline values shifts the attention output into a region where the downstream network is less sensitive to the direct state signal. Keeping those rows bf16 restores that sensitivity. An equal-JSD late-MLP perturbation can move the output distribution by the same amount without changing the sensitivity of that earlier path.
+
+Concrete outcome on the specified Qwen runs: early-layer median cost ratios are 0.25 under K3, 0.09 under K2, 0.98 under equal-JSD MLP noise and 0.97 with the live-window rows kept bf16. Late-layer ratios stay near 1. These are possible on both JSD and local KL if K3 and K2 reduce the direct margin response to 0.50 and 0.30 of its clean value, since both local divergences are quadratic in that response. Every MASKING clause passes. No state perturbation has been transmitted through a stored KV row.
+
+Separating intervention: Within each background, overwrite every KV row written while the state error is live with the corresponding row from that background's paired no-state-error run, starting at the first affected write. This preserves the background's baseline K3 or K2 values while blocking the state-induced KV changes. If the shrink persists, the baseline read can account for it. If the K3-versus-clean interaction disappears and both arms retain a measurable direct response, the write-mediated account wins this contrast.
+```
+
+```K3
+Rival mechanism: A merged update moves the scale-setting maximum. The interior codes stay unchanged, but their decoded values move with the scale. The resulting small, coherent errors occur on coordinates with zero update. There are no lost updates on those coordinates.
+
+Concrete outcome for a 64-value affine group in the specified codec replay: After decay, take a minimum of zero, four unchanged interior values at one-third, one-third, two-thirds and two-thirds of the maximum, and zeros elsewhere. Add ε = Δ/6 to the maximum alone. At 2 bits the maximum is represented exactly, and the four interior residuals are ε/3, ε/3, 2ε/3 and 2ε/3. Their total energy is 10ε²/9. The proposed formula gives ε², an 11% difference, while the fresh-injection estimate 64Δ²/12 is about 173 times the actual energy. Repeated positive scale changes can give both the true and predicted residuals a coherence gain near 4 over four similarly weighted writes. If their transported directions have comparable Fisher weights, the aggregate price checks pass. The same construction uses the nearest interior codes at other widths.
+
+The proof clause cannot legitimately pass as written. Each interior coordinate has u = 0 and a nonzero residual even with exact scale arithmetic, directly breaking the elementwise bound. Aggregate agreement would conceal that failure.
+
+Separating intervention: Requantize the same pre-rounding tensors in a diagnostic replay, holding the grid at its decay-scaled previous value and passing the changed maximum through exactly. Compare the unchanged interior coordinates. The scale mechanism predicts their coherent residuals disappear. A lost-update mechanism predicts residuals on coordinates carrying actual sub-cell updates even with the grid held fixed.
+```

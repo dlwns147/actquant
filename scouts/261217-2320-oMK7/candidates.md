@@ -1,49 +1,177 @@
 # Candidates (batch 261217-2320-oMK7; order random; source hidden)
 
 ## K1
-- title: Is early-layer state error read out through concurrently quantized KV rows (masking), or is the shrink a JSD saturation artefact?
-- root_question: In a hybrid, does a recurrent-state error in layers 0-11 reach the output mainly through attention KV rows written while it is live, so that KV quantization noise masks it and the state's observability depends on the KV codec? Decision: compute state costs with the deployed KV codec on and conditional on KV width (masking), versus a clean reference with any additive metric (saturation).
-- contribution: If masking holds: state observability (Gramian / window-corrected Fisher / Eq. 8) is not a property of the recurrent layer alone, and joint KV×state allocators must price state conditional on the KV width chosen. If saturation holds: reference pricing with an additive metric suffices, and the p73 factor is a measurement artefact.
-- source_type: bridge (our observation x a paper's account)
-- source: (1) p73 (state costs of layers 0-11 shrink ×0.15-0.30 with K3 KV on; layers 12-23 unchanged; HG7, priced with KV on, beats DB7 by +6.9/+8.1/+8.3 over three seed sets): the effect itself; without it there is no question. (2) E-0069/E-0070 (66-80% of a layer-0 state error's NLL tail sits in KV rows written while it was live): makes the KV read path the mechanism candidate; without it the rival would be saturation alone. (3) 2609.30950 / 2612.12939 (observability and Fisher priced at a clean reference with independent contributions): the incumbent account; without them there is no field claim. (4) 2612.20573 Table 3 (Qwen3.5-4B recall 100% → 0% when softmax access is masked) and 2609.04434 (KV-only keeps list indexing 98%): independent evidence that recurrent-layer information reaches the output through softmax reads; without them the path is project-only. Dropped as decoration: E-0128 p3g pair interactions (2K one-unit pairs, different currency).
-- first_pass: Stage-1 entry 2; the literature map added 2612.20573 and 2609.04434 as the published read-path account. Not a repeat of p75, which measured head costs with K3 on but tested no cause.
-- thesis: G-80/G-81 state model, observability term; feeds the D-141 joint plan
-- hypothesis: KV-path masking: the effective readout gain of a state error in layer l is Γ_l^eff = Γ_l^direct + Γ_l^KV · SNR_KV / (1 + SNR_KV) (roughly), where Γ^KV is the share carried by downstream attention rows. Quantization noise on those rows lowers the marginal effect of the state error on them. Predictions: the shrink factor (i) appears only with KV noise, (ii) is larger at K2 than K3 (bigger at lower KV width), (iii) vanishes when the KV rows written during the error's live window stay bf16, (iv) is ≈ 1 for layers 12-23.
-- rival: JSD saturation (bounded, sub-additive divergence): any background perturbation with the same baseline JSD shrinks state costs equally, including MLP weight noise with no KV involvement, and the shrink disappears under a small-perturbation KL. Outcome under the rival that the WIN excludes: an equal shrink (within 0.1 in factor) under the equal-JSD MLP background.
-- estimand: Per head, the ratio of single-head state cost under background X to cost under no background, for X ∈ {K3, K2, equal-JSD late-MLP weight noise, K3 with live-window rows bf16}, reported on JSD and on small-perturbation KL.
-- poc: Units: 64 heads in layers 0-11 and 32 in layers 12-23 × widths {2,4}. p69 currency: W4, fp32 compute, one head quantized, reference = same path unquantized, 64 windows. Five backgrounds give 960 cells at about 25-44 s/cell, roughly 8-10 GPU-h on gs15, under 4 h on 3-4 GPUs. Scorer: whole-window JSD and KL. Precision: p69 cells are > 2 SE for 81-89% of heads at widths 2-6; the layer-band median ratio has SE < 0.05.
-- win_kill: Causal, the action differs by outcome. MASKING (selects KV-width-conditional state pricing in the joint DP): layer 0-11 median ratio ≤ 0.5 under K3, K2 ratio < K3 ratio by ≥ 0.1, MLP equal-JSD ratio ≥ 0.8, live-window-bf16 ratio ≥ 0.8, on both JSD and KL. SATURATION (selects reference pricing with KL, no KV conditioning): MLP ratio within 0.1 of the K3 ratio, or the shrink absent under KL. Anything else is inconclusive; keep operating-point pricing at the deployed KV width only (current p75 practice). Counterexample check: if saturation is true, the MLP background reproduces the shrink and the MLP clause fails, so the WIN cannot fire.
-- secondary: After MASKING, a follow-up contest (not part of this WIN): a masked closed-form cost (Eq. 8 adjoint with the KV-read gain attenuated) vs the Eq. 8 head DP (DB7) at 7 MB, K3, same bytes, codec and PW, MATH dev 120 × 8 seeds. Head groups stay excluded (G-62), so HG7 serves as evidence, not as a comparator.
-- arithmetic: 8-10 GPU-h (p69 timing: 43.7 s/cell layer 0, 24.5 s layer 12, 128 windows; halved at 64 windows). Borrowed: ×0.15-0.30 shrink (p73, K3 on vs off, p65 vs p69 harness factor split, stride 16); HG7 − DB7 +6.9..+8.3 pt (MATH p12 dev, 3 seed sets, n=120 × 4).
+- **title:** State costs priced at the deployed K3 operating point vs at a clean reference: a contest between the two Eq. 8 allocators at 7 MB.
+- **root_question:** At K3 KV and equal state bytes, does an Eq. 8 state cost computed with K3 KV in the forward and backward pass pick a better state plan than the clean Eq. 8 cost now used? Decision: the cost recipe for the state DP and the joint plan. Smallest difference that matters: +3 pt MATH accuracy at 7 MB.
+- **contribution:** If it wins, the published state allocators (GGA Eq. 8, 2609.30950 Gramian, 2612.12939 window-corrected Fisher, all priced at a clean reference) are miscalibrated in a hybrid once KV is quantized. In that case state costs should be computed on the deployed KV path, at no extra calibration cost. If it loses, clean pricing stays, and the p73 factor is a harness effect with no allocation value at this budget.
+- **source_type:** bridge (our observation x a paper's account)
+- **source:**
+  - **p73.** With K3 on, state costs in layers 0-11 shrink to ×0.15-0.30 while layers 12-23 stay unchanged. The plan priced with KV on (HG7) beats DB7 by +6.9, +8.1 and +8.3 pt over three seed sets. Without this there is no reason to expect a different plan.
+  - **2609.30950 and 2612.12939.** Both price at a clean reference with independent contributions. They are the incumbent account; without them there is no field claim.
+  - **E-0069/E-0070.** 66-80% of a layer-0 state error's tail is carried by KV rows. This is used only in `secondary`, to set up the write-vs-read split; removing it changes the secondary read, not the contest.
+  - **Dropped.** 2612.20573 and 2609.04434 are now decoration for the contest (they bear only on the cause).
+- **first_pass:** K1 from stage 2, recast as a method contest after the pre-gate attack. The attack showed that an operating-point read effect satisfies every MASKING clause. Both causes, and also JSD saturation if it holds in the Eq. 8 currency, point to the same action (price at K3), so the cause cannot be the decision.
+- **thesis:** G-80/G-81 state cost model; feeds the D-141 joint plan.
+- **hypothesis:**
+  - **Principle.** A first-order cost is valid only around the point where errors are actually added. At K3 the attention reads and the downstream sensitivity of a state error in layers 0-11 differ from the clean model's (p73: ×0.15-0.30), so clean Eq. 8 overprices early heads and underprices late ones.
+  - **Method (OP-Eq8).** The same GGA Eq. 8 calibration (32 × 2,048 WikiText windows, adjoint through the recurrence), but the forward pass uses K3 fake-quantized KV at the codec's exact values. The backward pass uses the straight-through estimator through the KV quantizer, so cost is the same as Eq. 8. Plans come from the same head DP, menu {2,3,4,6,8} and bytes.
+  - **Prediction.** OP-Eq8 moves bits from layers 0-11 to 12-23. HG7 did this (layer 0 5.1 → 4.0 bits, layers 11-15 +0.5 bit) and gained +7-8 pt.
+- **rival:**
+  - **Strongest eligible recipe at matched cost:** clean Eq. 8 head DP (DB7: 46.7 / 44.8 / 45.4 over three seed sets).
+  - **Calibration-noise rival.** A plan from any re-drawn calibration can move accuracy ±3-4 pt: G_wiki_s1 differs from DG82 in only 2 of 96 groups yet scores −2.7 / −4.0. So an OP-Eq8 "win" could come from a different calibration draw rather than from the K3 operating point.
+  - **Outcome that selects the incumbent:** OP-Eq8 beats DB7 on one calibration sample but not on the second, or loses to clean Eq. 8 drawn on the other sample.
+- **estimand:** Paired MATH accuracy difference, OP-Eq8 minus clean Eq. 8, at 7 MB and K3, averaged over two calibration samples.
+- **poc:**
+  - **Units:** MATH p12 dev, 120 items × 8 seeds (sets 6-9 and 10-13) in matched 480-row jobs, p52 pipeline, W4 + K3, 7.00 MB state, cap 16,384.
+  - **Arms:** {OP-Eq8, clean Eq. 8} × calibration samples {wiki_s0, wiki_s1}. 4 plans × 2 seed sets = 8 jobs, plus a 9.09 MB guard for the two s0 plans (2 jobs).
+  - **Scorer:** finalize87.
+  - **Calibration:** 4 fwd+bwd passes, minutes each.
+  - **Smallest slice first:** build the plans, then a CPU check that OP-Eq8 changes at least 20% of head widths against clean. If it does not, stop at 0 GPU-h.
+- **win_kill:**
+  - **WIN (ship OP-Eq8 as the state cost in the DP and joint plan):** averaged over both calibration samples, OP-Eq8 − clean ≥ +3.0 pt with a paired 95% interval excluding 0. The sign is positive within each calibration sample on both seed sets. At 9.09 MB the loss is no worse than −1 SE.
+  - **KILL (retire operating-point pricing for state at K3 and 7 MB):** the upper bound of the averaged interval is below +3.
+  - **Inconclusive:** the interval crosses +3 and excludes neither outcome. Clean Eq. 8 stays as the cheaper default, since it needs no fake-quant forward pass.
+  - **If the width-change check fails (< 20% of heads differ):** OP-Eq8 and clean Eq. 8 are practically the same recipe, and clean ships.
+  - **Other recipes:** the GGA+PW rule is already −16..−24 pt at 7 MB and is not eligible to win. HG-type group costs are excluded by G-62.
+  - **Counterexample check.** Suppose calibration noise is the cause: OP-Eq8 on s0 beats clean on s0 by +5, but on s1 it is −1. The averaged difference is +2 (< 3), and the per-sample sign clause fails, so WIN does not fire.
+- **secondary:**
+  - **Cause read** (8-10 GPU-h, p69 currency, 96 heads × widths {2,4}), using the attacker's write-blocking intervention. Within each background (none, K3, K2), overwrite every KV row written while the state error is live with the row from that background's paired run without the state error.
+    - If the early-layer shrink persists with writes blocked, the read operating point carries it.
+    - If the K3-vs-clean interaction disappears while the direct response stays measurable, write-mediated masking carries it.
+    - An equal-JSD late-MLP background, with KL as well as JSD, tests saturation.
+  - **Why it matters if OP-Eq8 wins:** under write-mediation, the straight-through backward pass cannot see the masking, because the quantizer erases small state-induced KV changes. A finite-difference transmission term would then be the next contest.
+- **arithmetic:**
+  - **Accuracy:** 10 jobs × about 1.5 GPU-h ≈ 15 GPU-h. This is a planning figure from p52 / p62 job sizes, not a measured rate. Calibration < 0.5 GPU-h; cause read 8-10 GPU-h; total ≤ 26 GPU-h.
+  - **Precision:** paired SE about 1.3 pt per 8-seed contrast (p58 pooled ±1.24); averaging two calibration samples gives about 1.0. A +3 pt margin is resolvable at about 3 SE.
+  - **Borrowed effects:** HG7 − DB7 +6.9..+8.3 (a different recipe that bundles group costs, stride 16, K3 and bf16; not the expected effect); calibration-sample spread −2.7..−4.0 (p40/p41, DG82 vs G_wiki_s1).
+
 
 ## K2
-- title: Does reading compressed attention memory change which recurrent-state writes need precision?
-- root_question: At fixed K3 and equal state bytes, can the effect of reading compressed attention memory reverse which Gated DeltaNet head should receive a precision upgrade, even when a state error cannot enter later KV writes?
-- contribution: A finite-perturbation criterion would tell state-quantizer designers when mature KV contents change the observability of recurrent-state errors enough to redirect a precision upgrade. The KV configuration stays fixed in the resulting state allocation.
-- source_type: bridge
-- source: E-0128 p73, observations.md lines 350–351, gives the empirical question: enabling K3 reduced measured state prices in layers 0–11 to 0.15–0.30× while later layers stayed roughly unchanged. The layer-10–17 transplant moved accuracy by +17.9±2.2 points versus H7 on the development population, but it changed multiple heads and does not establish the mechanism. Removing p73 removes the observed reason to expect an exchange across those bands. E-0082, line 111, found that pricing the KV-carried tail at GGA's widths did not improve allocation. Removing it would remove the reason to confine the new claim to the measured 2–3-bit operating point and to test reads separately from later writes. arXiv:2612.23920 §§4.1–4.4 supplies the strongest write-mediated alternative: a state intervention can change an answer through subsequent attention memory even when a terminal state swap scarcely moves the answer. Removing it would remove the specific intervention that clamps later KV writes. arXiv:2611.38968 §7.2 supplies the early-layer protection rival and the evidence against scalar decay as a layer ranking.
-- first_pass: New in stage 2. It keeps the first pass's question about how error reaches the output. The paired K3 measurements motivate a split between reading existing attention memory and writing perturbed activations into future attention memory.
-- thesis: State-side D1, frontier rows 7–8 and row 1. Derive a state precision cost conditional on the deployed cache readout, with K3 held fixed throughout allocation and verdict.
-- hypothesis: Let m be a prespecified correct-answer versus competing-answer logit margin on a fixed task-format continuation. For one attention head with cached rows K,V and p=softmax(Kq/√d), the query Jacobian is Vᵀ(diag(p)−ppᵀ)K/√d. Substituting the mature K3 cache changes this factor before any state-induced KV write can occur. Compose it with the actual gated-delta transitions, output projections, residual paths and downstream derivatives to transport a signed state-write perturbation to m. For each head, price a 2→3-bit promotion by the recovered margin using the real PW codec's two write residuals. Prove a finite-perturbation exchange criterion: if a common-backbone Jacobian substitution reverses the order of two promotions by more than the sum of the bounds for backbone changes, nonlinearity and residual replay error, the paired finite interventions must reverse that order too. Derive the bounds by integrating the Jacobian along the intervention segment, and use interval or secant checks for operations where the segment crosses a codec boundary. The scarce-budget prediction is a transfer of a promotion from an early head to a later head even with post-injection KV writes clamped. A backward pass per cache condition can price all candidate heads on the same trace. Exact finite reruns validate a prespecified set of exchanges.
-- rival: The strongest causal rival is write-mediated transmission: the apparent suppression comes from the way K3 stores state-induced changes in later KV. A concrete rival outcome is an open-write reversal between the two promotions, followed by the original early-head ordering in both cache conditions when later KV values are clamped. That outcome could satisfy the original open-write comparison. It fails the repaired WIN's clamped reversal clause even if byte parity and the open-write result hold. If an exact deployed-path K3 calibration of Eq. 8 already chooses the same exchange, or a full-state alternative achieves the same accuracy with fewer resources, use that recipe. The existing allocator gets the same codec, menu, DP, data and calibration allowance.
-- estimand: The change caused by mature-cache representation in the recovered-margin difference between two byte-identical state promotions, with all post-injection KV writes clamped.
-- poc: Prove the exchange criterion first. On non-verdict, task-format reasoning continuations, use a fixed-AWQ W4 checkpoint, the deployed PW codec, matched token prefixes and the same incoming recurrent-state snapshot within each pair. Fork at a real state write and switch only the already mature KV entries between a dense and a K3 representation of the same entries. Preserve positions, masks and the bf16 tail. Run an early and a late feasible head at each of the two widths. In the primary replay, install common reference K/V records after the fork in both branches and score the signed answer-token margin at a prespecified read. Run the same comparison with later writes live as a secondary control. Use 32 fresh prefixes for the assumption checks after fixing the pair on separate calibration data. Verify the mature-cache fork and clamp with zero-injection controls. Check that moving the 3-bit promotion between the two heads gives identical packed peak bytes and identical codec dispatch before interpreting the result. The specific missing feasibility fact is whether such a pack-identical exchange both disagrees with the deployed K3 Eq. 8 choice and clears the proof's remainder on fresh prefixes. The cheapest check is the packed plan ledger followed by the 32-prefix replay. If no exchange clears both, retain the incumbent and end this branch.
-- win_kill: For the causal boundary, require a predicted early-to-late reversal on a feasible byte-identical exchange, a verified remainder smaller than the predicted gap in both cache conditions, and a paired interval supporting the reversal in the clamped fork. The smallest useful effect is one certified exchange that changes the allocation. A precise clamped interval that rules out that exchange retains the existing state cost and retires the read-side correction for the tested pair and horizon. An interval spanning the exchange boundary is inconclusive. The allocator decision comes after this assumption check: at the same measured peak and fixed K3, select the corrected cost only if its locked plan gains at least 3 points in paired final-answer accuracy over the strongest eligible comparator, its paired 95% interval excludes zero, and the long-input retrieval guardrail passes. A valid upper bound below +3 points retires the correction at this budget. A practical tie or a cheaper recipe with equivalent quality selects the incumbent. Verify the published comparator on its closest available row before making a literature-wide win claim.
-- secondary: Compare clamped and open-write effects, inspect the change in the attention query Jacobian, and record cap hits alongside answer correctness. Benchmark PACE, STEPQuant, GGA+PW and any byte-eligible dual-checkpoint replay against the locked plan. The strongest local control is exact deployed-path K3 Eq. 8 with the same head DP, {2,3,4,6,8} menu and 7 MB state target. Charge all calibration, proof-constant fitting and plan selection to the recipe using them. Treat packing or replay discrepancies as engineering findings.
-- arithmetic: A 2↔3-bit exchange moves the same packed payload only after counting group metadata, alignment, pivots, the PW queue and scratch. With 32 prefixes, 18 forward equivalents and a 16,384-token ceiling, the assumption check is at most 9.44M token evaluations. At a planning rate of 1,000 token evaluations/GPU-s, forwards cost 2.62 GPU-h. Reserve up to 8 GPU-h including adjoints and controls, staging over at least two GPUs for a four-hour cycle if the smoke timing supports that rate. With 32 independent prefixes the paired 95% half-width is about 0.36 paired standard deviations. The probe can resolve a large reversal and cannot certify a small one. For a later verdict, 1,200 fresh independent items with 25% paired discordance would give an approximately 2.8-point half-width. Four arms capped at 16,384 would generate at most 78.6M tokens, approximately 21.8 GPU-h at the same assumed rate, excluding calibration and the separate retrieval guardrail. These are planning assumptions, not measured rates, discordance, or confirmed eligible counts. The +17.9-point published-in-project contrast came from a bundled development layer transplant and is not an expected effect size for this exchange.
+
+**Title**  
+Does compressed KV change which recurrent-state errors matter when the injected error is held fixed?
+
+**Root question**  
+At fixed K3 and equal state bytes, can reading compressed attention memory reverse which Gated DeltaNet head should receive a 2→3-bit promotion when the injected errors are identical and later KV writes are clamped?
+
+**Contribution**  
+The original decision is whether state allocation needs a cache-read correction beyond pricing the errors the deployed codec actually injects. The consequential rival is that K3 changes the injected errors themselves. If the same errors reverse the preferred promotion when only the attention response changes, allocation needs to account for that response. A margin reversal alone cannot select a deployment recipe.
+
+**Source type**  
+Bridge.
+
+**Source**  
+E-0128 p73 motivates the early-to-late exchange. Under K3, measured prices in layers 0–11 fell to 0.15–0.30× while later layers changed much less. The bundled layer transplant does not identify the cause. E-0082 limits the claim to a low-width exchange and gives no reason to revive generic pricing of the KV-carried tail. *Compute, Commit, Retrieve* motivates clamping later writes. *Exact Finite Attention Responses From RoPE Derivatives* supplies precedent for evaluating the attention response exactly while checking downstream approximation separately. [Compute, Commit, Retrieve §§4–5](https://arxiv.org/html/2612.23920v1#S4), [Exact Finite Attention Responses From RoPE Derivatives](https://arxiv.org/abs/2609.14127).
+
+**First pass**  
+Same field decision. The attack showed that the original KV fork changed the state perturbation as well as its readout. The repaired fork makes the two perturbation tensors explicit inputs and reuses them byte for byte.
+
+**Thesis**  
+State-side D1, frontier rows 1, 7 and 8. K3 and the GGA+PW codec stay fixed in every deployment arm.
+
+**Hypothesis**  
+At an actual PW write, start from one saved pre-rounding state and compute both decoded errors, \(r_2\) and \(r_3\). Inject those same tensors at that head and time in both read conditions. Hold all later quantization injections to the same recorded tape and clamp subsequent KV writes.
+
+At a downstream attention read, let \(q_0\) and \(a_0\) be the query and attention output on a common zero-injection trace. Replace the attention output by
+
+\[
+a_0 + A_\kappa(q)-A_\kappa(q_0),
+\]
+
+where \(A_\kappa\) uses either dense or K3 representations of the same mature entries, with the same recent tail and masks. Both operators produce \(a_0\) under zero injection, so swapping them cannot move the reference trajectory. They can change how a perturbed query reaches the output. Use the actual softmax for this finite response. Verify any downstream linear approximation against exact finite continuations, or use the exact continuations for the nominated exchange.
+
+For the deployment method, use a single K3 answer-margin adjoint to nominate byte-neutral promotions for finite reranking. Reprice those exchanges with **native K3** residuals and exact attention responses. Lock the resulting allocation before verdict scoring. A matched-budget control uses the same residuals, adjoint, shortlist and solver with ordinary linear margin pricing. It can capture improvements due to conditioning on the injected error alone.
+
+**Rival**  
+The attack’s injection-only case gives early and late promotion gains of 1.3 and 1.0 on dense, then 0.8 and 1.0 on K3 because the early injected tensors change. With the dense donor tensors frozen, this case predicts 1.3 and 1.0 in both centered read conditions. With the K3 donor tensors frozen, it predicts 0.8 and 1.0 in both. Thus it can reproduce the native fork reversal and pass packing and clamp checks, but it fails the fixed-donor reversal. A later-write-only account likewise fails if the reversal survives the write clamp.
+
+The strongest local deployment rival is exact deployed-path K3 Eq. 8 with the same codec, `{2,3,4,6,8}` menu, head DP and calibration budget. Keep the native-residual margin control as a third recipe. A single plan that wins across both long reasoning and retrieval beats a plan that gains only on the former. Also retain any packed, byte-eligible GGA+PW, PACE, STEPQuant or ReplaySSM recipe that satisfies the same endpoints. Reuse compatible released plans or calibration artifacts at their import and verification cost. Charge calibration and reproduction only when needed. Published rows can establish baseline fidelity, but cannot substitute for an equal-peak comparison on these units.
+
+**Estimand**  
+At a prespecified answer read, the K3-minus-dense change in the recovered-margin difference between two pack-identical promotions, with the residual donor fixed. Repeat with the other donor to test whether the read effect depends on the error direction.
+
+**PoC**  
+Nominate one feasible early–late pair on separate non-verdict calibration data. On 32 fresh task-format prefixes, cross the dense and K3 read operators with the two recorded residual donors. Within each donor, hold both width tensors, their injection sites, the subsequent error tape and the KV-write clamp fixed. Require a zero-injection null and check that the two promotions have identical packed peak and dispatch. A reversal requires opposite paired signs for the early-minus-late gain under the two read operators. Both signs must clear sampling uncertainty and any downstream approximation bound. Report a donor-dependent result at that scope.
+
+This is cheaper and more specific than clamping all recurrent inputs, which can cut paths through which a changed attention response would otherwise reach the answer. Logging residual norms is a useful smoke check, but equal norms can conceal a change in direction or timing. The missing feasibility fact is whether any pack-identical exchange clears the paired sign test and disagrees with deployed K3 Eq. 8. If none does, retain Eq. 8 at this budget and end the read-correction branch. An injection-only result could motivate a new question about residual prediction.
+
+**Win/kill**  
+At the 7 MB state target, compare locked recipes on fresh final-answer correctness with fixed W4, K3, the normal sampler and the 16,384-token cap. Require packed-peak parity and the prespecified long-input retrieval guardrail. The finite-response allocator ships only if the simultaneous paired 95% lower bound exceeds **+3 percentage points** against every eligible rival at matched cost, including the native-residual margin control. Charge setup, calibration, selection and serving costs to the recipe that incurs them.
+
+A rival that clears the same requirements ships instead. If the interval establishes practical equivalence within ±3 points, choose the cheaper qualified recipe. A valid upper bound below +3 against any eligible rival retires the claimed useful gain at this budget. An interval crossing the decision boundary leaves the incumbent in service and the comparison inconclusive. A failed packing or baseline-fidelity check leaves the comparison unqualified.
+
+As a deployment counterexample, suppose the finite-response plan beats Eq. 8 by 5 points, passes retrieval and matches peak bytes, while the cheaper native-residual control matches its accuracy and retrieval. The earlier two-arm comparison could fire. The repaired rule fails the required +3-point lower bound against the third recipe and selects the cheaper control.
+
+**Secondary**  
+Use the donor crossing to diagnose an injection effect, and the fixed-donor contrast to diagnose a read effect. An open-write replay can check whether the effect survives native decoding. None of these mechanism reads enters the deployment WIN.
+
+**Arithmetic**  
+Two donors × two read operators × two heads × two widths gives 16 forward equivalents per prefix, plus zero-injection controls. At 18 equivalents and 32 prefixes capped at 16,384 tokens, the upper bound is 9.44M token evaluations. At the unverified planning rate of 1,000 evaluations/GPU-s, forwards cost about 2.62 GPU-h. Reserve up to 8 GPU-h with diagnostics and adjoints, subject to smoke timing. With 32 independent prefixes, a single paired sign interval has a half-width of roughly 0.36 paired standard deviations before multiplicity adjustment.
+
+At 1,200 independent verdict items and 25% discordance, an unadjusted paired interval has a half-width of about 2.8 points. An observed gain would therefore need to exceed roughly 5.8 points to clear the +3-point lower bound, with more separation for multiple comparisons. Four full-cap arms would cost at most 78.6M generated tokens, or about 21.8 GPU-h at the planning rate before calibration and retrieval. Confirm eligible item count, discordance, timings and the number of qualified arms before committing the verdict budget.
+
 
 ## K3
-- title: Decay-equivariant re-rounding: deployed state error is lost update deltas, small per step but coherent
-- root_question: Under per-token re-rounding with a per-group max scale and one scalar decay per head, is the deployed state error made only of the rounding of each merged delta update, each element bounded by min(|u|, Δ_b/2) and equal to −u when the update is lost? If so, both the 130-270x gap between one-step and replay prices and the published coherence gain g_T ≫ 1 follow from one closed form, the state's absolute cost (its KV-currency factor) can be computed instead of fitted, and the cost-vs-width curve of a head has a knee at Δ_b ≈ 2|u_h|.
-- contribution: A proved state-cost model: deployed per-step injection energy = Σ_ij min(u_ij², Δ_b²/12) with sign-coherent lost parts. It reconciles small per-step residuals with large coherence, gives the absolute state cost the joint KV×state plan needs (D-141) without a fitted α, and predicts each head's knee width from one reference pass. Allocator authors (STEPQuant, PACE, Gramian, LoReS) would replace the fresh Δ²/12-per-rounding injection term.
-- source_type: bridge (our observation x a paper's account)
-- source: (1) Observations: E-0139 p1 (exact codec-replay prices 130-270x smaller than one-step prices, rank kept), p61 (Eq. 8 overestimates absolute deployed cost 10-25x; cost ×1.5-2.4 from D=32 to 128), p29 (128x more roundings, JSD only ×5), E-0143 (radius 1.23-1.45x over 4,096 tokens), p57 (×28-34 of the KV:state normalisation gap unexplained). These are the effect to explain; without them there is no question. (2) arXiv:2610.15709 §3: g_T up to ~86x from lost updates, R_t containing −B_t, no closed form, no allocation. This is the coherence half; without it the rival 'small but independent injections' would stand unchallenged. (3) STEPQuant Prop. 1 / PACE §3.2 / Gramian Σ Γ_i σ_i² (2609.30950, its own 1.7-2.6x overestimate under correlated rounding). These are the incumbent model being replaced; without them there is no field claim. (4) p54 / p60 (state with no head above 4 bit collapses; U8+PW = fp32): the knee check; without them the knee prediction has no check at all.
-- first_pass: Stage-1 entry 1, repaired. The deadband bias and 'PW keeps sub-cell writes' are dropped: with max scaling and scalar decay, Q(aŜ) = aŜ, and PW only delays the merge. Revisits CAK (batch 261216-1019, rejected: mean-only swamp term, KILL could not fire). New since then: p60, p61, E-0139 and E-0143. The swamping indicator, which cak1 left identifiable only at stride 1, becomes computable from reference updates.
-- thesis: G-32/G-80 state mixed-precision cost model (deliverable: math); serves the D-141 joint-plan currency
-- hypothesis: Proposition. Assumptions: A1, the codec's group scale (and zero point) is affine in the group's values and recomputed at each merge, so Q_b(aX) = aQ_b(X) for scalar a > 0, up to fp16 scale rounding δ_s. A2, a merge adds one delta update u_t = β(v − Ŝk)kᵀ (8 steps late under PW). Then R_t = Q_b(Ŝ_t' + u_t) − (Ŝ_t' + u_t), with |R_t,ij| ≤ min(|u_t,ij| + δ_s, Δ_b/2) and R_t,ij = −u_t,ij whenever |u_t,ij| < Δ_b/2 − dist(Ŝ_ij, cell edge). Hence E‖R_t‖² ≈ Σ_ij min(u², Δ²/12) and C_T = Σ_{τ,τ'} ⟨Φ_{τ,T}R_τ, F Φ_{τ',T}R_τ'⟩ (lht1 object), with lost parts sign-coherent (g_T ≥ 1). Proof sketch: equivariance makes the decay step error-free; the merge is a perturbation of an on-grid point, so rounding moves each element by min(|u|, Δ/2); lost elements return to the old cell, so R = −u; coherence follows because successive u along a persistent write direction share sign. Predictions: (P1) one-step/replay price ratio per head ≈ (N Δ²/12)/E Σ min(u², Δ²/12), i.e. 10²-10³ where |u| ≪ Δ; (P2) per-step ‖R_t‖ small with g_T > 1 at the same time; (P3) cost vs width flat until Δ_b < 2|u|_h, then drops (knee b*_h = log2(range_h / (2|u|_h))).
-- rival: (a) Cancellation account (the E-0143 note's alternative): injections are full-size (‖R_t‖² ≈ N Δ²/12) but anti-correlated, so g_T ≪ 1. Outcome excluded by the proposition's checks: large per-step residuals with small total error. (b) Independent injection (STEPQuant / PACE / Gramian): ‖R_t‖² ≈ N Δ²/12, g ≈ 1, smooth 4^-b width curves, absolute cost ~ Eq. 8 scale (10-25x too high). (c) 2610.15709 empirical: coherent lost updates but no magnitude law; it predicts the same sign as ours but no knee and no ratio.
-- estimand: Per head (L21 and E-0139 heads, widths 2/3/4/6/8): log ratio of predicted to measured deployed replay cost, together with measured per-step ‖R_t‖² / (N Δ²/12) and g_T.
-- poc: Math component: proof review of the proposition (A1 and A2 stated, and the δ_s fp16-scale term bounded). Assumption checks, not a contest: (i) codec read (CPU), whether GGA+PW group scale and zero point are max/min-affine and recomputed per merge, and the fp16 scale-rounding size δ_s; (ii) on E-0139 replay units (the 4K replay heads, widths 2-8, existing W4 fp32-state trajectories), log per-step R_t and u_t in one deployed replay pass per width; compute g_T, ‖R_t‖² ratio and predicted ratio (P1). About 0.5 GPU-h (one replay per width for the logged heads, reusing the E-0139 harness), CPU analysis. (iii) Knee check on p61 per-group deployed costs: predicted b*_h vs the measured slope break. Wall clock < 4 h.
-- win_kill: Math component, no contest. The proposition is adopted as the state-cost term if review finds it valid AND check (ii) shows median |log(pred/measured)| ≤ log 2 over heads with ≥ 80% of heads within 3x, while the fresh-injection form misses by ≥ 10x, AND per-step ‖R_t‖² / (N Δ²/12) ≤ 0.1 with median g_T ≥ 1. After WIN: the joint DP takes the state's KV-currency factor from the proposition instead of fitted α / Eq. 8 scaling (the p62/p65 fill-ins), and the state menu keeps widths at or above each head's b*. KILL (any clause fails): if ‖R_t‖ is large with g_T ≪ 1, the cancellation account holds and lht1's fresh-injection form stays; if equivariance fails (A1 false), the codec is not decay-equivariant, and the result becomes a boundary of the proposition. This must precede any accuracy contest: E-0139 p4 shows replay prices already pick Eq. 8's allocation, so the decision it changes is the absolute currency, not the head ranking.
-- secondary: Whether the knee heads (b* ≥ 6) are those the 6/8-bit menu rescues at 7 MB (p54 −21 pt without 6/8); whether the four E-0142 diverging heads violate A1 (scale feedback); share of lost elements per head vs decay.
-- arithmetic: Replay logging about 0.5 GPU-h; codec read and analysis CPU. Borrowed sizes: one-step/replay 130-270x (E-0139 p1, W4 K3 4K replay heads); Eq. 8 overestimate 10-25x (p61, 128 WikiText windows, stride 1, D=128); g_T up to 86x (2610.15709, 1.3B GDN, INT4 g128, no buffer; a different model and codec). Precision: per-head ratios are deterministic replays (p25 bit-exact harness), so the 2x tolerance is limited by model error, not noise.
+- **title:** Decay-equivariant re-rounding with a scale-move term: deployed state error is small per step but coherent.
+- **root_question:** Under per-token re-rounding with an affine per-group scale and one scalar decay per head, is each step's deployed residual bounded element by element by min(|u_ij| + |c_ij|·|δΔ_t|, Δ'/2)? Here u is the merged delta update, c_ij the stored integer code, and δΔ_t the grid-step change caused by updates to the group's extreme elements. If so, the absolute state cost (its currency factor against KV) and the per-head knee width can be computed from one reference pass instead of fitted.
+- **contribution:** A proved two-term state-cost model:
+  - lost or rounded updates on the updated coordinates;
+  - a coherent scale-move term on every coordinate, driven only by updates to the group's extreme elements.
+
+  It reconciles a small per-step residual (130-270x below one-step prices) with large coherence (g_T up to 86x). It also replaces the fresh Δ²/12-per-rounding term used by STEPQuant, PACE, the Gramian model and lht1.
+- **source_type:** bridge (our observation x a paper's account)
+- **source:** Unchanged from the candidate (E-0139 p1, p61, p29, E-0143, p57; 2610.15709 §3; STEPQuant / PACE / 2609.30950; p54 / p60). The attack adds the scale-move case. The search found 2612.05140, which notes that group error depends on the group max. That only states the dependency; it gives no requantization bound.
+- **first_pass:** K3, repaired after the pre-gate attack: the old elementwise bound was false whenever an update moves the max or min. Still revisits CAK; what is new since then is unchanged (p60, p61, E-0139, E-0143).
+- **thesis:** G-32/G-80 state cost model (deliverable: math); the D-141 joint-plan currency.
+- **hypothesis:** Proposition (repaired).
+  - **Setup.** A1: the group scale is Δ = (max − min)/(2^b − 1) and the zero point is the min, recomputed at each merge. Both are stored in fp16 with relative rounding δ_s ≤ 2^-11. A2: one merged delta update u_t per step (8 steps late under PW).
+  - **Step 1, decay is error-free.** Scalar decay maps grid points to grid points, Q(aŜ) = aŜ, up to δ_s.
+  - **Step 2, the merge.** The range changes by at most |u_max| + |u_min|, where u_max and u_min are the updates to the max and min elements. So |δΔ_t| ≤ (|u_max| + |u_min|)/(2^b − 1).
+  - **Step 3, interior codes.** Re-decoding interior codes c_ij ∈ [0, 2^b − 1] moves each value by c_ij·δΔ_t plus a zero-point shift, which is at most |u_ext| := |u_max| + |u_min|. So |R_t,ij| ≤ min(|u_ij| + |u_ext,g| + c_ij·δ_s·Δ, Δ'/2) for every element.
+  - **Step 4, which residual each coordinate gets.** Lost coordinates get R = −u. Coordinates with zero update get only the scale-move term, which is coherent across steps as long as the group's extremes keep drifting in one direction. This is the attacker's case, and it now satisfies the bound.
+  - **Energy:** E‖R_t‖² ≈ Σ_ij min((|u_ij| + |c_ij·δΔ_t|)², Δ²/12) + δ_s term.
+  - **Predictions:**
+    - P1: the one-step/replay price ratio follows from this energy, 10²-10³ when |u| ≪ Δ.
+    - P2: small per-step residual and g_T ≥ 1 at the same time.
+    - P3: a knee at Δ_b ≈ 2·max(|u_h|, |u_ext,h|).
+    - P4 (new): the scale-move share of residual energy rises in groups whose extreme elements are written often.
+- **rival:**
+  - (a) Cancellation: full-size, anti-correlated injections.
+  - (b) Independent fresh injections (STEPQuant / PACE / Gramian / lht1): ‖R_t‖² ≈ NΔ²/12.
+  - (c) fp16 scale rounding dominates: each re-rounding shifts all codes by c·Δ·δ_s, a coherent drift with no update dependence. This would predict a residual that does not scale with u, and it fails the u-dependence check below.
+  - (d) A measured alternative needing no model: direct stride-1 deployed replay costs per head (the p61 protocol). It is the qualified recipe if it is cheap enough.
+- **estimand:**
+  - Per element: the fraction of residuals that violate the bound.
+  - Per head: log(predicted / measured) deployed cost, ‖R_t‖²/(NΔ²/12), g_T, and the energy shares of the update, scale-move and δ_s terms.
+- **poc:** Math component: a proof review of the repaired proposition. Assumption checks:
+  - (i) **Codec read (CPU):** confirm the max/min affine form, recomputation at each merge, pivot handling and δ_s.
+  - (ii) **Deployed replay on the E-0139 units** (widths 2/3/4/6/8, one pass per width, about 0.5 GPU-h). Log u, R, codes and Δ per step.
+  - (iii) **The attacker's fixed-grid replay** on the same tensors: hold the grid at its decay-scaled previous value and pass the extremes through exactly. Mine predicts the residual on zero-update coordinates disappears, leaving residual only where u ≠ 0. Rival (c) predicts the residual remains. About 0.2 GPU-h.
+  - (iv) **Knee check** on the p61 per-group costs.
+  - Wall clock under 4 h.
+- **win_kill:** Math component, no contest. Adopted as the state-cost term only if all of the following hold:
+  - the review finds the proof valid;
+  - ≥ 99% of elements satisfy the bound;
+  - per-head predicted/measured cost has median |log| ≤ log 2 and ≥ 80% of heads within 3x, while the fresh-injection form misses by ≥ 10x;
+  - ‖R_t‖²/(NΔ²/12) ≤ 0.1 and median g_T ≥ 1;
+  - in the fixed-grid replay, the residual on zero-update coordinates falls by ≥ 90%.
+
+  After WIN, the joint DP takes the state's currency factor from the proposition instead of the fitted α or scaled Eq. 8 fill-ins (p62/p65), and the menu keeps each head at or above its knee width b*_h.
+
+  Against rival (d): if a direct stride-1 replay of all 768 heads × 5 widths costs less than the proposition's single reference pass plus checks, which is not the case per the p61/p62 coverage of 48 groups, the measurement ships instead. Otherwise the proposition ships as the cheap predictor, checked against the subset that was measured.
+
+  KILL outcomes:
+  - Bound violated on > 1% of elements, or zero-update residual survives with the grid fixed: rival (c) or another write path is acting; record a boundary and keep the fitted α.
+  - Large ‖R_t‖ with g_T ≪ 1: cancellation holds; lht1's fresh-injection form stays.
+
+  Counterexample check (rival (c) true, WIN still firing?): the fp16 drift gives zero-update residuals that survive the fixed-grid replay, so the ≥ 90% clause fails and WIN cannot fire.
+- **secondary:**
+  - Whether knee heads with b* ≥ 6 are the ones the 6/8-bit menu rescues at 7 MB (p54).
+  - Whether the four E-0142 diverging heads have a large scale-move share (scale feedback).
+  - Lost-element share vs decay.
+- **arithmetic:**
+  - **Cost:** replay plus fixed-grid replay about 0.7 GPU-h; the rest is CPU.
+  - **Borrowed effects:** one-step/replay 130-270x (E-0139 p1); Eq. 8 overestimate 10-25x (p61); g_T up to 86x (2610.15709, a different model and codec, no buffer).
+  - **Determinism:** replays are bit-exact (p25), so the tolerances measure model error, not noise.
+
+

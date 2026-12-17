@@ -4,7 +4,7 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 
 ## Now
 - Reply owed: none (E-0143 result goes in the next reply with the reading).
-- Running: scout batch oMK7 done (3 candidates: K1 early-layer state error masked by KV vs JSD artefact; K2 compressed-KV reads change which state writes need precision; K3 decay-equivariant re-rounding: lost update deltas). Pre-gate attacks running (Codex seat on K1/K3, Claude seat on K2, ~15 min) -> author answers -> blind gates.
+- Running: oMK7 value gates (Codex astra + Claude, blind, ~30 min) on 3 repaired candidates: K1 Eq. 8 at deployed K3 operating point vs clean Eq. 8 (7 MB contest); K2 compressed-KV reads change which state writes need precision; K3 decay-equivariant re-rounding with scale-move term. GPUs idle by D-138.
 - Next: batch.done -> gates (cx astra + cl, blind) -> Derivation route for adopted state models; K1 KV signed-margin derivation (C-0170) after the state gates (G-81 order).
 - 16K gradient (G-83): measured (E-0138 C -18.75), closed as a rule; E-0138 p4: 2K vs 4K reverses few exchanges (3/164, ~0.2% of 4-8 bit pairs, near ties) -> reading: next = derivation of clean-path vs codec-path gap -> into srp1.
 - E-0140 p1: backward-free state prices RETIRED (JSD +7e-3 vs 2K backward, z 8.5).
