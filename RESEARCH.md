@@ -4,7 +4,7 @@ Updated: 2026-12-17 13:5x KST (previous: archive/RESEARCH.pre1217_1350.md)
 
 ## Now
 - Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB pooled head +3.7±1.2, group +2.8±1.3; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
-- Reply owed: none (00:2x: req batch 261217-2354-req-KSlo gates -> K1 First test = E-0138 p2 (corpus vs horizon split arm E, horizon price F4/F16), K2 First test = E-0139 p1 (replay vs one-step ranking step 0 + item inventory); DEC-1218-a; kit issue 261217-2352 cost-aware wakes).
+- Reply owed: none (00:3x: gradient-free extension request -> batch scouts/261218-0011-req-Hmqn: PI draft (forward-only lifetime x per-layer sensitivity) + Codex co-proposal running -> value gate).
 - Running: E-0138 p2 (add-on, pid 32026) + E-0139 p1 (K2 step 0, pid 31794); when each ends: Codex Result reading, apply its decided rule.
 - Running: E-0138 p1 First test (batch 261217-2304-req-h15F, gates: both valuable, objections = rivals): at 4.45 bits/value K3, 2K Eq. 8 (DB7) vs 2K Eq. 8 x c(tau,W)^2 (arXiv:2612.12939) vs Eq. 8 on 24 non-bench 16K traces vs cap-probability prices (if its feasibility smoke passes); accuracy on dev items split by output length. lht1 proof review_1 valid (scope limits). Analysis note 1218-gradfree (forward-only proxy) done.
 - Next: E-0138 GO -> confirmatory prereg on untouched items (B vs C); RETIRE -> 2K Eq. 8 stays; then the outside start (D3 throughput, DEC-1217-h).
