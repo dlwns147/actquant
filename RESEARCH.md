@@ -27,4 +27,3 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 ## Recent
 - 12-17 07-13h: p64-p68: head costs from a 2-bit base fail; group JSD joint plan ties; bf16 floor found.
 - 12-17 00-06h: cak1 derivation valid; p52-p62 state menu, GGA reproduction, state ceiling, one-currency DP.
-- 12-16 p33-p51: corpus not score explains state gap; one-score joint wins at 82 MB only.
