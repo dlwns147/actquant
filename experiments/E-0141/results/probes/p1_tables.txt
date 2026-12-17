@@ -1,0 +1,208 @@
+tokens scored per band [49152, 140002, 137456] ; traces reaching band [24, 24, 20]
+head decay (geometric mean of alpha_t): median 0.9710, heads per class {'a<0.9': 272, '0.9-0.99': 189, '0.99-0.999': 110, '>=0.999': 197}
+
+== 1. byte-weighted (= unweighted) mean over 768 heads of per-head relative error; gain = static / ring
+
+-- pooled
+metric    band       c16     b20     b21     b22    ring | gain c16 b20 b21 b22
+TF read   0-2K    0.3288  0.3020  0.2955  0.2896  0.2525 | 1.302 1.196 1.171 1.147
+TF read   2-8K    0.3009  0.2752  0.2690  0.2635  0.2296 | 1.311 1.199 1.172 1.148
+TF read   8-16K   0.2935  0.2684  0.2624  0.2570  0.2222 | 1.321 1.208 1.181 1.156
+TF read   2-16K   0.2975  0.2720  0.2660  0.2605  0.2262 | 1.315 1.203 1.176 1.152
+TF erase  0-2K    0.1326  0.1143  0.1102  0.1064  0.0993 | 1.335 1.151 1.110 1.072
+TF erase  2-8K    0.1180  0.1010  0.0973  0.0939  0.0888 | 1.329 1.138 1.096 1.057
+TF erase  8-16K   0.1168  0.1000  0.0964  0.0929  0.0874 | 1.336 1.144 1.103 1.063
+TF erase  2-16K   0.1174  0.1005  0.0969  0.0934  0.0882 | 1.332 1.141 1.099 1.060
+RO read   0-2K    0.3068  0.2809  0.2748  0.2692  0.2325 | 1.320 1.208 1.182 1.158
+RO read   2-8K    0.2868  0.2612  0.2553  0.2499  0.2167 | 1.324 1.206 1.178 1.153
+RO read   8-16K   0.2806  0.2556  0.2499  0.2446  0.2104 | 1.333 1.215 1.187 1.162
+RO read   2-16K   0.2840  0.2587  0.2528  0.2475  0.2138 | 1.328 1.210 1.182 1.158
+RO erase  0-2K    0.1131  0.0960  0.0923  0.0888  0.0832 | 1.359 1.154 1.109 1.067
+RO erase  2-8K    0.1033  0.0871  0.0836  0.0804  0.0774 | 1.334 1.125 1.080 1.038
+RO erase  8-16K   0.1017  0.0858  0.0824  0.0791  0.0758 | 1.341 1.131 1.086 1.044
+RO erase  2-16K   0.1025  0.0865  0.0830  0.0798  0.0767 | 1.338 1.128 1.083 1.041
+RO write  0-2K    0.1893  0.1576  0.1505  0.1446  0.1590 | 1.191 0.991 0.947 0.909
+RO write  2-8K    0.1866  0.1521  0.1448  0.1388  0.1697 | 1.099 0.896 0.853 0.818
+RO write  8-16K   0.1827  0.1491  0.1421  0.1361  0.1647 | 1.109 0.906 0.863 0.827
+RO write  2-16K   0.1849  0.1508  0.1436  0.1377  0.1675 | 1.103 0.900 0.857 0.822
+
+-- splitA(even)
+metric    band       c16     b20     b21     b22    ring | gain c16 b20 b21 b22
+TF read   0-2K    0.3269  0.3003  0.2935  0.2876  0.2514 | 1.300 1.195 1.168 1.144
+TF read   2-8K    0.3003  0.2746  0.2682  0.2626  0.2289 | 1.312 1.200 1.172 1.148
+TF read   8-16K   0.2928  0.2676  0.2613  0.2559  0.2203 | 1.329 1.215 1.186 1.162
+TF read   2-16K   0.2969  0.2715  0.2651  0.2596  0.2250 | 1.320 1.207 1.178 1.154
+TF erase  0-2K    0.1311  0.1129  0.1088  0.1050  0.0980 | 1.337 1.152 1.110 1.072
+TF erase  2-8K    0.1167  0.0998  0.0961  0.0927  0.0872 | 1.338 1.144 1.102 1.063
+TF erase  8-16K   0.1157  0.0990  0.0954  0.0919  0.0850 | 1.362 1.165 1.122 1.082
+TF erase  2-16K   0.1163  0.0994  0.0958  0.0924  0.0862 | 1.349 1.154 1.112 1.072
+RO read   0-2K    0.3051  0.2797  0.2732  0.2676  0.2318 | 1.317 1.207 1.179 1.155
+RO read   2-8K    0.2867  0.2612  0.2549  0.2495  0.2165 | 1.324 1.206 1.177 1.152
+RO read   8-16K   0.2805  0.2555  0.2494  0.2442  0.2092 | 1.341 1.221 1.192 1.167
+RO read   2-16K   0.2839  0.2587  0.2525  0.2472  0.2132 | 1.332 1.213 1.184 1.159
+RO erase  0-2K    0.1119  0.0950  0.0912  0.0878  0.0823 | 1.360 1.155 1.109 1.067
+RO erase  2-8K    0.1029  0.0868  0.0833  0.0801  0.0769 | 1.339 1.129 1.084 1.042
+RO erase  8-16K   0.1016  0.0856  0.0822  0.0790  0.0746 | 1.362 1.148 1.102 1.059
+RO erase  2-16K   0.1023  0.0862  0.0828  0.0796  0.0758 | 1.350 1.138 1.092 1.050
+RO write  0-2K    0.1883  0.1579  0.1503  0.1444  0.1572 | 1.198 1.005 0.956 0.919
+RO write  2-8K    0.1844  0.1518  0.1438  0.1379  0.1674 | 1.102 0.907 0.859 0.824
+RO write  8-16K   0.1799  0.1483  0.1406  0.1348  0.1614 | 1.115 0.919 0.872 0.835
+RO write  2-16K   0.1825  0.1503  0.1424  0.1366  0.1648 | 1.107 0.912 0.864 0.829
+
+-- splitB(odd)
+metric    band       c16     b20     b21     b22    ring | gain c16 b20 b21 b22
+TF read   0-2K    0.3304  0.3035  0.2973  0.2913  0.2532 | 1.305 1.199 1.174 1.151
+TF read   2-8K    0.3011  0.2754  0.2696  0.2641  0.2299 | 1.310 1.198 1.173 1.148
+TF read   8-16K   0.2937  0.2687  0.2632  0.2578  0.2238 | 1.312 1.201 1.176 1.152
+TF read   2-16K   0.2976  0.2723  0.2666  0.2611  0.2271 | 1.311 1.199 1.174 1.150
+TF erase  0-2K    0.1340  0.1156  0.1115  0.1077  0.1004 | 1.334 1.151 1.110 1.072
+TF erase  2-8K    0.1193  0.1022  0.0985  0.0950  0.0903 | 1.321 1.131 1.091 1.052
+TF erase  8-16K   0.1177  0.1009  0.0973  0.0938  0.0896 | 1.314 1.126 1.086 1.047
+TF erase  2-16K   0.1185  0.1016  0.0979  0.0944  0.0900 | 1.317 1.129 1.088 1.049
+RO read   0-2K    0.3081  0.2820  0.2762  0.2706  0.2329 | 1.323 1.211 1.186 1.162
+RO read   2-8K    0.2866  0.2610  0.2554  0.2500  0.2165 | 1.323 1.205 1.179 1.155
+RO read   8-16K   0.2804  0.2554  0.2501  0.2449  0.2114 | 1.326 1.208 1.183 1.158
+RO read   2-16K   0.2837  0.2584  0.2529  0.2477  0.2142 | 1.325 1.207 1.181 1.156
+RO erase  0-2K    0.1142  0.0970  0.0932  0.0897  0.0841 | 1.358 1.153 1.109 1.068
+RO erase  2-8K    0.1036  0.0874  0.0839  0.0806  0.0779 | 1.330 1.121 1.077 1.035
+RO erase  8-16K   0.1018  0.0858  0.0825  0.0792  0.0769 | 1.323 1.116 1.072 1.030
+RO erase  2-16K   0.1027  0.0866  0.0832  0.0799  0.0774 | 1.326 1.118 1.074 1.032
+RO write  0-2K    0.1901  0.1571  0.1505  0.1446  0.1605 | 1.184 0.979 0.938 0.901
+RO write  2-8K    0.1885  0.1522  0.1455  0.1395  0.1720 | 1.096 0.885 0.846 0.811
+RO write  8-16K   0.1852  0.1497  0.1433  0.1373  0.1678 | 1.103 0.892 0.854 0.818
+RO write  2-16K   0.1871  0.1511  0.1446  0.1386  0.1702 | 1.099 0.888 0.850 0.814
+
+== 2. 95% trace bootstrap of the gain b/ring (pooled, 1000 draws)
+TF read   2-8K   b20/ring: [1.189, 1.209]
+TF read   2-8K   b21/ring: [1.162, 1.182]
+TF read   8-16K  b20/ring: [1.196, 1.220]
+TF read   8-16K  b21/ring: [1.169, 1.193]
+RO read   2-8K   b20/ring: [1.196, 1.216]
+RO read   2-8K   b21/ring: [1.169, 1.188]
+RO read   8-16K  b20/ring: [1.203, 1.227]
+RO read   8-16K  b21/ring: [1.176, 1.199]
+RO write  2-8K   b20/ring: [0.888, 0.903]
+RO write  2-8K   b21/ring: [0.845, 0.860]
+RO write  8-16K  b20/ring: [0.894, 0.916]
+RO write  8-16K  b21/ring: [0.852, 0.872]
+
+== 3. other aggregations of the b20/ring and b21/ring gain (pooled): geomean of per-head ratios, median, fraction of heads >=1.5, ratio of pooled RMS (mean of squared rel err)
+TF read   2-8K   b20: geomean 1.589 median 1.076 frac>=1.5 0.289 frac<1 0.422 rms-ratio 1.104
+TF read   2-8K   b21: geomean 1.551 median 1.061 frac>=1.5 0.280 frac<1 0.448 rms-ratio 1.081
+TF read   8-16K  b20: geomean 1.601 median 1.075 frac>=1.5 0.294 frac<1 0.423 rms-ratio 1.111
+TF read   8-16K  b21: geomean 1.563 median 1.060 frac>=1.5 0.289 frac<1 0.449 rms-ratio 1.088
+RO read   2-8K   b20: geomean 1.589 median 1.075 frac>=1.5 0.289 frac<1 0.426 rms-ratio 1.109
+RO read   2-8K   b21: geomean 1.551 median 1.057 frac>=1.5 0.283 frac<1 0.445 rms-ratio 1.085
+RO read   8-16K  b20: geomean 1.601 median 1.075 frac>=1.5 0.294 frac<1 0.423 rms-ratio 1.115
+RO read   8-16K  b21: geomean 1.563 median 1.060 frac>=1.5 0.290 frac<1 0.448 rms-ratio 1.092
+RO write  2-8K   b20: geomean 1.513 median 1.048 frac>=1.5 0.312 frac<1 0.458 rms-ratio 0.841
+RO write  2-8K   b21: geomean 1.440 median 1.011 frac>=1.5 0.298 frac<1 0.490 rms-ratio 0.803
+RO write  8-16K  b20: geomean 1.532 median 1.050 frac>=1.5 0.316 frac<1 0.452 rms-ratio 0.853
+RO write  8-16K  b21: geomean 1.459 median 1.016 frac>=1.5 0.305 frac<1 0.484 rms-ratio 0.815
+
+== 4. layer band (GDN layer index) (pooled): mean rel err ring | gain c16 b20 b21 over ring
+L0-5        n=192 TF read   0-2K   ring 0.2389 | 1.642 1.510 1.477
+L0-5        n=192 TF read   2-8K   ring 0.2273 | 1.637 1.505 1.473
+L0-5        n=192 TF read   8-16K  ring 0.2230 | 1.649 1.517 1.485
+L0-5        n=192 RO read   0-2K   ring 0.2228 | 1.684 1.547 1.513
+L0-5        n=192 RO read   2-8K   ring 0.2173 | 1.665 1.530 1.496
+L0-5        n=192 RO read   8-16K  ring 0.2139 | 1.676 1.540 1.508
+L0-5        n=192 RO write  0-2K   ring 0.1970 | 1.157 0.977 0.939
+L0-5        n=192 RO write  2-8K   ring 0.2173 | 1.082 0.908 0.875
+L0-5        n=192 RO write  8-16K  ring 0.2198 | 1.086 0.914 0.879
+L6-11       n=192 TF read   0-2K   ring 0.3650 | 1.175 1.097 1.076
+L6-11       n=192 TF read   2-8K   ring 0.3283 | 1.184 1.099 1.078
+L6-11       n=192 TF read   8-16K  ring 0.3151 | 1.192 1.105 1.083
+L6-11       n=192 RO read   0-2K   ring 0.3352 | 1.188 1.105 1.084
+L6-11       n=192 RO read   2-8K   ring 0.3091 | 1.194 1.104 1.081
+L6-11       n=192 RO read   8-16K  ring 0.2973 | 1.202 1.110 1.087
+L6-11       n=192 RO write  0-2K   ring 0.2011 | 1.178 0.993 0.950
+L6-11       n=192 RO write  2-8K   ring 0.1980 | 1.102 0.905 0.863
+L6-11       n=192 RO write  8-16K  ring 0.1914 | 1.114 0.913 0.871
+L12-17      n=192 TF read   0-2K   ring 0.2759 | 1.193 1.087 1.065
+L12-17      n=192 TF read   2-8K   ring 0.2419 | 1.203 1.087 1.063
+L12-17      n=192 TF read   8-16K  ring 0.2321 | 1.211 1.094 1.069
+L12-17      n=192 RO read   0-2K   ring 0.2499 | 1.196 1.085 1.063
+L12-17      n=192 RO read   2-8K   ring 0.2249 | 1.205 1.082 1.058
+L12-17      n=192 RO read   8-16K  ring 0.2166 | 1.214 1.090 1.067
+L12-17      n=192 RO write  0-2K   ring 0.1677 | 1.234 1.014 0.971
+L12-17      n=192 RO write  2-8K   ring 0.1787 | 1.116 0.887 0.844
+L12-17      n=192 RO write  8-16K  ring 0.1639 | 1.138 0.907 0.862
+L18-23      n=192 TF read   0-2K   ring 0.1302 | 1.269 1.130 1.097
+L18-23      n=192 TF read   2-8K   ring 0.1207 | 1.257 1.116 1.081
+L18-23      n=192 TF read   8-16K  ring 0.1188 | 1.257 1.121 1.086
+L18-23      n=192 RO read   0-2K   ring 0.1220 | 1.269 1.126 1.091
+L18-23      n=192 RO read   2-8K   ring 0.1155 | 1.259 1.108 1.072
+L18-23      n=192 RO read   8-16K  ring 0.1140 | 1.259 1.112 1.077
+L18-23      n=192 RO write  0-2K   ring 0.0702 | 1.218 0.970 0.902
+L18-23      n=192 RO write  2-8K   ring 0.0849 | 1.101 0.863 0.793
+L18-23      n=192 RO write  8-16K  ring 0.0836 | 1.103 0.864 0.799
+
+== 5. head decay class (pooled): mean rel err ring | gain c16 b20 b21 over ring
+a<0.9       n=272 TF read   0-2K   ring 0.0973 | 2.810 2.590 2.538
+a<0.9       n=272 TF read   2-8K   ring 0.0931 | 2.770 2.548 2.495
+a<0.9       n=272 TF read   8-16K  ring 0.0907 | 2.817 2.591 2.537
+a<0.9       n=272 RO read   0-2K   ring 0.0936 | 2.856 2.632 2.580
+a<0.9       n=272 RO read   2-8K   ring 0.0899 | 2.814 2.589 2.534
+a<0.9       n=272 RO read   8-16K  ring 0.0877 | 2.861 2.631 2.576
+a<0.9       n=272 RO write  0-2K   ring 0.0167 | 2.491 2.137 2.064
+a<0.9       n=272 RO write  2-8K   ring 0.0158 | 2.415 2.061 1.989
+a<0.9       n=272 RO write  8-16K  ring 0.0153 | 2.456 2.097 2.024
+0.9-0.99    n=189 TF read   0-2K   ring 0.2580 | 1.193 1.119 1.102
+0.9-0.99    n=189 TF read   2-8K   ring 0.2341 | 1.201 1.121 1.102
+0.9-0.99    n=189 TF read   8-16K  ring 0.2312 | 1.202 1.122 1.104
+0.9-0.99    n=189 RO read   0-2K   ring 0.2403 | 1.200 1.127 1.110
+0.9-0.99    n=189 RO read   2-8K   ring 0.2193 | 1.206 1.126 1.108
+0.9-0.99    n=189 RO read   8-16K  ring 0.2164 | 1.208 1.128 1.110
+0.9-0.99    n=189 RO write  0-2K   ring 0.0852 | 1.295 1.092 1.050
+0.9-0.99    n=189 RO write  2-8K   ring 0.0778 | 1.292 1.084 1.039
+0.9-0.99    n=189 RO write  8-16K  ring 0.0781 | 1.293 1.085 1.041
+0.99-0.999  n=110 TF read   0-2K   ring 0.3213 | 1.026 0.950 0.930
+0.99-0.999  n=110 TF read   2-8K   ring 0.2710 | 1.028 0.939 0.916
+0.99-0.999  n=110 TF read   8-16K  ring 0.2587 | 1.030 0.940 0.916
+0.99-0.999  n=110 RO read   0-2K   ring 0.2892 | 1.028 0.950 0.929
+0.99-0.999  n=110 RO read   2-8K   ring 0.2473 | 1.029 0.940 0.917
+0.99-0.999  n=110 RO read   8-16K  ring 0.2345 | 1.031 0.941 0.917
+0.99-0.999  n=110 RO write  0-2K   ring 0.2202 | 1.086 0.903 0.863
+0.99-0.999  n=110 RO write  2-8K   ring 0.1980 | 1.061 0.868 0.827
+0.99-0.999  n=110 RO write  8-16K  ring 0.1953 | 1.065 0.872 0.831
+>=0.999     n=197 TF read   0-2K   ring 0.4230 | 1.005 0.903 0.878
+>=0.999     n=197 TF read   2-8K   ring 0.3905 | 1.003 0.900 0.875
+>=0.999     n=197 TF read   8-16K  ring 0.3749 | 1.003 0.900 0.875
+>=0.999     n=197 RO read   0-2K   ring 0.3851 | 0.998 0.888 0.863
+>=0.999     n=197 RO read   2-8K   ring 0.3721 | 1.002 0.887 0.862
+>=0.999     n=197 RO read   8-16K  ring 0.3608 | 1.003 0.889 0.864
+>=0.999     n=197 RO write  0-2K   ring 0.3921 | 1.126 0.931 0.886
+>=0.999     n=197 RO write  2-8K   ring 0.4548 | 1.014 0.817 0.774
+>=0.999     n=197 RO write  8-16K  ring 0.4370 | 1.024 0.826 0.784
+
+== 6. ten heads where the ring helps most / least (b20 / ring, rollout read, 2-16K, pooled)
+most
+  GDN L 6 head 30 decay 0.00206 RO gain 353426.589 TF gain 359928.252 rel err ring 0.000 b20 0.056
+  GDN L 0 head 20 decay 0.02411 RO gain 127278.534 TF gain 127328.243 rel err ring 0.000 b20 0.279
+  GDN L 0 head 21 decay 0.04141 RO gain 2339.389 TF gain 2339.385 rel err ring 0.000 b20 0.279
+  GDN L 1 head  0 decay 0.16599 RO gain 500.123 TF gain 496.158 rel err ring 0.001 b20 0.287
+  GDN L 8 head 28 decay 0.17612 RO gain 394.405 TF gain 381.337 rel err ring 0.001 b20 0.349
+  GDN L 9 head 18 decay 0.16332 RO gain 268.739 TF gain 247.950 rel err ring 0.000 b20 0.007
+  GDN L11 head  5 decay 0.02487 RO gain 215.110 TF gain 203.589 rel err ring 0.002 b20 0.341
+  GDN L 0 head 30 decay 0.22323 RO gain 154.468 TF gain 154.391 rel err ring 0.003 b20 0.409
+  GDN L16 head  4 decay 0.09257 RO gain 138.149 TF gain 130.506 rel err ring 0.001 b20 0.113
+  GDN L 0 head 31 decay 0.24184 RO gain 136.301 TF gain 136.192 rel err ring 0.003 b20 0.430
+least
+  GDN L16 head  6 decay 0.99990 RO gain 0.218 TF gain 0.323 rel err ring 0.674 b20 0.147
+  GDN L16 head  7 decay 0.99988 RO gain 0.231 TF gain 0.331 rel err ring 0.689 b20 0.159
+  GDN L 4 head 25 decay 0.99394 RO gain 0.466 TF gain 0.448 rel err ring 0.295 b20 0.137
+  GDN L16 head 27 decay 0.99963 RO gain 0.550 TF gain 0.563 rel err ring 0.164 b20 0.090
+  GDN L21 head 11 decay 0.99963 RO gain 0.596 TF gain 0.591 rel err ring 0.173 b20 0.103
+  GDN L21 head 10 decay 0.99969 RO gain 0.609 TF gain 0.595 rel err ring 0.165 b20 0.100
+  GDN L22 head 12 decay 0.99967 RO gain 0.637 TF gain 0.656 rel err ring 0.150 b20 0.096
+  GDN L 9 head  3 decay 0.99986 RO gain 0.639 TF gain 0.662 rel err ring 0.335 b20 0.214
+  GDN L19 head  7 decay 0.99261 RO gain 0.665 TF gain 0.685 rel err ring 0.057 b20 0.038
+  GDN L22 head 13 decay 0.99968 RO gain 0.668 TF gain 0.697 rel err ring 0.308 b20 0.206
+Spearman(decay, RO read gain b20) -0.926
+
+== 7. 1-a^4 bound (stationary model: c16/ring <= a^-4 in RMS, ring removes 1-a^8 of the rank-16 squared tail). Teacher-forced read, 2-16K, per decay class, means over heads
+a<0.9       n=272 measured c16/ring median 2.5020 mean 2152.7079 | a^-4 median 3.7324 mean 202589503.5966 | heads above a^-4: 0.088 | squared tail removed: measured median 0.8403, 1-a^8 median 0.9282
+0.9-0.99    n=189 measured c16/ring median 1.1798 mean 1.2181 | a^-4 median 1.1568 mean 1.2017 | heads above a^-4: 0.640 | squared tail removed: measured median 0.2816, 1-a^8 median 0.2527
+0.99-0.999  n=110 measured c16/ring median 1.0249 mean 1.0286 | a^-4 median 1.0120 mean 1.0156 | heads above a^-4: 0.900 | squared tail removed: measured median 0.0480, 1-a^8 median 0.0236
+>=0.999     n=197 measured c16/ring median 1.0021 mean 1.0032 | a^-4 median 1.0012 mean 1.0015 | heads above a^-4: 0.822 | squared tail removed: measured median 0.0042, 1-a^8 median 0.0024
