@@ -74,3 +74,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
   `track` (one track got an empty pid), so watch.py never woke the PI on their answers; the PI found them by polling. Form
   from now: `source scripts/kit.sh; P=$(spawn <dir>/x.log <dir>/x.log bash -c "source scripts/kit.sh; cx <dir> <out.md> <log.jsonl>"); track "<E>/<name>" "<out.md>" "$P"`.
 - Use trackd for Codex calls the next step does not wait on (lit readers, proof reviews, notes); track for readings, decision reviews, the second gate (kit 34e6577).
+- Codex scout threads over 1.5M tokens refuse resume (cxmr): pre-gate attack / answer then need a fresh cxm on a packet (candidate + CHARTER + observations).
