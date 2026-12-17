@@ -1,0 +1,27 @@
+```result_reading
+shows:
+  - "observation | p76 단계 3 통과. DeepScaleR의 4K 이상 개발 trace 24행(326,610토큰, 15행이 16,384토큰 상한 도달)에서 4.45 bits/value인 세 계획의 전체 JSD는 H7 7.42e-3 > DB7 6.24e-3 > HG7 5.50e-3이었다. 같은 trace로 짝지은 H7−DB7은 +1.18e-3(보고 SE 0.14e-3, z=8.7, 24/24행에서 양수), HG7−DB7은 −0.75e-3(z=−6.5, 환산 SE 약 0.12e-3). 이 순서는 기존 MATH 개발 정확도 H7 37.9%, DB7 46.7%, HG7 53.5%와 일치한다. 정확도는 120문항 × seeds 6–9의 이전 측정이며, 이 패킷에는 정확도 차이의 paired SE가 없다."
+  - "observation | p76의 같은 trace에서 H7−DB7 JSD는 0–2K −0.23e-3(z=−1.9)으로 차이가 확인되지 않았고, 2–8K +1.02e-3(z=5.9), 8–16K +1.81e-3(z=8.6)으로 후반부에서 H7이 나빴다. 8–16K의 HG7−DB7은 −0.17e-3(z=−1.1)으로 차이가 확인되지 않았다. p72 MATH 참조 생성에서도 H7−DB7은 0–512에서 −0.28e-3(95% CI [−0.32, −0.24]e-3), 8–16K에서 +2.27e-3([2.02, 2.54]e-3)였고, 후반 HG7−DB7 CI는 0을 포함했다. p72는 120문항 × seeds 6–8의 360행이며, 문항을 공유하는 seed를 행 단위로 재표집해 CI가 낙관적일 수 있다."
+  - "observation | 짧은 WikiText에서는 이전의 DB7/H7 역전이 유지됐다. p71의 stride-16 비교에서 DB7−H7 JSD는 +0.68e-3(z=6.0, 64창), p74의 PW replay·K3-on 비교에서도 +1.01e-3(짝지은 SE 0.19e-3, 32창)이었다. p71의 stride-128 H7−DB7은 z=−1.8로 차이가 확인되지 않았다. p71의 MATH 개발 생성에서는 오답의 94–96%가 상한에 도달했고, 계획별 상한 도달률은 H7 59.8%, DB7 50.8%, HG7 43.5%였다(120문항 × seeds 6–9, 비율의 SE 미보고)."
+  - "observation | p76 smoke 20셀(24 trace, trace 간 SE는 비용의 4–8%)에서 층 6/12/18의 head 5는 폭을 낮출 때 JSD가 커졌다(z=6.2–26.4). 층 0 head 5의 2비트와 3비트는 각각 1.54e-4와 1.61e-4(z=−1.3)로 차이가 확인되지 않았다. F32 자기 비교는 JSD 0이었고, cast-only JSD는 층 0에서 1.5e-5, 층 18에서 1.3e-8이었다(짝지은 SE 미보고). 2비트 768-head 격자는 보고 시점에 실행 중이었다. 평균 약 75초/셀로 2비트 전수는 약 16.4 GPU-h, 3/4/6비트 전수 추가는 약 48–49 GPU-h 추산이다."
+does_not_show:
+  - "긴 생성 위치가 순위 복원의 원인이다 | p74 K3-on과 p76 사이에 WikiText에서 DeepScaleR 참조 생성으로의 데이터 변경과 짧은 last512에서 4K 이상 trace의 전 구간 점수로의 길이·집계 변경이 함께 있었다. p76 내부의 위치별 결과는 후반 분리를 보여 준다. 후반에는 그 위치까지 살아남은 trace만 기여하므로 같은 trace에서 위치만 바꾼 인과 효과는 추정하지 않았다."
+  - "보지 않은 데이터에서도 새 head 선택기가 정확도를 개선한다 | 기존 개발 계획 세 개의 순서를 확인했다. 2비트 격자 완료, 3/4/6비트의 한계 이득, p69/p75와의 순위 상관, 새 DP 계획, 보류 MATH 정확도 및 cap-hit 비교는 미보고다. 층 0의 2→3비트 무차이는 2비트 비용만으로 해당 구간의 이득을 정할 수 없음을 보여 주는 한 사례다. 상위 head 선택이나 로그선형 보간의 성능은 미검증이다."
+  - "배포 동등성 또는 원본 모델 복원 | 모든 p76 JSD의 기준은 W4·K3·fp32 상태다. 원본 비양자화 시스템이나 Suite A0의 bf16 KV·fp32 상태 기준과 다르다. JSD는 공통 참조 토큰에서, 정확도는 각 계획이 샘플링한 생성에서 측정했다. p74의 합성 1-ulp 주입은 반올림 증폭 설명과 양립하지만 실제 모델의 압축 head replay 상대 Frob 오차 0.14–0.29를 없애거나 배포 경로의 일치를 입증하지 않았다."
+  - "공유 메모리 예산에서 최적 KV:상태 분할을 찾았다 | K3 고정의 상태 비교다. KV 비용과 상태 비용을 한 목적함수 단위로 환산하는 검증, 배치·길이별 packed peak memory, 최강 공개 기준선과의 동등 메모리 정확도, codec oracle 및 6,000 tok/s 검증이 없다. ZebraLogic, 장문 입력 HELMET/LBv2/RULER-hard, 다른 모델·길이, 일시정지된 dense D2에도 이 결론을 적용할 수 없다."
+  - "짧은 점수나 다른 cadence는 일반적으로 실패한다 | 개발 계획과 관측한 WikiText·replay 설정에서 DB7/H7 역전이 남았다. 다른 입력, 측정 방식 또는 배포 cadence를 배제하는 일반 명제는 도출하지 않았다."
+fixed_untested:
+  - {setting: "Qwen3.5-4B W4 AWQ와 K3 KV 고정, head별 상태 폭 및 GGA+PW 계열 경로", fixed_in: "p72 및 p76 brief와 결과", conclusion_rests_on_it: true}
+  - {setting: "fp32 연산, stride-16 teacher forcing과 chunk 경계 PW 처리, K3 fake quant. bf16 packed decode의 토큰별 갱신으로 점수 순서가 유지되는지 미검증이며 stride 32도 미비교", fixed_in: "p72 하네스를 재사용한 p76. p74는 부분 replay 진단", conclusion_rests_on_it: true}
+  - {setting: "W4·K3·fp32 상태 참조의 토큰, 한 번의 prompt prefill, top-128+rest JSD, 매 5번째 위치 채점. 위치 부표본 검사는 한 셀 수준", fixed_in: "p72의 참조 규약 및 p76 하네스", conclusion_rests_on_it: true}
+  - {setting: "4K 이상으로 선별한 DeepScaleR trace와 16,384토큰 상한. 짧게 종료한 trace를 포함할 때 순서가 유지되는지 미검증", fixed_in: "p76 단계 1", conclusion_rests_on_it: true}
+how_sure: "계획 사이의 짝지음은 동일한 개발 trace에서 이뤄졌다. p76은 96개 프롬프트 × 2 seeds로 생성한 192행 중 4K 이상인 185행에서 seed 76으로 24행을 뽑았다. 69% 상한 도달은 전체 192행에 해당한다. 선택된 행의 고유 문항 수와 seed 중복은 미보고이며, 보고 SE는 trace 간 변동이다. 기존 정확도도 개발 근거다. 보류 MATH-500 120문항은 채점 전이다. 패킷에서 원시 logits·trace, 문항 중복 제거 및 보류 문항의 사용 이력, 작업 로그·격자 완료 여부, packed codec 동등성은 독립적으로 검증할 수 없었다."
+answers_request: "narrower: 긴 생성에서 어디부터 계획 차이가 드러나는지(G-67)와 head 수준 측정 가능성(G-61)의 일부에 답한다. G-65의 상태 진단으로 K3를 고정했으므로 D-126의 'every plan = ONE joint KV x state plan' 및 'claim = one shared budget, best KV:state split moves with memory and output length'에는 답하지 않는다. D-126의 'no bench data in calibration'에 따라 유사 문항을 걸러낸 DeepScaleR를 썼다고 보고했다. D-126의 'proxy = JSD, 128-token chunked forward via real cache path, teacher = bf16 Qwen3.5-4B'보다 좁은 stride-16·W4/K3 조건이다. 후속 D-129는 'stride 1 (any length; use 16-32); cost from a 2-bit base (G-57); head groups in state costs / plans (G-62)'를 기각한다. p76은 stride 16, fp32 상태 기준, 개별 head를 사용했다. 상태 비교의 단위는 D-130에 따라 bits/value다. G-46의 수학적 비용 모델은 이 결과로 완성되지 않았다."
+next:
+  hypothesis: "긴 추론 후반의 2→4비트 한계 이득이 실제 혼합폭 계획에서도 같은 비용으로 폭을 옮길 head를 고르는 데 도움이 된다."
+  design: "2비트 격자 완료 후, 4.45 bits/value DB7에서 현재 폭이 2 또는 4인 head 중 층과 2비트 비용 순위를 고르게 덮는 최대 64개를 사전 지정한다. 24개 개발 trace에서 4비트 셀만 추가해 같은 fp32 상태 기준의 2→4 JSD 감소를 0–2K와 2K 이후에 각각 계산한다. 각 위치 구간이 제안하는 서로 다른 2↔4 교환으로 두 전체 계획을 만들고, 두 계획의 교환 수·코덱·정확한 상태 저장 바이트·K3를 일치시킨다. 전체 계획 점수로는 교환 효과만 확인하고, 선택을 동결한 뒤 보류 MATH에서 두 계획과 DB7을 같은 문항·seed로 비교한다. 주 지표는 문항 단위의 paired 정확도, 보조 지표는 16,384토큰 cap-hit이다. 추가 셀은 약 1.3 GPU-h 추산이며, 전체 계획과 잠금 후 채점 비용을 합쳐 잔여 약 5.1 GPU-h 안에서 판정 가능한지 먼저 확인한다."
+  strongest_alternative: "후반 JSD는 기존 전체 계획의 실패를 감지하지만, 단일 head의 폭 이득 순위는 다른 head도 양자화된 혼합폭 계획에서 실제 교환의 이득을 예측하지 못한다."
+  outcomes: "후반 기준 계획이 짧은 구간 기준 계획과 DB7 모두에 대해 사전 지정한 paired 정확도 기준을 통과하면, 측정에 근거해 폭 메뉴를 확장하고 다음 단계의 joint 평가로 간다 | 개발 전체 계획에서 예측한 교환 방향이 재현되지 않거나, 보류 비교에서 사전 기준을 통과하지 못하면 전체 계획 순위는 진단 근거로 남기고 그 점수로 head 폭을 고르는 경로를 중단한다."
+  stop_if: "두 위치 기준이 같은 교환을 골라 가설을 가를 수 없거나, 정확한 바이트 매칭 또는 잔여 예산 내 판정 가능한 보류 비교가 불가능하면 보류 문항을 열기 전에 중단한다. 3/6비트 전수 측정과 미측정 폭 보간에는 예산을 쓰지 않는다."
+derivation: "none | brief에 `Resolves:`로 지정된 가정이 없다. cak1의 특정 가정에 대한 판정은 할 수 없다."
+```
