@@ -43,7 +43,8 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Value gate | both, fresh calls, blind to each other (re-gates resume: `cxr` / `clr`) | Codex gpt-6.3-astra / medium; Claude Opus / medium | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
 | Prereg author | the model whose scout proposed the candidate; otherwise Codex for odd E numbers, Claude for even (step 2) | Codex gpt-6.2-sol / medium; Claude = the PI | the claim, gate lines, records | `experiments/E/prereg.md` (saved by the PI) |
 | Reviewer, fix check | the model that did not author the prereg, read-only | Codex: sol medium (`cxm`), fix check sol low (`cxl`); Claude: Sonnet (`cls`) | a review packet | `experiments/E/review_N.md`, `fixcheck_N.md` |
-| Result reader | `codex exec`, read-only, blind to the PI's notes ("Result reading") | gpt-6.3-astra / medium (`cx`) | the result, its brief, earlier probes, charter, directives | `process/readings/<E>-<pN>/reading.md` |
+| Result reader | `codex exec`, read-only, blind to the PI's notes ("Result reading"); its `next` is Codex's own proposal for the next step | gpt-6.2-sol / medium (`cxm`, resumed per experiment: `cxmr`) when it picks the next probe; gpt-6.3-astra / medium (`cx`, `cxr`) for a First test result or a result about to become a finding, candidate, method in use or digest line | the new results, their briefs, earlier probes, charter, directives | `process/readings/<E>-<pN>/reading.md` |
+| Design co-proposer | `codex exec`, read-only, blind to the PI's draft ("Theses and user directions", recipe 1) | gpt-6.2-sol / medium (`cxm`) | the user's request, charter, frontier, observations, attached results | `scouts/<date>-req-<x>/codex.md` |
 | Derivation author, proof reviewer | the model whose scout proposed it (PI / user: Codex), the other model reviews; read-only | Codex gpt-6.3-astra / medium (`cx`, revisions `cxr`); Claude Opus / medium (`cl`, `clr`) | a derivation packet ("Step 1: Derivation") | `process/derivations/<id>/derivation.md`, `review_N.md` |
 | Executor | `claude -p`, a fresh call per brief | three tiers (step 5); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium (`cx`) for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed at the same commit (other setting), other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
@@ -176,7 +177,7 @@ state).
 | Helper | What it runs |
 |---|---|
 | `cx` / `cxr` | Codex astra medium, read-only (gates, result readings, new-code audits): `cx <packet> <out.md> <log>`; `cxr` resumes a thread |
-| `cxm` / `cxmr` | Codex sol medium (scouts, prereg author, reviews, other audits, scout repairs) |
+| `cxm` / `cxmr` | Codex sol medium (scouts, design co-proposals, next-step readings, prereg author, reviews, other audits, scout repairs) |
 | `cxl` / `cxlr` | Codex sol low, no search (fix, launch and decision checks) |
 | `cxs` | Codex sol low with live search (literature and frontier readers) |
 | `cl` / `clr` | Claude Opus read-only (scouts, gates): `cl <packet> <out.md> <receipt.json>` |
@@ -260,7 +261,11 @@ state).
    - a stalled call or run -> confirm with one look at its last output lines, end it by its exact pid / job id, record
      it, and start the fix round or the retry with what it was doing;
    - a run gone without an end line -> `python3 scripts/watch.py --reconcile`;
-   - an idle lane -> the idle order (below).
+   - an idle lane -> the idle order (below);
+   - a result whose next step is not fixed in an earlier brief -> its Result reading starts now; starting a required
+     Codex call (reading, co-proposal, decision review) is handling the event in this wake, and the two-call target
+     never waives one. The step that depends on it waits for its answer (Codex returns in minutes; `ex` refuses a
+     later probe without a basis); the ready buffer and independent work fill the lanes meanwhile.
    - a RESEARCH.md Queue item (open user request or deliverable) with no progress for 6 h -> its next step now, before
      new work (a derivation, a design, a decision row naming its blocker); its line gets the new time.
 4. Act (below), update the records, re-arm the wait, end the turn. **Never end a wake unarmed**: with any gate, call,
@@ -283,7 +288,10 @@ in one call:
     external waits are recorded as such;
   - every `FOLLOW-UP` line `--lanes` prints (it names the case) is acted on by the step-1 rules: re-gate, apply,
     assign the check, or record why it stops;
-  - every `RESULT` line (an experiment's eta, `OVERDUE` or a missing eta: "Jobs" below).
+  - every `RESULT` line (an experiment's eta, `OVERDUE` or a missing eta: "Jobs" below);
+  - the `Codex in the choices` block: `PI ALONE` probe briefs, results with no reading, or batches with no Direction
+    -> the missing reading or review starts in this check, and the status summary says how many choices were made
+    alone and why.
 - **Directives**: `DIRECTIVES` (Active over 3 KB) -> `dtidy` (a background Sonnet call, "Directives" rules; the file
   is replaced only when `directives.py --check` finds every entry line). Next wake: read `process/tidy/check.txt` and
   the new Active, fix a wrong merge by hand; a failed check left the file unchanged: retry once, else merge by hand.
@@ -427,44 +435,52 @@ At every close and before choosing areas:
   outside test.
 
 ### Decision review
-Codex reviews what the PI chooses next; the PI still decides.
-- At four points only: choosing a batch's areas; choosing the next start for a free lane when more than one qualified
-  option exists; continuing a line after a HOLD / KILL or past the Portfolio follow-up limit; recording the scope of a
-  user direction.
-- Write `process/decisions_calls/<id>/decision.md`: the decision, 2-4 options (one of them the best option on another
-  goal or topic), each with the decision it would change, readiness and cost, and the Portfolio lines; **not** the
-  PI's choice. Copy CHARTER.md, process/frontier.md, RESEARCH.md, process/directives.md there,
-  `cp prompts/decision_review.md <dir>/PROMPT.md`, `cxl <dir> <dir>/review.md <dir>/review.jsonl` (effort low, no
-  search: the records are in the packet).
-- Compare with the PI's choice: same first -> go; different -> a decisions.jsonl row with both reasons, the PI
-  decides; a `violations` line is fixed or overridden with the quoted basis.
-- A free lane waits for the review at most 15 min: past that the PI starts its choice and reads the review before the
-  next decision.
-- Once a week (a Now line), count the disagreements and which side later results supported.
+Codex makes its own choice at the points where the direction is set, before it sees the PI's; the PI still decides.
+- **A batch's areas** (every batch; `scout_batch.sh` stops, exit 6, without it): Codex picks the areas itself from the
+  frontier, with no options given; `$B/areas.md` names its answer as `- Direction: process/decisions_calls/<id>`.
+- **Also**: the next start for a free lane when more than one qualified option exists and no reading's `next` covers
+  it; continuing a line after a HOLD / KILL or past the Portfolio follow-up limit; the scope of a user direction.
+- Write `process/decisions_calls/<id>/decision.md`: the decision and, except for areas, 2-4 options (one of them the
+  best option on another goal or topic), each with the decision it would change, readiness and cost, and the
+  Portfolio lines; **not** the PI's choice. Write your own choice in Now first. Copy CHARTER.md, process/frontier.md,
+  RESEARCH.md, process/directives.md there, `cp prompts/decision_review.md <dir>/PROMPT.md`, `cxl <dir>
+  <dir>/review.md <dir>/review.jsonl` (sol low, no search: the records are in the packet).
+- Compare its `own` choice and ranking with yours: the same -> go; different -> a decisions.jsonl row with both
+  reasons, the PI decides; a `violations` line is fixed or overridden with the quoted basis.
+- A free lane takes the ready buffer meanwhile; once a week (a Now line), count the disagreements and which side
+  later results supported.
 
 ### Result reading
-Codex reads an exploratory result before the PI uses it; the PI still decides.
-- When: a First test result, and a probe result about to be used outside a review (to choose or fix a setting, drop
-  an option, start the next design on it, or write a `finding`, candidate, "method in use" or digest line). A fact
-  probe for a review goes to the reviewer instead; results that arrive together go in one call; scored experiments
-  have their audit. Model: astra (`cx`).
-- Packet (blind: never RESEARCH.md, the PI's notes, findings.md):
+Codex reads every exploratory result blind and proposes the next step itself; the PI writes its own, compares, decides.
+- **When**: every First test or probe result before it moves the plan: before the next probe, design, setting choice
+  or drop that rests on it, and before a `finding`, candidate, "method in use" or digest line. Not needed: a fact a
+  review uses (the reviewer reads it), the next step an earlier brief fixed before the result came (`Basis:
+  committed`), a retry of a failed call. Every result of the experiment since its last reading goes in one call.
+- **Model** (cost): sol medium for a reading that picks the next probe step; astra for a First test result or a result
+  about to become a finding, candidate, method in use or digest line (an earlier sol reading is then re-read by astra
+  only if that use follows).
+- **Packet** (blind: never RESEARCH.md, the PI's notes, findings.md). The first reading of an experiment:
 ```
 R=process/readings/<E>-<pN>; mkdir -p $R/results $R/briefs $R/earlier
 cp $D/results/probes/pN.md $R/results/; cp $D/calls/exec_pN.PROMPT.md $R/briefs/; cp $D/results/probes/p<earlier>.md $R/earlier/
 cp CHARTER.md $R/; python3 scripts/directives.py pi > $R/directives.md
 cp prompts/result_reading.md $R/PROMPT.md; source scripts/kit.sh
-cx "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading" "$PWD/$R/reading.md"
+cxm "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading" "$PWD/$R/reading.md"   # astra: cx
 ```
-- While it runs, write your own reading in Now (`reading <E>-<pN>: shows ... / next ...`); then compare:
+  A later reading of the same experiment resumes that thread with only the new files: `R2=process/readings/<E>-<pK>`,
+  `mkdir -p $R/new_<pK>/results $R/new_<pK>/briefs`, copy the new results and briefs there and `cp
+  prompts/result_reading.md $R/new_<pK>/PROMPT.md`, then `cxmr "$PWD/$R" "$PWD/$R2/reading.md" "$PWD/$R2/reading.jsonl"
+  "$PWD/<last reading.jsonl of the thread>" new_<pK>/PROMPT.md` (astra: `cxr`); a thread the resume refuses (over
+  1.5M tokens) starts fresh with the earlier readings in `earlier/`.
+- **While it runs**, write your own reading and next step in Now (`reading <E>-<pN>: shows ... / next ...`); then
+  compare:
   - each `fixed_untested` item the conclusion rests on, each confounded comparison and each component result read as
     a joint one is tested in the next design or kept there as a named premise with its reason;
   - `answers_request: narrower`: the next design answers the user's question, or Now says why the narrower step
     comes first;
-  - a different `shows` or `next` -> a decisions.jsonl row with both readings and the one you act on.
-- A finding, candidate or "method in use" line cites its reading (`process/readings/<id>`).
-- The next dependent design waits for it at most 15 min; independent work goes on, and so does the next probe of a
-  `Plan:` or grid a brief already named (started in the same message as the reading).
+  - a different `shows` or `next` -> a decisions.jsonl row with both readings and the one you act on, and why.
+- The next probe brief names it (`Basis: reading process/readings/<id>`, "Step 3: Probe"); a finding, candidate or
+  "method in use" line cites it.
 
 ## One idea, end to end
 
@@ -496,12 +512,22 @@ Theses say what every adopted claim must move; user directions change them and t
     | a literature survey | readers, filed and merged (recipe 2 below) |
     | a new goal or criterion | what it changes (theses, baselines, what counts) |
 
-    1. **Gap, method, model or status**: the current gap -> hypothesis -> design (equation or algorithm, the principle
-       it follows from, its assumptions, the prediction that differs from the strongest alternative) or the one named
-       obstacle; for status, the result so far and what remains. Then a Queue item `R: <goal_sources id> <words>` with
-       its completion condition (the design delivered; a test result only when the user asked for one). A worked
-       design goes to the gate as a PI candidate ("PI leads and candidates"); a batch follows only for ideas still
-       missing ("When to run a batch"); never a notes file or a project-made script.
+    1. **Gap, method, model or status**: status is answered from the records (the result so far, what remains). A gap,
+       method or model is proposed by both models, blind to each other, in the same turn:
+       - Codex: `B=$(mktemp -d scouts/$(date +%y%m%d-%H%M)-req-XXXX)`; `$B/pk/request.md` = the request verbatim
+         plus the facts it rests on (measured results with scope, the decision it serves); CHARTER.md,
+         process/frontier.md, process/observations.md, `directives.py all`, the named result files;
+         `cp prompts/design_proposal.md $B/pk/PROMPT.md`; `cxm "$PWD/$B/pk" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl"
+         & track "$B/codex" "$PWD/$B/codex.md"`.
+       - The PI, meanwhile and before reading codex.md: the current gap -> hypothesis -> design (equation or
+         algorithm, the principle it follows from, its assumptions, the prediction that differs from the strongest
+         alternative) or the one named obstacle, as `$B/pi.md` (a `## <source>` section with the gaps fields).
+       - Reply to the user that turn with your draft and that Codex's is coming; when it ends, `candidates.py $B --add
+         $B/pi.md` and the value gate on both ("Value gate"); the next reply compares the two and the gates' verdicts.
+       Then a Queue item `R: <goal_sources id> <words>` with its completion condition (the design delivered; a test
+       result only when the user asked for one). A request to derive goes to "Step 1: Derivation" instead (Codex
+       authors); a batch follows only for ideas still missing ("When to run a batch"); never a notes file or a
+       project-made script.
     2. **Survey**: every reader's PROMPT ends with the literature_reader.md searches-block instruction; `literature.py
        add` files each answer; the merged result (papers, equations, numbers, gaps, disagreements) goes to
        `knowledge/surveys/<date>-<topic>.md` with a link from its process/goal_sources.md entry; the frontier rows it
@@ -934,9 +960,12 @@ tests, exploratory probes).
   compares settings, methods or components carries the `Contrast:` and `Reference:` lines (templates/prereg.md) and
   runs every arm of the comparison in that one call.
 - **One call carries every open fact** of the experiment. A later probe of it adds `Already measured: <earlier probe
-  files, what each answered, the fact they leave open>` (a re-run says why the earlier one did not answer); from the
-  fifth on, also `Plan: <the facts still open, all in this call, what each answer changes>` and the experiment's
-  Result reading exist (`ex` checks both). No cap: a needed fact is always measured.
+  files, what each answered, the fact they leave open>` (a re-run says why the earlier one did not answer) and its
+  basis: `Basis: reading <process/readings/id>` (a Codex reading of every result since the last, "Result reading"),
+  `committed <exec_pK.PROMPT.md>` (an earlier brief that fixed this step and its trigger before the result came),
+  `review <file>` or `retry <exec_pK.PROMPT.md>`; from the fifth on also `Plan: <the facts still open, all in this
+  call, what each answer changes>`. `ex` checks that each named file exists (briefs from 12-17 21:00 on). No cap: a
+  needed fact is always measured.
 - The executor builds it on the family harness, screens every arm first and keeps what later probes reuse
   (prompts/executor.md "Probe call").
 - It writes `results/probes/pN.md` (no file = the probe failed); its Result reading comes before the result moves

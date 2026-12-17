@@ -13,6 +13,7 @@
 # files every searches block with literature.py add (searches / refs / map.jsonl), marks a failed seat <seat>.FAILED
 # and a seat with no gap <seat>.EMPTY. It stops (exit 5) when the last two batches on the same areas adopted nothing and
 # $B/areas.md has no `- New fact:` line; the dispositions of the last two go to stage 2 (scripts/candidates.py --prior).
+# It stops (exit 6) when $B/areas.md names no `- Direction:` decision review with an answer (not for CODEX_ONLY).
 set -u
 B=${1:?batch dir}; A=${2:?areas}
 cd "$(dirname "$0")/.." 2>/dev/null && [ -f scripts/kit.sh ] || { echo "run from a project with scripts/kit.sh" >&2; exit 2; }
@@ -39,6 +40,15 @@ if [ "${n:-0}" -lt 5 ]; then
   exit 3
 fi
 [ "${n:-0}" -lt 10 ] && echo "WARN: only $n papers in the slice (< 10): consider a literature reader first" >> "$B/roles.txt"
+# the areas were chosen with Codex: `- Direction: process/decisions_calls/<id>` names its answer (12-17, user: the PI
+# chose areas alone; 54 batches, 1 decision review). A CODEX_ONLY co-proposal batch has the user's or the PI's own scope.
+if [ -z "${CODEX_ONLY:-}" ]; then
+  d=$(sed -n 's/^[[:space:]]*-[[:space:]]*Direction:[[:space:]]*\([^[:space:]]*\).*/\1/p' "$B/areas.md" 2>/dev/null | head -1)
+  if [ -z "$d" ] || [ ! -s "$d/review.md" ]; then
+    echo "STOP (direction first): $B/areas.md needs '- Direction: process/decisions_calls/<id>' whose review.md holds Codex's own choice of areas (PROCESS.md 'Decision review')" | tee "$B/batch.done"
+    exit 6
+  fi
+fi
 if [ ! -s "$B/observations.md" ]; then
   cp process/observations.md "$B/observations.md"
   echo "WARN: observations.md copied unordered (the PI did not prepare $B/observations.md)" >> "$B/roles.txt"

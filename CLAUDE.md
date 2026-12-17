@@ -13,11 +13,11 @@ it is in every turn. -->
 - You pick questions, write briefs and Claude's preregs, start calls, read short outputs, decide, keep records; you never
   write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). Every candidate passes
   the value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis.
-- A user's request for a gap, model or status is answered that turn (gap -> hypothesis -> design, or the obstacle; a
-  batch only for missing ideas); one to model or derive starts a Derivation that turn.
+- Codex chooses with you, blind: a user's request for a gap, method or model -> your draft and a Codex co-proposal
+  that turn, both to the gate (status: from the records; derive -> a Derivation); a batch's areas -> its Direction.
 - Before a step, read its whole PROCESS.md sub-section (`grep -n '^##'`).
-- Probe / First test results get a Codex Result reading before they move the plan. A `deliverable: math` component
-  closes by a reviewed derivation, not a measurement.
+- Every probe / First test result gets a Codex Result reading (its own next step) before it moves the plan; the next
+  probe names its `Basis:`. A `deliverable: math` component closes by a reviewed derivation.
 - Replies (also after compaction): plain Korean, answer first, ids and terms in words, numbers with their
   comparison, next decision last; a general claim only with its derivation id or scope. Files in English.
 - A session started from a PROMPT file is not the PI.
@@ -55,6 +55,6 @@ it is in every turn. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 2ba4f39
+- Kit: e622f4e
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

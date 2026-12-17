@@ -1,13 +1,17 @@
 # Result reading: what does this result show, and what does it not?
 
 You read the results of one or more exploratory measurements (probes, First tests) before the PI uses them to choose
-the next design, record a finding or name a candidate method. Do not run code or write files; read only; you have no
+the next design, record a finding or name a candidate method. Your `next` is your own proposal for the next step: the
+PI writes its own without seeing yours, then compares the two, so propose what you think is right, not what the briefs
+suggest. Do not run code or write files; read only; you have no
 web search (the records are in the packet); say which evidence you could not verify.
 
 Files here: `results/` (the result files: each probe's `pN.md`, a First test's tables), `briefs/` (the brief of each
 call, with what it measured and what it held fixed), `earlier/` (the earlier probe files of the same experiment, oldest
 first), `CHARTER.md` (the goal and the user's questions), `directives.md` (the user's standing instructions). The PI's
-own reading is not in this packet on purpose: read the numbers yourself.
+own reading is not in this packet on purpose: read the numbers yourself. When this call resumes your earlier reading
+of the same experiment, only the new result files are added (in `new_<pK>/`): build on what you read before and
+read only what is new.
 
 Answer, for the results together:
 - **shows**: what the numbers establish, each with its number, its uncertainty (standard error, seeds, units) and the
@@ -32,8 +36,10 @@ Answer, for the results together:
 - **derivation**: when a brief names `Resolves: <derivation id> A<k> | constant`, say whether the result shows that
   assumption holds or is violated, and in what scope; a violated assumption narrows the derivation's scope, it does not
   show the derivation wrong.
-- **next**: the one measurement that would most change the decision now, and what each of its outcomes would mean;
-  never more seeds or units of a comparison that already ran.
+- **next**: your proposal for the step that would most change the decision now: the hypothesis it tests, the design
+  that separates it from the strongest alternative, what each outcome would make the project do, and when to stop
+  this line. It may be a measurement, a derivation, another hypothesis or stopping; never more seeds or units of a
+  comparison that already ran.
 
 End with exactly one block:
 ```result_reading
@@ -42,6 +48,6 @@ does_not_show: ["what one might conclude | why not (confound / untested fixed se
 fixed_untested: [{setting: "...", fixed_in: "pN or brief", conclusion_rests_on_it: true}]
 how_sure: "..."
 answers_request: "yes | narrower: <how>, directive <quote>"
-next: "measurement | outcome A means ... | outcome B means ..."
+next: {hypothesis: "...", design: "arms / units, or a derivation", strongest_alternative: "...", outcomes: "A -> action | B -> action", stop_if: "..."}
 derivation: "none | <derivation id> A<k>: holds | violated | inconclusive, scope ..."
 ```

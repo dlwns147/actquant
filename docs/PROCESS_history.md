@@ -181,3 +181,12 @@ Evidence moved out of PROCESS.md, quoted as it was, under the section and paragr
   where the wake used 6 h; a valuable `deliverable: math` candidate matched Adopt before the Derivation row; Close
   counted no derivation as evidence while the knowledge schema did; prepared probes were said to stop at `ready` in
   report.md while the executor writes only pN.md.
+
+## 12-17 (Codex in the choices: work/1217-consult, Claude + Codex astra)
+### Result reading / Step 3: Probe (Basis) / Decision review (Direction) / recipe 1 co-proposal
+- "(12-15..17, four projects: 375 probe results, 75 Codex readings, 1 decision review, 54 scout batches; 3 of 23
+  preregs by Codex. actquant E-0128: p48-p75 chosen by the PI alone, said by the PI itself. Users asked six times in
+  three projects to work with Codex ('코덱스 걍 쓰라고', '클로드만 하나?', '코덱스만 검사 역할을 하는거임?'). When the
+  PI did call Codex on 12-17, the reading turned a one-arm accuracy step into a 2x2 and the literature reader found a
+  close prior method the PI did not know.)"
+- `ex` checked only that some reading of the experiment existed: one old reading passed every later probe.

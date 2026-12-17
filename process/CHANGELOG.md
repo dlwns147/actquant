@@ -166,3 +166,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-17 13:5x: kit 2f28db0 -> 67d3bb6 (Resume review; Now five required lines; directives only user instructions). RESEARCH.md rewritten with the five lines; D-129 gradient clause -> DEC-1217-d.
 - 2026-12-17 15:5x: kit 67d3bb6 -> b44160d (docs cleanup; PROCESS.md rewritten; prompts updated). CLAUDE.md hunk 2 applied by hand keeping site lines.
 - 12-17 18:5x kit b44160d -> 2ba4f39 (8122c34: audits wait when Codex at limit): PROCESS.md copied, CLAUDE.md line patched.
+- 12-17 20:4x kit 2ba4f39 -> e622f4e (5b0cbcb: Codex in the choices - readings per result with own next, Basis: line in later briefs, Codex co-proposal on user requests): PROCESS.md, prompts/{result_reading,decision_review,design_proposal}, scripts/{kit.sh,scout_batch.sh,hourly.py}, tests/test_kit.py copied, CLAUDE.md hunk patched.

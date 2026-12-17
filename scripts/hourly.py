@@ -106,6 +106,31 @@ def unscoped_general() -> list:
     return out
 
 
+def consult(hours: float = 24) -> str:
+    """Where Codex took part in the choices of the last <hours> (12-17, user: the PI chose most next steps alone; 375
+    probes, 1 decision review in three days): probe results, readings, later probe briefs by their Basis line, decision
+    reviews, batches with a Direction line, user-request co-proposals. Counts files; decides nothing."""
+    cut = time.time() - hours * 3600
+    new = lambda fs: [f for f in fs if f.stat().st_mtime >= cut]
+    res = new(Path("experiments").glob("E-*/results/probes/p*.md"))
+    briefs = [b for b in new(Path("experiments").glob("E-*/calls/exec_p*.PROMPT.md")) if b.name != "exec_p1.PROMPT.md"]
+    kinds = {"reading": 0, "committed": 0, "review": 0, "retry": 0, "none": 0}
+    for b in briefs:
+        m = re.search(r"^\W*Basis:\s*(reading|committed|review|retry)\b", b.read_text(errors="replace"), re.M)
+        kinds[m.group(1) if m else "none"] += 1
+    reads = new(Path("process/readings").glob("*/reading.md"))
+    reviews = new(Path("process/decisions_calls").glob("*/review.md"))
+    batches = [d for d in Path("scouts").glob("*") if d.is_dir() and d.stat().st_mtime >= cut and "-req-" not in d.name]
+    directed = [d for d in batches if re.search(r"(?m)^\s*-\s*Direction:", (d / "areas.md").read_text(errors="replace")
+                                               if (d / "areas.md").exists() else "")]
+    req = [d for d in Path("scouts").glob("*-req-*") if d.is_dir() and d.stat().st_mtime >= cut]
+    alone = kinds["none"]
+    return (f"probe results {len(res)}; Codex readings {len(reads)}; later probe briefs {len(briefs)} by basis: reading "
+            f"{kinds['reading']}, committed {kinds['committed']}, review {kinds['review']}, retry {kinds['retry']}, none "
+            f"{alone}\ndecision reviews {len(reviews)}; scout batches {len(batches)}, with a Direction {len(directed)}; "
+            f"user-request co-proposals {len(req)}" + (f"\nPI ALONE: {alone} probe briefs name no basis" if alone else ""))
+
+
 def resume_runs() -> str:
     """The last Resume hook runs for this project (12-17: most compactions of 3 projects showed no Resume): a fact for
     the PI, who after a compaction with no '# Resume' block above runs `bash hooks/session-start.sh .` itself."""
@@ -149,6 +174,8 @@ def main() -> int:
         print(f"=== UNSCOPED GENERAL ({len(ug)}): add `drv-n` or `scope: ...`, or write 'measured on ... only' "
               "(PROCESS.md 'General statements') ===")
         print("\n".join(ug[:MAXL]))
+    print("=== Codex in the choices, last 24 h (PROCESS.md 'Result reading', 'Decision review') ===")
+    print(consult())
     print("=== RESEARCH.md Now and Queue ===")
     print(section("RESEARCH.md", ("Now", "Queue")))
     return 0

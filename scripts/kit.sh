@@ -127,15 +127,61 @@ cxlr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'impo
 # at once; when the machine is busy the call waits for a slot in the background (its .err says so).
 # 12-16 (user: cut spend by call counts): 73 of 344 probes in 48 h were lettered re-runs and two experiments ran
 # 30-probe chains. A later probe of an experiment names what the earlier ones measured; from the fifth on it also
-# carries a Plan line and the experiment has a Result reading. Briefs written before PROBE_SINCE do not count.
+# carries a Plan line. Briefs written before PROBE_SINCE do not count.
+# 12-17 (user: the PI chose most next steps without Codex; actquant E-0128 p48-p75 alone): a later probe written after
+# BASIS_SINCE names its basis, and the file it names must exist (no judgment of the content):
+#   Basis: reading <process/readings/<id>>   its reading.md, newer than every probe result of the experiment
+#   Basis: committed <exec_pK.PROMPT.md>     an earlier brief of this experiment, written before the newest result
+#   Basis: review <file>  |  Basis: retry <exec_pK.PROMPT.md>   a review / fix check of E, or the failed call's brief
 PROBE_SINCE="2026-12-16 09:30 +0900"
+BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
+basis_check() { python3 - "$1" "$2" "$BASIS_SINCE" <<'PYEOF'
+import re, sys, time
+from datetime import datetime
+from pathlib import Path
+D, B, since = Path(sys.argv[1]), Path(sys.argv[2]), datetime.strptime(sys.argv[3], "%Y-%m-%d %H:%M %z").timestamp()
+if B.stat().st_mtime < since:
+    sys.exit(0)
+m = re.search(r"^\W*Basis:\s*(reading|committed|review|retry)\s+(\S+)", B.read_text(errors="replace"), re.M)
+why = ("add 'Basis: reading <process/readings/id> | committed <exec_pK.PROMPT.md> | review <file> | retry "
+       "<exec_pK.PROMPT.md>' (PROCESS.md 'Step 3: Probe': the next step comes from a Codex reading of the last results, "
+       "or was fixed before them)")
+if not m:
+    sys.exit(f"ex: probe {B.name} of {D.name} refused: no Basis line; {why}")
+kind, ref = m.groups()
+res = [f.stat().st_mtime for f in (D / "results" / "probes").glob("p*.md")]
+newest = max(res, default=0)
+def find(r):
+    for c in (Path(r), D / r, D / "calls" / r, D / "calls" / Path(r).name):
+        if c.exists():
+            return c
+if kind == "reading":
+    f = find(ref)
+    f = f / "reading.md" if f and f.is_dir() else f
+    if not f or not f.is_file() or f.stat().st_size == 0:
+        sys.exit(f"ex: probe {B.name} of {D.name} refused: Basis reading {ref} has no reading.md yet; {why}")
+    if f.stat().st_mtime < newest:
+        sys.exit(f"ex: probe {B.name} of {D.name} refused: a probe result is newer than reading {ref}: read it first "
+                 "(one reading for every result since the last)")
+elif kind in ("committed", "retry"):
+    f = find(ref)
+    if not f or f.resolve() == B.resolve():
+        sys.exit(f"ex: probe {B.name} of {D.name} refused: Basis {kind} {ref} not found in {D}/calls; {why}")
+    if kind == "committed" and f.stat().st_mtime > newest > 0:
+        sys.exit(f"ex: probe {B.name} of {D.name} refused: {ref} was written after the newest result: not committed before it")
+else:
+    if not find(ref):
+        sys.exit(f"ex: probe {B.name} of {D.name} refused: Basis review {ref} not found; {why}")
+PYEOF
+}
 probe_check() { local D=$1 B=$1/calls/exec_$2.PROMPT.md n
   [ -f "$B" ] || return 0
   n=$(find "$D/calls" -maxdepth 1 -name 'exec_p*.PROMPT.md' ! -name "exec_$2.PROMPT.md" -newermt "$PROBE_SINCE" 2>/dev/null | wc -l)
   if [ "$n" -ge 1 ] && ! grep -qE '^\W*Already measured:' "$B"; then
     echo "ex: probe $2 of ${D##*/} refused: an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>' (PROCESS.md 'Step 3: Probe')" >&2; return 1; fi
-  if [ "$n" -ge 4 ] && { ! grep -qE '^\W*Plan:' "$B" || ! ls -d "process/readings/${D##*/}-"* >/dev/null 2>&1; }; then
-    echo "ex: probe $2 of ${D##*/} refused: probe 5+ of one experiment needs its Result reading (process/readings/${D##*/}-*) and a 'Plan:' line (the facts still open, one call for all, what each answer changes)" >&2; return 1; fi
+  if [ "$n" -ge 4 ] && ! grep -qE '^\W*Plan:' "$B"; then
+    echo "ex: probe $2 of ${D##*/} refused: probe 5+ of one experiment needs a 'Plan:' line (the facts still open, one call for all, what each answer changes)" >&2; return 1; fi
+  if [ "$n" -ge 1 ]; then basis_check "$D" "$B" || return 1; fi
   return 0; }
 ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   [ "$M" = haiku ] && M=sonnet && X=low          # no-code calls: Sonnet at low effort (user 12-12: not Haiku)

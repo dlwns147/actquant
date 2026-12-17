@@ -145,3 +145,25 @@ and the damage then grows cleanly as bits shrink for every head tested. The full
 the bit plans built from it are then checked on math accuracy. Scope: measured on WikiText windows, 4 heads in the
 smoke; the full grid decides.
 - Lesson recorded (process/memory.md): check the reference, a no-op cell, monotonicity and speed before any grid.
+
+## Digest 2026-12-17 20:4x (for a reader outside the project)
+Setting: a 4B hybrid model (attention layers plus recurrent "state" layers) with 4-bit weights and 3-bit attention cache;
+we choose how many bits each of the 768 recurrent-state heads gets, under a fixed memory budget, and judge by accuracy on
+math problems that need long written solutions (up to 16,384 tokens).
+- Why our own per-head damage scores lost (37.9% vs 46.7% for a gradient-based plan at 4.45 bits per stored value): the
+  failed answers are almost all solutions that never finish (94-96% of wrong answers run to the length cap). Our scores
+  were measured on short Wikipedia-style text, looking at 512 tokens; there, every variant we tried (finer re-rounding,
+  the deployed state codec with its recent-update queue, attention cache on or off) still ranks the plans in the wrong
+  order.
+- Measured on long math solutions instead (same plans, solutions written by the unquantized model fed back token by
+  token), the damage ranks the three plans exactly as their accuracy does, and our plan only falls behind after about
+  2,000 tokens, with the gap still growing at 16,000. Short-window measurements cannot see this.
+- The plan that won (53.5%) gave more bits to layers 10-17; copying only those layers into our plan raised it to 55.8%.
+  Those layers look cheap when measured with the attention cache unquantized, because the cache's own noise hides the
+  damage of early layers but not of later ones.
+- Two measurement flaws found and fixed: the state codec's recent-update queue never ran in our measurements, and the
+  attention cache was off while deployment runs it at 3 bits. Rule adopted: before any measurement grid, check step by
+  step that the measured path matches the deployed one.
+- Next: price every head on long reasoning solutions of non-benchmark prompts, build the plan, test on math problems
+  never used for any choice. Nearest published idea: allocating bits by how long a head's errors persist (STEPQuant,
+  2026). Scope: one model, one budget pair, development items; nothing adopted yet.
