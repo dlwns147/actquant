@@ -1,0 +1,19 @@
+n windows s16 32
+w2: ratio of sums s16/s128 1.75 [1.64,1.94]  median per-head 2.40  IQR 1.64-5.28  heads ratio>1 47/48  Spearman(s16,s128) over heads 0.962  sum e-6 s16 9345.8 s128 5335.6
+w3: ratio of sums s16/s128 1.73 [1.58,1.94]  median per-head 2.04  IQR 1.47-4.14  heads ratio>1 48/48  Spearman(s16,s128) over heads 0.949  sum e-6 s16 4151.4 s128 2396.7
+w4: ratio of sums s16/s128 2.23 [1.93,2.72]  median per-head 3.93  IQR 1.92-7.18  heads ratio>1 48/48  Spearman(s16,s128) over heads 0.953  sum e-6 s16 1795.9 s128 805.8
+w8: ratio of sums s16/s128 6.60 [3.28,8.95]  median per-head 5.98  IQR 4.82-7.43  heads ratio>1 48/48  Spearman(s16,s128) over heads 0.981  sum e-6 s16 36.8 s128 5.6
+Spearman all 192 cells 0.9790762417600305
+layers 0-5 ratio sums by width: [1.51, 1.79, 2.31, 6.53]
+layers 6-11 ratio sums by width: [1.69, 1.5, 1.88, 7.62]
+layers 12-17 ratio sums by width: [2.83, 1.87, 2.41, 4.38]
+layers 18-23 ratio sums by width: [2.58, 1.71, 2.35, 5.67]
+Spearman of (c2-c4) s16 vs s128 0.9526704298740772
+monotone s16 (c2>=c3>=c4>=c8): 46 /48; s128: 45
+s128 32-win vs 64-win sums 8543.698936025849 10319.65070502896
+H7: unit-sum 1.686e-3 | whole s128 1.296e-3 (sum/whole 1.30) | whole s16 4.933e-3 (s16/s128 3.81)
+DB7: unit-sum 2.795e-3 | whole s128 1.422e-3 (sum/whole 1.96) | whole s16 5.613e-3 (s16/s128 3.95)
+HG7: unit-sum 2.581e-3 | whole s128 1.253e-3 (sum/whole 2.06) | whole s16 4.126e-3 (s16/s128 3.29)
+H9: unit-sum 0.212e-3 | whole s128 0.123e-3 (sum/whole 1.73) | whole s16 0.658e-3 (s16/s128 5.37)
+DB9: unit-sum 0.270e-3 | whole s128 0.111e-3 (sum/whole 2.42) | whole s16 0.725e-3 (s16/s128 6.51)
+HG9: unit-sum 0.383e-3 | whole s128 0.191e-3 (sum/whole 2.01) | whole s16 0.895e-3 (s16/s128 4.69)

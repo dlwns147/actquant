@@ -1131,3 +1131,20 @@ Calls: 12-17 p69: gs15 jobs p69t_A16/A32/A432 (teachers), p69s_A16/A32/A432 (smo
 - joint DP(알파 없음) 플랜 측정 peak 72.0 / 82.18 / 93.10 MB: P70J72/82/93, 상태 8.02 / 9.08 / 9.75 MB (C: 10.30 / 10.22 / 12.03), KV 폭이 C와 2 / 1 / 2 단위 다름. differs: 비용 출처·상태 해상도(head vs 그룹)·상태 바이트(묶음); same: DP, ledger, 메뉴, peak.
 - 정확도 P70J72/82/93 × seed 6-9, 10-13: gs15 `code/p70wait.sh`로 6 job 시작, eta 23:30 KST (미검증). 결과 없음 — 비교(C72/C82/C93, JG72/DG82/D93)는 결과 후. 상세 `results/probes/p70.md`.
 Calls: 12-17 p70: wrote code/p70/*, ana_p70.py, mkp70.py, p70wait.sh; gs15 jobs p70smoke / p70grid / p70add (GPU 5, 7), p70acc (6 accuracy jobs queued); jobs.jsonl lines.
+
+## p71 (12-17) — 4.45 bits/value에서 head 비용 계획(H7)이 실패한 이유 (진단 완료)
+- 답: 단일 원인 아님. **H-d 대리지표 실패가 가장 강함**: s128 전체 JSD에서 H7≈HG7(z 1.2)인데 MATH 37.9 대 53.5; 오답의 94–96 %는 16384 토큰 상한 도달(H7 0.598 / DB7 0.508 / HG7 0.435), 정확한 루프 아님(반복 16-gram 0.13 대 정상 0.07).
+- H-a 반박(폭 히스토그램·층 평균 비슷, H7=2 & DB7≥4 head 1개). H-b: 비용비 s16/s128 w2 1.75, w3 1.73, w4 2.23, w8 6.60 — 폭이 낮을수록 커지지 않음, head 순위 Spearman 0.95–0.98 → 단위 순위 불변; 전체 계획 s16에서 H7−HG7 z 10.8(정확도와 같은 방향)이나 DB7>H7 JSD인데 정확도는 DB7>H7(반대) = 열림. H-c: 단위 합/전체 JSD 1.30(H7) vs 1.96–2.06(DB7/HG7) → 합은 계획마다 다르게 어긋남(부분 지지).
+- head 수준 수정 후보: 전체 계획 JSD(s16) 재확인, 상한 도달률 같은 장기 디코드 지표 추가, 배포 케이던스 단위 비용(순위 불변이라 단독 효과 작음). 그룹 재조정 근거 없음. 상세 `results/probes/p71.md`.
+- status: done
+Calls: 12-17 p71: gs15 job p71chain (GPU 1) + PI helper (GPU 0); code/p71/*, ana_p71{a,b,d,d2}.py.
+
+## p74 (12-17) — status: smoke_partial, grid not run
+State-equality check (replay chunk 16 vs token-by-token deployed path) FAILS on compressed heads (Frob rel 0.14-0.29 by layer at later chunk boundaries, growing with time; uncompressed heads exactly equal; first boundary ~0). Cause (replay bug vs rounding chaos) undetermined. Cell smoke failed on A0+PLAN mix in p74f.sh. No cost/plan/accuracy numbers yet. Details: results/probes/p74.md. Used ~0.2 GPU-h.
+
+## p73 (12-17) — 왜 HG7이 이기는가: 층 10–17이 이득, 원인 요인은 K3 KV 켬 (done)
+- 답: **HG7의 이득은 층 10–17에서 온다.** H7에 층 10–17만 HG7 폭 → MATH p12 dev(K3, seeds 6–9, 4.45 bits) 55.8 % (H7 37.9, HG7 53.5; 쌍체 +17.9 ± 2.2 / +2.3 ± 2.0). 층 0만 HG7 → 32.5 % (H7 −5.4 ± 2.2). 
+- 요인(단일 head, fp32, 4 head × 4 밴드, 32 창): stride 16 = 비용 1.6–3.1배 균일, 밴드 패턴 **같음**(12–17/0–5 상대비 w2 1.37, w3 1.07, w4 0.77). **K3 KV 켬 = 다름**: 층 0–11 ×0.15–0.30(w2,w3), 12–23 ×0.9–1.5 → 상대비 4.7 / 10.0. 둘 다 = 3.3–3.7. 즉 p69 head 비용이 층 12–17을 싸게 본 원인은 KV 꺼짐.
+- 수정안: head 비용 × (밴드, 폭) 비율(s16+K3)로 DP → HK7/HK9: 밴드 평균 폭은 HG7 방향이나 head 수준 일치 40 %; 정확도 미실행(예산·근거 부족). 한계: 밴드당 4 head, B 1 시드 세트.
+- status: done. 상세 `results/probes/p73.md`.
+Calls: 12-17 p73: gs15 GPU 2/4 accuracy P73HX1017/P73HX0, GPU 7 smoke + KV-on cells; code/p73/*; plans p73/conv.

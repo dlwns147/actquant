@@ -31,3 +31,9 @@ Then do steps 1-5 of your own "Next steps". New context from p71 (results/probes
 16,384-token cap hits (wandering, not exact loops); cap rate H7 0.598 > DB7 0.508 > HG7 0.435 matches the accuracy order;
 WikiText stride-16 whole JSD orders HG7 4.13 < H7 4.93 < DB7 5.61 (e-3) - DB7/H7 reversed. So the whole-plan check in
 task 3 must say whether the replay path fixes the DB7/H7 order.
+
+## Continuation 2 (PI, 12-17 19:4x)
+Do your Next steps 1-2 (1-chunk injection compare to separate a replay bug from rounding chaos; A0 in its own process;
+cell smoke with wall-clock). New: p73 found the deployed K3 KV must be ON when pricing state (layers 0-11 costs shrink with
+KV on). When the replay path passes, the whole-plan check (task 3) runs with K3 on (code/p73/strided128_p73.py shows the KV
+install) as well as off. Background waits are rejected by the hook: poll with short foreground checks instead. Commit.

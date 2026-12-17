@@ -1,1 +1,25 @@
 [chain69 1797485843] start
+[chain69 1797494313] grid done
+[chain69 1797494554] group cells done
+[chain69 1797494559] pulled 3864 json
+[chain69 1797494568] analysis done
+[chain69 1797494575] dp done
+p69/conv/plan_H7.pt
+p69/conv/plan_H9p09.pt
+p69/conv/plan_HG7.pt
+p69/conv/plan_HG9p09.pt
+P69H7|J|K3 H7 /SSD/actquant_rloop/E-0128/p69/conv/plan_H7.pt 6998368 -|6,7,8,9
+P69H9|J|K3 H9p09 /SSD/actquant_rloop/E-0128/p69/conv/plan_H9p09.pt 9088096 -|6,7,8,9
+P69H7s10|J|K3 H7 /SSD/actquant_rloop/E-0128/p69/conv/plan_H7.pt 6998368 -|10,11,12,13
+P69H9s10|J|K3 H9p09 /SSD/actquant_rloop/E-0128/p69/conv/plan_H9p09.pt 9088096 -|10,11,12,13
+P69HG7|J|K3 HG7 /SSD/actquant_rloop/E-0128/p69/conv/plan_HG7.pt 6998368 -|6,7,8,9
+P69HG9|J|K3 HG9p09 /SSD/actquant_rloop/E-0128/p69/conv/plan_HG9p09.pt 9088096 -|6,7,8,9
+P69HG7s10|J|K3 HG7 /SSD/actquant_rloop/E-0128/p69/conv/plan_HG7.pt 6998368 -|10,11,12,13
+P69HG9s10|J|K3 HG9p09 /SSD/actquant_rloop/E-0128/p69/conv/plan_HG9p09.pt 9088096 -|10,11,12,13
+launched gpu 0 P69H7 P69HG7s10
+launched gpu 1 P69H9 P69HG9s10
+launched gpu 2 P69H7s10
+launched gpu 4 P69H9s10
+launched gpu 5 P69HG7
+launched gpu 7 P69HG9
+[chain69 1797494578] accuracy launched; chain end
