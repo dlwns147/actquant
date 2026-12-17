@@ -1,0 +1,84 @@
+p76 scored-position mask: 3277 of 16384 (every 5.0th); p72 all positions
+
+## Q1a plan order (mean JSD x1e-3; z = paired per-trace diff / SE), first-L tokens
+
+### p72 MATH 360
+| L | H7 | DB7 | HG7 | H7-DB7 z | DB7-HG7 z | H7-HG7 z | order H7>DB7>HG7 at z>2 |
+|---|---|---|---|---|---|---|---|
+| 512 | 2.20 | 2.47 | 1.41 | -13.5 | +36.1 | +40.1 | no |
+| 1024 | 2.97 | 3.19 | 1.96 | -10.0 | +41.6 | +50.1 | no |
+| 2048 | 4.03 | 3.95 | 2.76 | +2.9 | +38.8 | +63.2 | yes |
+| 3072 | 4.59 | 4.27 | 3.21 | +10.1 | +34.0 | +65.8 | yes |
+| 4096 | 4.96 | 4.45 | 3.49 | +14.8 | +30.4 | +66.2 | yes |
+| 6144 | 5.37 | 4.64 | 3.81 | +19.8 | +26.6 | +63.5 | yes |
+| 8192 | 5.62 | 4.75 | 4.00 | +22.1 | +24.4 | +61.3 | yes |
+| 16384 | 5.93 | 4.83 | 4.25 | +24.7 | +20.6 | +56.2 | yes |
+
+### p76 DeepScaleR 24
+| L | H7 | DB7 | HG7 | H7-DB7 z | DB7-HG7 z | H7-HG7 z | order H7>DB7>HG7 at z>2 |
+|---|---|---|---|---|---|---|---|
+| 512 | 2.61 | 3.15 | 1.72 | -3.5 | +7.1 | +8.1 | no |
+| 1024 | 3.62 | 3.92 | 2.42 | -2.7 | +10.7 | +10.6 | no |
+| 2048 | 4.65 | 4.88 | 3.27 | -1.9 | +13.5 | +11.9 | no |
+| 3072 | 5.21 | 5.19 | 3.65 | +0.2 | +11.6 | +13.5 | no |
+| 4096 | 5.61 | 5.37 | 3.95 | +2.1 | +10.6 | +14.5 | yes |
+| 6144 | 6.24 | 5.76 | 4.46 | +3.6 | +9.3 | +15.9 | yes |
+| 8192 | 6.55 | 5.87 | 4.72 | +4.9 | +8.8 | +16.8 | yes |
+| 16384 | 7.42 | 6.24 | 5.50 | +8.7 | +6.5 | +17.4 | yes |
+
+## Q1b head costs: 88 of 192 single-head w2 cells exist (layers 0-5, grid stopped), 24 traces
+| L | Spearman vs 16K (87 heads) | bootstrap SE (traces) | Spearman top-30 heads by 16K cost |
+|---|---|---|---|
+| 512 | 0.955 | 0.005 | 0.647 |
+| 1024 | 0.973 | 0.004 | 0.727 |
+| 2048 | 0.985 | 0.002 | 0.796 |
+| 3072 | 0.992 | 0.001 | 0.870 |
+| 4096 | 0.994 | 0.001 | 0.897 |
+| 6144 | 0.997 | 0.001 | 0.937 |
+| 8192 | 0.999 | 0.000 | 0.974 |
+| 16384 | 1.000 | 0.000 | 1.000 |
+
+noise floor: 12 vs 12 trace split at 16K Spearman 0.993 (sd 0.003)
+
+## Q2 trace subsample at L=4096 (p76 24-trace set; 300 draws w/o replacement; head rho vs full 24 x 16K)
+| k traces | P(plan z>2 both pairs) p76 | median z H7-DB7 | median z DB7-HG7 | head rho median (5-95%) | P(rho>=0.9) |
+|---|---|---|---|---|---|
+| 4 | 0.20 | +1.1 | +4.2 | 0.987 (0.979-0.992) | 1.00 |
+| 8 | 0.19 | +1.3 | +5.9 | 0.991 (0.987-0.993) | 1.00 |
+| 12 | 0.28 | +1.5 | +7.4 | 0.993 (0.990-0.994) | 1.00 |
+| 16 | 0.29 | +1.7 | +8.5 | 0.993 (0.992-0.995) | 1.00 |
+| 24 | 1.00 | +2.1 | +10.6 | 0.994 (0.994-0.994) | 1.00 |
+
+(p72 MATH, 360 traces, same subsampling, L=4096; plan order only)
+| k | P(z>2 both) |
+|---|---|
+| 4 | 0.35 |
+| 8 | 0.59 |
+| 12 | 0.83 |
+| 16 | 0.92 |
+| 24 | 0.98 |
+| 48 | 1.00 |
+
+## Q3 head memory length (gate-only, 1/(-log decay) at a_t=0), all 768 heads
+- share of heads with memory > 512: 0.180; among the 88 measured heads: 0.273
+- share of heads with memory > 1024: 0.083; among the 88 measured heads: 0.114
+- share of heads with memory > 2048: 0.020; among the 88 measured heads: 0.045
+- share of heads with memory > 4096: 0.007; among the 88 measured heads: 0.023
+- share of heads with memory > 8192: 0.001; among the 88 measured heads: 0.011
+- share of heads with memory > 16384: 0.000; among the 88 measured heads: 0.000
+
+rank change L=512 -> 16K (rank 0 = costliest); Spearman(|rank change|, log memory) = -0.030
+| head (gdn layer,idx) | rank@512 | rank@16K | cost@512 e-6 | cost@16K e-6 | memory steps |
+|---|---|---|---|---|---|
+| (0,5) | 41 | 6 | 11.9 | 161.5 | 8772 |
+| (1,9) | 20 | 4 | 26.0 | 176.4 | 5527 |
+| (3,5) | 15 | 31 | 31.1 | 90.0 | 1377 |
+| (1,14) | 31 | 17 | 19.1 | 121.0 | 1189 |
+| (1,8) | 81 | 68 | 1.1 | 31.8 | 1 |
+| (3,12) | 6 | 18 | 43.1 | 119.6 | 954 |
+| (2,11) | 48 | 36 | 7.8 | 78.5 | 2 |
+| (0,13) | 78 | 66 | 1.2 | 31.9 | 1 |
+| (4,7) | 66 | 78 | 1.8 | 24.8 | 2 |
+| (1,12) | 75 | 64 | 1.3 | 32.9 | 1 |
+
+Spearman(cost@16K, log memory) over measured heads = 0.867; Spearman(cost@512, log memory) = 0.859
