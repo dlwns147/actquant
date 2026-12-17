@@ -32,3 +32,12 @@ always >= 0 and its SE is set by the head's own effect (this is cak1's unit cost
 point). Report its fraction above 2 SE, its Spearman with the difference-gains, with p66 regression effects and p65 group
 costs, and it at 2048 vs 8192 tokens. If the direct arm is above 2 SE for most heads, say so first: it becomes the
 single-head cost for the next head DP (accuracy vs P52DB7 / P52DB9).
+
+## Continuation (PI, 12-17 11:2x)
+Your launch has no direct-divergence arm (see "Addition" above; user G-54). Do not edit the running workers' files. Add it
+as separate steps that run on gs15 GPUs 5/7 after (or between) the current shards, or on the idle Slurm RTXPro6000 /
+A100-H200 pools if the harness runs there: per window, the base B2 output and each cell's output in the SAME forward
+setup, scored as JSD(B2, cell) and KL per token (no teacher). Cheapest route first: if the cells' per-token data cannot
+give it, rerun base + cells keeping the base's full (or top-k=64 + tail mass) probabilities per token for 2048 windows
+(the p64 set: 128 x 2048, stride 128) and for L8k. Smoke one cell and report the direct value / SE for it before the
+full run. Append jobs lines with eta. End after launching.

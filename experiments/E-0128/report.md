@@ -1096,3 +1096,12 @@ Calls: 12-17 p66 call 1: smoke, launched 3 workers (gs15 GPU 0/2/4), wrote analy
 
 ## p66 (12-17) — 무작위 64-head 번들 회귀 head 상태 비용
 CV R² 0.56/0.49/0.53 (w3/4/8), head 효과 2 SE 미만 75/72/70 % (p64 단일 84–89 %), 보류 가법 기울기 1.00–1.07. Spearman(p64 단일) 0.30–0.37, (p65 그룹) 0.63–0.69. 회귀 효과만으로 head DP RG7 / RG9p09 구축(bytes = P52DB7 / P52DB9p09 이하), 정확도 P66RG7/9 (+s10) 실행 중 — 결과는 후속. 상세: results/probes/p66.md.
+
+## p67 (12-17) — 단일 head 이득, 더 긴 측정 창 파일럿 (셀 실행 중)
+- 질문: 창을 늘리면(이력 6K 토큰 / 점수 토큰 수 증가) 단일 head JSD 이득이 2 SE 위로 올라오는가. head 묶음 없음, stride 128(+32), JSD만.
+- 설계: p64 하네스·플랜 그대로, 창 8192 = prompt 1536 + 점수 6656 (WikiText-2 train, p47과 같은 스트림 8192 격자 128창), head 96개(p64 |z| 상위 64 + 무작위 32, `p67/heads.json`) × 폭 {3, 8}. 팔: L2k(p64 재사용) / L8k 32창 / L8k 128창(4배 토큰) / L8k 32창 stride 32. 구간: whole, last2048, first512.
+- 스모크 통과(셀 11–12 s, 32창 × 8192, bad 0). B2 JSD: 8192 창 whole 0.0201 vs p64 2048 창 0.0150.
+- 실행: gs15 GPU 5, 7 `code/p67w.sh`, eta 약 150 min (미검증). 결과 없음. 상세 `results/probes/p67.md`.
+Calls: 12-17 p67 call 1: wrote code/p67corpus.py, p67w.sh, p67ana.py, results/probes/p67.md; downloaded wikitext-2 train parquet (public) to gs15 p67/; smoke on GPU 5; launched 2 workers (GPU 5, 7); 2 lines in jobs.jsonl.
+- 직접 발산 팔(PI G-54): JSD(B2, 셀) (B2 자체 top-128 덤프를 teacher로), L8k 32창 + L2k 128×2048, `code/p67dw.sh` GPU 5/7 대기 중(본 워커 30단계 claim 후 시작, eta 약 330 min 미검증). 스모크(단일 셀 D/SE)는 체인 첫 단계라 결과 아직 없음. 상세 `results/probes/p67.md`.
+Calls: 12-17 p67 continuation: wrote code/p67dw.sh, code/p67dana.py; launched 2 waiting workers (GPU 5, 7); 2 jobs lines.

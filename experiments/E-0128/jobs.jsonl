@@ -873,3 +873,15 @@
 {"run_id": "E-0128-p66acc-P66RG9", "exp": "E-0128", "event": "started", "t": 1797471960, "gpu": 1, "eta_min": 90, "why": "p66 accuracy, p52acc.sh K3"}
 {"run_id": "E-0128-p66acc-P66RG7s10", "exp": "E-0128", "event": "started", "t": 1797471960, "gpu": 2, "eta_min": 90, "why": "p66 accuracy, p52acc.sh K3"}
 {"run_id": "E-0128-p66acc-P66RG9s10", "exp": "E-0128", "event": "started", "t": 1797471960, "gpu": 4, "eta_min": 90, "why": "p66 accuracy, p52acc.sh K3"}
+{"run_id": "E-0128-p67-cells-g5", "exp": "E-0128", "event": "started", "t": 1797473360, "gpu": 5, "eta_min": 150, "why": "p67 long-window (8192) single-head JSD cells, 193 cells x (s128 b0..b3, s32 b0), p67w.sh"}
+{"run_id": "E-0128-p67-cells-g7", "exp": "E-0128", "event": "started", "t": 1797473360, "gpu": 7, "eta_min": 150, "why": "p67 long-window (8192) single-head JSD cells, 193 cells x (s128 b0..b3, s32 b0), p67w.sh"}
+{"run_id": "E-0128-p67d-worker-g5", "exp": "E-0128", "event": "queued", "t": 1797474274, "gpu": 5, "eta_min": 330, "why": "p67 direct-divergence arm JSD(B2,cell): waits for main p67 steps (~150 min) then dteach+smoke+193 cells L8k b0 (~45 min) + L2k 128x2048 (~35 min), p67dw.sh; eta unverified"}
+{"run_id": "E-0128-p67d-worker-g7", "exp": "E-0128", "event": "queued", "t": 1797474274, "gpu": 7, "eta_min": 330, "why": "p67 direct-divergence arm JSD(B2,cell): waits for main p67 steps (~150 min) then dteach+smoke+193 cells L8k b0 (~45 min) + L2k 128x2048 (~35 min), p67dw.sh; eta unverified"}
+{"run_id": "E-0128-p67-pi-g0", "event": "started", "site": "gs15 aqrl_main", "gpu": 0, "log": "E-0128/logs/pi_p67_g0.log", "note": "PI: extra claim-based p67w.sh then p67dw.sh", "t": 1797474956}
+{"run_id": "E-0128-p67-pi-g0", "event": "eta", "eta": "2026-12-17T14:30"}
+{"run_id": "E-0128-p67-pi-g1", "event": "started", "site": "gs15 aqrl_main", "gpu": 1, "log": "E-0128/logs/pi_p67_g1.log", "note": "PI: extra claim-based p67w.sh then p67dw.sh", "t": 1797474956}
+{"run_id": "E-0128-p67-pi-g1", "event": "eta", "eta": "2026-12-17T14:30"}
+{"run_id": "E-0128-p67-pi-g2", "event": "started", "site": "gs15 aqrl_main", "gpu": 2, "log": "E-0128/logs/pi_p67_g2.log", "note": "PI: extra claim-based p67w.sh then p67dw.sh", "t": 1797474956}
+{"run_id": "E-0128-p67-pi-g2", "event": "eta", "eta": "2026-12-17T14:30"}
+{"run_id": "E-0128-p67-pi-g4", "event": "started", "site": "gs15 aqrl_main", "gpu": 4, "log": "E-0128/logs/pi_p67_g4.log", "note": "PI: extra claim-based p67w.sh then p67dw.sh", "t": 1797474956}
+{"run_id": "E-0128-p67-pi-g4", "event": "eta", "eta": "2026-12-17T14:30"}
