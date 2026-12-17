@@ -25,7 +25,7 @@ Write the derivation:
 - **Obligations**: the constants to measure and the assumptions to check, each with the cheapest check and what each
   outcome means for the scope (a violated assumption narrows the scope or needs a new derivation; it does not refute a
   correct proof).
-- On a revision (`rev_N/` holds the review): answer each review point (fixed at step k | rejected, why) first.
+- On a revision (`rev_N/` holds the review): answer each review point (fixed at step k | rejected, why) first; your final message is the whole revised derivation, never a summary of changes (it replaces derivation.md). Write no files.
 
 **Grounding** (`grounding.md`, when present: what theory and the best current research say on this question): name any stronger existing account, method or result than the one acted on, and say when a proposed experiment would measure what theory or published work already settles; a published result under other assumptions is a prior, not a proof.
 

@@ -1,2 +1,3 @@
 {"run_id": "E-0142-p1", "event": "started", "t": 1797532404, "gpu": "1,7"}
 {"run_id": "E-0142-p1", "event": "end", "t": 1797533844, "gpu": "1,7"}
+{"run_id":"E-0142-p1","event":"end","status":"done","rc":0,"by":"PI 12-18 04:2x KST: executor finished, results/probes/p1.md"}

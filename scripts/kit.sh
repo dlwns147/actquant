@@ -62,17 +62,24 @@ bg() { local o=$1 n=$2 h=$3 pid; shift 3; mkdir -p process/helpers
   echo "helper $o/$n started: pid $pid, ends by $(date -d "+${h} hours" +%m-%d\ %H:%M)"; }
 
 # Read-only calls (scout, gate, review, audit, cross-review): cx (Codex) / cl (Claude) <packet> <out.md> <log|receipt>
-cx() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cx() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 # cxok <out.md>: exit 1 (and say so) when a Codex answer has no fenced result block (every read-only kit prompt ends
 # with one; a prose-only call, e.g. a diff review, checks its own answer instead): a sandbox or start failure
 # ("sandbox failed", "paste PROMPT.md") must never pass as an answer.
-cxok() { grep -q '^```' "$1" 2>/dev/null && return 0; echo "Codex call failed (no result block): $1: $(head -c 200 "$1" 2>/dev/null)" >&2; return 1; }
+# cxprev <out>: a call whose output path already holds a record (a revision of derivation.md) keeps it as <out>.prev;
+# cxok then fails when the new answer is under a quarter of it (issue 261217-1824-actquant-8187: a revision's 494 B
+# final message replaced the 37 KB derivation) and says where the old text is; a passing answer drops the .prev.
+cxprev() { rm -f "$1.prev"; [ -s "$1" ] && mv "$1" "$1.prev"; rm -f "$1"; return 0; }
+cxok() { if [ -s "$1.prev" ] && [ "$(wc -c < "$1" 2>/dev/null || echo 0)" -lt $(( $(wc -c < "$1.prev") / 4 )) ]; then
+  echo "Codex answer $1 is $(wc -c < "$1" 2>/dev/null || echo 0) B, under a quarter of the $(wc -c < "$1.prev") B it replaced (kept as $1.prev): the call likely wrote the file itself and its final message is a summary; the full text is in the call's .jsonl" >&2; return 1; fi
+  rm -f "$1.prev"; cxok1 "$1"; }
+cxok1() { grep -q '^```' "$1" 2>/dev/null && return 0; echo "Codex call failed (no result block): $1: $(head -c 200 "$1" 2>/dev/null)" >&2; return 1; }
 # cxl: a light Codex call (gpt-6.2-sol, effort low, no web search) for mechanical checks (fix, launch, decision checks)
 # cxm / cxmr: gpt-6.2-sol medium with live search, fresh / resumed (prereg reviews, non-decisive audits and re-audits,
 # scout repairs, both Codex scout stages since 12-13). astra (cx / cxr) stays only where a result is fixed: value gates, result readings and
 # the full-run audit of a verdict whose analysis code is new. The old
 # engine measured one astra call at ~10x the plan-window share of one sol call (reference/engine/rloop/models.py).
-cxm() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxm() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 # big <prev.jsonl>: refuse to resume a Codex thread whose last call already read over 1.5M input tokens: each resume
 # re-reads the whole thread (12-14: a launch recheck chain grew 0.4M -> 3.0M per call, re-gates 0.8M -> 3.0M). Start a
 # fresh call on a new packet (the diff, the open issues) instead.
@@ -89,7 +96,7 @@ for ln in open(sys.argv[1], errors="ignore"):
 sys.exit(1 if n > 1_500_000 else 0)
 PY
 }
-cxmr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
+cxmr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.2-sol -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 # dtidy: tidy process/directives.md in the background on Sonnet (user 12-15: housekeeping is not the PI's model):
@@ -106,8 +113,8 @@ dtidy() { local T=$PWD/process/tidy; mkdir -p "$T" && rm -f "$T/directives.new.m
 cls() { CL_MODEL=sonnet cl "$@"; }
 clsr() { CL_MODEL=sonnet clr "$@"; }
 # cxs: a light Codex call with live search (gpt-6.2-sol, low) for literature and frontier readers (user 12-12)
-cxs() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
-cxl() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxs() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxl() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 RO="--setting-sources user --max-budget-usd 5 --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format json"
 cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder." \
   --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3") && cresult "$3" "$2"; }
@@ -115,11 +122,11 @@ cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMP
 clr() { sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
   FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." --resume "$sid" --model "${CL_MODEL:-opus}" --effort medium \
   $RO < /dev/null > "$3") && cresult "$3" "$2"; }
-cxr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
+cxr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.3-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 # cxlr: resume a finished Codex call light (effort low, no search): re-checks that only need what changed
-cxlr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"disabled\" \
+cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"disabled\" \
   -m gpt-6.2-sol -c model_reasoning_effort=low -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-recheck/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 
