@@ -57,7 +57,8 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 - **Codex is never rationed for its usage window**: no seat moves to Claude or from astra to sol, and no call is
   skipped, delayed or merged because the window is high or projected to fill. Only a call that fails on the limit
   changes anything: that seat runs on Claude (the same role, `cl` / `cls`) until the reset, with one line in Now and
-  one note to the user. Codex never runs code or experiments.
+  one note to the user. An audit never moves: it judges Claude's code, so it waits for the reset (Now names it; the
+  result is "not final" until then). Codex never runs code or experiments.
 - Claude calls start with `--setting-sources user`: they never load the project's CLAUDE.md or its hook, so everything
   they need (directives in their scope, site notes, GPUs) goes into their brief.
 
@@ -1083,7 +1084,8 @@ tracing each registered quantity, sign and operand order through the code to the
 - For detached runs, you set report.md `status: done` with the score line.
 
 ### 7. Audit
-Codex, blind, once before anything relies on the result.
+Codex, blind, once before anything relies on the result (never Claude, even when Codex is at its limit: the audit
+waits for the reset).
 
 | What | Audit |
 |---|---|

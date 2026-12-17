@@ -165,3 +165,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-17 11:5x: kit 87a0616 -> 2f28db0 (watch.py --reconcile all experiments; general statements cite drv id or scope; hourly.py UNSCOPED GENERAL). CLAUDE.md hunk 2 (wording only) not applied: local lines carry site additions.
 - 2026-12-17 13:5x: kit 2f28db0 -> 67d3bb6 (Resume review; Now five required lines; directives only user instructions). RESEARCH.md rewritten with the five lines; D-129 gradient clause -> DEC-1217-d.
 - 2026-12-17 15:5x: kit 67d3bb6 -> b44160d (docs cleanup; PROCESS.md rewritten; prompts updated). CLAUDE.md hunk 2 applied by hand keeping site lines.
+- 12-17 18:5x kit b44160d -> 2ba4f39 (8122c34: audits wait when Codex at limit): PROCESS.md copied, CLAUDE.md line patched.

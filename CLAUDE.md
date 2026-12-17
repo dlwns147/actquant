@@ -24,7 +24,7 @@ it is in every turn. -->
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
 - Models: each role's tier is PROCESS.md "Roles and models"; top models: effort <= medium. Codex never runs code;
-  never ration it (a call failing on the limit: seat -> Claude).
+  never ration it (a call failing on the limit: seat -> Claude, audits wait).
 
 ## Resume and wake
 1. Start or compaction: no "# Resume" above, a preview or ids omitted -> first `bash hooks/session-start.sh .`.
@@ -55,6 +55,6 @@ it is in every turn. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: b44160d
+- Kit: 2ba4f39
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

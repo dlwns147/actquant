@@ -1060,3 +1060,6 @@
 {"run_id": "E-0128-p70grid", "event": "end", "status": "done", "rc": 0, "t": 1797499473}
 {"run_id": "E-0128-p70add", "event": "end", "status": "done", "rc": 0, "t": 1797499473}
 {"run_id": "E-0128-p71help", "event": "started", "t": 1797500255, "host": "gs15", "gpu": 0, "note": "PI: p71 layer cells 23 downward; killed p70wait + P70J72s10 (p70 costs at stride 128 likely uninformative per p71 partial); P70J82s10/P70J93s10 not launched"}
+{"run_id": "E-0128-p71help", "event": "eta", "eta": "2026-12-17T19:15"}
+{"run_id": "E-0128-p69acc-HG7s14", "event": "end", "status": "done", "t": 1797500751}
+{"run_id": "E-0128-p52acc-DB7s14", "event": "end", "status": "done", "t": 1797500751}
