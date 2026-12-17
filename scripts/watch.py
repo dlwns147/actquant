@@ -52,7 +52,12 @@ import sys
 import time
 from pathlib import Path
 
-CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 10, "gather_s": 120, "calm_gather_s": 600, "sibling_gather_s": 900}
+CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 10, "gather_s": 120, "calm_gather_s": 600, "sibling_gather_s": 900,
+       "defer_max_min": 60}
+# A call tracked with class `defer` (`trackd` in scripts/kit.sh: an answer the PI's next step does not wait on) wakes
+# nobody when it ends: it rides along with the next wake, unless its answer carries a stop marker or it has waited
+# defer_max_min (issue 261217-2352: each PI wake costs far more than the Codex call it reports).
+DEFER_MARK = re.compile(r"\b(STOP|KILL|INVALID|invalid|REJECT|conflict|violat\w*)\b")
 
 
 def jsonl(p):
@@ -301,13 +306,23 @@ def snapshot(cfg) -> dict:
         if len(p) < 2 or not pidhost(p[0])[0].isdigit():
             continue
         (pid, host), name, out = pidhost(p[0]), p[1], (p[2] if len(p) > 2 else "")
+        defer = len(p) > 3 and p[3] == "defer"
         if not ours(host):
             c[f"away:call {name}"] = (f"call {name} runs on {host}, not on this machine ({HOST}) -> check it there or, "
                                       f"if that site is left, follow PROCESS.md 'Moving to another site'")
             continue
         if ended(pid) and out and holder(out):   # a wrapper pid was tracked; the real call still holds its output path
             pid = holder(out)
-        if ended(pid):
+        if ended(pid) and defer:
+            a = age_min(out) if out else None
+            mk = DEFER_MARK.search(answer_tail(out, n=40, width=4000) if out and os.path.exists(out) else "")
+            why = (f"its answer says {mk.group(1)}" if mk else f"held {a:.0f} min" if a is not None
+                   and a >= cfg.get("defer_max_min", 60) else "")
+            if why:
+                c[f"end:call {name}"] = f"call {name} (pid {pid}, deferred; wakes: {why}) ended; full answer: {out or '(no output file)'}"
+            else:
+                c[f"defer:call {name}"] = f"call {name} (pid {pid}, deferred) ended; full answer: {out or '(no output file)'}"
+        elif ended(pid):
             c[f"end:call {name}"] = f"call {name} (pid {pid}) ended; full answer: {out or '(no output file)'}"
         elif "exec" in name:
             busy |= set(re.findall(r"E-\d+", name))
@@ -1173,6 +1188,24 @@ def retire_calls(items) -> None:
         pass
 
 
+def ride(cur) -> list:
+    """Ended deferred calls, shown and retired with the next wake as ended calls."""
+    return [("end:call " + k[len("defer:call "):], m) for k, m in (cur or {}).items() if k.startswith("defer:call ")]
+
+
+def log_wake(items, timeout=False) -> None:
+    """One line per wake in process/wake_log.jsonl: what woke it, by class, so wakes per day can be counted."""
+    n = {"timeout": 1} if timeout else {}
+    for k, m in items or []:
+        cls = "deferred call" if "deferred" in (m or "") else k.split(" ", 1)[0].rstrip(":")
+        n[cls] = n.get(cls, 0) + 1
+    try:
+        with open("process/wake_log.jsonl", "a") as fh:
+            fh.write(json.dumps({"t": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "by": n}) + "\n")
+    except OSError:
+        pass
+
+
 def emit(head: list, items=None, cur=None, tail=()) -> None:
     """Print one wake at once (one Monitor event) within WAKE_BUDGET; the full text goes to process/last_wake.txt."""
     tail = list(tail)
@@ -1188,6 +1221,7 @@ def emit(head: list, items=None, cur=None, tail=()) -> None:
     if len(text) > WAKE_BUDGET:
         text = text[:WAKE_BUDGET - 90] + f"\n... (cut: the rest is in {LAST_WAKE})"
     print(text + f"\n--- end of wake (full text: {LAST_WAKE})", flush=True)
+    log_wake(items, timeout=bool(head) and "wait ended, no event" in head[0])
     if items is not None:
         retire_calls(items)
 
@@ -1274,7 +1308,7 @@ def main(argv=None) -> int:
     unseen = [(k, m) for k, m in base.items() if k.startswith(("ended:", "released:")) and k not in seen_before
               and not ok(k, m)]
     if any(not k.startswith("end:call ") for k, _ in now):   # something else wakes now: the ended calls come along
-        emit([f"WAKE {stamp()} {m}" for _, m in now + unseen] + NOTES, now + unseen, base)
+        emit([f"WAKE {stamp()} {m}" for _, m in now + unseen + ride(base)] + NOTES, now + unseen + ride(base), base)
         mark_reported(now + unseen)
         return 0
     # 12-16: a call that ended while the PI was still in its turn (16% of wakes came < 1.5 min after arming) starts
@@ -1295,7 +1329,7 @@ def main(argv=None) -> int:
                 seen_idle.setdefault(k, time.time())
                 if time.time() - seen_idle[k] >= cfg["idle_min"] * 60:
                     wake.append((k, f"{m} for {cfg['idle_min']}+ min -> fill it (PROCESS.md idle order)"))
-            elif k not in base:
+            elif k not in base and not k.startswith("defer:"):
                 wake.append((k, m))
         seen_idle = {k: t for k, t in seen_idle.items() if k in cur}
         for km in wake:                                 # 12-15: events close together wake the PI once (gather_s)
@@ -1310,16 +1344,18 @@ def main(argv=None) -> int:
         if got and time.time() >= gather_end:
             pend = [(k, v) for k, v in cur.items() if k.startswith(("end:", "stall:", "away:")) and v not in [m for _, m in got]
                     and not ok(k, v)]
+            pend += [x for x in ride(cur) if x[0] not in [k for k, _ in got + pend]]
             emit([f"WAKE {stamp()} {m}" for _, m in got + pend] + NOTES, got + pend, cur,
                  [f"- recorded without waking: {s}" for s in SETTLED])
             mark_reported(got + pend)
             return 0
     pend = snapshot(cfg)
     # 12-15: this timeout was labelled "hourly check", so a PI could run the full check at every 30-min wait end
-    still = [f"- still: {v}" for k, v in pend.items() if not k.startswith(("ended:", "released:"))]
+    still = [f"- still: {v}" for k, v in pend.items() if not k.startswith(("ended:", "released:", "defer:"))]
     emit([f"WAKE {stamp()} wait ended, no event{' (29 min cap)' if capped else ''}: GPU checker, re-arm; the hourly "
           "check comes only from its scheduled prompt"] + NOTES + [f"- recorded without waking: {s}" for s in SETTLED]
-         + [f"- ended: {m}" for m in REAPED] + (still or ["- nothing pending"]))
+         + [f"- ended: {m}" for m in REAPED] + (still or ["- nothing pending"]) + (["--- deferred calls that ended:"]
+         if ride(pend) else []), ride(pend) or None, pend)
     return 0
 
 

@@ -32,7 +32,10 @@ PY
 }
 
 # track <name> [out] [pid]: register a background process (default $!) for scripts/watch.py.
-track() { mkdir -p process; echo "${3:-$!}$HOST_TAG $1 ${2:-}" >> process/calls_running.txt; }
+# trackd <name> <out> [pid]: the same for a call the PI's next step does not wait on (PROCESS.md "The wait": deferred
+# calls wake nobody when they end; they come with the next wake, or wake on a stop marker / after defer_max_min).
+track() { mkdir -p process; echo "${3:-$!}$HOST_TAG $1 ${2:-}${4:+ $4}" >> process/calls_running.txt; }
+trackd() { local p=${3:-$!}; [ -n "$2" ] || { echo "trackd: needs the output file" >&2; return 1; }; track "$1" "$2" "$p" defer; }
 
 # spawn <out> <err> <cmd...>: start cmd in its own session (survives the end of the PI's Bash call) and print the
 # pid of cmd itself (setsid as a command can fork and exit, so its $! is not the call's pid: issue 261207-2056).

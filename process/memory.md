@@ -73,3 +73,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - 12-17 23:5x lesson (user: "지금 코덱스 응답에 pi부르는게 결합되어잇나?"): no. Codex calls were started as `(cx ... &)` in a subshell with no
   `track` (one track got an empty pid), so watch.py never woke the PI on their answers; the PI found them by polling. Form
   from now: `source scripts/kit.sh; P=$(spawn <dir>/x.log <dir>/x.log bash -c "source scripts/kit.sh; cx <dir> <out.md> <log.jsonl>"); track "<E>/<name>" "<out.md>" "$P"`.
+- Use trackd for Codex calls the next step does not wait on (lit readers, proof reviews, notes); track for readings, decision reviews, the second gate (kit 34e6577).

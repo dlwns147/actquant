@@ -186,7 +186,7 @@ state).
 | `ex` | the executor launcher (step 5): registers itself for the wait |
 | `dtidy` | tidies process/directives.md in the background on Sonnet; replaces it only when `directives.py --check` passes |
 | `cresult` | reads a Claude JSON receipt or executor stream; exit 1 = an error or an empty answer |
-| `track` | registers a background call for the wait: `cx ... & track "<E or batch>/<role>" <out.md>` |
+| `track` | registers a background call for the wait: `cx ... & track "<E or batch>/<role>" <out.md>`; `trackd` the same for a deferred call ("The wait") |
 | `spawn` | starts a command in its own session (survives the PI's Bash call) |
 | `bg` | `bg <E|pi> <name> <hours> <cmd...>`: the only way to start a background helper |
 
@@ -222,7 +222,8 @@ state).
   and watch.py refuses it. Write in RESEARCH.md Now what the armed wait is.
 - It reads the records (calls in `process/calls_running.txt`, open runs in jobs.jsonl, this site's probe of remote
   servers and our GPU lanes) and wakes you when:
-  - a call ends; a run ends or leaves the queue without an end line;
+  - a call ends (a deferred one only on a stop marker in its answer or after 60 min: below); a run ends or leaves the
+    queue without an end line;
   - a call's streamed output (`ex`, `cx` logs; never a json receipt) or a run's log stops changing (stalled: 20 / 30
     min; runs of an experiment whose executor is alive are left to it; a run whose launch line names `after` run ids
     is not stalled while one of them runs; three or more quiet runs of one experiment wake as one line);
@@ -233,6 +234,13 @@ state).
   runs: watch.py header, kit.json `"watch"`). Under the WAKE lines it prints each ended call's answer end, its
   experiment's Decision table / Probes needed lines, a failed or stalled run's log end, the lanes now and Now, cut to
   ~2800 characters; the full text is in process/last_wake.txt, read only when the event says cut or a fact is missing.
+- **Deferred calls** (`trackd`, a PI wake costs far more than the call it reports): a call your next step does not
+  wait on: a literature reader, a proof review or derivation author while other work runs, a note or
+  review whose answer is needed only at a later decision. Its end wakes nobody: it comes with the next wake (any
+  event or the wait's end) and leaves calls_running.txt then; it wakes on its own when its answer carries a stop
+  marker (STOP, KILL, INVALID, REJECT, conflict, violated) or after `defer_max_min` (60). Use `track` (wakes at
+  once) for what the next step waits on: a Result reading of an ended probe, a decision review, the second gate of a
+  pair, a fix check, an audit. process/wake_log.jsonl counts the wakes by class.
 - A call that ended while you were still in your turn starts that gathering (it shares the next wake). Any other end,
   stall or away notice that already holds when the wait starts wakes at once: handle it, or pass `--ok "<text>"` (a piece
   of the printed line, never a blanket word such as `idle`) once its reason is in Now. An explained idle or stall stays
