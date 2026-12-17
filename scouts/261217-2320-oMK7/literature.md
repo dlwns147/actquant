@@ -1,0 +1,243 @@
+# Literature map: - Topics (Codex areas, 1218-areas3): (1) how state error reaches the output: observability-Gramian allocation (2609.30950) and
+ window-corrected Fisher (2612.12939), frontier state rows 7-8; (2) precision cost under a write policy: periodic writes and buffers
+
+57 papers (newest 2026-12); showing 40. Ids listed here need not be searched again.
+
+- arXiv:2612.02307 (2026-12) Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual
+  - result: 7.21x state compression, -0.04 RULER
+  - assumption: fixed shared basis
+  - endpoint: RULER, LongBench
+  - open: long outputs
+  - contradicts: arXiv:2610.29545와 실측 메모리 동률 비교는 없다. 직접 대조인 표 1에서는 더 많은 상태 비트를 쓴 PACE-4가 4B의 두 점수에서 앞섰다.
+- rStation:kv_cache_pareto_frontier/8 (2026-12) Rerunning the supplied Qwen3.5-4B KV baselines on fresh items: a frontier with explicit cost premises
+  - result: On fresh Qwen3.5-4B items, packed four-bit KV with 20% sparse reads scored −0.98 points versus xKV-512 on 512 SQuAD items, interval [−2.54, +0.39], and −1.30 on 384 variable-tracking items [−2.86, 0.00]. Relative to SGLang FP8 at 16K and 32K, the authors report 40–42% fewer resident bytes and 1.73× and 2.12× synthetic decode throughput.
+  - assumption: The comparison matches BF16 recurrent state. The four-bit arm uses an in-place recurrent update and selects pages at every decode step. Throughput uses different synthetic timing procedures across stacks.
+  - endpoint: Generated short-answer task scores, allocated resident bytes, and decode tokens/s at 4K–32K. See abstract and fresh-item comparisons in v2.
+  - open: At 4K, the throughput ratio fell to 0.98×. Reading 20% covered too few pages there. Dense reads and a 51-page budget recovered the full-cache score. Long-answer reasoning and end-to-end latency were unmeasured.
+  - contradicts: Qualifies a blanket throughput advantage over xKV-512. The claimed joint advantage depends on serialized execution of the comparator. Its overlap bound crosses the measured result.
+- arXiv:2612.07603 (2026-12) Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving
+  - result: 표 1에서 Qwen3.5-9B MATH-500 zero-shot의 FP32 기준은 67.5%. StateTier는 −0.6 ±0.9%p, BF16 실행 상태는 −11.1 ±1.2%p. 모든 요청이 체크포인트에서 재개되는 조건에서 StateTier는 +0.2 ±0.8%p. 온라인 Qwen3.5-9B에서 최선의 정확 SGLang no-buffer 대비 1.2–1.3배 처리량.
+  - assumption: 토큰별 실행 상태 FP32, 휴면 체크포인트 INT8, 상태와 KV가 탄력적 풀 공유. 표 수치는 v1에서 확인.
+  - endpoint: 500문항 쌍별 정확도 차이와 표준오차, 온라인 처리량 배수.
+  - open: 실행 상태의 요청당 크기는 FP32 한 슬롯. 활성 상태의 저비트 절감, 체크포인트 압축과 KV 배분을 고정 W4에서 결합한 장문 생성 결과 미확인.
+  - contradicts: 같은 논문 표 1에서 체크포인트 1회 반올림과 매 토큰 상태 반올림의 정확도 효과가 다름. 2611.12127의 BF16 실행 상태 저하와 방향이 일치.
+- rStation:kv_cache_pareto_frontier/9 (2026-12) What sets decode cost for sparse low-bit KV reads on a hybrid model: a held-out grid, the recurrent-state crossover, and prefix sharing
+  - result: At 16K on Qwen3.5-4B, 128 questions sharing one document gave SGLang FP8 5,747 tok/s at 127 concurrent requests. The non-sharing low-bit harness achieved 5,588 tok/s on unique prompts. On the held-out grid, adding attended-token count reduced dense K4V4 step-time prediction error from 14.7% to 2.7% RMS.
+  - assumption: Synthetic decode, 4K–32K, batch 8–64. SGLang can share prefix KV and recurrent snapshots.
+  - endpoint: Decode tok/s, concurrent requests, RMS step-time error. Abstract and §§1, 4.
+  - open: The low-bit arm lacked prefix sharing. The inferred byte-read term was not measured with DRAM counters.
+  - contradicts: Limits the generality of rStation /8's throughput lead to its unique-prefix workload.
+- arXiv:2612.01267 (2026-12) How Do Recurrent and Attention Layers Divide Labor in Hybrid Language Models?
+  - result: 표 6의 4B에서 Bilateral Ruiz는 약 8.27비트/원소로 고정 입력 macro top-1 일치율 98.78%, 동일 저장량의 행별 INT8은 95.32%였다. 표 7의 Po2 Dual-Slab은 약 6.27비트/원소에서 AIME 위치 일치율 54.59%, STEPQuant 6-bit+pivots는 약 6.40비트/원소에서 49.07%였다.
+  - assumption: §5.1 및 부록 C.2. 행·열 스케일로 상태의 전체 랭크를 보존한다. 비교표의 상태 저장량을 Dense FP32 기준 비트/원소로 환산했다.
+  - endpoint: 표 6은 W=64 고정 입력 토큰 일치율, 표 7은 W=4에서 256스텝 자유 생성의 FP32 토큰 위치 일치율.
+  - open: 256스텝 결과에 최종 문제 정답률과 장문 생성의 공동 KV·상태 피크 메모리 비교는 확인되지 않았다.
+  - contradicts: 표 6의 동일 평가에서 SinkState SVD와 SEED보다 상태의 약한 성분을 잘 보존했고, 표 7에서 저자 구현 STEPQuant보다 토큰 일치율이 높았다. 원 논문의 전체 서빙 성능에 대한 반증은 아니다.
+- arXiv:2612.13272 (2026-12) Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory
+  - result: §2 정리 1은 양의 고정 마진에서 coupled delta의 같은 패스 내 성공 쓰기 수를 O(d_k)로 제한한다. §3 표 1에서 d_k=128, d_v=45, 연상 256개, paired FP32 stream 64개 조건의 joint pass rate는 마진 0.05에서 Exact-Diff 90.6%, 시험한 Delta는 모두 0%였다. 마진을 0으로 두면 작은 gate의 Delta가 순수 삽입에서 90.6–93.8%에 도달했으나 수정 1회 뒤 0%였다. §3의 학습형 비교에서 GDN-2의 untouched two-world recall은 삽입 90.6%에서 수정 8회 뒤 0%로 떨어졌고 수정된 항목 정확도는 97.3%였다.
+  - assumption: 같은 패스에 대한 paired-world 검사. Exact-Diff는 안정적인 key와 외부에서 제공되는 정확한 이전 value를 사용한다.
+  - endpoint: 양쪽 세계에서 수정하지 않은 사실과 수정된 사실의 80% 이상을 함께 회상한 stream 비율(%), 또는 untouched recall(%).
+  - open: §5 표 6의 64 KiB Wikipedia replay에서 Exact-Diff의 canonical updated 정확도는 20.0%, tuned Delta는 70.9%였다. 정확한 이전 value를 얻는 비용과 key drift가 적용 범위를 제한한다.
+  - contradicts: arXiv:2611.32969의 삽입 전용 면적 스케일링과 양립한다. 양의 마진과 오래된 후보가 있는 수정으로 그 스케일링을 일반화하면 표 1에서 깨진다.
+- arXiv:2612.11997 (2026-12) How Compression Breaks Long Chain-of-Thought: Collapse, Dilation and Non-Termination
+  - result: 표 1, §§3–6. 동일한 dense prefix에서 압축 모델의 루프 진입률이 3–22%p 증가했다. 반복 구간 확률의 상승폭은 압축 후 더 커지지 않았다. 예산을 32K로 늘렸을 때 루프 1,508건 중 16건이 해소됐다. 강제 답변으로 회복한 정확도 손실의 중앙값은 20%였고, GPTQ-W3의 주된 실패는 반복 없는 미종료였다.
+  - assumption: 주 실험은 Qwen3와 MATH의 가중치 압축, 16K 출력 예산, 임베딩·정규화·출력 헤드 BF16. 동일 prefix 비교에는 결과와 무관하게 고른 dense prefix도 포함된다.
+  - endpoint: 루프 진입률(%p), 예산 연장 시 루프 해소 건수, 강제 답변으로 회복한 정확도 손실 비율(%).
+  - open: Limitations에서 loop-selected prefix가 효과를 부풀릴 수 있다고 보고한다. 내부 원인과 GPTQ-W3의 반복 없는 미종료 원인은 미확인이다. 가중치 메모리는 계산값이며 KV를 제외한다.
+  - contradicts: 압축이 기존 루프의 자기강화를 키운다는 설명에 반대되는 증거. arXiv:2601.05693의 진입 후 자기강화와는 양립한다.
+- arXiv:2612.12939 (2026-12) Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention
+  - result: 38.88 vs 33.80 Fisher at 30% kept
+  - assumption: negligible cross terms
+  - endpoint: retrieval accuracy, PPL
+  - open: quantization correction
+  - contradicts: arXiv:2602.04852의 균일 DRRQR에 대한 retrieval 반례. 원 논문의 perplexity 결과는 별도 조건.
+- arXiv:2612.18060 (2026-12) Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision
+  - result: 0.15 ms median block reclaim on Qwen3-8B; SLO miss rate fell from 27% to 1% versus FP8 offloading on its Qwen3-8B agentic workload
+  - assumption: Nested KV codes allow physical reclamation without requantization
+  - endpoint: Block reclaim latency and serving SLO misses
+  - open: Hard-cap hybrid accuracy when recurrent writes compete for the reclaimed bytes
+- arXiv:2612.17776 (2026-12) Premix: Towards Optimal Caching for Hybrid LLM Serving
+  - result: 평가 그림 10에서 평균 처리량은 SGLang, vLLM, Marconi 대비 각각 7.1×, 2.8×, 3.3×였다. P99 TTFT 개선은 각각 3.5×, 2.2×, 2.3×였다. 단일 replica에서는 vLLM 대비 처리량이 1.3–2.0×였다.
+  - assumption: RadixGraph가 KV와 recurrent checkpoint의 재사용 의존성과 재계산 비용을 함께 표현한다. B200에서 Qwen3.8-27B, GLM-5.3-Flash, Muse Spark Open과 에이전트 트레이스 3개를 평가한다.
+  - endpoint: 완료 요청의 입력 토큰/s, TTFT s 및 비율. 바이트는 공유 캐시 퇴출의 비용에 들어간다.
+  - open: 관측 이득에는 계층 배치, prefetch, 스케줄링 및 routing이 포함된다. 활성 시퀀스의 recurrent state 정밀도 및 장출력 정답률은 비교하지 않았다.
+  - contradicts: arXiv:2411.19379의 Marconi보다 높은 처리량을 보고했다. 이 트레이스의 SLO 근처에서는 Marconi의 usable hit rate가 vLLM보다 1.4–8.3%p 낮았다.
+- arXiv:2612.20844 (2026-12) Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling
+  - result: §4.3 표 5에서 640 MB 풀의 Qwen3.5-9B는 LongBench v2 46.92%, 128K RULER 68.49%를 얻었다. 같은 풀의 StreamingLLM은 38.77%, 27.90%였다.
+  - assumption: 동결한 9B의 full-attention 8개 층에 33.96M 학습 파라미터를 추가해 페이지별 소거를 학습한다.
+  - endpoint: 정답률 %, 캐시 풀 MB. 4K–262K 무작위 토큰에서 고정 풀의 추가 메모리 기울기 0 B/token을 별도 측정했다.
+  - open: 부록 D의 hard eviction에서 soft read보다 일부 점수가 떨어진다. 0 B/token은 고정 풀의 증가율이다. 활성 GDN 상태와 KV의 공동 배분 결과는 확인되지 않았다.
+  - contradicts: 동일 640 MB 설정에서 StreamingLLM보다 높은 점수를 보고했다.
+- arXiv:2612.20740 (2026-12) Test-Time Training for Pretrained LLMs: An Empirical Study of Limited Fast-Weight Utilization
+  - result: 표 2에서 Qwen3-4B의 128K RULER 성능은 표준 continued pretraining 69.5, TTT 변형 평균 68.3이었다. 같은 TTT 체크포인트에서 추론 중 업데이트를 켠 효과는 평균 −1.1점이었다.
+  - assumption: §3에서 사전학습 Qwen3-4B와 LLaMA-3.1-8B를 장문 코퍼스로 추가 학습한다. Frobenius, Delta, GDN 계열 갱신을 비교한다.
+  - endpoint: RULER와 HELMET 점수, 입력 길이 16K–128K, 평가 세트 3개. 업데이트 효과는 같은 가중치에서 on/off 차이의 점수 단위다.
+  - open: 사전학습 모델에 추가한 fast weight의 결과다. 처음부터 recurrent memory를 학습한 구조 및 고정 바이트에서의 결과는 별도다.
+  - contradicts: In-Place TTT의 설정을 따르는 비교에서 장문 향상을 추론 중 fast-weight 갱신 자체에 귀속하는 해석에 반례를 제시한다.
+- arXiv:2612.20573 (2026-12) Do Linear Layers Really Remember? Disentangling Recurrent Memory from Softmax Free-Riding in Hybrid LLMs
+  - result: 표 3에서 Qwen3.5-4B의 32-fact/4-query intact exact recall은 100%, query-local masking 후 0%였다. 학습한 CW-KDN은 격리된 2K 16-fact/4-query에서 85.2%, preconditioned GDN은 61.7%였다.
+  - assumption: 반사실 prefix 쌍에서 softmax의 prefix 접근을 차단하고 greedy decode한다. CW-KDN은 별도 증류 및 synthetic recall 학습을 거친다.
+  - endpoint: 정확 회상 %, 2K synthetic 입력 및 RULER 전이. 표 2에서 LongBench v1 Full-21은 CW-KDN 31.51, native Qwen3-4B 48.50점이었다.
+  - open: Limitations에서 32개 동시 항목의 포화, 자연어 에세이 초기 전이 5.0%, 다중 키 및 개방형 QA 전이 한계를 보고한다.
+  - contradicts: intact-cache 회상 성능만으로 선형 층의 독립적 회상 능력을 추정할 수 있다는 해석에 반례를 제시한다. arXiv:2609.33093의 KV 이식 결과와는 일치한다.
+- arXiv:2612.22274 (2026-12) Tight VC-Dimension Bounds for Delta Linear Attention
+  - result: 정리 1.1에서 VCdim = Θ(W L log₂(2+T/L)). 하한 상수로 2⁻²²를 제시한다. §1의 비교에서 hard-attention Transformer의 기존 상한 O(W L log(TW))과 로그 인자가 다르다.
+  - assumption: W는 학습 파라미터 수, L은 깊이, T는 길이. Affine projection/gate와 residual, 마지막 위치의 이진 affine readout을 사용한다. 정규화와 FFN은 모형에서 제외된다.
+  - endpoint: Shatter할 수 있는 입력 시퀀스 수의 이론적 경계.
+  - open: 저정밀 상태에서 몇 개의 연상을 보존하는지 또는 반올림 오차가 어떻게 전파되는지는 정리의 범위 밖이다.
+- arXiv:2612.11852 (2026-12) Errors Cascade but Answers Survive: Self-Exciting Error Dynamics in Mathematical Chain-of-Thought Reasoning
+  - result: §§4–5, 표 1·3과 그림 3. MATH Level 4–5에서 앞 단계가 틀렸을 때 다음 단계 오류율의 비가 약 1.4–3.0배였다. 여섯 모델에 산술 오류 하나를 삽입하면 모두 이후 오류율이 상승했고, 개입 후 최종 정답률은 75–95%였다.
+  - assumption: 주 분석은 greedy, 별도의 온도 0.7 점검 포함. 개입은 원래 정답을 낸 추론의 텍스트에 적용한다.
+  - endpoint: 추론 단계 조건부 오류율의 비, 최종 응답 정답률(%).
+  - open: §7에서 자동 판정의 관찰 추론 오류 과대계수 5–10배와 비맹검 수동 감사를 보고한다. 내부 상태 오차와 종료 여부를 직접 측정하지 않았다.
+  - contradicts: 단계 오류 증가가 곧 최종 정답률 붕괴로 이어진다는 설명에 반대되는 증거. 같은 조건에서 직접 충돌하는 논문은 확인하지 못했다.
+- arXiv:2611.38968 (2026-11) Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs
+  - result: KV4+S6+EF dNLL +0.044
+  - assumption: grid measurement, simulated
+  - endpoint: nats, GSM8K, retrieval
+  - open: mixed precision
+  - contradicts: decay half-life as cross-layer sensitivity
+- arXiv:2611.01864 (2026-11) Quantizing Recurrent Language Models Is Easier Than You Think
+  - result: INT8/8/8 Qwen3.5 GSM8K 96.5, AIME 78.6 vs 82.1 FP32 state
+  - assumption: bounded decay
+  - endpoint: excess loss, accuracy %
+  - open: INT4; repeated requantization
+  - contradicts: arXiv:2610.15139 on SR
+- arXiv:2611.12127 (2026-11) Lost in Rounding: bf16 Recurrent State Makes Hybrid Reasoning Models Think Longer
+  - result: Hash SR restores 70.8 to 85.6 percent and cuts 223 caps to 113
+  - assumption: Same BF16 width and changed rounding rule
+  - endpoint: Qwen3.5-9B math accuracy and cap counts
+  - open: §6 intervention at BF16 leaves INT4 transfer unresolved
+  - contradicts: 같은 BF16 폭에서 효과가 회복되어 BF16 실패를 해상도 제한만으로 설명하기 어려움. 2611.01864의 INT8 반올림 비교와 방향이 일치.
+- arXiv:2611.36893 (2026-11) WEAVE: Compressing State Changes Along Native Evolution in Linear Attention LLMs
+  - result: §4.1–4.2 표 1에서 Kimi-Linear-48B SWE-bench Verified는 native 28.66, WEAVE 27.98, INT4 15.12였다. checkpoint 압축은 WEAVE 4.12×, INT4 3.26×였다. Qwen3.5-35B-A3B에서는 4.26× 압축에서 AIME2026 53.33점이 유지됐다.
+  - assumption: native recurrence로 이전 anchor의 전개를 계산하고 차이를 스케치·저랭크 인자로 저장한다. vLLM에서 복원한 상태로 이어서 생성한 뒤 다시 체크포인트를 만드는 조건이다. BF16 실행, RTX PRO 6000 두 장, TP2.
+  - endpoint: 과제별 점수와 복구 가능한 체크포인트의 물리 bytes 비율. 온라인 trace의 KV+state 캐시 풀은 GPU당 46.27 GiB였다.
+  - open: 동시성 16에서 코덱의 TTFT 비용이 2.6–3.4%였다. dense SVD는 인코딩 비용과 표현 품질의 오프라인 기준이다. 활성 상태를 매 토큰 저랭크 형식으로 유지한 결과는 확인되지 않았다.
+  - contradicts: 같은 체크포인트 경계에서 per-column INT4보다 더 큰 압축과 높은 SWE 점수를 함께 보고했다. PrefixChain의 압축률과는 분모·워크로드를 맞춘 비교가 없다.
+- arXiv:2611.14246 (2026-11) SinkState: On-the-Fly SVD of Recurrent States for Efficient Hybrid LLM Serving
+  - result: §5.2 그림 8에서 디코드 기하평균 1.25배, 최대 1.58배. 피크 상태 메모리는 FP32 기준 0.38–0.63배로 원래 상태 원소당 약 12.2–20.2비트에 해당한다. 24개 모델-과제 쌍의 정확도 변화는 −1.6~+2.6%p.
+  - assumption: §4–5. FP32 상태를 적응 저랭크 인자로 유지하고 CPU에서 비동기 SVD 정리. RTX PRO 6000 한 장과 PCIe 5.0 호스트에서 네 GDN/Mamba-2 모델을 평가했다.
+  - endpoint: 피크 GPU 상태 메모리, 종단 디코드 속도, 여섯 벤치마크 점수.
+  - open: §5.2–5.3. 소배치 이득이 작고 Qwen-80B의 피크 메모리 절감이 가장 작았다. 비교 저비트 코덱을 동일 비용으로 맞춘 결과는 미확인.
+  - contradicts: LeapQuant는 주기적 양자화, SinkState는 저랭크 상태 유지로 상태 트래픽을 줄인다. HybridGDN-FLA 표 6의 자체 비교에서는 SVD가 보존하지 못한 약한 성분에서 토큰 일치율이 떨어졌다.
+- arXiv:2611.40264 (2026-11) PrefixChain: Compact Prefix Caching for Hybrid LLMs
+  - result: §8.2 표 2와 그림 12에서 전체 체크포인트 압축은 Qwen3.5-9B 50.5×, Qwen3.8-27B 55.7×, Kimi-Linear 31.3×였다. 동일 GPU 메모리에서 Marconi 대비 최대 12.1× 많은 복구 지점을 유지했고, 가장 빠른 기준선 대비 평균 TTFT는 최대 5.03× 개선됐다.
+  - assumption: SGLang에서 anchor와 head별 저랭크 잔차를 연결해 휴지 체크포인트를 저장하고, prefix hit에서 복원한다.
+  - endpoint: 전체 checkpoint bytes 대비 비율, 복구 지점 수, 평균 TTFT 비율. 품질 평가는 최대 32K 입력이다.
+  - open: 표 2에서 Kimi NarrativeQA −1.6점, Qwen3.8 RepoBench-P −1.2점이 남았다. 압축 후 Qwen 체크포인트의 74–80%가 convolution history였다. WEAVE와 공통 예산·워크로드 직접 비교는 확인되지 않았다.
+  - contradicts: arXiv:2411.19379의 Marconi보다 같은 GPU 예산에서 많은 복구 지점을 유지했다. §8.2 그림 13에서 uniform INT8보다 저장량–perplexity 곡선이 개선됐다.
+- arXiv:2611.07552 (2026-11) SPARE: State-Aware Recurrent Memory Compression for Efficient Hybrid Language Models
+  - result: 표 1의 OLMo Hybrid 7B에서 원래 상태 원소당 8비트 상당의 동일 용량으로 SPARE-H 61.55%, SPARE-U 60.02%, DRRQR 45.71%. Dense FP32는 60.10%. 피크 디코드는 각각 Dense의 1.431배, 1.532배, 1.561배.
+  - assumption: v3 §3–4.1. BF16 가중치와 FP32 상태 인자, 오프라인 상태 PCA 및 이질적 랭크 배분. OLMo GDN과 Granite Mamba-2에 적용했다.
+  - endpoint: 여섯 검색 과제의 평균 Contains Accuracy와 요청당 상태 저장량. 그림 2 처리량은 128토큰 프리픽스와 64스텝 생성.
+  - open: §4.2. 과제별 민감도가 다르고 이질적 랭크는 균일 랭크보다 피크 처리량이 낮았다. 8–16K 추론 출력은 미확인.
+  - contradicts: DRRQR 대비 같은 상태 용량에서 평균 검색 정확도가 높았고 피크 처리량은 낮았다.
+- arXiv:2611.32969 (2026-11) Eliciting the Recall Capacity of Linear Attention
+  - result: §4.2 그림 3–5. 어휘 8,192개에서 LA와 DeltaNet의 성공 회상 수는 상태 원소 수 S의 약 S/32였다. 전용 학습을 받은 단층 DeltaNet은 16K 시퀀스의 4,096쌍 중 3,442쌍(84.0%), LA는 3,018쌍(73.7%)을 회상했다. 일반 LM 학습 후반 20%에 검색을 강화한 실험에서는 학습량과 상태 크기를 유지하면서 장거리 AR-hit loss 격차를 줄였다.
+  - assumption: 합성 MQAR는 삽입 전용이며 수치는 전용 학습 후의 결과다. §5 teacher-forced 복사에서는 복사 구간의 쓰기·삭제·감쇠를 끈다.
+  - endpoint: 회상한 연상 수와 정확도(%), 자연 텍스트에서의 장거리 AR-hit loss.
+  - open: §4.2–5에서 좁고 비대칭인 일부 배치의 스케일링 이탈을 보고한다. 수정 이력, 저비트 저장, 실제 긴 생성에서의 회상 용량은 미확인이다.
+  - contradicts: arXiv:2612.13272의 양의 마진 수정 용량 경계와 양립한다. 학습된 회상 격차 전부를 명목 상태 크기로 설명하는 해석에 반대되는 증거다.
+- arXiv:2611.32063 (2026-11) Integral DeltaNet: Improved Linear Attention with Adaptive Memory Integration
+  - result: 방법 절과 표 2–3. 빠른 delta 상태와 그 가중 이력을 저장하는 integral 상태를 함께 학습한다. 1.3B, 학습 100B 토큰에서 6개 검색 과제 평균은 Integral KDA 37.3% 대 KDA 35.4%, Integral GDN-2 34.5% 대 GDN-2 32.3%, Transformer++ 45.6%였다. Integral KDA의 SQuAD는 39.5%로 KDA의 41.1%보다 낮았다.
+  - assumption: 340M/1.3B 모델을 처음부터 학습하고 비교한다. 1.3B RULER는 각 길이·과제당 500개 예시를 썼다. Integral 변형은 두 recurrent state를 유지한다.
+  - endpoint: 검색 정확도(%), 4K 학습 문맥 밖의 perplexity.
+  - open: 추가 상태를 포함한 동등 상태 비트에서의 품질 비교와 기존 Qwen 체크포인트에서의 post-training 적용은 확인되지 않았다.
+- arXiv:2611.34051 (2026-11) KDA+: Understanding and Mitigating Recurrent State Instability
+  - result: GDN-2 erase norm can exceed 1
+  - assumption: training-stability analysis
+  - endpoint: RULER, state norm
+  - open: quantization not studied
+- arXiv:2610.39931 (2026-10) Low-Bit GDN Recurrent-State Quantization: Global Gradient-aware Allocation and Pure-Write Sliding Windows
+  - result: +19.48/29.84 pt over STEPQuant@4, Qwen3.5-4B/9B
+  - assumption: first-order adjoint, offline calibration
+  - endpoint: 7-task accuracy %
+  - open: over-length/repetition cause; PW kernels
+  - contradicts: 유사 저장량의 GGA@5 대비 결과는 최근 쓰기 보존으로 얻는 효과가 과제 평균 및 길이 모두에 나타남을 보임.
+- arXiv:2610.29545 (2026-10) PACE: Periodic and Channel-Aligned Encoding of Four-Bit Recurrent States
+  - result: 85.0 at 6.82 b vs DAMP INT8 86.3 at 9.90 b
+  - assumption: decay-only error bound
+  - endpoint: avg accuracy %
+  - open: other families, SR, rotations
+  - contradicts: §7.2에서 동일 resident bits의 Q-Mamba DSQ 재구현보다 높았다. 비교용 DSQ에는 원 논문의 fine-tuning이 빠져 있다.
+- arXiv:2610.15709 (2026-10) Preserving Updates in Low-Bit Recurrent State Quantization
+  - result: 표 2의 1.3B GDN, PG-19 8K에서 5.25비트/원소 LRB+BDR의 PPL은 72.28. FP32 66.84, 4.50비트 INT4 220.36, 같은 4.50비트 INT4+Had 137.94.
+  - assumption: §3. 저랭크 우회 버퍼가 작은 갱신을 모아 충분히 커진 성분을 병합한다. BDR은 임계값을 넘는 역방향 라운딩을 갱신 방향으로 보정한다.
+  - endpoint: §4 표 2. PG-19와 WikiText-103의 단어 단위 PPL, 1K–8K 문맥, 디코드 평균 저장 비트/원소.
+  - open: §6 제한점. 네 1.3B 순환 모델을 평가했고 GDN과 Mamba2는 자체 사전학습 체크포인트였다. GQA 혼합 모델과 W4 조합은 미검증.
+  - contradicts: §3.2와 부록 A.5에서 BDR은 단일 스텝 반올림 오차를 키우면서 모델 지표를 개선했다. INT4+Had와의 대표 비교에는 0.75비트/원소의 비용 차이가 있다.
+- arXiv:2610.13778 (2026-10) ReplaySSM: Cache SSM Inputs, Not State
+  - result: 그림 2의 배치 256, L=16, FP32 상태에서 표준 디코드는 튜닝한 vLLM 대비 1.20–1.47배. 표 12의 Qwen3.5-4B GPQA-Diamond는 FP32 76.3%, 공유 NVFP4+SR −3.2%p, NVFP4 읽기/FP8+SR 갱신 +1.5%p.
+  - assumption: §3 및 §7.4. 최근 SSM 입력을 저장하고 16토큰마다 체크포인트를 갱신한다. 분리 방식은 저정밀 읽기 복사본의 오차가 다음 갱신에 들어가는 경로를 제거한다.
+  - endpoint: §5–7 및 부록 E.4. 처리량, 길이별 짝 비교 정답률, 128K RULER. 생성 상한에 닿은 답은 오답 처리.
+  - open: 읽기 복사본, 갱신 체크포인트, 입력 링의 비용이 함께 든다. 표 12의 정확도 비교를 동일 상태 비트 비교로 검증하지 않았다. Nemotron Nano는 체크포인트 분리 후에도 GPQA에서 5.6–6.7%p 하락.
+  - contradicts: 단일 체크포인트의 정밀도만으로 읽기와 갱신을 처리하는 비교군보다 장문 정확도가 높았다. LeapQuant와 GGA+PW에 대한 동일 비용 직접 대결은 미확인.
+- arXiv:2610.15139 (2026-10) When Dynamic Scaling Fails: A Scale-State Feedback Governs Recurrent-State Quantization in Linear-Attention and SSM LLMs
+  - result: scale yoking cuts excess NLL 5.39 to 3.57
+  - assumption: simulated, models below 3B
+  - endpoint: excess NLL nats, NIAH recall
+  - open: remaining functional loss
+  - contradicts: SR use in DAMP/LoReS
+- arXiv:2610.41508 (2026-10) HiState: Hierarchical Prefix Cache Management for Hybrid LLM Serving in Agentic Workloads
+  - result: §4.2 그림 8 및 SGLang 비교에서 Weka·TraceLab의 p99 TTFT가 vLLM-Marconi 대비 최대 5.73×, SGLang-HiCache 대비 최대 5.44× 개선됐다.
+  - assumption: 체크포인트 간격을 적응적으로 바꾸고 KV·체크포인트 퇴출을 조율한다. Qwen3.5-9B, H100 80 GB 한 장, HiState GPU 캐시 약 45 GiB, pinned CPU 96 GiB, 디스크 150 GiB.
+  - endpoint: 트레이스 재생의 p95/p99 TTFT 비율과 캐시 계층 용량 GiB.
+  - open: §4.2에서 vLLM-Disk 대비 Weka의 추가 tail 이득이 작고 p50은 소폭 악화됐다. Premix의 B200 트레이스와 같은 설정에서 우열은 확인되지 않았다.
+  - contradicts: arXiv:2411.19379의 vLLM-Marconi 구현보다 두 trace의 tail TTFT가 개선됐다. 디스크를 붙인 vLLM-Disk가 계층화 자체의 이득을 통제하는 더 가까운 비교다.
+- arXiv:2610.08553 (2026-10) DeltaTTT: Layerwise Optimization for Nonlinear Recurrent Memory
+  - result: §5.2 표 3에서 LaCT 계열 DeltaTTT의 단일 needle 평균 50.47%, parallel LaCT 37.87%, serial LaCT 28.25%였다. 다른 backbone에서 multi-needle 평균은 DeltaTTT 7.35%, Gated DeltaNet 7.10%, full attention 26.05%였다.
+  - assumption: §4에서 2층 비선형 메모리의 각 층에 local target을 주고 상태 의존 delta update를 적용한다. 비교는 약 0.5B 모델과 92.5B 학습 토큰 규모다.
+  - endpoint: 단일·다중 needle 정확도 %, 학습 loss. 표 1의 32K 단일 needle 평균은 serial 11.13%, parallel 30.87%였다.
+  - open: §8에서 DeltaNet보다 느리고 메모리를 더 쓰며, 1× 폭의 2층 메모리만 평가했다고 명시한다. 실측 메모리 일치 시 순위는 확인되지 않았다.
+  - contradicts: LaCT의 같은 SwishGLU 설정에서 serial 업데이트의 이점이 성립하지 않았다. 층별 local target을 적용한 DeltaTTT가 parallel 기준을 넘었다.
+- arXiv:2611.34985 (2026-10) Interference-Aware DeltaNet for Streaming Data
+  - result: §§2–3 식 4–6, §4 표 1. Delta 쓰기의 과거 key 간섭 항은 현재 key와 과거 key의 내적에 비례한다. IA-DeltaNet은 오류 측정 주소와 쓰기 방향을 분리한다. Qwen3.5-4B에서 마지막 2개 프레임을 보여주는 조건의 TempCompass/NExT-QA는 65.4/71.1%, Gated DeltaNet은 58.6/67.5%였다. MVBench에서 IA-DeltaNet과 DeltaNet은 55.2%로 같았다.
+  - assumption: 단위 key를 쓰는 유도와 과거 key 기하를 추정하는 비디오 streaming 설정. arXiv의 제출일은 식별자와 달리 10월 28일로 표시된다.
+  - endpoint: 과거 key 응답의 변화와 비디오 QA 정확도(%).
+  - open: 표 1의 메모리 비용은 O(1) 분류이며 실측 동일 비트 비교는 미확인이다. 저정밀 상태와 긴 텍스트 생성에서의 효과도 미확인이다.
+  - contradicts: arXiv:2612.13272의 결과와 양립한다. 쓰기 방향 분리는 비디오 QA를 개선했고, 고정 양의 마진에서의 반복 수정 용량은 별도 조건이다.
+- arXiv:2609.38169 (2026-09) STEPQuant: When and Where Errors Matter in Delta-Rule Recurrent State Quantization
+  - result: Qwen3.8-27B @4 80.51 vs FP32 80.60
+  - assumption: contractive transition; one-step row impact
+  - endpoint: 7-task accuracy %
+  - open: 4 b on MoE; 2-3 b
+  - contradicts: 균일 INT4의 실패를 4비트대 혼합 정밀도 전반으로 일반화하는 해석에 반대되는 증거다.
+- arXiv:2609.38166 (2026-09) LeapQuant: Efficient Linear Attention with Accurate Recurrent State Quantization
+  - result: 84.4 at 6 b vs best baseline 60.1
+  - assumption: windowed update with FP buffer
+  - endpoint: avg accuracy %
+  - open: no STEP/GGA comparison seen
+  - contradicts: 같은 명목 비트에서 매 토큰 재양자화 비교군보다 높음. 보상 버퍼까지 동일한 메모리로 맞춘 우위는 미확인.
+- arXiv:2609.04434 (2026-09) What Attention Recalls and Recurrence Controls in Hybrid Language Models
+  - result: 표 1의 Qwen3.5-4B에서 리스트 인덱싱은 전체 100%, KV-only 98%, recurrent-only 0%였다. 응답 언어 준수는 각각 97%, 1%, 70%였다. KV와 recurrent state를 다른 prefix에서 가져온 교차 이식에서 값과 응답 언어가 모두 맞은 비율은 두 모델에서 99% 이상이었다.
+  - assumption: split-prefill 후 한 메모리만 보존하거나 서로 다른 donor의 메모리를 결합한다. Qwen3.5-4B와 Falcon-H1-3B, 세 seed로 평가한다.
+  - endpoint: 정확 회상·언어·페르소나 준수 정확도 %, 계층적 bootstrap 95% CI.
+  - open: §Limitations의 개입은 생성에 대한 기능적 기여를 측정한다. 저정밀 상태의 장출력 정답률 및 같은 바이트 상한에서의 trade-off는 확인되지 않았다.
+  - contradicts: KV-only에서 exact recall이 보존된다는 이유로 recurrent state를 제거해도 생성 행동이 보존된다는 해석에 표 1이 반례를 제공한다.
+- arXiv:2609.30950 (2026-09) Low-Bit Recurrent States in Hybrid Language Models
+  - result: 3.3-27.9x lower excess NLL at 4 b, per-token write-back
+  - assumption: independent noise; approximate erase
+  - endpoint: excess NLL nats, RULER recovery
+  - open: model overestimates gain 1.7-2.6x
+  - contradicts: 동일 논문의 범위·균일 배분보다 Kimi 일부 조건에서 우세하다. 단순 쓰기 계수 기준선이 더 낮은 NLL을 보이는 표 1의 조건도 있다.
+- arXiv:2609.39185 (2026-09) Low-Discrepancy Dither for Quantized Recurrent State Caches
+  - result: lower KL than SR in 15/15, median 31%
+  - assumption: no-decay constant-write theory
+  - endpoint: KL
+  - open: task accuracy
+  - contradicts: arXiv:2611.38968 (SR/RTN 순위)
+- arXiv:2609.33477 (2026-09) Just Let Linear States Forget the Distant Past: Prefix Caching via SuffixReplay for Hybrid LLMs
+  - result: replaying k=128 anchors keeps 100 / 99.7% (Qwen3.5-4B) and 99.1 / 100% (Qwen3.6-27B-FP8) of full-prefill LongBench QA / RULER score; OLMo-Hybrid-7B at k=512 95.9 / 91.4%
+  - assumption: linear-attention states forget distant input
+  - endpoint: percent of full-prefill score, one emulated hit per sample
+  - open: KV rows written after an approximate hit; repeated hits
+- arXiv:2609.35832 (2026-09) When Should LLMs Trust Their Own Revisions? A Risk-Aware Study of Intrinsic Self-Correction
+  - result: §4.3. Llama-3.1-8B GSM8K 정확도는 17.44%→42.99%, 최초 정답 중 19.1%는 수정 후 오답. Qwen2.5-7B BoolQ는 80.83%→72.32%, 선택적 수정에서 86.02%. Qwen3-Coder-30B-A3B Corr2Cause에서는 선택기가 56.06%에 머물고 일괄 수정이 83.70%.
+  - assumption: 외부 증거 없이 초기 답을 한 번 재검토. 오픈 가중치 모델과 세 벤치마크, 프롬프트 통제 실험은 BoolQ.
+  - endpoint: 정확도 %, 최초 정답 조건부 손상률 %, 최초 오답 조건부 회복률 %.
+  - open: §6. 더 어려운 최신 벤치마크 및 교차 도메인 전이 미확인. 상태 양자화, 장문 생성, 내부 사실 수정은 미측정.
+  - contradicts: 같은 논문에서 순정확도 상승과 최초 정답 손상이 공존. 선택적 수정도 Corr2Cause에서 일괄 수정의 회복을 놓침.
+
+## Searches already made
+
