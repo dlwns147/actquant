@@ -16,7 +16,7 @@
   (confirmed by the user 2026-12-17, G-46; derivation process/derivations/cak1).
   (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
   than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /
-  MultiAlloc / HqeKV); the joint split comes after.
+  MultiAlloc / HqeKV); the joint split comes after. (G-81) The short-term target is the STATE model first; KV second.
 - D2 (G-31 a): dynamic KV allocation / quantization on a dense model — acceptance: same rule on dense — missing: everything — open (paused by
   D-089 scope).
 - D3 (D-087): a packed engine that measures the runtime memory of every D1 arm at serving throughput — acceptance: codec oracle pass and
