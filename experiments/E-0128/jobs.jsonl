@@ -1063,3 +1063,6 @@
 {"run_id": "E-0128-p71help", "event": "eta", "eta": "2026-12-17T19:15"}
 {"run_id": "E-0128-p69acc-HG7s14", "event": "end", "status": "done", "t": 1797500751}
 {"run_id": "E-0128-p52acc-DB7s14", "event": "end", "status": "done", "t": 1797500751}
+{"run_id": "E-0128-p70-P70J72", "event": "end", "rc": "killed by PI (G-65: state first)", "t": 1797501014}
+{"run_id": "E-0128-p70-P70J82", "event": "end", "rc": "killed by PI (G-65: state first)", "t": 1797501014}
+{"run_id": "E-0128-p70-P70J93", "event": "end", "rc": "killed by PI (G-65: state first)", "t": 1797501014}

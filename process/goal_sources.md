@@ -97,3 +97,4 @@
 - G-62 (2026-12-17 18:3x) "왜 계쏙 group 을 쓸려고하는거임대체:?" -> rejected: head groups in state costs or plans (group costs, group rescaling, group DP); head level only.
 - G-63 · 12-17 18:4x · "아니 그리고 생성한 거나 topk 로짓정도만 저장하게 하면 안됨? 만들어 놓은 토큰을 분석하든지 하면 되지 않나?" -> p72 (teacher-forced JSD on saved MATH generations)
 - G-64 · 12-17 18:5x · "아 그니까 왜 그룹 보정이 이기는지 분석을 하라고" + "아니 좀 실험 결과만 띡 내놓지 말고 잘안되면 원인을 분석하든가 해야 개선을 하지" -> p73
+- G-65 · 12-17 18:5x · "지금 state 도 확정못하는데 왜 계속 KV+state 까지하려고하는데" -> p70 accuracy runs killed; state only until settled
