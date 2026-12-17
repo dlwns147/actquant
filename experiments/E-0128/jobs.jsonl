@@ -896,3 +896,12 @@
 {"run_id": "E-0128-p67-cells-g7", "event": "eta", "eta": "2026-12-17T14:30"}
 {"run_id": "E-0128-p67d-worker-g5", "event": "eta", "eta": "2026-12-17T14:30"}
 {"run_id": "E-0128-p67d-worker-g7", "event": "eta", "eta": "2026-12-17T14:30"}
+{"run_id": "E-0128-p68smoke", "exp": "E-0128", "event": "launch", "status": "queued", "where": "Slurm RTXPro6000 job 1819952", "eta": "queue-dependent; teacher ~2 min + 6 cells ~1 min + load ~3 min", "end_file": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128/p68/done/smoke"}
+{"run_id": "E-0128-p67-cells-g5", "event": "end", "status": "done", "rc": 0, "t": 1797478243, "why": "PI: worker finished; all p67 done markers present"}
+{"run_id": "E-0128-p67-cells-g7", "event": "end", "status": "done", "rc": 0, "t": 1797478243, "why": "PI: worker finished; all p67 done markers present"}
+{"run_id": "E-0128-p67d-worker-g5", "event": "end", "status": "done", "rc": 0, "t": 1797478243, "why": "PI: worker finished; all p67 done markers present"}
+{"run_id": "E-0128-p67d-worker-g7", "event": "end", "status": "done", "rc": 0, "t": 1797478243, "why": "PI: worker finished; all p67 done markers present"}
+{"run_id": "E-0128-p67-pi-g0", "event": "end", "status": "done", "rc": 0, "t": 1797478243, "why": "PI: worker finished; all p67 done markers present"}
+{"run_id": "E-0128-p67-pi-g1", "event": "end", "status": "done", "rc": 0, "t": 1797478243, "why": "PI: worker finished; all p67 done markers present"}
+{"run_id": "E-0128-p67-pi-g2", "event": "end", "status": "done", "rc": 0, "t": 1797478243, "why": "PI: worker finished; all p67 done markers present"}
+{"run_id": "E-0128-p67-pi-g4", "event": "end", "status": "done", "rc": 0, "t": 1797478243, "why": "PI: worker finished; all p67 done markers present"}

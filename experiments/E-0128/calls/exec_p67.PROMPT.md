@@ -41,3 +41,12 @@ setup, scored as JSD(B2, cell) and KL per token (no teacher). Cheapest route fir
 give it, rerun base + cells keeping the base's full (or top-k=64 + tail mass) probabilities per token for 2048 windows
 (the p64 set: 128 x 2048, stride 128) and for L8k. Smoke one cell and report the direct value / SE for it before the
 full run. Append jobs lines with eta. End after launching.
+
+## Continuation 2 (PI, 12-17 12:4x)
+All steps done (31 main done markers; direct arm ddone incl. dana). Run p67ana.py (difference arm) and read p67/dana.json;
+fill results/probes/p67.md section 3 and report.md. Note from the dsmoke: direct JSD(B2, cell) for H_0_0_3 = 3.57e-3 and
+H_0_0_8 = 3.60e-3 (z ~13), i.e. width 3 and width 8 give the SAME divergence: the direct arm at the 2-bit base seems to
+measure the re-rounding cascade (any change of one head moves every other 2-bit head), not the head's damage. Test that
+explicitly: across all heads, ratio D(8)/D(3), Spearman of D with the difference-gains, and whether D varies by head at
+all beyond layer. Answer first in one line each: (1) does a longer window raise the difference-arm signal (history vs
+token count)? (2) is the direct arm a cascade-size measurement? No new GPU runs; end.
