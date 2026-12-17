@@ -43,4 +43,5 @@ fixed_untested: [{setting: "...", fixed_in: "pN or brief", conclusion_rests_on_i
 how_sure: "..."
 answers_request: "yes | narrower: <how>, directive <quote>"
 next: "measurement | outcome A means ... | outcome B means ..."
+derivation: "none | <derivation id> A<k>: holds | violated | inconclusive, scope ..."
 ```

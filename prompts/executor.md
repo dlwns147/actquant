@@ -44,16 +44,17 @@ in rule 16. Never run evaluation units.
   `Download` places only.
 Brief kinds:
 - a **prepare-only** brief ("prepare only; no launch"): write and smoke the code, put the exact launch command(s),
-  GPUs needed and expected time under "Launch" in `results/probes/pN.md`, and start nothing on GPUs beyond the smoke;
+  GPUs needed and expected time under "Launch" in `results/probes/pN.md`, start nothing on GPUs beyond the smoke, and
+  end it `status: prepared`;
 - a **prepare-and-launch** brief ("prepare, then launch on <lanes>"): the same, then, when its smoke passed and those
-  lanes are free (check them first), start the run there yourself (jobs.jsonl lines as rule 6), say so under
-  "Launch", and end the call; a lane in use -> as prepare-only;
+  lanes are free (check them first), start the run there yourself (jobs.jsonl lines as rules 5-7), say so under
+  "Launch", and end it `status: launched` with the run ids; a lane in use -> as prepare-only;
 - a **fact probe** names its facts (a count, a dtype, a cost) and the follow-up for each possible answer: measure
   each, and its follow-up when the answer calls for it; report no result on the question;
 - a **First test** names a contrast with its control arms: run exactly those arms on the named development units and
   report each arm's numbers per unit and level, and every comparison you made and the units you looked at; the PI
   applies the brief's go / retire / in-between rule.
-End `pN.md` with `status: probed` (or `failed` and why).
+End `pN.md` with its status: `prepared` or `launched` (above), `probed` when the numbers are in, or `failed` and why.
 
 ## Files and edits
 1. **First**, if `experiments/{E}/report.md` does not exist, copy `templates/report.md` there (`status: running`); if it

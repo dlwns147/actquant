@@ -5,70 +5,14 @@ One Claude session, the **PI**, runs a project. Fresh model calls do the work ar
 - Two scouts propose questions blind to each other; each starts from a different source (the literature, our
   observations), they swap sources in stage 2, and the areas rotate every batch.
 - Both models run the value gate, which tries to retire each question before it gets an id.
-- The two models take turns as the author of preregs; the other model reviews them.
+- The model whose scout proposed a question authors its prereg; the other model reviews it.
 - Read-only reviews and audits go to the model that did not write what is judged.
 
-There is no engine and no orchestration code: the flow is this procedure plus the records below. The scripts in
-`scripts/` and `hooks/` are helpers that make no decision (each header says what it does; README lists them). Incident
-evidence behind the rules: the template repo's docs/PROCESS_history.md. The old engine is in the template's `reference/engine/`, for
-reference only.
+There is no engine: the flow is this procedure plus the records below. The scripts in `scripts/` and `hooks/` are
+helpers that make no decision (each header says what it does; README lists them). Incident evidence behind the rules:
+the template repo's docs/PROCESS_history.md.
 
-## Contents
-Grep `^##` for this map. Sections and what they cover:
-- The three standing rules
-- Roles and models
-- Records
-- Setup (once per project)
-  - Shell helpers and model calls
-- The loop
-  - The wait (watch.py)
-  - On every wake
-  - Hourly check
-  - Jobs: end lines, results, pausing
-  - GPU lanes: ready buffer, where GPU work runs, the idle order
-  - Portfolio
-  - Decision review
-- One idea, end to end
-  - 1. Questions
-  - Step 1: Theses and user directions
-  - Step 1: Frontier and choosing a batch's areas
-  - Step 1: When to run a batch
-  - Step 1: Budget and cycle time
-  - Step 1: Inputs the scouts get
-  - Step 1: PI leads and candidates
-  - Step 1: Run the scout batch
-  - Step 1: Pre-gate attack
-  - Step 1: Value gate
-  - Step 1: Apply the gate verdicts
-  - Step 1: First test and PARK
-  - Step 1: Derivation (math components)
-  - Step 1: Repair and re-gate
-  - Step 1: Record dispositions and adopted claims
-  - Step 1: Continuations
-  - Step 1: Calibration and trial measure
-  - 2. New experiment
-  - 3. Review
-  - Step 3: Before review 1 (decision table, sample size)
-  - Step 3: Run a review
-  - Step 3: Answer a review
-  - Step 3: Probe
-  - Step 3: Round cap
-  - 4. Fix check, then Lock
-  - 5. Execute
-  - Step 5: Who executes
-  - Step 5: Executor model tier
-  - Step 5: Write the brief and start the executor
-  - Step 5: Act on report status
-  - Step 5: Pre-launch check
-  - 6. Score
-  - 7. Audit
-  - 7b. Setup correction
-  - 8. Close
-- Project track (advancing the project, not only finding gaps)
-- Moving to another site (machine, container, or a session elsewhere)
-- Context
-- Keeping up with the kit
-- Problems with the kit itself
+Sections: `grep -n '^##' PROCESS.md`; read a step's whole `###` sub-section before doing it.
 
 ## The three standing rules
 Every prompt that proposes carries the first, every prompt that reviews carries the second, every prompt that runs,
@@ -105,19 +49,15 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium (`cx`) for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed at the same commit (other setting), other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
 **Effort cap: medium for top models.**
-- Every call runs at effort medium or lower by default, ad hoc ones included (a user-requested survey, a one-off
-  review or cross-review, a script that calls `codex exec` or `claude -p`).
-- A top model (Opus, Fable / Mythos, gpt-6.3-astra) never runs above medium, with or without a reason: the launch
-  guard refuses such a command (a call naming no model counts as top), `ex` runs Opus at medium, and the
-  session-start hook caps a user-level `effortLevel` for top models at medium. A lower model (Sonnet, gpt-6.2-sol)
-  may run high when a call needs it, with the reason in its brief.
-- Mechanical calls (launch checks, decision reviews) run at low.
-- The PI session too: `effortLevel: "medium"` in `.claude/settings.json` (templates/claude_settings.json).
-- Codex never runs code or experiments.
-- **Codex is never rationed for its usage window** (user, repeated in every project 12-13..15): no Codex seat moves to
-  Claude, no astra seat to sol, no Codex call is skipped, delayed, merged or left unsent because the window is high or
-  projected to fill. Only a call that actually fails on the limit changes anything: that seat runs on Claude (the
-  same role, `cl` / `cls`) until the reset, with one line in Now and one note to the user.
+- Every call runs at effort medium or lower, ad hoc ones included (a survey, a one-off review, a script that calls
+  `codex exec` or `claude -p`). A top model (Opus, Fable / Mythos, gpt-6.3-astra, or a call naming no model) never
+  runs above medium: the launch guard refuses it, `ex` runs Opus at medium, the session-start hook caps a user-level
+  `effortLevel`. Sonnet and gpt-6.2-sol may run high with the reason in the brief. Mechanical calls (launch checks,
+  decision reviews) run at low; the PI session at medium (`.claude/settings.json`, templates/claude_settings.json).
+- **Codex is never rationed for its usage window**: no seat moves to Claude or from astra to sol, and no call is
+  skipped, delayed or merged because the window is high or projected to fill. Only a call that fails on the limit
+  changes anything: that seat runs on Claude (the same role, `cl` / `cls`) until the reset, with one line in Now and
+  one note to the user. Codex never runs code or experiments.
 - Claude calls start with `--setting-sources user`: they never load the project's CLAUDE.md or its hook, so everything
   they need (directives in their scope, site notes, GPUs) goes into their brief.
 
@@ -127,10 +67,10 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 |---|---|---|
 | `CHARTER.md` | the user; section 1 is the one current version of the research directions (main goal / areas / how work is chosen / rules): the PI folds each new direction in at once, rewriting only the affected clauses (not appending), each citing its governing ids (`G-n, replaces G-m`), with a line in process/CHANGELOG.md (date, old ids, new ids, the change) | |
 | `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited (a log). A PI inference is never written as a user requirement without the user's confirmation | |
-| `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 4.5 KB (kit part ~3.8 KB) |
-| `RESEARCH.md` | PI, rewritten after every decision (Queue reconciled with finished work and current directives, superseded lines archived; `watch.py --lanes` warns above 5 KB): **Now** (the method in use, what runs with run ids, assigned GPUs and etas, what to do when each ends, what just finished, any reply owed, what will wake you, next action) / Standing / Queue / Recent (last 10) | <= 5 KB |
+| `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 4.5 KB (template <= 4.3 KB) |
+| `RESEARCH.md` | PI, rewritten after every decision (templates/RESEARCH.md): **Now** (the five lines of "Context", then GPUs, etas, the armed wait) / Standing / Queue (reconciled with finished work and directives) / Recent (last 10); `watch.py --lanes` warns above 5 KB | <= 5 KB |
 | `process/findings.md` | PI, every 4 h (Hourly check "Findings digest"): newest first, `## <date time>` per digest | |
-| `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md); rules below the table | active <= 3 KB |
+| `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): "Directives" below | active <= 3 KB |
 | `process/sites.md` | PI: one block per machine / container the project runs on (root, Claude binary, compute and our GPUs, assets, template clone, site notes, probe, container create line; templates/sites.md); the hook prints this machine's block | |
 | `process/memory.md` | PI: the project's memory (lessons, user preferences on how to work, pointers), one line each; travels with git and is printed in every Resume; Claude's own auto-memory is never used for the project (it stays on one machine and folder) | <= 3 KB |
 | `process/methods.md` | PI, at every close that supports a claim: the method it enables or why none (step 8) | |
@@ -139,7 +79,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | `process/CHANGELOG.md` | PI: every change of a project rule or of the kit version (date, what, why, superseded directive) | |
 | `decisions.jsonl` | PI: questions for the user and deferred decisions (templates/decisions.example.jsonl); rows are updated by id, closed rows stay; an overreaching row gets `superseded_by` | |
 | `process/theses.md` | PI: the 1-4 directions every adopted claim must move (templates/theses.md) | |
-| `process/observations.md` | PI, at every close: our measured results that no claim explains yet; the only project input scouts read (templates/observations.md) | |
+| `process/observations.md` | PI, at every close: our measured results that no claim explains yet; the only project results scouts read (templates/observations.md) | |
 | `scouts/<batch>/` | the two scouts' lists, `areas.md`, `leads.md`, `candidates.md` + `keys.md`, the gates' `gate_codex.md` / `gate_claude.md`, the PI's `dispositions.md` | |
 | `experiments/index.md`, `HISTORY.md` | generated by `python scripts/history.py` (after each decision and at every hourly check) | generated |
 | `experiments/E/prereg.md`, `prereg.lock` | the author (step 2), saved by the PI; lock = `sha256sum prereg.md` after the review; earlier revisions as `prereg.rN.md` | |
@@ -155,40 +95,32 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | `knowledge/` | PI: claims, graveyard, outcomes, literature (templates/knowledge/SCHEMA.md) | |
 | `archive/engine/` | engine-era pages, kept as is, read on demand | |
 
-**Directives** (`process/directives.md`):
-- Each entry: id, date, scope, the user's words verbatim. Your reading goes on a separate `PI reading:` line; a
-  reading that narrows scope beyond the words waits for the user's confirmation, as a decisions row.
-- **Only the user's instructions and rejections are entries.** A user's question ("should we X?", "isn't Y
-  better?") is answered, never recorded as an instruction or a rejection; the PI's own choices go to decisions.jsonl
-  with their reason, never here. A preference ("if possible", "prefer") stays a preference in the reading, never a
-  prohibition.
-- **A repeated direction is a miss.** When the user repeats a direction or asks why a setting was fixed ("why X?",
-  "I asked for Y"), the earlier one was not carried out: a decisions row (what was done instead, why it slipped),
-  then check every open design, brief and Queue line against it and record in Now which one now answers it (vary
-  the setting, add the arm) or why none can yet; a lesson line in process/memory.md.
-- **A rejected option** (the user's own words: "stop proposing X", "not X") is an entry with scope `all` read
-  `rejected: <option> (the user's words; why)`.
-  Before proposing a design, setting or next step to the user, check it against these entries; a rejected option
-  comes back only with what is new since the rejection, said in the proposal.
-- **One current set.** Every original entry is kept verbatim (id, date, scope, words), Active or Retired.
-- Compare a new directive with every active one. A later instruction replaces only the clauses it explicitly changes;
-  unaffected obligations, exceptions and scopes stay: rewrite the old entry's current reading, citing both ids. Move
-  only a fully replaced entry to Retired, with `superseded by D-n`.
-- Precedence ambiguous -> open a decisions row; meanwhile continue compatible work, assuming no new permission and
-  dropping no restriction.
-- Retire a clause as `kit <commit>` only when that commit covers its full scope for every affected role.
-- Never drop a requirement to meet the size cap: merge overlapping entries instead. A merge is one new Active entry
-  `- D-n · date · scope · merged D-a, D-b, ... — <the current rule, every obligation of each kept with its own scope
-  and exceptions ("D-a, KV only: ...")>`; the originals
-  move to Retired verbatim with `merged into D-n`.
-- Tidied by `dtidy` from the hourly check ("Hourly check"); the hook prints `DIRECTIVES INCOMPLETE` when not all of Active
-  fits: read the whole file before any decision, dispatch or launch, and consolidate in that wake.
-- Every role gets its directives whole: `python3 scripts/directives.py <scope>` (scopes PI, exec, audit, scout, gate;
-  `all` always included) goes into the executor brief and the scout, gate and audit packets; a reviewer, fix-check,
-  launch-check or reader packet gets `python3 scripts/directives.py all > <packet>/directives.md` when the file has
-  entries; so does a Codex author packet (`$D/calls/author/directives.md`).
+### Directives
+`process/directives.md` holds the user's instructions on how to work and the options the user rejected, nothing else.
 
-**General statements** (decisions, findings digest, claims, Now, replies): a sentence saying what something does or
+| The user | Entry |
+|---|---|
+| gives an instruction | id, date, scope, the words verbatim; your reading on a separate `PI reading:` line (a reading narrower than the words waits for the user's confirmation, as a decisions row) |
+| rejects an option in their own words ("stop proposing X", "not X") | scope `all`: `rejected: <option> (the user's words; why)`; check proposals against it; the option comes back only with what is new since, said in the proposal |
+| asks a question ("should we X?", "isn't Y better?") | none: answer it. A preference ("if possible", "prefer") stays a preference in the reading, never a prohibition; the PI's own choices go to decisions.jsonl |
+| repeats a direction or asks why a setting was fixed | A repeated direction is a miss: a decisions row (what was done instead, why it slipped), every open design, brief and Queue line checked against it, Now says which one now answers it (vary the setting, add the arm) or why none can yet; a lesson in process/memory.md |
+
+- **One current set.** Every original entry is kept verbatim, Active or Retired. A later instruction replaces only the
+  clauses it explicitly changes: rewrite the old entry's current reading, citing both ids; only a fully replaced entry
+  moves to Retired (`superseded by D-n`). Precedence ambiguous -> a decisions row; meanwhile compatible work goes on,
+  assuming no new permission and dropping no restriction. Retire a clause as `kit <commit>` only when that commit
+  covers its full scope for every affected role.
+- **Size.** Never drop a requirement to meet the cap: merge overlapping entries into one new Active entry (`merged
+  D-a, D-b`, every obligation kept with its own scope); the originals move to Retired verbatim (`merged into D-n`).
+  `dtidy` does this when `--lanes` prints `DIRECTIVES` ("Hourly check"). The hook prints `DIRECTIVES INCOMPLETE` when
+  Active did not fit: read the whole file before any decision, dispatch or launch, and consolidate in that wake.
+- **Every role gets its directives whole**: `python3 scripts/directives.py <scope>` (PI, exec, audit, scout, gate;
+  `all` entries always included; `every` prints every Active entry) into the executor brief and the scout, gate and
+  audit packets; reviewer, fix-check, launch-check, reader and Codex author packets get `directives.py all >
+  <packet>/directives.md` when the file has entries.
+
+### General statements
+In decisions, the findings digest, claims, Now and replies, a sentence saying what something does or
 does not change, suffices for, or is optimal for, beyond the runs that measured it, cites a reviewed derivation
 (`drv-n`) or carries its scope (`scope: <models, settings, n units or builds, criterion>`); unproved, it is written as
 "measured on ... only". A row that overreached gets `superseded_by` (a decisions field) and its sentence is never
@@ -274,9 +206,8 @@ state).
 - **ssh reuse.** Remote checks (GPU state, job alive, log tail) reuse one ssh connection per server: the hook adds
   ControlMaster / ControlPersist to ~/.ssh/config and every ~/.ssh/*.conf with hosts (configs passed with `ssh -F`); a
   config kept elsewhere needs the same block (templates/site_status.example.sh shows the options inline).
-- **Cache.** `FORCE_PROMPT_CACHING_5M=1` for read-only calls only (a one-shot call never reuses its cache after 5
-  minutes; the default 1-hour cache write costs 2x the input price against 1.25x). Executors keep the default: they
-  wait on jobs between turns.
+- **Cache.** `FORCE_PROMPT_CACHING_5M=1` for read-only calls only (one-shot); executors keep the default 1-hour
+  cache (they wait on jobs between turns).
 
 ## The loop
 
@@ -294,13 +225,10 @@ state).
   - a lane of ours stays idle (10 min), or an executor releases lanes while it still runs (`release` line);
   - the wait time ends ("wait ended, no event": the GPU checker and a re-arm, not the hourly check, which only its
     scheduled prompt starts).
-  Events close together wake once: 2 min after the first, or up to 10 min while every event so far is an ended call,
-  15 min while another call of the same experiment or batch still runs (a failure, run end, stall or idle lane keeps
-  2 min). kit.json `"watch"` changes the minutes (`gather_s`, `calm_gather_s`, `sibling_gather_s`). Under the WAKE
-  lines it prints the end of each ended call's answer, its experiment's Decision table / Probes needed lines, the log
-  end of a failed or stalled run (local or one ssh `tail`), the lanes now and RESEARCH.md Now, cut to ~2800 characters
-  (what a Monitor event shows); the full text is in process/last_wake.txt, read only when the event says cut or a
-  fact is missing.
+  Events close together wake once (2 min after the first; longer while only calls ended or a sibling call still
+  runs: watch.py header, kit.json `"watch"`). Under the WAKE lines it prints each ended call's answer end, its
+  experiment's Decision table / Probes needed lines, a failed or stalled run's log end, the lanes now and Now, cut to
+  ~2800 characters; the full text is in process/last_wake.txt, read only when the event says cut or a fact is missing.
 - A call that ended while you were still in your turn starts that gathering (it shares the next wake). Any other end,
   stall or away notice that already holds when the wait starts wakes at once: handle it, or pass `--ok "<text>"` (a piece
   of the printed line, never a blanket word such as `idle`) once its reason is in Now. An explained idle or stall stays
@@ -313,17 +241,15 @@ state).
   interactive turn arms one.
 
 ### On every wake
-1. **Two model calls for an ordinary wake** (each call re-reads the whole context): (a) the Monitor event is the
-   wake output (WAKE lines, each ended call's answer end, decision lines, a failed run's log end, the lanes now, Now):
-   decide, then send in one message, as parallel tool calls, every record write, start, `--lanes`, whatever the wake
-   left open (a report's verdict lines, a probe file) and the re-arm; (b) act on what those showed, or end. Take more
-   calls only for what (a) showed is missing. The full Resume is for
-   a session start, a compaction or missing state. A wake whose conditions are all already explained in Now (`--ok`),
-   with nothing else changed, is one short turn: the GPU checker, re-arm, end; no re-reading of records.
-2. **Run the GPU checker**: `python3 scripts/watch.py --lanes`, its idle / busy line in Now (idle lanes first),
-   once per wake, with the re-arm (the wake's own "lanes now" line serves until then; with that line missing, run it
-   first too). A project with GPUs and no probe (`NO GPU PROBE`)
-   writes process/site_status.<site>.sh (or process/site_status.sh) before anything else; "no idle lane" is never assumed without this output.
+1. **Two model calls for an ordinary wake** (each call re-reads the whole context): (a) read the Monitor event,
+   decide, and send in one message, as parallel tool calls, every record write, start, `--lanes`, whatever the wake
+   left open (a report's verdict lines, a probe file) and the re-arm; (b) act on what those showed, or end. More calls
+   only for what (a) showed is missing. A wake whose conditions Now already explains (`--ok`), with nothing else
+   changed, is one short turn: GPU checker, re-arm, end. The full Resume is for a start, a compaction or missing state.
+2. **GPU checker**: `python3 scripts/watch.py --lanes` once per wake, with the re-arm (until then the wake's "lanes
+   now" line serves; without it, run it first); its idle / busy line goes in Now, idle lanes first. `NO GPU PROBE`
+   (GPUs and no probe) -> write process/site_status.<site>.sh before anything else; "no idle lane" is never assumed
+   without this output.
 3. **Handle in this wake**, never at a later check, what the wake is about when it is a failure, a stall, a freed lane
    or a completion other work waits on:
    - a call that ended -> its answer end is in the wake (the whole answer: "A finished call"), act on its status; a
@@ -334,9 +260,8 @@ state).
      it, and start the fix round or the retry with what it was doing;
    - a run gone without an end line -> `python3 scripts/watch.py --reconcile`;
    - an idle lane -> the idle order (below).
-   Then the RESEARCH.md Queue: an open user request or deliverable whose last progress is over 6 h old gets its next
-   step in this wake, before new work (a derivation, a design, a decision row naming its blocker), and its line gets
-   the new time.
+   - a RESEARCH.md Queue item (open user request or deliverable) with no progress for 6 h -> its next step now, before
+     new work (a derivation, a design, a decision row naming its blocker); its line gets the new time.
 4. Act (below), update the records, re-arm the wait, end the turn. **Never end a wake unarmed**: with any gate, call,
    run or freed lane pending, the wake ends only after a `watch.py --until` wait runs as a Monitor and Now
    names the next event and what follows it.
@@ -348,55 +273,46 @@ storage; the last dtidy; RESEARCH.md Now and Queue); a part shown `UNKNOWN` is c
 Then act on it, in this order, with the maintenance commands (cleanup, kit pull, history.py, commit / push) batched
 in one call:
 - **Watch and lanes**: when `--lanes` printed `UNARMED`, the first act is to start `python3 scripts/watch.py --until
-  <next check>` in the background; then the GPU checker in the check line, the ready buffer and the idle order
+  <next check>` with the Monitor tool; then the GPU checker in the check line, the ready buffer and the idle order
   ("GPU lanes" below).
 - **Requests and follow-ups**:
   - each open user request or deliverable in RESEARCH.md Queue: its completion condition, last substantive progress
-    and time, the locked decisive test or the one blocker. A request the user repeated, 24 h of active work with no
-    substantive progress, or a design review at the round cap on one question gets an answer and its next permitted
-    action in this check, before any discretionary batch; user pauses and external waits are recorded as such;
+    and time, the locked decisive test or the one blocker. One with no progress for 6 h, repeated by the user or at
+    the round cap gets its next permitted action in this check, before any discretionary batch; user pauses and
+    external waits are recorded as such;
   - every `FOLLOW-UP` line `--lanes` prints (it names the case) is acted on by the step-1 rules: re-gate, apply,
     assign the check, or record why it stops;
   - every `RESULT` line (an experiment's eta, `OVERDUE` or a missing eta: "Jobs" below).
-- **Directives**: when `--lanes` prints `DIRECTIVES` (Active over 3 KB), start `dtidy` (helpers): a background Sonnet
-  call merges overlapping entries and retires replaced ones by the rules in "Directives" above; `directives.py
-  --check` replaces the file only when every entry line survived. Next wake: read `process/tidy/check.txt` and the
-  new Active (a wrong merge is fixed by hand); a failed check leaves the file unchanged, so retry once, else merge
-  by hand. Not the PI's own model or context: housekeeping goes to the small model.
+- **Directives**: `DIRECTIVES` (Active over 3 KB) -> `dtidy` (a background Sonnet call, "Directives" rules; the file
+  is replaced only when `directives.py --check` finds every entry line). Next wake: read `process/tidy/check.txt` and
+  the new Active, fix a wrong merge by hand; a failed check left the file unchanged: retry once, else merge by hand.
 - **Jobs and processes**: ended runs get their end lines ("Jobs" below); `python3 scripts/slots.py status` in the
   check line; every `stray` line handled (ended, or restarted with `bg`); helpers.txt holds only helpers whose purpose
   is still open.
-- **Storage**: hourly.py runs this site's cleanup script (process/site_cleanup.<site>.sh, else site_cleanup.sh: our
-  temporary files, caches, copies of closed experiments on other servers, task-only downloads) and prints what it
-  freed; put the freed space in the check line. Every delete in it goes through `scripts/unused.py` (nothing open,
-  running from, named by an open run or live call, or changed in the last 30 min is removed; `--ssh` on a server);
-  a script without it is not run (`NOT RUN`). `NO CLEANUP SCRIPT` -> write one in this check
-  (templates/site_cleanup.example.sh). A temporary file or folder of ours the script missed (seen in df, the probe, a
-  report's Cleanup list) is deleted now and its place added to the script, so the next check deletes it by itself. Storage over 90% of a disk or
-  quota is handled before anything else is started.
-- **Kit and spend**: `python scripts/issue.py list`; a kit rule that slowed the work since the last check (idle
-  lanes, waiting work) -> `issue.py report` ("Problems with the kit itself"); `git -C <template clone> pull && python3 <template
-  clone>/scripts/install_hook.py --no-push-only` (user notification settings off, applied without a restart) -> newer
-  than `Kit:`? follow the clone's UPGRADING.md ("Keeping up with the kit"). `python scripts/history.py`: it also prints
-  the model spend of the last 24 h from scripts/cost.py (Claude calls by role, the PI session's own spend, Codex fresh
-  / cached tokens by role and the Codex plan window with its rise per hour, $ per claim adopted and per experiment
-  closed) and appends it to process/spend.jsonl. Put it in the check line; a role whose spend bought nothing for a day
-  is the next thing to change. The Codex window figure is information only (see "Roles and models").
+- **Storage**: hourly.py runs this site's cleanup script (process/site_cleanup.<site>.sh, else site_cleanup.sh) and
+  prints what it freed (into the check line). Every delete in it goes through `scripts/unused.py` (nothing open,
+  running, named by an open run or live call, or changed in the last 30 min; `--ssh` on a server); a script without
+  it is `NOT RUN`, and `NO CLEANUP SCRIPT` -> write one now (templates/site_cleanup.example.sh). A temporary file of
+  ours the script missed is deleted now and its place added to the script. A disk or quota over 90% is handled before
+  anything else starts.
+- **Kit and spend**: `python scripts/issue.py list`; a kit rule that slowed the work since the last check ->
+  `issue.py report` ("Problems with the kit itself"); `git -C <template clone> pull && python3 <template
+  clone>/scripts/install_hook.py --no-push-only`; newer than `Kit:` -> "Keeping up with the kit". `python
+  scripts/history.py` also prints the last 24 h of model spend (scripts/cost.py: by role, the PI's own, the Codex
+  window, $ per adopted claim and closed experiment; appended to process/spend.jsonl): put it in the check line; a role
+  whose spend bought nothing for a day is the next thing to change. The Codex window is information only.
 - **Commit and push** the records (`git add -A; git diff --cached --quiet || git commit -qm "records <time>"; git
   push -q`, which also pushes an earlier commit whose push failed); also right after a decision or a user instruction
   you would not want to lose with the session.
-- **Findings digest**, when `--lanes` prints `FINDINGS DIGEST due` (none in the last 4 h): the important findings
-  since the last digest, newest first at the top of process/findings.md under `## <date time>`, and in this check's
-  reply. Written for a reader outside the project (an advisor, a colleague) who knows the field but has never seen
-  the records: it opens with two or three sentences on where the project stands (the goal and what is still missing);
-  then one short paragraph per finding: the question in plain words; what was compared, each method or setting named
-  by what it does (never only a code such as an experiment id, a setting label, a directive or thesis id, an internal
-  abbreviation; ids go only in a trailing bracket for lookup); the result with numbers, their units and what the
-  uncertainty means (e.g. "+3 points, within noise"); what it changes for the project (the decision or next step);
-  how sure (audited, single run, unaudited). What counts: scored verdicts and their `finding` lines, First test go /
-  retire / in-between results, gate adoptions and retirements, audit corrections, a premise that failed; `none` when
-  nothing new was learned. Facts only from report.md, verdict.json, audits and dispositions, never from memory; runs
-  and calls without a result are not findings.
+- **Findings digest**, when `--lanes` prints `FINDINGS DIGEST due` (none in the last 4 h): newest first at the top of
+  process/findings.md under `## <date time>`, and in this check's reply. For a reader outside the project who knows
+  the field: two or three sentences on where the project stands (the goal, what is still missing); then per finding
+  one short paragraph: the question in plain words, what was compared (each method or setting named by what it does;
+  ids only in a trailing bracket), the result with numbers, units and what the uncertainty means ("+3 points, within
+  noise"), what it changes for the project, how sure (audited, single run, unaudited). Findings: scored verdicts and
+  their `finding` lines, First test results, gate adoptions and retirements, audit corrections, a failed premise;
+  `none` when nothing new. Facts only from report.md, verdict.json, probe files and their readings, audits and
+  dispositions; runs and calls without a result are not findings.
 - **Status summary**, the check's reply (in the user's language, short): one line per thing in progress (runs,
   executor calls, reviews, batches): what it is, why (the question or thesis it serves, in plain words), when it
   ends (eta or the event it waits for); then the next decision and anything the user must answer; last, the
@@ -410,7 +326,7 @@ in one call:
   - SLURM still in `squeue -h -j <id>` -> running; if squeue itself fails, record nothing and look again next hour.
   - Gone from squeue -> ended: rc / run time from `sacct -j <id> -X -n -P -o State,ExitCode,ElapsedRaw,AllocTRES`
     where sacct works, else from the log stamps (`START <epoch> <host> GPUS=..`, `EXIT <rc> <epoch>`).
-  - ssh / local: `kill -0` on the host, else the log.
+  - ssh / local: the log's or `end_file`'s EXIT stamp (never `kill -0`: true for a zombie).
 - `python3 scripts/watch.py --reconcile` does this for every ended Slurm / local run (and any run whose local log has
   its EXIT stamp) and prints what it wrote. An ssh run's launch line names `end_file` (the absolute path on the
   server of the file with its START / EXIT stamps); watch.py reads it each minute (here when the path exists, else
@@ -429,11 +345,16 @@ in one call:
   Now says what resumes it. A paused experiment is open: cleanup never touches its copies or results.
 
 ### GPU lanes: ready buffer, where GPU work runs, the idle order
+**Mode** (CHARTER section 4 `- Idle lanes:`): `fill` (default) keeps a ready buffer and fills idle lanes by the idle
+order below. `report` (a project whose components are mostly `deliverable: math`) keeps idle lanes as a Now line:
+watch.py does not wake on them, and nothing starts because a lane is idle; its experiments follow the rest of this
+section.
+
 **Ready buffer.** Keep GPU work ready ahead, about one item per lane of ours (dedicated lanes plus shared slots), so
 a lane that frees takes work at once instead of waiting hours for scout -> gate -> brief -> code:
 - gated First tests and qualified PARK checks (step 1) whose code is written and smoked by an executor call ahead of
-  time: the call stops at `ready` with the launch command in its report and starts nothing (its brief says "prepare
-  only; no launch"); these need no review or lock, so they are the main stock. When a lane is free as you write the
+  time: the call ends `status: prepared` with the launch command in its `pN.md` and starts nothing (its brief says
+  "prepare only; no launch"); these need no review or lock, so they are the main stock. When a lane is free as you write the
   brief, say "prepare, then launch on <lanes>": the executor starts its smoked run itself (no second PI wake);
 - preregs written ahead, their reviews run in parallel, never one after another, up to the lock and launch check.
 Each item is listed in RESEARCH.md Queue with its priority letter (idle order), GPUs it needs and launch command. A
@@ -457,16 +378,13 @@ fill it from the ready buffer; it is never kept or `--ok`ed for the executor tha
   rule 7); a job that writes to the shared network disk all through its run loads the login node for everyone.
   Its end comes from the queue (squeue / sacct), not from the log.
 
-**Eligibility.** An idle lane is never an accepted state, and filling it never means filler.
-- **Idle lanes: report.** A charter whose `- Idle lanes:` line (section 4) says `report` (a project whose components
-  are mostly `deliverable: math`) keeps idle lanes as a Now line: watch.py does not wake on them, and no batch, First
-  test or probe starts because a lane is idle; the rest of this section applies to its experiments. Default `fill`.
+**Eligibility.** Under `fill` an idle lane is never an accepted state, and filling it never means filler.
 - "Keep the GPUs busy" (from the user or this rule) asks for **more important questions taken through the process**
   (scouts, value gate, prereg, review) to their first tests; never runs picked because they fit the lane (sweeps,
   extra settings, re-measurements, more seeds or units of a test that ran, tooling or measurement fixes with no claim
   behind them, tests the gate would rate incremental). Only gated work runs (never a candidate the gate did not
-  pass), apart from the recorded exceptions (an explicit bounded user assignment, a user-approved milestone acceptance
-  test or blocker).
+  pass), apart from the user exceptions (an explicit bounded user assignment; a user-approved milestone's acceptance
+  test or the blocker of an unlocked milestone, "Project track").
 - Before assigning any lane (a probe or an already-locked run too), check existing results and record in Now: the
   experiment, the claim or thesis it moves (none -> not started), its priority letter below, the current goal source
   and deliverable component (CHARTER 1.1), the nearest tested parent, what remains unknown, and the different actions
@@ -481,12 +399,10 @@ fill it from the ready buffer; it is never kept or `--ok`ed for the executor tha
   (prefer distinct questions before giving one several lanes), qualified PARK checks and First tests included (step
   1).
 - (c) If first tests do not fill the lanes: a scout batch in this wake ("When to run a batch"), aimed at an open
-  deliverable component or a field-level question it depends on, on areas not scouted in the last three batches, plus
-  the PI's leads and candidates, several per idle lane, through the gate to their cheapest first test, in parallel
-  with preparing ready experiments. While a lane stays idle, the next (c) starts in the same wake, on different areas
-  or with a different source (field-level questions from the charter, recent papers of the last weeks, our
-  unexplained observations); when a search dries up, rotate to another authorized open question. While the gate runs, the PI works on what does not wait on it (designs,
-  review answers, analyses, the next batch's candidates); it never waits idle on one gate.
+  deliverable component or a field-level question it depends on, several candidates per idle lane, in parallel with
+  preparing ready experiments. While a lane stays idle the next batch starts on other areas or another source; when a
+  search dries up, rotate to another authorized open question. While the gate runs, the PI works on what does not wait
+  on it (designs, review answers, analyses, the next candidates).
 - (d) A comparison or continuation only when it resolves a specific outstanding acceptance decision of a component or
   clears the continuation rule; never the last free lane for a long comparison while a first test is being prepared.
 
@@ -641,21 +557,16 @@ Batches cost the most model spend; scout only for a missing idea.
 - **Before another batch**: name in Now the open deliverable it would advance and the missing idea it must supply. If
   the records already support the requested answer, a design, a pending gate decision, an authorized feasibility check
   or a review correction, do that first. Independent work goes on in parallel.
-- **Before another batch on a question whose batches adopted nothing**: write in Now the eligible units left, the largest
-  gain they can still show against the smallest difference they can detect, and the last batches' rejection reasons.
-  Units too few to detect what would count -> a decision row (more units, another observable, or stop), not a batch.
 - **The count.** Scouting is paced by **distinct untested new questions or mechanisms with a viable first test**
   (qualified PARK checks and First tests included; locked comparisons, continuations, added arms and milestone work do
-  not count). Before a batch, write in Now that count (distinct first tests ready or adopted, each assignable to its
-  own lane; one question counts once, whatever lanes it holds) against our research lanes, our idle lanes separately, and adopted-awaiting-a-fact, in review, locked and launch-checked
-  separately. When the count falls below our research lanes, start **one larger batch** with several fresh areas and
-  the PI's leads and candidates, the gate on all its candidates at once, rather than several small ones (batches of
-  1-3 candidates cost the most per adoption). A batch started while the count covers the lanes is waste.
+  not count; one question counts once, whatever lanes it holds). Before a batch, write in Now that count against our
+  research lanes, our idle lanes, and the items adopted-awaiting-a-fact, in review, locked and launch-checked. When it
+  falls below our research lanes, start **one larger batch** (several fresh areas, the PI's leads and candidates, one
+  gate on all of them), never several small ones. A batch started while the count covers the lanes is waste.
 - **A new input** is required: an experiment closed, `process/observations.md` changed, areas not scouted in the last
   three batches, or idle lanes with nothing ready (the idle order's (c)). Never on a timer; idle GPUs never lower the
   bar. `roles.txt` names the new input. The same observations and areas as a batch that adopted nothing are not a new
-  input. Project-made batch scripts go through the same `cx` / `cl` (the `slot` gate)
-  and this rule.
+  input. Project-made batch scripts go through the same `cx` / `cl` (the `slot` gate) and this rule.
 - **Rejected families.** Every scout area and PI candidate is screened by parent and mechanism, whatever the area: a
   family the gate rejected or parked (the same parent or mechanism) goes back only with something new named in the
   candidate (an observation, a contradicting paper or a different intervention; a graveyard entry: its `revive_if`
@@ -668,6 +579,7 @@ Batches cost the most model spend; scout only for a missing idea.
   |---|---|---|
   | two batches on the same areas adopted nothing | scout_batch.sh stops (exit 5) | a `- New fact:` line in `$B/areas.md` (a measured result or fact new since those batches), or other areas |
   | two consecutive batches on one component yielded neither an adoption nor an actionable PARK | in the same wake, the scouts move to another authorized component or field-level question; the PI diagnoses the failed search; do not raise effort or rerun the same scouts | a substantively different question, intervention, derivation or new evidence; none -> a decision row naming the missing input |
+  | batches on one question adopted nothing | before another, Now gets the eligible units left, the largest gain they can show against the smallest difference they can detect, and the last rejection reasons; too few units to detect what would count -> a decision row (more units, another observable, or stop), not a batch | that row's answer |
 
   A seat that proposed nothing after both stages is marked `<seat>.EMPTY` in batch.done: read why before the next
   batch.
@@ -685,8 +597,7 @@ Batches cost the most model spend; scout only for a missing idea.
 
 ### Step 1: Budget and cycle time
 These bound every test the process leads to.
-- **No total budget**: no charter-wide GPU-hour or $ total, no "x % of the budget spent" stop; a charter line of that
-  kind (left from the old engine) is removed.
+- **No total budget**: no charter-wide GPU-hour or $ total and no "x % spent" stop; remove such a charter line.
 - **Per-experiment cap** is the user's number in the charter; never invent or tighten it (a quote like "not much GPU"
   is not a number: ask once). A strong question whose decisive test exceeds the cap is a decision row with its cost,
   never closed as infeasible.
@@ -738,7 +649,7 @@ from the observations; each commits its first pass before stage 2 hands it the o
 starts from which source, and the areas, every batch; `roles.txt` records it.
 
 ```
-B=$(mktemp -d scouts/$(date +%y%m%d-%H%M)-XXXX)
+B=scouts/<batch>      # the folder made when areas.md / leads.md were written: B=$(mktemp -d scouts/$(date +%y%m%d-%H%M)-XXXX)
 A="areas of this batch, from process/frontier.md (limits / open points of the best methods)"
 source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.sh $B "$A"
 ```
@@ -788,8 +699,8 @@ verdict, no overrides). "Valuable" = both gates rate the question strong or mode
 | Gate result | What happens |
 |---|---|
 | `repair: settled` (cited evidence answers it, or a cited bound shows it unresolvable under every permitted design), or `dropped` by the author | not adopted, at once |
+| valuable, for a component the charter marks `deliverable: math` | **Derivation** ("Step 1: Derivation"), no First test; a PASS / MERGE is recorded as below, its evidence comes from the derivation |
 | valuable, verdict PASS / MERGE / PARK with its `missing` fact | **Adopt** (verdicts below; zero adoptions in a batch is normal) |
-| valuable, for a component the charter marks `deliverable: math` | **Derivation** ("Step 1: Derivation"), no First test |
 | valuable, and every remaining objection is about the test (a rival that can satisfy WIN, a comparator, precision, cost, a design defect) | **First test** ("First test and PARK"), no repair round |
 | one gate strong / moderate, the other incremental or superficial | **Value split**: both threads re-gate with value_gate_revise.md and the other gate's deciding citation in `objections.md`; a shown duplicate or a decision no outcome changes retires it, a decision left open makes it valuable and the rows above apply |
 | anything else (both incremental or superficial, a REJECT of the question) | **Repair** ("Repair and re-gate"), then the re-gate's answer goes through this table again; still not adoptable -> not adopted, the open question recorded |
@@ -818,12 +729,11 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
 | **First test** | the cheapest contrast from both gates' `design` lines, every rival or comparator they named as a control arm | 2 GPU-h on one lane by default, up to 8 GPU-h when both gates price it so, spread over lanes so it returns within the Cycle | the brief's go / retire / in-between result (below) |
 
 - **The First test brief** (the author writes it from both gates' `design` lines): the contrast, its control arms, its
-  cost, a `Contrast:` line (templates/prereg.md), and before any run three results: go on, retire, and in between (default for in between: stop with the
+  cost, the `Contrast:` and `Reference:` lines (templates/prereg.md), and before any run three results: go on, retire, and in between (default for in between: stop with the
   `finding` line; the question and the new fact go to the next batch's leads). It runs as an exploratory probe
   (`ex $E pN sonnet <cap>`): no design review, no lock; every comparison and the units looked at are recorded.
-- Either result is applied at once and reused wherever the same assumptions hold.
-- Its result is applied as the brief said (which of go / retire / in between it is: after its Result reading), never
-  a second probe of the same contrast:
+- Its result is applied at once as the brief said (which of go / retire / in between it is: after its Result
+  reading) and reused wherever the same assumptions hold; never a second probe of the same contrast:
   - retire -> closed with its result and `finding` line;
   - in between -> what the brief said;
   - go -> a provisional claim (`- Design route: <batch> K<n>` in claim and prereg) and a confirmatory prereg on
@@ -845,11 +755,15 @@ and never close it.
   `directives.md` (`python3 scripts/directives.py every`), `earlier/` (earlier derivations of the component and their
   reviews), `facts/` (measured facts with criterion, units, scope); `sed "s/{id}/<id>/g" prompts/derivation.md >
   $P/PROMPT.md`; author `cx` (Codex) or `cl` (Claude) to `$P/derivation.md`; save its block.
-- **Proof review** by the other model, fresh: `$P/review_N/` with the same files plus `derivation.md`,
-  `prompts/proof_review.md` as PROMPT.md, `cl` or `cx` to `$P/review_N.md`. `gap` -> the author revises in its thread
-  (`cxr` / `clr`, `rev_N/` holding the review), then review again; at most three rounds, then the open step goes to
-  Now as the component's blocker. `invalid` -> the counterexample is recorded, the author revises the statement or
-  stops. `known` -> cite and stop. `valid` -> recorded.
+- **Proof review** by the other model, fresh: `$P/review_N/` with the same files plus `derivation.md`, `sed
+  "s/{id}/<id>/g" prompts/proof_review.md > $P/review_N/PROMPT.md`, `cl` or `cx` to `$P/review_N.md`.
+
+  | Verdict | Next |
+  |---|---|
+  | `valid` | recorded (below) |
+  | `gap` | the author revises in its thread (`cxr` / `clr`, `rev_N/` holding the review), then a fresh review; after three rounds the open step goes to Now as the component's blocker |
+  | `invalid` | the counterexample is recorded; the author revises the statement (a new round) or stops |
+  | `known` | cite it and stop |
 - **Record**: `knowledge/derivations.jsonl` `{id, component, claim, file, assumptions:[{id, status: assumed | holds
   (ref) | violated (ref)}], statement, review, verdict, date}`; the claim cites it as evidence
   (`{"type":"derivation","ref":"<id>"}`), scoped "under A1..An".
@@ -912,7 +826,8 @@ Further GPU work on an existing line needs the gates again.
   and its result; both must rate the remaining contribution strong or moderate and name the decision existing
   evidence cannot settle.
 - A MERGE that adds no GPU work needs no separate gate.
-- Explicit bounded user assignments and user-approved milestone acceptance tests keep their exceptions.
+- Explicit bounded user assignments, user-approved milestone acceptance tests and blockers of an unlocked milestone
+  ("Project track") keep their exceptions.
 
 ### Step 1: Calibration and trial measure
 - **Calibration**, every 4th batch (written with that batch's dispositions, not later): put 4 candidates of recent
@@ -959,8 +874,8 @@ python3 scripts/literature.py slice --areas "<comparator and rival paper ids / n
 The model that did not author the prereg reviews it; the author finishes the design first. Design review is for
 experiments whose result becomes a claim or a reference later comparisons rely on. Without it:
 - fact probes and First tests run from a brief as `pN` calls (no lock);
-- a baseline or feasibility check is a prereg locked with `- Reviewed: none (baseline brief)` / `none (feasibility
-  brief)` instead of a review (packet.py accepts it while no review file exists), then smoke and the pre-launch check
+- a baseline, or a feasibility count later preregs will cite (a PARK measurement is a probe), is a prereg locked
+  with `- Reviewed: none (baseline brief)` / `none (feasibility brief)` instead of a review (packet.py accepts it while no review file exists), then smoke and the pre-launch check
   as usual.
 Nothing rests on their numbers until audited (baselines, feasibility counts) or confirmed on untouched units (First
 tests, exploratory probes).
@@ -1015,8 +930,8 @@ tests, exploratory probes).
   exists and how many, a stored dtype, time or memory per unit, a quantity that may be empty or constant) is probed,
   not argued over rounds: `ex $E pN sonnet 3`, brief `calls/exec_pN.PROMPT.md` = the executor prompt (step 5) plus
   the facts, how to measure each and the follow-up per possible answer, development units only. A probe that
-  compares settings, methods or components carries the `Contrast:` line (templates/prereg.md) and runs every arm of
-  the comparison in that one call.
+  compares settings, methods or components carries the `Contrast:` and `Reference:` lines (templates/prereg.md) and
+  runs every arm of the comparison in that one call.
 - **One call carries every open fact** of the experiment. A later probe of it adds `Already measured: <earlier probe
   files, what each answered, the fact they leave open>` (a re-run says why the earlier one did not answer); from the
   fifth on, also `Plan: <the facts still open, all in this call, what each answer changes>` and the experiment's
@@ -1024,17 +939,16 @@ tests, exploratory probes).
 - The executor builds it on the family harness, screens every arm first and keeps what later probes reuse
   (prompts/executor.md "Probe call").
 - It writes `results/probes/pN.md` (no file = the probe failed); its Result reading comes before the result moves
-  the plan; the next review round (or fix check) starts only with that file in its packet, never with the
+  the plan (a fact only a review uses is read by that reviewer, "Result reading"); the next review round (or fix check) starts only with that file in its packet, never with the
   measurement promised or argued.
 - **Exploratory results.** Record every exploratory comparison, the failed ones and the units looked at included. A
   promising one goes first to the next gate or prereg, citing the result and how it was selected; its confirmation
   uses untouched units, and review, lock and audit rules stay.
 
 ### Step 3: Round cap
-- **Two design reviews per question** (a trial; the same decision and intervention), counted across revisions,
-  `Revises` and redesigns, and counting a fix check whose closure needed a new design choice (preregs started before
-  the commit that set two keep four). Blocking means an error
-  shown to change the decision (statistical ones included); anything else is advisory.
+- **Two design reviews per question** (the same decision and intervention), counted across revisions, `Revises`
+  and redesigns, and counting a fix check whose closure needed a new design choice (preregs started before e7a2e8f, 12-14,
+  keep four). Blocking means an error shown to change the decision (statistical ones included); anything else is advisory.
 - Before the cap, cut the prereg to the smallest decisive design with a standard test, with every outstanding probe's
   result in the packet.
 - At the cap, when the last review leaves a blocker or asks for a probe, or the design later needs another
@@ -1068,9 +982,8 @@ Three cases, by what changed since the last review:
   second failure goes to the next design review within the round cap. On a pass add
   `- Fix-checked: fixcheck_N, sha256 <hash>`.
 - **Lock**: `(cd $D && sha256sum prereg.md > prereg.lock)`, only after `- Reviewed: review_N, sha256 <hash>` or
-  `- Fix-checked:` names a file with `ok_to_lock: true` for this version, or a baseline / feasibility brief says
-  `- Reviewed: none (baseline brief)` (step 3) (`ex` refuses every call but a probe `pN`
-  until then).
+  `- Fix-checked:` names a file with `ok_to_lock: true` for this version, or the prereg says `- Reviewed: none
+  (baseline brief)` / `none (feasibility brief)` (step 3); `ex` refuses every call but a probe `pN` until then.
 - A locked prereg is never edited.
 - A change **before any data**: `(cd $D && cp prereg.md prereg.rN.md && mv prereg.lock prereg.rN.lock)`, edit, add
   `- Revision N: date, what, why`, review again, lock again.
@@ -1087,7 +1000,7 @@ pre-launch check gates the full run.
 - **Reuse before new code.** Experiments of one family (same arms or scorer, another setting) run one shared,
   versioned launcher / analyzer (`code/` of the first, or a shared folder the prereg names by commit): a new
   experiment passes parameters, not a re-written analyzer. Submit / collect / re-score / report of such runs are
-  scripts; an executor is called only for new logic or a failure.
+  scripts the PI runs (or a Sonnet-low call, step 5 tier); a higher executor tier only for new logic or a failure.
 - **An executor** for everything that writes or fixes code, data, data loaders or shared helpers, and for every
   failure diagnosis. If you find a bug yourself, you do not fix it: it goes into a fix-round brief, or a prereg
   revision when the registered procedure itself must change.
@@ -1133,7 +1046,7 @@ source scripts/kit.sh; ex $E 1 sonnet 10      # background, streams to calls/exe
 | `ready` (smoke passed, `code/launch.sh` written) | the pre-launch check (below) |
 | `done` | score (step 6) once every run has its end line |
 | `failed` / `blocked` / `infeasible` / smoke failed, or the call ended without a report | decide in the same wake: a fix round (`exec_N+1`, a short brief of what to fix and that the last call ended early when it did, the cap you choose), a prereg revision (step 4, only before data), or abandon (step 8) |
-| a probe call (`pN`) | read `results/probes/pN.md` (`probed` / `failed`) |
+| a probe call (`pN`) | read `results/probes/pN.md`: `prepared` -> the ready buffer (its launch command); `launched` -> its runs come in through the wait; `probed` -> its Result reading; `failed` -> a fix round or drop |
 
 ### Step 5: Pre-launch check
 Codex, read-only; the prompt holds the checks (it verifies `results/smoke/manifest.md` and still opens the files,
@@ -1186,8 +1099,8 @@ sed "s/{E}/$E/g" prompts/auditor.md > $P/PROMPT.md; cp templates/audit.md $P/aud
 python3 scripts/directives.py audit > $P/directives.md
 cx "$PWD/$P" "$PWD/$D/audit_N.md" "$PWD/$P.jsonl"    # new analysis code: cx (astra); the same astra-passed analyzer commit in another setting, other audits, re-audits: cxm (sol)
 ```
-- Never in the packet: report.md, the PI's notes, RESEARCH.md, earlier verdicts or audits; a re-audit after a fix gets
-  only its own previous audit and checks its findings and what the fix changed, not everything again. `--blind` also
+- Never in the packet: report.md, the PI's notes, RESEARCH.md, earlier verdicts or other audits. A re-audit after a
+  fix gets its own previous audit and checks its findings and what the fix changed, not everything again. `--blind` also
   blanks verdict values printed inside logs and nested results (check its `redacted` counts).
 - A failed audit: fix (executor), re-score, re-audit (N+1). An outcome keeps a failed validity audit visible
   (`"audit": "fail: <why>"`) wherever it is cited.
@@ -1211,7 +1124,7 @@ When a setting is corrected (a suite version bump, a fixed scorer, harness, arm 
 | abandoned | outcome `abandoned`, the reason, null verdicts, and the resources it held released in Now |
 
 Then, for every close:
-- **runs and processes**: no run of E whose last jobs.jsonl line is `running` (else wait, or end it: confirm the
+- **runs and processes**: no run of E whose latest jobs.jsonl line with a `status` is `running` (else wait, or end it: confirm the
   process / job is gone, then an end line `"status": "abandoned"`); no helper, loop or driver of E is left (watch.py
   ends `bg` helpers of E; end any other by pid).
 - **cleanup**: every file E created that nothing will read again is deleted: temporary files, caches, smoke leftovers
@@ -1225,8 +1138,8 @@ Then, for every close:
   - a rerun, void or supersession for a setup reason: `"rerun": {"trigger", "caught_by", "stage", "jobs",
     "gpu_h_spent", "gpu_h_extra", "reusable"}` (unknown stays "unknown").
 - **claims**: a claim becomes supported / refuted only when the evidence supports that claim in that direction and is
-  an experiment whose last audit says `pass: true` (legacy: audit.json), or a citation in refs.jsonl with
-  `verified: true`; otherwise it stays hypothesized. Claims link the experiment as evidence; kill -> graveyard (next free `G-` id, with `revive_if`).
+  an experiment whose last audit says `pass: true` (legacy: audit.json), a `valid` reviewed derivation (scoped "under
+  A1..An", "Step 1: Derivation"), or a citation in refs.jsonl with `verified: true`; otherwise it stays hypothesized. Claims link the experiment as evidence; kill -> graveyard (next free `G-` id, with `revive_if`).
 - **per level**: the outcome note says where the claim holds and where it fails (task, model, setting, constraint,
   from verdict.json `checks[].by` and report.md "Breakdown and outputs") and what the outputs and signals show; a win
   carried by one level is recorded as that level's result.
@@ -1301,19 +1214,17 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   code and diagnosis go to an executor (fix round) or the auditor.
 - Packets: a fact goes into a packet once (never the same facts through HISTORY.md, an index and a PI summary); a
   call reads each file once and greps large records (the call helpers' prompt says so).
-- The PI cannot run `/compact`; the session compacts itself when the context is full. .claude/settings.json sets
-  `CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000` (compact at ~400k instead of up to 1M); it takes effect when the session
-  next starts, and only for a session opened at the project root.
-- So the records are current before every turn ends, and Now opens with five short lines a summary loses:
-  `Method in use`, `Reply owed` (or none), `Running` (and what to do when each ends), `Next` (and why), `Ruled out`
-  (with why); the Resume names a missing one (`NOW INCOMPLETE`). The user may open a fresh session daily.
-- After a compaction the hook brings back, in this order and under 9,000 characters (a longer output reaches the
-  model only as a 2 KB preview): Now, the active directives (rejections always, omitted ids named), the Queue, open
-  runs, open decisions, the goal, the site and memory. The first action after a compaction with no `# Resume` block
-  above it is `bash hooks/session-start.sh .` (12-17: most compactions of three projects got none); so is one whose
-  Resume says entries were omitted. `hourly.py` shows the hook's last runs for the project.
+- The PI cannot run `/compact`; the session compacts itself when the context is full (.claude/settings.json:
+  `CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000`, for a session opened at the project root, from its next start).
+- Records are current before every turn ends, and Now opens with five short lines a summary loses: `Method in use`,
+  `Reply owed` (or none), `Running` (and what to do when each ends), `Next` (and why), `Ruled out` (with why); the
+  Resume names a missing one (`NOW INCOMPLETE`).
+- After a start or a compaction the hook prints the Resume, in this order and under 9,000 characters (a longer output
+  reaches the model only as a 2 KB preview): Now, the active directives (rejections always, omitted ids named), the
+  Queue, open runs, open decisions, the goal, the site and memory. No `# Resume` block above, or one that says entries
+  were omitted -> the first action is `bash hooks/session-start.sh .`. `hourly.py` shows the hook's last runs.
 - Numbers you report come from report.md / verdict.json, never from the summary.
-- **Fewer calls per turn.** Every tool call re-reads the whole context (~200k tokens): collect independent facts in
+- **Fewer calls per turn.** Every tool call re-reads the whole context: collect independent facts in
   one Bash call (label each part, keep each exit status visible) and batch independent record edits and launches once
   decided; never batch across a step whose command depends on an earlier result.
 - **Short output.** Records change by small edits (Edit, appended lines), not by rewriting a file you have not
@@ -1329,11 +1240,9 @@ Nobody updates a project for you; the template only publishes.
 - `watch.py --lanes` prints `KIT BEHIND` on every wake until this is done.
 
 ## Problems with the kit itself
-Report every kit gap, at once: a kit file that misbehaves; any helper script, workaround or standing rule you are
-about to add because the kit lacks it; and any bottleneck a kit rule, prompt or script puts on the research (GPUs
-idle or work waiting because of how the kit sequences steps, holds lanes, gathers wakes or routes calls; calls or
-rounds the kit requires that add nothing; a check that blocks valid work). A bottleneck report names the rule or
-file, the time or GPU-hours lost with evidence (run ids, timestamps) and the smallest fix; the hourly check asks
-each time whether a kit rule slowed the work since the last check:
-`python scripts/issue.py report "title" --body-file f.md` with what happened, the evidence and the smallest fix; then
-work around it locally. The template session answers with `fixed`; adopt it, then `python scripts/issue.py done <id>`.
+Report every kit gap at once: a kit file that misbehaves; a helper script, workaround or standing rule you are
+about to add because the kit lacks it; a bottleneck a kit rule, prompt or script puts on the research (GPUs idle or
+work waiting because of how the kit sequences steps, holds lanes, gathers wakes or routes calls; calls or rounds that
+add nothing; a check that blocks valid work). `python scripts/issue.py report "title" --body-file f.md`: what happened,
+the rule or file, the evidence (run ids, timestamps, time or GPU-hours lost) and the smallest fix; then work around it
+locally. The template session answers with `fixed`; adopt it, then `python scripts/issue.py done <id>`.

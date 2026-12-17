@@ -133,3 +133,15 @@ random 64-head bundles and solving for each head by regression recovers usable p
 - p64: JSD-only head DP 7 MB -26.2 / -24.2, 9.09 MB -33.1 vs gradient head DP (differs: cost source only).
 - p65: stride-16 group JSD joint plan vs p62, 8 seeds: 72 -3.3±1.4, 82 -1.5±1.2, 93 +0.8±1.3 (differs: state cost source only).
 - User question 10:4x "why bundle heads?": answered - bundles are for measurement only, the plan stays per head.
+
+## 2026-12-17 15:5x
+For an outsider: to decide how many bits each of the model's 768 memory heads gets, we need the damage that rounding
+ONE head causes. All our earlier attempts drowned it: measuring from a model where every other head was already heavily
+rounded (that model is too damaged to tell heads apart), or comparing against a reference computed a different way
+(the reference itself was off by more than one head's effect). The last obstacle turned out to be the model's own 16-bit
+arithmetic: changing any single bit of one head re-rounds everything after it, which adds a fixed "floor" independent
+of how many bits the head gets. Running the measurement in 32-bit arithmetic removes that floor completely (to 3e-10),
+and the damage then grows cleanly as bits shrink for every head tested. The full measurement on all heads is running;
+the bit plans built from it are then checked on math accuracy. Scope: measured on WikiText windows, 4 heads in the
+smoke; the full grid decides.
+- Lesson recorded (process/memory.md): check the reference, a no-op cell, monotonicity and speed before any grid.

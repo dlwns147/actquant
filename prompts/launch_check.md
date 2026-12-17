@@ -20,8 +20,8 @@ When the prereg's `Runs on` names a target, check in the smoke rows and logs tha
 
 Check that `prereg.md` has a `- Reviewed: review_N` or `- Fix-checked: fixcheck_N` line (the lock guard has checked
 that the named file passed), or, for a baseline or feasibility brief (PROCESS.md step 3), `- Reviewed: none (baseline
-brief)` / `- Reviewed: none (feasibility brief)` with no review file in the folder; none of these is a discrepancy
-(`fix: run the fix check`).
+brief)` / `- Reviewed: none (feasibility brief)` with no review file in the folder. If none of these lines is there,
+report a discrepancy (`fix: run the fix check`).
 
 Check that smoke.md runs the prereg's decision cases through `code/finalize.sh` and score.py with expected = actual
 decision for each; a missing case is a discrepancy.

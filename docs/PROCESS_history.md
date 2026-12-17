@@ -167,3 +167,17 @@ Evidence moved out of PROCESS.md, quoted as it was, under the section and paragr
 - "(12-17: no Resume hook output after any of qtopics' 13 compactions since 12-14, 8 of subset's last 9, nlp's 6 since 12-08; actquant 16/16; the hooks run fine by hand in 0.1-1.6 s; PIs ran session-start.sh themselves after ~1 of 64 compactions. The Resume never printed the Queue, cut Now at 3.5 KB and dropped older directives such as consolidated method rules)"
 ### Directives: only the user's instructions and rejections
 - "(12-17 subset: a user's question became a 'rejected' entry; 'use existing data if possible' became a prohibition that stopped two experiments)"
+
+## 12-17 (docs cleanup: work/1217-docs, Claude + Codex astra)
+### Roles and models: Codex never rationed
+- "(user, repeated in every project 12-13..15)"
+### Step 1: When to run a batch (the count)
+- "(batches of 1-3 candidates cost the most per adoption)"
+### Context
+- "(12-17: most compactions of three projects got none)"; "Every tool call re-reads the whole context (~200k tokens)"
+### Cleanup found these drifts (fixed in place)
+- Jobs said `kill -0` for ssh / local runs while executor rule 6 forbade it (zombies); the hourly check started the
+  wait "in the background" while the wake rule required the Monitor tool; the hourly check used 24 h of no progress
+  where the wake used 6 h; a valuable `deliverable: math` candidate matched Adopt before the Derivation row; Close
+  counted no derivation as evidence while the knowledge schema did; prepared probes were said to stop at `ready` in
+  report.md while the executor writes only pN.md.

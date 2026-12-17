@@ -24,7 +24,8 @@ You judged this candidate earlier in this conversation, or, if it is new to you,
    controls: <each rival or comparator you named, as a control arm>; contrast: <the cheapest arms and units that
    could decide it, development units>; cost: <GPU-h, wall clock within the Cycle>; go if: <result>; retire if: <result>; in between: <what it does>". Your verdict and
    objections stay as they are. Leave `design` empty when the revision changed the question into one the original
-   root question does not need, or when the question itself fails.
+   root question does not need, or when the question itself fails. For a component the charter marks `deliverable:
+   math`, `design` is the proof plan and its assumption checks instead (no contrast or units).
 
 On a value split between the gates, the gate that rates it incremental or superficial answers the other gate's named
 field decision and its evidence directly (quote both), testing the cited deciding result against this candidate's
