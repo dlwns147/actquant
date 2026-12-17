@@ -1047,3 +1047,8 @@
 {"run_id": "E-0128-p69chain", "event": "eta", "eta": "2026-12-17T21:00"}
 {"run_id": "E-0128-p69acc", "event": "started", "t": 1797494578, "eta_min": 200, "why": "p69 accuracy 8 runs (P69H/HG 7,9 x seeds 6-9,10-13) gpus 0,1,2,4,5,7 (0 and 1 chain a 2nd run)"}
 {"run_id": "E-0128-p69acc", "event": "eta", "eta": "2026-12-17T19:30"}
+{"run_id": "E-0128-p70smoke", "event": "started", "t": 1797497810, "eta_min": 40, "why": "p70 setup smoke: noop/cast-only/3 layers x K,V x widths 4,3,2; gs15 GPU 5"}
+{"run_id": "E-0128-p69acc-HG7s14", "event": "started", "site": "gs15 aqrl_main", "gpu": 0, "log": "E-0128/logs/pi_p69acc_g0.log", "note": "PI: replication of P69HG7 on seeds 14-17", "t": 1797497947}
+{"run_id": "E-0128-p69acc-HG7s14", "event": "eta", "eta": "2026-12-17T19:45"}
+{"run_id": "E-0128-p52acc-DB7s14", "event": "started", "site": "gs15 aqrl_main", "gpu": 2, "log": "E-0128/logs/pi_p52acc_g2.log", "note": "PI: paired comparator P52DB7 on seeds 14-17", "t": 1797497947}
+{"run_id": "E-0128-p52acc-DB7s14", "event": "eta", "eta": "2026-12-17T19:45"}
