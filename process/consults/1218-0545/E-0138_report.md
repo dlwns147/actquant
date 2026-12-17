@@ -1,0 +1,15 @@
+# E-0138 report
+
+## p1 (status: probed) — answer: RETIRE. results/probes/p1.md
+- 2026-12-18: B (A x c(tau_h/2, W), arXiv:2612.12939) and C (Eq. 8 on 24 non-bench 16K traces) both lose to A (= DB7) at 6,998,368 B, K3, MATH fresh120_p12 seeds 6-9: accuracy A 46.67 %, B 37.92 % (-8.75, SE 2.04), C 27.92 % (-18.75, SE 2.62); also worse on < 4K-output items (B -8.8 SE 4.8, C -20.6 SE 7.5). Loss is cap-hit increase (A 50.8 %, B 59.8 %, C 68.3 %); completed-wrong rate unchanged. K2 dropped at stage 0 (split-half Spearman 0.014 on 8 traces). A rerun is bit-identical to P52DB7.
+- Calls: p1 wrote code/{calib138,job138,topt138,ana138,mkp138,p138acc,ana138acc,scale138}, results/{stage1,plans,acc,logs,probes/p1.md}; jobs.jsonl lines; outside the project: gs15 /SSD/actquant_rloop/E-0138/ and E-0132/{acc138,claims138,logs138}. Lanes used: gs15 GPU 0, 1, 2, 7 (released).
+
+## p2 (status: running, stage 1 calibrations detached; stage 2 not started)
+- 2026-12-18: horizon-resolved calibration code copied to code/p2/calib138h.py (p1 files untouched). Per trace 10 write positions t0 (multiples of 8, seeded); for each, one adjoint of the loss window (t0, min(t0+H, end)] on a prefix forward, snapshot at t0 only. Separate adjoint per cut, so it is the horizon-T price rather than an accumulated sum.
+- Estimator check passed: prefix-forward vs full-forward-with-masked-loss, 1 trace x 3 cuts, per-width Spearman >= 0.99997 (median |rel diff| 0.2-0.9 %). The prompt's check against p1's arm C at T=16K was not run as a separate job: all traces have <= 16K generated tokens, so the T=16384 window equals the whole future, which is arm C by construction (F16 == C). F16 was therefore not run (it would cost ~3 GPU-h of the 6 h budget). Caveat: E/F4 use 10 cuts per trace (~240 items) vs C's reservoir of 256, so part of any E-vs-C difference can be item-sampling noise. Compare it against C's split-half / sub64 Spearman.
+- Detached runs on gs15 (jobs.jsonl): E-0138-p2_E_h2048 (GPU 1, arm E, H=2048), E-0138-p2_F4_h4096 (GPU 5, arm F4, H=4096), logs /SSD/actquant_rloop/E-0138/logs/p2_*.log, outputs /SSD/actquant_rloop/E-0138/p2_E_h2048.pt, p2_F4_h4096.pt. Expected ~2.5 h each.
+- Next: pt2npz.py in container -> npz; compare to C (Spearman per width, plan overlap via code/mkp138.py with C as control); stop rule 2 (E and F4 plans equal to C's on >= 95 % of heads -> no decode). Stage 2 waits for p1 stage 2 (p1 still calibrating C/D).
+
+## p3 (status: probed) — answer: C's plan change is NOT a layer-scale effect alone. results/probes/p3.md
+- 2026-12-17: offline, CPU only, no decode. A and C have no common within-layer optimum in 24/24 layers at both A's and C's layer totals (median excess of one matrix's optimum under the other 35-64 %; split-half controls 0-6 %). A's layer totals cannot be made exactly optimal under C by positive layer multipliers (exact two-layer certificate; split-half controls also mostly fail, by a smaller margin). Does not establish the cause of the accuracy loss.
+- Calls: p3 wrote code/{p3,p3_ctl,p3_cyc}.py and results/probes/p3*.{md,json}; nothing outside the project.
