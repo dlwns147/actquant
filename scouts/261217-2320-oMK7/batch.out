@@ -1,2 +1,7 @@
 - Topics (Codex areas, 1218-areas3): (1) how state error reaches the output: observability-Gramian allocation (2609.30950) and
  window-corrected Fisher (2612.12939), frontier state rows 7-8; (2) precision cost under a write policy: periodic writes and buffers: 57 papers, newest 2026-12, 0 searches -> scouts/261217-2320-oMK7/literature.md
+searches +2, refs 9, papers 1 -> map 477 rows
+searches +2, refs 3, papers 0 -> map 477 rows
+searches +5, refs 5, papers 3 -> map 477 rows
+searches +1, refs 2, papers 0 -> map 477 rows
+ended 23:27: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261217-2320-oMK7
