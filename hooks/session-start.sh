@@ -15,7 +15,15 @@ RULES=0; [ "$2" = "--with-rules" ] && RULES=1
 # Machine settings from the template clone, every start (12-17: aqrl_main, qtopics_rl and subset819sb ran with no
 # launch guard, no effort cap and no wake: their sessions load this project hook, so the user-level kit hook that
 # installs them never ran there). install_hook.py --machine is idempotent and runs detached after the Resume.
-if [ -z "$KIT_NO_MAINT" ]; then
+# kit.json "machine": false skips it (a project whose directives forbid touching ~/.claude or ~/.ssh; issue
+# 261217-2025-actquant-ec2b): that machine then needs `install_hook.py` run once by hand.
+machine_on() { python3 -c 'import json
+try:
+    d = json.load(open("kit.json"))
+except (OSError, ValueError):
+    d = {}
+raise SystemExit(1 if isinstance(d, dict) and d.get("machine", True) is False else 0)'; }
+if [ -z "$KIT_NO_MAINT" ] && machine_on; then
   ( clone=$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import sites; print(sites.get("template clone") or sites.template_found())' \
       "$(dirname "$SITEPY")" 2>/dev/null)
     [ -f "$clone/scripts/install_hook.py" ] && [ ! -f "$clone/CHARTER.md" ] &&
