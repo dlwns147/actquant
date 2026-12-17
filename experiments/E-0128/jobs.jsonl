@@ -1079,3 +1079,4 @@
 {"run_id": "E-0128-p77", "event": "end", "status": "cancelled", "note": "DEC-1217-h", "t": 1797516597}
 {"run_id": "E-0128-p75", "event": "end", "status": "cancelled", "note": "DEC-1217-h", "t": 1797517018}
 {"run_id": "E-0128-p78", "event": "end", "status": "cancelled", "note": "DEC-1217-h", "t": 1797517018}
+{"run_id": "E-0128-p75-w34", "event": "end", "status": "cancelled", "note": "PI killed leftover p75 width-3/4 chains (DEC-1217-h)", "t": 1797518789}
