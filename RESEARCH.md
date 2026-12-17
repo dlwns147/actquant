@@ -3,10 +3,13 @@
 Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 674b426) (previous: archive/RESEARCH.pre1217_1350.md)
 
 ## Now
+- Reply owed: none (E-0143 result goes in the next reply with the reading).
+- Running: Codex reading E-0143-p1 (cxm, pid in process/calls_running.txt, eta ~30 min); GPUs all idle (D-138: experiments only when modeling needs them).
+- Next: reading's next -> stb1 rev_2 in author's thread (round 2/3) or close ex-ante criterion as not identifiable; then K1 KV signed-margin derivation.
 - 16K gradient (G-83): measured (E-0138 C -18.75), closed as a rule; E-0138 p4: 2K vs 4K reverses few exchanges (3/164, ~0.2% of 4-8 bit pairs, near ties) -> reading: next = derivation of clean-path vs codec-path gap -> into srp1.
 - E-0140 p1: backward-free state prices RETIRED (JSD +7e-3 vs 2K backward, z 8.5).
 - Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB head +3.7±1.2; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
-- State model (G-81): srp1 closed (valid, not predictive; L21 h1/h29 contrast +1.30e-5 = Eq. 8's choice, E-0139 p4; DEC-1218-y). Now: stb1 ex-ante blow-up criterion review_2 gap (all cells undecided, no fitted constants) -> STB-M1 measurement E-0143 p1 running (held-out heads untouched), then rev_2 (DEC-1218-z). K1 KV / K3 joint derivations queued after.
+- State model (G-81): srp1 closed (valid, not predictive; Eq. 8's choice, DEC-1218-y). stb1 (ex-ante blow-up criterion): E-0143 p1 stage 1 STOPPED 'features insufficient' (no feature region below lambda_4096 5.62e-4, min 2.8x wider; all 6 cells undecided for stb1 and rival; A2 homogeneity fails for GGA+PW) (DEC-1218-aa). K1 KV / K3 joint derivations queued after.
 - 04:3x: E-0142 p1 DONE: fp32 vs carried 7 MB DB7 state from 4K: 65.2 vs 35.3 (+29.9 [+22.6,+37.1]); cap 31.8 vs 63.2%; layer 22 head 16 (2 bit) state norm 3,824x the fp32 rebuild (untested cause). E-0139 p2 DONE: cross terms flip 1/275 same-layer signs, but price must be per-head layer-output error (nsm1 L right on 22/35). Codex readings running. D-137 (user 04:4x): no new GPU experiments; modeling + latest-research gaps -> frontier refresh scouts/261217-1904-frontier running; state candidate -> Derivation route (DEC-1218-l).
 - nsm1: review_3 valid, predictive not ready (A7 cross terms, A1 emitted read top open) -> no First test rests on it; E-0139 p2 checks A7. Directives Active 3.2 KB (dtidy failed twice; rest is D-126).
 - E-0138: p2 cost tables done (E_h2048, F4_h4096); plans + decode cancelled until the same-layer sign is identifiable (E-0139 p2).

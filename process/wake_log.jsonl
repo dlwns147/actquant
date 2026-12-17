@@ -6,3 +6,19 @@
 {"t": "2026-12-17 18:44", "by": {"idle:idle": 3}}
 {"t": "2026-12-17 18:56", "by": {"end:call": 2, "idle:idle": 1}}
 {"t": "2026-12-17 19:02", "by": {"end:call": 3, "ended:exp": 1}}
+{"t": "2026-12-17 19:15", "by": {"end:call": 6, "idle:idle": 4}}
+{"t": "2026-12-17 19:24", "by": {"end:call": 2, "ended:exp": 1, "deferred call": 1}}
+{"t": "2026-12-17 19:36", "by": {"end:call": 2, "idle:idle": 2}}
+{"t": "2026-12-17 19:48", "by": {"end:call": 1, "idle:idle": 7, "deferred call": 1}}
+{"t": "2026-12-17 19:53", "by": {"end:call": 2, "ended:job": 2, "ended:exp": 1}}
+{"t": "2026-12-17 20:00", "by": {"end:call": 2, "ended:job": 4, "ended:exp": 1}}
+{"t": "2026-12-17 20:13", "by": {"end:call": 1, "idle:idle": 8, "deferred call": 1}}
+{"t": "2026-12-17 20:25", "by": {"end:call": 1, "idle:idle": 8}}
+{"t": "2026-12-17 20:30", "by": {"end:call": 1, "ended:exp": 1}}
+{"t": "2026-12-17 20:42", "by": {"end:call": 1, "idle:idle": 8}}
+{"t": "2026-12-17 20:55", "by": {"end:call": 1, "idle:idle": 8}}
+{"t": "2026-12-17 21:09", "by": {"idle:idle": 7, "deferred call": 1}}
+{"t": "2026-12-17 21:13", "by": {"end:call": 2, "ended:exp": 1}}
+{"t": "2026-12-17 21:27", "by": {"idle:idle": 8, "deferred call": 1}}
+{"t": "2026-12-17 21:39", "by": {"end:call": 1, "idle:idle": 8}}
+{"t": "2026-12-17 21:53", "by": {"end:call": 1, "idle:idle": 7}}
