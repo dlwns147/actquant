@@ -8,6 +8,7 @@
 > Tidied at every hourly check: overlapping entries merged into one (`merged D-a, D-b — <rule>`), Active <= 3 KB.
 
 ## Active
+- D-134 · 12-18 · PI · "써도됨" (reply to: GPUs 3 and 6 were kept free by cluster briefs with no recorded reason) - GPUs 3 and 6 on gs15 may be used.
 - D-133 · 12-18 · PI · "템플릿, 깃허브 업데이트 하고 여기서 PI 역할 진행해봐" + "slurm 서버가 잠시 맛이 간거 같아서 여기서 PI 역할 진행해봐" - Slurm / login node is down: the PI runs on gs15 (container 163f1ef530de) from 12-18 02:20 KST; template and GitHub synced first.
 - D-132 · 12-18 · PI · "quant 만 보지말고 좀 넓게봐라" - scouting and literature not limited to quantization: compression / pruning / eviction / low-rank state, memory management, associative-memory and dynamical-systems theory, long-CoT failure mechanisms.
 - D-131 · 12-18 · PI · "그니까 관련 최신 연구를 바탕으로 계속 gap 으로 모델링 제안을 하라고 프로세스를 밟아서" - keep scout batches running (latest-literature modeling gaps, areas by Codex decision review), not only user-request co-proposals.
