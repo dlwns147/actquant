@@ -3,7 +3,7 @@
 Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 674b426) (previous: archive/RESEARCH.pre1217_1350.md)
 
 ## Now
-- Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB pooled head +3.7±1.2, group +2.8±1.3; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
+- Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB head +3.7±1.2; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
 - Reply owed: none (02:0x: E-0138 p1 reading -> p3 offline layer-scale analysis (DEC-1218-d), p2 decode held; G-78 -> derivation nsm1 (Codex author, deferred) (DEC-1218-e); ChTN value gates running).
 - Site 12-18 02:20: login node died; its calls were lost and restarted here: E-0140 p1 executor (exec_p1, gs15 GPUs), E-0138 p3 executor (CPU), derivation nsm1 author (Codex, deferred), ChTN answer_K2 (fresh Claude). Local gs15 state of 12-11..17 in git stash.
 - Idle GPUs 3, 6: cluster briefs (E-0128 p76, E-0140 p1) said 'never GPUs 3, 6' with no recorded reason; kept free until the 03:24 hourly check decides (fill from Queue or record the reason).
