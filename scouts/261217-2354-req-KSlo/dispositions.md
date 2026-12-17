@@ -1,10 +1,5 @@
-# Dispositions (batch 261217-2354-req-KSlo; request G: "2612.12939를 개선하는게 목표가 될수 잇지 않나?")
-- K1 (PI: horizon-resolved, direction/read/erasure-aware lifetime price): Codex REJECT strong (strawman-rival: C can satisfy WIN
-  without the new signed / horizon term; one accumulated adjoint does not identify per-horizon prices), Claude MERGE moderate
-  (split: C-B mixes corpus and horizon; add a 2K-cutoff adjoint on the same traces). Valuable; all objections are about the test
-  -> First test as E-0138 p2: arms E (2K-truncated adjoint on the same 24 traces, Claude's split control) and F (time-resolved
-  price at two prespecified horizons 4K / 16K, Codex's estimator proof first), contested against B and the best of A/C/D.
-- K2 (Codex: overwrite-preserving precision allocation via edit/retain synthetic selector): Codex PARK strong (missing: untouched
-  item inventory >= 238), Claude REJECT moderate (strawman-rival: replay + long-trace JSD selector). Valuable; objections about the
-  test -> First test E-0139 p1 = Claude step 0 (does exact codec replay move the 2-3 bit head ranking vs one-step residuals on
-  the p76 traces? no -> stop) + Codex's item inventory (CPU).
+# Dispositions (batch 261217-2354-req-KSlo; user G-74 '2612.12939를 개선')
+Decision: DEC-1218-a.
+- K1 (PI: horizon-truncated / horizon-resolved adjoint prices) -> First test E-0138 p2 (E H=2048, F4 H=4096 tables done; plans/decode cancelled, DEC-1218-j) -> p4 offline: 2K vs 4K reverses 3/164 >=4-bit exchanges (near ties); fed to derivation srp1.
+- K2 (codex #1: overwrite-preserving allocation; replay vs one-step residual ranking) -> First test E-0139 p1 (replay price 0.4-0.7% of one-step; band 6-11 top set 28-33% changed) and p2 (cross terms rarely flip; price = per-head layer-output error). Fed to srp1.
+Rule applied: both valuable, test-only objections -> First tests.
