@@ -21,3 +21,6 @@ Results, decided now: common conditional optima + feasible multipliers -> "layer
 (the math work goes to identifying comparable layer costs); strict reversals -> scale-only ruled out for those decisions (work goes to
 exact replayed width responses and the lht1 validity boundary). Neither establishes the cause of the accuracy loss.
 Write results/probes/p3.md (Korean) + report.md; answer first; differs/same per comparison. Commit.
+
+## Site (12-18)
+The login node is down: run on gs15 (this container), CPU only; do not touch GPUs (E-0138 p2 runs on GPUs 1 and 5, E-0140 p1 on others).

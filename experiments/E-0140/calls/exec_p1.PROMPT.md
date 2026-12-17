@@ -14,6 +14,7 @@ Stop if: (1) no arm's 4.45-bit plan differs from both B and C at the layers 0-11
 Already measured: E-0138 p1 (running) prices A (2K WikiText Eq. 8), B (A x c(tau,W)^2, 2612.12939), C (Eq. 8 on the 24 p76 16K
 traces; run C_ce24 ended 00:30) and D; it decides whether C beats B in accuracy. E-0138 p2 (running) splits C into corpus vs horizon.
 This probe leaves open whether a backward-free or short-backward price reproduces C's plan.
+Added: none (arms as written before the 12-18 rule; no choice added at the restart)
 Executor: sonnet. Budget <= 5 GPU-h, gs15 lanes not held by E-0138 / E-0139 runs (read their jobs.jsonl; never GPUs 3, 6).
 Read-only use of E-0138's code and price matrices (copy to code/); never edit E-0138 files.
 Arms (individual heads, menu {2,3,4,6,8}, 4.45 bits/value = 6,998,368 B, K3, the same DP as E-0138 mkp138.py):
@@ -32,3 +33,6 @@ Results, decided now: GO = arm 2 or 4 (backward-free) has plan JSD within 2 SE o
 backward-free pricing for K3-on state = arms 2 and 4 both > 2 SE worse than B. Retire R specifically = arm 3 equal to arm 1 within
 2 SE (then the published Gramian suffices). Otherwise IN BETWEEN: B (one 2K backward) stays the default; report which band carries
 the gap. Write results/probes/p1.md (Korean) + report.md; answer first; differs/same per comparison. Commit.
+
+## Site (12-18 restart)
+The first run of this call died with the login node (Slurm down). The PI now runs on gs15 (this container): run everything here; GPUs 0, 2, 3, 4, 6, 7 are free now (GPUs 1 and 5 hold E-0138 p2 runs). Check `nvidia-smi --query-compute-apps` before use. Nothing from the first attempt was launched (E-0140 jobs.jsonl is empty).
