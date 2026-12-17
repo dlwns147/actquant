@@ -67,3 +67,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
   before ANY cost grid the smoke must pass, in one call: (1) reference vs itself = 0 exactly; (2) a no-op cell (cast only)
   ~ 0; (3) widths monotone and >= 2 SE on 4 heads in 3 layers; (4) s/cell profiled and optimized (prefix reuse, batching,
   a real kernel) with a stated wall-clock for the grid. The PI writes these four into every cost brief.
+- 12-17 19:0x lesson (user: "비용측정때 pw는 왜 안넣은거임 대체 좀 할때 한번에 잘하라고"): the cost harness (strided128, p47 onward) ran scored chunks as prefill, so the PW decode codec never ran; nobody compared the measured path with the deployed one. Setup-check rule gets item 5: before any grid, list every step of the deployed path (codec incl. PW, rounding cadence, KV setting, dtype) and show the measured path matches it, or state each difference and why it is harmless.
