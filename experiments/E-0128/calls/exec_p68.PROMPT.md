@@ -41,3 +41,21 @@ unquantized student already sat at U_base 1.5e-4 from the teacher, head costs (w
 JSD(cell) - U_base, and 68-87 % were unresolved, 41-65 % negative. p68's reference MUST be the same model, same chunked
 path, same stride, unquantized state, so that JSD(reference, reference) is exactly 0 - verify that first in the smoke
 (print it). Report p68 vs p51 head costs (Spearman, resolution) to show what the shared path changes.
+
+## Continuation (PI, 12-17 13:0x): decision = diagnostic first, then the grid
+Smoke found a width-independent floor (one head quantized: 2 bit 1.095e-4 vs 8 bit 1.073e-4; floor 3e-5..2e-4 by
+layer/head) with the reference exactly 0. Find its cause before the grid. One diagnostic job (gs15 GPUs 0-2, 4, 5, 7 are
+free; Slurm also fine), same head(s) (layer 12 head, layer 0 head 1, + 6 more heads of layer 12):
+  (a) width 16 and width 32 / "identity" codec (codec path on, no rounding) - is the floor the PATH, not quantization?
+  (b) PW off at widths 2 and 8 - is PW (its scale / write path) the width-independent term?
+  (c) the head's state forced through the codec's dtype casts only (no quantization) if the codec has separable steps;
+  (d) repeat of the same cell (determinism), and two heads of the same layer quantized together vs alone (per-layer
+      constant or per-head?).
+Report each as JSD(reference, cell) with SE and say in one line what the floor is. Then:
+  - if the floor is a path / cast artifact that deployment also has, the per-head cost = JSD(cell at w) - JSD(cell at the
+    floor arm) is a DIFFERENCE of two numbers measured on the same path with the same head; report its SE at widths 2-8
+    on the 3 smoke heads before going on;
+  - if the floor comes from something the deployed codec does not do, fix the harness so the floor arm gives 0, say so.
+Then launch the grid (768 heads x {2,3,4,6,8}, stride 128) split over gs15 GPUs 0, 1, 2, 4, 5, 7 AND the Slurm pools
+(claim-based workers; each job its own new log; eta lines), and end. The PI relaunches you for analysis, plans
+(P68H, P68HG; see Addition G-56) and accuracy.

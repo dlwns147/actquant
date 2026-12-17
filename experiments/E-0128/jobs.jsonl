@@ -916,3 +916,8 @@
 {"run_id": "E-0128-p65acc-P65C72", "event": "end", "status": "done", "rc": 0, "t": 1797479131, "why": "PI reconcile: outputs read (p51/p59/p65 analysed)"}
 {"run_id": "E-0128-p65acc-P65C82", "event": "end", "status": "done", "rc": 0, "t": 1797479131, "why": "PI reconcile: outputs read (p51/p59/p65 analysed)"}
 {"run_id": "E-0128-p65acc-P65C93", "event": "end", "status": "done", "rc": 0, "t": 1797479131, "why": "PI reconcile: outputs read (p51/p59/p65 analysed)"}
+{"run_id": "E-0128-p68smoke2", "event": "end", "status": "done", "rc": 0, "start": 1797479079, "end": 1797479296, "slurm": "1820004"}
+{"run_id": "E-0128-p68smoke3", "exp": "E-0128", "event": "launch", "status": "queued", "where": "Slurm RTXPro6000", "eta": "queue-dependent; ~6 min run", "note": "floor check: all-fp32 plan + width ladder"}
+{"run_id": "E-0128-p68smoke3", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1820027"}
+{"run_id": "E-0128-p68smoke3", "event": "end", "status": "done", "rc": 0, "start": 1797479318, "end": 1797479531, "slurm": "1820027"}
+{"run_id": "E-0128-p68smoke3", "event": "note", "why": "p68 smoke done; full 3840-cell launch withheld pending PI (width-flat floor)"}
