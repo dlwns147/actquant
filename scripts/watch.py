@@ -285,6 +285,8 @@ def strays(known, min_h=2):
             continue
         if pp in ps and ps[pp][1] == argv:          # a subshell of a reported script: report the script once
             continue
+        if any(a.endswith("wake.py") for a in argv) and "loop" in argv:   # the kit's own container wake (issue 261217-2229)
+            continue
         name = os.path.basename(argv[0])
         if argv[0].startswith("ssh") and ("[mux]" in " ".join(argv) or "-W" in argv):
             continue                                # a shared ssh connection (ControlMaster) or its jump hop
@@ -756,13 +758,20 @@ def checkers(lane_lines: list) -> str:
     real = os.path.realpath(root)
     registered = reg.exists() and any(os.path.realpath(ln.split("\t")[0]) == real
                                       for ln in reg.read_text(errors="ignore").splitlines() if ln.strip())
-    if "wake.py" not in cron:
-        parts.append("cron wake MISSING (template clone: python3 scripts/install_hook.py --cron-only)")
+    wd = Path(os.environ.get("KIT_WAKE_DIR") or Path.home() / ".cache/rloop/wake")
+    try:                                               # a container's wake.py loop stands in for cron (issue 261217-2229)
+        lp, ps = int((wd / "loop.lock").read_text().split()[0]), procs()
+        loop = lp in ps and any(a.endswith("wake.py") for a in ps[lp][1])
+    except (OSError, ValueError, IndexError):
+        loop = False
+    if "wake.py" not in cron and not loop:
+        parts.append("cron wake MISSING (a new session starts it: hooks/session-start.sh; by hand: template clone "
+                     "python3 scripts/install_hook.py --machine <root>)")
     elif not registered:
         parts.append("cron wake on, this root NOT registered (the session-start hook registers it: a session folder above several "
                      "roots needs a .kit-root file naming this root, then a session restart)")
     else:
-        parts.append("cron wake ok")
+        parts.append("cron wake ok" + (" (loop)" if loop and "wake.py" not in cron else ""))
     hf = Path("process/helpers.txt")
     if hf.exists():
         hs = [ln.split() for ln in hf.read_text(errors="ignore").splitlines() if ln.split()]
@@ -819,7 +828,7 @@ def followups(days: float = 3, grace_h: float = 2) -> list:
             continue
         reps = [f for f in glob.glob(b + "repair_*.md") + glob.glob(b + "pk_*/repair_*.md")]
         if reps and max(map(os.path.getmtime, reps)) > last_gate \
-                and not re.search(r"(?i)dropped|withdrawn|withdrew", dis):
+                and not re.search(r"(?i)dropped|withdrawn|withdrew|re-gate not run:", dis):   # 261217-2230
             out.append(f"FOLLOW-UP {name}: a repair is newer than every gate -> re-gate it (last repair included)")
         last = {}
         for f in sorted(gates, key=os.path.getmtime):

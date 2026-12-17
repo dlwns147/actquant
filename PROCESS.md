@@ -171,7 +171,7 @@ Work from the project root (the folder with CHARTER.md); every command below ass
    startup and after every compaction; it stays silent in `claude -p` calls and packet folders. The project's own
    hooks/session-start.sh also runs `install_hook.py --machine` from the template clone (sites.md `Template clone`)
    at every start, so a new machine or container gets the hook, the launch guard, the effort cap and the wake
-   without this step.
+   without this step (kit.json `"machine": false` turns it off; the machine then needs this step by hand).
 4. `python scripts/history.py`, then open a fresh session and check that "# Resume" appears.
 
 **Containers** the project creates (for a session or for runs) get `-e IS_SANDBOX=1`, so the Claude CLI accepts
@@ -312,7 +312,8 @@ in one call:
     the round cap gets its next permitted action in this check, before any discretionary batch; user pauses and
     external waits are recorded as such;
   - every `FOLLOW-UP` line `--lanes` prints (it names the case) is acted on by the step-1 rules: re-gate, apply,
-    assign the check, or record why it stops;
+    assign the check, or record why it stops (a re-gate that will not run: `- Re-gate not run: <reason>` in
+    dispositions.md, which clears the follow-up);
   - every `RESULT` line (an experiment's eta, `OVERDUE` or a missing eta: "Jobs" below);
   - the `Codex in the choices` block (since the rules held, at most 24 h): `PI ALONE` probe briefs, decisions.jsonl
     rows with no `codex` source, results with no reading, or batches with no Direction
