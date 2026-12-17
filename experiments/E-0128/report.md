@@ -1170,3 +1170,10 @@ Calls: 12-17 p72: gs15 GPU 5/0/1, code/p72/*, ana_p72.py, results/p72.
 - 실행 중: run id `E-0128-p76-wA` (gs15 GPU 2/4/0, 빈 GPU가 생기면 `wait76.sh`가 워커 추가; 층 shard 24개, 완료 `p76/claim_c24_wA/L*/done`). 단계 4(DP) 스크립트 `code/p76/mkp76dp.py`는 p69 비용으로 H7/H9를 비트 단위로 재현함을 확인 (미실행: 비용 대기). 단계 5 준비: 보류 MATH-500 표본 120문항 `E-0132/items/mathheld76.json`, 체인 `code/p76/p76chain2.sh` (**미실행**, 11개 정확도 작업).
 - status: launched (단계 2 실행 중; 4–5 미실행). 상세 `results/probes/p76.md`.
 Calls: 12-17 p76: gs15 GPU 1/7 (생성, 스모크, 프로파일, 계획 점검), 격자 GPU 2/4/0+; code/p76/*, results/p76.
+
+
+## p75 — status: running_partial (grid w2/w3/w4 done; w6, DP, accuracy not run)
+KV-on (K3) head state costs, stride 16, 32 windows (64 for 18 noisy layers), 768 heads at w2, w3/w4 for the 382 heads with w2 cost > 2 SE (192 / 107 stay > 2 SE at w3 / w4); the rest priced 0 above 2 bits. Setup checks: ref vs ref 1.2e-11; KV-only repeat bit-identical; width monotonicity > 2 SE NOT met on 4 heads (1 of 8 comparisons; 83 % of flagged heads monotone in the mean). Band median w2 cost (layers 0-5/6-11/12-17/18-23) 18.5/26.3/8.3/2.8 e-6: late-layer / early ratio 0.45, unlike p73's 16-head sample (3.3-4.7). No DP plans, accuracy or cap-hit numbers yet: all allowed GPUs were taken by other users when w6 was due. ~9 GPU-h used. Details and resume steps: results/probes/p75.md. w6 launcher code/p75/launch_w6.sh may still be waiting for a free GPU.
+
+## p78 — 수명 가중 JSD (blocked)
+답: 측정 결과 없음. 허용 GPU가 모두 p73/p75/p76에 점유되어 단계 1(a_t, b_t, k_t 기록)을 시작하지 못했다. 수명 재귀 `code/p78/life78.py`는 CPU에서 닫힌 형태와 대조해 검증했다. 자세한 것은 results/probes/p78.md.
