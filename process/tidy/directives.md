@@ -8,6 +8,7 @@
 > Tidied at every hourly check: overlapping entries merged into one (`merged D-a, D-b — <rule>`), Active <= 3 KB.
 
 ## Active
+- D-137 · 12-18 · PI · "실험에 의존하지 말고 최신 최선 연구의 gap 및 수학적 모델링 프로세스에 집중" - focus on gaps of the latest best research and mathematical modeling (derivation route); start no new GPU experiment to discover things; running ones finish.
 - D-136 · 12-18 · PI · merged D-133, D-134 (verbatim: Retired) - Slurm / login node down: the PI runs on gs15 (163f1ef530de) from 12-18 02:20 KST; GPUs 3 and 6 usable.
 - D-135 · 12-18 · PI · merged D-131, D-132 (verbatim: Retired) - scout batches keep running on latest-literature modeling gaps (Codex picks areas), not only user co-proposals; beyond quantization: compression, pruning, eviction, low-rank state, memory management, associative-memory / dynamical-systems theory, long-CoT failure.
 - D-130 · 12-17 · PI · "state 끼리만 보고할 떄는 비트 단위로 말해 그냥"
