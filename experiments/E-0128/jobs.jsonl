@@ -866,3 +866,6 @@
 {"run_id": "E-0128-p66-cells-g7", "event": "started", "site": "gs15 aqrl_main", "gpu": 7, "log": "E-0128/logs/pi_p66w_g7.log", "note": "PI: extra claim-based p66w.sh worker", "t": 1797468370}
 {"run_id": "E-0128-p66-cells-g7", "event": "eta", "eta": "2026-12-17T11:30"}
 {"run_id": "E-0128-p65-acc-g1", "event": "end", "status": "done", "rc": 0, "t": 1797468370, "why": "PI: all six P65 accuracy files 480 rows, read"}
+{"run_id": "E-0128-p66-cells-g1", "event": "end", "status": "done", "rc": 0, "t": 1797471047, "why": "PI: worker finished, 52 done markers"}
+{"run_id": "E-0128-p66-cells-g5", "event": "end", "status": "done", "rc": 0, "t": 1797471047, "why": "PI: worker finished, 52 done markers"}
+{"run_id": "E-0128-p66-cells-g7", "event": "end", "status": "done", "rc": 0, "t": 1797471047, "why": "PI: worker finished, 52 done markers"}

@@ -21,3 +21,10 @@ P52DB9 and vs P64JD7 / P64JD9. Every comparison line: "differs: state cost sourc
 same: head DP, menu, bytes, W4 + K3, codec, items, seeds".
 Rules: no filesystem-wide grep/find; never sacct, scontrol write batch_script, pkill -f, pgrep -f; never read HF_TOKEN;
 kill exact PIDs only; each job its own new log; delete own temp files (p64/urun plans can go once p64 is read).
+
+## Continuation (PI, 12-17 10:3x)
+All p66 shards are done (52 done markers incl. smoke; all workers exited). gs15 GPUs 0, 1, 2, 4, 5, 7 are all free now
+(never 3, 6). Run ana_p66.py and write the results; build the 7 MB and 9.09 MB plans with mkp66dp.py; launch accuracy
+with p52acc.sh for seeds 6-9 AND 10-13 (four runs, one GPU each) vs P52DB7 / P52DB9 (+ s10) and P64JD7 / P64JD9.
+If CV R^2 is near zero (regression found no signal), still run the plans but say so first. Append eta lines. End after
+launching.
