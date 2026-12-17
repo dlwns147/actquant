@@ -20,3 +20,11 @@ Then head DP (p69 code mkp69dp.py, menu {2,3,4,6,8}, 8 = 6-bit cost floor) at 4.
 Accuracy: MATH p12 dev, K3, seeds 6-9 and 10-13 (code/p52acc.sh + p52/accjobs.txt) for the 4.45-bit plan, seeds 6-9 for 5.78;
 paired vs DB7 (gradient), HG7, HX1017, H7 and DB9 / H9. Also report the cap-hit rate per plan (p71: H7 0.60, DB7 0.51, HG7 0.44).
 Write results/probes/p75.md (Korean) + report.md p75 section; answer first; differs/same per comparison.
+
+## PI addendum (12-17 20:1x; apply at the accuracy step)
+Codex reading (process/readings/E-0128-p71p73/reading.md) asks for a 2x2: head DP from KV-OFF costs (p69, = H7) vs head DP
+from K3-ON costs (this probe), EACH run under K3 KV and under unquantized (bf16) KV, same state bytes, on MATH items not
+used so far (not p12 dev seeds' items if a held-out set exists: items/ in E-0132; say which). Primary: per-item paired
+difference and the difference of differences. User (G-67): the final KV is not fixed at 3 bits.
+Also price an error-lifetime baseline (STEPQuant arXiv:2609.38169 / LoReS arXiv:2611.01864 style: per head effective
+memory 1/(1-a) from the GDN gates on the calibration windows) and report its Spearman with your K3 costs per layer band.
