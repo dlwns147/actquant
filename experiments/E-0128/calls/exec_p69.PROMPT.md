@@ -50,3 +50,9 @@ p68 (its bf16 floor-difference costs are superseded): cancel your own p68 Slurm 
 Then analysis (resolution, monotonicity, additivity on 12 groups, Spearman vs Eq. 8 / p65 groups / p51), plans P69H (costs
 only) and P69HG (rescaled to p65 group costs, G-56) at 7 MB and 9.09 MB, accuracy (p52acc.sh, K3, seeds 6-9 and 10-13) vs
 P52DB7 / P52DB9 (+ s10) - launch each step when the previous ends via a detached chain; end after launching the chain.
+
+## Speed note (PI, 12-17 14:3x; user: "왜 fp32는 40초나 걸리는데? 최적화 안했지?")
+Profile one cell first (where do the 43.7 s go: the p69_gdn32 recurrence, other layers, I/O?). The fp32 GDN path must be a
+chunked kernel, not a per-token loop: use fla's chunk_gated_delta_rule in fp32 if it accepts fp32 (or a chunked torch
+implementation: chunk 64, matmul form), checked against the float64 recurrence (<= 1e-6 rel). Combined with prefix reuse
+and 64 windows, report s/cell and the grid wall-clock before launching it.
