@@ -4,7 +4,7 @@ Updated: 2026-12-17 13:5x KST (previous: archive/RESEARCH.pre1217_1350.md)
 
 ## Now
 - Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB pooled head +3.7±1.2, group +2.8±1.3; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
-- Reply owed: none (01:2x: G-76 continuous literature-grounded gap batches -> areas decision review process/decisions_calls/1218-areas running, then scout_batch.sh; kit 34e6577 adopted).
+- Reply owed: none (01:3x: G-76 areas by Codex (1218-areas): shared value bases; periodic rounding and buffered updates; paired-world revision damage -> slices thin (0-2 papers) -> 3 literature readers process/lit/1218-areas/r1-r3 running; on their end literature.py add, then scout_batch.sh with those areas).
 - Running: E-0140 p1 (pid 73581); E-0139 p1 (pid 31794); when E-0140 p1 ends: Codex reading, then E-0140 p2 (K2 probes, regate_1_*.md designs) only on a disputed exchange.
 - Running: E-0138 p2 runs p2_E_h2048 (gpu1) / p2_F4_h4096 (gpu5) (executor ended; on their end relaunch p2 executor for plans + decode per its Next) + E-0139 p1 (K2 step 0, pid 31794); when each ends: Codex Result reading, apply its decided rule.
 - Running: E-0138 p1 First test (batch 261217-2304-req-h15F, gates: both valuable, objections = rivals): at 4.45 bits/value K3, 2K Eq. 8 (DB7) vs 2K Eq. 8 x c(tau,W)^2 (arXiv:2612.12939) vs Eq. 8 on 24 non-bench 16K traces vs cap-probability prices (if its feasibility smoke passes); accuracy on dev items split by output length. lht1 proof review_1 valid (scope limits). Analysis note 1218-gradfree (forward-only proxy) done.
