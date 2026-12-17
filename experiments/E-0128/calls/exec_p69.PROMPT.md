@@ -23,3 +23,10 @@ claim-based workers over the 6 gs15 GPUs), then report resolution, monotonicity,
 Each comparison: "differs: state cost source (...); same: head DP, menu, bytes, W4 + K3 deployment, codec, items, seeds".
 Rules: no filesystem-wide grep/find; never sacct, pkill -f, pgrep -f; never read HF_TOKEN; kill exact PIDs; own new logs;
 delete own temp files.
+
+## Speed (PI, 12-17 14:0x; user: "왤케 느리지? 더 빨리 잴 수 없나?")
+Before any grid: a cell quantizes ONE head of ONE layer, so every layer before it is identical to the reference. Cache
+the reference hidden states / states at each layer input once per window batch and run each cell from that layer only
+(prefix reuse); group cells of the same layer into one batched forward where shapes allow. Report s/cell before vs after.
+If fp32 compute removes the floor, drop the w16 floor arm (1/6 of cells). Use every free gs15 GPU (0, 1, 2, 4, 5, 7) with
+claim-based workers; target: the 768 x 5 grid in under 1 hour wall clock.

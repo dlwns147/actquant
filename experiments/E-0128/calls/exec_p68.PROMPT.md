@@ -59,3 +59,11 @@ Report each as JSD(reference, cell) with SE and say in one line what the floor i
 Then launch the grid (768 heads x {2,3,4,6,8}, stride 128) split over gs15 GPUs 0, 1, 2, 4, 5, 7 AND the Slurm pools
 (claim-based workers; each job its own new log; eta lines), and end. The PI relaunches you for analysis, plans
 (P68H, P68HG; see Addition G-56) and accuracy.
+
+## Continuation 2 (PI, 12-17 14:0x): speed up the grid (user: "왤케 느리지? 더 빨리 잴 수 없나?")
+Only 3-4 of the 16 Slurm grid jobs run at once (pool cap), ~45 min each -> ~3 h. gs15 is the SAME GPU type (RTX PRO 6000
+Blackwell). Cancel the PENDING grid jobs (own job ids only; leave RUNNING ones), and run those shards on gs15 GPUs 2, 4, 5,
+7 inside aqrl_main (0 and 1 stay for p69's smoke), with the same harness copy and E125_SYNC=1 (copy code/strided128_p68.py
+and the fq125 copy into the container path you need; never edit files a running job uses). First check bit-identity: one
+cell run on gs15 vs the same cell from a finished Slurm shard (or the smoke) must match exactly; if not, say so and use
+gs15 only for whole shards with their own reference dumped on gs15. Each job its own log; eta lines. End after launching.
