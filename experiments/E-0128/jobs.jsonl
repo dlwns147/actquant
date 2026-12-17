@@ -855,3 +855,4 @@
 {"run_id": "E-0128-p65-acc-g1", "event": "started", "site": "gs15 aqrl_main", "gpu": 1, "log": "E-0128/logs/pi_p65acc_g1.log", "note": "PI: p52acc.sh 1 P65C72s10 P65C82s10 P65C93s10 (claim-based; chains on 4/5/7 skip claimed tags)", "t": 1797465567}
 {"run_id": "E-0128-p65-acc-g1", "event": "eta", "eta": "2026-12-17T14:30"}
 {"run_id": "E-0128-p64-P64JD9s10", "event": "end", "status": "cancelled", "rc": 0, "t": 1797465567, "why": "PI: claim pre-made; P64JD9 seeds 6-9 already -33.1±3.0 vs P52DB9, seed replication not needed"}
+{"run_id": "E-0128-p64-acc", "event": "end", "status": "done", "rc": 0, "t": 1797466769, "why": "PI: P64JD7, P64JD7s10, P64JD9 read"}
