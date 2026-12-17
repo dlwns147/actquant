@@ -1093,3 +1093,6 @@ Calls: 12-17 p65 continuation 2: ran code/ana_p65.py, code/mkp65.py; copied gs15
 - 주의: 폭당 셀 수(624) < head 수(768)라 회귀는 미결정계(ridge 필수). 추가 shard(816셀)로 늘리면 개선되는지 CV R²로 판단.
 - 코드: code/p66mk.py, p66w.sh, ana_p66.py(ridge CV, bootstrap, Spearman), mkp66dp.py(회귀 이득 head DP, 폭 6 = 4와 8의 중간 보간). 정확도(RG7/RG9p09 vs P52DB7/9, P64JD7/9)는 셀·분석 후.
 Calls: 12-17 p66 call 1: smoke, launched 3 workers (gs15 GPU 0/2/4), wrote analysis/DP scripts; no results yet.
+
+## p66 (12-17) — 무작위 64-head 번들 회귀 head 상태 비용
+CV R² 0.56/0.49/0.53 (w3/4/8), head 효과 2 SE 미만 75/72/70 % (p64 단일 84–89 %), 보류 가법 기울기 1.00–1.07. Spearman(p64 단일) 0.30–0.37, (p65 그룹) 0.63–0.69. 회귀 효과만으로 head DP RG7 / RG9p09 구축(bytes = P52DB7 / P52DB9p09 이하), 정확도 P66RG7/9 (+s10) 실행 중 — 결과는 후속. 상세: results/probes/p66.md.

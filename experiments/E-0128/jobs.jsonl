@@ -869,3 +869,7 @@
 {"run_id": "E-0128-p66-cells-g1", "event": "end", "status": "done", "rc": 0, "t": 1797471047, "why": "PI: worker finished, 52 done markers"}
 {"run_id": "E-0128-p66-cells-g5", "event": "end", "status": "done", "rc": 0, "t": 1797471047, "why": "PI: worker finished, 52 done markers"}
 {"run_id": "E-0128-p66-cells-g7", "event": "end", "status": "done", "rc": 0, "t": 1797471047, "why": "PI: worker finished, 52 done markers"}
+{"run_id": "E-0128-p66acc-P66RG7", "exp": "E-0128", "event": "started", "t": 1797471960, "gpu": 0, "eta_min": 90, "why": "p66 accuracy, p52acc.sh K3"}
+{"run_id": "E-0128-p66acc-P66RG9", "exp": "E-0128", "event": "started", "t": 1797471960, "gpu": 1, "eta_min": 90, "why": "p66 accuracy, p52acc.sh K3"}
+{"run_id": "E-0128-p66acc-P66RG7s10", "exp": "E-0128", "event": "started", "t": 1797471960, "gpu": 2, "eta_min": 90, "why": "p66 accuracy, p52acc.sh K3"}
+{"run_id": "E-0128-p66acc-P66RG9s10", "exp": "E-0128", "event": "started", "t": 1797471960, "gpu": 4, "eta_min": 90, "why": "p66 accuracy, p52acc.sh K3"}
