@@ -37,7 +37,7 @@ def gram(c):
     return rho / np.expm1(2 * (s[..., None] + r))                               # arXiv:2609.30950 Eq. 3 (C = 1, rho kept)
 def fd_s(rms, _):
     m = {}
-    for sc, pat in ((1, 'fd_?'), (2, 'fd2_?')):
+    for sc, pat in ((1, 'fd_?'), (2, 'fd2_*')):
         for f in glob.glob(f'{X}/out/{pat}/PLAN_FD*_m1000_s16.json'):
             g = re.match(r'PLAN_FD(\d+)x(-?\d+)_', f.split('/')[-1]); m[(sc, int(g[1]), int(g[2]))] = json.load(open(f))['whole']
     # pass 1 (fd_?): eta = kappa1 * rms, +-eta and +-eta/2.  pass 2 (fd2_?): +-eta2 (eta2 = 2 eta for layers >= 1, eta/4 for layer 0, which saturated).
@@ -60,12 +60,14 @@ if sys.argv[1] == 'prices':
     A = np.load(f'{Z138}/A_wt2.npz')['cost'][:, :5]; C = np.load(f'{Z138}/C_ce24.npz')['cost'][:, :5]
     lay = lambda x: x.reshape(24, 32, -1).sum((1, 2))
     s_adj = lay(A) / lay(R2)
-    have_fd = len(glob.glob(f'{X}/out/fd2_?/PLAN_FD*.json')) >= 48
+    have_fd = len(glob.glob(f'{X}/out/fd2_*/PLAN_FD*.json')) >= 48
     s_fd, chk = fd_s(c16['rms'], None) if have_fd else (np.ones(24), [])
     G = gram(c16)                                                               # [24, 32, K]
     Gp = np.einsum('lhk,lhwk->lhw', G, c16['D']).reshape(n, 5)
     S = lambda s: np.repeat(s, 32)[:, None]
     price = dict(arm1=S(s_adj) * R16, arm1u=R16, arm3=S(s_adj) * Gp)
+    # added 12-18 before any replay score was read: s_l = per-layer MEDIAN of A / R2 (the ratio of sums is pulled down by codec-divergent heads)
+    s_med = np.median((A / R2).reshape(24, -1), 1); price.update(arm1m=S(s_med) * R16, arm3m=S(s_med) * Gp)
     if have_fd: price.update(arm2=S(s_fd) * R16, arm4=S(s_fd) * Gp)
     ref = {k: np.load(f'{R_}/plans/bits_{k}.npy') for k in 'ABC'}
     for k in 'ABC': assert by(ref[k]) <= REF
@@ -76,7 +78,7 @@ if sys.argv[1] == 'prices':
         bits[k] = plan(p); np.save(f'{R_}/plans/bits_{k}.npy', bits[k])
     band = {f'L{lo}-{lo+5}': slice(lo * 32, (lo + 6) * 32) for lo in (0, 6, 12, 18)}
     marg = dict(L0_11=slice(0, 12 * 32), L10_17=slice(10 * 32, 18 * 32), L18_23=slice(18 * 32, n))
-    out = dict(s_adj=s_adj.tolist(), s_fd=s_fd.tolist(), s_spearman_adj_fd=spear(s_adj, s_fd), fd_check=chk, rms=c16['rms'].tolist(),
+    out = dict(s_med=s_med.tolist(), s_adj=s_adj.tolist(), s_fd=s_fd.tolist(), s_spearman_adj_fd=spear(s_adj, s_fd), fd_check=chk, rms=c16['rms'].tolist(),
                monotone_frac_R16=float((np.diff(R16, axis=1) < 0).mean()), arms={})
     for k, b in bits.items():
         e = dict(bytes=by(b), hist={w: int((b == w).sum()) for w in menu}, mean_width={m: float(b[sl].mean()) for m, sl in {**band, **marg}.items()},
@@ -84,7 +86,7 @@ if sys.argv[1] == 'prices':
         if k in price:
             e['spearman_vs_C'] = {f'w{menu[wi]}': {m: spear(price[k][sl, wi], C[sl, wi]) for m, sl in band.items()} for wi in (0, 1)}
         out['arms'][k] = e
-    out['spearman_refs_vs_C'] = {r: {f'w{menu[wi]}': {m: spear(x[sl, wi], C[sl, wi]) for m, sl in band.items()} for wi in (0, 1)} for r, x in (('A', A), ('B', np.load(f'{Z138}/A_wt2.npz')['cost'][:, :5]))}
+    out['spearman_refs_vs_C'] = {r: {f'w{menu[wi]}': {m: spear(x[sl, wi], C[sl, wi]) for m, sl in band.items()} for wi in (0, 1)} for r, x in (('A', A),)}
     out['diff_between_arms'] = {f'{a}_{b}': int((bits[a] != bits[b]).sum()) for a, b in (('arm1', 'arm3'), ('arm2', 'arm4'), ('arm1', 'arm2'), ('arm1', 'arm1u'), ('B', 'C'), ('A', 'B')) if a in bits and b in bits}
     json.dump(out, open(f'{R_}/read1.json', 'w'), indent=1)
     np.savez(f'{R_}/prices140.npz', R16=R16, R2=R2, Gp=Gp, s_adj=s_adj, s_fd=s_fd)
@@ -95,13 +97,13 @@ if sys.argv[1] == 'replay':
     out = {}
     for sc in ('ret', 'reset'):
         T = {}
-        for f in glob.glob(f'{X}/out/{sc}*/PLAN_*_m1000_s16.json'):
+        for f in glob.glob(f'{X}/out/{sc}*/PLAN_*_m1000_s16.json'):   # reset cells are split over out/reset and out/reset_all
             d = json.load(open(f)); T[d['tag']] = np.array(d['per_item_whole'])
         if not T: continue
         def pair(a, b):
             d = T[a] - T[b]; se = d.std(ddof=1) / np.sqrt(len(d)); return dict(diff=float(d.mean()), se=float(se), z=float(d.mean() / se) if se > 0 else 0.0, traces_worse=int((d > 0).sum()), n=len(d))
-        out[sc] = dict(mean={k: float(v.mean()) for k, v in T.items()},
-                       pairs={f'{a}-{b}': pair(a, b) for a in T for b in ('B', 'C', 'A') if a in T and b in T and a not in (b, 'F32')},
+        out[sc] = dict(mean={k: float(v.mean()) for k, v in T.items()}, median={k: float(np.median(v)) for k, v in T.items()}, per_trace={k: v.tolist() for k, v in T.items()},
+                       pairs={f'{a}-{b}': pair(a, b) for a in T for b in ('B', 'C') if a in T and b in T and a not in (b, 'F32')},
                        extra={f'{a}-{b}': pair(a, b) for a, b in (('arm3', 'arm1'), ('arm1u', 'arm1'), ('arm2', 'arm1'), ('arm4', 'arm2'), ('arm4', 'arm3')) if a in T and b in T})
     json.dump(out, open(f'{R_}/read2.json', 'w'), indent=1)
     for sc, o in out.items():

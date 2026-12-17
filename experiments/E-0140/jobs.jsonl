@@ -4,3 +4,43 @@
 {"run_id": "E-0140-cap_long", "exp": "E-0140", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 143, "end": 1797530282, "from": "log", "start": 1797529188, "gpu_h": 0.3039}
 {"run_id": "E-0140-cap_short", "exp": "E-0140", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 143, "end": 1797531319, "from": "log", "start": 1797529188, "gpu_h": 0.5919}
 {"run_id": "E-0140-cap_wt2", "exp": "E-0140", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 1, "end": 1797530153, "from": "log", "start": 1797529188, "gpu_h": 0.2681}
+{"run_id": "E-0140-cap_long2", "where": "gs15:gpu0", "gpus": 1, "gpu_ids": [0], "log": "/SSD/actquant_rloop/E-0140/logs/cap_long2.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/cap_long2.log", "cmd": "code/run140.sh cap_long2", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-cap_long2", "event": "end", "status": "done", "rc": 0, "start": 1797530296, "end": 1797531973}
+{"run_id": "E-0140-cap_short2", "where": "gs15:gpu2", "gpus": 1, "gpu_ids": [2], "log": "/SSD/actquant_rloop/E-0140/logs/cap_short2.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/cap_short2.log", "cmd": "code/run140.sh cap_short2", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-cap_short2", "event": "end", "status": "done", "rc": 0, "start": 1797531339, "end": 1797532541}
+{"run_id": "E-0140-cap_wt2b", "where": "gs15:gpu4", "gpus": 1, "gpu_ids": [4], "log": "/SSD/actquant_rloop/E-0140/logs/cap_wt2b.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/cap_wt2b.log", "cmd": "code/run140.sh cap_wt2b", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-cap_wt2b", "event": "end", "status": "done", "rc": 0, "start": 1797530296, "end": 1797530882}
+{"run_id": "E-0140-fd2_a", "where": "gs15:gpu2", "gpus": 1, "gpu_ids": [2], "log": "/SSD/actquant_rloop/E-0140/logs/fd2_a.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fd2_a.log", "cmd": "code/run140.sh fd2_a", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fd2_a", "event": "end", "status": "done", "rc": 0, "start": 1797534009, "end": 1797534527}
+{"run_id": "E-0140-fd2_b", "where": "gs15:gpu4", "gpus": 1, "gpu_ids": [4], "log": "/SSD/actquant_rloop/E-0140/logs/fd2_b.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fd2_b.log", "cmd": "code/run140.sh fd2_b", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fd2_b", "event": "end", "status": "done", "rc": 0, "start": 1797534009, "end": 1797534522}
+{"run_id": "E-0140-fd2_c", "where": "gs15:gpu5", "gpus": 1, "gpu_ids": [5], "log": "/SSD/actquant_rloop/E-0140/logs/fd2_c.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fd2_c.log", "cmd": "code/run140.sh fd2_c", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fd2_c", "event": "end", "status": "failed", "rc": 1, "start": 1797534009, "end": 1797534084}
+{"run_id": "E-0140-fd2_c2", "where": "gs15:gpu7", "gpus": 1, "gpu_ids": [7], "log": "/SSD/actquant_rloop/E-0140/logs/fd2_c2.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fd2_c2.log", "cmd": "code/run140.sh fd2_c2", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fd2_c2", "event": "end", "status": "done", "rc": 0, "start": 1797534484, "end": 1797535003}
+{"run_id": "E-0140-fd_a", "where": "gs15:gpu0", "gpus": 1, "gpu_ids": [0], "log": "/SSD/actquant_rloop/E-0140/logs/fd_a.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fd_a.log", "cmd": "code/run140.sh fd_a", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fd_a", "event": "end", "status": "done", "rc": 0, "start": 1797533165, "end": 1797533901}
+{"run_id": "E-0140-fd_b", "where": "gs15:gpu2", "gpus": 1, "gpu_ids": [2], "log": "/SSD/actquant_rloop/E-0140/logs/fd_b.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fd_b.log", "cmd": "code/run140.sh fd_b", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fd_b", "event": "end", "status": "done", "rc": 0, "start": 1797533165, "end": 1797533914}
+{"run_id": "E-0140-fd_c", "where": "gs15:gpu4", "gpus": 1, "gpu_ids": [4], "log": "/SSD/actquant_rloop/E-0140/logs/fd_c.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fd_c.log", "cmd": "code/run140.sh fd_c", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fd_c", "event": "end", "status": "done", "rc": 0, "start": 1797533165, "end": 1797533908}
+{"run_id": "E-0140-fd_d", "where": "gs15:gpu5", "gpus": 1, "gpu_ids": [5], "log": "/SSD/actquant_rloop/E-0140/logs/fd_d.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fd_d.log", "cmd": "code/run140.sh fd_d", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fd_d", "event": "end", "status": "done", "rc": 0, "start": 1797533165, "end": 1797534159}
+{"run_id": "E-0140-fdpilot", "where": "gs15:gpu0", "gpus": 1, "gpu_ids": [0], "log": "/SSD/actquant_rloop/E-0140/logs/fdpilot.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fdpilot.log", "cmd": "code/run140.sh fdpilot", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fdpilot", "event": "end", "status": "done", "rc": 0, "start": 1797532761, "end": 1797533156}
+{"run_id": "E-0140-fdz", "where": "gs15:gpu0", "gpus": 1, "gpu_ids": [0], "log": "/SSD/actquant_rloop/E-0140/logs/fdz.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/fdz.log", "cmd": "code/run140.sh fdz", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-fdz", "event": "end", "status": "done", "rc": 0, "start": 1797532671, "end": 1797532761}
+{"run_id": "E-0140-reset_all", "where": "gs15:gpu1", "gpus": 1, "gpu_ids": [1], "log": "/SSD/actquant_rloop/E-0140/logs/reset_all.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/reset_all.log", "cmd": "code/run140.sh reset_all", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-reset_all", "event": "end", "status": "done", "rc": 0, "start": 1797535139, "end": 1797537435}
+{"run_id": "E-0140-ret_a", "where": "gs15:gpu0", "gpus": 1, "gpu_ids": [0], "log": "/SSD/actquant_rloop/E-0140/logs/ret_a.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/ret_a.log", "cmd": "code/run140.sh ret_a", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-ret_a", "event": "end", "status": "done", "rc": 0, "start": 1797534909, "end": 1797536168}
+{"run_id": "E-0140-ret_b", "where": "gs15:gpu2", "gpus": 1, "gpu_ids": [2], "log": "/SSD/actquant_rloop/E-0140/logs/ret_b.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/ret_b.log", "cmd": "code/run140.sh ret_b", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-ret_b", "event": "end", "status": "done", "rc": 0, "start": 1797534909, "end": 1797535792}
+{"run_id": "E-0140-ret_c", "where": "gs15:gpu4", "gpus": 1, "gpu_ids": [4], "log": "/SSD/actquant_rloop/E-0140/logs/ret_c.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/ret_c.log", "cmd": "code/run140.sh ret_c", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-ret_c", "event": "end", "status": "done", "rc": 0, "start": 1797534909, "end": 1797535799}
+{"run_id": "E-0140-ret_d", "where": "gs15:gpu7", "gpus": 1, "gpu_ids": [7], "log": "/SSD/actquant_rloop/E-0140/logs/ret_d.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/ret_d.log", "cmd": "code/run140.sh ret_d", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-ret_d", "event": "end", "status": "done", "rc": 0, "start": 1797535139, "end": 1797536039}
+{"run_id": "E-0140-ret_e", "where": "gs15:gpu5", "gpus": 1, "gpu_ids": [5], "log": "/SSD/actquant_rloop/E-0140/logs/ret_e.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/ret_e.log", "cmd": "code/run140.sh ret_e", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-ret_e", "event": "end", "status": "done", "rc": 0, "start": 1797535139, "end": 1797536041}
+{"run_id": "E-0140-teach_ret", "where": "gs15:gpu0", "gpus": 1, "gpu_ids": [0], "log": "/SSD/actquant_rloop/E-0140/logs/teach_ret.log", "end_file": "/SSD/actquant_rloop/E-0140/logs/teach_ret.log", "cmd": "code/run140.sh teach_ret", "code_rev": "code/ (this commit)", "status": "running", "host": "gs15"}
+{"run_id": "E-0140-teach_ret", "event": "end", "status": "done", "rc": 0, "start": 1797534020, "end": 1797534497}
