@@ -27,3 +27,10 @@ stage only inside your scratchpad or stream files; delete own temp files.
 
 ## User rule (12-17 18:3x, G-62 "왜 계쏙 group 을 쓸려고하는거임대체:?"): no head groups anywhere - no group costs, no
 group rescaling, no group DP. HG7 is only a data point to compare against; every proposed fix is head-level.
+
+## Note (PI, 12-17 18:5x; user asked "1536을 한번에 넣나?")
+Logs show step 1 = the whole 1536-token prefill in one chunk (thr 0, 49152 tokens / 32 reqs), then 128-token chunks: a
+cell's head is quantized only ~5 times per window (after the prefill, then every 128 scored tokens). Deployment decode
+re-rounds the state every token (PW queue 8). In H-b, also vary this: (i) prefill split into 128-token chunks with the
+state quantized at each boundary, (ii) scored region at stride 16 and 32 - report how many quantization events each
+setting has and the cost ratio by width. Confirm the step structure from the harness, do not assume it.
