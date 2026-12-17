@@ -45,6 +45,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Reviewer, fix check | the model that did not author the prereg, read-only | Codex: sol medium (`cxm`), fix check sol low (`cxl`); Claude: Sonnet (`cls`) | a review packet | `experiments/E/review_N.md`, `fixcheck_N.md` |
 | Result reader | `codex exec`, read-only, blind to the PI's notes ("Result reading"); its `next` is Codex's own proposal for the next step | gpt-6.2-sol / medium (`cxm`, resumed per experiment: `cxmr`) when it picks the next probe; gpt-6.3-astra / medium (`cx`, `cxr`) for a First test result or a result about to become a finding, candidate, method in use or digest line | the new results, their briefs, earlier probes, charter, directives | `process/readings/<E>-<pN>/reading.md` |
 | Design co-proposer | `codex exec`, read-only, blind to the PI's draft ("Theses and user directions", recipe 1) | gpt-6.2-sol / medium (`cxm`) | the user's request, charter, frontier, observations, attached results | `scouts/<date>-req-<x>/codex.md` |
+| Analysis note | `codex exec`, read-only, before a measurement is chosen ("Step 1: Derivation", analysis note) | gpt-6.2-sol / medium (`cxm`) | `task.md` with the question, the decision and the facts | `process/notes/<id>/note.md` |
 | Derivation author, proof reviewer | the model whose scout proposed it (PI / user: Codex), the other model reviews; read-only | Codex gpt-6.3-astra / medium (`cx`, revisions `cxr`); Claude Opus / medium (`cl`, `clr`) | a derivation packet ("Step 1: Derivation") | `process/derivations/<id>/derivation.md`, `review_N.md` |
 | Executor | `claude -p`, a fresh call per brief | three tiers (step 5); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium (`cx`) for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed at the same commit (other setting), other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
@@ -104,7 +105,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 |---|---|
 | gives an instruction | id, date, scope, the words verbatim; your reading on a separate `PI reading:` line (a reading narrower than the words waits for the user's confirmation, as a decisions row) |
 | rejects an option in their own words ("stop proposing X", "not X") | scope `all`: `rejected: <option> (the user's words; why)`; check proposals against it; the option comes back only with what is new since, said in the proposal |
-| asks a question ("should we X?", "isn't Y better?") | none: answer it. A preference ("if possible", "prefer") stays a preference in the reading, never a prohibition; the PI's own choices go to decisions.jsonl |
+| asks a question ("should we X?", "isn't Y better?", "why ...?") | none: answer it from the records (what was measured, what it shows, the cause analysis); a new measurement only when the user asks for one to run, or the answer needs a fact no record holds (say which probe would give it). A preference ("if possible", "prefer") stays a preference in the reading, never a prohibition; the PI's own choices go to decisions.jsonl |
 | repeats a direction or asks why a setting was fixed | A repeated direction is a miss: a decisions row (what was done instead, why it slipped), every open design, brief and Queue line checked against it, Now says which one now answers it (vary the setting, add the arm) or why none can yet; a lesson in process/memory.md |
 
 - **One current set.** Every original entry is kept verbatim, Active or Retired. A later instruction replaces only the
@@ -401,6 +402,8 @@ fill it from the ready buffer; it is never kept or `--ok`ed for the executor tha
   its outcomes would cause. A lock establishes readiness only, not priority.
 - Discretionary starts follow "Portfolio"; when more than one qualified option exists for a free lane, "Decision
   review".
+- An idle lane is never a reason to measure: a line whose next decision needs an analysis note or a derivation waits
+  for it, and the lane takes other eligible work.
 
 **The idle order:**
 - (a) An explicit current user assignment, or a necessary next step of a user-approved unlocked milestone ("Project
@@ -464,7 +467,7 @@ Codex reads every exploratory result blind and proposes the next step itself; th
 ```
 R=process/readings/<E>-<pN>; mkdir -p $R/results $R/briefs $R/earlier
 cp $D/results/probes/pN.md $R/results/; cp $D/calls/exec_pN.PROMPT.md $R/briefs/; cp $D/results/probes/p<earlier>.md $R/earlier/
-cp CHARTER.md $R/; python3 scripts/directives.py pi > $R/directives.md
+cp CHARTER.md $R/; cp knowledge/derivations.jsonl $R/ 2>/dev/null; python3 scripts/directives.py pi > $R/directives.md
 cp prompts/result_reading.md $R/PROMPT.md; source scripts/kit.sh
 cxm "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading" "$PWD/$R/reading.md"   # astra: cx
 ```
@@ -479,9 +482,12 @@ cxm "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading"
     a joint one is tested in the next design or kept there as a named premise with its reason;
   - `answers_request: narrower`: the next design answers the user's question, or Now says why the narrower step
     comes first;
-  - a different `shows` or `next` -> a decisions.jsonl row with both readings and the one you act on, and why.
-- The next probe brief names it (`Basis: reading process/readings/<id>`, "Step 3: Probe"); a finding, candidate or
-  "method in use" line cites it.
+  - a different `shows` -> a decisions.jsonl row with both readings and the one you act on, and why;
+  - the next probe is the reading's `next` (`Follows: next`). A different step first gets a Codex decision review
+    ("Decision review": options = the reading's next and yours, sol low) and runs only when its `own` choice is yours
+    (`Differs: process/decisions_calls/<id>`); otherwise the reading's next runs.
+- The next probe brief names it (`Basis: reading process/readings/<id>`, "Step 3: Probe"); one reading backs one
+  brief; a finding, candidate or "method in use" line cites it.
 
 ## One idea, end to end
 
@@ -776,9 +782,16 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
 
 ### Step 1: Derivation (math components)
 For a component the charter marks `deliverable: math`: the result is a reviewed derivation; measurements serve it
-and never close it.
+and never close it. In every component, analysis comes before measurement.
 - **Start**: a valuable gate result on such a component ("Apply the gate verdicts"), or a derivation the user or the PI
   asks for (it still passes the value gate as a PI candidate). The gates' `design` line is the proof plan.
+- **Analysis note** (any component, no gate): a decision that rests on extrapolation (longer, larger, other
+  settings), identifiability (can these measurements determine these unknowns), approximation error, signal against
+  noise, or a choice between competing causes gets a note before a measurement is chosen: `N=process/notes/<id>`,
+  `task.md` (the question, the decision, the facts with their files), `cp prompts/analysis_note.md $N/PROMPT.md`,
+  `cxm "$PWD/$N" "$PWD/$N/note.md" "$PWD/$N/note.jsonl"` (sol medium). The probe that follows names it
+  (`Derivation: note $N`). A general claim or a method that rests on the note goes through a full derivation and its
+  proof review first.
 - **Packet** `P=process/derivations/<id>`: `task.md` (the question, the gate lines, the decision it serves), CHARTER.md,
   `directives.md` (`python3 scripts/directives.py every`), `earlier/` (earlier derivations of the component and their
   reviews), `facts/` (measured facts with criterion, units, scope); `sed "s/{id}/<id>/g" prompts/derivation.md >
@@ -795,7 +808,12 @@ and never close it.
 - **Record**: `knowledge/derivations.jsonl` `{id, component, claim, file, assumptions:[{id, status: assumed | holds
   (ref) | violated (ref)}], statement, review, verdict, date}`; the claim cites it as evidence
   (`{"type":"derivation","ref":"<id>"}`), scoped "under A1..An".
-- **Measurements** only for its `obligations`: a probe or First test brief names `Resolves: <id> A2 | constant c`. A
+- **Open assumptions stay visible**: the proof review ranks the open assumptions by the decision each changes and its
+  cheapest check (`open:` in its block); Now keeps one line per valid derivation with the top open ones, and every
+  Result reading packet gets `knowledge/derivations.jsonl`.
+- **Measurements** only for its `obligations`: a probe or First test brief names `Derivation: <id> A2 | constant c`
+  (`Resolves:` is the same line). This follows the question, not the component's label: a probe on a question a
+  valid derivation covers names it, whatever component it is filed under. A
   result marks that assumption holds or violated in its scope (its Result reading says which); a violated assumption
   narrows the statement's scope or starts a new derivation; it never retires a valid proof, and no general claim on the
   component is stated from a measurement (a measurement is a fact with its criterion, units and scope). The charter's
@@ -960,13 +978,29 @@ tests, exploratory probes).
   the facts, how to measure each and the follow-up per possible answer, development units only. A probe that
   compares settings, methods or components carries the `Contrast:` and `Reference:` lines (templates/prereg.md) and
   runs every arm of the comparison in that one call.
-- **One call carries every open fact** of the experiment. A later probe of it adds `Already measured: <earlier probe
-  files, what each answered, the fact they leave open>` (a re-run says why the earlier one did not answer) and its
-  basis: `Basis: reading <process/readings/id>` (a Codex reading of every result since the last, "Result reading"),
-  `committed <exec_pK.PROMPT.md>` (an earlier brief that fixed this step and its trigger before the result came),
-  `review <file>` or `retry <exec_pK.PROMPT.md>`; from the fifth on also `Plan: <the facts still open, all in this
-  call, what each answer changes>`. `ex` checks that each named file exists (briefs from 12-17 21:00 on). No cap: a
-  needed fact is always measured.
+- **Analysis first.** Every probe brief has `Analysis: <what already follows from the definitions, earlier results,
+  derivations and limiting cases; the one quantity still unknown that this probe measures>` and `Derivation: <id>
+  A<k> | note <process/notes/id> | none — <why none bears on it>`; a question the analysis cannot settle in a few
+  lines gets an analysis note first ("Step 1: Derivation").
+- **One call carries every open fact** of the experiment. Every probe brief has `Stop if: <the result of its cheap
+  first step, or the data in hand, that cancels each later stage>`: a full evaluation (a benchmark contest) is a later
+  stage that runs only when the earlier stages leave its question open. A later probe adds `Already measured:
+  <earlier probe files, what each answered, the fact they leave open>` (a re-run says why the earlier one did not
+  answer) and its basis: `Basis: reading <process/readings/id>` (a Codex reading of every result since the last,
+  "Result reading") with `Follows: next` or `Differs: process/decisions_calls/<id>`, `committed <exec_pK.PROMPT.md>`
+  (an earlier brief that fixed this step and its trigger before the result came), `review <file>` or `retry
+  <exec_pK.PROMPT.md>`; from the fifth on also `Plan: <the facts still open, all in this call, what each answer
+  changes>`. One reading backs one brief. `ex` checks these lines (and `Analysis:` / `Derivation:`) and that each
+  named file exists.
+- **Variants stop at two.** A probe that changes one setting of an earlier probe's measurement to answer the same
+  question is a variant. After two variants that left the question open, the next step is a cause analysis, not a
+  third variant: the competing explanations, what each predicts on the data in hand, and one test that separates them
+  (or a Derivation); the Result reading proposes it (prompts/result_reading.md). A needed fact is still measured, once
+  the analysis says which.
+- **Setup first.** Before any grid, the executor's smoke shows that the measured path is the path being judged (each
+  step of the deployed or reference path vs the harness, every difference named), that the reference against itself
+  gives zero, that a no-op arm gives about zero, that the signal is above twice its standard error, and the grid's
+  wall clock; a failed check ends the call there (prompts/executor.md "Probe call").
 - The executor builds it on the family harness, screens every arm first and keeps what later probes reuse
   (prompts/executor.md "Probe call").
 - It writes `results/probes/pN.md` (no file = the probe failed); its Result reading comes before the result moves

@@ -125,32 +125,72 @@ cxlr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'impo
 # with the brief's `Executor: opus — <reason>` line (else sonnet); haiku means sonnet at effort low.
 # It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns
 # at once; when the machine is busy the call waits for a slot in the background (its .err says so).
-# 12-16 (user: cut spend by call counts): 73 of 344 probes in 48 h were lettered re-runs and two experiments ran
-# 30-probe chains. A later probe of an experiment names what the earlier ones measured; from the fifth on it also
-# carries a Plan line. Briefs written before PROBE_SINCE do not count.
-# 12-17 (user: the PI chose most next steps without Codex; actquant E-0128 p48-p75 alone): a later probe written after
-# BASIS_SINCE names its basis, and the file it names must exist (no judgment of the content):
-#   Basis: reading <process/readings/<id>>   its reading.md, newer than every probe result of the experiment
-#   Basis: committed <exec_pK.PROMPT.md>     an earlier brief of this experiment, written before the newest result
-#   Basis: review <file>  |  Basis: retry <exec_pK.PROMPT.md>   a review / fix check of E, or the failed call's brief
-PROBE_SINCE="2026-12-16 09:30 +0900"
+# Probe brief checks (PROCESS.md "Step 3: Probe"; history in docs/PROCESS_history.md). In Python: in a Claude Code
+# shell `find` is a function that runs bfs, which rejects "+0900" dates; the old find-based count was 0 there, so no
+# check ran from 12-16 to 12-17 (actquant E-0128 p48-p79). Any error refuses the launch.
+#   later probe (another brief of E written after PROBE_SINCE): `Already measured:`; from the fifth on `Plan:`
+#   written after BASIS_SINCE: `Basis: reading <process/readings/<id>>` (its reading.md newer than every result) |
+#     `committed <exec_pK.PROMPT.md>` (written before the newest result) | `review <file>` | `retry <exec_pK.PROMPT.md>`
+#   written after NEXT_SINCE: every probe `Stop if:`, `Analysis:` and `Derivation: <id> A<k> | note <dir> | none — <why>`
+#     (`Resolves:` counts as the first form; the derivation dir or the note's note.md must exist); a reading basis also
+#     `Follows: next` or `Differs: process/decisions_calls/<id>` (a non-empty review.md), and no other brief of E names
+#     that reading.
+PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
 BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
-basis_check() { python3 - "$1" "$2" "$BASIS_SINCE" <<'PYEOF'
-import re, sys, time
+NEXT_SINCE=${NEXT_SINCE:-"2026-12-18 00:00 +0900"}
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" <<'PYEOF'
+import re, sys
 from datetime import datetime
 from pathlib import Path
-D, B, since = Path(sys.argv[1]), Path(sys.argv[2]), datetime.strptime(sys.argv[3], "%Y-%m-%d %H:%M %z").timestamp()
-if B.stat().st_mtime < since:
+D, pid = Path(sys.argv[1]), sys.argv[2]
+ts = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M %z").timestamp()
+probe_since, basis_since, next_since = map(ts, sys.argv[3:6])
+B = D / "calls" / f"exec_{pid}.PROMPT.md"
+if not B.is_file():
     sys.exit(0)
-m = re.search(r"^\W*Basis:\s*(reading|committed|review|retry)\s+(\S+)", B.read_text(errors="replace"), re.M)
+text = B.read_text(errors="replace")
+line = lambda key, t=text: re.search(rf"^\W*{key}:\s*(.*)$", t, re.M)
+def refuse(msg):
+    sys.exit(f"ex: probe {pid} of {D.name} refused: {msg} (PROCESS.md 'Step 3: Probe')")
+others = [f for f in (D / "calls").glob("exec_p*.PROMPT.md") if f.name != B.name]
+n = sum(f.stat().st_mtime >= probe_since for f in others)
+new = B.stat().st_mtime >= next_since
+if new and not line("Stop if"):
+    refuse("add 'Stop if: <the result of the cheap first step, or the data in hand, that cancels each later stage, a full "
+           "evaluation included>'")
+if new and not line("Analysis"):
+    refuse("add 'Analysis: <what already follows from the definitions, earlier results, derivations and limiting cases; "
+           "the one quantity still unknown that this probe measures>'")
+if new:
+    dv = line("Derivation") or line("Resolves")
+    if not dv:
+        refuse("add 'Derivation: <derivation id> A<k> | note <process/notes/id> | none — <why no derivation or note bears "
+               "on this question>'")
+    arg = dv.group(1).strip()
+    kind = arg.split()[0] if arg else ""
+    if kind == "none":
+        if len(re.sub(r"^none\W*", "", arg)) < 10:
+            refuse("'Derivation: none' needs its reason")
+    elif kind == "note":
+        nd = arg.split()[1] if len(arg.split()) > 1 else ""
+        nf = Path(nd) / "note.md" if Path(nd).is_dir() else Path(nd)
+        if not nd or not nf.is_file() or nf.stat().st_size == 0:
+            refuse(f"Derivation note {nd} has no note.md yet (PROCESS.md 'Step 1: Derivation', analysis note)")
+    elif not (Path("process/derivations") / kind.rstrip(",;")).is_dir():
+        refuse(f"Derivation {kind} not found in process/derivations/")
+if n >= 1 and not line("Already measured"):
+    refuse("an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>'")
+if n >= 4 and not line("Plan"):
+    refuse("probe 5+ of one experiment needs a 'Plan:' line (the facts still open, one call for all, what each answer changes)")
+if n < 1 or B.stat().st_mtime < basis_since:
+    sys.exit(0)
 why = ("add 'Basis: reading <process/readings/id> | committed <exec_pK.PROMPT.md> | review <file> | retry "
-       "<exec_pK.PROMPT.md>' (PROCESS.md 'Step 3: Probe': the next step comes from a Codex reading of the last results, "
-       "or was fixed before them)")
+       "<exec_pK.PROMPT.md>' (the next step comes from a Codex reading of the last results, or was fixed before them)")
+m = re.search(r"^\W*Basis:\s*(reading|committed|review|retry)\s+(\S+)", text, re.M)
 if not m:
-    sys.exit(f"ex: probe {B.name} of {D.name} refused: no Basis line; {why}")
+    refuse(f"no Basis line; {why}")
 kind, ref = m.groups()
-res = [f.stat().st_mtime for f in (D / "results" / "probes").glob("p*.md")]
-newest = max(res, default=0)
+newest = max((f.stat().st_mtime for f in (D / "results" / "probes").glob("p*.md")), default=0)
 def find(r):
     for c in (Path(r), D / r, D / "calls" / r, D / "calls" / Path(r).name):
         if c.exists():
@@ -159,30 +199,38 @@ if kind == "reading":
     f = find(ref)
     f = f / "reading.md" if f and f.is_dir() else f
     if not f or not f.is_file() or f.stat().st_size == 0:
-        sys.exit(f"ex: probe {B.name} of {D.name} refused: Basis reading {ref} has no reading.md yet; {why}")
+        refuse(f"Basis reading {ref} has no reading.md yet; {why}")
     if f.stat().st_mtime < newest:
-        sys.exit(f"ex: probe {B.name} of {D.name} refused: a probe result is newer than reading {ref}: read it first "
-                 "(one reading for every result since the last)")
+        refuse(f"a probe result is newer than reading {ref}: read it first (one reading for every result since the last)")
+    if new:
+        name = ref.rstrip("/").split("/")[-1]
+        twin = [o.name for o in others if o.stat().st_mtime >= next_since and re.search(
+            rf"^\W*Basis:\s*reading\s+\S*{re.escape(name)}/?\s", o.read_text(errors="replace") + "\n", re.M)]
+        if twin:
+            refuse(f"reading {ref} is already the basis of {twin[0]}: one reading, one next step; a further step needs "
+                   "a new reading or a decision review")
+        if line("Follows") and re.match(r"next\b", line("Follows").group(1)):
+            pass
+        elif line("Differs"):
+            r = line("Differs").group(1).split()[0] if line("Differs").group(1).split() else ""
+            rv = find(r)
+            rv = rv / "review.md" if rv and rv.is_dir() else rv
+            if not rv or not rv.is_file() or rv.stat().st_size == 0:
+                refuse(f"Differs: {r} has no review.md: a step other than the reading's next needs a Codex decision "
+                       "review on the difference first (PROCESS.md 'Result reading')")
+        else:
+            refuse("a reading basis needs 'Follows: next' (the reading's next step) or 'Differs: process/decisions_calls/<id>' "
+                   "(a Codex decision review on the difference, run first)")
 elif kind in ("committed", "retry"):
     f = find(ref)
     if not f or f.resolve() == B.resolve():
-        sys.exit(f"ex: probe {B.name} of {D.name} refused: Basis {kind} {ref} not found in {D}/calls; {why}")
+        refuse(f"Basis {kind} {ref} not found in {D}/calls; {why}")
     if kind == "committed" and f.stat().st_mtime > newest > 0:
-        sys.exit(f"ex: probe {B.name} of {D.name} refused: {ref} was written after the newest result: not committed before it")
-else:
-    if not find(ref):
-        sys.exit(f"ex: probe {B.name} of {D.name} refused: Basis review {ref} not found; {why}")
+        refuse(f"{ref} was written after the newest result: not committed before it")
+elif not find(ref):
+    refuse(f"Basis review {ref} not found; {why}")
 PYEOF
 }
-probe_check() { local D=$1 B=$1/calls/exec_$2.PROMPT.md n
-  [ -f "$B" ] || return 0
-  n=$(find "$D/calls" -maxdepth 1 -name 'exec_p*.PROMPT.md' ! -name "exec_$2.PROMPT.md" -newermt "$PROBE_SINCE" 2>/dev/null | wc -l)
-  if [ "$n" -ge 1 ] && ! grep -qE '^\W*Already measured:' "$B"; then
-    echo "ex: probe $2 of ${D##*/} refused: an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>' (PROCESS.md 'Step 3: Probe')" >&2; return 1; fi
-  if [ "$n" -ge 4 ] && ! grep -qE '^\W*Plan:' "$B"; then
-    echo "ex: probe $2 of ${D##*/} refused: probe 5+ of one experiment needs a 'Plan:' line (the facts still open, one call for all, what each answer changes)" >&2; return 1; fi
-  if [ "$n" -ge 1 ]; then basis_check "$D" "$B" || return 1; fi
-  return 0; }
 ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   [ "$M" = haiku ] && M=sonnet && X=low          # no-code calls: Sonnet at low effort (user 12-12: not Haiku)
   # Opus only with the brief's reason line (PROCESS step 5: `untestable:` new code no test can check, or the same failure twice /

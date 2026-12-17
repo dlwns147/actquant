@@ -14,6 +14,9 @@ Check, in order:
 5. **Value**: does the statement say something about the decision that the earlier derivations (`earlier/`) and the
    strongest related work do not? A restatement of known results is `known`, with the citation.
 
+6. **Open assumptions**: rank the assumptions not yet shown to hold by the decision each changes; for each, its
+   cheapest check (an argument, data in hand, or a measurement).
+
 Raise only points that change validity, scope or the decision; no wording points.
 
 End with exactly one block:
@@ -22,4 +25,5 @@ verdict: "valid | gap | invalid | known"
 points: [{at: "step k | A2 | statement | consequence", issue: "...", fix: "..."}]
 counterexample: "... or none"
 scope: "where the statement holds given the facts"
+open: [{assumption: "A2", decision_it_changes: "...", cheapest_check: "..."}]
 ```

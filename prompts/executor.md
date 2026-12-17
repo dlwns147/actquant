@@ -31,6 +31,12 @@ in rule 16. Never run evaluation units.
   its own smoke. Never a new per-probe generation script when a harness covers the arms. A rerun skips arms whose
   outputs exist and validate for the same configuration; per-unit results and builds the family reuses stay (list
   them under Cleanup as kept).
+- **Setup check before any grid** (probes and runs). One smoke shows, before any grid or full run: the measured path
+  is the path being judged (list each step of the deployed or reference path and the harness's step, name every
+  difference); the reference scored against itself gives zero; a no-op arm (cast or copy only) gives about zero; the
+  effect being measured is above twice its standard error on a few units; the grid's wall clock on the given lanes.
+  A failed check ends the call there with `status: failed` and the check's numbers; never launch the grid anyway.
+  The brief's `Stop if:` is applied the same way between its stages.
 - **Screen, then the full run.** Before generating on all units, run every arm on a small slice (32 units by default,
   the real generation cap) and check its outputs: share that hit the cap, loops / repetition, empty or constant
   outputs. An arm whose screen is degenerate (most outputs at the cap or looping) is reported with its screen numbers

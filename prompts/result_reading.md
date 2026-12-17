@@ -8,7 +8,8 @@ web search (the records are in the packet); say which evidence you could not ver
 
 Files here: `results/` (the result files: each probe's `pN.md`, a First test's tables), `briefs/` (the brief of each
 call, with what it measured and what it held fixed), `earlier/` (the earlier probe files of the same experiment, oldest
-first), `CHARTER.md` (the goal and the user's questions), `directives.md` (the user's standing instructions). The PI's
+first), `CHARTER.md` (the goal and the user's questions), `derivations.jsonl` (the project's derivations, their assumptions
+and status, if any), `directives.md` (the user's standing instructions). The PI's
 own reading is not in this packet on purpose: read the numbers yourself. When this call resumes your earlier reading
 of the same experiment, only the new result files are added (in `new_<pK>/`): build on what you read before and
 read only what is new.
@@ -33,13 +34,24 @@ Answer, for the results together:
 - **how_sure**: development or untouched units, runs and seeds, audited or not.
 - **answers_request**: does it answer the question the charter or a directive asks, or a narrower one? Quote the
   directive when the design narrows or fixes what the user asked to vary.
-- **derivation**: when a brief names `Resolves: <derivation id> A<k> | constant`, say whether the result shows that
+- **derivation**: when a brief names `Derivation: <derivation id> A<k> | constant` (or `Resolves:`), say whether the result shows that
   assumption holds or is violated, and in what scope; a violated assumption narrows the derivation's scope, it does not
   show the derivation wrong.
+- **analysis**: before any measurement, what already follows from the definitions, the results here, the
+  derivations in `derivations.jsonl` and limiting cases (a few lines of algebra count: an identifiability count, a
+  signal-to-noise ratio, how an error accumulates over length or cadence). Name a brief that ignored a derivation
+  covering its question, or measured what such an argument settles.
 - **next**: your proposal for the step that would most change the decision now: the hypothesis it tests, the design
   that separates it from the strongest alternative, what each outcome would make the project do, and when to stop
-  this line. It may be a measurement, a derivation, another hypothesis or stopping; never more seeds or units of a
-  comparison that already ran.
+  this line. When the analysis settles the question or leaves a mechanism to derive, `next` is that analysis note or
+  derivation, not a measurement. It may be a measurement, a derivation, another hypothesis or stopping; never more seeds or units of a
+  comparison that already ran. The PI runs your `next` as the next probe unless a decision review prefers its own
+  step, so make it one bounded call: its cheapest decisive first step, what in the data in hand it uses, and the
+  result that cancels any later stage (a full evaluation included).
+- **variants**: count the probes in `earlier/` and `results/` that changed one setting of the same measurement to
+  answer the same question and left it open. At two or more, `next` is a cause analysis, not another variant: the
+  competing explanations, what each predicts on the data already in hand, and the one test (or derivation) that
+  separates them.
 
 End with exactly one block:
 ```result_reading
@@ -48,6 +60,8 @@ does_not_show: ["what one might conclude | why not (confound / untested fixed se
 fixed_untested: [{setting: "...", fixed_in: "pN or brief", conclusion_rests_on_it: true}]
 how_sure: "..."
 answers_request: "yes | narrower: <how>, directive <quote>"
-next: {hypothesis: "...", design: "arms / units, or a derivation", strongest_alternative: "...", outcomes: "A -> action | B -> action", stop_if: "..."}
+analysis: "what follows without measuring; the one unknown left; briefs that ignored a derivation"
+variants: {question: "...", probes: ["pN: setting changed"], count: 0}
+next: {hypothesis: "...", design: "arms / units, or a derivation", strongest_alternative: "...", outcomes: "A -> action | B -> action", stop_if: "...", first_step: "...", cancels_later_if: "..."}
 derivation: "none | <derivation id> A<k>: holds | violated | inconclusive, scope ..."
 ```

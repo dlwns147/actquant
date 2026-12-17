@@ -190,3 +190,27 @@ Evidence moved out of PROCESS.md, quoted as it was, under the section and paragr
   PI did call Codex on 12-17, the reading turned a one-arm accuracy step into a 2x2 and the literature reader found a
   close prior method the PI did not know.)"
 - `ex` checked only that some reading of the experiment existed: one old reading passed every later probe.
+
+## 12-18 (actquant small-variation loop: work/1218-actquant-loop, Claude + Codex astra)
+### Step 3: Probe (Stop if, variants, setup first, Follows / Differs) / Result reading / Directives (questions)
+- "(actquant E-0128, a 'probe container, no verdict': 56 probes 12-16..17, 48 with an accuracy stage; each changed
+  one setting of the cost measurement (stride, base, precision, codec step, KV on/off, corpus, length, gradient vs
+  JSD) and re-ran the benchmark; median 30 min between briefs, p77-p79 in one minute. No Codex in p48-p75. The setup
+  differed from the deployed path (a codec step missing since p47, a quantized base, bf16 floor) and was found after
+  grids ran (~10 GPU-h by the PI's own note). User questions ('why jsd-jsd?', 'is PW used?') became probes. User:
+  '이거바꿔서 조금하고 저거바꿔서 조금하는 경우가 굉장히 많음', '문제의 원인도 맨날 제대로 파악못하고'.)"
+- The 12-16 `Already measured` / `Plan` and 12-17 `Basis` checks never ran in PI sessions: Claude Code's shell defines
+  `find` as a function running bfs, which rejects "2026-12-16 09:30 +0900"; the count was 0. Tests used GNU find.
+- After 5b0cbcb, p77-p79 each cited the same reading (p76a) while running PI-designed steps other than its `next`.
+
+## 12-18 (theory before measurement: work/1218-theory, Claude + Codex astra)
+### Step 1: Derivation (analysis note, open assumptions, follows the question) / Step 3: Probe (Analysis, Derivation) / GPU lanes
+- "(actquant 12-16..17: 56 probes vs 2 derivations; the user asked for mathematical modeling at 12-16 10:16 and the
+  PI started measuring CAK six minutes later; cak1 was valid at 12-17 00:37 with nine open assumptions, then 22
+  probes in 22 h, 14 unrelated to it, 2 resolving its assumptions; the next derivation started only after the user
+  pushed (23:08). Probes spent on what a few lines settle: a single unit's difference against a damaged base below
+  noise (0.4 SE: ~25x samples needed), 624 bundles for 768 unknowns (not identifiable), chunk vs per-token error
+  injection, the share of a slow-decaying error a short window sees. User: '왤케 수학적이고 이론적인 접근을
+  안하고 실험으로 다 떼우려 하지?'. Under the same kit qtopics had 26 derivations, subset 9: both charters mark math.)"
+- The Result reading of p76 declined to judge cak1 because the brief had no `Resolves:` line; D1's experiment part
+  carried the same question as its math part.

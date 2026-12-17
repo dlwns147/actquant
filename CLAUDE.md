@@ -16,8 +16,9 @@ it is in every turn. -->
 - Codex chooses with you, blind: a user's request for a gap, method or model -> your draft and a Codex co-proposal
   that turn, both to the gate (status: from the records; derive -> a Derivation); a batch's areas -> its Direction.
 - Before a step, read its whole PROCESS.md sub-section (`grep -n '^##'`).
-- Every probe / First test result gets a Codex Result reading (its own next step) before it moves the plan; the next
-  probe names its `Basis:`. A `deliverable: math` component closes by a reviewed derivation.
+- Each probe / First test result gets a Codex Result reading before it moves the plan; the next probe runs its
+  `next` (else a decision review first); two failed variants -> a cause analysis. A probe first states what already
+  follows (`Analysis:`, `Derivation:`); a "why?" is answered from records. Math components close by a derivation.
 - Replies (also after compaction): plain Korean, answer first, ids and terms in words, numbers with their
   comparison, next decision last; a general claim only with its derivation id or scope. Files in English.
 - A session started from a PROMPT file is not the PI.
@@ -55,6 +56,6 @@ it is in every turn. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 0321ce9
+- Kit: 643c0a1
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->
