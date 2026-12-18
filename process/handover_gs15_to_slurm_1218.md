@@ -41,3 +41,10 @@ User: "slurm 에서 진행하게 정리ㅓ해봐". Replaces process/handover_gs1
 - Open ONE session in /login2-data/leesangjun/SJ/actquant/rloop (not search/: the cron wake of 12-18 21:15 ran in search/, could not read rloop/ for lack of
   permission, and did nothing). Use the permission mode used before. Then: `git pull`, `bash hooks/session-start.sh .`, continue Now.
 - gs15: the local automatic wake is off (kit.json `"wake": false`, a local uncommitted line; set it back when a PI returns to gs15).
+
+## Correction (12-18 22:1x, PI on Slurm)
+- WRONG above: "code_gs15_1218 fq125.py is the one the archived plans ran on". That file (md5 63882a57) refuses 3-bit state, and 18 of the 22 locked 7 MB plans use 3 bit. p52acc.sh puts code52 first
+  on PYTHONPATH (289394ed); later stages used code69 (298f62ca) and code74 (3ad49f3a). All accept 3 bit. The archived accuracies stand.
+- The real versions are now in /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128/codec_versions_gs15/. Default decode and prompt-end encoding are the same in all of them (diffs: late switch, debug flags, p74 replay).
+- code74 `replay_chunk` runs the network in chunks (p74: stride 16) and applies the deployed fused kernel per token inside each chunk, carrying the PureWrite queue: the deployed write schedule WITHOUT a stride-1 network run
+  (E-0128 p74: about 25 s per whole plan on 32 x 2K windows; differs from stride 1 only as a 1-ulp perturbation does).
