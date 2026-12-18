@@ -1,0 +1,18 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+teacher ok N 2030 tail mass mean 0.017099972814321518
+K3V3 t 0.02 JSD 1.2685665751632769e-05 per-512 blocks [0.0, 0.01, 0.03, 0.0]
+K3V3 t 0.05 JSD 5.90152048971504e-05 per-512 blocks [0.02, 0.07, 0.12, 0.02]
+K3V3 t 0.2 JSD 0.0005245128413662314 per-512 blocks [0.35, 0.89, 0.45, 0.41]
+K3V3 t 0.5 JSD 0.002079010009765625 per-512 blocks [2.16, 2.89, 1.51, 1.74]
+K3V3 t 1.0 JSD 0.006409438326954842 per-512 blocks [7.68, 6.91, 5.44, 5.58]
+K only t=1 JSD 0.0021354705095291138
+V only t=1 JSD 0.0053672813810408115
+0 K rel err b3 0.15433606505393982 V 0.23826606571674347 K absmax 12.223305702209473
+1 K rel err b3 0.16251680254936218 V 0.2506508231163025 K absmax 17.649747848510742
+2 K rel err b3 0.15960758924484253 V 0.2542141377925873 K absmax 16.134740829467773
+3 K rel err b3 0.15516731142997742 V 0.27754050493240356 K absmax 14.497833251953125
+4 K rel err b3 0.14770366251468658 V 0.28365597128868103 K absmax 19.39509391784668
+5 K rel err b3 0.15278734266757965 V 0.30636128783226013 K absmax 13.761114120483398
+6 K rel err b3 0.15631096065044403 V 0.3731386959552765 K absmax 17.63421630859375
+7 K rel err b3 0.15684783458709717 V 0.28143900632858276 K absmax 12.81208610534668
