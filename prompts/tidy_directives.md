@@ -1,7 +1,8 @@
 # Tidy the project's directives
 
 `directives.md` in this folder is the project's list of the user's standing instructions. Rewrite it so that its
-`## Active` section is one current set of at most 3 KB, without losing any requirement.
+`## Active` section is one current set whose entries total at most 2300 characters (what every session start shows),
+without losing any requirement.
 
 Rules (nothing else changes):
 - Keep the header (the lines before `## Active`) as it is.

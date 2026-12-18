@@ -687,6 +687,20 @@ def github_main() -> str:
         return ""
 
 
+def resume_tidy() -> list:
+    """The `TIDY:` lines of this project's Resume (hooks/session-start.sh, the kit's copy next to this script): the
+    parts a session start cannot show whole. The Resume is the one place their limits live."""
+    hook = Path(__file__).resolve().parent.parent / "hooks" / "session-start.sh"
+    if not hook.exists() or not (Path("RESEARCH.md").exists() or Path("process").is_dir()):
+        return []
+    try:
+        out = subprocess.run(["bash", str(hook), "."], capture_output=True, text=True, timeout=60,
+                             env={**os.environ, "KIT_NO_MAINT": "1"}).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return []
+    return [ln for ln in out.splitlines() if ln.startswith("TIDY:")]
+
+
 def kit_behind() -> str:
     """One line when GitHub's template main is past CLAUDE.md's `Kit:` line, else '' (user 12-13: GitHub is the
     reference, not a local clone, which can be another project's copy). The count comes from the template clone when
@@ -922,17 +936,8 @@ def lanes() -> int:
     kb = kit_behind()
     if kb:
         print(kb)
-    rs = Path("RESEARCH.md")
-    if rs.exists() and rs.stat().st_size > 5120:       # state page cap (PROCESS.md Records; user 12-14)
-        print(f"RESEARCH.md is {rs.stat().st_size / 1024:.1f} KB (> 5 KB): rewrite it - reconcile Queue with finished work, "
-              "archive superseded lines")
-    dv = Path("process/directives.md")
-    if dv.exists():                                   # active directives cap (PROCESS.md Hourly check; user 12-15)
-        act = dv.read_text(errors="ignore").split("## Retired")[0]
-        if len(act.encode()) > 3072:
-            n = sum(1 for ln in act.splitlines() if ln.startswith("- "))
-            print(f"DIRECTIVES Active is {len(act.encode()) / 1024:.1f} KB, {n} entries (> 3 KB): merge and retire in "
-                  "this check (PROCESS.md \"Directives\"), dropping no requirement")
+    for t in resume_tidy():                            # parts the Resume cannot show whole (user 12-18: no file caps)
+        print(t)
     fd = Path("process/findings.md")                  # findings digest every 4 h (PROCESS.md Hourly check; user 12-15)
     if Path("CHARTER.md").exists() and (not fd.exists() or time.time() - fd.stat().st_mtime > 4 * 3600):
         age = f"last {(time.time() - fd.stat().st_mtime) / 3600:.1f} h ago" if fd.exists() else "none yet"

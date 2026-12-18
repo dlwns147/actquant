@@ -70,12 +70,12 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 |---|---|---|
 | `CHARTER.md` | the user; section 1 is the one current version of the research directions (main goal / areas / how work is chosen / rules): the PI folds each new direction in at once, rewriting only the affected clauses (not appending), each citing its governing ids (`G-n, replaces G-m`), with a line in process/CHANGELOG.md (date, old ids, new ids, the change) | |
 | `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited (a log). A PI inference is never written as a user requirement without the user's confirmation | |
-| `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 4.5 KB (template <= 4.3 KB) |
-| `RESEARCH.md` | PI, rewritten after every decision (templates/RESEARCH.md): **Now** (the five lines of "Context", then GPUs, etas, the armed wait) / Standing / Queue (reconciled with finished work and directives) / Recent (last 10); `watch.py --lanes` warns above 5 KB | <= 5 KB |
+| `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update; no size cap, kept tidy (user 12-18): each rule once, in its section, merged with its neighbours, nothing stale | |
+| `RESEARCH.md` | PI, rewritten after every decision (templates/RESEARCH.md): **Now** (the five lines of "Context", then GPUs, etas, the armed wait) / Standing / Queue (reconciled with finished work and directives) / Recent (last 10); rewritten in place, never appended | no cap: Now and Queue fit the Resume (`TIDY:`) |
 | `process/findings.md` | PI, every 4 h (Hourly check "Findings digest"): newest first, `## <date time>` per digest | |
-| `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): "Directives" below | active <= 3 KB |
+| `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): "Directives" below | no cap: Active fits the Resume (`TIDY:` -> `dtidy`) |
 | `process/sites.md` | PI: one block per machine / container the project runs on (root, Claude binary, compute and our GPUs, assets, template clone, site notes, probe, container create line; templates/sites.md); the hook prints this machine's block | |
-| `process/memory.md` | PI: the project's memory (lessons, user preferences on how to work, pointers), one line each; travels with git and is printed in every Resume; Claude's own auto-memory is never used for the project (it stays on one machine and folder) | <= 3 KB |
+| `process/memory.md` | PI: the project's memory (lessons, user preferences on how to work, pointers), one line each; travels with git and is printed in every Resume; Claude's own auto-memory is never used for the project (it stays on one machine and folder). A lesson that changes how a recurring step is done also goes into that step's rule (a directive, or `issue.py report` for a kit rule), and its line points there; merged or obsolete lines move verbatim under `## Archive` | no cap: the list above `## Archive` fits the Resume (`TIDY:` -> `mtidy`) |
 | `process/methods.md` | PI, at every close that supports a claim: the method it enables or why none (step 8) | |
 | `process/milestones.md` | optional, user-set: milestones and blockers ("Project track") | |
 | `process/site_notes.md` | PI: site rules every brief carries (servers, GPUs, containers, asset folder, cleanup), one `## <site>` section per site | |
@@ -119,15 +119,24 @@ them. A claim holds only where the breakdown supports it; say where it fails.
   is carried out.
 - **Replies** separate four things: measured facts; the PI's proposal; Codex's position (or that it is pending); what
   is decided. A plan is "decided" only after the comparison or a user instruction.
+- **Goal status first** (12-18: a PI reported ten closed candidates as progress and led with a gain from another
+  component; the user had to ask whether anything beat the reference). Every progress or status report (replies,
+  Status summary, Findings digest) opens with one line per goal it covers: the charter criterion, met / not met /
+  unresolved by the evidence of record, and the best result so far against the reference. A result is credited only
+  to what produced it (the component, with its scope and evidence status); a gain elsewhere counts toward a goal only
+  as far as its criterion allows, and recorded decisions on what counts are followed. Closed candidates are reported
+  as what they ruled out, never as progress toward the goal.
 - **One current set.** Every original entry is kept verbatim, Active or Retired. A later instruction replaces only the
   clauses it explicitly changes: rewrite the old entry's current reading, citing both ids; only a fully replaced entry
   moves to Retired (`superseded by D-n`). Precedence ambiguous -> a decisions row; meanwhile compatible work goes on,
   assuming no new permission and dropping no restriction. Retire a clause as `kit <commit>` only when that commit
   covers its full scope for every affected role.
-- **Size.** Never drop a requirement to meet the cap: merge overlapping entries into one new Active entry (`merged
-  D-a, D-b`, every obligation kept with its own scope); the originals move to Retired verbatim (`merged into D-n`).
-  `dtidy` does this when `--lanes` prints `DIRECTIVES` ("Hourly check"). The hook prints `DIRECTIVES INCOMPLETE` when
-  Active did not fit: read the whole file before any decision, dispatch or launch, and consolidate in that wake.
+- **Tidy, no cap** (user 12-18: records have no size limit; what every start reads must be whole and tidy). The one
+  limit is the Resume: its output stays under 9,000 characters (a longer hook output reaches the model as a 2 KB
+  preview), and it prints `TIDY: <part>` for a part it cannot show whole; `--lanes` repeats those lines. Never drop a
+  requirement to fit: merge overlapping entries into one new Active entry (`merged D-a, D-b`, every obligation kept
+  with its own scope); the originals move to Retired verbatim (`merged into D-n`); `dtidy` does this. When the
+  Resume prints `DIRECTIVES INCOMPLETE`, read the named entries in the file before any decision, dispatch or launch.
 - **Every role gets its directives whole**: `python3 scripts/directives.py <scope>` (PI, exec, audit, scout, gate;
   `all` entries always included; `every` prints every Active entry) into the executor brief and the scout, gate and
   audit packets; reviewer, fix-check, launch-check, reader and Codex author packets get `directives.py all >
@@ -198,7 +207,7 @@ state).
 | `cl` / `clr` | Claude Opus read-only (scouts, gates): `cl <packet> <out.md> <receipt.json>` |
 | `cls` / `clsr` | Claude Sonnet read-only (reviews of a Codex author, scout repairs, frontier reader) |
 | `ex` | the executor launcher (step 5): registers itself for the wait |
-| `dtidy` | tidies process/directives.md in the background on Sonnet; replaces it only when `directives.py --check` passes |
+| `dtidy` / `mtidy` | tidy process/directives.md / process/memory.md in the background on Sonnet; replace it only when `directives.py --check` / `--check-memory` passes |
 | `cresult` | reads a Claude JSON receipt or executor stream; exit 1 = an error or an empty answer |
 | `track` | registers a background call for the wait: `cx ... & track "<E or batch>/<role>" <out.md>`; `trackd` the same for a deferred call ("The wait") |
 | `spawn` | starts a command in its own session (survives the PI's Bash call) |
@@ -272,7 +281,12 @@ state).
    decide, and send in one message, as parallel tool calls, every record write, start, `--lanes`, whatever the wake
    left open (a report's verdict lines, a probe file) and the re-arm; (b) act on what those showed, or end. More calls
    only for what (a) showed is missing. A wake whose conditions Now already explains (`--ok`), with nothing else
-   changed, is one short turn: GPU checker, re-arm, end. The full Resume is for a start, a compaction or missing state.
+   changed and no ready step, is one short turn: GPU checker, re-arm, end. The full Resume is for a start, a compaction
+   or missing state.
+   **A question to the user is not a wait** (12-18: a PI idled 5 h, 10 wakes and 5 checks, on one open question). In
+   the turn that asks it and on every wake or check while it is open, Now names the one step that needs the answer;
+   the highest-priority ready step the user already authorized (Queue, directives, a scope the user set) starts in
+   that turn, or continues. Checking, summaries and re-arms do not change a Queue item's last-progress time.
 2. **GPU checker**: `python3 scripts/watch.py --lanes` once per wake, with the re-arm (until then the wake's "lanes
    now" line serves; without it, run it first); its idle / busy line goes in Now, idle lanes first. `NO GPU PROBE`
    (GPUs and no probe) -> write process/site_status.<site>.sh before anything else; "no idle lane" is never assumed
@@ -319,9 +333,12 @@ in one call:
     rows with no `codex` source, results with no reading, or batches with no Direction
     -> the missing reading or review starts in this check, and the status summary says how many choices were made
     alone and why.
-- **Directives**: `DIRECTIVES` (Active over 3 KB) -> `dtidy` (a background Sonnet call, "Directives" rules; the file
-  is replaced only when `directives.py --check` finds every entry line). Next wake: read `process/tidy/check.txt` and
-  the new Active, fix a wrong merge by hand; a failed check left the file unchanged: retry once, else merge by hand.
+- **Tidy**: each `TIDY:` line of `--lanes`: RESEARCH.md Now / Queue -> rewrite in place (reconcile with finished
+  work, drop what is done); directives -> `dtidy`; memory -> `mtidy` (background Sonnet calls; the file is replaced
+  only when `directives.py --check` / `--check-memory` finds every original line, verbatim, and the active part fits
+  the Resume). Next wake: read `process/tidy/check.txt` and the new active part, fix a wrong merge by hand; a failed
+  tidy is not retried on the same input (the kit refuses it): merge by hand. Stale state is also tidied when the
+  edit that made it stale is written, without waiting for a `TIDY:` line.
 - **Jobs and processes**: ended runs get their end lines ("Jobs" below); `python3 scripts/slots.py status` in the
   check line; every `stray` line handled (ended, or restarted with `bg`); helpers.txt holds only helpers whose purpose
   is still open.
@@ -342,14 +359,15 @@ in one call:
   you would not want to lose with the session.
 - **Findings digest**, when `--lanes` prints `FINDINGS DIGEST due` (none in the last 4 h): newest first at the top of
   process/findings.md under `## <date time>`, and in this check's reply. For a reader outside the project who knows
-  the field: two or three sentences on where the project stands (the goal, what is still missing); then per finding
+  the field: the goal status lines ("Goal status first"), then two or three sentences on what is still missing; then per finding
   one short paragraph: the question in plain words, what was compared (each method or setting named by what it does;
   ids only in a trailing bracket), the result with numbers, units and what the uncertainty means ("+3 points, within
   noise"), what it changes for the project, how sure (audited, single run, unaudited). Findings: scored verdicts and
   their `finding` lines, First test results, gate adoptions and retirements, audit corrections, a failed premise;
   `none` when nothing new. Facts only from report.md, verdict.json, probe files and their readings, audits and
   dispositions; runs and calls without a result are not findings.
-- **Status summary**, the check's reply (in the user's language, short): one line per thing in progress (runs,
+- **Status summary**, the check's reply (in the user's language, short): the goal status lines ("Goal status
+  first"); then one line per thing in progress (runs,
   executor calls, reviews, batches): what it is, why (the question or thesis it serves, in plain words), when it
   ends (eta or the event it waits for); then the next decision and anything the user must answer; last, the
   `CHECKERS` line of `--lanes` (wait armed and until when, GPU checker, cron wake, `bg` helpers), each part ok or
@@ -384,7 +402,8 @@ in one call:
 **Mode** (CHARTER section 4 `- Idle lanes:`): `fill` (default) keeps a ready buffer and fills idle lanes by the idle
 order below. `report` (a project whose components are mostly `deliverable: math`) keeps idle lanes as a Now line:
 watch.py does not wake on them, and nothing starts because a lane is idle; its experiments follow the rest of this
-section.
+section. `report` changes only what free capacity triggers: authorized work (designs, analyses, derivations, Codex
+calls, reviews) goes on, and tests start when their own requirements are met.
 
 **Ready buffer.** Keep GPU work ready ahead, about one item per lane of ours (dedicated lanes plus shared slots), so
 a lane that frees takes work at once instead of waiting hours for scout -> gate -> brief -> code:
@@ -455,6 +474,13 @@ never idles the lanes: only the work that answer decides waits.
 At every close and before choosing areas:
 - List in Now the topic of each of the last six first tests, and per active charter goal its last first test and the
   last decision it changed.
+- **Goal strategy review.** A pursued candidate for a charter goal (adopted, or taken to a design, derivation or
+  first test; its retries and revisions are one candidate) that closes without meeting the goal's criterion adds one
+  to that goal's count in Now (the count since the goal's last strategy review). On the third, with the goal still
+  unmet, open a Decision review in that turn, before more discretionary work on the goal: the criterion, the closed
+  candidates and what each ruled out, the remaining obstacle; options: change approach, continue for a named
+  evidence-backed reason, or reframe the goal with the user. Independent work and committed decisive steps go on
+  meanwhile. Three closures are a strategy decision, never a stop by themselves or a lower criterion.
 - Before a fourth discretionary start on one topic within six, the next start goes to a qualified first test of the
   longest-waiting goal (the user's parallel goals first); if none qualifies, the next batch is scoped to that goal and
   Now records its blocker.
@@ -475,6 +501,11 @@ Codex makes its own choice at the points where the direction is set, before it s
   discretionary stop or replacement of running work, a change of Queue order, and a setup or method change made in
   answer to a user's criticism (options: the change and keeping the current plan). Not for a stop the brief's `Stop
   if:` fixed, a failure, or cleanup. Several such choices of one wake go in one call.
+- **Options for the user** pass this review before they are sent: check the latest instructions, the rejected list
+  and the source records; leave out a rejected option unless you say what changed since; name each option's concrete
+  action, what it achieves, readiness and cost; a measured difference inside its noise band is reported as not
+  distinguishing the options; one Codex review of the set (reuse one that covers the same options and evidence); new
+  proposals still take the value gate. Work inside a scope the user already set starts first; ask only what remains.
 - Write `process/decisions_calls/<id>/decision.md`: the decision and, except for areas, 2-4 options (one of them the
   best option on another goal or topic), each with the decision it would change, readiness and cost, and the
   Portfolio lines; **not** the PI's choice. Write your own choice in Now first. Copy CHARTER.md, process/frontier.md,

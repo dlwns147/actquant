@@ -52,6 +52,7 @@ def jsonl(p):
             pass
     return out
 
+tidy = []
 out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these, do not re-read code or logs",
        "HOURLY JOB: CronList now; if the kit's hourly check job is missing, CronCreate it with the verbatim text in "
        "the template's templates/CLAUDE.md \"Hourly check and kit update\" (17 * * * *, recurring), replacing any other.",
@@ -81,6 +82,8 @@ else:
     if miss:
         out += ["", f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now (templates/RESEARCH.md): write them first"]
     out += ["", "## RESEARCH.md — Now", cap(now, 2600, "RESEARCH.md")]
+    if len(now) > 2600:   # TIDY lines: a part the Resume cannot show whole (the only size limit, user 12-18)
+        tidy.append(f"TIDY: RESEARCH.md Now is {len(now)} chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)")
 
 d = read("process/directives.md")
 if d is not None:
@@ -95,23 +98,24 @@ if d is not None:
     rej = [e for e in items if re.search(r"\brejected:", e, re.I)]
     rest = [e for e in items if e not in rej]
     keep, n = [], 0
-    for e in rej + rest[::-1]:                                        # rejections, then the newest first
-        if n + len(e) > 2300:
+    for e in rej + rest[::-1]:                                        # rejections always, then the newest first
+        if n + len(e) > 2300 and e not in rej:
             continue
         keep.append(e); n += len(e) + 1
     keep = [e for e in items if e in keep]                            # file order
     gone = [re.match(r"-\s*(\S+)", e).group(1) for e in items if e not in keep and re.match(r"-\s*(\S+)", e)]
-    size = len("\n".join(act).encode())
     out += ["", "## Active directives (whole entries, rejections always; the PI's readings are in the file)"] + keep
-    if gone or size > 3072:
-        out.append(f"DIRECTIVES INCOMPLETE: {len(gone)} of {len(items)} active not shown ({', '.join(gone)[:300]}); "
-                   f"active part {size // 1024} KB (cap 3 KB): grep those ids in process/directives.md before deciding, "
-                   "and consolidate it now")
+    if gone:
+        out.append(f"DIRECTIVES INCOMPLETE: {len(gone)} of {len(items)} active not shown ({', '.join(gone)[:300]}): "
+                   "grep those ids in process/directives.md before deciding")
+        tidy.append(f"TIDY: directives Active does not fit the Resume ({len(gone)} entries not shown): dtidy")
 
 if r is not None:
     q = section(r, "queue")
     if q:
         out += ["", "## RESEARCH.md — Queue (an item with no progress for 6 h gets its next step first)", cap(q, 1300, "RESEARCH.md")]
+        if len(q) > 1300:
+            tidy.append(f"TIDY: RESEARCH.md Queue is {len(q)} chars, the Resume shows 1300: reconcile it with finished work")
 
 closed = {o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")}
 run, stale = [], {}
@@ -170,18 +174,19 @@ if site:
 
 m = read("process/memory.md")          # the project's portable memory (lessons, preferences, pointers): travels with git
 if m is not None:
-    items = [ln for ln in m.splitlines() if ln.startswith("- ")]
+    items = [ln for ln in m.split("## Archive")[0].splitlines() if ln.startswith("- ")]   # Archive: merged originals
     keep, n = [], 0
     for ln in reversed(items):                                        # newest last in the file: keep the newest whole
-        if n + len(ln) > 1200:
+        if n + len(ln) > 1500 and keep:                               # the newest is always shown (Codex 12-18)
             break
         keep.insert(0, ln); n += len(ln) + 1
     out += ["", "## Project memory (process/memory.md)"] + keep
     if len(keep) < len(items):
-        out.append(f"... {len(items) - len(keep)} older items: read process/memory.md")
+        out.append(f"... {len(items) - len(keep)} older items not shown: read process/memory.md")
+        tidy.append(f"TIDY: memory has {len(items) - len(keep)} items the Resume cannot show: mtidy")
 out += ["", "Helpers: `source scripts/kit.sh` (cl, cx, ex, cresult). Wait: `python3 scripts/watch.py --until <next check, <= 30 min>` (PROCESS.md, The loop)."]
 
-text = cap("\n".join(out), LIMIT - 200, "RESEARCH.md / process/directives.md")
+text = cap("\n".join(out[:3] + tidy + out[3:]), LIMIT - 200, "RESEARCH.md / process/directives.md")
 if os.environ["RULES"] == "1":
     rules = read("CLAUDE.md") or ""
     head = f"# Project rules ({root}/CLAUDE.md)\n"

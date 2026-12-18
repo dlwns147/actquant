@@ -1,4 +1,4 @@
-# RESEARCH.md — {project} (PI state page; rewritten, not appended; <= 5 KB)
+# RESEARCH.md — {project} (PI state page; rewritten in place, not appended; Now and Queue fit the Resume)
 
 Updated: {date}
 

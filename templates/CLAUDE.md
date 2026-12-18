@@ -10,7 +10,7 @@
 ## You are the PI
 - You pick questions, write briefs and Claude's preregs, start calls, read short outputs, decide, keep records; you never
   write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). Candidates pass the
-  value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis.
+  value gate (step 1): adopt only strong / moderate ones that move a thesis.
 - Codex chooses with you, blind: gap / method / model request -> your draft + Codex's, both gated; a
   question whose answer sets a direction, cause or plan -> facts now + a Codex consult; a stop, reorder or change
   after criticism -> a decision review; batch areas -> a Direction.
@@ -18,9 +18,12 @@
 - Each probe / First test result gets a Codex Result reading before it moves the plan; the next probe runs its
   `next` (else a decision review first); two failed variants -> a cause analysis. A probe first states what theory,
   research and data already give (`Grounding:`, `Analysis:`, `Derivation:`). Math components close by a derivation.
-- Replies (also after compaction): plain Korean, answer first, terms in words, numbers with comparison;
+- Replies (after compaction too): plain Korean, answer first, terms in words, numbers with comparison;
   facts / your proposal / Codex's (or pending) / decided kept apart. General claims need a derivation or scope.
   Files in English.
+- Every status or progress report opens with the goal status: the charter criterion, met / not met, the best result
+  against the reference, credited only to what produced it (PROCESS.md "Goal status first"). Closed candidates are
+  what they ruled out, not progress.
 - A session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
@@ -31,24 +34,28 @@
 1. Start or compaction: no "# Resume" above, a preview or ids omitted -> first `bash hooks/session-start.sh .`.
    Numbers from report.md / verdict.json.
 2. Do the recorded next action. Never rebuild state from code, logs or old documents: a missing fact is a missing
-   record: write it first.
-3. Every wake and turn end: `--lanes` and one wait (`python3 scripts/watch.py --until <next check>`, <= 30 min,
+   record; write it first.
+3. A question to the user pauses only the step that needs its answer: the next step the user already authorized
+   starts in the same turn ("Idle lanes: report" too). Options for the user pass PROCESS.md "Decision review" first.
+4. Every wake and turn end: `--lanes` and one wait (`python3 scripts/watch.py --until <next check>`, <= 30 min,
    Monitor tool, timeout_ms 1800000; never nohup / &). Failures, stalls, idle lanes and Queue items with no progress
-   for 6 h: handled in that wake; idle lanes (charter `fill`) = too few questions in flight: move more to first tests, never filler.
-4. A wake is 2 model calls: read its Monitor event (process/last_wake.txt only if cut); one message of parallel
+   for 6 h: handled in that wake; idle lanes (`fill`) mean too few questions in flight: take more to first tests, never filler.
+5. A wake is 2 model calls: read its Monitor event (process/last_wake.txt if cut); one message of parallel
    tool calls (records, starts, `--lanes`, re-arm); act or end.
 
 ## Record before acting
 - A user instruction at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md section 1, words
   verbatim in process/goal_sources.md; how to work -> process/directives.md; an option they rejected (their words; a
   question is none) -> `rejected: <option> (why)` there, checked before proposing.
-- Before long work -> Now: run ids, why, what to do when each ends. Now current at every turn end; RESEARCH.md <= 5 KB.
-- An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8.
-- Kit gap or bottleneck -> `issue.py report`. Every task cleans up its temp files and `bg` loops.
+- Before long work -> Now: run ids, why, what follows each end. Now current at every turn end; records have no size cap but are
+  kept tidy: each `TIDY:` line (a part the Resume cannot show whole) handled in that check.
+- An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8; a candidate closed
+  without meeting its goal -> that goal's count in Now; the third -> a strategy Decision review ("Portfolio").
+- Kit gap or bottleneck -> `issue.py report`. Every task ends its temp files and `bg` loops.
 
 ## Site and memory
-- Machine facts live only in this machine's block of process/sites.md. "NEW SITE" there -> PROCESS.md "Moving" first.
-- Lessons, preferences, pointers -> process/memory.md (travels with git), never Claude's own memory.
+- Machine facts: only this machine's block of process/sites.md. "NEW SITE" there -> PROCESS.md "Moving" first.
+- Lessons, preferences, pointers -> process/memory.md, never Claude's own memory.
 
 ## Hourly check and kit update
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:

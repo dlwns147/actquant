@@ -99,16 +99,24 @@ PY
 cxmr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.2-sol -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
-# dtidy: tidy process/directives.md in the background on Sonnet (user 12-15: housekeeping is not the PI's model):
-# the call gets a copy in process/tidy/, `directives.py --check` verifies every entry line survived and Active <= 3 KB,
-# and only then the tidied file replaces process/directives.md; otherwise process/tidy/check.txt says why, nothing changes.
-dtidy() { local T=$PWD/process/tidy; mkdir -p "$T" && rm -f "$T/directives.new.md" "$T/check.txt" &&
-  cp process/directives.md "$T/directives.md" && cp prompts/tidy_directives.md "$T/PROMPT.md" || return 1
-  ( if CL_MODEL=sonnet cl "$T" "$T/directives.new.md" "$T/call.json" > "$T/call.err" 2>&1; then   # cl cds into $T: paths absolute
-      python3 scripts/directives.py --check process/directives.md "$T/directives.new.md" > "$T/check.txt" 2>&1 &&
-        cp "$T/directives.new.md" process/directives.md
-    else echo "call failed (see process/tidy/call.err, call.json): process/directives.md unchanged" > "$T/check.txt"; fi ) > /dev/null 2>&1 &
-  track dtidy "$T/check.txt"; echo "dtidy started (pid $!): process/tidy/check.txt when done"; }
+# dtidy / mtidy: tidy process/directives.md / process/memory.md in the background on Sonnet (user 12-15: housekeeping
+# is not the PI's model; 12-18: a file has no size cap, but what the Resume shows of it must be whole). The call gets a
+# copy in process/tidy/; `directives.py --check[-memory]` verifies every entry line survived (merged originals move
+# verbatim to Retired / Archive) and the active part fits the Resume; only then the tidied file replaces the record;
+# otherwise process/tidy/check.txt says why and nothing changes. Run when the Resume or --lanes prints `TIDY:`.
+_tidy() { local name=$1 rec=$2 flag=$3 T=$PWD/process/tidy; mkdir -p "$T" || return 1
+  local sha; sha=$(sha256sum "$rec" | cut -c1-16)                  # no second call on an input whose tidy already failed
+  if [ -f "$T/$name.failed" ] && [ "$(cat "$T/$name.failed")" = "$sha" ]; then
+    echo "${name:0:1}tidy: $rec unchanged since its tidy failed (process/tidy/check.txt): merge by hand"; return 1; fi
+  rm -f "$T/$name.new.md" "$T/check.txt" &&
+  cp "$rec" "$T/$name.md" && cp "prompts/tidy_$name.md" "$T/PROMPT.md" || return 1
+  ( if CL_MODEL=sonnet cl "$T" "$T/$name.new.md" "$T/call.json" > "$T/call.err" 2>&1; then   # cl cds into $T: paths absolute
+      if python3 scripts/directives.py "$flag" "$rec" "$T/$name.new.md" > "$T/check.txt" 2>&1; then
+        cp "$T/$name.new.md" "$rec"; rm -f "$T/$name.failed"; else echo "$sha" > "$T/$name.failed"; fi
+    else echo "call failed (see process/tidy/call.err, call.json): $rec unchanged" > "$T/check.txt"; fi ) > /dev/null 2>&1 &
+  track "${name:0:1}tidy" "$T/check.txt"; echo "${name:0:1}tidy started (pid $!): process/tidy/check.txt when done"; }
+dtidy() { _tidy directives process/directives.md --check; }
+mtidy() { _tidy memory process/memory.md --check-memory; }
 # cls / clsr: the Claude read-only call on Sonnet (scout repairs, frontier reader); cl / clr stay Opus (scouts, gates)
 cls() { CL_MODEL=sonnet cl "$@"; }
 clsr() { CL_MODEL=sonnet clr "$@"; }
