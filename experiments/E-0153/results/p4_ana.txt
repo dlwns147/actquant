@@ -1,0 +1,42 @@
+lock sha256 verified: 45cfed69f3853e4d665ac89c1be459a5527dd526264a2886398bee2d01c30509
+1. triangles in the locked pair graph: 1330; cells shared by all three: min 480, median 480, max 960; distribution {480: 1274, 960: 56}
+   sum d_AB+d_BC+d_CA (accuracy points) on pair-specific cells: max |sum| 2.083, nonzero (>1e-9) in 357 triangles; on the three-way common cells: max |sum| 7.11e-15 (algebra check passed: True)
+   nonzero triangles: median |sum| 1.042, 90th pct 1.875
+2. cells per plan: {'P50D7': 960, 'A7k3': 480, 'P69HG7': 1440, 'P55JG7': 480, 'P56GB7': 480, 'P52DGB7': 960, 'P73HX0': 480, 'P52JA7': 480, 'P52JB7': 480, 'P138C': 480, 'P56GC7': 480, 'G7k3': 960, 'P50DG7': 960, 'P54DGC7': 480, 'P138B': 480, 'P66RG7': 960, 'P138A': 1440, 'P64JD7': 960, 'P73HX1017': 480, 'P54DC7': 480, 'P69H7': 960, 'P55JH7': 480}
+   cells per pair (count of pairs): {480: 183, 960: 27, 1440: 1}
+   cells common to all 22 plans: 0 (A7k3 shares cells only with G7k3). Common to 21 plans (all but A7k3): 480 = 120 items x 4 seeds. Cells held by exactly 8 plans: 480 (second seed batch). Pair graph without A7k3: 210 pairs.
+   plan-subset / cell trade-off: 22 plans / 0 cells; 21 plans / 480; 8 plans / 960 (28 pairs); 2 plans (P138A, P69HG7) / 1440 (1 pair); A7k3-G7k3: 1 pair / 480 own cells.
+   pairs 210; pairs whose cells differ from the common 480: 27 (27 with 960 cells in the 8-plan group, 1 with 1440 cells)
+   Spearman pair-specific vs common-cell difference: all 210 pairs 0.999; on the 27 changed pairs 0.996; sign flips 0
+   item-cluster bootstrap 95% of that Spearman: all [0.997,1.000]; changed pairs [0.976,0.998]
+   pair-specific vs common-cell (accuracy points A-B; item-cluster SE); changed pairs sorted by |change|:
+     P50D7    -P138A     ps  -3.96 (se 1.40) common  -6.04 (se 1.95) change +2.08 (se 1.38) sign flip False P(flip over resamples) 0.00
+     P50D7    -P69H7     ps  +4.79 (se 1.54) common  +2.71 (se 2.01) change +2.08 (se 1.48) sign flip False P(flip over resamples) 0.10
+     P50D7    -P50DG7    ps +15.00 (se 2.04) common +13.12 (se 2.33) change +1.88 (se 1.38) sign flip False P(flip over resamples) 0.00
+     P138A    -P52DGB7   ps  +1.25 (se 1.66) common  +3.12 (se 1.99) change -1.88 (se 1.40) sign flip False P(flip over resamples) 0.20
+     P52DGB7  -P69H7     ps  +7.50 (se 1.77) common  +5.62 (se 2.22) change +1.88 (se 1.29) sign flip False P(flip over resamples) 0.00
+     P50DG7   -P52DGB7   ps -17.71 (se 2.15) common -16.04 (se 2.37) change -1.67 (se 1.17) sign flip False P(flip over resamples) 0.00
+     P50D7    -P69HG7    ps -11.46 (se 1.75) common -12.92 (se 2.35) change +1.46 (se 1.43) sign flip False P(flip over resamples) 0.00
+     P138A    -P66RG7    ps +23.23 (se 2.47) common +24.58 (se 2.87) change -1.35 (se 1.37) sign flip False P(flip over resamples) 0.00
+     P66RG7   -P69H7     ps -14.48 (se 1.96) common -15.83 (se 2.51) change +1.35 (se 1.40) sign flip False P(flip over resamples) 0.00
+     P52DGB7  -P69HG7    ps  -8.75 (se 1.83) common -10.00 (se 2.29) change +1.25 (se 1.38) sign flip False P(flip over resamples) 0.00
+     P50DG7   -P66RG7    ps  +4.27 (se 1.35) common  +5.42 (se 1.96) change -1.15 (se 1.41) sign flip False P(flip over resamples) 0.00
+     P138A    -P64JD7    ps +25.21 (se 2.60) common +26.25 (se 3.02) change -1.04 (se 1.46) sign flip False P(flip over resamples) 0.00
+   all sign reversals (changed pairs): none
+   rank shift between the two orders (of 210): max 14, median 0.5, pairs shifting >=10: 4
+   common-cell decisive pairs (|d|/SE>2): 157 of 210  (p3 pair-specific: 158 of 211)
+   rival Spearman on common cells (all 210 pairs): {'Eq8_2K': 0.638, 'worst_head_Eq8': 0.507, 'longmem_width': 0.381, 'n_2bit_heads': -0.057}
+   same on pair-specific cells, 210 pairs: {'Eq8_2K': 0.637, 'worst_head_Eq8': 0.506, 'longmem_width': 0.379, 'n_2bit_heads': -0.055}
+   without Eq8-built plans: 45 pairs, plans 10; common: {'Eq8_2K': 0.684, 'worst_head_Eq8': 0.678, 'longmem_width': 0.792, 'n_2bit_heads': -0.628}
+3. item halves (60/60 items, 400 random splits), common cells, 210 pairs: Spearman between halves mean 0.957 (5-95% 0.931-0.976); sign agreement 0.897; Spearman-Brown to full data 0.978
+3. item halves (60/60 items, 400 random splits), pair-specific cells, 210 pairs: Spearman between halves mean 0.959 (5-95% 0.931-0.979); sign agreement 0.898; Spearman-Brown to full data 0.979
+   item halves, common cells, without Eq8-built (45 pairs): Spearman 0.962 (0.927-0.988), sign 0.931
+   seed halves (2+2 seeds inside every item, 3 splits, common cells): Spearman 0.972 (range 0.967-0.979), sign agreement 0.916, Spearman-Brown 0.986
+   seed-batch replicate (8 plans, 28 pairs; 480 base cells vs 480 other cells, same items, new seeds): Spearman 0.984, sign agreement 0.964, Pearson 0.991; Spearman-Brown 0.992
+   same 28 pairs, item halves on base cells only: 0.972
+   jobs: the lock stores no job id per cell and each (item, seed) cell once (first job file in sorted order wins). It holds NO job-level duplicates; job files per plan are listed only as plan metadata. A job-to-job random effect cannot be estimated from it; the seed-batch replicate above is the nearest thing (the 8 plans with a second batch come from the s10 job files).
+4. single-score ceiling, in-sample (score fitted to the SAME differences; an upper bound, not a candidate cost): pair-specific cells 1.000; common cells 1.000 (1 by algebra)
+   split-half (score fitted on 60 items, tested on the other 60 items): pair-specific 0.959 (5-95% 0.930-0.980); common 0.956 (0.927-0.979)
+   noiseless-score extrapolation (Spearman treated as a correlation): reliability of the full-data common-cell differences 0.978; a perfect score would reach sqrt(reliability) = 0.989 against them (p3 simulation 0.984). Seed-half version: 0.993; seed-batch version: 0.996 (28 pairs)
+   pair-specific: reliability 0.979, perfect-score ceiling 0.989
+   ceiling - Eq8_2K on common cells: 0.989 - 0.638 = 0.351   (using split-half-in-sample bound 0.956: 0.318)

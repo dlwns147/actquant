@@ -21,3 +21,12 @@
 - Resolution: smallest gain over Eq. 8 2K detected 80 % of the time ~ +0.26; perfect-score ceiling 0.984, so room 0.346 -> by the pre-set rule the archive is the retrodiction test for rwe1, but only a Spearman >= ~0.90 would show; a moderate gain cannot be confirmed (refute only).
 - Replay facts: codec = E-0128/code/fq125.py (vLLM in-place); readout captured pre-norm in HF pieces_p3d.py; no multi-plan-per-GPU path found; 16K backward exists (E-0138 calib138.py, 29.3 GiB, ~90 s per trace).
 - Calls: p3 (Sonnet) wrote code/p3_{extract,lock,ana}.py, results/{p3_lock.json, p3_ana.json, p3_ana.txt, probes/p3.md}. CPU only. Reproduce: p3_extract.py <ext.json> -> p3_lock.py <ext.json> -> p3_ana.py. ext.json was temp and removed.
+
+## p4 (status: probed) — answer: lock the common-cell rule; 21 plans share 480 cells, the pair order does not depend on the cell choice, and a single score has room (0.32–0.35 above Eq. 8 2K) for the +0.27 detectable gain. results/probes/p4.md (English)
+- Lock verified (sha256 45cfed69…0509), unchanged. Triangles 1,330: three-way common cells 480 (1,274) or 960 (56); sum d_AB+d_BC+d_CA is 7e-15 on common cells (code check) and up to 2.08 points on pair-specific cells (357 triangles).
+- Cells: none common to all 22 plans (A7k3 only with G7k3); 21 plans share 480 cells (120 items x 4 seeds), 210 pairs; only 27 pairs change (960/1,440 own cells). Pair-specific vs common Spearman 0.999 (changed pairs 0.996), 0 sign reversals, largest change 2.1 points (SE 1.4).
+- Repeatability (common cells, 210 pairs): item halves 0.957, seed halves 0.972, new seed batch (8 plans, 28 pairs) 0.984; the lock has no job-level duplicates, so job effects are not estimable.
+- Ceiling: in-sample 1.000 (algebra; upper bound only), held out 0.956, noiseless extrapolation 0.989 (p3 sim 0.984). Eq. 8 2K on common cells 0.638 -> room 0.32-0.35.
+- Detectable gain (common cells, all 21 plans): +0.27 (80 %); without Eq. 8-built plans (10 plans, 45 pairs) none, even a perfect score 0.77 -> refute only.
+- Prediction (order kept >= 0.9; ceiling not < 0.90): borne out. Decision: rule locked in results/p4_rule.json (sha256 8cac9bbc…); confirm threshold Spearman >= 0.91 on 210 pairs; <= 0.64 refuted. 11 of 21 plans are Eq. 8-built; one item set.
+- Calls: p4 (Sonnet) wrote code/p4_{common,ana,sim,rule}.py, results/{p4_ana.json, p4_ana.txt, p4_sim_all.json, p4_sim_noeq8.json, p4_rule.json, probes/p4.md}. CPU only, nothing committed. Reproduce: p4_ana.py -> p4_sim.py (all|noeq8, alphas, nsim, out) -> p4_rule.py.
