@@ -30,6 +30,13 @@ User: "slurm 에서 진행하게 정리ㅓ해봐". Replaces process/handover_gs1
   (sites.md "Job scratch"): an executor ports this before any large batch.
 - Pool seen 21:2x KST: RTXPro6000 n98-n101 up, 12 jobs running, none of ours.
 
+- Checked 21:27 KST, job 1834344 (RTXPro6000 n98, rc 0): Eq. 8 table, WikiText, p3_lock.json open; W4 model loads and runs a 2K forward in HF (12.8 GiB).
+  Script: experiments/E-0128/code/move/smoke_slurm_1218.sh. Two traps it found (jobs 1834338, 1834342, 1834343 failed on them):
+  the vLLM venv has no `datasets` / `pandas` -> HF work uses /usr/bin/python3 with PYTHONPATH cleared; WikiText is a `datasets` CACHE on a read-only mount ->
+  copy it to a writable HF_DATASETS_CACHE first, then load_dataset("wikitext", "wikitext-2-raw-v1"). HF falls back to a slow reference kernel for the recurrent layer
+  (no flash-linear-attention), as a 16K pilot timing must expect. NOT checked: a 16K backward and the vLLM codec path on Slurm today.
+- Job 1834338 is logged `done` in jobs.jsonl but its Python step failed (the command had no `set -e`).
+
 ## Opening the PI there
 - Open ONE session in /login2-data/leesangjun/SJ/actquant/rloop (not search/: the cron wake of 12-18 21:15 ran in search/, could not read rloop/ for lack of
   permission, and did nothing). Use the permission mode used before. Then: `git pull`, `bash hooks/session-start.sh .`, continue Now.
