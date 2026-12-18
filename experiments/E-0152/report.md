@@ -11,3 +11,8 @@ Base plan, 24 equal-byte exchanges, frozen forecasts (d8072831), replay code (b8
 - Queue bug: first queue152.sh version mis-handled a busy GPU (`$?` after `!`); fixed and relaunched, no run duplicated or lost.
 - Results, answer-first write-up: results/probes/p2.md; numbers: results/scores.json. Raw outputs outside the project in /SSD/actquant_rloop/E-0152/{out,jsd,logs}.
 - Open: growth as the missing Eq. 8 term is neither supported nor excluded (only 2 growth-head exchanges, 1 decisive).
+
+## p3 (2026-12-18)
+- Retrodiction on cached distributions (CPU): D = M + P exactly (checks pass; results/p3_checks.json). M (0.0120) and P (-0.0112) nearly cancel; D (0.00075) is not repeatable across the two documents (Spearman 0.05) while M and P are (0.92, 0.93).
+- No Eq. 8 / clean-s0 C or S ranks M positively (S vs M: -0.35/-0.37, Holm n.s.); only the frozen rival "layer of the earlier changed head" ranks M (-0.95) and P (+1.00), Holm 0.006 (exploratory; stratified selection). Branch: state-to-output transfer first; D target limits every model.
+- Write-up: results/probes/p3.md; numbers results/p3_results.json, p3_forecasts.json; code code/ana152_p3.py. No GPU, no existing result file edited.

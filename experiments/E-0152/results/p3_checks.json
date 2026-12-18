@@ -1,0 +1,8 @@
+{
+ "JSD(A,A) max doc0": 0.0,
+ "max|P_gram - (D-M)| doc0": 5.551115123125783e-17,
+ "JSD(A,A) max doc1": 0.0,
+ "max|P_gram - (D-M)| doc1": 8.326672684688674e-17,
+ "min M": 0.0,
+ "max|D mean - scores.json|": 1.3010426069826053e-18
+}
