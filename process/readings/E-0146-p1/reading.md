@@ -1,0 +1,22 @@
+```result_reading
+shows:
+  - "observation: K3 g128에서 사전 지정한 상태 폭 교환 하나를 비교했다. A의 layer 0 head 1을 2→4 bit, head 0을 4→2 bit로 바꾼 B는 768개 head 중 두 곳만 달랐고, 양쪽 packed state는 각각 55,986,944 bit(6,998,368 B)였다. 동일한 개발 문항 32개의 강제 재생에서 평균 W는 보고 정밀도로 1.0000, 모든 trace에서 W > 0.999999였다. 길이는 4,108–16,384 token이고, trace별 평균 token TV의 최소·중앙·최대는 0.017·0.026·0.040이었다. 추출 seed는 146이며 SE와 반복 seed 결과는 보고되지 않았다."
+  - "observation: A 대 B의 누적 W는 처음 1,024 token에서 이미 모든 trace가 0.999997 이상이었다. A 대 A 대조에서는 32-trace 배치 전부와 단독 8,445-step trace에서 d_t가 정확히 0이었다. 단독 A 대 B의 평균 d_t는 0.025였다. 재생 경로는 약 0.8 GPU-h를 썼으며, 이 수치는 두 selector의 실행비 비교에 사용할 수 없다."
+  - "proof: 고정 trace에서는 1−W = ∏ₜ(1−dₜ) ≤ exp(−Σₜdₜ)이다. 표에서 최소 Σₜdₜ는 약 79이므로 보고된 dₜ로 계산한 전 구간 생존확률의 상한은 약 5×10⁻³⁵이다. 이는 32개 경로에 대한 결정론적 상한이며 표본 SE를 추정하지 않는다. 보고된 평균 W는 사전 종료 기준 0.8을 넘었다."
+does_not_show:
+  - "자유 생성에서도 평균 W가 1이라는 해석 | 후보의 기대값은 두 배정의 정규화된 토큰 겹침 분포에서 생성한 공통 prefix와 실제 종료 시점으로 정의된다. p1은 별도 DB7 plan이 만든 고정 trace를 재생했다. 패킷에서 A0라 부르는 이 trace 출처는 Suite v1의 원본 bf16 KV + fp32 state A0와 구별해야 한다. 실제 sampler 확률도 독립 검증되지 않았다."
+  - "가중 selector의 실측 비용 대비 열세 또는 정확도 동률이라는 해석 | 비교당 GPU 비용, 정답 불일치, 2차 모멘트와 정확도를 측정하지 않았다. 평균 proxy W에 적용한 0.8은 사전 운영 기준이다. 같은 continuation coupling에서도 후보의 분산 상한은 공통 제안 전반의 균일한 W 상한을 요구한다."
+  - "모든 합법 교환이 포화한다는 해석 | 처음 스캔된 pair 하나이며, clean Eq. 8에서 B−A 비용은 +8.659×10⁻⁵였다. 근소한 Eq. 8 교환의 결과는 열려 있다. trace 결과를 보고 최적 cell을 뽑은 사례는 아니며, 표본 자체는 긴 개발 trace로 제한됐다."
+  - "두 head 중 어느 쪽이 차이를 유발했거나 K3 write가 그 원인이라는 해석 | head 1의 2→4와 head 0의 4→2가 동시에 바뀌었다. K3 대 BF16 crossover도 없다. 그 crossover에서 KV 정밀도를 바꾸면 런타임 메모리와 생성 궤적도 함께 바뀐다."
+  - "D1의 공동 할당 또는 equal-memory 승리라는 해석 | 같은 codec의 상태 payload만 맞췄다. 실측 peak, 배치·길이별 KV:state split, 두 축 점수의 공통 단위, GGA+PW 규칙 및 원본 시스템 대비 정확도는 미검증이다. MATH·ZebraLogic 판정, 장입력 HELMET/LBv2/RULER-hard, packed codec oracle과 6k tok/s 기준도 평가하지 않았다."
+fixed_untested:
+  - {setting: "W4 AWQ Qwen3.5-4B, K3 g128, fq125 GGA+PW 상태 경로, 온도 1 / top-k 20 / top-p 0.95", fixed_in: "candidate K3 및 exec_p1 brief, p1", conclusion_rests_on_it: true}
+  - {setting: "clean-s0 Eq. 8과 {2,3,4,6,8} bit 메뉴, E-0144 비용, E-0139 p3/E-0142에서 넘겨받은 4개 head의 ≥4-bit 제한, 첫 합법 교환과 55,986,944-bit 상태 예산", fixed_in: "exec_p1 brief 및 p1", conclusion_rests_on_it: true}
+  - {setting: "별도 DB7 plan의 길이 ≥4,096 token 출력, 문항당 한 trace, 종료 cap 16,384 token과 고정 prefix 재생", fixed_in: "p1", conclusion_rests_on_it: true}
+how_sure: "개발 문항 32개에 대한 짝지은 재생 1회, 추출 seed 146 하나다. SE, 독립 seed, untouched 판정이 없었다. pair 기록과 표를 대조했다. 표의 최소 Σdₜ≈79는 4,451-token 행이며, 최단 4,108-token 행은 약 94다. 원시 확률, 배포 sampler와 재구성 분포의 일치, pair 파일의 실행 전 기록 시각, packed codec parity와 peak, job 기록은 독립 검증하지 못했다."
+answers_request: "narrower: C-0177의 첫 교환에 대한 사전 feasibility gate에는 답했다. D-141의 ‘plan = ONE joint KV x state plan’과 ‘state contest: our DP vs GGA+PW rule, same codec+bytes’보다 좁다. KV를 고정한 두 상태 배정의 token TV를 비교했으며, 상태 비용 모델의 개선이나 정확도를 판정하지 않았다."
+analysis: "정의만으로 TV의 누적 효과를 알 수 있다. T=8,192에서 W<0.8이려면 평균 dₜ<log(5)/T≈1.96×10⁻⁴가 필요하다. 다만 포화 여부는 경로상의 dₜ에 달려 있어 p1이 재생 경로에서 그 양을 측정할 이유는 있었다. exec_p1 brief는 후보의 균일 상한을 평균 W≈분산비로 읽었다. 같은 continuation coupling에서 직접 추정량과 가중 추정량의 분산 차이는 E[W(1−W)D²]이다. 따라서 비용까지 고려한 이득은 실제 공통 제안 경로에서 W와 정답 불일치 D²가 함께 어떻게 분포하는지에 달려 있다. tvs1의 임의 prefix 법칙 적용 가능성 자체는 강제 재생에서 공통 제안으로 값을 옮기는 보장을 주지 않으며, Theorem 4/A7은 기록상 K3-off 범위다. k3b1 역시 native K3 보정의 gap 이하 상한을 확립하지 못했다. 별도 grounding.md는 없었다. 패킷이 인용한 Benz et al.의 직접 공유난수 비교는 일반 샘플링 대비 강한 기준이며, 최대 75% 표본 절감 보고는 이 교환의 비용 대비 정밀도에 대한 선행 근거다. 토큰 겹침과 잔차 샘플링의 주변분포 보존은 Lev​​iathan et al.의 기존 구성이다."
+variants: {question: "사전 지정한 screened 2↔4 교환에서 첫 불일치 가중치가 포화하는가", probes: [], count: 0}
+next: {hypothesis: "관측한 경로의 누적 TV는 이 교환의 가중 selector pilot을 취소하는 사전 기준을 충족한다.", design: "측정 없이 종료 분석 한 건으로 마무리한다. 표의 누적 dₜ와 A 대 A 검사를 근거로 경로별 포화를 기록하고, 자유 생성의 overlap 제안 분포에서 필요한 정밀도·비용 조건을 분산 차이 식으로 명시한다.", strongest_alternative: "DB7 강제 재생은 포화해도 실제 공통 제안이 낮은 hazard의 prefix를 자주 지나고 그곳에 정답 불일치가 집중되면 가중 추정이 유리할 수 있다.", outcomes: "사전 proxy 기준으로 C-0177의 지정 교환을 종료하고 screened Eq. 8을 incumbent로 유지 | 이후 독립적인 상태 모델이 배치 경로에서 Eq. 8의 결정을 뒤집는 구체적 교환과 해당 경로 법칙에 대한 근거를 도출하면 그 모델의 가정을 검토한다.", stop_if: "이번 32-trace proxy 평균이 사전 기준 0.8 이상이면 이 교환의 가중 selector 검토를 끝낸다. 관측값은 1.0000이다.", first_step: "이미 있는 표의 최소 Σdₜ≈79로 포화 상한을 적고, 사전 기준의 적용 범위를 지정 교환과 DB7 재생에 고정한다.", cancels_later_if: "종료 기준이 이미 충족되어 32문항 비용·2차 모멘트 pilot과 fresh MATH 판정을 취소한다."}
+derivation: "brief 지정 도출 ID 없음. 후보의 고정 경로 생존곱 항등식은 적용된다. 실제 overlap 제안의 W, 균일 상한과 동일 continuation coupling에서의 비용 대비 분산 이득은 inconclusive다. tvs1 A3/A7은 이 K3-on 재생으로 판정할 수 없다."
+```
