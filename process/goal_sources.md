@@ -122,3 +122,4 @@
 - G-87 · 12-18 20:1x · "내가 JSD 를 제안하긴 했지만 JSD 를 꼭 써야하나? 모델링에 의해 더 좋은게 있으면 그걸 써도 되는데" / "그니까 score 로 꼭 JSD 써야하냐고" -> the score of a plan is free: JSD is not required (lifts "proxy JSD" in D-144 as a requirement); a better quantity may come from the modeling. Consult process/consults/1218-2015.
 - G-88 · 12-18 20:2x · "정답률 자체를 기반으로 의존해도 되나? 이건 너무 이산적이지 않나" -> question on the signal the cost is built from; consult process/consults/1218-2015 (answer_2).
 - G-89 · 12-18 20:5x · "그니까 정답률 자체를 쓰면 벤치마크에 너무 종속적이 잖아" -> accuracy does not define, calibrate or train the cost; the cost comes from benchmark-free quantities of the model and codec; held-out benchmarks (more than one task) are the verdict only. Consult process/consults/1218-2015 (answer_3).
+- (how to work) 12-18 20:5x · "혼자 결정, 제안하지 말고 코덱스랑 논의해" -> D-146.
