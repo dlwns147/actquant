@@ -1,0 +1,624 @@
+{
+ "base": "E-0146 plan_A (screened clean-s0 Eq.8, 6,998,368 B)",
+ "flagged": [
+  [
+   19,
+   14
+  ],
+  [
+   19,
+   15
+  ],
+  [
+   22,
+   16
+  ],
+  [
+   22,
+   17
+  ]
+ ],
+ "forecast_rule": "exchange = head up one step (lo->hi), other head down (hi->lo); predicted dcost = cost(B)-cost(base) (negative => B better); 2K = E-0138 p2_E_h2048 cost, 4K = E-0138 p2_F4_h4096 cost",
+ "exchanges": [
+  {
+   "id": 0,
+   "group": "large",
+   "step": "4<->6",
+   "up": {
+    "layer": 22,
+    "head": 17,
+    "w_from": 4,
+    "w_to": 6
+   },
+   "down": {
+    "layer": 1,
+    "head": 4,
+    "w_from": 6,
+    "w_to": 4
+   },
+   "growth_head": true,
+   "eq8_2K_dcost": 0.002519665104914067,
+   "eq8_4K_dcost": 0.0040646430953598335,
+   "eq8_clean_s0_dcost": 0.26087706327248905,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 1,
+   "group": "small",
+   "step": "4<->6",
+   "up": {
+    "layer": 22,
+    "head": 16,
+    "w_from": 4,
+    "w_to": 6
+   },
+   "down": {
+    "layer": 0,
+    "head": 26,
+    "w_from": 6,
+    "w_to": 4
+   },
+   "growth_head": true,
+   "eq8_2K_dcost": -0.0001022316365423125,
+   "eq8_4K_dcost": -0.0003936949652169157,
+   "eq8_clean_s0_dcost": 0.04424092014818326,
+   "pred_sign_2K": -1,
+   "pred_sign_4K": -1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 2,
+   "group": "large",
+   "step": "2<->3",
+   "up": {
+    "layer": 1,
+    "head": 0,
+    "w_from": 2,
+    "w_to": 3
+   },
+   "down": {
+    "layer": 15,
+    "head": 10,
+    "w_from": 3,
+    "w_to": 2
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.0076601554611752205,
+   "eq8_4K_dcost": 0.011293038108809812,
+   "eq8_clean_s0_dcost": 0.013238833186356273,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 3,
+   "group": "large",
+   "step": "2<->3",
+   "up": {
+    "layer": 18,
+    "head": 24,
+    "w_from": 2,
+    "w_to": 3
+   },
+   "down": {
+    "layer": 18,
+    "head": 30,
+    "w_from": 3,
+    "w_to": 2
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.007931232510116605,
+   "eq8_4K_dcost": 0.010228213319507488,
+   "eq8_clean_s0_dcost": 0.01125206272683954,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 4,
+   "group": "large",
+   "step": "2<->3",
+   "up": {
+    "layer": 23,
+    "head": 18,
+    "w_from": 2,
+    "w_to": 3
+   },
+   "down": {
+    "layer": 16,
+    "head": 16,
+    "w_from": 3,
+    "w_to": 2
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.01618155016713218,
+   "eq8_4K_dcost": 0.02345553692932107,
+   "eq8_clean_s0_dcost": 0.011614871546761885,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 5,
+   "group": "large",
+   "step": "3<->4",
+   "up": {
+    "layer": 15,
+    "head": 13,
+    "w_from": 3,
+    "w_to": 4
+   },
+   "down": {
+    "layer": 13,
+    "head": 0,
+    "w_from": 4,
+    "w_to": 3
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.017058002377286847,
+   "eq8_4K_dcost": 0.021397872197036996,
+   "eq8_clean_s0_dcost": 0.004176976030549895,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 6,
+   "group": "large",
+   "step": "3<->4",
+   "up": {
+    "layer": 17,
+    "head": 28,
+    "w_from": 3,
+    "w_to": 4
+   },
+   "down": {
+    "layer": 23,
+    "head": 19,
+    "w_from": 4,
+    "w_to": 3
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.016773483876750678,
+   "eq8_4K_dcost": 0.023915341224277565,
+   "eq8_clean_s0_dcost": 0.04496988681913194,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 7,
+   "group": "large",
+   "step": "3<->4",
+   "up": {
+    "layer": 6,
+    "head": 26,
+    "w_from": 3,
+    "w_to": 4
+   },
+   "down": {
+    "layer": 12,
+    "head": 11,
+    "w_from": 4,
+    "w_to": 3
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.013637587220288586,
+   "eq8_4K_dcost": 0.01881469495923971,
+   "eq8_clean_s0_dcost": 0.02742100398262437,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 8,
+   "group": "large",
+   "step": "4<->6",
+   "up": {
+    "layer": 9,
+    "head": 17,
+    "w_from": 4,
+    "w_to": 6
+   },
+   "down": {
+    "layer": 12,
+    "head": 27,
+    "w_from": 6,
+    "w_to": 4
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.0028157374246653394,
+   "eq8_4K_dcost": 0.005238444137234158,
+   "eq8_clean_s0_dcost": 0.01478306146610997,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 9,
+   "group": "small",
+   "step": "2<->3",
+   "up": {
+    "layer": 23,
+    "head": 10,
+    "w_from": 2,
+    "w_to": 3
+   },
+   "down": {
+    "layer": 4,
+    "head": 21,
+    "w_from": 3,
+    "w_to": 2
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": -3.42074461613427e-05,
+   "eq8_4K_dcost": 0.00010309602526914908,
+   "eq8_clean_s0_dcost": 0.008436151469247477,
+   "pred_sign_2K": -1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 10,
+   "group": "small",
+   "step": "2<->3",
+   "up": {
+    "layer": 17,
+    "head": 7,
+    "w_from": 2,
+    "w_to": 3
+   },
+   "down": {
+    "layer": 18,
+    "head": 23,
+    "w_from": 3,
+    "w_to": 2
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 6.212514008467748e-06,
+   "eq8_4K_dcost": 3.271840843440657e-05,
+   "eq8_clean_s0_dcost": 0.0037770436001665075,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 11,
+   "group": "small",
+   "step": "2<->3",
+   "up": {
+    "layer": 8,
+    "head": 29,
+    "w_from": 2,
+    "w_to": 3
+   },
+   "down": {
+    "layer": 8,
+    "head": 25,
+    "w_from": 3,
+    "w_to": 2
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": -2.5205683875135652e-06,
+   "eq8_4K_dcost": -7.9067379479082e-06,
+   "eq8_clean_s0_dcost": 0.006486934620795637,
+   "pred_sign_2K": -1,
+   "pred_sign_4K": -1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 12,
+   "group": "small",
+   "step": "3<->4",
+   "up": {
+    "layer": 16,
+    "head": 19,
+    "w_from": 3,
+    "w_to": 4
+   },
+   "down": {
+    "layer": 22,
+    "head": 23,
+    "w_from": 4,
+    "w_to": 3
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 8.147182956614067e-06,
+   "eq8_4K_dcost": 0.0003315629574261933,
+   "eq8_clean_s0_dcost": 0.017968025100081775,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 13,
+   "group": "small",
+   "step": "3<->4",
+   "up": {
+    "layer": 13,
+    "head": 11,
+    "w_from": 3,
+    "w_to": 4
+   },
+   "down": {
+    "layer": 5,
+    "head": 3,
+    "w_from": 4,
+    "w_to": 3
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 4.6074333448485084e-05,
+   "eq8_4K_dcost": 0.00015612089704083597,
+   "eq8_clean_s0_dcost": 0.03313904256350497,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 14,
+   "group": "small",
+   "step": "3<->4",
+   "up": {
+    "layer": 20,
+    "head": 16,
+    "w_from": 3,
+    "w_to": 4
+   },
+   "down": {
+    "layer": 5,
+    "head": 24,
+    "w_from": 4,
+    "w_to": 3
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 1.867801691798676e-05,
+   "eq8_4K_dcost": -2.5663711157656406e-05,
+   "eq8_clean_s0_dcost": 0.016597953065229376,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": -1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 15,
+   "group": "small",
+   "step": "4<->6",
+   "up": {
+    "layer": 18,
+    "head": 25,
+    "w_from": 4,
+    "w_to": 6
+   },
+   "down": {
+    "layer": 12,
+    "head": 15,
+    "w_from": 6,
+    "w_to": 4
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": -1.0098332586773494e-05,
+   "eq8_4K_dcost": -9.236824260183167e-05,
+   "eq8_clean_s0_dcost": 0.23991930447837362,
+   "pred_sign_2K": -1,
+   "pred_sign_4K": -1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 16,
+   "group": "opposite",
+   "step": "2<->3",
+   "up": {
+    "layer": 21,
+    "head": 11,
+    "w_from": 2,
+    "w_to": 3
+   },
+   "down": {
+    "layer": 9,
+    "head": 16,
+    "w_from": 3,
+    "w_to": 2
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.00010877644451567372,
+   "eq8_4K_dcost": -3.53011732752229e-05,
+   "eq8_clean_s0_dcost": 0.005053258984844433,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": -1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 17,
+   "group": "opposite",
+   "step": "2<->3",
+   "up": {
+    "layer": 23,
+    "head": 11,
+    "w_from": 2,
+    "w_to": 3
+   },
+   "down": {
+    "layer": 1,
+    "head": 25,
+    "w_from": 3,
+    "w_to": 2
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": -0.00010227305513759084,
+   "eq8_4K_dcost": 3.699213020213099e-05,
+   "eq8_clean_s0_dcost": 0.004952487087045654,
+   "pred_sign_2K": -1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 18,
+   "group": "opposite",
+   "step": "2<->3",
+   "up": {
+    "layer": 5,
+    "head": 2,
+    "w_from": 2,
+    "w_to": 3
+   },
+   "down": {
+    "layer": 8,
+    "head": 10,
+    "w_from": 3,
+    "w_to": 2
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": -0.0002090800663423506,
+   "eq8_4K_dcost": 0.00022579493081618279,
+   "eq8_clean_s0_dcost": 0.006406112461604607,
+   "pred_sign_2K": -1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 19,
+   "group": "opposite",
+   "step": "3<->4",
+   "up": {
+    "layer": 13,
+    "head": 14,
+    "w_from": 3,
+    "w_to": 4
+   },
+   "down": {
+    "layer": 6,
+    "head": 14,
+    "w_from": 4,
+    "w_to": 3
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": -0.0003672289609260571,
+   "eq8_4K_dcost": 2.5751730581068805e-05,
+   "eq8_clean_s0_dcost": 0.004714916969788874,
+   "pred_sign_2K": -1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 20,
+   "group": "opposite",
+   "step": "3<->4",
+   "up": {
+    "layer": 19,
+    "head": 8,
+    "w_from": 3,
+    "w_to": 4
+   },
+   "down": {
+    "layer": 11,
+    "head": 11,
+    "w_from": 4,
+    "w_to": 3
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.0005226295986702661,
+   "eq8_4K_dcost": -7.575021298706318e-05,
+   "eq8_clean_s0_dcost": 0.018395929976122716,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": -1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 21,
+   "group": "opposite",
+   "step": "3<->4",
+   "up": {
+    "layer": 9,
+    "head": 29,
+    "w_from": 3,
+    "w_to": 4
+   },
+   "down": {
+    "layer": 15,
+    "head": 5,
+    "w_from": 4,
+    "w_to": 3
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": -0.0008994430677649057,
+   "eq8_4K_dcost": 0.0004892963548812773,
+   "eq8_clean_s0_dcost": 0.002782898046952198,
+   "pred_sign_2K": -1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 22,
+   "group": "opposite",
+   "step": "4<->6",
+   "up": {
+    "layer": 9,
+    "head": 1,
+    "w_from": 4,
+    "w_to": 6
+   },
+   "down": {
+    "layer": 7,
+    "head": 5,
+    "w_from": 6,
+    "w_to": 4
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": 0.0005115834685328357,
+   "eq8_4K_dcost": -0.0003432907622985615,
+   "eq8_clean_s0_dcost": 0.04648582892698805,
+   "pred_sign_2K": 1,
+   "pred_sign_4K": -1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  },
+  {
+   "id": 23,
+   "group": "opposite",
+   "step": "4<->6",
+   "up": {
+    "layer": 21,
+    "head": 28,
+    "w_from": 4,
+    "w_to": 6
+   },
+   "down": {
+    "layer": 5,
+    "head": 9,
+    "w_from": 6,
+    "w_to": 4
+   },
+   "growth_head": false,
+   "eq8_2K_dcost": -0.0001277997771844469,
+   "eq8_4K_dcost": 7.113143097700722e-05,
+   "eq8_clean_s0_dcost": 0.051449716936995404,
+   "pred_sign_2K": -1,
+   "pred_sign_4K": 1,
+   "measured_unit_JSD_dcost": null,
+   "measured_note": "E-0128/E-0139 measured unit-JSD table (costs76_L0_5 'mean') covers only 2-bit heads of layers 0-5; no exchange is covered"
+  }
+ ]
+}
