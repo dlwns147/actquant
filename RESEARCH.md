@@ -3,16 +3,16 @@
 Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
-- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best vs reference: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH p12 dev: 9.09 MB head +3.7+-1.2; 7 MB group +16..+19), credited to the allocator; joint KV+state DP ties incumbents. Cycles completed: 0. Closed since the last strategy review: 3 (review 1219-strategy3 running).
-- Cycle (state, G-80, G-90): theory = lup1 (coherent rounding loss on the write path; author running); method = none; strongest baseline = GGA Eq. 8 + same DP (0.638 on the 210 locked 7 MB pairs; also whole-trace NLL); prediction = none frozen; last result = E-0153 p5 (below); missing link = an imported model whose equal-byte choice reverses Eq. 8 on the native path above replay noise.
+- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best vs reference: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH p12 dev: 9.09 MB head +3.7+-1.2; 7 MB group +16..+19), credited to the allocator; joint KV+state DP ties incumbents. Cycles completed: 0. Closed since the last strategy review: 1 (lup1; review DEC-1219-b of 12-19).
+- Cycle (state, G-80, G-90): theory = fpt1 (first-passage / competing-risks model of finishing by the cap; author running); method = none; strongest baseline = GGA Eq. 8 + same DP (0.638 on the 210 locked 7 MB pairs; also whole-trace NLL); prediction = none frozen; last result = E-0153 p5 (below); missing link = an imported model whose equal-byte choice reverses Eq. 8 on the native path above replay noise.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).
-- Running: (1) derivation lup1 (coherent lost-update price: is it different from C_w / Eq. 8?) -> proof review; (2) strategy review process/decisions_calls/1219-strategy3 (where the cost information should come from) -> next GPU work. Batch xr3j closed: K1 -> lup1, K2 and K3 not adopted (DEC-1219-a).
+- Running: derivation fpt1 (generation as a first-passage process with competing exits: which per-head term changes finishing by the cap) -> `derive`: proof review (Claude), then the check on stored lengths of the 21 plans; `known` / `blocked`: its named cheapest check or a Codex consult. Decision DEC-1219-b: theory first (Codex), random-plan generation experiment only for a term the model names.
 - E-0153 p5: the 7 MB accuracy gap is a cap-hit gap; capped traces that had already stated the right answer carry 48 % [32, 62] of it (boxed only 7 %). A text category, not a cause: drift to other histories gives the same share (Codex reading).
 - E-0154: live readout cost C_w 0.681 vs Eq. 8 0.638, +0.043 [-0.070, +0.126]: unresolved, ended, no variant; dominant tokens are not the reason (p2).
-- Closed today: irl1 recall information loss (= weighted readout MSE for a fixed network), layer epidemic (triangular transmission), K1 stop / continue risk (parked: no measurable link to branch value yet).
+- Closed 12-18/19: irl1, layer epidemic, K1 stop risk (parked), xr3j K2 / K3, lup1 (coherent lost updates are already inside C_w).
 - Method in use: state = DP over GGA's 2K Eq. 8, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3.
 - Reply owed: none.
-- Next: lup1 `known` -> local accumulated-error prices closed as a class; a design -> its stored-data check. Strategy review -> compare with 1219-strategy3.pi.md branch by branch, then start the adopted step on gs15.
+- Next: fpt1 result as in Running. KV second: no test ready (needs a term a gradient cannot express, on exchanges where uniform is not the trivial winner).
 - Archive limit: 21 plans confirm only a near-perfect score (>= 0.91).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d, a PI decision after user concern G-52, not a user rejection), KV-first while state open (G-81), JSD as the required score (G-87).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
