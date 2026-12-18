@@ -1,0 +1,70 @@
+**Keep Eq. 8 at K3 and leave C-0174 parked.** The stored plans admit a byte-neutral early-to-late exchange on both draws. A finite correction can reverse it in the model below, but the records do not establish that the actual K3 read or write term reaches the required size. They also do not bound the correction below the gap.
+
+### 1. Exchange and quantity
+
+Nominate **L1 h25 ↔ L12 h6**, using zero-based state-layer and head indices. All four clean and OP plans assign these heads `(3, 2)`. The exchange makes them `(2, 3)` and leaves the other 766 widths fixed. Under the stored packing rule, a 2-bit head costs 5,376 B and a 3-bit head costs 6,656 B. The swap transfers 1,280 B and preserves the 6,998,368 B total. I chose the pair using the saved plans and costs, favoring a late head with a substantial promotion gain among the inspected heads. Generation scores played no role. [Saved costs](../../../experiments/E-0144/results/costs.npz) · [Saved plans](../../../experiments/E-0144/results/plans) · [Packing rule](../../../experiments/E-0144/code/plan144.py)
+
+Let \(G_h=C_{h,2}-C_{h,3}\). The exchange gap is \(G_E-G_L\), so a positive value favors keeping the extra bit early. The table uses raw stored Eq. 8 units. The planner multiplies every entry by \(4.6\times10^{-4}\), which leaves the comparison invariant.
+
+| Cost and draw | Early gain | Late gain | Gap |
+|---|---:|---:|---:|
+| Clean s0 | 0.00815942 | 0.00407142 | 0.00408800 |
+| Clean s1 | 0.00840550 | 0.00488800 | 0.00351750 |
+| OP s0 | 0.00650051 | 0.00436970 | 0.00213080 |
+| OP s1 | 0.00761432 | 0.00484202 | 0.00277230 |
+
+For each donor and head, save the decoded residuals \(r_{h,2}\) and \(r_{h,3}\) from the same pre-rounding state and write time. Reuse both tensors and the later state-injection tape across the factorial. Let \(u=D,K\) select dense or K3 reads, and \(v=0,1\) select clamped or open KV writes. Clamp each affected write to its paired zero-injection output, including its metadata and visibility schedule. For open writes, compute the native K3 write and expose its decoded change relative to the paired K3 output. In the dense-read diagnostic, add this same change to the dense reference payload at the corresponding visible entries. This defines a dense-read counterfactual with the K3 write intervention, while the K3-open cell uses the native cache payload.
+
+At each read use
+\[
+a_0+A_u(q;B_u+\delta B_v)-A_u(q_0;B_u),
+\]
+where \(B_u\) represents the same reference entries, recent tail and masks, \(\delta B_0=0\), and \(a_0,q_0\) come from the common zero-injection trace. With zero injection each cell returns \(a_0\). Let \(C^{uv}_{h,b}\) score the resulting centered continuation, averaged over the same cuts and horizons with fixed weights. Define \(M_{uv}=(C^{uv}_{E,2}-C^{uv}_{E,3})-(C^{uv}_{L,2}-C^{uv}_{L,3})\). Then
+\[
+R=M_{K0}-M_{D0},\qquad
+W=M_{D1}-M_{D0},\qquad
+I=M_{K1}-M_{K0}-M_{D1}+M_{D0}.
+\]
+The native K3 write effect at fixed K3 reads is \(W+I\). The identity \(M_{K1}=M_{D0}+R+W+I\) is exact for the specified counterfactuals. For comparison with OP Eq. 8, the total correction also includes the anchor difference \(M_{D0}-M_{\rm OP}\). A clamp reversal can disappear when writes open. A sum of single-head prices predicts an actual two-head swap only under additive pricing. If the deployment decision uses joint finite loss, the interaction between the two heads must also be checked or bounded.
+
+### 2. Common units, identifiability and bounds
+
+The stored calibration price for a head and width is
+\[
+C^{\rm Eq8}_{h,b}
+=\frac{1}{2N}\sum_{i=1}^{N}\sum_j g_{ij}^{\,2}\eta_{ij,hb}^{\,2},
+\]
+where \(g_i\) is the writeback adjoint and \(\eta_i\) is the snapshot residual. To compare a continuation score directly with this price, it must use the same normalization, horizons and reference metric, and its linear limit must recover this diagonal form on the same residuals. For example, a squared scalar loss response gives \((g_i^\top r_i)^2\), which also contains off-diagonal products. Independent, zero-mean sign averaging removes those products in expectation. With fixed donor tensors, their cancellation must be verified or the diagonal form must be imposed explicitly in the scoring metric. Snapshot and native write residuals must agree in that metric or their difference must be priced separately. A JSD or answer-margin response needs its own verified conversion. Even infinitesimal JSD uses an output Fisher quadratic form, whose pullback need not equal the stored diagonal adjoint metric. [Calibration formula](../../../experiments/E-0144/code/calib144.py)
+
+There are four independent cell means per donor for the exchange, giving the anchor and three factorial terms. Native dense versus native K3 alone gives one difference and confounds residual changes, reads, writes and their interaction. A clamped read crossing plus K3-open identifies \(R\) and \(W+I\). Dense-open supplies the fourth cell needed to separate \(W\) from \(I\). The native-residual linear control separately tests whether changing the residual explains the recommendation.
+
+Under a verified common quadratic score, write each price as \(C=\tfrac12\|z\|^2\), absorbing the averaging weights into \(z\). If a read or write change adds \(d\) to the scored response,
+\[
+|\Delta M|\ \le\ \sum_{h,b}\left(\|z_{h,b}\|\|d_{h,b}\|+\tfrac12\|d_{h,b}\|^2\right).
+\]
+This bound follows from expanding the square and applying Cauchy–Schwarz. It applies to each simple effect, and the same bound summed over the two write effects bounds the cross difference. For the decision, a bound on the net native correction is sharper. The missing inputs are the matched response changes, or bounds on their norms, and the anchor mismatch in this metric. The stored costs give the comparison gaps but do not supply those inputs.
+
+There is an exact zero-write case. If every affected write exposes the same decoded payload at every downstream read, opening the writes leaves the continuation unchanged. Matching mature K3 codes and decoding metadata within the same groups is sufficient for the mature entries. The recent BF16 entries must also match while visible. For partial cancellation, a simple sensitivity calculation sets the late gain and anchor fixed and scales the early OP gain by \(k\). The swap wins for \(k<0.672\) on s0 and \(k<0.636\) on s1. Thus removing more than **32.8% and 36.4%**, respectively, of the early promotion gain would suffice in this model. An additive read or write correction alone would need to favor late by more than \(0.002131\) and \(0.002772\), respectively. These are thresholds, with no estimate in the records of how much gain the actual codec removes.
+
+### 3. Precision and scaling
+
+E-0144 provides exact plan comparisons on two fixed calibration draws, with no paired SE for this exchange. If the correction is estimated by a paired contrast, a two-SE half-width as small as the OP gap requires an SE at most \(0.001065\) on s0 and \(0.001386\) on s1. Establishing reversal needs the half-width to fit within the amount by which the correction clears the gap. For two estimated contrasts, the difference variance is \(s_1^2+s_2^2-2\operatorname{Cov}(\hat M_1,\hat M_2)\). The saved records cannot supply a prefix count from that formula. The re-gate’s approximately 1.24-point paired SE is for accuracy. It implies a two-SE distance of about 2.48 points there and cannot be transferred to the exchange price. [Codex re-gate](regate_K2_codex.md) · [Claude re-gate](regate_K2_claude.md)
+
+Before any differing mature entries are visible, the centered dense/K3 read contrast is zero under the shared recent-tail rule. A short run confined to that regime misses the mature-cache response by construction. At a fixed smooth read point, the centered response is linear to first order in residual amplitude, and a common quadratic price is second order in that amplitude. The real K3 write map is locally constant inside a region of unchanged decoded payload and can jump when a group’s codes or metadata change. With repeated injections, linearized responses accumulate as a sum of propagated errors. Squaring that sum gives linear energy growth for independent zero-mean contributions of equal energy and potentially quadratic growth for coherent contributions, before decay or changing leverage is accounted for. The calibration’s cut average fixes the normalization. It supplies no universal multiplier from short to long contexts.
+
+### 4. Competing causes and checks on existing data
+
+- **Write cancellation** predicts a change when opening writes at fixed K3 reads. **Finite read response** predicts a change even with the donor fixed and writes clamped. **Residual changes alone** can move the native comparison across donors while leaving the fixed-donor read contrast zero. The p73 finite-JSD shrink and p1’s small STE plan changes are compatible with all three explanations. Bit-exact codec checks validate the tested forward values. They give no bound on differential write transmission. The 4.2% and 3.3% plan changes are also smaller than the 7.9% and 8.1% draw changes, so aggregate plan disagreement cannot settle the selected pair. [E-0144 p1](e144_p1.md) · [Result reading](reading_E-0144-p1.md)
+- **Operating-point rescaling.** Fitting separate OP/clean promotion multipliers on s0 gives about \(0.797\) early and \(1.073\) late. Transporting these to the clean s1 gains predicts an OP s1 gap of about \(0.00145\), versus \(0.00277\) measured. It preserves the sign but understates the gap by about \(0.00132\), nearly half the observed s1 gap. The measured per-draw gaps are the appropriate thresholds. Neither multiplier estimates a finite read or write correction.
+- **Uniform replay attenuation.** On E-0139 p4, fitting the L21 h1 ratio of reinjection gain to snapshot gain gives \(3.20\times10^{-6}/2.11\times10^{-4}\approx0.0152\). Applying it to the held-out h29 predicts a gain of \(4.10\times10^{-6}\) versus \(1.62\times10^{-5}\) measured. The resulting exchange contrast of about \(0.90\times10^{-6}\) falls well below the measured 95% interval \([9.1,17.9]\times10^{-6}\). The data require head-specific attenuation even on that one contrast. They also show that a large absolute price correction can preserve the ranking. This was a same-layer 4↔6 reinjection comparison with a shared adjoint, so it cannot fit a K3 KV write coefficient for the nominated 2↔3 exchange. There is no fixed-donor finite read observation on this exchange from which to fit a read coefficient or validate a held-out prediction. [E-0139 p4](e139_p4.md)
+
+Exact softmax continuation on a common reference is the stronger method for the finite-read question. The re-gates report that published cache swaps study the effect of changing memory contents, and that finite attention responses improve local prediction over a Jacobian. Those results motivate the controls. The packing identity, the zero-write case and the factorial decomposition already follow on paper. The empirical issue is their effect on this particular native promotion margin. Even a resolved local reversal would need to change the plan against both OP Eq. 8 and native-residual linear pricing before a deployment contest. [K2 candidate](oMK7_candidates.md) · [Codex re-gate](regate_K2_codex.md)
+
+```analysis_note
+settled: ["L1 h25 and L12 h6 admit the same byte-neutral 2↔3 swap on both draws. Clean and OP Eq. 8 both favor keeping 3 bits early.", "The centered factorial decomposes native K3 pricing exactly for fixed donor tensors and a common zero trace. Identical visible decoded writes make the write effect zero.", "If only the early OP gain changes in a verified common metric, reductions above 32.8% on s0 and 36.4% on s1 reverse the pair. The actual reduction is unverified."]
+unknown: "The signed native finite correction to the nominated exchange gap in verified Eq. 8 units, including the anchor mismatch and read–write interaction."
+cheapest_check: "First derive or verify the common-metric bridge and bound the matched response changes for the two heads and widths. A bound below the respective OP gaps of 0.002131 and 0.002772 preserves the exchange ordering. Evidence that a correction can exceed the gap in the late-favoring direction opens the existing C-0174 feasibility probe. The supplied facts leave it parked."
+not_worth_measuring: ["A larger clean-versus-OP width census, aggregate p73 JSD ratio, or unpaired generation comparison cannot identify the finite terms on this exchange.", "A clamp-only reversal cannot establish the native recommendation, and K3-open alone cannot separate the write main effect from the interaction.", "A deployment accuracy contest is premature while the exchange correction and disagreement with the native-residual linear control remain unresolved."]
+needs_derivation: "A bridge from centered finite continuation scores to the stored diagonal Eq. 8 currency, with bounds on the anchor mismatch, any residual and off-diagonal mismatch, and the native exchange correction."
+predictions: [{model: "Draw-invariant per-head STE rescaling", quantity: "OP s1 exchange gap", value: "0.00145 predicted from s0 multipliers; no draw-level SE", held_out_fact: "0.00277 measured; both favor early"}, {model: "Uniform replay attenuation", quantity: "E-0139 h29-minus-h1 reinjection promotion contrast", value: "about 0.90e-6 predicted using h1 alone; no fitted prediction SE", held_out_fact: "13.0e-6 measured, paired 95% interval [9.1e-6, 17.9e-6]; uniform attenuation rejected at this contrast"}, {model: "Fixed-donor finite read or K3 write correction", quantity: "Native correction needed to favor late", value: "More negative than −0.002131 on s0 and −0.002772 on s1 in raw OP units, with anchor and other terms held fixed; actual coefficients unestimated", held_out_fact: "No matched factorial observation on this exchange"}]
+```

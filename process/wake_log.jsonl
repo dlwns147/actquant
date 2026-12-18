@@ -37,3 +37,4 @@
 {"t": "2026-12-18 00:35", "by": {"end:call": 1, "idle:idle": 3}}
 {"t": "2026-12-18 00:49", "by": {"end:call": 2, "ended:exp": 1, "released:E-0144": 1, "idle:idle": 7}}
 {"t": "2026-12-18 01:01", "by": {"end:call": 2, "idle:idle": 8}}
+{"t": "2026-12-18 01:14", "by": {"end:call": 1, "idle:idle": 8}}
