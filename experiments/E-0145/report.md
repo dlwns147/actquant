@@ -30,5 +30,9 @@ status: done (probe p1)
 ## Limits
 Two heads, two draws, 48 snapshots × 32 windows each; the signed M_K1 is a heavy-tailed mean (L1 cells: median |dL| 0.23, 99th percentile 8). It does not measure deployment accuracy. A5 (two-head residual) was not run.
 
+## p2 (records-only check)
+**Absent.** The saved p1 rows hold `win, t, layer, head, width, dL, lin, op, eta2, do2` only: paired dL and OP linear responses exist for every window and cell (including top-3 windows s0: 31, 22, 7; s1: 25, 30, 26), but no K3-read clamp flag, code-flip count or decoded-payload hash exists anywhere. No certified bound of the K3 correction against 0.002131 / 0.002772 can be computed, so the exchange stays PARK (C-0174). Details (Korean): `results/probes/p2.md`.
+
 ## Calls
 - 2026-12-18 p1 (Sonnet): `code/`, `results/`, `jobs.jsonl`, `report.md`; about 2.1 GPU-h. Details (Korean): `results/probes/p1.md`.
+- 2026-12-18 p2 (Sonnet): records-only, CPU; `results/probes/p2.md`, this section.
