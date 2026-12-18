@@ -1,0 +1,6 @@
+recurrent state; gated deltanet; error propagation; dynamical systems; long generation; reasoning failure: 46 papers, newest 2026-12, 40 searches -> scouts/261219-0301-qphJ/literature.md
+searches +5, refs 9, papers 5 -> map 489 rows
+searches +4, refs 5, papers 5 -> map 492 rows
+searches +6, refs 6, papers 5 -> map 494 rows
+searches +1, refs 1, papers 1 -> map 494 rows
+ended 03:10: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261219-0301-qphJ

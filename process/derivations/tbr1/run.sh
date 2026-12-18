@@ -1,0 +1,1 @@
+cd /login2-data/leesangjun/SJ/actquant/rloop; source scripts/kit.sh; cxm /login2-data/leesangjun/SJ/actquant/rloop/process/derivations/tbr1 /login2-data/leesangjun/SJ/actquant/rloop/process/derivations/tbr1/derivation.md /login2-data/leesangjun/SJ/actquant/rloop/process/derivations/tbr1/author.jsonl
