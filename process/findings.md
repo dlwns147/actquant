@@ -1,5 +1,14 @@
 # Findings digests (newest first)
 
+## 2026-12-18 16:3x
+Where the project stands: the goal of a state cost model that predicts precision damage better than the published one (GGA's squared-gradient score) is not met. Our only gain is the solver: an exact knapsack over GGA's own per-head scores beats GGA's allocation rule when state memory is scarce (7-9 MB). Today every candidate cost model was closed without beating the published score, and we found that no model, including the published one, has been checked for how well it predicts held-out damage.
+
+- Can a cheap screen for "two allocations ever disagree during a long answer" decide which allocation is better? No: for one swap of two heads' widths, the two allocations disagreed on every one of 32 long traces (probability 1.000), so the screen gives no advantage. Changes: that selector is dropped.
+- Does a first-order (total variation) objective order state allocations differently from the squared score? For one equal-memory swap it did not: the paired distance to the full-precision reference changed by -0.0005 and +0.0002 on two samples (both within noise, about 0.5% of the distance). The swap moves the outputs a lot (distance 0.06 between the two allocations) but not their quality, because step-by-step gains and losses cancel. Changes: output divergence alone cannot rank allocations.
+- Why does a low-bit state go wrong? On one replayed layer-22 head over 4,096 tokens, the state error grew roughly exponentially: 8,831 times the reference norm at 2 bits and 33 times at 3 bits. A model of the growth from the codec's own arithmetic was exact per step but could not predict later growth from earlier growth (0 of 8 and 1 of 8 later blocks inside the fitted range; the 3-bit case was wrongly called safe). Changes: the squared score cannot see this growth; a stability control was derived (proof valid) but nothing yet shows it changes the allocation, so it is parked.
+- Is the KV-side signed-margin cost new? Its mathematics holds, but its decision content restates known results. Changes: it is closed; KV modeling is next.
+Next: a held-out prediction test for cost models (does a model order unseen equal-memory swaps correctly?) is proposed as the measurable form of the goal; a consult on it and on the next KV model is running.
+
 ## 2026-12-18 12:2x
 Where the project stands: on a hybrid 4B model with 4-bit weights, the state bit allocation that works best is still an exact knapsack over per-head costs from loss gradients on 2K-token text, which is the published method's own score with a better solver. Every attempt in the last day to build a state cost model of our own that changes the allocation has either matched the gradient costs or could not be decided; one new effect was found and is now the starting point of the next search.
 

@@ -1,0 +1,9 @@
+# Consult: next modeling start after the state line is PARKed (Portfolio rule, decision review 1218-stc1-next)
+Goal status: G-80 (state cost model beats published) NOT MET; state line PARKed (stc1 fix-only round). G-81 order: state first, KV second -> now KV. KV line: ksm1 (signed-margin KV cost) closed `known` (G-0178). Codex (1218-stc1-next missing): model how K/V error during long decode on fixed-W4 hybrid affects answer selection; first test only with a testable prediction beating DEFECT-style key weighting and a strong progressive baseline at the same codec and measured memory.
+User question (16:3x KST): "Is the modeling checked for whether it works and predicts well?" Fact: no systematic predictive validation exists for Eq. 8 (state) or any KV cost model; Eq. 8's exchange-order prediction was untestable in E-0147 p2 (tie); cak1 ranking certified only for KV 3-4 / state 6-8 bit; unit sums over-predict whole JSD (0.61-0.76).
+Options:
+1. KV cost-model derivation (DEFECT / SealKV gap, frontier KV rows) with a locked prediction, direct derivation start (kit 9a4919d).
+2. A held-out prediction bench for cost models (KV first, reusable for state): pre-registered equal-byte exchanges / plans not used in fitting; measured effect vs bf16-KV / fp32-state reference (JSD on non-benchmark text, accuracy on a subset); sign accuracy and rank correlation for the published models (KVTuner-style distortion, DEFECT key weighting, GGA Eq. 8) vs ours. Makes G-80 measurable ("beats published modeling" = better held-out prediction at equal cost).
+3. Both: 2 as the criterion, 1 as the first candidate scored on it.
+PI's proposal: 3, starting with 2's design (cheap, data-light: reuse existing plans and replays) so every later derivation is judged by prediction accuracy, not only by proof validity.
+Question: rank; is a predictive-validation bench for KV/state cost models already published (name it); the first concrete step.
