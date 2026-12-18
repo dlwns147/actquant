@@ -4,11 +4,11 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH dev: 9.09 MB +3.7+-1.2; 7 MB group +16..+19), credited to the allocator. Cycles completed: 0. Closed since the last strategy review: 0 (DEC-1219-e).
-- Plan: G-80: first joint plan 1219-0246-G_80: the plans differ (PI: do accuracy reversals against replay survive noise, then a closed-loop error derivation; Codex: scout models of recovery from a wrong reasoning step, then derive); referee (astra) deciding. Last result E-0155 p2: whole-plan replay 0.715 vs Eq. 8 0.638, +0.077 [-0.146, +0.357], undecided; K3 off gives the same order (0.997), so K3 masking is out. Missing link: from error on forced tokens to free-running accuracy.
+- Plan: G-80: 1219-0246-G_80 (agreed by referee, DEC-1219-h), step S1 of S1 scout -> S2 derivation -> S3 contest (<= 64 GPU-h) -> S4 budgets; scouts 1/1, derivations 0/1, 0 GPU-h. Last result E-0155 p2: whole-plan replay 0.715 vs Eq. 8 0.638, undecided; K3 off gives nearly the same order. Missing link: from error on forced tokens to free-running accuracy.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Running: plan referee (above). No GPU run.
-- Next: referee's plan -> `plan.py agree 1219-0246-G_80 referee` -> its S1; undecided -> the user. Reading E-0155-p2 proposes a CPU test: do accuracy reversals against the replay distance survive sampling error (P69HG7 vs P138C: larger late distance, +25.6 points). KV: no test ready.
+- Running: scout batch scouts/261219-0301-qphJ (Claude + Codex, blind, two stages; started 03:06): models of closed-loop error growth and of entering / leaving wrong reasoning. Ends -> attack, two gates. No GPU run.
+- Next: gates pass a distinct measurable model -> S2 derivation; none -> new plan. KV: no test ready.
 - Reply owed: none.
 - Closed 12-19: lup1, fpt1, ops1 (known), E-0144 p2 (Eq. 8 at K3: 0.683 / 0.660 on two draws, unresolved), E-0154 (C_w 0.681, unresolved). 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).
