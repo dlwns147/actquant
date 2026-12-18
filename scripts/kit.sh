@@ -61,8 +61,35 @@ bg() { local o=$1 n=$2 h=$3 pid; shift 3; mkdir -p process/helpers
   echo "$pid$HOST_TAG $o $n $(( $(date +%s) + h * 3600 )) process/helpers/$o-$n.log" >> process/helpers.txt
   echo "helper $o/$n started: pid $pid, ends by $(date -d "+${h} hours" +%m-%d\ %H:%M)"; }
 
+# framing_check <packet>: a derivation author call (packet = process/derivations/<id>, its task.md written after
+# FRAMING_SINCE) needs `Framing source: codex <file>: "<quote>"` or `Framing source: blind <file>` in task.md, the file
+# present (PROCESS.md "Framing is not the PI's alone"; issue 261218-1105-subset-4f7c). Other packets pass.
+FRAMING_SINCE=${FRAMING_SINCE:-"2026-12-18 21:30 +0900"}
+framing_check() { python3 - "$1" "$FRAMING_SINCE" <<'PYEOF'
+import re, sys
+from datetime import datetime
+from pathlib import Path
+P = Path(sys.argv[1])
+T = P / "task.md"
+if P.parent.name != "derivations" or P.parent.parent.name != "process" or not T.is_file():
+    sys.exit(0)
+if T.stat().st_mtime < datetime.strptime(sys.argv[2], "%Y-%m-%d %H:%M %z").timestamp():
+    sys.exit(0)
+m = re.search(r'^\W*Framing source:\s*(codex|blind)\s+(\S+?):?(\s+"[^"]{10,}"|\s*$)', T.read_text(errors="replace"), re.M)
+why = ('add to task.md \'Framing source: codex <file>: "<the question as Codex posed it, verbatim>"\' or '
+       '\'Framing source: blind <P>/framing/framing.md\' (a blind framing call first: PROCESS.md "Framing is not the PI\'s alone")')
+if not m:
+    sys.exit(f"derivation {P.name}: {why}")
+kind, f = m.group(1), m.group(2).strip('"\'')
+if kind == "codex" and not m.group(3).strip():
+    sys.exit(f"derivation {P.name}: the codex framing source needs the quote: {why}")
+root = P.parent.parent.parent
+if not any((b / f).is_file() and (b / f).stat().st_size for b in (Path.cwd(), root, P)):
+    sys.exit(f"derivation {P.name}: framing source {f} not found or empty")
+PYEOF
+}
 # Read-only calls (scout, gate, review, audit, cross-review): cx (Codex) / cl (Claude) <packet> <out.md> <log|receipt>
-cx() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cx() { framing_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 # cxok <out.md>: exit 1 (and say so) when a Codex answer has no fenced result block (every read-only kit prompt ends
 # with one; a prose-only call, e.g. a diff review, checks its own answer instead): a sandbox or start failure
 # ("sandbox failed", "paste PROMPT.md") must never pass as an answer.
@@ -79,7 +106,7 @@ cxok1() { grep -q '^```' "$1" 2>/dev/null && return 0; echo "Codex call failed (
 # scout repairs, both Codex scout stages since 12-13). astra (cx / cxr) stays only where a result is fixed: value gates, result readings and
 # the full-run audit of a verdict whose analysis code is new. The old
 # engine measured one astra call at ~10x the plan-window share of one sol call (reference/engine/rloop/models.py).
-cxm() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxm() { framing_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 # big <prev.jsonl>: refuse to resume a Codex thread whose last call already read over 1.5M input tokens: each resume
 # re-reads the whole thread (12-14: a launch recheck chain grew 0.4M -> 3.0M per call, re-gates 0.8M -> 3.0M). Start a
 # fresh call on a new packet (the diff, the open issues) instead.
@@ -138,7 +165,7 @@ if isinstance(j, dict):
     json.dump(j, open(f, "w"))
 PY
 }
-cl() { local s; s=$(date -u +%FT%T); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder." \
+cl() { framing_check "$1" || return 1; local s; s=$(date -u +%FT%T); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder." \
   --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 # resume a finished read-only call with a new message (stage 2 of a scout): same folder, cache reused
 clr() { local s; s=$(date -u +%FT%T); sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \

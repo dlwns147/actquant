@@ -214,3 +214,95 @@ Evidence moved out of PROCESS.md, quoted as it was, under the section and paragr
   안하고 실험으로 다 떼우려 하지?'. Under the same kit qtopics had 26 derivations, subset 9: both charters mark math.)"
 - The Result reading of p76 declined to judge cak1 because the brief had no `Resolves:` line; D1's experiment part
   carried the same question as its math part.
+
+## 12-18 (PI alone in chat: work/1218-pi-alone, Claude + Codex astra)
+### Directives (question routes, Consult on a question, Replies) / Decision review (stops, reorders, changes after criticism; codex source) / First test (Added)
+- "(After the 12-17 rules, probe choices followed Codex readings and gates, but the user still saw the PI decide
+  alone in chat: actquant 23:30-23:32 the PI answered three design questions alone and reversed itself twice ('앞
+  답변은 제가 쓸데없이 복잡하게 만들었습니다'); qtopics 23:04-23:17 each user criticism was answered with an
+  immediate unilateral setup change, kill and relaunch (p18 -> p18v -> p18x). The user had to say '코덱스랑 논의해서
+  진행해봐 프로세스로' (actquant 23:33) and 'codex랑 ... 같이 프로세스 밟아봐' (qtopics 00:15). A PI read Codex's
+  co-proposal before writing its own (DEC-1217-i). hourly 'PI ALONE' counted 24 h across the rule change.)"
+
+## 12-18 (grounding decisions in theory and current research: work/1218-grounding, Claude + Codex astra)
+### Step 1: Grounding a question / Frontier refresh / packets of the deciding roles
+- "(Last 40 decisions, by markers: actquant experiment 34, theory 3, literature 4; qtopics 10 / 1 / 5 of 20; subset
+  16 / 19 / 1 of 20; nlp 8 / 2 / 1 of 16. actquant's map held arXiv:2612.12939 ('Beyond the Calibration Window':
+  short calibration undervalues long-lived units; corrected 2K 45.78 vs 41.59, 32K 45.82) from 12-12/13, and it
+  reached scout and gate packets, yet p48-p79 (12-16..17) rediscovered the effect by measurement; gates named it a
+  missing rival at 23:46, the user at 23:50. Frontiers of actquant and qtopics were 9 days old. User: '어떤 결정의
+  밑바탕을 수학적 이론적 근거랑 관련 최신 최선 연구에서 기반해야 하는데 계속 실험을 밑바탕으로 진행하려하는데'.)"
+- Literature entered only at batch area choice (frontier, scouts, gates); readings, decision reviews, consults and
+  probe briefs had no literature slice.
+
+## 12-18 (models stop at a valid proof, then a rough experiment: work/1218-rigor, Claude + Codex astra)
+### Step 1: Derivation (predictive readiness) / First test (Prediction) / analysis notes (fit, held-out fact)
+- "(Derivations took 5-10 min to author and 3-5 min to review, one or two rounds. actquant cak1: 6 of 8 assumptions
+  still assumed, a 10-25x magnitude error and a ~272x unit gap left open, no numerical allocation forecast; lht1:
+  sound mechanism, but the next First test's thresholds (rank 0.95, 20 %) were chosen, not derived, and the results
+  straddled them. subset drv-0010: review 2 found a contradiction with supplied facts and still said valid. qtopics
+  DV-26/27, whose tasks asked for frozen forecasts, gave numbers (38 vs 23 of 64; +3 pt with a power count). User:
+  '모델링을 엄밀히 하려한다기 보다는 모델링 해보고 실험부터 대충 해보려는 게 계속 보이는데'.)"
+
+## 12-18 (experiments crowding out the math target: work/1218-math-validation, Claude + Codex astra)
+### Step 1: Derivation (math target, feasibility) / Probe (Feeds) / Result reading (math_step)
+Three projects read with Codex (independently). All ran experiments before any derivation (subset 25 experiments
+from 12-03, actquant 75, qtopics 104 through 12-15; math components were set 12-16). In subset, fact probes
+(E-0104: 11 probes, 348 job lines, `Derivation: none`) gave a fitted relation Y = a + bX whose held-out error was
+20-100x below the derived predictor's; it became the method in use and the main object turned into predicting its
+input X; no model-derived allocation was tested against the incumbent. qtopics DV-21: the theorem covered none of its
+frozen forecasts. Codex added that the feasibility-first rule (3c7d2a7) turned a missing number into a blocked
+derivation and a measurement. Fix: `Math target` line in Now, fitted relations are facts and rivals, a missed
+prediction goes back to its author, conditional derivations instead of `blocked` for a missing number, `Feeds:` on
+`Derivation: none` briefs in math projects, Result reading `math_step`.
+
+## 12-18 (decision packets steered by the PI's framing: issue 261218-0756-subset-098b)
+### Decision review (facts.md instead of RESEARCH.md; a direct route to the acceptance test among the options)
+In subset five Codex-reviewed decisions followed a fitted line away from the math target: the packet copied RESEARCH.md,
+whose Now named the fitted line as the method in use, so Codex's own choice started from the PI's framing; no option had
+to reach the charter's acceptance test directly.
+
+## 12-18 (theory -> design -> test cycle: work/1218-theory-experiment, Claude + Codex astra)
+### Derivation (Design) / First test (contest predictions) / Probe (variants by decision) / Goal status (cycles) / Result reading (forecast)
+Three projects: no verified full cycle (a design derived from theory, tested against the strongest baseline with a
+frozen prediction, fed back to theory). actquant E-0128 ran ~75 probes varying stride, window, precision, codec,
+condition and estimator; 11 derivations, none predictive. qtopics E-0534 ~55 probes; DV-28..40: 5 known, 6 invalid,
+2 not predictive; about 16 of 22 recent briefs, method contests included, had `Prediction: none`. subset: derivation
+obligations measured, but no model-derived allocation tested against the incumbent. Derivation-linked probes checked
+assumptions, not predictions; the variant limit counted one-setting changes within one experiment only.
+
+## 12-18 (models never scored for prediction: work/1218-why-no-prediction-test, Claude + Codex astra)
+### Derivation (predictive assessment; readiness no longer gates the test) / CHARTER template (math deliverable wording) / --lanes UNASSESSED
+All three projects ran the newest kit, yet no proof review had ever said `predictive: ready` and no model had been
+scored for prediction (briefs naming DV-28..40: 0 of 13 with a prediction; drv-0009..0016: 0 of 9). Causes: the charter
+template defined the math deliverable as a proof with measurements only for assumptions and constants; readiness
+gated any First test and never opened (circular: readiness needed measured constants); the line checks were met with
+`none` or assumption checks. When the user asked (actquant D-142), a CPU retrodiction ran within an hour.
+
+## 12-18 (why progress looks odd: work/1218-odd, Claude + Codex astra)
+### Portfolio (the cycle is the unit; follow-ups by hypothesis) / Derivation (no lane-filling) / --lanes STRATEGY REVIEW due
+Decision trails of 12-18: actquant moved hourly csx1 -> PARK -> stc1 -> PARK -> kvl1 -> known, each step set by a table
+rule; a follow-up limit blocked the measurement its own cycle needed (DEC-1218-bk). qtopics opened math-lane batches
+3..8 in one day because a directive asked for a derivation always in flight (D157). subset reacted to user corrections
+(D-0698..0721), switched its main object twice, and had nine closures before a strategy review (D-0711). Common
+cause: local completion criteria (a reviewed derivation, a closed candidate, a filled lane, a compliant portfolio)
+steered the next step instead of the goal's cycle.
+
+## 12-18 (model usage: work/1218-usage, Claude + Codex astra)
+### Roles and models (derivation authors sol / Sonnet) / Result reading (no new call on unchanged evidence) / cost.py (receipt stamps, per cycle)
+Last 24 h: Claude $437 across three projects (PI sessions 39%), Codex 15.1M fresh tokens, one shared window at 46% that
+would run out in ~42 h at qtopics' rate; 53 astra derivation-author sessions (the kit's `cx`, though the model rule
+reserves astra for gates, decisive readings and new-code audits); 0 completed cycles. Claude receipts had no time:
+$37 / $120 / $17 a day counted as untimed. actquant's 130 Opus executor transcripts were all from E-0137 or earlier
+(mtime from a mass touch), not current use.
+
+## 12-18 (PI-only framing of derivation tasks and probe briefs: issue 261218-1105-subset-4f7c)
+### Derivation (framing checked by the author; open items quoted verbatim)
+In subset, direction choices were Codex-checked, but the task.md of drv-0017 / drv-0018 and the p13-p15 briefs were
+framed by the PI alone; drv-0018's author found both posed hypotheses wrong. The author (Codex for a PI-framed
+question) now judges the framing first, in the same call; briefs quote the open-list items they take.
+Revised after an independent analysis with Codex (the user asked for the issue): the author's in-call check anchors on
+the PI's draft and, applied automatically, let one author change a direction without a consult; verbatim quotes
+alone do not stop an item being narrowed or dropped. Now: `Framing source:` in task.md (Codex's own framing quoted,
+or a blind sol framing call; `cx` / `cxm` / `cl` refuse an author call without it), `refined` applied at once but
+`restated` taken to a consult, and open items mapped to what the probe does with each or deferred with a reason.

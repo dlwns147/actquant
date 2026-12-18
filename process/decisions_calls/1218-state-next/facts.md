@@ -1,0 +1,11 @@
+# Facts (each with its file)
+- E-0153 p1 (process/readings/E-0153-p1p2/results/p1.md): GGA Eq. 8 right in 107/119 decisive equal-byte MATH dev pairs without plans built from it [plan bootstrap 0.725, 1.000]; long-memory width rule 100/119; 11 of 12 Eq. 8 errors in the 7 MB family (sums 5.1-6.4, accuracy 28-56 %).
+- E-0153 p2 (same folder, p2.md): the equal-byte accuracy gap is >= 80 % a cap-hit gap in 312/319 pairs; finished answers ~95 % right; hazard and length are no more precise signals than accuracy; 9 MB trio: Eq. 8 prefers D82, accuracy DG82 (+5.2 +- 1.8 on seeds 6-9).
+- Reading (process/readings/E-0153-p1p2/reading.md): Eq. 8 vs long-memory rule not separable; magnitude prediction and untouched plans untested.
+- E-0148 p1: one layer-22 head's state error grew 8,831x at 2 bits, 33x at 3 bits over 4K tokens; not predictable from its early part.
+- E-0152 p5: any early change redraws all downstream rounding errors.
+- vsp1: pricing heads from graded rollouts needs about 5,000 graded answers for a 2-point SE on one swap (valid proof, design unsupported).
+- User, latest first: G-89 accuracy as the cost target is too benchmark-dependent (cost benchmark-free, accuracy = verdict only); G-87 JSD not required; "focus on the gap of the latest best research and the mathematical modeling process, do not depend on experiments"; "experiments are fine if the modeling needs them"; state first, KV second, joint after.
+- Math target: a state precision cost that captures finite-horizon error growth on the codec path.
+- Ruled out: stride 1; 2-bit-base costs; head groups in state costs; sequence-level KL / TV at 16K; JSD as the required score.
+- Incumbent: DP over GGA 2K Eq. 8. Published comparators: GGA+PW, STEPQuant.

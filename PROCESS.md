@@ -907,7 +907,7 @@ in its own right, apart from proof validity. In every component, analysis comes 
   redundant for a question already on record). A concrete question from a Result reading, a strategy or decision
   review, an open derivation obligation, or the user goes straight to the author: `task.md` cites the source and the
   authorized goal, states the exact question, and names two plausible answers and the different actions each would
-  warrant (or quotes the bounded proof the user asked for). Check the records first: an answer that covers it is
+  warrant (or quotes the bounded proof the user asked for), and a `Framing source:` line (below). Check the records first: an answer that covers it is
   reused; a rejected line reopens only on the new evidence its rejection asks for; grounding is reused or obtained
   as its rule requires. Scout only when an idea is missing; a new discretionary candidate still takes the value
   gates. A direct start authorizes the derivation and its proof review; claims and measurements follow their usual
@@ -967,11 +967,24 @@ in its own right, apart from proof validity. In every component, analysis comes 
   goes to that test (a First test with its `Prediction:`) before another derivation on the same target; a blocker is
   checked (its controlling measurement) before another derivation that rests on it. The theory -> design -> test ->
   revised theory cycle is what the goal counts ("Goal status first").
-- **Framing is checked by the author.** The PI writes `task.md` alone, so the author (the other model's view on a
-  PI-framed question) judges the question and candidate answers first and restates them when they are wrong
-  (`framing:` in its block); the PI records a restatement in Now and the derivation proceeds on it. A probe brief built
-  from a review's or reading's open list quotes each item it takes, verbatim with its source line
-  (`Open items: review_N open[k]: "<quote>"`), so the brief cannot narrow or recast it.
+- **Framing is not the PI's alone** (the question, its candidate answers, scope and the decision each settles set a
+  direction). `task.md` carries `Framing source: codex <file>: "<quote>"` when a Codex gate, reading `next`, consult or
+  decision review already posed this question (quoted verbatim; it covers the question, not only the topic), else
+  `Framing source: blind <P>/framing/framing.md`: a blind framing call before the author starts (a user request, the
+  PI's own question, an obligation Codex did not frame). Packet `$P/framing/`: `source.md` (the request or source
+  verbatim, the decision it must serve, the facts with their files; never the PI's draft), CHARTER.md, directives.md,
+  facts/; `cp prompts/framing.md $P/framing/PROMPT.md`; `cxm` (sol medium) to `$P/framing/framing.md`. The PI then
+  writes task.md from both drafts and lists material differences and how each was settled (`Framing differences:`).
+  `cx`, `cxm` and `cl` refuse a derivation author call whose task.md lacks the line (FRAMING_SINCE).
+- **The author checks the framing first** (`framing:` in its block: `kept`, `refined` (same direction, sharper
+  question: applied at once), or `restated` with `neither | both | underdetermined | false premise` (the answers or
+  premise as posed are wrong and the direction changes). A `restated` framing is a direction question: facts + a Codex
+  consult (or a decision review when it stops or reorders work) before the next step rests on it; the derivation's
+  proof review runs meanwhile.
+- **Probe briefs keep open items whole.** A brief built from a review's or reading's open list quotes each item
+  verbatim with its source line and says what the probe does with it: `Open items: review_N open[k]: "<quote>" ->
+  <measurement or comparison> -> decides <what>`, or `-> deferred | excluded — <why>`. An item narrowed, recast or
+  dropped without a reason is a direction change (a consult first).
 - **Open assumptions stay visible**: the proof review ranks the open assumptions by the decision each changes and its
   cheapest check (`open:` in its block); Now keeps one line per valid derivation with the top open ones, and every
   Result reading packet gets `knowledge/derivations.jsonl`.

@@ -7,10 +7,14 @@ decision it serves), `CHARTER.md`, `directives.md`, `earlier/` (earlier derivati
 with their criterion, units and scope). For large records grep first. Use the latest and best related work: cite the
 passage you build on and say what you extend.
 
-**First, the framing** (12-18: a PI-written task posed two hypotheses that the author later found both wrong): the
-PI wrote `task.md` alone. Before anything else, judge the question, its candidate answers and its scope as posed: do
-they fit the facts and the decision? If not, say why and state the corrected question and answers, and work on those
-(`framing: kept | restated: <the corrected question>` in the block). The PI applies a restatement without a new call.
+**First, the framing.** `task.md` states the question, its candidate answers, scope and the decision each settles
+(`Framing source:` says where that came from). Before anything else, judge them as posed: is the premise true on the
+facts, are the candidate answers exhaustive, could neither, both or none be decidable, is the scope right for the
+decision? Separate what is assumed from what is to be shown. Then one of:
+- `kept`;
+- `refined: <the sharper question>` (same direction; work on it);
+- `restated: neither | both | underdetermined | false premise — <why>; <the corrected question, answers, what each
+  decides>` (the direction changes: work on the corrected question; the PI takes it to a consult before acting on it).
 
 **Then, the feasibility check** (12-18: many derivations ended `known`, or valid but unable to predict, only after
 several review rounds). Before any proof, answer in a few lines:
@@ -61,7 +65,7 @@ Write the derivation:
 End with exactly one block (with `status: known | blocked`, only `feasibility` is filled):
 ```derivation
 status: "derive | known | blocked"
-framing: "kept | restated: <corrected question, answers, what each decides>"
+framing: "kept | refined: <question> | restated: neither | both | underdetermined | false premise — <why>; <corrected question, answers, what each decides>"
 feasibility: {nearest: "...", adds: "...", forecast_vs_rival: "...", inputs: [{what: "...", source: "facts/... | check: ... | not observable"}], held_out: "...", precision_needed: "...", blocked_by: "cheapest check | outcome -> meaning"}
 model: "..."
 assumptions: [{id: A1, statement: "...", basis: "...", check: "cheapest check | outcome -> scope"}]
