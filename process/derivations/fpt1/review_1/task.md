@@ -1,0 +1,17 @@
+# fpt1: generation as a first-passage process with competing exits; what does a width plan change, and can it be priced without benchmark items?
+Source: strategy review process/decisions_calls/1219-strategy3 (Codex, `missing` 1); user G-90 (modelling from any research field). Advances: G-80, theory.
+Framing source: codex process/decisions_calls/1219-strategy3/review.md: "Search for a benchmark-free widths-to-cost equation for correct completion by the cap. Start from first-passage or competing-event models of generation, with distinct exits for correct and wrong completion and censoring at the cap. Require a derivation that maps legal per-head width perturbations to transition changes, with measurable assumptions and frozen predictions on held-out equal-byte plans. Use Eq. 8 and whole-trace NLL as rivals."
+
+Fields to draw on (name the law and its conditions): survival analysis with competing risks and censoring, first-passage and absorbing Markov processes, reliability, sequential probability, dynamical systems.
+
+Settle, or show wrong:
+1. The model: exits (correct finish, wrong finish), censoring at 16,384 tokens, intensity given the history and the plan. Which reductions are exact, and which need an assumption (for example proportional hazards between plans, or a low-dimensional latent phase such as working / checking / looping)?
+2. The map from per-head widths to a change of the exit intensity or of the phase transitions. Is there a perturbation formula whose terms are measurable on non-benchmark text or non-benchmark problems with checkable answers (synthetic problems are allowed; benchmark items are not)? Which terms vsp1 and cst1 show to be unobtainable, and does using free generation on non-benchmark problems remove that obstacle? What must hold for the order of two plans to transfer from those problems to the verdict tasks?
+3. Precision: does using whole finishing-time distributions (censored likelihood, hazard ratio) give a smaller error per generated token than the capped / not capped count, and by how much for the recorded cap rates? Can a shorter cap be used without changing the order, and when does it fail?
+4. When this ordering differs from Eq. 8, C_w and whole-trace NLL: a nameable kind of equal-byte exchange (the recorded misorders differ in which layers keep precision).
+5. The cheapest deciding check, stored data first: lengths and outcomes of the 21 locked plans (120 items x 4 seeds each) can test proportionality and the reduction on one split and predict another. Then, only if a term needs it, a measurement on random equal-byte per-head plans (the PI's proposal in the same review), with the term it identifies, units and cost.
+Two plausible answers and the action each warrants (neither or both may hold; say so):
+(a) a reduction with measurable per-head terms exists -> check it on the stored lengths, freeze its plan order, then one scoped measurement.
+(b) the map needs a separate free-generation measurement for each plan, with no per-head structure -> it is a simulation-based selector, not a cost model; say what it could select at what cost against DP over Eq. 8, and state whether any per-head cost can exist.
+Constraints: no benchmark items or accuracy in the cost; no head groups in state costs or plans; no 2-bit-base cost; no stride-1 network runs; a relation fitted on measured outcomes is a fact and a rival, not the model; menu {2,3,4,6,8}, fixed W4 and K3, equal measured bytes.
+Framing differences: the PI adds item 3 and the stored-length check in item 5; the question is unchanged.
