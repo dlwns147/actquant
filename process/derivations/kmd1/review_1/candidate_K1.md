@@ -1,0 +1,48 @@
+## K1
+- **title:** Does pricing state error through the KV codec's group metadata (step and offset) change the equal-byte state plan at K3, compared with the same DP using Eq. 8?
+- **root_question:** On Qwen3.5-4B with W4, K3 g128 KV and a 7 MB state budget, does adding a group-metadata term to the state cost (how a state error moves a KIVI group's min/max, and with them its step and offset) produce a state plan that beats the same DP with the Eq. 8 cost, and GGA+PW, in accuracy at equal measured state bytes?
+- **contribution:** If it wins, state allocators for hybrids must be priced at the KV codec's metadata structure, and the D1 joint split inherits that price. If it loses, the Eq. 8 / straight-through price is certified at the K3 operating point, and code-flip and metadata modelling is retired for min-max g128 KV. Both outcomes close the "large per-event, small plan effect" observation.
+- **source_type:** bridge (our observation × a paper's account)
+- **source:**
+  - Observations line 2. E-0145 p1: a tiny state injection gives a response about 100x the Eq. 8 price, heavy-tailed and only with K3 on. E-0144: about 3–4% of widths move. E-0128 p73: early-layer costs shrink with K3 on. Removing it removes the question.
+  - Frontier state row 1, GGA+PW Eq. 8. It defines the incumbent cost and one comparator arm; removing it removes the contest.
+  - The project's own gradient (Eq. 8) head DP, which CHARTER §1.1 records as beating chunked-JSD costs at equal bytes. It is the matched-ablation incumbent; removing it reopens the attack's omitted-arm objection.
+  - Literature map line 273 and arXiv:2612.12939 (state costs are priced with no KV-noise operating point). These carry only the novelty claim.
+  - arXiv:2404.16898 (gradients through min/max vs scale/offset parameterisations). It supplies the derivative form of the metadata path; removing it changes only how that term is implemented.
+- **first_pass:** Stage-1 entry 1, then stage-2 gap 1. The pre-gate attack showed an offset path, and an omitted Eq. 8 DP arm on the same menu, codec and bytes. The repair generalises the term from step only to step plus offset. It replaces the layer-matched arm with the matched-ablation Eq. 8 DP, and moves every path attribution into `secondary`.
+- **thesis:** Serves G-80/G-81, the STATE model first (deliverable: math). It gives the conditions under which a low-bit KV codec changes the state allocation order.
+- **hypothesis:**
+  - **Proposition.** Take a K3 g128 group with min m, max M, step Δ = (M−m)/7 and live codes, and assume the input density is locally uniform within a cell.
+    - (i) An interior shift that moves neither extreme adds exactly δ² in expectation to the squared decoded error against the unquantized reference. Flips redraw rounding noise; they do not add error.
+    - (ii) A shift that moves the offset m with Δ fixed also redraws noise. Its first-order cross term with the existing error has mean zero.
+    - (iii) A shift that moves Δ changes every entry's expected error by N·Δ·dΔ/6. That term is first order and has a definite sign.
+  - **Method.** The metadata-aware cost is C(u,b) = a_u·4^-b + m_u·2^-b. Here a_u is the Eq. 8 coefficient. m_u is the expected first-order change in decoded-K error from u's output moving group extremes (step and offset paths both kept), propagated with the same adjoint and estimated on 32×2,048 calibration tokens. The DP, menu, pivots, PW and bytes are unchanged.
+  - **Predictions.** Only heads with m_u/a_u ≥ 2^-b at their Eq. 8 width move. Against A0, the response with the step frozen at baseline loses the |δ| excess; the response with only the offset frozen keeps it.
+- **rival:**
+  - **The project's Eq. 8 head DP** on A's exact menu, codec and bytes (arm B, the strongest eligible matched recipe). It predicts the metadata term adds only zero-mean noise, so A ≤ B.
+  - **GGA+PW** (arm C, published).
+  - **Divergence-screen alternative.** A cheaper recipe could win by keeping replay-divergent heads off 2 bits (E-0142: L22 h16 reaches 3,824x the fp32 norm). Every arm therefore gets the same divergence screen, so this cannot separate them.
+  - **Outcome under the rivals that WIN excludes.** A beats C by 4 points but ties B: WIN requires A > B as well.
+- **estimand:** paired accuracy difference A − max(B, C) at equal measured state bytes (±1%), with K3 g128 KV.
+- **poc:**
+  - **Step 0.** Read the E-0145 p1 scorer to see whether the response was measured against A0 or against the K3 unperturbed run. If against A0 with frozen metadata, (i) is contradicted on these units: record that, and the method stands on m_u alone.
+  - **Step 1** (about 1 GPU-h). 8 heads in 4 layers, including L1 h25 and L12 h6. Injection sweep from 1e-4 to 1e-1. Five KV arms: live; step frozen with offset live; offset frozen with step live; both frozen; K3 off. Response measured against A0 over 32 windows, logging both metadata fields and the in-cell position histogram. If neither metadata path shows a |δ| excess, KILL with no generation.
+  - **Step 2** (CPU plus about 0.5 GPU-h). Compute m_u for all 768 heads and re-solve the DP. If fewer than 10% of widths differ from B, KILL.
+  - **Step 3.** 600 MATH-train items with A0 output length ≥ 4K, × 3 seeds, cap 16,384, vLLM fake quant at codec values, finalize87 scorer. Arms A, B and C. Paired SE about 1.2 points per contrast (borrowed from E-0111).
+- **win_kill:**
+  - **WIN:** A − B ≥ +3 points and A − C ≥ +3 points, each with 95% CI lower bound > 0. The metadata-aware cost then ships as the D1 state price.
+  - **Tie:** A − B within ±3 with CI inside ±3. The Eq. 8 DP (B) ships if B ≥ C; GGA+PW ships if C > B by ≥ 3 with CI > 0. Metadata modelling is retired for min-max g128 K3.
+  - **KILL:** the Step 1 or Step 2 gate fails, or the A − B upper bound < +3. Same retirement as a tie.
+  - **Inconclusive:** an interval that crosses +3. No change; park.
+  - **Margin:** 3 points, about 2.5 SE at 1,800 pairs.
+- **secondary:**
+  - Step 1 factorial: share of the |δ| excess carried by the step path vs the offset path.
+  - Whether m_u concentrates on K channels whose extremes are set by spikes (arXiv:2608.12149).
+  - A's layer byte totals compared with B's (layer-budget reading).
+  - Whether the proposition accounts for E-0128 p73 (it predicts a shrink only under non-uniform in-cell density).
+- **arithmetic:**
+  - Steps 1–2: about 1.5 GPU-h.
+  - Step 3: about 18M tokens per arm. At an assumed 1,100 tok/s per GPU (E-0118 p2, a different runner, unverified for fake quant), that is about 4.5 GPU-h per arm, about 14 GPU-h for 3 arms.
+  - Total about 16 GPU-h, under the 64 GPU-h cap. SE about 1.2 points per contrast (E-0111 interval, different arms).
+
+
