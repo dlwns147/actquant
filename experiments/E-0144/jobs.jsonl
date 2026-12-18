@@ -6,3 +6,6 @@
 {"run_id": "E-0144-cal-clean_s1", "event": "submitted", "pid": 2134198}
 {"run_id": "E-0144-cal-pw_s0", "where": "gs15", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0144/logs/job_cal_pw_s0.log", "cmd": "code/run_cal.sh 4 pw 0", "status": "running", "host": "163f1ef530de", "eta": "2026-12-18T00:54"}
 {"run_id": "E-0144-cal-pw_s0", "event": "submitted", "pid": 2134213}
+{"run_id": "E-0144-cal-clean_s1", "status": "done", "rc": 0, "start": 1797553481, "end": 1797553782}
+{"run_id": "E-0144-cal-k3_s0", "status": "done", "rc": 0, "start": 1797553481, "end": 1797553795}
+{"run_id": "E-0144-cal-k3_s1", "status": "done", "rc": 0, "start": 1797553481, "end": 1797553805}
