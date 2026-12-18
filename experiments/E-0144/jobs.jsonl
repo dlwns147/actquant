@@ -1,0 +1,8 @@
+{"run_id": "E-0144-cal-k3_s0", "where": "gs15", "gpus": 1, "gpu_ids": [0], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0144/logs/job_cal_k3_s0.log", "cmd": "code/run_cal.sh 0 k3 0", "status": "running", "host": "163f1ef530de", "eta": "2026-12-18T00:36"}
+{"run_id": "E-0144-cal-k3_s0", "event": "submitted", "pid": 2134168}
+{"run_id": "E-0144-cal-k3_s1", "where": "gs15", "gpus": 1, "gpu_ids": [1], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0144/logs/job_cal_k3_s1.log", "cmd": "code/run_cal.sh 1 k3 1", "status": "running", "host": "163f1ef530de", "eta": "2026-12-18T00:36"}
+{"run_id": "E-0144-cal-k3_s1", "event": "submitted", "pid": 2134183}
+{"run_id": "E-0144-cal-clean_s1", "where": "gs15", "gpus": 1, "gpu_ids": [2], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0144/logs/job_cal_clean_s1.log", "cmd": "code/run_cal.sh 2 clean 1", "status": "running", "host": "163f1ef530de", "eta": "2026-12-18T00:32"}
+{"run_id": "E-0144-cal-clean_s1", "event": "submitted", "pid": 2134198}
+{"run_id": "E-0144-cal-pw_s0", "where": "gs15", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0144/logs/job_cal_pw_s0.log", "cmd": "code/run_cal.sh 4 pw 0", "status": "running", "host": "163f1ef530de", "eta": "2026-12-18T00:54"}
+{"run_id": "E-0144-cal-pw_s0", "event": "submitted", "pid": 2134213}

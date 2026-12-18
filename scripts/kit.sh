@@ -255,9 +255,9 @@ if kind == "reading":
     if f.stat().st_mtime < newest:
         refuse(f"a probe result is newer than reading {ref}: read it first (one reading for every result since the last)")
     if new:
-        name = ref.rstrip("/").split("/")[-1]
+        name = f.parent.name                     # the reading's folder: every reading file is reading.md (issue 261217-2319)
         twin = [o.name for o in others if o.stat().st_mtime >= next_since and re.search(
-            rf"^\W*Basis:\s*reading\s+\S*{re.escape(name)}/?\s", o.read_text(errors="replace") + "\n", re.M)]
+            rf"^\W*Basis:\s*reading\s+(\S*/)?{re.escape(name)}(/reading\.md)?/?\s", o.read_text(errors="replace") + "\n", re.M)]
         if twin:
             refuse(f"reading {ref} is already the basis of {twin[0]}: one reading, one next step; a further step needs "
                    "a new reading or a decision review")

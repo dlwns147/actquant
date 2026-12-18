@@ -172,11 +172,13 @@ def loop(idle: int) -> int:
     second start finds the lock held and exits. install_hook.py --machine starts it at every session start."""
     import fcntl
     DIR.mkdir(parents=True, exist_ok=True)
-    lock = open(DIR / "loop.lock", "w")
+    lock = open(DIR / "loop.lock", "a+")             # never "w": a second start would empty the live loop's pid (261217-2324)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         return 0
+    lock.seek(0)
+    lock.truncate()
     lock.write(f"{os.getpid()}\n")
     lock.flush()
     while True:
