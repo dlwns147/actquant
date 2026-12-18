@@ -1,0 +1,57 @@
+
+== fp32 state vs plan / math: pairs 81, decisive (|z_acc,RE|>2) 52
+  acc gap median 39.58 (A better); cap gap median 40.83; W gap median -1.04; mean W -1.24
+  pooled share sum(cap)/sum(acc) = 1.034; per-pair share median 1.04 IQR 1.02-1.06; share>=0.8: 52/52; share>=1.0: 47
+  |W|<=2 pts: 37/52; |zW|<=2: 35/52; W carries >=half (share<=.5): 0/52; both prediction conditions: 37/52
+  gaps >=4 pts: n=48 share median 1.04, >=0.8: 48, |W|<=2: 33
+  tau (job SD, pts): acc 0.00 cap 0.00 W 0.00  | SE_re acc 3.01 cap 3.07 W 0.95
+  median |z|: acc 12.71 cap 13.23 loghr 10.31 rmst 12.04 W 1.45
+  sign agreement with acc: cap 1.00 loghr 0.98 rmst 0.90  | |z|>2: acc 52 cap 49 hr 45 rmst 45
+
+== fp32 state vs plan / zebra: pairs 7, decisive (|z_acc,RE|>2) 2
+  acc gap median 10.02 (A better); cap gap median 10.30; W gap median -0.29; mean W -0.29
+  pooled share sum(cap)/sum(acc) = 1.029; per-pair share median 1.03 IQR 1.03-1.03; share>=0.8: 2/2; share>=1.0: 2
+  |W|<=2 pts: 2/2; |zW|<=2: 2/2; W carries >=half (share<=.5): 0/2; both prediction conditions: 2/2
+  gaps >=4 pts: n=2 share median 1.03, >=0.8: 2, |W|<=2: 2
+  tau (job SD, pts): acc 2.04 cap 1.71 W 0.00  | SE_re acc 2.44 cap 2.37 W 0.40
+  median |z|: acc 4.17 cap 4.40 loghr 4.55 rmst 5.43 W 0.74
+  sign agreement with acc: cap 1.00 loghr 1.00 rmst 1.00  | |z|>2: acc 2 cap 2 hr 2 rmst 2
+  [all 88 pairs] |z|>2 counts: acc_re 54 acc_item 54 cap_item 55 hr 57 rmst 60; median |z| acc 3.62 cap 3.68 hr 3.73 rmst 4.56
+
+== equal-byte plan pair / math: pairs 496, decisive (|z_acc,RE|>2) 319
+  acc gap median 14.17 (A better); cap gap median 14.14; W gap median -0.42; mean W -0.37
+  pooled share sum(cap)/sum(acc) = 1.023; per-pair share median 1.03 IQR 0.98-1.07; share>=0.8: 312/319; share>=1.0: 220
+  |W|<=2 pts: 303/319; |zW|<=2: 267/319; W carries >=half (share<=.5): 0/319; both prediction conditions: 297/319
+  gaps >=4 pts: n=296 share median 1.03, >=0.8: 289, |W|<=2: 280
+  tau (job SD, pts): acc 0.00 cap 0.00 W 0.00  | SE_re acc 2.39 cap 2.38 W 0.78
+  median |z|: acc 6.09 cap 6.16 loghr 6.32 rmst 6.27 W 1.11
+  sign agreement with acc: cap 1.00 loghr 1.00 rmst 0.99  | |z|>2: acc 319 cap 310 hr 307 rmst 293
+
+== equal-byte plan pair / zebra: pairs 2, decisive (|z_acc,RE|>2) 1
+  acc gap median 3.49 (A better); cap gap median 3.55; W gap median -0.07; mean W -0.07
+  pooled share sum(cap)/sum(acc) = 1.019; per-pair share median 1.02 IQR 1.02-1.02; share>=0.8: 1/1; share>=1.0: 1
+  |W|<=2 pts: 1/1; |zW|<=2: 1/1; W carries >=half (share<=.5): 0/1; both prediction conditions: 1/1
+  tau (job SD, pts): acc 0.00 cap 0.00 W 0.00  | SE_re acc 1.65 cap 1.64 W 0.34
+  median |z|: acc 2.11 cap 2.16 loghr 2.67 rmst 2.68 W 0.45
+  sign agreement with acc: cap 1.00 loghr 1.00 rmst 1.00  | |z|>2: acc 1 cap 1 hr 1 rmst 1
+  [all 498 pairs] |z|>2 counts: acc_re 320 acc_item 327 cap_item 345 hr 351 rmst 336; median |z| acc 3.29 cap 3.33 hr 3.57 rmst 3.43
+
+== KV contrast (same state) / math: pairs 14, decisive (|z_acc,RE|>2) 7
+  acc gap median 6.46 (A better); cap gap median 5.83; W gap median 0.00; mean W -0.21
+  pooled share sum(cap)/sum(acc) = 1.028; per-pair share median 1.00 IQR 0.96-1.12; share>=0.8: 7/7; share>=1.0: 4
+  |W|<=2 pts: 7/7; |zW|<=2: 7/7; W carries >=half (share<=.5): 0/7; both prediction conditions: 7/7
+  gaps >=4 pts: n=7 share median 1.00, >=0.8: 7, |W|<=2: 7
+  tau (job SD, pts): acc 0.00 cap 0.00 W 0.00  | SE_re acc 2.04 cap 2.03 W 0.85
+  median |z|: acc 3.70 cap 3.41 loghr 3.39 rmst 3.36 W 0.74
+  sign agreement with acc: cap 1.00 loghr 1.00 rmst 1.00  | |z|>2: acc 7 cap 7 hr 7 rmst 5
+  [all 14 pairs] |z|>2 counts: acc_re 7 acc_item 7 cap_item 7 hr 8 rmst 6; median |z| acc 2.05 cap 2.03 hr 2.32 rmst 1.94
+
+== E-0142 large contrast / math: pairs 1, decisive (|z_acc,RE|>2) 1
+  acc gap median 29.85 (A better); cap gap median 31.34; W gap median -1.49; mean W -1.49
+  pooled share sum(cap)/sum(acc) = 1.050; per-pair share median 1.05 IQR 1.05-1.05; share>=0.8: 1/1; share>=1.0: 1
+  |W|<=2 pts: 1/1; |zW|<=2: 1/1; W carries >=half (share<=.5): 0/1; both prediction conditions: 1/1
+  gaps >=4 pts: n=1 share median 1.05, >=0.8: 1, |W|<=2: 1
+  tau (job SD, pts): acc 0.00 cap 0.00 W 0.00  | SE_re acc 3.64 cap 3.54 W 1.65
+  median |z|: acc 8.20 cap 8.85 loghr 7.48 rmst 6.82 W 0.90
+  sign agreement with acc: cap 1.00 loghr 1.00 rmst 1.00  | |z|>2: acc 1 cap 1 hr 1 rmst 1
+  [all 1 pairs] |z|>2 counts: acc_re 1 acc_item 1 cap_item 1 hr 1 rmst 1; median |z| acc 8.20 cap 8.85 hr 7.48 rmst 6.82

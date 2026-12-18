@@ -1,0 +1,13 @@
+table: /SSD/actquant_rloop/E-0128/p52/calib152.pt cost[768 x widths] (WikiText-2 train 32x2048, seed 0) summed over the plan widths = p1_scores.json eq8_2k
+D82 87853b bytes 9084000 Eq8_2K total 0.1203 worst head 0.0018 hist {'2': 298, '4': 189, '6': 165, '8': 107, '16': 9}
+DG82 540ae3 bytes 9078880 Eq8_2K total 0.1710 worst head 0.0083 hist {'2': 280, '4': 184, '6': 192, '8': 112}
+DW16 82b0ce bytes 9078880 Eq8_2K total 0.6471 worst head 0.1380 hist {'2': 280, '4': 192, '6': 176, '8': 120}
+seeds k=6-9
+  D82: n=480 acc 73.33 cap 22.92 W 3.75 acc+cap 96.25
+  DG82: n=480 acc 78.54 cap 17.50 W 3.96 acc+cap 96.04
+  DW16: n=480 acc 74.38 cap 22.08 W 3.54 acc+cap 96.46
+all k
+  D82: n=2640 acc 67.14 cap 30.15 W 2.70 acc+cap 97.30
+  DG82: n=2220 acc 78.42 cap 17.79 W 3.78 acc+cap 96.22
+  DW16: n=1740 acc 74.31 cap 22.13 W 3.56 acc+cap 96.44
+Eq.8 order (low=best): ['D82', 'DG82', 'DW16']

@@ -1,0 +1,60 @@
+equal-byte plan pair: pairs with |z_acc|>0: n=491; median z (oriented to acc sign) acc 3.42 cap 3.39 hazard 3.60 rmst 3.46 | cap>acc in 304/491 (sign test p=0.000); median ratio 1.03 | hazard>acc in 258/491 (sign test p=0.279); median ratio 1.01 | rmst>acc in 256/491 (sign test p=0.367); median ratio 1.02
+equal-byte plan pair: pairs with |z_acc|>2: n=326; median z (oriented to acc sign) acc 5.89 cap 5.98 hazard 6.17 rmst 6.07 | cap>acc in 218/326 (sign test p=0.000); median ratio 1.03 | hazard>acc in 171/326 (sign test p=0.406); median ratio 1.00 | rmst>acc in 176/326 (sign test p=0.166); median ratio 1.02
+fp32 state vs plan: pairs with |z_acc|>0: n=81; median z (oriented to acc sign) acc 5.26 cap 5.39 hazard 5.14 rmst 5.02 | cap>acc in 60/81 (sign test p=0.000); median ratio 1.04 | hazard>acc in 19/81 (sign test p=0.000); median ratio 0.81 | rmst>acc in 26/81 (sign test p=0.002); median ratio 0.91
+fp32 state vs plan: pairs with |z_acc|>2: n=52; median z (oriented to acc sign) acc 11.55 cap 12.05 hazard 10.31 rmst 12.04 | cap>acc in 44/52 (sign test p=0.000); median ratio 1.04 | hazard>acc in 5/52 (sign test p=0.000); median ratio 0.79 | rmst>acc in 13/52 (sign test p=0.000); median ratio 0.91
+pairs with |z_acc|<1: 79; of these |z|>2: cap 0 hazard 1 rmst 6
+
+[equal-byte plan pair, decisive pairs (|z_acc|>2) pooled; (pair, cell) counts, not unique cells]
+  cell categories: {'neither': 80842, 'better arm only': 8671, 'worse arm only': 38191, 'both capped': 60950}
+  rep64 share, neither: worse: 15.8% of 80842
+  rep64 share, worse(capped): 56.0% of 38191
+  rep64 share, better(finished, same cell): 23.2% of 38191
+  rep64 share, both-capped: worse: 54.1% of 60950
+  rep64 share, both-capped: better: 50.9% of 60950
+  rep64 onset token, worse(capped): median 6596, IQR 3615-10534 (n=21399)
+  rep64 onset token, both-capped: worse: median 6103, IQR 3171-10227 (n=32960)
+  rep64 onset token, better(finished): median 4616, IQR 2910-7106 (n=8870)
+  extra-capped cells vs fp32 arm on the same cell: {'fp32 arm finished': 32608, 'no fp32 arm on cell': 204, 'fp32 arm also capped': 5379}
+  extra-capped cells: mean share of ALL math plans that capped the same cell: 0.37; share of cells capped by <20% of plans: 0.23, by >=50%: 0.26
+
+[fp32 state vs plan, decisive pairs (|z_acc|>2) pooled; (pair, cell) counts, not unique cells]
+  cell categories: {'neither': 14348, 'better arm only': 1357, 'worse arm only': 13039, 'both capped': 5104}
+  rep64 share, neither: worse: 17.2% of 14348
+  rep64 share, worse(capped): 57.5% of 13039
+  rep64 share, better(finished, same cell): 17.8% of 13039
+  rep64 share, both-capped: worse: 50.2% of 5104
+  rep64 share, both-capped: better: 37.8% of 5104
+  rep64 onset token, worse(capped): median 5983, IQR 3238-10102 (n=7499)
+  rep64 onset token, both-capped: worse: median 6139, IQR 3010-10298 (n=2561)
+  rep64 onset token, better(finished): median 5207, IQR 3325-7994 (n=2316)
+  extra-capped cells vs fp32 arm on the same cell: {'fp32 arm finished': 12793, 'fp32 arm also capped': 246}
+  extra-capped cells: mean share of ALL math plans that capped the same cell: 0.40; share of cells capped by <20% of plans: 0.20, by >=50%: 0.31
+
+[E-0142 large contrast, decisive pairs (|z_acc|>2) pooled; (pair, cell) counts, not unique cells]
+  cell categories: {'both capped': 61, 'worse arm only': 66, 'neither': 71, 'better arm only': 3}
+  rep64 share, both-capped: worse: 54.1% of 61
+  rep64 share, both-capped: better: 49.2% of 61
+  rep64 share, worse(capped): 59.1% of 66
+  rep64 share, better(finished, same cell): 45.5% of 66
+  rep64 share, neither: worse: 33.8% of 71
+  rep64 onset token, worse(capped): median 5470, IQR 2999-8170 (n=39)
+  rep64 onset token, better(finished): median 3700, IQR 2184-6108 (n=30)
+  rep64 onset token, both-capped: worse: median 7179, IQR 3987-10587 (n=33)
+  extra-capped cells vs fp32 arm on the same cell: {'fp32 arm finished': 59, 'fp32 arm also capped': 7}
+  extra-capped cells: mean share of ALL math plans that capped the same cell: 0.48; share of cells capped by <20% of plans: 0.08, by >=50%: 0.39
+
+[KV contrast (same state), decisive pairs (|z_acc|>2) pooled; (pair, cell) counts, not unique cells]
+  cell categories: {'worse arm only': 342, 'neither': 2028, 'both capped': 365, 'better arm only': 145}
+  rep64 share, worse(capped): 48.8% of 342
+  rep64 share, better(finished, same cell): 23.1% of 342
+  rep64 share, neither: worse: 12.1% of 2028
+  rep64 share, both-capped: worse: 45.2% of 365
+  rep64 share, both-capped: better: 36.7% of 365
+  rep64 onset token, worse(capped): median 7594, IQR 3746-12519 (n=167)
+  rep64 onset token, better(finished): median 6168, IQR 3262-8269 (n=79)
+  rep64 onset token, both-capped: worse: median 7568, IQR 3823-11749 (n=165)
+  extra-capped cells vs fp32 arm on the same cell: {'fp32 arm finished': 246, 'fp32 arm also capped': 96}
+  extra-capped cells: mean share of ALL math plans that capped the same cell: 0.50; share of cells capped by <20% of plans: 0.10, by >=50%: 0.49
+
+all math cells with >=20 plans: 1440; capped by 0 plans 2.2%; by <20% 41.5%; by >=80% 9.9%; by all 1.6%
+finished-correct rows n=66383, median length 5416; finished-wrong rows n=3206, median length 7260 (share of W under 4096 tokens: 0.22; of R: 0.35)
