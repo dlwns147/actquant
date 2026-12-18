@@ -1,0 +1,12 @@
+# Facts
+- Criterion: a benchmark-free state cost that orders equal-byte plans better than GGA Eq. 8 (0.638 on 210 locked 7 MB pairs; >= 0.91 needed to confirm on the archive), then new plans that win. KV the same, second.
+- Costs tried on the locked pairs: live gradient-weighted readout error 0.681, unweighted 0.482, full-sequence gradient 0.677, Eq. 8 16K 0.483, worst head 0.507, memory-length width rule 0.381, 2-bit count -0.057. On the 10 plans not built from Eq. 8: width rule 0.792, Eq. 8 0.684, C_w 0.628, 2-bit count -0.628 (45 pairs: refute only).
+- 9 of the 12 large-gap pairs C_w gets wrong are also wrong under Eq. 8; they involve P73HX0, P73HX1017, P69HG7, P69H7, P138B, P50D7: plans that differ mainly in which layers keep precision (p73: protecting layers 10-17 at equal bytes +17.9 +- 2.2 points).
+- The accuracy gap is a cap-hit gap. Capped traces that had already stated the right answer carry 48 % [32, 62] of it (boxed only 7 %).
+- E-0073 (codecs, not plans): whole-trace teacher-forced NLL ranks cap rates .77 / .89 / .93; closing-position score .37 / -.03 / .41.
+- A rounding-size change of the input changes C_w of one plan by up to 2x on one stream (chaotic divergence of the live state).
+- Exact replay prices are 130-270x below independent-injection prices (cancellation over time).
+- Why the last imports failed: recall information (a fixed network does not profit from remaining information; target a convention), layer epidemic (transmission on forced text is triangular, no threshold), stop / continue risk (occupancy and branch value unknown; cst1).
+- Derivations already done: derivations.jsonl (local additive costs, growth bounds, total variation objective, probability of a correct finish, clamped replay, error-dependent residual).
+- KV: on one document DEFECT's key score picks the wrong side of K4V2 (odd layers) vs K3V3, absolute gradients the right one; our full-path quadratic gets 7 of 15 signs (kvft1_note.md).
+- Cost limits: state capture 108 tok/s per GPU; eight gs15 GPUs and Slurm idle. Not allowed: stride 1, 2-bit-base costs, head groups in state costs, benchmark items in the cost, eviction, gradient costs presented as ours.
