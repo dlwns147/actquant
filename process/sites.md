@@ -49,6 +49,7 @@ facts here; research state stays in the other files. -->
 
 ## gs15-nas (5db169831d83, 163f1ef530de)
 - Arrived again: 2026-12-18 02:20 KST (D-133: Slurm / login node down; PI here). Local uncommitted gs15 state of 12-11..12-17 kept in `git stash` ('gs15 local state before 12-17 sync'); origin had the same files except a few gs15-only logs.
+- GPUs 3 and 6 usable by the PI; the PI runs in container 163f1ef530de (D-136); jobs use any GPU shown free.
 - Left: 2026-12-11 21:10 KST (D-062 / D-063: PI moves back to the cluster); jobs launched here keep running in container 163f1ef530de and write their end lines into this checkout (commit + push them from here; handover process/handover_gs15_to_cluster.md).
 - Cron wake: container 163f1ef530de has no crontab; the kit's `wake.py loop` (pid 2111442, started by install_hook --machine; never end it) is the cron wake (watch.py: "cron wake ok (loop)"). A second start truncates loop.lock (issue 261217-2324): write the live pid back into ~/.cache/rloop/wake/loop.lock.
 - Arrived: 2026-12-09 04:30 KST (user: "slurm 에서 진행되던 search 를 여기서 진행"); the login-node PI session is not used from now on (one PI at a time).
