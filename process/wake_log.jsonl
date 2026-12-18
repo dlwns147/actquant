@@ -94,3 +94,4 @@
 {"t": "2026-12-18 12:14", "by": {"end:call": 2, "idle:idle": 4}}
 {"t": "2026-12-18 21:45", "by": {"stall:stall": 1, "end:end": 55, "ended:job": 65, "ended:exp": 5}}
 {"t": "2026-12-18 21:45", "by": {"stall:stall": 1, "end:end": 55}}
+{"t": "2026-12-18 21:46", "by": {"end:end": 55}}
