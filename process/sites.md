@@ -22,6 +22,7 @@ facts here; research state stays in the other files. -->
 - Assets: /data-store1/leesangjun/SSD/SJ/actquant_rloop/<E> (files > 50 MB); images /data-store1/leesangjun/images (tf5:
   actquant_tf5_261208.tar); gs15 /SSD/actquant_rloop
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template (pull with GIT_SSH_COMMAND="ssh -i ~/.ssh/sj_key_2 -o IdentitiesOnly=yes")
+- CPU jobs: `sbatch -p cpu-max10 -q nogpu -c 8 --mem 16G -t 30 <script>` (tests, builds, analyses: never on the login node; from the kit row of 12-19, not yet tried here)
 - Site notes: process/site_notes.md "## gsai-login-2"
 - Probe: process/site_status.sh
 - Ssh gs15: ssh -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15

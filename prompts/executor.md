@@ -176,9 +176,9 @@ End `pN.md` with its status: `prepared` or `launched` (above), `probed` when the
     sync) starts only with `source scripts/kit.sh; bg <E> <name> <hours> <cmd...>` (a time limit it cannot pass); its
     remote checks reuse one ssh connection per server (ControlMaster; never a new multi-hop login per poll); every
     other background process you start ends before your call ends. Heavy CPU, memory or disk work (long analyses,
-    scans of large folders, model or dataset downloads, mass deletes, loading a model) runs where the site notes say (a
-    compute node or the GPU server), not on the machine you run on: it is shared, and each user's memory there may be
-    capped. Stop a process by its exact pid, never by pattern (`pkill -f`, `killall`).
+    whole test suites, parallel tests or builds, scans of large folders, model or dataset downloads, mass deletes, loading a model) runs where the site notes say (a
+    compute node or the GPU server; a `- CPU jobs:` line in process/sites.md says how), not on the machine you run on: it
+    is shared, each user's cores and memory there may be capped, and on a login node only serial checks of about 10 s run. Stop a process by its exact pid, never by pattern (`pkill -f`, `killall`).
 16. **Clean up before you end** (every call, whatever its status): delete what you created that nothing will read
     again: temporary files and folders, caches and environments you made for this call, scratch outputs, smoke
     leftovers the report does not cite, copies of code or data on other servers, downloaded files only this call used,

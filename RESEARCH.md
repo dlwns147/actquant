@@ -4,15 +4,15 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best vs reference: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH p12 dev: 9.09 MB head +3.7+-1.2; 7 MB group +16..+19), credited to the allocator; joint KV+state DP ties incumbents. Cycles completed: 0. Closed since the last strategy review: 2 (lup1, fpt1; review DEC-1219-b of 12-19).
-- Cycle (state, G-80, G-90): theory = none alive (fpt1 known: no per-head cost without a validated transition kernel); lead = with K3 on, state damage in layers 0-11 shrinks to 0.15-0.30 (E-0128 p73); method = none; strongest baseline = GGA Eq. 8 + same DP (0.638 on the 210 locked 7 MB pairs; also whole-trace NLL); prediction = none frozen; last result = E-0153 p5 (below); missing link = an imported model whose equal-byte choice reverses Eq. 8 on the native path above replay noise.
+- Cycle (state, G-80, G-90): theory = ops1 (price at the live K3 operating point; author running); basis = with K3 on, state damage in layers 0-11 shrinks to 0.15-0.30 (E-0128 p73); method = none; strongest baseline = GGA Eq. 8 + same DP (0.638 on the 210 locked 7 MB pairs; also whole-trace NLL); prediction = none frozen; last result = E-0153 p5 (below); missing link = an imported model whose equal-byte choice reverses Eq. 8 on the native path above replay noise.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).
-- Running: decision review process/decisions_calls/1219-after-fpt1 (Codex, blind; PI choice in .pi.md: whole-plan replay of the 21 plans on 24 long non-benchmark traces, never run though E-0153 p1 named it). fpt1 ended `known`, no design.
+- Running: (1) E-0155 p1 (executor; gs15, <= 4 GPU-h, eta about 04:00): whole-plan replay of the 21 locked plans on 24 long non-benchmark traces, K3 on and off; tells whether forced-token replay carries the order Eq. 8 misses. (2) derivation ops1 (Codex): price of a state width change when K3 error is already present (masking, noisy channels) -> proof review. DEC-1219-c.
 - E-0153 p5: the 7 MB accuracy gap is a cap-hit gap; capped traces that had already stated the right answer carry 48 % [32, 62] of it (boxed only 7 %). A text category, not a cause: drift to other histories gives the same share (Codex reading).
 - E-0154: live readout cost C_w 0.681 vs Eq. 8 0.638, +0.043 [-0.070, +0.126]: unresolved, ended, no variant; dominant tokens are not the reason (p2).
-- Closed 12-18/19: irl1, layer epidemic, K1 stop risk (parked), xr3j K2 / K3, lup1 (coherent lost updates are already inside C_w).
+- Closed 12-18/19: irl1, layer epidemic, K1 stop risk (parked), xr3j K2 / K3, lup1 (already inside C_w), fpt1 (known).
 - Method in use: state = DP over GGA's 2K Eq. 8, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3.
 - Reply owed: none.
-- Next: fpt1 result as in Running. KV second: no test ready (needs a term a gradient cannot express, on exchanges where uniform is not the trivial winner).
+- Next: p1 result -> Codex reading; ops1 -> review, then its price against Eq. 8, Eq. 8 at K3 and the replay. KV second: no test ready (needs a term a gradient cannot express).
 - Archive limit: 21 plans confirm only a near-perfect score (>= 0.91).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d, a PI decision after user concern G-52, not a user rejection), KV-first while state open (G-81), JSD as the required score (G-87).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.

@@ -1480,11 +1480,20 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   - a `NEW SITE` line -> write this machine's block in process/sites.md from the values it found (KIT_SITE or the host
     name as the first name; a container: add its id or set KIT_SITE, and its create line ("Containers" in Setup);
     `- Download:` how models and datasets are fetched here: on a login node with a per-user memory cap, a CPU Slurm
-    job, never the login node), its `## <site>` section in site_notes.md (our GPUs here, scratch disks, what must not
+    job, never the login node), `- CPU jobs:` how CPU work is submitted there (partition, QOS), its `## <site>` section in site_notes.md (our GPUs here, scratch disks, what must not
     be written to a shared network disk), and process/site_status.<site>.sh when runs here need a probe;
   - `pip install -r <template clone>/requirements.txt`; commit; then continue Now;
   - `away` wakes name runs and calls of the old machine: bring each one's end line and results over as Now says, then
     `--ok` it.
+- **A login node is for editing, submitting and watching**: there only serial checks that end within about 10 s. Whole
+  test suites, parallel work, builds, preprocessing and analyses over many files or outputs go to a CPU job
+  (`- CPU jobs:` in process/sites.md); the guard refuses parallel tests and builds there. Other servers follow their
+  site notes.
+- **A login node stalls or refuses the user**: every 15 min scripts/wake.py records this user's load in
+  ~/.cache/rloop/node/<host>.jsonl (7 days; no session prints it). Read it only then, to see which limit was reached
+  (`cpu.stat` throttled, `memory.events` high / max) and what piled up (`kinds`: count, age, memory). Ending editor
+  servers or shells the kit did not start is the user's: name them with pids and wait for the word (closing the editor
+  on the user's computer does not end them: 12-18, servers of 12-14 still ran a day after their last window closed).
 - watch.py judges only this machine's pids and Slurm jobs (`pid@host` lines, jobs' `host`); another machine's, and
   Slurm when it is not reachable here, wake as `away` lines; one with an unchanged message wakes again only after 2 h
   (it rides along with other wakes meanwhile). Codex / Claude session ids (`cxr`, `clr`) do not resume on

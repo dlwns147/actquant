@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-19 00:45 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-19 01:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 154 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 3 · measured GPU-h 767.7 · claims 179 · graveyard 178 · open decisions 72
+Experiments 155 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 3 · measured GPU-h 767.7 · claims 180 · graveyard 179 · open decisions 72
 
 ## Decisions (newest first)
 
@@ -135,6 +135,7 @@ Experiments 154 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0155](experiments/E-0155/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0154](experiments/E-0154/) |  |  |  | – | – | done | – | – | 53 |
 | [E-0153](experiments/E-0153/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0152](experiments/E-0152/) |  |  |  | – | – | done | – | – | 0 |
@@ -277,7 +278,7 @@ Experiments 154 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 | C-0026 | hypothesis | parked | incremental | The TREC coarse gain arises from question-dependent log-odds changes that preserve within-pair ordering (neit… |
 | C-0025 | hypothesis | parked | incremental | Compression allocation improves within-pair question ordering (class discrimination) on TREC coarse relative … |
 
-Graveyard entries with a revive condition (check whether it is now met): G-0149 (A metric or method thread needs to know whether compressed configurations beat …); G-0150 (The E-0014 audit passes (then mark C-0047 refuted per the locked rule), or an A…); G-0151 (A measurement at the benchmark context length (16K tokens) or at scored benchma…); G-0153 (A different, fully specified knapsack-independent generator (not the uniform pe…); G-0155 (Reopen the conclusion about the original locked choices only if an audited corr…); G-0157 (A different frozen boundary set, or a new run with longer response caps, gives …); G-0158 (A measurement at long decode horizons (queries at least 1,000 tokens past the p…); G-0160 (A prospective equal-cost selection trial design exists in which the co-attentio…); G-0161 (A design that fixes per-head output-projection alignment and varies only attent…); G-0162 (A new or planned search method adds per-head value-cache options (for example t…); G-0163 (the analysis shows the kill row misread the result); G-0164 (>= 10% excess wrong-record rate in some state-bit / length / record-count regim…); G-0165 (a direction-preserving allocation that matches GGA's byte budget AND its per-he…); G-0166 (a dependency score that changes the locked pick (different arch hash) at a cap …); G-0167 (a targeted key component (any subspace) that alone recovers >=0.5 of copy diver…); G-0168 (a regime (allocation / layer class, e.g. layer-23-like groups where weights 0.6…); G-0169 (a state codec that keeps answers well-formed (>= 90% parsable) at <= 4 bits and…); G-0170 (a free-running (not fixed-text) effect of early KV writes isolated from text at…); G-0171 (a score that predicts termination (capped vs finished) per allocation, or a tie…); G-0172 (a ring restricted to fast-decay heads (a < 0.9) with bytes moved from slow head…)
+Graveyard entries with a revive condition (check whether it is now met): G-0150 (The E-0014 audit passes (then mark C-0047 refuted per the locked rule), or an A…); G-0151 (A measurement at the benchmark context length (16K tokens) or at scored benchma…); G-0153 (A different, fully specified knapsack-independent generator (not the uniform pe…); G-0155 (Reopen the conclusion about the original locked choices only if an audited corr…); G-0157 (A different frozen boundary set, or a new run with longer response caps, gives …); G-0158 (A measurement at long decode horizons (queries at least 1,000 tokens past the p…); G-0160 (A prospective equal-cost selection trial design exists in which the co-attentio…); G-0161 (A design that fixes per-head output-projection alignment and varies only attent…); G-0162 (A new or planned search method adds per-head value-cache options (for example t…); G-0163 (the analysis shows the kill row misread the result); G-0164 (>= 10% excess wrong-record rate in some state-bit / length / record-count regim…); G-0165 (a direction-preserving allocation that matches GGA's byte budget AND its per-he…); G-0166 (a dependency score that changes the locked pick (different arch hash) at a cap …); G-0167 (a targeted key component (any subspace) that alone recovers >=0.5 of copy diver…); G-0168 (a regime (allocation / layer class, e.g. layer-23-like groups where weights 0.6…); G-0169 (a state codec that keeps answers well-formed (>= 90% parsable) at <= 4 bits and…); G-0170 (a free-running (not fixed-text) effect of early KV writes isolated from text at…); G-0171 (a score that predicts termination (capped vs finished) per allocation, or a tie…); G-0172 (a ring restricted to fast-decay heads (a < 0.9) with bytes moved from slow head…); G-0179 (a frozen per-head forecast that disagrees with both Eq. 8 and C_w on a feasible…)
 
 ## Claims
 
@@ -293,7 +294,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0149 
 
 **parked** (64): C-0071 Competitor projection merely tracks total error; C-0072 Energy orderings disagree across spaces; C-0098 Redundant evidence and allocation ranking; C-0099 Second copy reverses allocation ranking; C-0100 Redundancy rescues all allocations equally; C-0101 Apparent redundancy gain is nearest-copy recency; C-0103 Low-bit weight base floors UUID retrieval; C-0111 Check answer completion before cap hits; C-0120 Feasible allocation coverage improves batch yield; C-0123 Pruning deletes rotated K-quantization noise; C-0136 Shared value errors and allocation ranking; C-0141 Joint value screen beats independent-head screen; C-0147 Quantization as accidental contextual calibration on class-decision t…; C-0149 Hybrid wrong records come from GDN key producers, not stored K; C-0150 Hybrid retrieval under weight rounding is bought by the pre-attention…; C-0152 KV2 reasoning collapse is a softmax Jensen bias, removable at zero by…; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…; C-0156 Stopping-decision sensitivity prices hybrid W/KV/state components bet…; C-0157 Low-bit state damage to hybrid reasoning sits in short-time-constant …; C-0158 Loss-weighted second-order state-error model (cross-time covariance, …; C-0159 Progressive KV precision protects long reasoning through the written …; C-0178 State widths priced by loss of history-dependent stopping (balanced m…; C-0179 State widths priced by recall information lost against the memory's o…
 
-**killed** (8): C-0038 Small pool plus noise hides winners; C-0039 Error projected onto answer-discriminating directions; C-0096 Task-specific allocation gains transfer; C-0124 Transferred query moments beat prompt-tail mask; C-0135 Compound byte-balanced compression exchanges; C-0160 KV2 damage in a hybrid is inherited through written history, relayed …; C-0166 Post-conversion write-vs-refinement exchange at 96 MB: a shared alloc…; C-0167 At 7 MB GDN state, a fixed key basis plus a short ring of recent off-…
+**killed** (9): C-0038 Small pool plus noise hides winners; C-0039 Error projected onto answer-discriminating directions; C-0096 Task-specific allocation gains transfer; C-0124 Transferred query moments beat prompt-tail mask; C-0135 Compound byte-balanced compression exchanges; C-0160 KV2 damage in a hybrid is inherited through written history, relayed …; C-0166 Post-conversion write-vs-refinement exchange at 96 MB: a shared alloc…; C-0167 At 7 MB GDN state, a fixed key basis plus a short ring of recent off-…; C-0180 Coherent rounding loss on the deployed write path orders equal-byte s…
 
 **provisional** (1): C-0165 On hybrid Qwen3.5-4B W4 at 144.83 MB with fp32 state, a calibrated ev…
 
@@ -315,7 +316,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0149 
 - Failures to avoid (measured or proved here): reduces to clamped replay or a weighted readout MSE (rwe1, irl1); a target that is a convention (irl1); a spectral threshold on forced text, where transmission between layers is triangular; needs occupancy or branch values only answers can give (cst1, vsp1); independent-injection error (exact replay is 130-270x smaller); local additive prices that keep Eq. 8's choice (srp1, drr1, tvs1).
 - Measured baseline: DP over GGA 2K Eq. 8, Spearman 0.638 on 210 locked 7 MB pairs (E-0153 p4), 0.90 over a broad plan range; KV: K3V3 uniform beats K4V2 odd layers on one document (E-0151 p1).
 - Families: (a) gradient-weighted allocation (GGA+PW arXiv:2610.39931 Eq. 8; KV: MultiAlloc 2610.18642, PM-KVQ 2505.18610); (b) lifetime / observability readout error (STEPQuant 2609.38169, Gramian 2609.30950, window-corrected 2612.12939); (c) query-weighted KV error (DEFECT 2612.22714, AATC 2608.14191).
-- Constraints (user): no stride 1; no 2-bit-base costs; no head groups in state costs; no eviction; benchmark-free cost, accuracy the verdict; not a gradient cost under a new name; codec and bytes fixed.) | [1 gaps](scouts/261218-2353-xr3j/codex.md) (bridge 1) | [2 gaps](scouts/261218-2353-xr3j/claude.md) (bridge 2) | – | – | 0 |
+- Constraints (user): no stride 1; no 2-bit-base costs; no head groups in state costs; no eviction; benchmark-free cost, accuracy the verdict; not a gradient cost under a new name; codec and bytes fixed.) | [1 gaps](scouts/261218-2353-xr3j/codex.md) (bridge 1) | [2 gaps](scouts/261218-2353-xr3j/claude.md) (bridge 2) | [claude](scouts/261218-2353-xr3j/gate_claude.md): 0 / 0 / 0 / 3<br>[codex](scouts/261218-2353-xr3j/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 2; codex: ; split 0 | 0 |
 | 261218-2325-req-GKfT | [1 gaps](scouts/261218-2325-req-GKfT/codex.md) (bridge 1) | – | [claude](scouts/261218-2325-req-GKfT/gate_claude.md): 0 / 0 / 2 / 1<br>[codex](scouts/261218-2325-req-GKfT/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 2, incremental 1; codex: ; split 0 | 0 |
 | 261218-0218-V35K (codex=literature claude=observations | areas: - Areas (slice keys): recurrent state; gated deltanet; linear attention; kv cache quantization; error propagation
 - Topics (Codex own choice, 1218-next-axis): resume the STATE model first from the K3 code-flip fact: derive the conditions under which
@@ -501,14 +502,15 @@ Observations to explain: E-0108 by memory budget (process/observations.md 12-13)
 - A3 Layer-wise mixed precision for recurrent state and KV — GGA's gradient-aware head allocation, KVTuner / MultiAlloc-style layer search (frontier Dense #2): sensitivity metrics that predict long-generation (non-termination) damage, not short-context loss.
 - A4 Memory accounting for the comparison — per-sequence peak vs aggregate memory in continuous batching (throughput at equal GPU memory): which accounting a deployment decision needs (pi-lenswitch gate objection: per-sequence peak makes early state compression worthless).) | [1 gaps](scouts/261213-0356-joint-search/codex.md) | [2 gaps](scouts/261213-0356-joint-search/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261213-0356-joint-search/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-0356-joint-search/gate_codex.md): 0 / 0 / 0 / 0 | claude: strong 1, incremental 1; codex: ; split 0 | 0 |
 
-Last 30 batches: 53 gate verdicts, 0 PASS, 0 candidates the two gates split on, 1 adopted.
+Last 30 batches: 56 gate verdicts, 0 PASS, 0 candidates the two gates split on, 1 adopted.
 
-Adopted claims by gate class: moderate 7, incremental 15, superficial 6
+Adopted claims by gate class: moderate 8, incremental 15, superficial 6
 
 ## All experiments
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0155](experiments/E-0155/) |  | – | – | – | 0.00 |
 | [E-0154](experiments/E-0154/) |  | – | – | – | 5.08 |
 | [E-0153](experiments/E-0153/) |  | – | – | – | 0.00 |
 | [E-0152](experiments/E-0152/) |  | – | – | – | 0.00 |
@@ -666,6 +668,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 ## Graveyard (newest first)
 
+- G-0179 lup1: coherent lost-update price for state widths — known: cross-write products are already inside C_w on the live trajectory (0.681 vs Eq. 8 0.638, unresolved)
 - G-0178 ksm1: KV precision cost from signed task margins under exact attention reweighting — proof review_1 known: Theorems 1-4 valid, but decision content restates E-0108 saturation and the pOCl gates; mixed-pla…
 - G-0177 tvs1: first-order (TV) state allocation objective vs squared Eq. 8 — E-0147 p1 A5 flatness rejected 3/4 cells (scalar proxy) but p2 equal-byte L12 h6 2<->3 exchange: paired post-sampler TV…
 - G-0176 kmd1: state error priced through KV codec group metadata (step/offset) at K3 — proof review_1 known: first-order signed metadata term vanishes under unique extrema (s->0); decision content already i…
@@ -715,4 +718,3 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 - G-0132 Additivity regime at length — Significant positive J gaps at 16/64/128K occurred in 8/5/6 Qwen3 budgets and 8/4/5 Llama budgets. Registered growth pr…
 - G-0131 H1 group-only swaps and H19–H23 reach/split controls — H1 group-size correlations −.21 Qwen3 and +.26 Llama. Group-only swaps nonsignificant. Three configs chosen for proximi…
 - G-0130 Qwen3 4.953 swaps, Llama K-cache/MLP-depth swaps, Llama code factorial, Qwen3 projection/depth swaps — Llama 4.527 code gap +9.53, MLP main effect +8.51 [6.96,10.15]. Qwen3 5.762 whole MLP +4.05 [1.60,6.68] on ICL/single-d…
-- G-0129 Part swaps, allocation-matched configs, placement swaps and attention-amount checks — Nov 4 whole-part result was classified as interaction. Nov 6 matching did not carry the 64K result. Attention placement…

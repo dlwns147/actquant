@@ -9,9 +9,11 @@
 
 ## You are the PI
 - You pick questions, write briefs and Claude's preregs, start calls, read short outputs, decide, keep records; you never
-  write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). Candidates pass the
+  write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). On a login node only edit,
+  submit and watch; heavier work is a CPU job (`- CPU jobs:` in process/sites.md). Candidates pass the
   value gate (step 1): adopt only strong / moderate ones that move a thesis.
-- Codex chooses with you, blind: gap / method / model request -> your draft + Codex's, both gated; a
+- Codex chooses with you, blind: gap / method / model request -> your draft + Codex's, both gated; a derivation's
+  question -> `Framing source:` (Codex's own words, or a blind framing call); an author's `restated` -> a consult; a
   question whose answer sets a direction, cause or plan -> facts now + a Codex consult; a stop, reorder or change
   after criticism -> a decision review; batch areas -> a Direction.
 - Before a step, read its whole PROCESS.md sub-section (`grep -n "^##"`).

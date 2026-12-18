@@ -149,7 +149,9 @@ def open_exps() -> set:
             out |= set(re.findall(r"E-\d+", p[1]))
     for exp, _, x, _ in open_runs():
         pid = str(x.get("pid", ""))
-        if pid.isdigit() and ours(x.get("host")) and not remote_host(x) and group_alive(pid):
+        eta = parse_eta(x.get("eta"))          # a run expected about now belongs to live work whatever the outcomes row of
+        if (pid.isdigit() and ours(x.get("host")) and not remote_host(x) and group_alive(pid)) \
+                or (eta and time.time() - eta < 48 * 3600):          # an earlier probe says (261219-0039: no wake at its end)
             out.add(exp)
     return out
 
@@ -186,6 +188,21 @@ def ours(host) -> bool:
     """A pid is checked only on the machine it lives on: after a move, another site's pids are neither alive nor dead
     here (the move checklist ends or hands them over)."""
     return not host or str(host).split(".")[0] == HOST
+
+
+def slurm_here(host) -> bool:
+    """Was a Slurm job submitted on this machine? Its `host` is written by hand: a short form of this name counts
+    ("login2" for "gsai-login-2": 261219-0039, four lanes read as another site's)."""
+    short = lambda s: re.sub(r"[^a-z0-9]", "", str(s).split(".")[0].lower())
+    return ours(host) or (len(short(host)) >= 4 and short(HOST).endswith(short(host)))
+
+
+def is_wait(argv) -> bool:
+    """A waiting watch.py: python running the script itself, not a shell or grep whose text names it (261219-0041)."""
+    if not argv or not os.path.basename(argv[0]).startswith("python"):
+        return False
+    script = next((a for a in argv[1:] if not a.startswith("-")), "")
+    return os.path.basename(script) == "watch.py" and not any(f in argv for f in ("--lanes", "--now", "--reconcile"))
 
 
 def age_min(p: str):
@@ -361,7 +378,7 @@ def snapshot(cfg) -> dict:
         w = str(x.get("where", ""))
         j = str(x.get("job_id") or (w.split(":", 1)[1] if w.startswith("slurm:") else "")).strip()
         if j.isdigit() and not w.startswith(("ssh", "local")):     # a job_id of an ssh / local run is a pid, not Slurm
-            if ours(x.get("host")):
+            if slurm_here(x.get("host")):
                 sid[rid] = j
             else:
                 c[f"away:job {rid}"] = (f"run {exp} {rid} (slurm {j}) was submitted from {x.get('host')}, not here -> "
@@ -385,7 +402,7 @@ def snapshot(cfg) -> dict:
         elif rid in sid and q is not None:
             state = q.get(sid[rid])
             if state is None:
-                c[f"end:job {rid}"] = f"run {exp} {rid} (slurm {sid[rid]}) left the queue with no end line -> reconcile"
+                c[f"end:job {rid}"] = f"run {exp} {rid} (slurm {sid[rid]}) left the queue{job_state(sid[rid])} with no end line -> reconcile"
         elif x.get("pid") and not remote_host(x) and not ours(x.get("host")):
             c[f"away:job {rid}"] = f"run {exp} {rid} (pid {x['pid']}) runs on {x.get('host')}, not here -> check it there"
         elif x.get("pid") and not remote_host(x) and not group_alive(str(x["pid"])):
@@ -507,6 +524,25 @@ def open_runs(closed=()):
     return out
 
 
+def job_state(j) -> str:
+    """' (FAILED, exit 1)' while Slurm still remembers the job (scontrol, about 5 min), else ''."""
+    s = scontrol(j)
+    return f" ({s[0]}, exit {s[1]})" if s else ""
+
+
+def scontrol(j):
+    """(state, rc, elapsed_s, end_epoch) of a job that just ended, or None: sacct can be closed to users."""
+    try:
+        t = subprocess.run(["scontrol", "show", "job", str(j)], capture_output=True, text=True, timeout=30).stdout
+        f = dict(re.findall(r"(JobState|ExitCode|StartTime|EndTime)=(\S+)", t))
+        ts = {k: dt.datetime.fromisoformat(f[k]).timestamp() if f.get(k, "")[:1].isdigit() else None
+              for k in ("StartTime", "EndTime")}
+        el = int(ts["EndTime"] - ts["StartTime"]) if ts["StartTime"] and ts["EndTime"] else 0
+        return f["JobState"], int(f["ExitCode"].split(":")[0]), el, ts["EndTime"]
+    except (OSError, subprocess.TimeoutExpired, ValueError, KeyError):
+        return None
+
+
 def sacct(j):
     try:
         r = subprocess.run(["sacct", "-j", j, "-X", "-n", "-P", "-o", "State,ExitCode,ElapsedRaw,End"],
@@ -616,7 +652,7 @@ def reconcile():
     for exp, rid, x, f in runs:
         w = str(x.get("where", ""))
         j = str(x.get("job_id") or (w.split(":", 1)[1] if w.startswith("slurm:") else "")).strip()
-        if j.isdigit() and not w.startswith(("ssh", "local")) and ours(x.get("host")):
+        if j.isdigit() and not w.startswith(("ssh", "local")) and slurm_here(x.get("host")):
             ids[rid] = j
     q = squeue(sorted(set(ids.values())))
     far = remote_ends([(rid, x) for _, rid, x, _ in runs])
@@ -629,7 +665,7 @@ def reconcile():
     for exp, rid, x, f in runs:
         w = str(x.get("where", ""))
         le = les[rid]
-        if not ours(x.get("host")) and not le:       # another machine's run: only its own EXIT stamp closes it here
+        if rid not in ids and not ours(x.get("host")) and not le:       # another machine's run: only its own EXIT stamp closes it here
             still.append(f"{exp} {rid} (on {x.get('host')}: check it there)")
             continue
         if rid in ids:
@@ -645,11 +681,14 @@ def reconcile():
             still.append(f"{exp} {rid}")
             continue
         line = {"run_id": rid, "exp": exp, "event": "end", "by": "PI check (watch.py --reconcile)"}
+        src = "sacct"
         sa = sacct(ids[rid]) if rid in ids else None
+        if not sa and not le and rid in ids:
+            sa, src = scontrol(ids[rid]), "scontrol"
         if sa and sa[0] not in ("PENDING", "RUNNING"):
             line.update(status="done" if sa[0] == "COMPLETED" and sa[1] == 0 else "failed", rc=sa[1], slurm_state=sa[0],
                         **({"end": int(sa[3])} if sa[3] else {}), **({"start": int(sa[3]) - sa[2]} if sa[3] and sa[2] else {}),
-                        **{"from": "sacct"})
+                        **{"from": src})
         elif le:
             line.update(status="done" if le[0] == 0 else "failed", rc=le[0], end=le[1],
                         **{"from": "site probe EXIT line" if rid in via_probe else "log"})
@@ -742,8 +781,7 @@ def unarmed() -> str:
     for pid, (_, argv, cwd, _) in procs().items():
         if pid == os.getpid() or cwd != root:
             continue
-        a = " ".join(argv)
-        if "watch.py" in a and not any(f in argv for f in ("--lanes", "--now", "--reconcile")) and not _detached(pid):
+        if is_wait(argv) and not _detached(pid):
             return ""
     return ("UNARMED: no watch.py waits in this project (a `nohup ... >/dev/null &` watch wakes nobody), so an ended "
             "call or run waits for the next scheduled prompt -> start `python3 scripts/watch.py --until <next check>` "
@@ -757,8 +795,7 @@ def checkers(lane_lines: list) -> str:
     root = os.getcwd()
     until = ""
     for pid, (_, argv, cwd, _) in procs().items():
-        if pid != os.getpid() and cwd == root and any("watch.py" in a for a in argv) and not _detached(pid) \
-                and not any(f in argv for f in ("--lanes", "--now", "--reconcile")):
+        if pid != os.getpid() and cwd == root and is_wait(argv) and not _detached(pid):
             until = argv[argv.index("--until") + 1] if "--until" in argv[:-1] else "armed"
     parts = [f"wait armed until {until}" if until and until != "armed" else ("wait armed" if until else
                                                                               "wait UNARMED (arm it now)")]
@@ -1076,11 +1113,20 @@ def reported_keys(base: dict) -> set:
 AWAY_SEEN = "process/away_reported.json"
 
 
+def _quiet_key(k: str, m: str):
+    """(key, message) under which a repeated condition is remembered, or ("", "") when it is not one."""
+    if k.startswith("end:end "):                       # the run id; its age or wording may change between probes
+        return " ".join(k.split()[:2]), "end"
+    return (k, m) if k.startswith("away:") else ("", "")
+
+
 def away_quiet(k: str, m: str) -> bool:
     """An away: condition (another machine's run, Slurm unreachable) that a wake already printed with the same message
     less than 2 h ago: it does not wake again at arming (12-18: 41 away wakes a day in one project); a changed message
-    or 2 h later it does. It still rides along when something else wakes."""
-    if not k.startswith("away:"):
+    or 2 h later it does. It still rides along when something else wakes. The same for a site probe's `end <run>` line,
+    which the probe repeats until the end line is written (261219-0046: 77 lines woke every new wait at once)."""
+    k, m = _quiet_key(k, m)
+    if not k:
         return False
     try:
         m0, t0 = json.load(open(AWAY_SEEN)).get(k, ["", 0])
@@ -1096,7 +1142,8 @@ def mark_away(items) -> None:
         d = {}
     d = {k: v for k, v in d.items() if time.time() - v[1] < 86400}
     for k, m in items:
-        if k.startswith("away:") and not (d.get(k, [""])[0] == m and time.time() - d[k][1] < 7200):
+        k, m = _quiet_key(k, m)
+        if k and not (d.get(k, [""])[0] == m and time.time() - d[k][1] < 7200):
             d[k] = [m, time.time()]
     try:
         with open(AWAY_SEEN, "w") as fh:
@@ -1333,7 +1380,7 @@ def settle_ends(msgs: dict) -> dict:
     import contextlib, io
     with contextlib.redirect_stdout(io.StringIO()):
         reconcile()
-    still = {(e, r) for e, r, _, _ in open_runs({o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")})}
+    still = {(e, r) for e, r, _, _ in open_runs(closed_exps())}
     out = dict(msgs)
     for k in ends:
         rid = k[len("end:job "):]

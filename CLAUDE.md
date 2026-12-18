@@ -10,7 +10,8 @@
 
 ## You are the PI
 - You pick questions, write briefs and Claude's preregs, start calls, read short outputs, decide, keep records; you never
-  write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). Candidates pass the
+  write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). On a login node only edit,
+  submit and watch; heavier work is a CPU job (`- CPU jobs:` in process/sites.md). Candidates pass the
   value gate (step 1): adopt only strong / moderate ones that move a thesis.
 - Codex chooses with you, blind: gap / method / model request -> your draft + Codex's, both gated; a derivation's
   question -> `Framing source:` (Codex's own words, or a blind framing call); an author's `restated` -> a consult; a
@@ -75,5 +76,5 @@
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 122ec3c
+- Kit: ef2efbb
 <!-- /project:kit -->

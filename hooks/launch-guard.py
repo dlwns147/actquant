@@ -11,7 +11,9 @@ and pass. Not retroactive: an experiment locked before LAUNCH_GUARD_SINCE whose 
 launched; this is a retry) passes.
 In a project folder it also refuses killing by pattern (`pkill -f`, `killall`): the exact pid only; and a model /
 dataset download (`hf download`, snapshot_download) on a machine with no GPU and a capped user memory, unless it
-runs through srun / sbatch / ssh (12-14).
+runs through srun / sbatch / ssh (12-14). On the same kind of machine it refuses parallel tests and builds
+(`pytest -n 4`, several pytest in the background, `make -j`, `xargs -P`) outside a Slurm job (12-19: every user's
+processes share 5 cores there).
 Anywhere on the machine it refuses starting a top-model call (Opus, Fable, Mythos, gpt-6.3-astra, or no model named)
 above effort medium (`--effort high|xhigh|max`, `model_reasoning_effort=...`, an effort env variable) (user 12-15).
 In a project folder it refuses `nohup` and a background `&` (unless the command `wait`s or uses setsid): such a job
@@ -39,6 +41,12 @@ ARG = re.compile(r"(?<=\s)(?:'[^']*'|\"(?:[^\"\\]|\\.)*\")")
 BGJOB = re.compile(r"(?<![&>|<])&(?![&>])")
 NOHUP = re.compile(r"(?:^|[;&|(`\s])nohup\s")
 KILL = re.compile(r"(?:^|[;&|(`\s])(?:pkill\s+(?:[^;&|]*\s)?-\w*f|killall\s)")
+
+
+PARALLEL = re.compile(r"\bpytest\b[^;&|\n]*\s(?:-n|--numprocesses)[=\s]*(?:auto|logical|[2-9]|1\d)"
+                      r"|(?:^|[;&|(\s])(?:make|cmake\s+--build|ctest)\b[^;&|\n]*\s(?:-j|--jobs|--parallel)(?!\s*=?\s*1(?:\s|$))"
+                      r"|(?:^|[;&|(\s])xargs\b[^;&|\n]*\s(?:-P|--max-procs)[=\s]*(?:0|[2-9]|1\d)")
+PYTEST = re.compile(r"(?:^|[;&|(\s])(?:python3?\s+-m\s+)?pytest\s")
 
 
 def deny(why: str) -> None:
@@ -86,19 +94,25 @@ def check(exp: Path) -> str:
     return ""
 
 
-def download_here(root: Path) -> str:
-    """A model / dataset download on a machine with no GPU whose user memory is capped (a login node) is refused."""
-    if os.path.exists("/dev/nvidia0"):
-        return ""
+def capped_mb() -> int:
+    """This user's memory cap in MB on a machine with no GPU (a login node), 0 anywhere else or inside a Slurm job."""
+    if os.path.exists("/dev/nvidia0") or os.environ.get("SLURM_JOB_ID"):
+        return 0
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
     try:
         from slots import user_mem
         um = user_mem()
     except Exception:
+        return 0
+    return um[1] if um and um[1] < 64 * 1024 else 0
+
+
+def download_here(root: Path) -> str:
+    """A model / dataset download on a login node is refused."""
+    um = (0, capped_mb())
+    if not um[1]:
         return ""
-    if not um or um[1] >= 64 * 1024:
-        return ""
-    how = site_download(root)
+    how = site_line(root, r"Download|Model / dataset fetch")
     return (f"Download refused here (kit guard): this machine has no GPU and caps your user at {um[1] // 1024} GB for "
             "every process, editor windows included (12-14: three parallel model downloads on the login node filled it; "
             "the node stalled and every editor connection dropped). "
@@ -108,8 +122,8 @@ def download_here(root: Path) -> str:
                "assets folder; a GPU job that needs the files waits on it with --dependency=afterok) and use it."))
 
 
-def site_download(root: Path) -> str:
-    """This machine's `- Download:` line (with its continuation lines) in the project's process/sites.md, or ""."""
+def site_line(root: Path, key: str) -> str:
+    """This machine's `- <key>:` line (with its continuation lines) in the project's process/sites.md, or ""."""
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
     try:
         import sites
@@ -123,7 +137,7 @@ def site_download(root: Path) -> str:
             out.append(ln.strip())
         elif out:
             break
-        elif re.match(r"^\s*-\s*(Download|Model / dataset fetch)\s*:", ln, re.I):
+        elif re.match(rf"^\s*-\s*(?:{key})\s*:", ln, re.I):
             out.append(ln.split(":", 1)[1].strip())
     return " ".join(out)
 
@@ -155,6 +169,14 @@ def main() -> None:
         why = download_here(project_root(cwd))
         if why:
             deny(why)
+    many = PARALLEL.search(bare) or (PYTEST.search(bare) and BGJOB.search(bare))
+    here = project_root(cwd) or next((p for p in [cwd, *cwd.parents][:4] if (p / "UPGRADING.md").exists()), None)
+    if many and here and not ELSEWHERE.search(cmd) and capped_mb():
+        how = site_line(here, "CPU jobs")
+        deny("Parallel tests / builds are refused on this login node (kit guard): all of your processes here share a "
+             "few cores and a capped memory, editor windows included. Run it as a CPU job"
+             + (f": {how}" if how else " (sbatch / srun on a CPU partition; add how as a `- CPU jobs:` line to this "
+                "machine's block in process/sites.md)") + ", or run the one test you need, serially.")
     if "launch.sh" not in cmd:
         return
     cmd = HEREDOC.sub("", cmd)                          # text written into a file or issue body is not a command

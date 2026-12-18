@@ -12,6 +12,10 @@ Projects register themselves: the user-level hook (hooks/kit-hook.sh) appends "<
   - no wake turn of it still runs; kit.json does not say "wake": false.
 It then starts `claude -p --continue <PROMPT>` in the session folder (detached, log in ~/.cache/rloop/wake/), so the
 turn has the PI's context. The turn does the hourly check and ends; the next tick comes from cron.
+
+Every tick also appends one line on this user's load here to ~/.cache/rloop/node/<host>.jsonl (7 days kept): CPU,
+memory, limits reached, processes by kind with their age. Nothing prints it; it is read when a login node stalls or
+refuses the user (12-18: 155 old processes were ended by the admin and no record said which limit had been reached).
 """
 from __future__ import annotations
 
@@ -128,6 +132,11 @@ def state(root, cwd, ps, idle):
 
 
 def tick(idle: int, dry: bool) -> int:
+    if not dry:
+        try:
+            node_log()
+        except Exception as e:                         # noqa: BLE001  the record never stops a wake
+            print(f"node log failed: {e}")
     ps = cwds()
     for root, cwd in roots().items():
         s = state(root, cwd, ps, idle)
@@ -149,6 +158,68 @@ def tick(idle: int, dry: bool) -> int:
         (DIR / f"{slug(root)}.pid").write_text(f"{p.pid}\n")
         print(f"{root}: woke (pid {p.pid})")
     return 0
+
+
+def kind(argv) -> str:
+    s, b = " ".join(argv), os.path.basename(argv[0].split(":")[0]) if argv else ""   # "ssh: <socket> [mux]"
+    if "-server/extensions/" in s:                      # an editor's remote extension (a chat window, its helper)
+        return "editor extension"
+    if re.search(r"/\.[\w-]*-server/", s):
+        return "editor server"
+    if b.startswith("claude") and ("-p" in argv or "--print" in argv) or ("codex" in s and "exec" in argv):
+        return "model call"
+    if b in ("bash", "sh", "sleep") and len(argv) <= 2:
+        return "bare shell"
+    return b.lstrip("-")[:20] or "?"
+
+
+def node_log(keep_days: int = 7) -> None:
+    """One line of this user's load on this machine, from /proc and the user's cgroup. Records only."""
+    uid, page, tck = os.getuid(), os.sysconf("SC_PAGE_SIZE"), os.sysconf("SC_CLK_TCK")
+    up = float(open("/proc/uptime").read().split()[0])
+    kinds: dict = {}
+    for d in glob.glob("/proc/[0-9]*"):
+        try:
+            if os.stat(d).st_uid != uid:
+                continue
+            argv = open(d + "/cmdline", "rb").read().decode(errors="replace").split("\0")[:-1]
+            st = open(d + "/stat").read().rsplit(")", 1)[1].split()
+            rss = int(open(d + "/statm").read().split()[1]) * page
+        except (OSError, ValueError, IndexError):
+            continue
+        k = kinds.setdefault(kind(argv), {"n": 0, "orphans": 0, "rss_mb": 0, "cpu_min": 0, "oldest_h": 0})
+        k["n"] += 1
+        k["orphans"] += st[1] == "1"
+        k["rss_mb"] += rss // 2 ** 20
+        k["cpu_min"] = round(k["cpu_min"] + (int(st[11]) + int(st[12])) / tck / 60, 1)
+        k["oldest_h"] = max(k["oldest_h"], round((up - int(st[19]) / tck) / 3600, 1))
+    row = {"t": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "epoch": int(time.time()), "load1": os.getloadavg()[0],
+           "procs": sum(k["n"] for k in kinds.values()), "kinds": kinds}
+    cg = Path(f"/sys/fs/cgroup/user.slice/user-{uid}.slice")
+    for f in ("cpu.max", "memory.current", "memory.high", "memory.max", "pids.current", "pids.max"):
+        try:
+            row[f] = (cg / f).read_text().strip()
+        except OSError:
+            pass
+    for f, want in (("cpu.stat", ("usage_usec", "nr_throttled", "throttled_usec")), ("memory.events", ("high", "max", "oom_kill")),
+                    ("memory.stat", ("anon", "file", "kernel", "slab_reclaimable"))):
+        try:
+            v = dict(ln.split()[:2] for ln in (cg / f).read_text().splitlines())
+            row[f] = {w: int(v[w]) for w in want if w in v}
+        except (OSError, ValueError):
+            pass
+    for f in ("cpu.pressure", "memory.pressure"):
+        try:
+            row[f] = (cg / f).read_text().splitlines()[0]
+        except (OSError, IndexError):
+            pass
+    out = DIR.parent / "node" / (os.uname().nodename.split(".")[0] + ".jsonl")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    old = out.read_text().splitlines() if out.exists() else []
+    keep = [ln for ln in old if int((re.search(r'"epoch": (\d+)', ln) or [0, 0])[1]) > time.time() - keep_days * 86400]
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text("\n".join(keep + [json.dumps(row)]) + "\n")
+    tmp.replace(out)
 
 
 def main(argv=None) -> int:
