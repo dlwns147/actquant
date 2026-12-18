@@ -1,5 +1,13 @@
 # Findings digests (newest first)
 
+## 2026-12-19 06:5x
+Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. The best result is still the solver, an exact knapsack over GGA's own scores. What is missing is a price, computed without benchmarks, that chooses other bit widths than that score and wins on accuracy; two published rivals (STEPQuant, PACE) are only now being scored in our setting.
+
+- Does an error in the stored state enlarge the next quantization step, and does that loop make the state run away? Yes, in 5 of 768 heads, on 24 fixed non-benchmark texts. In the worst head the state norm reaches about 10^4 times the full-precision one 2,048 tokens after quantization starts and about 3 x 10^10 at 16,384. Taking the step sizes from a full-precision copy removes 97-99 % of that growth. The same heads also lose their direction (sine of the angle to the full-precision state 0.9-1.0, all heads 0.4), so the readout normalization does not undo it by itself. Whether this costs accuracy is not shown: an allocation with 55.8 % and one with 46.7 % share most of these heads, and the full-precision-step variant moved the outputs further away, not closer. (development data, single run, read by Codex) [E-0158 p1]
+- Four cost models from other fields went to two independent judges. One was withdrawn as an already published method for weights (SaturQ), one because a cheaper rule could make the same choice; two were rated worth a first test: forbid heads whose state drifts away inside the whole quantized model, and price how far two different past writes stay distinguishable. [IP4E]
+- A survey of about a dozen fields found no paper in which a finite-error score beats a gradient score for recurrent-state precision at equal memory on long generation. [survey 2026-12-19]
+- Four derivations in a row gave no new design, so derivations are paused until the published methods are scored. [DEC-1219-o, -p]
+
 ## 2026-12-19 02:5x
 Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. The best result is still the solver, an exact knapsack over GGA's own scores. What is missing is the step from error measured on fixed text to accuracy when the model writes its own text.
 
