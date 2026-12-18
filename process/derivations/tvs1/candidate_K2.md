@@ -1,0 +1,54 @@
+## K2
+- **title:** Coupling-free first-order (TV) state objective vs the squared Eq. 8 objective, against a zero-byte debiased codec
+- **root_question:** For sampled long reasoning on the fixed-W4 hybrid, should a state allocator minimise each unit's per-step total variation to the reference next-token distribution (first order in error) instead of squared Eq. 8 distortion? The test is whether the TV plan beats both the Eq. 8 plan and a zero-byte bias-removing codec at equal state bytes.
+- **contribution:** If it wins, cache allocators for long generation change their objective functional, not only their weights; this affects GGA, PACE, STEPQuant, LoReS and DAMP alike. If it loses to the Eq. 8 plan, the squared objective is confirmed at 3–8 bits. If it loses to the debiased codec, the deficit is bias, and the remedy is codec rounding, not allocation.
+- **source_type:** bridge (our observation × a paper's account)
+- **source:**
+  - Frontier state rows 1–5 (squared objectives everywhere). This is the incumbent; removing it removes the contest.
+  - Observations line 33. E-0096 p4: +0.018 nats per token teacher-forced becomes −19 points, all through caps. This motivates a non-squared functional; removing it removes the motivation, not the test.
+  - arXiv:2611.12127 and arXiv:2609.39185 (rounding bias, and dither as a zero-byte fix), plus observations line 93 (E-0063: Weyl-8 dither close to error feedback; mixed 6/7-bit Weyl loops). These define comparator arm C and its known failure. Removing them reopens the bias objection.
+  - arXiv:2606.00206 (quantization damage concentrates at high-entropy positions, where small logit changes give large TV). It supports the locus prediction only; removing it changes `secondary`.
+  - EAR (arXiv:2605.02404) is dropped as decoration: the bound below needs no empirical precedent.
+- **first_pass:** Stage-1 entry 3, then stage-2 gap 2. The pre-gate attack raised three points. A coherent-bias rival fires WIN. Seeded rollouts are not maximal coupling. An L1 norm of loss-adjoint products is not a vocabulary TV. The repair redefines the hazard so it needs no coupling, measures TV directly, and adds a debiased-codec arm plus a conditional bias-aware DP arm.
+- **thesis:** New: which divergence functional a long-generation cache allocator should minimise.
+- **hypothesis:**
+  - **Mechanism.** Accuracy is a property of each policy's own output distribution. For any sampler implementation, |Acc(P) − Acc(A0)| ≤ TV(sequence) ≤ Σ_t E_P[TV(p_t, p̂_t)], because a maximal step-wise coupling exists even if the runtime does not use it. Seeds serve only to reduce paired variance. TV_t is first order in the logit error, while Eq. 8 is second order. So at equal bytes, the allocation that minimises the TV bound spreads error differently: it puts more bits where small errors meet high-entropy steps.
+  - **Method.** ĥ_u(b) = E_t TV(p_t, p_t^{u,b}), measured by exact single-unit codec injection (real codec, PW, K3) on 32 calibration windows of 512 tokens. Fallback, if the table costs more than 16 GPU-h: a sign-adjoint linearisation s_tᵀ(diag p − ppᵀ)·∂z/∂S_u·ε_u, with s_t the sign of the measured all-unit Δp_t, which needs one backward pass per window. The fallback is accepted only if its Spearman correlation with the exact table is ≥ 0.8 on 16 units.
+  - **Rejected alternative.** A square-root-JSD (Pinsker) objective computed from existing chunked costs. It is weaker because the charter excludes JSD-form metrics, and it bounds TV only loosely.
+  - **Prediction.** The TV plan lowers teacher-forced Σ TV and the cap rate. It reaches at least +3 points accuracy over B, and over C if bias is not the driver.
+- **rival:**
+  - **B, squared Eq. 8.** The project's head DP on the same menu, bytes and divergence screen.
+  - **C, B plus a zero-byte Weyl dither.** Removes coherent rounding bias at no byte cost.
+  - **D, bias-aware DP** (conditional; the attacker's recipe). Prices the signed mean writeback residual projected on the stop-vs-continue logit margin, on calibration continuations with deployed PW. It runs only if C loops in a 32-item smoke test, as in E-0063.
+  - **E, finite-squared arm** (conditional). The same injection table with the squared ℓ2 of Δp, which isolates the functional from finite measurement. It runs only if its plan differs from A in ≥ 10% of widths. The available result (CHARTER: chunked-JSD costs lost to Eq. 8 at equal bytes, p27/p29; a borrowed result whose codec match is unverified) predicts E ≤ B.
+  - **Logit penalty on thinking markers** (arXiv:2606.00206). Ineligible, because Suite v1 fixes the recommended sampler.
+- **estimand:** paired accuracy difference A − max(B, C [, D, E]) at equal measured state bytes (±1%).
+- **poc:**
+  - **Feasibility.** Time the exact TV table on 16 units. Choose the exact table or the sign-adjoint fallback by the 16 GPU-h rule. KILL as infeasible if neither qualifies.
+  - **Gate** (about 2 GPU-h). Solve the plans. If A differs from B in fewer than 10% of widths, KILL. Teacher-force 120 A0 MATH-train traces through A, B and C. If A does not lower Σ_t TV relative to both B and C, KILL.
+  - **Contest.** 600 MATH-train items with A0 output length ≥ 4K, × 3 seeds, cap 16,384, K3 g128, vLLM fake quant at codec values, finalize87 scorer. Arms A, B, C, plus D and E when their conditions hold.
+- **win_kill:**
+  - **WIN:** A beats every run arm by ≥ +3 points, each with 95% CI lower bound > 0. The TV objective then ships as the state allocator.
+  - **C or D best:** C (or D) ≥ A, with the A − C upper bound < +3. The debiased codec (or the bias-aware DP) ships, and objective changes are retired.
+  - **B best:** B ≥ A with upper bound < +3, and C not better. The Eq. 8 DP ships, and TV is retired as an allocation objective at 3–8 bits on this hybrid.
+  - **E ≈ A:** finite measurement, not the functional, is what helps. E ships if it is cheaper; otherwise A ships, with the cause recorded.
+  - **Inconclusive:** any interval crossing +3. No change; park.
+- **secondary:**
+  - Whether teacher-forced Σ TV predicts per-item cap differences better than Σ JSD.
+  - Whether A's extra bits sit at high-entropy and connective positions (arXiv:2606.00206, 2604.20564).
+  - Per-plan signed stop-margin drift, to read the bias account.
+- **arithmetic:**
+  - TV table ≤ 16 GPU-h. Gate about 2 GPU-h.
+  - Contest about 4.5 GPU-h per arm, using the same unverified throughput as K1: 13.5 GPU-h for 3 arms, up to 22.5 GPU-h with D and E.
+  - Total ≤ about 40 GPU-h, under the 64 GPU-h cap. Paired SE about 1.2 points (E-0111, borrowed).
+
+**Counterexample check:**
+- **K1, rival true** (A 50, B 51, C 48). A − B < 3, so WIN fails and B ships.
+- **K1, A favours early layers** (A 54, B 50). This is a valid method win: A ships, and the layer-budget reading goes to `secondary`.
+- **K1, divergence-screen confound.** Excluded, because every arm uses the same screen.
+- **K2, bias rival** (A 51, B 47, C 52). A − C < 3, so WIN fails and C ships.
+- **K2, dither loops** (C 40, D 52, A 51). A − D < 3, so WIN fails and D ships.
+- **K2, finite measurement as cause** (E 51, A 51). WIN fails and E or A ships by cost.
+- **No surviving case** in which WIN fires while a cheaper or eligible recipe should be selected.
+
+

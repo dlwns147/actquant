@@ -4,8 +4,8 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 
 ## Now
 - Reply owed: none (E-0143 result goes in the next reply with the reading).
-- Running: V35K value gates (Codex astra + Claude, blind, ~30 min) on 3 attack-repaired state candidates (K1 KIVI group-scale feedback term; K2 first-order TV/fork state objective vs GGA squared; K3 finite-width reversal test vs replay screen). GPUs idle by D-138.
-- Next: batch.done -> candidates.py -> attacks -> gates -> table; C-0170 KV derivation only after the state line closes again (G-81, DEC-1218-aq).
+- Running: derivations kmd1 (C-0175 KV-metadata state price) and tvs1 (C-0176 TV state objective), Codex authors ~40 min -> fresh Claude reviews; V35K K3 value-split re-gates (~15 min). GPUs idle by D-138.
+- Next: reviews -> table; K3 re-gate -> table; when the state line has no live item -> C-0170 KV derivation (G-81 order, DEC-1218-aq).
 - 16K gradient (G-83): measured (E-0138 C -18.75), closed as a rule; E-0138 p4: 2K vs 4K reverses few exchanges (3/164, ~0.2% of 4-8 bit pairs, near ties) -> reading: next = derivation of clean-path vs codec-path gap -> into srp1.
 - E-0140 p1: backward-free state prices RETIRED (JSD +7e-3 vs 2K backward, z 8.5).
 - Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB head +3.7±1.2; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
