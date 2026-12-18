@@ -1,0 +1,3 @@
+- E-0073: stop-position score on 78 BF16 closing traces, codec cap rates rho .37/-.03/.41 vs whole-trace dNLL .77/.89/.93 (C-0156 parked).
+- E-0029 (dense model): 0 of 3,178 wrong cap hits correct at an earlier boundary (G-0157).
+- E-0154 p1: live readout cost C_w Spearman 0.681 vs Eq. 8 2K 0.638 on the same 210 pairs, unresolved.

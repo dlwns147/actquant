@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-18 09:24 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-18 23:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 152 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 3 · measured GPU-h 762.6 · claims 177 · graveyard 178 · open decisions 64
+Experiments 154 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 4 · measured GPU-h 767.7 · claims 179 · graveyard 178 · open decisions 72
 
 ## Decisions (newest first)
 
@@ -135,8 +135,10 @@ Experiments 152 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0152](experiments/E-0152/) |  |  |  | – | – | – | – | – | 0 |
-| [E-0151](experiments/E-0151/) |  |  |  | – | – | – | – | – | 0 |
+| [E-0154](experiments/E-0154/) |  |  |  | – | – | done | – | – | 33 (1 running) |
+| [E-0153](experiments/E-0153/) |  |  |  | – | – | – | – | – | 0 |
+| [E-0152](experiments/E-0152/) |  |  |  | – | – | done | – | – | 0 |
+| [E-0151](experiments/E-0151/) |  |  |  | – | – | ready | – | – | 0 |
 | [E-0150](experiments/E-0150/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0149](experiments/E-0149/) |  |  |  | – | – | ready | – | – | 0 |
 | [E-0148](experiments/E-0148/) |  |  |  | – | – | – | – | – | 0 |
@@ -154,7 +156,7 @@ Experiments 152 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 | [E-0131](experiments/E-0131/) | E-0131 — First test, batch 261215-0400-motivation K2: should the KV d… |  |  | – | – | – | – | – | 0 |
 | [E-0130](experiments/E-0130/) | E-0130 — First test, batch 261215-0400-motivation K1: compress the RU… |  |  | – | – | – | – | – | 4 |
 | [E-0129](experiments/E-0129/) | E-0129 — motivation study for joint KV x recurrent-state quantization… |  |  | – | – | – | – | – | 0 |
-| [E-0128](experiments/E-0128/) | E-0128 — ONE multi-objective search over joint KV x state plans (Pare… |  |  | – | – | – | – | – | 429 |
+| [E-0128](experiments/E-0128/) | E-0128 — ONE multi-objective search over joint KV x state plans (Pare… |  |  | – | – | – | – | – | 433 |
 | [E-0127](experiments/E-0127/) | E-0127 — one cap- and length-agnostic joint downgrade ladder (KV unit… |  |  | – | – | – | – | – | 7 |
 | [E-0126](experiments/E-0126/) | E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 … |  |  | – | – | – | – | – | 146 |
 | [E-0125](experiments/E-0125/) | E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on v… |  |  | – | – | – | – | – | 4 |
@@ -193,7 +195,9 @@ Experiments 152 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
-| | | | | (11 older ones not shown: knowledge/claims.jsonl) |
+| | | | | (13 older ones not shown: knowledge/claims.jsonl) |
+| C-0179 | solution | parked | not gated | State widths priced by recall information lost against the memory's own interference |
+| C-0178 | solution | hypothesized | not gated | State widths priced by loss of history-dependent stopping (balanced miss + false-stop risk) |
 | C-0177 | solution | hypothesized | not gated | Finite-width answer-risk selection of a state-width exchange after a replay screen (coupled first-disagreemen… |
 | C-0176 | solution | hypothesized | not gated | First-order (TV) state allocation objective vs squared Eq. 8 |
 | C-0175 | solution | hypothesized | not gated | State error priced through KV codec group metadata (step/offset) at K3 |
@@ -272,8 +276,6 @@ Experiments 152 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 | C-0027 | hypothesis | parked | incremental | At a given target budget, more knapsack generations than s0le generations assert the correct RAG entity under… |
 | C-0026 | hypothesis | parked | incremental | The TREC coarse gain arises from question-dependent log-odds changes that preserve within-pair ordering (neit… |
 | C-0025 | hypothesis | parked | incremental | Compression allocation improves within-pair question ordering (class discrimination) on TREC coarse relative … |
-| C-0024 | hypothesis | parked | not gated | A per-pair constant class-preference offset accounts for the knapsack's TREC coarse gain over FP16 under each… |
-| C-0023 | hypothesis | parked | superficial | Paired variance and dependence limit the joint verdict: with full fresh coverage, the margin over the stronge… |
 
 Graveyard entries with a revive condition (check whether it is now met): G-0149 (A metric or method thread needs to know whether compressed configurations beat …); G-0150 (The E-0014 audit passes (then mark C-0047 refuted per the locked rule), or an A…); G-0151 (A measurement at the benchmark context length (16K tokens) or at scored benchma…); G-0153 (A different, fully specified knapsack-independent generator (not the uniform pe…); G-0155 (Reopen the conclusion about the original locked choices only if an audited corr…); G-0157 (A different frozen boundary set, or a new run with longer response caps, gives …); G-0158 (A measurement at long decode horizons (queries at least 1,000 tokens past the p…); G-0160 (A prospective equal-cost selection trial design exists in which the co-attentio…); G-0161 (A design that fixes per-head output-projection alignment and varies only attent…); G-0162 (A new or planned search method adds per-head value-cache options (for example t…); G-0163 (the analysis shows the kill row misread the result); G-0164 (>= 10% excess wrong-record rate in some state-bit / length / record-count regim…); G-0165 (a direction-preserving allocation that matches GGA's byte budget AND its per-he…); G-0166 (a dependency score that changes the locked pick (different arch hash) at a cap …); G-0167 (a targeted key component (any subspace) that alone recovers >=0.5 of copy diver…); G-0168 (a regime (allocation / layer class, e.g. layer-23-like groups where weights 0.6…); G-0169 (a state codec that keeps answers well-formed (>= 90% parsable) at <= 4 bits and…); G-0170 (a free-running (not fixed-text) effect of early KV writes isolated from text at…); G-0171 (a score that predicts termination (capped vs finished) per allocation, or a tie…); G-0172 (a ring restricted to fast-decay heads (a < 0.9) with bytes moved from slow head…)
 
@@ -283,13 +285,13 @@ Graveyard entries with a revive condition (check whether it is now met): G-0149 
 
 **refuted** (8): C-0031 Repeated queries narrow archived intervals; C-0134 Dependency-guided placement at fixed precision counts; C-0144 High-frequency positional key pairs carry the copy pointer; C-0145 Recurrent query blocks cause wrong-record retrieval; C-0146 Update-direction score for state-bit allocation; C-0148 Copy failures enter through retrieval heads' W_q/W_k, not their cache…; C-0162 On the tested Qwen panel, our AWQ clipping harm on long thinking recu…; C-0163 On a hybrid (Qwen3.5-4B), knapsack over per-attention-layer KV widths…
 
-**hypothesized** (21): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0161 Knapsack with a long-trace drift score (whole-trace teacher-forced dN…; C-0164 At fixed W4 on hybrid Qwen3.5-4B, the best calibration-frozen publish…; C-0168 At 7 MB DB7, rebuilding the live low-bit GDN state from stored tokens…; C-0169 GDN state price = gradient sensitivity x replayed (uncentered) codec …; C-0170 KV precision cost from signed task margins under exact attention rewe…; C-0171 Length-dependent rate-distortion split law for the joint KV x state b…; C-0172 State Eq. 8 costs priced at the deployed K3 KV operating point (OP-Eq…; C-0173 Deployed re-rounding residual with a scale-move term as the GDN state…; C-0174 Finite attention read-response reranking of state precision at quanti…; C-0175 State error priced through KV codec group metadata (step/offset) at K3; C-0176 First-order (TV) state allocation objective vs squared Eq. 8; C-0177 Finite-width answer-risk selection of a state-width exchange after a …
+**hypothesized** (22): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0161 Knapsack with a long-trace drift score (whole-trace teacher-forced dN…; C-0164 At fixed W4 on hybrid Qwen3.5-4B, the best calibration-frozen publish…; C-0168 At 7 MB DB7, rebuilding the live low-bit GDN state from stored tokens…; C-0169 GDN state price = gradient sensitivity x replayed (uncentered) codec …; C-0170 KV precision cost from signed task margins under exact attention rewe…; C-0171 Length-dependent rate-distortion split law for the joint KV x state b…; C-0172 State Eq. 8 costs priced at the deployed K3 KV operating point (OP-Eq…; C-0173 Deployed re-rounding residual with a scale-move term as the GDN state…; C-0174 Finite attention read-response reranking of state precision at quanti…; C-0175 State error priced through KV codec group metadata (step/offset) at K3; C-0176 First-order (TV) state allocation objective vs squared Eq. 8; C-0177 Finite-width answer-risk selection of a state-width exchange after a …; C-0178 State widths priced by loss of history-dependent stopping (balanced m…
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
 **open** (25): C-0011 Does a knapsack-independent candidate pool contain a feasible config …; C-0014 What effects can the prospective joint verdict resolve against both b…; C-0015 At fixed target-budget allocations, how much does the AWQ calibration…; C-0016 How do paired wins and losses against FP16 vary across tasks and budg…; C-0019 How does the mix of placeholders, repeats, empty outputs and other fa…; C-0020 Does the TREC coarse accuracy gain include improved within-map class-…; C-0021 Does blinded entity-level adjudication preserve a paired RAG advantag…; C-0035 Opposing key/weight precision rankings exist; C-0036 Six-task subset reproduces eight-family contrasts; C-0074 Complete-answer readout of lookup edge; C-0076 Lookup answers lack identifiable records; C-0089 Inventory upgrade-compatible allocation pairs; C-0090 Classify stored answer failures; C-0091 Verify verdict cache commit boundary; C-0093 Reconcile shuffle experiment audit status; C-0094 What limits fixed-cost joint compression search; C-0108 Shared key scales and allocation ranking; C-0109 Trace weight-dependent ThinK mask turnover; C-0110 Trace wrong-record suffixes in lookup outputs; C-0114 Search-METHOD gap (efficiency): 162/200 stage-2 batches impr; C-0115 Search-METRIC gap (decision level): every fidelity-to-FP16 r; C-0116 Pruning-axis coupling gap: ThinK channel pruning and K/V qua; C-0117 Length-transfer gap: the procedure must hold for every lengt; C-0137 Verify simulated and packed operand parity; C-0138 Trace decisive value-cache migration
 
-**parked** (62): C-0062 Extreme observations determine total error; C-0063 Knapsack error grows more slowly with context; C-0071 Competitor projection merely tracks total error; C-0072 Energy orderings disagree across spaces; C-0098 Redundant evidence and allocation ranking; C-0099 Second copy reverses allocation ranking; C-0100 Redundancy rescues all allocations equally; C-0101 Apparent redundancy gain is nearest-copy recency; C-0103 Low-bit weight base floors UUID retrieval; C-0111 Check answer completion before cap hits; C-0120 Feasible allocation coverage improves batch yield; C-0123 Pruning deletes rotated K-quantization noise; C-0136 Shared value errors and allocation ranking; C-0141 Joint value screen beats independent-head screen; C-0147 Quantization as accidental contextual calibration on class-decision t…; C-0149 Hybrid wrong records come from GDN key producers, not stored K; C-0150 Hybrid retrieval under weight rounding is bought by the pre-attention…; C-0152 KV2 reasoning collapse is a softmax Jensen bias, removable at zero by…; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…; C-0156 Stopping-decision sensitivity prices hybrid W/KV/state components bet…; C-0157 Low-bit state damage to hybrid reasoning sits in short-time-constant …; C-0158 Loss-weighted second-order state-error model (cross-time covariance, …; C-0159 Progressive KV precision protects long reasoning through the written …
+**parked** (63): C-0063 Knapsack error grows more slowly with context; C-0071 Competitor projection merely tracks total error; C-0072 Energy orderings disagree across spaces; C-0098 Redundant evidence and allocation ranking; C-0099 Second copy reverses allocation ranking; C-0100 Redundancy rescues all allocations equally; C-0101 Apparent redundancy gain is nearest-copy recency; C-0103 Low-bit weight base floors UUID retrieval; C-0111 Check answer completion before cap hits; C-0120 Feasible allocation coverage improves batch yield; C-0123 Pruning deletes rotated K-quantization noise; C-0136 Shared value errors and allocation ranking; C-0141 Joint value screen beats independent-head screen; C-0147 Quantization as accidental contextual calibration on class-decision t…; C-0149 Hybrid wrong records come from GDN key producers, not stored K; C-0150 Hybrid retrieval under weight rounding is bought by the pre-attention…; C-0152 KV2 reasoning collapse is a softmax Jensen bias, removable at zero by…; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…; C-0156 Stopping-decision sensitivity prices hybrid W/KV/state components bet…; C-0157 Low-bit state damage to hybrid reasoning sits in short-time-constant …; C-0158 Loss-weighted second-order state-error model (cross-time covariance, …; C-0159 Progressive KV precision protects long reasoning through the written …; C-0179 State widths priced by recall information lost against the memory's o…
 
 **killed** (8): C-0038 Small pool plus noise hides winners; C-0039 Error projected onto answer-discriminating directions; C-0096 Task-specific allocation gains transfer; C-0124 Transferred query moments beat prompt-tail mask; C-0135 Compound byte-balanced compression exchanges; C-0160 KV2 damage in a hybrid is inherited through written history, relayed …; C-0166 Post-conversion write-vs-refinement exchange at 96 MB: a shared alloc…; C-0167 At 7 MB GDN state, a fixed key basis plus a short ring of recent off-…
 
@@ -300,6 +302,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0149 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
 | lit-261213-0612-dynalloc | – | – | – | – | 0 |
+| 261218-2325-req-GKfT | [1 gaps](scouts/261218-2325-req-GKfT/codex.md) (bridge 1) | – | [claude](scouts/261218-2325-req-GKfT/gate_claude.md): 0 / 0 / 2 / 1<br>[codex](scouts/261218-2325-req-GKfT/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 2, incremental 1; codex: ; split 0 | 0 |
 | 261218-0218-V35K (codex=literature claude=observations | areas: - Areas (slice keys): recurrent state; gated deltanet; linear attention; kv cache quantization; error propagation
 - Topics (Codex own choice, 1218-next-axis): resume the STATE model first from the K3 code-flip fact: derive the conditions under which
 - Direction: process/decisions_calls/1218-next-axis
@@ -484,9 +487,8 @@ Observations to explain: E-0108 by memory budget (process/observations.md 12-13)
 - A3 Layer-wise mixed precision for recurrent state and KV — GGA's gradient-aware head allocation, KVTuner / MultiAlloc-style layer search (frontier Dense #2): sensitivity metrics that predict long-generation (non-termination) damage, not short-context loss.
 - A4 Memory accounting for the comparison — per-sequence peak vs aggregate memory in continuous batching (throughput at equal GPU memory): which accounting a deployment decision needs (pi-lenswitch gate objection: per-sequence peak makes early state compression worthless).) | [1 gaps](scouts/261213-0356-joint-search/codex.md) | [2 gaps](scouts/261213-0356-joint-search/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261213-0356-joint-search/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-0356-joint-search/gate_codex.md): 0 / 0 / 0 / 0 | claude: strong 1, incremental 1; codex: ; split 0 | 0 |
 | 261212-2153-pi-lenswitch | – | – | [claude](scouts/261212-2153-pi-lenswitch/gate_claude.md): 0 / 0 / 0 / 0<br>[codex](scouts/261212-2153-pi-lenswitch/gate_codex.md): 0 / 0 / 0 / 0 | claude: ; codex: ; split 0 | 0 |
-| 261212-0553-novelty-E0100 | [0 gaps](scouts/261212-0553-novelty-E0100/codex.md) | – | – | – | 0 |
 
-Last 30 batches: 50 gate verdicts, 0 PASS, 0 candidates the two gates split on, 1 adopted.
+Last 30 batches: 53 gate verdicts, 0 PASS, 0 candidates the two gates split on, 1 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -494,6 +496,8 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0154](experiments/E-0154/) |  | – | – | – | 5.08 |
+| [E-0153](experiments/E-0153/) |  | – | – | – | 0.00 |
 | [E-0152](experiments/E-0152/) |  | – | – | – | 0.00 |
 | [E-0151](experiments/E-0151/) |  | – | – | – | 0.00 |
 | [E-0150](experiments/E-0150/) |  | – | – | – | 0.00 |
@@ -584,7 +588,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |
 | [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | hold | hold | pass (hold) | 20.48 |
 | [E-0063](experiments/E-0063/) | E-0063 — feasibility check for C-0151 (zero-byte unbiased rounding vs error fee… | done | none | – | 0.95 |
-| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | done | none | pass (unscorable) | 13.87 |
+| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | done | none | pass (unscorable) | 13.86 |
 | [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fi… | done | none | pass (unscorable) | 8.57 |
 | [E-0060](experiments/E-0060/) | E-0060 — Engineering: do the stored engine-era Transformer outputs reproduce on… | done | none | pass (unscorable) | 3.26 |
 | [E-0059](experiments/E-0059/) | E-0059 — Feasibility: pre-attention spike writers vs output-Fisher weight resto… | done | none | – | 0.82 |
@@ -604,48 +608,48 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / transformers 5… | – | – | – | 0.30 |
 | [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings for C-0144 | kill | invalid | pass (kill) | 2.33 |
 | [E-0043](experiments/E-0043/) | Preregistration — E-B: Matched-memory disagreement between independent-head and… | infeasible | none | fail | 1.63 |
-| [E-0042](experiments/E-0042/) | Preregistration — E-A: Is any per-head value screen active in the non-knapsack … | done | none | pass | 0.00 |
+| [E-0042](experiments/E-0042/) | Preregistration — E-A: Is any per-head value screen active in the non-knapsack … | done | none | ? | 0.00 |
 | [E-0041](experiments/E-0041/) | Preregistration — One-edit repair from the next larger cap | hold | hold | pass | 0.05 |
-| [E-0040](experiments/E-0040/) | Preregistration — Batch gain at deployment caps | hold | hold | pass | 0.04 |
-| [E-0039](experiments/E-0039/) | Preregistration — Compound exchanges versus greedy cap-fill | kill | kill | pass | 0.05 |
+| [E-0040](experiments/E-0040/) | Preregistration — Batch gain at deployment caps | hold | hold | ? | 0.04 |
+| [E-0039](experiments/E-0039/) | Preregistration — Compound exchanges versus greedy cap-fill | kill | kill | ? | 0.05 |
 | [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placements | kill | kill | pass (kill) | 11.58 |
 | [E-0037](experiments/E-0037/) | Preregistration — Transferred query moments versus the same document's full-pro… | kill | kill | pass | 0.72 |
-| [E-0036](experiments/E-0036/) | Preregistration — Final-mask noise deletion as an allocation choice (C-0123) | hold | hold | pass | 2.41 |
+| [E-0036](experiments/E-0036/) | Preregistration — Final-mask noise deletion as an allocation choice (C-0123) | hold | hold | ? | 2.41 |
 | [E-0035](experiments/E-0035/) | Preregistration — E-0035: Skipped-position calibration transfer | hold | kill | fail (hold) | 9.00 |
 | [E-0034](experiments/E-0034/) | Preregistration — Pooled recovery from half-batch compression search | failed | none | ? | 0.24 |
 | [E-0033](experiments/E-0033/) | Preregistration — Skipped-position calibration versus ordinary short calibration | infeasible | none | fail | 0.00 |
-| [E-0032](experiments/E-0032/) | Preregistration — Long-context passage-order ranking against measured prose div… | hold | hold | pass | 34.23 |
+| [E-0032](experiments/E-0032/) | Preregistration — Long-context passage-order ranking against measured prose div… | hold | hold | ? | 34.23 |
 | [E-0031](experiments/E-0031/) | Preregistration — Recovering feasible batch improvements at half cost | infeasible | none | fail | 0.00 |
 | [E-0030](experiments/E-0030/) | Preregistration — Are incumbent precision profiles rare under placement samplin… | done | none | pass | 0.75 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-T15b: Archive census of lookup splices and early-correct ca… | done | none | pass | 0.26 |
 | [E-0028](experiments/E-0028/) | Preregistration — E-T15a: Packing-swap reversal screen for one allocation pair | hold | hold | pass | 7.91 |
 | [E-0027](experiments/E-0027/) | Preregistration — Does a second gold copy reverse a cache-lean vs weight-lean r… | failed | none | ? | 6.23 |
 | [E-0026](experiments/E-0026/) | Preregistration — Does a second gold copy reverse a cache-lean vs weight-lean r… | infeasible | none | fail | 0.08 |
-| [E-0025](experiments/E-0025/) | Preregistration — Do task-specific allocation gains transfer? | kill | kill | pass | 0.03 |
+| [E-0025](experiments/E-0025/) | Preregistration — Do task-specific allocation gains transfer? | kill | kill | ? | 0.03 |
 | [E-0024](experiments/E-0024/) | Preregistration — Size a locked comparison at the two target caps | done | none | pass | 0.19 |
-| [E-0023](experiments/E-0023/) | Preregistration — Paired scoring of hard-cap grid and knapsack | done | none | pass | 5.39 |
+| [E-0023](experiments/E-0023/) | Preregistration — Paired scoring of hard-cap grid and knapsack | done | none | ? | 5.39 |
 | [E-0022](experiments/E-0022/) | Preregistration — Band-uniform random allocations versus the knapsack on two se… | kill | kill | pass | 26.39 |
 | [E-0021](experiments/E-0021/) | Preregistration — Replay the grid and lock hard-cap comparators | win | promote | pass | 0.29 |
 | [E-0020](experiments/E-0020/) | Preregistration — E-new: Band-uniform memory-feasible sample versus knapsack on… | infeasible | none | fail | 0.00 |
 | [E-0019](experiments/E-0019/) | Preregistration — Does decision-subspace error rank the knapsack correctly on 4… | abandoned | – | – | 0.00 |
 | [E-0018](experiments/E-0018/) | Preregistration — Does the current prefix’s competitor set matter? | infeasible | – | fail | 0.00 |
 | [E-0017](experiments/E-0017/) | Preregistration — Shuffle agreement versus verdict across a uniform configurati… | abandoned | – | – | 0.00 |
-| [E-0016](experiments/E-0016/) | Preregistration — Shuffle stability on archived discordant verdict items | done | – | pass | 0.00 |
+| [E-0016](experiments/E-0016/) | Preregistration — Shuffle stability on archived discordant verdict items | done | – | ? | 0.00 |
 | [E-0015](experiments/E-0015/) | Preregistration — Agreement decomposition of E-0012 shuffle outputs | done | – | pass | 0.00 |
 | [E-0014](experiments/E-0014/) | Preregistration — E-TBD: Exclusive-win decomposition by FP16 correctness (knaps… | abandoned | – | – | 0.00 |
 | [E-0013](experiments/E-0013/) | Preregistration — E-new: Uniform feasible sample versus knapsack on a frozen fr… | failed | – | – | 0.96 |
-| [E-0012](experiments/E-0012/) | Preregistration — Answer stability under answer-preserving shuffles | done | – | pass | 1.36 |
-| [E-0011](experiments/E-0011/) | Preregistration — Answer-direction error at matched decision positions | done | – | pass | 3.69 |
-| [E-0010](experiments/E-0010/) | Preregistration — Historical panel portability and memory eligibility | done | – | pass | 0.00 |
-| [E-0009](experiments/E-0009/) | Preregistration — Can a module cutoff predict errors at fixed precision? | failed | – | fail | 0.30 |
+| [E-0012](experiments/E-0012/) | Preregistration — Answer stability under answer-preserving shuffles | done | – | ? | 1.36 |
+| [E-0011](experiments/E-0011/) | Preregistration — Answer-direction error at matched decision positions | done | – | ? | 3.69 |
+| [E-0010](experiments/E-0010/) | Preregistration — Historical panel portability and memory eligibility | done | – | ? | 0.00 |
+| [E-0009](experiments/E-0009/) | Preregistration — Can a module cutoff predict errors at fixed precision? | failed | – | ? | 0.30 |
 | [E-0008](experiments/E-0008/) | Preregistration — TREC coarse six-class ordering diagnostic (C-0025) | abandoned | – | – | 0.00 |
 | [E-0007](experiments/E-0007/) | Preregistration — E-0002 witnessed-exposure archive audit (PopQA trace + bounde… | abandoned | – | – | 0.00 |
 | [E-0006](experiments/E-0006/) | Preregistration — E-TBD (engine assigns id): Calibration-draw replication of th… | abandoned | – | – | 0.00 |
 | [E-0005](experiments/E-0005/) | Preregistration — Opposing key/weight precision audit and predictor comparison … | abandoned | – | – | 0.00 |
-| [E-0004](experiments/E-0004/) | Preregistration — Jointly resampling repeated evaluation questions | done | – | pass | 0.00 |
-| [E-0003](experiments/E-0003/) | Preregistration — Full-budget seed replay in the fixed Qwen3 stage-2 space | done | – | pass | 0.25 |
-| [E-0002](experiments/E-0002/) | Preregistration — Held-out class offsets on archived TREC coarse questions | failed | – | fail | 2.78 |
-| [E-0001](experiments/E-0001/) | Preregistration — E-TBD: Fresh-item inventory, historical replay audit and join… | abandoned | – | fail | 0.00 |
+| [E-0004](experiments/E-0004/) | Preregistration — Jointly resampling repeated evaluation questions | done | – | ? | 0.00 |
+| [E-0003](experiments/E-0003/) | Preregistration — Full-budget seed replay in the fixed Qwen3 stage-2 space | done | – | ? | 0.25 |
+| [E-0002](experiments/E-0002/) | Preregistration — Held-out class offsets on archived TREC coarse questions | failed | – | ? | 2.78 |
+| [E-0001](experiments/E-0001/) | Preregistration — E-TBD: Fresh-item inventory, historical replay audit and join… | abandoned | – | ? | 0.00 |
 
 ## Graveyard (newest first)
 

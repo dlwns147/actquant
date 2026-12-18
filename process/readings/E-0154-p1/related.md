@@ -1,0 +1,4 @@
+- E-0153 p3/p4: archive lock and comparison rule; Eq. 8 2K 0.638, width rule 0.381, worst head 0.507.
+- E-0152 p1-p5: predictive checks of the state cost (Eq. 8 orders broad plans 0.90, fails near 7 MB).
+- E-0139 p1-p4: clamped replay prices vs one-step prices; named swap equals Eq. 8's choice.
+- E-0128 p74: replay path (stride-16 network, deployed codec per token).

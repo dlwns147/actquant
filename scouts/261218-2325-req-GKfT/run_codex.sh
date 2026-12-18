@@ -1,0 +1,1 @@
+cd /login2-data/leesangjun/SJ/actquant/rloop; source scripts/kit.sh; cxm "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261218-2325-req-GKfT/pk" "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261218-2325-req-GKfT/codex.md" "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261218-2325-req-GKfT/codex.jsonl"

@@ -1,0 +1,1 @@
+cd /login2-data/leesangjun/SJ/actquant/rloop; source scripts/kit.sh; cl "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261218-2325-req-GKfT/gate_claude" "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261218-2325-req-GKfT/gate_claude.md" "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261218-2325-req-GKfT/gate_claude.json"

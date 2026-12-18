@@ -1,0 +1,5 @@
+# assess1 — which predictive assessment, or which reason for none, closes cak1 and srp1?
+Decision: cak1.md (common-prefix decomposition of the joint KV + state cost) and srp1.md (re-injection-corrected state price) are valid derivations that were never scored for prediction (PROCESS "Predictive assessment": a frozen equation against a simple strong rival, retrodiction on data in hand first, or `none — not predictive: <why>`).
+Facts: E-0139-p1..p4 (exact replay prices, the named swap), E-0151-p1 (KV cost models on held-out exchanges, one document), E-0152-p2..p6 (state cost predictions) are in this folder; derivations.jsonl has both rows.
+Question, per model: has one of these probes already scored its prediction against a rival (say which numbers and the outcome: adequate, inadequate or unresolved)? If not, can it be scored on the records without a new run, and how (equation, inputs, rival, metric)? If it predicts no observable, give the one-line reason.
+Answer per model with the exact text for its `assessment` field.

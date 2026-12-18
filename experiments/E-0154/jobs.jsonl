@@ -64,3 +64,4 @@
 {"run_id": "E-0154-calib-s2", "status": "done", "rc": 0, "start": 1797601793, "end": 1797601908, "note": "end line from log stamps"}
 {"run_id": "E-0154-grad-s3", "status": "done", "rc": 0, "start": 1797602031, "end": 1797602202, "note": "end line from log stamps"}
 {"run_id": "E-0154-calib-s3", "status": "done", "rc": 0, "start": 1797601908, "end": 1797602025, "note": "end line from log stamps"}
+{"run_id": "E-0154-smoke1", "status": "abandoned", "by": "PI check", "evidence": "first smoke, hook never fired, output deleted by the executor (p1.md Cleanup); executor reports no process left"}
