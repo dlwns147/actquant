@@ -3,9 +3,11 @@
 Updated: {date}
 
 ## Now
-<!-- The first six lines are required (the Resume names a missing one); short; overwrite every time. -->
+<!-- Required: Goal status, Cycle, Method in use, Reply owed, Running, Next, Ruled out (the Resume names a missing one); short; overwrite every time. -->
 - Goal status: (per active goal: criterion met / not met; best result vs the reference, credited to what produced it;
   cycles completed (theory -> design -> test vs baseline -> theory): n, the last; closed since the last strategy review: n; the next result must establish ...; next authorized action or blocker)
+- Cycle: (per active goal: theory -> its method -> strongest baseline -> frozen prediction -> last result -> what it
+  meant for the theory; budget GPU-h / calls and spent; the missing link every next start advances)
 - Method in use: (one line: what "ours" is right now; a summary loses this first)
 - Math target: (per `deliverable: math` component: the relation, mechanism or bound sought and its open mathematical
   step; a fitted relation is a fact, not this; changed only by a recorded decision)

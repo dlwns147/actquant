@@ -71,7 +71,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | `CHARTER.md` | the user; section 1 is the one current version of the research directions (main goal / areas / how work is chosen / rules): the PI folds each new direction in at once, rewriting only the affected clauses (not appending), each citing its governing ids (`G-n, replaces G-m`), with a line in process/CHANGELOG.md (date, old ids, new ids, the change) | |
 | `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited (a log). A PI inference is never written as a user requirement without the user's confirmation | |
 | `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update; no size cap, kept tidy (user 12-18): each rule once, in its section, merged with its neighbours, nothing stale | |
-| `RESEARCH.md` | PI, rewritten after every decision (templates/RESEARCH.md): **Now** (the six lines of "Context", then GPUs, etas, the armed wait) / Standing / Queue (reconciled with finished work and directives) / Recent (last 10); rewritten in place, never appended | no cap: Now and Queue fit the Resume (`TIDY:`) |
+| `RESEARCH.md` | PI, rewritten after every decision (templates/RESEARCH.md): **Now** (the seven required lines, then GPUs, etas, the armed wait) / Standing / Queue (reconciled with finished work and directives) / Recent (last 10); rewritten in place, never appended | no cap: Now and Queue fit the Resume (`TIDY:`) |
 | `process/findings.md` | PI, every 4 h (Hourly check "Findings digest"): newest first, `## <date time>` per digest | |
 | `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): "Directives" below | no cap: Active fits the Resume (`TIDY:` -> `dtidy`) |
 | `process/sites.md` | PI: one block per machine / container the project runs on (root, Claude binary, compute and our GPUs, assets, template clone, site notes, probe, container create line; templates/sites.md); the hook prints this machine's block | |
@@ -479,6 +479,13 @@ produced and the next wake. "Blocked on: no gated candidate" is not a state to w
 never idles the lanes: only the work that answer decides waits.
 
 ### Portfolio
+**The cycle is the unit of work.** Per active goal, Now keeps a `Cycle` line: the current theory (derivation or model),
+the method it proposes (its design), the strongest baseline, the distinguishing prediction (frozen or still missing),
+the last result, what it meant for the theory, and the budget of this cycle (GPU-h, calls) with what is spent. Every
+start (probe, First test, derivation, consult) says which link it advances: `Advances: <goal> — theory | design |
+prediction | test | revision`, or `Advances: none — <the outside question and why now>`; `ex` checks the line in
+probe briefs. A rule outcome (PARK, a review limit, a follow-up limit) sends the work back to the cycle's missing link,
+not to a new object.
 At every close and before choosing areas:
 - List in Now the topic of each of the last six first tests, and per active charter goal its last first test and the
   last decision it changed.
@@ -492,7 +499,10 @@ At every close and before choosing areas:
 - Before a fourth discretionary start on one topic within six, the next start goes to a qualified first test of the
   longest-waiting goal (the user's parallel goals first); if none qualifies, the next batch is scoped to that goal and
   Now records its blocker.
-- After two follow-ups on one object (design turns at the gate count too), the next discretionary GPU start goes to
+- Follow-ups count by hypothesis, not by step: what one hypothesis's own cycle needs (the measurement it lacks, its
+  implementation, a revision of its theory, its deciding test) is one hypothesis, within the budget its `Cycle` line
+  states; spending past that budget is a follow-up. After two follow-ups on one object (a new hypothesis on the same
+  object; design turns at the gate count too), the next discretionary GPU start goes to
   another topic. The question is not dropped: a candidate the gate rates strong or moderate goes on by the step-1
   First test, repair and PARK rules and takes the next start after the outside test. The limit stops re-explaining
   one weak pattern, never a strong question with a fixable design.
@@ -972,7 +982,8 @@ in its own right, apart from proof validity. In every component, analysis comes 
   with. The target changes only by a recorded decision that says so. Predictions name their source: derived (the
   equation), fitted (the facts) or judgment.
 - Several derivations of one component may run in parallel (different models, assumptions or routes); the GPU
-  lanes do not set their pace ("Idle lanes: report" in "GPU lanes").
+  lanes do not set their pace ("Idle lanes: report" in "GPU lanes"). A derivation starts because a cycle needs it
+  (`task.md` names the link it advances), never to keep a math lane busy; an empty lane is no reason to start one.
 
 ### Step 1: Repair and re-gate
 - **The author repairs**, not the PI (`keys.md` names the source): one repair per candidate, one more only with new
@@ -1451,10 +1462,10 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   call reads each file once and greps large records (the call helpers' prompt says so).
 - The PI cannot run `/compact`; the session compacts itself when the context is full (.claude/settings.json:
   `CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000`, for a session opened at the project root, from its next start).
-- Records are current before every turn ends, and Now opens with six short lines a summary loses: `Goal status` (per
+- Records are current before every turn ends, and Now opens with seven short lines a summary loses: `Goal status` (per
   active goal: criterion met / not met, best result against the reference credited to what produced it, candidates
   closed since its last strategy review, what the next result must establish, the next authorized action or its
-  blocker), `Method in use`, `Reply owed` (or none), `Running` (and what to do when each ends), `Next` (and why),
+  blocker), `Cycle` ("Portfolio"), `Method in use`, `Reply owed` (or none), `Running` (and what to do when each ends), `Next` (and why),
   `Ruled out` (with why); the Resume names a missing one (`NOW INCOMPLETE`).
 - After a start or a compaction the hook prints the Resume, in this order and under 9,000 characters (a longer output
   reaches the model only as a 2 KB preview): Now, the active directives (rejections always, omitted ids named), the

@@ -1,0 +1,1 @@
+PI choice: 3. Option 1 alone cannot tell a width effect from a generic redraw (both can live on common tokens); 2 separates them and gives the noise floor every later cost-model test needs. 4 before 2 would size the plan differences blindly.

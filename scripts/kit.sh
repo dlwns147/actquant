@@ -161,6 +161,8 @@ cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'imp
 #     `Feeds: <derivation id or component> — <what it supplies> | not math — <why>`.
 #   written after CONTEST_SINCE, any brief with a `Contrast:` line: `Prediction: <ours> vs <the strongest baseline>`, or
 #     `Prediction: none — feasibility: <the fact>`.
+#   written after ADV_SINCE, every probe: `Advances: <goal> — theory | design | prediction | test | revision` or
+#     `Advances: none — <the outside question and why now>` (PROCESS.md "Portfolio": the cycle is the unit of work).
 #   written after GROUND_SINCE: `Grounding: process/grounding/<id>` (its grounding.md non-empty) | `none — <why>`.
 PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
 BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
@@ -170,13 +172,14 @@ GROUND_SINCE=${GROUND_SINCE:-"2026-12-18 03:00 +0900"}
 PRED_SINCE=${PRED_SINCE:-"2026-12-18 03:00 +0900"}
 FEEDS_SINCE=${FEEDS_SINCE:-"2026-12-18 21:00 +0900"}
 CONTEST_SINCE=${CONTEST_SINCE:-"2026-12-18 23:00 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" <<'PYEOF'
+ADV_SINCE=${ADV_SINCE:-"2026-12-19 03:00 +0900"}
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" <<'PYEOF'
 import re, sys
 from datetime import datetime
 from pathlib import Path
 D, pid = Path(sys.argv[1]), sys.argv[2]
 ts = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M %z").timestamp()
-probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since = map(ts, sys.argv[3:11])
+probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since, adv_since = map(ts, sys.argv[3:12])
 B = D / "calls" / f"exec_{pid}.PROMPT.md"
 if not B.is_file():
     sys.exit(0)
@@ -257,6 +260,12 @@ if first_test and B.stat().st_mtime >= pred_since:
                "give SE <x>' or 'Prediction: none — <the one missing fact it measures>' (PROCESS.md 'Step 1: First test')")
     if re.match(r"none\b", pr.group(1).strip()) and len(re.sub(r"^none\W*", "", pr.group(1).strip())) < 10:
         refuse("'Prediction: none' needs the missing fact it measures")
+if B.stat().st_mtime >= adv_since:
+    av = line("Advances")
+    a = av.group(1).strip() if av else ""
+    if not re.search(r"\b(theory|design|prediction|test|revision)\b", a) and not (re.match(r"none\b", a) and len(a) > 15):
+        refuse("add 'Advances: <goal> — theory | design | prediction | test | revision' (the link of the goal's Cycle line "
+               "this probe advances) or 'Advances: none — <the outside question and why now>' (PROCESS.md 'Portfolio')")
 if line("Contrast") and B.stat().st_mtime >= contest_since:
     pr = line("Prediction")
     p = pr.group(1).strip() if pr else ""

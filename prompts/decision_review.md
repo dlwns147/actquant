@@ -18,14 +18,18 @@ only route to a goal that has had no first test. Check the Portfolio rule and th
 (directives.md, CHARTER section 1): a choice that would break either is a `violation`, with the line it breaks.
 Portfolio rule: before a fourth discretionary start on one topic within the last six first tests, the next start goes
 to a qualified first test of the longest-waiting goal (the user's parallel goals first; if none qualifies, the next
-batch is scoped to that goal). After two follow-ups on one object (design turns at the gate count too), the next
+batch is scoped to that goal). Follow-ups count by hypothesis: the steps one hypothesis's own cycle needs (the
+measurement it lacks, its implementation, a theory revision, its deciding test) are one hypothesis within the budget
+its Cycle line states. After two follow-ups on one object (new hypotheses on it; design turns at the gate count too), the next
 discretionary start goes to another topic; a candidate the gates rate strong or moderate is not dropped: it goes on by
 its First test, repair or PARK route and takes the next start after the outside test. A
 registered decisive step, a validity repair or a run the user asked for is finished first, with its basis quoted.
 Never a quota of GPU-hours, never seeds, model swaps or renamed arms as another topic, never a lower bar for the
 outside test. Name a missing option when a stronger one is visible in the records (a goal with
 no first test, a frontier row nobody holds, a parked claim whose `revive_if` is now met). Never prefer an option for
-being cheap or ready alone; never rank seeds, larger runs or renamed arms as new. Measure every option against the
+being cheap or ready alone; never rank seeds, larger runs or renamed arms as new. Prefer the option that completes
+the current cycle (theory -> design -> test against the strongest baseline -> revised theory) over one that opens a
+new object, unless the cycle's own evidence says it cannot complete. Measure every option against the
 charter's acceptance criterion: a stand-in (a fitted relation, a proxy, an intermediate quantity) is not the target,
 and an option set with no route to the acceptance test (from the best derived design, or the reason none is ready)
 gets that route under `missing`.

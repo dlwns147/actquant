@@ -29,6 +29,9 @@
   Closed candidates are what they ruled out, not progress. A model is relied on or credited only after its
   predictive assessment (scored vs a simple strong rival, retrodiction first; `UNASSESSED` in `--lanes`). A valid derivation's `design` goes to its test before
   another derivation on the same target; every contest states both predictions in advance.
+- The cycle is the unit of work (PROCESS.md "Portfolio"): each goal's `Cycle` line in Now; every start names the
+  link it advances (`Advances:`); a PARK, review limit or follow-up limit sends work back to the missing link, not to
+  a new object; follow-ups count by hypothesis; no derivation only to keep a lane busy.
 - A session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
@@ -66,5 +69,5 @@
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 0e782c0
+- Kit: 60bae6b
 <!-- /project:kit -->

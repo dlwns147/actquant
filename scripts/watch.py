@@ -907,6 +907,20 @@ def results(now=None) -> list:
     return out
 
 
+def strategy_due() -> str:
+    """A reminder when Now's Goal status counts three or more candidates closed since the last strategy review
+    (PROCESS.md "Goal strategy review"; 12-18: one project had nine before it opened one)."""
+    try:
+        now = Path("RESEARCH.md").read_text(errors="replace").split("## Now", 1)[1].split("\n## ", 1)[0]
+    except (OSError, IndexError):
+        return ""
+    ns = [int(n) for n in re.findall(r"closed (?:without[^:\n]*)?since (?:the |its )?last strategy review[^:\n]*:\s*(\d+)", now, re.I)]
+    if ns and max(ns) >= 3:
+        return (f"STRATEGY REVIEW due: {max(ns)} candidates closed since the last strategy review (Goal status): open the "
+                "goal strategy Decision review in this turn (PROCESS.md \"Portfolio\")")
+    return ""
+
+
 def unassessed() -> list:
     """Valid derivations whose models were never scored for prediction (PROCESS.md "Predictive assessment"; 12-18: no
     derivation in three projects had one; a model checked only when the user asked). Rows of one id are merged; an
@@ -963,6 +977,9 @@ def lanes() -> int:
         print(kb)
     for t in resume_tidy():                            # parts the Resume cannot show whole (user 12-18: no file caps)
         print(t)
+    sd = strategy_due()
+    if sd:
+        print(sd)
     ua_ = unassessed()
     if ua_:
         print(f"UNASSESSED: {', '.join(ua_)}: valid models never scored for prediction -> a predictive assessment each "
