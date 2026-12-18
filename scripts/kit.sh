@@ -204,6 +204,8 @@ cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'imp
 #     `Prediction: none — feasibility: <the fact>`.
 #   written after ADV_SINCE, every probe: `Advances: <goal> — theory | design | prediction | test | revision` or
 #     `Advances: none — <the outside question and why now>` (PROCESS.md "Portfolio": the cycle is the unit of work).
+#   written after OWN_SINCE, any brief with a `Contrast:` line: `Contribution: new — <what it decides differently> vs
+#     <the closest existing method>` | `existing — <its name>` | `none — <why>`; the last two never advance design / test.
 #   written after GROUND_SINCE: `Grounding: process/grounding/<id>` (its grounding.md non-empty) | `none — <why>`.
 PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
 BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
@@ -214,13 +216,14 @@ PRED_SINCE=${PRED_SINCE:-"2026-12-18 03:00 +0900"}
 FEEDS_SINCE=${FEEDS_SINCE:-"2026-12-18 21:00 +0900"}
 CONTEST_SINCE=${CONTEST_SINCE:-"2026-12-18 23:00 +0900"}
 ADV_SINCE=${ADV_SINCE:-"2026-12-19 03:00 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" <<'PYEOF'
+OWN_SINCE=${OWN_SINCE:-"2026-12-19 03:00 +0900"}
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" <<'PYEOF'
 import re, sys
 from datetime import datetime
 from pathlib import Path
 D, pid = Path(sys.argv[1]), sys.argv[2]
 ts = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M %z").timestamp()
-probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since, adv_since = map(ts, sys.argv[3:12])
+probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since, adv_since, own_since = map(ts, sys.argv[3:13])
 B = D / "calls" / f"exec_{pid}.PROMPT.md"
 if not B.is_file():
     sys.exit(0)
@@ -314,6 +317,17 @@ if line("Contrast") and B.stat().st_mtime >= contest_since:
         refuse("a contest (a 'Contrast:' line) states both sides in advance: 'Prediction: <ours: value, interval, "
                "inequality or rank, and its source> vs <the strongest baseline at equal resources: ...>' "
                "('Prediction: none — feasibility: <the fact>' only for a feasibility fact) (PROCESS.md 'Step 1: First test')")
+if line("Contrast") and B.stat().st_mtime >= own_since:
+    co = line("Contribution")
+    c = co.group(1).strip() if co else ""
+    if not (re.match(r"new\b.{10,}\bvs\.?\s+\S", c) or re.match(r"(existing|none)\b\W+\w.{2,}", c)):
+        refuse("a contest says whose method it tests: 'Contribution: new — <what ours decides differently> vs <the closest "
+               "existing method>' | 'existing — <the method's name>' | 'none — <why it is measured>' (PROCESS.md 'Portfolio')")
+    av = line("Advances")
+    if not c.startswith("new") and av and re.search(r"(—|–|-)\s*(design|test)\b", av.group(1)):
+        refuse("an existing method (or none) is not ours: its run is a baseline measurement and cannot advance 'design' or "
+               "'test' of our cycle; go back to theory, or say 'Advances: none — <what the baseline number decides>' "
+               "(PROCESS.md 'Portfolio')")
 if n >= 1 and not line("Already measured"):
     refuse("an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>'")
 if n >= 4 and not line("Plan"):

@@ -25,6 +25,8 @@
 - The cycle is the unit of work (PROCESS.md "Portfolio"): each goal's `Cycle` line in Now; every start names the
   link it advances (`Advances:`); a PARK, review limit or follow-up limit sends work back to the missing link, not to
   a new object; follow-ups count by hypothesis; no derivation only to keep a lane busy.
+  No contribution, not our method: a method that equals or reduces to an existing one makes ours `none` and the
+  existing one a baseline; contest briefs carry `Contribution:`.
 - Every status or progress report opens with the goal status: the charter criterion, met / not met, the best result
   against the reference, credited only to what produced it, and the cycles completed (a derived design tested
   against the strongest baseline with a frozen prediction, fed back to theory) (PROCESS.md "Goal status first").

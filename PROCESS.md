@@ -486,6 +486,13 @@ start (probe, First test, derivation, consult) says which link it advances: `Adv
 prediction | test | revision`, or `Advances: none — <the outside question and why now>`; `ex` checks the line in
 probe briefs. A rule outcome (PARK, a review limit, a follow-up limit) sends the work back to the cycle's missing link,
 not to a new object.
+**No contribution, not our method.** The method on the `Cycle` line carries `contribution: new — <what it decides
+differently> vs <the closest existing method>`, or the line says `method: none`. When a derivation, review or reading
+shows that the method equals or reduces to an existing one, the method becomes `none` in that turn, the existing one
+stays a baseline under its own name, and the cycle goes back to theory; better tuning or a correct implementation of
+an existing method is not a contribution. Every contest brief (a `Contrast:` line) carries `Contribution: new — <...>
+vs <...> | existing — <name> | none — <why it is measured>`; `existing` / `none` is a baseline measurement: it advances
+neither `design` nor `test` and completes no cycle (`ex` checks).
 At every close and before choosing areas:
 - List in Now the topic of each of the last six first tests, and per active charter goal its last first test and the
   last decision it changed.

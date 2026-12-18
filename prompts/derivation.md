@@ -52,7 +52,8 @@ Write the derivation:
   which facts) or judgment. A fitted relation in `facts/` is a rival to beat or a fact to explain, never the model.
 - **Design**: the design choice the result fixes for the decision in `task.md` (a method, an allocation, a rule), how
   it differs from the incumbent, and the cheapest test that decides it against the strongest baseline at equal
-  resources with your prediction for both; or `none` with the blocker that prevents a design.
+  resources with your prediction for both; or `none` with the blocker that prevents a design. A choice that equals or reduces to an existing method
+  is `none — reduces to <its name>`: an existing method is a baseline, never the design.
 - **Obligations**: the constants to measure and the assumptions to check, each with the cheapest check and what each
   outcome means for the scope (a violated assumption narrows the scope or needs a new derivation; it does not refute a
   correct proof).

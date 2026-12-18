@@ -20,7 +20,8 @@ Check, in order:
 
 6. **Design**: does the author's `design` follow from the statement (not from judgment or a fitted relation), differ
    from the incumbent, and come with a test against the strongest baseline at equal resources whose outcomes the
-   predictions separate? A missing or unsupported design is a review point; `none` needs its blocker.
+   predictions separate? A missing or unsupported design is a review point; `none` needs its blocker. Compare it
+   with the closest existing method: when the two make the same decisions, the design is `none — reduces to <name>`.
 
 7. **Open assumptions**: rank the assumptions not yet shown to hold by the decision each changes; for each, its
    cheapest check (an argument, data in hand, or a measurement).

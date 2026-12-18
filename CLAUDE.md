@@ -33,6 +33,8 @@
 - The cycle is the unit of work (PROCESS.md "Portfolio"): each goal's `Cycle` line in Now; every start names the
   link it advances (`Advances:`); a PARK, review limit or follow-up limit sends work back to the missing link, not to
   a new object; follow-ups count by hypothesis; no derivation only to keep a lane busy.
+  No contribution, not our method: a method that equals or reduces to an existing one makes ours `none` and the
+  existing one a baseline; contest briefs carry `Contribution:`.
 - A session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
@@ -70,5 +72,5 @@
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 2e688c2
+- Kit: a7c87c6
 <!-- /project:kit -->

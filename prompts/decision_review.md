@@ -12,6 +12,10 @@ purpose: judge from the charter's goals and the facts, not from the current plan
 decision, and why (for a batch's areas: up to three areas, each with the frontier row, its open point and the goal it
 serves; prefer goals and rows with no recent first test). Then judge the listed options against it.
 
+For an option that tests or builds a method, assume the method already exists: what decision would still change
+because of this project's contribution? If none, it is a baseline measurement, not a test of the project's method; say so
+in its reason.
+
 For each option say which open decision of the charter or which frontier row its outcome would change, how much,
 and at what cost; whether it is a follow-up on an object that already had two, a re-ask of a rejected family, or the
 only route to a goal that has had no first test. Check the Portfolio rule and the recorded scope of each user direction
