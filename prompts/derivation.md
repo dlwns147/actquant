@@ -7,7 +7,12 @@ decision it serves), `CHARTER.md`, `directives.md`, `earlier/` (earlier derivati
 with their criterion, units and scope). For large records grep first. Use the latest and best related work: cite the
 passage you build on and say what you extend.
 
-**First, the feasibility check** (12-18: many derivations ended `known`, or valid but unable to predict, only after
+**First, the framing** (12-18: a PI-written task posed two hypotheses that the author later found both wrong): the
+PI wrote `task.md` alone. Before anything else, judge the question, its candidate answers and its scope as posed: do
+they fit the facts and the decision? If not, say why and state the corrected question and answers, and work on those
+(`framing: kept | restated: <the corrected question>` in the block). The PI applies a restatement without a new call.
+
+**Then, the feasibility check** (12-18: many derivations ended `known`, or valid but unable to predict, only after
 several review rounds). Before any proof, answer in a few lines:
 - **Known?** The nearest published or textbook result (search), and what this derivation would add to it. If it adds
   nothing the decision needs, stop: `status: known` with the citation.
@@ -56,6 +61,7 @@ Write the derivation:
 End with exactly one block (with `status: known | blocked`, only `feasibility` is filled):
 ```derivation
 status: "derive | known | blocked"
+framing: "kept | restated: <corrected question, answers, what each decides>"
 feasibility: {nearest: "...", adds: "...", forecast_vs_rival: "...", inputs: [{what: "...", source: "facts/... | check: ... | not observable"}], held_out: "...", precision_needed: "...", blocked_by: "cheapest check | outcome -> meaning"}
 model: "..."
 assumptions: [{id: A1, statement: "...", basis: "...", check: "cheapest check | outcome -> scope"}]

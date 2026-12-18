@@ -46,7 +46,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Result reader | `codex exec`, read-only, blind to the PI's notes ("Result reading"); its `next` is Codex's own proposal for the next step | gpt-6.2-sol / medium (`cxm`, resumed per experiment: `cxmr`) when it picks the next probe; gpt-6.3-astra / medium (`cx`, `cxr`) for a First test result or a result about to become a finding, candidate, method in use or digest line | the new results, their briefs, earlier probes, charter, directives | `process/readings/<E>-<pN>/reading.md` |
 | Design co-proposer, consultant | `codex exec`, read-only, blind to the PI's draft ("Theses and user directions", recipe 1; "Directives", Consult on a question) | gpt-6.2-sol / medium (`cxm`) | the user's request, charter, frontier, observations, attached results | `scouts/<date>-req-<x>/codex.md` |
 | Analysis note | `codex exec`, read-only, before a measurement is chosen ("Step 1: Derivation", analysis note) | gpt-6.2-sol / medium (`cxm`) | `task.md` with the question, the decision and the facts | `process/notes/<id>/note.md` |
-| Derivation author, proof reviewer | the model whose scout proposed it (PI / user: Codex), the other model reviews; read-only | Codex gpt-6.3-astra / medium (`cx`, revisions fresh `cx`); Claude Opus / medium (`cl`; revisions fresh `cl`) | a derivation packet ("Step 1: Derivation") | `process/derivations/<id>/derivation.md`, `review_N.md` |
+| Derivation author, proof reviewer | the model whose scout proposed it (PI / user: Codex), the other model reviews; read-only | author: Codex gpt-6.2-sol / medium (`cxm`) or Claude Sonnet / medium (`CL_MODEL=sonnet cl`); a revision after a `gap` review may use the top tier (`cx` / `cl`); proof reviewer (fixes the verdict): Codex gpt-6.3-astra / medium (`cx`) or Claude Opus / medium (`cl`) | a derivation packet ("Step 1: Derivation") | `process/derivations/<id>/derivation.md`, `review_N.md` |
 | Executor | `claude -p`, a fresh call per brief | three tiers (step 5); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium (`cx`) for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed at the same commit (other setting), other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
@@ -545,7 +545,9 @@ Codex reads every exploratory result blind and proposes the next step itself; th
 - **When**: every First test or probe result before it moves the plan: before the next probe, design, setting choice
   or drop that rests on it, and before a `finding`, candidate, "method in use" or digest line. Not needed: a fact a
   review uses (the reviewer reads it), the next step an earlier brief fixed before the result came (`Basis:
-  committed`), a retry of a failed call. Every result of the experiment since its last reading goes in one call.
+  committed`), a retry of a failed call, and a step whose evidence did not change since the last reading (the same
+  result files: reuse that reading). Every result of the experiment since its last reading goes in one call, and a
+  decision check on evidence a reading already covers cites that reading instead of a new call.
 - **Model** (cost): sol medium for a reading that picks the next probe step; astra for a First test result or a result
   about to become a finding, candidate, method in use or digest line (an earlier sol reading is then re-read by astra
   only if that use follows).
@@ -920,7 +922,7 @@ in its own right, apart from proof validity. In every component, analysis comes 
 - **Packet** `P=process/derivations/<id>`: `task.md` (the question, its source, the gate lines when gated, the decision it serves), CHARTER.md,
   `directives.md` (`python3 scripts/directives.py every`), `earlier/` (earlier derivations of the component and their
   reviews), `facts/` (measured facts with criterion, units, scope); `sed "s/{id}/<id>/g" prompts/derivation.md >
-  $P/PROMPT.md`; author `cx` (Codex) or `cl` (Claude) to `$P/derivation.md`; save its block.
+  $P/PROMPT.md`; author `cxm` (Codex sol) or `CL_MODEL=sonnet cl` (Claude) to `$P/derivation.md`; save its block.
 - **Feasibility first** (in the same author call): the author names the nearest known result, the forecast that
   separates it from the simplest strong rival, the inputs both need (in `facts/`, measurable, or not observable) and
   the held-out precision needed. A missing number alone never blocks: the author derives the conditional result
@@ -937,7 +939,8 @@ in its own right, apart from proof validity. In every component, analysis comes 
   | `valid`, `predictive: not ready` | recorded with its scope; when the decision rests on its predictions, one revision (a fresh author call, below) for the missing part (derived numbers, fitted constants, a held-out fact, the rival's prediction), then a fresh review; still not ready -> its forecasts are labelled judgment; it still gets its predictive assessment (below), and a First test that rests on it says so |
   | `gap` | the author revises, then a fresh review; after three rounds the open step goes to Now as the component's blocker; more rounds while the same missing fact controls the decision are not run |
 
-  **Revisions are fresh calls** by the same author model, not thread resumes (12-18: resumed revisions took 30-80 min,
+  **Revisions are fresh calls** by the same author family (a revision after a `gap` review may use the top tier),
+  not thread resumes (12-18: resumed revisions took 30-80 min,
   fresh author calls 5-10): `rev_N/` holds the packet (task.md, CHARTER.md, directives.md, facts/, `reviewed.md` = the
   exact version just reviewed, `review.md` = the latest review, `open.md` = earlier objections still open) and
   PROMPT.md from prompts/derivation.md; the reviewed version is kept as `rev_N/reviewed.md`; the answer replaces
@@ -964,6 +967,11 @@ in its own right, apart from proof validity. In every component, analysis comes 
   goes to that test (a First test with its `Prediction:`) before another derivation on the same target; a blocker is
   checked (its controlling measurement) before another derivation that rests on it. The theory -> design -> test ->
   revised theory cycle is what the goal counts ("Goal status first").
+- **Framing is checked by the author.** The PI writes `task.md` alone, so the author (the other model's view on a
+  PI-framed question) judges the question and candidate answers first and restates them when they are wrong
+  (`framing:` in its block); the PI records a restatement in Now and the derivation proceeds on it. A probe brief built
+  from a review's or reading's open list quotes each item it takes, verbatim with its source line
+  (`Open items: review_N open[k]: "<quote>"`), so the brief cannot narrow or recast it.
 - **Open assumptions stay visible**: the proof review ranks the open assumptions by the decision each changes and its
   cheapest check (`open:` in its block); Now keeps one line per valid derivation with the top open ones, and every
   Result reading packet gets `knowledge/derivations.jsonl`.

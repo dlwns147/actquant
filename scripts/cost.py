@@ -325,7 +325,24 @@ def line(m: dict, root: Path | None = None) -> str:
             s += (f"; 7 d: Claude ${usd:.0f}" + (f", ${usd / a:.0f} per claim adopted ({a})" if a else "")
                   + (f", ${usd / e:.0f} per experiment closed ({e})" if e else "")
                   + (f", ${usd / dcs:.1f} per decision recorded ({dcs})" if dcs else ""))
+        cy = cycles(root)
+        if cy is not None:
+            wk = measure(root, 24 * 7) if m["hours"] != 24 * 7 else m
+            usd = sum(wk["claude_usd"].values()) + wk["pi_usd"]
+            s += (f"; cycles completed (Now): {cy}" + (f", ${usd / cy:.0f} per cycle (7 d spend)" if cy else
+                                                      f", none for ${usd:.0f} spent in 7 d"))
     return s
+
+
+def cycles(root: Path):
+    """Completed theory -> design -> test -> theory cycles, summed over the Goal status lines of RESEARCH.md Now
+    (PROCESS.md "Goal status first"); None when Now does not say."""
+    try:
+        now = (root / "RESEARCH.md").read_text(errors="replace").split("## Now", 1)[1].split("\n## ", 1)[0]
+    except (OSError, IndexError):
+        return None
+    ns = re.findall(r"cycles completed[^:\n]*:\s*(\d+)", now, re.I)
+    return sum(int(n) for n in ns) if ns else None
 
 
 def last_logged(root: Path):

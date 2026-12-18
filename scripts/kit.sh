@@ -124,12 +124,26 @@ clsr() { CL_MODEL=sonnet clr "$@"; }
 cxs() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 cxl() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 RO="--setting-sources user --max-budget-usd 5 --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format json"
-cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder." \
-  --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3") && cresult "$3" "$2"; }
+# cstamp <receipt> <start>: add the call's own times, model and folder to a Claude receipt (12-18: receipts had no time,
+# so cost.py windowed them by file mtime, which a copy or mass touch resets; $37-$120 a day were counted as untimed).
+cstamp() { python3 - "$1" "$2" "${CL_MODEL:-opus}" "$(basename "$(dirname "$1")")" <<'PY' 2>/dev/null || true
+import datetime as dt, json, sys
+f, s, m, d = sys.argv[1:5]
+try:
+    j = json.load(open(f))
+except (OSError, ValueError):
+    sys.exit(0)
+if isinstance(j, dict):
+    j.update({"timestamp": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"), "kit_start": s, "kit_model": m, "kit_folder": d})
+    json.dump(j, open(f, "w"))
+PY
+}
+cl() { local s; s=$(date -u +%FT%T); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder." \
+  --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 # resume a finished read-only call with a new message (stage 2 of a scout): same folder, cache reused
-clr() { sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
+clr() { local s; s=$(date -u +%FT%T); sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
   FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." --resume "$sid" --model "${CL_MODEL:-opus}" --effort medium \
-  $RO < /dev/null > "$3") && cresult "$3" "$2"; }
+  $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 cxr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.3-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
@@ -347,7 +361,7 @@ ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }
   : > "$D/calls/exec_$2.jsonl"
   pid=$(KIT_NO_HOOK=1 spawn "$D/calls/exec_$2.jsonl" "$D/calls/exec_$2.err" bash -c \
-    'python3 "$0" wait --touch "$1" && shift && exec nice -n 10 ionice -c2 -n7 "$@"' "$SLOTS" "$D/calls/exec_$2.jsonl" "$CLAUDE" -p \
+    'python3 "$0" wait --touch "$1" && shift && printf "{\"type\": \"kit_start\", \"timestamp\": \"%s\"}\n" "$(date -u +%FT%T)" && exec nice -n 10 ionice -c2 -n7 "$@"' "$SLOTS" "$D/calls/exec_$2.jsonl" "$CLAUDE" -p \
     "Read $D/calls/exec_$2.PROMPT.md and follow it." --model "$M" --effort "$X" --setting-sources user \
     --max-budget-usd "$C" --permission-mode dontAsk --tools Read,Grep,Glob,Edit,Write,Bash \
     --allowedTools Read,Grep,Glob,Edit,Write,Bash --output-format stream-json --verbose \

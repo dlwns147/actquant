@@ -120,3 +120,4 @@
 - G-85 · 12-18 17:5x · "아니 그니까 어떤 모델링이 뭐가 잘작동하는데" / "아니 모델링을 했으면 예측이 잘되는지를 확인을 해야지" -> how to work (D-142): predictive validation of every model; started E-0150.
 - G-86 · 12-18 18:0x · "아니 KV 는 왜 가져오는데 갑자기? state 쪽 모델링 예측이 잘 작동하냐고" -> state first confirmed (G-81); predictive test of the STATE cost model E-0152; KV test E-0151 finishes but is not reported ahead of state.
 - G-87 · 12-18 20:1x · "내가 JSD 를 제안하긴 했지만 JSD 를 꼭 써야하나? 모델링에 의해 더 좋은게 있으면 그걸 써도 되는데" / "그니까 score 로 꼭 JSD 써야하냐고" -> the score of a plan is free: JSD is not required (lifts "proxy JSD" in D-144 as a requirement); a better quantity may come from the modeling. Consult process/consults/1218-2015.
+- G-88 · 12-18 20:2x · "정답률 자체를 기반으로 의존해도 되나? 이건 너무 이산적이지 않나" -> question on the signal the cost is built from; consult process/consults/1218-2015 (answer_2).

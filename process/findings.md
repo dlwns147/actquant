@@ -1,5 +1,14 @@
 # Findings digests (newest first)
 
+## 2026-12-18 20:3x
+Where the project stands: the goal of a state cost model better than the published one (GGA's squared-gradient score) is not met, and no theory-design-test cycle is complete. The best result is still the solver: an exact knapsack over GGA's own scores beats its allocation rule at 7-9 MB (+3.7 +- 1.2 points at 9.09 MB, development items). What is missing is a quantity worth predicting: the one used so far does not follow accuracy.
+
+- Does the published score rank equal-memory state allocations by the damage they do? Not shown. On 24 allocations that differ in two heads' widths, its rank correlation with the measured change in output distance was 0.02 to 0.19, all compatible with zero. The measured change itself did not repeat between two documents (0.05), so the test could not have credited a good model either. Two documents, one seed. [E-0152 p2, p3]
+- Why are outputs so different between nearly equal allocations? Changing anything in an early layer appears to redraw the rounding errors of all later computation. A formula from this idea, with no fitted number and fixed before the check, gave the distance between any two changed allocations within 2.4% and 8.6% on the two documents; adding up independent per-head effects was off by 62% and 77%. Changes: output distance is mostly generic movement. The formula does not predict which allocation is better: an extension to the loss failed on separated text blocks. [E-0152 p5, p6]
+- Is the distance to the unquantized model's outputs a good score? No, not as used: of two equal-memory allocations, the one with the smaller distance scored about 5 points lower in accuracy (5.1 +- 2.2, 120 development items). Changes: it is retired as the score. [DEC-1218-ci]
+- Do five KV cost models rank equal-memory KV allocations? On one document the plain averaged gradient ranked best (0.55); our own cost overstated the damage 8 to 11 times. One document only, no general claim. [E-0151 p1]
+Next: a per-head cost defined by the change in the chance of a correct answer is derived and under proof review; whether a continuous signal can stand in for 0/1 grades is being checked.
+
 ## 2026-12-18 16:3x
 Where the project stands: the goal of a state cost model that predicts precision damage better than the published one (GGA's squared-gradient score) is not met. Our only gain is the solver: an exact knapsack over GGA's own per-head scores beats GGA's allocation rule when state memory is scarce (7-9 MB). Today every candidate cost model was closed without beating the published score, and we found that no model, including the published one, has been checked for how well it predicts held-out damage.
 

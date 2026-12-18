@@ -13,6 +13,14 @@ def load_plan(path):
     bits = np.concatenate([p['plan'][l][0].numpy() for l in range(24)]).astype(int)
     meta = {k: v for k, v in p.items() if k != 'plan'}
     return bits, meta
+def rep64(g, N=64):
+    if not g or len(g) < N: return False
+    seen = set()
+    for i in range(len(g)-N+1):
+        t = hash(tuple(g[i:i+N]))
+        if t in seen: return True
+        seen.add(t)
+    return False
 inv = {}
 files = []
 for d in ['acc12', 'acc26', 'acc52', 'acc138']:
@@ -46,7 +54,7 @@ for f in files:
     for x in pm:
         v = vals.get((x['id'], x['k']))
         if v is None: continue
-        rows.append(dict(id=x['id'], k=x['k'], seed=x.get('seed'), value=float(v['value']), cap=bool(x['hit_cap']), n_gen=x['n_gen'], ids=x.get('gen_ids')))
+        rows.append(dict(id=x['id'], k=x['k'], seed=x.get('seed'), value=float(v['value']), cap=bool(x['hit_cap']), n_gen=x['n_gen'], rep64=rep64(x.get('gen_ids'))))
     inv[f'{d}/{arm}'] = dict(file=f, arm=arm, dir=d, kv=kv, kvplan=kvp, s32=s32, state=r0['state'], cap=r0['cap'], W=W, meta={k: str(v)[:60] for k, v in meta.items()},
         bits=None if bits is None else bits.tolist(),
         state_bytes=None if bits is None else int(sum(hb(int(b)) for b in bits) + QPH*n + 96),

@@ -8,7 +8,7 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 - Method in use: state = DP over GGA's 2K Eq. 8 costs, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3 (KIVI g128 family). No cost model of our own adopted.
 - Math target: state - a state precision cost that captures finite-horizon error growth on the codec path (exponential growth seen at 2 and 3 bit, E-0148); blockers: csx1 (feedback vs exogenous), stc1 (4-bit path). KV waits.
 - Reply owed: none.
-- Running: derivation vsp1 (Codex author: state cost = signed change in P(correct answer), vs Eq. 8); E-0153 p1 (records: do Eq. 8 / JSD / simple rules order equal-byte plans like accuracy?).
+- Running: vsp1 proof review 1 (Claude; state cost = change in P(correct)); consult 1218-2015-2 (G-88: a continuous correctness signal instead of 0/1 grades?); E-0153 p1 (records: which score orders plans like accuracy?).
 - JSD retired as a plan score (G-87, DEC-1218-ci); E-0152 p5: any early change redraws downstream errors (distance = max(M), error 2.4% / 8.6%); p6: that does not predict the loss.
 - Next: vsp1 proof review; E-0153 reading; then wide equal-byte plans judged by paired accuracy with both forecasts frozen.
 - Ruled out: stride 1 (G-51 user), 2-bit-base costs (G-57 user), head groups in state costs (G-62 user), gradient costs as OUR method (DEC-1217-d), KV-first while state open (G-81, until 1218-stc1-next).
