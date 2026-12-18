@@ -4,13 +4,13 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best result vs reference: DP allocator over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH p12 dev: 9.09 MB head +3.7+-1.2; 7 MB group +16..+19) - credited to the allocator, not a cost model; joint KV+state DP ties incumbents (72 -1.4, 82 +1.8, 93 +1.1). Cycles completed (theory -> design -> test vs baseline -> theory): 0. Closed since the last strategy review: 1 (stc1 PARK).
-- Cycle (state, G-80): theory = additive per-head squared-error cost (Eq. 8 form); method = head DP; strongest baseline = GGA+PW rule; frozen prediction = rank of equal-byte exchanges; last result = not shown (E-0152 p2); meaning = the target itself does not repeat between documents (p3); budget 10 GPU-h, spent 2.3; missing link = a repeatable test quantity, then a theory of the expected loss.
+- Cycle (state, G-80): theory = per-head cost from the change in P(correct) (vsp1, in derivation), replacing additive squared-error cost; method = head DP over it; strongest baseline = GGA Eq. 8 with the same DP; frozen prediction = missing; last result = no cost shown to rank swaps, JSD order opposite to accuracy; budget 10 GPU-h, spent 2.3; missing link = theory.
 - Method in use: state = DP over GGA's 2K Eq. 8 costs, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3 (KIVI g128 family). No cost model of our own adopted.
 - Math target: state - a state precision cost that captures finite-horizon error growth on the codec path (exponential growth seen at 2 and 3 bit, E-0148); blockers: csx1 (feedback vs exogenous), stc1 (4-bit path). KV waits.
 - Reply owed: none.
-- Running: E-0152 p6 (CPU): does T = J - M carry the loss change D? -> reading; consult 1218-2015 (G-87: which score replaces JSD?).
-- E-0152 p5: shared redraw holds for movements (distance of two swapped plans = max(M), error 2.4% / 8.6%, 276/276 pairs; sum rule off 62-77%); says nothing yet on loss D. PI: about 0.017 of the 0.0267 base loss may be a redraw floor (DEC-1218-cf).
-- Next: p6 + consult -> choose the score by its agreement with known accuracies -> null control (floor) -> wide plan panel; score cak1, srp1 + a rank rule there; Codex's route: a feedback-aware cost (csx1 blocker) tested on it.
+- Running: derivation vsp1 (Codex author: state cost = signed change in P(correct answer), vs Eq. 8); E-0153 p1 (records: do Eq. 8 / JSD / simple rules order equal-byte plans like accuracy?); Codex reading of E-0152 p6.
+- JSD retired as a plan score (G-87, DEC-1218-ci); E-0152 p5: any early change redraws downstream errors (distance = max(M), error 2.4% / 8.6%); p6: that does not predict the loss.
+- Next: vsp1 proof review; E-0153 reading; then wide equal-byte plans judged by paired accuracy with both forecasts frozen.
 - Ruled out: stride 1 (G-51 user), 2-bit-base costs (G-57 user), head groups in state costs (G-62 user), gradient costs as OUR method (DEC-1217-d), KV-first while state open (G-81, until 1218-stc1-next).
 - Portfolio: last first tests: E-0144 OP-Eq8 (state, retired C-0172), E-0146 (state, retired C-0177), E-0147 (state, closed C-0176); KV: none since E-0137. Facts: fp32 vs 7 MB state +29.9 pt (E-0142); one width exchange moves outputs (TV 0.06) not quality (+-0.0005, E-0147); K3 KV makes state errors ~100x first-order (E-0145).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.

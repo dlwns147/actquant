@@ -1,0 +1,3 @@
+{"type":"thread.started","thread_id":"01a288dd-3c38-7cc1-869e-e18fffcaf766"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll read PROMPT.md first, then use targeted searches for large files and code.","phase":"commentary"}}
