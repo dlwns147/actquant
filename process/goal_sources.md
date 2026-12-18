@@ -124,3 +124,4 @@
 - G-89 · 12-18 20:5x · "그니까 정답률 자체를 쓰면 벤치마크에 너무 종속적이 잖아" -> accuracy does not define, calibrate or train the cost; the cost comes from benchmark-free quantities of the model and codec; held-out benchmarks (more than one task) are the verdict only. Consult process/consults/1218-2015 (answer_3).
 - (how to work) 12-18 20:5x · "혼자 결정, 제안하지 말고 코덱스랑 논의해" -> D-146.
 - (how to work) 12-18 21:2x · "slurm 에서 진행하게 정리ㅓ해봐" (arrange things so the work proceeds on Slurm) -> prepare the move (PROCESS.md "Moving").
+- G-90 · 12-18 23:2x · "좀 다양한 분야를 고려해서 모델링을 제안해보면 안되나? 관련 프로세스를 밟아봐" / "그니까 양자화 뿐만 아니라 적용할수 있는 모든 분야의 연구 같은데서 가져와볼만한 모델링을 제안하면안되나? quant 쪽만 보지말고" -> adds an area, suspends nothing: cost models for the state (then KV) imported from any applicable research field, not only quantization; proposed by PI and Codex blind to each other, both gated. E-0154 goes on.

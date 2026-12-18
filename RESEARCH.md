@@ -14,6 +14,7 @@ Updated: 2026-12-18 21:50 KST (PI on gsai-login-2, Slurm; kit a7c87c6) (previous
 - Blocker risk: csx1 (error-dependent write residual) may return (rwe1 item 3).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
 ## Queue (last progress)
+- [12-18 23:3x] R: G-90 state cost models imported from any research field (PI + Codex blind proposals -> both gates) -> done when the gated designs are compared in a reply and the survivor goes to a derivation.
 - [12-18 22:0x] KV cost model (no KV first test since E-0137; Codex 1218-rwe1-next): after the rwe1 verdict, a batch on how KV quantization error accumulates over long decoding; G-81 keeps state first.
 - [12-18 21:5x] predictive assessment (or a reasoned none) for the valid models cak1 and srp1: Codex names the test or the reason at the rwe1 review wake.
 - [12-18 04:0x] R: G-79/G-80/G-81 STATE model first (then KV) mixed-precision models beating the best published modeling -> done when both designs are gated and the reply compares them.
