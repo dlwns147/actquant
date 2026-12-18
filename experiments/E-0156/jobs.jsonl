@@ -125,3 +125,72 @@
 {"run_id": "E-0156-acc156p3_math_GGA644_k23", "event": "eta", "t": 1797634660, "eta_note": "12 p3 jobs at about 15-30 min each (PACE-4/8 about 2,300-2,600 tok/s per GPU); PACE-4/8 k01 jobs on GPUs 5 and 6 started 22:37-22:39 UTC 2026-12-18, the rest as gs15 GPUs free after the p2 queues; whole p3 set expected within about 3-5 h wall"}
 {"run_id": "E-0156-acc156p3_zebra_DP644_k23", "event": "eta", "t": 1797634660, "eta_note": "12 p3 jobs at about 15-30 min each (PACE-4/8 about 2,300-2,600 tok/s per GPU); PACE-4/8 k01 jobs on GPUs 5 and 6 started 22:37-22:39 UTC 2026-12-18, the rest as gs15 GPUs free after the p2 queues; whole p3 set expected within about 3-5 h wall"}
 {"run_id": "E-0156-acc156p3_zebra_GGA644_k23", "event": "eta", "t": 1797634660, "eta_note": "12 p3 jobs at about 15-30 min each (PACE-4/8 about 2,300-2,600 tok/s per GPU); PACE-4/8 k01 jobs on GPUs 5 and 6 started 22:37-22:39 UTC 2026-12-18, the rest as gs15 GPUs free after the p2 queues; whole p3 set expected within about 3-5 h wall"}
+{"run_id": "E-0156-calib1", "event": "end", "status": "failed", "rc": null, "t": 1797628007, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-calib2", "event": "end", "status": "failed", "rc": null, "t": 1797630107, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke_sm_STEP579_math", "event": "end", "status": "done", "rc": 0, "t": 1797630396, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke_sm_fp32_math", "event": "end", "status": "done", "rc": 0, "t": 1797630391, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke_sm_GGA579_math", "event": "end", "status": "done", "rc": 0, "t": 1797630395, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke_sm_DP579_math", "event": "end", "status": "done", "rc": 0, "t": 1797630395, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke_sm_fp32_zebra", "event": "end", "status": "done", "rc": 0, "t": 1797630508, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke_sm_DP579_zebra", "event": "end", "status": "done", "rc": 0, "t": 1797630519, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke_sm_GGA579_zebra", "event": "end", "status": "done", "rc": 0, "t": 1797630518, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke_sm_STEP579_zebra", "event": "end", "status": "done", "rc": 0, "t": 1797630519, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_math_STEP579_k01", "event": "end", "status": "done", "rc": 0, "t": 1797631732, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_math_GGA579_k01", "event": "end", "status": "done", "rc": 0, "t": 1797631554, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_math_DP579_k01", "event": "end", "status": "done", "rc": 0, "t": 1797631561, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_math_fp32_k01", "event": "end", "status": "done", "rc": 0, "t": 1797631377, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_zebra_STEP579_k01", "event": "end", "status": "done", "rc": 0, "t": 1797631984, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_zebra_GGA579_k01", "event": "end", "status": "done", "rc": 0, "t": 1797631707, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_math_EQ8M47_k01", "event": "end", "status": "done", "rc": 0, "t": 1797635777, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_math_EQ8M47_k23", "event": "end", "status": "done", "rc": 0, "t": 1797635085, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_zebra_P52DB77_k23", "event": "end", "status": "done", "rc": 0, "t": 1797636877, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_zebra_EQ8M47_k01", "event": "end", "status": "done", "rc": 0, "t": 1797635715, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_math_ASTEP7_k01", "event": "end", "status": "done", "rc": 0, "t": 1797637407, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_zebra_EQ8M47_k23", "event": "end", "status": "done", "rc": 0, "t": 1797635111, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_math_ASTEP7_k23", "event": "end", "status": "done", "rc": 0, "t": 1797636799, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_math_P52DB77_k01", "event": "end", "status": "done", "rc": 0, "t": 1797634449, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_zebra_ASTEP7_k01", "event": "end", "status": "done", "rc": 0, "t": 1797636525, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_math_P52DB77_k23", "event": "end", "status": "done", "rc": 0, "t": 1797633968, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_zebra_ASTEP7_k23", "event": "end", "status": "done", "rc": 0, "t": 1797635923, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p3_math_PACE48_k01", "event": "end", "status": "done", "rc": 0, "t": 1797634717, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p3_zebra_PACE48_k01", "event": "end", "status": "done", "rc": 0, "t": 1797634881, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p3_math_DP644_k01", "event": "end", "status": "done", "rc": 0, "t": 1797635719, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p3_math_GGA644_k01", "event": "end", "status": "done", "rc": 0, "t": 1797635847, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p3_zebra_DP644_k01", "event": "end", "status": "done", "rc": 0, "t": 1797636782, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p3_zebra_GGA644_k01", "event": "end", "status": "done", "rc": 0, "t": 1797636923, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p3_math_PACE48_k23", "event": "end", "status": "done", "rc": 0, "t": 1797637242, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_math_GGA579_k23", "event": "end", "status": "done", "rc": 0, "t": 1797632396, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_zebra_fp32_k01", "event": "end", "status": "done", "rc": 0, "t": 1797632377, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_math_STEP579_k23", "event": "end", "status": "done", "rc": 0, "t": 1797632732, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_math_fp32_k23", "event": "end", "status": "done", "rc": 0, "t": 1797632539, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_zebra_DP579_k01", "event": "end", "status": "done", "rc": 0, "t": 1797632846, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_math_DP579_k23", "event": "end", "status": "done", "rc": 0, "t": 1797632977, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_zebra_GGA579_k23", "event": "end", "status": "done", "rc": 0, "t": 1797633580, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_zebra_fp32_k23", "event": "end", "status": "done", "rc": 0, "t": 1797633213, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_zebra_DP579_k23", "event": "end", "status": "done", "rc": 0, "t": 1797633894, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156_zebra_STEP579_k23", "event": "end", "status": "done", "rc": 0, "t": 1797634273, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke3_p3s_OFF_math", "event": "end", "status": "done", "rc": 0, "t": 1797633216, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke3_p3s_PACE48_math", "event": "end", "status": "done", "rc": 0, "t": 1797633232, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-accsmoke3_p3s_PACE48_zebra", "event": "end", "status": "done", "rc": 0, "t": 1797633367, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-p3chk", "event": "end", "status": "failed", "rc": 1, "t": 1797633575, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-p3chk2", "event": "end", "status": "done", "rc": 0, "t": 1797634544, "by": "PI 12-19 08:5x: copied from gs15 jobs.jsonl end line"}
+{"run_id": "E-0156-acc156p2_zebra_P52DB77_k01", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-acc156p2_math_APACE7_k01", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-acc156p2_math_APACE7_k23", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-acc156p2_zebra_APACE7_k01", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-acc156p2_zebra_APACE7_k23", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-acc156p3_zebra_PACE48_k23", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-acc156p3_math_DP644_k23", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-acc156p3_math_GGA644_k23", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-acc156p3_zebra_DP644_k23", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-acc156p3_zebra_GGA644_k23", "event": "eta", "eta": "2026-12-19T09:35"}
+{"run_id": "E-0156-smoke-g0", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-smoke-g1", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-smoke-g2", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-smoke-g3", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-main-g0", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-main-g1", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-main-g2", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-main-g3", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-main-g4", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-main-g7", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}

@@ -41,3 +41,20 @@
 {"run_id": "E-0157-p1-r3cd", "event": "start", "t": 1797632410, "gpu": 6, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
 {"run_id": "E-0157-p1-r3ab", "event": "end", "rc": 0, "t": 1797632804, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
 {"run_id": "E-0157-p1-r3cd", "event": "end", "rc": 0, "t": 1797632836, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-full1", "event": "end", "status": "done", "rc": 0, "t": 1797627974, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-full2", "event": "end", "status": "done", "rc": 0, "t": 1797628628, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-grad", "event": "end", "status": "done", "rc": 0, "t": 1797628802, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-cw1", "event": "end", "status": "failed", "rc": 1, "t": 1797628792, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-cw2", "event": "end", "status": "failed", "rc": 1, "t": 1797628921, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-cw1b", "event": "end", "status": "done", "rc": 0, "t": 1797631175, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-cw2b", "event": "end", "status": "done", "rc": 0, "t": 1797631216, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-r2ab", "event": "end", "status": "done", "rc": 0, "t": 1797632290, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-r2cd", "event": "end", "status": "done", "rc": 0, "t": 1797632317, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-r3ab", "event": "end", "status": "done", "rc": 0, "t": 1797632804, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-r3cd", "event": "end", "status": "done", "rc": 0, "t": 1797632836, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-smoke1", "event": "end", "status": "done", "rc": 0, "t": 1797627404, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-rab", "event": "end", "status": "done", "rc": 0, "t": 1797631774, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-rcd", "event": "end", "status": "done", "rc": 0, "t": 1797631814, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0157-p1-r1ab", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: ran as rab / rcd, EXIT 0"}
+{"run_id": "E-0157-p1-r1cd", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: ran as rab / rcd, EXIT 0"}
+{"run_id": "E-0157-p1-setup", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: setup without an exit stamp; all later runs of p1 used it and ended rc 0"}

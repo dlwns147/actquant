@@ -19,3 +19,10 @@
 {"run_id": "E-0158-p1-hxsw2048", "event": "submitted", "t": 1797629556, "eta_min": 12, "gpu": 1}
 {"run_id": "E-0158-p1-hxsw2048", "event": "start", "t": 1797629586, "gpu": 1}
 {"run_id": "E-0158-p1-hxsw2048", "event": "end", "rc": 0, "t": 1797630035}
+{"run_id": "E-0158-p1-dump", "event": "end", "status": "done", "rc": 0, "t": 1797628460, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0158-p1-teach", "event": "end", "status": "done", "rc": 0, "t": 1797628480, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0158-p1-sw2048", "event": "end", "status": "failed", "rc": 1, "t": 1797628706, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0158-p1-sw4096", "event": "end", "status": "failed", "rc": 1, "t": 1797628749, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0158-p1-v2sw2048", "event": "end", "status": "done", "rc": 0, "t": 1797629514, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0158-p1-v2sw4096", "event": "end", "status": "done", "rc": 0, "t": 1797629491, "by": "PI 12-19 08:5x: copied from own end line"}
+{"run_id": "E-0158-p1-hxsw2048", "event": "end", "status": "done", "rc": 0, "t": 1797630035, "by": "PI 12-19 08:5x: copied from own end line"}
