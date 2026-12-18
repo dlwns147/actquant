@@ -4,7 +4,7 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 
 ## Now
 - Reply owed: none (E-0143 result goes in the next reply with the reading).
-- Running: state scout batch scouts/261218-0218-V35K (from the K3 code-flip fact E-0145; Codex-chosen, G-81 state first; ~1.5 h) -> pre-gate attacks -> blind gates. GPUs idle by D-138.
+- Running: V35K pre-gate attacks (3 candidates: K1 code flips free in expectation, only KIVI group-scale feedback is first-order; K2 first-order TV / fork-hazard state objective vs GGA squared Eq. 8; K3 finite-width reversal test) ~15 min -> author answers -> blind gates.
 - Next: batch.done -> candidates.py -> attacks -> gates -> table; C-0170 KV derivation only after the state line closes again (G-81, DEC-1218-aq).
 - 16K gradient (G-83): measured (E-0138 C -18.75), closed as a rule; E-0138 p4: 2K vs 4K reverses few exchanges (3/164, ~0.2% of 4-8 bit pairs, near ties) -> reading: next = derivation of clean-path vs codec-path gap -> into srp1.
 - E-0140 p1: backward-free state prices RETIRED (JSD +7e-3 vs 2K backward, z 8.5).
