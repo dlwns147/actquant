@@ -1,0 +1,34 @@
+| trace (item_k) | T | mean d_t | d_t>1e-3 비율 | Σ d_t | W |
+|---|---|---|---|---|---|
+| mathtrain_algebra_1063_6 | 8445 | 0.0253 | 0.37 | 214 | 1.000000 |
+| mathtrain_algebra_1168_7 | 8642 | 0.0280 | 0.41 | 242 | 1.000000 |
+| mathtrain_algebra_124_6 | 16384 | 0.0297 | 0.39 | 487 | 1.000000 |
+| mathtrain_algebra_1380_6 | 8918 | 0.0236 | 0.35 | 211 | 1.000000 |
+| mathtrain_algebra_1399_8 | 12048 | 0.0264 | 0.36 | 318 | 1.000000 |
+| mathtrain_algebra_139_6 | 7785 | 0.0186 | 0.25 | 145 | 1.000000 |
+| mathtrain_algebra_1603_6 | 6487 | 0.0251 | 0.34 | 163 | 1.000000 |
+| mathtrain_algebra_1617_6 | 16384 | 0.0348 | 0.57 | 569 | 1.000000 |
+| mathtrain_algebra_173_6 | 16384 | 0.0300 | 0.41 | 492 | 1.000000 |
+| mathtrain_algebra_277_6 | 6163 | 0.0256 | 0.36 | 158 | 1.000000 |
+| mathtrain_algebra_690_7 | 4451 | 0.0178 | 0.23 | 79 | 1.000000 |
+| mathtrain_counting_and_probability_41_6 | 16384 | 0.0300 | 0.40 | 491 | 1.000000 |
+| mathtrain_counting_and_probability_601_6 | 16384 | 0.0264 | 0.45 | 433 | 1.000000 |
+| mathtrain_counting_and_probability_88_7 | 4108 | 0.0229 | 0.32 | 94 | 1.000000 |
+| mathtrain_geometry_263_6 | 16384 | 0.0376 | 0.51 | 615 | 1.000000 |
+| mathtrain_geometry_78_6 | 16384 | 0.0281 | 0.39 | 460 | 1.000000 |
+| mathtrain_intermediate_algebra_105_6 | 16384 | 0.0243 | 0.30 | 398 | 1.000000 |
+| mathtrain_intermediate_algebra_113_6 | 16384 | 0.0268 | 0.33 | 439 | 1.000000 |
+| mathtrain_intermediate_algebra_1197_6 | 16384 | 0.0376 | 0.47 | 616 | 1.000000 |
+| mathtrain_intermediate_algebra_867_6 | 16384 | 0.0263 | 0.32 | 431 | 1.000000 |
+| mathtrain_number_theory_103_6 | 16384 | 0.0244 | 0.34 | 400 | 1.000000 |
+| mathtrain_number_theory_460_6 | 4523 | 0.0278 | 0.40 | 126 | 1.000000 |
+| mathtrain_prealgebra_1000_6 | 12487 | 0.0234 | 0.32 | 292 | 1.000000 |
+| mathtrain_prealgebra_124_6 | 16384 | 0.0278 | 0.37 | 456 | 1.000000 |
+| mathtrain_prealgebra_134_6 | 8312 | 0.0258 | 0.35 | 215 | 1.000000 |
+| mathtrain_prealgebra_181_7 | 4492 | 0.0262 | 0.36 | 118 | 1.000000 |
+| mathtrain_prealgebra_414_6 | 16384 | 0.0398 | 0.52 | 652 | 1.000000 |
+| mathtrain_prealgebra_881_6 | 16384 | 0.0375 | 0.52 | 615 | 1.000000 |
+| mathtrain_precalculus_229_6 | 16384 | 0.0173 | 0.23 | 284 | 1.000000 |
+| mathtrain_precalculus_447_6 | 16384 | 0.0284 | 0.40 | 465 | 1.000000 |
+| mathtrain_precalculus_510_6 | 16384 | 0.0190 | 0.24 | 312 | 1.000000 |
+| mathtrain_precalculus_718_6 | 16384 | 0.0240 | 0.32 | 393 | 1.000000 |
