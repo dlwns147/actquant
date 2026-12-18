@@ -1105,3 +1105,11 @@
 {"run_id": "E-0128-p69acc", "event": "end", "status": "unknown", "t": 1797560766, "by": "PI check", "from": "log", "evidence": "no process alive on gs15 2026-12-18 03:2x UTC, GPUs idle; p69-p71 results are in E-0128 report.md sections p69-p73 where they finished"}
 {"run_id": "E-0128-p70acc", "event": "end", "status": "unknown", "t": 1797560766, "by": "PI check", "from": "log", "evidence": "no process alive on gs15 2026-12-18 03:2x UTC, GPUs idle; p69-p71 results are in E-0128 report.md sections p69-p73 where they finished"}
 {"run_id": "E-0128-p71help", "event": "end", "status": "unknown", "t": 1797560766, "by": "PI check", "from": "log", "evidence": "no process alive on gs15 2026-12-18 03:2x UTC, GPUs idle; p69-p71 results are in E-0128 report.md sections p69-p73 where they finished"}
+{"run_id": "E-0128-movesmoke", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1834338"}
+{"run_id": "E-0128-movesmoke", "event": "end", "status": "done", "rc": 0, "start": 1797596675, "end": 1797596711, "slurm": "1834338"}
+{"run_id": "E-0128-movesmoke2", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1834342"}
+{"run_id": "E-0128-movesmoke2", "event": "end", "status": "failed", "rc": 1, "start": 1797596764, "end": 1797596767, "slurm": "1834342"}
+{"run_id": "E-0128-movesmoke3", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1834343"}
+{"run_id": "E-0128-movesmoke3", "event": "end", "status": "failed", "rc": 1, "start": 1797596775, "end": 1797596778, "slurm": "1834343"}
+{"run_id": "E-0128-movesmoke4", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1834344"}
+{"run_id": "E-0128-movesmoke4", "event": "end", "status": "done", "rc": 0, "start": 1797596789, "end": 1797596799, "slurm": "1834344"}
