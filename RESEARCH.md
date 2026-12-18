@@ -8,8 +8,10 @@ Updated: 2026-12-18 21:50 KST (PI on gsai-login-2, Slurm; kit a7c87c6) (previous
 - Method in use: state = DP over GGA's 2K Eq. 8, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3.
 - Reply owed: none.
 - E-0154 p1 ended 23:38 (5.5 GPU-h): live C_w Spearman 0.681 [0.474, 0.816] vs Eq. 8 2K 0.638; paired +0.043 [-0.070, +0.126] -> UNRESOLVED by the pre-set rule, no variant. Not its own noise (stream reliability 0.93). Unweighted 0.482, full-gradient diagnostic 0.677. Two tokens carry 51 % of C_w per stream; layers 0-5 carry 60 %. Clean-propagation rival not built.
-- PI reading E-0154-p1 (Codex astra's is running): shows C_w is not shown better than Eq. 8 and is far from 0.91; it is not refuted as equal. next = stop C_w as our cost (no reweighting of outlier tokens, that would be a variant chosen after the score) and decide the state model among the G-90 imports (irl1, missed-stop check).
-- Running: derivation irl1 (Codex author), E-0153 p5 (stored text), reading E-0154-p1.
+- Reading E-0154-p1 (Codex astra): unresolved, no gain shown over Eq. 8 or over the unweighted cost; no selector, no new variant; agrees with the PI (C_w not our cost). Its one last check (do the dominant tokens cause the misorders) = E-0154 p2, running.
+- E-0153 p5: right answer already stated in capped rows carries 48 % [32, 62] of the 7 MB cap gap (boxed only 7 %) -> pre-set rule: the eight-pair stop/continue smoke (K1, Codex) is worth running; Codex reading running.
+- irl1 (recall information loss, G-90) valid, STOPPED: for a fixed network it is a weighted readout MSE, and the recall target is a convention (DEC-1218-cu). Third closure since the last strategy review.
+- Running: reading E-0153-p5, E-0154 p2.
 - E-0153: 7 MB archive (22 plans) confirms only a near-perfect score (~0.90; Eq. 8 2K 0.64, long-memory 0.38); the MATH gap is a cap-hit gap (312/319 pairs >= 80 %).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d), KV-first while state open (G-81), JSD as the plan score (G-87).
 - Blocker risk: csx1 (error-dependent write residual) may return (rwe1 item 3).
