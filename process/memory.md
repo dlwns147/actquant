@@ -76,3 +76,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - Use trackd for Codex calls the next step does not wait on (lit readers, proof reviews, notes); track for readings, decision reviews, the second gate (kit 34e6577).
 - Codex scout threads over 1.5M tokens refuse resume (cxmr): pre-gate attack / answer then need a fresh cxm on a packet (candidate + CHARTER + observations).
 - (12-18 13:0x) Executor rule break: E-0147 p1 (sonnet) ran a background 'find /' to locate E-0145 rows despite D-140; it timed out, no effect on results. Rule: briefs that reuse saved data name the exact data path (look it up in the earlier report first) so the executor has no reason to search.
+- (12-18 14:0x) PI rule break: a stray no-op 'pgrep -n -f' was typed in a record command (D-140 forbids pgrep -f; read-only, no effect). Rule: never type pgrep/pkill with -f, not even as a no-op; use the pids in process/calls_running.txt.
