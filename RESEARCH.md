@@ -8,7 +8,7 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 - Method in use: state = DP over GGA's 2K Eq. 8 costs, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3 (KIVI g128 family). No cost model of our own adopted.
 - Math target: state - a state precision cost that captures finite-horizon error growth on the codec path (exponential growth seen at 2 and 3 bit, E-0148); blockers: csx1 (feedback vs exogenous), stc1 (4-bit path). KV waits.
 - Reply owed: none.
-- Running: E-0152 p4 (CPU): is the layer pattern of the plan-to-plan movement a top-p support effect? -> Codex reading.
+- Running: Codex reading of E-0152 p4 (result: the layer pattern of plan-to-plan movement is not a top-p effect; D still does not repeat between documents).
 - Open hypothesis (PI, untested): any change redraws downstream rounding errors, so one swap's D is mostly chance; null control drafted (DEC-1218-cc).
 - Next: p4 reading -> review of the wide equal-byte plan panel with the null control as its noise floor; score cak1, srp1 + a rank rule there; Codex's route: a feedback-aware cost (csx1 blocker) tested on it.
 - Ruled out: stride 1 (G-51 user), 2-bit-base costs (G-57 user), head groups in state costs (G-62 user), gradient costs as OUR method (DEC-1217-d), KV-first while state open (G-81, until 1218-stc1-next).
