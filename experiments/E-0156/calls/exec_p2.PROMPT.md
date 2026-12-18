@@ -3,7 +3,7 @@ Plan step: 1219-0547-G_80 S1
 Basis: retry experiments/E-0156/calls/exec_p1.PROMPT.md
 Already measured: experiments/E-0156/results/probes/p1.md — plans and bytes for STEP+PW, GGA+PW and the Eq. 8 DP at 5.79 bits per value, the item lock, and 16 detached scoring jobs. It has no accuracy read yet. Open: PACE, the 7 MB adaptations, seeds 4-7, parity, measured peak, retrieval.
 Open items: the unfinished stages of exec_p1.PROMPT.md -> the same decision (which method every later contest must beat)
-Advances: G-80 state cost model — test (published baselines on the final score)
+Advances: none — the published baselines decide which method every later contest must beat (agreed plan step S1); nothing here is credited to a method of ours
 Grounding: none — published methods run as stated; process/frontier.md state rows 1-3
 Analysis: as in p1. Added by p1: by the Eq. 8 price STEP costs 18 x the DP and GGA 1.45 x at 5.79 bits; whether accuracy follows that price is what is measured. The scored path of every arm is a fake-quantized state inside the vLLM engine (fq125), so PACE needs the same kind of path and not a packed kernel: p1's "unsupported" rested on the missing packed kernel.
 Derivation: none — published rules, no own model is tested here
