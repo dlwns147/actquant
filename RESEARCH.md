@@ -11,7 +11,8 @@ Updated: 2026-12-18 21:50 KST (PI on gsai-login-2, Slurm; kit a7c87c6) (previous
 - Reading E-0154-p1 (Codex astra): unresolved, no gain shown over Eq. 8 or over the unweighted cost; no selector, no new variant; agrees with the PI (C_w not our cost). Its one last check (do the dominant tokens cause the misorders) = E-0154 p2, running.
 - E-0153 p5: right answer already stated in capped rows carries 48 % [32, 62] of the 7 MB cap gap (boxed only 7 %) -> pre-set rule: the eight-pair stop/continue smoke (K1, Codex) is worth running; Codex reading running.
 - irl1 (recall information loss, G-90) valid, STOPPED: for a fixed network it is a weighted readout MSE, and the recall target is a convention (DEC-1218-cu). Third closure since the last strategy review.
-- Running: reading E-0153-p5, E-0154 p2.
+- Strategy review done (DEC-1218-cv), closure count back to 0: from local readout error to the stopping decision. Running: derivation cst1 (does a benchmark-free stop / continue risk have the sign of the plan effect); it can cancel K1's eight-pair smoke. E-0154 p2: dominant tokens are not the cause of C_w's misorders; C_w ended.
+- Next: cst1 (a) -> smoke on gs15; (b) -> park K1, back to the search (G-90). In parallel: KV first-test brief (DEFECT row with a competing model and a frozen disagreement).
 - E-0153: 7 MB archive (22 plans) confirms only a near-perfect score (~0.90; Eq. 8 2K 0.64, long-memory 0.38); the MATH gap is a cap-hit gap (312/319 pairs >= 80 %).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d), KV-first while state open (G-81), JSD as the plan score (G-87).
 - Blocker risk: csx1 (error-dependent write residual) may return (rwe1 item 3).

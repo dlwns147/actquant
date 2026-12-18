@@ -1,0 +1,1 @@
+{"positions": {"0": [13698, 15900], "1": [6333, 9216], "2": [15813, 7422], "3": [6677, 6654]}, "rule": "two positions most often in the plans top-2 per stream; ties larger mean share; fixed before accuracy read"}

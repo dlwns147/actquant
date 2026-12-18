@@ -34,3 +34,6 @@ There is no prereg (probe call). Deviations from the brief are listed in results
 
 ## Cleanup
 See results/probes/p1.md "Cleanup": deleted on gs15 out/dbg, out/smoke1, out/trial, h154_dbg.py, debug logs, and 31 GB gradient tensors (regenerable in about 3 min per stream); kept out/main_s0..3 (capture scores, Keep line), out/smoke2, out/det_s0, eq8_16k tables (copied to results/tables), streams, logs, code. Nothing of mine is running; GPUs 1, 2, 4, 5, 6, 7 released.
+
+## p2 — do the dominant token positions cause C_w's wrong pair orders? (results/probes/p2.md)
+No; concentration account dropped, cause open. Two fixed positions per stream (saved before accuracy) flip the pooled sign of D in 2 of the 12 wrong pairs (17 %) vs 3 of 97 right pairs (3 %); difference +0.136, plan-bootstrap [-0.089, +0.655], both flips involve P73HX0. In 10 of 12 wrong pairs R keeps the wrong sign; H has the sign of D in all 109 pairs and carries 82-85 % of |D|. H + R = D to 6e-17 and the pooled D equals the frozen values exactly. R is a diagnostic; nothing was tuned or proposed as a score.
