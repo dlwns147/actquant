@@ -11,3 +11,4 @@
   response is linear (ratio 1.03). E-0144: pricing Eq. 8 at the K3 operating point (straight-through) changes only 3-4% of 7 MB widths.
 - Closed (do not re-propose): norm / feature-region stability bounds (stb1, G-0173); OP-Eq8 (G-0174); replay re-injection price (srp1);
   per-step re-rounding residual with scale move (drr1, known); write-cancellation vs read factorial on one exchange (C-0174 PARK, SE too large).
+- Families: (a) gradient-weighted state allocation (GGA+PW 2610.39931, Eq. 8; our 2K head DP beats its rule at 7-9 MB: +16..+19 / +3.7 pt); (b) lifetime / window-corrected importance (2612.12939; STEPQuant 2609.38169); (c) forward observability weights (2609.30950).
