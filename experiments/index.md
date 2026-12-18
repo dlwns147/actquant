@@ -150,3 +150,4 @@
 - E-0149 · - · E-0149 — kvl1 unblock: KV replay records check + one-document 16K three-path pilot (noise, cost) · p1 no reusable data; pilot: mixed K4V2 worse than K3V3 +2.28e-3 JSD (16/16 blocks), 0.147 GPU-h/doc; reading: next = kvl1 derivation; closed (DEC-1218-bo)
 - E-0150 · - · E-0150 — predictive validation from records (all cost models, per regime) · p1 no model shown on same-byte pairs (n=2); Eq. 8 head Spearman 0.38-0.45; reading running
 - E-0151 · - · E-0151 — frozen-forecast KV test (C, KVTuner, DEFECT, G) on the E-0149 document · running
+- E-0152 · - · E-0152 — STATE prediction test: 24 equal-byte exchanges, Eq. 8 2K / 4K / unit JSD vs measured, early vs late · running

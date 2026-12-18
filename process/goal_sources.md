@@ -118,3 +118,4 @@
 - G-83 · 12-18 05:4x · "16k gradient 는 재봤나? 이전 세션에서 좀 밀던거던데 프로세스 밟아보든가" -> answered from records (E-0138 arm C measured, -18.75); consult process/consults/1218-0545 on whether a 16K / long-horizon gradient version is worth carrying into srp1 or an offline analysis.
 - G-84 · 12-18 06:5x · "업데이트는 왜 안하는 거임" -> kit 899d053 applied (I had held it on a literal reading of D-011/D-113, an executor security rule about reading secrets); "실험은 모델링에 필요하면 해" -> D-138: experiments when the modeling needs them.
 - G-85 · 12-18 17:5x · "아니 그니까 어떤 모델링이 뭐가 잘작동하는데" / "아니 모델링을 했으면 예측이 잘되는지를 확인을 해야지" -> how to work (D-142): predictive validation of every model; started E-0150.
+- G-86 · 12-18 18:0x · "아니 KV 는 왜 가져오는데 갑자기? state 쪽 모델링 예측이 잘 작동하냐고" -> state first confirmed (G-81); predictive test of the STATE cost model E-0152; KV test E-0151 finishes but is not reported ahead of state.
