@@ -1,0 +1,18 @@
+{"run_id": "E-0155-p1-smoke_on", "event": "start", "t": 1797612471, "gpu": 0}
+{"run_id": "E-0155-p1-teach_off", "event": "start", "t": 1797612502, "gpu": 1}
+{"run_id": "E-0155-p1-teach_off", "event": "end", "rc": 0, "t": 1797612742}
+{"run_id": "E-0155-p1-smoke_on", "event": "end", "rc": 0, "t": 1797613064}
+{"run_id": "E-0155-p1-teach_on_b", "event": "start", "t": 1797613145, "gpu": 0}
+{"run_id": "E-0155-p1-teach_off_b", "event": "start", "t": 1797613176, "gpu": 1}
+{"run_id": "E-0155-p1-teach_on_b", "event": "end", "rc": "killed (old code pushed by mistake)", "t": 1797613196}
+{"run_id": "E-0155-p1-teach_off_b", "event": "end", "rc": "killed (old code pushed by mistake)", "t": 1797613196}
+{"run_id": "E-0155-p1-teach_on_c", "event": "start", "t": 1797613226, "gpu": 0}
+{"run_id": "E-0155-p1-teach_off_c", "event": "start", "t": 1797613256, "gpu": 1}
+{"run_id": "E-0155-p1-teach_on_c", "event": "end", "rc": 0, "t": 1797613433}
+{"run_id": "E-0155-p1-teach_off_c", "event": "end", "rc": 0, "t": 1797613463}
+{"run_id": "E-0155-p1-smoke2_a", "event": "start", "t": 1797613516, "gpu": 0}
+{"run_id": "E-0155-p1-smoke2_b", "event": "start", "t": 1797613547, "gpu": 1}
+{"run_id": "E-0155-p1-smoke2_c", "event": "start", "t": 1797613577, "gpu": 2}
+{"run_id": "E-0155-p1-smoke2_a", "event": "end", "rc": 0, "t": 1797613847}
+{"run_id": "E-0155-p1-smoke2_b", "event": "end", "rc": 0, "t": 1797613882}
+{"run_id": "E-0155-p1-smoke2_c", "event": "end", "rc": 0, "t": 1797613906}

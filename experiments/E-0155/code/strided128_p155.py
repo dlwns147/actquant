@@ -131,6 +131,9 @@ else:
     for i, k in zip(SUB, KK): assert base[k + 1] - base[k] == len(TR[i]['gen_ids']), ('teacher rows != trace length', i)
     T_IDS = [tf['top_ids'][base[k]:base[k + 1]].to(torch.int32).to(dev) for k in KK]; T_LP = [tf['top_lp'][base[k]:base[k + 1]].float().to(dev) for k in KK]; del tf
 TOKS = [torch.tensor(t['gen_ids'], dtype=torch.int64, device=dev) for t in TS]
+if DUMP:   # p155: teacher dumped through the SAME batched path as the plan cells (so fp32 state vs its own teacher is bitwise 0)
+    BASE_ = torch.tensor(np.concatenate([[0], np.cumsum([len(t['gen_ids']) for t in TS])[:-1]]), dtype=torch.int64, device=dev)
+    TIDS_CAT = torch.zeros(sum(len(t['gen_ids']) for t in TS), K, dtype=torch.int32, device=dev); TLP_CAT = torch.zeros(sum(len(t['gen_ids']) for t in TS), K, dtype=torch.float32, device=dev)
 if not DUMP:   # p76: batched scoring tables (one gather per engine step instead of one set of tiny kernels per request)
     BASE_ = torch.tensor(np.concatenate([[0], np.cumsum([len(t['gen_ids']) for t in TS])[:-1]]), dtype=torch.int64, device=dev)
     TIDS_CAT = torch.cat(T_IDS); TLP_CAT = torch.cat(T_LP); TOKS_CAT = torch.cat(TOKS)
@@ -272,7 +275,7 @@ def rid2idx(rid):
 
 PROF = dict(fwd_body=0.0, step=0.0, score=0.0)
 SUBC = 1024
-SUBK = int(os.environ.get('P76_SUB', '5'))   # p76: score only trace positions t % SUBK == 0 (SUBK coprime to the 16-token chunk -> all chunk offsets sampled); teacher dump always scores every position
+SUBK = 1 if DUMP else int(os.environ.get('P76_SUB', '5'))   # p76: score only trace positions t % SUBK == 0 (SUBK coprime to the 16-token chunk -> all chunk offsets sampled); teacher dump always scores every position
 PF = dict(mode=0, L=0, cache=None, cc=0)   # mode 0 normal | 1 capture reference input of layer L (layers >= L skipped, no scoring) | 2 cell: layers < L skipped, layer L-1 returns the cached output
 
 
@@ -311,7 +314,7 @@ def install_score(model):
         if not H['live'] or lay is None: return h
         hs = h[0] if isinstance(h, tuple) else h
         off = 0; H['calls'] += 1
-        if not DUMP:
+        if True:
             rows, ii, tt = [], [], []
             for rid, n in lay:
                 i = rid2idx(rid); s = H['done'][i]; H['done'][i] = s + n
@@ -327,6 +330,8 @@ def install_score(model):
                 for b0 in range(0, len(rows), SUBC):
                     r_, i_, t_ = R[b0:b0 + SUBC], I[b0:b0 + SUBC], T[b0:b0 + SUBC]
                     lg = model.compute_logits(hs[r_]).float(); lp = torch.log_softmax(lg, -1); fl = BASE_[i_] + t_
+                    if DUMP:
+                        tv, ti = lp.topk(K, -1); TIDS_CAT[fl] = ti.to(torch.int32); TLP_CAT[fl] = tv; H['cnt'][i_, t_] += 1; continue
                     ids = TIDS_CAT[fl].long(); Pm = TLP_CAT[fl].double().exp(); Q = lp.gather(1, ids).double().exp()
                     Pm = torch.cat([Pm, (1 - Pm.sum(1, keepdim=True)).clamp_min(0)], 1); Q = torch.cat([Q, (1 - Q.sum(1, keepdim=True)).clamp_min(0)], 1)
                     M = 0.5 * (Pm + Q)
@@ -453,7 +458,7 @@ def run(cell, stride):
         ok = all(int((H['cnt'][i, :Ls[i]] != 1).sum()) == 0 for i in range(nT)); assert ok, 'teacher rows not all written once'
         base_ = [0]
         for i in range(nT): base_.append(base_[-1] + Ls[i])
-        torch.save(dict(ids=[t['id'] for t in TS], base=base_, top_ids=torch.cat([x.cpu() for x in T_IDS]), top_lp=torch.cat([x.cpu() for x in T_LP]), K=K, src=a.model, note='D-123/D-124 chunked stride-%d forward, model=%s' % (stride, a.model)), a.dump_teacher)
+        torch.save(dict(ids=[t['id'] for t in TS], base=base_, top_ids=TIDS_CAT.cpu(), top_lp=TLP_CAT.cpu(), K=K, src=a.model, note='D-123/D-124 chunked stride-%d forward, model=%s' % (stride, a.model)), a.dump_teacher)
         print('[strided128-p8] teacher written', a.dump_teacher, flush=True); return
     os.makedirs(a.out, exist_ok=True); json.dump(info, open(f'{a.out}/{tg}.json', 'w'))
     if a.keep: np.savez_compressed(f'{a.out}/{tg}.npz', jsd=jsd.astype(np.float32), nll=nll.astype(np.float32), top1=t1, lens=np.array(Ls), sub=SUBK, ids=np.array([t['id'] for t in TS]))

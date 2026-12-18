@@ -9,9 +9,9 @@ unset P68_NOKV; [ "$ARM" = k3off ] && export P68_NOKV=1
 A="--traces $D/c24_traces.json --items $D/c24_items.json --model $M --strides 16 --util 0.92 --kvtok 500000"
 if [ "$MODE" = teach ]; then
   U=$R/urun/teach_$ARM; python3 /SSD/actquant_rloop/E-0128/code76/p76mk.py $U - || exit 1
-  python -u $R/code/strided128_p155.py $A --cells PLAN=$U=F32:1000 --dump-teacher $D/teacher_c24_$ARM.pt --out $R/out/tmp_t_$ARM; exit $?; fi
+  python -u $R/code/strided128_p155.py $A --cells PLAN=$U=F32:1000 --dump-teacher $D/teacher_c24b_$ARM.pt --out $R/out/tmp_t_$ARM; exit $?; fi
 NM=$1; shift
 U=$R/urun/$NM; python3 /SSD/actquant_rloop/E-0128/code76/p76mk.py $U - "$@" || exit 1
 CELLS=$(for a in "$@"; do echo -n "PLAN=$U=${a%%=*}:1000,"; done); CELLS=${CELLS%,}
-TF=$D/teacher_c24.pt; [ "$ARM" = k3off ] && TF=$D/teacher_c24_k3off.pt
+TF=$D/teacher_c24b_k3on.pt; [ "$ARM" = k3off ] && TF=$D/teacher_c24b_k3off.pt
 python -u $R/code/strided128_p155.py $A --teacher-file $TF --keep --out $R/out/${ARM}_$NM --cells "$CELLS"; exit $?
