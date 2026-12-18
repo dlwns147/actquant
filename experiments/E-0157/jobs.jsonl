@@ -6,3 +6,8 @@
 {"run_id": "E-0157-p1-cw2", "event": "submitted", "t": 1797628839, "eta_min": 25, "gpu": 6}
 {"run_id": "E-0157-p1-cw1b", "event": "submitted", "t": 1797628994, "eta_min": 25}
 {"run_id": "E-0157-p1-cw2b", "event": "submitted", "t": 1797628994, "eta_min": 25}
+{"run_id": "E-0157-p1-r1ab", "event": "submitted", "t": 1797631378, "eta_min": 10}
+{"run_id": "E-0157-p1-r1cd", "event": "submitted", "t": 1797631378, "eta_min": 10}
+{"run_id": "E-0157-p1-r1ab", "event": "note", "detail": "launched under run ids E-0157-p1-rab / E-0157-p1-rcd (log names rab, rcd; launcher typo fixed for later rounds)", "t": 1797631383}
+{"run_id": "E-0157-p1-r2ab", "event": "submitted", "t": 1797631890, "eta_min": 10}
+{"run_id": "E-0157-p1-r2cd", "event": "submitted", "t": 1797631890, "eta_min": 10}

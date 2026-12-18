@@ -56,4 +56,29 @@ def hyb_repair(b0, c, forbid, fixed):
             if best is None or r > best[0]: best = (r, h, k)
         if best is None or best[0] <= 0: break
         b[best[1]] = MENU[best[2]]
+    # polish: close the byte gap with single pair swaps (one head one step wider, another one step narrower), accepted if bytes stay <= REF and increase, preferring the lowest cost change
+    while by(b) < REF:
+        cur = by(b); best = None
+        for h1 in free:
+            i1 = idx(b[h1]); k1 = next((k for k in range(i1 + 1, 5) if not forbid[h1, k]), None)
+            if k1 is None: continue
+            for h2 in free:
+                if h2 == h1: continue
+                i2 = idx(b[h2]); k2 = next((k for k in range(i2 - 1, -1, -1) if not forbid[h2, k]), None)
+                if k2 is None: continue
+                nb = cur + hb(MENU[k1]) - hb(MENU[i1]) - hb(MENU[i2]) + hb(MENU[k2])
+                if nb > REF or nb <= cur: continue
+                dc = (c[h1, k1] - c[h1, i1]) + (c[h2, k2] - c[h2, i2])
+                key = (nb != REF, dc)
+                if best is None or key < best[0]: best = (key, h1, k1, h2, k2)
+        if best is None: break
+        b[best[1]] = MENU[best[2]]; b[best[3]] = MENU[best[4]]
+    if by(b) == REF - 256:     # one wider step of +4096 B (4->6 or 6->8) and three 3->2 steps of -1280 B each give exactly +256 B: pick the cheapest such set
+        dn = sorted((c[h, 0] - c[h, 1], h) for h in free if b[h] == 3 and not forbid[h, 0])[:4]
+        ups = [(c[h, idx(b[h]) + 1] - c[h, idx(b[h])], h) for h in free if b[h] in (4, 6) and not forbid[h, idx(b[h]) + 1]]
+        if len(dn) >= 3 and ups:
+            u = min(ups); d3 = [x for x in dn if x[1] != u[1]][:3]
+            nb = b.copy(); nb[u[1]] = MENU[idx(b[u[1]]) + 1]
+            for _, h in d3: nb[h] = 2
+            if by(nb) == REF: b = nb
     return b
