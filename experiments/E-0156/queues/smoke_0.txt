@@ -1,0 +1,2 @@
+sm_STEP579_math STEP579 /SSD/actquant_rloop/E-0156/planfiles/plan_STEP579.pt 9108064 math 0
+sm_STEP579_zebra STEP579 /SSD/actquant_rloop/E-0156/planfiles/plan_STEP579.pt 9108064 zebra 0

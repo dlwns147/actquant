@@ -11,3 +11,33 @@
 {"run_id": "E-0157-p1-r1ab", "event": "note", "detail": "launched under run ids E-0157-p1-rab / E-0157-p1-rcd (log names rab, rcd; launcher typo fixed for later rounds)", "t": 1797631383}
 {"run_id": "E-0157-p1-r2ab", "event": "submitted", "t": 1797631890, "eta_min": 10}
 {"run_id": "E-0157-p1-r2cd", "event": "submitted", "t": 1797631890, "eta_min": 10}
+{"run_id": "E-0157-p1-r3ab", "event": "submitted", "t": 1797632410, "eta_min": 10}
+{"run_id": "E-0157-p1-r3cd", "event": "submitted", "t": 1797632410, "eta_min": 10}
+{"run_id": "E-0157-p1-smoke1", "event": "start", "t": 1797627342, "gpu": 5, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-smoke1", "event": "end", "rc": 0, "t": 1797627404, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-full1", "event": "start", "t": 1797627525, "gpu": 5, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-full1", "event": "end", "rc": 0, "t": 1797627974, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-full2", "event": "start", "t": 1797628088, "gpu": 5, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-grad", "event": "start", "t": 1797628277, "gpu": 6, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-full2", "event": "end", "rc": 0, "t": 1797628628, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-cw1", "event": "start", "t": 1797628704, "gpu": 5, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-cw1", "event": "end", "rc": 1, "t": 1797628792, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-grad", "event": "end", "rc": 0, "t": 1797628802, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-cw2", "event": "start", "t": 1797628833, "gpu": 6, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-cw2", "event": "end", "rc": 1, "t": 1797628921, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-cw1b", "event": "start", "t": 1797628964, "gpu": 5, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-cw2b", "event": "start", "t": 1797628994, "gpu": 6, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-cw1b", "event": "end", "rc": 0, "t": 1797631175, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-cw2b", "event": "end", "rc": 0, "t": 1797631216, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-rab", "event": "start", "t": 1797631348, "gpu": 5, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-rcd", "event": "start", "t": 1797631378, "gpu": 6, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-rab", "event": "end", "rc": 0, "t": 1797631774, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-rcd", "event": "end", "rc": 0, "t": 1797631814, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-r2ab", "event": "start", "t": 1797631860, "gpu": 5, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-r2cd", "event": "start", "t": 1797631890, "gpu": 6, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-r2ab", "event": "end", "rc": 0, "t": 1797632290, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-r2cd", "event": "end", "rc": 0, "t": 1797632317, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-r3ab", "event": "start", "t": 1797632380, "gpu": 5, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-r3cd", "event": "start", "t": 1797632410, "gpu": 6, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-r3ab", "event": "end", "rc": 0, "t": 1797632804, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}
+{"run_id": "E-0157-p1-r3cd", "event": "end", "rc": 0, "t": 1797632836, "where": "gs15:aqrl_main", "src": "gs15 /SSD/actquant_rloop/E-0157/jobs.jsonl"}

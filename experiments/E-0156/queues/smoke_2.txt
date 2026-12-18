@@ -1,0 +1,2 @@
+sm_DP579_math DP579 /SSD/actquant_rloop/E-0156/planfiles/plan_DP579.pt 9108064 math 0
+sm_DP579_zebra DP579 /SSD/actquant_rloop/E-0156/planfiles/plan_DP579.pt 9108064 zebra 0

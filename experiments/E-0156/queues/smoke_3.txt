@@ -1,0 +1,2 @@
+sm_fp32_math fp32 - 0 math 0
+sm_fp32_zebra fp32 - 0 zebra 0

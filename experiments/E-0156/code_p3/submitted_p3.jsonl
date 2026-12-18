@@ -1,0 +1,12 @@
+{"run_id": "E-0156-acc156p3_math_PACE48_k01", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_zebra_PACE48_k01", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_math_DP644_k01", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_math_GGA644_k01", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_zebra_DP644_k01", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_zebra_GGA644_k01", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_math_PACE48_k23", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_zebra_PACE48_k23", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_math_DP644_k23", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_math_GGA644_k23", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_zebra_DP644_k23", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}
+{"run_id": "E-0156-acc156p3_zebra_GGA644_k23", "event": "submitted", "t": 1797633403, "note": "shared list queues/p3_all.txt; workers code_p3/w3.sh on GPUs 5,6 now, 0 1 2 3 4 7 after their p2 queues"}

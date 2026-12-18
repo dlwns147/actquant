@@ -1,0 +1,20 @@
+{
+ "sha256_plan_files": {
+  "a_r1": "1f94880da9cdd8be95ac585ed6e7e785af53bd800d885e55c25a8a08ddef5a98",
+  "b_r1": "57fa581787bd563e522d4ef59835dddac9dd6e7971adb3891d547e21eaebc111",
+  "c_r1": "5154c6fa426b2911de9c27ffed9a78b1d55e24fe8e4eba50e6d19fb03319ca31",
+  "d_r1": "050975c1f733feb0688f81f5fb438fef17f40fead0e3730a867cfa214c1ca46f",
+  "a_r2": "b167937cb64227fd1ca618967292c53ed951730ba4727b4b6044faba6c1ffd77",
+  "b_r2": "577eb017eb1451670ee7af0e67d0d9137951546a6c8242c5eaa8bade1fa7bd2c",
+  "c_r2": "0d20751900022ba211a4eb2a83e2398af03bc855bda9aa4ffeaa3388730f9c53",
+  "d_r2": "467331d899d313abfc6c915e92b646117dfe27177ad34d1f405fac873b14328c",
+  "a_r3": "ee42b6cf899709e4f6fd266a34601dec2afa558083cd1c8a8e9316fb7e711edc",
+  "b_r3": "bed3811d251cf6bc0afbecb5ce727b98ebc5c2beecdd783a2eb4c3883f978daf",
+  "c_r3": "d6d16af9e3d3f03572482a3332d525ab2acad795756f76c01e64f459b7aae7db",
+  "d_r3": "96ccfbb174f310786fcc50ff89d2214edefa2f4d756cf503b1139dd844832f3e",
+  "parent_DB7(P52DB7)": "4a5692fb71689d8a24343a73d4c53096a42dfbddc94244feefdc58d9f1563a64",
+  "parent_P73HX1017": "5ed2465dedcbe319e35a81a7a747e8bc8fb45dfc266f3cbdad92e79160e2991d",
+  "parent_P69HG7": "b3fad30c25edbce9683444d9efc6db2f45aa51e5a37b4aa51e40febfbed10b1f"
+ },
+ "note": "plan_<arm>_r<round>.pt = results/plans/*.pt; bits in <arm>_r<round>.npy; arms a: DB7 screened Eq.8 DP, b: DB7 C_w control, c: HX1017 screened, d: HX1017 C_w control; parents are the files under /SSD/actquant_rloop/E-0128 (md5 e5d5db8c.., adde2c34.., 19c30301.. = E-0154 inputs.txt for HX1017/HG7)"
+}

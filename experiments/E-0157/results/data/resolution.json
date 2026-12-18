@@ -119,6 +119,21 @@
    "240x8": 3.01
   }
  },
+ "E-0136 A7 (DP) vs G7 (GGA+PW), 2 seeds, K off": {
+  "n_items": 120,
+  "seeds": 2,
+  "mean_diff_pts": 16.25,
+  "var_between": 0.032773109243697474,
+  "var_within": 0.1375,
+  "disagree_rate": 0.19583333333333333,
+  "msb": 0.20304621848739496,
+  "halfwidth_pts": {
+   "120x4": 4.64,
+   "120x8": 4.0,
+   "240x4": 3.28,
+   "240x8": 2.83
+  }
+ },
  "noise only: DB7 seeds 6-9 vs 10-13 (same plan)": {
   "n_items": 120,
   "seeds": 4,

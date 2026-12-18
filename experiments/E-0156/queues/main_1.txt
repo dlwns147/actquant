@@ -1,0 +1,3 @@
+math_GGA579_k01 GGA579 /SSD/actquant_rloop/E-0156/planfiles/plan_GGA579.pt 9106272 math 0,1
+zebra_fp32_k01 fp32 - 0 zebra 0,1
+zebra_GGA579_k23 GGA579 /SSD/actquant_rloop/E-0156/planfiles/plan_GGA579.pt 9106272 zebra 2,3

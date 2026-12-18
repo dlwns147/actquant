@@ -1,0 +1,2 @@
+math_P52DB77_k01 P52DB77 /SSD/actquant_rloop/E-0156/planfiles_p2/plan_P52DB77M.pt 6998368 math 0,1
+zebra_ASTEP7_k01 ASTEP7 /SSD/actquant_rloop/E-0156/planfiles_p2/plan_ASTEP7M.pt 6998112 zebra 0,1

@@ -1,0 +1,3 @@
+zebra_EQ8M47_k01 EQ8M47 /SSD/actquant_rloop/E-0156/planfiles_p2/plan_EQ8M47M.pt 6997856 zebra 0,1
+math_ASTEP7_k01 ASTEP7 /SSD/actquant_rloop/E-0156/planfiles_p2/plan_ASTEP7M.pt 6998112 math 0,1
+zebra_APACE7_k01 APACE7 /SSD/actquant_rloop/E-0156/planfiles_p2/plan_APACE7M.pt 6998112 zebra 0,1
