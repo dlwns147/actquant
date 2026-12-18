@@ -1,0 +1,17 @@
+# E-0145 p1 — C-0174 (K2) deciding measurement: native K3 exchange margin M_K1 for L1 h25 / L12 h6 (2<->3 bit), per draw
+Basis: review process/derivations/k3b1/review_1.md (verdict valid; predictive not ready; open[A4] cheapest_check: "각 draw에서 고정 donor의 K1 cell과 OP anchor로 M_K1 = Σσ½‖z^K1‖²를 직접 측정한다(기존 32개 WikiText 창). K0와 D1은 생략한다."). Read k3b1 derivation.md steps 1-5 (definitions C_hb, G_h, M = G_E - G_L, sigma = (1,-1,-1,1) over (E2,E3,L2,L3), M_K1, M_OP, T = -(M_K1 - M_OP)) and review_1.md section 2 in full.
+Follows: E-0144 p1 (clean / OP Eq. 8 costs and plans, experiments/E-0144/results/costs.npz, plans/; OP gaps on this exchange 0.002131 (s0), 0.002772 (s1)).
+Differs: the native finite cost of each of the four (head, width) cells with real K3 KV writes and reads open (K1 cell), not the straight-through Eq. 8 (OP) price.
+Already measured: E-0144 p1 (OP vs clean widths differ on 4.2% / 3.3% of heads); E-0128 p73 (band-level finite-JSD shrink x0.15-0.30 in layers 0-11, which k3b1 step 8 shows does not transfer to this exchange); E-0139 p4.
+Grounding: none — the deciding measurement of derivation k3b1's open assumption A4 (user D-138: measurements that resolve a derivation's assumptions).
+Analysis: k3b1 proves no bound below the gaps is derivable from records (discontinuous codec, unknown cell moves); the only deciding quantity is the per-draw signed M_K1. M_K1 > 0 keeps 3 bits early (same as Eq. 8); M_K1 < 0 reverses the exchange.
+Derivation: k3b1 (A4 numeric part; A2 and A3 checks below).
+Prediction: rival (k3b1 step 8 / Eq. 8 holds at K3): M_K1 > 0 on both draws, T within the rival interval s0 [0.00411, 0.00771], s1 [0.00485, 0.00889] is NOT predicted to reverse; candidate K2 (finite K3 correction reverses): M_K1 < 0 on at least one draw with its paired 95% interval excluding 0; SE needed for a +-gap call: <= 0.00107 (s0), <= 0.00139 (s1) (k3b1 step 10).
+Stop if: the A2 code check shows the K1 cell cannot reproduce engine K3 (visibility / maturity rule mismatch that changes which entries are mature) -> report the mismatch and what the harness needs, no M_K1 numbers.
+Executor: sonnet. gs15 GPUs (check `nvidia-smi --query-compute-apps` first; no co-location), <= 4 GPU-h (inside the C-0174 8 GPU-h probe budget).
+Setup check: (A2) compare kvk3.py's maturity / visibility rule (j < 128*floor((p-128)/128)) and metadata with the engine's K3 path (CHARTER 3b: recent bf16 until a group completes, i.e. j < 128*floor(p/128)); one zero-injection null pair gives M = 0 within float noise; (A3, CPU) from stored g, eta and donor residual r compute S_a, O_a ((g^T r)^2 vs sum g^2 r^2) for the four cells.
+Work:
+ 1. Fixed donor (the E-0144 calibration residuals), the same 32 WikiText windows of each draw s0 / s1, the four cells (L1 h25 w2/w3, L12 h6 w2/w3): native K3 finite cost C_a^K1 = sum of 0.5 ||z^K1||^2 as k3b1 defines, and M_K1 = sum sigma_a C_a^K1, with a paired per-window SE.
+ 2. M_OP from E-0144 costs for the same cells; T = M_OP - M_K1; compare with the gaps and the rival interval.
+Results (decided before the run): M_K1 > 0 on both draws (95% interval excluding 0 or above) -> close C-0174 (Eq. 8 stays at K3); M_K1 < 0 on a draw with interval excluding 0 -> report; C-0174 goes to a re-gate with this fact before any deployment contest (A5 two-head residual next); interval spans 0 -> in between: C-0174 stays PARK with the measured SE, no further run.
+Write results/probes/p1.md (Korean) + report.md (answer first; per draw; differs/same vs Prediction). Commit only experiments/E-0145. Clean temp files.

@@ -143,4 +143,4 @@
 - E-0142 · - · E-0142 — step 0 (batch 261218-0109-ChTN K2, C-0168): fp32 GDN state (FF) vs carried 7 MB DB7 state (QQ) from t0=4096 on open-at-4K dev traces, KILL-traj if FF-QQ ub < +5 · p1 done: FF-QQ +29.9 [+22.6,+37.1]
 - E-0143 · - · E-0143 — stb1 obligation STB-M1 + windowed bound · CLOSED reject: no bound certifies (p1 2.8x, p2 K_T >= 111); G-0173
 - E-0144 · - · E-0144 — First test C-0172 OP-Eq8 vs clean Eq. 8, 7 MB · stopped step 0: widths differ 4.2% / 3.3% (< 20%), clean ships; C-0172 closed G-0174
-- E-0145 · - · E-0145 — C-0174 (K2) deciding measurement: native K3 exchange margin M_K1 (L1 h25 / L12 h6 2<->3), k3b1 A4 · running
+- E-0145 · - · E-0145 — C-0174 deciding measurement M_K1 · in between: spans 0 (SE 130-380x too large; K3 code flips ~100x linear price); PARK
