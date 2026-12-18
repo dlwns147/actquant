@@ -1,0 +1,23 @@
+# E-0144 p1 — First test of C-0172: state Eq. 8 costs priced at the deployed K3 KV operating point (OP-Eq8) vs clean Eq. 8, 7 MB
+Basis: committed scouts/261217-2320-oMK7 K1 value gates (gate_codex.md and gate_claude.md `design` lines; DEC-1218-ah: valuable, every remaining objection about the test -> First test). Read candidate K1 in scouts/261217-2320-oMK7/candidates.md and both gates' K1 blocks in full.
+Follows: E-0128 p73 (state costs in layers 0-11 shrink x0.15-0.30 with K3 on; HG7 - DB7 +6.9..+8.3, a bundle of group costs, stride 16, K3, bf16) and the p52 pipeline (P52DB7 = clean Eq. 8 head DP, menu {2,3,4,6,8}, 6,998,368 B).
+Differs: only the KV state during Eq. 8 calibration (K3 fake-quantized KV at the codec's exact values, straight-through backward through the KV quantizer) vs clean KV; everything else matched (32 x 2,048 WikiText windows, adjoint through the recurrence, head DP, menu, bytes, PW path, pivots, solver).
+Already measured: P52DB7 accuracy (E-0128 report, seeds 6-9 / 10-13); p73 per-layer cost ratios; calibration-draw spread DG82 vs G_wiki_s1 -2.7 / -4.0 (p40/p41).
+Grounding: none — a First test of a gated method recipe (user D-138: a prediction test of a state cost model).
+Analysis: a first-order cost is valid around the point where errors are added; with K3 on, early-layer state sensitivity differs (p73). Claude gate: with straight-through gradients the OP-Eq8 adjoint is the clean Jacobian evaluated along a K3 forward pass, so if p73 came from finite masking / saturation, OP-Eq8 may not reproduce it (step 0 checks this cheaply). Codex gate: the decision is underidentified unless the strongest clean-KV PW-aware Eq. 8 (GGA App. B.3, old-state snapshots + recent queue as deployed) is a control.
+Derivation: none (method recipe; the state cost math lives in cak1 / drr1).
+Contrast: attribution | KV state in Eq. 8 calibration (K3 vs clean) | held fixed: W4 AWQ (user), K3 KV at decode (control), 7.00 MB state (control), menu {2,3,4,6,8} (E-0128 p52), calibration windows and draws s0/s1 (control), head DP and PW path (control) | one state byte budget per request, cost unit = Eq. 8 nats.
+Reference: clean Eq. 8 head DP on the same draw (P52DB7 protocol); the published GGA+PW rule is not eligible to win at 7 MB (-16..-24) and is not rerun.
+Prediction: OP-Eq8 (candidate): >= 20% of head widths change vs clean, bits move from layers 0-11 to 12-23, and accuracy OP - clean >= +3 pt; rival (Claude gate, straight-through = clean Jacobian on a K3 path): < 20% widths change and OP - clean within +-3; one matched 4-seed set (120 items x 4 seeds) gives a paired SE of about 1.8 pt per draw, about 1.3 averaged over two draws, enough to separate +3 from 0 at about 2.3 SE.
+Added: the step-0 stop at < 20% width change and the 8 GPU-h cap are from Claude's design; the PW-aware clean rival is from Codex's design; none beyond those.
+Stop if: step 0 shows < 20% of heads with a different width between OP-Eq8 and clean Eq. 8 on BOTH draws -> report "same recipe in practice, clean ships", no GPU accuracy runs.
+Executor: sonnet. gs15 GPUs (check `nvidia-smi --query-compute-apps` first; no co-location), <= 8 GPU-h total.
+Setup check: (a) clean Eq. 8 on draw s0 reproduces P52DB7's plan (same widths on >= 99% of heads) before anything else; (b) OP-Eq8 forward uses the K3 codec values bit-equal to the decode path on one window.
+Work:
+ 0. Calibrate Eq. 8 costs for {OP-Eq8, clean} x {s0, s1}, plus the clean-KV PW-aware Eq. 8 (old-state snapshots + recent queue as deployed) on s0 if DB7 is not already PW-aware (say which). Build the 7.00 MB head-DP plans. Report per plan: width histogram per layer band (0-11, 12-23), % heads whose width differs from clean on the same draw, and the s0-vs-s1 difference for each recipe. Apply Stop if.
+ 1. If not stopped: MATH p12 dev, 120 items x seeds 6-9 (p52 pipeline, W4 + K3, cap 16,384, finalize87 scorer) for each distinct plan (reuse a plan identical to an existing run instead of rerunning). At most 5 jobs.
+Results (decided before the run; per draw and averaged over s0/s1, paired by item and seed):
+ - go: OP - clean >= +3.0 averaged, paired 95% CI excluding 0, sign positive on each draw, and OP not below the PW-aware rival -> provisional claim + confirmatory prereg (seeds 10-13 + 9.09 MB guard) on untouched units.
+ - retire: upper bound of the averaged interval < +3 -> C-0172 closed, clean Eq. 8 stays.
+ - in between: stop with a finding line; clean Eq. 8 stays (cheaper); the question and new facts go to the next batch's leads.
+Write results/probes/p1.md (Korean) + report.md (answer first; differs/same vs Prediction; per draw, per layer band, cap-hit rate). Commit only experiments/E-0144. Clean temp files.

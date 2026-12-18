@@ -142,4 +142,4 @@
 - E-0141 · - · E-0141 — feasibility oracle (batch 261218-0109-ChTN K1, C-0167): fixed key basis r=16 + 4-entry ring of recent off-subspace writes vs equal-byte static rank, fp32 GDN recurrence on 24 p76 traces (REJECT if < 1.5x in 2-16K) · closed: REJECT (G-0172)
 - E-0142 · - · E-0142 — step 0 (batch 261218-0109-ChTN K2, C-0168): fp32 GDN state (FF) vs carried 7 MB DB7 state (QQ) from t0=4096 on open-at-4K dev traces, KILL-traj if FF-QQ ub < +5 · p1 done: FF-QQ +29.9 [+22.6,+37.1]
 - E-0143 · - · E-0143 — stb1 obligation STB-M1 + windowed bound · CLOSED reject: no bound certifies (p1 2.8x, p2 K_T >= 111); G-0173
-- E-0144 · - · E-0144 — First test C-0172: OP-Eq8 (state Eq. 8 at deployed K3 KV) vs clean Eq. 8 at 7 MB; step 0 width-change stop · running
+- E-0144 · - · E-0144 — First test C-0172 OP-Eq8 vs clean Eq. 8, 7 MB · stopped step 0: widths differ 4.2% / 3.3% (< 20%), clean ships; reading pending
