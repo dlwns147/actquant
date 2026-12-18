@@ -1,0 +1,6 @@
+test_pace.py A (GPU 5, 2026-12-18 22:3x UTC): fqpace kernel (engine layout, FORCE rounding) vs statequant.presets.pace48().quantize with the real masks of layers 0, 5, 23;
+states [6 rows, 32 heads, 128, 128]: gauss (0.05 sd), heavy (x^3), lowrank (rank 8 + noise). Per head, relative = max|eng - ref| / max|ref|.
+All 9 cells: max_rel_lo 0.0, max_rel_hi 0.0, frac_equal_lo 1.0, frac_equal_hi 1.0, max_abs_lo 0.0, max_abs_hi 0.0 (per cell 6 rows x 32 heads = 192 head-states, 8 high-precision heads per row; every element equal).
+First attempt, before the fix: fp32 scale (hi - lo) / 15 computed by IEEE division in the kernel while torch divides a tensor by a python scalar as a multiplication by the fp32 reciprocal:
+ max_rel_lo up to 0.083 (a code one level off in a few elements), and 40 % of the low-precision elements differing in the last ulp. Fixed (`(hi - lo) * div_rn(1, qmax)`), then bit-equal.
+Hadamard: fqpace.hadamard128 == statequant.quantizer.hadamard(128) (torch.equal, asserted at the top of the script).

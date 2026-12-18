@@ -1,0 +1,2 @@
+{"id": "zebra|lgp-test-6x3-24", "k": 0, "arm": "p3s_PACE48_zebra", "M": 0, "cell_acc": 0.0, "exact": 0.0, "parsed": false, "n_gen": 1024, "hit_cap": true, "n_in": 997, "Bb": null, "ledger_peak": null, "evict_rounds": null, "subject": "6*3"}
+{"id": "zebra|lgp-test-6x3-28", "k": 0, "arm": "p3s_PACE48_zebra", "M": 0, "cell_acc": 0.0, "exact": 0.0, "parsed": false, "n_gen": 1024, "hit_cap": true, "n_in": 980, "Bb": null, "ledger_peak": null, "evict_rounds": null, "subject": "6*3"}

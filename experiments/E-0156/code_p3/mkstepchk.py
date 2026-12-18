@@ -31,4 +31,5 @@ import atexit, json as _json
 atexit.register(lambda: print('[fq125chk] STEP_CHECK engine prompt-end rounding vs statequant.step_quant.fit on real states:', _json.dumps(CHK['acc']), flush=True) if CHK['acc'] else None)
 '''
 open(dst, 'a').write(HOOK)
+shutil.copy('/SSD/actquant_rloop/E-0128/code52/run131.py', os.path.dirname(dst) + '/run131.py')   # unmodified copy: python puts the script's own directory first on sys.path, so the hooked fq125 is found only next to the script
 import py_compile; py_compile.compile(dst, doraise=True); print('built', dst)

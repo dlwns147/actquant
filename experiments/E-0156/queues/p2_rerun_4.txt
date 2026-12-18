@@ -1,0 +1,1 @@
+zebra_ASTEP7_k01 ASTEP7 /SSD/actquant_rloop/E-0156/planfiles_p2/plan_ASTEP7M.pt 6998112 zebra 0,1

@@ -1,0 +1,12 @@
+math_PACE48_k01 PACE48 - 10125312 math 0,1
+zebra_PACE48_k01 PACE48 - 10125312 zebra 0,1
+math_DP644_k01 DP644 /SSD/actquant_rloop/E-0156/planfiles_p3/plan_DP644.pt 10128992 math 0,1
+math_GGA644_k01 GGA644 /SSD/actquant_rloop/E-0156/planfiles_p3/plan_GGA644.pt 10127200 math 0,1
+zebra_DP644_k01 DP644 /SSD/actquant_rloop/E-0156/planfiles_p3/plan_DP644.pt 10128992 zebra 0,1
+zebra_GGA644_k01 GGA644 /SSD/actquant_rloop/E-0156/planfiles_p3/plan_GGA644.pt 10127200 zebra 0,1
+math_PACE48_k23 PACE48 - 10125312 math 2,3
+zebra_PACE48_k23 PACE48 - 10125312 zebra 2,3
+math_DP644_k23 DP644 /SSD/actquant_rloop/E-0156/planfiles_p3/plan_DP644.pt 10128992 math 2,3
+math_GGA644_k23 GGA644 /SSD/actquant_rloop/E-0156/planfiles_p3/plan_GGA644.pt 10127200 math 2,3
+zebra_DP644_k23 DP644 /SSD/actquant_rloop/E-0156/planfiles_p3/plan_DP644.pt 10128992 zebra 2,3
+zebra_GGA644_k23 GGA644 /SSD/actquant_rloop/E-0156/planfiles_p3/plan_GGA644.pt 10127200 zebra 2,3

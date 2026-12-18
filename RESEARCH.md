@@ -7,8 +7,8 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Plan: G-80: 1219-0547-G_80 S1 (E-0156) runs; S2 done but `uncovered` (DEC-1219-s) -> NEW PLAN as soon as S1's 5.79 and 7 MB accuracy is analysed; S3 not started. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Running: E-0156 (gs15, all 8 GPUs, <= 64 GPU-h; why: which published method every contest must beat): 5.79 b/value point 15 of 16 jobs done, 7 MB arms and the 6.44 point with PACE-4/8 (codec matches the repository bit for bit) queued behind; p3 (Sonnet) finishes checks. Then one call: analysis, seeds 4-7, retrieval.
-- Next: p3 ends + 5.79 / 7 MB jobs end -> p4 analysis -> astra reading -> PI draft + Codex plan. KV: no test ready.
+- Running: E-0156 (gs15, 8 GPUs, about 15 of 64 GPU-h; why: which published method every contest must beat). 5.79 b/value done, seeds 0-3, score minus the Eq. 8 DP (MATH / Zebra): STEP+PW -12.5 +- 2.3 / -19.6 +- 2.5, GGA+PW rule -1.5 +- 2.1 / -3.5 +- 1.5, fp32 state +1.3 / +1.3 (no room above the DP there). 7 MB arms and the 6.44 point with PACE-4/8 (codec bit-equal to the repository) end about 09:25.
+- Next: acc156p2 at 16 and acc156p3 at 12 pu_ files -> code_p3/ana156p3.py -> astra reading -> PI draft + Codex plan; seeds 4-7 and retrieval in p4. KV: no test ready.
 - Done today: E-0157 p1 drift reproduces on forced text (L22 H16 +1.66 log/1K tokens; same under HX1017 at 55.8 %), 5 heads large, all 2 bit; screened plans exist (36 heads differ from DB7, 99 from the C_w control; Eq. 8 cost 3.1 x). E-0158 p1 (G-92): scale feedback causes it in those heads; harm not shown. Reply owed: none.
 - Closed 12-19: lup1, fpt1, ops1, tbr1 (known); E-0144 p2, E-0154 unresolved. 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).
