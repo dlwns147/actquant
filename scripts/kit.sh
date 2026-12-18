@@ -381,7 +381,10 @@ if line("Contrast") and B.stat().st_mtime >= own_since:
                    "(PROCESS.md 'Portfolio')")
     av = line("Advances")
     adv = plan_adv or (av.group(1) if av else "")
-    if not c.startswith("new") and re.search(r"(^|(—|–|-)\s*)(design|test)\b", adv):
+    ps = line("Plan step")                       # local fix 12-19 (issue reported): an agreed plan without a method of ours
+    pf = Path("process/plans") / (ps.group(1).split() or [""])[0] / "plan.md" if plan_adv and ps else None   # runs the baselines
+    base_first = bool(pf and pf.is_file() and re.search(r'^method:\s*"none"', pf.read_text(errors="replace"), re.M))
+    if not base_first and not c.startswith("new") and re.search(r"(^|(—|–|-)\s*)(design|test)\b", adv):
         refuse("an existing method (or none) is not ours: its run is a baseline measurement and cannot advance 'design' or "
                "'test' of our cycle; go back to theory, or say 'Advances: none — <what the baseline number decides>' "
                "or a plan step that advances neither (PROCESS.md 'Portfolio')")

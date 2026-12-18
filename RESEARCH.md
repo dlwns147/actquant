@@ -4,11 +4,11 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH dev: 9.09 MB +3.7+-1.2; 7 MB group +16..+19), credited to the allocator. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1) (DEC-1219-e).
-- Plan: G-80: THEORY STOP (kit b9f98d4: lup1, fpt1, ops1, tbr1 ended without a design) -> no derivation or scout; S2 of 1219-0445-G_80 does not start. New plan 1219-0547-G_80: both blind plans in; same first step (score STEPQuant / PACE allocations), different budgets and follow-ups -> referee (astra) since 05:5x. First step must be a comparison reaching the final score. Missing link: published STEPQuant / PACE allocations never scored on our codec.
+- Plan: G-80: 1219-0547-G_80 (agreed by referee, DEC-1219-p): S1 published baselines at common measured peaks (E-0156) -> S2 drift replay (E-0157; running at the same time) -> S3 its accuracy contest -> S4 derivation; scouts 0/0, derivations 0/1. Missing link: STEPQuant / PACE never scored on our final score; a benchmark-free price that picks other widths than Eq. 8 and C_w.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Running: plan referee 1219-0547-G_80; two re-gates of K4 (kept response to a past write; gates split moderate / incremental). K2 (closed-loop drift screen): both gates moderate -> First test, stage 1 = does the drift reproduce on forced text under P52DB7 (~1 GPU-h); it waits for the plan. K1, K3 dropped. No GPU run: the next step is being agreed.
-- Next: plan ends -> compare first step and branches -> agree or plan_referee; K4 re-gates end -> same table. P69HG7 width file on record. KV: no test ready.
+- Running: E-0156 p1 (Sonnet, since 05:53; gs15): builds STEP+PW, PACE-4/8, GGA+PW rule and Eq. 8 DP at 5.79 and 6.44 b/value, plus adaptations at 7 MB, then MATH + ZebraLogic + RULER-hard, <= 64 GPU-h; why: names the bar. E-0157 p1 (Sonnet, since 05:53; gs15, <= 2 GPUs, <= 8 GPU-h): does the norm drift of head 22/16 appear on forced text and change the plan; why: go / no-go for the drift contest.
+- Next: E-0157 -> Codex reading -> S3 or replan. E-0156 -> astra reading -> bar fixed. Keep free gs15 GPUs and Slurm RTXPro6000 filled with E-0156 stage 3. KV: no test ready.
 - Reply owed: none. Asked the user 12-19 05:5x (Codex's questions of plans 0246 and 0445): fixed-token scale-feedback check; injected wrong step in generated problems as a model check. No run waits on them.
 - Closed 12-19: lup1, fpt1, ops1 (known), tbr1 (known), E-0144 p2 (Eq. 8 at K3: 0.683 / 0.660 on two draws, unresolved), E-0154 (C_w 0.681, unresolved). 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).
@@ -16,7 +16,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
 
 ## Queue (last progress)
-- [12-19 05:1x] R: G-91 is there a better model than the gradient, what are its weaknesses, ideas from many fields. Done when: both proposals gated, the survey filed in knowledge/surveys/, and the comparison sent to the user. scouts/261219-0501-req-YPuy
+- [12-19 06:0x] G-91 candidate K4 (kept response to a past write; both gates moderate after the split): First test stage A, 3 GPU-h, no accuracy, design in scouts/261219-0458-IP4E/regate_K4_claude.md; starts if E-0157 fails (the plan's alternative).
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.
 - [12-18 23:5x] R: G-80/G-81 KV cost model: note kvft1 (Codex) = no test now: no candidate differs from the strongest full K/V rival with a clear margin (E-0151 already has DEFECT key score wrong, gradient right on K4V2 vs K3V3). Blocker: a new account of finite K/V error during long decoding -> an area of the next G-90 batch.
 - [12-17 09:5x] 72 MB joint loss: interaction term (G-56, P68HG).
