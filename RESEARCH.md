@@ -10,14 +10,13 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Closed today: irl1 recall information loss (= weighted readout MSE for a fixed network), layer epidemic (triangular transmission).
 - Method in use: state = DP over GGA's 2K Eq. 8, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3.
 - Reply owed: none.
-- Next: cst1 (a) -> proof review -> eight-pair smoke on gs15; (b) -> park K1, one larger scout batch over other fields (G-90). In parallel: note kvft1 (design of the KV first test) and note assess1 (cak1, srp1), both Codex.
+- Next: cst1 (a) -> proof review -> eight-pair smoke on gs15; (b) -> park K1, one larger scout batch over other fields (G-90). In parallel: note kvft1 (design of the KV first test) (Codex).
 - Archive limit: 21 plans confirm only a near-perfect score (>= 0.91).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d), KV-first while state open (G-81), JSD as the required score (G-87).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
 ## Queue (last progress)
 - [12-18 23:4x] R: G-90 state cost models imported from any field -> done when a gated design survives its derivation, or the batch after cst1 is gated and reported. 3 gated, 1 alive (cst1).
 - [12-18 23:4x] R: G-80/G-81 KV cost model first test -> note kvft1 -> brief.
-- [12-18 23:4x] assessment of cak1 and srp1 -> note assess1.
 - [12-17 13:5x] clean single-head state costs -> head DP -> accuracy vs gradient head DP (p68/p69).
 - [12-17 09:5x] 72 MB joint loss: interaction term (G-56, P68HG).
 - [12-17 07:2x, blocked until a D1 method beats the incumbent on dev] method-contest prereg for D1 (PM-KVQ / KIVI / GGA+PW).
