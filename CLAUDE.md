@@ -22,7 +22,8 @@
   research and data already give (`Grounding:`, `Analysis:`, `Derivation:`). Math components close by a derivation;
   a fitted relation is a fact and a rival, never their model (Now keeps each one's `Math target`).
 - Replies (after compaction too): plain Korean, answer first, terms in words, numbers with comparison;
-  facts / your proposal / Codex's (or pending) / decided kept apart. General claims need a derivation or scope.
+  facts / your proposal / Codex's (or pending) / decided kept apart. General claims need a derivation or scope; each conclusion
+  stands with what was measured and the strongest recorded limit or contrary result.
   Files in English.
 - Every status or progress report opens with the goal status: the charter criterion, met / not met, the best result
   against the reference, credited only to what produced it, and the cycles completed (a derived design tested
@@ -34,7 +35,9 @@
   link it advances (`Advances:`); a PARK, review limit or follow-up limit sends work back to the missing link, not to
   a new object; follow-ups count by hypothesis; no derivation only to keep a lane busy.
   No contribution, not our method: a method that equals or reduces to an existing one makes ours `none` and the
-  existing one a baseline; contest briefs carry `Contribution:`.
+  existing one a baseline; contest briefs carry `Contribution:` (`new` names the review that found it distinct); a
+  charter line this makes false goes to the user in that turn. Codex's choice and yours are compared branch by
+  branch (outcome -> action), never by option number.
 - A session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
@@ -72,5 +75,5 @@
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: a7c87c6
+- Kit: 122ec3c
 <!-- /project:kit -->

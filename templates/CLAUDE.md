@@ -20,13 +20,16 @@
   research and data already give (`Grounding:`, `Analysis:`, `Derivation:`). Math components close by a derivation;
   a fitted relation is a fact and a rival, never their model (Now keeps each one's `Math target`).
 - Replies (after compaction too): plain Korean, answer first, terms in words, numbers with comparison;
-  facts / your proposal / Codex's (or pending) / decided kept apart. General claims need a derivation or scope.
+  facts / your proposal / Codex's (or pending) / decided kept apart. General claims need a derivation or scope; each conclusion
+  stands with what was measured and the strongest recorded limit or contrary result.
   Files in English.
 - The cycle is the unit of work (PROCESS.md "Portfolio"): each goal's `Cycle` line in Now; every start names the
   link it advances (`Advances:`); a PARK, review limit or follow-up limit sends work back to the missing link, not to
   a new object; follow-ups count by hypothesis; no derivation only to keep a lane busy.
   No contribution, not our method: a method that equals or reduces to an existing one makes ours `none` and the
-  existing one a baseline; contest briefs carry `Contribution:`.
+  existing one a baseline; contest briefs carry `Contribution:` (`new` names the review that found it distinct); a
+  charter line this makes false goes to the user in that turn. Codex's choice and yours are compared branch by
+  branch (outcome -> action), never by option number.
 - Every status or progress report opens with the goal status: the charter criterion, met / not met, the best result
   against the reference, credited only to what produced it, and the cycles completed (a derived design tested
   against the strongest baseline with a frozen prediction, fed back to theory) (PROCESS.md "Goal status first").

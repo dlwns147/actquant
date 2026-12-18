@@ -119,7 +119,10 @@ them. A claim holds only where the breakdown supports it; say where it fails.
   method or model request takes recipe 1 ("Step 1: Theses and user directions") instead; a request to run something
   is carried out.
 - **Replies** separate four things: measured facts; the PI's proposal; Codex's position (or that it is pending); what
-  is decided. A plan is "decided" only after the comparison or a user instruction.
+  is decided. A plan is "decided" only after the comparison or a user instruction. Each conclusion drawn from a result
+  stands with what was measured (regime, size, what was not run) and the strongest recorded limit or contrary result
+  (the reading's `does_not_show`, earlier probes); what was not tested stays out of the conclusion, and a method is
+  named as ours or existing.
 - **Goal status first** (12-18: a PI reported ten closed candidates as progress and led with a gain from another
   component; the user had to ask whether anything beat the reference). Every progress or status report (replies,
   Status summary, Findings digest) opens with one line per goal it covers: the charter criterion, met / not met /
@@ -490,9 +493,12 @@ not to a new object.
 differently> vs <the closest existing method>`, or the line says `method: none`. When a derivation, review or reading
 shows that the method equals or reduces to an existing one, the method becomes `none` in that turn, the existing one
 stays a baseline under its own name, and the cycle goes back to theory; better tuning or a correct implementation of
-an existing method is not a contribution. Every contest brief (a `Contrast:` line) carries `Contribution: new — <...>
-vs <...> | existing — <name> | none — <why it is measured>`; `existing` / `none` is a baseline measurement: it advances
-neither `design` nor `test` and completes no cycle (`ex` checks).
+an existing method is not a contribution. When the charter names that method or its difference as the project's own,
+the charter line is false: say so to the user in that turn with the record and a replacement line (`Reply owed` until
+answered; the charter changes only with the user's word), and nothing new rests on the old line meanwhile. Every
+contest brief (a `Contrast:` line) carries `Contribution: new — <...> vs <...>; source: <the proof review, gate or
+consult file that found it distinct> | existing — <name> | none — <why it is measured>`; `existing` / `none` is a
+baseline measurement: it advances neither `design` nor `test` and completes no cycle (`ex` checks).
 At every close and before choosing areas:
 - List in Now the topic of each of the last six first tests, and per active charter goal its last first test and the
   last decision it changed.
@@ -532,17 +538,21 @@ Codex makes its own choice at the points where the direction is set, before it s
   distinguishing the options; one Codex review of the set (reuse one that covers the same options and evidence); new
   proposals still take the value gate. Work inside a scope the user already set starts first; ask only what remains.
 - Write `process/decisions_calls/<id>/decision.md`: the decision and, except for areas, 2-4 options (one of them the
-  best option on another goal or topic, and one that reaches the charter's acceptance criterion directly: the
-  shortest route to its acceptance test from the best derived design, or why none is ready), each with the decision
-  it would change, readiness and cost, and the Portfolio lines; **not** the PI's choice. Copy CHARTER.md,
+  best option on another goal or topic, and one on the route to the charter's acceptance criterion: it quotes the latest
+  design verdict and any earlier rejection of the same difference (grep process/findings.md, knowledge/derivations.jsonl,
+  scouts/); a design that survives both goes to its acceptance test, and when none survives the option is the search for
+  a method, with "no method test is ready: <why>"), each written as outcome -> action for every result it can give, with
+  the decision it would change, readiness and cost, and the Portfolio lines; **not** the PI's choice. Copy CHARTER.md,
   process/frontier.md, process/directives.md there and write `facts.md`: the measured facts the decision rests on,
   each with its result or reading file; each goal's criterion, the incumbent and its number; the `Math target` lines;
   options ruled out with their reasons; no plan, no "method in use", no choice. Never RESEARCH.md: its Now carries the
   PI's framing. Then write your own choice in `process/decisions_calls/<id>.pi.md` (outside the packet) and in Now;
   `cp prompts/decision_review.md <dir>/PROMPT.md`, `cxl <dir>
   <dir>/review.md <dir>/review.jsonl` (sol low, no search: the records are in the packet).
-- Compare its `own` choice and ranking with yours: the same -> go; different -> a decisions.jsonl row with both
-  reasons, the PI decides (every decisions.jsonl row names its Codex source: `"codex": "<review / reading / gate /
+- Compare its `own` choice with yours branch by branch (outcome -> action), never by option number: every branch the
+  same -> go; any branch different or present on one side only -> a disagreement: a decisions.jsonl row with both
+  branches, the adopted one and why, the PI decides. What the review calls a baseline measurement keeps that name in
+  every later record (every decisions.jsonl row names its Codex source: `"codex": "<review / reading / gate /
   consult dir>"`, or `"codex": "none: <why none was needed>"`, and its `"grounding"` record when it has one); a `violations` line is fixed or overridden with the quoted basis.
 - A free lane takes the ready buffer meanwhile; once a week (a Now line), count the disagreements and which side
   later results supported.
@@ -551,9 +561,10 @@ Codex makes its own choice at the points where the direction is set, before it s
 Codex reads every exploratory result blind and proposes the next step itself; the PI writes its own, compares, decides.
 - **When**: every First test or probe result before it moves the plan: before the next probe, design, setting choice
   or drop that rests on it, and before a `finding`, candidate, "method in use" or digest line. Not needed: a fact a
-  review uses (the reviewer reads it), the next step an earlier brief fixed before the result came (`Basis:
-  committed`), a retry of a failed call, and a step whose evidence did not change since the last reading (the same
-  result files: reuse that reading). Every result of the experiment since its last reading goes in one call, and a
+  review uses (the reviewer reads it), a retry of a failed call, and a step whose evidence did not change since the last reading (the same
+  result files: reuse that reading). A result that lands on a branch fixed in advance is read too (user 12-18): the
+  reading says whether it really is that branch, then the committed step starts (`Basis: committed`; `ex` refuses it
+  while a result of the experiment is unread). Every result of the experiment since its last reading goes in one call, and a
   decision check on evidence a reading already covers cites that reading instead of a new call.
 - **Model** (cost): sol medium for a reading that picks the next probe step; astra for a First test result or a result
   about to become a finding, candidate, method in use or digest line (an earlier sol reading is then re-read by astra
@@ -982,6 +993,7 @@ in its own right, apart from proof validity. In every component, analysis comes 
   verbatim, the decision it must serve, the facts with their files; never the PI's draft), CHARTER.md, directives.md,
   facts/; `cp prompts/framing.md $P/framing/PROMPT.md`; `cxm` (sol medium) to `$P/framing/framing.md`. The PI then
   writes task.md from both drafts and lists material differences and how each was settled (`Framing differences:`).
+  The decision task.md serves and each outcome's action match the quoted source; a changed one is listed there too.
   `cx`, `cxm` and `cl` refuse a derivation author call whose task.md lacks the line (FRAMING_SINCE).
 - **The author checks the framing first** (`framing:` in its block: `kept`, `refined` (same direction, sharper
   question: applied at once), or `restated` with `neither | both | underdetermined | false premise` (the answers or

@@ -11,7 +11,7 @@ Rules (nothing else changes):
 - Merge entries that say the same thing or overlap: add one new Active entry
   `- D-<next free number> · <today's date> · <scope> · merged D-a, D-b, ... — <the current rule>`, whose rule keeps
   every obligation, exception and scope of each merged entry, and move each merged entry to Retired with the suffix
-  ` — merged into D-<n>`. Use the widest scope among them, or one merged entry per scope.
+  ` — merged into D-<n>`. That D-<n> must be in Active and its `merged ...` list must name the entry (checked). Use the widest scope among them, or one merged entry per scope.
 - An entry that a later entry replaces in full moves to Retired with ` — superseded by D-<n>`. A clause is never
   dropped because it looks obvious, old or covered by the kit; when unsure, keep it Active.
 - Indented `PI reading:` lines stay under their entry (or are folded into the merged rule).

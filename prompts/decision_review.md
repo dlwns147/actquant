@@ -32,17 +32,19 @@ Never a quota of GPU-hours, never seeds, model swaps or renamed arms as another 
 outside test. Name a missing option when a stronger one is visible in the records (a goal with
 no first test, a frontier row nobody holds, a parked claim whose `revive_if` is now met). Never prefer an option for
 being cheap or ready alone; never rank seeds, larger runs or renamed arms as new. Prefer the option that completes
-the current cycle (theory -> design -> test against the strongest baseline -> revised theory) over one that opens a
-new object, unless the cycle's own evidence says it cannot complete. Measure every option against the
+the current cycle (theory -> design -> test against the strongest baseline -> revised theory) only when a design distinct
+from existing methods survives its latest review; otherwise name the cycle's missing link and prefer the option that
+fills it. Measure every option against the
 charter's acceptance criterion: a stand-in (a fitted relation, a proxy, an intermediate quantity) is not the target,
-and an option set with no route to the acceptance test (from the best derived design, or the reason none is ready)
-gets that route under `missing`.
+and an option set with no route to the acceptance test (a surviving design, or the search for a method when none
+survives) gets that route under `missing`. The options are the PI's wording: check each label ("derived", "ours",
+"best design") against the design verdicts in the records and correct it in `reasons`.
 
 **Grounding** (`grounding.md`, when present: what theory and the best current research say on this question): name any stronger existing account, method or result than the one acted on, and say when a proposed experiment would measure what theory or published work already settles; a published result under other assumptions is a prior, not a proof.
 
 End with exactly one block:
 ```decision_review
-own: {choice: "your option (an area list for a batch)", why: "the decision it changes, value, cost"}
+own: {choice: "your option (an area list for a batch)", branches: ["outcome -> action, one per result it can give"], why: "the decision it changes, value, cost"}
 ranking: [option ids, best first]
 reasons: {id: "decision it changes, value, cost, one line"}
 violations: [{option: id, rule: "Portfolio | user scope | other", line: "quoted rule"}]

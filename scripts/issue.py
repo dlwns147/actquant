@@ -67,12 +67,18 @@ def wr(p: Path, s: str) -> None:
 BRANCH = "inbox"
 
 
+def _default_role() -> str:
+    """The template repo itself answers issues; a plain `list` there hid every open one (12-18: role defaulted to project)."""
+    r = ctx.root
+    return "template" if r and (r / "UPGRADING.md").is_file() and (r / "templates" / "CLAUDE.md").is_file() else "project"
+
+
 def cfg() -> dict:
     c = ctx.cfg.get("issues") or {}
     repo = c.get("repo") or "dlwns147/ai-research-loop-template"
     return {"repo": repo, "remote": c.get("remote") or f"git@github.com:{repo}.git",
             "project": c.get("project") or (ctx.root.name if ctx.root else "unknown"),
-            "role": c.get("role") or "project", "poll_s": float(c.get("poll_s", 300)),
+            "role": c.get("role") or _default_role(), "poll_s": float(c.get("poll_s", 300)),
             "ssh_command": c.get("ssh_command"), "cache": c.get("cache")}
 
 

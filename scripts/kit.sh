@@ -189,7 +189,7 @@ cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'imp
 # check ran from 12-16 to 12-17 (actquant E-0128 p48-p79). Any error refuses the launch.
 #   later probe (another brief of E written after PROBE_SINCE): `Already measured:`; from the fifth on `Plan:`
 #   written after BASIS_SINCE: `Basis: reading <process/readings/<id>>` (its reading.md newer than every result) |
-#     `committed <exec_pK.PROMPT.md>` (written before the newest result) | `review <file>` | `retry <exec_pK.PROMPT.md>`
+#     `committed <exec_pK.PROMPT.md>` (written before the newest result; after READ_SINCE every result read too) | `review <file>` | `retry <exec_pK.PROMPT.md>`
 #   written after NEXT_SINCE: every probe `Stop if:`, `Analysis:` and `Derivation: <id> A<k> | note <dir> | none — <why>`
 #     (`Resolves:` counts as the first form; the derivation dir or the note's note.md must exist); a reading basis also
 #     `Follows: next` or `Differs: process/decisions_calls/<id>` (a non-empty review.md), and no other brief of E names
@@ -205,7 +205,7 @@ cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'imp
 #   written after ADV_SINCE, every probe: `Advances: <goal> — theory | design | prediction | test | revision` or
 #     `Advances: none — <the outside question and why now>` (PROCESS.md "Portfolio": the cycle is the unit of work).
 #   written after OWN_SINCE, any brief with a `Contrast:` line: `Contribution: new — <what it decides differently> vs
-#     <the closest existing method>` | `existing — <its name>` | `none — <why>`; the last two never advance design / test.
+#     <the closest existing method>; source: <review / gate / consult file>` (that file exists, its design not none) | `existing — <its name>` | `none — <why>`; the last two never advance design / test.
 #   written after GROUND_SINCE: `Grounding: process/grounding/<id>` (its grounding.md non-empty) | `none — <why>`.
 PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
 BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
@@ -217,13 +217,14 @@ FEEDS_SINCE=${FEEDS_SINCE:-"2026-12-18 21:00 +0900"}
 CONTEST_SINCE=${CONTEST_SINCE:-"2026-12-18 23:00 +0900"}
 ADV_SINCE=${ADV_SINCE:-"2026-12-19 03:00 +0900"}
 OWN_SINCE=${OWN_SINCE:-"2026-12-19 03:00 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" <<'PYEOF'
+READ_SINCE=${READ_SINCE:-"2026-12-19 03:00 +0900"}
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" <<'PYEOF'
 import re, sys
 from datetime import datetime
 from pathlib import Path
 D, pid = Path(sys.argv[1]), sys.argv[2]
 ts = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M %z").timestamp()
-probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since, adv_since, own_since = map(ts, sys.argv[3:13])
+probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since, adv_since, own_since, read_since = map(ts, sys.argv[3:14])
 B = D / "calls" / f"exec_{pid}.PROMPT.md"
 if not B.is_file():
     sys.exit(0)
@@ -322,7 +323,16 @@ if line("Contrast") and B.stat().st_mtime >= own_since:
     c = co.group(1).strip() if co else ""
     if not (re.match(r"new\b.{10,}\bvs\.?\s+\S", c) or re.match(r"(existing|none)\b\W+\w.{2,}", c)):
         refuse("a contest says whose method it tests: 'Contribution: new — <what ours decides differently> vs <the closest "
-               "existing method>' | 'existing — <the method's name>' | 'none — <why it is measured>' (PROCESS.md 'Portfolio')")
+               "existing method>; source: <the review, gate or consult file that found it distinct>' | 'existing — <the method's name>' | 'none — <why it is measured>' (PROCESS.md 'Portfolio')")
+    if c.startswith("new"):
+        sm = re.search(r"source:\s*`?([^\s`;,)]+)", c)
+        sf = Path(sm.group(1)) if sm else None
+        if not sf or not sf.is_file() or sf.stat().st_size == 0:
+            refuse("'Contribution: new' needs 'source: <file>': the proof review, gate or consult that found the method "
+                   "distinct, not the PI's own word (PROCESS.md 'Portfolio')")
+        if re.search(r"^\W*design:\s*[\"']?none\b", sf.read_text(errors="replace"), re.M):
+            refuse(f"{sf} says 'design: none': no method of ours follows from it; ours is none, go back to theory "
+                   "(PROCESS.md 'Portfolio')")
     av = line("Advances")
     if not c.startswith("new") and av and re.search(r"(—|–|-)\s*(design|test)\b", av.group(1)):
         refuse("an existing method (or none) is not ours: its run is a baseline measurement and cannot advance 'design' or "
@@ -345,6 +355,7 @@ def find(r):
     for c in (Path(r), D / r, D / "calls" / r, D / "calls" / Path(r).name):
         if c.exists():
             return c
+pend = lambda r: re.search(r"\bpending\b", (r.read_text(errors="replace").splitlines() or [""])[0], re.I)
 if kind == "reading":
     f = find(ref)
     f = f / "reading.md" if f and f.is_dir() else f
@@ -352,7 +363,6 @@ if kind == "reading":
         refuse(f"Basis reading {ref} has no reading.md yet; {why}")
     if f.stat().st_mtime < newest:               # parallel readings (261218-0215): a later result read by its own reading is read
         rd = f.parent.parent
-        pend = lambda r: re.search(r"\bpending\b", (r.read_text(errors="replace").splitlines() or [""])[0], re.I)
         unread = [r.stem for r in (D / "results" / "probes").glob("p*.md") if r.stat().st_mtime > f.stat().st_mtime
                   and not pend(r)                # a running probe's placeholder is no result yet (261218-0227)
                   and not any(g.stat().st_mtime >= r.stat().st_mtime and g.stat().st_size > 0
@@ -386,6 +396,13 @@ elif kind in ("committed", "retry"):
         refuse(f"Basis {kind} {ref} not found in {D}/calls; {why}")
     if kind == "committed" and f.stat().st_mtime > newest > 0:
         refuse(f"{ref} was written after the newest result: not committed before it")
+    if kind == "committed" and B.stat().st_mtime >= read_since:          # a fixed branch is read too (user 12-18)
+        seen = max((g.stat().st_mtime for g in Path("process/readings").glob(f"{D.name}-*/reading.md")
+                    if g.stat().st_size > 0), default=0)
+        unread = sorted(r.stem for r in (D / "results" / "probes").glob("p*.md") if r.stat().st_mtime > seen and not pend(r))
+        if unread:
+            refuse(f"no Codex reading yet of {', '.join(unread)}: a committed step also waits for the reading that says the "
+                   "result is the branch it was fixed for (PROCESS.md 'Result reading')")
 elif not find(ref):
     refuse(f"Basis review {ref} not found; {why}")
 PYEOF

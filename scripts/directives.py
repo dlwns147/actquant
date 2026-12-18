@@ -42,17 +42,45 @@ def scope_of(first: str) -> str:
 DIRECTIVES_SHOWN, MEMORY_SHOWN = 2300, 1500
 
 
+ENTRY = re.compile(r"- D-?\d")
+
+
 def _lost(old: str, new: str, prefix: str) -> list[str]:
     lines = [ln.rstrip() for ln in new.splitlines()]
     return [f"lost: {ln.strip()[:100]}" for ln in old.splitlines() if ln.startswith(prefix) and ln.strip() != "-"
             and not any(n == ln.rstrip() or n.startswith(ln.rstrip() + " ") for n in lines)]
 
 
+def _dangling(old: str, new: str) -> list[str]:
+    """Entries this tidy retired into a target that does not carry them (issue 261218-2240-project-b1fb): `merged into
+    D-n` needs an Active D-n whose `merged ...` list names the entry, `superseded by D-n` an Active D-n. Lines already
+    in the old file's Retired part are not judged again."""
+    num = lambda s: {int(n) for n in re.findall(r"\bD-?0*(\d+)\b", s)}
+    active = {}
+    for e in entries(new):
+        for n in num(e[0][2:].split("·")[0]):
+            active[n] = "\n".join(e)
+    before = {ln.rstrip() for ln in old.partition("## Retired")[2].splitlines()}
+    bad = []
+    for ln in new.partition("## Retired")[2].splitlines():
+        m = re.search(r"— (merged into|superseded by)\s+((?:D-?\d+(?:\s*(?:,|and|\+)\s*)?)+)[^—]*$", ln)
+        if not ENTRY.match(ln) or ln.rstrip() in before or not m:
+            continue
+        src = num(ln[2:].split("·")[0])
+        for t in sorted(num(m.group(2))):
+            lists = " ".join(re.findall(r"\bmerged\s+((?:D-?\d+[\s,+and]*)+)", active.get(t, "")))
+            if t not in active:
+                bad.append(f"{m.group(1)} D-{t}, which is not in Active: {ln.strip()[:80]}")
+            elif m.group(1) == "merged into" and not src <= num(lists):
+                bad.append(f"merged into D-{t}, whose 'merged ...' list does not name it: {ln.strip()[:80]}")
+    return bad
+
+
 def check(old: str, new: str) -> list[str]:
     """Problems of a tidied directives file: an entry line (`- D-...`) of the old file missing from the new one (an
     entry keeps its exact text, in Active or in Retired with a suffix), a lost `## Active`, or Active entries that
-    still do not fit what the Resume shows."""
-    bad = _lost(old, new, "- D-")
+    still do not fit what the Resume shows, or an entry retired into one that does not carry it."""
+    bad = _lost(old, new, "- D-") + _dangling(old, new)
     if "## Active" not in new:
         bad.append("no ## Active section")
     n = sum(len("\n".join(e)) + 1 for e in entries(new))
