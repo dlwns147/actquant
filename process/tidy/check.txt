@@ -1,5 +1,1 @@
-lost: - D-144 · 12-18 · all · merged D-141 - D1: ONE joint KV x state plan (K,V per attn layer {4,3,2}; st
-merged into D-151, whose 'merged ...' list does not name it: - D-139 · 12-18 · PI · merged D-112, D-130, D-135, D-136, D-138 - Korean, explai
-merged into D-151, whose 'merged ...' list does not name it: - D-142 · 12-18 · PI · user 17:5x "아니 모델링을 했으면 예측이 잘되는지를 확인을 해야지" - every model 
-merged into D-150, whose 'merged ...' list does not name it: - D-141 · 12-18 · all · merged D-126, D-129 - D1: plan = ONE joint KV x state pl
-Active entries still 2596 chars (the Resume shows 2300)
+Active entries still 2408 chars (the Resume shows 2300)

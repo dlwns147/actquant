@@ -1,0 +1,9 @@
+# Strategy review: where should the cost model's information come from? (G-80 / G-81 / G-90)
+Three candidates closed since the last review (K1 of batch GKfT, K2 and K3 of batch xr3j). Question: change approach, continue for a named evidence-backed reason, or reframe the goal with the user? Which step runs next, on nine idle GPU lanes?
+
+Options (outcome -> action; parallel starts allowed):
+A. Continue theory only: lup1 (running). Codec-fixed cross term not in C_w -> 0.5 GPU-h capture, frozen order, score. Equal to C_w -> local accumulated-error prices are closed as a class.
+B. Designed experiment (industrial statistics: factorial / supersaturated screening, response-surface method). Generate many random equal-byte 7 MB per-head plans, run free generation on non-benchmark problems (synthetic or generic, with checkable answers), measure completion by the cap, and estimate how the effect of a bit depends on measurable head properties (layer, Eq. 8 price, memory length, range). Effects repeat on fresh plans and disagree with Eq. 8 -> the missing variable is named and a derivation starts from it; no repeatable effect beyond Eq. 8 -> the misorders are noise of 21 hand-made plans and the goal's headroom is bounded. Also gives an unselected plan set with more power. About 10-25 GPU-h. Open risk: a fitted relation is not a model; the problems must not be benchmark items.
+C. KV first: multi-document K/V exchange set away from uniform (e.g. 2- to 4-bit mixes at fixed bytes where uniform is not the trivial winner), published costs scored. They fail in a repeatable way -> KV modelling target; they succeed -> KV goal closed with a published cost. About 5-10 GPU-h.
+D. Route to the charter's acceptance criterion: no method test is ready: every state cost tried is at 0.48-0.68; the one qualified allocator (DP over Eq. 8) uses a published cost.
+E. Reframe with the user: the contribution would be the allocator or the codec, not the cost.

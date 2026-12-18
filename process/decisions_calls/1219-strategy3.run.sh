@@ -1,0 +1,1 @@
+cd /login2-data/leesangjun/SJ/actquant/rloop; source scripts/kit.sh; cxl /login2-data/leesangjun/SJ/actquant/rloop/process/decisions_calls/1219-strategy3 /login2-data/leesangjun/SJ/actquant/rloop/process/decisions_calls/1219-strategy3/review.md /login2-data/leesangjun/SJ/actquant/rloop/process/decisions_calls/1219-strategy3/review.jsonl

@@ -3,21 +3,21 @@
 Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
-- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best vs reference: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH p12 dev: 9.09 MB head +3.7+-1.2; 7 MB group +16..+19), credited to the allocator; joint KV+state DP ties incumbents. Cycles completed: 0. Closed since the last strategy review: 1 (K1, cst1; review DEC-1218-cv of 12-18).
-- Cycle (state, G-80, G-90): theory = none alive (cst1 reviewed: correct but known, a case of vsp1; K1 parked, DEC-1218-cw); method = none; strongest baseline = GGA Eq. 8 + same DP (0.638 on the 210 locked 7 MB pairs; also whole-trace NLL); prediction = none frozen; last result = E-0153 p5 (below); missing link = an imported model whose equal-byte choice reverses Eq. 8 on the native path above replay noise.
+- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best vs reference: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH p12 dev: 9.09 MB head +3.7+-1.2; 7 MB group +16..+19), credited to the allocator; joint KV+state DP ties incumbents. Cycles completed: 0. Closed since the last strategy review: 3 (review 1219-strategy3 running).
+- Cycle (state, G-80, G-90): theory = lup1 (coherent rounding loss on the write path; author running); method = none; strongest baseline = GGA Eq. 8 + same DP (0.638 on the 210 locked 7 MB pairs; also whole-trace NLL); prediction = none frozen; last result = E-0153 p5 (below); missing link = an imported model whose equal-byte choice reverses Eq. 8 on the native path above replay noise.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).
-- Running: both value gates on batch scouts/261218-2353-xr3j (gate_codex.md, gate_claude.md), 3 repaired candidates: K1 per-step lost-update price, K2 earlier-key change at a K3 block closure, K3 persistence factor on stored value error -> dispositions -> first test / derivation.
+- Running: (1) derivation lup1 (coherent lost-update price: is it different from C_w / Eq. 8?) -> proof review; (2) strategy review process/decisions_calls/1219-strategy3 (where the cost information should come from) -> next GPU work. Batch xr3j closed: K1 -> lup1, K2 and K3 not adopted (DEC-1219-a).
 - E-0153 p5: the 7 MB accuracy gap is a cap-hit gap; capped traces that had already stated the right answer carry 48 % [32, 62] of it (boxed only 7 %). A text category, not a cause: drift to other histories gives the same share (Codex reading).
 - E-0154: live readout cost C_w 0.681 vs Eq. 8 0.638, +0.043 [-0.070, +0.126]: unresolved, ended, no variant; dominant tokens are not the reason (p2).
 - Closed today: irl1 recall information loss (= weighted readout MSE for a fixed network), layer epidemic (triangular transmission), K1 stop / continue risk (parked: no measurable link to branch value yet).
 - Method in use: state = DP over GGA's 2K Eq. 8, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3.
 - Reply owed: none.
-- Next: batch xr3j ends -> candidates gated by both -> survivors to a derivation (state first, KV second); no GPU work until one has a frozen reversal of Eq. 8 or of the strongest K/V rival.
+- Next: lup1 `known` -> local accumulated-error prices closed as a class; a design -> its stored-data check. Strategy review -> compare with 1219-strategy3.pi.md branch by branch, then start the adopted step on gs15.
 - Archive limit: 21 plans confirm only a near-perfect score (>= 0.91).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d, a PI decision after user concern G-52, not a user rejection), KV-first while state open (G-81), JSD as the required score (G-87).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
 ## Queue (last progress)
-- [12-18 23:5x] R: G-90 state and KV cost models imported from any field: first round 3 gated, 0 alive; batch xr3j running -> done when its candidates are gated, disposed and reported.
+- [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, 1 alive (lup1); strategy review running.
 - [12-18 23:5x] R: G-80/G-81 KV cost model: note kvft1 (Codex) = no test now: no candidate differs from the strongest full K/V rival with a clear margin (E-0151 already has DEFECT key score wrong, gradient right on K4V2 vs K3V3). Blocker: a new account of finite K/V error during long decoding -> an area of the next G-90 batch.
 - [12-17 13:5x] clean single-head state costs -> head DP -> accuracy vs gradient head DP (p68/p69).
 - [12-17 09:5x] 72 MB joint loss: interaction term (G-56, P68HG).
