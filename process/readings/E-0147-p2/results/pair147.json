@@ -1,0 +1,32 @@
+{
+ "plan": "base A = E-0146 screened plan_A (clean-s0 Eq.8 DP, 7MB, flagged heads (19,14),(19,15),(22,16),(22,17) >=4 bit); the unscreened plan fails the screen, so the screen was applied as in E-0146; exchange uses no flagged head",
+ "exchange": "L12 h6 2->3 bit and L1 h25 3->2 bit (counter head)",
+ "bytes_A": 6998368,
+ "bytes_B": 6998368,
+ "equal_bytes": true,
+ "A_layers_heads_differ": 2,
+ "flagged_heads_widths_A": {
+  "19,14": 4,
+  "19,15": 4,
+  "22,16": 4,
+  "22,17": 4
+ },
+ "flagged_ok_ge4": true,
+ "cost": {
+  "L12h6": {
+   "2": 2.913000996959454e-06,
+   "3": 1.0401499266845348e-06
+  },
+  "L1h25": {
+   "2": 6.374467219446842e-06,
+   "3": 2.621134352955181e-06
+  }
+ },
+ "eq8_delta_B_minus_A": 1.8804817962167422e-06,
+ "eq8_predicted_order": "A better than B (B worse)",
+ "widths_in_A": {
+  "L12h6": 2,
+  "L1h25": 3
+ },
+ "pre_registered_before_replay": true
+}

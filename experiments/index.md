@@ -145,4 +145,4 @@
 - E-0144 · - · E-0144 — First test C-0172 OP-Eq8 vs clean Eq. 8, 7 MB · stopped step 0: widths differ 4.2% / 3.3% (< 20%), clean ships; C-0172 closed G-0174
 - E-0145 · - · E-0145 — C-0174 deciding measurement M_K1 · in between: spans 0 (SE 130-380x too large; K3 code flips ~100x linear price); PARK; p2: no clamp/identity data -> closed PARK (DEC-1218-aq)
 - E-0146 · - · E-0146 — C-0177 (V35K K3) PARK feasibility: E[W] first-disagreement probability of one screened 2<->4 state exchange · closed reject: W = 1.000 (32/32) >= 0.8, C-0177 G-0175 (DEC-1218-av)
-- E-0147 · - · E-0147 — tvs1 (C-0176) A5 width-flatness check on E-0145 p1 rows (CPU) · p1 A5 fails 3/4 (r 1.19-1.29) -> C-0176 PARK; p2 mechanism replay running (DEC-1218-ax)
+- E-0147 · - · E-0147 — tvs1 (C-0176) A5 width-flatness check on E-0145 p1 rows (CPU) · p1 A5 fails 3/4 (r 1.19-1.29) -> C-0176 PARK; p2 no TV reversal (B-A within ±0.001, CIs span 0) -> C-0176 close; reading running
