@@ -1,0 +1,4 @@
+## K1 (author: PI)
+dropped: the method is SaturQ's (arXiv:2607.12266), and the attack's main point stands: by completeness the head prices sum to the plan's forced-token divergence, whose order of plans is not shown better than Eq. 8 (0.715 vs 0.638, +0.077 [-0.146, +0.357]) and whose measured costs lost to Eq. 8 as an allocation source (-5.7 +- 1.4, -9.2 +- 2.2, group units). The readout norm also breaks "damage = monotone function of a sum of unit costs" (one head's state norm changes the gain of its later errors). Not accepted: "its 1/norm reweighting would reproduce it" is asserted, not shown.
+Kept as: a published competitor for the S3 contest (path-averaged gradient price), not our method.
+Revive: a term for state accumulation that SaturQ lacks, shown to reorder an equal-byte exchange.
