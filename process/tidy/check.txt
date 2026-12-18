@@ -1,1 +1,3 @@
-Active entries still 2360 chars (the Resume shows 2300)
+lost: - (12-09) preference: never hold work for the user's answer (D-052): decide open questions with the 
+lost: - 12-17 23:5x lesson (user: "지금 코덱스 응답에 pi부르는게 결합되어잇나?"): no. Codex calls were started as `(cx ... &
+memory list still 17317 chars (the Resume shows 1500)
