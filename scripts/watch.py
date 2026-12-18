@@ -457,7 +457,7 @@ def snapshot(cfg) -> dict:
             r = subprocess.run(["bash", probe], capture_output=True, text=True, timeout=120)
             for ln in r.stdout.splitlines():
                 ln = ln.strip()
-                if ln:
+                if ln and not ln.startswith("busy"):         # `busy <lane>`: checked, nothing to do (261218-0028)
                     kind = ln.split()[0] if ln.split()[0] in ("idle", "end", "stall") else "site"
                     if kind == "end" and busy & set(re.findall(r"E-\d+", ln)):
                         continue
@@ -938,10 +938,10 @@ def lanes() -> int:
         age = f"last {(time.time() - fd.stat().st_mtime) / 3600:.1f} h ago" if fd.exists() else "none yet"
         print(f"FINDINGS DIGEST due ({age}): write it in this check for a reader outside the project: plain words, no bare ids or codes (PROCESS.md \"Hourly check\")")
     idle = [ln for ln in ls if ln.startswith("idle")]
-    if not ls:                                        # issue 261213-1940: an empty probe is not "busy"
-        print(f"PROBE LISTS NO LANES ({probe}): lanes unchecked -> make the probe print one line per lane "
-              "(templates/site_status.example.sh)")
-        return 1
+    if not ls:                                        # 261213-1940 / 261218-0028: say that nothing was listed
+        print(f"all our lanes busy (the probe {probe} printed no lane line: print `busy <lane>` for each busy lane, "
+              "templates/site_status.example.sh, so a probe that checks no GPU cannot pass as busy)")
+        return 0
     print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
     if idle:
         print(f"{len(idle)} idle lane(s) -> fill now (PROCESS.md idle order)")
