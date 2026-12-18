@@ -1,0 +1,73 @@
+##### decisive rule: |z|>2 : 319 of 496 pairs; plans involved 60
+  [all decisive] pairs 319 plans 60
+     Eq8_2K             272/319 = 0.853 exact95 [0.809,0.890]  plan-bootstrap95 [0.751,0.939]
+     Eq8_worst_head     242/311 = 0.778 exact95 [0.728,0.823]  plan-bootstrap95 [0.636,0.892]
+     n_2bit_heads       134/311 = 0.431 exact95 [0.375,0.488]  plan-bootstrap95 [0.255,0.606]
+     logmem_mean_width  234/319 = 0.734 exact95 [0.681,0.781]  plan-bootstrap95 [0.572,0.867]
+     Eq8 right & logmem wrong 50; logmem right & Eq8 wrong 12; exact McNemar p=1.21e-06 (pairs share plans: p optimistic)
+  [no Eq8-2K-built plan in pair] pairs 119 plans 29
+     Eq8_2K             107/119 = 0.899 exact95 [0.830,0.947]  plan-bootstrap95 [0.725,1.000]
+     Eq8_worst_head     101/113 = 0.894 exact95 [0.822,0.944]  plan-bootstrap95 [0.767,0.990]
+     n_2bit_heads       45/115 = 0.391 exact95 [0.302,0.487]  plan-bootstrap95 [0.164,0.645]
+     logmem_mean_width  100/119 = 0.840 exact95 [0.762,0.901]  plan-bootstrap95 [0.635,0.964]
+     Eq8 right & logmem wrong 13; logmem right & Eq8 wrong 6; exact McNemar p=0.167 (pairs share plans: p optimistic)
+  [no Eq8-family plan (2K or other corpus)] pairs 81 plans 24
+     Eq8_2K             72/81 = 0.889 exact95 [0.800,0.948]  plan-bootstrap95 [0.661,1.000]
+     Eq8_worst_head     68/75 = 0.907 exact95 [0.817,0.962]  plan-bootstrap95 [0.729,1.000]
+     n_2bit_heads       30/79 = 0.380 exact95 [0.273,0.496]  plan-bootstrap95 [0.143,0.678]
+     logmem_mean_width  72/81 = 0.889 exact95 [0.800,0.948]  plan-bootstrap95 [0.732,1.000]
+     Eq8 right & logmem wrong 6; logmem right & Eq8 wrong 6; exact McNemar p=1 (pairs share plans: p optimistic)
+  [no JSD-built plan (JSD or mixed)] pairs 100 plans 34
+     Eq8_2K             82/100 = 0.820 exact95 [0.731,0.890]  plan-bootstrap95 [0.673,0.947]
+     Eq8_worst_head     70/97 = 0.722 exact95 [0.621,0.808]  plan-bootstrap95 [0.504,0.895]
+     n_2bit_heads       53/98 = 0.541 exact95 [0.437,0.642]  plan-bootstrap95 [0.278,0.768]
+     logmem_mean_width  58/100 = 0.580 exact95 [0.477,0.678]  plan-bootstrap95 [0.352,0.805]
+     Eq8 right & logmem wrong 26; logmem right & Eq8 wrong 2; exact McNemar p=3.03e-06 (pairs share plans: p optimistic)
+  [neither Eq8- nor JSD-built] pairs 2 plans 4
+     Eq8_2K             1/2 = 0.500 exact95 [0.013,0.987]  plan-bootstrap95 [0.000,1.000]
+     Eq8_worst_head     1/1 = 1.000 exact95 [0.025,1.000]  plan-bootstrap95 [1.000,1.000]
+     n_2bit_heads       2/2 = 1.000 exact95 [0.158,1.000]  plan-bootstrap95 [1.000,1.000]
+     logmem_mean_width  1/2 = 0.500 exact95 [0.013,0.987]  plan-bootstrap95 [0.000,1.000]
+     Eq8 right & logmem wrong 1; logmem right & Eq8 wrong 1; exact McNemar p=1 (pairs share plans: p optimistic)
+##### decisive rule: |zadj|>2 : 252 of 496 pairs; plans involved 56
+  [all decisive] pairs 252 plans 56
+     Eq8_2K             219/252 = 0.869 exact95 [0.821,0.908]  plan-bootstrap95 [0.759,0.961]
+     Eq8_worst_head     199/247 = 0.806 exact95 [0.751,0.853]  plan-bootstrap95 [0.642,0.927]
+     n_2bit_heads       102/245 = 0.416 exact95 [0.354,0.481]  plan-bootstrap95 [0.219,0.614]
+     logmem_mean_width  193/252 = 0.766 exact95 [0.709,0.817]  plan-bootstrap95 [0.598,0.905]
+     Eq8 right & logmem wrong 36; logmem right & Eq8 wrong 10; exact McNemar p=0.000156 (pairs share plans: p optimistic)
+  [no Eq8-2K-built plan in pair] pairs 94 plans 29
+     Eq8_2K             82/94 = 0.872 exact95 [0.788,0.932]  plan-bootstrap95 [0.670,1.000]
+     Eq8_worst_head     81/90 = 0.900 exact95 [0.819,0.953]  plan-bootstrap95 [0.745,1.000]
+     n_2bit_heads       36/90 = 0.400 exact95 [0.298,0.509]  plan-bootstrap95 [0.135,0.704]
+     logmem_mean_width  80/94 = 0.851 exact95 [0.763,0.916]  plan-bootstrap95 [0.663,0.974]
+     Eq8 right & logmem wrong 8; logmem right & Eq8 wrong 6; exact McNemar p=0.791 (pairs share plans: p optimistic)
+  [no Eq8-family plan (2K or other corpus)] pairs 66 plans 24
+     Eq8_2K             57/66 = 0.864 exact95 [0.757,0.936]  plan-bootstrap95 [0.600,1.000]
+     Eq8_worst_head     56/62 = 0.903 exact95 [0.801,0.964]  plan-bootstrap95 [0.705,1.000]
+     n_2bit_heads       25/64 = 0.391 exact95 [0.271,0.521]  plan-bootstrap95 [0.113,0.700]
+     logmem_mean_width  60/66 = 0.909 exact95 [0.813,0.966]  plan-bootstrap95 [0.770,1.000]
+     Eq8 right & logmem wrong 3; logmem right & Eq8 wrong 6; exact McNemar p=0.508 (pairs share plans: p optimistic)
+  [no JSD-built plan (JSD or mixed)] pairs 75 plans 32
+     Eq8_2K             62/75 = 0.827 exact95 [0.722,0.904]  plan-bootstrap95 [0.623,0.981]
+     Eq8_worst_head     54/73 = 0.740 exact95 [0.624,0.835]  plan-bootstrap95 [0.459,0.940]
+     n_2bit_heads       38/73 = 0.521 exact95 [0.400,0.639]  plan-bootstrap95 [0.195,0.803]
+     logmem_mean_width  46/75 = 0.613 exact95 [0.494,0.724]  plan-bootstrap95 [0.343,0.881]
+     Eq8 right & logmem wrong 18; logmem right & Eq8 wrong 2; exact McNemar p=0.000402 (pairs share plans: p optimistic)
+  [neither Eq8- nor JSD-built] pairs 1 plans 2
+     Eq8_2K             0/1 = 0.000 exact95 [0.000,0.975]  plan-bootstrap95 [0.000,0.000]
+     Eq8_worst_head     0/0 = 0.000 exact95 [nan,nan]  plan-bootstrap95 [nan,nan]
+     n_2bit_heads       1/1 = 1.000 exact95 [0.025,1.000]  plan-bootstrap95 [1.000,1.000]
+     logmem_mean_width  1/1 = 1.000 exact95 [0.025,1.000]  plan-bootstrap95 [1.000,1.000]
+     Eq8 right & logmem wrong 0; logmem right & Eq8 wrong 1; exact McNemar p=1 (pairs share plans: p optimistic)
+##### by budget (decisive |z|>2), Eq8_2K / logmem / n2bit right/n
+  ~7 MB pairs 157: Eq8_2K 128/157; logmem_mean_width 103/157; n_2bit_heads 69/156
+  ~9 MB pairs 156: Eq8_2K 141/156; logmem_mean_width 127/156; n_2bit_heads 63/149
+  ~10 MB pairs 1: Eq8_2K 1/1; logmem_mean_width 1/1; n_2bit_heads 1/1
+  ~15 MB pairs 1: Eq8_2K 0/1; logmem_mean_width 0/1; n_2bit_heads 1/1
+  ~20 MB pairs 4: Eq8_2K 2/4; logmem_mean_width 3/4; n_2bit_heads 0/4
+##### free signals on decisive pairs (|z|>2): agree = signal favours the plan with higher accuracy (lower cap-hit, lower rep64, shorter mean length)
+  cap-hit rate: agrees 319/319 = 1.000 [0.989,1.000]  spearman(-delta, acc diff) 0.998
+  64-gram repetition rate: agrees 300/315 = 0.952 [0.923,0.973]  spearman(-delta, acc diff) 0.954
+  mean length: agrees 316/319 = 0.991 [0.973,0.998]  spearman(-delta, acc diff) 0.987
+##### ties (|z|<=2): 177 pairs; Eq8 sign on them 99 / 177

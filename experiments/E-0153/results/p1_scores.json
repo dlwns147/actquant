@@ -1,0 +1,2623 @@
+{
+ "eq8_2k_table": "/SSD/actquant_rloop/E-0128/p52/calib152.pt (E-0128 p52 calib; WikiText-2 train 32x2048 seed 0, widths 2,3,4,6,8,16,32; differs from calib118 by <=5.2% relative, rerun noise)",
+ "eq8_4k": "not available in the records for these plans (see report)",
+ "memory_length": "p29_decay.npz: 1/(exp(A_log)*softplus(dt_bias)), weight log(mem)",
+ "jsd_harnesses": {
+  "p29_W4trace_s1 (x1e-4, 40 traces, W16 student, stride 1)": {
+   "D82": 21.91,
+   "DG82": 22.1,
+   "DW16": 18.66,
+   "JG72": 27.86,
+   "JW72": 24.95
+  },
+  "p29_W4trace_s128 (x1e-4)": {
+   "D82": 4.577,
+   "DG82": 4.672,
+   "DW16": 4.45,
+   "JG72": 11.113,
+   "JW72": 10.922
+  },
+  "p48_WT2x128win_s1 (minus U_base, x1e-4)": {
+   "DG82": 28.5,
+   "P47AQ82s": 28.77,
+   "G82": 34.8,
+   "DW16": 31.11
+  },
+  "p48_WT2x128win_s128 (minus U_base, x1e-4)": {
+   "DG82": 14.41,
+   "P47AQ82s": 14.13,
+   "G82": 14.84,
+   "DW16": 14.5
+  },
+  "p74_WT2_last512_s16_replayK3on (x1e-3)": {
+   "P69H7": 8.43,
+   "P138A": 9.44,
+   "P69HG7": 7.46,
+   "P69H9": 3.09,
+   "P52DB9": 3.13
+  },
+  "p72_MATHgen_P60F32trace_full (x1e-3)": {
+   "P69H7": 6.83,
+   "P138A": 5.49,
+   "P69HG7": 4.94
+  },
+  "p7x_24nonbench_traces_full (x1e-3)": {
+   "P69H7": 7.42,
+   "P138A": 6.24,
+   "P69HG7": 5.5
+  }
+ },
+ "plans": {
+  "42d70a": {
+   "name": "A12k3",
+   "bytes": 11999840,
+   "eq8_2k": 0.009550947358311097,
+   "eq8_worst": 0.0001120034279389337,
+   "n2bit": 116,
+   "logmem_width": 8.186701144780223,
+   "hist": {
+    "2": 116,
+    "4": 181,
+    "6": 198,
+    "8": 208,
+    "16": 65
+   },
+   "label": "Eq8-2K",
+   "built_by": "A",
+   "acc": 76.04166666666666,
+   "n_cells": 480,
+   "files": [
+    "acc12/A12k3",
+    "acc12/A12k3r"
+   ],
+   "jsd": {}
+  },
+  "227a99": {
+   "name": "A15k3",
+   "bytes": 14999904,
+   "eq8_2k": 0.0011869691493086021,
+   "eq8_worst": 1.3892408242847563e-05,
+   "n2bit": 51,
+   "logmem_width": 10.645071035583445,
+   "hist": {
+    "2": 51,
+    "4": 93,
+    "6": 208,
+    "8": 252,
+    "16": 164
+   },
+   "label": "Eq8-2K",
+   "built_by": "A",
+   "acc": 72.5,
+   "n_cells": 480,
+   "files": [
+    "acc12/A15k3",
+    "acc12/A15k3r"
+   ],
+   "jsd": {}
+  },
+  "55a8fd": {
+   "name": "A6k3",
+   "bytes": 5999968,
+   "eq8_2k": 28.9606071093699,
+   "eq8_worst": 0.5899519998904168,
+   "n2bit": 703,
+   "logmem_width": 2.3716895398515265,
+   "hist": {
+    "2": 703,
+    "4": 57,
+    "6": 8
+   },
+   "label": "Eq8-2K",
+   "built_by": "E-0136 A: our DP on Eq.8 2K",
+   "acc": 6.458333333333334,
+   "n_cells": 480,
+   "files": [
+    "acc12/A6k3",
+    "acc12/A6k3r"
+   ],
+   "jsd": {}
+  },
+  "2062ab": {
+   "name": "A7k3",
+   "bytes": 6999648,
+   "eq8_2k": 2.003483436393976,
+   "eq8_worst": 0.018695855774922165,
+   "n2bit": 522,
+   "logmem_width": 3.633988677767079,
+   "hist": {
+    "2": 522,
+    "4": 158,
+    "6": 71,
+    "8": 17
+   },
+   "label": "Eq8-2K",
+   "built_by": "E-0136 A",
+   "acc": 39.375,
+   "n_cells": 480,
+   "files": [
+    "acc12/A7k3",
+    "acc12/A7k3r"
+   ],
+   "jsd": {}
+  },
+  "a11176": {
+   "name": "C72",
+   "bytes": 51953760,
+   "eq8_2k": 0.0,
+   "eq8_worst": 0.0,
+   "n2bit": 0,
+   "logmem_width": 32.0,
+   "hist": {
+    "32": 768
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 73.95833333333334,
+   "n_cells": 480,
+   "files": [
+    "acc12/C72",
+    "acc12/C72r"
+   ],
+   "jsd": {}
+  },
+  "439d77": {
+   "name": "D72",
+   "bytes": 17140320,
+   "eq8_2k": 0.0003041195552200214,
+   "eq8_worst": 4.632689625982261e-06,
+   "n2bit": 26,
+   "logmem_width": 12.346729260980883,
+   "hist": {
+    "2": 26,
+    "4": 60,
+    "6": 171,
+    "8": 261,
+    "16": 248,
+    "32": 2
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 62.291666666666664,
+   "n_cells": 480,
+   "files": [
+    "acc12/D72",
+    "acc12/D72r"
+   ],
+   "jsd": {}
+  },
+  "87853b": {
+   "name": "D82",
+   "bytes": 9084000,
+   "eq8_2k": 0.12025227749666731,
+   "eq8_worst": 0.001777152817594052,
+   "n2bit": 298,
+   "logmem_width": 5.711557425342977,
+   "hist": {
+    "2": 298,
+    "4": 189,
+    "6": 165,
+    "8": 107,
+    "16": 9
+   },
+   "label": "Eq8-2K",
+   "built_by": "D head DP Eq.8 2K",
+   "acc": 75.83333333333333,
+   "n_cells": 1200,
+   "files": [
+    "acc12/D82",
+    "acc12/D82r",
+    "acc12/D82x",
+    "acc12/P39D6"
+   ],
+   "jsd": {
+    "p29_W4trace_s1 (x1e-4, 40 traces, W16 student, stride 1)": 21.91,
+    "p29_W4trace_s128 (x1e-4)": 4.577
+   }
+  },
+  "462433": {
+   "name": "D93",
+   "bytes": 20004192,
+   "eq8_2k": 6.237916653865395e-05,
+   "eq8_worst": 9.777576010374473e-07,
+   "n2bit": 7,
+   "logmem_width": 14.513594265028848,
+   "hist": {
+    "2": 7,
+    "4": 37,
+    "6": 95,
+    "8": 281,
+    "16": 328,
+    "32": 20
+   },
+   "label": "Eq8-2K",
+   "built_by": "D",
+   "acc": 78.19444444444444,
+   "n_cells": 1440,
+   "files": [
+    "acc12/D93",
+    "acc12/D93r",
+    "acc12/P46D93",
+    "acc12/UM93",
+    "acc52/P62D93r",
+    "acc52/P62D93s10"
+   ],
+   "jsd": {}
+  },
+  "540ae3": {
+   "name": "DG82",
+   "bytes": 9078880,
+   "eq8_2k": 0.1710428508652666,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 280,
+   "logmem_width": 5.54748445328199,
+   "hist": {
+    "2": 280,
+    "4": 184,
+    "6": 192,
+    "8": 112
+   },
+   "label": "Eq8-2K",
+   "built_by": "DG pooled",
+   "acc": 78.37962962962963,
+   "n_cells": 2160,
+   "files": [
+    "acc12/DG82",
+    "acc12/DG82r",
+    "acc12/DG82x",
+    "acc12/DG82y",
+    "acc12/P39DG45",
+    "acc12/P39DG6",
+    "acc12/P41DG10",
+    "acc12/P47DG14",
+    "acc52/P62DG82r"
+   ],
+   "jsd": {
+    "p29_W4trace_s1 (x1e-4, 40 traces, W16 student, stride 1)": 22.1,
+    "p29_W4trace_s128 (x1e-4)": 4.672,
+    "p48_WT2x128win_s1 (minus U_base, x1e-4)": 28.5,
+    "p48_WT2x128win_s128 (minus U_base, x1e-4)": 14.41
+   }
+  },
+  "2bc9a6": {
+   "name": "DG93",
+   "bytes": 19984480,
+   "eq8_2k": 0.00011603194901848893,
+   "eq8_worst": 6.5305287017000755e-06,
+   "n2bit": 0,
+   "logmem_width": 14.057518631925921,
+   "hist": {
+    "4": 32,
+    "6": 80,
+    "8": 296,
+    "16": 352,
+    "32": 8
+   },
+   "label": "Eq8-2K",
+   "built_by": "DG",
+   "acc": 74.375,
+   "n_cells": 480,
+   "files": [
+    "acc12/DG93",
+    "acc12/DG93r"
+   ],
+   "jsd": {}
+  },
+  "057f92": {
+   "name": "DK12",
+   "bytes": 11995744,
+   "eq8_2k": 0.009580065732654814,
+   "eq8_worst": 0.0001120034279389337,
+   "n2bit": 116,
+   "logmem_width": 8.183846655249546,
+   "hist": {
+    "2": 116,
+    "4": 182,
+    "6": 197,
+    "8": 208,
+    "16": 65
+   },
+   "label": "Eq8-2K",
+   "built_by": "D",
+   "acc": 76.77083333333333,
+   "n_cells": 960,
+   "files": [
+    "acc12/DK12",
+    "acc12/DK12r",
+    "acc12/P50D12"
+   ],
+   "jsd": {}
+  },
+  "17157a": {
+   "name": "DK15",
+   "bytes": 14999392,
+   "eq8_2k": 0.0011873928458130305,
+   "eq8_worst": 1.3892408242847563e-05,
+   "n2bit": 51,
+   "logmem_width": 10.655750584165352,
+   "hist": {
+    "2": 51,
+    "4": 94,
+    "6": 210,
+    "8": 248,
+    "16": 165
+   },
+   "label": "Eq8-2K",
+   "built_by": "D",
+   "acc": 76.45833333333333,
+   "n_cells": 960,
+   "files": [
+    "acc12/DK15",
+    "acc12/DK15r",
+    "acc12/P50D15"
+   ],
+   "jsd": {}
+  },
+  "82b0ce": {
+   "name": "DW16",
+   "bytes": 9078880,
+   "eq8_2k": 0.6470565074414861,
+   "eq8_worst": 0.13804953979661505,
+   "n2bit": 280,
+   "logmem_width": 5.622656700158676,
+   "hist": {
+    "2": 280,
+    "4": 192,
+    "6": 176,
+    "8": 120
+   },
+   "label": "JSD",
+   "built_by": "DW: JSD (W16/W4 trace) 96 groups; DW16 = DW82 bit for bit",
+   "acc": 74.3452380952381,
+   "n_cells": 1680,
+   "files": [
+    "acc12/DW16",
+    "acc12/DW16r",
+    "acc12/DW82",
+    "acc12/DW82r",
+    "acc12/DW82x",
+    "acc12/P39DW01",
+    "acc12/P39DW6",
+    "acc12/P41DW10"
+   ],
+   "jsd": {
+    "p29_W4trace_s1 (x1e-4, 40 traces, W16 student, stride 1)": 18.66,
+    "p29_W4trace_s128 (x1e-4)": 4.45,
+    "p48_WT2x128win_s1 (minus U_base, x1e-4)": 31.11,
+    "p48_WT2x128win_s128 (minus U_base, x1e-4)": 14.5
+   }
+  },
+  "1a93b2": {
+   "name": "DW87",
+   "bytes": 13903968,
+   "eq8_2k": 0.05237501349732225,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 120,
+   "logmem_width": 9.4102872885349,
+   "hist": {
+    "2": 120,
+    "4": 176,
+    "6": 176,
+    "8": 232,
+    "16": 8,
+    "32": 56
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 79.375,
+   "n_cells": 480,
+   "files": [
+    "acc12/DW87",
+    "acc12/DW87r"
+   ],
+   "jsd": {}
+  },
+  "5ff255": {
+   "name": "DW93",
+   "bytes": 19982432,
+   "eq8_2k": 0.015599538514412583,
+   "eq8_worst": 0.001467255848088822,
+   "n2bit": 88,
+   "logmem_width": 13.72069105207692,
+   "hist": {
+    "2": 88,
+    "4": 136,
+    "6": 192,
+    "8": 176,
+    "16": 8,
+    "32": 168
+   },
+   "label": "JSD",
+   "built_by": "DW JSD",
+   "acc": 78.75,
+   "n_cells": 480,
+   "files": [
+    "acc12/DW93",
+    "acc12/DW93r"
+   ],
+   "jsd": {}
+  },
+  "d0b580": {
+   "name": "F3",
+   "bytes": 51953760,
+   "eq8_2k": 0.0,
+   "eq8_worst": 0.0,
+   "n2bit": 0,
+   "logmem_width": 32.0,
+   "hist": {
+    "32": 768
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 77.56944444444444,
+   "n_cells": 1440,
+   "files": [
+    "acc12/F3",
+    "acc12/F3r",
+    "acc52/P60F32",
+    "acc52/P60F32s10"
+   ],
+   "jsd": {}
+  },
+  "b4f65d": {
+   "name": "F4",
+   "bytes": 51953760,
+   "eq8_2k": 0.0,
+   "eq8_worst": 0.0,
+   "n2bit": 0,
+   "logmem_width": 32.0,
+   "hist": {
+    "32": 768
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 78.95833333333333,
+   "n_cells": 480,
+   "files": [
+    "acc12/F4",
+    "acc12/F4r"
+   ],
+   "jsd": {}
+  },
+  "20f6ee": {
+   "name": "G12k3",
+   "bytes": 11996000,
+   "eq8_2k": 0.016035167888202178,
+   "eq8_worst": 0.000654649338886093,
+   "n2bit": 89,
+   "logmem_width": 7.785173991289374,
+   "hist": {
+    "2": 89,
+    "4": 150,
+    "6": 209,
+    "8": 288,
+    "16": 32
+   },
+   "label": "Eq8-2K",
+   "built_by": "GGA rule",
+   "acc": 76.38888888888889,
+   "n_cells": 1440,
+   "files": [
+    "acc12/G12k3",
+    "acc12/G12k3r",
+    "acc12/P50G12",
+    "acc12/P50G12s10"
+   ],
+   "jsd": {}
+  },
+  "ee0b4c": {
+   "name": "G15k3",
+   "bytes": 14999648,
+   "eq8_2k": 0.014098037488297566,
+   "eq8_worst": 0.000654649338886093,
+   "n2bit": 0,
+   "logmem_width": 8.648217789266484,
+   "hist": {
+    "4": 2,
+    "6": 22,
+    "8": 712,
+    "16": 32
+   },
+   "label": "Eq8-2K",
+   "built_by": "GGA",
+   "acc": 76.14583333333333,
+   "n_cells": 960,
+   "files": [
+    "acc12/G15k3",
+    "acc12/G15k3r",
+    "acc12/P50G15"
+   ],
+   "jsd": {}
+  },
+  "e0154b": {
+   "name": "G6k3",
+   "bytes": 5997408,
+   "eq8_2k": 222.52729931015728,
+   "eq8_worst": 29.994209576511594,
+   "n2bit": 759,
+   "logmem_width": 2.3001730564418725,
+   "hist": {
+    "2": 759,
+    "16": 9
+   },
+   "label": "Eq8-2K",
+   "built_by": "E-0136 GGA+PW paper rule (Eq.8 2K, 2-stage DP, fp16 pivots)",
+   "acc": 7.395833333333333,
+   "n_cells": 960,
+   "files": [
+    "acc12/G6k3",
+    "acc12/G6k3r",
+    "acc12/P50G6"
+   ],
+   "jsd": {}
+  },
+  "987e7d": {
+   "name": "G7k3",
+   "bytes": 6998368,
+   "eq8_2k": 12.625000920593154,
+   "eq8_worst": 0.1874349133722717,
+   "n2bit": 659,
+   "logmem_width": 3.6086260071508565,
+   "hist": {
+    "2": 659,
+    "4": 49,
+    "6": 28,
+    "16": 32
+   },
+   "label": "Eq8-2K",
+   "built_by": "GGA paper rule",
+   "acc": 23.020833333333332,
+   "n_cells": 960,
+   "files": [
+    "acc12/G7k3",
+    "acc12/G7k3r",
+    "acc12/P50G7"
+   ],
+   "jsd": {}
+  },
+  "6f98b6": {
+   "name": "G82",
+   "bytes": 9088096,
+   "eq8_2k": 0.1678480211575893,
+   "eq8_worst": 0.0009261942193461437,
+   "n2bit": 356,
+   "logmem_width": 5.806812149219055,
+   "hist": {
+    "2": 356,
+    "4": 154,
+    "6": 160,
+    "8": 66,
+    "16": 32
+   },
+   "label": "Eq8-2K",
+   "built_by": "GGA paper rule",
+   "acc": 73.02083333333333,
+   "n_cells": 960,
+   "files": [
+    "acc12/G82",
+    "acc12/G82r",
+    "acc12/P46G82"
+   ],
+   "jsd": {
+    "p48_WT2x128win_s1 (minus U_base, x1e-4)": 34.8,
+    "p48_WT2x128win_s128 (minus U_base, x1e-4)": 14.84
+   }
+  },
+  "bf5812": {
+   "name": "G93",
+   "bytes": 19998304,
+   "eq8_2k": 0.00011994743532700843,
+   "eq8_worst": 1.3892408242847563e-05,
+   "n2bit": 0,
+   "logmem_width": 13.700502462208087,
+   "hist": {
+    "6": 3,
+    "8": 424,
+    "16": 341
+   },
+   "label": "Eq8-2K",
+   "built_by": "GGA",
+   "acc": 74.16666666666667,
+   "n_cells": 480,
+   "files": [
+    "acc12/G93",
+    "acc12/G93r"
+   ],
+   "jsd": {}
+  },
+  "8cb8e1": {
+   "name": "GJ72",
+   "bytes": 6869088,
+   "eq8_2k": 4.5094781464348745,
+   "eq8_worst": 0.15599372145925372,
+   "n2bit": 560,
+   "logmem_width": 3.447133438148544,
+   "hist": {
+    "2": 560,
+    "4": 104,
+    "6": 104
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 16.25,
+   "n_cells": 480,
+   "files": [
+    "acc12/GJ72",
+    "acc12/GJ72r"
+   ],
+   "jsd": {}
+  },
+  "69ca1b": {
+   "name": "GJ82",
+   "bytes": 6803552,
+   "eq8_2k": 5.142783553261292,
+   "eq8_worst": 0.2791650161944972,
+   "n2bit": 560,
+   "logmem_width": 3.366573000135804,
+   "hist": {
+    "2": 560,
+    "4": 120,
+    "6": 88
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 18.958333333333332,
+   "n_cells": 480,
+   "files": [
+    "acc12/GJ82",
+    "acc12/GJ82r"
+   ],
+   "jsd": {}
+  },
+  "d683e5": {
+   "name": "GJ93",
+   "bytes": 7465056,
+   "eq8_2k": 1.4088137615434877,
+   "eq8_worst": 0.05246876939929024,
+   "n2bit": 440,
+   "logmem_width": 4.083288058775689,
+   "hist": {
+    "2": 440,
+    "4": 216,
+    "6": 72,
+    "8": 40
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 46.875,
+   "n_cells": 480,
+   "files": [
+    "acc12/GJ93",
+    "acc12/GJ93r"
+   ],
+   "jsd": {}
+  },
+  "7bc3b2": {
+   "name": "J72",
+   "bytes": 9161568,
+   "eq8_2k": 0.11155410516236797,
+   "eq8_worst": 0.0014884556681079297,
+   "n2bit": 293,
+   "logmem_width": 5.787406060966479,
+   "hist": {
+    "2": 293,
+    "4": 189,
+    "6": 164,
+    "8": 112,
+    "16": 10
+   },
+   "label": "Eq8-2K",
+   "built_by": "p12 joint: state Eq.8 x alpha, KV JSD",
+   "acc": 71.52777777777779,
+   "n_cells": 720,
+   "files": [
+    "acc12/J72",
+    "acc12/J72r",
+    "acc12/J72x"
+   ],
+   "jsd": {}
+  },
+  "4135c7": {
+   "name": "J82",
+   "bytes": 10224224,
+   "eq8_2k": 0.04235587126795706,
+   "eq8_worst": 0.000640676424759401,
+   "n2bit": 220,
+   "logmem_width": 6.76241931397786,
+   "hist": {
+    "2": 220,
+    "4": 201,
+    "6": 175,
+    "8": 139,
+    "16": 33
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 75.41666666666667,
+   "n_cells": 480,
+   "files": [
+    "acc12/J82",
+    "acc12/J82r"
+   ],
+   "jsd": {}
+  },
+  "6e31d0": {
+   "name": "J93",
+   "bytes": 10886496,
+   "eq8_2k": 0.023142772415245906,
+   "eq8_worst": 0.0002826499212922329,
+   "n2bit": 171,
+   "logmem_width": 7.309660495177654,
+   "hist": {
+    "2": 171,
+    "4": 208,
+    "6": 172,
+    "8": 175,
+    "16": 42
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 75.41666666666667,
+   "n_cells": 480,
+   "files": [
+    "acc12/J93",
+    "acc12/J93r"
+   ],
+   "jsd": {}
+  },
+  "a94727": {
+   "name": "JG72",
+   "bytes": 9156704,
+   "eq8_2k": 0.16129599613066858,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 296,
+   "logmem_width": 5.616305859942056,
+   "hist": {
+    "2": 296,
+    "4": 136,
+    "6": 224,
+    "8": 112
+   },
+   "label": "Eq8-2K",
+   "built_by": "state: Eq.8 pooled; KV from JSD joint J72",
+   "acc": 74.58333333333333,
+   "n_cells": 1680,
+   "files": [
+    "acc12/JG72",
+    "acc12/JG72r",
+    "acc12/JG72x",
+    "acc12/P46JG72",
+    "acc52/P62JG72r",
+    "acc52/P62JG72s10"
+   ],
+   "jsd": {
+    "p29_W4trace_s1 (x1e-4, 40 traces, W16 student, stride 1)": 27.86,
+    "p29_W4trace_s128 (x1e-4)": 11.113
+   }
+  },
+  "25a790": {
+   "name": "JG82",
+   "bytes": 10217568,
+   "eq8_2k": 0.0735421097450698,
+   "eq8_worst": 0.002668543466631146,
+   "n2bit": 248,
+   "logmem_width": 6.673752428139972,
+   "hist": {
+    "2": 248,
+    "4": 152,
+    "6": 192,
+    "8": 144,
+    "16": 32
+   },
+   "label": "Eq8-2K",
+   "built_by": "state Eq.8 pooled; KV from JW82",
+   "acc": 76.04166666666666,
+   "n_cells": 480,
+   "files": [
+    "acc12/JG82",
+    "acc12/JG82r"
+   ],
+   "jsd": {}
+  },
+  "22f4d6": {
+   "name": "JG93",
+   "bytes": 10866784,
+   "eq8_2k": 0.04472398651919953,
+   "eq8_worst": 0.002668543466631146,
+   "n2bit": 160,
+   "logmem_width": 7.146396266540912,
+   "hist": {
+    "2": 160,
+    "4": 224,
+    "6": 168,
+    "8": 176,
+    "16": 40
+   },
+   "label": "Eq8-2K",
+   "built_by": "state Eq.8 pooled; KV from JW93",
+   "acc": 77.91666666666667,
+   "n_cells": 480,
+   "files": [
+    "acc12/JG93",
+    "acc12/JG93r"
+   ],
+   "jsd": {}
+  },
+  "308cba": {
+   "name": "JHI82",
+   "bytes": 11363936,
+   "eq8_2k": 0.015501899616705558,
+   "eq8_worst": 0.00019001998737278036,
+   "n2bit": 142,
+   "logmem_width": 7.690025827063823,
+   "hist": {
+    "2": 142,
+    "4": 207,
+    "6": 170,
+    "8": 199,
+    "16": 50
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 75.0,
+   "n_cells": 240,
+   "files": [
+    "acc12/JHI82"
+   ],
+   "jsd": {}
+  },
+  "e1b22f": {
+   "name": "JLO82",
+   "bytes": 9084512,
+   "eq8_2k": 0.12018577222293969,
+   "eq8_worst": 0.0018163558163430404,
+   "n2bit": 298,
+   "logmem_width": 5.704751041891354,
+   "hist": {
+    "2": 298,
+    "4": 187,
+    "6": 165,
+    "8": 110,
+    "16": 8
+   },
+   "label": "JSD",
+   "built_by": "p12 joint, low weight variant",
+   "acc": 72.5,
+   "n_cells": 240,
+   "files": [
+    "acc12/JLO82"
+   ],
+   "jsd": {}
+  },
+  "d7e402": {
+   "name": "JW72",
+   "bytes": 9158752,
+   "eq8_2k": 0.6330936149025455,
+   "eq8_worst": 0.13804953979661505,
+   "n2bit": 256,
+   "logmem_width": 5.662401722866863,
+   "hist": {
+    "2": 256,
+    "4": 216,
+    "6": 176,
+    "8": 120
+   },
+   "label": "JSD",
+   "built_by": "joint JSD",
+   "acc": 67.5,
+   "n_cells": 720,
+   "files": [
+    "acc12/JW72",
+    "acc12/JW72r",
+    "acc12/JW72x"
+   ],
+   "jsd": {
+    "p29_W4trace_s1 (x1e-4, 40 traces, W16 student, stride 1)": 24.95,
+    "p29_W4trace_s128 (x1e-4)": 10.922
+   }
+  },
+  "5a1966": {
+   "name": "JW77",
+   "bytes": 9599072,
+   "eq8_2k": 0.17044939628832406,
+   "eq8_worst": 0.011880625682511692,
+   "n2bit": 232,
+   "logmem_width": 6.010592513273026,
+   "hist": {
+    "2": 232,
+    "4": 184,
+    "6": 200,
+    "8": 152
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 72.70833333333333,
+   "n_cells": 480,
+   "files": [
+    "acc12/JW77",
+    "acc12/JW77r"
+   ],
+   "jsd": {}
+  },
+  "a6b728": {
+   "name": "JW82",
+   "bytes": 10217568,
+   "eq8_2k": 0.10821969860010974,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 184,
+   "logmem_width": 6.475779378602161,
+   "hist": {
+    "2": 184,
+    "4": 200,
+    "6": 152,
+    "8": 232
+   },
+   "label": "JSD",
+   "built_by": "joint JSD",
+   "acc": 78.61111111111111,
+   "n_cells": 720,
+   "files": [
+    "acc12/JW82",
+    "acc12/JW82r",
+    "acc12/JW82x"
+   ],
+   "jsd": {}
+  },
+  "0e5205": {
+   "name": "JW87",
+   "bytes": 10481760,
+   "eq8_2k": 0.10050589058946395,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 144,
+   "logmem_width": 6.607090317079459,
+   "hist": {
+    "2": 144,
+    "4": 224,
+    "6": 152,
+    "8": 248
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 77.91666666666667,
+   "n_cells": 480,
+   "files": [
+    "acc12/JW87",
+    "acc12/JW87r"
+   ],
+   "jsd": {}
+  },
+  "57aeef": {
+   "name": "JW93",
+   "bytes": 10868832,
+   "eq8_2k": 0.09188311754480806,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 136,
+   "logmem_width": 6.832001594868084,
+   "hist": {
+    "2": 136,
+    "4": 176,
+    "6": 176,
+    "8": 280
+   },
+   "label": "JSD",
+   "built_by": "joint JSD",
+   "acc": 78.95833333333333,
+   "n_cells": 480,
+   "files": [
+    "acc12/JW93",
+    "acc12/JW93r"
+   ],
+   "jsd": {}
+  },
+  "ac49a8": {
+   "name": "K4A6",
+   "bytes": 5999968,
+   "eq8_2k": 28.9606071093699,
+   "eq8_worst": 0.5899519998904168,
+   "n2bit": 703,
+   "logmem_width": 2.3716895398515265,
+   "hist": {
+    "2": 703,
+    "4": 57,
+    "6": 8
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 7.708333333333334,
+   "n_cells": 480,
+   "files": [
+    "acc12/K4A6",
+    "acc12/K4A6r"
+   ],
+   "jsd": {}
+  },
+  "160766": {
+   "name": "K4A7",
+   "bytes": 6999648,
+   "eq8_2k": 2.003483436393976,
+   "eq8_worst": 0.018695855774922165,
+   "n2bit": 522,
+   "logmem_width": 3.633988677767079,
+   "hist": {
+    "2": 522,
+    "4": 158,
+    "6": 71,
+    "8": 17
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 42.083333333333336,
+   "n_cells": 480,
+   "files": [
+    "acc12/K4A7",
+    "acc12/K4A7r"
+   ],
+   "jsd": {}
+  },
+  "241934": {
+   "name": "MX82",
+   "bytes": 9084000,
+   "eq8_2k": 0.12025227749666731,
+   "eq8_worst": 0.001777152817594052,
+   "n2bit": 298,
+   "logmem_width": 5.711557425342977,
+   "hist": {
+    "2": 298,
+    "4": 189,
+    "6": 165,
+    "8": 107,
+    "16": 9
+   },
+   "label": "Eq8-2K",
+   "built_by": "state = D82; KV from JSD joint",
+   "acc": 76.875,
+   "n_cells": 480,
+   "files": [
+    "acc12/MX82",
+    "acc12/MX82r"
+   ],
+   "jsd": {}
+  },
+  "9b4653": {
+   "name": "MX93",
+   "bytes": 20004192,
+   "eq8_2k": 6.237916653865395e-05,
+   "eq8_worst": 9.777576010374473e-07,
+   "n2bit": 7,
+   "logmem_width": 14.513594265028848,
+   "hist": {
+    "2": 7,
+    "4": 37,
+    "6": 95,
+    "8": 281,
+    "16": 328,
+    "32": 20
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 77.70833333333333,
+   "n_cells": 480,
+   "files": [
+    "acc12/MX93",
+    "acc12/MX93r"
+   ],
+   "jsd": {}
+  },
+  "0063ee": {
+   "name": "P35GM",
+   "bytes": 9080928,
+   "eq8_2k": 0.8582860305507163,
+   "eq8_worst": 0.08230510644467781,
+   "n2bit": 240,
+   "logmem_width": 5.352733843193741,
+   "hist": {
+    "2": 240,
+    "4": 176,
+    "6": 320,
+    "8": 32
+   },
+   "label": "Eq8-other-corpus",
+   "built_by": "p35 Eq.8 on MATH generated text",
+   "acc": 74.375,
+   "n_cells": 960,
+   "files": [
+    "acc12/P35GM",
+    "acc12/P35GMr",
+    "acc12/P41GM6"
+   ],
+   "jsd": {}
+  },
+  "4e2287": {
+   "name": "P35JM",
+   "bytes": 9080928,
+   "eq8_2k": 0.9979780257080133,
+   "eq8_worst": 0.13804953979661505,
+   "n2bit": 240,
+   "logmem_width": 5.40808536403658,
+   "hist": {
+    "2": 240,
+    "4": 192,
+    "6": 288,
+    "8": 48
+   },
+   "label": "JSD",
+   "built_by": "p35 JSD on MATH text",
+   "acc": 74.58333333333333,
+   "n_cells": 480,
+   "files": [
+    "acc12/P35JM",
+    "acc12/P35JMr"
+   ],
+   "jsd": {}
+  },
+  "964c23": {
+   "name": "P35JW",
+   "bytes": 9066592,
+   "eq8_2k": 0.24998039901795027,
+   "eq8_worst": 0.01706134385696423,
+   "n2bit": 264,
+   "logmem_width": 5.4739426572130805,
+   "hist": {
+    "2": 264,
+    "4": 192,
+    "6": 224,
+    "8": 88
+   },
+   "label": "JSD",
+   "built_by": "p35 JSD, WikiText, 96 groups",
+   "acc": 77.60416666666666,
+   "n_cells": 960,
+   "files": [
+    "acc12/P35JW",
+    "acc12/P35JWr",
+    "acc12/P41JW6"
+   ],
+   "jsd": {}
+  },
+  "3d6cb7": {
+   "name": "P40MA",
+   "bytes": 9080928,
+   "eq8_2k": 0.3902161614492322,
+   "eq8_worst": 0.021010355321465113,
+   "n2bit": 240,
+   "logmem_width": 5.365108805891017,
+   "hist": {
+    "2": 240,
+    "4": 208,
+    "6": 256,
+    "8": 64
+   },
+   "label": "Eq8-other-corpus",
+   "built_by": "p40 Eq.8 on MATH all",
+   "acc": 70.83333333333334,
+   "n_cells": 960,
+   "files": [
+    "acc12/P40MA",
+    "acc12/P40MAr",
+    "acc12/P41MA6"
+   ],
+   "jsd": {}
+  },
+  "7a6b34": {
+   "name": "P40WS",
+   "bytes": 9078880,
+   "eq8_2k": 0.1732845095474691,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 280,
+   "logmem_width": 5.542543913234671,
+   "hist": {
+    "2": 280,
+    "4": 184,
+    "6": 192,
+    "8": 112
+   },
+   "label": "Eq8-other-corpus",
+   "built_by": "p40 Eq.8 on WikiText seed 1",
+   "acc": 76.14583333333333,
+   "n_cells": 960,
+   "files": [
+    "acc12/P40WS",
+    "acc12/P40WSr",
+    "acc12/P41WS6"
+   ],
+   "jsd": {}
+  },
+  "4069b3": {
+   "name": "P42S16",
+   "bytes": 9085024,
+   "eq8_2k": 0.5409430801335393,
+   "eq8_worst": 0.13804953979661505,
+   "n2bit": 288,
+   "logmem_width": 5.636749179630928,
+   "hist": {
+    "2": 288,
+    "4": 192,
+    "6": 152,
+    "8": 136
+   },
+   "label": "constructed/hybrid",
+   "built_by": "p42 hand edit of DG82 groups",
+   "acc": 72.70833333333333,
+   "n_cells": 480,
+   "files": [
+    "acc12/P42S16"
+   ],
+   "jsd": {}
+  },
+  "0eaabe": {
+   "name": "P42S26",
+   "bytes": 9072736,
+   "eq8_2k": 0.3343021710152987,
+   "eq8_worst": 0.048914823672392416,
+   "n2bit": 272,
+   "logmem_width": 5.5170152450355125,
+   "hist": {
+    "2": 272,
+    "4": 192,
+    "6": 200,
+    "8": 104
+   },
+   "label": "constructed/hybrid",
+   "built_by": "p42 hand edit of DG82 groups",
+   "acc": 76.25,
+   "n_cells": 480,
+   "files": [
+    "acc12/P42S26"
+   ],
+   "jsd": {}
+  },
+  "d9502d": {
+   "name": "P44AQ6",
+   "bytes": 9076832,
+   "eq8_2k": 3.143708606548641,
+   "eq8_worst": 0.5741522071937197,
+   "n2bit": 288,
+   "logmem_width": 4.948405277391424,
+   "hist": {
+    "2": 288,
+    "4": 224,
+    "6": 152,
+    "8": 88,
+    "16": 16
+   },
+   "label": "JSD",
+   "built_by": "p44 actquant WikiText JSD (4 windows)",
+   "acc": 56.458333333333336,
+   "n_cells": 480,
+   "files": [
+    "acc12/P44AQ6"
+   ],
+   "jsd": {}
+  },
+  "94ab86": {
+   "name": "P46AQJ72",
+   "bytes": 10291296,
+   "eq8_2k": 0.9509134154237017,
+   "eq8_worst": 0.13804953979661505,
+   "n2bit": 264,
+   "logmem_width": 6.055250200093253,
+   "hist": {
+    "2": 264,
+    "4": 216,
+    "6": 160,
+    "8": 88,
+    "16": 24,
+    "32": 16
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 50.0,
+   "n_cells": 480,
+   "files": [
+    "acc12/P46AQJ72"
+   ],
+   "jsd": {}
+  },
+  "71b6f2": {
+   "name": "P47AQ82s",
+   "bytes": 9072736,
+   "eq8_2k": 0.24515100071094034,
+   "eq8_worst": 0.01706134385696423,
+   "n2bit": 272,
+   "logmem_width": 5.515419925650223,
+   "hist": {
+    "2": 272,
+    "4": 200,
+    "6": 184,
+    "8": 112
+   },
+   "label": "JSD",
+   "built_by": "p47 actquant WikiText 128-window JSD, 96 groups, single score",
+   "acc": 77.1875,
+   "n_cells": 960,
+   "files": [
+    "acc12/P47AQ82s",
+    "acc12/P47AQ82s10"
+   ],
+   "jsd": {
+    "p48_WT2x128win_s1 (minus U_base, x1e-4)": 28.77,
+    "p48_WT2x128win_s128 (minus U_base, x1e-4)": 14.13
+   }
+  },
+  "595af8": {
+   "name": "P47AQJ72s",
+   "bytes": 9158752,
+   "eq8_2k": 0.23423069702832766,
+   "eq8_worst": 0.01706134385696423,
+   "n2bit": 256,
+   "logmem_width": 5.5694981414141775,
+   "hist": {
+    "2": 256,
+    "4": 208,
+    "6": 192,
+    "8": 112
+   },
+   "label": "JSD",
+   "built_by": "p47 single-score JSD joint",
+   "acc": 69.79166666666666,
+   "n_cells": 480,
+   "files": [
+    "acc12/P47AQJ72s"
+   ],
+   "jsd": {}
+  },
+  "4efd7c": {
+   "name": "P47AQJ82s",
+   "bytes": 10219616,
+   "eq8_2k": 0.1762556383513727,
+   "eq8_worst": 0.014774664670195392,
+   "n2bit": 240,
+   "logmem_width": 6.546604155292241,
+   "hist": {
+    "2": 240,
+    "4": 184,
+    "6": 216,
+    "8": 112,
+    "32": 16
+   },
+   "label": "JSD",
+   "built_by": "p47",
+   "acc": 80.55555555555556,
+   "n_cells": 1440,
+   "files": [
+    "acc12/P47AQJ82s",
+    "acc12/P47AQJ82s10",
+    "acc12/P47AQJ82s14"
+   ],
+   "jsd": {}
+  },
+  "a884ae": {
+   "name": "P47AQJ93s",
+   "bytes": 13162592,
+   "eq8_2k": 0.08409620949399679,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 184,
+   "logmem_width": 8.68449065177795,
+   "hist": {
+    "2": 184,
+    "4": 192,
+    "6": 176,
+    "8": 144,
+    "16": 16,
+    "32": 56
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 76.04166666666666,
+   "n_cells": 480,
+   "files": [
+    "acc12/P47AQJ93s"
+   ],
+   "jsd": {}
+  },
+  "275cf6": {
+   "name": "P48A72f3",
+   "bytes": 6899808,
+   "eq8_2k": 7.5280719366307345,
+   "eq8_worst": 0.7401974692469366,
+   "n2bit": 472,
+   "logmem_width": 3.4295047240345764,
+   "hist": {
+    "2": 472,
+    "4": 256,
+    "6": 40
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 21.041666666666668,
+   "n_cells": 480,
+   "files": [
+    "acc12/P48A72f3"
+   ],
+   "jsd": {}
+  },
+  "803df8": {
+   "name": "P48A93f3",
+   "bytes": 12253280,
+   "eq8_2k": 0.09982214290549546,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 184,
+   "logmem_width": 7.943601341350494,
+   "hist": {
+    "2": 184,
+    "4": 200,
+    "6": 192,
+    "8": 136,
+    "16": 16,
+    "32": 40
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 78.125,
+   "n_cells": 480,
+   "files": [
+    "acc12/P48A93f3"
+   ],
+   "jsd": {}
+  },
+  "e6b53a": {
+   "name": "P48X72kv",
+   "bytes": 9156704,
+   "eq8_2k": 0.16129599613066858,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 296,
+   "logmem_width": 5.616305859942056,
+   "hist": {
+    "2": 296,
+    "4": 136,
+    "6": 224,
+    "8": 112
+   },
+   "label": "constructed/hybrid",
+   "built_by": "p48 hybrid",
+   "acc": 72.5,
+   "n_cells": 480,
+   "files": [
+    "acc12/P48X72kv"
+   ],
+   "jsd": {}
+  },
+  "e48d2f": {
+   "name": "P48X72st",
+   "bytes": 9158752,
+   "eq8_2k": 0.23423069702832766,
+   "eq8_worst": 0.01706134385696423,
+   "n2bit": 256,
+   "logmem_width": 5.5694981414141775,
+   "hist": {
+    "2": 256,
+    "4": 208,
+    "6": 192,
+    "8": 112
+   },
+   "label": "constructed/hybrid",
+   "built_by": "p48 hybrid",
+   "acc": 72.91666666666666,
+   "n_cells": 480,
+   "files": [
+    "acc12/P48X72st"
+   ],
+   "jsd": {}
+  },
+  "9b1de4": {
+   "name": "P50D6",
+   "bytes": 5997408,
+   "eq8_2k": 29.18062576898362,
+   "eq8_worst": 0.5741522071937197,
+   "n2bit": 705,
+   "logmem_width": 2.366017139507085,
+   "hist": {
+    "2": 705,
+    "4": 54,
+    "6": 9
+   },
+   "label": "Eq8-2K",
+   "built_by": "p50 D: Eq.8 2K head DP",
+   "acc": 8.125,
+   "n_cells": 480,
+   "files": [
+    "acc12/P50D6"
+   ],
+   "jsd": {}
+  },
+  "0c6e2f": {
+   "name": "P50D7",
+   "bytes": 6997856,
+   "eq8_2k": 2.008919209437618,
+   "eq8_worst": 0.01706134385696423,
+   "n2bit": 525,
+   "logmem_width": 3.63285500459798,
+   "hist": {
+    "2": 525,
+    "4": 153,
+    "6": 73,
+    "8": 17
+   },
+   "label": "Eq8-2K",
+   "built_by": "D head DP",
+   "acc": 41.770833333333336,
+   "n_cells": 960,
+   "files": [
+    "acc12/P50D7",
+    "acc52/P52DA7s10"
+   ],
+   "jsd": {}
+  },
+  "2129f7": {
+   "name": "P50DG12",
+   "bytes": 11995232,
+   "eq8_2k": 0.01836570746518852,
+   "eq8_worst": 0.0013637849975154381,
+   "n2bit": 120,
+   "logmem_width": 8.261646943888017,
+   "hist": {
+    "2": 120,
+    "4": 232,
+    "6": 144,
+    "8": 192,
+    "16": 80
+   },
+   "label": "Eq8-2K",
+   "built_by": "DG",
+   "acc": 77.8125,
+   "n_cells": 960,
+   "files": [
+    "acc12/P50DG12",
+    "acc12/P50DG12s10"
+   ],
+   "jsd": {}
+  },
+  "2ebb34": {
+   "name": "P50DG15",
+   "bytes": 14999648,
+   "eq8_2k": 0.001956290413196591,
+   "eq8_worst": 5.258041694555793e-05,
+   "n2bit": 32,
+   "logmem_width": 10.427549226227875,
+   "hist": {
+    "2": 32,
+    "4": 88,
+    "6": 256,
+    "8": 232,
+    "16": 160
+   },
+   "label": "Eq8-2K",
+   "built_by": "DG",
+   "acc": 73.54166666666667,
+   "n_cells": 480,
+   "files": [
+    "acc12/P50DG15"
+   ],
+   "jsd": {}
+  },
+  "29b9e3": {
+   "name": "P50DG6",
+   "bytes": 5990496,
+   "eq8_2k": 54.0978151173086,
+   "eq8_worst": 5.436016237332069,
+   "n2bit": 696,
+   "logmem_width": 2.3508610380323467,
+   "hist": {
+    "2": 696,
+    "4": 72
+   },
+   "label": "Eq8-2K",
+   "built_by": "p50 DG: Eq.8 2K pooled to 96 groups, exact DP",
+   "acc": 6.458333333333334,
+   "n_cells": 480,
+   "files": [
+    "acc12/P50DG6"
+   ],
+   "jsd": {}
+  },
+  "9deac9": {
+   "name": "P50DG7",
+   "bytes": 6996064,
+   "eq8_2k": 3.4886421755399537,
+   "eq8_worst": 0.1492881541389579,
+   "n2bit": 512,
+   "logmem_width": 3.5691706009496076,
+   "hist": {
+    "2": 512,
+    "4": 160,
+    "6": 96
+   },
+   "label": "Eq8-2K",
+   "built_by": "DG pooled",
+   "acc": 26.770833333333332,
+   "n_cells": 960,
+   "files": [
+    "acc12/P50DG7",
+    "acc52/P52DGA7s10"
+   ],
+   "jsd": {}
+  },
+  "cf344d": {
+   "name": "P51AH82s",
+   "bytes": 9084000,
+   "eq8_2k": 1.2134295214162933,
+   "eq8_worst": 0.24393829162891123,
+   "n2bit": 380,
+   "logmem_width": 5.216113045542378,
+   "hist": {
+    "2": 380,
+    "4": 207,
+    "6": 96,
+    "8": 25,
+    "16": 60
+   },
+   "label": "JSD",
+   "built_by": "p51 head w2-JSD DP",
+   "acc": 61.25000000000001,
+   "n_cells": 480,
+   "files": [
+    "acc12/P51AH82s"
+   ],
+   "jsd": {}
+  },
+  "6db493": {
+   "name": "P51AHJ82s",
+   "bytes": 11363680,
+   "eq8_2k": 0.3934016277331377,
+   "eq8_worst": 0.04868246733142456,
+   "n2bit": 255,
+   "logmem_width": 6.624107515898442,
+   "hist": {
+    "2": 255,
+    "4": 190,
+    "6": 151,
+    "8": 64,
+    "16": 103,
+    "32": 5
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 65.41666666666667,
+   "n_cells": 480,
+   "files": [
+    "acc12/P51AHJ82s"
+   ],
+   "jsd": {}
+  },
+  "bdf96e": {
+   "name": "PG33",
+   "bytes": 9078880,
+   "eq8_2k": 0.1710428508652666,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 280,
+   "logmem_width": 5.54748445328199,
+   "hist": {
+    "2": 280,
+    "4": 184,
+    "6": 192,
+    "8": 112
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 73.95833333333334,
+   "n_cells": 480,
+   "files": [
+    "acc12/PG33",
+    "acc12/PG33r"
+   ],
+   "jsd": {}
+  },
+  "782d82": {
+   "name": "PJ33",
+   "bytes": 9078880,
+   "eq8_2k": 0.1710428508652666,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 280,
+   "logmem_width": 5.54748445328199,
+   "hist": {
+    "2": 280,
+    "4": 184,
+    "6": 192,
+    "8": 112
+   },
+   "label": "Eq8-2K",
+   "built_by": "state = DG82; KV from JSD joint",
+   "acc": 80.41666666666667,
+   "n_cells": 480,
+   "files": [
+    "acc12/PJ33",
+    "acc12/PJ33r"
+   ],
+   "jsd": {}
+  },
+  "64fda7": {
+   "name": "P52DA9",
+   "bytes": 9087840,
+   "eq8_2k": 0.13463111704401276,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 281,
+   "logmem_width": 5.639264918455441,
+   "hist": {
+    "2": 281,
+    "4": 196,
+    "6": 163,
+    "8": 128
+   },
+   "label": "Eq8-2K",
+   "built_by": "D menu A",
+   "acc": 76.04166666666666,
+   "n_cells": 960,
+   "files": [
+    "acc52/P52DA9",
+    "acc52/P52DA9s10"
+   ],
+   "jsd": {}
+  },
+  "b1fc13": {
+   "name": "P138A",
+   "bytes": 6998368,
+   "eq8_2k": 1.8680700855943018,
+   "eq8_worst": 0.014918503806001127,
+   "n2bit": 491,
+   "logmem_width": 3.6642328262827792,
+   "hist": {
+    "2": 491,
+    "4": 113,
+    "6": 76,
+    "8": 19
+   },
+   "label": "Eq8-2K",
+   "built_by": "DB7: head DP Eq.8 2K menu B (= P52DB7)",
+   "acc": 45.625,
+   "n_cells": 1440,
+   "files": [
+    "acc138/P138A",
+    "acc52/P52DB7",
+    "acc52/P52DB7s10",
+    "acc52/P52DB7s14"
+   ],
+   "jsd": {
+    "p74_WT2_last512_s16_replayK3on (x1e-3)": 9.44,
+    "p72_MATHgen_P60F32trace_full (x1e-3)": 5.49,
+    "p7x_24nonbench_traces_full (x1e-3)": 6.24
+   }
+  },
+  "3b65a2": {
+   "name": "P52DB9",
+   "bytes": 9088096,
+   "eq8_2k": 0.12934955713002977,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 236,
+   "logmem_width": 5.6708787680608355,
+   "hist": {
+    "2": 236,
+    "4": 140,
+    "6": 164,
+    "8": 133
+   },
+   "label": "Eq8-2K",
+   "built_by": "DB head DP menu B",
+   "acc": 77.60416666666666,
+   "n_cells": 960,
+   "files": [
+    "acc52/P52DB9",
+    "acc52/P52DB9s10"
+   ],
+   "jsd": {
+    "p74_WT2_last512_s16_replayK3on (x1e-3)": 3.13
+   }
+  },
+  "2a61ad": {
+   "name": "P52DGB7",
+   "bytes": 6998112,
+   "eq8_2k": 2.946917981492201,
+   "eq8_worst": 0.08230510644467781,
+   "n2bit": 472,
+   "logmem_width": 3.6195763018241074,
+   "hist": {
+    "2": 472,
+    "4": 72,
+    "6": 104,
+    "8": 8
+   },
+   "label": "Eq8-2K",
+   "built_by": "DG pooled, menu B",
+   "acc": 44.479166666666664,
+   "n_cells": 960,
+   "files": [
+    "acc52/P52DGB7",
+    "acc52/P52DGB7s10"
+   ],
+   "jsd": {}
+  },
+  "749946": {
+   "name": "P52DGB9",
+   "bytes": 9087072,
+   "eq8_2k": 0.16175938742416296,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 248,
+   "logmem_width": 5.585307247629429,
+   "hist": {
+    "2": 248,
+    "4": 96,
+    "6": 216,
+    "8": 112
+   },
+   "label": "Eq8-2K",
+   "built_by": "DG pooled",
+   "acc": 76.66666666666667,
+   "n_cells": 960,
+   "files": [
+    "acc52/P52DGB9",
+    "acc52/P52DGB9s10"
+   ],
+   "jsd": {}
+  },
+  "43aecd": {
+   "name": "P52JA7",
+   "bytes": 6998112,
+   "eq8_2k": 5.085850051921254,
+   "eq8_worst": 0.32116332309813345,
+   "n2bit": 472,
+   "logmem_width": 3.541803138887432,
+   "hist": {
+    "2": 472,
+    "4": 232,
+    "6": 64
+   },
+   "label": "JSD",
+   "built_by": "p52 J menu A",
+   "acc": 28.749999999999996,
+   "n_cells": 480,
+   "files": [
+    "acc52/P52JA7"
+   ],
+   "jsd": {}
+  },
+  "71c934": {
+   "name": "P52JB7",
+   "bytes": 6996064,
+   "eq8_2k": 4.371687327995847,
+   "eq8_worst": 0.3177836904778246,
+   "n2bit": 384,
+   "logmem_width": 3.5953139248015784,
+   "hist": {
+    "2": 384,
+    "4": 152,
+    "6": 72
+   },
+   "label": "JSD",
+   "built_by": "p52 J: stride-128 JSD gains, menu B",
+   "acc": 34.375,
+   "n_cells": 480,
+   "files": [
+    "acc52/P52JB7"
+   ],
+   "jsd": {}
+  },
+  "c80369": {
+   "name": "P52JB9",
+   "bytes": 9085024,
+   "eq8_2k": 0.24795416919594027,
+   "eq8_worst": 0.01706134385696423,
+   "n2bit": 224,
+   "logmem_width": 5.49935863683868,
+   "hist": {
+    "2": 224,
+    "4": 136,
+    "6": 184,
+    "8": 120
+   },
+   "label": "JSD",
+   "built_by": "p52 J",
+   "acc": 73.54166666666667,
+   "n_cells": 480,
+   "files": [
+    "acc52/P52JB9"
+   ],
+   "jsd": {}
+  },
+  "cf9dd2": {
+   "name": "P54DC7",
+   "bytes": 6998368,
+   "eq8_2k": 20.406162394914638,
+   "eq8_worst": 2.5588859637567225,
+   "n2bit": 339,
+   "logmem_width": 3.532056368363849,
+   "hist": {
+    "2": 339,
+    "4": 341
+   },
+   "label": "Eq8-2K",
+   "built_by": "DC menu C head DP",
+   "acc": 25.624999999999996,
+   "n_cells": 480,
+   "files": [
+    "acc52/P54DC7"
+   ],
+   "jsd": {}
+  },
+  "c66abb": {
+   "name": "P54DC9",
+   "bytes": 8306784,
+   "eq8_2k": 20.32365200539977,
+   "eq8_worst": 2.5588859637567225,
+   "n2bit": 0,
+   "logmem_width": 4.0,
+   "hist": {
+    "4": 768
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 27.083333333333332,
+   "n_cells": 480,
+   "files": [
+    "acc52/P54DC9"
+   ],
+   "jsd": {}
+  },
+  "a5a7b2": {
+   "name": "P54DGC7",
+   "bytes": 6998112,
+   "eq8_2k": 20.44224801615198,
+   "eq8_worst": 2.5588859637567225,
+   "n2bit": 344,
+   "logmem_width": 3.5025560903516353,
+   "hist": {
+    "2": 344,
+    "4": 344
+   },
+   "label": "Eq8-2K",
+   "built_by": "DG pooled menu C",
+   "acc": 27.708333333333336,
+   "n_cells": 480,
+   "files": [
+    "acc52/P54DGC7"
+   ],
+   "jsd": {}
+  },
+  "24f4ea": {
+   "name": "P55JG7",
+   "bytes": 6996064,
+   "eq8_2k": 20.554002682060755,
+   "eq8_worst": 2.5588859637567225,
+   "n2bit": 320,
+   "logmem_width": 3.5037374720920758,
+   "hist": {
+    "2": 320,
+    "4": 328
+   },
+   "label": "JSD",
+   "built_by": "p55 JSD head DP menu C, pooled",
+   "acc": 26.458333333333332,
+   "n_cells": 480,
+   "files": [
+    "acc52/P55JG7"
+   ],
+   "jsd": {}
+  },
+  "1412b0": {
+   "name": "P55JG9",
+   "bytes": 7776352,
+   "eq8_2k": 20.332931838480693,
+   "eq8_worst": 2.5588859637567225,
+   "n2bit": 120,
+   "logmem_width": 3.9003825955472844,
+   "hist": {
+    "2": 120,
+    "4": 584
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 33.33333333333333,
+   "n_cells": 480,
+   "files": [
+    "acc52/P55JG9"
+   ],
+   "jsd": {}
+  },
+  "ff99d3": {
+   "name": "P55JH7",
+   "bytes": 6998368,
+   "eq8_2k": 20.8215203938199,
+   "eq8_worst": 2.5588859637567225,
+   "n2bit": 323,
+   "logmem_width": 3.470879045515147,
+   "hist": {
+    "2": 323,
+    "4": 331
+   },
+   "label": "JSD",
+   "built_by": "p55 JSD head DP menu C",
+   "acc": 25.0,
+   "n_cells": 480,
+   "files": [
+    "acc52/P55JH7"
+   ],
+   "jsd": {}
+  },
+  "a12e89": {
+   "name": "P55JH9",
+   "bytes": 7340128,
+   "eq8_2k": 20.71922890704829,
+   "eq8_worst": 2.5588859637567225,
+   "n2bit": 216,
+   "logmem_width": 3.6605361999643486,
+   "hist": {
+    "2": 216,
+    "4": 431
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 27.083333333333332,
+   "n_cells": 480,
+   "files": [
+    "acc52/P55JH9"
+   ],
+   "jsd": {}
+  },
+  "29d7f1": {
+   "name": "P56GB7",
+   "bytes": 6996576,
+   "eq8_2k": 11.627439790105983,
+   "eq8_worst": 0.18399890595078716,
+   "n2bit": 638,
+   "logmem_width": 3.601545782553741,
+   "hist": {
+    "2": 638,
+    "4": 32,
+    "6": 29,
+    "16": 32
+   },
+   "label": "Eq8-2K",
+   "built_by": "GGA paper rule with p52 width-3 Eq.8 costs",
+   "acc": 23.75,
+   "n_cells": 480,
+   "files": [
+    "acc52/P56GB7"
+   ],
+   "jsd": {}
+  },
+  "81b488": {
+   "name": "P56GB9",
+   "bytes": 9088096,
+   "eq8_2k": 0.15056684863445788,
+   "eq8_worst": 0.0007981928256128867,
+   "n2bit": 324,
+   "logmem_width": 5.895509904200426,
+   "hist": {
+    "2": 324,
+    "4": 124,
+    "6": 155,
+    "8": 71,
+    "16": 32
+   },
+   "label": "Eq8-2K",
+   "built_by": "GGA paper rule",
+   "acc": 73.95833333333334,
+   "n_cells": 960,
+   "files": [
+    "acc52/P56GB9",
+    "acc52/P56GB9s10"
+   ],
+   "jsd": {}
+  },
+  "8116e7": {
+   "name": "P56GC7",
+   "bytes": 6997600,
+   "eq8_2k": 7.418713385024139,
+   "eq8_worst": 0.18399890595078716,
+   "n2bit": 602,
+   "logmem_width": 3.6919866211561314,
+   "hist": {
+    "2": 602,
+    "4": 97,
+    "16": 32
+   },
+   "label": "Eq8-2K",
+   "built_by": "GGA paper rule menu C",
+   "acc": 16.666666666666664,
+   "n_cells": 480,
+   "files": [
+    "acc52/P56GC7"
+   ],
+   "jsd": {}
+  },
+  "b58d73": {
+   "name": "P56GC9",
+   "bytes": 9076832,
+   "eq8_2k": 4.186469966427475,
+   "eq8_worst": 0.18399890595078716,
+   "n2bit": 0,
+   "logmem_width": 4.983615312121499,
+   "hist": {
+    "4": 736,
+    "16": 32
+   },
+   "label": "Eq8-2K",
+   "built_by": "GGA paper rule menu C",
+   "acc": 48.95833333333333,
+   "n_cells": 480,
+   "files": [
+    "acc52/P56GC9"
+   ],
+   "jsd": {}
+  },
+  "aaa62d": {
+   "name": "P60U16",
+   "bytes": 26787936,
+   "eq8_2k": 8.080105727431531e-05,
+   "eq8_worst": 1.3892408242847563e-05,
+   "n2bit": 0,
+   "logmem_width": 16.0,
+   "hist": {
+    "16": 768
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 73.54166666666667,
+   "n_cells": 960,
+   "files": [
+    "acc52/P60U16",
+    "acc52/P60U16s10"
+   ],
+   "jsd": {}
+  },
+  "152b4b": {
+   "name": "P60U6",
+   "bytes": 11452512,
+   "eq8_2k": 1.118168546903788,
+   "eq8_worst": 0.13804953979661505,
+   "n2bit": 0,
+   "logmem_width": 6.0,
+   "hist": {
+    "6": 768
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 70.625,
+   "n_cells": 960,
+   "files": [
+    "acc52/P60U6",
+    "acc52/P60U6s10"
+   ],
+   "jsd": {}
+  },
+  "4c2a15": {
+   "name": "P60U8",
+   "bytes": 14598240,
+   "eq8_2k": 0.06707253914401,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 0,
+   "logmem_width": 8.0,
+   "hist": {
+    "8": 768
+   },
+   "label": null,
+   "built_by": null,
+   "acc": 71.97916666666667,
+   "n_cells": 960,
+   "files": [
+    "acc52/P60U8",
+    "acc52/P60U8N",
+    "acc52/P60U8Ns10",
+    "acc52/P60U8s10"
+   ],
+   "jsd": {}
+  },
+  "4bc74b": {
+   "name": "P62C72",
+   "bytes": 10297440,
+   "eq8_2k": 0.15366252525606328,
+   "eq8_worst": 0.011721577820480888,
+   "n2bit": 96,
+   "logmem_width": 6.340047873192469,
+   "hist": {
+    "2": 96,
+    "4": 96,
+    "6": 168,
+    "8": 240
+   },
+   "label": "JSD+Eq8-mixed",
+   "built_by": "p62",
+   "acc": 73.02083333333333,
+   "n_cells": 960,
+   "files": [
+    "acc52/P62C72",
+    "acc52/P62C72s10"
+   ],
+   "jsd": {}
+  },
+  "f0228a": {
+   "name": "P62C82",
+   "bytes": 10221664,
+   "eq8_2k": 0.15588861433647913,
+   "eq8_worst": 0.011721577820480888,
+   "n2bit": 104,
+   "logmem_width": 6.281798656038166,
+   "hist": {
+    "2": 104,
+    "4": 96,
+    "6": 184,
+    "8": 224
+   },
+   "label": "JSD+Eq8-mixed",
+   "built_by": "p62 one-currency: measured stride-1 JSD where available, scaled Eq.8 otherwise",
+   "acc": 80.10416666666667,
+   "n_cells": 960,
+   "files": [
+    "acc52/P62C82",
+    "acc52/P62C82s10"
+   ],
+   "jsd": {}
+  },
+  "fcfd2c": {
+   "name": "P62C93",
+   "bytes": 12025952,
+   "eq8_2k": 0.06970957654769414,
+   "eq8_worst": 0.008324058915466503,
+   "n2bit": 64,
+   "logmem_width": 7.258514421750067,
+   "hist": {
+    "2": 64,
+    "4": 40,
+    "6": 288,
+    "8": 344
+   },
+   "label": "JSD+Eq8-mixed",
+   "built_by": "p62",
+   "acc": 78.95833333333333,
+   "n_cells": 960,
+   "files": [
+    "acc52/P62C93",
+    "acc52/P62C93s10"
+   ],
+   "jsd": {}
+  },
+  "b6e719": {
+   "name": "P64JD7",
+   "bytes": 6998368,
+   "eq8_2k": 81.43039434856996,
+   "eq8_worst": 14.85074516712848,
+   "n2bit": 283,
+   "logmem_width": 3.220216766437966,
+   "hist": {
+    "2": 283,
+    "4": 143,
+    "6": 41,
+    "8": 8
+   },
+   "label": "JSD",
+   "built_by": "p64 JSD head gains stride 128 from 2-bit base",
+   "acc": 20.520833333333332,
+   "n_cells": 960,
+   "files": [
+    "acc52/P64JD7",
+    "acc52/P64JD7s10"
+   ],
+   "jsd": {}
+  },
+  "9b925c": {
+   "name": "P64JD9",
+   "bytes": 9087840,
+   "eq8_2k": 55.88669719247847,
+   "eq8_worst": 14.85074516712848,
+   "n2bit": 73,
+   "logmem_width": 4.668669613355102,
+   "hist": {
+    "2": 73,
+    "4": 198,
+    "6": 159,
+    "8": 104
+   },
+   "label": "JSD",
+   "built_by": "p64",
+   "acc": 45.83333333333333,
+   "n_cells": 480,
+   "files": [
+    "acc52/P64JD9"
+   ],
+   "jsd": {}
+  },
+  "9c6627": {
+   "name": "P65C72",
+   "bytes": 10295392,
+   "eq8_2k": 0.315603576435051,
+   "eq8_worst": 0.08230510644467781,
+   "n2bit": 136,
+   "logmem_width": 6.044002525223654,
+   "hist": {
+    "2": 136,
+    "4": 104,
+    "6": 200,
+    "8": 224
+   },
+   "label": "JSD",
+   "built_by": "p65",
+   "acc": 69.79166666666666,
+   "n_cells": 960,
+   "files": [
+    "acc52/P65C72",
+    "acc52/P65C72s10"
+   ],
+   "jsd": {}
+  },
+  "f0d942": {
+   "name": "P65C82",
+   "bytes": 10223712,
+   "eq8_2k": 0.314933879482567,
+   "eq8_worst": 0.08230510644467781,
+   "n2bit": 128,
+   "logmem_width": 6.052774015452948,
+   "hist": {
+    "2": 128,
+    "4": 104,
+    "6": 200,
+    "8": 216
+   },
+   "label": "JSD",
+   "built_by": "p65 stride-16 JSD",
+   "acc": 78.64583333333334,
+   "n_cells": 960,
+   "files": [
+    "acc52/P65C82",
+    "acc52/P65C82s10"
+   ],
+   "jsd": {}
+  },
+  "7160bd": {
+   "name": "P65C93",
+   "bytes": 12013664,
+   "eq8_2k": 0.2559439337327006,
+   "eq8_worst": 0.08230510644467781,
+   "n2bit": 48,
+   "logmem_width": 6.86241750543205,
+   "hist": {
+    "2": 48,
+    "4": 72,
+    "6": 192,
+    "8": 392
+   },
+   "label": "JSD",
+   "built_by": "p65",
+   "acc": 79.6875,
+   "n_cells": 960,
+   "files": [
+    "acc52/P65C93",
+    "acc52/P65C93s10"
+   ],
+   "jsd": {}
+  },
+  "af0b8a": {
+   "name": "P66RG7",
+   "bytes": 6998368,
+   "eq8_2k": 85.29927836636661,
+   "eq8_worst": 10.90315020891967,
+   "n2bit": 211,
+   "logmem_width": 3.1948448320919725,
+   "hist": {
+    "2": 211,
+    "4": 213,
+    "6": 1,
+    "8": 9
+   },
+   "label": "JSD",
+   "built_by": "p66 regression of JSD bundle gains",
+   "acc": 22.5,
+   "n_cells": 960,
+   "files": [
+    "acc52/P66RG7",
+    "acc52/P66RG7s10"
+   ],
+   "jsd": {}
+  },
+  "5c9b7c": {
+   "name": "P66RG9",
+   "bytes": 9087840,
+   "eq8_2k": 57.22315504105527,
+   "eq8_worst": 10.90315020891967,
+   "n2bit": 73,
+   "logmem_width": 4.698954671961441,
+   "hist": {
+    "2": 73,
+    "4": 250,
+    "8": 189
+   },
+   "label": "JSD",
+   "built_by": "p66",
+   "acc": 37.395833333333336,
+   "n_cells": 960,
+   "files": [
+    "acc52/P66RG9",
+    "acc52/P66RG9s10"
+   ],
+   "jsd": {}
+  },
+  "ecccd8": {
+   "name": "P69H7",
+   "bytes": 6998368,
+   "eq8_2k": 5.219212234349786,
+   "eq8_worst": 0.32116332309813345,
+   "n2bit": 443,
+   "logmem_width": 3.5935838349226765,
+   "hist": {
+    "2": 443,
+    "4": 85,
+    "6": 67,
+    "8": 24
+   },
+   "label": "JSD",
+   "built_by": "p69 H: head JSD costs, head DP",
+   "acc": 36.97916666666667,
+   "n_cells": 960,
+   "files": [
+    "acc52/P69H7",
+    "acc52/P69H7s10"
+   ],
+   "jsd": {
+    "p74_WT2_last512_s16_replayK3on (x1e-3)": 8.43,
+    "p72_MATHgen_P60F32trace_full (x1e-3)": 6.83,
+    "p7x_24nonbench_traces_full (x1e-3)": 7.42
+   }
+  },
+  "0f7dad": {
+   "name": "P69H9",
+   "bytes": 9088096,
+   "eq8_2k": 0.2292970461602078,
+   "eq8_worst": 0.03477633538771485,
+   "n2bit": 212,
+   "logmem_width": 5.535405937351882,
+   "hist": {
+    "2": 212,
+    "4": 156,
+    "6": 197,
+    "8": 107
+   },
+   "label": "JSD",
+   "built_by": "p69 H",
+   "acc": 78.4375,
+   "n_cells": 960,
+   "files": [
+    "acc52/P69H9",
+    "acc52/P69H9s10"
+   ],
+   "jsd": {
+    "p74_WT2_last512_s16_replayK3on (x1e-3)": 3.09
+   }
+  },
+  "24218b": {
+   "name": "P69HG7",
+   "bytes": 6998368,
+   "eq8_2k": 6.359847604956729,
+   "eq8_worst": 0.3404313898919469,
+   "n2bit": 387,
+   "logmem_width": 3.5777596321861775,
+   "hist": {
+    "2": 387,
+    "4": 131,
+    "6": 65,
+    "8": 9
+   },
+   "label": "JSD",
+   "built_by": "p69 HG: JSD costs pooled to groups",
+   "acc": 53.40277777777778,
+   "n_cells": 1440,
+   "files": [
+    "acc52/P69HG7",
+    "acc52/P69HG7s10",
+    "acc52/P69HG7s14"
+   ],
+   "jsd": {
+    "p74_WT2_last512_s16_replayK3on (x1e-3)": 7.46,
+    "p72_MATHgen_P60F32trace_full (x1e-3)": 4.94,
+    "p7x_24nonbench_traces_full (x1e-3)": 5.5
+   }
+  },
+  "8e0fd5": {
+   "name": "P69HG9",
+   "bytes": 9088096,
+   "eq8_2k": 0.43707104780172157,
+   "eq8_worst": 0.08230510644467781,
+   "n2bit": 188,
+   "logmem_width": 5.420986239165858,
+   "hist": {
+    "2": 188,
+    "4": 146,
+    "6": 177,
+    "8": 118
+   },
+   "label": "JSD",
+   "built_by": "p69 HG",
+   "acc": 73.85416666666667,
+   "n_cells": 960,
+   "files": [
+    "acc52/P69HG9",
+    "acc52/P69HG9s10"
+   ],
+   "jsd": {}
+  },
+  "2ede88": {
+   "name": "P73HX0",
+   "bytes": 6997344,
+   "eq8_2k": 5.241344728504185,
+   "eq8_worst": 0.32116332309813345,
+   "n2bit": 431,
+   "logmem_width": 3.580578952692942,
+   "hist": {
+    "2": 431,
+    "4": 106,
+    "6": 69,
+    "8": 17
+   },
+   "label": "constructed/hybrid",
+   "built_by": "p73 H7 with layer-0 widths from HG7",
+   "acc": 32.5,
+   "n_cells": 480,
+   "files": [
+    "acc52/P73HX0"
+   ],
+   "jsd": {}
+  },
+  "cf2917": {
+   "name": "P73HX1017",
+   "bytes": 6997856,
+   "eq8_2k": 5.384553256697512,
+   "eq8_worst": 0.32116332309813345,
+   "n2bit": 421,
+   "logmem_width": 3.59778416620315,
+   "hist": {
+    "2": 421,
+    "4": 98,
+    "6": 68,
+    "8": 18
+   },
+   "label": "constructed/hybrid",
+   "built_by": "p73 H7 with layers 10-17 widths from HG7",
+   "acc": 55.833333333333336,
+   "n_cells": 480,
+   "files": [
+    "acc52/P73HX1017"
+   ],
+   "jsd": {}
+  },
+  "ab47f6": {
+   "name": "P138B",
+   "bytes": 6998368,
+   "eq8_2k": 1.993097390289735,
+   "eq8_worst": 0.023219360166010006,
+   "n2bit": 507,
+   "logmem_width": 3.680979652279523,
+   "hist": {
+    "2": 507,
+    "4": 101,
+    "6": 70,
+    "8": 27
+   },
+   "label": "Eq8-other-corpus",
+   "built_by": "E-0138 B: Eq.8 x horizon scale",
+   "acc": 37.916666666666664,
+   "n_cells": 480,
+   "files": [
+    "acc138/P138B"
+   ],
+   "jsd": {}
+  },
+  "7488eb": {
+   "name": "P138C",
+   "bytes": 6998368,
+   "eq8_2k": 7.189147955591962,
+   "eq8_worst": 0.48890115829861003,
+   "n2bit": 467,
+   "logmem_width": 3.685842104650158,
+   "hist": {
+    "2": 467,
+    "4": 126,
+    "6": 90,
+    "8": 5
+   },
+   "label": "Eq8-other-corpus",
+   "built_by": "E-0138 C: Eq.8 on 24 non-bench 16K traces",
+   "acc": 27.916666666666668,
+   "n_cells": 480,
+   "files": [
+    "acc138/P138C"
+   ],
+   "jsd": {}
+  }
+ }
+}
