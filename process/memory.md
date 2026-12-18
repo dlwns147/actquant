@@ -2,6 +2,17 @@
 <!-- The project's own memory (travels with git). One line per item, newest last, <= 3 KB; printed in every Resume.
 User instructions go to process/directives.md (how to work) or CHARTER.md 2a (research directions), not here. -->
 
+- Archive below holds every dated lesson whole: grep it before a new engine, harness, site action or brief.
+- Paths: user's /data-store1/leesangjun1/SJ = /login2-data/leesangjun/SJ; session opens in search/, project root is rloop/; models in /SSD/huggingface; WikiText-2, PG19 in /SSD/huggingface/datasets. Clock in gs15 containers is UTC: tell times in KST.
+- Processes: kill exact pids only; find them in process/calls_running.txt; a watch is its own Monitor call; calls via spawn + track; gs15 container zombies: never wait on `kill -0`.
+- Before any cost grid: reference vs itself = 0, no-op cell ~ 0, widths monotone, s/cell profiled, and the measured path = the deployed path (codec, PW, cadence, K3, dtype).
+- Never read an arm pair that differs in several factors as evidence for one; never join two cost scores by a fitted rate.
+- Briefs: exact data paths, exclude locked held-out items, stop at `ready`; list existing kernels / codec code first (E-0128 fq125.py replay_chunk).
+- Pricing question -> derivation before probes; no one-knob probe series; stored accuracy records scored before a proxy verdict.
+- Replies: goal status first, facts only as measured; a PI decision is never called the user's; never ration Codex.
+- gs15 shared: no docker prune; check nvidia-smi compute apps before using a GPU; /NAS slow for small files.
+
+## Archive
 - 12-18 22:1x lesson: before calling a quantity unobservable or building an instrument, grep the codec versions and probe files: p74 `replay_chunk` (E-0128/codec_versions_gs15/E-0128/code74/fq125.py) already applies the per-token GGA+PW codec inside stride-16 chunks; rwe1 rev 2 was written without it because the packet held the wrong fq125.py. Check a packet's code file against the launcher's PYTHONPATH.
 - (12-11 14:00 KST) lesson: never present a PI decision as the user's instruction (Q-019's 'focus on one question / no new work' was the PI's reading of G-24; it shelved the user's G-29 without asking). Quote the user's words or say 'PI decision'.
 - (12-11 08:28 KST) lesson: ex 4th arg is a USD budget number (default 10), not a time; "2h" made the call exit at once.

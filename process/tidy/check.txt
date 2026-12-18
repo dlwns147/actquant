@@ -1,0 +1,3 @@
+lost: - 12-18 22:1x lesson: before calling a quantity unobservable or building an instrument, grep the cod
+lost: - (12-08) lesson: never run docker prune / system-wide cleanup on shared servers (gs15, gs14): only 
+lost: - (12-15 16:3x) PI rule break: ran 'pkill -u <me> -f "watch.py --until 16:47"' to stop a stray watch

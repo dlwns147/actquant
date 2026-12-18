@@ -114,7 +114,7 @@ cxok1() { grep -q '^```' "$1" 2>/dev/null && return 0; echo "Codex call failed (
 # the full-run audit of a verdict whose analysis code is new. The old
 # engine measured one astra call at ~10x the plan-window share of one sol call (reference/engine/rloop/models.py).
 cxm() { framing_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
-# big <prev.jsonl>: refuse to resume a Codex thread whose last call already read over 1.5M input tokens: each resume
+# big <prev.jsonl>: refuse to resume a Codex thread that has read over 1.5M input tokens (a receipt's usage sums the whole thread, cached included): each resume
 # re-reads the whole thread (12-14: a launch recheck chain grew 0.4M -> 3.0M per call, re-gates 0.8M -> 3.0M). Start a
 # fresh call on a new packet (the diff, the open issues) instead.
 big() { python3 - "$1" <<'PY' || { echo "resume refused: $1 already read over 1.5M input tokens; start a fresh call on a new packet (what changed + the open issues)" >&2; return 1; }

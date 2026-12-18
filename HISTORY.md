@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-19 01:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-19 04:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 155 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 3 · measured GPU-h 767.7 · claims 180 · graveyard 179 · open decisions 72
+Experiments 155 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 3 · measured GPU-h 767.7 · claims 180 · graveyard 179 · open decisions 73
 
 ## Decisions (newest first)
 
@@ -135,7 +135,7 @@ Experiments 155 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0155](experiments/E-0155/) |  |  |  | – | – | – | – | – | 0 |
+| [E-0155](experiments/E-0155/) |  |  |  | – | – | – | – | – | 25 |
 | [E-0154](experiments/E-0154/) |  |  |  | – | – | done | – | – | 53 |
 | [E-0153](experiments/E-0153/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0152](experiments/E-0152/) |  |  |  | – | – | done | – | – | 0 |
@@ -303,6 +303,22 @@ Graveyard entries with a revive condition (check whether it is now met): G-0150 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
 | lit-261213-0612-dynalloc | – | – | – | – | 0 |
+| 261219-0301-qphJ (codex=literature claude=observations | areas: recurrent state; gated deltanet; error propagation; dynamical systems; long generation; reasoning failure
+- Plan step: 1219-0246-G_80 S1
+- Areas (slice keys): recurrent state; gated deltanet; error propagation; dynamical systems; long generation; reasoning failure
+- Why now: new inputs the last batch lacked: E-0155 p2 (replay of whole plans on forced tokens does not settle the order: 0.715 vs 0.638, undecided), an equal-byte pair where forced-token distance and accuracy disagree by 25.6 points, and three more imports closed as known (lup1, fpt1, ops1).
+- New fact: E-0155 p2 and E-0144 p2 (observations.md, first lines).
+- User, verbatim (G-90): "좀 다양한 분야를 고려해서 모델링을 제안해보면 안되나?" / "그니까 양자화 뿐만 아니라 적용할수 있는 모든 분야의 연구 같은데서 가져와볼만한 모델링을 제안하면안되나? quant 쪽만 보지말고" = import modelling from every research field that could apply, not only quantization.
+- Goal and row: G-80, state model only (frontier state rows 1-3). KV is out of scope in this batch.
+- Question of the plan, verbatim: "Can a benchmark-free mathematical model of per-head state precision predict and choose allocations that beat the strongest published state allocation methods at equal measured runtime memory?"
+- What the plan asks of this batch, verbatim: "Cover closed-loop sensitivity and stochastic error entry/recovery, allowing a stronger distinct mechanism. Require a named law, nearest published competitor, benchmark-free observable, actual per-head width dependence, a feasible equal-byte exchange distinct from Eq. 8, and an upper bound on attainable decision resolution. Reject generic stopping identities, replay reweighting without a new mechanism and direct rollout selectors already covered by vsp1."
+- Fields are open: each scout searches at least four source fields outside machine-learning quantization, reads the primary source of the law it imports, and names field, law, its mapping to state / write / erase / read / width / bytes / generation, the assumption that breaks here, and the nearest existing work in our own area.
+- A candidate must contain: an equation in our variables with width inside it, per head; every term obtainable without benchmark items; how it is computed for 768 heads and what that costs; one equal-byte exchange it orders opposite to Eq. 8; the smallest difference its measurement can resolve against the difference that exchange needs; the cheapest check on stored data or a short run.
+- Failures to avoid (measured or proved here): reduces to clamped replay or a weighted readout MSE (rwe1, irl1, lup1); Eq. 8 at another operating point (ops1, E-0144); a generic first-passage or stopping identity that needs a transition kernel nobody can estimate per head (vsp1, cst1, fpt1); rollout values too noisy within 64 GPU-hours (vsp1); a spectral threshold on forced text (layer epidemic); independent-injection error (exact replay is 130-270x smaller); local additive prices that keep Eq. 8's choice (srp1, drr1, tvs1); horizon corrections and 16K traces in Eq. 8 (E-0138, -8.75 and -18.75 points).
+- Measured baseline: DP over GGA 2K Eq. 8 head widths at 7 MB (4.45 bits/value), MATH development 46.7 % (E-0138); Spearman 0.638 on 210 locked pairs, where a perfect score would reach about 0.95 (E-0153 p4). Damage left: about 80 % or more of the accuracy gap between plans is answers that reach the 16,384-token cap (E-0153 p1).
+- Measured, cause open: keeping more state precision only after token 4,096 of unfinished reasoning recovered 29.9 points; reconstruction and later precision changed together (E-0142 p1).
+- Families: (a) gradient-weighted allocation (GGA+PW arXiv:2610.39931 Eq. 8); (b) lifetime / observability readout error (STEPQuant 2609.38169, Gramian 2609.30950, window-corrected 2612.12939); (c) decay-based retention (PACE 2610.29545). Excluded: cache eviction and rollout-based selection (user rule; vsp1).
+- Constraints (user): no stride 1; no 2-bit-base costs; no head groups in state costs; no eviction; benchmark-free cost, accuracy the verdict; not a gradient cost under a new name; codec and bytes fixed.) | [1 gaps](scouts/261219-0301-qphJ/codex.md) (bridge 1) | [1 gaps](scouts/261219-0301-qphJ/claude.md) (bridge 1) | [claude](scouts/261219-0301-qphJ/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261219-0301-qphJ/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 2; codex: ; split 0 | 0 |
 | 261218-2353-xr3j (claude=literature codex=observations | areas: recurrent state; gated deltanet; kv cache quantization; error propagation; causal mediation; dynamical systems
 - Direction: process/decisions_calls/1218-g90-batch
 - Areas (slice keys): recurrent state; gated deltanet; kv cache quantization; error propagation; causal mediation; dynamical systems
@@ -495,12 +511,6 @@ Observations to explain: E-0108 by memory budget (process/observations.md 12-13)
 - A2 Length- / time-dependent precision schedules over generation — frontier Dense #5 PM-KVQ (2505.18610, progressive KV precision with length): whether a schedule that moves bytes between KV and the recurrent state as generation grows beats any static cell (E-0108: the best cell changes with output length).
 - A3 Layer-wise mixed precision for recurrent state and KV — GGA's gradient-aware head allocation, KVTuner / MultiAlloc-style layer search (frontier Dense #2): sensitivity metrics that predict long-generation (non-termination) damage, not short-context loss.
 - A4 Memory accounting for the comparison — per-sequence peak vs aggregate memory in continuous batching (throughput at equal GPU memory): which accounting a deployment decision needs (pi-lenswitch gate objection: per-sequence peak makes early state compression worthless).) | [1 gaps](scouts/261213-0526-joint-pi/codex.md) (bridge 1) | [0 gaps](scouts/261213-0526-joint-pi/claude.md) | [claude](scouts/261213-0526-joint-pi/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-0526-joint-pi/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 2; codex: ; split 0 | 0 |
-| 261213-0356-joint-search (codex=literature claude=observations | areas: recurrent state; kv cache; mixed precision; hybrid; progressive
-# Areas of this batch (user 12-13 04:0x: "관련 최신 연구 참고해서 gap과 hypothesis 제안해서 어떤 탐색을 적용하면 좋을지"; D-089 scope = KV x state joint optimization)
-- A1 Joint KV-cache + recurrent-state allocation on hybrid linear-attention models — frontier Hybrid #1 (2611.38968 joint KV / state quantization, one static cell) and #2 (GGA + PW, 2610.39931): which search or allocation rule picks KV bits and state codec per layer and per length at a memory budget.
-- A2 Length- / time-dependent precision schedules over generation — frontier Dense #5 PM-KVQ (2505.18610, progressive KV precision with length): whether a schedule that moves bytes between KV and the recurrent state as generation grows beats any static cell (E-0108: the best cell changes with output length).
-- A3 Layer-wise mixed precision for recurrent state and KV — GGA's gradient-aware head allocation, KVTuner / MultiAlloc-style layer search (frontier Dense #2): sensitivity metrics that predict long-generation (non-termination) damage, not short-context loss.
-- A4 Memory accounting for the comparison — per-sequence peak vs aggregate memory in continuous batching (throughput at equal GPU memory): which accounting a deployment decision needs (pi-lenswitch gate objection: per-sequence peak makes early state compression worthless).) | [1 gaps](scouts/261213-0356-joint-search/codex.md) | [2 gaps](scouts/261213-0356-joint-search/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261213-0356-joint-search/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-0356-joint-search/gate_codex.md): 0 / 0 / 0 / 0 | claude: strong 1, incremental 1; codex: ; split 0 | 0 |
 
 Last 30 batches: 56 gate verdicts, 0 PASS, 0 candidates the two gates split on, 1 adopted.
 

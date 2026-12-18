@@ -1,6 +1,7 @@
 # Repair of your gap after the value gate
 
-You proposed this gap earlier in this conversation (a PI candidate: you get it here for the first time). The value
+You proposed this gap earlier in this conversation, or, when there is none, in an earlier call (a PI candidate: you get
+it here for the first time); `candidate.md` holds all of it. The value
 gate did not adopt it, or another scout attacks it before the gate. `candidate.md` in this folder is the candidate as
 judged; `objections.md` holds **every** objection so far (gate reasons of all rounds and both gates, or a pre-gate
 attack), quoted.

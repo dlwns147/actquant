@@ -1,0 +1,1 @@
+cd /login2-data/leesangjun/SJ/actquant/rloop; source scripts/kit.sh; cx /login2-data/leesangjun/SJ/actquant/rloop/process/readings/E-0155-p2 /login2-data/leesangjun/SJ/actquant/rloop/process/readings/E-0155-p2/reading.md /login2-data/leesangjun/SJ/actquant/rloop/process/readings/E-0155-p2/reading.jsonl

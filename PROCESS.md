@@ -841,7 +841,7 @@ once by its author. First passes stay independent.
   - a method candidate: "name the strongest omitted eligible recipe or uncharged cost and an outcome under which it
     would be selected, or say none found".
 - **Answer**: the attack goes into the author's `objections.md` and the author answers as a repair ("Repair and
-  re-gate", prompts/scout_repair.md): a separating intervention, a method contest, or `dropped`. This answer does not
+  re-gate", prompts/scout_repair.md; the Codex seat in a fresh call as there): a separating intervention, a method contest, or `dropped`. This answer does not
   count as the candidate's repair after the gate.
 
 ### Step 1: Value gate
@@ -1037,8 +1037,10 @@ in its own right, apart from proof validity. In every component, analysis comes 
   evidence (an observation, a measurement or a paper the first round lacked).
   - Write `$B/pk_<author>/repair_N/candidate.md` (the `## K<n>` section) and `objections.md` (every gate reason so far,
     all rounds, both gates, quoted); `cp prompts/scout_repair.md $B/pk_<author>/repair_N/PROMPT.md`.
-  - Codex scout: `cxmr "$PWD/$B/pk_codex" "$PWD/$B/repair_N_codex.md" "$PWD/$B/repair_N_codex.jsonl" "$PWD/$B/<last
-    codex jsonl of that thread>" repair_N/PROMPT.md`; Claude scout: `clsr` on its thread with its last .json; a PI or
+  - Codex scout: a fresh `cxm "$PWD/$R" "$PWD/$B/repair_N_codex.md" "$PWD/$B/repair_N_codex.jsonl"` with
+    `R=$B/pk_codex_repair_N`: PROMPT.md, candidate.md and objections.md there instead, plus CHARTER.md, areas.md,
+    directives.md, frontier.md and the facts looked up since (two stages and an attack fill the scout's thread: its
+    resume is refused, and a fresh call costs the same). Claude scout: `clsr` on its thread with its last .json; a PI or
     methods.md candidate: a fresh `cls` on CHARTER.md, process/frontier.md and the repair_N folder. Sonnet / sol.
   - All candidates of a batch in parallel, in the same wake as the gate answers.
 - **Re-gate on the thread that judged it** (it holds the records and papers already read), not a fresh batch:
@@ -1350,7 +1352,7 @@ tracing each registered quantity, sign and operand order through the code to the
   prereg since that check, the new smoke lines, the issues the last check raised; "check each raised issue and every
   changed function; do not re-trace unchanged code"), copy the changed files into `$D/calls/launch_1/` and `cxlr
   "$PWD/$D/calls/launch_1" "$PWD/$D/launch_N.md" "$PWD/$D/calls/launch_N.jsonl" "$PWD/$D/calls/<last jsonl of this
-  thread>" recheck_N/PROMPT.md`. The resume functions refuse a thread whose last call read over 1.5M input tokens:
+  thread>" recheck_N/PROMPT.md`. The resume functions refuse a thread that has read over 1.5M input tokens in all (cached ones count):
   then a fresh `cxl` on a new packet (what changed, the open issues).
 - Before launching, read smoke.md's throughput lines (units/s, peak memory per lane, the full run's ETA on the given
   lanes): a lane far below its memory or compute, or an ETA beyond the prereg's expected time, gets a fix round
