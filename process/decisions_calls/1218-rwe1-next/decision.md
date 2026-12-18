@@ -1,0 +1,9 @@
+# Decision: the next step on the state cost after rwe1 became valid
+Options (order carries no meaning):
+A. Derivation only, no GPU: a bound or sufficient condition for the clamped order to survive the live recurrent codec. Changes: whether the clamped table may rerank plans without live replay. Cost: one author and one review call. Follow-up on rwe1.
+B. One small measurement of rwe1's open obligations on one or two generic 16K streams, on gs15 (about 1-3 GPU-h after code): capture the fp32 reference once; head-local clamped sweeps at the deployed per-token cadence and at a strided cadence; both gradients; Eq. 7 products; clean rival. Compare the orders of the locked 7 MB plans under these variants (no accuracy used), and live replay of a pilot pair plus one reserved plan. Changes: which open item decides, and whether C_w differs from Eq. 8 at all. Needs new capture code.
+C. B without the live arm: only the local sweeps. Changes: whether C_w orders the locked plans differently from Eq. 8 and the clean rival, before any live work.
+D. Score the archive now with clamped C_w under a frozen forecast, and go to new equal-byte plans if it passes. The shortest route to the acceptance test; live transfer stays untested.
+E. Stop C_w; return to the joint KV x state plan with Eq. 8 as the state cost (another deliverable: D1). No derived design of our own is ready for it.
+Please also answer: (i) are head-local clamped sweeps at per-token cadence over captured inputs a "stride-1 run" in the sense of the user's directive, and if unclear, which choice respects it; (ii) which live run, if any, follows the deployed write process without a stride-1 teacher-forced run (for example the normal vLLM decode path); (iii) the single result that should stop C_w.
+Portfolio: last first tests E-0144, E-0146, E-0147 (state), none on KV since E-0137; closed since the last strategy review: 1.

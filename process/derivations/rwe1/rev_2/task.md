@@ -1,0 +1,27 @@
+# rwe1 — benchmark-free state precision cost: sensitivity-weighted readout error accumulated over repeated quantized writes
+Source: user G-89 (2026-12-18: accuracy as the cost target is too benchmark-dependent; the cost is benchmark-free, accuracy the verdict); PI-Codex discussion, facts/codex_discussion_4.md and _5.md. Goal G-80 (state cost model better than GGA Eq. 8 / STEPQuant / GGA+PW). Advances: G-80 — theory.
+Framing source: codex process/consults/1218-2015/answer_5.md: "Specify read-before-write and PW propagation, the 2-, 3-, and 4-bit residual cases, and a cheaper shared-trace forecast."
+
+Target (agreed): C_w(b) = mean over a generic 16K stream, summed over layers, of (g_{l,t}^T delta_{l,t}(b))^2. delta = signed change from the fp32-state reference of the layer's gated, projected recurrent output, summed over heads before squaring; g = gradient of the generic-text next-token loss at that output on the fp32-state trajectory. Control: C(b), the same with ||delta||^2.
+
+Question: from the actual GGA+PW write path, with W4 and K3 KV fixed, what is C_w(b) as a function of the widths; which part does GGA Eq. 8 (snapshot residual squared x squared-gradient weight, summed over heads) leave out; and under which condition, checkable before any accuracy run, do the two order an equal-byte pair of plans differently?
+Settle, or show wrong:
+1. The exact propagation to delta: read-before-write order, PW queue timing, the forget gate and the gated readout.
+2. The expansion of the square: cross terms between writes at different times, between heads of a layer, and (dropped by the target) between layers. When are they negligible, when do they dominate?
+3. The write residual that depends on the incoming error: Q_b(u+e) - Q_b(u) - e. NOTE: earlier/csx1.md already defines this finite difference (its f_t) and its reviews ended in PARK: the E-0148 records do not identify it, and there were 0 lockable 7 MB disagreements. Do not rederive it. Say whether the new target C_w makes it identifiable or unnecessary, or whether the same obstacle returns; if it returns, derive the cost without it and say what is lost.
+4. A forecast of C_w cheaper than replaying every plan: inputs (shared fp32 trace, sparse codec probes), cost, error. If none, say so: C_w is then a measurement used to rerank plans, not a model.
+5. Size and sign: does the statement say which way Eq. 8 errs among plans near 7 MB (Eq. 8 sums 5.1-6.4, accuracy 28-56 %) and for D82 vs DG82 at 9 MB (Eq. 8 prefers D82; accuracy DG82)? A retrodiction; do not fit to accuracy.
+Two plausible answers and the action each warrants (neither or both may hold; say so):
+(a) the accumulated cross terms change the order of equal-byte plans in a pre-checkable case -> freeze the C_w forecast, test it on the archived 7 MB plans against 2K and 16K Eq. 8, clean-snapshot propagation and the long-memory width rule.
+(b) C_w equals Eq. 8 up to a common factor to leading order, or its difference is below what the archive can resolve -> keep Eq. 8 as the cost and drop this target.
+Known limits to keep in view: a local (first-order) sensitivity misses cross-layer and free-running feedback; STEPQuant Proposition 1 / Appendix A already derives the conditional recurrence (cite, do not claim).
+Not allowed: head groups in state costs, 2-bit-base costs, stride-1 runs, benchmark items in calibration, GGA's cost relabelled as ours.
+
+## Revision 2 (2026-12-18), the last round on this form of rwe1
+`reviewed.md` (revision 1) is VALID for a fixed schedule of cache events (`review.md`). Two things keep it from deciding anything; this revision is about them only. Keep what is proved, shorten it, and do not re-prove it.
+Source of this round: facts/codex_decision_review.md (own choice) and review.md, point 1.
+1. Event schedule. From the real codec source, facts/fq125.py, state what Q_b and the PureWrite queue do (i) at every step of the normal decode, (ii) at the end of a prefill, (iii) at each boundary when a 16K stream is fed through the cache in permitted chunks (stride 16-32, 128-token chunks). Quote function and line. Re-derive the injected error eta for the permitted schedule. Where the source does not settle it, say so and name the one check that would.
+2. Cadence. Give the relation between the cost under the permitted schedule and under the deployed per-token schedule: an explicit difference term, a condition under which both order two equal-bit plans alike, or a statement that no such relation holds. Network runs at stride 1 are not allowed. Whether a head-local sweep over captured inputs at per-token cadence is allowed has not been settled by the user: do not rest the design on it.
+3. Live transfer. Seek a condition, checkable on real plans, under which the clamped order of two plans survives the recursive codec, with threshold, scale and pivot changes included. Re-deriving the norm bound (11) is not useful. If no usable condition exists, show why, and design instead the smallest observation that decides the sign: plans, stream, events, same-plan control, frozen predictions of ours and of the clean signed propagation rival and Eq. 8.
+4. Say what decision this project would still make differently if STEPQuant's recurrence, GGA Eq. 8 and cak1 already existed. If none, the design is `none - reduces to <name>`.
+Outcomes: a usable condition or a deciding observation that respects the directives -> frozen forecast, then the minimal test (7.7 GPU-h left). Neither -> this form of rwe1 is PARKed. `none` is a valid answer.
