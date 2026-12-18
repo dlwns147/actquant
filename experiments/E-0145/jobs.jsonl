@@ -1,0 +1,12 @@
+{"exp": "E-0145", "event": "submit", "gpu": "gs15:0,4", "call": "p1", "at": "2026-12-18T01:42"}
+{"exp": "E-0145", "event": "submit", "gpu": "gs15:1,5", "call": "p1", "at": "2026-12-18T01:42"}
+{"exp": "E-0145", "event": "submit", "gpu": "gs15:2,6", "call": "p1", "at": "2026-12-18T01:42"}
+{"exp": "E-0145", "event": "submit", "gpu": "gs15:3,7", "call": "p1", "at": "2026-12-18T01:42"}
+{"run_id": "E-0145-s0_w0-8_r0", "gpu": 0, "rc": 0, "start": 1797558148, "end": 1797559012, "status": "done"}
+{"run_id": "E-0145-s1_w16-24_r0", "gpu": 6, "rc": 0, "start": 1797558148, "end": 1797559014, "status": "done"}
+{"run_id": "E-0145-s0_w24-32_r0", "gpu": 3, "rc": 0, "start": 1797558148, "end": 1797559015, "status": "done"}
+{"run_id": "E-0145-s1_w24-32_r0", "gpu": 7, "rc": 0, "start": 1797558148, "end": 1797559015, "status": "done"}
+{"run_id": "E-0145-s1_w8-16_r0", "gpu": 5, "rc": 0, "start": 1797558148, "end": 1797559017, "status": "done"}
+{"run_id": "E-0145-s0_w16-24_r0", "gpu": 2, "rc": 0, "start": 1797558148, "end": 1797559017, "status": "done"}
+{"run_id": "E-0145-s1_w0-8_r0", "gpu": 4, "rc": 0, "start": 1797558148, "end": 1797559017, "status": "done"}
+{"run_id": "E-0145-s0_w8-16_r0", "gpu": 1, "rc": 0, "start": 1797558148, "end": 1797559020, "status": "done"}
