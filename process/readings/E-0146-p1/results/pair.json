@@ -1,0 +1,40 @@
+{
+ "rule": "screened plan A = DP over clean-s0 Eq. 8 costs (E-0144), menu {2,3,4,6,8}, 7.00 MB budget 6,998,368 B, flagged heads (19,14),(19,15),(22,16),(22,17) restricted to >=4 bit; scan heads in (layer, head) order; i = first 2-bit head of A, j = first 4-bit head of A, neither flagged; exchange i 2->4 and j 4->2; screen = flagged units keep their screened widths in A and B",
+ "anchor_bits_hist": {
+  "2": 491,
+  "3": 67,
+  "4": 115,
+  "6": 77,
+  "8": 18
+ },
+ "bytes_A": 6998368,
+ "bytes_B": 6998368,
+ "ref_bytes": 6998368,
+ "A_vs_unscreened_clean_s0_heads_differ": 11,
+ "head_up_2to4": {
+  "flat": 1,
+  "layer": 0,
+  "head": 1,
+  "cost_by_width": {
+   "2": 1.4913672561756352e-07,
+   "4": 1.449781153397542e-08
+  }
+ },
+ "head_down_4to2": {
+  "flat": 0,
+  "layer": 0,
+  "head": 0,
+  "cost_by_width": {
+   "2": 9.208728842075289e-05,
+   "4": 5.360378139360478e-06
+  }
+ },
+ "eq8_cost_delta_B_minus_A": 8.659227136730883e-05,
+ "flagged_widths_in_A": {
+  "19,14": 4,
+  "19,15": 4,
+  "22,16": 4,
+  "22,17": 4
+ },
+ "heads_differ_A_B": 2
+}
