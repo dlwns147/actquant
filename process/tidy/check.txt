@@ -1,1 +1,1 @@
-Active still 3.4 KB (> 3 KB)
+ok: every entry kept, Active <= 3 KB

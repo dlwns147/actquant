@@ -1,0 +1,6 @@
+# Dispositions (batch 261217-2320-oMK7; state modeling, G-81; areas by Codex 1218-areas3)
+Decision: DEC-1218-ah (gates applied), DEC-1218-ai (K2 re-gate), DEC-1218-ak/al (E-0144, drr1), DEC-1218-am/an/ao/ap/aq (K2 note, k3b1, E-0145).
+- K1 (claude #2: Eq. 8 priced at the deployed K3 KV operating point, OP-Eq8) Codex REJECT strong / Claude PARK moderate (valuable; objections about the test) -> First test E-0144 p1: stopped at step 0, widths differ on 4.2% / 3.3% of heads -> C-0172 closed, G-0174; clean Eq. 8 stays.
+- K2 (codex #1: finite compressed-KV read response reranks state precision) value split -> re-gate: Codex PARK strong, Claude PARK moderate -> C-0174 PARK; note 1218-k3readwrite, derivation k3b1 (valid, not ready), deciding measurement E-0145 p1: M_K1 interval spans 0 (K3 code flips make the response ~100x first-order, heavy-tailed), p2 no clamp / identity data -> closed PARK for this exchange.
+- K3 (claude #1: decay-equivariant re-rounding with scale-move term) Codex REJECT strong (counterexample) / Claude REJECT moderate (valuable, math) -> Derivation drr1: review_1 gap, rev_1, review_2 `known` (decision content already in note_replayratio and E-0139 p4) -> C-0173 closed, explanation only.
+Follow-on: state scout batch 261218-0218-V35K from the K3 code-flip fact (DEC-1218-aq).

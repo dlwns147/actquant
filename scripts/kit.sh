@@ -252,8 +252,15 @@ if kind == "reading":
     f = f / "reading.md" if f and f.is_dir() else f
     if not f or not f.is_file() or f.stat().st_size == 0:
         refuse(f"Basis reading {ref} has no reading.md yet; {why}")
-    if f.stat().st_mtime < newest:
-        refuse(f"a probe result is newer than reading {ref}: read it first (one reading for every result since the last)")
+    if f.stat().st_mtime < newest:               # parallel readings (261218-0215): a later result read by its own reading is read
+        rd = f.parent.parent
+        unread = [r.stem for r in (D / "results" / "probes").glob("p*.md") if r.stat().st_mtime > f.stat().st_mtime
+                  and not any(g.stat().st_mtime >= r.stat().st_mtime and g.stat().st_size > 0
+                              for g in rd.glob(f"{D.name}-*/reading.md")
+                              if r.stem in re.split(r"[-_]", g.parent.name[len(D.name) + 1:]))]
+        if unread:
+            refuse(f"a probe result is newer than reading {ref} and has no reading of its own ({', '.join(sorted(unread))}): "
+                   "read it first (one reading for every result since the last)")
     if new:
         name = f.parent.name                     # the reading's folder: every reading file is reading.md (issue 261217-2319)
         twin = [o.name for o in others if o.stat().st_mtime >= next_since and re.search(

@@ -1,2 +1,7 @@
 - Areas (slice keys): recurrent state; gated deltanet; linear attention; kv cache quantization; error propagation
 - Topics (Codex own choice, 1218-next-axis): resume the STATE model first from the K3 code-flip fact: derive the conditions under which: 53 papers, newest 2026-12, 40 searches -> scouts/261218-0218-V35K/literature.md
+searches +3, refs 7, papers 2 -> map 478 rows
+searches +2, refs 2, papers 1 -> map 479 rows
+searches +5, refs 7, papers 3 -> map 479 rows
+searches +2, refs 3, papers 0 -> map 479 rows
+ended 02:24: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261218-0218-V35K

@@ -1,3 +1,5 @@
 WARN: no '- Families:' line in scouts/261218-0218-V35K/areas.md: a method batch first lists up to three standard recipe families with their measured rows (PROCESS.md 'Standard families first')
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin. Close stdin to start the turn.
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin. Close stdin to start the turn.
