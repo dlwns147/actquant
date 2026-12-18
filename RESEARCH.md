@@ -4,8 +4,8 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 
 ## Now
 - Reply owed: none (E-0143 result goes in the next reply with the reading).
-- Running: Codex reading E-0145-p1 (~20 min). GPUs idle by D-138.
-- Next: reading -> C-0174 PARK recorded (native K3 code-flip response ~100x linear Eq. 8, heavy tails; E-0145); state line has no live candidate -> KV model (C-0170 K1 KV derivation) + state re-ask (new fact: K3 code-flip cost) per reading.
+- Running: E-0145 p2 (records-only clamp/identity check, CPU, pid 2150157, ~20 min); decision review 1218-next-axis (Codex, ~10 min). GPUs idle by D-138.
+- Next: p2 absent -> C-0174 PARK closed for this exchange; decision review -> start the next line (my pick: both in parallel: C-0170 KV derivation + state re-ask scout on the K3 code-flip fact).
 - 16K gradient (G-83): measured (E-0138 C -18.75), closed as a rule; E-0138 p4: 2K vs 4K reverses few exchanges (3/164, ~0.2% of 4-8 bit pairs, near ties) -> reading: next = derivation of clean-path vs codec-path gap -> into srp1.
 - E-0140 p1: backward-free state prices RETIRED (JSD +7e-3 vs 2K backward, z 8.5).
 - Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB head +3.7±1.2; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
