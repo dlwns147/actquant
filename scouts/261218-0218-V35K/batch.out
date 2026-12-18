@@ -1,0 +1,2 @@
+- Areas (slice keys): recurrent state; gated deltanet; linear attention; kv cache quantization; error propagation
+- Topics (Codex own choice, 1218-next-axis): resume the STATE model first from the K3 code-flip fact: derive the conditions under which: 53 papers, newest 2026-12, 40 searches -> scouts/261218-0218-V35K/literature.md

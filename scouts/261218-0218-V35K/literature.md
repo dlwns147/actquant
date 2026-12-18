@@ -1,0 +1,273 @@
+# Literature map: - Areas (slice keys): recurrent state; gated deltanet; linear attention; kv cache quantization; error propagation
+- Topics (Codex own choice, 1218-next-axis): resume the STATE model first from the K3 code-flip fact: derive the conditions under which
+
+53 papers (newest 2026-12); showing 40. Ids listed here need not be searched again.
+
+- arXiv:2612.04275 (2026-12) Who Should Share a Scale? Correction-Aware Token Regrouping for Multimodal KV Cache Quantization
+  - result: Regrouping changes reconstruction and correction | evidence: Matched-bit benchmark comparisons
+  - assumption: Cached key tokens share block scales
+  - endpoint: Multimodal generation
+  - open: Reconstruction and corrected attention quality can disagree
+- arXiv:2612.02307 (2026-12) Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual
+  - result: 7.21x state compression, -0.04 RULER
+  - assumption: fixed shared basis
+  - endpoint: RULER, LongBench
+  - open: long outputs
+  - contradicts: arXiv:2610.29545와 실측 메모리 동률 비교는 없다. 직접 대조인 표 1에서는 더 많은 상태 비트를 쓴 PACE-4가 4B의 두 점수에서 앞섰다.
+- arXiv:2612.07603 (2026-12) Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving
+  - result: 표 1에서 Qwen3.5-9B MATH-500 zero-shot의 FP32 기준은 67.5%. StateTier는 −0.6 ±0.9%p, BF16 실행 상태는 −11.1 ±1.2%p. 모든 요청이 체크포인트에서 재개되는 조건에서 StateTier는 +0.2 ±0.8%p. 온라인 Qwen3.5-9B에서 최선의 정확 SGLang no-buffer 대비 1.2–1.3배 처리량.
+  - assumption: 토큰별 실행 상태 FP32, 휴면 체크포인트 INT8, 상태와 KV가 탄력적 풀 공유. 표 수치는 v1에서 확인.
+  - endpoint: 500문항 쌍별 정확도 차이와 표준오차, 온라인 처리량 배수.
+  - open: 실행 상태의 요청당 크기는 FP32 한 슬롯. 활성 상태의 저비트 절감, 체크포인트 압축과 KV 배분을 고정 W4에서 결합한 장문 생성 결과 미확인.
+  - contradicts: 같은 논문 표 1에서 체크포인트 1회 반올림과 매 토큰 상태 반올림의 정확도 효과가 다름. 2611.12127의 BF16 실행 상태 저하와 방향이 일치.
+- arXiv:2612.01267 (2026-12) How Do Recurrent and Attention Layers Divide Labor in Hybrid Language Models?
+  - result: 표 6의 4B에서 Bilateral Ruiz는 약 8.27비트/원소로 고정 입력 macro top-1 일치율 98.78%, 동일 저장량의 행별 INT8은 95.32%였다. 표 7의 Po2 Dual-Slab은 약 6.27비트/원소에서 AIME 위치 일치율 54.59%, STEPQuant 6-bit+pivots는 약 6.40비트/원소에서 49.07%였다.
+  - assumption: §5.1 및 부록 C.2. 행·열 스케일로 상태의 전체 랭크를 보존한다. 비교표의 상태 저장량을 Dense FP32 기준 비트/원소로 환산했다.
+  - endpoint: 표 6은 W=64 고정 입력 토큰 일치율, 표 7은 W=4에서 256스텝 자유 생성의 FP32 토큰 위치 일치율.
+  - open: 256스텝 결과에 최종 문제 정답률과 장문 생성의 공동 KV·상태 피크 메모리 비교는 확인되지 않았다.
+  - contradicts: 표 6의 동일 평가에서 SinkState SVD와 SEED보다 상태의 약한 성분을 잘 보존했고, 표 7에서 저자 구현 STEPQuant보다 토큰 일치율이 높았다. 원 논문의 전체 서빙 성능에 대한 반증은 아니다.
+- arXiv:2612.12939 (2026-12) Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention
+  - result: Corrected Fisher with 2K calibration matches 32K-window Fisher on GDN-1.3B retrieval and beats DRRQR with recovery fine-tuning; 2.03x decode speed at 30% kept (A100, batch 256); an adapted correction reduces calibration-window bias in state quantization
+  - assumption: a truncation model of the share of temporal contributions inside the window; intra-head channel ranking kept
+  - endpoint: retrieval on GDN-1.3B and Qwen3.5-2B
+  - open: costs are priced at a clean reference with no other quantized components (no KV-noise operating point); quantization hurts more than the truncation model predicts
+  - contradicts: arXiv:2602.04852의 균일 DRRQR에 대한 retrieval 반례. 원 논문의 perplexity 결과는 별도 조건.
+- arXiv:2612.04321 (2026-12) Unwrite: Deleting Records from Linear Attention Memory without Replay
+  - result: 세 순환 모델에서 삭제 후 답변이 재생 방식과 일치했고, 한 하이브리드에서는 attention 마스킹만 적용했을 때보다 기록의 효과를 더 많이 제거했다. Gated DeltaNet 1.3B의 삭제는 약 1.4 ms였다.
+  - assumption: 기록을 읽지 않은 반사실 상태를 이어 가면 이후 토큰에 남는 간접 영향까지 포착할 수 있다.
+  - endpoint: 기록 삭제 후 응답과 삭제 지연.
+  - open: 자연 생성 풀이에서 같은 중간 결과가 KV와 순환 상태 사이에서 대체 가능한지, 삭제의 장출력 정답률 효과가 얼마인지는 열린 문제다.
+- arXiv:2612.17776 (2026-12) Premix: Towards Optimal Caching for Hybrid LLM Serving
+  - result: 평가 그림 10에서 평균 처리량은 SGLang, vLLM, Marconi 대비 각각 7.1×, 2.8×, 3.3×였다. P99 TTFT 개선은 각각 3.5×, 2.2×, 2.3×였다. 단일 replica에서는 vLLM 대비 처리량이 1.3–2.0×였다.
+  - assumption: RadixGraph가 KV와 recurrent checkpoint의 재사용 의존성과 재계산 비용을 함께 표현한다. B200에서 Qwen3.8-27B, GLM-5.3-Flash, Muse Spark Open과 에이전트 트레이스 3개를 평가한다.
+  - endpoint: 완료 요청의 입력 토큰/s, TTFT s 및 비율. 바이트는 공유 캐시 퇴출의 비용에 들어간다.
+  - open: 관측 이득에는 계층 배치, prefetch, 스케줄링 및 routing이 포함된다. 활성 시퀀스의 recurrent state 정밀도 및 장출력 정답률은 비교하지 않았다.
+  - contradicts: arXiv:2411.19379의 Marconi보다 높은 처리량을 보고했다. 이 트레이스의 SLO 근처에서는 Marconi의 usable hit rate가 vLLM보다 1.4–8.3%p 낮았다.
+- arXiv:2612.22274 (2026-12) Tight VC-Dimension Bounds for Delta Linear Attention
+  - result: 정리 1.1에서 VCdim = Θ(W L log₂(2+T/L)). 하한 상수로 2⁻²²를 제시한다. §1의 비교에서 hard-attention Transformer의 기존 상한 O(W L log(TW))과 로그 인자가 다르다.
+  - assumption: W는 학습 파라미터 수, L은 깊이, T는 길이. Affine projection/gate와 residual, 마지막 위치의 이진 affine readout을 사용한다. 정규화와 FFN은 모형에서 제외된다.
+  - endpoint: Shatter할 수 있는 입력 시퀀스 수의 이론적 경계.
+  - open: 저정밀 상태에서 몇 개의 연상을 보존하는지 또는 반올림 오차가 어떻게 전파되는지는 정리의 범위 밖이다.
+- arXiv:2611.10096 (2026-11) Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems
+  - result: 45.83 vs PM-KVQ 45.79 at 2 b
+  - assumption: recent window represents future
+  - endpoint: avg accuracy %
+  - open: future-block error
+  - contradicts: The mean favors CoMixKV over TurboQuant in this setting. The task-wise reversal on GPQA limits any claim of per-task dominance.
+- arXiv:2611.01909 (2026-11) Who Asks, Who Answers: Linear Attention Builds the Query in Hybrid Language Models
+  - result: Final-position Address output transplantation redirected Qwen3.5-9B retrieval in 97–99% across prompt formats. Transplanting the relevant recurrent state redirected 99% in the reported state experiment.
+  - assumption: Linear-attention blocks construct the address used by a later softmax reader.
+  - endpoint: Dictionary retrieval, reader attention and answer changes under activation and state interventions.
+  - open: Magnitude under actual state codecs, equal-byte KV choices and long-output reasoning.
+  - contradicts: Qualifies an attention-only interpretation of split-prefill. Attention can store the answer while a recurrent block constructs the query that selects it. The two interventions are compatible.
+- arXiv:2611.36893 (2026-11) WEAVE: Compressing State Changes Along Native Evolution in Linear Attention LLMs
+  - result: §4.1–4.2 표 1에서 Kimi-Linear-48B SWE-bench Verified는 native 28.66, WEAVE 27.98, INT4 15.12였다. checkpoint 압축은 WEAVE 4.12×, INT4 3.26×였다. Qwen3.5-35B-A3B에서는 4.26× 압축에서 AIME2026 53.33점이 유지됐다.
+  - assumption: native recurrence로 이전 anchor의 전개를 계산하고 차이를 스케치·저랭크 인자로 저장한다. vLLM에서 복원한 상태로 이어서 생성한 뒤 다시 체크포인트를 만드는 조건이다. BF16 실행, RTX PRO 6000 두 장, TP2.
+  - endpoint: 과제별 점수와 복구 가능한 체크포인트의 물리 bytes 비율. 온라인 trace의 KV+state 캐시 풀은 GPU당 46.27 GiB였다.
+  - open: 동시성 16에서 코덱의 TTFT 비용이 2.6–3.4%였다. dense SVD는 인코딩 비용과 표현 품질의 오프라인 기준이다. 활성 상태를 매 토큰 저랭크 형식으로 유지한 결과는 확인되지 않았다.
+  - contradicts: 같은 체크포인트 경계에서 per-column INT4보다 더 큰 압축과 높은 SWE 점수를 함께 보고했다. PrefixChain의 압축률과는 분모·워크로드를 맞춘 비교가 없다.
+- arXiv:2611.14246 (2026-11) SinkState: On-the-Fly SVD of Recurrent States for Efficient Hybrid LLM Serving
+  - result: §5.2 그림 8에서 디코드 기하평균 1.25배, 최대 1.58배. 피크 상태 메모리는 FP32 기준 0.38–0.63배로 원래 상태 원소당 약 12.2–20.2비트에 해당한다. 24개 모델-과제 쌍의 정확도 변화는 −1.6~+2.6%p.
+  - assumption: §4–5. FP32 상태를 적응 저랭크 인자로 유지하고 CPU에서 비동기 SVD 정리. RTX PRO 6000 한 장과 PCIe 5.0 호스트에서 네 GDN/Mamba-2 모델을 평가했다.
+  - endpoint: 피크 GPU 상태 메모리, 종단 디코드 속도, 여섯 벤치마크 점수.
+  - open: §5.2–5.3. 소배치 이득이 작고 Qwen-80B의 피크 메모리 절감이 가장 작았다. 비교 저비트 코덱을 동일 비용으로 맞춘 결과는 미확인.
+  - contradicts: LeapQuant는 주기적 양자화, SinkState는 저랭크 상태 유지로 상태 트래픽을 줄인다. HybridGDN-FLA 표 6의 자체 비교에서는 SVD가 보존하지 못한 약한 성분에서 토큰 일치율이 떨어졌다.
+- arXiv:2605.22791v2 (2026-11) Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention
+  - result: At 1.3B parameters and 100B training tokens, separate channel-wise erase and write gates gave the strongest overall result among the recurrent variants tested.
+  - assumption: Training can exploit independent control over the two parts of a memory edit.
+  - endpoint: Language modeling, commonsense and retrieval after training.
+  - open: No isolated erase-versus-write rounding intervention on the pretrained Qwen3.5 model was verified.
+- arXiv:2611.31228 (2026-11) Language Models Steer on Injected Uncertainty Tokens, but Fail to Self-Monitor In Situ
+  - result: Across four models, injected doubt improved correction by 3.7–22.5 points on mistakes and reduced solve rates by up to 22.8 points on valid steps.
+  - assumption: A format-matched confidence intervention can separate detecting an error from acting on doubt.
+  - endpoint: Downstream correction and collateral loss of correct solutions across 27,568 counterfactual continuations at identified failure points, with valid-step controls.
+  - open: Does quantization change the balance of these effects enough to determine the winner at fixed memory?
+- arXiv:2611.26153 (2026-11) GDNShift: Live Migration and Joint State Scheduling for Gated DeltaNet Inference
+  - result: 순수 GDN 120개 구성에서 compact log가 배경 스냅샷 대비 평균 정확 인계 시간을 790.8 ms에서 149.5 ms로 줄였다.
+  - assumption: 동일 가중치 복제본에서 기저 상태와 순서가 보존된 업데이트를 사용한다.
+  - endpoint: 복제본 간 상태 재현과 인계 지연.
+  - open: 같은 요청에서 활성 KV 바이트를 체크포인트에 써서 장문 정답률이 개선되는 조건.
+- arXiv:2611.07552 (2026-11) SPARE: State-Aware Recurrent Memory Compression for Efficient Hybrid Language Models
+  - result: 표 1의 OLMo Hybrid 7B에서 원래 상태 원소당 8비트 상당의 동일 용량으로 SPARE-H 61.55%, SPARE-U 60.02%, DRRQR 45.71%. Dense FP32는 60.10%. 피크 디코드는 각각 Dense의 1.431배, 1.532배, 1.561배.
+  - assumption: v3 §3–4.1. BF16 가중치와 FP32 상태 인자, 오프라인 상태 PCA 및 이질적 랭크 배분. OLMo GDN과 Granite Mamba-2에 적용했다.
+  - endpoint: 여섯 검색 과제의 평균 Contains Accuracy와 요청당 상태 저장량. 그림 2 처리량은 128토큰 프리픽스와 64스텝 생성.
+  - open: §4.2. 과제별 민감도가 다르고 이질적 랭크는 균일 랭크보다 피크 처리량이 낮았다. 8–16K 추론 출력은 미확인.
+  - contradicts: DRRQR 대비 같은 상태 용량에서 평균 검색 정확도가 높았고 피크 처리량은 낮았다.
+- arXiv:2611.32969 (2026-11) Eliciting the Recall Capacity of Linear Attention
+  - result: §4.2 그림 3–5. 어휘 8,192개에서 LA와 DeltaNet의 성공 회상 수는 상태 원소 수 S의 약 S/32였다. 전용 학습을 받은 단층 DeltaNet은 16K 시퀀스의 4,096쌍 중 3,442쌍(84.0%), LA는 3,018쌍(73.7%)을 회상했다. 일반 LM 학습 후반 20%에 검색을 강화한 실험에서는 학습량과 상태 크기를 유지하면서 장거리 AR-hit loss 격차를 줄였다.
+  - assumption: 합성 MQAR는 삽입 전용이며 수치는 전용 학습 후의 결과다. §5 teacher-forced 복사에서는 복사 구간의 쓰기·삭제·감쇠를 끈다.
+  - endpoint: 회상한 연상 수와 정확도(%), 자연 텍스트에서의 장거리 AR-hit loss.
+  - open: §4.2–5에서 좁고 비대칭인 일부 배치의 스케일링 이탈을 보고한다. 수정 이력, 저비트 저장, 실제 긴 생성에서의 회상 용량은 미확인이다.
+  - contradicts: arXiv:2612.13272의 양의 마진 수정 용량 경계와 양립한다. 학습된 회상 격차 전부를 명목 상태 크기로 설명하는 해석에 반대되는 증거다.
+- arXiv:2611.32063 (2026-11) Integral DeltaNet: Improved Linear Attention with Adaptive Memory Integration
+  - result: 방법 절과 표 2–3. 빠른 delta 상태와 그 가중 이력을 저장하는 integral 상태를 함께 학습한다. 1.3B, 학습 100B 토큰에서 6개 검색 과제 평균은 Integral KDA 37.3% 대 KDA 35.4%, Integral GDN-2 34.5% 대 GDN-2 32.3%, Transformer++ 45.6%였다. Integral KDA의 SQuAD는 39.5%로 KDA의 41.1%보다 낮았다.
+  - assumption: 340M/1.3B 모델을 처음부터 학습하고 비교한다. 1.3B RULER는 각 길이·과제당 500개 예시를 썼다. Integral 변형은 두 recurrent state를 유지한다.
+  - endpoint: 검색 정확도(%), 4K 학습 문맥 밖의 perplexity.
+  - open: 추가 상태를 포함한 동등 상태 비트에서의 품질 비교와 기존 Qwen 체크포인트에서의 post-training 적용은 확인되지 않았다.
+- arXiv:2610.15629 (2026-10) The Price of Precision: A Calibrated Cost Model for Mixed-Precision LLM Serving
+  - result: The calibrated latency model has 6.73% prefill and 8.33% decode mean absolute percentage error across three platforms. Appendix H measures cache distortion separately on four text slices per length.
+  - assumption: Equation 12 proposes estimating cache cost with reference weights. The authors identify joint quality prediction as unvalidated.
+  - endpoint: Held-out serving latency. The separate cache diagnostic measures top-256 KL contributions over the final 64 positions.
+  - open: Whether a reference-weight cache ranking preserves downstream task ordering.
+- arXiv:2608.30310 (2026-10) Tail-Replay: Escaping the Curse of Linear Attention in Prefix Caching for Hybrid LLMs
+  - result: On Qwen3.5-4B, 5% prefix replay retained 98.9% of full-prefill LongBench and 99.9% of RULER scores.
+  - assumption: Reuse exact attention KV for a matched prefix and rebuild GDN state from the suffix.
+  - endpoint: Long-input benchmark scores and time to first token.
+  - open: Live-state refresh with compressed KV, equal packed peak memory and 16K sampled output.
+- arXiv:2610.18642 (2026-10) MultiAlloc: Budget-Aware Precision Allocation for KV Cache Quantization
+  - result: 46.35 vs 44.95 PM-KVQ at 423 MB
+  - assumption: additive gradient-weighted L1
+  - endpoint: avg accuracy %
+  - open: surrogate not predictive
+- arXiv:2610.08553 (2026-10) DeltaTTT: Layerwise Optimization for Nonlinear Recurrent Memory
+  - result: §5.2 표 3에서 LaCT 계열 DeltaTTT의 단일 needle 평균 50.47%, parallel LaCT 37.87%, serial LaCT 28.25%였다. 다른 backbone에서 multi-needle 평균은 DeltaTTT 7.35%, Gated DeltaNet 7.10%, full attention 26.05%였다.
+  - assumption: §4에서 2층 비선형 메모리의 각 층에 local target을 주고 상태 의존 delta update를 적용한다. 비교는 약 0.5B 모델과 92.5B 학습 토큰 규모다.
+  - endpoint: 단일·다중 needle 정확도 %, 학습 loss. 표 1의 32K 단일 needle 평균은 serial 11.13%, parallel 30.87%였다.
+  - open: §8에서 DeltaNet보다 느리고 메모리를 더 쓰며, 1× 폭의 2층 메모리만 평가했다고 명시한다. 실측 메모리 일치 시 순위는 확인되지 않았다.
+  - contradicts: LaCT의 같은 SwishGLU 설정에서 serial 업데이트의 이점이 성립하지 않았다. 층별 local target을 적용한 DeltaTTT가 parallel 기준을 넘었다.
+- arXiv:2611.34985 (2026-10) Interference-Aware DeltaNet for Streaming Data
+  - result: §§2–3 식 4–6, §4 표 1. Delta 쓰기의 과거 key 간섭 항은 현재 key와 과거 key의 내적에 비례한다. IA-DeltaNet은 오류 측정 주소와 쓰기 방향을 분리한다. Qwen3.5-4B에서 마지막 2개 프레임을 보여주는 조건의 TempCompass/NExT-QA는 65.4/71.1%, Gated DeltaNet은 58.6/67.5%였다. MVBench에서 IA-DeltaNet과 DeltaNet은 55.2%로 같았다.
+  - assumption: 단위 key를 쓰는 유도와 과거 key 기하를 추정하는 비디오 streaming 설정. arXiv의 제출일은 식별자와 달리 10월 28일로 표시된다.
+  - endpoint: 과거 key 응답의 변화와 비디오 QA 정확도(%).
+  - open: 표 1의 메모리 비용은 O(1) 분류이며 실측 동일 비트 비교는 미확인이다. 저정밀 상태와 긴 텍스트 생성에서의 효과도 미확인이다.
+  - contradicts: arXiv:2612.13272의 결과와 양립한다. 쓰기 방향 분리는 비디오 QA를 개선했고, 고정 양의 마진에서의 반복 수정 용량은 별도 조건이다.
+- arXiv:2609.38166 (2026-09) LeapQuant: Efficient Linear Attention with Accurate Recurrent State Quantization
+  - result: 84.4 at 6 b vs best baseline 60.1
+  - assumption: windowed update with FP buffer
+  - endpoint: avg accuracy %
+  - open: no STEP/GGA comparison seen
+  - contradicts: 같은 명목 비트에서 매 토큰 재양자화 비교군보다 높음. 보상 버퍼까지 동일한 메모리로 맞춘 우위는 미확인.
+- arXiv:2609.04434 (2026-09) What Attention Recalls and Recurrence Controls in Hybrid Language Models
+  - result: 표 1의 Qwen3.5-4B에서 리스트 인덱싱은 전체 100%, KV-only 98%, recurrent-only 0%였다. 응답 언어 준수는 각각 97%, 1%, 70%였다. KV와 recurrent state를 다른 prefix에서 가져온 교차 이식에서 값과 응답 언어가 모두 맞은 비율은 두 모델에서 99% 이상이었다.
+  - assumption: split-prefill 후 한 메모리만 보존하거나 서로 다른 donor의 메모리를 결합한다. Qwen3.5-4B와 Falcon-H1-3B, 세 seed로 평가한다.
+  - endpoint: 정확 회상·언어·페르소나 준수 정확도 %, 계층적 bootstrap 95% CI.
+  - open: §Limitations의 개입은 생성에 대한 기능적 기여를 측정한다. 저정밀 상태의 장출력 정답률 및 같은 바이트 상한에서의 trade-off는 확인되지 않았다.
+  - contradicts: KV-only에서 exact recall이 보존된다는 이유로 recurrent state를 제거해도 생성 행동이 보존된다는 해석에 표 1이 반례를 제공한다.
+- arXiv:2609.04098 (2026-09) Why Gated DeltaNet Survives 4-Bit Quantization: NVFP4 W4A4 for the Recurrent Half of a Hybrid 27B LLM
+  - result: 85.10 vs BF16 85.62
+  - assumption: one model, one format
+  - endpoint: 5-task average
+  - open: 128K+
+  - contradicts: arXiv:2611.38968 (§4.2 √n 누적), arXiv:2611.12127 (bf16 상태의 길이 증가)
+- arXiv:2604.11501v2 (2026-09) Attention-Weighted Value Projection for KV-Cache Compression
+  - result: The revision proves the exact optimal rank-r value projection at fixed attention and reports zero new model evaluations. It corrects the earlier cache-storage comparison.
+  - assumption: Attention weights stay fixed during value projection.
+  - endpoint: Squared reconstruction error of attention outputs for a specified rank.
+  - open: Equal-storage activation-level quantization versus projection, and downstream effects when compressed keys alter attention.
+  - contradicts: arXiv:2604.11501v1, specifically its equal-cache-storage interpretation
+- arXiv:2609.34049 (2026-09) Thinking Outside the Box: Retention and Transmission of Information in Sliding-Window KV Inference
+  - result: At offset +2, after the code’s own KV entry became inaccessible, Llama-8B recovered it on 82% of trials, Mistral-7B on 97%, and Qwen-3B on 47%. Chance was 25%.
+  - assumption: Rolling cached states and recomputation of the same final text window differ in access to earlier context during prefill.
+  - endpoint: Four-choice code accuracy, 100 trials per model and offset, 512-token window.
+  - open: Which retained passage carries a particular answer and whether restoring it repairs a naturally occurring low-bit error.
+- arXiv:2609.38121 (2026-09) WUSH-KV: KV Cache Quantization with Data-Adaptive Transforms
+  - result: Qwen3-8B at 2-bit KV, RULER-NIAH overall: BF16 91.48, WUSH-KV 78.77, OSCAR 71.74; at 128K WUSH-KV 57.26, OSCAR 25.69. MRCR overall: BF16 25.31, WUSH-KV 9.55, OSCAR 6.79.
+  - assumption: Dense key transform applied online after RoPE; OSCAR clipping ratios reused
+  - endpoint: RULER-NIAH and MRCR to 128K
+  - open: Cause of the length-dependent loss; some original OSCAR scores not reproduced
+  - contradicts: arXiv:2608.28911 read as a length-independent cliff
+- arXiv:2609.33093 (2026-09) How Linear Attention Remembers
+  - result: §4 그림 6–8. Qwen3.5-4B에서 세 회상 조건의 전체 donor margin 효과 중 조회 직전 recurrent/local 교체는 0.2–3.6%, full-attention KV 교체는 96–100%를 복원했다. 순수 GLA/GDN-340M에서는 길이 고정 후 연상 수를 1→16으로 늘리면 회상이 약 30–40%p 하락했다. 4개 연상을 고정하고 거리를 128→1,024토큰으로 늘렸을 때 하락폭은 더 작았다.
+  - assumption: 동결된 base 체크포인트와 통제된 연상 회상 과제. Pure/hybrid 340M은 별도 학습된 근사 대조군이며 Qwen의 clean 성능이 우연 수준인 사전 지정 조건 두 개는 제외했다.
+  - endpoint: 정규화된 정답 logit margin 복원률(%)과 회상 정확도(%p).
+  - open: §4와 Limitations의 교체는 조회 직전에 적용된다. 앞선 recurrent 계산이 KV 내용이나 query 형성을 매개하는 효과와 자유 생성에서의 효과는 이 개입으로 식별되지 않는다.
+  - contradicts: 하이브리드의 exact recall을 recurrent state가 주로 담당한다는 해석에 반례를 제시한다. arXiv:2609.04434는 응답 언어와 페르소나에서 recurrence의 역할을 추가로 확인한다.
+- arXiv:2609.27470 (2026-09) DeltaS: Reading the Gated Linear Attention State for KV Cache Eviction in Streaming Video
+  - result: §3 및 표 1에서 Qwen3.5-9B의 층당 8,192 KV 토큰 조건에서 5개 비디오 과제 평균은 DeltaS 56.1%, StreamMem 53.8%, query-aware ReKV 57.4%, unbounded Full KV 61.5%였다.
+  - assumption: 동결 GDN/KDA의 청크별 정규화 상태 변화량으로 질의 전에 KV를 제거한다. recurrent state는 계속 갱신하며 유지한다.
+  - endpoint: 장문 비디오 QA 정확도 %, 층당 KV 토큰 수. Qwen3.5-9B의 recurrent state 48 MiB와 전체 attention KV 증가량 32 KiB/token을 별도로 명시한다.
+  - open: 8K Qwen3.5-9B에서 ReKV가 1.3%p 앞선다. 질의 의존성이 다르며, 상태도 동시에 압축하거나 텍스트 장출력을 평가한 결과는 확인되지 않았다.
+  - contradicts: 같은 query-agnostic 8K 설정에서 StreamMem을 앞섰다. 질의를 이용하는 ReKV까지 일률적으로 앞서지는 않았다.
+- arXiv:2608.28911 (2026-08) SemKV: Semantic Mixed-Precision KV Cache Quantization Guided by the Quality Cliff
+  - result: Llama-3.1-8B is indistinguishable from FP16 down to 2.322 bits/value and collapses at 2.0; 6.0x storage with no detectable loss (n=900, 3 seeds), 7.9x with TurboQuant-MSE; above the cliff the eight importance indicators tie
+  - assumption: Uniform affine on a fractional-bit grid
+  - endpoint: Long-context task quality, Llama-3.1-8B, Mistral-7B
+  - open: No length dependence of the cliff; no mechanism
+  - contradicts: NeurIPS2026-LCFM-173781 (bit-independent length cliff)
+- arXiv:2608.12149 (2026-08) Massive Activations in Hybrid Linear Attention Large Language Models: Pre-Attention Spikes and Inter-Spike Plateaus
+  - result: A reference-conditioned intervention that connected spikes into plateaus improved mean real-world retrieval accuracy by 1.1–12.6% relative across the reported settings.
+  - assumption: A reference activation supplies the intervention. Controlled GDN-hybrid pretraining covers scales up to 1.3B.
+  - endpoint: Per-benchmark cloze retrieval accuracy on inputs truncated to 2,048 tokens.
+  - open: Whether low-bit early weights damage this activation pattern, and whether restoring it recovers the identity of a specific record.
+- arXiv:2505.18610v2 (2026-07) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: The revised paper reports up to 8% higher reasoning benchmark performance at matched memory across experiments on 7B–70B models. The full method combines progressive quantization, block allocation and positional calibration.
+  - assumption: Short calibration contexts undersample low-frequency rotary channels, and errors can accumulate during long decoding.
+  - endpoint: Reasoning benchmark performance at a fixed cache memory budget.
+  - open: The full-method gain does not quantify the value of common-origin shifts for selecting a joint allocation.
+- ACL:2026.findings-acl.1314 (2026-07) Quantize What Counts: More for Keys, Less for Values
+  - result: On Llama-3.1-8B, one-shot GSM8K accuracy was 75.2% for K4V2 and 54.7% for K2V4. With key-only rotation, CoQA F1 was 77.93 and 78.10 respectively.
+  - assumption: The larger key norms and quantization-error advantage derived under the paper’s assumptions motivate prioritizing keys for downstream accuracy.
+  - endpoint: GSM8K answer accuracy and CoQA F1 for whole-model cache configurations. The two reported comparisons use different quantization setups.
+  - open: Whether the small QA reversal is reproducible and attributable to preserving the selected record’s content.
+- arXiv:2606.09864 (2026-06) Alignment Collapse Under KV Cache Quantization: Diagnosis and Mitigation
+  - result: The November revision reports 15.2% lost refusals on Mistral-7B at 1.03× perplexity. A 20-prompt diagnostic predicted the mitigation direction on nine primary models and one held-out model.
+  - assumption: Calibration prompts expose the activation channels carrying the refusal decision.
+  - endpoint: Refusal behavior across 1,894 prompts and eleven instruction-tuned models, with recovery measured after mitigation.
+  - open: Whether a similarly identifiable decision subspace transfers across retrieval, classification, generation and reranking remains unresolved.
+- arXiv:2606.06034 (2026-06) When Good Enough Is Optimal: Multiplication-Only Matrix Inversion Approximation for Quantized Gated DeltaNet
+  - result: On 4B, standard Flash Linear Attention at full precision scored 8.89 WikiText-2 perplexity and 74.77% RealWorldQA. Under W4A16 these became 9.66 and 73.33%. Substituting the proposed inverse at W4A16 yielded 9.67 and 72.81%.
+  - assumption: W4A16 language decoder, W8A16 visual decoder, thinking disabled. The intervention changes the chunkwise triangular inverse. The floating-point 2B comparison gave 11.07 perplexity for both kernels.
+  - endpoint: Validation perplexity and task accuracy, Tables 2–3. The quantized table includes 0.8B and 4B.
+  - open: The quantized table provides no 2B weight result and no persistent-state or KV-byte sweep. The kernel comparison cannot isolate upstream key rounding.
+  - contradicts: Table 3 qualifies the prose claim about RealWorldQA. The proposed inverse improves 0.8B from 56.08% to 60.39%, but the 4B result moves from 73.33% to 72.81% against the same W4A16 FLA control.
+- arXiv:2605.06675 (2026-05) RateQuant: Optimal Mixed-Precision KV Cache Quantization via Rate-Distortion Theory
+  - result: KIVI 2.5 b PPL 49.32 to 14.86
+  - assumption: exponential distortion, separable
+  - endpoint: PPL, accuracy
+  - open: dynamic allocation
+  - contradicts: 해당 설정에서 균일·층별 배분을 앞선다. 생성 길이에 따라 KV 정밀도를 낮추는 정책과의 장문 실측 메모리 동등 비교는 확인되지 않았다.
+- arXiv:2606.07560 (2026-05) Function-Vector Heads Are Two Populations: Writers and Cancellers in In-Context Learning
+  - result: Across two synthetic rule families and three Pythia sizes, ablating heads that suppress the rule-correct label increased held-out accuracy by 2.4–6.8 percentage points in all six settings. Permuting source values while keeping attention fixed removed 52–83% of the most suppressive head’s negative attribution.
+  - assumption: The demonstration-defined rule and correct binary label are known. Candidate heads are selected by sensitivity to demonstration labels and tested on held-out prompts.
+  - endpoint: Change in correct-label accuracy and signed logit attribution. Head identification and causal verification require intervention passes. No per-configuration screening time was verified.
+  - open: Heads that suppressed the correct label on one rule task could support the correct answer on antonyms. The paper does not identify the driver of a TREC or Banking77 class error.
+  - contradicts: Qualifies a magnitude-only reading of function-vector heads. Two heads with large label effects can push the decision in opposite directions.
+- arXiv:2605.17757 (2026-05) OSCAR: Offline Spectral Covariance-Aware Rotation for 2-bit KV Cache Quantization
+  - result: five-task mean at 2.28 b: Qwen3-8B 69.42 vs BF16 70.84, QuaRot-INT2 10.14; README preview Qwen3.5-4B GPQA 74.75 vs 75.25
+  - assumption: one offline query covariance replaces position-dependent ones
+  - endpoint: reasoning / coding accuracy at a 32K cap; RULER-NIAH to 128K
+  - open: query drift; hybrid mechanism; RULER-NIAH 128K 39.5 vs 81.0 on Qwen3-4B-Thinking
+  - contradicts: arXiv:2611.38968; arXiv:2606.03458 on cause
+
+## Searches already made
+
+- After the December 9 refresh, hybrid Gated DeltaNet live KV and recurrent-state allocation, and streaming KV quantization -> The results cover reusable prefix caches and streaming KV coding. Neither evaluation resolves cap-matched live KV × state precision allocation.
+- Gated DeltaNet state contraction, live versus resting precision, and recurrent-to-attention key assembly -> StateTier supplies an exact-live-state control. The key-assembly probes motivate a write-time intervention. DAMP supports stable offline protection but leaves the directed state-to-KV comparison open.
+- Gated DeltaNet buffered writes, recurrent checkpoint reconstruction, and adaptive state rank -> These methods rule out novelty claims for periodic state writes, low-rank buffering or request-adaptive state rank alone. They motivate fixed-split controls for the joint contest.
+- hybrid linear attention joint KV cache and recurrent state quantization memory allocation long generation 2026 -> no per-request or length-adaptive joint allocation; static memory-type split only
+- progressive KV cache quantization reasoning uniform low-bit vs progressive equal memory -> no ablation separating the 2-bit floor from the early-precision schedule; no eviction-at-3-bit arm
+- Gated DeltaNet hybrid KV compression recurrent state per-request adaptive budget serving 2026 -> per-request adaptivity on state rank only (Plane) or KV only (MetaKV); none joint
+- Gated DeltaNet state compression Plane weak channels future read observability Qwen3.5 after December 9 2026 -> The search found no newer state-codec result that resolved equal-byte accuracy through 16K generated tokens on the target model.
+- hybrid linear attention model KV cache eviction long reasoning decode Qwen3.5 Gated DeltaNet 2026 -> No eviction study on Qwen3.5-4B under a byte cap that covers both KV and quantized state; GateSight has no random arm and no equal-byte quantization arm
+- evicted tokens absorbed into linear attention memory sparse caching hybrid KV compression 2026 -> Compensation memory for evicted tokens not tested on hybrids, where GDN layers may already carry the content; no long-generation endpoint
+- GateSight github code release hybrid KV eviction Gated DeltaNet scorer -> no GateSight code located; PAGE reports random eviction collapsing on synthetic 4K needle (Qwen2.5-1.5B), a counterpoint to Random Attention outside reasoning
+- Post-2026-12-09 hybrid KV and recurrent state precision allocation on fixed-weight Gated DeltaNet -> Live, same-budget precision allocation with weights fixed.
+- Gated DeltaNet chunk-prefill versus per-token writeback, periodic rounding, and lost sub-grid updates -> The papers measure or repair cadence-dependent state distortion. They leave open certification of an equal-memory exchange against live KV.
+- after:2026-12-09 Gated DeltaNet recurrent quantization hybrid state KV mixed precision joint allocation GGA PW December 2026 error covariance softmax cross Hessian -> Local Affine isolates a key-codec failure. The forum report uses eviction and a 4K test. Both leave the equal-peak exchange with the eligible state and KV codecs open.
+- site:arxiv.org/abs after:2026-12-09 before:2026-12-17 Gated DeltaNet state quantization attention hybrid compression Qwen -> The indexed hits concern GDN-2 erase stability and a structural state codec. The eligible joint allocation comparison remains open.
+- arxiv after:2026-12-09 quantized state linear attention Qwen hybrid sensitivity reasoning decoding "state" cache allocation -> LoopDelta and QwenKeep are post-refresh. The edit-erasure paper predates the refresh and supplies a mechanism for the exchange question. It leaves the price of preserving the earlier answer in a live hybrid KV cache open.
+- 2026-12-18 | 2612.02307 recurrent state quantization SPARE Gated DeltaNet low rank compression -> 공유 value basis+adaptive residual과 고정 key projection의 동일 모델·동일 state 예산 비교는 미확인.
+- 2026-12-18 | recurrent state compression quantization Gated DeltaNet December 2026, through 2026-12-18 -> 검색에서 12월 8일 이후 더 가까운 논문은 확인되지 않았다. 색인 지연 가능성이 있다.
+- 2026-12-18 | low rank recurrent states linear attention Nazari Rusch state compression basis Sun -> perplexity, retrieval, head 제거의 결과는 각각 해당 endpoint에 한정된다.
+- recurrent state quantization Gated DeltaNet pure write GGA+PW arxiv Qwen3.5 -> 과거 상태의 라운딩 주기와 최근 쓰기의 병합 지연, 작은 갱신의 소실 및 역전
+- linear attention recurrent state quantization LRB BDR decay weighted allocation Qwen arxiv -> 확률적 라운딩의 포맷 의존성과 과제별 유효 비트 하한
+- arXiv recurrent state quantization Gated DeltaNet Qwen3.5 long reasoning 2026 state GGA PW -> 고정 W4에서 실측 메모리를 맞춘 자기수정 전이 비교는 확인하지 못함.
+- 2612.13272 §6 → Gated DeltaNet-2; 원문 Table 1, perplexity, retrieval -> 분리 게이트의 일반 다회 수정 용량은 미해결.
+- site:arxiv.org hybrid recurrent state cache compression eviction after:2026-12-10 before:2026-12-19 Qwen DeltaNet; linear attention recurrent state pruning low rank December 2026 -> 활성 KV의 고정 풀과 prefix 격리 실험을 확인했다. 장출력에서 활성 상태와 KV를 함께 줄인 비교는 확인되지 않았다.
+- 2026 arxiv test time memory delta rule Titans TTT memory finite recurrent linear attention retention memory overhead; 2612.20740 -> 사전학습 모델의 추가 학습과 처음부터 학습한 recurrent 모델에서 fast-weight의 기여가 다르다. 동일한 실측 상태 메모리에서의 순위는 확인되지 않았다.
+- 2026 arxiv recurrent state linear attention quantifying effective state size low rank memory interference forget delta rule limitations; DeltaS recurrent state KV eviction -> 정확 회상, 응답 언어·페르소나, 비디오 QA에 대한 근거가 있다. 4K–16K 자연 생성의 최종 정답률로 이어지는 비교는 확인되지 않았다.
+- linear attention gated delta rule associative memory capacity interference arxiv 2026 December DeltaNet -> 함수 클래스의 VC 차원, 고정 마진에서의 수정 용량, 비디오 QA, 입력 검색은 각각 다른 종점이다.
+- Lindqvist Orvieto 2026 delta associative memory capacity keys area linear attention Lindqvist Orvieto -> 전용 학습으로 얻은 삽입 후 회상 용량이 오래된 후보가 남는 수정 조건에서도 유지되는지는 입증되지 않았다.
+- linear attention recurrent memory capacity interference delta rule arxiv 2026 rank state compression -> 4K 입력과 짧은 출력에서의 저장량·품질 비교와 조회 직전의 회상 개입이 있다. 긴 자유 생성에서의 공동 KV·상태 압축 효과는 미확인이다.
+- PACE Haller periodically quantizing recurrent state Gated DeltaNet arxiv 2026 -> PACE의 주기적 저장과 STEPQuant의 민감도 기반 배치를 같은 백본과 실측 피크 메모리에서 비교한 장문 생성 결과는 확인되지 않았다.
+- December 2026 recurrent state quantization Gated DeltaNet after December 9 Plane recurrent state quantization 2612 Mamba -> Matched long-output comparison with a packed state quantizer
+- mixed precision KV cache quantization allocation MultiAlloc HqeKV sensitivity Hessian 2026 -> Common runtime peak and long-output protocol
+- quantization of recurrent state Mamba linear attention error propagation bit allocation -> no validated accuracy model
+- December 2026 hybrid linear attention state quantization GDN mixed precision -> 2-3 b state
+- linear attention state low-rank / entropy coding / VQ December -> no entropy-coded state found
+- Gated DeltaNet recurrent state quantization, observability, Fisher, periodic buffers, and adaptive scales after 2026-12-17 or 2026-12-18 -> No relevant paper dated after the frontier refresh surfaced. The closest new-to-this-question evidence is the December 16 weight-only revision, which leaves state-only commitment failure open.
+- Gated DeltaNet precision ranking with fixed quantized KV, state-to-KV mediation, and the mature KIVI cache -> HybridQuant leaves layer allocation open. Cache swaps establish a write-mediated path for prefix information. The papers do not resolve whether mature KV representation alone reverses a state-width exchange during reasoning.
+- deadband limit cycle fixed-point rounding recurrent state linear attention gated delta quantization -> no paper applies fixed-point IIR deadband / idempotent re-rounding theory to delta-rule state caches
+- recurrent state quantization hybrid model December 2026 arXiv Gated DeltaNet low-bit state write -> nothing newer than the 2026-12-18 frontier that changes rows 2-3 or 7-8
+- recurrent state cache rounding idempotent requantization error does not accumulate grid crossings linear attention SSM -> no source models non-accumulation / idempotence under buffered writes
+- hybrid model KV cache quantization noise masks recurrent state error interaction non-additive sensitivity operating point -> no test of whether KV codec noise masks state-error observability
