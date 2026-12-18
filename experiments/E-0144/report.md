@@ -38,3 +38,4 @@ Details (Korean), width histograms, resources, cleanup: `results/probes/p1.md`.
 
 ## Calls
 - 2026-12-18 p1 (Sonnet): wrote `code/`, `results/`, `jobs.jsonl`, `report.md`; no file changed outside `experiments/E-0144/`. About 0.9 GPU-h. One 16-request accuracy smoke of the existing P52DB7 plan ran before the stop was known (environment check, not used in the decision).
+- 2026-12-19 p2 (Sonnet, CPU): K3-priced Eq. 8 on the 21 locked plans: Spearman K3 - clean +0.045 [+0.005, +0.109] on s0, -0.005 [-0.021, +0.006] on s1 -> mixed, unresolved, no variant (clean s0 reproduces 0.638). Details `results/probes/p2.md`.
