@@ -7,8 +7,8 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 - Method in use: state = DP over GGA's 2K Eq. 8 costs, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3 (KIVI g128 family). No cost model of our own adopted.
 - Math target: state - a state precision cost that captures finite-horizon error growth on the codec path (exponential growth seen at 2 and 3 bit, E-0148); open step: separate carry feedback from exogenous accumulation (csx1 blocker) / a 4-bit path (stc1 blocker). KV (kvl1) - a long-generation K/V exchange cost whose sign/rank differs from KVTuner and full-gradient rivals in a pre-decidable case; open step: the reversal condition in a minimal g128 case.
 - Reply owed: none.
-- Running: kvl1 review_1 (fresh Claude; rev_1 status `derive`).
-- Next: kvl1 review (validity and forecast readiness apart; design line) -> table; a locked reversal condition -> exchange set + frozen predictions of both models + measurement (~1.2 GPU-h, 8 docs; E-0149 pilot: odd-layer K4V2 worse than K3V3 +2.28e-3 JSD, one doc).
+- Running: decision review 1218-kv-after-kvl1 (kvl1 known = cak1 cost on a narrower slice; options: stop KV line / frozen-forecast predictive test of cak1 C + published rivals on E-0149 plans / direct D1 contest). PI choice: predictive test.
+- Next: review -> decide; if predictive test: freeze all models' forecasts for the two E-0149 plans before computing, then 15 exchanges on one calibration document.
 - Ruled out: stride 1 (G-51 user), 2-bit-base costs (G-57 user), head groups in state costs (G-62 user), gradient costs as OUR method (DEC-1217-d), KV-first while state open (G-81, until 1218-stc1-next).
 - Portfolio: last first tests: E-0144 OP-Eq8 (state, retired C-0172), E-0146 (state, retired C-0177), E-0147 (state, closed C-0176); KV: none since E-0137. Facts: fp32 vs 7 MB state +29.9 pt (E-0142); one width exchange moves outputs (TV 0.06) not quality (+-0.0005, E-0147); K3 KV makes state errors ~100x first-order (E-0145).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d. To raise with the user: CHARTER Component structure draft.
