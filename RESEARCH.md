@@ -4,7 +4,7 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 
 ## Now
 - Reply owed: none (E-0143 result goes in the next reply with the reading).
-- Running: derivation k3b1 (C-0174 K2: common-metric bridge + bound of native K3 finite correction on L1 h25 / L12 h6 2<->3 exchange; Codex author, ~40 min) -> fresh Claude proof review. GPUs idle by D-138.
+- Running: k3b1 proof review_1 (fresh Claude, ~20 min; author: bound < gaps -> close C-0174, concrete late-favoring evidence -> probe, loose bound only -> keep PARK). GPUs idle by D-138.
 - Next: k3b1 bound < gaps (0.0021/0.0028) -> close C-0174, state line empty -> KV model (C-0170 K1 KV derivation) + state re-ask; correction can exceed -> C-0174 probe (32 dev prefixes, <= 8 GPU-h).
 - 16K gradient (G-83): measured (E-0138 C -18.75), closed as a rule; E-0138 p4: 2K vs 4K reverses few exchanges (3/164, ~0.2% of 4-8 bit pairs, near ties) -> reading: next = derivation of clean-path vs codec-path gap -> into srp1.
 - E-0140 p1: backward-free state prices RETIRED (JSD +7e-3 vs 2K backward, z 8.5).
