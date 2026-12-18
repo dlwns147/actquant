@@ -1,5 +1,13 @@
 # Findings digests (newest first)
 
+## 2026-12-19 00:4x
+Where the project stands: the goal of a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. The best result is still the solver: an exact knapsack over GGA's own scores beats its allocation rule at 7-9 MB (+3.7 +- 1.2 points at 9.09 MB, development items). What is missing is a model that chooses differently from the published score, between plans of equal size, and is right.
+
+- What makes one 7 MB allocation less accurate than another? Reaching the output-length cap. In 312 of 319 plan pairs at least 80 % of the accuracy gap is capped answers; finished answers are about 95 % right under good and bad plans alike. Of that gap, 48 % [32, 62] comes from capped answers that had already stated the right result. This describes the texts; it is not shown to be the cause. [E-0153 p4, p5]
+- Does weighting the actual readout error by its gradient along real decoding rank plans better than the published score? Unresolved: rank correlation with accuracy 0.68 against 0.64, difference +0.04 [-0.07, +0.13], on 21 plans. Without the gradient weight it falls to 0.48. Nine of the twelve large misorderings are shared by both scores. Removing the two dominant token positions leaves ten of them wrong. Single run; the accuracy of one stream had been read once before the scores were frozen. [E-0154 p1, p2]
+- Three models imported from other fields were judged. Lost recall information (communications) reduces to the weighted readout error already in use. Spread of error between layers as an epidemic was dropped: on fixed text there is no threshold. The risk of a wrong stop / continue decision (signal detection) is mathematically correct but a special case of an earlier result of ours, and is parked. [irl1, cst1, batch GKfT]
+Next: three repaired candidates from a wider search (updates lost to rounding at each step; late state writes that change earlier keys through a shared scale; a stored value error that repeats at every read) are with two independent judges.
+
 ## 2026-12-18 20:3x
 Where the project stands: the goal of a state cost model better than the published one (GGA's squared-gradient score) is not met, and no theory-design-test cycle is complete. The best result is still the solver: an exact knapsack over GGA's own scores beats its allocation rule at 7-9 MB (+3.7 +- 1.2 points at 9.09 MB, development items). What is missing is a quantity worth predicting: the one used so far does not follow accuracy.
 

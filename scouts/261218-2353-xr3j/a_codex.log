@@ -1,0 +1,7 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+Codex call failed (no result block): /login2-data/leesangjun/SJ/actquant/rloop/scouts/261218-2353-xr3j/attack_by_codex.md: ## K1
+
+Cause. State-dependent scale feedback can satisfy every WIN clause without an eight-write merge knee. Suppose a transient outlier widens a layer’s quantizer scale. The wider cell lowers the c

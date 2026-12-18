@@ -177,7 +177,7 @@
 - C-0175 · hypothesized · D1 state model (G-81) · 
 - C-0176 · hypothesized · D1 state model (G-81) · 
 - C-0177 · hypothesized · D1 state model (G-81) · 
-- C-0178 · hypothesized · D1 state model (G-81, G-90) · 
+- C-0178 · parked · D1 state model (G-81, G-90) · 
 - C-0179 · parked · D1 state model (G-81, G-90) · 
 - G-0001 · graveyard · The historical audit counts approximately 70 reweightings. In the Nov 25 Qwen3 screen, J .781, TV and flip .750, KL .688 and excess CE .625… · revive_if: a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…
 - G-0002 · graveyard · Matched length selected the better config on 65% of 20 significant long-context pairs, versus 60% for 4K government prose. Gate required 75… · revive_if: a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…

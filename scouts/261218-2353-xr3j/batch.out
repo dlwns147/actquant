@@ -1,0 +1,6 @@
+recurrent state; gated deltanet; kv cache quantization; error propagation; causal mediation; dynamical systems: 55 papers, newest 2026-12, 40 searches -> scouts/261218-2353-xr3j/literature.md
+searches +3, refs 12, papers 4 -> map 482 rows
+searches +3, refs 9, papers 3 -> map 482 rows
+searches +7, refs 6, papers 3 -> map 484 rows
+searches +2, refs 3, papers 1 -> map 484 rows
+ended 00:00: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261218-2353-xr3j
