@@ -30,6 +30,7 @@ facts here; research state stays in the other files. -->
 - Download: inside aqrl_main (`docker exec aqrl_main ...`) to /SSD/huggingface (D-051); HF_TOKEN from the container env, never printed
 - Session opened at: /NAS/SJ/actquant/rloop (clone of branch rloop-records), inside aqrl_main (the CIFS /NAS is
   writable only as root, i.e. from the container; the host user eco_user cannot write it)
+- STALE below (user 12-18): the PI worked on gs15 in /SSD/actquant/rloop (= /SSD/actquant_rloop/work/rloop), see the gs15-nas block; checked 12-18 21:5x from Slurm: its HEAD 8ac302b7 is in origin, only kit.json (`wake` false) differs; search_tf5 there is pushed.
 - Project root: /NAS/SJ/actquant/rloop; code: /NAS/SJ/actquant/search_tf5 (branch search-tf5). NOTE: gs15's /NAS
   (//141.223.181.75/storage, 99% full, 1.6 TB free) is NOT the cluster's /login2-data/leesangjun/SJ: the two sync only
   through git (rloop-records, search-tf5); /NAS/SJ/actquant already holds other, older folders — never overwrite them.
