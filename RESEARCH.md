@@ -4,11 +4,11 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH dev: 9.09 MB +3.7+-1.2; 7 MB group +16..+19), credited to the allocator. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1) (DEC-1219-e).
-- Plan: G-80: 1219-0246-G_80 (agreed by referee, DEC-1219-h), S2 ended tbr1 `known` -> replan; was S1 scout -> S2 derivation -> S3 contest (<= 64 GPU-h) -> S4 budgets; scouts 1/1, derivations 1/1, 0 GPU-h. Last result E-0155 p2: whole-plan replay 0.715 vs Eq. 8 0.638, undecided; K3 off gives nearly the same order. Missing link: from error on forced tokens to free-running accuracy.
+- Plan: G-80: 1219-0445-G_80 (agreed by referee, DEC-1219-l), step S1 of S1 scout (finite scale feedback; later-write conversion after the readout norm) -> S2 derivation -> S3 contest with the published baselines first (<= 64 GPU-h) -> S4 budgets; scouts 1/1, derivations 0/1, 0 GPU-h. Last result tbr1 `known` (DEC-1219-j). Missing link: a finite-error price per head that chooses a different plan from Eq. 8, PACE and C_w.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Running: referee (Codex astra) on the two plans of G-80, 1219-0445-G_80 (started 04:4x; DEC-1219-k). No GPU run.
-- Next: referee's plan -> `plan.py agree 1219-0445-G_80 referee`, then its first step; its `ask:` (may the scale check use a shared prefix with later tokens fixed) goes to the user only if the plan keeps it. K1 of qphJ kept with its reopen condition (dispositions.md). KV: no test ready.
+- Running: scout batch scouts/261219-0458-IP4E (two blind scouts, two stages, started 05:0x). No GPU run.
+- Next: batch ends -> candidates, one pre-gate attack and answer, both value gates; a distinct measurable mechanism with a feasible exchange -> S2 derivation; none -> replan. P69HG7 width file on record. KV: no test ready.
 - Reply owed: none.
 - Closed 12-19: lup1, fpt1, ops1 (known), tbr1 (known), E-0144 p2 (Eq. 8 at K3: 0.683 / 0.660 on two draws, unresolved), E-0154 (C_w 0.681, unresolved). 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).

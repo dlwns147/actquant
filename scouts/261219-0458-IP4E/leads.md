@@ -1,0 +1,4 @@
+## L1
+Fixed-point filter theory (bias of rounding, swamping) with a scale-invariant readout. Source: batch 261219-0301-qphJ K1 and its two gates. The old-state / new-write balance changes when an error is parallel to the state; the readout norm hides it until later writes arrive. What per-head price follows for the direction error after k writes, as a function of width, decay and write size, and when does it reduce to the live readout error C_w?
+## L2
+Switching systems and limit cycles of quantized recursions (max-min scale taken from the state that was just rounded). Source: first observation line (a 2-bit head thousands of times its fp32 norm). Does a width-dependent threshold separate heads whose rounded norm stays bounded from heads that grow, and is it computable from the captured gates and writes without the norm bounds that stb1 found too loose?
