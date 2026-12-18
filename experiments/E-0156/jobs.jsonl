@@ -194,3 +194,5 @@
 {"run_id": "E-0156-main-g3", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
 {"run_id": "E-0156-main-g4", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
 {"run_id": "E-0156-main-g7", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
+{"run_id": "E-0156-calib1", "event": "end", "status": "done", "rc": 0, "t": 1797628007, "by": "PI 12-19 08:5x correction: gs15 log ends EXIT 0; the earlier 'failed' line is wrong (missing rc read as failure)"}
+{"run_id": "E-0156-calib2", "event": "end", "status": "done", "rc": 0, "t": 1797630107, "by": "PI 12-19 08:5x correction: gs15 log ends EXIT 0; the earlier 'failed' line is wrong (missing rc read as failure)"}
