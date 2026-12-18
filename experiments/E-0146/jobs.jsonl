@@ -1,0 +1,6 @@
+{"run_id": "E-0146-soloA1", "where": "gs15", "gpus": 1, "gpu_ids": [0], "log": "/SSD/actquant_rloop/E-0146/logs/soloA1.log", "status": "running", "start": 1797563980}
+{"run_id": "E-0146-soloA2", "where": "gs15", "gpus": 1, "gpu_ids": [1], "log": "/SSD/actquant_rloop/E-0146/logs/soloA2.log", "status": "running", "start": 1797563980}
+{"run_id": "E-0146-fullA", "where": "gs15", "gpus": 1, "gpu_ids": [2], "log": "/SSD/actquant_rloop/E-0146/logs/fullA.log", "status": "running", "start": 1797563980}
+{"run_id": "E-0146-soloA1", "event": "eta", "eta": "2026-12-18T04:50"}
+{"run_id": "E-0146-soloA2", "event": "eta", "eta": "2026-12-18T04:50"}
+{"run_id": "E-0146-fullA", "event": "eta", "eta": "2026-12-18T04:50"}

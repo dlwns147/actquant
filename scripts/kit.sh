@@ -254,7 +254,9 @@ if kind == "reading":
         refuse(f"Basis reading {ref} has no reading.md yet; {why}")
     if f.stat().st_mtime < newest:               # parallel readings (261218-0215): a later result read by its own reading is read
         rd = f.parent.parent
+        pend = lambda r: re.search(r"\bpending\b", (r.read_text(errors="replace").splitlines() or [""])[0], re.I)
         unread = [r.stem for r in (D / "results" / "probes").glob("p*.md") if r.stat().st_mtime > f.stat().st_mtime
+                  and not pend(r)                # a running probe's placeholder is no result yet (261218-0227)
                   and not any(g.stat().st_mtime >= r.stat().st_mtime and g.stat().st_size > 0
                               for g in rd.glob(f"{D.name}-*/reading.md")
                               if r.stem in re.split(r"[-_]", g.parent.name[len(D.name) + 1:]))]
