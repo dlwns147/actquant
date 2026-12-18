@@ -1,7 +1,7 @@
 # Consult: the user asked a question whose answer sets a direction
 
-The user asked the PI a question (`question.md`, verbatim, with the facts it rests on). The answer would set a
-direction, a cause, a criterion, a design or a plan. Give your own answer; the PI writes its own without seeing yours
+The user asked the PI a question (`question.md`, verbatim, with the facts it rests on). The answer is a
+cause, a criterion or a judgement; a question that changes the next steps goes to a plan instead. Give your own answer; the PI writes its own without seeing yours
 and then compares the two with the user. Read-only; no code runs; your final message is the answer. Files here:
 `question.md`, `CHARTER.md` (goal and the user's questions), `directives.md` (the user's standing instructions), and
 the result files the question names. When this call resumes your earlier consult, only `new_<n>/` is new: build on

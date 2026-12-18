@@ -13,7 +13,8 @@
 # files every searches block with literature.py add (searches / refs / map.jsonl), marks a failed seat <seat>.FAILED
 # and a seat with no gap <seat>.EMPTY. It stops (exit 5) when the last two batches on the same areas adopted nothing and
 # $B/areas.md has no `- New fact:` line; the dispositions of the last two go to stage 2 (scripts/candidates.py --prior).
-# It stops (exit 6) when $B/areas.md names no `- Direction:` decision review with an answer (not for CODEX_ONLY).
+# It stops (exit 6) when $B/areas.md names no `- Plan step: <plan id> S<k>` of an agreed plan, or the plan's scout cap is
+# spent (scripts/plan.py check; not for CODEX_ONLY).
 # It stops (exit 7, not for CODEX_ONLY) when the last batch has candidates but no dispositions.md (apply it first), or
 # ended under 3 h ago and $B/areas.md has no `- Why now:` line (12-18: eight small batches in one day, ~1 adoption each).
 set -u
@@ -49,14 +50,9 @@ if [ "${n:-0}" -lt 5 ]; then
   exit 3
 fi
 [ "${n:-0}" -lt 10 ] && echo "WARN: only $n papers in the slice (< 10): consider a literature reader first" >> "$B/roles.txt"
-# the areas were chosen with Codex: `- Direction: process/decisions_calls/<id>` names its answer (12-17, user: the PI
-# chose areas alone; 54 batches, 1 decision review). A CODEX_ONLY co-proposal batch has the user's or the PI's own scope.
+# the areas come from the plan both models agreed (user 12-17, 12-19). A CODEX_ONLY co-proposal batch has the user's scope.
 if [ -z "${CODEX_ONLY:-}" ]; then
-  d=$(sed -n 's/^[[:space:]]*-[[:space:]]*Direction:[[:space:]]*\([^[:space:]]*\).*/\1/p' "$B/areas.md" 2>/dev/null | head -1)
-  if [ -z "$d" ] || [ ! -s "$d/review.md" ]; then
-    echo "STOP (direction first): $B/areas.md needs '- Direction: process/decisions_calls/<id>' whose review.md holds Codex's own choice of areas (PROCESS.md 'Decision review')" | tee "$B/batch.done"
-    exit 6
-  fi
+  why=$(python3 scripts/plan.py check scout "$B/areas.md" 2>&1 >/dev/null) || { echo "STOP (plan first): $B/areas.md: $why" | tee "$B/batch.done"; exit 6; }
 fi
 if [ ! -s "$B/observations.md" ]; then
   cp process/observations.md "$B/observations.md"

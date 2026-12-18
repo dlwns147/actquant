@@ -74,6 +74,7 @@ def cleanup_script() -> str:
     return ""
 
 
+PLAN_SINCE = 1797620400.0            # 2026-12-19 04:00 KST: every start names its plan step (kit.sh PLAN_SINCE)
 GENERAL_SINCE = "2026-12-17"   # rows and digests dated before this commit are not checked (not retroactive)
 GENERAL = re.compile(r"\b(does not|doesn't|do not|cannot|can't|never) (change|reorder|affect|matter|help|depend|work|"
                      r"improve|move)\b|\bno (effect|influence|role)\b|\bsuffices?\b|\bis sufficient\b|"
@@ -111,8 +112,8 @@ def unscoped_general() -> list:
 
 def consult(hours: float = 24) -> str:
     """Where Codex took part in the choices of the last <hours> (12-17, user: the PI chose most next steps alone; 375
-    probes, 1 decision review in three days): probe results, readings, later probe briefs by their Basis line, decision
-    reviews, batches with a Direction line, user-request co-proposals. Counts files; decides nothing."""
+    probes, 1 decision review in three days): probe results, readings, later probe briefs by their Basis line, agreed
+    plans, starts with a Plan step line, user-request co-proposals. Counts files; decides nothing."""
     cut = time.time() - hours * 3600
     new = lambda fs: [f for f in fs if f.stat().st_mtime >= cut]
     rules = max(cut, RULES_SINCE)          # briefs and decision rows count only from when their rules held
@@ -124,10 +125,14 @@ def consult(hours: float = 24) -> str:
         m = re.search(r"^\W*Basis:\s*(reading|committed|review|retry)\b", b.read_text(errors="replace"), re.M)
         kinds[m.group(1) if m else "none"] += 1
     reads = new(Path("process/readings").glob("*/reading.md"))
-    reviews = new(Path("process/decisions_calls").glob("*/review.md"))
+    plans = new(Path("process/plans").glob("*/plan.md"))
+    step = lambda f: f.exists() and re.search(r"(?m)^\W*Plan step:\s*\S", f.read_text(errors="replace"))
     batches = [d for d in Path("scouts").glob("*") if d.is_dir() and d.stat().st_mtime >= cut and "-req-" not in d.name]
-    directed = [d for d in batches if re.search(r"(?m)^\s*-\s*Direction:", (d / "areas.md").read_text(errors="replace")
-                                               if (d / "areas.md").exists() else "")]
+    planned = max(cut, PLAN_SINCE)          # starts under the plan rule: probe briefs (not retries), derivations, batches
+    starts = [f for g in ("experiments/E-*/calls/exec_p*.PROMPT.md", "process/derivations/*/task.md", "scouts/*/areas.md")
+              for f in Path(".").glob(g) if f.stat().st_mtime >= planned and "-req-" not in f.parent.name
+              and not re.search(r"(?m)^\W*Basis:\s*retry\b", f.read_text(errors="replace"))]
+    unplanned = [str(f) for f in starts if not step(f)]
     req = [d for d in Path("scouts").glob("*-req-*") if d.is_dir() and d.stat().st_mtime >= cut]
     alone = kinds["none"]
     consults = new(Path("process/consults").glob("*/answer.md"))
@@ -147,11 +152,12 @@ def consult(hours: float = 24) -> str:
     nocodex = [str(r.get("id", "?")) for r in rows if not any(k in r for k in ("codex", "codex_review"))]
     return (f"probe results {len(res)}; Codex readings {len(reads)}; later probe briefs {len(briefs)} by basis: reading "
             f"{kinds['reading']}, committed {kinds['committed']}, review {kinds['review']}, retry {kinds['retry']}, none "
-            f"{alone}\ndecision reviews {len(reviews)}; scout batches {len(batches)}, with a Direction {len(directed)}; "
+            f"{alone}\nplans agreed {len(plans)}; starts since the plan rule {len(starts)}, without a plan step {len(unplanned)}; scout batches {len(batches)}; "
             f"user-request co-proposals {len(req)}; question consults {len(consults)}; decisions.jsonl rows since {day}: "
             f"{len(rows)}, with no codex source {len(nocodex)}"
             + (f"\nPI ALONE: {alone} probe briefs name no basis" if alone else "")
-            + (f"\nPI ALONE: decisions {', '.join(nocodex[:8])} name no codex source (PROCESS.md 'Decision review')"
+            + (f"\nPI ALONE: starts without a plan step: {', '.join(unplanned[:6])}" if unplanned else "")
+            + (f"\nPI ALONE: decisions {', '.join(nocodex[:8])} name no codex source (PROCESS.md 'Joint plan')"
                if nocodex else ""))
 
 
@@ -198,8 +204,9 @@ def main() -> int:
         print(f"=== UNSCOPED GENERAL ({len(ug)}): add `drv-n` or `scope: ...`, or write 'measured on ... only' "
               "(PROCESS.md 'General statements') ===")
         print("\n".join(ug[:MAXL]))
-    print("=== Codex in the choices, last 24 h (PROCESS.md 'Result reading', 'Decision review') ===")
+    print("=== Codex in the choices, last 24 h (PROCESS.md 'Result reading', 'Joint plan') ===")
     print(consult())
+    run("plans (plan.py show)", [py, str(HERE / "plan.py"), "show"], 60)
     print("=== RESEARCH.md Now and Queue ===")
     print(section("RESEARCH.md", ("Now", "Queue")))
     return 0

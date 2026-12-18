@@ -64,9 +64,12 @@ bg() { local o=$1 n=$2 h=$3 pid; shift 3; mkdir -p process/helpers
 # framing_check <packet>: a derivation author call (packet = process/derivations/<id>, its task.md written after
 # FRAMING_SINCE) needs `Framing source: codex <file>: "<quote>"` or `Framing source: blind <file>` in task.md, the file
 # present (PROCESS.md "Framing is not the PI's alone"; issue 261218-1105-subset-4f7c). Other packets pass.
+# Written after PLAN_SINCE it also needs `Plan step: <plan id> S<k>` (scripts/plan.py check; PROCESS.md "Joint plan").
 FRAMING_SINCE=${FRAMING_SINCE:-"2026-12-18 21:30 +0900"}
-framing_check() { python3 - "$1" "$FRAMING_SINCE" <<'PYEOF'
-import re, sys
+PLAN_SINCE=${PLAN_SINCE:-"2026-12-19 04:00 +0900"}
+PLANPY="${PLANPY:-$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/plan.py}"
+framing_check() { python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" <<'PYEOF'
+import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
 P = Path(sys.argv[1])
@@ -76,8 +79,8 @@ if P.parent.name != "derivations" or P.parent.parent.name != "process" or not T.
 if T.stat().st_mtime < datetime.strptime(sys.argv[2], "%Y-%m-%d %H:%M %z").timestamp():
     sys.exit(0)
 m = re.search(r'^\W*Framing source:\s*(codex|blind)\s+(\S+?):?(\s+"[^"]{10,}"|\s*$)', T.read_text(errors="replace"), re.M)
-why = ('add to task.md \'Framing source: codex <file>: "<the question as Codex posed it, verbatim>"\' or '
-       '\'Framing source: blind <P>/framing/framing.md\' (a blind framing call first: PROCESS.md "Framing is not the PI\'s alone")')
+why = ('add to task.md \'Framing source: codex <file>: "<the question as Codex posed it, verbatim>"\' (the agreed plan, a gate or '
+       'a reading; PROCESS.md "Framing is not the PI\'s alone")')
 if not m:
     sys.exit(f"derivation {P.name}: {why}")
 kind, f = m.group(1), m.group(2).strip('"\'')
@@ -86,6 +89,10 @@ if kind == "codex" and not m.group(3).strip():
 root = P.parent.parent.parent
 if not any((b / f).is_file() and (b / f).stat().st_size for b in (Path.cwd(), root, P)):
     sys.exit(f"derivation {P.name}: framing source {f} not found or empty")
+if T.stat().st_mtime >= datetime.strptime(sys.argv[3], "%Y-%m-%d %H:%M %z").timestamp():
+    r = subprocess.run([sys.executable, sys.argv[4], "check", "derivation", str(T.resolve())], cwd=root, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"derivation {P.name}: {r.stderr.strip()}")
 PYEOF
 }
 # Read-only calls (scout, gate, review, audit, cross-review): cx (Codex) / cl (Claude) <packet> <out.md> <log|receipt>
@@ -179,6 +186,18 @@ cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'imp
   -m gpt-6.2-sol -c model_reasoning_effort=low -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-recheck/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 
+# plan <goal id> <your draft.md> [question.md]: Codex writes its own plan for the goal, blind (PROCESS.md "Joint plan").
+# Your draft (a ```plan block, prompts/plan.md) comes first and stays outside the packet; plan.py picks the model.
+plan() { local o id tier why d; o=$(python3 "$PLANPY" new "$1" "$2" ${3:+--question "$3"}) || return 1
+  read -r id tier why <<< "$o"; d=process/plans/$id; planrun "$tier" "$id" "$PWD/$d" "$PWD/$d/codex.md" "$PWD/$d/codex.jsonl"
+  echo "plan $id: Codex ($tier: $why) writes $d/codex.md"; }
+planrun() { local t=$1 id=$2 f; case $t in astra) f=cx;; sol-medium) f=cxm;; *) f=cxl;; esac
+  track "plan/$id" "$4" "$(KIT_NO_HOOK=1 spawn "$5.err" "$5.err" bash -c 'source "$0"; "$@"' "$KITSH" "$f" "$3" "$4" "$5")"; }
+KITSH="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/kit.sh"
+# plan_referee <plan id>: the two plans differ: Codex astra decides on both, unnamed
+plan_referee() { local d=process/plans/$1; python3 "$PLANPY" referee "$1" || return 1
+  planrun astra "$1/referee" "$PWD/$d/referee" "$PWD/$d/referee.md" "$PWD/$d/referee.jsonl"; echo "plan $1: referee (astra) writes $d/referee.md"; }
+
 # ex <E> <N> [model=sonnet|opus] [cap=10 USD] [effort=medium; opus never above medium]: start executor call N of experiment E in the background
 # from calls/exec_N.PROMPT.md. N = pN is a probe call (no lock needed); any other N needs a passed lock. opus runs only
 # with the brief's `Executor: opus — <reason>` line (else sonnet); haiku means sonnet at effort low.
@@ -192,11 +211,13 @@ cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'imp
 #     `committed <exec_pK.PROMPT.md>` (written before the newest result; after READ_SINCE every result read too) | `review <file>` | `retry <exec_pK.PROMPT.md>`
 #   written after NEXT_SINCE: every probe `Stop if:`, `Analysis:` and `Derivation: <id> A<k> | note <dir> | none — <why>`
 #     (`Resolves:` counts as the first form; the derivation dir or the note's note.md must exist); a reading basis also
-#     `Follows: next` or `Differs: process/decisions_calls/<id>` (a non-empty review.md), and no other brief of E names
-#     that reading.
+#     comes from the plan (below; before PLAN_SINCE `Follows: next` or `Differs: process/decisions_calls/<id>`), and no
+#     other brief of E names that reading.
+#   written after PLAN_SINCE, every probe but a retry: `Plan step: <plan id> S<k> | user: "<words>"` (scripts/plan.py
+#     check: agreed, in force, right kind, the step the reading's result leads to); it replaces Follows / Differs / Advances.
 #   written after ADDED_SINCE, a First test brief ("First test" in its first lines, or a Basis review of a scouts/ gate):
 #     `Added: none | <choices not in either gate's design>`; an addition marked [verdict] names
-#     process/decisions_calls/<id> with a non-empty review.md.
+#     process/plans/<id> with its plan.md (older: process/decisions_calls/<id>).
 #   written after PRED_SINCE, a First test brief: `Prediction: <model vs rival, precision> | none — <the missing fact>`.
 #   written after FEEDS_SINCE, a `Derivation: none` brief in a project whose CHARTER.md has `deliverable: math`:
 #     `Feeds: <derivation id or component> — <what it supplies> | not math — <why>`.
@@ -218,13 +239,13 @@ CONTEST_SINCE=${CONTEST_SINCE:-"2026-12-18 23:00 +0900"}
 ADV_SINCE=${ADV_SINCE:-"2026-12-19 03:00 +0900"}
 OWN_SINCE=${OWN_SINCE:-"2026-12-19 03:00 +0900"}
 READ_SINCE=${READ_SINCE:-"2026-12-19 03:00 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" <<'PYEOF'
-import re, sys
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" <<'PYEOF'
+import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
 D, pid = Path(sys.argv[1]), sys.argv[2]
 ts = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M %z").timestamp()
-probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since, adv_since, own_since, read_since = map(ts, sys.argv[3:14])
+probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since, adv_since, own_since, read_since, plan_since = map(ts, sys.argv[3:15])
 B = D / "calls" / f"exec_{pid}.PROMPT.md"
 if not B.is_file():
     sys.exit(0)
@@ -285,19 +306,25 @@ if B.stat().st_mtime >= ground_since:
         gf = gp / "grounding.md" if gp.is_dir() else gp
         if not gf.is_file() or gf.stat().st_size == 0:
             refuse(f"Grounding {g.split()[0]} has no grounding.md yet (run the grounding call first)")
+plan_adv = None                                  # a start comes from the agreed plan (user 12-19); a retry repeats one that did
+if B.stat().st_mtime >= plan_since and not re.search(r"^\W*Basis:\s*retry\b", text, re.M):
+    r = subprocess.run([sys.executable, sys.argv[15], "check", "probe", str(B)], capture_output=True, text=True)
+    if r.returncode:
+        refuse(r.stderr.strip())
+    plan_adv = r.stdout.strip()
 first_test = ("First test" in "\n".join(text.splitlines()[:3])
               or re.search(r"^\W*Basis:\s*review\s+\S*scouts/\S*gate", text, re.M))
 if first_test and B.stat().st_mtime >= added_since:
     ad = line("Added")
     if not ad:
         refuse("a First test brief needs 'Added: none | <each choice not in either gate's design line>' (an addition "
-               "that can change the result marked [verdict], naming the decision review that chose it)")
+               "that can change the result marked [verdict], naming the agreed plan that makes it)")
     if "[verdict]" in ad.group(1):
-        rv = re.search(r"process/decisions_calls/[\w.-]+", ad.group(1))
-        f = Path(rv.group(0)) / "review.md" if rv else None
+        rv = re.search(r"process/(decisions_calls|plans)/[\w.-]+", ad.group(1))
+        f = Path(rv.group(0)) / ("plan.md" if rv.group(1) == "plans" else "review.md") if rv else None
         if not f or not f.is_file() or f.stat().st_size == 0:
-            refuse("an Added [verdict] choice needs a Codex decision review first: name process/decisions_calls/<id> "
-                   "(with its review.md) on the Added line (PROCESS.md 'Step 1: First test and PARK')")
+            refuse("an Added [verdict] choice needs the agreed plan that makes it: name process/plans/<id> "
+                   "(with its plan.md) on the Added line (PROCESS.md 'Step 1: First test and PARK')")
 if first_test and B.stat().st_mtime >= pred_since:
     pr = line("Prediction")
     if not pr:
@@ -305,11 +332,11 @@ if first_test and B.stat().st_mtime >= pred_since:
                "give SE <x>' or 'Prediction: none — <the one missing fact it measures>' (PROCESS.md 'Step 1: First test')")
     if re.match(r"none\b", pr.group(1).strip()) and len(re.sub(r"^none\W*", "", pr.group(1).strip())) < 10:
         refuse("'Prediction: none' needs the missing fact it measures")
-if B.stat().st_mtime >= adv_since:
+if B.stat().st_mtime >= adv_since and not plan_adv:          # the plan step says what it advances
     av = line("Advances")
     a = av.group(1).strip() if av else ""
     if not re.search(r"\b(theory|design|prediction|test|revision)\b", a) and not (re.match(r"none\b", a) and len(a) > 15):
-        refuse("add 'Advances: <goal> — theory | design | prediction | test | revision' (the link of the goal's Cycle line "
+        refuse("add 'Advances: <goal> — theory | design | prediction | test | revision' (the link of the goal's cycle "
                "this probe advances) or 'Advances: none — <the outside question and why now>' (PROCESS.md 'Portfolio')")
 if line("Contrast") and B.stat().st_mtime >= contest_since:
     pr = line("Prediction")
@@ -334,10 +361,11 @@ if line("Contrast") and B.stat().st_mtime >= own_since:
             refuse(f"{sf} says 'design: none': no method of ours follows from it; ours is none, go back to theory "
                    "(PROCESS.md 'Portfolio')")
     av = line("Advances")
-    if not c.startswith("new") and av and re.search(r"(—|–|-)\s*(design|test)\b", av.group(1)):
+    adv = plan_adv or (av.group(1) if av else "")
+    if not c.startswith("new") and re.search(r"(^|(—|–|-)\s*)(design|test)\b", adv):
         refuse("an existing method (or none) is not ours: its run is a baseline measurement and cannot advance 'design' or "
                "'test' of our cycle; go back to theory, or say 'Advances: none — <what the baseline number decides>' "
-               "(PROCESS.md 'Portfolio')")
+               "or a plan step that advances neither (PROCESS.md 'Portfolio')")
 if n >= 1 and not line("Already measured"):
     refuse("an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>'")
 if n >= 4 and not line("Plan"):
@@ -377,8 +405,10 @@ if kind == "reading":
             rf"^\W*Basis:\s*reading\s+(\S*/)?{re.escape(name)}(/reading\.md)?/?\s", o.read_text(errors="replace") + "\n", re.M)]
         if twin:
             refuse(f"reading {ref} is already the basis of {twin[0]}: one reading, one next step; a further step needs "
-                   "a new reading or a decision review")
-        if line("Follows") and re.match(r"next\b", line("Follows").group(1)):
+                   "a new reading")
+        if plan_adv:                             # the step comes from the plan, checked above
+            pass
+        elif line("Follows") and re.match(r"next\b", line("Follows").group(1)):
             pass
         elif line("Differs"):
             r = line("Differs").group(1).split()[0] if line("Differs").group(1).split() else ""

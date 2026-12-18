@@ -14,7 +14,7 @@ decision? Separate what is assumed from what is to be shown. Then one of:
 - `kept`;
 - `refined: <the sharper question>` (same direction; work on it);
 - `restated: neither | both | underdetermined | false premise — <why>; <the corrected question, answers, what each
-  decides>` (the direction changes: work on the corrected question; the PI takes it to a consult before acting on it).
+  decides>` (the direction changes: work on the corrected question; a new plan is made before anyone acts on it).
 
 **Then, the feasibility check** (12-18: many derivations ended `known`, or valid but unable to predict, only after
 several review rounds). Before any proof, answer in a few lines:
@@ -23,6 +23,9 @@ several review rounds). Before any proof, answer in a few lines:
 - **Forecast**: the quantity it would predict that the simplest strong rival (a fitted affine or ranking rule on the
   measured inputs, or the published model) predicts differently on the same available inputs, a defensible range for
   the difference with its basis, and how it compares with the precision achievable on held-out evidence.
+- **Track record**: the numerical forecasts earlier derivations of the same family (the same core approximation) made
+  and how each scored (`earlier/`, `facts/`). After two misses, say which assumption caused them and what replaces it;
+  without that, stop: `status: blocked`.
 - **Inputs**: what computing both forecasts needs (constants, observables), and for each: in `facts/`, measurable by a
   named cheap check, or not observable. The held-out units the forecast would be checked on, and the precision needed
   to tell the two forecasts apart given the measured noise.

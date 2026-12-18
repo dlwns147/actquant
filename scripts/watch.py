@@ -315,11 +315,26 @@ def strays(known, min_h=2):
     return out
 
 
+PART = re.compile(r"(?<![A-Za-z0-9])p\d+[a-z]?(?![A-Za-z0-9])")
+
+
+def owned(rid: str, calls: list) -> bool:
+    """Does a live executor own this run's end? `calls`: names of the live executor calls of the run's experiment. A call
+    of another probe does not (261219-0208: exec_p52 was live, so three failed runs of p51c, whose executor had ended, woke
+    nobody); a call or a run that names no probe cannot be told apart and counts as owned."""
+    run = set(PART.findall(re.sub(r"E-\d+", " ", str(rid)).replace("_", " ")))
+    for name in calls:
+        own = set(PART.findall(re.sub(r"E-\d+", " ", name).replace("_", " ")))
+        if not own or not run or own & run:
+            return True
+    return False
+
+
 def snapshot(cfg) -> dict:
     """{condition: message}; condition keys start with end:, stall:, away: (a record of another machine, or Slurm unreachable here),
     ended: (an end line already in jobs.jsonl, e.g. written by the job: wakes only when it appears during the wait),
     site:, stray: or idle:."""
-    c, busy = {}, set()          # busy: experiments with a live executor call (it owns its runs' ends)
+    c, busy = {}, {}             # busy: {experiment: names of its live executor calls} (a call owns its runs' ends)
     for ln in (open("process/calls_running.txt").read().splitlines() if os.path.exists("process/calls_running.txt") else []):
         p = ln.split()
         if len(p) < 2 or not pidhost(p[0])[0].isdigit():
@@ -344,7 +359,8 @@ def snapshot(cfg) -> dict:
         elif ended(pid):
             c[f"end:call {name}"] = f"call {name} (pid {pid}) ended; full answer: {out or '(no output file)'}"
         elif "exec" in name:
-            busy |= set(re.findall(r"E-\d+", name))
+            for e in set(re.findall(r"E-\d+", name)):
+                busy.setdefault(e, []).append(name)
         err = re.sub(r"\.jsonl?$", ".err", out) if out else ""
         if alive(pid) and err != out and os.path.exists(err):   # a call still held by the slot gate (slots.py wait)
             try:
@@ -366,13 +382,14 @@ def snapshot(cfg) -> dict:
     runs = []
     for f in sorted(glob.glob("experiments/*/jobs.jsonl")):
         exp = f.split("/")[1]
-        if exp in closed or exp in busy:
+        if exp in closed:
             continue
         last = {}
         for x in jsonl(f):
             if x.get("run_id"):
                 last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
-        runs += [(exp, rid, x) for rid, x in last.items() if x.get("status") in (None, "running", "launched")]
+        runs += [(exp, rid, x) for rid, x in last.items() if x.get("status") in (None, "running", "launched")
+                 and not owned(rid, busy.get(exp, []))]
     sid = {}
     for exp, rid, x in runs:
         w = str(x.get("where", ""))
@@ -439,18 +456,20 @@ def snapshot(cfg) -> dict:
                 known.add(int(x["pid"]))
     for f in sorted(glob.glob("experiments/*/jobs.jsonl")):  # ends the job wrote itself (no queue / pid event to see)
         exp = f.split("/")[1]
-        if exp in closed or exp in busy:
-            continue
         last = {}
         for x in jsonl(f):
             if x.get("run_id"):
                 last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
         t = os.path.getmtime(f)
-        recent = lambda x: time.time() - (x["end"] if isinstance(x.get("end"), (int, float)) else t) < 86400
+        # the last run of a probe can fail after an earlier probe's outcomes row: its experiment then reads as closed
+        # (there only a run with its own end time counts, for 2 h: an old record touched again reports nothing)
+        span, t = (7200, 0) if exp in closed else (86400, t)
+        recent = lambda x: time.time() - (x["end"] if isinstance(x.get("end"), (int, float)) else t) < span
         for rid, x in last.items():
-            if x.get("status") in ("failed", "unknown", "killed") and recent(x):
+            if x.get("status") in ("failed", "unknown", "killed") and recent(x) and not owned(rid, busy.get(exp, [])):
                 c[f"ended:job {rid}"] = f"run {exp} {rid} ended {x['status']} rc={x.get('rc')} -> read its log"
-        if last and not any(x.get("status") in (None, "running", "launched") for x in last.values()) \
+        if exp not in busy and exp not in closed and last \
+                and not any(x.get("status") in (None, "running", "launched") for x in last.values()) \
                 and any(recent(x) for x in last.values()):
             c[f"ended:exp {exp}"] = f"all runs of {exp} have end lines -> finalize / read the results"
     for f in sorted(glob.glob("experiments/*/jobs.jsonl")):  # lanes an executor released while it still runs
@@ -476,7 +495,8 @@ def snapshot(cfg) -> dict:
                 ln = ln.strip()
                 if ln and not ln.startswith("busy"):         # `busy <lane>`: checked, nothing to do (261218-0028)
                     kind = ln.split()[0] if ln.split()[0] in ("idle", "end", "stall") else "site"
-                    if kind == "end" and busy & set(re.findall(r"E-\d+", ln)):
+                    if kind == "end" and any(owned(ln.split()[1] if len(ln.split()) > 1 else "", busy[e])
+                                             for e in set(re.findall(r"E-\d+", ln)) & set(busy)):
                         continue
                     c[f"{kind}:{ln}"] = ln
         except (OSError, subprocess.TimeoutExpired):
@@ -953,8 +973,8 @@ def strategy_due() -> str:
         return ""
     ns = [int(n) for n in re.findall(r"closed (?:without[^:\n]*)?since (?:the |its )?last strategy review[^:\n]*:\s*(\d+)", now, re.I)]
     if ns and max(ns) >= 3:
-        return (f"STRATEGY REVIEW due: {max(ns)} candidates closed since the last strategy review (Goal status): open the "
-                "goal strategy Decision review in this turn (PROCESS.md \"Portfolio\")")
+        return (f"STRATEGY REVIEW due: {max(ns)} candidates closed since the last strategy review (Goal status): make a "
+                "new plan for the goal in this turn (PROCESS.md \"Joint plan\")")
     return ""
 
 
@@ -1017,6 +1037,15 @@ def lanes() -> int:
     sd = strategy_due()
     if sd:
         print(sd)
+    try:                                               # a plan waiting for its answer, or whose branches do not fit
+        import contextlib, io, plan
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            plan.show(None)
+        for x in o.getvalue().splitlines():
+            if "WAITING" in x or "PLAN DUE" in x:
+                print(x)
+    except (Exception, SystemExit) as e:
+        print(f"plans not read: {e}")
     ua_ = unassessed()
     if ua_:
         print(f"UNASSESSED: {', '.join(ua_)}: valid models never scored for prediction -> a predictive assessment each "
