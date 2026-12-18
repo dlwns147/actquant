@@ -8,9 +8,9 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 - Method in use: state = DP over GGA's 2K Eq. 8 costs, menu {2,3,4,6,8}, E-0146 four-head screen at >= 4 bit; KV = uniform K3 (KIVI g128 family). No cost model of our own adopted.
 - Math target: state - a state precision cost that captures finite-horizon error growth on the codec path (exponential growth seen at 2 and 3 bit, E-0148); blockers: csx1 (feedback vs exogenous), stc1 (4-bit path). KV waits.
 - Reply owed: none.
-- Running: Codex reading of E-0152 p5.
+- Running: E-0152 p6 (CPU): does T = J - M carry the loss change D? -> reading; consult 1218-2015 (G-87: which score replaces JSD?).
 - E-0152 p5: shared redraw holds for movements (distance of two swapped plans = max(M), error 2.4% / 8.6%, 276/276 pairs; sum rule off 62-77%); says nothing yet on loss D. PI: about 0.017 of the 0.0267 base loss may be a redraw floor (DEC-1218-cf).
-- Next: p5 reading -> null control on base and fp32-state plans (floor) -> wide equal-byte plan panel; score cak1, srp1 + a rank rule there; Codex's route: a feedback-aware cost (csx1 blocker) tested on it.
+- Next: p6 + consult -> choose the score by its agreement with known accuracies -> null control (floor) -> wide plan panel; score cak1, srp1 + a rank rule there; Codex's route: a feedback-aware cost (csx1 blocker) tested on it.
 - Ruled out: stride 1 (G-51 user), 2-bit-base costs (G-57 user), head groups in state costs (G-62 user), gradient costs as OUR method (DEC-1217-d), KV-first while state open (G-81, until 1218-stc1-next).
 - Portfolio: last first tests: E-0144 OP-Eq8 (state, retired C-0172), E-0146 (state, retired C-0177), E-0147 (state, closed C-0176); KV: none since E-0137. Facts: fp32 vs 7 MB state +29.9 pt (E-0142); one width exchange moves outputs (TV 0.06) not quality (+-0.0005, E-0147); K3 KV makes state errors ~100x first-order (E-0145).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
