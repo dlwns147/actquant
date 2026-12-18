@@ -4,12 +4,12 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH dev: 9.09 MB +3.7+-1.2; 7 MB group +16..+19), credited to the allocator. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1) (DEC-1219-e).
-- Plan: G-80: 1219-0445-G_80 (agreed by referee, DEC-1219-l), step S1 of S1 scout (finite scale feedback; later-write conversion after the readout norm) -> S2 derivation -> S3 contest with the published baselines first (<= 64 GPU-h) -> S4 budgets; scouts 1/1, derivations 0/1, 0 GPU-h. Last result tbr1 `known` (DEC-1219-j). Missing link: a finite-error price per head that chooses a different plan from Eq. 8, PACE and C_w.
+- Plan: G-80: THEORY STOP (kit b9f98d4: lup1, fpt1, ops1, tbr1 ended without a design) -> no derivation or scout; S2 of 1219-0445-G_80 does not start. New plan 1219-0547-G_80: PI draft written 05:47, Codex (astra) writing blind. First step must be a comparison reaching the final score. Missing link: published STEPQuant / PACE allocations never scored on our codec.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
 - Running: both value gates (Codex, Claude; blind, started 05:5x) on K2 (closed-loop drift screen, Claude) and K4 (kept response to a past write, Codex) in scouts/261219-0458-IP4E. K1 (PI; SaturQ) and K3 (Codex; later writes lost to radial inflation, a norm-ratio pass could pick the same exchange) dropped by their authors. No GPU run.
-- Next: batch ends -> candidates, one pre-gate attack and answer, both value gates; a distinct measurable mechanism with a feasible exchange -> S2 derivation; none -> replan. P69HG7 width file on record. KV: no test ready.
-- Reply owed: none.
+- Next: plan ends -> compare first step and branches -> agree or plan_referee; gates end -> apply, dispositions (a valuable one goes to a First test of the new plan, no derivation), side-by-side report (G-91). P69HG7 width file on record. KV: no test ready.
+- Reply owed: none. Asked the user 12-19 05:5x (Codex's questions of plans 0246 and 0445): fixed-token scale-feedback check; injected wrong step in generated problems as a model check. No run waits on them.
 - Closed 12-19: lup1, fpt1, ops1 (known), tbr1 (known), E-0144 p2 (Eq. 8 at K3: 0.683 / 0.660 on two draws, unresolved), E-0154 (C_w 0.681, unresolved). 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d, PI decision), KV first (G-81), JSD as the required score (G-87).
@@ -19,7 +19,6 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - [12-19 05:1x] R: G-91 is there a better model than the gradient, what are its weaknesses, ideas from many fields. Done when: both proposals gated, the survey filed in knowledge/surveys/, and the comparison sent to the user. scouts/261219-0501-req-YPuy
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.
 - [12-18 23:5x] R: G-80/G-81 KV cost model: note kvft1 (Codex) = no test now: no candidate differs from the strongest full K/V rival with a clear margin (E-0151 already has DEFECT key score wrong, gradient right on K4V2 vs K3V3). Blocker: a new account of finite K/V error during long decoding -> an area of the next G-90 batch.
-- [12-17 13:5x] clean single-head state costs -> head DP -> accuracy vs gradient head DP (p68/p69).
 - [12-17 09:5x] 72 MB joint loss: interaction term (G-56, P68HG).
 - [12-17 07:2x, blocked until a D1 method beats the incumbent on dev] method-contest prereg for D1 (PM-KVQ / KIVI / GGA+PW).
 - Closed (no adoption): lambda picks, DP static pick, front ladder, late switch, write-merge, compact GDN state, eviction, length-schedule joint, per-layer K/V mixing, stride-1 costs, head JSD DP (p51, p64, p66), state menu {2,3,4}, 2-bit-base measurements (p64-p67).

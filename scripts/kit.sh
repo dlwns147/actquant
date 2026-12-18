@@ -67,8 +67,10 @@ bg() { local o=$1 n=$2 h=$3 pid; shift 3; mkdir -p process/helpers
 # Written after PLAN_SINCE it also needs `Plan step: <plan id> S<k>` (scripts/plan.py check; PROCESS.md "Joint plan").
 FRAMING_SINCE=${FRAMING_SINCE:-"2026-12-18 21:30 +0900"}
 PLAN_SINCE=${PLAN_SINCE:-"2026-12-19 04:00 +0900"}
+# Written after CHANGES_SINCE: `Changes:` too, the choice its result changes, with an example (a run the user asked for: not)
+CHANGES_SINCE=${CHANGES_SINCE:-"2026-12-19 05:30 +0900"}
 PLANPY="${PLANPY:-$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/plan.py}"
-framing_check() { python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" <<'PYEOF'
+framing_check() { python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" "$CHANGES_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
@@ -93,6 +95,14 @@ if T.stat().st_mtime >= datetime.strptime(sys.argv[3], "%Y-%m-%d %H:%M %z").time
     r = subprocess.run([sys.executable, sys.argv[4], "check", "derivation", str(T.resolve())], cwd=root, capture_output=True, text=True)
     if r.returncode:
         sys.exit(f"derivation {P.name}: {r.stderr.strip()}")
+if T.stat().st_mtime >= datetime.strptime(sys.argv[5], "%Y-%m-%d %H:%M %z").timestamp():
+    t = T.read_text(errors="replace")
+    c = re.search(r"^\W*Changes:\s*(.*?)(?=\n\s*\n|\Z)", t, re.M | re.S)
+    if not re.search(r"^\W*Plan step:\s*user\b", t, re.M) and not (
+            c and len(re.findall(r"->|→", c.group(1))) >= 2 and re.search(r"\bexample:\s*\S.{15,}", c.group(1), re.S)):
+        sys.exit(f"derivation {P.name}: add to task.md 'Changes: <the choice>: <outcome> -> <what is chosen> | <outcome> -> <what "
+                 "is chosen instead>; example: <one concrete case with its values where the two differ, from the facts>'. No such "
+                 "example: no derivation (PROCESS.md 'Step 1: Derivation')")
 PYEOF
 }
 # Read-only calls (scout, gate, review, audit, cross-review): cx (Codex) / cl (Claude) <packet> <out.md> <log|receipt>
@@ -198,7 +208,7 @@ planrun() { local t=$1 id=$2 f; case $t in astra) f=cx;; sol-medium) f=cxm;; *) 
 planone() { local f=$1 P=$2 o=$3 l=$4 why r; "$f" "$P" "$o" "$l" || return 1
   why=$(python3 "$PLANPY" valid "$o" 2>&1) && return 0
   cp "$o" "$o.raw"; mkdir -p "$P/fix"
-  printf '%s\n' "The script that reads your \`\`\`plan block refused it: $why" "Give your whole answer again with the block corrected. Change the form only: same question, steps, order and branches. No new reading." > "$P/fix/PROMPT.md"
+  printf '%s\n' "The script that reads your \`\`\`plan block refused it: $why" "Give your whole answer again with exactly that corrected. Change nothing else: same question, steps, order and branches where the reason does not touch them." > "$P/fix/PROMPT.md"
   case $f in cx) r=cxr;; cxm) r=cxmr;; *) r=cxlr;; esac
   if "$r" "$P" "$o" "$l.fix.jsonl" "$l" fix/PROMPT.md && python3 "$PLANPY" valid "$o"; then return 0; fi
   [ -s "$o" ] || cp "$o.raw" "$o"; echo "plan block still refused after one return: $o" >&2; return 1; }

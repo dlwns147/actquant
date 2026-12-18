@@ -8,6 +8,7 @@ the user said so. Run from the project root (kit.sh: plan / plan_referee call it
   plan.py agree <id> codex | referee | user "<words>" [--take pi|codex|referee]     writes <id>/plan.md
   plan.py check <kind> <file>                          exit 1 and the reason when <file>'s `Plan step:` does not hold
   plan.py show                                         the plan in force per goal
+  plan.py answered <id> "<words>"                      the user answered the plan's question (words in goal_sources.md)
   plan.py valid <file>                                 exit 1 and the reason when its plan block has a wrong form
 
 Tier (the model is not the PI's choice): astra for the first plan of a goal, after a change of the user's words
@@ -42,6 +43,9 @@ INDEX = (("process/frontier.md", "process/findings.md", "process/observations.md
           "experiments/E-*/results/probes/p*.md", "experiments/E-*/report.md", "experiments/E-*/audit_*.md",
           "scouts/*/gate_*.md", "scouts/*/dispositions.md"))
 SHOWN = 120
+# PROCESS.md "Portfolio", theory stop; plans made before this keep their steps
+THEORY_SINCE = float(os.environ.get("KIT_THEORY_SINCE", 1797625800))       # 2026-12-19 05:30 KST
+THEORY_MAX = 3
 
 
 def die(msg: str):
@@ -98,6 +102,82 @@ def agreed(goal: str | None = None) -> list:
 def words() -> Path:
     f = Path("process/goal_sources.md")
     return f if f.is_file() else Path("CHARTER.md")
+
+
+def step_of(f: Path) -> tuple:
+    """(goal, kind, advances) of the plan step a brief names, or Nones."""
+    m = re.match(r"`?([\w.-]+)`?[\s/]+(S\d+)\b", line_of(f))
+    if not m or not (PLANS / m.group(1) / "plan.md").is_file():
+        return None, None, None
+    p = in_force(PLANS / m.group(1))
+    s = next((s for s in p.get("steps") or [] if s.get("id") == m.group(2)), {})
+    return meta(PLANS / m.group(1)).get("goal"), s.get("kind"), s.get("advances")
+
+
+def theory_stop(goal: str) -> list:
+    """The goal's newest ended derivations when the last three or more all ended without a design, else []. A result of a
+    first_test / prereg step of the goal (or a probe step that advances `test`), or a plan the user chose, starts the count again. A derivation from before the
+    plans names no goal and counts for each."""
+    since = max([m["agreed"] for _, _, m in agreed(goal) if m.get("by") == "user"] or [0])
+    briefs = [(b, b.parent.parent / "results/probes" / (b.name[5:].split(".")[0] + ".md"))
+              for b in Path(".").glob("experiments/*/calls/exec_p*.PROMPT.md")]
+    briefs += [(b, b.parent / "report.md") for b in Path(".").glob("experiments/*/prereg.md")]
+    for b, res in briefs:
+        if res.is_file() and res.stat().st_mtime > since:
+            g, k, adv = step_of(b)
+            if g == goal and (k in ("first_test", "prereg") or adv == "test"):
+                since = res.stat().st_mtime
+    rows = {}
+    f = Path("knowledge/derivations.jsonl")
+    for ln in f.read_text(errors="replace").splitlines() if f.is_file() else []:
+        try:
+            x = json.loads(ln)
+        except ValueError:
+            continue
+        if isinstance(x, dict) and x.get("id"):
+            rows.setdefault(str(x["id"]), {}).update({k: v for k, v in x.items() if v})
+    ds = []
+    for d in Path("process/derivations").glob("*/derivation.md"):
+        x = next((r for i, r in rows.items() if d.parent.name == i or d.parent.name.startswith(i + "-")), None)
+        if x:
+            ds.append((d.stat().st_mtime, d.parent.name, x, step_of(d.parent / "task.md")[0]))
+    out = []
+    for t, name, x, g in sorted(ds, key=lambda r: -r[0]):
+        st, v = str(x.get("status", "")).lower(), str(x.get("verdict", "")).lower()
+        if g not in (None, goal) or not re.search(r"known|valid|blocked|closed|stopped", st + " " + v):
+            continue                                                         # another goal's, or still being written
+        if t <= since or not re.match(r"\W*(none|unsupported|$)", str(x.get("design", "")).lower()):
+            break
+        out.append(name)
+    return out if len(out) >= THEORY_MAX else []
+
+
+STOP = ("the newest derivations of this goal ended without a design ({ids}): the plan's first step is a comparison that reaches "
+        "the goal's final score (first_test, prereg, or a probe that advances `test`; the missing strongest baselines count), not a scout, derivation or "
+        "note; a change of scope goes to the user in `ask:`")
+
+
+def stop_text(goal: str) -> str:
+    s = theory_stop(goal)
+    return STOP.format(ids=", ".join(s[:4])) if s else ""
+
+
+def asks(*files: Path) -> list:
+    """The questions to the user in the plans' `measures`, none left out."""
+    out = []
+    for f in files:
+        p = block(f.read_text(errors="replace"), "plan") if f.is_file() else None
+        m = re.search(r"\bask:\s*(.+)", str(p.get("measures", "")), re.S) if isinstance(p, dict) else None
+        q = " ".join(m.group(1).split()) if m else ""
+        if len(q) > 8 and not re.match(r"none\b", q, re.I) and q not in out:
+            out.append(q)
+    return out
+
+
+def first_ok(p: dict, goal: str, who: str) -> None:
+    why = stop_text(goal) if p["steps"][0]["kind"] in ("scout", "derivation", "note") else ""
+    if why:
+        die(f"{who}: {why}")
 
 
 def digest() -> str:
@@ -178,7 +258,8 @@ def new(a) -> int:
     if prev:
         shutil.copy(prev[0][1] / "plan.md", d / "last_plan.md")
     (d / "index.md").write_text(index(root))
-    (d / "goal.md").write_text(f"Goal: {a.goal} (its text and criterion: CHARTER.md)\nPlan due because: {why}\nRoot folder: {root}\n")
+    (d / "goal.md").write_text(f"Goal: {a.goal} (its text and criterion: CHARTER.md)\nPlan due because: {why}\nRoot folder: {root}\n"
+                                 + (f"Theory stop: {stop_text(a.goal)}\n" if stop_text(a.goal) else ""))
     shutil.copy("prompts/plan.md", d / "PROMPT.md")
     shutil.copy(draft, PLANS / f"{pid}.pi.md")
     (d / "meta.json").write_text(json.dumps({"goal": a.goal, "tier": tier, "why": why, "words": digest(), "made": time.time()}))
@@ -223,6 +304,8 @@ def agree(a) -> int:
     elif a.take:
         die("--take goes with the user's words only: a plan the PI wrote runs only by the referee's or the user's word")
     p = plan_of(files[take], f"the {take} plan")
+    if a.by != "user" and m.get("made", 0) >= THEORY_SINCE:
+        first_ok(p, m["goal"], f"the {take} plan")
     if a.by != "user" and str(p.get("undecided", "none")).strip().lower() not in ("none", "", "null"):
         die(f"the referee left it to the user: {p['undecided']}")
     if a.by == "codex" and (d / "referee").exists():
@@ -230,9 +313,32 @@ def agree(a) -> int:
     body = re.findall(r"```plan\s*\n.*?```", files[take].read_text(errors="replace"), re.S)[-1]
     by = f"user: \"{a.words.strip()}\" ({take} plan)" if a.by == "user" else f"{a.by} ({files[take]})"
     (d / "plan.md").write_text(f"# Plan {a.id}\nGoal: {m['goal']}\nAgreed: {by}\n\n{body}\n")
-    m.update(agreed=time.time(), by=a.by, take=take)
+    m.update(agreed=time.time(), by=a.by, take=take, ask=asks(d / "referee.md", d / "codex.md", files["pi"]))
     (d / "meta.json").write_text(json.dumps(m))
     print(f"{a.id} in force for {m['goal']}: " + "; ".join(f"{s['id']} {s['kind']}: {s['does']}" for s in p["steps"]))
+    if m["ask"]:
+        print("ASK THE USER in this turn, merged into one plain question (already answered: plan.py answered "
+              f"{a.id} \"<their words>\"):\n" + "\n".join(f"- {q}" for q in m["ask"]))
+    return 0
+
+
+def answered(a) -> int:
+    d = PLANS / a.id
+    m, flat = meta(d), lambda s: " ".join(s.split())
+    if not m:
+        die(f"no plan {a.id}")
+    if len(a.words.strip()) < 2 or flat(a.words) not in flat(words().read_text(errors="replace")):
+        die(f"those words are not in {words()}: record the user's answer there first, verbatim")
+    m["answered"] = a.words.strip()
+    (d / "meta.json").write_text(json.dumps(m))
+    return 0
+
+
+def valid(a) -> int:
+    f = Path(a.file)
+    p, m = plan_of(f, "the plan"), meta(f.parent)
+    if m.get("goal") and m.get("made", 0) >= THEORY_SINCE:
+        first_ok(p, m["goal"], "the plan")
     return 0
 
 
@@ -285,8 +391,18 @@ def check(a) -> int:
         die(f"{pid} has no step {sid}")
     text = f.read_text(errors="replace")
     gate = a.kind == "probe" and step["kind"] == "scout" and re.search(r"^\W*Basis:\s*review\s+\S*scouts/\S*gate", text, re.M)
-    if step["kind"] not in FITS[a.kind] and not gate:
-        die(f"{pid} {sid} is a {step['kind']} step, not a {a.kind}")
+    owed = False        # 261219-0441: the author runs no code; a probe may compute what this step's own derivation asks for
+    dv = re.search(r"^\W*(?:Derivation|Resolves):\s*`?([\w.-]+)`?\s+(?:A\d+|constant\b|feasibility\b)", text, re.M)
+    if a.kind == "probe" and step["kind"] == "derivation" and dv:
+        D = Path("process/derivations") / dv.group(1)
+        owed = (D / "derivation.md").is_file() and names(line_of(D / "task.md"), pid) and bool(
+            re.search(rf"\b{sid}\b", line_of(D / "task.md")))
+    if step["kind"] not in FITS[a.kind] and not gate and not owed:
+        die(f"{pid} {sid} is a {step['kind']} step, not a {a.kind}" + (
+            "; a probe runs on it only for what its derivation asks: 'Derivation: <id> A<k> | constant c | feasibility', "
+            "with that derivation's derivation.md written under this step" if a.kind == "probe" and step["kind"] == "derivation" else ""))
+    if a.kind in ("scout", "derivation") and me.get("made", 0) >= THEORY_SINCE and me.get("by") != "user" and stop_text(me["goal"]):
+        die(stop_text(me["goal"]))
     u = uncovered(pid, me["agreed"])
     if u:
         die(f"{u} says the result fits none of the branches of {pid}: make a new plan")
@@ -323,6 +439,10 @@ def show(a) -> int:
               + ", ".join(f"{s['id']} {s['kind']}" for s in p["steps"])
               + f"; scouts {n['scouts']}/{p['caps']['scouts']}, derivations {n['derivations']}/{p['caps']['derivations']}"
               + (f"; NEW PLAN DUE: {u} fits no branch" if u else ""))
+        if stop_text(m["goal"]):
+            print(f"THEORY STOP {m['goal']}: {stop_text(m['goal'])}")
+        if m.get("ask") and not m.get("answered"):
+            print(f"ASK THE USER ({d.name}, unanswered): " + " | ".join(m["ask"]))
     for d in sorted(PLANS.glob("*/")):
         m = meta(d)
         if m and not m.get("agreed") and (d / "codex.md").is_file():
@@ -339,7 +459,8 @@ def main(argv=None) -> int:
     x.add_argument("words", nargs="?"); x.add_argument("--take", choices=("pi", "codex", "referee")); x.set_defaults(f=agree)
     x = sp.add_parser("check"); x.add_argument("kind", choices=tuple(FITS)); x.add_argument("file"); x.set_defaults(f=check)
     x = sp.add_parser("show"); x.set_defaults(f=show)
-    x = sp.add_parser("valid"); x.add_argument("file"); x.set_defaults(f=lambda a: plan_of(Path(a.file), "the plan") and 0)
+    x = sp.add_parser("valid"); x.add_argument("file"); x.set_defaults(f=valid)
+    x = sp.add_parser("answered"); x.add_argument("id"); x.add_argument("words"); x.set_defaults(f=answered)
     a = ap.parse_args(argv)
     if not Path("CHARTER.md").is_file():
         die("run it from the project root (no CHARTER.md here)")

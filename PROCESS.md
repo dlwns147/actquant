@@ -278,7 +278,8 @@ state).
   marker (STOP, KILL, INVALID, REJECT, conflict, violated) or after `defer_max_min` (60). Use `track` (wakes at
   once) for what the next step waits on: a Result reading of an ended probe, a plan, the second gate of a
   pair, a fix check, an audit. process/wake_log.jsonl counts the wakes by class.
-- A call that ended while you were still in your turn starts that gathering (it shares the next wake). Any other end,
+- Ended calls alone are gathered for up to 10 min, a plan's or referee's end for 2 (nothing starts without it); a call that
+  ended while you were still in your turn starts that gathering (it shares the next wake). Any other end,
   stall or away notice that already holds when the wait starts wakes at once: handle it, or pass `--ok "<text>"` (a piece
   of the printed line, never a blanket word such as `idle`) once its reason is in Now. An explained idle or stall stays
   `--ok` until the dependency Now names for it changes.
@@ -508,6 +509,11 @@ At every close and before choosing areas:
   unmet, make a new plan in that turn ("Joint plan"), before more discretionary work on the goal: change approach,
   continue for a named evidence-backed reason, or reframe the goal with the user; the count restarts when it is
   agreed. Independent work and committed decisive steps go on meanwhile. Three closures are a strategy decision, never a stop by themselves or a lower criterion.
+- **Theory stop.** Three derivations in a row of one goal that end without a design (`known`, `blocked`, `invalid`, or valid
+  with `design: none`) stop new derivations and scouts on that goal: `plan.py show` prints `THEORY STOP`, and a plan made then
+  starts with a comparison that reaches the goal's final score (the strongest baselines not yet run, then the nearest
+  distinct design) and puts a needed change of scope to the user. The count restarts with that comparison's result or a plan
+  the user chose. Every derivations.jsonl row has its `design`.
 - Before a fourth discretionary start on one topic within six, the next start goes to a qualified first test of the
   longest-waiting goal (the user's parallel goals first); if none qualifies, the next batch is scoped to that goal and
   Now records its blocker.
@@ -540,10 +546,14 @@ What the project does next on a goal is one plan that the PI and Codex each writ
 - **A forecast is not evidence** until it is scored, whichever model made it.
 - **What every plan covers**: the strongest existing method run faithfully in our setting (a file with its number, or
   the step that runs it before any contest against it); and, once a design exists, the smallest run that gives the goal's own
-  final score, before more intermediate measurements or derivations on that design.
+  final score, before more intermediate measurements or derivations on that design. A threshold in a branch, a brief's
+  `Stop if:` or a prereg stands with the largest (or smallest) value the step can give and the fact it comes from; one the
+  step cannot reach is fixed before launch.
 - **Does it measure what the user wants?** Before the first use of an evaluation or a stand-in (a proxy score, a new
   task, a success rule), ask the user one plain question: what it does, what ends a run, what it does not capture
-  (the plan's `measures`). Once per evaluation; the answer goes to process/goal_sources.md. Meanwhile setup and probes
+  (the plan's `measures`). Once per evaluation; the answer goes to process/goal_sources.md. `plan.py agree` prints every
+  question of the two plans and the referee's: send them in that turn, merged; nobody but the user settles one. `plan.py show`
+  repeats it until `plan.py answered <id> "<their words>"` (their earlier words count when they answer it). Meanwhile setup and probes
   go on; a prereg lock, a method choice or a claim that rests on it waits for the answer.
 - **Form**: a plan block the script cannot read goes back to Codex once by itself; never edit Codex's plan by hand. Still
   refused -> a new call.
@@ -554,10 +564,11 @@ What the project does next on a goal is one plan that the PI and Codex each writ
     `agree <id> referee`. A row in decisions.jsonl holds both plans' difference and what settled it.
   - The referee's `undecided`: both plans side by side to the user with the question; `agree <id> user "<their words>"
     [--take pi]`. Work already agreed goes on meanwhile. The PI's own plan never runs by the PI's decision.
-- **Starts**: a probe or First test brief, a derivation's task.md and a batch's areas.md carry `Plan step: <plan id> S<k>`,
+- **Starts**: a probe or First test brief, a prereg.md, a derivation's task.md and a batch's areas.md carry `Plan step: <plan id> S<k>`,
   or `Plan step: user: "<their words>"` for a run the user asked for. `ex`, the author calls and `scout_batch.sh` refuse
   one whose plan is not agreed, was replaced, has no such step, has spent its cap, or whose reading leads elsewhere. A gate's
-  First test or PARK belongs to the plan's scout step. What a step needs to be done well (the estimator, sample size, a
+  First test or PARK belongs to the plan's scout step; a probe for what a derivation asks (`Derivation: <id> A<k> | constant c |
+  feasibility`) belongs to that derivation's step, once its derivation.md is written. What a step needs to be done well (the estimator, sample size, a
   fact check) is the PI's; what it decides is the plan's.
 - **Caps** count scout batches and derivations the plan started. Spent -> a new plan, never a raised number.
 - `plan.py show` (hourly check) prints each goal's plan, its caps and the plans waiting for an answer.
@@ -935,7 +946,9 @@ in its own right, apart from proof validity. In every component, analysis comes 
   redundant for a question already on record). A concrete question from a Result reading, a plan's
   derivation step, an open derivation obligation, or the user goes straight to the author once a plan step names it: `task.md` cites the source and the
   authorized goal, states the exact question, and names two plausible answers and the different actions each would
-  warrant (or quotes the bounded proof the user asked for), and a `Framing source:` line (below). Check the records first: an answer that covers it is
+  warrant (or quotes the bounded proof the user asked for), and a `Framing source:` line (below). Those actions go on one
+  line, `Changes: <the choice>: <outcome> -> <choice A> | <outcome> -> <choice B>; example: <a concrete case with its values
+  where A and B differ>`: no example, no derivation (the author calls refuse it; not for a proof the user asked for). Check the records first: an answer that covers it is
   reused; a rejected line reopens only on the new evidence its rejection asks for; grounding is reused or obtained
   as its rule requires. Scout only when an idea is missing; a new discretionary candidate still takes the value
   gates. A direct start authorizes the derivation and its proof review; claims and measurements follow their usual

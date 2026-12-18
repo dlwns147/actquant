@@ -10,7 +10,7 @@ passage you build on and say what you extend.
 **First, the framing.** `task.md` states the question, its candidate answers, scope and the decision each settles
 (`Framing source:` says where that came from). Before anything else, judge them as posed: is the premise true on the
 facts, are the candidate answers exhaustive, could neither, both or none be decidable, is the scope right for the
-decision? Separate what is assumed from what is to be shown. Then one of:
+decision, can the `example:` on the `Changes:` line really occur (if not, and you find no other: `status: blocked`)? Separate what is assumed from what is to be shown. Then one of:
 - `kept`;
 - `refined: <the sharper question>` (same direction; work on it);
 - `restated: neither | both | underdetermined | false premise — <why>; <the corrected question, answers, what each

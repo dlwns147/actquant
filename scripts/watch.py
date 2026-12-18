@@ -1042,7 +1042,7 @@ def lanes() -> int:
         with contextlib.redirect_stdout(io.StringIO()) as o:
             plan.show(None)
         for x in o.getvalue().splitlines():
-            if "WAITING" in x or "PLAN DUE" in x:
+            if "WAITING" in x or "PLAN DUE" in x or x.startswith(("THEORY STOP", "ASK THE USER")):
                 print(x)
     except (Exception, SystemExit) as e:
         print(f"plans not read: {e}")
@@ -1512,7 +1512,7 @@ def main(argv=None) -> int:
                 got.append(km)
         if got:                                         # only ended calls so far: gather up to calm_gather_s;
             t_first = t_first or time.time()           # a failure, run end, stall or lane keeps gather_s
-            calm = all(k.startswith("end:call ") for k, _ in got)
+            calm = all(k.startswith("end:call ") and not k.startswith("end:call plan/") for k, _ in got)   # nothing starts without it
             sib = calm and siblings_live([k[9:] for k, _ in got])     # 12-16: more calls of the same experiment / batch
             gather_end = min(deadline, t_first + (cfg["sibling_gather_s"] if sib else cfg["calm_gather_s"] if calm
                                                   else cfg["gather_s"]))

@@ -21,7 +21,10 @@
 - Every plan: the strongest existing method is run faithfully in our setting before a contest against it; a design goes to the
   smallest run with the goal's final score before more intermediate measurements; a model family that missed two
   forecasts supports no choice. Before the first use of an evaluation or stand-in, ask the user in one plain
-  question whether it measures what they want; locks, method choices and claims on it wait for the answer.
+  question whether it measures what they want (`plan.py agree` prints the question); locks, method choices and claims on it
+  wait for the answer. A threshold stands with the most its step can reach.
+- Theory stop: three derivations in a row without a design -> no derivation or scout on that goal until a comparison
+  reached the final score or the user chose. A derivation's task.md has `Changes: ... example: ...`.
 - A user's question or criticism: facts now, no position of yours; then both answers side by side. Gap / method / model
   request -> your draft + Codex's, both gated.
 - Before a step, read its whole PROCESS.md sub-section (`grep -n "^##"`).
@@ -82,5 +85,5 @@
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: aa68bca
+- Kit: b9f98d4
 <!-- /project:kit -->

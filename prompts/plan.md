@@ -29,13 +29,22 @@ about 30,000 tokens in all is enough to start, more only for a fact your plan re
 - What did earlier forecasts of the same family of models do? After two misses that family no longer supports a choice.
 - A different direction that deserves the same effort, and why yours is better.
 
+**Theory stop:** when `goal.md` has a `Theory stop:` line, the theory route has run dry for now: your first step is a
+comparison that reaches the goal's final score (the strongest baselines not yet run count), and a change of scope you think
+is needed goes to the user in `ask:`, with what each answer leads to.
+
 **The steps:** one to four, the first one ready to start. Each changes a decision whichever way it ends: give at least
 two outcomes a reader can tell apart from the result alone (a number, a verdict), each with what follows: another step,
-`replan` or `stop`. "Promising -> continue" is not a branch. A script reads what follows `->`: write only `S<k>`,
+`replan` or `stop`. "Promising -> continue" is not a branch. A branch with a threshold says
+what the step can reach at most (or at least) and from which fact: a bar outside that range decides nothing. A
+`derivation` step names the choice its result changes and one concrete case where the two choices differ; without one it is
+not a step. A script reads what follows `->`: write only `S<k>`,
 `replan` or `stop` there, in English; what is recorded or concluded goes before the arrow. Prefer the route theory -> design -> test against the
 strongest baseline -> revised theory; an argument or a derivation before a measurement when it settles the question. Once a design exists,
 its next step is the smallest run that gives the goal's own final score against that baseline; more intermediate
 measurements or derivations on it come after, to explain that result.
+A `derivation` or `note` is written by a model that runs no code: a step that computes on data (a simulation, a resampling, a
+fit, a score on finished rows) is a `probe`, also when it costs no GPU.
 Set caps on scout batches and derivations: how many this plan may start before it must be made again.
 
 **Portfolio** (check your steps against it): after three first tests in a row on one topic, or two follow-ups on one object

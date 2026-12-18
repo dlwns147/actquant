@@ -12,7 +12,11 @@ no code runs; your final message is the answer. The other files are those the pl
 3. Judge by the goal's acceptance criterion, what already failed, and what each step would change whichever way it ends;
    never by length, ease or readiness alone. Prefer the plan that runs the missing strongest baseline and reaches the
    goal's final score sooner; a model family whose forecasts missed twice supports neither plan.
-4. Write the final plan: one of the two, or the parts of both that fit together. Every step keeps at least two outcomes
+4. A step that computes on data is a `probe`, never a `derivation` or `note` (their author runs no code).
+   Check each threshold against the largest (or smallest) value its step can give; move or drop one it cannot reach. A
+   derivation step without a concrete case where its result changes a choice is dropped. `Theory stop:` in goal.md binds you too.
+   Keep every question to the user (`ask:`) from A and B, merged; you may not answer one for the user or call it settled.
+   Write the final plan: one of the two, or the parts of both that fit together. Every step keeps at least two outcomes
    a reader can tell apart, each leading to a step, `replan` or `stop`.
 
 When the records cannot settle it because it depends on what the user wants, set `undecided` to the one question to

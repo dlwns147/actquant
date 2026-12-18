@@ -1,0 +1,132 @@
+# Records (newest first; paths under the root folder in goal.md)
+
+- process/frontier.md (81 lines): grep it
+- process/findings.md (219 lines): grep it
+- process/observations.md (364 lines): grep it
+- process/theses.md (40 lines): grep it
+- knowledge/claims.jsonl (180 lines): grep it
+- knowledge/graveyard.jsonl (179 lines): grep it
+- knowledge/outcomes.jsonl (115 lines): grep it
+- knowledge/derivations.jsonl (28 lines): grep it
+- scouts/261219-0458-IP4E/gate_codex.md | 12-19 | Both questions address an open allocation problem. **K2 and K4 are REJECT on design, with moderate value and a first tes
+- process/derivations/tbr1/review_1.md | 12-19 | I reviewed derivation tbr1 from its files only. The algebra is correct and I found no counterexample to the statement. T
+- process/derivations/tbr1/derivation.md | 12-19 | status: derive
+- scouts/261219-0301-qphJ/dispositions.md | 12-19 | Dispositions (batch 261219-0301-qphJ; plan 1219-0246-G_80 S1; user G-90)
+- scouts/261219-0301-qphJ/gate_claude.md | 12-19 | Both candidates fail the gate.
+- scouts/261219-0301-qphJ/gate_codex.md | 12-19 | verdict: REJECT
+- process/readings/E-0155-p2/reading.md | 12-19 | "observation: 사전 판정은 미결이다. 7 MB 상태 계획 21개, 210쌍, 공통 정확도 480셀에서 K3-on replay distance의 Spearman은 0.715 [95% CI 0.536, 0.8
+- experiments/E-0155/report.md | 12-19 | E-0155: does replaying whole state plans on long non-benchmark traces order equal-byte 7 MB plans better than GGA Eq. 8?
+- experiments/E-0155/results/probes/p2.md | 12-19 | E-0155 p2 — whole-plan replay of the 21 locked 7 MB plans on 24 long traces
+- process/readings/E-0144-p2/reading.md | 12-19 | "observation: p2에서 같은 보정 draw끼리 비교한 K3 Eq. 8 − clean Eq. 8의 Spearman 차이는 s0 +0.045 [95% CI +0.005, +0.109], s1 −0.005 [−
+- experiments/E-0155/results/probes/p1.md | 12-19 | E-0155 p1 — whole-plan replay of the 21 locked 7 MB plans: STOPPED at the stop rule (step 1 smoke)
+- experiments/E-0144/report.md | 12-19 | E-0144 — First test of C-0172 (Eq. 8 state cost at the K3 KV operating point vs clean), 7 MB
+- experiments/E-0144/results/probes/p2.md | 12-19 | E-0144 p2 — K3-priced Eq. 8 scored on the 21 locked 7 MB plans (CPU only)
+- process/derivations/ops1/review_1.md | 12-19 | I've read the whole packet and checked each proof step by hand. Here is the review.
+- process/derivations/ops1/derivation.md | 12-19 | status: "derive"
+- process/derivations/fpt1/review_1.md | 12-19 | Review of fpt1
+- process/derivations/fpt1/derivation.md | 12-19 | status: "derive"
+- scouts/261218-2353-xr3j/dispositions.md | 12-19 | Dispositions (batch 261218-2353-xr3j; user G-90; one pre-gate attack and answer each)
+- process/derivations/lup1/derivation.md | 12-19 | status: "known"
+- scouts/261218-2353-xr3j/gate_codex.md | 12-19 | verdict: REJECT
+- scouts/261218-2353-xr3j/gate_claude.md | 12-19 | I've reviewed all three candidates and none is adopted: K1 goes back to its author for repair, and K2 and K3 are closed 
+- process/derivations/cst1/review_1.md | 12-18 | I'm reviewing as a proof: the mathematics holds, but what it adds to the decision is already known. Every step follows, 
+- process/notes/kvft1/note.md | 12-18 | Keep K3V3 as the incumbent and defer a new GPU test.** The existing replay contains a concrete disagreement between DEFE
+- process/derivations/cst1/derivation.md | 12-18 | cst1 — 종료 확률만 바꿨을 때의 정답 완료 효과
+- process/notes/assess1/note.md | 12-18 | CAK-1’s joint predictor is unresolved.** E-0151 p1 scored its diagonal KV approximation and a KV-only quadratic with cro
+- process/readings/E-0153-p5/reading.md | 12-18 | "observation: In the fixed-K3, roughly 7 MB state panel, the excess of capped traces with a detected gold-answer conclus
+- experiments/E-0154/report.md | 12-18 | status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
+- experiments/E-0154/results/probes/p2.md | 12-18 | E-0154 p2 — do the few dominant token positions cause C_w's wrong pair orders?
+- process/derivations/irl1/review_1.md | 12-18 | I've read every file in the folder and checked each step by hand. The proof holds, but its own Eq. 7 decides the task ag
+- process/readings/E-0154-p1/reading.md | 12-18 | "observation: 7 MB 상태 계획 21개, 공통 480개 (문항, 시드) 셀의 210쌍에서 live C_w의 정확도 차이와의 Spearman은 0.681, 계획 bootstrap 95% CI [0.474,
+- experiments/E-0153/report.md | 12-18 | E-0153 report
+- experiments/E-0153/results/probes/p5.md | 12-18 | E-0153 p5 — are the extra cap hits at 7 MB a missed stop, or a search that never arrives? (stored text, CPU)
+- process/derivations/irl1/derivation.md | 12-18 | status: "derive"
+- experiments/E-0154/results/probes/p1.md | 12-18 | E-0154 p1 — does the directly measured live readout cost C_w order the locked 7 MB state plans like accuracy?
+- scouts/261218-2325-req-GKfT/dispositions.md | 12-18 | Dispositions (batch 261218-2325-req-GKfT; user G-90)
+- scouts/261218-2325-req-GKfT/gate_codex.md | 12-18 | verdict: PARK
+- scouts/261218-2325-req-GKfT/gate_claude.md | 12-18 | I'm passing none of the three. K1 and K3 are parked, each on one cheap measurement, and K2 is rejected.
+- process/derivations/rwe1/review_3.md | 12-18 | Verdict: valid.** I checked every step, including the line citations against `facts/fq125.py`, and found no counterexamp
+- process/derivations/rwe1/derivation.md | 12-18 | status: "derive"
+- process/derivations/rwe1/review_2.md | 12-18 | Verdict: valid, with one scope gap.** Every step checks out, and I found no counterexample under A1–A2. The proof is gen
+- process/readings/E-0153-p4/reading.md | 12-18 | "observation: p4는 약 5,600만 상태 저장 비트(기록의 약 7 MB) 구간에서 공통 비교 규칙을 정할 근거를 얻었다. 잠긴 22개 plan 전체가 공유하는 문항·seed 셀은 0개였지만, A7k3를 
+- experiments/E-0153/results/probes/p4.md | 12-18 | E-0153 p4 — one score per plan on the locked 7 MB pairs: cell rule and ceiling
+- scouts/261218-0218-V35K/gate_claude.md | 12-18 | I recommend **REJECT** for K1 and K3. K2 is the only one worth running, and only after one cheap check (**PARK**).
+- scouts/261218-0218-V35K/gate_codex.md | 12-18 | verdict: REJECT
+- scouts/261218-0218-V35K/dispositions.md | 12-18 | Dispositions (batch 261218-0218-V35K; state modeling from the K3 code-flip fact, G-81)
+- scouts/261218-0109-ChTN/gate_codex.md | 12-18 | verdict: PARK
+- scouts/261218-0115-req-yYwk/dispositions.md | 12-18 | Dispositions (batch 261218-0115-req-yYwk; user G-78 non-scalar modeling)
+- scouts/261218-0109-ChTN/gate_claude.md | 12-18 | I gated both candidates. Neither passes outright: both are PARKed, each on one measurement that decides whether its full
+- scouts/261218-0109-ChTN/dispositions.md | 12-18 | Dispositions (batch 261218-0109-ChTN)
+- scouts/261217-2354-req-KSlo/dispositions.md | 12-18 | Dispositions (batch 261217-2354-req-KSlo; user G-74 '2612.12939를 개선')
+- scouts/261217-2320-oMK7/gate_codex.md | 12-18 | verdict: REJECT
+- scouts/261217-2320-oMK7/gate_claude.md | 12-18 | I reviewed all three candidates. None passes outright: K1 is parked on one cheap check, and K2 and K3 go back to their a
+- scouts/261217-2320-oMK7/dispositions.md | 12-18 | Dispositions (batch 261217-2320-oMK7; state modeling, G-81; areas by Codex 1218-areas3)
+- scouts/261217-2304-req-h15F/dispositions.md | 12-18 | Dispositions (batch 261217-2304-req-h15F; user G-72)
+- scouts/261217-1851-req-pOCl/gate_codex.md | 12-18 | verdict: REJECT
+- scouts/261217-1851-req-pOCl/gate_claude.md | 12-18 | I gated all five candidates (K1–K5). None passes as written: one is parked pending a cheap measurement and four are reje
+- scouts/261217-1851-req-pOCl/dispositions.md | 12-18 | Dispositions (batch 261217-1851-req-pOCl; user G-79 / G-80 / G-81)
+- process/readings/E-0153-p1p2/reading.md | 12-18 | "observation: MATH dev 120문항, plan당 2–18개 seed, 생성 상한 16,384에서 KV와 문항·seed를 맞추고 상태 바이트 차이를 0.2% 이내로 제한한 496쌍 중 319쌍이 정확도
+- process/readings/E-0153-p3/reading.md | 12-18 | "observation: p3는 상태 6.5–7.5 MB 범위에서 28개 plan을 잠갔다고 보고했다. 실제 비교에는 K3 KV를 공유하는 22개 plan, 211쌍이 들어갔고 상태 크기는 6.996–6.9996 M
+- process/readings/E-0152-p6/reading.md | 12-18 | "observation | 같은 최초 변경 레이어를 가진 15쌍을 제외한 261쌍에서 앞선 교환 i와 뒤의 교환 j를 비교했다. 보고된 쌍 가중 편향 T_ij−D_j는 전체 구간에서 doc1 +0.000015 ± 0
+- process/readings/E-0152-p4/reading.md | 12-18 | "observation | 동일한 state 저장량 55,986,944 bit의 24개 교환에서 가장 이른 변경 레이어와 출력 이동 M의 관계는 공통 지지집합에서도 유지됐다. pooled Spearman은 전용 토큰
+- process/readings/E-0152-p5/reading.md | 12-18 | "observation | 동일 저장량의 24개 교환에서 변경 head가 겹치지 않는 276쌍 모두 두 문서 각각에서 J_ij=max(M_i,M_j)가 J_ij=M_i+M_j보다 측정값에 가까웠다. 평균 상대오차는 
+- process/readings/E-0152-p3/reading.md | 12-18 | "observation | 동일한 state 저장량 55,986,944 bit의 24개 교환에서 출력 분포 이동 M의 평균은 0.011976 JSD, 기존 오차와의 교차항 P는 −0.011230, 기준 대비 손실 변
+- process/readings/E-0152-p2/reading.md | 12-18 | "observation | 동일한 state 저장량 55,986,944 bit에서 24개 교환을 비교했다. 기저 대비 post-sampler ΔJSD가 쌍체 2 SE를 넘은 교환은 전체 10/24, early 4/2
+- process/readings/E-0151-p1/reading.md | 12-18 | "observation: E-0149의 같은 16,384토큰 문서에서 보정 구간을 뺀 위치 2,049–16,384의 평균 JSD는 K3V3 4.08e-3, 홀수 풀어텐션 층의 K4V2 혼합 6.56e-3 nats였다
+- process/readings/E-0150-p1/reading.md | 12-18 | "observation | joint DP의 예측 비용과 측정 초과 JSD는 2K–16K, 30–178 MB의 29개 plan에서 Spearman 0.98 [보고된 95% CI 0.93, 0.99]였다. 측정 동률 
+- process/readings/E-0148-p1/reading.md | 12-18 | "observation: E-0148 p1의 2비트 조립 입력에서 fq140의 FAST=0/1 모두 c=0.81884765625, 1→3 코드 이동 8,192개와 역이동 0개, 에너지비 1.42045, 노름비 1.1
+- process/readings/E-0149-p1/reading.md | 12-18 | "observation: 고정 AWQ W4·fp32 상태에서 비벤치마크 문서 한 편을 16,384토큰 teacher forcing으로 재생했다. bf16 KV 기준 평균 JSD는 균일 K3V3가 0.00375 nat
+- process/readings/E-0147-p2/reading.md | 12-18 | "observation: E-0147 p1의 K3-on 주입 기록에서 2비트/3비트 평균 |dL| 비율은 L12 h6에서 s0 1.285 [1.204, 1.379], s1 1.223 [1.146, 1.313]이었다.
+- process/readings/E-0147-p1/reading.md | 12-18 | "observation: E-0145의 K3-on 기록에서 같은 (창, 토큰 위치)끼리 짝지어 2비트와 3비트의 평균 |dL|을 비교했다. L12 h6의 2비트/3비트 비율은 s0에서 1.285 [1.204, 1.3
+- process/readings/E-0146-p1/reading.md | 12-18 | "observation: K3 g128에서 사전 지정한 상태 폭 교환 하나를 비교했다. A의 layer 0 head 1을 2→4 bit, head 0을 4→2 bit로 바꾼 B는 768개 head 중 두 곳만 달랐고
+- process/readings/E-0145-p1/reading.md | 12-18 | "observation: E-0145 p1의 고정 donor K3 read/write 개입에서 L1 h25와 L12 h6의 2↔3비트 교환 마진 M_K1은 s0 +0.0940 ± 0.1391, s1 +0.6689 ±
+- process/readings/E-0144-p1/reading.md | 12-18 | shows: ["observation: E-0144 p1에서 보정 KV만 clean에서 K3 forward + identity STE로 바꾸자, 같은 draw의 clean Eq. 8 계획과 폭이 다른 head는 s0
+- process/readings/E-0143-p2/reading.md | 12-18 | "observation: E-0143 p2의 사전 예측은 실패했다. W4 AWQ의 고정 입력 4,096토큰에서 L21 h1/h29 × 상태 2·3·4비트의 6셀에 창 길이 64·128·256·512를 적용했을 때, 
+- process/readings/E-0143-p1/reading.md | 12-18 | "observation: E-0143 p1의 stage 1에서 사전 판정에 필요한 해상도를 얻지 못했다. 비보류 L21 h1/h29 × 2·3·4비트의 동일 calibration trace 0, prefill 이후 
+- process/readings/E-0142-p1/reading.md | 12-18 | "observation: 4,096 생성 토큰에서 아직 사고 중인 P52DB7 개발 표본 201개(107문항, seed 6·7)에서 FF 정확도 65.2%, QQ 35.3%. 쌍체 차이 +29.9%p, 문항 군집 9
+- process/readings/E-0141-p1/reading.md | 12-18 | "observation | DEC-1218-f의 등록 지표에서 균일 rank 16 + 4-write 링은 탈락 기준에 해당한다. 정적 rank 20/링의 head 평균 상대오차 비는 2–8K와 8–16K에서 각각 r
+- process/readings/E-0140-p1/reading.md | 12-18 | "observation: Qwen3.5-4B W4 AWQ, K3, 상태 4.45 bits/value, PW queue 유지, p76 개발 trace 24개에서 완전 forward-only 두 계획 모두 B보다 나쁘다
+- process/readings/E-0139-p3/reading.md | 12-18 | "observation: p3에서 replay/one-step 가격비의 head 중앙값은 2비트 0.372%, 3비트 0.747%였다. 같은 768개 head에서 gate 예측 1−a²와 비교한 log10(측정/예측
+- process/readings/E-0139-p2/reading.md | 12-18 | "observation: p2의 층 21, E-0138 A 계획 배경에서 head별 층 출력 오차의 단독 마진은 교차항을 포함한 층 출력 제곱오차 변화 ΔF와 275개 중 274개에서 같은 부호였다. 3↔4 bit는
+- process/readings/E-0138-p4/reading.md | 12-18 | 같은 write 위치에서 adjoint 창을 2K에서 4K로 늘리면 일부 동일 비용 폭 교환의 판단이 바뀌었습니다. p3에서 가져온 164개 교환 중 짝수·홀수 trace 양쪽에서 방향이 유지된 것은 3개였고, 세 
+- process/readings/E-0138-p3/reading.md | 12-18 | "observation: p3의 저장된 A·C 비용표에서, 각 층의 예산을 A 계획의 총량으로 고정해도 C 계획의 총량으로 고정해도 24/24층에서 공통 조건부 최적 배정이 없었다. A 최적에서 A 비용을 올리고 C
+- process/notes/1218-stb1cause/note.md | 12-18 | The transition-only bound is closed
+- process/notes/1218-replayratio/note.md | 12-18 | Keep the 2K Eq. 8 allocation. The stored replay and one-step prices cannot identify the same-adjoint re-injection price,
+- process/notes/1218-k3readwrite/note.md | 12-18 | Keep Eq. 8 at K3 and leave C-0174 parked.** The stored plans admit a byte-neutral early-to-late exchange on both draws. 
+- process/grounding/k2rebuild/grounding.md | 12-18 | The recoverable accuracy span is unknown.** Restoring an FP32 recurrent state can remove error carried in the GDN matric
+- process/grounding/k1ring/grounding.md | 12-18 | Keep the rank-21 static projection as the default comparator and run the K1 oracle before building a kernel.** The decay
+- process/derivations/vsp1/review_1.md | 12-18 | Review of vsp1
+- process/derivations/vsp1/derivation.md | 12-18 | status: "derive"
+- process/derivations/tvs1/review_2.md | 12-18 | I've checked every step of the revised derivation. The mathematics holds and the decision follows, so the verdict stays 
+- process/derivations/tvs1/review_1.md | 12-18 | tvs1 검토 (판정: **valid**)
+- process/derivations/tvs1/derivation.md | 12-18 | tvs1 rev.1 — K3 분기 지배 영역에서 출력 TV의 상태 비트 배분 가능성
+- process/derivations/stc1/review_3.md | 12-18 | Verdict: gap, at step 12 (Eq. 37, carried into Eqs. 38–39).** The step 11 repair is correct, and the growth bound, the d
+- process/derivations/stc1/review_2.md | 12-18 | Verdict: gap, at step 11.** Steps 1–10 hold, including the growth bound and the deletion comparison. Step 11 uses an adj
+- process/derivations/stc1/review_1.md | 12-18 | Verdict: valid.** The growth bound (Prop. 1), the error-reduction bound (Prop. 2) and the byte exchange all follow from 
+- process/derivations/stc1/derivation.md | 12-18 | STC-1 제2차 수정 — 독립 참조 열을 이용한 GDN 성장 제어와 동일 비용 할당
+- process/derivations/stb1/review_3.md | 12-18 | Verdict: valid.** Every step holds under A1–A4, and I could not build a counterexample. The decision it supports is "sto
+- process/derivations/stb1/review_2.md | 12-18 | Verdict: gap.** Theorems 1–3 and the arithmetic hold. The gap is in the second paragraph of step 13, which is part of th
+- process/derivations/stb1/review_1.md | 12-18 | I've checked the stb1 proof line by line. **Verdict: valid.** Every step holds under A1–A4, and I could not build a coun
+- process/derivations/stb1/derivation.md | 12-18 | STB-1 revision 2 — GGA+PW-S8 상태의 유한 시간 상대 반경 판정.
+- process/derivations/srp1/review_3.md | 12-18 | Verdict: valid.** Every step follows from the assumptions as stated, and I could not build a counterexample that satisfi
+- process/derivations/srp1/review_2.md | 12-18 | The derivation's algebra is correct, but its main new claim goes further than the proof supports. **Verdict: gap at step
+- process/derivations/srp1/review_1.md | 12-18 | srp1 검토: 수학은 맞지만 Eq. 8보다 낫다는 근거가 없습니다
+- process/derivations/srp1/derivation.md | 12-18 | SRP-1 수정본 2 — 재주입 오차와 adjoint 수명을 분리한 GDN 혼합 정밀도 비용
+- process/derivations/rwe1/review_1.md | 12-18 | Verdict: gap at step 4.** The theorem itself (exact clamped table plus margin test) is correct, and I found no counterex
+- process/derivations/nsm1/review_3.md | 12-18 | 먼저 상태를 짧게 말씀드립니다. 파일을 모두 읽었고, 각 단계를 검산해 심사를 마쳤습니다. 결과는 아래와 같습니다.
+- process/derivations/nsm1/review_2.void.md | 12-18 | Review of nsm1, revision 2
+- process/derivations/nsm1/review_1.md | 12-18 | 판정: `valid`.** 증명 단계 중 성립하지 않는 곳은 없었고, A1–A7을 만족하면서 명제를 깨는 반례도 만들지 못했습니다. 다만 결정에 걸리는 두 지점이 있습니다.
+- process/derivations/nsm1/derivation.md | 12-18 | nsm1 개정 1 — GDN 상태 비용에서 행렬 정보가 바꾸는 결정
+- process/derivations/kvl1/review_1.md | 12-18 | Verdict: `known`. Every step of the proof checks out, and I found no counterexample to the statement as written.** Three
+- process/derivations/kvl1/derivation.md | 12-18 | status: "derive"
+- process/derivations/ksm1/review_1.md | 12-18 | ksm1 증명 검토 (KSM-1: 부호 있는 답변 마진 기반 KV 비용)
+- process/derivations/ksm1/derivation.md | 12-18 | KSM-1 — 유한한 KV 양자화에 따른 답변 마진의 부호와 정밀도 배분.
+- process/derivations/kmd1/review_1.md | 12-18 | 결론: 수학은 맞지만, 결정에 쓰이는 핵심은 이미 알려진 결과(`known`)입니다.** 정리 2의 1차 상쇄는 task.md의 두 gate가 이미 유도했고, 이 유도가 더한 부분은 결정을 바꾸지 않습니다.
+- process/derivations/kmd1/derivation.md | 12-18 | KMD1 — K3에서 KV 그룹의 범위 변화가 상태 비트 배분에 주는 비용
+- process/derivations/k3b1/review_1.md | 12-18 | 검토 결과: k3b1 (K3B-1)
+- process/derivations/k3b1/derivation.md | 12-18 | K3B-1 — K3에서 상태 폭 교환의 유한 응답을 Eq. 8과 비교하는 조건과 부호 있는 상계.
+- process/derivations/drr1/review_2.md | 12-18 | Verdict: `known`.** I checked every step of rev.1 and found no gap and no counterexample. But the only thing the stateme
+- process/derivations/drr1/review_1.md | 12-18 | Verdict: gap.** It is a local gap in one corollary of Theorem 1, the affine lemma. Theorems 2–4, and every number in ste
+- process/derivations/drr1/derivation.md | 12-18 | DRR-1 rev.1. 실제 GGA+PW-S8의 재반올림 오차와 그 오차에서 유도할 수 있는 상태 가격의 범위.
+
+552 older files not listed; same folders: process/readings/*/reading.md, process/derivations/*/derivation.md, process/derivations/*/review_*.md, process/notes/*/note.md, process/grounding/*/grounding.md, process/consults/*/answer.md, experiments/E-*/results/probes/p*.md, experiments/E-*/report.md, experiments/E-*/audit_*.md, scouts/*/gate_*.md, scouts/*/dispositions.md
