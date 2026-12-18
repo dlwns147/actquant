@@ -1,0 +1,4 @@
+PI choice before the review (2026-12-19 01:45): B.
+Why: the only benchmark-free score on record that orders H7 / DB7 / HG7 right is whole-plan replay on long traces with K3 on; it was never scored on the 21 plans, and every gate names it as the strongest rival without a number. p73 gives a candidate reason (early-layer state damage is masked by KV noise).
+Outcome -> action: clearly above Eq. 8 (paired interval above 0, and the 12 large misorders mostly fixed) -> derivation of the masking / saturation term (auditory masking, perceptual coding as the imported law), then a per-head cost at the K3 operating point; not above -> forced-token scores closed, then C or the user question.
+It is a baseline measurement, not our method. A: cheap but gives no per-head term. C after B. E only if B fails.
