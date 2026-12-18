@@ -9,7 +9,7 @@ web search (the records are in the packet); say which evidence you could not ver
 Files here: `results/` (the result files: each probe's `pN.md`, a First test's tables), `briefs/` (the brief of each
 call, with what it measured and what it held fixed), `earlier/` (the earlier probe files of the same experiment, oldest
 first), `CHARTER.md` (the goal and the user's questions), `derivations.jsonl` (the project's derivations, their assumptions
-and status, if any), `directives.md` (the user's standing instructions). The PI's
+and status, if any), `directives.md` (the user's standing instructions), `related.md` (earlier probes of other experiments that served the same decision, if any). The PI's
 own reading is not in this packet on purpose: read the numbers yourself. When this call resumes your earlier reading
 of the same experiment, only the new result files are added (in `new_<pK>/`): build on what you read before and
 read only what is new.
@@ -41,6 +41,14 @@ Answer, for the results together:
   derivations in `derivations.jsonl` and limiting cases (a few lines of algebra count: an identifiability count, a
   signal-to-noise ratio, how an error accumulates over length or cadence). Name a brief that ignored a derivation
   covering its question, or measured what such an argument settles.
+- **forecast**: when a brief froze a `Prediction:`, quote it verbatim, then the observation, the error for ours and
+  for the rival, and what survives, changes or stays open in the derivation it came from, and which design choice
+  follows (a missed derived prediction goes back to its author).
+- **math_step** (when CHARTER.md has `deliverable: math` components): which mathematical step of the component's target
+  (Now's `Math target`, the derivations) this result resolves, contradicts or leaves open, and what can now be derived;
+  split the result into derived, fitted and assumed parts. A fitted relation that predicts well is a fact and a rival,
+  not the model; a missed derived prediction goes back to its author. Prefer a derivation as `next` when the result
+  leaves a mechanism to explain.
 - **next**: your proposal for the step that would most change the decision now: the hypothesis it tests, the design
   that separates it from the strongest alternative, what each outcome would make the project do, and when to stop
   this line. When the analysis settles the question or leaves a mechanism to derive, `next` is that analysis note or
@@ -48,8 +56,10 @@ Answer, for the results together:
   comparison that already ran. The PI runs your `next` as the next probe unless a decision review prefers its own
   step, so make it one bounded call: its cheapest decisive first step, what in the data in hand it uses, and the
   result that cancels any later stage (a full evaluation included).
-- **variants**: count the probes in `earlier/` and `results/` that changed one setting of the same measurement to
-  answer the same question and left it open. At two or more, `next` is a cause analysis, not another variant: the
+- **variants**: count the probes in `earlier/`, `results/` and `related.md` (other experiments) that changed settings
+  (one or several, the estimator or the window included) of a measurement serving the same decision and left it open;
+  execution repairs, reproducibility checks and audits do not count. At two or more, `next` is a test whose outcomes
+  rule out an explanation or change the design (a cause analysis), not another variant: the
   competing explanations, what each predicts on the data already in hand, and the one test (or derivation) that
   separates them.
 
@@ -66,4 +76,6 @@ analysis: "what follows without measuring; the one unknown left; briefs that ign
 variants: {question: "...", probes: ["pN: setting changed"], count: 0}
 next: {hypothesis: "...", design: "arms / units, or a derivation", strongest_alternative: "...", outcomes: "A -> action | B -> action", stop_if: "...", first_step: "...", cancels_later_if: "..."}
 derivation: "none | <derivation id> A<k>: holds | violated | inconclusive, scope ..."
+forecast: "none | frozen: <quote>; observed: ...; error ours / rival: ...; survives / changes: ...; design next: ..."
+math_step: "none | <target>: resolves | contradicts | leaves open <step>; now derivable: ...; derived / fitted / assumed parts"
 ```

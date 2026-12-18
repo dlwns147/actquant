@@ -17,7 +17,9 @@ several review rounds). Before any proof, answer in a few lines:
 - **Inputs**: what computing both forecasts needs (constants, observables), and for each: in `facts/`, measurable by a
   named cheap check, or not observable. The held-out units the forecast would be checked on, and the precision needed
   to tell the two forecasts apart given the measured noise.
-- If an input the decision needs is not observable, or no available held-out set could separate the forecasts, stop:
+- A missing number alone does not block: derive the conditional result with the unknown as a named constant and list
+  it under Obligations. If no conditional statement would serve the decision (an input it needs is not observable, or
+  no available held-out set could separate the forecasts), stop:
   `status: blocked` with the cheapest permitted check that would change this and what each outcome would mean (no such
   check: the condition that would reopen the question). Otherwise
   `status: derive` and write the derivation below. A pure proof deliverable (the charter asks for the statement
@@ -37,7 +39,11 @@ Write the derivation:
   result that would show the model wrong. Fit the constants on facts already in `facts/` first and predict one fact
   you did not fit. Give the strongest alternative model's prediction for the same quantities and where the two
   diverge. Keep a decision threshold (a cut chosen for a test) apart from a prediction; a number you cannot derive is
-  marked as judgment.
+  marked as judgment. Mark each prediction's source: derived (the equation or step), fitted (constants fitted on
+  which facts) or judgment. A fitted relation in `facts/` is a rival to beat or a fact to explain, never the model.
+- **Design**: the design choice the result fixes for the decision in `task.md` (a method, an allocation, a rule), how
+  it differs from the incumbent, and the cheapest test that decides it against the strongest baseline at equal
+  resources with your prediction for both; or `none` with the blocker that prevents a design.
 - **Obligations**: the constants to measure and the assumptions to check, each with the cheapest check and what each
   outcome means for the scope (a violated assumption narrows the scope or needs a new derivation; it does not refute a
   correct proof).
@@ -57,7 +63,8 @@ statement: "..."
 proof: "step 1 ... (A1) ... step k ..."
 consequences: ["for the decision: ..."]
 does_not_imply: ["..."]
-predictions: [{quantity: "...", value: "number or interval", from: "derived (steps) | judgment", uncertainty: "...", refuted_if: "..."}]
+predictions: [{quantity: "...", value: "number or interval", from: "derived (eq / step) | fitted (facts) | judgment", uncertainty: "...", refuted_if: "..."}]
 rival: {model: "...", predictions: "...", diverges_at: "..."}
+design: {choice: "... | none", differs_from_incumbent: "...", deciding_test: "arms, baseline, units | blocker: ..."}
 obligations: [{what: "constant c | assumption A2", check: "...", outcomes: "..."}]
 ```

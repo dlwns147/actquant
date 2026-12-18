@@ -17,13 +17,16 @@
 - Before a step, read its whole PROCESS.md sub-section (`grep -n "^##"`).
 - Each probe / First test result gets a Codex Result reading before it moves the plan; the next probe runs its
   `next` (else a decision review first); two failed variants -> a cause analysis. A probe first states what theory,
-  research and data already give (`Grounding:`, `Analysis:`, `Derivation:`). Math components close by a derivation.
+  research and data already give (`Grounding:`, `Analysis:`, `Derivation:`). Math components close by a derivation;
+  a fitted relation is a fact and a rival, never their model (Now keeps each one's `Math target`).
 - Replies (after compaction too): plain Korean, answer first, terms in words, numbers with comparison;
   facts / your proposal / Codex's (or pending) / decided kept apart. General claims need a derivation or scope.
   Files in English.
 - Every status or progress report opens with the goal status: the charter criterion, met / not met, the best result
-  against the reference, credited only to what produced it (PROCESS.md "Goal status first"). Closed candidates are
-  what they ruled out, not progress.
+  against the reference, credited only to what produced it, and the cycles completed (a derived design tested
+  against the strongest baseline with a frozen prediction, fed back to theory) (PROCESS.md "Goal status first").
+  Closed candidates are what they ruled out, not progress. A valid derivation's `design` goes to its test before
+  another derivation on the same target; every contest states both predictions in advance.
 - A session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).

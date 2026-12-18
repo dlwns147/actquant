@@ -18,10 +18,14 @@ Check, in order:
    proof validity and forecast readiness separately; lead with the first counterexample, unsupported step or
    feasibility error that changes either verdict.
 
-6. **Open assumptions**: rank the assumptions not yet shown to hold by the decision each changes; for each, its
+6. **Design**: does the author's `design` follow from the statement (not from judgment or a fitted relation), differ
+   from the incumbent, and come with a test against the strongest baseline at equal resources whose outcomes the
+   predictions separate? A missing or unsupported design is a review point; `none` needs its blocker.
+
+7. **Open assumptions**: rank the assumptions not yet shown to hold by the decision each changes; for each, its
    cheapest check (an argument, data in hand, or a measurement).
 
-7. **Predictive readiness**, judged apart from validity: does the derivation give numerical predictions that follow
+8. **Predictive readiness**, judged apart from validity: does the derivation give numerical predictions that follow
    from it (not judgment), with uncertainty and a refuting result; are its constants fitted on the facts and does it
    predict a fact it did not fit; does it state the strongest alternative model's prediction on the same facts and
    where they diverge? A valid proof that cannot yet tell the two models apart is `not ready`, with what is missing.
@@ -35,5 +39,6 @@ points: [{at: "step k | A2 | statement | consequence", issue: "...", fix: "..."}
 counterexample: "... or none"
 scope: "where the statement holds given the facts"
 open: [{assumption: "A2", decision_it_changes: "...", cheapest_check: "..."}]
+design: "follows | unsupported: why | none: blocker"
 predictive: "ready | not ready: what is missing (derived numbers, fitted constants, a held-out fact, the rival's prediction)"
 ```

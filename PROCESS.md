@@ -123,7 +123,9 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 - **Goal status first** (12-18: a PI reported ten closed candidates as progress and led with a gain from another
   component; the user had to ask whether anything beat the reference). Every progress or status report (replies,
   Status summary, Findings digest) opens with one line per goal it covers: the charter criterion, met / not met /
-  unresolved by the evidence of record, and the best result so far against the reference. A result is credited only
+  unresolved by the evidence of record, the best result so far against the reference, and the cycles completed (a
+  design derived from theory, tested against the strongest baseline with a frozen prediction, the result fed back to
+  the derivation: count and the last one). A result is credited only
   to what produced it (the component, with its scope and evidence status); a gain elsewhere counts toward a goal only
   as far as its criterion allows, and recorded decisions on what counts are followed. Closed candidates are reported
   as what they ruled out, never as progress toward the goal.
@@ -230,6 +232,11 @@ state).
   experiment closes (an outcomes row, no live call naming it and no live run of it; a local run lives while any
   process of its process group or session does) and wakes on an unregistered process of the project older than 2 h
   (end it, or restart it with `bg`). Nobody leaves a loop running that no record owns.
+- **Detached jobs** (a run, a chain of stages) start with `spawn <log> <log> <cmd...>` (or `bg`), in their own
+  session; never `nohup ... &` or a bare `&`: such a job stays in the Bash call's process group, and Claude Code
+  kills that group when the call is stopped, runs past its timeout into the background and ends, or the session
+  ends; the job vanishes with an empty log. The launch guard refuses `nohup` and a trailing `&` in a project folder
+  (a `&` with a `wait` in the same command, or after `setsid`, passes).
 - **ssh reuse.** Remote checks (GPU state, job alive, log tail) reuse one ssh connection per server: the hook adds
   ControlMaster / ControlPersist to ~/.ssh/config and every ~/.ssh/*.conf with hosts (configs passed with `ssh -F`); a
   config kept elsewhere needs the same block (templates/site_status.example.sh shows the options inline).
@@ -508,10 +515,14 @@ Codex makes its own choice at the points where the direction is set, before it s
   distinguishing the options; one Codex review of the set (reuse one that covers the same options and evidence); new
   proposals still take the value gate. Work inside a scope the user already set starts first; ask only what remains.
 - Write `process/decisions_calls/<id>/decision.md`: the decision and, except for areas, 2-4 options (one of them the
-  best option on another goal or topic), each with the decision it would change, readiness and cost, and the
-  Portfolio lines; **not** the PI's choice. Copy CHARTER.md, process/frontier.md, RESEARCH.md, process/directives.md
-  there first, then write your own choice in `process/decisions_calls/<id>.pi.md` (outside the packet) and in Now (12-18:
-  a RESEARCH.md copied after the PI wrote its choice in Now showed it to the reviewer); `cp prompts/decision_review.md <dir>/PROMPT.md`, `cxl <dir>
+  best option on another goal or topic, and one that reaches the charter's acceptance criterion directly: the
+  shortest route to its acceptance test from the best derived design, or why none is ready), each with the decision
+  it would change, readiness and cost, and the Portfolio lines; **not** the PI's choice. Copy CHARTER.md,
+  process/frontier.md, process/directives.md there and write `facts.md`: the measured facts the decision rests on,
+  each with its result or reading file; each goal's criterion, the incumbent and its number; the `Math target` lines;
+  options ruled out with their reasons; no plan, no "method in use", no choice. Never RESEARCH.md: its Now carries the
+  PI's framing. Then write your own choice in `process/decisions_calls/<id>.pi.md` (outside the packet) and in Now;
+  `cp prompts/decision_review.md <dir>/PROMPT.md`, `cxl <dir>
   <dir>/review.md <dir>/review.jsonl` (sol low, no search: the records are in the packet).
 - Compare its `own` choice and ranking with yours: the same -> go; different -> a decisions.jsonl row with both
   reasons, the PI decides (every decisions.jsonl row names its Codex source: `"codex": "<review / reading / gate /
@@ -532,7 +543,8 @@ Codex reads every exploratory result blind and proposes the next step itself; th
 ```
 R=process/readings/<E>-<pN>; mkdir -p $R/results $R/briefs $R/earlier
 cp $D/results/probes/pN.md $R/results/; cp $D/calls/exec_pN.PROMPT.md $R/briefs/; cp $D/results/probes/p<earlier>.md $R/earlier/
-cp CHARTER.md $R/; cp knowledge/derivations.jsonl $R/ 2>/dev/null; cp process/grounding/<id>/grounding.md $R/ 2>/dev/null; python3 scripts/directives.py pi > $R/directives.md
+cp CHARTER.md $R/; cp knowledge/derivations.jsonl $R/ 2>/dev/null; # + $R/related.md: earlier probes of any experiment on the same decision
+ cp process/grounding/<id>/grounding.md $R/ 2>/dev/null; python3 scripts/directives.py pi > $R/directives.md
 cp prompts/result_reading.md $R/PROMPT.md; source scripts/kit.sh
 cxm "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading" "$PWD/$R/reading.md"   # astra: cx
 ```
@@ -855,7 +867,10 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
   <id>`, "Decision review"); `ex` checks the line and the named review. A First test that tests a model carries
   `Prediction: <the model's predicted value or interval and its source> vs <the strongest rival's>; <units> give a
   standard error of <x>, enough to separate them` (from the derivation or note), or `Prediction: none — <the one
-  missing fact this measures>`; thresholds come from the predictions, not chosen by feel; `ex` checks the line. It runs as an exploratory probe
+  missing fact this measures>`; thresholds come from the predictions, not chosen by feel; `ex` checks the line.
+  Every contest (a brief with a `Contrast:` line, First test or probe) states both sides in advance: `Prediction:
+  <ours: value, interval, inequality or rank, and its source> vs <the strongest baseline at equal resources: ...>`;
+  `none` only for a feasibility fact (`Prediction: none — feasibility: <the fact>`); `ex` refuses a contest without it. It runs as an exploratory probe
   (`ex $E pN sonnet <cap>`): no design review, no lock; every comparison and the units looked at are recorded.
 - Its result is applied at once as the brief said (which of go / retire / in between it is: after its Result
   reading) and reused wherever the same assumptions hold; never a second probe of the same contrast:
@@ -897,7 +912,9 @@ and never close it. In every component, analysis comes before measurement.
   $P/PROMPT.md`; author `cx` (Codex) or `cl` (Claude) to `$P/derivation.md`; save its block.
 - **Feasibility first** (in the same author call): the author names the nearest known result, the forecast that
   separates it from the simplest strong rival, the inputs both need (in `facts/`, measurable, or not observable) and
-  the held-out precision needed. `status: known` -> cite and stop, no review; `status: blocked` -> no proof round: the
+  the held-out precision needed. A missing number alone never blocks: the author derives the conditional result
+  (the unknown kept as a named constant) and lists the constant as an obligation. `status: known` -> cite and stop,
+  no review; `status: blocked` (only when no conditional statement would serve the decision) -> no proof round: the
   named cheapest check runs first (a probe naming `Derivation: <id> feasibility`) or the blocker goes to Now;
   `status: derive` -> the proof review below, which also checks the feasibility answers.
 - **Proof review** by the other model, fresh: `$P/review_N/` with the same files plus `derivation.md`, `sed
@@ -917,8 +934,14 @@ and never close it. In every component, analysis comes before measurement.
   | `invalid` | the counterexample is recorded; the author revises the statement (a new round) or stops |
   | `known` | cite it and stop |
 - **Record**: `knowledge/derivations.jsonl` `{id, component, claim, file, assumptions:[{id, status: assumed | holds
-  (ref) | violated (ref)}], statement, review, verdict, date}`; the claim cites it as evidence
+  (ref) | violated (ref)}], statement, review, verdict, design, date}`; the claim cites it as evidence
   (`{"type":"derivation","ref":"<id>"}`), scoped "under A1..An".
+- **Design** (the author's `design` field, checked by the proof review): the design choice the result fixes (a method,
+  an allocation, a rule), how it differs from the incumbent, and the cheapest test that decides it against the
+  strongest baseline with the derivation's prediction; or `none — <the blocker>`. A valid derivation with a design
+  goes to that test (a First test with its `Prediction:`) before another derivation on the same target; a blocker is
+  checked (its controlling measurement) before another derivation that rests on it. The theory -> design -> test ->
+  revised theory cycle is what the goal counts ("Goal status first").
 - **Open assumptions stay visible**: the proof review ranks the open assumptions by the decision each changes and its
   cheapest check (`open:` in its block); Now keeps one line per valid derivation with the top open ones, and every
   Result reading packet gets `knowledge/derivations.jsonl`.
@@ -928,7 +951,14 @@ and never close it. In every component, analysis comes before measurement.
   result marks that assumption holds or violated in its scope (its Result reading says which); a violated assumption
   narrows the statement's scope or starts a new derivation; it never retires a valid proof, and no general claim on the
   component is stated from a measurement (a measurement is a fact with its criterion, units and scope). The charter's
-  final acceptance test (if it names one) still runs as an experiment.
+  final acceptance test (if it names one) still runs as an experiment. A prediction tested and missed goes back to
+  its author (a revision, or a new derivation that explains the miss); measurements after a miss only for an
+  assumption or constant a derivation names.
+- **The math target stays.** Now keeps one `Math target` line per such component: the relation, mechanism or bound sought, and its open
+  mathematical step. A fitted relation (constants fitted on measured data) is a fact with its criterion and scope:
+  never the component's model, never credit toward its goal, and a rival a derivation's predictions are compared
+  with. The target changes only by a recorded decision that says so. Predictions name their source: derived (the
+  equation), fitted (the facts) or judgment.
 - Several derivations of one component may run in parallel (different models, assumptions or routes); the GPU
   lanes do not set their pace ("Idle lanes: report" in "GPU lanes").
 
@@ -1097,7 +1127,9 @@ tests, exploratory probes).
 - **Analysis first.** Every probe brief has `Analysis: <what already follows from the definitions, earlier results,
   derivations and limiting cases; the one quantity still unknown that this probe measures>` and `Derivation: <id>
   A<k> | note <process/notes/id> | none — <why none bears on it>`; a question the analysis cannot settle in a few
-  lines gets an analysis note first ("Step 1: Derivation").
+  lines gets an analysis note first ("Step 1: Derivation"). In a project with `deliverable: math` components, a
+  `Derivation: none` brief also has `Feeds: <derivation id or component> — <the input or step it supplies> | not
+  math — <why the question is outside every math component>` (`ex` checks it), so fact gathering serves the target.
 - **One call carries every open fact** of the experiment. Every probe brief has `Stop if: <the result of its cheap
   first step, or the data in hand, that cancels each later stage>`: a full evaluation (a benchmark contest) is a later
   stage that runs only when the earlier stages leave its question open. A later probe adds `Already measured:
@@ -1108,8 +1140,11 @@ tests, exploratory probes).
   <exec_pK.PROMPT.md>`; from the fifth on also `Plan: <the facts still open, all in this call, what each answer
   changes>`. One reading backs one brief. `ex` checks these lines (and `Analysis:` / `Derivation:`) and that each
   named file exists.
-- **Variants stop at two.** A probe that changes one setting of an earlier probe's measurement to answer the same
-  question is a variant. After two variants that left the question open, the next step is a cause analysis, not a
+- **Variants stop at two.** A probe that changes settings (one or several, the estimator or the window included) of
+  an earlier measurement to answer the same decision is a variant, in this experiment or another; execution repairs,
+  reproducibility checks and audits are not. The reading packet's `related.md` lists the earlier probes of any
+  experiment that served the same decision, one line each with its result. After two variants that left the decision
+  open, the next step is a test whose outcomes rule out an explanation or change the design, i.e. a cause analysis, not a
   third variant: the competing explanations, what each predicts on the data in hand, and one test that separates them
   (or a Derivation); the Result reading proposes it (prompts/result_reading.md). A needed fact is still measured, once
   the analysis says which.

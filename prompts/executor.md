@@ -106,7 +106,10 @@ End `pN.md` with its status: `prepared` or `launched` (above), `probed` when the
 7. **Every job records its own end.** Its log starts and ends with stamps, it appends its result line to the
    experiment's jobs.jsonl when it ends, and it exits with the workload's own code:
    `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/{E}/jobs.jsonl; exit $rc' > <log> 2>&1`
-   (in an sbatch script: the same lines around the command). Each job gets its own new log, never one an earlier job wrote. Where the brief's `Job scratch:` line names one (a disk
+   (in an sbatch script: the same lines around the command). A local job starts detached with
+   `source scripts/kit.sh; spawn <log> <log> bash -c '<the line above, without its redirection>'` (its own session;
+   the printed pid goes into the `submitted` line), never `nohup ... &`: a job in your Bash call's process group is
+   killed when the call or your turn ends early, with an empty log (the guard refuses it). Each job gets its own new log, never one an earlier job wrote. Where the brief's `Job scratch:` line names one (a disk
    local to the compute node), a queued job writes its scheduler output, logs, outputs and caches there, never
    repeatedly to the project's network disk; on exit (a `trap ... EXIT`, so a failure copies too) it copies the log
    and only the results the prereg needs to `experiments/{E}/results/`, removes its scratch folder, and still appends

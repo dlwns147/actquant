@@ -13,7 +13,10 @@ In a project folder it also refuses killing by pattern (`pkill -f`, `killall`): 
 dataset download (`hf download`, snapshot_download) on a machine with no GPU and a capped user memory, unless it
 runs through srun / sbatch / ssh (12-14).
 Anywhere on the machine it refuses starting a top-model call (Opus, Fable, Mythos, gpt-6.3-astra, or no model named)
-above effort medium (`--effort high|xhigh|max`, `model_reasoning_effort=...`, an effort env variable) (user 12-15)."""
+above effort medium (`--effort high|xhigh|max`, `model_reasoning_effort=...`, an effort env variable) (user 12-15).
+In a project folder it refuses `nohup` and a background `&` (unless the command `wait`s or uses setsid): such a job
+stays in the Bash call's process group, which Claude Code kills when the call is stopped or outlives the session
+(issue 261218-0745-qtopics-b90a: three chains vanished with empty logs); `spawn` / `bg` start their own session."""
 import json
 import os
 import re
@@ -21,7 +24,7 @@ import sys
 from pathlib import Path
 
 LAUNCH_GUARD_SINCE = 1797208800   # 2026-12-14 09:40 KST
-RUN = re.compile(r"(?:^|[;&|(`\n])\s*(?:(?:nohup|setsid|exec|time|timeout\s+\S+|env(?:\s+\w+=\S+)+|\w+=\S+)\s+)*"
+RUN = re.compile(r"(?:^|[;&|(`\n])\s*(?:(?:nohup|setsid|exec|time|timeout\s+\S+|env(?:\s+\w+=\S+)+|\w+=\S+|spawn\s+\S+\s+\S+|bg\s+\S+\s+\S+\s+\S+)\s+)*"
                  r"(?:(?:bash|sh)\s+((?:-\S+\s+)*))?([^\s;&|)`'\"]*launch\.sh)(?=$|[\s;&|)`'\"])")
 
 
@@ -33,6 +36,8 @@ HIGH = re.compile(r"(?:--effort[=\s]+|model_reasoning_effort\s*=\s*\\?[\"']?|EFF
 TOP = re.compile(r"opus|fable|mythos|astra", re.I)
 LOWER = re.compile(r"sonnet|haiku|gpt-6\.2-sol|\bsol\b", re.I)
 ARG = re.compile(r"(?<=\s)(?:'[^']*'|\"(?:[^\"\\]|\\.)*\")")
+BGJOB = re.compile(r"(?<![&>|<])&(?![&>])")
+NOHUP = re.compile(r"(?:^|[;&|(`\s])nohup\s")
 KILL = re.compile(r"(?:^|[;&|(`\s])(?:pkill\s+(?:[^;&|]*\s)?-\w*f|killall\s)")
 
 
@@ -141,6 +146,11 @@ def main() -> None:
         deny("Never kill by pattern (pkill -f / killall): on a shared machine it hits other sessions' and users' "
              "processes (12-14: an executor ran pkill -f on a download). Find the exact pid (pgrep -af, check the "
              "command line) and kill that pid.")
+    if project_root(cwd) and (NOHUP.search(bare) or (BGJOB.search(bare) and not re.search(r"\b(wait|setsid)\b", bare))):
+        deny("No `nohup` or background `&` (kit guard): the job stays in this Bash call's process group, which Claude "
+             "Code kills when the call is stopped, times out or the session ends, so it vanishes with an empty log. "
+             "Start it in its own session: `source <kit>/scripts/kit.sh; spawn <log> <log> <cmd...>` (prints its pid) "
+             "or `bg <E|pi> <name> <hours> <cmd...>` for a helper (PROCESS.md \"Detached jobs\").")
     if DL.search(cmd) and not ELSEWHERE.search(cmd) and project_root(cwd):
         why = download_here(project_root(cwd))
         if why:

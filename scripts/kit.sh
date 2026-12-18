@@ -157,6 +157,10 @@ cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'imp
 #     `Added: none | <choices not in either gate's design>`; an addition marked [verdict] names
 #     process/decisions_calls/<id> with a non-empty review.md.
 #   written after PRED_SINCE, a First test brief: `Prediction: <model vs rival, precision> | none — <the missing fact>`.
+#   written after FEEDS_SINCE, a `Derivation: none` brief in a project whose CHARTER.md has `deliverable: math`:
+#     `Feeds: <derivation id or component> — <what it supplies> | not math — <why>`.
+#   written after CONTEST_SINCE, any brief with a `Contrast:` line: `Prediction: <ours> vs <the strongest baseline>`, or
+#     `Prediction: none — feasibility: <the fact>`.
 #   written after GROUND_SINCE: `Grounding: process/grounding/<id>` (its grounding.md non-empty) | `none — <why>`.
 PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
 BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
@@ -164,13 +168,15 @@ NEXT_SINCE=${NEXT_SINCE:-"2026-12-18 00:00 +0900"}
 ADDED_SINCE=${ADDED_SINCE:-"2026-12-18 02:00 +0900"}
 GROUND_SINCE=${GROUND_SINCE:-"2026-12-18 03:00 +0900"}
 PRED_SINCE=${PRED_SINCE:-"2026-12-18 03:00 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" <<'PYEOF'
+FEEDS_SINCE=${FEEDS_SINCE:-"2026-12-18 21:00 +0900"}
+CONTEST_SINCE=${CONTEST_SINCE:-"2026-12-18 23:00 +0900"}
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" <<'PYEOF'
 import re, sys
 from datetime import datetime
 from pathlib import Path
 D, pid = Path(sys.argv[1]), sys.argv[2]
 ts = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M %z").timestamp()
-probe_since, basis_since, next_since, added_since, ground_since, pred_since = map(ts, sys.argv[3:9])
+probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since = map(ts, sys.argv[3:11])
 B = D / "calls" / f"exec_{pid}.PROMPT.md"
 if not B.is_file():
     sys.exit(0)
@@ -197,6 +203,19 @@ if new:
     if kind == "none":
         if len(re.sub(r"^none\W*", "", arg)) < 10:
             refuse("'Derivation: none' needs its reason")
+        ch = Path("CHARTER.md")
+        if (B.stat().st_mtime >= feeds_since and ch.is_file()
+                and re.search(r"deliverable:\s*`?math", ch.read_text(errors="replace"))):
+            fd = line("Feeds")
+            if not fd:
+                refuse("add 'Feeds: <derivation id or component> — <the input or step it supplies to the math target> | "
+                       "not math — <why the question is outside every math component>' (PROCESS.md 'Step 3: Probe')")
+            f = fd.group(1).strip()
+            if re.match(r"not math\b", f):
+                if len(re.sub(r"^not math\W*", "", f)) < 10:
+                    refuse("'Feeds: not math' needs its reason")
+            elif len(f) < 10:
+                refuse("'Feeds:' needs the target and what the probe supplies to it")
     elif kind == "note":
         nd = arg.split()[1] if len(arg.split()) > 1 else ""
         nf = Path(nd) / "note.md" if Path(nd).is_dir() else Path(nd)
@@ -238,6 +257,13 @@ if first_test and B.stat().st_mtime >= pred_since:
                "give SE <x>' or 'Prediction: none — <the one missing fact it measures>' (PROCESS.md 'Step 1: First test')")
     if re.match(r"none\b", pr.group(1).strip()) and len(re.sub(r"^none\W*", "", pr.group(1).strip())) < 10:
         refuse("'Prediction: none' needs the missing fact it measures")
+if line("Contrast") and B.stat().st_mtime >= contest_since:
+    pr = line("Prediction")
+    p = pr.group(1).strip() if pr else ""
+    if not (re.search(r"\bvs\.?\b", p) and not re.match(r"none\b", p)) and not re.match(r"none\W+feasibility\b", p):
+        refuse("a contest (a 'Contrast:' line) states both sides in advance: 'Prediction: <ours: value, interval, "
+               "inequality or rank, and its source> vs <the strongest baseline at equal resources: ...>' "
+               "('Prediction: none — feasibility: <the fact>' only for a feasibility fact) (PROCESS.md 'Step 1: First test')")
 if n >= 1 and not line("Already measured"):
     refuse("an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>'")
 if n >= 4 and not line("Plan"):
