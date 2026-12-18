@@ -16,9 +16,10 @@ comparison, setting, benchmark or intermediate claim is not a component unless t
 output. The PI records status and evidence in RESEARCH.md Now and revalidates components and assignments whenever the
 goal changes.
 Each component also says how it is closed: `deliverable: experiment` (the default: a measured result) or
-`deliverable: math` (a derivation reviewed as a proof: assumptions, statement, proof; measurements only for its
-constants and assumption checks, and the final acceptance test if this line names one; PROCESS.md "Step 1:
-Derivation").
+`deliverable: math` (a derivation reviewed as a proof: assumptions, statement, proof; measurements for its constants
+and assumption checks, for the predictive assessment of every model it proposes (scored against a simple strong rival
+before the model is relied on or credited), and for the final acceptance test if this line names one; PROCESS.md
+"Step 1: Derivation").
 **Component structure** (when a goal has several parts that share a budget or interact): the parts and the decision
 unit of each; what is shared (budget, memory, time); the measure that fits each part and how it was validated for
 that part; how part costs convert to one objective (and its check); known interactions. Designs choose the shared

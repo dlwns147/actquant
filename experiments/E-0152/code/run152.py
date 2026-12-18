@@ -6,7 +6,7 @@ os.environ.setdefault('VLLM_ENABLE_V1_MULTIPROCESSING', '0'); os.environ.setdefa
 p = argparse.ArgumentParser()
 p.add_argument('--plan', required=True); p.add_argument('--tag', required=True); p.add_argument('--seed', type=int, required=True)
 p.add_argument('--win', default='0:32'); p.add_argument('--P', type=int, default=2048); p.add_argument('--mode', default='norm'); p.add_argument('--pay', default='')
-p.add_argument('--max-seqs', type=int, default=32); p.add_argument('--util', type=float, default=0.85)
+p.add_argument('--len', type=int, default=16384); p.add_argument('--max-seqs', type=int, default=32); p.add_argument('--util', type=float, default=0.85)
 a = p.parse_args()
 os.environ['E111_LSTAR'] = '0'
 RT = '/SSD/actquant_rloop/E-0128'; X = '/SSD/actquant_rloop/E-0152'
@@ -27,7 +27,7 @@ w0, w1 = map(int, a.win.split(':'))
 IDS = np.load(f'{X}/ids/docs.npy'); P = a.P; G = vllm111.KVG
 jobs = []
 for w in range(w0, w1):
-    t = IDS[w].tolist()
+    t = IDS[w].tolist()[:a.len]
     sp = SamplingParams(temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, max_tokens=len(t) - P, seed=1000 + w, skip_special_tokens=False, detokenize=False, trace_decode_token_ids=t[P:])
     jobs.append((w, t[:P], sp))
 byid = {f'e147r{w:03d}': (w, ids, sp) for w, ids, sp in jobs}

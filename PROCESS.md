@@ -887,8 +887,9 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
   probe reaches a claim only through a confirmatory experiment on untouched units.
 
 ### Step 1: Derivation (math components)
-For a component the charter marks `deliverable: math`: the result is a reviewed derivation; measurements serve it
-and never close it. In every component, analysis comes before measurement.
+For a component the charter marks `deliverable: math`: the result is a reviewed derivation, and a model it proposes
+to predict an observable is relied on or credited only after its predictive assessment (below), which is a measurement
+in its own right, apart from proof validity. In every component, analysis comes before measurement.
 - **Start**: a valuable gate result on such a component ("Apply the gate verdicts"), or a **direct start** (12-18: a
   scout batch, two gates and an areas review cost ~7 calls per derivation that the author's feasibility check makes
   redundant for a question already on record). A concrete question from a Result reading, a strategy or decision
@@ -923,7 +924,7 @@ and never close it. In every component, analysis comes before measurement.
   | Verdict | Next |
   |---|---|
   | `valid`, `predictive: ready` | recorded (below) |
-  | `valid`, `predictive: not ready` | recorded with its scope; when the decision rests on its predictions, one revision (a fresh author call, below) for the missing part (derived numbers, fitted constants, a held-out fact, the rival's prediction), then a fresh review; still not ready -> no First test rests on it, only the cheapest check of what it lacks |
+  | `valid`, `predictive: not ready` | recorded with its scope; when the decision rests on its predictions, one revision (a fresh author call, below) for the missing part (derived numbers, fitted constants, a held-out fact, the rival's prediction), then a fresh review; still not ready -> its forecasts are labelled judgment; it still gets its predictive assessment (below), and a First test that rests on it says so |
   | `gap` | the author revises, then a fresh review; after three rounds the open step goes to Now as the component's blocker; more rounds while the same missing fact controls the decision are not run |
 
   **Revisions are fresh calls** by the same author model, not thread resumes (12-18: resumed revisions took 30-80 min,
@@ -933,8 +934,19 @@ and never close it. In every component, analysis comes before measurement.
   derivation.md after `cxok`.
   | `invalid` | the counterexample is recorded; the author revises the statement (a new round) or stops |
   | `known` | cite it and stop |
+- **Predictive assessment** (once per model that predicts an observable: ours, the incumbent's and a published
+  rival's alike; readiness does not gate it): before the model is relied on, credited or put in a design, freeze in a
+  brief the equation, inputs, constants (fitted on which units), the strongest simple rival (a fitted affine or rank
+  rule on the same inputs, or the incumbent's model), the evaluation units, the metric and the accuracy the decision
+  needs; then score both. Default: a retrodiction on data in hand (fit on one split, predict another; usually CPU),
+  labelled retrodiction; confirmation only on untouched units. Outcome: `adequate | inadequate | unresolved —
+  <the missing observable and why the records cannot answer it>`; one more bounded check at most, then stop until new
+  evidence. Recorded as `assessment: {file, outcome, metric_ours, metric_rival, kind: retrodiction | held-out}` on
+  the model's derivations.jsonl row; a statement that predicts no observable (a bound, a lemma) records `assessment:
+  "none — not predictive: <why>"`. `--lanes` lists valid derivations without one (`UNASSESSED`). An inadequate model
+  goes back to its author; a proof stays valid, a predictor that fails is not used.
 - **Record**: `knowledge/derivations.jsonl` `{id, component, claim, file, assumptions:[{id, status: assumed | holds
-  (ref) | violated (ref)}], statement, review, verdict, design, date}`; the claim cites it as evidence
+  (ref) | violated (ref)}], statement, review, verdict, design, assessment, date}`; the claim cites it as evidence
   (`{"type":"derivation","ref":"<id>"}`), scoped "under A1..An".
 - **Design** (the author's `design` field, checked by the proof review): the design choice the result fixes (a method,
   an allocation, a rule), how it differs from the incumbent, and the cheapest test that decides it against the

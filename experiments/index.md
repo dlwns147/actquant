@@ -125,29 +125,30 @@
 - E-0123 · - · E-0123 — PARK feasibility check for batch 261214-1800-method K2 (state rebuild at the first forced … · ESTIMAND MISSING
 - E-0124 · - · E-0124 — joint KV x state plan search per cap (probe container, no verdict) · ESTIMAND MISSING
 - E-0125 · - · E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and the cheapest exact sp… · ESTIMAND MISSING
-- E-0126 · running · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
+- E-0126 · - · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
 - E-0127 · - · E-0127 — one cap- and length-agnostic joint downgrade ladder (KV units + state heads), applied onli… · ESTIMAND MISSING
-- E-0128 · - · (p4 12-15: front length ladder loses to K3-LS20 by 3.6-8.9 pt) E-0128 — ONE multi-objective search over joint KV x state plans (Pareto archive; caps and lengths a… · ESTIMAND MISSING
+- E-0128 · - · E-0128 — ONE multi-objective search over joint KV x state plans (Pareto archive; caps and lengths a… · ESTIMAND MISSING
 - E-0129 · - · E-0129 — motivation study for joint KV x recurrent-state quantization on the hybrid (analysis conta… · ESTIMAND MISSING
 - E-0130 · - · E-0130 — First test, batch 261215-0400-motivation K1: compress the RUNNING state under shared-pool … · ESTIMAND MISSING
 - E-0131 · - · E-0131 — First test, batch 261215-0400-motivation K2: should the KV demotion choice use the schedul… · ESTIMAND MISSING
-- E-0132 · - · (p3 12-15: K3-LS20 NO GO on fresh items, +0.8±1.6/+0.2±1.0 vs best static) E-0132 — First test, batch 261215-0852-jointwin K2: length-integrated (eviction-priced) lookup on t… · (question) does pricing each DP-front plan by the eviction / forced-quality loss its bytes cause over the output-length…
+- E-0132 · - · E-0132 — First test, batch 261215-0852-jointwin K2: length-integrated (eviction-priced) lookup on t… · (question) does pricing each DP-front plan by the eviction / forced-quality loss its bytes cause over the output-length…
 - E-0133 · - · E-0133 — PARK feasibility check for C-0166 (batch 261215-0852-jointwin K1): does write-merge releas… · ESTIMAND MISSING
-- E-0134 · - · (p1 12-15: RETIRE, fitted rank-44 state 36.7% vs S30 80.0% at 96 MB) E-0134 — First test, batch 261215-1152-headroom K1: response-fitted compact GDN recurrence vs S30 / SPARE-PCA / Plane at 96 MB (step 0 packed feasibility first)
-- E-0135 · - · (p1 12-15: STOP, eviction ceiling −2.1±1.8 pt at K3-S30 96 MB) E-0135 — First test, batch 261215-1152-headroom K3: AvoKV-E + GDN write term vs SnapKV-D / AvoKV-E / R-KV / random eviction at 96 MB (ceiling + AUC screen first)
-- E-0136 · - · E-0136 — state-only allocation: our DP head-mixed state vs GGA+PW's own mixed-precision allocation, same codec, same bytes (9/20/30 MB), bf16 KV, JSD + fresh accuracy · running
-- E-0138 · - · E-0138 — First test (batch 261217-2304-req-h15F K1+K2): long-horizon state pricing (Eq. 8 on 16K traces / 2612.12939 corrected 2K Fisher / cap-probability) vs 2K Eq. 8 at 4.45 bits/value
-- E-0139 · - · E-0139 — First test step 0 (batch 261217-2354-req-KSlo K2): exact codec replay vs one-step residual head ranking at 2-3 bits (overwrite-preserving allocation) + untouched item inventory · running
-- E-0140 · - · E-0140 — First test (batch 261218-0011-req-Hmqn K1): backward-free / short-backward long-horizon state prices (forward R x per-layer sensitivity, 2609.30950 Gramian) vs B / C plans, paired long-trace replay · running
-- E-0141 · - · E-0141 — feasibility oracle (batch 261218-0109-ChTN K1, C-0167): fixed key basis r=16 + 4-entry ring of recent off-subspace writes vs equal-byte static rank, fp32 GDN recurrence on 24 p76 traces (REJECT if < 1.5x in 2-16K) · closed: REJECT (G-0172)
-- E-0142 · - · E-0142 — step 0 (batch 261218-0109-ChTN K2, C-0168): fp32 GDN state (FF) vs carried 7 MB DB7 state (QQ) from t0=4096 on open-at-4K dev traces, KILL-traj if FF-QQ ub < +5 · p1 done: FF-QQ +29.9 [+22.6,+37.1]
-- E-0143 · - · E-0143 — stb1 obligation STB-M1 + windowed bound · CLOSED reject: no bound certifies (p1 2.8x, p2 K_T >= 111); G-0173
-- E-0144 · - · E-0144 — First test C-0172 OP-Eq8 vs clean Eq. 8, 7 MB · stopped step 0: widths differ 4.2% / 3.3% (< 20%), clean ships; C-0172 closed G-0174
-- E-0145 · - · E-0145 — C-0174 deciding measurement M_K1 · in between: spans 0 (SE 130-380x too large; K3 code flips ~100x linear price); PARK; p2: no clamp/identity data -> closed PARK (DEC-1218-aq)
-- E-0146 · - · E-0146 — C-0177 (V35K K3) PARK feasibility: E[W] first-disagreement probability of one screened 2<->4 state exchange · closed reject: W = 1.000 (32/32) >= 0.8, C-0177 G-0175 (DEC-1218-av)
-- E-0147 · - · E-0147 — tvs1 (C-0176) A5 width-flatness check on E-0145 p1 rows (CPU) · p1 A5 fails 3/4 (r 1.19-1.29) -> C-0176 PARK; p2 no TV reversal -> C-0176 closed G-0177; p3 step-level sign cancellation (y 0.05, |x| 0.022, mean x ~0) -> closed (DEC-1218-ba)
-- E-0148 · - · E-0148 — csx1 cheapest checks: A2 energy decomposition on the GGA kernel, A3 L22 h16 solo replay early->late block fit · p1 A2 holds, A3 fails (0/8, 1/8; 3-bit false pass) -> csx1 PARK; reading: next = csx1 rev_2 derivation (closed, DEC-1218-be)
-- E-0149 · - · E-0149 — kvl1 unblock: KV replay records check + one-document 16K three-path pilot (noise, cost) · p1 no reusable data; pilot: mixed K4V2 worse than K3V3 +2.28e-3 JSD (16/16 blocks), 0.147 GPU-h/doc; reading: next = kvl1 derivation; closed (DEC-1218-bo)
-- E-0150 · - · E-0150 — predictive validation from records (all cost models, per regime) · p1 no model shown on same-byte pairs (n=2); Eq. 8 head Spearman 0.38-0.45; reading running
-- E-0151 · - · E-0151 — frozen-forecast KV test (C, KVTuner, DEFECT, G) on the E-0149 document · running
-- E-0152 · - · E-0152 — STATE prediction test: 24 equal-byte exchanges, Eq. 8 2K / 4K / unit JSD vs measured, early vs late · running
+- E-0134 · - · E-0134 — First test, batch 261215-1152-headroom K1: response-fitted compact GDN recurrence (freed s… · ESTIMAND MISSING
+- E-0135 · - · E-0135 — First test, batch 261215-1152-headroom K3: recurrent-write term added to attention-layer K… · ESTIMAND MISSING
+- E-0136 · - · E-0136 — state-only allocation: OUR DP head-mixed state plan vs GGA+PW's own mixed-precision state … · ESTIMAND MISSING
+- E-0137 · ready · E-0137 — D1 confirmation at 93 MB · ESTIMAND MISSING
+- E-0138 · - ·  · ESTIMAND MISSING
+- E-0139 · - ·  · ESTIMAND MISSING
+- E-0140 · - ·  · ESTIMAND MISSING
+- E-0141 · reject ·  · ESTIMAND MISSING
+- E-0142 · - ·  · ESTIMAND MISSING
+- E-0143 · reject ·  · ESTIMAND MISSING
+- E-0144 · reject ·  · ESTIMAND MISSING
+- E-0145 · done ·  · ESTIMAND MISSING
+- E-0146 · reject ·  · ESTIMAND MISSING
+- E-0147 · reject ·  · ESTIMAND MISSING
+- E-0148 · - ·  · ESTIMAND MISSING
+- E-0149 · ready ·  · ESTIMAND MISSING
+- E-0150 · - ·  · ESTIMAND MISSING
+- E-0151 · - ·  · ESTIMAND MISSING
+- E-0152 · - ·  · ESTIMAND MISSING

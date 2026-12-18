@@ -12,7 +12,8 @@
   PM-KVQ) on the Suite v1 long-output bench, no loss on long input — missing: the method (the E-0108 grid shows the best cell changes with
   output length: K3S5 below 8K, R at 8-16K) and its test — in progress.
   (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
-  derived, reviewed as a proof, with measurements only resolving its assumptions — `deliverable: math` for that part
+  derived, reviewed as a proof, with measurements for its assumptions and for the predictive assessment of every model it
+  proposes (scored against a simple strong rival before it is relied on or credited; G-85) — `deliverable: math` for that part
   (confirmed by the user 2026-12-17, G-46; derivation process/derivations/cak1).
   (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
   than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /

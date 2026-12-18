@@ -17,6 +17,10 @@ No judgment: it applies the prereg's `predictions` rows as written.
 - Paired by unit when both arms have the same units; otherwise the two means, each arm resampled on its own.
 - For each row: value, n per arm, and a bootstrap 95% interval of the value (paired by unit when both arms share
   unit ids), so the PI and the auditor see whether the margin is inside the noise.
+- A registered composite rule (several intervals combined by the prereg's analyzer) is one row with `rule: true` and
+  `analyzer: <path in the experiment folder>`, scored from per-group 0/1 rows (`unit: rule`): it is exempt from the
+  per-unit interval and units-per-arm checks (the analyzer holds the per-unit data; the audit recomputes it), but the
+  analyzer file must exist (issue 261218-0857-project-7da2).
 - The prereg's sha256 is printed with the result; compare it with prereg.lock.
 """
 from __future__ import annotations
@@ -211,7 +215,11 @@ def score(ed: Path, boot: int = 2000, seed: int = 0, results: str = "results") -
             ("met" if (v > thr if above else v < thr) else "not met")
         gs = data.get(str(r.get("metric")), {})
         n = {g: len(gs.get(str(g), {})) for g in filter(None, (r.get("group"), r.get("vs")))}
-        for g, k in n.items():
+        rule = r.get("rule") is True
+        if rule and not (r.get("analyzer") and (ed / str(r.get("analyzer"))).is_file()):
+            problems.append(f"the rule row on {r.get('metric')} needs `analyzer: <file in the experiment folder>` "
+                            "that computes it from the per-unit data")
+        for g, k in ({} if rule else n).items():
             if need and k < need:
                 short[f"{r.get('metric')}/{g}"] = k
             if results == "results" and 0 < k < 2:

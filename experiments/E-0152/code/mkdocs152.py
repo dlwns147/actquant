@@ -1,9 +1,9 @@
 """E-0152: 2 non-benchmark 16,384-token wikitext-2-train documents (not within 20K tokens of any E-0144 calibration start), plan files for base/x00..x23/ref. CPU."""
 import sys, numpy as np, torch, json
 from transformers import AutoTokenizer
-from datasets import load_dataset
+import os
 tok = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16')
-text = "\n\n".join(t for t in load_dataset("wikitext", "wikitext-2-raw-v1", split="train")["text"] if t.strip())
+text = "\n\n".join(t for t in json.load(open(os.environ['WT2JSON'])) if t.strip())
 ids = tok(text, return_tensors="pt").input_ids[0]
 allst = sorted(set(sum([torch.load(f'/SSD/actquant_rloop/E-0144/cal/k3_s{s}.pt', weights_only=False)['starts'] for s in (0, 1)], [])))
 docs = []; st = []; c = 1100000

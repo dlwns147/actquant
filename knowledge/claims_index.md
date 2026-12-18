@@ -166,6 +166,17 @@
 - C-0164 · hypothesized · T-4 · 
 - C-0165 · provisional · D1 · 
 - C-0166 · killed · D1 · item-paired correct-rate difference vs best control (menu oracle screen first)
+- C-0167 · killed · T-4 · 
+- C-0168 · hypothesized · T-4 · 
+- C-0169 · hypothesized · D1 math · 
+- C-0170 · hypothesized · D1 math · 
+- C-0171 · hypothesized · D1 math · 
+- C-0172 · hypothesized · D1 state model (G-81) · 
+- C-0173 · hypothesized · D1 state model math (G-32/G-81) · 
+- C-0174 · hypothesized · D1 state model (G-81) · 
+- C-0175 · hypothesized · D1 state model (G-81) · 
+- C-0176 · hypothesized · D1 state model (G-81) · 
+- C-0177 · hypothesized · D1 state model (G-81) · 
 - G-0001 · graveyard · The historical audit counts approximately 70 reweightings. In the Nov 25 Qwen3 screen, J .781, TV and flip .750, KL .688 and excess CE .625… · revive_if: a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…
 - G-0002 · graveyard · Matched length selected the better config on 65% of 20 significant long-context pairs, versus 60% for 4K government prose. Gate required 75… · revive_if: a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…
 - G-0003 · graveyard · UltraChat got 0/6 swap directions on Nov 15. On the later Qwen3 pool, WikiText2 and C4 agreement minus J were −.298 and −.271. Four-source … · revive_if: a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…
@@ -337,3 +348,10 @@
 - G-0169 · graveyard · E-0057 (audit pass): at 4/3/2-bit writeback on Qwen3.5-2B the model emits malformed answers (96-100%), not wrong records; KV2 is the only a… · revive_if: a state codec that keeps answers well-formed (>= 90% parsable) at <= 4 bits and…
 - G-0170 · graveyard · E-0079 feasibility: KV2 excess .0122 nats (< .020 bar); clean rows read at 2 b explain it (.0121); rows written under 2-b reads add ~.002; … · revive_if: a free-running (not fixed-text) effect of early KV writes isolated from text at…
 - G-0171 · graveyard · E-0097 (audited kill): at Tc, knap_long = knap = 71.8% on 400 MATH L3-5 items, paired 0.0 [-3.75,+3.75]; both trail fp 85.2 by 13 points; m… · revive_if: a score that predicts termination (capped vs finished) per allocation, or a tie…
+- G-0172 · graveyard · E-0141 p1 (fp32 oracle, 24 p76 traces, Codex reading process/readings/E-0141-p1): vs equal-byte static rank 20 the ring cuts readout error … · revive_if: a ring restricted to fast-decay heads (a < 0.9) with bytes moved from slow head…
+- G-0173 · graveyard · E-0143 p1: feature-region intervals 2.8x too wide; p2: windowed transition-product K_T >= 111 > sqrt(99) on all 6 cells; note 1218-stb1caus… · revive_if: 
+- G-0174 · graveyard · E-0144 p1 step 0: 7 MB head widths differ from clean Eq. 8 on 4.2% (s0) / 3.3% (s1) of heads (< 20% stop); bit shift 0.01-0.02; straight-th… · revive_if: 
+- G-0175 · graveyard · E-0146 p1: mean W = 1.000 on 32/32 dev traces (mean d_t 0.017-0.040; first 1,024 steps give W >= 0.999997) for one screened 2<->4 exchange … · revive_if: 
+- G-0176 · graveyard · proof review_1 known: first-order signed metadata term vanishes under unique extrema (s->0); decision content already in drr1 / k3b1 / V35K… · revive_if: 
+- G-0177 · graveyard · E-0147 p1 A5 flatness rejected 3/4 cells (scalar proxy) but p2 equal-byte L12 h6 2<->3 exchange: paired post-sampler TV B-A -0.00048 [-0.00… · revive_if: 
+- G-0178 · graveyard · proof review_1 known: Theorems 1-4 valid, but decision content restates E-0108 saturation and the pOCl gates; mixed-plan spread and signed-… · revive_if: 

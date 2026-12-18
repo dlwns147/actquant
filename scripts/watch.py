@@ -907,6 +907,31 @@ def results(now=None) -> list:
     return out
 
 
+def unassessed() -> list:
+    """Valid derivations whose models were never scored for prediction (PROCESS.md "Predictive assessment"; 12-18: no
+    derivation in three projects had one; a model checked only when the user asked). Rows of one id are merged; an
+    `assessment` field (an outcome, or "none — not predictive: ...") clears it; invalid / known / closed rows do not count."""
+    f = Path("knowledge/derivations.jsonl")
+    if not f.exists():
+        return []
+    rows = {}
+    for ln in f.read_text(errors="replace").splitlines():
+        try:
+            x = json.loads(ln)
+        except ValueError:
+            continue
+        if isinstance(x, dict) and x.get("id"):
+            rows.setdefault(x["id"], {}).update(x)
+    out = []
+    for i, x in rows.items():
+        s = " ".join(str(x.get(k, "")) for k in ("verdict", "status", "review")).lower()
+        if "valid" not in s.replace("invalid", "") or re.search(r"\b(known|closed|negative|stopped|dropped)\b", s):
+            continue
+        if not x.get("assessment"):
+            out.append(i)
+    return out
+
+
 def lanes() -> int:
     """The GPU checker: one run of this machine's probe; idle lanes first. Exit 1 when the project has no probe."""
     try:
@@ -938,6 +963,11 @@ def lanes() -> int:
         print(kb)
     for t in resume_tidy():                            # parts the Resume cannot show whole (user 12-18: no file caps)
         print(t)
+    ua_ = unassessed()
+    if ua_:
+        print(f"UNASSESSED: {', '.join(ua_)}: valid models never scored for prediction -> a predictive assessment each "
+              "(frozen, vs a simple strong rival, retrodiction on data in hand first) or `assessment: \"none — not "
+              "predictive: <why>\"` (PROCESS.md \"Predictive assessment\")")
     fd = Path("process/findings.md")                  # findings digest every 4 h (PROCESS.md Hourly check; user 12-15)
     if Path("CHARTER.md").exists() and (not fd.exists() or time.time() - fd.stat().st_mtime > 4 * 3600):
         age = f"last {(time.time() - fd.stat().st_mtime) / 3600:.1f} h ago" if fd.exists() else "none yet"
