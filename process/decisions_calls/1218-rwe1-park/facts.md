@@ -1,0 +1,12 @@
+# Facts
+- Goal G-80: a state precision cost that beats published state modeling. Not met. Incumbent: GGA Eq. 8 (2K table) in the same DP; Spearman with accuracy on the locked 7 MB plans 0.638 (files/p4.md: 21 plans, 210 pairs, ceiling 0.96-0.99, a win needs about >= 0.91 plus the paired plan-bootstrap difference; 11 of 21 plans built from Eq. 8).
+- rwe1 revision 2 (files/derivation.md) and its review (files/review_3.md): three rounds are used. The author proposes PARK as a deployment selector, design `none`.
+- NEW, not in the derivation's or the review's packet (they held fq125.py md5 63882a57, which refuses 3-bit state and is not the version the archived plans ran on; 17 of the 22 pair plans use 3 bit; the launcher used code52, later code69 / code74, which accept it):
+  files/fq125_code74.py `replay_chunk` (line about 273) runs the network in chunks and applies the deployed fused decode kernel token by token inside each continuation chunk, carrying the PureWrite queue from the previous chunk and replacing the chunk outputs of the compressed heads. Network stride 16; no stride-1 network run.
+  files/p74.md: the same inputs through the deployed path and the replay differ as a 1-ulp perturbation of one input does (state relative error grows to 1.5e-2 within 32 tokens in both); whole-plan cost about 25 s for 32 windows of 2K tokens; last-512 JSD ranked the three plans H7, DB7, HG7 differently from accuracy.
+- So the live per-token readout error of a plan on generic text can be run at network stride 16. Not shown: that at 16K tokens; a hook for the gated, projected recurrent output (no existing capture after out_proj) ; the token-local gradient (a 16K fp32 backward costs about 90 s, 29.3 GiB; E-0138).
+- Because of the 1-ulp growth, a same-plan perturbation control is needed for any live signed score.
+- With the live score measured per plan, neither the clamped-to-live transfer nor the cadence relation is needed to rank plans. The score is then a measurement, not a cheaper forecast.
+- Prior failures as plan scores: JSD at the output (G-87), two-head exchange prices (E-0152). STEPQuant's cumulative readout objective and GGA Eq. 8 are published; cak1 is ours.
+- User limits: no stride 1; accuracy only as the verdict (G-89); state first, KV second (G-81); gs15 first and Slurm at the same time (D-147). Now free: gs15 6 RTX PRO 6000; 7.7 GPU-h left in this cycle.
+- Math target: state - C_w(b) over a 16K horizon on the codec path. Cycles completed on this goal: 0. Closed since the last strategy review: 1.

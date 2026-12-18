@@ -1,0 +1,7 @@
+# Decision: PARK rwe1, or measure the live cost directly?
+A. PARK rwe1 now; next derivation on another mechanism of the state cost (name it, with what it would decide).
+B. One bounded test: live C_w (agreed target, per-token codec, network stride 16, K3 KV, generic 16K streams) measured for the locked 7 MB plans and scored once against accuracy under the p4 rule, beside its rivals on the same runs: unweighted error, clean-snapshot propagation, 2K and 16K Eq. 8, long-memory width rule. Forecast and stop rule frozen first; same-plan perturbation control. Needs a capture hook (executor, smoke on one stream). GPU cost to be measured in the smoke; cap 7.7 GPU-h. A pass earns new equal-byte plans on two tasks.
+C. B reduced to a first stage with no accuracy: live C_w of the plans on a few streams, only to see whether it orders them differently from Eq. 8 and from the clean rival beyond the control's spread; B's scoring follows only if it does.
+D. PARK and start the KV cost model (no KV first test since E-0137; G-81 puts state first).
+Please also say: (i) does the new fact remove the cadence and transfer obstacles for a direct measurement, and what in it would you distrust; (ii) if B or C passes, what would be this project's contribution against STEPQuant's cumulative objective, GGA Eq. 8 and plain replay; if none, say so; (iii) the frozen result that ends C_w for good.
+Portfolio: last first tests E-0144, E-0146, E-0147 (state).
