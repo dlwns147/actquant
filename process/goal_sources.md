@@ -123,3 +123,4 @@
 - G-88 · 12-18 20:2x · "정답률 자체를 기반으로 의존해도 되나? 이건 너무 이산적이지 않나" -> question on the signal the cost is built from; consult process/consults/1218-2015 (answer_2).
 - G-89 · 12-18 20:5x · "그니까 정답률 자체를 쓰면 벤치마크에 너무 종속적이 잖아" -> accuracy does not define, calibrate or train the cost; the cost comes from benchmark-free quantities of the model and codec; held-out benchmarks (more than one task) are the verdict only. Consult process/consults/1218-2015 (answer_3).
 - (how to work) 12-18 20:5x · "혼자 결정, 제안하지 말고 코덱스랑 논의해" -> D-146.
+- (how to work) 12-18 21:2x · "slurm 에서 진행하게 정리ㅓ해봐" (arrange things so the work proceeds on Slurm) -> prepare the move (PROCESS.md "Moving").

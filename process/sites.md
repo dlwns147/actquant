@@ -4,7 +4,7 @@ facts here; research state stays in the other files. -->
 
 ## gsai-login-2
 - Download: never on this login node (14 GB user cap); fetch on gs15 inside aqrl_main to /SSD/huggingface and rsync / tar-over-ssh to /data-store1/leesangjun/SSD/huggingface, or a CPU Slurm job writing to /data-store1 (GPU jobs that need it: --dependency=afterok)
-- Session opened at: /login2-data/leesangjun/SJ/actquant/search (search/.kit-root -> the project root)
+- Session opened at: /login2-data/leesangjun/SJ/actquant/rloop from 2026-12-18 (before: search/ with .kit-root; a wake there could not read rloop/)
 - Project root: /login2-data/leesangjun/SJ/actquant/rloop (Python: .venv/bin/python); code + data: /login2-data/leesangjun/SJ/actquant/search, search_tf5
 - Claude binary: auto
 - Compute (D-064): dedicated first = gs15 via ssh (8x RTX PRO 6000 Blackwell; only GPUs free at launch; default ssh
@@ -48,6 +48,7 @@ facts here; research state stays in the other files. -->
   us only; one PI at a time (the login-node session stops when the gs15 session starts).
 
 ## gs15-nas (5db169831d83, 163f1ef530de)
+- Left again: 2026-12-18 21:3x KST (user: back to Slurm); handover process/handover_gs15_to_slurm_1218.md; local wake off (kit.json wake false, uncommitted here).
 - Arrived again: 2026-12-18 02:20 KST (D-133: Slurm / login node down; PI here). Local uncommitted gs15 state of 12-11..12-17 kept in `git stash` ('gs15 local state before 12-17 sync'); origin had the same files except a few gs15-only logs.
 - GPUs 3 and 6 usable by the PI; the PI runs in container 163f1ef530de (D-136); jobs use any GPU shown free.
 - Left: 2026-12-11 21:10 KST (D-062 / D-063: PI moves back to the cluster); jobs launched here keep running in container 163f1ef530de and write their end lines into this checkout (commit + push them from here; handover process/handover_gs15_to_cluster.md).
