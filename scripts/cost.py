@@ -82,6 +82,17 @@ def receipts(root: Path, cut: float, sids: set | None = None):
                 continue
             if '"total_cost_usd"' not in text and '"turn.completed"' not in text:
                 continue
+            # The call's own time wins over the file's: a move or copy resets every mtime (12-18: a project move made
+            # 24 h read $771 against ~$38 spent). A receipt with no time of its own is counted apart, as untimed.
+            ts = [dt.datetime.fromisoformat(x).replace(tzinfo=dt.timezone.utc).timestamp() for x in
+                  re.findall(r'"timestamp":\s*"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)', text)]
+            ts += [int(x, 16) / 1000 for x in                     # a Codex thread id is a UUIDv7: its start time
+                   re.findall(r'"thread_id":\s*"([0-9a-f]{8})-([0-9a-f]{4})-7', text) for x in [x[0] + x[1]]]
+            untimed = not ts and not m
+            if ts:
+                t = max(ts)
+                if t < cut:
+                    continue
             usd, fresh, cached, out = 0.0, 0, 0, 0
             found = re.findall(r'"session_id":\s*"([0-9a-f-]{36})"', text) if '"total_cost_usd"' in text else []
             if sids is not None:
@@ -99,7 +110,7 @@ def receipts(root: Path, cut: float, sids: set | None = None):
                     u = x.get("usage") or {}
                     i, c = int(u.get("input_tokens", 0)), int(u.get("cached_input_tokens", 0))
                     fresh, cached, out = fresh + i - c, cached + c, out + int(u.get("output_tokens", 0))
-            role = role_of(f.relative_to(root))
+            role = role_of(f.relative_to(root)) + (" (untimed)" if untimed else "")
             if usd and found:
                 by_sid.setdefault(found[-1], []).append((usd, role))
                 usd = 0.0
@@ -307,11 +318,13 @@ def line(m: dict, root: Path | None = None) -> str:
     if root:
         cut = time.time() - 7 * 86400
         a, e = dated(root / "knowledge" / "claims.jsonl", cut), dated(root / "knowledge" / "outcomes.jsonl", cut)
-        if a or e:
+        dcs = dated(root / "decisions.jsonl", cut)
+        if a or e or dcs:
             wk = measure(root, 24 * 7) if m["hours"] != 24 * 7 else m
             usd = sum(wk["claude_usd"].values()) + wk["pi_usd"]
             s += (f"; 7 d: Claude ${usd:.0f}" + (f", ${usd / a:.0f} per claim adopted ({a})" if a else "")
-                  + (f", ${usd / e:.0f} per experiment closed ({e})" if e else ""))
+                  + (f", ${usd / e:.0f} per experiment closed ({e})" if e else "")
+                  + (f", ${usd / dcs:.1f} per decision recorded ({dcs})" if dcs else ""))
     return s
 
 

@@ -14,6 +14,8 @@
 # and a seat with no gap <seat>.EMPTY. It stops (exit 5) when the last two batches on the same areas adopted nothing and
 # $B/areas.md has no `- New fact:` line; the dispositions of the last two go to stage 2 (scripts/candidates.py --prior).
 # It stops (exit 6) when $B/areas.md names no `- Direction:` decision review with an answer (not for CODEX_ONLY).
+# It stops (exit 7, not for CODEX_ONLY) when the last batch has candidates but no dispositions.md (apply it first), or
+# ended under 3 h ago and $B/areas.md has no `- Why now:` line (12-18: eight small batches in one day, ~1 adoption each).
 set -u
 B=${1:?batch dir}; A=${2:?areas}
 cd "$(dirname "$0")/.." 2>/dev/null && [ -f scripts/kit.sh ] || { echo "run from a project with scripts/kit.sh" >&2; exit 2; }
@@ -21,6 +23,13 @@ source scripts/kit.sh
 mkdir -p "$B"
 track "batch/$(basename "$B")" "$B/batch.done" $$
 f=$(python3 scripts/frontier_check.py 2>&1) || { echo "STOP (frontier first): $f" | tee "$B/batch.done"; exit 4; }
+if [ -z "${CODEX_ONLY:-}" ]; then                 # pacing: one larger batch, not many small ones (PROCESS "When to run")
+  prev=$(ls -dt scouts/*/batch.done 2>/dev/null | grep -v "^$B/" | head -1); pb=${prev%/batch.done}
+  if [ -n "$prev" ] && [ -s "$pb/candidates.md" ] && [ ! -s "$pb/dispositions.md" ]; then
+    echo "STOP (pacing): $pb has candidates and no dispositions.md: apply its gates first" | tee "$B/batch.done"; exit 7; fi
+  if [ -n "$prev" ] && [ $(( $(date +%s) - $(stat -c %Y "$prev") )) -lt 10800 ] && ! grep -qE '^\s*-\s*Why now:' "$B/areas.md" 2>/dev/null; then
+    echo "STOP (pacing): $pb ended under 3 h ago; add '- Why now: <the new input this batch needs that the last one lacked>' to $B/areas.md, or fold the areas into one larger batch" | tee "$B/batch.done"; exit 7; fi
+fi
 # earlier batches on the same areas: their dispositions go to stage 2; two dry ones in a row need a new fact (exit 5)
 PRIOR=$(python3 scripts/candidates.py "$B" --prior "$A" 2>"$B/prior.err") || { echo "$(cat "$B/prior.err")" | tee "$B/batch.done"; exit 5; }
 last=$(ls -d scouts/*/roles.txt 2>/dev/null | grep -v "^$B/" | sort | tail -1)

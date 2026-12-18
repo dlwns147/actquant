@@ -35,6 +35,11 @@ in rule 16. Never run evaluation units.
   is the path being judged (list each step of the deployed or reference path and the harness's step, name every
   difference); the reference scored against itself gives zero; a no-op arm (cast or copy only) gives about zero; the
   effect being measured is above twice its standard error on a few units; the grid's wall clock on the given lanes.
+  The same smoke also checks the inputs (12-18: a confounded comparison, a lost checkpoint, a drifted control and
+  off-grid units each voided a result): each input and control by exact identity (path plus size and mtime or a hash,
+  data split, unit list, config), each unit eligible under the brief's rules, and each control reproducing its earlier
+  run within the brief's tolerance when the brief names one; and the files the brief's follow-ups or audit will need are
+  written. Record them under "Inputs" in the smoke file (or `pN.md`).
   A failed check ends the call there with `status: failed` and the check's numbers; never launch the grid anyway.
   The brief's `Stop if:` is applied the same way between its stages.
 - **Screen, then the full run.** Before generating on all units, run every arm on a small slice (32 units by default,
@@ -176,7 +181,8 @@ End `pN.md` with its status: `prepared` or `launched` (above), `probed` when the
     leftovers the report does not cite, copies of code or data on other servers, downloaded files only this call used,
     background processes no longer needed. Keep everything the audit and the report need (code/, results/ incl.
     smoke.md, per_unit.jsonl, outputs.jsonl, logs, jobs.jsonl) and anything a still-running job uses. Never delete what
-    you did not create or what another experiment or session uses. List in report.md "Cleanup" what you deleted
-    (paths, size) and what you left on purpose (with why).
+    you did not create or what another experiment or session uses, or what `process/keep.jsonl` holds (a file a later
+    step needs: the brief's "Keep" line adds it there). List in report.md "Cleanup" what you deleted (paths, size) and
+    what you left on purpose (with why).
 
 Your final message: one line (the status and the report path).

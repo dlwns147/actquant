@@ -12,7 +12,11 @@ Check, in order:
    An assumption the records already show false here is a scope issue: name the scope that remains.
 4. **The consequences**: does the decision in `task.md` follow from the statement, or does it need more?
 5. **Value**: does the statement say something about the decision that the earlier derivations (`earlier/`) and the
-   strongest related work do not? A restatement of known results is `known`, with the citation.
+   strongest related work do not? A restatement of known results is `known`, with the citation. Check the author's
+   feasibility answers too (nearest result, forecast vs the simplest rival, inputs observable, held-out precision): a
+   wrong one is a review point, and an unobservable input the decision needs makes it `predictive: not ready`. Judge
+   proof validity and forecast readiness separately; lead with the first counterexample, unsupported step or
+   feasibility error that changes either verdict.
 
 6. **Open assumptions**: rank the assumptions not yet shown to hold by the decision each changes; for each, its
    cheapest check (an argument, data in hand, or a measurement).

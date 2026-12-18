@@ -8,7 +8,10 @@ A path is in use (user 12-15: the hourly cleanup must never delete what somethin
   - a process has a file under it open, or runs with its working directory under it;
   - anything under it changed in the last 30 minutes (a writer between opens, a job about to read it);
   - here only: a process's command line names it, or an open run (jobs.jsonl: log, end_file, cmd) or a live call
-    (process/calls_running.txt) names a path under it or above it.
+    (process/calls_running.txt) names a path under it or above it;
+  - a row of process/keep.jsonl (`{"path", "for", "until", "added"}`: a file a later step needs, e.g. a checkpoint
+    another experiment's next test reads; 12-18 an exact checkpoint was deleted by a cleanup) names a path under it or
+    above it and has no `"released"` field. The consumer adds `"released": "<date, why>"` when it no longer needs it.
 Each path in use prints one line `in use: <path> (<why>)`. When the check itself fails (no /proc, ssh down), the path
 counts as in use: nothing is deleted on a guess.
 """
@@ -84,6 +87,19 @@ def record_paths() -> list:
     return out
 
 
+def kept() -> list:
+    """(path, for, until) of process/keep.jsonl rows not released: files a later step needs."""
+    out = []
+    for ln in (open("process/keep.jsonl", errors="replace") if os.path.exists("process/keep.jsonl") else []):
+        try:
+            x = json.loads(ln)
+        except ValueError:
+            continue
+        if isinstance(x, dict) and x.get("path") and not x.get("released"):
+            out.append((os.path.abspath(os.path.expanduser(str(x["path"]))), x.get("for", "?"), x.get("until", "?")))
+    return out
+
+
 def local(paths) -> int:
     mine, uid, busy = ancestors(), os.getuid(), 0
     procs = []
@@ -96,7 +112,7 @@ def local(paths) -> int:
             procs.append(d)
         except OSError:
             pass
-    recs = record_paths()
+    recs, keep = record_paths(), kept()
     for raw in paths:
         p = os.path.abspath(raw)
         why = ""
@@ -126,6 +142,10 @@ def local(paths) -> int:
             r = next((r for r in recs if under(r, p) or (r.count("/") >= 3 and under(p, r))), "")
             if r:
                 why = f"named by an open run or live call ({r})"
+        if not why:
+            k = next((k for k in keep if under(k[0], p) or under(p, k[0])), None)
+            if k:
+                why = f"kept for {k[1]} until {k[2]} (process/keep.jsonl)"
         if why:
             busy = 1
             print(f"in use: {raw} ({why})")

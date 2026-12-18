@@ -1026,6 +1026,38 @@ def reported_keys(base: dict) -> set:
         return set()
 
 
+AWAY_SEEN = "process/away_reported.json"
+
+
+def away_quiet(k: str, m: str) -> bool:
+    """An away: condition (another machine's run, Slurm unreachable) that a wake already printed with the same message
+    less than 2 h ago: it does not wake again at arming (12-18: 41 away wakes a day in one project); a changed message
+    or 2 h later it does. It still rides along when something else wakes."""
+    if not k.startswith("away:"):
+        return False
+    try:
+        m0, t0 = json.load(open(AWAY_SEEN)).get(k, ["", 0])
+    except (OSError, ValueError):
+        return False
+    return m0 == m and time.time() - t0 < 7200
+
+
+def mark_away(items) -> None:
+    try:
+        d = json.load(open(AWAY_SEEN)) if os.path.exists(AWAY_SEEN) else {}
+    except (OSError, ValueError):
+        d = {}
+    d = {k: v for k, v in d.items() if time.time() - v[1] < 86400}
+    for k, m in items:
+        if k.startswith("away:") and not (d.get(k, [""])[0] == m and time.time() - d[k][1] < 7200):
+            d[k] = [m, time.time()]
+    try:
+        with open(AWAY_SEEN, "w") as fh:
+            json.dump(d, fh)
+    except OSError:
+        pass
+
+
 def mark_reported(items) -> None:
     """Record the printed wake items; a reported run end also covers the end lines its reconcile writes next."""
     keys = []
@@ -1320,7 +1352,8 @@ def main(argv=None) -> int:
         print("\n".join(NOTES + [f"- {v}" for v in base.values()]) or "- nothing pending")
         return 0
     base = settle_ends(base)
-    first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k])) for k in base}
+    first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k]) and not away_quiet(k, base[k]))
+             for k in base}
     now = [(k, base[k]) for k, v in first.items() if v]
     seen_before = reported_keys(base)
     unseen = [(k, m) for k, m in base.items() if k.startswith(("ended:", "released:")) and k not in seen_before
@@ -1328,6 +1361,7 @@ def main(argv=None) -> int:
     if any(not k.startswith("end:call ") for k, _ in now):   # something else wakes now: the ended calls come along
         emit([f"WAKE {stamp()} {m}" for _, m in now + unseen + ride(base)] + NOTES, now + unseen + ride(base), base)
         mark_reported(now + unseen)
+        mark_away(now)
         return 0
     # 12-16: a call that ended while the PI was still in its turn (16% of wakes came < 1.5 min after arming) starts
     # the calm gather instead of an instant wake, so it shares one wake with the next ends
@@ -1366,6 +1400,7 @@ def main(argv=None) -> int:
             emit([f"WAKE {stamp()} {m}" for _, m in got + pend] + NOTES, got + pend, cur,
                  [f"- recorded without waking: {s}" for s in SETTLED])
             mark_reported(got + pend)
+            mark_away(got + pend)
             return 0
     pend = snapshot(cfg)
     # 12-15: this timeout was labelled "hourly check", so a PI could run the full check at every 30-min wait end

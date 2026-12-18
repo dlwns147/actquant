@@ -3,7 +3,9 @@
 Updated: {date}
 
 ## Now
-<!-- The first five lines are required (the Resume names a missing one); short; overwrite every time. -->
+<!-- The first six lines are required (the Resume names a missing one); short; overwrite every time. -->
+- Goal status: (per active goal: criterion met / not met; best result vs the reference, credited to what produced it;
+  closed since the last strategy review: n; the next result must establish ...; next authorized action or blocker)
 - Method in use: (one line: what "ours" is right now; a summary loses this first)
 - Reply owed: (the answer the user is still owed, or none)
 - Running: (experiment, run ids, assigned GPUs and their release condition, when each result is expected (eta),

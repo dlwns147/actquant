@@ -46,7 +46,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Result reader | `codex exec`, read-only, blind to the PI's notes ("Result reading"); its `next` is Codex's own proposal for the next step | gpt-6.2-sol / medium (`cxm`, resumed per experiment: `cxmr`) when it picks the next probe; gpt-6.3-astra / medium (`cx`, `cxr`) for a First test result or a result about to become a finding, candidate, method in use or digest line | the new results, their briefs, earlier probes, charter, directives | `process/readings/<E>-<pN>/reading.md` |
 | Design co-proposer, consultant | `codex exec`, read-only, blind to the PI's draft ("Theses and user directions", recipe 1; "Directives", Consult on a question) | gpt-6.2-sol / medium (`cxm`) | the user's request, charter, frontier, observations, attached results | `scouts/<date>-req-<x>/codex.md` |
 | Analysis note | `codex exec`, read-only, before a measurement is chosen ("Step 1: Derivation", analysis note) | gpt-6.2-sol / medium (`cxm`) | `task.md` with the question, the decision and the facts | `process/notes/<id>/note.md` |
-| Derivation author, proof reviewer | the model whose scout proposed it (PI / user: Codex), the other model reviews; read-only | Codex gpt-6.3-astra / medium (`cx`, revisions `cxr`); Claude Opus / medium (`cl`, `clr`) | a derivation packet ("Step 1: Derivation") | `process/derivations/<id>/derivation.md`, `review_N.md` |
+| Derivation author, proof reviewer | the model whose scout proposed it (PI / user: Codex), the other model reviews; read-only | Codex gpt-6.3-astra / medium (`cx`, revisions fresh `cx`); Claude Opus / medium (`cl`; revisions fresh `cl`) | a derivation packet ("Step 1: Derivation") | `process/derivations/<id>/derivation.md`, `review_N.md` |
 | Executor | `claude -p`, a fresh call per brief | three tiers (step 5); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium (`cx`) for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed at the same commit (other setting), other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
@@ -71,10 +71,11 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | `CHARTER.md` | the user; section 1 is the one current version of the research directions (main goal / areas / how work is chosen / rules): the PI folds each new direction in at once, rewriting only the affected clauses (not appending), each citing its governing ids (`G-n, replaces G-m`), with a line in process/CHANGELOG.md (date, old ids, new ids, the change) | |
 | `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited (a log). A PI inference is never written as a user requirement without the user's confirmation | |
 | `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update; no size cap, kept tidy (user 12-18): each rule once, in its section, merged with its neighbours, nothing stale | |
-| `RESEARCH.md` | PI, rewritten after every decision (templates/RESEARCH.md): **Now** (the five lines of "Context", then GPUs, etas, the armed wait) / Standing / Queue (reconciled with finished work and directives) / Recent (last 10); rewritten in place, never appended | no cap: Now and Queue fit the Resume (`TIDY:`) |
+| `RESEARCH.md` | PI, rewritten after every decision (templates/RESEARCH.md): **Now** (the six lines of "Context", then GPUs, etas, the armed wait) / Standing / Queue (reconciled with finished work and directives) / Recent (last 10); rewritten in place, never appended | no cap: Now and Queue fit the Resume (`TIDY:`) |
 | `process/findings.md` | PI, every 4 h (Hourly check "Findings digest"): newest first, `## <date time>` per digest | |
 | `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): "Directives" below | no cap: Active fits the Resume (`TIDY:` -> `dtidy`) |
 | `process/sites.md` | PI: one block per machine / container the project runs on (root, Claude binary, compute and our GPUs, assets, template clone, site notes, probe, container create line; templates/sites.md); the hook prints this machine's block | |
+| `process/keep.jsonl` | PI: files a later step needs (`{"path", "for", "until", "added"}`; `"released": "<date, why>"` when done); `unused.py` refuses their deletion | |
 | `process/memory.md` | PI: the project's memory (lessons, user preferences on how to work, pointers), one line each; travels with git and is printed in every Resume; Claude's own auto-memory is never used for the project (it stays on one machine and folder). A lesson that changes how a recurring step is done also goes into that step's rule (a directive, or `issue.py report` for a kit rule), and its line points there; merged or obsolete lines move verbatim under `## Archive` | no cap: the list above `## Archive` fits the Resume (`TIDY:` -> `mtidy`) |
 | `process/methods.md` | PI, at every close that supports a claim: the method it enables or why none (step 8) | |
 | `process/milestones.md` | optional, user-set: milestones and blockers ("Project track") | |
@@ -476,7 +477,7 @@ At every close and before choosing areas:
   last decision it changed.
 - **Goal strategy review.** A pursued candidate for a charter goal (adopted, or taken to a design, derivation or
   first test; its retries and revisions are one candidate) that closes without meeting the goal's criterion adds one
-  to that goal's count in Now (the count since the goal's last strategy review). On the third, with the goal still
+  to that goal's count on its `Goal status` line in Now (the count since the goal's last strategy review). On the third, with the goal still
   unmet, open a Decision review in that turn, before more discretionary work on the goal: the criterion, the closed
   candidates and what each ruled out, the remaining obstacle; options: change approach, continue for a named
   evidence-backed reason, or reframe the goal with the user. Independent work and committed decisive steps go on
@@ -508,8 +509,9 @@ Codex makes its own choice at the points where the direction is set, before it s
   proposals still take the value gate. Work inside a scope the user already set starts first; ask only what remains.
 - Write `process/decisions_calls/<id>/decision.md`: the decision and, except for areas, 2-4 options (one of them the
   best option on another goal or topic), each with the decision it would change, readiness and cost, and the
-  Portfolio lines; **not** the PI's choice. Write your own choice in Now first. Copy CHARTER.md, process/frontier.md,
-  RESEARCH.md, process/directives.md there, `cp prompts/decision_review.md <dir>/PROMPT.md`, `cxl <dir>
+  Portfolio lines; **not** the PI's choice. Copy CHARTER.md, process/frontier.md, RESEARCH.md, process/directives.md
+  there first, then write your own choice in `process/decisions_calls/<id>.pi.md` (outside the packet) and in Now (12-18:
+  a RESEARCH.md copied after the PI wrote its choice in Now showed it to the reviewer); `cp prompts/decision_review.md <dir>/PROMPT.md`, `cxl <dir>
   <dir>/review.md <dir>/review.jsonl` (sol low, no search: the records are in the packet).
 - Compare its `own` choice and ranking with yours: the same -> go; different -> a decisions.jsonl row with both
   reasons, the PI decides (every decisions.jsonl row names its Codex source: `"codex": "<review / reading / gate /
@@ -678,6 +680,8 @@ Batches cost the most model spend; scout only for a missing idea.
   research lanes, our idle lanes, and the items adopted-awaiting-a-fact, in review, locked and launch-checked. When it
   falls below our research lanes, start **one larger batch** (several fresh areas, the PI's leads and candidates, one
   gate on all of them), never several small ones. A batch started while the count covers the lanes is waste.
+  `scout_batch.sh` stops (exit 7) when the last batch has no dispositions yet, or ended under 3 h ago and `$B/areas.md`
+  has no `- Why now:` line naming the new input the last batch lacked.
 - **A new input** is required: an experiment closed, `process/observations.md` changed, areas not scouted in the last
   three batches, or idle lanes with nothing ready (the idle order's (c)). Never on a timer; idle GPUs never lower the
   bar. `roles.txt` names the new input. The same observations and areas as a batch that adopted nothing are not a new
@@ -870,8 +874,16 @@ Sonnet, read-only on archived results, answers what existing unit-level records 
 ### Step 1: Derivation (math components)
 For a component the charter marks `deliverable: math`: the result is a reviewed derivation; measurements serve it
 and never close it. In every component, analysis comes before measurement.
-- **Start**: a valuable gate result on such a component ("Apply the gate verdicts"), or a derivation the user or the PI
-  asks for (it still passes the value gate as a PI candidate). The gates' `design` line is the proof plan.
+- **Start**: a valuable gate result on such a component ("Apply the gate verdicts"), or a **direct start** (12-18: a
+  scout batch, two gates and an areas review cost ~7 calls per derivation that the author's feasibility check makes
+  redundant for a question already on record). A concrete question from a Result reading, a strategy or decision
+  review, an open derivation obligation, or the user goes straight to the author: `task.md` cites the source and the
+  authorized goal, states the exact question, and names two plausible answers and the different actions each would
+  warrant (or quotes the bounded proof the user asked for). Check the records first: an answer that covers it is
+  reused; a rejected line reopens only on the new evidence its rejection asks for; grounding is reused or obtained
+  as its rule requires. Scout only when an idea is missing; a new discretionary candidate still takes the value
+  gates. A direct start authorizes the derivation and its proof review; claims and measurements follow their usual
+  rules. With a gate result, the gates' `design` line is the proof plan.
 - **Analysis note** (any component, no gate): a decision that rests on extrapolation (longer, larger, other
   settings), identifiability (can these measurements determine these unknowns), approximation error, signal against
   noise, or a choice between competing causes gets a note before a measurement is chosen: `N=process/notes/<id>`,
@@ -879,18 +891,29 @@ and never close it. In every component, analysis comes before measurement.
   `cxm "$PWD/$N" "$PWD/$N/note.md" "$PWD/$N/note.jsonl"` (sol medium). The probe that follows names it
   (`Derivation: note $N`). A general claim or a method that rests on the note goes through a full derivation and its
   proof review first.
-- **Packet** `P=process/derivations/<id>`: `task.md` (the question, the gate lines, the decision it serves), CHARTER.md,
+- **Packet** `P=process/derivations/<id>`: `task.md` (the question, its source, the gate lines when gated, the decision it serves), CHARTER.md,
   `directives.md` (`python3 scripts/directives.py every`), `earlier/` (earlier derivations of the component and their
   reviews), `facts/` (measured facts with criterion, units, scope); `sed "s/{id}/<id>/g" prompts/derivation.md >
   $P/PROMPT.md`; author `cx` (Codex) or `cl` (Claude) to `$P/derivation.md`; save its block.
+- **Feasibility first** (in the same author call): the author names the nearest known result, the forecast that
+  separates it from the simplest strong rival, the inputs both need (in `facts/`, measurable, or not observable) and
+  the held-out precision needed. `status: known` -> cite and stop, no review; `status: blocked` -> no proof round: the
+  named cheapest check runs first (a probe naming `Derivation: <id> feasibility`) or the blocker goes to Now;
+  `status: derive` -> the proof review below, which also checks the feasibility answers.
 - **Proof review** by the other model, fresh: `$P/review_N/` with the same files plus `derivation.md`, `sed
   "s/{id}/<id>/g" prompts/proof_review.md > $P/review_N/PROMPT.md`, `cl` or `cx` to `$P/review_N.md`.
 
   | Verdict | Next |
   |---|---|
   | `valid`, `predictive: ready` | recorded (below) |
-  | `valid`, `predictive: not ready` | recorded with its scope; when the decision rests on its predictions, one revision in the author's thread for the missing part (derived numbers, fitted constants, a held-out fact, the rival's prediction), then a fresh review; still not ready -> no First test rests on it, only the cheapest check of what it lacks |
-  | `gap` | the author revises in its thread (`cxr` / `clr`, `rev_N/` holding the review), then a fresh review; after three rounds the open step goes to Now as the component's blocker |
+  | `valid`, `predictive: not ready` | recorded with its scope; when the decision rests on its predictions, one revision (a fresh author call, below) for the missing part (derived numbers, fitted constants, a held-out fact, the rival's prediction), then a fresh review; still not ready -> no First test rests on it, only the cheapest check of what it lacks |
+  | `gap` | the author revises, then a fresh review; after three rounds the open step goes to Now as the component's blocker; more rounds while the same missing fact controls the decision are not run |
+
+  **Revisions are fresh calls** by the same author model, not thread resumes (12-18: resumed revisions took 30-80 min,
+  fresh author calls 5-10): `rev_N/` holds the packet (task.md, CHARTER.md, directives.md, facts/, `reviewed.md` = the
+  exact version just reviewed, `review.md` = the latest review, `open.md` = earlier objections still open) and
+  PROMPT.md from prompts/derivation.md; the reviewed version is kept as `rev_N/reviewed.md`; the answer replaces
+  derivation.md after `cxok`.
   | `invalid` | the counterexample is recorded; the author revises the statement (a new round) or stops |
   | `known` | cite it and stop |
 - **Record**: `knowledge/derivations.jsonl` `{id, component, claim, file, assumptions:[{id, status: assumed | holds
@@ -971,6 +994,11 @@ Further GPU work on an existing line needs the gates again.
 - **Trial measure** (six batches from the kit commit that added it): per batch cohort, followed to closure: reviewed
   experiments launched, results that changed a named choice or retired an option at matched cost, model spend and
   GPU-hours per such result (RESEARCH.md Recent); never the supported fraction.
+- **Derivation trial** (the next eight derivation starts from the kit commit that added direct starts and fresh
+  revisions): per start one line in `process/derivation_trial.md`: route (direct / gated), hours to disposition, model
+  calls, author revision minutes, and the outcome (proof delivered as asked | ready for the named decision | known,
+  cited | blocked, with its reopening condition | unresolved). After eight: time and calls per usable answer, known
+  and blocked shown apart, in the status summary.
 
 ### 2. New experiment
 ```
@@ -1178,6 +1206,11 @@ Three tiers by importance; the brief's line `Executor: sonnet-low | sonnet | opu
   entry command and its expected output, the smoke test that applies, the files to read or change (prereg lines,
   helpers); for a fix round the previous report's status line, the failed command and the last lines of its
   traceback. Unknown items are written "unknown" (the executor finds them), never left out.
+- **Inputs and Keep** (12-18: a confounded comparison, a deleted checkpoint and a drifted control voided results): the
+  brief names each input and control by exact path, the control's earlier value and its tolerance, and on a `Keep:`
+  line the files a later step will need (a follow-up test, an audit, another experiment); the PI adds each to
+  `process/keep.jsonl` (`{"path", "for", "until", "added"}`), which every cleanup honors (`unused.py`), and the
+  consumer marks it `"released"` when done. The executor's smoke checks the inputs before any grid.
 ```
 { sed "s/{E}/$E/g" prompts/executor.md; echo; echo "## Site notes"; python3 scripts/sites.py notes;
   echo "## Job scratch: $(python3 scripts/sites.py get 'Job scratch' || true)";
@@ -1355,7 +1388,8 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   - `away` wakes name runs and calls of the old machine: bring each one's end line and results over as Now says, then
     `--ok` it.
 - watch.py judges only this machine's pids and Slurm jobs (`pid@host` lines, jobs' `host`); another machine's, and
-  Slurm when it is not reachable here, wake as `away` lines. Codex / Claude session ids (`cxr`, `clr`) do not resume on
+  Slurm when it is not reachable here, wake as `away` lines; one with an unchanged message wakes again only after 2 h
+  (it rides along with other wakes meanwhile). Codex / Claude session ids (`cxr`, `clr`) do not resume on
   another machine: start a new call from the brief.
 - One PI at a time per project: the leaving session ends before the arriving one acts. Two machines on one shared
   checkout (a network disk) are still one PI; the other machine runs jobs only.
@@ -1370,9 +1404,11 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   call reads each file once and greps large records (the call helpers' prompt says so).
 - The PI cannot run `/compact`; the session compacts itself when the context is full (.claude/settings.json:
   `CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000`, for a session opened at the project root, from its next start).
-- Records are current before every turn ends, and Now opens with five short lines a summary loses: `Method in use`,
-  `Reply owed` (or none), `Running` (and what to do when each ends), `Next` (and why), `Ruled out` (with why); the
-  Resume names a missing one (`NOW INCOMPLETE`).
+- Records are current before every turn ends, and Now opens with six short lines a summary loses: `Goal status` (per
+  active goal: criterion met / not met, best result against the reference credited to what produced it, candidates
+  closed since its last strategy review, what the next result must establish, the next authorized action or its
+  blocker), `Method in use`, `Reply owed` (or none), `Running` (and what to do when each ends), `Next` (and why),
+  `Ruled out` (with why); the Resume names a missing one (`NOW INCOMPLETE`).
 - After a start or a compaction the hook prints the Resume, in this order and under 9,000 characters (a longer output
   reaches the model only as a 2 KB preview): Now, the active directives (rejections always, omitted ids named), the
   Queue, open runs, open decisions, the goal, the site and memory. No `# Resume` block above, or one that says entries

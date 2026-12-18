@@ -1,0 +1,5 @@
+{"path": "/SSD/actquant_rloop/E-0145/out", "for": "K3-on state injection rows (E-0147 p1, csx1/stc1 checks)", "until": "state model line closed (G-80)", "added": "2026-12-18"}
+{"path": "/SSD/actquant_rloop/E-0147/out", "for": "paired TV / payload replay arrays (state exchange facts)", "until": "state model line closed (G-80)", "added": "2026-12-18"}
+{"path": "/SSD/actquant_rloop/E-0146/out", "for": "per-trace post-sampler distributions (W facts)", "until": "state model line closed (G-80)", "added": "2026-12-18"}
+{"path": "experiments/E-0148/code", "for": "L22 h16 solo replay hook + GGA replica (csx1 blocker, stc1 cheapest checks)", "until": "stc1 disposition", "added": "2026-12-18"}
+{"path": "experiments/E-0144/results/plans", "for": "7 MB Eq. 8 plans reused by state probes", "until": "state model line closed (G-80)", "added": "2026-12-18"}

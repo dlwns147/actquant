@@ -15,6 +15,10 @@ displaced by a lead because it came from the PI.
 last batches on the same areas: each candidate, both gates' verdicts and why it died. Do not propose one of them again
 in other words; a gap that revisits one names it and the measured fact that changed since.
 
+**Separation.** Each surviving candidate names the nearest existing account or action (a paper, an earlier
+disposition, the incumbent), what its answer would change that the nearest one does not, and the cheapest eligible check
+that separates the two. A candidate with no such check is not developed further.
+
 **Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
 association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the

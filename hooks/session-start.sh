@@ -77,7 +77,7 @@ if r is None:
     out += ["", "(no RESEARCH.md: write it from templates/RESEARCH.md)"]
 else:
     now = section(r, "now")
-    need = ["Method in use", "Reply owed", "Running", "Next", "Ruled out"]
+    need = ["Goal status", "Method in use", "Reply owed", "Running", "Next", "Ruled out"]
     miss = [k for k in need if not re.search(r"^\s*-\s*" + re.escape(k) + r"\b", now, re.M | re.I)]
     if miss:
         out += ["", f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now (templates/RESEARCH.md): write them first"]
