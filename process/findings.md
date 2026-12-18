@@ -1,5 +1,12 @@
 # Findings digests (newest first)
 
+## 2026-12-19 02:5x
+Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. The best result is still the solver, an exact knapsack over GGA's own scores. What is missing is the step from error measured on fixed text to accuracy when the model writes its own text.
+
+- Does replaying a whole allocation on 24 long non-benchmark traces rank equal-size allocations better than the published score? Undecided: rank correlation with accuracy 0.715 against 0.638, difference +0.08 [-0.15, +0.36], on 21 allocations. It gets 11 of 12 large errors of the earlier scores right, but that list was chosen because the earlier scores failed on it. (development data, single run, read by Codex) [E-0155 p2]
+- Is quantization error in the KV cache what the published state score leaves out? Not shown: the replay gives almost the same order with KV quantization off (rank correlation 0.997), and computing the published score with the 3-bit KV cache on raises its correlation on one calibration text (0.683 against 0.638) but not on the other (0.660 against 0.666). [E-0155 p2, E-0144 p2]
+- Three more imported models were judged (updates lost to rounding, time to finish as a race between events, the price of an error on top of another error). All are correct and already known; none gives a new price per head. [lup1, fpt1, ops1]
+
 ## 2026-12-19 00:4x
 Where the project stands: the goal of a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. The best result is still the solver: an exact knapsack over GGA's own scores beats its allocation rule at 7-9 MB (+3.7 +- 1.2 points at 9.09 MB, development items). What is missing is a model that chooses differently from the published score, between plans of equal size, and is right.
 
