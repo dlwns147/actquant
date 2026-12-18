@@ -117,3 +117,4 @@
 - G-82 · 12-18 04:4x · "실험에 의존하지 말고 최신 최선 연구의 gap 및 수학적 모델링 프로세스에 집중" -> work mode (D-137): gaps of the latest best research + mathematical modeling (derivations) first; no new GPU experiments started to find things out; frontier refresh (state / KV mixed-precision modeling) started.
 - G-83 · 12-18 05:4x · "16k gradient 는 재봤나? 이전 세션에서 좀 밀던거던데 프로세스 밟아보든가" -> answered from records (E-0138 arm C measured, -18.75); consult process/consults/1218-0545 on whether a 16K / long-horizon gradient version is worth carrying into srp1 or an offline analysis.
 - G-84 · 12-18 06:5x · "업데이트는 왜 안하는 거임" -> kit 899d053 applied (I had held it on a literal reading of D-011/D-113, an executor security rule about reading secrets); "실험은 모델링에 필요하면 해" -> D-138: experiments when the modeling needs them.
+- G-85 · 12-18 17:5x · "아니 그니까 어떤 모델링이 뭐가 잘작동하는데" / "아니 모델링을 했으면 예측이 잘되는지를 확인을 해야지" -> how to work (D-142): predictive validation of every model; started E-0150.

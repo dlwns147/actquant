@@ -148,3 +148,5 @@
 - E-0147 · - · E-0147 — tvs1 (C-0176) A5 width-flatness check on E-0145 p1 rows (CPU) · p1 A5 fails 3/4 (r 1.19-1.29) -> C-0176 PARK; p2 no TV reversal -> C-0176 closed G-0177; p3 step-level sign cancellation (y 0.05, |x| 0.022, mean x ~0) -> closed (DEC-1218-ba)
 - E-0148 · - · E-0148 — csx1 cheapest checks: A2 energy decomposition on the GGA kernel, A3 L22 h16 solo replay early->late block fit · p1 A2 holds, A3 fails (0/8, 1/8; 3-bit false pass) -> csx1 PARK; reading: next = csx1 rev_2 derivation (closed, DEC-1218-be)
 - E-0149 · - · E-0149 — kvl1 unblock: KV replay records check + one-document 16K three-path pilot (noise, cost) · p1 no reusable data; pilot: mixed K4V2 worse than K3V3 +2.28e-3 JSD (16/16 blocks), 0.147 GPU-h/doc; reading: next = kvl1 derivation; closed (DEC-1218-bo)
+- E-0150 · - · E-0150 — predictive validation from records (all cost models, per regime) · running
+- E-0151 · - · E-0151 — frozen-forecast KV test (C, KVTuner, DEFECT, G) on the E-0149 document · running
