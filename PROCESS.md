@@ -499,7 +499,8 @@ the charter line is false: say so to the user in that turn with the record and a
 answered; the charter changes only with the user's word), and nothing new rests on the old line meanwhile. Every
 contest brief (a `Contrast:` line) carries `Contribution: new — <...> vs <...>; source: <the proof review, gate or
 consult file that found it distinct> | existing — <name> | none — <why it is measured>`; `existing` / `none` is a
-baseline measurement: it advances neither `design` nor `test` and completes no cycle (`ex` checks).
+baseline measurement: it completes no cycle and is never credited as ours; it runs on a `test` step only of an agreed plan
+(`ex` checks).
 At every close and before choosing areas:
 - List in Now the topic of each of the last six first tests, and per active charter goal its last first test and the
   last decision it changed.

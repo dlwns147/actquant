@@ -1,0 +1,21 @@
+{"run_id": "E-0158-p1-dump", "event": "submitted", "t": 1797628255, "eta_min": 10, "gpu": 1}
+{"run_id": "E-0158-p1-teach", "event": "submitted", "t": 1797628255, "eta_min": 15, "gpu": 2}
+{"run_id": "E-0158-p1-dump", "event": "start", "t": 1797628285, "gpu": 1}
+{"run_id": "E-0158-p1-teach", "event": "start", "t": 1797628315, "gpu": 2}
+{"run_id": "E-0158-p1-dump", "event": "end", "rc": 0, "t": 1797628460}
+{"run_id": "E-0158-p1-teach", "event": "end", "rc": 0, "t": 1797628480}
+{"run_id": "E-0158-p1-sw2048", "event": "submitted", "t": 1797628488, "eta_min": 40, "gpu": 1}
+{"run_id": "E-0158-p1-sw2048", "event": "start", "t": 1797628518, "gpu": 1}
+{"run_id": "E-0158-p1-sw4096", "event": "submitted", "t": 1797628518, "eta_min": 40, "gpu": 2}
+{"run_id": "E-0158-p1-sw4096", "event": "start", "t": 1797628548, "gpu": 2}
+{"run_id": "E-0158-p1-sw2048", "event": "end", "rc": 1, "t": 1797628706}
+{"run_id": "E-0158-p1-v2sw2048", "event": "submitted", "t": 1797628727, "eta_min": 40, "gpu": 1}
+{"run_id": "E-0158-p1-sw4096", "event": "end", "rc": 1, "t": 1797628749}
+{"run_id": "E-0158-p1-v2sw2048", "event": "start", "t": 1797628757, "gpu": 1}
+{"run_id": "E-0158-p1-v2sw4096", "event": "submitted", "t": 1797628757, "eta_min": 40, "gpu": 3}
+{"run_id": "E-0158-p1-v2sw4096", "event": "start", "t": 1797628788, "gpu": 3}
+{"run_id": "E-0158-p1-v2sw4096", "event": "end", "rc": 0, "t": 1797629491}
+{"run_id": "E-0158-p1-v2sw2048", "event": "end", "rc": 0, "t": 1797629514}
+{"run_id": "E-0158-p1-hxsw2048", "event": "submitted", "t": 1797629556, "eta_min": 12, "gpu": 1}
+{"run_id": "E-0158-p1-hxsw2048", "event": "start", "t": 1797629586, "gpu": 1}
+{"run_id": "E-0158-p1-hxsw2048", "event": "end", "rc": 0, "t": 1797630035}

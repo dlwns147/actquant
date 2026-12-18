@@ -245,7 +245,7 @@ plan_referee() { local d=process/plans/$1; python3 "$PLANPY" referee "$1" || ret
 #   written after ADV_SINCE, every probe: `Advances: <goal> — theory | design | prediction | test | revision` or
 #     `Advances: none — <the outside question and why now>` (PROCESS.md "Portfolio": the cycle is the unit of work).
 #   written after OWN_SINCE, any brief with a `Contrast:` line: `Contribution: new — <what it decides differently> vs
-#     <the closest existing method>; source: <review / gate / consult file>` (that file exists, its design not none) | `existing — <its name>` | `none — <why>`; the last two never advance design / test.
+#     <the closest existing method>; source: <review / gate / consult file>` (that file exists, its design not none) | `existing — <its name>` | `none — <why>`; the last two never advance design / test, except as a step of an agreed plan (a baseline run).
 #   written after GROUND_SINCE: `Grounding: process/grounding/<id>` (its grounding.md non-empty) | `none — <why>`.
 PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
 BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
@@ -380,14 +380,11 @@ if line("Contrast") and B.stat().st_mtime >= own_since:
             refuse(f"{sf} says 'design: none': no method of ours follows from it; ours is none, go back to theory "
                    "(PROCESS.md 'Portfolio')")
     av = line("Advances")
-    adv = plan_adv or (av.group(1) if av else "")
-    ps = line("Plan step")                       # local fix 12-19 (issue reported): an agreed plan without a method of ours
-    pf = Path("process/plans") / (ps.group(1).split() or [""])[0] / "plan.md" if plan_adv and ps else None   # runs the baselines
-    base_first = bool(pf and pf.is_file() and re.search(r'^method:\s*"none"', pf.read_text(errors="replace"), re.M))
-    if not base_first and not c.startswith("new") and re.search(r"(^|(—|–|-)\s*)(design|test)\b", adv):
+    adv = "" if plan_adv else (av.group(1) if av else "")     # an agreed plan's test step may be the baselines' own run (261219-0552)
+    if not c.startswith("new") and re.search(r"(^|(—|–|-)\s*)(design|test)\b", adv):
         refuse("an existing method (or none) is not ours: its run is a baseline measurement and cannot advance 'design' or "
                "'test' of our cycle; go back to theory, or say 'Advances: none — <what the baseline number decides>' "
-               "or a plan step that advances neither (PROCESS.md 'Portfolio')")
+               "or name its agreed plan step (PROCESS.md 'Portfolio')")
 if n >= 1 and not line("Already measured"):
     refuse("an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>'")
 if n >= 4 and not line("Plan"):

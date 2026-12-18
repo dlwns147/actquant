@@ -9,4 +9,5 @@ unset P68_NOKV
 U=$R/urun/$NM; python3 /SSD/actquant_rloop/E-0128/code76/p76mk.py $U - "$@" || exit 1
 CELLS=$(for a in "$@"; do echo -n "PLAN=$U=${a%%=*}:1000,"; done); CELLS=${CELLS%,}
 mkdir -p $R/dump $R/out
-python -u $R/code/strided128_p157.py --traces $D/c24_traces.json --items $D/c24_items.json --model $M --strides $ST --util 0.92 --kvtok 500000 --state-only --dumpdir $R/dump --refdir $R/dump --out $R/out/$NM $P157_X --cells "PLAN=$U=F32:1000,$CELLS"; exit $?
+CELLS0="PLAN=$U=F32:1000,"; [ -n "$P157_NOREF" ] && CELLS0=""   # P157_NOREF=1: the fp32 reference states are already in $R/dump (written by an earlier run, same traces and code)
+python -u $R/code/strided128_p157.py --traces $D/c24_traces.json --items $D/c24_items.json --model $M --strides $ST --util 0.92 --kvtok 500000 --state-only --dumpdir $R/dump --refdir $R/dump --out $R/out/$NM $P157_X --cells "$CELLS0$CELLS"; exit $?

@@ -1,2 +1,8 @@
 {"run_id": "E-0157-p1-setup", "event": "submitted", "t": 1797627301}
 {"run_id": "E-0157-p1-full1", "event": "submitted", "t": 1797627525, "eta_min": 30, "gpu": 5}
+{"run_id": "E-0157-p1-full2", "event": "submitted", "t": 1797628089, "eta_min": 10, "gpu": 5}
+{"run_id": "E-0157-p1-grad", "event": "submitted", "t": 1797628277, "eta_min": 20, "gpu": 6}
+{"run_id": "E-0157-p1-cw1", "event": "submitted", "t": 1797628704, "eta_min": 25, "gpu": 5}
+{"run_id": "E-0157-p1-cw2", "event": "submitted", "t": 1797628839, "eta_min": 25, "gpu": 6}
+{"run_id": "E-0157-p1-cw1b", "event": "submitted", "t": 1797628994, "eta_min": 25}
+{"run_id": "E-0157-p1-cw2b", "event": "submitted", "t": 1797628994, "eta_min": 25}

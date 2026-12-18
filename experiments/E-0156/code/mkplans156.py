@@ -3,7 +3,7 @@ Byte formula = E-0128 mkjoint12 / mkp52: sum_h hb(w_h) + QPH*768 + 96 (PW-S8 que
 Points: P579 = bytes of the STEPQuant-4 plan itself (published 5.790 resident b/value incl. PW), P644 = 6.44 * 12,582,912 / 8 B (PACE-4/8 published resident b/value).
 Arms per point: DP (Eq. 8, menu {2,3,4,6,8,16}, largest plan <= cap, same dp as mkp52), GGA+PW rule (paper: 32 fp16 pivots by stage-1 risk, DP over rest; nominal budget searched so bytes <= cap), STEP4 (only at its own point).
 PACE-4/8 plan = heads by retained-error score (calib156 pace48_masks.json); its bytes are by PACE Eq. 6 (own codec, not our hb) and are reported, not forced into hb.
-usage: python3 mkplans156.py <calib152.npz> <plan_STEP4.pt> <pace48_masks.json> <ref P52DB7 bits_DB7.npy or ''> <out_dir>"""
+usage: python3 mkplans156.py <calib152.npz> <plan_STEP4p32.pt> <pace48_masks.json> <ref P52DB7 bits_DB7.npy or ''> <out_dir> <stepprice.npz>"""
 import sys, json, os
 import numpy as np, torch
 D = 128; QPH = 8 * (D + D + 8); n = 768; FIX = QPH * n + 96; NVAL = n * D * D
@@ -21,7 +21,7 @@ def dp(cost, units, budget):
     rem = int(np.argmin(v)); out = np.empty(N, dtype=np.int64)
     for i in range(N - 1, -1, -1): j = back[i, rem]; out[i] = j; rem -= units[j]
     return out
-cal, stepf, pacef, refbits, out = sys.argv[1:6]; os.makedirs(out, exist_ok=True)
+cal, stepf, pacef, refbits, out, pricef = sys.argv[1:7]; os.makedirs(out, exist_ok=True)
 Z = np.load(cal); W = [int(x) for x in Z['widths']]; assert W == [2, 3, 4, 6, 8, 16, 32], W
 c = Z['cost'].astype(float); col = {w: i for i, w in enumerate(W)}; assert c.shape[0] == n
 res = {'FIX': FIX, 'values_per_seq': NVAL}
@@ -40,15 +40,16 @@ def dp_plan(cap, menu=MENU):
 def gga_plan(cap, P_=32):
     M4 = [2, 4, 6, 8]; c4 = c[:, [col[w] for w in M4]]
     best = None
-    for B in range(4 * n // 2, 8 * n // 2 + 1):                  # nominal integer budget in 2-bit units (sum of widths / 2)
+    for B in range(2 * n // 2, 8 * n // 2 + 1):                  # nominal integer budget in 2-bit units (sum of widths / 2)
         j = dp(c4, [1, 2, 3, 4], B); b1 = np.array([M4[x] for x in j]); risk = np.array([c4[i, x] for i, x in enumerate(j)])
         piv = np.argsort(-risk, kind='stable')[:P_]; rest = np.setdiff1d(np.arange(n), piv)
+        if (2 * B - 8 * P_) // 2 < len(rest): continue
         j2 = dp(c4[rest], [1, 2, 3, 4], (2 * B - 8 * P_) // 2); bits = np.zeros(n, dtype=int); bits[piv] = 16; bits[rest] = [M4[x] for x in j2]
         if by(bits) <= cap: best = (B, bits)
         else: break
     return best
 plans = {}
-for tag, cap in caps.items():
+for tag, cap in caps.items():  # GGA nominal budget searched from 2 b (STEP4 point is below nominal 4 + 32 pivots)
     d = dp_plan(cap); plans['DP_' + tag] = d
     g = gga_plan(cap); plans['GGA_' + tag] = g[1]; res['GGA_' + tag + '_nominal_units'] = g[0]
 plans['STEP4_P579'] = sb
@@ -63,4 +64,19 @@ if refbits and os.path.exists(refbits):
     r = np.load(refbits); res['vs_P52DB7'] = {nm: int((b != r).sum()) for nm, b in plans.items()}
 # overlap of PACE-hi heads with DP heads at >=6 bit (descriptive)
 for nm in ('DP_P579', 'DP_P644'): res['PACE_hi_vs_' + nm + '_ge6'] = dict(pace_hi_and_dp_ge6=int((pace_hi & (plans[nm] >= 6)).sum()), dp_ge6=int((plans[nm] >= 6).sum()))
+
+# ---- adaptations at 6,998,368 B (E-0156 'adaptation' label): per-head DP, menu {2,4,6,8} (STEP / PACE prices exist only at these widths), same dp code, on our PW-S8 codec bytes
+SP = np.load(pricef); assert [int(x) for x in SP['cands']] == [2, 4, 6, 8] and SP['cost'].shape[0] == n
+stepc = SP['cost']; a = np.exp(SP['ld']); pacec = SP['raw'] / (1. - a[:, None] ** (2 * 8)).clip(1e-4)       # PACE retained error e_h / (1 - a_h^(2 dP)), dP = 8 (paper text)
+M4 = [2, 4, 6, 8]; u4 = np.array([hb(w) // 128 for w in M4]); CAP7 = 6998368
+def dp_menu(cost, cap):
+    for dec in range(0, 200):
+        ch = dp(cost, u4, (cap - FIX) // 128 - dec); b = np.array([M4[x] for x in ch])
+        if by(b) <= cap: return b
+ad = {'ADAPT_STEP_7MB': dp_menu(stepc, CAP7), 'ADAPT_PACE_7MB': dp_menu(pacec, CAP7), 'EQ8DP_menu4_7MB': dp_menu(c[:, [col[w] for w in M4]], CAP7)}
+for nm, b in ad.items():
+    np.save(f'{out}/bits_{nm}.npy', b); res[nm] = dict(bytes=by(b), hist=hist(b), eq8_cost=float(sum(c[h, col[int(b[h])]] for h in range(n))))
+    if refbits and os.path.exists(refbits): res[nm]['heads_differ_from_P52DB7'] = int((b != np.load(refbits)).sum())
+res['ADAPT_STEP_vs_PACE_heads_differ'] = int((ad['ADAPT_STEP_7MB'] != ad['ADAPT_PACE_7MB']).sum()); res['ADAPT_STEP_vs_Eq8_menu4_heads_differ'] = int((ad['ADAPT_STEP_7MB'] != ad['EQ8DP_menu4_7MB']).sum()); res['ADAPT_PACE_vs_Eq8_menu4_heads_differ'] = int((ad['ADAPT_PACE_7MB'] != ad['EQ8DP_menu4_7MB']).sum())
+sp = np.array([[stepc[h, j] for j in range(4)] for h in range(n)]); res['spearman_head_cost_at_4bit'] = {k: float(np.corrcoef(np.argsort(np.argsort(v)), np.argsort(np.argsort(c[:, col[4]])))[0, 1]) for k, v in (('step_price', stepc[:, 1]), ('pace_price', pacec[:, 1]))}
 json.dump(res, open(out + '/plans156.json', 'w'), indent=1); print(json.dumps(res, indent=1))

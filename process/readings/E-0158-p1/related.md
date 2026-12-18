@@ -1,0 +1,3 @@
+- E-0142 p1: late full-precision state rescues accuracy of P52DB7 (+29.9 points with reconstruction and precision changed together); head L22 H16 at 3,824 x fp32 norm at token 4,096 in free generation; cause left open.
+- E-0157 p1 (running): norm drift of the same plans on forced text with the deployed codec from the start, and whether screening the drifting heads changes the plan.
+- pi facts of scouts/261219-0458-IP4E: the width of L22 H16 does not follow accuracy over 20 stored 7 MB plans.
