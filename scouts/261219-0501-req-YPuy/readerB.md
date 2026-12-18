@@ -1,0 +1,120 @@
+```searches
+searches:
+- {query: "2026 recurrent state compression linear attention December 2026 state robustness deletion rank prediction arxiv", where: "Web / arXiv", hits: ["arXiv:2612.28739 FastRebase", "arXiv:2611.07552 SPARE"], open: "FastRebase shows a same-rank basis effect on 1.3B models. SPARE shows a same-state-byte rank-allocation effect on hybrids. A direct comparison at matched measured peak memory and long output remains unverified."}
+- {query: "2026 task based quantization excess risk classification indirect rate distortion finite blocklength arxiv 2025 2026", where: "Web / arXiv", hits: ["arXiv:2611.07946 Operational Indirect Rate-Distortion Functions for Classification Tasks", "arXiv:1807.08305 Hardware-Limited Task-Based Quantization"], open: "The classification paper derives different coordinate priorities for task error and reconstruction MSE. Its asymptotic rate and the hardware paper's finite quantizer resolution use different cost units."}
+- {query: "2026 robust retrieval in a hierarchical associative memory arxiv", where: "Web / IOP", hits: ["doi:10.1088/1751-8121/aebcda Robust retrieval in a hierarchical associative memory"], open: "The theorem bounds finite corruption tolerance using deletion, insertion and overlap counts. Its two-stage sparse pattern model leaves continuous-state calibration open."}
+- {query: "2025 2026 target sensitivity failure probability rare event ranking structural reliability arxiv target Shapley importance sampling 2026", where: "Web / arXiv / Probabilistic Engineering Mechanics", hits: ["arXiv:2508.00210 Subset adaptive importance sampling", "arXiv:2101.08083 Target Shapley effects", "doi:10.1016/S0266-8920(01)00019-4 Subset simulation"], open: "The sampling papers estimate event probabilities. Target Shapley ranks predictive associations, including ones induced by correlation. A causal component ranking requires a specified intervention."}
+- {query: "finite amplitude perturbations nonlinear optimal perturbation minimal seed Pringle Kerswell finite size Lyapunov Aurell error growth", where: "Web / arXiv", hits: ["arXiv:1009.0628 Nonlinear Transient Growth", "arXiv:chao-dyn/9606014 Predictability in the large"], open: "The strongest direct tangent comparison switches disturbance geometry in pipe flow. The finite-size Lyapunov result instead measures typical threshold-crossing time, which depends on the perturbation ensemble."}
+- {query: "quantized feedback data rate theorem Nair Evans logarithmic quantizer Elia Mitter", where: "Web / ECC / IEEE TAC", hits: ["doi:10.23919/ECC.2003.7085032 Feedback Data Rates for Nonlinear Systems", "doi:10.1109/9.948475 Stabilization of Linear Systems With Limited Information"], open: "The two control laws address communication rate and quantizer spacing under different stability guarantees. Their verified scope is feedback control with an available controller."}
+refs:
+- {id: "arXiv:2612.28739", title: "FastRebase: Online Low-Rank State Compression for Linear-Attention Decoding", url: "https://arxiv.org/html/2612.28739", checked: "2026-12-19"}
+- {id: "doi:10.1088/1751-8121/aebcda", title: "Robust retrieval in a hierarchical associative memory", url: "https://iopscience.iop.org/article/10.1088/1751-8121/aebcda/pdf", checked: "2026-12-19"}
+- {id: "arXiv:2611.07946", title: "Operational Indirect Rate-Distortion Functions for Classification Tasks", url: "https://arxiv.org/html/2611.07946", checked: "2026-12-19"}
+- {id: "arXiv:2611.07552", title: "SPARE: State-Aware Recurrent Memory Compression for Efficient Hybrid Language Models", url: "https://arxiv.org/html/2611.07552", checked: "2026-12-19"}
+- {id: "arXiv:2508.00210", title: "Efficient rare event estimation for multimodal and high-dimensional system reliability via subset adaptive importance sampling", url: "https://arxiv.org/html/2508.00210", checked: "2026-12-19"}
+- {id: "arXiv:2101.08083", title: "Developments and applications of Shapley effects to reliability-oriented sensitivity analysis with correlated inputs", url: "https://arxiv.org/pdf/2101.08083", checked: "2026-12-19"}
+- {id: "arXiv:1807.08305", title: "Hardware-Limited Task-Based Quantization", url: "https://www.weizmann.ac.il/math/yonina/sites/math.yonina/files/Hardware-Limited_Task-Based_Quantization.pdf", checked: "2026-12-19"}
+- {id: "arXiv:1009.0628", title: "On Constructing the Minimal Seed of Turbulence: Nonlinear Transient Growth", url: "https://arxiv.org/pdf/1009.0628", checked: "2026-12-19"}
+- {id: "doi:10.23919/ECC.2003.7085032", title: "Feedback Data Rates for Nonlinear Systems", url: "https://people.eng.unimelb.edu.au/gnair/ecc03.pdf", checked: "2026-12-19"}
+- {id: "doi:10.1016/S0266-8920(01)00019-4", title: "Estimation of small failure probabilities in high dimensions by subset simulation", url: "https://jimbeck.caltech.edu/papers_pdf/estimation_of_small_failure_probabilities.pdf", checked: "2026-12-19"}
+- {id: "doi:10.1109/9.948475", title: "Stabilization of Linear Systems With Limited Information", url: "https://mitter.lids.mit.edu/publications/95_stabilization_linear_IEEE.pdf", checked: "2026-12-19"}
+- {id: "arXiv:chao-dyn/9606014", title: "Predictability in the large: an extension of the concept of Lyapunov exponent", url: "https://arxiv.org/pdf/chao-dyn/9606014", checked: "2026-12-19"}
+papers:
+- id: "arXiv:2612.28739"
+  title: "FastRebase: Online Low-Rank State Compression for Linear-Attention Decoding"
+  date: "2026-12"
+  result: "§4.3 Eq. (16) chooses head rank r_h=min{r: mean_n c_h,n(r) ≥ η_h}, where c is the fraction of squared singular-value energy retained. §5.1 Table 1 holds the rank profile fixed when replacing the static value basis with subspace recycling. On GDN-1.3B, perplexity moves from 19.57 to 16.91 and seven-task mean accuracy from 54.41% to 59.71%. Dense gives 16.83 and 59.59%."
+  assumption: "Measure head spectra and decay. Calibration uses 128 WikiText-2 sequences of 2,048 tokens. Online recycling uses projected writes and QR, retaining four recent associations and rebasing every 16 steps."
+  endpoint: "WikiText-2 perplexity, zero-shot accuracy in %, and decode speed. Across four models, §7 reports 67.1–86.8% less recurrent-state traffic and up to 2.39× end-to-end speedup at batch 128 on H100."
+  open: "Small-error limit: discarded Frobenius energy vanishes at full rank for the truncation step. Table 1 isolates a basis effect, with no gradient-based head-ranking arm. The equal-rank comparison leaves matched wall time, joint KV/state precision and 16K generated-answer accuracy unverified. §6 leaves asynchronous rebasing untested."
+  contradicts: "The fixed value-basis ablation refutes the claim that an offline rank profile alone preserves quality in this setup. SPARE uses a different projection axis and backbones, so this comparison cannot establish a winner between them."
+- id: "doi:10.1088/1751-8121/aebcda"
+  title: "Robust retrieval in a hierarchical associative memory"
+  date: "2026-11"
+  result: "Proposition 5.1 and Theorem 5.2, Eqs. (5.2)–(5.5). With L true strokes, missed fraction at most δ, at most ρ false activations and maximum competitor overlap at most t, t+ρ < (1−δ)L suffices for correct concept decoding. Under iid concepts the overlap term in the error bound is at most C(L,t+1)(L/M)^(t+1), with M possible strokes, plus the probability that the stroke recovery event fails."
+  assumption: "Measure missed strokes, false strokes and each competitor's overlap. Exact decoding scores the candidate concepts by overlap with recovered strokes. The probabilistic overlap bound assumes iid sparse concepts."
+  endpoint: "Concept misclassification probability and stroke counts. Corollary 5.3 gives vanishing uniform error when the stroke-layer error also vanishes and γ(t+1)>2r for P=N_f^r concepts and M=N_f^γ strokes."
+  open: "As δ and ρ go to zero the sufficient condition reduces to t<L. A discrete decision is constant within its margin. The theorem establishes a finite dependence on competitor overlap but supplies no gradient ranking or continuous-state matched-cost comparison."
+  contradicts: "Exact first-layer recovery is unnecessary under the stated margin, even when there are first-layer errors."
+- id: "arXiv:2611.07946"
+  title: "Operational Indirect Rate-Distortion Functions for Classification Tasks"
+  date: "2026-11"
+  result: "§II Eq. (3): R_I(D)=inf I(Z;Xhat) over channels P(Xhat|Z) with E[d(X,Xhat)]≤D. In §IV Eqs. (16)–(19), a Gaussian test channel drops coordinates by increasing squared class separation / within-class variance for classification, and by increasing marginal variance for reconstruction MSE. In Fig. 2's heterogeneous example, coordinate 2 and coordinates 3–5 tie in the task score at 1, although their marginal variances are 1.25 and 0.3125."
+  assumption: "Measure the joint law of observation Z and class X. The analytic example needs class means and a shared diagonal within-class covariance. Numerical evaluation uses Blahut–Arimoto and specified encoder classes."
+  endpoint: "Bits per observation versus classification error probability. On CIFAR-100, §V Fig. 3 places the learned estimate-then-compress floor around 20% error at log2(100) bits and reports a small rate gap for the information bottleneck down to roughly 25% error."
+  open: "At vanishing excess error, the floor is the Bayes error. Proposition 1 gives R_I(D_min)=H(f_B(Z)) for a unique Bayes decision. The CIFAR theoretical curve assumes a perfect classifier. These are block-coding rates. The coordinate comparison is against reconstruction MSE, with no empirical per-component gradient result."
+  contradicts: "Proposition 1 and Fig. 2 establish a rate penalty for reconstruction-trained representations within the studied encoder family at a fixed classification error."
+- id: "arXiv:2611.07552"
+  title: "SPARE: State-Aware Recurrent Memory Compression for Efficient Hybrid Language Models"
+  date: "2026-11"
+  result: "§3 uses a fixed orthonormal key-side projection U_h and stores S_t U_h. Projection-only readout residual is S_t(I−U_h U_hᵀ)q_t, before accounting for the modified recurrence. Table 1 reports OLMo Hybrid 7B six-task mean Contains Accuracy of 61.55% for heterogeneous ranks, 60.02% for uniform ranks and 45.71% for DRRQR at 12.656 MiB state/request. Dense gives 60.10% at 50.625 MiB."
+  assumption: "Measure state covariance from calibration trajectories and allocate projected ranks by head. BF16 weights, FP32 state and no recovery fine-tuning. Resident storage includes the compressed recurrent state. The main QA runs allow up to 48 greedy decode tokens."
+  endpoint: "Accuracy %, MiB state/request and peak decode throughput. In Table 1 OLMo's heterogeneous and uniform variants reach 1.431× and 1.532× dense peak throughput, respectively."
+  open: "At full rank the orthogonal projection loses zero state energy. The result isolates a finite allocation advantage over uniform ranks at the same state bytes, with no gradient comparator. The reviewed revision leaves paired long-output precision allocation and a FastRebase head-to-head comparison unverified."
+  contradicts: "Uniform allocation and structured channel removal achieve lower mean accuracy at the same resident state bytes on OLMo. The uniform variant has higher peak decode throughput."
+- id: "arXiv:2508.00210"
+  title: "Efficient rare event estimation for multimodal and high-dimensional system reliability via subset adaptive importance sampling"
+  date: "2025-07"
+  result: "§§4–6 use nested failure thresholds to adapt a proposal mixture q. The importance-weighted quantity is E_q[1{S(X)≤0}π(X)/q(X)]. In §6.1 Fig. 3, three proposals cover three failure regions after 12 iterations for p_f≈0.00348. Table 2 at K=200 and six proposals reports recycled SAIS relative RMSE 0.029 versus 0.372 for CE-PMC. SS-IS gives 0.733 at K=200."
+  assumption: "Measure limit-state values, the input law π and proposal densities. Charge responses evaluated over all stages and proposals, plus proposal fitting. K is the sample-size setting in the table and does not by itself establish equal total calls across all methods."
+  endpoint: "Dimensionless relative RMSE of estimated failure probability over 100 repeats in Example 1. §6 uses 10^10 direct Monte Carlo draws for the reference estimates."
+  open: "The estimator targets event mass at every perturbation scale. Concentrating the input law around a strictly safe point drives failure mass toward zero under continuity. Disconnected modes demonstrate a failure of single-region coverage, with no component-wise gradient ranking measured."
+  contradicts: "Table 2 shows lower estimator error than the paper's SS-IS and CE-PMC comparators under the reported settings. A common end-to-end cost for those settings remains unverified."
+- id: "arXiv:2101.08083"
+  title: "Developments and applications of Shapley effects to reliability-oriented sensitivity analysis with correlated inputs"
+  date: "2021-01"
+  result: "For B=1{G(X)>t}, take v(A)=Var(E[B|X_A])/Var(B) and Shapley-average v(A∪{i})−v(A). §5.3 Eq. (50) and Fig. 6 use G=X1+6X2+4X3 at threshold 16. X4 receives positive and increasing target importance as its absolute correlation with X2 approaches one, although ∂G/∂X4=0. §6.1 also gives friction more importance in the flood-tail analysis than in ordinary output-variance sensitivity."
+  assumption: "Measure the joint input distribution and failure labels, then estimate conditional failure probabilities. Exact evaluation involves exponentially many subsets. §4 provides Monte Carlo and nearest-neighbor estimators."
+  endpoint: "Dimensionless share of the failure indicator's predictive variance."
+  open: "The normalized index is undefined when Var(B)=0. Small perturbations around a safe nominal state therefore need not yield a usable local ranking. §5.4 explicitly shows why the X4 effect is predictive and cannot justify an intervention on X4."
+  contradicts: "A zero response derivative can coexist with positive observational failure importance. This is a direct difference in rankings with different meanings for the two quantities."
+- id: "arXiv:1807.08305"
+  title: "Hardware-Limited Task-Based Quantization"
+  date: "2018-07"
+  result: "§IV Theorem 3 and Corollary 1 design the analog projection and scalar ADCs for E||s−ŝ||². Under MMSE estimation the cost equals E||s−E[s|x]||² + E||E[s|x]−ŝ||². The §V-A channel-estimation example reports that at five or more bits per scalar ADC, task-aware distortion is effectively at the unquantized MMSE."
+  assumption: "Measure input covariance and the task estimator, which is linear for the principal analytic result. Track ADC count, bits per ADC, dynamic range and analog projection cost. The dither-noise argument applies inside the designed dynamic range."
+  endpoint: "Task estimation MSE at finite total quantizer bits. §V-A compares to vector-quantizer bounds and a task-ignorant quantizer."
+  open: "In the fine-resolution limit the quantization term vanishes and the task MMSE remains. The predictive subspace can discard high-energy task-irrelevant input directions. The paper compares to input reconstruction rather than a local task-gradient ranking. Its Gaussian channel-estimation result leaves finite decision-boundary errors open."
+  contradicts: "In §V-A, the task-ignorant system exceeds the task-based distortion bound across the plotted budgets."
+- id: "arXiv:1009.0628"
+  title: "On Constructing the Minimal Seed of Turbulence: Nonlinear Transient Growth"
+  date: "2010-09"
+  result: "Figs. 1–5 maximize E(Φ_T(x+δ)−Φ_T(x))/E(δ) at E(δ)=E0. At Re=1750 the optimum switches from streamwise-independent rolls to a localized 3D disturbance above E0≈1.35×10⁻⁵ in the paper's nondimensional energy. At Re=2250 the switch occurs at 4.8×10⁻⁶. At Re=2500, even the conservative linear-optimal-based transition energy is about one order of magnitude above the finite-amplitude estimate."
+  assumption: "Measure the initial disturbance energy, the full nonlinear flow and terminal energy over a specified horizon. Evaluating a specified disturbance takes one forward trajectory. Searching for the optimum used an adjoint and about 200 forward/backward iterations."
+  endpoint: "Dimensionless energy gain and initial energy at a change in optimal direction or onset of turbulence. Time is measured in pipe diameters divided by mean speed."
+  open: "As E0→0, the optimum returns to the tangent-flow singular-vector result. At finite E0 the ranking reverses. The paper reports robustness to three starting flows, no proof of global optimality and loss of convergence at some larger energies."
+  contradicts: "The linear transient-growth optimal ceases to be best before the reported transition. This is a direct finite-versus-tangent ranking reversal, even though the optimizer uses derivatives of finite trajectories."
+- id: "doi:10.23919/ECC.2003.7085032"
+  title: "Feedback Data Rates for Nonlinear Systems"
+  date: "2003-09"
+  result: "Theorem 1, Eq. (6), gives a tight infimum R*=Σ_{|λ_i|≥1}log₂|λ_i| for uniform exponential stabilization, with eigenvalues counted with multiplicity. The constructive proof spends a finite acquisition phase bringing the plant near the target, then assigns asymptotic bits to expanding modes in proportion to log expansion."
+  assumption: "Measure or identify the local state-transition spectrum and establish controllability on the stated domain and at the set-point. Deterministic C¹ plant, full state observation, bounded initial conditions and a noiseless digital channel."
+  endpoint: "Feedback bits per sampling interval. This is a tight theoretical threshold."
+  open: "The second phase is already the small-error limit. Finite acquisition cost washes out of the asymptotic rate. The theorem gives a modal allocation law based on the Jacobian spectrum. It supplies no derivative-free finite-horizon component ranking or fixed resident-byte guarantee."
+  contradicts: "The threshold depends on unstable-volume expansion. The fastest expanding mode alone omits contributions from other unstable modes."
+- id: "doi:10.1016/S0266-8920(01)00019-4"
+  title: "Estimation of small failure probabilities in high dimensions by subset simulation"
+  date: "2001-10"
+  result: "§2 factors P(F)=P(F1)∏_{j≥2}P(F_j|F_{j−1}) for nested intermediate events ending at F. Conditional MCMC replaces direct samples of the rare event. Example 1 Fig. 5 puts the estimator coefficient of variation near 0.46 at p≈10⁻⁴ versus roughly 2.3 for the plotted direct Monte Carlo comparison."
+  assumption: "Measure a simulator response, input law, intermediate event membership and final failure. Cost is response evaluations across levels plus chain autocorrelation. Fig. 5 values are approximate graph read-offs."
+  endpoint: "Failure probability and dimensionless coefficient of variation. Examples cover first-excursion structural failure."
+  open: "As perturbation amplitude shrinks around a strictly safe point, failure mass can vanish even with a large response derivative. The probability identity stays exact. Chain mixing across separate modes limits practical estimation. A component gradient comparison was not reported."
+  contradicts: "The figure measures a sampling-efficiency advantage over direct Monte Carlo in the rare regime. It does not establish a different component ranking."
+- id: "doi:10.1109/9.948475"
+  title: "Stabilization of Linear Systems With Limited Information"
+  date: "2001-09"
+  result: "§II Theorems 2.1–2.2 choose logarithmic control levels u_i=ρ^i u_0. For a scalar unstable pole a, the limiting ratio is ρ*=(|a|−1)/(|a|+1). Equivalently the limiting relative error sector (1−ρ*)/(1+ρ*) is 1/|a|. §V truncates the countable quantizer to finitely many levels for practical stabilization."
+  assumption: "Measure the unstable poles and solve the quadratic Lyapunov/controller problem for a stabilizable single-input discrete-time LTI plant. Implementing N positive levels with signs and zero gives an alphabet of 2N+1 values, with a finite supported range."
+  endpoint: "Dimensionless quantizer spacing and a closed-loop stability guarantee."
+  open: "As the relative error sector tends to zero, the control input approaches the unquantized feedback law. Finite-level truncation yields practical stability on the paper's stated domain. Corollary 2.2 gives coordinate invariance of the limiting spacing, whereas raw coordinate derivatives can change under rescaling. No head-wise gradient comparison was made."
+  contradicts: "The stability guarantee depends on the relative quantizer sector, with the logarithmic arrangement proven coarsest for the specified quadratic guarantee."
+- id: "arXiv:chao-dyn/9606014"
+  title: "Predictability in the large: an extension of the concept of Lyapunov exponent"
+  date: "1996-06"
+  result: "Eq. (37) gives λ(δ)=ln(r)/E_event[T_r(δ)], where T_r is the time for a finite error of size δ to reach rδ. The shell-model experiments use r=√2 and 400 error-doubling experiments in the settings documented in the figure captions. The intermediate inertial range shows λ(δ)∝δ⁻². Fig. 2 finds small-threshold crossing times scaling as Re⁻¹ᐟ²."
+  assumption: "Measure a norm, perturbation ensemble and threshold-crossing times from paired trajectories. Cost scales with the sum of simulated crossing times. The δ⁻² law uses a multiscale turbulence regime."
+  endpoint: "Growth rate in inverse model time and crossing time in model time units."
+  open: "In the infinitesimal regime the rate approaches the largest ordinary Lyapunov exponent. At finite scale it tracks the turnover scale associated with the error. The paper measures scale dependence and crossover rather than a per-coordinate ranking. A horizon with many noncrossers requires additional choices about censoring."
+  contradicts: "The largest tangent Lyapunov exponent fails as a scale-independent predictor of finite-error growth in the shell-model evidence."
+coverage: "Twelve records across the six requested areas, including five recent papers and seven foundational records. The clearest direct reversal against a tangent method is the pipe-flow result. The strongest recurrent-state evidence is a same-rank basis comparison and a same-state-byte allocation comparison. Across the reviewed passages, no study verifies that a finite-perturbation score beats a gradient score for joint KV/state allocation on fixed-W4 Qwen3.5-4B at equal measured peak memory and 4K–16K generated-answer accuracy."
+```

@@ -1,0 +1,21 @@
+# Where gradient sensitivity fails and what replaces it (2026-12-19, user G-91)
+Sources: two Codex readers (scouts/261219-0501-req-YPuy/readerA.md, readerB.md), the Codex proposal's table (scouts/261219-0501-req-YPuy/codex.md), the PI's search (SaturQ). Numbers are as the readers report them; passages are in those files. "Decision" = evidence that it changes a choice against a gradient.
+
+| Field | What fails | What replaces it | Decision evidence | Does it carry over here? |
+|---|---|---|---|---|
+| Fluid dynamics, minimal seed of turbulence (arXiv:1009.0628) | the tangent-linear optimum | maximize growth of a finite disturbance over a horizon | yes: above a threshold energy a different disturbance wins; below it the linear answer returns | direct analogue: ranking can flip once errors are finite. Our state errors are 0.26-1.26 of the state at 7 MB (E-0142) |
+| Predictability, finite-size Lyapunov exponent (chao-dyn/9606014) | one growth rate for every error size | lambda(d) = ln r / mean time to grow from d to r d | rate depends on error size; no component ranking | growth per head and width; overlaps stb1 / csx1 |
+| Chaotic adjoints (arXiv:2612.08344, 2003.09801) | long-window adjoints diverge, even the sign is wrong | shadowing / stabilized march, plus a missing unstable term | sign of a sensitivity reversed (+1.34 vs -0.89, reference -1) | possible reason for the 16K-trace loss (E-0138, -18.75); not shown here |
+| Goal-oriented error estimation (arXiv:2611.26322, 2607.00686) | gradient size alone does not say where error arises | adjoint x actual residual, plus remainder | signed gap 1.7-2.7x tighter than the bound | Eq. 8 already multiplies gradient and residual; what it drops is sign and remainder |
+| Compression, saturation (SaturQ arXiv:2607.12266) | unit costs measured alone and summed | path-averaged gradient (Aumann-Shapley), g(sum b_i) | calibration KL 11-23 % lower than a gradient allocator; no generated accuracy; weights only | our whole plan is 0.14-0.68 of the sum of units (E-0128 p24b) |
+| Pruning with interactions (CoCurve arXiv:2607.17568, HOPE arXiv:2609.18916) | diagonal scores for joint removal | full quadratic matrix over units | CoCurve 55.5 -> 62.4 (full vs diagonal matrix, one VLM); HOPE +6.1 best, -4.5 worst | our covariance version did not predict better (E-0075) |
+| Attribution patching (arXiv:2606.09899, 2610.27393) | first-order patch effects | second order, multi-step, or a few exact measurements to correct the bias | mixed: one second-order step made an error worse (22 -> 47 %), multi-step and path averages helped | supports path averaging over a single correction |
+| Calibration on own reasoning (RAC arXiv:2509.12464) | calibration text unlike generation | same objective on the model's own rollouts | yes: MATH-500 35.6 (C4) / 49.6 (prompts) / 66.4 (own rollouts), 50 % sparsity, 1.5B | our 16K-trace Eq. 8 went the other way (E-0138): not settled |
+| Task-aware rate distortion (arXiv:2611.07946, 1807.08305) | reconstruction error | bits by class separation / noise | priorities differ from MSE; no gradient comparison | link to the write-distinguishability proposal (K4) |
+| Associative memory (doi:10.1088/1751-8121/aebcda) | exact recall | error is harmless inside a margin set by competitors | bound only | margin idea, same link |
+| Rare events, reliability (arXiv:2508.00210, 2101.08083) | local ranking at a safe point | probability of crossing a failure surface | importance can be positive at zero derivative, but is predictive, not causal | needs a benchmark-defined failure: excluded (G-89) |
+| Control with limited bits (ECC 2003, TAC 2001) | - | bits per unstable mode: sum log2 of the expansion | tight theorem under feedback control | no controller acts on our state; small-error limit only |
+| State compression (SPARE arXiv:2611.07552) | uniform ranks | heterogeneous ranks per head | 61.55 vs 60.02 at equal state bytes | no gradient comparator |
+
+What no paper shows: a score for finite errors that beats a gradient score for recurrent-state precision, at equal memory, on long generated answers.
+Disagreement to keep: more faithful gradients help in some fields (own-rollout calibration) and hurt here (E-0138).

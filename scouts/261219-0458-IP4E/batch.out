@@ -1,0 +1,6 @@
+recurrent state;quantizer scale;limit cycle;switching system;normalization;error propagation: 30 papers, newest 2026-12, 40 searches -> scouts/261219-0458-IP4E/literature.md
+searches +6, refs 14, papers 7 -> map 495 rows
+searches +3, refs 3, papers 3 -> map 496 rows
+searches +6, refs 8, papers 3 -> map 498 rows
+searches +1, refs 1, papers 0 -> map 498 rows
+ended 05:06: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261219-0458-IP4E

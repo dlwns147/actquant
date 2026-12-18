@@ -1,0 +1,1 @@
+cd /login2-data/leesangjun/SJ/actquant/rloop; source scripts/kit.sh; cxs "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261219-0501-req-YPuy/rdB" "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261219-0501-req-YPuy/readerB.md" "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261219-0501-req-YPuy/readerB.jsonl"

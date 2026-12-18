@@ -7,7 +7,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Plan: G-80: 1219-0445-G_80 (agreed by referee, DEC-1219-l), step S1 of S1 scout (finite scale feedback; later-write conversion after the readout norm) -> S2 derivation -> S3 contest with the published baselines first (<= 64 GPU-h) -> S4 budgets; scouts 1/1, derivations 0/1, 0 GPU-h. Last result tbr1 `known` (DEC-1219-j). Missing link: a finite-error price per head that chooses a different plan from Eq. 8, PACE and C_w.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Running: scout batch scouts/261219-0458-IP4E (two blind scouts, two stages, started 05:0x). No GPU run.
+- Running: pre-gate attack on 4 candidates in scouts/261219-0458-IP4E (K1 PI path-averaged price after SaturQ; K2 Claude stability screen; K3 Codex price of later writes lost to state inflation; K4 Codex G-91 proposal, distinguishability of past writes), started 05:2x; then answers, then both gates. Keys in keys.md. PI-1 (finite growth) merged into K2, same mechanism. No GPU run.
 - Next: batch ends -> candidates, one pre-gate attack and answer, both value gates; a distinct measurable mechanism with a feasible exchange -> S2 derivation; none -> replan. P69HG7 width file on record. KV: no test ready.
 - Reply owed: none.
 - Closed 12-19: lup1, fpt1, ops1 (known), tbr1 (known), E-0144 p2 (Eq. 8 at K3: 0.683 / 0.660 on two draws, unresolved), E-0154 (C_w 0.681, unresolved). 21 plans confirm only >= 0.91.
@@ -16,6 +16,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
 
 ## Queue (last progress)
+- [12-19 05:1x] R: G-91 is there a better model than the gradient, what are its weaknesses, ideas from many fields. Done when: both proposals gated, the survey filed in knowledge/surveys/, and the comparison sent to the user. scouts/261219-0501-req-YPuy
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.
 - [12-18 23:5x] R: G-80/G-81 KV cost model: note kvft1 (Codex) = no test now: no candidate differs from the strongest full K/V rival with a clear margin (E-0151 already has DEFECT key score wrong, gradient right on K4V2 vs K3V3). Blocker: a new account of finite K/V error during long decoding -> an area of the next G-90 batch.
 - [12-17 13:5x] clean single-head state costs -> head DP -> accuracy vs gradient head DP (p68/p69).

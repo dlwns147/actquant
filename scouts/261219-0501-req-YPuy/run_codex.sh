@@ -1,0 +1,1 @@
+cd /login2-data/leesangjun/SJ/actquant/rloop; source scripts/kit.sh; cxm "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261219-0501-req-YPuy/pk" "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261219-0501-req-YPuy/codex.md" "/login2-data/leesangjun/SJ/actquant/rloop/scouts/261219-0501-req-YPuy/codex.jsonl"
