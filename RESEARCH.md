@@ -14,7 +14,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Reply owed: none.
 - Next: batch xr3j ends -> candidates gated by both -> survivors to a derivation (state first, KV second); no GPU work until one has a frozen reversal of Eq. 8 or of the strongest K/V rival.
 - Archive limit: 21 plans confirm only a near-perfect score (>= 0.91).
-- Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d), KV-first while state open (G-81), JSD as the required score (G-87).
+- Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d, a PI decision after user concern G-52, not a user rejection), KV-first while state open (G-81), JSD as the required score (G-87).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
 ## Queue (last progress)
 - [12-18 23:5x] R: G-90 state and KV cost models imported from any field: first round 3 gated, 0 alive; batch xr3j running -> done when its candidates are gated, disposed and reported.
