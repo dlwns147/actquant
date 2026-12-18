@@ -8,6 +8,7 @@ the user said so. Run from the project root (kit.sh: plan / plan_referee call it
   plan.py agree <id> codex | referee | user "<words>" [--take pi|codex|referee]     writes <id>/plan.md
   plan.py check <kind> <file>                          exit 1 and the reason when <file>'s `Plan step:` does not hold
   plan.py show                                         the plan in force per goal
+  plan.py valid <file>                                 exit 1 and the reason when its plan block has a wrong form
 
 Tier (the model is not the PI's choice): astra for the first plan of a goal, after a change of the user's words
 (process/goal_sources.md) and when three candidates closed since the last strategy review; sol-medium when it answers a
@@ -114,14 +115,16 @@ def validate(p, who: str) -> dict:
         die(f"{who}: every step needs its own id S1, S2, ...")
     for s in steps:
         if s.get("kind") not in KINDS:
-            die(f"{who} {s['id']}: kind is one of {', '.join(KINDS)}")
+            die(f"{who} {s['id']}: kind '{s.get('kind')}' is not one of {', '.join(KINDS)}")
         br = s.get("branches") or []
         if len(br) < 2:
             die(f"{who} {s['id']}: at least two outcomes, each '<outcome> -> <step> | replan | stop'")
         for b in br:
-            t = re.search(r"(?:->|→)\s*(S\d+|replan|stop)\b", str(b))
-            if not t or (t.group(1)[0] == "S" and t.group(1) not in ids):
-                die(f"{who} {s['id']}: branch '{b}' leads to no step, replan or stop")
+            # words around the target are fine ("-> record it and replan", 261219-0250); none, or two different ones, is not
+            t = set(re.findall(r"(?<![A-Za-z0-9])(S\d+|replan|stop)(?![A-Za-z0-9])", re.split(r"->|→", str(b))[-1])) \
+                if re.search(r"->|→", str(b)) else set()
+            if len(t) != 1 or (min(t)[0] == "S" and min(t) not in ids):
+                die(f"{who} {s['id']}: branch '{b}' leads to no step, replan or stop (one target after '->')")
     caps = p.get("caps")
     if not isinstance(caps, dict) or not all(isinstance(caps.get(k), int) for k in ("scouts", "derivations")):
         die(f"{who}: caps need whole numbers for scouts and derivations")
@@ -132,6 +135,12 @@ def plan_of(f: Path, who: str) -> dict:
     if not f.is_file() or not f.stat().st_size:
         die(f"{who}: {f} is missing or empty")
     return validate(block(f.read_text(errors="replace"), "plan"), who)
+
+
+def in_force(d: Path) -> dict:
+    """An agreed plan passed the form check of its day: a later rule never refuses it (261219-0340)."""
+    p = block((d / "plan.md").read_text(errors="replace"), "plan")
+    return p if isinstance(p, dict) else die(f"{d}/plan.md has no readable ```plan block")
 
 
 def new(a) -> int:
@@ -270,7 +279,7 @@ def check(a) -> int:
     newest = agreed(me["goal"])[0]
     if newest[1].name != pid:
         die(f"{pid} was replaced by {newest[1].name}")
-    p = plan_of(d / "plan.md", pid)
+    p = in_force(d)
     step = next((x for x in p["steps"] if x["id"] == sid), None)
     if not step:
         die(f"{pid} has no step {sid}")
@@ -306,7 +315,7 @@ def show(a) -> int:
         if m["goal"] in seen:
             continue
         seen.add(m["goal"])
-        p = plan_of(d / "plan.md", d.name)
+        p = in_force(d)
         n = {k: sum(names(line_of(x), d.name) for x in Path(".").glob(g))
              for k, g in (("scouts", "scouts/*/areas.md"), ("derivations", "process/derivations/*/task.md"))}
         u = uncovered(d.name, t)
@@ -330,6 +339,7 @@ def main(argv=None) -> int:
     x.add_argument("words", nargs="?"); x.add_argument("--take", choices=("pi", "codex", "referee")); x.set_defaults(f=agree)
     x = sp.add_parser("check"); x.add_argument("kind", choices=tuple(FITS)); x.add_argument("file"); x.set_defaults(f=check)
     x = sp.add_parser("show"); x.set_defaults(f=show)
+    x = sp.add_parser("valid"); x.add_argument("file"); x.set_defaults(f=lambda a: plan_of(Path(a.file), "the plan") and 0)
     a = ap.parse_args(argv)
     if not Path("CHARTER.md").is_file():
         die("run it from the project root (no CHARTER.md here)")

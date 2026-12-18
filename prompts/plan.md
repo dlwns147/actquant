@@ -31,7 +31,8 @@ about 30,000 tokens in all is enough to start, more only for a fact your plan re
 
 **The steps:** one to four, the first one ready to start. Each changes a decision whichever way it ends: give at least
 two outcomes a reader can tell apart from the result alone (a number, a verdict), each with what follows: another step,
-`replan` or `stop`. "Promising -> continue" is not a branch. Prefer the route theory -> design -> test against the
+`replan` or `stop`. "Promising -> continue" is not a branch. A script reads what follows `->`: write only `S<k>`,
+`replan` or `stop` there, in English; what is recorded or concluded goes before the arrow. Prefer the route theory -> design -> test against the
 strongest baseline -> revised theory; an argument or a derivation before a measurement when it settles the question. Once a design exists,
 its next step is the smallest run that gives the goal's own final score against that baseline; more intermediate
 measurements or derivations on it come after, to explain that result.
@@ -43,7 +44,8 @@ another topic; a step the user asked for, a registered decisive step or a validi
 more seeds, larger runs, model swaps or renamed arms as a new step; never a step because a GPU is idle.
 
 When `question.md` is here, answer it in `answer`, plainly, also where the user's point is wrong on the records.
-Keep the whole answer under 800 words. End with exactly one block (the fields are read by a script; quote strings):
+Keep the whole answer under 800 words. End with exactly one block (the fields are read by a script; quote strings; `kind` is exactly one of the six words listed,
+and caps are whole numbers):
 ```plan
 goal: "the goal id from goal.md"
 question: "the one question this plan answers"

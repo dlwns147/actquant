@@ -18,7 +18,8 @@ no code runs; your final message is the answer. The other files are those the pl
 When the records cannot settle it because it depends on what the user wants, set `undecided` to the one question to
 ask the user, with what each answer leads to; still write the plan you would run.
 
-End with one block ```plan with the same fields as in A and B, plus:
+End with one block ```plan with the same fields as in A and B (a script reads it: one to four steps `S1`..; `kind` is exactly
+one of scout, derivation, note, probe, first_test, prereg; after a branch's `->` only `S<k>`, `replan` or `stop`), plus:
 ```
 undecided: "none | the question for the user"
 decided_by: "the fact or argument that settled it, with its file"

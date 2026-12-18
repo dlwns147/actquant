@@ -545,6 +545,8 @@ What the project does next on a goal is one plan that the PI and Codex each writ
   task, a success rule), ask the user one plain question: what it does, what ends a run, what it does not capture
   (the plan's `measures`). Once per evaluation; the answer goes to process/goal_sources.md. Meanwhile setup and probes
   go on; a prereg lock, a method choice or a claim that rests on it waits for the answer.
+- **Form**: a plan block the script cannot read goes back to Codex once by itself; never edit Codex's plan by hand. Still
+  refused -> a new call.
 - **Agree** (`python3 scripts/plan.py agree <id> ...`, which writes `plan.md`): compare the first step and each branch
   (outcome -> what follows), not the wording.
   - The same, or Codex's is better: `agree <id> codex`.

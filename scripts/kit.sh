@@ -192,7 +192,16 @@ plan() { local o id tier why d; o=$(python3 "$PLANPY" new "$1" "$2" ${3:+--quest
   read -r id tier why <<< "$o"; d=process/plans/$id; planrun "$tier" "$id" "$PWD/$d" "$PWD/$d/codex.md" "$PWD/$d/codex.jsonl"
   echo "plan $id: Codex ($tier: $why) writes $d/codex.md"; }
 planrun() { local t=$1 id=$2 f; case $t in astra) f=cx;; sol-medium) f=cxm;; *) f=cxl;; esac
-  track "plan/$id" "$4" "$(KIT_NO_HOOK=1 spawn "$5.err" "$5.err" bash -c 'source "$0"; "$@"' "$KITSH" "$f" "$3" "$4" "$5")"; }
+  track "plan/$id" "$4" "$(KIT_NO_HOOK=1 spawn "$5.err" "$5.err" bash -c 'source "$0"; "$@"' "$KITSH" planone "$f" "$3" "$4" "$5")"; }
+# planone <cx|cxm|cxl> <packet> <out> <jsonl>: one plan call; a block plan.py refuses goes back to the same thread once
+# with the reason (form only), so nobody edits Codex's plan by hand; its first answer stays as <out>.raw (261219-0304)
+planone() { local f=$1 P=$2 o=$3 l=$4 why r; "$f" "$P" "$o" "$l" || return 1
+  why=$(python3 "$PLANPY" valid "$o" 2>&1) && return 0
+  cp "$o" "$o.raw"; mkdir -p "$P/fix"
+  printf '%s\n' "The script that reads your \`\`\`plan block refused it: $why" "Give your whole answer again with the block corrected. Change the form only: same question, steps, order and branches. No new reading." > "$P/fix/PROMPT.md"
+  case $f in cx) r=cxr;; cxm) r=cxmr;; *) r=cxlr;; esac
+  if "$r" "$P" "$o" "$l.fix.jsonl" "$l" fix/PROMPT.md && python3 "$PLANPY" valid "$o"; then return 0; fi
+  [ -s "$o" ] || cp "$o.raw" "$o"; echo "plan block still refused after one return: $o" >&2; return 1; }
 KITSH="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/kit.sh"
 # plan_referee <plan id>: the two plans differ: Codex astra decides on both, unnamed
 plan_referee() { local d=process/plans/$1; python3 "$PLANPY" referee "$1" || return 1
