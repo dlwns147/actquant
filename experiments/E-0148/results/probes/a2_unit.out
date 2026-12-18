@@ -1,0 +1,2 @@
+FAST=1 c=0.81884765625 (expect 0.81884765625) up=8192 down=0 Eratio=1.42045 normratio=1.19183 sign_ok=True abs_codes_uniq=[3.0] maxabs_row_dev=0.0
+FAST=0 c=0.81884765625 (expect 0.81884765625) up=8192 down=0 Eratio=1.42045 normratio=1.19183 sign_ok=True abs_codes_uniq=[3.0] maxabs_row_dev=0.0
