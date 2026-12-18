@@ -1,0 +1,301 @@
+{
+ "0c6e2f": {
+  "name": "P50D7",
+  "path": "/SSD/actquant_rloop/E-0128/p50/plan_D7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "D7",
+  "hist": {
+   "2": 525,
+   "4": 153,
+   "6": 73,
+   "8": 17
+  }
+ },
+ "24218b": {
+  "name": "P69HG7",
+  "path": "/SSD/actquant_rloop/E-0128/p69/conv/plan_HG7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "HG7",
+  "hist": {
+   "2": 387,
+   "3": 176,
+   "4": 131,
+   "6": 65,
+   "8": 9
+  }
+ },
+ "24f4ea": {
+  "name": "P55JG7",
+  "path": "/SSD/actquant_rloop/E-0128/p55/conv/plan_JGC7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "JGC7",
+  "hist": {
+   "2": 320,
+   "3": 120,
+   "4": 328
+  }
+ },
+ "29d7f1": {
+  "name": "P56GB7",
+  "path": "/SSD/actquant_rloop/E-0128/p56/conv/plan_GB7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "GB7",
+  "hist": {
+   "16": 32,
+   "2": 638,
+   "3": 37,
+   "4": 32,
+   "6": 29
+  }
+ },
+ "2a61ad": {
+  "name": "P52DGB7",
+  "path": "/SSD/actquant_rloop/E-0128/p52/conv/plan_DGB7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "DGB7",
+  "hist": {
+   "2": 472,
+   "3": 112,
+   "4": 72,
+   "6": 104,
+   "8": 8
+  }
+ },
+ "2ede88": {
+  "name": "P73HX0",
+  "path": "/SSD/actquant_rloop/E-0128/p73/conv/plan_HX0.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "HX0",
+  "hist": {
+   "2": 431,
+   "3": 145,
+   "4": 106,
+   "6": 69,
+   "8": 17
+  }
+ },
+ "43aecd": {
+  "name": "P52JA7",
+  "path": "/SSD/actquant_rloop/E-0128/p52/jconv/plan_JA7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "JA7",
+  "hist": {
+   "2": 472,
+   "4": 232,
+   "6": 64
+  }
+ },
+ "71c934": {
+  "name": "P52JB7",
+  "path": "/SSD/actquant_rloop/E-0128/p52/jconv/plan_JB7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "JB7",
+  "hist": {
+   "2": 384,
+   "3": 160,
+   "4": 152,
+   "6": 72
+  }
+ },
+ "7488eb": {
+  "name": "P138C",
+  "path": "/SSD/actquant_rloop/E-0138/conv/plan_P138C.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "P138C",
+  "hist": {
+   "2": 467,
+   "3": 80,
+   "4": 126,
+   "6": 90,
+   "8": 5
+  }
+ },
+ "8116e7": {
+  "name": "P56GC7",
+  "path": "/SSD/actquant_rloop/E-0128/p56/conv/plan_GC7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "GC7",
+  "hist": {
+   "16": 32,
+   "2": 602,
+   "3": 37,
+   "4": 97
+  }
+ },
+ "987e7d": {
+  "name": "G7k3",
+  "path": "/SSD/actquant_rloop/E-0136/plans2/plan_G7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "JG7",
+  "hist": {
+   "16": 32,
+   "2": 659,
+   "4": 49,
+   "6": 28
+  }
+ },
+ "9deac9": {
+  "name": "P50DG7",
+  "path": "/SSD/actquant_rloop/E-0128/p50/plan_DG7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "DG7",
+  "hist": {
+   "2": 512,
+   "4": 160,
+   "6": 96
+  }
+ },
+ "a5a7b2": {
+  "name": "P54DGC7",
+  "path": "/SSD/actquant_rloop/E-0128/p54/conv/plan_DGC7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "DGC7",
+  "hist": {
+   "2": 344,
+   "3": 80,
+   "4": 344
+  }
+ },
+ "ab47f6": {
+  "name": "P138B",
+  "path": "/SSD/actquant_rloop/E-0138/conv/plan_P138B.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "P138B",
+  "hist": {
+   "2": 507,
+   "3": 63,
+   "4": 101,
+   "6": 70,
+   "8": 27
+  }
+ },
+ "af0b8a": {
+  "name": "P66RG7",
+  "path": "/SSD/actquant_rloop/E-0128/p66/conv/plan_RG7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "RG7",
+  "hist": {
+   "2": 211,
+   "3": 334,
+   "4": 213,
+   "6": 1,
+   "8": 9
+  }
+ },
+ "b1fc13": {
+  "name": "P138A",
+  "path": "/SSD/actquant_rloop/E-0138/conv/plan_P138A.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "P138A",
+  "hist": {
+   "2": 491,
+   "3": 69,
+   "4": 113,
+   "6": 76,
+   "8": 19
+  }
+ },
+ "b6e719": {
+  "name": "P64JD7",
+  "path": "/SSD/actquant_rloop/E-0128/p64/conv/plan_JD7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "JD7",
+  "hist": {
+   "2": 283,
+   "3": 293,
+   "4": 143,
+   "6": 41,
+   "8": 8
+  }
+ },
+ "cf2917": {
+  "name": "P73HX1017",
+  "path": "/SSD/actquant_rloop/E-0128/p73/conv/plan_HX1017.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "HX1017",
+  "hist": {
+   "2": 421,
+   "3": 163,
+   "4": 98,
+   "6": 68,
+   "8": 18
+  }
+ },
+ "cf9dd2": {
+  "name": "P54DC7",
+  "path": "/SSD/actquant_rloop/E-0128/p54/conv/plan_DC7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "DC7",
+  "hist": {
+   "2": 339,
+   "3": 88,
+   "4": 341
+  }
+ },
+ "ecccd8": {
+  "name": "P69H7",
+  "path": "/SSD/actquant_rloop/E-0128/p69/conv/plan_H7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "H7",
+  "hist": {
+   "2": 443,
+   "3": 149,
+   "4": 85,
+   "6": 67,
+   "8": 24
+  }
+ },
+ "ff99d3": {
+  "name": "P55JH7",
+  "path": "/SSD/actquant_rloop/E-0128/p55/conv/plan_JHC7.pt",
+  "bits_match": true,
+  "kvplan": null,
+  "kv": "K3",
+  "state": "JHC7",
+  "hist": {
+   "2": 323,
+   "3": 114,
+   "4": 331
+  }
+ }
+}

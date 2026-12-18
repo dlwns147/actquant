@@ -1,0 +1,41 @@
+3161 2026-12-12 15:27 models/q35_4b_w4awqclipstd_bf16/config.json
+5329398720 2026-12-12 15:28 models/q35_4b_w4awqclipstd_bf16/model.safetensors-00001-of-00002.safetensors
+3990429440 2026-12-12 15:28 models/q35_4b_w4awqclipstd_bf16/model.safetensors-00002-of-00002.safetensors
+74685 2026-12-12 15:28 models/q35_4b_w4awqclipstd_bf16/model.safetensors.index.json
+5329398688 2026-12-08 02:33 models/Qwen/Qwen3.5-4B/model.safetensors-00001-of-00002.safetensors
+3990429408 2026-12-08 02:35 models/Qwen/Qwen3.5-4B/model.safetensors-00002-of-00002.safetensors
+76196 2026-12-08 02:28 models/Qwen/Qwen3.5-4B/model.safetensors.index.json
+ee6eb4a6fded 412307 2026-12-16 09:20:50.711 /SSD/actquant_rloop/E-0128/p50/plan_D7.pt
+19c30301b3e0 412937 2026-12-17 08:02:56.860 /SSD/actquant_rloop/E-0128/p69/conv/plan_HG7.pt
+e5cdb8e61994 412991 2026-12-16 15:37:35.903 /SSD/actquant_rloop/E-0128/p55/conv/plan_JGC7.pt
+f15f0f7b2f47 412937 2026-12-16 14:33:40.937 /SSD/actquant_rloop/E-0128/p56/conv/plan_GB7.pt
+54e97fba1304 412991 2026-12-16 12:50:13.049 /SSD/actquant_rloop/E-0128/p52/conv/plan_DGB7.pt
+34fc2550fb62 412937 2026-12-17 09:50:39.780 /SSD/actquant_rloop/E-0128/p73/conv/plan_HX0.pt
+b23eb268718e 412937 2026-12-16 13:09:50.533 /SSD/actquant_rloop/E-0128/p52/jconv/plan_JA7.pt
+b0dd85fea761 412937 2026-12-16 13:09:50.534 /SSD/actquant_rloop/E-0128/p52/jconv/plan_JB7.pt
+2e9f297224d1 413045 2026-12-17 15:31:11.616 /SSD/actquant_rloop/E-0138/conv/plan_P138C.pt
+b6f01bac6940 412937 2026-12-16 14:33:40.940 /SSD/actquant_rloop/E-0128/p56/conv/plan_GC7.pt
+273377f6ec98 412307 2026-12-15 08:33:24.047 /SSD/actquant_rloop/E-0136/plans2/plan_G7.pt
+91d2da12fb51 412937 2026-12-16 09:20:50.713 /SSD/actquant_rloop/E-0128/p50/plan_DG7.pt
+ea417b24b835 412991 2026-12-16 14:29:07.350 /SSD/actquant_rloop/E-0128/p54/conv/plan_DGC7.pt
+fabfd24fc5f7 413045 2026-12-17 15:31:11.614 /SSD/actquant_rloop/E-0138/conv/plan_P138B.pt
+551c13bc5046 412937 2026-12-17 01:44:38.761 /SSD/actquant_rloop/E-0128/p66/conv/plan_RG7.pt
+530ed908001c 413045 2026-12-17 15:31:11.612 /SSD/actquant_rloop/E-0138/conv/plan_P138A.pt
+3bfcdd158cb2 412937 2026-12-16 23:16:16.259 /SSD/actquant_rloop/E-0128/p64/conv/plan_JD7.pt
+adde2c343985 413099 2026-12-17 09:50:39.782 /SSD/actquant_rloop/E-0128/p73/conv/plan_HX1017.pt
+7cf2cbfbfb60 412937 2026-12-16 14:29:07.346 /SSD/actquant_rloop/E-0128/p54/conv/plan_DC7.pt
+afde69ec490e 412307 2026-12-17 08:02:56.857 /SSD/actquant_rloop/E-0128/p69/conv/plan_H7.pt
+db5da4eef680 412991 2026-12-16 15:37:35.906 /SSD/actquant_rloop/E-0128/p55/conv/plan_JHC7.pt
+e0f668ce54b0 413045 2026-12-13 21:01:27.633 E-0118/plans/plan_ALL32f.pt
+ff847e6c4afa7de5  E-0154/streams/stream0.pt
+f9df0e9724a4e8a0  E-0154/streams/stream1.pt
+3a5423cf7baf1098  E-0154/streams/stream2.pt
+94f77eda9710cfea  E-0154/streams/stream3.pt
+57f40b10961d943b  E-0154/streams/stream4.pt
+ca5781fe1a4f06cc  E-0154/streams/stream5.pt
+1dbcc0f59e2579f0  E-0154/streams/stream6.pt
+4f4353960595a0a2  E-0154/streams/stream7.pt
+3ad49f3a4b8d059c014e15600908da6e  E-0128
+cf57fad5b5eaebd8d8aab7c42f17149f  E-0128
+0b430df9236199f0
+5a6328d0a8005412e0243029023ce2d8  E-0128/p52/calib152.pt
