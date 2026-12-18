@@ -1,0 +1,10 @@
+# Strategy review 4: how does the project reach a better state cost? (G-80 / G-81 / G-90)
+Three candidates closed since review 3 (lup1, fpt1, ops1), all correct mathematics already known, none with a design. The user asked for cost models imported from any research field (G-90). Change approach, continue for a named evidence-backed reason, or reframe the goal with the user? E-0155 p1 (whole-plan replay of the 21 locked plans) is running and ends in about two hours: give the action for each of its three outcomes (carries the order / closed / undecided).
+
+Options (outcome -> action):
+A. Another round of theory only, on fields not used yet. A distinct equation survives -> freeze its forecast, then the smallest exchange test. None -> back to this review with one more class closed. Calls only.
+B. Finite whole-plan response as the target: use designed random equal-byte per-head plans replayed on long non-benchmark traces with K3 on (about 0.05 GPU-h per plan), and derive, not fit, the interaction structure. Structure predicts held-out plans better than summed single-head prices -> cost model derived from it. Purely additive or unpredictable -> replay gives a selector only. 10-20 GPU-h. Starts only if E-0155 p1 says the replay carries the order.
+C. Free generation on checkable non-benchmark problems with random equal-byte plans, 10-25 GPU-h: repeatable effects beyond Eq. 8 -> a named missing variable for theory; none -> the headroom is bounded.
+D. KV second goal first: exchanges where uniform K3V3 is not the trivial winner, several documents, 5-10 GPU-h. Published costs fail repeatably -> modelling target; succeed -> published cost kept.
+E. Route to the acceptance criterion: no method test is ready: no design distinct from existing methods survives its review. Ask the user whether the contribution may be the allocator or a replay-based plan selector instead of a cost formula. Yes -> contest at equal measured memory against the published recipes; no -> A, B or C.
+Order and parallel starts are yours to name. If a stronger step exists, name it.
