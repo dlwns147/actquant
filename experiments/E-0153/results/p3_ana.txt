@@ -1,0 +1,26 @@
+plans in pairs 22, pairs 211, decisive(|z|>2) 158
+Eq8_2K          all                Spearman +0.639 plan-bootstrap [+0.445,+0.790] LOPO [+0.614,+0.699] sign 129/158 pairs 211
+Eq8_2K          without-Eq8-built  Spearman +0.679 plan-bootstrap [+0.025,+0.958] LOPO [+0.563,+0.821] sign 26/35 pairs 45
+worst_head_Eq8  all                Spearman +0.506 plan-bootstrap [+0.164,+0.747] LOPO [+0.453,+0.613] sign 109/152 pairs 211
+worst_head_Eq8  without-Eq8-built  Spearman +0.674 plan-bootstrap [+0.114,+0.957] LOPO [+0.595,+0.797] sign 25/30 pairs 45
+longmem_width   all                Spearman +0.380 plan-bootstrap [-0.093,+0.741] LOPO [+0.301,+0.553] sign 104/158 pairs 211
+longmem_width   without-Eq8-built  Spearman +0.787 plan-bootstrap [+0.403,+0.975] LOPO [+0.731,+0.879] sign 32/35 pairs 45
+n_2bit_heads    all                Spearman -0.048 plan-bootstrap [-0.548,+0.388] LOPO [-0.190,+0.056] sign 70/157 pairs 211
+n_2bit_heads    without-Eq8-built  Spearman -0.623 plan-bootstrap [-0.925,-0.081] LOPO [-0.738,-0.509] sign 8/35 pairs 45
+plan-bootstrap Spearman(Eq8_2K) - Spearman(longmem_width): median +0.257 95% [+0.003,+0.618]
+plan-bootstrap Spearman(Eq8_2K) - Spearman(worst_head_Eq8): median +0.138 95% [-0.012,+0.339]
+plan-bootstrap Spearman(worst_head_Eq8) - Spearman(longmem_width): median +0.115 95% [-0.072,+0.358]
+SECONDARY 9 MB (D82, DG82, DW82): D82-DG82: acc diff -3.17 se 1.05; Eq8 says A; longmem says A; worst says A; D82-DW16: acc diff +1.92 se 1.22; Eq8 says A; longmem says A; worst says A; DG82-DW16: acc diff +4.11 se 0.96; Eq8 says A; longmem says B; worst says A
+best rival on all pairs: Eq8_2K
+RESOLUTION (best rival Eq8_2K; score = alpha*true plan accuracy z + noise; per-alpha 40 sims x 150 plan-bootstrap, one-sided 95%):
+  alpha 0.30: mean gain over rival -0.294, detection rate 0.00, perfect-score Spearman 0.986
+  alpha 0.50: mean gain over rival -0.095, detection rate 0.03, perfect-score Spearman 0.984
+  alpha 0.60: mean gain over rival -0.007, detection rate 0.05, perfect-score Spearman 0.985
+  alpha 0.70: mean gain over rival +0.059, detection rate 0.10, perfect-score Spearman 0.984
+  alpha 0.80: mean gain over rival +0.156, detection rate 0.23, perfect-score Spearman 0.983
+  alpha 0.85: mean gain over rival +0.210, detection rate 0.53, perfect-score Spearman 0.985
+  alpha 0.90: mean gain over rival +0.261, detection rate 0.90, perfect-score Spearman 0.984
+  alpha 0.95: mean gain over rival +0.308, detection rate 1.00, perfect-score Spearman 0.985
+  alpha 0.98: mean gain over rival +0.339, detection rate 1.00, perfect-score Spearman 0.983
+  alpha 1.00: mean gain over rival +0.352, detection rate 1.00, perfect-score Spearman 0.984
+ceiling (perfect score vs noisy accuracy): 0.984; rival Eq8_2K observed 0.639; ceiling - rival 0.346; smallest simulated gain with >=80%% power: 0.261
