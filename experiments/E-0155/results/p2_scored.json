@@ -1,0 +1,715 @@
+{
+ "frozen_sha256": "06c3f00416b3ce7ec89cc2d6a14d8b301e6054d27a0fb56e5532a00e52132adb",
+ "n_pairs": 210,
+ "rho_all": {
+  "dist K3-on (primary)": 0.7146827007504889,
+  "NLL change K3-on (secondary)": 0.7206240710266699,
+  "Eq. 8 2K": 0.6381809173273927,
+  "C_w live (E-0154)": 0.6814537895199309,
+  "dist K3-off (diagnostic)": 0.7128529919544219,
+  "NLL change K3-off (diagnostic)": 0.7254782418128365
+ },
+ "rho_noeq8_45": {
+  "dist K3-on (primary)": 0.8981191743730573,
+  "NLL change K3-on (secondary)": 0.8993049841829828,
+  "Eq. 8 2K": 0.6840805036814953,
+  "C_w live (E-0154)": 0.6276227810644844,
+  "dist K3-off (diagnostic)": 0.8968016079175843,
+  "NLL change K3-off (diagnostic)": 0.9090549759534817
+ },
+ "rho_without_pair_H7_HG7": {
+  "n": 209,
+  "dist K3-on (primary)": 0.7151747984433272,
+  "NLL change K3-on (secondary)": 0.7209534204370225,
+  "Eq. 8 2K": 0.6400165632748729,
+  "C_w live (E-0154)": 0.6872728351953343,
+  "dist K3-off (diagnostic)": 0.7135263926243796,
+  "NLL change K3-off (diagnostic)": 0.7260419203773305
+ },
+ "rho_without_3_pairs_trio_P50D7_H7_HG7": {
+  "n": 207,
+  "dist K3-on (primary)": 0.7149083303769108,
+  "NLL change K3-on (secondary)": 0.7203628985888262,
+  "Eq. 8 2K": 0.6447099384366851,
+  "C_w live (E-0154)": 0.6917627770093709,
+  "dist K3-off (diagnostic)": 0.7132901575922274,
+  "NLL change K3-off (diagnostic)": 0.7251964456400645
+ },
+ "n_big": 109,
+ "sign_acc_big": {
+  "dist K3-on (primary)": 0.9174311926605505,
+  "NLL change K3-on (secondary)": 0.926605504587156,
+  "Eq. 8 2K": 0.8348623853211009,
+  "C_w live (E-0154)": 0.8899082568807339,
+  "dist K3-off (diagnostic)": 0.926605504587156,
+  "NLL change K3-off (diagnostic)": 0.9357798165137615
+ },
+ "sign_acc_all": {
+  "dist K3-on (primary)": 0.8571428571428571,
+  "NLL change K3-on (secondary)": 0.8523809523809524,
+  "Eq. 8 2K": 0.7619047619047619,
+  "C_w live (E-0154)": 0.7523809523809524,
+  "dist K3-off (diagnostic)": 0.8571428571428571,
+  "NLL change K3-off (diagnostic)": 0.8666666666666667
+ },
+ "boot_ci95": {
+  "dist K3-on (primary)": [
+   0.536430216492394,
+   0.8947854603729873
+  ],
+  "NLL change K3-on (secondary)": [
+   0.5581782789279813,
+   0.8968947344564945
+  ],
+  "Eq. 8 2K": [
+   0.4361934834503105,
+   0.7954430997368929
+  ],
+  "C_w live (E-0154)": [
+   0.47420876378882015,
+   0.8163794465320973
+  ],
+  "dist K3-off (diagnostic)": [
+   0.5328360046116548,
+   0.893421876907583
+  ],
+  "NLL change K3-off (diagnostic)": [
+   0.5626724204162188,
+   0.9050122534892839
+  ]
+ },
+ "paired_diff_vs_eq8_2k": {
+  "dist K3-on (primary)": {
+   "point": 0.07650178342309621,
+   "ci95": [
+    -0.14588529911179915,
+    0.3570214829535497
+   ],
+   "frac_gt0": 0.757
+  },
+  "NLL change K3-on (secondary)": {
+   "point": 0.08244315369927724,
+   "ci95": [
+    -0.1363460009416873,
+    0.35807350574422653
+   ],
+   "frac_gt0": 0.7785
+  },
+  "C_w live (E-0154)": {
+   "point": 0.04327287219253817,
+   "ci95": [
+    -0.07010372569840531,
+    0.12609804677861355
+   ],
+   "frac_gt0": 0.778
+  },
+  "dist K3-off (diagnostic)": {
+   "point": 0.07467207462702918,
+   "ci95": [
+    -0.14610867626661317,
+    0.3564367933744667
+   ],
+   "frac_gt0": 0.7495
+  },
+  "NLL change K3-off (diagnostic)": {
+   "point": 0.0872973244854438,
+   "ci95": [
+    -0.1246157570116704,
+    0.3621804316150355
+   ],
+   "frac_gt0": 0.793
+  }
+ },
+ "misorders": [
+  {
+   "A": "P73HX0",
+   "B": "P73HX1017",
+   "d": -23.333333333333332,
+   "dist K3-on (primary)": {
+    "score_diff": -0.0006826893465283011,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": -0.0037025890002648013,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": 0.14320852819332686,
+    "right": false
+   },
+   "C_w live (E-0154)": {
+    "score_diff": 0.3766555516601988,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": -0.0006862953305244446,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": -0.003966749335328739,
+    "right": true
+   }
+  },
+  {
+   "A": "P69HG7",
+   "B": "P73HX0",
+   "d": 21.041666666666668,
+   "dist K3-on (primary)": {
+    "score_diff": 0.0012791647362367558,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": 0.006466348965962727,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": -1.1185028764525446,
+    "right": false
+   },
+   "C_w live (E-0154)": {
+    "score_diff": -0.4814411366389404,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": 0.001323874729375044,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": 0.006601895516117416,
+    "right": true
+   }
+  },
+  {
+   "A": "P73HX1017",
+   "B": "P138B",
+   "d": 17.916666666666668,
+   "dist K3-on (primary)": {
+    "score_diff": 0.000608608650509268,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": 0.004653395464022953,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": -3.3914558664077763,
+    "right": false
+   },
+   "C_w live (E-0154)": {
+    "score_diff": -0.3466593558335116,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": 0.0005583324430820848,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": 0.00390711675087611,
+    "right": true
+   }
+  },
+  {
+   "A": "P69H7",
+   "B": "P73HX1017",
+   "d": -17.916666666666668,
+   "dist K3-on (primary)": {
+    "score_diff": -0.0013271459417107199,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": -0.006370628873507183,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": 0.1653410223477252,
+    "right": false
+   },
+   "C_w live (E-0154)": {
+    "score_diff": 0.8720730947492004,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": -0.001282290691354623,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": -0.005865200112263363,
+    "right": true
+   }
+  },
+  {
+   "A": "P69HG7",
+   "B": "P138B",
+   "d": 15.625,
+   "dist K3-on (primary)": {
+    "score_diff": 0.0012050840402177227,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": 0.007417155429720879,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": -4.366750214666994,
+    "right": false
+   },
+   "C_w live (E-0154)": {
+    "score_diff": -0.45144494081225317,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": 0.0011959118419326842,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": 0.006542262931664787,
+    "right": true
+   }
+  },
+  {
+   "A": "P69H7",
+   "B": "P69HG7",
+   "d": -15.625,
+   "dist K3-on (primary)": {
+    "score_diff": -0.0019236213314191746,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": -0.009134388839205108,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": 1.140635370606943,
+    "right": false
+   },
+   "C_w live (E-0154)": {
+    "score_diff": 0.9768586797279419,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": -0.0019198700902052224,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": -0.00850034629305204,
+    "right": true
+   }
+  },
+  {
+   "A": "P50D7",
+   "B": "P73HX1017",
+   "d": -15.208333333333332,
+   "dist K3-on (primary)": {
+    "score_diff": -0.0004612989917707937,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": -0.002870050569375355,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": 3.3756340472598936,
+    "right": false
+   },
+   "C_w live (E-0154)": {
+    "score_diff": 0.5372768356767705,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": -0.0004558583411077661,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": -0.003364287316799164,
+    "right": true
+   }
+  },
+  {
+   "A": "P138A",
+   "B": "P73HX0",
+   "d": 14.166666666666666,
+   "dist K3-on (primary)": {
+    "score_diff": 0.0005334652184198294,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": 0.001256169130404789,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": 3.373274642909883,
+    "right": true
+   },
+   "C_w live (E-0154)": {
+    "score_diff": -0.18923761416464435,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": 0.0005179131015514331,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": 0.0021149739623069763,
+    "right": true
+   }
+  },
+  {
+   "A": "P50D7",
+   "B": "P69HG7",
+   "d": -12.916666666666668,
+   "dist K3-on (primary)": {
+    "score_diff": -0.0010577743814792484,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": -0.00563381053507328,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": 4.350928395519111,
+    "right": false
+   },
+   "C_w live (E-0154)": {
+    "score_diff": 0.6420624206555121,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": -0.0010934377399583655,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": -0.005999433497587841,
+    "right": true
+   }
+  },
+  {
+   "A": "P56GC7",
+   "B": "P138C",
+   "d": -11.25,
+   "dist K3-on (primary)": {
+    "score_diff": -0.011124146248524387,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": -0.05177145078778267,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": -0.22956542943217695,
+    "right": true
+   },
+   "C_w live (E-0154)": {
+    "score_diff": 1.5322100130009013,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": -0.011248321059004713,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": -0.050870145360628755,
+    "right": true
+   }
+  },
+  {
+   "A": "P52DGB7",
+   "B": "P73HX0",
+   "d": 11.041666666666666,
+   "dist K3-on (primary)": {
+    "score_diff": -6.366525000582168e-05,
+    "right": false
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": -0.0008887021491924933,
+    "right": false
+   },
+   "Eq. 8 2K": {
+    "score_diff": 2.294426747011984,
+    "right": true
+   },
+   "C_w live (E-0154)": {
+    "score_diff": -0.5922728245107227,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": 2.6246726823349505e-05,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": 0.00011500716209411621,
+    "right": true
+   }
+  },
+  {
+   "A": "P54DGC7",
+   "B": "P56GC7",
+   "d": 11.041666666666666,
+   "dist K3-on (primary)": {
+    "score_diff": 0.007303177010423193,
+    "right": true
+   },
+   "NLL change K3-on (secondary)": {
+    "score_diff": 0.035963503643870354,
+    "right": true
+   },
+   "Eq. 8 2K": {
+    "score_diff": -13.02353463112784,
+    "right": false
+   },
+   "C_w live (E-0154)": {
+    "score_diff": -3.1507343522128672,
+    "right": false
+   },
+   "dist K3-off (diagnostic)": {
+    "score_diff": 0.007289550926846761,
+    "right": true
+   },
+   "NLL change K3-off (diagnostic)": {
+    "score_diff": 0.0354592731843392,
+    "right": true
+   }
+  }
+ ],
+ "misorders_right_count": {
+  "dist K3-on (primary)": 11,
+  "NLL change K3-on (secondary)": 11,
+  "Eq. 8 2K": 3,
+  "C_w live (E-0154)": 0,
+  "dist K3-off (diagnostic)": 12,
+  "NLL change K3-off (diagnostic)": 12
+ },
+ "reliability": {
+  "dist K3-on": {
+   "plan_level_split_half_rho_mean_200": 0.9926883116883115,
+   "sd": 0.004986590214763811,
+   "even_odd": 0.9974025974025975,
+   "spearman_brown": 0.9963307416073046,
+   "rho_vs_acc_half1_half2_mean": [
+    0.7142937159341466,
+    0.7138141106430302
+   ],
+   "even_odd_rho_vs_acc": [
+    0.710376665106487,
+    0.7197616976528863
+   ]
+  },
+  "NLL K3-on": {
+   "plan_level_split_half_rho_mean_200": 0.9788961038961038,
+   "sd": 0.013014743122297227,
+   "even_odd": 0.9597402597402598,
+   "spearman_brown": 0.9893355209187858,
+   "rho_vs_acc_half1_half2_mean": [
+    0.716792113968391,
+    0.7171028793816154
+   ],
+   "even_odd_rho_vs_acc": [
+    0.7091559953572694,
+    0.7235882770259642
+   ]
+  }
+ },
+ "on_vs_off": {
+  "plan_level_rho_dist": 0.9974025974025975,
+  "plan_level_rho_nll": 0.9922077922077923,
+  "pair_diff_rho_dist": 0.999694194555756,
+  "pair_sign_agree_dist": 0.9904761904761905,
+  "misorders_sign_changed_dist": [
+   "P52DGB7/P73HX0"
+  ],
+  "per_plan_dist_ratio_off_over_on": {
+   "P50D7": 0.9669999791210324,
+   "P69HG7": 0.9541608811205303,
+   "P55JG7": 0.966822482688777,
+   "P56GB7": 0.9809934748047736,
+   "P52DGB7": 0.9565517864893863,
+   "P73HX0": 0.9694134031935238,
+   "P52JA7": 0.9609596550799421,
+   "P52JB7": 0.956883922053615,
+   "P138C": 0.9251802751551188,
+   "P56GC7": 0.9869153997033305,
+   "G7k3": 0.9822344662993253,
+   "P50DG7": 0.9549283886105198,
+   "P54DGC7": 0.976911503692416,
+   "P138B": 0.9610350591409421,
+   "P66RG7": 0.9776485518743965,
+   "P138A": 0.9692908870404987,
+   "P64JD7": 0.9725797531465096,
+   "P73HX1017": 0.9653944832910117,
+   "P54DC7": 0.9712221908504253,
+   "P69H7": 0.9655388640275583,
+   "P55JH7": 0.9729422542178991
+  }
+ },
+ "verdict_primary": "UNDECIDED",
+ "verdict_nll_secondary": "UNDECIDED",
+ "plan_scores": {
+  "P50D7": {
+   "dist K3-on (primary)": 0.006554261373821646,
+   "NLL change K3-on (secondary)": 0.02787594310939312,
+   "Eq. 8 2K": 2.008919209437618,
+   "C_w live (E-0154)": 1.4079475675496618,
+   "dist K3-off (diagnostic)": 0.006337970611639321,
+   "NLL change K3-off (diagnostic)": 0.02746676467359066
+  },
+  "P69HG7": {
+   "dist K3-on (primary)": 0.005496486992342398,
+   "NLL change K3-on (secondary)": 0.02224213257431984,
+   "Eq. 8 2K": 6.359847604956729,
+   "C_w live (E-0154)": 2.050009988205174,
+   "dist K3-off (diagnostic)": 0.005244532871680955,
+   "NLL change K3-off (diagnostic)": 0.02146733117600282
+  },
+  "P55JG7": {
+   "dist K3-on (primary)": 0.008294793059273312,
+   "NLL change K3-on (secondary)": 0.03501413265864054,
+   "Eq. 8 2K": 20.554002682060755,
+   "C_w live (E-0154)": 5.953249919357244,
+   "dist K3-off (diagnostic)": 0.00801959241895626,
+   "NLL change K3-off (diagnostic)": 0.03355830411116282
+  },
+  "P56GB7": {
+   "dist K3-on (primary)": 0.01977493109491964,
+   "NLL change K3-on (secondary)": 0.09311255564292271,
+   "Eq. 8 2K": 11.627439790105983,
+   "C_w live (E-0154)": 3.2434353303189596,
+   "dist K3-off (diagnostic)": 0.019399078368830185,
+   "NLL change K3-off (diagnostic)": 0.09120370944341023
+  },
+  "P52DGB7": {
+   "dist K3-on (primary)": 0.006839316978584975,
+   "NLL change K3-on (secondary)": 0.02959718368947506,
+   "Eq. 8 2K": 2.946917981492201,
+   "C_w live (E-0154)": 2.160841676076956,
+   "dist K3-off (diagnostic)": 0.00654216087423265,
+   "NLL change K3-off (diagnostic)": 0.02795421953002612
+  },
+  "P73HX0": {
+   "dist K3-on (primary)": 0.006775651728579153,
+   "NLL change K3-on (secondary)": 0.028708481540282566,
+   "Eq. 8 2K": 5.241344728504185,
+   "C_w live (E-0154)": 1.5685688515662335,
+   "dist K3-off (diagnostic)": 0.006568407601055999,
+   "NLL change K3-off (diagnostic)": 0.028069226692120235
+  },
+  "P52JA7": {
+   "dist K3-on (primary)": 0.007725846701456855,
+   "NLL change K3-on (secondary)": 0.03335604506234328,
+   "Eq. 8 2K": 5.085850051921254,
+   "C_w live (E-0154)": 2.4103867520354942,
+   "dist K3-off (diagnostic)": 0.007424226981432487,
+   "NLL change K3-off (diagnostic)": 0.031902529299259186
+  },
+  "P52JB7": {
+   "dist K3-on (primary)": 0.007117196704105784,
+   "NLL change K3-on (secondary)": 0.03009188175201416,
+   "Eq. 8 2K": 4.371687327995847,
+   "C_w live (E-0154)": 2.4121886517600535,
+   "dist K3-off (diagnostic)": 0.006810331096251805,
+   "NLL change K3-off (diagnostic)": 0.02913229043285052
+  },
+  "P138C": {
+   "dist K3-on (primary)": 0.0043691467338552075,
+   "NLL change K3-on (secondary)": 0.018855011090636253,
+   "Eq. 8 2K": 7.189147955591962,
+   "C_w live (E-0154)": 4.77650529961487,
+   "dist K3-off (diagnostic)": 0.00404224837742125,
+   "NLL change K3-off (diagnostic)": 0.018225858608881634
+  },
+  "P56GC7": {
+   "dist K3-on (primary)": 0.015493292982379595,
+   "NLL change K3-on (secondary)": 0.07062646187841892,
+   "Eq. 8 2K": 7.418713385024139,
+   "C_w live (E-0154)": 3.2442952866139687,
+   "dist K3-off (diagnostic)": 0.015290569436425963,
+   "NLL change K3-off (diagnostic)": 0.06909600396951039
+  },
+  "G7k3": {
+   "dist K3-on (primary)": 0.01846595372383793,
+   "NLL change K3-on (secondary)": 0.08633964757124583,
+   "Eq. 8 2K": 12.625000920593154,
+   "C_w live (E-0154)": 4.631142812592128,
+   "dist K3-off (diagnostic)": 0.01813789620064199,
+   "NLL change K3-off (diagnostic)": 0.08420713680485885
+  },
+  "P50DG7": {
+   "dist K3-on (primary)": 0.007252822921145707,
+   "NLL change K3-on (secondary)": 0.03164649816850821,
+   "Eq. 8 2K": 3.4886421755399537,
+   "C_w live (E-0154)": 2.3777077927974197,
+   "dist K3-off (diagnostic)": 0.006925926504967113,
+   "NLL change K3-off (diagnostic)": 0.030138912921150524
+  },
+  "P54DGC7": {
+   "dist K3-on (primary)": 0.008190115971956402,
+   "NLL change K3-on (secondary)": 0.03466295823454857,
+   "Eq. 8 2K": 20.44224801615198,
+   "C_w live (E-0154)": 6.395029638826836,
+   "dist K3-off (diagnostic)": 0.008001018509579202,
+   "NLL change K3-off (diagnostic)": 0.03363673078517119
+  },
+  "P138B": {
+   "dist K3-on (primary)": 0.00670157103256012,
+   "NLL change K3-on (secondary)": 0.029659288004040718,
+   "Eq. 8 2K": 1.993097390289735,
+   "C_w live (E-0154)": 1.5985650473929207,
+   "dist K3-off (diagnostic)": 0.0064404447136136396,
+   "NLL change K3-off (diagnostic)": 0.028009594107667606
+  },
+  "P66RG7": {
+   "dist K3-on (primary)": 0.011620006834467253,
+   "NLL change K3-on (secondary)": 0.051273628448446594,
+   "Eq. 8 2K": 85.29927836636661,
+   "C_w live (E-0154)": 5.80112467440335,
+   "dist K3-off (diagnostic)": 0.0113602828544875,
+   "NLL change K3-off (diagnostic)": 0.048899572963515915
+  },
+  "P138A": {
+   "dist K3-on (primary)": 0.006242186510159324,
+   "NLL change K3-on (secondary)": 0.027452312409877777,
+   "Eq. 8 2K": 1.8680700855943018,
+   "C_w live (E-0154)": 1.7578064657308778,
+   "dist K3-off (diagnostic)": 0.006050494499504566,
+   "NLL change K3-off (diagnostic)": 0.02595425272981326
+  },
+  "P64JD7": {
+   "dist K3-on (primary)": 0.011653162209161868,
+   "NLL change K3-on (secondary)": 0.05092854176958402,
+   "Eq. 8 2K": 81.43039434856996,
+   "C_w live (E-0154)": 6.448295486174337,
+   "dist K3-off (diagnostic)": 0.011333629624762883,
+   "NLL change K3-off (diagnostic)": 0.04920999022821585
+  },
+  "P73HX1017": {
+   "dist K3-on (primary)": 0.006092962382050852,
+   "NLL change K3-on (secondary)": 0.025005892540017765,
+   "Eq. 8 2K": 5.384553256697512,
+   "C_w live (E-0154)": 1.9452244032264323,
+   "dist K3-off (diagnostic)": 0.005882112270531555,
+   "NLL change K3-off (diagnostic)": 0.024102477356791496
+  },
+  "P54DC7": {
+   "dist K3-on (primary)": 0.007907085896780094,
+   "NLL change K3-on (secondary)": 0.033210426568984985,
+   "Eq. 8 2K": 20.406162394914638,
+   "C_w live (E-0154)": 5.367803060222271,
+   "dist K3-off (diagnostic)": 0.007679537287913263,
+   "NLL change K3-off (diagnostic)": 0.0321215633302927
+  },
+  "P69H7": {
+   "dist K3-on (primary)": 0.007420108323761572,
+   "NLL change K3-on (secondary)": 0.03137652141352495,
+   "Eq. 8 2K": 5.219212234349786,
+   "C_w live (E-0154)": 1.073151308477232,
+   "dist K3-off (diagnostic)": 0.007164402961886178,
+   "NLL change K3-off (diagnostic)": 0.02996767746905486
+  },
+  "P55JH7": {
+   "dist K3-on (primary)": 0.008345583686605096,
+   "NLL change K3-on (secondary)": 0.03519529042144617,
+   "Eq. 8 2K": 20.8215203938199,
+   "C_w live (E-0154)": 6.359956997040198,
+   "dist K3-off (diagnostic)": 0.008119771004809687,
+   "NLL change K3-off (diagnostic)": 0.0339068528264761
+  }
+ }
+}
