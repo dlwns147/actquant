@@ -16,3 +16,6 @@ Base plan, 24 equal-byte exchanges, frozen forecasts (d8072831), replay code (b8
 - Retrodiction on cached distributions (CPU): D = M + P exactly (checks pass; results/p3_checks.json). M (0.0120) and P (-0.0112) nearly cancel; D (0.00075) is not repeatable across the two documents (Spearman 0.05) while M and P are (0.92, 0.93).
 - No Eq. 8 / clean-s0 C or S ranks M positively (S vs M: -0.35/-0.37, Holm n.s.); only the frozen rival "layer of the earlier changed head" ranks M (-0.95) and P (+1.00), Holm 0.006 (exploratory; stratified selection). Branch: state-to-output transfer first; D target limits every model.
 - Write-up: results/probes/p3.md; numbers results/p3_results.json, p3_forecasts.json; code code/ana152_p3.py. No GPU, no existing result file edited.
+
+## p4 (2026-12-18): M의 레이어 패턴은 지지집합 전환(U)에서 오는가
+JSD = U + H(U = (ln2/2)×한쪽에만 있는 질량, H = 공통 토큰). 직접 계산 H+U가 JSD와 1.1e-16 이내(표본), M/D는 p3 캐시와 일치. **예측 기각**: 이른 변경 레이어와 Spearman — U −0.95, H −0.94 (pooled; doc1 −0.99/−0.99, doc2 −0.91/−0.89), 공분산 몫 U 0.57 / H 0.43, 폭 단계 내부도 동일 방향. D_U, D_H는 문서 간 재현 안 됨(0.09/0.08). 규칙: 경계 전용 경로 종료, 레이어별 전달 + 폭 간 오차 공분산 유도 필요; 할당 후보 승격 없음. 상세 results/probes/p4.md.
