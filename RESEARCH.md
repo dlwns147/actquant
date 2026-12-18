@@ -4,8 +4,8 @@ Updated: 2026-12-18 02:45 KST (PI on gs15, D-133: Slurm / login node down; kit 6
 
 ## Now
 - Reply owed: none (E-0143 result goes in the next reply with the reading).
-- Running: E-0147 p1 (tvs1 A5 width-flatness on E-0145 p1 rows, CPU, sonnet pid 2163618, ~30 min). Closed: C-0177 (E-0146 W = 1.000, G-0175), C-0175 (kmd1 known, G-0176).
-- Next: E-0147 -> flat: close C-0176 / r>1: PARK; then state line empty -> C-0170 KV signed-margin derivation (G-81; pOCl K1).
+- Running: E-0147 p1 Codex reading (A5 fails 3/4 cells, r 1.19-1.29 > 1 -> C-0176 PARK by preset rule). Closed: C-0177 (G-0175), C-0175 (G-0176).
+- Next: reading -> C-0176 PARK recorded (or its next); state line then has no running item -> C-0170 KV signed-margin derivation (G-81; pOCl K1).
 - 16K gradient (G-83): measured (E-0138 C -18.75), closed as a rule; E-0138 p4: 2K vs 4K reverses few exchanges (3/164, ~0.2% of 4-8 bit pairs, near ties) -> reading: next = derivation of clean-path vs codec-path gap -> into srp1.
 - E-0140 p1: backward-free state prices RETIRED (JSD +7e-3 vs 2K backward, z 8.5).
 - Method in use: none adopted. Best D1 dev evidence (MATH p12 dev, paired SE; K3 KV): state DP with Eq. 8 gradient costs, menu {2,3,4,6,8}, beats the GGA+PW rule at 7-9 MB (9.09 MB head +3.7±1.2; 7 MB group +16..+19); joint KV+state one-currency DP ties incumbents (p62: 72 -1.4, 82 +1.8, 93 +1.1, 8 seeds).
