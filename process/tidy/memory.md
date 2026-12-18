@@ -2,6 +2,7 @@
 <!-- The project's own memory (travels with git). One line per item, newest last, <= 3 KB; printed in every Resume.
 User instructions go to process/directives.md (how to work) or CHARTER.md 2a (research directions), not here. -->
 
+- 12-18 22:1x lesson: before calling a quantity unobservable or building an instrument, grep the codec versions and probe files: p74 `replay_chunk` (E-0128/codec_versions_gs15/E-0128/code74/fq125.py) already applies the per-token GGA+PW codec inside stride-16 chunks; rwe1 rev 2 was written without it because the packet held the wrong fq125.py. Check a packet's code file against the launcher's PYTHONPATH.
 - (12-11 14:00 KST) lesson: never present a PI decision as the user's instruction (Q-019's 'focus on one question / no new work' was the PI's reading of G-24; it shelved the user's G-29 without asking). Quote the user's words or say 'PI decision'.
 - (12-11 08:28 KST) lesson: ex 4th arg is a USD budget number (default 10), not a time; "2h" made the call exit at once.
 - (12-07) pointer: the user's paths like /data-store1/leesangjun1/SJ/... mean /login2-data/leesangjun/SJ/...; the session opens at actquant/search (code repo), the project root is the sibling actquant/rloop.
