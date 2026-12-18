@@ -583,3 +583,4 @@
 {"run_id": "E-0098-x22-acc2", "event": "end", "status": "reconciled", "end": 1797237917, "why": "PI 12-14 17:5x: cancelled / superseded, no result expected"}
 {"run_id": "E-0098-x22-xs5", "event": "end", "status": "reconciled", "end": 1797237917, "why": "PI 12-14 17:5x: cancelled / superseded, no result expected"}
 {"run_id": "E-0098-x16-waiter", "event": "end", "status": "killed", "t": 1797560704, "by": "PI check", "evidence": "orphan wait16.sh pid 929333 (5 d) still queuing x16 runs whose records were reconciled 12-14; killed by exact pid"}
+{"run_id": "E-0098-x16-vllm", "exp": "E-0098", "event": "end", "status": "failed", "rc": 1, "t": 1797089128, "from": "EXIT stamp /SSD/actquant_rloop/work/rloop/experiments/E-0098/results/logs/E-0098-x16-vllm.log", "by": "PI 12-18 23:59: helper run without an end line; exit code copied, output not re-read"}

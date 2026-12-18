@@ -199,3 +199,5 @@
 {"run_id": "E-0099-x3-limit-hybrid", "event": "end", "status": "done", "rc": 0, "start": 1797020914, "end": 1797021151}
 {"run_id": "E-0099-x2-li-dense-h200", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}
 {"run_id": "E-0099-x2-post-h200", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}
+{"run_id": "E-0099-x3-gold.pre_mcfix", "exp": "E-0099", "event": "end", "status": "done", "rc": 0, "t": 1797017341, "from": "EXIT stamp /SSD/actquant_rloop/work/rloop/experiments/E-0099/results/logs/E-0099-x3-gold.pre_mcfix.log", "by": "PI 12-18 23:59: helper run without an end line; exit code copied, output not re-read"}
+{"run_id": "E-0099-x3-store-dense.v1", "exp": "E-0099", "event": "end", "status": "done", "rc": 0, "t": 1797019886, "from": "EXIT stamp /SSD/actquant_rloop/work/rloop/experiments/E-0099/results/logs/E-0099-x3-store-dense.v1.log", "by": "PI 12-18 23:59: helper run without an end line; exit code copied, output not re-read"}

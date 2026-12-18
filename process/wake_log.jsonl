@@ -95,3 +95,8 @@
 {"t": "2026-12-18 21:45", "by": {"stall:stall": 1, "end:end": 55, "ended:job": 65, "ended:exp": 5}}
 {"t": "2026-12-18 21:45", "by": {"stall:stall": 1, "end:end": 55}}
 {"t": "2026-12-18 21:46", "by": {"end:end": 55}}
+{"t": "2026-12-18 23:57", "by": {"end:call": 26, "stall:stall": 1, "end:end": 77, "ended:job": 2, "ended:exp": 1, "released:E-0154": 1}}
+{"t": "2026-12-18 23:57", "by": {"stall:stall": 1, "end:end": 77}}
+{"t": "2026-12-18 23:58", "by": {"stall:stall": 1, "end:end": 77}}
+{"t": "2026-12-18 23:58", "by": {"stall:stall": 1, "end:end": 77}}
+{"t": "2026-12-18 23:58", "by": {"end:end": 77}}

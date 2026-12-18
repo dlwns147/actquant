@@ -11,3 +11,7 @@
 {"run_id": "E-0144-cal-k3_s1", "status": "done", "rc": 0, "start": 1797553481, "end": 1797553805}
 {"run_id": "E-0144-cal-pw_s0", "status": "done", "rc": 0, "start": 1797553481, "end": 1797554821}
 {"exp": "E-0144", "event": "release", "lanes": "gs15:0, gs15:1, gs15:2, gs15:4, gs15:5", "call": "p1", "at": "2026-12-18T00:48"}
+{"run_id": "job_cal_k3_s0", "exp": "E-0144", "event": "end", "status": "done", "rc": 0, "t": 1797553795, "from": "EXIT stamp /SSD/actquant_rloop/E-0144/logs/job_cal_k3_s0.log", "by": "PI 12-18 23:59: helper run without an end line; exit code copied, output not re-read"}
+{"run_id": "job_cal_clean_s1", "exp": "E-0144", "event": "end", "status": "done", "rc": 0, "t": 1797553782, "from": "EXIT stamp /SSD/actquant_rloop/E-0144/logs/job_cal_clean_s1.log", "by": "PI 12-18 23:59: helper run without an end line; exit code copied, output not re-read"}
+{"run_id": "job_cal_pw_s0", "exp": "E-0144", "event": "end", "status": "done", "rc": 0, "t": 1797554821, "from": "EXIT stamp /SSD/actquant_rloop/E-0144/logs/job_cal_pw_s0.log", "by": "PI 12-18 23:59: helper run without an end line; exit code copied, output not re-read"}
+{"run_id": "job_cal_k3_s1", "exp": "E-0144", "event": "end", "status": "done", "rc": 0, "t": 1797553805, "from": "EXIT stamp /SSD/actquant_rloop/E-0144/logs/job_cal_k3_s1.log", "by": "PI 12-18 23:59: helper run without an end line; exit code copied, output not re-read"}
