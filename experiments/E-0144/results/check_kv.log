@@ -1,0 +1,17 @@
+{'layer': 0, 'P': 100, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0}
+{'layer': 0, 'P': 700, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0, 'torch_ref_K_mismatch': 0.0019929069094359875, 'torch_ref_V_mismatch': 0.0006098066223785281, 'torch_ref_K_maxabs': 1.154296875, 'torch_ref_V_maxabs': 0.9384765625}
+{'layer': 1, 'P': 100, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0}
+{'layer': 1, 'P': 700, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0, 'torch_ref_K_mismatch': 0.0019656592048704624, 'torch_ref_V_mismatch': 0.0006539481109939516, 'torch_ref_K_maxabs': 1.3427734375, 'torch_ref_V_maxabs': 0.94384765625}
+{'layer': 2, 'P': 100, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0}
+{'layer': 2, 'P': 700, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0, 'torch_ref_K_mismatch': 0.0019656592048704624, 'torch_ref_V_mismatch': 0.0007553101168014109, 'torch_ref_K_maxabs': 1.34375, 'torch_ref_V_maxabs': 0.8125}
+{'layer': 3, 'P': 100, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0}
+{'layer': 3, 'P': 700, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0, 'torch_ref_K_mismatch': 0.002170562744140625, 'torch_ref_V_mismatch': 0.0005961827118881047, 'torch_ref_K_maxabs': 1.2265625, 'torch_ref_V_maxabs': 0.845703125}
+{'layer': 4, 'P': 100, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0}
+{'layer': 4, 'P': 700, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0, 'torch_ref_K_mismatch': 0.0024479457642883062, 'torch_ref_V_mismatch': 0.0008474077912978828, 'torch_ref_K_maxabs': 1.5703125, 'torch_ref_V_maxabs': 1.05859375}
+{'layer': 5, 'P': 100, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0}
+{'layer': 5, 'P': 700, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0, 'torch_ref_K_mismatch': 0.0022959029302001, 'torch_ref_V_mismatch': 0.0009454999817535281, 'torch_ref_K_maxabs': 1.30078125, 'torch_ref_V_maxabs': 1.24609375}
+{'layer': 6, 'P': 100, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0}
+{'layer': 6, 'P': 700, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0, 'torch_ref_K_mismatch': 0.0021182470954954624, 'torch_ref_V_mismatch': 0.00047738212742842734, 'torch_ref_K_maxabs': 1.34375, 'torch_ref_V_maxabs': 2.2236328125}
+{'layer': 7, 'P': 100, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0}
+{'layer': 7, 'P': 700, 'n_coded': 1792, 'K_equal': True, 'V_equal': True, 'rest_untouched': True, 'bad_positions': 0, 'torch_ref_K_mismatch': 0.0021563940681517124, 'torch_ref_V_mismatch': 0.0008860997040756047, 'torch_ref_K_maxabs': 1.146484375, 'torch_ref_V_maxabs': 3.87890625}
+ALL_EQUAL True

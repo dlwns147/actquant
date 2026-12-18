@@ -9,3 +9,5 @@
 {"run_id": "E-0144-cal-clean_s1", "status": "done", "rc": 0, "start": 1797553481, "end": 1797553782}
 {"run_id": "E-0144-cal-k3_s0", "status": "done", "rc": 0, "start": 1797553481, "end": 1797553795}
 {"run_id": "E-0144-cal-k3_s1", "status": "done", "rc": 0, "start": 1797553481, "end": 1797553805}
+{"run_id": "E-0144-cal-pw_s0", "status": "done", "rc": 0, "start": 1797553481, "end": 1797554821}
+{"exp": "E-0144", "event": "release", "lanes": "gs15:0, gs15:1, gs15:2, gs15:4, gs15:5", "call": "p1", "at": "2026-12-18T00:48"}
