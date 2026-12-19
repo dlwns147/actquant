@@ -17,3 +17,4 @@ fp32 state minus the DP: 5.79 b +1.25 (se 1.86) / +1.25 (se 1.38); 6.44 b +1.04 
 
 Outputs (rep156_outputs.txt): of the capped outputs few repeat literally (4K-character windows to the end with zlib ratio < 0.2): P52DB7 2 of 615, STEP-price 7 MB 27 of 903, PACE-price 19 of 902. Six capped outputs of the worst arm (STEP price, 7 MB) read at five places: fluent text that keeps re-checking clues or an answer already found ("So n = 29. Wait, did I miss anything?"), no gibberish seen.
 Not run: seeds 4-7, RULER-hard 8/16/32K, measured peak, GGA+PW rule at 7 MB on these items.
+Correction after the Codex reading (12-19 09:4x): all sizes are nominal. PACE-4/8 ran with fp32 scales while its 6.4375 b/value prices 16-bit scales; keeping fp32 scales would be 6.9375 b/value. The difference favours PACE.
