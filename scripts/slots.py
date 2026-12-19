@@ -40,7 +40,7 @@ def limits():
 
 
 def is_call(argv):
-    """A model call process: claude -p, codex exec, or gemini -p (not shells or wrappers naming them)."""
+    """A model call process: claude -p, codex exec, agy -p, or gemini -p (not shells or wrappers naming them)."""
     if not argv:
         return False
     b = os.path.basename(argv[0])
@@ -48,8 +48,8 @@ def is_call(argv):
         return "-p" in argv or "--print" in argv
     if b.startswith("codex") or (b in ("node", "node.exe") and len(argv) > 1 and "codex" in os.path.basename(argv[1])):
         return "exec" in argv
-    if b.startswith("gemini") or (b in ("node", "node.exe") and len(argv) > 1 and "gemini" in os.path.basename(argv[1])):
-        return "-p" in argv or "--prompt" in argv
+    if b in ("agy", "agy.exe") or b.startswith("gemini") or (b in ("node", "node.exe") and len(argv) > 1 and "gemini" in os.path.basename(argv[1])):
+        return "-p" in argv or "--print" in argv or "--prompt" in argv
     return False
 
 

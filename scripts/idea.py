@@ -116,12 +116,18 @@ def trial_runs(d: Path) -> list:
         "*/calls/exec_p*.PROMPT.md")) if f"Basis: selection {d.as_posix()}\n" in b.read_text(errors="replace")]
 
 
-def gemini_enabled(role: str = "idea_author") -> bool:
+def gemini_enabled(role: str = "idea_author", second: bool = False) -> bool:
     try:
         cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
     except (OSError, ValueError):
         return False
     if not isinstance(cfg, dict) or not cfg.get("enabled"):
+        return False
+    if second:
+        r2 = cfg.get("round2", False)
+        if not r2 or (isinstance(r2, str) and r2.strip().lower() in ("", "false", "0", "none")):
+            return False
+    if role == "idea_author" and not Path("prompts/idea_author_onecall.md").is_file():
         return False
     roles = cfg.get("roles")
     return roles is None or role in roles
@@ -129,7 +135,7 @@ def gemini_enabled(role: str = "idea_author") -> bool:
 
 def author_names(d: Path) -> list[str]:
     base = ["claude", "codex"]
-    if gemini_enabled("idea_author") or (d / "gemini.md").is_file():
+    if gemini_enabled("idea_author", second=d.name.endswith("-2")) or (d / "gemini.md").is_file():
         base.append("gemini")
     return base
 
@@ -169,11 +175,15 @@ def pack(i: str, stage: str, reading: str = "") -> int:
     elif stage == "author":                                   # all active authors get the same files
         for m in author_names(d):
             common(d, d / f"pk_{m}")
-            shutil.copy("prompts/idea_explain.md", d / f"pk_{m}" / "PROMPT.md")
-            (d / f"pk_{m}" / "stage2").mkdir(exist_ok=True)
-            shutil.copy("prompts/idea_invent.md", d / f"pk_{m}" / "stage2/PROMPT.md")
+            if m == "gemini" and Path("prompts/idea_author_onecall.md").is_file():
+                shutil.copy("prompts/idea_author_onecall.md", d / f"pk_{m}" / "PROMPT.md")
+            else:
+                shutil.copy("prompts/idea_explain.md", d / f"pk_{m}" / "PROMPT.md")
+                (d / f"pk_{m}" / "stage2").mkdir(exist_ok=True)
+                shutil.copy("prompts/idea_invent.md", d / f"pk_{m}" / "stage2/PROMPT.md")
     elif stage == "invent":                                   # a thread that cannot be resumed: the same prompt, with its own causes
-        for m in author_names(d):
+        targets = [reading] if reading in ("claude", "codex", "gemini") else author_names(d)
+        for m in targets:
             if (d / f"{m}_1.md").is_file():
                 shutil.copy(d / f"{m}_1.md", d / f"pk_{m}" / "stage2/my_causes.md")
                 common(d, d / f"pk_{m}" / "stage2")
@@ -236,20 +246,25 @@ def selection(d: Path) -> dict:
         else:
             out[x["id"]] = x["reason"]
     same = p.get("same") or []
-    same_ok = all(isinstance(g, list) and set(g) <= set(ids) for g in same)
+    same_ok = isinstance(same, list) and all(isinstance(g, list) and all(isinstance(x, str) for x in g) and set(g) <= set(ids) for g in same)
     if not same_ok:
         errs.append("same: lists of remedy ids")
         same = []
-    left, ch = [i for i in ids if i not in out], p.get("chosen") or []
-    if not set(ch) <= set(left) or len(set(ch)) != len(ch) or len(ch) > 2:
-        errs.append(f"chosen {ch}: at most two of the remedies left ({', '.join(left) or 'none'})")
-    if any(len(set(g) & set(ch)) > 1 for g in same):
-        errs.append("chosen holds the same intervention twice")
-    can = [i for i in left if i not in ch and not any(i in g and set(g) & set(ch) for g in same)]      # what else could take a slot
-    if left and len(ch) < 2 and can:
-        errs.append(f"a slot is empty while {', '.join(can)} is left")
-    if len({i[0] for i in ch}) == 1 and any(i[0] != ch[0][0] for i in can):
-        errs.append("one remedy of each author: both chosen are from one while the other's is left")
+    left, raw_ch = [i for i in ids if i not in out], p.get("chosen") or []
+    if not isinstance(raw_ch, list) or not all(isinstance(i, str) and i for i in raw_ch):
+        errs.append(f"chosen {raw_ch}: list of non-empty remedy ids from ({', '.join(left) or 'none'})")
+        ch = []
+    else:
+        ch = raw_ch
+        if not set(ch) <= set(left) or len(set(ch)) != len(ch) or len(ch) > 2:
+            errs.append(f"chosen {ch}: at most two of the remedies left ({', '.join(left) or 'none'})")
+        if any(len(set(g) & set(ch)) > 1 for g in same):
+            errs.append("chosen holds the same intervention twice")
+        can = [i for i in left if i not in ch and not any(i in g and set(g) & set(ch) for g in same)]  # what else could take a slot
+        if left and len(ch) < 2 and can:
+            errs.append(f"a slot is empty while {', '.join(can)} is left")
+        if len({i[0] for i in ch}) == 1 and any(i[0] != ch[0][0] for i in can):
+            errs.append("one remedy of each author: both chosen are from one while the other's is left")
     t = p.get("trial")
     if ch:
         miss = [k for k in TRIAL if not (isinstance(t, dict) and t.get(k))]
@@ -301,10 +316,21 @@ def said_by_call(f: Path) -> str:
     out = ""
     if f.suffix == ".json":
         try:
-            j = json.loads(f.read_text(errors="replace"))
-            return str(j.get("result") or j.get("response") or "")
-        except (OSError, ValueError, AttributeError):
+            t = f.read_text(errors="replace")
+        except OSError:
             return ""
+        try:
+            j = json.loads(t)
+            return str(j.get("result") or j.get("response") or "")
+        except (ValueError, AttributeError):
+            for ln in t.splitlines():
+                try:
+                    x = json.loads(ln)
+                except ValueError:
+                    continue
+                if isinstance(x, dict) and (x.get("response") or x.get("result")):
+                    out = str(x.get("response") or x.get("result") or "")
+            return out
     for ln in open(f, errors="replace") if f.is_file() else []:
         if '"agent_message"' in ln:
             try:
@@ -322,8 +348,13 @@ def verify(d: Path) -> str:
         who = json.loads((d / "authors.json").read_text())
     except (OSError, ValueError) as e:
         return f"{d}: missing or unreadable authors.json ({e})"
+    if not isinstance(who, dict) or set(who) not in ({"A", "B"}, {"A", "B", "C"}):
+        return f"{d}: authors.json keys must be AB or ABC"
+    vals = list(who.values())
+    if len(set(vals)) != len(vals) or not ({"claude", "codex"} <= set(vals) <= {"claude", "codex", "gemini"}):
+        return f"{d}: authors.json values must be unique claude, codex (and optional gemini)"
     rec_ext = {"claude": "json", "codex": "jsonl", "gemini": "json"}
-    need = [(m, rec_ext[m]) for m in sorted(set(who.values())) if m in rec_ext] + [("select", "jsonl")]
+    need = [(m, rec_ext[m]) for m in sorted(set(vals))] + [("select", "jsonl")]
     for n, rec in need:
         if not (d / f"{n}.md").is_file() or flat(said_by_call(d / f"{n}.{rec}")) != flat((d / f"{n}.md").read_text(errors="replace")):
             return f"{d}/{n}.md is not what that call answered ({n}.{rec})"

@@ -299,6 +299,35 @@ def in_force(d: Path) -> dict:
     return p if isinstance(p, dict) else die(f"{d}/plan.md has no readable ```plan block")
 
 
+def _norm_obj(v):
+    if isinstance(v, dict):
+        return {k: _norm_obj(val) for k, val in sorted(v.items())}
+    if isinstance(v, list):
+        return [_norm_obj(x) for x in v]
+    if isinstance(v, str):
+        return " ".join(v.split())
+    return v
+
+
+def _plans_equal(p1: dict, p2: dict) -> bool:
+    s1, s2 = p1.get("steps"), p2.get("steps")
+    if not (isinstance(s1, list) and s1 and isinstance(s2, list) and s2):
+        return False
+    return _norm_obj(p1) == _norm_obj(p2)
+
+
+def _new_evidence_since(t0: float) -> bool:
+    for pat in ("process/readings/*/reading.md", "experiments/*/results/probes/p*.md", "experiments/*/report.md",
+                "process/derivations/*/review_*.md", "process/ideas/*/select.md", "knowledge/outcomes.jsonl"):
+        for f in Path().glob(pat):
+            try:
+                if f.stat().st_mtime > t0 and f.stat().st_size > 0:
+                    return True
+            except OSError:
+                continue
+    return False
+
+
 def new(a) -> int:
     from watch import strategy_due
     draft = Path(a.draft)
@@ -314,6 +343,15 @@ def new(a) -> int:
         die(f"the user is still writing (last words under {SETTLE // 60} min old) and this goal was planned within the hour: plan once, "
             f"at {time.strftime('%H:%M', time.localtime(time.time() + wait + 60))}, with all their words; go on with other work")
     said = changed(prev[0][1], a.goal) if prev else set()
+    try:
+        replan_since = datetime.strptime(os.environ.get("REPLAN_SINCE", "2026-12-19 20:30 +0900"), "%Y-%m-%d %H:%M %z").timestamp()
+    except ValueError:
+        replan_since = float("inf")
+    if (prev and not getattr(a, "force", False) and not a.question and not said
+            and time.time() >= replan_since and time.time() - prev[0][0] < 3600 and not _new_evidence_since(prev[0][0])):
+        mins = max(1, int((time.time() - prev[0][0]) // 60))
+        die(f"no new result, reading, derivation or user direction since plan {prev[0][1].name} was agreed {mins} min ago: "
+            "keep the current plan (or pass --force)")
     if not prev:
         tier, why = "astra", "first plan of this goal"
     elif "direction" in said:
@@ -355,9 +393,12 @@ def new(a) -> int:
 def referee(a) -> int:
     d, r = PLANS / a.id, PLANS / a.id / "referee"
     pi, cx = PLANS / f"{a.id}.pi.md", d / "codex.md"
-    plan_of(pi, "the PI's plan"); plan_of(cx, "Codex's plan")
+    p_pi, p_cx = plan_of(pi, "the PI's plan"), plan_of(cx, "Codex's plan")
     if r.exists():
         die(f"{a.id} already went to a referee: adopt its plan or ask the user")
+    if not getattr(a, "force", False) and _plans_equal(p_pi, p_cx):
+        die(f"{a.id}: PI and Codex wrote the exact same plan; skip the astra referee and run "
+            f"`python3 scripts/plan.py agree {a.id} codex` (or pass --force)")
     r.mkdir()
     for n in ("CHARTER.md", "user_words.md", "directives.md", "question.md", "last_plan.md", "index.md", "goal.md"):
         if (d / n).is_file():
@@ -566,9 +607,9 @@ def show(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    x = sp.add_parser("new"); x.add_argument("goal"); x.add_argument("draft"); x.add_argument("--question"); x.set_defaults(f=new)
+    x = sp.add_parser("new"); x.add_argument("goal"); x.add_argument("draft"); x.add_argument("--question"); x.add_argument("--force", action="store_true"); x.set_defaults(f=new)
     x = sp.add_parser("index"); x.add_argument("goal"); x.set_defaults(f=show_index)
-    x = sp.add_parser("referee"); x.add_argument("id"); x.set_defaults(f=referee)
+    x = sp.add_parser("referee"); x.add_argument("id"); x.add_argument("--force", action="store_true"); x.set_defaults(f=referee)
     x = sp.add_parser("agree"); x.add_argument("id"); x.add_argument("by", choices=("codex", "referee", "user"))
     x.add_argument("words", nargs="?"); x.add_argument("--take", choices=("pi", "codex", "referee")); x.set_defaults(f=agree)
     x = sp.add_parser("check"); x.add_argument("kind", choices=tuple(FITS)); x.add_argument("file"); x.set_defaults(f=check)

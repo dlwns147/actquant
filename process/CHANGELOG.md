@@ -175,3 +175,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-19 18:05 +0900 kit f4770b9 -> 1f9aab4 (bd147c5: idea cycle on trial; a new method only from an `idea` step): PROCESS.md, prompts, templates, hooks, scripts, docs, tests copied (session_check.py left out as before: template session only); kit.json idea_cycle set; CLAUDE.md line added.
 - 2026-12-19 18:30 kit 1f9aab4 -> 71cd116 (250cb22): scripts/plan.py, prompts/result_reading.md copied.
 - 2026-12-19 19:30 kit 71cd116 -> 5399cae (7275e97: slim probe briefs, executor_probe.md; Gemini slot left off): PROCESS.md, prompts, scripts copied.
+- 2026-12-19 20:32 kit 5399cae -> 711ef92 (33eca18 form errors all at once, issue 5998; e05299d plan guards; agy slot left off): PROCESS.md, prompts, scripts, templates copied (template_resume.py left out: template session only); CLAUDE.md hunks applied.

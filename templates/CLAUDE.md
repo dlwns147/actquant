@@ -51,8 +51,11 @@
 - A session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
-- Models: each role's tier is PROCESS.md "Roles and models"; top models: effort <= medium. Codex never runs code;
-  never ration it (a call failing on the limit: seat -> Claude, audits wait).
+- Models: each role's tier is PROCESS.md "Roles and models"; top models: effort <= medium. Keep one model for the whole
+  PI session (never switch to Sonnet or spawn in-session subagents inside the PI session: mixing models breaks the ~180k
+  prompt cache); offload Sonnet work to `ex`/`cls`/`dtidy`. After two failed Sonnet phases on the same probe/experiment,
+  stop repeating Sonnet fixes: diagnose the root cause or escalate to Opus (`Executor: opus — same failure ...`). Codex
+  never runs code; never ration it (a call failing on the limit: seat -> Claude, audits wait).
 
 ## Resume and wake
 1. Start or compaction: no "# Resume" above, a preview or ids omitted -> first `bash hooks/session-start.sh .`.
@@ -62,8 +65,10 @@
 3. A question to the user pauses only the step that needs its answer: the next step the user already authorized
    starts in the same turn ("Idle lanes: report" too). Options for the user come from both plans, never from you alone.
 4. Every wake and turn end: `--lanes` and one wait (`python3 scripts/watch.py --until <next check>`, <= 30 min,
-   Monitor tool, timeout_ms 1800000; never nohup / &). Failures, stalls, idle lanes and Queue items with no progress
-   for 6 h: handled in that wake; idle lanes (`fill`) mean too few questions in flight: take more to first tests, never filler.
+   Monitor tool, timeout_ms 1800000; never nohup / &). When no job or call is running, no new outcome landed, and no
+   idle lane can be filled, re-arm one wait (<= 30 min) rather than waking repeatedly on the same unchanged idle state.
+   Failures, stalls, idle lanes and Queue items with no progress for 6 h: handled in that wake; idle lanes (`fill`) mean
+   too few questions in flight: take more to first tests, never filler.
 5. A wake is 2 model calls: read its Monitor event (process/last_wake.txt if cut); one message of parallel
    tool calls (records, starts, `--lanes`, re-arm); act or end.
 

@@ -5,7 +5,7 @@
 _KD="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
 CLAUDE="${CLAUDE:-$(python3 "$_KD/sites.py" get Claude binary 2>/dev/null)}"
 CLAUDE="${CLAUDE:-$(grep -m1 'Claude binary:' CLAUDE.md 2>/dev/null | sed -E 's/.*Claude binary: *//; s/[ `]//g')}"
-GEMINI="${GEMINI:-$(command -v gemini 2>/dev/null || true)}"
+GEMINI="${GEMINI:-$(command -v agy 2>/dev/null || ([ -x "$HOME/.gemini/bin/agy" ] && echo "$HOME/.gemini/bin/agy") || command -v gemini 2>/dev/null || true)}"
 HOST_TAG="@$(hostname -s 2>/dev/null || hostname)"   # pids are per machine: lines carry pid@host (watch.py checks only ours)
 # process/kit_site.sh (optional, the project's own, never copied from the kit): site-only shell lines (e.g. a PATH
 # entry for a Codex wrapper), so kit.sh can be copied whole on upgrades.
@@ -188,39 +188,55 @@ if isinstance(j, dict):
     json.dump(j, open(f, "w"))
 PY
 }
-# Low-frequency Gemini slot (read-only, daily-capped in kit.json: {"gemini": {"enabled": true, "model": "gemini-2.5-pro",
-# "daily_cap": 3, "roles": ["idea_author", "theory_stop"]}}). Returns exit 7 when disabled, capped or binary missing so
-# callers fall back to Claude/Codex without stalling. Never used for executors, hourly checks or wake loops.
-gcap() { python3 - "${1:-idea_author}" "${2:-check}" <<'PY'
-import datetime as dt, json, os, sys
-role, mode = sys.argv[1], sys.argv[2]
+# Low-frequency Gemini slot via Antigravity CLI (`agy`, since `@google/gemini-cli` consumer OAuth ended 2026-06-18).
+# Configured in kit.json: {"gemini": {"enabled": true, "model": "Gemini Neon", "effort": "medium", "daily_cap": 2,
+# "global_daily_cap": 4, "round2": false, "roles": ["idea_author"]}}.
+# Returns exit 7 when disabled, capped, skipped on round2 or binary missing so callers fall back to Claude/Codex.
+gcap() { python3 - "${1:-idea_author}" "${2:-check}" "${3:-1}" "${4:-round1}" <<'PY'
+import datetime as dt, fcntl, json, os, sys
+role, mode, rnd = sys.argv[1], sys.argv[2], sys.argv[4]
 try:
-    cfg = (json.loads(open("kit.json", encoding="utf-8").read()).get("gemini") or {})
-except (OSError, ValueError):
+    need = max(1, int(sys.argv[3]))
+    cfg = json.loads(open("kit.json", encoding="utf-8").read()).get("gemini") or {}
+    if not isinstance(cfg, dict) or not cfg.get("enabled"):
+        sys.exit(7)
+    roles = cfg.get("roles")
+    if roles is not None and role not in roles:
+        sys.exit(7)
+    cap = int(cfg.get("daily_cap", 2))
+    gcap_all = int(cfg.get("global_daily_cap", max(cap * 2, 6)))
+    model = str(cfg.get("model") or "Gemini Neon")
+    if rnd == "round2":
+        r2 = cfg.get("round2", False)
+        if not r2 or (isinstance(r2, str) and r2.strip().lower() in ("", "false", "0", "none")):
+            sys.exit(7)
+        if isinstance(r2, str):
+            model = r2.strip()
+    eff = str(cfg.get("effort") or "medium").lower()
+    if eff not in ("low", "medium"):
+        eff = "medium"
+except (OSError, ValueError, TypeError):
     sys.exit(7)
-if not isinstance(cfg, dict) or not cfg.get("enabled"):
-    sys.exit(7)
-roles = cfg.get("roles")
-if roles is not None and role not in roles:
-    sys.exit(7)
-cap = int(cfg.get("daily_cap", 3))
-model = str(cfg.get("model") or "gemini-2.5-pro")
 p = os.path.expanduser(f"~/.cache/rloop/gemini_usage_{dt.date.today().strftime('%Y%m%d')}.json")
 os.makedirs(os.path.dirname(p), exist_ok=True)
-try:
-    u = json.loads(open(p, encoding="utf-8").read())
-except (OSError, ValueError):
-    u = {}
-root = os.path.realpath(os.getcwd())
-n = int(u.get(root, 0))
-if mode == "check":
-    if cap <= 0 or n >= cap:
-        print(f"gemini daily cap reached ({n}/{cap})", file=sys.stderr)
+with open(p + ".lock", "w", encoding="utf-8") as lf:
+    fcntl.flock(lf, fcntl.LOCK_EX)
+    try:
+        u = json.loads(open(p, encoding="utf-8").read())
+    except (OSError, ValueError):
+        u = {}
+    root = os.path.realpath(os.getcwd())
+    n = int(u.get(root, 0))
+    tot = sum(int(v) for v in u.values() if isinstance(v, int))
+    if cap <= 0 or n + need > cap or tot + need > gcap_all:
+        print(f"gemini daily cap reached (project {n}/{cap}, total {tot}/{gcap_all}, need {need})", file=sys.stderr)
         sys.exit(7)
-    print(model)
-elif mode == "inc":
-    u[root] = n + 1
-    open(p, "w", encoding="utf-8").write(json.dumps(u, indent=2) + "\n")
+    if mode == "reserve":
+        u[root] = n + need
+        tmp = p + ".tmp"
+        open(tmp, "w", encoding="utf-8").write(json.dumps(u, indent=2) + "\n")
+        os.replace(tmp, p)
+    print(f"{model}\t{eff}")
 PY
 }
 gresult() { python3 - "$1" "$2" <<'PY'
@@ -237,14 +253,24 @@ except ValueError:
             continue
         if isinstance(x, dict) and (x.get("response") or x.get("result")):
             j = x
+st = str(j.get("status") or "").upper()
+bad_st = bool(st) and st not in ("SUCCESS", "OK")
 r = (j.get("response") or j.get("result") or "").strip()
-sys.exit(1) if j.get("error") or j.get("is_error") or not r else open(sys.argv[2], "w", encoding="utf-8").write(r + "\n")
+sys.exit(1) if bad_st or j.get("error") or j.get("is_error") or not r else open(sys.argv[2], "w", encoding="utf-8").write(r + "\n")
 PY
 }
-gm() { local role=${4:-idea_author} m s r; m=$(gcap "$role" check) || return $?;
-  [ -n "$GEMINI" ] && [ -x "$GEMINI" ] || { echo "gm: gemini binary not found (install @google/gemini-cli)" >&2; return 7; }
-  s=$(date -u +%FT%T); slot; (cd "$1" && $LOW "$GEMINI" -p "Read PROMPT.md and follow it. Read each file once; read only files in this folder." -m "$m" --output-format json < /dev/null > "$3"); r=$?
-  CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gcap "$role" inc && gresult "$3" "$2"; }
+gm() { framing_check "$1" || return 1; local role=${4:-idea_author} rnd=${5:-round1} cfg m eff s r;
+  [ -n "$GEMINI" ] && [ -x "$GEMINI" ] || { echo "gm: agy binary not found (install Antigravity CLI)" >&2; return 7; }
+  cfg=$(gcap "$role" reserve 1 "$rnd") || return $?
+  IFS=$'\t' read -r m eff <<< "$cfg"
+  s=$(date -u +%FT%T); slot
+  local prompt="Read PROMPT.md and follow it. Read each file once; read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}."
+  if [ "$(basename "$GEMINI")" = "agy" ]; then
+    (cd "$1" && timeout 960 $LOW "$GEMINI" -p "$prompt" ${CL_ROOT:+--add-dir "$CL_ROOT"} --model "$m" --effort "$eff" --mode plan --sandbox --disable-slash-commands --print-timeout 900s --output-format json < /dev/null > "$3"); r=$?
+  else
+    (cd "$1" && timeout 960 $LOW "$GEMINI" -p "$prompt" -m "$m" --approval-mode default --output-format json < /dev/null > "$3"); r=$?
+  fi
+  CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gresult "$3" "$2"; }
 cl() { framing_check "$1" || return 1; local s; s=$(date -u +%FT%T); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}." \
   ${CL_ROOT:+--add-dir "$CL_ROOT"} \
   --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
@@ -374,7 +400,7 @@ if B.stat().st_mtime >= plan_since and not re.search(r"^\W*Basis:\s*retry\b", te
     if r.returncode:
         refuse(r.stderr.strip())
     plan_adv = r.stdout.strip()
-slim = B.stat().st_mtime >= diet_since and bool(plan_adv)   # agreed plan already holds theory, grounding, prediction & contribution
+slim = B.stat().st_mtime >= diet_since and plan_adv not in (None, "", "user", "none")  # agreed plan holds prose boilerplate; keep substantive guards
 if new and not line("Stop if"):
     refuse("add 'Stop if: <the result of the cheap first step, or the data in hand, that cancels each later stage, a full "
            "evaluation included>'")
@@ -427,7 +453,7 @@ if B.stat().st_mtime >= ground_since and not slim:
             refuse(f"Grounding {g.split()[0]} has no grounding.md yet (run the grounding call first)")
 first_test = ("First test" in "\n".join(text.splitlines()[:3])
               or re.search(r"^\W*Basis:\s*review\s+\S*scouts/\S*gate", text, re.M))
-if first_test and B.stat().st_mtime >= added_since and not slim:
+if first_test and B.stat().st_mtime >= added_since:
     ad = line("Added")
     if not ad:
         refuse("a First test brief needs 'Added: none | <each choice not in either gate's design line>' (an addition "
@@ -438,7 +464,7 @@ if first_test and B.stat().st_mtime >= added_since and not slim:
         if not f or not f.is_file() or f.stat().st_size == 0:
             refuse("an Added [verdict] choice needs the agreed plan that makes it: name process/plans/<id> "
                    "(with its plan.md) on the Added line (PROCESS.md 'Step 1: First test and PARK')")
-if first_test and B.stat().st_mtime >= pred_since and not slim:
+if first_test and B.stat().st_mtime >= pred_since:
     pr = line("Prediction")
     if not pr:
         refuse("a First test brief needs 'Prediction: <the model's predicted value and source> vs <the rival's>; <units> "
@@ -451,14 +477,14 @@ if B.stat().st_mtime >= adv_since and not plan_adv:          # the plan step say
     if not re.search(r"\b(theory|design|prediction|test|revision)\b", a) and not (re.match(r"none\b", a) and len(a) > 15):
         refuse("add 'Advances: <goal> — theory | design | prediction | test | revision' (the link of the goal's cycle "
                "this probe advances) or 'Advances: none — <the outside question and why now>' (PROCESS.md 'Portfolio')")
-if line("Contrast") and B.stat().st_mtime >= contest_since and not slim:
+if line("Contrast") and B.stat().st_mtime >= contest_since:
     pr = line("Prediction")
     p = pr.group(1).strip() if pr else ""
     if not (re.search(r"\bvs\.?\b", p) and not re.match(r"none\b", p)) and not re.match(r"none\W+feasibility\b", p):
         refuse("a contest (a 'Contrast:' line) states both sides in advance: 'Prediction: <ours: value, interval, "
                "inequality or rank, and its source> vs <the strongest baseline at equal resources: ...>' "
                "('Prediction: none — feasibility: <the fact>' only for a feasibility fact) (PROCESS.md 'Step 1: First test')")
-if line("Contrast") and B.stat().st_mtime >= own_since and not slim:
+if line("Contrast") and B.stat().st_mtime >= own_since:
     co = line("Contribution")
     c = co.group(1).strip() if co else ""
     if not (re.match(r"new\b.{10,}\bvs\.?\s+\S", c) or re.match(r"(existing|none)\b\W+\w.{2,}", c)):

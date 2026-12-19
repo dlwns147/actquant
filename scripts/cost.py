@@ -281,6 +281,89 @@ def dated(path: Path, cut: float) -> int:
     return n
 
 
+def _parse_iso_ts(val) -> float | None:
+    if not isinstance(val, str) or not val.strip():
+        return None
+    try:
+        d = dt.datetime.fromisoformat(val.strip().replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=dt.timezone.utc)
+        return d.timestamp()
+    except ValueError:
+        return None
+
+
+def gemini_receipts(root: Path, cut: float) -> dict:
+    """Aggregate Antigravity CLI (`agy`) / Gemini JSON receipts (`gemini*.json`) under root changed after cut."""
+    out = {"calls": 0, "fresh": 0, "cached": 0, "output": 0, "thinking": 0}
+    for dp, dns, fns in os.walk(root):
+        dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(".")]
+        for fn in fns:
+            if not (fn.startswith("gemini") and fn.endswith(".json")):
+                continue
+            f = Path(dp) / fn
+            try:
+                st = f.stat()
+                if st.st_mtime < cut or st.st_size > 10_000_000:
+                    continue
+                text = f.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if '"response"' not in text or '"usage"' not in text or '"total_cost_usd"' in text:
+                continue
+            objs = []
+            try:
+                x = json.loads(text)
+                if isinstance(x, dict):
+                    objs.append(x)
+            except ValueError:
+                for ln in text.splitlines():
+                    try:
+                        x = json.loads(ln)
+                        if isinstance(x, dict) and "response" in x and isinstance(x.get("usage"), dict):
+                            objs.append(x)
+                    except ValueError:
+                        continue
+            for obj in objs:
+                if not isinstance(obj.get("usage"), dict):
+                    continue
+                ts = _parse_iso_ts(obj.get("timestamp"))
+                if ts is not None and ts < cut:
+                    continue
+                u = obj["usage"]
+                try:
+                    inp = int(u.get("input_tokens") or 0)
+                    ca = int(u.get("cache_read_tokens") or u.get("cached_input_tokens") or 0)
+                    ot = int(u.get("output_tokens") or 0)
+                    th = int(u.get("thinking_tokens") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if not (inp or ca or ot or th):
+                    continue
+                out["calls"] += 1
+                out["fresh"] += max(0, inp - ca)       # input_tokens includes cached_read_tokens
+                out["cached"] += ca
+                out["output"] += ot
+                out["thinking"] += th
+    return out
+
+
+def gemini_today(root: Path | None = None) -> tuple[int, int]:
+    """(this project calls today, all projects calls today) from ~/.cache/rloop/gemini_usage_YYYYMMDD.json."""
+    p = Path.home() / ".cache" / "rloop" / f"gemini_usage_{dt.date.today().strftime('%Y%m%d')}.json"
+    try:
+        u = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(u, dict):
+            return 0, 0
+    except (OSError, ValueError):
+        return 0, 0
+    is_int = lambda v: isinstance(v, int) and not isinstance(v, bool)
+    tot = sum(v for v in u.values() if is_int(v))
+    raw_mine = u.get(os.path.realpath(str(root)), 0) if root else 0
+    mine = raw_mine if is_int(raw_mine) else 0
+    return mine, tot
+
+
 def measure(root: Path, hours: float) -> dict:
     cut = time.time() - hours * 3600
     claude, fresh, cached, out, sids = {}, {}, 0, 0, set()
@@ -292,7 +375,7 @@ def measure(root: Path, hours: float) -> dict:
         cached += ca
     return {"t": dt.datetime.now().isoformat(timespec="minutes"), "hours": hours,
             "claude_usd": {k: round(v, 2) for k, v in claude.items()}, "pi_usd": round(pi_spend(root, cut, sids), 2),
-            "codex_fresh": fresh, "codex_cached": cached}
+            "codex_fresh": fresh, "codex_cached": cached, "gemini": gemini_receipts(root, cut)}
 
 
 def line(m: dict, root: Path | None = None) -> str:
@@ -302,6 +385,12 @@ def line(m: dict, root: Path | None = None) -> str:
     x = ", ".join(f"{k} {100 * v / tot:.0f}%" for k, v in sorted(m["codex_fresh"].items(), key=lambda kv: -kv[1])) or "none"
     s = (f"spend, last {m['hours']:.0f} h: Claude ${calls + m['pi_usd']:.1f} (PI session ${m['pi_usd']:.1f}; calls: {c}); "
          f"Codex {sum(m['codex_fresh'].values()) / 1e6:.1f}M fresh + {m['codex_cached'] / 1e6:.1f}M cached tokens (fresh by role: {x})")
+    gm = m.get("gemini") or {}
+    g_mine, g_tot = gemini_today(root)
+    if gm.get("calls") or g_mine:
+        s += (f"; Gemini (agy): {gm.get('calls', 0)} calls, {gm.get('fresh', 0) / 1e3:.1f}k fresh + "
+              f"{gm.get('cached', 0) / 1e3:.1f}k cached + {(gm.get('output', 0) + gm.get('thinking', 0)) / 1e3:.1f}k out/think"
+              f" (today {g_mine}/{g_tot})")
     w = codex_window()
     if w:
         rate = ""
