@@ -4,11 +4,11 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8, credited to the allocator: against the GGA+PW rule 7 MB +14..+19 MATH (older items); 9.1 MB MATH +3.7+-1.2 (dev) and +1.5 n.s. (new items), Zebra +3.5 [0.03, 7.05]; 10.1 MB the rule is nominally ahead. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1).
-- Plan: G-80: 1219-1144-G_80 (by referee, DEC-1219-x): S1 cause of the packed-step mismatch + fresh items -> S2 qualify the 7 MB path (else the 5.79 b one) -> S3 contest GGA+PW, DB7, HX1017, a/b/c/d -> S4 STEP / PACE at their rates. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
+- Plan: G-80: 1219-1449-G_80 (by referee, DEC-1219-ab): S1 derivation orc1 (exact arithmetic of the packed step and its speed) -> S2 qualify once, 7 MB and 5.79 b independently (<= 8 GPU-h) -> S3 contests; if neither -> S4 K4 stage A. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Running: new plan for G-80 (Codex blind draft, then referee if it differs from the PI's; ~15:15; why: S2's three calls are spent and the two readings differ on whether the packed contest may be scored). No GPU run.
-- Next: the new plan's first step (contest at 7 MB, 5.79 b, or an engine note). K4 stage A behind it. KV: no test ready.
+- Running: derivation orc1 (Codex sol, ~15:20; why: S2 or S4 depends on it). No GPU run.
+- Next: orc1 -> proof review (Claude) -> S2 or S4. Ask the user whether the 6,000 tok/s speed is a condition for scoring (the PI's number). KV: no test ready.
 - Done today: E-0156 (p123_summary.md): STEP+PW and PACE-4/8 lose 7-20 points to the DP, fp32 state better only at 7 MB (+31 / +67). E-0157 / 0158: norm drift in 5 heads, caused by scale feedback, harm not shown. E-0159: 7 plans at one peak, 6.2-6.5k tok/s warm. E-0161: the old scored path carries the mismatch (subtraction noise, 51 fast-decay heads), packed equals float64 (DEC-1219-y). E-0162: seven arms fit 41-62 GPU-h on unused MATH items. E-0160: STEP / PACE codecs repaired. E-0163 p1: seven plans equal the reference but one code in three plans, cause known (DEC-1219-z). E-0163 p2 / E-0164 p1: 0 unexplained after RC=0 but one code at the prompt-to-decode step, explained by a signed boundary; pivots unclassified; 20-36 and 8-17 GPU-h (DEC-1219-aa). Reply owed: none.
 - Closed 12-19: lup1, fpt1, ops1, tbr1 (known); E-0144 p2, E-0154 unresolved. 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).

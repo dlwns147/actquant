@@ -1,0 +1,19 @@
+```plan
+goal: "G-80"
+question: "At equal measured memory near 7 MB of state, does protecting the heads whose quantized state norm drifts away give more correct answers than the Eq. 8 DP, than equally many exclusions by live readout error, and than the GGA+PW rule; and do GGA+PW and STEP+PW beat the Eq. 8 DP at 5.79 bits in the same engine?"
+theory: "Eq. 8 prices a rounding error on the full-precision trajectory. Where the scale is re-fitted from a perturbed state the error feeds the next step (experiments/E-0158). Whether this costs answers is open."
+method: "new: forbid head-width pairs with positive late log-norm slope in whole-plan replay, re-solve at equal bytes (frozen round-3 plans a, c in experiments/E-0157/results/plans)."
+baseline: "Packed, 7 MB: GGA+PW rule 29.6 against 43.3 % for the DP (experiments/E-0126/report.md p11). 5.79 bits, scored path: DP 73.96 / 88.75, GGA+PW 72.50 / 85.21, STEP+PW 61.46 / 69.17 % MATH / Zebra (experiments/E-0156/results/p123_summary.md). Both contests run them again on new items in the packed engine."
+measures: "Free generation to 16,384 tokens in the packed engine, MATH and ZebraLogic, cap hit = wrong, paired by item and seed, simultaneous item-clustered intervals, process peak per arm at one batch. Codec gate: 0 unexplained mismatches against the frozen reference (DEC-1219-y). Throughput is reported, not gated: 6,000 tok/s is the PI's number of 12-14, not the user's. confirmed: accuracy is the verdict only (G-89)"
+prediction: "K2 targets: a minus b at least +4, c minus HX1017 at least +3 MATH points; a tie is more likely by the records. 5.79 bits: DP above STEP+PW by more than 5 points, not separated from GGA+PW on MATH"
+steps:
+- {id: S1, kind: "first_test", does: "Launch check, at most 3 GPU-h: IEEE quotient instead of reciprocal products for 2-bit heads (an existing engine option), signed boundary test, classify the fp16 pivot heads, time MATH and ZebraLogic apart. Then seven arms at 7 MB: MATH from the 1,104 unused items at the locked size (960 x 3 or 1,020 x 5), ZebraLogic 120 x 8, RULER-hard.", advances: "test", branches: ["a beats DB7 and b, or c beats HX1017 and d, simultaneous lower bound above 0 on one task, no loss on the other or on retrieval -> S3", "No screened plan beats both its parent and its control -> S3", "A mismatch with no named cause remains after the launch check -> replan"], cost: "<=40 GPU-h / 3 calls"}
+- {id: S2, kind: "first_test", does: "At the same time, on other GPUs: GGA+PW, Eq. 8 DP and STEP+PW at 5.79 bits, same items as S1 (nothing is selected on them), 406 MATH and 438 ZebraLogic items x 4 seeds.", advances: "test", branches: ["A published rule beats the DP on a task -> S3", "None does -> S3"], cost: "<=20 GPU-h / 2 calls"}
+- {id: S3, kind: "first_test", does: "Stage A of the kept-response candidate (scouts/261219-0458-IP4E/regate_K4_claude.md): does it choose other widths than Eq. 8; if so score that plan on the same engine and items.", advances: "test", branches: ["It beats the strongest arm of S1 with a simultaneous lower bound above 0 -> replan", "Same widths, tie or loss -> replan"], cost: "<=16 GPU-h / 2 calls"}
+caps: {scouts: 0, derivations: 0}
+running: "nothing"
+failed_before: ["Bit equality with the old scored path (E-0159); that path carried the error (E-0161)", "Whole-plan replay and live readout error did not order plans better than Eq. 8 (E-0155, E-0154)"]
+against: ["Explained rounding differences are assumed not to favour one arm; seeds average them but do not prove it", "a and b change 36 and 74 heads, so a gain would not prove drift is the cause"]
+alternative: "First build an engine with bit-equal arithmetic at 6,000 tok/s. It cannot change which allocation model is right, and no path here reaches that speed on this workload, full precision included (5,020)."
+answer: "none"
+```
