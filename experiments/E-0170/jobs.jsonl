@@ -1,0 +1,4 @@
+{"run_id": "E-0170-p1-ref", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [2], "cmd": "dith170.py cap_a + cap_c24 T=512 (shares GPU 2 with an E-0169 selector run, <3 GB)", "log": "/SSD/actquant_rloop/E-0170/out/ref_*.log", "status": "running", "host": "gs15"}
+{"run_id": "E-0170-p1-ref", "status": "done", "end": 1797698364}
+{"run_id": "E-0170-p1-chain-gpu2", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [2], "cmd": "code/chain170.sh 2: waits for GPU 2 (<100 MiB), then runs stages/queue.txt (engine tests, speed, preflight) while holding the GPU", "log": "/SSD/actquant_rloop/E-0170/out/chain.log", "status": "waiting", "host": "gs15"}
+{"run_id": "E-0170-p1-ktests", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [2], "cmd": "k_all.sh kernel-level dither checks on E-0159 capture (<3 GB, beside E-0169 selector run)", "status": "running", "host": "gs15"}

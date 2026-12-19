@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Model spend of a project, measured from what the tools already write. No model call, no judgment.
 
-  python3 scripts/cost.py [--root .] [--hours 24] [--log]     one project: the hourly check line (--log appends it
+  python3 scripts/cost.py [--root .] [--hours 24] [--log]     one project: the regular check line (--log appends it
                                                               to process/spend.jsonl, so a kit change can be compared)
   python3 scripts/cost.py --all [--hours 24]                  every project registered on this machine, and the total
 
@@ -218,7 +218,7 @@ CODEX_PRICE = {"astra": (8.0, 0.40, 40.0), "sol": (2.0, 0.10, 10.0)}
 
 
 def codex_usage(hours: float = 24, root: Path | None = None) -> str:
-    """One line for the hourly check: the window (used %, its rise per hour over the last 6 h from the session records,
+    """One line for the regular check: the window (used %, its rise per hour over the last 6 h from the session records,
     when it fills vs when it resets), and the last `hours` of Codex use by model on this account (fresh input + output
     tokens, API-equivalent $), with this project's share when root is given. Reads ~/.codex/sessions only."""
     cut, now = time.time() - hours * 3600, time.time()
@@ -359,9 +359,9 @@ def gemini_receipts(root: Path, cut: float) -> dict:
                 if not (inp or ca or ot or th):
                     continue
                 out["calls"] += 1
-                out["fresh"] += max(0, inp - ca)       # input_tokens includes cached_read_tokens
-                out["cached"] += ca
-                out["output"] += ot
+                out["fresh"] += inp                    # agy: input_tokens leaves cache reads out, output_tokens holds the thinking
+                out["cached"] += ca                    # (total_tokens = input + output, 12-20)
+                out["output"] += max(0, ot - th)
                 out["thinking"] += th
     return out
 
