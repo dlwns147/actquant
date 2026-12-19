@@ -4,11 +4,11 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8, credited to the allocator: against the GGA+PW rule 7 MB +27.8 MATH / +37.7 Zebra (E-0168); 9.1 MB MATH +1.5 n.s., Zebra +3.5 [0.03, 7.05]; 10.1 MB the rule nominally ahead. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1).
-- Plan: G-80: 1219-1822-G_80 (Codex's; DEC-1219-ak): S1 idea cycle at 6,998,368 B state, K3 KV -> replan after the E-0169/E-0170 readings (round 2 is the last). Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
+- Plan: G-80: 1220-0646-G_80 (referee's, agreed 06:5x): S1 idea cycle on per-head state-width costs that address plan-dependent histories, cap risk and damage to finished answers; fresh common pool incl. DB7, HX1017; Eq. 8 and empty-history selection on it; DB7+quad only as secondary comparator if affordable. Missing link: a benchmark-free width cost that predicts successful completion.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8. E-0168 reading (process/readings/E-0168-p4): next derivation = first-passage split (stop after a correct answer vs path change), for the replan.
 - Scope (user G-99, 12-20 05:0x): long-input tasks deferred; long output (MATH, ZebraLogic) only; RULER guards in E-0169/E-0170 read as not measured.
-- Running 06:4x: finalize calls (collect + locked analysis, CPU) E-0169 p5 (5 plans: G7, DB7=A1, SHAM, RS, HX1017=A1c) and E-0170 fin (quad / iid dither vs DB7); scoring all ended. Then: Codex readings of both -> replan.
+- Running 06:5x: idea cycle 1220-0646-G_80-S1 (PI, Codex, Gemini blind authors -> selection -> trial); lanes idle until its trial (no filler). Question to the user still open: allowed slowdown for the dither (G-97).
 - Idle: gs15 GPUs 0-7 and Slurm until the replan (no plan-named work; no filler).
 - Reply owed: none. G-97: codec may change if hardware-friendly. Kit 3535a09 (12-20 06:2x).
 - Watch --ok: /data-store1 94 % (nothing deleted).
