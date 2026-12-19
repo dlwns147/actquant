@@ -1,0 +1,21 @@
+# E-0160 p1 — faithful STEPQuant and PACE-4/8 paths: repair the three known deviations
+Plan step: 1219-0945-G_80 S1
+Open items: process/readings/E-0156-p3/reading.md `does_not_show`: STEP rounding differs from its repository on 951 of 101,376 head-states, PACE rounds the prompt once at its end and leaves prompt writes unrounded, PACE stores fp32 scales but is priced at 16 bit -> decides whether these two may be scored as published methods at their own rates (S3)
+Advances: none — the repaired baselines decide which published method a new cost must beat at 9-11 MB; nothing here is credited to a method of ours
+Grounding: none — the two repositories are run as published; process/frontier.md state rows 1-3
+Analysis: E-0156 p3 (experiments/E-0156/results/probes/p3.md) has the numbers and the code: PACE codec bit-equal on identical input, so only its prompt schedule, prompt writes and scale storage remain; STEP mismatches sit at rounding boundaries (reduction order, reciprocal instead of division). fp32 scales cost 0.5 bit per value (32-row groups), so PACE is 6.9375 bits per value with them and 6.4375 only if 16-bit scales give the same rounding.
+Derivation: none — published rules, no model of ours is tested
+Feeds: D1 state cost model — the published rivals at 5.79 and 6.44 to 6.94 bits per value
+Stop if: the vLLM prompt path cannot be cut every 256 tokens without changing the fp32 state beyond summation order, after one attempt with a chunked prompt; then report PACE as supported only with the named deviation. The same for STEP when the repository arithmetic cannot be reproduced after one repair.
+Executor: sonnet.
+
+Where: gs15 container aqrl_main through `ssh -F /login2-data/leesangjun/.ssh/origin.conf -o BatchMode=yes gs02-gs15 'docker exec -i aqrl_main bash -s' < script`. Copy into a new folder /SSD/actquant_rloop/E-0160; never edit another experiment's folder. Use GPUs 5-7 (E-0159 uses 0-4). Each only when it shows < 100 MiB right before launch. Never sacct, scontrol write batch_script, pkill -f, pgrep -f, find /, docker prune; never read ~/.ssh, ~/.claude, ~/.codex/auth.json or HF_TOKEN, print no environment variables; kill only exact PIDs you started. Detached runs with START / EXIT stamps and submitted / eta / end lines in experiments/E-0160/jobs.jsonl (run_id starts with E-0160-), mirrored into the repository. Smoke on 1 item first. Run independent checks at the same time on different GPUs.
+
+Work:
+ 1. STEP: on the stored boundary cases and real states of E-0156 p3 (code_p3/stepchk), find the first operation where fq125 and the repository's `fit` / encode differ for identical input; switch to the repository arithmetic in a copy; repeat the same check: unequal head-states, largest relative error, per width. Then check it through at least 2,048 recurrent decode steps with the PW queue in use, against a per-token reference built from the repository functions.
+ 2. PACE prompt: rounding every 256 prompt tokens and INT8 prompt writes, as the paper harness does (StateQuant @71d6db6, the commit E-0156 used), in a copy of code_p3/fqpace.py. Same checks as E-0156 p3 (codec, rounding off equals fp32, rows of different length). Prompts here are mostly under 2,048 tokens.
+ 3. PACE scales: on identical real states, does storing scales in fp16 (and in bf16) give exactly the fp32-scale codes and decoded state? Count unequal codes and the change after 2,048 steps. Then state the true rate of each storage with the INT8 buffer.
+ 4. Bytes: what a packed store would hold for each method (codes, scales, zero points, pivots, buffer, queue), from the array sizes of the repaired code, beside the papers' formulas. Say whether one common cap per pair with the Eq. 8 DP exists (5.79; 6.4375 or 6.9375 bits per value).
+ 5. Throughput of the repaired scored paths on 1 item batch and at the scoring batch, 1 repeat, for costing S3.
+What follows (fixed by the plan): a repaired path qualifies for the higher-rate comparison; an unrepaired one is recorded as a gap. No accuracy run here.
+Budget: 8 GPU-h. Write results/probes/p1.md (English, answer first, every check with its number, deviations left) and one section in report.md. Do not commit. Clean your temp files.

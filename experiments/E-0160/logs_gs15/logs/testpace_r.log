@@ -1,0 +1,5 @@
+START 2026-12-19T01:19:37+00:00
+{"mode": "fp32", "rows": 96, "head_states": 3072, "unequal": 0, "max_rel": 0.0}
+{"mode": "fp16", "rows": 96, "head_states": 3072, "unequal": 0, "max_rel": 0.0}
+{"mode": "bf16", "rows": 96, "head_states": 3072, "unequal": 0, "max_rel": 0.0}
+EXIT 0 2026-12-19T01:19:50+00:00

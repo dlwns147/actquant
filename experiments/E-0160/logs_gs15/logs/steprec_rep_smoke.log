@@ -1,0 +1,7 @@
+START 2026-12-19T00:59:02+00:00
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0160/code/steprec.py", line 76, in <module>
+    first_unequal_step=first.get(n_), at={str(t): r[t - 1] for t in LOG})
+                                                  ~^^^^^^^
+IndexError: list index out of range
+EXIT 1 2026-12-19T00:59:10+00:00

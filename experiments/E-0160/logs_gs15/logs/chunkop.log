@@ -1,0 +1,8 @@
+START 2026-12-19T01:15:21+00:00
+{"T": 255, "pieces": 1, "state_max_rel": 0.0, "out_max_rel": 0.0, "state_rel_per_head_max": 0.0}
+{"T": 256, "pieces": 1, "state_max_rel": 0.0, "out_max_rel": 0.0, "state_rel_per_head_max": 0.0}
+{"T": 600, "pieces": 3, "state_max_rel": 0.0, "out_max_rel": 0.0, "state_rel_per_head_max": 0.0}
+{"T": 980, "pieces": 4, "state_max_rel": 0.0, "out_max_rel": 0.0, "state_rel_per_head_max": 0.0}
+{"T": 997, "pieces": 4, "state_max_rel": 0.0, "out_max_rel": 0.0, "state_rel_per_head_max": 0.0}
+{"T": 1700, "pieces": 7, "state_max_rel": 0.0, "out_max_rel": 0.0, "state_rel_per_head_max": 0.0}
+EXIT 0 2026-12-19T01:16:19+00:00

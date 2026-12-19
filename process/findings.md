@@ -1,5 +1,10 @@
 # Findings digests (newest first)
 
+## 2026-12-19 10:4x
+- On 120 new MATH and 120 ZebraLogic items x 4 seeds, at nominal state sizes: STEPQuant with the write window loses 12.5 and 19.6 points to the dynamic program over GGA's gradient price (5.79 b/value), PACE-4/8 loses 10.0 and 7.3 (6.44 b/value). [process/readings/E-0156-p3]
+- GGA's own two-stage rule and that dynamic program are not separated, except ZebraLogic at 5.79 b/value (-3.5 [-7.05, -0.03]); at 6.44 b/value the rule is nominally ahead. The earlier +3.7 at 9 MB did not repeat on MATH (+1.5, n.s.). [process/readings/E-0156-p3]
+- A full-precision state is measurably better than the dynamic program only near 7 MB (+31 MATH, +67 ZebraLogic); failures there are mostly answers that never end. [process/readings/E-0156-p3]
+
 ## 2026-12-19 06:5x
 Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. The best result is still the solver, an exact knapsack over GGA's own scores. What is missing is a price, computed without benchmarks, that chooses other bit widths than that score and wins on accuracy; two published rivals (STEPQuant, PACE) are only now being scored in our setting.
 

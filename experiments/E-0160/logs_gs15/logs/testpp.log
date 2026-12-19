@@ -1,0 +1,3 @@
+START 2026-12-19T01:31:15+00:00
+{"int8_round_equal_repository": true, "int8_round_equal_repository_fp32_input": true, "shapes": [[700, 16, 128], [700, 16, 128], [700, 32, 128], [700, 32], [700, 32]], "dtypes": ["torch.bfloat16", "torch.bfloat16", "torch.bfloat16"], "wrapper_vs_stock_q_equal": false, "wrapper_vs_stock_q_max_abs": 0.0009765625, "wrapper_vs_stock_k_equal": false, "wrapper_vs_stock_k_max_abs": 0.0009765625, "wrapper_vs_stock_v_equal": true, "wrapper_vs_stock_v_max_abs": 0.0, "wrapper_vs_stock_g_equal": true, "wrapper_vs_stock_g_max_abs": 0.0, "wrapper_vs_stock_beta_equal": true, "wrapper_vs_stock_beta_max_abs": 0.0}
+EXIT 0 2026-12-19T01:31:26+00:00

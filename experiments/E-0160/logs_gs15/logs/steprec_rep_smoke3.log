@@ -1,0 +1,13 @@
+START 2026-12-19T01:02:33+00:00
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0160/code/steprec.py", line 90, in <module>
+    oT = RT.step(q, k, v, a, b, A_log, dt_bias); oP = RP.step(q, k, v, a, b, A_log, dt_bias)       # all three start from the same logical state + queue
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0160/code/steprec.py", line 57, in step
+    s.P = R + [z(enc8(bk))]; s.V = Vr + [z(enc8(vf))]; s.O = On
+               ^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0160/code/steprec.py", line 53, in z
+    def z(e): return (torch.where(nonp[..., None] if e[0].dim() == 3 else nonp, e[0], torch.zeros_like(e[0])), torch.where(nonp[..., None] if e[1].dim() == 3 else nonp, e[1], torch.zeros_like(e[1])),
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The size of tensor a (32) must match the size of tensor b (2) at non-singleton dimension 1
+EXIT 1 2026-12-19T01:02:39+00:00

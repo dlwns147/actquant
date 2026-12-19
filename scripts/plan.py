@@ -351,12 +351,22 @@ def names(s: str, pid: str) -> bool:
     return bool(re.search(rf"(?<![\w.-]){re.escape(pid)}(?![\w.-])", s))
 
 
+def part(line: str, pid: str) -> str:
+    """What a reading's `plan:` line says about this plan: one reading may serve two plans (261219-1026)."""
+    ms = list(re.finditer(r"(?<![\w.-])\d{4}-\d{4}-[\w-]+", line))
+    if len({m.group(0) for m in ms}) < 2:
+        return line
+    ends = [m.start() for m in ms[1:]] + [len(line)]
+    own = " ".join(line[m.start():e] for m, e in zip(ms, ends) if m.group(0) == pid)
+    return own if re.search(r"->|→|\buncovered\b", own) else line
+
+
 def uncovered(pid: str, since: float) -> Path | None:
     """A reading newer than the plan that says the result fits none of its branches."""
     for f in sorted(Path("process/readings").glob("*/reading.md")):
         if f.stat().st_mtime >= since:
             for m in re.finditer(r"^\s*plan:\s*(.*)$", f.read_text(errors="replace"), re.M):
-                if names(m.group(1), pid) and re.search(r"\buncovered\b", m.group(1)):
+                if names(m.group(1), pid) and re.search(r"\buncovered\b", part(m.group(1), pid)):
                     return f
     return None
 
@@ -418,7 +428,7 @@ def check(a) -> int:
         rd = rd / "reading.md" if rd and rd.is_dir() else rd
         if rd and rd.is_file():
             for pl in re.findall(r"^\s*plan:\s*(.*)$", rd.read_text(errors="replace"), re.M):
-                to = re.findall(r"(?:->|→)\s*(S\d+|replan|stop)\b", pl)
+                to = re.findall(r"(?:->|→)\s*(S\d+|replan|stop)\b", part(pl, pid))
                 if names(pl, pid) and to and to[-1] != sid:
                     die(f"{rd} says the result leads to {to[-1]}, not {sid}")
     print(step.get("advances", "none"))

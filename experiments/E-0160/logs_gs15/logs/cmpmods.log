@@ -1,0 +1,11 @@
+START 2026-12-19T01:31:15+00:00
+{"layer": 0, "pair": "orig_fast0 vs rep", "steps_state_bit_equal": 55, "of": 64, "first_unequal_step": 1, "unequal_row_steps": 18}
+{"layer": 0, "pair": "orig_fast1 vs rep", "steps_state_bit_equal": 0, "of": 64, "first_unequal_step": 1, "unequal_row_steps": 128}
+{"layer": 0, "pair": "orig_fast0 vs orig_fast1", "steps_state_bit_equal": 0, "of": 64, "first_unequal_step": 1, "unequal_row_steps": 127}
+{"layer": 11, "pair": "orig_fast0 vs rep", "steps_state_bit_equal": 64, "of": 64, "first_unequal_step": null, "unequal_row_steps": 0}
+{"layer": 11, "pair": "orig_fast1 vs rep", "steps_state_bit_equal": 2, "of": 64, "first_unequal_step": 3, "unequal_row_steps": 108}
+{"layer": 11, "pair": "orig_fast0 vs orig_fast1", "steps_state_bit_equal": 2, "of": 64, "first_unequal_step": 3, "unequal_row_steps": 108}
+{"layer": 23, "pair": "orig_fast0 vs rep", "steps_state_bit_equal": 63, "of": 64, "first_unequal_step": 1, "unequal_row_steps": 1}
+{"layer": 23, "pair": "orig_fast1 vs rep", "steps_state_bit_equal": 9, "of": 64, "first_unequal_step": 1, "unequal_row_steps": 104}
+{"layer": 23, "pair": "orig_fast0 vs orig_fast1", "steps_state_bit_equal": 10, "of": 64, "first_unequal_step": 9, "unequal_row_steps": 103}
+EXIT 0 2026-12-19T01:31:30+00:00

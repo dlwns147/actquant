@@ -52,6 +52,7 @@ Answer, for the results together:
 - **plan** (when `plan.md` is here): which branch of the step this result lands on, judged by the numbers and not by the
   hoped-for reading: `<plan id> S<k>: <outcome> -> <S<j> | replan | stop>`; the step itself when it is not finished;
   `uncovered` when no branch fits, the outcome is inside its noise, or the result shows a premise of the plan is false.
+  A result that serves two plans gets one `plan:` line per plan.
 - **next**: your proposal for the step that would most change the decision now: the hypothesis it tests, the design
   that separates it from the strongest alternative, what each outcome would make the project do, and when to stop
   this line. When the analysis settles the question or leaves a mechanism to derive, `next` is that analysis note or

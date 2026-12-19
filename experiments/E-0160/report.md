@@ -1,3 +1,12 @@
 # E-0160: faithful STEPQuant and PACE-4/8 paths
 
-status: running p1
+status: p1 done (2026-12-19). Full write-up: `results/probes/p1.md`. No accuracy run, nothing committed.
+
+## p1 — repair of the three known deviations (plan 1219-0945-G_80 S1)
+
+- **STEP.** The scored `fq125` codec differs from the repository first in the row-factor mean (reduction order), then the column refit sums, then the FAST reciprocal; the repository's own CUDA kernel differs from its torch `fit` in the same way (47 of 3,072 head-states). Repair = the repository's Triton kernel inside the engine (prompt end and decode, `O` and the PW queue stored apart): **0 of 3,072 real and 0 of 3,072 synthetic head-states unequal to the repository kernel** (scored path: 58 / 54). 2,048 teacher-forced decode steps with the PW queue (3 layers x 2 rows): 949 of 393,216 head-steps differ by more than 1e-2 from the repository's per-token step (old path 10,319; the repository's own torch-vs-Triton spread 386). Qualifies for the 5.79 comparison; not bit-equal per token.
+- **PACE prompt.** Rounding every 256 prompt tokens, no prompt-end rounding, INT8 prompt k and v (`fqpace_r.py`, chunked prefill at 256). Cutting the prompt does not change the fp32 state (24 layers, 768 of 768 head-states bit-equal, generated ids equal to the fp32 arm). Codec vs repository on real states: 0 unequal of 4,608 chunk-end and 196,608 decode head-states. MATH prompts are short (median 69 tokens), so only ZebraLogic is affected.
+- **PACE scales.** fp16 scales do not reproduce the fp32-scale codes or state (0.24 % of 4-bit and 14.4 % of 8-bit codes change; every 4-bit head-state differs by one code level after 2,048 steps). True rate with the INT8 buffer: fp32 scales 6.9375, fp16 scales 6.4375 bits per value; the repaired kernel equals the repository's `scale_dtype='fp16'` bit for bit. Eq. 8 DP plans exist at 9,108,064 / 10,125,312 / 10,911,744 B (5.79 / 6.4375 / 6.9375).
+- **Throughput** (scoring batch, MATH, tok/s per GPU): fp32 5,020; STEP old 3,651, repaired 2,621; PACE old 2,837, repaired 2,475.
+- Deviations left: packed store, measured peak, preemption, buffer cell (INT8 k/v, not the preset's INT4 keys), STEP+PW instead of per-token without queue, k normalised from a bf16 rounded value (1 bf16 unit), single repeats.
+- Cost: 61 jobs, 1.0 GPU-hour (GPUs 5-7). Code `code/`, data `results/data/`, jobs `jobs.jsonl`, gs15 `/SSD/actquant_rloop/E-0160`.
