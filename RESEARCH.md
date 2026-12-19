@@ -28,6 +28,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Review status: 1220-0635 NOW findings (F2, F3) answered in DEC-1220-h (review.py owed prints none); E-0171 call active, GPU 0 memory held while profiling.
 - Running 08:1x: E-0173 p2 (fix SR-q self-test failure at t=0, re-hash lock, resubmit; PI cancelled Slurm 1845320/1845326); E-0174 p2 (reading E-0174-p1: one bounded exact-fork timing + oracle check, <= 1 GPU-h; over 18 GPU-h -> close A1, HX1017 stays). E-0175 waits for a GPU slot.
 - Results 08:02: E-0173 p1 built SR-q and B2 + lock, all GPU stages queued on Slurm RTXPro6000 (estimates 21:17 today to 05:49 tomorrow); E-0175 p1 pinned 2609.39185 (Weyl u = {o + t(phi-1)}, nothing subtracted on read) and plain SR, built, not qualified (Slurm cap full); E-0174 p1 failed its Stop-if: A1 projects 46-368 GPU-h vs 18 for two iterations (projection, not a measurement) -> Codex reading (sol) started.
+- Next ~08:35: `plan G-80 <draft> process/plans/G-80.question.md` (user G-106: establish causally that state / KV error makes answers not end; Codex blind) once the words are 10+ min old.
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.

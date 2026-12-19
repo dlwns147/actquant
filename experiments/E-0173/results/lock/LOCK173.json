@@ -1,7 +1,7 @@
 {
  "experiment": "E-0173",
  "call": "p1",
- "written": "2026-12-20T08:00:22",
+ "written": "2026-12-20T08:08:41",
  "verdict_rows_opened": false,
  "arms": {
   "nearest": "HX1017, E170_DM=0 (E-0169 p4 rows, reused only if the switch-off sha equals E-0170 c8bd92c0 = gate173 checks it)",
