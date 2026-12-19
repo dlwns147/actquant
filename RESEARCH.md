@@ -7,7 +7,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Plan: G-80: 1219-1822-G_80 (Codex's; PI's first step the same; DEC-1219-ak): S1 idea cycle at 6,998,368 B state, K3 KV: two blind authors, referee, one trial of GGA+PW, DB7 and two remedies on unused MATH / ZebraLogic items (<= 64 GPU-h), plan ordering forecasts frozen first -> replan. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Running: idea cycle 1219-1822-G_80-S1 (model calls, no GPU; why: a state cost model built from the 7 MB failures; ends at the trial text). gs15 and Slurm idle until the trial brief exists.
+- Running: idea cycle 1219-1822-G_80-S1 (model calls, no GPU): both authors answered; the referee chose A1 + B1; its form is returned to the same thread once more, then one factual objection (its stop rule needs 6,000 tok/s, which records already miss; plan and charter allow reference execution). Operations text ready: experiments/E-0168/operations.md.
 - Retired 12-19: K4 kept response (DEC-1219-ah); first-power width price (DEC-1219-ai: slow fall = width-free fp8 queue floor + saturation at 2-3 bits).
 - Reply owed: none.
 - Next: trial brief (`idea.py brief`, `ex`) as soon as the cycle ends. KV: no test ready.

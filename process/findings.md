@@ -1,5 +1,11 @@
 # Findings digests (newest first)
 
+## 2026-12-19 18:5x
+Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. Missing: a price, computed without benchmarks, that chooses other bit widths than that score and wins on accuracy.
+
+- Does the state error halve per added bit because the state is re-rounded at every step? No. With all other inputs held fixed, a head's own rounding error falls close to the squared law from 4 bits up (log drop per bit 1.21, 1.37, 1.39 against 1.39 for the square); the slow fall of the total error comes from the 8-bit write queue, whose error does not depend on the state width, and from saturation at 2-3 bits. The allocation price built on halving is dropped without an accuracy test; it would have changed 144 of 768 heads at 7 MB. Single run, 96 sampled heads, 12 texts, read by Codex. [E-0166 p1, E-0167 p1, process/readings/E-0166-p1]
+- Does pricing how much of a past write survives in later outputs pick a better swap of bits between two heads? Not shown. The swap frozen in advance opposes GGA's score beyond noise but not the live output-error score, and replaying the whole allocation shows no gain (-0.5 % of the base distance, within noise). Dropped after the fixed criterion; the test was weak against the output-error score at that pair. Single run, read by Codex. [E-0165 p2, process/readings/E-0165-p2]
+
 ## 2026-12-19 14:5x
 Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. No accuracy was scored since the last digest; the work went into checking that the memory-saving engine computes what the published method specifies.
 
