@@ -754,13 +754,13 @@ final score decides. **The PI picks nothing here.**
   | Step | Who (blind to the PI) | Result |
   |---|---|---|
   | evidence: goal, strongest existing method, deficit, 12 raw cases, failed attempts, papers | Sonnet; sol medium checks every number | `evidence.md` |
-  | two causes, then two remedies, **each author on its own angle** (`angle.md`, from prompts/idea_angles.md) | astra, Opus and Gemini (one `agy` call, no second round). Three angles: the same decision, taken better; another design; from outside the field. They move one author on with every cycle of the project and every fourth cycle has none; `idea.py` sets it (`angles.json`), the PI does not. Each alone, reading the records itself. Gemini capped, not logged in or off (`"gemini": {"enabled": false}` in kit.json) -> Opus's second remedy takes its angle when that is known at the start, else the cycle goes on with two authors | `codex.md`, `claude.md`, `gemini.md` |
+  | two causes, then two remedies, **each author on its own angle** (`angle.md`, from prompts/idea_angles.md) | astra, Opus and Gemini (one `agy` call a round, no daily cap). Three angles: the same decision, taken better; another design; from outside the field. They move one author on with every cycle of the project and every fourth cycle has none; `idea.py` sets it (`angles.json`), the PI does not. Each alone, reading the records itself. Gemini out of quota, not logged in or off (`"gemini": {"enabled": false}` in kit.json) -> Opus's second remedy takes its angle when that is known at the start, else the cycle goes on with two authors | `codex.md`, `claude.md`, `gemini.md` |
   | selection: excludes only `unchanged`, `repeat`, `infeasible`; one remedy of every author, so up to three; one is left out only by the budget's arithmetic; writes the trial | sol medium, authors unnamed | `select.md`, `trial.md` |
 - **`Needs the user:`** in an author's answer (a sound idea outside the charter's scope): the PI passes it to the user as written, with the goal's next report, and goes on; the charter changes only on the user's word.
 - **The trial**: `python3 scripts/idea.py brief <id> experiments/<E>/calls/exec_pN.PROMPT.md <operations.md>` puts the fixed text, your operations (code to start from, paths, GPUs, site notes) and the
   probe executor prompt (`prompts/executor_probe.md`, fallback `prompts/executor.md`) together; then `ex`. Its Result reading is a sol reading; which remedy advances is the rule in the brief, not an opinion.
 - **After it**: the reading names the winner by the brief's rule.
-  - None: `idea_again <id>`, always: both authors read the trial's result, say which assumption failed, and write one changed remedy each or none, selected and tried the same way; once.
+  - None: `idea_again <id>`, always (scores computed after the last call ended `status: launched` go into its `pN.md` first, under `## Scored result`; the script refuses without them): both authors read the trial's result, say which assumption failed, and write one changed remedy each or none, selected and tried the same way; once.
     After that the plan's branch.
   - A winner: `idea_advance <id> process/readings/<id>/reading.md` (is it new; by the model that did not write it), then a prereg on the reserved units with `Method: selected
     process/ideas/<id> <remedy>`, review, lock and audit as always.
@@ -881,6 +881,10 @@ source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.
   first pass included; an empty final answer carries its documented repair and alternative attempts.
 - `candidates.py` writes `$B/counts.json` (candidates per seat and added, outside the blind packet); no acceptance
   quota applies.
+
+- **Gemini, third scout** (user 12-19; not on a co-proposal batch): one call beside the two, with both sources, for mechanisms from outside the field (prompts/scout_onecall.md); one or
+  two gaps. It is optional: off, out of quota or failed, the batch goes on without it. It only proposes: Claude's seat attacks its candidate, a fresh `cls` (as for a PI candidate) answers and repairs it, and both gates judge it
+  like any other. Its `Needs the user:` paragraph is passed on as in the idea cycle.
 
 ### Step 1: Pre-gate attack
 After both stage-2 answers and before the gate, each candidate is attacked once by the other scout seat and answered

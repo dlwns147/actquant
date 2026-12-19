@@ -19,3 +19,9 @@
 {"run_id": "E-0169-p1-test169", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [7], "status": "done", "note": "engine oracle after chunked prefill, DB7 and G7, 8 items x 256 tok, foreground ~5 min"}
 {"run_id": "E-0169-p1-chunktp", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [7], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0169/p1/tp_*.log", "cmd": "run169.py window 600 s, B=256, whole(BP=1) then chunk128(BP=0), non-verdict tp_mix512", "status": "running", "host": "gs15", "eta": "2026-12-20T01:30"}
 {"exp": "E-0169", "event": "release", "lanes": "7", "call": "p2", "at": "2026-12-20"}
+{"run_id": "E-0169-p3-scr2", "status": "done", "rc": 0, "start": 1797690880, "end": 1797693736}
+{"run_id": "E-0169-p3-scr1", "status": "done", "rc": 0, "start": 1797690880, "end": 1797693755}
+{"run_id": "E-0169-p3-scr0", "status": "done", "rc": 0, "start": 1797690880, "end": 1797693798}
+{"exp": "E-0169", "event": "release", "lanes": "gs15 GPU 0,1,2", "call": "p3 (A0 length screen finished; nothing running)", "at": "2026-12-20T00:23:33+09:00"}
+{"exp": "E-0169", "event": "claim", "lanes": "gs15 GPU 0,1,2", "call": "p2 control selector, three more workers (PI)", "at": "2026-12-20T00:26"}
+{"run_id": "E-0169-p1-gate", "status": "done", "rc": 0, "note": "reduction 44.6 % < 50 %: carry dropped"}

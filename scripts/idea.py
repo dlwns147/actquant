@@ -126,7 +126,7 @@ def gemini_enabled(role: str = "idea_author", second: bool = False) -> bool:
     if not isinstance(cfg, dict) or not cfg.get("enabled", True):      # on by default (user 12-19)
         return False
     if second:
-        r2 = cfg.get("round2", False)
+        r2 = cfg.get("round2", True)
         if not r2 or (isinstance(r2, str) and r2.strip().lower() in ("", "false", "0", "none")):
             return False
     if role == "idea_author" and not Path("prompts/idea_author_onecall.md").is_file():
@@ -152,6 +152,12 @@ def again(i: str) -> int:
     res = [r for _, r in trial_runs(d) if r.is_file() and r.stat().st_size]
     if not res:
         die(f"no result of {d.name}'s trial yet (experiments/<E>/results/probes/pN.md)")
+    last = max(res, key=lambda f: (f.stat().st_mtime, f.name))         # the scoring ran on after the call ended (261219-2323)
+    text = last.read_text(errors="replace")
+    state = re.findall(r"^\W*status:\W*(\w+)", text, re.M | re.I)
+    if state and state[-1].lower() in ("launched", "prepared") and not re.search(r"^## Scored result\b[^\n]*\n(?:(?!## )[^\n]*\n)*?[^\n#]*\d", text + "\n", re.M):
+        die(f"{last} ends `status: {state[-1].lower()}` without scores: the authors would not see the trial's result. Write the locked "
+            "analysis' output into it under `## Scored result` first")
     e = IDEAS / f"{d.name}-2"
     if e.exists():
         die(f"{e} exists")

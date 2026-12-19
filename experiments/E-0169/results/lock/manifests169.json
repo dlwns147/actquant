@@ -1,0 +1,37 @@
+{
+ "math": {
+  "n": 930,
+  "sha256": "2c2b92966eafb7acdcf90947dd372551166deaa14135bf65b9efb80be598f467",
+  "path": "/SSD/actquant_rloop/E-0169/p3/items_final/MATH_MANIFEST169.json",
+  "history": {
+   "E-0118 A0 length-screen row only (E-0162 set A leftover); never scored, chosen on, calibrated or smoked": 54,
+   "E-0169 p3 A0 length-screen row only (E-0118-unscreened MATH-train pool item); never scored, chosen on, calibrated or smoked": 876
+  }
+ },
+ "zebra": {
+  "n": 546,
+  "sha256": "a2d84ca0b6a28d50a64d3e0cd4a6e7741f477e27e5acc3ccc53ff7d915b52db7",
+  "path": "/SSD/actquant_rloop/E-0169/p3/items_final/ZEBRA_MANIFEST169.json",
+  "gen_json_sha256": "2fc631d07c89c1558ac9ee665c6202c1c647b13b6b9235a451f319620cb9eba0",
+  "seed": 169003
+ },
+ "ruler": {
+  "n": 600,
+  "sha256": "0aad994f0fb749eacfce1624e38b1a14cdceee104c9ea2590e3a3fbcf3f6fcd7",
+  "path": "/SSD/actquant_rloop/E-0169/p3/items_final/RULER_MANIFEST169.json",
+  "seed": 169106,
+  "per_cell_ids": "ruler_ids169.json"
+ },
+ "seeds": [
+  162001,
+  162002
+ ],
+ "used_universe": {
+  "n": 5062,
+  "sha256": "5f5b30c11b87c562af89bc5f5e3a14909527c8cc260403eade85eb5aab7db951"
+ },
+ "screen": {
+  "rows": 2781,
+  "sha256": "a6f97a76552dfe74984297ca538d8e2e2f8ac97d18c2307c05caad7f44607106"
+ }
+}

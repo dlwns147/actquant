@@ -188,9 +188,9 @@ if isinstance(j, dict):
     json.dump(j, open(f, "w"))
 PY
 }
-# Low-frequency Gemini slot via Antigravity CLI (`agy`, since `@google/gemini-cli` consumer OAuth ended 2026-06-18).
-# Configured in kit.json: {"gemini": {"enabled": true, "model": "Gemini Neon", "effort": "medium", "daily_cap": 2,
-# "global_daily_cap": 4, "round2": false, "roles": ["idea_author"]}}.
+# Gemini slot via Antigravity CLI (`agy`, since `@google/gemini-cli` consumer OAuth ended 2026-06-18).
+# On by default, without a daily cap (user 12-19: its own quota is the limit; a refused call is skipped). Optional in kit.json: {"gemini":
+# {"enabled": false, "model": "gemini-4-neon-medium", "daily_cap": N, "global_daily_cap": N, "round2": false, "roles": ["idea_author"]}}.
 # Returns exit 7 when disabled, capped, skipped on round2 or binary missing so callers fall back to Claude/Codex.
 gcap() { python3 - "${1:-idea_author}" "${2:-check}" "${3:-1}" "${4:-round1}" <<'PY'
 import datetime as dt, fcntl, json, os, re, sys
@@ -203,11 +203,10 @@ try:
     roles = cfg.get("roles")
     if roles is not None and role not in roles:
         sys.exit(7)
-    cap = int(cfg.get("daily_cap", 2))
-    gcap_all = int(cfg.get("global_daily_cap", max(cap * 2, 6)))
+    cap, gcap_all = int(cfg.get("daily_cap", 10**6)), int(cfg.get("global_daily_cap", 10**6))
     model = str(cfg.get("model") or "gemini-4-neon-medium")
     if rnd == "round2":
-        r2 = cfg.get("round2", False)
+        r2 = cfg.get("round2", True)
         if not r2 or (isinstance(r2, str) and r2.strip().lower() in ("", "false", "0", "none")):
             sys.exit(7)
         if isinstance(r2, str):

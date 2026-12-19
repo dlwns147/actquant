@@ -1,0 +1,1789 @@
+{
+"intro": {
+"Animal": "The people keep unique animals",
+"Birthday": "Each person has a unique birthday month",
+"BookGenre": "People have unique favorite book genres",
+"CarModel": "People own unique car models",
+"Children": "Each mother is accompanied by their child",
+"Cigar": "Everyone has a unique favorite cigar",
+"Color": "Each person has a favorite color",
+"Drink": "Each person has a unique favorite drink",
+"Education": "Each person has a unique level of education",
+"FavoriteSport": "People have unique favorite sports",
+"Flower": "They all have a unique favorite flower",
+"Food": "Everyone has something unique for lunch",
+"HairColor": "People have unique hair colors",
+"Height": "People have unique heights",
+"Hobby": "Each person has a unique hobby",
+"HouseStyle": "Each person lives in a unique style of house",
+"Mother": "The mothers' names in different houses are unique",
+"MusicGenre": "People have unique favorite music genres",
+"Name": "Each person has a unique name",
+"Nationality": "The people are of nationalities",
+"Occupation": "Each person has an occupation",
+"Pet": "Each person has a unique type of pet",
+"PhoneModel": "People use unique phone models",
+"Smoothie": "Everyone has a favorite smoothie",
+"Vacation": "Each person prefers a unique type of vacation"
+},
+"pool": {
+"Animal": [
+"bird",
+"cat",
+"dog",
+"fish",
+"horse",
+"rabbit"
+],
+"Birthday": [
+"april",
+"feb",
+"jan",
+"mar",
+"may",
+"sept"
+],
+"BookGenre": [
+"biography",
+"fantasy",
+"historical fiction",
+"mystery",
+"romance",
+"science fiction"
+],
+"CarModel": [
+"bmw 3 series",
+"chevrolet silverado",
+"ford f150",
+"honda civic",
+"tesla model 3",
+"toyota camry"
+],
+"Children": [
+"Alice",
+"Bella",
+"Fred",
+"Meredith",
+"Samantha",
+"Timothy"
+],
+"Cigar": [
+"blends",
+"blue master",
+"dunhill",
+"pall mall",
+"prince",
+"yellow monster"
+],
+"Color": [
+"blue",
+"green",
+"purple",
+"red",
+"white",
+"yellow"
+],
+"Drink": [
+"boba tea",
+"coffee",
+"milk",
+"root beer",
+"tea",
+"water"
+],
+"Education": [
+"associate",
+"bachelor",
+"doctorate",
+"high school",
+"master",
+"trade school"
+],
+"FavoriteSport": [
+"baseball",
+"basketball",
+"soccer",
+"swimming",
+"tennis",
+"volleyball"
+],
+"Flower": [
+"carnations",
+"daffodils",
+"iris",
+"lilies",
+"roses",
+"tulips"
+],
+"Food": [
+"grilled cheese",
+"pizza",
+"soup",
+"spaghetti",
+"stew",
+"stir fry"
+],
+"HairColor": [
+"auburn",
+"black",
+"blonde",
+"brown",
+"gray",
+"red"
+],
+"Height": [
+"average",
+"short",
+"super tall",
+"tall",
+"very short",
+"very tall"
+],
+"Hobby": [
+"cooking",
+"gardening",
+"knitting",
+"painting",
+"photography",
+"woodworking"
+],
+"HouseStyle": [
+"colonial",
+"craftsman",
+"mediterranean",
+"modern",
+"ranch",
+"victorian"
+],
+"Mother": [
+"Aniya",
+"Holly",
+"Janelle",
+"Kailyn",
+"Penny",
+"Sarah"
+],
+"MusicGenre": [
+"classical",
+"country",
+"hip hop",
+"jazz",
+"pop",
+"rock"
+],
+"Name": [
+"Alice",
+"Arnold",
+"Bob",
+"Carol",
+"Eric",
+"Peter"
+],
+"Nationality": [
+"brit",
+"chinese",
+"dane",
+"german",
+"norwegian",
+"swede"
+],
+"Occupation": [
+"artist",
+"doctor",
+"engineer",
+"lawyer",
+"nurse",
+"teacher"
+],
+"Pet": [
+"bird",
+"cat",
+"dog",
+"fish",
+"hamster",
+"rabbit"
+],
+"PhoneModel": [
+"google pixel 6",
+"huawei p50",
+"iphone 13",
+"oneplus 9",
+"samsung galaxy s21",
+"xiaomi mi 11"
+],
+"Smoothie": [
+"blueberry",
+"cherry",
+"desert",
+"dragonfruit",
+"lime",
+"watermelon"
+],
+"Vacation": [
+"beach",
+"camping",
+"city",
+"cruise",
+"cultural",
+"mountain"
+]
+},
+"skipped": 1490,
+"stats": {
+"2*2": {
+"hi": 2,
+"lo": 1,
+"mean": 1.85,
+"mean_len": 424.5,
+"n": 40,
+"ncat": 2,
+"types": {
+"in": 16,
+"left_direct": 4,
+"left_some": 4,
+"not_in": 24,
+"right_some": 5,
+"same": 21
+}
+},
+"2*3": {
+"hi": 3,
+"lo": 2,
+"mean": 2.65,
+"mean_len": 560.7,
+"n": 40,
+"ncat": 3,
+"types": {
+"in": 17,
+"left_direct": 12,
+"left_some": 5,
+"next": 3,
+"not_in": 21,
+"right_some": 6,
+"same": 42
+}
+},
+"2*4": {
+"hi": 4,
+"lo": 2,
+"mean": 3.375,
+"mean_len": 668.225,
+"n": 40,
+"ncat": 4,
+"types": {
+"in": 18,
+"left_direct": 15,
+"left_some": 6,
+"next": 3,
+"not_in": 21,
+"right_some": 9,
+"same": 63
+}
+},
+"2*5": {
+"hi": 5,
+"lo": 3,
+"mean": 4.35,
+"mean_len": 798.9,
+"n": 40,
+"ncat": 5,
+"types": {
+"in": 19,
+"left_direct": 15,
+"left_some": 9,
+"next": 8,
+"not_in": 20,
+"right_some": 6,
+"same": 97
+}
+},
+"2*6": {
+"hi": 6,
+"lo": 4,
+"mean": 5.375,
+"mean_len": 925.325,
+"n": 40,
+"ncat": 6,
+"types": {
+"in": 28,
+"left_direct": 14,
+"left_some": 8,
+"next": 14,
+"not_in": 21,
+"right_some": 10,
+"same": 120
+}
+},
+"3*2": {
+"hi": 5,
+"lo": 3,
+"mean": 3.8,
+"mean_len": 551.725,
+"n": 40,
+"ncat": 2,
+"types": {
+"between1": 5,
+"in": 35,
+"left_direct": 12,
+"left_some": 11,
+"next": 12,
+"not_in": 33,
+"right_some": 10,
+"same": 34
+}
+},
+"3*3": {
+"hi": 7,
+"lo": 4,
+"mean": 5.125,
+"mean_len": 752.5,
+"n": 40,
+"ncat": 3,
+"types": {
+"between1": 7,
+"in": 30,
+"left_direct": 20,
+"left_some": 11,
+"next": 14,
+"not_in": 24,
+"right_some": 20,
+"same": 79
+}
+},
+"3*4": {
+"hi": 9,
+"lo": 5,
+"mean": 6.65,
+"mean_len": 915,
+"n": 40,
+"ncat": 4,
+"types": {
+"between1": 6,
+"in": 39,
+"left_direct": 35,
+"left_some": 20,
+"next": 11,
+"not_in": 27,
+"right_some": 17,
+"same": 111
+}
+},
+"3*5": {
+"hi": 10,
+"lo": 7,
+"mean": 8.525,
+"mean_len": 1121.675,
+"n": 40,
+"ncat": 5,
+"types": {
+"between1": 7,
+"in": 39,
+"left_direct": 30,
+"left_some": 23,
+"next": 10,
+"not_in": 43,
+"right_some": 16,
+"same": 173
+}
+},
+"3*6": {
+"hi": 11,
+"lo": 8,
+"mean": 9.95,
+"mean_len": 1341.75,
+"n": 40,
+"ncat": 6,
+"types": {
+"between1": 4,
+"in": 41,
+"left_direct": 41,
+"left_some": 17,
+"next": 14,
+"not_in": 41,
+"right_some": 25,
+"same": 215
+}
+},
+"4*2": {
+"hi": 7,
+"lo": 4,
+"mean": 5.525,
+"mean_len": 669.375,
+"n": 40,
+"ncat": 2,
+"types": {
+"between1": 17,
+"between2": 3,
+"in": 51,
+"left_direct": 19,
+"left_some": 9,
+"next": 10,
+"not_in": 37,
+"right_some": 17,
+"same": 58
+}
+},
+"4*3": {
+"hi": 10,
+"lo": 6,
+"mean": 7.85,
+"mean_len": 943.9,
+"n": 40,
+"ncat": 3,
+"types": {
+"between1": 7,
+"between2": 6,
+"in": 52,
+"left_direct": 26,
+"left_some": 19,
+"next": 18,
+"not_in": 44,
+"right_some": 33,
+"same": 109
+}
+},
+"4*4": {
+"hi": 12,
+"lo": 9,
+"mean": 10.225,
+"mean_len": 1206.45,
+"n": 40,
+"ncat": 4,
+"types": {
+"between1": 6,
+"between2": 7,
+"in": 46,
+"left_direct": 44,
+"left_some": 42,
+"next": 18,
+"not_in": 56,
+"right_some": 19,
+"same": 171
+}
+},
+"4*5": {
+"hi": 14,
+"lo": 11,
+"mean": 12.45,
+"mean_len": 1479.225,
+"n": 40,
+"ncat": 5,
+"types": {
+"between1": 8,
+"between2": 3,
+"in": 50,
+"left_direct": 40,
+"left_some": 31,
+"next": 29,
+"not_in": 50,
+"right_some": 30,
+"same": 257
+}
+},
+"4*6": {
+"hi": 16,
+"lo": 13,
+"mean": 14.55,
+"mean_len": 1743.05,
+"n": 40,
+"ncat": 6,
+"types": {
+"between1": 13,
+"between2": 5,
+"in": 46,
+"left_direct": 62,
+"left_some": 38,
+"next": 32,
+"not_in": 54,
+"right_some": 46,
+"same": 286
+}
+},
+"5*2": {
+"hi": 10,
+"lo": 6,
+"mean": 7.675,
+"mean_len": 825.35,
+"n": 40,
+"ncat": 2,
+"types": {
+"between1": 8,
+"between2": 8,
+"in": 64,
+"left_direct": 45,
+"left_some": 33,
+"next": 17,
+"not_in": 61,
+"right_some": 18,
+"same": 53
+}
+},
+"5*3": {
+"hi": 15,
+"lo": 8,
+"mean": 10.9,
+"mean_len": 1167.2,
+"n": 40,
+"ncat": 3,
+"types": {
+"between1": 17,
+"between2": 14,
+"in": 55,
+"left_direct": 42,
+"left_some": 50,
+"next": 23,
+"not_in": 70,
+"right_some": 35,
+"same": 130
+}
+},
+"5*4": {
+"hi": 18,
+"lo": 12,
+"mean": 13.8,
+"mean_len": 1474.975,
+"n": 40,
+"ncat": 4,
+"types": {
+"between1": 13,
+"between2": 14,
+"in": 67,
+"left_direct": 52,
+"left_some": 43,
+"next": 25,
+"not_in": 70,
+"right_some": 41,
+"same": 227
+}
+},
+"5*5": {
+"hi": 22,
+"lo": 15,
+"mean": 17,
+"mean_len": 1814.95,
+"n": 40,
+"ncat": 5,
+"types": {
+"between1": 21,
+"between2": 9,
+"in": 61,
+"left_direct": 65,
+"left_some": 51,
+"next": 30,
+"not_in": 68,
+"right_some": 53,
+"same": 322
+}
+},
+"5*6": {
+"hi": 23,
+"lo": 16,
+"mean": 19.9,
+"mean_len": 2142.5,
+"n": 40,
+"ncat": 6,
+"types": {
+"between1": 33,
+"between2": 14,
+"in": 63,
+"left_direct": 84,
+"left_some": 50,
+"next": 31,
+"not_in": 78,
+"right_some": 53,
+"same": 390
+}
+},
+"6*2": {
+"hi": 16,
+"lo": 7,
+"mean": 10.2,
+"mean_len": 1015.625,
+"n": 40,
+"ncat": 2,
+"types": {
+"between1": 26,
+"between2": 11,
+"in": 72,
+"left_direct": 30,
+"left_some": 39,
+"next": 22,
+"not_in": 93,
+"right_some": 43,
+"same": 72
+}
+},
+"6*3": {
+"hi": 19,
+"lo": 12,
+"mean": 13.775,
+"mean_len": 1367.225,
+"n": 40,
+"ncat": 3,
+"types": {
+"between1": 25,
+"between2": 15,
+"in": 67,
+"left_direct": 67,
+"left_some": 50,
+"next": 33,
+"not_in": 88,
+"right_some": 42,
+"same": 164
+}
+},
+"6*4": {
+"hi": 21,
+"lo": 15,
+"mean": 17.25,
+"mean_len": 1799.225,
+"n": 40,
+"ncat": 4,
+"types": {
+"between1": 34,
+"between2": 21,
+"in": 86,
+"left_direct": 77,
+"left_some": 55,
+"next": 41,
+"not_in": 63,
+"right_some": 66,
+"same": 247
+}
+},
+"6*5": {
+"hi": 25,
+"lo": 19,
+"mean": 21.425,
+"mean_len": 2227.15,
+"n": 40,
+"ncat": 5,
+"types": {
+"between1": 39,
+"between2": 31,
+"in": 89,
+"left_direct": 84,
+"left_some": 88,
+"next": 39,
+"not_in": 86,
+"right_some": 64,
+"same": 337
+}
+},
+"6*6": {
+"hi": 29,
+"lo": 23,
+"mean": 25.525,
+"mean_len": 2645.5,
+"n": 40,
+"ncat": 6,
+"types": {
+"between1": 36,
+"between2": 28,
+"in": 66,
+"left_direct": 108,
+"left_some": 98,
+"next": 42,
+"not_in": 91,
+"right_some": 81,
+"same": 471
+}
+}
+},
+"tmpl": {
+"Animal": {
+"init": {
+"the {v} enthusiast": 60,
+"the {v} keeper": 67,
+"the {v} lover": 67,
+"the {v} owner": 45
+},
+"init|bird": {
+"the {v} keeper": 67
+},
+"init|cat": {
+"the {v} lover": 67
+},
+"init|dog": {
+"the {v} owner": 33
+},
+"init|fish": {
+"the {v} enthusiast": 60
+},
+"init|rabbit": {
+"the {v} owner": 12
+},
+"mid": {
+"the {v} enthusiast": 51,
+"the {v} keeper": 52,
+"the {v} lover": 66,
+"the {v} owner": 51
+},
+"mid|bird": {
+"the {v} keeper": 52
+},
+"mid|cat": {
+"the {v} lover": 66
+},
+"mid|dog": {
+"the {v} owner": 32
+},
+"mid|fish": {
+"the {v} enthusiast": 51
+},
+"mid|rabbit": {
+"the {v} owner": 19
+}
+},
+"Birthday": {
+"init": {
+"the person whose birthday is in {V}": 86
+},
+"init|april": {
+"the person whose birthday is in {V}": 65
+},
+"init|may": {
+"the person whose birthday is in {V}": 21
+},
+"mid": {
+"the person whose birthday is in {V}": 91
+},
+"mid|april": {
+"the person whose birthday is in {V}": 68
+},
+"mid|may": {
+"the person whose birthday is in {V}": 23
+}
+},
+"BookGenre": {
+"init": {
+"the person who loves {v} books": 313
+},
+"init|biography": {
+"the person who loves {v} books": 26
+},
+"init|fantasy": {
+"the person who loves {v} books": 50
+},
+"init|historical fiction": {
+"the person who loves {v} books": 18
+},
+"init|mystery": {
+"the person who loves {v} books": 64
+},
+"init|romance": {
+"the person who loves {v} books": 63
+},
+"init|science fiction": {
+"the person who loves {v} books": 92
+},
+"mid": {
+"the person who loves {v} books": 254
+},
+"mid|biography": {
+"the person who loves {v} books": 26
+},
+"mid|fantasy": {
+"the person who loves {v} books": 48
+},
+"mid|historical fiction": {
+"the person who loves {v} books": 14
+},
+"mid|mystery": {
+"the person who loves {v} books": 69
+},
+"mid|romance": {
+"the person who loves {v} books": 41
+},
+"mid|science fiction": {
+"the person who loves {v} books": 56
+}
+},
+"CarModel": {
+"init": {
+"the person who owns a {V}": 181
+},
+"init|chevrolet silverado": {
+"the person who owns a {V}": 22
+},
+"init|honda civic": {
+"the person who owns a {V}": 39
+},
+"init|tesla model 3": {
+"the person who owns a {V}": 63
+},
+"init|toyota camry": {
+"the person who owns a {V}": 57
+},
+"mid": {
+"the person who owns a {V}": 138
+},
+"mid|chevrolet silverado": {
+"the person who owns a {V}": 12
+},
+"mid|honda civic": {
+"the person who owns a {V}": 33
+},
+"mid|tesla model 3": {
+"the person who owns a {V}": 54
+},
+"mid|toyota camry": {
+"the person who owns a {V}": 39
+}
+},
+"Children": {
+"init": {
+"the person who is the mother of {v}": 33,
+"the person's child is named {v}": 237
+},
+"init|Alice": {
+"the person's child is named {v}": 15
+},
+"init|Bella": {
+"the person's child is named {v}": 55
+},
+"init|Fred": {
+"the person's child is named {v}": 72
+},
+"init|Meredith": {
+"the person's child is named {v}": 56
+},
+"init|Samantha": {
+"the person's child is named {v}": 39
+},
+"init|Timothy": {
+"the person who is the mother of {v}": 33
+},
+"mid": {
+"the person who is the mother of {v}": 25,
+"the person's child is named {v}": 199
+},
+"mid|Alice": {
+"the person's child is named {v}": 12
+},
+"mid|Bella": {
+"the person's child is named {v}": 54
+},
+"mid|Fred": {
+"the person's child is named {v}": 47
+},
+"mid|Meredith": {
+"the person's child is named {v}": 46
+},
+"mid|Samantha": {
+"the person's child is named {v}": 40
+},
+"mid|Timothy": {
+"the person who is the mother of {v}": 25
+}
+},
+"Cigar": {
+"init": {
+"the person partial to {V}": 69,
+"the person who smokes many unique {v}": 31,
+"the person who smokes {V}": 71,
+"the {V} smoker": 119
+},
+"init|blends": {
+"the person who smokes many unique {v}": 31
+},
+"init|blue master": {
+"the person who smokes {V}": 58
+},
+"init|dunhill": {
+"the {V} smoker": 53
+},
+"init|pall mall": {
+"the person partial to {V}": 69
+},
+"init|prince": {
+"the {V} smoker": 66
+},
+"init|yellow monster": {
+"the person who smokes {V}": 13
+},
+"mid": {
+"the person partial to {V}": 53,
+"the person who smokes many unique {v}": 30,
+"the person who smokes {V}": 71,
+"the {V} smoker": 109
+},
+"mid|blends": {
+"the person who smokes many unique {v}": 30
+},
+"mid|blue master": {
+"the person who smokes {V}": 57
+},
+"mid|dunhill": {
+"the {V} smoker": 48
+},
+"mid|pall mall": {
+"the person partial to {V}": 53
+},
+"mid|prince": {
+"the {V} smoker": 61
+},
+"mid|yellow monster": {
+"the person who smokes {V}": 14
+}
+},
+"Color": {
+"init": {
+"the person who loves {v}": 183,
+"the person whose favorite color is {v}": 123
+},
+"init|blue": {
+"the person who loves {v}": 42
+},
+"init|green": {
+"the person whose favorite color is {v}": 53
+},
+"init|purple": {
+"the person who loves {v}": 11
+},
+"init|red": {
+"the person whose favorite color is {v}": 70
+},
+"init|white": {
+"the person who loves {v}": 62
+},
+"init|yellow": {
+"the person who loves {v}": 68
+},
+"mid": {
+"the person who loves {v}": 159,
+"the person whose favorite color is {v}": 113
+},
+"mid|blue": {
+"the person who loves {v}": 28
+},
+"mid|green": {
+"the person whose favorite color is {v}": 38
+},
+"mid|purple": {
+"the person who loves {v}": 18
+},
+"mid|red": {
+"the person whose favorite color is {v}": 75
+},
+"mid|white": {
+"the person who loves {v}": 53
+},
+"mid|yellow": {
+"the person who loves {v}": 60
+}
+},
+"Drink": {
+"init": {
+"the one who only drinks {v}": 68,
+"the person who likes {v}": 63,
+"the {v} drinker": 139,
+"the {v} lover": 40
+},
+"init|boba tea": {
+"the {v} drinker": 21
+},
+"init|coffee": {
+"the {v} drinker": 47
+},
+"init|milk": {
+"the person who likes {v}": 63
+},
+"init|root beer": {
+"the {v} lover": 40
+},
+"init|tea": {
+"the {v} drinker": 71
+},
+"init|water": {
+"the one who only drinks {v}": 68
+},
+"mid": {
+"the one who only drinks {v}": 46,
+"the person who likes {v}": 52,
+"the {v} drinker": 115,
+"the {v} lover": 37
+},
+"mid|boba tea": {
+"the {v} drinker": 15
+},
+"mid|coffee": {
+"the {v} drinker": 42
+},
+"mid|milk": {
+"the person who likes {v}": 52
+},
+"mid|root beer": {
+"the {v} lover": 37
+},
+"mid|tea": {
+"the {v} drinker": 58
+},
+"mid|water": {
+"the one who only drinks {v}": 46
+}
+},
+"Education": {
+"init": {
+"the person who attended {v}": 13,
+"the person with a {v}": 29,
+"the person with a {v} diploma": 65,
+"the person with a {v}'s degree": 109,
+"the person with an {v}'s degree": 65
+},
+"init|associate": {
+"the person with an {v}'s degree": 65
+},
+"init|bachelor": {
+"the person with a {v}'s degree": 57
+},
+"init|doctorate": {
+"the person with a {v}": 29
+},
+"init|high school": {
+"the person with a {v} diploma": 65
+},
+"init|master": {
+"the person with a {v}'s degree": 52
+},
+"init|trade school": {
+"the person who attended {v}": 13
+},
+"mid": {
+"the person who attended {v}": 11,
+"the person with a {v}": 28,
+"the person with a {v} diploma": 56,
+"the person with a {v}'s degree": 90,
+"the person with an {v}'s degree": 53
+},
+"mid|associate": {
+"the person with an {v}'s degree": 53
+},
+"mid|bachelor": {
+"the person with a {v}'s degree": 45
+},
+"mid|doctorate": {
+"the person with a {v}": 28
+},
+"mid|high school": {
+"the person with a {v} diploma": 56
+},
+"mid|master": {
+"the person with a {v}'s degree": 45
+},
+"mid|trade school": {
+"the person who attended {v}": 11
+}
+},
+"FavoriteSport": {
+"init": {
+"the person who loves {v}": 334
+},
+"init|baseball": {
+"the person who loves {v}": 44
+},
+"init|basketball": {
+"the person who loves {v}": 72
+},
+"init|soccer": {
+"the person who loves {v}": 68
+},
+"init|swimming": {
+"the person who loves {v}": 53
+},
+"init|tennis": {
+"the person who loves {v}": 79
+},
+"init|volleyball": {
+"the person who loves {v}": 18
+},
+"mid": {
+"the person who loves {v}": 250
+},
+"mid|baseball": {
+"the person who loves {v}": 28
+},
+"mid|basketball": {
+"the person who loves {v}": 63
+},
+"mid|soccer": {
+"the person who loves {v}": 58
+},
+"mid|swimming": {
+"the person who loves {v}": 40
+},
+"mid|tennis": {
+"the person who loves {v}": 50
+},
+"mid|volleyball": {
+"the person who loves {v}": 11
+}
+},
+"Flower": {
+"init": {
+"the person who loves a bouquet of {v}": 76,
+"the person who loves a {v} arrangement": 73,
+"the person who loves the boquet of {v}": 83,
+"the person who loves the vase of {v}": 29
+},
+"init|carnations": {
+"the person who loves a {v} arrangement": 73
+},
+"init|daffodils": {
+"the person who loves a bouquet of {v}": 76
+},
+"init|iris": {
+"the person who loves the boquet of {v}": 14
+},
+"init|lilies": {
+"the person who loves the boquet of {v}": 69
+},
+"init|tulips": {
+"the person who loves the vase of {v}": 29
+},
+"mid": {
+"the person who loves a bouquet of {v}": 65,
+"the person who loves a {v} arrangement": 76,
+"the person who loves the boquet of {v}": 56,
+"the person who loves the vase of {v}": 26
+},
+"mid|carnations": {
+"the person who loves a {v} arrangement": 76
+},
+"mid|daffodils": {
+"the person who loves a bouquet of {v}": 65
+},
+"mid|iris": {
+"the person who loves the boquet of {v}": 10
+},
+"mid|lilies": {
+"the person who loves the boquet of {v}": 46
+},
+"mid|tulips": {
+"the person who loves the vase of {v}": 26
+}
+},
+"Food": {
+"init": {
+"the person who is a {v} lover": 69,
+"the person who loves eating {v}": 75,
+"the person who loves the {v}": 66,
+"the person who loves the {v} eater": 65,
+"the person who loves {v}": 29
+},
+"init|grilled cheese": {
+"the person who loves eating {v}": 75
+},
+"init|pizza": {
+"the person who is a {v} lover": 69
+},
+"init|soup": {
+"the person who loves the {v}": 19
+},
+"init|spaghetti": {
+"the person who loves the {v} eater": 65
+},
+"init|stew": {
+"the person who loves the {v}": 47
+},
+"init|stir fry": {
+"the person who loves {v}": 29
+},
+"mid": {
+"the person who is a {v} lover": 71,
+"the person who loves eating {v}": 61,
+"the person who loves the {v}": 66,
+"the person who loves the {v} eater": 41,
+"the person who loves {v}": 24
+},
+"mid|grilled cheese": {
+"the person who loves eating {v}": 61
+},
+"mid|pizza": {
+"the person who is a {v} lover": 71
+},
+"mid|soup": {
+"the person who loves the {v}": 15
+},
+"mid|spaghetti": {
+"the person who loves the {v} eater": 41
+},
+"mid|stew": {
+"the person who loves the {v}": 51
+},
+"mid|stir fry": {
+"the person who loves {v}": 24
+}
+},
+"HairColor": {
+"init": {
+"the person who has {v} hair": 292
+},
+"init|auburn": {
+"the person who has {v} hair": 11
+},
+"init|black": {
+"the person who has {v} hair": 77
+},
+"init|blonde": {
+"the person who has {v} hair": 68
+},
+"init|brown": {
+"the person who has {v} hair": 60
+},
+"init|gray": {
+"the person who has {v} hair": 27
+},
+"init|red": {
+"the person who has {v} hair": 49
+},
+"mid": {
+"the person who has {v} hair": 251
+},
+"mid|auburn": {
+"the person who has {v} hair": 23
+},
+"mid|black": {
+"the person who has {v} hair": 62
+},
+"mid|blonde": {
+"the person who has {v} hair": 44
+},
+"mid|brown": {
+"the person who has {v} hair": 53
+},
+"mid|gray": {
+"the person who has {v} hair": 32
+},
+"mid|red": {
+"the person who has {v} hair": 37
+}
+},
+"Height": {
+"init": {
+"the person who has an {v} height": 58,
+"the person who is {v}": 262
+},
+"init|average": {
+"the person who has an {v} height": 58
+},
+"init|short": {
+"the person who is {v}": 72
+},
+"init|super tall": {
+"the person who is {v}": 27
+},
+"init|tall": {
+"the person who is {v}": 54
+},
+"init|very short": {
+"the person who is {v}": 75
+},
+"init|very tall": {
+"the person who is {v}": 34
+},
+"mid": {
+"the person who has an {v} height": 40,
+"the person who is {v}": 200
+},
+"mid|average": {
+"the person who has an {v} height": 40
+},
+"mid|short": {
+"the person who is {v}": 58
+},
+"mid|super tall": {
+"the person who is {v}": 18
+},
+"mid|tall": {
+"the person who is {v}": 38
+},
+"mid|very short": {
+"the person who is {v}": 58
+},
+"mid|very tall": {
+"the person who is {v}": 28
+}
+},
+"Hobby": {
+"init": {
+"the person who enjoys {v}": 90,
+"the person who loves {v}": 59,
+"the {v} enthusiast": 62,
+"the {v} hobbyist": 19
+},
+"init|cooking": {
+"the person who loves {v}": 59
+},
+"init|gardening": {
+"the person who enjoys {v}": 62
+},
+"init|knitting": {
+"the person who enjoys {v}": 28
+},
+"init|photography": {
+"the {v} enthusiast": 62
+},
+"init|woodworking": {
+"the {v} hobbyist": 19
+},
+"mid": {
+"the person who enjoys {v}": 90,
+"the person who loves {v}": 47,
+"the {v} enthusiast": 70,
+"the {v} hobbyist": 15
+},
+"mid|cooking": {
+"the person who loves {v}": 47
+},
+"mid|gardening": {
+"the person who enjoys {v}": 66
+},
+"mid|knitting": {
+"the person who enjoys {v}": 24
+},
+"mid|photography": {
+"the {v} enthusiast": 70
+},
+"mid|woodworking": {
+"the {v} hobbyist": 15
+}
+},
+"HouseStyle": {
+"init": {
+"the person in a {V}-style house": 43,
+"the person in a {V}-style villa": 19,
+"the person in a {v}-style home": 65,
+"the person in a {v}-style house": 36,
+"the person living in a {v}-style house": 74,
+"the person residing in a {V} house": 71
+},
+"init|colonial": {
+"the person living in a {v}-style house": 74
+},
+"init|craftsman": {
+"the person in a {V}-style house": 43
+},
+"init|mediterranean": {
+"the person in a {V}-style villa": 19
+},
+"init|modern": {
+"the person in a {v}-style house": 36
+},
+"init|ranch": {
+"the person in a {v}-style home": 65
+},
+"init|victorian": {
+"the person residing in a {V} house": 71
+},
+"mid": {
+"the person in a {V}-style house": 43,
+"the person in a {V}-style villa": 16,
+"the person in a {v}-style home": 56,
+"the person in a {v}-style house": 32,
+"the person living in a {v}-style house": 62,
+"the person residing in a {V} house": 70
+},
+"mid|colonial": {
+"the person living in a {v}-style house": 62
+},
+"mid|craftsman": {
+"the person in a {V}-style house": 43
+},
+"mid|mediterranean": {
+"the person in a {V}-style villa": 16
+},
+"mid|modern": {
+"the person in a {v}-style house": 32
+},
+"mid|ranch": {
+"the person in a {v}-style home": 56
+},
+"mid|victorian": {
+"the person residing in a {V} house": 70
+}
+},
+"Mother": {
+"init": {
+"the person whose mother's name is {v}": 278
+},
+"init|Aniya": {
+"the person whose mother's name is {v}": 63
+},
+"init|Holly": {
+"the person whose mother's name is {v}": 64
+},
+"init|Janelle": {
+"the person whose mother's name is {v}": 67
+},
+"init|Kailyn": {
+"the person whose mother's name is {v}": 44
+},
+"init|Penny": {
+"the person whose mother's name is {v}": 25
+},
+"init|Sarah": {
+"the person whose mother's name is {v}": 15
+},
+"mid": {
+"The person whose mother's name is {v}": 233
+},
+"mid|Aniya": {
+"The person whose mother's name is {v}": 57
+},
+"mid|Holly": {
+"The person whose mother's name is {v}": 47
+},
+"mid|Janelle": {
+"The person whose mother's name is {v}": 47
+},
+"mid|Kailyn": {
+"The person whose mother's name is {v}": 39
+},
+"mid|Penny": {
+"The person whose mother's name is {v}": 31
+},
+"mid|Sarah": {
+"The person whose mother's name is {v}": 12
+}
+},
+"MusicGenre": {
+"init": {
+"the person who loves {v} music": 240
+},
+"init|classical": {
+"the person who loves {v} music": 50
+},
+"init|country": {
+"the person who loves {v} music": 12
+},
+"init|jazz": {
+"the person who loves {v} music": 40
+},
+"init|pop": {
+"the person who loves {v} music": 66
+},
+"init|rock": {
+"the person who loves {v} music": 72
+},
+"mid": {
+"the person who loves {v} music": 213
+},
+"mid|classical": {
+"the person who loves {v} music": 53
+},
+"mid|country": {
+"the person who loves {v} music": 14
+},
+"mid|jazz": {
+"the person who loves {v} music": 42
+},
+"mid|pop": {
+"the person who loves {v} music": 50
+},
+"mid|rock": {
+"the person who loves {v} music": 54
+}
+},
+"Name": {
+"init": {
+"{v}": 2425
+},
+"init|Alice": {
+"{v}": 390
+},
+"init|Arnold": {
+"{v}": 617
+},
+"init|Bob": {
+"{v}": 243
+},
+"init|Carol": {
+"{v}": 143
+},
+"init|Eric": {
+"{v}": 590
+},
+"init|Peter": {
+"{v}": 442
+},
+"mid": {
+"{v}": 1968
+},
+"mid|Alice": {
+"{v}": 277
+},
+"mid|Arnold": {
+"{v}": 463
+},
+"mid|Bob": {
+"{v}": 241
+},
+"mid|Carol": {
+"{v}": 122
+},
+"mid|Eric": {
+"{v}": 459
+},
+"mid|Peter": {
+"{v}": 406
+}
+},
+"Nationality": {
+"init": {
+"the {V}": 151
+},
+"init|chinese": {
+"the {V}": 11
+},
+"init|dane": {
+"the {V}": 76
+},
+"init|german": {
+"the {V}": 30
+},
+"init|norwegian": {
+"the {V}": 34
+},
+"mid": {
+"the {V}": 134
+},
+"mid|chinese": {
+"the {V}": 14
+},
+"mid|dane": {
+"the {V}": 49
+},
+"mid|german": {
+"the {V}": 26
+},
+"mid|norwegian": {
+"the {V}": 45
+}
+},
+"Occupation": {
+"init": {
+"the person who is a {v}": 188,
+"the person who is an {v}": 122
+},
+"init|artist": {
+"the person who is an {v}": 51
+},
+"init|doctor": {
+"the person who is a {v}": 85
+},
+"init|engineer": {
+"the person who is an {v}": 71
+},
+"init|lawyer": {
+"the person who is a {v}": 32
+},
+"init|nurse": {
+"the person who is a {v}": 15
+},
+"init|teacher": {
+"the person who is a {v}": 56
+},
+"mid": {
+"the person who is a {v}": 171,
+"the person who is an {v}": 108
+},
+"mid|artist": {
+"the person who is an {v}": 45
+},
+"mid|doctor": {
+"the person who is a {v}": 54
+},
+"mid|engineer": {
+"the person who is an {v}": 63
+},
+"mid|lawyer": {
+"the person who is a {v}": 25
+},
+"mid|nurse": {
+"the person who is a {v}": 18
+},
+"mid|teacher": {
+"the person who is a {v}": 74
+}
+},
+"Pet": {
+"init": {
+"the person who has a {v}": 66,
+"the person who keeps a pet {v}": 40,
+"the person who owns a {v}": 73,
+"the person with a pet {v}": 26,
+"the person with an aquarium of {v}": 54
+},
+"init|bird": {
+"the person who keeps a pet {v}": 40
+},
+"init|cat": {
+"the person who has a {v}": 66
+},
+"init|dog": {
+"the person who owns a {v}": 55
+},
+"init|fish": {
+"the person with an aquarium of {v}": 54
+},
+"init|hamster": {
+"the person with a pet {v}": 26
+},
+"init|rabbit": {
+"the person who owns a {v}": 18
+},
+"mid": {
+"the person who has a {v}": 57,
+"the person who keeps a pet {v}": 29,
+"the person who owns a {v}": 64,
+"the person with a pet {v}": 24,
+"the person with an aquarium of {v}": 45
+},
+"mid|bird": {
+"the person who keeps a pet {v}": 29
+},
+"mid|cat": {
+"the person who has a {v}": 57
+},
+"mid|dog": {
+"the person who owns a {v}": 55
+},
+"mid|fish": {
+"the person with an aquarium of {v}": 45
+},
+"mid|hamster": {
+"the person with a pet {v}": 24
+},
+"mid|rabbit": {
+"the person who owns a {v}": 9
+}
+},
+"PhoneModel": {
+"init": {
+"the person who uses a {V}": 192
+},
+"init|google pixel 6": {
+"the person who uses a {V}": 55
+},
+"init|huawei p50": {
+"the person who uses a {V}": 32
+},
+"init|samsung galaxy s21": {
+"the person who uses a {V}": 80
+},
+"init|xiaomi mi 11": {
+"the person who uses a {V}": 25
+},
+"mid": {
+"the person who uses a {V}": 173
+},
+"mid|google pixel 6": {
+"the person who uses a {V}": 60
+},
+"mid|huawei p50": {
+"the person who uses a {V}": 37
+},
+"mid|samsung galaxy s21": {
+"the person who uses a {V}": 60
+},
+"mid|xiaomi mi 11": {
+"the person who uses a {V}": 16
+}
+},
+"Smoothie": {
+"init": {
+"the person who drinks {V} smoothies": 59,
+"the person who likes {V} smoothies": 78,
+"the {V} smoothie lover": 193
+},
+"init|blueberry": {
+"the person who drinks {V} smoothies": 21
+},
+"init|cherry": {
+"the person who likes {V} smoothies": 78
+},
+"init|desert": {
+"the {V} smoothie lover": 77
+},
+"init|dragonfruit": {
+"the {V} smoothie lover": 55
+},
+"init|lime": {
+"the person who drinks {V} smoothies": 38
+},
+"init|watermelon": {
+"the {V} smoothie lover": 61
+},
+"mid": {
+"the person who drinks {V} smoothies": 56,
+"the person who likes {V} smoothies": 63,
+"the {V} smoothie lover": 190
+},
+"mid|blueberry": {
+"the person who drinks {V} smoothies": 16
+},
+"mid|cherry": {
+"the person who likes {V} smoothies": 63
+},
+"mid|desert": {
+"the {V} smoothie lover": 81
+},
+"mid|dragonfruit": {
+"the {V} smoothie lover": 59
+},
+"mid|lime": {
+"the person who drinks {V} smoothies": 40
+},
+"mid|watermelon": {
+"the {V} smoothie lover": 50
+}
+},
+"Vacation": {
+"init": {
+"the person who enjoys {v} retreats": 61,
+"the person who enjoys {v} trips": 35,
+"the person who goes on {v} tours": 22,
+"the person who loves {v} vacations": 84,
+"the person who prefers {v} breaks": 64
+},
+"init|beach": {
+"the person who loves {v} vacations": 84
+},
+"init|camping": {
+"the person who enjoys {v} trips": 35
+},
+"init|city": {
+"the person who prefers {v} breaks": 64
+},
+"init|cultural": {
+"the person who goes on {v} tours": 22
+},
+"init|mountain": {
+"the person who enjoys {v} retreats": 61
+},
+"mid": {
+"the person who enjoys {v} retreats": 68,
+"the person who enjoys {v} trips": 44,
+"the person who goes on {v} tours": 12,
+"the person who loves {v} vacations": 48,
+"the person who prefers {v} breaks": 63
+},
+"mid|beach": {
+"the person who loves {v} vacations": 48
+},
+"mid|camping": {
+"the person who enjoys {v} trips": 44
+},
+"mid|city": {
+"the person who prefers {v} breaks": 63
+},
+"mid|cultural": {
+"the person who goes on {v} tours": 12
+},
+"mid|mountain": {
+"the person who enjoys {v} retreats": 68
+}
+}
+}
+}

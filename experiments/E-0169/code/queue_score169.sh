@@ -1,5 +1,5 @@
 #!/bin/bash
-# queue169.sh GPU QUEUE : worker on one GPU (inside aqrl_main), copy of E-0168 queue168.sh with two extra columns (ENVFILE, SERVEFILE; '-' = the E-0168 defaults env168e.sh / serve168.sh) so that the carry arms
+# queue_score169.sh GPU QUEUE : worker on one GPU (inside aqrl_main), copy of E-0168 queue168.sh with two extra columns (ENVFILE, SERVEFILE; '-' = the E-0168 defaults env168e.sh / serve168.sh) so that the carry arms
 # can use the p1 engine. Workers share one queue file through claim directories (a line runs once, in line order). Line: TAG PLANFILE TASK SEED ITEMS OUTDIR CAP ENVFILE SERVEFILE
 # Resume: delete claims/TAG of an unfinished line and start the worker again; run168.py skips item ids already in TAG.jsonl. The GPU must show < 100 MiB (checked 3 times, 20 s apart) before every launch.
 G=$1; Q=$2; X=/SSD/actquant_rloop/E-0169/p3; X168=/SSD/actquant_rloop/E-0168; J=$X/jobs_remote.jsonl; mkdir -p $X/claims $X/logs

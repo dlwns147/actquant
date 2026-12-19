@@ -3,7 +3,7 @@ usage: python mkqueue169.py <arms.json> <items_dir> <out_dir> [X]
 arms.json: {"G7": {"plan": path, "env": optional env file, "serve": optional serve script}, "DB7": ..., "SHAM", "RS", "A1", "A1c", "B1", "B1c"}   (p1 / p2 fill plan and engine lines)
 items_dir holds MATH_MANIFEST169.json, ZEBRA_MANIFEST169.json, RULER_MANIFEST169.json. Writes <out_dir>/{MATH_b0,MATH_b1}.json (465 each; sorted by bin and id, alternating, so each block
 keeps the bin mix), <out_dir>/queue_score169.txt (one line per (arm, task, seed, block), ordered by rounds so that at every moment the eight arms are equally complete).
-Line: TAG PLANFILE TASK SEED ITEMS OUTDIR CAP ENVFILE SERVEFILE   (queue169.sh reads the two extra columns; '-' = the E-0168 defaults)
+Line: TAG PLANFILE TASK SEED ITEMS OUTDIR CAP ENVFILE SERVEFILE   (queue_score169.sh reads the two extra columns; '-' = the E-0168 defaults)
 Blocks: MATH 930 = 2 x 465, Zebra 546 = 1 block, RULER 600 = 1 block (>= 450 rows each except none; RULER greedy, seed 162001)."""
 import json, sys, os, hashlib
 ARMS = ['G7', 'DB7', 'SHAM', 'RS', 'A1', 'A1c', 'B1', 'B1c']

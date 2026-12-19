@@ -1,0 +1,54 @@
+{
+ "n": {
+  "math": 930,
+  "zebra": 546,
+  "ruler": 600
+ },
+ "prior_counts": {
+  "user_texts": 3618,
+  "message_texts": 600,
+  "docs": 600,
+  "ids": 3542,
+  "used_ids": 5062
+ },
+ "math": {
+  "id_in_used": [],
+  "text_in_prior": [],
+  "dup_ids": 0,
+  "dup_text": 0
+ },
+ "zebra": {
+  "id_in_used": [],
+  "prompt_text_in_prior": [],
+  "puzzle_in_public": 0,
+  "dup_ids": 0,
+  "dup_puzzles": 0
+ },
+ "ruler": {
+  "id_in_used_or_prior": [],
+  "doc_in_prior": [],
+  "messages_in_prior": [],
+  "dup_ids": 0,
+  "dup_docs": 0,
+  "cells": {
+   "ru_mk3@8k": 50,
+   "ru_vt@8k": 50,
+   "ru_cwe@8k": 50,
+   "ru_qa2@8k": 50,
+   "ru_mk3@16k": 50,
+   "ru_vt@16k": 50,
+   "ru_cwe@16k": 50,
+   "ru_qa2@16k": 50,
+   "ru_mk3@32k": 50,
+   "ru_vt@32k": 50,
+   "ru_cwe@32k": 50,
+   "ru_qa2@32k": 50
+  }
+ },
+ "vs_E0168_manifests": {
+  "math": 0,
+  "zebra": 0,
+  "ruler": 0
+ },
+ "all_fresh": true
+}

@@ -81,11 +81,23 @@ else
 ( cl "$PWD/$B/pk_claude" "$PWD/$B/claude_1.md" "$PWD/$B/claude_1.json" &&
     stage2 claude "$(other claude)" && clr "$PWD/$B/pk_claude" "$PWD/$B/claude.md" "$PWD/$B/claude.json" "$PWD/$B/claude_1.json" ) & P2=$!
 fi
+# Gemini: a third scout from outside the field, one call with both sources (user 12-19); off, not installed, out of quota or failed: the batch goes on
+P3=; if [ -z "${CODEX_ONLY:-}" ] && [ -s prompts/scout_onecall.md ] && gcap idea_author check >/dev/null 2>&1; then G=$B/pk_gemini
+  python3 scripts/packet.py "$G" CHARTER.md process/frontier.md >/dev/null && cp "$B/literature.md" "$B/observations.md" "$G/"
+  [ -s "$B/frontier.md" ] && cp "$B/frontier.md" "$G/process/frontier.md"; [ -s "$B/areas.md" ] && cp "$B/areas.md" "$G/"
+  python3 scripts/directives.py scout > "$G/directives.md"; cp prompts/scout.md "$G/rules1.md"; cp prompts/scout_stage2.md "$G/rules2.md"
+  for d in $PRIOR; do echo "## $(basename "$(dirname "$d")")"; cat "$d"; echo; done > "$G/prior_dispositions.md"; [ -s "$G/prior_dispositions.md" ] || rm -f "$G/prior_dispositions.md"
+  { cat prompts/scout_onecall.md; echo; echo "Your areas: $A"; } > "$G/PROMPT.md"
+  ( gm "$PWD/$G" "$PWD/$B/gemini.md" "$PWD/$B/gemini.json" idea_author 2> "$B/gemini.err" &&
+      python3 -c 'import sys; sys.path.insert(0, "scripts"); import candidates as c; sys.exit(0 if isinstance(c.block(open(sys.argv[1]).read(), "gaps"), dict) else 1)' "$B/gemini.md" 2>> "$B/gemini.err" ||
+      { [ -s "$B/gemini.md" ] && mv "$B/gemini.md" "$B/gemini.refused.md"; false; } ) & P3=$!
+fi
+GEM="off"; if [ -n "$P3" ]; then wait $P3 && GEM=ok || GEM="skipped ($(tail -1 "$B/gemini.err" 2>/dev/null | cut -c1-120))"; fi
 wait $P1 || touch "$B/codex.FAILED"; [ -z "$P2" ] || wait $P2 || touch "$B/claude.FAILED"
 [ -s "$B/codex.md" ] || touch "$B/codex.FAILED"; [ -s "$B/claude.md" ] || touch "$B/claude.FAILED"
 # a seat that ran both stages and proposed nothing is said aloud (12-14: one project's Claude seat was empty 8 times running)
 EMPTY=; for m in codex claude; do [ -e "$B/$m.FAILED" ] || [ "$m" = claude -a -n "${CODEX_ONLY:-}" ] && continue
   python3 -c 'import sys; sys.path.insert(0, "scripts"); import candidates as c; g = c.block(open(sys.argv[1]).read(), "gaps"); sys.exit(1 if not (g or {}).get("gaps") else 0)' "$B/$m.md" 2>/dev/null || { touch "$B/$m.EMPTY"; EMPTY="$EMPTY $m"; }; done
-for m in codex claude; do for f in "$B/${m}_1.md" "$B/$m.md"; do
+for m in codex claude gemini; do for f in "$B/${m}_1.md" "$B/$m.md"; do
   [ -s "$f" ] && python3 scripts/literature.py add "$f" --batch "$B" --by $m; done; done
-echo "ended $(date +%H:%M): codex $([ -e "$B/codex.FAILED" ] && echo FAILED || echo ok), claude $([ -e "$B/claude.FAILED" ] && echo FAILED || echo ok)${EMPTY:+; EMPTY (no gap after both stages):$EMPTY -> read its last answer and err file before the next batch}; next: python3 scripts/candidates.py $B" | tee "$B/batch.done"
+echo "ended $(date +%H:%M): codex $([ -e "$B/codex.FAILED" ] && echo FAILED || echo ok), claude $([ -e "$B/claude.FAILED" ] && echo FAILED || echo ok), gemini $GEM${EMPTY:+; EMPTY (no gap after both stages):$EMPTY -> read its last answer and err file before the next batch}; next: python3 scripts/candidates.py $B" | tee "$B/batch.done"

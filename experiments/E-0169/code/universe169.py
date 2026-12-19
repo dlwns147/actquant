@@ -4,7 +4,7 @@ calibration or item files (jsonl: first 1,200 bytes of each line; json: whole fi
 usage (aqrl_main): python universe169.py <out_dir>"""
 import json, os, re, sys, glob, collections
 X = '/SSD/actquant_rloop'; OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
-pat = re.compile(r'"((?:mathtrain|zebra|ds169)\|[^"]+|ru_[a-z0-9]+\|\d+k\|s\d+\|\d+)"'); used = set(json.load(open(f'{X}/E-0162/recount/U_ids.json'))); src = collections.Counter(); nfiles = 0; skip = ('/E-0169/p3/lock', '/E-0169/p3/screen', '/E-0169/p3/zebra', '/E-0169/p3/ruler', '/E-0169/p3/items', '/triton', '/vllm_cache', '/venvs', '/models')
+pat = re.compile(r'"((?:mathtrain|zebra|ds169)\|[^"]+|ru_[a-z0-9]+\|\d+k\|s\d+\|\d+)"'); used = set(json.load(open(f'{X}/E-0162/recount/U_ids.json'))); src = collections.Counter(); nfiles = 0; skip = ('/E-0169/p3/', '/E-0169/p3/screen', '/E-0169/p3/zebra', '/E-0169/p3/ruler', '/E-0169/p3/items', '/triton', '/vllm_cache', '/venvs', '/models')
 roots = [f'{X}/E-{n:04d}' for n in range(161, 170) if n != 162]   # E-0162 holds candidate-set listings, not uses (its used set is U_ids above)
 NOT_USES = ('sets162.json', 'mathA_ids.json')   # E-0163 candidate sets (listings of unused items)
 for root0 in roots:

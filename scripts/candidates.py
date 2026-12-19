@@ -5,7 +5,7 @@
   python scripts/candidates.py <batch> --add FILE      also take the PI's own sections (`## <source>` + fields)
   python scripts/candidates.py <batch> --claude        candidates_claude.md: what the Claude gate must see
 
-Assemble: every entry of the ```gaps block in <batch>/codex.md and <batch>/claude.md (the stage-2 answers; a seat
+Assemble: every entry of the ```gaps block in <batch>/codex.md, claude.md (the stage-2 answers) and gemini.md when there (a seat
 without one is skipped and named), plus --add sections (idea-board claims, graveyard entries), in random order as
 `## K<n>` without source or rank; keys.md maps K -> source outside the packet. Refuses to overwrite candidates.md
 (a gate may already have read it) unless --force.
@@ -55,7 +55,8 @@ def assemble(b: Path, add: list[str], force: bool, seed: int | None, repair: boo
                          "ideas go to the scouts'); --repair for an already-gated candidate")
     items, skipped = [], []
     count = {"codex": 0, "claude": 0, "added": 0}
-    for seat in ("codex", "claude"):
+    seats = ("codex", "claude", *(["gemini"] if (b / "gemini.md").exists() else []))       # Gemini: an optional third scout
+    for seat in seats:
         f = b / f"{seat}.md"
         y = block(f.read_text(errors="ignore"), "gaps") if f.exists() else None
         if y is None:
@@ -63,7 +64,7 @@ def assemble(b: Path, add: list[str], force: bool, seed: int | None, repair: boo
             continue
         for i, g in enumerate((y or {}).get("gaps") or [], 1):
             items.append((f"{seat} #{i}", fields(g) if isinstance(g, dict) else str(g)))
-            count[seat] += 1
+            count[seat] = count.get(seat, 0) + 1
     pi = []
     for a in add:
         for sec in re.split(r"(?m)^## ", Path(a).read_text())[1:]:
@@ -80,7 +81,7 @@ def assemble(b: Path, add: list[str], force: bool, seed: int | None, repair: boo
     (b / "candidates.md").write_text("\n".join(cand))
     (b / "keys.md").write_text("\n".join(keys) + "\n")
     status = {s: ("failed" if (b / f"{s}.FAILED").exists() else "missing" if s in skipped
-                  else "completed" if count[s] else "completed_empty") for s in ("codex", "claude")}
+                  else "completed" if count.get(s) else "completed_empty") for s in seats}
     (b / "counts.json").write_text(json.dumps({**count, "status": status, "kind": "repair" if repair else "new"}) + "\n")
     print(f"{len(items)} candidates -> {b}/candidates.md, keys.md" + (f"; no gaps block: {', '.join(skipped)}" if skipped else ""))
     return 0

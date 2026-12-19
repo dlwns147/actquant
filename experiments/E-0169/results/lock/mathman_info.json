@@ -1,0 +1,58 @@
+{
+ "n": 930,
+ "by_bin": {
+  "4-8K": 581,
+  "12-16K": 47,
+  "2-4K": 118,
+  "8-12K": 184
+ },
+ "short": {},
+ "screen_counts": {
+  "<2K": 202,
+  "2-4K": 287,
+  "4-8K": 656,
+  "8-12K": 340,
+  "12-16K": 186,
+  "capped": 1110
+ },
+ "screened_rows": 2781,
+ "screen_items": 2781,
+ "dropped_text_dup": 0,
+ "leftover_set_A": 54,
+ "by_level": {
+  "Level 2": 240,
+  "Level 3": 250,
+  "Level 4": 220,
+  "Level 5": 151,
+  "Level 1": 69
+ },
+ "by_subject": {
+  "geometry": 79,
+  "prealgebra": 168,
+  "number_theory": 105,
+  "precalculus": 73,
+  "counting_and_probability": 88,
+  "algebra": 313,
+  "intermediate_algebra": 104
+ },
+ "sha256": "2c2b92966eafb7acdcf90947dd372551166deaa14135bf65b9efb80be598f467",
+ "e0168_by_level": {
+  "Level 4": 255,
+  "Level 2": 186,
+  "Level 5": 151,
+  "Level 3": 243,
+  "Level 1": 94,
+  "Level ?": 1
+ },
+ "e0168_by_subject": {
+  "algebra": 289,
+  "counting_and_probability": 100,
+  "geometry": 70,
+  "intermediate_algebra": 105,
+  "number_theory": 114,
+  "prealgebra": 180,
+  "precalculus": 72
+ },
+ "mean_a0_len_new": 6876.501075268818,
+ "mean_a0_len_e0168": 6828.058064516129
+}
