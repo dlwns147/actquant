@@ -1364,14 +1364,19 @@ tracing each registered quantity, sign and operand order through the code to the
 - An unchanged passing check is not repeated. After a failed check, once the fix (code, smoke, configuration or
   prereg) is in, continue the same call: write `$D/calls/launch_1/recheck_N/PROMPT.md` (the `diff` of code/ and
   prereg since that check, the new smoke lines, the issues the last check raised; "check each raised issue and every
-  changed function; do not re-trace unchanged code"), copy the changed files into `$D/calls/launch_1/` and `cxlr
+  changed function; do not re-trace unchanged code; mark each issue `blocks: result | recovery`, only `result` holds the launch"), copy the changed files into `$D/calls/launch_1/` and `cxlr
   "$PWD/$D/calls/launch_1" "$PWD/$D/launch_N.md" "$PWD/$D/calls/launch_N.jsonl" "$PWD/$D/calls/<last jsonl of this
   thread>" recheck_N/PROMPT.md`. The resume functions refuse a thread that has read over 1.5M input tokens in all (cached ones count):
   then a fresh `cxl` on a new packet (what changed, the open issues).
+- Only issues marked `blocks: result` hold the launch. A fix round before it takes the `result` issues and the `recovery` ones
+  that are ready with them, never a round for `recovery` alone. After the launch, the open `recovery` issues of the collecting side
+  (finalize, validation) are fixed before the outputs are read, with the diff in report.md for the audit, and without changing how a
+  registered quantity is computed; files the running jobs use are not edited (such an issue is handled if it happens, by a rerun of
+  that job).
 - Before launching, read smoke.md's throughput lines (units/s, peak memory per lane, the full run's ETA on the given
   lanes): a lane far below its memory or compute, or an ETA beyond the prereg's expected time, gets a fix round
   first; when another place (dedicated lanes, another partition) would finish sooner, launch there.
-- `ok_to_launch: true` for the hash in smoke.md -> you run `bash experiments/<E>/code/launch.sh`, the path written out
+- `ok_to_launch: true` for the hash in smoke.md (open `recovery` issues or not) -> you run `bash experiments/<E>/code/launch.sh`, the path written out
   (hooks/launch-guard.py refuses it without a passing lock and a passing check newer than code/), and set `status:
   running`; false -> a fix round, smoke again, check again.
 

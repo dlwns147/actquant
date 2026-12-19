@@ -32,10 +32,20 @@ line: each deviation from CHARTER 3b is stated with a reason.
 
 Report only discrepancies that would change a verdict or make it unreadable (wrong sign or operand order, a quantity
 other than the registered one, missing arms or units, a different scorer, a smoke that cannot show the formula's
-direction). No style, no requests for more data. End with exactly one block:
+direction). No style, no requests for more data. Give the complete list in this check: go through all of code/, the launch and the
+finalize path before you answer, because a later check looks only at the fixes. Mark each issue with what it blocks:
+- `result`: the launch as written, with its registered inputs, can end in a wrong verdict that nobody would notice, or spend the run
+  on outputs that cannot give the registered quantity. Name the path that leads there.
+- `recovery`: it shows itself or can be read off the kept outputs afterwards (a rejected or crashed job, a missing, empty or
+  truncated file, a failed transfer, a value that is not finite), or needs a condition this launch does not have (a setting inherited
+  from elsewhere, a file edited by hand); the raw outputs stay good and the collection can be run again. In doubt whether it
+  would be noticed: `result`.
+Only `result` issues hold the launch. A recheck covers the raised issues and the changed functions; a new issue in unchanged code
+holds it only as `result`, with `missed: <why the earlier check did not see it>`.
+End with exactly one block:
 ```launch
-ok_to_launch: true      # false if any discrepancy must be fixed first
+ok_to_launch: true      # false only when an issue blocks `result`
 code_sha256: <the hash in smoke.md>
 issues:
-- {where: "code/x.py:fn", registered: "...", computed: "...", flip: "...", fix: "..."}
+- {blocks: "result | recovery", where: "code/x.py:fn", registered: "...", computed: "...", flip: "...", fix: "..."}
 ```
