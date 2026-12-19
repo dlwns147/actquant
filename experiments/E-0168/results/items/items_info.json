@@ -1,0 +1,18 @@
+{
+ "math_bins": {
+  "2-4K": 50,
+  "4-8K": 170,
+  "8-12K": 140,
+  "12-16K": 32
+ },
+ "n_free_math": 654,
+ "smoke_math": "mathtrain|counting_and_probability|6",
+ "smoke_math_a0_len": 2071,
+ "smoke_zebra": "zebra|lgp-test-3x5-39",
+ "smoke_ruler": [
+  "ru_vt|8k|s106106|0",
+  "ru_mk3|8k|s106106|0"
+ ],
+ "overlap_with_sets": 0,
+ "zebra_in_A": 0
+}

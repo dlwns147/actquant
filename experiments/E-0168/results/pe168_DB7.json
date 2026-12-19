@@ -1,0 +1,76 @@
+{
+ "torch_T": {
+  "4": {
+   "heads": 452,
+   "code": 0,
+   "row": 0,
+   "col": 2,
+   "recon": 206
+  },
+  "2": {
+   "heads": 1964,
+   "code": 2,
+   "row": 768,
+   "col": 23,
+   "recon": 3708
+  },
+  "6": {
+   "heads": 304,
+   "code": 1,
+   "row": 0,
+   "col": 2,
+   "recon": 242
+  },
+  "8": {
+   "heads": 76,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  },
+  "3": {
+   "heads": 276,
+   "code": 1,
+   "row": 0,
+   "col": 5,
+   "recon": 380
+  }
+ },
+ "engine_ref": {
+  "4": {
+   "heads": 452,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  },
+  "2": {
+   "heads": 1964,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  },
+  "6": {
+   "heads": 304,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  },
+  "8": {
+   "heads": 76,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  },
+  "3": {
+   "heads": 276,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  }
+ }
+}

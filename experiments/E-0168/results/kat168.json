@@ -1,0 +1,36 @@
+{
+ "zebra_gold": {
+  "value": 1.0,
+  "cell_acc": 1.0,
+  "parsed": true
+ },
+ "zebra_swapped": {
+  "value": 0.0,
+  "cell_acc": 0.8666666666666667,
+  "parsed": true
+ },
+ "zebra_empty": {
+  "value": 0.0,
+  "cell_acc": 0.0,
+  "parsed": false
+ },
+ "ruler_ru_vt@8k": {
+  "gold": {
+   "value": 1.0
+  },
+  "empty": {
+   "value": 0.0
+  }
+ },
+ "ruler_ru_mk3@8k": {
+  "gold": {
+   "value": 1.0
+  },
+  "empty": {
+   "value": 0.0
+  }
+ },
+ "math_gold_gold": "\\frac{1}{6}",
+ "math_right": true,
+ "math_wrong": false
+}

@@ -1,0 +1,62 @@
+{
+ "torch_T": {
+  "4": {
+   "heads": 196,
+   "code": 0,
+   "row": 0,
+   "col": 2,
+   "recon": 226
+  },
+  "2": {
+   "heads": 2636,
+   "code": 2,
+   "row": 928,
+   "col": 34,
+   "recon": 5276
+  },
+  "16": {
+   "heads": 128,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  },
+  "6": {
+   "heads": 112,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  }
+ },
+ "engine_ref": {
+  "4": {
+   "heads": 196,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  },
+  "2": {
+   "heads": 2636,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  },
+  "16": {
+   "heads": 128,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  },
+  "6": {
+   "heads": 112,
+   "code": 0,
+   "row": 0,
+   "col": 0,
+   "recon": 0
+  }
+ }
+}

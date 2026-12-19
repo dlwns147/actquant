@@ -25,3 +25,11 @@ if os.environ.get('E168_REFFIT') == '1':      # E-0168: prompt-end encode = the 
     assert old in s; open(f, 'w').write(s.replace(old, new, 1))
 shutil.copy('/SSD/actquant_rloop/E-0168/code/ref163.py', X + '/code/ref163.py'); shutil.copy('/SSD/actquant_rloop/E-0168/code/fitref168.py', X + '/code/fitref168.py')
 print('patched')
+# 3. engine98y._oracle: with E168_REFFIT the codes oracle's reference fit is the frozen reference's fit (C.fit_codes = fitref168), not the captured torch fit _fit0
+f = X + '/e126/engine98y.py'
+s = open(f).read()
+if 'E168_ORC' not in s:
+    old = "ref, z, r_full, c, integer = _fit0(X[:, hq], bits[hq], L.w[hq], 32, None)"
+    new = "ref, z, r_full, c, integer = (C.fit_codes if os.environ.get('E168_REFFIT') == '1' else _fit0)(X[:, hq], bits[hq], L.w[hq], 32, None)   # E168_ORC"
+    assert old in s; open(f, 'w').write(s.replace(old, new, 1))
+print('patched oracle')

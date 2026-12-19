@@ -5,5 +5,6 @@ NAME=$1; PLAN=$2; TASK=$3; SEED=$4; ITEMS=$5; OUT=$6; CAP=${7:-16384}; shift 7 2
 mkdir -p $OUT
 ( while true; do echo "$(date +%s) $(nvidia-smi -i $GPU --query-gpu=memory.used --format=csv,noheader,nounits)"; sleep 1; done ) > $OUT/$NAME.mem.log 2>/dev/null &
 PP=$!
+[ "$TASK" = ruler ] && { export E126_BPMAX=${E126_BPMAX:-1}; MF=${MF:-64}; }     # RULER prompts are up to 33K tokens: one prompt per batched prefill, 64 KV rows
 E168_PLAN=$PLAN E98T_MARGIN=4 E126_S=1 E126_AUTO=$X/eng/auto159.json:auto_max E93_MF=${MF:-512} python -u $X/code/run168.py --row K3P --task $TASK --seed $SEED --name $NAME --out $OUT --items $ITEMS --cap $CAP "$@" > $OUT/$NAME.run.log 2>&1
 rc=$?; kill $PP; exit $rc

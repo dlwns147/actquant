@@ -1,0 +1,2 @@
+{"task": "ruler", "arm": "smoke_DB7_ruler", "cell": "ru_vt@8k", "id": "ru_vt|8k|s106106|0", "seed": 168000, "value": 1.0, "hit_cap": false, "n_in": 8017, "n_gen": 16}
+{"task": "ruler", "arm": "smoke_DB7_ruler", "cell": "ru_mk3@8k", "id": "ru_mk3|8k|s106106|0", "seed": 168000, "value": 1.0, "hit_cap": false, "n_in": 7916, "n_gen": 39}

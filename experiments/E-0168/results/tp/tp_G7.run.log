@@ -1,0 +1,64 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:32,  4.59it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:03, 100.86it/s]Loading weights:  15%|█▌        | 65/426 [00:00<00:01, 197.58it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 224.09it/s]Loading weights:  28%|██▊       | 121/426 [00:00<00:01, 237.64it/s]Loading weights:  37%|███▋      | 159/426 [00:00<00:00, 280.92it/s]Loading weights:  46%|████▋     | 198/426 [00:00<00:00, 302.14it/s]Loading weights:  54%|█████▍    | 230/426 [00:00<00:00, 283.05it/s]Loading weights:  61%|██████    | 260/426 [00:01<00:00, 270.52it/s]Loading weights:  68%|██████▊   | 290/426 [00:01<00:00, 273.76it/s]Loading weights:  75%|███████▍  | 318/426 [00:01<00:00, 253.80it/s]Loading weights:  81%|████████  | 346/426 [00:01<00:00, 257.15it/s]Loading weights:  89%|████████▊ | 378/426 [00:01<00:00, 251.27it/s]Loading weights:  97%|█████████▋| 412/426 [00:01<00:00, 272.54it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 247.36it/s]
+[run168-tp_G7] kv U3 state S2_GGA_PW MF 512 B 512 Tmax 18432 per_row 131.7 MiB scratch 1.03 GiB free 81.4 GiB graph True seed 168001 ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[conv126] first call (512, 8192, 1) (512, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 59s calls 1 live 512 pool 0 tok 1024 rate 17 tok/s prefill 512 (23s, 32 groups) tiers {512: 1} peak 86.0 GiB
+[e98t] 89s calls 414 live 512 pool 0 tok 212480 rate 7036 tok/s prefill 512 (23s, 32 groups) tiers {512: 414} peak 86.0 GiB
+[e98t] 119s calls 820 live 512 pool 0 tok 420352 rate 6918 tok/s prefill 512 (23s, 32 groups) tiers {512: 820} peak 86.0 GiB
+[e98t] 149s calls 1223 live 512 pool 0 tok 626688 rate 6876 tok/s prefill 512 (23s, 32 groups) tiers {512: 1223} peak 86.0 GiB
+[e98t] 179s calls 1621 live 511 pool 0 tok 830430 rate 6790 tok/s prefill 512 (23s, 32 groups) tiers {512: 1621} peak 86.0 GiB
+[e98t] 209s calls 2014 live 505 pool 0 tok 1029851 rate 6634 tok/s prefill 512 (23s, 32 groups) tiers {512: 2014} peak 86.0 GiB
+[e98t] 239s calls 2399 live 499 pool 0 tok 1223375 rate 6449 tok/s prefill 512 (23s, 32 groups) tiers {512: 2399} peak 86.0 GiB
+[e98t] 269s calls 2773 live 495 pool 0 tok 1409610 rate 6197 tok/s prefill 512 (23s, 32 groups) tiers {512: 2773} peak 86.0 GiB
+[e98t] 299s calls 3144 live 493 pool 0 tok 1592897 rate 6104 tok/s prefill 512 (23s, 32 groups) tiers {512: 3144} peak 86.0 GiB
+[e98t] 329s calls 3514 live 489 pool 0 tok 1774330 rate 6040 tok/s prefill 512 (23s, 32 groups) tiers {512: 3514} peak 86.0 GiB
+[e98t] 359s calls 3879 live 483 pool 0 tok 1951763 rate 5912 tok/s prefill 512 (23s, 32 groups) tiers {512: 3879} peak 86.0 GiB
+[e98t] 389s calls 4242 live 479 pool 0 tok 2126080 rate 5808 tok/s prefill 512 (23s, 32 groups) tiers {512: 4242} peak 86.0 GiB
+[e98t] 419s calls 4595 live 476 pool 0 tok 2294551 rate 5603 tok/s prefill 512 (23s, 32 groups) tiers {512: 4595} peak 86.0 GiB
+[e98t] 449s calls 4943 live 471 pool 0 tok 2458941 rate 5477 tok/s prefill 512 (23s, 32 groups) tiers {512: 4943} peak 86.0 GiB
+[e98t] 479s calls 5290 live 471 pool 0 tok 2622378 rate 5435 tok/s prefill 512 (23s, 32 groups) tiers {512: 5290} peak 86.0 GiB
+[e98t] 509s calls 5630 live 468 pool 0 tok 2782301 rate 5325 tok/s prefill 512 (23s, 32 groups) tiers {512: 5630} peak 86.0 GiB
+[e98t] 539s calls 5969 live 467 pool 0 tok 2940916 rate 5286 tok/s prefill 512 (23s, 32 groups) tiers {512: 5969} peak 86.0 GiB
+[e98t] 569s calls 6308 live 463 pool 0 tok 3098577 rate 5248 tok/s prefill 512 (23s, 32 groups) tiers {512: 6308} peak 86.0 GiB
+[e98t] 599s calls 6639 live 457 pool 0 tok 3250351 rate 5056 tok/s prefill 512 (23s, 32 groups) tiers {512: 6639} peak 86.0 GiB
+[e98t] 629s calls 6967 live 456 pool 0 tok 3400034 rate 4985 tok/s prefill 512 (23s, 32 groups) tiers {512: 6967} peak 86.0 GiB
+[e98t] 659s calls 7294 live 454 pool 0 tok 3548895 rate 4957 tok/s prefill 512 (23s, 32 groups) tiers {512: 7294} peak 86.0 GiB
+[e98t] 689s calls 7620 live 452 pool 0 tok 3696365 rate 4901 tok/s prefill 512 (23s, 32 groups) tiers {512: 7620} peak 86.0 GiB
+[e98t] 719s calls 7943 live 449 pool 0 tok 3842064 rate 4845 tok/s prefill 512 (23s, 32 groups) tiers {512: 7943} peak 86.0 GiB
+[e98t] 749s calls 8264 live 447 pool 0 tok 3985667 rate 4782 tok/s prefill 512 (23s, 32 groups) tiers {512: 8264} peak 86.0 GiB
+[e98t] 779s calls 8579 live 444 pool 0 tok 4125836 rate 4671 tok/s prefill 512 (23s, 32 groups) tiers {512: 8579} peak 86.0 GiB
+[e98t] 809s calls 8884 live 442 pool 0 tok 4260713 rate 4489 tok/s prefill 512 (23s, 32 groups) tiers {512: 8884} peak 86.0 GiB
+[e98t] 839s calls 9194 live 442 pool 0 tok 4397733 rate 4563 tok/s prefill 512 (23s, 32 groups) tiers {512: 9194} peak 86.0 GiB
+[e98t] 870s calls 9503 live 442 pool 0 tok 4534311 rate 4540 tok/s prefill 512 (23s, 32 groups) tiers {512: 9503} peak 86.0 GiB
+[e98t] 900s calls 9810 live 442 pool 0 tok 4670005 rate 4512 tok/s prefill 512 (23s, 32 groups) tiers {512: 9810} peak 86.0 GiB
+[e98t] 930s calls 10115 live 441 pool 0 tok 4804613 rate 4473 tok/s prefill 512 (23s, 32 groups) tiers {512: 10115} peak 86.0 GiB
+[e98t] 960s calls 10418 live 440 pool 0 tok 4937996 rate 4444 tok/s prefill 512 (23s, 32 groups) tiers {512: 10418} peak 86.0 GiB
+[e98t] 990s calls 10714 live 439 pool 0 tok 5067960 rate 4328 tok/s prefill 512 (23s, 32 groups) tiers {512: 10714} peak 86.0 GiB
+[e98t] 1020s calls 11009 live 436 pool 0 tok 5197329 rate 4298 tok/s prefill 512 (23s, 32 groups) tiers {512: 11009} peak 86.0 GiB
+[e98t] 1050s calls 11303 live 435 pool 0 tok 5325427 rate 4266 tok/s prefill 512 (23s, 32 groups) tiers {512: 11303} peak 86.0 GiB
+[e98t] 1080s calls 11597 live 434 pool 0 tok 5453225 rate 4247 tok/s prefill 512 (23s, 32 groups) tiers {512: 11597} peak 86.0 GiB
+[e98t] 1110s calls 11888 live 432 pool 0 tok 5579316 rate 4202 tok/s prefill 512 (23s, 32 groups) tiers {512: 11888} peak 86.0 GiB
+[e98t] 1140s calls 12177 live 431 pool 0 tok 5704093 rate 4153 tok/s prefill 512 (23s, 32 groups) tiers {512: 12177} peak 86.0 GiB
+[e98t] 1170s calls 12466 live 429 pool 0 tok 5828427 rate 4137 tok/s prefill 512 (23s, 32 groups) tiers {512: 12466} peak 86.0 GiB
+[e98t] 1200s calls 12749 live 429 pool 0 tok 5949834 rate 4045 tok/s prefill 512 (23s, 32 groups) tiers {512: 12749} peak 86.0 GiB
+[e98t] 1230s calls 13030 live 428 pool 0 tok 6070219 rate 4010 tok/s prefill 512 (23s, 32 groups) tiers {512: 13030} peak 86.0 GiB
+[e98t] 1260s calls 13311 live 427 pool 0 tok 6190264 rate 3991 tok/s prefill 512 (23s, 32 groups) tiers {512: 13311} peak 86.0 GiB
+[e98t] 1290s calls 13591 live 425 pool 0 tok 6309416 rate 3962 tok/s prefill 512 (23s, 32 groups) tiers {512: 13591} peak 86.0 GiB
+[e98t] 1320s calls 13870 live 425 pool 0 tok 6427991 rate 3942 tok/s prefill 512 (23s, 32 groups) tiers {512: 13870} peak 86.0 GiB
+[e98t] 1350s calls 14147 live 425 pool 0 tok 6545716 rate 3913 tok/s prefill 512 (23s, 32 groups) tiers {512: 14147} peak 86.0 GiB
+[e98t] 1381s calls 14423 live 425 pool 0 tok 6663016 rate 3900 tok/s prefill 512 (23s, 32 groups) tiers {512: 14423} peak 86.0 GiB
+[e98t] 1411s calls 14695 live 424 pool 0 tok 6778595 rate 3845 tok/s prefill 512 (23s, 32 groups) tiers {512: 14695} peak 86.0 GiB
+[e98t] 1441s calls 14964 live 424 pool 0 tok 6892651 rate 3793 tok/s prefill 512 (23s, 32 groups) tiers {512: 14964} peak 86.0 GiB
+[e98t] 1471s calls 15231 live 423 pool 0 tok 7005764 rate 3764 tok/s prefill 512 (23s, 32 groups) tiers {512: 15231} peak 86.0 GiB
+[e98t] 1501s calls 15498 live 422 pool 0 tok 7118577 rate 3760 tok/s prefill 512 (23s, 32 groups) tiers {512: 15498} peak 86.0 GiB
+[e98t] 1531s calls 15765 live 421 pool 0 tok 7230988 rate 3742 tok/s prefill 512 (23s, 32 groups) tiers {512: 15765} peak 86.0 GiB
+[e98t] 1561s calls 16030 live 420 pool 0 tok 7342479 rate 3712 tok/s prefill 512 (23s, 32 groups) tiers {512: 16030} peak 86.0 GiB
+[e98t] 1591s calls 16294 live 420 pool 0 tok 7453359 rate 3691 tok/s prefill 512 (23s, 32 groups) tiers {512: 16294} peak 86.0 GiB
+[run168-tp_G7] finished 1601s 7490739 tok 4679 tok/s MF 512 B 512 peak 86.0 GiB
