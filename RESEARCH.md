@@ -20,6 +20,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Reading E-0168-p4: Codex reading landed 04:01 (process/readings/E-0168-p4/reading.md): winner none, agrees with the 23:18 scoring; next = a first-passage derivation (stop after a correct answer vs path change), folded into the replan after E-0169/E-0170 scoring.
 - Running now 04:5x: E-0170 scoring 12/14 lines done (2 RULER lines left, ends ~05:20, not 11:30); E-0169 scoring 6/35 done, workers raised from 3 to 5 GPUs (0,2 freed by E-0170), eta ~07:30; bottleneck = one 16K-token tail per line (rate falls 830 -> 530 tok/s as the batch drains) and engine ~4k tok/s vs the 6k target.
 - Idle Slurm lanes 04:2x: kept idle on purpose until the E-0169/E-0170 readings and the replan: no gated, plan-named work exists for them (no filler); waits run with --ok "idle shared" and --ok "storage quota".
+- Running now 05:0x: user G-99 deferred long-input tasks: E-0169 RULER lines skipped, E-0170 RULER runs stopped; E-0170 MATH/ZebraLogic all 12 lines done (reading can start once E-0169 DB7 rows exist); E-0169 now on all 8 gs15 GPUs, 30 MATH/ZebraLogic lines, eta ~06:45; RULER guards read as not measured.
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.

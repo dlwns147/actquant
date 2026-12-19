@@ -88,7 +88,7 @@ Moved: every user research direction is folded into section 1 and kept verbatim,
   (fixed), thinking chat template, sampler = model's recommended (temperature / top-p / top-k), per-item seed SEED_BASE + idx.
 - Long output: MATH test (EleutherAI/hendrycks_math), items short200 (Level 1-2, seed 100121) + e90 (E-0090) + new200 (E-0097),
   generation cap 16,384 tokens (D-086), scorer finalize87 (boxed answer, capped = 0); bins by own / fp output length <4K, 4-8K, 8-16K, cap.
-- Long input: RULER-hard (multikey NIAH-3, variable tracking, cwe, qa_2) at 8K / 16K / 32K, 50 generated instances per task and length,
+- Long input (DEFERRED 12-20, G-99: no scoring until the user lifts it; long output only): RULER-hard (multikey NIAH-3, variable tracking, cwe, qa_2) at 8K / 16K / 32K, 50 generated instances per task and length,
   string-match scorer (E-0106 run106 / tasks99); bins = input length.
 - Arms (joint grid, KV g128 = KIVI K per channel / V per token, groups of 128, Hadamard, recent tokens bf16 until the group completes):
   KV {4, 3, 2} x state {fp32, GGA+PW 5.78 b}; A0 = bf16 KV + fp32 state reference.
