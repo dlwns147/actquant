@@ -282,3 +282,18 @@
 {"run_id": "E-0168-B1_ruler_b1", "event": "end", "status": "done", "rc": 0, "start": 1797689103, "end": 1797689883, "gpu": 4, "mirrored_from": "gs15"}
 {"run_id": "E-0168-p4-score", "status": "done", "rc": 0, "note": "40/40 shards, complete True, 0 failed"}
 {"exp": "E-0168", "event": "release", "lanes": "gs15:0, gs15:1, gs15:2, gs15:3, gs15:4, gs15:5, gs15:6, gs15:7", "call": "p4", "at": "2026-12-19T23:18"}
+{"run_id": "E-0168-p3-b1-bf16teacher-a", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p3-b1-bf16teacher-b", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p2smoke-w0", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p2smoke-w1", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p2smoke-w2", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p2smoke-w3", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p3-b1-selfcheck", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p3-b1-smokecells", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p2smoke-ruler", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p3-five_bf16", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p3-five_matched", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p2smoke2-w0", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p2smoke2-w1", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p2smoke2-w2", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
+{"run_id": "E-0168-p4-smoke4", "status": "done", "rc": null, "note": "PI reconcile 12-19 23:3x: launcher or smoke of p2/p3/p4; its call ended and reported, no such process on gs15, no own end line"}
