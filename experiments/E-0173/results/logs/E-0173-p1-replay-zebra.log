@@ -1,0 +1,8 @@
+START 1797721508 n100 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0173/code/selftest173.py", line 9, in <module>
+    for t in (0, 1, 5, 77): assert torch.equal(D.enc_dec_srq(lv * s, s, D.u_quad(t, psi)), lv * s), t
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0
+EXIT 1 1797721510

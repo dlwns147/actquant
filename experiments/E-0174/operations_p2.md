@@ -1,0 +1,7 @@
+Basis: reading process/readings/E-0174-p1
+Analysis: p1's Stop-if fired on a projection (46-368 GPU-h vs the 18 GPU-h gate for two A1 iterations) built from E-0169 batch-1 rates, not from a fork harness. The reading: one bounded qualification can decide; exact move counts and oracle-qualified timing are missing.
+Derivation: none — a timing and oracle check
+Stop if: the no-op fork differs from independent replay (oracle disagreement) or the measured full-workload projection exceeds 18 GPU-h -> close this A1 implementation, HX1017 stays (the reading's outcomes)
+Preflight: first stage — one non-verdict calibration prompt: no-op fork and one changed-width fork vs independent replay on the frozen 128-token path, oracle agreement
+Resources: slurm 1; writes 10 GB to /SSD/actquant_rloop/E-0174, free 339 GB (df -h /SSD on gs15); gpu_h 1 of 64
+Work (within 1 GPU-h): implement the fork replay with shared preceding layers and 16 width variants per batch; the one-prompt oracle check; then time a 16-prompt slice of E-0172's calibration prompts (short and long histories, early and late forks); count the exact menu moves from DB7 (and reserve the second iteration); project the full two-iteration workload incl. rollout, replay, joins, bookkeeping. results/probes/p2.md: Answer first (pass / over cap), the timing table, the projection with its parts. GPU: one Slurm RTXPro6000 job, or a gs15 GPU after its release line. Rules as p1. Commit nothing.
