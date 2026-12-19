@@ -1,2 +1,3 @@
 {"exp": "E-0171", "event": "claim", "lanes": "gs15 GPU 0", "call": "p1 (exec): dither + engine speed, bit-identical", "at": "2026-12-20T07:05"}
 {"run_id": "E-0171-pre", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [0], "cmd": "stages/pre.sh (E-0170 sha256 check, unmodified copy, DM=0)", "log": "/SSD/actquant_rloop/E-0171/out/pre.log", "status": "running", "host": "gs15"}
+{"run_id": "E-0171-pre", "event": "eta", "eta": "2026-12-20T10:00"}
