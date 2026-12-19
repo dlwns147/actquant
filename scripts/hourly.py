@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""The hourly check's facts in one block (no decision, no side effect beyond what the collectors already do).
+"""The regular check's facts in one block (no decision, no side effect beyond what the collectors already do).
 
-  python3 scripts/hourly.py        (from the project root)
+  python3 scripts/hourly.py        (from the project root, at the regular check every 3 hours)
+  python3 scripts/hourly.py --new  only what needs an act and was not shown before: watch.py runs it every hour and wakes the PI on it
 
 Runs the existing collectors, each with a timeout, and prints one labelled section per part, so the PI reads the
-whole check in one call and then acts (PROCESS.md "Hourly check"; user 12-15: every PI call re-reads its whole
+whole check in one call and then acts (PROCESS.md "Regular check"; user 12-15: every PI call re-reads its whole
 context, and checks took 6-18 calls). A part that fails or times out prints `UNKNOWN` with the reason: a missing
 fact is never shown as a healthy one. One side effect: it runs this site's own cleanup script (process/site_cleanup.
 <site>.sh, else process/site_cleanup.sh; the project's list of its temporary files, caches and closed experiments'
-copies; user 12-15: every check deletes temp files), printing what was freed. Other maintenance (kit pull and upgrade,
-history.py, commit / push, dtidy) stays the PI's own explicit command.
+copies; user 12-15: every check deletes temp files), printing what was freed. The kit updates itself here too
+(kit_sync.py --auto). Other maintenance (history.py, commit / push, dtidy) stays the PI's own explicit command.
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ DECISION_CODEX_SINCE = 1797526800.0  # 2026-12-18 02:00 KST: decisions.jsonl row
 MAXL = 25            # lines per part: the block stays small in the PI context
 
 
-def run(label: str, cmd: list, timeout: int) -> None:
+def run(label: str, cmd: list, timeout: int) -> str:
     t = time.time()
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
@@ -42,6 +43,7 @@ def run(label: str, cmd: list, timeout: int) -> None:
     lines = (out or "(nothing)").splitlines()
     print("\n".join(lines[:MAXL]) + (f"\n... {len(lines) - MAXL} more lines: run `{' '.join(cmd[1:] if cmd[0] == sys.executable else cmd)}`"
                                     if len(lines) > MAXL else ""))
+    return out
 
 
 def section(path: str, names: tuple) -> str:
@@ -174,24 +176,79 @@ def resume_runs() -> str:
     return "\n".join(rows[-3:]) or "none logged for this project (the hook did not run here since the kit logged it)"
 
 
+NEEDS_ACT = re.compile(r"^(BLOCKED|NO GPU PROBE|GPU PROBE FAILED|FOLLOW-UP|RESULT .*(OVERDUE|no eta))")
+
+
+def unseen(lines: list, most: int = 999) -> list:
+    """The lines not shown in the last 12 h; the first `most` are marked shown now."""
+    f = Path("process/check_seen.json")
+    try:
+        seen = dict(json.loads(f.read_text()))
+    except (OSError, ValueError, TypeError):
+        seen = {}
+    key = lambda ln: re.sub(r"[\d.]+ ?(h|min|%|G|GB|GiB)(?!\w)", "#", ln)
+    news = [ln for ln in lines if time.time() - seen.get(key(ln), 0) > 12 * 3600]
+    seen = {k: t for k, t in seen.items() if time.time() - t < 12 * 3600}
+    seen.update({key(ln): time.time() for ln in news[:most]})
+    if f.parent.is_dir():
+        f.write_text(json.dumps(seen) + "\n")
+    return news
+
+
+def new_only() -> int:
+    """The site's cleanup and the collectors a wait does not read by itself; prints lines that need an act and were not shown in the last
+    12 h (process/check_seen.json). A number that only grows (hours overdue) does not make a line new."""
+    cl, lines = cleanup_script(), []
+    if cl and "unused.py" in Path(cl).read_text(errors="replace"):
+        try:
+            subprocess.run(["bash", cl], capture_output=True, timeout=180)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    try:
+        r = subprocess.run([sys.executable, str(HERE / "watch.py"), "--lanes"], capture_output=True, text=True, timeout=200)
+        lines = [ln for ln in r.stdout.splitlines() if NEEDS_ACT.search(ln)]
+        if r.returncode and not lines:
+            lines = [f"the GPU checker failed: {(r.stderr.strip().splitlines() or ['no output'])[-1][:200]}"]
+    except (OSError, subprocess.TimeoutExpired) as e:
+        lines = [f"the GPU checker did not answer ({type(e).__name__})"]
+    try:
+        import shutil
+        u = shutil.disk_usage(".")
+        if u.used / u.total > 0.9:
+            lines.append(f"storage over 90 % at {Path.cwd()}")
+    except OSError:
+        pass
+    news = unseen(lines, 12)
+    print("\n".join(news[:12]) + (f"\n... {len(news) - 12} more: scripts/watch.py --lanes" if len(news) > 12 else ""), end="")
+    return 0
+
+
 def main() -> int:
     if not Path("CHARTER.md").exists():
         print("hourly.py: run it from the project root (no CHARTER.md here)")
         return 1
+    if "--new" in sys.argv[1:]:
+        return new_only()
     py = sys.executable
-    run("GPU checker, CHECKERS, results, follow-ups (watch.py --lanes)", [py, str(HERE / "watch.py"), "--lanes"], 240)
+    run("kit (kit_sync.py --auto)", [py, str(HERE / "kit_sync.py"), "--auto"], 240)
+    todo = Path("process/kit_todo.md")
+    if todo.exists() and todo.read_text(errors="replace").strip():
+        print("=== KIT TO DO (do it in this check, then delete its line in process/kit_todo.md) ===\n" + todo.read_text(errors="replace").strip())
+    shown = run("GPU checker, CHECKERS, results, follow-ups (watch.py --lanes)", [py, str(HERE / "watch.py"), "--lanes"], 240)
+    print("".join(ln + "\n" for ln in shown.splitlines()[MAXL:] if NEEDS_ACT.search(ln)), end="")     # never lost in the cut
+    unseen([ln for ln in shown.splitlines() if NEEDS_ACT.search(ln)])        # shown here: the hourly script check does not wake on them again
     run("call slots (slots.py status)", [py, str(HERE / "slots.py"), "status"], 60)
     run("kit issues (issue.py list)", [py, str(HERE / "issue.py"), "list"], 90)
     run("Claude spend, last 24 h (cost.py)", [py, str(HERE / "cost.py"), "--hours", "24"], 180)
     cl = cleanup_script()
     if cl and "unused.py" not in Path(cl).read_text(errors="replace"):
         print(f"=== temp files ===\nNOT RUN: {cl} deletes without the in-use check -> route every delete through "
-              "scripts/unused.py (gone / rgone in templates/site_cleanup.example.sh), then it runs here every hour")
+              "scripts/unused.py (gone / rgone in templates/site_cleanup.example.sh), then it runs here")
     elif cl:
         run(f"temp files deleted ({cl})", ["bash", cl], 600)
     else:
         print("=== temp files ===\nNO CLEANUP SCRIPT: write process/site_cleanup.sh from "
-              "<template clone>/templates/site_cleanup.example.sh (PROCESS.md 'Hourly check', Storage)")
+              "<template clone>/templates/site_cleanup.example.sh (PROCESS.md 'Regular check', Storage)")
     run("storage (df)", ["df", "-h", "--output=pcent,avail,target", "."], 30)
     tidy = Path("process/tidy/check.txt")
     if tidy.exists():

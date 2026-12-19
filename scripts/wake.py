@@ -11,7 +11,7 @@ Projects register themselves: the user-level hook (hooks/kit-hook.sh) appends "<
   - its newest session transcript (~/.claude/projects/<folder>/*.jsonl) is older than --idle-min (nobody works);
   - no wake turn of it still runs; kit.json does not say "wake": false.
 It then starts `claude -p --continue <PROMPT>` in the session folder (detached, log in ~/.cache/rloop/wake/), so the
-turn has the PI's context. The turn does the hourly check and ends; the next tick comes from cron.
+turn has the PI's context. The turn does the regular check and ends; the next tick comes from cron.
 
 Every tick also appends one line on this user's load here to ~/.cache/rloop/node/<host>.jsonl (7 days kept): CPU,
 memory, limits reached, processes by kind with their age. Nothing prints it; it is read when a login node stalls or
@@ -31,7 +31,7 @@ from pathlib import Path
 
 DIR = Path(os.environ.get("KIT_WAKE_DIR", Path.home() / ".cache" / "rloop" / "wake"))
 PROMPT = ("Wake (scripts/wake.py, from cron): no watch ran for this project and the session was idle for "
-          "{idle} min, so its background watch died (client restart?). Do the hourly check now (PROCESS.md) and act "
+          "{idle} min, so its background watch died (client restart?). Do the regular check now (PROCESS.md) and act "
           "on what it finds (ended runs, idle lanes, inbox). Do not arm a background watch: this turn ends and nothing "
           "reads it; the next wake comes from cron while no interactive session runs a watch.")
 
@@ -72,7 +72,7 @@ def watching(root: str, ps) -> bool:
 
 def detached(pid: int) -> bool:
     """Output thrown away (nohup ... >/dev/null &): its exit wakes no session (12-14: two PIs armed this way and
-    reacted only at the hourly check)."""
+    reacted only at the scheduled check)."""
     try:
         return os.readlink(f"/proc/{pid}/fd/1") == "/dev/null"
     except OSError:

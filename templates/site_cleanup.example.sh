@@ -1,6 +1,6 @@
 #!/bin/bash
 # Copy to process/site_cleanup.sh (or site_cleanup.<site>.sh per machine) and fill in the project's places.
-# scripts/hourly.py runs it at every hourly check; the PI also runs it at every experiment close (PROCESS.md). It deletes only what THIS project created and nothing still reads; it prints
+# scripts/hourly.py runs it at every regular check and hourly between them; the PI also runs it at every experiment close (PROCESS.md). It deletes only what THIS project created and nothing still reads; it prints
 # one line per place with the space freed. Never point it at shared folders, another project's or session's files,
 # or anything a running or paused experiment uses (only experiments in $removable below).
 set -u

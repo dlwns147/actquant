@@ -54,9 +54,9 @@ def jsonl(p):
 
 tidy = []
 out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these, do not re-read code or logs",
-       "HOURLY JOB: CronList now; if the kit's hourly check job is missing, CronCreate it with the verbatim text in "
-       "the template's templates/CLAUDE.md \"Hourly check and kit update\" (17 * * * *, recurring), replacing any other.",
-       "REPLIES: plain Korean, answer first, ids and terms in words (CLAUDE.md); files in English."]
+       "CHECK JOB: CronList now; if the kit's regular check job (every 3 hours) is missing, CronCreate it with the verbatim text in "
+       "the template's templates/CLAUDE.md \"Regular check and kit update\" (17 */3 * * *, recurring), replacing any other check job (an hourly one too).",
+       "REPLIES: plain Korean, answer first, ids and terms in words; quiet wake: no text; result: at most 5 lines; summary: only at the regular check (CLAUDE.md); files in English."]
 import re, subprocess
 
 def section(text, name):

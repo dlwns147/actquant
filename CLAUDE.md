@@ -35,6 +35,10 @@
   which branch follows; two failed variants -> a cause analysis. A probe first states what theory,
   research and data already give. Math components close by a derivation;
   a fitted relation is a fact and a rival, never their model (Now keeps each one's `Math target`).
+- Write little (user 12-20). A wake with nothing to decide: no text, or one line. A result or decision: at most 5 lines (what came out against
+  what, what follows); its details are in their file. The full status summary only at the regular check, at most 12 lines. A user's question:
+  the answer first, about 15 lines unless they ask for more. No narration before or between tool calls. A fact is written once, in its one record: Now and
+  briefs point to the file, never repeat it.
 - Replies (after compaction too): plain Korean, answer first, terms in words, numbers with comparison;
   facts / your proposal / Codex's / decided kept apart. General claims need a derivation or scope; each conclusion
   stands with what was measured and the strongest recorded limit or contrary result.
@@ -72,8 +76,10 @@
    idle lane can be filled, re-arm one wait (<= 30 min) rather than waking repeatedly on the same unchanged idle state.
    Failures, stalls, idle lanes and Queue items with no progress for 6 h: handled in that wake; idle lanes (`fill`) mean
    too few questions in flight: take more to first tests, never filler.
-5. A wake is 2 model calls: read its Monitor event (process/last_wake.txt if cut); one message of parallel
-   tool calls (records, starts, `--lanes`, re-arm); act or end.
+5. A wake is 2 model calls: read its Monitor event (process/last_wake.txt if cut); one message of parallel tool calls: the starts, the
+   re-arm, and one `python3 scripts/wrap.py <<'E'` with every record of the wake (`- Label: text` Now lines, decision rows; it commits,
+   pushes and prints what the GPU checker wants acted on); act or end. Nothing to record: `--lanes` and the re-arm.
+   No Monitor or loop of your own that reports progress; `watch.py` covers calls, runs and lanes.
 
 ## Record before acting
 - A user instruction at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md section 1, words
@@ -89,9 +95,12 @@
 - Machine facts: only this machine's block of process/sites.md. "NEW SITE" there -> PROCESS.md "Moving" first.
 - Lessons, preferences, pointers -> process/memory.md, never Claude's own memory.
 
-## Hourly check and kit update
-Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
-> Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
+## Regular check and kit update
+Every session start: `CronList`; missing -> `CronCreate` (`17 */3 * * *`, recurring; replaces any other check job, an hourly one too) with:
+> Regular PI check (kit, every 3 hours): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Regular check" in full; status summary.
+
+Between checks the wait runs the script part every hour and wakes you only on something new. The kit updates itself in the check; do what
+process/kit_todo.md lists. The user asks for an update -> `python3 scripts/kit_sync.py`.
 <!-- project:kit -->
-- Kit: 464dca2
+- Kit: def8f84
 <!-- /project:kit -->

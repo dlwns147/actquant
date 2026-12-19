@@ -8,7 +8,7 @@ Also writes experiments/index.md (one line per experiment; missing estimands fla
 Reads: experiments/*/ (prereg.md title / estimand / Code change, prereg.lock, report.md status, verdict.json,
 audit.md or audit.json, jobs.jsonl or results/jobs.jsonl), knowledge/outcomes.jsonl, knowledge/claims.jsonl,
 knowledge/graveyard.jsonl, scouts/*/, decisions.jsonl. Writes HISTORY.md (overwritten each time).
-Run it after every closed decision and at the hourly check.
+Run it after every closed decision and at the regular check.
 """
 from __future__ import annotations
 
@@ -266,7 +266,7 @@ def claims_index(root: Path) -> str:
 
 
 def spend(root: Path, hours: float = 24) -> str:
-    """The hourly spend line from scripts/cost.py (calls, the PI session, Codex window), also appended to
+    """The spend line from scripts/cost.py (calls, the PI session, Codex window), also appended to
     process/spend.jsonl."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("kit_cost", Path(__file__).with_name("cost.py"))
