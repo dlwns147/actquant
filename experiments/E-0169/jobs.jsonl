@@ -33,3 +33,4 @@
 {"run_id": "E-0169-p1-cap-chunkG7", "status": "done", "end": 1797694220}
 {"run_id": "E-0169-p1-gate-c24", "status": "done", "end": 1797694620}
 {"exp": "E-0169", "event": "release", "lanes": "0,7", "call": "p1", "at": "2026-12-20T00:42:43"}
+{"run_id": "E-0169-p2-chunk-queue", "where": "gs15 aqrl_main", "gpus": 7, "gpu_ids": [0,1,2,3,4,6,7], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0169/p2/out/*.run.log", "cmd": "queue169c.sh G queue_c.txt (a1_DB7_s1, ctl_long 16, a1 15 more; chunk path E126_BP=0 E169_CHUNK=128)", "code_rev": "experiments/E-0169/code/p2/{run169selc.py,serve169c.sh,queue169c.sh}", "status": "running", "host": "gs15", "eta": "about 2-3 h after the control-short runs free their GPUs (container UTC ~04:00)"}
