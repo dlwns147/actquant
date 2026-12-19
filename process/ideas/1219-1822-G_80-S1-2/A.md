@@ -1,0 +1,13 @@
+## A1
+- name: Conditional reasoning-exit survival
+- cause: C1. Drift screening and mean teacher JS misprice persistent exit suppression. A1 lost 4.46 pp MATH to its sham with 4.41 pp more caps. E-0153 p5 attributes 48.2% of historical net excess caps to traces already stating the correct conclusion.
+- objective: Minimize prompt-mean probability of failing to emit </think> by token 16384 after replaying the same bf16 teacher reasoning midpoint into each candidate's own cache.
+- changed_choice: Freeze DB7, B1, a, b, c, d, HX1017 and G7. Use 512 disjoint teacher traces, midpoint prefixes rounded down to 128 tokens, two common continuation seeds, original decoding settings and remaining horizon. Select minimum missing-exit fraction, breaking ties by Eq. 8 then name.
+- incumbent_choice: DB7 minimizes additive Eq. 8 error. B1 minimizes complete-plan forced-text JS. Neither conditions the choice on subsequent reasoning exit.
+- example: E-0168 smoke Zebra lgp-test-3x5-39 and MATH counting_and_probability/6, initial-history special case. Eq. 8 chooses DB7. DB7 misses 1/2 exits, d misses 0/2 at identical bytes, so survival chooses d. Midpoint ordering is unmeasured.
+- predicted: MATH 55.3 ± 3 pp, ZebraLogic 68.0 ± 4 pp, ordering error 20 ± 10%. Estimates use E-0168 DB7 plus 0.482 × 4.41 pp MATH and 0.482 × 3.11 pp Zebra with conservative rounding. Retrieval 91 ± 1%. Development-panel-equivalent forecasts.
+- rival_predicts: If early search dominates, remedy and empty-history control both approximately DB7 at 53.2% MATH and 66.9% Zebra. Under C1 the control forecasts 54.2% and 67.4%, assuming half the conditional gain.
+- falsifier: Retire the conditional advantage if its simultaneous upper accuracy bound versus empty-history selection is below +1 pp on MATH and ordering does not improve, or if improved exit survival accompanies significantly worse answer accuracy.
+- control: Identical candidates, prompts, seeds and exit statistic from the original prompt without teacher reasoning replay.
+- nearest_method: RTAQ, arXiv 2611.37751, protects termination experts in weight allocation. This prices conditional free-running exit survival of complete recurrent-state plans.
+- cost: Approximately two engineering days. Both selectors require 16384 continuations, about 14.5 GPU-h at E-0168's 0.000882 GPU-h per generation before prefix overhead. Allow 25 GPU-h calibration, 20 verdict and 10 qualification, 55 total projected within 64. State at most 6998368 bytes. No runtime additions. Reference throughput approximately 4000–4700 tok/s, still below the packed deployment target.
