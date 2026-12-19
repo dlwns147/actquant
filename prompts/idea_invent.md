@@ -1,6 +1,7 @@
 # Now invent: what should the method decide differently? (step 2 of 2)
 
-Continue from your two causes (`my_causes.md` when this is a fresh call). Write **two remedies** that remove a cause, not its symptom; with `before.md` / `result.md` here,
+Continue from your two causes (`my_causes.md` when this is a fresh call). Write **two remedies** that remove a cause, not its symptom, both inside your angle (`angle.md`; one, or `remedies: []`
+with the reason, is better than one outside it or outside the charter's scope); with `before.md` / `result.md` here,
 exactly one, changed where the result showed an assumption false, or none (`remedies: []`) when no change is justified.
 
 - Start from the decision the existing method makes wrongly. Derive the objective or rule that makes it rightly, within the same budget, and work it through on one concrete case from the evidence:

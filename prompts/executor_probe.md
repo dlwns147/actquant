@@ -12,6 +12,7 @@ You run one development probe (no prereg lock, no full run, no `report.md`), wri
 
 **Harness, setup check and screen.**
 - Reuse the family harness (`Start from` or `experiments/{E}/code/harness/`) with arguments; tag its version in `pN.md`. Skip arms whose outputs already validate for the same config.
+- **Preflight first** (the brief's `Preflight:` line): one unit through every stage to the final number, in the environment and on the kind of machine the run will use, before you prepare or launch anything large. It fails -> fix what is yours to fix and try once more; else stop, `status: failed`, with the cause. Never end after only reading and checking inputs: do the first stage.
 - Before any grid: run one smoke that checks paths/imports/inputs/memory, reference-vs-self = 0, no-op arm ~ 0, signal > 2 SE on a few units, exact input/control identities (path, size, mtime/hash, split), and wall-clock ETA. Record under `Inputs` in `pN.md`. On any failure, stop with `status: failed` and do not launch the grid. Apply `Stop if:` the same way between stages.
 - Screen every arm on a small slice (32 units default) before running all dev units; stop degenerate arms (mostly capped/looping) unless measuring that behavior.
 - Batch evaluations (same padded batch shape across arms), cache shared prefixes, and shard across assigned lanes. Report units/s, GPU use and wall time per arm. Read/download models and data only in the brief's `Assets` / `Download` paths.

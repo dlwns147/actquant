@@ -457,24 +457,33 @@ def snapshot(cfg) -> dict:
             if (x.get("event") != "end" and x.get("status") not in ("done", "failed", "unknown", "killed", "abandoned")
                     and str(x.get("pid", "")).isdigit() and ours(x.get("host"))):
                 known.add(int(x["pid"]))
+    first = FirstSeen()
     for f in sorted(glob.glob("experiments/*/jobs.jsonl")):  # ends the job wrote itself (no queue / pid event to see)
         exp = f.split("/")[1]
-        last = {}
+        last, rows = {}, {}
         for x in jsonl(f):
             if x.get("run_id"):
                 last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
+                rows[x["run_id"]] = rows.get(x["run_id"], 0) + 1
+                tail = x["run_id"]
         t = os.path.getmtime(f)
         # the last run of a probe can fail after an earlier probe's outcomes row: its experiment then reads as closed
         # (there only a run with its own end time counts, for 2 h: an old record touched again reports nothing)
         span, t = (7200, 0) if exp in closed else (86400, t)
-        recent = lambda x: time.time() - (x["end"] if isinstance(x.get("end"), (int, float)) else t) < span
+        recent = lambda x: time.time() - (parse_eta(x.get("end")) or t) < span
         for rid, x in last.items():
-            if x.get("status") in ("failed", "unknown", "killed") and recent(x) and not owned(rid, busy.get(exp, [])):
+            if x.get("status") not in ("failed", "unknown", "killed"):
+                continue
+            # no end time: when a wait first saw the row, never the file's time, which every new run's line renews
+            at = parse_eta(x.get("end")) or first.at(f"{exp} {rid} {rows[rid]}", os.path.getmtime(f) if rid == tail else 0)
+            if time.time() - at < span and not owned(rid, busy.get(exp, [])):
+                ENDED_AT[f"ended:job {rid}"] = at
                 c[f"ended:job {rid}"] = f"run {exp} {rid} ended {x['status']} rc={x.get('rc')} -> read its log"
         if exp not in busy and exp not in closed and last \
                 and not any(x.get("status") in (None, "running", "launched") for x in last.values()) \
                 and any(recent(x) for x in last.values()):
             c[f"ended:exp {exp}"] = f"all runs of {exp} have end lines -> finalize / read the results"
+    first.save()
     for f in sorted(glob.glob("experiments/*/jobs.jsonl")):  # lanes an executor released while it still runs
         if f.split("/")[1] in closed:
             continue
@@ -1129,6 +1138,33 @@ def idle_lanes_report() -> bool:
 
 
 REPORTED = "process/watch_reported.txt"
+ENDED_AT = {}        # ended:job key -> when that run ended, as the last snapshot read it
+
+
+class FirstSeen:
+    """When a wait first saw a failed row that carries no end time (261219-2204: 118 old rows woke the PI again each time a
+    new run's line renewed the file). The first use has no memory: only a file's last row can be new then."""
+    PATH = Path("process/ended_seen.json")
+
+    def __init__(self):
+        try:
+            self.d, self.new = dict(json.loads(self.PATH.read_text())), False
+        except (OSError, ValueError, TypeError):
+            self.d, self.new = {}, True
+        self.n = -1 if self.new else len(self.d)
+
+    def at(self, key: str, guess: float) -> float:
+        return self.d.setdefault(key, guess if self.new else time.time())
+
+    def save(self) -> None:
+        if len(self.d) == self.n or not self.PATH.parent.is_dir():
+            return
+        try:
+            tmp = self.PATH.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps(self.d))
+            os.replace(tmp, self.PATH)
+        except OSError:
+            pass
 
 
 def reported_keys(base: dict) -> set:
@@ -1481,7 +1517,7 @@ def main(argv=None) -> int:
     first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k]) and not away_quiet(k, base[k]))
              for k in base}
     now = [(k, base[k]) for k, v in first.items() if v]
-    seen_before = reported_keys(base)
+    t_arm, seen_before = time.time(), reported_keys(base)
     unseen = [(k, m) for k, m in base.items() if k.startswith(("ended:", "released:")) and k not in seen_before
               and not ok(k, m)]
     if any(not k.startswith("end:call ") for k, _ in now):   # something else wakes now: the ended calls come along
@@ -1507,6 +1543,8 @@ def main(argv=None) -> int:
                 seen_idle.setdefault(k, time.time())
                 if time.time() - seen_idle[k] >= cfg["idle_min"] * 60:
                     wake.append((k, f"{m} for {cfg['idle_min']}+ min -> fill it (PROCESS.md idle order)"))
+            elif k in seen_before and ENDED_AT.get(k, t_arm) < t_arm:
+                continue                                # reported, hidden while its experiment was closed, visible again
             elif k not in base and not k.startswith("defer:"):
                 wake.append((k, m))
         seen_idle = {k: t for k, t in seen_idle.items() if k in cur}

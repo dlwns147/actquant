@@ -40,7 +40,10 @@ existing methods stay `probe`, proofs stay `derivation`.
 
 **The steps:** one to four, the first one ready to start. Each changes a decision whichever way it ends: give at least
 two outcomes a reader can tell apart from the result alone (a number, a verdict), each with what follows: another step,
-`replan` or `stop`. "Promising -> continue" is not a branch. A branch with a threshold says
+`replan` or `stop`. "Promising -> continue" is not a branch. `replan` is for a result that changes the question or the route; when the next
+test is known for an outcome, name it as a step. A `probe`, `first_test` or `idea` step also has one branch `not measured (<a failed check, the cap,
+a missing input, too imprecise>): <the repair or a cheaper fallback> -> S<k>` (its own step again, or the fallback): such an end is
+repaired inside the plan. A branch with a threshold says
 what the step can reach at most (or at least) and from which fact: a bar outside that range decides nothing. A
 `derivation` step names the choice its result changes and one concrete case where the two choices differ; without one it is
 not a step. A script reads what follows `->`: write only `S<k>`,
@@ -69,7 +72,7 @@ baseline: "the strongest one, with its number and file | not run yet: S<k> runs 
 measures: "what the steps score vs the goal's final score; confirmed: <the user's words, source> | ask: <one plain question to the user>"
 prediction: "what theory predicts vs the rival | none: <missing fact>"
 steps:
-- {id: S1, kind: "idea | scout | derivation | note | probe | first_test | prereg", does: "what, concretely (a scout: its areas)", advances: "theory | design | prediction | test | revision", branches: ["<outcome> -> S2", "<outcome> -> replan"], cost: "GPU-hours / calls"}
+- {id: S1, kind: "idea | scout | derivation | note | probe | first_test | prereg", does: "what, concretely (a scout: its areas)", advances: "theory | design | prediction | test | revision", branches: ["<outcome> -> S2", "<outcome> -> replan", "not measured (<what could fail>): <repair or fallback> -> S1"], cost: "GPU-hours / calls"}
 caps: {scouts: 0, derivations: 1}
 running: "work in flight this plan stops or replaces, and why | none"
 failed_before: ["what, file"]

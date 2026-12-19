@@ -62,8 +62,8 @@ def remedies(f: Path) -> list:
     if not isinstance(rs, list) or not all(isinstance(r, dict) for r in rs):
         die(f"{f} has no readable ```remedies block")
     second = f.parent.name.endswith("-2")
-    if len(rs) > 1 if second else len(rs) != 2:
-        die(f"{f}: {'at most one changed remedy' if second else 'exactly two remedies'}, not {len(rs)}")
+    if len(rs) > (1 if second else 2):
+        die(f"{f}: {'at most one changed remedy' if second else 'at most two remedies'}, not {len(rs)}")
     for r in rs:
         miss = [k for k in NEED if not r.get(k)]
         if miss:
@@ -117,11 +117,13 @@ def trial_runs(d: Path) -> list:
 
 
 def gemini_enabled(role: str = "idea_author", second: bool = False) -> bool:
+    if os.environ.get("KIT_NO_GEMINI"):                                # idea_cycle.sh: not installed, not logged in or capped
+        return False
     try:
         cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
     except (OSError, ValueError):
-        return False
-    if not isinstance(cfg, dict) or not cfg.get("enabled"):
+        cfg = {}
+    if not isinstance(cfg, dict) or not cfg.get("enabled", True):      # on by default (user 12-19)
         return False
     if second:
         r2 = cfg.get("round2", False)
@@ -173,8 +175,11 @@ def pack(i: str, stage: str, reading: str = "") -> int:
         if stage == "check":
             shutil.copy(d / "evidence_draft.md", P / "evidence_draft.md")
     elif stage == "author":                                   # all active authors get the same files
-        for m in author_names(d):
+        names = author_names(d)
+        turn = angles(d, names)
+        for m in names:
             common(d, d / f"pk_{m}")
+            (d / f"pk_{m}" / "angle.md").write_text(angle(turn[m]))
             if m == "gemini" and Path("prompts/idea_author_onecall.md").is_file():
                 shutil.copy("prompts/idea_author_onecall.md", d / f"pk_{m}" / "PROMPT.md")
             else:
@@ -186,6 +191,8 @@ def pack(i: str, stage: str, reading: str = "") -> int:
         for m in targets:
             if (d / f"{m}_1.md").is_file():
                 shutil.copy(d / f"{m}_1.md", d / f"pk_{m}" / "stage2/my_causes.md")
+                if (d / f"pk_{m}" / "angle.md").is_file():
+                    shutil.copy(d / f"pk_{m}" / "angle.md", d / f"pk_{m}" / "stage2/angle.md")
                 common(d, d / f"pk_{m}" / "stage2")
     elif stage == "select":
         P = d / "pk_select"
@@ -223,6 +230,35 @@ def pack(i: str, stage: str, reading: str = "") -> int:
     return 0
 
 
+ANGLES = ("decision", "design", "outside")
+TURN = {"codex": 0, "claude": 1, "gemini": 2}
+
+
+def angles(d: Path, names: list) -> dict:
+    """{author: its angles}: they move one author on with every cycle, and every fourth cycle has none, so a model is not judged by
+    its angle and the angles are judged against free writing (user 12-19). Kept in angles.json; a second round keeps the first's."""
+    f, first = d / "angles.json", IDEAS / d.name.removesuffix("-2") / "angles.json"
+    old = next((json.loads(x.read_text()) for x in (f, first) if x.is_file()), None)
+    n = old["turn"] if old else sum(1 for x in IDEAS.glob("*/angles.json") if not x.parent.name.endswith("-2"))
+    if n % 4 == 3:
+        out = {m: ["free"] for m in names}
+    else:
+        of = lambda m: ANGLES[(n % 4 + TURN[m]) % 3]
+        out = {m: [of(m)] for m in names}
+        if "gemini" not in names:                             # its angle is Opus's second remedy
+            out["claude"].append(of("gemini"))
+    f.write_text(json.dumps({"turn": n, "angles": out}) + "\n")
+    return out
+
+
+def angle(mine: list) -> str:
+    """The text of an author's angles (prompts/idea_angles.md)."""
+    f = Path("prompts/idea_angles.md")
+    part = dict(re.findall(r"^## (\w+)\n(.*?)(?=^## |\Z)", f.read_text(), re.M | re.S)) if f.is_file() else {}
+    head = "Your first remedy takes the first angle, your second the second.\n\n" if len(mine) > 1 else ""
+    return head + "\n".join(part.get(k, "").strip() + "\n" for k in [*mine, "all"])
+
+
 def sheet(d: Path, s: str, who: str) -> str:
     return "\n\n".join(f"## {s}{n}\n{fields(r)}" for n, r in enumerate(remedies(d / f"{who}.md"), 1)) + "\n"
 
@@ -239,6 +275,7 @@ def selection(d: Path) -> dict:
     if not isinstance(p, dict):
         die(f"{f} has no ```selection block")
     ids = [i for i, _ in remedies_by_id(d)]
+    slots = max(2, len(json.loads((d / "authors.json").read_text())))
     out, errs = {}, []
     for x in p.get("excluded") or []:
         if not isinstance(x, dict) or x.get("id") not in ids or x.get("reason") not in WHY_OUT or len(flat(x.get("evidence", ""))) < 10:
@@ -256,15 +293,22 @@ def selection(d: Path) -> dict:
         ch = []
     else:
         ch = raw_ch
-        if not set(ch) <= set(left) or len(set(ch)) != len(ch) or len(ch) > 2:
-            errs.append(f"chosen {ch}: at most two of the remedies left ({', '.join(left) or 'none'})")
+        if not set(ch) <= set(left) or len(set(ch)) != len(ch) or len(ch) > slots:
+            errs.append(f"chosen {ch}: at most {slots} of the remedies left ({', '.join(left) or 'none'})")
         if any(len(set(g) & set(ch)) > 1 for g in same):
             errs.append("chosen holds the same intervention twice")
         can = [i for i in left if i not in ch and not any(i in g and set(g) & set(ch) for g in same)]  # what else could take a slot
         if left and len(ch) < 2 and can:
             errs.append(f"a slot is empty while {', '.join(can)} is left")
-        if len({i[0] for i in ch}) == 1 and any(i[0] != ch[0][0] for i in can):
-            errs.append("one remedy of each author: both chosen are from one while the other's is left")
+        why = {x.get("id") for x in p.get("left_out") or [] if isinstance(x, dict) and x.get("arithmetic")}
+        no = sorted({i[0] for i in can} - {i[0] for i in ch})         # an author with a remedy left has its own arm
+        if slots > 2 and len({i[0] for i in ch}) >= 2:
+            no = [a for a in no if not any(i in why for i in can if i[0] == a)]
+        if slots > 2 and len({i[0] for i in left}) > 1 and len({i[0] for i in ch}) < len(ch):
+            errs.append("with three authors nobody gets two arms while another author has a remedy")
+        if ch and no:
+            errs.append(f"one remedy of each author: none of {', '.join(no)} while one is left"
+                        + (" (or left_out: [{id, arithmetic}] when the budget cannot carry a third)" if slots > 2 else ""))
     t = p.get("trial")
     if ch:
         miss = [k for k in TRIAL if not (isinstance(t, dict) and t.get(k))]
@@ -390,7 +434,9 @@ def brief(i: str, out: str, ops: str | None) -> int:
     ex = re.fullmatch(r"experiments/([^/]+)/calls/exec_p\d+\.PROMPT\.md", f.as_posix()) or die("the brief is experiments/<E>/calls/exec_pN.PROMPT.md")
     f.parent.mkdir(parents=True, exist_ok=True)
     ep = Path("prompts/executor_probe.md") if Path("prompts/executor_probe.md").is_file() else Path("prompts/executor.md")
-    f.write_text((d / "trial.md").read_text() + "\n## Operations\n" + (Path(ops).read_text() if ops else "(add: start from, paths, GPUs, site notes)\n")
+    pre = ("Preflight: first stage — one unit of every arm through the whole path to the final score, on the machine and environment of the run; "
+           "deployment conditions do not stop it\n")
+    f.write_text((d / "trial.md").read_text() + "\n## Operations\n" + pre + (Path(ops).read_text() if ops else "(add: start from, paths, GPUs, site notes)\n")
                  + "\n---\n" + ep.read_text().replace("{E}", ex.group(1)))
     print(f"{f} written; start it with ex")
     return 0
@@ -460,6 +506,9 @@ def check(f: Path) -> str:
 
 def show() -> int:
     for d in sorted(IDEAS.glob("*/")):
+        if (d / "angles.json").is_file():
+            t = json.loads((d / "angles.json").read_text())
+            print(f"IDEA {d.name}: turn {t['turn'] + 1}: " + ", ".join(f"{m} {'+'.join(a)}" for m, a in t["angles"].items()))
         if not (d / "select.md").is_file():
             print(f"IDEA {d.name}: no selection yet: " + ((d / "cycle.done").read_text().strip() if (d / "cycle.done").is_file() else "running or stopped"))
             continue

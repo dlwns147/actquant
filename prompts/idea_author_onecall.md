@@ -1,6 +1,6 @@
-# Explain & invent in one call: why does the strongest existing method lose here, and what should it decide differently?
+# Explain & invent in one call: why does the strongest existing method lose here, and what should change?
 
-Other authors answer the same question from the same files, blind to you. No code runs; read-only. Files: `evidence.md`
+Read `angle.md` first: every author works on a different thing, blind to the others; your causes and remedies stay inside yours. No code runs; read-only. Files: `evidence.md`
 (deficit, raw cases, failed attempts, papers), `goal.md` (the goal and the root folder), `CHARTER.md`, `user_words.md`,
 `directives.md`, `index.md`. Open the raw cases and the records they come from yourself, under the root folder; the sheet
 can be wrong. Never open `RESEARCH.md`, `decisions.jsonl`, `process/memory.md`, `process/findings.md` or the plans'
@@ -13,7 +13,7 @@ Give two causes that lead to different remedies: mechanism (<= 3 equations, symb
 and refuter, raw case IDs explained/unexplained, and deficit share (`measured | derived | guess`).
 
 ## Part 2 — Remedies (<= 1,000 words)
-Write **two remedies** (one when `before.md` / `result.md` are present) that remove a cause, not its symptom:
+Write **two remedies** inside your angle (one, or `remedies: []` with the reason, is better than one outside it or outside the charter's scope; one when `before.md` / `result.md` are present) that remove a cause, not its symptom:
 - Start from the decision the existing method makes wrongly. Derive the objective or rule within the same budget, and work
   it through on one concrete case from the evidence (`existing -> x, this -> y`). No such case -> drop it.
 - Ideas from outside the field, a change of what is optimised, of where information is kept, or of when a decision is taken

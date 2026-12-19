@@ -177,3 +177,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-19 19:30 kit 71cd116 -> 5399cae (7275e97: slim probe briefs, executor_probe.md; Gemini slot left off): PROCESS.md, prompts, scripts copied.
 - 2026-12-19 20:32 kit 5399cae -> 711ef92 (33eca18 form errors all at once, issue 5998; e05299d plan guards; agy slot left off): PROCESS.md, prompts, scripts, templates copied (template_resume.py left out: template session only); CLAUDE.md hunks applied.
 - 2026-12-19 21:28 kit 711ef92 -> d4e7f63 (template-session rules and one kit test only; no file of this project changes).
+- 2026-12-19 22:30 kit d4e7f63 -> 289dcb5 (c02d407 three idea angles, 'not measured' branch, Preflight line; 6ae8cc8 watch.py old failures; 2b14d1a angles rotate): PROCESS.md, prompts, scripts, templates copied; .gitignore line added. Gemini: agy is not installed on this machine, so cycles run with two authors.

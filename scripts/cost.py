@@ -149,20 +149,38 @@ def session_dirs(root: Path) -> list[Path]:
     return [base / re.sub(r"[^A-Za-z0-9]", "-", c) for c in sorted(cwds)]
 
 
+def kit_call(text: str) -> bool:
+    """True when a transcript's first user message is a kit call's ("Read ...PROMPT.md and follow it")."""
+    for ln in text.splitlines():
+        if '"user"' in ln:
+            try:
+                x = json.loads(ln)
+                c = x["message"]["content"] if x.get("type") == "user" else None
+            except (ValueError, KeyError, TypeError):
+                continue
+            if c is not None:
+                c = c if isinstance(c, str) else " ".join(str(b.get("text", "")) for b in c if isinstance(b, dict))
+                return bool(re.match(r"\s*Read \S*PROMPT\.md and follow it", c))
+    return False
+
+
 def pi_spend(root: Path, cut: float, skip: set = frozenset()) -> float:
     """$ of the interactive (PI) sessions' own messages after cut; each message id counted once. `claude -p` calls
     started at the root write their transcripts into the same folder: the sessions in skip (ids from the receipts)
-    are left out, as receipts count them (12-14: rloop's "PI" was 42% executor calls counted twice)."""
+    are left out, as receipts count them (12-14: rloop's "PI" was 42% executor calls counted twice); so is a kit call that
+    still runs, whose receipt holds no session id yet (12-19: running Sonnet executors read as a PI that mixed models)."""
     seen, usd = set(), 0.0
     for d in session_dirs(root):
         for f in glob.glob(str(d / "**" / "*.jsonl"), recursive=True):
             try:
                 if os.path.getmtime(f) < cut:
                     continue
-                lines = open(f, encoding="utf-8", errors="replace").read().splitlines()
+                text = open(f, encoding="utf-8", errors="replace").read()
             except OSError:
                 continue
-            for ln in lines:
+            if kit_call(text):
+                continue
+            for ln in text.splitlines():
                 if '"usage"' not in ln:
                     continue
                 try:

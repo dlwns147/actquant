@@ -3,6 +3,7 @@
 # --- machine state (pids and probes of the machine that wrote them) ---
 process/calls_running.txt
 process/watch_reported.txt
+process/ended_seen.json
 process/calls_ended.txt
 process/last_wake.txt
 process/helpers.txt

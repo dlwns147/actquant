@@ -539,6 +539,9 @@ What the project does next on a goal is one plan that the PI and Codex each writ
   sets or changes a direction, criticises a setup or method, or asks a question whose answer would change the next steps; work in
   flight would be stopped, replaced or reordered at discretion. Not for a stop the brief's `Stop if:` fixed, a failure, a
   retry, a cleanup, a gate verdict applied as written, or a step the plan already names. Never re-plan because an event ended.
+- **A run that could not measure is repaired, not re-planned**: a failed setup or qualification check, a cap, a missing input or a too wide interval follows the
+  step's branch `not measured (...) -> S<k>` (plan.py asks for it on every probe, first_test and idea step): the repair or the cheaper fallback starts in the same wake on
+  that reading, once per step; the second such end of one step is a `replan`. A result whose next step the plan names starts that step at once, with no consult or new plan.
 - **One plan for a run of messages**: the user's words are recorded, and work they contradict is stopped, at once; the new plan
   waits until they have stopped writing. `plan` refuses a second plan of a goal within an hour while the last recorded words are under
   10 minutes old: go on with other work and call it once, then, with all their words.
@@ -751,8 +754,9 @@ final score decides. **The PI picks nothing here.**
   | Step | Who (blind to the PI) | Result |
   |---|---|---|
   | evidence: goal, strongest existing method, deficit, 12 raw cases, failed attempts, papers | Sonnet; sol medium checks every number | `evidence.md` |
-  | two causes, then two remedies in the same thread | Opus and astra, each alone, same files, reading the records themselves (optional 3rd blind seat: Gemini via `agy` / `gm` in 1 call using `prompts/idea_author_onecall.md` when `kit.json` sets `"gemini": {"enabled": true, "model": "Gemini Neon", "daily_cap": 2, "round2": false}`, skipped on `-2` unless `round2` is set, silently skipped when capped) | `claude.md`, `codex.md` (`gemini.md`) |
-  | selection: excludes only `unchanged`, `repeat`, `infeasible`; one remedy of each author; writes the trial | sol medium, authors unnamed | `select.md`, `trial.md` |
+  | two causes, then two remedies, **each author on its own angle** (`angle.md`, from prompts/idea_angles.md) | astra, Opus and Gemini (one `agy` call, no second round). Three angles: the same decision, taken better; another design; from outside the field. They move one author on with every cycle of the project and every fourth cycle has none; `idea.py` sets it (`angles.json`), the PI does not. Each alone, reading the records itself. Gemini capped, not logged in or off (`"gemini": {"enabled": false}` in kit.json) -> Opus's second remedy takes its angle when that is known at the start, else the cycle goes on with two authors | `codex.md`, `claude.md`, `gemini.md` |
+  | selection: excludes only `unchanged`, `repeat`, `infeasible`; one remedy of every author, so up to three; one is left out only by the budget's arithmetic; writes the trial | sol medium, authors unnamed | `select.md`, `trial.md` |
+- **`Needs the user:`** in an author's answer (a sound idea outside the charter's scope): the PI passes it to the user as written, with the goal's next report, and goes on; the charter changes only on the user's word.
 - **The trial**: `python3 scripts/idea.py brief <id> experiments/<E>/calls/exec_pN.PROMPT.md <operations.md>` puts the fixed text, your operations (code to start from, paths, GPUs, site notes) and the
   probe executor prompt (`prompts/executor_probe.md`, fallback `prompts/executor.md`) together; then `ex`. Its Result reading is a sol reading; which remedy advances is the rule in the brief, not an opinion.
 - **After it**: the reading names the winner by the brief's rule.
@@ -1279,6 +1283,12 @@ tests, exploratory probes).
   step of the deployed or reference path vs the harness, every difference named), that the reference against itself
   gives zero, that a no-op arm gives about zero, that the signal is above twice its standard error, and the grid's
   wall clock; a failed check ends the call there (prompts/executor.md "Probe call").
+- **Preflight.** Before anything large is built, launched or prepared, one unit goes through the whole path to the final number, in the environment and on the kind of
+  machine the run will use (<= 10 min). The brief says so: `Preflight: first stage — <the one unit, where, what it must show>` or `Preflight: ran <file> — <same machine,
+  environment and path>` (`ex` checks it). It covers: the software can run the model and setting there (driver, kernels, precision); the teacher, reference and inputs are the
+  named ones (path, hash, precision); load and memory on the machine allow the run; the projected cost fits the cap; and every `Stop if:` belongs to this
+  question: a condition of deployment never stops a scientific score, and one that recorded numbers already fail is settled before launch.
+- A call that holds two independent jobs (a scoring path, a set of plans) is split into parallel calls from the start.
 - The executor builds it on the family harness, screens every arm first and keeps what later probes reuse
   (prompts/executor.md "Probe call").
 - It writes `results/probes/pN.md` (no file = the probe failed); its Result reading comes before the result moves

@@ -9,7 +9,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
 - Running: E-0168 p4 (gs15, 6 GPUs + 2 and 5 when their other user leaves, about 16 GPU-h, launched 20:53, scores expected 23:30-24:00): scoring of five locked 7 MB plans on 930 MATH + 546 Zebra unused items x 2 seeds + RULER-hard (why: does A1 (Claude, bounds state growth, 14 heads off DB7) or B1 (Codex, whole-plan replay, 2 heads) beat DB7 and GGA+PW). Path equals the reference; no accuracy read before all arms are complete.
 - Retired 12-19: K4 kept response (DEC-1219-ah); first-power width price (DEC-1219-ai: slow fall = width-free fp8 queue floor + saturation at 2-3 bits).
-- Reply owed: none.
+- Reply owed: none (asked the user: may codec change enter the scope?).
 - Next: Codex reading of the trial; the brief's winner rule -> `idea_advance` (novelty), or `idea_again` once. KV: no test ready.
 - Done today: E-0156: STEP+PW and PACE-4/8 lose 7-20 points to the DP; fp32 state better only at 7 MB (+31 / +67). E-0157 / 0158: norm drift in 5 heads from scale feedback, harm not shown. E-0159: seven plans at one peak. E-0161 / 0163 / 0164: engine equals the reference after RC=0 but one boundary code; 3.1-5.2k tok/s. E-0162: seven arms fit 41-62 GPU-h on unused items.
 - Closed 12-19: lup1, fpt1, ops1, tbr1 (known); E-0144 p2, E-0154 unresolved. 21 plans confirm only >= 0.91.

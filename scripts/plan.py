@@ -46,6 +46,7 @@ INDEX = (("process/frontier.md", "process/findings.md", "process/observations.md
 SHOWN = 120
 # PROCESS.md "Portfolio", theory stop; plans made before this keep their steps
 THEORY_SINCE = float(os.environ.get("KIT_THEORY_SINCE", 1797625800))       # 2026-12-19 05:30 KST
+ROUTE_SINCE = float(os.environ.get("KIT_ROUTE_SINCE", 1797687000))        # 2026-12-19 22:30 KST: where an unmeasured end goes
 THEORY_MAX = 3
 SETTLE = int(os.environ.get("KIT_SETTLE", 600))           # seconds the user's last words rest before a goal is planned again
 
@@ -260,7 +261,8 @@ def changed(prev: Path, goal: str) -> set:
     return out
 
 
-def validate(p, who: str) -> dict:
+def validate(p, who: str, fresh: bool = False) -> dict:
+    """The form of a plan. fresh: a plan written after ROUTE_SINCE, which also says where an unmeasured end goes."""
     if not isinstance(p, dict):
         die(f"{who} has no ```plan block")
     steps = p.get("steps")
@@ -275,6 +277,10 @@ def validate(p, who: str) -> dict:
         br = s.get("branches") or []
         if len(br) < 2:
             die(f"{who} {s['id']}: at least two outcomes, each '<outcome> -> <step> | replan | stop'")
+        if fresh and s["kind"] in ("probe", "first_test", "idea") and not any(re.match(r"\W*not measured\b", str(b), re.I) and
+                                                                      re.search(r"(?:->|→)\W*S\d+", str(b)) for b in br):
+            die(f"{who} {s['id']}: add the branch 'not measured (<a failed check, the cap, a missing input, too imprecise>): <the repair or the "
+                "cheaper fallback> -> S<k>': such an end is repaired inside the plan (once), it is no reason for a new plan")
         for b in br:
             # words around the target are fine ("-> record it and replan", 261219-0250); none, or two different ones, is not
             t = set(re.findall(r"(?<![A-Za-z0-9])(S\d+|replan|stop)(?![A-Za-z0-9])", re.split(r"->|→", str(b))[-1])) \
@@ -290,7 +296,7 @@ def validate(p, who: str) -> dict:
 def plan_of(f: Path, who: str) -> dict:
     if not f.is_file() or not f.stat().st_size:
         die(f"{who}: {f} is missing or empty")
-    return validate(block(f.read_text(errors="replace"), "plan"), who)
+    return validate(block(f.read_text(errors="replace"), "plan"), who, f.stat().st_mtime >= ROUTE_SINCE)
 
 
 def in_force(d: Path) -> dict:
@@ -384,7 +390,7 @@ def new(a) -> int:
                                  + ("Idea cycle: on (a new method comes from an `idea` step; no `scout` steps)\n" if ideas_on() else "")
                                  + (f"Theory stop: {stop_text(a.goal)}\n" if stop_text(a.goal) else ""))
     shutil.copy("prompts/plan.md", d / "PROMPT.md")
-    shutil.copy(draft, PLANS / f"{pid}.pi.md")
+    shutil.copy2(draft, PLANS / f"{pid}.pi.md")
     (d / "meta.json").write_text(json.dumps({"goal": a.goal, "tier": tier, "why": why, "words": digest(), "made": time.time()}))
     print(pid, tier, why)
     return 0

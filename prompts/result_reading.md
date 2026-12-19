@@ -51,6 +51,8 @@ Answer, for the results together:
   leaves a mechanism to explain.
 - **plan** (when `plan.md` is here): which branch of the step this result lands on, judged by the numbers and not by the
   hoped-for reading: `<plan id> S<k>: <outcome> -> <S<j> | replan | stop>`; exactly one arrow, the branch this result lands on, never the other branches; the step itself when it is not finished;
+  a run that could not answer (a failed setup or qualification check, its cap, a missing input, too imprecise) lands on the step's `not measured` branch, with the
+  repair in `next`; `replan` for that only when the same step already failed so once, or no repair fits the charter;
   `uncovered` when no branch fits, the outcome is inside its noise, or the result shows a premise of the plan is false.
   A result that serves two plans gets one `plan:` line per plan.
 - **next**: your proposal for the step that would most change the decision now: the hypothesis it tests, the design

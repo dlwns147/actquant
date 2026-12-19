@@ -17,7 +17,8 @@ no code runs; your final message is the answer. The other files are those the pl
    derivation step without a concrete case where its result changes a choice is dropped. `Theory stop:` and `Idea cycle:` in goal.md bind you too (with the cycle on: a method of ours from an `idea` step, no `scout`).
    Keep every question to the user (`ask:`) from A and B, merged; you may not answer one for the user or call it settled.
    Write the final plan: one of the two, or the parts of both that fit together. Every step keeps at least two outcomes
-   a reader can tell apart, each leading to a step, `replan` or `stop`.
+   a reader can tell apart, each leading to a step, `replan` or `stop`; `replan` only where the result changes the question or the route;
+   a probe, first_test or idea step keeps its branch `not measured (<what could fail>): <repair or fallback> -> S<k>`.
 
 When the records cannot settle it because it depends on what the user wants, set `undecided` to the one question to
 ask the user, with what each answer leads to; still write the plan you would run.

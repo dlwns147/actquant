@@ -13,6 +13,9 @@ if [ ! -s "$D/evidence.md" ]; then                   # Sonnet collects, sol chec
   py pack "$I" evidence && { [ -s "$D/evidence_draft.md" ] || cls "$A/pk_evidence" "$A/evidence_draft.md" "$A/evidence.json"; } || stop evidence
   py pack "$I" check && cxm "$A/pk_check" "$A/evidence.md" "$A/evidence.jsonl" || { rm -f "$D/evidence.md"; stop "the evidence check"; }
 fi
+RND=round1; case "$I" in *-2) RND=round2;; esac       # Gemini reachable now? else its angle goes to Opus's second remedy
+if ! gcap idea_author check 1 "$RND" >/dev/null 2>&1 || ! [ -x "$GEMINI" ] || ! timeout 20 "$GEMINI" login --status >/dev/null 2>&1; then
+  export KIT_NO_GEMINI=1; echo "no Gemini author ($RND: off, capped, not installed or not logged in)" >> "$D/gemini.skip"; fi
 [ -s "$D/claude.md" ] && [ -s "$D/codex.md" ] || { py pack "$I" author || stop packing; }
 author() { # <claude|codex> <first call> <resume>: causes, then remedies in the same thread (a fresh call when it cannot be resumed)
   local m=$1 x=$4; [ -s "$D/$m.md" ] && return 0
@@ -24,8 +27,8 @@ author() { # <claude|codex> <first call> <resume>: causes, then remedies in the 
   printf '%s\n' "The script that reads your \`\`\`remedies block refused it: $why" "Give your whole answer again with exactly that corrected." > "$D/pk_$m/fix/PROMPT.md"
   "$3" "$A/pk_$m" "$A/$m.md" "$A/$m.$x" "$A/${m}_0.$x" fix/PROMPT.md && py remedies "$I" "$m" || { rm -f "$D/$m.md"; return 1; }; }
 author claude cl clr json & P1=$!; author codex cx cxr jsonl & P2=$!
-P3=""; RND=round1; case "$I" in *-2) RND=round2;; esac
-if [ ! -s "$D/gemini.md" ] && [ -s "$D/pk_gemini/PROMPT.md" ] && gcap idea_author check 1 "$RND" >/dev/null 2>&1; then
+P3=""
+if [ ! -s "$D/gemini.md" ] && [ -s "$D/pk_gemini/PROMPT.md" ] && [ -z "${KIT_NO_GEMINI:-}" ]; then
   ( gm "$A/pk_gemini" "$A/gemini.md" "$A/gemini.json" idea_author "$RND" && py remedies "$I" gemini || rm -f "$D/gemini.md" ) & P3=$!
 fi
 wait $P1; r1=$?; wait $P2; r2=$?

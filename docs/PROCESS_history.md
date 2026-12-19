@@ -364,3 +364,12 @@ evidence the single one errs). Slot gate: 18 waits of one project at the small-c
 - The user: "the PI will choose alone again". Records of 12-18/19: joint decisions were real, but the PI set the candidate set, read the branch, added rejection rules and wrote the brief.
 - Claude and Codex designed it blind and merged it. Codex gave up ranking by the referee's forecast of gain for one slot per author; Claude gave up the PI's own candidate, the recoverability gate and three rounds.
 - The review of the code by Codex found that the PI could name the winner and rewrite an author's answer; the reading now names the winner and every answer is compared with its call record.
+
+## 12-19 evening: angles, unmeasured ends, preflight
+- Overlap of blind ideas (34 scout batches, judged by sol and Opus, work/1219-overlap): 1-2 the same, 16-17 the same object with another criterion, 16 different. In the first idea cycle all four remedies re-priced head widths.
+  With angles on the same evidence, Opus changed the codec and the storage instead; but that goal's charter fixes the codec, so both were out of its scope: hence the scope rule and `Needs the user:`. Gemini's first idea (4-7 of 10) still chose widths.
+- 45 plans of 12-19: 226 branches to replan, 146 to a step; 28 of 47 readings landed on replan, most because a run could not measure (parity, cap exceeded by 362 s, quiet host, too few windows).
+- Found late: W3 support missing in the serving software after 384 windows were prepared, a driver too old for the stack, the wrong teacher dumped, a host over its load limit, a deployment speed condition that would have ended a scientific trial.
+- "The PI mixes Sonnet into its session" (12-19, e05299d) was a counting error: executors still running had no receipt yet and counted as the PI.
+- `agy --mode plan --sandbox --disable-slash-commands` wrote files inside and outside its folder in a test; `--effort` is refused with a model alias. Both were in the kit for two hours; no project had called it.
+- Angles fixed per model for a few hours, then rotated with every fourth cycle free (user 12-19): one test on one goal could not tell a weak author from a hard angle, nor show that angles beat free writing.

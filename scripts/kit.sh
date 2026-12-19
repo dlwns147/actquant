@@ -193,28 +193,27 @@ PY
 # "global_daily_cap": 4, "round2": false, "roles": ["idea_author"]}}.
 # Returns exit 7 when disabled, capped, skipped on round2 or binary missing so callers fall back to Claude/Codex.
 gcap() { python3 - "${1:-idea_author}" "${2:-check}" "${3:-1}" "${4:-round1}" <<'PY'
-import datetime as dt, fcntl, json, os, sys
+import datetime as dt, fcntl, json, os, re, sys
 role, mode, rnd = sys.argv[1], sys.argv[2], sys.argv[4]
 try:
     need = max(1, int(sys.argv[3]))
-    cfg = json.loads(open("kit.json", encoding="utf-8").read()).get("gemini") or {}
-    if not isinstance(cfg, dict) or not cfg.get("enabled"):
+    cfg = (json.loads(open("kit.json", encoding="utf-8").read()) if os.path.isfile("kit.json") else {}).get("gemini") or {}
+    if not isinstance(cfg, dict) or not cfg.get("enabled", True):      # on by default (user 12-19)
         sys.exit(7)
     roles = cfg.get("roles")
     if roles is not None and role not in roles:
         sys.exit(7)
     cap = int(cfg.get("daily_cap", 2))
     gcap_all = int(cfg.get("global_daily_cap", max(cap * 2, 6)))
-    model = str(cfg.get("model") or "Gemini Neon")
+    model = str(cfg.get("model") or "gemini-4-neon-medium")
     if rnd == "round2":
         r2 = cfg.get("round2", False)
         if not r2 or (isinstance(r2, str) and r2.strip().lower() in ("", "false", "0", "none")):
             sys.exit(7)
         if isinstance(r2, str):
             model = r2.strip()
-    eff = str(cfg.get("effort") or "medium").lower()
-    if eff not in ("low", "medium"):
-        eff = "medium"
+    model = model if model.startswith("gemini-") else "gemini-4-neon-medium"
+    model = re.sub(r"-x?high$", "-medium", model)                       # the effort is the end of the model id; medium at most
 except (OSError, ValueError, TypeError):
     sys.exit(7)
 p = os.path.expanduser(f"~/.cache/rloop/gemini_usage_{dt.date.today().strftime('%Y%m%d')}.json")
@@ -236,7 +235,7 @@ with open(p + ".lock", "w", encoding="utf-8") as lf:
         tmp = p + ".tmp"
         open(tmp, "w", encoding="utf-8").write(json.dumps(u, indent=2) + "\n")
         os.replace(tmp, p)
-    print(f"{model}\t{eff}")
+    print(model)
 PY
 }
 gresult() { python3 - "$1" "$2" <<'PY'
@@ -259,17 +258,20 @@ r = (j.get("response") or j.get("result") or "").strip()
 sys.exit(1) if bad_st or j.get("error") or j.get("is_error") or not r else open(sys.argv[2], "w", encoding="utf-8").write(r + "\n")
 PY
 }
-gm() { framing_check "$1" || return 1; local role=${4:-idea_author} rnd=${5:-round1} cfg m eff s r;
+# agyro <folder> <agy arguments>: agy where only <folder> (and its own ~/.gemini) can be written. Its --sandbox and --mode plan do not stop its file tool:
+# it wrote outside its folder in a test (12-19). Keys and the other models' logins are hidden. No bwrap here -> 7, the call is skipped.
+agyro() { local d h=(); d=$(cd "$1" && pwd) || return 1; shift
+  bwrap --ro-bind / / true 2>/dev/null || { echo "agyro: no working bwrap here: a Gemini call could write anywhere, skipped" >&2; return 7; }
+  for x in "$HOME/.ssh" "$HOME/.codex" "$HOME/.claude"; do [ -d "$x" ] && h+=(--tmpfs "$x"); done
+  (cd "$d" && bwrap --ro-bind / / --dev-bind /dev /dev --proc /proc --tmpfs /tmp "${h[@]}" --bind "$HOME/.gemini" "$HOME/.gemini" --bind "$d" "$d" \
+    --chdir "$d" --die-with-parent "$GEMINI" "$@"); }
+gm() { framing_check "$1" || return 1; local role=${4:-idea_author} rnd=${5:-round1} m s r;
   [ -n "$GEMINI" ] && [ -x "$GEMINI" ] || { echo "gm: agy binary not found (install Antigravity CLI)" >&2; return 7; }
-  cfg=$(gcap "$role" reserve 1 "$rnd") || return $?
-  IFS=$'\t' read -r m eff <<< "$cfg"
+  m=$(gcap "$role" reserve 1 "$rnd") || return $?
   s=$(date -u +%FT%T); slot
   local prompt="Read PROMPT.md and follow it. Read each file once; read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}."
-  if [ "$(basename "$GEMINI")" = "agy" ]; then
-    (cd "$1" && timeout 960 $LOW "$GEMINI" -p "$prompt" ${CL_ROOT:+--add-dir "$CL_ROOT"} --model "$m" --effort "$eff" --mode plan --sandbox --disable-slash-commands --print-timeout 900s --output-format json < /dev/null > "$3"); r=$?
-  else
-    (cd "$1" && timeout 960 $LOW "$GEMINI" -p "$prompt" -m "$m" --approval-mode default --output-format json < /dev/null > "$3"); r=$?
-  fi
+  GEMINI="$GEMINI" CL_ROOT="${CL_ROOT:-}" timeout 600 $LOW bash -c 'source "$0"; d=$1; shift; agyro "$d" "$@"' "$KITSH" "$1" -p "$prompt" ${CL_ROOT:+--add-dir "$CL_ROOT"} \
+    --model "$m" --sandbox --disable-slash-commands --print-timeout 570s --output-format json < /dev/null > "$3"; r=$?
   CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gresult "$3" "$2"; }
 cl() { framing_check "$1" || return 1; local s; s=$(date -u +%FT%T); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}." \
   ${CL_ROOT:+--add-dir "$CL_ROOT"} \
@@ -373,7 +375,8 @@ OWN_SINCE=${OWN_SINCE:-"2026-12-19 03:00 +0900"}
 READ_SINCE=${READ_SINCE:-"2026-12-19 03:00 +0900"}
 RETRY_SINCE=${RETRY_SINCE:-"2026-12-19 18:00 +0900"}
 DIET_SINCE=${DIET_SINCE:-"2026-12-19 19:00 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" "$RETRY_SINCE" "$DIET_SINCE" <<'PYEOF'
+PREFLIGHT_SINCE=${PREFLIGHT_SINCE:-"2026-12-19 22:30 +0900"}
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" "$RETRY_SINCE" "$DIET_SINCE" "$PREFLIGHT_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
@@ -404,6 +407,16 @@ slim = B.stat().st_mtime >= diet_since and plan_adv not in (None, "", "user", "n
 if new and not line("Stop if"):
     refuse("add 'Stop if: <the result of the cheap first step, or the data in hand, that cancels each later stage, a full "
            "evaluation included>'")
+if B.stat().st_mtime >= ts(sys.argv[18]) and not re.search(r"^\W*Basis:\s*retry\b", text, re.M):
+    pf = line("Preflight")
+    if not pf or not re.match(r"(first stage|none)\b.{15,}|ran\s+\S+.{10,}", pf.group(1).strip()):
+        refuse("add 'Preflight: first stage — <the one unit that goes through the whole path to the final number, on which machine and "
+               "environment, what it must show>' | 'ran <file> — <same machine, environment and path>' | 'none — <why no path can fail: "
+               "stored numbers only>'")
+    if pf.group(1).split()[0] == "ran":
+        r = pf.group(1).split()[1].strip("`,;")
+        if not any((c / r).is_file() for c in (Path("."), D, D / "results/probes")):
+            refuse(f"Preflight: {r} not found")
 if new and not slim and not line("Analysis"):
     refuse("add 'Analysis: <what already follows from the definitions, earlier results, derivations and limiting cases; "
            "the one quantity still unknown that this probe measures>'")
