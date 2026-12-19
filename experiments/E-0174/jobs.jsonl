@@ -1,2 +1,3 @@
 {"run_id": "E-0174-p2-fork", "launched": "2026-12-20T08:14:58+09:00", "where": "slurm", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0174/results/logs/E-0174-p2-fork.log", "cmd": "bash /SSD/actquant_rloop/E-0174/code/p2.sh", "code_rev": "e033b1195c199eb9", "status": "running", "host": "gsai-login-2", "eta": "2026-12-20T13:14:58+09:00"}
 {"run_id": "E-0174-p2-fork", "event": "submitted", "job_id": "1845421"}
+{"run_id": "E-0174-p2-fork", "event": "eta", "eta": "unknown (Slurm RTXPro6000 queue, state PENDING/Priority at 08:30; run itself ~0.5 GPU-h)", "why": "no start estimate from squeue --start"}

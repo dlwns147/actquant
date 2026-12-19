@@ -397,6 +397,10 @@ def _pt(dev):
     return _PT[dev]
 
 
+if os.environ.get('E171_PT') == '1' and torch.cuda.is_available():
+    _pt(torch.device('cuda', torch.cuda.current_device()))      # allocated before any CUDA-graph capture
+
+
 # E-0171: Markstein sites per bit class and dither mode: {class: {dm: mask}} (json, env E171_DX); mask bit 1 = x / rr, 2 = y0 / c0, 4 = y0 / c (see _enc); only masks verified bit-equal are set by the launcher
 DXC = {int(c): {int(m): int(v) for m, v in d.items()} for c, d in json.loads(os.environ.get('E171_DX', '{}')).items()}
 

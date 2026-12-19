@@ -1,4 +1,5 @@
-source /SSD/actquant_rloop/E-0171/code/env171e.sh
+export ENGDIR=${ENGDIR:-eng}
+source /SSD/actquant_rloop/E-0171/code/env171x.sh
 [ "$E171_OPT" = 1 ] && source /SSD/actquant_rloop/E-0171/code/dx_env.sh
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
 cd /SSD/actquant_rloop/E-0171/out

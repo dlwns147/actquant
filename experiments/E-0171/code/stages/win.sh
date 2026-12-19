@@ -1,7 +1,7 @@
 # win.sh NAME DM ENGDIR OPT [WINDOW=300] : engine window (as E-0170 tp_*.sh) on GPU 0, fixed items tp_mix512 first 256
 export ENGDIR=$3
 source /SSD/actquant_rloop/E-0171/code/env171x.sh
-[ "$4" = 1 ] && source /SSD/actquant_rloop/E-0171/code/dx_env.sh
+[ "$4" = 1 ] && source /SSD/actquant_rloop/E-0171/code/dx_env.sh; [ "$6" = pt ] && export E171_PT=1
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} E98T_MARGIN=4 E126_S=1 E126_AUTO=$X159/auto159.json:auto_max E168_PLAN=/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt
 cd /SSD/actquant_rloop/E-0171/out
 export E93_MF=256 E170_DM=$2 E126_BP=0 E169_CHUNK=128 E170_SEEDBASE=169000
