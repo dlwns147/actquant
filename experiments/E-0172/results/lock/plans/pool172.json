@@ -1,0 +1,257 @@
+{
+ "DB7": {
+  "file": "plans/DB7.pt",
+  "sha256": "4a5692fb71689d8a24343a73d4c53096a42dfbddc94244feefdc58d9f1563a64",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 1.868070085594301,
+  "hist": {
+   "2": 491,
+   "3": 69,
+   "4": 113,
+   "6": 76,
+   "8": 19
+  },
+  "diff_heads_vs_DB7": 0,
+  "origin": "E-0169 p4 PLANS"
+ },
+ "HX1017": {
+  "file": "plans/HX1017.pt",
+  "sha256": "5ed2465dedcbe319e35a81a7a747e8bc8fb45dfc266f3cbdad92e79160e2991d",
+  "bytes": 6997856,
+  "dbytes": -512,
+  "eq8": 5.384553256697512,
+  "hist": {
+   "2": 421,
+   "3": 163,
+   "4": 98,
+   "6": 68,
+   "8": 18
+  },
+  "diff_heads_vs_DB7": 229,
+  "origin": "E-0169 p4 PLANS"
+ },
+ "G7": {
+  "file": "plans/G7.pt",
+  "sha256": "ec138cc540de93c081483dc0433a00179645380efc23a0d59a85eddab9fffe02",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 12.625000920593152,
+  "hist": {
+   "2": 659,
+   "4": 49,
+   "6": 28,
+   "16": 32
+  },
+  "diff_heads_vs_DB7": 260,
+  "origin": "E-0169 p4 PLANS"
+ },
+ "a": {
+  "file": "plans/a.pt",
+  "sha256": "deb606146f5cc55733ef7aa24cc7f2ee21ef8373cbc377f495e781984d36eb7c",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 5.747409057177148,
+  "hist": {
+   "2": 491,
+   "3": 71,
+   "4": 110,
+   "6": 77,
+   "8": 19
+  },
+  "diff_heads_vs_DB7": 36,
+  "origin": "E-0169 p4 PLANS"
+ },
+ "b": {
+  "file": "plans/b.pt",
+  "sha256": "8aa546f91e50c9242d54c8e7e445e9a3ce71646c7aacd25990776018b4ed3264",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 4.225929328213672,
+  "hist": {
+   "2": 491,
+   "3": 81,
+   "4": 96,
+   "6": 80,
+   "8": 20
+  },
+  "diff_heads_vs_DB7": 74,
+  "origin": "E-0169 p4 PLANS"
+ },
+ "c": {
+  "file": "plans/c.pt",
+  "sha256": "7708b7eea09e2c685c508ef1f42607f28050a281eae458ad3efcdec44d6c5a94",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 6.790756396645348,
+  "hist": {
+   "2": 427,
+   "3": 149,
+   "4": 107,
+   "6": 68,
+   "8": 17
+  },
+  "diff_heads_vs_DB7": 245,
+  "origin": "E-0169 p4 PLANS"
+ },
+ "d": {
+  "file": "plans/d.pt",
+  "sha256": "1678a59891008874f3fe64f25bb961917ec555c9cfa2c5cca6b4d2458a49363a",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 12.501255961407919,
+  "hist": {
+   "2": 427,
+   "3": 163,
+   "4": 89,
+   "6": 69,
+   "8": 20
+  },
+  "diff_heads_vs_DB7": 249,
+  "origin": "E-0169 p4 PLANS"
+ },
+ "RS": {
+  "file": "plans/RS.pt",
+  "sha256": "f7c0232ea460097dd61878a1c0bcf4bbdc7872230e83ae4c7764c85a87a955eb",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 1.8689469589154195,
+  "hist": {
+   "2": 491,
+   "3": 69,
+   "4": 114,
+   "6": 74,
+   "8": 20
+  },
+  "diff_heads_vs_DB7": 2,
+  "origin": "E-0169 p4 PLANS"
+ },
+ "SHAM": {
+  "file": "plans/SHAM.pt",
+  "sha256": "888b8a033ccf2b0bc17be79a9c78a8fe33d9f4526319178a7ce35ce728754bab",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 1.911314367569153,
+  "hist": {
+   "2": 483,
+   "3": 76,
+   "4": 116,
+   "6": 75,
+   "8": 18
+  },
+  "diff_heads_vs_DB7": 15,
+  "origin": "E-0169 p4 PLANS"
+ },
+ "R1": {
+  "file": "plans/R1.pt",
+  "sha256": "cd255b6aa7a0f03ce59b111768c0c2df906036b5316ab38a9870eda12ba70ea6",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 2.0435221479082424,
+  "hist": {
+   "2": 467,
+   "3": 108,
+   "4": 101,
+   "6": 70,
+   "8": 22
+  },
+  "diff_heads_vs_DB7": 65,
+  "origin": "new, seed 172"
+ },
+ "R2": {
+  "file": "plans/R2.pt",
+  "sha256": "38c4fcc8d387bcd7ba8a7d48d2d49913be253176062116a693cd4064c743d962",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 2.2585843107332924,
+  "hist": {
+   "2": 443,
+   "3": 135,
+   "4": 100,
+   "6": 72,
+   "8": 18
+  },
+  "diff_heads_vs_DB7": 108,
+  "origin": "new, seed 172"
+ },
+ "R3": {
+  "file": "plans/R3.pt",
+  "sha256": "d9b5a24577a239fab3e10c633b07959ff1c19d7d802a09b4578fb5ac8d7475de",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 2.842445380419329,
+  "hist": {
+   "2": 419,
+   "3": 176,
+   "4": 84,
+   "6": 69,
+   "8": 20
+  },
+  "diff_heads_vs_DB7": 218,
+  "origin": "new, seed 172"
+ },
+ "R4": {
+  "file": "plans/R4.pt",
+  "sha256": "a4a003bdb9db175fa621301fa4babc829fb8e0287f4c2ed9ffcb67f1c73c4ea4",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 3.334216675369285,
+  "hist": {
+   "2": 379,
+   "3": 227,
+   "4": 77,
+   "6": 68,
+   "8": 17
+  },
+  "diff_heads_vs_DB7": 296,
+  "origin": "new, seed 172"
+ },
+ "R5": {
+  "file": "plans/R5.pt",
+  "sha256": "cef858d41b522343bdb3a1493db6cc87be2c73962d36d85310019fc998c87268",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 6.314848482366081,
+  "hist": {
+   "2": 403,
+   "3": 176,
+   "4": 106,
+   "6": 70,
+   "8": 13
+  },
+  "diff_heads_vs_DB7": 263,
+  "origin": "new, seed 172"
+ },
+ "R6": {
+  "file": "plans/R6.pt",
+  "sha256": "62bd9f048823afa6e21f4bf1bbd5efb6f70a89ebbf269ec3e0e5d249ff9a5104",
+  "bytes": 6998368,
+  "dbytes": 0,
+  "eq8": 7.522383108497565,
+  "hist": {
+   "2": 387,
+   "3": 190,
+   "4": 115,
+   "6": 62,
+   "8": 14
+  },
+  "diff_heads_vs_DB7": 304,
+  "origin": "new, seed 172"
+ },
+ "R7": {
+  "file": "plans/R7.pt",
+  "sha256": "6264ac103388f6dcd2f68c337fe52e397aa3baf2b27b2ce17bf488633b84ece2",
+  "bytes": 6997856,
+  "dbytes": -512,
+  "eq8": 38.403341186226136,
+  "hist": {
+   "2": 365,
+   "3": 216,
+   "4": 122,
+   "6": 45,
+   "8": 20
+  },
+  "diff_heads_vs_DB7": 408,
+  "origin": "new, seed 172"
+ }
+}

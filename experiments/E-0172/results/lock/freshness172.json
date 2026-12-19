@@ -1,0 +1,43 @@
+{
+ "n": {
+  "math": 441,
+  "zebra": 546,
+  "calib": 512
+ },
+ "files_read": 98,
+ "prior_counts": {
+  "user_texts": 5430,
+  "ids": 6559,
+  "used_ids": 7138
+ },
+ "math": {
+  "id_in_used": [],
+  "id_in_prior_files": [],
+  "text_in_prior": [],
+  "dup_ids": 0,
+  "dup_text": 0,
+  "in_E0169_manifest": 0,
+  "in_sets162_listing_info_only": 0
+ },
+ "zebra": {
+  "id_in_used": [],
+  "id_in_prior_files": [],
+  "prompt_text_in_prior": [],
+  "puzzle_in_public": 0,
+  "puzzle_text_in_prior": 0,
+  "dup_ids": 0,
+  "dup_puzzles": 0,
+  "in_E0169_manifest": 0,
+  "same_prompt_as_E0169": 0
+ },
+ "calib": {
+  "id_in_used": [],
+  "src_row_in_E0169_prompts512": 0,
+  "text_in_prior": [],
+  "text_in_new_manifests": 0,
+  "dup_ids": 0,
+  "dup_text": 0
+ },
+ "ok_checks": {},
+ "all_fresh": true
+}

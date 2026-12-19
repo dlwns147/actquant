@@ -1,0 +1,109 @@
+{
+ "name": "E-0172 p1 empty-history exit-rate selector (E-0169 p2 control rule) on the 16-plan pool, frozen before any selector row",
+ "plans": {
+  "DB7": {
+   "sha256": "4a5692fb71689d8a24343a73d4c53096a42dfbddc94244feefdc58d9f1563a64",
+   "bytes": 6998368,
+   "eq8": 1.868070085594301
+  },
+  "HX1017": {
+   "sha256": "5ed2465dedcbe319e35a81a7a747e8bc8fb45dfc266f3cbdad92e79160e2991d",
+   "bytes": 6997856,
+   "eq8": 5.384553256697512
+  },
+  "G7": {
+   "sha256": "ec138cc540de93c081483dc0433a00179645380efc23a0d59a85eddab9fffe02",
+   "bytes": 6998368,
+   "eq8": 12.625000920593152
+  },
+  "a": {
+   "sha256": "deb606146f5cc55733ef7aa24cc7f2ee21ef8373cbc377f495e781984d36eb7c",
+   "bytes": 6998368,
+   "eq8": 5.747409057177148
+  },
+  "b": {
+   "sha256": "8aa546f91e50c9242d54c8e7e445e9a3ce71646c7aacd25990776018b4ed3264",
+   "bytes": 6998368,
+   "eq8": 4.225929328213672
+  },
+  "c": {
+   "sha256": "7708b7eea09e2c685c508ef1f42607f28050a281eae458ad3efcdec44d6c5a94",
+   "bytes": 6998368,
+   "eq8": 6.790756396645348
+  },
+  "d": {
+   "sha256": "1678a59891008874f3fe64f25bb961917ec555c9cfa2c5cca6b4d2458a49363a",
+   "bytes": 6998368,
+   "eq8": 12.501255961407919
+  },
+  "RS": {
+   "sha256": "f7c0232ea460097dd61878a1c0bcf4bbdc7872230e83ae4c7764c85a87a955eb",
+   "bytes": 6998368,
+   "eq8": 1.8689469589154195
+  },
+  "SHAM": {
+   "sha256": "888b8a033ccf2b0bc17be79a9c78a8fe33d9f4526319178a7ce35ce728754bab",
+   "bytes": 6998368,
+   "eq8": 1.911314367569153
+  },
+  "R1": {
+   "sha256": "cd255b6aa7a0f03ce59b111768c0c2df906036b5316ab38a9870eda12ba70ea6",
+   "bytes": 6998368,
+   "eq8": 2.0435221479082424
+  },
+  "R2": {
+   "sha256": "38c4fcc8d387bcd7ba8a7d48d2d49913be253176062116a693cd4064c743d962",
+   "bytes": 6998368,
+   "eq8": 2.2585843107332924
+  },
+  "R3": {
+   "sha256": "d9b5a24577a239fab3e10c633b07959ff1c19d7d802a09b4578fb5ac8d7475de",
+   "bytes": 6998368,
+   "eq8": 2.842445380419329
+  },
+  "R4": {
+   "sha256": "a4a003bdb9db175fa621301fa4babc829fb8e0287f4c2ed9ffcb67f1c73c4ea4",
+   "bytes": 6998368,
+   "eq8": 3.334216675369285
+  },
+  "R5": {
+   "sha256": "cef858d41b522343bdb3a1493db6cc87be2c73962d36d85310019fc998c87268",
+   "bytes": 6998368,
+   "eq8": 6.314848482366081
+  },
+  "R6": {
+   "sha256": "62bd9f048823afa6e21f4bf1bbd5efb6f70a89ebbf269ec3e0e5d249ff9a5104",
+   "bytes": 6998368,
+   "eq8": 7.522383108497565
+  },
+  "R7": {
+   "sha256": "6264ac103388f6dcd2f68c337fe52e397aa3baf2b27b2ce17bf488633b84ece2",
+   "bytes": 6997856,
+   "eq8": 38.403341186226136
+  }
+ },
+ "prompts": "512 DeepScaleR-Preview problems, E-0172/p1cal/prompts512_172.json sha256 08357fd6491355e2cd984b418c3de256f8491f16581182a02142fbf63af16f2b",
+ "items": {
+  "short": "e44a7f5b7dd29ba1be70a274c4e79f870ad68816820a38d6435f405d641fccf4",
+  "long": "c93838d772544c768fdd6c160115de7d8185c9f14b64e8d173360993b1c5d574"
+ },
+ "seeds": "engine seeds 172001 + prompt idx and 172002 + prompt idx, same for every plan",
+ "statistic": "per plan: prompt-mean over the 512 prompts of the fraction of the 2 seeds whose continuation (original prompt, cap 16384, T 1.0 top_p 0.95 top_k 20, engine prod sampler, E-0168 reference-codec engine, K3 g128, MF 512) did not emit </think>",
+ "selection": "minimum statistic; order (statistic, Eq. 8, name). separable iff runner-up minus best >= 2 x paired SE (prompt-clustered). If not separable: pick = lowest Eq. 8 within T = {p: stat_p - stat_best < 2 x paired SE(p,best)}, flagged unseparated (tie rule frozen: lower Eq. 8)",
+ "paths": "prompts of at most 128 tokens: whole-prompt path (serve169.sh/run169sel.py); longer: 128-token chunk path (serve169c.sh/run169selc.py, E126_BP=0 E169_CHUNK=128), as E-0169 p2",
+ "code": {
+  "select172.py": "a21bd269a03ea72282a3c270fca6ff0058911142b3a482703e42cbdd0f53c06a",
+  "run169sel.py": "fd93913d3a02df065db5a787139b51cb8f70fa14a93c3033f1524ee4c82422ca",
+  "run169selc.py": "2b8a474c4343840dee1f7bf29b2e71e3a642c4a070409b1b1ba1cf36cdc6ba6d",
+  "serve169.sh": "8f4b5f594f5b4f4b45446880af4c1c389855d29ec560cf96761cca573c58e5ad",
+  "serve169c.sh": "6d886fa3a140bf5074525c32f4d607b590d7eebea31fa63ea872f49c124f05c5",
+  "queue169.sh": "84cbe79888dc640615cba6ecdf88bba999e8577cbd8803b1a78cec4472c0e27e",
+  "queue169c.sh": "f535b3589628e9ea1ba02bd11fa1079352b0a9473ba1ab05d146dd944a02602f",
+  "mkitems172.py": "9f5e66a31e98493268dd722644660f947c9b4e7172eaec4ad2c9bdef7ebae1a9",
+  "mkqueues172.py": "b0cda79f6d1ce17a760b85c15b451b31ed1b91be1e5cc66aa8b2cecf7014cd94"
+ },
+ "queues": {
+  "queue_ctl_short.txt": "90e22a74f6b6f13182e69ca0677f5423fc5c6a01e96997a65c8fc97c6f60fafb",
+  "queue_ctl_long.txt": "4b91c45f56e1a49f7c291a592dc9c809d1f7693804c39db4cb6d920b9565be63"
+ }
+}

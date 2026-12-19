@@ -1,0 +1,16 @@
+pf_DB7 /SSD/actquant_rloop/E-0172/plans/DB7.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_HX1017 /SSD/actquant_rloop/E-0172/plans/HX1017.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_G7 /SSD/actquant_rloop/E-0172/plans/G7.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_a /SSD/actquant_rloop/E-0172/plans/a.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_b /SSD/actquant_rloop/E-0172/plans/b.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_c /SSD/actquant_rloop/E-0172/plans/c.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_d /SSD/actquant_rloop/E-0172/plans/d.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_RS /SSD/actquant_rloop/E-0172/plans/RS.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_SHAM /SSD/actquant_rloop/E-0172/plans/SHAM.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_R1 /SSD/actquant_rloop/E-0172/plans/R1.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_R2 /SSD/actquant_rloop/E-0172/plans/R2.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_R3 /SSD/actquant_rloop/E-0172/plans/R3.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_R4 /SSD/actquant_rloop/E-0172/plans/R4.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_R5 /SSD/actquant_rloop/E-0172/plans/R5.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_R6 /SSD/actquant_rloop/E-0172/plans/R6.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf
+pf_R7 /SSD/actquant_rloop/E-0172/plans/R7.pt 172001 /SSD/actquant_rloop/E-0172/items/pf_one.json /SSD/actquant_rloop/E-0172/out_pf

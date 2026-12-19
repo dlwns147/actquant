@@ -1,0 +1,3074 @@
+[
+{
+"id": "ds172|8370",
+"idx": 0,
+"user": "The eccentricity of the hyperbola defined by the equation $\\frac {x^{2}}{a^{2}} - \\frac {y^{2}}{b^{2}} = 1$ given that a line with a slope of -1 passes through its right vertex A and intersects the two asymptotes of the hyperbola at points B and C, and if $\\overrightarrow {AB}= \\frac {1}{2} \\overrightarrow {BC}$, determine the eccentricity of this hyperbola.",
+"src_row": 8370
+},
+{
+"id": "ds172|3230",
+"idx": 1,
+"user": "Let $S=\\{(x, y) \\mid x>0, y>0, x+y<200$, and $x, y \\in \\mathbb{Z}\\}$. Find the number of parabolas $\\mathcal{P}$ with vertex $V$ that satisfy the following conditions: - $\\mathcal{P}$ goes through both $(100,100)$ and at least one point in $S$, - $V$ has integer coordinates, and - $\\mathcal{P}$ is tangent to the line $x+y=0$ at $V$.",
+"src_row": 3230
+},
+{
+"id": "ds172|10184",
+"idx": 2,
+"user": "Observe the following set of equations:\n\n$S_{1}=1$,\n\n$S_{2}=2+3+4=9$,\n\n$S_{3}=3+4+5+6+7=25$,\n\n$S_{4}=4+5+6+7+8+9+10=49$,\n\n...\n\nBased on the equations above, guess that $S_{2n-1}=(4n-3)(an+b)$, then $a^{2}+b^{2}=$_______.",
+"src_row": 10184
+},
+{
+"id": "ds172|1292",
+"idx": 3,
+"user": "John is walking east at a speed of 3 miles per hour, while Bob is also walking east, but at a speed of 5 miles per hour.  If Bob is now 1 mile west of John, how many minutes will it take for Bob to catch up to John?",
+"src_row": 1292
+},
+{
+"id": "ds172|19372",
+"idx": 4,
+"user": "A company plans to promote the same car in two locations, A and B. It is known that the relationship between the sales profit (unit: ten thousand yuan) and the sales volume (unit: cars) in the two locations is $y_1=5.06t-0.15t^2$ and $y_2=2t$, respectively, where $t$ is the sales volume ($t\\in\\mathbb{N}$). The company plans to sell a total of 15 cars in these two locations.  \n(1) Let the sales volume in location A be $x$, try to write the function relationship between the total profit $y$ and $x$;  \n(2) Find the maximum profit the company can obtain.",
+"src_row": 19372
+},
+{
+"id": "ds172|19768",
+"idx": 5,
+"user": "The eccentricity of the ellipse given that the slope of line $l$ is $2$, and it intersects the ellipse $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$ $(a > b > 0)$ at two different points, where the projections of these two intersection points on the $x$-axis are exactly the two foci of the ellipse.",
+"src_row": 19768
+},
+{
+"id": "ds172|2488",
+"idx": 6,
+"user": "One dimension of a cube is increased by $1$, another is decreased by $1$, and the third is left unchanged. The volume of the new rectangular solid is $5$ less than that of the cube. What was the volume of the cube?",
+"src_row": 2488
+},
+{
+"id": "ds172|54",
+"idx": 7,
+"user": "On average, for every 4 sports cars sold at the local dealership, 7 sedans are sold. The dealership predicts that it will sell 28 sports cars next month. How many sedans does it expect to sell?",
+"src_row": 54
+},
+{
+"id": "ds172|29252",
+"idx": 8,
+"user": "Given that $\\alpha \\in \\left( 0, \\pi \\right)$ and $3\\cos 2\\alpha = \\sin \\left( \\frac{\\pi}{4} - \\alpha \\right)$, find the value of $\\sin 2\\alpha$.",
+"src_row": 29252
+},
+{
+"id": "ds172|1052",
+"idx": 9,
+"user": "Jim starts with a positive integer $n$ and creates a sequence of numbers. Each successive number is obtained by subtracting the largest possible integer square less than or equal to the current number until zero is reached. For example, if Jim starts with $n = 55$, then his sequence contains $5$ numbers:\n\n$\\begin{array}{ccccc} {}&{}&{}&{}&55\\\\ 55&-&7^2&=&6\\\\ 6&-&2^2&=&2\\\\ 2&-&1^2&=&1\\\\ 1&-&1^2&=&0\\\\ \\end{array}$\n\nLet $N$ be the smallest number for which Jim\u2019s sequence has $8$ numbers. What is the units digit of $N$?",
+"src_row": 1052
+},
+{
+"id": "ds172|8481",
+"idx": 10,
+"user": "Given the function $f(x)=\\cos (\\sqrt{3}x+\\varphi)$, where $\\varphi \\in (-\\pi, 0)$. If the function $g(x)=f(x)+f'(x)$ (where $f'(x)$ is the derivative of $f(x)$) is an even function, determine the value of $\\varphi$.",
+"src_row": 8481
+},
+{
+"id": "ds172|4594",
+"idx": 11,
+"user": "Gary plays the following game with a fair $n$-sided die whose faces are labeled with the positive integers between 1 and $n$, inclusive: if $n=1$, he stops; otherwise he rolls the die, and starts over with a $k$-sided die, where $k$ is the number his $n$-sided die lands on. (In particular, if he gets $k=1$, he will stop rolling the die.) If he starts out with a 6-sided die, what is the expected number of rolls he makes?",
+"src_row": 4594
+},
+{
+"id": "ds172|17543",
+"idx": 12,
+"user": "Given the function $f\\left(x\\right)=\\frac{1}{3}a{x}^{3}-\\frac{1}{2}b{x}^{2}+x$, where $a$ and $b$ are the outcomes of rolling two dice consecutively, find the probability that the function $f'\\left( x \\right)$ takes its extreme value at $x=1$.",
+"src_row": 17543
+},
+{
+"id": "ds172|27428",
+"idx": 13,
+"user": "Calculate how many numbers from 1 to 30030 are not divisible by any of the numbers between 2 and 16.",
+"src_row": 27428
+},
+{
+"id": "ds172|19363",
+"idx": 14,
+"user": "You walk for 90 minutes at a rate of 3 mph, then rest for 15 minutes, and then cycle for 45 minutes at a rate of 20 kph. Calculate the total distance traveled in 2 hours and 30 minutes.",
+"src_row": 19363
+},
+{
+"id": "ds172|30197",
+"idx": 15,
+"user": "Given the function $f(x) = ax^3 + (a-1)x^2 + 27(a-2)x + b$, its graph is symmetric about the origin. Determine the monotonicity of $f(x)$ on the interval $[-4, 5]$ and find the maximum and minimum values of $f(x)$ on this interval.",
+"src_row": 30197
+},
+{
+"id": "ds172|30083",
+"idx": 16,
+"user": "How many positive integers, not exceeding 200, are multiples of 3 or 5 but not 6?",
+"src_row": 30083
+},
+{
+"id": "ds172|32919",
+"idx": 17,
+"user": "A diagonal from a vertex of a polygon forms a triangle with the two adjacent sides, so the number of triangles formed by the polygon is at least the number of sides of the polygon. However, the number of triangles cannot exceed the number of ways to choose 2 sides from the polygon, which is given by the combination formula $\\binom{n}{2}=\\frac{n(n-1)}{2}$. If the number of triangles is at most 2021, determine the number of sides of the polygon.",
+"src_row": 32919
+},
+{
+"id": "ds172|12477",
+"idx": 18,
+"user": "Given vectors $a=(1,1)$ and $b=(2,t)$, find the value of $t$ such that $|a-b|=a\u00b7b$.",
+"src_row": 12477
+},
+{
+"id": "ds172|6286",
+"idx": 19,
+"user": "Let $ a_1 \\equal{} 11^{11}, \\, a_2 \\equal{} 12^{12}, \\, a_3 \\equal{} 13^{13}$, and $ a_n \\equal{} |a_{n \\minus{} 1} \\minus{} a_{n \\minus{} 2}| \\plus{} |a_{n \\minus{} 2} \\minus{} a_{n \\minus{} 3}|, n \\geq 4.$ Determine $ a_{14^{14}}$.",
+"src_row": 6286
+},
+{
+"id": "ds172|12535",
+"idx": 20,
+"user": "The intersection of two squares with perimeter  $8$  is a rectangle with diagonal length  $1$ . Given that the distance between the centers of the two squares is  $2$ , the  perimeter of the rectangle can be expressed as  $P$ . Find  $10P$ .",
+"src_row": 12535
+},
+{
+"id": "ds172|17153",
+"idx": 21,
+"user": "Calculate the value of $1357 + 3571 + 5713 - 7135$.",
+"src_row": 17153
+},
+{
+"id": "ds172|17721",
+"idx": 22,
+"user": "In the Cartesian coordinate system $xOy$, it is known that the line \n$$\n\\begin{cases} \nx=-\\frac{3}{2}+\\frac{\\sqrt{2}}{2}l\\\\\ny=\\frac{\\sqrt{2}}{2}l\n\\end{cases}\n$$\n(with $l$ as the parameter) intersects with the curve \n$$\n\\begin{cases} \nx=\\frac{1}{8}t^{2}\\\\\ny=t\n\\end{cases}\n$$\n(with $t$ as the parameter) at points $A$ and $B$. Find the length of the segment $AB$.",
+"src_row": 17721
+},
+{
+"id": "ds172|4183",
+"idx": 23,
+"user": "Let $\\mathbb{N}$ be the set of positive integers, and let $f: \\mathbb{N} \\rightarrow \\mathbb{N}$ be a function satisfying $f(1)=1$ and for $n \\in \\mathbb{N}, f(2 n)=2 f(n)$ and $f(2 n+1)=2 f(n)-1$. Determine the sum of all positive integer solutions to $f(x)=19$ that do not exceed 2019.",
+"src_row": 4183
+},
+{
+"id": "ds172|10308",
+"idx": 24,
+"user": "Dasha added 158 numbers and obtained a sum of 1580. Then Sergey tripled the largest of these numbers and decreased another number by 20. The resulting sum remained unchanged. Find the smallest of the original numbers.",
+"src_row": 10308
+},
+{
+"id": "ds172|540",
+"idx": 25,
+"user": "Two distinct numbers $a$ and $b$ are chosen randomly from the set $\\{2, 2^2, 2^3, ..., 2^{25}\\}$. What is the probability that $\\log_a b$ is an integer?",
+"src_row": 540
+},
+{
+"id": "ds172|1438",
+"idx": 26,
+"user": "A pyramid has a square base $ABCD$ and vertex $E$.  The area of square $ABCD$ is $196$, and the areas of $\\triangle ABE$ and $\\triangle CDE$ are $105$ and $91$, respectively.  What is the volume of the pyramid?",
+"src_row": 1438
+},
+{
+"id": "ds172|22916",
+"idx": 27,
+"user": "Distribute 7 students into two dormitories, A and B, with each dormitory having at least 2 students. How many different distribution plans are there?",
+"src_row": 22916
+},
+{
+"id": "ds172|8621",
+"idx": 28,
+"user": "A positive integer  $N$  is divided in  $n$  parts inversely proportional to the numbers  $2, 6, 12, 20, \\ldots$ The smallest part is equal to  $\\frac{1}{400} N$ . Find the value of  $n$ .",
+"src_row": 8621
+},
+{
+"id": "ds172|27365",
+"idx": 29,
+"user": "Two decimals are multiplied, and the resulting product is rounded to 27.6. It is known that both decimals have one decimal place and their units digits are both 5. What is the exact product of these two decimals?",
+"src_row": 27365
+},
+{
+"id": "ds172|4622",
+"idx": 30,
+"user": "Let $X Y Z$ be an equilateral triangle, and let $K, L, M$ be points on sides $X Y, Y Z, Z X$, respectively, such that $X K / K Y=B, Y L / L Z=1 / C$, and $Z M / M X=1$. Determine the ratio of the area of triangle $K L M$ to the area of triangle $X Y Z$.",
+"src_row": 4622
+},
+{
+"id": "ds172|24081",
+"idx": 31,
+"user": "A set of 36 square blocks is arranged into a 6 \u00d7 6 square. How many different combinations of 4 blocks can be selected from that set so that no two blocks are in the same row or column?",
+"src_row": 24081
+},
+{
+"id": "ds172|16382",
+"idx": 32,
+"user": "In tetrahedron $S\\-(ABC)$, $SA$ is perpendicular to plane $ABC$, $\\angle BAC=120^{\\circ}$, $SA=AC=2$, $AB=1$, find the surface area of the circumscribed sphere of the tetrahedron.",
+"src_row": 16382
+},
+{
+"id": "ds172|16243",
+"idx": 33,
+"user": "If $g(x) = \\frac{x - 3}{x^2 + cx + d}$, and $g(x)$ has vertical asymptotes at $x = 2$ and $x = -1$, find the sum of $c$ and $d$.",
+"src_row": 16243
+},
+{
+"id": "ds172|12146",
+"idx": 34,
+"user": "Given four points \\( O, A, B, C \\) on a plane, with \\( OA=4 \\), \\( OB=3 \\), \\( OC=2 \\), and \\( \\overrightarrow{OB} \\cdot \\overrightarrow{OC}=3 \\), find the maximum area of triangle \\( ABC \\).",
+"src_row": 12146
+},
+{
+"id": "ds172|31822",
+"idx": 35,
+"user": "If the function $f(x)=\\tan (\\omega x+ \\frac {\\pi}{4})$ ($\\omega > 0$) has a minimum positive period of $2\\pi$, then $\\omega=$ ______ ; $f( \\frac {\\pi}{6})=$ ______ .",
+"src_row": 31822
+},
+{
+"id": "ds172|28038",
+"idx": 36,
+"user": "Let \\( M \\) be a set of \\( n \\) points in the plane such that:\n1. There are 7 points in \\( M \\) that form the vertices of a convex heptagon.\n2. For any 5 points in \\( M \\), if these 5 points form a convex pentagon, then the interior of this convex pentagon contains at least one point from \\( M \\).\n\nFind the minimum value of \\( n \\).",
+"src_row": 28038
+},
+{
+"id": "ds172|9660",
+"idx": 37,
+"user": "There are 10 sheikhs each with a harem of 100 wives standing on the bank of a river along with a yacht that can hold $n$ passengers. According to the law, a woman must not be on the same bank, on the yacht, or at any stopover point with a man unless her husband is present. What is the smallest value of $n$ such that all the sheikhs and their wives can cross to the other bank without breaking the law?",
+"src_row": 9660
+},
+{
+"id": "ds172|29067",
+"idx": 38,
+"user": "Fix a sequence  $a_1,a_2,a_3\\ldots$  of integers satisfying the following condition:for all prime numbers  $p$  and all positive integers  $k$ ,we have  $a_{pk+1}=pa_k-3a_p+13$ .Determine all possible values of  $a_{2013}$ .",
+"src_row": 29067
+},
+{
+"id": "ds172|5559",
+"idx": 39,
+"user": "Suppose that $x$ and $y$ are real numbers that satisfy the two equations: $x^{2} + 3xy + y^{2} = 909$ and $3x^{2} + xy + 3y^{2} = 1287$. What is a possible value for $x+y$?",
+"src_row": 5559
+},
+{
+"id": "ds172|4032",
+"idx": 40,
+"user": "Regular polygons $I C A O, V E N T I$, and $A L B E D O$ lie on a plane. Given that $I N=1$, compute the number of possible values of $O N$.",
+"src_row": 4032
+},
+{
+"id": "ds172|28051",
+"idx": 41,
+"user": "A line \\( l \\), parallel to the diagonal \\( AC_1 \\) of a unit cube \\( ABCDA_1B_1C_1D_1 \\), is equidistant from the lines \\( BD \\), \\( A_1D_1 \\), and \\( CB_1 \\). Find the distances from the line \\( l \\) to these lines.",
+"src_row": 28051
+},
+{
+"id": "ds172|8202",
+"idx": 42,
+"user": "Given that the domain of the function $f(x)$ is $D$, if for any $x\\_1$, $x\\_2 \\in D$, when $x\\_1 < x\\_2$, we always have $f(x\\_1) \\leqslant f(x\\_2)$, then the function $f(x)$ is called a non-decreasing function on $D$. Suppose $f(x)$ is a non-decreasing function on $[0,1]$, and satisfies the following three conditions:\n$(1) f(0) = 0$; $(2) f(\\frac{x}{3}) = \\frac{1}{2}f(x)$;\n$(3) f(1 - x) = 1 - f(x)$.\nThen $f(1) + f(\\frac{1}{2}) + f(\\frac{1}{3}) + f(\\frac{1}{6}) + f(\\frac{1}{7}) + f(\\frac{1}{8}) = \\_\\_\\_\\_\\_\\_.$",
+"src_row": 8202
+},
+{
+"id": "ds172|5736",
+"idx": 43,
+"user": "Let $n$ be a positive integer. What is the largest $k$ for which there exist $n \\times n$ matrices $M_1, \\dots, M_k$ and $N_1, \\dots, N_k$ with real entries such that for all $i$ and $j$, the matrix product $M_i N_j$ has a zero entry somewhere on its diagonal if and only if $i \\neq j$?",
+"src_row": 5736
+},
+{
+"id": "ds172|12154",
+"idx": 44,
+"user": "A straight one-way city street has 8 consecutive traffic lights. Every light remains green for 1.5 minutes, yellow for 3 seconds, and red for 1.5 minutes. The lights are synchronized so that each light turns red 10 seconds after the preceding one turns red. What is the longest interval of time, in seconds, during which all 8 lights are green?",
+"src_row": 12154
+},
+{
+"id": "ds172|31333",
+"idx": 45,
+"user": "In triangle \\(ABC\\), the angle at vertex \\(B\\) is \\(\\frac{\\pi}{3}\\), and the line segments connecting the incenter to vertices \\(A\\) and \\(C\\) are 4 and 6, respectively. Find the radius of the circle inscribed in triangle \\(ABC\\).",
+"src_row": 31333
+},
+{
+"id": "ds172|5470",
+"idx": 46,
+"user": "If $x$ and $y$ are integers with $2x^{2}+8y=26$, what is a possible value of $x-y$?",
+"src_row": 5470
+},
+{
+"id": "ds172|4356",
+"idx": 47,
+"user": "Admiral Ackbar needs to send a 5-character message through hyperspace to the Rebels. Each character is a lowercase letter, and the same letter may appear more than once in a message. When the message is beamed through hyperspace, the characters come out in a random order. Ackbar chooses his message so that the Rebels have at least a $\\frac{1}{2}$ chance of getting the same message he sent. How many distinct messages could he send?",
+"src_row": 4356
+},
+{
+"id": "ds172|28917",
+"idx": 48,
+"user": "Given an ellipse $E$: $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ ($a > b > 0$) whose left focus $F_1$ coincides with the focus of the parabola $y^2 = -4x$, and the eccentricity of ellipse $E$ is $\\frac{\\sqrt{2}}{2}$. A line $l$ with a non-zero slope passes through point $M(m,0)$ ($m > \\frac{3}{4}$) and intersects the ellipse $E$ at points $A$ and $B$. Point $P(\\frac{5}{4},0)$ is given, and $\\overrightarrow{PA} \\cdot \\overrightarrow{PB}$ is a constant.\n- (\u2160) Find the equation of the ellipse $E$.\n- (\u2161) Find the maximum area of $\\triangle OAB$.",
+"src_row": 28917
+},
+{
+"id": "ds172|28684",
+"idx": 49,
+"user": "A laboratory has $10$ experimental mice, among which $3$ have been infected with a certain virus, and the remaining $7$ are healthy. Random medical examinations are conducted one by one until all $3$ infected mice are identified. The number of different scenarios where the last infected mouse is discovered exactly on the $5^{\\text{th}}$ examination is $\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_$(answer with a number).",
+"src_row": 28684
+},
+{
+"id": "ds172|4411",
+"idx": 50,
+"user": "The numbers $1-10$ are written in a circle randomly. Find the expected number of numbers which are at least 2 larger than an adjacent number.",
+"src_row": 4411
+},
+{
+"id": "ds172|25246",
+"idx": 51,
+"user": "What is the minimum number of cells that need to be marked in a $7 \\times 7$ grid so that in each vertical or horizontal $1 \\times 4$ strip there is at least one marked cell?",
+"src_row": 25246
+},
+{
+"id": "ds172|23455",
+"idx": 52,
+"user": "Rectangle \\( EFGH \\) is 10 cm by 6 cm. \\( P \\) is the midpoint of \\( \\overline{EF} \\), and \\( Q \\) is the midpoint of \\( \\overline{GH} \\). Calculate the area of region \\( EPGQ \\).\n\n**",
+"src_row": 23455
+},
+{
+"id": "ds172|5866",
+"idx": 53,
+"user": "Which of the following integers is equal to a perfect square: $2^{3}$, $3^{5}$, $4^{7}$, $5^{9}$, $6^{11}$?",
+"src_row": 5866
+},
+{
+"id": "ds172|28597",
+"idx": 54,
+"user": "Using the method of base prime representation, where the place of each digit represents an exponent in the prime factorization (starting with the smallest prime on the right), convert the number $196$ into base prime.",
+"src_row": 28597
+},
+{
+"id": "ds172|17317",
+"idx": 55,
+"user": "How many integers are there between $(11.1)^3$ and $(11.2)^3$?",
+"src_row": 17317
+},
+{
+"id": "ds172|2343",
+"idx": 56,
+"user": "At a math contest, $57$ students are wearing blue shirts, and another $75$ students are wearing yellow shirts. The $132$ students are assigned into $66$ pairs. In exactly $23$ of these pairs, both students are wearing blue shirts. In how many pairs are both students wearing yellow shirts?",
+"src_row": 2343
+},
+{
+"id": "ds172|20032",
+"idx": 57,
+"user": "Given the function \\\\(f(x) = x^2 + 2ax + 4\\\\) and the interval \\\\([-3,5]\\\\), calculate the probability that the function has no real roots.",
+"src_row": 20032
+},
+{
+"id": "ds172|22229",
+"idx": 58,
+"user": "The MathMatters competition consists of 10 players  $P_1$ ,  $P_2$ ,  $\\dots$ ,  $P_{10}$  competing in a ladder-style tournament.  Player  $P_{10}$  plays a game with  $P_9$ : the loser is ranked 10th, while the winner plays  $P_8$ .  The loser of that game is ranked 9th, while the winner plays  $P_7$ .  They keep repeating this process until someone plays  $P_1$ : the loser of that final game is ranked 2nd, while the winner is ranked 1st.  How many different rankings of the players are possible?",
+"src_row": 22229
+},
+{
+"id": "ds172|3898",
+"idx": 59,
+"user": "For any positive integers $a$ and $b$ with $b>1$, let $s_{b}(a)$ be the sum of the digits of $a$ when it is written in base $b$. Suppose $n$ is a positive integer such that $$\\sum_{i=1}^{\\left\\lfloor\\log _{23} n\\right\\rfloor} s_{20}\\left(\\left\\lfloor\\frac{n}{23^{i}}\\right\\rfloor\\right)=103 \\quad \\text { and } \\sum_{i=1}^{\\left\\lfloor\\log _{20} n\\right\\rfloor} s_{23}\\left(\\left\\lfloor\\frac{n}{20^{i}}\\right\\rfloor\\right)=115$$ Compute $s_{20}(n)-s_{23}(n)$.",
+"src_row": 3898
+},
+{
+"id": "ds172|23387",
+"idx": 60,
+"user": "Given that $\\{1, a, \\frac{b}{a}\\} = \\{0, a^2, a+b\\}$, find the value of $a^{2015} + b^{2014}$.",
+"src_row": 23387
+},
+{
+"id": "ds172|7063",
+"idx": 61,
+"user": "Let $ABCD$ be a square, and let $E$ and $F$ be points on $\\overline{AB}$ and $\\overline{BC},$ respectively. The line through $E$ parallel to $\\overline{BC}$ and the line through $F$ parallel to $\\overline{AB}$ divide $ABCD$ into two squares and two nonsquare rectangles. The sum of the areas of the two squares is $\\frac{9}{10}$ of the area of square $ABCD.$ Find $\\frac{AE}{EB} + \\frac{EB}{AE}.$",
+"src_row": 7063
+},
+{
+"id": "ds172|26220",
+"idx": 62,
+"user": "How many natural numbers greater than 10 but less than 100 are relatively prime to 21?",
+"src_row": 26220
+},
+{
+"id": "ds172|6134",
+"idx": 63,
+"user": "We call a number greater than $25$, [i] semi-prime[/i] if it is the sum of some two different prime numbers. What is the greatest number of consecutive natural numbers that can be [i]semi-prime[/i]?",
+"src_row": 6134
+},
+{
+"id": "ds172|3326",
+"idx": 64,
+"user": "Find the smallest positive integer $n$ such that the polynomial $(x+1)^{n}-1$ is \"divisible by $x^{2}+1$ modulo 3\", or more precisely, either of the following equivalent conditions holds: there exist polynomials $P, Q$ with integer coefficients such that $(x+1)^{n}-1=\\left(x^{2}+1\\right) P(x)+3 Q(x)$; or more conceptually, the remainder when (the polynomial) $(x+1)^{n}-1$ is divided by (the polynomial) $x^{2}+1$ is a polynomial with (integer) coefficients all divisible by 3.",
+"src_row": 3326
+},
+{
+"id": "ds172|14248",
+"idx": 65,
+"user": "How many distinct four-digit even numbers can be formed using the digits 0, 1, 2, 3?",
+"src_row": 14248
+},
+{
+"id": "ds172|9314",
+"idx": 66,
+"user": "An infinite arithmetic progression of positive integers contains the terms 7, 11, 15, 71, 75, and 79. The first term in the progression is 7. Kim writes down all the possible values of the one-hundredth term in the progression. What is the sum of the numbers Kim writes down?",
+"src_row": 9314
+},
+{
+"id": "ds172|8901",
+"idx": 67,
+"user": "Given $2\\cos(2\\alpha)=\\sin\\left(\\alpha-\\frac{\\pi}{4}\\right)$ and $\\alpha\\in\\left(\\frac{\\pi}{2},\\pi\\right)$, calculate the value of $\\cos 2\\alpha$.",
+"src_row": 8901
+},
+{
+"id": "ds172|14555",
+"idx": 68,
+"user": "Given eight students, including Abby and Bridget, are randomly assigned to the 12 spots arranged in three rows of four as shown, calculate the probability that Abby and Bridget are seated directly adjacent to each other (in the same row or same column).",
+"src_row": 14555
+},
+{
+"id": "ds172|7100",
+"idx": 69,
+"user": "A disk with radius $1$ is externally tangent to a disk with radius $5$. Let $A$ be the point where the disks are tangent, $C$ be the center of the smaller disk, and $E$ be the center of the larger disk. While the larger disk remains fixed, the smaller disk is allowed to roll along the outside of the larger disk until the smaller disk has turned through an angle of $360^\\circ$. That is, if the center of the smaller disk has moved to the point $D$, and the point on the smaller disk that began at $A$ has now moved to point $B$, then $\\overline{AC}$ is parallel to $\\overline{BD}$. Then $\\sin^2(\\angle BEA)=\\tfrac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
+"src_row": 7100
+},
+{
+"id": "ds172|2697",
+"idx": 70,
+"user": "In multiplying two positive integers $a$ and $b$, Ron reversed the digits of the two-digit number $a$. His erroneous product was $161.$ What is the correct value of the product of $a$ and $b$?",
+"src_row": 2697
+},
+{
+"id": "ds172|17914",
+"idx": 71,
+"user": "Let \\( x_{1}, x_{2}, \\cdots, x_{n} \\) and \\( a_{1}, a_{2}, \\cdots, a_{n} \\) be two sets of arbitrary real numbers (where \\( n \\geqslant 2 \\)) that satisfy the following conditions:\n1. \\( x_{1} + x_{2} + \\cdots + x_{n} = 0 \\)\n2. \\( \\left| x_{1} \\right| + \\left| x_{2} \\right| + \\cdots + \\left| x_{n} \\right| = 1 \\)\n3. \\( a_{1} \\geqslant a_{2} \\geqslant \\cdots \\geqslant a_{n} \\)\n\nDetermine the minimum value of the real number \\( A \\) such that the inequality \\( \\left| a_{1} x_{1} + a_{2} x_{2} + \\cdots + a_{n} x_{n} \\right| \\leqslant A ( a_{1} - a_{n} ) \\) holds, and provide a justification for this value.",
+"src_row": 17914
+},
+{
+"id": "ds172|8364",
+"idx": 72,
+"user": "The car engine operates with a power of \\( P = 60 \\text{ kW} \\). Determine the car's speed \\( v_0 \\) if, after turning off the engine, it stops after traveling a distance of \\( s = 450 \\text{ m} \\). The force resisting the car's motion is proportional to its speed. The mass of the car is \\( m = 1000 \\text{ kg} \\).",
+"src_row": 8364
+},
+{
+"id": "ds172|12945",
+"idx": 73,
+"user": "Using 1 digit of '1', 2 digits of '2', and 2 digits of '3', how many different four-digit numbers can be formed? Fill in the blank with the total number of different four-digit numbers.",
+"src_row": 12945
+},
+{
+"id": "ds172|17335",
+"idx": 74,
+"user": "You want to paint some edges of a regular dodecahedron red so that each face has an even number of painted edges (which can be zero). Determine from How many ways this coloration can be done.\n\nNote: A regular dodecahedron has twelve pentagonal faces and in each vertex concur three edges. The edges of the dodecahedron are all different for the purpose of the coloring . In this way, two colorings are the same only if the painted edges they are the same.",
+"src_row": 17335
+},
+{
+"id": "ds172|13989",
+"idx": 75,
+"user": "Find all values of \\( n \\in \\mathbf{N} \\) for which there exist a number \\( m \\in \\mathbf{N} \\), a triangle \\( ABC \\) with sides \\( AB = 33 \\), \\( AC = 21 \\), \\( BC = n \\), and points \\( D \\), \\( E \\) on sides \\( AB \\), \\( AC \\) respectively, satisfying the conditions \\( AD = DE = EC = m \\).",
+"src_row": 13989
+},
+{
+"id": "ds172|5787",
+"idx": 76,
+"user": "Define the sequence of positive integers $\\left\\{a_{n}\\right\\}$ as follows. Let $a_{1}=1, a_{2}=3$, and for each $n>2$, let $a_{n}$ be the result of expressing $a_{n-1}$ in base $n-1$, then reading the resulting numeral in base $n$, then adding 2 (in base $n$). For example, $a_{2}=3_{10}=11_{2}$, so $a_{3}=11_{3}+2_{3}=6_{10}$. Express $a_{2013}$ in base ten.",
+"src_row": 5787
+},
+{
+"id": "ds172|7879",
+"idx": 77,
+"user": "In a similar mistake during multiplication, Tom reversed the digits of the two-digit number c and mistakenly multiplied the reversed number with d, resulting in the erroneous product of 143. Determine the correct product of c and d.",
+"src_row": 7879
+},
+{
+"id": "ds172|3134",
+"idx": 78,
+"user": "What is the smallest number of regular hexagons of side length 1 needed to completely cover a disc of radius 1 ?",
+"src_row": 3134
+},
+{
+"id": "ds172|10486",
+"idx": 79,
+"user": "Two right triangles $\\triangle ABC$ and $\\triangle ABD$ share a side $AB$ in such way that $AB=8$, $BC=12$, and $BD=10$. Let $E$ be a point on $BC$ such that $BE=9$. Determine the area of $\\triangle ABE$.",
+"src_row": 10486
+},
+{
+"id": "ds172|26340",
+"idx": 80,
+"user": "If $$\\sin\\theta= \\frac {3}{5}$$ and $$\\frac {5\\pi}{2}<\\theta<3\\pi$$, then $$\\sin \\frac {\\theta}{2}$$ equals \\_\\_\\_\\_\\_\\_.",
+"src_row": 26340
+},
+{
+"id": "ds172|26991",
+"idx": 81,
+"user": "Kolya's parents give him pocket money once a month based on the following criteria: for each A in math, he gets 100 rubles; for each B, he gets 50 rubles; for each C, they subtract 50 rubles; for each D, they subtract 200 rubles. If the total amount is negative, Kolya gets nothing. The math teacher assigns the quarterly grade by calculating the average grade and rounding according to standard rounding rules. How much money could Kolya have gotten at most if it is known that his quarterly grade was two, the quarter lasted exactly 2 months, each month had 14 math lessons, and Kolya gets no more than one grade per lesson?",
+"src_row": 26991
+},
+{
+"id": "ds172|24739",
+"idx": 82,
+"user": "A four-digit number \\((xyzt)_B\\) is called a stable number in base \\(B\\) if \\((xyzt)_B = (dcba)_B - (abcd)_B\\), where \\(a \\leq b \\leq c \\leq d\\) are the digits \\(x, y, z, t\\) arranged in ascending order. Determine all the stable numbers in base \\(B\\).\n\n(Problem from the 26th International Mathematical Olympiad, 1985)",
+"src_row": 24739
+},
+{
+"id": "ds172|12910",
+"idx": 83,
+"user": "There are two circles: one with center at point \\( A \\) and radius 6, and the other with center at point \\( B \\) and radius 3. Their common internal tangent touches the circles respectively at points \\( C \\) and \\( D \\). The lines \\( AB \\) and \\( CD \\) intersect at point \\( E \\). Find the length of \\( CD \\), given that \\( AE = 10 \\).",
+"src_row": 12910
+},
+{
+"id": "ds172|22364",
+"idx": 84,
+"user": "Given that $a$ is a positive integer and $a = b - 2005$, if the equation $x^2 - ax + b = 0$ has a positive integer solution, what is the minimum value of $a$?  \n(Hint: First, assume the two roots of the equation are $x_1$ and $x_2$, then\u2026)",
+"src_row": 22364
+},
+{
+"id": "ds172|20312",
+"idx": 85,
+"user": "Given that points $P$ and $Q$ are on the circle $x^2 + (y-6)^2 = 2$ and the ellipse $\\frac{x^2}{10} + y^2 = 1$, respectively, what is the maximum distance between $P$ and $Q$?\n\nA) $5\\sqrt{2}$\nB) $\\sqrt{46} + \\sqrt{2}$\nC) $7 + \\sqrt{2}$\nD) $6\\sqrt{2}$",
+"src_row": 20312
+},
+{
+"id": "ds172|9607",
+"idx": 86,
+"user": "The diagonals of trapezoid \\(ABCD\\) intersect at point \\(M\\). The areas of triangles \\(ABM\\) and \\(CDM\\) are 18 and 50 units, respectively. What is the area of the trapezoid?",
+"src_row": 9607
+},
+{
+"id": "ds172|24095",
+"idx": 87,
+"user": "For a positive integer  $n$ , define  $n?=1^n\\cdot2^{n-1}\\cdot3^{n-2}\\cdots\\left(n-1\\right)^2\\cdot n^1$ . Find the positive integer  $k$  for which  $7?9?=5?k?$ .\n\n*Proposed by Tristan Shin*",
+"src_row": 24095
+},
+{
+"id": "ds172|31947",
+"idx": 88,
+"user": "In the diagram, rectangle \\(P Q R S\\) has \\(P Q = 30\\) and rectangle \\(W X Y Z\\) has \\(Z Y = 15\\). If \\(S\\) is on \\(W X\\) and \\(X\\) is on \\(S R\\), such that \\(S X = 10\\), then \\(W R\\) equals:",
+"src_row": 31947
+},
+{
+"id": "ds172|14780",
+"idx": 89,
+"user": "A solid triangular prism is made up of 27 identical smaller solid triangular prisms. The length of every edge of each of the smaller prisms is 1. If the entire outer surface of the larger prism is painted, what fraction of the total surface area of all the smaller prisms is painted?",
+"src_row": 14780
+},
+{
+"id": "ds172|28102",
+"idx": 90,
+"user": "Let \\(x_{1}, x_{2}\\) be the roots of the quadratic equation \\(ax^{2} + bx + c = 0\\) with real coefficients. If \\(x_{1}\\) is an imaginary number and \\(\\frac{x_{1}^{2}}{x_{2}}\\) is a real number, determine the value of \\(S = 1 + \\frac{x_{1}}{x_{2}} + \\left(\\frac{x_{1}}{x_{2}}\\right)^{2} + \\left(\\frac{x_{1}}{x_{2}}\\right)^{4} + \\cdots + \\left(\\frac{x_{1}}{x_{2}}\\right)^{1999}\\).",
+"src_row": 28102
+},
+{
+"id": "ds172|29226",
+"idx": 91,
+"user": "Let  $r_1$ ,  $r_2$ ,  $\\ldots$ ,  $r_{20}$  be the roots of the polynomial  $x^{20}-7x^3+1$ .  If \\[\\dfrac{1}{r_1^2+1}+\\dfrac{1}{r_2^2+1}+\\cdots+\\dfrac{1}{r_{20}^2+1}\\] can be written in the form  $\\tfrac mn$  where  $m$  and  $n$  are positive coprime integers, find  $m+n$ .",
+"src_row": 29226
+},
+{
+"id": "ds172|22818",
+"idx": 92,
+"user": "Three circles with radii 2, 3, and 3 touch each other. What is the area of the triangle formed by joining the centers of these circles?",
+"src_row": 22818
+},
+{
+"id": "ds172|14477",
+"idx": 93,
+"user": "Determine the number of zeros in the quotient $Q = R_{30}/R_6$, where $R_k$ is a number consisting of $k$ repeated digits of 1 in base-ten.",
+"src_row": 14477
+},
+{
+"id": "ds172|14134",
+"idx": 94,
+"user": "Given the coordinates of the vertices of triangle $\\triangle O A B$ are $O(0,0), A(4,4 \\sqrt{3}), B(8,0)$, with its incircle center being $I$. Let the circle $C$ pass through points $A$ and $B$, and intersect the circle $I$ at points $P$ and $Q$. If the tangents drawn to the two circles at points $P$ and $Q$ are perpendicular, then the radius of circle $C$ is $\\qquad$ .",
+"src_row": 14134
+},
+{
+"id": "ds172|13205",
+"idx": 95,
+"user": "A dragon has 40 piles of gold coins, with the number of coins in any two piles differing. After the dragon plundered a neighboring city and brought back more gold, the number of coins in each pile increased by either 2, 3, or 4 times. What is the minimum number of different piles of coins that could result?",
+"src_row": 13205
+},
+{
+"id": "ds172|8040",
+"idx": 96,
+"user": "John has 15 marbles of different colors, including one red, one green, one blue, and one yellow marble. In how many ways can he choose 5 marbles, if at least one of the chosen marbles is red, green, or blue, but not yellow?",
+"src_row": 8040
+},
+{
+"id": "ds172|19556",
+"idx": 97,
+"user": "Given that points $E$ and $F$ are on the same side of diameter $\\overline{GH}$ in circle $P$, $\\angle GPE = 60^\\circ$, and $\\angle FPH = 90^\\circ$, find the ratio of the area of the smaller sector $PEF$ to the area of the circle.",
+"src_row": 19556
+},
+{
+"id": "ds172|2832",
+"idx": 98,
+"user": "Forty slips of paper numbered $1$ to $40$ are placed in a hat. Alice and Bob each draw one number from the hat without replacement, keeping their numbers hidden from each other. Alice says, \"I can't tell who has the larger number.\" Then Bob says, \"I know who has the larger number.\" Alice says, \"You do? Is your number prime?\" Bob replies, \"Yes.\" Alice says, \"In that case, if I multiply your number by $100$ and add my number, the result is a perfect square. \" What is the sum of the two numbers drawn from the hat?",
+"src_row": 2832
+},
+{
+"id": "ds172|4875",
+"idx": 99,
+"user": "Find all prime numbers $p$ for which there exists a unique $a \\in\\{1,2, \\ldots, p\\}$ such that $a^{3}-3 a+1$ is divisible by $p$.",
+"src_row": 4875
+},
+{
+"id": "ds172|15964",
+"idx": 100,
+"user": "It is known that\n$$\n\\sqrt{9-8 \\sin 50^{\\circ}}=a+b \\sin c^{\\circ}\n$$\nfor exactly one set of positive integers \\((a, b, c)\\), where \\(0 < c < 90\\). Find the value of \\(\\frac{b+c}{a}\\).",
+"src_row": 15964
+},
+{
+"id": "ds172|7661",
+"idx": 101,
+"user": "In $\\triangle ABC$, the sides opposite to angles $A$, $B$, $C$ are $a$, $b$, $c$ respectively, and the sizes of angles $A$, $B$, $C$ form an arithmetic sequence. Let vector $\\overrightarrow{m}=(\\sin \\frac {A}{2},\\cos \\frac {A}{2})$, $\\overrightarrow{n}=(\\cos \\frac {A}{2},- \\sqrt {3}\\cos \\frac {A}{2})$, and $f(A)= \\overrightarrow{m} \\cdot \\overrightarrow{n}$,  \n$(1)$ If $f(A)=- \\frac { \\sqrt {3}}{2}$, determine the shape of $\\triangle ABC$;  \n$(2)$ If $b= \\sqrt {3}$ and $a= \\sqrt {2}$, find the length of side $c$ and the area $S_{\\triangle ABC}$.",
+"src_row": 7661
+},
+{
+"id": "ds172|24504",
+"idx": 102,
+"user": "Susie Q has $2000 to invest. She invests part of the money in Alpha Bank, which compounds annually at 4 percent, and the remainder in Beta Bank, which compounds annually at 6 percent. After three years, Susie's total amount is $\\$2436.29$. Determine how much Susie originally invested in Alpha Bank.",
+"src_row": 24504
+},
+{
+"id": "ds172|15615",
+"idx": 103,
+"user": "Nathaniel and Obediah play a game in which they take turns rolling a fair six-sided die and keep a running tally of the sum of the results of all rolls made. A player wins if, after he rolls, the number on the running tally is a multiple of 7. Play continues until either player wins, or else indefinitely. If Nathaniel goes first, determine the probability that he ends up winning.",
+"src_row": 15615
+},
+{
+"id": "ds172|9644",
+"idx": 104,
+"user": "Eight numbers \\( a_{1}, a_{2}, a_{3}, a_{4} \\) and \\( b_{1}, b_{2}, b_{3}, b_{4} \\) satisfy the equations:\n\n\\[\n\\left\\{\n\\begin{array}{l}\na_{1} b_{1} + a_{2} b_{3} = 1 \\\\\na_{1} b_{2} + a_{2} b_{4} = 0 \\\\\na_{3} b_{1} + a_{4} b_{3} = 0 \\\\\na_{3} b_{2} + a_{4} b_{4} = 1\n\\end{array}\n\\right.\n\\]\n\nGiven that \\( a_{2} b_{3} = 7 \\), find \\( a_{4} b_{4} \\).",
+"src_row": 9644
+},
+{
+"id": "ds172|32053",
+"idx": 105,
+"user": "Given the function $g(x)=x-1$, and the function $f(x)$ satisfies $f(x+1)=-2f(x)-1$. When $x \\in (0,1]$, $f(x)=x^{2}-x$. For any $x_1 \\in (1,2]$ and $x_2 \\in R$, determine the minimum value of $(x_1-x_2)^2+(f(x_1)-g(x_2))^2$.",
+"src_row": 32053
+},
+{
+"id": "ds172|32095",
+"idx": 106,
+"user": "Given $f(x)=9^{x}-2\u00d73^{x}+4$, where $x\\in\\[-1,2\\]$:\n1. Let $t=3^{x}$, with $x\\in\\[-1,2\\}$, find the maximum and minimum values of $t$.\n2. Find the maximum and minimum values of $f(x)$.",
+"src_row": 32095
+},
+{
+"id": "ds172|9317",
+"idx": 107,
+"user": "(1) Find the constant term in the expansion of ${\\left( \\frac{1}{x}- \\sqrt{\\frac{x}{2}}\\right)}^{9}$;\n\n(2) Given that ${x}^{10}={a}_{0}+{a}_{1}\\left( x+2 \\right)+{a}_{2}{\\left( x+2 \\right)}^{2}+... +{a}_{10}{\\left( x+2 \\right)}^{10}$, find the value of ${{a}_{1}+{a}_{2}+{a}_{3}+... +{a}_{10}}$.",
+"src_row": 9317
+},
+{
+"id": "ds172|18692",
+"idx": 108,
+"user": "In the Cartesian coordinate system $(xOy)$, the focus of the parabola $y^{2}=2x$ is $F$. If $M$ is a moving point on the parabola, determine the maximum value of $\\frac{|MO|}{|MF|}$.",
+"src_row": 18692
+},
+{
+"id": "ds172|19607",
+"idx": 109,
+"user": "A rubber tire has an outer diameter of 25 inches. Calculate the approximate percentage increase in the number of rotations in one mile when the radius of the tire decreases by \\(\\frac{1}{4}\\) inch.",
+"src_row": 19607
+},
+{
+"id": "ds172|30455",
+"idx": 110,
+"user": "The area of an equilateral triangle ABC is 36. Points P, Q, R are located on BC, AB, and CA respectively, such that BP = 1/3 BC, AQ = QB, and PR is perpendicular to AC. Find the area of triangle PQR.",
+"src_row": 30455
+},
+{
+"id": "ds172|16119",
+"idx": 111,
+"user": "Two people are flipping a coin: one flipped it 10 times, and the other flipped it 11 times. Find the probability that the second person gets more heads than the first person.",
+"src_row": 16119
+},
+{
+"id": "ds172|26538",
+"idx": 112,
+"user": "Let the base of the rectangular prism $A B C D-A^{\\prime} B^{\\prime} C^{\\prime} D^{\\prime}$ be a rhombus with an area of $2 \\sqrt{3}$ and $\\angle ABC = 60^\\circ$. Points $E$ and $F$ lie on edges $CC'$ and $BB'$, respectively, such that $EC = BC = 2FB$. What is the volume of the pyramid $A-BCFE$?",
+"src_row": 26538
+},
+{
+"id": "ds172|3161",
+"idx": 113,
+"user": "A quagga is an extinct chess piece whose move is like a knight's, but much longer: it can move 6 squares in any direction (up, down, left, or right) and then 5 squares in a perpendicular direction. Find the number of ways to place 51 quaggas on an $8 \\times 8$ chessboard in such a way that no quagga attacks another. (Since quaggas are naturally belligerent creatures, a quagga is considered to attack quaggas on any squares it can move to, as well as any other quaggas on the same square.)",
+"src_row": 3161
+},
+{
+"id": "ds172|8486",
+"idx": 114,
+"user": "Determine the largest square number that is not divisible by 100 and, when its last two digits are removed, is also a square number.",
+"src_row": 8486
+},
+{
+"id": "ds172|4362",
+"idx": 115,
+"user": "Compute $\\sum_{n=2009}^{\\infty} \\frac{1}{\\binom{n}{2009}}$",
+"src_row": 4362
+},
+{
+"id": "ds172|16625",
+"idx": 116,
+"user": "Mark rolls 5 fair 8-sided dice. What is the probability that at least three of the dice show the same number?",
+"src_row": 16625
+},
+{
+"id": "ds172|26548",
+"idx": 117,
+"user": "The vertices of Durer's favorite regular decagon in clockwise order:  $D_1, D_2, D_3, . . . , D_{10}$ . What is the angle between the diagonals  $D_1D_3$  and  $D_2D_5$ ?",
+"src_row": 26548
+},
+{
+"id": "ds172|3818",
+"idx": 118,
+"user": "Somewhere in the universe, $n$ students are taking a 10-question math competition. Their collective performance is called laughable if, for some pair of questions, there exist 57 students such that either all of them answered both questions correctly or none of them answered both questions correctly. Compute the smallest $n$ such that the performance is necessarily laughable.",
+"src_row": 3818
+},
+{
+"id": "ds172|28273",
+"idx": 119,
+"user": "In triangle $PQR$, angle $R$ is a right angle and the altitude from $R$ meets $\\overline{PQ}$ at $S$. The lengths of the sides of $\\triangle PQR$ are integers, $PS=17^3$, and $\\cos Q = a/b$, where $a$ and $b$ are relatively prime positive integers. Find $a+b$.",
+"src_row": 28273
+},
+{
+"id": "ds172|4899",
+"idx": 120,
+"user": "Define the sequence $f_{1}, f_{2}, \\ldots:[0,1) \\rightarrow \\mathbb{R}$ of continuously differentiable functions by the following recurrence: $$ f_{1}=1 ; \\quad f_{n+1}^{\\prime}=f_{n} f_{n+1} \\quad \\text { on }(0,1), \\quad \\text { and } \\quad f_{n+1}(0)=1 $$ Show that \\(\\lim _{n \\rightarrow \\infty} f_{n}(x)\\) exists for every $x \\in[0,1)$ and determine the limit function.",
+"src_row": 4899
+},
+{
+"id": "ds172|27854",
+"idx": 121,
+"user": "As shown in the diagram, in the tetrahedron \\(A B C D\\), the face \\(A B C\\) intersects the face \\(B C D\\) at a dihedral angle of \\(60^{\\circ}\\). The projection of vertex \\(A\\) onto the plane \\(B C D\\) is \\(H\\), which is the orthocenter of \\(\\triangle B C D\\). \\(G\\) is the centroid of \\(\\triangle A B C\\). Given that \\(A H = 4\\) and \\(A B = A C\\), find \\(G H\\).",
+"src_row": 27854
+},
+{
+"id": "ds172|4760",
+"idx": 122,
+"user": "Let $z$ be a complex number and $k$ a positive integer such that $z^{k}$ is a positive real number other than 1. Let $f(n)$ denote the real part of the complex number $z^{n}$. Assume the parabola $p(n)=an^{2}+bn+c$ intersects $f(n)$ four times, at $n=0,1,2,3$. Assuming the smallest possible value of $k$, find the largest possible value of $a$.",
+"src_row": 4760
+},
+{
+"id": "ds172|29882",
+"idx": 123,
+"user": "Two fair 8-sided dice, with sides numbered from 1 to 8, are rolled once. The sum of the numbers rolled determines the radius of a circle. Calculate the probability that the numerical value of the area of the circle is less than the numerical value of the circle's circumference.",
+"src_row": 29882
+},
+{
+"id": "ds172|28724",
+"idx": 124,
+"user": "Between A and B, there are 6 parallel network cables, with their maximum information capacities being 1, 1, 2, 2, 3, and 4, respectively. Now, if we randomly select 3 of these network cables, in how many ways can we ensure that the sum of the maximum information capacities of these 3 cables is not less than 6?",
+"src_row": 28724
+},
+{
+"id": "ds172|21340",
+"idx": 125,
+"user": "Two distinct numbers a and b are chosen randomly from the set $\\{3, 3^2, 3^3, ..., 3^{15}\\}$. What is the probability that $\\mathrm{log}_a b$ is an integer?\nA) $\\frac{1}{10}$\nB) $\\frac{2}{7}$\nC) $\\frac{1}{7}$\nD) $\\frac{1}{5}$",
+"src_row": 21340
+},
+{
+"id": "ds172|22624",
+"idx": 126,
+"user": "In a school, 40 students are enrolled in both the literature and science classes. Ten students received an A in literature and 18 received an A in science, including six who received an A in both subjects. Determine how many students did not receive an A in either subject.",
+"src_row": 22624
+},
+{
+"id": "ds172|16305",
+"idx": 127,
+"user": "A certain district's education department wants to send 5 staff members to 3 schools for earthquake safety education. Each school must receive at least 1 person and no more than 2 people. How many different arrangements are possible? (Answer with a number)",
+"src_row": 16305
+},
+{
+"id": "ds172|26479",
+"idx": 128,
+"user": "Sophia chooses a real number uniformly at random from the interval $[0, 3000]$. Independently, Oliver chooses a real number uniformly at random from the interval $[0, 4500]$. What is the probability that Oliver's number is at least twice as large as Sophia's number?\n**A) $\\frac{1}{8}$**\n**B) $\\frac{3}{8}$**\n**C) $\\frac{1}{2}$**\n**D) $\\frac{5}{8}$**\n**E) $\\frac{7}{8}$**",
+"src_row": 26479
+},
+{
+"id": "ds172|28356",
+"idx": 129,
+"user": "How many pairs of integers  $a$  and  $b$  are there such that  $a$  and  $b$  are between  $1$  and  $42$  and  $a^9 = b^7 \\mod 43$ ?",
+"src_row": 28356
+},
+{
+"id": "ds172|17762",
+"idx": 130,
+"user": "There are 10 different televisions, including 3 type A, 3 type B, and 4 type C. Now, 3 televisions are randomly selected from them. If at least two different types are included, calculate the total number of different ways to select them.",
+"src_row": 17762
+},
+{
+"id": "ds172|250",
+"idx": 131,
+"user": "Supposed that $x$ and $y$ are nonzero real numbers such that $\\frac{3x+y}{x-3y}=-2$. What is the value of $\\frac{x+3y}{3x-y}$?",
+"src_row": 250
+},
+{
+"id": "ds172|27391",
+"idx": 132,
+"user": "How many non-congruent triangles can be formed by selecting vertices from the ten points in the triangular array, where the bottom row has four points, the next row has three points directly above the gaps of the previous row, followed by two points, and finally one point at the top?",
+"src_row": 27391
+},
+{
+"id": "ds172|32475",
+"idx": 133,
+"user": "A company buys an assortment of 150 pens from a catalog for \\$15.00. Shipping costs an additional \\$5.50. Furthermore, they receive a 10% discount on the total price due to a special promotion. What is the average cost, in cents, for each pen?",
+"src_row": 32475
+},
+{
+"id": "ds172|5205",
+"idx": 134,
+"user": "If a line segment joins the points $(-9,-2)$ and $(6,8)$, how many points on the line segment have coordinates that are both integers?",
+"src_row": 5205
+},
+{
+"id": "ds172|15080",
+"idx": 135,
+"user": "A rectangular cuboid \\(A B C D-A_{1} B_{1} C_{1} D_{1}\\) has \\(A A_{1} = 2\\), \\(A D = 3\\), and \\(A B = 251\\). The plane \\(A_{1} B D\\) intersects the lines \\(C C_{1}\\), \\(C_{1} B_{1}\\), and \\(C_{1} D_{1}\\) at points \\(L\\), \\(M\\), and \\(N\\) respectively. What is the volume of tetrahedron \\(C_{1} L M N\\)?",
+"src_row": 15080
+},
+{
+"id": "ds172|9155",
+"idx": 136,
+"user": "In a group of seven friends, the mean (average) age of three of the friends is 12 years and 3 months, and the mean age of the remaining four friends is 13 years and 5 months. In months, what is the mean age of all seven friends?",
+"src_row": 9155
+},
+{
+"id": "ds172|20151",
+"idx": 137,
+"user": "$ABCDEFGH$ is a cube where each side has length $a$. Find $\\sin \\angle GAC$.",
+"src_row": 20151
+},
+{
+"id": "ds172|32250",
+"idx": 138,
+"user": "Given $\\overrightarrow{a}=( \\sqrt {2},m)(m > 0)$, $\\overrightarrow{b}=(\\sin x,\\cos x)$, and the maximum value of the function $f(x)= \\overrightarrow{a} \\cdot \\overrightarrow{b}$ is $2$.\n1. Find $m$ and the smallest positive period of the function $f(x)$;\n2. In $\\triangle ABC$, $f(A- \\frac {\\pi}{4})+f(B- \\frac {\\pi}{4})=12 \\sqrt {2}\\sin A\\sin B$, where $A$, $B$, $C$ are the angles opposite to sides $a$, $b$, $c$ respectively, and $C= \\frac {\\pi}{3}$, $c= \\sqrt {6}$, find the area of $\\triangle ABC$.",
+"src_row": 32250
+},
+{
+"id": "ds172|4520",
+"idx": 139,
+"user": "A function $f:\\{1,2,3,4,5\\} \\rightarrow\\{1,2,3,4,5\\}$ is said to be nasty if there do not exist distinct $a, b \\in\\{1,2,3,4,5\\}$ satisfying $f(a)=b$ and $f(b)=a$. How many nasty functions are there?",
+"src_row": 4520
+},
+{
+"id": "ds172|24696",
+"idx": 140,
+"user": "A huge number $y$ is given by $2^33^24^65^57^88^39^{10}11^{11}$. What is the smallest positive integer that, when multiplied with $y$, results in a product that is a perfect square?",
+"src_row": 24696
+},
+{
+"id": "ds172|17359",
+"idx": 141,
+"user": "John has 15 marbles of different colors, including one red, one green, one blue, and three yellow marbles. In how many ways can he choose 5 marbles, if he must choose exactly one marble that is red, green, blue, or yellow?",
+"src_row": 17359
+},
+{
+"id": "ds172|12664",
+"idx": 142,
+"user": "In the diagram, \\(PQ\\) is a diameter of a larger circle, point \\(R\\) is on \\(PQ\\), and smaller semi-circles with diameters \\(PR\\) and \\(QR\\) are drawn. If \\(PR = 6\\) and \\(QR = 4\\), what is the ratio of the area of the shaded region to the area of the unshaded region?",
+"src_row": 12664
+},
+{
+"id": "ds172|10803",
+"idx": 143,
+"user": "Given that in $\\triangle ABC$, $B= \\frac{\\pi}{4}$ and the height to side $BC$ is equal to $\\frac{1}{3}BC$, calculate the value of $\\sin A$.",
+"src_row": 10803
+},
+{
+"id": "ds172|20476",
+"idx": 144,
+"user": "A number is composed of 6 millions, 3 tens of thousands, and 4 thousands. This number is written as ____, and when rewritten in terms of \"ten thousands\" as the unit, it becomes ____ ten thousands.",
+"src_row": 20476
+},
+{
+"id": "ds172|30702",
+"idx": 145,
+"user": "Given the function $f(x)=\\sin (2x+ \\frac {\u03c0}{3})$, for any $x\\_1$, $x\\_2$, $x\\_3$, and $0\\leqslant x\\_1 < x\\_2 < x\\_3\\leqslant \u03c0$, the equation $|f(x\\_1)-f(x\\_2)|+|f(x\\_2)-f(x\\_3)|\\leqslant m$ holds true. Find the minimum value of the real number $m$.",
+"src_row": 30702
+},
+{
+"id": "ds172|24911",
+"idx": 146,
+"user": "Starting from which number $n$ of independent trials does the inequality $p\\left(\\left|\\frac{m}{n}-p\\right|<0.1\\right)>0.97$ hold, if in a single trial $p=0.8$?",
+"src_row": 24911
+},
+{
+"id": "ds172|8728",
+"idx": 147,
+"user": "(x^2+1)(2x+1)^9=a_0+a_1(x+2)+a_2(x+2)^2+\\ldots+a_{11}(x+2)^{11}, calculate the sum of the coefficients a_0 through a_11.",
+"src_row": 8728
+},
+{
+"id": "ds172|1151",
+"idx": 148,
+"user": "It is given that one root of $2x^2 + rx + s = 0$, with $r$ and $s$ real numbers, is $3+2i (i = \\sqrt{-1})$. The value of $s$ is:",
+"src_row": 1151
+},
+{
+"id": "ds172|14627",
+"idx": 149,
+"user": "How many unordered pairs of coprime numbers are there among the integers 2, 3, ..., 30? Recall that two integers are called coprime if they do not have any common natural divisors other than one.",
+"src_row": 14627
+},
+{
+"id": "ds172|28220",
+"idx": 150,
+"user": "The minimum positive period and the minimum value of the function $y=2\\sin(2x+\\frac{\\pi}{6})+1$ are \\_\\_\\_\\_\\_\\_ and \\_\\_\\_\\_\\_\\_, respectively.",
+"src_row": 28220
+},
+{
+"id": "ds172|1727",
+"idx": 151,
+"user": "What is the median of the following list of $4040$ numbers?\n\\[1, 2, 3, \\ldots, 2020, 1^2, 2^2, 3^2, \\ldots, 2020^2\\]",
+"src_row": 1727
+},
+{
+"id": "ds172|24364",
+"idx": 152,
+"user": "Let  $n$  be a positive integer. E. Chen and E. Chen play a game on the  $n^2$  points of an  $n \\times n$  lattice grid. They alternately mark points on the grid such that no player marks a point that is on or inside a non-degenerate triangle formed by three marked points. Each point can be marked only once. The game ends when no player can make a move, and the last player to make a move wins. Determine the number of values of  $n$  between  $1$  and  $2013$  (inclusive) for which the first player can guarantee a win, regardless of the moves that the second player makes.\n\n*Ray Li*",
+"src_row": 24364
+},
+{
+"id": "ds172|15061",
+"idx": 153,
+"user": "A line parallel to side \\( AB \\) of triangle \\( ABC \\) intersects side \\( BC \\) at point \\( M \\) and side \\( AC \\) at point \\( N \\). The area of triangle \\( MCN \\) is twice the area of trapezoid \\( ABMN \\). Find the ratio \\( CM:MB \\).",
+"src_row": 15061
+},
+{
+"id": "ds172|23279",
+"idx": 154,
+"user": "Given the equation $x^{2}-px+q=0$ ($p > 0, q > 0$) with two distinct roots $x_{1}$, $x_{2}$, and the fact that $x_{1}$, $x_{2}$, and $-2$ can be appropriately sorted to form an arithmetic sequence as well as a geometric sequence, find the value of $p \\times q$.",
+"src_row": 23279
+},
+{
+"id": "ds172|861",
+"idx": 155,
+"user": "Five balls are arranged around a circle. Chris chooses two adjacent balls at random and interchanges them. Then Silva does the same, with her choice of adjacent balls to interchange being independent of Chris's. What is the expected number of balls that occupy their original positions after these two successive transpositions?",
+"src_row": 861
+},
+{
+"id": "ds172|14803",
+"idx": 156,
+"user": "Liu Yulei bought 4 packs of yogurt and 4 packs of fresh milk at the supermarket, paying a total of 14 yuan. Later, she returned 2 packs of yogurt and bought 4 more packs of fresh milk, and the cashier gave her 1 yuan back. The price of each pack of yogurt is ____ yuan.",
+"src_row": 14803
+},
+{
+"id": "ds172|19615",
+"idx": 157,
+"user": "Given the hyperbola $C:\\frac{{x}^{2}}{{a}^{2}}-\\frac{{y}^{2}}{{b}^{2}}=1(a > 0,b > 0)$, the line $l$ passing through point $P(3,6)$ intersects $C$ at points $A$ and $B$, and the midpoint of $AB$ is $N(12,15)$. Determine the eccentricity of the hyperbola $C$.",
+"src_row": 19615
+},
+{
+"id": "ds172|20327",
+"idx": 158,
+"user": "Determine the area and the circumference of a circle with the center at the point \\( R(2, -1) \\) and passing through the point \\( S(7, 4) \\). Express your answer in terms of \\( \\pi \\).",
+"src_row": 20327
+},
+{
+"id": "ds172|12005",
+"idx": 159,
+"user": "Given that \\( ABC - A_1B_1C_1 \\) is a right prism with \\(\\angle BAC = 90^\\circ\\), points \\( D_1 \\) and \\( F_1 \\) are the midpoints of \\( A_1B_1 \\) and \\( B_1C_1 \\), respectively. If \\( AB = CA = AA_1 \\), find the cosine of the angle between \\( BD_1 \\) and \\( CF_1 \\).",
+"src_row": 12005
+},
+{
+"id": "ds172|28653",
+"idx": 160,
+"user": "How many distinct pairs of integers \\(x, y\\) are there between 1 and 1000 such that \\(x^{2} + y^{2}\\) is divisible by 49?",
+"src_row": 28653
+},
+{
+"id": "ds172|16450",
+"idx": 161,
+"user": "A space probe travels $5,555,555,555,555$ kilometers in its journey towards a distant star. After reaching its destination, it has traveled $3,333,333,333,333$ kilometers from its last refueling point. How many kilometers did the probe travel before the last refueling point?\nA) $2,111,111,111,111$\nB) $2,222,222,222,222$\nC) $2,333,333,333,333$\nD) $2,444,444,444,444$\nE) $2,555,555,555,555$",
+"src_row": 16450
+},
+{
+"id": "ds172|7774",
+"idx": 162,
+"user": "Quadrilateral \\(ABCD\\) is such that \\(\\angle BAC = \\angle CAD = 60^\\circ\\) and \\(AB + AD = AC\\). It is also known that \\(\\angle ACD = 23^\\circ\\). How many degrees is \\(\\angle ABC\\)?",
+"src_row": 7774
+},
+{
+"id": "ds172|21674",
+"idx": 163,
+"user": "In the diagram, $ABCD$ is a trapezoid with bases $AB$ and $CD$ such that $AB$ is parallel to $CD$ and $CD$ is three times the length of $AB$. The area of $ABCD$ is $27$. Find the area of $\\triangle ABC$.\n\n[asy]\ndraw((0,0)--(3,6)--(9,6)--(12,0)--cycle);\ndraw((3,6)--(0,0));\nlabel(\"$A$\",(0,0),W);\nlabel(\"$B$\",(3,6),NW);\nlabel(\"$C$\",(9,6),NE);\nlabel(\"$D$\",(12,0),E);\n[/asy]",
+"src_row": 21674
+},
+{
+"id": "ds172|2497",
+"idx": 164,
+"user": "The cost $C$ of sending a parcel post package weighing $P$ pounds, $P$ an integer, is $10$ cents for the first pound and $3$ cents for each additional pound. The formula for the cost is:",
+"src_row": 2497
+},
+{
+"id": "ds172|28534",
+"idx": 165,
+"user": "A company's capital increases by a factor of two each year compared to the previous year after dividends have been paid, with a fixed dividend of 50 million yuan paid to shareholders at the end of each year. The company's capital after dividends were paid at the end of 2010 was 1 billion yuan.\n\n(i) Find the capital of the company at the end of 2014 after dividends have been paid;\n\n(ii) Find the year from which the company's capital after dividends have been paid exceeds 32.5 billion yuan.",
+"src_row": 28534
+},
+{
+"id": "ds172|24980",
+"idx": 166,
+"user": "For a transatlantic flight, three flight attendants are selected by lot from 20 girls competing for these positions. Seven of them are blondes, and the rest are brunettes. What is the probability that among the three chosen flight attendants there will be at least one blonde and at least one brunette?",
+"src_row": 24980
+},
+{
+"id": "ds172|28639",
+"idx": 167,
+"user": "Given a line $l$ passes through the foci of the ellipse $\\frac {y^{2}}{2}+x^{2}=1$ and intersects the ellipse at points P and Q. The perpendicular bisector of segment PQ intersects the x-axis at point M. The maximum area of $\\triangle MPQ$ is __________.",
+"src_row": 28639
+},
+{
+"id": "ds172|6277",
+"idx": 168,
+"user": "The writer Arthur has $n \\ge1$ co-authors who write books with him. Each book has a list of authors including Arthur himself. No two books have the same set of authors. At a party with all his co-author, each co-author writes on a note how many books they remember having written with Arthur. Inspecting the numbers on the notes, they discover that the numbers written down are the first $n$ Fibonacci numbers (defined by $F_1 = F_2 = 1$ and $F_{k+2}= F_{k+1} + F_k$). For which $n$ is it possible that none of the co-authors had a lapse of memory?",
+"src_row": 6277
+},
+{
+"id": "ds172|1418",
+"idx": 169,
+"user": "If $a > 1$, then the sum of the real solutions of \n$\\sqrt{a - \\sqrt{a + x}} = x$",
+"src_row": 1418
+},
+{
+"id": "ds172|4417",
+"idx": 170,
+"user": "How many functions $f:\\{0,1\\}^{3} \\rightarrow\\{0,1\\}$ satisfy the property that, for all ordered triples \\left(a_{1}, a_{2}, a_{3}\\right) and \\left(b_{1}, b_{2}, b_{3}\\right) such that $a_{i} \\geq b_{i}$ for all $i, f\\left(a_{1}, a_{2}, a_{3}\\right) \\geq f\\left(b_{1}, b_{2}, b_{3}\\right)$?",
+"src_row": 4417
+},
+{
+"id": "ds172|10705",
+"idx": 171,
+"user": "Let \\( n \\) be a positive integer, \\( [x] \\) be the greatest integer less than or equal to the real number \\( x \\), and \\( \\{x\\}=x-[x] \\).\n(1) Find all positive integers \\( n \\) satisfying \\( \\sum_{k=1}^{2013}\\left[\\frac{k n}{2013}\\right]=2013+n \\);\n(2) Find all positive integers \\( n \\) that make \\( \\sum_{k=1}^{2013}\\left\\{\\frac{k n}{2013}\\right\\} \\) attain its maximum value, and determine this maximum value.",
+"src_row": 10705
+},
+{
+"id": "ds172|19209",
+"idx": 172,
+"user": "Given $\\frac{\\sin \\alpha \\cos \\alpha }{1-\\cos 2\\alpha }=\\frac{1}{4}$, $\\tan (\\alpha-\\beta)=2$, calculate $\\tan (\\beta-2\\alpha)$.",
+"src_row": 19209
+},
+{
+"id": "ds172|8791",
+"idx": 173,
+"user": "Given that the random variable $\\xi$ follows a normal distribution $N(2, \\sigma^2)$, and $P(\\xi < 3) = 0.6$, find $P(1 < \\xi < 2)$.",
+"src_row": 8791
+},
+{
+"id": "ds172|19845",
+"idx": 174,
+"user": "Find the value of $c$ if the roots of the quadratic $9x^2 - 5x + c$ are $\\frac{-5\\pm i\\sqrt{415}}{18}$.",
+"src_row": 19845
+},
+{
+"id": "ds172|13201",
+"idx": 175,
+"user": "Given the function $f(x) = x^3 - 3x^2 - 9x + 1$, find the intervals of monotonicity and the extrema of $f(x)$.",
+"src_row": 13201
+},
+{
+"id": "ds172|29739",
+"idx": 176,
+"user": "Find one third of 7.2, expressed as a simplified fraction or a mixed number.",
+"src_row": 29739
+},
+{
+"id": "ds172|25400",
+"idx": 177,
+"user": "In a park, 10,000 trees are planted in a square grid pattern (100 rows of 100 trees). What is the maximum number of trees that can be cut down such that if one stands on any stump, no other stumps are visible? (Trees can be considered thin enough for this condition.)\n",
+"src_row": 25400
+},
+{
+"id": "ds172|21834",
+"idx": 178,
+"user": "A rectangle can be divided into \\( n \\) equal squares. The same rectangle can also be divided into \\( n + 76 \\) equal squares. Find all possible values of \\( n \\).",
+"src_row": 21834
+},
+{
+"id": "ds172|32876",
+"idx": 179,
+"user": "The bottoms of two vertical poles are 20 feet apart on a flat ground. One pole is 8 feet tall and the other is 18 feet tall. Simultaneously, the ground between the poles is sloped, with the base of the taller pole being 2 feet higher than the base of the shorter pole due to the slope. Calculate the length in feet of a wire stretched from the top of the shorter pole to the top of the taller pole.",
+"src_row": 32876
+},
+{
+"id": "ds172|2547",
+"idx": 180,
+"user": "A finite sequence of three-digit integers has the property that the tens and units digits of each term are, respectively, the hundreds and tens digits of the next term, and the tens and units digits of the last term are, respectively, the hundreds and tens digits of the first term. For example, such a sequence might begin with the terms 247, 475, and 756 and end with the term 824. Let $S$ be the sum of all the terms in the sequence. What is the largest prime factor that always divides $S$?",
+"src_row": 2547
+},
+{
+"id": "ds172|2388",
+"idx": 181,
+"user": "What is the largest number of acute angles that a convex hexagon can have?",
+"src_row": 2388
+},
+{
+"id": "ds172|6012",
+"idx": 182,
+"user": "A number $p$ is $perfect$ if the sum of its divisors, except $p$ is $p$. Let $f$ be a function such that:\n\n$f(n)=0$, if n is perfect\n$f(n)=0$, if the last digit of n is 4\n$f(a.b)=f(a)+f(b)$\n\nFind $f(1998)$",
+"src_row": 6012
+},
+{
+"id": "ds172|692",
+"idx": 183,
+"user": "A coin is altered so that the probability that it lands on heads is less than $\\frac{1}{2}$ and when the coin is flipped four times, the probability of an equal number of heads and tails is $\\frac{1}{6}$. What is the probability that the coin lands on heads?",
+"src_row": 692
+},
+{
+"id": "ds172|27550",
+"idx": 184,
+"user": "A bag contains 4 red, 3 blue, and 6 yellow marbles. One marble is drawn and removed from the bag but is only considered in the new count if it is yellow. What is the probability, expressed as a fraction, of then drawing one marble which is either red or blue from the updated contents of the bag?",
+"src_row": 27550
+},
+{
+"id": "ds172|1110",
+"idx": 185,
+"user": "In $\\triangle ABC$, side $a = \\sqrt{3}$, side $b = \\sqrt{3}$, and side $c > 3$. Let $x$ be the largest number such that the magnitude, in degrees, of the angle opposite side $c$ exceeds $x$. Then $x$ equals:",
+"src_row": 1110
+},
+{
+"id": "ds172|14259",
+"idx": 186,
+"user": "Given \\( x \\in [0, 2\\pi] \\), determine the maximum value of the function \n\\[ \nf(x) = \\sqrt{4 \\cos^2 x + 4 \\sqrt{6} \\cos x + 6} + \\sqrt{4 \\cos^2 x - 8 \\sqrt{6} \\cos x + 4 \\sqrt{2} \\sin x + 22}.\n\\]",
+"src_row": 14259
+},
+{
+"id": "ds172|11487",
+"idx": 187,
+"user": "How many unique five-digit numbers greater than 20000, using the digits 1, 2, 3, 4, and 5 without repetition, can be formed such that the hundreds place is not the digit 3?",
+"src_row": 11487
+},
+{
+"id": "ds172|31873",
+"idx": 188,
+"user": "Given the function $f(x)= \\frac{x}{4} + \\frac{a}{x} - \\ln x - \\frac{3}{2}$, where $a \\in \\mathbb{R}$, and the curve $y=f(x)$ has a tangent at the point $(1,f(1))$ which is perpendicular to the line $y=\\frac{1}{2}x$.  \n(i) Find the value of $a$;  \n(ii) Determine the intervals of monotonicity and the extreme values for the function $f(x)$.",
+"src_row": 31873
+},
+{
+"id": "ds172|30005",
+"idx": 189,
+"user": "In the rectangular coordinate system, the symmetric point of point $A(-2,1,3)$ with respect to the $x$-axis is point $B$. It is also known that $C(x,0,-2)$, and $|BC|=3 \\sqrt{2}$. Find the value of $x$.",
+"src_row": 30005
+},
+{
+"id": "ds172|15769",
+"idx": 190,
+"user": "Given the numbers \\(1, 2, 3, \\ldots, 1000\\). Find the largest number \\(m\\) with the following property: no matter which \\(m\\) of these numbers are removed, among the remaining \\(1000-m\\) numbers, there will be two such that one of them divides the other.",
+"src_row": 15769
+},
+{
+"id": "ds172|15550",
+"idx": 191,
+"user": "\\(\\triangle ABC\\) is equilateral with side length 4. \\(D\\) is a point on \\(BC\\) such that \\(BD = 1\\). If \\(r\\) and \\(s\\) are the radii of the inscribed circles of \\(\\triangle ADB\\) and \\(\\triangle ADC\\) respectively, find \\(rs\\).",
+"src_row": 15550
+},
+{
+"id": "ds172|27383",
+"idx": 192,
+"user": "As shown in the diagram, a cube with a side length of 12 cm is cut once. The cut is made along \\( IJ \\) and exits through \\( LK \\), such that \\( AI = DL = 4 \\) cm, \\( JF = KG = 3 \\) cm, and the section \\( IJKL \\) is a rectangle. The total surface area of the two resulting parts of the cube after the cut is \\( \\quad \\) square centimeters.",
+"src_row": 27383
+},
+{
+"id": "ds172|29551",
+"idx": 193,
+"user": "Let $\\triangle XYZ$ have side lengths $XY=15$, $XZ=20$, and $YZ=25$. Inside $\\angle XYZ$, there are two circles: one is tangent to the rays $\\overline{XY}$, $\\overline{XZ}$, and the segment $\\overline{YZ}$, while the other is tangent to the extension of $\\overline{XY}$ beyond $Y$, $\\overline{XZ}$, and $\\overline{YZ}$. Compute the distance between the centers of these two circles.",
+"src_row": 29551
+},
+{
+"id": "ds172|18264",
+"idx": 194,
+"user": "Given an arithmetic sequence $\\{a_{n}\\}$, where $a_{1}+a_{8}=2a_{5}-2$ and $a_{3}+a_{11}=26$, calculate the sum of the first 2022 terms of the sequence $\\{a_{n} \\cdot \\cos n\\pi\\}$.",
+"src_row": 18264
+},
+{
+"id": "ds172|16769",
+"idx": 195,
+"user": "In a triangular pyramid $P-ABC$, $PC \\perp$ plane $ABC$, $\\angle CAB=90^{\\circ}$, $PC=3$, $AC=4$, $AB=5$, find the surface area of the circumscribed sphere of the triangular pyramid.",
+"src_row": 16769
+},
+{
+"id": "ds172|4850",
+"idx": 196,
+"user": "Betty has a $3 \\times 4$ grid of dots. She colors each dot either red or maroon. Compute the number of ways Betty can color the grid such that there is no rectangle whose sides are parallel to the grid lines and whose vertices all have the same color.",
+"src_row": 4850
+},
+{
+"id": "ds172|4347",
+"idx": 197,
+"user": "Let $A B C$ be a triangle with $A B=A C=\\frac{25}{14} B C$. Let $M$ denote the midpoint of $\\overline{B C}$ and let $X$ and $Y$ denote the projections of $M$ onto $\\overline{A B}$ and $\\overline{A C}$, respectively. If the areas of triangle $A B C$ and quadrilateral $A X M Y$ are both positive integers, find the minimum possible sum of these areas.",
+"src_row": 4347
+},
+{
+"id": "ds172|479",
+"idx": 198,
+"user": "A sequence of numbers is defined by $D_0=0,D_1=0,D_2=1$ and $D_n=D_{n-1}+D_{n-3}$ for $n\\ge 3$. What are the parities (evenness or oddness) of the triple of numbers $(D_{2021},D_{2022},D_{2023})$, where $E$ denotes even and $O$ denotes odd?",
+"src_row": 479
+},
+{
+"id": "ds172|26694",
+"idx": 199,
+"user": "Given vectors $\\overrightarrow {OA} = (1, -2)$, $\\overrightarrow {OB} = (4, -1)$, $\\overrightarrow {OC} = (m, m+1)$.\n(1) If $\\overrightarrow {AB} \\parallel \\overrightarrow {OC}$, find the value of the real number $m$;\n(2) If $\\triangle ABC$ is a right-angled triangle, find the value of the real number $m$.",
+"src_row": 26694
+},
+{
+"id": "ds172|25106",
+"idx": 200,
+"user": "There are  $n\\leq 99$  people around a circular table. At every moment everyone can either be truthful (always says the truth) or a liar (always lies). Initially some of people (possibly none) are truthful and the rest are liars. At every minute everyone answers at the same time the question \"Is your left neighbour truthful or a liar?\" and then becomes the same type of person as his answer. Determine the largest  $n$  for which, no matter who are the truthful people in the beginning, at some point everyone will become truthful forever.",
+"src_row": 25106
+},
+{
+"id": "ds172|9547",
+"idx": 201,
+"user": "For every integer $k$ with $k > 0$, let $R(k)$ be the probability that\n\\[\n\\left[\\frac{n}{k}\\right] + \\left[\\frac{200 - n}{k}\\right] = \\left[\\frac{200}{k}\\right]\n\\]\nfor an integer $n$ randomly chosen from the interval $1 \\leq n \\leq 199$. What is the minimum possible value of $R(k)$ over the integers $k$ in the interval $1 \\leq k \\leq 199$?\nA) $\\frac{1}{4}$\nB) $\\frac{1}{2}$\nC) $\\frac{2}{3}$\nD) $\\frac{3}{4}$\nE) $\\frac{4}{5}$",
+"src_row": 9547
+},
+{
+"id": "ds172|32373",
+"idx": 202,
+"user": "From 50 products, 10 are selected for inspection. The total number of items is \\_\\_\\_\\_\\_\\_\\_, and the sample size is \\_\\_\\_\\_\\_\\_.",
+"src_row": 32373
+},
+{
+"id": "ds172|19851",
+"idx": 203,
+"user": "If Fang Fang cuts a piece of paper into 9 pieces, then selects one of the resulting pieces to cut into 9 pieces again, and so on, determine the number of cuts made to achieve a total of 2009 paper pieces.",
+"src_row": 19851
+},
+{
+"id": "ds172|3207",
+"idx": 204,
+"user": "A point in three-space has distances $2,6,7,8,9$ from five of the vertices of a regular octahedron. What is its distance from the sixth vertex?",
+"src_row": 3207
+},
+{
+"id": "ds172|5035",
+"idx": 205,
+"user": "Let $n$ be a positive integer. Given that $n^{n}$ has 861 positive divisors, find $n$.",
+"src_row": 5035
+},
+{
+"id": "ds172|2160",
+"idx": 206,
+"user": "Points $A,B,C$ and $D$ lie on a line, in that order, with $AB = CD$ and $BC = 12$. Point $E$ is not on the line, and $BE = CE = 10$. The perimeter of $\\triangle AED$ is twice the perimeter of $\\triangle BEC$. Find $AB$.",
+"src_row": 2160
+},
+{
+"id": "ds172|30200",
+"idx": 207,
+"user": "Mrs. Delta's language class has 52 students, each with unique initials, and no two students have initials that are alphabetically consecutive (e.g., AB cannot follow AC directly). Assuming Y is considered a consonant, what is the probability of randomly picking a student whose initials (each first and last name starts with the same letter, like AA, BB) are both vowels? Express your answer as a common fraction.",
+"src_row": 30200
+},
+{
+"id": "ds172|16946",
+"idx": 208,
+"user": "Find the remainder when $2^{2^{2^2}}$ is divided by $500$.",
+"src_row": 16946
+},
+{
+"id": "ds172|18867",
+"idx": 209,
+"user": "The increasing sequence of positive integers $b_1,$ $b_2,$ $b_3,$ $\\dots$ has the property that\n\\[b_{n + 2} = b_{n + 1} + b_n\\]for all $n \\ge 1.$ If $b_6 = 60,$ then find $b_7.$",
+"src_row": 18867
+},
+{
+"id": "ds172|4568",
+"idx": 210,
+"user": "Let the function $f: \\mathbb{Z} \\rightarrow \\mathbb{Z}$ take only integer inputs and have integer outputs. For any integers $x$ and $y$, $f$ satisfies $f(x)+f(y)=f(x+1)+f(y-1)$. If $f(2016)=6102$ and $f(6102)=2016$, what is $f(1)$?",
+"src_row": 4568
+},
+{
+"id": "ds172|23831",
+"idx": 211,
+"user": "The mean of the set of numbers $\\{106, 102, 95, 103, 100, y, x\\}$ is 104. What is the median of this set of seven numbers?",
+"src_row": 23831
+},
+{
+"id": "ds172|13380",
+"idx": 212,
+"user": "\nCompute the definite integral:\n\n$$\n\\int_{0}^{1} \\frac{x^{4}}{\\left(2-x^{2}\\right)^{3 / 2}} \\, dx\n$$",
+"src_row": 13380
+},
+{
+"id": "ds172|6399",
+"idx": 213,
+"user": "$100$ children stand in a line each having $100$ candies. In one move, one of them may take some of their candies and distribute them to a non-empty set of the remaining children. After what least number of moves can it happen that no two children have the same number of candies?",
+"src_row": 6399
+},
+{
+"id": "ds172|10627",
+"idx": 214,
+"user": "Given the hyperbola $C$: $\\frac{x^{2}}{4}-y^{2}=1$ with left and right foci $F\\_1$ and $F\\_2$ respectively, find the area of the quadrilateral $P\\_1P\\_2P\\_3P\\_4$ for a point $P$ on the hyperbola that satisfies $\\overrightarrow{PF_{1}}\\cdot \\overrightarrow{PF_{2}}=0$.",
+"src_row": 10627
+},
+{
+"id": "ds172|31743",
+"idx": 215,
+"user": "There are 99 positive integers, and their sum is 101101. The greatest possible value of the greatest common divisor of these 99 positive integers is:",
+"src_row": 31743
+},
+{
+"id": "ds172|32437",
+"idx": 216,
+"user": "Given a point $P$ on the curve $y= \\frac{1}{2}e^{x}$ and a point $Q$ on the curve $y=\\ln (2x)$, determine the minimum value of $|PQ|$.",
+"src_row": 32437
+},
+{
+"id": "ds172|31026",
+"idx": 217,
+"user": "Samantha leaves her house at 7:15 a.m. to catch the school bus, starts her classes at 8:00 a.m., and has 8 classes that last 45 minutes each, a 40-minute lunch break, and spends an additional 90 minutes in extracurricular activities. If she takes the bus home and arrives back at 5:15 p.m., calculate the total time spent on the bus.",
+"src_row": 31026
+},
+{
+"id": "ds172|18079",
+"idx": 218,
+"user": "Find the number of integers \\( n \\) that satisfy\n\\[ 15 < n^2 < 120. \\]",
+"src_row": 18079
+},
+{
+"id": "ds172|11589",
+"idx": 219,
+"user": "Let \\( x \\) and \\( y \\) be positive numbers, and let \\( s \\) be the smallest of the numbers \\( x \\), \\( y + \\frac{1}{x} \\), and \\( \\frac{1}{y} \\). Find the maximum possible value of \\( s \\). For which values of \\( x \\) and \\( y \\) is it achieved?",
+"src_row": 11589
+},
+{
+"id": "ds172|26325",
+"idx": 220,
+"user": "Let $\\overline{AB}$ be a diameter in a circle of radius $10$. Let $\\overline{CD}$ be a chord in the circle that intersects $\\overline{AB}$ at a point $E$ such that $BE=4$ and $\\angle AEC = 30^{\\circ}.$ Compute the sum $CE^2 + DE^2$.",
+"src_row": 26325
+},
+{
+"id": "ds172|31714",
+"idx": 221,
+"user": "Given four points  $O,\\ A,\\ B,\\ C$  on a plane such that  $OA=4,\\ OB=3,\\ OC=2,\\ \\overrightarrow{OB}\\cdot \\overrightarrow{OC}=3.$ Find the maximum area of  $\\triangle{ABC}$ .",
+"src_row": 31714
+},
+{
+"id": "ds172|13878",
+"idx": 222,
+"user": "Let \\( a \\) and \\( b \\) be real numbers such that \\( a + b = 1 \\). Then, the minimum value of \n\\[ \nf(a, b) = 3 \\sqrt{1 + 2a^2} + 2 \\sqrt{40 + 9b^2} \n\\] \nis ______.",
+"src_row": 13878
+},
+{
+"id": "ds172|25960",
+"idx": 223,
+"user": "Given the function $f(x)=2\\sqrt{2}\\cos x\\sin\\left(x+\\frac{\\pi}{4}\\right)-1$.  \n(I) Find the value of $f\\left(\\frac{\\pi}{4}\\right)$;  \n(II) Find the maximum and minimum values of $f(x)$ in the interval $\\left[0, \\frac{\\pi}{2}\\right]$.",
+"src_row": 25960
+},
+{
+"id": "ds172|7323",
+"idx": 224,
+"user": "An ant makes a sequence of moves on a cube where a move consists of walking from one vertex to an adjacent vertex along an edge of the cube. Initially the ant is at a vertex of the bottom face of the cube and chooses one of the three adjacent vertices to move to as its first move. For all moves after the first move, the ant does not return to its previous vertex, but chooses to move to one of the other two adjacent vertices. All choices are selected at random so that each of the possible moves is equally likely. The probability that after exactly $8$ moves that ant is at a vertex of the top face on the cube is $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n.$",
+"src_row": 7323
+},
+{
+"id": "ds172|10156",
+"idx": 225,
+"user": "Given that the first four terms of a geometric sequence $\\{a\\_n\\}$ have a sum of $S\\_4=5$, and $4a\\_1,\\;\\; \\frac {3}{2}a\\_2\\;,\\;a\\_2$ form an arithmetic sequence.\n(I) Find the general term formula for $\\{a\\_n\\}$;\n(II) Let $\\{b\\_n\\}$ be an arithmetic sequence with first term $2$ and common difference $-a\\_1$. Its first $n$ terms' sum is $T\\_n$. Find the maximum positive integer $n$ that satisfies $T_{n-1} > 0$.",
+"src_row": 10156
+},
+{
+"id": "ds172|26406",
+"idx": 226,
+"user": "In triangle $\\triangle ABC$, the opposite sides of angles $A$, $B$, and $C$ are $a$, $b$, and $c$ respectively, and $\\sqrt{3}b\\cos A - a\\sin B = 0$. $D$ is the midpoint of $AB$, $AC = 2$, and $CD = 2\\sqrt{3}$. Find:\n\n$(\u2160)$ The measure of angle $A$;\n\n$(\u2161)$ The value of $a$.",
+"src_row": 26406
+},
+{
+"id": "ds172|11576",
+"idx": 227,
+"user": "During the Double 11 shopping festival, a certain online store purchased two types of toys, $A$ and $B$, directly from the factory. The purchase price and selling price are as shown in the table: (Note: Profit = Selling Price - Purchase Price)\n\n|          | $A$ toy | $B$ toy |\n|----------|---------|---------|\n| Purchase Price (\u5143 per item) | $28$ | $24$ |\n| Selling Price (\u5143 per item) | $40$ | $36$ |\n\n$(1)$ If the online store purchases a total of $50$ toys of types $A$ and $B$ for $1320$ yuan, find the number of each type of toy purchased.  \n$(2)$ After the Double 11 festival, the online store plans to reduce the price of type $A$ toys for sale. If sold at the original price, an average of $8$ toys can be sold per day. For each yuan reduction in price, an average of $1$ additional toy can be sold per day. What should be the selling price per item of type $A$ toys in order to make the average daily profit from selling type $A$ toys $96$ yuan?",
+"src_row": 11576
+},
+{
+"id": "ds172|23945",
+"idx": 228,
+"user": "Given a group with the numbers $-3, 0, 5, 8, 11, 13$, and the following rules: the largest isn't first, and it must be within the first four places, the smallest isn't last, and it must be within the last four places, and the median isn't in the first or last position, determine the average of the first and last numbers.",
+"src_row": 23945
+},
+{
+"id": "ds172|5374",
+"idx": 229,
+"user": "In the $3 \times 3$ grid shown, the central square contains the integer 5. The remaining eight squares contain $a, b, c, d, e, f, g, h$, which are each to be replaced with an integer from 1 to 9, inclusive. Integers can be repeated. There are $N$ ways to complete the grid so that the sums of the integers along each row, along each column, and along the two main diagonals are all divisible by 5. What are the rightmost two digits of $N$?",
+"src_row": 5374
+},
+{
+"id": "ds172|7353",
+"idx": 230,
+"user": "Find the number of positive integers $n \\le 600$ whose value can be uniquely determined when the values of $\\left\\lfloor \\frac n4\\right\\rfloor$, $\\left\\lfloor\\frac n5\\right\\rfloor$, and $\\left\\lfloor\\frac n6\\right\\rfloor$ are given, where $\\lfloor x \\rfloor$ denotes the greatest integer less than or equal to the real number $x$.",
+"src_row": 7353
+},
+{
+"id": "ds172|10538",
+"idx": 231,
+"user": "$ (a_n)_{n \\equal{} 1}^\\infty$  is defined on real numbers with  $ a_n \\not \\equal{} 0$ ,  $ a_na_{n \\plus{} 3} \\equal{} a_{n \\plus{} 2}a_{n \\plus{} 5}$  and  $ a_1a_2 \\plus{} a_3a_4 \\plus{} a_5a_6 \\equal{} 6$ . So   $ a_1a_2 \\plus{} a_3a_4 \\plus{} \\cdots \\plus{}a_{41}a_{42} \\equal{} ?$",
+"src_row": 10538
+},
+{
+"id": "ds172|18242",
+"idx": 232,
+"user": "Let  $S$  be the set of all real numbers  $x$  such that  $0 \\le x \\le 2016 \\pi$  and  $\\sin x < 3 \\sin(x/3)$ .  The set  $S$  is the union of a finite number of disjoint intervals.  Compute the total length of all these intervals.",
+"src_row": 18242
+},
+{
+"id": "ds172|10626",
+"idx": 233,
+"user": "A circle is inscribed in a right triangle. The point of tangency divides the hypotenuse into two segments of lengths $6 \\mathrm{~cm}$ and $7 \\mathrm{~cm}$. Calculate the area of the triangle.",
+"src_row": 10626
+},
+{
+"id": "ds172|2910",
+"idx": 234,
+"user": "Let $a_i,b_i,i=1,\\cdots,n$ are nonnegitive numbers,and $n\\ge 4$,such that $a_1+a_2+\\cdots+a_n=b_1+b_2+\\cdots+b_n>0$.\n\nFind the maximum of $\\frac{\\sum_{i=1}^n a_i(a_i+b_i)}{\\sum_{i=1}^n b_i(a_i+b_i)}$",
+"src_row": 2910
+},
+{
+"id": "ds172|13046",
+"idx": 235,
+"user": "Yesterday, Sasha cooked soup and added too little salt, so he had to add more salt later. Today he doubled the amount of salt, but still had to add more salt, though only half as much as yesterday. By what factor does Sasha need to increase today's portion of salt so that tomorrow he does not have to add any more salt?\n\n(Each day, Sasha cooks the same amount of soup.)",
+"src_row": 13046
+},
+{
+"id": "ds172|23377",
+"idx": 236,
+"user": "Let  $F_n$  be the nth Fibonacci number, defined by  $F_1 = F_2 = 1$  and  $F_n = F_{n-1} + F_{n-2}$  for  $n > 2$ . Let  $A_0, A_1, A_2,\\cdots$  be a sequence of points on a circle of radius  $1$  such that the minor arc from  $A_{k-1}$  to  $A_k$  runs clockwise and such that\n\\[\\mu(A_{k-1}A_k)=\\frac{4F_{2k+1}}{F_{2k+1}^2+1}\\]\nfor  $k \\geq 1$ , where  $\\mu(XY )$  denotes the radian measure of the arc  $XY$  in the clockwise direction. What is the limit of the radian measure of arc  $A_0A_n$  as  $n$  approaches infinity?",
+"src_row": 23377
+},
+{
+"id": "ds172|12",
+"idx": 237,
+"user": "What is the sum of all possible values of $t$ between $0$ and $360$ such that the triangle in the coordinate plane whose vertices are $(\\cos 40^\\circ,\\sin 40^\\circ)$, $(\\cos 60^\\circ,\\sin 60^\\circ)$, and $(\\cos t^\\circ,\\sin t^\\circ)$ is isosceles?",
+"src_row": 12
+},
+{
+"id": "ds172|22000",
+"idx": 238,
+"user": "Two sectors of a circle of radius $15$ overlap in the same manner as the original problem, with $P$ and $R$ as the centers of the respective circles. The angle at the centers for both sectors is now $45^\\circ$. Determine the area of the shaded region.",
+"src_row": 22000
+},
+{
+"id": "ds172|11407",
+"idx": 239,
+"user": "On the game show $\\text{\\emph{Wheel of Fortunes}}$, you encounter a spinner divided equally into 6 regions labeled as follows: \"Bankrupt,\" \"$600\", \"$100\", \"$2000\", \"$150\", \"$700\". What is the probability that you will accumulate exactly $1450$ in your first three spins without landing on \"Bankrupt\"? Assume each spin is independent and all outcomes have equal likelihood.",
+"src_row": 11407
+},
+{
+"id": "ds172|12697",
+"idx": 240,
+"user": "The following grid represents a mountain range; the number in each cell represents the height of the mountain located there. Moving from a mountain of height \\( a \\) to a mountain of height \\( b \\) takes \\( (b-a)^{2} \\) time. Suppose that you start on the mountain of height 1 and that you can move up, down, left, or right to get from one mountain to the next. What is the minimum amount of time you need to get to the mountain of height 49?",
+"src_row": 12697
+},
+{
+"id": "ds172|18787",
+"idx": 241,
+"user": "Given the function $f(x)=2\\ln (3x)+8x+1$, find the value of $\\underset{\\Delta x\\to 0}{{\\lim }}\\,\\dfrac{f(1-2\\Delta x)-f(1)}{\\Delta x}$.",
+"src_row": 18787
+},
+{
+"id": "ds172|13086",
+"idx": 242,
+"user": "Let  $x, y$  and  $z$  be consecutive integers such that\n\\[\\frac 1x+\\frac 1y+\\frac 1z >\\frac{1}{45}.\\]\nFind the maximum value of  $x + y + z$ .",
+"src_row": 13086
+},
+{
+"id": "ds172|25115",
+"idx": 243,
+"user": "The function $g(x)$ satisfies\n\\[g(x) - 2 g \\left( \\frac{1}{x} \\right) = 3^x\\] for all \\( x \\neq 0 \\). Find $g(2)$.",
+"src_row": 25115
+},
+{
+"id": "ds172|19838",
+"idx": 244,
+"user": "Four consecutive even integers have a product of 6720. What is the largest of these four integers?",
+"src_row": 19838
+},
+{
+"id": "ds172|5904",
+"idx": 245,
+"user": "Which of the following expressions is equal to an odd integer for every integer $n$?",
+"src_row": 5904
+},
+{
+"id": "ds172|25056",
+"idx": 246,
+"user": "For the function $y=f(x)$, if there exists $x_{0} \\in D$ such that $f(-x_{0})+f(x_{0})=0$, then the function $f(x)$ is called a \"sub-odd function\" and $x_{0}$ is called a \"sub-odd point\" of the function. Consider the following propositions:  \n$(1)$ Odd functions are necessarily \"sub-odd functions\";  \n$(2)$ There exists an even function that is a \"sub-odd function\";  \n$(3)$ If the function $f(x)=\\sin (x+ \\frac {\\pi}{5})$ is a \"sub-odd function\", then all \"sub-odd points\" of this function are $\\frac {k\\pi}{2} (k\\in \\mathbb{Z})$;  \n$(4)$ If the function $f(x)=\\lg \\frac {a+x}{1-x}$ is a \"sub-odd function\", then $a=\\pm1$;  \n$(5)$ If the function $f(x)=4^{x}-m\\cdot 2^{x+1}$ is a \"sub-odd function\", then $m\\geqslant \\frac {1}{2}$. Among these, the correct propositions are ______. (Write down the numbers of all propositions you think are correct)",
+"src_row": 25056
+},
+{
+"id": "ds172|13661",
+"idx": 247,
+"user": "Equilateral triangle \\( \\triangle ABC \\) and square \\( ABDE \\) have a common side \\( AB \\). The cosine of the dihedral angle \\( C-ABD \\) is \\(\\frac{\\sqrt{3}}{3}\\). If \\( M \\) and \\( N \\) are the midpoints of \\( AC \\) and \\( BC \\) respectively, then the cosine of the angle between \\( EM \\) and \\( AN \\) is \\(\\qquad\\).",
+"src_row": 13661
+},
+{
+"id": "ds172|31553",
+"idx": 248,
+"user": "How many kings can be placed on an $8 \\times 8$ chessboard without any of them being in check?",
+"src_row": 31553
+},
+{
+"id": "ds172|13910",
+"idx": 249,
+"user": "Arrange all positive integers whose digits sum to 8 in ascending order to form a sequence $\\{a_n\\}$, called the $P$ sequence. Then identify the position of 2015 within this sequence.",
+"src_row": 13910
+},
+{
+"id": "ds172|19210",
+"idx": 250,
+"user": "If $x=1$ is an extremum point of the function $f(x)=(x^{2}+ax-1)e^{x-1}$, determine the maximum value of $f(x)$.",
+"src_row": 19210
+},
+{
+"id": "ds172|5467",
+"idx": 251,
+"user": "A rectangle with dimensions 100 cm by 150 cm is tilted so that one corner is 20 cm above a horizontal line, as shown. To the nearest centimetre, the height of vertex $Z$ above the horizontal line is $(100+x) \\mathrm{cm}$. What is the value of $x$?",
+"src_row": 5467
+},
+{
+"id": "ds172|25525",
+"idx": 252,
+"user": "Let $g: \\mathbb{R} \\to \\mathbb{R}$ be a function such that\n\\[g((x + y)^2) = g(x)^2 - 2xg(y) + 2y^2\\]\nfor all real numbers $x$ and $y.$ Find the number of possible values of $g(1)$ and the sum of all possible values of $g(1)$.",
+"src_row": 25525
+},
+{
+"id": "ds172|8271",
+"idx": 253,
+"user": "Given the ellipse $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1 (a > b > 0)$, the symmetric point $R$ of the left focus $F(-c,0)$ with respect to the line $bx + cy = 0$ is on the ellipse, find the eccentricity of the ellipse.",
+"src_row": 8271
+},
+{
+"id": "ds172|2892",
+"idx": 254,
+"user": "What is the greatest number of consecutive integers whose sum is $45?$",
+"src_row": 2892
+},
+{
+"id": "ds172|27325",
+"idx": 255,
+"user": "The slope angle of the tangent line to the curve $f\\left(x\\right)=- \\frac{ \\sqrt{3}}{3}{x}^{3}+2$ at $x=1$ is $\\tan^{-1}\\left( \\frac{f'\\left(1\\right)}{\\mid f'\\left(1\\right) \\mid} \\right)$, where $f'\\left(x\\right)$ is the derivative of $f\\left(x\\right)$.",
+"src_row": 27325
+},
+{
+"id": "ds172|13002",
+"idx": 256,
+"user": "The number \\( x \\) is such that among the four numbers \\( x - \\sqrt{2} \\), \\( x - \\frac{1}{x} \\), \\( x + \\frac{1}{x} \\), \\( x^2 + 2 \\sqrt{2} \\), exactly one is not an integer. Find all such \\( x \\).",
+"src_row": 13002
+},
+{
+"id": "ds172|31586",
+"idx": 257,
+"user": "In the Cartesian coordinate system, the coordinates of point P(a,b) satisfy $a \\neq b$, and both $a$ and $b$ are elements of the set $\\{1,2,3,4,5,6\\}$. Additionally, the distance from point P to the origin, $|OP|$, is greater than or equal to 5. The number of such points P is ______.",
+"src_row": 31586
+},
+{
+"id": "ds172|29544",
+"idx": 258,
+"user": "Define an ordered quadruple of integers $(a, b, c, d)$ as captivating if $1 \\le a < b < c < d \\le 15$, and $a+d > 2(b+c)$. How many captivating ordered quadruples are there?",
+"src_row": 29544
+},
+{
+"id": "ds172|13550",
+"idx": 259,
+"user": "Three balls are drawn simultaneously from the urn (as described in Problem 4). Find the probability that all the drawn balls are blue (event $B$).",
+"src_row": 13550
+},
+{
+"id": "ds172|16789",
+"idx": 260,
+"user": "Given the function $f(x)=\\sin(2x+ \\frac{\\pi}{6})+\\sin(2x- \\frac{\\pi}{6})+\\cos 2x+a$ ($a\\in\\mathbb{R}$, $a$ is a constant),\n\n(1) Find the smallest positive period of the function;\n\n(2) Find the intervals of monotonic increase of the function;\n\n(3) If $x\\in\\left[0, \\frac{\\pi}{2}\\right]$ and the minimum value of $f(x)$ is $-2$, find the value of $a$.",
+"src_row": 16789
+},
+{
+"id": "ds172|32407",
+"idx": 261,
+"user": "A scientist begins an experiment with a cell culture that starts with some integer number of identical cells. After the first second, one of the cells dies, and every two seconds from there another cell will die (so one cell dies every odd-numbered second from the starting time). Furthermore, after exactly 60 seconds, all of the living cells simultaneously split into two identical copies of itself, and this continues to happen every 60 seconds thereafter. After performing the experiment for awhile, the scientist realizes the population of the culture will be unbounded and quickly shuts down the experiment before the cells take over the world. What is the smallest number of cells that the experiment could have started with?",
+"src_row": 32407
+},
+{
+"id": "ds172|14185",
+"idx": 262,
+"user": "A certain school holds a men's table tennis team competition. The final match adopts a points system. The two teams in the final play three matches in sequence, with the first two matches being men's singles matches and the third match being a men's doubles match. Each participating player can only play in one match in the final. A team that has entered the final has a total of five team members. Now, the team needs to submit the lineup for the final, that is, the list of players for the three matches.  \n$(I)$ How many different lineups are there in total?  \n$(II)$ If player $A$ cannot participate in the men's doubles match due to technical reasons, how many different lineups are there in total?",
+"src_row": 14185
+},
+{
+"id": "ds172|24847",
+"idx": 263,
+"user": "Compute the expressions \n\\[ C = 3 \\times 4 + 5 \\times 6 + 7 \\times 8 + \\cdots + 43 \\times 44 + 45 \\]\nand \n\\[ D = 3 + 4 \\times 5 + 6 \\times 7 + \\cdots + 42 \\times 43 + 44 \\times 45 \\]\nand find the positive difference between integers $C$ and $D$.",
+"src_row": 24847
+},
+{
+"id": "ds172|30490",
+"idx": 264,
+"user": "Among all the five-digit numbers formed without repeating digits using 0, 1, 2, 3, and 4, if arranged in ascending order, what position would the number 12340 occupy?",
+"src_row": 30490
+},
+{
+"id": "ds172|978",
+"idx": 265,
+"user": "One hundred students at Century High School participated in the AHSME last year, and their mean score was 100. The number of non-seniors taking the AHSME was $50\\%$ more than the number of seniors, and the mean score of the seniors was $50\\%$ higher than that of the non-seniors. What was the mean score of the seniors?",
+"src_row": 978
+},
+{
+"id": "ds172|17026",
+"idx": 266,
+"user": "Given $\\sin\\alpha= \\frac {2 \\sqrt {2}}{3}$, $\\cos(\\alpha+\\beta)=- \\frac {1}{3}$, and $\\alpha, \\beta\\in(0, \\frac {\\pi}{2})$, determine the value of $\\sin(\\alpha-\\beta)$.",
+"src_row": 17026
+},
+{
+"id": "ds172|2869",
+"idx": 267,
+"user": "Two boys $A$ and $B$ start at the same time to ride from Port Jervis to Poughkeepsie, $60$ miles away. $A$ travels $4$ miles an hour slower than $B$. $B$ reaches Poughkeepsie and at once turns back meeting $A$ $12$ miles from Poughkeepsie. The rate of $A$ was:",
+"src_row": 2869
+},
+{
+"id": "ds172|27392",
+"idx": 268,
+"user": "In the equilateral triangle \\(PQR\\), \\(S\\) is the midpoint of \\(PR\\), and \\(T\\) is on \\(PQ\\) such that \\(PT=1\\) and \\(TQ=3\\). Many circles can be drawn inside the quadrilateral \\(QRST\\) such that no part extends outside of \\(QRST\\). The radius of the largest such circle is closest to:",
+"src_row": 27392
+},
+{
+"id": "ds172|29008",
+"idx": 269,
+"user": "Find the number of different complex numbers $z$ such that $|z|=1$ and $z^{7!}-z^{6!}$ is a real number.",
+"src_row": 29008
+},
+{
+"id": "ds172|30754",
+"idx": 270,
+"user": "Given the circle with radius $6\\sqrt{2}$, diameter $\\overline{AB}$, and chord $\\overline{CD}$ intersecting $\\overline{AB}$ at point $E$, where $BE = 3\\sqrt{2}$ and $\\angle AEC = 60^{\\circ}$, calculate $CE^2+DE^2$.",
+"src_row": 30754
+},
+{
+"id": "ds172|8504",
+"idx": 271,
+"user": "Let the complex numbers \\(z\\) and \\(w\\) satisfy \\(|z| = 3\\) and \\((z + \\bar{w})(\\bar{z} - w) = 7 + 4i\\), where \\(i\\) is the imaginary unit and \\(\\bar{z}\\), \\(\\bar{w}\\) denote the conjugates of \\(z\\) and \\(w\\) respectively. Find the modulus of \\((z + 2\\bar{w})(\\bar{z} - 2w)\\).",
+"src_row": 8504
+},
+{
+"id": "ds172|28868",
+"idx": 272,
+"user": "Place the numbers 1, 2, 3, 4, 2, 6, 7, and 8 at the eight vertices of a cube such that the sum of the numbers on any given face is at least 10. Determine the minimum possible sum of the numbers on each face.",
+"src_row": 28868
+},
+{
+"id": "ds172|13325",
+"idx": 273,
+"user": "Three volleyballs with a radius of 18 lie on a horizontal floor, each pair touching one another. A tennis ball with a radius of 6 is placed on top of them, touching all three volleyballs. Find the distance from the top of the tennis ball to the floor. (All balls are spherical in shape.)",
+"src_row": 13325
+},
+{
+"id": "ds172|20357",
+"idx": 274,
+"user": "Alice has 4 sisters and 6 brothers. Given that Alice's sister Angela has S sisters and B brothers, calculate the product of S and B.",
+"src_row": 20357
+},
+{
+"id": "ds172|26857",
+"idx": 275,
+"user": "What is the ratio of the area of a regular hexagon inscribed in an equilateral triangle with side length $s$ to the area of a regular hexagon inscribed in a circle with radius $r$? Assume the height of the equilateral triangle equals the diameter of the circle, thus $s = r \\sqrt{3}$.",
+"src_row": 26857
+},
+{
+"id": "ds172|27949",
+"idx": 276,
+"user": "Students are in classroom with  $n$  rows. In each row there are  $m$  tables. It's given that  $m,n \\geq 3$ . At each table there is exactly one student. We call neighbours of the student students sitting one place right, left to him, in front of him and behind him. Each student shook hands with his neighbours. In the end there were  $252$  handshakes. How many students were in the classroom?",
+"src_row": 27949
+},
+{
+"id": "ds172|15137",
+"idx": 277,
+"user": "How many natural numbers are there whose square and cube together require 10 digits to describe?",
+"src_row": 15137
+},
+{
+"id": "ds172|11338",
+"idx": 278,
+"user": "The ratio of the magnitudes of two angles of a triangle is 2, and the difference in lengths of the sides opposite these angles is 2 cm; the length of the third side of the triangle is 5 cm. Calculate the area of the triangle.",
+"src_row": 11338
+},
+{
+"id": "ds172|25002",
+"idx": 279,
+"user": "Two machine tools, A and B, produce the same product. The products are divided into first-class and second-class according to quality. In order to compare the quality of the products produced by the two machine tools, each machine tool produced 200 products. The quality of the products is as follows:<br/>\n\n|          | First-class | Second-class | Total |\n|----------|-------------|--------------|-------|\n| Machine A | 150         | 50           | 200   |\n| Machine B | 120         | 80           | 200   |\n| Total    | 270         | 130          | 400   |\n\n$(1)$ What are the frequencies of first-class products produced by Machine A and Machine B, respectively?<br/>\n$(2)$ Can we be $99\\%$ confident that there is a difference in the quality of the products produced by Machine A and Machine B?<br/>\nGiven: $K^{2}=\\frac{n(ad-bc)^{2}}{(a+b)(c+d)(a+c)(b+d)}$.<br/>\n\n| $P(K^{2}\\geqslant k)$ | 0.050 | 0.010 | 0.001 |\n|-----------------------|-------|-------|-------|\n| $k$                   | 3.841 | 6.635 | 10.828|",
+"src_row": 25002
+},
+{
+"id": "ds172|24523",
+"idx": 280,
+"user": "For all values of $x$ for which it is defined, let $g(x) = \\cot \\frac{x}{2} - \\cot 2x$. This expression can be written as\n\\[g(x) = \\frac{\\sin kx}{\\sin \\frac{x}{2} \\sin 2x}.\\]\nFind the value of $k$.",
+"src_row": 24523
+},
+{
+"id": "ds172|8599",
+"idx": 281,
+"user": "Given the numbers 2, 3, 4, 3, 1, 6, 3, 7, determine the sum of the mean, median, and mode of these numbers.",
+"src_row": 8599
+},
+{
+"id": "ds172|22476",
+"idx": 282,
+"user": "Given $$\\frac {1}{3}$$\u2264a\u22641, if the function f(x)=ax<sup>2</sup>-2x+1 has its maximum value M(a) and minimum value N(a) in the interval [1,3], let g(a)=M(a)-N(a).\n(1) Find the expression for g(a);\n(2) Describe the intervals where g(a) is increasing and decreasing (no proof required), and find the minimum value of g(a).",
+"src_row": 22476
+},
+{
+"id": "ds172|15530",
+"idx": 283,
+"user": "Find the maximum value of the expression \\((\\sin 3x + \\sin 2y + \\sin z)(\\cos 3x + \\cos 2y + \\cos z)\\). \n\n(Possible points: 15)",
+"src_row": 15530
+},
+{
+"id": "ds172|14629",
+"idx": 284,
+"user": "For which natural numbers \\( n \\) is the sum \\( 5^n + n^5 \\) divisible by 13? What is the smallest \\( n \\) that satisfies this condition?",
+"src_row": 14629
+},
+{
+"id": "ds172|3519",
+"idx": 285,
+"user": "Yannick picks a number $N$ randomly from the set of positive integers such that the probability that $n$ is selected is $2^{-n}$ for each positive integer $n$. He then puts $N$ identical slips of paper numbered 1 through $N$ into a hat and gives the hat to Annie. Annie does not know the value of $N$, but she draws one of the slips uniformly at random and discovers that it is the number 2. What is the expected value of $N$ given Annie's information?",
+"src_row": 3519
+},
+{
+"id": "ds172|29884",
+"idx": 286,
+"user": "There are 20 rooms, some with lights on and some with lights off. The occupants of these rooms prefer to match the majority of the rooms. Starting from room one, if the majority of the remaining 19 rooms have their lights on, the occupant will turn the light on; otherwise, they will turn the light off. Initially, there are 10 rooms with lights on and 10 rooms with lights off, and the light in the first room is on. After everyone in these 20 rooms has had a turn, how many rooms will have their lights off?",
+"src_row": 29884
+},
+{
+"id": "ds172|28834",
+"idx": 287,
+"user": "Vasya has:\na) 2 different volumes from the collected works of A.S. Pushkin, each volume is 30 cm high;\nb) a set of works by E.V. Tarle in 4 volumes, each volume is 25 cm high;\nc) a book of lyrical poems with a height of 40 cm, published by Vasya himself.\n\nVasya wants to arrange these books on a shelf so that his own work is in the center, and the books located at the same distance from it on both the left and the right have equal heights. In how many ways can this be done?\na) $3 \\cdot 2! \\cdot 4!$;\n\nb) $2! \\cdot 3!$;\n\nc) $\\frac{51}{3! \\cdot 2!}$;\n\nd) none of the above answers are correct.",
+"src_row": 28834
+},
+{
+"id": "ds172|27590",
+"idx": 288,
+"user": "In triangle $ABC$, a midline $MN$ that connects the sides $AB$ and $BC$ is drawn. A circle passing through points $M$, $N$, and $C$ touches the side $AB$, and its radius is equal to $\\sqrt{2}$. The length of side $AC$ is 2. Find the sine of angle $ACB$.",
+"src_row": 27590
+},
+{
+"id": "ds172|21584",
+"idx": 289,
+"user": "Given the ellipse $\\frac{x^{2}}{4} + \\frac{y^{2}}{2} = 1$ with two foci $F_{1}$ and $F_{2}$. A point $P$ lies on the ellipse such that $| PF_{1} | - | PF_{2} | = 2$. Determine the area of $\\triangle PF_{1}F_{2}$.",
+"src_row": 21584
+},
+{
+"id": "ds172|16964",
+"idx": 290,
+"user": "Let event $A$ be \"The line $ax - by = 0$ intersects the circle $(x - 2\\sqrt{2})^2 + y^2 = 6$\".\n(1) If $a$ and $b$ are the numbers obtained by rolling a dice twice, find the probability of event $A$.\n(2) If the real numbers $a$ and $b$ satisfy $(a - \\sqrt{3})^2 + (b - 1)^2 \\leq 4$, find the probability of event $A$.",
+"src_row": 16964
+},
+{
+"id": "ds172|17647",
+"idx": 291,
+"user": "How many license plates can be made if they consist of 3 letters followed by 2 digits, where the first digit must be odd, the second digit must be even, and the first letter must be a vowel?",
+"src_row": 17647
+},
+{
+"id": "ds172|631",
+"idx": 292,
+"user": "Each vertex of a cube is to be labeled with an integer 1 through 8, with each integer being used once, in such a way that the sum of the four numbers on the vertices of a face is the same for each face. Arrangements that can be obtained from each other through rotations of the cube are considered to be the same. How many different arrangements are possible?",
+"src_row": 631
+},
+{
+"id": "ds172|14122",
+"idx": 293,
+"user": "The legs \\( AC \\) and \\( CB \\) of the right triangle \\( ABC \\) are 15 and 8, respectively. A circular arc with radius \\( CB \\) is drawn from center \\( C \\), cutting off a part \\( BD \\) from the hypotenuse. Find \\( BD \\).",
+"src_row": 14122
+},
+{
+"id": "ds172|13370",
+"idx": 294,
+"user": "The store bought a batch of New Year cards at 0.21 yuan each and sold them for a total of 14.57 yuan. If each card was sold at the same price and did not exceed twice the purchase price, how much profit did the store make?",
+"src_row": 13370
+},
+{
+"id": "ds172|19601",
+"idx": 295,
+"user": "In right triangle $XYZ$, we have $\\angle X = \\angle Z$ and $XZ = 8\\sqrt{2}$. What is the area of $\\triangle XYZ$?",
+"src_row": 19601
+},
+{
+"id": "ds172|16498",
+"idx": 296,
+"user": "Given that $a \\in \\mathbb{R}$, if the real part and the imaginary part of the complex number $\\frac{a + i}{1 + i}$ (where $i$ is the imaginary unit) are equal, then $\\_\\_\\_\\_\\_\\_$, $| \\overline{z}| = \\_\\_\\_\\_\\_\\_$.",
+"src_row": 16498
+},
+{
+"id": "ds172|30659",
+"idx": 297,
+"user": "Find the minimum value of\n\\[\\sqrt{x^2 + (1 + 2x)^2} + \\sqrt{(x - 1)^2 + (x - 1)^2}\\]over all real numbers $x.$",
+"src_row": 30659
+},
+{
+"id": "ds172|9974",
+"idx": 298,
+"user": "Given: Circle $C$ passes through point $D(0,1)$, $E(-2,1)$, $F(-1,\\sqrt{2})$, $P$ is any point on the line $l_{1}: y=x-2$, and the line $l_{2}: y=x+1$ intersects circle $C$ at points $A$ and $B$. <br/>$(\u2160)$ Find the equation of circle $C$;<br/>$(\u2161)$ Find the minimum value of $|PA|^{2}+|PB|^{2}$.",
+"src_row": 9974
+},
+{
+"id": "ds172|1559",
+"idx": 299,
+"user": "How many ordered pairs of integers $(x, y)$ satisfy the equation $x^{2020} + y^2 = 2y$?",
+"src_row": 1559
+},
+{
+"id": "ds172|27607",
+"idx": 300,
+"user": "Find the sum of all values of  $x$  such that the set  $\\{107, 122,127, 137, 152,x\\}$  has a mean that is equal to its median.",
+"src_row": 27607
+},
+{
+"id": "ds172|24115",
+"idx": 301,
+"user": "Find the value of $c$ such that all the roots of the polynomial $x^3 - 5x^2 + 2bx - c$ are real and positive, given that one root is twice another and four times the third.",
+"src_row": 24115
+},
+{
+"id": "ds172|23345",
+"idx": 302,
+"user": "Given the function\\\\(f(x)= \\\\begin{cases} (-1)^{n}\\\\sin \\\\dfrac {\u03c0x}{2}+2n,\\\\;x\u2208\\[2n,2n+1) \\\\\\\\ (-1)^{n+1}\\\\sin \\\\dfrac {\u03c0x}{2}+2n+2,\\\\;x\u2208\\[2n+1,2n+2)\\\\end{cases}(n\u2208N)\\\\)\uff0cif the sequence\\\\(\\\\{a\\_{m}\\\\}\\\\) satisfies\\\\(a\\_{m}=f(m)\\\\;(m\u2208N^{\\*})\\\\)\uff0cand the sum of the first\\\\(m\\\\) terms of the sequence is\\\\(S\\_{m}\\\\)\uff0cthen\\\\(S\\_{105}-S\\_{96}=\\\\) \\_\\_\\_\\_\\_\\_ \uff0e",
+"src_row": 23345
+},
+{
+"id": "ds172|4319",
+"idx": 303,
+"user": "A particular coin has a $\\frac{1}{3}$ chance of landing on heads (H), $\\frac{1}{3}$ chance of landing on tails (T), and $\\frac{1}{3}$ chance of landing vertically in the middle (M). When continuously flipping this coin, what is the probability of observing the continuous sequence HMMT before HMT?",
+"src_row": 4319
+},
+{
+"id": "ds172|14274",
+"idx": 304,
+"user": "On the board is written the number 98. Every minute the number is erased and replaced with the product of its digits increased by 15. What number will be on the board in an hour?",
+"src_row": 14274
+},
+{
+"id": "ds172|8619",
+"idx": 305,
+"user": "In the expanded country of Mathlandia, all automobile license plates have five symbols. The first two must be vowels (A, E, I, O, U), the next two must be different non-vowels among the 21 non-vowels in the alphabet, and the fifth must be a digit (0 through 9). Determine the probability that the plate will read \"AIE19\"",
+"src_row": 8619
+},
+{
+"id": "ds172|8657",
+"idx": 306,
+"user": "Given that $O$ is the center of the circumcircle of $\\triangle ABC$, $D$ is the midpoint of side $BC$, and $BC=4$, and $\\overrightarrow{AO} \\cdot \\overrightarrow{AD} = 6$, find the maximum value of the area of $\\triangle ABC$.",
+"src_row": 8657
+},
+{
+"id": "ds172|2513",
+"idx": 307,
+"user": "If $x$ is real and positive and grows beyond all bounds, then $\\log_3{(6x-5)}-\\log_3{(2x+1)}$ approaches:",
+"src_row": 2513
+},
+{
+"id": "ds172|31236",
+"idx": 308,
+"user": "To a natural number \\( N \\), the largest divisor of \\( N \\) that is less than \\( N \\) was added, resulting in a power of ten. Find all such \\( N \\).",
+"src_row": 31236
+},
+{
+"id": "ds172|11531",
+"idx": 309,
+"user": "For how many integers \\( n \\) between 1 and 15 (inclusive) is \\(\\frac{n}{18}\\) a repeating decimal?",
+"src_row": 11531
+},
+{
+"id": "ds172|12874",
+"idx": 310,
+"user": "Determine the smallest integer $B$ such that there exists a sequence of consecutive integers, which must include at least one odd and one even number, adding up to 2023.",
+"src_row": 12874
+},
+{
+"id": "ds172|3118",
+"idx": 311,
+"user": "Find all ordered pairs $(m, n)$ of integers such that $231 m^{2}=130 n^{2}$.",
+"src_row": 3118
+},
+{
+"id": "ds172|10539",
+"idx": 312,
+"user": "Let $f(x)$ have a derivative, and satisfy $\\lim_{\\Delta x \\to 0} \\frac{f(1)-f(1-2\\Delta x)}{2\\Delta x}=-1$. Find the slope of the tangent line at point $(1,f(1))$ on the curve $y=f(x)$.",
+"src_row": 10539
+},
+{
+"id": "ds172|27873",
+"idx": 313,
+"user": "Given the function $f(x) = 2\\sin\\omega x\\cos\\omega x + 2\\sqrt{3}\\sin^2\\omega x - \\sqrt{3}$ ($\\omega > 0$) has the smallest positive period of $\\pi$.\n\n(1) Find the interval of monotonic increase for the function $f(x)$;  \n(2) The graph of $f(x)$ is obtained by translating the graph of $y=\\sin x$ in what way;  \n(3) If the graph of the function $f(x)$ is translated to the left by $\\frac{\\pi}{6}$ units and then translated up by 1 unit to get the graph of the function $y=g(x)$, and if $y=g(x)$ has at least 10 zeros in the interval $[0, b]$ ($b>0$), find the minimum value of $b$.",
+"src_row": 27873
+},
+{
+"id": "ds172|788",
+"idx": 314,
+"user": "In $\\triangle ABC$, $D$ is on $AC$ and $F$ is on $BC$. Also, $AB \\perp AC$, $AF \\perp BC$, and $BD=DC=FC=1$. Find $AC$.",
+"src_row": 788
+},
+{
+"id": "ds172|8810",
+"idx": 315,
+"user": "In isosceles right triangle $ABC$, hypotenuse $AC = 2\\sqrt{2}$. Find the dot product of $\\overrightarrow{AB}$ and $\\overrightarrow{CA}$.",
+"src_row": 8810
+},
+{
+"id": "ds172|21878",
+"idx": 316,
+"user": "A bag contains four balls of identical shape and size, numbered $1$, $2$, $3$, $4$.\n(I) A ball is randomly drawn from the bag, its number recorded as $a$, then another ball is randomly drawn from the remaining three, its number recorded as $b$. Find the probability that the quadratic equation $x^{2}+2ax+b^{2}=0$ has real roots.\n(II) A ball is randomly drawn from the bag, its number recorded as $m$, then the ball is returned to the bag, and another ball is randomly drawn, its number recorded as $n$. If $(m,n)$ is used as the coordinates of point $P$, find the probability that point $P$ falls within the region $\\begin{cases} x-y\\geqslant 0 \\\\ x+y-5 < 0\\end{cases}$.",
+"src_row": 21878
+},
+{
+"id": "ds172|30050",
+"idx": 317,
+"user": "A certain college student had the night of February 23 to work on a chemistry problem set and a math problem set (both due on February 24, 2006). If the student worked on his problem sets in the math library, the probability of him finishing his math problem set that night is 95% and the probability of him finishing his chemistry problem set that night is 75%. If the student worked on his problem sets in the the chemistry library, the probability of him finishing his chemistry problem set that night is 90% and the probability of him finishing his math problem set that night is 80%. Since he had no bicycle, he could only work in one of the libraries on February 23rd. He works in the math library with a probability of 60%. Given that he finished both problem sets that night, what is the probability that he worked on the problem sets in the math library?",
+"src_row": 30050
+},
+{
+"id": "ds172|10638",
+"idx": 318,
+"user": "Given point P(-2,0) and the parabola C: y^2=4x, let A and B be the intersection points of the line passing through P and the parabola. If |PA|= 1/2|AB|, find the distance from point A to the focus of parabola C.",
+"src_row": 10638
+},
+{
+"id": "ds172|5993",
+"idx": 319,
+"user": "Find the largest positive integer $k{}$ for which there exists a convex polyhedron $\\mathcal{P}$ with 2022 edges, which satisfies the following properties:\n[list]\n[*]The degrees of the vertices of $\\mathcal{P}$ don\u2019t differ by more than one, and\n[*]It is possible to colour the edges of $\\mathcal{P}$ with $k{}$ colours such that for every colour $c{}$, and every pair of vertices $(v_1, v_2)$ of $\\mathcal{P}$, there is a monochromatic path between $v_1$ and $v_2$ in the colour $c{}$.\n[/list]\n[i]Viktor Simjanoski, Macedonia[/i]",
+"src_row": 5993
+},
+{
+"id": "ds172|2907",
+"idx": 320,
+"user": "Find all nonnegative integer solutions $(x,y,z,w)$ of the equation\\[2^x\\cdot3^y-5^z\\cdot7^w=1.\\]",
+"src_row": 2907
+},
+{
+"id": "ds172|23730",
+"idx": 321,
+"user": "Find the real solution \\( x, y, z \\) to the equations \\( x + y + z = 5 \\) and \\( xy + yz + zx = 3 \\) such that \\( z \\) is the largest possible value.",
+"src_row": 23730
+},
+{
+"id": "ds172|4460",
+"idx": 322,
+"user": "Let $d$ be a randomly chosen divisor of 2016. Find the expected value of $\\frac{d^{2}}{d^{2}+2016}$.",
+"src_row": 4460
+},
+{
+"id": "ds172|2370",
+"idx": 323,
+"user": "Jane can walk any distance in half the time it takes Hector to walk the same distance. They set off in opposite directions around the outside of the 18-block area as shown. When they meet for the first time, they will be closest to",
+"src_row": 2370
+},
+{
+"id": "ds172|26294",
+"idx": 324,
+"user": "In triangle $ABC$, side $AC = 900$ and side $BC = 600$. Points $K$ and $L$ are located on segment $AC$ and segment $AB$ respectively, such that $AK = CK$, and $CL$ is the angle bisector of $\\angle C$. Let point $P$ be the intersection of line segments $BK$ and $CL$. Point $M$ is located on line $BK$ such that $K$ is the midpoint of segment $PM$. If $AM = 360$, find $LP$.",
+"src_row": 26294
+},
+{
+"id": "ds172|31727",
+"idx": 325,
+"user": "Place the numbers $1, 2, 3, \\cdots, 2001$ in a clockwise direction on a circle. First, eliminate the number 2. Then proceed to eliminate every second number in a clockwise direction until only one number remains. What is the last remaining number?",
+"src_row": 31727
+},
+{
+"id": "ds172|29756",
+"idx": 326,
+"user": "Yan is somewhere between his office and a concert hall. To get to the concert hall, he can either walk directly there, or walk to his office and then take a scooter to the concert hall. He rides 5 times as fast as he walks, and both choices take the same amount of time. What is the ratio of Yan's distance from his office to his distance from the concert hall?",
+"src_row": 29756
+},
+{
+"id": "ds172|25729",
+"idx": 327,
+"user": "Given \\(\\omega = -\\frac{1}{2} + \\frac{1}{2}i\\sqrt{3}\\), representing a cube root of unity, specifically \\(\\omega = e^{2\\pi i / 3}\\). Let \\(T\\) denote all points in the complex plane of the form \\(a + b\\omega + c\\omega^2\\), where \\(0 \\leq a \\leq 2\\), \\(0 \\leq b \\leq 1\\), and \\(0 \\leq c \\leq 1\\). Determine the area of \\(T\\).",
+"src_row": 25729
+},
+{
+"id": "ds172|29185",
+"idx": 328,
+"user": "For every integers  $ a,b,c$  whose greatest common divisor is  $n$ , if\n\\[ \\begin{array}{l} {x \\plus{} 2y \\plus{} 3z \\equal{} a} \n{2x \\plus{} y \\minus{} 2z \\equal{} b} \n{3x \\plus{} y \\plus{} 5z \\equal{} c} \\end{array}\n\\]\nhas a solution in integers, what is the smallest possible value of positive number  $ n$ ?",
+"src_row": 29185
+},
+{
+"id": "ds172|11413",
+"idx": 329,
+"user": "Observe:\n$$\n\\begin{array}{l}\n1 \\times 2 \\times 3 \\times 4 + 1 = 5^{2} \\\\\n2 \\times 3 \\times 4 \\times 5 + 1 = 11^{2} \\\\\n3 \\times 4 \\times 5 \\times 6 + 1 = 19^{2} \\\\\n\\ldots \\ldots\n\\end{array}\n$$\n\nCalculate $\\sqrt{2020 \\times 2021 \\times 2022 \\times 2023 + 1}=$",
+"src_row": 11413
+},
+{
+"id": "ds172|15869",
+"idx": 330,
+"user": "A typesetter scattered part of a set - a set of a five-digit number that is a perfect square, written with the digits $1, 2, 5, 5,$ and $6$. Find all such five-digit numbers.",
+"src_row": 15869
+},
+{
+"id": "ds172|3868",
+"idx": 331,
+"user": "Find the greatest common divisor of the numbers $2002+2,2002^{2}+2,2002^{3}+2, \\ldots$.",
+"src_row": 3868
+},
+{
+"id": "ds172|13947",
+"idx": 332,
+"user": "Mac is trying to fill 2012 barrels with apple cider. He starts with 0 energy. Every minute, he may rest, gaining 1 energy, or if he has \\( n \\) energy, he may expend \\( k \\) energy \\((0 \\leq k \\leq n)\\) to fill up to \\( n(k+1) \\) barrels with cider. What is the minimal number of minutes he needs to fill all the barrels?",
+"src_row": 13947
+},
+{
+"id": "ds172|18858",
+"idx": 333,
+"user": "Solve for $x$: $0.05x + 0.07(30 + x) = 15.4$.",
+"src_row": 18858
+},
+{
+"id": "ds172|18920",
+"idx": 334,
+"user": "Evaluate the infinite geometric series:\n$$\\frac{5}{3} - \\frac{5}{4} + \\frac{25}{48} - \\frac{125}{384} + \\dots$$",
+"src_row": 18920
+},
+{
+"id": "ds172|1136",
+"idx": 335,
+"user": "Suppose $a$ is $150\\%$ of $b$. What percent of $a$ is $3b$?",
+"src_row": 1136
+},
+{
+"id": "ds172|9307",
+"idx": 336,
+"user": "Evaluate the expression $\\left(b^b - b(b-1)^b\\right)^b$ when $b=4$.",
+"src_row": 9307
+},
+{
+"id": "ds172|30489",
+"idx": 337,
+"user": "Given a parabola $C:y^2=2px (p > 0)$, the sum of the distances from any point $Q$ on the parabola to a point inside it, $P(3,1)$, and the focus $F$, has a minimum value of $4$.\n\n(I) Find the equation of the parabola;\n\n(II) Through the focus $F$, draw a line $l$ that intersects the parabola $C$ at points $A$ and $B$. Find the value of $\\overrightarrow{OA} \\cdot \\overrightarrow{OB}$.",
+"src_row": 30489
+},
+{
+"id": "ds172|31657",
+"idx": 338,
+"user": "Rectangle $EFGH$ has area $2016$. An ellipse with area $2016\\pi$ passes through $E$ and $G$ and has foci at $F$ and $H$. What is the perimeter of the rectangle?",
+"src_row": 31657
+},
+{
+"id": "ds172|13899",
+"idx": 339,
+"user": "Three clients are at the hairdresser, each paying their bill at the cash register.\n\n- The first client pays the same amount that is in the register and takes 10 reais as change.\n- The second client performs the same operation as the first.\n- The third client performs the same operation as the first two.\n\nFind the initial amount of money in the cash register, knowing that at the end of the three operations, the cash register is empty.",
+"src_row": 13899
+},
+{
+"id": "ds172|6569",
+"idx": 340,
+"user": "How many ordered four-tuples of integers $(a,b,c,d)\\,$ with $0 < a < b < c < d < 500\\,$ satisfy $a + d = b + c\\,$ and $bc - ad = 93\\,$?",
+"src_row": 6569
+},
+{
+"id": "ds172|12183",
+"idx": 341,
+"user": "Given the parabola C: x\u00b2 = 2py (p > 0), draw a line l: y = 6x + 8, which intersects the parabola C at points A and B. Point O is the origin, and $\\overrightarrow{OA} \\cdot \\overrightarrow{OB} = 0$. A moving circle P has its center on the parabola C and passes through a fixed point D(0, 4). If the moving circle P intersects the x-axis at points E and F, and |DE| < |DF|, find the minimum value of $\\frac{|DE|}{|DF|}$.",
+"src_row": 12183
+},
+{
+"id": "ds172|21900",
+"idx": 342,
+"user": "The sum of the series $\\frac{3}{4} + \\frac{5}{8} + \\frac{9}{16} + \\frac{17}{32} + \\frac{33}{64} + \\frac{65}{128} - 3.5$.",
+"src_row": 21900
+},
+{
+"id": "ds172|19526",
+"idx": 343,
+"user": "How many numbers between 100 and 999 (inclusive) have digits that form an arithmetic progression when read from left to right?\n\nA sequence of three numbers \\( a, b, c \\) is said to form an arithmetic progression if \\( a + c = 2b \\). \n\nA correct numerical answer without justification will earn 4 points. For full points, a detailed reasoning is expected.",
+"src_row": 19526
+},
+{
+"id": "ds172|18347",
+"idx": 344,
+"user": "Given that the asymptote equation of the hyperbola $y^{2}+\\frac{x^2}{m}=1$ is $y=\\pm \\frac{\\sqrt{3}}{3}x$, find the value of $m$.",
+"src_row": 18347
+},
+{
+"id": "ds172|18647",
+"idx": 345,
+"user": "What is the total area of two overlapping circles where circle A has center at point $A(2, -1)$ and passes through point $B(5, 4)$, and circle B has center at point $C(3, 3)$ and passes through point $D(5, 8)$? Express your answer in terms of $\\pi$.",
+"src_row": 18647
+},
+{
+"id": "ds172|29958",
+"idx": 346,
+"user": "There are 7 balls of each of the three colors: red, blue, and yellow. When randomly selecting 3 balls with different numbers, determine the total number of ways to pick such that the 3 balls are of different colors and their numbers are not consecutive.",
+"src_row": 29958
+},
+{
+"id": "ds172|11126",
+"idx": 347,
+"user": "Given vectors $\\overrightarrow{m}=( \\sqrt {3}\\sin x-\\cos x,1)$ and $\\overrightarrow{n}=(\\cos x, \\frac {1}{2})$, and the function $f(x)= \\overrightarrow{m}\\cdot \\overrightarrow{n}$,\n(1) Find the interval(s) where the function $f(x)$ is monotonically increasing;\n(2) If $a$, $b$, $c$ are the sides opposite to angles $A$, $B$, $C$ of $\\triangle ABC$, $a=2 \\sqrt {3}$, $c=4$, and $f(A)=1$, find the area of $\\triangle ABC$.",
+"src_row": 11126
+},
+{
+"id": "ds172|18981",
+"idx": 348,
+"user": "A malfunctioning thermometer shows a temperature of $+1^{\\circ}$ in freezing water and $+105^{\\circ}$ in the steam of boiling water. Currently, this thermometer shows $+17^{\\circ}$; what is the true temperature?",
+"src_row": 18981
+},
+{
+"id": "ds172|18130",
+"idx": 349,
+"user": "Given vectors $\\overrightarrow{a} = (4\\cos \\alpha, \\sin \\alpha)$, $\\overrightarrow{b} = (\\sin \\beta, 4\\cos \\beta)$, and $\\overrightarrow{c} = (\\cos \\beta, -4\\sin \\beta)$, where $\\alpha, \\beta \\in \\mathbb{R}$ and neither $\\alpha$, $\\beta$, nor $\\alpha + \\beta$ equals $\\frac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}$:\n\n1. Find the maximum value of $|\\overrightarrow{b} + \\overrightarrow{c}|$.\n2. When $\\overrightarrow{a}$ is parallel to $\\overrightarrow{b}$ and perpendicular to $(\\overrightarrow{b} - 2\\overrightarrow{c})$, find the value of $\\tan \\alpha + \\tan \\beta$.",
+"src_row": 18130
+},
+{
+"id": "ds172|27669",
+"idx": 350,
+"user": "Place the terms of the sequence $\\{2n-1\\}$ ($n\\in\\mathbb{N}^+$) into brackets according to the following pattern: the first bracket contains the first term, the second bracket contains the second and third terms, the third bracket contains the fourth, fifth, and sixth terms, the fourth bracket contains the seventh term, and so on, in a cycle, such as: $(1)$, $(3, 5)$, $(7, 9, 11)$, $(13)$, $(15, 17)$, $(19, 21, 23)$, $(25)$, ... . What is the sum of the numbers in the 105th bracket?",
+"src_row": 27669
+},
+{
+"id": "ds172|32966",
+"idx": 351,
+"user": "In triangle $ABC$, $AB=15$ and $AC=8$. The angle bisector of $\\angle A$ intersects $BC$ at point $D$, and the incenter $I$ of triangle $ABC$ is on the segment $AD$. Let the midpoint of $AD$ be $M$. Find the ratio of $IP$ to $PD$ where $P$ is the intersection of $AI$ and $BM$.",
+"src_row": 32966
+},
+{
+"id": "ds172|17632",
+"idx": 352,
+"user": "Given the function $f(x)=\\sin \\omega x (\\omega > 0)$, translate the graph of this function to the left by $\\dfrac{\\pi}{4\\omega}$ units to obtain the graph of the function $g(x)$. If the graph of $g(x)$ is symmetric about the line $x=\\omega$ and is monotonically increasing in the interval $(-\\omega,\\omega)$, determine the value of $\\omega$.",
+"src_row": 17632
+},
+{
+"id": "ds172|15296",
+"idx": 353,
+"user": "In quadrilateral \\(ABCD\\), \\(\\angle ABD = 70^\\circ\\), \\(\\angle CAD = 20^\\circ\\), \\(\\angle BAC = 48^\\circ\\), \\(\\angle CBD = 40^\\circ\\). Find \\(\\angle ACD\\).",
+"src_row": 15296
+},
+{
+"id": "ds172|31450",
+"idx": 354,
+"user": "The length of a rectangular yard exceeds twice its width by 30 feet, and the perimeter of the yard is 700 feet. What is the area of the yard in square feet?",
+"src_row": 31450
+},
+{
+"id": "ds172|5237",
+"idx": 355,
+"user": "There is one odd integer \\(N\\) between 400 and 600 that is divisible by both 5 and 11. What is the sum of the digits of \\(N\\)?",
+"src_row": 5237
+},
+{
+"id": "ds172|24561",
+"idx": 356,
+"user": "If $(x^2+1)(2x+1)^9 = a_0 + a_1(x+2) + a_2(x+2)^2 + \\ldots + a_{11}(x+2)^{11}$, then the value of $a_0 + a_1 + \\ldots + a_{11}$ is.",
+"src_row": 24561
+},
+{
+"id": "ds172|28413",
+"idx": 357,
+"user": "A rectangular garden 60 feet long and 15 feet wide is enclosed by a fence. To utilize the same fence but change the shape, the garden is altered to an equilateral triangle. By how many square feet does this change the area of the garden?",
+"src_row": 28413
+},
+{
+"id": "ds172|19026",
+"idx": 358,
+"user": "The diagram shows an \\(n \\times (n+1)\\) rectangle tiled with \\(k \\times (k+1)\\) rectangles, where \\(n\\) and \\(k\\) are integers and \\(k\\) takes each value from 1 to 8 inclusive. What is the value of \\(n\\)?",
+"src_row": 19026
+},
+{
+"id": "ds172|13521",
+"idx": 359,
+"user": "Let  $a_1$ ,  $a_2$ ,  $\\ldots$  be an infinite sequence of (positive) integers such that  $k$  divides  $\\gcd(a_{k-1},a_k)$  for all  $k\\geq 2$ .  Compute the smallest possible value of  $a_1+a_2+\\cdots+a_{10}$ .",
+"src_row": 13521
+},
+{
+"id": "ds172|31778",
+"idx": 360,
+"user": "Chester traveled from Hualien to Lukang in Changhua to participate in the Hua Luogeng Gold Cup Math Competition. Before leaving, his father checked the car\u2019s odometer, which displayed a palindromic number of 69,696 kilometers (a palindromic number reads the same forward and backward). After driving for 5 hours, they arrived at the destination with the odometer showing another palindromic number. During the journey, the father's driving speed never exceeded 85 kilometers per hour. What is the maximum possible average speed (in kilometers per hour) that Chester's father could have driven?",
+"src_row": 31778
+},
+{
+"id": "ds172|26293",
+"idx": 361,
+"user": "While there do not exist pairwise distinct real numbers  $a,b,c$  satisfying  $a^2+b^2+c^2 = ab+bc+ca$ , there do exist complex numbers with that property. Let  $a,b,c$  be complex numbers such that  $a^2+b^2+c^2 = ab+bc+ca$  and  $|a+b+c| = 21$ . Given that  $|a-b| = 2\\sqrt{3}$ ,  $|a| = 3\\sqrt{3}$ , compute  $|b|^2+|c|^2$ .\n<details><summary>Clarifications</summary>\n\n- The problem should read  $|a+b+c| = 21$ .  An earlier version of the test read  $|a+b+c| = 7$ ; that value is incorrect.\n- $|b|^2+|c|^2$  should be a positive integer, not a fraction; an earlier version of the test read ``... for relatively prime positive integers  $m$  and  $n$ .  Find  $m+n$ .''\n</details>\n\n*Ray Li*",
+"src_row": 26293
+},
+{
+"id": "ds172|19444",
+"idx": 362,
+"user": "Given an equilateral triangle $PQR$ with a side length of 8 units, a process similar to the previous one is applied, but here each time, the triangle is divided into three smaller equilateral triangles by joining the midpoints of its sides, and the middle triangle is shaded each time. If this procedure is repeated 100 times, what is the total area of the shaded triangles?\nA) $6\\sqrt{3}$\nB) $8\\sqrt{3}$\nC) $10\\sqrt{3}$\nD) $12\\sqrt{3}$\nE) $14\\sqrt{3}$",
+"src_row": 19444
+},
+{
+"id": "ds172|12988",
+"idx": 363,
+"user": "Inside a convex 7-sided polygon, we mark 10 points so that in the set $H$ consisting of the 7 vertices of the polygon and the marked points, no 3 points are collinear. Then we triangulate the heptagon in such a way that the set $H$ is exactly the set of the vertices of the triangles. What can be said about the number of triangles formed?",
+"src_row": 12988
+},
+{
+"id": "ds172|16263",
+"idx": 364,
+"user": "Insert a digit in the middle of a two-digit number to form a three-digit number. For some two-digit numbers, the resulting three-digit number can be $k$ times the original two-digit number (where $k$ is a positive integer). What is the maximum value of $k$?",
+"src_row": 16263
+},
+{
+"id": "ds172|16390",
+"idx": 365,
+"user": "Given that $$x^{5}=a_{0}+a_{1}(2-x)+a_{2}(2-x)^{2}+\u2026+a_{5}(2-x)^{5}$$, find the value of $$\\frac {a_{0}+a_{2}+a_{4}}{a_{1}+a_{3}}$$.",
+"src_row": 16390
+},
+{
+"id": "ds172|7413",
+"idx": 366,
+"user": "A gardener wants to plant 3 maple trees, 4 oak trees, and 5 birch trees in a row. He will randomly determine the order of these trees. What is the probability that no two birch trees are adjacent?",
+"src_row": 7413
+},
+{
+"id": "ds172|7764",
+"idx": 367,
+"user": "What are the fractions that have the value $\\frac{45}{56}$ and have a numerator that is a perfect square and a denominator that is a perfect cube? Among these fractions, which one is in the simplest form?",
+"src_row": 7764
+},
+{
+"id": "ds172|12299",
+"idx": 368,
+"user": "What is the smallest natural number that is divisible by 2022 and starts with 2023?",
+"src_row": 12299
+},
+{
+"id": "ds172|26415",
+"idx": 369,
+"user": "Given that $\\overrightarrow{a}$ and $\\overrightarrow{b}$ are both unit vectors, and $(2\\overrightarrow{a}+ \\overrightarrow{b})\\cdot( \\overrightarrow{a}-2\\overrightarrow{b})=- \\frac{3\\sqrt{3}}{2}$, determine the angle between vectors $\\overrightarrow{a}$ and $\\overrightarrow{b}$.",
+"src_row": 26415
+},
+{
+"id": "ds172|22645",
+"idx": 370,
+"user": "Given that $\\cos \\alpha$ is a root of the equation $3x^2 - x - 2 = 0$ and $\\alpha$ is an angle in the third quadrant, find the value of $\\frac{\\sin (-\\alpha + \\frac{3\\pi}{2}) \\cos (\\frac{3\\pi}{2} + \\alpha) \\tan^2 (\\pi - \\alpha)}{\\cos (\\frac{\\pi}{2} + \\alpha) \\sin (\\frac{\\pi}{2} - \\alpha)}$.",
+"src_row": 22645
+},
+{
+"id": "ds172|3928",
+"idx": 371,
+"user": "An $E$-shape is a geometric figure in the two-dimensional plane consisting of three rays pointing in the same direction, along with a line segment such that the endpoints of the rays all lie on the segment, the segment is perpendicular to all three rays, both endpoints of the segment are endpoints of rays. Suppose two $E$-shapes intersect each other $N$ times in the plane for some positive integer $N$. Compute the maximum possible value of $N$.",
+"src_row": 3928
+},
+{
+"id": "ds172|23679",
+"idx": 372,
+"user": "Given that the chord common to circle C: x\u00b2+(y-4)\u00b2=18 and circle D: (x-1)\u00b2+(y-1)\u00b2=R\u00b2 has a length of $6\\sqrt {2}$, find the radius of circle D.",
+"src_row": 23679
+},
+{
+"id": "ds172|10575",
+"idx": 373,
+"user": "Given that the length of the major axis of the ellipse is 4, the left vertex is on the parabola \\( y^2 = x - 1 \\), and the left directrix is the y-axis, find the maximum value of the eccentricity of such an ellipse.",
+"src_row": 10575
+},
+{
+"id": "ds172|15761",
+"idx": 374,
+"user": "Does there exist a three-digit number whose cube ends in three sevens?",
+"src_row": 15761
+},
+{
+"id": "ds172|7681",
+"idx": 375,
+"user": "Given a triangle \\( \\triangle ABC \\) with interior angles \\( \\angle A, \\angle B, \\angle C \\) and opposite sides \\( a, b, c \\) respectively, where \\( \\angle A - \\angle C = \\frac{\\pi}{2} \\) and \\( a, b, c \\) are in arithmetic progression, find the value of \\( \\cos B \\).",
+"src_row": 7681
+},
+{
+"id": "ds172|648",
+"idx": 376,
+"user": "Hiram's algebra notes are $50$ pages long and are printed on $25$ sheets of paper; the first sheet contains pages $1$ and $2$, the second sheet contains pages $3$ and $4$, and so on. One day he leaves his notes on the table before leaving for lunch, and his roommate decides to borrow some pages from the middle of the notes. When Hiram comes back, he discovers that his roommate has taken a consecutive set of sheets from the notes and that the average (mean) of the page numbers on all remaining sheets is exactly $19$. How many sheets were borrowed?",
+"src_row": 648
+},
+{
+"id": "ds172|6249",
+"idx": 377,
+"user": "Find all prime numbers $ p,q,r$, such that $ \\frac{p}{q}\\minus{}\\frac{4}{r\\plus{}1}\\equal{}1$",
+"src_row": 6249
+},
+{
+"id": "ds172|4485",
+"idx": 378,
+"user": "Let $A B C D$ be a convex quadrilateral so that all of its sides and diagonals have integer lengths. Given that $\\angle A B C=\\angle A D C=90^{\\circ}, A B=B D$, and $C D=41$, find the length of $B C$.",
+"src_row": 4485
+},
+{
+"id": "ds172|29026",
+"idx": 379,
+"user": "Given the general term of the sequence $\\{a_n\\}$ is $a_n=n^2\\left(\\cos^2 \\frac{n\\pi}{3}-\\sin^2 \\frac{n\\pi}{3}\\right)$, calculate the value of $S_{30}$.",
+"src_row": 29026
+},
+{
+"id": "ds172|28612",
+"idx": 380,
+"user": "Let $c$ and $d$ be constants. Suppose that the equation \\[\\frac{(x+c)(x+d)(x-7)}{(x+4)^2} = 0\\] has exactly $3$ distinct roots, while the equation \\[\\frac{(x+2c)(x+5)(x+8)}{(x+d)(x-7)} = 0\\] has exactly $1$ distinct root. Compute $100c + d.$",
+"src_row": 28612
+},
+{
+"id": "ds172|15642",
+"idx": 381,
+"user": "In a certain kingdom, the king has decided to build 25 new towns on 13 uninhabited islands so that on each island there will be at least one town. Direct ferry connections will be established between any pair of new towns which are on different islands. Determine the least possible number of these connections.",
+"src_row": 15642
+},
+{
+"id": "ds172|10211",
+"idx": 382,
+"user": "In $\\triangle ABC$, the sides opposite to angles $A$, $B$, and $C$ are $a$, $b$, and $c$ respectively. Given that $\\sin C + \\sin(B - A) = \\sqrt{2} \\sin 2A$, and $A \\neq \\frac{\\pi}{2}$.\n(I) Find the range of values for angle $A$;\n(II) If $a = 1$, the area of $\\triangle ABC$ is $S = \\frac{\\sqrt{3} + 1}{4}$, and $C$ is an obtuse angle, find the measure of angle $A$.",
+"src_row": 10211
+},
+{
+"id": "ds172|4495",
+"idx": 383,
+"user": "A real number $x$ satisfies $9^{x}+3^{x}=6$. Compute the value of $16^{1 / x}+4^{1 / x}$.",
+"src_row": 4495
+},
+{
+"id": "ds172|18993",
+"idx": 384,
+"user": "One night, 21 people exchanged phone calls $n$ times. It is known that among these people, there are $m$ people $a_{1}, a_{2}, \\cdots, a_{m}$ such that $a_{i}$ called $a_{i+1}$ (for $i=1,2, \\cdots, m$ and $a_{m+1}=a_{1}$), and $m$ is an odd number. If no three people among these 21 people have all exchanged calls with each other, determine the maximum value of $n$.",
+"src_row": 18993
+},
+{
+"id": "ds172|14173",
+"idx": 385,
+"user": "I bought a lottery ticket with a five-digit number such that the sum of its digits equals the age of my neighbor. Determine the number of this ticket, given that my neighbor easily solved this problem.",
+"src_row": 14173
+},
+{
+"id": "ds172|26978",
+"idx": 386,
+"user": "Find the greatest common divisor of $8!$ and $(6!)^2.$",
+"src_row": 26978
+},
+{
+"id": "ds172|145",
+"idx": 387,
+"user": "The number of digits in $4^{16}5^{25}$ (when written in the usual base $10$ form) is",
+"src_row": 145
+},
+{
+"id": "ds172|9365",
+"idx": 388,
+"user": "In triangle \\(ABC\\), angle \\(A\\) is the largest angle. Points \\(M\\) and \\(N\\) are symmetric to vertex \\(A\\) with respect to the angle bisectors of angles \\(B\\) and \\(C\\) respectively. Find \\(\\angle A\\) if \\(\\angle MAN = 50^\\circ\\).",
+"src_row": 9365
+},
+{
+"id": "ds172|29263",
+"idx": 389,
+"user": "Given the parabola $C: x^{2}=2py\\left(p \\gt 0\\right)$ with focus $F$, and the minimum distance between $F$ and a point on the circle $M: x^{2}+\\left(y+4\\right)^{2}=1$ is $4$.<br/>$(1)$ Find $p$;<br/>$(2)$ If point $P$ lies on $M$, $PA$ and $PB$ are two tangents to $C$ with points $A$ and $B$ as the points of tangency, find the maximum area of $\\triangle PAB$.",
+"src_row": 29263
+},
+{
+"id": "ds172|14167",
+"idx": 390,
+"user": "Perpendiculars \\( B E \\) and \\( D F \\), dropped from the vertices \\( B \\) and \\( D \\) of parallelogram \\( A B C D \\) onto sides \\( A D \\) and \\( B C \\) respectively, divide the parallelogram into three parts of equal area. On the extension of diagonal \\( B D \\) past vertex \\( D \\), a segment \\( D G \\) is laid off equal to segment \\( B D \\). Line \\( B E \\) intersects segment \\( A G \\) at point \\( H \\). Find the ratio \\( A H: H G \\).",
+"src_row": 14167
+},
+{
+"id": "ds172|5690",
+"idx": 391,
+"user": "Each of $a, b$ and $c$ is equal to a number from the list $3^{1}, 3^{2}, 3^{3}, 3^{4}, 3^{5}, 3^{6}, 3^{7}, 3^{8}$. There are $N$ triples $(a, b, c)$ with $a \\leq b \\leq c$ for which each of $\\frac{ab}{c}, \\frac{ac}{b}$ and $\\frac{bc}{a}$ is equal to an integer. What is the value of $N$?",
+"src_row": 5690
+},
+{
+"id": "ds172|9036",
+"idx": 392,
+"user": "Natural numbers \\(a_{1}, a_{2}, \\ldots, a_{49}\\) satisfy the equation \\(a_{1} + a_{2} + \\ldots + a_{49} = 540\\). What is the greatest possible value of their greatest common divisor (GCD)?",
+"src_row": 9036
+},
+{
+"id": "ds172|31839",
+"idx": 393,
+"user": "In triangle ABC below, find the length of side AB.\n\n[asy]\nunitsize(1inch);\npair A,B,C;\nA = (0,0);\nB = (1,0);\nC = (0,1);\ndraw (A--B--C--A,linewidth(0.9));\ndraw(rightanglemark(B,A,C,3));\nlabel(\"$A$\",A,S);\nlabel(\"$B$\",B,S);\nlabel(\"$C$\",C,N);\nlabel(\"$18\\sqrt{2}$\",C/2,W);\nlabel(\"$45^\\circ$\",(0.7,0),N);\n[/asy]",
+"src_row": 31839
+},
+{
+"id": "ds172|8365",
+"idx": 394,
+"user": "In the tetrahedron \\(ABCD\\), \\(CD \\perp BC\\), \\(AB \\perp BC\\), \\(CD = AC\\), \\(AB = BC = 1\\). The dihedral angle between the planes \\(BCD\\) and \\(ABC\\) is \\(45^\\circ\\). Find the distance from point \\(B\\) to the plane \\(ACD\\).",
+"src_row": 8365
+},
+{
+"id": "ds172|15954",
+"idx": 395,
+"user": "\nGiven a triangle with side lengths \\( l, m, n \\), where \\( l > m > n \\) are integers, and it is known that:\n\\[\n\\left\\{\\frac{3^{l}}{10^{4}}\\right\\} = \\left\\{\\frac{3^{m}}{10^{4}}\\right\\} = \\left\\{\\frac{3^{n}}{10^{4}}\\right\\}\n\\]\nwhere \\( \\{x\\} = x - \\lfloor x \\rfloor \\), and \\( \\lfloor x \\rfloor \\) denotes the greatest integer less than or equal to \\( x \\). Determine the minimum possible perimeter of such a triangle.",
+"src_row": 15954
+},
+{
+"id": "ds172|23348",
+"idx": 396,
+"user": "The photographer wants to arrange three boys and three girls in a row such that a boy or a girl could be at each end, and the rest alternate in the middle, calculate the total number of possible arrangements.",
+"src_row": 23348
+},
+{
+"id": "ds172|18451",
+"idx": 397,
+"user": "A standard deck of 52 cards is arranged randomly. What is the probability that the top three cards alternate in color, starting with a red card, then a black card, followed by another red card?",
+"src_row": 18451
+},
+{
+"id": "ds172|23370",
+"idx": 398,
+"user": "In the triangle \\( \\triangle ABC \\), if \\(\\sin^2 A + \\sin^2 B + \\sin^2 C = 2\\), calculate the maximum value of \\(\\cos A + \\cos B + 2 \\cos C\\).",
+"src_row": 23370
+},
+{
+"id": "ds172|24565",
+"idx": 399,
+"user": "Given $y_1 = x^2 - 7x + 6$, $y_2 = 7x - 3$, and $y = y_1 + xy_2$, find the value of $y$ when $x = 2$.",
+"src_row": 24565
+},
+{
+"id": "ds172|19061",
+"idx": 400,
+"user": "Given a point P on the hyperbola $C_1: \\frac{x^2}{16} - \\frac{y^2}{9} = 1$, a point Q on the circle $C_2: (x - 5)^2 + y^2 = 1$, and a point R on the circle $C_3: (x + 5)^2 + y^2 = 1$, find the maximum value of $|PQ| - |PR|$.",
+"src_row": 19061
+},
+{
+"id": "ds172|30182",
+"idx": 401,
+"user": "A square with side length $x$ is inscribed in a right triangle with sides of length $6$, $8$, and $10$ so that one vertex of the square coincides with the right-angle vertex of the triangle. Another square with side length $y$ is inscribed in the same triangle, but one side of this square lies along the hypotenuse of the triangle. What is $\\frac{x}{y}$?\nA) $\\frac{109}{175}$ \nB) $\\frac{120}{190}$ \nC) $\\frac{111}{175}$ \nD) $\\frac{100}{160}$",
+"src_row": 30182
+},
+{
+"id": "ds172|21748",
+"idx": 402,
+"user": "Pompous Vova has an iPhone XXX, and on that iPhone, he has a calculator with voice commands: \"Multiply my number by two and subtract two from the result,\" \"Multiply my number by three and then add four,\" and lastly, \"Add seven to my number!\" The iPhone knows that initially, Vova's number was 1. How many four-digit numbers could the iPhone XXX theoretically achieve by obediently following Vova's commands?",
+"src_row": 21748
+},
+{
+"id": "ds172|23728",
+"idx": 403,
+"user": "Given $cos({\\frac{\u03c0}{4}+\u03b1})=\\frac{{\\sqrt{2}}}{3}$, then $\\frac{{sin2\u03b1}}{{1-sin\u03b1+cos\u03b1}}=$____.",
+"src_row": 23728
+},
+{
+"id": "ds172|5792",
+"idx": 404,
+"user": "Let Q be the product of the sizes of all the non-empty subsets of \\{1,2, \\ldots, 2012\\}$, and let $M=$ \\log _{2}\\left(\\log _{2}(Q)\\right)$. Give lower and upper bounds $L$ and $U$ for $M$. If $0<L \\leq M \\leq U$, then your score will be \\min \\left(23,\\left\\lfloor\\frac{23}{3(U-L)}\\right\\rfloor\\right)$. Otherwise, your score will be 0 .",
+"src_row": 5792
+},
+{
+"id": "ds172|25824",
+"idx": 405,
+"user": "If the total sum of squared deviations of a set of data is 100, and the correlation coefficient is 0.818, then the sum of squared residuals is.",
+"src_row": 25824
+},
+{
+"id": "ds172|15762",
+"idx": 406,
+"user": "On the segment $OA$ of length $L$ on the number line $Ox$, two points, $B(x)$ and $C(y)$, are randomly placed. Find the probability that from the three resulting segments a triangle can be formed.",
+"src_row": 15762
+},
+{
+"id": "ds172|25457",
+"idx": 407,
+"user": "Given the function $f(x)=|2x-1|$.\n(1) Solve the inequality $f(x) < 2$;\n(2) If the minimum value of the function $g(x)=f(x)+f(x-1)$ is $a$, and $m+n=a$ $(m > 0,n > 0)$, find the minimum value of $\\frac{m^{2}+2}{m}+\\frac{n^{2}+1}{n}$.",
+"src_row": 25457
+},
+{
+"id": "ds172|18997",
+"idx": 408,
+"user": "Given an ellipse $C$ with one focus at $F_{1}(2,0)$ and the corresponding directrix $x=8$, and eccentricity $e=\\frac{1}{2}$.\n\n$(1)$ Find the equation of the ellipse $C$;\n\n$(2)$ Find the length of the chord cut from the ellipse $C$ by a line passing through the other focus and having a slope of $45^{\\circ}$.",
+"src_row": 18997
+},
+{
+"id": "ds172|12309",
+"idx": 409,
+"user": "8 people are seated in two rows with 4 people in each row. Among them, 2 specific people must sit in the front row, and 1 specific person must sit in the back row.",
+"src_row": 12309
+},
+{
+"id": "ds172|24350",
+"idx": 410,
+"user": "Given events A, B, and C with respective probabilities $P(A) = 0.65$, $P(B) = 0.2$, and $P(C) = 0.1$, find the probability that the drawn product is not a first-class product.",
+"src_row": 24350
+},
+{
+"id": "ds172|8227",
+"idx": 411,
+"user": "Given the value $-2\\frac{1}{2}$, calculate its absolute value.",
+"src_row": 8227
+},
+{
+"id": "ds172|20818",
+"idx": 412,
+"user": "Given that 60% of all students in Ms. Hanson's class answered \"Yes\" to the question \"Do you love science\" at the beginning of the school year, 40% answered \"No\", 80% answered \"Yes\" and 20% answered \"No\" at the end of the school year, calculate the difference between the maximum and the minimum possible values of y%, the percentage of students that gave a different answer at the beginning and end of the school year.",
+"src_row": 20818
+},
+{
+"id": "ds172|9938",
+"idx": 413,
+"user": "There are several soldiers forming a rectangular formation with exactly eight columns. If adding 120 people or removing 120 people from the formation can both form a square formation, how many soldiers are there in the original rectangular formation?",
+"src_row": 9938
+},
+{
+"id": "ds172|24372",
+"idx": 414,
+"user": "Real numbers  $X_1, X_2, \\dots, X_{10}$  are chosen uniformly at random from the interval  $[0,1]$ . If the expected value of  $\\min(X_1,X_2,\\dots, X_{10})^4$  can be expressed as a rational number  $\\frac{m}{n}$  for relatively prime positive integers  $m$  and  $n$ , what is  $m+n$ ?\n\n*2016 CCA Math Bonanza Lightning #4.4*",
+"src_row": 24372
+},
+{
+"id": "ds172|30650",
+"idx": 415,
+"user": "There are 3 boys and 4 girls, all lined up in a row. How many ways are there for the following situations?\n- $(1)$ Person A is neither at the middle nor at the ends;\n- $(2)$ Persons A and B must be at the two ends;\n- $(3)$ Boys and girls alternate.",
+"src_row": 30650
+},
+{
+"id": "ds172|1958",
+"idx": 416,
+"user": "A shop advertises everything is \"half price in today's sale.\" In addition, a coupon gives a 20% discount on sale prices. Using the coupon, the price today represents what percentage off the original price?",
+"src_row": 1958
+},
+{
+"id": "ds172|9584",
+"idx": 417,
+"user": "If the numbers $x$ and $y$ are inversely proportional and when the sum of $x$ and $y$ is 54, $x$ is three times $y$, find the value of $y$ when $x = 5$.",
+"src_row": 9584
+},
+{
+"id": "ds172|10223",
+"idx": 418,
+"user": "Unconventional dice are to be designed such that the six faces are marked with numbers from  $1$  to  $6$  with  $1$  and  $2$  appearing on opposite faces. Further, each face is colored either red or yellow with opposite faces always of the same color. Two dice are considered to have the same design if one of them can be rotated to obtain a dice that has the same numbers and colors on the corresponding faces as the other one. Find the number of distinct dice that can be designed.",
+"src_row": 10223
+},
+{
+"id": "ds172|22285",
+"idx": 419,
+"user": "A box contains 6 cards numbered 1, 2, ..., 6. A card is randomly drawn from the box, and its number is denoted as $a$. The box is then adjusted to retain only the cards with numbers greater than $a$. A second draw is made, and the probability that the first draw is an odd number and the second draw is an even number is to be determined.",
+"src_row": 22285
+},
+{
+"id": "ds172|765",
+"idx": 420,
+"user": "Ralph went to the store and bought 12 pairs of socks for a total of $24. Some of the socks he bought cost $1 a pair, some of the socks he bought cost $3 a pair, and some of the socks he bought cost $4 a pair. If he bought at least one pair of each type, how many pairs of $1 socks did Ralph buy?",
+"src_row": 765
+},
+{
+"id": "ds172|25399",
+"idx": 421,
+"user": "Calculate the sum of the series:\n\\[\n\\sum_{n=1}^\\infty \\frac{3^n}{1 + 3^n + 3^{n+1} + 3^{2n+1}}.\n\\]",
+"src_row": 25399
+},
+{
+"id": "ds172|28779",
+"idx": 422,
+"user": "Rectangle $EFGH$ has area $4032$. An ellipse with area $4032\\pi$ passes through $E$ and $G$ and has foci at $F$ and $H$. What is the perimeter of the rectangle?",
+"src_row": 28779
+},
+{
+"id": "ds172|22776",
+"idx": 423,
+"user": "Let the solution set of the inequality about $x$, $|x-2| < a$ ($a \\in \\mathbb{R}$), be $A$, and $\\frac{3}{2} \\in A$, $-\\frac{1}{2} \\notin A$.  \n(1) For any $x \\in \\mathbb{R}$, the inequality $|x-1| + |x-3| \\geq a^2 + a$ always holds true, and $a \\in \\mathbb{N}$. Find the value of $a$.  \n(2) If $a + b = 1$, and $a, b \\in \\mathbb{R}^+$, find the minimum value of $\\frac{1}{3b} + \\frac{b}{a}$, and indicate the value of $a$ when the minimum is attained.",
+"src_row": 22776
+},
+{
+"id": "ds172|23957",
+"idx": 424,
+"user": "A hairdresser moved from Vienna to Debrecen to continue his trade. Over the course of 3 years, he became impoverished despite having some money originally. In the first year, he had to spend half of his money. In the second year, he spent a third of what he initially took with him. In the third year, he spent 200 forints, leaving him with only 50 forints for returning. How many forints did he have when he moved, and how much did he spend each year?",
+"src_row": 23957
+},
+{
+"id": "ds172|11648",
+"idx": 425,
+"user": "In triangle \\( \\triangle ABC \\), \\( \\angle BAC = 30^\\circ \\), \\( \\angle ABC = 70^\\circ \\), and \\( M \\) is a point inside the triangle such that \\( \\angle MAB = \\angle MCA = 20^\\circ \\). Find the degree measure of \\( \\angle MBA \\).",
+"src_row": 11648
+},
+{
+"id": "ds172|11379",
+"idx": 426,
+"user": "Twenty-five people who always tell the truth or always lie are standing in a queue. The man at the front of the queue says that everyone behind him always lies. Everyone else says that the person immediately in front of them always lies. How many people in the queue always lie?",
+"src_row": 11379
+},
+{
+"id": "ds172|18377",
+"idx": 427,
+"user": "Given that there are three mathematics teachers: Mrs. Germain with 13 students, Mr. Newton with 10 students, and Mrs. Young with 12 students, and 2 students are taking classes from both Mrs. Germain and Mr. Newton and 1 additional student is taking classes from both Mrs. Germain and Mrs. Young. Determine the number of distinct students participating in the competition from all three classes.",
+"src_row": 18377
+},
+{
+"id": "ds172|3532",
+"idx": 428,
+"user": "Compute the number of complex numbers $z$ with $|z|=1$ that satisfy $$1+z^{5}+z^{10}+z^{15}+z^{18}+z^{21}+z^{24}+z^{27}=0$$",
+"src_row": 3532
+},
+{
+"id": "ds172|26806",
+"idx": 429,
+"user": "We color certain squares of an $8 \\times 8$ chessboard red. How many squares can we color at most if we want no red trimino? How many squares can we color at least if we want every trimino to have at least one red square?",
+"src_row": 26806
+},
+{
+"id": "ds172|6125",
+"idx": 430,
+"user": "Let $n$ to be a positive integer. Given a set $\\{ a_1, a_2, \\ldots, a_n \\} $ of integers, where $a_i \\in \\{ 0, 1, 2, 3, \\ldots, 2^n -1 \\},$ $\\forall i$, we associate to each of its subsets the sum of its elements; particularly, the empty subset has sum of its elements equal to $0$. If all of these sums have different remainders when divided by $2^n$, we say that $\\{ a_1, a_2, \\ldots, a_n \\} $ is [i]$n$-complete[/i].\n\nFor each $n$, find the number of [i]$n$-complete[/i] sets.",
+"src_row": 6125
+},
+{
+"id": "ds172|9519",
+"idx": 431,
+"user": "What is the sum of all two-digit primes greater than 30 but less than 99, which are still prime when their two digits are interchanged?",
+"src_row": 9519
+},
+{
+"id": "ds172|12563",
+"idx": 432,
+"user": "Let $\\alpha$ be a nonreal root of $x^4 = 1.$ Compute\n\\[(1 - \\alpha + \\alpha^2 - \\alpha^3)^4 + (1 + \\alpha - \\alpha^2 + \\alpha^3)^4.\\]",
+"src_row": 12563
+},
+{
+"id": "ds172|29265",
+"idx": 433,
+"user": "At a crossroads, if vehicles are not allowed to turn back, calculate the total number of possible driving routes.",
+"src_row": 29265
+},
+{
+"id": "ds172|2654",
+"idx": 434,
+"user": "Line segments drawn from the vertex opposite the hypotenuse of a right triangle to the points trisecting the hypotenuse have lengths $\\sin x$ and $\\cos x$, where $x$ is a real number such that $0<x<\\frac{\\pi}{2}$. The length of the hypotenuse is",
+"src_row": 2654
+},
+{
+"id": "ds172|31281",
+"idx": 435,
+"user": "In a country there are two-way non-stopflights between some pairs of cities. Any city can be reached from any other by a sequence of at most  $100$  flights. Moreover, any city can be reached from any other by a sequence of an even number of flights. What is the smallest  $d$  for which one can always claim that any city can be reached from any other by a sequence of an even number of flights not exceeding  $d$ ?",
+"src_row": 31281
+},
+{
+"id": "ds172|557",
+"idx": 436,
+"user": "A charity sells $140$ benefit tickets for a total of $2001$ dollars. Some tickets sell for full price (a whole dollar amount), and the rest sells for half price. How much money is raised by the full-price tickets?",
+"src_row": 557
+},
+{
+"id": "ds172|12310",
+"idx": 437,
+"user": "Four people (A, B, C, D) are practicing passing a ball. The ball is initially passed by A, and each person who receives the ball has an equal probability of passing it to one of the other three people. Let \\( p_{n} \\) represent the probability that the ball returns to A after \\( n \\) passes. What is \\( p_{6} \\)?",
+"src_row": 12310
+},
+{
+"id": "ds172|10896",
+"idx": 438,
+"user": "It takes Mina 90 seconds to walk down an escalator when it is not operating, and 30 seconds to walk down when it is operating. Additionally, it takes her 40 seconds to walk up another escalator when it is not operating, and only 15 seconds to walk up when it is operating. Calculate the time it takes Mina to ride down the first operating escalator and then ride up the second operating escalator when she just stands on them.",
+"src_row": 10896
+},
+{
+"id": "ds172|8413",
+"idx": 439,
+"user": "Vasya has a stick that is 22 cm long. He wants to break it into three pieces with integer lengths such that the pieces can form a triangle. In how many ways can he do this? (Ways that result in identical triangles are considered the same).",
+"src_row": 8413
+},
+{
+"id": "ds172|7857",
+"idx": 440,
+"user": "An infantry column stretched over 1 km. Sergeant Kim, riding a gyroscooter from the end of the column, reached its front and then returned to the end. During this time, the infantrymen covered 2 km 400 m. What distance did the sergeant travel during this time?",
+"src_row": 7857
+},
+{
+"id": "ds172|11735",
+"idx": 441,
+"user": "Given \\\\(\\alpha \\in (0^{\\circ}, 90^{\\circ})\\\\) and \\\\(\\sin (75^{\\circ} + 2\\alpha) = -\\frac{3}{5}\\\\), calculate \\\\(\\sin (15^{\\circ} + \\alpha) \\cdot \\sin (75^{\\circ} - \\alpha)\\\\).",
+"src_row": 11735
+},
+{
+"id": "ds172|16752",
+"idx": 442,
+"user": "A supermarket purchases two types of goods, $A$ and $B$. Buying 4 items of type $A$ costs $10$ yuan less than buying 5 items of type $B$. Buying 20 items of type $A$ and 10 items of type $B$ costs a total of $160$ yuan.  \n$(1)$ Find the cost price per item of goods $A$ and $B$ respectively.  \n$(2)$ If the store purchases a total of 200 items of goods $A$ and $B$, both priced at $10$ yuan for sale. After selling some of the items, the store reduces the price by 20% to sell all remaining items. The number of items sold at $10$ yuan is 30 less than the number of items purchased for type $A$. If the store makes a profit of at least $640$ yuan from selling goods $A$ and $B, find the minimum number of items of type $A$ purchased.",
+"src_row": 16752
+},
+{
+"id": "ds172|10150",
+"idx": 443,
+"user": "Point \\( P \\) is located on the side \\( AB \\) of the square \\( ABCD \\) such that \\( AP: PB = 2:3 \\). Point \\( Q \\) lies on the side \\( BC \\) of the square and divides it in the ratio \\( BQ: QC = 3 \\). Lines \\( DP \\) and \\( AQ \\) intersect at point \\( E \\). Find the ratio of lengths \\( AE: EQ \\).",
+"src_row": 10150
+},
+{
+"id": "ds172|16803",
+"idx": 444,
+"user": "Given that $\\tan \\alpha = \\frac{1}{3}$ and $\\tan (\\alpha + \\beta) = \\frac{1}{2}$, find the value of $\\tan \\beta$.",
+"src_row": 16803
+},
+{
+"id": "ds172|30111",
+"idx": 445,
+"user": "The polynomial sequence is defined as follows: \\( f_{0}(x)=1 \\) and \\( f_{n+1}(x)=\\left(x^{2}-1\\right) f_{n}(x)-2x \\) for \\( n=0,1,2, \\ldots \\). Find the sum of the absolute values of the coefficients of \\( f_{6}(x) \\).",
+"src_row": 30111
+},
+{
+"id": "ds172|7574",
+"idx": 446,
+"user": "Given positive numbers \\(a, b, c, x, y, z\\) satisfying the equations \\(cy + bz = a\\), \\(az + cx = b\\), \\(bx + ay = c\\), find the minimum value of the function\n\\[ f(x, y, z) = \\frac{x^{2}}{1+x} + \\frac{y^{2}}{1+y} + \\frac{z^{2}}{1+z}. \\]",
+"src_row": 7574
+},
+{
+"id": "ds172|18674",
+"idx": 447,
+"user": "John has saved up $5235_9$ dollars for a trip to Japan. A round-trip airline ticket costs $1250_8$ dollars. In base ten, how many dollars will he have left for lodging and food?",
+"src_row": 18674
+},
+{
+"id": "ds172|31685",
+"idx": 448,
+"user": "You flip a fair coin which results in heads ( $\\text{H}$ ) or tails ( $\\text{T}$ ) with equal probability. What is the probability that you see the consecutive sequence  $\\text{THH}$  before the sequence  $\\text{HHH}$ ?",
+"src_row": 31685
+},
+{
+"id": "ds172|27001",
+"idx": 449,
+"user": "How many different divisors does the number 86,400,000 have (including 1 and the number 86,400,000 itself)? Find the sum of all these divisors.",
+"src_row": 27001
+},
+{
+"id": "ds172|22566",
+"idx": 450,
+"user": "Given the parameter equation of line $l$ and the equation of circle $C$ in the polar coordinate system, find the rectangular coordinate equation of circle $C$ and the minimum value of $\\frac{1}{|PA|} + \\frac{1}{|PB|}$, where $P(1, 2)$ and $A$, $B$ are the intersection points of line $l$ and circle $C$.\n\nThe parameter equation of line $l$ in the rectangular coordinate system is $\\begin{cases} x = 1 + t\\cos\\alpha\\\\ y = 2 + t\\sin\\alpha \\end{cases}$ ($t$ is the parameter), and the equation of circle $C$ in the polar coordinate system (with the same unit length and origin as the rectangular coordinate system, and the positive $x$-axis as the polar axis) is $\\rho = 6\\sin\\theta$.",
+"src_row": 22566
+},
+{
+"id": "ds172|12706",
+"idx": 451,
+"user": "A bus ticket costs 1 yuan each. Xiaoming and 6 other children are lining up to buy tickets. Each of the 6 children has only 1 yuan, while Xiaoming has a 5-yuan note. The seller has no change. In how many ways can they line up so that the seller can give Xiaoming change when he buys a ticket?",
+"src_row": 12706
+},
+{
+"id": "ds172|16425",
+"idx": 452,
+"user": "Find how many integer values of \\( x \\) are there such that \\( \\lceil{\\sqrt{x}}\\rceil=18 \\)?",
+"src_row": 16425
+},
+{
+"id": "ds172|3806",
+"idx": 453,
+"user": "Let $f(n)$ be the largest prime factor of $n^{2}+1$. Compute the least positive integer $n$ such that $f(f(n))=n$.",
+"src_row": 3806
+},
+{
+"id": "ds172|1737",
+"idx": 454,
+"user": "In the addition shown below $A$, $B$, $C$, and $D$ are distinct digits. How many different values are possible for $D$?\n$\\begin{array}[t]{r}     ABBCB \\\\ + \\\\ BCADA \\\\ \\hline     DBDDD \\end{array}$",
+"src_row": 1737
+},
+{
+"id": "ds172|2613",
+"idx": 455,
+"user": "How many ordered pairs $(m,n)$ of positive integers are solutions to\n\\[\\frac{4}{m}+\\frac{2}{n}=1?\\]",
+"src_row": 2613
+},
+{
+"id": "ds172|31448",
+"idx": 456,
+"user": "When 1524 shi of rice is mixed with an unknown amount of wheat, and in a sample of 254 grains, 28 are wheat grains, calculate the estimated amount of wheat mixed with this batch of rice.",
+"src_row": 31448
+},
+{
+"id": "ds172|10484",
+"idx": 457,
+"user": "Let  $a$ ,  $b$ ,  $c$ ,  $d$ ,  $e$  be positive reals satisfying \\begin{align*} a + b &= c  a + b + c &= d  a + b + c + d &= e.\\end{align*} If  $c=5$ , compute  $a+b+c+d+e$ .\n\n*Proposed by Evan Chen*",
+"src_row": 10484
+},
+{
+"id": "ds172|29629",
+"idx": 458,
+"user": "Hexagon $ABCDEF$ is divided into five rhombuses, $P, Q, R, S,$ and $T$ , as shown. Rhombuses $P, Q, R,$ and $S$ are congruent, and each has area $\\sqrt{2006}.$ Let $K$ be the area of rhombus $T$ . Given that $K$ is a positive integer, find the number of possible values for $K.$ [asy] // TheMathGuyd size(8cm); pair A=(0,0), B=(4.2,0), C=(5.85,-1.6), D=(4.2,-3.2), EE=(0,-3.2), F=(-1.65,-1.6), G=(0.45,-1.6), H=(3.75,-1.6), I=(2.1,0), J=(2.1,-3.2), K=(2.1,-1.6); draw(A--B--C--D--EE--F--cycle); draw(F--G--(2.1,0)); draw(C--H--(2.1,0)); draw(G--(2.1,-3.2)); draw(H--(2.1,-3.2)); label(\"$\\mathcal{T}$\",(2.1,-1.6)); label(\"$\\mathcal{P}$\",(0,-1),NE); label(\"$\\mathcal{Q}$\",(4.2,-1),NW); label(\"$\\mathcal{R}$\",(0,-2.2),SE); label(\"$\\mathcal{S}$\",(4.2,-2.2),SW); [/asy]",
+"src_row": 29629
+},
+{
+"id": "ds172|15871",
+"idx": 459,
+"user": "\nLet \\( N \\) be the total number of students in the school before the New Year, among which \\( M \\) are boys, making up \\( k \\) percent of the total. This means \\( M = \\frac{k}{100} N \\), or \\( 100M = kN \\).\n\nAfter the New Year, the number of boys became \\( M+1 \\), and the total number of students became \\( N+3 \\). If the boys now make up \\( \\ell \\) percent (with \\( \\ell < 100 \\) since there are definitely still some girls in the school), then:\n\n\\[ 100(M+1) = \\ell(N+3) \\]\n\nRecalling the equality \\( 100M = kN \\), we find that:\n\n\\[ \\ell N + 3\\ell = 100M + 100 = kN + 100 \\]\n\nThus, \\( 100 - 3\\ell = (\\ell - k)N \\). If \\( 3\\ell < 100 \\) (that is, if girls make up less than one-third), then \\( N \\) is a natural divisor of the positive number \\( 100 - 3\\ell < 100 \\), and therefore \\( N \\) is less than 100. If \\( 3\\ell \\) is greater than 100 (it clearly cannot be equal to 100), then \\( (k - \\ell)N = 3\\ell - 100 \\leq 3 \\cdot 99 - 100 = 197 \\), and the number of students from the previous year is at most 197.",
+"src_row": 15871
+},
+{
+"id": "ds172|8611",
+"idx": 460,
+"user": "Seven people stand in a row. (Write out the necessary process, and use numbers for the answers)  \n(1) How many ways can person A and person B stand next to each other?  \n(2) How many ways can person A and person B stand not next to each other?  \n(3) How many ways can person A, person B, and person C stand so that no two of them are next to each other?  \n(4) How many ways can person A, person B, and person C stand so that at most two of them are not next to each other?",
+"src_row": 8611
+},
+{
+"id": "ds172|13051",
+"idx": 461,
+"user": "Let  $G$  be the centroid of triangle  $ABC$  with  $AB=13,BC=14,CA=15$ . Calculate the sum of the distances from  $G$  to the three sides of the triangle.\n\nNote: The *centroid* of a triangle is the point that lies on each of the three line segments between a vertex and the midpoint of its opposite side.\n\n*2019 CCA Math Bonanza Individual Round #11*",
+"src_row": 13051
+},
+{
+"id": "ds172|1618",
+"idx": 462,
+"user": "Five friends sat in a movie theater in a row containing $5$ seats, numbered $1$ to $5$ from left to right. (The directions \"left\" and \"right\" are from the point of view of the people as they sit in the seats.) During the movie Ada went to the lobby to get some popcorn. When she returned, she found that Bea had moved two seats to the right, Ceci had moved one seat to the left, and Dee and Edie had switched seats, leaving an end seat for Ada. In which seat had Ada been sitting before she got up?",
+"src_row": 1618
+},
+{
+"id": "ds172|22620",
+"idx": 463,
+"user": "In the plane rectangular coordinate system $xOy$, the parametric equations of the line $l$ are $\\left\\{{\\begin{array}{l}{x=t}\\\\{y=-1+\\sqrt{3}t}\\end{array}}\\right.$ (where $t$ is a parameter). Establish a polar coordinate system with the coordinate origin $O$ as the pole and the positive half-axis of the $x$-axis as the polar axis. The polar coordinate equation of the curve $C$ is $\\rho =2\\sin \\theta +2\\cos \\theta$.  \n$(1)$ Find the general equation of the line $l$ and the rectangular coordinate equation of the curve $C$;  \n$(2)$ Let point $P(0,-1)$. If the line $l$ intersects the curve $C$ at points $A$ and $B$, find the value of $\\frac{1}{{|{PA}|}}+\\frac{1}{{|{PB}|}}$.",
+"src_row": 22620
+},
+{
+"id": "ds172|10745",
+"idx": 464,
+"user": "Given the function $f(x)=2 \\sqrt {3}\\sin \\frac {x}{3}\\cos \\frac {x}{3}-2\\sin ^{2} \\frac {x}{3}$.\n\n(1) Find the range of the function $f(x)$;\n\n(2) In $\\triangle ABC$, angles $A$, $B$, $C$ correspond to sides $a$, $b$, $c$ respectively. If $f(C)=1$ and $b^{2}=ac$, find the value of $\\sin A$.",
+"src_row": 10745
+},
+{
+"id": "ds172|18588",
+"idx": 465,
+"user": "Given that the product of the digits of a 3-digit positive integer equals 36, calculate the number of such integers.",
+"src_row": 18588
+},
+{
+"id": "ds172|18651",
+"idx": 466,
+"user": "Given the geometric sequence with 8 inserted numbers between 1 and 3, find the product of these 8 inserted numbers.",
+"src_row": 18651
+},
+{
+"id": "ds172|23357",
+"idx": 467,
+"user": "Calculate the value of $(2345 + 3452 + 4523 + 5234) \\times 2$.",
+"src_row": 23357
+},
+{
+"id": "ds172|16421",
+"idx": 468,
+"user": "What is the value of $x$ in the equation $\\sqrt{\\frac{72}{25}} = \\sqrt[4]{\\frac{x}{25}}$?",
+"src_row": 16421
+},
+{
+"id": "ds172|773",
+"idx": 469,
+"user": "Mary is $20\\%$ older than Sally, and Sally is $40\\%$ younger than Danielle. The sum of their ages is $23.2$ years. How old will Mary be on her next birthday?",
+"src_row": 773
+},
+{
+"id": "ds172|28622",
+"idx": 470,
+"user": "Given the set of 10 integers {1, 2, 3, ..., 9, 10}, choose any 3 distinct numbers to be the coefficients of the quadratic function f(x) = ax^2 + bx + c. Determine the number of ways to choose the coefficients such that f(1)/3 is an integer.",
+"src_row": 28622
+},
+{
+"id": "ds172|2356",
+"idx": 471,
+"user": "Several students are competing in a series of three races.  A student earns $5$ points for winning a race, $3$ points for finishing second and $1$ point for finishing third.  There are no ties.  What is the smallest number of points that a student must earn in the three races to be guaranteed of earning more points than any other student?",
+"src_row": 2356
+},
+{
+"id": "ds172|22891",
+"idx": 472,
+"user": "In an opaque bag, there are $10$ balls each of red, white, and yellow colors, all identical except for the color. At least how many balls must be drawn to ensure that two balls of different colors are drawn? At least how many balls must be drawn to ensure that two yellow balls are drawn?",
+"src_row": 22891
+},
+{
+"id": "ds172|2179",
+"idx": 473,
+"user": "The arithmetic mean of a set of $50$ numbers is $38$. If two numbers of the set, namely $45$ and $55$, are discarded, the arithmetic mean of the remaining set of numbers is:",
+"src_row": 2179
+},
+{
+"id": "ds172|15706",
+"idx": 474,
+"user": "Find the largest root of the equation $|\\sin (2 \\pi x) - \\cos (\\pi x)| = ||\\sin (2 \\pi x)| - |\\cos (\\pi x)|$, which belongs to the interval $\\left(\\frac{1}{4}, 2\\right)$.",
+"src_row": 15706
+},
+{
+"id": "ds172|17283",
+"idx": 475,
+"user": "Place several small circles with a radius of 1 inside a large circle with a radius of 11, so that each small circle is tangentially inscribed in the large circle and these small circles do not overlap. What is the maximum number of small circles that can be placed?",
+"src_row": 17283
+},
+{
+"id": "ds172|18450",
+"idx": 476,
+"user": "From 3 male students and 2 female students, calculate the number of different election results in which at least one female student is elected.",
+"src_row": 18450
+},
+{
+"id": "ds172|23614",
+"idx": 477,
+"user": "Given the hyperbola $mx^{2}+y^{2}=1$ and one of its asymptotes has a slope of $2$, find the value of $m$.",
+"src_row": 23614
+},
+{
+"id": "ds172|13847",
+"idx": 478,
+"user": "Consider a $4 \\times 4$ matrix filled with each number from $1$ to $16$. Each number must be placed such that the entries in each row and in each column are in increasing order. Find the number of such matrices that exist.",
+"src_row": 13847
+},
+{
+"id": "ds172|5767",
+"idx": 479,
+"user": "In a school fundraising campaign, $25\\%$ of the money donated came from parents. The rest of the money was donated by teachers and students. The ratio of the amount of money donated by teachers to the amount donated by students was $2:3$. What is the ratio of the amount of money donated by parents to the amount donated by students?",
+"src_row": 5767
+},
+{
+"id": "ds172|27247",
+"idx": 480,
+"user": "How many multiples of 4 are between 100 and 350?",
+"src_row": 27247
+},
+{
+"id": "ds172|15723",
+"idx": 481,
+"user": "Alice and Bob play on a $20 \\times 20$ grid. Initially, all the cells are empty. Alice starts and the two players take turns placing stones on unoccupied cells. On her turn, Alice places a red stone on an empty cell that is not at a distance of $\\sqrt{5}$ from any other cell containing a red stone. On his turn, Bob places a blue stone on an unoccupied cell. The game ends when a player can no longer place a stone. Determine the largest $K$ such that Alice can ensure to place at least $K$ red stones regardless of how Bob places his stones.",
+"src_row": 15723
+},
+{
+"id": "ds172|24178",
+"idx": 482,
+"user": "A class has a group of 7 people, and now 3 of them are chosen to swap seats with each other, while the remaining 4 people's seats remain unchanged. Calculate the number of different rearrangement plans.",
+"src_row": 24178
+},
+{
+"id": "ds172|15951",
+"idx": 483,
+"user": "Let \\(a, b, c, d, e\\) be positive integers. Their sum is 2345. Let \\(M = \\max (a+b, b+c, c+d, d+e)\\). Find the smallest possible value of \\(M\\).",
+"src_row": 15951
+},
+{
+"id": "ds172|20026",
+"idx": 484,
+"user": "Given a set of four-ordered real number pairs \\((a, b, c, d)\\), where \\(a, b, c, d \\in \\{0, 1, 2, 3\\}\\) and \\(a, b, c, d\\) can be the same, calculate how many such pairs exist so that \\(ad - bc\\) is odd.",
+"src_row": 20026
+},
+{
+"id": "ds172|25008",
+"idx": 485,
+"user": "One face of a pyramid with a square base and all edges of length 2 is glued to a face of a regular tetrahedron with edge length 2 to form a polyhedron. What is the total edge length of the polyhedron?",
+"src_row": 25008
+},
+{
+"id": "ds172|7654",
+"idx": 486,
+"user": "Given $m\\in R$, determine the condition for the lines $l_{1}$: $mx+2y-1=0$ and $l_{2}$: $3x+\\left(m+1\\right)y+1=0$ to be perpendicular.",
+"src_row": 7654
+},
+{
+"id": "ds172|15707",
+"idx": 487,
+"user": "Given a triangle with sides of lengths 3, 4, and 5. Three circles are constructed with radii of 1, centered at each vertex of the triangle. Find the total area of the portions of the circles that lie within the triangle.",
+"src_row": 15707
+},
+{
+"id": "ds172|2233",
+"idx": 488,
+"user": "What is \\(\\sum^{100}_{i=1} \\sum^{100}_{j=1} (i+j) \\)?",
+"src_row": 2233
+},
+{
+"id": "ds172|24205",
+"idx": 489,
+"user": "A burger at Ricky C's now weighs 180 grams, of which 45 grams are filler. What percent of the burger is not filler? Additionally, what percent of the burger is filler?",
+"src_row": 24205
+},
+{
+"id": "ds172|22411",
+"idx": 490,
+"user": "A math conference is hosting a series of lectures by seven distinct lecturers. Dr. Smith's lecture depends on Dr. Jones\u2019s lecture, and additionally, Dr. Brown's lecture depends on Dr. Green\u2019s lecture. How many valid orders can these seven lecturers be scheduled, given these dependencies?",
+"src_row": 22411
+},
+{
+"id": "ds172|24687",
+"idx": 491,
+"user": "Determine the value of $a + b$ if the points $(2,a,b),$ $(a,3,b),$ and $(a,b,4)$ are collinear.",
+"src_row": 24687
+},
+{
+"id": "ds172|2751",
+"idx": 492,
+"user": "The population of Nosuch Junction at one time was a perfect square. Later, with an increase of $100$, the population was one more than a perfect square. Now, with an additional increase of $100$, the population is again a perfect square. \n\nThe original population is a multiple of:",
+"src_row": 2751
+},
+{
+"id": "ds172|2747",
+"idx": 493,
+"user": "A grocer stacks oranges in a pyramid-like stack whose rectangular base is $5$ oranges by $8$ oranges.  Each orange above the first level rests in a pocket formed by four oranges below.  The stack is completed by a single row of oranges.  How many oranges are in the stack?",
+"src_row": 2747
+},
+{
+"id": "ds172|21896",
+"idx": 494,
+"user": "The distance from the origin to the line $3x+2y-13=0$ is $\\sqrt {13}$.",
+"src_row": 21896
+},
+{
+"id": "ds172|12015",
+"idx": 495,
+"user": "Given the function $f(x) = x^3 + 3(a-1)x^2 - 12ax + b$ has a local maximum $M$ at $x=x_1$ and a local minimum $N$ at $x=x_2$,\n\n(1) If the tangent line of the graph of $f(x)$ at its intersection with the y-axis is $24x - y - 10 = 0$, find the values of $x_1$, $x_2$, $M$, and $N$.\n\n(2) If $f(1) > f(2)$, and $x_2 - x_1 = 4$, with $b=10$, find the intervals of monotonicity for $f(x)$ and the values of $M$ and $N$.",
+"src_row": 12015
+},
+{
+"id": "ds172|22935",
+"idx": 496,
+"user": "Given: $A=2a^{2}-5ab+3b$, $B=4a^{2}+6ab+8a$.  \n$(1)$ Simplify: $2A-B$;  \n$(2)$ If $a=-1$, $b=2$, find the value of $2A-B$;  \n$(3)$ If the value of the algebraic expression $2A-B$ is independent of $a$, find the value of $b$.",
+"src_row": 22935
+},
+{
+"id": "ds172|4782",
+"idx": 497,
+"user": "In equilateral triangle $ABC$ with side length 2, let the parabola with focus $A$ and directrix $BC$ intersect sides $AB$ and $AC$ at $A_{1}$ and $A_{2}$, respectively. Similarly, let the parabola with focus $B$ and directrix $CA$ intersect sides $BC$ and $BA$ at $B_{1}$ and $B_{2}$, respectively. Finally, let the parabola with focus $C$ and directrix $AB$ intersect sides $CA$ and $CB$ at $C_{1}$ and $C_{2}$, respectively. Find the perimeter of the triangle formed by lines $A_{1}A_{2}, B_{1}B_{2}, C_{1}C_{2}$.",
+"src_row": 4782
+},
+{
+"id": "ds172|22947",
+"idx": 498,
+"user": "How many distinct four-digit numbers are divisible by 5 and have 45 as their last two digits?",
+"src_row": 22947
+},
+{
+"id": "ds172|8246",
+"idx": 499,
+"user": "\nCalculate the lengths of the arcs of the curves given by the parametric equations.\n\n$$\n\\begin{aligned}\n& \\left\\{\\begin{array}{l}\nx=\\left(t^{2}-2\\right) \\sin t+2 t \\cos t \\\\\ny=\\left(2-t^{2}\\right) \\cos t+2 t \\sin t\n\\end{array}\\right. \\\\\n& 0 \\leq t \\leq 2 \\pi\n\\end{aligned}\n$$",
+"src_row": 8246
+},
+{
+"id": "ds172|219",
+"idx": 500,
+"user": "Equilateral triangle $ABP$ (see figure) with side $AB$ of length $2$ inches is placed inside square $AXYZ$ with side of length $4$ inches so that $B$ is on side $AX$. The triangle is rotated clockwise about $B$, then $P$, and so on along the sides of the square until $P$ returns to its original position. The length of the path in inches traversed by vertex $P$ is equal to",
+"src_row": 219
+},
+{
+"id": "ds172|2380",
+"idx": 501,
+"user": "The largest whole number such that seven times the number is less than 100 is",
+"src_row": 2380
+},
+{
+"id": "ds172|17687",
+"idx": 502,
+"user": "Given that $O$ is any point in space, and $A$, $B$, $C$, $D$ are four points such that no three of them are collinear, but they are coplanar, and $\\overrightarrow{OA}=2x\\cdot \\overrightarrow{BO}+3y\\cdot \\overrightarrow{CO}+4z\\cdot \\overrightarrow{DO}$, find the value of $2x+3y+4z$.",
+"src_row": 17687
+},
+{
+"id": "ds172|30267",
+"idx": 503,
+"user": "Given the function $f(x) = 2\\sin x\\cos x - 2\\sin^2 x$  \n(1) Find the smallest positive period of the function $f(x)$.  \n(2) Let $\\triangle ABC$ have internal angles $A$, $B$, $C$ opposite sides $a$, $b$, $c$, respectively, and satisfy $f(A) = 0$, $c = 1$, $b = \\sqrt{2}$. Find the area of $\\triangle ABC$.",
+"src_row": 30267
+},
+{
+"id": "ds172|24947",
+"idx": 504,
+"user": "Simplify the expression \\[\\sqrt{45 - 28\\sqrt{2}}.\\]",
+"src_row": 24947
+},
+{
+"id": "ds172|28799",
+"idx": 505,
+"user": "Find the product of the roots of the equation \\[(3x^4 + 2x^3 - 9x + 30)(4x^3 - 20x^2 + 24x - 36) = 0.\\]",
+"src_row": 28799
+},
+{
+"id": "ds172|20534",
+"idx": 506,
+"user": "The on-time arrival rate of bus No. 101 in a certain city is 90%. Calculate the probability that the bus arrives on time exactly 4 times out of 5 rides for a person.",
+"src_row": 20534
+},
+{
+"id": "ds172|12434",
+"idx": 507,
+"user": "In triangle $\\triangle ABC$, where $A B = 16$, $B C = 5 \\sqrt{5}$, and $C A = 9$. What is the area of the plane region covered by the set of points outside $\\triangle ABC$ such that the distance to points $B$ and $C$ is less than 6?",
+"src_row": 12434
+},
+{
+"id": "ds172|10597",
+"idx": 508,
+"user": "On the sides \\( AB, BC \\), and \\( AC \\) of triangle \\( ABC \\), points \\( M, N, \\) and \\( K \\) are taken respectively so that \\( AM:MB = 2:3 \\), \\( AK:KC = 2:1 \\), and \\( BN:NC = 1:2 \\). In what ratio does the line \\( MK \\) divide the segment \\( AN \\)?",
+"src_row": 10597
+},
+{
+"id": "ds172|1713",
+"idx": 509,
+"user": "If $\\sqrt{x+2}=2$, then $(x+2)^2$ equals:",
+"src_row": 1713
+},
+{
+"id": "ds172|2224",
+"idx": 510,
+"user": "The units digit of $3^{1001} 7^{1002} 13^{1003}$ is",
+"src_row": 2224
+},
+{
+"id": "ds172|21642",
+"idx": 511,
+"user": "Each of two wheels contains numbers from 1 to 8. When the wheels are spun, a number is selected from each wheel. Find the probability that the sum of the two selected numbers is divisible by 4.",
+"src_row": 21642
+}
+]

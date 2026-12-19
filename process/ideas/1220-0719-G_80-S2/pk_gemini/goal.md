@@ -1,0 +1,3 @@
+Goal: G-80 (its text and criterion: CHARTER.md; the user's own words: user_words.md)
+The plan step this cycle serves: Parallel independent three-author cycle including proposal-only Gemini on computed rounding. Target quad's 10.07 pp excess wrong finishes on ZebraLogic and kernel overhead. Referee selects two distinct eligible remedies after mathematical, clipping, storage and operation-cost checks. Freeze before either trial reveals answers. Compare against nearest and quad at fixed HX1017 widths on shared fresh items. Charge counters and seeds, reconcile quad's 32-bit overrun, verify rounding and chunk joins, measure matched-workload throughput. Keep any over-budget reference diagnostic.
+Root folder: /login2-data/leesangjun/SJ/actquant/rloop

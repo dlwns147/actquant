@@ -8,7 +8,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8. E-0168 reading (process/readings/E-0168-p4): next derivation = first-passage split (stop after a correct answer vs path change), for the replan.
 - Scope (user G-99, 12-20 05:0x): long-input tasks deferred; long output (MATH, ZebraLogic) only; RULER guards in E-0169/E-0170 read as not measured.
-- Idle: gs15 GPUs 0-7 and Slurm until the replan (no plan-named work; no filler).
+- Idle: Slurm (no plan-named work until the S1/S2 trials; no filler).
 - Reply owed: none. G-97: codec may change if hardware-friendly. Kit 3535a09 (12-20 06:2x).
 - Watch --ok: /data-store1 94 % (nothing deleted).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d), KV first (G-81), JSD as the required score (G-87).
@@ -26,6 +26,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Closed 12-20: E-0169 (A1 rejected; finding HX1017 +14.1/+9.8), E-0170 (quad dither MATH +16.3, Zebra finished accuracy -11.8); outcome lines and observations written.
 - Next ~07:45: `plan G-80` with the user's G-104 (codec rounding ideas through the process) once their words are 10+ min old; the width-cost idea cycle 1220-0646-G_80-S1 keeps running.
 - Idea cycle 1220-0646-G_80-S1 ended 07:18: every remedy (A1, A2, B1, B2) forecast below HX1017 -> no trial (process/ideas/1220-0646-G_80-S1/select.md). Replan 1220-0719-G_80 started (Codex astra blind; PI draft: S1 codec idea cycle on computed rounding, user G-104). E-0171 (GPU 0) and E-0172 (GPUs 1-7) continue.
+- Review status: 1220-0635 NOW findings (F2, F3) answered in DEC-1220-h (review.py owed prints none); E-0171 call active, GPU 0 memory held while profiling.
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.
