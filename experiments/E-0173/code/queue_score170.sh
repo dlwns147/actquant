@@ -7,12 +7,13 @@ free() { for i in 1 2 3; do u=$(nvidia-smi -i $G --query-gpu=memory.used --forma
 while read TAG PLAN TASK SEED ITEMS OUT CAP ENVF SERVE; do
   [ -z "$TAG" ] && continue
   mkdir $X/claims/$TAG 2>/dev/null || continue
+  ARM=${TAG%%_*}; python3 /SSD/actquant_rloop/E-0173/code/gate173.py $ARM > $X/logs/gate_$TAG.log 2>&1 || { echo "{\"run_id\": \"E-0173-$TAG\", \"event\": \"gate_fail\", \"arm\": \"$ARM\"}" >> $J; echo GATE-FAIL > $X/claims/$TAG/GATE_FAIL; continue; }     # E-0173: Stop-if gates (replay, qualification) per arm
   [ -n "$E170_SKIPFREE" ] || until free; do sleep 60; [ -e $X/STOP ] && exit 0; done      # E170_SKIPFREE=1: the caller (chain170.sh stage) already holds the GPU
   [ "$ENVF" = "-" ] || [ -z "$ENVF" ] && ENVF=$X168/code/env168e.sh; [ "$SERVE" = "-" ] || [ -z "$SERVE" ] && SERVE=$X168/code/serve168.sh
-  s=$(date +%s); echo "{\"run_id\": \"E-0170-$TAG\", \"event\": \"started\", \"t\": $s, \"gpu\": $G, \"gpu_type\": \"RTX PRO 6000\"}" >> $J
+  s=$(date +%s); echo "{\"run_id\": \"E-0173-$TAG\", \"event\": \"started\", \"t\": $s, \"gpu\": $G, \"gpu_type\": \"RTX PRO 6000\"}" >> $J
   ( source $ENVF; export TRITON_CACHE_DIR=$X/triton_${TAG}; cd $X
     CUDA_VISIBLE_DEVICES=$G $SERVE $TAG $PLAN $TASK $SEED $ITEMS $OUT ${CAP:-16384} && \
-    python /SSD/actquant_rloop/E-0169/p3/score169.py $OUT/$TAG.jsonl --task $TASK --out $OUT/pu_$TAG.jsonl > $OUT/$TAG.score.log 2>&1 )
-  rc=$?; e=$(date +%s); echo "{\"run_id\": \"E-0170-$TAG\", \"event\": \"end\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e, \"gpu\": $G}" >> $J
+    python /SSD/actquant_rloop/E-0169/p4/code/score169.py $OUT/$TAG.jsonl --task $TASK --out $OUT/pu_$TAG.jsonl > $OUT/$TAG.score.log 2>&1 )
+  rc=$?; e=$(date +%s); echo "{\"run_id\": \"E-0173-$TAG\", \"event\": \"end\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e, \"gpu\": $G}" >> $J
   rm -rf $X/triton_${TAG}
 done < $Q

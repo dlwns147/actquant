@@ -58,14 +58,30 @@ def u_quad(t, psi):
     return ((P & M32) >> 8).float() * (2.0 ** -24)
 
 
-def enc_dec_srq(U, s, u):
+def z_srq(U, s, u):
     y = torch.where(s != 0, U / s, torch.zeros_like(U)).clamp(-3, 3)
-    l = (2 * torch.floor((y + 3) / 2) - 3).clamp(max=1)
-    r = (y - l) / 2
-    return s * torch.where(u < r, l + 2, l)
+    l = (2 * torch.floor((y + 3) * 0.5) - 3).clamp(max=1)
+    r = (y - l) * 0.5
+    return torch.where(u < r, l + 2, l)
 
 
-def enc_dec_b2(U, s, d):
+def z_sub(U, s, d):
     y = torch.where(s != 0, U / s, torch.zeros_like(U))
-    z = (2 * torch.floor((y + 2 * d) / 2) + 1).clamp(-3, 3)
-    return s * z
+    return (2 * torch.floor((y + 2 * d) * 0.5) + 1).clamp(-3, 3)
+
+
+def enc_dec_srq(U, s, u): return s * z_srq(U, s, u)
+
+
+def enc_dec_b2(U, s, d): return s * z_sub(U, s, d)
+
+
+def dec_mode(DM, s, z, d):
+    """decode of stored levels z: DM 1/2 subtractive (s clamp(z - 2d, -3, 3)); DM 3/4 plain s z"""
+    return s * (z - 2 * d).clamp(-3, 3) if DM in (1, 2) else s * z
+
+
+def enc_mode(DM, U, s, d):
+    """(z, decoded) of the width-2 encode for DM 1 quad / 2 iid / 3 SR-q (u = d + 1/2) / 4 B2 (quad encode); d = phase in [-1/2, 1/2)"""
+    z = z_srq(U, s, d + 0.5) if DM == 3 else z_sub(U, s, d)
+    return z, dec_mode(DM, s, z, d)

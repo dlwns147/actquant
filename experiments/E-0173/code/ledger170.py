@@ -14,5 +14,5 @@ for j, dd in sl['S'].items():
     for k, t in dd.items(): per[k] = per.get(k, 0) + t.numel() * t.element_size()
 tot = sum(per.values()); MF = P.MF
 bps = eng.state_store.bytes_per_seq() if hasattr(eng.state_store, 'bytes_per_seq') else None
-res = dict(bytes_per_seq_engine_fn=bps, dm=d170.DM, MF=MF, bytes_per_row_total=tot / MF, by_array_per_row={k: v / MF for k, v in per.items()}, extra_scheduler_bytes_per_row_per_layer=4, extra_layers=len(sl['S']), extra_seed_bytes_per_row=4, expected=6998368)
+res = dict(bytes_per_seq_engine_fn=bps, dm=d170.DM, MF=MF, bytes_per_row_total=tot / MF, by_array_per_row={k: v / MF for k, v in per.items()}, counter_bytes_per_row=(0 if d170.DM == 0 else 4), layers=len(sl['S']), expected=6997856)
 json.dump(res, open(out, 'w'), indent=1); print(json.dumps(res))

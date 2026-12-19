@@ -8,7 +8,7 @@ import os, torch
 DM = int(os.environ.get('E170_DM', '0')); SEEDBASE = int(os.environ.get('E170_SEEDBASE', '0')) & 0xFFFFFFFF
 TEST = os.environ.get('E170_TEST', '0') == '1'
 ORL = [int(x) for x in os.environ.get('E170_ORL', '0,11,23').split(',')]
-TC = {}; CUR = dict(layer=None, t=0, seed=0, L=0); TT = None; SB = None; LAST = {}; JOINS = dict(rows=0, layers_checked=0)
+NLAY = [0]; TC = {}; CUR = dict(layer=None, t=0, seed=0, L=0); TT = None; SB = None; LAST = {}; JOINS = dict(rows=0, layers_checked=0)
 
 
 def seed_of(ids):
@@ -23,7 +23,7 @@ def _s32(x): return x - (1 << 32) if x >= (1 << 31) else x
 def dither_d(t, key, seed):
     import dithlib170 as D
     if DM == 0: return torch.zeros(key.shape, dtype=torch.float32, device=key.device)
-    if DM == 1: return D.dither_quad(t, D.psi32(key))
+    if DM != 2: return D.dither_quad(t, D.psi32(key))       # E-0173: DM 1 quad, 3 SR-q (u = d + 1/2), 4 B2 use the quad phase
     return D.dither_iid(t, key, seed)
 
 
@@ -36,8 +36,7 @@ def fit_dither(x, bits, w, layer, t, seed, base_fit, group=32, u=None):
     xf = x.float(); s = rf * cc; B, H, K, V = xf.shape
     key = D.keys(layer, torch.arange(H), K, V, x.device)
     d = dither_d(t, key, seed)
-    y = torch.where(s != 0, xf / s, torch.zeros_like(xf))
-    z2 = (2 * torch.floor((y + 2 * d) / 2) + 1).clamp(-3, 3); dec2 = s * (z2 - 2 * d).clamp(-3, 3)
+    z2, dec2 = D.enc_mode(DM, xf, s, d)
     sel = two[None, :, None, None]
     return torch.where(sel, dec2, dec), torch.where(sel, z2, zz), rf, cc, integer
 
@@ -65,19 +64,19 @@ def install():
             out = j0(s, sl, r, c1)
             if s.fast_kind != 'S2_GGA_PW': return out
             nl = len(s.eng_rec)
-            if TT is None: TT = torch.zeros(nl, P.MF, dtype=torch.int32, device=s.dev); SB = torch.zeros(P.MF, dtype=torch.int32, device=s.dev)
+            if TT is None: TT = torch.zeros(P.MF, dtype=torch.int32, device=s.dev); SB = torch.zeros(P.MF, dtype=torch.int32, device=s.dev) if DM == 2 else TT; NLAY[0] = nl
             ch = int(os.environ.get('E169_CHUNK', '0')) or CUR['L']; nexp = -(-CUR['L'] // ch)          # encodes of the prefill: one per piece (the last piece is the prompt-end encode)
             for j in range(nl):
                 assert TC.get(j) == nexp, ('E-0170: prefill encode count of layer', j, TC.get(j), 'expected', nexp, 'L', CUR['L'])
-                TT[j, r] = TC[j]; JOINS['layers_checked'] += 1
+                TT[r] = TC[j]; JOINS['layers_checked'] += 1       # E-0173: one shared count per row (all layers' counts are asserted equal above)
             JOINS['rows'] += 1
-            SB[r] = _s32(CUR['seed'])
+            if DM == 2: SB[r] = _s32(CUR['seed'])
             if TEST:                    # HF-side recon of the prompt-end state (phase t_pe) == torch decode of the joined codes with the kernel-side phase TT - 1 (bitwise)
                 for j in range(nl):
                     L = s.lay[j]; x = s.prefill_pw[j]['O']; dd = sl.state['S'][j]
                     for h, b in enumerate(L.bits):
                         if b != 2: continue
-                        got = _dec_codes(L, dd, [r], h, [int(TT[j, r]) - 1], [int(SB[r])], j)[0][0]
+                        got = _dec_codes(L, dd, [r], h, [int(TT[r]) - 1], [int(SB[r])], j)[0][0]
                         ORD['join_values'] = ORD.get('join_values', 0) + got.numel(); ORD['join_differ'] = ORD.get('join_differ', 0) + int((got != x[0, h].float()).sum())
                 ORD['join_rows'] = ORD.get('join_rows', 0) + 1
             return out
@@ -115,13 +114,13 @@ PRE = {}
 def kw(j, d=None):
     if DM == 0: return {}
     if TEST:
-        LAST[j] = TT[j].clone()
+        LAST[j] = TT.clone()
         if d is not None: PRE[j] = {n: t.clone() for n, t in d.items()}      # the pre-call state (engine98y's own check runs engine98x's kernel on a clone first, which advances d0)
-    return dict(dm=DM, tt=TT[j], sb=SB, ly=j)
+    return dict(dm=DM, tt=TT, sb=SB, ly=j)
 
 
 def after(j):
-    if DM: TT[j].add_(1)
+    if DM and j == NLAY[0] - 1: TT.add_(1)        # E-0173: the shared count advances after the last layer's launch of the step (in the graph)
 
 
 # ---------------------------------------------------------------- test-mode oracle (check=True, graph off)
@@ -139,7 +138,7 @@ def _dec_codes(L, d, rows, h, tl_, sd_, layer, dither=True):
     s = rr * cc
     key = D.keys(layer, torch.tensor([h]), SF.KD, SF.VD, s.device)[0]
     dd = torch.stack([dither_d(int(t), key, int(sd) & 0xFFFFFFFF) for t, sd in zip(tl_, sd_)])
-    return s * (z - 2 * dd).clamp(-3, 3), s, z, dd
+    return D.dec_mode(DM, s, z, dd), s, z, dd
 
 
 def oracle(s, j, L, d, d0, SS, ia, m, Hh, kc, vc, gc, bc, l2, Hk):
@@ -156,12 +155,12 @@ def oracle(s, j, L, d, d0, SS, ia, m, Hh, kc, vc, gc, bc, l2, Hk):
         if b != 2: continue
         got, s_st, z_st, dd = _dec_codes(L, d, rows, h, tl_, sd_, j)              # stored after this step (phase of t)
         Xh = X[:, h]
-        exp1 = D.enc_dec(Xh, s_st, dd)
+        exp1 = D.enc_mode(DM, Xh, s_st, dd)[1]
         O['enc_values'] += exp1.numel(); O['enc_stage_differ'] += int((exp1 != got).sum())
         bits = torch.tensor([2], dtype=torch.int32, device=X.device); w = L.w[h:h + 1]
         dec, rf, cc, zz = RF.fit_parts(Xh[:, None].contiguous(), bits, w)
         sref = (rf * cc[:, :, None, :])[:, 0]
-        exp2 = D.enc_dec(Xh, sref, dd); df = (exp2 != got)
+        exp2 = D.enc_mode(DM, Xh, sref, dd)[1]; df = (exp2 != got)
         O['enc_full_differ'] += int(df.sum()); O['enc_full_heads'] += len(rows); O['enc_full_heads_differ'] += int(df.flatten(1).any(-1).sum())
         O['rf_c_heads_differ'] += int((sref != s_st).flatten(1).any(-1).sum())
         # (3) decode path: previous state (d0, phase t-1) + queue (d0) -> O' = a (x - bk (k.x)) + r0 v0, vs X

@@ -1,0 +1,81 @@
+{
+ "experiment": "E-0173",
+ "call": "p1",
+ "written": "2026-12-20T08:00:22",
+ "verdict_rows_opened": false,
+ "arms": {
+  "nearest": "HX1017, E170_DM=0 (E-0169 p4 rows, reused only if the switch-off sha equals E-0170 c8bd92c0 = gate173 checks it)",
+  "quad": "E170_DM=1 (shared control)",
+  "srq": "E170_DM=3: A1 SR-q, plain nearest decode, one shared int32 encode count per row",
+  "b2": "E170_DM=4: B2, quad encode, decode s z"
+ },
+ "plan_HX1017": {
+  "path": "/SSD/actquant_rloop/E-0169/p4/PLANS/HX1017.pt",
+  "sha256": "5ed2465dedcbe319e35a81a7a747e8bc8fb45dfc266f3cbdad92e79160e2991d",
+  "ledger_bytes_brief": 6997856
+ },
+ "manifests": {
+  "sha256": {
+   "MATH": "2c2b92966eafb7acdcf90947dd372551166deaa14135bf65b9efb80be598f467",
+   "ZEBRA": "a2d84ca0b6a28d50a64d3e0cd4a6e7741f477e27e5acc3ccc53ff7d915b52db7"
+  },
+  "path": "/SSD/actquant_rloop/E-0169/p3/items_final",
+  "p4_blocks": "/SSD/actquant_rloop/E-0169/p4/queue/MATH_b0.json, MATH_b1.json",
+  "p4_blocks_sha256": {
+   "MATH_b0": "1ea5192b52a2e0dba977928fed3d5eb29dda7b9a093c796190621f46b896f03d",
+   "MATH_b1": "1ea1ba5e4b56483319328e9ecf7757f785630b3ecff29cf2fa1662d30faa52d0"
+  },
+  "note": "unchanged"
+ },
+ "code_sha256": {
+  "code/dithlib170.py": "917b8d8081164d5501a3db943fb13cde285f1c8a2fe7ddbc8fa83b4d03aa6ccd",
+  "code/d170.py": "d1708bc1a31c90068486b9cbfdb39c055974c8fd433b51fc88adcb5960fd50ba",
+  "code/patch170.py": "7439fc8d7e26c4742664569302be6841abd1bc4d0ec29727e240dd1ffab9f0d4",
+  "code/patch173.py": "990f0b4c7188d6a292d42719f077b525d76b89a115d8db7079cf8a964cc43531",
+  "code/run170.py": "16a930df98bc3cd2301ca3efad893d358446f0fe29206fe7fd081e038d465154",
+  "code/serve170.sh": "5c1b316430e9558380a8a60153ef09375192d2d8ad519162d8bb6714be9336a3",
+  "code/env170e.sh": "ab5c78158d03fffd8c4b4e8345c76cb649b1cc16f538b04ef50dd272ab229282",
+  "code/env170_quad.sh": "9d1aac1950f7bed3e067d5491ca6fc02ad0e5d8839aedd09328bb2698e08d69a",
+  "code/env170_srq.sh": "46262e90dbb3013b851c21547d66fb388a07735841697a8f938175143c196552",
+  "code/env170_b2.sh": "f82b097cf9e5fc2c199e4b4c485c819a61e9af620daa89750050befc487be8bf",
+  "code/env170_nearest.sh": "989de372eedc2e798bfdf331e643f32e9959d144f9af30ed1317390e62576b08",
+  "code/queue_score170.sh": "0997ef5229fca1e47a8912d8b03f82387afad0b0adebd5b95703c84b7a07dda4",
+  "code/mkqueue173.py": "c22c95f036110b4b31fce86fd32feb05c2f0ce05919a9185537fdc87eb76a0b9",
+  "code/gate173.py": "d0db0374e68bb2bb9398cb88817b90404b9bdaa00771b082435d9dc46a1d1946",
+  "code/collect173.py": "12b67718f83f283c65388906857fe0a49248b641cd74b85db8b0656b8fb18b5c",
+  "code/analysis173.py": "fa826860a1678147454f3f2b11a3689dbb3bd54502a6b982948b690dbdd97465",
+  "code/ktest170.py": "b7e81a391b116a8e2644c806326c9a32f4fe2aa73429fa9fddb957c5bdfe951d",
+  "code/test170.py": "0bb3b6d935500d44817f811713067d8819ec58205e2ef6064c9d80ca7e8e4248",
+  "code/ledger170.py": "2b8464f582bfca6fc3d3f4faf40945a48f41e3b80e0d0d1e982d30b7abc3be4b",
+  "code/dith173.py": "38ced83bf69f8bc857f733f1bca57ce956d20014155597ce3d8ae95578976d25",
+  "code/stages/qual.sh": "d3e42d433d0faa611b492dbdd89979ac1c91a95bebf85d153a7e72c74ff8a324",
+  "code/slurm173.sbatch": "12ec717b20f2c4ba98436c260347dd76e3dcc6c4bc8e5e121c4f55ca57c388ac",
+  "eng/e126/gdn126s.py": "bc122bca8c0546768f1e0d5d45fc24192cafbe860be96cc9d34c1ea771c7ae71",
+  "eng/code/w3/gdn126s.py": "bc122bca8c0546768f1e0d5d45fc24192cafbe860be96cc9d34c1ea771c7ae71",
+  "eng/e126/engine98y.py": "b4ad36c6ac89a2327dc7e9d1b7404ae7cdf74e9571381c6a36007df39b3f07d2",
+  "p1/run169.py": "049909e413426421dfb0febbbcd2d08c0bcd940453c677ee9a7994ee7a4d12cc",
+  "p1/chunk169.py": "e6032d1e0fe91995fb692f7ecd9790fbbe6652e2c17503f15b2b240ebcf98558",
+  "p1/ref169base.py": "5accc9e80e45736d499e79fced0c3b957ad24e4163ddf92d8e167b016d8ce785",
+  "E-0169/p4/code/score169.py": "bf732ba14b816300ed267c038004659928eee88f598f2692c714a195bbc0dd3f",
+  "E-0168/code/ref163.py": "5accc9e80e45736d499e79fced0c3b957ad24e4163ddf92d8e167b016d8ce785",
+  "E-0168/code/fitref168.py": "75b4dded445e52f6917d09f77f09c7cf14b62acd20dd2e08f74c2351c03cda0c"
+ },
+ "engine": "chunk path E126_BP=0 E169_CHUNK=128, K3 g128 KV, W4, reference codec E168_QUOT=1 E163_RC0=1 E168_REFFIT=1, E126_S=1 auto159 auto_max, E98T_MARGIN=4, MF 512",
+ "seeds": [
+  162001,
+  162002
+ ],
+ "cap": 16384,
+ "tasks": [
+  "math (930)",
+  "zebra (546)"
+ ],
+ "ruler": "not run (user G-99)",
+ "analysis": "analysis173.py: paired by item, clustered over both seeds, B=4000, seed 173, 95 % percentile; margin +2.5 pp MATH with lower bound > 0 and > 2 SE, no resolved Zebra loss; winner rule in the docstring",
+ "gates": "gate173.py per arm before every queue line (replay at t=63 vs nearest, divergence, switch-off sha, stage/join checks, ledger arrays)",
+ "queue": {
+  "file": "/SSD/actquant_rloop/E-0173/p3/queue/queue_score173.txt",
+  "sha256": "eb244d5b5e1936cfa1f2f107774273891661a34a8e402b1c6502206a3e91f0fe",
+  "lines": 18
+ }
+}

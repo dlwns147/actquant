@@ -1,0 +1,5 @@
+{"run_id": "E-0175-p1-qual", "launched": "2026-12-20T07:59:35+09:00", "where": "slurm", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0175/results/logs/E-0175-p1-qual.log", "cmd": "bash /SSD/actquant_rloop/E-0175/code/stages/qual.sh", "code_rev": "18814e113cb641d6", "status": "running", "host": "gsai-login-2", "eta": "2026-12-20T10:59:35+09:00"}
+{"run_id": "E-0175-p1-qual", "event": "submitted", "job_id": "1845323"}
+{"run_id": "E-0175-p1-qual", "event": "cancelled", "job_id": "1845323", "note": "shared 4-job Slurm cap: E-0173 already had 4 jobs submitted; resubmit when a slot is free"}
+{"run_id": "E-0175-p1-qual", "exp": "E-0175", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 0, "slurm_state": "CANCELLED", "end": 1797721212, "from": "scontrol"}
+{"run_id": "E-0175-p1-qual", "event": "end", "status": "cancelled", "at": "2026-12-20T08:02", "note": "cancelled by its call: Slurm 4-job cap full; re-submit from p1.md Continue"}

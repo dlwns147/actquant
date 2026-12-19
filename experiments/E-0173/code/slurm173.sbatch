@@ -7,6 +7,14 @@
 #SBATCH --mem=64G
 X=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0098; J=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/jobs.jsonl
 source $X/code/env_cluster.sh
+if [ "${SPAWN_N:-0}" -gt 0 ]; then       # first scoring worker: start SPAWN_N more workers of the same queue (claims make them share it); children spawn none
+  XX=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173
+  for i in $(seq 1 $SPAWN_N); do
+    CID=$(RID=${RID}-w$i SPAWN_N=0 CMD64=$CMD64 sbatch --parsable --export=ALL -p RTXPro6000 -q normal -J aqrl_${RID}-w$i -o $XX/results/logs/${RID}-w$i.log $XX/code/slurm173.sbatch)
+    echo "{\"run_id\": \"${RID}-w$i\", \"launched\": \"$(date -Is)\", \"where\": \"slurm\", \"gpus\": 1, \"gpu_type\": \"RTXPro6000\", \"log\": \"$XX/results/logs/${RID}-w$i.log\", \"status\": \"running\", \"eta\": \"\"}" >> $J
+    echo "{\"run_id\": \"${RID}-w$i\", \"event\": \"submitted\", \"job_id\": \"$CID\"}" >> $J
+  done
+fi
 s=$(date +%s); echo "START $s $(hostname) GPUS=${CUDA_VISIBLE_DEVICES:-}"
 GPUFLAG=(); GPU=none
 if [ -n "${SLURM_JOB_GPUS:-}" ]; then GPU=$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1); GPUFLAG=(--gpus "\"device=$(nvidia-smi -L | cut -d '(' -f 2 | awk '{print $2}' | tr -d ')' | paste -s -d, -)\""); fi
