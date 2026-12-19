@@ -207,3 +207,4 @@
 {"t": "2026-12-20 06:25", "by": {"idle:idle": 7}}
 {"t": "2026-12-20 06:40", "by": {"idle:idle": 2, "end:call": 1}}
 {"t": "2026-12-20 06:42", "by": {"deferred call": 1, "end:call": 2, "ended:exp": 1}}
+{"t": "2026-12-20 06:46", "by": {"end:call": 4, "deferred call": 1}}
