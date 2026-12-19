@@ -1,0 +1,12 @@
+worker r1_h3 rc 0
+worker r1_h4 rc 0
+worker r1_h5 rc 0
+worker r1_h6 rc 0
+round 1 cells 25 wall s 291.11496114730835
+worker r2_h3 rc 0
+worker r2_h4 rc 0
+worker r2_h5 rc 0
+worker r2_h6 rc 0
+round 2 cells 24 wall s 499.071790933609
+no winner in round 2
+B1 done; heads changed vs DB7 2

@@ -1,0 +1,45 @@
+{
+ "source": "E-0154 streams, no overlap with calib152 eq8_starts windows (2048 tokens)",
+ "streams": [
+  {
+   "id": "wt0",
+   "ids_sha256": "ecdf606bc0e35c27bf2da810483d939458edda6b5a89225a93e5a4e067fc4632",
+   "start": 63586
+  },
+  {
+   "id": "wt1",
+   "ids_sha256": "8465a9e7fe42891da94fbf9fed09e68008c5d3d3b593df1e96cd65bc659eaeb4",
+   "start": 2196234
+  },
+  {
+   "id": "wt2",
+   "ids_sha256": "316e4492e2e329a36c24adde4794febdc8dbe91126c880ae02436a8ffa2690a9",
+   "start": 1857206
+  },
+  {
+   "id": "wt3",
+   "ids_sha256": "fa7c2d68eaa44ec13a9125b03b0122d8ee45a8e5ae665f11db2e723f082c5dca",
+   "start": 201973
+  },
+  {
+   "id": "wt4",
+   "ids_sha256": "857949b8152e48c45c5dc9d0ae66be7f106b155ca593b7ee0c9fdf7846e0ffe5",
+   "start": 376431
+  },
+  {
+   "id": "wt5",
+   "ids_sha256": "f610d5258dd4b32e53906a6b79be3dc997ac10478b5af4e80ae019fd21cec448",
+   "start": 2270318
+  },
+  {
+   "id": "wt6",
+   "ids_sha256": "b00a9130afb42fa4affef6e97bdc408d96e6d907b0e01d22e4e8f72591a20532",
+   "start": 1310340
+  },
+  {
+   "id": "wt7",
+   "ids_sha256": "368ec80055f9fc6b9b00fcc3535a90cf557bd07736bcba09c6e0b605b461f255",
+   "start": 738441
+  }
+ ]
+}

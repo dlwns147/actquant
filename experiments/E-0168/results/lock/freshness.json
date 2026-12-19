@@ -1,0 +1,4 @@
+{"checked": "2026-12-19", "method": "ids of the locked manifest (930 MATH set-A + 546 Zebra set-A) intersected with every item file in /SSD/actquant_rloop/E-0168/items (p2 smoke/throughput files) and E-0163/smoke (items_serving 240, items_serving512, tp_mix512, items_1); MATH set-A items of the E-0163 serving smoke (120, mkitems163.py logic, seed 163) were excluded from the draw beforehand; zebra_A disjoint from the E-0156 zebra120",
+ "overlaps": {"smoke_math": 0, "smoke_zebra": 0, "smoke_ruler": 0, "tp_mix512": 0, "items_serving512": 0, "items_serving": 0, "items_1": 0},
+ "not_established": "no unread confirmation manifest exists (brief: Unknown); RULER-hard ids are the E-0108 production rows (used earlier by other arms, never to choose a 7 MB plan)",
+ "ruler_note": "RULER-hard item JSONs (E-0106) are not on gs15; the manifest holds the 600 ids of E-0108 prod/<cell>/A0.jsonl, the prompts must be rebuilt by the scoring call"}

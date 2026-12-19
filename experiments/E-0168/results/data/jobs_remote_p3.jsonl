@@ -1,0 +1,14 @@
+{"run_id": "E-0168-p3-drift-g1-gpu5", "status": "done", "rc": 0, "start": 1797675233, "end": 1797675722}
+{"run_id": "E-0168-p3-drift-g1-gpu6", "status": "done", "rc": 0, "start": 1797675233, "end": 1797675725}
+{"run_id": "E-0168-p3-drift-g1-gpu4", "status": "done", "rc": 0, "start": 1797675233, "end": 1797675726}
+{"run_id": "E-0168-p3-drift-g1-gpu7", "status": "done", "rc": 0, "start": 1797675233, "end": 1797675731}
+{"run_id": "E-0168-p3-b1-teacher", "status": "done", "rc": 0, "start": 1797675868, "end": 1797676008}
+{"run_id": "E-0168-p3-b1-bf16teacher-a", "status": "done", "rc": 0, "start": 1797676064, "end": 1797676134}
+{"run_id": "E-0168-p3-b1-bf16teacher-b", "status": "done", "rc": 0, "start": 1797676064, "end": 1797676138}
+{"run_id": "E-0168-p3-b1-selfcheck", "status": "done", "rc": 0, "start": 1797676157, "end": 1797676230}
+{"run_id": "E-0168-p3-b1-smokecells", "status": "done", "rc": 0, "start": 1797676157, "end": 1797676373}
+{"run_id": "E-0168-p3-five_bf16", "status": "done", "rc": 0, "start": 1797677236, "end": 1797677590}
+{"run_id": "E-0168-p3-five_matched", "status": "done", "rc": 0, "start": 1797677236, "end": 1797677592}
+{"run_id": "E-0168-p3-b1-search", "status": "superseded", "note": "killed by exact PIDs after 16/25 round-1 cells to re-launch on 4 GPUs with resume (p3_b1_search2.py); finished cell files kept"}
+{"run_id": "E-0168-p3-b1-search2", "status": "done", "rc": 0, "start": 1797677637, "end": 1797678429}
+{"run_id": "E-0168-p3-b1_matched", "status": "done", "rc": 0, "start": 1797678445, "end": 1797678589}
