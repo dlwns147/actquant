@@ -1,5 +1,13 @@
 # Findings digests (newest first)
 
+## 2026-12-20 03:3x
+Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. No accuracy was read since the last digest; two scorings are being started (results about 09:00).
+
+- Can the part of a write that 2-bit storage loses be carried in one queue slot? Not enough to go on. It cut the lost energy by 44.6 % (45.4 % on a second trace set) against a bar of 50 % fixed beforehand, the state error fell only 8-17 % after 512 steps, and the extra matrix products would add about half of a decode step. Dropped without an accuracy test. Forced inputs, one plan. [E-0169, results/probes/p1.md]
+- Does adding a known offset before rounding and subtracting it on reading slow the build-up of state error? Yes for the state error, accuracy unknown. With an offset whose step differs per element, the squared error of the 2-bit heads is 22-24 % lower after 256 steps and 29-30 % lower after 512 (4 logic-puzzle and 4 math traces), at no extra state bytes. About half of that comes from the five worst of 491 heads; without the 20 worst, 14-15 % remains; 37-45 % of heads get worse, and at 64 steps there is no gain. The published-style golden-ratio offset drifts and diverges. [E-0170, results/probes/p1.md]
+- Is that rule light on hardware? Not as built: the state kernels take 41 % longer, about 17 % fewer tokens per second by the kernel time (24 % in one noisy window). A plain pseudo-random offset costs 26 % of kernel time and lowers the error less (14-18 % at 256 steps, 25 % at 512). Neither is optimized. [E-0170]
+- Which of eight equal-byte allocations lets a free-running model end its reasoning most often? Started from the original question, the plan HX1017 leaves 88.1 % unfinished against 91.3 % for the dynamic program over the published score (difference -3.2, standard error 0.8) on 512 hard math problems that most runs, and the unquantized model in 311 of 512, do not finish. The runner-up is within 0.6 points. This is the control of the method under test; whether it predicts accuracy is what the scoring will show. [E-0169, results/lock/select_ctl.json]
+
 ## 2026-12-19 23:3x
 Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. Best: spending the bits by a dynamic program over the published score. Missing: a price, computed without benchmarks, that orders nearly equal allocations correctly; none of the three tested does.
 
