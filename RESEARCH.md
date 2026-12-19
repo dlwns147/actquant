@@ -7,10 +7,10 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Plan: G-80: 1219-1822-G_80 (Codex's; PI's first step the same; DEC-1219-ak): S1 idea cycle at 6,998,368 B state, K3 KV: two blind authors, referee, one trial of GGA+PW, DB7 and two remedies on unused MATH / ZebraLogic items (<= 64 GPU-h), plan ordering forecasts frozen first -> replan. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Running: idea cycle 1219-1822-G_80-S1 (model calls, no GPU): both authors answered; the referee chose A1 + B1; its form is returned to the same thread once more, then one factual objection (its stop rule needs 6,000 tok/s, which records already miss; plan and charter allow reference execution). Operations text ready: experiments/E-0168/operations.md.
+- Running: E-0168 p1 (trial of idea cycle 1219-1822-G_80-S1, gs15, about 39 of 64 GPU-h projected; why: does an allocation that bounds state growth (A1, Claude) or one searched by whole-plan replay (B1, Codex) beat DB7 and GGA+PW at 7 MB on 930 MATH + 546 ZebraLogic unused items x 2 seeds). Ends: plans and locks first, then detached scoring; no eta before the smoke.
 - Retired 12-19: K4 kept response (DEC-1219-ah); first-power width price (DEC-1219-ai: slow fall = width-free fp8 queue floor + saturation at 2-3 bits).
 - Reply owed: none.
-- Next: trial brief (`idea.py brief`, `ex`) as soon as the cycle ends. KV: no test ready.
+- Next: Codex reading of the trial; the brief's winner rule -> `idea_advance` (novelty), or `idea_again` once. KV: no test ready.
 - Done today: E-0156: STEP+PW and PACE-4/8 lose 7-20 points to the DP; fp32 state better only at 7 MB (+31 / +67). E-0157 / 0158: norm drift in 5 heads from scale feedback, harm not shown. E-0159: seven plans at one peak. E-0161 / 0163 / 0164: engine equals the reference after RC=0 but one boundary code; 3.1-5.2k tok/s. E-0162: seven arms fit 41-62 GPU-h on unused items.
 - Closed 12-19: lup1, fpt1, ops1, tbr1 (known); E-0144 p2, E-0154 unresolved. 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).
