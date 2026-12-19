@@ -188,3 +188,5 @@
 {"t": "2026-12-20 02:38", "by": {"timeout": 1}}
 {"t": "2026-12-20 03:07", "by": {"timeout": 1}}
 {"t": "2026-12-20 03:12", "by": {"released:E-0170": 1, "end:call": 1}}
+{"t": "2026-12-20 03:43", "by": {"timeout": 1}}
+{"t": "2026-12-20 04:01", "by": {"end:call": 1, "stall:stall": 1, "end:end": 176, "ended:exp": 12, "ended:job": 8, "released:E-0168": 1}}

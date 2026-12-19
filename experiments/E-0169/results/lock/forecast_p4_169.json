@@ -1,0 +1,114 @@
+{
+ "orders": {
+  "eq8": {
+   "G7": 12.625000920593152,
+   "DB7": 1.868070085594301,
+   "SHAM": 1.911314367569153,
+   "RS": 1.8689469589154195,
+   "A1": 1.868070085594301,
+   "A1c": 5.384553256697512
+  },
+  "a1": {
+   "G7": -25.43,
+   "DB7": -53.23,
+   "SHAM": -55.75,
+   "RS": -54.62,
+   "A1": -55.3,
+   "A1c": -54.2
+  },
+  "rival_a": {
+   "G7": -25.43,
+   "DB7": -53.23,
+   "SHAM": -55.75,
+   "RS": -54.62,
+   "A1": -53.23,
+   "A1c": -53.23
+  },
+  "prior_only": {
+   "G7": -25.43,
+   "DB7": -53.23,
+   "SHAM": -55.75,
+   "RS": -54.62,
+   "A1": -53.23,
+   "A1c": -53.23
+  }
+ },
+ "pred_acc": {
+  "math": {
+   "A1": [
+    55.3,
+    3.0
+   ]
+  },
+  "zebra": {
+   "A1": [
+    68.0,
+    4.0
+   ]
+  },
+  "ruler": {
+   "A1": [
+    91.0,
+    1.0
+   ]
+  }
+ },
+ "measured": {
+  "math": {
+   "G7": 25.43,
+   "DB7": 53.23,
+   "SHAM": 55.75,
+   "RS": 54.62
+  },
+  "zebra": {
+   "G7": 29.12,
+   "DB7": 66.85,
+   "SHAM": 67.77,
+   "RS": 68.59
+  },
+  "ruler": {
+   "G7": 91.17,
+   "DB7": 91.28,
+   "SHAM": 91.33,
+   "RS": 91.17
+  },
+  "math_capped": {
+   "G7": 73.92,
+   "DB7": 45.0,
+   "SHAM": 42.42,
+   "RS": 43.28
+  },
+  "zebra_capped": {
+   "G7": 60.35,
+   "DB7": 30.13,
+   "SHAM": 29.12,
+   "RS": 28.48
+  }
+ },
+ "pred_other": {
+  "A1c_C1": {
+   "math": 54.2,
+   "zebra": 67.4
+  },
+  "A_rival": {
+   "A1": "DB7 value",
+   "A1c": "DB7 value",
+   "math": 53.2,
+   "zebra": 66.9
+  },
+  "ordering_error_A1": [
+   0.2,
+   0.1
+  ],
+  "A_falsifier": "A1-A1c simultaneous upper < +1 pp MATH and ordering not improved"
+ },
+ "roles": {
+  "G7": "G7",
+  "DB7": "DB7",
+  "SHAM": "SHAM",
+  "RS": "RS",
+  "A1": "DB7",
+  "A1c": "HX1017"
+ },
+ "note": "p4 freeze. A1 selector pick = DB7 (exact 3-way tie at 869/1024 missing exits with RS and HX1017, broken by lower Eq. 8: DB7 1.8681 < RS 1.8689 < HX1017 5.3846); A1c (control selector) = HX1017. The A.md forecasts (A1 55.3 +- 3 MATH, 68.0 +- 4 Zebra, 91 +- 1 RULER; control 54.2 / 67.4) were written for the plan the selector would pick and are kept unchanged; they are applied to the DB7 plan in the role A1. B1 / B1c dropped (p1 gate 44.6 % < 50 %): b1 and rival_b orders removed. Orders: lower = predicted better."
+}

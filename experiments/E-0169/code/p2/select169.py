@@ -6,7 +6,7 @@ C = ['DB7', 'B1', 'a', 'b', 'c', 'd', 'HX1017', 'G7']
 miss = {c: {} for c in C}
 for c in C:
     for s in (1, 2):
-        for part in (('short_', 'long_') if sel == 'ctl' else ('',)):   # a1 ran as one file per candidate and seed
+        for part in (('short_', 'long_') if sel == 'ctl' else ('',)):
             try:
                 for l in open(f'{P}/{sel}_{part}{c}_s{s}.jsonl'):
                     r = json.loads(l); miss[c].setdefault(r['idx'], {})[s] = 0 if r['think_end'] else 1

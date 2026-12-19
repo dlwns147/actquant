@@ -17,6 +17,8 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Watch `--ok`: /data-store1 90 % (nothing deleted).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d, PI decision), KV first (G-81), JSD as the required score (G-87).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
+- Reading E-0168-p4: Codex reading landed 04:01 (process/readings/E-0168-p4/reading.md): winner none, agrees with the 23:18 scoring; next = a first-passage derivation (stop after a correct answer vs path change), folded into the replan after E-0169/E-0170 scoring.
+- Running now 04:0x: all 8 gs15 GPUs busy (E-0169 scoring on 3,5,6 eta 07:56; E-0170 scoring on 0,1,2,4,7 eta 11:30); Slurm lanes idle: nothing gated is ready for them.
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
