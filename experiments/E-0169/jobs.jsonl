@@ -42,3 +42,4 @@
 {"run_id": "E-0169-p2-control", "event": "eta", "eta": "2026-12-20T07:56"}
 {"run_id": "E-0169-p2-chunk-queue", "event": "eta", "eta": "2026-12-20T07:56"}
 {"run_id": "E-0169-p4-smk_DB7_rlen", "event": "eta", "eta": "2026-12-20T07:56"}
+{"run_id": "E-0169-p4-score", "event": "eta", "eta": "2026-12-20T10:08:59", "why": "3 GPUs at about 4000 tok/s; more GPUs after E-0170 release"}

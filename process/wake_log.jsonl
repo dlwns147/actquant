@@ -190,3 +190,11 @@
 {"t": "2026-12-20 03:12", "by": {"released:E-0170": 1, "end:call": 1}}
 {"t": "2026-12-20 03:43", "by": {"timeout": 1}}
 {"t": "2026-12-20 04:01", "by": {"end:call": 1, "stall:stall": 1, "end:end": 176, "ended:exp": 12, "ended:job": 8, "released:E-0168": 1}}
+{"t": "2026-12-20 04:02", "by": {"stall:stall": 1}}
+{"t": "2026-12-20 04:02", "by": {"stall:stall": 1}}
+{"t": "2026-12-20 04:02", "by": {"stall:stall": 1}}
+{"t": "2026-12-20 04:02", "by": {"stall:stall": 1}}
+{"t": "2026-12-20 04:03", "by": {"stall:stall": 1}}
+{"t": "2026-12-20 04:03", "by": {"stall:stall": 1}}
+{"t": "2026-12-20 04:03", "by": {"stall:stall": 1}}
+{"t": "2026-12-20 04:18", "by": {"idle:idle": 3, "end:end": 176, "end:call": 1}}
