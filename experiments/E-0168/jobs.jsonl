@@ -245,3 +245,39 @@
 {"run_id": "E-0168-B1_math_s162002_b1", "event": "started", "t": 1797686037, "gpu": 7, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
 {"run_id": "E-0168-G7_zebra_s162002", "event": "started", "t": 1797686075, "gpu": 0, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
 {"run_id": "E-0168-p4-score", "event": "eta", "eta": "2026-12-19T23:40"}
+{"run_id": "E-0168-A1_math_s162002_b1", "event": "end", "status": "done", "rc": 0, "start": 1797685760, "end": 1797687166, "gpu": 1, "mirrored_from": "gs15"}
+{"run_id": "E-0168-DB7_math_s162002_b1", "event": "end", "status": "done", "rc": 0, "start": 1797685755, "end": 1797687170, "gpu": 3, "mirrored_from": "gs15"}
+{"run_id": "E-0168-G7_math_s162002_b1", "event": "end", "status": "done", "rc": 0, "start": 1797685661, "end": 1797687216, "gpu": 6, "mirrored_from": "gs15"}
+{"run_id": "E-0168-DB7_zebra_s162002", "event": "started", "t": 1797687227, "gpu": 1, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1_zebra_s162002", "event": "started", "t": 1797687231, "gpu": 3, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1sham_zebra_s162002", "event": "started", "t": 1797687277, "gpu": 6, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1sham_math_s162002_b1", "event": "end", "status": "done", "rc": 0, "start": 1797686018, "end": 1797687421, "gpu": 4, "mirrored_from": "gs15"}
+{"run_id": "E-0168-B1_math_s162002_b1", "event": "end", "status": "done", "rc": 0, "start": 1797686037, "end": 1797687431, "gpu": 7, "mirrored_from": "gs15"}
+{"run_id": "E-0168-B1_zebra_s162002", "event": "started", "t": 1797687481, "gpu": 4, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-G7_ruler_b0", "event": "started", "t": 1797687492, "gpu": 7, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1sham_zebra_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797685967, "end": 1797687570, "gpu": 2, "mirrored_from": "gs15"}
+{"run_id": "E-0168-DB7_ruler_b0", "event": "started", "t": 1797687630, "gpu": 2, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-G7_zebra_s162002", "event": "end", "status": "done", "rc": 0, "start": 1797686075, "end": 1797687800, "gpu": 0, "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1_ruler_b0", "event": "started", "t": 1797687861, "gpu": 0, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-G7_ruler_b0", "event": "end", "status": "done", "rc": 0, "start": 1797687492, "end": 1797688248, "gpu": 7, "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1sham_ruler_b0", "event": "started", "t": 1797688308, "gpu": 7, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-DB7_ruler_b0", "event": "end", "status": "done", "rc": 0, "start": 1797687630, "end": 1797688410, "gpu": 2, "mirrored_from": "gs15"}
+{"run_id": "E-0168-B1_ruler_b0", "event": "started", "t": 1797688470, "gpu": 2, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1_ruler_b0", "event": "end", "status": "done", "rc": 0, "start": 1797687861, "end": 1797688645, "gpu": 0, "mirrored_from": "gs15"}
+{"run_id": "E-0168-G7_ruler_b1", "event": "started", "t": 1797688705, "gpu": 0, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1_zebra_s162002", "event": "end", "status": "done", "rc": 0, "start": 1797687231, "end": 1797688810, "gpu": 3, "mirrored_from": "gs15"}
+{"run_id": "E-0168-DB7_zebra_s162002", "event": "end", "status": "done", "rc": 0, "start": 1797687227, "end": 1797688811, "gpu": 1, "mirrored_from": "gs15"}
+{"run_id": "E-0168-DB7_ruler_b1", "event": "started", "t": 1797688871, "gpu": 3, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1_ruler_b1", "event": "started", "t": 1797688871, "gpu": 1, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1sham_zebra_s162002", "event": "end", "status": "done", "rc": 0, "start": 1797687277, "end": 1797688886, "gpu": 6, "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1sham_ruler_b1", "event": "started", "t": 1797688946, "gpu": 6, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-B1_zebra_s162002", "event": "end", "status": "done", "rc": 0, "start": 1797687481, "end": 1797689042, "gpu": 4, "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1sham_ruler_b0", "event": "end", "status": "done", "rc": 0, "start": 1797688308, "end": 1797689086, "gpu": 7, "mirrored_from": "gs15"}
+{"run_id": "E-0168-B1_ruler_b1", "event": "started", "t": 1797689103, "gpu": 4, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15"}
+{"run_id": "E-0168-B1_ruler_b0", "event": "end", "status": "done", "rc": 0, "start": 1797688470, "end": 1797689251, "gpu": 2, "mirrored_from": "gs15"}
+{"run_id": "E-0168-G7_ruler_b1", "event": "end", "status": "done", "rc": 0, "start": 1797688705, "end": 1797689464, "gpu": 0, "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1_ruler_b1", "event": "end", "status": "done", "rc": 0, "start": 1797688871, "end": 1797689656, "gpu": 1, "mirrored_from": "gs15"}
+{"run_id": "E-0168-DB7_ruler_b1", "event": "end", "status": "done", "rc": 0, "start": 1797688871, "end": 1797689676, "gpu": 3, "mirrored_from": "gs15"}
+{"run_id": "E-0168-A1sham_ruler_b1", "event": "end", "status": "done", "rc": 0, "start": 1797688946, "end": 1797689720, "gpu": 6, "mirrored_from": "gs15"}
+{"run_id": "E-0168-B1_ruler_b1", "event": "end", "status": "done", "rc": 0, "start": 1797689103, "end": 1797689883, "gpu": 4, "mirrored_from": "gs15"}
+{"run_id": "E-0168-p4-score", "status": "done", "rc": 0, "note": "40/40 shards, complete True, 0 failed"}

@@ -1,0 +1,12 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+n6
+128
+rc 0 16 passed in 7.33s
+rc 0 16 passed in 9.59s
+rc 0 16 passed in 12.10s
+rc 0 16 passed in 15.83s
+rc 0 16 passed in 21.01s
+rc 0 16 passed in 29.24s
+rc 0 16 passed in 36.45s
+rc 0 16 passed in 37.58s
