@@ -3,7 +3,7 @@
 Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
-- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH dev: 9.09 MB +3.7+-1.2; 7 MB group +16..+19), credited to the allocator. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1) (DEC-1219-e).
+- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8 beats the GGA+PW rule at 7-9 MB (MATH dev: 9.09 MB +3.7+-1.2; 7 MB group +16..+19), credited to the allocator; on the new E-0156 items (9.1 MB) MATH +1.5 n.s., Zebra +3.5 [0.03, 7.05], and at 10.1 MB the rule is nominally ahead. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1) (DEC-1219-e).
 - Plan: G-80: 1219-0945-G_80 (by referee, DEC-1219-u): S1 qualify the packed 7 MB path (E-0159) + repair STEP / PACE (E-0160) -> S2 contest at 6,998,368 B: GGA+PW rule, DB7, HX1017, a/b/c/d -> S3 published methods at their own rates. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
