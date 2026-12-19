@@ -25,3 +25,11 @@
 {"exp": "E-0169", "event": "release", "lanes": "gs15 GPU 0,1,2", "call": "p3 (A0 length screen finished; nothing running)", "at": "2026-12-20T00:23:33+09:00"}
 {"exp": "E-0169", "event": "claim", "lanes": "gs15 GPU 0,1,2", "call": "p2 control selector, three more workers (PI)", "at": "2026-12-20T00:26"}
 {"run_id": "E-0169-p1-gate", "status": "done", "rc": 0, "note": "reduction 44.6 % < 50 %: carry dropped"}
+{"run_id": "E-0169-p1-cap-chunkG7", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [7], "log": "/SSD/actquant_rloop/E-0169/p1/cap169.log, chunktest_G7.log", "cmd": "cap169.py (DeepScaleR cal76 x4, 2100 steps) then chunktest169.py G7", "status": "running", "host": "gs15", "eta": "2026-12-20T01:20"}
+{"run_id": "E-0169-p1-gate-c24", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [7], "log": "/SSD/actquant_rloop/E-0169/p1/gate_c24.log", "cmd": "gate169_v2.py on cap_c24.pt (4 DeepScaleR cal76 traces), non-decisive", "status": "running", "host": "gs15", "eta": "2026-12-20T01:45"}
+{"run_id": "E-0169-p1-chunktest1", "status": "done", "rc": 0, "start": 1797692473, "end": 1797692535}
+{"run_id": "E-0169-p1-gate", "status": "done", "rc": 0, "start": 1797692250, "end": 1797692904}
+{"run_id": "E-0169-p1-chunktp", "status": "done", "start": 1797692916, "end": 1797694143}
+{"run_id": "E-0169-p1-cap-chunkG7", "status": "done", "end": 1797694220}
+{"run_id": "E-0169-p1-gate-c24", "status": "done", "end": 1797694620}
+{"exp": "E-0169", "event": "release", "lanes": "0,7", "call": "p1", "at": "2026-12-20T00:42:43"}

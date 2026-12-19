@@ -1,0 +1,10 @@
+# E-0169 p2, continuation: the conditional selector on the 128-token path
+
+`results/probes/path.md` now says `status: ready`. Read it, then finish your own "Commands to finish" in p2.md. Nothing in the frozen rule, manifest, candidates, seeds or caps changes.
+
+1. Build the selector runner on the chunk path: your `run169sel.py` (`--task sel`, per-item cap) plus p1's `chunk169.py` switches (`E126_BP=0 E169_CHUNK=128`), in your own p2 code folder. Do not edit p1's files or any file a running queue worker reads (`serve169.sh`, `run169sel.py`, `queue169.sh`, `queue_ctl_short.txt`): make new files.
+2. Smoke on one item before the batch: one `sel_a1_long` item with a prefix of several thousand tokens, DB7, to its last statistic; check that the 128-token pieces start at token 0 of prompt + prefix, that the number of piece-end encodes is as expected, that the run's cap is 16,384 minus the prefix, and that `think_end` is read only from the continuation. A second smoke on G7 (pivot heads).
+3. Queue order: control long part (16 runs), then `sel_a1` short and long (32 runs). Seed 1 of all eight candidates before seed 2, so that the candidates stay equally complete. Time one a1 run first; report the projection.
+4. GPUs: 7 now (p1 has finished its GPU work or ends soon; check < 100 MiB), then 0, 1, 2, 3, 4, 6 as the control queue's workers end (claim files and the < 100 MiB check as before; a new worker per GPU may be started now if it waits without holding a claim: `waitq168.sh` of E-0168 shows how). Never GPU 5. The PI started three more control workers on 0, 1, 2 at 00:26.
+5. Launch detached, register the runs in jobs.jsonl, update `results/probes/p2.md` (last line `status: launched`) and end. Do not wait for the batch. Do not apply `select169.py` before both seeds of all eight candidates are complete. Extend `select169.py` only if needed to join short and long parts, and say so.
+6. Read no benchmark accuracy. The whole selector work stays within the 27 GPU-h cap you were given.

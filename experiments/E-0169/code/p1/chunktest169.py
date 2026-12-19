@@ -18,7 +18,7 @@ lab, pk, st, _ = G98.resolve(arm, 'unused')
 eng, ctx = EI.build(model, tok, att, lab, pk, st, graph=False, check=False)
 P = torch.load(plan, map_location='cpu')['plan']
 Z = json.load(open('/SSD/actquant_rloop/E-0156/items/zebra120.json'))
-cap = torch.load('/SSD/actquant_rloop/E-0163/results/chunk_DB7_S0.pt', map_location='cpu')   # vLLM real chunk path: prompt-end decoded state per item / layer ([H,V,K])
+cap = torch.load('/SSD/actquant_rloop/E-0163/results/chunk_' + ('G7' if 'G7' in plan else 'DB7') + '_S0.pt', map_location='cpu')   # vLLM real chunk path: prompt-end decoded state per item / layer ([H,V,K])
 capids = [i if not isinstance(i, (list, tuple)) else i[0] for i in cap['items']]
 enc = lambda t: tok(tok.apply_chat_template([{'role': 'user', 'content': t}], tokenize=False, add_generation_prompt=True, enable_thinking=True), add_special_tokens=False).input_ids
 byidx = {x['idx']: x for x in Z}
@@ -69,7 +69,7 @@ for name, ids, cid in sel:
         for li, S, O in b['rec']:
             if li not in DBGL: continue
             bits = torch.as_tensor(P[li][0]).to('cuda').int(); w = P[li][1].to('cuda').float()
-            ref = RF.fit_parts(S.float().contiguous(), bits, w)[0]; q = (bits < 16)[None, :, None, None]
+            ref = RF.fit_parts(S.float().contiguous(), bits, w)[0]; q = (bits != 32)[None, :, None, None]
             bad += int(((ref != O) & q).sum()); tot += int(q.expand_as(O).sum())
         r['piece_end_vs_ref163_unequal'] = [bad, tot, len(b['rec'])]
     if a['kv'] is not None:

@@ -6,7 +6,7 @@ dev = 'cuda'
 out = sys.argv[1]; T = int(sys.argv[2]) if len(sys.argv) > 2 else 512
 LAY = list(range(24)) if len(sys.argv) <= 3 or sys.argv[3] == 'all' else [int(x) for x in sys.argv[3].split(',')]
 CK = [63, 127, 255, 511]
-C = torch.load('/SSD/actquant_rloop/E-0159/cap/cap_a.pt', map_location='cpu'); plan = torch.load('/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt', map_location='cpu')['plan']
+C = torch.load(__import__('os').environ.get('E169_CAP', '/SSD/actquant_rloop/E-0159/cap/cap_a.pt'), map_location='cpu'); plan = torch.load('/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt', map_location='cpu')['plan']
 R_ = len(C['layers']); res = {m: dict(LEW=0., TIE=0., Wen=0., Wz=0., Wn=0., err={t: [0., 0.] for t in CK}, sigma=0., Ren=0.) for m in ('db7', 'carry', 'ctrl')}
 per_layer = {}; t0 = time.time()
 for j in LAY:
