@@ -1,5 +1,13 @@
 # Findings digests (newest first)
 
+## 2026-12-19 23:3x
+Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. Best: spending the bits by a dynamic program over the published score. Missing: a price, computed without benchmarks, that orders nearly equal allocations correctly; none of the three tested does.
+
+- Does forbidding bit widths at which a state head keeps growing over a long answer raise accuracy? No. At 7 MB of state it scored 1.9 points below the dynamic program on 930 unused math problems (two runs each; simultaneous 95 % range -4.4 to +0.6) and 4.5 points below its own control, which gives 4 bits to five heads that do not grow (-7.1 to -1.9, resolved). Growth of the state's size is not by itself the harm on this model and budget. One plan, read by Codex. [E-0168, process/readings/E-0168-p4]
+- Does choosing an allocation by running the whole model with it beat adding up per-head scores? Not shown. The one swap it found gives +1.4 points on math (-1.2 to +4.0) and +1.7 on logic puzzles (-1.3 to +4.8), below the 4 points fixed in advance, and it orders the resolved pairs no better than the published score. [E-0168]
+- Does the dynamic program beat the published allocation rule (GGA with the write window) at 7 MB on unused problems? Yes, by a wide margin: math 53.2 against 25.4 % (+27.8, standard error 1.3), logic puzzles 66.8 against 29.1 % (+37.7, standard error 1.7), long-input retrieval equal (91 %). This comparison was not one of the six registered ones; scoring used exact reference arithmetic, not the packed engine. It credits the allocator, not a new cost model. [E-0168]
+- Where are the points lost? In answers that do not end within 16,384 tokens: math answers that end are right 96-98 % of the time under all five allocations, while 42-74 % hit the limit. Whether the state error prevents stopping or derails the reasoning earlier is open. [E-0168]
+
 ## 2026-12-19 18:5x
 Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. Missing: a price, computed without benchmarks, that chooses other bit widths than that score and wins on accuracy.
 

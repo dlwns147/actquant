@@ -281,3 +281,4 @@
 {"run_id": "E-0168-A1sham_ruler_b1", "event": "end", "status": "done", "rc": 0, "start": 1797688946, "end": 1797689720, "gpu": 6, "mirrored_from": "gs15"}
 {"run_id": "E-0168-B1_ruler_b1", "event": "end", "status": "done", "rc": 0, "start": 1797689103, "end": 1797689883, "gpu": 4, "mirrored_from": "gs15"}
 {"run_id": "E-0168-p4-score", "status": "done", "rc": 0, "note": "40/40 shards, complete True, 0 failed"}
+{"exp": "E-0168", "event": "release", "lanes": "gs15:0, gs15:1, gs15:2, gs15:3, gs15:4, gs15:5, gs15:6, gs15:7", "call": "p4", "at": "2026-12-19T23:18"}

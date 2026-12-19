@@ -16,5 +16,5 @@
 | zebra | B1-DB7 | +1.74 | 1.20 | +1.83 | +1.65 | -1.65 |
 
 Share of answers that finish (not capped) and are right: 
-math {'G7': np.float64(97.5), 'DB7': np.float64(96.8), 'A1': np.float64(96.5), 'A1sham': np.float64(96.8), 'B1': np.float64(96.3)}
-zebra {'G7': np.float64(73.4), 'DB7': np.float64(95.7), 'A1': np.float64(96.6), 'A1sham': np.float64(95.6), 'B1': np.float64(95.9)}
+math {'G7': 97.5, 'DB7': 96.8, 'A1': 96.5, 'A1sham': 96.8, 'B1': 96.3}
+zebra {'G7': 73.4, 'DB7': 95.7, 'A1': 96.6, 'A1sham': 95.6, 'B1': 95.9}

@@ -3,14 +3,14 @@
 Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
-- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8, credited to the allocator: against the GGA+PW rule 7 MB +14..+19 MATH (older items); 9.1 MB MATH +3.7+-1.2 (dev) and +1.5 n.s. (new items), Zebra +3.5 [0.03, 7.05]; 10.1 MB the rule is nominally ahead. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1).
-- Plan: G-80: 1219-1822-G_80 (Codex's; PI's first step the same; DEC-1219-ak): S1 idea cycle at 6,998,368 B state, K3 KV: two blind authors, referee, one trial of GGA+PW, DB7 and two remedies on unused MATH / ZebraLogic items (<= 64 GPU-h), plan ordering forecasts frozen first -> replan. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
+- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8, credited to the allocator: against the GGA+PW rule 7 MB +27.8 MATH / +37.7 Zebra (E-0168, unused items); 9.1 MB MATH +3.7+-1.2 (dev) and +1.5 n.s. (new items), Zebra +3.5 [0.03, 7.05]; 10.1 MB the rule is nominally ahead. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1).
+- Plan: G-80: 1219-1822-G_80 (Codex's; DEC-1219-ak): S1 idea cycle at 6,998,368 B state, K3 KV, plan orders frozen first -> replan. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Scored 23:18, E-0168 (7 MB, 930 MATH / 546 Zebra unused items x 2 seeds, reference execution; PI reading, Codex's running): MATH / Zebra DB7 53.2 / 66.8, GGA+PW 25.4 / 29.1, A1 51.3 / 65.5, B1 54.6 / 68.6, sham 55.8 / 67.8; RULER 91.2-91.3 all. No winner: A1 below its sham (-4.5, resolved), B1 +1.4 [-1.2, +4.0]. DB7 minus GGA+PW +27.8+-1.3 / +37.7+-1.7 (allocator, not a cost model).
+- Scored 23:18, E-0168 (7 MB, 930 MATH / 546 Zebra unused items x 2 seeds, reference execution; PI and Codex agree, DEC-1219-ar): MATH / Zebra DB7 53.2 / 66.8, GGA+PW 25.4 / 29.1, A1 51.3 / 65.5, B1 54.6 / 68.6, sham 55.8 / 67.8; RULER 91.2-91.3 all. No winner: A1 below its sham (-4.5, resolved), B1 +1.4 [-1.2, +4.0]. DB7 minus GGA+PW +27.8+-1.3 / +37.7+-1.7 (allocator, not a cost model).
 - Retired 12-19: K4 kept response (DEC-1219-ah); first-power width price (DEC-1219-ai: slow fall = width-free fp8 queue floor + saturation at 2-3 bits).
 - Reply owed: none (asked: codec change in scope?).
-- Next: Codex reading of the trial; the brief's winner rule -> `idea_advance` (novelty), or `idea_again` once. KV: no test ready.
+- Next: second idea round 1219-1822-G_80-S1-2 running (one changed remedy per author; about 1 h), then its trial, or `replan` (Codex's candidate: sign of an exchange on reaching and ending a right answer). KV: no test ready.
 - Done today: E-0156: STEP+PW and PACE-4/8 lose 7-20 points to the DP; fp32 state better only at 7 MB (+31 / +67). E-0157 / 0158: norm drift in 5 heads from scale feedback, harm not shown. E-0159: seven plans at one peak. E-0161 / 0163 / 0164: engine equals the reference after RC=0 but one boundary code; 3.1-5.2k tok/s. E-0162: seven arms fit 41-62 GPU-h on unused items.
 - Closed 12-19: lup1, fpt1, ops1, tbr1 (known); E-0144 p2, E-0154 unresolved. 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted).
