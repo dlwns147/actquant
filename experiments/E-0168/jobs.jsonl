@@ -119,3 +119,42 @@
 {"run_id": "E-0168-smoke2_G7_ruler", "event": "end", "status": "done", "rc": 0, "start": 1797680160, "end": 1797680217, "gpu": 1, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
 {"run_id": "E-0168-smoke2_DB7_ruler", "event": "end", "status": "done", "rc": 0, "start": 1797680160, "end": 1797680243, "gpu": 0, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
 {"run_id": "E-0168-smoke2_d_ruler", "event": "end", "status": "done", "rc": 0, "start": 1797680160, "end": 1797680251, "gpu": 2, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-p4-smoke4", "where": "gs15", "gpus": 8, "gpu_ids": [0,1,2,3,4,5,6,7], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0168/logs/smoke4_w*.out", "cmd": "queue168.sh g smoke4_queue.txt (15 lines: 5 plans x math/zebra/ruler, non-verdict smoke items)", "code_rev": "p4", "status": "running", "host": "gs15", "eta": "2026-12-19T22:00"}
+{"run_id": "E-0168-p4-score", "where": "gs15", "gpus": 8, "gpu_ids": [0,1,2,3,4,5,6,7], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/E-0168/logs/queue_score_w*.out", "cmd": "queue168.sh g /SSD/actquant_rloop/E-0168/queue_score.txt (40 lines: 5 plans x [MATH b0,b1, Zebra] x seeds 162001,162002 + RULER b0,b1; order G7,DB7,A1,A1sham,B1 per block)", "code_rev": "p4", "status": "running", "host": "gs15", "eta": "2026-12-20T00:30", "note": "per-shard start/end events are in gs15 /SSD/actquant_rloop/E-0168/jobs.jsonl; smoke4 (15 shards, all done, 8 GPUs, ~7 min) preceded"}
+{"run_id": "E-0168-s4_G7_math", "event": "started", "t": 1797680556, "gpu": 0, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_DB7_math", "event": "started", "t": 1797680556, "gpu": 1, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1_math", "event": "started", "t": 1797680556, "gpu": 2, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1sham_math", "event": "started", "t": 1797680556, "gpu": 3, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_B1_math", "event": "started", "t": 1797680556, "gpu": 4, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_G7_zebra", "event": "started", "t": 1797680556, "gpu": 5, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_DB7_zebra", "event": "started", "t": 1797680556, "gpu": 6, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1_zebra", "event": "started", "t": 1797680557, "gpu": 7, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_B1_math", "event": "end", "status": "done", "rc": 0, "start": 1797680556, "end": 1797680700, "gpu": 4, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_DB7_math", "event": "end", "status": "done", "rc": 0, "start": 1797680556, "end": 1797680704, "gpu": 1, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_G7_math", "event": "end", "status": "done", "rc": 0, "start": 1797680556, "end": 1797680714, "gpu": 0, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1sham_math", "event": "end", "status": "done", "rc": 0, "start": 1797680556, "end": 1797680718, "gpu": 3, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1_math", "event": "end", "status": "done", "rc": 0, "start": 1797680556, "end": 1797680727, "gpu": 2, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1sham_zebra", "event": "started", "t": 1797680761, "gpu": 4, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_B1_zebra", "event": "started", "t": 1797680764, "gpu": 1, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_G7_ruler", "event": "started", "t": 1797680775, "gpu": 0, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_DB7_ruler", "event": "started", "t": 1797680778, "gpu": 3, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1_ruler", "event": "started", "t": 1797680788, "gpu": 2, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_G7_ruler", "event": "end", "status": "done", "rc": 0, "start": 1797680775, "end": 1797680832, "gpu": 0, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_DB7_ruler", "event": "end", "status": "done", "rc": 0, "start": 1797680778, "end": 1797680861, "gpu": 3, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1_ruler", "event": "end", "status": "done", "rc": 0, "start": 1797680788, "end": 1797680871, "gpu": 2, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1sham_ruler", "event": "started", "t": 1797680892, "gpu": 0, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_G7_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797680556, "end": 1797680900, "gpu": 5, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_B1_ruler", "event": "started", "t": 1797680922, "gpu": 3, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_DB7_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797680556, "end": 1797680957, "gpu": 6, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797680557, "end": 1797680958, "gpu": 7, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1sham_ruler", "event": "end", "status": "done", "rc": 0, "start": 1797680892, "end": 1797680977, "gpu": 0, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_B1_ruler", "event": "end", "status": "done", "rc": 0, "start": 1797680922, "end": 1797681002, "gpu": 3, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_A1sham_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797680761, "end": 1797681154, "gpu": 4, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-s4_B1_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797680764, "end": 1797681158, "gpu": 1, "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-G7_math_s162001_b0", "event": "started", "t": 1797681238, "gpu": 0, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-DB7_math_s162001_b0", "event": "started", "t": 1797681238, "gpu": 1, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-A1_math_s162001_b0", "event": "started", "t": 1797681238, "gpu": 3, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-A1sham_math_s162001_b0", "event": "started", "t": 1797681238, "gpu": 4, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-B1_math_s162001_b0", "event": "started", "t": 1797681238, "gpu": 6, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-G7_math_s162001_b1", "event": "started", "t": 1797681238, "gpu": 7, "gpu_type": "RTX PRO 6000", "mirrored_from": "gs15:/SSD/actquant_rloop/E-0168/jobs.jsonl"}
+{"run_id": "E-0168-p4-score", "event": "eta", "eta": "2026-12-19T23:30", "why": "7 GPUs (GPU 2 holds 4.5 GB of another process, not used); 14,760 generations at 0.00088 GPU-h + RULER 3.0 GPU-h = ~16 GPU-h / 7"}
