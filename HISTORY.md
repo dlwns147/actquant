@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-19 04:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-19 13:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 155 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 3 · measured GPU-h 767.7 · claims 180 · graveyard 179 · open decisions 73
+Experiments 164 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 0 · measured GPU-h 767.7 · claims 180 · graveyard 179 · open decisions 81
 
 ## Decisions (newest first)
 
@@ -135,6 +135,15 @@ Experiments 155 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0164](experiments/E-0164/) |  |  |  | – | – | running | – | – | 0 |
+| [E-0163](experiments/E-0163/) |  |  |  | – | – | – | – | – | 65 |
+| [E-0162](experiments/E-0162/) |  |  |  | – | – | p1 | – | – | 0 |
+| [E-0161](experiments/E-0161/) |  |  |  | – | – | p1 | – | – | 27 |
+| [E-0160](experiments/E-0160/) |  |  |  | – | – | p1 | – | – | 57 |
+| [E-0159](experiments/E-0159/) |  |  |  | – | – | p1 | – | – | 40 |
+| [E-0158](experiments/E-0158/) |  |  |  | – | – | – | – | – | 7 |
+| [E-0157](experiments/E-0157/) |  |  |  | – | – | – | – | – | 17 |
+| [E-0156](experiments/E-0156/) |  |  |  | – | – | – | – | – | 69 |
 | [E-0155](experiments/E-0155/) |  |  |  | – | – | – | – | – | 25 |
 | [E-0154](experiments/E-0154/) |  |  |  | – | – | done | – | – | 53 |
 | [E-0153](experiments/E-0153/) |  |  |  | – | – | – | – | – | 0 |
@@ -186,11 +195,6 @@ Experiments 155 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 | [E-0102](experiments/E-0102/) | E-0102 — PoC (PI-20): does promoting recent-KV precision at loop onse… |  |  | – | – | – | – | – | 0 |
 | [E-0099](experiments/E-0099/) | E-0099 — benchmark suite beyond MATH: long-input and long-output task… |  | small (scorer fixes; the Tmax fix in every engine; RULER scorer import fix; launch glue). | ✓ | – | done | – | – | 54 |
 | [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 205 |
-| [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-q… |  |  | ✓ | ✓ | running | – | – | 0 |
-| [E-0088](experiments/E-0088/) | E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the projec… |  |  | ✓ | ✓ | cancelled | – | – | 0 |
-| [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression re… |  |  | – | ✓ | running | – | – | 5 |
-| [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | ✓ | – | abandoned | – | – | 0 |
-| [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -303,6 +307,27 @@ Graveyard entries with a revive condition (check whether it is now met): G-0150 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
 | lit-261213-0612-dynalloc | – | – | – | – | 0 |
+| 261219-0501-req-YPuy | [1 gaps](scouts/261219-0501-req-YPuy/codex.md) (bridge 1) | – | – | – | 0 |
+| 261219-0458-IP4E (claude=literature codex=observations | areas: recurrent state;quantizer scale;limit cycle;switching system;normalization;error propagation
+- Plan step: 1219-0445-G_80 S1
+- Areas (slice keys): recurrent state; quantizer scale; limit cycle; switching system; normalization; error propagation
+- Why now: a new agreed plan names two mechanisms the last batch did not cover, and the last batch closed (tbr1 known; K1 rejected with a reopen condition).
+- New fact: the readout norm cancels state-aligned error (first observation lines), one 2-bit head grows to thousands of times its fp32 norm in 7 MB generation (E-0142 p1), and token-branch scoring gives no per-head price (tbr1).
+- Question of the plan, verbatim: "Can a benchmark-free model of finite state quantization error change per-head precision decisions and improve capped reasoning accuracy over the strongest applicable published state methods at equal measured runtime memory?"
+- What the plan asks of this batch, verbatim: "Cover finite scale feedback and the later-write conversion repair. Use the actual PW-S8 map, drr1 and the prior radial-error rejection. Require a named law, benchmark-free observable, feasible per-head equal-byte exchange distinct from Eq. 8, PACE and C_w, and an upper bound on decision resolution."
+- The PW-S8 map (arXiv:2610.39931 section 4.3.2): read; merge the write that leaves the eight-pair queue into the decayed old state; re-encode the old state once with a group scale taken from its current values; store the eight newest pairs.
+- Reopen condition of the radial-error rejection, verbatim (Codex gate): "Derive a price for radial error converted by subsequent writes into post-normalization readout error, demonstrate a distinct exchange against both Eq. 8 and C_w as G-0179 requires, and make the deployment decision exclusive against faithful PACE and frozen competitors."
+- drr1 (proof review): exact re-rounding bounds hold, and "The new results (Theorem 2's code-reuse bound and step 16's sufficient margins) move no width."
+- stb1 / csx1 (records): no norm-type bound certifies any head and width; an energy-growth decomposition is valid but its numbers from captured inputs were not obtained.
+- User, verbatim (G-90): "좀 다양한 분야를 고려해서 모델링을 제안해보면 안되나?" / "그니까 양자화 뿐만 아니라 적용할수 있는 모든 분야의 연구 같은데서 가져와볼만한 모델링을 제안하면안되나? quant 쪽만 보지말고" = import modelling from every research field that could apply, not only quantization.
+- Goal and row: G-80, state model only (frontier state rows 1-3). KV is out of scope in this batch.
+- Fields are open: each scout searches at least four source fields outside machine-learning quantization, reads the primary source of the law it imports, and names field, law, its mapping to state / write / erase / read / width / bytes / generation, the assumption that breaks here, and the nearest existing work in our own area.
+- A candidate must contain: an equation in our variables with width inside it, per head; every term obtainable without benchmark items; how it is computed for 768 heads and what that costs; one equal-byte exchange it orders opposite to Eq. 8; the smallest difference its measurement can resolve against the difference that exchange needs; the cheapest check on stored data or a short run.
+- Measured, cause open: keeping more state precision only after token 4,096 of unfinished reasoning recovered 29.9 points; reconstruction and later precision changed together (E-0142 p1).
+- Families: (a) gradient-weighted allocation (GGA+PW arXiv:2610.39931 Eq. 8); (b) lifetime / observability readout error (STEPQuant 2609.38169, Gramian 2609.30950, window-corrected 2612.12939); (c) decay-based retention (PACE 2610.29545). Excluded: cache eviction and rollout-based selection (user rule; vsp1).
+- Constraints (user): no stride 1; no 2-bit-base costs; no head groups in state costs; no eviction; benchmark-free cost, accuracy the verdict; not a gradient cost under a new name; codec and bytes fixed.
+- Failures to avoid (measured or proved here): reduces to clamped replay or a weighted readout MSE (rwe1, irl1, lup1); Eq. 8 at another operating point (ops1, E-0144); a generic first-passage or stopping identity that needs a transition kernel nobody can estimate per head (vsp1, cst1, fpt1); rollout values too noisy within 64 GPU-hours (vsp1); a spectral threshold on forced text (layer epidemic); independent-injection error (exact replay is 130-270x smaller); local additive prices that keep Eq. 8's choice (srp1, drr1, tvs1); horizon corrections and 16K traces in Eq. 8 (E-0138, -8.75 and -18.75 points); a price of the state-aligned error before the readout norm cancels it (qphJ K1); a token-branch score, which has no per-head table (tbr1); exact codec bounds that change no width (drr1).
+- Measured baseline: DP over GGA 2K Eq. 8 head widths at 7 MB (4.45 bits/value), MATH development 46.7 % (E-0138); Spearman 0.638 on 210 locked pairs, where a perfect score would reach about 0.95 (E-0153 p4). Damage left: about 80 % or more of the accuracy gap between plans is answers that reach the 16,384-token cap (E-0153 p1). The best stored equal-byte plan, P69HG7, scored 53.5 %; its width file is on record (E-0154 plans_resolved.json, gs15). Published methods: the GGA+PW two-stage pivot rule scored 24.2 % against 40.4 % for head DP near 4.45 bits/value (E-0136); PACE is published at 5.03 and 6.44 bits/value and STEPQuant at 4 and 6, neither has a matched-peak run at 4.45 here.) | [1 gaps](scouts/261219-0458-IP4E/codex.md) (bridge 1) | [1 gaps](scouts/261219-0458-IP4E/claude.md) (bridge 1) | [claude](scouts/261219-0458-IP4E/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261219-0458-IP4E/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | 0 |
 | 261219-0301-qphJ (codex=literature claude=observations | areas: recurrent state; gated deltanet; error propagation; dynamical systems; long generation; reasoning failure
 - Plan step: 1219-0246-G_80 S1
 - Areas (slice keys): recurrent state; gated deltanet; error propagation; dynamical systems; long generation; reasoning failure
@@ -499,20 +524,8 @@ WARN: no scouts/261213-2215-breadth/areas.md (frontier row behind each area)) | 
 | 261213-2030-budget (claude=literature codex=observations | areas: kv cache; recurrent state; eviction; mixed precision; hybrid
 WARN: no scouts/261213-2030-budget/areas.md (frontier row behind each area)) | [1 gaps](scouts/261213-2030-budget/codex.md) (bridge 1) | [1 gaps](scouts/261213-2030-budget/claude.md) (lit-lit 1) | [claude](scouts/261213-2030-budget/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-2030-budget/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | 0 |
 | 261213-19xx-budget-considerations | [0 gaps](scouts/261213-19xx-budget-considerations/codex.md) | – | – | – | 0 |
-| 261213-0617-dynalloc (codex=literature claude=observations | areas: kv cache; recurrent state; progressive; dynamic; eviction; serving
-# Areas (user 12-13 06:0x: "state 나 KV 캐시의 동적 할당 같은 거를 어떻게 고려해야 하는지 ... 최신, 최선 연구 찾아서 gap, hypothesis")
-- D1 dynamic (time-varying) KV precision / eviction during generation under a per-sequence or pooled memory budget (PM-KVQ and successors).
-- D2 run-time recurrent-state precision / tiering / compression changes on hybrids (StateTier, SinkState, LeapQuant, GGA+PW), and which direction of switching is possible (fp32 -> compressed is possible; compressed -> fp32 cannot restore lost precision).
-- D3 joint KV + state memory management in hybrid serving with continuous batching (pooled memory, preemption) — what accounting a deployment needs.
-Observations to explain: E-0108 by memory budget (process/observations.md 12-13): the best cell is K2S5 at <= 50-80 MB, K3S5 at 60-150 MB, fp32-state cells above ~150 MB, with the switch budget depending on output length.) | [1 gaps](scouts/261213-0617-dynalloc/codex.md) (bridge 1) | [1 gaps](scouts/261213-0617-dynalloc/claude.md) (bridge 1) | [claude](scouts/261213-0617-dynalloc/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-0617-dynalloc/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | 0 |
-| 261213-0526-joint-pi (claude=literature codex=observations | areas: recurrent state; kv cache; mixed precision; hybrid; progressive
-# Areas of this batch (user 12-13 04:0x: "관련 최신 연구 참고해서 gap과 hypothesis 제안해서 어떤 탐색을 적용하면 좋을지"; D-089 scope = KV x state joint optimization)
-- A1 Joint KV-cache + recurrent-state allocation on hybrid linear-attention models — frontier Hybrid #1 (2611.38968 joint KV / state quantization, one static cell) and #2 (GGA + PW, 2610.39931): which search or allocation rule picks KV bits and state codec per layer and per length at a memory budget.
-- A2 Length- / time-dependent precision schedules over generation — frontier Dense #5 PM-KVQ (2505.18610, progressive KV precision with length): whether a schedule that moves bytes between KV and the recurrent state as generation grows beats any static cell (E-0108: the best cell changes with output length).
-- A3 Layer-wise mixed precision for recurrent state and KV — GGA's gradient-aware head allocation, KVTuner / MultiAlloc-style layer search (frontier Dense #2): sensitivity metrics that predict long-generation (non-termination) damage, not short-context loss.
-- A4 Memory accounting for the comparison — per-sequence peak vs aggregate memory in continuous batching (throughput at equal GPU memory): which accounting a deployment decision needs (pi-lenswitch gate objection: per-sequence peak makes early state compression worthless).) | [1 gaps](scouts/261213-0526-joint-pi/codex.md) (bridge 1) | [0 gaps](scouts/261213-0526-joint-pi/claude.md) | [claude](scouts/261213-0526-joint-pi/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-0526-joint-pi/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 2; codex: ; split 0 | 0 |
 
-Last 30 batches: 56 gate verdicts, 0 PASS, 0 candidates the two gates split on, 1 adopted.
+Last 30 batches: 54 gate verdicts, 0 PASS, 0 candidates the two gates split on, 1 adopted.
 
 Adopted claims by gate class: moderate 8, incremental 15, superficial 6
 
@@ -520,6 +533,15 @@ Adopted claims by gate class: moderate 8, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0164](experiments/E-0164/) |  | – | – | – | 0.00 |
+| [E-0163](experiments/E-0163/) |  | – | – | – | 0.00 |
+| [E-0162](experiments/E-0162/) |  | – | – | – | 0.00 |
+| [E-0161](experiments/E-0161/) |  | – | – | – | 0.00 |
+| [E-0160](experiments/E-0160/) |  | – | – | – | 0.00 |
+| [E-0159](experiments/E-0159/) |  | – | – | – | 0.00 |
+| [E-0158](experiments/E-0158/) |  | – | – | – | 0.00 |
+| [E-0157](experiments/E-0157/) |  | – | – | – | 0.00 |
+| [E-0156](experiments/E-0156/) |  | – | – | – | 0.00 |
 | [E-0155](experiments/E-0155/) |  | – | – | – | 0.00 |
 | [E-0154](experiments/E-0154/) |  | – | – | – | 5.08 |
 | [E-0153](experiments/E-0153/) |  | – | – | – | 0.00 |
