@@ -4,7 +4,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8, credited to the allocator: against the GGA+PW rule 7 MB +27.8 MATH / +37.7 Zebra (E-0168); 9.1 MB MATH +1.5 n.s., Zebra +3.5 [0.03, 7.05]; 10.1 MB the rule nominally ahead. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1).
-- Plan: G-80: 1220-0719-G_80 (Codex's, agreed 07:2x; covers the PI draft): S1 width-cost idea cycle around HX1017's +14.1/+9.8 over DB7 (E-0172 inputs); S2 parallel computed-rounding codec idea cycle (user G-104) vs nearest and quad at HX1017 widths, throughput measured. Missing link: a benchmark-free width cost that predicts successful completion; a rounding rule that cuts caps without wrong finishes.
+- Plan: G-80: 1220-0838-G_80 (user G-106 causal question): Codex = S1 factorial restore from prefill (DB7 state vs fp32 x K3 vs bf16 KV) gating E-0174 exit pricing, S2 mid-history cache swaps at 2K/8K, S3 rounding contest (E-0173/E-0175); differs from PI draft (derivation step) -> referee writing. 1220-0719 still runs.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8. E-0168 reading (process/readings/E-0168-p4): next derivation = first-passage split (stop after a correct answer vs path change), for the replan.
 - Scope (user G-99, 12-20 05:0x): long-input tasks deferred; long output (MATH, ZebraLogic) only; RULER guards in E-0169/E-0170 read as not measured.
@@ -30,6 +30,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Results 08:02: E-0173 p1 built SR-q and B2 + lock, all GPU stages queued on Slurm RTXPro6000 (estimates 21:17 today to 05:49 tomorrow); E-0175 p1 pinned 2609.39185 (Weyl u = {o + t(phi-1)}, nothing subtracted on read) and plain SR, built, not qualified (Slurm cap full); E-0174 p1 failed its Stop-if: A1 projects 46-368 GPU-h vs 18 for two iterations (projection, not a measurement) -> Codex reading (sol) started.
 - Next ~08:35: `plan G-80 <draft> process/plans/G-80.question.md` (user G-106: establish causally that state / KV error makes answers not end; Codex blind) once the words are 10+ min old.
 - Plan 1220-0838-G_80 (user G-106 question, Codex astra blind): PI draft = S2 restore arms first (fp32 state / bf16 KV restored at T on capped and finished DB7 traces; A0 vs K3-only vs state-only on 200 MATH items), S1 idea cycle on the measured cause, S3 first-passage derivation. E-0173/E-0175 (codec arms) and E-0174 p2 continue under 1220-0719-G_80 until the new plan is agreed.
+- Review 1220-0736 F5: E-0172 tie rule 'lower Eq. 8' withdrawn before any selector row (experiments/E-0172/results/lock/amend_tie172.json): tied set is reported and all members scored.
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.

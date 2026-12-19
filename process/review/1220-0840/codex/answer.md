@@ -1,0 +1,29 @@
+## Research and validity
+
+The immediate question is whether recurrent-state or KV quantization causes reasoning to run past the token limit, and whether that mechanism yields a better state-width cost. The user wants a method that beats published methods, with hardware-friendly rounding allowed alongside it. Long input is deferred (`process/goal_sources.md`, G-80, G-97, G-99, G-104–106).
+
+**The strongest result is still a control.** HX1017 beats DB7 by 14.09 MATH and 9.80 ZebraLogic points despite costing 2.88 times as much under Eq. 8. The proposed selector returned DB7 itself (`E-0169/results/probes/p5.md`, `process/readings/E-0169-p5/reading.md`). Since E-0168, the missing link has been a width cost that predicts correct completion. The new own-rollout price is a plausible attempt, but its implementation currently measures a different recurrence.
+
+**E-0174's replay changes the treatment.** The harness processes prompt and generated tokens together as prefill. Its oracle compares two implementations of that same replay. The actual engine rounds at 128-token prefill boundaries and then every decode step with a write queue (`E-0174/code/fork174.py:3,41–56,127–137`, `E-0169/code/p1/chunk169.py:3–4,20–33`). An 8,192-token generated continuation therefore gets roughly 64 state quantizations instead of 8,192. Even perfect fork equality cannot qualify the intended exit probabilities. The timing projection also divides by a speedup measured without the codec or K3 at different sequence lengths (`fork174.py:159–197`). That is no established lower bound.
+
+Even if repaired, A1 forecasts +4/+3 points over HX1017 against simultaneous half-widths of 4.48–4.60/3.75–3.85. Its central forecast fails both advancement tests. A zero gain cannot pass, but the proposed effect is unlikely to clear every control (`process/ideas/1220-0719-G_80-S1/trial.md`). Treat this as a mechanism experiment.
+
+**E-0173 cannot separate its two proposed causes.** Write \(r\) for the fractional position between adjacent levels and \(u\) for the quadratic phase. A1 rounds up when \(u<r\). B2 rounds up when \(u\ge1-r\). Both reconstruct the same levels directly. Under uniform phases both have variance \(4s^2r(1-r)\), zero at unchanged levels, and both reproduce endpoints. Their difference tests phase dependence, including the opposite first-write behavior at \(u=0\). B2 also changes interior noise relative to quad. Neither registered causal conclusion follows (`E-0173/code/dithlib170.py:53–86`, `E-0173/results/probes/p2.md`, S2 `trial.md`).
+
+The accuracy comparison remains worthwhile. Quad recovered 16.29 MATH points but only 2.29 ZebraLogic points despite preventing 12.36 points of ZebraLogic caps (`E-0170/results/probes/fin.md`). The published Weyl and stochastic arms in E-0175 are essential. A rounding win alone leaves G-80 open.
+
+## Next action and usage
+
+Prioritize the full factorial restoration proposed in `process/plans/1220-0838-G_80/codex.md`. Estimate state and KV effects separately and their interaction from prefill onward. Then swap caches on identical surviving histories, preserving per-token decode. Count correct rescues and wrong finishes separately. This addresses G-106 directly.
+
+Reserve separate confirmation items now. S1 spends E-0172's 441 MATH and 546 ZebraLogic items, while S2 promises those same items as untouched confirmation. The new causal plan also uses them. The proposed “larger n” confirmation actually halves MATH's sample (`S1/trial.md`, `S2/trial.md`, `1220-0838-G_80/codex.md`).
+
+**New idea.** Test endpoint contraction independently by adding back quad's analytically expected clipping bias during diagnostic replay. For normalized clipped input \(y\), the correction under uniform subtractive noise is \(\operatorname{sign}(y)(|y|-2)_+^2/4\). This preserves each realized interior perturbation and changes only the conditional mean near the edges. I found no such intervention in the searched ideas, derivations or scouts. It is an oracle diagnostic requiring the pre-encode value. Its practical purpose is deciding whether an endpoint-preserving codec merits development.
+
+```review
+findings:
+  - {claim: "E-0174 qualifies prefill replay as decode replay.", evidence: "E-0174/code/fork174.py:3,41–56,127–137; E-0169/code/p1/chunk169.py:20; 8192 generated tokens get roughly 64 versus 8192 rounds.", consequence: "Both the exit price and its feasibility estimate can describe the wrong recurrence.", fix: "Preserve the prompt boundary and replay generated tokens through the live per-token queue. Compare against recorded decode before timing.", now: true}
+  - {claim: "A1 and B2 cannot identify edge bias versus unchanged-content noise.", evidence: "E-0173/code/dithlib170.py:53–86; both direct decoders have variance 4s²r(1-r) under uniform phase.", consequence: "The S2 decision table can assign a causal mechanism that neither contrast isolates.", fix: "Keep accuracy comparisons, withdraw causal flags and test endpoint bias alone.", now: true}
+  - {claim: "The same E-0172 panel is promised for development and untouched confirmation.", evidence: "1220-0719-G_80-S1/trial.md and S2/trial.md, Units; 441 versus 930 MATH items.", consequence: "Confirmation loses independence and precision.", fix: "Designate E-0172 development only and reserve a disjoint confirmation manifest.", now: false}
+idea: {text: "Remove only the analytic endpoint contraction from quad during oracle replay, preserving its interior noise.", test: "On both E-0170 captures compare corrected quad, quad and direct decode. Reject endpoint contraction as the main state-error explanation if correction recovers little of direct decode's improvement.", cost: "Estimated 0.2–0.5 GPU-h using the E-0173 replay budget."}
+```
