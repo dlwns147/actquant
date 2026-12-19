@@ -5,6 +5,7 @@
 _KD="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
 CLAUDE="${CLAUDE:-$(python3 "$_KD/sites.py" get Claude binary 2>/dev/null)}"
 CLAUDE="${CLAUDE:-$(grep -m1 'Claude binary:' CLAUDE.md 2>/dev/null | sed -E 's/.*Claude binary: *//; s/[ `]//g')}"
+GEMINI="${GEMINI:-$(command -v gemini 2>/dev/null || true)}"
 HOST_TAG="@$(hostname -s 2>/dev/null || hostname)"   # pids are per machine: lines carry pid@host (watch.py checks only ours)
 # process/kit_site.sh (optional, the project's own, never copied from the kit): site-only shell lines (e.g. a PATH
 # entry for a Codex wrapper), so kit.sh can be copied whole on upgrades.
@@ -187,6 +188,63 @@ if isinstance(j, dict):
     json.dump(j, open(f, "w"))
 PY
 }
+# Low-frequency Gemini slot (read-only, daily-capped in kit.json: {"gemini": {"enabled": true, "model": "gemini-2.5-pro",
+# "daily_cap": 3, "roles": ["idea_author", "theory_stop"]}}). Returns exit 7 when disabled, capped or binary missing so
+# callers fall back to Claude/Codex without stalling. Never used for executors, hourly checks or wake loops.
+gcap() { python3 - "${1:-idea_author}" "${2:-check}" <<'PY'
+import datetime as dt, json, os, sys
+role, mode = sys.argv[1], sys.argv[2]
+try:
+    cfg = (json.loads(open("kit.json", encoding="utf-8").read()).get("gemini") or {})
+except (OSError, ValueError):
+    sys.exit(7)
+if not isinstance(cfg, dict) or not cfg.get("enabled"):
+    sys.exit(7)
+roles = cfg.get("roles")
+if roles is not None and role not in roles:
+    sys.exit(7)
+cap = int(cfg.get("daily_cap", 3))
+model = str(cfg.get("model") or "gemini-2.5-pro")
+p = os.path.expanduser(f"~/.cache/rloop/gemini_usage_{dt.date.today().strftime('%Y%m%d')}.json")
+os.makedirs(os.path.dirname(p), exist_ok=True)
+try:
+    u = json.loads(open(p, encoding="utf-8").read())
+except (OSError, ValueError):
+    u = {}
+root = os.path.realpath(os.getcwd())
+n = int(u.get(root, 0))
+if mode == "check":
+    if cap <= 0 or n >= cap:
+        print(f"gemini daily cap reached ({n}/{cap})", file=sys.stderr)
+        sys.exit(7)
+    print(model)
+elif mode == "inc":
+    u[root] = n + 1
+    open(p, "w", encoding="utf-8").write(json.dumps(u, indent=2) + "\n")
+PY
+}
+gresult() { python3 - "$1" "$2" <<'PY'
+import json, sys
+t = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+try:
+    j = json.loads(t)
+except ValueError:
+    j = {}
+    for ln in t.splitlines():
+        try:
+            x = json.loads(ln)
+        except ValueError:
+            continue
+        if isinstance(x, dict) and (x.get("response") or x.get("result")):
+            j = x
+r = (j.get("response") or j.get("result") or "").strip()
+sys.exit(1) if j.get("error") or j.get("is_error") or not r else open(sys.argv[2], "w", encoding="utf-8").write(r + "\n")
+PY
+}
+gm() { local role=${4:-idea_author} m s r; m=$(gcap "$role" check) || return $?;
+  [ -n "$GEMINI" ] && [ -x "$GEMINI" ] || { echo "gm: gemini binary not found (install @google/gemini-cli)" >&2; return 7; }
+  s=$(date -u +%FT%T); slot; (cd "$1" && $LOW "$GEMINI" -p "Read PROMPT.md and follow it. Read each file once; read only files in this folder." -m "$m" --output-format json < /dev/null > "$3"); r=$?
+  CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gcap "$role" inc && gresult "$3" "$2"; }
 cl() { framing_check "$1" || return 1; local s; s=$(date -u +%FT%T); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}." \
   ${CL_ROOT:+--add-dir "$CL_ROOT"} \
   --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
@@ -288,13 +346,15 @@ ADV_SINCE=${ADV_SINCE:-"2026-12-19 03:00 +0900"}
 OWN_SINCE=${OWN_SINCE:-"2026-12-19 03:00 +0900"}
 READ_SINCE=${READ_SINCE:-"2026-12-19 03:00 +0900"}
 RETRY_SINCE=${RETRY_SINCE:-"2026-12-19 18:00 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" "$RETRY_SINCE" <<'PYEOF'
+DIET_SINCE=${DIET_SINCE:-"2026-12-19 19:00 +0900"}
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" "$RETRY_SINCE" "$DIET_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
 D, pid = Path(sys.argv[1]), sys.argv[2]
 ts = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M %z").timestamp()
 probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since, adv_since, own_since, read_since, plan_since = map(ts, sys.argv[3:15])
+diet_since = ts(sys.argv[17])
 B = D / "calls" / f"exec_{pid}.PROMPT.md"
 if not B.is_file():
     sys.exit(0)
@@ -308,13 +368,20 @@ def refuse(msg):
 others = [f for f in (D / "calls").glob("exec_p*.PROMPT.md") if f.name != B.name]
 n = sum(f.stat().st_mtime >= probe_since for f in others)
 new = B.stat().st_mtime >= next_since
+plan_adv = None                                  # a start comes from the agreed plan (user 12-19); a retry repeats one that did
+if B.stat().st_mtime >= plan_since and not re.search(r"^\W*Basis:\s*retry\b", text, re.M):
+    r = subprocess.run([sys.executable, sys.argv[15], "check", "probe", str(B)], capture_output=True, text=True)
+    if r.returncode:
+        refuse(r.stderr.strip())
+    plan_adv = r.stdout.strip()
+slim = B.stat().st_mtime >= diet_since and bool(plan_adv)   # agreed plan already holds theory, grounding, prediction & contribution
 if new and not line("Stop if"):
     refuse("add 'Stop if: <the result of the cheap first step, or the data in hand, that cancels each later stage, a full "
            "evaluation included>'")
-if new and not line("Analysis"):
+if new and not slim and not line("Analysis"):
     refuse("add 'Analysis: <what already follows from the definitions, earlier results, derivations and limiting cases; "
            "the one quantity still unknown that this probe measures>'")
-if new:
+if new and not slim:
     dv = line("Derivation") or line("Resolves")
     if not dv:
         refuse("add 'Derivation: <derivation id> A<k> | note <process/notes/id> | none — <why no derivation or note bears "
@@ -344,7 +411,7 @@ if new:
             refuse(f"Derivation note {nd} has no note.md yet (PROCESS.md 'Step 1: Derivation', analysis note)")
     elif not (Path("process/derivations") / kind.rstrip(",;")).is_dir():
         refuse(f"Derivation {kind} not found in process/derivations/")
-if B.stat().st_mtime >= ground_since:
+if B.stat().st_mtime >= ground_since and not slim:
     gr = line("Grounding")
     if not gr:
         refuse("add 'Grounding: process/grounding/<id> | none — <why: a setup or tooling fact>' (PROCESS.md 'Step 1: "
@@ -358,15 +425,9 @@ if B.stat().st_mtime >= ground_since:
         gf = gp / "grounding.md" if gp.is_dir() else gp
         if not gf.is_file() or gf.stat().st_size == 0:
             refuse(f"Grounding {g.split()[0]} has no grounding.md yet (run the grounding call first)")
-plan_adv = None                                  # a start comes from the agreed plan (user 12-19); a retry repeats one that did
-if B.stat().st_mtime >= plan_since and not re.search(r"^\W*Basis:\s*retry\b", text, re.M):
-    r = subprocess.run([sys.executable, sys.argv[15], "check", "probe", str(B)], capture_output=True, text=True)
-    if r.returncode:
-        refuse(r.stderr.strip())
-    plan_adv = r.stdout.strip()
 first_test = ("First test" in "\n".join(text.splitlines()[:3])
               or re.search(r"^\W*Basis:\s*review\s+\S*scouts/\S*gate", text, re.M))
-if first_test and B.stat().st_mtime >= added_since:
+if first_test and B.stat().st_mtime >= added_since and not slim:
     ad = line("Added")
     if not ad:
         refuse("a First test brief needs 'Added: none | <each choice not in either gate's design line>' (an addition "
@@ -377,7 +438,7 @@ if first_test and B.stat().st_mtime >= added_since:
         if not f or not f.is_file() or f.stat().st_size == 0:
             refuse("an Added [verdict] choice needs the agreed plan that makes it: name process/plans/<id> "
                    "(with its plan.md) on the Added line (PROCESS.md 'Step 1: First test and PARK')")
-if first_test and B.stat().st_mtime >= pred_since:
+if first_test and B.stat().st_mtime >= pred_since and not slim:
     pr = line("Prediction")
     if not pr:
         refuse("a First test brief needs 'Prediction: <the model's predicted value and source> vs <the rival's>; <units> "
@@ -390,14 +451,14 @@ if B.stat().st_mtime >= adv_since and not plan_adv:          # the plan step say
     if not re.search(r"\b(theory|design|prediction|test|revision)\b", a) and not (re.match(r"none\b", a) and len(a) > 15):
         refuse("add 'Advances: <goal> — theory | design | prediction | test | revision' (the link of the goal's cycle "
                "this probe advances) or 'Advances: none — <the outside question and why now>' (PROCESS.md 'Portfolio')")
-if line("Contrast") and B.stat().st_mtime >= contest_since:
+if line("Contrast") and B.stat().st_mtime >= contest_since and not slim:
     pr = line("Prediction")
     p = pr.group(1).strip() if pr else ""
     if not (re.search(r"\bvs\.?\b", p) and not re.match(r"none\b", p)) and not re.match(r"none\W+feasibility\b", p):
         refuse("a contest (a 'Contrast:' line) states both sides in advance: 'Prediction: <ours: value, interval, "
                "inequality or rank, and its source> vs <the strongest baseline at equal resources: ...>' "
                "('Prediction: none — feasibility: <the fact>' only for a feasibility fact) (PROCESS.md 'Step 1: First test')")
-if line("Contrast") and B.stat().st_mtime >= own_since:
+if line("Contrast") and B.stat().st_mtime >= own_since and not slim:
     co = line("Contribution")
     c = co.group(1).strip() if co else ""
     if not (re.match(r"new\b.{10,}\bvs\.?\s+\S", c) or re.match(r"(existing|none)\b\W+\w.{2,}", c)):

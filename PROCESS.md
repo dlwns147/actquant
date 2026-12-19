@@ -751,10 +751,10 @@ final score decides. **The PI picks nothing here.**
   | Step | Who (blind to the PI) | Result |
   |---|---|---|
   | evidence: goal, strongest existing method, deficit, 12 raw cases, failed attempts, papers | Sonnet; sol medium checks every number | `evidence.md` |
-  | two causes, then two remedies in the same thread | Opus and astra, each alone, same files, reading the records themselves | `claude.md`, `codex.md` |
+  | two causes, then two remedies in the same thread | Opus and astra, each alone, same files, reading the records themselves (optional 3rd blind seat: Gemini via `gm` when `kit.json` sets `"gemini": {"enabled": true, "daily_cap": 3}`, fresh call per stage, silently skipped when capped) | `claude.md`, `codex.md` (`gemini.md`) |
   | selection: excludes only `unchanged`, `repeat`, `infeasible`; one remedy of each author; writes the trial | sol medium, authors unnamed | `select.md`, `trial.md` |
 - **The trial**: `python3 scripts/idea.py brief <id> experiments/<E>/calls/exec_pN.PROMPT.md <operations.md>` puts the fixed text, your operations (code to start from, paths, GPUs, site notes) and the
-  executor prompt together; then `ex`. Its Result reading is a sol reading; which remedy advances is the rule in the brief, not an opinion.
+  probe executor prompt (`prompts/executor_probe.md`, fallback `prompts/executor.md`) together; then `ex`. Its Result reading is a sol reading; which remedy advances is the rule in the brief, not an opinion.
 - **After it**: the reading names the winner by the brief's rule.
   - None: `idea_again <id>`, always: both authors read the trial's result, say which assumption failed, and write one changed remedy each or none, selected and tried the same way; once.
     After that the plan's branch.
@@ -1241,11 +1241,17 @@ tests, exploratory probes).
 ### Step 3: Probe
 - A review issue or a doubt that turns on a measurable fact (eligible units, whether a needed tier / combination
   exists and how many, a stored dtype, time or memory per unit, a quantity that may be empty or constant) is probed,
-  not argued over rounds: `ex $E pN sonnet 3`, brief `calls/exec_pN.PROMPT.md` = the executor prompt (step 5) plus
+  not argued over rounds: `ex $E pN sonnet 3`, brief `calls/exec_pN.PROMPT.md` = `prompts/executor_probe.md` (slimmed
+  probe-only executor prompt; full runs keep `prompts/executor.md`) plus
   the facts, how to measure each and the follow-up per possible answer, development units only. A probe that
   compares settings, methods or components carries the `Contrast:` and `Reference:` lines (templates/prereg.md) and
   runs every arm of the comparison in that one call.
-- **Analysis first.** Every probe brief has `Analysis: <what already follows from the definitions, earlier results,
+- **Slim briefs under an agreed plan** (from `DIET_SINCE`): when a probe brief names a verified `Plan step:` of an
+  agreed plan, the plan already carries the theory, grounding, prediction and contribution; `ex` requires only
+  `Plan step:`, `Stop if:`, `Method:` (when `idea_cycle` is on), `Basis:` (plus `Failed because: ...; changed: ...`
+  on retries), and `Already measured:` / `Plan:` on later probes, without repeating `Analysis:`, `Derivation:`,
+  `Feeds:`, `Grounding:`, `Added:`, `Prediction:` or `Contribution:`.
+- **Analysis first.** Every probe brief without an agreed `Plan step:` has `Analysis: <what already follows from the definitions, earlier results,
   derivations and limiting cases; the one quantity still unknown that this probe measures>` and `Derivation: <id>
   A<k> | note <process/notes/id> | none — <why none bears on it>`; a question the analysis cannot settle in a few
   lines gets an analysis note first ("Step 1: Derivation"). In a project with `deliverable: math` components, a

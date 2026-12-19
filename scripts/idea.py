@@ -116,6 +116,24 @@ def trial_runs(d: Path) -> list:
         "*/calls/exec_p*.PROMPT.md")) if f"Basis: selection {d.as_posix()}\n" in b.read_text(errors="replace")]
 
 
+def gemini_enabled(role: str = "idea_author") -> bool:
+    try:
+        cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
+    except (OSError, ValueError):
+        return False
+    if not isinstance(cfg, dict) or not cfg.get("enabled"):
+        return False
+    roles = cfg.get("roles")
+    return roles is None or role in roles
+
+
+def author_names(d: Path) -> list[str]:
+    base = ["claude", "codex"]
+    if gemini_enabled("idea_author") or (d / "gemini.md").is_file():
+        base.append("gemini")
+    return base
+
+
 def again(i: str) -> int:
     d = cycle(i)
     if d.name.endswith("-2"):
@@ -134,7 +152,8 @@ def again(i: str) -> int:
         if (d / n).is_file():
             shutil.copy(d / n, e / n)
     (e / "result.md").write_text("\n\n".join(f"# {f}\n{f.read_text(errors='replace')}" for f in res))
-    (e / "before.md").write_text("# The first round\n" + "\n".join((d / n).read_text() for n in ("A.md", "B.md", "trial.md")))
+    sheets = [f"{s}.md" for s in sorted(json.loads((d / "authors.json").read_text()))]
+    (e / "before.md").write_text("# The first round\n" + "\n".join((d / n).read_text() for n in (*sheets, "trial.md")))
     print(e.name)
     return 0
 
@@ -147,14 +166,14 @@ def pack(i: str, stage: str, reading: str = "") -> int:
         shutil.copy("prompts/idea_evidence.md", P / "PROMPT.md")
         if stage == "check":
             shutil.copy(d / "evidence_draft.md", P / "evidence_draft.md")
-    elif stage == "author":                                   # both authors get the same files
-        for m in ("claude", "codex"):
+    elif stage == "author":                                   # all active authors get the same files
+        for m in author_names(d):
             common(d, d / f"pk_{m}")
             shutil.copy("prompts/idea_explain.md", d / f"pk_{m}" / "PROMPT.md")
             (d / f"pk_{m}" / "stage2").mkdir(exist_ok=True)
             shutil.copy("prompts/idea_invent.md", d / f"pk_{m}" / "stage2/PROMPT.md")
     elif stage == "invent":                                   # a thread that cannot be resumed: the same prompt, with its own causes
-        for m in ("claude", "codex"):
+        for m in author_names(d):
             if (d / f"{m}_1.md").is_file():
                 shutil.copy(d / f"{m}_1.md", d / f"pk_{m}" / "stage2/my_causes.md")
                 common(d, d / f"pk_{m}" / "stage2")
@@ -162,11 +181,11 @@ def pack(i: str, stage: str, reading: str = "") -> int:
         P = d / "pk_select"
         common(d, P)
         if not (d / "authors.json").is_file():
-            ab = ["claude", "codex"]
+            ab = [m for m in ("claude", "codex", "gemini") if (d / f"{m}.md").is_file()] or ["claude", "codex"]
             random.shuffle(ab)
-            (d / "authors.json").write_text(json.dumps(dict(zip("AB", ab))))
+            (d / "authors.json").write_text(json.dumps(dict(zip("ABC"[:len(ab)], ab))))
         who = json.loads((d / "authors.json").read_text())
-        for s in "AB":
+        for s in sorted(who):
             text = sheet(d, s, who[s])
             (d / f"{s}.md").write_text(text)
             (P / f"{s}.md").write_text(text)
@@ -178,7 +197,7 @@ def pack(i: str, stage: str, reading: str = "") -> int:
         if not f.is_file() or flat(said_by_call(f.with_suffix(".jsonl"))) != flat(f.read_text(errors="replace")):
             die("name the trial's Result reading (process/readings/<id>/reading.md, with its call record reading.jsonl)")
         line = flat((block(f.read_text(errors="replace"), "result_reading") or {}).get("winner", "none"))
-        m = re.match(r"(?:process/ideas/)?([\w.-]+)\s+([AB][12])\s*:\s*\S", line)
+        m = re.match(r"(?:process/ideas/)?([\w.-]+)\s+([ABC][12])\s*:\s*\S", line)
         if not m or m.group(1) != d.name or m.group(2) not in selection(d)["chosen"]:
             die(f"{f} names no winner of {d.name} (winner: {line})")
         w = m.group(2)
@@ -187,7 +206,8 @@ def pack(i: str, stage: str, reading: str = "") -> int:
         common(d, P)
         (P / "remedy.md").write_text(f"## {w}\n" + fields(dict(remedies_by_id(d))[w]) + "\n\n# Result\n" + (d / "winner.md").read_text())
         shutil.copy("prompts/idea_advance.md", P / "PROMPT.md")
-        print("codex" if json.loads((d / "authors.json").read_text())[w[0]] == "claude" else "claude")     # the other model judges
+        author = json.loads((d / "authors.json").read_text())[w[0]]
+        print("claude" if author == "codex" else "codex")     # another model judges
     else:
         die(f"no stage {stage}")
     return 0
@@ -199,45 +219,50 @@ def sheet(d: Path, s: str, who: str) -> str:
 
 def remedies_by_id(d: Path) -> list:
     who = json.loads((d / "authors.json").read_text())
-    return [(f"{s}{n}", r) for s in "AB" for n, r in enumerate(remedies(d / f"{who[s]}.md"), 1)]
+    return [(f"{s}{n}", r) for s in sorted(who) for n, r in enumerate(remedies(d / f"{who[s]}.md"), 1)]
 
 
 def selection(d: Path) -> dict:
-    """The referee's selection, checked against the rules it was given; exits with the reason."""
+    """The referee's selection, checked against the rules it was given; exits with every form error at once."""
     f = d / "select.md"
     p = block(f.read_text(errors="replace"), "selection") if f.is_file() else None
     if not isinstance(p, dict):
         die(f"{f} has no ```selection block")
     ids = [i for i, _ in remedies_by_id(d)]
-    out = {}
+    out, errs = {}, []
     for x in p.get("excluded") or []:
         if not isinstance(x, dict) or x.get("id") not in ids or x.get("reason") not in WHY_OUT or len(flat(x.get("evidence", ""))) < 10:
-            die(f"excluded: each needs an id, a reason ({' | '.join(WHY_OUT)}) and its evidence: {x}")
-        out[x["id"]] = x["reason"]
+            errs.append(f"excluded: each needs an id, a reason ({' | '.join(WHY_OUT)}) and its evidence: {x}")
+        else:
+            out[x["id"]] = x["reason"]
     same = p.get("same") or []
-    if not all(isinstance(g, list) and set(g) <= set(ids) for g in same):
-        die("same: lists of remedy ids")
+    same_ok = all(isinstance(g, list) and set(g) <= set(ids) for g in same)
+    if not same_ok:
+        errs.append("same: lists of remedy ids")
+        same = []
     left, ch = [i for i in ids if i not in out], p.get("chosen") or []
     if not set(ch) <= set(left) or len(set(ch)) != len(ch) or len(ch) > 2:
-        die(f"chosen {ch}: at most two of the remedies left ({', '.join(left) or 'none'})")
+        errs.append(f"chosen {ch}: at most two of the remedies left ({', '.join(left) or 'none'})")
     if any(len(set(g) & set(ch)) > 1 for g in same):
-        die("chosen holds the same intervention twice")
+        errs.append("chosen holds the same intervention twice")
     can = [i for i in left if i not in ch and not any(i in g and set(g) & set(ch) for g in same)]      # what else could take a slot
     if left and len(ch) < 2 and can:
-        die(f"a slot is empty while {', '.join(can)} is left")
+        errs.append(f"a slot is empty while {', '.join(can)} is left")
     if len({i[0] for i in ch}) == 1 and any(i[0] != ch[0][0] for i in can):
-        die("one remedy of each author: both chosen are from one while the other's is left")
+        errs.append("one remedy of each author: both chosen are from one while the other's is left")
     t = p.get("trial")
     if ch:
         miss = [k for k in TRIAL if not (isinstance(t, dict) and t.get(k))]
         if miss:
-            die(f"trial lacks {', '.join(miss)}")
-        if not re.search(r"\bvs\.?\s", flat(t["prediction"])):
-            die("trial.prediction: '<ours> vs <the strongest existing method>'")
-        if not re.match(r".{10,}\bvs\.?\s+\S", flat(t["contribution"])):
-            die("trial.contribution: '<what the remedies decide differently> vs <the closest existing method>'")
+            errs.append(f"trial lacks {', '.join(miss)}")
+        if isinstance(t, dict) and t.get("prediction") and not re.search(r"\bvs\.?\s", flat(t["prediction"])):
+            errs.append("trial.prediction: '<ours> vs <the strongest existing method>' (must contain 'vs')")
+        if isinstance(t, dict) and t.get("contribution") and not re.match(r".{10,}\bvs\.?\s+\S", flat(t["contribution"])):
+            errs.append("trial.contribution: '<what the remedies decide differently> vs <the closest existing method>' (must contain 'vs')")
         if len(p.get("decision") or []) < 2:
-            die("decision: at least two outcomes, each '<outcome> -> <what follows>'")
+            errs.append("decision: at least two outcomes, each '<outcome> -> <what follows>'")
+    if errs:
+        die("; ".join(errs))
     return p
 
 
@@ -272,11 +297,12 @@ def plan_line(d: Path) -> str:
 
 
 def said_by_call(f: Path) -> str:
-    """The last message in a call's own record: a Codex .jsonl or a Claude receipt."""
+    """The last message in a call's own record: a Codex .jsonl, Claude .json, or Gemini .json receipt."""
     out = ""
     if f.suffix == ".json":
         try:
-            return str(json.loads(f.read_text(errors="replace")).get("result") or "")
+            j = json.loads(f.read_text(errors="replace"))
+            return str(j.get("result") or j.get("response") or "")
         except (OSError, ValueError, AttributeError):
             return ""
     for ln in open(f, errors="replace") if f.is_file() else []:
@@ -292,13 +318,18 @@ def verify(d: Path) -> str:
     """Empty when the cycle's selection is the referee's own answer on the authors' own remedies, unchanged."""
     if not (d / "start.md").is_file():
         return f"{d} is no idea cycle"
-    for n, rec in (("claude", "json"), ("codex", "jsonl"), ("select", "jsonl")):
+    try:
+        who = json.loads((d / "authors.json").read_text())
+    except (OSError, ValueError) as e:
+        return f"{d}: missing or unreadable authors.json ({e})"
+    rec_ext = {"claude": "json", "codex": "jsonl", "gemini": "json"}
+    need = [(m, rec_ext[m]) for m in sorted(set(who.values())) if m in rec_ext] + [("select", "jsonl")]
+    for n, rec in need:
         if not (d / f"{n}.md").is_file() or flat(said_by_call(d / f"{n}.{rec}")) != flat((d / f"{n}.md").read_text(errors="replace")):
             return f"{d}/{n}.md is not what that call answered ({n}.{rec})"
     try:
-        who = json.loads((d / "authors.json").read_text())
-        if any((d / f"{s}.md").read_text() != sheet(d, s, who[s]) for s in "AB"):
-            return f"{d}: A.md / B.md are not the authors' remedies"
+        if any((d / f"{s}.md").read_text() != sheet(d, s, who[s]) for s in sorted(who)):
+            return f"{d}: author sheets do not match the authors' remedies"
         if not selection(d).get("chosen"):
             return f"{d}: nothing was selected"
         if not (d / "trial.md").is_file() or (d / "trial.md").read_text() != trial_text(d):
@@ -327,8 +358,9 @@ def brief(i: str, out: str, ops: str | None) -> int:
         die(f"{f} exists")
     ex = re.fullmatch(r"experiments/([^/]+)/calls/exec_p\d+\.PROMPT\.md", f.as_posix()) or die("the brief is experiments/<E>/calls/exec_pN.PROMPT.md")
     f.parent.mkdir(parents=True, exist_ok=True)
+    ep = Path("prompts/executor_probe.md") if Path("prompts/executor_probe.md").is_file() else Path("prompts/executor.md")
     f.write_text((d / "trial.md").read_text() + "\n## Operations\n" + (Path(ops).read_text() if ops else "(add: start from, paths, GPUs, site notes)\n")
-                 + "\n---\n" + Path("prompts/executor.md").read_text().replace("{E}", ex.group(1)))
+                 + "\n---\n" + ep.read_text().replace("{E}", ex.group(1)))
     print(f"{f} written; start it with ex")
     return 0
 

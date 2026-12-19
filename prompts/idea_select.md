@@ -13,13 +13,13 @@
    to the other's second. Fewer than two left: one.
 3. **Write the trial**, one call that scores on the goal's own final score: the strongest existing method, the chosen remedies, and the simplest control of each (one shared control when it serves both), on the same development units.
    Copy `margin`, `units`, `reserved` and `budget` from the evidence block; change one only where the records show it is wrong, and say so in that field. Take the smallest run whose paired standard error can show the useful margin; say what it can reach (the arithmetic), within the charter's
-   limits and stages of about 4 h. A cheap feasibility check (at most 1 GPU-hour) may come first, in `stop_if`. Never replace the final score by a proxy. Do not change a remedy; a gap in its text
+   limits and stages of about 4 h. A cheap feasibility check (at most 1 GPU-hour) may come first, in `stop_if` — `stop_if` must not already be met by recorded numbers (a known unmet deployment target stays separate, never a trial stop). Never replace the final score by a proxy. Do not change a remedy; a gap in its text
    that the builder needs goes into `arms` as the plainest reading.
 4. **Decide in advance** what each outcome leads to, the control winning and "too imprecise to tell" included.
 
 With `before.md` / `result.md` here it is the second round, at most one remedy per author: one that changes nothing the result contradicted is `unchanged`.
 
-End with one block (a script reads it; quote strings; every `trial` field is needed unless `chosen` is empty):
+End with one block (a script reads it; quote strings; every `trial` field is needed unless `chosen` is empty; `trial.prediction` and `trial.contribution` must each contain the word `vs`):
 ```selection
 excluded: [{id: A2, reason: "unchanged | repeat | infeasible", evidence: "..."}]
 same: [[A1, B2]]
