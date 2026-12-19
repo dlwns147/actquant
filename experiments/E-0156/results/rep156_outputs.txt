@@ -1,0 +1,57 @@
+DP579    math  n 480 cap 105 capped-and-looping 1 median onset tok 13659
+DP579    zebra n 480 cap 42 capped-and-looping 0 median onset tok nan
+STEP579  math  n 480 cap 171 capped-and-looping 2 median onset tok 11482
+STEP579  zebra n 480 cap 133 capped-and-looping 1 median onset tok 14144
+fp32     math  n 480 cap 99 capped-and-looping 5 median onset tok 11046
+fp32     zebra n 480 cap 31 capped-and-looping 2 median onset tok 12910
+P52DB77  math  n 480 cap 263 capped-and-looping 1 median onset tok 8811
+P52DB77  zebra n 480 cap 352 capped-and-looping 1 median onset tok 14433
+EQ8M47   math  n 480 cap 279 capped-and-looping 4 median onset tok 11123
+EQ8M47   zebra n 480 cap 367 capped-and-looping 0 median onset tok nan
+ASTEP7   math  n 480 cap 424 capped-and-looping 16 median onset tok 10007
+ASTEP7   zebra n 480 cap 479 capped-and-looping 11 median onset tok 14436
+APACE7   math  n 480 cap 422 capped-and-looping 11 median onset tok 12493
+APACE7   zebra n 480 cap 480 capped-and-looping 8 median onset tok 13598
+PACE48   math  n 480 cap 155 capped-and-looping 3 median onset tok 11170
+PACE48   zebra n 480 cap 79 capped-and-looping 4 median onset tok 11634
+GGA644   math  n 480 cap 94 capped-and-looping 1 median onset tok 9457
+GGA644   zebra n 480 cap 35 capped-and-looping 0 median onset tok nan
+DP644    math  n 480 cap 110 capped-and-looping 3 median onset tok 11444
+DP644    zebra n 480 cap 40 capped-and-looping 0 median onset tok nan
+
+## zebra|lgp-test-3x5-0 k 0
+  [0.02] 'ight = `Desert` smoothie.\n    7. `Eric` is in House 1.\n    8. `Short` height = `Watermelon` smoothie.\n    9. `Watermelon` smoothie = `Eric`.\n\n**2. Deduce the solution:**\n\n- **Clue 7:** `Eric` is in House 1.\n- **Clue 9:** `Eric` li'
+  [0.1] " `Watermelon` = `Short` from Clue 8).\n    House 2: `Average` (because `Desert` = `Average` from Clue 6, and House 2 is `Desert`).\n    House 3: `Very short` (remaining height).\n\n    Let's re-verify:\n    Clue 6: `Average` height $\\l"
+  [0.25] "nce `sep` is H3, `jan` must be H2 or H3? No wait, `Jan` is not in H1. H2 and H3 are candidates).\n    \n    Let's restart the mapping systematically.\n    \n    Grid:\n    House 1 | House 2 | House 3\n    \n    Names:\n    H1: `Eric` (Clu"
+  [0.5] ' Book is `Mystery` (since `Arnold`=`Mystery`).\n    Then H1 Book is `Science fiction` (remaining).\n    \n    Now for Birthdays:\n    H3 is `September`.\n    H1 is `Eric`.\n    H2 is `Peter`.\n    \n    Available birthdays: `april`, `jan`'
+  [0.98] "l`.\n    Check Clue 4: `Average` height = `Romance`. H2 fits.\n    Check Clue 5: `Mystery` = `September`. H3 fits.\n    Check Clue 2: `Arnold` = `Mystery`. Fits.\n    \n    What about `Eric`'s attributes?\n    H1 Name=`Eric`.\n    H1 Smo"
+## zebra|lgp-test-3x6-24 k 0
+  [0.02] " exact text)\n    *   Clue 1: Sci-Fi -> House 2\n    *   Clue 2: High School -> Victorian House\n    *   Clue 3: Daffodils -> House 2\n    *   Clue 4: Associate's Degree -> Ranch House\n    *   Clue 5: Tesla Model 3 -> Not House 3\n    "
+  [0.1] 'e 1: Style = Victorian.\n    *   Since Tesla -> Victorian, House 1 has Tesla.\n    *   Since Victorian -> Lilies (Clue 6), House 1 has Lilies.\n    *   Since Victorian -> High School (Clue 2), House 1 has High School.\n    *   Since V'
+  [0.25] 'ys Tesla is in Victorian. Since Tesla != House 3, Victorian != House 3.\n    So Victorian must be House 1 or House 2.\n    If Victorian is House 2, then House 2 has Lilies. But House 2 has Daffodils. Contradiction.\n    Therefore, Vi'
+  [0.5] " Victorian, Tesla, High School.\n      *   House 3: Arnold, Ranch, Associate.\n      *   House 2: Eric, Daffodils, Science Fiction.\n    \n    Let's check if House 1 can have Science Fiction. Clue 1 says Sci-Fi is House 2. So House 1 "
+  [0.98] '    H1 has Tesla.\n    H3 must have Ford (since H2 has Sci-Fi, not Romance/Ford).\n    Wait, H1 is Victorian. H3 is Ranch (Arnold).\n    H2 Style? If H1=Victorian, H3=Ranch, H2=Colonial.\n    H1 Education=High School.\n    H3 Education'
+## zebra|lgp-test-5x3-30 k 1
+  [0.02] 'c is in House 3.\n    *   House 3 Name: Eric.\n*   **Clue 8:** Desert smoothie is in House 3.\n    *   House 3 Smoothie: Desert.\n*   **Clue 6:** Biography is in House 2.\n    *   House 2 Book: Biography.\n*   **Clue 5:** Biography love'
+  [0.1] 'her House 1 or House 5.\n\n**5. Consolidating Fixed Information**\n\n*   **House 2**: Book=Biography, Smoothie=Cherry (from Clue 5 & 6). Name is not Eric (Eric is H3).\n*   **House 3**: Name=Eric, Smoothie=Desert (from Clue 7 & 8).\n   '
+  [0.25] 'Bob.\n        *   Remaining Names: Peter, Bob, Arnold.\n        *   We know H3 is Eric.\n        *   If Sci-Fi is H1.\n        *   Then H5 Name is Alice (because Fantasy is H4, left of Alice=H5).\n        *   So H5 Name=Alice.\n        '
+  [0.5] 'ys Mystery not in H3. So H3 Book must be Mystery, Romance, Sci-Fi? No, Sci-Fi is H5.\n            *   Books: Bio(H2), Fantasy(H4), Sci-Fi(H5). Remaining: Mystery, Romance.\n            *   H3 Name is Eric. H3 Smooth (Clue 9) cannot '
+  [0.98] 'ook)". It doesn\'t specify which house has Sci-Fi. It just says the house *with* Sci-Fi books has one house between it and the house with Eric.\n            *   So if Sci-Fi is H5, Eric (H3) and Sci-Fi (H5) have H4 between them.\n   '
+## mathtrain|algebra|1019 k 0
+  [0.02] 'd by the ratio $\\frac{1}{3}$.\n    *   Alternatively, use the concept of similar triangles or the ratio of distances.\n    *   Calculate the coordinates of $C$.\n\n4.  **Step-by-Step Execution:**\n\n    *   **Step 1: Find the vector $\\v'
+  [0.1] ')$. Length $AB = \\sqrt{12^2 + 6^2} = \\sqrt{144 + 36} = \\sqrt{180} = 6\\sqrt{5}$.\n        *   $BC = \\frac{1}{3} AB$.\n        *   The vector from $B$ to $C$ is in the same direction as $A$ to $B$.\n        *   Since $A, B, C$ are in a'
+  [0.25] 'nues past B to C. So the order is A-B-C.\n    *   Wait. If I have a line segment AB and extend it *through* B to C, then the order is A-B-C.\n    *   However, usually "extended through B" means we start at A, go to B, and keep going'
+  [0.5] 'sqrt{5}) = 2\\sqrt{5}$.\n    *   Unit vector in direction $A \\to B$: $\\frac{1}{6\\sqrt{5}} (12, 6) = (\\frac{2}{\\sqrt{5}}, \\frac{1}{\\sqrt{5}})$.\n    *   $C = B + \\frac{1}{3} (B-A) = (14, 4) + \\frac{1}{3} (12, 6) = (14+4, 4+2) = (18, 6'
+  [0.98] '\\frac{1}{3} AB$, and we are extending through B, then the vector $\\vec{BC}$ is in the same direction as $\\vec{AB}$?\n    *   Let\'s check: $BC = 1/3 AB$. Since $A, B, C$ are collinear, and $B$ is the "turning point" or "extension po'
+## mathtrain|counting_and_probability|502 k 1
+  [0.02] "which digits or which letters.\nIt usually means:\n1. A plate is a string of length 6.\n2. Each position can be a digit or a letter.\n3. The counts are fixed: 4 digits, 2 letters.\n4. Constraint: The 2 letters must be adjacent.\n\nLet's "
+  [0.1] 'e.g., 4 digits then 2 letters, or mixed).\nWait, "consists of 4 digits, 2 letters" could mean the set of characters is just types.\nHowever, usually, if the digits and letters were specific ones, it would list them (e.g., "consists '
+  [0.25] 'etters, combined with the number of choices for each position.\n   However, if the letters and digits are just "types", then the number of choices is 10 digits and 26 letters?\n   Let\'s re-read: "A license plate... consists of 4 dig'
+  [0.5] "might be a way of defining the structure.\n   But wait, if I have a plate, say 1234AB, that is 1 plate.\n   If I have 1234BA, that is another.\n   But maybe the question is simpler. Maybe it's asking for the number of valid patterns "
+  [0.98] ' letters A,B"), then it\'s about the count of digits and letters in general.\n    If the digits are from 0-9 and letters from A-Z, then the calculation is:\n    (Number of valid patterns) * (10^4) * (26^2).\n    If the problem implies'
+## mathtrain|number_theory|350 k 1
+  [0.02] ' the right side if needed, or just multiply by -1).\n    $-n \\equiv 72 \\pmod{101}$\n    $n \\equiv -72 \\pmod{101}$.\n\n    To find the positive integer in the range $0 \\le n < 101$, we can add multiples of 101 to -72 until it falls int'
+  [0.1] '00 \\equiv -1$, so $-1 \\cdot n \\equiv 72$. This implies $n \\equiv -72$.)\n    $n \\equiv -72 \\equiv 101 - 72 = 29$.\n    Check: $100 \\times 29 = 2900$.\n    $2900 \\pmod{101}$.\n    $2900 / 101 \\approx 28.7$.\n    $29 \\times 100 = 2900$.\n'
+  [0.25] "uiv 29 \\pmod{101}$.\n\n    Let's check the constraint $0 \\le n < 101$.\n    $n=29$ satisfies this.\n\n    Wait, did I make a mistake in the sign?\n    $100n \\equiv 72 \\pmod{101}$\n    $100 \\equiv -1$.\n    So $-n \\equiv 72 \\pmod{101}$.\n  "
+  [0.5] 'at $100x \\equiv 1 \\pmod{101}$.\n    $100 \\equiv -1$.\n    So $(-1)x \\equiv 1$.\n    $x \\equiv -1 \\equiv 100$.\n    So multiply both sides by 100:\n    $n \\equiv 72 \\times 100 \\pmod{101}$.\n    $n \\equiv 72 \\times (-1) \\pmod{101}$.\n    $'
+  [0.98] "    Multiply by -1: $-n \\equiv 72 \\pmod{101}$.\n    Add 101 to right side: $72 + 101 = 173$. No, $-n \\equiv 72 \\implies n \\equiv -72$.\n    $-72 \\pmod{101} = 29$.\n    So $n = 29$.\n\n    Wait, did I miss anything?\n    Let's check the "

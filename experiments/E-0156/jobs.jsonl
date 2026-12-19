@@ -196,3 +196,13 @@
 {"run_id": "E-0156-main-g7", "event": "end", "status": "done", "rc": 0, "by": "PI 12-19 08:5x: log smoke_g*/main_g* EXIT 0"}
 {"run_id": "E-0156-calib1", "event": "end", "status": "done", "rc": 0, "t": 1797628007, "by": "PI 12-19 08:5x correction: gs15 log ends EXIT 0; the earlier 'failed' line is wrong (missing rc read as failure)"}
 {"run_id": "E-0156-calib2", "event": "end", "status": "done", "rc": 0, "t": 1797630107, "by": "PI 12-19 08:5x correction: gs15 log ends EXIT 0; the earlier 'failed' line is wrong (missing rc read as failure)"}
+{"run_id": "E-0156-acc156p2_zebra_P52DB77_k01", "event": "end", "rc": 0, "t": 1797637592, "start": 1797635837, "gpu": 0, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}
+{"run_id": "E-0156-acc156p3_math_DP644_k23", "event": "end", "rc": 0, "t": 1797637770, "start": 1797636843, "gpu": 5, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}
+{"run_id": "E-0156-acc156p3_math_GGA644_k23", "event": "end", "rc": 0, "t": 1797637874, "start": 1797636983, "gpu": 6, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}
+{"run_id": "E-0156-acc156p3_zebra_PACE48_k23", "event": "end", "rc": 0, "t": 1797638091, "start": 1797636688, "gpu": 4, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}
+{"run_id": "E-0156-acc156p3_zebra_DP644_k23", "event": "end", "rc": 0, "t": 1797638320, "start": 1797637303, "gpu": 7, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}
+{"run_id": "E-0156-acc156p2_math_APACE7_k23", "event": "end", "rc": 0, "t": 1797638568, "start": 1797636938, "gpu": 1, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}
+{"run_id": "E-0156-acc156p2_zebra_APACE7_k23", "event": "end", "rc": 0, "t": 1797638750, "start": 1797636860, "gpu": 3, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}
+{"run_id": "E-0156-acc156p3_zebra_GGA644_k23", "event": "end", "rc": 0, "t": 1797638820, "start": 1797637830, "gpu": 5, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}
+{"run_id": "E-0156-acc156p2_math_APACE7_k01", "event": "end", "rc": 0, "t": 1797639289, "start": 1797637652, "gpu": 0, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}
+{"run_id": "E-0156-acc156p2_zebra_APACE7_k01", "event": "end", "rc": 0, "t": 1797639357, "start": 1797637468, "gpu": 2, "status": "done", "by": "PI 12-19 09:2x: copied from gs15 end line"}

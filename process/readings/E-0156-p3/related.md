@@ -1,0 +1,3 @@
+- E-0136 / E-0138 (other items): near 7 MB GGA+PW rule 24.2 vs Eq. 8 DP 40.4 %; P52DB7 46.67 %. 9.09 MB: Eq. 8 DP minus GGA+PW rule +3.7 +- 1.2 (MATH dev).
+- E-0128 p73: frozen 7 MB plans HX1017 55.8, HG7 53.4-53.5 (MATH dev).
+- E-0157 p1, E-0158 p1 (earlier/): scale-feedback drift in 5 heads; screened equal-byte plans exist, accuracy not run.
