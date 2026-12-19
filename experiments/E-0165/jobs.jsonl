@@ -1,0 +1,139 @@
+{"run_id": "E-0165-p2-grad-g0", "event": "submitted", "t": 1797660828, "gpu": 0, "traces": "0 8", "eta": "06:25"}
+{"run_id": "E-0165-p2-grad-g1", "event": "submitted", "t": 1797660828, "gpu": 1, "traces": "1 9", "eta": "06:25"}
+{"run_id": "E-0165-p2-grad-g2", "event": "submitted", "t": 1797660828, "gpu": 2, "traces": "2 10", "eta": "06:25"}
+{"run_id": "E-0165-p2-grad-g3", "event": "submitted", "t": 1797660828, "gpu": 3, "traces": "3 11", "eta": "06:25"}
+{"run_id": "E-0165-p2-grad-g4", "event": "submitted", "t": 1797660828, "gpu": 4, "traces": "4", "eta": "06:25"}
+{"run_id": "E-0165-p2-grad-g5", "event": "submitted", "t": 1797660828, "gpu": 5, "traces": "5", "eta": "06:25"}
+{"run_id": "E-0165-p2-grad-g6", "event": "submitted", "t": 1797660829, "gpu": 6, "traces": "6", "eta": "06:25"}
+{"run_id": "E-0165-p2-grad-g7", "event": "submitted", "t": 1797660829, "gpu": 7, "traces": "7", "eta": "06:25"}
+{"run_id": "E-0165-p2-grad-s7", "event": "end", "rc": 0, "t": 1797660962, "gpu": 7}
+{"run_id": "E-0165-p2-grad-s0", "event": "end", "rc": 0, "t": 1797660964, "gpu": 0}
+{"run_id": "E-0165-p2-grad-s4", "event": "end", "rc": 0, "t": 1797660964, "gpu": 4}
+{"run_id": "E-0165-p2-grad-s2", "event": "end", "rc": 0, "t": 1797660965, "gpu": 2}
+{"run_id": "E-0165-p2-grad-s6", "event": "end", "rc": 0, "t": 1797660965, "gpu": 6}
+{"run_id": "E-0165-p2-grad-s5", "event": "end", "rc": 0, "t": 1797660969, "gpu": 5}
+{"run_id": "E-0165-p2-grad-s3", "event": "end", "rc": 0, "t": 1797660970, "gpu": 3}
+{"run_id": "E-0165-p2-grad-s1", "event": "end", "rc": 0, "t": 1797660970, "gpu": 1}
+{"run_id": "E-0165-p2-cap-smoke", "event": "submitted", "t": 1797661054, "gpu": 4, "eta": "06:42"}
+{"run_id": "E-0165-p2-grad-s8", "event": "end", "rc": 0, "t": 1797661091, "gpu": 0}
+{"run_id": "E-0165-p2-grad-s10", "event": "end", "rc": 0, "t": 1797661096, "gpu": 2}
+{"run_id": "E-0165-p2-grad-s9", "event": "end", "rc": 0, "t": 1797661096, "gpu": 1}
+{"run_id": "E-0165-p2-grad-s11", "event": "end", "rc": 0, "t": 1797661101, "gpu": 3}
+{"run_id": "E-0165-p2-cap-t0", "event": "end", "rc": 1, "t": 1797661131, "gpu": 4}
+{"run_id": "E-0165-p2-cap-smoke", "event": "submitted", "t": 1797661179, "gpu": 4, "eta": "06:44"}
+{"run_id": "E-0165-p2-cap-t0", "event": "end", "rc": 0, "t": 1797661320, "gpu": 4}
+{"run_id": "E-0165-p2-cap-g0", "event": "submitted", "t": 1797661353, "gpu": 0, "traces": "1 8", "eta": "06:34"}
+{"run_id": "E-0165-p2-cap-g1", "event": "submitted", "t": 1797661354, "gpu": 1, "traces": "2 9", "eta": "06:34"}
+{"run_id": "E-0165-p2-cap-g2", "event": "submitted", "t": 1797661354, "gpu": 2, "traces": "3 10", "eta": "06:34"}
+{"run_id": "E-0165-p2-cap-g3", "event": "submitted", "t": 1797661354, "gpu": 3, "traces": "4 11", "eta": "06:34"}
+{"run_id": "E-0165-p2-cap-g5", "event": "submitted", "t": 1797661354, "gpu": 5, "traces": "5", "eta": "06:34"}
+{"run_id": "E-0165-p2-cap-g6", "event": "submitted", "t": 1797661354, "gpu": 6, "traces": "6", "eta": "06:34"}
+{"run_id": "E-0165-p2-cap-g7", "event": "submitted", "t": 1797661354, "gpu": 7, "traces": "7", "eta": "06:34"}
+{"run_id": "E-0165-p2-cap-smoke", "event": "submitted", "t": 1797661419, "gpu": 4, "eta": "06:48"}
+{"run_id": "E-0165-p2-cap-t0", "event": "end", "rc": 0, "t": 1797661591, "gpu": 4}
+{"run_id": "E-0165-p2-cap-g0", "event": "submitted", "t": 1797661594, "gpu": 0, "traces": "1 8", "eta": "06:38"}
+{"run_id": "E-0165-p2-cap-g1", "event": "submitted", "t": 1797661594, "gpu": 1, "traces": "2 9", "eta": "06:38"}
+{"run_id": "E-0165-p2-cap-g2", "event": "submitted", "t": 1797661594, "gpu": 2, "traces": "3 10", "eta": "06:38"}
+{"run_id": "E-0165-p2-cap-g3", "event": "submitted", "t": 1797661594, "gpu": 3, "traces": "4 11", "eta": "06:38"}
+{"run_id": "E-0165-p2-cap-g5", "event": "submitted", "t": 1797661594, "gpu": 5, "traces": "5", "eta": "06:38"}
+{"run_id": "E-0165-p2-cap-g6", "event": "submitted", "t": 1797661594, "gpu": 6, "traces": "6", "eta": "06:38"}
+{"run_id": "E-0165-p2-cap-g7", "event": "submitted", "t": 1797661594, "gpu": 7, "traces": "7", "eta": "06:38"}
+{"run_id": "E-0165-p2-cap-t1", "event": "end", "rc": 0, "t": 1797661752, "gpu": 0}
+{"run_id": "E-0165-p2-cap-t2", "event": "end", "rc": 0, "t": 1797661754, "gpu": 1}
+{"run_id": "E-0165-p2-cap-t6", "event": "end", "rc": 0, "t": 1797661755, "gpu": 6}
+{"run_id": "E-0165-p2-cap-t4", "event": "end", "rc": 0, "t": 1797661756, "gpu": 3}
+{"run_id": "E-0165-p2-cap-t5", "event": "end", "rc": 0, "t": 1797661756, "gpu": 5}
+{"run_id": "E-0165-p2-cap-t3", "event": "end", "rc": 0, "t": 1797661757, "gpu": 2}
+{"run_id": "E-0165-p2-cap-t7", "event": "end", "rc": 0, "t": 1797661758, "gpu": 7}
+{"run_id": "E-0165-p2-cap-t8", "event": "end", "rc": 0, "t": 1797661906, "gpu": 0}
+{"run_id": "E-0165-p2-cap-t11", "event": "end", "rc": 0, "t": 1797661908, "gpu": 3}
+{"run_id": "E-0165-p2-cap-t9", "event": "end", "rc": 0, "t": 1797661909, "gpu": 1}
+{"run_id": "E-0165-p2-cap-t10", "event": "end", "rc": 0, "t": 1797661910, "gpu": 2}
+{"run_id": "E-0165-p2-rep-g0", "event": "submitted", "t": 1797661949, "gpu": 0, "layers": "0,8,16", "eta": "06:42"}
+{"run_id": "E-0165-p2-rep-g1", "event": "submitted", "t": 1797661950, "gpu": 1, "layers": "1,9,17", "eta": "06:42"}
+{"run_id": "E-0165-p2-rep-g2", "event": "submitted", "t": 1797661950, "gpu": 2, "layers": "2,10,18", "eta": "06:42"}
+{"run_id": "E-0165-p2-rep-g3", "event": "submitted", "t": 1797661950, "gpu": 3, "layers": "3,11,19", "eta": "06:42"}
+{"run_id": "E-0165-p2-rep-g4", "event": "submitted", "t": 1797661950, "gpu": 4, "layers": "4,12,20", "eta": "06:42"}
+{"run_id": "E-0165-p2-rep-g5", "event": "submitted", "t": 1797661950, "gpu": 5, "layers": "5,13,21", "eta": "06:42"}
+{"run_id": "E-0165-p2-rep-g6", "event": "submitted", "t": 1797661950, "gpu": 6, "layers": "6,14,22", "eta": "06:42"}
+{"run_id": "E-0165-p2-rep-g7", "event": "submitted", "t": 1797661950, "gpu": 7, "layers": "7,15,23", "eta": "06:42"}
+{"run_id": "E-0165-p2-rep-g0", "event": "end", "rc": 1, "t": 1797662010, "gpu": 0, "layers": "0,8,16"}
+{"run_id": "E-0165-p2-rep-g4", "event": "end", "rc": 1, "t": 1797662013, "gpu": 4, "layers": "4,12,20"}
+{"run_id": "E-0165-p2-rep-g6", "event": "end", "rc": 1, "t": 1797662013, "gpu": 6, "layers": "6,14,22"}
+{"run_id": "E-0165-p2-rep-g1", "event": "end", "rc": 1, "t": 1797662013, "gpu": 1, "layers": "1,9,17"}
+{"run_id": "E-0165-p2-rep-g2", "event": "end", "rc": 1, "t": 1797662014, "gpu": 2, "layers": "2,10,18"}
+{"run_id": "E-0165-p2-rep-g5", "event": "end", "rc": 1, "t": 1797662015, "gpu": 5, "layers": "5,13,21"}
+{"run_id": "E-0165-p2-rep-g7", "event": "end", "rc": 1, "t": 1797662015, "gpu": 7, "layers": "7,15,23"}
+{"run_id": "E-0165-p2-rep-g3", "event": "end", "rc": 1, "t": 1797662015, "gpu": 3, "layers": "3,11,19"}
+{"run_id": "E-0165-p2-rep-g0", "event": "submitted", "t": 1797662089, "gpu": 0, "layers": "0,8,16", "eta": "06:44"}
+{"run_id": "E-0165-p2-rep-g1", "event": "submitted", "t": 1797662089, "gpu": 1, "layers": "1,9,17", "eta": "06:44"}
+{"run_id": "E-0165-p2-rep-g2", "event": "submitted", "t": 1797662089, "gpu": 2, "layers": "2,10,18", "eta": "06:44"}
+{"run_id": "E-0165-p2-rep-g3", "event": "submitted", "t": 1797662089, "gpu": 3, "layers": "3,11,19", "eta": "06:44"}
+{"run_id": "E-0165-p2-rep-g4", "event": "submitted", "t": 1797662090, "gpu": 4, "layers": "4,12,20", "eta": "06:44"}
+{"run_id": "E-0165-p2-rep-g5", "event": "submitted", "t": 1797662090, "gpu": 5, "layers": "5,13,21", "eta": "06:44"}
+{"run_id": "E-0165-p2-rep-g6", "event": "submitted", "t": 1797662090, "gpu": 6, "layers": "6,14,22", "eta": "06:44"}
+{"run_id": "E-0165-p2-rep-g7", "event": "submitted", "t": 1797662090, "gpu": 7, "layers": "7,15,23", "eta": "06:44"}
+{"run_id": "E-0165-p2-rep-g1", "event": "end", "rc": 0, "t": 1797662355, "gpu": 1, "layers": "1,9,17"}
+{"run_id": "E-0165-p2-rep-g2", "event": "end", "rc": 0, "t": 1797662355, "gpu": 2, "layers": "2,10,18"}
+{"run_id": "E-0165-p2-rep-g5", "event": "end", "rc": 0, "t": 1797662359, "gpu": 5, "layers": "5,13,21"}
+{"run_id": "E-0165-p2-rep-g6", "event": "end", "rc": 0, "t": 1797662359, "gpu": 6, "layers": "6,14,22"}
+{"run_id": "E-0165-p2-rep-g7", "event": "end", "rc": 0, "t": 1797662360, "gpu": 7, "layers": "7,15,23"}
+{"run_id": "E-0165-p2-rep-g4", "event": "end", "rc": 0, "t": 1797662360, "gpu": 4, "layers": "4,12,20"}
+{"run_id": "E-0165-p2-rep-g3", "event": "end", "rc": 0, "t": 1797662363, "gpu": 3, "layers": "3,11,19"}
+{"run_id": "E-0165-p2-rep-g0", "event": "end", "rc": 0, "t": 1797662364, "gpu": 0, "layers": "0,8,16"}
+{"run_id": "E-0165-p2-wp-w0", "event": "submitted", "t": 1797662479, "gpu": 0, "cells": "F32 HX1017 M10_19_12", "eta": "06:53"}
+{"run_id": "E-0165-p2-wp-w0", "event": "end", "rc": 1, "t": 1797662479}
+{"run_id": "E-0165-p2-wp-w1", "event": "submitted", "t": 1797662479, "gpu": 1, "cells": "M10_4_12 M10_2_12 M10_14_12", "eta": "06:53"}
+{"run_id": "E-0165-p2-wp-w1", "event": "end", "rc": 1, "t": 1797662479}
+{"run_id": "E-0165-p2-wp-w2", "event": "submitted", "t": 1797662479, "gpu": 2, "cells": "M10_5_12 M10_7_12 M10_17_12", "eta": "06:53"}
+{"run_id": "E-0165-p2-wp-w2", "event": "end", "rc": 1, "t": 1797662479}
+{"run_id": "E-0165-p2-wp-w3", "event": "submitted", "t": 1797662479, "gpu": 3, "cells": "M10_31_12 M19_0_14 M19_8_14", "eta": "06:53"}
+{"run_id": "E-0165-p2-wp-w3", "event": "end", "rc": 1, "t": 1797662479}
+{"run_id": "E-0165-p2-wp-w4", "event": "submitted", "t": 1797662479, "gpu": 4, "cells": "M19_9_14 M19_19_14 M19_31_14", "eta": "06:53"}
+{"run_id": "E-0165-p2-wp-w4", "event": "end", "rc": 1, "t": 1797662479}
+{"run_id": "E-0165-p2-wp-w5", "event": "submitted", "t": 1797662479, "gpu": 5, "cells": "M22_12_16 M22_2_16 M22_3_16", "eta": "06:53"}
+{"run_id": "E-0165-p2-wp-w5", "event": "end", "rc": 1, "t": 1797662479}
+{"run_id": "E-0165-p2-wp-w6", "event": "submitted", "t": 1797662479, "gpu": 6, "cells": "CH17_16_27 BCh_21_29_3", "eta": "06:53"}
+{"run_id": "E-0165-p2-wp-w6", "event": "end", "rc": 1, "t": 1797662479}
+{"run_id": "E-0165-p2-wp-w0", "event": "submitted", "t": 1797662556, "gpu": 0, "cells": "F32 HX1017 M10_19_12", "eta": "06:54"}
+{"run_id": "E-0165-p2-wp-w1", "event": "submitted", "t": 1797662557, "gpu": 1, "cells": "M10_4_12 M10_2_12 M10_14_12", "eta": "06:54"}
+{"run_id": "E-0165-p2-wp-w2", "event": "submitted", "t": 1797662557, "gpu": 2, "cells": "M10_5_12 M10_7_12 M10_17_12", "eta": "06:54"}
+{"run_id": "E-0165-p2-wp-w3", "event": "submitted", "t": 1797662557, "gpu": 3, "cells": "M10_31_12 M19_0_14 M19_8_14", "eta": "06:54"}
+{"run_id": "E-0165-p2-wp-w4", "event": "submitted", "t": 1797662557, "gpu": 4, "cells": "M19_9_14 M19_19_14 M19_31_14", "eta": "06:54"}
+{"run_id": "E-0165-p2-wp-w5", "event": "submitted", "t": 1797662557, "gpu": 5, "cells": "M22_12_16 M22_2_16 M22_3_16", "eta": "06:54"}
+{"run_id": "E-0165-p2-wp-w6", "event": "submitted", "t": 1797662557, "gpu": 6, "cells": "CH17_16_27 BCh_21_29_3", "eta": "06:54"}
+{"run_id": "E-0165-p2-wp-w0", "event": "end", "rc": 143, "t": 1797662792, "note": "killed by exact PID: no matched teacher for the 12-trace batch (F32 vs 24-batch teacher 1e-5, not 0); relaunched after a 12-trace teacher dump"}
+{"run_id": "E-0165-p2-wp-w1", "event": "end", "rc": 143, "t": 1797662792, "note": "killed by exact PID: no matched teacher for the 12-trace batch (F32 vs 24-batch teacher 1e-5, not 0); relaunched after a 12-trace teacher dump"}
+{"run_id": "E-0165-p2-wp-w2", "event": "end", "rc": 143, "t": 1797662792, "note": "killed by exact PID: no matched teacher for the 12-trace batch (F32 vs 24-batch teacher 1e-5, not 0); relaunched after a 12-trace teacher dump"}
+{"run_id": "E-0165-p2-wp-w3", "event": "end", "rc": 143, "t": 1797662792, "note": "killed by exact PID: no matched teacher for the 12-trace batch (F32 vs 24-batch teacher 1e-5, not 0); relaunched after a 12-trace teacher dump"}
+{"run_id": "E-0165-p2-wp-w4", "event": "end", "rc": 143, "t": 1797662792, "note": "killed by exact PID: no matched teacher for the 12-trace batch (F32 vs 24-batch teacher 1e-5, not 0); relaunched after a 12-trace teacher dump"}
+{"run_id": "E-0165-p2-wp-w5", "event": "end", "rc": 143, "t": 1797662792, "note": "killed by exact PID: no matched teacher for the 12-trace batch (F32 vs 24-batch teacher 1e-5, not 0); relaunched after a 12-trace teacher dump"}
+{"run_id": "E-0165-p2-wp-w6", "event": "end", "rc": 143, "t": 1797662792, "note": "killed by exact PID: no matched teacher for the 12-trace batch (F32 vs 24-batch teacher 1e-5, not 0); relaunched after a 12-trace teacher dump"}
+{"run_id": "E-0165-p2-teacher12", "event": "submitted", "t": 1797662801, "gpu": 0, "eta": "06:52"}
+{"run_id": "E-0165-p2-teacher12", "event": "end", "rc": 0, "t": 1797662980}
+{"run_id": "E-0165-p2-wp-w0", "event": "submitted", "t": 1797663035, "gpu": 0, "cells": "F32 HX1017 M10_19_12", "eta": "07:02"}
+{"run_id": "E-0165-p2-wp-w1", "event": "submitted", "t": 1797663035, "gpu": 1, "cells": "M10_4_12 M10_2_12 M10_14_12", "eta": "07:02"}
+{"run_id": "E-0165-p2-wp-w2", "event": "submitted", "t": 1797663035, "gpu": 2, "cells": "M10_5_12 M10_7_12 M10_17_12", "eta": "07:02"}
+{"run_id": "E-0165-p2-wp-w3", "event": "submitted", "t": 1797663036, "gpu": 3, "cells": "M10_31_12 M19_0_14 M19_8_14", "eta": "07:02"}
+{"run_id": "E-0165-p2-wp-w4", "event": "submitted", "t": 1797663036, "gpu": 4, "cells": "M19_9_14 M19_19_14 M19_31_14", "eta": "07:02"}
+{"run_id": "E-0165-p2-wp-w5", "event": "submitted", "t": 1797663036, "gpu": 5, "cells": "M22_12_16 M22_2_16 M22_3_16", "eta": "07:02"}
+{"run_id": "E-0165-p2-wp-w6", "event": "submitted", "t": 1797663036, "gpu": 6, "cells": "CH17_16_27 BCh_21_29_3", "eta": "07:02"}
+{"run_id": "E-0165-p2-wp-w6", "event": "end", "rc": 0, "t": 1797663337}
+{"run_id": "E-0165-p2-wp-w0", "event": "end", "rc": 0, "t": 1797663437}
+{"run_id": "E-0165-p2-wp-w4", "event": "end", "rc": 0, "t": 1797663442}
+{"run_id": "E-0165-p2-wp-w1", "event": "end", "rc": 0, "t": 1797663443}
+{"run_id": "E-0165-p2-wp-w3", "event": "end", "rc": 0, "t": 1797663443}
+{"run_id": "E-0165-p2-wp-w2", "event": "end", "rc": 0, "t": 1797663443}
+{"run_id": "E-0165-p2-wp-w5", "event": "end", "rc": 0, "t": 1797663443}
+{"run_id": "E-0165-p2-wpd-w0", "event": "submitted", "t": 1797663508, "gpu": 0, "cells": "F32 DB7 M22_31_16", "eta": "07:10"}
+{"run_id": "E-0165-p2-wpd-w1", "event": "submitted", "t": 1797663508, "gpu": 1, "cells": "M5_8_2 M22_9_16 M19_0_14", "eta": "07:10"}
+{"run_id": "E-0165-p2-wpd-w2", "event": "submitted", "t": 1797663508, "gpu": 2, "cells": "M18_23_3 M18_23_2 M18_30_3", "eta": "07:10"}
+{"run_id": "E-0165-p2-wpd-w3", "event": "submitted", "t": 1797663509, "gpu": 3, "cells": "M22_31_0 M5_8_0 M5_17_0", "eta": "07:10"}
+{"run_id": "E-0165-p2-wpd-w4", "event": "submitted", "t": 1797663509, "gpu": 4, "cells": "M4_21_28 M19_8_14 M19_19_14", "eta": "07:10"}
+{"run_id": "E-0165-p2-wpd-w5", "event": "submitted", "t": 1797663509, "gpu": 5, "cells": "M19_31_14 CH21_1_3", "eta": "07:10"}
+{"run_id": "E-0165-p2-wpd-w5", "event": "end", "rc": 0, "t": 1797663809}
+{"run_id": "E-0165-p2-wpd-w0", "event": "end", "rc": 0, "t": 1797663906}
+{"run_id": "E-0165-p2-wpd-w3", "event": "end", "rc": 0, "t": 1797663912}
+{"run_id": "E-0165-p2-wpd-w4", "event": "end", "rc": 0, "t": 1797663912}
+{"run_id": "E-0165-p2-wpd-w1", "event": "end", "rc": 0, "t": 1797663913}
+{"run_id": "E-0165-p2-wpd-w2", "event": "end", "rc": 0, "t": 1797663914}

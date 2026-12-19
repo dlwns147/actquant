@@ -1,0 +1,16 @@
+DB7=/SSD/actquant_rloop/E-0128/p52/conv/plan_DB7.pt=6997856
+M22_31_16=/SSD/actquant_rloop/E-0165/plans_db7/plan_M22_31_16.pt=6997856
+M5_8_2=/SSD/actquant_rloop/E-0165/plans_db7/plan_M5_8_2.pt=6997856
+M22_9_16=/SSD/actquant_rloop/E-0165/plans_db7/plan_M22_9_16.pt=6997856
+M19_0_14=/SSD/actquant_rloop/E-0165/plans_db7/plan_M19_0_14.pt=6997856
+M18_23_3=/SSD/actquant_rloop/E-0165/plans_db7/plan_M18_23_3.pt=6997856
+M18_23_2=/SSD/actquant_rloop/E-0165/plans_db7/plan_M18_23_2.pt=6997856
+M18_30_3=/SSD/actquant_rloop/E-0165/plans_db7/plan_M18_30_3.pt=6997856
+M22_31_0=/SSD/actquant_rloop/E-0165/plans_db7/plan_M22_31_0.pt=6997856
+M5_8_0=/SSD/actquant_rloop/E-0165/plans_db7/plan_M5_8_0.pt=6997856
+M5_17_0=/SSD/actquant_rloop/E-0165/plans_db7/plan_M5_17_0.pt=6997856
+M4_21_28=/SSD/actquant_rloop/E-0165/plans_db7/plan_M4_21_28.pt=6997856
+M19_8_14=/SSD/actquant_rloop/E-0165/plans_db7/plan_M19_8_14.pt=6997856
+M19_19_14=/SSD/actquant_rloop/E-0165/plans_db7/plan_M19_19_14.pt=6997856
+M19_31_14=/SSD/actquant_rloop/E-0165/plans_db7/plan_M19_31_14.pt=6997856
+CH21_1_3=/SSD/actquant_rloop/E-0165/plans_db7/plan_CH21_1_3.pt=6997856
