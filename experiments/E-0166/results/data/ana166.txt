@@ -1,0 +1,149 @@
+layers present [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] cells 505
+sampled heads complete 96 feedback 5
+
+== step 3: drop of ln per added bit (median over sampled heads; 95% trace-bootstrap interval; spread = quartiles across heads); first power 0.69, squared 1.39
+cp 4096 (a) state err2/ref2 full   2->3   0.39 [ 0.36, 0.47] iqr  0.13.. 0.69  3->4   0.44 [ 0.38, 0.56] iqr  0.09.. 0.84  4->6   0.42 [ 0.36, 0.48] iqr  0.15.. 0.86  6->8   0.17 [ 0.12, 0.24] iqr  0.01.. 0.64
+cp 4096 (b) tan2 full              2->3   0.62 [ 0.59, 0.68] iqr  0.28.. 0.81  3->4   0.61 [ 0.55, 0.69] iqr  0.19.. 0.95  4->6   0.46 [ 0.41, 0.55] iqr  0.16.. 0.88  6->8   0.18 [ 0.13, 0.25] iqr  0.01.. 0.66
+cp 4096 (c) read err full          2->3   0.71 [ 0.64, 0.76] iqr  0.38.. 0.97  3->4   0.50 [ 0.48, 0.56] iqr  0.21.. 0.84  4->6   0.49 [ 0.46, 0.50] iqr  0.21.. 0.78  6->8   0.37 [ 0.32, 0.43] iqr  0.02.. 0.76
+cp 4096 (d) state, queue alone     2->3   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00  3->4   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00  4->6   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00  6->8   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00
+cp 4096 (d) tan2, queue alone      2->3   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00  3->4   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00  4->6   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00  6->8   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00
+cp 4096 (d) read, queue alone      2->3   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00  3->4   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00  4->6   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00  6->8   0.00 [ 0.00, 0.00] iqr  0.00.. 0.00
+cp 4096 own rounding state (full - queue-only) 2->3   0.84 [ 0.77, 0.86] iqr  0.37.. 1.02  3->4   1.21 [ 1.14, 1.28] iqr  0.54.. 1.57  4->6   1.37 [ 1.31, 1.40] iqr  0.92.. 1.45  6->8   1.39 [ 1.38, 1.39] iqr  1.29.. 1.41
+cp 4096 own rounding read          2->3   0.97 [ 0.92, 1.01] iqr  0.63.. 1.25  3->4   1.02 [ 0.97, 1.07] iqr  0.45.. 1.41  4->6   1.23 [ 1.21, 1.27] iqr  0.65.. 1.42  6->8   1.35 [ 1.33, 1.36] iqr  1.07.. 1.40
+
+-- same, other checkpoints (full a, b, c and own)
+cp 1024 a                          2->3   0.43 [ 0.39, 0.50] iqr  0.19.. 0.76  3->4   0.52 [ 0.45, 0.62] iqr  0.14.. 0.90  4->6   0.57 [ 0.53, 0.60] iqr  0.12.. 0.86  6->8   0.23 [ 0.17, 0.28] iqr  0.01.. 0.71
+cp 1024 b                          2->3   0.63 [ 0.59, 0.71] iqr  0.35.. 0.84  3->4   0.66 [ 0.62, 0.74] iqr  0.29.. 0.97  4->6   0.59 [ 0.55, 0.64] iqr  0.12.. 0.88  6->8   0.23 [ 0.18, 0.29] iqr  0.01.. 0.75
+cp 1024 c                          2->3   0.80 [ 0.75, 0.83] iqr  0.45.. 1.02  3->4   0.67 [ 0.62, 0.72] iqr  0.34.. 0.92  4->6   0.66 [ 0.64, 0.69] iqr  0.20.. 0.85  6->8   0.33 [ 0.30, 0.37] iqr  0.01.. 0.86
+cp 1024 aown                       2->3   0.88 [ 0.83, 0.93] iqr  0.40.. 1.08  3->4   1.32 [ 1.24, 1.37] iqr  0.54.. 1.59  4->6   1.39 [ 1.35, 1.41] iqr  0.90.. 1.46  6->8   1.39 [ 1.37, 1.39] iqr  1.20.. 1.41
+cp 1024 cown                       2->3   1.01 [ 0.96, 1.02] iqr  0.76.. 1.19  3->4   1.08 [ 0.99, 1.12] iqr  0.65.. 1.46  4->6   1.27 [ 1.24, 1.29] iqr  0.83.. 1.41  6->8   1.36 [ 1.33, 1.37] iqr  1.20.. 1.40
+cp 2048 a                          2->3   0.42 [ 0.35, 0.48] iqr  0.14.. 0.70  3->4   0.46 [ 0.40, 0.57] iqr  0.13.. 0.83  4->6   0.47 [ 0.42, 0.53] iqr  0.11.. 0.82  6->8   0.23 [ 0.17, 0.26] iqr  0.01.. 0.67
+cp 2048 b                          2->3   0.63 [ 0.56, 0.67] iqr  0.32.. 0.81  3->4   0.62 [ 0.58, 0.70] iqr  0.23.. 0.95  4->6   0.53 [ 0.49, 0.59] iqr  0.11.. 0.89  6->8   0.23 [ 0.18, 0.27] iqr  0.01.. 0.73
+cp 2048 c                          2->3   0.72 [ 0.67, 0.78] iqr  0.40.. 0.99  3->4   0.60 [ 0.50, 0.64] iqr  0.23.. 0.87  4->6   0.50 [ 0.49, 0.55] iqr  0.17.. 0.84  6->8   0.36 [ 0.31, 0.42] iqr  0.02.. 0.78
+cp 2048 aown                       2->3   0.81 [ 0.75, 0.87] iqr  0.35.. 1.06  3->4   1.23 [ 1.15, 1.30] iqr  0.50.. 1.59  4->6   1.37 [ 1.34, 1.40] iqr  0.91.. 1.47  6->8   1.39 [ 1.38, 1.39] iqr  1.29.. 1.41
+cp 2048 cown                       2->3   0.96 [ 0.92, 1.02] iqr  0.67.. 1.23  3->4   1.01 [ 0.95, 1.05] iqr  0.50.. 1.46  4->6   1.27 [ 1.22, 1.29] iqr  0.76.. 1.41  6->8   1.36 [ 1.33, 1.36] iqr  1.18.. 1.40
+cp 8192 a                          2->3   0.42 [ 0.35, 0.47] iqr  0.10.. 0.71  3->4   0.47 [ 0.35, 0.56] iqr  0.07.. 0.89  4->6   0.40 [ 0.35, 0.46] iqr  0.14.. 0.80  6->8   0.13 [ 0.08, 0.19] iqr  0.02.. 0.59
+cp 8192 b                          2->3   0.56 [ 0.53, 0.65] iqr  0.25.. 0.81  3->4   0.62 [ 0.55, 0.70] iqr  0.12.. 0.98  4->6   0.50 [ 0.40, 0.54] iqr  0.15.. 0.84  6->8   0.14 [ 0.09, 0.22] iqr  0.02.. 0.61
+cp 8192 c                          2->3   0.66 [ 0.62, 0.72] iqr  0.36.. 0.97  3->4   0.49 [ 0.46, 0.54] iqr  0.15.. 0.87  4->6   0.44 [ 0.42, 0.46] iqr  0.21.. 0.77  6->8   0.30 [ 0.25, 0.34] iqr  0.02.. 0.69
+cp 8192 aown                       2->3   0.88 [ 0.80, 0.90] iqr  0.36.. 1.01  3->4   1.29 [ 1.20, 1.34] iqr  0.48.. 1.56  4->6   1.38 [ 1.32, 1.41] iqr  0.82.. 1.46  6->8   1.38 [ 1.37, 1.39] iqr  1.29.. 1.41
+cp 8192 cown                       2->3   0.96 [ 0.91, 0.99] iqr  0.58.. 1.23  3->4   1.03 [ 0.97, 1.08] iqr  0.43.. 1.39  4->6   1.24 [ 1.20, 1.28] iqr  0.53.. 1.42  6->8   1.36 [ 1.34, 1.37] iqr  1.11.. 1.40
+cp 16384 a                         2->3   0.42 [ 0.34, 0.46] iqr  0.11.. 0.67  3->4   0.47 [ 0.36, 0.53] iqr  0.09.. 0.89  4->6   0.41 [ 0.34, 0.49] iqr  0.12.. 0.77  6->8   0.12 [ 0.08, 0.17] iqr  0.01.. 0.55
+cp 16384 b                         2->3   0.56 [ 0.53, 0.65] iqr  0.23.. 0.80  3->4   0.58 [ 0.51, 0.70] iqr  0.17.. 0.97  4->6   0.53 [ 0.42, 0.59] iqr  0.12.. 0.83  6->8   0.14 [ 0.09, 0.19] iqr  0.01.. 0.59
+cp 16384 c                         2->3   0.62 [ 0.58, 0.68] iqr  0.30.. 0.99  3->4   0.49 [ 0.45, 0.53] iqr  0.10.. 0.90  4->6   0.38 [ 0.37, 0.42] iqr  0.16.. 0.79  6->8   0.27 [ 0.23, 0.33] iqr  0.02.. 0.62
+cp 16384 aown                      2->3   0.81 [ 0.74, 0.88] iqr  0.35.. 1.01  3->4   1.22 [ 1.13, 1.32] iqr  0.41.. 1.55  4->6   1.37 [ 1.32, 1.40] iqr  0.69.. 1.46  6->8   1.39 [ 1.37, 1.39] iqr  1.23.. 1.41
+cp 16384 cown                      2->3   0.97 [ 0.93, 1.01] iqr  0.53.. 1.24  3->4   1.05 [ 0.98, 1.08] iqr  0.40.. 1.42  4->6   1.25 [ 1.21, 1.28] iqr  0.57.. 1.41  6->8   1.34 [ 1.33, 1.36] iqr  1.11.. 1.40
+
+-- stratified (rule added after seeing that heads are bimodal): per band keep heads whose full state error at the lower width is < 0.3 (unsaturated) and whose own-rounding error at the higher width exceeds 3x the queue-alone error (own-dominated); cp 4096, trace-mean values
+  2->3: n=27  a  0.76 [ 0.71, 0.80]  b  0.77 [ 0.73, 0.84]  c  1.05 [ 1.00, 1.10]  aown  0.95 [ 0.89, 1.00]  cown  1.15 [ 1.13, 1.22]
+  3->4: n=24  a  1.04 [ 0.99, 1.10]  b  1.07 [ 1.02, 1.13]  c  1.03 [ 0.93, 1.04]  aown  1.23 [ 1.15, 1.32]  cown  1.07 [ 1.00, 1.13]
+  4->6: n=6  a  1.07 [ 1.02, 1.12]  b  1.14 [ 1.09, 1.17]  c  1.00 [ 0.95, 1.05]  aown  1.18 [ 1.11, 1.25]  cown  1.09 [ 1.01, 1.14]
+  6->8: n=5  a  0.73 [ 0.67, 0.80]  b  0.84 [ 0.75, 0.91]  c  0.73 [ 0.66, 0.78]  aown  0.84 [ 0.74, 0.87]  cown  0.73 [ 0.67, 0.78]
+
+-- drop per ln(rms step) (a first-power law in the step gives 1, a square law 2)
+cp 4096 a                          2->3   0.63 [ 0.61, 0.77] iqr  0.26.. 1.27  3->4   0.63 [ 0.49, 0.72] iqr  0.11.. 1.06  4->6   0.60 [ 0.54, 0.66] iqr  0.20.. 1.13  6->8   0.25 [ 0.18, 0.35] iqr  0.01.. 0.93
+cp 4096 b                          2->3   1.05 [ 0.98, 1.15] iqr  0.54.. 1.47  3->4   0.78 [ 0.72, 0.91] iqr  0.27.. 1.25  4->6   0.62 [ 0.56, 0.73] iqr  0.21.. 1.21  6->8   0.27 [ 0.19, 0.37] iqr  0.01.. 0.94
+cp 4096 c                          2->3   1.30 [ 1.21, 1.38] iqr  0.74.. 1.82  3->4   0.70 [ 0.63, 0.75] iqr  0.24.. 1.10  4->6   0.68 [ 0.65, 0.70] iqr  0.28.. 1.06  6->8   0.54 [ 0.46, 0.61] iqr  0.03.. 1.11
+cp 4096 aown                       2->3   1.54 [ 1.43, 1.57] iqr  0.62.. 1.71  3->4   1.50 [ 1.43, 1.62] iqr  0.63.. 1.89  4->6   1.84 [ 1.77, 1.88] iqr  1.16.. 1.96  6->8   1.97 [ 1.96, 1.98] iqr  1.81.. 2.00
+cp 4096 cown                       2->3   1.80 [ 1.70, 1.84] iqr  1.18.. 2.09  3->4   1.32 [ 1.23, 1.40] iqr  0.61.. 1.72  4->6   1.68 [ 1.64, 1.72] iqr  0.77.. 1.91  6->8   1.92 [ 1.90, 1.94] iqr  1.56.. 1.99
+actual ln(rms step) fall per bit (median, q25, q75): {'2-3': [0.582734194007815, 0.5169740375414105, 0.6355839189300101], '3-4': [0.8141429411857204, 0.7674340464277363, 0.8270386347437741], '4-6': [0.7406682529329447, 0.7330428072450952, 0.7430486338192873], '6-8': [0.7045514942101163, 0.6980458600559631, 0.7049413122636641]}  (ln 2 = 0.693)
+
+== step 4: one re-rounding (sampled heads; pooled over traces and checkpoints windows)
+width 2: r2/(step2/12) median 0.237 [q25 0.023, q75 0.510]; share of per-token movement < step 0.998 [0.967, 1.000]; median |movement|/step 0.06 [0.01, 0.22]
+width 3: r2/(step2/12) median 0.448 [q25 0.069, q75 0.733]; share of per-token movement < step 0.984 [0.865, 1.000]; median |movement|/step 0.12 [0.03, 0.34]
+width 4: r2/(step2/12) median 0.679 [q25 0.179, q75 0.848]; share of per-token movement < step 0.894 [0.614, 0.997]; median |movement|/step 0.22 [0.05, 0.81]
+width 6: r2/(step2/12) median 0.890 [q25 0.602, q75 0.926]; share of per-token movement < step 0.531 [0.210, 0.908]; median |movement|/step 1.00 [0.18, 3.65]
+width 8: r2/(step2/12) median 0.926 [q25 0.863, q75 0.944]; share of per-token movement < step 0.191 [0.058, 0.640]; median |movement|/step 4.09 [0.65, 13.34]
+  injected energy by decay alone (Edec) vs true accumulated own error (Aown), ratio true/decay-alone, median over heads [bootstrap over traces]; cross = <e_own,e_queue>/ref2 relative to own
+  cp   1024: w2  1.24 [1.17,1.26]  w3  0.99 [0.98,1.00]  w4  0.97 [0.97,0.99]  w6  0.98 [0.97,0.99]  w8  0.95 [0.94,0.96]
+  cp   2048: w2  1.19 [1.15,1.23]  w3  1.00 [0.96,1.00]  w4  0.98 [0.97,0.99]  w6  0.99 [0.97,1.00]  w8  0.97 [0.95,0.98]
+  cp   4096: w2  1.18 [1.13,1.24]  w3  0.97 [0.96,0.99]  w4  1.00 [0.98,1.00]  w6  0.99 [0.98,1.00]  w8  0.97 [0.96,0.99]
+  cp   8192: w2  1.27 [1.18,1.31]  w3  1.00 [0.99,1.03]  w4  0.99 [0.98,1.00]  w6  0.99 [0.98,1.01]  w8  0.95 [0.95,0.99]
+  cp  16384: w2  1.26 [1.20,1.29]  w3  1.00 [0.99,1.02]  w4  0.99 [0.99,1.01]  w6  1.00 [0.99,1.01]  w8  0.97 [0.97,0.99]
+  share of the full state error that is own rounding (aown/a), and queue alone (aD/a), median over heads, cp 4096:
+   w2: own/full 0.9901  queue-alone/full 0.042  cross/own -0.00
+   w3: own/full 0.9811  queue-alone/full 0.063  cross/own -0.01
+   w4: own/full 0.9469  queue-alone/full 0.142  cross/own -0.01
+   w6: own/full 0.5257  queue-alone/full 0.636  cross/own -0.04
+   w8: own/full 0.0580  queue-alone/full 0.947  cross/own -0.00
+
+== step 5: against the full-network numbers (E-0157 stat_*.npz, same heads and widths, token 4096; tan2 trace median per plan, mean over plans that gave the head that width)
+network cells available for sampled/feedback heads: 162
+  2->3: n=20 heads with both widths in the network plans: network drop 0.44  local tan2 drop 0.71  local own-rounding drop 0.77
+  3->4: n=14 heads with both widths in the network plans: network drop 0.55  local tan2 drop 0.78  local own-rounding drop 0.56
+  4->6: n=11 heads with both widths in the network plans: network drop 0.54  local tan2 drop 1.02  local own-rounding drop 1.13
+  6->8: n=5 heads with both widths in the network plans: network drop 0.67  local tan2 drop 0.80  local own-rounding drop 0.91
+  width 2: n=67 local tan2 / network tan2 median 0.8259 (q25 0.1521, q75 1.2236) -> the network error is mostly fed in if this is small
+  width 3: n=33 local tan2 / network tan2 median 0.9297 (q25 0.7469, q75 1.1495) -> the network error is mostly fed in if this is small
+  width 4: n=26 local tan2 / network tan2 median 0.9727 (q25 0.8760, q75 1.1537) -> the network error is mostly fed in if this is small
+  width 6: n=18 local tan2 / network tan2 median 0.8824 (q25 0.5698, q75 1.0619) -> the network error is mostly fed in if this is small
+  width 8: n=5 local tan2 / network tan2 median 0.8392 (q25 0.8183, q75 1.0758) -> the network error is mostly fed in if this is small
+
+== step 6: forecast of the other widths from the 4-bit anchor, RMSE of ln (over heads x widths 2,3,6,8); token 4096
+calib widths [2, 3, 4, 6, 8, 16, 32]
+  (a) state err2: fitted common slope 0.559/bit (first power 0.693, square 1.386)
+      i_score48    RMSE 1.088 [0.949, 1.217]
+      i_all        RMSE 1.050 [0.947, 1.149]
+      ii_score48   RMSE 2.527 [2.330, 2.718]
+      ii_all       RMSE 2.469 [2.339, 2.593]
+      iii_score48  RMSE 2.625 [2.409, 2.820]
+      iii_all      RMSE 2.566 [2.414, 2.711]
+      iv_score48   RMSE 0.933 [0.828, 1.030]
+      v_score48    RMSE 1.632 [1.326, 1.891]
+      v_all        RMSE 1.584 [1.358, 1.786]
+      vi_score48   RMSE 1.410 [1.204, 1.587]
+      vi_all       RMSE 1.453 [1.334, 1.566]
+  (b) tan2: fitted common slope 0.644/bit (first power 0.693, square 1.386)
+      i_score48    RMSE 1.063 [0.922, 1.190]
+      i_all        RMSE 1.028 [0.924, 1.129]
+      ii_score48   RMSE 2.428 [2.200, 2.639]
+      ii_all       RMSE 2.368 [2.218, 2.517]
+      iii_score48  RMSE 2.529 [2.294, 2.738]
+      iii_all      RMSE 2.470 [2.298, 2.616]
+      iv_score48   RMSE 1.010 [0.886, 1.127]
+      v_score48    RMSE 1.613 [1.299, 1.899]
+      v_all        RMSE 1.565 [1.335, 1.767]
+      vi_score48   RMSE 1.541 [1.324, 1.723]
+      vi_all       RMSE 1.585 [1.450, 1.703]
+  (c) read err: fitted common slope 0.573/bit (first power 0.693, square 1.386)
+      i_score48    RMSE 1.042 [0.880, 1.185]
+      i_all        RMSE 1.006 [0.897, 1.102]
+      ii_score48   RMSE 2.438 [2.220, 2.654]
+      ii_all       RMSE 2.395 [2.254, 2.542]
+      iii_score48  RMSE 2.543 [2.332, 2.757]
+      iii_all      RMSE 2.500 [2.344, 2.646]
+      iv_score48   RMSE 0.924 [0.795, 1.042]
+      v_score48    RMSE 1.594 [1.270, 1.900]
+      v_all        RMSE 1.548 [1.326, 1.754]
+      vi_score48   RMSE 1.494 [1.309, 1.674]
+      vi_all       RMSE 1.514 [1.396, 1.629]
+  own rounding state: fitted common slope 1.081/bit (first power 0.693, square 1.386)
+      i_score48    RMSE 1.396 [1.273, 1.517]
+      i_all        RMSE 1.440 [1.355, 1.520]
+      ii_score48   RMSE 1.310 [1.077, 1.528]
+      ii_all       RMSE 1.200 [1.038, 1.354]
+      iii_score48  RMSE 1.343 [1.100, 1.571]
+      iii_all      RMSE 1.225 [1.070, 1.404]
+      iv_score48   RMSE 1.038 [0.923, 1.161]
+      v_score48    RMSE 0.982 [0.884, 1.080]
+      v_all        RMSE 1.002 [0.940, 1.065]
+      vi_score48   RMSE 2.861 [2.649, 3.069]
+      vi_all       RMSE 2.952 [2.813, 3.085]
+  own rounding read: fitted common slope 1.061/bit (first power 0.693, square 1.386)
+      i_score48    RMSE 1.307 [1.149, 1.451]
+      i_all        RMSE 1.352 [1.244, 1.446]
+      ii_score48   RMSE 1.391 [1.186, 1.591]
+      ii_all       RMSE 1.258 [1.084, 1.401]
+      iii_score48  RMSE 1.451 [1.215, 1.665]
+      iii_all      RMSE 1.310 [1.153, 1.470]
+      iv_score48   RMSE 1.040 [0.937, 1.135]
+      v_score48    RMSE 0.874 [0.779, 0.975]
+      v_all        RMSE 0.891 [0.831, 0.953]
+      vi_score48   RMSE 2.736 [2.489, 2.973]
+      vi_all       RMSE 2.843 [2.675, 2.994]
+
+== feedback heads reported apart (19/14, 19/15, 22/12, 22/16, 22/17): ln tan2 drop per bit, cp 4096, per head (mean over traces)
+  19/14: 2->3 full  1.33 own  1.01  3->4 full  0.79 own  0.37  4->6 full  0.80 own  0.65  6->8 full  0.93 own  1.25
+  19/15: 2->3 full -0.04 own -0.15  3->4 full  0.81 own  0.44  4->6 full  0.80 own  0.53  6->8 full  0.90 own  1.29
+  22/12: 2->3 full  0.53 own  0.47  3->4 full -0.30 own -0.51  4->6 full  0.90 own  0.96  6->8 full  0.90 own  1.41
+  22/16: 2->3 full  2.10 own 10.09  3->4 full  3.54 own  4.71  4->6 full  0.62 own  0.31  6->8 full  1.14 own  1.29
+  22/17: 2->3 full -1.19 own -1.55  3->4 full  3.96 own  4.06  4->6 full  0.86 own  0.95  6->8 full  0.57 own  1.41

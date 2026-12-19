@@ -35,8 +35,8 @@ sys.path.insert(0, str(HERE))
 from candidates import block  # noqa: E402
 
 PLANS = Path("process/plans")
-KINDS = ("scout", "derivation", "note", "probe", "first_test", "prereg")
-FITS = {"probe": ("probe", "first_test", "prereg"), "derivation": ("derivation",), "scout": ("scout",)}
+KINDS = ("idea", "scout", "derivation", "note", "probe", "first_test", "prereg")
+FITS = {"idea": ("idea",), "probe": ("idea", "probe", "first_test", "prereg"), "derivation": ("derivation",), "scout": ("scout",)}
 INDEX = (("process/frontier.md", "process/findings.md", "process/observations.md", "process/theses.md",
           "knowledge/claims.jsonl", "knowledge/graveyard.jsonl", "knowledge/outcomes.jsonl", "knowledge/derivations.jsonl"),
          ("process/readings/*/reading.md", "process/derivations/*/derivation.md", "process/derivations/*/review_*.md",
@@ -127,7 +127,7 @@ def theory_stop(goal: str) -> list:
     for b, res in briefs:
         if res.is_file() and res.stat().st_mtime > since:
             g, k, adv = step_of(b)
-            if g == goal and (k in ("first_test", "prereg") or adv == "test"):
+            if g == goal and (k in ("idea", "first_test", "prereg") or adv == "test"):
                 since = res.stat().st_mtime
     rows = {}
     f = Path("knowledge/derivations.jsonl")
@@ -155,7 +155,7 @@ def theory_stop(goal: str) -> list:
 
 
 STOP = ("the newest derivations of this goal ended without a design ({ids}): the plan's first step is a comparison that reaches "
-        "the goal's final score (first_test, prereg, or a probe that advances `test`; the missing strongest baselines count), not a scout, derivation or "
+        "the goal's final score (idea, first_test, prereg, or a probe that advances `test`; the missing strongest baselines count), not a scout, derivation or "
         "note; a change of scope goes to the user in `ask:`")
 
 
@@ -174,6 +174,46 @@ def asks(*files: Path) -> list:
         if len(q) > 8 and not re.match(r"none\b", q, re.I) and q not in out:
             out.append(q)
     return out
+
+
+def ideas_on(d: Path | None = None) -> bool:
+    """The project runs idea cycles (kit.json), and the plan in that folder was made after they began."""
+    import idea
+    t = idea.since()
+    return bool(t) and (d is None or meta(d).get("made", 0) >= t)
+
+
+def no_scout(p: dict, who: str) -> None:
+    for s in p["steps"]:
+        if s["kind"] == "scout":
+            die(f"{who} {s['id']}: this project looks for methods by an `idea` step, not a `scout` (PROCESS.md 'Step 1: Idea cycle')")
+
+
+def said(w: str, days: int = 14) -> bool:
+    """Do those words stand in a message the user typed into a session of this project (its folder or up to two above)? Under ten
+    characters they must be the whole message. Where no transcript marks who typed (another machine, an older client), the record
+    of the user's words decides."""
+    base, want, marked = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects", " ".join(w.split()), False
+    here = Path.cwd().resolve()
+    for p in (here, *list(here.parents)[:2]):
+        for f in (base / re.sub(r"[^A-Za-z0-9]", "-", str(p))).glob("*.jsonl"):
+            if f.stat().st_mtime < time.time() - days * 86400:
+                continue
+            for ln in open(f, errors="replace"):
+                if '"kind":"human"' not in ln or '"tool_result"' in ln:
+                    continue
+                try:
+                    x = json.loads(ln)
+                    c = x["message"]["content"]
+                except (ValueError, KeyError, TypeError):
+                    continue
+                if not isinstance(x.get("origin"), dict) or x["origin"].get("kind") != "human":
+                    continue
+                marked = True
+                got = " ".join((c if isinstance(c, str) else " ".join(b.get("text", "") for b in c if isinstance(b, dict))).split())
+                if want == got or (len(want) >= 10 and want in got):
+                    return True
+    return not marked and want in " ".join(words().read_text(errors="replace").split())
 
 
 def first_ok(p: dict, goal: str, who: str) -> None:
@@ -265,6 +305,8 @@ def new(a) -> int:
     plan_of(draft, "your own plan (write it first: the two are blind to each other)")
     if a.question and not Path(a.question).is_file():
         die(f"question file {a.question} not found")
+    if ideas_on():
+        no_scout(plan_of(draft, "your own plan"), "your own plan")
     prev = agreed(a.goal)
     w, last = words(), max([meta(d).get("made", 0) for d in PLANS.glob("*/") if meta(d).get("goal") == a.goal] or [0])
     wait = w.stat().st_mtime + SETTLE - time.time()
@@ -301,6 +343,7 @@ def new(a) -> int:
         shutil.copy(prev[0][1] / "plan.md", d / "last_plan.md")
     (d / "index.md").write_text(index(root))
     (d / "goal.md").write_text(f"Goal: {a.goal} (its text and criterion: CHARTER.md)\nPlan due because: {why}\nRoot folder: {root}\n"
+                                 + ("Idea cycle: on (a new method comes from an `idea` step; no `scout` steps)\n" if ideas_on() else "")
                                  + (f"Theory stop: {stop_text(a.goal)}\n" if stop_text(a.goal) else ""))
     shutil.copy("prompts/plan.md", d / "PROMPT.md")
     shutil.copy(draft, PLANS / f"{pid}.pi.md")
@@ -342,6 +385,8 @@ def agree(a) -> int:
     if a.by == "user":
         if not a.words or len(a.words.strip()) < 2:
             die("a plan the user chose quotes their words")
+        if ideas_on() and not said(a.words):
+            die("no message of the user in this project's sessions holds those words: quote them exactly")
         take = a.take or ("referee" if files["referee"].is_file() else "codex")
     elif a.take:
         die("--take goes with the user's words only: a plan the PI wrote runs only by the referee's or the user's word")
@@ -352,6 +397,8 @@ def agree(a) -> int:
         die(f"the referee left it to the user: {p['undecided']}")
     if a.by == "codex" and (d / "referee").exists():
         die("it went to a referee: adopt the referee's plan")
+    if ideas_on(d):
+        no_scout(p, f"the {take} plan")
     body = re.findall(r"```plan\s*\n.*?```", files[take].read_text(errors="replace"), re.S)[-1]
     by = f"user: \"{a.words.strip()}\" ({take} plan)" if a.by == "user" else f"{a.by} ({files[take]})"
     (d / "plan.md").write_text(f"# Plan {a.id}\nGoal: {m['goal']}\nAgreed: {by}\n\n{body}\n")
@@ -387,6 +434,8 @@ def valid(a) -> int:
     p, m = plan_of(f, "the plan"), meta(f.parent)
     if m.get("goal") and m.get("made", 0) >= THEORY_SINCE:
         first_ok(p, m["goal"], "the plan")
+    if ideas_on(f.parent):
+        no_scout(p, "the plan")
     return 0
 
 
@@ -428,8 +477,12 @@ def check(a) -> int:
     if not s:
         die(form)
     if re.match(r"user\b", s):
-        if not re.search(r"[\"“'][^\"”']{4,}[\"”']", s):
+        q = re.search(r"[\"“'](.{4,})[\"”']", s)
+        if not q:
             die("'Plan step: user' quotes the user's words")
+        import idea
+        if idea.since() and f.stat().st_mtime >= idea.since() and not said(q.group(1)):
+            die("no message of the user in this project's sessions holds those words: quote them exactly, or name the plan's step")
         print("user")
         return 0
     m = re.match(r"`?([\w.-]+)`?[\s/]+(S\d+)\b", s)

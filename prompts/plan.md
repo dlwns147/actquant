@@ -33,6 +33,11 @@ about 30,000 tokens in all is enough to start, more only for a fact your plan re
 comparison that reaches the goal's final score (the strongest baselines not yet run count), and a change of scope you think
 is needed goes to the user in `ask:`, with what each answer leads to.
 
+**Idea cycle:** when `goal.md` says `Idea cycle: on`, a new method or a change of ours comes only from a step of kind `idea` (two models read the
+failures blind, each writes remedies, a referee picks two, and one trial scores them against the strongest existing method); its
+branches start from the trial's score, with one for "every remedy excluded". You name the deficit it works on, not the method. No `scout` steps then; runs of
+existing methods stay `probe`, proofs stay `derivation`.
+
 **The steps:** one to four, the first one ready to start. Each changes a decision whichever way it ends: give at least
 two outcomes a reader can tell apart from the result alone (a number, a verdict), each with what follows: another step,
 `replan` or `stop`. "Promising -> continue" is not a branch. A branch with a threshold says
@@ -53,7 +58,7 @@ another topic; a step the user asked for, a registered decisive step or a validi
 more seeds, larger runs, model swaps or renamed arms as a new step; never a step because a GPU is idle.
 
 When `question.md` is here, answer it in `answer`, plainly, also where the user's point is wrong on the records.
-Keep the whole answer under 800 words. End with exactly one block (the fields are read by a script; quote strings; `kind` is exactly one of the six words listed,
+Keep the whole answer under 800 words. End with exactly one block (the fields are read by a script; quote strings; `kind` is exactly one of the words listed,
 and caps are whole numbers):
 ```plan
 goal: "the goal id from goal.md"
@@ -64,7 +69,7 @@ baseline: "the strongest one, with its number and file | not run yet: S<k> runs 
 measures: "what the steps score vs the goal's final score; confirmed: <the user's words, source> | ask: <one plain question to the user>"
 prediction: "what theory predicts vs the rival | none: <missing fact>"
 steps:
-- {id: S1, kind: "scout | derivation | note | probe | first_test | prereg", does: "what, concretely (a scout: its areas)", advances: "theory | design | prediction | test | revision", branches: ["<outcome> -> S2", "<outcome> -> replan"], cost: "GPU-hours / calls"}
+- {id: S1, kind: "idea | scout | derivation | note | probe | first_test | prereg", does: "what, concretely (a scout: its areas)", advances: "theory | design | prediction | test | revision", branches: ["<outcome> -> S2", "<outcome> -> replan"], cost: "GPU-hours / calls"}
 caps: {scouts: 0, derivations: 1}
 running: "work in flight this plan stops or replaces, and why | none"
 failed_before: ["what, file"]

@@ -62,6 +62,8 @@ Answer, for the results together:
   deserves at most, and what ends it. With a `plan.md`, `next` says how to do the step your `plan` line leads to; on `uncovered`,
   what a new plan should do. Make it one bounded call: its cheapest decisive first step, what in the data in hand it uses, and the
   result that cancels any later stage (a full evaluation included).
+- **method** (when a brief has a `Method:` line): `unchanged` but an arm decides something no existing method or record does -> say so as the first `does_not_show` item (`method changed under "unchanged": <what>`).
+- **winner** (a brief with `Basis: selection process/ideas/<id>`): apply its `Winner:` rule to the paired numbers yourself: the remedy that meets it, or none; "too imprecise to tell" is none.
 - **variants**: count the probes in `earlier/`, `results/` and `related.md` (other experiments) that changed settings
   (one or several, the estimator or the window included) of a measurement serving the same decision and left it open;
   execution repairs, reproducibility checks and audits do not count. At two or more, `next` is a test whose outcomes
@@ -78,6 +80,7 @@ does_not_show: ["what one might conclude | why not (confound / untested fixed se
 fixed_untested: [{setting: "...", fixed_in: "pN or brief", conclusion_rests_on_it: true}]
 how_sure: "..."
 plan: "none | <plan id> S<k>: <outcome> -> S<j> | replan | stop; or: <plan id> S<k>: uncovered, <why>"
+winner: "none | process/ideas/<id> <A1 | A2 | B1 | B2>: its score, the existing method's, the paired difference and SE"
 answers_request: "yes | narrower: <how>, directive <quote>"
 analysis: "what follows without measuring; the one unknown left; briefs that ignored a derivation"
 variants: {question: "...", probes: ["pN: setting changed"], count: 0}

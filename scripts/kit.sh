@@ -187,11 +187,12 @@ if isinstance(j, dict):
     json.dump(j, open(f, "w"))
 PY
 }
-cl() { framing_check "$1" || return 1; local s; s=$(date -u +%FT%T); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder." \
+cl() { framing_check "$1" || return 1; local s; s=$(date -u +%FT%T); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}." \
+  ${CL_ROOT:+--add-dir "$CL_ROOT"} \
   --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 # resume a finished read-only call with a new message (stage 2 of a scout): same folder, cache reused
 clr() { local s; s=$(date -u +%FT%T); sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
-  FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." --resume "$sid" --model "${CL_MODEL:-opus}" --effort medium \
+  FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." ${CL_ROOT:+--add-dir "$CL_ROOT"} --resume "$sid" --model "${CL_MODEL:-opus}" --effort medium \
   $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 cxr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.3-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
@@ -222,6 +223,26 @@ KITSH="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/kit.sh"
 plan_referee() { local d=process/plans/$1; python3 "$PLANPY" referee "$1" || return 1
   planrun astra "$1/referee" "$PWD/$d/referee" "$PWD/$d/referee.md" "$PWD/$d/referee.jsonl"; echo "plan $1: referee (astra) writes $d/referee.md"; }
 
+# Idea cycle (PROCESS.md "Step 1: Idea cycle"; scripts/idea.py, scripts/idea_cycle.sh; the whole chain runs by itself):
+# idea <plan id> S<k>: evidence, two blind authors, selection, trial text. idea_go <id>: go on after a failure.
+# idea_again <id>: after a trial nothing won, one changed remedy per author, selected the same way; once.
+# idea_appeal <id> <facts.md>: one factual error with its evidence (no preference) back to the referee; before the trial, once.
+# idea_advance <id> <reading.md>: the novelty check of the winner that Result reading names, by the model that did not write it.
+idea() { local i; i=$(python3 "$_KD/idea.py" new "$1" "$2") || return 1; idea_go "$i"; }
+idea_again() { local i; i=$(python3 "$_KD/idea.py" again "$@") || return 1; idea_go "$i"; }
+idea_go() { local d=process/ideas/$1; rm -f "$d/cycle.done"
+  track "idea/$1" "$d/cycle.done" "$(KIT_NO_HOOK=1 spawn "$d/cycle.err" "$d/cycle.err" bash "$_KD/idea_cycle.sh" "$1")"; echo "idea cycle $1 started: $d/cycle.done when it ends"; }
+idea_appeal() { local d=process/ideas/$1 A=$PWD/process/ideas/$1; [ -s "$2" ] && [ -s "$d/select.jsonl" ] || { echo "idea_appeal <id> <facts.md>, after a selection" >&2; return 1; }
+  [ ! -e "$d/appeal.md" ] || { echo "one appeal per selection" >&2; return 1; }
+  ! grep -lsq "^Basis: selection $d\$" experiments/*/calls/exec_p*.PROMPT.md || { echo "its trial has a brief already" >&2; return 1; }
+  cp "$2" "$d/appeal.md"; mkdir -p "$d/pk_select/appeal"; cp "$2" "$d/pk_select/appeal/facts.md"; cp prompts/idea_appeal.md "$d/pk_select/appeal/PROMPT.md"
+  cp "$d/select.md" "$d/select_before_appeal.md"; mv "$d/select.jsonl" "$d/select_before_appeal.jsonl"; rm -f "$d/trial.md"
+  if cxmr "$A/pk_select" "$A/select.md" "$A/select.jsonl" "$A/select_before_appeal.jsonl" appeal/PROMPT.md; then idea_go "$1"
+  else cp "$d/select_before_appeal.md" "$d/select.md"; cp "$d/select_before_appeal.jsonl" "$d/select.jsonl"; python3 "$_KD/idea.py" trial "$1"
+    echo "the appeal call failed: the selection stands" >&2; return 1; fi; }
+idea_advance() { local d=$PWD/process/ideas/$1 w; w=$(python3 "$_KD/idea.py" pack "$1" advance "$2") || return 1
+  if [ "$w" = codex ]; then cx "$d/pk_advance" "$d/advance.md" "$d/advance.jsonl"; else CL_ROOT=$PWD cl "$d/pk_advance" "$d/advance.md" "$d/advance.json"; fi; }
+
 # ex <E> <N> [model=sonnet|opus] [cap=10 USD] [effort=medium; opus never above medium]: start executor call N of experiment E in the background
 # from calls/exec_N.PROMPT.md. N = pN is a probe call (no lock needed); any other N needs a passed lock. opus runs only
 # with the brief's `Executor: opus — <reason>` line (else sonnet); haiku means sonnet at effort low.
@@ -251,6 +272,8 @@ plan_referee() { local d=process/plans/$1; python3 "$PLANPY" referee "$1" || ret
 #     `Advances: none — <the outside question and why now>` (PROCESS.md "Portfolio": the cycle is the unit of work).
 #   written after OWN_SINCE, any brief with a `Contrast:` line: `Contribution: new — <what it decides differently> vs
 #     <the closest existing method>; source: <review / gate / consult file>` (that file exists, its design not none) | `existing — <its name>` | `none — <why>`; the last two never advance design / test, except as a step of an agreed plan (a baseline run).
+#   `Basis: selection process/ideas/<id>` is an idea cycle's trial; where kit.json turns the idea cycle on, every other brief has
+#     `Method: unchanged — <existing method(s), file>; <what the number decides>` (scripts/idea.py check).
 #   written after RETRY_SINCE, `Basis: retry`: `Failed because: <cause and evidence | unknown: <checked>>; changed: <what>`.
 #   written after GROUND_SINCE: `Grounding: process/grounding/<id>` (its grounding.md non-empty) | `none — <why>`.
 PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
@@ -276,6 +299,9 @@ B = D / "calls" / f"exec_{pid}.PROMPT.md"
 if not B.is_file():
     sys.exit(0)
 text = B.read_text(errors="replace")
+r = subprocess.run([sys.executable, str(Path(sys.argv[15]).with_name("idea.py")), "check", str(B)], capture_output=True, text=True)
+if r.returncode:                                 # a run of a method that no idea cycle selected (user 12-19), a retry too
+    sys.exit(f"ex: probe {pid} of {D.name} refused: {r.stderr.strip()}")
 line = lambda key, t=text: re.search(rf"^\W*{key}:\s*(.*)$", t, re.M)
 def refuse(msg):
     sys.exit(f"ex: probe {pid} of {D.name} refused: {msg} (PROCESS.md 'Step 3: Probe')")
@@ -400,11 +426,14 @@ if n < 1 or B.stat().st_mtime < basis_since:
     sys.exit(0)
 why = ("add 'Basis: reading <process/readings/id> | committed <exec_pK.PROMPT.md> | review <file> | retry "
        "<exec_pK.PROMPT.md>' (the next step comes from a Codex reading of the last results, or was fixed before them)")
-m = re.search(r"^\W*Basis:\s*(reading|committed|review|retry)\s+(\S+)", text, re.M)
+m = re.search(r"^\W*Basis:\s*(reading|committed|review|retry|selection)\s+(\S+)", text, re.M)
+m = re.search(r"^\W*Basis:\s*(retry)\s+(\S+)", text, re.M) or m     # a repeated trial holds both lines
 if not m:
     refuse(f"no Basis line; {why}")
 kind, ref = m.groups()
 newest = max((f.stat().st_mtime for f in (D / "results" / "probes").glob("p*.md")), default=0)
+if kind == "selection":                          # checked by idea.py above
+    sys.exit(0)
 def find(r):
     for c in (Path(r), D / r, D / "calls" / r, D / "calls" / Path(r).name):
         if c.exists():
@@ -475,7 +504,8 @@ ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   if [ "$M" = opus ] && ! grep -qiE '^\W*Executor: *opus *[—-]+ *(untestable:|same failure|audit finding)' "$D/calls/exec_$2.PROMPT.md" 2>/dev/null; then
     echo "ex: no 'Executor: opus — untestable: <why no test can check it> | same failure ... | audit finding ...' line in the brief: running sonnet (code a test checks is the Sonnet tier)" >&2; M=sonnet; fi
   [ "$M" = opus ] && case "$X" in low|medium) ;; *) echo "ex: opus at effort '$X' refused: a top model runs at medium at most (PROCESS.md \"Effort cap\"): running medium" >&2; X=medium;; esac
-  case "$2" in p[0-9]*) probe_check "$D" "$2" || return 1;; *) python3 "$(dirname "$SLOTS")/packet.py" --lock-ok "$D" || return 1;; esac   # runs need a passed lock
+  case "$2" in p[0-9]*) probe_check "$D" "$2" || return 1;; *) python3 "$(dirname "$SLOTS")/packet.py" --lock-ok "$D" || return 1
+    [ -f "$D/prereg.md" ] || [ ! -f "$D/calls/exec_$2.PROMPT.md" ] || python3 "$_KD/idea.py" check "$D/calls/exec_$2.PROMPT.md" || return 1;; esac   # runs need a passed lock
   case "$CLAUDE" in */*) ;; ?*) CLAUDE=$(command -v "$CLAUDE" || echo "$CLAUDE");; esac
   [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }
   : > "$D/calls/exec_$2.jsonl"

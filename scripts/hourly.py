@@ -207,6 +207,8 @@ def main() -> int:
     print("=== Codex in the choices, last 24 h (PROCESS.md 'Result reading', 'Joint plan') ===")
     print(consult())
     run("plans (plan.py show)", [py, str(HERE / "plan.py"), "show"], 60)
+    if Path("process/ideas").is_dir():
+        run("idea cycles (idea.py show)", [py, str(HERE / "idea.py"), "show"], 60)
     print("=== RESEARCH.md Now and Queue ===")
     print(section("RESEARCH.md", ("Now", "Queue")))
     return 0

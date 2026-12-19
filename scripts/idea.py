@@ -1,0 +1,436 @@
+#!/usr/bin/env python3
+"""Idea cycle (PROCESS.md "Step 1: Idea cycle"): packs the calls, writes the trial brief from the selection, and refuses a run of a
+method that was not selected. It makes no choice: the remedies come from two blind authors, the selection from a referee. On only where
+kit.json has `"idea_cycle": "<YYYY-MM-DD HH:MM +0900>"` (starts and plans after that time). Run from the project root;
+scripts/idea_cycle.sh calls new / pack / trial.
+
+  idea.py new <plan id> S<k>            process/ideas/<id>/ for that `idea` step of an agreed plan; prints <id>
+  idea.py again <id>                    process/ideas/<id>-2/: the authors read the trial's result, one changed remedy each; once
+  idea.py pack <id> evidence|check|author|invent|select | advance <reading.md>
+  idea.py remedies <id> claude|codex    exit 1 and the reason when that author's remedies have a wrong form
+  idea.py valid <id>                    exit 1 and the reason when the referee's selection breaks a rule
+  idea.py trial <id>                    trial.md, the fixed part of the brief
+  idea.py brief <id> <exec_pN.PROMPT.md> [operations.md]   the brief: trial.md, your operations, the executor prompt
+  idea.py check <brief | prereg.md>     exit 1 and the reason when the run may not start
+  idea.py show                          the cycles and their state"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+import shutil
+import sys
+from datetime import datetime
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import plan  # noqa: E402
+from candidates import block, fields  # noqa: E402
+
+IDEAS = Path("process/ideas")
+WHY_OUT = ("unchanged", "repeat", "infeasible")
+NEED = ("cause", "changed_choice", "incumbent_choice", "example", "predicted", "rival_predicts", "falsifier", "nearest_method",
+        "control", "cost")
+TRIAL = ("question", "metric", "margin", "incumbent", "arms", "controls", "units", "reserved", "precision", "budget", "stop_if",
+         "analysis", "prediction", "contribution")
+METHOD = ("add 'Method: selected process/ideas/<id>' (the trial or a prereg of a remedy the idea cycle selected), or 'Method: unchanged — "
+          "<the existing method(s), run as published or as recorded, file>; <what the number decides>'. A run that changes a method "
+          "starts from an idea cycle (PROCESS.md 'Step 1: Idea cycle')")
+
+
+def die(msg: str):
+    sys.exit(f"idea: {msg}")
+
+
+def flat(s) -> str:
+    return " ".join(str(s).split())
+
+
+def cycle(i: str) -> Path:
+    d = IDEAS / Path(i).name
+    return d if (d / "start.md").is_file() else die(f"no idea cycle {d}")
+
+
+def remedies(f: Path) -> list:
+    """The remedies of one author's answer; exits when a field is missing."""
+    p = block(f.read_text(errors="replace"), "remedies") if f.is_file() else None
+    rs = p.get("remedies") if isinstance(p, dict) else None
+    if not isinstance(rs, list) or not all(isinstance(r, dict) for r in rs):
+        die(f"{f} has no readable ```remedies block")
+    second = f.parent.name.endswith("-2")
+    if len(rs) > 1 if second else len(rs) != 2:
+        die(f"{f}: {'at most one changed remedy' if second else 'exactly two remedies'}, not {len(rs)}")
+    for r in rs:
+        miss = [k for k in NEED if not r.get(k)]
+        if miss:
+            die(f"{f}: a remedy lacks {', '.join(miss)}")
+    return rs
+
+
+def common(d: Path, to: Path) -> None:
+    to.mkdir(parents=True, exist_ok=True)
+    for n in ("CHARTER.md", "user_words.md", "directives.md", "goal.md", "index.md", "evidence.md", "before.md", "result.md"):
+        if (d / n).is_file():
+            shutil.copy(d / n, to / n)
+
+
+def make(i: str, step: str, goal: str, does: str) -> Path:
+    import subprocess
+    d = IDEAS / i
+    if d.exists():
+        die(f"{d} exists: run `bash scripts/idea_cycle.sh {i}` again to go on with it")
+    d.mkdir(parents=True)
+    (d / "start.md").write_text(f"Plan step: {step}\n")
+    r = subprocess.run([sys.executable, str(HERE / "plan.py"), "check", "idea", str(d / "start.md")], capture_output=True, text=True)
+    if r.returncode:
+        shutil.rmtree(d)
+        sys.exit(r.stderr.strip())
+    shutil.copy("CHARTER.md", d)
+    if plan.words().name != "CHARTER.md":
+        shutil.copy(plan.words(), d / "user_words.md")
+    r = subprocess.run([sys.executable, str(HERE / "directives.py"), "every"], capture_output=True, text=True)
+    (d / "directives.md").write_text(r.stdout if r.returncode == 0 else "(none)\n")
+    (d / "index.md").write_text(plan.index(Path.cwd().resolve()))
+    (d / "goal.md").write_text(f"Goal: {goal} (its text and criterion: CHARTER.md; the user's own words: user_words.md)\n"
+                               f"The plan step this cycle serves: {does}\nRoot folder: {Path.cwd().resolve()}\n")
+    return d
+
+
+def new(pid: str, sid: str) -> int:
+    p = plan.in_force(plan.PLANS / pid) if (plan.PLANS / pid / "plan.md").is_file() else die(f"{pid} is not an agreed plan")
+    twin = [f.parent.name for f in IDEAS.glob("*/start.md") if re.search(rf"^Plan step: {re.escape(pid)} {sid}\s*$", f.read_text(), re.M)]
+    if twin:
+        die(f"{pid} {sid} already has the cycle {twin[0]}: one cycle per step")
+    does = next((s.get("does", "") for s in p["steps"] if s["id"] == sid), "")
+    print(make(f"{pid}-{sid}", f"{pid} {sid}", plan.meta(plan.PLANS / pid).get("goal", ""), does).name)
+    return 0
+
+
+def trial_runs(d: Path) -> list:
+    """(brief, its result file) of every run of this selection."""
+    return [(b, b.parent.parent / "results/probes" / f"{b.name.split('.')[0][5:]}.md") for b in sorted(Path("experiments").glob(
+        "*/calls/exec_p*.PROMPT.md")) if f"Basis: selection {d.as_posix()}\n" in b.read_text(errors="replace")]
+
+
+def again(i: str) -> int:
+    d = cycle(i)
+    if d.name.endswith("-2"):
+        die("one revision only: more needs a new plan")
+    why = verify(d)
+    if why:
+        die(why)
+    res = [r for _, r in trial_runs(d) if r.is_file() and r.stat().st_size]
+    if not res:
+        die(f"no result of {d.name}'s trial yet (experiments/<E>/results/probes/pN.md)")
+    e = IDEAS / f"{d.name}-2"
+    if e.exists():
+        die(f"{e} exists")
+    e.mkdir()
+    for n in ("start.md", "CHARTER.md", "user_words.md", "directives.md", "goal.md", "index.md", "evidence.md"):
+        if (d / n).is_file():
+            shutil.copy(d / n, e / n)
+    (e / "result.md").write_text("\n\n".join(f"# {f}\n{f.read_text(errors='replace')}" for f in res))
+    (e / "before.md").write_text("# The first round\n" + "\n".join((d / n).read_text() for n in ("A.md", "B.md", "trial.md")))
+    print(e.name)
+    return 0
+
+
+def pack(i: str, stage: str, reading: str = "") -> int:
+    d = cycle(i)
+    if stage in ("evidence", "check"):
+        P = d / f"pk_{stage}"
+        common(d, P)
+        shutil.copy("prompts/idea_evidence.md", P / "PROMPT.md")
+        if stage == "check":
+            shutil.copy(d / "evidence_draft.md", P / "evidence_draft.md")
+    elif stage == "author":                                   # both authors get the same files
+        for m in ("claude", "codex"):
+            common(d, d / f"pk_{m}")
+            shutil.copy("prompts/idea_explain.md", d / f"pk_{m}" / "PROMPT.md")
+            (d / f"pk_{m}" / "stage2").mkdir(exist_ok=True)
+            shutil.copy("prompts/idea_invent.md", d / f"pk_{m}" / "stage2/PROMPT.md")
+    elif stage == "invent":                                   # a thread that cannot be resumed: the same prompt, with its own causes
+        for m in ("claude", "codex"):
+            if (d / f"{m}_1.md").is_file():
+                shutil.copy(d / f"{m}_1.md", d / f"pk_{m}" / "stage2/my_causes.md")
+                common(d, d / f"pk_{m}" / "stage2")
+    elif stage == "select":
+        P = d / "pk_select"
+        common(d, P)
+        if not (d / "authors.json").is_file():
+            ab = ["claude", "codex"]
+            random.shuffle(ab)
+            (d / "authors.json").write_text(json.dumps(dict(zip("AB", ab))))
+        who = json.loads((d / "authors.json").read_text())
+        for s in "AB":
+            text = sheet(d, s, who[s])
+            (d / f"{s}.md").write_text(text)
+            (P / f"{s}.md").write_text(text)
+        shutil.copy("prompts/idea_select.md", P / "PROMPT.md")
+    elif stage == "advance":
+        if verify(d):
+            die(verify(d))
+        f = Path(reading)                                     # the reader names the winner, not the PI
+        if not f.is_file() or flat(said_by_call(f.with_suffix(".jsonl"))) != flat(f.read_text(errors="replace")):
+            die("name the trial's Result reading (process/readings/<id>/reading.md, with its call record reading.jsonl)")
+        line = flat((block(f.read_text(errors="replace"), "result_reading") or {}).get("winner", "none"))
+        m = re.match(r"(?:process/ideas/)?([\w.-]+)\s+([AB][12])\s*:\s*\S", line)
+        if not m or m.group(1) != d.name or m.group(2) not in selection(d)["chosen"]:
+            die(f"{f} names no winner of {d.name} (winner: {line})")
+        w = m.group(2)
+        (d / "winner.md").write_text(f"{w}: {line.split(':', 1)[1].strip()}; {f}\n")
+        P = d / "pk_advance"
+        common(d, P)
+        (P / "remedy.md").write_text(f"## {w}\n" + fields(dict(remedies_by_id(d))[w]) + "\n\n# Result\n" + (d / "winner.md").read_text())
+        shutil.copy("prompts/idea_advance.md", P / "PROMPT.md")
+        print("codex" if json.loads((d / "authors.json").read_text())[w[0]] == "claude" else "claude")     # the other model judges
+    else:
+        die(f"no stage {stage}")
+    return 0
+
+
+def sheet(d: Path, s: str, who: str) -> str:
+    return "\n\n".join(f"## {s}{n}\n{fields(r)}" for n, r in enumerate(remedies(d / f"{who}.md"), 1)) + "\n"
+
+
+def remedies_by_id(d: Path) -> list:
+    who = json.loads((d / "authors.json").read_text())
+    return [(f"{s}{n}", r) for s in "AB" for n, r in enumerate(remedies(d / f"{who[s]}.md"), 1)]
+
+
+def selection(d: Path) -> dict:
+    """The referee's selection, checked against the rules it was given; exits with the reason."""
+    f = d / "select.md"
+    p = block(f.read_text(errors="replace"), "selection") if f.is_file() else None
+    if not isinstance(p, dict):
+        die(f"{f} has no ```selection block")
+    ids = [i for i, _ in remedies_by_id(d)]
+    out = {}
+    for x in p.get("excluded") or []:
+        if not isinstance(x, dict) or x.get("id") not in ids or x.get("reason") not in WHY_OUT or len(flat(x.get("evidence", ""))) < 10:
+            die(f"excluded: each needs an id, a reason ({' | '.join(WHY_OUT)}) and its evidence: {x}")
+        out[x["id"]] = x["reason"]
+    same = p.get("same") or []
+    if not all(isinstance(g, list) and set(g) <= set(ids) for g in same):
+        die("same: lists of remedy ids")
+    left, ch = [i for i in ids if i not in out], p.get("chosen") or []
+    if not set(ch) <= set(left) or len(set(ch)) != len(ch) or len(ch) > 2:
+        die(f"chosen {ch}: at most two of the remedies left ({', '.join(left) or 'none'})")
+    if any(len(set(g) & set(ch)) > 1 for g in same):
+        die("chosen holds the same intervention twice")
+    can = [i for i in left if i not in ch and not any(i in g and set(g) & set(ch) for g in same)]      # what else could take a slot
+    if left and len(ch) < 2 and can:
+        die(f"a slot is empty while {', '.join(can)} is left")
+    if len({i[0] for i in ch}) == 1 and any(i[0] != ch[0][0] for i in can):
+        die("one remedy of each author: both chosen are from one while the other's is left")
+    t = p.get("trial")
+    if ch:
+        miss = [k for k in TRIAL if not (isinstance(t, dict) and t.get(k))]
+        if miss:
+            die(f"trial lacks {', '.join(miss)}")
+        if not re.search(r"\bvs\.?\s", flat(t["prediction"])):
+            die("trial.prediction: '<ours> vs <the strongest existing method>'")
+        if not re.match(r".{10,}\bvs\.?\s+\S", flat(t["contribution"])):
+            die("trial.contribution: '<what the remedies decide differently> vs <the closest existing method>'")
+        if len(p.get("decision") or []) < 2:
+            die("decision: at least two outcomes, each '<outcome> -> <what follows>'")
+    return p
+
+
+def trial_text(d: Path) -> str:
+    p, t = selection(d), None
+    t = p["trial"]
+    rs = dict(remedies_by_id(d))
+    g = lambda k: flat(t[k])
+    return "\n".join([
+        f"# Trial of {d.as_posix()} (fixed text, written by scripts/idea.py from the selection: never edit it)", "",
+        f"Basis: selection {d.as_posix()}", f"Method: selected {d.as_posix()}", plan_line(d),
+        f"Question: {g('question')}", f"Goal metric: {g('metric')}; useful margin {g('margin')}", f"Contrast: {g('arms')}",
+        f"Reference: {g('incumbent')}", f"Controls: {g('controls')}", f"Units: {g('units')}; untouched, never read here: {g('reserved')}",
+        f"Precision: {g('precision')}", f"Budget: {g('budget')}", f"Prediction: {g('prediction')}",
+        f"Contribution: new — {g('contribution')}; source: {(d / 'select.md').as_posix()}", f"Stop if: {g('stop_if')}",
+        f"Analysis: {g('analysis')}", f"Derivation: none — the remedies' causes and equations are below and in {d.as_posix()}",
+        "Feeds: not math — a scored trial of a method; a missed prediction goes back to its author",
+        f"Grounding: {(d / 'evidence.md').as_posix()}", f"Already measured: {(d / 'evidence.md').as_posix()}, failed attempts",
+        f"Advances: {re.search(r'^Goal: (.*?) [(]its text', (d / 'goal.md').read_text(), re.M).group(1)} — test",
+        "Plan: the goal's final score of every arm on the same units, in this one call", "",
+        "Winner: a remedy advances only when its paired gain over the incumbent exceeds the useful margin and two paired standard errors "
+        "and it meets every constraint; two that do and lie within two paired standard errors of each other: the cheaper; none: the "
+        "incumbent stays. Report each arm's score, the paired differences with their standard errors, and 12 paired outputs.", "",
+        "Decision:", *[f"- {flat(x)}" for x in p["decision"]], "",
+        *[f"## Remedy {i}\n{fields(rs[i])}\n" for i in p["chosen"]],
+        "Operations below say where and how to run. They never change the arms, controls, units, metric or rules above; on a conflict, or when a "
+        "remedy cannot be built as written, stop and report it.", "<!-- end of the fixed text -->", ""])
+
+
+def plan_line(d: Path) -> str:
+    return re.search(r"^Plan step: .*$", (d / "start.md").read_text(), re.M).group(0)
+
+
+def said_by_call(f: Path) -> str:
+    """The last message in a call's own record: a Codex .jsonl or a Claude receipt."""
+    out = ""
+    if f.suffix == ".json":
+        try:
+            return str(json.loads(f.read_text(errors="replace")).get("result") or "")
+        except (OSError, ValueError, AttributeError):
+            return ""
+    for ln in open(f, errors="replace") if f.is_file() else []:
+        if '"agent_message"' in ln:
+            try:
+                out = json.loads(ln)["item"]["text"]
+            except (ValueError, KeyError, TypeError):
+                continue
+    return out
+
+
+def verify(d: Path) -> str:
+    """Empty when the cycle's selection is the referee's own answer on the authors' own remedies, unchanged."""
+    if not (d / "start.md").is_file():
+        return f"{d} is no idea cycle"
+    for n, rec in (("claude", "json"), ("codex", "jsonl"), ("select", "jsonl")):
+        if not (d / f"{n}.md").is_file() or flat(said_by_call(d / f"{n}.{rec}")) != flat((d / f"{n}.md").read_text(errors="replace")):
+            return f"{d}/{n}.md is not what that call answered ({n}.{rec})"
+    try:
+        who = json.loads((d / "authors.json").read_text())
+        if any((d / f"{s}.md").read_text() != sheet(d, s, who[s]) for s in "AB"):
+            return f"{d}: A.md / B.md are not the authors' remedies"
+        if not selection(d).get("chosen"):
+            return f"{d}: nothing was selected"
+        if not (d / "trial.md").is_file() or (d / "trial.md").read_text() != trial_text(d):
+            return f"{d}/trial.md is not the text of the selection"
+    except (OSError, SystemExit) as e:
+        return str(e)
+    return ""
+
+
+def trial(i: str) -> int:
+    d = cycle(i)
+    if selection(d).get("chosen"):
+        (d / "trial.md").write_text(trial_text(d))
+        why = verify(d)
+        if why:
+            die(why)
+    return 0
+
+
+def brief(i: str, out: str, ops: str | None) -> int:
+    d, f = cycle(i), Path(out)
+    why = verify(d)
+    if why:
+        die(why)
+    if f.exists():
+        die(f"{f} exists")
+    ex = re.fullmatch(r"experiments/([^/]+)/calls/exec_p\d+\.PROMPT\.md", f.as_posix()) or die("the brief is experiments/<E>/calls/exec_pN.PROMPT.md")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text((d / "trial.md").read_text() + "\n## Operations\n" + (Path(ops).read_text() if ops else "(add: start from, paths, GPUs, site notes)\n")
+                 + "\n---\n" + Path("prompts/executor.md").read_text().replace("{E}", ex.group(1)))
+    print(f"{f} written; start it with ex")
+    return 0
+
+
+def since() -> float:
+    """When this project's idea cycle began, 0 when it is off."""
+    try:
+        v = json.loads(Path("kit.json").read_text()).get("idea_cycle")
+        return datetime.strptime(v, "%Y-%m-%d %H:%M %z").timestamp() if v else 0
+    except FileNotFoundError:
+        return 0
+    except (ValueError, TypeError):
+        return die("kit.json idea_cycle must look like \"2026-12-19 20:00 +0900\"")
+
+
+def check(f: Path) -> str:
+    """Why this brief or prereg may not start, or empty."""
+    text, t0 = f.read_text(errors="replace"), since()
+    ref = re.search(r"^\W*(?:Basis:\s*selection|Method:\s*selected)\s+`?(\S+?)[`;,.]?(?:\s|$)", text, re.M)
+    if not ref and (not t0 or f.stat().st_mtime < t0):
+        return ""
+    step, retry = plan.line_of(f), re.search(r"^\W*Basis:\s*retry\s+(\S+)", text, re.M)
+    if ref:
+        d = IDEAS / Path(ref.group(1)).name
+        why = verify(d)
+        if why:
+            return why
+        if f.name == "prereg.md":
+            a = block((d / "advance.md").read_text(errors="replace"), "advance") if (d / "advance.md").is_file() else None
+            w = (d / "winner.md").read_text().split(":")[0] if (d / "winner.md").is_file() else ""
+            if not isinstance(a, dict) or not str(a.get("verdict", "")).startswith("new"):
+                return f"{d}/advance.md does not say the winner is new: `idea_advance {d.name} <reading.md>` comes before its prereg"
+            return "" if re.search(rf"^\W*Method:\s*selected\s+{re.escape(d.as_posix())}\s+{w}\b", text, re.M) else (
+                f"the prereg tests the winner: 'Method: selected {d.as_posix()} {w}'")
+        if (d / "trial.md").read_text() not in text:
+            return f"the brief does not hold {d}/trial.md unchanged: write it with `idea.py brief {d.name} {f}`"
+        if not retry:
+            twin = [b for b in Path("experiments").glob("*/calls/exec_p*.PROMPT.md") if b.resolve() != f.resolve() and
+                    f"Basis: selection {d.as_posix()}\n" in b.read_text(errors="replace")]
+            if twin:
+                return f"{twin[0]} already runs this selection; a repeat of a failed run is `Basis: retry {twin[0].name}`"
+        return ""
+    pid = re.match(r"`?([\w.-]+)`?[\s/]+(S\d+)", step)
+    if pid and plan.meta(plan.PLANS / pid.group(1)).get("made", t0) < t0:
+        return ""                                              # a plan from before the idea cycle keeps its steps
+    if retry:
+        o = f.parent / Path(retry.group(1)).name
+        if not o.is_file() or o.resolve() == f.resolve():
+            return f"it repeats no brief here: {retry.group(1)}"
+        if "Basis: selection " in o.read_text(errors="replace"):
+            return f"the run it repeats came from a selection: keep that brief's fixed text ({o.name})"
+        if o.stat().st_mtime < t0:
+            return ""
+    if re.match(r"user\b", step):                               # the user asked for this run in their own words
+        q = re.search(r"[\"“'](.{4,})[\"”']", step)
+        return "" if q and plan.said(q.group(1)) else "no message of the user holds the words of 'Plan step: user': quote them exactly"
+    m = re.search(r"^\W*Method:\s*unchanged\b\W*(.*)$", text, re.M)
+    if not m or len(m.group(1)) < 15 or ";" not in m.group(1):
+        return METHOD
+    if re.search(r"^\W*Contribution:\s*new\b", text, re.M):
+        return "'Contribution: new' is a method of ours, not 'Method: unchanged': it starts from an idea cycle (PROCESS.md 'Step 1: Idea cycle')"
+    if pid and plan.step_of(f)[1] == "idea":
+        return "an idea step runs only its selection's trial"
+    return ""
+
+
+def show() -> int:
+    for d in sorted(IDEAS.glob("*/")):
+        if not (d / "select.md").is_file():
+            print(f"IDEA {d.name}: no selection yet: " + ((d / "cycle.done").read_text().strip() if (d / "cycle.done").is_file() else "running or stopped"))
+            continue
+        why, runs = verify(d), trial_runs(d)
+        out = why or "selected " + ", ".join(selection(d)["chosen"])
+        if not why:
+            out += "; trial " + ", ".join(f"{b.parent.parent.name}/{b.name.split('.')[0]}" for b, _ in runs) if runs else "; TRIAL NOT STARTED"
+            if any(r.is_file() for _, r in runs) and not d.name.endswith("-2") and not (d / "winner.md").is_file() and not (IDEAS / f"{d.name}-2").exists():
+                out += f"; its result is here: read it, then idea_advance (a winner) or idea_again {d.name} (none)"
+        print(f"IDEA {d.name}: {out}")
+    return 0
+
+
+def main(a) -> int:
+    if a[:1] == ["check"] and not Path("kit.json").is_file() and not IDEAS.is_dir():
+        return 0                                               # no project settings, no idea cycle
+    if not Path("CHARTER.md").is_file():
+        die("run it from the project root (no CHARTER.md here)")
+    c, r = (a[0] if a else ""), a[1:]
+    if c == "check" and len(r) == 1:
+        why = check(Path(r[0]))
+        return print(why, file=sys.stderr) or 1 if why else 0
+    if c == "valid" and len(r) == 1:
+        selection(cycle(r[0]))
+        return 0
+    if c == "remedies" and len(r) == 2:
+        remedies(cycle(r[0]) / f"{r[1]}.md")
+        return 0
+    try:
+        return {"new": lambda: new(*r), "again": lambda: again(*r), "pack": lambda: pack(*r), "trial": lambda: trial(*r),
+                "brief": lambda: brief(r[0], r[1], r[2] if len(r) > 2 else None), "show": show}[c]()
+    except (KeyError, IndexError, TypeError):
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

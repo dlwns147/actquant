@@ -76,6 +76,9 @@ Evidence moved out of PROCESS.md, quoted as it was, under the section and paragr
 - "(a sandbox comparison, 12-06: the PI that fixed code itself changed a shared data loader with no prereg revision in 4 of 4 runs; the executor route reported it as `blocked` and it went through a revision and a review)"
 ### Step 5, pre-launch check
 - "(12-11: subset ran 29 full launch checks in 48 h, 385k input each, up to launch_5 for one experiment)"
+- 12-19 (261219-1121): subset E-0107 was checked four times in a morning (4, 4, 6, 6 issues), later ones mostly in code the first
+  packet already held and about failed submissions, empty markers or inherited settings; ~2.5 h with four lanes idle. Hence
+  `blocks: result | recovery` and the complete list in the first check.
 - "(12-09: a reversed sign passed five design reviews and cost a second full run)"
 ### Step 8, Close
 - "(12-09: results were called final with the audit pending and the breakdown empty)"
@@ -306,3 +309,58 @@ the PI's draft and, applied automatically, let one author change a direction wit
 alone do not stop an item being narrowed or dropped. Now: `Framing source:` in task.md (Codex's own framing quoted,
 or a blind sol framing call; `cx` / `cxm` / `cl` refuse an author call without it), `refined` applied at once but
 `restated` taken to a consult, and open items mapped to what the probe does with each or deferred with a reason.
+
+## 12-18 (a baseline relabelled as our method: work/1218-baseline-as-ours, Claude + Codex astra)
+### Portfolio (no contribution, not our method; `Contribution:` in contest briefs)
+qtopics: the proof review of DV-42 recorded `design: none` (the proposed objective was already inside an existing
+baseline), yet D-1218-STATECLOSE scheduled a contest with that baseline "as derived method" and the PI defended its
+merits to the user. The empty method slot, with zero completed cycles, was filled by the baseline; Codex ranked the
+PI's options without asking whose method it was. User: "no contribution, then it is not our method".
+Second look at the live records (pi2.md, codex2.md): (1) findings.md had settled the same equivalence on 12-15
+(261215-1445-hybrid-crosstime K2) while the charter still named that term as the project's method; DV-42 re-derived it.
+(2) The kit's own line, "the shortest route to its acceptance test from the best derived design", was copied into
+option 1 after the review had said `design: none`. (3) The PI's choice was "attached -> option 2"; Codex's review
+extended it to "attached -> the contest is still worth running" (as a baseline contest); both were "option 1", so it
+was recorded as agreement. (4) DV-43's task turned "baseline contest" into "the derived method". (5) The reading's
+`does_not_show` held every limit the reply left out.
+
+## 12-19 (the PI owned the agenda: work/1219-pi-starts, Claude + Codex astra)
+### Joint plan (replaces Decision review, batch Direction, the blind framing call, Follows / Differs, the `Cycle` line)
+Four projects, 36 h: 98 of 112 decisions cited a Codex source, yet the PI decided that a decision was needed, worded the
+question, wrote the options and chose the facts; Codex ranked. subset D-0757: the PI's facts packet left out that the same
+family had already been scored and failed, and D-0755 rested on it; a PI draft answered a user question within a
+minute and became the main candidate (drv-0022, drv-0023 closed `known` in 40 min). qtopics: a 48-question result went to
+Codex and the scouts as the premise while a 1,648-question result was on record. The earlier rules all acted after the PI
+had posed the question. Cost, measured: decision reviews were 6 % of Codex tokens, scouts and gates 40 %, derivations
+27 %; so the plan caps scouts and derivations. The strategy review after three closures had run on sol low; the user
+asked for astra where the direction is set.
+
+### Joint plan: baseline first, final score early, the user confirms what is measured; two-miss rule (work/1219-strengths)
+Who was right at the turning points of four projects, judged separately by Codex and a fresh Claude (40 and 38 events,
+overlapping): Codex 16 / 11, Claude 7 / 6, neither 8 / 9, the user 6 / 5. Codex was mostly right as a critic (confounds,
+equivalence to known methods, counterexamples) and weak in forecasts (qtopics DV-24: +1 point forecast, +50 measured;
+actquant E-0148: 0/8 and 1/8); Claude was stronger at building what worked and overread first results. Neither had
+a new method that clearly beat the strongest baseline. subset: no derived allocation reached the final test in about two weeks;
+qtopics: the charter's strongest baseline was still pending after ten days; dl_imp: both built or reviewed moving-object
+tasks that stopped on contact until the user asked (G-10).
+
+### Theory stop, `Changes:` line, reachable thresholds, questions to the user kept (work/1219-progress, Claude + Codex astra)
+24 h to 12-19 05:00: 55 derivations in three projects, none with a design on record that went to a test; no goal met, no method of
+a project's own scored against its baseline. subset: four plans in two hours, drv-0022 to 0025 all ended at the same missing
+piece; actquant: lup1, fpt1, ops1, tbr1 all `known`. The closure count and the two-miss rule did not act because a `known` or
+non-predictive derivation is neither a closed candidate nor a missed forecast. qtopics p52: a 5 % bar where the largest possible
+value was 0.73 %, kept by the referee. actquant: two referees dropped both planners' question to the user; dl_imp asked, and
+the user redirected both goals (G-11).
+
+### Usage 12-19 (02:14-08:14 against the 6 h before; user 12-19 "apply")
+Four projects, API price: $163 -> $193. Executors $30 -> $58 (27 calls, 63 turns each, nearly all one command, 19% with a wait);
+joint plans and referees $17, 14 of 19 astra plans only because any line of goal_sources.md had changed, 8 of 26 plans never started
+anything (dl_imp: 6 plans in 53 min while the user wrote). 35 failed runs. Hence the turn rule of the executor, the marks in
+goal_sources.md, one plan for a run of messages, `Failed because:`, `stop_here`. Not adopted: two referees (about +$11 per 6 h, no
+evidence the single one errs). Slot gate: 18 waits of one project at the small-container cap of 2 calls; load alone held calls at 95% idle.
+
+## 12-19 Idea cycle (trial in two projects)
+- December: about 1,044 gated candidates, 57 PASS lines; the results that moved a project came mostly from outside the scouts (an inspection of raw failures, a published cost with a planner, a simple control that beat the proposal).
+- The user: "the PI will choose alone again". Records of 12-18/19: joint decisions were real, but the PI set the candidate set, read the branch, added rejection rules and wrote the brief.
+- Claude and Codex designed it blind and merged it. Codex gave up ranking by the referee's forecast of gain for one slot per author; Claude gave up the PI's own candidate, the recoverability gate and three rounds.
+- The review of the code by Codex found that the PI could name the winner and rewrite an author's answer; the reading now names the winner and every answer is compared with its call record.

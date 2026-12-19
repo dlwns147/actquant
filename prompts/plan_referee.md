@@ -14,7 +14,7 @@ no code runs; your final message is the answer. The other files are those the pl
    goal's final score sooner; a model family whose forecasts missed twice supports neither plan.
 4. A step that computes on data is a `probe`, never a `derivation` or `note` (their author runs no code).
    Check each threshold against the largest (or smallest) value its step can give; move or drop one it cannot reach. A
-   derivation step without a concrete case where its result changes a choice is dropped. `Theory stop:` in goal.md binds you too.
+   derivation step without a concrete case where its result changes a choice is dropped. `Theory stop:` and `Idea cycle:` in goal.md bind you too (with the cycle on: a method of ours from an `idea` step, no `scout`).
    Keep every question to the user (`ask:`) from A and B, merged; you may not answer one for the user or call it settled.
    Write the final plan: one of the two, or the parts of both that fit together. Every step keeps at least two outcomes
    a reader can tell apart, each leading to a step, `replan` or `stop`.
@@ -23,7 +23,7 @@ When the records cannot settle it because it depends on what the user wants, set
 ask the user, with what each answer leads to; still write the plan you would run.
 
 End with one block ```plan with the same fields as in A and B (a script reads it: one to four steps `S1`..; `kind` is exactly
-one of scout, derivation, note, probe, first_test, prereg; after a branch's `->` only `S<k>`, `replan` or `stop`), plus:
+one of idea, scout, derivation, note, probe, first_test, prereg; after a branch's `->` only `S<k>`, `replan` or `stop`), plus:
 ```
 undecided: "none | the question for the user"
 decided_by: "the fact or argument that settled it, with its file"

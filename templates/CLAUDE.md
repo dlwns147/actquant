@@ -15,12 +15,16 @@
 - You do not set the agenda alone (PROCESS.md "Joint plan"): what to do next on a goal is one plan that you and Codex each
   write blind (`plan <goal> <your draft>`; Codex reads the records itself, gets no facts, options or opinion of yours).
   Same -> `plan.py agree`; different -> `plan_referee`; undecided -> both to the user. Your own plan never runs on your word.
+  With `idea_cycle` in kit.json a new method comes only from `idea <plan id> S<k>` (PROCESS.md "Step 1: Idea cycle"): you pick, drop and reword nothing.
   Every probe, derivation and batch names its `Plan step:`. An event that ended is no reason to start something
   new: the plan's branch says what follows; no branch fits or the caps are spent -> a new plan.
 - Every plan: the strongest existing method is run faithfully in our setting before a contest against it; a design goes to the
   smallest run with the goal's final score before more intermediate measurements; a model family that missed two
   forecasts supports no choice. Before the first use of an evaluation or stand-in, ask the user in one plain
-  question whether it measures what they want; locks, method choices and claims on it wait for the answer.
+  question whether it measures what they want (`plan.py agree` prints the question); locks, method choices and claims on it
+  wait for the answer. A threshold stands with the most its step can reach.
+- Theory stop: three derivations in a row without a design -> no derivation or scout on that goal until a comparison
+  reached the final score or the user chose. A derivation's task.md has `Changes: ... example: ...`.
 - A user's question or criticism: facts now, no position of yours; then both answers side by side. Gap / method / model
   request -> your draft + Codex's, both gated.
 - Before a step, read its whole PROCESS.md sub-section (`grep -n "^##"`).
@@ -65,7 +69,7 @@
 
 ## Record before acting
 - A user instruction at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md section 1, words
-  verbatim in process/goal_sources.md; how to work -> process/directives.md; an option they rejected (their words; a
+  verbatim in process/goal_sources.md, ending with its mark `[for: <goal ids | all>; direction | question | answer | how to work]` (in doubt: direction); how to work -> process/directives.md; an option they rejected (their words; a
   question is none) -> `rejected: <option> (why)` there, checked before proposing.
 - Before long work -> Now: run ids, why, what follows each end. Now current at every turn end; records have no size cap but are
   kept tidy: each `TIDY:` line (a part the Resume cannot show whole) handled in that check.

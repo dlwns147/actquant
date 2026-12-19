@@ -146,6 +146,12 @@ def lock_ok(exp: Path) -> str:
     pre, lock = exp / "prereg.md", exp / "prereg.lock"
     if not pre.exists():
         return ""
+    root = exp.resolve().parent.parent
+    if (root / "kit.json").is_file() and (root / "CHARTER.md").is_file():      # a method nobody selected takes no full run (user 12-19)
+        import subprocess
+        r = subprocess.run([sys.executable, str(Path(__file__).with_name("idea.py")), "check", str(pre.resolve())], cwd=root, capture_output=True, text=True)
+        if r.returncode:
+            return f"{exp.name}: {r.stderr.strip()[-600:]}"
     reviewed = list(exp.glob("review_*.md"))
     if not lock.exists():
         return f"{exp.name}: in review, not locked (PROCESS step 4); only probes run before the lock" if reviewed else ""
