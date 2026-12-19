@@ -137,3 +137,65 @@
 {"run_id": "E-0165-p2-wpd-w4", "event": "end", "rc": 0, "t": 1797663912}
 {"run_id": "E-0165-p2-wpd-w1", "event": "end", "rc": 0, "t": 1797663913}
 {"run_id": "E-0165-p2-wpd-w2", "event": "end", "rc": 0, "t": 1797663914}
+{"run_id": "E-0165-p2-cap-t0", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t1", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t10", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t11", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t2", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t3", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t4", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t5", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t6", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t7", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t8", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-t9", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s0", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s1", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s10", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s11", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s2", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s3", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s4", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s5", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s6", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s7", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s8", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-grad-s9", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-rep-g0", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-rep-g1", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-rep-g2", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-rep-g3", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-rep-g4", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-rep-g5", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-rep-g6", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-rep-g7", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-teacher12", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wp-w0", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wp-w1", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wp-w2", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wp-w3", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wp-w4", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wp-w5", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wp-w6", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wpd-w0", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wpd-w1", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wpd-w2", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wpd-w3", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wpd-w4", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-wpd-w5", "status": "done", "rc": 0, "note": "PI reconcile 12-19: from the run's own end event"}
+{"run_id": "E-0165-p2-cap-g0", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-cap-g1", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-cap-g2", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-cap-g3", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-cap-g5", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-cap-g6", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-cap-g7", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-cap-smoke", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-grad-g0", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-grad-g1", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-grad-g2", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-grad-g3", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-grad-g4", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-grad-g5", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-grad-g6", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0165-p2-grad-g7", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}

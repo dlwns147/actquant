@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-19 15:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-19 21:27 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 167 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 0 · measured GPU-h 767.7 · claims 180 · graveyard 179 · open decisions 85
+Experiments 168 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 16 · measured GPU-h 769.7 · claims 180 · graveyard 179 · open decisions 86
 
 ## Decisions (newest first)
 
@@ -135,9 +135,10 @@ Experiments 167 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0167](experiments/E-0167/) |  |  |  | – | – | running | – | – | 0 |
-| [E-0166](experiments/E-0166/) |  |  |  | – | – | running | – | – | 0 |
-| [E-0165](experiments/E-0165/) |  |  |  | – | – | – | – | – | 0 |
+| [E-0168](experiments/E-0168/) |  |  |  | – | – | failed | – | – | 101 (16 running) |
+| [E-0167](experiments/E-0167/) |  |  |  | – | – | p1 | – | – | 0 |
+| [E-0166](experiments/E-0166/) |  |  |  | – | – | p1 | – | – | 25 |
+| [E-0165](experiments/E-0165/) |  |  |  | – | – | – | – | – | 62 |
 | [E-0164](experiments/E-0164/) |  |  |  | – | – | p1 | – | – | 18 |
 | [E-0163](experiments/E-0163/) |  |  |  | – | – | – | – | – | 97 |
 | [E-0162](experiments/E-0162/) |  |  |  | – | – | p1 | – | – | 0 |
@@ -194,7 +195,6 @@ Experiments 167 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 | [E-0106](experiments/E-0106/) | E-0106 — length-resolved cost of KIVI g128 low-bit KV vs recurrent-st… | per (task, bin), paired mean score difference of each step … |  | – | – | smoke_pending | – | – | 81 |
 | [E-0105](experiments/E-0105/) | Preregistration — E-0105: Is recurrent-state compression damage recov… | (question) On items where a GGA+PW-compressed state makes t… | small-to-new (engine98i: per-row state codec switch at generated step t; re-prefill continuation runner) | – | – | running | – | – | 14 |
 | [E-0104](experiments/E-0104/) | E-0104 — measurement: how KV quantization (and state compression) tur… |  |  | – | – | done_exec_1 | – | – | 0 |
-| [E-0103](experiments/E-0103/) | E-0103 — PoC (PI-21): does a termination-hazard calibration score ran… |  |  | – | – | – | – | – | 0 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -533,6 +533,7 @@ Adopted claims by gate class: moderate 8, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0168](experiments/E-0168/) |  | – | – | – | 1.96 |
 | [E-0167](experiments/E-0167/) |  | – | – | – | 0.00 |
 | [E-0166](experiments/E-0166/) |  | – | – | – | 0.00 |
 | [E-0165](experiments/E-0165/) |  | – | – | – | 0.00 |

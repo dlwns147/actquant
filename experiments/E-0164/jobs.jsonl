@@ -39,3 +39,6 @@
 {"run_id": "E-0164-srvrc0-GGA579-B240-r1", "event": "end", "status": "done", "rc": 0, "start": 1797657278, "end": 1797657958, "where": "gs15 gpu 6"}
 {"run_id": "E-0164-srvrc0-DP579-B240-r1", "event": "end", "status": "done", "rc": 0, "start": 1797657281, "end": 1797657985, "where": "gs15 gpu 7"}
 {"run_id": "E-0164-srvrc0-STEP579-B240-r1", "event": "end", "status": "done", "rc": 0, "start": 1797657276, "end": 1797658027, "where": "gs15 gpu 5"}
+{"run_id": "E-0164-A-DP579", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0164-A-GGA579", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
+{"run_id": "E-0164-A-STEP579", "status": "done", "rc": null, "note": "PI reconcile 12-19: no end line was written and the exit code is not known; no such process on gs15 at 21:30; the executor call that ran it ended and its probe report was read"}
