@@ -1,0 +1,3 @@
+- Same DB7 rows as E-0169 p5 (experiments/E-0169/results/probes/p5.md, copied as earlier/E-0169-p5.md): there the plan HX1017 also cut caps (31.7 % vs 46.5 % MATH) and scored 66.2 / 78.2 with finished-item accuracy unchanged.
+- E-0168 p4 reading (earlier/E-0168-p4_reading.md): with caps scored zero, accuracy = P(finish) x P(correct | finish); bounding the state norm did not help.
+- User G-97: codec change allowed if hardware-friendly; G-99: long-input deferred, RULER not measured.
