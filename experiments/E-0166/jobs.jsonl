@@ -1,0 +1,50 @@
+{"run_id": "E-0166-p1-smoke", "event": "submitted", "t": 1797663015, "gpu": 1, "eta": "3 min"}
+{"run_id": "E-0166-p1-smoke", "event": "end", "rc": 0, "t": 1797663024, "gpu": 1, "layers": "0"}
+{"run_id": "E-0166-p1-L0-g7", "event": "submitted", "t": 1797663086, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L0-g7", "event": "end", "rc": 0, "t": 1797663168, "gpu": 7, "layers": "0"}
+{"run_id": "E-0166-p1-L1-g7", "event": "submitted", "t": 1797663168, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L1-g7", "event": "end", "rc": 0, "t": 1797663249, "gpu": 7, "layers": "1"}
+{"run_id": "E-0166-p1-L2-g7", "event": "submitted", "t": 1797663249, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L2-g7", "event": "end", "rc": 0, "t": 1797663330, "gpu": 7, "layers": "2"}
+{"run_id": "E-0166-p1-L3-g7", "event": "submitted", "t": 1797663330, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L3-g7", "event": "end", "rc": 0, "t": 1797663411, "gpu": 7, "layers": "3"}
+{"run_id": "E-0166-p1-L4-g7", "event": "submitted", "t": 1797663411, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L4-g7", "event": "end", "rc": 0, "t": 1797663493, "gpu": 7, "layers": "4"}
+{"run_id": "E-0166-p1-L5-g7", "event": "submitted", "t": 1797663493, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L5-g7", "event": "end", "rc": 0, "t": 1797663585, "gpu": 7, "layers": "5"}
+{"run_id": "E-0166-p1-L6-g7", "event": "submitted", "t": 1797663585, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L6-g7", "event": "end", "rc": 0, "t": 1797663666, "gpu": 7, "layers": "6"}
+{"run_id": "E-0166-p1-L7-g7", "event": "submitted", "t": 1797663666, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L7-g7", "event": "end", "rc": 0, "t": 1797663749, "gpu": 7, "layers": "7"}
+{"run_id": "E-0166-p1-L8-g7", "event": "submitted", "t": 1797663749, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L8-g7", "event": "end", "rc": 0, "t": 1797663830, "gpu": 7, "layers": "8"}
+{"run_id": "E-0166-p1-L9-g7", "event": "submitted", "t": 1797663830, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L9-g7", "event": "end", "rc": 0, "t": 1797663913, "gpu": 7, "layers": "9"}
+{"run_id": "E-0166-p1-L10-g7", "event": "submitted", "t": 1797663913, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L10-g7", "event": "end", "rc": 0, "t": 1797663995, "gpu": 7, "layers": "10"}
+{"run_id": "E-0166-p1-L11-g7", "event": "submitted", "t": 1797663995, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L11-g7", "event": "end", "rc": 0, "t": 1797664076, "gpu": 7, "layers": "11"}
+{"run_id": "E-0166-p1-L12-g7", "event": "submitted", "t": 1797664076, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L12-g7", "event": "end", "rc": 0, "t": 1797664158, "gpu": 7, "layers": "12"}
+{"run_id": "E-0166-p1-L13-g7", "event": "submitted", "t": 1797664158, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L13-g7", "event": "end", "rc": 0, "t": 1797664239, "gpu": 7, "layers": "13"}
+{"run_id": "E-0166-p1-L14-g7", "event": "submitted", "t": 1797664239, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L14-g7", "event": "end", "rc": 0, "t": 1797664320, "gpu": 7, "layers": "14"}
+{"run_id": "E-0166-p1-L15-g7", "event": "submitted", "t": 1797664320, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L15-g7", "event": "end", "rc": 0, "t": 1797664402, "gpu": 7, "layers": "15"}
+{"run_id": "E-0166-p1-L16-g7", "event": "submitted", "t": 1797664402, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L16-g7", "event": "end", "rc": 0, "t": 1797664484, "gpu": 7, "layers": "16"}
+{"run_id": "E-0166-p1-L17-g7", "event": "submitted", "t": 1797664484, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L17-g7", "event": "end", "rc": 0, "t": 1797664566, "gpu": 7, "layers": "17"}
+{"run_id": "E-0166-p1-L18-g7", "event": "submitted", "t": 1797664566, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L18-g7", "event": "end", "rc": 0, "t": 1797664648, "gpu": 7, "layers": "18"}
+{"run_id": "E-0166-p1-L19-g7", "event": "submitted", "t": 1797664648, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L19-g7", "event": "end", "rc": 0, "t": 1797664729, "gpu": 7, "layers": "19"}
+{"run_id": "E-0166-p1-L20-g7", "event": "submitted", "t": 1797664729, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L20-g7", "event": "end", "rc": 0, "t": 1797664810, "gpu": 7, "layers": "20"}
+{"run_id": "E-0166-p1-L21-g7", "event": "submitted", "t": 1797664810, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L21-g7", "event": "end", "rc": 0, "t": 1797664891, "gpu": 7, "layers": "21"}
+{"run_id": "E-0166-p1-L22-g7", "event": "submitted", "t": 1797664891, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L22-g7", "event": "end", "rc": 0, "t": 1797664973, "gpu": 7, "layers": "22"}
+{"run_id": "E-0166-p1-L23-g7", "event": "submitted", "t": 1797664973, "gpu": 7, "eta": "3 min"}
+{"run_id": "E-0166-p1-L23-g7", "event": "end", "rc": 0, "t": 1797665055, "gpu": 7, "layers": "23"}

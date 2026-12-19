@@ -529,7 +529,9 @@ def check(a) -> int:
         rd = rd / "reading.md" if rd and rd.is_dir() else rd
         if rd and rd.is_file():
             for pl in re.findall(r"^\s*plan:\s*(.*)$", rd.read_text(errors="replace"), re.M):
-                to = re.findall(r"(?:->|→)\s*(S\d+|replan|stop)\b", part(pl, pid))
+                # the branch it lands on comes first; a sentence after it may name the other one (261219-1814)
+                own = re.split(r"(?<=\bstop)[.;|]\s|(?<=\breplan)[.;|]\s|(?<=S\d)[.;|]\s|(?<=S\d\d)[.;|]\s", part(pl, pid))[0]
+                to = re.findall(r"(?:->|→)\s*(S\d+|replan|stop)\b", own)
                 if names(pl, pid) and to and to[-1] != sid:
                     die(f"{rd} says the result leads to {to[-1]}, not {sid}")
     print(step.get("advances", "none"))

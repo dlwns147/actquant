@@ -4,21 +4,21 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
 - Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8, credited to the allocator: against the GGA+PW rule 7 MB +14..+19 MATH (older items); 9.1 MB MATH +3.7+-1.2 (dev) and +1.5 n.s. (new items), Zebra +3.5 [0.03, 7.05]; 10.1 MB the rule is nominally ahead. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1).
-- Plan: G-80: 1219-1539-G_80 (Codex's, DEC-1219-ae): S1 derivation wlw1 (width law of the re-rounded state) -> S2 equal-byte DP with the first-power price (0 GPU-h) -> S3 contest against GGA+PW, DB7 and the squared-law twin (<= 64 GPU-h, reference execution allowed; speed apart). Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
+- Plan: G-80: 1219-1822-G_80 (Codex's; PI's first step the same; DEC-1219-ak): S1 idea cycle at 6,998,368 B state, K3 KV: two blind authors, referee, one trial of GGA+PW, DB7 and two remedies on unused MATH / ZebraLogic items (<= 64 GPU-h), plan ordering forecasts frozen first -> replan. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
-- Running: Codex's blind plan for G-80 (PI draft written first: process/plans/G-80.draft.md). No GPU job.
-- Result 12-19 evening: K4 (kept response) retired, both readings (DEC-1219-ah). E-0166: own re-rounding follows about the squared law from 4 bits; the slow fall is the width-free fp8 queue floor + saturation at 2-3 bits. Both readings: first-power price retired as an allocator, S3 not run (DEC-1219-ai).
+- Running: idea cycle 1219-1822-G_80-S1 (model calls, no GPU; why: a state cost model built from the 7 MB failures; ends at the trial text). gs15 and Slurm idle until the trial brief exists.
+- Retired 12-19: K4 kept response (DEC-1219-ah); first-power width price (DEC-1219-ai: slow fall = width-free fp8 queue floor + saturation at 2-3 bits).
 - Reply owed: none.
-- Next: compare the two plans -> agree or referee -> first step; with the idea cycle on (kit 1f9aab4) a new method comes only from an `idea` step. KV: no test ready.
-- Done today: E-0156 (p123_summary.md): STEP+PW and PACE-4/8 lose 7-20 points to the DP, fp32 state better only at 7 MB (+31 / +67). E-0157 / 0158: norm drift in 5 heads, caused by scale feedback, harm not shown. E-0159: 7 plans at one peak, 6.2-6.5k tok/s warm. E-0161: the old scored path carries the mismatch (subtraction noise, 51 fast-decay heads), packed equals float64 (DEC-1219-y). E-0162: seven arms fit 41-62 GPU-h on unused MATH items. E-0160: STEP / PACE codecs repaired. E-0163 p1: seven plans equal the reference but one code in three plans, cause known (DEC-1219-z). E-0163 p2 / E-0164 p1: 0 unexplained after RC=0 but one code at the prompt-to-decode step, explained by a signed boundary; pivots unclassified; 20-36 and 8-17 GPU-h (DEC-1219-aa).
+- Next: trial brief (`idea.py brief`, `ex`) as soon as the cycle ends. KV: no test ready.
+- Done today: E-0156: STEP+PW and PACE-4/8 lose 7-20 points to the DP; fp32 state better only at 7 MB (+31 / +67). E-0157 / 0158: norm drift in 5 heads from scale feedback, harm not shown. E-0159: seven plans at one peak. E-0161 / 0163 / 0164: engine equals the reference after RC=0 but one boundary code; 3.1-5.2k tok/s. E-0162: seven arms fit 41-62 GPU-h on unused items.
 - Closed 12-19: lup1, fpt1, ops1, tbr1 (known); E-0144 p2, E-0154 unresolved. 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted); p65_chain logs (rc=0).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d, PI decision), KV first (G-81), JSD as the required score (G-87).
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
 
 ## Queue (last progress)
-- [12-19 06:0x] G-91 candidate K4 (kept response to a past write; both gates moderate after the split): First test stage A, 3 GPU-h, no accuracy, design in scouts/261219-0458-IP4E/regate_K4_claude.md; starts if E-0157 fails (the plan's alternative).
+- [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.
 - [12-18 23:5x] R: G-80/G-81 KV cost model: note kvft1 (Codex) = no test now: no candidate differs from the strongest full K/V rival with a clear margin (E-0151 already has DEFECT key score wrong, gradient right on K4V2 vs K3V3). Blocker: a new account of finite K/V error during long decoding -> an area of the next G-90 batch.
 - [12-17 09:5x] 72 MB joint loss: interaction term (G-56, P68HG).

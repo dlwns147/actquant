@@ -50,7 +50,7 @@ Answer, for the results together:
   not the model; a missed derived prediction goes back to its author. Prefer a derivation as `next` when the result
   leaves a mechanism to explain.
 - **plan** (when `plan.md` is here): which branch of the step this result lands on, judged by the numbers and not by the
-  hoped-for reading: `<plan id> S<k>: <outcome> -> <S<j> | replan | stop>`; the step itself when it is not finished;
+  hoped-for reading: `<plan id> S<k>: <outcome> -> <S<j> | replan | stop>`; exactly one arrow, the branch this result lands on, never the other branches; the step itself when it is not finished;
   `uncovered` when no branch fits, the outcome is inside its noise, or the result shows a premise of the plan is false.
   A result that serves two plans gets one `plan:` line per plan.
 - **next**: your proposal for the step that would most change the decision now: the hypothesis it tests, the design
