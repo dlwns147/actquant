@@ -1,0 +1,2 @@
+The user's words, 12-19 about 15:15 and 15:40: "왜 아무것도 제안을 안함" (why do you propose nothing) and "왜 모델링안하냐고" (I am asking why you are not doing the modelling).
+Context: since 11:00 the work on this goal went into checking the packed engine. The plan in force runs one candidate price (kept response to a past write, E-0165). What mathematical modelling of the state quantization cost should be done now, and in what order?
