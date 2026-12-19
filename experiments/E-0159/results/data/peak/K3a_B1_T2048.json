@@ -1,0 +1,50 @@
+{
+ "row": "K3a",
+ "B": 1,
+ "T": 2048,
+ "label": "U3",
+ "splan": "/SSD/actquant_rloop/E-0159/plans/plan_a.pt",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "weights_alloc": 3206154240,
+ "dev_after_weights": 3915579392,
+ "plan_sha256": "deb606146f5cc55733ef7aa24cc7f2ee21ef8373cbc377f495e781984d36eb7c",
+ "kv_seq_bytes_Tcap": 22020096,
+ "state_bytes_per_seq_engine": 6998272,
+ "slice_alloc_per_row": 29024256.0,
+ "MF": 1,
+ "scratch_per_row": 2162688.0,
+ "conv_state_bytes_per_row": 1572864,
+ "live_width_hist": {
+  "4": 110,
+  "2": 491,
+  "6": 77,
+  "8": 19,
+  "3": 71
+ },
+ "live_codes_aux_bytes_per_row": 5376256,
+ "live_queue_bytes_per_row": 1622016.0,
+ "live_state_bytes_per_row": 6998272.0,
+ "ledger_bytes": 6998368,
+ "ledger_minus_live": 96.0,
+ "ledger_side_bytes_not_resident": 96,
+ "n_in_min_max": [
+  51,
+  51
+ ],
+ "alloc_before_run": 10366355968,
+ "peak_alloc": 10696768000,
+ "peak_reserved": 10791944192,
+ "dev_peak_used": 11595350016,
+ "wall": 37.85952377319336,
+ "n_gen_min_max_mean": [
+  1997,
+  1997,
+  1997.0
+ ],
+ "total_len_min_max": [
+  2048,
+  2048
+ ],
+ "peak_alloc_minus_weights_per_seq": 7490613760.0,
+ "dev_peak_minus_after_weights_per_seq": 7679770624.0
+}

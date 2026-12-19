@@ -1,0 +1,348 @@
+{
+ "a": {
+  "file": "/SSD/actquant_rloop/E-0159/plans/plan_a.pt",
+  "sha256_file": "deb606146f5cc55733ef7aa24cc7f2ee21ef8373cbc377f495e781984d36eb7c",
+  "bits_sha256": "690e24ffe76172492696f007136f398f4d0507971c02ba17336a82923d7432ad",
+  "hist": {
+   "2": 491,
+   "3": 71,
+   "4": 110,
+   "6": 77,
+   "8": 19
+  },
+  "bytes": 6998368,
+  "slack": 0,
+  "per_width_bytes": {
+   "2": {
+    "codes": 2011136,
+    "row_factor_fp16": 0,
+    "col_factor_fp16": 125696,
+    "group32_row_factors_fp16": 502784
+   },
+   "3": {
+    "codes": 436224,
+    "row_factor_fp16": 18176,
+    "col_factor_fp16": 18176
+   },
+   "4": {
+    "codes": 901120,
+    "row_factor_fp16": 28160,
+    "col_factor_fp16": 28160
+   },
+   "6": {
+    "codes": 946176,
+    "row_factor_fp16": 19712,
+    "col_factor_fp16": 19712
+   },
+   "8": {
+    "codes": 311296,
+    "row_factor_fp16": 4864,
+    "col_factor_fp16": 4864
+   }
+  },
+  "queue_bytes": 1622016,
+  "side_bytes": 96,
+  "nominal_units_gga": null
+ },
+ "b": {
+  "file": "/SSD/actquant_rloop/E-0159/plans/plan_b.pt",
+  "sha256_file": "8aa546f91e50c9242d54c8e7e445e9a3ce71646c7aacd25990776018b4ed3264",
+  "bits_sha256": "7c6c631fd06503ebed0ec799c189df4e89d6f773bed582e2799c43d94047745a",
+  "hist": {
+   "2": 491,
+   "3": 81,
+   "4": 96,
+   "6": 80,
+   "8": 20
+  },
+  "bytes": 6998368,
+  "slack": 0,
+  "per_width_bytes": {
+   "2": {
+    "codes": 2011136,
+    "row_factor_fp16": 0,
+    "col_factor_fp16": 125696,
+    "group32_row_factors_fp16": 502784
+   },
+   "3": {
+    "codes": 497664,
+    "row_factor_fp16": 20736,
+    "col_factor_fp16": 20736
+   },
+   "4": {
+    "codes": 786432,
+    "row_factor_fp16": 24576,
+    "col_factor_fp16": 24576
+   },
+   "6": {
+    "codes": 983040,
+    "row_factor_fp16": 20480,
+    "col_factor_fp16": 20480
+   },
+   "8": {
+    "codes": 327680,
+    "row_factor_fp16": 5120,
+    "col_factor_fp16": 5120
+   }
+  },
+  "queue_bytes": 1622016,
+  "side_bytes": 96,
+  "nominal_units_gga": null
+ },
+ "c": {
+  "file": "/SSD/actquant_rloop/E-0159/plans/plan_c.pt",
+  "sha256_file": "7708b7eea09e2c685c508ef1f42607f28050a281eae458ad3efcdec44d6c5a94",
+  "bits_sha256": "45a6e0f8e23eef447b7d5bb7f3f5d6a720850ee4bf4636f38db604e26a56a0b0",
+  "hist": {
+   "2": 427,
+   "3": 149,
+   "4": 107,
+   "6": 68,
+   "8": 17
+  },
+  "bytes": 6998368,
+  "slack": 0,
+  "per_width_bytes": {
+   "2": {
+    "codes": 1748992,
+    "row_factor_fp16": 0,
+    "col_factor_fp16": 109312,
+    "group32_row_factors_fp16": 437248
+   },
+   "3": {
+    "codes": 915456,
+    "row_factor_fp16": 38144,
+    "col_factor_fp16": 38144
+   },
+   "4": {
+    "codes": 876544,
+    "row_factor_fp16": 27392,
+    "col_factor_fp16": 27392
+   },
+   "6": {
+    "codes": 835584,
+    "row_factor_fp16": 17408,
+    "col_factor_fp16": 17408
+   },
+   "8": {
+    "codes": 278528,
+    "row_factor_fp16": 4352,
+    "col_factor_fp16": 4352
+   }
+  },
+  "queue_bytes": 1622016,
+  "side_bytes": 96,
+  "nominal_units_gga": null
+ },
+ "d": {
+  "file": "/SSD/actquant_rloop/E-0159/plans/plan_d.pt",
+  "sha256_file": "1678a59891008874f3fe64f25bb961917ec555c9cfa2c5cca6b4d2458a49363a",
+  "bits_sha256": "f07f019f5720cebcd9658b6541f3cd8063d206a4800c19e1e27c010a234e929b",
+  "hist": {
+   "2": 427,
+   "3": 163,
+   "4": 89,
+   "6": 69,
+   "8": 20
+  },
+  "bytes": 6998368,
+  "slack": 0,
+  "per_width_bytes": {
+   "2": {
+    "codes": 1748992,
+    "row_factor_fp16": 0,
+    "col_factor_fp16": 109312,
+    "group32_row_factors_fp16": 437248
+   },
+   "3": {
+    "codes": 1001472,
+    "row_factor_fp16": 41728,
+    "col_factor_fp16": 41728
+   },
+   "4": {
+    "codes": 729088,
+    "row_factor_fp16": 22784,
+    "col_factor_fp16": 22784
+   },
+   "6": {
+    "codes": 847872,
+    "row_factor_fp16": 17664,
+    "col_factor_fp16": 17664
+   },
+   "8": {
+    "codes": 327680,
+    "row_factor_fp16": 5120,
+    "col_factor_fp16": 5120
+   }
+  },
+  "queue_bytes": 1622016,
+  "side_bytes": 96,
+  "nominal_units_gga": null
+ },
+ "DB7": {
+  "file": "/SSD/actquant_rloop/E-0159/plans/plan_DB7.pt",
+  "sha256_file": "4a5692fb71689d8a24343a73d4c53096a42dfbddc94244feefdc58d9f1563a64",
+  "bits_sha256": "8a51b17004ce1ba8a2a30b7c8833320a7f9bdcb793df333b7311e6844302e982",
+  "hist": {
+   "2": 491,
+   "3": 69,
+   "4": 113,
+   "6": 76,
+   "8": 19
+  },
+  "bytes": 6998368,
+  "slack": 0,
+  "per_width_bytes": {
+   "2": {
+    "codes": 2011136,
+    "row_factor_fp16": 0,
+    "col_factor_fp16": 125696,
+    "group32_row_factors_fp16": 502784
+   },
+   "3": {
+    "codes": 423936,
+    "row_factor_fp16": 17664,
+    "col_factor_fp16": 17664
+   },
+   "4": {
+    "codes": 925696,
+    "row_factor_fp16": 28928,
+    "col_factor_fp16": 28928
+   },
+   "6": {
+    "codes": 933888,
+    "row_factor_fp16": 19456,
+    "col_factor_fp16": 19456
+   },
+   "8": {
+    "codes": 311296,
+    "row_factor_fp16": 4864,
+    "col_factor_fp16": 4864
+   }
+  },
+  "queue_bytes": 1622016,
+  "side_bytes": 96,
+  "nominal_units_gga": null
+ },
+ "HX1017": {
+  "file": "/SSD/actquant_rloop/E-0159/plans/plan_HX1017.pt",
+  "sha256_file": "5ed2465dedcbe319e35a81a7a747e8bc8fb45dfc266f3cbdad92e79160e2991d",
+  "bits_sha256": "ff2b527bc9a31b007ec15eb54730012c5c92ba258acc34960dfc66a11a156531",
+  "hist": {
+   "2": 421,
+   "3": 163,
+   "4": 98,
+   "6": 68,
+   "8": 18
+  },
+  "bytes": 6997856,
+  "slack": 512,
+  "per_width_bytes": {
+   "2": {
+    "codes": 1724416,
+    "row_factor_fp16": 0,
+    "col_factor_fp16": 107776,
+    "group32_row_factors_fp16": 431104
+   },
+   "3": {
+    "codes": 1001472,
+    "row_factor_fp16": 41728,
+    "col_factor_fp16": 41728
+   },
+   "4": {
+    "codes": 802816,
+    "row_factor_fp16": 25088,
+    "col_factor_fp16": 25088
+   },
+   "6": {
+    "codes": 835584,
+    "row_factor_fp16": 17408,
+    "col_factor_fp16": 17408
+   },
+   "8": {
+    "codes": 294912,
+    "row_factor_fp16": 4608,
+    "col_factor_fp16": 4608
+   }
+  },
+  "queue_bytes": 1622016,
+  "side_bytes": 96,
+  "nominal_units_gga": null
+ },
+ "G7": {
+  "file": "/SSD/actquant_rloop/E-0159/plans/plan_G7.pt",
+  "sha256_file": "ec138cc540de93c081483dc0433a00179645380efc23a0d59a85eddab9fffe02",
+  "bits_sha256": "e3d3249c376ab3f4477f7ebe481131287d80ae3a674a80161550085f8ef41f5a",
+  "hist": {
+   "2": 659,
+   "4": 49,
+   "6": 28,
+   "16": 32
+  },
+  "bytes": 6998368,
+  "slack": 0,
+  "per_width_bytes": {
+   "2": {
+    "codes": 2699264,
+    "row_factor_fp16": 0,
+    "col_factor_fp16": 168704,
+    "group32_row_factors_fp16": 674816
+   },
+   "4": {
+    "codes": 401408,
+    "row_factor_fp16": 12544,
+    "col_factor_fp16": 12544
+   },
+   "6": {
+    "codes": 344064,
+    "row_factor_fp16": 7168,
+    "col_factor_fp16": 7168
+   },
+   "16": {
+    "fp16_values": 1048576
+   }
+  },
+  "queue_bytes": 1622016,
+  "side_bytes": 96,
+  "nominal_units_gga": null
+ },
+ "G7c152": {
+  "file": "/SSD/actquant_rloop/E-0159/plans/plan_G7c152.pt",
+  "sha256_file": "baa41c10c15bc3ab09078ec77a0d5f573fffaacd3eeb51c74121f92bbf41d8b8",
+  "bits_sha256": "e3d3249c376ab3f4477f7ebe481131287d80ae3a674a80161550085f8ef41f5a",
+  "hist": {
+   "2": 659,
+   "4": 49,
+   "6": 28,
+   "16": 32
+  },
+  "bytes": 6998368,
+  "slack": 0,
+  "per_width_bytes": {
+   "2": {
+    "codes": 2699264,
+    "row_factor_fp16": 0,
+    "col_factor_fp16": 168704,
+    "group32_row_factors_fp16": 674816
+   },
+   "4": {
+    "codes": 401408,
+    "row_factor_fp16": 12544,
+    "col_factor_fp16": 12544
+   },
+   "6": {
+    "codes": 344064,
+    "row_factor_fp16": 7168,
+    "col_factor_fp16": 7168
+   },
+   "16": {
+    "fp16_values": 1048576
+   }
+  },
+  "queue_bytes": 1622016,
+  "side_bytes": 96,
+  "nominal_units_gga": 969
+ },
+ "G7_vs_G7c152_heads_differ": 0,
+ "QPH_note": "queue per head = 8 pairs x (K + V + 8 B): fp8 p (128 B) + fp8 v (128 B) + two fp32 scales (8 B) = 264 B/pair = 2112 B; 96 B = 4 B x 24 layers side"
+}

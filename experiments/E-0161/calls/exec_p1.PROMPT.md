@@ -1,0 +1,22 @@
+# E-0161 p1 — the first operation where the packed decode step and the scored step differ
+Plan step: 1219-1144-G_80 S1
+Open items: process/readings/E-0159-p1/reading.md `next`: "Compare an existing failing G7 two-bit step with a matched whole-tile control, starting from the saved identical logical state and queue" -> decides whether one correction can qualify the 7 MB path (S2)
+Advances: G-80 state cost model — test (the 7 MB accuracy contest waits for this path)
+Grounding: none — our own two kernels on identical input; no literature claim
+Analysis: With F the scored step and G the packed step, G(x_p) - F(x_s) = [G(x_p) - F(x_p)] + [F(x_p) - F(x_s)]; the resync check isolates the first term. Two classes are mixed in it: about 0.01 % of codes at every width on the same tile (ties at rounding boundaries), and 10,208,655 unequal 2-bit codes in DB7 and in a, 10,208,635-57 in HX1017, c and G7, 9.62 M in b and d. The count hardly moves between plans with 421 to 659 two-bit heads, so it must sit in a few heads that are 2 bit in all of them. With 4 items x 2,048 steps x 16,384 codes = 134 M codes per head, it equals about 8 % of one head. Unknown: which heads, and whether the cause is arithmetic (order of sums, reciprocal), a stale or misaddressed state, factor or queue value, or the harness.
+Derivation: none — no model of ours is tested
+Feeds: D1 state cost model — the memory axis of every 7 MB comparison
+Stop if: the first divergence is found and confirmed on one DB7 case and one b or d outlier; or three named hypotheses are ruled out without finding it. Then report. Do not try the single-tile 8-warp repair again (E-0159 did).
+Executor: sonnet.
+
+Where: gs15 container aqrl_main through `ssh -F /login2-data/leesangjun/.ssh/origin.conf -o BatchMode=yes gs02-gs15 'docker exec -i aqrl_main bash -s' < script`. New folder /SSD/actquant_rloop/E-0161 with copies; never edit another experiment's folder. Any of GPUs 0-7 that shows < 100 MiB right before launch; run independent checks at the same time on different GPUs. Never sacct, scontrol write batch_script, pkill -f, pgrep -f, find /, docker prune; never read ~/.ssh, ~/.claude, ~/.codex/auth.json or HF_TOKEN, print no environment variables; kill only exact PIDs you started. Detached runs with START / EXIT stamps and submitted / eta / end lines in experiments/E-0161/jobs.jsonl (run_id starts with E-0161-).
+Reuse: experiments/E-0159/code (parity159.py, gdn159.py, fq159.py, ana159.py, w3/), capture /SSD/actquant_rloop/E-0159/cap/cap_a.pt (3.3 GB, kept for this), experiments/E-0159/results/probes/p1.md sections 2a-2d.
+
+Work, in this order:
+ 1. Which heads: from the resync check of G7, DB7, a, b and d, unequal codes per (layer, head), and per step for the top heads. Answer first: how many heads hold 99 % of the 2-bit count and of the b / d outliers, when they start, and what is special about them (state norm against fp32, zero or overflowing rows, fp16 factor overflow or underflow, the five drifting heads 22/16, 22/17, 19/14, 19/15, 17/13).
+ 2. First divergence: take one failing step of the worst G7 head. From the identical saved logical state and queue, compare in execution order: input state and queue as each kernel reads them, A O, the written pre-encode tile, row factors, column factors, the values before rounding, codes, factors and queue as written. Report the first unequal quantity, its size, and whether the packed side, the scored side or both differ from a float64 reference of the same formula. Do the same for one ordinary head with only tie-class mismatches.
+ 3. Is it the same on one DB7 case and one b or d outlier.
+ 4. Cause class: arithmetic order | stale or misaddressed value | fp16 range | harness. Name the smallest change that makes the packed step equal to the scored step on these cases, and test it once on the saved cases (not a full qualification).
+ 5. How much it matters, as a fact beside the parity result: for the worst head and for tie-class heads, relative difference of the state and of the layer output after one step, against the difference two runs of the scored path show when only the batch composition changes.
+What follows (fixed by the plan): cause found with a concrete replacement -> qualification of the 7 MB path; unresolved -> the published comparison is qualified instead.
+Budget: 3 GPU-h. No accuracy run. Write results/probes/p1.md (English, answer first, every check with its number) and one section in report.md. Do not commit. Clean your temp files; keep cap_a.pt.
