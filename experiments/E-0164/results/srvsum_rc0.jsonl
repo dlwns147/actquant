@@ -1,0 +1,3 @@
+{"run": "srvrc0-STEP579-B240-r1", "device_peak_mib": 92465, "process_peak_mib": 92456, "wall_s": 734, "tokens": 2555052, "tok_per_s_whole": 3482, "MF": 512, "B": 240, "torch_peak_gib": 87.0, "tok_per_s_after_warmup": 3745}
+{"run": "srvrc0-GGA579-B240-r1", "device_peak_mib": 92329, "process_peak_mib": 92320, "wall_s": 664, "tokens": 2151886, "tok_per_s_whole": 3241, "MF": 512, "B": 240, "torch_peak_gib": 87.0, "tok_per_s_after_warmup": 3462}
+{"run": "srvrc0-DP579-B240-r1", "device_peak_mib": 92509, "process_peak_mib": 92500, "wall_s": 688, "tokens": 2111947, "tok_per_s_whole": 3069, "MF": 512, "B": 240, "torch_peak_gib": 87.0, "tok_per_s_after_warmup": 3465}

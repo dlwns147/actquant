@@ -1,0 +1,113 @@
+{
+ "plan": "/SSD/actquant_rloop/E-0159/plans/plan_DB7.pt",
+ "stat": {
+  "4": {
+   "head_boundaries": 3616,
+   "codes_unequal": 13,
+   "row_unequal": 15,
+   "col_unequal": 69,
+   "O_unequal": 8764,
+   "O_unequal_in_heads_with_equal_parts": 0,
+   "O_max_ulp": 8388608.0,
+   "Opiv_unequal": 0,
+   "code_unexpl": 0,
+   "row_unexpl": 0,
+   "col_unexpl": 0,
+   "boundaries_prompt_end": 452,
+   "interior": 3164
+  },
+  "2": {
+   "head_boundaries": 15712,
+   "codes_unequal": 14,
+   "row_unequal": 176,
+   "col_unequal": 227,
+   "O_unequal": 34639,
+   "O_unequal_in_heads_with_equal_parts": 0,
+   "O_max_ulp": 16763411.0,
+   "Opiv_unequal": 0,
+   "code_unexpl": 0,
+   "row_unexpl": 0,
+   "col_unexpl": 0,
+   "boundaries_prompt_end": 1964,
+   "interior": 13748
+  },
+  "6": {
+   "head_boundaries": 2432,
+   "codes_unequal": 76,
+   "row_unequal": 10,
+   "col_unequal": 56,
+   "O_unequal": 8061,
+   "O_unequal_in_heads_with_equal_parts": 0,
+   "O_max_ulp": 4186823.0,
+   "Opiv_unequal": 0,
+   "code_unexpl": 0,
+   "row_unexpl": 0,
+   "col_unexpl": 0,
+   "boundaries_prompt_end": 304,
+   "interior": 2128
+  },
+  "8": {
+   "head_boundaries": 608,
+   "codes_unequal": 79,
+   "row_unequal": 1,
+   "col_unequal": 20,
+   "O_unequal": 2657,
+   "O_unequal_in_heads_with_equal_parts": 0,
+   "O_max_ulp": 8363072.0,
+   "Opiv_unequal": 0,
+   "code_unexpl": 0,
+   "row_unexpl": 0,
+   "col_unexpl": 0,
+   "boundaries_prompt_end": 76,
+   "interior": 532
+  },
+  "3": {
+   "head_boundaries": 2208,
+   "codes_unequal": 0,
+   "row_unequal": 4,
+   "col_unequal": 22,
+   "O_unequal": 2002,
+   "O_unequal_in_heads_with_equal_parts": 0,
+   "O_max_ulp": 7810.6220703125,
+   "Opiv_unequal": 0,
+   "code_unexpl": 0,
+   "row_unexpl": 0,
+   "col_unexpl": 0,
+   "boundaries_prompt_end": 276,
+   "interior": 1932
+  }
+ },
+ "unexplained": [],
+ "pieces": [
+  [
+   8
+  ],
+  [
+   8
+  ],
+  [
+   8
+  ],
+  [
+   8
+  ]
+ ],
+ "prompts": [
+  [
+   30488,
+   980
+  ],
+  [
+   30130,
+   997
+  ],
+  [
+   30371,
+   932
+  ],
+  [
+   30945,
+   953
+  ]
+ ]
+}

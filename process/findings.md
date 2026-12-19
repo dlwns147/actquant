@@ -1,5 +1,13 @@
 # Findings digests (newest first)
 
+## 2026-12-19 14:5x
+Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. No accuracy was scored since the last digest; the work went into checking that the memory-saving engine computes what the published method specifies.
+
+- Does the packed engine, which really stores the compressed state, reproduce the published arithmetic? Yes for the tested inputs at about 7 MB with one open ruling: on 4 captured items all seven allocations have no unexplained stored value after one change (the engine no longer computes a tile twice), and one 2-bit value differs at the step from prompt to decoding. That value sits 1.1 rounding units from a boundary; a recomputation by the PI reproduces both results. Not yet read by Codex. [E-0163 p2]
+- The older scoring path, not the packed engine, caused most of the earlier mismatch: it recovered the state by a subtraction that loses precision in about 51 fast-forgetting heads. [E-0161 p1, process/readings/E-0161-p1]
+- Can the published rivals be compared at equal memory at 5.79 bits per value? The three allocations (STEPQuant with the write window, GGA's rule, the dynamic program) have equal bytes to within 0.02 % and no unexplained stored value; the 16-bit heads were only counted. Not yet read by Codex. [E-0164 p1]
+- Speed on real mixed generations is 2.9-5.2 thousand tokens/s per GPU, below the 6 thousand target; an earlier 6.2-6.5 thousand came from a synthetic timing window. [E-0159 p1, E-0163 p1-p2]
+
 ## 2026-12-19 10:4x
 - On 120 new MATH and 120 ZebraLogic items x 4 seeds, at nominal state sizes: STEPQuant with the write window loses 12.5 and 19.6 points to the dynamic program over GGA's gradient price (5.79 b/value), PACE-4/8 loses 10.0 and 7.3 (6.44 b/value). [process/readings/E-0156-p3]
 - GGA's own two-stage rule and that dynamic program are not separated, except ZebraLogic at 5.79 b/value (-3.5 [-7.05, -0.03]); at 6.44 b/value the rule is nominally ahead. The earlier +3.7 at 9 MB did not repeat on MATH (+1.5, n.s.). [process/readings/E-0156-p3]

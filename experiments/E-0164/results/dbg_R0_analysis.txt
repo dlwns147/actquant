@@ -1,0 +1,9 @@
+rows where packed tile != reference tile: 128 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] columns differing in those rows: [59, 38, 71, 77, 21, 62, 8, 38]
+worst row 22 max |tile-Om| 0.0003824792802333832
+s_ref (slot 0) 0.00035221109283156693 amax/448 (float64 Ap64) 0.000352211121448332
+y64 = Ap64[0,i]/s_ref = 25.000002288196924  nearest e4m3 midpoint distance (relative, units of u): 1.5355828214874971
+rigorous bound of an fp32 evaluation, relative to |Ap_i| (units of u): 383.0279458569312
+reference value R_ref[0,i] 0.00845306646078825  byte 92
+packed R_0[i] - reference R_0[i] = 0.0007044222715089647  (one e4m3 step at s_ref is about 0.0007044221856631339 )
+probe nw 2 : byte slot0 row i 92 Ap 0.008805276826024055 scale 0.00035221109283156693  |Ap_probe - Ap64|/|Ap64| (u): 2.47828799629585
+probe nw 4 : byte slot0 row i 92 Ap 0.008805276826024055 scale 0.00035221109283156693  |Ap_probe - Ap64|/|Ap64| (u): 2.47828799629585

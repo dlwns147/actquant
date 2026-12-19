@@ -9,6 +9,8 @@ A call may start when all hold:
   - running calls of this user on the machine < cap = clamp(cores // 3, 4, 24)       (env RLOOP_MAX_CALLS)
   - running calls started from this project     < max(1, cap // 2)                 (env RLOOP_MAX_CALLS_PROJECT)
   - 1-minute load average                       < 0.5 x cores                      (env RLOOP_MAX_LOAD, a fraction)
+    over it, a call still starts while the CPUs are measured < 50% busy (disk wait counts as busy): Linux load also counts
+    processes stuck on a network file system (12-19: load 43 of 48 at 95% idle held two calls 14 min)
   - available memory                            >= min(16 GB, 10% of total)
   - this user's memory cgroup, when capped: unreclaimable use (anon, kernel, shmem) + 512 MB for the new call
     <= 92% of memory.high / max (12-15: 80% held calls 50 min at 12.0 of 14 GB, mostly editor windows, GPUs idle);
@@ -127,6 +129,20 @@ def mem_ok():
     return (avail >= min(16 * 1024, total // 10) and (um is None or um[0] + CALL_MB <= 0.92 * um[1])), avail, um
 
 
+def cpu_busy(seconds=2.0):
+    """Share of CPU time not idle over a short sample; 1.0 when it cannot be read (then the load decides)."""
+    def read():
+        v = [int(x) for x in open("/proc/stat").readline().split()[1:9]]     # user nice system idle iowait irq softirq steal
+        return v[3], sum(v)
+    try:
+        i0, t0 = read()
+        time.sleep(seconds)
+        i1, t1 = read()
+        return 1 - (i1 - i0) / (t1 - t0)
+    except (OSError, ValueError, IndexError, ZeroDivisionError):
+        return 1.0
+
+
 def check(root):
     cores, cap, pcap, maxload = limits()
     n, here = calls(root)
@@ -139,7 +155,9 @@ def check(root):
     if here + rhere >= pcap:
         why.append(f"{here + rhere}/{pcap} calls of this project")
     if load >= maxload:
-        why.append(f"load {load:.0f} >= {maxload:.0f}")
+        busy = cpu_busy()
+        if busy >= min(0.5, maxload / cores):
+            why.append(f"load {load:.0f} >= {maxload:.0f}, CPU {busy:.0%} busy")
     if not ok_mem and n + rn == 0 and um and avail >= 16 * 1024 and um[0] + CALL_MB < 0.97 * um[1]:
         ok_mem = True               # 12-15: nothing of ours runs, yet editors filled the cap: one call always may start
     if not ok_mem:

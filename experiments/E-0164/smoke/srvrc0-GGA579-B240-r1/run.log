@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:04,  6.56it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 171.78it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:01, 215.91it/s]Loading weights:  22%|██▏       | 95/426 [00:00<00:01, 233.28it/s]Loading weights:  30%|███       | 128/426 [00:00<00:01, 257.38it/s]Loading weights:  36%|███▋      | 155/426 [00:00<00:01, 242.80it/s]Loading weights:  43%|████▎     | 185/426 [00:00<00:00, 253.27it/s]Loading weights:  50%|████▉     | 212/426 [00:00<00:00, 255.50it/s]Loading weights:  59%|█████▉    | 253/426 [00:01<00:00, 294.17it/s]Loading weights:  66%|██████▋   | 283/426 [00:01<00:00, 287.66it/s]Loading weights:  73%|███████▎  | 313/426 [00:01<00:00, 269.17it/s]Loading weights:  81%|████████  | 345/426 [00:01<00:00, 269.03it/s]Loading weights:  88%|████████▊ | 373/426 [00:01<00:00, 267.75it/s]Loading weights:  94%|█████████▍| 400/426 [00:01<00:00, 262.93it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 250.01it/s]
+[p98u-srvrc0-GGA579-B240-r1] kvg 128 kv U3 state S2_GGA_PW MF 512 (asked 512) B 240 Tmax 18432 per_row 133.7 MiB scratch 1.03 GiB free 80.4 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 512, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False, 'x': {'on': True, 'one': True, 'nw': 4}, 'y': {'on': True, 'nw': 4, 'fq': 0, 'fd': 0, 'one': 0, 'splan': '/SSD/actquant_rloop/E-0164/plans/plan_GGA579.pt', 's': 1, 'rc': 0, 'dx': 0, 'wp': 0, 'nwc': {}, 'auto': {'file': '/SSD/actquant_rloop/E-0164/eng/auto164_rc0.json', 'key': 'auto_rc0', 'per': {2: {'fq': 1, 'fd': 1, 'nw': 2}, 4: {'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 6: {'wp': 1, 'fq': 1, 'fd': 1, 'nw': 4}, 8: {'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 16: {'nw': 4}, 3: {'wp': 1, 'fq': 1, 'fd': 1, 'nw': 4}}}, 'plan_hist': {6: 158, 2: 353, 8: 68, 4: 157, 16: 32}}} ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[conv126] first call (256, 8192, 1) (256, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 85s calls 1 live 240 pool 0 tok 480 rate 6 tok/s prefill 240 (17s, 15 groups) tiers {256: 1} peak 87.0 GiB
+[e98t] 115s calls 739 live 239 pool 0 tok 177378 rate 5890 tok/s prefill 240 (17s, 15 groups) tiers {256: 739} peak 87.0 GiB
+[e98t] 145s calls 1489 live 233 pool 0 tok 354955 rate 5911 tok/s prefill 240 (17s, 15 groups) tiers {256: 1489} peak 87.0 GiB
+[e98t] 175s calls 2219 live 222 pool 0 tok 522373 rate 5580 tok/s prefill 240 (17s, 15 groups) tiers {256: 2219} peak 87.0 GiB
+[e98t] 205s calls 2931 live 212 pool 0 tok 678187 rate 5187 tok/s prefill 240 (17s, 15 groups) tiers {256: 2931} peak 87.0 GiB
+[e98t] 235s calls 3640 live 206 pool 0 tok 826560 rate 4943 tok/s prefill 240 (17s, 15 groups) tiers {256: 3640} peak 87.0 GiB
+[e98t] 266s calls 4332 live 197 pool 0 tok 965866 rate 4639 tok/s prefill 240 (17s, 15 groups) tiers {256: 4332} peak 87.0 GiB
+[e98t] 296s calls 5016 live 188 pool 0 tok 1096598 rate 4352 tok/s prefill 240 (17s, 15 groups) tiers {256: 5016} peak 87.0 GiB
+[e98t] 326s calls 5699 live 176 pool 0 tok 1220977 rate 4143 tok/s prefill 240 (17s, 15 groups) tiers {256: 5699} peak 87.0 GiB
+[e98t] 356s calls 6375 live 160 pool 0 tok 1334241 rate 3771 tok/s prefill 240 (17s, 15 groups) tiers {256: 6375} peak 87.0 GiB
+[e98t] 386s calls 7049 live 151 pool 0 tok 1439279 rate 3499 tok/s prefill 240 (17s, 15 groups) tiers {256: 7049} peak 87.0 GiB
+[e98t] 416s calls 7726 live 144 pool 0 tok 1538733 rate 3311 tok/s prefill 240 (17s, 15 groups) tiers {256: 7726} peak 87.0 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 446s calls 8395 live 128 pool 0 tok 1629124 rate 3011 tok/s prefill 240 (17s, 15 groups) tiers {256: 8389, 128: 6} peak 87.0 GiB
+[e98t] 476s calls 9288 live 113 pool 0 tok 1736359 rate 3574 tok/s prefill 240 (17s, 15 groups) tiers {256: 8389, 128: 899} peak 87.0 GiB
+[e98t] 506s calls 10202 live 94 pool 0 tok 1829559 rate 3105 tok/s prefill 240 (17s, 15 groups) tiers {256: 8389, 128: 1813} peak 87.0 GiB
+[e98t] 536s calls 11132 live 75 pool 0 tok 1909430 rate 2662 tok/s prefill 240 (17s, 15 groups) tiers {256: 8389, 128: 2743} peak 87.0 GiB
+[e98t] 566s calls 12143 live 61 pool 0 tok 1977423 rate 2266 tok/s prefill 240 (17s, 15 groups) tiers {256: 8389, 128: 3454, 64: 300} peak 87.0 GiB
+[e98t] 596s calls 13330 live 48 pool 0 tok 2041541 rate 2136 tok/s prefill 240 (17s, 15 groups) tiers {256: 8389, 128: 3454, 64: 1487} peak 87.0 GiB
+[e98t] 626s calls 14554 live 37 pool 0 tok 2094531 rate 1765 tok/s prefill 240 (17s, 15 groups) tiers {256: 8389, 128: 3454, 64: 2711} peak 87.0 GiB
+[e98t] 656s calls 15975 live 30 pool 0 tok 2139646 rate 1504 tok/s prefill 240 (17s, 15 groups) tiers {256: 8389, 128: 3454, 64: 3095, 32: 1037} peak 87.0 GiB
+[p98u-srvrc0-GGA579-B240-r1] finished 664s 2151886 tok 3241 tok/s MF 512 B 240 peak 87.0 GiB

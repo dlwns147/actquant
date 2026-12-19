@@ -1,0 +1,98 @@
+{
+ "plan": "/SSD/actquant_rloop/E-0159/plans/plan_G7.pt",
+ "stat": {
+  "4": {
+   "head_boundaries": 1568,
+   "codes_unequal": 3,
+   "row_unequal": 9,
+   "col_unequal": 15,
+   "O_unequal": 2504,
+   "O_unequal_in_heads_with_equal_parts": 0,
+   "O_max_ulp": 4183558.5,
+   "Opiv_unequal": 0,
+   "code_unexpl": 0,
+   "row_unexpl": 0,
+   "col_unexpl": 0,
+   "boundaries_prompt_end": 196,
+   "interior": 1372
+  },
+  "2": {
+   "head_boundaries": 21088,
+   "codes_unequal": 15,
+   "row_unequal": 247,
+   "col_unequal": 301,
+   "O_unequal": 46370,
+   "O_unequal_in_heads_with_equal_parts": 0,
+   "O_max_ulp": 16763411.0,
+   "Opiv_unequal": 0,
+   "code_unexpl": 0,
+   "row_unexpl": 0,
+   "col_unexpl": 0,
+   "boundaries_prompt_end": 2636,
+   "interior": 18452
+  },
+  "16": {
+   "head_boundaries": 1024,
+   "codes_unequal": 0,
+   "row_unequal": 0,
+   "col_unequal": 0,
+   "O_unequal": 0,
+   "O_unequal_in_heads_with_equal_parts": 0,
+   "O_max_ulp": 0.0,
+   "Opiv_unequal": 0,
+   "code_unexpl": 0,
+   "row_unexpl": 0,
+   "col_unexpl": 0,
+   "boundaries_prompt_end": 128,
+   "interior": 896
+  },
+  "6": {
+   "head_boundaries": 896,
+   "codes_unequal": 43,
+   "row_unequal": 8,
+   "col_unequal": 23,
+   "O_unequal": 3767,
+   "O_unequal_in_heads_with_equal_parts": 0,
+   "O_max_ulp": 4190743.5,
+   "Opiv_unequal": 0,
+   "code_unexpl": 0,
+   "row_unexpl": 0,
+   "col_unexpl": 0,
+   "boundaries_prompt_end": 112,
+   "interior": 784
+  }
+ },
+ "unexplained": [],
+ "pieces": [
+  [
+   8
+  ],
+  [
+   8
+  ],
+  [
+   8
+  ],
+  [
+   8
+  ]
+ ],
+ "prompts": [
+  [
+   30488,
+   980
+  ],
+  [
+   30130,
+   997
+  ],
+  [
+   30371,
+   932
+  ],
+  [
+   30945,
+   953
+  ]
+ ]
+}

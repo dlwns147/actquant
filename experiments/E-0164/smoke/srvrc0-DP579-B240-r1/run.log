@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:20,  5.26it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:03, 111.05it/s]Loading weights:  11%|█         | 46/426 [00:00<00:02, 140.47it/s]Loading weights:  17%|█▋        | 73/426 [00:00<00:01, 181.44it/s]Loading weights:  23%|██▎       | 98/426 [00:00<00:01, 199.35it/s]Loading weights:  30%|███       | 128/426 [00:00<00:01, 225.71it/s]Loading weights:  36%|███▌      | 153/426 [00:00<00:01, 227.86it/s]Loading weights:  43%|████▎     | 185/426 [00:00<00:00, 252.67it/s]Loading weights:  50%|████▉     | 211/426 [00:01<00:00, 245.59it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 242.81it/s]Loading weights:  63%|██████▎   | 270/426 [00:01<00:00, 256.07it/s]Loading weights:  71%|███████   | 301/426 [00:01<00:00, 268.09it/s]Loading weights:  77%|███████▋  | 329/426 [00:01<00:00, 270.51it/s]Loading weights:  84%|████████▍ | 358/426 [00:01<00:00, 268.98it/s]Loading weights:  91%|█████████ | 386/426 [00:01<00:00, 258.10it/s]Loading weights:  97%|█████████▋| 413/426 [00:01<00:00, 256.11it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 229.15it/s]
+[p98u-srvrc0-DP579-B240-r1] kvg 128 kv U3 state S2_GGA_PW MF 512 (asked 512) B 240 Tmax 18432 per_row 133.7 MiB scratch 1.03 GiB free 80.3 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 512, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False, 'x': {'on': True, 'one': True, 'nw': 4}, 'y': {'on': True, 'nw': 4, 'fq': 0, 'fd': 0, 'one': 0, 'splan': '/SSD/actquant_rloop/E-0164/plans/plan_DP579.pt', 's': 1, 'rc': 0, 'dx': 0, 'wp': 0, 'nwc': {}, 'auto': {'file': '/SSD/actquant_rloop/E-0164/eng/auto164_rc0.json', 'key': 'auto_rc0', 'per': {2: {'fq': 1, 'fd': 1, 'nw': 2}, 4: {'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 6: {'wp': 1, 'fq': 1, 'fd': 1, 'nw': 4}, 8: {'wp': 1, 'fq': 1, 'fd': 1, 'nw': 2}, 16: {'nw': 4}, 3: {'wp': 1, 'fq': 1, 'fd': 1, 'nw': 4}}}, 'plan_hist': {8: 112, 3: 107, 4: 134, 6: 163, 2: 242, 16: 10}}} ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[conv126] first call (256, 8192, 1) (256, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 98s calls 1 live 240 pool 0 tok 480 rate 5 tok/s prefill 240 (19s, 15 groups) tiers {256: 1} peak 87.0 GiB
+[e98t] 128s calls 714 live 239 pool 0 tok 171458 rate 5696 tok/s prefill 240 (19s, 15 groups) tiers {256: 714} peak 87.0 GiB
+[e98t] 158s calls 1433 live 235 pool 0 tok 342399 rate 5694 tok/s prefill 240 (19s, 15 groups) tiers {256: 1433} peak 87.0 GiB
+[e98t] 188s calls 2134 live 232 pool 0 tok 506053 rate 5451 tok/s prefill 240 (19s, 15 groups) tiers {256: 2134} peak 87.0 GiB
+[e98t] 218s calls 2818 live 225 pool 0 tok 661462 rate 5174 tok/s prefill 240 (19s, 15 groups) tiers {256: 2818} peak 87.0 GiB
+[e98t] 248s calls 3495 live 210 pool 0 tok 809821 rate 4941 tok/s prefill 240 (19s, 15 groups) tiers {256: 3495} peak 87.0 GiB
+[e98t] 278s calls 4160 live 200 pool 0 tok 946419 rate 4549 tok/s prefill 240 (19s, 15 groups) tiers {256: 4160} peak 87.0 GiB
+[e98t] 308s calls 4818 live 193 pool 0 tok 1074084 rate 4253 tok/s prefill 240 (19s, 15 groups) tiers {256: 4818} peak 87.0 GiB
+[e98t] 338s calls 5475 live 177 pool 0 tok 1196002 rate 4062 tok/s prefill 240 (19s, 15 groups) tiers {256: 5475} peak 87.0 GiB
+[e98t] 368s calls 6128 live 164 pool 0 tok 1306504 rate 3681 tok/s prefill 240 (19s, 15 groups) tiers {256: 6128} peak 87.0 GiB
+[e98t] 398s calls 6778 live 152 pool 0 tok 1409053 rate 3417 tok/s prefill 240 (19s, 15 groups) tiers {256: 6778} peak 87.0 GiB
+[e98t] 428s calls 7432 live 140 pool 0 tok 1504801 rate 3191 tok/s prefill 240 (19s, 15 groups) tiers {256: 7432} peak 87.0 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 458s calls 8097 live 125 pool 0 tok 1593912 rate 2967 tok/s prefill 240 (19s, 15 groups) tiers {256: 8029, 128: 68} peak 87.0 GiB
+[e98t] 488s calls 8967 live 112 pool 0 tok 1695396 rate 3381 tok/s prefill 240 (19s, 15 groups) tiers {256: 8029, 128: 938} peak 87.0 GiB
+[e98t] 518s calls 9854 live 95 pool 0 tok 1786215 rate 3026 tok/s prefill 240 (19s, 15 groups) tiers {256: 8029, 128: 1825} peak 87.0 GiB
+[e98t] 548s calls 10751 live 77 pool 0 tok 1864219 rate 2600 tok/s prefill 240 (19s, 15 groups) tiers {256: 8029, 128: 2722} peak 87.0 GiB
+[e98t] 578s calls 11741 live 62 pool 0 tok 1931280 rate 2234 tok/s prefill 240 (19s, 15 groups) tiers {256: 8029, 128: 3348, 64: 364} peak 87.0 GiB
+[e98t] 608s calls 12911 live 45 pool 0 tok 1991445 rate 2005 tok/s prefill 240 (19s, 15 groups) tiers {256: 8029, 128: 3348, 64: 1534} peak 87.0 GiB
+[e98t] 638s calls 14121 live 37 pool 0 tok 2040259 rate 1627 tok/s prefill 240 (19s, 15 groups) tiers {256: 8029, 128: 3348, 64: 2744} peak 87.0 GiB
+[e98t] 668s calls 15402 live 30 pool 0 tok 2083516 rate 1441 tok/s prefill 240 (19s, 15 groups) tiers {256: 8029, 128: 3348, 64: 3619, 32: 406} peak 87.0 GiB
+[p98u-srvrc0-DP579-B240-r1] finished 688s 2111947 tok 3069 tok/s MF 512 B 240 peak 87.0 GiB

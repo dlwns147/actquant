@@ -1,0 +1,6 @@
+# vLLM env of E-0159 (env159.sh) with E-0163 caches
+export X163=/SSD/actquant_rloop/E-0163
+export PATH=/SSD/actquant_rloop/venvs/vllm/bin:$PATH VIRTUAL_ENV=/SSD/actquant_rloop/venvs/vllm
+export PYTHONPATH=$X163/code
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 USE_HUB_KERNELS=NO VLLM_ENABLE_V1_MULTIPROCESSING=0 VLLM_ENABLE_FLA_PACKED_RECURRENT_DECODE=0 PYTHONUNBUFFERED=1
+export VLLM_CACHE_ROOT=$X163/vllm_cache

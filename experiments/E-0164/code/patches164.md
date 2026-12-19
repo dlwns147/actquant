@@ -1,0 +1,4 @@
+Edits to the gs15 copies (E-0164/eng only; no other experiment folder was touched):
+1. `eng/e126/arms126.py`: `PLANS.update(DP579=…/E-0164/plans/plan_DP579.pt, GGA579=…, STEP579=…)` and rows `K3DP579`, `K3GGA579`, `K3STEP579` = ('U3', plan).
+2. `eng/e126/gdn126s.py`, `eng/code/w3/gdn126s.py`: variant `wpfqfd=dict(wp=1, fq=1, fd=1)` added to `VARS` (= `rcwpfqfd` without the recompute); `eng/auto164_rc0.json` = `auto159.json:auto_max` with `rcwpfqfd` -> `wpfqfd` (classes 3, 4, 6, 8; 2-bit has no pass 2, 16 unchanged). Used by the `srvrc0` runs through `AUTOSPEC` in `code/serve164.sh`.
+3. `code/st164dbg.py` = `st163.py` plus a tensor dump at (DBGT, DBGI, DBGH); nothing else changed. The same-input check itself ran `code/st163.py` unchanged (copy of E-0163's), with `RC0=1` (pass 2 reads the stored tile).

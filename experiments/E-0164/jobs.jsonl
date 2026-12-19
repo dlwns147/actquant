@@ -1,0 +1,41 @@
+{"run_id": "E-0164-smoke-STEP579", "event": "started", "t": 1797655729, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-smoke-STEP579", "event": "end", "status": "done", "rc": 0, "start": 1797655729, "end": 1797655770, "where": "gs15 gpu 5"}
+{"run_id": "E-0164-A-STEP579", "event": "submitted", "t": 1797655828, "eta_s": 500, "gpu": 5}
+{"run_id": "E-0164-A-STEP579-0-11", "event": "started", "t": 1797655828, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-A-GGA579", "event": "submitted", "t": 1797655828, "eta_s": 500, "gpu": 6}
+{"run_id": "E-0164-A-GGA579-0-11", "event": "started", "t": 1797655831, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-A-DP579", "event": "submitted", "t": 1797655828, "eta_s": 500, "gpu": 7}
+{"run_id": "E-0164-A-DP579-0-11", "event": "started", "t": 1797655834, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-A-STEP579-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797655828, "end": 1797656045, "where": "gs15 gpu 5"}
+{"run_id": "E-0164-A-STEP579-12-23", "event": "started", "t": 1797656048, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-A-GGA579-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797655831, "end": 1797656060, "where": "gs15 gpu 6"}
+{"run_id": "E-0164-A-GGA579-12-23", "event": "started", "t": 1797656061, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-A-DP579-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797655834, "end": 1797656079, "where": "gs15 gpu 7"}
+{"run_id": "E-0164-A-DP579-12-23", "event": "started", "t": 1797656084, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-A-GGA579-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797656061, "end": 1797656267, "where": "gs15 gpu 6"}
+{"run_id": "E-0164-A-STEP579-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797656048, "end": 1797656273, "where": "gs15 gpu 5"}
+{"run_id": "E-0164-A-DP579-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797656084, "end": 1797656307, "where": "gs15 gpu 7"}
+{"run_id": "E-0164-srv-STEP579-B240-r1", "event": "submitted", "t": 1797656333, "eta_s": 1100, "gpu": 5}
+{"run_id": "E-0164-srv-STEP579-B240-r1", "event": "started", "t": 1797656333, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-srv-GGA579-B240-r1", "event": "submitted", "t": 1797656333, "eta_s": 1100, "gpu": 6}
+{"run_id": "E-0164-srv-GGA579-B240-r1", "event": "started", "t": 1797656335, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-srv-DP579-B240-r1", "event": "submitted", "t": 1797656333, "eta_s": 1100, "gpu": 7}
+{"run_id": "E-0164-srv-DP579-B240-r1", "event": "started", "t": 1797656337, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-srv-GGA579-B240-r1", "event": "end", "status": "done", "rc": 0, "start": 1797656335, "end": 1797657010, "where": "gs15 gpu 6"}
+{"run_id": "E-0164-srv-DP579-B240-r1", "event": "end", "status": "done", "rc": 0, "start": 1797656337, "end": 1797657036, "where": "gs15 gpu 7"}
+{"run_id": "E-0164-srv-STEP579-B240-r1", "event": "end", "status": "done", "rc": 0, "start": 1797656333, "end": 1797657082, "where": "gs15 gpu 5"}
+{"run_id": "E-0164-dbg-DP579-l14", "event": "submitted", "t": 1797657097, "eta_s": 120, "gpu": 5}
+{"run_id": "E-0164-dbg-DP579-l14", "event": "started", "t": 1797657097, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-dbg-DP579-l14", "event": "end", "status": "failed", "rc": 1, "start": 1797657097, "end": 1797657123, "where": "gs15 gpu 5"}
+{"run_id": "E-0164-dbg2-DP579-l14", "event": "submitted", "t": 1797657135, "eta_s": 150, "gpu": 5}
+{"run_id": "E-0164-dbg2-DP579-l14", "event": "started", "t": 1797657135, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-dbg2-DP579-l14", "event": "end", "status": "done", "rc": 0, "start": 1797657135, "end": 1797657164, "where": "gs15 gpu 5"}
+{"run_id": "E-0164-srvrc0-STEP579-B240-r1", "event": "submitted", "t": 1797657276, "eta_s": 1000, "gpu": 5}
+{"run_id": "E-0164-srvrc0-STEP579-B240-r1", "event": "started", "t": 1797657276, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-srvrc0-GGA579-B240-r1", "event": "submitted", "t": 1797657276, "eta_s": 1000, "gpu": 6}
+{"run_id": "E-0164-srvrc0-GGA579-B240-r1", "event": "started", "t": 1797657278, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-srvrc0-DP579-B240-r1", "event": "submitted", "t": 1797657276, "eta_s": 1000, "gpu": 7}
+{"run_id": "E-0164-srvrc0-DP579-B240-r1", "event": "started", "t": 1797657281, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0164-srvrc0-GGA579-B240-r1", "event": "end", "status": "done", "rc": 0, "start": 1797657278, "end": 1797657958, "where": "gs15 gpu 6"}
+{"run_id": "E-0164-srvrc0-DP579-B240-r1", "event": "end", "status": "done", "rc": 0, "start": 1797657281, "end": 1797657985, "where": "gs15 gpu 7"}
+{"run_id": "E-0164-srvrc0-STEP579-B240-r1", "event": "end", "status": "done", "rc": 0, "start": 1797657276, "end": 1797658027, "where": "gs15 gpu 5"}

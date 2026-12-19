@@ -1,6 +1,6 @@
 # rloop — history
 
-Updated 2026-12-19 13:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-19 14:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
 Experiments 164 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 0 · measured GPU-h 767.7 · claims 180 · graveyard 179 · open decisions 81
 
@@ -135,8 +135,8 @@ Experiments 164 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0164](experiments/E-0164/) |  |  |  | – | – | running | – | – | 0 |
-| [E-0163](experiments/E-0163/) |  |  |  | – | – | – | – | – | 65 |
+| [E-0164](experiments/E-0164/) |  |  |  | – | – | p1 | – | – | 18 |
+| [E-0163](experiments/E-0163/) |  |  |  | – | – | – | – | – | 97 |
 | [E-0162](experiments/E-0162/) |  |  |  | – | – | p1 | – | – | 0 |
 | [E-0161](experiments/E-0161/) |  |  |  | – | – | p1 | – | – | 27 |
 | [E-0160](experiments/E-0160/) |  |  |  | – | – | p1 | – | – | 57 |

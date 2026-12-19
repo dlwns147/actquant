@@ -1,3 +1,11 @@
 # E-0164: packed GGA+PW, Eq. 8 DP and STEP+PW at 5.79 bits per value
 
-status: running p1
+status: p1 done (details in `results/probes/p1.md`; GPU-h used 1.58 of 8; jobs in `jobs.jsonl`, run_ids `E-0164-*`)
+
+## p1: can the three published methods be compared packed at 5.79 bits per value?
+**Yes, with one stated gap.** STEP+PW needs no new codec: in the repository GGA's quantizer is `step_quant.fit`, and PW only calls `base.quantize`, so STEP+PW, GGA+PW and the DP differ only in the plan file. One reference code (E-0163's `ref163.py`, sha256 `5accc9e8…`, text frozen in `results/reference.md` before any comparison) covers all three. Packed layout bytes equal the plan ledgers (STEP579 9,108,064, GGA579 9,106,272, DP579 9,108,064 B per sequence).
+- Same-input check with pass 2 reading the stored tile (RC=0), 3 plans × 24 layers × 4 items × 51 checkpoints: **0 unexplained** in codes (STEP 2,886 unequal of 2.46 G, GGA 2,419 of 2.46 G, DP 3,326 of 2.54 G), row units, column factors, queue bytes (165–177 in slots 0-6), queue scales, fill counters (0 unequal), prompt end. One 128-entry row (DP579, layer 14, t = 1,088, item 3, head 28, 3-bit) was outside the tile bound and is explained by float64: the oldest queue byte is 1.5 u from an e4m3 midpoint, the packed tile differs by exactly one e4m3 step times v_0.
+- Gap: the fp16 pivot heads are not classified by the E-0163 machinery. Decoded-state elements unequal after one step: 13,307 / 9,280 / 2,913 (STEP / GGA / DP), as E-0163's G7 (9,302); not traced to a boundary.
+- Serving smoke (E-0163 inputs, B = 240, 1 repeat): tok/s whole 3,482 / 3,241 / 3,069 (STEP / GGA / DP, RC=0; 3,537 / 3,327 / 3,129 with RC=1); process peak 92,456 / 92,320 / 92,500 MiB (RC=0), set by the common KV pool.
+- A 4-point effect at 80 % power needs about 406 MATH and 438 ZebraLogic items at 4 seeds (alpha 0.025 per comparison), about 17 GPU-h (E-0162 constants) or 8 GPU-h (packed rate). Fresh MATH items after the 1,020: 84 (A), 294 (B), 504 (B+), so MATH at 4 seeds fits only B+; ZebraLogic fits (A 546, B 1,000).
+What follows (fixed by the plan): qualified -> the published comparison can run. Decision for the PI: whether the pivot-head gap and the MATH item pool (B+ is ambiguous by E-0162) are acceptable.

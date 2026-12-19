@@ -1,0 +1,7 @@
+{"run": "p2s-DB7-B240-rc0", "device_peak_mib": 91279, "process_peak_mib": 91270, "wall_s": 838, "tokens": 3240172, "tok_per_s_whole": 3865, "MF": 512, "B": 240, "torch_peak_gib": 86.0, "tok_per_s_after_warmup": 4091}
+{"run": "p2s-G7-B240-rc0", "device_peak_mib": 91293, "process_peak_mib": 91284, "wall_s": 802, "tokens": 3595536, "tok_per_s_whole": 4481, "MF": 512, "B": 240, "torch_peak_gib": 86.0, "tok_per_s_after_warmup": 4559}
+{"run": "p2s-DB7-B512-rc0", "device_peak_mib": 91641, "process_peak_mib": 91632, "wall_s": 1474, "tokens": 6723422, "tok_per_s_whole": 4562, "MF": 512, "B": 512, "torch_peak_gib": 86.0, "tok_per_s_after_warmup": 4806}
+{"run": "p2s-G7-B512-rc0", "device_peak_mib": 91615, "process_peak_mib": 91606, "wall_s": 1454, "tokens": 7613500, "tok_per_s_whole": 5238, "MF": 512, "B": 512, "torch_peak_gib": 86.0, "tok_per_s_after_warmup": 5367}
+{"run": "p2s-DB7-B512-rc1", "device_peak_mib": 91641, "process_peak_mib": 91632, "wall_s": 1450, "tokens": 6758982, "tok_per_s_whole": 4662, "MF": 512, "B": 512, "torch_peak_gib": 86.0, "tok_per_s_after_warmup": 4934}
+{"run": "srv-DB7-r1", "device_peak_mib": 91279, "process_peak_mib": 91270, "wall_s": 831, "tokens": 3283502, "tok_per_s_whole": 3950, "MF": 512, "B": 240, "torch_peak_gib": 86.0, "tok_per_s_after_warmup": 4206}
+{"run": "srv-G7-r1", "device_peak_mib": 91293, "process_peak_mib": 91284, "wall_s": 801, "tokens": 3580028, "tok_per_s_whole": 4468, "MF": 512, "B": 240, "torch_peak_gib": 86.0, "tok_per_s_after_warmup": 4548}

@@ -1,0 +1,29 @@
+{
+ "STEP579": {
+  "heads": 768,
+  "codes": 5767168,
+  "aux": 1718784,
+  "queue": 1622016,
+  "counters": 96,
+  "total": 9108064,
+  "bits_per_value": 5.790751139322917
+ },
+ "GGA579": {
+  "heads": 768,
+  "codes": 5787648,
+  "aux": 1696512,
+  "queue": 1622016,
+  "counters": 96,
+  "total": 9106272,
+  "bits_per_value": 5.78961181640625
+ },
+ "DP579": {
+  "heads": 768,
+  "codes": 6584320,
+  "aux": 901632,
+  "queue": 1622016,
+  "counters": 96,
+  "total": 9108064,
+  "bits_per_value": 5.790751139322917
+ }
+}
