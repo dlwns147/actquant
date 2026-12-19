@@ -1,0 +1,2 @@
+The script that reads your ```plan block refused it: plan: the plan S2: add `ceiling:` 'at most <gain on the goal's final score if what it studies were corrected perfectly>, <file>' | 'measured here: <the oracle or restore arm that gives it>' (a probe) | 'baseline: <the existing method it scores>' | 'setup: <what>' | 'trial: <the method it scores>' (PROCESS.md 'Joint plan')
+Give your whole answer again with exactly that corrected. Change nothing else: same question, steps, order and branches where the reason does not touch them.

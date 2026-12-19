@@ -3,3 +3,9 @@ WARNING: This thread is configured to ask a human for approval. `codex exec` run
 - To review requests yourself, run this turn from the TUI.
 - To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
 - To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+plan: the plan S4: `goal_line: "<words copied from CHARTER.md, the user's words or the goal's card, not its Dropped line> -> <what is closer when this step is done, and which decision that changes>"`, or `S<k> -> <why S<k> needs it>`; not found there: 'a state mixed-precision model better than the latest best published state modeli'. A step that serves no sentence of the goal is no step (PROCESS.md 'Joint plan')
+plan block still refused after one return: /login2-data/leesangjun/SJ/actquant/rloop/process/plans/1220-0838-G_80/referee.md
