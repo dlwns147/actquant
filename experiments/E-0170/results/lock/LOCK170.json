@@ -1,0 +1,83 @@
+{
+ "experiment": "E-0170",
+ "call": "p1",
+ "written": "2026-12-19T18:10:13",
+ "verdict_rows_opened": false,
+ "arms": {
+  "quad": "E170_DM=1: d_t(i,j) = frac(t^2 phi + t psi(i,j)) - 1/2, 32-bit integer phase (dithlib170.py)",
+  "iid": "E170_DM=2: d = hash(sequence seed, t, layer, head, i, j) (registered control)",
+  "reference": "DB7 with the unchanged codec = E-0169 scoring rows (same items, seeds, engine path, GPU type)"
+ },
+ "plan_DB7": {
+  "path": "/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt",
+  "sha256": "4a5692fb71689d8a24343a73d4c53096a42dfbddc94244feefdc58d9f1563a64"
+ },
+ "manifests": {
+  "sha256": {
+   "MATH": "2c2b92966eafb7acdcf90947dd372551166deaa14135bf65b9efb80be598f467",
+   "ZEBRA": "a2d84ca0b6a28d50a64d3e0cd4a6e7741f477e27e5acc3ccc53ff7d915b52db7",
+   "RULER": "0aad994f0fb749eacfce1624e38b1a14cdceee104c9ea2590e3a3fbcf3f6fcd7"
+  },
+  "path": "/SSD/actquant_rloop/E-0169/p3/items_final",
+  "note": "E-0169 p3 manifests, unchanged, not regenerated"
+ },
+ "code_sha256": {
+  "code/dithlib170.py": "e92444420ca16affb78f1758c2e1d15f6b9228cfcde33fd5ec0fc8b853628e7d",
+  "code/d170.py": "6590f9d7d27f069a686ed592a2640ad74684a4e74d0770686672b5db3b49edc5",
+  "code/patch170.py": "dba19dc6f4546c3dd02f0c0d25a3166078cac51675f36378665ea718c8d8d876",
+  "code/run170.py": "16a930df98bc3cd2301ca3efad893d358446f0fe29206fe7fd081e038d465154",
+  "code/serve170.sh": "af0f9c581f2171161ee57b406f7b5e1b6f09c5ee3aa09be9232938608e88a3bf",
+  "code/env170e.sh": "57a92a69ace060f3041c69f1bea8347e1cc01194832d5a71a9529cd77bdc9fcd",
+  "code/env170_quad.sh": "0bbebb3e8a64fe9a1c838db1624bc6f87693da332b2b1bdd17175a01faa01ec5",
+  "code/env170_iid.sh": "bd02382d1903ddd78d7b68258398ee14e692859000941bcf0e26e3e79b943b15",
+  "code/queue_score170.sh": "6fff01e788428769fdc3142cdae94a87eedc381a14cecb1b1ddb5002ea11175c",
+  "code/mkqueue170.py": "e18d355cc57b2c241d6bf9cd3da438c11569b45bdc487f09de0413c83213ad29",
+  "code/analysis170.py": "ec36964d64b8828183fec47b24d31c1f1da4076763f700ba146dde62ef13c1d1",
+  "code/collect170.py": "242ac0b1b7048a70ee5332769b38e2f5b62086f1b7eb668630e8a57275c8149d",
+  "code/ktest170.py": "b7e81a391b116a8e2644c806326c9a32f4fe2aa73429fa9fddb957c5bdfe951d",
+  "code/test170.py": "0bb3b6d935500d44817f811713067d8819ec58205e2ef6064c9d80ca7e8e4248",
+  "code/ledger170.py": "392e158ffe13759982075e23bb64e69e1f957a536044e2f4b41c38e107197c7b",
+  "code/dith170.py": "5a75334cffbb59cfe2058b9720510d0323bb876ee440a31cb009e497f96843d9",
+  "eng/e126/gdn126s.py": "44fe59e38a1639320e44ec843d1f24a7ae0258ff3c5f67057c7b94fc30fea3ed",
+  "eng/code/w3/gdn126s.py": "44fe59e38a1639320e44ec843d1f24a7ae0258ff3c5f67057c7b94fc30fea3ed",
+  "eng/e126/engine98y.py": "b4ad36c6ac89a2327dc7e9d1b7404ae7cdf74e9571381c6a36007df39b3f07d2",
+  "p1/run169.py": "049909e413426421dfb0febbbcd2d08c0bcd940453c677ee9a7994ee7a4d12cc",
+  "p1/chunk169.py": "e6032d1e0fe91995fb692f7ecd9790fbbe6652e2c17503f15b2b240ebcf98558",
+  "p1/ref169base.py": "5accc9e80e45736d499e79fced0c3b957ad24e4163ddf92d8e167b016d8ce785",
+  "E-0169/p3/score169.py": "43a5c7b56b1872722df7d3aa7522089d7fe684696e104a32d69bc1fd5c598b41",
+  "E-0168/code/ref163.py": "5accc9e80e45736d499e79fced0c3b957ad24e4163ddf92d8e167b016d8ce785",
+  "E-0168/code/fitref168.py": "75b4dded445e52f6917d09f77f09c7cf14b62acd20dd2e08f74c2351c03cda0c"
+ },
+ "engine": {
+  "path": "chunk path E126_BP=0 E169_CHUNK=128, K3 g128 KV, W4, reference codec E168_QUOT=1 E163_RC0=1 E168_REFFIT=1, E126_S=1 auto159 auto_max, E98T_MARGIN=4, MF 512 (RULER 64)",
+  "seeds": [
+   162001,
+   162002
+  ],
+  "seed_rule": "engine seed + item idx (as E-0168 / E-0169; Zebra idx = 40000 + position)",
+  "cap": 16384,
+  "sequence_seed_iid": "FNV-1a(prompt ids) xor engine seed"
+ },
+ "queue": {
+  "file": "/SSD/actquant_rloop/E-0170/p3/queue/queue_score170.txt",
+  "sha256": "86dea53a4ebe65598a831cd5e4252f5d896f275b910e506e57e4cc7ea7852e11",
+  "lines": 14,
+  "style": "E-0169 line format; 2 arms x 7 lines: seed 162001 MATH b0, b1, Zebra; seed 162002 MATH b0, b1, Zebra; RULER (greedy, seed 162001); MATH blocks 2 x 465 by bin and id"
+ },
+ "analysis": {
+  "file": "code/analysis170.py",
+  "sha256": "ec36964d64b8828183fec47b24d31c1f1da4076763f700ba146dde62ef13c1d1",
+  "primary": "quad - DB7",
+  "secondary": [
+   "iid - DB7",
+   "quad - iid"
+  ],
+  "statistics": "paired by item, item-clustered bootstrap (both seeds of an item together), B = 4000, seed 170, percentile 95 % intervals per task (MATH, ZebraLogic, RULER), capped share per contrast",
+  "frozen_margins": {
+   "useful_gain": "MATH quad - DB7 >= +2.5 pp with its 95 % lower bound > 0 AND no resolved loss on ZebraLogic or RULER (95 % upper bound < 0)",
+   "no_useful_gain": "95 % upper bound of the MATH difference < +2.5 pp",
+   "otherwise": "unresolved"
+  }
+ },
+ "stop_rules": "phase mismatch between encode and decode, replay gain < 20 % at 255 and 511 on either capture, state bytes != 6,998,368 -> report, launch nothing"
+}

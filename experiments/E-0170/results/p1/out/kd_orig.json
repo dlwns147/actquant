@@ -1,0 +1,28 @@
+{
+ "dm": 0,
+ "mode": "dump",
+ "layers": [
+  0,
+  5,
+  11
+ ],
+ "T": 300,
+ "ord": {
+  "calls": 0,
+  "enc_values": 0,
+  "enc_stage_differ": 0,
+  "enc_full_differ": 0,
+  "enc_full_heads": 0,
+  "enc_full_heads_differ": 0,
+  "rf_c_heads_differ": 0,
+  "dec_values": 0,
+  "dec_differ": 0,
+  "dec_max": 0.0,
+  "step_values": 0,
+  "step_big": 0,
+  "step_max_rel": 0.0,
+  "step_nonzero": 0,
+  "rows": 0
+ },
+ "hash": "8a6c1f5ed86e50e1be372cea07d4465a4c4264ac38ab9851ac302052b89469aa"
+}

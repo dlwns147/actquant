@@ -1,0 +1,40 @@
+2026-12-19T16:50:45 got GPU 2
+2026-12-19T16:50:45 stage t_dm1.sh
+2026-12-19T16:51:01 end t_dm1.sh rc=0
+2026-12-19T16:51:01 stage t_dm2.sh
+2026-12-19T16:51:16 end t_dm2.sh rc=0
+2026-12-19T16:51:16 stage t_dm0.sh
+2026-12-19T16:57:21 end t_dm0.sh rc=0
+2026-12-19T16:57:21 stage t_orig.sh
+2026-12-19T17:00:54 end t_orig.sh rc=0
+2026-12-19T17:00:54 stage t_dm1b.sh
+2026-12-19T17:11:07 end t_dm1b.sh rc=0
+2026-12-19T17:11:07 stage t_dm2b.sh
+2026-12-19T17:13:48 end t_dm2b.sh rc=0
+2026-12-19T17:13:48 stage t_dm1c.sh
+2026-12-19T17:14:27 end t_dm1c.sh rc=0
+2026-12-19T17:14:27 stage t_dm1d.sh
+2026-12-19T17:16:39 end t_dm1d.sh rc=0
+2026-12-19T17:16:39 stage t_dm2c.sh
+2026-12-19T17:18:44 end t_dm2c.sh rc=0
+2026-12-19T17:18:44 stage t_dm0b.sh
+2026-12-19T17:21:20 end t_dm0b.sh rc=0
+2026-12-19T17:21:20 stage ledger.sh
+2026-12-19T17:21:45 end ledger.sh rc=0
+2026-12-19T17:21:45 stage tp_rtn.sh
+2026-12-19T17:26:59 end tp_rtn.sh rc=0
+2026-12-19T17:26:59 stage tp_quad.sh
+2026-12-19T17:32:12 end tp_quad.sh rc=0
+2026-12-19T17:32:12 stage tp_iid.sh
+2026-12-19T17:37:26 end tp_iid.sh rc=0
+2026-12-19T17:37:26 stage ledger2.sh
+2026-12-19T17:37:50 end ledger2.sh rc=0
+2026-12-19T17:37:50 stage preflight.sh
+2026-12-19T18:05:48 end preflight.sh rc=0
+2026-12-19T18:05:48 stage pf_ruler_score.sh
+2026-12-19T18:05:54 end pf_ruler_score.sh rc=0
+2026-12-19T18:05:54 stage kbench.sh
+2026-12-19T18:08:53 end kbench.sh rc=0
+2026-12-19T18:08:53 stage ledger3.sh
+2026-12-19T18:09:21 end ledger3.sh rc=0
+2026-12-19T18:09:59 released GPU 2

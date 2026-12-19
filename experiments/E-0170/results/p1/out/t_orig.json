@@ -1,0 +1,151 @@
+{
+ "plan": "/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt",
+ "kv": "U3",
+ "ntok": 256,
+ "nit": 8,
+ "ids": [
+  "zebra|lgp-test-6x3-28",
+  "zebra|lgp-test-6x3-24",
+  "zebra|lgp-test-6x3-38",
+  "zebra|lgp-test-3x6-7",
+  "zebra|lgp-test-6x3-32",
+  "zebra|lgp-test-3x5-15",
+  "zebra|lgp-test-6x3-1",
+  "zebra|lgp-test-3x5-18"
+ ],
+ "prompt_lens": [
+  980,
+  997,
+  932,
+  953,
+  1025,
+  854,
+  987,
+  881
+ ],
+ "sec": 199.78865838050842,
+ "calls": 404,
+ "info": {
+  "on": true,
+  "nw": 4,
+  "fq": 0,
+  "fd": 0,
+  "one": 0,
+  "splan": "/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt",
+  "s": 1,
+  "rc": 0,
+  "dx": 0,
+  "wp": 0,
+  "nwc": {},
+  "auto": {
+   "file": "/SSD/actquant_rloop/E-0168/eng/auto159.json",
+   "key": "auto_max",
+   "per": {
+    "2": {
+     "fq": 1,
+     "fd": 0,
+     "nw": 2,
+     "dx": 0
+    },
+    "4": {
+     "rc": 0,
+     "wp": 1,
+     "fq": 1,
+     "fd": 0,
+     "nw": 2,
+     "dx": 0
+    },
+    "6": {
+     "rc": 0,
+     "wp": 1,
+     "fq": 1,
+     "fd": 0,
+     "nw": 4,
+     "dx": 0
+    },
+    "8": {
+     "rc": 0,
+     "wp": 1,
+     "fq": 1,
+     "fd": 0,
+     "nw": 2,
+     "dx": 0
+    },
+    "16": {
+     "nw": 4,
+     "fd": 0,
+     "dx": 0
+    },
+    "3": {
+     "rc": 0,
+     "wp": 1,
+     "fq": 1,
+     "fd": 0,
+     "nw": 4,
+     "dx": 0
+    }
+   }
+  },
+  "plan_hist": {
+   "4": 113,
+   "2": 491,
+   "6": 76,
+   "8": 19,
+   "3": 69
+  }
+ },
+ "stats": {
+  "y": 9696,
+  "fallback": 0
+ },
+ "orc": {
+  "calls": 9696,
+  "q_values": 14696841216,
+  "q_differ": 1157802,
+  "q_heads": 897024,
+  "q_heads_differ": 8742,
+  "q_code_step_max": 1.9994375705718994,
+  "f32_values": 0,
+  "f32_differ": 0,
+  "f32_max_abs": 0.0,
+  "f32_ref_max": 0.0
+ },
+ "lens": [
+  40,
+  90,
+  150,
+  256,
+  64,
+  120,
+  200,
+  256
+ ],
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "env": {
+  "E168_QUOT": "1",
+  "E163_RC0": "1",
+  "E168_REFFIT": "1"
+ },
+ "d170": {
+  "dm": 0,
+  "ord": {
+   "calls": 0,
+   "enc_values": 0,
+   "enc_stage_differ": 0,
+   "enc_full_differ": 0,
+   "enc_full_heads": 0,
+   "enc_full_heads_differ": 0,
+   "rf_c_heads_differ": 0,
+   "dec_values": 0,
+   "dec_differ": 0,
+   "dec_max": 0.0,
+   "step_values": 0,
+   "step_big": 0,
+   "step_max_rel": 0.0,
+   "step_nonzero": 0,
+   "rows": 0
+  },
+  "hash": "c8bd92c0b9a6b93e0efa1c81ce447e9ed6cc40bafa310f235f84adacb21f4e53",
+  "hash_calls": 9696
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "bytes_per_seq_engine_fn": 6998272,
+ "dm": 1,
+ "MF": 8,
+ "bytes_per_row_total": 6998272.0,
+ "by_array_per_row": {
+  "codes": 4605952.0,
+  "aux": 770304.0,
+  "qp": 786432.0,
+  "qps": 24576.0,
+  "qv": 786432.0,
+  "qvs": 24576.0
+ },
+ "extra_scheduler_bytes_per_row_per_layer": 4,
+ "extra_layers": 24,
+ "extra_seed_bytes_per_row": 4,
+ "expected": 6998368
+}
