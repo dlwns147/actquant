@@ -1,13 +1,15 @@
 # rloop — history
 
-Updated 2026-12-19 22:26 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-20 06:58 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 168 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 16 · measured GPU-h 769.7 · claims 180 · graveyard 179 · open decisions 86
+Experiments 172 · closed 101 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 6, support 1, win 1) · running jobs 1 · measured GPU-h 773.3 · claims 180 · graveyard 179 · open decisions 86
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-20T07:2x | [E-0170](experiments/E-0170/) | **support** | useful ga… /  |  |
+| 2026-12-20T07:2x | [E-0169](experiments/E-0169/) | **reject** | A1 does n… /  |  |
 | 2026-12-18T13:55 | [E-0147](experiments/E-0147/) | **reject** | preset br… /  |  |
 | 2026-12-18T13:00 | [E-0146](experiments/E-0146/) | **reject** | preset st… /  |  |
 | 2026-12-18T11:10 | [E-0144](experiments/E-0144/) | **reject** | First tes… /  |  |
@@ -135,7 +137,9 @@ Experiments 168 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0168](experiments/E-0168/) |  |  |  | – | – | failed | – | – | 114 (16 running) |
+| [E-0172](experiments/E-0172/) |  |  |  | – | – | – | – | – | 0 |
+| [E-0171](experiments/E-0171/) |  |  |  | – | – | – | – | – | 1 (1 running) |
+| [E-0168](experiments/E-0168/) |  |  |  | – | – | failed | – | – | 128 |
 | [E-0167](experiments/E-0167/) |  |  |  | – | – | p1 | – | – | 0 |
 | [E-0166](experiments/E-0166/) |  |  |  | – | – | p1 | – | – | 25 |
 | [E-0165](experiments/E-0165/) |  |  |  | – | – | – | – | – | 62 |
@@ -193,8 +197,6 @@ Experiments 168 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 | [E-0108](experiments/E-0108/) | E-0108 — joint KV x recurrent-state allocation by length on the vLLM … |  |  | – | – | ready | – | – | 48 |
 | [E-0107](experiments/E-0107/) | E-0107 — a fast length-resolved screen: teacher-forced dNLL by positi… |  |  | – | – | running | – | – | 13 |
 | [E-0106](experiments/E-0106/) | E-0106 — length-resolved cost of KIVI g128 low-bit KV vs recurrent-st… | per (task, bin), paired mean score difference of each step … |  | – | – | smoke_pending | – | – | 81 |
-| [E-0105](experiments/E-0105/) | Preregistration — E-0105: Is recurrent-state compression damage recov… | (question) On items where a GGA+PW-compressed state makes t… | small-to-new (engine98i: per-row state codec switch at generated step t; re-prefill continuation runner) | – | – | running | – | – | 14 |
-| [E-0104](experiments/E-0104/) | E-0104 — measurement: how KV quantization (and state compression) tur… |  |  | – | – | done_exec_1 | – | – | 0 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -533,6 +535,10 @@ Adopted claims by gate class: moderate 8, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0172](experiments/E-0172/) |  | – | – | – | 0.00 |
+| [E-0171](experiments/E-0171/) |  | – | – | – | 0.00 |
+| [E-0170](experiments/E-0170/) |  | support | – | – | 0.00 |
+| [E-0169](experiments/E-0169/) |  | reject | – | – | 3.62 |
 | [E-0168](experiments/E-0168/) |  | – | – | – | 1.96 |
 | [E-0167](experiments/E-0167/) |  | – | – | – | 0.00 |
 | [E-0166](experiments/E-0166/) |  | – | – | – | 0.00 |

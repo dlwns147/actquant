@@ -18,3 +18,6 @@ Chunk-path runner built and smoked (DB7, G7); 32-line queue running on GPUs 0-4,
 ## p4
 
 status: launched. A1's selector (conditional exit survival) ties DB7, RS and HX1017 at 869/1024 missing exits; the Eq. 8 tie-break gives **A1 = DB7**; the control selector picks **HX1017**. Locked with no verdict row (`results/lock/LOCK169.sha256.json`); 5 distinct plans (G7, DB7, SHAM, RS, HX1017), 6 roles, B1/B1c not scored. Projection about 16 GPU-h, total about 46 of 64. Verdict queue (35 lines) running on gs15 GPUs 3, 5, 6; the other GPUs join after E-0170's release. No accuracy read. Details: `results/probes/p4.md`.
+
+## Close
+status: done (2026-12-20); outcome line in knowledge/outcomes.jsonl; audit not run (development trial, Codex reading).

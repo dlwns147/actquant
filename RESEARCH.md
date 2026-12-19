@@ -24,6 +24,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Plan 1220-0646-G_80 06:5x: Codex's blind plan = S1 idea cycle on a width-to-successful-completion model at a fixed codec, new common plan pool incl. HX1017/DB7, empty-history rule on disjoint prompts; PI's adds a 2x2 {DB7,HX1017} x {rtn,quad} confirmation and a stored-row rescue/damage split. Differ on the codec arm -> referee (astra) running.
 - Running 07:1x: E-0172 p1 (user G-102; inputs of the S1 trial: fresh MATH/ZebraLogic manifests, a >= 16-plan common pool incl. DB7/HX1017, the empty-history selector on it with paired SE, frozen before any benchmark row), gs15 GPUs 1-7; E-0171 p1 on GPU 0; idea cycle 1220-0646-G_80-S1 running.
 - E-0169 and E-0170: all runs ended, read (process/readings/E-0169-p5, E-0170-fin); their next steps are folded into 1220-0646-G_80 S1 and E-0172.
+- Closed 12-20: E-0169 (A1 rejected; finding HX1017 +14.1/+9.8), E-0170 (quad dither MATH +16.3, Zebra finished accuracy -11.8); outcome lines and observations written.
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.
