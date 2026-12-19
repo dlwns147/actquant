@@ -1,6 +1,6 @@
 # Referee: which remedies get the trial?
 
-`A.md`, `B.md` (and `C.md` when a third author ran) hold the remedies (A1, A2, B1, B2[, C1, C2]) of blind authors; do not guess who they are. `evidence.md`, `goal.md`, `CHARTER.md`, `user_words.md`, `directives.md`,
+`A.md`, `B.md` (and `C.md` when a third author ran) hold the remedies (A1, A2, B1, B2[, C1, C2]) of blind authors; do not guess who they are. `evidence.md`, `goal.md`, `CHARTER.md`, `goal_card.md`, `user_words.md`, `directives.md`,
 `index.md` (records under the root folder in `goal.md`) are what they had. No code runs; read-only. Never open `RESEARCH.md`, `decisions.jsonl`, `process/memory.md`, `process/findings.md` or the plans'
 `*.pi.md` / `*.draft.md`. You do not judge which idea is good: forecasts of gain were no guide here; the trial's score decides.
 
@@ -8,6 +8,7 @@
    - `unchanged`: on its own example it decides the same as the existing method;
    - `repeat`: a failed attempt already tested the same change under equivalent conditions;
    - `infeasible`: it breaks a constraint of the user or charter, or cannot be built and scored within the budget (show the arithmetic).
+   What goal_card.md lists under `Later` (speed, packaging) excludes nothing and is no condition of the trial.
    An unlikely cause, a weak proxy, a missing proof, "incremental" or a similar paper is no reason. Two remedies that make the same change go into `same`.
 2. **Choose one remedy of every author.** The authors worked on different things on purpose: never drop one because its idea is unusual, and never weigh one author against another. Within an author's pair: the one whose outcome separates the causes better
    at the precision you can reach; then the cheaper; then the first. An author with none left: with two authors the slot goes to the other's second; fewer than two left: one. With three authors, when the budget cannot carry three arms and their controls

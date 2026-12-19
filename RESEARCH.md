@@ -8,11 +8,11 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
 - Scored 23:18, E-0168 (7 MB, 930 MATH / 546 Zebra unused items x 2 seeds, reference execution; PI and Codex agree, DEC-1219-ar): MATH / Zebra DB7 53.2 / 66.8, GGA+PW 25.4 / 29.1, A1 51.3 / 65.5, B1 54.6 / 68.6, sham 55.8 / 67.8; RULER 91.2-91.3 all. No winner: A1 below its sham (-4.5, resolved), B1 +1.4 [-1.2, +4.0]. DB7 minus GGA+PW +27.8+-1.3 / +37.7+-1.7 (allocator, not a cost model).
-- Retired 12-19: K4 kept response (DEC-1219-ah); first-power width price (DEC-1219-ai).
 - Reply owed: none. G-97: codec may change if hardware-friendly.
 - Running: E-0169 (gs15): choose among eight locked plans by how often free continuation ends its reasoning (Codex): control selector on GPUs 0-4, 6; main selector waits for the 128-token path (p1). Carry codec (Claude) dropped 00:28 by its frozen gate: 44.6 % < 50 % (DEC-1220-a). Fresh manifests ready; <= 64 GPU-h.
+- Running: E-0170 p1 (prep): subtractive dither for 2-bit heads (Gemini's idea, repaired by review): state error -21 to -30 % in forced replay, zero bytes; live path, speed, lock; then scored beside E-0169 (DEC-1220-e).
 - Next: lock + scoring (up to 6 arms), reading, then `replan` (round 2 is the last). KV: no test ready.
-- Done 12-19: E-0156: STEP+PW and PACE-4/8 lose 7-20 points to the DP. E-0157 / 0158: norm drift in 5 heads, harm not shown (E-0168: bounding it does not help). E-0161 / 0163 / 0164: engine equals the reference after RC=0.
+- Done 12-19: E-0156: STEP+PW, PACE-4/8 lose 7-20 points to the DP; norm drift in 5 heads, bounding it does not help (E-0168).
 - Closed 12-19: lup1, fpt1, ops1, tbr1 (known); E-0144 p2, E-0154 unresolved. 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d, PI decision), KV first (G-81), JSD as the required score (G-87).

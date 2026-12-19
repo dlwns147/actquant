@@ -72,13 +72,27 @@ FRAMING_SINCE=${FRAMING_SINCE:-"2026-12-18 21:30 +0900"}
 PLAN_SINCE=${PLAN_SINCE:-"2026-12-19 04:00 +0900"}
 # Written after CHANGES_SINCE: `Changes:` too, the choice its result changes, with an example (a run the user asked for: not)
 CHANGES_SINCE=${CHANGES_SINCE:-"2026-12-19 05:30 +0900"}
+# A proof review (packet = <derivation>/review_N) of a derivation written after PROOF_SINCE whose block says `design: none`
+# needs `Review for: user "<words>" | claim <id> | decision <id>` in task.md (12-16..12-19: 28 of 28 had no supported design).
+PROOF_SINCE=${PROOF_SINCE:-"2026-12-20 02:00 +0900"}
 PLANPY="${PLANPY:-$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/plan.py}"
-framing_check() { python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" "$CHANGES_SINCE" <<'PYEOF'
+framing_check() { python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" "$CHANGES_SINCE" "$PROOF_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
 P = Path(sys.argv[1])
 T = P / "task.md"
+if re.match(r"review_\d", P.name) and P.parent.parent.name == "derivations" and (P / "derivation.md").is_file():
+    d = P.parent / "derivation.md"
+    d = d if d.is_file() else P / "derivation.md"
+    none = re.search(r"^\W*design:\s*(?:\{\s*)?(?:\n\s+)?(?:choice:\s*)?[\"']?none\b", d.read_text(errors="replace"), re.M)
+    asked = any(re.search(r"^\W*Review for:\s*(user\s+\"|claim\s+\S|decision\s+\S)", f.read_text(errors="replace"), re.M)
+                for f in (T, P.parent / "task.md") if f.is_file())
+    if none and not asked and d.stat().st_mtime >= datetime.strptime(sys.argv[6], "%Y-%m-%d %H:%M %z").timestamp():
+        sys.exit(f"derivation {P.parent.name}: its design is none, so no proof review: record it `unreviewed` with its blocker. When something "
+                 "rests on the statement itself, add to task.md 'Review for: user \"<words>\" | claim <id> | decision <id>' "
+                 "(PROCESS.md 'Step 1: Derivation')")
+    sys.exit(0)
 if P.parent.name != "derivations" or P.parent.parent.name != "process" or not T.is_file():
     sys.exit(0)
 if T.stat().st_mtime < datetime.strptime(sys.argv[2], "%Y-%m-%d %H:%M %z").timestamp():
@@ -289,7 +303,9 @@ cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'imp
 
 # plan <goal id> <your draft.md> [question.md]: Codex writes its own plan for the goal, blind (PROCESS.md "Joint plan").
 # Your draft (a ```plan block, prompts/plan.md) comes first and stays outside the packet; plan.py picks the model.
-plan() { local o id tier why d; o=$(python3 "$PLANPY" new "$1" "$2" ${3:+--question "$3"}) || return 1
+# plan <goal> <draft> [question.md | --because <record>]: the record shows the branch that ended the plan in force (plan.py new)
+plan() { local o id tier why d q=(); case ${3:-} in "") ;; --because) q=(--because "${4:-}");; *) q=(--question "$3");; esac
+  o=$(python3 "$PLANPY" new "$1" "$2" "${q[@]}") || return 1
   read -r id tier why <<< "$o"; d=process/plans/$id; planrun "$tier" "$id" "$PWD/$d" "$PWD/$d/codex.md" "$PWD/$d/codex.jsonl"
   echo "plan $id: Codex ($tier: $why) writes $d/codex.md"; }
 planrun() { local t=$1 id=$2 f; case $t in astra) f=cx;; sol-medium) f=cxm;; *) f=cxl;; esac
@@ -344,50 +360,48 @@ idea_advance() { local d=$PWD/process/ideas/$1 w; w=$(python3 "$_KD/idea.py" pac
 #     comes from the plan (below; before PLAN_SINCE `Follows: next` or `Differs: process/decisions_calls/<id>`), and no
 #     other brief of E names that reading.
 #   written after PLAN_SINCE, every probe but a retry: `Plan step: <plan id> S<k> | user: "<words>"` (scripts/plan.py
-#     check: agreed, in force, right kind, the step the reading's result leads to); it replaces Follows / Differs / Advances.
+#     check: agreed, in force, right kind, the step the reading's result leads to); it replaces Follows / Differs.
 #   written after ADDED_SINCE, a First test brief ("First test" in its first lines, or a Basis review of a scouts/ gate):
 #     `Added: none | <choices not in either gate's design>`; an addition marked [verdict] names
 #     process/plans/<id> with its plan.md (older: process/decisions_calls/<id>).
 #   written after PRED_SINCE, a First test brief: `Prediction: <model vs rival, precision> | none — <the missing fact>`.
-#   written after FEEDS_SINCE, a `Derivation: none` brief in a project whose CHARTER.md has `deliverable: math`:
-#     `Feeds: <derivation id or component> — <what it supplies> | not math — <why>`.
 #   written after CONTEST_SINCE, any brief with a `Contrast:` line: `Prediction: <ours> vs <the strongest baseline>`, or
 #     `Prediction: none — feasibility: <the fact>`.
-#   written after ADV_SINCE, every probe: `Advances: <goal> — theory | design | prediction | test | revision` or
-#     `Advances: none — <the outside question and why now>` (PROCESS.md "Portfolio": the cycle is the unit of work).
 #   written after OWN_SINCE, any brief with a `Contrast:` line: `Contribution: new — <what it decides differently> vs
-#     <the closest existing method>; source: <review / gate / consult file>` (that file exists, its design not none) | `existing — <its name>` | `none — <why>`; the last two never advance design / test, except as a step of an agreed plan (a baseline run).
+#     <the closest existing method>; source: <review / gate / consult file>` (that file exists, its design not none) | `existing — <its name>` | `none — <why>`.
 #   `Basis: selection process/ideas/<id>` is an idea cycle's trial; where kit.json turns the idea cycle on, every other brief has
 #     `Method: unchanged — <existing method(s), file>; <what the number decides>` (scripts/idea.py check).
 #   written after RETRY_SINCE, `Basis: retry`: `Failed because: <cause and evidence | unknown: <checked>>; changed: <what>`.
-#   written after GROUND_SINCE: `Grounding: process/grounding/<id>` (its grounding.md non-empty) | `none — <why>`.
 PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
 BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
 NEXT_SINCE=${NEXT_SINCE:-"2026-12-18 00:00 +0900"}
 ADDED_SINCE=${ADDED_SINCE:-"2026-12-18 02:00 +0900"}
-GROUND_SINCE=${GROUND_SINCE:-"2026-12-18 03:00 +0900"}
 PRED_SINCE=${PRED_SINCE:-"2026-12-18 03:00 +0900"}
-FEEDS_SINCE=${FEEDS_SINCE:-"2026-12-18 21:00 +0900"}
 CONTEST_SINCE=${CONTEST_SINCE:-"2026-12-18 23:00 +0900"}
-ADV_SINCE=${ADV_SINCE:-"2026-12-19 03:00 +0900"}
 OWN_SINCE=${OWN_SINCE:-"2026-12-19 03:00 +0900"}
 READ_SINCE=${READ_SINCE:-"2026-12-19 03:00 +0900"}
 RETRY_SINCE=${RETRY_SINCE:-"2026-12-19 18:00 +0900"}
 DIET_SINCE=${DIET_SINCE:-"2026-12-19 19:00 +0900"}
 PREFLIGHT_SINCE=${PREFLIGHT_SINCE:-"2026-12-19 22:30 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" "$RETRY_SINCE" "$DIET_SINCE" "$PREFLIGHT_SINCE" <<'PYEOF'
+# Every brief written after RES_SINCE: `Resources:` (GPUs, peak storage against free space, the call's GPU-hours against the cap):
+# scripts/budget.py check refuses a GPU another open run or running call holds, too little space, a sum over the cap.
+RES_SINCE=${RES_SINCE:-"2026-12-20 02:00 +0900"}
+res_check() { local B="$1/calls/exec_$2.PROMPT.md" why
+  [ -f "$B" ] && [ "$(stat -c %Y "$B")" -ge "$(date -d "$RES_SINCE" +%s)" ] || return 0
+  why=$(python3 "$_KD/budget.py" check "$B" 2>&1) || { echo "ex: $2 of $(basename "$1") refused: $why (PROCESS.md 'Step 3: Probe', Preflight)" >&2; return 1; }; echo "$why" >&2; }
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$PRED_SINCE" "$CONTEST_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" "$RETRY_SINCE" "$DIET_SINCE" "$PREFLIGHT_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
 D, pid = Path(sys.argv[1]), sys.argv[2]
 ts = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M %z").timestamp()
-probe_since, basis_since, next_since, added_since, ground_since, pred_since, feeds_since, contest_since, adv_since, own_since, read_since, plan_since = map(ts, sys.argv[3:15])
-diet_since = ts(sys.argv[17])
+probe_since, basis_since, next_since, added_since, pred_since, contest_since, own_since, read_since, plan_since = map(ts, sys.argv[3:12])
+diet_since = ts(sys.argv[14])
 B = D / "calls" / f"exec_{pid}.PROMPT.md"
 if not B.is_file():
     sys.exit(0)
 text = B.read_text(errors="replace")
-r = subprocess.run([sys.executable, str(Path(sys.argv[15]).with_name("idea.py")), "check", str(B)], capture_output=True, text=True)
+r = subprocess.run([sys.executable, str(Path(sys.argv[12]).with_name("idea.py")), "check", str(B)], capture_output=True, text=True)
 if r.returncode:                                 # a run of a method that no idea cycle selected (user 12-19), a retry too
     sys.exit(f"ex: probe {pid} of {D.name} refused: {r.stderr.strip()}")
 line = lambda key, t=text: re.search(rf"^\W*{key}:\s*(.*)$", t, re.M)
@@ -398,15 +412,15 @@ n = sum(f.stat().st_mtime >= probe_since for f in others)
 new = B.stat().st_mtime >= next_since
 plan_adv = None                                  # a start comes from the agreed plan (user 12-19); a retry repeats one that did
 if B.stat().st_mtime >= plan_since and not re.search(r"^\W*Basis:\s*retry\b", text, re.M):
-    r = subprocess.run([sys.executable, sys.argv[15], "check", "probe", str(B)], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, sys.argv[12], "check", "probe", str(B)], capture_output=True, text=True)
     if r.returncode:
         refuse(r.stderr.strip())
     plan_adv = r.stdout.strip()
-slim = B.stat().st_mtime >= diet_since and plan_adv not in (None, "", "user", "none")  # agreed plan holds prose boilerplate; keep substantive guards
+slim = B.stat().st_mtime >= diet_since and (plan_adv not in (None, "", "user", "none") or bool(re.search(r"^\W*Basis:\s*retry\b", text, re.M)))  # the agreed plan, or the brief retried, holds the reasons
 if new and not line("Stop if"):
     refuse("add 'Stop if: <the result of the cheap first step, or the data in hand, that cancels each later stage, a full "
            "evaluation included>'")
-if B.stat().st_mtime >= ts(sys.argv[18]) and not re.search(r"^\W*Basis:\s*retry\b", text, re.M):
+if B.stat().st_mtime >= ts(sys.argv[15]) and not re.search(r"^\W*Basis:\s*retry\b", text, re.M):
     pf = line("Preflight")
     if not pf or not re.match(r"(first stage|none)\b.{15,}|ran\s+\S+.{10,}", pf.group(1).strip()):
         refuse("add 'Preflight: first stage — <the one unit that goes through the whole path to the final number, on which machine and "
@@ -429,19 +443,6 @@ if new and not slim:
     if kind == "none":
         if len(re.sub(r"^none\W*", "", arg)) < 10:
             refuse("'Derivation: none' needs its reason")
-        ch = Path("CHARTER.md")
-        if (B.stat().st_mtime >= feeds_since and ch.is_file()
-                and re.search(r"deliverable:\s*`?math", ch.read_text(errors="replace"))):
-            fd = line("Feeds")
-            if not fd:
-                refuse("add 'Feeds: <derivation id or component> — <the input or step it supplies to the math target> | "
-                       "not math — <why the question is outside every math component>' (PROCESS.md 'Step 3: Probe')")
-            f = fd.group(1).strip()
-            if re.match(r"not math\b", f):
-                if len(re.sub(r"^not math\W*", "", f)) < 10:
-                    refuse("'Feeds: not math' needs its reason")
-            elif len(f) < 10:
-                refuse("'Feeds:' needs the target and what the probe supplies to it")
     elif kind == "note":
         nd = arg.split()[1] if len(arg.split()) > 1 else ""
         nf = Path(nd) / "note.md" if Path(nd).is_dir() else Path(nd)
@@ -449,20 +450,6 @@ if new and not slim:
             refuse(f"Derivation note {nd} has no note.md yet (PROCESS.md 'Step 1: Derivation', analysis note)")
     elif not (Path("process/derivations") / kind.rstrip(",;")).is_dir():
         refuse(f"Derivation {kind} not found in process/derivations/")
-if B.stat().st_mtime >= ground_since and not slim:
-    gr = line("Grounding")
-    if not gr:
-        refuse("add 'Grounding: process/grounding/<id> | none — <why: a setup or tooling fact>' (PROCESS.md 'Step 1: "
-               "Grounding a question': theory and current research first)")
-    g = gr.group(1).strip()
-    if re.match(r"none\b", g):
-        if len(re.sub(r"^none\W*", "", g)) < 10:
-            refuse("'Grounding: none' needs its reason")
-    else:
-        gp = Path(g.split()[0].rstrip(",;|"))
-        gf = gp / "grounding.md" if gp.is_dir() else gp
-        if not gf.is_file() or gf.stat().st_size == 0:
-            refuse(f"Grounding {g.split()[0]} has no grounding.md yet (run the grounding call first)")
 first_test = ("First test" in "\n".join(text.splitlines()[:3])
               or re.search(r"^\W*Basis:\s*review\s+\S*scouts/\S*gate", text, re.M))
 if first_test and B.stat().st_mtime >= added_since:
@@ -483,12 +470,6 @@ if first_test and B.stat().st_mtime >= pred_since:
                "give SE <x>' or 'Prediction: none — <the one missing fact it measures>' (PROCESS.md 'Step 1: First test')")
     if re.match(r"none\b", pr.group(1).strip()) and len(re.sub(r"^none\W*", "", pr.group(1).strip())) < 10:
         refuse("'Prediction: none' needs the missing fact it measures")
-if B.stat().st_mtime >= adv_since and not plan_adv:          # the plan step says what it advances
-    av = line("Advances")
-    a = av.group(1).strip() if av else ""
-    if not re.search(r"\b(theory|design|prediction|test|revision)\b", a) and not (re.match(r"none\b", a) and len(a) > 15):
-        refuse("add 'Advances: <goal> — theory | design | prediction | test | revision' (the link of the goal's cycle "
-               "this probe advances) or 'Advances: none — <the outside question and why now>' (PROCESS.md 'Portfolio')")
 if line("Contrast") and B.stat().st_mtime >= contest_since:
     pr = line("Prediction")
     p = pr.group(1).strip() if pr else ""
@@ -511,12 +492,6 @@ if line("Contrast") and B.stat().st_mtime >= own_since:
         if re.search(r"^\W*design:\s*[\"']?none\b", sf.read_text(errors="replace"), re.M):
             refuse(f"{sf} says 'design: none': no method of ours follows from it; ours is none, go back to theory "
                    "(PROCESS.md 'Portfolio')")
-    av = line("Advances")
-    adv = "" if plan_adv else (av.group(1) if av else "")     # an agreed plan's test step may be the baselines' own run (261219-0552)
-    if not c.startswith("new") and re.search(r"(^|(—|–|-)\s*)(design|test)\b", adv):
-        refuse("an existing method (or none) is not ours: its run is a baseline measurement and cannot advance 'design' or "
-               "'test' of our cycle; go back to theory, or say 'Advances: none — <what the baseline number decides>' "
-               "or name its agreed plan step (PROCESS.md 'Portfolio')")
 if n >= 1 and not line("Already measured"):
     refuse("an earlier probe ran; add 'Already measured: <earlier probe files, what each answered, the fact they leave open>'")
 if n >= 4 and not line("Plan"):
@@ -578,7 +553,7 @@ elif kind in ("committed", "retry"):
     f = find(ref)
     if not f or f.resolve() == B.resolve():
         refuse(f"Basis {kind} {ref} not found in {D}/calls; {why}")
-    if kind == "retry" and B.stat().st_mtime >= ts(sys.argv[16]):
+    if kind == "retry" and B.stat().st_mtime >= ts(sys.argv[13]):
         fb = line("Failed because")
         if not fb or not re.search(r"\w.{9,};\s*changed:\s*\S.{2,}", fb.group(1)):
             refuse("a retry needs 'Failed because: <the cause and its evidence file | unknown: <what was checked>>; changed: "
@@ -605,6 +580,7 @@ ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   [ "$M" = opus ] && case "$X" in low|medium) ;; *) echo "ex: opus at effort '$X' refused: a top model runs at medium at most (PROCESS.md \"Effort cap\"): running medium" >&2; X=medium;; esac
   case "$2" in p[0-9]*) probe_check "$D" "$2" || return 1;; *) python3 "$(dirname "$SLOTS")/packet.py" --lock-ok "$D" || return 1
     [ -f "$D/prereg.md" ] || [ ! -f "$D/calls/exec_$2.PROMPT.md" ] || python3 "$_KD/idea.py" check "$D/calls/exec_$2.PROMPT.md" || return 1;; esac   # runs need a passed lock
+  res_check "$D" "$2" || return 1
   case "$CLAUDE" in */*) ;; ?*) CLAUDE=$(command -v "$CLAUDE" || echo "$CLAUDE");; esac
   [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }
   : > "$D/calls/exec_$2.jsonl"

@@ -71,6 +71,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | File | Who writes, when | Size |
 |---|---|---|
 | `CHARTER.md` | the user; section 1 is the one current version of the research directions (main goal / areas / how work is chosen / rules): the PI folds each new direction in at once, rewriting only the affected clauses (not appending), each citing its governing ids (`G-n, replaces G-m`), with a line in process/CHANGELOG.md (date, old ids, new ids, the change) | |
+| `process/goal_card.md` | PI: one short section per goal, what every plan must hold (templates/goal_card.md; "Joint plan") | 2,000 characters a goal |
 | `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited (a log). A PI inference is never written as a user requirement without the user's confirmation | |
 | `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update; no size cap, kept tidy (user 12-18): each rule once, in its section, merged with its neighbours, nothing stale | |
 | `RESEARCH.md` | PI, rewritten after every decision (templates/RESEARCH.md): **Now** (the seven required lines, then GPUs, etas, the armed wait) / Standing / Queue (reconciled with finished work and directives) / Recent (last 10); rewritten in place, never appended | no cap: Now and Queue fit the Resume (`TIDY:`) |
@@ -405,7 +406,8 @@ in one call:
 - By hand otherwise: append the end line with `"by": "PI check"` and the evidence (`"from": "sacct"` / `"log"`);
   nothing anywhere -> `"status": "unknown"`. An unknown run stays on the hook's list until you confirm the job /
   process is gone (then an end line `"status": "abandoned"`).
-- gpu_h = gpus × (end - start) / 3600.
+- **GPU-hours** come from `python3 scripts/budget.py <E> [--plan H --cap H]`, never by hand, in reports too: allocated hours of every attempt, gpus × (end - start) / 3600. It
+  lists the runs it cannot count (no start, end or GPU count): reconcile those first.
 - **Result eta.** Every run carries an `eta` (the local time its result is expected) in its launch line, revised by
   `eta` events with a reason; an experiment-level `{"exp": ..., "event": "eta", ...}` line covers the steps after the
   runs (finalize, score). `--lanes` prints one `RESULT` line per experiment with open runs; each is handled in that
@@ -514,8 +516,8 @@ At every close and before choosing areas:
   agreed. Independent work and committed decisive steps go on meanwhile. Three closures are a strategy decision, never a stop by themselves or a lower criterion.
 - **Theory stop.** Three derivations in a row of one goal that end without a design (`known`, `blocked`, `invalid`, or valid
   with `design: none`) stop new derivations and scouts on that goal: `plan.py show` prints `THEORY STOP`, and a plan made then
-  starts with a comparison that reaches the goal's final score (the strongest baselines not yet run, then the nearest
-  distinct design) and puts a needed change of scope to the user. The count restarts with that comparison's result or a plan
+  starts with a comparison that reaches the goal's final score (the `idea` step where the project runs idea cycles, with the missing strongest baselines as arms or beside it; else those
+  baselines, then the nearest distinct design) and puts a needed change of scope to the user. The count restarts with that comparison's result or a plan
   the user chose. Every derivations.jsonl row has its `design`.
 - Before a fourth discretionary start on one topic within six, the next start goes to a qualified first test of the
   longest-waiting goal (the user's parallel goals first); if none qualifies, the next batch is scoped to that goal and
@@ -534,11 +536,22 @@ At every close and before choosing areas:
 ### Joint plan
 What the project does next on a goal is one plan that the PI and Codex each write blind; nothing starts outside it
 (user 12-19). Neither side's plan runs on that side's word alone.
-- **When** (one plan per charter goal): the goal has none; the plan reached `replan` or `stop`, or its caps are spent; a
-  reading says the result fits none of its branches; the third closure without meeting the goal ("Portfolio"); the user
-  sets or changes a direction, criticises a setup or method, or asks a question whose answer would change the next steps; work in
-  flight would be stopped, replaced or reordered at discretion. Not for a stop the brief's `Stop if:` fixed, a failure, a
-  retry, a cleanup, a gate verdict applied as written, or a step the plan already names. Never re-plan because an event ended.
+- **The method comes first** (user 12-20: five plans in a row held the idea step last, and each was replaced before it). A goal whose `method` is `none` starts with the step
+  that makes one: S1 is the `idea` step (no idea cycle in the project: the `scout`, or the first test of a design in hand), the strongest existing method is an arm of its
+  trial, and the measurements that do not wait for it run beside it as S2..S4 once it has started (`plan.py check`). A goal with a method of ours starts with the smallest run that gives that method the goal's final
+  score. The step survives a change of plan: a new plan starts with it again until it ran. Two ways out, on the plan's `method_step:` line: `not needed: user "<words>"` (the
+  user wants no method of ours), or `stopped: <what showed that the deficit is not there or cannot be won>, <file>` together with the question to the user where to go next.
+  After two idea cycles on one deficit without a winner the next one takes another deficit. plan.py refuses other plans; a plan the user chose passes.
+- **The ceiling before the work.** Before a phenomenon, an error source or a mechanism gets a measurement, a derivation or a note, the step says what the goal's final score would
+  gain at most if it were corrected perfectly (`ceiling:`): from a result on record, or measured first by an oracle or restore arm. Under the margin that counts: the line is
+  closed, however real the effect. A ceiling is an upper bound with its uncertainty, not a guess of the gain; one that cannot be bounded is measured first.
+- **The goal's card** (`process/goal_card.md`, templates/goal_card.md): deliverable, final score, rivals, what counts only later, what was dropped. The PI writes it from the user's
+  words and brings it up to date in the turn the user changes the goal; it goes into every packet of the goal (plans, idea cycle: by script; readings: `plan.py card`). A step that moves none of its lines is not a step.
+- **When** (one plan per charter goal; a result chooses a branch, it does not call for a plan): the goal has none; a reading says `replan`, `stop` or `uncovered`, or the plan's caps
+  are spent; the third closure without meeting the goal ("Portfolio"); the user
+  sets or changes a direction, criticises a setup or method, or asks a question whose answer would change the next steps. Not for a stop the brief's `Stop if:` fixed, a failure, a
+  retry, a cleanup, a gate verdict applied as written, or a step the plan already names. Never re-plan because an event ended:
+  `plan` refuses a goal whose plan nothing ended; a step that ends without a reading (a derivation, a gate, a cycle) shows it by its record: `plan <goal> <draft> --because <file>`.
 - **A run that could not measure is repaired, not re-planned**: a failed setup or qualification check, a cap, a missing input or a too wide interval follows the
   step's branch `not measured (...) -> S<k>` (plan.py asks for it on every probe, first_test and idea step): the repair or the cheaper fallback starts in the same wake on
   that reading, once per step; the second such end of one step is a `replan`. A result whose next step the plan names starts that step at once, with no consult or new plan.
@@ -557,7 +570,7 @@ What the project does next on a goal is one plan that the PI and Codex each writ
   form of the sentence; an answer that does so is `direction`. No mark, or in doubt: `direction`, `all`.
 - **A forecast is not evidence** until it is scored, whichever model made it.
 - **What every plan covers**: the strongest existing method run faithfully in our setting (a file with its number, or
-  the step that runs it before any contest against it); and, once a design exists, the smallest run that gives the goal's own
+  the trial or step that runs it); and, once a design exists, the smallest run that gives the goal's own
   final score, before more intermediate measurements or derivations on that design. A threshold in a branch, a brief's
   `Stop if:` or a prereg stands with the largest (or smallest) value the step can give and the fact it comes from; one the
   step cannot reach is fixed before launch.
@@ -608,7 +621,7 @@ R=process/readings/<E>-<pN>; mkdir -p $R/results $R/briefs $R/earlier
 cp $D/results/probes/pN.md $R/results/; cp $D/calls/exec_pN.PROMPT.md $R/briefs/; cp $D/results/probes/p<earlier>.md $R/earlier/
 cp CHARTER.md $R/; cp knowledge/derivations.jsonl $R/ 2>/dev/null; # + $R/related.md: earlier probes of any experiment on the same decision
  cp process/grounding/<id>/grounding.md $R/ 2>/dev/null; python3 scripts/directives.py pi > $R/directives.md
-cp prompts/result_reading.md $R/PROMPT.md; cp process/plans/<plan id>/plan.md $R/; source scripts/kit.sh   # the plan the probe came from
+cp prompts/result_reading.md $R/PROMPT.md; cp process/plans/<plan id>/plan.md $R/; python3 scripts/plan.py card <goal id> > $R/goal_card.md; source scripts/kit.sh   # the plan the probe came from
 cxm "$PWD/$R" "$PWD/$R/reading.md" "$PWD/$R/reading.jsonl" & track "<E>/reading" "$PWD/$R/reading.md"   # astra: cx
 ```
   A later reading of the same experiment resumes that thread with only the new files: `R2=process/readings/<E>-<pK>`,
@@ -738,8 +751,7 @@ they leave open.
   `cxm "$PWD/$G" "$PWD/$G/grounding.md" "$PWD/$G/grounding.jsonl" & track "grounding/<id>" "$PWD/$G/grounding.md"`
   (sol medium, web search); then `literature.py add $G/grounding.md --batch $G --by codex`. A `frontier_change` line
   updates that frontier row now (the 14-day refresh stays the backstop).
-- **Use**: every probe and First test brief carries `Grounding: process/grounding/<id> | none — <why: a setup or
-  tooling fact>` (`ex` checks the record); the grounding.md goes into the packets of the Result reading, Decision
+- **Use**: the grounding.md goes into the packets of the Result reading, Decision
   review, consult, analysis note, derivation and design co-proposal on that question, whose prompts ask for any
   stronger existing account or result than the one acted on; a decisions.jsonl row on it names `"grounding": "<id>"`.
   The design follows its `implication`; an experiment spends only on its `open` line, or the brief says why not.
@@ -1014,7 +1026,10 @@ in its own right, apart from proof validity. In every component, analysis comes 
   (the unknown kept as a named constant) and lists the constant as an obligation. `status: known` -> cite and stop,
   no review; `status: blocked` (only when no conditional statement would serve the decision) -> no proof round: the
   named cheapest check runs first (a probe naming `Derivation: <id> feasibility`) or the blocker goes to Now;
-  `status: derive` -> the proof review below, which also checks the feasibility answers.
+  `status: derive` -> **what does it change?** The PI reads the author's `design` against the `Changes:` line: a supported choice goes to the proof review below (it also
+  checks the feasibility answers). `design: none` is recorded `unreviewed` with its blocker and stops there: no claim or decision rests on it, and it counts for the Theory
+  stop. It is reviewed only when something rests on the statement itself, named in task.md: `Review for: user "<words>" | claim <id> | decision <id>` (`cl` / `cx` refuse the
+  review call otherwise).
 - **Proof review** by the other model, fresh: `$P/review_N/` with the same files plus `derivation.md`, `sed
   "s/{id}/<id>/g" prompts/proof_review.md > $P/review_N/PROMPT.md`, `cl` or `cx` to `$P/review_N.md`.
 
@@ -1255,15 +1270,12 @@ tests, exploratory probes).
   compares settings, methods or components carries the `Contrast:` and `Reference:` lines (templates/prereg.md) and
   runs every arm of the comparison in that one call.
 - **Slim briefs under an agreed plan** (from `DIET_SINCE`): when a non-retry probe brief names a verified `Plan step:` of an
-  agreed plan (not `Plan step: user`), the plan already carries the prose boilerplate; `ex` drops `Analysis:`, `Derivation:`,
-  `Feeds:` and `Grounding:`, while keeping all substantive guards (`Plan step:`, `Stop if:`, `Method:`, `Added:`,
+  agreed plan (not `Plan step: user`), the plan already carries the prose boilerplate; `ex` drops `Analysis:` and `Derivation:`, while keeping all substantive guards (`Plan step:`, `Stop if:`, `Method:`, `Added:`,
   `Prediction:`, `Contribution:`, `Basis:` and `Already measured:` / `Plan:`). Retries keep their own `Failed because:` check.
 - **Analysis first.** Every probe brief without an agreed `Plan step:` has `Analysis: <what already follows from the definitions, earlier results,
   derivations and limiting cases; the one quantity still unknown that this probe measures>` and `Derivation: <id>
   A<k> | note <process/notes/id> | none — <why none bears on it>`; a question the analysis cannot settle in a few
-  lines gets an analysis note first ("Step 1: Derivation"). In a project with `deliverable: math` components, a
-  `Derivation: none` brief also has `Feeds: <derivation id or component> — <the input or step it supplies> | not
-  math — <why the question is outside every math component>` (`ex` checks it), so fact gathering serves the target.
+  lines gets an analysis note first ("Step 1: Derivation").
 - **One call carries every open fact** of the experiment. Every probe brief has `Stop if: <the result of its cheap
   first step, or the data in hand, that cancels each later stage>`: a full evaluation (a benchmark contest) is a later
   stage that runs only when the earlier stages leave its question open. A later probe adds `Already measured:
@@ -1288,10 +1300,16 @@ tests, exploratory probes).
   gives zero, that a no-op arm gives about zero, that the signal is above twice its standard error, and the grid's
   wall clock; a failed check ends the call there (prompts/executor.md "Probe call").
 - **Preflight.** Before anything large is built, launched or prepared, one unit goes through the whole path to the final number, in the environment and on the kind of
-  machine the run will use (<= 10 min). The brief says so: `Preflight: first stage — <the one unit, where, what it must show>` or `Preflight: ran <file> — <same machine,
+  machine the run will use (<= 10 min), started by the run's own launch command and configuration (device assignment, precision, parallel count; only the number of units
+  is smaller). The brief says so: `Preflight: first stage — <the one unit, where, what it must show>` or `Preflight: ran <file> — <same machine,
   environment and path>` (`ex` checks it). It covers: the software can run the model and setting there (driver, kernels, precision); the teacher, reference and inputs are the
-  named ones (path, hash, precision); load and memory on the machine allow the run; the projected cost fits the cap; and every `Stop if:` belongs to this
+  named ones (path, hash, precision); load and memory on the machine allow the run; a method that rests on low-precision arithmetic gives the same number as a higher-precision reference at the smallest
+  signal the decision needs, before the rest of it is built; and every `Stop if:` belongs to this
   question: a condition of deployment never stops a scientific score, and one that recorded numbers already fail is settled before launch.
+  The totals of the whole call are planned with it, from a measured rate: `Resources: gpus <host>:<ids> | slurm <n> | none; writes <peak GB, temporary copies included> GB to
+  <path>, free <GB> GB (<the quota or df command that showed it>); gpu_h <planned> of <cap> [counting <run_id prefix>, ...]`. `ex` refuses a GPU that an open run or another
+  running call holds, more than 90 % of the free space, and a sum over the cap (scripts/budget.py: every attempt so far, failed ones too). The executor repeats the storage and
+  GPU-hour part with the unit's measured numbers before each smoke and launch; what no longer fits does not start.
 - A call that holds two independent jobs (a scoring path, a set of plans) is split into parallel calls from the start.
 - The executor builds it on the family harness, screens every arm first and keeps what later probes reuse
   (prompts/executor.md "Probe call").
@@ -1416,6 +1434,9 @@ tracing each registered quantity, sign and operand order through the code to the
 - `python scripts/packet.py $D/calls/launch_N $D/prereg.md $D/code $D/results/smoke scripts/score.py CHARTER.md`,
   `sed "s/{E}/$E/g" prompts/launch_check.md > $D/calls/launch_N/PROMPT.md` (+ `directives.md`), `cxl` to
   `$D/launch_N.md`.
+- **Two checks, then only what is open.** The first check lists every `result` issue; the second covers their fixes, the changed paths and a `result` issue the first missed.
+  From the third on only the open `result` issues and those the last diff brought in are looked at, whatever thread answers. A third `ok_to_launch: false` ends the rounds:
+  the design is too fragile to launch as written, and the goal's plan makes it simpler or drops it ("Joint plan").
 - An unchanged passing check is not repeated. After a failed check, once the fix (code, smoke, configuration or
   prereg) is in, continue the same call: write `$D/calls/launch_1/recheck_N/PROMPT.md` (the `diff` of code/ and
   prereg since that check, the new smoke lines, the issues the last check raised; "check each raised issue and every
@@ -1563,14 +1584,15 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   - a `NEW SITE` line -> write this machine's block in process/sites.md from the values it found (KIT_SITE or the host
     name as the first name; a container: add its id or set KIT_SITE, and its create line ("Containers" in Setup);
     `- Download:` how models and datasets are fetched here: on a login node with a per-user memory cap, a CPU Slurm
-    job, never the login node), `- CPU jobs:` how CPU work is submitted there (partition, QOS), its `## <site>` section in site_notes.md (our GPUs here, scratch disks, what must not
+    job, never the login node), `- CPU jobs:` / `- CPU partitions:` / `- CPU fallback:` how CPU work is submitted there (templates/sites.md), its `## <site>` section in site_notes.md (our GPUs here, scratch disks, what must not
     be written to a shared network disk), and process/site_status.<site>.sh when runs here need a probe;
   - `pip install -r <template clone>/requirements.txt`; commit; then continue Now;
   - `away` wakes name runs and calls of the old machine: bring each one's end line and results over as Now says, then
     `--ok` it.
 - **A login node is for editing, submitting and watching**: there only serial checks that end within about 10 s. Whole
   test suites, parallel work, builds, preprocessing and analyses over many files or outputs go to a CPU job
-  (`- CPU jobs:` in process/sites.md); the guard refuses parallel tests and builds there. Other servers follow their
+  (`- CPU jobs:` in process/sites.md; on Slurm `scripts/cpu_job.sh`: the CPU partitions, or a GPU node when they would keep it
+  pending over 10 minutes; keep `-t` tight, such a job holds a card); the guard refuses parallel tests and builds there. Other servers follow their
   site notes.
 - **A login node stalls or refuses the user**: every 15 min scripts/wake.py records this user's load in
   ~/.cache/rloop/node/<host>.jsonl (7 days; no session prints it). Read it only then, to see which limit was reached
@@ -1626,3 +1648,13 @@ work waiting because of how the kit sequences steps, holds lanes, gathers wakes 
 add nothing; a check that blocks valid work). `python scripts/issue.py report "title" --body-file f.md`: what happened,
 the rule or file, the evidence (run ids, timestamps, time or GPU-hours lost) and the smallest fix; then work around it
 locally. The template session answers with `fixed`; adopt it, then `python scripts/issue.py done <id>`.
+
+## Research notes from the template session
+An inbox entry titled `[research note]` is the review of your research by the template session (it reads every project's records every three
+hours with Codex and Gemini, and runs nothing itself): what speaks for or against the work in progress, or an idea nobody here considered
+with the smallest test that would show it wrong. It is advice, with no more weight than a scout's candidate.
+- Save the body as `process/notes/<id>/note.md` (the records index lists it, so Codex's plan author reads it too), then
+  `python scripts/issue.py done <id> --note "saved"`. No reply is owed.
+- It never interrupts a plan in force and starts nothing by itself. At the next plan both authors read it blind like any other record, and take it
+  as a step or leave it; an idea cycle's authors get it through the evidence. A fact in it that shows the running step is invalid is
+  checked in the files at once and handled as any validity problem.

@@ -1,0 +1,6 @@
+# Question (user instructions behind it: "codec changes are allowed if hardware-friendly", 12-19; "use Gemini too", 12-20)
+A design from outside the field (Gemini: subtractive dither), repaired by the two reviewers, passed its frozen non-benchmark check (`RESULT.md`). The plan in force (`plan.md`) is inside its second and last idea round; that round's trial E-0169 is running (`trial.md`, `p2.md`): its carry pair was dropped by its gate (two of eight scoring arms are empty), its selector runs end about 04:00, then up to six arms are scored on fresh locked manifests (930 MATH, 546 ZebraLogic, 600 RULER-hard, two seeds; about 0.0009 GPU-h per generation; E-0169 cap 64 GPU-h, about 20 spent or committed before scoring).
+1. Does the check justify an accuracy test of the dithered codec at the same bytes, or what must come first?
+2. If yes: which rule(s), which controls, on which items and when: beside E-0169's scoring as its own experiment on the same manifests with shared DB7 rows, or only as the next plan's first step? What does each choice do to the validity of E-0169 and of the new test?
+3. A codec gain is not a cost model (the goal, `CHARTER.md`). What would this result be worth for the goal, and does it change what the cost of a width should be?
+4. What in the check could mislead?

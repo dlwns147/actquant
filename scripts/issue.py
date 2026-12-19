@@ -5,6 +5,7 @@ reached with the ssh key git already uses (no API token).
   python scripts/issue.py report "title" --body-file f.md      a project reports a problem with the kit
   python scripts/issue.py list [--all] | show ID | comment ID --note "..."
   python scripts/issue.py fixed ID --sha abc123 --note "..."   the template session answers
+  python scripts/issue.py send PROJECT --title "..." --body-file f.md   the template session sends a project a research note
   python scripts/issue.py done ID --note "..."                 the project closes it after adopting the fix
   python scripts/issue.py wait                                 exits when something new needs this side (run it as a
                                                                background task: its exit wakes the session)
@@ -15,7 +16,9 @@ poll_s, ssh_command, cache. Older projects: the same key in rloop.json is read t
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
+import fcntl
 import json
 import os
 import secrets
@@ -112,6 +115,17 @@ def _git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return r
 
 
+@contextlib.contextmanager
+def _locked():
+    """One process at a time in the local clone: a `wait` poll that resets it between another call's commit and push
+    would drop that commit while the push still says it succeeded (12-20)."""
+    d = _dir()
+    d.parent.mkdir(parents=True, exist_ok=True)
+    with open(d.parent / (d.name + ".lock"), "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def _sync() -> None:
     """The local clone at the remote's inbox head (created on first use; the branch too, if the remote lacks it)."""
     d = _dir()
@@ -146,14 +160,15 @@ def _now() -> str:
 def _write(change, msg: str) -> dict:
     """Apply change(dir) -> issue dict on a fresh sync, commit and push; retried when another server pushed first."""
     for attempt in range(4):
-        _sync()
-        out = change(_dir())
-        _git("add", "-A")
-        if _git("diff", "--cached", "--quiet", check=False).returncode == 0:
-            return out
-        _git("commit", "-qm", msg)
-        if _git("push", "-q", "origin", f"{BRANCH}:{BRANCH}", check=False).returncode == 0:
-            return out
+        with _locked():
+            _sync()
+            out = change(_dir())
+            _git("add", "-A")
+            if _git("diff", "--cached", "--quiet", check=False).returncode == 0:
+                return out
+            _git("commit", "-qm", msg)
+            if _git("push", "-q", "origin", f"{BRANCH}:{BRANCH}", check=False).returncode == 0:
+                return out
         time.sleep(1 + attempt)
     raise SystemExit("inbox: push kept being rejected (another server writing?); try again")
 
@@ -211,6 +226,30 @@ def report(title: str, body: str) -> dict:
     return {"number": iid, "url": f"inbox:issues/{iid}.json"}
 
 
+NOTE_HEAD = ("A research note from the template session's review: advice, not an order and not a kit fix. Handle it as PROCESS.md "
+             "\"Research notes from the template session\" says: save this text as `process/notes/{iid}/note.md`, change nothing in "
+             "the plan in force, let both plan authors read it at the next plan, and close it with "
+             "`python scripts/issue.py done {iid} --note \"saved\"`.\n\n")
+
+
+def send(project: str, title: str, body: str) -> dict:
+    """Template side: a research note for one project. Labelled `fixed` too, the label every project's list and wait
+    already show, so it arrives without the project updating first; the template does not see it as an open problem."""
+    iid = f"{dt.datetime.now():%y%m%d-%H%M}-note-{project[:20]}-{secrets.token_hex(2)}"
+    title, body = redact(title), redact(body)
+
+    def change(d: Path) -> dict:
+        if project not in {i["project"] for i in _load(d)}:
+            raise SystemExit(f"no project {project!r} has ever written to the inbox: check the name")
+        i = {"id": iid, "title": f"[research note] {title}", "project": project, "state": "open", "labels": ["note", "fixed"],
+             "created": _now(), "updated": _now(), "host": redact(socket.gethostname()), "root": "", "engine": "kit",
+             "body": NOTE_HEAD.format(iid=iid) + body, "comments": []}
+        (d / "issues" / f"{iid}.json").write_text(json.dumps(i, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return i
+    _write(change, f"note {iid}: {title[:60]}")
+    return {"number": iid, "url": f"inbox:issues/{iid}.json"}
+
+
 def _update(iid: str, fn, msg: str) -> dict:
     def change(d: Path) -> dict:
         f = d / "issues" / f"{iid}.json"
@@ -225,14 +264,18 @@ def _update(iid: str, fn, msg: str) -> dict:
 
 
 def list_issues(state: str = "open", label: str | None = None) -> list[dict]:
-    _sync()
-    rows = [_view(i) for i in _load(_dir()) if state == "all" or i.get("state", "open") == state]
+    with _locked():
+        _sync()
+        issues = _load(_dir())
+    rows = [_view(i) for i in issues if state == "all" or i.get("state", "open") == state]
     return [r for r in rows if not label or label in r["labels"]]
 
 
 def show(iid: str) -> dict:
-    _sync()
-    for i in _load(_dir()):
+    with _locked():
+        _sync()
+        issues = _load(_dir())
+    for i in issues:
         if i["id"] == iid:
             return i
     raise SystemExit(f"no issue {iid} in the inbox")
@@ -312,8 +355,9 @@ def wait(poll_s: float | None = None, max_s: float | None = None) -> list[dict]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["report", "list", "show", "wait", "fixed", "done", "comment"])
-    ap.add_argument("arg", nargs="?", help="report: title; show / fixed / done / comment: issue id")
+    ap.add_argument("action", choices=["report", "list", "show", "wait", "fixed", "done", "comment", "send"])
+    ap.add_argument("arg", nargs="?", help="report: title; send: project; show / fixed / done / comment: issue id")
+    ap.add_argument("--title", default="", help="send: the note's title")
     ap.add_argument("--body", default="")
     ap.add_argument("--body-file", default=None)
     ap.add_argument("--sha", default="")
@@ -329,6 +373,11 @@ def main(argv=None) -> int:
     if a.action == "report":
         body = Path(a.body_file).read_text(encoding="utf-8") if a.body_file else a.body
         print(json.dumps(report(a.arg, body)))
+    elif a.action == "send":
+        body = Path(a.body_file).read_text(encoding="utf-8") if a.body_file else a.body
+        if not (a.arg and a.title and body.strip()):
+            ap.error("send PROJECT --title T --body-file F")
+        print(json.dumps(send(a.arg, a.title, body)))
     elif a.action == "list":
         for i in (list_issues("open") if a.all else waiting()):
             print(f"{i['number']} [{', '.join(i['labels'])}] {i['title']}")

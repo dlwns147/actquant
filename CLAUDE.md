@@ -19,6 +19,8 @@
   With `idea_cycle` in kit.json a new method comes only from `idea <plan id> S<k>` (PROCESS.md "Step 1: Idea cycle"): you pick, drop and reword nothing.
   Every probe, derivation and batch names its `Plan step:`. An event that ended is no reason to start something
   new: the plan's branch says what follows; no branch fits or the caps are spent -> a new plan.
+- The method comes first: a plan's S1 makes a method of ours (the `idea` step) or scores the one in hand; measurements run beside it. A result chooses a branch of the
+  plan, not a new plan. Before digging into an effect: what would the final score gain at most if it were corrected perfectly? Keep process/goal_card.md current.
 - Every plan: the strongest existing method is run faithfully in our setting before a contest against it; a design goes to the
   smallest run with the goal's final score before more intermediate measurements; a model family that missed two
   forecasts supports no choice. Before the first use of an evaluation or stand-in, ask the user in one plain
@@ -31,7 +33,7 @@
 - Before a step, read its whole PROCESS.md sub-section (`grep -n "^##"`).
 - Each probe / First test result gets a Codex Result reading before it moves the plan; its `plan:` line says
   which branch follows; two failed variants -> a cause analysis. A probe first states what theory,
-  research and data already give (`Grounding:`, `Analysis:`, `Derivation:`). Math components close by a derivation;
+  research and data already give. Math components close by a derivation;
   a fitted relation is a fact and a rival, never their model (Now keeps each one's `Math target`).
 - Replies (after compaction too): plain Korean, answer first, terms in words, numbers with comparison;
   facts / your proposal / Codex's / decided kept apart. General claims need a derivation or scope; each conclusion
@@ -91,5 +93,5 @@
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 83e81da
+- Kit: 623419f
 <!-- /project:kit -->

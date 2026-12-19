@@ -1,7 +1,7 @@
 # Explain & invent in one call: why does the strongest existing method lose here, and what should change?
 
 Read `angle.md` first: every author works on a different thing, blind to the others; your causes and remedies stay inside yours. No code runs; read-only. Files: `evidence.md`
-(deficit, raw cases, failed attempts, papers), `goal.md` (the goal and the root folder), `CHARTER.md`, `user_words.md`,
+(deficit, raw cases, failed attempts, papers), `goal.md` (the goal and the root folder), `CHARTER.md`, `goal_card.md` (what must come out, the final score, what counts only later, what was dropped), `user_words.md`,
 `directives.md`, `index.md`. Open the raw cases and the records they come from yourself, under the root folder; the sheet
 can be wrong. Never open `RESEARCH.md`, `decisions.jsonl`, `process/memory.md`, `process/findings.md` or the plans'
 `*.pi.md` / `*.draft.md`. With `before.md` and `result.md` here, a first trial ran: start from what its scores contradict

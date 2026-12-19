@@ -6,7 +6,8 @@ from the plan both sides end up with. Read-only; no code runs; your final messag
 
 Files here: `goal.md` (the goal, why a plan is due now, the project's root folder), `CHARTER.md` (goals, acceptance
 criteria, constraints), `user_words.md` (the user's directions, verbatim), `directives.md` (standing instructions and
-rejected options), `question.md` (a question the user just asked, verbatim, when there is one), `last_plan.md` (the plan
+rejected options), `question.md` (a question the user just asked, verbatim, when there is one), `goal_card.md` (the goal in five lines: deliverable, final score, rivals, what counts only
+later, what was dropped; every step must move one of them, and none may use what was dropped or wait for what counts later), `last_plan.md` (the plan
 that just ended, when there is one), `index.md` (the project's records: path, date, first line).
 
 **Read the records yourself.** Open what you need from `index.md`, under the root folder. Start with the frontier rows
@@ -20,17 +21,28 @@ about 30,000 tokens in all is enough to start, more only for a fact your plan re
   under other assumptions is a prior, not a proof.
 - What failed before on this goal, and what is the strongest recorded evidence against your plan? Quote both with files.
 - Is there a method of the project's own? Assume it existed: what would it decide differently from the closest existing
-  method? None, or a review found it equal to one -> `method: none`, and the plan's job is to find one, not to test.
-- Has the strongest existing method been run faithfully in our setting? Name the file with its number. If not, running
-  it is a step of this plan, before any contest that claims to beat it.
+  method? None, or a review found it equal to one -> `method: none`, and the plan's job is to make one.
+- Has the strongest existing method been run faithfully in our setting? Name the file with its number. If not, it is an arm
+  of the trial that tests ours, or a step beside it.
 - Does what the steps measure match the user's words? For an evaluation or a stand-in the project has not used before,
   or one the user never confirmed, write in `measures` one plain question to the user that shows what it does and does
   not capture (how a run starts, what ends it, what counts as success).
 - What did earlier forecasts of the same family of models do? After two misses that family no longer supports a choice.
 - A different direction that deserves the same effort, and why yours is better.
 
+**The method first.** With `method: none`, S1 is the step that makes a method: the `idea` step when `goal.md` says `Idea cycle: on`, else a `scout` or the
+`first_test` of a design in hand. With a method of ours, S1 is the smallest run that gives it the goal's final score (a cheap check that could kill it is that run's first
+stage). Measurements, baselines and proofs run beside S1 as later steps, never before it; do not ask for one more fact first: the authors and the trial find the missing ones.
+When `last_plan.md` had such a step that never ran, yours starts with it. Two ways out, on `method_step:`: `not needed: user '<their words>'` (the user wants no method of ours), or
+`stopped: <what showed that the deficit is not there or cannot be won>, <file>`, with the question where to go next in `ask:`. A missing literature gap alone stops nothing when
+a measured deficit against the reference is large: name that deficit.
+
+**The ceiling.** A `probe`, `derivation` or `note` step says in `ceiling` what the goal's final score would gain at most if what it studies were corrected perfectly, with the file it
+follows from; not known: a probe's first stage gives it (`measured here: <the oracle or restore arm>`), before any derivation or note on it. Under the margin that counts, it is no step. A run that scores an existing method,
+a setup, or a method of ours says `baseline:`, `setup:` or `trial:` instead.
+
 **Theory stop:** when `goal.md` has a `Theory stop:` line, the theory route has run dry for now: your first step is a
-comparison that reaches the goal's final score (the strongest baselines not yet run count), and a change of scope you think
+comparison that reaches the goal's final score (with the idea cycle on: the `idea` step, the missing baselines beside it; else the strongest baselines not yet run count), and a change of scope you think
 is needed goes to the user in `ask:`, with what each answer leads to.
 
 **Idea cycle:** when `goal.md` says `Idea cycle: on`, a new method or a change of ours comes only from a step of kind `idea` (two models read the
@@ -40,7 +52,7 @@ existing methods stay `probe`, proofs stay `derivation`.
 
 **The steps:** one to four, the first one ready to start. Each changes a decision whichever way it ends: give at least
 two outcomes a reader can tell apart from the result alone (a number, a verdict), each with what follows: another step,
-`replan` or `stop`. "Promising -> continue" is not a branch. `replan` is for a result that changes the question or the route; when the next
+`replan` or `stop`; at least one result of every step but the last leads to a step, because a plan is meant to run to its end. "Promising -> continue" is not a branch. `replan` is for a result that changes the question or the route; when the next
 test is known for an outcome, name it as a step. A `probe`, `first_test` or `idea` step also has one branch `not measured (<a failed check, the cap,
 a missing input, too imprecise>): <the repair or a cheaper fallback> -> S<k>` (its own step again, or the fallback): such an end is
 repaired inside the plan. A branch with a threshold says
@@ -68,11 +80,12 @@ goal: "the goal id from goal.md"
 question: "the one question this plan answers"
 theory: "the current account, or what is missing"
 method: "new: <what it decides differently> vs <closest existing method>; source: <file> | none"
+method_step: "S1 | not needed: user '<words>' | stopped: <why>, <file>"
 baseline: "the strongest one, with its number and file | not run yet: S<k> runs it"
 measures: "what the steps score vs the goal's final score; confirmed: <the user's words, source> | ask: <one plain question to the user>"
 prediction: "what theory predicts vs the rival | none: <missing fact>"
 steps:
-- {id: S1, kind: "idea | scout | derivation | note | probe | first_test | prereg", does: "what, concretely (a scout: its areas)", advances: "theory | design | prediction | test | revision", branches: ["<outcome> -> S2", "<outcome> -> replan", "not measured (<what could fail>): <repair or fallback> -> S1"], cost: "GPU-hours / calls"}
+- {id: S1, kind: "idea | scout | derivation | note | probe | first_test | prereg", does: "what, concretely (a scout: its areas)", advances: "theory | design | prediction | test | revision", branches: ["<outcome> -> S2", "<outcome> -> replan", "not measured (<what could fail>): <repair or fallback> -> S1"], ceiling: "at most <gain on the final score>, <file> | measured here: <arm> | baseline: <method> | setup: <what> | trial: <method>; idea, scout, first_test, prereg: leave out", cost: "GPU-hours / calls"}
 caps: {scouts: 0, derivations: 1}
 running: "work in flight this plan stops or replaces, and why | none"
 failed_before: ["what, file"]

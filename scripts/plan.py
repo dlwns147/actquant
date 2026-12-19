@@ -3,7 +3,8 @@
 from it. It makes no choice: which plan is adopted is said by the caller, and a plan text is never the PI's own unless
 the user said so. Run from the project root (kit.sh: plan / plan_referee call it).
 
-  plan.py new <goal id> <pi draft.md> [--question f]   packet process/plans/<id>/; prints "<id> <tier> <why>"
+  plan.py new <goal id> <pi draft.md> [--question f] [--because f]   packet process/plans/<id>/; prints "<id> <tier> <why>"
+  plan.py card <goal id>                               the goal's card (process/goal_card.md), for a packet
   plan.py referee <id>                                 packet <id>/referee/ with both plans, unnamed, in random order
   plan.py index <goal id>                              the records newer than the goal's last plan (read before your draft)
   plan.py agree <id> codex | referee | user "<words>" [--take pi|codex|referee]     writes <id>/plan.md
@@ -48,6 +49,11 @@ SHOWN = 120
 THEORY_SINCE = float(os.environ.get("KIT_THEORY_SINCE", 1797625800))       # 2026-12-19 05:30 KST
 ROUTE_SINCE = float(os.environ.get("KIT_ROUTE_SINCE", 1797687000))        # 2026-12-19 22:30 KST: where an unmeasured end goes
 THEORY_MAX = 3
+# 12-20: five plans in a row held the idea step last and were replaced before it. Plans made after this put the method first (`method_first`),
+# give each diagnosis its ceiling, and follow each other only for a reason (`due`); they come with the goal's card
+METHOD_SINCE = float(os.environ.get("KIT_METHOD_SINCE", 1797701400))       # 2026-12-20 02:30 KST
+CARD = Path("process/goal_card.md")
+CARD_LINES = ("Deliverable", "Final score", "Rivals", "Later", "Dropped")
 SETTLE = int(os.environ.get("KIT_SETTLE", 600))           # seconds the user's last words rest before a goal is planned again
 
 
@@ -223,6 +229,73 @@ def first_ok(p: dict, goal: str, who: str) -> None:
         die(f"{who}: {why}")
 
 
+def method_first(p: dict, goal: str, who: str) -> None:
+    """The plan starts with the step that makes or scores a method of ours; measurements run beside it, never before it (user 12-20)."""
+    w, s, m = " ".join(str(p.get("method_step", "")).split()), p["steps"][0], str(p.get("method", "none")).strip().lower()
+    if re.match(r"not needed\b", w):
+        q = re.search(r"[\"“'](.{4,})[\"”']", w)
+        if q and " ".join(q.group(1).split()) in " ".join(words().read_text(errors="replace").split()):
+            return
+        die(f"{who}: 'method_step: not needed' quotes the user's words, as recorded in {words()}, that this goal needs no method of ours")
+    if re.match(r"stopped\b", w):
+        f = next((x for x in re.findall(r"[\w./-]+\.(?:md|jsonl?)\b", w) if Path(x).is_file()), None)
+        a = re.search(r"\bask:\s*(.{9,})", str(p.get("measures", "")), re.S)
+        if f and a:
+            return
+        die(f"{who}: 'method_step: stopped: <what showed that this deficit is not there or cannot be won>, <file>' needs that file and, in "
+            "`measures`, an `ask:` that puts the next direction to the user")
+    test = s["kind"] in ("first_test", "prereg") or (s["kind"] == "probe" and re.search(r"\btest\b", str(s.get("advances", ""))))
+    if s["kind"] == "idea" or (test and (m.startswith("new") or (stop_text(goal) and not ideas_on()))):
+        return
+    if m.startswith("new"):
+        die(f"{who}: the goal has a method of its own: S1 is the smallest run that gives it the goal's final score (first_test, idea, prereg, or a "
+            "probe that advances `test`; a cheap check that could kill it is that run's first stage)")
+    if ideas_on() or s["kind"] not in ("scout", "first_test"):
+        die(f"{who}: the goal has no method of ours: S1 is the step that makes one ({'idea' if ideas_on() else 'scout, or the first_test of a design in hand'}); "
+            "the strongest existing method is an arm of its trial, and measurements run beside it as S2..S4. Else `method_step: not needed: user "
+            "\"<words>\"` or `stopped: <why>, <file>`")
+
+
+def begun(pid: str, sid: str) -> bool:
+    """Something was started under that step."""
+    return any(names(line_of(f), pid) and re.search(rf"\b{sid}\b", line_of(f)) for g in
+               ("process/ideas/*/start.md", "scouts/*/areas.md", "process/derivations/*/task.md", "experiments/*/calls/exec_*.PROMPT.md",
+                "experiments/*/prereg.md") for f in Path(".").glob(g))
+
+
+def replans(goal: str, d: Path, since: float) -> str:
+    """Why the plan in force is over, from the records, or ''."""
+    for f in sorted(Path("process/readings").glob("*/reading.md")):
+        if f.stat().st_mtime >= since:
+            for pl in re.findall(r"^\s*plan:\s*(.*)$", f.read_text(errors="replace"), re.M):
+                own = part(pl, d.name)
+                to = re.findall(r"(?:->|→)\s*(S\d+|replan|stop)\b", re.split(r"(?<=\bstop)[.;|]\s|(?<=\breplan)[.;|]\s|(?<=S\d)[.;|]\s", own)[0])
+                if names(pl, d.name) and (re.search(r"\buncovered\b", own) or (to and to[-1] in ("replan", "stop"))):
+                    return f"{f} ends it"
+    caps = in_force(d).get("caps") or {}
+    for k, g in (("scouts", "scouts/*/areas.md"), ("derivations", "process/derivations/*/task.md")):
+        if caps.get(k) and sum(names(line_of(x), d.name) for x in Path(".").glob(g)) >= caps[k]:
+            return f"its {k} are spent"
+    return ""
+
+
+def card(goal: str) -> str:
+    """The goal's section of process/goal_card.md, or ''."""
+    m = re.search(rf"^## {re.escape(goal)}(?=\s).*?(?=^## |\Z)", CARD.read_text(errors="replace"), re.M | re.S) if CARD.is_file() else None
+    return m.group(0).strip() + "\n" if m else ""
+
+
+def card_ok(goal: str) -> str:
+    c = card(goal)
+    miss = [k for k in CARD_LINES if not re.search(rf"^- {k}:[ \t]*\S.{{3,}}", c, re.M)]
+    if miss:
+        die(f"{CARD} has no complete card of {goal} (missing: {', '.join(miss)}): write it from the user's words and the charter, each line with "
+            "its source (templates/goal_card.md)")
+    if len(c) > 2000:
+        die(f"the card of {goal} in {CARD} is {len(c)} characters: at most 2,000, what every plan must hold and nothing else")
+    return c
+
+
 def digest() -> str:
     return hashlib.sha256(words().read_bytes()).hexdigest()[:16]
 
@@ -261,8 +334,8 @@ def changed(prev: Path, goal: str) -> set:
     return out
 
 
-def validate(p, who: str, fresh: bool = False) -> dict:
-    """The form of a plan. fresh: a plan written after ROUTE_SINCE, which also says where an unmeasured end goes."""
+def validate(p, who: str, fresh: float = -1) -> dict:
+    """The form of a plan. fresh: when it was written, -1 for one whose later rules are not asked."""
     if not isinstance(p, dict):
         die(f"{who} has no ```plan block")
     steps = p.get("steps")
@@ -277,7 +350,7 @@ def validate(p, who: str, fresh: bool = False) -> dict:
         br = s.get("branches") or []
         if len(br) < 2:
             die(f"{who} {s['id']}: at least two outcomes, each '<outcome> -> <step> | replan | stop'")
-        if fresh and s["kind"] in ("probe", "first_test", "idea") and not any(re.match(r"\W*not measured\b", str(b), re.I) and
+        if fresh >= ROUTE_SINCE and s["kind"] in ("probe", "first_test", "idea") and not any(re.match(r"\W*not measured\b", str(b), re.I) and
                                                                       re.search(r"(?:->|→)\W*S\d+", str(b)) for b in br):
             die(f"{who} {s['id']}: add the branch 'not measured (<a failed check, the cap, a missing input, too imprecise>): <the repair or the "
                 "cheaper fallback> -> S<k>': such an end is repaired inside the plan (once), it is no reason for a new plan")
@@ -287,16 +360,28 @@ def validate(p, who: str, fresh: bool = False) -> dict:
                 if re.search(r"->|→", str(b)) else set()
             if len(t) != 1 or (min(t)[0] == "S" and min(t) not in ids):
                 die(f"{who} {s['id']}: branch '{b}' leads to no step, replan or stop (one target after '->')")
+        if fresh >= METHOD_SINCE and len(steps) > 1 and s is not steps[-1] and not any(
+                re.search(r"(?:->|→).*\bS\d+", str(b)) and not re.match(r"\W*not measured\b", str(b), re.I) for b in br):
+            die(f"{who} {s['id']}: every result of it ends the plan: name the step that follows for at least one (`replan` only where the result "
+                "changes the question or the route)")
+        if fresh >= METHOD_SINCE and s["kind"] in ("probe", "derivation", "note") and not re.match(
+                r"\W*(at most\b.*\d.*\w[./]\w|" + (r"measured here\b.{10,}|" if s["kind"] == "probe" else "") + r"(baseline|setup|trial)\b.{5,})", str(s.get("ceiling", "")), re.I | re.S):
+            die(f"{who} {s['id']}: add `ceiling:` 'at most <gain on the goal's final score if what it studies were corrected perfectly>, <file>' | "
+                "'measured here: <the oracle or restore arm that gives it>' (a probe) | 'baseline: <the existing method it scores>' | 'setup: <what>' | "
+                "'trial: <the method it scores>'")
     caps = p.get("caps")
     if not isinstance(caps, dict) or not all(isinstance(caps.get(k), int) for k in ("scouts", "derivations")):
         die(f"{who}: caps need whole numbers for scouts and derivations")
+    for k in ("scout", "derivation"):
+        if fresh >= METHOD_SINCE and caps[k + "s"] < sum(s["kind"] == k for s in steps):
+            die(f"{who}: caps.{k}s is {caps[k + 's']}, less than its {k} steps: they could not start")
     return p
 
 
 def plan_of(f: Path, who: str) -> dict:
     if not f.is_file() or not f.stat().st_size:
         die(f"{who}: {f} is missing or empty")
-    return validate(block(f.read_text(errors="replace"), "plan"), who, f.stat().st_mtime >= ROUTE_SINCE)
+    return validate(block(f.read_text(errors="replace"), "plan"), who, min(f.stat().st_mtime, meta(f.parent).get("made", 9e12)))
 
 
 def in_force(d: Path) -> dict:
@@ -322,18 +407,6 @@ def _plans_equal(p1: dict, p2: dict) -> bool:
     return _norm_obj(p1) == _norm_obj(p2)
 
 
-def _new_evidence_since(t0: float) -> bool:
-    for pat in ("process/readings/*/reading.md", "experiments/*/results/probes/p*.md", "experiments/*/report.md",
-                "process/derivations/*/review_*.md", "process/ideas/*/select.md", "knowledge/outcomes.jsonl"):
-        for f in Path().glob(pat):
-            try:
-                if f.stat().st_mtime > t0 and f.stat().st_size > 0:
-                    return True
-            except OSError:
-                continue
-    return False
-
-
 def new(a) -> int:
     from watch import strategy_due
     draft = Path(a.draft)
@@ -342,6 +415,10 @@ def new(a) -> int:
         die(f"question file {a.question} not found")
     if ideas_on():
         no_scout(plan_of(draft, "your own plan"), "your own plan")
+    strict = time.time() >= METHOD_SINCE
+    if strict:
+        method_first(plan_of(draft, "your own plan"), a.goal, "your own plan")
+        card_ok(a.goal)
     prev = agreed(a.goal)
     w, last = words(), max([meta(d).get("made", 0) for d in PLANS.glob("*/") if meta(d).get("goal") == a.goal] or [0])
     wait = w.stat().st_mtime + SETTLE - time.time()
@@ -350,14 +427,24 @@ def new(a) -> int:
             f"at {time.strftime('%H:%M', time.localtime(time.time() + wait + 60))}, with all their words; go on with other work")
     said = changed(prev[0][1], a.goal) if prev else set()
     try:
-        replan_since = datetime.strptime(os.environ.get("REPLAN_SINCE", "2026-12-19 20:30 +0900"), "%Y-%m-%d %H:%M %z").timestamp()
+        replan_since = datetime.strptime(os.environ.get("REPLAN_SINCE", "2026-12-20 02:30 +0900"), "%Y-%m-%d %H:%M %z").timestamp()
     except ValueError:
         replan_since = float("inf")
-    if (prev and not getattr(a, "force", False) and not a.question and not said
-            and time.time() >= replan_since and time.time() - prev[0][0] < 3600 and not _new_evidence_since(prev[0][0])):
-        mins = max(1, int((time.time() - prev[0][0]) // 60))
-        die(f"no new result, reading, derivation or user direction since plan {prev[0][1].name} was agreed {mins} min ago: "
-            "keep the current plan (or pass --force)")
+    if strict and "direction" in said and CARD.stat().st_mtime < w.stat().st_mtime:
+        die(f"the user's words changed this goal since {CARD} was written: bring the card up to date first")
+    over = replans(a.goal, prev[0][1], prev[0][0]) if prev else ""
+    if a.because:
+        b = Path(a.because)
+        if not prev or not b.is_file() or not b.stat().st_size or b.stat().st_mtime <= prev[0][0] or b.suffix not in (".md", ".jsonl", ".json") \
+                or re.search(r"(^|/)process/plans/|RESEARCH\.md$|decisions\.jsonl$|\.pi\.md$", b.as_posix()):
+            die(f"--because names the record (a derivation's review, a gate, a trial's result), newer than the plan in force, that ended it: not {b}")
+        near = [b, *(x for d in (b.parent, b.parent.parent) for x in (d / "task.md", d / "areas.md", d / "start.md", d / "plan.md"))]
+        if not any(names(x.read_text(errors="replace"), prev[0][1].name) for x in near if x.is_file()):
+            die(f"{b} belongs to no step of {prev[0][1].name}: neither it nor the task.md / areas.md / start.md beside it names that plan")
+        over = over or f"{b} ends it"
+    if prev and time.time() >= replan_since and not ((a.question and meta(prev[0][1]).get("words") != digest()) or said & {"direction", "question"} or over or strategy_due()):
+        die(f"plan {prev[0][1].name} is in force and nothing ended it: no reading says `replan`, `stop` or `uncovered`, its caps are not spent, "
+            "and the user set no direction. Go on with the step its branch names; a step that ended without a reading: --because <its record>")
     if not prev:
         tier, why = "astra", "first plan of this goal"
     elif "direction" in said:
@@ -367,7 +454,7 @@ def new(a) -> int:
     elif a.question or "question" in said:
         tier, why = "sol-medium", "a question of the user"
     else:
-        tier, why = "sol-low", "next plan inside a set direction"
+        tier, why = "sol-low", "next plan inside a set direction" + (f" ({over})" if over else "")
     base = time.strftime("%m%d-%H%M") + "-" + re.sub(r"[^\w]+", "_", a.goal)
     pid, n = base, 1
     while (PLANS / pid).exists():
@@ -385,6 +472,8 @@ def new(a) -> int:
         shutil.copy(a.question, d / "question.md")
     if prev:
         shutil.copy(prev[0][1] / "plan.md", d / "last_plan.md")
+    if card(a.goal):
+        (d / "goal_card.md").write_text(card(a.goal))
     (d / "index.md").write_text(index(root))
     (d / "goal.md").write_text(f"Goal: {a.goal} (its text and criterion: CHARTER.md)\nPlan due because: {why}\nRoot folder: {root}\n"
                                  + ("Idea cycle: on (a new method comes from an `idea` step; no `scout` steps)\n" if ideas_on() else "")
@@ -406,7 +495,7 @@ def referee(a) -> int:
         die(f"{a.id}: PI and Codex wrote the exact same plan; skip the astra referee and run "
             f"`python3 scripts/plan.py agree {a.id} codex` (or pass --force)")
     r.mkdir()
-    for n in ("CHARTER.md", "user_words.md", "directives.md", "question.md", "last_plan.md", "index.md", "goal.md"):
+    for n in ("CHARTER.md", "user_words.md", "goal_card.md", "directives.md", "question.md", "last_plan.md", "index.md", "goal.md"):
         if (d / n).is_file():
             shutil.copy(d / n, r / n)
     pair = [pi, cx]
@@ -440,6 +529,8 @@ def agree(a) -> int:
     p = plan_of(files[take], f"the {take} plan")
     if a.by != "user" and m.get("made", 0) >= THEORY_SINCE:
         first_ok(p, m["goal"], f"the {take} plan")
+    if a.by != "user" and m.get("made", 0) >= METHOD_SINCE:
+        method_first(p, m["goal"], f"the {take} plan")
     if a.by != "user" and str(p.get("undecided", "none")).strip().lower() not in ("none", "", "null"):
         die(f"the referee left it to the user: {p['undecided']}")
     if a.by == "codex" and (d / "referee").exists():
@@ -481,6 +572,8 @@ def valid(a) -> int:
     p, m = plan_of(f, "the plan"), meta(f.parent)
     if m.get("goal") and m.get("made", 0) >= THEORY_SINCE:
         first_ok(p, m["goal"], "the plan")
+    if m.get("goal") and m.get("made", 0) >= METHOD_SINCE:
+        method_first(p, m["goal"], "the plan")
     if ideas_on(f.parent):
         no_scout(p, "the plan")
     return 0
@@ -547,6 +640,9 @@ def check(a) -> int:
     step = next((x for x in p["steps"] if x["id"] == sid), None)
     if not step:
         die(f"{pid} has no step {sid}")
+    first = p["steps"][0]["id"]
+    if me.get("made", 0) >= METHOD_SINCE and me.get("by") != "user" and sid != first and not begun(pid, first):
+        die(f"{pid} {first} has not started: the step that makes or scores our method starts first, the others run beside it")
     text = f.read_text(errors="replace")
     gate = a.kind == "probe" and step["kind"] == "scout" and re.search(r"^\W*Basis:\s*review\s+\S*scouts/\S*gate", text, re.M)
     owed = False        # 261219-0441: the author runs no code; a probe may compute what this step's own derivation asks for
@@ -613,7 +709,8 @@ def show(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    x = sp.add_parser("new"); x.add_argument("goal"); x.add_argument("draft"); x.add_argument("--question"); x.add_argument("--force", action="store_true"); x.set_defaults(f=new)
+    x = sp.add_parser("new"); x.add_argument("goal"); x.add_argument("draft"); x.add_argument("--question"); x.add_argument("--because"); x.set_defaults(f=new)
+    x = sp.add_parser("card"); x.add_argument("goal"); x.set_defaults(f=lambda a: print(card_ok(a.goal), end="") or 0)
     x = sp.add_parser("index"); x.add_argument("goal"); x.set_defaults(f=show_index)
     x = sp.add_parser("referee"); x.add_argument("id"); x.add_argument("--force", action="store_true"); x.set_defaults(f=referee)
     x = sp.add_parser("agree"); x.add_argument("id"); x.add_argument("by", choices=("codex", "referee", "user"))

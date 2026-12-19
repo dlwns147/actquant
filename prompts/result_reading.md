@@ -8,7 +8,7 @@ web search (the records are in the packet); say which evidence you could not ver
 Files here: `results/` (the result files: each probe's `pN.md`, a First test's tables), `briefs/` (the brief of each
 call, with what it measured and what it held fixed), `earlier/` (the earlier probe files of the same experiment, oldest
 first), `CHARTER.md` (the goal and the user's questions), `derivations.jsonl` (the project's derivations, their assumptions
-and status, if any), `directives.md` (the user's standing instructions), `related.md` (earlier probes of other experiments that served the same decision, if any), `plan.md` (the agreed plan this
+and status, if any), `directives.md` (the user's standing instructions), `related.md` (earlier probes of other experiments that served the same decision, if any), `goal_card.md` (the goal in five lines: what must come out, the final score, the rivals, what counts only later, what was dropped), `plan.md` (the agreed plan this
 measurement is a step of, if any). The PI's
 own reading is not in this packet on purpose: read the numbers yourself. When this call resumes your earlier reading
 of the same experiment, only the new result files are added (in `new_<pK>/`): build on what you read before and
@@ -53,7 +53,7 @@ Answer, for the results together:
   hoped-for reading: `<plan id> S<k>: <outcome> -> <S<j> | replan | stop>`; exactly one arrow, the branch this result lands on, never the other branches; the step itself when it is not finished;
   a run that could not answer (a failed setup or qualification check, its cap, a missing input, too imprecise) lands on the step's `not measured` branch, with the
   repair in `next`; `replan` for that only when the same step already failed so once, or no repair fits the charter;
-  `uncovered` when no branch fits, the outcome is inside its noise, or the result shows a premise of the plan is false.
+  `uncovered` only when no branch fits (an outcome inside its noise has the `not measured` branch) or the result shows a premise of the plan is false.
   A result that serves two plans gets one `plan:` line per plan.
 - **next**: your proposal for the step that would most change the decision now: the hypothesis it tests, the design
   that separates it from the strongest alternative, what each outcome would make the project do, and when to stop
@@ -66,6 +66,8 @@ Answer, for the results together:
   result that cancels any later stage (a full evaluation included).
 - **method** (when a brief has a `Method:` line): `unchanged` but an arm decides something no existing method or record does -> say so as the first `does_not_show` item (`method changed under "unchanged": <what>`).
 - **winner** (a brief with `Basis: selection process/ideas/<id>`): apply its `Winner:` rule to the paired numbers yourself: the remedy that meets it, or none; "too imprecise to tell" is none.
+- **ceiling**: for an effect or a mechanism the result shows: what the goal's final score would gain at most if it were corrected perfectly, from these numbers or a file; under the margin that counts ->
+  `stop_here: yes`, however clear the effect. Not derivable -> the oracle or restore arm that gives it is the `next`, before any other measurement of the effect.
 - **variants**: count the probes in `earlier/`, `results/` and `related.md` (other experiments) that changed settings
   (one or several, the estimator or the window included) of a measurement serving the same decision and left it open;
   execution repairs, reproducibility checks and audits do not count. At two or more, `next` is a test whose outcomes
@@ -85,6 +87,7 @@ plan: "none | <plan id> S<k>: <outcome> -> S<j> | replan | stop; or: <plan id> S
 winner: "none | process/ideas/<id> <A1 | A2 | B1 | B2>: its score, the existing method's, the paired difference and SE"
 answers_request: "yes | narrower: <how>, directive <quote>"
 analysis: "what follows without measuring; the one unknown left; briefs that ignored a derivation"
+ceiling: "none shown | at most <gain on the final score>, <from> | unknown: <the arm that gives it>"
 variants: {question: "...", probes: ["pN: setting changed"], count: 0}
 next: {stop_here: "yes: <what is decided> | no: <the decision still open>", follow_ups: "<at most N>; ends when ...", hypothesis: "...", design: "arms / units, or a derivation", strongest_alternative: "...", outcomes: "A -> action | B -> action", stop_if: "...", first_step: "...", cancels_later_if: "..."}
 derivation: "none | <derivation id> A<k>: holds | violated | inconclusive, scope ..."

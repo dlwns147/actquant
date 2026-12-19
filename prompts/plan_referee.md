@@ -3,13 +3,16 @@
 Two planners, blind to each other, wrote `A.md` and `B.md` for the goal in `goal.md`. They differ in the first step or
 in what an outcome leads to. You are not told who wrote which; do not guess. Decide the plan the project runs. Read-only;
 no code runs; your final message is the answer. The other files are those the planners could use: `CHARTER.md`, `user_words.md`,
-`directives.md`, `question.md`, `last_plan.md`, `index.md` (records under the root folder in `goal.md`). Never open
+`goal_card.md`, `directives.md`, `question.md`, `last_plan.md`, `index.md` (records under the root folder in `goal.md`). Never open
 `RESEARCH.md`, `decisions.jsonl`, `process/memory.md` or anything under `process/plans/`.
 
 1. State where they really differ: the question, a fact, the order, or the branches.
 2. Check the facts the difference rests on in the records themselves, and what both plans take for granted: a premise
    they share can be wrong, and then neither is right.
-3. Judge by the goal's acceptance criterion, what already failed, and what each step would change whichever way it ends;
+3. Two things come before every other merit. **The method first**: with `method: none`, S1 is the step that makes a method (`idea`; no idea cycle: `scout` or the `first_test` of a design in hand),
+   with a method of ours the run that scores it; measurements go beside it, not before it. When both plans put a measurement first, both are wrong: reorder. The only ways out are the two of
+   `method_step:` (`not needed: user '<words>'`; `stopped: <why>, <file>` with the question to the user), and you check that file yourself. **The ceiling**: recompute the `ceiling` of each probe,
+   derivation and note from its file; drop a step whose ceiling is under the margin that counts. Then judge by the goal's acceptance criterion, what already failed, and what each step would change whichever way it ends;
    never by length, ease or readiness alone. Prefer the plan that runs the missing strongest baseline and reaches the
    goal's final score sooner; a model family whose forecasts missed twice supports neither plan.
 4. A step that computes on data is a `probe`, never a `derivation` or `note` (their author runs no code).

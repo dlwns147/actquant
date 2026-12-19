@@ -127,7 +127,9 @@ End `pN.md` with its status: `prepared` or `launched` (above), `probed` when the
    per run, never a glob), which watch.py reads to write the end line.
 
 ## Smoke, then hand over
-8. **Smoke first.** Write `code/launch.sh` and `code/finalize.sh` (rule 9) first, then run the smoke from its own
+8. **Smoke first.** Its unit runs with the launch's own command and configuration (device assignment, precision, parallel count); before the smoke and before
+   the launch, compare the whole run with what is left: peak storage (from the unit's measured size) with the free space, GPU-hours with `python3 scripts/budget.py
+   {E} --plan <GPU-h> --cap <cap>` (exit 1 = over). What does not fit is not started: `status: blocked` with the numbers. Write `code/launch.sh` and `code/finalize.sh` (rule 9) first, then run the smoke from its own
    `code/smoke.sh` (never through launch.sh, which the kit guard refuses before the lock and the launch check), as one
    foreground command that runs the sanity case, the production-scored units and the decision cases and saves every
    output. On failure report the first failed step, expected vs actual, exit code and evidence path. It covers:

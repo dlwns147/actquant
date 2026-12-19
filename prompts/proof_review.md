@@ -3,7 +3,8 @@
 You did not write it. Read-only; your final message is the whole answer. Files here: `derivation.md`, `task.md`,
 `CHARTER.md`, `directives.md`, `earlier/`, `facts/`. Judge the mathematics, not whether a measurement agrees with it.
 
-Check, in order:
+Check, in order; but read 5 and 6 first: when the design makes the same decisions as an existing method and no `Review for:` line in `task.md`
+asks for the statement itself, answer `verdict: "known"` with the citation and skip the line-by-line proof check.
 1. **Each step** of the proof: does it follow (algebra, the conditions of every cited result, the assumption it names)?
    The first step that does not is a `gap` at that step; say what would close it.
 2. **The statement under the assumptions**: try to build a counterexample that satisfies A1..An and violates the

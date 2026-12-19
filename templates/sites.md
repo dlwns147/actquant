@@ -19,7 +19,9 @@ machine (the kit guard prints it when it refuses a download on a capped login no
 - Download: models and datasets never on this login node (shared; each user's memory is capped): a CPU Slurm job,
   `cd /data/user && MODEL=<org/name> sbatch /data/user/sbatch/download.sh` (CPU partition, no-GPU QOS; writes
   /data/user/models/<org>/<name>); a GPU job that needs it waits with --dependency=afterok
-- CPU jobs: `sbatch -p <cpu partition> -q <no-GPU QOS> -c 8 --mem 16G -t 30 <script>` (tests, builds, analyses: never here)
+- CPU jobs: `bash scripts/cpu_job.sh <name> <log> '<command>' [-c 8 --mem 16G -t 30]` (tests, builds, analyses: never here)
+- CPU partitions: -p <cpu partitions> -q <no-GPU QOS>
+- CPU fallback: -p <GPU partitions with idle cards, the weakest first> -q <QOS> --gres=gpu:1
 - Template clone: /home/user/ai-research-loop-template
 - Site notes: process/site_notes.md "## login-a"
 - Probe: process/site_status.login-a.sh

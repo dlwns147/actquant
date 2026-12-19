@@ -40,8 +40,9 @@ finalize path before you answer, because a later check looks only at the fixes. 
   truncated file, a failed transfer, a value that is not finite), or needs a condition this launch does not have (a setting inherited
   from elsewhere, a file edited by hand); the raw outputs stay good and the collection can be run again. In doubt whether it
   would be noticed: `result`.
-Only `result` issues hold the launch. A recheck covers the raised issues and the changed functions; a new issue in unchanged code
-holds it only as `result`, with `missed: <why the earlier check did not see it>`.
+Only `result` issues hold the launch. The second check covers the raised issues and the changed functions; a new issue in unchanged code
+holds it only as `result`, with `missed: <why the earlier check did not see it>`. From the third check on, look only at the `result` issues
+still open and at what the last diff changed (with the functions that call it).
 End with exactly one block:
 ```launch
 ok_to_launch: true      # false only when an issue blocks `result`

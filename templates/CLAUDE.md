@@ -23,6 +23,8 @@
   forecasts supports no choice. Before the first use of an evaluation or stand-in, ask the user in one plain
   question whether it measures what they want (`plan.py agree` prints the question); locks, method choices and claims on it
   wait for the answer. A threshold stands with the most its step can reach.
+- The method comes first: a plan's S1 makes a method of ours (the `idea` step) or scores the one in hand; measurements run beside it. A result chooses a branch of the
+  plan, not a new plan. Before digging into an effect: what would the final score gain at most if it were corrected perfectly? Keep process/goal_card.md current.
 - Theory stop: three derivations in a row without a design -> no derivation or scout on that goal until a comparison
   reached the final score or the user chose. A derivation's task.md has `Changes: ... example: ...`.
 - A user's question or criticism: facts now, no position of yours; then both answers side by side. Gap / method / model
@@ -30,7 +32,7 @@
 - Before a step, read its whole PROCESS.md sub-section (`grep -n "^##"`).
 - Each probe / First test result gets a Codex Result reading before it moves the plan; its `plan:` line says
   which branch follows; two failed variants -> a cause analysis. A probe first states what theory,
-  research and data already give (`Grounding:`, `Analysis:`, `Derivation:`). Math components close by a derivation;
+  research and data already give. Math components close by a derivation;
   a fitted relation is a fact and a rival, never their model (Now keeps each one's `Math target`).
 - Replies (after compaction too): plain Korean, answer first, terms in words, numbers with comparison;
   facts / your proposal / Codex's / decided kept apart. General claims need a derivation or scope; each conclusion

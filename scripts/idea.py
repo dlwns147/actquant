@@ -73,7 +73,7 @@ def remedies(f: Path) -> list:
 
 def common(d: Path, to: Path) -> None:
     to.mkdir(parents=True, exist_ok=True)
-    for n in ("CHARTER.md", "user_words.md", "directives.md", "goal.md", "index.md", "evidence.md", "before.md", "result.md"):
+    for n in ("CHARTER.md", "user_words.md", "goal_card.md", "directives.md", "goal.md", "index.md", "evidence.md", "before.md", "result.md"):
         if (d / n).is_file():
             shutil.copy(d / n, to / n)
 
@@ -92,6 +92,8 @@ def make(i: str, step: str, goal: str, does: str) -> Path:
     shutil.copy("CHARTER.md", d)
     if plan.words().name != "CHARTER.md":
         shutil.copy(plan.words(), d / "user_words.md")
+    if plan.card(goal):
+        (d / "goal_card.md").write_text(plan.card(goal))
     r = subprocess.run([sys.executable, str(HERE / "directives.py"), "every"], capture_output=True, text=True)
     (d / "directives.md").write_text(r.stdout if r.returncode == 0 else "(none)\n")
     (d / "index.md").write_text(plan.index(Path.cwd().resolve()))
@@ -162,7 +164,7 @@ def again(i: str) -> int:
     if e.exists():
         die(f"{e} exists")
     e.mkdir()
-    for n in ("start.md", "CHARTER.md", "user_words.md", "directives.md", "goal.md", "index.md", "evidence.md"):
+    for n in ("start.md", "CHARTER.md", "user_words.md", "goal_card.md", "directives.md", "goal.md", "index.md", "evidence.md"):
         if (d / n).is_file():
             shutil.copy(d / n, e / n)
     (e / "result.md").write_text("\n\n".join(f"# {f}\n{f.read_text(errors='replace')}" for f in res))
@@ -331,6 +333,11 @@ def selection(d: Path) -> dict:
     return p
 
 
+def _old(t: str) -> str:
+    """A trial text written before 12-20 also held three form lines, and an "Already measured" line after one of them."""
+    return re.sub(r"^(Feeds: not math — a scored trial|Grounding: |Advances: ).*\n", "", t, flags=re.M)
+
+
 def trial_text(d: Path) -> str:
     p, t = selection(d), None
     t = p["trial"]
@@ -344,9 +351,7 @@ def trial_text(d: Path) -> str:
         f"Precision: {g('precision')}", f"Budget: {g('budget')}", f"Prediction: {g('prediction')}",
         f"Contribution: new — {g('contribution')}; source: {(d / 'select.md').as_posix()}", f"Stop if: {g('stop_if')}",
         f"Analysis: {g('analysis')}", f"Derivation: none — the remedies' causes and equations are below and in {d.as_posix()}",
-        "Feeds: not math — a scored trial of a method; a missed prediction goes back to its author",
-        f"Grounding: {(d / 'evidence.md').as_posix()}", f"Already measured: {(d / 'evidence.md').as_posix()}, failed attempts",
-        f"Advances: {re.search(r'^Goal: (.*?) [(]its text', (d / 'goal.md').read_text(), re.M).group(1)} — test",
+        f"Already measured: {(d / 'evidence.md').as_posix()}, failed attempts",
         "Plan: the goal's final score of every arm on the same units, in this one call", "",
         "Winner: a remedy advances only when its paired gain over the incumbent exceeds the useful margin and two paired standard errors "
         "and it meets every constraint; two that do and lie within two paired standard errors of each other: the cheaper; none: the "
@@ -413,7 +418,7 @@ def verify(d: Path) -> str:
             return f"{d}: author sheets do not match the authors' remedies"
         if not selection(d).get("chosen"):
             return f"{d}: nothing was selected"
-        if not (d / "trial.md").is_file() or (d / "trial.md").read_text() != trial_text(d):
+        if not (d / "trial.md").is_file() or _old((d / "trial.md").read_text()) != trial_text(d):
             return f"{d}/trial.md is not the text of the selection"
     except (OSError, SystemExit) as e:
         return str(e)
@@ -442,7 +447,7 @@ def brief(i: str, out: str, ops: str | None) -> int:
     ep = Path("prompts/executor_probe.md") if Path("prompts/executor_probe.md").is_file() else Path("prompts/executor.md")
     pre = ("Preflight: first stage — one unit of every arm through the whole path to the final score, on the machine and environment of the run; "
            "deployment conditions do not stop it\n")
-    f.write_text((d / "trial.md").read_text() + "\n## Operations\n" + pre + (Path(ops).read_text() if ops else "(add: start from, paths, GPUs, site notes)\n")
+    f.write_text((d / "trial.md").read_text() + "\n## Operations\n" + pre + (Path(ops).read_text() if ops else "(add: the `Resources:` line, start from, paths, GPUs, site notes)\n")
                  + "\n---\n" + ep.read_text().replace("{E}", ex.group(1)))
     print(f"{f} written; start it with ex")
     return 0
