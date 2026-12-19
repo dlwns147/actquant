@@ -1,0 +1,1 @@
+- The plan's S2 has used 1 of its 3 calls. earlier/consult_reference.md fixed the reference before this probe.

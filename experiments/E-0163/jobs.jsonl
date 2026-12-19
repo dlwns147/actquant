@@ -1,0 +1,136 @@
+{"run_id": "E-0163-smoke1", "event": "started", "t": 1797650166, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-smoke1", "event": "end", "status": "failed", "rc": 1, "start": 1797650166, "end": 1797650196, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-smoke2", "event": "started", "t": 1797650263, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-smoke2", "event": "end", "status": "done", "rc": 0, "start": 1797650263, "end": 1797650290, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-smoke3", "event": "started", "t": 1797650470, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-smoke3", "event": "end", "status": "done", "rc": 0, "start": 1797650470, "end": 1797650498, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-smoke4", "event": "started", "t": 1797650559, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-smoke4", "event": "end", "status": "done", "rc": 0, "start": 1797650559, "end": 1797650586, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-A-DB7-0-11", "event": "started", "t": 1797650632, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-A-DB7-12-23", "event": "started", "t": 1797650632, "gpu": 1, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-A-b-0-11", "event": "started", "t": 1797650632, "gpu": 2, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-A-b-12-23", "event": "started", "t": 1797650633, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-A-d-0-11", "event": "started", "t": 1797650633, "gpu": 4, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-A-d-12-23", "event": "started", "t": 1797650633, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-A-b-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797650633, "end": 1797650737, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-A-DB7-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797650632, "end": 1797650747, "where": "gs15 gpu 1"}
+{"run_id": "E-0163-A-d-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797650633, "end": 1797650750, "where": "gs15 gpu 5"}
+{"run_id": "E-0163-A-DB7-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797650632, "end": 1797650777, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-A-d-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797650633, "end": 1797650786, "where": "gs15 gpu 4"}
+{"run_id": "E-0163-A-b-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797650632, "end": 1797650788, "where": "gs15 gpu 2"}
+{"run_id": "E-0163-dbg1", "event": "started", "t": 1797650859, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-dbg1", "event": "end", "status": "done", "rc": 0, "start": 1797650859, "end": 1797650935, "where": "gs15 gpu 6"}
+{"run_id": "E-0163-dbg2", "event": "started", "t": 1797651023, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-dbg2", "event": "end", "status": "done", "rc": 0, "start": 1797651023, "end": 1797651101, "where": "gs15 gpu 6"}
+{"run_id": "E-0163-B-DB7-0-11", "event": "started", "t": 1797651134, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-B-DB7-12-23", "event": "started", "t": 1797651134, "gpu": 1, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-B-b-0-11", "event": "started", "t": 1797651134, "gpu": 2, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-B-b-12-23", "event": "started", "t": 1797651135, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-B-d-0-11", "event": "started", "t": 1797651135, "gpu": 4, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-B-d-12-23", "event": "started", "t": 1797651135, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-B-b-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797651135, "end": 1797651241, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-B-DB7-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797651134, "end": 1797651252, "where": "gs15 gpu 1"}
+{"run_id": "E-0163-B-d-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797651135, "end": 1797651256, "where": "gs15 gpu 5"}
+{"run_id": "E-0163-B-DB7-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797651134, "end": 1797651281, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-B-d-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797651135, "end": 1797651288, "where": "gs15 gpu 4"}
+{"run_id": "E-0163-B-b-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797651134, "end": 1797651292, "where": "gs15 gpu 2"}
+{"run_id": "E-0163-C-DB7-0-11", "event": "started", "t": 1797651354, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-C-DB7-12-23", "event": "started", "t": 1797651354, "gpu": 1, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-C-b-0-11", "event": "started", "t": 1797651354, "gpu": 2, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-C-b-12-23", "event": "started", "t": 1797651355, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-C-d-0-11", "event": "started", "t": 1797651355, "gpu": 4, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-C-d-12-23", "event": "started", "t": 1797651355, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-C-b-0-11", "event": "end", "status": "failed", "rc": 1, "start": 1797651354, "end": 1797651401, "where": "gs15 gpu 2"}
+{"run_id": "E-0163-C-DB7-0-11", "event": "end", "status": "failed", "rc": 1, "start": 1797651354, "end": 1797651401, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-C-d-0-11", "event": "end", "status": "failed", "rc": 1, "start": 1797651355, "end": 1797651404, "where": "gs15 gpu 4"}
+{"run_id": "E-0163-C-b-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797651355, "end": 1797651460, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-C-DB7-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797651354, "end": 1797651471, "where": "gs15 gpu 1"}
+{"run_id": "E-0163-C-d-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797651355, "end": 1797651474, "where": "gs15 gpu 5"}
+{"run_id": "E-0163-C2-DB7-0-11", "event": "started", "t": 1797651501, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-C2-b-0-11", "event": "started", "t": 1797651501, "gpu": 1, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-C2-d-0-11", "event": "started", "t": 1797651502, "gpu": 2, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-C2-DB7-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797651501, "end": 1797651647, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-C2-d-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797651502, "end": 1797651654, "where": "gs15 gpu 2"}
+{"run_id": "E-0163-C2-b-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797651501, "end": 1797651657, "where": "gs15 gpu 1"}
+{"run_id": "E-0163-D-DB7-0-11", "event": "started", "t": 1797651700, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-D-DB7-12-23", "event": "started", "t": 1797651700, "gpu": 1, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-D-b-0-11", "event": "started", "t": 1797651700, "gpu": 2, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-D-b-12-23", "event": "started", "t": 1797651700, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-D-d-0-11", "event": "started", "t": 1797651700, "gpu": 4, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-D-d-12-23", "event": "started", "t": 1797651701, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-D-b-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797651700, "end": 1797651805, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-D-DB7-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797651700, "end": 1797651818, "where": "gs15 gpu 1"}
+{"run_id": "E-0163-D-d-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797651701, "end": 1797651821, "where": "gs15 gpu 5"}
+{"run_id": "E-0163-D-DB7-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797651700, "end": 1797651847, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-D-d-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797651700, "end": 1797651855, "where": "gs15 gpu 4"}
+{"run_id": "E-0163-D-b-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797651700, "end": 1797651857, "where": "gs15 gpu 2"}
+{"run_id": "E-0163-smoke5", "event": "started", "t": 1797651968, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-smoke5", "event": "end", "status": "failed", "rc": 1, "start": 1797651968, "end": 1797651997, "where": "gs15 gpu 7"}
+{"run_id": "E-0163-smoke5", "event": "started", "t": 1797652005, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-smoke5", "event": "end", "status": "failed", "rc": 1, "start": 1797652005, "end": 1797652013, "where": "gs15 gpu 7"}
+{"run_id": "E-0163-smoke5", "event": "started", "t": 1797652028, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-smoke5", "event": "end", "status": "done", "rc": 0, "start": 1797652028, "end": 1797652038, "where": "gs15 gpu 7"}
+{"run_id": "E-0163-S-DB7-0-11", "event": "started", "t": 1797652063, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-DB7-12-23", "event": "started", "t": 1797652063, "gpu": 1, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-HX1017-0-11", "event": "started", "t": 1797652063, "gpu": 2, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-HX1017-12-23", "event": "started", "t": 1797652063, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-a-0-11", "event": "started", "t": 1797652064, "gpu": 4, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-a-12-23", "event": "started", "t": 1797652064, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-b-0-11", "event": "started", "t": 1797652064, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-b-12-23", "event": "started", "t": 1797652064, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-b-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797652064, "end": 1797652248, "where": "gs15 gpu 7"}
+{"run_id": "E-0163-S-DB7-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797652063, "end": 1797652260, "where": "gs15 gpu 1"}
+{"run_id": "E-0163-S-HX1017-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797652063, "end": 1797652261, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-S-a-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797652064, "end": 1797652269, "where": "gs15 gpu 5"}
+{"run_id": "E-0163-S-a-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797652064, "end": 1797652277, "where": "gs15 gpu 4"}
+{"run_id": "E-0163-S-DB7-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797652063, "end": 1797652291, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-S-b-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797652064, "end": 1797652299, "where": "gs15 gpu 6"}
+{"run_id": "E-0163-S-HX1017-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797652063, "end": 1797652301, "where": "gs15 gpu 2"}
+{"run_id": "E-0163-S-c-0-11", "event": "started", "t": 1797652309, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-c-12-23", "event": "started", "t": 1797652309, "gpu": 1, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-d-0-11", "event": "started", "t": 1797652309, "gpu": 2, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-d-12-23", "event": "started", "t": 1797652309, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-G7-0-11", "event": "started", "t": 1797652309, "gpu": 4, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-G7-12-23", "event": "started", "t": 1797652309, "gpu": 5, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-serve-smoke1", "event": "started", "t": 1797652310, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-serve-smoke1", "event": "end", "status": "failed", "rc": 127, "start": 1797652310, "end": 1797652310, "where": "gs15 gpu 6"}
+{"run_id": "E-0163-serve-smoke1", "event": "started", "t": 1797652315, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-serve-smoke1", "event": "end", "status": "done", "rc": 0, "start": 1797652315, "end": 1797652401, "where": "gs15 gpu 6"}
+{"run_id": "E-0163-srv-DB7-r1", "event": "started", "t": 1797652413, "gpu": 6, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-srv-G7-r1", "event": "started", "t": 1797652414, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-S-G7-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797652309, "end": 1797652461, "where": "gs15 gpu 5"}
+{"run_id": "E-0163-S-G7-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797652309, "end": 1797652487, "where": "gs15 gpu 4"}
+{"run_id": "E-0163-S-d-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797652309, "end": 1797652513, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-S-c-12-23", "event": "end", "status": "done", "rc": 0, "start": 1797652309, "end": 1797652517, "where": "gs15 gpu 1"}
+{"run_id": "E-0163-S-c-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797652309, "end": 1797652534, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-S-d-0-11", "event": "end", "status": "done", "rc": 0, "start": 1797652309, "end": 1797652540, "where": "gs15 gpu 2"}
+{"run_id": "E-0163-dbgHX", "event": "started", "t": 1797652558, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-srv-DB7-B120-r1", "event": "started", "t": 1797652558, "gpu": 1, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-srv-G7-B120-r1", "event": "started", "t": 1797652558, "gpu": 2, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-dbgHX", "event": "end", "status": "done", "rc": 0, "start": 1797652558, "end": 1797652588, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-dbgdet", "event": "started", "t": 1797652657, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-dbgdet", "event": "end", "status": "done", "rc": 0, "start": 1797652657, "end": 1797652684, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-dbgdet2", "event": "started", "t": 1797652728, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-dbgdet2", "event": "end", "status": "done", "rc": 0, "start": 1797652728, "end": 1797652798, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-rc0-HX1017-a", "event": "started", "t": 1797652833, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-rc0-HX1017-b", "event": "started", "t": 1797652833, "gpu": 4, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-rc0-HX1017-b", "event": "end", "status": "done", "rc": 0, "start": 1797652833, "end": 1797652951, "where": "gs15 gpu 4"}
+{"run_id": "E-0163-rc0-HX1017-a", "event": "end", "status": "done", "rc": 0, "start": 1797652833, "end": 1797652990, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-dbgdet3", "event": "started", "t": 1797653008, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-dbgdet3", "event": "end", "status": "done", "rc": 0, "start": 1797653008, "end": 1797653077, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-srv-DB7-B120-r2", "event": "started", "t": 1797653092, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-srv-DB7-B120-r2", "event": "end", "status": "failed", "rc": 126, "start": 1797653092, "end": 1797653092, "where": "gs15 gpu 0"}
+{"run_id": "E-0163-srv-G7-B120-r2", "event": "started", "t": 1797653092, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-srv-G7-B120-r2", "event": "end", "status": "failed", "rc": 126, "start": 1797653092, "end": 1797653092, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-srv-d-B120-r1", "event": "started", "t": 1797653092, "gpu": 4, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-srv-d-B120-r1", "event": "end", "status": "failed", "rc": 126, "start": 1797653092, "end": 1797653092, "where": "gs15 gpu 4"}
+{"run_id": "E-0163-srv-DB7-B120-r2b", "event": "started", "t": 1797653141, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-srv-G7-B120-r2b", "event": "started", "t": 1797653141, "gpu": 3, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-srv-d-B120-r1b", "event": "started", "t": 1797653141, "gpu": 4, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0163-srv-G7-r1", "event": "end", "status": "done", "rc": 0, "start": 1797652414, "end": 1797653230, "where": "gs15 gpu 7"}
+{"run_id": "E-0163-srv-DB7-r1", "event": "end", "status": "done", "rc": 0, "start": 1797652413, "end": 1797653260, "where": "gs15 gpu 6"}
+{"run_id": "E-0163-srv-G7-B120-r1", "event": "end", "status": "done", "rc": 0, "start": 1797652558, "end": 1797653605, "where": "gs15 gpu 2"}
+{"run_id": "E-0163-srv-DB7-B120-r1", "event": "end", "status": "done", "rc": 0, "start": 1797652558, "end": 1797653633, "where": "gs15 gpu 1"}
+{"run_id": "E-0163-srv-d-B120-r1b", "event": "end", "status": "done", "rc": 0, "start": 1797653141, "end": 1797654158, "where": "gs15 gpu 4"}
+{"run_id": "E-0163-srv-G7-B120-r2b", "event": "end", "status": "done", "rc": 0, "start": 1797653141, "end": 1797654189, "where": "gs15 gpu 3"}
+{"run_id": "E-0163-srv-DB7-B120-r2b", "event": "end", "status": "done", "rc": 0, "start": 1797653141, "end": 1797654217, "where": "gs15 gpu 0"}
