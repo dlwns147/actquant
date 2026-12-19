@@ -9,6 +9,12 @@ result you need in this call is waited for in the foreground (a sleep loop, each
 minutes in all); anything longer is a detached job (rules 5-7) handed over in report.md (status, run ids), then you
 end.
 
+**Every turn re-reads the whole call, so turns are the cost** (12-19: 63 a call, nearly all one command each, a fifth of
+them waits). Send independent reads, checks and edits as parallel tool calls of one message; put steps that follow each
+other into one script that stops at the first failure and prints a short summary (counts, the failing line and the log's
+path; the full output stays on disk). Wait with one blocking loop on the end marker, never with repeated looks at a log.
+When all that is left is waiting for a detached job, hand it over and end; watch.py wakes the PI.
+
 **Start from the brief.** Begin at its "Start from" block (the code, command and files it names) and open other files
 only when a named dependency needs them; an item marked "unknown" is yours to find.
 
@@ -90,6 +96,9 @@ End `pN.md` with its status: `prepared` or `launched` (above), `probed` when the
    - a shared artifact a comparison depends on (a built model, index, cache) is built once; each launch line that uses
      it carries `artifact_digest` and `build_host_type`, checked before use; stop on an unexpected digest change. A
      rebuild on another machine type is a separate preregistered arm (a planned build-variation test names each build);
+   - a rerun of a failed run (its line has `"supersedes"`) also carries `"failed_because": "<the cause and its evidence file | unknown: <what was
+     checked>>"` and `"changed": "<what differs now>"`; with nothing changed, only a fault outside the run (a lost node, a
+     full disk) is rerun as it was, once;
    - then launch, then append `{"run_id": ..., "event": "submitted", "job_id": ...}` (`job_id` for a Slurm job, `"pid"`
      for a process on a server or here). Never edit a line: the job may be writing its end line at the same moment;
    - when the expected time changes (queue wait, a slower rate in the log), append `{"run_id": ..., "event": "eta",

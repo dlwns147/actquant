@@ -5,14 +5,15 @@ the user said so. Run from the project root (kit.sh: plan / plan_referee call it
 
   plan.py new <goal id> <pi draft.md> [--question f]   packet process/plans/<id>/; prints "<id> <tier> <why>"
   plan.py referee <id>                                 packet <id>/referee/ with both plans, unnamed, in random order
+  plan.py index <goal id>                              the records newer than the goal's last plan (read before your draft)
   plan.py agree <id> codex | referee | user "<words>" [--take pi|codex|referee]     writes <id>/plan.md
   plan.py check <kind> <file>                          exit 1 and the reason when <file>'s `Plan step:` does not hold
   plan.py show                                         the plan in force per goal
   plan.py answered <id> "<words>"                      the user answered the plan's question (words in goal_sources.md)
   plan.py valid <file>                                 exit 1 and the reason when its plan block has a wrong form
 
-Tier (the model is not the PI's choice): astra for the first plan of a goal, after a change of the user's words
-(process/goal_sources.md) and when three candidates closed since the last strategy review; sol-medium when it answers a
+Tier (the model is not the PI's choice): astra for the first plan of a goal, after words of the user that change its direction
+(the marks in process/goal_sources.md, `changed`) and when three candidates closed since the last strategy review; sol-medium when it answers a
 question of the user; sol-low for the next plan inside a set direction. A referee is always astra."""
 from __future__ import annotations
 
@@ -46,6 +47,7 @@ SHOWN = 120
 # PROCESS.md "Portfolio", theory stop; plans made before this keep their steps
 THEORY_SINCE = float(os.environ.get("KIT_THEORY_SINCE", 1797625800))       # 2026-12-19 05:30 KST
 THEORY_MAX = 3
+SETTLE = int(os.environ.get("KIT_SETTLE", 600))           # seconds the user's last words rest before a goal is planned again
 
 
 def die(msg: str):
@@ -64,7 +66,7 @@ def title(f: Path) -> str:
     return ""
 
 
-def index(root: Path) -> str:
+def index(root: Path, since: float = 0) -> str:
     out = ["# Records (newest first; paths under the root folder in goal.md)", ""]
     for p in INDEX[0]:
         f = root / p
@@ -73,7 +75,7 @@ def index(root: Path) -> str:
             out.append(f"- {p} ({n} lines): grep it")
     fs = []
     for g in INDEX[1]:
-        fs += [Path(f) for f in glob.glob(str(root / g)) if os.path.getsize(f)]
+        fs += [Path(f) for f in glob.glob(str(root / g)) if os.path.getsize(f) and os.path.getmtime(f) > since]
     fs.sort(key=lambda f: -f.stat().st_mtime)
     for f in fs[:SHOWN]:
         out.append(f"- {f.relative_to(root)} | {time.strftime('%m-%d', time.localtime(f.stat().st_mtime))} | {title(f)}")
@@ -184,6 +186,40 @@ def digest() -> str:
     return hashlib.sha256(words().read_bytes()).hexdigest()[:16]
 
 
+def entries(f: Path) -> list:
+    """Entries of goal_sources.md: a line that starts with '- ' and the lines that continue it."""
+    out = []
+    for ln in f.read_text(errors="replace").splitlines() if f.is_file() else []:
+        if ln.startswith("- "):
+            out.append(ln)
+        elif ln.strip() and out:
+            out[-1] += " " + ln.strip()
+    return [" ".join(e.split()) for e in out]
+
+
+def changed(prev: Path, goal: str) -> set:
+    """What the user's words since that plan are for this goal: of {direction, question, answer, how to work}. A new entry
+    without its mark is a direction for every goal; no copy of the old words, or other text changed: a direction too."""
+    old = prev / "user_words.md"
+    if meta(prev).get("words") == digest():
+        return set()
+    if not old.is_file() or words().name == "CHARTER.md":
+        return {"direction"}
+    had = entries(old)
+    now = entries(words())
+    new = [e for e in now if e not in had]
+    if not new or any(e not in now for e in had):
+        return {"direction"}
+    out = set()
+    for e in new:
+        m = re.search(r"\[for:\s*([^;\]]+);\s*(direction|question|answer|how to work)\s*\]\W*$", e, re.I)
+        if not m:
+            return {"direction"}
+        if {goal.lower(), "all"} & set(re.split(r"[,\s]+", m.group(1).strip().lower())):
+            out.add(m.group(2).lower())
+    return out
+
+
 def validate(p, who: str) -> dict:
     if not isinstance(p, dict):
         die(f"{who} has no ```plan block")
@@ -230,13 +266,19 @@ def new(a) -> int:
     if a.question and not Path(a.question).is_file():
         die(f"question file {a.question} not found")
     prev = agreed(a.goal)
+    w, last = words(), max([meta(d).get("made", 0) for d in PLANS.glob("*/") if meta(d).get("goal") == a.goal] or [0])
+    wait = w.stat().st_mtime + SETTLE - time.time()
+    if w.name != "CHARTER.md" and time.time() - last < 3600 and w.stat().st_mtime > last and wait > 0:
+        die(f"the user is still writing (last words under {SETTLE // 60} min old) and this goal was planned within the hour: plan once, "
+            f"at {time.strftime('%H:%M', time.localtime(time.time() + wait + 60))}, with all their words; go on with other work")
+    said = changed(prev[0][1], a.goal) if prev else set()
     if not prev:
         tier, why = "astra", "first plan of this goal"
-    elif prev[0][2].get("words") != digest():
-        tier, why = "astra", f"the user's words changed ({words()})"
+    elif "direction" in said:
+        tier, why = "astra", f"the user's words changed this goal's direction ({words()})"
     elif strategy_due():
         tier, why = "astra", "three or more candidates closed since the last strategy review"
-    elif a.question:
+    elif a.question or "question" in said:
         tier, why = "sol-medium", "a question of the user"
     else:
         tier, why = "sol-low", "next plan inside a set direction"
@@ -319,6 +361,12 @@ def agree(a) -> int:
     if m["ask"]:
         print("ASK THE USER in this turn, merged into one plain question (already answered: plan.py answered "
               f"{a.id} \"<their words>\"):\n" + "\n".join(f"- {q}" for q in m["ask"]))
+    return 0
+
+
+def show_index(a) -> int:
+    prev = agreed(a.goal)
+    print(index(Path.cwd().resolve(), prev[0][2].get("made", 0) if prev else 0))
     return 0
 
 
@@ -464,6 +512,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     x = sp.add_parser("new"); x.add_argument("goal"); x.add_argument("draft"); x.add_argument("--question"); x.set_defaults(f=new)
+    x = sp.add_parser("index"); x.add_argument("goal"); x.set_defaults(f=show_index)
     x = sp.add_parser("referee"); x.add_argument("id"); x.set_defaults(f=referee)
     x = sp.add_parser("agree"); x.add_argument("id"); x.add_argument("by", choices=("codex", "referee", "user"))
     x.add_argument("words", nargs="?"); x.add_argument("--take", choices=("pi", "codex", "referee")); x.set_defaults(f=agree)

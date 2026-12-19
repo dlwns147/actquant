@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-19 14:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-19 15:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 164 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 0 · measured GPU-h 767.7 · claims 180 · graveyard 179 · open decisions 81
+Experiments 167 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, reject 5, win 1) · running jobs 0 · measured GPU-h 767.7 · claims 180 · graveyard 179 · open decisions 85
 
 ## Decisions (newest first)
 
@@ -135,6 +135,9 @@ Experiments 164 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0167](experiments/E-0167/) |  |  |  | – | – | running | – | – | 0 |
+| [E-0166](experiments/E-0166/) |  |  |  | – | – | running | – | – | 0 |
+| [E-0165](experiments/E-0165/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0164](experiments/E-0164/) |  |  |  | – | – | p1 | – | – | 18 |
 | [E-0163](experiments/E-0163/) |  |  |  | – | – | – | – | – | 97 |
 | [E-0162](experiments/E-0162/) |  |  |  | – | – | p1 | – | – | 0 |
@@ -192,9 +195,6 @@ Experiments 164 · closed 99 (? 1, abandoned 9, done 43, done (engineering; acce
 | [E-0105](experiments/E-0105/) | Preregistration — E-0105: Is recurrent-state compression damage recov… | (question) On items where a GGA+PW-compressed state makes t… | small-to-new (engine98i: per-row state codec switch at generated step t; re-prefill continuation runner) | – | – | running | – | – | 14 |
 | [E-0104](experiments/E-0104/) | E-0104 — measurement: how KV quantization (and state compression) tur… |  |  | – | – | done_exec_1 | – | – | 0 |
 | [E-0103](experiments/E-0103/) | E-0103 — PoC (PI-21): does a termination-hazard calibration score ran… |  |  | – | – | – | – | – | 0 |
-| [E-0102](experiments/E-0102/) | E-0102 — PoC (PI-20): does promoting recent-KV precision at loop onse… |  |  | – | – | – | – | – | 0 |
-| [E-0099](experiments/E-0099/) | E-0099 — benchmark suite beyond MATH: long-input and long-output task… |  | small (scorer fixes; the Tmax fix in every engine; RULER scorer import fix; launch glue). | ✓ | – | done | – | – | 54 |
-| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 205 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -533,6 +533,9 @@ Adopted claims by gate class: moderate 8, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0167](experiments/E-0167/) |  | – | – | – | 0.00 |
+| [E-0166](experiments/E-0166/) |  | – | – | – | 0.00 |
+| [E-0165](experiments/E-0165/) |  | – | – | – | 0.00 |
 | [E-0164](experiments/E-0164/) |  | – | – | – | 0.00 |
 | [E-0163](experiments/E-0163/) |  | – | – | – | 0.00 |
 | [E-0162](experiments/E-0162/) |  | – | – | – | 0.00 |

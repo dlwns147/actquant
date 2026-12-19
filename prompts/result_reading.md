@@ -56,8 +56,10 @@ Answer, for the results together:
 - **next**: your proposal for the step that would most change the decision now: the hypothesis it tests, the design
   that separates it from the strongest alternative, what each outcome would make the project do, and when to stop
   this line. When the analysis settles the question or leaves a mechanism to derive, `next` is that analysis note or
-  derivation, not a measurement. It may be a measurement, a derivation, another hypothesis or stopping; never more seeds or units of a
-  comparison that already ran. With a `plan.md`, `next` says how to do the step your `plan` line leads to; on `uncovered`,
+  derivation, not a measurement. It may be a measurement, a derivation, another hypothesis, or `stop here` (the question is
+  answered well enough for its decision, or no affordable result would change it): weigh that one first and say why not when you
+  propose more. Never more seeds or units of a comparison that already ran. Say in `follow_ups` how many more measurements this question
+  deserves at most, and what ends it. With a `plan.md`, `next` says how to do the step your `plan` line leads to; on `uncovered`,
   what a new plan should do. Make it one bounded call: its cheapest decisive first step, what in the data in hand it uses, and the
   result that cancels any later stage (a full evaluation included).
 - **variants**: count the probes in `earlier/`, `results/` and `related.md` (other experiments) that changed settings
@@ -79,7 +81,7 @@ plan: "none | <plan id> S<k>: <outcome> -> S<j> | replan | stop; or: <plan id> S
 answers_request: "yes | narrower: <how>, directive <quote>"
 analysis: "what follows without measuring; the one unknown left; briefs that ignored a derivation"
 variants: {question: "...", probes: ["pN: setting changed"], count: 0}
-next: {hypothesis: "...", design: "arms / units, or a derivation", strongest_alternative: "...", outcomes: "A -> action | B -> action", stop_if: "...", first_step: "...", cancels_later_if: "..."}
+next: {stop_here: "yes: <what is decided> | no: <the decision still open>", follow_ups: "<at most N>; ends when ...", hypothesis: "...", design: "arms / units, or a derivation", strongest_alternative: "...", outcomes: "A -> action | B -> action", stop_if: "...", first_step: "...", cancels_later_if: "..."}
 derivation: "none | <derivation id> A<k>: holds | violated | inconclusive, scope ..."
 forecast: "none | frozen: <quote>; observed: ...; error ours / rival: ...; survives / changes: ...; design next: ..."
 math_step: "none | <target>: resolves | contradicts | leaves open <step>; now derivable: ...; derived / fitted / assumed parts"

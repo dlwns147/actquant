@@ -218,7 +218,7 @@ state).
 | `ex` | the executor launcher (step 5): registers itself for the wait |
 | `dtidy` / `mtidy` | tidy process/directives.md / process/memory.md in the background on Sonnet; replace it only when `directives.py --check` / `--check-memory` passes |
 | `cresult` | reads a Claude JSON receipt or executor stream; exit 1 = an error or an empty answer |
-| `track` | registers a background call for the wait: `cx ... & track "<E or batch>/<role>" <out.md>`; `trackd` the same for a deferred call ("The wait") |
+| `track` | registers a background call for the wait: `cx ... & track "<E or batch>/<role>" <out.md>`; `trackd` the same for a deferred call ("The wait"); after `spawn`: `pid=$(spawn ...); track <name> <out> "$pid"` |
 | `spawn` | starts a command in its own session (survives the PI's Bash call) |
 | `bg` | `bg <E|pi> <name> <hours> <cmd...>`: the only way to start a background helper |
 
@@ -537,13 +537,19 @@ What the project does next on a goal is one plan that the PI and Codex each writ
   sets or changes a direction, criticises a setup or method, or asks a question whose answer would change the next steps; work in
   flight would be stopped, replaced or reordered at discretion. Not for a stop the brief's `Stop if:` fixed, a failure, a
   retry, a cleanup, a gate verdict applied as written, or a step the plan already names. Never re-plan because an event ended.
-- **Your plan first**: `process/plans/<goal>.draft.md` with the same ```plan block as prompts/plan.md, under 500 words. Then
+- **One plan for a run of messages**: the user's words are recorded, and work they contradict is stopped, at once; the new plan
+  waits until they have stopped writing. `plan` refuses a second plan of a goal within an hour while the last recorded words are under
+  10 minutes old: go on with other work and call it once, then, with all their words.
+- **Your plan first**: `process/plans/<goal>.draft.md` with the same ```plan block as prompts/plan.md, under 500 words, after reading the
+  same list of records Codex gets (`python3 scripts/plan.py index <goal id>`: those newer than the goal's last plan). Then
   `plan <goal id> process/plans/<goal>.draft.md [question.md]` (kit.sh). The script gives Codex the goal, the user's words
   verbatim and an index of the records, nothing of yours: no facts file, options, summary or opinion; Codex opens the
   records itself and writes the question, the steps and their branches. Do not tell it what you think by another way.
-- **Model**: the script picks it, not the PI. Astra for the first plan of a goal, after the user's words changed, after
-  three closures and for every referee; sol medium for a question of the user; sol low for the next plan inside a set
-  direction.
+- **Model**: the script picks it, not the PI. Astra for the first plan of a goal, after the user changed this goal's
+  direction, after three closures and for every referee; sol medium for a question of the user; sol low for the next plan inside a set
+  direction. It reads the mark that ends each entry of process/goal_sources.md, `[for: <goal ids | all>; direction | question | answer |
+  how to work]`. `direction`: anything that changes a goal, its criterion, scope, method, setup or priority, criticism included, whatever the
+  form of the sentence; an answer that does so is `direction`. No mark, or in doubt: `direction`, `all`.
 - **A forecast is not evidence** until it is scored, whichever model made it.
 - **What every plan covers**: the strongest existing method run faithfully in our setting (a file with its number, or
   the step that runs it before any contest against it); and, once a design exists, the smallest run that gives the goal's own
@@ -1223,7 +1229,8 @@ tests, exploratory probes).
   answer) and its basis: `Basis: reading <process/readings/id>` (a Codex reading of every result since the last,
   "Result reading") whose `plan:` line leads to this step, `committed <exec_pK.PROMPT.md>`
   (an earlier brief that fixed this step and its trigger before the result came), `review <file>` or `retry
-  <exec_pK.PROMPT.md>`; from the fifth on also `Plan: <the facts still open, all in this call, what each answer
+  <exec_pK.PROMPT.md>` (with `Failed because: <the cause and its evidence file | unknown: <what was checked>>; changed: <what
+  differs now>`); from the fifth on also `Plan: <the facts still open, all in this call, what each answer
   changes>`. One reading backs one brief. `ex` checks these lines (and `Analysis:` / `Derivation:`) and that each
   named file exists. Every probe but a retry names its `Plan step:` ("Joint plan").
 - **Variants stop at two.** A probe that changes settings (one or several, the estimator or the window included) of

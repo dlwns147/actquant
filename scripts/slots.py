@@ -6,17 +6,18 @@ overload it. No configuration: the limits follow the machine.
   python3 scripts/slots.py status                one line: running calls (this project / machine), limits, load, memory
 
 A call may start when all hold:
-  - running calls of this user on the machine < cap = clamp(cores // 3, 4, 24)       (env RLOOP_MAX_CALLS)
+  - running calls of this user on the machine < cap = clamp(cores // 3, 8, 24)       (env RLOOP_MAX_CALLS)
   - running calls started from this project     < max(1, cap // 2)                 (env RLOOP_MAX_CALLS_PROJECT)
-  - 1-minute load average                       < 0.5 x cores                      (env RLOOP_MAX_LOAD, a fraction)
-    over it, a call still starts while the CPUs are measured < 50% busy (disk wait counts as busy): Linux load also counts
+  - 1-minute load average                       < 0.7 x cores                      (env RLOOP_MAX_LOAD, a fraction)
+    over it, a call still starts while the CPUs are measured < 70% busy (disk wait counts as busy): Linux load also counts
     processes stuck on a network file system (12-19: load 43 of 48 at 95% idle held two calls 14 min)
   - available memory                            >= min(16 GB, 10% of total)
   - this user's memory cgroup, when capped: unreclaimable use (anon, kernel, shmem) + 512 MB for the new call
     <= 92% of memory.high / max (12-15: 80% held calls 50 min at 12.0 of 14 GB, mostly editor windows, GPUs idle);
     when no call of this user runs on the machine, one may start up to 97% (else every project stalls behind editors)
 A call mostly waits on the network (12-12, 48 cores: ~0.8% CPU and ~280 MB each), so the load and memory checks,
-not the count, protect the machine; cores // 8 (6 here) left calls waiting 25 min at load 2 of 48.
+not the count, protect the machine; cores // 8 (6 here) left calls waiting 25 min at load 2 of 48, and the old least
+cap of 4 (2 a project) held 18 calls of one project in a small container in a day (12-19).
 There is no limit on how many calls a project makes in a day; the gate only spaces them by what the machine can take.
 --touch keeps FILE's modification time fresh while waiting (a waiting executor's stream is not judged stalled).
 """
@@ -32,9 +33,9 @@ CALL_MB = 512        # a call's own memory (~280 MB measured 12-12), doubled
 
 def limits():
     cores = os.cpu_count() or 4
-    cap = int(os.environ.get("RLOOP_MAX_CALLS") or max(4, min(24, cores // 3)))
+    cap = int(os.environ.get("RLOOP_MAX_CALLS") or max(8, min(24, cores // 3)))
     pcap = int(os.environ.get("RLOOP_MAX_CALLS_PROJECT") or max(1, cap // 2))
-    load = float(os.environ.get("RLOOP_MAX_LOAD") or 0.5) * cores
+    load = float(os.environ.get("RLOOP_MAX_LOAD") or 0.7) * cores
     return cores, cap, pcap, load
 
 
@@ -156,7 +157,7 @@ def check(root):
         why.append(f"{here + rhere}/{pcap} calls of this project")
     if load >= maxload:
         busy = cpu_busy()
-        if busy >= min(0.5, maxload / cores):
+        if busy >= min(0.7, maxload / cores):
             why.append(f"load {load:.0f} >= {maxload:.0f}, CPU {busy:.0%} busy")
     if not ok_mem and n + rn == 0 and um and avail >= 16 * 1024 and um[0] + CALL_MB < 0.97 * um[1]:
         ok_mem = True               # 12-15: nothing of ours runs, yet editors filled the cap: one call always may start

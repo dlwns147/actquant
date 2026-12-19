@@ -69,7 +69,7 @@
 
 ## Record before acting
 - A user instruction at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md section 1, words
-  verbatim in process/goal_sources.md; how to work -> process/directives.md; an option they rejected (their words; a
+  verbatim in process/goal_sources.md, ending with its mark `[for: <goal ids | all>; direction | question | answer | how to work]` (in doubt: direction); how to work -> process/directives.md; an option they rejected (their words; a
   question is none) -> `rejected: <option> (why)` there, checked before proposing.
 - Before long work -> Now: run ids, why, what follows each end. Now current at every turn end; records have no size cap but are
   kept tidy: each `TIDY:` line (a part the Resume cannot show whole) handled in that check.
@@ -85,5 +85,5 @@
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: cd42527
+- Kit: f4770b9
 <!-- /project:kit -->

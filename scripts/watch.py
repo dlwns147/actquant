@@ -337,6 +337,9 @@ def snapshot(cfg) -> dict:
     c, busy = {}, {}             # busy: {experiment: names of its live executor calls} (a call owns its runs' ends)
     for ln in (open("process/calls_running.txt").read().splitlines() if os.path.exists("process/calls_running.txt") else []):
         p = ln.split()
+        if len(p) > 1 and p[0].startswith("@") and ours(p[0][1:]):       # spawn leaves $! empty (261219-1529)
+            c[f"stall:nopid {p[1]}"] = (f"call {p[1]} was registered without a pid, so its end wakes nobody: look at {p[2] if len(p) > 2 else 'its output'} "
+                                        f"now and delete its line in process/calls_running.txt")
         if len(p) < 2 or not pidhost(p[0])[0].isdigit():
             continue
         (pid, host), name, out = pidhost(p[0]), p[1], (p[2] if len(p) > 2 else "")

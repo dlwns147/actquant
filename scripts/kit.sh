@@ -34,7 +34,9 @@ PY
 # track <name> [out] [pid]: register a background process (default $!) for scripts/watch.py.
 # trackd <name> <out> [pid]: the same for a call the PI's next step does not wait on (PROCESS.md "The wait": deferred
 # calls wake nobody when they end; they come with the next wake, or wake on a stop marker / after defer_max_min).
-track() { mkdir -p process; echo "${3:-$!}$HOST_TAG $1 ${2:-}${4:+ $4}" >> process/calls_running.txt; }
+# After spawn, $! is empty (python starts the command): pid=$(spawn ...); track <name> <out> "$pid" (261219-1529).
+track() { case "${3:-$!}" in ""|*[!0-9]*) echo "track: no pid for $1 ('${3:-$!}'), nothing registered: after spawn use pid=\$(spawn <out> <err> <cmd>); track $1 ${2:-<out>} \"\$pid\"" >&2; return 1;; esac
+  mkdir -p process; echo "${3:-$!}$HOST_TAG $1 ${2:-}${4:+ $4}" >> process/calls_running.txt; }
 trackd() { local p=${3:-$!}; [ -n "$2" ] || { echo "trackd: needs the output file" >&2; return 1; }; track "$1" "$2" "$p" defer; }
 
 # spawn <out> <err> <cmd...>: start cmd in its own session (survives the end of the PI's Bash call) and print the
@@ -109,7 +111,7 @@ PYEOF
 cx() { framing_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 # cxok <out.md>: exit 1 (and say so) when a Codex answer has no fenced result block (every read-only kit prompt ends
 # with one; a prose-only call, e.g. a diff review, checks its own answer instead): a sandbox or start failure
-# ("sandbox failed", "paste PROMPT.md") must never pass as an answer.
+# ("sandbox failed", "paste PROMPT.md") must never pass as an answer. A long answer without a block passes with a note (261219-1529).
 # cxprev <out>: a call whose output path already holds a record (a revision of derivation.md) keeps it as <out>.prev;
 # cxok then fails when the new answer is under a quarter of it (issue 261217-1824-actquant-8187: a revision's 494 B
 # final message replaced the 37 KB derivation) and says where the old text is; a passing answer drops the .prev.
@@ -117,7 +119,10 @@ cxprev() { rm -f "$1.prev"; [ -s "$1" ] && mv "$1" "$1.prev"; rm -f "$1"; return
 cxok() { if [ -s "$1.prev" ] && [ "$(wc -c < "$1" 2>/dev/null || echo 0)" -lt $(( $(wc -c < "$1.prev") / 4 )) ]; then
   echo "Codex answer $1 is $(wc -c < "$1" 2>/dev/null || echo 0) B, under a quarter of the $(wc -c < "$1.prev") B it replaced (kept as $1.prev): the call likely wrote the file itself and its final message is a summary; the full text is in the call's .jsonl" >&2; return 1; fi
   rm -f "$1.prev"; cxok1 "$1"; }
-cxok1() { grep -q '^```' "$1" 2>/dev/null && return 0; echo "Codex call failed (no result block): $1: $(head -c 200 "$1" 2>/dev/null)" >&2; return 1; }
+cxok1() { grep -q '^```' "$1" 2>/dev/null && return 0
+  if [ "$(wc -c < "$1" 2>/dev/null || echo 0)" -ge 1500 ] && ! head -c 800 "$1" | grep -qiE 'sandbox|bwrap|paste .*PROMPT\.md'; then
+    echo "Codex answer complete, without a fenced block: $1 (fine for prose; a reader that needs the block resumes the same thread for it)" >&2; return 0; fi
+  echo "Codex call failed (no result block): $1: $(head -c 200 "$1" 2>/dev/null)" >&2; return 1; }
 # cxl: a light Codex call (gpt-6.2-sol, effort low, no web search) for mechanical checks (fix, launch, decision checks)
 # cxm / cxmr: gpt-6.2-sol medium with live search, fresh / resumed (prereg reviews, non-decisive audits and re-audits,
 # scout repairs, both Codex scout stages since 12-13). astra (cx / cxr) stays only where a result is fixed: value gates, result readings and
@@ -246,6 +251,7 @@ plan_referee() { local d=process/plans/$1; python3 "$PLANPY" referee "$1" || ret
 #     `Advances: none — <the outside question and why now>` (PROCESS.md "Portfolio": the cycle is the unit of work).
 #   written after OWN_SINCE, any brief with a `Contrast:` line: `Contribution: new — <what it decides differently> vs
 #     <the closest existing method>; source: <review / gate / consult file>` (that file exists, its design not none) | `existing — <its name>` | `none — <why>`; the last two never advance design / test, except as a step of an agreed plan (a baseline run).
+#   written after RETRY_SINCE, `Basis: retry`: `Failed because: <cause and evidence | unknown: <checked>>; changed: <what>`.
 #   written after GROUND_SINCE: `Grounding: process/grounding/<id>` (its grounding.md non-empty) | `none — <why>`.
 PROBE_SINCE=${PROBE_SINCE:-"2026-12-16 09:30 +0900"}
 BASIS_SINCE=${BASIS_SINCE:-"2026-12-17 21:00 +0900"}
@@ -258,7 +264,8 @@ CONTEST_SINCE=${CONTEST_SINCE:-"2026-12-18 23:00 +0900"}
 ADV_SINCE=${ADV_SINCE:-"2026-12-19 03:00 +0900"}
 OWN_SINCE=${OWN_SINCE:-"2026-12-19 03:00 +0900"}
 READ_SINCE=${READ_SINCE:-"2026-12-19 03:00 +0900"}
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" <<'PYEOF'
+RETRY_SINCE=${RETRY_SINCE:-"2026-12-19 18:00 +0900"}
+probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$GROUND_SINCE" "$PRED_SINCE" "$FEEDS_SINCE" "$CONTEST_SINCE" "$ADV_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" "$RETRY_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
@@ -443,6 +450,11 @@ elif kind in ("committed", "retry"):
     f = find(ref)
     if not f or f.resolve() == B.resolve():
         refuse(f"Basis {kind} {ref} not found in {D}/calls; {why}")
+    if kind == "retry" and B.stat().st_mtime >= ts(sys.argv[16]):
+        fb = line("Failed because")
+        if not fb or not re.search(r"\w.{9,};\s*changed:\s*\S.{2,}", fb.group(1)):
+            refuse("a retry needs 'Failed because: <the cause and its evidence file | unknown: <what was checked>>; changed: "
+                   "<what differs now>'")
     if kind == "committed" and f.stat().st_mtime > newest > 0:
         refuse(f"{ref} was written after the newest result: not committed before it")
     if kind == "committed" and B.stat().st_mtime >= read_since:          # a fixed branch is read too (user 12-18)
