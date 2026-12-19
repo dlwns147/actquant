@@ -28,7 +28,7 @@ def _div(x, d, y, DX: tl.constexpr, FD: tl.constexpr):
     if DX:
         q0 = x * y
         q = tl.fma(tl.fma(-q0, d, x), y, q0)
-        return tl.where(d == 0, q0, q)      # E-0171: d == 0 -> y = inf, q0 = x * inf is the IEEE quotient (+-inf / NaN); the correction term would give NaN
+        return tl.where(d == 0, q0, q)      # E-0171: d == 0 -> y = inf and x * inf is the IEEE quotient (+-inf / NaN); the correction term would give NaN
     elif FD:
         return x * y
     else:
@@ -184,9 +184,9 @@ def _enc(x, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr,
         rr = rg[:, None]
     else:
         rr = rfv[:, None]
-    y0 = _div(x, rr, tl.div_rn(1.0, rr), DX, FD)
+    y0 = _div(x, rr, tl.div_rn(1.0, rr), DX & 1, FD)
     c0 = _half(tl.div_rn(tl.max(tl.abs(y0), 0), qmax))
-    z = _codes_c(_div(y0, c0[None, :], tl.div_rn(1.0, c0)[None, :], DX, FD), BC, qmax)
+    z = _codes_c(_div(y0, c0[None, :], tl.div_rn(1.0, c0)[None, :], (DX >> 1) & 1, FD), BC, qmax)
     vq = rr * z
     num = tl.sum((ww * vq) * x, 0); den = tl.sum(ww * (vq * vq), 0)
     c = _half(tl.where(den > 0, tl.div_rn(num, tl.maximum(den, 1e-30)), c0))
@@ -197,7 +197,7 @@ def _enc(x, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr,
         yy = tl.where(sst != 0, tl.div_rn(x, sst), 0.0)
         z = tl.minimum(tl.maximum(2 * tl.floor((yy + 2 * dd) * 0.5) + 1, -3.0), 3.0)
     else:
-        z = _codes_c(_div(y0, c[None, :], tl.div_rn(1.0, c)[None, :], DX, FD), BC, qmax)
+        z = _codes_c(_div(y0, c[None, :], tl.div_rn(1.0, c)[None, :], (DX >> 2) & 1, FD), BC, qmax)
     if BC == 2:
         off = ((z + 3.0) * 0.5).to(tl.int32)
     else:
@@ -357,8 +357,8 @@ VARS = dict(base={}, sp=dict(sp=1, rc=1, wp=1, fq=1, fd=1), spdx=dict(sp=1, rc=1
             dxfq=dict(dx=1, fq=1))
 
 
-# E-0171: per-bit-class launch options that do not change any value (register allocation / software pipelining only): {class: {num_stages, maxnreg, ...}} from env E171_LK (json)
-LK = {int(c): v for c, v in json.loads(os.environ.get('E171_LK', '{}')).items()}
+# E-0171: Markstein sites per bit class and dither mode: {class: {dm: mask}} (json, env E171_DX); mask bit 1 = x / rr, 2 = y0 / c0, 4 = y0 / c (see _enc); only masks verified bit-equal are set by the launcher
+DXC = {int(c): {int(m): int(v) for m, v in d.items()} for c, d in json.loads(os.environ.get('E171_DX', '{}')).items()}
 
 
 def per_from(auto):
@@ -386,9 +386,9 @@ def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, o
             z = per[c]; w_ = z.get('nw', w_)
             _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, (mode if mode is not None else L.meta), DK ** -0.5,
                             H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=(128 if z.get('sp', 0) and c in (3, 4, 6, 8) else 32), NC=nc, BC=c, CHK=int(chk), FQ=z.get('fq', 0), FD=z.get('fd', 0),
-                            DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, SP=int(bool(z.get('sp', 0)) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False, **LK.get(c, {}))
+                            DX=DXC.get(c, {}).get(dm, z.get('dx', 0)), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, SP=int(bool(z.get('sp', 0)) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False)
             continue
         _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, (mode if mode is not None else L.meta), DK ** -0.5,
-                        H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=(128 if sp and c in (3, 4, 6, 8) else 32), NC=nc, BC=c, CHK=int(chk), FQ=fq, FD=fd, DX=dx, WP=wp if c < 16 else 0,
-                        RC=rc, MSEL=msel, QSH=qsh, SP=int(bool(sp) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False, **LK.get(c, {}))
+                        H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=(128 if sp and c in (3, 4, 6, 8) else 32), NC=nc, BC=c, CHK=int(chk), FQ=fq, FD=fd, DX=DXC.get(c, {}).get(dm, dx), WP=wp if c < 16 else 0,
+                        RC=rc, MSEL=msel, QSH=qsh, SP=int(bool(sp) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False)
     return o

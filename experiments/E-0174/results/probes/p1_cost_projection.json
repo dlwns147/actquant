@@ -1,0 +1,45 @@
+{
+ "moves_per_iteration": 768,
+ "rollouts": 256,
+ "mean_len": 8047.0,
+ "tokens_per_plan_replay": 2060032.0,
+ "fixed_text_tokens_per_fork_pass": 400000000.0,
+ "measured_E0169_batch1|noshare": {
+  "tok_per_s": 2388.5925925925926,
+  "forced_tokens": 1582104576.0,
+  "gpu_h_one_iter": 183.98846864727406,
+  "gpu_h_two_iters": 367.9769372945481
+ },
+ "measured_E0169_batch1|layer_share_avg_half": {
+  "tok_per_s": 2388.5925925925926,
+  "forced_tokens": 791052288.0,
+  "gpu_h_one_iter": 91.99423432363703,
+  "gpu_h_two_iters": 183.98846864727406
+ },
+ "measured_8k|noshare": {
+  "tok_per_s": 2730.344827586207,
+  "forced_tokens": 1582104576.0,
+  "gpu_h_one_iter": 160.95897078386798,
+  "gpu_h_two_iters": 321.91794156773597
+ },
+ "measured_8k|layer_share_avg_half": {
+  "tok_per_s": 2730.344827586207,
+  "forced_tokens": 791052288.0,
+  "gpu_h_one_iter": 80.47948539193399,
+  "gpu_h_two_iters": 160.95897078386798
+ },
+ "optimistic_x4_batching|noshare": {
+  "tok_per_s": 9554.37037037037,
+  "forced_tokens": 1582104576.0,
+  "gpu_h_one_iter": 45.997117161818515,
+  "gpu_h_two_iters": 91.99423432363703
+ },
+ "optimistic_x4_batching|layer_share_avg_half": {
+  "tok_per_s": 9554.37037037037,
+  "forced_tokens": 791052288.0,
+  "gpu_h_one_iter": 22.998558580909258,
+  "gpu_h_two_iters": 45.997117161818515
+ },
+ "fixed_text_figure_2.2G_tok_per_iter_at_measured_rate_gpu_h": 255.8456862866712,
+ "threshold_gpu_h_two_iters": 18
+}

@@ -26,6 +26,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Next ~07:45: `plan G-80` with the user's G-104 (codec rounding ideas through the process) once their words are 10+ min old; the width-cost idea cycle 1220-0646-G_80-S1 keeps running.
 - Idea cycle 1220-0646-G_80-S1 ended 07:18: every remedy (A1, A2, B1, B2) forecast below HX1017 -> no trial (process/ideas/1220-0646-G_80-S1/select.md). Replan 1220-0719-G_80 started (Codex astra blind; PI draft: S1 codec idea cycle on computed rounding, user G-104). E-0171 (GPU 0) and E-0172 (GPUs 1-7) continue.
 - Review status: 1220-0635 NOW findings (F2, F3) answered in DEC-1220-h (review.py owed prints none); E-0171 call active, GPU 0 memory held while profiling.
+- Running 08:0x: E-0175 p1 (user G-105): published rounding baselines at HX1017 widths beside E-0173: 2609.39185 Weyl dither as published, plain stochastic rounding; same items/seeds; Slurm RTXPro6000 until gs15 GPUs free.
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.
