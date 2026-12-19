@@ -78,6 +78,8 @@ nothing by itself.
    candidate causes can be separated on these units).
 
 ## Two judgments
+`gap.md` in this folder defines gap, hypothesis and solution and keeps the judgments apart: `class` rates the question, `verdict` the hypothesis or solution and
+its test. A weak answer or test never lowers `class`.
 - `class` = the value of the question if answered: strong | moderate | incremental | superficial. Value is what the
   answer changes (a method, allocation or deployment choice, or the conclusion of the strongest account on a charter
   understanding goal), not the weight of the topic: name that decision. A cause question whose every answer leaves the
@@ -131,7 +133,8 @@ It is applied as written: no one overrides it. A candidate you do not adopt goes
   moderate;
 - nowhere, when you write `repair: settled`: only when a cited passage or an internal parent already answers this
   intervention on these units, endpoint and cost, or a cited bound shows the meaningful gain unresolvable under every
-  permitted design for this decision (give the bound and its source).
+  permitted design for this decision (give the bound and its source). Write `settled (answered): <passage>` or `settled (unresolvable): <bound>`:
+  only the first closes the question; the second retires the test and leaves the question open.
 
 ## Answer
 End with the gate block, then (if you read papers not in `knowledge/literature`) a ```searches block so they are
@@ -147,5 +150,5 @@ papers:
 The gate block:
 ```gate
 gate:
-- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled: <passage> | what must change | empty when adopted", accept_if: "re-gate after the last repair only, else empty", design: "First test (strong / moderate question, objections only about the test) or a re-gate design line, else empty"}
+- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled (answered): <passage> | settled (unresolvable): <bound> | what must change | empty when adopted", accept_if: "re-gate after the last repair only, else empty", design: "First test (strong / moderate question, objections only about the test) or a re-gate design line, else empty"}
 ```

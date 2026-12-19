@@ -7,7 +7,8 @@ literature, not a variant of what the records already try. Read-only; do not run
 literature where the request needs it (cite what you read); say which evidence you could not verify.
 
 Files here: `request.md` (the request and the facts the PI attached: measured results, their scope, the decision it
-serves), `CHARTER.md`, `process/frontier.md`, `process/observations.md`, `directives.md`, and any result files named
+serves), `CHARTER.md`, `process/frontier.md`, `process/observations.md`, `directives.md`, `tried.md` (what failed,
+gave no design or was rejected by the user, nearest first: a proposal that repeats a line names it and what is different now), and any result files named
 in request.md.
 
 **Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
@@ -16,6 +17,7 @@ association read as a mechanism; a peripheral application. Propose only question
 field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
 failure and it is tested against the strongest existing method at matched cost.
 
+`gap.md` in this folder defines gap, hypothesis and solution; it binds your candidates.
 Give 1-3 candidates, strongest first: the current gap, the hypothesis or model (for a model: the equation or
 algorithm, the principle it follows from, its assumptions), the prediction that differs from the strongest
 alternative, and the cheapest test that would decide it (for a `deliverable: math` component: the proof plan and the

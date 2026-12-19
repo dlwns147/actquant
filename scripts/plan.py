@@ -39,9 +39,9 @@ PLANS = Path("process/plans")
 KINDS = ("idea", "scout", "derivation", "note", "probe", "first_test", "prereg")
 FITS = {"idea": ("idea",), "probe": ("idea", "probe", "first_test", "prereg"), "derivation": ("derivation",), "scout": ("scout",)}
 INDEX = (("process/frontier.md", "process/findings.md", "process/observations.md", "process/theses.md",
-          "knowledge/claims.jsonl", "knowledge/graveyard.jsonl", "knowledge/outcomes.jsonl", "knowledge/derivations.jsonl"),
+          "knowledge/claims.jsonl", "knowledge/graveyard.jsonl", "knowledge/outcomes.jsonl", "knowledge/derivations.jsonl", "process/review/open.md"),
          ("process/readings/*/reading.md", "process/derivations/*/derivation.md", "process/derivations/*/review_*.md",
-          "process/notes/*/note.md", "process/grounding/*/grounding.md", "process/consults/*/answer.md",
+          "process/notes/*/note.md", "process/notes/*/codex/answer.md", "process/review/*/findings.md", "process/grounding/*/grounding.md", "process/consults/*/answer.md",
           "experiments/E-*/results/probes/p*.md", "experiments/E-*/report.md", "experiments/E-*/audit_*.md",
           "scouts/*/gate_*.md", "scouts/*/dispositions.md"))
 SHOWN = 120
@@ -54,6 +54,7 @@ THEORY_MAX = 3
 METHOD_SINCE = float(os.environ.get("KIT_METHOD_SINCE", 1797701400))       # 2026-12-20 02:30 KST
 CARD = Path("process/goal_card.md")
 CARD_LINES = ("Deliverable", "Final score", "Rivals", "Later", "Dropped")
+GOAL_SINCE = float(os.environ.get("KIT_GOAL_SINCE", 1797710400))           # 2026-12-20 05:00 KST: each step names the sentence of the goal it serves
 SETTLE = int(os.environ.get("KIT_SETTLE", 600))           # seconds the user's last words rest before a goal is planned again
 
 
@@ -163,7 +164,9 @@ def theory_stop(goal: str) -> list:
 
 STOP = ("the newest derivations of this goal ended without a design ({ids}): the plan's first step is a comparison that reaches "
         "the goal's final score (idea, first_test, prereg, or a probe that advances `test`; the missing strongest baselines count), not a scout, derivation or "
-        "note; a change of scope goes to the user in `ask:`")
+        "note; a change of scope goes to the user in `ask:`. When the user asked for this goal's theory or model now or first: `method_step: \"theory first: "
+        "user '<their words>'; route: <another account or model class> instead of <what each of these assumed, by id>; forecast: <what it predicts "
+        "that they did not>\"`, S1 that one derivation, the missing comparisons beside it")
 
 
 def stop_text(goal: str) -> str:
@@ -223,7 +226,68 @@ def said(w: str, days: int = 14) -> bool:
     return not marked and want in " ".join(words().read_text(errors="replace").split())
 
 
+def flat(s) -> str:
+    return " ".join(re.sub(r"[*_`\"'“”‘’]", "", str(s)).lower().split())
+
+
+def recorded(goal: str) -> str:
+    """The goal's own text: the charter, the user's words, the goal's card without what was dropped."""
+    return flat("\n".join([Path("CHARTER.md").read_text(errors="replace"), words().read_text(errors="replace"),
+                           re.sub(r"^- Dropped:.*?(?=^- |\Z)", "", card(goal), flags=re.M | re.S)]))
+
+
+def theory_first(p: dict, goal: str, who: str) -> bool:
+    """The user wants this goal's theory or model now or first: S1 may be a derivation. After a theory stop it takes another route, one derivation
+    a plan, so the route is judged before the next (user 12-20: the stop kept two projects from the modelling they were asked for)."""
+    w = " ".join(str(p.get("method_step", "")).split())
+    if not re.match(r"theory first\b", w):
+        return False
+    if p["steps"][0]["kind"] != "derivation":
+        die(f"{who}: 'method_step: theory first' goes with a derivation as S1")
+    q = re.search(r"user:?\s*[\"“'‘](.{4,}?)[\"”'’]\s*(?:;|$)", w)
+    own = [e for e in entries(words()) for m in [re.search(r"\[for:\s*([^;\]]+);", e)] if not m or {goal.lower(), "all"} & set(re.split(r"[,\s]+", m.group(1).strip().lower()))]
+    asked = flat("\n".join([Path("CHARTER.md").read_text(errors="replace"), *own]))             # never the card: its lines say what counts, not what comes first
+    if not q or len(flat(q.group(1))) < 4 or flat(q.group(1)) not in asked or not re.search(r"theor|model|deriv|math|pro[ov]|이론|모델|유도|수학|증명", q.group(1), re.I):
+        die(f"{who}: 'method_step: theory first: user \"<words>\"' quotes, as recorded in {words()} or CHARTER.md, the user asking for this goal's theory or model now or first")
+    ended = [re.match(r"[A-Za-z]+[-_]?\d+|.+", n).group(0) for n in theory_stop(goal)[:THEORY_MAX]]
+    route = re.search(r"\broute:\s*(.{20,}?)\s*;\s*forecast:\s*\S.{9,}", w)
+    if ended and (not route or [n for n in ended if not re.search(rf"(?<![\w-]){re.escape(n)}(?!\d)", route.group(1))]):
+        die(f"{who}: the last derivations gave no design: add 'route: <another account or model class> instead of <what each assumed: {', '.join(ended)}>; "
+            "forecast: <what it predicts that they did not>'")
+    if ended and p["caps"]["derivations"] != 1:
+        die(f"{who}: after derivations without a design a new route gets one derivation (caps.derivations: 1); its result decides the next")
+    return True
+
+
+def goal_lines(p: dict, goal: str, who: str) -> None:
+    """Each step quotes the sentence of the goal it serves, or names the step of this plan it makes possible; the evaluation stands on published practice."""
+    text, ids, up = recorded(goal), [s["id"] for s in p["steps"]], {}
+    for s in p["steps"]:
+        a, _, b = re.sub("→", "->", " ".join(str(s.get("goal_line", "")).split())).partition("->")
+        a = a.strip()
+        if len(b.strip()) < 10 or not (a in ids or (len(flat(a)) >= 8 and flat(a) in text)):
+            die(f"{who} {s['id']}: `goal_line: \"<words copied from CHARTER.md, the user's words or the goal's card, not its Dropped line> -> <what is closer when "
+                f"this step is done, and which decision that changes>\"`, or `S<k> -> <why S<k> needs it>`; not found there: '{a[:80]}'. A step that serves no sentence of the goal is no step")
+        up[s["id"]] = a if a in ids else ""
+    for i in ids:
+        seen, k = set(), i
+        while up[k]:
+            if k in seen:
+                die(f"{who} {i}: its goal_line leads round to itself, to no sentence of the goal")
+            seen.add(k); k = up[k]
+    m = " ".join(str(p.get("measures", "")).split())
+    if not re.search(r"\b(practice|confirmed):\s*\S.{9,}", m):
+        die(f"{who}: `measures` says 'practice: <what published work on this scores with, and what that misses>, <source>' (none found: say what was searched) "
+            "or 'confirmed: <the user's words>, <source>'")
+    ask = re.search(r"\bask:\s*(.*)", m)
+    bad = re.search(r"\b(?:[A-Z]{1,4}-\d{2,}|drv-\w+|S\d)\b", ask.group(1)) if ask else None
+    if bad:
+        die(f"{who}: the question to the user holds '{bad.group(0)}': ask in words a reader without the records understands, with what each answer changes")
+
+
 def first_ok(p: dict, goal: str, who: str) -> None:
+    if theory_first(p, goal, who):
+        return
     why = stop_text(goal) if p["steps"][0]["kind"] in ("scout", "derivation", "note") else ""
     if why:
         die(f"{who}: {why}")
@@ -231,6 +295,8 @@ def first_ok(p: dict, goal: str, who: str) -> None:
 
 def method_first(p: dict, goal: str, who: str) -> None:
     """The plan starts with the step that makes or scores a method of ours; measurements run beside it, never before it (user 12-20)."""
+    if theory_first(p, goal, who):
+        return
     w, s, m = " ".join(str(p.get("method_step", "")).split()), p["steps"][0], str(p.get("method", "none")).strip().lower()
     if re.match(r"not needed\b", w):
         q = re.search(r"[\"“'](.{4,})[\"”']", w)
@@ -419,6 +485,8 @@ def new(a) -> int:
     if strict:
         method_first(plan_of(draft, "your own plan"), a.goal, "your own plan")
         card_ok(a.goal)
+    if time.time() >= GOAL_SINCE:
+        goal_lines(plan_of(draft, "your own plan"), a.goal, "your own plan")
     prev = agreed(a.goal)
     w, last = words(), max([meta(d).get("made", 0) for d in PLANS.glob("*/") if meta(d).get("goal") == a.goal] or [0])
     wait = w.stat().st_mtime + SETTLE - time.time()
@@ -531,6 +599,8 @@ def agree(a) -> int:
         first_ok(p, m["goal"], f"the {take} plan")
     if a.by != "user" and m.get("made", 0) >= METHOD_SINCE:
         method_first(p, m["goal"], f"the {take} plan")
+    if a.by != "user" and m.get("made", 0) >= GOAL_SINCE:
+        goal_lines(p, m["goal"], f"the {take} plan")
     if a.by != "user" and str(p.get("undecided", "none")).strip().lower() not in ("none", "", "null"):
         die(f"the referee left it to the user: {p['undecided']}")
     if a.by == "codex" and (d / "referee").exists():
@@ -540,12 +610,15 @@ def agree(a) -> int:
     body = re.findall(r"```plan\s*\n.*?```", files[take].read_text(errors="replace"), re.S)[-1]
     by = f"user: \"{a.words.strip()}\" ({take} plan)" if a.by == "user" else f"{a.by} ({files[take]})"
     (d / "plan.md").write_text(f"# Plan {a.id}\nGoal: {m['goal']}\nAgreed: {by}\n\n{body}\n")
-    m.update(agreed=time.time(), by=a.by, take=take, ask=asks(d / "referee.md", d / "codex.md", files["pi"]))
+    m.update(agreed=time.time(), by=a.by, take=take, ask=asks(files[take]))
     (d / "meta.json").write_text(json.dumps(m))
     print(f"{a.id} in force for {m['goal']}: " + "; ".join(f"{s['id']} {s['kind']}: {s['does']}" for s in p["steps"]))
     if m["ask"]:
-        print("ASK THE USER in this turn, merged into one plain question (already answered: plan.py answered "
-              f"{a.id} \"<their words>\"):\n" + "\n".join(f"- {q}" for q in m["ask"]))
+        print("ASK THE USER in this turn, one question in plain Korean, no ids or project terms, with what each answer changes (already answered: "
+              f"plan.py answered {a.id} \"<their words>\"):\n" + "\n".join(f"- {q}" for q in m["ask"]))
+    left = [q for q in asks(d / "codex.md", files["pi"]) if q not in m["ask"]]
+    if left:
+        print("Not asked, the plan in force settles it by its `measures` / `settled` (say so if it does not):\n" + "\n".join(f"- {q}" for q in left))
     return 0
 
 
@@ -570,10 +643,14 @@ def answered(a) -> int:
 def valid(a) -> int:
     f = Path(a.file)
     p, m = plan_of(f, "the plan"), meta(f.parent)
+    if f.name == "plan.md" and m.get("by") == "user":                        # the user chose it: its form only
+        return 0
     if m.get("goal") and m.get("made", 0) >= THEORY_SINCE:
         first_ok(p, m["goal"], "the plan")
     if m.get("goal") and m.get("made", 0) >= METHOD_SINCE:
         method_first(p, m["goal"], "the plan")
+    if m.get("goal") and m.get("made", 0) >= GOAL_SINCE:
+        goal_lines(p, m["goal"], "the plan")
     if ideas_on(f.parent):
         no_scout(p, "the plan")
     return 0
@@ -655,7 +732,8 @@ def check(a) -> int:
         die(f"{pid} {sid} is a {step['kind']} step, not a {a.kind}" + (
             "; a probe runs on it only for what its derivation asks: 'Derivation: <id> A<k> | constant c | feasibility', "
             "with that derivation's derivation.md written under this step" if a.kind == "probe" and step["kind"] == "derivation" else ""))
-    if a.kind in ("scout", "derivation") and me.get("made", 0) >= THEORY_SINCE and me.get("by") != "user" and stop_text(me["goal"]):
+    if a.kind in ("scout", "derivation") and me.get("made", 0) >= THEORY_SINCE and me.get("by") != "user" and stop_text(me["goal"]) and not (
+            a.kind == "derivation" and sid == first and theory_first(p, me["goal"], pid)):
         die(stop_text(me["goal"]))
     u = uncovered(pid, me["agreed"])
     if u:

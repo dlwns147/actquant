@@ -34,19 +34,27 @@ fi
 wait $P1; r1=$?; wait $P2; r2=$?
 [ -z "$P3" ] || wait $P3 || true                     # optional low-frequency Gemini seat: cap/failure never stalls the cycle
 [ $r1 = 0 ] && [ $r2 = 0 ] || stop "the authors (claude $r1, codex $r2)"
-if [ ! -s "$D/select.md" ]; then
+if [ ! -s "$D/select.md" ]; then                     # the selectors take turns (user 12-20): sol, Sonnet, Gemini; one not reachable -> the next
   py pack "$I" select || stop "a remedies block (delete that author's answer to ask again)"
-  cxm "$A/pk_select" "$A/select.md" "$A/select.jsonl" || { rm -f "$D/select.md"; stop selection; }
+  rm -f "$D/select.jsonl" "$D/select.json" "$D/selector.json"; SEL=""; SKIP=""
+  for w in $(py selector "$I"); do
+    idea_sel "$A/pk_select" "$w" "$A/select.md" && { SEL=$w; break; }
+    SKIP="$SKIP$w rc $?; "; rm -f "$D/select.md" "$D/select.jsonl" "$D/select.json"
+  done
+  [ -n "$SEL" ] || stop "selection (every selector failed: $SKIP)"
+  py selector "$I" --used "$SEL" --skipped "$SKIP"
 fi
-for _try in 1 2; do                                  # a form the script refuses goes back to the same thread (up to 2 returns)
+SEL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["used"])' "$D/selector.json" 2>/dev/null || echo sol)
+R=$D/select.json; [ "$SEL" = sol ] && R=$D/select.jsonl
+for _try in 1 2; do                                  # a form the script refuses goes back to the same selector (up to 2 returns)
   why=$(py valid "$I" 2>&1) && break
-  mkdir -p "$D/pk_select/fix"; cp "$D/select.jsonl" "$D/select_${_try}.jsonl" || break
+  mkdir -p "$D/pk_select/fix"; cp "$R" "${R%.*}_${_try}.${R##*.}" || break
   printf '%s\n' "The script that reads your \`\`\`selection block refused it: $why" "Give your whole answer again with every listed issue corrected." > "$D/pk_select/fix/PROMPT.md"
-  cxmr "$A/pk_select" "$A/select.md" "$A/select.jsonl" "$A/select_${_try}.jsonl" fix/PROMPT.md || break
+  idea_sel "$A/pk_select" "$SEL" "$A/select.md" "$PWD/${R%.*}_${_try}.${R##*.}" fix/PROMPT.md || break
 done
 if ! py valid "$I" >/dev/null 2>&1; then
-  if [ -s "$D/select_before_appeal.md" ] && [ -s "$D/select_before_appeal.jsonl" ]; then
-    cp "$D/select_before_appeal.md" "$D/select.md"; cp "$D/select_before_appeal.jsonl" "$D/select.jsonl"
+  if [ -s "$D/select_before_appeal.md" ] && [ -s "$D/select_before_appeal.${R##*.}" ]; then
+    cp "$D/select_before_appeal.md" "$D/select.md"; cp "$D/select_before_appeal.${R##*.}" "$R"
     py trial "$I" >/dev/null 2>&1 || true
     stop "the appeal selection's form (restored pre-appeal selection)"
   fi

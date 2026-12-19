@@ -19,22 +19,25 @@ about 30,000 tokens in all is enough to start, more only for a fact your plan re
 - What does the goal's acceptance criterion still lack? A stand-in (a fitted relation, a proxy) is not the target.
 - What do theory, earlier results and published work already settle? A step never measures that. A published result
   under other assumptions is a prior, not a proof.
-- What failed before on this goal, and what is the strongest recorded evidence against your plan? Quote both with files.
+- What failed before on this goal, and what is the strongest recorded evidence against your plan? Start from `tried.md` (what failed, gave no design or was rejected by the user,
+  nearest to this goal first); quote both with files.
 - Is there a method of the project's own? Assume it existed: what would it decide differently from the closest existing
   method? None, or a review found it equal to one -> `method: none`, and the plan's job is to make one.
 - Has the strongest existing method been run faithfully in our setting? Name the file with its number. If not, it is an arm
   of the trial that tests ours, or a step beside it.
-- Does what the steps measure match the user's words? For an evaluation or a stand-in the project has not used before,
-  or one the user never confirmed, write in `measures` one plain question to the user that shows what it does and does
-  not capture (how a run starts, what ends it, what counts as success).
+- Does what the steps measure match the user's words? For an evaluation or a stand-in the user never confirmed, find it out first: what does published work on this
+  score with, and what does that miss? Write it with the source as `practice:` in `measures` (none found: what you searched) and choose. An `ask:` is for what is still
+  open after that: the user's words and published practice leave two readings that lead to different steps, or the direction itself. One question, in words a reader without the
+  records understands (no ids, no names of ours), with what each answer changes.
 - What did earlier forecasts of the same family of models do? After two misses that family no longer supports a choice.
 - A different direction that deserves the same effort, and why yours is better.
 
 **The method first.** With `method: none`, S1 is the step that makes a method: the `idea` step when `goal.md` says `Idea cycle: on`, else a `scout` or the
 `first_test` of a design in hand. With a method of ours, S1 is the smallest run that gives it the goal's final score (a cheap check that could kill it is that run's first
 stage). Measurements, baselines and proofs run beside S1 as later steps, never before it; do not ask for one more fact first: the authors and the trial find the missing ones.
-When `last_plan.md` had such a step that never ran, yours starts with it. Two ways out, on `method_step:`: `not needed: user '<their words>'` (the user wants no method of ours), or
-`stopped: <what showed that the deficit is not there or cannot be won>, <file>`, with the question where to go next in `ask:`. A missing literature gap alone stops nothing when
+When `last_plan.md` had such a step that never ran, yours starts with it. Three ways out, on `method_step:`: `not needed: user '<their words>'` (the user wants no method of ours), or
+`stopped: <what showed that the deficit is not there or cannot be won>, <file>`, with the question where to go next in `ask:`;
+or `theory first: user '<their words that ask for this goal's theory or model now or first>'`, with that derivation as S1 and the strongest existing method's missing comparisons beside it. A missing literature gap alone stops nothing when
 a measured deficit against the reference is large: name that deficit.
 
 **The ceiling.** A `probe`, `derivation` or `note` step says in `ceiling` what the goal's final score would gain at most if what it studies were corrected perfectly, with the file it
@@ -43,7 +46,13 @@ a setup, or a method of ours says `baseline:`, `setup:` or `trial:` instead.
 
 **Theory stop:** when `goal.md` has a `Theory stop:` line, the theory route has run dry for now: your first step is a
 comparison that reaches the goal's final score (with the idea cycle on: the `idea` step, the missing baselines beside it; else the strongest baselines not yet run count), and a change of scope you think
-is needed goes to the user in `ask:`, with what each answer leads to.
+is needed goes to the user in `ask:`, with what each answer leads to. Only when the user asked for this goal's theory or model now or first does the theory go on, by another
+route: `theory first: user '<words>'; route: <another account or model class> instead of <what each of the last three derivations assumed, by id>; forecast: <what it predicts that they
+did not>`, one derivation in the caps. The same account with one more term is the same route.
+
+**The goal's sentence.** Every step has a `goal_line`: words copied exactly from `CHARTER.md`, `user_words.md` or the goal's card (not its `Dropped` line), then `->` what is closer when the
+step is done and which decision that changes. A step that only makes another one possible names it: `S<k> -> <why S<k> needs it>`. Copying a sentence is not serving it: when the step could
+end either way and leave that sentence as far away as before, drop the step.
 
 **Idea cycle:** when `goal.md` says `Idea cycle: on`, a new method or a change of ours comes only from a step of kind `idea` (two models read the
 failures blind, each writes remedies, a referee picks two, and one trial scores them against the strongest existing method); its
@@ -80,12 +89,12 @@ goal: "the goal id from goal.md"
 question: "the one question this plan answers"
 theory: "the current account, or what is missing"
 method: "new: <what it decides differently> vs <closest existing method>; source: <file> | none"
-method_step: "S1 | not needed: user '<words>' | stopped: <why>, <file>"
+method_step: "S1 | not needed: user '<words>' | stopped: <why>, <file> | theory first: user '<words>'[; route: <new> instead of <old, by id>; forecast: <what differs>]"
 baseline: "the strongest one, with its number and file | not run yet: S<k> runs it"
-measures: "what the steps score vs the goal's final score; confirmed: <the user's words, source> | ask: <one plain question to the user>"
+measures: "what the steps score vs the goal's final score; confirmed: <the user's words, source> | practice: <what published work scores with, what it misses>, <source>[; ask: <one plain question, what each answer changes>]"
 prediction: "what theory predicts vs the rival | none: <missing fact>"
 steps:
-- {id: S1, kind: "idea | scout | derivation | note | probe | first_test | prereg", does: "what, concretely (a scout: its areas)", advances: "theory | design | prediction | test | revision", branches: ["<outcome> -> S2", "<outcome> -> replan", "not measured (<what could fail>): <repair or fallback> -> S1"], ceiling: "at most <gain on the final score>, <file> | measured here: <arm> | baseline: <method> | setup: <what> | trial: <method>; idea, scout, first_test, prereg: leave out", cost: "GPU-hours / calls"}
+- {id: S1, kind: "idea | scout | derivation | note | probe | first_test | prereg", does: "what, concretely (a scout: its areas)", advances: "theory | design | prediction | test | revision", goal_line: "<copied words> -> <what is closer, which decision it changes> | S<k> -> <why>", branches: ["<outcome> -> S2", "<outcome> -> replan", "not measured (<what could fail>): <repair or fallback> -> S1"], ceiling: "at most <gain on the final score>, <file> | measured here: <arm> | baseline: <method> | setup: <what> | trial: <method>; idea, scout, first_test, prereg: leave out", cost: "GPU-hours / calls"}
 caps: {scouts: 0, derivations: 1}
 running: "work in flight this plan stops or replaces, and why | none"
 failed_before: ["what, file"]

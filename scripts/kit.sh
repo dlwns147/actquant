@@ -76,7 +76,28 @@ CHANGES_SINCE=${CHANGES_SINCE:-"2026-12-19 05:30 +0900"}
 # needs `Review for: user "<words>" | claim <id> | decision <id>` in task.md (12-16..12-19: 28 of 28 had no supported design).
 PROOF_SINCE=${PROOF_SINCE:-"2026-12-20 02:00 +0900"}
 PLANPY="${PLANPY:-$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/plan.py}"
-framing_check() { python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" "$CHANGES_SINCE" "$PROOF_SINCE" <<'PYEOF'
+# pk_check <packet> [prompt file]: gives the packet prompts/gap.md when its PROMPT.md names it; refuses a search for gaps or topics, or a ranking of them, under a
+# prompt of the PI's own (12-20: four searches with own criteria reported "no gap" while the kit's definition lay unread).
+pk_check() { python3 - "$1" "$_KD/../prompts" "${2:-PROMPT.md}" <<'PYEOF'
+import re, shutil, subprocess, sys
+from pathlib import Path
+P, K = Path(sys.argv[1]), Path(sys.argv[2])
+f = P / sys.argv[3]
+t = f.read_text(errors="replace") if f.is_file() else ""
+if "gap.md" in t and (K / "gap.md").is_file() and not (P / "gap.md").exists():
+    shutil.copy(K / "gap.md", P / "gap.md")
+if "tried.md" in t and (Path("knowledge").is_dir() or Path("process").is_dir()):
+    if subprocess.run([sys.executable, str(K.parent / "scripts/tried.py"), str(P)]).returncode:
+        sys.exit(f"{P}: scripts/tried.py failed, and the prompt names tried.md: fix the record it stops at first")            # what failed or was rejected, nearest to this packet's subject
+own = not any(x.read_text(errors="replace").strip()[:1500] in t for x in K.glob("*.md")) and "The script that reads your" not in t[:200]
+m = re.search(r"\b(find|suggest|propose|list|choose|pick)\b[^.\n]{0,40}\b(research )?topics?\b|\b(is there|find|search for|give|return|up to|run the)\b[^.\n]{0,40}\bgaps?\b|\bnext (research )?topic\b|\b(deserves?|worth|spend)\b[^.\n]{0,30}"
+              r"\bweeks\b|\brank\b[^.\n]{0,40}\b(candidates|topics|gaps)\b|\bgaps?, strongest first", t, re.I)
+if own and m and not re.search(r"\battack|objection|write no gaps", t[:1500], re.I) and "derivations" not in P.resolve().parts:
+    sys.exit(f"{f}: a search for gaps / topics, or a ranking of them, under a prompt of your own ('{m.group(0)[:60]}') is refused: "
+             "`gap \"<topic>\" \"<the user's words>\"` runs it with the kit's definition, scouts and gates (PROCESS.md 'Step 1: Gap search')")
+PYEOF
+}
+framing_check() { pk_check "$1" || return 1; python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" "$CHANGES_SINCE" "$PROOF_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
@@ -160,7 +181,7 @@ for ln in open(sys.argv[1], errors="ignore"):
 sys.exit(1 if n > 1_500_000 else 0)
 PY
 }
-cxmr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
+cxmr() { pk_check "$1" "${5:-stage2/PROMPT.md}" || return 1; cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.2-sol -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 # dtidy / mtidy: tidy process/directives.md / process/memory.md in the background on Sonnet (user 12-15: housekeeping
@@ -185,8 +206,8 @@ mtidy() { _tidy memory process/memory.md --check-memory; }
 cls() { CL_MODEL=sonnet cl "$@"; }
 clsr() { CL_MODEL=sonnet clr "$@"; }
 # cxs: a light Codex call with live search (gpt-6.2-sol, low) for literature and frontier readers (user 12-12)
-cxs() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
-cxl() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxs() { pk_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxl() { pk_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 RO="--setting-sources user --max-budget-usd 5 --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format json"
 # cstamp <receipt> <start>: add the call's own times, model and folder to a Claude receipt (12-18: receipts had no time,
 # so cost.py windowed them by file mtime, which a copy or mass touch resets; $37-$120 a day were counted as untimed).
@@ -204,7 +225,9 @@ PY
 }
 # Gemini slot via Antigravity CLI (`agy`, since `@google/gemini-cli` consumer OAuth ended 2026-06-18).
 # On by default, without a daily cap (user 12-19: its own quota is the limit; a refused call is skipped). Optional in kit.json: {"gemini":
-# {"enabled": false, "model": "gemini-4-neon-medium", "daily_cap": N, "global_daily_cap": N, "round2": false, "roles": ["idea_author"]}}.
+# {"enabled": false, "models": {"idea_author": "gemini-4-carbon-medium", "idea_select": "gemini-4-neon-medium"}, "model": "<every role>", "daily_cap": N,
+# "global_daily_cap": N, "round2": false, "roles": ["idea_author", "idea_select", "scout"]}}. Defaults: idea authors carbon-medium (the top tier like
+# the other authors), every other role (selector, scout) neon-medium (user 12-20).
 # Returns exit 7 when disabled, capped, skipped on round2 or binary missing so callers fall back to Claude/Codex.
 gcap() { python3 - "${1:-idea_author}" "${2:-check}" "${3:-1}" "${4:-round1}" <<'PY'
 import datetime as dt, fcntl, json, os, re, sys
@@ -215,17 +238,19 @@ try:
     if not isinstance(cfg, dict) or not cfg.get("enabled", True):      # on by default (user 12-19)
         sys.exit(7)
     roles = cfg.get("roles")
-    if roles is not None and role not in roles:
+    if roles is not None and role not in roles:                         # e.g. ["idea_author", "idea_select"]: no Gemini scout (261220-0502)
         sys.exit(7)
     cap, gcap_all = int(cfg.get("daily_cap", 10**6)), int(cfg.get("global_daily_cap", 10**6))
-    model = str(cfg.get("model") or "gemini-4-neon-medium")
+    # an author is the top tier like the other two authors (astra, Opus); every other role the mid tier (user 12-20)
+    dflt = "gemini-4-carbon-medium" if role == "idea_author" else "gemini-4-neon-medium"
+    model = str((cfg.get("models") or {}).get(role) or cfg.get("model") or dflt)
     if rnd == "round2":
         r2 = cfg.get("round2", True)
         if not r2 or (isinstance(r2, str) and r2.strip().lower() in ("", "false", "0", "none")):
             sys.exit(7)
         if isinstance(r2, str):
             model = r2.strip()
-    model = model if model.startswith("gemini-") else "gemini-4-neon-medium"
+    model = model if model.startswith("gemini-") else dflt
     model = re.sub(r"-x?high$", "-medium", model)                       # the effort is the end of the model id; medium at most
 except (OSError, ValueError, TypeError):
     sys.exit(7)
@@ -290,14 +315,14 @@ cl() { framing_check "$1" || return 1; local s; s=$(date -u +%FT%T); slot; (cd "
   ${CL_ROOT:+--add-dir "$CL_ROOT"} \
   --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 # resume a finished read-only call with a new message (stage 2 of a scout): same folder, cache reused
-clr() { local s; s=$(date -u +%FT%T); sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
+clr() { pk_check "$1" "${5:-stage2/PROMPT.md}" || return 1; local s; s=$(date -u +%FT%T); sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
   FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." ${CL_ROOT:+--add-dir "$CL_ROOT"} --resume "$sid" --model "${CL_MODEL:-opus}" --effort medium \
   $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
-cxr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
+cxr() { pk_check "$1" "${5:-stage2/PROMPT.md}" || return 1; cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.3-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 # cxlr: resume a finished Codex call light (effort low, no search): re-checks that only need what changed
-cxlr() { cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"disabled\" \
+cxlr() { pk_check "$1" "${5:-recheck/PROMPT.md}" || return 1; cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"disabled\" \
   -m gpt-6.2-sol -c model_reasoning_effort=low -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-recheck/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 
@@ -324,23 +349,59 @@ KITSH="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/kit.sh"
 plan_referee() { local d=process/plans/$1; python3 "$PLANPY" referee "$1" || return 1
   planrun astra "$1/referee" "$PWD/$d/referee" "$PWD/$d/referee.md" "$PWD/$d/referee.jsonl"; echo "plan $1: referee (astra) writes $d/referee.md"; }
 
+# gap "<topic>" "<the user's words, verbatim>" | "<plan id> S<k>": a gap search, from the map of the best methods to the verdicts, all by script
+# (PROCESS.md "Step 1: Gap search"; scripts/gap_search.sh). It ends in scouts/<id>/result.md. gap_go <dir>: go on after a failure.
+gap() { local B; [ $# -ge 2 ] || { echo "gap \"<topic>\" \"<the user's words>\" | \"<plan id> S<k>\"" >&2; return 1; }
+  B=$(python3 scripts/gap.py new "$1" "$2") && gap_go "$B"; }
+gap_go() { track "gap/$(basename "$1")" "$1/gap.done" "$(KIT_NO_HOOK=1 spawn "$1/gap.out" "$1/gap.err" bash "$_KD/gap_search.sh" "$1")"
+  echo "gap search started: $1/result.md when it ends"; }
 # Idea cycle (PROCESS.md "Step 1: Idea cycle"; scripts/idea.py, scripts/idea_cycle.sh; the whole chain runs by itself):
 # idea <plan id> S<k>: evidence, two blind authors, selection, trial text. idea_go <id>: go on after a failure.
 # idea_again <id>: after a trial nothing won, one changed remedy per author, selected the same way; once.
 # idea_appeal <id> <facts.md>: one factual error with its evidence (no preference) back to the referee; before the trial, once.
 # idea_advance <id> <reading.md>: the novelty check of the winner that Result reading names, by the model that did not write it.
+# review_run <id>: the three blind reviewers of process/review/<id>/ (scripts/review.py starts it; PROCESS.md "Research review"), then the
+# merge. Codex astra medium (cx), Claude Opus medium (cl, reads the project root), Gemini Neon medium (gm, role review) when it has a seat.
+review_run() { local D=process/review/$1; [ -d "$D" ] || return 1; export CL_ROOT=$PWD
+  [ -d "$D/codex" ] && { cx "$PWD/$D/codex" "$PWD/$D/codex/answer.md" "$PWD/$D/codex/answer.jsonl" || echo "codex failed" >> "$D/run.log"; } &
+  [ -d "$D/claude" ] && { cl "$PWD/$D/claude" "$PWD/$D/claude/answer.md" "$PWD/$D/claude/answer.json" || echo "claude failed" >> "$D/run.log"; } &
+  [ -d "$D/gemini" ] && { gm "$PWD/$D/gemini" "$PWD/$D/gemini/answer.md" "$PWD/$D/gemini/answer.json" review || echo "gemini failed or capped" >> "$D/run.log"; } &
+  wait; python3 "$_KD/review.py" merge "$1"; }
+# note_discuss <note id>: Codex (astra medium, user 12-20) answers a template research note blind, from the records, after the PI wrote its own answer in
+# process/notes/<id>/pi.md (PROCESS.md "Research notes from the template session"); its answer: process/notes/<id>/codex/answer.md.
+note_discuss() { local N=process/notes/$1 C=process/notes/$1/codex; [ -s "$N/note.md" ] || { echo "note_discuss: no $N/note.md" >&2; return 1; }
+  [ -s "$N/pi.md" ] || { echo "note_discuss: first write your own answer to each point in $N/pi.md (Codex's comes blind)" >&2; return 1; }
+  [ ! -s "$C/answer.md" ] || { echo "note_discuss: $C/answer.md exists" >&2; return 1; }
+  mkdir -p "$C" && cp "$N/note.md" CHARTER.md "$C/" && cp prompts/note_discuss.md "$C/PROMPT.md" || return 1
+  python3 "$_KD/directives.py" all > "$C/directives.md" 2>/dev/null || echo "(none)" > "$C/directives.md"; pwd > "$C/root.txt"
+  cx "$PWD/$C" "$PWD/$C/answer.md" "$PWD/$C/answer.jsonl" & track "note/$1" "$PWD/$C/answer.md"; }
 idea() { local i; i=$(python3 "$_KD/idea.py" new "$1" "$2") || return 1; idea_go "$i"; }
 idea_again() { local i; i=$(python3 "$_KD/idea.py" again "$@") || return 1; idea_go "$i"; }
 idea_go() { local d=process/ideas/$1; rm -f "$d/cycle.done"
   track "idea/$1" "$d/cycle.done" "$(KIT_NO_HOOK=1 spawn "$d/cycle.err" "$d/cycle.err" bash "$_KD/idea_cycle.sh" "$1")"; echo "idea cycle $1 started: $d/cycle.done when it ends"; }
-idea_appeal() { local d=process/ideas/$1 A=$PWD/process/ideas/$1; [ -s "$2" ] && [ -s "$d/select.jsonl" ] || { echo "idea_appeal <id> <facts.md>, after a selection" >&2; return 1; }
+idea_appeal() { local d=process/ideas/$1 A=$PWD/process/ideas/$1 w x; w=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["used"])' "$d/selector.json" 2>/dev/null || echo sol)
+  x=json; [ "$w" = sol ] && x=jsonl                                # the appeal goes to the model that selected
+  [ -s "$2" ] && [ -s "$d/select.$x" ] || { echo "idea_appeal <id> <facts.md>, after a selection" >&2; return 1; }
   [ ! -e "$d/appeal.md" ] || { echo "one appeal per selection" >&2; return 1; }
   ! grep -lsq "^Basis: selection $d\$" experiments/*/calls/exec_p*.PROMPT.md || { echo "its trial has a brief already" >&2; return 1; }
   cp "$2" "$d/appeal.md"; mkdir -p "$d/pk_select/appeal"; cp "$2" "$d/pk_select/appeal/facts.md"; cp prompts/idea_appeal.md "$d/pk_select/appeal/PROMPT.md"
-  cp "$d/select.md" "$d/select_before_appeal.md"; mv "$d/select.jsonl" "$d/select_before_appeal.jsonl"; rm -f "$d/trial.md"
-  if cxmr "$A/pk_select" "$A/select.md" "$A/select.jsonl" "$A/select_before_appeal.jsonl" appeal/PROMPT.md; then idea_go "$1"
-  else cp "$d/select_before_appeal.md" "$d/select.md"; cp "$d/select_before_appeal.jsonl" "$d/select.jsonl"; python3 "$_KD/idea.py" trial "$1"
+  cp "$d/select.md" "$d/select_before_appeal.md"; mv "$d/select.$x" "$d/select_before_appeal.$x"; rm -f "$d/trial.md"
+  if idea_sel "$A/pk_select" "$w" "$A/select.md" "$A/select_before_appeal.$x" appeal/PROMPT.md; then idea_go "$1"
+  else cp "$d/select_before_appeal.md" "$d/select.md"; cp "$d/select_before_appeal.$x" "$d/select.$x"; python3 "$_KD/idea.py" trial "$1"
     echo "the appeal call failed: the selection stands" >&2; return 1; fi; }
+# idea_sel <pk_select> <sol|sonnet|gemini> <select.md> [<earlier record> <follow-up prompt, relative>]: one selection call (record select.jsonl for
+# sol, select.json otherwise). A follow-up resumes the selector's thread; Gemini cannot resume: a fresh call with the packet, its earlier answer and the follow-up.
+idea_sel() { local P=$1 w=$2 o=$3 prev=${4:-} f=${5:-} G x=json; [ "$w" = sol ] && x=jsonl
+  case $w in
+    sol) if [ -n "$prev" ]; then cxmr "$P" "$o" "${o%.md}.$x" "$prev" "$f"; else cxm "$P" "$o" "${o%.md}.$x"; fi ;;
+    sonnet) if [ -n "$prev" ]; then clsr "$P" "$o" "${o%.md}.$x" "$prev" "$f"; else cls "$P" "$o" "${o%.md}.$x"; fi ;;
+    gemini) if [ -z "$prev" ]; then gm "$P" "$o" "${o%.md}.$x" idea_select; return; fi
+      G=$P/again; rm -rf "$G"; mkdir -p "$G"; find "$P" -maxdepth 1 -type f -name '*.md' ! -name PROMPT.md -exec cp {} "$G"/ \;
+      [ "$(dirname "$f")" = . ] || cp "$P/$(dirname "$f")"/* "$G"/ 2>/dev/null; cp "$o" "$G/earlier_answer.md"
+      { cat "$P/PROMPT.md"; printf '\n# Follow-up to your earlier answer (earlier_answer.md)\n\n'; cat "$P/$f"; } > "$G/PROMPT.md"
+      gm "$G" "$o" "${o%.md}.$x" idea_select ;;
+    *) echo "idea_sel: no selector $w" >&2; return 2 ;;
+  esac; }
 idea_advance() { local d=$PWD/process/ideas/$1 w; w=$(python3 "$_KD/idea.py" pack "$1" advance "$2") || return 1
   if [ "$w" = codex ]; then cx "$d/pk_advance" "$d/advance.md" "$d/advance.jsonl"; else CL_ROOT=$PWD cl "$d/pk_advance" "$d/advance.md" "$d/advance.json"; fi; }
 

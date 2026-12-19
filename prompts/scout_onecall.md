@@ -4,9 +4,9 @@ Two other scouts work from inside the field, one from its literature, one from t
 (`literature.md`, `observations.md`). Your part is what they are unlikely to bring: **a mechanism, model or design that solves the same failure in another field** (control, coding, numerical analysis, storage, statistics, biology,
 operations, anything), or a premise of the problem that the goal does not need. Read-only, no code.
 
-- `rules1.md` and `rules2.md` are the other scouts' instructions. Their rules on what a gap is, the Proposal rule, the counterexample test, the method contest and the fields of the block bind you too. Their stages do not.
+- `rules1.md` and `rules2.md` are the other scouts' instructions. `gap.md` (what a gap, a hypothesis and a solution are), the Proposal rule, the counterexample test, the method contest and the fields of the block bind you too. Their stages do not.
 - Order: `CHARTER.md` (what is open, the limits, the cost), `directives.md`, `areas.md` (a gap outside these areas is discarded), `process/frontier.md`. Name the quantity the existing methods choose and the failure they share. Then look outside, and open the source you use.
-  Only then check `literature.md`, `observations.md` and, when present, `prior_dispositions.md` for the same idea under another name.
+  Only then check `literature.md`, `observations.md` and, when present, `prior_dispositions.md` for the same idea under another name, and `tried.md` (what failed, gave no design or was rejected by the user) for what it must do differently.
 - Derive what the borrowed mechanism becomes here, with its equation or algorithm, and work it through on one measured case of ours (`existing -> x, this -> y`). No case where it decides differently, or a term that cancels or is constant over the options compared -> drop it.
 - Do not overclaim: every number has a file or a link, or is marked `guess`. Name the closest published method by what it decides.
 

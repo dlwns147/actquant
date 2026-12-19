@@ -218,6 +218,11 @@ def new_only() -> int:
             lines.append(f"storage over 90 % at {Path.cwd()}")
     except OSError:
         pass
+    try:                                                  # the project's own research review (review.py): starts when due; wakes only for NOW
+        r = subprocess.run([sys.executable, str(HERE / "review.py"), "tick"], capture_output=True, text=True, timeout=120)
+        lines += [ln for ln in r.stdout.splitlines() if ln.startswith("REVIEW NOW")]
+    except (OSError, subprocess.TimeoutExpired):
+        pass
     news = unseen(lines, 12)
     print("\n".join(news[:12]) + (f"\n... {len(news) - 12} more: scripts/watch.py --lanes" if len(news) > 12 else ""), end="")
     return 0
@@ -263,6 +268,8 @@ def main() -> int:
         print("\n".join(ug[:MAXL]))
     print("=== Codex in the choices, last 24 h (PROCESS.md 'Result reading', 'Joint plan') ===")
     print(consult())
+    run("research review (review.py tick, owed; PROCESS.md 'Research review')", ["bash", "-c",
+        f"'{py}' '{HERE / 'review.py'}' tick; '{py}' '{HERE / 'review.py'}' owed"], 150)
     run("plans (plan.py show)", [py, str(HERE / "plan.py"), "show"], 60)
     if Path("process/ideas").is_dir():
         run("idea cycles (idea.py show)", [py, str(HERE / "idea.py"), "show"], 60)

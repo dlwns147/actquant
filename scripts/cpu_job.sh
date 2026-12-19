@@ -5,8 +5,13 @@
 #   - CPU partitions: -p <cpu partitions> -q <no-GPU QOS>
 #   - CPU fallback: -p <GPU partitions with idle cards, the weakest first> -q <QOS> --gres=gpu:1
 # The wait is Slurm's own forecast at submission; with a dependency (-d) that of a job without it. CPU_WAIT_S: the limit in seconds.
-set -u; [ $# -ge 3 ] || { sed -n '2,7p' "$0" >&2; exit 2; }
-H=$(cd "$(dirname "$0")" && pwd); n=$1 log=$2 cmd=$3; shift 3; O=(-c 4 --mem 16G -t 30 "$@")
+# Never left pending (user 12-20): still pending after CPU_WATCH_S (default 900; 0 = off) for a reason other than a dependency -> cancelled and
+# sent to the GPU fallback, and when that pends too, run here on the login node under a CPU limit (nice 19, 4 cores); the log says so.
+set -u; [ $# -ge 3 ] || { sed -n '2,9p' "$0" >&2; exit 2; }
+H=$(cd "$(dirname "$0")" && pwd); n=$1 log=$2 cmd=$3; shift 3; X=("$@"); O=(-c 4 --mem 16G -t 30 "$@")
+if [ "${CPU_STAGE:-}" = local ]; then echo "cpu_job: $n ran on $(hostname -s) under nice 19 / 4 cores (Slurm kept it pending)" >> "$log"
+  k=$(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:4])))')   # 4 of the cores this process may use
+  cd "${CPU_DIR:-.}" && exec nice -n 19 taskset -c "$k" bash -c "$cmd" >> "$log" 2>&1; fi
 read -ra C <<< "${CPU_PART:-$(python3 "$H/sites.py" get 'CPU partitions' 2>/dev/null | tr -d '`')}"
 read -ra G <<< "${CPU_FALL:-$(python3 "$H/sites.py" get 'CPU fallback' 2>/dev/null | tr -d '`')}"
 [ ${#C[@]} -gt 0 ] || { echo "cpu_job: no '- CPU partitions:' line for this machine in process/sites.md" >&2; exit 2; }
@@ -18,7 +23,14 @@ soonest() { local a=("$@") i=0 k p at t=() ; for k in "${!a[@]}"; do [ "${a[$k]}
     [ -n "$at" ] && t+=("$(( $(date -d "$at" +%s) - $(date +%s) )) $p"); done
   [ ${#t[@]} -gt 0 ] || { W=99999999 L=("$@"); return; }
   mapfile -t t < <(printf '%s\n' "${t[@]}" | sort -n); W=${t[0]%% *}; a[$i]=$(printf '%s\n' "${t[@]}" | cut -d' ' -f2 | paste -sd,); L=("${a[@]}"); }
-soonest "${C[@]}"; w=$W P=("${L[@]}")
-if [ "$w" -gt "${CPU_WAIT_S:-600}" ] && [ ${#G[@]} -gt 0 ]; then soonest "${G[@]}"
-  [ "$W" -lt "$w" ] && { P=("${L[@]}"); echo "cpu_job: the CPU partitions would wait $((w / 60)) min: a GPU node instead" >&2; }; fi
-sbatch --parsable "${P[@]}" "${O[@]}" -J "$n" -o "$log" --wrap "$cmd"
+gpu=0
+if [ "${CPU_STAGE:-}" = gpu ]; then soonest "${G[@]}"; P=("${L[@]}"); gpu=1
+else soonest "${C[@]}"; w=$W P=("${L[@]}")
+  if [ "$w" -gt "${CPU_WAIT_S:-600}" ] && [ ${#G[@]} -gt 0 ]; then soonest "${G[@]}"
+    [ "$W" -lt "$w" ] && { P=("${L[@]}"); gpu=1; echo "cpu_job: the CPU partitions would wait $((w / 60)) min: a GPU node instead" >&2; }; fi; fi
+j=$(sbatch --parsable "${P[@]}" "${O[@]}" -J "$n" -o "$log" --wrap "$cmd") || exit 1; echo "$j"
+WS=${CPU_WATCH_S:-900}; [ "$WS" -gt 0 ] || exit 0
+next=local; [ $gpu = 0 ] && [ ${#G[@]} -gt 0 ] && next=gpu
+setsid nohup bash -c 'sleep "$1"; s=$(squeue -h -j "$2" -o "%T %r" 2>/dev/null); case $s in PENDING*Dependency*|"") exit 0;; PENDING*) ;; *) exit 0;; esac
+  scancel "$2"; echo "cpu_job: job $2 still pending after $1 s ($s): cancelled, next: $3" >> "$4"; shift 2; st=$1; shift 2
+  CPU_STAGE=$st CPU_DIR=$PWD exec bash "$@"' _ "$WS" "$j" "$next" "$log" "$0" "$n" "$log" "$cmd" "${X[@]}" > /dev/null 2>&1 < /dev/null &

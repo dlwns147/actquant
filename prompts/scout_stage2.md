@@ -15,6 +15,9 @@ displaced by a lead because it came from the PI.
 last batches on the same areas: each candidate, both gates' verdicts and why it died. Do not propose one of them again
 in other words; a gap that revisits one names it and the measured fact that changed since.
 
+**Tried before.** `tried.md` holds what failed, gave no design or was rejected by the user, nearest to this subject first: a candidate that repeats a line names it and what is
+different now; one the user rejected is left out. A closed design does not close its question.
+
 **Separation.** Each surviving candidate names the nearest existing account or action (a paper, an earlier
 disposition, the incumbent), what its answer would change that the nearest one does not, and the cheapest eligible check
 that separates the two. A candidate with no such check is not developed further.
@@ -39,8 +42,7 @@ which the methods disagree; a predictor names the held-out decision that changes
 sources identify a retired or parked family, name what is new since that verdict (observation, paper, intervention).
 
 **Develop, do not only find.** A gap that is an observation, a disagreement or an absence is not done: give it a
-mechanism with its own prediction and, where the charter allows methods, the method that follows from it (what it
-changes, why that beats the strongest existing method at matched cost). Sketch up to two genuinely different
+hypothesis and, where the charter allows methods, a solution, both as `gap.md` defines them. Sketch up to two genuinely different
 mechanisms or interventions and keep the stronger. Develop your ranked approaches in turn until one survives:
 when one fails, record why under `leads:` and develop the next; return `gaps: []` only after every distinct
 first-pass approach and the independent alternative have failed; if one specific feasibility fact is missing from an otherwise decisive design, name that fact, its
@@ -84,6 +86,7 @@ gaps:
   source_type: "bridge (our observation x a paper's account) | lit-lit (papers disagree) | lit-open (a limitation a paper states; not relied on fully) | obs-only"
   source: "each source: id + passage / observation line, and what removing it would change"
   first_pass: "the stage-1 entry this came from and what the second source changed | new in stage 2 | lead L<n>"
+  deliverable: "math for a component the charter marks `deliverable: math`, else empty"
   thesis: "an existing direction it serves, or new: the field-level question it opens"
   hypothesis: "the mechanism and its quantitative prediction; for a build goal the equation or algorithm, its derivation or principle, assumptions and the prediction that differs from the incumbent"
   rival: "the strongest matched-cost published or simplest account, its different prediction on the same units and endpoint, and one outcome possible under it that your WIN excludes (for a method: the strongest eligible alternative at matched cost and the outcome that selects it)"

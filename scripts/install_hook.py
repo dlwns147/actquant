@@ -28,6 +28,7 @@ from pathlib import Path
 
 HOOK = Path(__file__).resolve().parent.parent / "hooks" / "kit-hook.sh"
 GUARD = HOOK.with_name("launch-guard.py")
+GUARDED = "Bash|Write|Edit|MultiEdit|NotebookEdit"
 MARK = "# rloop: reuse one ssh connection per server (scripts/install_hook.py)"
 # git hosts are left out: a hung GitHub master stalled every git fetch/push on the machine (12-13).
 OLD_BLOCK = f"\n{MARK}\nHost *\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
@@ -120,14 +121,14 @@ def guard(path: Path, undo=False) -> None:
         s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
         pre = s.setdefault("hooks", {}).setdefault("PreToolUse", [])
         cmd = f"python3 {GUARD}"
-        has = any(h.get("command") == cmd for g in pre for h in g.get("hooks", []))
+        has = any(h.get("command") == cmd and (undo or g.get("matcher") == GUARDED) for g in pre for h in g.get("hooks", []))
         if has != undo:
             return
         for g in pre:
             g["hooks"] = [h for h in g.get("hooks", []) if "launch-guard.py" not in h.get("command", "")]
         pre[:] = [g for g in pre if g.get("hooks")]
         if not undo:
-            pre.append({"matcher": "Bash", "hooks": [{"type": "command", "command": cmd, "timeout": 20}]})
+            pre.append({"matcher": GUARDED, "hooks": [{"type": "command", "command": cmd, "timeout": 20}]})
         if not pre:
             del s["hooks"]["PreToolUse"]
         t = path.with_name(path.name + ".rloop_tmp")

@@ -22,6 +22,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Idle Slurm lanes 04:2x: kept idle on purpose until the E-0169/E-0170 readings and the replan: no gated, plan-named work exists for them (no filler); waits run with --ok "idle shared" and --ok "storage quota".
 - Running now 05:0x: user G-99 deferred long-input tasks: E-0169 RULER lines skipped, E-0170 RULER runs stopped; E-0170 MATH/ZebraLogic all 12 lines done (reading can start once E-0169 DB7 rows exist); E-0169 now on all 8 gs15 GPUs, 30 MATH/ZebraLogic lines, eta ~06:45; RULER guards read as not measured.
 - Next E-0170 finalize: all runs ended 05:11; its primary contrast (quad - DB7) needs E-0169's DB7 MATH/ZebraLogic rows (eta ~06:45) -> run the locked analysis and the Codex reading for E-0169 and E-0170 together then.
+- Kit: updated def8f84 -> 3535a09 at the user's request (06:2x): research review by three blind reviewers, gap search command, plan goal_line; kit_todo item (running gap search on own prompts) does not apply: none running.
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.

@@ -17,14 +17,15 @@
 # spent (scripts/plan.py check; not for CODEX_ONLY).
 # It stops (exit 7, not for CODEX_ONLY) when the last batch has candidates but no dispositions.md (apply it first), or
 # ended under 3 h ago and $B/areas.md has no `- Why now:` line (12-18: eight small batches in one day, ~1 adoption each).
+# GAP_SEARCH=1 (scripts/gap_search.sh): the search's own $B/frontier.md is the one checked, and the request replaces the pacing.
 set -u
 B=${1:?batch dir}; A=${2:?areas}
 cd "$(dirname "$0")/.." 2>/dev/null && [ -f scripts/kit.sh ] || { echo "run from a project with scripts/kit.sh" >&2; exit 2; }
 source scripts/kit.sh
 mkdir -p "$B"
-track "batch/$(basename "$B")" "$B/batch.done" $$
-f=$(python3 scripts/frontier_check.py 2>&1) || { echo "STOP (frontier first): $f" | tee "$B/batch.done"; exit 4; }
-if [ -z "${CODEX_ONLY:-}" ]; then                 # pacing: one larger batch, not many small ones (PROCESS "When to run")
+[ -n "${GAP_SEARCH:-}" ] || track "batch/$(basename "$B")" "$B/batch.done" $$     # inside gap_search.sh: one wake, at its end
+f=$(python3 scripts/frontier_check.py ${GAP_SEARCH:+--file "$B/frontier.md"} 2>&1) || { echo "STOP (frontier first): $f" | tee "$B/batch.done"; exit 4; }
+if [ -z "${CODEX_ONLY:-}${GAP_SEARCH:-}" ]; then   # pacing: one larger batch, not many small ones (PROCESS "When to run")
   prev=$(ls -dt scouts/*/batch.done 2>/dev/null | grep -v "^$B/" | head -1); pb=${prev%/batch.done}
   if [ -n "$prev" ] && [ -s "$pb/candidates.md" ] && [ ! -s "$pb/dispositions.md" ]; then
     echo "STOP (pacing): $pb has candidates and no dispositions.md: apply its gates first" | tee "$B/batch.done"; exit 7; fi
@@ -58,8 +59,10 @@ if [ ! -s "$B/observations.md" ]; then
   cp process/observations.md "$B/observations.md"
   echo "WARN: observations.md copied unordered (the PI did not prepare $B/observations.md)" >> "$B/roles.txt"
 fi
-python3 scripts/packet.py "$B/pk_$L" CHARTER.md process/frontier.md >/dev/null && cp "$B/literature.md" "$B/pk_$L/"
-python3 scripts/packet.py "$B/pk_$O" CHARTER.md process/frontier.md "$B/observations.md" >/dev/null
+F0=process/frontier.md; [ -n "${GAP_SEARCH:-}" ] && F0=                # a gap search brings its own map
+python3 scripts/packet.py "$B/pk_$L" CHARTER.md $F0 >/dev/null && cp "$B/literature.md" "$B/pk_$L/"
+python3 scripts/packet.py "$B/pk_$O" CHARTER.md $F0 "$B/observations.md" >/dev/null
+mkdir -p "$B/pk_$L/process" "$B/pk_$O/process"
 for m in $L $O; do python3 scripts/directives.py scout > "$B/pk_$m/directives.md"; done   # the user's rules, whole entries
 # a goal-scoped batch: the PI's $B/frontier.md (that goal's rows, rivals, disagreements) replaces the full frontier
 [ -s "$B/frontier.md" ] && for m in $L $O; do cp "$B/frontier.md" "$B/pk_$m/process/frontier.md"; done
@@ -82,13 +85,13 @@ else
     stage2 claude "$(other claude)" && clr "$PWD/$B/pk_claude" "$PWD/$B/claude.md" "$PWD/$B/claude.json" "$PWD/$B/claude_1.json" ) & P2=$!
 fi
 # Gemini: a third scout from outside the field, one call with both sources (user 12-19); off, not installed, out of quota or failed: the batch goes on
-P3=; if [ -z "${CODEX_ONLY:-}" ] && [ -s prompts/scout_onecall.md ] && gcap idea_author check >/dev/null 2>&1; then G=$B/pk_gemini
-  python3 scripts/packet.py "$G" CHARTER.md process/frontier.md >/dev/null && cp "$B/literature.md" "$B/observations.md" "$G/"
+P3=; if [ -z "${CODEX_ONLY:-}" ] && [ -s prompts/scout_onecall.md ] && gcap scout check >/dev/null 2>&1; then G=$B/pk_gemini
+  python3 scripts/packet.py "$G" CHARTER.md $F0 >/dev/null && mkdir -p "$G/process" && cp "$B/literature.md" "$B/observations.md" "$G/"
   [ -s "$B/frontier.md" ] && cp "$B/frontier.md" "$G/process/frontier.md"; [ -s "$B/areas.md" ] && cp "$B/areas.md" "$G/"
   python3 scripts/directives.py scout > "$G/directives.md"; cp prompts/scout.md "$G/rules1.md"; cp prompts/scout_stage2.md "$G/rules2.md"
   for d in $PRIOR; do echo "## $(basename "$(dirname "$d")")"; cat "$d"; echo; done > "$G/prior_dispositions.md"; [ -s "$G/prior_dispositions.md" ] || rm -f "$G/prior_dispositions.md"
   { cat prompts/scout_onecall.md; echo; echo "Your areas: $A"; } > "$G/PROMPT.md"
-  ( gm "$PWD/$G" "$PWD/$B/gemini.md" "$PWD/$B/gemini.json" idea_author 2> "$B/gemini.err" &&
+  ( gm "$PWD/$G" "$PWD/$B/gemini.md" "$PWD/$B/gemini.json" scout 2> "$B/gemini.err" &&
       python3 -c 'import sys; sys.path.insert(0, "scripts"); import candidates as c; sys.exit(0 if isinstance(c.block(open(sys.argv[1]).read(), "gaps"), dict) else 1)' "$B/gemini.md" 2>> "$B/gemini.err" ||
       { [ -s "$B/gemini.md" ] && mv "$B/gemini.md" "$B/gemini.refused.md"; false; } ) & P3=$!
 fi

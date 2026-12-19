@@ -30,7 +30,7 @@ You judged this candidate earlier in this conversation, or, if it is new to you,
 On a value split between the gates, the gate that rates it incremental or superficial answers the other gate's named
 field decision and its evidence directly (quote both), testing the cited deciding result against this candidate's
 population, comparator, cost and outcome: a shown duplicate, or a decision neither outcome changes, retires it
-(`repair: settled`); if you cannot show either, rate it moderate (value cleared); unresolved stays PARK on the fact
+(`repair: settled (answered)`); if you cannot show either, rate it moderate (value cleared); unresolved stays PARK on the fact
 that would decide. Design objections keep their own verdict.
 Answer every objection in `objections.md` when it is there, not only yours. Be as strict as on a new candidate: judging it again in this conversation is no reason to pass it. End with the gate
 block in the same format as before, one row for this candidate, then a ```searches block for papers not yet filed.

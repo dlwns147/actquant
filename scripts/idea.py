@@ -9,6 +9,8 @@ scripts/idea_cycle.sh calls new / pack / trial.
   idea.py pack <id> evidence|check|author|invent|select | advance <reading.md>
   idea.py remedies <id> claude|codex    exit 1 and the reason when that author's remedies have a wrong form
   idea.py valid <id>                    exit 1 and the reason when the referee's selection breaks a rule
+  idea.py selector <id> [--used M --skipped "M why; ..."]   the selectors in turn (sol, sonnet, gemini by the cycle's turn); with
+                                        --used, record who selected in selector.json
   idea.py trial <id>                    trial.md, the fixed part of the brief
   idea.py brief <id> <exec_pN.PROMPT.md> [operations.md]   the brief: trial.md, your operations, the executor prompt
   idea.py check <brief | prereg.md>     exit 1 and the reason when the run may not start
@@ -33,6 +35,10 @@ from candidates import block, fields  # noqa: E402
 
 IDEAS = Path("process/ideas")
 WHY_OUT = ("unchanged", "repeat", "infeasible")
+WHY_NUM = ("below_incumbent", "under_ceiling", "unresolvable")     # numeric reasons (user 12-20): a cited file:line each
+SELECTORS = ("sol", "sonnet", "gemini")                              # the selection rotates by the cycle's turn (user 12-20)
+REC = {"sol": "jsonl", "sonnet": "json", "gemini": "json"}
+CITE = re.compile(r"([\w./-]+\.(?:md|json|jsonl|csv|txt|py|yaml)):(\d+)")
 NEED = ("cause", "changed_choice", "incumbent_choice", "example", "predicted", "rival_predicts", "falsifier", "nearest_method",
         "control", "cost")
 TRIAL = ("question", "metric", "margin", "incumbent", "arms", "controls", "units", "reserved", "precision", "budget", "stop_if",
@@ -276,6 +282,47 @@ def remedies_by_id(d: Path) -> list:
     return [(f"{s}{n}", r) for s in sorted(who) for n, r in enumerate(remedies(d / f"{who[s]}.md"), 1)]
 
 
+def cite_error(d: Path, ev: str) -> str:
+    """Empty when the evidence cites a file:line that exists (in the cycle's folder or under the project root) and holds a number."""
+    got = CITE.findall(ev)
+    if not got:
+        return "cite the record it rests on as file:line"
+    for name, line in got:
+        f = next((x for x in (d / name, d / "pk_select" / name, Path(name)) if x.is_file()), None)
+        if f is None:
+            return f"{name} is not in the packet or the project"
+        n = len(f.read_text(errors="replace").splitlines())
+        if not 1 <= int(line) <= n:
+            return f"{name}:{line}: the file has {n} lines"
+    return "" if re.search(r"\d", CITE.sub("", ev)) else "give the numbers it compares"
+
+
+def selectors(d: Path) -> list:
+    """The selectors in turn, first the one due by the cycle's turn (angles.json; a second round keeps the first's)."""
+    f, first = d / "angles.json", IDEAS / d.name.removesuffix("-2") / "angles.json"
+    n = next((json.loads(x.read_text())["turn"] for x in (f, first) if x.is_file()), 0)
+    return [SELECTORS[(n + k) % 3] for k in range(3)]
+
+
+def selector(i: str, used: str = "", skipped: str = "") -> int:
+    d = cycle(i)
+    order = selectors(d)
+    if not used:
+        print(" ".join(order))
+        return 0
+    if used not in SELECTORS:
+        die(f"--used {used}: one of {', '.join(SELECTORS)}")
+    (d / "selector.json").write_text(json.dumps({"due": order[0], "used": used, "skipped": skipped.strip()}) + "\n")
+    return 0
+
+
+def selected_by(d: Path) -> str:
+    try:
+        return json.loads((d / "selector.json").read_text())["used"]
+    except (OSError, ValueError, KeyError):
+        return "sol"                                                  # before 12-20 sol selected every cycle
+
+
 def selection(d: Path) -> dict:
     """The referee's selection, checked against the rules it was given; exits with every form error at once."""
     f = d / "select.md"
@@ -284,12 +331,18 @@ def selection(d: Path) -> dict:
         die(f"{f} has no ```selection block")
     ids = [i for i, _ in remedies_by_id(d)]
     slots = max(2, len(json.loads((d / "authors.json").read_text())))
-    out, errs = {}, []
+    out, errs, new = {}, [], (d / "selector.json").is_file()            # a cycle selected by the rotation (user 12-20)
+    why_ok = WHY_OUT + (WHY_NUM if new else ())
     for x in p.get("excluded") or []:
-        if not isinstance(x, dict) or x.get("id") not in ids or x.get("reason") not in WHY_OUT or len(flat(x.get("evidence", ""))) < 10:
-            errs.append(f"excluded: each needs an id, a reason ({' | '.join(WHY_OUT)}) and its evidence: {x}")
-        else:
-            out[x["id"]] = x["reason"]
+        if not isinstance(x, dict) or x.get("id") not in ids or x.get("reason") not in why_ok or len(flat(x.get("evidence", ""))) < 10:
+            errs.append(f"excluded: each needs an id, a reason ({' | '.join(why_ok)}) and its evidence: {x}")
+            continue
+        if x["reason"] in WHY_NUM:
+            bad = cite_error(d, flat(x["evidence"]))
+            if bad:
+                errs.append(f"excluded {x['id']} ({x['reason']}): {bad}")
+                continue
+        out[x["id"]] = x["reason"]
     same = p.get("same") or []
     same_ok = isinstance(same, list) and all(isinstance(g, list) and all(isinstance(x, str) for x in g) and set(g) <= set(ids) for g in same)
     if not same_ok:
@@ -306,17 +359,14 @@ def selection(d: Path) -> dict:
         if any(len(set(g) & set(ch)) > 1 for g in same):
             errs.append("chosen holds the same intervention twice")
         can = [i for i in left if i not in ch and not any(i in g and set(g) & set(ch) for g in same)]  # what else could take a slot
-        if left and len(ch) < 2 and can:
+        why = {x.get("id") for x in p.get("left_out") or [] if isinstance(x, dict) and len(flat(x.get("arithmetic", ""))) >= 10}
+        if new:                                                     # no arm per author; every remedy accounted for
+            if len(ch) < slots and [i for i in can if i not in why]:
+                errs.append(f"a slot is empty while {', '.join(i for i in can if i not in why)} is left (choose it, exclude it for a listed reason, or left_out with the budget's arithmetic)")
+            elif [i for i in can if i not in why]:
+                errs.append(f"left_out: [{{id, arithmetic}}] for {', '.join(i for i in can if i not in why)} (every slot is taken: say so)")
+        elif left and len(ch) < 2 and can:
             errs.append(f"a slot is empty while {', '.join(can)} is left")
-        why = {x.get("id") for x in p.get("left_out") or [] if isinstance(x, dict) and x.get("arithmetic")}
-        no = sorted({i[0] for i in can} - {i[0] for i in ch})         # an author with a remedy left has its own arm
-        if slots > 2 and len({i[0] for i in ch}) >= 2:
-            no = [a for a in no if not any(i in why for i in can if i[0] == a)]
-        if slots > 2 and len({i[0] for i in left}) > 1 and len({i[0] for i in ch}) < len(ch):
-            errs.append("with three authors nobody gets two arms while another author has a remedy")
-        if ch and no:
-            errs.append(f"one remedy of each author: none of {', '.join(no)} while one is left"
-                        + (" (or left_out: [{id, arithmetic}] when the budget cannot carry a third)" if slots > 2 else ""))
     t = p.get("trial")
     if ch:
         miss = [k for k in TRIAL if not (isinstance(t, dict) and t.get(k))]
@@ -409,7 +459,7 @@ def verify(d: Path) -> str:
     if len(set(vals)) != len(vals) or not ({"claude", "codex"} <= set(vals) <= {"claude", "codex", "gemini"}):
         return f"{d}: authors.json values must be unique claude, codex (and optional gemini)"
     rec_ext = {"claude": "json", "codex": "jsonl", "gemini": "json"}
-    need = [(m, rec_ext[m]) for m in sorted(set(vals))] + [("select", "jsonl")]
+    need = [(m, rec_ext[m]) for m in sorted(set(vals))] + [("select", REC.get(selected_by(d), "jsonl"))]
     for n, rec in need:
         if not (d / f"{n}.md").is_file() or flat(said_by_call(d / f"{n}.{rec}")) != flat((d / f"{n}.md").read_text(errors="replace")):
             return f"{d}/{n}.md is not what that call answered ({n}.{rec})"
@@ -427,7 +477,9 @@ def verify(d: Path) -> str:
 
 def trial(i: str) -> int:
     d = cycle(i)
-    if selection(d).get("chosen"):
+    if not selection(d).get("chosen"):
+        (d / "trial.md").unlink(missing_ok=True)                     # nothing chosen: no trial of an earlier answer stays
+    else:
         (d / "trial.md").write_text(trial_text(d))
         why = verify(d)
         if why:
@@ -524,7 +576,7 @@ def show() -> int:
             print(f"IDEA {d.name}: no selection yet: " + ((d / "cycle.done").read_text().strip() if (d / "cycle.done").is_file() else "running or stopped"))
             continue
         why, runs = verify(d), trial_runs(d)
-        out = why or "selected " + ", ".join(selection(d)["chosen"])
+        out = why or f"selected by {selected_by(d)}: " + (", ".join(selection(d)["chosen"]) or "none")
         if not why:
             out += "; trial " + ", ".join(f"{b.parent.parent.name}/{b.name.split('.')[0]}" for b, _ in runs) if runs else "; TRIAL NOT STARTED"
             if any(r.is_file() for _, r in runs) and not d.name.endswith("-2") and not (d / "winner.md").is_file() and not (IDEAS / f"{d.name}-2").exists():
@@ -545,6 +597,9 @@ def main(a) -> int:
     if c == "valid" and len(r) == 1:
         selection(cycle(r[0]))
         return 0
+    if c == "selector" and len(r) in (1, 3, 5):
+        o = dict(zip(r[1::2], r[2::2]))
+        return selector(r[0], o.get("--used", ""), o.get("--skipped", ""))
     if c == "remedies" and len(r) == 2:
         remedies(cycle(r[0]) / f"{r[1]}.md")
         return 0

@@ -2,7 +2,7 @@
 
 Read `angle.md` first: every author works on a different thing, blind to the others; your causes and remedies stay inside yours. No code runs; read-only. Files: `evidence.md`
 (deficit, raw cases, failed attempts, papers), `goal.md` (the goal and the root folder), `CHARTER.md`, `goal_card.md` (what must come out, the final score, what counts only later, what was dropped), `user_words.md`,
-`directives.md`, `index.md`. Open the raw cases and the records they come from yourself, under the root folder; the sheet
+`directives.md`, `index.md`, `tried.md` (what failed, gave no design or was rejected by the user: a remedy that repeats a line names it and what is different now; one under `Not run` was never tested and may come again, answering the number that removed it). Open the raw cases and the records they come from yourself, under the root folder; the sheet
 can be wrong. Never open `RESEARCH.md`, `decisions.jsonl`, `process/memory.md`, `process/findings.md` or the plans'
 `*.pi.md` / `*.draft.md`. With `before.md` and `result.md` here, a first trial ran: start from what its scores contradict
 and write **exactly one** changed remedy (or `remedies: []` when no change is justified).

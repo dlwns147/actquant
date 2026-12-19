@@ -121,7 +121,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
   thread resumes it (`cxmr`, the new question as `new_<n>/PROMPT.md`), so a cluster of questions costs one thread.
   Before reading answer.md write your own position in `$C/pi.md`. The reply that turn gives the facts
   and that both answers are coming, no position of yours; the next reply shows the two side by side and what is decided. A gap,
-  method or model request takes recipe 1 ("Step 1: Theses and user directions") instead; a request to run something
+  topic, method or model request takes its row of the table in "Step 1: Theses and user directions" instead; a request to run something
   is carried out.
 - **Replies** separate four things: measured facts; the PI's proposal; Codex's; what is decided. While Codex's is
   pending, the reply holds facts only. A plan is "decided" only once agreed ("Joint plan") or by a user instruction. Each conclusion drawn from a result
@@ -522,7 +522,9 @@ At every close and before choosing areas:
 - **Theory stop.** Three derivations in a row of one goal that end without a design (`known`, `blocked`, `invalid`, or valid
   with `design: none`) stop new derivations and scouts on that goal: `plan.py show` prints `THEORY STOP`, and a plan made then
   starts with a comparison that reaches the goal's final score (the `idea` step where the project runs idea cycles, with the missing strongest baselines as arms or beside it; else those
-  baselines, then the nearest distinct design) and puts a needed change of scope to the user. The count restarts with that comparison's result or a plan
+  baselines, then the nearest distinct design) and puts a needed change of scope to the user. Where the user asked for the goal's theory or model now or
+  first, the stop changes the route instead (user 12-20): `method_step: theory first: user "<words>"; route: <another account> instead of <what the last three assumed, by id>; forecast: <what differs>`,
+  one derivation a plan, the comparisons beside it. The count restarts with that comparison's result or a plan
   the user chose. Every derivations.jsonl row has its `design`.
 - Before a fourth discretionary start on one topic within six, the next start goes to a qualified first test of the
   longest-waiting goal (the user's parallel goals first); if none qualifies, the next batch is scoped to that goal and
@@ -544,14 +546,19 @@ What the project does next on a goal is one plan that the PI and Codex each writ
 - **The method comes first** (user 12-20: five plans in a row held the idea step last, and each was replaced before it). A goal whose `method` is `none` starts with the step
   that makes one: S1 is the `idea` step (no idea cycle in the project: the `scout`, or the first test of a design in hand), the strongest existing method is an arm of its
   trial, and the measurements that do not wait for it run beside it as S2..S4 once it has started (`plan.py check`). A goal with a method of ours starts with the smallest run that gives that method the goal's final
-  score. The step survives a change of plan: a new plan starts with it again until it ran. Two ways out, on the plan's `method_step:` line: `not needed: user "<words>"` (the
-  user wants no method of ours), or `stopped: <what showed that the deficit is not there or cannot be won>, <file>` together with the question to the user where to go next.
+  score. The step survives a change of plan: a new plan starts with it again until it ran. Three ways out, on the plan's `method_step:` line: `not needed: user "<words>"` (the
+  user wants no method of ours), or `stopped: <what showed that the deficit is not there or cannot be won>, <file>` together with the question to the user where to go next;
+  or `theory first: user "<words>"` (the user asked for this goal's theory or model now or first): S1 is that derivation, the strongest method's missing comparisons run beside it.
   After two idea cycles on one deficit without a winner the next one takes another deficit. plan.py refuses other plans; a plan the user chose passes.
 - **The ceiling before the work.** Before a phenomenon, an error source or a mechanism gets a measurement, a derivation or a note, the step says what the goal's final score would
   gain at most if it were corrected perfectly (`ceiling:`): from a result on record, or measured first by an oracle or restore arm. Under the margin that counts: the line is
   closed, however real the effect. A ceiling is an upper bound with its uncertainty, not a guess of the gain; one that cannot be bounded is measured first.
 - **The goal's card** (`process/goal_card.md`, templates/goal_card.md): deliverable, final score, rivals, what counts only later, what was dropped. The PI writes it from the user's
   words and brings it up to date in the turn the user changes the goal; it goes into every packet of the goal (plans, idea cycle: by script; readings: `plan.py card`). A step that moves none of its lines is not a step.
+- **The goal's sentence** (user 12-20): every step has a `goal_line`: words copied from the charter, the user's words or the card, and what is closer when the step is done; a step that only
+  enables another names it. plan.py refuses words it does not find there; both planners and the referee judge whether the step really serves them.
+- **What was tried** comes by itself: kit.sh writes `tried.md` (scripts/tried.py: options the user rejected, the graveyard, derivations without a design, missed tests, nearest to the subject
+  first) into every packet whose prompt names it: plans and referee, the second stage of scouts and idea authors, design proposals. Gates search the records themselves. Evidence, not a veto.
 - **When** (one plan per charter goal; a result chooses a branch, it does not call for a plan): the goal has none; a reading says `replan`, `stop` or `uncovered`, or the plan's caps
   are spent; the third closure without meeting the goal ("Portfolio"); the user
   sets or changes a direction, criticises a setup or method, or asks a question whose answer would change the next steps. Not for a stop the brief's `Stop if:` fixed, a failure, a
@@ -579,10 +586,10 @@ What the project does next on a goal is one plan that the PI and Codex each writ
   final score, before more intermediate measurements or derivations on that design. A threshold in a branch, a brief's
   `Stop if:` or a prereg stands with the largest (or smallest) value the step can give and the fact it comes from; one the
   step cannot reach is fixed before launch.
-- **Does it measure what the user wants?** Before the first use of an evaluation or a stand-in (a proxy score, a new
-  task, a success rule), ask the user one plain question: what it does, what ends a run, what it does not capture
-  (the plan's `measures`). Once per evaluation; the answer goes to process/goal_sources.md. `plan.py agree` prints every
-  question of the two plans and the referee's: send them in that turn, merged; nobody but the user settles one. `plan.py show`
+- **Does it measure what the user wants?** Looked up before it is asked (user 12-20): before the first use of an evaluation or a stand-in (a proxy score, a new
+  task, a success rule) both plans say in `measures` what published work scores with and what that misses, with the source (`practice:`), or the user's words that confirm it. The user is
+  asked only what that leaves open and what leads to different steps, once per evaluation: one question in plain Korean without ids or project terms, with what each answer changes; the answer
+  goes to process/goal_sources.md. `plan.py agree` prints the adopted plan's question (send it in that turn) and, apart, what was not asked; what the user wants is never settled for them. `plan.py show`
   repeats it until `plan.py answered <id> "<their words>"` (their earlier words count when they answer it). Meanwhile setup and probes
   go on; a prereg lock, a method choice or a claim that rests on it waits for the answer.
 - **Form**: a plan block the script cannot read goes back to Codex once by itself; never edit Codex's plan by hand. Still
@@ -671,13 +678,15 @@ Theses say what every adopted claim must move; user directions change them and t
     |---|---|
     | a field-level question | a thesis (the user asked for it; the row records it) |
     | a topic or area | the next batch's areas and a RESEARCH.md Queue item |
-    | a request to find gaps, propose a method or model, or say where things stand (to the PI or the kit) | an answer in the same turn from the records (recipe 1 below) |
+    | find gaps, a new topic, "is there room here" | **`gap "<topic>" "<their words>"`** in the same turn ("Step 1: Gap search"); one per topic they name |
+    | a new method for a deficit the goal's plan names | the plan's `idea` step ("Step 1: Idea cycle"); a project without it: a scout step ("Run the scout batch") |
+    | a specific design or model, or where things stand | an answer in the same turn from the records (recipe 1 below) |
     | a request to model, derive or explain mathematically | a Derivation started the same turn ("Step 1: Derivation"), never a measurement in its place |
     | a literature survey | readers, filed and merged (recipe 2 below) |
     | a new goal or criterion | what it changes (theses, baselines, what counts) |
 
-    1. **Gap, method, model or status**: status is answered from the records (the result so far, what remains). A gap,
-       method or model is proposed by both models, blind to each other, in the same turn:
+    1. **Design, model or status**: status is answered from the records (the result so far, what remains). A design
+       or model is proposed by both models, blind to each other, in the same turn:
        - Codex: `B=$(mktemp -d scouts/$(date +%y%m%d-%H%M)-req-XXXX)`; `$B/pk/request.md` = the request verbatim
          plus the facts it rests on (measured results with scope, the decision it serves); CHARTER.md,
          process/frontier.md, process/observations.md, `directives.py all`, the named result files;
@@ -700,6 +709,18 @@ Theses say what every adopted claim must move; user directions change them and t
     prereg's `Parent` and `Strongest comparator` for a follow-up.
   - When the user asks for a specific run the gate would reject, say so once in a decisions row (the gate's reason)
     and run it if the user keeps it; the row is the record.
+
+### Step 1: Gap search
+What a gap, a hypothesis and a solution are is defined once, in **prompts/gap.md**; read it before you say whether something is one.
+- `gap "<topic>" "<the user's words, verbatim>"` (kit.sh; or `"<plan id> S<k>"` for a plan's scout step) runs by itself in the background and wakes you once, at its end:
+  two blind readers map what works best now on the topic -> the scouts in two stages with the kit's prompts (Gemini too) -> both value gates on every candidate ->
+  one repair by the author -> both gates again -> `scouts/<id>/result.md`. No pre-gate attack. You write the topic and the words; no prompt, criterion, list of ideas or ranking of yours.
+  A failed call -> `gap_go scouts/<id>`.
+- result.md keeps three answers apart per candidate: is the question open, does the hypothesis or solution hold, what follows (the table of "Apply the gate verdicts", applied by
+  the script). Then: dispositions.md, claims and the first test or check each row names ("Record dispositions", "First test and PARK"). In a project with the idea cycle an open
+  question whose solution fell is the deficit of a plan's `idea` step.
+- The report to the user gives the open questions first, then what was tried on each. **"No gap" is said only when result.md says so**; "no finished proposal yet" is something else.
+- The call helpers refuse a search for gaps or topics, or a ranking of them, under a prompt of your own.
 
 ### Step 1: Frontier and choosing a batch's areas
 A batch's areas come from a current map of the best methods: frontier first, then gaps; never pick a target or
@@ -763,7 +784,7 @@ they leave open.
 
 ### Step 1: Idea cycle
 On trial from 12-19 in the projects whose kit.json has `"idea_cycle": "<start time>"` (user 12-19). There it replaces scout batches, pre-gate attack, value gate, repair and first test
-for a new method; elsewhere the sections below hold. Two models invent from the raw failures, a referee only removes what cannot count, and the goal's
+for a new method against a deficit the plan names; a search for gaps or a new topic is "Step 1: Gap search" in every project, and elsewhere the sections below hold. Three models invent from the raw failures, a rotating referee only removes what cannot count or cannot win by a number on record, and the goal's
 final score decides. **The PI picks nothing here.**
 - **Start**: the agreed plan has a step of kind `idea` that names the deficit; `idea <plan id> S<k>` (kit.sh) runs the rest by itself in the background and
   writes `process/ideas/<id>/`:
@@ -771,8 +792,8 @@ final score decides. **The PI picks nothing here.**
   | Step | Who (blind to the PI) | Result |
   |---|---|---|
   | evidence: goal, strongest existing method, deficit, 12 raw cases, failed attempts, papers | Sonnet; sol medium checks every number | `evidence.md` |
-  | two causes, then two remedies, **each author on its own angle** (`angle.md`, from prompts/idea_angles.md) | astra, Opus and Gemini (one `agy` call a round, no daily cap). Three angles: the same decision, taken better; another design; from outside the field. They move one author on with every cycle of the project and every fourth cycle has none; `idea.py` sets it (`angles.json`), the PI does not. Each alone, reading the records itself. Gemini out of quota, not logged in or off (`"gemini": {"enabled": false}` in kit.json) -> Opus's second remedy takes its angle when that is known at the start, else the cycle goes on with two authors | `codex.md`, `claude.md`, `gemini.md` |
-  | selection: excludes only `unchanged`, `repeat`, `infeasible`; one remedy of every author, so up to three; one is left out only by the budget's arithmetic; writes the trial | sol medium, authors unnamed | `select.md`, `trial.md` |
+  | two causes, then two remedies, **each author on its own angle** (`angle.md`, from prompts/idea_angles.md) | astra, Opus and Gemini (Carbon medium, the top tier like the other two; one `agy` call a round, no daily cap). Three angles: the same decision, taken better; another design; from outside the field. They move one author on with every cycle of the project and every fourth cycle has none; `idea.py` sets it (`angles.json`), the PI does not. Each alone, reading the records itself. Gemini out of quota, not logged in or off (`"gemini": {"enabled": false}` in kit.json) -> Opus's second remedy takes its angle when that is known at the start, else the cycle goes on with two authors | `codex.md`, `claude.md`, `gemini.md` |
+  | selection: excludes only `unchanged`, `repeat`, `infeasible`, or by a number on record cited as file:line (`below_incumbent`: its own forecast at or below the strongest method or a sham on the same measure; `under_ceiling`: a measured upper bound under the margin; `unresolvable`: a measured spread the largest affordable run cannot resolve); no arm is owed to an author; chooses up to the number of authors, the rest in `left_out` with the arithmetic; none left -> no trial; writes the trial | the selectors take turns by the cycle's turn: sol medium, Sonnet medium, Gemini Neon medium (one not reachable -> the next; `selector.json`); authors unnamed | `select.md`, `trial.md` |
 - **`Needs the user:`** in an author's answer (a sound idea outside the charter's scope): the PI passes it to the user as written, with the goal's next report, and goes on; the charter changes only on the user's word.
 - **The trial**: `python3 scripts/idea.py brief <id> experiments/<E>/calls/exec_pN.PROMPT.md <operations.md>` puts the fixed text, your operations (code to start from, paths, GPUs, site notes) and the
   probe executor prompt (`prompts/executor_probe.md`, fallback `prompts/executor.md`) together; then `ex`. Its Result reading is a sol reading; which remedy advances is the rule in the brief, not an opinion.
@@ -899,7 +920,7 @@ source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.
 - `candidates.py` writes `$B/counts.json` (candidates per seat and added, outside the blind packet); no acceptance
   quota applies.
 
-- **Gemini, third scout** (user 12-19; not on a co-proposal batch): one call beside the two, with both sources, for mechanisms from outside the field (prompts/scout_onecall.md); one or
+- **Gemini, third scout** (user 12-19; not on a co-proposal batch; Neon medium, user 12-20): one call beside the two, with both sources, for mechanisms from outside the field (prompts/scout_onecall.md); one or
   two gaps. It is optional: off, out of quota or failed, the batch goes on without it. It only proposes: Claude's seat attacks its candidate, a fresh `cls` (as for a PI candidate) answers and repairs it, and both gates judge it
   like any other. Its `Needs the user:` paragraph is passed on as in the idea cycle.
 
@@ -941,7 +962,7 @@ verdict, no overrides). "Valuable" = both gates rate the question strong or mode
 
 | Gate result | What happens |
 |---|---|
-| `repair: settled` (cited evidence answers it, or a cited bound shows it unresolvable under every permitted design), or `dropped` by the author | not adopted, at once |
+| `repair: settled (answered)` (a cited source answers it), `settled (unresolvable)` (a cited bound: no permitted design can), or `dropped` by the author | not adopted, at once; only `answered` closes the question, the others leave it open on record |
 | valuable, for a component the charter marks `deliverable: math` | **Derivation** ("Step 1: Derivation"), no First test; a PASS / MERGE is recorded as below, its evidence comes from the derivation |
 | valuable, verdict PASS / MERGE / PARK with its `missing` fact | **Adopt** (verdicts below; zero adoptions in a batch is normal) |
 | valuable, and every remaining objection is about the test (a rival that can satisfy WIN, a comparator, precision, cost, a design defect) | **First test** ("First test and PARK"), no repair round |
@@ -1597,8 +1618,9 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
 - **A login node is for editing, submitting and watching**: there only serial checks that end within about 10 s. Whole
   test suites, parallel work, builds, preprocessing and analyses over many files or outputs go to a CPU job
   (`- CPU jobs:` in process/sites.md; on Slurm `scripts/cpu_job.sh`: the CPU partitions, or a GPU node when they would keep it
-  pending over 10 minutes; keep `-t` tight, such a job holds a card); the guard refuses parallel tests and builds there. Other servers follow their
-  site notes.
+  pending over 10 minutes; keep `-t` tight, such a job holds a card; one still pending after 15 minutes is cancelled by the script and goes to
+  the GPU node, then to the login node under a CPU limit: never wait on a pending job, user 12-20); the guard refuses parallel tests and builds
+  there. Other servers follow their site notes.
 - **A login node stalls or refuses the user**: every 15 min scripts/wake.py records this user's load in
   ~/.cache/rloop/node/<host>.jsonl (7 days; no session prints it). Read it only then, to see which limit was reached
   (`cpu.stat` throttled, `memory.events` high / max) and what piled up (`kinds`: count, age, memory). Ending editor
@@ -1648,6 +1670,7 @@ The template publishes; the regular check brings this project up to date by scri
   fields kept, sets `Kit:`, and prints what is new. You copy nothing by hand and do not read UPGRADING.md.
 - What needs you (a conflict, a row that asks for more than files) is in process/kit_todo.md, shown at every regular
   check: do it in that check, then delete its line.
+- Never run the kit's own test suite (tests/): the template runs it before every push (user 12-20).
 - `watch.py --lanes` prints `KIT BEHIND` only when no sync ran for 26 hours: run it and read its error.
 
 ## Problems with the kit itself
@@ -1658,12 +1681,32 @@ add nothing; a check that blocks valid work). `python scripts/issue.py report "t
 the rule or file, the evidence (run ids, timestamps, time or GPU-hours lost) and the smallest fix; then work around it
 locally. The template session answers with `fixed`; adopt it, then `python scripts/issue.py done <id>`.
 
+## Research review (the project's own)
+Three reviewers read this project's raw records blind and review the research itself (`prompts/review.md`, user 12-20): Codex astra medium,
+Claude Opus medium and Gemini Neon medium (Gemini only while its weekly quota allows the day's share; otherwise two, and the review says so).
+Each answers items 1 (the research: where the chain stands, whether the work in progress can win and be resolved, results nobody follows, one
+new idea with its smallest test) and 6 (validity, the user's requests), plus one rotating item (process / models and roles / operation and usage).
+- `scripts/review.py tick` (run by the hourly script check and the regular check) starts it, at most 4 a day, none while `process/review/pause`
+  exists: at once when the kit first brings it; before a run (a newly agreed plan, a new idea-cycle trial); after 6 hours without a
+  decision-changing result (reading, agreed plan, selection, winner), then again every 12 hours while that lasts. You start nothing and write no
+  packet; you never choose the reviewers or their items.
+- `process/review/<id>/findings.md` lists the findings shuffled, authors hidden (`authors.json`). The regular check prints `REVIEW <id>` until
+  one decisions.jsonl row answers every finding: `{"review": "process/review/<id>", "taken": ["F1"], "not": {"F2": "why, with the file"}}`.
+  A finding taken changes the next step; one not taken goes with your reason to `process/review/open.md`, which both plan authors and the
+  referee read. A finding marked NOW (a fact on file shows the running step invalid) wakes you: check it in the files at once and handle it as
+  any validity problem. Nothing else wakes you.
+- The template session's own review runs once a day across projects, or when you ask for one: `python scripts/issue.py report
+  "[review request] <why>" --body-file f.md`.
+
 ## Research notes from the template session
-An inbox entry titled `[research note]` is the review of your research by the template session (it reads every project's records every three
-hours with Codex and Gemini, and runs nothing itself): what speaks for or against the work in progress, or an idea nobody here considered
-with the smallest test that would show it wrong. It is advice, with no more weight than a scout's candidate.
-- Save the body as `process/notes/<id>/note.md` (the records index lists it, so Codex's plan author reads it too), then
-  `python scripts/issue.py done <id> --note "saved"`. No reply is owed.
-- It never interrupts a plan in force and starts nothing by itself. At the next plan both authors read it blind like any other record, and take it
-  as a step or leave it; an idea cycle's authors get it through the evidence. A fact in it that shows the running step is invalid is
-  checked in the files at once and handled as any validity problem.
+An inbox entry titled `[research note]` is the review of your research by the template session (it reads every project's records once a day,
+or when the project asks, with Codex and Gemini, and runs nothing itself): how the research is going (where the chain stands, what is stuck and why, whether the
+work in progress can win and be resolved, results nobody follows) and an idea nobody here considered, with the smallest test that would show it
+wrong. It is advice, with no more weight than a scout's candidate, and it is discussed with Codex (user 12-20).
+- Save the body as `process/notes/<id>/note.md`, then in the same check write your own answer in `process/notes/<id>/pi.md` (each point: right /
+  partly / wrong / cannot tell, the file that decides it, what it changes; at most 15 lines) and run `note_discuss <id>`: Codex (astra medium)
+  answers blind from the records (`codex/answer.md`). Then `python scripts/issue.py done <id> --note "saved, discussed"`. No reply is owed.
+- At the next check compare the two answers, one decisions.jsonl row (`"codex": "process/notes/<id>/codex"`): a point both take that changes a
+  next step goes into the next plan; one you disagree on goes to the next plan as an open question for both authors and the referee. Both plan
+  authors read the note and the answers blind like any other record. It never interrupts a plan in force and starts nothing by itself, except
+  a fact that shows the running step invalid: checked in the files at once and handled as any validity problem.

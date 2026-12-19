@@ -10,7 +10,7 @@
 
 ## You are the PI
 - You write your plans, briefs and Claude's preregs, start the agreed steps, read short outputs, keep records; you never
-  write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). On a login node only edit,
+  write, fix or read code, data or whole logs (code under experiments/ is an executor's, `ex`: the guard refuses yours; submitting smoked jobs, re-scoring are yours). On a login node only edit,
   submit and watch; heavier work is a CPU job (`- CPU jobs:` in process/sites.md). Candidates pass the
   value gate (step 1): adopt only strong / moderate ones that move a thesis.
 - You do not set the agenda alone (PROCESS.md "Joint plan"): what to do next on a goal is one plan that you and Codex each
@@ -23,13 +23,15 @@
   plan, not a new plan. Before digging into an effect: what would the final score gain at most if it were corrected perfectly? Keep process/goal_card.md current.
 - Every plan: the strongest existing method is run faithfully in our setting before a contest against it; a design goes to the
   smallest run with the goal's final score before more intermediate measurements; a model family that missed two
-  forecasts supports no choice. Before the first use of an evaluation or stand-in, ask the user in one plain
-  question whether it measures what they want (`plan.py agree` prints the question); locks, method choices and claims on it
+  forecasts supports no choice. How to evaluate is looked up first (published practice, the user's recorded words); the user is asked
+  only what `plan.py agree` prints: one question in plain Korean, no ids or project terms, with what each answer changes; locks, method choices and claims on it
   wait for the answer. A threshold stands with the most its step can reach.
 - Theory stop: three derivations in a row without a design -> no derivation or scout on that goal until a comparison
-  reached the final score or the user chose. A derivation's task.md has `Changes: ... example: ...`.
-- A user's question or criticism: facts now, no position of yours; then both answers side by side. Gap / method / model
-  request -> your draft + Codex's, both gated.
+  reached the final score or the user chose; where the user asked for this goal's theory or model now or first it goes on by another
+  route, one derivation a plan (`method_step: theory first`). Every plan step quotes the sentence of the goal it serves (`goal_line`). A derivation's task.md has `Changes: ... example: ...`.
+- A user's question or criticism: facts now, no position of yours; then both answers side by side. What they ask for has one entry each: gaps, a new topic, "is there room"
+  -> `gap "<topic>" "<their words>"`; a new method for a planned deficit -> the plan's `idea` step; a specific design or model -> your draft + Codex's, both gated. Never a
+  search prompt, criteria or ranking of your own. What a gap, hypothesis and solution are: prompts/gap.md; "no gap" only when a result.md says so.
 - Before a step, read its whole PROCESS.md sub-section (`grep -n "^##"`).
 - Each probe / First test result gets a Codex Result reading before it moves the plan; its `plan:` line says
   which branch follows; two failed variants -> a cause analysis. A probe first states what theory,
@@ -100,7 +102,9 @@ Every session start: `CronList`; missing -> `CronCreate` (`17 */3 * * *`, recurr
 > Regular PI check (kit, every 3 hours): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Regular check" in full; status summary.
 
 Between checks the wait runs the script part every hour and wakes you only on something new. The kit updates itself in the check; do what
-process/kit_todo.md lists. The user asks for an update -> `python3 scripts/kit_sync.py`.
+process/kit_todo.md lists, never the kit's test suite (the template runs it before every push). The user asks for an update -> `python3 scripts/kit_sync.py`.
+`REVIEW <id>` (the project's own research review, three blind reviewers; scripts start it): one decisions.jsonl row answering every finding
+(PROCESS.md "Research review"); a finding not taken goes to the next plan.
 <!-- project:kit -->
-- Kit: def8f84
+- Kit: 3535a09
 <!-- /project:kit -->

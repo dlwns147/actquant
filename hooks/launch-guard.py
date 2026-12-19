@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""User-level PreToolUse hook on Bash (installed by scripts/install_hook.py; the session-start hook re-installs it, so
+"""User-level PreToolUse hook on Bash and the file-writing tools (installed by scripts/install_hook.py; the session-start hook re-installs it, so
 it needs no step of its own). Every Claude session on the machine loads it, PI sessions and `claude -p` executors
 alike. It makes no decision: it refuses to start an experiment's full run, `bash <root>/experiments/<E>/code/launch.sh`,
 unless the experiment's lock passed (scripts/packet.py lock_ok: a matching lock naming a passing review or fix check)
@@ -16,6 +16,8 @@ runs through srun / sbatch / ssh (12-14). On the same kind of machine it refuses
 processes share 5 cores there).
 Anywhere on the machine it refuses starting a top-model call (Opus, Fable, Mythos, gpt-6.3-astra, or no model named)
 above effort medium (`--effort high|xhigh|max`, `model_reasoning_effort=...`, an effort env variable) (user 12-15).
+In a project folder it refuses code written under experiments/ by a session a person talks to (Write, Edit, a redirect, tee, sed -i, cp, mv):
+the PI briefs, an executor (`claude -p`, started by `ex`) writes the code (user 12-20).
 In a project folder it refuses `nohup` and a background `&` (unless the command `wait`s or uses setsid): such a job
 stays in the Bash call's process group, which Claude Code kills when the call is stopped or outlives the session
 (issue 261218-0745-qtopics-b90a: three chains vanished with empty logs); `spawn` / `bg` start their own session."""
@@ -47,6 +49,62 @@ PARALLEL = re.compile(r"\bpytest\b[^;&|\n]*\s(?:-n|--numprocesses)[=\s]*(?:auto|
                       r"|(?:^|[;&|(\s])(?:make|cmake\s+--build|ctest)\b[^;&|\n]*\s(?:-j|--jobs|--parallel)(?!\s*=?\s*1(?:\s|$))"
                       r"|(?:^|[;&|(\s])xargs\b[^;&|\n]*\s(?:-P|--max-procs)[=\s]*(?:0|[2-9]|1\d)")
 PYTEST = re.compile(r"(?:^|[;&|(\s])(?:python3?\s+-m\s+)?pytest\s")
+
+
+CODE = re.compile(r"(?:^|/)experiments/(?:E-|\$).+\.(?:py|sh|bash|ipynb|c|cc|cpp|cu|h|hpp|rs|js|ts|r|jl|pl|sbatch|slurm)$", re.I)
+WRITES = re.compile(r"(?<![<>=-])>>?\|?\s*([^\s;|&()<>]+)|\btee\s+(?:-a\s+)?([^\s;|&()<>]+)")
+EDITS = re.compile(r"(?:^|[;&|(\n])\s*(sed\s+(?=[^;&|\n]*-\w*i)|cp\s|mv\s|install\s)([^;&|\n]*)")
+
+
+def typed() -> bool:
+    """A session a person talks to, not a `claude -p` call (executor, scout, reviewer); unknown -> False."""
+    p = os.environ.get("KIT_TEST_PPID") or str(os.getppid())
+    for _ in range(8):
+        if not p.isdigit() or int(p) <= 1:
+            return False
+        try:
+            a = Path(f"/proc/{p}/cmdline").read_bytes().decode(errors="replace").split("\0")
+            up = Path(f"/proc/{p}/stat").read_text().rsplit(")", 1)[1].split()[1]
+        except (OSError, IndexError):
+            return False
+        if Path(a[0]).name == "claude" or (len(a) > 1 and Path(a[0]).name == "node" and Path(a[1]).name in ("claude", "cli.js")):
+            return "-p" not in a and "--print" not in a
+        p = up
+    return False
+
+
+def code_written(cmd: str, cwd: Path) -> str:
+    """The code file under experiments/ this command writes, or ''. Text inside quotes with spaces (an ssh command, a message) is not read."""
+    t = re.sub(r"'([^'\s]*)'|\"([^\"\s]*)\"", lambda m: m.group(1) or m.group(2) or "", HEREDOC.sub(lambda m: m.group(0).split("\n")[0] + "\n", cmd))
+    t = re.sub(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"", "''", t)
+    def hit(x):
+        y = x if re.match(r"[/$~]", x) else os.path.normpath(str(cwd / x))
+        return bool(CODE.search(y)) or bool(re.match(r"\$\{?\w+\}?/code/.*\.(?:py|sh|ipynb|cu|cpp)$", x))
+    for part in re.split(r"&&|\|\||[;\n]", t):               # a plain `cd` moves the relative names after it
+        go = re.match(r"\s*cd\s+([^\s$]+)\s*$", part)
+        if go:
+            cwd = Path(os.path.normpath(str(cwd / os.path.expanduser(go.group(1)))))
+            continue
+        x = written(part, hit)
+        if x:
+            return x
+    return ""
+
+
+def written(t: str, hit) -> str:
+    for m in WRITES.finditer(t):
+        x = m.group(1) or m.group(2)
+        if ":" not in x and hit(x):
+            return x
+    for m in EDITS.finditer(t):
+        a = [x for x in m.group(2).split() if not x.startswith("-") and not re.match(r"[12]?>", x)]
+        if m.group(1).startswith("sed"):
+            got = next((x for x in a if hit(x)), "")
+        else:                                              # the last word is where it goes: a file, or a folder the sources land in
+            got = next((z for z in ([a[-1]] + [a[-1].rstrip("/") + "/" + x.rsplit("/", 1)[-1] for x in a[:-1]]) if hit(z)), "") if len(a) > 1 else ""
+        if got:
+            return got
+    return ""
 
 
 def deny(why: str) -> None:
@@ -147,10 +205,16 @@ def main() -> None:
         d = json.load(sys.stdin)
     except ValueError:
         return
+    i, cwd = d.get("tool_input") or {}, Path(d.get("cwd") or os.getcwd())
+    cmd = i.get("command") or "" if d.get("tool_name") == "Bash" else ""
+    out = code_written(cmd, cwd) if cmd else str(i.get("file_path") or i.get("notebook_path") or "")
+    if out and (cmd or CODE.search(out)):
+        root = project_root(Path(out).parent if out.startswith("/") else cwd)
+        if root and (root / "process").is_dir() and typed():
+            deny(f"You do not write experiment code (kit guard, user 12-20): {out}. Say what it must do in a brief and start an executor: "
+                 "`source scripts/kit.sh; ex <E-id> pN` (PROCESS.md \"Step 5: Write the brief\"); it writes, tests and runs it. A number you need from finished rows is a probe brief too.")
     if d.get("tool_name") != "Bash":
         return
-    cmd = (d.get("tool_input") or {}).get("command") or ""
-    cwd = Path(d.get("cwd") or os.getcwd())
     bare = ARG.sub("''", HEREDOC.sub("", cmd))       # a whole quoted argument is text (a message body)
     if HIGH.search(bare) and (TOP.search(bare) or not LOWER.search(bare)):
         deny("A top model above effort medium is refused (kit guard, user 12-15): Opus / Fable / Mythos / "

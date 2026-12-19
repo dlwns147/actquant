@@ -227,9 +227,9 @@ def report(title: str, body: str) -> dict:
 
 
 NOTE_HEAD = ("A research note from the template session's review: advice, not an order and not a kit fix. Handle it as PROCESS.md "
-             "\"Research notes from the template session\" says: save this text as `process/notes/{iid}/note.md`, change nothing in "
-             "the plan in force, let both plan authors read it at the next plan, and close it with "
-             "`python scripts/issue.py done {iid} --note \"saved\"`.\n\n")
+             "\"Research notes from the template session\" says: save this text as `process/notes/{iid}/note.md`, write your own answer "
+             "in `process/notes/{iid}/pi.md`, run `note_discuss {iid}` (Codex answers blind), change nothing in the plan in force, and close it with "
+             "`python scripts/issue.py done {iid} --note \"saved, discussed\"`.\n\n")
 
 
 def send(project: str, title: str, body: str) -> dict:
