@@ -1,0 +1,3 @@
+lost: - D-152 · 12-19 · PI · merged D-143, D-146 - "혼자 결정, 제안하지 말고 코덱스랑 논의해": no proposal/decision on dire
+lost: - D-141 · 12-18 · all · merged D-126, D-129 - D1: plan = ONE joint KV x state plan (K, V per attn la
+merged into D-144, which is not in Active: - D-141 · 12-18 · all · merged D-126, D-129 - D1: plan = ONE joint KV x state pl

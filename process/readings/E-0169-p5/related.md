@@ -1,0 +1,3 @@
+- E-0168 p4 (same 7 MB state cap, K3): DB7 53.2 / 66.8, sham 55.8 / 67.8, B1 (= RS here) 54.6 / 68.6, G7 25.4 / 29.1 (earlier/E-0168-p4_reading.md).
+- E-0169 p4: selector table (missing-exit rates, Eq. 8 of each candidate) and lock; HX1017 is from plans159 (E-0159), 6,997,856 B.
+- User G-99 (12-20): long-input tasks deferred; RULER not measured here.
