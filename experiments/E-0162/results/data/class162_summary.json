@@ -1,0 +1,157 @@
+{
+ "math_strata": {
+  "n": 2178,
+  "classes": {
+   "choose_strict": 654,
+   "length_screen_only": 1078,
+   "choose_broad_only": 210,
+   "scored_only": 210,
+   "listed_only": 26
+  },
+  "by_bin": {
+   "12-16K": {
+    "choose_strict": 158,
+    "length_screen_only": 47,
+    "scored_only": 47,
+    "choose_broad_only": 53,
+    "listed_only": 8
+   },
+   "2-4K": {
+    "choose_strict": 160,
+    "length_screen_only": 140,
+    "scored_only": 52,
+    "choose_broad_only": 52
+   },
+   "4-8K": {
+    "choose_strict": 174,
+    "length_screen_only": 690,
+    "choose_broad_only": 53,
+    "scored_only": 56
+   },
+   "8-12K": {
+    "choose_strict": 162,
+    "choose_broad_only": 52,
+    "listed_only": 18,
+    "length_screen_only": 201,
+    "scored_only": 55
+   }
+  }
+ },
+ "math_universe": {
+  "pool120": 7257,
+  "screen120_excluded": 256,
+  "screened_by_E0118": 4200,
+  "strata": 2178,
+  "screened_not_strata": 2022,
+  "pool_not_screened": 2801,
+  "ids_found_total": 5194,
+  "found_in_strata": 2178,
+  "found_in_pool_not_strata": 2298,
+  "found_outside_pool": 718
+ },
+ "audit159_arithmetic": {
+  "used_all_universes": 2628,
+  "used_math_in_strata": 1100,
+  "used_math_outside_strata": 1034,
+  "used_zebra": 494,
+  "strata_not_in_U": 1078,
+  "strata_in_U_via_E0118_rows": 1100,
+  "e0118_nonscreen_rows_in_strata": 120
+ },
+ "zebra": {
+  "n": 1000,
+  "by_grid": {
+   "2*2": {
+    "never": 40
+   },
+   "2*3": {
+    "never": 40
+   },
+   "2*4": {
+    "never": 40
+   },
+   "2*5": {
+    "never": 40
+   },
+   "2*6": {
+    "never": 40
+   },
+   "3*2": {
+    "never": 40
+   },
+   "3*3": {
+    "never": 40
+   },
+   "3*4": {
+    "never": 40
+   },
+   "3*5": {
+    "never": 7,
+    "scored_only": 33
+   },
+   "3*6": {
+    "scored_only": 35,
+    "never": 5
+   },
+   "4*2": {
+    "never": 40
+   },
+   "4*3": {
+    "never": 40
+   },
+   "4*4": {
+    "scored_only": 40
+   },
+   "4*5": {
+    "scored_only": 39,
+    "length_screen_only": 1
+   },
+   "4*6": {
+    "scored_only": 39,
+    "length_screen_only": 1
+   },
+   "5*2": {
+    "never": 40
+   },
+   "5*3": {
+    "scored_only": 32,
+    "never": 8
+   },
+   "5*4": {
+    "scored_only": 40
+   },
+   "5*5": {
+    "scored_only": 38,
+    "length_screen_only": 2
+   },
+   "5*6": {
+    "scored_only": 28,
+    "length_screen_only": 12
+   },
+   "6*2": {
+    "never": 40
+   },
+   "6*3": {
+    "never": 6,
+    "scored_only": 34
+   },
+   "6*4": {
+    "scored_only": 34,
+    "length_screen_only": 6
+   },
+   "6*5": {
+    "scored_only": 30,
+    "length_screen_only": 10
+   },
+   "6*6": {
+    "scored_only": 32,
+    "length_screen_only": 8
+   }
+  },
+  "totals": {
+   "scored_only": 454,
+   "length_screen_only": 40,
+   "never": 506
+  }
+ }
+}

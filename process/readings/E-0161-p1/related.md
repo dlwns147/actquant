@@ -1,0 +1,1 @@
+- Both calls of the plan step S1 are in results/: p1.md = E-0161 (parity cause), E-0162-p1.md = item audit and contest size. One reading covers both.
