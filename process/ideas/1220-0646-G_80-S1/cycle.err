@@ -12,3 +12,12 @@ WARNING: This thread is configured to ask a human for approval. `codex exec` run
 - To review requests yourself, run this turn from the TUI.
 - To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
 - To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+[agy] print timeout after 9m30s with turn in progress; returning partial output
+error: print timeout after 9m30s with the turn still in progress; the response is partial
+AGY_ERROR: {"short_error":"print timeout after 9m30s with the turn still in progress; the response is partial","status":"DEADLINE_EXCEEDED","retryable":false,"reason":"print_timeout"}
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+ended: every remedy was excluded (reasons in process/ideas/1220-0646-G_80-S1/select.md): the plan's branch for it, or a new plan

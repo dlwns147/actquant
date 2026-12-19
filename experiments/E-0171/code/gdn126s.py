@@ -13,6 +13,7 @@ all OFF = gdn126._stx (same expressions). Switches:
   FQ  (changes o only): gdn126 FQ.
   per-class num_warps: step(nw={class: NW}).
 """
+import os, json
 import torch
 import triton
 import triton.language as tl
@@ -26,7 +27,8 @@ def _div(x, d, y, DX: tl.constexpr, FD: tl.constexpr):
     """x / d with y = RN(1 / d) (broadcast shapes as the caller): DX = Markstein-corrected product, FD = plain product, else IEEE div."""
     if DX:
         q0 = x * y
-        return tl.fma(tl.fma(-q0, d, x), y, q0)
+        q = tl.fma(tl.fma(-q0, d, x), y, q0)
+        return tl.where(d == 0, q0, q)      # E-0171: d == 0 -> y = inf, q0 = x * inf is the IEEE quotient (+-inf / NaN); the correction term would give NaN
     elif FD:
         return x * y
     else:
@@ -45,16 +47,10 @@ def _hash32(x):
 
 
 @triton.jit
-def _psi(kbase, kk, cc_):
-    """E-0171: quad psi (E-0170 dithlib170.psi32) of the [K, CB] tile; depends on the position only, so decode and encode of a block share it"""
-    key = ((kbase + kk[:, None]) * 128 + cc_[None, :]).to(tl.uint32)
-    return _hash32(_hash32(key) ^ 2769747969)
-
-
-@triton.jit
-def _dith(DM: tl.constexpr, t, seedv, key, psi=0):
+def _dith(DM: tl.constexpr, t, seedv, key):
     """dither d in [-1/2, 1/2) for encode count t (uint32 scalar), key uint32 [K, CB] (E-0170 dithlib170): DM 1 = quad, 2 = iid"""
     if DM == 1:
+        psi = _hash32(_hash32(key) ^ 2769747969)
         P = (t * t) * 2654435769 + t * psi
     else:
         s = _hash32(seedv ^ _hash32(t + 19088743))
@@ -106,7 +102,7 @@ def _unpack(CODES, C32, cbase, kk, cc_, cb, K: tl.constexpr, V: tl.constexpr, CB
 
 
 @triton.jit
-def _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr, V: tl.constexpr, CB: tl.constexpr, BC: tl.constexpr, WP: tl.constexpr, DM: tl.constexpr = 0, tp=0, seedv=0, kbase=0, psi=0):
+def _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr, V: tl.constexpr, CB: tl.constexpr, BC: tl.constexpr, WP: tl.constexpr, DM: tl.constexpr = 0, tp=0, seedv=0, kbase=0):
     """gdn98x._dec_c (BC != 0, DEC = 1) with the unpack above (same values)."""
     if BC == 16:
         x = tl.load(AUX + abase + kk[:, None] * V + cc_[None, :]).to(tl.float32)
@@ -117,10 +113,8 @@ def _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr, V: tl.cons
             rr = tl.load(AUX + abase + kk[:, None] * (V // 32) + (cc_ // 32)[None, :]).to(tl.float32)
             ccv = tl.load(AUX + abase + K * V // 32 + cc_).to(tl.float32)
             if DM:      # E-0170: subtractive dither of the previous encode (count tp): x = s clamp(z - 2 d, -3, 3)
-                if DM == 2:
-                    dd = _dith(DM, tp, seedv, ((kbase + kk[:, None]) * 128 + cc_[None, :]).to(tl.uint32))
-                else:
-                    dd = _dith(DM, tp, seedv, 0, psi)
+                key = ((kbase + kk[:, None]) * 128 + cc_[None, :]).to(tl.uint32)
+                dd = _dith(DM, tp, seedv, key)
                 x = (rr * ccv[None, :]) * tl.minimum(tl.maximum(z - 2 * dd, -3.0), 3.0)
             else:
                 x = (rr * ccv[None, :]) * z
@@ -179,7 +173,7 @@ def _pack(off, CODES, C32, cbase, kk, cc_, cb, K: tl.constexpr, V: tl.constexpr,
 
 @triton.jit
 def _enc(x, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr, V: tl.constexpr, CB: tl.constexpr, BC: tl.constexpr,
-         FD: tl.constexpr, DX: tl.constexpr, WP: tl.constexpr, RC: tl.constexpr, DM: tl.constexpr = 0, te=0, seedv=0, kbase=0, psi=0):
+         FD: tl.constexpr, DX: tl.constexpr, WP: tl.constexpr, RC: tl.constexpr, DM: tl.constexpr = 0, te=0, seedv=0, kbase=0):
     """gdn126._enc_d with DX / WP; RC = 1: the row factor is NOT stored here (step stores it after the last block)."""
     qmax: tl.constexpr = 3.0 if BC == 2 else float((1 << (BC - 1)) - 1)
     ww = (w * w)[:, None]
@@ -197,10 +191,8 @@ def _enc(x, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr,
     num = tl.sum((ww * vq) * x, 0); den = tl.sum(ww * (vq * vq), 0)
     c = _half(tl.where(den > 0, tl.div_rn(num, tl.maximum(den, 1e-30)), c0))
     if DM and BC == 2:      # E-0170: dithered level of y = x / (rr c) (0 where the step is 0): nearest of {-3, -1, 1, 3} to y + 2 d
-        if DM == 2:
-            dd = _dith(DM, te, seedv, ((kbase + kk[:, None]) * 128 + cc_[None, :]).to(tl.uint32))
-        else:
-            dd = _dith(DM, te, seedv, 0, psi)
+        key = ((kbase + kk[:, None]) * 128 + cc_[None, :]).to(tl.uint32)
+        dd = _dith(DM, te, seedv, key)
         sst = rr * c[None, :]
         yy = tl.where(sst != 0, tl.div_rn(x, sst), 0.0)
         z = tl.minimum(tl.maximum(2 * tl.floor((yy + 2 * dd) * 0.5) + 1, -3.0), 3.0)
@@ -276,11 +268,7 @@ def _sts(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, Q
                 omk = tl.zeros([K, CB], tl.float32)
         for cb in range(0, NBK):
             cc_ = cb * CB + tl.arange(0, CB); off2 = kk[:, None] * V + cc_[None, :]
-            if DM == 1 and BC == 2:      # E-0171: one psi per element and step, shared by decode and encode of this block
-                psi = _psi(kbase, kk, cc_)
-            else:
-                psi = 0
-            x = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP, DM if BC == 2 else 0, tp, seedv, kbase, psi)
+            x = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP, DM if BC == 2 else 0, tp, seedv, kbase)
             v_ = tl.load(Vp + pid * V + cc_).to(tl.float32)
             Vb = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
             t = tl.sum(k[:, None] * x, 0)
@@ -311,7 +299,7 @@ def _sts(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, Q
             elif BC == 2:
                 if CHK:
                     tl.store(X + xbase + off2, om)
-                _enc(om, tl.load(Wt + h * K + kk), om, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, 0, DM, te, seedv, kbase, psi)
+                _enc(om, tl.load(Wt + h * K + kk), om, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, 0, DM, te, seedv, kbase)
             else:
                 if CHK or not RC:
                     tl.store(X + xbase + off2, om)
@@ -369,6 +357,10 @@ VARS = dict(base={}, sp=dict(sp=1, rc=1, wp=1, fq=1, fd=1), spdx=dict(sp=1, rc=1
             dxfq=dict(dx=1, fq=1))
 
 
+# E-0171: per-bit-class launch options that do not change any value (register allocation / software pipelining only): {class: {num_stages, maxnreg, ...}} from env E171_LK (json)
+LK = {int(c): v for c, v in json.loads(os.environ.get('E171_LK', '{}')).items()}
+
+
 def per_from(auto):
     """{class: [variant name, nw]} (bench126s 'auto_*') -> per-class switch dicts for step(per=...)."""
     import os as _os
@@ -394,9 +386,9 @@ def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, o
             z = per[c]; w_ = z.get('nw', w_)
             _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, (mode if mode is not None else L.meta), DK ** -0.5,
                             H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=(128 if z.get('sp', 0) and c in (3, 4, 6, 8) else 32), NC=nc, BC=c, CHK=int(chk), FQ=z.get('fq', 0), FD=z.get('fd', 0),
-                            DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, SP=int(bool(z.get('sp', 0)) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False)
+                            DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, SP=int(bool(z.get('sp', 0)) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False, **LK.get(c, {}))
             continue
         _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, (mode if mode is not None else L.meta), DK ** -0.5,
                         H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=(128 if sp and c in (3, 4, 6, 8) else 32), NC=nc, BC=c, CHK=int(chk), FQ=fq, FD=fd, DX=dx, WP=wp if c < 16 else 0,
-                        RC=rc, MSEL=msel, QSH=qsh, SP=int(bool(sp) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False)
+                        RC=rc, MSEL=msel, QSH=qsh, SP=int(bool(sp) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False, **LK.get(c, {}))
     return o

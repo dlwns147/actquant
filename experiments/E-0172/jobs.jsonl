@@ -1,2 +1,3 @@
 {"exp": "E-0172", "event": "claim", "lanes": "gs15 GPUs 1-7", "call": "p1 (exec): S1 trial inputs", "at": "2026-12-19T22:02"}
 {"run_id": "E-0172-pf", "where": "gs15 aqrl_main", "gpus": 7, "gpu_ids": [1,2,3,4,5,6,7], "cmd": "code/p2/queue169.sh G queue_pf.txt (16 plans, 1 prompt, seed 172001)", "log": "/SSD/actquant_rloop/E-0172/logs", "status": "running", "host": "gs15"}
+{"run_id": "E-0172-pf", "event": "eta", "eta": "2026-12-20T11:00"}

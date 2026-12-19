@@ -26,6 +26,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - E-0169 and E-0170: all runs ended, read (process/readings/E-0169-p5, E-0170-fin); their next steps are folded into 1220-0646-G_80 S1 and E-0172.
 - Closed 12-20: E-0169 (A1 rejected; finding HX1017 +14.1/+9.8), E-0170 (quad dither MATH +16.3, Zebra finished accuracy -11.8); outcome lines and observations written.
 - Next ~07:45: `plan G-80` with the user's G-104 (codec rounding ideas through the process) once their words are 10+ min old; the width-cost idea cycle 1220-0646-G_80-S1 keeps running.
+- Idea cycle 1220-0646-G_80-S1 ended 07:18: every remedy (A1, A2, B1, B2) forecast below HX1017 -> no trial (process/ideas/1220-0646-G_80-S1/select.md). Replan 1220-0719-G_80 started (Codex astra blind; PI draft: S1 codec idea cycle on computed rounding, user G-104). E-0171 (GPU 0) and E-0172 (GPUs 1-7) continue.
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.
