@@ -1,0 +1,462 @@
+{
+ "budgets": {
+  "6998368": {
+   "plans": {
+    "native": {
+     "bytes": 6998368,
+     "hist": {
+      "2": 491,
+      "3": 69,
+      "4": 113,
+      "6": 76,
+      "8": 19
+     },
+     "sha256": "e47c782a714193d5d1e64607be6216f23019196387d52e9c6347f0fd88d0c1c8"
+    },
+    "lin": {
+     "bytes": 6998368,
+     "hist": {
+      "2": 539,
+      "3": 75,
+      "4": 51,
+      "6": 50,
+      "8": 53
+     },
+     "sha256": "9fc2b5f2c1cfc92262fa3a7d4c0e62b97954f67f816711dee8880ce302b0e3c9"
+    },
+    "quad": {
+     "bytes": 6998368,
+     "hist": {
+      "2": 475,
+      "3": 99,
+      "4": 101,
+      "6": 70,
+      "8": 23
+     },
+     "sha256": "f6ef29e78a2d824cc69d47ff608907227dec899579fa8803307ae68f22289847"
+    },
+    "lin_step": {
+     "bytes": 6998368,
+     "hist": {
+      "2": 531,
+      "3": 72,
+      "4": 65,
+      "6": 52,
+      "8": 48
+     },
+     "sha256": "89d27ff63d67de744bfeac36a6b075294fab01861ab5447d301a8afbf7927348"
+    },
+    "quad_step": {
+     "bytes": 6998368,
+     "hist": {
+      "2": 459,
+      "3": 99,
+      "4": 120,
+      "6": 77,
+      "8": 13
+     },
+     "sha256": "b2d33904a11e6b64d79fe4125100dd5ed489d5e42dcedbb10a1e587077574261"
+    },
+    "cw": {
+     "bytes": 6998368,
+     "hist": {
+      "2": 539,
+      "3": 103,
+      "4": 21,
+      "6": 40,
+      "8": 65
+     },
+     "sha256": "7c9cc855675df7d6f06e42e14e28f25e3e5ce490cfb93912a64199a56566db76"
+    }
+   },
+   "pairs": {
+    "native|lin": {
+     "changed": 144,
+     "layer_bytes_moved": 108544,
+     "spearman": 0.9309856673808031
+    },
+    "native|quad": {
+     "changed": 42,
+     "layer_bytes_moved": 31744,
+     "spearman": 0.9743642646478426
+    },
+    "native|lin_step": {
+     "changed": 117,
+     "layer_bytes_moved": 84480,
+     "spearman": 0.9413461858645015
+    },
+    "native|quad_step": {
+     "changed": 51,
+     "layer_bytes_moved": 36096,
+     "spearman": 0.9569637444312065
+    },
+    "native|cw": {
+     "changed": 348,
+     "layer_bytes_moved": 409856,
+     "spearman": 0.3181333949162033
+    },
+    "lin|quad": {
+     "changed": 144,
+     "layer_bytes_moved": 98560,
+     "spearman": 0.9097897352113838
+    },
+    "lin|lin_step": {
+     "changed": 27,
+     "layer_bytes_moved": 30720,
+     "spearman": 0.9843559873106829
+    },
+    "lin|quad_step": {
+     "changed": 189,
+     "layer_bytes_moved": 130048,
+     "spearman": 0.8992966781592885
+    },
+    "lin|cw": {
+     "changed": 304,
+     "layer_bytes_moved": 390656,
+     "spearman": 0.3207455688653817
+    },
+    "quad|lin_step": {
+     "changed": 117,
+     "layer_bytes_moved": 77056,
+     "spearman": 0.920328284441443
+    },
+    "quad|quad_step": {
+     "changed": 45,
+     "layer_bytes_moved": 43264,
+     "spearman": 0.9757286654778539
+    },
+    "quad|cw": {
+     "changed": 356,
+     "layer_bytes_moved": 416000,
+     "spearman": 0.31293893916749843
+    },
+    "lin_step|quad_step": {
+     "changed": 162,
+     "layer_bytes_moved": 108032,
+     "spearman": 0.9078007086658332
+    },
+    "lin_step|cw": {
+     "changed": 311,
+     "layer_bytes_moved": 395520,
+     "spearman": 0.3145044441285254
+    },
+    "quad_step|cw": {
+     "changed": 371,
+     "layer_bytes_moved": 424192,
+     "spearman": 0.314632789553781
+    }
+   },
+   "cost_matrix": {
+    "native": {
+     "native": 0.0008593122393733789,
+     "lin": 0.001571959821330742,
+     "quad": 0.000915031213472044,
+     "lin_step": 0.0014770211130814238,
+     "quad_step": 0.0010190386632219473,
+     "cw": 63134.87890625
+    },
+    "lin": {
+     "native": 0.0011216105332189441,
+     "lin": 0.0011844215889104009,
+     "quad": 0.0011804879115504222,
+     "lin_step": 0.0011604729207508808,
+     "quad_step": 0.001501171906404976,
+     "cw": 60005.921875
+    },
+    "quad": {
+     "native": 0.0008774625466373609,
+     "lin": 0.0014803961422935321,
+     "quad": 0.0008873548800459088,
+     "lin_step": 0.0013985774346095073,
+     "quad_step": 0.0009998725768967985,
+     "cw": 62434.578125
+    },
+    "lin_step": {
+     "native": 0.0010393548375890226,
+     "lin": 0.0011920062352971748,
+     "quad": 0.0010853263180847174,
+     "lin_step": 0.0011579046278628003,
+     "quad_step": 0.0013544752915389973,
+     "cw": 60834.51953125
+    },
+    "quad_step": {
+     "native": 0.0008935759934547554,
+     "lin": 0.0017292627452106385,
+     "quad": 0.0009094604040942297,
+     "lin_step": 0.001619195427911252,
+     "quad_step": 0.000974029169972915,
+     "cw": 64296.53515625
+    },
+    "cw": {
+     "native": 0.02702219346189559,
+     "lin": 0.009734407372609919,
+     "quad": 0.030587762363557848,
+     "lin_step": 0.011123980116072605,
+     "quad_step": 0.04148971269634419,
+     "cw": 16373.4130859375
+    }
+   },
+   "own_price_gain_vs_native_plan": {
+    "native": {
+     "own_price_native": 0.0008593122393733789,
+     "own_price_new": 0.0008593122393733789,
+     "ratio": 1.0
+    },
+    "lin": {
+     "own_price_native": 0.001571959821330742,
+     "own_price_new": 0.0011844215889104009,
+     "ratio": 0.7534681057609534
+    },
+    "quad": {
+     "own_price_native": 0.000915031213472044,
+     "own_price_new": 0.0008873548800459088,
+     "ratio": 0.9697536728598376
+    },
+    "lin_step": {
+     "own_price_native": 0.0014770211130814238,
+     "own_price_new": 0.0011579046278628003,
+     "ratio": 0.7839458878466069
+    },
+    "quad_step": {
+     "own_price_native": 0.0010190386632219473,
+     "own_price_new": 0.000974029169972915,
+     "ratio": 0.9558314175178364
+    },
+    "cw": {
+     "own_price_native": 63134.87890625,
+     "own_price_new": 16373.4130859375,
+     "ratio": 0.25934021525962925
+    }
+   }
+  },
+  "9108064": {
+   "plans": {
+    "native": {
+     "bytes": 9108064,
+     "hist": {
+      "2": 230,
+      "3": 99,
+      "4": 142,
+      "6": 162,
+      "8": 135
+     },
+     "sha256": "bd180ecbd397fe9fed8a86d350dd79996bc1904ad879a779fc806a9f3fff2caf"
+    },
+    "lin": {
+     "bytes": 9108064,
+     "hist": {
+      "2": 334,
+      "3": 82,
+      "4": 59,
+      "6": 78,
+      "8": 215
+     },
+     "sha256": "e510d340f74f33621baa1d22274342187777e90d134bea04dc1af6e1a3c9ffc4"
+    },
+    "quad": {
+     "bytes": 9108064,
+     "hist": {
+      "2": 214,
+      "3": 135,
+      "4": 122,
+      "6": 157,
+      "8": 140
+     },
+     "sha256": "8c487c2564424f952bcdcbe591bbe9fd8934af4e93438edc1d13cb958bed0aa7"
+    },
+    "lin_step": {
+     "bytes": 9108064,
+     "hist": {
+      "2": 326,
+      "3": 77,
+      "4": 74,
+      "6": 83,
+      "8": 208
+     },
+     "sha256": "5546babe057c957fc971a2a8b9f209aeb3846b2e4c71f2b0f907e334ec7a76b3"
+    },
+    "quad_step": {
+     "bytes": 9108064,
+     "hist": {
+      "2": 190,
+      "3": 136,
+      "4": 148,
+      "6": 170,
+      "8": 124
+     },
+     "sha256": "c260b4a195980214216ccc6e9a9353a62f7ae595f1160f848500bc56b6d4db43"
+    },
+    "cw": {
+     "bytes": 9108064,
+     "hist": {
+      "2": 206,
+      "3": 244,
+      "4": 25,
+      "6": 101,
+      "8": 192
+     },
+     "sha256": "93f0949818f87f9e616ce64504eb70639c6bebbd5f28a6e5bbbf307938fb4316"
+    }
+   },
+   "pairs": {
+    "native|lin": {
+     "changed": 267,
+     "layer_bytes_moved": 110080,
+     "spearman": 0.9461487898026764
+    },
+    "native|quad": {
+     "changed": 49,
+     "layer_bytes_moved": 33792,
+     "spearman": 0.985409165053014
+    },
+    "native|lin_step": {
+     "changed": 245,
+     "layer_bytes_moved": 106240,
+     "spearman": 0.9500175793745843
+    },
+    "native|quad_step": {
+     "changed": 65,
+     "layer_bytes_moved": 49920,
+     "spearman": 0.9802823684797838
+    },
+    "native|cw": {
+     "changed": 508,
+     "layer_bytes_moved": 693504,
+     "spearman": 0.37329021310288996
+    },
+    "lin|quad": {
+     "changed": 266,
+     "layer_bytes_moved": 100096,
+     "spearman": 0.944757662493574
+    },
+    "lin|lin_step": {
+     "changed": 30,
+     "layer_bytes_moved": 22016,
+     "spearman": 0.9920656158939055
+    },
+    "lin|quad_step": {
+     "changed": 318,
+     "layer_bytes_moved": 127744,
+     "spearman": 0.9421197310505772
+    },
+    "lin|cw": {
+     "changed": 491,
+     "layer_bytes_moved": 729088,
+     "spearman": 0.3438609309132048
+    },
+    "quad|lin_step": {
+     "changed": 240,
+     "layer_bytes_moved": 90880,
+     "spearman": 0.9464071339905793
+    },
+    "quad|quad_step": {
+     "changed": 66,
+     "layer_bytes_moved": 45056,
+     "spearman": 0.9810189029475938
+    },
+    "quad|cw": {
+     "changed": 497,
+     "layer_bytes_moved": 692736,
+     "spearman": 0.37173405542449733
+    },
+    "lin_step|quad_step": {
+     "changed": 300,
+     "layer_bytes_moved": 113920,
+     "spearman": 0.9485296334709968
+    },
+    "lin_step|cw": {
+     "changed": 483,
+     "layer_bytes_moved": 724480,
+     "spearman": 0.34971525524038466
+    },
+    "quad_step|cw": {
+     "changed": 522,
+     "layer_bytes_moved": 699648,
+     "spearman": 0.3621199327746616
+    }
+   },
+   "cost_matrix": {
+    "native": {
+     "native": 5.871580687146707e-05,
+     "lin": 0.000627412914290369,
+     "quad": 6.599726038654808e-05,
+     "lin_step": 0.0005563929640471678,
+     "quad_step": 5.991153549930289e-05,
+     "cw": 38386.83984375
+    },
+    "lin": {
+     "native": 7.849429193907981e-05,
+     "lin": 0.0006099774068496101,
+     "quad": 8.444407501456449e-05,
+     "lin_step": 0.0005426638338692107,
+     "quad_step": 9.00617874184198e-05,
+     "cw": 36534.1640625
+    },
+    "quad": {
+     "native": 5.942817820088996e-05,
+     "lin": 0.0006245731186573771,
+     "quad": 6.512015100047441e-05,
+     "lin_step": 0.0005539318465330711,
+     "quad_step": 5.938413189700049e-05,
+     "cw": 37736.45703125
+    },
+    "lin_step": {
+     "native": 7.429023841018476e-05,
+     "lin": 0.00061019841954235,
+     "quad": 8.064362223601194e-05,
+     "lin_step": 0.0005424611549008488,
+     "quad_step": 8.427152943303244e-05,
+     "cw": 36736.83203125
+    },
+    "quad_step": {
+     "native": 5.987505699436229e-05,
+     "lin": 0.0006338414553363331,
+     "quad": 6.594073462867913e-05,
+     "lin_step": 0.0005621511815481497,
+     "quad_step": 5.851925692124689e-05,
+     "cw": 38421.61328125
+    },
+    "cw": {
+     "native": 0.005260567263012935,
+     "lin": 0.0025226114406512964,
+     "quad": 0.005649719912965517,
+     "lin_step": 0.002737073511880533,
+     "quad_step": 0.00763402973669315,
+     "cw": 9564.1689453125
+    }
+   },
+   "own_price_gain_vs_native_plan": {
+    "native": {
+     "own_price_native": 5.871580687146707e-05,
+     "own_price_new": 5.871580687146707e-05,
+     "ratio": 1.0
+    },
+    "lin": {
+     "own_price_native": 0.000627412914290369,
+     "own_price_new": 0.0006099774068496101,
+     "ratio": 0.9722104740855084
+    },
+    "quad": {
+     "own_price_native": 6.599726038654808e-05,
+     "own_price_new": 6.512015100047441e-05,
+     "ratio": 0.9867099121851965
+    },
+    "lin_step": {
+     "own_price_native": 0.0005563929640471678,
+     "own_price_new": 0.0005424611549008488,
+     "ratio": 0.974960486478873
+    },
+    "quad_step": {
+     "own_price_native": 5.991153549930289e-05,
+     "own_price_new": 5.851925692124689e-05,
+     "ratio": 0.9767610933945734
+    },
+    "cw": {
+     "own_price_native": 38386.83984375,
+     "own_price_new": 9564.1689453125,
+     "ratio": 0.24915228719640753
+    }
+   }
+  }
+ }
+}
