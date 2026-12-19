@@ -4,5 +4,5 @@ export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} E126_S=1 E126_AUTO=$X159/
 cd /SSD/actquant_rloop/E-0171/out
 for cm in "$@"; do c=${cm%%:*}; m=${cm##*:}
   echo "== class $c mask $m"
-  EQ_NEW=/SSD/actquant_rloop/E-0171/code/var/DXS.py EQ_PERN="{\"$c\": {\"dx\": $m}}" python3 -u /SSD/actquant_rloop/E-0171/code/eqk171.py eqk_s.json 256 3 all $c 8 2>&1 | grep -E "^DM|^\{" 
+  EQ_NEW=${EQ_NEWP:-/SSD/actquant_rloop/E-0171/code/var/DXS.py} EQ_PERN="{\"$c\": {\"dx\": $m}}" python3 -u /SSD/actquant_rloop/E-0171/code/eqk171.py eqk_s.json 256 3 all $c 8 2>&1 | grep -E "^DM|^\{" 
 done

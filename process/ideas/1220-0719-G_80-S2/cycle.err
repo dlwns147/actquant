@@ -19,3 +19,4 @@ slot free, starting
 [agy] print timeout after 9m30s with turn in progress; returning partial output
 error: print timeout after 9m30s with the turn still in progress; the response is partial
 AGY_ERROR: {"short_error":"print timeout after 9m30s with the turn still in progress; the response is partial","status":"DEADLINE_EXCEEDED","retryable":false,"reason":"print_timeout"}
+ended: next: python3 scripts/idea.py brief 1220-0719-G_80-S2 experiments/<E>/calls/exec_pN.PROMPT.md <operations.md>, then ex

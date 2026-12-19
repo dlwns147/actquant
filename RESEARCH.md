@@ -8,7 +8,6 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8. E-0168 reading (process/readings/E-0168-p4): next derivation = first-passage split (stop after a correct answer vs path change), for the replan.
 - Scope (user G-99, 12-20 05:0x): long-input tasks deferred; long output (MATH, ZebraLogic) only; RULER guards in E-0169/E-0170 read as not measured.
-- Idle: Slurm (no plan-named work until the S1/S2 trials; no filler).
 - Reply owed: none. G-97: codec may change if hardware-friendly. Kit 3535a09 (12-20 06:2x).
 - Watch --ok: /data-store1 94 % (nothing deleted).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d), KV first (G-81), JSD as the required score (G-87).
@@ -21,7 +20,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Reading E-0169-p5 (Codex astra, 06:43, process/readings/E-0169-p5/reading.md): winner none; A1/B1 stopped; HX1017 +14.1 / +9.8 is an open opportunity; next = one cause analysis on the existing 512 x 2 selector rows (why the empty-history selector picks HX1017, zero generations) -> replan. PI's own adds a confirmation of HX1017 vs DB7 on unread items; both go into the replan after the E-0170 reading.
 - Replan 06:46: 1220-0646-G_80 (Codex astra writes blind; PI draft process/plans/G-80.draft.md: deficit = termination failure, S1 idea cycle, S2 2x2 {DB7,HX1017} x {rtn,quad} confirmation, S3 rescue/damage split). Review 1220-0635 answered (DEC-1220-h, all six taken). Question owed to the user: allowed slowdown for the dither (G-97 hardware-friendly).
 - Plan 1220-0646-G_80 06:5x: Codex's blind plan = S1 idea cycle on a width-to-successful-completion model at a fixed codec, new common plan pool incl. HX1017/DB7, empty-history rule on disjoint prompts; PI's adds a 2x2 {DB7,HX1017} x {rtn,quad} confirmation and a stored-row rescue/damage split. Differ on the codec arm -> referee (astra) running.
-- Running 07:2x: idea cycles 1220-0719-G_80-S1 (width costs) and -S2 (computed rounding), each PI/Codex/Gemini blind; E-0171 p1 (GPU 0), E-0172 p1 (GPUs 1-7).
+- Running 07:5x: E-0173 p1 = trial of 1220-0719-G_80-S2 (computed rounding at HX1017 widths: nearest, quad, SR-q stochastic rounding, B2 direct decode; E-0169 items; build, replay screen, lock, launch on Slurm RTXPro6000 until gs15 GPUs free). E-0174 p1 = trial of 1220-0719-G_80-S1 (A1: own-rollout exit-hazard head pricing + MCKP re-plan vs DB7, HX1017, G7, FP167, E172_ctl; E-0172 inputs, freeze before verdicts). E-0171 (GPU 0), E-0172 (GPUs 1-7) continue.
 - E-0169 and E-0170: all runs ended, read (process/readings/E-0169-p5, E-0170-fin); their next steps are folded into 1220-0646-G_80 S1 and E-0172.
 - Closed 12-20: E-0169 (A1 rejected; finding HX1017 +14.1/+9.8), E-0170 (quad dither MATH +16.3, Zebra finished accuracy -11.8); outcome lines and observations written.
 - Next ~07:45: `plan G-80` with the user's G-104 (codec rounding ideas through the process) once their words are 10+ min old; the width-cost idea cycle 1220-0646-G_80-S1 keeps running.
