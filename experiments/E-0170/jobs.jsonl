@@ -13,3 +13,4 @@
 {"run_id": "E-0170-score", "event": "ended", "status": "stopped", "why": "user G-99: long-input deferred; quad_ruler and iid_ruler killed (exact PIDs) ~22 min in; all 12 MATH/ZebraLogic lines done; GPUs 1,4,7 released to E-0169", "at": "2026-12-20T05:06"}
 {"exp": "E-0170", "event": "release", "lanes": "gs15 GPU 1,4,7", "call": "E-0170 scoring ended (RULER deferred by the user)", "at": "2026-12-20T05:06"}
 {"run_id": "E-0170-fin", "event": "ended", "status": "done", "why": "locked analysis on stored rows; MATH+Zebra only, RULER deferred (G-99); flag useful gain (script prints unresolved: ruler input empty)", "gpu_h": 0, "at": "2026-12-20T06:40"}
+{"run_id": "E-0170-score", "event": "end", "status": "done", "at": "2026-12-20T07:00", "note": "reconciled: no process on gs15 (all 8 GPUs empty 06:40)"}
