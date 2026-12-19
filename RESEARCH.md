@@ -3,16 +3,16 @@
 Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 
 ## Now
-- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8, credited to the allocator: against the GGA+PW rule 7 MB +27.8 MATH / +37.7 Zebra (E-0168, unused items); 9.1 MB MATH +3.7+-1.2 (dev) and +1.5 n.s. (new items), Zebra +3.5 [0.03, 7.05]; 10.1 MB the rule is nominally ahead. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1).
+- Goal status: G-80 state cost model beats published state modeling: NOT MET; KV cost model: NOT MET. Best: DP over GGA's own 2K Eq. 8, credited to the allocator: against the GGA+PW rule 7 MB +27.8 MATH / +37.7 Zebra (E-0168, unused items); 9.1 MB MATH +1.5 n.s. (new items), Zebra +3.5 [0.03, 7.05]; 10.1 MB the rule is nominally ahead. Cycles completed: 0. Closed since the last strategy review: 1 (tbr1).
 - Plan: G-80: 1219-1822-G_80 (Codex's; DEC-1219-ak): S1 idea cycle at 6,998,368 B state, K3 KV, plan orders frozen first -> replan. Missing link: a benchmark-free price that picks other widths than Eq. 8 and C_w and wins on accuracy.
 - Method in use: ours = none; running recipe = DP over GGA 2K Eq. 8, menu {2,3,4,6,8}, four-head screen at >= 4 bit; KV = uniform K3.
 - Math target: equation from widths to a benchmark-free state cost that orders equal-byte plans better than Eq. 8.
 - Scored 23:18, E-0168 (7 MB, 930 MATH / 546 Zebra unused items x 2 seeds, reference execution; PI and Codex agree, DEC-1219-ar): MATH / Zebra DB7 53.2 / 66.8, GGA+PW 25.4 / 29.1, A1 51.3 / 65.5, B1 54.6 / 68.6, sham 55.8 / 67.8; RULER 91.2-91.3 all. No winner: A1 below its sham (-4.5, resolved), B1 +1.4 [-1.2, +4.0]. DB7 minus GGA+PW +27.8+-1.3 / +37.7+-1.7 (allocator, not a cost model).
-- Retired 12-19: K4 kept response (DEC-1219-ah); first-power width price (DEC-1219-ai: slow fall = width-free fp8 queue floor + saturation at 2-3 bits).
+- Retired 12-19: K4 kept response (DEC-1219-ah); first-power width price (DEC-1219-ai).
 - Reply owed: none. G-97: codec may change if hardware-friendly.
 - Running: E-0169 p1-p3 (gs15, started 23:33; preparation, scoring call after it): does a rank-1 carry of the rounding residual (Claude, codec change) or choosing plans by how often free continuation ends its reasoning (Codex) beat DB7 and the E-0168 plans at 7 MB, on fresh items; <= 64 GPU-h.
 - Next: lock + scoring (8 arms), reading, then `replan` (round 2 is the last). KV: no test ready.
-- Done today: E-0156: STEP+PW and PACE-4/8 lose 7-20 points to the DP; fp32 state better only at 7 MB (+31 / +67). E-0157 / 0158: norm drift in 5 heads from scale feedback, harm not shown. E-0159: seven plans at one peak. E-0161 / 0163 / 0164: engine equals the reference after RC=0 but one boundary code; 3.1-5.2k tok/s. E-0162: seven arms fit 41-62 GPU-h on unused items.
+- Done 12-19: E-0156: STEP+PW and PACE-4/8 lose 7-20 points to the DP. E-0157 / 0158: norm drift in 5 heads, harm not shown (E-0168: bounding it does not help). E-0161 / 0163 / 0164: engine equals the reference after RC=0.
 - Closed 12-19: lup1, fpt1, ops1, tbr1 (known); E-0144 p2, E-0154 unresolved. 21 plans confirm only >= 0.91.
 - Watch `--ok`: /data-store1 90 % (nothing deleted).
 - Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups in state costs (G-62), gradient costs as OUR method (DEC-1217-d, PI decision), KV first (G-81), JSD as the required score (G-87).

@@ -2,3 +2,6 @@
 
 status: running
 Trial text: process/ideas/1219-1822-G_80-S1-2/trial.md. Calls: p1 carry codec and the chunked scoring path; p2 exit-survival selectors; p3 fresh manifests and analysis code; a later call locks and scores.
+
+## p1
+status: prepared (blocked on GPUs). Carry codec written in the reference (`code/p1/carry169.py`), non-verdict gate frozen (`results/probes/p1_gate_frozen.md`), but no free GPU on p1's lanes 0-2 (p3 held them), so the gate, the chunked path (`results/probes/path.md`: not built) and the engine kernel are not done. One 7 s smoke ran co-resident on GPU 0 (code check only, disclosed in p1.md). Details and commands: `results/probes/p1.md`.

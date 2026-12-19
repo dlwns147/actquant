@@ -1,0 +1,15 @@
+{
+ "name": "E-0169 p2 exit-survival selectors (A1 and its empty-history control), frozen before any candidate ran",
+ "candidates": {"DB7": "E-0159/plans/plan_DB7.pt", "B1": "E-0168/plans/plan_B1.pt (E-0168 replay-search plan)", "a": "E-0159/plans/plan_a.pt", "b": "E-0159/plans/plan_b.pt", "c": "E-0159/plans/plan_c.pt", "d": "E-0159/plans/plan_d.pt", "HX1017": "E-0159/plans/plan_HX1017.pt", "G7": "E-0159/plans/plan_G7.pt"},
+ "candidate_plan_sha256": {"DB7": "4a5692fb71689d8a24343a73d4c53096a42dfbddc94244feefdc58d9f1563a64", "B1": "f7c0232ea460097dd61878a1c0bcf4bbdc7872230e83ae4c7764c85a87a955eb", "a": "deb606146f5cc55733ef7aa24cc7f2ee21ef8373cbc377f495e781984d36eb7c", "b": "8aa546f91e50c9242d54c8e7e445e9a3ce71646c7aacd25990776018b4ed3264", "c": "7708b7eea09e2c685c508ef1f42607f28050a281eae458ad3efcdec44d6c5a94", "d": "1678a59891008874f3fe64f25bb961917ec555c9cfa2c5cca6b4d2458a49363a", "HX1017": "5ed2465dedcbe319e35a81a7a747e8bc8fb45dfc266f3cbdad92e79160e2991d", "G7": "ec138cc540de93c081483dc0433a00179645380efc23a0d59a85eddab9fffe02"},
+ "prompts": "512 DeepScaleR-Preview problems, non-benchmark (8-gram >20% or exact match with MATH train/test, MATH-500, AIME-2024, every item file of E-0132/E-0162-E-0168 removed; cal76/c24 prompts removed), seed 169; E-0169/p2/prompts512.json sha256 a6451d68a82aa00efadf06e796db1fb4ba7e7b2024a95b797ece5863471c5f67",
+ "teacher_manifest_sha256": "48c79f68fa69c1b37384c079f5290f86ff46f06c6756447dc5c305397e355fb2",
+ "teacher": "original Qwen3.5-4B weights, bf16, plain vLLM, no state or KV quantization, thinking ON, T 1.0 top_p 0.95 top_k 20, cap 16384",
+ "A1_prefix": "reasoning length L = index of the first </think> token in the teacher generation, or all generated tokens when none; prefix m = floor(floor(L/2)/128)*128 teacher tokens after the chat-template prompt; replayed into each candidate's own state codec and K3 cache",
+ "continuation": "engine seeds 169001 + prompt idx and 169002 + prompt idx (two common seeds, same for every candidate and both selectors); decoding = engine 'prod' sampler (T 1.0, top_p 0.95, top_k 20) as the verdict runs; A1 remaining horizon = 16384 - m generated tokens; control = original prompt with 16384",
+ "statistic": "per candidate and selector: prompt-mean over the 512 prompts (in manifest order) of the fraction of the 2 seeds whose continuation did not emit the </think> token within its horizon",
+ "selection": "minimum statistic wins; ties by Eq. 8 additive error (lower), then candidate name (alphabetical, ASCII)",
+ "control": "same prompts, seeds, statistic and tie-break, generation from the original prompt with the whole 16384",
+ "engine": "E-0168 reference-codec engine (E168_QUOT=1 E163_RC0=1 E168_REFFIT=1), K3 g128 KV, plan file as state codec, MF 512, run169sel.py = run168.py + task sel",
+ "dev_only_fallbacks": "none declared; if p1 path.md names the whole-prompt fallback the prefix is part of the prompt for both selectors (stated in p2.md)"
+}

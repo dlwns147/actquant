@@ -1,0 +1,8 @@
+# E-0169 p2: correction of the order, then go on with the same call
+You were stopped for this correction; your detached jobs on gs15 were left running. Everything in calls/exec_p2.PROMPT.md still holds except what follows.
+
+1. The whole-prompt path must not serve the conditional selector (current A1). It rounds the state once at the end of the teacher prefix, so the candidates would continue from almost unquantized history, which is the thing this selector measures. The note in path.md that names it as provisional does not apply to A1. `sel_a1` waits for the real 128-token chunk path: p1 goes on now and rewrites results/probes/path.md with the first line `status: ready` (or `status: cannot be built`, with evidence) when it is decided.
+2. The control selector starts from the original prompt. Show with the manifest how many of the 512 prompts are longer than 128 tokens: for those of at most 128 tokens both paths are the same. Run the control now, the whole frozen manifest, two seeds, eight candidates, interleaved, on GPUs 3, 4 and 6. If more than 5 % of the prompts are longer than 128 tokens, queue those prompts last, so that they run on the chunk path when it is ready.
+3. GPU 7 now belongs to p1. Let a running preflight shard there end, then leave it. Later, when path.md says ready, use 3, 4, 6 and any of 0-2 that shows < 100 MiB and that p3 no longer uses.
+4. Write in p2.md that the preflight of `sel_a1` on the whole-prompt path is a code check only and enters no statistic.
+5. If the control is finished and path.md is still not decided, write p2.md with the state, the exact commands to run `sel_a1`, and end with `status: launched` or `prepared`; do not poll for hours.
