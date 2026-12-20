@@ -38,3 +38,4 @@ process/watch_reported.txt
 process/calls_ended.txt
 process/last_wake.txt
 process/ended_seen.json
+experiments/*/results/truth_out/

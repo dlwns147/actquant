@@ -36,3 +36,4 @@
 {"run_id": "E-0181-j1", "event": "done", "where": "gs15 aqrl_main", "gpu": 3, "at": "2026-12-20T21:08:26+09:00"}
 {"run_id": "E-0181-f5", "event": "submitted", "where": "gs15 aqrl_main", "gpu": "3,4,5", "cmd": "stages/f5worker.sh x3 (8 runs R2H/quad x math730/zebra546 x 2 seeds)", "at": "2026-12-20T21:08:26+09:00"}
 {"run_id": "E-0181-f5", "event": "eta", "eta": "2026-12-21T07:33"}
+{"run_id": "E-0181-f5", "event": "done", "where": "gs15 aqrl_main", "gpu": "3,4,5", "at": "2026-12-21T07:25:49+09:00"}

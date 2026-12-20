@@ -1,15 +1,15 @@
 # E-0181 finding: cheap quad dither state kernel (Qwen3.5-4B GatedDeltaNet, 2-bit state heads), gs15 GPU 1
 
 ## Answer
-1. **Bit-identity with the psi table was NOT reached and cannot be reached by construction; the cause is found.** It is not psi, not the hash, not the table load. Any change to the integer side of the kernel moves the compiler's decisions on how the fp32 multiply-add pairs of the reductions are evaluated (a `t = sum_k(k*x)` column sum in the table build equals `fma(k0, x0, RN(k1*x1))` in 100 % of 77,824 columns, while in the baseline build it is fused in columns 0-16 of every 32-column block and plain in columns 17-31), so a different build gives a different 1-ulp pattern in O' (about 2-8 % of elements, up to a few ulp). Layout of the reduction operand was a second, separate cause for the first table build (spt[1,4] vs spt[1,1] order [0,1]); a transposed table plus a runtime stride (`PS`, `do_not_specialize`) made all 21 `tt.reduce` operand layouts identical to the baseline and the sums still differ.
+1. **Bit-identity with the psi table was NOT reached and was not reached by any variant I built; the cause is found as the most consistent explanation (probe kernels and a torch model reproduce the fusion pattern, but I did not prove that no build could match).** It is not psi, not the hash, not the table load. Any change to the integer side of the kernel moves the compiler's decisions on how the fp32 multiply-add pairs of the reductions are evaluated (a `t = sum_k(k*x)` column sum in the table build equals `fma(k0, x0, RN(k1*x1))` in 100 % of 77,824 columns, while in the baseline build it is fused in columns 0-16 of every 32-column block and plain in columns 17-31), so a different build gives a different 1-ulp pattern in O' (about 2-8 % of elements, up to a few ulp). Layout of the reduction operand was a second, separate cause for the first table build (spt[1,4] vs spt[1,1] order [0,1]); a transposed table plus a runtime stride (`PS`, `do_not_specialize`) made all 21 `tt.reduce` operand layouts identical to the baseline and the sums still differ.
 2. **A non-identical candidate (R2H) meets the kernel target.** psi replaced by an additive lattice (per-row term + per-column term, one add per element), d from mantissa bits (no int-to-float convert), y = x/(rr c) by two reciprocal products, level index computed directly. State kernels (24 layers, 256 rows, GPU 1): rtn 17.02 ms, quad 27.74 ms, **R2H 18.60 ms = +9.3 % over rtn** (3 of 4 passes; the 4th pass 18.01, +5.9 %), quad +63 %.
 3. **Engine, warm: R2H first-30-s rate 6,258 tok/s = 97.3 % of rtn (6,432) and above the 6,000 bar; 300 s window 4,390 vs rtn 4,675 and quad 3,788.** The sustained 300 s window stays below 6,000 for every codec including rtn (fixed mix, live rows fall 256 -> ~190).
-4. **Accuracy: frozen rule on the 200-item PoC says REJECT (R2H 77.5 % vs quad 80.5 %, -3.0 pp [-8.0, +2.0]); the controls show that this is noise, and an extended disjoint set shows no loss (+2.9 pp [-0.1, +5.9] on 730 MATH).** Details in items 5-6. Per your rule I report the frozen outcome as reject; I do not claim "quality-preserving" from the frozen set.
+4. **Accuracy: frozen rule on the 200-item PoC says REJECT (R2H 77.5 % vs quad 80.5 %, -3.0 pp [-8.0, +2.0]); the controls show the PoC difference is within the sensitivity of the measurement (equal-length generations were jointly capped, so the controls do not prove it is pure noise), and an extended disjoint set shows no loss (+2.9 pp [-0.1, +5.9] on 730 MATH).** Details in items 5-6. Per your rule I report the frozen outcome as reject; I do not claim "quality-preserving" from the frozen set.
 
 ## 1. Cause of the table 1-ulp discrepancy (A)
 | step | evidence |
 |---|---|
-| E-0171 table build H differs from final in O' | reproduced: 3.4-6.4 M of ~46 M O' elements differ at step 0 on layers 0/5 (class 2, DM 1), maxabs 4.8e-7 |
+| E-0171 table build H differs from final in O' | reproduced: 3.4-6.4 M of ~79.7 M active O' elements (earlier text said ~46 M; the denominator was wrong) differ at step 0 on layers 0/5 (class 2, DM 1), maxabs 4.8e-7 |
 | decoded x is identical | probe kernels (CHK 2 stores x), layer 5, 33.5 M elements: 0 differ; k, and k*x products also 0 differ |
 | the column sum t differs | probe CHK 3 stores t: 39,437 of 155,648 columns differ (25 %), every k of such a column differs |
 | reduction operand layouts | `redlayout.py` on the ttgir: table build H has spt[1,4]/order[1,0] for two of 21 `tt.reduce` (the 128x32 ones), baseline spt[1,1]/order[0,1]; the transposed table H2 (+ runtime stride) makes all 21 equal. t still differs. |
@@ -75,3 +75,23 @@ R2H on the 730 MATH items of E-0178's confirmation (seed 162001), paired with it
 
 ## Files
 `code/kernel/gdn126s_final.py` (baseline), `code/var/V_R2H.py` (candidate; also V_R2, V_R2D, V_R2E, V_R2F, V_R2G, V_H1, V_L1, V_K, H2, probes P*.py), `code/{redlayout,diag181,diag2_181,chk181,kbench181,dith181,ptxcount181,cmp181,cmp730_181}.py`, `code/stages/*181.sh`, `code/chain181{,b,c}.sh`, `results/out/` (kb*, ref181*, chk181*, hash, windows, gather181.json), `results/poc/` (scored rows without text, cmp181.json), `results/poc730/`.
+
+
+## F5 follow-up (research review 1221-0345 F5): prefill codec fix and frozen non-inferiority run
+
+**Prefill bug (independent check c1).** The torch-side prefill encode (piece ends, prompt end, `fit_dither`) used the old hash psi and 24-bit d while the kernel decoded with R2H, on 11/200 PoC and 32/730 extended prompts (those longer than 128 tokens). Fix: `dithlib170.py` and `d170.py` now apply R2H (psi lattice, 23-bit d, reciprocal-product y) on every encode path when `E181_CODEC=r2h`. The earlier PoC/extended R2H numbers (items 4-6) therefore partly used the old prefill and are superseded by the F5 run below. The seed label 172001 is score177's `172000+s` naming for launch seed 162001.
+Verification (stage/join check, 8 Zebra items with prompts 854-1025 tokens = 7-9 pieces, 192 layer checks): join_values 64,356,352, join_differ 0; decode differ 0; step_big 0; enc_stage_differ 3 of 210.5 M (boundary roundings). `results/f5/join_check.txt`.
+
+**Frozen rule** `results/frozen_rule_f5.md` (sha256 c78505d4fc1e54d17a5e85bfdbcd3f33696d1d6c1d799a138c72d4ba07b8f2fd, written before generation). Margin = 2 x paired SE of the 930-item MATH data = 2 x 1.321 = 2.64 pp. 8 runs (R2H/quad x 730 MATH / 546 Zebra x seeds 162001, 162002), same engine/MF 512/plan HX1017/cap 16,384, GPUs 3/4/5. Quad rerun is text-identical to E-0178's HX1017 rows in all 2,552 (item, seed) generations, so the quad arm is also E-0178's.
+
+| task | outcome | R2H | quad | diff pp [95 % CI, item-paired, 10k] |
+|---|---|---|---|---|
+| MATH 730 | accuracy | 79.18 | 78.29 | +0.89 [-1.23, +3.01] |
+| MATH | cap share | 15.48 | 15.68 | -0.21 [-1.92, +1.51] |
+| MATH | finished accuracy | 93.68 | 92.85 | +0.83 [-0.71, +2.32] |
+| Zebra 546 | accuracy | 85.44 | 85.90 | -0.46 [-2.29, +1.37] |
+| Zebra | cap share | 12.00 | 12.27 | -0.27 [-1.65, +1.10] |
+| Zebra | finished accuracy | 97.09 | 97.91 | -0.83 [-2.26, +0.62] |
+| Zebra | solution retention (finished) | 97.29 | 98.02 | -0.72 [-2.09, +0.64] |
+
+Verdict by the frozen rule: NON-INFERIOR on both tasks (all lower bounds > -2.64 pp, cap-share upper bounds < +2.64 pp). Caveat: the margin is wide relative to the 1-2 pp effects the project cares about; Zebra accuracy lower bound -2.29 is close to it. Files: `results/f5/{an.log,f5res.json,f5.log}`. R2H costs +9 % kernel time vs rtn (quad +63 %).

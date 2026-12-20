@@ -1,0 +1,16 @@
+2026-12-20T21:08:26Z start r2h_math_s1 gpu 3
+2026-12-20T21:08:46Z start quad_math_s1 gpu 4
+2026-12-20T21:09:06Z start r2h_zebra_s1 gpu 5
+2026-12-20T21:29:17Z done r2h_math_s1 gpu 3 rc 0
+2026-12-20T21:29:17Z start quad_zebra_s1 gpu 3
+2026-12-20T21:29:57Z done r2h_zebra_s1 gpu 5 rc 0
+2026-12-20T21:29:57Z start r2h_math_s2 gpu 5
+2026-12-20T21:33:00Z done quad_math_s1 gpu 4 rc 0
+2026-12-20T21:33:01Z start quad_math_s2 gpu 4
+2026-12-20T21:51:03Z done r2h_math_s2 gpu 5 rc 0
+2026-12-20T21:51:03Z start r2h_zebra_s2 gpu 5
+2026-12-20T21:52:32Z done quad_zebra_s1 gpu 3 rc 0
+2026-12-20T21:52:32Z start quad_zebra_s2 gpu 3
+2026-12-20T21:56:53Z done quad_math_s2 gpu 4 rc 0
+2026-12-20T22:11:40Z done r2h_zebra_s2 gpu 5 rc 0
+2026-12-20T22:15:34Z done quad_zebra_s2 gpu 3 rc 0

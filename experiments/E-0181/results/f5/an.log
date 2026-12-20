@@ -1,0 +1,11 @@
+math ['quad', 'r2h']
+math acc r2h 79.18 quad 78.29 diff +0.89 [-1.23, 3.01]
+math cap r2h 15.48 quad 15.68 diff -0.21 [-1.92, 1.51]
+math facc r2h 93.68 quad 92.85 diff +0.83 [-0.71, 2.32]
+math n 730 seeds [172001, 172002] NON-INFERIOR
+zebra ['quad', 'r2h']
+zebra acc r2h 85.44 quad 85.90 diff -0.46 [-2.29, 1.37]
+zebra cap r2h 12.00 quad 12.27 diff -0.27 [-1.65, 1.10]
+zebra facc r2h 97.09 quad 97.91 diff -0.83 [-2.26, 0.62]
+zebra ret r2h 97.29 quad 98.02 diff -0.72 [-2.09, 0.64]
+zebra n 546 seeds [172001, 172002] NON-INFERIOR

@@ -1,5 +1,11 @@
 import json, numpy as np, sys
+sys.path.insert(0,'/SSD/actquant_rloop/work/rloop/experiments/E-0099/code')
+import tasks99
+def parsed(r):
+    p = tasks99.last_json(r['text'].split('</think>')[-1]); return isinstance(p, dict) and isinstance(p.get('solution'), dict)
 rows = [json.loads(l) for l in open('/SSD/actquant_rloop/E-0181/f5/scored.jsonl')]
+for r in rows:
+    r['_p'] = parsed(r) if r['task'] == 'zebra' and not r['hit_cap'] else False; r['text'] = None
 D = 2.64; rng = np.random.default_rng(0)
 out = {}
 for task in ('math', 'zebra'):
@@ -15,7 +21,7 @@ for task in ('math', 'zebra'):
         n = len(a); fin = [x for x in a if not x['hit_cap']]
         d = dict(acc=100 * np.mean([x['value'] for x in a]), cap=100 * np.mean([x['hit_cap'] for x in a]),
                  facc=100 * np.mean([x['value'] for x in fin]) if fin else np.nan)
-        if task == 'zebra': d['ret'] = 100 * np.mean([bool(x.get('parsed')) for x in fin]) if fin else np.nan
+        if task == 'zebra': d['ret'] = 100 * np.mean([x['_p'] for x in fin]) if fin else np.nan
         return d
     full = {a: stats(a, range(len(ids))) for a in ('r2h', 'quad')}
     keys = list(full['r2h']); B = {k: [] for k in keys}
