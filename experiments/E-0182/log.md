@@ -19,3 +19,5 @@
 - 2026-12-21 07:15 check c1 started on finding.md (Codex astra)
 - 2026-12-21 07:49 check c1 answered: Accepted: shared counter overcounted (deployed bytes differ by the counter accounting, equal across all six plans, so comparisons stand); 'local optimum' not claimed, only selected swaps are worse; historical pairs used the old 2 pp threshold.
 - 2026-12-21 07:49 learned amended after c1: HX1017 beat five selected equal-byte swaps; this does not establish local optimality against random exchanges.
+- 2026-12-21 07:50 check c1 answered: Taken: deployed bytes are 6,997,764 B (one shared int32 row counter, not 24), gap to the DP cap 604 B; 'locally optimal' wording dropped (selected swaps, not random exchanges); historical pairs are marked as fixed-2-pp, not CI-resolved. The 0.01 GPU-h ledger instrument run goes with the next E-0182 job.
+- 2026-12-21 07:50 learned amended after c1: Ranking result stands (F3 11/12 exit, C2n/C2q/Eq8 10/12, C5/flat 2/12); deployed bytes 6,997,764 B

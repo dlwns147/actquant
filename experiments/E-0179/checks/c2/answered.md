@@ -1,1 +1,1 @@
-Accepted: V7 as coded is a different variant (signed projections summed across heads); sampler-support reading limited to FP32 replay every 32 writes. Logged 00:36; no further work (gate retired).
+Taken both: the reported V7 24/63 is a cross-head-summed variant, not the frozen headwise formula; the 'local closing decision ruled out' line is withdrawn (FP32 replay logits, 1-in-32 reads cannot show it). No rescore: gate retired (DEC-1221-a F6).

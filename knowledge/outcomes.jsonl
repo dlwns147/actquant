@@ -125,3 +125,11 @@
 {"exp": "E-0181", "date": "2026-12-21 07:49", "kind": "lab", "learned": "R2H non-inferiority (MATH +0.9 [-1.2,+3.0], Zebra -0.5 [-2.3,+1.4]) is provisional until the archived reanalysis; margin 2.64 pp overlaps prior evaluation data.", "amends": "c2"}
 {"exp": "E-0182", "date": "2026-12-21 07:49", "kind": "lab", "learned": "HX1017 beat five selected equal-byte swaps; this does not establish local optimality against random exchanges.", "amends": "c1"}
 {"exp": "E-0183", "date": "2026-12-21 07:49", "kind": "lab", "learned": "C5-DP loses to DB7T and HX1017 on MATH; B2T vs B2old budget effect unmeasured.", "amends": "c1"}
+{"exp": "E-0179", "date": "2026-12-21 07:50", "kind": "lab", "learned": "C2 ordering on the 16-plan panel is verified on 4 archived plans only; the panel does not carry to DP plans (C2DP -17.0 pp MATH)", "amends": "c1"}
+{"exp": "E-0179", "date": "2026-12-21 07:50", "kind": "lab", "learned": "V7 as scored differs from its frozen formula; local closing-token mechanism neither shown nor ruled out", "amends": "c2"}
+{"exp": "E-0179", "date": "2026-12-21 07:50", "kind": "lab", "learned": "S4 pair ordering (C5 46/63) did not predict accuracy: C5 DP plan lost 26.5 pp MATH vs HX1017 under quad (E-0183); gain over Eq. 8 confounds formula change with conditions", "amends": "c3"}
+{"exp": "E-0180", "date": "2026-12-21 07:50", "kind": "lab", "learned": "Subtractive golden-ratio Weyl collapses (MATH 9.0, Zebra 1.3); divergence concentrated in layer 22; mechanism unproven", "amends": "c1"}
+{"exp": "E-0181", "date": "2026-12-21 07:50", "kind": "lab", "learned": "R2H accuracy undetermined: earlier runs mixed old-codec prefill with R2H decode; kernel +9.3 % vs rtn stands", "amends": "c1"}
+{"exp": "E-0181", "date": "2026-12-21 07:50", "kind": "lab", "learned": "F5 non-inferiority not relied on; superseded by the corrected frozen rerun", "amends": "c2"}
+{"exp": "E-0182", "date": "2026-12-21 07:50", "kind": "lab", "learned": "Ranking result stands (F3 11/12 exit, C2n/C2q/Eq8 10/12, C5/flat 2/12); deployed bytes 6,997,764 B", "amends": "c1"}
+{"exp": "E-0183", "date": "2026-12-21 07:50", "kind": "lab", "learned": "C5q DP plan: MATH -26.5 vs HX1017, -14.5 vs DB7T; Zebra150 +16.7 vs DB7T; B2's MATH gain at equal bytes is +3.0 [-2.0,+7.5] (not resolved); B2c loses 62.5 pp, so per-layer sensitivity matters", "amends": "c1"}

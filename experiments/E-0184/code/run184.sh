@@ -6,6 +6,6 @@ s=$(date +%s); echo "{\"run_id\": \"E-0184-$TAG\", \"event\": \"started\", \"t\"
 source code/env184.sh
 for kv in "$@"; do export "$kv"; done
 export TRITON_CACHE_DIR=$P/triton_$TAG CUDA_VISIBLE_DEVICES=$G E93_MF=$MFX
-python -u code/br184.py --spec $SPEC --out out/$TAG.jsonl > logs/$TAG.log 2>&1
+python -u code/${BR:-br184}.py --spec $SPEC --out out/$TAG.jsonl > logs/$TAG.log 2>&1
 rc=$?; e=$(date +%s); echo "{\"run_id\": \"E-0184-$TAG\", \"event\": \"end\", \"rc\": $rc, \"start\": $s, \"end\": $e, \"gpu\": $G}" >> jobs_remote.jsonl
 rm -rf $P/triton_$TAG

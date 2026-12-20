@@ -1,1 +1,1 @@
-Accepted and fixed by F5: prefill used the old codec; corrected run done; impossibility and noise wording weakened; denominator corrected.
+Taken: prefill still uses the old d170 codec while decode uses R2H, so the 200-item reject and the 730 'no loss' both rest on a mixed codec; noise attribution, impossibility claim and the layer-5 denominator withdrawn/corrected. Settle_by adopted: prefill fixed, instrumented multi-chunk prefill-to-decode equality, then the pre-frozen R2H vs quad run on 730 MATH + 546 Zebra x 2 seeds with retention (DEC-1221-a F5).

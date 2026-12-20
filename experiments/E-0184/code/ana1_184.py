@@ -30,7 +30,7 @@ for f in files:
                 o['nostop'] = not r['stopped']; o['open_cap'] = o['nostop'] and not o['think_any']
                 text = tok.decode(g, skip_special_tokens=False)
                 if m['task'] == 'math':
-                    rr = dict(text=text, gen_ids=g, n_gen=len(g), hit_cap=not r['stopped'], gold=h['gold'], bench='math', task='math')
+                    rr = dict(model='hybrid', text=text, gen_ids=g, n_gen=len(g), hit_cap=not r['stopped'], gold=h['gold'], bench='math', task='math')
                     o['correct'] = float(F.score(rr, 16384, tok)['correct']) * (0 if o['nostop'] else 1)
                 else:
                     zs = tasks99.zebra_score(text.split('</think>')[-1], h['gold']) if not o['nostop'] else dict(value=0.0, parsed=False)

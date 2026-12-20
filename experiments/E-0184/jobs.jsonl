@@ -4,3 +4,16 @@
 {"run_id": "E-0184-exp1-worker-g1", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "queue184.sh 1 queue_exp1.txt 330 (Exp 1 jobs exp1_L00..L03, S06..S00; per-job events in gs15 jobs_remote.jsonl)", "at": "2026-12-21T07:29:25+09:00"}
 {"run_id": "E-0184-exp1-worker-g2", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 2, "cmd": "queue184.sh 2 queue_exp1.txt 330 (Exp 1 jobs exp1_L00..L03, S06..S00; per-job events in gs15 jobs_remote.jsonl)", "at": "2026-12-21T07:29:25+09:00"}
 {"run_id": "E-0184-exp1-worker-g7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "queue184.sh 7 queue_exp1.txt 330 (Exp 1 jobs exp1_L00..L03, S06..S00; per-job events in gs15 jobs_remote.jsonl)", "at": "2026-12-21T07:29:26+09:00"}
+{"run_id": "E-0184-exp1-worker-g0", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "queue184.sh 0 queue_exp1.txt 330 (4th Exp 1 worker, GPU 0 became free)", "at": "2026-12-21T07:55:16+09:00"}
+{"run_id": "E-0184-exp1-worker-g0", "event": "done", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "queue exhausted; 11 Exp 1 jobs rc 0, 3.32 GPU-h total incl. smoke", "at": "2026-12-21T08:32:49+09:00"}
+{"run_id": "E-0184-exp1-worker-g1", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "queue exhausted; 11 Exp 1 jobs rc 0, 3.32 GPU-h total incl. smoke", "at": "2026-12-21T08:32:49+09:00"}
+{"run_id": "E-0184-exp1-worker-g2", "event": "done", "where": "gs15 aqrl_main", "gpu": 2, "cmd": "queue exhausted; 11 Exp 1 jobs rc 0, 3.32 GPU-h total incl. smoke", "at": "2026-12-21T08:32:49+09:00"}
+{"run_id": "E-0184-exp1-worker-g7", "event": "done", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "queue exhausted; 11 Exp 1 jobs rc 0, 3.32 GPU-h total incl. smoke", "at": "2026-12-21T08:32:49+09:00"}
+{"run_id": "E-0184-smoke", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "rc 0", "at": "2026-12-21T08:32:49+09:00"}
+{"run_id": "E-0184-smoke_plainQ", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "rc 0", "at": "2026-12-21T08:32:49+09:00"}
+{"run_id": "E-0184-smoke_mf64", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "rc 0", "at": "2026-12-21T08:32:49+09:00"}
+{"run_id": "E-0184-loc-worker-g0", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "BR=br184b queue184.sh 0 queue_loc.txt 330 (Exp 2 step 0 per-layer localisation, 7 jobs x 1536 steps)", "at": "2026-12-21T08:33:29+09:00"}
+{"run_id": "E-0184-loc-worker-g1", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "BR=br184b queue184.sh 1 queue_loc.txt 330 (Exp 2 step 0 per-layer localisation, 7 jobs x 1536 steps)", "at": "2026-12-21T08:33:29+09:00"}
+{"run_id": "E-0184-loc-worker-g2", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 2, "cmd": "BR=br184b queue184.sh 2 queue_loc.txt 330 (Exp 2 step 0 per-layer localisation, 7 jobs x 1536 steps)", "at": "2026-12-21T08:33:29+09:00"}
+{"run_id": "E-0184-loc-worker-g7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "BR=br184b queue184.sh 7 queue_loc.txt 330 (Exp 2 step 0 per-layer localisation, 7 jobs x 1536 steps)", "at": "2026-12-21T08:33:29+09:00"}
+{"run_id": "E-0184-slurm-smoke", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184 smoke MF 32 job 1857687", "at": "2026-12-21T08:37:30+09:00"}

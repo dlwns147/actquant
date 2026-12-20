@@ -5,5 +5,5 @@ while true; do
   n=0; while [ $n -lt 3 ]; do [ -e $P/STOP ] && exit 0; u=$(nvidia-smi -i $G --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' '); if [ "$u" -lt 100 ]; then n=$((n+1)); else n=0; fi; sleep 20; done
   T=; while read J; do [ -z "$J" ] && continue; if mkdir $CL/$J 2>/dev/null; then T=$J; break; fi; done < $Q
   [ -z "$T" ] && exit 0
-  bash $P/code/run184.sh $T $G specs/$T.json $MFX
+  BR=${BR:-br184} bash $P/code/run184.sh $T $G specs/$T.json $MFX
 done
