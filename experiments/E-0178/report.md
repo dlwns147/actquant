@@ -1,3 +1,6 @@
 # E-0178: trial of idea cycle 1220-1342-G_80-S1 (B1 projected error growth, B2 decision-boundary exposure width costs)
 
 status: launched (p1)
+
+## 12-20 16:5x PoC change (user G-110/G-111)
+User: "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" / "바꾸라고". Cap kept (check on 116 old MATH arm pairs: 8K cap only 0.87 sign agreement with 16K, 4K 0.70; process/notes/capcut_1220.py). Scoring after the frozen held-out check is cut to a PoC: HX1017 + each distinct model allocation (B1, B2; arms identical to HX1017 or each other dropped), quad, 200 MATH items stratified by length bin from the E-0169 dev panel, one seed 162001 (~0.5 GPU-h per arm, workers on free gs15 GPUs 0-7). Resolves ~10 pp differences only; full 8-role panel only for a PoC winner. Code: mkpoc178.py, qpoc178.sh, poc178.sh, cmppoc178.py; log /SSD/actquant_rloop/E-0178/logs/poc178.log. Not done yet: B1 vs the engine's own packed state (Codex 16:1x) -- read before any claim.
