@@ -17,4 +17,6 @@ L = dict(experiment='E-0173', call='p1', written=time.strftime('%Y-%m-%dT%H:%M:%
     analysis='analysis173.py: paired by item, clustered over both seeds, B=4000, seed 173, 95 % percentile; margin +2.5 pp MATH with lower bound > 0 and > 2 SE, no resolved Zebra loss; winner rule in the docstring',
     gates='gate173.py per arm before every queue line (replay at t=63 vs nearest, divergence, switch-off sha, stage/join checks, ledger arrays)',
     queue=dict(file='/SSD/actquant_rloop/E-0173/p3/queue/queue_score173.txt', sha256=sh(f'{A}/E-0173/p3/queue/queue_score173.txt'), lines=18))
+L['amendments'] = dict(file='results/lock/amend173.json', sha256=sh(f'{R}/results/lock/amend173.json'), applied='p3 (before any verdict row)')
+L['p3_stage_fix'] = 'stages/qual.sh: log paths absolute ($X/out), cd $X/out; p1all173.sh, chain173.sh added; E-0173/p1 holds a copy of E-0170/p1/*.py (chunk169 import)'
 os.makedirs(f'{R}/results/lock', exist_ok=True); json.dump(L, open(f'{R}/results/lock/LOCK173.json', 'w'), indent=1); print('lock written', len(code), 'code hashes')

@@ -1,7 +1,7 @@
 {
  "experiment": "E-0173",
  "call": "p1",
- "written": "2026-12-20T08:08:41",
+ "written": "2026-12-20T10:11:10",
  "verdict_rows_opened": false,
  "arms": {
   "nearest": "HX1017, E170_DM=0 (E-0169 p4 rows, reused only if the switch-off sha equals E-0170 c8bd92c0 = gate173 checks it)",
@@ -48,7 +48,7 @@
   "code/test170.py": "0bb3b6d935500d44817f811713067d8819ec58205e2ef6064c9d80ca7e8e4248",
   "code/ledger170.py": "2b8464f582bfca6fc3d3f4faf40945a48f41e3b80e0d0d1e982d30b7abc3be4b",
   "code/dith173.py": "38ced83bf69f8bc857f733f1bca57ce956d20014155597ce3d8ae95578976d25",
-  "code/stages/qual.sh": "d3e42d433d0faa611b492dbdd89979ac1c91a95bebf85d153a7e72c74ff8a324",
+  "code/stages/qual.sh": "495d03600b3bfc1d64ad651b55e5d5e72863590ebc9721abb19cad5045fe8135",
   "code/slurm173.sbatch": "12ec717b20f2c4ba98436c260347dd76e3dcc6c4bc8e5e121c4f55ca57c388ac",
   "eng/e126/gdn126s.py": "bc122bca8c0546768f1e0d5d45fc24192cafbe860be96cc9d34c1ea771c7ae71",
   "eng/code/w3/gdn126s.py": "bc122bca8c0546768f1e0d5d45fc24192cafbe860be96cc9d34c1ea771c7ae71",
@@ -77,5 +77,11 @@
   "file": "/SSD/actquant_rloop/E-0173/p3/queue/queue_score173.txt",
   "sha256": "eb244d5b5e1936cfa1f2f107774273891661a34a8e402b1c6502206a3e91f0fe",
   "lines": 18
- }
+ },
+ "amendments": {
+  "file": "results/lock/amend173.json",
+  "sha256": "b265fefeef4b5d514bb2508fe27852567c6ba5492169a4237ad40ec05cfc0ead",
+  "applied": "p3 (before any verdict row)"
+ },
+ "p3_stage_fix": "stages/qual.sh: log paths absolute ($X/out), cd $X/out; p1all173.sh, chain173.sh added; E-0173/p1 holds a copy of E-0170/p1/*.py (chunk169 import)"
 }
