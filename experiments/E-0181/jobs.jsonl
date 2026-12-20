@@ -27,3 +27,7 @@
 {"run_id": "E-0181-chk", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T02:57:16+09:00"}
 {"run_id": "E-0181-chainb", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/chain181b.sh: PoC controls (200 MATH): quad+psi table (eng_H2), R2G (same codec as R2H); then chain181c.sh: R2H on 730 MATH seed 162001 (extended pair set, outside the frozen rule)", "at": "2026-12-21T02:57:16+09:00"}
 {"run_id": "E-0181-chainb", "event": "eta", "eta": "2026-12-21T04:12"}
+{"run_id": "E-0181-chainb", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T03:37:32+09:00"}
+{"run_id": "E-0181-h2hash", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "pre.sh engine hash for eng_H2 (E171_PT=1, DM=1)", "at": "2026-12-21T03:37:32+09:00"}
+{"run_id": "E-0181-h2hash", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T03:43:31+09:00"}
+{"exp": "E-0181", "event": "release", "lanes": "gs15 GPU 1", "at": "2026-12-21T03:43:31+09:00"}

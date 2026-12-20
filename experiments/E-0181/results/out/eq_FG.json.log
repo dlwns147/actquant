@@ -1,0 +1,36 @@
+PERN {2: {'fq': 1, 'fd': 0, 'nw': 2, 'dx': 0}, 4: {'rc': 0, 'wp': 1, 'fq': 1, 'fd': 0, 'nw': 2, 'dx': 0}, 6: {'rc': 0, 'wp': 1, 'fq': 1, 'fd': 0, 'nw': 4, 'dx': 0}, 8: {'rc': 0, 'wp': 1, 'fq': 1, 'fd': 0, 'nw': 2, 'dx': 0}, 16: {'nw': 4, 'fd': 0, 'dx': 0}, 3: {'rc': 0, 'wp': 1, 'fq': 1, 'fd': 0, 'nw': 4, 'dx': 0}}
+DM 0 compared 84 differ 0
+  DIFF dm 1 layer 0 step 0 codes 1
+  DIFF dm 1 layer 0 step 0 aux 5
+  DIFF dm 1 layer 0 step 1 codes 3
+  DIFF dm 1 layer 0 step 1 aux 23
+  DIFF dm 1 layer 0 step 1 o 2
+  DIFF dm 1 layer 0 step 2 codes 2
+  DIFF dm 1 layer 0 step 2 aux 37
+  DIFF dm 1 layer 0 step 2 o 3
+  DIFF dm 1 layer 0 step 3 codes 4
+  DIFF dm 1 layer 0 step 3 aux 30
+  DIFF dm 1 layer 0 step 3 o 5
+  DIFF dm 1 layer 5 step 0 codes 1
+  DIFF dm 1 layer 5 step 0 aux 19
+  DIFF dm 1 layer 5 step 1 codes 2
+  DIFF dm 1 layer 5 step 1 aux 63
+  DIFF dm 1 layer 5 step 1 o 2
+  DIFF dm 1 layer 5 step 2 codes 2
+  DIFF dm 1 layer 5 step 2 aux 59
+  DIFF dm 1 layer 5 step 2 o 4
+  DIFF dm 1 layer 5 step 3 aux 57
+  DIFF dm 1 layer 5 step 3 o 6
+  DIFF dm 1 layer 17 step 0 codes 1
+  DIFF dm 1 layer 17 step 0 aux 30
+  DIFF dm 1 layer 17 step 1 codes 1
+  DIFF dm 1 layer 17 step 1 aux 79
+  DIFF dm 1 layer 17 step 1 o 4
+  DIFF dm 1 layer 17 step 2 codes 4
+  DIFF dm 1 layer 17 step 2 aux 129
+  DIFF dm 1 layer 17 step 2 o 2
+  DIFF dm 1 layer 17 step 3 codes 10
+  DIFF dm 1 layer 17 step 3 aux 229
+  DIFF dm 1 layer 17 step 3 o 8
+DM 1 compared 84 differ 32
+{"old_dm0": [1.0486400127410889, 1.04038405418396], "new_dm0": [1.0401920080184937, 1.0400639772415161], "old_dm1": [1.2845120429992676, 1.2827199697494507], "new_dm1": [1.2486079931259155, 1.2541120052337646]}

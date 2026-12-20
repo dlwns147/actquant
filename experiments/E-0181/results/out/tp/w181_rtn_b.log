@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:03,  6.72it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:03, 129.09it/s]Loading weights:  12%|█▏        | 53/426 [00:00<00:02, 181.32it/s]Loading weights:  19%|█▉        | 81/426 [00:00<00:01, 213.36it/s]Loading weights:  25%|██▍       | 105/426 [00:00<00:01, 220.98it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 240.68it/s]Loading weights:  39%|███▉      | 166/426 [00:00<00:01, 254.35it/s]Loading weights:  46%|████▌     | 195/426 [00:00<00:00, 261.90it/s]Loading weights:  52%|█████▏    | 223/426 [00:00<00:00, 266.91it/s]Loading weights:  59%|█████▉    | 252/426 [00:01<00:00, 266.26it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 244.65it/s]Loading weights:  73%|███████▎  | 310/426 [00:01<00:00, 256.77it/s]Loading weights:  80%|███████▉  | 340/426 [00:01<00:00, 267.52it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 258.91it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 268.18it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 267.30it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 242.15it/s]
+[run168-w181_rtn_b] kv U3 state S2_GGA_PW MF 256 B 256 Tmax 17408 per_row 125.2 MiB scratch 0.52 GiB free 83.0 GiB graph True seed 169000 ready 6s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[conv126] first call (256, 8192, 1) (256, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+[e98t] 30s calls 66 live 256 pool 0 tok 17152 rate 571 tok/s prefill 256 (27s) tiers {256: 66} peak 43.3 GiB
+[e98t] 60s calls 820 live 256 pool 0 tok 210176 rate 6432 tok/s prefill 256 (27s) tiers {256: 820} peak 43.3 GiB
+[e98t] 90s calls 1552 live 251 pool 0 tok 396398 rate 6207 tok/s prefill 256 (27s) tiers {256: 1552} peak 43.3 GiB
+[e98t] 120s calls 2279 live 243 pool 0 tok 575419 rate 5961 tok/s prefill 256 (27s) tiers {256: 2279} peak 43.3 GiB
+[e98t] 150s calls 2976 live 226 pool 0 tok 736897 rate 5381 tok/s prefill 256 (27s) tiers {256: 2976} peak 43.3 GiB
+[e98t] 180s calls 3667 live 213 pool 0 tok 888261 rate 5042 tok/s prefill 256 (27s) tiers {256: 3667} peak 43.3 GiB
+[e98t] 210s calls 4360 live 200 pool 0 tok 1031770 rate 4783 tok/s prefill 256 (27s) tiers {256: 4360} peak 43.3 GiB
+[e98t] 240s calls 5030 live 193 pool 0 tok 1163674 rate 4392 tok/s prefill 256 (27s) tiers {256: 5030} peak 43.3 GiB
+[e98t] 270s calls 5701 live 176 pool 0 tok 1287235 rate 4116 tok/s prefill 256 (27s) tiers {256: 5701} peak 43.3 GiB
+[run168-w181_rtn_b] finished 300s 1402589 tok 4675 tok/s MF 256 B 256 peak 43.3 GiB

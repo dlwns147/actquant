@@ -1,0 +1,34 @@
+2026-12-20T16:51:32Z start
+2026-12-20T16:55:54Z hash r2h: r2h 799947bbc13c15800e2e1c226b5cb8731b168974c8f1d1ca9cb603f2fcc6e345 9696 248.5
+2026-12-20T16:59:01Z hash quad: quad c088907d6afd86cb01361b2b7fb1078ec54e2917bb04cb65e08b6e276975bc73 9696 174.5
+2026-12-20T16:59:01Z window rtn a
+2026-12-20T17:04:14Z window rtn a done: [e98t] 270s calls 5687 live 176 pool 0 tok 1284771 rate 4124 tok/s prefill 256 (28s) tiers {256: 5687} peak 43.3 GiB
+2026-12-20T17:04:14Z window quad a
+2026-12-20T17:09:28Z window quad a done: [run168-w181_quad_a] finished 300s 1138148 tok 3794 tok/s MF 256 B 256 peak 43.3 GiB
+2026-12-20T17:09:28Z window r2h a
+2026-12-20T17:14:42Z window r2h a done: [run168-w181_r2h_a] finished 300s 1053847 tok 3513 tok/s MF 256 B 256 peak 43.3 GiB
+2026-12-20T17:14:42Z window rtn b
+2026-12-20T17:19:55Z window rtn b done: [e98t] 270s calls 5701 live 176 pool 0 tok 1287235 rate 4116 tok/s prefill 256 (27s) tiers {256: 5701} peak 43.3 GiB
+2026-12-20T17:19:55Z window quad b
+2026-12-20T17:25:09Z window quad b done: [run168-w181_quad_b] finished 300s 1136672 tok 3788 tok/s MF 256 B 256 peak 43.3 GiB
+2026-12-20T17:25:09Z window r2h b
+2026-12-20T17:30:22Z window r2h b done: [run168-w181_r2h_b] finished 300s 1317003 tok 4390 tok/s MF 256 B 256 peak 43.3 GiB
+2026-12-20T17:30:22Z poc r2h
+2026-12-20T17:39:51Z poc r2h rc 0
+2026-12-20T17:39:51Z poc qre
+2026-12-20T17:50:30Z poc qre rc 0
+2026-12-20T17:50:30Z chain done
+2026-12-20T17:52:51Z chain b start
+2026-12-20T17:52:51Z poc h2tab
+L5: ValueError: only one element tensors can be converted to Python scalars 
+L17: ValueError: only one element tensors can be converted to Python scalars 
+L5: decode: values 19922944 bitwise unequal 0 max abs diff 0.0 encode: codes 19922944 mismatch 0 zero-step elements 0 
+L17: decode: values 31457280 bitwise unequal 0 max abs diff 0.0 encode: codes 31457280 mismatch 0 zero-step elements 0 
+2026-12-20T18:03:49Z poc h2tab rc 0
+2026-12-20T18:03:49Z poc r2g
+2026-12-20T18:14:09Z poc r2g rc 0
+2026-12-20T18:14:09Z chain b done
+2026-12-20T18:14:16Z chain c start
+2026-12-20T18:14:16Z poc730 r2h
+2026-12-20T18:34:50Z poc730 r2h rc 0
+2026-12-20T18:34:50Z chain c done
