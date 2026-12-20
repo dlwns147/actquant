@@ -6,3 +6,7 @@
 {"run_id": "E-0183-q-g2", "event": "eta", "eta": "2026-12-21T10:30"}
 {"run_id": "E-0183-eta-all", "event": "eta", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "queue 23 lines on gpus 0,2", "at": "2026-12-21T06:24:02+09:00"}
 {"run_id": "E-0183-eta-all", "event": "eta", "eta": "2026-12-21T11:00"}
+{"run_id": "E-0183-q-g4", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 4, "cmd": "queue_score183.sh 4 queue.txt (extra worker, same shared claims queue, gs15)", "at": "2026-12-21T07:05:27+09:00"}
+{"run_id": "E-0183-q-g4", "event": "eta", "eta": "2026-12-21T11:00"}
+{"run_id": "E-0183-q-g7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "queue_score183.sh 7 queue.txt (extra worker, same shared claims queue, gs15)", "at": "2026-12-21T07:05:27+09:00"}
+{"run_id": "E-0183-q-g7", "event": "eta", "eta": "2026-12-21T11:00"}
