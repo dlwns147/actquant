@@ -14,3 +14,11 @@
 {"run_id": "E-0181-eqGF", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:45:40+09:00"}
 {"run_id": "E-0181-kb4", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/kb181.sh kb4.json 4 final V_R2F V_R2G", "at": "2026-12-21T01:45:40+09:00"}
 {"run_id": "E-0181-kb4", "event": "eta", "eta": "2026-12-21T02:05"}
+{"run_id": "E-0181-kb4", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:47:16+09:00"}
+{"run_id": "E-0181-kb5", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/kb181.sh kb5.json 4 final V_R2G V_R2H", "at": "2026-12-21T01:47:16+09:00"}
+{"run_id": "E-0181-kb5", "event": "eta", "eta": "2026-12-21T02:07"}
+{"run_id": "E-0181-kb5", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:49:30+09:00"}
+{"run_id": "E-0181-replay2", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "E181_ARMS=rtn,quad,r2e code/stages/replay181.sh (arm r2e = variants E-H codec)", "at": "2026-12-21T01:49:30+09:00"}
+{"run_id": "E-0181-replay2", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:51:32+09:00"}
+{"run_id": "E-0181-chain", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/chain181.sh: chk181 (mixed counters, layers 5, 17), engine hash (r2h, quad), warm windows rtn/quad/r2h x2, PoC r2h + quad rerun (200 MATH, seed 162001)", "at": "2026-12-21T01:51:32+09:00"}
+{"run_id": "E-0181-chain", "event": "eta", "eta": "2026-12-21T03:41"}

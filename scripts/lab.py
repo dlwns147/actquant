@@ -16,6 +16,10 @@ checks; it decides nothing. Run from the project root.
                                  a decision before it is taken; the researcher answers each point with `lab.py answer E-NNNN vN "<..>"`.
                                  The first GPU run of an investigation opened after LAB_REVIEW_SINCE waits until a review is answered
                                  (user 12-20); nothing waits for agreement.
+  lab.py ideas E-NNNN [--angle decision|design|outside]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon when on
+                                 else Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
+                                 facts.md if you wrote one, closed investigations), not the notebook: where gain is possible and how to
+                                 take it. Default all three angles; --angle for one. Input only: you decide and log what you take.
   lab.py check E-NNNN <finding.md>  an independent check (Codex astra, read-only): consistent / problem / unclear, with the level it reached
                                  (inspected / recomputed / rerun needed). It blocks nothing; the finding is reported with its level.
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row, keep rows released
@@ -147,6 +151,7 @@ def new(q: str, goal: str, budget: float) -> int:
     (d / "log.md").write_text(f"# {e} (lab investigation)\n- Question: {q.strip()}\n- Goal line: {goal.strip()}\n"
                               f"- Budget: {budget:g} GPU-h\n- Opened: {now()}\n\n## Notebook\n")
     print(e)
+    print(f"before committing to a design: `lab.py ideas {e}` (blind authors on three angles: where gain is possible, how to take it)", file=sys.stderr)
     return 0
 
 
@@ -349,6 +354,67 @@ def status(resume: bool = False) -> int:
     return 0
 
 
+ANGLES = ("decision", "design", "outside")
+
+
+def ideas(e: str, only: str = "") -> int:
+    """Blind authors, one per angle (prompts/idea_angles.md), each in its own call (user 12-21: the idea roles back in lab mode, all three
+    by default, one when the researcher picks it). Codex astra, Claude Opus and a third (Gemini Neon when kit.json turns it on, else
+    Claude Fable) rotate over the angles with each full call (process/lab_ideas_turn). Each reads a frozen packet, not the notebook
+    (Codex review 12-21: the notebook anchors them on the researcher's favourite). Input only: nothing selects or votes."""
+    d = exp(e)
+    if only and only not in ANGLES:
+        return die(f"--angle: one of {', '.join(ANGLES)}")
+    sys.path.insert(0, str(HERE))
+    import idea
+    turn_f = Path("process/lab_ideas_turn")
+    turn = int(turn_f.read_text().strip() or 0) if turn_f.is_file() else 0
+    third = "gemini" if idea.gemini_enabled() else "fable"
+    models = ("codex", "claude", third)                     # model k takes angle (turn + k) % 3
+    pick = {ANGLES[(turn + k) % 3]: m for k, m in enumerate(models)}
+    n = 1 + len(list((d / "ideas").glob("i*"))) if (d / "ideas").is_dir() else 1
+    base = d / "ideas" / f"i{n}"
+    t = (d / "log.md").read_text(errors="replace")
+    q = re.search(r"^- Question: (.*)", t, re.M)
+    g = re.search(r"^- Goal line: (.*)", t, re.M)
+    res = (d / "results.jsonl").read_text(errors="replace") if (d / "results.jsonl").is_file() else "(none yet)\n"
+    learned = "".join(f"- {o['exp']} ({o.get('date', '')}): {o['learned']}\n" for o in jsonl(Path("knowledge/outcomes.jsonl"))
+                      if o.get("kind") == "lab" and o.get("learned"))
+    template = (KIT / "prompts" / "lab_ideas.md").read_text()
+    started = []
+    for a in ([only] if only else ANGLES):
+        m, p = pick[a], base / a
+        p.mkdir(parents=True)
+        (p / "question.md").write_text(f"# {e}\n\nQuestion: {q.group(1) if q else '?'}\nGoal sentence: {g.group(1) if g else '?'}\n\n## Scored results\n{res}")
+        for src, dst in (("CHARTER.md", "CHARTER.md"), ("process/goal_sources.md", "user_words.md"), (f"{d}/facts.md", "facts.md")):
+            if Path(src).is_file():
+                (p / dst).write_text(Path(src).read_text(errors="replace"))
+        (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
+        subprocess.run([sys.executable, str(HERE / "tried.py"), str(p)], capture_output=True, timeout=120)   # failed / rejected / untested, nearest first
+        tf = p / "tried.md"
+        tf.write_text((tf.read_text(errors="replace") if tf.is_file() else "") + "\n## Closed lab investigations (what they learned)\n" + (learned or "(none)\n"))
+        (p / "PROMPT.md").write_text(template.replace("@ANGLE@", idea.angle([a])))
+        call = {"codex": f'cx "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.jsonl").resolve()}"',
+                "claude": f'CL_ROOT="$PWD" cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
+                "fable": f'CL_ROOT="$PWD" CL_MODEL=fable cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
+                "gemini": f'CL_ROOT="$PWD" gm "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}" idea_author'}[m]
+        cmd = ["bash", "-c", f"source scripts/kit.sh; {call}"]
+        if os.environ.get("LAB_CHECK_CMD"):                   # tests: never a real model
+            cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str((p / "answer.md").resolve())]
+        with (p / "call.log").open("w") as lf:
+            proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True,
+                                    env={**os.environ, "KIT_NO_HOOK": "1"})
+        with Path("process/calls_running.txt").open("a") as c:
+            c.write(f"{proc.pid} lab-ideas-{e}-i{n}-{a} {(p / 'answer.md')}\n")
+        started.append(f"{a}={'Codex astra' if m == 'codex' else 'Claude Opus' if m == 'claude' else 'Claude Fable' if m == 'fable' else 'Gemini Neon'}")
+    if not only:
+        turn_f.write_text(f"{turn + 1}\n")
+    log(e, f"ideas i{n} started, blind, input only: {', '.join(started)} -> {base}/<angle>/answer.md; "
+           f"note what you take, set aside and why")
+    print(f"ideas i{n}: {', '.join(started)}; answers in {base}/<angle>/answer.md (input only: you decide)")
+    return 0
+
+
 def brief() -> list:
     """Two lines of the hourly status (user 12-21: the hourly check reports the state briefly; written by script, no model call):
     the open investigations with their open runs and reviews to answer, and the newest notebook line."""
@@ -421,6 +487,8 @@ def main(a: list) -> int:
         return check(r[0], r[1])
     if c == "close" and len(r) >= 2:
         return close(r[0], " ".join(r[1:]))
+    if c == "ideas" and r:
+        return ideas(r[0], opt("--angle", "") or "")
     if c == "brief":
         print("\n".join(brief()))
         return 0

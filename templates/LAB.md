@@ -38,6 +38,10 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   `{"review": "process/review/<id>", "taken": ["F1"], "not": {"F2": "why, with the file"}}`. Advice, not a vote: you decide, and say why.
   `REVIEW INPUT <id>`: a point from the template's analysts, advisory until a review confirms it (`python3 scripts/issue.py show <id>`).
 - Help when you want it, never a vote: other models give ideas, criticism or math, and you decide what to use.
+  Ideas: `lab.py ideas E-NNNN` (blind authors, one call each on three angles: the same decision taken better, another design, from
+  outside; `--angle <one>` when only one direction needs reopening). Use it before committing to a design and after a result kills
+  the current one; add experiments/E-NNNN/facts.md first (incumbent, measured deficit, raw cases) if the records do not hold them.
+  Log what you take, what you set aside and why.
   Codex: `source scripts/kit.sh; cxs <folder> <out.md> <log>` (gpt-6.2-sol; a folder with PROMPT.md and the files it needs).
   Fable for a hard derivation or proof, or a design you are stuck on: an Agent call with model "fable", or `CL_MODEL=fable cl
   <folder> <out.md> <log>`; Sonnet agents for bulk code. Top models (Opus, Fable, astra) at effort medium or lower. One notebook line per use, with why.

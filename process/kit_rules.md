@@ -8,3 +8,7 @@
   kit update, cleanup, commit / push of the records, tidy; what needs an act -> process/check_news.txt, shown by the wait and the Resume).
   kit update, cleanup, commit / push of the records, tidy; what needs an act -> process/check_news.txt, shown by the wait and the Resume;
   the user's hourly status -> process/status.txt, shown to the user by a hook: write no status for it yourself).
+  Ideas: `lab.py ideas E-NNNN` (blind authors, one call each on three angles: the same decision taken better, another design, from
+  outside; `--angle <one>` when only one direction needs reopening). Use it before committing to a design and after a result kills
+  the current one; add experiments/E-NNNN/facts.md first (incumbent, measured deficit, raw cases) if the records do not hold them.
+  Log what you take, what you set aside and why.
