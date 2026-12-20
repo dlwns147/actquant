@@ -93,3 +93,4 @@
 {"run_id": "E-0173-p2-score-w2", "event": "end", "status": "done", "rc": 0, "start": 1797727667, "end": 1797727668}
 {"run_id": "E-0173-p2-score-w3", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0173-p2-score-w3", "event": "end", "status": "done", "rc": 0, "start": 1797727668, "end": 1797727669}
+{"run_id": "E-0173-p2-qual-w3", "event": "end", "status": "done", "rc": 0, "start": 1797727474, "end": 1797728767}

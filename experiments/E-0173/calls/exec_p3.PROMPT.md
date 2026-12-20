@@ -1,0 +1,73 @@
+# Trial of process/ideas/1220-0719-G_80-S2 (fixed text, written by scripts/idea.py from the selection: never edit it)
+
+Basis: selection process/ideas/1220-0719-G_80-S2
+Method: selected process/ideas/1220-0719-G_80-S2
+Plan step: 1220-0719-G_80 S2
+Question: At fixed HX1017 widths, does SR-q (A1) or the phase-independent decode (B2) beat nearest HX1017 on generated accuracy? Does quad's ZebraLogic finished-answer loss come from the edge bias (C2) or from re-encode noise (C1)?
+Goal metric: Free-generation accuracy on MATH and ZebraLogic, 16,384-token cap, two seeds, capped answers scored zero, at equal measured state bytes (HX1017 ledger 6,997,856 B).; useful margin +2.5 pp MATH with a positive paired 95% lower bound and no resolved ZebraLogic loss; this is the prior E-0170 lock, as the S2 margin is unknown (evidence block, margin field). No ZebraLogic-specific margin is on record, so I apply the same +2.5 pp.
+Contrast: Four arms, all at HX1017 widths, with the same K3 KIVI g128, PW-S8, 128-token chunk path, AWQ W4 weights and per-head widths. (1) Nearest HX1017 (incumbent). (2) Quad subtractive dither (shared control). (3) A1 SR-q: stochastic rounding on the 2-bit grid with the quad hash, plain nearest decode, one int32 encode count per row. (4) B2: quad encode and phase unchanged, decode as rf*c*z with no clamp(z-2d). The only differences are the 2-bit encode and decode rules.
+Reference: Nearest HX1017 at 66.24 MATH / 78.21 ZebraLogic (E-0169 p5, process/readings/E-0169-p5/reading.md). Quad on DB7 widths scored 68.44 / 70.70 (E-0170 fin).
+Controls: Quad on HX1017 is the shared control for both remedies: it is B2's reference (same encode, different decode) and A1's reference (same hash, subtractive rule). Nearest HX1017 is the incumbent. B2's own simplest control (the iid encoder with the direct decode) is not run; quad serves as its control.
+Units: The 930 MATH and 546 ZebraLogic development items with seed labels 162001/162002, which E-0169 and E-0170 already scored. The nearest-HX1017 cells already exist and are reused if the decode path is bit-identical; otherwise they are re-run.; untouched, never read here: The E-0172 audit set (441 MATH and 546 ZebraLogic items, zero recorded E-0169 overlap) is not touched. A winner is confirmed there in a later cycle.
+Precision: Observed paired SE for quad vs nearest DB7 was 1.15 pp MATH (930 items x 2 seeds, clustered by item) and 1.61 pp ZebraLogic (546 x 2). With about 1.2 and 1.6 pp, a 95% lower bound above 0 needs a gap of about 2.4 pp on MATH and about 3.2 pp on ZebraLogic. The +2.5 pp margin is reachable on MATH. On ZebraLogic only gaps of about 3.2 pp or more are resolvable. Arm-vs-arm SE is assumed similar and is measured in the trial.
+Budget: About 7 GPU-h per arm (E-0170 projection for MATH plus ZebraLogic). Three new arms (quad, A1, B2) come to about 21 GPU-h, plus 4.5 if nearest HX1017 must be re-run. The A1 replay gate (0.2 GPU-h), and B2 replay (0.2) are Stage 0. Stages: 0 replay about 0.5 GPU-h, then ZebraLogic scoring of the three arms in stages of about 4 h, then MATH. The total is about 22-26 GPU-h, under the 64 GPU-h standing cap.
+Prediction: A1 70 / 80 and B2 69 / 76.5 (MATH / ZebraLogic; A1 and B2 forecast files) vs nearest HX1017 66.24 / 78.21 (E-0169 p5); quad on HX1017 is forecast at 69-70 / 72-74 (guess, not measured).
+Contribution: new — A1 and B2 decide a rounding rule that leaves unchanged state content unchanged (A1) or reconstructs saturated levels exactly (B2), and they separate the two causes, vs quad's subtractive re-dither on every step, which adds U[-1,1]*s error to every element and decodes saturated elements to 2.75*s.; source: process/ideas/1220-0719-G_80-S2/select.md
+Stop if: Stage 0 forced replay (at most 1 GPU-h). A1 is dropped if its relative state error at t=63 is above 0.3155 (nearest's value) or it diverges. B2 is dropped if forced replay diverges. If both are dropped, no scoring is run. Neither condition is met by a recorded number, since SR-q and the B2 decode have not been replayed.
+Analysis: Already follows from the record: quad's gain on MATH comes from cap rescue (cap share 46.45% to 28.71%), and 107 of its 129 ZebraLogic finished errors are cells that nearest DB7 had correct. Quad on HX1017 widths has not been measured. The unknown this trial measures is whether removing the C2 bias (B2) or both C1 and C2 (A1) restores ZebraLogic finished accuracy while keeping the cap rescue.
+Derivation: none — the remedies' causes and equations are below and in process/ideas/1220-0719-G_80-S2
+Already measured: process/ideas/1220-0719-G_80-S2/evidence.md, failed attempts
+Plan: the goal's final score of every arm on the same units, in this one call
+
+Winner: a remedy advances only when its paired gain over the incumbent exceeds the useful margin and two paired standard errors and it meets every constraint; two that do and lie within two paired standard errors of each other: the cheaper; none: the incumbent stays. Report each arm's score, the paired differences with their standard errors, and 12 paired outputs.
+
+Decision:
+- A1 beats nearest HX1017 on MATH by >= 2.5 pp with a positive lower bound, and ZebraLogic is not resolved lower -> A1 becomes the candidate codec, to be confirmed on the E-0172 reserved set and then kernel-optimized
+- B2 beats quad by a paired lower bound > 0 on ZebraLogic but A1 does not beat B2 -> C2 (edge bias) is the cause; keep the direct decode and drop the stochastic encode
+- A1 beats both B2 and quad on ZebraLogic by a paired lower bound > 0 -> C1 (re-encode noise) matters beyond C2; test A2 (per-head mode) and B1 next
+- Quad on HX1017 is at or above both remedies -> the control wins; the rounding rule is not the cause on this plan, so stop rounding changes and keep nearest HX1017
+- No arm separates from nearest HX1017 or from the control within the precision of about 1.2 pp MATH and 1.6 pp ZebraLogic -> too imprecise; take the best arm to the reserved E-0172 set at larger n, or stop if the gap is under 1 pp
+
+## Remedy A1
+- name: Idempotent unbiased stochastic rounding of the 2-bit state (SR-q)
+- cause: C1: subtractive dither adds U[-1,1]*s error on every re-encode, even of unchanged content (E-0170 p1: one encode per decode step; quad worse than rtn in 58% of heads at t=63, 37% at t=511). C2: the clamp(z-2d) edge has a -0.25*s inward bias. Stochastic rounding maps grid points to themselves and never reconstructs outside [-3,3].
+- objective: Levels L={-3,-1,1,3}. y=clamp(U/s,-3,3), s=rf*c from the unchanged fit. l=min(2*floor((y+3)/2)-3, 1). r=(y-l)/2 in [0,1]. u=(P_t>>8)*2^-24 with quad's P_t=(t^2*0x9E3779B9 + t*psi) mod 2^32 and psi=H(H(key)^0xA5170001). z = l+2 if u<r, else z = l. Decode x=s*z, which is the unchanged nearest decode. E[x]=U and Var=4s^2 r(1-r); the variance is 0 when y is on a level.
+- changed_choice: 1. The 2-bit encode replaces the subtractive rule with the rule above (kernel switch DM=3), on every width-2 head of HX1017. 2. The decode is the plain nearest decode: no phase and no hash. 3. One shared int32 encode count per row (4 B), replacing quad's 96 B of per-layer counts and 4 B of seed. 4. Widths stay at HX1017, with K3 KIVI g128, PW-S8 and the chunk path unchanged.
+- incumbent_choice: Nearest HX1017 rounds every 2-bit element to the nearest level each step and drops updates under half a step. Quad adds a fresh subtractive phase on every element every step and decodes z-2d with a clamp.
+- example: Element on level 1, scale unchanged. Untouched (y=1.00): nearest -> 1 (error 0); quad -> 1+U[-1,1] (variance 1/3); SR-q -> 1 (error 0). Small update (y=1.10): nearest -> 1 (0.10 lost every step); quad -> unbiased, variance 1/3; SR-q -> 3 with p=0.05, else 1 (unbiased, variance 0.19). Saturated element (y=3): quad -> mean 2.75; SR-q -> 3.
+- predicted: MATH 70 ± 4, ZebraLogic 80 ± 3 (fresh S2 items, HX1017 widths). Derived as follows. Cap rescue is kept near quad's (unbiased like quad). The ZebraLogic finished-accuracy drop shrinks from quad's -11.8 pp (97.52 -> 85.68, E-0170 fin) to at most -4 pp. Start from nearest HX1017's 66.24/78.21 (E-0169 p5). Replay gate before scoring: relative state error at t=63 at or below rtn's 0.3155, and at t=511 between quad's 0.4022 and rtn's 0.5683, with no divergence.
+- rival_predicts: If C1/C2 are wrong, the doubled variance on moving content makes SR-q no better than quad. Forecast for quad on HX1017: MATH 69 ± 4, ZebraLogic 72 ± 4 (DB7 deltas +16.29/+2.29 shrunk because HX1017 has fewer caps left; guess). SR-q would then be about 68/71. Nearest HX1017: 66.24/78.21 (measured).
+- falsifier: ZebraLogic finished-answer accuracy under SR-q below 90%, or ZebraLogic not above nearest HX1017 (paired lower bound <= 0). The replay gate failing at t=63 (above 0.3155) also retires it before any scoring.
+- control: Quad on HX1017 widths: same hash, same counter, subtractive rule. Nearest HX1017 as the second arm.
+- nearest_method: Lost in Rounding (arXiv 2611.12127): conditionally unbiased SR for bf16 GDN writeback at a fixed width. Here it is used on a 2-bit grid with refit factors and a seedless quadratic-phase generator, chosen because grid points stay idempotent where subtractive dither is not.
+- cost: Build: one constexpr branch in patch170's encode, decode reuses rtn; torch oracle from dithlib170. About 22 added integer ops per element on encode only, against quad's 60 and iid's 41. Kernel step about 24 ms against rtn 21.0 and quad 29.6 (linear in measured op counts; derived). State arrays identical; bookkeeping 32 bits per row, inside HX1017's 512 B ledger slack. GPU-h: replay 0.2 plus about 7 per arm on MATH and ZebraLogic (E-0170 projection), under 64.
+
+## Remedy B2
+- name: R2 — Phase-independent reconstruction
+- cause: C2. Clipped subtractive decoding contracts normalized endpoints from magnitude 3 to an expected 2.75 under uniform phases.
+- objective: Reconstruct both saturation endpoints exactly and preserve the interior mean under uniform phase.
+- changed_choice: Keep quad phase, fit, code selection and packing unchanged. Decode as rf times c times signed level z, with zero for zero scale. Apply identically in prefill and decode. Preserve PW-S8 and all other widths.
+- incumbent_choice: Quad decodes scale times clamp(z minus twice the phase, -3, 3).
+- example: At the recorded initial phase -0.5 and normalized input -3, both store -3. Quad reconstructs -2. R2 reconstructs -3.
+- predicted: 69 ± 5 / 76.5 ± 5. Quad forecast plus the tentative 2.45 pp endpoint recovery on Zebra, minus 1 pp MATH for interior variance.
+- rival_predicts: 65 ± 6 / 72 ± 6 if interior diffusion dominates. Quad 70 ± 5 / 74 ± 5.
+- falsifier: Retire on divergent forced replay, or if the paired upper 95% bound excludes a 2 pp Zebra gain over quad.
+- control: Same direct decoder with the existing iid encoder, forecast 67 ± 5 / 74 ± 5.
+- nearest_method: Lost in Rounding, arXiv 2611.12127. Uses fixed two-bit reconstruction levels with the existing quadratic encoder instead of bf16 stochastic rounding.
+- cost: Estimated 1 engineering day and 14 GPU-h including scoring. Zero added persistent bytes. Remove approximately 28 of 60 integer operations per element per token and all decoder phase arithmetic. Estimated 3100–3700 tok/s.
+
+Operations below say where and how to run. They never change the arms, controls, units, metric or rules above; on a conflict, or when a remedy cannot be built as written, stop and report it.
+<!-- end of the fixed text -->
+
+## Operations
+Preflight: first stage — one unit of every arm through the whole path to the final score, on the machine and environment of the run; deployment conditions do not stop it
+Basis: retry exec_p2.PROMPT.md
+Failed because: every p2 qual stage failed with rc 1 because code/stages/qual.sh writes out/<stage>.log after `cd out` ("qual.sh: line 5: out/ledger_hx_dm3.log: No such file or directory", results/logs/E-0173-p2-qual-w3.log: selftest, phase, kt_dm1/3/4, t_dm0/3/4, ledger_hx_dm0/1/3/4 all rc 1; only preflight and tp rows ran), the score workers then exited in 1 s, and the replays logged nothing; E-0175 had the same two bugs (fixed in its code/stages/qual.sh, p1all.sh with absolute $X paths; and env170e.sh puts $X170/p1 on PYTHONPATH, which must hold a copy of /SSD/actquant_rloop/E-0170/p1/*.py, else ModuleNotFoundError chunk169); changed: apply both fixes to E-0173's stage scripts (compare with /SSD/actquant_rloop/E-0175/code/stages/qual.sh), check every stage's log exists and its rc, re-hash the lock only if code changed (record it), apply results/lock/amend173.json, and run on gs15 instead of Slurm: qual + replays on GPU 1, then score workers on GPUs 1, 2, 4, 7 (E-0172 short/long queues ended on these; check nvidia-smi < 100 MiB three times before each launch; GPU 0 = E-0175, GPU 3 = E-0176)
+Analysis: p1 built SR-q and B2 and a lock; the first Slurm stage failed in the self-test; qual / score were cancelled by the PI (jobs.jsonl). The lock must be re-hashed if code changes (before any verdict row: allowed).
+Derivation: none — a code fix
+Stop if: the fix changes quad / iid / nearest paths (DM 0, 1, 2 must stay bit-identical: sha check t_dm0 `c8bd92c0…`)
+Preflight: first stage — selftest173 passes on CPU in aqrl_main on gs15, then the qual job's DM=0 sha check
+Resources: gpus gs15:1,2,4,7; writes 20 GB to /SSD/actquant_rloop/E-0173, free 336 GB (df -h /SSD on gs15); gpu_h 28 of 64; shares E-0172/exec_p1: its workers on 1, 2, 4, 7 ended (nvidia-smi 0 MiB at 10:0x), its last runs are on other GPUs
+Work: fix, check, re-hash if needed, launch qual + replays on gs15 GPU 1 inside aqrl_main (docker exec -d + setsid; a chain script that gates scoring on every qual check like E-0175 code/chain175.sh), then score workers on 1, 2, 4, 7; record runs with gpu_ids and eta in jobs.jsonl; write results/probes/p3.md with `## Continue`.
+Rules: as p1 (operations_p1.md). Commit nothing.
+

@@ -18,6 +18,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Next: E-0172 release (~11:00) frees gs15 for E-0175/E-0176; then S3 (mid-history swaps at 2K/8K) once E-0176 shows a resolved effect.
 - Result 09:59 E-0171 p1 (engine speed, bit-identical): decode step rtn 43.9 -> 39.7 ms, quad 51.5 -> 49.5 ms (Markstein reciprocal division, sha unchanged); first-30 s tok/s rtn 6,438 (bar 6,000 met), quad 5,165 (86 %); 300 s window rtn 4,679 / quad 3,795. Quad gap = hash ~4.8 ms + dither arithmetic ~3.9 ms; a psi lookup table reaches ~98 % but changes bits (not applied). Reading: process/readings/E-0171-p1 (Codex sol). GPU 0 released -> E-0175 p4 chain.
 - Reading E-0171-p1 (Codex sol, 10:0x): winner none; psi-reuse premise wrong (two builds time alike); quad state kernel +63.6 % over rtn in the retained build, register spills a contributor; next = S1 HX1017 qualification of each rounding arm (oracle, phase, bytes, sustained tok/s on refilled work) before verdict; psi-table build barred (changes bits). E-0171 closed.
+- Running 08:1x: E-0173 p3 (10:1x): p2 Slurm qual failed on the same stage-log path bug as E-0175 (all checks rc 1, score exited); fix + run on gs15:1,2,4,7 (qual on 1, then 4 score workers).
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.

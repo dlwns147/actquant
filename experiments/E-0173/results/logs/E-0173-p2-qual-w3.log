@@ -52,3 +52,6 @@ preflight rc 0
 tp nearest rc 0
 tp quad rc 0
 tp srq rc 0
+tp b2 rc 0
+QUAL-DONE
+EXIT 0 1797728767
