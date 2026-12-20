@@ -1,0 +1,133 @@
+# Records (newest first; paths under the root folder in goal.md)
+
+- process/frontier.md (81 lines): grep it
+- process/findings.md (268 lines): grep it
+- process/observations.md (366 lines): grep it
+- process/theses.md (40 lines): grep it
+- knowledge/claims.jsonl (180 lines): grep it
+- knowledge/graveyard.jsonl (179 lines): grep it
+- knowledge/outcomes.jsonl (119 lines): grep it
+- knowledge/derivations.jsonl (30 lines): grep it
+- process/review/open.md (14 lines): grep it
+- process/consults/1220-1345/answer.md | 12-20 | 사용자 지적이 맞습니다. **HX1017+quad의 77.8% MATH / 85.9% ZebraLogic은 기존에 찾은 비트 배분에 기존 디더를 적용한 성과입니다. G-80이 요구하는 새 state width cos
+- experiments/E-0176/report.md | 12-20 | E-0176: does state or KV quantization cause the caps? 2x2 restore from prefill (plan 1220-0838-G_80 S2, user G-106)
+- experiments/E-0176/results/probes/p4.md | 12-20 | E-0176 p4 — cost projection, LOCK176 v3 note, main run launched (2026-12-20, container ~03:30)
+- experiments/E-0173/report.md | 12-20 | E-0173: trial of 1220-0719-G_80-S2 (computed rounding at HX1017 widths: SR-q, direct decode, quad, nearest)
+- process/readings/E-0173-p4/reading.md | 12-20 | "observation: At fixed HX1017 widths, quad beats nearest on MATH, 77.80% versus 66.24%, paired +11.56 pp, SE 1.18 pp, 95
+- experiments/E-0173/results/probes/p4.md | 12-20 | E-0173 p4: gate verdicts, nearest vs quad scores, throughput
+- experiments/E-0174/report.md | 12-20 | E-0174: trial of 1220-0719-G_80-S1 (own-rollout exit-hazard head pricing, MCKP re-plan)
+- process/readings/E-0172-p1/reading.md | 12-20 | "observation: On 512 DeepScaleR calibration prompts with two common seeds per prompt, HX1017 had 897/1,024 missing reaso
+- experiments/E-0174/results/probes/p5.md | 12-20 | E-0174 p5: decode-cadence fork qualification (fixed harness): oracle passes, projection over the cap
+- experiments/E-0172/results/probes/p1.md | 12-20 | E-0172 p1: S1 trial inputs that do not wait for the remedies
+- experiments/E-0172/report.md | 12-20 | E-0172: S1 trial inputs that do not wait for the remedies: fresh manifests, a common plan pool, the empty-history select
+- experiments/E-0173/results/probes/p3.md | 12-20 | E-0173 p3: stage-script fixes, lock re-hashed, gs15 chains launched
+- experiments/E-0171/report.md | 12-20 | E-0171: faster state codec kernel and packed engine (dither and rtn), one gs15 GPU
+- process/readings/E-0171-p1/reading.md | 12-20 | "observation | On gs15 GPU 0, at DB7, 256 rows and 24 layers, quad took 29.8 vs 21.2 ms per decode step for rtn before o
+- experiments/E-0171/results/probes/p1.md | 12-20 | E-0171 p1: why dither is slower, what the packed engine spends its step on, and what could be made faster without changi
+- experiments/E-0175/report.md | 12-20 | E-0175: published rounding baselines at HX1017 widths (2609.39185 Weyl dither as published; plain stochastic rounding)
+- experiments/E-0175/results/probes/p2.md | 12-20 | E-0175 p4: qual path fix done; chain NOT launched (GPU 0 busy)
+- process/review/1220-0935/findings.md | 12-20 | Research review 1220-0935 (2 of 2 reviewers answered; authors hidden until the decisions row)
+- experiments/E-0174/results/probes/p4.md | 12-20 | E-0174 p4: decode-cadence fork qualification (harness rebuilt, job queued, nothing measured yet)
+- experiments/E-0175/results/probes/p3.md | 12-20 | E-0175 p3: waiting launcher started on gs15 GPU 6 (nothing qualified or scored yet)
+- process/review/1220-0840/findings.md | 12-20 | Research review 1220-0840 (2 of 2 reviewers answered; authors hidden until the decisions row)
+- experiments/E-0174/results/probes/p2.md | 12-20 | E-0174 p2: fork-replay qualification (harness built, job queued, nothing measured yet)
+- experiments/E-0173/results/probes/p2.md | 12-20 | E-0173 p2: self-test fix, lock re-hashed, stages resubmitted
+- process/readings/E-0174-p1/reading.md | 12-20 | "observation: E-0174 p1 spent 0 GPU-h and produced 0 A1 timings, 0 codec-oracle comparisons and 0 scored generations. No
+- experiments/E-0175/results/probes/p1.md | 12-20 | E-0175 p1: published rounding methods pinned and built; NOT yet qualified, locked or launched (no Slurm slot)
+- experiments/E-0173/results/probes/p1.md | 12-20 | E-0173 p1: SR-q (A1) and B2 built and locked; every GPU stage is queued on Slurm, none has run yet
+- experiments/E-0174/results/probes/p1.md | 12-20 | E-0174 p1: A1 build, Stage-0 feasibility (cost projection only)
+- process/review/1220-0736/findings.md | 12-20 | Research review 1220-0736 (2 of 2 reviewers answered; authors hidden until the decisions row)
+- experiments/E-0169/report.md | 12-20 | E-0169: do a conditional reasoning-exit selector or a rank-1 lost-update carry beat the 7 MB Eq. 8 DP and its scored cha
+- experiments/E-0170/report.md | 12-20 | E-0170: subtractive dither in the 2-bit state codec
+- process/readings/E-0170-fin/reading.md | 12-20 | "observation: Quad meets the fin brief's two-task useful-gain criterion. MATH accuracy rises from 52.15% to 68.44%, +16.
+- process/readings/E-0169-p5/reading.md | 12-20 | "observation: The conditional selector tied DB7, RS and HX1017 at 869/1,024 missing exits on 512 DeepScaleR prompts × tw
+- experiments/E-0169/results/probes/p5.md | 12-20 | E-0169 p5 — collection and locked analysis of the p4 verdict queue
+- process/review/1220-0635/findings.md | 12-20 | Research review 1220-0635 (2 of 2 reviewers answered; authors hidden until the decisions row)
+- experiments/E-0169/results/probes/p4.md | 12-20 | E-0169 p4: selector pick, lock, projection, launch of the verdict queue
+- experiments/E-0170/results/probes/p1.md | 12-20 | E-0170 p1: subtractive dither (quad, iid) qualified on the live path; lock file and scoring queue built, nothing launche
+- process/notes/261220-0058-note-actquant-ff43/note.md | 12-20 | [research note] After E-0169: predict unseen exchanges; queue length per head as a second allocation variable
+- experiments/E-0169/results/probes/p2.md | 12-20 | E-0169 p2: exit-survival selectors (A1 and its empty-history control), state at hand-over
+- experiments/E-0169/results/probes/p1.md | 12-20 | E-0169 p1: chunked path ready; the carry fails its frozen gate (44.6 % < 50 %) and is dropped
+- experiments/E-0169/results/probes/path.md | 12-20 | status: ready
+- experiments/E-0169/results/probes/p3.md | 12-20 | E-0169 p3: fresh manifests (MATH 930, ZebraLogic 546, RULER-hard 600), analysis code, forecast frame, scoring queue
+- experiments/E-0169/results/probes/p1_gate_frozen.md | 12-19 | E-0169 p1 non-verdict gate, frozen before the first run (file written before gate169.py was executed)
+- experiments/E-0168/results/probes/p4.md | 12-19 | E-0168 p4: scoring of the five locked plans, launched
+- process/readings/E-0168-p4/reading.md | 12-19 | DB7 stays the incumbent at the nominal 4.45-bit state budget. It beat published GGA+PW’s G7 allocation on both answer ta
+- experiments/E-0168/report.md | 12-19 | E-0168: do growth-bounded or whole-plan-replay state allocations beat the Eq. 8 DP and the GGA+PW rule at 7 MB?
+- experiments/E-0168/results/probes/p2.md | 12-19 | E-0168 p2: reference-codec scoring path in the E-0163 engine, qualified; launcher and scorers built and smoked
+- experiments/E-0168/results/probes/p3.md | 12-19 | E-0168 p3: plans, controls, manifests, forecasts and lock
+- experiments/E-0168/results/probes/p1.md | 12-19 | E-0168 p1: input check only; nothing built, nothing launched
+- process/readings/E-0166-p1/reading.md | 12-19 | "observation: In E-0166 p1, the shallow width curve of the full PW-S8 codec and the steeper curve of its own tile-roundi
+- experiments/E-0166/results/probes/p1.md | 12-19 | E-0166 p1 — does the head's own re-rounding explain the slow fall of the state error with bit width?
+- experiments/E-0166/report.md | 12-19 | E-0166: own re-rounding error against bit width, common controls
+- process/readings/E-0165-p2/reading.md | 12-19 | "observation: The frozen HX1017 exchange (layer 17, head 16 from 3 to 2 bits, head 27 from 2 to 3 bits) improved its own
+- experiments/E-0165/report.md | 12-19 | E-0165: does the kept response to a past write price state widths differently? (K4 stage A)
+- experiments/E-0165/results/probes/p2.md | 12-19 | E-0165 p2 — K4 stage A: does the kept-response price C_h choose another equal-byte exchange than Eq. 8, live C_w and for
+- process/derivations/wlw1/review_1.md | 12-19 | I'm giving wlw1 a **known** verdict and marking it **not ready** to forecast. Every step of the proof checks out by hand
+- experiments/E-0167/report.md | 12-19 | E-0167: equal-byte plans from a first-power width price
+- experiments/E-0167/results/probes/p1.md | 12-19 | E-0167 p1 — does a first-power width price choose another 7 MB plan than Eq. 8?
+- process/derivations/wlw1/derivation.md | 12-19 | status: "derive"
+- process/derivations/orc1/review_1.md | 12-19 | I read `derivation.md` against `task.md`, the plan, the reference text and the E-0126/E-0163/E-0164 records. I re-checke
+- experiments/E-0165/results/probes/p1.md | 12-19 | E-0165 p1 — K4 stage A: NOT RUN (harness absent; stopped at scoping, 0 GPU-h)
+- process/derivations/orc1/derivation.md | 12-19 | status: "derive"
+- process/readings/E-0163-p2/reading.md | 12-19 | "observation: E-0163 p2 removed the earlier RC=1 same-tile discrepancy after switching pass 2 to the stored tile. The un
+- experiments/E-0163/report.md | 12-19 | E-0163: packed engine against a frozen reference that keeps state and queue apart
+- experiments/E-0163/results/probes/p2.md | 12-19 | E-0163 p2: RC=0 on all seven plans, the real 128-token chunk path, serving with RC=0, corrected cost
+- experiments/E-0164/report.md | 12-19 | E-0164: packed GGA+PW, Eq. 8 DP and STEP+PW at 5.79 bits per value
+- experiments/E-0164/results/probes/p1.md | 12-19 | E-0164 p1: can GGA+PW, the Eq. 8 DP and STEP+PW be compared packed at 5.79 bits per value?
+- process/readings/E-0163-p1/reading.md | 12-19 | "observation: The saved fast-decay failure disappears against the separate-state StateQuant CUDA reference. At DB7 layer
+- experiments/E-0163/results/probes/p1.md | 12-19 | E-0163 p1: packed engine against the frozen GGA+PW-S8 reference
+- process/consults/1219-oracle/answer.md | 12-19 | Use an independently specified **finite-precision GGA+PW-S8 step with separate storage for the old state and write queue
+- process/readings/E-0161-p1/reading.md | 12-19 | "observation: E-0161 localizes the dominant saved-case parity failure to the pre-encode tile. On DB7 layer 6 head 30 at 
+- experiments/E-0161/results/probes/p1.md | 12-19 | E-0161 p1 — the first operation where the packed decode step and the scored step differ
+- experiments/E-0161/report.md | 12-19 | E-0161: first operation where the packed decode step and the scored step differ
+- experiments/E-0162/report.md | 12-19 | E-0162: which verdict items are still fresh, and what contest size they allow
+- experiments/E-0162/results/probes/p1.md | 12-19 | E-0162 p1 — which MATH and ZebraLogic items are still fresh, and what contest size they allow
+- process/readings/E-0159-p1/reading.md | 12-19 | "proof: A 128×128 head at 3 bits needs 6,144 B for codes and 6,656 B with its factors. The recomputed state ledger is 6,
+- experiments/E-0159/report.md | 12-19 | E-0159: can the 7 MB state plans run packed at one measured peak, and is their contest affordable?
+- experiments/E-0159/results/probes/p1.md | 12-19 | E-0159 p1 — can the 7 MB plans run packed, at one measured peak, and is the contest affordable?
+- experiments/E-0159/results/probes/parity_tables.md | 12-19 | dep, 7 plans, 24 layers, 2,048 steps (par_*_T)
+- process/readings/E-0160-p1/reading.md | 12-19 | "observation: The repaired STEP codec matched StateQuant @71d6db6's default CUDA Triton codec on all 3,072 real prompt-e
+- experiments/E-0160/report.md | 12-19 | E-0160: faithful STEPQuant and PACE-4/8 paths
+- experiments/E-0160/results/probes/p1.md | 12-19 | E-0160 p1 — faithful STEPQuant and PACE-4/8 paths: the three known deviations (2026-12-19)
+- process/readings/E-0156-p3/reading.md | 12-19 | "observation: At nominal 5.79 bits/value, Eq. 8 DP scored 73.96% MATH and 88.75% ZebraLogic. STEP+PW minus DP was −12.50
+- experiments/E-0156/report.md | 12-19 | E-0156 report
+- experiments/E-0156/results/probes/p3.md | 12-19 | E-0156 p3 — PACE-4/8 in the scored path, codec checks, queued (2026-12-19)
+- process/readings/E-0157-p1/reading.md | 12-19 | "observation: E-0157 reproduced DB7’s extreme state-norm drift on forced text. For GDN layer 22 head 16, the log quantiz
+- experiments/E-0157/report.md | 12-19 | E-0157: does the state-norm drift of the 7 MB plan appear on forced text, and does screening it change the plan?
+- experiments/E-0157/results/probes/p1.md | 12-19 | E-0157 p1 — does the state-norm drift of the 7 MB plan appear on forced text, and does screening it change the plan?
+- experiments/E-0156/results/probes/p2.md | 12-19 | E-0156 p2 — status at hand-over (2026-12-19): queued only, no accuracy number, PACE path not built
+- experiments/E-0156/results/probes/p1.md | 12-19 | E-0156 p1 — published state allocation methods on Qwen3.5-4B (STEPQuant+PW, PACE-4/8, GGA+PW vs the Eq. 8 DP)
+- process/readings/E-0158-p1/reading.md | 12-19 | "observation: On 24 paired forced-text traces under DB7, 122/768 heads had a positive nominal trace-level 95% lower boun
+- experiments/E-0158/report.md | 12-19 | E-0158: does a state error enlarge the next quantizer scales, and does that loop drive the drift?
+- experiments/E-0158/results/probes/p1.md | 12-19 | E-0158 p1 — does a rounding error in the recurrent state enlarge the next scales, and does that loop drive the drift?
+- scouts/261219-0501-req-YPuy/dispositions.md | 12-19 | Dispositions (G-91)
+- scouts/261219-0458-IP4E/dispositions.md | 12-19 | Dispositions, batch 261219-0458-IP4E (value gates read 12-19 05:5x)
+- scouts/261219-0458-IP4E/gate_claude.md | 12-19 | I've gated both candidates. K2 is parked behind one cheap measurement. K4 is rejected because its deciding comparison ca
+- scouts/261219-0458-IP4E/gate_codex.md | 12-19 | Both questions address an open allocation problem. **K2 and K4 are REJECT on design, with moderate value and a first tes
+- process/derivations/tbr1/review_1.md | 12-19 | I reviewed derivation tbr1 from its files only. The algebra is correct and I found no counterexample to the statement. T
+- process/derivations/tbr1/derivation.md | 12-19 | status: derive
+- scouts/261219-0301-qphJ/dispositions.md | 12-19 | Dispositions (batch 261219-0301-qphJ; plan 1219-0246-G_80 S1; user G-90)
+- scouts/261219-0301-qphJ/gate_claude.md | 12-19 | Both candidates fail the gate.
+- scouts/261219-0301-qphJ/gate_codex.md | 12-19 | verdict: REJECT
+- process/readings/E-0155-p2/reading.md | 12-19 | "observation: 사전 판정은 미결이다. 7 MB 상태 계획 21개, 210쌍, 공통 정확도 480셀에서 K3-on replay distance의 Spearman은 0.715 [95% CI 0.536, 0.8
+- experiments/E-0155/report.md | 12-19 | E-0155: does replaying whole state plans on long non-benchmark traces order equal-byte 7 MB plans better than GGA Eq. 8?
+- experiments/E-0155/results/probes/p2.md | 12-19 | E-0155 p2 — whole-plan replay of the 21 locked 7 MB plans on 24 long traces
+- process/readings/E-0144-p2/reading.md | 12-19 | "observation: p2에서 같은 보정 draw끼리 비교한 K3 Eq. 8 − clean Eq. 8의 Spearman 차이는 s0 +0.045 [95% CI +0.005, +0.109], s1 −0.005 [−
+- experiments/E-0155/results/probes/p1.md | 12-19 | E-0155 p1 — whole-plan replay of the 21 locked 7 MB plans: STOPPED at the stop rule (step 1 smoke)
+- experiments/E-0144/report.md | 12-19 | E-0144 — First test of C-0172 (Eq. 8 state cost at the K3 KV operating point vs clean), 7 MB
+- experiments/E-0144/results/probes/p2.md | 12-19 | E-0144 p2 — K3-priced Eq. 8 scored on the 21 locked 7 MB plans (CPU only)
+- process/derivations/ops1/review_1.md | 12-19 | I've read the whole packet and checked each proof step by hand. Here is the review.
+- process/derivations/ops1/derivation.md | 12-19 | status: "derive"
+- process/derivations/fpt1/review_1.md | 12-19 | Review of fpt1
+- process/derivations/fpt1/derivation.md | 12-19 | status: "derive"
+- scouts/261218-2353-xr3j/dispositions.md | 12-19 | Dispositions (batch 261218-2353-xr3j; user G-90; one pre-gate attack and answer each)
+- process/derivations/lup1/derivation.md | 12-19 | status: "known"
+- scouts/261218-2353-xr3j/gate_codex.md | 12-19 | verdict: REJECT
+- scouts/261218-2353-xr3j/gate_claude.md | 12-19 | I've reviewed all three candidates and none is adopted: K1 goes back to its author for repair, and K2 and K3 are closed 
+- process/derivations/cst1/review_1.md | 12-18 | I'm reviewing as a proof: the mathematics holds, but what it adds to the decision is already known. Every step follows, 
+- process/notes/kvft1/note.md | 12-18 | Keep K3V3 as the incumbent and defer a new GPU test.** The existing replay contains a concrete disagreement between DEFE
+- process/derivations/cst1/derivation.md | 12-18 | cst1 — 종료 확률만 바꿨을 때의 정답 완료 효과
+- process/notes/assess1/note.md | 12-18 | CAK-1’s joint predictor is unresolved.** E-0151 p1 scored its diagonal KV approximation and a KV-only quadratic with cro
+
+647 older files not listed; same folders: process/readings/*/reading.md, process/derivations/*/derivation.md, process/derivations/*/review_*.md, process/notes/*/note.md, process/notes/*/codex/answer.md, process/review/*/findings.md, process/grounding/*/grounding.md, process/consults/*/answer.md, experiments/E-*/results/probes/p*.md, experiments/E-*/report.md, experiments/E-*/audit_*.md, scouts/*/gate_*.md, scouts/*/dispositions.md

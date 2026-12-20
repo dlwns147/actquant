@@ -20,7 +20,10 @@ def onset(g, n=64):
     return None
 out = []
 for f in sorted(glob.glob(f'{OUTD}/*_s[12].jsonl')):
-    b = os.path.basename(f)[:-6]; arm, task, s = b.split('_')
+    b = os.path.basename(f)[:-6]
+    if b.startswith('timing_'): continue  # p5: timing files are not rows
+    arm, task, s = b.split('_')[:3]  # p5 parse fix only
+    print(b, sum(1 for l in open(f) if l.strip()), flush=True)
     for l in open(f):
         if not l.strip(): continue
         r = json.loads(l); cap = bool(r['hit_cap'])

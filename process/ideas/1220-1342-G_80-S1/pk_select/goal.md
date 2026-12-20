@@ -1,0 +1,3 @@
+Goal: G-80 (its text and criterion: CHARTER.md; the user's own words: user_words.md)
+The plan step this cycle serves: Blind PI, Codex and proposal-only Gemini derive per-head width costs addressing the unexplained allocation reversal under actual quad/PW. Require explicit assumptions, computational cost, reduction checks against GGA/PACE/STEP and a real equal-byte exchange with different ordering. Referee selects two distinct remedies. One trial checks predicted exchanges on held-out calibration replay, then scores frozen DP allocations against G7, DB7, HX1017 and R6 with identical quad/PW at 6,998,368 B. Audit seed metadata, oracle and fresh E-0172 manifests first. Start S2 and S3 concurrently.
+Root folder: /login2-data/leesangjun/SJ/actquant/rloop
