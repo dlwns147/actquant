@@ -1,4 +1,4 @@
 # E-0174: trial of 1220-0719-G_80-S1 (own-rollout exit-hazard head pricing, MCKP re-plan)
 
-status: smoke_pending (p4)
-run: E-0174-p4-fork, Slurm job 1845782 (RTXPro6000, --time 2h), PENDING (Priority) at 2026-12-20 09:38. Log results/logs/E-0174-p4-fork.log; output on cluster /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0174/out/fork174_p2.json (name unchanged; stages ok/err inside).
+status: closed (p5): fork oracle passes (bit-equal), measured two-iteration A1 projection 164-15,397 GPU-h vs the 18 GPU-h gate -> Stop-if fired, A1 implementation closed, HX1017 stays. results/probes/p5.md.
+run: E-0174-p5-fork, Slurm 1845917 (n100), done rc 0, 0.50 GPU-h; log results/logs/E-0174-p5-fork.log.

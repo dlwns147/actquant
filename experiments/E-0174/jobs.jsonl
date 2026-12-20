@@ -15,3 +15,4 @@
 {"run_id": "E-0174-p5-fork", "event": "submitted", "job_id": "1845917"}
 {"run_id": "E-0174-p5-fork", "event": "eta", "eta": "2026-12-20T12:00"}
 {"run_id": "E-0174-p5-fork", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0174-p5-fork", "event": "end", "status": "done", "rc": 0, "start": 1797728767, "end": 1797730565}

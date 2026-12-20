@@ -13,12 +13,12 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Open decisions: DEC-1216-b, -c, -d, DEC-1217-d.
 - Watch --ok: /data-store1 95 % (shared quota; nothing of ours deleted).
 - Closed 12-20: E-0169 (A1 rejected; HX1017 +14.1/+9.8 over DB7 at equal bytes), E-0170 (quad dither MATH +16.3, Zebra +2.3 n.s., Zebra finished-item accuracy 97.5 -> 85.7). Readings: process/readings/E-0169-p5, E-0170-fin.
-- Reviews: 1220-0736 and 1220-0840 answered in DEC-1220-j / DEC-1220-k (09:4x). Amendments before any verdict row: E-0172 tie rule (amend_tie172.json), E-0173 analysis (amend173.json). E-0174 p3 cancelled for 1220-0840 F4/F6 (replay cadence != decode).
+- Reviews: 1220-0736 / 1220-0840 answered (DEC-1220-j/k); 1220-0935 answered DEC-1220-l (10:4x): E-0176 p1 stopped before any compared row (bf16-KV arms still K3 in prefill), p2 fixes prefill width + bf16 parity gate, seed-split length bins, gold-before-cap split, KV-only/interaction decision with MDE; E-0174 closes unless p5 measures >= 24k forced tok/s (experiments/E-0174/results/amend_gate174.json).
 - Running 09:2x: E-0174 p5 (opus, same failure twice): decode-cadence fork harness crashed in p4 (tensor size 64 vs 1 in a per-token step); fix on the engine's own step path, rerun oracle/timing/projection; Slurm 1, <= 1 GPU-h; qualification only (plan S1), no pricing before E-0176.
 - Next: E-0172 release (~11:00) frees gs15 for E-0175/E-0176; then S3 (mid-history swaps at 2K/8K) once E-0176 shows a resolved effect.
 - Result 09:59 E-0171 p1 (engine speed, bit-identical): decode step rtn 43.9 -> 39.7 ms, quad 51.5 -> 49.5 ms (Markstein reciprocal division, sha unchanged); first-30 s tok/s rtn 6,438 (bar 6,000 met), quad 5,165 (86 %); 300 s window rtn 4,679 / quad 3,795. Quad gap = hash ~4.8 ms + dither arithmetic ~3.9 ms; a psi lookup table reaches ~98 % but changes bits (not applied). Reading: process/readings/E-0171-p1 (Codex sol). GPU 0 released -> E-0175 p4 chain.
 - Reading E-0171-p1 (Codex sol, 10:0x): winner none; psi-reuse premise wrong (two builds time alike); quad state kernel +63.6 % over rtn in the retained build, register spills a contributor; next = S1 HX1017 qualification of each rounding arm (oracle, phase, bytes, sustained tok/s on refilled work) before verdict; psi-table build barred (changes bits). E-0171 closed.
-- Running 08:1x: E-0175 qualified 10:14 on gs15:0 (phase, kernel DM 5/6, switch-off sha c8bd92c0, HX1017 ledgers 6,997,856 B all rc 0; lock written), scoring worker on GPU 0 -> ~17:00. E-0173 p3: stage scripts fixed, lock re-hashed; chain173 qual waits gs15:1, score workers wait QUALOK on 2,4,7 (E-0172 ctl still on 1-7 until ~11:00).
+- Running 08:5x: E-0176 p2 (10:4x) gs15:3,5,6: fix arms + re-lock, preflight with bf16 parity gate, then 2x2 restore (plan S2, user G-106) -> ~18:00.
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.

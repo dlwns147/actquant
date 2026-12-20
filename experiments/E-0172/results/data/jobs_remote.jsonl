@@ -1,0 +1,160 @@
+{"run_id": "E-0172-p1-pf_DB7", "event": "started", "t": 1797717789, "gpu": 1}
+{"run_id": "E-0172-p1-pf_HX1017", "event": "started", "t": 1797717789, "gpu": 2}
+{"run_id": "E-0172-p1-pf_G7", "event": "started", "t": 1797717789, "gpu": 3}
+{"run_id": "E-0172-p1-pf_a", "event": "started", "t": 1797717789, "gpu": 4}
+{"run_id": "E-0172-p1-pf_b", "event": "started", "t": 1797717789, "gpu": 5}
+{"run_id": "E-0172-p1-pf_c", "event": "started", "t": 1797717789, "gpu": 6}
+{"run_id": "E-0172-p1-pf_d", "event": "started", "t": 1797717789, "gpu": 7}
+{"run_id": "E-0172-p1-pf_G7", "event": "end", "status": "done", "rc": 0, "start": 1797717789, "end": 1797718132, "gpu": 3}
+{"run_id": "E-0172-p1-pf_a", "event": "end", "status": "done", "rc": 0, "start": 1797717789, "end": 1797718184, "gpu": 4}
+{"run_id": "E-0172-p1-pf_RS", "event": "started", "t": 1797718192, "gpu": 3}
+{"run_id": "E-0172-p1-pf_DB7", "event": "end", "status": "done", "rc": 0, "start": 1797717789, "end": 1797718195, "gpu": 1}
+{"run_id": "E-0172-p1-pf_d", "event": "end", "status": "done", "rc": 0, "start": 1797717789, "end": 1797718196, "gpu": 7}
+{"run_id": "E-0172-p1-pf_b", "event": "end", "status": "done", "rc": 0, "start": 1797717789, "end": 1797718196, "gpu": 5}
+{"run_id": "E-0172-p1-pf_HX1017", "event": "end", "status": "done", "rc": 0, "start": 1797717789, "end": 1797718196, "gpu": 2}
+{"run_id": "E-0172-p1-pf_c", "event": "end", "status": "done", "rc": 0, "start": 1797717789, "end": 1797718205, "gpu": 6}
+{"run_id": "E-0172-p1-pf_SHAM", "event": "started", "t": 1797718245, "gpu": 4}
+{"run_id": "E-0172-p1-pf_R1", "event": "started", "t": 1797718256, "gpu": 1}
+{"run_id": "E-0172-p1-pf_R2", "event": "started", "t": 1797718256, "gpu": 7}
+{"run_id": "E-0172-p1-pf_R3", "event": "started", "t": 1797718257, "gpu": 5}
+{"run_id": "E-0172-p1-pf_R4", "event": "started", "t": 1797718257, "gpu": 2}
+{"run_id": "E-0172-p1-pf_R5", "event": "started", "t": 1797718265, "gpu": 6}
+{"run_id": "E-0172-p1-pf_RS", "event": "end", "status": "done", "rc": 0, "start": 1797718192, "end": 1797718581, "gpu": 3}
+{"run_id": "E-0172-p1-pf_SHAM", "event": "end", "status": "done", "rc": 0, "start": 1797718245, "end": 1797718638, "gpu": 4}
+{"run_id": "E-0172-p1-pf_R6", "event": "started", "t": 1797718641, "gpu": 3}
+{"run_id": "E-0172-p1-pf_R4", "event": "end", "status": "done", "rc": 0, "start": 1797718257, "end": 1797718647, "gpu": 2}
+{"run_id": "E-0172-p1-pf_R3", "event": "end", "status": "done", "rc": 0, "start": 1797718257, "end": 1797718656, "gpu": 5}
+{"run_id": "E-0172-p1-pf_R2", "event": "end", "status": "done", "rc": 0, "start": 1797718256, "end": 1797718656, "gpu": 7}
+{"run_id": "E-0172-p1-pf_R1", "event": "end", "status": "done", "rc": 0, "start": 1797718256, "end": 1797718661, "gpu": 1}
+{"run_id": "E-0172-p1-pf_R5", "event": "end", "status": "done", "rc": 0, "start": 1797718265, "end": 1797718667, "gpu": 6}
+{"run_id": "E-0172-p1-pf_R7", "event": "started", "t": 1797718698, "gpu": 4}
+{"run_id": "E-0172-p1-pf_R6", "event": "end", "status": "done", "rc": 0, "start": 1797718641, "end": 1797719040, "gpu": 3}
+{"run_id": "E-0172-p1-pf_R7", "event": "end", "status": "done", "rc": 0, "start": 1797718698, "end": 1797719092, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_short_DB7_s1", "event": "started", "t": 1797719165, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_short_HX1017_s1", "event": "started", "t": 1797719165, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_short_G7_s1", "event": "started", "t": 1797719166, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_a_s1", "event": "started", "t": 1797719166, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_short_b_s1", "event": "started", "t": 1797719166, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_short_c_s1", "event": "started", "t": 1797719166, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_short_d_s1", "event": "started", "t": 1797719166, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_short_G7_s1", "event": "end", "status": "done", "rc": 0, "start": 1797719166, "end": 1797720730, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_RS_s1", "event": "started", "t": 1797720790, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_DB7_s1", "event": "end", "status": "done", "rc": 0, "start": 1797719165, "end": 1797720823, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_short_HX1017_s1", "event": "end", "status": "done", "rc": 0, "start": 1797719165, "end": 1797720829, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_short_b_s1", "event": "end", "status": "done", "rc": 0, "start": 1797719166, "end": 1797720830, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_short_d_s1", "event": "end", "status": "done", "rc": 0, "start": 1797719166, "end": 1797720831, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_short_a_s1", "event": "end", "status": "done", "rc": 0, "start": 1797719166, "end": 1797720833, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_short_c_s1", "event": "end", "status": "done", "rc": 0, "start": 1797719166, "end": 1797720844, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_short_SHAM_s1", "event": "started", "t": 1797720884, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_short_R1_s1", "event": "started", "t": 1797720889, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_short_R2_s1", "event": "started", "t": 1797720890, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_short_R3_s1", "event": "started", "t": 1797720892, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_short_R4_s1", "event": "started", "t": 1797720894, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_short_R5_s1", "event": "started", "t": 1797720904, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_short_RS_s1", "event": "end", "status": "done", "rc": 0, "start": 1797720790, "end": 1797722433, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_R6_s1", "event": "started", "t": 1797722494, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_SHAM_s1", "event": "end", "status": "done", "rc": 0, "start": 1797720884, "end": 1797722539, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_short_R2_s1", "event": "end", "status": "done", "rc": 0, "start": 1797720890, "end": 1797722558, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_short_R1_s1", "event": "end", "status": "done", "rc": 0, "start": 1797720889, "end": 1797722559, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_short_R5_s1", "event": "end", "status": "done", "rc": 0, "start": 1797720904, "end": 1797722561, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_short_R4_s1", "event": "end", "status": "done", "rc": 0, "start": 1797720894, "end": 1797722562, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_short_R3_s1", "event": "end", "status": "done", "rc": 0, "start": 1797720892, "end": 1797722569, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_short_R7_s1", "event": "started", "t": 1797722599, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_short_DB7_s2", "event": "started", "t": 1797722619, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_short_HX1017_s2", "event": "started", "t": 1797722620, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_short_G7_s2", "event": "started", "t": 1797722622, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_short_a_s2", "event": "started", "t": 1797722622, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_short_b_s2", "event": "started", "t": 1797722629, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_short_R6_s1", "event": "end", "status": "done", "rc": 0, "start": 1797722494, "end": 1797724155, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_G7_s2", "event": "end", "status": "done", "rc": 0, "start": 1797722622, "end": 1797724194, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_short_c_s2", "event": "started", "t": 1797724215, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_d_s2", "event": "started", "t": 1797724254, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_short_R7_s1", "event": "end", "status": "done", "rc": 0, "start": 1797722599, "end": 1797724272, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_short_HX1017_s2", "event": "end", "status": "done", "rc": 0, "start": 1797722620, "end": 1797724273, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_short_DB7_s2", "event": "end", "status": "done", "rc": 0, "start": 1797722619, "end": 1797724274, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_short_a_s2", "event": "end", "status": "done", "rc": 0, "start": 1797722622, "end": 1797724292, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_short_b_s2", "event": "end", "status": "done", "rc": 0, "start": 1797722629, "end": 1797724295, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_short_RS_s2", "event": "started", "t": 1797724332, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_short_SHAM_s2", "event": "started", "t": 1797724334, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_short_R1_s2", "event": "started", "t": 1797724335, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_short_R2_s2", "event": "started", "t": 1797724352, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_short_R3_s2", "event": "started", "t": 1797724356, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_short_c_s2", "event": "end", "status": "done", "rc": 0, "start": 1797724215, "end": 1797725877, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_d_s2", "event": "end", "status": "done", "rc": 0, "start": 1797724254, "end": 1797725925, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_short_R4_s2", "event": "started", "t": 1797725938, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_SHAM_s2", "event": "end", "status": "done", "rc": 0, "start": 1797724334, "end": 1797725981, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_short_RS_s2", "event": "end", "status": "done", "rc": 0, "start": 1797724332, "end": 1797725983, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_short_R5_s2", "event": "started", "t": 1797725986, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_short_R1_s2", "event": "end", "status": "done", "rc": 0, "start": 1797724335, "end": 1797726000, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_short_R2_s2", "event": "end", "status": "done", "rc": 0, "start": 1797724352, "end": 1797726029, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_short_R3_s2", "event": "end", "status": "done", "rc": 0, "start": 1797724356, "end": 1797726034, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_short_R6_s2", "event": "started", "t": 1797726041, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_short_R7_s2", "event": "started", "t": 1797726044, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_long_DB7_s1", "event": "started", "t": 1797726061, "gpu": 5, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_HX1017_s1", "event": "started", "t": 1797726089, "gpu": 4, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_G7_s1", "event": "started", "t": 1797726095, "gpu": 7, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_G7_s1", "event": "end", "status": "done", "rc": 0, "start": 1797726095, "end": 1797726684, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_long_DB7_s1", "event": "end", "status": "done", "rc": 0, "start": 1797726061, "end": 1797726713, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_long_a_s1", "event": "started", "t": 1797726744, "gpu": 7, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_HX1017_s1", "event": "end", "status": "done", "rc": 0, "start": 1797726089, "end": 1797726756, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_long_b_s1", "event": "started", "t": 1797726773, "gpu": 5, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_c_s1", "event": "started", "t": 1797726816, "gpu": 4, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_a_s1", "event": "end", "status": "done", "rc": 0, "start": 1797726744, "end": 1797727394, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_long_b_s1", "event": "end", "status": "done", "rc": 0, "start": 1797726773, "end": 1797727427, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_long_d_s1", "event": "started", "t": 1797727455, "gpu": 7, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_c_s1", "event": "end", "status": "done", "rc": 0, "start": 1797726816, "end": 1797727481, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_long_RS_s1", "event": "started", "t": 1797727487, "gpu": 5, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_SHAM_s1", "event": "started", "t": 1797727542, "gpu": 4, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_short_R4_s2", "event": "end", "status": "done", "rc": 0, "start": 1797725938, "end": 1797727603, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_short_R5_s2", "event": "end", "status": "done", "rc": 0, "start": 1797725986, "end": 1797727649, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_long_R1_s1", "event": "started", "t": 1797727663, "gpu": 3, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_short_R6_s2", "event": "end", "status": "done", "rc": 0, "start": 1797726041, "end": 1797727703, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_long_R2_s1", "event": "started", "t": 1797727709, "gpu": 6, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_short_R7_s2", "event": "end", "status": "done", "rc": 0, "start": 1797726044, "end": 1797727730, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_long_R3_s1", "event": "started", "t": 1797727764, "gpu": 2, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R4_s1", "event": "started", "t": 1797727790, "gpu": 1, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_d_s1", "event": "end", "status": "done", "rc": 0, "start": 1797727455, "end": 1797728101, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_long_RS_s1", "event": "end", "status": "done", "rc": 0, "start": 1797727487, "end": 1797728128, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_long_R5_s1", "event": "started", "t": 1797728161, "gpu": 7, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_SHAM_s1", "event": "end", "status": "done", "rc": 0, "start": 1797727542, "end": 1797728180, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_long_R6_s1", "event": "started", "t": 1797728189, "gpu": 5, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R7_s1", "event": "started", "t": 1797728241, "gpu": 4, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R1_s1", "event": "end", "status": "done", "rc": 0, "start": 1797727663, "end": 1797728313, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_long_R2_s1", "event": "end", "status": "done", "rc": 0, "start": 1797727709, "end": 1797728353, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_long_DB7_s2", "event": "started", "t": 1797728373, "gpu": 3, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R3_s1", "event": "end", "status": "done", "rc": 0, "start": 1797727764, "end": 1797728402, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_long_HX1017_s2", "event": "started", "t": 1797728413, "gpu": 6, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R4_s1", "event": "end", "status": "done", "rc": 0, "start": 1797727790, "end": 1797728436, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_long_G7_s2", "event": "started", "t": 1797728462, "gpu": 2, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_a_s2", "event": "started", "t": 1797728497, "gpu": 1, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R5_s1", "event": "end", "status": "done", "rc": 0, "start": 1797728161, "end": 1797728827, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_long_R6_s1", "event": "end", "status": "done", "rc": 0, "start": 1797728189, "end": 1797728856, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_long_b_s2", "event": "started", "t": 1797728887, "gpu": 7, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R7_s1", "event": "end", "status": "done", "rc": 0, "start": 1797728241, "end": 1797728902, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_long_c_s2", "event": "started", "t": 1797728917, "gpu": 5, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_d_s2", "event": "started", "t": 1797728962, "gpu": 4, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_DB7_s2", "event": "end", "status": "done", "rc": 0, "start": 1797728373, "end": 1797729023, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_long_G7_s2", "event": "end", "status": "done", "rc": 0, "start": 1797728462, "end": 1797729049, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_long_HX1017_s2", "event": "end", "status": "done", "rc": 0, "start": 1797728413, "end": 1797729074, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_long_RS_s2", "event": "started", "t": 1797729083, "gpu": 3, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_SHAM_s2", "event": "started", "t": 1797729110, "gpu": 2, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R1_s2", "event": "started", "t": 1797729135, "gpu": 6, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_a_s2", "event": "end", "status": "done", "rc": 0, "start": 1797728497, "end": 1797729145, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_long_R2_s2", "event": "started", "t": 1797729205, "gpu": 1, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_b_s2", "event": "end", "status": "done", "rc": 0, "start": 1797728887, "end": 1797729540, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_long_c_s2", "event": "end", "status": "done", "rc": 0, "start": 1797728917, "end": 1797729583, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_long_R3_s2", "event": "started", "t": 1797729600, "gpu": 7, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_d_s2", "event": "end", "status": "done", "rc": 0, "start": 1797728962, "end": 1797729620, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_long_R4_s2", "event": "started", "t": 1797729644, "gpu": 5, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R5_s2", "event": "started", "t": 1797729681, "gpu": 4, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_RS_s2", "event": "end", "status": "done", "rc": 0, "start": 1797729083, "end": 1797729731, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_long_SHAM_s2", "event": "end", "status": "done", "rc": 0, "start": 1797729110, "end": 1797729761, "gpu": 2}
+{"run_id": "E-0172-p1-ctl_long_R6_s2", "event": "started", "t": 1797729791, "gpu": 3, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R1_s2", "event": "end", "status": "done", "rc": 0, "start": 1797729135, "end": 1797729796, "gpu": 6}
+{"run_id": "E-0172-p1-ctl_long_R7_s2", "event": "started", "t": 1797729822, "gpu": 2, "path": "chunk128"}
+{"run_id": "E-0172-p1-ctl_long_R2_s2", "event": "end", "status": "done", "rc": 0, "start": 1797729205, "end": 1797729937, "gpu": 1}
+{"run_id": "E-0172-p1-ctl_long_R3_s2", "event": "end", "status": "done", "rc": 0, "start": 1797729600, "end": 1797730252, "gpu": 7}
+{"run_id": "E-0172-p1-ctl_long_R4_s2", "event": "end", "status": "done", "rc": 0, "start": 1797729644, "end": 1797730299, "gpu": 5}
+{"run_id": "E-0172-p1-ctl_long_R5_s2", "event": "end", "status": "done", "rc": 0, "start": 1797729681, "end": 1797730348, "gpu": 4}
+{"run_id": "E-0172-p1-ctl_long_R6_s2", "event": "end", "status": "done", "rc": 0, "start": 1797729791, "end": 1797730452, "gpu": 3}
+{"run_id": "E-0172-p1-ctl_long_R7_s2", "event": "end", "status": "done", "rc": 0, "start": 1797729822, "end": 1797730479, "gpu": 2}

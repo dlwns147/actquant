@@ -7,3 +7,12 @@ smoke rc 0
 [fork174] done
 smoke A True D {'max_abs_dq': 2.547936617247615e-07, 'equal': False, 'max_rel': 1.533668921283018} B {'0': (True, 0.0), '3': (True, 0.0), '11': (True, 0.0), '23': (True, 0.0)}
 smoke C {'0.0:4->3': {'fork_equals_independent': True, 'max_abs_dq': 0.0, 'changed_vs_base_max_dq': 3.416741378714505e-07, 'changed_vs_base_sum_dq': -3.70178953264054e-07}, '0.0:4->6': {'fork_equals_independent': True, 'max_abs_dq': 0.0, 'changed_vs_base_max_dq': 2.0250010379641026e-07, 'changed_vs_base_sum_dq': -3.49707621147268e-07}, '3.5:6->4': {'fork_equals_independent': True, 'max_abs_dq': 0.0, 'changed_vs_base_max_dq': 3.41677605320001e-07, 'changed_vs_base_sum_dq': -7.475114148983248e-07}, '3.5:6->8': {'fork_equals_independent': True, 'max_abs_dq': 0.0, 'changed_vs_base_max_dq': 3.4167351259384304e-07, 'changed_vs_base_sum_dq': -7.718004505673191e-07}, '11.17:3->2': {'fork_equals_independent': True, 'max_abs_dq': 0.0, 'changed_vs_base_max_dq': 3.9397320961143123e-07, 'changed_vs_base_sum_dq': -6.321903161704206e-07}, '11.17:3->4': {'fork_equals_independent': True, 'max_abs_dq': 0.0, 'changed_vs_base_max_dq': 3.2194913046623697e-07, 'changed_vs_base_sum_dq': -7.221988045459622e-07}, '23.31:2->3': {'fork_equals_independent': True, 'max_abs_dq': 0.0, 'changed_vs_base_max_dq': 9.642460441217082e-12, 'changed_vs_base_sum_dq': 3.186099185231919e-12}}
+full rc 0
+[fork174] stage moves True 0s 
+[fork174] stage oracle True 1266s 
+[fork174] stage timing True 359s 
+[fork174] stage ceiling True 10s 
+[fork174] stage projection True 0s 
+[fork174] done
+P5-DONE
+EXIT 0 1797730565

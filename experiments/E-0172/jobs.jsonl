@@ -1,6 +1,8 @@
 {"exp": "E-0172", "event": "claim", "lanes": "gs15 GPUs 1-7", "call": "p1 (exec): S1 trial inputs", "at": "2026-12-19T22:02"}
 {"run_id": "E-0172-pf", "where": "gs15 aqrl_main", "gpus": 7, "gpu_ids": [1,2,3,4,5,6,7], "cmd": "code/p2/queue169.sh G queue_pf.txt (16 plans, 1 prompt, seed 172001)", "log": "/SSD/actquant_rloop/E-0172/logs", "status": "running", "host": "gs15"}
 {"run_id": "E-0172-pf", "event": "eta", "eta": "2026-12-20T11:00"}
-{"run_id": "E-0172-pf", "event": "end", "status": "done", "at": "2026-12-19T22:25 container clock", "note": "16 plans x 1 prompt (ds172|8370, seed 172001) to a scored exit flag, 16 of 16 rows, 15 hit cap, R7 emitted </think>; 0.88 GPU-h first 8 + same again = ~1.8 GPU-h"}
+{"run_id": "E-0172-pf", "event": "end", "status": "done", "at": "container clock 2026-12-19 22:25 UTC", "note": "16 plans x 1 prompt (ds172|8370, seed 172001) to a scored exit flag, 16 of 16 rows, 15 hit cap, R7 emitted </think>; 0.88 GPU-h first 8 + same again = ~1.8 GPU-h"}
 {"run_id": "E-0172-ctl", "where": "gs15 aqrl_main", "gpus": 7, "gpu_ids": [1, 2, 3, 4, 5, 6, 7], "cmd": "code/p2/queue169.sh G queue_ctl_short.txt; code/p2/queue169c.sh G queue_ctl_long.txt (16 plans x seeds 172001/172002)", "log": "/SSD/actquant_rloop/E-0172/logs, jobs_remote.jsonl", "status": "running", "host": "gs15"}
 {"run_id": "E-0172-ctl", "event": "eta", "eta": "2026-12-20T11:00"}
+{"run_id": "E-0172-ctl", "event": "end", "status": "done", "gpus": 7, "gpu_ids": [1, 2, 3, 4, 5, 6, 7], "at": "container clock 2026-12-20 01:35 UTC", "gpu_h": 22.3, "note": "80 runs (16 pf + 32 short + 32 long), 0 failed; STOP file touched, no E-0172 process left; GPU 0 never touched"}
+{"exp": "E-0172", "event": "release", "lanes": "gs15 GPUs 1-7", "at": "2026-12-20T01:36"}
