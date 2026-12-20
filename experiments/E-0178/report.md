@@ -9,3 +9,15 @@ User: "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 �
 - 20:3x held-out exchange check (results/heldcheck178.json; truth = held-out B1 replay price delta, 6 held traces): all 3 frozen exchanges sign-agree for B1 and Eq. 8;
   panel of 2,700 same-layer HX1017 pairs: B1 fit 95.3 %, flat mean 95.6 %, Eq. 8 88.8 %. Reading: replay prices are stable across traces, and B1's
   endpoint extrapolation adds nothing over the flat mean; this checks the replay error itself, not exits or accuracy. PoC launched 20:36 (4 arms: hx, b1, b2, c2dp).
+
+## 12-20 20:56 PoC result (200 MATH stratified, seed 162001, quad/PW, K3, 6,998,368 B, cap 16384; paired 95% bootstrap over items)
+| arm | acc | cap | vs HX1017 |
+|---|---|---|---|
+| HX1017 (control, fresh) | 80.5 | 15.5 | |
+| B2 (flat readout error x per-layer boundary sensitivity S_l) | 87.5 | 10.0 | +7.0 [+2.0, +12.0] |
+| C2DP (E-0179 C2, quad pricing) | 63.5 | 35.5 | -17.0 [-23.0, -10.5] |
+| B1 (endpoint growth; B1c flat = B2c is nearly the same plan) | 23.5 | 76.0 | -57.0 [-64.0, -50.0] |
+Histograms (2/3/4/6/8): HX 421/163/98/68/18; B2 539/87/35/52/55; B1 379/265/51/25/48; C2DP 443/175/66/40/44. So the 2-bit count does not explain it
+(B2 has the most 2-bit heads and is best); B2 vs its control (unit sensitivity = B1c ~ B1) = +64 pp: the per-layer boundary sensitivity is what matters.
+C2DP: the ordering gate (E-0179) did not carry to a DP plan far from the 16 screened plans (extrapolation). PoC level: 1 seed, MATH only.
+Confirmation launched 20:57 (conf178.sh): HX1017 vs B2, 730 other MATH + 546 Zebra x 2 seeds, gs15 GPUs 0-7.
