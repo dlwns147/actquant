@@ -1,0 +1,65 @@
+{
+ "V0 C2-quad": {
+  "n_reads": 4016,
+  "rho": 0.397,
+  "pairs": "47/63",
+  "rho_noG7": 0.268,
+  "pairs_noG7": "34/50"
+ },
+ "V1 C2-nearest": {
+  "n_reads": 4016,
+  "rho": 0.512,
+  "pairs": "49/63",
+  "rho_noG7": 0.407,
+  "pairs_noG7": "36/50"
+ },
+ "V2 C3 repeat": {
+  "n_reads": 4016,
+  "rho": 0.047,
+  "pairs": "32/63",
+  "rho_noG7": -0.157,
+  "pairs_noG7": "19/50"
+ },
+ "V3 C4 pivot": {
+  "n_reads": 4016,
+  "rho": 0.218,
+  "pairs": "33/63",
+  "rho_noG7": 0.05,
+  "pairs_noG7": "20/50"
+ },
+ "V4 C2 boundary": {
+  "n_reads": 458,
+  "rho": -0.338,
+  "pairs": "22/63",
+  "rho_noG7": -0.625,
+  "pairs_noG7": "9/50"
+ },
+ "V5 C2 top1% p_close": {
+  "n_reads": 47,
+  "rho": -0.324,
+  "pairs": "20/63",
+  "rho_noG7": -0.568,
+  "pairs_noG7": "8/50"
+ },
+ "V6 C2 late": {
+  "n_reads": 1978,
+  "rho": 0.482,
+  "pairs": "48/63",
+  "rho_noG7": 0.371,
+  "pairs_noG7": "35/50"
+ },
+ "Eq8": {
+  "n_reads": 0,
+  "rho": -0.224,
+  "pairs": "25/63",
+  "rho_noG7": -0.446,
+  "pairs_noG7": "13/50"
+ },
+ "V7 one-sided C2": {
+  "n_reads": null,
+  "rho": -0.374,
+  "pairs": "24/63",
+  "rho_noG7": -0.629,
+  "pairs_noG7": "12/50"
+ }
+}

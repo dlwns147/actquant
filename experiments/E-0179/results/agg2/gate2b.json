@@ -1,0 +1,9 @@
+{
+ "V8 flat readout err (no grad)": {
+  "n_reads": 4016,
+  "rho": 0.262,
+  "pairs": "38/63",
+  "rho_noG7": 0.104,
+  "pairs_noG7": "25/50"
+ }
+}

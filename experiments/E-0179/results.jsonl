@@ -1,1 +1,2 @@
 {"t": "2026-12-20 18:50", "run": "", "result": "gate 1: C2 (grad log p_close x quad readout error) orders 16 equal-byte plans' measured missing-exit share: 47/63 resolved pairs vs Eq. 8 25/63 (Spearman +0.40 vs -0.22; w/o G7 34/50 vs 13/50); C1 anti-ordered 11/63"}
+{"t": "2026-12-20 20:18", "run": "", "result": "S2: C2 with codec-matched (nearest) 2-bit pricing orders 16 equal-byte plans' exits 49/63 resolved pairs (Spearman 0.51; w/o G7 36/50, 0.41) vs Eq. 8 25/63 and flat readout error 38/63; loop/pivot readouts 32-33/63; closing-point restrictions reversed (20-22/63)"}
