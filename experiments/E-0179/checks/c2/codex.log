@@ -1,0 +1,957 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2932c-64b7-7ea3-a748-169b77cee233
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls -la' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+  21 1553 PROMPT.md
+total 16
+drwxr-xr-x 2 leesangjun usercl  114 Dec 20 20:18 .
+drwxr-xr-x 4 leesangjun usercl   38 Dec 20 20:18 ..
+-rw-r--r-- 1 leesangjun usercl 1553 Dec 20 20:18 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl    0 Dec 20 20:18 check.md
+-rw-r--r-- 1 leesangjun usercl  978 Dec 20 20:18 codex.log
+-rw-r--r-- 1 leesangjun usercl 1926 Dec 20 20:18 finding.md
+-rw-r--r-- 1 leesangjun usercl   42 Dec 20 20:18 root.txt
+
+exec
+/bin/bash -lc 'cat PROMPT.md finding.md root.txt' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+You check one finding of a research investigation, independently of the researcher who wrote it. You do not approve or block
+anything: the finding is recorded whatever you say, with your verdict and the level your check reached beside it.
+
+finding.md (this folder) is the researcher's statement. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179: its log.md (the
+notebook), code/, runs/rK/ (cmd.txt, code.tgz, log.txt), results.jsonl, jobs.jsonl. Read only; run nothing.
+
+Do, in this order, as far as the records allow:
+1. Trace each number in the finding to the raw output it comes from (a log line, a result file) and to the code that produced it.
+2. Recompute what can be recomputed from the raw outputs (means, differences, the comparison) and say whether it matches.
+3. Look for what would make the finding wrong: the comparison not on the same units or settings, a baseline weaker than the one on
+   record, leakage between fit and test, a bug in the code path that produced the number, a result that holds on the average only
+   (split by task, model, setting; read outputs where the average hides them), outcomes of this investigation that the finding leaves out.
+4. Say what single rerun or extra measurement would settle what you could not, with its cost.
+
+End with this block:
+```
+verdict: consistent | problem | unclear
+level: inspected | recomputed | rerun needed
+problems: [<each with file:line>]
+settle_by: <one run or measurement, or none>
+```
+# E-0179 S2: cost variants on the 16 equal-byte plans (12-20 20:1x)
+Data: agg2/raw_t{0..11}.npz (S1 agent, 3.85 GPU-h; cost2.npz sha 5df54471...), code/gate2_179.py, gate2b_179.py (CPU), outputs results/agg2/gate2*.json.
+Truth as in finding_gate1.md (E-0172 missing-exit share, 16 plans, nearest-rounding runs). Variants fixed in the notebook before scoring (V8 added after, as a control).
+2-bit heads priced as nearest (matching the runs) except V0.
+| variant | reads | Spearman | resolved pairs | w/o G7 Spearman | pairs |
+|---|---|---|---|---|---|
+| V0 C2, 2-bit priced as quad (gate 1) | 4016 | 0.40 | 47/63 | 0.27 | 34/50 |
+| V1 C2, 2-bit priced as nearest | 4016 | 0.51 | 49/63 | 0.41 | 36/50 |
+| V2 repeat-continuation readout | 4016 | 0.05 | 32/63 | -0.16 | 19/50 |
+| V3 pivot-word readout (Wait/But/...) | 4016 | 0.22 | 33/63 | 0.05 | 20/50 |
+| V4 C2 on boundary reads only | 458 | -0.34 | 22/63 | -0.63 | 9/50 |
+| V5 C2 on top-1 % p_close reads | 47 | -0.32 | 20/63 | -0.57 | 8/50 |
+| V6 C2 on late reads (t/T > 0.5) | 1978 | 0.48 | 48/63 | 0.37 | 35/50 |
+| V7 one-sided signed suppression (plan level) | 4016 | -0.37 | 24/63 | -0.63 | 12/50 |
+| V8 control: flat readout error, no gradient | 4016 | 0.26 | 38/63 | 0.10 | 25/50 |
+| Eq. 8 | - | -0.22 | 25/63 | -0.45 | 13/50 |
+Readings: codec matching helps (V1 > V0). The loop/pivot readouts and every "closing opportunity" restriction do worse; </think> is never inside
+the production sampler's support (T 1, top-k 20, top-p 0.95) at any read. So C2 does not work through local closing decisions: it works as a
+direction in which head errors are weighted (V1 49/63 vs flat error 38/63). Open: is that direction specific to </think> or would any rare
+token's log-prob gradient do as well (needs a random-token control, GPU)? Several variants were scored on the same 16 plans: V1 must pass fresh
+equal-byte plans before it is credited. HX1017 vs DB7 known beforehand.
+/login2-data/leesangjun/SJ/actquant/rloop
+
+exec
+/bin/bash -lc 'cd ../..; ls; ls -l code/*179* results/agg2; wc -lc log.md jobs.jsonl results.jsonl; ls runs' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+checks
+code
+jobs.jsonl
+log.md
+results
+results.jsonl
+runs
+-rw-r--r-- 1 leesangjun usercl  4403 Dec 20 17:57 code/aggregate179.py
+-rw-r--r-- 1 leesangjun usercl  4825 Dec 20 19:36 code/aggregate2_179.py
+-rw-r--r-- 1 leesangjun usercl 15580 Dec 20 18:30 code/cap179.py
+-rw-r--r-- 1 leesangjun usercl  1110 Dec 20 17:43 code/cap179.sh
+-rw-r--r-- 1 leesangjun usercl  1408 Dec 20 18:50 code/dp179.py
+-rw-r--r-- 1 leesangjun usercl  2121 Dec 20 18:50 code/gate179.py
+-rw-r--r-- 1 leesangjun usercl  3162 Dec 20 20:17 code/gate2_179.py
+-rw-r--r-- 1 leesangjun usercl  3251 Dec 20 20:17 code/gate2b_179.py
+-rw-r--r-- 1 leesangjun usercl 12332 Dec 20 17:44 code/grad179.py
+-rw-r--r-- 1 leesangjun usercl 16808 Dec 20 19:32 code/grad2_179.py
+-rw-r--r-- 1 leesangjun usercl   566 Dec 20 17:54 code/q179.sh
+-rw-r--r-- 1 leesangjun usercl   728 Dec 20 19:35 code/q2_179.sh
+-rw-r--r-- 1 leesangjun usercl   773 Dec 20 17:43 code/readpos179.py
+-rw-r--r-- 1 leesangjun usercl 10096 Dec 20 17:43 code/rep179.py
+-rw-r--r-- 1 leesangjun usercl 10382 Dec 20 19:32 code/rep2_179.py
+-rw-r--r-- 1 leesangjun usercl  1312 Dec 20 18:04 code/run179.sh
+-rw-r--r-- 1 leesangjun usercl  1714 Dec 20 19:35 code/run2_179.sh
+
+results/agg2:
+total 1904
+-rw-r--r-- 1 leesangjun usercl    1084 Dec 20 20:16 SHA256SUMS
+-rw-r--r-- 1 leesangjun usercl 1930412 Dec 20 20:16 cost2.npz
+-rw-r--r-- 1 leesangjun usercl    1108 Dec 20 20:17 gate2.json
+-rw-r--r-- 1 leesangjun usercl     142 Dec 20 20:17 gate2b.json
+-rw-r--r-- 1 leesangjun usercl    3831 Dec 20 20:16 plan_sums2.json
+   17  3642 log.md
+   39  9057 jobs.jsonl
+    2   579 results.jsonl
+   58 13278 total
+
+exec
+/bin/bash -lc 'cd ../..; cat -n code/gate2_179.py; cat -n code/gate2b_179.py; cat results/agg2/gate* results.jsonl; cat -n log.md; ls -la results; cat results/agg2/SHA256SUMS' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+     1	import numpy as np, torch, json
+     2	# width axis in raw: 2q,3,4,6,8,2n ; plan widths -> column (2 priced as nearest = col 5)
+     3	COL={2:5,3:1,4:2,6:3,8:4}; COLQ={2:0,3:1,4:2,6:3,8:4}
+     4	miss={'HX1017':.87598,'R6':.88574,'R5':.89258,'d':.90332,'R7':.90625,'c':.90918,'SHAM':.91211,'DB7':.91406,'RS':.91895,'R1':.92383,'R2':.92480,'R4':.92578,'b':.92676,'R3':.94141,'a':.94531,'G7':.95312}
+     5	def bits(f): d=torch.load(f,map_location='cpu',weights_only=False); return np.concatenate([d['plan'][k][0].numpy() for k in sorted(d['plan'])]).astype(int)
+     6	B={p:bits(f'/SSD/actquant_rloop/E-0172/plans/{p}.pt') for p in miss}
+     7	raw=[np.load(f'/SSD/actquant_rloop/E-0179/agg2/raw_t{k}.npz') for k in range(12)]
+     8	def sel_all(z): return np.ones(len(z['tpos']),bool)
+     9	def sel_bd(z): return z['feat_boundary']>0
+    10	def sel_top(z): pc=z['feat_p_close']; return pc>=np.quantile(pc,0.99)
+    11	def sel_late(z): return z['feat_tfrac']>0.5
+    12	def table(key,sel):  # mean over selected reads of proj^2 -> [768,6]
+    13	    s=np.zeros((24,6,32)); n=0
+    14	    for z in raw:
+    15	        m=sel(z); P=z[key][:,m].astype(np.float64); s+= (P**2).sum(1); n+=m.sum()
+    16	    return s.transpose(0,2,1).reshape(768,6)/max(n,1), n
+    17	def plan_sum(T,b,cols):
+    18	    idx=np.array([cols.get(x,-1) for x in b]); m=idx>=0; return float(T[np.arange(768)[m],idx[m]].sum())
+    19	def onesided(b):
+    20	    # per read: s_t = sum_h -proj2 (signed suppression of log p_close); J = [mean_t s_t]_+^2 + mean_t [(s_t - mean)_+]^2
+    21	    vals=[]
+    22	    idx=np.array([COL.get(x,-1) for x in b]); m=idx>=0; L=np.arange(768)[m]//32; H=np.arange(768)[m]%32; W=idx[m]
+    23	    for z in raw:
+    24	        P=z['proj2'].astype(np.float64)   # [24,R,6,32]
+    25	        vals.append(-(P[L,:,W,H].sum(0)))  # [R]
+    26	    s=np.concatenate(vals); mu=s.mean(); return max(mu,0)**2+np.mean(np.clip(s-mu,0,None)**2)
+    27	V={}
+    28	T,n=table('proj2',sel_all); V['V0 C2-quad']=(T,COLQ,n); V['V1 C2-nearest']=(T,COL,n)
+    29	T,n=table('proj3',sel_all); V['V2 C3 repeat']=(T,COL,n)
+    30	T,n=table('proj4',sel_all); V['V3 C4 pivot']=(T,COL,n)
+    31	T,n=table('proj2',sel_bd); V['V4 C2 boundary']=(T,COL,n)
+    32	T,n=table('proj2',sel_top); V['V5 C2 top1% p_close']=(T,COL,n)
+    33	T,n=table('proj2',sel_late); V['V6 C2 late']=(T,COL,n)
+    34	C7=np.load('/SSD/actquant_rloop/E-0128/p52/calib152.npz')['cost'].astype(float); V['Eq8']=(C7[:,:5],COLQ,0)
+    35	def rk(x): return np.argsort(np.argsort(x)).astype(float)
+    36	def score(vals,names):
+    37	    y=np.array([miss[p] for p in names]); x=np.array([vals[p] for p in names]); rho=np.corrcoef(rk(x),rk(y))[0,1]
+    38	    ok=tot=0
+    39	    for i in range(len(names)):
+    40	        for j in range(i+1,len(names)):
+    41	            dy=y[i]-y[j]
+    42	            if abs(dy)<0.02: continue
+    43	            tot+=1; ok+=np.sign(x[i]-x[j])==np.sign(dy)
+    44	    return rho,ok,tot
+    45	out={}
+    46	for k,(T,cols,n) in list(V.items())+[('V7 one-sided C2',(None,None,None))]:
+    47	    vals={p:(onesided(B[p]) if T is None else plan_sum(T,B[p],cols)) for p in miss}
+    48	    a=score(vals,list(miss)); b=score(vals,[p for p in miss if p!='G7'])
+    49	    out[k]=dict(n_reads=None if n is None else int(n),rho=round(a[0],3),pairs=f'{a[1]}/{a[2]}',rho_noG7=round(b[0],3),pairs_noG7=f'{b[1]}/{b[2]}')
+    50	    print(k,out[k],flush=True)
+    51	json.dump(out,open('/SSD/actquant_rloop/E-0179/agg2/gate2.json','w'),indent=1)
+     1	import numpy as np, torch, json
+     2	# width axis in raw: 2q,3,4,6,8,2n ; plan widths -> column (2 priced as nearest = col 5)
+     3	COL={2:5,3:1,4:2,6:3,8:4}; COLQ={2:0,3:1,4:2,6:3,8:4}
+     4	miss={'HX1017':.87598,'R6':.88574,'R5':.89258,'d':.90332,'R7':.90625,'c':.90918,'SHAM':.91211,'DB7':.91406,'RS':.91895,'R1':.92383,'R2':.92480,'R4':.92578,'b':.92676,'R3':.94141,'a':.94531,'G7':.95312}
+     5	def bits(f): d=torch.load(f,map_location='cpu',weights_only=False); return np.concatenate([d['plan'][k][0].numpy() for k in sorted(d['plan'])]).astype(int)
+     6	B={p:bits(f'/SSD/actquant_rloop/E-0172/plans/{p}.pt') for p in miss}
+     7	raw=[np.load(f'/SSD/actquant_rloop/E-0179/agg2/raw_t{k}.npz') for k in range(12)]
+     8	def sel_all(z): return np.ones(len(z['tpos']),bool)
+     9	def sel_bd(z): return z['feat_boundary']>0
+    10	def sel_top(z): pc=z['feat_p_close']; return pc>=np.quantile(pc,0.99)
+    11	def sel_late(z): return z['feat_tfrac']>0.5
+    12	def table(key,sel):  # mean over selected reads of proj^2 -> [768,6]
+    13	    s=np.zeros((24,6,32)); n=0
+    14	    for z in raw:
+    15	        m=sel(z); P=z[key][:,m].astype(np.float64); s+= (P if key=='err' else P**2).sum(1); n+=m.sum()
+    16	    return s.transpose(0,2,1).reshape(768,6)/max(n,1), n
+    17	def plan_sum(T,b,cols):
+    18	    idx=np.array([cols.get(x,-1) for x in b]); m=idx>=0; return float(T[np.arange(768)[m],idx[m]].sum())
+    19	def onesided(b):
+    20	    # per read: s_t = sum_h -proj2 (signed suppression of log p_close); J = [mean_t s_t]_+^2 + mean_t [(s_t - mean)_+]^2
+    21	    vals=[]
+    22	    idx=np.array([COL.get(x,-1) for x in b]); m=idx>=0; L=np.arange(768)[m]//32; H=np.arange(768)[m]%32; W=idx[m]
+    23	    for z in raw:
+    24	        P=z['proj2'].astype(np.float64)   # [24,R,6,32]
+    25	        vals.append(-(P[L,:,W,H].sum(0)))  # [R]
+    26	    s=np.concatenate(vals); mu=s.mean(); return max(mu,0)**2+np.mean(np.clip(s-mu,0,None)**2)
+    27	V={}
+    28	T,n=table('proj2',sel_all); V['V0 C2-quad']=(T,COLQ,n); V['V1 C2-nearest']=(T,COL,n)
+    29	T,n=table('proj3',sel_all); V['V2 C3 repeat']=(T,COL,n)
+    30	T,n=table('proj4',sel_all); V['V3 C4 pivot']=(T,COL,n)
+    31	T,n=table('proj2',sel_bd); V['V4 C2 boundary']=(T,COL,n)
+    32	T,n=table('proj2',sel_top); V['V5 C2 top1% p_close']=(T,COL,n)
+    33	T,n=table('proj2',sel_late); V['V6 C2 late']=(T,COL,n)
+    34	T,n=table('err',sel_all); V['V8 flat readout err (no grad)']=(T,COL,n)
+    35	C7=np.load('/SSD/actquant_rloop/E-0128/p52/calib152.npz')['cost'].astype(float); V['Eq8']=(C7[:,:5],COLQ,0)
+    36	def rk(x): return np.argsort(np.argsort(x)).astype(float)
+    37	def score(vals,names):
+    38	    y=np.array([miss[p] for p in names]); x=np.array([vals[p] for p in names]); rho=np.corrcoef(rk(x),rk(y))[0,1]
+    39	    ok=tot=0
+    40	    for i in range(len(names)):
+    41	        for j in range(i+1,len(names)):
+    42	            dy=y[i]-y[j]
+    43	            if abs(dy)<0.02: continue
+    44	            tot+=1; ok+=np.sign(x[i]-x[j])==np.sign(dy)
+    45	    return rho,ok,tot
+    46	out={}
+    47	for k,(T,cols,n) in [(k,v) for k,v in V.items() if k.startswith('V8')]:
+    48	    vals={p:(onesided(B[p]) if T is None else plan_sum(T,B[p],cols)) for p in miss}
+    49	    a=score(vals,list(miss)); b=score(vals,[p for p in miss if p!='G7'])
+    50	    out[k]=dict(n_reads=None if n is None else int(n),rho=round(a[0],3),pairs=f'{a[1]}/{a[2]}',rho_noG7=round(b[0],3),pairs_noG7=f'{b[1]}/{b[2]}')
+    51	    print(k,out[k],flush=True)
+    52	json.dump(out,open('/SSD/actquant_rloop/E-0179/agg2/gate2b.json','w'),indent=1)
+{
+ "V0 C2-quad": {
+  "n_reads": 4016,
+  "rho": 0.397,
+  "pairs": "47/63",
+  "rho_noG7": 0.268,
+  "pairs_noG7": "34/50"
+ },
+ "V1 C2-nearest": {
+  "n_reads": 4016,
+  "rho": 0.512,
+  "pairs": "49/63",
+  "rho_noG7": 0.407,
+  "pairs_noG7": "36/50"
+ },
+ "V2 C3 repeat": {
+  "n_reads": 4016,
+  "rho": 0.047,
+  "pairs": "32/63",
+  "rho_noG7": -0.157,
+  "pairs_noG7": "19/50"
+ },
+ "V3 C4 pivot": {
+  "n_reads": 4016,
+  "rho": 0.218,
+  "pairs": "33/63",
+  "rho_noG7": 0.05,
+  "pairs_noG7": "20/50"
+ },
+ "V4 C2 boundary": {
+  "n_reads": 458,
+  "rho": -0.338,
+  "pairs": "22/63",
+  "rho_noG7": -0.625,
+  "pairs_noG7": "9/50"
+ },
+ "V5 C2 top1% p_close": {
+  "n_reads": 47,
+  "rho": -0.324,
+  "pairs": "20/63",
+  "rho_noG7": -0.568,
+  "pairs_noG7": "8/50"
+ },
+ "V6 C2 late": {
+  "n_reads": 1978,
+  "rho": 0.482,
+  "pairs": "48/63",
+  "rho_noG7": 0.371,
+  "pairs_noG7": "35/50"
+ },
+ "Eq8": {
+  "n_reads": 0,
+  "rho": -0.224,
+  "pairs": "25/63",
+  "rho_noG7": -0.446,
+  "pairs_noG7": "13/50"
+ },
+ "V7 one-sided C2": {
+  "n_reads": null,
+  "rho": -0.374,
+  "pairs": "24/63",
+  "rho_noG7": -0.629,
+  "pairs_noG7": "12/50"
+ }
+}{
+ "V8 flat readout err (no grad)": {
+  "n_reads": 4016,
+  "rho": 0.262,
+  "pairs": "38/63",
+  "rho_noG7": 0.104,
+  "pairs_noG7": "25/50"
+ }
+}{"t": "2026-12-20 18:50", "run": "", "result": "gate 1: C2 (grad log p_close x quad readout error) orders 16 equal-byte plans' measured missing-exit share: 47/63 resolved pairs vs Eq. 8 25/63 (Spearman +0.40 vs -0.22; w/o G7 34/50 vs 13/50); C1 anti-ordered 11/63"}
+{"t": "2026-12-20 20:18", "run": "", "result": "S2: C2 with codec-matched (nearest) 2-bit pricing orders 16 equal-byte plans' exits 49/63 resolved pairs (Spearman 0.51; w/o G7 36/50, 0.41) vs Eq. 8 25/63 and flat readout error 38/63; loop/pivot readouts 32-33/63; closing-point restrictions reversed (20-22/63)"}
+     1	# E-0179 (lab investigation)
+     2	- Question: Does a benchmark-free termination-hazard width cost (grad of log(1-p_close) x actual quad/PW state error, plus loop-copy mass) order the measured cap rates of existing equal-byte plans better than Eq. 8?
+     3	- Goal line: find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length
+     4	- Budget: 8 GPU-h
+     5	- Opened: 2026-12-20 17:33
+     6	
+     7	## Notebook
+     8	- 2026-12-20 17:41 Design (PI+Codex blind, process/consults/1220-1720-termcost/compare.md): c_{j,h}(b) = mean_t (g_{j,t} . d_{j,h,b,t})^2, g = d log(1-p_close)/d h_j at read tokens (second readout d log p_close), d = rep178 projected readout error under actual quad/PW; traces 0-11 of split178 (non-benchmark). Gate (frozen before looking): plan sums must order measured cap rates of existing equal-byte plans better than Eq. 8, incl. >= 1 pair where they disagree. Build delegated to a Sonnet agent (bulk code, gs15 GPUs 1-7, self-tests: finite-diff grad, teacher argmax match, read-position match).
+     9	- 2026-12-20 18:50 result: gate 1: C2 (grad log p_close x quad readout error) orders 16 equal-byte plans' measured missing-exit share: 47/63 resolved pairs vs Eq. 8 25/63 (Spearman +0.40 vs -0.22; w/o G7 34/50 vs 13/50); C1 anti-ordered 11/63
+    10	- 2026-12-20 18:50 Agent build done (3.8 GPU-h): self-tests finite-diff pass (<1%), read-position pass, teacher-argmax vs sampled stream 83-93% (streams are sampled: target of 99% was wrong). Gate 1 run by PI: results/gate/finding_gate1.md. Next: Codex check; then DP over C2 at 6,998,368 B and PoC vs HX1017 (+quad).
+    11	- 2026-12-20 18:50 check c1 started on finding_gate1.md (Codex astra)
+    12	- 2026-12-20 18:50 DP over frozen C2 at 6,998,368 B: plans/C2DP.pt sha 2c155c78..., hist {2:443,3:175,4:66,6:40,8:44}, 304 heads from HX1017; C2 1.12 vs HX1017 7.74. Added as arm c2dp to the E-0178 PoC queue (same 200 MATH, seed 162001, quad, cap 16384, HX1017 control run fresh).
+    13	- 2026-12-20 19:31 Literature round (Codex web + Gemini once, user allowed 'this time only'; PI list first): process/consults/1220-1900-termlit/compare.md. Next S1: nearest-codec tables + per-read features in one pass; S2 variants on 16 plans; S3 fresh-plan confirmation.
+    14	- 2026-12-20 20:16 S1 done (agent, 3.85 GPU-h; E-0179 total ~7.7 of 8): rep2/grad2/agg2, nearest 2-bit block, readouts g3 (repeat-continuation set) and g4 (pivot words), features. Fact: </think> is in the production sampler's support (T 1.0, top-k 20, top-p 0.95) at NO read token of 12 traces. S2 variants fixed before scoring (all 2-bit priced as nearest, matching E-0172 runs): V0 C2-quad (S0), V1 C2-nearest, V2 C3, V3 C4, V4 C2 on boundary reads, V5 C2 on reads with FP p_close in its top 1 % per trace, V6 C2 on late reads (t/T > 0.5), V7 one-sided signed suppression [sum_h mu_h]_+ ^2 + sum_h sigma-_h^2 (Gemini idea 1, plan-level, no DP). Score = resolved pairs (|diff| > 2 pp) and Spearman, 16 plans and without G7. Winner must still pass fresh plans (S3).
+    15	- 2026-12-20 20:18 result: S2: C2 with codec-matched (nearest) 2-bit pricing orders 16 equal-byte plans' exits 49/63 resolved pairs (Spearman 0.51; w/o G7 36/50, 0.41) vs Eq. 8 25/63 and flat readout error 38/63; loop/pivot readouts 32-33/63; closing-point restrictions reversed (20-22/63)
+    16	- 2026-12-20 20:18 S2 read: C2 not via local closing (</think> never in sampler support at reads; restricting to closing points reverses). Next: random-rare-token gradient control (is </think> specific?), then fresh equal-byte plans for V1. Budget: E-0179 at ~7.7 of 8 GPU-h -> raise when the next GPU step is set.
+    17	- 2026-12-20 20:18 check c2 started on finding_gate2.md (Codex astra)
+total 0
+drwxr-xr-x 5 leesangjun usercl  57 Dec 20 20:16 .
+drwxr-xr-x 6 leesangjun usercl 144 Dec 20 18:50 ..
+drwxr-xr-x 2 leesangjun usercl  84 Dec 20 18:48 agg
+drwxr-xr-x 2 leesangjun usercl 125 Dec 20 20:17 agg2
+drwxr-xr-x 2 leesangjun usercl  66 Dec 20 20:18 gate
+5df544717b3f971662ebe35e788fc11c5e1ac6988be5d65ad588f1a4ec951c46  cost2.npz
+fbc666853901c6aba881ed2a367b470d9a67b0984c46417469ce61d200666ece  plan_sums2.json
+740bfd1fe0a09fea9339a41eee81e95408836958206c34a1c294c034a4acf460  raw_t0.npz
+cce325295cf2ca20c43b09f8184bd2f9e1e05055dc6d5864436110c4b7c2a32e  raw_t1.npz
+59dafe177aeff1895d2ecd1de6017f4d48409240c0814349432632fde3bb2752  raw_t10.npz
+cc868d9b835a08cb6e24841e1fc3d7211eb562c17761e598c7d0e8905be6c8a0  raw_t11.npz
+aaba0346589c19913cc49492ba69561da311ccccfa27bc152d8772c00cc05729  raw_t2.npz
+56146ef90fe9aa2adf2bd7acc6ac74fa8389dfb668632ffe1aabba61735991d5  raw_t3.npz
+c0b7878e2256ffd9ff8f07f6dd01b6e796971ab166f32b78956545a07920ca07  raw_t4.npz
+3380f0408e7029a07e4285e617d1377e33263fe8f24f878337865b6a95d5b2b0  raw_t5.npz
+21b25980d94c906513834ece38579b6fe2a6d40476c4200411b8a8c60d97721a  raw_t6.npz
+77cea38f9e63b3e7b08ca2c919a169db027752717e5d357d777d6e98219f32f5  raw_t7.npz
+b51a70f432fcff0336d45196b6381e5323630ad9b37333299965fc172d44347f  raw_t8.npz
+b56d84837720b1ce7990ca54e0cd130108b0286260cb5526f09fcdc33e77324b  raw_t9.npz
+
+exec
+/bin/bash -lc "cd ../..; ls /SSD/actquant_rloop/E-0179/agg2; cat results/gate/finding_gate1.md; cat results/agg2/plan_sums2.json; grep -nE 'plan|cost|proj|raw|width' code/aggregate2_179.py; grep -nE 'support|topk|top_p|close|proj|err|boundary|tfrac|nearest|pivot|repeat' code/grad2_179.py; ls ../E-0172/results; grep -n '19:3\\|20:1' jobs.jsonl | head -6" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+ls: cannot access '/SSD/actquant_rloop/E-0179/agg2': No such file or directory
+# E-0179 gate 1: termination-sensitivity width cost vs Eq. 8 on 16 equal-byte plans (12-20 19:1x)
+Cost tables frozen before any comparison: results/agg/cost179.npz sha256 26e3d667...a6 (agent built them without reading accuracy or cap data).
+c1_{h}(b) = mean_t (g_t . d_{h,b,t})^2, g = d log(1-p_close)/d h_j ; c2 same with g2 = d log p_close / d h_j ; d = projected readout error under
+quad/PW replay (rep179), 12 non-benchmark traces (split178, 4016 reads). Plan cost = sum_h c(b_h) (16/32-bit heads cost 0).
+Truth: E-0172 p1 missing-exit share (no </think> within 16,384 tokens), 512 non-benchmark DeepScaleR prompts x 2 seeds, 16 plans at
+6,997,856-6,998,368 B, E-0169 control path (nearest rounding; NOT quad: codec mismatch with the cost tables). Paired SE ~0.7-1.1 pp.
+Script: code/gate179.py (run on gs15). "Resolved" pair = |miss diff| > 2 pp (~2 paired SE).
+
+| cost | Spearman vs miss | resolved pairs ordered right | where C2 and Eq. 8 disagree |
+|---|---|---|---|
+| C2 (log p_close) | +0.40 | 47/63 | C2 right 24/26 |
+| Eq. 8 (GGA) | -0.22 | 25/63 | |
+| C1 (log(1-p_close)) | -0.61 | 11/63 | |
+Without G7 (C2 outlier 27.7, 32 heads at 16 bit): C2 +0.27, 34/50; Eq. 8 -0.45, 13/50; disagreements C2 right 23/25.
+Reading: C2 passes the pre-set gate (orders measured exits better than Eq. 8, incl. pairs where they disagree); overall rank correlation is
+weak (0.27-0.40), so it is a better direction, not yet a precise model. C1 is anti-ordered: weighting reads by p_close fails.
+Not independent: the 16 plans' exit shares were measured before (E-0172) and HX1017 vs DB7 was known; codec mismatch (quad tables vs
+nearest runs); teacher argmax matches the sampled stream at 83-93% of reads (streams are sampled, not greedy); 9/11 captures used
+CAP_MML=11264 / util 0.85 overrides.
+{
+ "traces": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "n_reads_total": 4016,
+ "labels": [
+  "2q",
+  "3",
+  "4",
+  "6",
+  "8",
+  "2n"
+ ],
+ "plans": {
+  "E-0172/HX1017": {
+   "mean_bits": 2.9622395833333335,
+   "C1_quad": 2.604447236248864e-07,
+   "C2_quad": 7.738341626559313,
+   "C3_quad": 0.01271060419565845,
+   "C4_quad": 0.0074032721774461244,
+   "C1_nearest": 2.5588688833615417e-07,
+   "C2_nearest": 7.630648160441741,
+   "C3_nearest": 0.012581816326695982,
+   "C4_nearest": 0.006105395752632875,
+   "Eq8": 5.384553256697512
+  },
+  "E-0172/DB7": {
+   "mean_bits": 2.9283854166666665,
+   "C1_quad": 1.567567831115088e-07,
+   "C2_quad": 10.181918322282408,
+   "C3_quad": 0.010472025473303427,
+   "C4_quad": 0.005461484539527856,
+   "C1_nearest": 1.6779855390201642e-07,
+   "C2_nearest": 9.933826248090886,
+   "C3_nearest": 0.012221626161686216,
+   "C4_nearest": 0.005500808951421643,
+   "Eq8": 1.8680700855943018
+  },
+  "E-0177/DB7": {
+   "mean_bits": 2.9283854166666665,
+   "C1_quad": 1.567567831115088e-07,
+   "C2_quad": 10.181918322282408,
+   "C3_quad": 0.010472025473303427,
+   "C4_quad": 0.005461484539527856,
+   "C1_nearest": 1.6779855390201642e-07,
+   "C2_nearest": 9.933826248090886,
+   "C3_nearest": 0.012221626161686216,
+   "C4_nearest": 0.005500808951421643,
+   "Eq8": 1.8680700855943018
+  },
+  "E-0177/G7": {
+   "mean_bits": 2.8567708333333335,
+   "C1_quad": 9.136762561388962e-08,
+   "C2_quad": 27.652287853353236,
+   "C3_quad": 0.02095169718695907,
+   "C4_quad": 0.011442606945301503,
+   "C1_nearest": 8.646519291737782e-08,
+   "C2_nearest": 24.685180428177816,
+   "C3_nearest": 0.018555542044858004,
+   "C4_nearest": 0.008901759625986517,
+   "Eq8": 12.625000920593154
+  },
+  "E-0177/plan_DP1091": {
+   "mean_bits": 5.602864583333333,
+   "C1_quad": 1.3625778785059245e-08,
+   "C2_quad": 0.6945346505785669,
+   "C3_quad": 0.0013931058949758002,
+   "C4_quad": 0.0005951406320131921,
+   "C1_nearest": 1.3647206896101883e-08,
+   "C2_nearest": 0.6879267600064854,
+   "C3_nearest": 0.0012378812227680147,
+   "C4_nearest": 0.0005864282898436926,
+   "Eq8": 0.021843466121188003
+  },
+  "E-0177/plan_DP579": {
+   "mean_bits": 4.39453125,
+   "C1_quad": 5.2760558595379746e-08,
+   "C2_quad": 1.1022460072903804,
+   "C3_quad": 0.00322719427949242,
+   "C4_quad": 0.001989374857825444,
+   "C1_nearest": 5.2847888632199976e-08,
+   "C2_nearest": 1.093919743844119,
+   "C3_nearest": 0.003136162412880358,
+   "C4_nearest": 0.0019898205145910436,
+   "Eq8": 0.1111562767120462
+  },
+  "E-0177/plan_STEP579": {
+   "mean_bits": 4.333333333333333,
+   "C1_quad": 2.8491595924093227e-08,
+   "C2_quad": 8.179616859532615,
+   "C3_quad": 0.004666167050028509,
+   "C4_quad": 0.002557152781806348,
+   "C1_nearest": 2.842051638045181e-08,
+   "C2_nearest": 7.619572897570688,
+   "C3_nearest": 0.004411375229284125,
+   "C4_nearest": 0.0024783028126387245,
+   "Eq8": 1.9924706104027763
+  },
+  "E-0172/G7": {
+   "mean_bits": 2.8567708333333335,
+   "C1_quad": 9.136762561388962e-08,
+   "C2_quad": 27.652287853353236,
+   "C3_quad": 0.02095169718695907,
+   "C4_quad": 0.011442606945301503,
+   "C1_nearest": 8.646519291737782e-08,
+   "C2_nearest": 24.685180428177816,
+   "C3_nearest": 0.018555542044858004,
+   "C4_nearest": 0.008901759625986517,
+   "Eq8": 12.625000920593154
+  },
+  "E-0172/R6": {
+   "mean_bits": 2.9791666666666665,
+   "C1_quad": 5.693012561331136e-07,
+   "C2_quad": 10.922183441053846,
+   "C3_quad": 0.017530584845515125,
+   "C4_quad": 0.00754209844771767,
+   "C1_nearest": 1.895323474913772e-07,
+   "C2_nearest": 10.459680447851097,
+   "C3_nearest": 0.010082067120430386,
+   "C4_nearest": 0.005600998835188966,
+   "Eq8": 7.522383108497559
+  }
+ },
+ "note": "C_k = sum_h mean_reads(proj_k^2) at the plan width; 16/32-bit heads cost 0; quad = 2-bit heads priced with the dithered 2q column, nearest = with 2n"
+}2:  raw_t{k}.npz  : per trace, per read (read order = readpos179), everything needed to re-weight offline:
+3:      proj1..proj4 [24, nR, 6, 32]  (g, g2=dlog p_close, g3=repeat-mass, g4=pivot-mass readouts; width axis = 2q,3,4,6,8,2n; head axis = head in layer)
+6:  cost2.npz     : c1..c4 [768,6] = pooled mean over all reads of all traces of proj_k^2 (head = layer*32+head), widths labels 2q,3,4,6,8,2n, per-trace c*_t{k}
+7:  plan_sums2.json : plan sums C1..C4 for the S0 plan set, with 2-bit heads priced as 2q (quad, default) and as 2n (nearest), + Eq. 8
+21:        for i, nm in enumerate(('proj', 'proj2', 'proj3', 'proj4')): P[i, j] = z[nm].reshape(-1, 6, 32)[m]
+24:    np.savez_compressed(f'{a.out}/raw_t{k}.npz', proj1=P[0], proj2=P[1], proj3=P[2], proj4=P[3], err=E, nrm=N, gnorm=GN, tpos=g['pos'].numpy(), labels=np.array(LAB), T=g['T'], **feats)
+31:np.savez(f'{a.out}/cost2.npz', labels=np.array(LAB), traces=np.array(TR), n_reads=n, **out)
+32:cz = np.load(a.calib); E8 = cz['cost'].astype(float); WA = [int(x) for x in cz['widths']]
+33:def plan_bits(f):
+34:    d = torch.load(f, map_location='cpu', weights_only=False); return np.concatenate([d['plan'][kk][0].numpy() for kk in sorted(d['plan'])]).astype(int)
+35:files = [f'/SSD/actquant_rloop/E-0172/plans/{x}.pt' for x in ('HX1017', 'DB7')] + sorted(glob.glob('/SSD/actquant_rloop/E-0177/plans/*.pt')) + sorted(glob.glob('/SSD/actquant_rloop/E-0172/plans/R6*.pt') + glob.glob('/SSD/actquant_rloop/E-0172/plans/G7*.pt'))
+36:plans = {}; ar = np.arange(768); cols = {2: (0, 5), 3: 1, 4: 2, 6: 3, 8: 4}
+38:    tag = f.split('/')[-3] + '/' + os.path.basename(f)[:-3]; b = plan_bits(f); d = dict(mean_bits=float(b.mean()))
+41:        for i in range(4): d[f'C{i + 1}_{mode}'] = float(np.where(ci >= 0, C[i][ar, np.maximum(ci, 0)], 0.0).sum())       # widths 16/32 -> 0
+42:    d['Eq8'] = float(E8[ar, [WA.index(x) for x in b]].sum()); plans[tag] = d
+44:json.dump(dict(traces=TR, n_reads_total=n, labels=LAB, plans=plans, note='C_k = sum_h mean_reads(proj_k^2) at the plan width; 16/32-bit heads cost 0; quad = 2-bit heads priced with the dithered 2q column, nearest = with 2n'), open(f'{a.out}/plan_sums2.json', 'w'), indent=1)
+46:print(open(f'{a.out}/SHA256SUMS').read()); print(json.dumps(plans, indent=1)[:1500])
+1:"""E-0179 S1 (grad2_179.py) = grad179 + g3 (repeat-continuation mass) + g4 (pivot-word mass) readouts + per-read features. Original docstring:
+5:  O1 = log(1 - p_close),  O2 = log p_close,  p_close = softmax(logits)[</think>].   Saves g = dO1/dh_j, g2 = dO2/dh_j  [24, n_reads, 2560] fp32, positions, p_close, teacher argmax stats.
+63:    mixed = x @ W[P + 'in_proj_qkv.weight'].T; z = x @ W[P + 'in_proj_z.weight'].T; b = x @ W[P + 'in_proj_b.weight'].T; aa = x @ W[P + 'in_proj_a.weight'].T
+67:    q = l2n(q) / math.sqrt(KD); k = l2n(k); q = q.repeat_interleave(2, 1); k = k.repeat_interleave(2, 1)
+73:    out = m.R(on).reshape(B, HV * VD) @ W[P + 'out_proj.weight'].T
+79:    qg = (x @ W[P + 'q_proj.weight'].T).view(B, NH, 2 * HDm); q, gate = qg[..., :HDm], qg[..., HDm:]
+80:    q = rms(q, W[P + 'q_norm.weight']); k = rms((x @ W[P + 'k_proj.weight'].T).view(B, NKV, HDm), W[P + 'k_norm.weight']); v = (x @ W[P + 'v_proj.weight'].T).view(B, NKV, HDm)
+89:    return o.reshape(B, NH * HDm) @ W[P + 'o_proj.weight'].T, ((k[0].detach().to(torch.bfloat16).clone(), v[0].detach().to(torch.bfloat16).clone()) if B == 1 else None)
+96:    return h + (F.silu(y @ W[P + 'gate_proj.weight'].T) * (y @ W[P + 'up_proj.weight'].T)) @ W[P + 'down_proj.weight'].T, new
+116:    """lg [1,V] fp32 logits -> (log(1-p_close), log p_close). log(1-p) = log1p(-exp(lp)) (or log(-expm1(lp)) near p~1): the gradient is exactly -p/(1-p) * dlp, with no catastrophic cancellation
+117:    (logsumexp(others) - logsumexp(all) loses ~all digits when p_close ~ 1e-7)."""
+142:PIV_T = torch.tensor(PIV, device=dev); TOPK, TOPP = 20, 0.95        # production sampler (E-0068 sampler.py): temperature 1.0, top_k 20, top_p 0.95, min_p 0
+177:def support_info(lgv):
+178:    v, ix = torch.topk(lgv, TOPK); p = torch.softmax(v, -1); cb = torch.cumsum(p, -1) - p; keep = cb < TOPP; keep[0] = True
+190:    names = ['p_close', 'rank', 'in_support', 'p_support', 'boundary', 'loop', 'tfrac', 'n_cand', 'rep_L', 'n_rep', 'rep_hit', 'p_rep', 'p_piv', 'tok']
+193:    top1_all = n_all = 0; res = dict(trace=k, T=T, n_reads=nR, close_id=CLOSE, piv_ids=PIV, piv_words=[TOK.decode([x]) for x in PIV]); t0 = time.time(); tg = 0.0; fd = None
+206:                lgv = lg[0].detach(); lse = torch.logsumexp(lgv, -1); pcl = float((lgv[CLOSE] - lse).exp()); rank = int((lgv > lgv[CLOSE]).sum()); ins, ps = support_info(lgv)
+207:                FT['p_close'][r] = pcl; FT['rank'][r] = rank; FT['in_support'][r] = ins; FT['p_support'][r] = ps; FT['n_cand'][r] = ncand; FT['rep_L'][r] = rL; FT['n_rep'][r] = len(rs)
+209:                FT['p_piv'][r] = float((torch.logsumexp(lgv[PIV_T], -1) - lse).exp()); FT['tfrac'][r] = pos / T; FT['tok'][r] = tok
+211:                FT['boundary'][r] = btxt[tok].endswith(('\n', '.', '?', '!', '}')); FT['loop'][r] = (cs[pos + 1] - cs[max(pos - 512 + 1, 0)]) > 0
+223:               p_close_mean=float(FT['p_close'].mean()), n_rep_nonempty=int((FT['n_rep'] > 0).sum()), in_support_frac=float(FT['in_support'].mean()), loop_frac=float(FT['loop'].mean()), boundary_frac=float(FT['boundary'].mean()),
+226:                    feature_notes=dict(rank='0-based rank of </think> among all logits', in_support='in top_k=20 and top_p=0.95 (T=1) support of the production sampler', p_support='renormalised prob after top_k/top_p', boundary='decoded ids[t] ends with \\n . ? ! }',
+227:                    loop='a 64-gram ending in (t-512, t] repeats an earlier 64-gram', rep_hit='next stream token in Rep(t)', p_rep='raw softmax mass of Rep(t)', p_piv='raw softmax mass of Piv', tok='ids[t]'),
+228:                    nin=RP.NIN, stride=RP.STRIDE, T=T, trace=k, sampler=dict(temperature=1.0, top_k=TOPK, top_p=TOPP, min_p=0.0)), f'{a.out}/grad_t{k}.pt')
+242:                fdv = float((vp[i] - vm[i]) / (2 * e)); ad = float((gt[i] * uu).sum()); d[f'g{i + 1}'] = dict(fd=fdv, ad=ad, rel_err=abs(fdv - ad) / (abs(ad) + 1e-30))
+data
+lock
+probes
+28:{"run_id": "E-0179-S1-t0", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "q2_179.sh 1 '0 1 10' -> run2_179.sh 0 (S1: grad2 g..g4 + features, rep2 --rtn2)", "at": "2026-12-20T19:35:43+09:00"}
+29:{"run_id": "E-0179-S1-t1", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "q2_179.sh 1 '0 1 10' -> run2_179.sh 1 (S1: grad2 g..g4 + features, rep2 --rtn2)", "at": "2026-12-20T19:35:43+09:00"}
+30:{"run_id": "E-0179-S1-t10", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "q2_179.sh 1 '0 1 10' -> run2_179.sh 10 (S1: grad2 g..g4 + features, rep2 --rtn2)", "at": "2026-12-20T19:35:43+09:00"}
+31:{"run_id": "E-0179-S1-t3", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 2, "cmd": "q2_179.sh 2 '3' -> run2_179.sh 3 (S1: grad2 g..g4 + features, rep2 --rtn2)", "at": "2026-12-20T19:35:43+09:00"}
+32:{"run_id": "E-0179-S1-t4", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 3, "cmd": "q2_179.sh 3 '4' -> run2_179.sh 4 (S1: grad2 g..g4 + features, rep2 --rtn2)", "at": "2026-12-20T19:35:44+09:00"}
+33:{"run_id": "E-0179-S1-t5", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 4, "cmd": "q2_179.sh 4 '5' -> run2_179.sh 5 (S1: grad2 g..g4 + features, rep2 --rtn2)", "at": "2026-12-20T19:35:44+09:00"}
+
+exec
+/bin/bash -lc "cd ../..; ls -l ../E-0172/results/data | head -35; ls ../E-0172/code; cat code/readpos179.py; grep -nE 'rtn2|nearest|err|proj2|quad|width' code/rep2_179.py; grep -nE '512|HX1017|miss' ../E-0172/results.jsonl | cut -c1-450 | head -12; nl -ba checks/c2/finding.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+total 32
+-rw-r--r-- 1 leesangjun usercl 17886 Dec 20 10:34 jobs_remote.jsonl
+drwxr-xr-x 2 leesangjun usercl  4096 Dec 20 07:25 logs
+drwxr-xr-x 2 leesangjun usercl  4096 Dec 20 10:36 out
+drwxr-xr-x 2 leesangjun usercl  4096 Dec 20 10:36 out_pf
+__pycache__
+data
+lib157.py
+mkplans172.py
+p2
+p3
+"""E-0179 shared read-position mapping (single source of truth for grad179 / rep179).
+Capture row t == token position t of stream ids (rows 0..NIN-1 = the 16-token prompt, S0 = state after it). Write number wcount = t - NIN + 1 (rep178: wcount = t - NIN + 1).
+rep178 reads at wcount % 32 == 0 for the first nwr = (T-NIN)//512 blocks of 512 writes  ->  t = NIN + 32*m - 1, m = 1 .. 16*nwr.
+The read at token t is the output of the recurrence at token t (its own write), so its residual-space error acts on token t's hidden state and the next-token distribution at position t (predicting ids[t+1])."""
+NIN = 16; STRIDE = 32; BLK = 512
+
+
+def read_positions(T, nin=NIN):
+    nwr = (T - nin) // BLK
+    return [nin + STRIDE * m - 1 for m in range(1, (BLK // STRIDE) * nwr + 1)]
+1:"""E-0179 S1 (rep2_179.py) = rep179 + rtn2 block (width axis = [2-quad,3,4,6,8,2-nearest]) + four readouts proj..proj4 (grad2_179 g,g2,g3,g4). Original docstring:
+2:E-0179 = rep178 + gradient projection (--graddir: grad_t{k}.pt of grad179.py; proj[blk,16,NW,32] = (y_w,h - y32_h) . g_{j,t}, proj2 with g2; t = readpos179 position, asserted).
+3:E-0178 B1 replay (quad/PW, uninterrupted width-specific chains).
+5:  160 pseudo-heads = 5 widths {2,3,4,6,8} x 32 heads, each from its OWN history (prompt-end encode of S0 at count 0, then one encode per write, counts 1, 2, ...), frozen E-0163 codec
+6:  (ref163.step: state and queue apart, PW-S8) with the E-0170 quad dither on the 2-bit class only (dithlib170.dither_quad, key = (layer*64 + head)*128*128..., exactly the engine's DM=1 branch: widths >= 3 round to nearest),
+7:  plus the FP32 chain. Reads: every 32 writes, e[w, h] = || W_h (gn(o_{w,h}) - gn(o32_h)) ||^2 (projected readout error, no direction filter); 16 reads per 512-write block (lag = ((w-1) % 512) + 1).
+8:Output per (trace, layer): npz err[blk, 16, 5, 32] (+ optional rtn2 [blk, 16, 32] when --rtn2) and json timing.
+9:usage: rep178.py --layers 0,1 --traces 0,1 --capdir D --out D --wtn WT_norm.pt [--plan DB7.pt] [--steps N] [--rtn2] [--selftest] [--smoke]"""
+19:p.add_argument('--plan', default='/SSD/actquant_rloop/E-0172/plans/DB7.pt'); p.add_argument('--steps', type=int, default=0); p.add_argument('--rtn2', action='store_true'); p.add_argument('--selftest', action='store_true'); p.add_argument('--smoke', action='store_true')
+54:NP = NW * HD + (HD if a.rtn2 else 0)                                   # pseudo-heads: width-major blocks of 32 (+ one extra block: width 2 with nearest rounding)
+55:bitsP = torch.tensor([w for w in WL for _ in range(HD)] + ([2] * HD if a.rtn2 else []), dtype=torch.int32, device=dev)
+56:TWO = torch.zeros(NP, dtype=torch.bool, device=dev); TWO[:HD] = True                                  # dithered pseudo-heads (quad): the first block only
+63:    def ex(x): return torch.cat([x.repeat_interleave(2, 1)] * (NW + (1 if a.rtn2 else 0)), 1)        # [T,16,128] -> [T,NP,128]  (head m reads k head (m % 32) // 2)
+64:    def ex2(x): return torch.cat([x] * (NW + (1 if a.rtn2 else 0)), 1)
+66:    w = plan['plan'][keys[j]][1].float().to(dev); wP = w.repeat(NW + (1 if a.rtn2 else 0), 1).contiguous()
+69:    Sp = St.repeat(1, NW + (1 if a.rtn2 else 0), 1, 1).contiguous()
+72:        s = rf * cc[:, :, None, :]; return DL.enc_dec(U, s, DL.dither_quad(t, psi))
+73:    # prompt-end encode (count 0): dithered for the quad 2-bit block
+76:    GD = grads(tk); GK = torch.stack([GD[n][j] for n in ('g', 'g2', 'g3', 'g4')]).to(dev); NWX = NW + (1 if a.rtn2 else 0); rpos = RP.read_positions(T); assert GD['pos'][:len(rpos)].tolist() == rpos and GD['nin'] == NIN and GD['stride'] == STRIDE, 'read positions differ between grad179 and rep179'
+78:    nwr = (T - NIN) // BLK; err = np.zeros((max(nwr, 1), NR, NW, HD), np.float32); errr = np.zeros((max(nwr, 1), NR, HD), np.float32); nrm = np.zeros((max(nwr, 1), NR, HD), np.float32)
+97:            err[blk, lag // STRIDE - 1] = e[:NW].cpu().numpy()
+102:            if a.rtn2: errr[blk, lag // STRIDE - 1] = e[NW].cpu().numpy()
+116:    np.savez_compressed(f'{a.out}/t{tk}_L{j}.npz', err=err, rtn2=errr, nrm=nrm, widths=np.array(WL + ([2] if a.rtn2 else [])), labels=np.array(['2q', '3', '4', '6', '8'] + (['2n'] if a.rtn2 else [])), proj=PJ[0], proj2=PJ[1], proj3=PJ[2], proj4=PJ[3], tpos=tpos, gnorm=gnr)
+grep: ../E-0172/results.jsonl: No such file or directory
+     1	# E-0179 S2: cost variants on the 16 equal-byte plans (12-20 20:1x)
+     2	Data: agg2/raw_t{0..11}.npz (S1 agent, 3.85 GPU-h; cost2.npz sha 5df54471...), code/gate2_179.py, gate2b_179.py (CPU), outputs results/agg2/gate2*.json.
+     3	Truth as in finding_gate1.md (E-0172 missing-exit share, 16 plans, nearest-rounding runs). Variants fixed in the notebook before scoring (V8 added after, as a control).
+     4	2-bit heads priced as nearest (matching the runs) except V0.
+     5	| variant | reads | Spearman | resolved pairs | w/o G7 Spearman | pairs |
+     6	|---|---|---|---|---|---|
+     7	| V0 C2, 2-bit priced as quad (gate 1) | 4016 | 0.40 | 47/63 | 0.27 | 34/50 |
+     8	| V1 C2, 2-bit priced as nearest | 4016 | 0.51 | 49/63 | 0.41 | 36/50 |
+     9	| V2 repeat-continuation readout | 4016 | 0.05 | 32/63 | -0.16 | 19/50 |
+    10	| V3 pivot-word readout (Wait/But/...) | 4016 | 0.22 | 33/63 | 0.05 | 20/50 |
+    11	| V4 C2 on boundary reads only | 458 | -0.34 | 22/63 | -0.63 | 9/50 |
+    12	| V5 C2 on top-1 % p_close reads | 47 | -0.32 | 20/63 | -0.57 | 8/50 |
+    13	| V6 C2 on late reads (t/T > 0.5) | 1978 | 0.48 | 48/63 | 0.37 | 35/50 |
+    14	| V7 one-sided signed suppression (plan level) | 4016 | -0.37 | 24/63 | -0.63 | 12/50 |
+    15	| V8 control: flat readout error, no gradient | 4016 | 0.26 | 38/63 | 0.10 | 25/50 |
+    16	| Eq. 8 | - | -0.22 | 25/63 | -0.45 | 13/50 |
+    17	Readings: codec matching helps (V1 > V0). The loop/pivot readouts and every "closing opportunity" restriction do worse; </think> is never inside
+    18	the production sampler's support (T 1, top-k 20, top-p 0.95) at any read. So C2 does not work through local closing decisions: it works as a
+    19	direction in which head errors are weighted (V1 49/63 vs flat error 38/63). Open: is that direction specific to </think> or would any rare
+    20	token's log-prob gradient do as well (needs a random-token control, GPU)? Several variants were scored on the same 16 plans: V1 must pass fresh
+    21	equal-byte plans before it is credited. HX1017 vs DB7 known beforehand.
+
+exec
+/bin/bash -lc "cd ../..; ls -l ../E-0172/results/data/out | head -25; ls ../E-0172/code/data; grep -nE '0\\.87598|0\\.88574|missing|miss |6997' ../E-0172/log.md | cut -c1-400 | head -12; grep -nE 'lg =|lg,|logits|detach\\(' code/grad2_179.py | tail -16; grep -nE 'err|rtn2|features' code/aggregate2_179.py; ls ../E-0178/code | grep split" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+total 3712
+-rw-r--r-- 1 leesangjun usercl 20319 Dec 20 09:31 ctl_long_DB7_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20308 Dec 20 10:10 ctl_long_DB7_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20352 Dec 20 09:31 ctl_long_G7_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20384 Dec 20 10:10 ctl_long_G7_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20332 Dec 20 09:32 ctl_long_HX1017_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20336 Dec 20 10:11 ctl_long_HX1017_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20406 Dec 20 09:58 ctl_long_R1_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20309 Dec 20 10:23 ctl_long_R1_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20348 Dec 20 09:59 ctl_long_R2_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20347 Dec 20 10:25 ctl_long_R2_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20397 Dec 20 10:00 ctl_long_R3_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20369 Dec 20 10:30 ctl_long_R3_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20281 Dec 20 10:00 ctl_long_R4_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20288 Dec 20 10:31 ctl_long_R4_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20253 Dec 20 10:07 ctl_long_R5_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20346 Dec 20 10:32 ctl_long_R5_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20317 Dec 20 10:07 ctl_long_R6_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20358 Dec 20 10:34 ctl_long_R6_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20323 Dec 20 10:08 ctl_long_R7_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20284 Dec 20 10:34 ctl_long_R7_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20352 Dec 20 09:55 ctl_long_RS_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20283 Dec 20 10:22 ctl_long_RS_s2.jsonl
+-rw-r--r-- 1 leesangjun usercl 20346 Dec 20 09:56 ctl_long_SHAM_s1.jsonl
+-rw-r--r-- 1 leesangjun usercl 20371 Dec 20 10:22 ctl_long_SHAM_s2.jsonl
+costs69.npz
+grep: ../E-0172/log.md: No such file or directory
+5:  O1 = log(1 - p_close),  O2 = log p_close,  p_close = softmax(logits)[</think>].   Saves g = dO1/dh_j, g2 = dO2/dh_j  [24, n_reads, 2560] fp32, positions, p_close, teacher argmax stats.
+74:    return out, (win[0, :, 1:].to(torch.bfloat16).detach().clone() if B == 1 else None, S[0].detach().clone() if B == 1 else None)
+89:    return o.reshape(B, NH * HDm) @ W[P + 'o_proj.weight'].T, ((k[0].detach().to(torch.bfloat16).clone(), v[0].detach().to(torch.bfloat16).clone()) if B == 1 else None)
+99:def logits_of(m, h): return (rms(h, m.W['norm.weight']) @ m.W['embed_tokens.weight'].T).float()
+116:    """lg [1,V] fp32 logits -> (log(1-p_close), log p_close). log(1-p) = log1p(-exp(lp)) (or log(-expm1(lp)) near p~1): the gradient is exactly -p/(1-p) * dlp, with no catastrophic cancellation
+118:    lse = torch.logsumexp(lg, -1)[0]; lp = lg[0, CLOSE] - lse
+124:    """FP32 smooth forward of one token, prefix caches read-only. Returns (O1, O2, hs list [NG] of GDN layer outputs, logits). inject=(decoder layer, delta[D]) adds delta to that layer's output."""
+131:        lg = logits_of(MG, h); o1, o2 = objectives(lg)
+170:def objs34(lg, rs):
+171:    lse = torch.logsumexp(lg, -1)[0]; lm = math.log(EPS_M)
+199:            o1, o2, hs, lg = grad_forward(tok, pos, C)
+200:            rs, ncand, rL = rep_set(arr, pos); o3, o4 = objs34(lg, rs)
+206:                lgv = lg[0].detach(); lse = torch.logsumexp(lgv, -1); pcl = float((lgv[CLOSE] - lse).exp()); rank = int((lgv > lgv[CLOSE]).sum()); ins, ps = support_info(lgv)
+219:            at = int(logits_of(MT, h)[0].argmax()); top1_all += int(at == ids[pos + 1]); n_all += 1
+226:                    feature_notes=dict(rank='0-based rank of </think> among all logits', in_support='in top_k=20 and top_p=0.95 (T=1) support of the production sampler', p_support='renormalised prob after top_k/top_p', boundary='decoded ids[t] ends with \\n . ? ! }',
+237:        o1, o2, _, lg = grad_forward(tok, pos, C, inject=inj, want_grad=False); o3, o4 = objs34(lg, rs); return [o1, o2, o3, o4]
+1:"""E-0179 S1 aggregate (CPU).  Reads rep2/ (t{k}_L{j}.npz from rep2_179.py --rtn2) + grad2/ (grad_t{k}.pt) and writes to --out (agg2/):
+4:      err [24,nR,6,32] = ||y_w,h - y32_h||^2 ; nrm [24,nR,32] = ||y32_h||^2 ; gnorm [24,nR] = |g_j,t| (g readout) ; tpos [nR]
+22:        e5 = z['err'].reshape(-1, 5, 32)[m]; E[j] = np.concatenate([e5, z['rtn2'].reshape(-1, 1, 32)[m]], 1); N[j] = z['nrm'].reshape(-1, 32)[m]; GN[j] = z['gnorm'].reshape(-1)[m]
+23:    feats = {f'feat_{nm}': v.numpy() for nm, v in g['features'].items()}
+24:    np.savez_compressed(f'{a.out}/raw_t{k}.npz', proj1=P[0], proj2=P[1], proj3=P[2], proj4=P[3], err=E, nrm=N, gnorm=GN, tpos=g['pos'].numpy(), labels=np.array(LAB), T=g['T'], **feats)
+mksplit178.py
+
+exec
+/bin/bash -lc "cd ../..; cd ../E-0172; ls; ls results/data/out | tail -20; grep -m1 -E 'exit|think|miss' results/data/out/ctl_long_DB7_s1.jsonl | cut -c1-400; grep -nE 'split|prompt|seed|172|Deep' ../E-0178/code/mksplit178.py; ls code/p2; grep -rnE '0\\.87598|0\\.88574' --include='*.md' | head -8 | cut -c1-300" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+calls
+code
+jobs.jsonl
+report.md
+results
+ctl_short_R4_s1.jsonl
+ctl_short_R4_s2.jsonl
+ctl_short_R5_s1.jsonl
+ctl_short_R5_s2.jsonl
+ctl_short_R6_s1.jsonl
+ctl_short_R6_s2.jsonl
+ctl_short_R7_s1.jsonl
+ctl_short_R7_s2.jsonl
+ctl_short_RS_s1.jsonl
+ctl_short_RS_s2.jsonl
+ctl_short_SHAM_s1.jsonl
+ctl_short_SHAM_s2.jsonl
+ctl_short_a_s1.jsonl
+ctl_short_a_s2.jsonl
+ctl_short_b_s1.jsonl
+ctl_short_b_s2.jsonl
+ctl_short_c_s1.jsonl
+ctl_short_c_s2.jsonl
+ctl_short_d_s1.jsonl
+ctl_short_d_s2.jsonl
+{"id": "ds172|3230", "idx": 1, "seed": 172001, "cap": 16384, "prefix_len": 0, "prompt_len": 133, "n_gen": 16384, "think_end": false, "think_end_pos": null, "hit_cap": true, "tail": [15, 3, 3043, 393, 87, 28, 15, 12576]}
+1:"""E-0178 p3 step 0: lock the disjoint nonbenchmark replay split BEFORE any fit or replay result is opened.
+2:Source: E-0155 c24 (cal76, non-benchmark) traces NOT in the E-0165 12-trace split (E-0165 discovery + untouched were both opened by E-0165) -> 12 traces, 4,630-16,384 generated tokens.
+3:Seeded shuffle (seed 178): first 6 = fit ('cal'), last 6 = held-out ('held'). Stream = (chat-template prompt ids + gen_ids) truncated to a multiple of 16 (cap165 needs (T-16) % 16 == 0).
+4:usage: mksplit178.py OUTDIR"""
+9:used = {t['id'] for t in json.load(open(R + '/E-0165/split.json'))['traces']}
+14:    ids = tok(tok.apply_chat_template([{'role': 'user', 'content': it[t['id']]['user']}], tokenize=False, add_generation_prompt=True, enable_thinking=True), add_special_tokens=False).input_ids
+19:s = json.dumps(dict(seed=178, source='E-0155/data/c24_traces.json (cal76, non-benchmark) minus the 12 E-0165 traces', traces=meta), sort_keys=True, indent=1)
+20:open(OUT + '/split178.json', 'w').write(s); open(OUT + '/split178.json.sha256', 'w').write(hashlib.sha256(s.encode()).hexdigest() + '\n'); print(s)
+__pycache__
+mkitems172.py
+mkpool169.py
+mkpool172.py
+mkqueues172.py
+queue169.sh
+queue169c.sh
+run169sel.py
+run169selc.py
+select169.py
+select172.py
+serve169.sh
+serve169c.sh
+results/probes/p1.md:6:- **The empty-history selector picks HX1017, but it is not separated from the runner-up.** On 16 byte-neutral plans, 512 new DeepScaleR prompts and two seeds, HX1017 has 897/1,024 missing exits (0.87598). The runner-up is R6, a new plan, at 907/1,024 (0.88574). The gap is 0.98
+results/probes/p1.md:17:| 1 | HX1017 | 0.87598 | 897/1024 | 0.8711 / 0.8809 | -3.81 ± 0.92 | -0.98 ± 0.80 | 5.3846 | 6,997,856 | E-0169 |
+results/probes/p1.md:18:| 2 | R6 | 0.88574 | 907/1024 | 0.8926 / 0.8789 | -2.83 ± 0.83 | +0.00 ± 0.00 | 7.5224 | 6,998,368 | new |
+report.md:5:status: done. Pool of 16 byte-neutral plans (9 existing + 7 new random-forbid plans), fresh manifests (MATH 441 of the planned 930, ZebraLogic 546), 512 new calibration prompts, empty-history selector with two seeds: pick HX1017 (0.87598), not separated from R6 (gap 0.98 ± 0.80 pp); the 
+
+exec
+/bin/bash -lc "cd ../..; cd ../E-0172; grep -nE '"'^'"\\| [0-9]|select172|out/|seed|missing' results/probes/p1.md | head -23; grep -nE 'think_end|miss|glob|ctl_|seed' code/p2/select172.py | head -25; ls results/data/out | cut -d_ -f2 | sort | uniq -c; grep -nE 'cap|think_end' code/p2/run169selc.py | tail -12" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+6:- **The empty-history selector picks HX1017, but it is not separated from the runner-up.** On 16 byte-neutral plans, 512 new DeepScaleR prompts and two seeds, HX1017 has 897/1,024 missing exits (0.87598). The runner-up is R6, a new plan, at 907/1,024 (0.88574). The gap is 0.98 pp with a paired SE of 0.80 pp, so it is under the frozen 2 × SE line (1.61 pp). This is the stop condition "SE cannot separate the top two". I did not pick by noise. The frozen tie rule (lower Eq. 8) chose HX1017 (5.38 against R6 7.52). The pick and ranking are in `results/lock/select172.json`. **No benchmark item was scored.**
+9:- **Pool has 16 plans, but seven are not drawn "as E-0159 drew plans159, new seed".** I found no seeded generator in E-0159: its plans came from E-0157's rounds (forbidden-pair sets from replay flags or C_w readouts), with no seed. I drew the 7 new plans (R1-R7) with the same E-0157 routines (`lib157.eq8_plan`, `hyb_repair`) and **random** forbidden sets (seed 172). This is a deviation; see below.
+12:## Selector result (frozen rule `results/lock/rule172.json`, run `select172.py`)
+13:Statistic: prompt-mean over 512 prompts of the fraction of the 2 seeds (172001, 172002 + prompt idx) with no `</think>` within 16,384 tokens, original prompt, E-0169 control path. Lower is better. Paired SE = SE of the per-prompt difference of the two-seed means (n = 512). "vs runner-up" is against R6; R6's own row is against R5.
+15:| rank | plan | missing-exit share | count | seed 1 / seed 2 | Δ vs DB7 (pp) | Δ vs runner-up R6 (pp) | Eq. 8 | state bytes | origin |
+17:| 1 | HX1017 | 0.87598 | 897/1024 | 0.8711 / 0.8809 | -3.81 ± 0.92 | -0.98 ± 0.80 | 5.3846 | 6,997,856 | E-0169 |
+18:| 2 | R6 | 0.88574 | 907/1024 | 0.8926 / 0.8789 | -2.83 ± 0.83 | +0.00 ± 0.00 | 7.5224 | 6,998,368 | new |
+19:| 3 | R5 | 0.89258 | 914/1024 | 0.8965 / 0.8887 | -2.15 ± 0.84 | +0.68 ± 0.74 | 6.3148 | 6,998,368 | new |
+20:| 4 | d | 0.90332 | 925/1024 | 0.8887 / 0.9180 | -1.07 ± 0.76 | +1.76 ± 0.81 | 12.5013 | 6,998,368 | E-0169 |
+21:| 5 | R7 | 0.90625 | 928/1024 | 0.9023 / 0.9102 | -0.78 ± 0.84 | +2.05 ± 0.97 | 38.4033 | 6,997,856 | new |
+22:| 6 | c | 0.90918 | 931/1024 | 0.9062 / 0.9121 | -0.49 ± 0.87 | +2.34 ± 0.83 | 6.7908 | 6,998,368 | E-0169 |
+23:| 7 | SHAM | 0.91211 | 934/1024 | 0.9102 / 0.9141 | -0.20 ± 0.70 | +2.64 ± 0.90 | 1.9113 | 6,998,368 | E-0169 |
+24:| 8 | DB7 | 0.91406 | 936/1024 | 0.9141 / 0.9141 | +0.00 ± 0.00 | +2.83 ± 0.83 | 1.8681 | 6,998,368 | E-0169 |
+25:| 9 | RS | 0.91895 | 941/1024 | 0.9180 / 0.9199 | +0.49 ± 0.71 | +3.32 ± 0.89 | 1.8689 | 6,998,368 | E-0169 |
+26:| 10 | R1 | 0.92383 | 946/1024 | 0.9180 / 0.9297 | +0.98 ± 0.74 | +3.81 ± 0.93 | 2.0435 | 6,998,368 | new |
+27:| 11 | R2 | 0.92480 | 947/1024 | 0.9199 / 0.9297 | +1.07 ± 0.74 | +3.91 ± 0.89 | 2.2586 | 6,998,368 | new |
+28:| 12 | R4 | 0.92578 | 948/1024 | 0.9258 / 0.9258 | +1.17 ± 0.82 | +4.00 ± 0.89 | 3.3342 | 6,998,368 | new |
+29:| 13 | b | 0.92676 | 949/1024 | 0.9238 / 0.9297 | +1.27 ± 0.75 | +4.10 ± 0.93 | 4.2259 | 6,998,368 | E-0169 |
+30:| 14 | R3 | 0.94141 | 964/1024 | 0.9414 / 0.9414 | +2.73 ± 0.76 | +5.57 ± 0.93 | 2.8424 | 6,998,368 | new |
+31:| 15 | a | 0.94531 | 968/1024 | 0.9453 / 0.9453 | +3.12 ± 0.77 | +5.96 ± 0.88 | 5.7474 | 6,998,368 | E-0169 |
+32:| 16 | G7 | 0.95312 | 976/1024 | 0.9453 / 0.9609 | +3.91 ± 0.87 | +6.74 ± 1.08 | 12.6250 | 6,998,368 | E-0169 |
+37:- Two new plans (R6 and R5, both from HX1017 with random forbidden pairs, 200 and 99 heads away from it) rank 2nd and 3rd, ahead of every existing plan other than HX1017. R7 (same family, 240 forbidden, Eq. 8 38.4) is 5th. The top seven are the HX1017-family plans, d, c and SHAM; the lowest-Eq. 8 plans (DB7, RS, R1-R4) sit in the lower half, as in E-0169. Eq. 8 does not order the plans by missing-exit share.
+43:| ZEBRA_MANIFEST172 | 546 | da7abc4c… | generated, seed 172003, grid mix = E-0168 (23 grids, 40 with both dims 4-6); z3-unique; brute-force unique 150/150 (≤4×4); scorer gold right 60/60, permuted wrong 60/60 |
+1:"""E-0172 p1: apply the frozen empty-history selector rule (results/lock/rule172.json) to out/ctl_{short,long}_<plan>_s{1,2}.jsonl.
+2:statistic per plan = prompt-mean over the 512 prompts of the 2-seed mean of 'no </think> within 16,384' (= missing-exit share). Lower is better.
+3:order = (statistic, Eq. 8, name). Paired SE of a difference = SE of the per-prompt difference of the 2-seed means (prompt-clustered, n-1). 'Separable' = runner-up minus best >= 2 x paired SE.
+8:miss = {c: {} for c in C}; nrow = {c: 0 for c in C}
+13:                for l in open(f'{E}/out/ctl_{part}_{c}_s{s}.jsonl'):
+14:                    r = json.loads(l); miss[c].setdefault(r['idx'], {})[s] = 0 if r['think_end'] else 1; nrow[c] += 1
+16:ids = sorted(set.intersection(*[{i for i, v in miss[c].items() if len(v) == 2} for c in C])); print('prompts complete for all plans and both seeds:', len(ids))
+18:f = {c: [sum(miss[c][i].values()) / 2 for i in ids] for c in C}; n = len(ids)
+22:out = {c: dict(stat=st[c], missing_exit_count=int(round(st[c] * 2 * n)), of=2 * n, per_seed={s: sum(miss[c][i][s] for i in ids) / n for s in (1, 2)}, eq8=eq8[c], bytes=pool[c]['bytes'], vs_DB7=dict(zip(('diff', 'se'), pse(c, 'DB7'))), vs_runner_up=dict(zip(('diff', 'se'), pse(c, run) if c != run else (0.0, 0.0))), vs_best=dict(zip(('diff', 'se'), pse(c, best)))) for c in C}
+28:print(f"{'plan':7s} {'stat':8s} {'miss':>9s} {'s1':>7s} {'s2':>7s} {'dDB7':>8s} {'seDB7':>7s} {'dRun':>8s} {'seRun':>7s} {'Eq8':>8s}")
+29:for c in order: o = out[c]; print(f"{c:7s} {o['stat']:.5f} {o['missing_exit_count']:4d}/{o['of']} {o['per_seed'][1]:.4f} {o['per_seed'][2]:.4f} {o['vs_DB7']['diff']:+.5f} {o['vs_DB7']['se']:.5f} {o['vs_runner_up']['diff']:+.5f} {o['vs_runner_up']['se']:.5f} {eq8[c]:8.4f}")
+     32 long
+     32 short
+7:Rows (resumable by id, one file per --name): id idx gold task seed n_tokens gen_ids hit_cap prompt_len text + sampler signals.
+8:usage: python run168.py --row K3P --task math --seed 162001 --out DIR --items f.json [--n N] [--cap 16384] [--name NAME] [--B 0] [--no-rows]"""
+58:    p.add_argument('--n', type=int, default=0); p.add_argument('--cap', type=int, default=16384); p.add_argument('--window', type=float, default=0.0)
+78:        capof = lambda x: int(x['cap'])
+81:        capof = lambda x: int(x['cap'])
+84:        capof = lambda x: a.cap
+85:    items = [dict(ids=ids_of(x), cap=capof(x), key=x['idx'] if 'idx' in x else i, x=x, stops=(M.IM_END,), ent=[], marg=[], lp=[], gen=torch.Generator().manual_seed(seed + int(x.get('idx', i))))
+87:    Tmax = ((max(len(i['ids']) + i['cap'] for i in items) + 16 + 1023) // 1024) * 1024
+105:                f.write(json.dumps(dict(id=x['id'], idx=x['idx'], seed=seed, cap=it['cap'], prefix_len=x.get('prefix_len', 0), prompt_len=len(it['ids']), n_gen=len(g), think_end=bool(te), think_end_pos=(te[0] if te else None), hit_cap=not stop, tail=g[-8:])) + '\n')
+108:            f.write(json.dumps(dict(model='hybrid', engine='e168-ref-' + a.row, arm=name, path='packed', bench=a.task, task=a.task, seed=seed, id=x['id'], idx=x.get('idx'), gold=x.get('gold'), cap=it['cap'],
+109:                    cell=(x.get('cell') or (x['id'].split('|')[0] + '@' + x['id'].split('|')[1] if a.task == 'ruler' else None)), doc=x.get('doc'), n_tokens=len(g), n_gen=len(g), gen_ids=g, hit_cap=not stop, prompt_len=len(it['ids']), n_in=len(it['ids']),
+117:    rec = dict(arm=name, task=a.task, seed=seed, kv=label, state=str(state), cap=a.cap, n=len(todo), MF=EF.MF, B=B, Tmax=Tmax, window=a.window, peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30,
+
+exec
+/bin/bash -lc "cd ../..; cd ../E-0172/results/data/out; grep -c '\"think_end\": false' ctl_* | sort -t_ -k3,3 -k2,2; grep -hc '\"cap\": 16384' ctl_* | sort | uniq -c" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 171ms:
+ctl_long_DB7_s1.jsonl:90
+ctl_long_DB7_s2.jsonl:90
+ctl_short_DB7_s1.jsonl:378
+ctl_short_DB7_s2.jsonl:378
+ctl_long_G7_s1.jsonl:89
+ctl_long_G7_s2.jsonl:90
+ctl_short_G7_s1.jsonl:395
+ctl_short_G7_s2.jsonl:402
+ctl_long_HX1017_s1.jsonl:89
+ctl_long_HX1017_s2.jsonl:88
+ctl_short_HX1017_s1.jsonl:357
+ctl_short_HX1017_s2.jsonl:363
+ctl_long_R1_s1.jsonl:89
+ctl_long_R1_s2.jsonl:90
+ctl_short_R1_s1.jsonl:381
+ctl_short_R1_s2.jsonl:386
+ctl_long_R2_s1.jsonl:90
+ctl_long_R2_s2.jsonl:89
+ctl_short_R2_s1.jsonl:381
+ctl_short_R2_s2.jsonl:387
+ctl_long_R3_s1.jsonl:90
+ctl_long_R3_s2.jsonl:90
+ctl_short_R3_s1.jsonl:392
+ctl_short_R3_s2.jsonl:392
+ctl_long_R4_s1.jsonl:89
+ctl_long_R4_s2.jsonl:89
+ctl_short_R4_s1.jsonl:385
+ctl_short_R4_s2.jsonl:385
+ctl_long_R5_s1.jsonl:88
+ctl_long_R5_s2.jsonl:89
+ctl_short_R5_s1.jsonl:371
+ctl_short_R5_s2.jsonl:366
+ctl_long_R6_s1.jsonl:90
+ctl_long_R6_s2.jsonl:86
+ctl_short_R6_s1.jsonl:367
+ctl_short_R6_s2.jsonl:364
+ctl_long_R7_s1.jsonl:88
+ctl_long_R7_s2.jsonl:87
+ctl_short_R7_s1.jsonl:374
+ctl_short_R7_s2.jsonl:379
+ctl_long_RS_s1.jsonl:89
+ctl_long_RS_s2.jsonl:89
+ctl_short_RS_s1.jsonl:381
+ctl_short_RS_s2.jsonl:382
+ctl_long_SHAM_s1.jsonl:88
+ctl_long_SHAM_s2.jsonl:89
+ctl_short_SHAM_s1.jsonl:378
+ctl_short_SHAM_s2.jsonl:379
+ctl_long_a_s1.jsonl:90
+ctl_long_a_s2.jsonl:90
+ctl_short_a_s1.jsonl:394
+ctl_short_a_s2.jsonl:394
+ctl_long_b_s1.jsonl:89
+ctl_long_b_s2.jsonl:89
+ctl_short_b_s1.jsonl:384
+ctl_short_b_s2.jsonl:387
+ctl_long_c_s1.jsonl:88
+ctl_long_c_s2.jsonl:89
+ctl_short_c_s1.jsonl:376
+ctl_short_c_s2.jsonl:378
+ctl_long_d_s1.jsonl:89
+ctl_long_d_s2.jsonl:89
+ctl_short_d_s1.jsonl:366
+ctl_short_d_s2.jsonl:381
+     32 422
+     32 90
+
+codex
+The raw exit counts match all 16 plans. I found a difference between the preregistered V7 formula and the scoring code, and I’m checking how far the sampler evidence supports the stated conclusion.
+exec
+/bin/bash -lc "cd ../..; grep -nE 'support|grad2|3\\.85' jobs.jsonl | tail -2; grep -nE 'E-0172/|C2_nearest' results/agg2/plan_sums2.json; grep -nE 'V[0-9]|Eq8|n_reads' results/agg2/gate2.json; grep -nE 'support|sampler|top_k|top_p' ../E-0172/code/p2/run169selc.py; grep -nE 'V7|sigma|signed' ../../process/consults/1220-1900-termlit/compare.md | cut -c1-360 | head; ls -l results/gate; grep -n 'PIV\\|Wait' code/grad2_179.py | head -4" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0179/checks/c2
+ succeeded in 0ms:
+38:{"run_id": "E-0179-S1-t6", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "q2_179.sh 7 '6 11' -> run2_179.sh 6 (S1: grad2 g..g4 + features, rep2 --rtn2)", "at": "2026-12-20T19:35:44+09:00"}
+39:{"run_id": "E-0179-S1-t11", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "q2_179.sh 7 '6 11' -> run2_179.sh 11 (S1: grad2 g..g4 + features, rep2 --rtn2)", "at": "2026-12-20T19:35:44+09:00"}
+26:  "E-0172/HX1017": {
+33:   "C2_nearest": 7.630648160441741,
+38:  "E-0172/DB7": {
+45:   "C2_nearest": 9.933826248090886,
+57:   "C2_nearest": 9.933826248090886,
+69:   "C2_nearest": 24.685180428177816,
+81:   "C2_nearest": 0.6879267600064854,
+93:   "C2_nearest": 1.093919743844119,
+105:   "C2_nearest": 7.619572897570688,
+110:  "E-0172/G7": {
+117:   "C2_nearest": 24.685180428177816,
+122:  "E-0172/R6": {
+129:   "C2_nearest": 10.459680447851097,
+2: "V0 C2-quad": {
+3:  "n_reads": 4016,
+9: "V1 C2-nearest": {
+10:  "n_reads": 4016,
+16: "V2 C3 repeat": {
+17:  "n_reads": 4016,
+23: "V3 C4 pivot": {
+24:  "n_reads": 4016,
+30: "V4 C2 boundary": {
+31:  "n_reads": 458,
+37: "V5 C2 top1% p_close": {
+38:  "n_reads": 47,
+44: "V6 C2 late": {
+45:  "n_reads": 1978,
+51: "Eq8": {
+52:  "n_reads": 0,
+58: "V7 one-sided C2": {
+59:  "n_reads": null,
+2:  --task math|zebra|ruler   prompts: math / zebra = chat template of item['user'], thinking ON, sampler 'prod' (E-0162 / E-0156 rule);
+4:  --seed S                  engine seed = S + item idx (sampler.SEED_BASE); the two verdict seed ids are 162001 and 162002.
+7:Rows (resumable by id, one file per --name): id idx gold task seed n_tokens gen_ids hit_cap prompt_len text + sampler signals.
+41:import sampler as SM
+49:    """the prod sampler's signals (entropy, margin, log-prob) are recorded, the token is the argmax (RULER: greedy as E-0106 / E-0108)."""
+11:into loop vs non-loop and test entry vs persistence by restoring head groups before / after onset. Gemini only: one-sided (signed) drift + dual DP.
+total 8
+-rw-r--r-- 1 leesangjun usercl 1789 Dec 20 18:50 finding_gate1.md
+-rw-r--r-- 1 leesangjun usercl 1926 Dec 20 20:18 finding_gate2.md
+136:PIV_WORDS = [' Wait', 'Wait', ' But', 'But', ' Alternatively', 'Alternatively', ' Hmm', 'Hmm']
+138:PIV = []
+139:for w_ in PIV_WORDS:
+141:    if len(e_) == 1 and e_[0] not in PIV: PIV.append(e_[0])
+
+codex
+## Verdict — problem
+
+The reported ranking results match the saved outputs. Two issues remain with the preregistered V7 variant and the interpretation of the sampler evidence.
+
+### Recomputed
+
+- All 16 missing-exit counts match the raw E-0172 `ctl_{short,long}_*_s{1,2}.jsonl` records, with 1,024 observations per plan. The scoring labels match `E-0172/results/probes/p1.md:17–32`.
+- The 2-percentage-point threshold gives **63 resolved pairs**, including 13 involving G7, leaving **50** without G7.
+- Independently ranking the recorded Eq. 8 costs reproduces 25/63 and Spearman −0.224, falling to 13/50 and −0.446 without G7.
+- Every reported variant score matches `results/agg2/gate2.json:2–64` and `gate2b.json:2–7` at the displayed precision. V1 improves on V0 by two pairs, and on V8 by eleven, both with and without G7.
+- The archived plan sums cover only four distinct E-0172 plans. V1 correctly orders four of their five resolved pairs, reversing R6 versus DB7.
+
+### Problems
+
+1. **V7 differs from the frozen formula.** `log.md:14` specifies a sum of headwise downside variances. `code/gate2_179.py:19–26` sums signed projections across heads before calculating downside variance. Cross-head cancellation and covariance can change the result. The reported 24/63 therefore evaluates a different variant.
+2. **The mechanism conclusion exceeds the evidence.** `finding.md:17–19` rules out local closing decisions. `code/grad2_179.py:124–131,199–207` evaluates support using FP32 replay logits, and `code/readpos179.py:3–10` samples every 32 writes. This does not establish whether quantization changes closing-token support at intervening positions or on actual evaluation trajectories.
+
+The comparison is exploratory. The same 16 plans informed variant selection, as acknowledged. The recorded byte budgets differ by at most 512 bytes. The raw projection archives are absent locally, so I could not independently reconstruct every variant, verify the zero-support count, or substantiate the 3.85 GPU-hour total beyond the notebook.
+
+**Most useful next measurement:** On the existing gs15 raw archives, recompute the frozen headwise V7 formula and export all per-plan scores and per-trace support counts. This requires CPU processing only, approximately minutes and zero additional GPU-hours. The causal interpretation would remain unproven.
+
+```text
+verdict: problem
+level: recomputed
+problems: [log.md:14 vs code/gate2_179.py:19–26 — V7 aggregation differs from frozen formula, finding.md:17–19 vs code/grad2_179.py:199–207 and code/readpos179.py:3–10 — local-closing mechanism ruled out beyond available evidence]
+settle_by: CPU rescore of archived raw_t0..11.npz with frozen V7, per-plan predictions and per-trace support counts, minutes, 0 GPU-h
+```
+tokens used
+29,726
+## Verdict — problem
+
+The reported ranking results match the saved outputs. Two issues remain with the preregistered V7 variant and the interpretation of the sampler evidence.
+
+### Recomputed
+
+- All 16 missing-exit counts match the raw E-0172 `ctl_{short,long}_*_s{1,2}.jsonl` records, with 1,024 observations per plan. The scoring labels match `E-0172/results/probes/p1.md:17–32`.
+- The 2-percentage-point threshold gives **63 resolved pairs**, including 13 involving G7, leaving **50** without G7.
+- Independently ranking the recorded Eq. 8 costs reproduces 25/63 and Spearman −0.224, falling to 13/50 and −0.446 without G7.
+- Every reported variant score matches `results/agg2/gate2.json:2–64` and `gate2b.json:2–7` at the displayed precision. V1 improves on V0 by two pairs, and on V8 by eleven, both with and without G7.
+- The archived plan sums cover only four distinct E-0172 plans. V1 correctly orders four of their five resolved pairs, reversing R6 versus DB7.
+
+### Problems
+
+1. **V7 differs from the frozen formula.** `log.md:14` specifies a sum of headwise downside variances. `code/gate2_179.py:19–26` sums signed projections across heads before calculating downside variance. Cross-head cancellation and covariance can change the result. The reported 24/63 therefore evaluates a different variant.
+2. **The mechanism conclusion exceeds the evidence.** `finding.md:17–19` rules out local closing decisions. `code/grad2_179.py:124–131,199–207` evaluates support using FP32 replay logits, and `code/readpos179.py:3–10` samples every 32 writes. This does not establish whether quantization changes closing-token support at intervening positions or on actual evaluation trajectories.
+
+The comparison is exploratory. The same 16 plans informed variant selection, as acknowledged. The recorded byte budgets differ by at most 512 bytes. The raw projection archives are absent locally, so I could not independently reconstruct every variant, verify the zero-support count, or substantiate the 3.85 GPU-hour total beyond the notebook.
+
+**Most useful next measurement:** On the existing gs15 raw archives, recompute the frozen headwise V7 formula and export all per-plan scores and per-trace support counts. This requires CPU processing only, approximately minutes and zero additional GPU-hours. The causal interpretation would remain unproven.
+
+```text
+verdict: problem
+level: recomputed
+problems: [log.md:14 vs code/gate2_179.py:19–26 — V7 aggregation differs from frozen formula, finding.md:17–19 vs code/grad2_179.py:199–207 and code/readpos179.py:3–10 — local-closing mechanism ruled out beyond available evidence]
+settle_by: CPU rescore of archived raw_t0..11.npz with frozen V7, per-plan predictions and per-trace support counts, minutes, 0 GPU-h
+```

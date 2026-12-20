@@ -15,3 +15,4 @@
 - 2026-12-20 20:18 result: S2: C2 with codec-matched (nearest) 2-bit pricing orders 16 equal-byte plans' exits 49/63 resolved pairs (Spearman 0.51; w/o G7 36/50, 0.41) vs Eq. 8 25/63 and flat readout error 38/63; loop/pivot readouts 32-33/63; closing-point restrictions reversed (20-22/63)
 - 2026-12-20 20:18 S2 read: C2 not via local closing (</think> never in sampler support at reads; restricting to closing points reverses). Next: random-rare-token gradient control (is </think> specific?), then fresh equal-byte plans for V1. Budget: E-0179 at ~7.7 of 8 GPU-h -> raise when the next GPU step is set.
 - 2026-12-20 20:18 check c2 started on finding_gate2.md (Codex astra)
+- 2026-12-20 20:37 C2DP is in the E-0178 PoC (launched 20:36 KST, 200 MATH, quad); note its table is V0 (quad pricing), which matches the PoC's quad runs.
