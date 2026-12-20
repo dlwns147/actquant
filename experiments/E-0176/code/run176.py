@@ -115,7 +115,7 @@ def main():
         res = sched98t.run(eng, items, B, Tmax, smp, on_done=on_done, window=a.window,
                            log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
     rec = dict(arm=name, task=a.task, seed=seed, kv=label, state=str(state), cap=a.cap, n=len(todo), MF=EF.MF, B=B, Tmax=Tmax, window=a.window, peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30,
-               per_row_mib=per / 2 ** 20, scratch_gib=scr / 2 ** 30, gpu=torch.cuda.get_device_name(), env={k: os.environ.get(k) for k in ('E168_QUOT', 'E163_RC0', 'E168_REFFIT', 'E168_PLAN', 'E126_SPLAN')}, **res)
+               per_row_mib=per / 2 ** 20, scratch_gib=scr / 2 ** 30, gpu=torch.cuda.get_device_name(), kvw=chunk169.CK['w'], kvq_calls=chunk169.CK['kvq_calls'], env={k: os.environ.get(k) for k in ('E169_KVW', 'E168_QUOT', 'E163_RC0', 'E168_REFFIT', 'E168_PLAN', 'E126_SPLAN')}, **res)
     open(f'{a.out}/timing_{name}.jsonl', 'a').write(json.dumps(rec, default=str) + '\n')
     print(f'[run168-{name}] finished {res["wall"]:.0f}s {res["tok"]} tok {res["tok_per_s"]:.0f} tok/s MF {EF.MF} B {B} peak {rec["peak_gib"]:.1f} GiB', flush=True)
 

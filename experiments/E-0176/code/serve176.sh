@@ -4,5 +4,6 @@ NAME=$1; ROW=$2; PLAN=$3; TASK=$4; SEED=$5; ITEMS=$6; OUT=$7; X=/SSD/actquant_rl
 mkdir -p $OUT
 ( while true; do echo "$(date +%s) $(nvidia-smi -i $GPU --query-gpu=memory.used --format=csv,noheader,nounits)"; sleep 5; done ) > $OUT/$NAME.mem.log 2>/dev/null &
 PP=$!
-PYTHONPATH=$C:$PYTHONPATH E126_BP=0 E169_CHUNK=128 E168_PLAN=$PLAN E98T_MARGIN=4 E126_S=1 E126_AUTO=$X/eng/auto159.json:auto_max E93_MF=${MF:-512} python -u $C/run176.py --row $ROW --task $TASK --seed $SEED --name $NAME --out $OUT --items $ITEMS --cap 16384 ${NMAX:+--n $NMAX} > $OUT/$NAME.run.log 2>&1
+KVW=3; [ "$ROW" = B16P ] && KVW=16     # E-0176 p2 (review F1): prefill KV width explicit per arm; 16 = no prefill K3 quantisation
+PYTHONPATH=$C:$PYTHONPATH E169_KVW=$KVW E126_BP=0 E169_CHUNK=128 E168_PLAN=$PLAN E98T_MARGIN=4 E126_S=1 E126_AUTO=$X/eng/auto159.json:auto_max E93_MF=${MF:-512} python -u $C/run176.py --row $ROW --task $TASK --seed $SEED --name $NAME --out $OUT --items $ITEMS --cap 16384 ${NMAX:+--n $NMAX} > $OUT/$NAME.run.log 2>&1
 rc=$?; kill $PP; exit $rc

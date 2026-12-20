@@ -7,7 +7,7 @@ Runtime switch CK['on'] (env E169_CHUNK=<piece tokens>, default 0 = the E-0168 w
 Batch 1 per prompt: the pieces of a row start at its own token 0 (left padding would move the piece grid per row)."""
 import os, torch
 import torch.nn.functional as F
-CK = dict(on=int(os.environ.get('E169_CHUNK', '0')), w=int(os.environ.get('E169_KVW', '3')), dbg=False, rec=[], attn_calls=0)
+CK = dict(on=int(os.environ.get('E169_CHUNK', '0')), w=int(os.environ.get('E169_KVW', '3')), dbg=False, rec=[], attn_calls=0, kvq_calls=0)   # E-0176: kvq_calls counts K3 quantisation of the prefill KV (must stay 0 for the bf16-KV arms)
 
 from statequant.methods_ext.gga import PureWrite
 import statequant.schedule as SCH
@@ -54,6 +54,7 @@ def _install_attention():
         Hm = HP.hadamard(D, q.device)
         Kq = Vq = None
         if nq and w < 16:
+            CK['kvq_calls'] += 1
             Kr = (k[0, :, :nq].float() @ Hm).to(k.dtype); Vr = (v[0, :, :nq].float() @ Hm).to(v.dtype)       # [nkv, nq, D] rotated
             c, mx, mn = Q.qpack(Kr.transpose(1, 2).contiguous(), w); Kd = Q.qunpack(c, mx, mn, w).transpose(1, 2)
             c, mx, mn = Q.qpack(Vr.contiguous(), w); Vd = Q.qunpack(c, mx, mn, w)

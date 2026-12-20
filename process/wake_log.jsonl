@@ -234,3 +234,4 @@
 {"t": "2026-12-20 10:09", "by": {"ended:exp": 1, "end:end": 176}}
 {"t": "2026-12-20 10:14", "by": {"end:call": 1, "ended:exp": 1, "end:end": 176}}
 {"t": "2026-12-20 10:36", "by": {"idle:idle": 1, "check:REVIEW": 1, "end:end": 176}}
+{"t": "2026-12-20 10:41", "by": {"end:call": 3, "ended:exp": 1, "end:end": 176}}
