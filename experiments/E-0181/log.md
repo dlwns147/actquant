@@ -21,3 +21,5 @@
 - 2026-12-21 03:44 check c1 started on finding.md (Codex astra)
 - 2026-12-21 06:06 budget -> 6 GPU-h
 - 2026-12-21 06:06 follow-up F5: prefill codec fix = E181_CODEC=r2h switch in dithlib170 (psi lattice, 23-bit d, reciprocal-product level y) used by d170.fit_dither; verify with E170_TEST join check (GPU 3).
+- 2026-12-21 06:08 budget -> 9 GPU-h
+- 2026-12-21 06:08 F5: prefill fix verified (join_differ 0 of 64.4M, 8 prompts 7-9 pieces); frozen rule written and sha256 recorded; budget raised 6->9 GPU-h for 8 runs x ~0.43 GPU-h plus checks; launching on gpus 3,4,5

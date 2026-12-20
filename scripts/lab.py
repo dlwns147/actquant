@@ -35,7 +35,6 @@ import json
 import os
 import re
 import shlex
-import shutil
 import socket
 import subprocess
 import sys
@@ -170,41 +169,40 @@ def runs(d: Path) -> dict:
     return last
 
 
-_SACCT: dict = {}
+LIVE = (None, "running", "launched")
+
+
+def gpus(x: dict) -> float:
+    """The GPU count of a run record ("2", 2, "1xRTX6000ADA"); 0 when none is said (`gpu` is a device index, never a count)."""
+    m = re.match(r"\s*(\d+(?:\.\d+)?)", str(x.get("gpus") or ""))
+    return float(m.group(1)) if m else 0.0
+
+
+def run_state(x: dict) -> tuple:
+    """(state, hours) of a run from its record alone (jobs.jsonl: the launch row merged with what watch.py --reconcile, the one
+    writer of ends, appended): ("live", None) while it runs, ("ended", h) with its measured hours, ("unknown", None) when it
+    ended with no time on record or cannot be observed (no log, pid or job: a hand-written row). Every reader uses this."""
+    if x.get("status") in LIVE:
+        return ("live", None) if x.get("log") or x.get("pid") or x.get("job_id") else ("unknown", None)
+    g = gpus(x)
+    if x.get("gpu_h") is not None and g:
+        return "ended", float(x["gpu_h"]) / g
+    if x.get("start") and x.get("end"):
+        return "ended", max(0, int(x["end"]) - int(x["start"])) / 3600
+    return "unknown", None
 
 
 def hours_used(x: dict) -> float | None:
-    """None while the run lives (no EXIT in its log, or its Slurm job still queued or running: the one liveness test of status, brief
-    and the budget). Measured hours of an ended run: its log's START..EXIT, or the Slurm job's elapsed time when longer (a submit
-    that does not wait ends at once); None while it runs (12-21: every ended or failed run counted its whole reservation)."""
-    f = Path(x.get("log", ""))
-    t = f.read_text(errors="replace") if f.is_file() else ""
-    a, b = re.search(r"^START (\d+)", t, re.M), re.findall(r"^EXIT -?\d+ (\d+)", t, re.M)
-    if not (a and b):
-        return None
-    h = max(0, int(b[-1]) - int(a.group(1))) / 3600
-    if x.get("job_id") and shutil.which("sacct"):
-        try:
-            j = str(x["job_id"])
-            if j not in _SACCT:                                   # once per job and process (status and used() both ask)
-                _SACCT[j] = subprocess.run(["sacct", "-n", "-X", "-P", "-o", "ElapsedRaw,State", "-j", j],
-                                           capture_output=True, text=True, timeout=5).stdout
-            r = _SACCT[j].split()
-            el = [int(v.split("|")[0]) for v in r if v.split("|")[0].isdigit()]
-            if el and not any(v.split("|")[-1].startswith(("RUNNING", "PENDING")) for v in r):
-                h = max(h, max(el) / 3600)
-            elif el:
-                return None
-        except (OSError, subprocess.SubprocessError, ValueError):
-            pass
-    return h
+    """None while the run lives; its measured hours when ended (run_state); an unknown end counts its reservation."""
+    st, h = run_state(x)
+    return None if st == "live" else h if h is not None else float(x.get("hours") or 0)
 
 
 def used(d: Path) -> float:
     """GPU-h of every run of the investigation: an ended run its measured hours, a running one its reservation."""
     s = 0.0
     for x in runs(d).values():
-        g = float(x.get("gpus") or 0)
+        g = gpus(x)
         h = hours_used(x)
         s += g * (h if h is not None else float(x.get("hours") or 0))
     return s
@@ -242,7 +240,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
     line = cmd[0] if len(cmd) == 1 else shlex.join(cmd)        # one word = a shell line; several = argv, kept word for word
     (to / "cmd.txt").write_text(line + "\n")
     logf = to / "log.txt"
-    sh = f'echo "START $(date +%s)"; {line}; rc=$?; echo "EXIT $rc $(date +%s)"; exit $rc'
+    rec = shlex.join([sys.executable, str(Path(__file__).resolve().with_name("watch.py")), "--reconcile"])
+    sh = f'echo "START $(date +%s)"; {line}; rc=$?; echo "EXIT $rc $(date +%s)"; {rec} > /dev/null 2>&1; exit $rc'   # its end row at once
     with logf.open("a") as out:
         p = subprocess.Popen(["bash", "-c", sh], stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True)
     time.sleep(1.5)
@@ -368,7 +367,7 @@ def status(resume: bool = False) -> int:
         q = re.search(r"^- Question: (.*)", t, re.M)
         age = (time.time() - (d / "log.md").stat().st_mtime) / 3600
         rs = runs(d)
-        live = [r for r, x in rs.items() if x.get("status") in (None, "running", "launched") and hours_used(x) is None]
+        live = [r for r, x in rs.items() if run_state(x)[0] == "live"]
         cs = [f"{c.name} {verdict(c)}" for c in sorted((d / "checks").glob("c*"))] if (d / "checks").is_dir() else []
         cs += [f"{v.name} {'answered' if (v / 'answered.md').is_file() else 'to answer' if (v / 'review.md').is_file() else 'running'}"
                for v in sorted((d / "reviews").glob("v*"))] if (d / "reviews").is_dir() else []
@@ -454,7 +453,7 @@ def brief() -> list:
         if not (d / "log.md").is_file() or d.name in closed:
             continue
         t = (d / "log.md").read_text(errors="replace")
-        live = [r for r, x in runs(d).items() if x.get("status") in (None, "running", "launched") and hours_used(x) is None]
+        live = [r for r, x in runs(d).items() if run_state(x)[0] == "live"]
         todo = [v.name for v in sorted((d / "reviews").glob("v*")) if (v / "review.md").is_file() and not (v / "answered.md").is_file()] \
             if (d / "reviews").is_dir() else []
         inv.append(d.name + (f" 실행 {len(live)}" if live else "") + (f" 답할 리뷰 {len(todo)}" if todo else ""))

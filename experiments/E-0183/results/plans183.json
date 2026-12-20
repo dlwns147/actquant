@@ -1,0 +1,277 @@
+{
+ "T": 6997856,
+ "plans": {
+  "HX1017": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt",
+   "sha256": "2bfaa41a07a2128ed73962f20735ec9d87107b3ca05a74e97d8ca1905c0e3fc5",
+   "by": 6997856,
+   "hist": {
+    "2": 421,
+    "3": 163,
+    "4": 98,
+    "6": 68,
+    "8": 18
+   },
+   "diff_HX1017": 0,
+   "diff_B2T": 358,
+   "diff_DB7_E0177": 229
+  },
+  "B2old": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/B2old.pt",
+   "sha256": "96960de941eb6e5154ab7f1e34cc26e01d8f59496d4d70f0c3106287a0b195d3",
+   "by": 6998368,
+   "hist": {
+    "2": 539,
+    "3": 87,
+    "4": 35,
+    "6": 52,
+    "8": 55
+   },
+   "diff_HX1017": 359,
+   "diff_B2T": 3,
+   "diff_DB7_E0177": 316
+  },
+  "B2T": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/B2T.pt",
+   "sha256": "bee6f3275c5cfa450dd01a4e43c258b1dac2153bb624bc2d66a577b2cbea48a6",
+   "by": 6997856,
+   "hist": {
+    "2": 541,
+    "3": 84,
+    "4": 36,
+    "6": 52,
+    "8": 55
+   },
+   "diff_HX1017": 358,
+   "diff_B2T": 0,
+   "diff_DB7_E0177": 315
+  },
+  "B2cT": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/B2cT.pt",
+   "sha256": "7a551e337ee1a801b4e2753b16c440be5a3cf6851cef96430b05da5d73c9ee62",
+   "by": 6997856,
+   "hist": {
+    "2": 381,
+    "3": 264,
+    "4": 50,
+    "6": 24,
+    "8": 49
+   },
+   "diff_HX1017": 343,
+   "diff_B2T": 417,
+   "diff_DB7_E0177": 394
+  },
+  "DB7T": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/DB7T.pt",
+   "sha256": "970b887927251caeed25aefee42daf4f2b576b29c9ae62ec656641d82b5c39a4",
+   "by": 6997856,
+   "hist": {
+    "2": 493,
+    "3": 66,
+    "4": 114,
+    "6": 76,
+    "8": 19
+   },
+   "diff_HX1017": 232,
+   "diff_B2T": 316,
+   "diff_DB7_E0177": 3
+  },
+  "C5q": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/C5q.pt",
+   "sha256": "665c4d352524a487f027577fd2316b4a15b84f741d4e7d0e2915d480cbf901b3",
+   "by": 6997856,
+   "hist": {
+    "2": 357,
+    "3": 245,
+    "4": 96,
+    "6": 47,
+    "8": 23
+   },
+   "diff_HX1017": 333,
+   "diff_B2T": 383,
+   "diff_DB7_E0177": 370
+  },
+  "C5n": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/C5n.pt",
+   "sha256": "dc3b739da91fe26ee36d4a563a2021b6dfc0094857d38e1992dce5a10fd996e8",
+   "by": 6997856,
+   "hist": {
+    "2": 405,
+    "3": 189,
+    "4": 96,
+    "6": 52,
+    "8": 26
+   },
+   "diff_HX1017": 344,
+   "diff_B2T": 386,
+   "diff_DB7_E0177": 370
+  },
+  "H0_5": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/H0_5.pt",
+   "sha256": "d0831ab403977c14ba97b430b0d031f525c115b95b94eadf5ccf3fff496af329",
+   "by": 6997856,
+   "hist": {
+    "2": 541,
+    "3": 72,
+    "4": 43,
+    "6": 68,
+    "8": 44
+   },
+   "diff_HX1017": 251,
+   "diff_B2T": 173,
+   "diff_DB7_E0177": 283,
+   "restore_delta_bytes": 233728,
+   "n_comp_heads": 88,
+   "n_comp_changed": 88,
+   "comp_layers": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    18,
+    19
+   ]
+  },
+  "H6_11": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/H6_11.pt",
+   "sha256": "f418beecdaa773b9a31c63cdb2da0f0966cc99bd00f01ee74e16ac6c5d7032cc",
+   "by": 6997856,
+   "hist": {
+    "2": 493,
+    "3": 130,
+    "4": 51,
+    "6": 42,
+    "8": 52
+   },
+   "diff_HX1017": 228,
+   "diff_B2T": 226,
+   "diff_DB7_E0177": 271,
+   "restore_delta_bytes": -235520,
+   "n_comp_heads": 92,
+   "n_comp_changed": 92,
+   "comp_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    12,
+    13,
+    15,
+    16,
+    19,
+    23
+   ]
+  },
+  "H12_17": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/H12_17.pt",
+   "sha256": "fc65425df46588d7917ce02c8c45a8bbf5a655b918f50c8a496ce09cbc177bb8",
+   "by": 6997856,
+   "hist": {
+    "2": 493,
+    "3": 116,
+    "4": 61,
+    "6": 57,
+    "8": 41
+   },
+   "diff_HX1017": 265,
+   "diff_B2T": 125,
+   "diff_DB7_E0177": 318,
+   "restore_delta_bytes": -64768,
+   "n_comp_heads": 30,
+   "n_comp_changed": 30,
+   "comp_layers": [
+    0,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    23
+   ]
+  },
+  "H18_23": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/H18_23.pt",
+   "sha256": "2b7e32155acd5f09bee031da060bbae637a2191dd7b65c06f4efcac2feffbcff",
+   "by": 6997856,
+   "hist": {
+    "2": 509,
+    "3": 120,
+    "4": 35,
+    "6": 54,
+    "8": 50
+   },
+   "diff_HX1017": 311,
+   "diff_B2T": 73,
+   "diff_DB7_E0177": 296,
+   "restore_delta_bytes": 66560,
+   "n_comp_heads": 29,
+   "n_comp_changed": 29,
+   "comp_layers": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    16
+   ]
+  },
+  "CTRL": {
+   "file": "/SSD/actquant_rloop/E-0183/plans/CTRL.pt",
+   "sha256": "401d8d2b03af3071ce43fc61d26a8f6916a843a07cc464c22587b2dec7004659",
+   "by": 6997856,
+   "hist": {
+    "2": 525,
+    "3": 110,
+    "4": 33,
+    "6": 38,
+    "8": 62
+   },
+   "diff_HX1017": 336,
+   "diff_B2T": 182,
+   "diff_DB7_E0177": 312,
+   "shave_bytes": 233728,
+   "add_bytes": 235520,
+   "net_fix": -1792,
+   "n_changed_vs_B2T": 182
+  }
+ },
+ "block_stats": {
+  "0_5": {
+   "heads_narrowed_by_B2T": 66,
+   "bits_removed": 171,
+   "bytes_B2T_minus_HX": -233728
+  },
+  "6_11": {
+   "heads_narrowed_by_B2T": 44,
+   "bits_removed": 88,
+   "bytes_B2T_minus_HX": 235520
+  },
+  "12_17": {
+   "heads_narrowed_by_B2T": 62,
+   "bits_removed": 91,
+   "bytes_B2T_minus_HX": 64768
+  },
+  "18_23": {
+   "heads_narrowed_by_B2T": 44,
+   "bits_removed": 49,
+   "bytes_B2T_minus_HX": -66560
+  }
+ },
+ "template_w_equal": true,
+ "ties": {},
+ "B1_eq_B2c_old": false,
+ "B2cT_vs_B2c_old": 3
+}

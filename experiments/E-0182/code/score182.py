@@ -4,6 +4,7 @@ Item-paired bootstrap (4000 resamples, seed 182) of arm - reference differences;
 import sys, json, re, itertools, hashlib
 import numpy as np
 OUT, FC, TAGS, ARMS = sys.argv[1], sys.argv[2], sys.argv[3].split(','), sys.argv[4].split(',')
+FC2 = sys.argv[5] if len(sys.argv) > 5 else None
 R = '/SSD/actquant_rloop/E-0182/truth'; fc = json.load(open(FC)); NB = 4000
 def objs(txt):
     out = []; dec = json.JSONDecoder(); i = 0
@@ -53,7 +54,12 @@ if all(x in ARMS for x in ('A', 'B', 'AB')):
         out[k] = dict(dAB=float(d('AB').mean()), dA=float(d('A').mean()), dB=float(d('B').mean()), dAB_minus_sum=float(add.mean()), lo=float(lo), hi=float(hi), nonadditive=bool(lo > 0 or hi < 0))
     res['additivity'] = out
 # cost scoring: pairs (incl. HX) ; outcome exit uses exit_all, structure uses structure
-costs = fc['costs']; dc = lambda c, a: fc['plans'][a]['delta_cost'][c]
+costs = list(fc['costs']); DC = {c: {a: fc['plans'][a]['delta_cost'][c] for a in fc['plans']} for c in costs}
+if FC2:
+    f2 = json.load(open(FC2))
+    for c in ('C5q', 'flatq'): DC[c] = {a: f2['F2_cost']['delta_cost'][a][c] for a in f2['F2_cost']['delta_cost']}; costs.append(c)
+    DC['F3struct'] = {a: -v['delta_vs_HX1017'] for a, v in f2['F3_structure']['per_plan'].items()}; costs.append('F3struct')
+dc = lambda c, a: DC[c].get(a, 0.0) if a != 'HX1017' else 0.0
 score = {}
 for oc, key in (('exit', 'exit_all'), ('structure', 'structure')):
     score[oc] = {}
@@ -70,10 +76,10 @@ for oc, key in (('exit', 'exit_all'), ('structure', 'structure')):
 res['cost_scores'] = score
 # conflict rule: qualifies iff, for BOTH outcomes, correct >= max over rivals (same resolved set) and not reversed on AB; no resolved pairs -> cannot qualify
 qual = {}
-for c in costs:
+for c in [x for x in costs if x != 'F3struct']:
     q = True; why = []
     for oc in ('exit', 'structure'):
-        s = score[oc]; best = max(s[x]['correct'] for x in costs if x != c); tot = s[c]['resolved_pairs']
+        s = score[oc]; best = max(s[x]['correct'] for x in costs if x not in (c, 'F3struct')); tot = s[c]['resolved_pairs']
         if tot == 0: q = False; why.append(f'{oc}: no resolved pairs'); continue
         if s[c]['correct'] < best: q = False; why.append(f'{oc}: {s[c]["correct"]}/{tot} < best rival {best}')
         cb = s[c]['combined_arm']

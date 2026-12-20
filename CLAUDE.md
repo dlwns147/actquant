@@ -82,5 +82,5 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   allocation rules.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
 <!-- project:kit -->
-- Kit: 312a952
+- Kit: 240ab3e
 <!-- /project:kit -->

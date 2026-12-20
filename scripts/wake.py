@@ -10,6 +10,7 @@ Projects register themselves: the user-level hook (hooks/kit-hook.sh) appends "<
   - no live watch.py or issue.py wait runs in its root (the session's own wake still works);
   - its newest session transcript (~/.claude/projects/<folder>/*.jsonl) is older than --idle-min (nobody works);
   - no wake turn of it still runs; kit.json does not say "wake": false.
+A lab project (kit.json "mode": "lab") is never woken here: its session's watcher (hooks/status-hook.py) does that.
 It then starts `claude -p --continue <PROMPT>` in the session folder (detached, log in ~/.cache/rloop/wake/), so the
 turn has the PI's context. The turn runs the full hourly.py, acts on it and ends; the next tick comes from cron.
 
@@ -121,6 +122,10 @@ def claude() -> str:
 def state(root, cwd, ps, idle):
     if not enabled(root):
         return "off (kit.json wake: false)"
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lab
+    if lab.mode(root) == "lab":       # lab: the session's own watcher (hooks/status-hook.py) wakes it on news; a headless
+        return "lab (no cron turn)"   # cron turn ran the PI's regular check without its permissions (qtopics 12-21 06:01)
     if watching(root, ps):
         return "watched"
     if running(root):

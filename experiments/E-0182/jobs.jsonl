@@ -8,3 +8,15 @@
 {"run_id": "E-0182-ledger", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "ledger182.sh rc 0 x7", "at": "2026-12-21T04:31:29+09:00"}
 {"run_id": "E-0182-truth-a", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "truth182.sh 1 a items_a.json HX1017 A B C D AB (200 items: 160 DeepScaleR + 40 struct; quad DM1, seed 182001, cap 16384)", "at": "2026-12-21T04:32:16+09:00"}
 {"run_id": "E-0182-truth-a", "event": "eta", "eta": "2026-12-21T06:15"}
+{"run_id": "E-0182-f3-g6", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 6, "cmd": "f3run182.sh 6 HX1017 A B C (teacher-forced struct prefixes, quad)", "at": "2026-12-21T06:07:24+09:00"}
+{"run_id": "E-0182-f3-g6", "event": "eta", "eta": "2026-12-21T06:50"}
+{"run_id": "E-0182-f3-g7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "f3run182.sh 7 D AB S1 S2", "at": "2026-12-21T06:07:24+09:00"}
+{"run_id": "E-0182-f3-g7", "event": "eta", "eta": "2026-12-21T06:50"}
+{"run_id": "E-0182-ledger-S1S2", "event": "done", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "ledger170 DM1 S1,S2 = 6997760 each", "at": "2026-12-21T06:09:38+09:00"}
+{"run_id": "E-0182-f3-g6", "event": "done", "where": "gs15 aqrl_main", "gpu": 6, "cmd": "rc 0 x4", "at": "2026-12-21T06:38:25+09:00"}
+{"run_id": "E-0182-f3-g7", "event": "done", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "rc 0 x4", "at": "2026-12-21T06:38:25+09:00"}
+{"run_id": "E-0182-truth-a", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "TRUTH-DONE (HX1017,A,B,C,D,AB, 200 items each)", "at": "2026-12-21T06:38:39+09:00"}
+{"run_id": "E-0182-esc-g1", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "truth182.sh 1 b items_b.json HX1017 S1 (escalation +200 fresh items, quad, seed 182001)", "at": "2026-12-21T06:39:21+09:00"}
+{"run_id": "E-0182-esc-g1", "event": "eta", "eta": "2026-12-21T08:30"}
+{"run_id": "E-0182-esc-g6", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 6, "cmd": "truth182.sh 6 b items_b.json S2 C", "at": "2026-12-21T06:39:21+09:00"}
+{"run_id": "E-0182-esc-g6", "event": "eta", "eta": "2026-12-21T08:30"}

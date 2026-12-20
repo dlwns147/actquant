@@ -225,6 +225,7 @@ def new_only(maint: bool = False) -> int:
         lines.append(f"CLEANUP NOT RUN: {cl} deletes without scripts/unused.py")
     else:
         lines.append("NO CLEANUP SCRIPT: write process/site_cleanup.sh from the template's templates/site_cleanup.example.sh")
+    part("run ends (watch.py --reconcile: the one writer of end rows)", [py, str(HERE / "watch.py"), "--reconcile"], 120)
     out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
     lines += [ln for ln in out.splitlines() if NEEDS_ACT.search(ln)]
     gpu = gpu_line(out)
@@ -242,7 +243,8 @@ def new_only(maint: bool = False) -> int:
     lines = now_ + lines + [ln for ln in out.splitlines() if ln.startswith("REVIEW ") and not ln.startswith("REVIEW NOW")]
     out = part("inbox", [py, str(HERE / "issue.py"), "list"], 60) if not __import__("os").environ.get("KIT_NO_INBOX") else ""
     lines += [f"INBOX {ln}" for ln in out.splitlines() if ln.strip()]
-    lines += [ln for ln in consult().splitlines() if ln.startswith("PI ALONE")]
+    if lab.mode() != "lab":                                          # the PI process's own audit; lab has no plan steps
+        lines += [ln for ln in consult().splitlines() if ln.startswith("PI ALONE")]
     if maint:
         return maintain(lines, gpu)
     news = unseen(lines, 12)
@@ -315,11 +317,13 @@ def maintain(lines: list, gpu: str = "") -> int:
                     lines.append(f"REVIEW INPUT {i['id']}: {str(i.get('title', ''))[:150]} (python3 scripts/issue.py show {i['id']}; advisory, the next review checks it)")
         except (OSError, ValueError, subprocess.TimeoutExpired):
             out.append("review inputs not read (inbox unreachable)")
-    lab = '"lab"' in re.sub(r"\s", "", Path("kit.json").read_text(errors="replace")) if Path("kit.json").is_file() else False
+    sys.path.insert(0, str(HERE))
+    import lab as _lab
+    lab = _lab.mode() == "lab"
     act, seen, done = [], set(), []
     for ln in lines:            # what needs an act, once each, reviews first (12-21: the Resume cut the news at 1200 chars; three equal
-        if ln in seen or (ln.startswith("TIDY:") and ln.rstrip().endswith(("dtidy", "mtidy"))) or (lab and ln.startswith("PI ALONE")):
-            continue            # TIDY lines and closed INBOX rows pushed the review inputs past it; PI ALONE is the PI process, not lab)
+        if ln in seen or (ln.startswith("TIDY:") and ln.rstrip().endswith(("dtidy", "mtidy"))):
+            continue            # TIDY lines and closed INBOX rows pushed the review inputs past it
         seen.add(ln)
         if re.match(r"INBOX \S+ \[[^]]*fixed\]", ln):
             done.append(ln.split()[1])

@@ -1,0 +1,1344 @@
+{
+ "by": {
+  "HX1017": 6997856,
+  "d7q": 6998368,
+  "DB7_E0177": 6998368,
+  "B1": 6998368,
+  "B1c": 6998368,
+  "B2": 6998368,
+  "B2c": 6998368
+ },
+ "hist": {
+  "HX1017": {
+   "2": 421,
+   "3": 163,
+   "4": 98,
+   "6": 68,
+   "8": 18
+  },
+  "d7q": {
+   "2": 491,
+   "3": 69,
+   "4": 113,
+   "6": 76,
+   "8": 19
+  },
+  "DB7_E0177": {
+   "2": 491,
+   "3": 69,
+   "4": 113,
+   "6": 76,
+   "8": 19
+  },
+  "B1": {
+   "2": 379,
+   "3": 265,
+   "4": 51,
+   "6": 25,
+   "8": 48
+  },
+  "B1c": {
+   "2": 379,
+   "3": 267,
+   "4": 49,
+   "6": 24,
+   "8": 49
+  },
+  "B2": {
+   "2": 539,
+   "3": 87,
+   "4": 35,
+   "6": 52,
+   "8": 55
+  },
+  "B2c": {
+   "2": 379,
+   "3": 267,
+   "4": 49,
+   "6": 24,
+   "8": 49
+  }
+ },
+ "DB7_same_file_as_E0172": true,
+ "ndiff_B2_HX1017": 359,
+ "ndiff_B2_d7q": 316,
+ "ndiff_HX1017_d7q": 229,
+ "ndiff_B1_B2c": 25,
+ "ndiff_B1_B1c": 25,
+ "ndiff_B1c_B2c": 0,
+ "B1_equals_B2c": false,
+ "layers": [
+  {
+   "layer": 0,
+   "HX1017_sumbits": 155,
+   "HX1017_bytes": 340736,
+   "HX1017_hist": [
+    9,
+    1,
+    4,
+    13,
+    5
+   ],
+   "B2_sumbits": 147,
+   "B2_bytes": 325888,
+   "B2_hist": [
+    11,
+    3,
+    2,
+    10,
+    6
+   ],
+   "d7q_sumbits": 150,
+   "d7q_bytes": 332032,
+   "d7q_hist": [
+    11,
+    0,
+    3,
+    14,
+    4
+   ],
+   "B1_sumbits": 77,
+   "B1_bytes": 188672,
+   "B1_hist": [
+    19,
+    13,
+    0,
+    0,
+    0
+   ],
+   "B2c_sumbits": 76,
+   "B2c_bytes": 187392,
+   "B2c_hist": [
+    20,
+    12,
+    0,
+    0,
+    0
+   ],
+   "n_diff_B2_HX": 15,
+   "n_diff_B2_d7q": 9,
+   "n_diff_HX_d7q": 9,
+   "bytes_B2_minus_HX": -14848,
+   "bytes_d7q_minus_HX": -8704
+  },
+  {
+   "layer": 1,
+   "HX1017_sumbits": 108,
+   "HX1017_bytes": 252160,
+   "HX1017_hist": [
+    19,
+    2,
+    4,
+    4,
+    3
+   ],
+   "B2_sumbits": 141,
+   "B2_bytes": 318208,
+   "B2_hist": [
+    17,
+    1,
+    1,
+    2,
+    11
+   ],
+   "d7q_sumbits": 105,
+   "d7q_bytes": 246016,
+   "d7q_hist": [
+    19,
+    3,
+    2,
+    7,
+    1
+   ],
+   "B1_sumbits": 66,
+   "B1_bytes": 174592,
+   "B1_hist": [
+    30,
+    2,
+    0,
+    0,
+    0
+   ],
+   "B2c_sumbits": 66,
+   "B2c_bytes": 174592,
+   "B2c_hist": [
+    30,
+    2,
+    0,
+    0,
+    0
+   ],
+   "n_diff_B2_HX": 12,
+   "n_diff_B2_d7q": 14,
+   "n_diff_HX_d7q": 4,
+   "bytes_B2_minus_HX": 66048,
+   "bytes_d7q_minus_HX": -6144
+  },
+  {
+   "layer": 2,
+   "HX1017_sumbits": 105,
+   "HX1017_bytes": 247552,
+   "HX1017_hist": [
+    21,
+    1,
+    2,
+    6,
+    2
+   ],
+   "B2_sumbits": 68,
+   "B2_bytes": 177152,
+   "B2_hist": [
+    28,
+    4,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 104,
+   "d7q_bytes": 244736,
+   "d7q_hist": [
+    20,
+    2,
+    4,
+    3,
+    3
+   ],
+   "B1_sumbits": 64,
+   "B1_bytes": 172032,
+   "B1_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "B2c_sumbits": 64,
+   "B2c_bytes": 172032,
+   "B2c_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n_diff_B2_HX": 11,
+   "n_diff_B2_d7q": 12,
+   "n_diff_HX_d7q": 10,
+   "bytes_B2_minus_HX": -70400,
+   "bytes_d7q_minus_HX": -2816
+  },
+  {
+   "layer": 3,
+   "HX1017_sumbits": 110,
+   "HX1017_bytes": 256256,
+   "HX1017_hist": [
+    19,
+    2,
+    4,
+    3,
+    4
+   ],
+   "B2_sumbits": 65,
+   "B2_bytes": 173312,
+   "B2_hist": [
+    31,
+    1,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 103,
+   "d7q_bytes": 243456,
+   "d7q_hist": [
+    21,
+    1,
+    3,
+    5,
+    2
+   ],
+   "B1_sumbits": 70,
+   "B1_bytes": 179712,
+   "B1_hist": [
+    26,
+    6,
+    0,
+    0,
+    0
+   ],
+   "B2c_sumbits": 70,
+   "B2c_bytes": 179712,
+   "B2c_hist": [
+    26,
+    6,
+    0,
+    0,
+    0
+   ],
+   "n_diff_B2_HX": 13,
+   "n_diff_B2_d7q": 11,
+   "n_diff_HX_d7q": 6,
+   "bytes_B2_minus_HX": -82944,
+   "bytes_d7q_minus_HX": -12800
+  },
+  {
+   "layer": 4,
+   "HX1017_sumbits": 116,
+   "HX1017_bytes": 264704,
+   "HX1017_hist": [
+    14,
+    4,
+    6,
+    6,
+    2
+   ],
+   "B2_sumbits": 75,
+   "B2_bytes": 186880,
+   "B2_hist": [
+    22,
+    9,
+    1,
+    0,
+    0
+   ],
+   "d7q_sumbits": 115,
+   "d7q_bytes": 266496,
+   "d7q_hist": [
+    19,
+    1,
+    2,
+    7,
+    3
+   ],
+   "B1_sumbits": 73,
+   "B1_bytes": 183552,
+   "B1_hist": [
+    23,
+    9,
+    0,
+    0,
+    0
+   ],
+   "B2c_sumbits": 74,
+   "B2c_bytes": 184832,
+   "B2c_hist": [
+    22,
+    10,
+    0,
+    0,
+    0
+   ],
+   "n_diff_B2_HX": 18,
+   "n_diff_B2_d7q": 14,
+   "n_diff_HX_d7q": 12,
+   "bytes_B2_minus_HX": -77824,
+   "bytes_d7q_minus_HX": 1792
+  },
+  {
+   "layer": 5,
+   "HX1017_sumbits": 114,
+   "HX1017_bytes": 260608,
+   "HX1017_hist": [
+    14,
+    4,
+    5,
+    9,
+    0
+   ],
+   "B2_sumbits": 87,
+   "B2_bytes": 206080,
+   "B2_hist": [
+    15,
+    13,
+    3,
+    1,
+    0
+   ],
+   "d7q_sumbits": 104,
+   "d7q_bytes": 243968,
+   "d7q_hist": [
+    19,
+    2,
+    4,
+    6,
+    1
+   ],
+   "B1_sumbits": 76,
+   "B1_bytes": 188928,
+   "B1_hist": [
+    22,
+    8,
+    2,
+    0,
+    0
+   ],
+   "B2c_sumbits": 77,
+   "B2c_bytes": 190208,
+   "B2c_hist": [
+    21,
+    9,
+    2,
+    0,
+    0
+   ],
+   "n_diff_B2_HX": 16,
+   "n_diff_B2_d7q": 14,
+   "n_diff_HX_d7q": 14,
+   "bytes_B2_minus_HX": -54528,
+   "bytes_d7q_minus_HX": -16640
+  },
+  {
+   "layer": 6,
+   "HX1017_sumbits": 107,
+   "HX1017_bytes": 247040,
+   "HX1017_hist": [
+    15,
+    3,
+    8,
+    6,
+    0
+   ],
+   "B2_sumbits": 166,
+   "B2_bytes": 362496,
+   "B2_hist": [
+    8,
+    2,
+    6,
+    4,
+    12
+   ],
+   "d7q_sumbits": 112,
+   "d7q_bytes": 258816,
+   "d7q_hist": [
+    17,
+    2,
+    4,
+    8,
+    1
+   ],
+   "B1_sumbits": 80,
+   "B1_bytes": 193280,
+   "B1_hist": [
+    17,
+    14,
+    1,
+    0,
+    0
+   ],
+   "B2c_sumbits": 81,
+   "B2c_bytes": 194560,
+   "B2c_hist": [
+    16,
+    15,
+    1,
+    0,
+    0
+   ],
+   "n_diff_B2_HX": 24,
+   "n_diff_B2_d7q": 21,
+   "n_diff_HX_d7q": 13,
+   "bytes_B2_minus_HX": 115456,
+   "bytes_d7q_minus_HX": 11776
+  },
+  {
+   "layer": 7,
+   "HX1017_sumbits": 103,
+   "HX1017_bytes": 236544,
+   "HX1017_hist": [
+    12,
+    9,
+    7,
+    4,
+    0
+   ],
+   "B2_sumbits": 118,
+   "B2_bytes": 260352,
+   "B2_hist": [
+    3,
+    18,
+    5,
+    5,
+    1
+   ],
+   "d7q_sumbits": 112,
+   "d7q_bytes": 257280,
+   "d7q_hist": [
+    15,
+    2,
+    7,
+    8,
+    0
+   ],
+   "B1_sumbits": 92,
+   "B1_bytes": 212480,
+   "B1_hist": [
+    10,
+    20,
+    0,
+    2,
+    0
+   ],
+   "B2c_sumbits": 90,
+   "B2c_bytes": 208384,
+   "B2c_hist": [
+    10,
+    20,
+    1,
+    1,
+    0
+   ],
+   "n_diff_B2_HX": 21,
+   "n_diff_B2_d7q": 25,
+   "n_diff_HX_d7q": 10,
+   "bytes_B2_minus_HX": 23808,
+   "bytes_d7q_minus_HX": 20736
+  },
+  {
+   "layer": 8,
+   "HX1017_sumbits": 106,
+   "HX1017_bytes": 244224,
+   "HX1017_hist": [
+    14,
+    6,
+    7,
+    4,
+    1
+   ],
+   "B2_sumbits": 64,
+   "B2_bytes": 172032,
+   "B2_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 108,
+   "d7q_bytes": 249088,
+   "d7q_hist": [
+    15,
+    4,
+    8,
+    3,
+    2
+   ],
+   "B1_sumbits": 96,
+   "B1_bytes": 219904,
+   "B1_hist": [
+    9,
+    20,
+    1,
+    1,
+    1
+   ],
+   "B2c_sumbits": 96,
+   "B2c_bytes": 219904,
+   "B2c_hist": [
+    9,
+    20,
+    1,
+    1,
+    1
+   ],
+   "n_diff_B2_HX": 18,
+   "n_diff_B2_d7q": 17,
+   "n_diff_HX_d7q": 5,
+   "bytes_B2_minus_HX": -72192,
+   "bytes_d7q_minus_HX": 4864
+  },
+  {
+   "layer": 9,
+   "HX1017_sumbits": 86,
+   "HX1017_bytes": 202496,
+   "HX1017_hist": [
+    13,
+    16,
+    3,
+    0,
+    0
+   ],
+   "B2_sumbits": 120,
+   "B2_bytes": 267520,
+   "B2_hist": [
+    7,
+    8,
+    11,
+    5,
+    1
+   ],
+   "d7q_sumbits": 104,
+   "d7q_bytes": 239360,
+   "d7q_hist": [
+    13,
+    4,
+    12,
+    3,
+    0
+   ],
+   "B1_sumbits": 88,
+   "B1_bytes": 205824,
+   "B1_hist": [
+    12,
+    18,
+    1,
+    1,
+    0
+   ],
+   "B2c_sumbits": 87,
+   "B2c_bytes": 204544,
+   "B2c_hist": [
+    13,
+    17,
+    1,
+    1,
+    0
+   ],
+   "n_diff_B2_HX": 22,
+   "n_diff_B2_d7q": 20,
+   "n_diff_HX_d7q": 14,
+   "bytes_B2_minus_HX": 65024,
+   "bytes_d7q_minus_HX": 36864
+  },
+  {
+   "layer": 10,
+   "HX1017_sumbits": 90,
+   "HX1017_bytes": 213760,
+   "HX1017_hist": [
+    17,
+    10,
+    2,
+    3,
+    0
+   ],
+   "B2_sumbits": 178,
+   "B2_bytes": 381696,
+   "B2_hist": [
+    1,
+    6,
+    3,
+    15,
+    7
+   ],
+   "d7q_sumbits": 87,
+   "d7q_bytes": 212224,
+   "d7q_hist": [
+    23,
+    1,
+    6,
+    1,
+    1
+   ],
+   "B1_sumbits": 98,
+   "B1_bytes": 225536,
+   "B1_hist": [
+    11,
+    16,
+    2,
+    2,
+    1
+   ],
+   "B2c_sumbits": 97,
+   "B2c_bytes": 223488,
+   "B2c_hist": [
+    11,
+    17,
+    1,
+    2,
+    1
+   ],
+   "n_diff_B2_HX": 31,
+   "n_diff_B2_d7q": 30,
+   "n_diff_HX_d7q": 12,
+   "bytes_B2_minus_HX": 167936,
+   "bytes_d7q_minus_HX": -1536
+  },
+  {
+   "layer": 11,
+   "HX1017_sumbits": 102,
+   "HX1017_bytes": 235264,
+   "HX1017_hist": [
+    13,
+    8,
+    8,
+    2,
+    1
+   ],
+   "B2_sumbits": 64,
+   "B2_bytes": 172032,
+   "B2_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 95,
+   "d7q_bytes": 225536,
+   "d7q_hist": [
+    19,
+    5,
+    4,
+    3,
+    1
+   ],
+   "B1_sumbits": 92,
+   "B1_bytes": 214016,
+   "B1_hist": [
+    12,
+    16,
+    2,
+    2,
+    0
+   ],
+   "B2c_sumbits": 92,
+   "B2c_bytes": 214016,
+   "B2c_hist": [
+    12,
+    16,
+    2,
+    2,
+    0
+   ],
+   "n_diff_B2_HX": 19,
+   "n_diff_B2_d7q": 13,
+   "n_diff_HX_d7q": 16,
+   "bytes_B2_minus_HX": -63232,
+   "bytes_d7q_minus_HX": -9728
+  },
+  {
+   "layer": 12,
+   "HX1017_sumbits": 110,
+   "HX1017_bytes": 247808,
+   "HX1017_hist": [
+    8,
+    12,
+    7,
+    5,
+    0
+   ],
+   "B2_sumbits": 212,
+   "B2_bytes": 452096,
+   "B2_hist": [
+    2,
+    0,
+    3,
+    10,
+    17
+   ],
+   "d7q_sumbits": 97,
+   "d7q_bytes": 229632,
+   "d7q_hist": [
+    19,
+    3,
+    5,
+    5,
+    0
+   ],
+   "B1_sumbits": 103,
+   "B1_bytes": 231936,
+   "B1_hist": [
+    6,
+    17,
+    7,
+    2,
+    0
+   ],
+   "B2c_sumbits": 100,
+   "B2c_bytes": 225792,
+   "B2c_hist": [
+    6,
+    18,
+    7,
+    1,
+    0
+   ],
+   "n_diff_B2_HX": 30,
+   "n_diff_B2_d7q": 30,
+   "n_diff_HX_d7q": 18,
+   "bytes_B2_minus_HX": 204288,
+   "bytes_d7q_minus_HX": -18176
+  },
+  {
+   "layer": 13,
+   "HX1017_sumbits": 98,
+   "HX1017_bytes": 226304,
+   "HX1017_hist": [
+    12,
+    8,
+    11,
+    1,
+    0
+   ],
+   "B2_sumbits": 65,
+   "B2_bytes": 173312,
+   "B2_hist": [
+    31,
+    1,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 84,
+   "d7q_bytes": 203776,
+   "d7q_hist": [
+    20,
+    6,
+    5,
+    1,
+    0
+   ],
+   "B1_sumbits": 104,
+   "B1_bytes": 233984,
+   "B1_hist": [
+    6,
+    16,
+    8,
+    2,
+    0
+   ],
+   "B2c_sumbits": 102,
+   "B2c_bytes": 230656,
+   "B2c_hist": [
+    7,
+    16,
+    7,
+    2,
+    0
+   ],
+   "n_diff_B2_HX": 19,
+   "n_diff_B2_d7q": 12,
+   "n_diff_HX_d7q": 15,
+   "bytes_B2_minus_HX": -52992,
+   "bytes_d7q_minus_HX": -22528
+  },
+  {
+   "layer": 14,
+   "HX1017_sumbits": 96,
+   "HX1017_bytes": 220672,
+   "HX1017_hist": [
+    10,
+    14,
+    7,
+    1,
+    0
+   ],
+   "B2_sumbits": 64,
+   "B2_bytes": 172032,
+   "B2_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 83,
+   "d7q_bytes": 203264,
+   "d7q_hist": [
+    22,
+    3,
+    6,
+    1,
+    0
+   ],
+   "B1_sumbits": 108,
+   "B1_bytes": 243712,
+   "B1_hist": [
+    8,
+    10,
+    12,
+    1,
+    1
+   ],
+   "B2c_sumbits": 108,
+   "B2c_bytes": 243712,
+   "B2c_hist": [
+    8,
+    10,
+    12,
+    1,
+    1
+   ],
+   "n_diff_B2_HX": 22,
+   "n_diff_B2_d7q": 10,
+   "n_diff_HX_d7q": 15,
+   "bytes_B2_minus_HX": -48640,
+   "bytes_d7q_minus_HX": -17408
+  },
+  {
+   "layer": 15,
+   "HX1017_sumbits": 88,
+   "HX1017_bytes": 208896,
+   "HX1017_hist": [
+    16,
+    10,
+    5,
+    1,
+    0
+   ],
+   "B2_sumbits": 77,
+   "B2_bytes": 188672,
+   "B2_hist": [
+    19,
+    13,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 88,
+   "d7q_bytes": 211200,
+   "d7q_hist": [
+    19,
+    4,
+    8,
+    1,
+    0
+   ],
+   "B1_sumbits": 113,
+   "B1_bytes": 253952,
+   "B1_hist": [
+    8,
+    13,
+    6,
+    3,
+    2
+   ],
+   "B2c_sumbits": 114,
+   "B2c_bytes": 256768,
+   "B2c_hist": [
+    9,
+    12,
+    5,
+    4,
+    2
+   ],
+   "n_diff_B2_HX": 8,
+   "n_diff_B2_d7q": 11,
+   "n_diff_HX_d7q": 11,
+   "bytes_B2_minus_HX": -20224,
+   "bytes_d7q_minus_HX": 2304
+  },
+  {
+   "layer": 16,
+   "HX1017_sumbits": 72,
+   "HX1017_bytes": 183808,
+   "HX1017_hist": [
+    26,
+    4,
+    2,
+    0,
+    0
+   ],
+   "B2_sumbits": 69,
+   "B2_bytes": 178432,
+   "B2_hist": [
+    27,
+    5,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 78,
+   "d7q_bytes": 193792,
+   "d7q_hist": [
+    23,
+    4,
+    5,
+    0,
+    0
+   ],
+   "B1_sumbits": 100,
+   "B1_bytes": 233472,
+   "B1_hist": [
+    16,
+    10,
+    1,
+    3,
+    2
+   ],
+   "B2c_sumbits": 101,
+   "B2c_bytes": 235520,
+   "B2c_hist": [
+    16,
+    9,
+    2,
+    3,
+    2
+   ],
+   "n_diff_B2_HX": 8,
+   "n_diff_B2_d7q": 7,
+   "n_diff_HX_d7q": 5,
+   "bytes_B2_minus_HX": -5376,
+   "bytes_d7q_minus_HX": 9984
+  },
+  {
+   "layer": 17,
+   "HX1017_sumbits": 73,
+   "HX1017_bytes": 184320,
+   "HX1017_hist": [
+    24,
+    7,
+    1,
+    0,
+    0
+   ],
+   "B2_sumbits": 64,
+   "B2_bytes": 172032,
+   "B2_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 67,
+   "d7q_bytes": 176640,
+   "d7q_hist": [
+    30,
+    1,
+    1,
+    0,
+    0
+   ],
+   "B1_sumbits": 87,
+   "B1_bytes": 207616,
+   "B1_hist": [
+    17,
+    13,
+    0,
+    1,
+    1
+   ],
+   "B2c_sumbits": 84,
+   "B2c_bytes": 202240,
+   "B2c_hist": [
+    18,
+    12,
+    1,
+    0,
+    1
+   ],
+   "n_diff_B2_HX": 8,
+   "n_diff_B2_d7q": 2,
+   "n_diff_HX_d7q": 8,
+   "bytes_B2_minus_HX": -12288,
+   "bytes_d7q_minus_HX": -7680
+  },
+  {
+   "layer": 18,
+   "HX1017_sumbits": 74,
+   "HX1017_bytes": 184832,
+   "HX1017_hist": [
+    22,
+    10,
+    0,
+    0,
+    0
+   ],
+   "B2_sumbits": 65,
+   "B2_bytes": 173312,
+   "B2_hist": [
+    31,
+    1,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 75,
+   "d7q_bytes": 189184,
+   "d7q_hist": [
+    25,
+    3,
+    4,
+    0,
+    0
+   ],
+   "B1_sumbits": 99,
+   "B1_bytes": 230656,
+   "B1_hist": [
+    15,
+    13,
+    0,
+    1,
+    3
+   ],
+   "B2c_sumbits": 103,
+   "B2c_bytes": 238080,
+   "B2c_hist": [
+    14,
+    13,
+    0,
+    2,
+    3
+   ],
+   "n_diff_B2_HX": 9,
+   "n_diff_B2_d7q": 7,
+   "n_diff_HX_d7q": 9,
+   "bytes_B2_minus_HX": -11520,
+   "bytes_d7q_minus_HX": 4352
+  },
+  {
+   "layer": 19,
+   "HX1017_sumbits": 70,
+   "HX1017_bytes": 179712,
+   "HX1017_hist": [
+    26,
+    6,
+    0,
+    0,
+    0
+   ],
+   "B2_sumbits": 66,
+   "B2_bytes": 174592,
+   "B2_hist": [
+    30,
+    2,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 72,
+   "d7q_bytes": 183808,
+   "d7q_hist": [
+    26,
+    4,
+    2,
+    0,
+    0
+   ],
+   "B1_sumbits": 91,
+   "B1_bytes": 216576,
+   "B1_hist": [
+    18,
+    9,
+    3,
+    0,
+    2
+   ],
+   "B2c_sumbits": 91,
+   "B2c_bytes": 216576,
+   "B2c_hist": [
+    18,
+    9,
+    3,
+    0,
+    2
+   ],
+   "n_diff_B2_HX": 4,
+   "n_diff_B2_d7q": 5,
+   "n_diff_HX_d7q": 2,
+   "bytes_B2_minus_HX": -5120,
+   "bytes_d7q_minus_HX": 4096
+  },
+  {
+   "layer": 20,
+   "HX1017_sumbits": 70,
+   "HX1017_bytes": 179712,
+   "HX1017_hist": [
+    26,
+    6,
+    0,
+    0,
+    0
+   ],
+   "B2_sumbits": 64,
+   "B2_bytes": 172032,
+   "B2_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 70,
+   "d7q_bytes": 181248,
+   "d7q_hist": [
+    28,
+    2,
+    2,
+    0,
+    0
+   ],
+   "B1_sumbits": 87,
+   "B1_bytes": 209920,
+   "B1_hist": [
+    20,
+    9,
+    1,
+    0,
+    2
+   ],
+   "B2c_sumbits": 86,
+   "B2c_bytes": 207872,
+   "B2c_hist": [
+    20,
+    10,
+    0,
+    0,
+    2
+   ],
+   "n_diff_B2_HX": 6,
+   "n_diff_B2_d7q": 4,
+   "n_diff_HX_d7q": 4,
+   "bytes_B2_minus_HX": -7680,
+   "bytes_d7q_minus_HX": 1536
+  },
+  {
+   "layer": 21,
+   "HX1017_sumbits": 76,
+   "HX1017_bytes": 188928,
+   "HX1017_hist": [
+    22,
+    8,
+    2,
+    0,
+    0
+   ],
+   "B2_sumbits": 64,
+   "B2_bytes": 172032,
+   "B2_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 81,
+   "d7q_bytes": 197632,
+   "d7q_hist": [
+    20,
+    7,
+    5,
+    0,
+    0
+   ],
+   "B1_sumbits": 151,
+   "B1_bytes": 334080,
+   "B1_hist": [
+    11,
+    7,
+    1,
+    0,
+    13
+   ],
+   "B2c_sumbits": 151,
+   "B2c_bytes": 334080,
+   "B2c_hist": [
+    11,
+    7,
+    1,
+    0,
+    13
+   ],
+   "n_diff_B2_HX": 10,
+   "n_diff_B2_d7q": 12,
+   "n_diff_HX_d7q": 5,
+   "bytes_B2_minus_HX": -16896,
+   "bytes_d7q_minus_HX": 8704
+  },
+  {
+   "layer": 22,
+   "HX1017_sumbits": 71,
+   "HX1017_bytes": 181760,
+   "HX1017_hist": [
+    26,
+    5,
+    1,
+    0,
+    0
+   ],
+   "B2_sumbits": 64,
+   "B2_bytes": 172032,
+   "B2_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 74,
+   "d7q_bytes": 187904,
+   "d7q_hist": [
+    26,
+    2,
+    4,
+    0,
+    0
+   ],
+   "B1_sumbits": 119,
+   "B1_bytes": 276224,
+   "B1_hist": [
+    21,
+    1,
+    1,
+    1,
+    8
+   ],
+   "B2c_sumbits": 119,
+   "B2c_bytes": 276224,
+   "B2c_hist": [
+    21,
+    1,
+    1,
+    1,
+    8
+   ],
+   "n_diff_B2_HX": 6,
+   "n_diff_B2_d7q": 6,
+   "n_diff_HX_d7q": 5,
+   "bytes_B2_minus_HX": -9728,
+   "bytes_d7q_minus_HX": 6144
+  },
+  {
+   "layer": 23,
+   "HX1017_sumbits": 75,
+   "HX1017_bytes": 187648,
+   "HX1017_hist": [
+    23,
+    7,
+    2,
+    0,
+    0
+   ],
+   "B2_sumbits": 64,
+   "B2_bytes": 172032,
+   "B2_hist": [
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d7q_sumbits": 81,
+   "d7q_bytes": 199168,
+   "d7q_hist": [
+    22,
+    3,
+    7,
+    0,
+    0
+   ],
+   "B1_sumbits": 157,
+   "B1_bytes": 345600,
+   "B1_hist": [
+    10,
+    5,
+    2,
+    3,
+    12
+   ],
+   "B2c_sumbits": 162,
+   "B2c_bytes": 355072,
+   "B2c_hist": [
+    9,
+    6,
+    1,
+    3,
+    13
+   ],
+   "n_diff_B2_HX": 9,
+   "n_diff_B2_d7q": 10,
+   "n_diff_HX_d7q": 7,
+   "bytes_B2_minus_HX": -15616,
+   "bytes_d7q_minus_HX": 11520
+  }
+ ]
+}

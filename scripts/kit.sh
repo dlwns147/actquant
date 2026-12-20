@@ -13,7 +13,7 @@ HOST_TAG="@$(hostname -s 2>/dev/null || hostname)"   # pids are per machine: lin
 
 # cresult <receipt> <out.md>: exit 1 when a Claude call failed or answered nothing; else write its answer.
 # Reads a --output-format json receipt or a stream-json log (its last "result" event).
-cresult() { python3 - "$1" "$2" <<'PY'
+cresult() { pi_only cresult || return 1; python3 - "$1" "$2" <<'PY'
 import json, sys
 t = open(sys.argv[1], encoding="utf-8", errors="replace").read()
 try:
@@ -35,7 +35,7 @@ PY
 # sfin <claude|agy> <stream> <receipt> <out>: a call streams its output to <stream> as it is made (user 12-20: a Carbon answer
 # cut at its time limit was lost whole, the quota spent). The last result event becomes <receipt>, as a json receipt was; a call
 # with no full answer leaves what it wrote as <out>.partial (first line says so; never read as an answer). The stream goes after a full answer.
-sfin() { python3 - "$@" <<'PY'
+sfin() { pi_only sfin || return 1; python3 - "$@" <<'PY'
 import json, os, sys
 kind, st, rc, out = sys.argv[1:5]
 res, buf, last = None, "", ""
@@ -106,6 +106,12 @@ NOBG="${NOBG:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../hooks" 2>/dev/null && pwd)
 slot() { python3 "$SLOTS" wait ${1:+--touch "$1"}; }
 LOW="nice -n 10 ionice -c2 -n7"
 
+# lab_on: the project is in lab mode (scripts/lab.py mode, the kit's one test of it). pi_only <name>: the PI process's own
+# machinery (plans, gap search and gates, idea cycles, executors, readings, novelty) refuses to run in lab mode, where
+# the researcher owns the investigation (LAB.md: lab.py ideas / run / check / review); one switch, no per-line filters.
+lab_on() { [ "$(python3 "$_KD/lab.py" mode 2>/dev/null)" = lab ]; }
+pi_only() { lab_on || return 0; echo "$1: PI process only; this project is in lab mode (LAB.md: lab.py ideas, run, check, review)" >&2; return 1; }
+
 # bg <owner> <name> <hours> <cmd...>: start a background helper (a watch loop, queue driver, poller, sync) that is
 # not a model call or a run: low priority, its own session, ended after <hours> by `timeout`, registered in
 # process/helpers.txt (`pid owner name deadline log`). owner = the experiment it serves (E-0001) or "pi". watch.py
@@ -156,7 +162,7 @@ if own and m and not re.search(r"\battack|objection|write no gaps", t[:1500], re
              "`gap \"<topic>\" \"<the user's words>\"` runs it with the kit's definition, scouts and gates (PROCESS.md 'Step 1: Gap search')")
 PYEOF
 }
-framing_check() { [ "$(python3 "$_KD/lab.py" mode 2>/dev/null)" = lab ] && return 0   # lab mode: no pre-run framing or plan checks
+framing_check() { lab_on && return 0   # lab mode: no pre-run framing or plan checks
   pk_check "$1" || return 1; python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" "$CHANGES_SINCE" "$PROOF_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
@@ -416,7 +422,7 @@ cxlr() { pk_check "$1" "${5:-recheck/PROMPT.md}" || return 1; cxprev "$2"; big "
 # plan <goal id> <your draft.md> [question.md]: Codex writes its own plan for the goal, blind (PROCESS.md "Joint plan").
 # Your draft (a ```plan block, prompts/plan.md) comes first and stays outside the packet; plan.py picks the model.
 # plan <goal> <draft> [question.md | --because <record>]: the record shows the branch that ended the plan in force (plan.py new)
-plan() { local o id tier why d q=(); case ${3:-} in "") ;; --because) q=(--because "${4:-}");; *) q=(--question "$3");; esac
+plan() { pi_only plan || return 1; local o id tier why d q=(); case ${3:-} in "") ;; --because) q=(--because "${4:-}");; *) q=(--question "$3");; esac
   o=$(python3 "$PLANPY" new "$1" "$2" "${q[@]}") || return 1
   read -r id tier why <<< "$o"; d=process/plans/$id; planrun "$tier" "$id" "$PWD/$d" "$PWD/$d/codex.md" "$PWD/$d/codex.jsonl"
   echo "plan $id: Codex ($tier: $why) writes $d/codex.md"; }
@@ -433,12 +439,12 @@ planone() { local f=$1 P=$2 o=$3 l=$4 why r; "$f" "$P" "$o" "$l" || return 1
   [ -s "$o" ] || cp "$o.raw" "$o"; echo "plan block still refused after one return: $o" >&2; return 1; }
 KITSH="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/kit.sh"
 # plan_referee <plan id>: the two plans differ: Codex astra decides on both, unnamed
-plan_referee() { local d=process/plans/$1; python3 "$PLANPY" referee "$1" || return 1
+plan_referee() { pi_only plan_referee || return 1; local d=process/plans/$1; python3 "$PLANPY" referee "$1" || return 1
   planrun astra "$1/referee" "$PWD/$d/referee" "$PWD/$d/referee.md" "$PWD/$d/referee.jsonl"; echo "plan $1: referee (astra) writes $d/referee.md"; }
 
 # gap "<topic>" "<the user's words, verbatim>" | "<plan id> S<k>": a gap search, from the map of the best methods to the verdicts, all by script
 # (PROCESS.md "Step 1: Gap search"; scripts/gap_search.sh). It ends in scouts/<id>/result.md. gap_go <dir>: go on after a failure.
-gap() { local B; [ $# -ge 2 ] || { echo "gap \"<topic>\" \"<the user's words>\" | \"<plan id> S<k>\"" >&2; return 1; }
+gap() { pi_only gap || return 1; local B; [ $# -ge 2 ] || { echo "gap \"<topic>\" \"<the user's words>\" | \"<plan id> S<k>\"" >&2; return 1; }
   B=$(python3 scripts/gap.py new "$1" "$2") && gap_go "$B"; }
 gap_go() { track "gap/$(basename "$1")" "$1/gap.done" "$(KIT_NO_HOOK=1 spawn "$1/gap.out" "$1/gap.err" bash "$_KD/gap_search.sh" "$1")"
   echo "gap search started: $1/result.md when it ends"; }
@@ -451,7 +457,7 @@ gap_go() { track "gap/$(basename "$1")" "$1/gap.done" "$(KIT_NO_HOOK=1 spawn "$1
 # merge. Codex astra medium (cx), Claude Opus medium (cl, reads the project root), Gemini Neon medium (gm, role review) when it has a seat.
 # lab mode (kit.json): the claude seat is Fable (CL_MODEL, budget 10 USD); every seat ends by 20 min (a hung seat never blocks the next round)
 review_run() { local D=process/review/$1 m ran=" " k g pg wd; [ -d "$D" ] || return 1; export CL_ROOT=$PWD
-  grep -qs '"mode": *"lab"' kit.json && export CL_MODEL=fable CL_BUDGET=10
+  lab_on && export CL_MODEL=fable CL_BUDGET=10
   for k in 1 2; do                                     # a seat folder made after the start (the user adds one) runs in a second pass
     pg=(); set -m                                      # each seat its own process group: the watchdog ends exactly those
     for m in codex claude gemini; do
@@ -470,18 +476,18 @@ review_run() { local D=process/review/$1 m ran=" " k g pg wd; [ -d "$D" ] || ret
   python3 "$_KD/review.py" merge "$1"; }
 # novelty <reading.md> "<arm>": a gain over the existing methods (the reading's `gains`) is checked against related work before anything calls it
 # new (user 12-20): Codex astra with live search reads the method in the records; an idea-cycle winner keeps idea_advance. process/novelty/<id>/novelty.md
-novelty() { local R=$1 a=$2 id N; [ -s "$R" ] && [ -n "$a" ] || { echo "novelty <process/readings/<id>/reading.md> \"<arm>\"" >&2; return 1; }
+novelty() { pi_only novelty || return 1; local R=$1 a=$2 id N; [ -s "$R" ] && [ -n "$a" ] || { echo "novelty <process/readings/<id>/reading.md> \"<arm>\"" >&2; return 1; }
   id=$(basename "$(dirname "$R")")-$(printf '%s' "$a" | tr -cs 'A-Za-z0-9' '-' | cut -c1-30); id=${id%-}; N=process/novelty/$id
   [ ! -s "$N/novelty.md" ] || { echo "novelty: $N/novelty.md exists" >&2; return 1; }
   mkdir -p "$N" && cp "$R" "$N/reading.md" && cp CHARTER.md prompts/novelty.md "$N/" && mv "$N/novelty.md" "$N/PROMPT.md" && printf 'Arm: %s\nReading: %s\n' "$a" "$R" > "$N/arm.md" || return 1
   python3 "$_KD/directives.py" all > "$N/directives.md" 2>/dev/null || echo "(none)" > "$N/directives.md"
   cx "$PWD/$N" "$PWD/$N/novelty.md" "$PWD/$N/novelty.jsonl" & track "novelty/$id" "$PWD/$N/novelty.md"; }
-idea() { local i; i=$(python3 "$_KD/idea.py" new "$@") || return 1; idea_go "$i"; }
-idea_again() { local i; i=$(python3 "$_KD/idea.py" again "$@") || return 1; idea_go "$i"; }
+idea() { pi_only idea || return 1; local i; i=$(python3 "$_KD/idea.py" new "$@") || return 1; idea_go "$i"; }
+idea_again() { pi_only idea_again || return 1; local i; i=$(python3 "$_KD/idea.py" again "$@") || return 1; idea_go "$i"; }
 idea_refresh() { python3 "$_KD/idea.py" refresh "$1" && idea_go "$1"; }
 idea_go() { local d=process/ideas/$1; rm -f "$d/cycle.done"
   track "idea/$1" "$d/cycle.done" "$(KIT_NO_HOOK=1 spawn "$d/cycle.err" "$d/cycle.err" bash "$_KD/idea_cycle.sh" "$1")"; echo "idea cycle $1 started: $d/cycle.done when it ends"; }
-idea_appeal() { local d=process/ideas/$1 A=$PWD/process/ideas/$1 w x; w=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["used"])' "$d/selector.json" 2>/dev/null || echo sol)
+idea_appeal() { pi_only idea_appeal || return 1; local d=process/ideas/$1 A=$PWD/process/ideas/$1 w x; w=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["used"])' "$d/selector.json" 2>/dev/null || echo sol)
   x=json; [ "$w" = sol ] && x=jsonl                                # the appeal goes to the model that selected
   [ -s "$2" ] && [ -s "$d/select.$x" ] || { echo "idea_appeal <id> <facts.md>, after a selection" >&2; return 1; }
   [ ! -e "$d/appeal.md" ] || { echo "one appeal per selection" >&2; return 1; }
@@ -505,7 +511,7 @@ idea_sel() { local P=$1 w=$2 o=$3 prev=${4:-} f=${5:-} G x=json; [ "$w" = sol ] 
       gm "$G" "$o" "${o%.md}.$x" idea_select ;;
     *) echo "idea_sel: no selector $w" >&2; return 2 ;;
   esac; }
-idea_advance() { local d=$PWD/process/ideas/$1 w; w=$(python3 "$_KD/idea.py" pack "$1" advance "$2") || return 1
+idea_advance() { pi_only idea_advance || return 1; local d=$PWD/process/ideas/$1 w; w=$(python3 "$_KD/idea.py" pack "$1" advance "$2") || return 1
   if [ "$w" = codex ]; then cx "$d/pk_advance" "$d/advance.md" "$d/advance.jsonl"; else CL_ROOT=$PWD cl "$d/pk_advance" "$d/advance.md" "$d/advance.json"; fi; }
 
 # ex <E> <N> [model=sonnet|opus] [cap=10 USD] [effort=medium; opus never above medium]: start executor call N of experiment E in the background
@@ -550,10 +556,10 @@ PREFLIGHT_SINCE=${PREFLIGHT_SINCE:-"2026-12-19 22:30 +0900"}
 # Every brief written after RES_SINCE: `Resources:` (GPUs, peak storage against free space, the call's GPU-hours against the cap):
 # scripts/budget.py check refuses a GPU another open run or running call holds, too little space, a sum over the cap.
 RES_SINCE=${RES_SINCE:-"2026-12-20 02:00 +0900"}
-res_check() { local B="$1/calls/exec_$2.PROMPT.md" why
+res_check() { pi_only res_check || return 1; local B="$1/calls/exec_$2.PROMPT.md" why
   [ -f "$B" ] && [ "$(stat -c %Y "$B")" -ge "$(date -d "$RES_SINCE" +%s)" ] || return 0
   why=$(python3 "$_KD/budget.py" check "$B" 2>&1) || { echo "ex: $2 of $(basename "$1") refused: $why (PROCESS.md 'Step 3: Probe', Preflight)" >&2; return 1; }; echo "$why" >&2; }
-probe_check() { python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$PRED_SINCE" "$CONTEST_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" "$RETRY_SINCE" "$DIET_SINCE" "$PREFLIGHT_SINCE" <<'PYEOF'
+probe_check() { pi_only probe_check || return 1; python3 - "$1" "$2" "$PROBE_SINCE" "$BASIS_SINCE" "$NEXT_SINCE" "$ADDED_SINCE" "$PRED_SINCE" "$CONTEST_SINCE" "$OWN_SINCE" "$READ_SINCE" "$PLAN_SINCE" "$PLANPY" "$RETRY_SINCE" "$DIET_SINCE" "$PREFLIGHT_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
@@ -737,7 +743,7 @@ elif not find(ref):
     refuse(f"Basis review {ref} not found; {why}")
 PYEOF
 }
-ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
+ex() { pi_only ex || return 1; local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   [ "$M" = haiku ] && M=sonnet && X=low          # no-code calls: Sonnet at low effort (user 12-12: not Haiku)
   # Opus only with the brief's reason line (PROCESS step 5: `untestable:` new code no test can check, or the same failure twice /
   # an audit logic finding); otherwise Sonnet (12-12: 98 of 170 executor calls ran on Opus, 4x Sonnet's cost).

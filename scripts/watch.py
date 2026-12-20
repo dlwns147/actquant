@@ -138,6 +138,12 @@ def ended(pid: str) -> bool:
     return not alive(pid)
 
 
+def lab_mode() -> bool:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lab
+    return lab.mode() == "lab"
+
+
 def open_exps() -> set:
     """Experiments a live call names or a run not ended belongs to: never closed, even with an outcomes row (a later
     probe of the same experiment can run: 261211-0935)."""
@@ -714,7 +720,7 @@ def reconcile():
                 gone = False
         else:
             gone = False
-        if not gone and not le:
+        if not gone and (not le or rid in ids):       # a Slurm job still queued or running: a submit wrapper's EXIT is not its end
             still.append(f"{exp} {rid}")
             continue
         line = {"run_id": rid, "exp": exp, "event": "end", "by": "PI check (watch.py --reconcile)"}
@@ -734,6 +740,10 @@ def reconcile():
         else:
             line.update(status="unknown", **{"from": "nothing: no sacct record, no EXIT stamp in the log"})
         g = str(x.get("gpus", ""))
+        if rid in ids and not sa and line.get("from") == "log" and line.get("end", 0) - line.get("start", 0) < 120:
+            # a wrapper that ended within two minutes only submitted: its times are the submission's, not the job's
+            line.pop("start", None)
+            line["hours"] = "unknown: no Slurm accounting; the log is the submit wrapper's"
         if g.isdigit() and line.get("start") and line.get("end"):
             line["gpu_h"] = round(int(g) * (line["end"] - line["start"]) / 3600, 4)
         with open(f, "a") as fh:
@@ -1128,6 +1138,8 @@ def lanes() -> int:
         print(cost.codex_usage(24, Path.cwd().resolve()))
     except Exception as e:                             # noqa: BLE001
         print(f"Codex use: not measured ({e})")
+    if lab:                                            # lab mode: no result due dates, no gate follow-ups (PI process only)
+        return 0
     try:
         for ln in results():
             print(ln)
@@ -1536,15 +1548,13 @@ def settle_ends(msgs: dict) -> dict:
 
 
 CHECK_SEEN = Path("process/check_seen.json")
-try:
-    LAB = json.loads(Path("kit.json").read_text()).get("mode") == "lab"
-except (OSError, ValueError, AttributeError):
-    LAB = False
 
 
 def hourly_news(every_min: float) -> list:
     """The hourly check runs from cron (scripts/wake.py -> hourly.py --maint, its only owner since 12-20: lab researchers never ran this
     wait); the wait only delivers what it wrote to process/check_news.txt and wakes on a line not shown in the last 12 h."""
+    if lab_mode():                                     # lab: the status hook's watcher and the Resume deliver it (one path)
+        return []
     f, mark = Path("process/check_news.txt"), Path("process/check_news.read")
     try:
         if not f.exists() or (mark.exists() and mark.stat().st_mtime >= f.stat().st_mtime):
@@ -1642,7 +1652,7 @@ def main(argv=None) -> int:
                 seen_idle.setdefault(k, time.time())
                 if time.time() - seen_idle[k] >= cfg["idle_min"] * 60:
                     wake.append((k, f"{m} for {cfg['idle_min']}+ min -> " + ("a ready independent question or condition can use it (LAB.md: keep questions in flight)"
-                                         if LAB else "fill it (PROCESS.md idle order)")))
+                                         if lab_mode() else "fill it (PROCESS.md idle order)")))
             elif k in seen_before and ENDED_AT.get(k, t_arm) < t_arm:
                 continue                                # reported, hidden while its experiment was closed, visible again
             elif k not in base and not k.startswith("defer:"):

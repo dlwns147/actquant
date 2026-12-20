@@ -74,7 +74,9 @@ BRANCH = "inbox"
 def _default_role() -> str:
     """The template repo itself answers issues; a plain `list` there hid every open one (12-18: role defaulted to project)."""
     r = ctx.root
-    return "template" if r and (r / "UPGRADING.md").is_file() and (r / "templates" / "CLAUDE.md").is_file() else "project"
+    # a project always has CHARTER.md; a stray UPGRADING.md copy in one made subset the "template" and listed every project's issues
+    return "template" if r and (r / "UPGRADING.md").is_file() and (r / "templates" / "CLAUDE.md").is_file() \
+        and not (r / "CHARTER.md").is_file() else "project"
 
 
 def cfg() -> dict:
