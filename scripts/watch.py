@@ -1536,6 +1536,10 @@ def settle_ends(msgs: dict) -> dict:
 
 
 CHECK_SEEN = Path("process/check_seen.json")
+try:
+    LAB = json.loads(Path("kit.json").read_text()).get("mode") == "lab"
+except (OSError, ValueError, AttributeError):
+    LAB = False
 
 
 def hourly_news(every_min: float) -> list:
@@ -1637,7 +1641,8 @@ def main(argv=None) -> int:
                     continue
                 seen_idle.setdefault(k, time.time())
                 if time.time() - seen_idle[k] >= cfg["idle_min"] * 60:
-                    wake.append((k, f"{m} for {cfg['idle_min']}+ min -> fill it (PROCESS.md idle order)"))
+                    wake.append((k, f"{m} for {cfg['idle_min']}+ min -> " + ("a ready independent question or condition can use it (LAB.md: keep questions in flight)"
+                                         if LAB else "fill it (PROCESS.md idle order)")))
             elif k in seen_before and ENDED_AT.get(k, t_arm) < t_arm:
                 continue                                # reported, hidden while its experiment was closed, visible again
             elif k not in base and not k.startswith("defer:"):

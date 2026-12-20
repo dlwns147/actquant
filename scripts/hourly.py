@@ -17,6 +17,7 @@ copies; user 12-15: every check deletes temp files), printing what was freed. Th
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -226,6 +227,7 @@ def new_only(maint: bool = False) -> int:
         lines.append("NO CLEANUP SCRIPT: write process/site_cleanup.sh from the template's templates/site_cleanup.example.sh")
     out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
     lines += [ln for ln in out.splitlines() if NEEDS_ACT.search(ln)]
+    gpu = gpu_line(out)
     try:
         import shutil
         u = shutil.disk_usage(".")
@@ -242,13 +244,33 @@ def new_only(maint: bool = False) -> int:
     lines += [f"INBOX {ln}" for ln in out.splitlines() if ln.strip()]
     lines += [ln for ln in consult().splitlines() if ln.startswith("PI ALONE")]
     if maint:
-        return maintain(lines)
+        return maintain(lines, gpu)
     news = unseen(lines, 12)
     print("\n".join(news[:12]) + (f"\n... {len(news) - 12} more: python3 scripts/hourly.py" if len(news) > 12 else ""), end="")
     return 0
 
 
-def maintain(lines: list) -> int:
+def gpu_line(probe: str) -> str:
+    """The GPU part of the hourly status, from the probe the check already ran (watch.py --lanes; templates/site_status.example.sh):
+    per server or queue the lanes seen busy / idle, a queue's `(k of n)`; what the probe does not report is said, never guessed."""
+    per = {}
+    for ln in probe.splitlines():
+        m = re.match(r"(busy|idle) (\S+)(.*)", ln.strip())
+        if not m:
+            continue
+        k, lane, rest = m.groups()
+        g = lane if lane.startswith("shared:") else lane.rsplit(":", 1)[0]
+        q = re.search(r"\((\d+) of (\d+)\)", rest)
+        b, i, h = per.get(g, (0, 0, 0))
+        stuck = k == "idle" and re.search(r"memory held|hung", rest) is not None
+        per[g] = (int(q.group(1)), int(q.group(2)) - int(q.group(1)), 0) if q else (b + (k == "busy"), i + (k == "idle" and not stuck), h + stuck)
+    if not per:
+        return "GPU: 측정 없음 (프로브가 빈/사용 줄을 내지 않음)"
+    return "GPU: " + ", ".join(f"{g}{f' 사용 {b}' if b or g.startswith('shared:') else ''} 빔 {i}{f' 멈춤? {h}' if h else ''}"
+                               for g, (b, i, h) in sorted(per.items()))
+
+
+def maintain(lines: list, gpu: str = "") -> int:
     """`--maint`: the hourly check, run by scripts/wake.py from cron for every registered project, watched or not (its only owner; user 12-20:
     lab researchers never ran watch.py, so the check inside the wait never ran: no kit from 16:05, records uncommitted). Wakes nobody.
     Besides new_only's parts: the records are committed and pushed (not while git is busy or the researcher has staged changes), a
@@ -307,7 +329,9 @@ def maintain(lines: list) -> int:
         act.append(f"INBOX fixed, to close after adopting: {' '.join(done)} (python3 scripts/issue.py done <id> --note ...)")
     act.sort(key=lambda x: 0 if x.startswith("REVIEW") else 1 if "FAIL" in x else 2)
     Path("process").mkdir(exist_ok=True)
-    Path("process/check_news.txt").write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))
+    tmp = Path("process/check_news.txt.tmp")                     # whole or nothing: hooks/status-hook.py reads it at any tool call
+    tmp.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))
+    os.replace(tmp, "process/check_news.txt")
     if lab:                     # the hourly status (user 12-21), by script: a hook shows it in the open session (no model turn)
         try:
             b = subprocess.run([sys.executable, str(HERE / "lab.py"), "brief"], capture_output=True, text=True, timeout=60).stdout.strip()
@@ -318,7 +342,7 @@ def maintain(lines: list) -> int:
         todo = [f"{t} {n[k]}" for k, t in (("REVIEW ", "답할 리뷰"), ("REVIEW INPUT", "리뷰 입력"), ("REVIEW FAILED", "실패한 리뷰")) if n[k]]
         todo += [f"실패 {sum(1 for x in act + out if 'FAIL' in x and not x.startswith('REVIEW'))}"] if any('FAIL' in x and not x.startswith('REVIEW') for x in act + out) else []
         tmp = Path("process/status.txt.tmp")
-        tmp.write_text(f"[{time.strftime('%H:%M')} 매시 점검] {b}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n")
+        tmp.write_text(f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n")
         tmp.replace("process/status.txt")
     print("\n".join(act + out))
     return 0

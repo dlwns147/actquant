@@ -142,21 +142,28 @@ def guard(path: Path, undo=False) -> None:
 
 
 def status_hook(path: Path, undo=False) -> None:
-    """The hourly status shown in the open lab session (user 12-21; hooks/status-hook.py): a SessionStart entry asks Claude Code to
-    watch process/status.txt, a FileChanged entry shows it. Idempotent; run with the guard at every session start."""
+    """The hourly status and the act lines in the open lab session (user 12-21; hooks/status-hook.py): SessionStart asks Claude Code to
+    watch process/status.txt and FileChanged shows it; a --watch entry (async, asyncRewake) at SessionStart and Stop puts a review or
+    failure line before the model at once. Idempotent; run with the guard at every session start."""
+    cmd, wcmd = f"python3 {STATUS}", f"python3 {STATUS} --watch"
+    want = {"SessionStart": [{"type": "command", "command": cmd, "timeout": 10},
+                             {"type": "command", "command": wcmd, "async": True, "asyncRewake": True, "timeout": 604800}],
+            "FileChanged": [{"type": "command", "command": cmd, "timeout": 10}],
+            "Stop": [{"type": "command", "command": wcmd, "async": True, "asyncRewake": True, "timeout": 604800}]}
     try:
         s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
-        cmd, hk = f"python3 {STATUS}", s.setdefault("hooks", {})
-        has = all(any(h.get("command") == cmd for g in hk.get(ev, []) for h in g.get("hooks", [])) for ev in ("SessionStart", "FileChanged"))
-        if has != undo:
+        hk = s.setdefault("hooks", {})
+        mine = lambda h: "status-hook.py" in h.get("command", "")
+        now = {ev: [h for g in hk.get(ev, []) for h in g.get("hooks", []) if mine(h)] for ev in set(hk) | set(want)}
+        if now == ({} if undo else {ev: want.get(ev, []) for ev in now}) or (undo and not any(now.values())):
             return
-        for ev in ("SessionStart", "FileChanged"):
+        for ev in list(now):
             gs = hk.setdefault(ev, [])
             for g in gs:
-                g["hooks"] = [h for h in g.get("hooks", []) if "status-hook.py" not in h.get("command", "")]
+                g["hooks"] = [h for h in g.get("hooks", []) if not mine(h)]
             gs[:] = [g for g in gs if g.get("hooks")]
-            if not undo:
-                gs.append({"hooks": [{"type": "command", "command": cmd, "timeout": 10}]})
+            if not undo and want.get(ev):
+                gs.append({"hooks": [dict(h) for h in want[ev]]})
             if not gs:
                 del hk[ev]
         t = path.with_name(path.name + ".rloop_tmp")

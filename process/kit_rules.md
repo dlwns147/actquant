@@ -12,3 +12,18 @@
   outside; `--angle <one>` when only one direction needs reopening). Use it before committing to a design and after a result kills
   the current one; add experiments/E-NNNN/facts.md first (incumbent, measured deficit, raw cases) if the records do not hold them.
   Log what you take, what you set aside and why.
+- Keep questions in flight: get to a measured number fast, the smallest run that can tell your idea from the current best on the goal's
+  own measure, on code that exists, before building anything large. Run independent conditions at once wherever compatible GPUs and
+  the budget allow; one after another only for a real dependency (an earlier result changes a later run) or a resource limit (disk,
+  memory, a stack only one machine has), said in the notebook. Free GPUs buy another useful question, design or first test, never more
+  seeds or settings of a test that ran; a faithful rebuild of a published rival, more seeds, more settings come when a result is worth
+  claiming.
+  for its answer; the only review you wait for), a change of course, a large or irreversible run, a conclusion you will report; while
+  it runs, go on with independent work. Write the step to a file (question, design,
+  chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
+  status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md and answer every F id in one decisions.jsonl row
+- While runs, reviews or agents work, advance another independent step; only when nothing useful can advance, wait with
+  `python3 scripts/watch.py` (<= 29 min, Monitor tool, timeout_ms 1800000): it wakes you when a run or check ends and on a line
+- Kit problem -> `python3 scripts/issue.py report`. Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when
+  what you observe contradicts it (a disk, a stack, which GPUs a workload can use), correct that block at once, keeping the user's
+  allocation rules.

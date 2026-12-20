@@ -18,9 +18,12 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   (log.md = your notebook, code/, runs/). It runs until it has a scored answer (a win, a clean loss, or a measured reason it cannot be
   answered), then `lab.py close E-NNNN "<what was learned>"`. Changing your mind, the design or the hypothesis inside it is normal: log it.
   Two or three investigations at once at most; finish before opening more.
-- Get to a measured number fast: the smallest run that can tell your idea from the current best on the goal's own measure, on code
-  that exists, before building anything large. A faithful rebuild of a published rival, more seeds, more settings come when a result
-  is worth claiming, not before.
+- Keep questions in flight: get to a measured number fast, the smallest run that can tell your idea from the current best on the goal's
+  own measure, on code that exists, before building anything large. Run independent conditions at once wherever compatible GPUs and
+  the budget allow; one after another only for a real dependency (an earlier result changes a later run) or a resource limit (disk,
+  memory, a stack only one machine has), said in the notebook. Free GPUs buy another useful question, design or first test, never more
+  seeds or settings of a test that ran; a faithful rebuild of a published rival, more seeds, more settings come when a result is worth
+  claiming.
 - Every GPU run starts with `python3 scripts/lab.py run E-NNNN --gpus N --hours H --note "<what it tells>" -- <cmd>` (detached, with
   code snapshot and provenance; refused past the budget: `lab.py budget E-NNNN <GPU-h>` with a notebook line why). Never `nohup` or `&`.
   GPUs: only those this machine's block of process/sites.md gives the project; check they are free first.
@@ -30,12 +33,13 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   its verdict and level (consistent / problem / unclear; inspected / recomputed / rerun needed). A `problem`: answer it in the notebook
   (fix, rerun, or why it does not apply). Only checked findings enter RESEARCH.md Results or claims.jsonl.
 - Before an important step, Codex astra reviews it (user 12-20): an investigation's plan before its first GPU run (`lab.py run` waits
-  for it), a change of course, a large or irreversible run, a conclusion you will report. Write the step to a file (question, design,
+  for its answer; the only review you wait for), a change of course, a large or irreversible run, a conclusion you will report; while
+  it runs, go on with independent work. Write the step to a file (question, design,
   comparison, what each result changes, budget), `lab.py review E-NNNN <file>` (low; `--medium` for a large or irreversible step), read
   the answer and record each point taken or not, with why: `lab.py answer E-NNNN vN "<...>"`. It is advice: you decide, and say why.
 - Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable, blind, on the
-  chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (wait, Resume, process/check_news.txt):
-  read process/review/<id>/findings.md and answer every F id in one decisions.jsonl row
+  chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
+  status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md and answer every F id in one decisions.jsonl row
   `{"review": "process/review/<id>", "taken": ["F1"], "not": {"F2": "why, with the file"}}`. Advice, not a vote: you decide, and say why.
   `REVIEW INPUT <id>`: a point from the template's analysts, advisory until a review confirms it (`python3 scripts/issue.py show <id>`).
 - Help when you want it, never a vote: other models give ideas, criticism or math, and you decide what to use.
@@ -68,12 +72,15 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
 - RESEARCH.md Now: Goal status (the charter criterion, met / not, the best checked result against the reference), Investigations
   (id, question, where it stands), Running, Next, Results (checked findings with their level). Keep it current at every turn end; commit
   and push the records (`git add -A && git commit -m ... && git push`).
-- Wait with `python3 scripts/watch.py` (<= 29 min, Monitor tool, timeout_ms 1800000): it wakes you when a run or check ends and on a line
+- While runs, reviews or agents work, advance another independent step; only when nothing useful can advance, wait with
+  `python3 scripts/watch.py` (<= 29 min, Monitor tool, timeout_ms 1800000): it wakes you when a run or check ends and on a line
   of the hourly check that needs an act. A wake with nothing new: re-arm, no text. The hourly check runs by itself from cron (scripts/wake.py:
   kit update, cleanup, commit / push of the records, tidy; what needs an act -> process/check_news.txt, shown by the wait and the Resume;
   the user's hourly status -> process/status.txt, shown to the user by a hook: write no status for it yourself).
-- Kit problem -> `python3 scripts/issue.py report`. Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md.
+- Kit problem -> `python3 scripts/issue.py report`. Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when
+  what you observe contradicts it (a disk, a stack, which GPUs a workload can use), correct that block at once, keeping the user's
+  allocation rules.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
 <!-- project:kit -->
-- Kit: 00ebb70
+- Kit: 312a952
 <!-- /project:kit -->

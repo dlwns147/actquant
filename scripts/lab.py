@@ -170,8 +170,12 @@ def runs(d: Path) -> dict:
     return last
 
 
+_SACCT: dict = {}
+
+
 def hours_used(x: dict) -> float | None:
-    """Measured hours of an ended run: its log's START..EXIT, or the Slurm job's elapsed time when longer (a submit
+    """None while the run lives (no EXIT in its log, or its Slurm job still queued or running: the one liveness test of status, brief
+    and the budget). Measured hours of an ended run: its log's START..EXIT, or the Slurm job's elapsed time when longer (a submit
     that does not wait ends at once); None while it runs (12-21: every ended or failed run counted its whole reservation)."""
     f = Path(x.get("log", ""))
     t = f.read_text(errors="replace") if f.is_file() else ""
@@ -181,8 +185,11 @@ def hours_used(x: dict) -> float | None:
     h = max(0, int(b[-1]) - int(a.group(1))) / 3600
     if x.get("job_id") and shutil.which("sacct"):
         try:
-            r = subprocess.run(["sacct", "-n", "-X", "-P", "-o", "ElapsedRaw,State", "-j", str(x["job_id"])],
-                               capture_output=True, text=True, timeout=10).stdout.split()
+            j = str(x["job_id"])
+            if j not in _SACCT:                                   # once per job and process (status and used() both ask)
+                _SACCT[j] = subprocess.run(["sacct", "-n", "-X", "-P", "-o", "ElapsedRaw,State", "-j", j],
+                                           capture_output=True, text=True, timeout=5).stdout
+            r = _SACCT[j].split()
             el = [int(v.split("|")[0]) for v in r if v.split("|")[0].isdigit()]
             if el and not any(v.split("|")[-1].startswith(("RUNNING", "PENDING")) for v in r):
                 h = max(h, max(el) / 3600)
@@ -361,8 +368,7 @@ def status(resume: bool = False) -> int:
         q = re.search(r"^- Question: (.*)", t, re.M)
         age = (time.time() - (d / "log.md").stat().st_mtime) / 3600
         rs = runs(d)
-        live = [r for r, x in rs.items() if x.get("status") in (None, "running", "launched")
-                and not re.search(r"^EXIT -?\d+ \d+", Path(x.get("log", "")).read_text(errors="replace") if Path(x.get("log", "")).is_file() else "", re.M)]
+        live = [r for r, x in rs.items() if x.get("status") in (None, "running", "launched") and hours_used(x) is None]
         cs = [f"{c.name} {verdict(c)}" for c in sorted((d / "checks").glob("c*"))] if (d / "checks").is_dir() else []
         cs += [f"{v.name} {'answered' if (v / 'answered.md').is_file() else 'to answer' if (v / 'review.md').is_file() else 'running'}"
                for v in sorted((d / "reviews").glob("v*"))] if (d / "reviews").is_dir() else []
@@ -448,8 +454,7 @@ def brief() -> list:
         if not (d / "log.md").is_file() or d.name in closed:
             continue
         t = (d / "log.md").read_text(errors="replace")
-        live = [r for r, x in runs(d).items() if x.get("status") in (None, "running", "launched")
-                and not re.search(r"^EXIT -?\d+ \d+", Path(x.get("log", "")).read_text(errors="replace") if Path(x.get("log", "")).is_file() else "", re.M)]
+        live = [r for r, x in runs(d).items() if x.get("status") in (None, "running", "launched") and hours_used(x) is None]
         todo = [v.name for v in sorted((d / "reviews").glob("v*")) if (v / "review.md").is_file() and not (v / "answered.md").is_file()] \
             if (d / "reviews").is_dir() else []
         inv.append(d.name + (f" 실행 {len(live)}" if live else "") + (f" 답할 리뷰 {len(todo)}" if todo else ""))

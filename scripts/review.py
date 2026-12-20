@@ -179,11 +179,38 @@ def start(why: str, s: dict) -> str:
     save(s)
     if os.environ.get("REVIEW_NO_RUN"):                 # tests: the packets only
         return rid
-    kd = HERE
-    p = subprocess.Popen(["bash", "-c", f"source '{kd}/kit.sh'; review_run {rid}"], stdin=subprocess.DEVNULL,
+    launch(rid)
+    return rid
+
+
+def launch(rid: str) -> None:
+    """review_run: every seat folder without an answer, then the merge."""
+    d = R / rid
+    p = subprocess.Popen(["bash", "-c", f"source '{HERE}/kit.sh'; review_run {rid}"], stdin=subprocess.DEVNULL,
                          stdout=open(d / "run.log", "a"), stderr=subprocess.STDOUT, start_new_session=True)
     (d / "pid").write_text(f"{p.pid}\n")
-    return rid
+
+
+def retry(s: dict) -> str:
+    """The newest review with a failed seat, not answered yet, runs that seat once more and is merged again (12-21 03:45: every
+    Codex seat failed on a cron PATH bug and the review went out with Fable's findings alone)."""
+    done = rows_answering()
+    for d in sorted(R.glob("*/failed.txt"), key=lambda f: f.stat().st_mtime)[-1:]:
+        rid = d.parent.name
+        if rid in done or rid in (s.get("retried") or []) or now() - d.stat().st_mtime > GAP_H * 3600:
+            continue
+        for m in d.read_text().split():
+            for f in ("answer.md", "answer.json"):
+                (R / rid / m / f).unlink(missing_ok=True)
+        for f in ("failed.txt", "findings.md", "authors.json"):
+            (R / rid / f).unlink(missing_ok=True)
+        s["retried"] = (s.get("retried") or [])[-9:] + [rid]
+        s["running"] = rid
+        save(s)
+        if not os.environ.get("REVIEW_NO_RUN"):
+            launch(rid)
+        return rid
+    return ""
 
 
 def answers(d: Path) -> dict:
@@ -232,6 +259,17 @@ def merge(rid: str) -> int:
     (d / "findings.md").write_text("\n".join(out) + "\n")
     (d / "authors.json").write_text(json.dumps(who) + "\n")
     close_inputs(d, got)
+    if rows:                                            # said at once, not at the next hourly check (hooks/status-hook.py gives it on)
+        f = Path("process/check_news.txt")
+        try:
+            t = f.read_text(errors="replace") if f.is_file() else f"{datetime.now(KST).strftime('%Y-%m-%d %H:%M')} review merged\n"
+            ln = f"REVIEW {rid}: answer every finding in one decisions.jsonl row (process/review/{rid}/findings.md)"
+            if ln not in t:
+                head, _, rest = t.partition("\n")
+                (f.parent / "check_news.txt.tmp").write_text(head + "\n" + ln + "\n" + rest)
+                os.replace(f.parent / "check_news.txt.tmp", f)
+        except OSError:
+            pass
     return 0
 
 
@@ -321,10 +359,13 @@ def tick() -> int:
         save(s)
         text = (d / "findings.md").read_text()
         if (d / "failed.txt").is_file():
-            print(f"REVIEW FAILED {rid}: no usable answer from {(d / 'failed.txt').read_text().strip()} (process/review/{rid}/run.log)")
+            print(f"REVIEW FAILED {rid}: no usable answer from {(d / 'failed.txt').read_text().strip()} (process/review/{rid}/run.log)"
+                  + ("" if rid in (s.get("retried") or []) else "; that seat runs once more, answer the merged findings then"))
         if "NOW: the running step" in text:
             print(f"REVIEW NOW {rid}: a reviewer finds the running step may be invalid: check it in the files at once (process/review/{rid}/findings.md)")
     open_findings()
+    if not s.get("running") and retry(s):
+        return 0
     why = due(s)
     if why and not s.get("running"):
         start(why, s)
