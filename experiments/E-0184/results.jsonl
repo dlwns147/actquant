@@ -1,0 +1,1 @@
+{"t": "2026-12-21 07:29", "run": "", "result": "Exp 0: same-job twin rows bitwise identical (2/2 pairs); ls126 vs plain DB7 engine bitwise identical over 1279 steps; stored-history reproduction after branch t=1024: fp32 path 256/256 tokens, DB7 path 58 (MF32) / 20 (MF64) tokens; MF32 vs MF64 logits differ from step 1"}

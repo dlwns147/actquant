@@ -1,1 +1,1363 @@
 Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2958f-f6db-7721-8302-ab0baf76ac64
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for any large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls -la' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 0ms:
+  21 1553 PROMPT.md
+total 28
+drwxr-xr-x 2 leesangjun usercl   114 Dec 21 07:26 .
+drwxr-xr-x 4 leesangjun usercl    38 Dec 21 07:26 ..
+-rw-r--r-- 1 leesangjun usercl  1553 Dec 21 07:26 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl     0 Dec 21 07:26 check.md
+-rw-r--r-- 1 leesangjun usercl   982 Dec 21 07:26 codex.log
+-rw-r--r-- 1 leesangjun usercl 13452 Dec 21 07:26 finding.md
+-rw-r--r-- 1 leesangjun usercl    42 Dec 21 07:26 root.txt
+
+exec
+/bin/bash -lc 'cat PROMPT.md root.txt; grep -n "''^#" finding.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 0ms:
+You check one finding of a research investigation, independently of the researcher who wrote it. You do not approve or block
+anything: the finding is recorded whatever you say, with your verdict and the level your check reached beside it.
+
+finding.md (this folder) is the researcher's statement. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181: its log.md (the
+notebook), code/, runs/rK/ (cmd.txt, code.tgz, log.txt), results.jsonl, jobs.jsonl. Read only; run nothing.
+
+Do, in this order, as far as the records allow:
+1. Trace each number in the finding to the raw output it comes from (a log line, a result file) and to the code that produced it.
+2. Recompute what can be recomputed from the raw outputs (means, differences, the comparison) and say whether it matches.
+3. Look for what would make the finding wrong: the comparison not on the same units or settings, a baseline weaker than the one on
+   record, leakage between fit and test, a bug in the code path that produced the number, a result that holds on the average only
+   (split by task, model, setting; read outputs where the average hides them), outcomes of this investigation that the finding leaves out.
+4. Say what single rerun or extra measurement would settle what you could not, with its cost.
+
+End with this block:
+```
+verdict: consistent | problem | unclear
+level: inspected | recomputed | rerun needed
+problems: [<each with file:line>]
+settle_by: <one run or measurement, or none>
+```
+/login2-data/leesangjun/SJ/actquant/rloop
+1:# E-0181 finding: cheap quad dither state kernel (Qwen3.5-4B GatedDeltaNet, 2-bit state heads), gs15 GPU 1
+3:## Answer
+9:## 1. Cause of the table 1-ulp discrepancy (A)
+22:## 2. Speed (C). GPU 1 alone (other executor used GPU 0 at 97 % and someone GPU 2 at 79 %; same node)
+44:## 3. Correctness of R2H and codec checks
+56:## 4. PoC (200 MATH, E-0178 items, seed 162001, cap 16,384, HX1017 widths, K3, quad/PW, MF 512, GPU 1), paired by item, 95 % bootstrap (10k, seed 0)
+67:## 5. Extended set (NOT part of the frozen rule; disjoint items; same thresholds applied post hoc)
+70:## Limits / what I did not do
+76:## Files
+80:## F5 follow-up (research review 1221-0345 F5): prefill codec fix and frozen non-inferiority run
+
+exec
+/bin/bash -lc "grep -nE '[0-9]|[Aa]nswer|baseline|claim' finding.md; cd ../..; wc -lc *.jsonl log.md; ls -l code; du -ah runs | grep -E 'log.txt|cmd.txt' | tail -50" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 0ms:
+1:# E-0181 finding: cheap quad dither state kernel (Qwen3.5-4B GatedDeltaNet, 2-bit state heads), gs15 GPU 1
+3:## Answer
+4:1. **Bit-identity with the psi table was NOT reached and was not reached by any variant I built; the cause is found as the most consistent explanation (probe kernels and a torch model reproduce the fusion pattern, but I did not prove that no build could match).** It is not psi, not the hash, not the table load. Any change to the integer side of the kernel moves the compiler's decisions on how the fp32 multiply-add pairs of the reductions are evaluated (a `t = sum_k(k*x)` column sum in the table build equals `fma(k0, x0, RN(k1*x1))` in 100 % of 77,824 columns, while in the baseline build it is fused in columns 0-16 of every 32-column block and plain in columns 17-31), so a different build gives a different 1-ulp pattern in O' (about 2-8 % of elements, up to a few ulp). Layout of the reduction operand was a second, separate cause for the first table build (spt[1,4] vs spt[1,1] order [0,1]); a transposed table plus a runtime stride (`PS`, `do_not_specialize`) made all 21 `tt.reduce` operand layouts identical to the baseline and the sums still differ.
+5:2. **A non-identical candidate (R2H) meets the kernel target.** psi replaced by an additive lattice (per-row term + per-column term, one add per element), d from mantissa bits (no int-to-float convert), y = x/(rr c) by two reciprocal products, level index computed directly. State kernels (24 layers, 256 rows, GPU 1): rtn 17.02 ms, quad 27.74 ms, **R2H 18.60 ms = +9.3 % over rtn** (3 of 4 passes; the 4th pass 18.01, +5.9 %), quad +63 %.
+6:3. **Engine, warm: R2H first-30-s rate 6,258 tok/s = 97.3 % of rtn (6,432) and above the 6,000 bar; 300 s window 4,390 vs rtn 4,675 and quad 3,788.** The sustained 300 s window stays below 6,000 for every codec including rtn (fixed mix, live rows fall 256 -> ~190).
+7:4. **Accuracy: frozen rule on the 200-item PoC says REJECT (R2H 77.5 % vs quad 80.5 %, -3.0 pp [-8.0, +2.0]); the controls show the PoC difference is within the sensitivity of the measurement (equal-length generations were jointly capped, so the controls do not prove it is pure noise), and an extended disjoint set shows no loss (+2.9 pp [-0.1, +5.9] on 730 MATH).** Details in items 5-6. Per your rule I report the frozen outcome as reject; I do not claim "quality-preserving" from the frozen set.
+9:## 1. Cause of the table 1-ulp discrepancy (A)
+12:| E-0171 table build H differs from final in O' | reproduced: 3.4-6.4 M of ~79.7 M active O' elements (earlier text said ~46 M; the denominator was wrong) differ at step 0 on layers 0/5 (class 2, DM 1), maxabs 4.8e-7 |
+13:| decoded x is identical | probe kernels (CHK 2 stores x), layer 5, 33.5 M elements: 0 differ; k, and k*x products also 0 differ |
+14:| the column sum t differs | probe CHK 3 stores t: 39,437 of 155,648 columns differ (25 %), every k of such a column differs |
+15:| reduction operand layouts | `redlayout.py` on the ttgir: table build H has spt[1,4]/order[1,0] for two of 21 `tt.reduce` (the 128x32 ones), baseline spt[1,1]/order[0,1]; the transposed table H2 (+ runtime stride) makes all 21 equal. t still differs. |
+16:| model of the sum | with products from the probe (exact in f64), the plain tree "r0 + r1 per lane, butterfly 16,8,4,2,1, warps" matches neither build fully (plain: 28 % of baseline columns mismatch), whereas `RN(k0*x0 + RN(k1*x1))` (fused) matches the table build in 100 % (0 of 77,824 columns differ) and the baseline in a column-pattern: fused in columns j mod 32 in 0..16, plain in 17..31 (per-column match rates 1.0 / 0.4-0.5 flip at column 17, 49, 81, 113) |
+17:| PTX / flags | PTX arithmetic is all `.rn`; explicit `fma` only at the Markstein line; `--fmad=false` is passed; cubin FFMA counts differ by 159 (more FMUL+FADD pairs fused in the table build: FMUL -159, FADD -159, FFMA +159); cuobjdump SASS has no FFMA2/FMUL2. So the contraction happens below the PTX arithmetic (ptxas / packed f32x2 lowering) and its pattern depends on the surrounding code. |
+18:| other builds | engine digests: baseline c088907d... (reproduced), E-0171 table 66ebd23c..., my transposed table d20e0a8c..., R2H 799947bb...: every integer-side change gives a different digest |
+19:E-0171's earlier test "mul+add with enable_fp_fusion=False gives 0 differences" used a trivial kernel; it does not transfer to the packed f32x2 path of this kernel. **Per-row phase hoisting** was kept per row in R2H (t = TT[r] per program).
+20:Bit-identity result: none of the table builds (E-0171 H, my H2) equals c088907d...; mixed-counter kernel comparisons are therefore moot for them; for R2H see item 3.
+22:## 2. Speed (C). GPU 1 alone (other executor used GPU 0 at 97 % and someone GPU 2 at 79 %; same node)
+23:Kernel, ms per decode step, 24 layers x 256 rows, median of 20, passes in `results/out/kb*.json`:
+24:| build | ms | vs rtn | added bytes | added ops/element (static PTX count, class-2 kernel / 64) | spills |
+26:| rtn (E-0171 final) | 17.02 | 0 | 0 | 0 | 68 |
+27:| quad (E-0171 final) | 27.74 | +63 % | 0 (+96 B/row TT counters as E-0170) | 60.2 | 152 |
+28:| quad + psi table, transposed H2 (same codec) | 23.97 | +41 % | 100.7 MB global constant | n/a | 80 |
+29:| one-round hash (H1) | 25.45 | +50 % | 0 | n/a | |
+30:| psi = key*golden (L1) | 22.8 | +34 % | 0 | n/a | |
+31:| R2 lattice psi only | 21.06 | +24 % | 0 | n/a | |
+32:| + reciprocal-product y (R2D) | 19.3 / 18.7 | +13.4 % | 0 | n/a | |
+33:| + bit-trick d (E), direct level (F) | 19.03 | +11.8 % | 0 | | |
+34:| G (half-scaled exact algebra) | 18.73 | +10.1 % | 0 | | |
+35:| **R2H** (G + zero factors folded into reciprocals) | **18.60** (18.01 in pass 4) | **+9.3 %** | **0** | **8.4** | 70 |
+36:Engine (`tp_mix512`, seed 169000, 256 items, graph on, chunk path, warm; a/b = two passes; 300 s window and first 30 s after warm-up):
+39:| rtn | 4,667 / 4,675 | 6,427 / 6,432 | 39.8 |
+40:| quad | 3,794 / 3,788 | 5,164 / 5,172 | 49.5 |
+41:| R2H | 3,513 (cold compile in window) / 4,390 | 6,195 / 6,258 | 41.3 / 40.9 |
+42:Targets reported separately: **kernel target (state kernel <= +10 % over rtn): met by R2H (+9.3 %), not by any bit-identical build (best +41 %)**. **6,000 tok/s deployment gate: met in the first full-batch interval (R2H 6,258, rtn 6,432, quad 5,172), not met by the 300 s sustained window for any codec (rtn 4,675).** The kernel floor with psi = key (no hash, old chain) was 20.9-21.6 ms: the hash is only part of quad's cost; the per-element IEEE division of the dither level, the int-to-float converts and the clamp chain are the rest.
+44:## 3. Correctness of R2H and codec checks
+45:- Codec: psi(layer, head, i, j) = (layer*64+head)*0x9E3779B9 + i*0xC13FA9A9 + j*0x91E10DA5 mod 2^32 (R2 lattice constants 1/rho^2, 1/rho for the plastic number), P_t = t^2 phi + t psi, d = (P >> 9) 2^-23 - 1/2 (23 bits), y = (x (rr^-1)) (c^-1) instead of x/(rr c) (0 where rr or c is 0).
+46:- Kernel semantic check against the torch formulas with MIXED per-row encode counters (0, 1, 2, 3, 127, 128, 1000, 65535, 65536, 2^20+3, 2^31-1, 2^31+5, 2^32-2, 2^32-1 and others), layers 5 and 17, 64 rows: decode bitwise unequal 0 of 19.9 M / 31.5 M values; encode code mismatches 0 of 19.9 M / 31.5 M (`chk181.py`).
+47:- Engine 8-item digest (256 steps, chunk path): R2H 799947bb... (differs as designed); baseline reproduced c088907d... in the E-0181 tree.
+48:- Forced replay (E-0170 `dith170.py` extended, T=512, 24 layers, 491 width-2 heads), reduction of relative squared state error vs rtn at t = 255 / 511:
+49:| | Zebra (cap_a) | DeepScaleR (cap_c24) |
+51:| quad (hash) | 23.8 / 29.2 % | 21.6 / 30.1 % |
+52:| R2H codec (arm r2e) | 24.3 / 28.8 % (0.3920 / 0.4044) | 21.9 / 30.2 % (0.4022 / 0.4303) |
+53:| R2 only, one-round hash, L1 | 24.3/29.0, 23.0/28.3, 24.5/29.1 | 22.1/30.2, 20.5/29.1, 21.8/29.9 |
+54:Bar (>= 20 % below rtn at 255 and 511, both captures): R2H passes, margin as quad. At t = 63 R2H is -4.8 % worse than rtn on DeepScaleR (quad -5.1 %), same shape as E-0170.
+56:## 4. PoC (200 MATH, E-0178 items, seed 162001, cap 16,384, HX1017 widths, K3, quad/PW, MF 512, GPU 1), paired by item, 95 % bootstrap (10k, seed 0)
+57:Settings check: the quad rerun on the E-0181 tree (Markstein kernel, `eng`) reproduces E-0178's HX1017 row **exactly** (80.5 %, 0 of 200 item scores differ, same mean generation length 6,932.6), so the E-0178 quad rows are the valid paired baseline.
+58:| arm | acc | cap | vs quad (E-0178 HX1017) | discordant (arm only / quad only) | items with identical length |
+60:| quad | 80.5 | 15.5 | | | |
+61:| quad rerun (E-0181 engine) | 80.5 | 15.5 | +0.0 [0, 0] | 0 / 0 | 200 |
+62:| **R2H** | 77.5 | 17.5 | **-3.0 [-8.0, +2.0]** | 10 / 16 | 24 |
+63:| R2G (same codec as R2H, other build) | 77.5 | 17.5 | -3.0 [-8.0, +2.0] | 10 / 16 | 24 (identical to R2H on all 200) |
+64:| **control: quad + psi table (identical codec, fp rounding differs)** | 78.0 | 15.5 | **-2.5 [-8.0, +3.0]** | 12 / 17 | 22 |
+65:**Frozen rule (reject if point < -2 pp or lower bound < -2.5 pp): R2H -> REJECT.** The same rule applied to the identical-codec table control also gives reject (-2.5), and in both only 22-24 of 200 generations keep their length: any fp perturbation makes the trajectories diverge, so the 200-item paired design cannot tell a codec change from a rounding change (CI half-width about 5 pp). R2H vs the table control: -0.5 pp [-6.5, +5.5] (19 / 20 discordant).
+67:## 5. Extended set (NOT part of the frozen rule; disjoint items; same thresholds applied post hoc)
+68:R2H on the 730 MATH items of E-0178's confirmation (seed 162001), paired with its hx_math_s1 rows: R2H 80.4 % vs quad 77.5 % (**+2.9 pp [-0.1, +5.9]**, 73 vs 52 discordant, cap 14.5 vs 16.4 %). Pooled 930 items: **+1.6 pp [-1.0, +4.2]**. With the frozen thresholds this would read quality-preserving (point >= -2, lower bound >= -2.5), but it was run after seeing the PoC and is labelled exploratory. MATH only, one seed; no ZebraLogic or RULER was run.
+71:- No bit-identical fast quad exists in this study; the table builds are exact-codec but not bit-equal and cost +41 % in the kernel.
+72:- R2H changes the codec (psi lattice, 23-bit d, reciprocal-product y); the replay checks state error only; accuracy evidence is MATH only, one seed, with the frozen-rule outcome REJECT.
+73:- Timing: GPU 1 alone but the node had other jobs on GPUs 0 and 2; kernel passes drift by up to 3 % between passes (pass 4 of several builds is lower); medians per pass are in `results/out/kb*.json`.
+74:- ZebraLogic / RULER not rerun (the format-retention failure seen for B2 in E-0178 would show there).
+77:`code/kernel/gdn126s_final.py` (baseline), `code/var/V_R2H.py` (candidate; also V_R2, V_R2D, V_R2E, V_R2F, V_R2G, V_H1, V_L1, V_K, H2, probes P*.py), `code/{redlayout,diag181,diag2_181,chk181,kbench181,dith181,ptxcount181,cmp181,cmp730_181}.py`, `code/stages/*181.sh`, `code/chain181{,b,c}.sh`, `results/out/` (kb*, ref181*, chk181*, hash, windows, gather181.json), `results/poc/` (scored rows without text, cmp181.json), `results/poc730/`.
+80:## F5 follow-up (research review 1221-0345 F5): prefill codec fix and frozen non-inferiority run
+82:**Prefill bug (independent check c1).** The torch-side prefill encode (piece ends, prompt end, `fit_dither`) used the old hash psi and 24-bit d while the kernel decoded with R2H, on 11/200 PoC and 32/730 extended prompts (those longer than 128 tokens). Fix: `dithlib170.py` and `d170.py` now apply R2H (psi lattice, 23-bit d, reciprocal-product y) on every encode path when `E181_CODEC=r2h`. The earlier PoC/extended R2H numbers (items 4-6) therefore partly used the old prefill and are superseded by the F5 run below. The seed label 172001 is score177's `172000+s` naming for launch seed 162001.
+83:Verification (stage/join check, 8 Zebra items with prompts 854-1025 tokens = 7-9 pieces, 192 layer checks): join_values 64,356,352, join_differ 0; decode differ 0; step_big 0; enc_stage_differ 3 of 210.5 M (boundary roundings). `results/f5/join_check.txt`.
+85:**Frozen rule** `results/frozen_rule_f5.md` (sha256 c78505d4fc1e54d17a5e85bfdbcd3f33696d1d6c1d799a138c72d4ba07b8f2fd, written before generation). Margin = 2 x paired SE of the 930-item MATH data = 2 x 1.321 = 2.64 pp. 8 runs (R2H/quad x 730 MATH / 546 Zebra x seeds 162001, 162002), same engine/MF 512/plan HX1017/cap 16,384, GPUs 3/4/5. Quad rerun is text-identical to E-0178's HX1017 rows in all 2,552 (item, seed) generations, so the quad arm is also E-0178's.
+87:| task | outcome | R2H | quad | diff pp [95 % CI, item-paired, 10k] |
+89:| MATH 730 | accuracy | 79.18 | 78.29 | +0.89 [-1.23, +3.01] |
+90:| MATH | cap share | 15.48 | 15.68 | -0.21 [-1.92, +1.51] |
+91:| MATH | finished accuracy | 93.68 | 92.85 | +0.83 [-0.71, +2.32] |
+92:| Zebra 546 | accuracy | 85.44 | 85.90 | -0.46 [-2.29, +1.37] |
+93:| Zebra | cap share | 12.00 | 12.27 | -0.27 [-1.65, +1.10] |
+94:| Zebra | finished accuracy | 97.09 | 97.91 | -0.83 [-2.26, +0.62] |
+95:| Zebra | solution retention (finished) | 97.29 | 98.02 | -0.72 [-2.09, +0.64] |
+97:Verdict by the frozen rule: NON-INFERIOR on both tasks (all lower bounds > -2.64 pp, cap-share upper bounds < +2.64 pp). Caveat: the margin is wide relative to the 1-2 pp effects the project cares about; Zebra accuracy lower bound -2.29 is close to it. Files: `results/f5/{an.log,f5res.json,f5.log}`. R2H costs +9 % kernel time vs rtn (quad +63 %).
+   39  5501 jobs.jsonl
+    7  2604 results.jsonl
+   28  6314 log.md
+   74 14419 total
+total 200
+-rwxr-xr-x 1 leesangjun usercl  1158 Dec 21 01:08 chain171.sh
+-rw-r--r-- 1 leesangjun usercl  1706 Dec 21 01:51 chain181.sh
+-rw-r--r-- 1 leesangjun usercl   746 Dec 21 02:52 chain181b.sh
+-rw-r--r-- 1 leesangjun usercl   752 Dec 21 02:57 chain181c.sh
+-rw-r--r-- 1 leesangjun usercl  5375 Dec 21 02:55 chk181.py
+-rw-r--r-- 1 leesangjun usercl  1831 Dec 21 02:06 cmp181.py
+-rw-r--r-- 1 leesangjun usercl  1808 Dec 21 03:37 cmp730_181.py
+-rw-r--r-- 1 leesangjun usercl 10998 Dec 21 06:06 d170.py
+-rw-r--r-- 1 leesangjun usercl  2903 Dec 21 01:08 det171.py
+-rw-r--r-- 1 leesangjun usercl  3304 Dec 21 01:11 diag181.py
+-rw-r--r-- 1 leesangjun usercl  4474 Dec 21 01:16 diag2_181.py
+-rw-r--r-- 1 leesangjun usercl  4936 Dec 21 01:38 dith181.py
+-rw-r--r-- 1 leesangjun usercl  3111 Dec 21 06:06 dithlib170.py
+-rw-r--r-- 1 leesangjun usercl   218 Dec 21 01:08 dx_env.sh
+-rw-r--r-- 1 leesangjun usercl    92 Dec 21 01:08 dx_final.json
+-rwxr-xr-x 1 leesangjun usercl   643 Dec 21 01:08 env171e.sh
+-rw-r--r-- 1 leesangjun usercl   676 Dec 21 01:08 env171x.sh
+-rw-r--r-- 1 leesangjun usercl  6516 Dec 21 01:08 eqk171.py
+-rw-r--r-- 1 leesangjun usercl  2432 Dec 21 07:23 f5an.py
+-rw-r--r-- 1 leesangjun usercl   877 Dec 21 01:08 fuse171.py
+-rw-r--r-- 1 leesangjun usercl  1360 Dec 21 01:08 gather171.py
+-rw-r--r-- 1 leesangjun usercl  1114 Dec 21 02:01 gather181.py
+-rw-r--r-- 1 leesangjun usercl  2966 Dec 21 01:08 kbench170.py
+-rw-r--r-- 1 leesangjun usercl  3354 Dec 21 01:28 kbench181.py
+drwxr-xr-x 2 leesangjun usercl   115 Dec 21 01:08 kernel
+-rw-r--r-- 1 leesangjun usercl  1223 Dec 21 01:08 mark171.py
+-rw-r--r-- 1 leesangjun usercl  6389 Dec 21 01:08 patch170.py
+-rw-r--r-- 1 leesangjun usercl  5050 Dec 21 01:08 prof171.py
+-rw-r--r-- 1 leesangjun usercl   678 Dec 21 01:08 pt171.py
+-rw-r--r-- 1 leesangjun usercl  3108 Dec 21 02:32 ptxcount181.py
+-rwxr-xr-x 1 leesangjun usercl   446 Dec 21 01:08 push.sh
+-rw-r--r-- 1 leesangjun usercl   500 Dec 21 01:08 pushk.sh
+-rw-r--r-- 1 leesangjun usercl   460 Dec 21 07:25 qid_f5.py
+-rw-r--r-- 1 leesangjun usercl  1085 Dec 21 01:09 redlayout.py
+-rwxr-xr-x 1 leesangjun usercl   192 Dec 21 01:08 rr.sh
+-rw-r--r-- 1 leesangjun usercl  7895 Dec 21 01:08 run170.py
+-rw-r--r-- 1 leesangjun usercl   956 Dec 21 06:06 se930.py
+drwxr-xr-x 2 leesangjun usercl  4096 Dec 21 06:08 stages
+-rw-r--r-- 1 leesangjun usercl  3451 Dec 21 01:08 test170.py
+-rw-r--r-- 1 leesangjun usercl  2721 Dec 21 01:08 ttgir171.py
+-rw-r--r-- 1 leesangjun usercl  2750 Dec 21 01:16 ttgir181.py
+drwxr-xr-x 2 leesangjun usercl  4096 Dec 21 01:50 var
+
+exec
+/bin/bash -lc "cd ../..; cat results/frozen_rule_f5.md; nl -ba code/f5an.py; cat code/se930.py code/qid_f5.py; ls -lh results/f5; ls results/out; cat results.jsonl; grep -nE 'F5|f5' log.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 0ms:
+# E-0181 F5 frozen rule (written before any generation of this run)
+
+Question: after the prefill-codec fix, is the cheap quad codec R2H non-inferior to quad on long-output tasks?
+
+Prefill-fix verification (done before this file, 0 generation tokens of the F5 set): stage/join check on 8 Zebra items (prompts 854-1025 tokens, 7-9 prefill pieces, 192 layer checks): join_values 64,356,352, join_differ 0; decode differ 0; step_big 0; enc_stage_differ 3 of 210.5 M (boundary roundings of the reciprocal-product division).
+
+Arms (same engine, same MF 512, same plan, same item order, same seeds, one run per (arm, task, seed)):
+- R2H: engine dir eng_R2H, E181_CODEC=r2h (R2H on prefill piece ends, prompt end and decode), E170_DM=1.
+- quad: engine dir eng (E-0171 retained kernel), E181_CODEC unset, E170_DM=1.
+Both: plan HX1017 (E-0169/p4/PLANS/HX1017.pt), E169_CHUNK=128, E126_BP=0, cap 16,384, MF 512, scorer score177.py.
+Items: 730 MATH (E-0178 conf/math730.json) and 546 ZebraLogic (E-0169/p3/items_final/ZEBRA_MANIFEST169.json). Seeds 162001 and 162002 (score177 labels them 172001/172002). 8 runs total. Quad rows are NOT reused (rerun on this engine); a comparison to the E-0178 rows is reported only as a side check.
+
+Outcomes per task: (1) accuracy; (2) cap share (hit_cap); (3) finished accuracy (accuracy among non-capped rows, pooled over seeds); (4) Zebra only: solution retention among finished = share of non-capped rows whose answer after </think> contains a parsed 'solution' object (score177 `parsed`).
+
+Margin from measured data: earlier paired 930-item MATH set (R2H vs E-0178 HX1017 quad, 200 PoC + 730 extended, seed 162001): mean diff +1.61 pp, SD of item differences 40.28 pp, paired SE = 1.321 pp (experiments/E-0181/se930.json). Non-inferiority margin delta = 2 x SE = 2.64 pp, used for all outcomes and both tasks.
+
+Statistic: item-paired bootstrap clustered over seeds: resample items with replacement (both seeds of an item travel together; per-item value = mean over the two seeds, ratio statistics for finished-only outcomes use pooled finished rows of the resampled items), 10,000 resamples, numpy default_rng(0), per task, 95 % two-sided percentile CI of R2H minus quad.
+
+Decision (per task):
+- Non-inferior: the lower CI bound of accuracy diff > -2.64 pp AND of finished accuracy diff > -2.64 pp AND, for Zebra, of solution-retention diff > -2.64 pp AND the upper bound of cap-share diff < +2.64 pp.
+- Inferior (reject): the point estimate of accuracy diff < -2.64 pp, or any outcome above fails with its CI wholly beyond the margin.
+- Otherwise inconclusive; reported as such, with no adoption.
+R2H is adopted only if both tasks are non-inferior. Single-run checks (kernel digests, replay) are not re-decided here.
+     1	import json, numpy as np, sys
+     2	sys.path.insert(0,'/SSD/actquant_rloop/work/rloop/experiments/E-0099/code')
+     3	import tasks99
+     4	def parsed(r):
+     5	    p = tasks99.last_json(r['text'].split('</think>')[-1]); return isinstance(p, dict) and isinstance(p.get('solution'), dict)
+     6	rows = [json.loads(l) for l in open('/SSD/actquant_rloop/E-0181/f5/scored.jsonl')]
+     7	for r in rows:
+     8	    r['_p'] = parsed(r) if r['task'] == 'zebra' and not r['hit_cap'] else False; r['text'] = None
+     9	D = 2.64; rng = np.random.default_rng(0)
+    10	out = {}
+    11	for task in ('math', 'zebra'):
+    12	    R = {}
+    13	    for r in rows:
+    14	        if r['task'] != task: continue
+    15	        R.setdefault((r['arm'], r['id']), {})[r['seed']] = r
+    16	    arms = sorted({a for a, _ in R}); print(task, arms)
+    17	    ids = sorted({i for a, i in R if (('r2h', i) in R and ('quad', i) in R)})
+    18	    seeds = sorted({s for k in R for s in R[k]})
+    19	    def stats(arm, sel):
+    20	        a = [R[(arm, ids[i])][s] for i in sel for s in seeds if s in R[(arm, ids[i])]]
+    21	        n = len(a); fin = [x for x in a if not x['hit_cap']]
+    22	        d = dict(acc=100 * np.mean([x['value'] for x in a]), cap=100 * np.mean([x['hit_cap'] for x in a]),
+    23	                 facc=100 * np.mean([x['value'] for x in fin]) if fin else np.nan)
+    24	        if task == 'zebra': d['ret'] = 100 * np.mean([x['_p'] for x in fin]) if fin else np.nan
+    25	        return d
+    26	    full = {a: stats(a, range(len(ids))) for a in ('r2h', 'quad')}
+    27	    keys = list(full['r2h']); B = {k: [] for k in keys}
+    28	    for _ in range(10000):
+    29	        sel = rng.integers(0, len(ids), len(ids))
+    30	        s1, s2 = stats('r2h', sel), stats('quad', sel)
+    31	        for k in keys: B[k].append(s1[k] - s2[k])
+    32	    res = {}
+    33	    for k in keys:
+    34	        p = full['r2h'][k] - full['quad'][k]; lo, hi = np.nanpercentile(B[k], [2.5, 97.5])
+    35	        res[k] = dict(r2h=full['r2h'][k], quad=full['quad'][k], diff=p, lo=lo, hi=hi)
+    36	        print(task, k, 'r2h %.2f quad %.2f diff %+.2f [%.2f, %.2f]' % (full['r2h'][k], full['quad'][k], p, lo, hi))
+    37	    ok = res['acc']['lo'] > -D and res['facc']['lo'] > -D and res['cap']['hi'] < D and (task != 'zebra' or res['ret']['lo'] > -D)
+    38	    rej = res['acc']['diff'] < -D
+    39	    res['verdict'] = 'REJECT' if rej else ('NON-INFERIOR' if ok else 'INCONCLUSIVE'); res['n_items'] = len(ids); res['seeds'] = seeds
+    40	    print(task, 'n', len(ids), 'seeds', seeds, res['verdict']); out[task] = res
+    41	json.dump(out, open('/SSD/actquant_rloop/E-0181/f5/f5res.json', 'w'), indent=1, default=float)
+import json, numpy as np
+H = {}; R = {}
+for l in open('/SSD/actquant_rloop/E-0178/conf/scored.jsonl'):
+    r = json.loads(l)
+    if r['arm'] == 'hx' and r['task'] == 'math' and r['seed'] == 172001: H[r['id']] = r['value']
+for l in open('/SSD/actquant_rloop/E-0178/poc/scored.jsonl'):
+    r = json.loads(l)
+    if r['arm'] == 'hx': H[r['id']] = r['value']
+for f in ('/SSD/actquant_rloop/E-0181/poc/scored.jsonl', '/SSD/actquant_rloop/E-0181/poc730/scored.jsonl'):
+    for l in open(f):
+        r = json.loads(l)
+        if r['arm'] == 'r2h': R[r['id']] = r['value']
+ids = sorted(set(H) & set(R)); dv = np.array([R[i] - H[i] for i in ids]) * 100
+se = dv.std(ddof=1) / np.sqrt(len(dv)); print('n', len(ids), 'mean diff pp', dv.mean(), 'sd of paired item difference pp', dv.std(ddof=1), 'SE pp', se, 'delta = 2 SE', 2 * se)
+json.dump(dict(n=len(ids), mean=dv.mean(), sd=dv.std(ddof=1), se=se, delta=2 * se), open('/SSD/actquant_rloop/E-0181/se930.json', 'w'))
+import json
+def L(f,arm,task,seed): return {r['id']:r for r in map(json.loads,open(f)) if r['arm']==arm and r['task']==task and r['seed']==seed}
+for task in ('math','zebra'):
+  for s in (172001,172002):
+    a=L('/SSD/actquant_rloop/E-0181/f5/scored.jsonl','quad',task,s); b=L('/SSD/actquant_rloop/E-0178/conf/scored.jsonl','hx',task,s)
+    c=[i for i in a if i in b]; same=sum(a[i]['text']==b[i]['text'] for i in c); print(task,s,len(c),'text identical',same)
+total 16K
+-rw-r--r-- 1 leesangjun usercl  529 Dec 21 07:25 an.log
+-rw-r--r-- 1 leesangjun usercl  768 Dec 21 07:25 f5.log
+-rw-r--r-- 1 leesangjun usercl 1.4K Dec 21 07:25 f5res.json
+-rw-r--r-- 1 leesangjun usercl  474 Dec 21 07:25 join_check.txt
+chain181.log
+chk181_L17.log
+chk181_L5.log
+eq_FG.json.log
+eq_h2.json.log
+eq_pt.json.log
+gather181.json
+hash181.txt
+kb1.json
+kb1.log
+kb2.json
+kb2.log
+kb3.json
+kb3.log
+kb4.json
+kb4.log
+kb5.json
+kb5.log
+pre181_h2.log.tail
+pre181_quad.log.tail
+pre181_r2h.log.tail
+ptxcount181.json
+ref181_a.json
+ref181_a.log
+ref181_c.json
+ref181_c.log
+ref181e_a.json
+ref181e_a.log
+ref181e_c.json
+ref181e_c.log
+tp
+{"t": "2026-12-21 01:36", "run": "", "result": "forced replay (torch, T=512, E-0170 ref code + new arms), reduction of relative squared state error vs rtn at t=255/511: Zebra quad 23.8/29.2 (reproduces E-0170), R2 lattice psi 24.3/29.0, L1 (key*golden) 24.5/29.1, one-round hash 23.0/28.3; DeepScaleR quad 21.6/30.1, R2 22.1/30.2, L1 21.8/29.9, H1 20.5/29.1; bar >= 20 % at both steps: all pass (H1 marginal 20.5)"}
+{"t": "2026-12-21 01:51", "run": "", "result": "replay of the final candidate codec (R2 lattice phase, 23-bit d, reciprocal-product y; arm r2e): Zebra 24.3/28.8 % below rtn at t=255/511 (quad 23.8/29.2), DeepScaleR 21.9/30.2 % (quad 21.6/30.1): >= 20 % at both steps, both captures. Kernel (kb5, ms per 24-layer step, 256 rows, GPU 1): rtn 17.02, quad 27.74, R2G 18.73 (+10.1 %), R2H 18.60 (+9.3 %)"}
+{"t": "2026-12-21 02:52", "run": "", "result": "PoC 200 MATH (E-0178 items, HX1017, seed 162001, cap 16384, quad/PW K3): quad rerun on E-0181 engine (Markstein kernel) 80.5 % = E-0178 HX1017 row 80.5 %, 0 of 200 item scores differ (engine reproduces the paired baseline exactly); R2H candidate 77.5 % (cap 17.5 vs 15.5 %): paired -3.0 pp [-8.0, +2.0] vs quad -> frozen rule (reject if point < -2 or lower < -2.5): REJECT (CI contains 0; discordant items 10 vs 16)"}
+{"t": "2026-12-21 02:57", "run": "", "result": "kernel semantic check of R2H (probe copy, mixed per-row encode counters 0, 1, 2^31-1, 2^32-1 ... wrap): decode bitwise unequal 0 of 19.9 M (layer 5) / 31.5 M (layer 17) values vs torch formula; encode code mismatches 0 of 19.9 M / 31.5 M. Engine 8-item hash: quad (E-0181 copy) c088907d... reproduced; R2H 799947bb... (differs as designed)"}
+{"t": "2026-12-21 03:44", "run": "", "result": "engine warm, first 30 s (256 rows): R2H 6,258 tok/s (step 40.9 ms) vs rtn 6,432 (39.8) vs quad 5,172 (49.4); 300 s window R2H 4,390 vs rtn 4,675 vs quad 3,788; kernel target (<= +10 % over rtn) met by R2H (+9.3 %); 6,000 gate met in first interval, not in sustained window by any codec"}
+{"t": "2026-12-21 03:44", "run": "", "result": "extended paired set (post hoc, not frozen): R2H vs quad on 730 disjoint MATH +2.9 pp [-0.1, +5.9]; pooled 930 +1.6 [-1.0, +4.2]; PoC 200 frozen rule: R2H -3.0 [-8.0, +2.0] REJECT, control quad+table -2.5 [-8.0, +3.0]"}
+{"t": "2026-12-21 07:25", "run": "", "result": "F5 frozen run R2H vs quad (fixed prefill), 730 MATH + 546 Zebra x 2 seeds: MATH acc +0.89 [-1.23,+3.01], cap -0.21, finished +0.83; Zebra acc -0.46 [-2.29,+1.37], retention -0.72 [-2.09,+0.64]; margin 2.64 pp (2 x SE 1.32); NON-INFERIOR both; quad rows text-identical to E-0178"}
+23:- 2026-12-21 06:06 follow-up F5: prefill codec fix = E181_CODEC=r2h switch in dithlib170 (psi lattice, 23-bit d, reciprocal-product level y) used by d170.fit_dither; verify with E170_TEST join check (GPU 3).
+25:- 2026-12-21 06:08 F5: prefill fix verified (join_differ 0 of 64.4M, 8 prompts 7-9 pieces); frozen rule written and sha256 recorded; budget raised 6->9 GPU-h for 8 runs x ~0.43 GPU-h plus checks; launching on gpus 3,4,5
+26:- 2026-12-21 07:25 result: F5 frozen run R2H vs quad (fixed prefill), 730 MATH + 546 Zebra x 2 seeds: MATH acc +0.89 [-1.23,+3.01], cap -0.21, finished +0.83; Zebra acc -0.46 [-2.29,+1.37], retention -0.72 [-2.09,+0.64]; margin 2.64 pp (2 x SE 1.32); NON-INFERIOR both; quad rows text-identical to E-0178
+27:- 2026-12-21 07:25 F5 done: join check 0 differences; 8 frozen runs scored; non-inferior on MATH and Zebra; finding.md updated (denominator, wording, prefill bug). Note: stray log line 'start log line time:' earlier was accidental
+
+exec
+/bin/bash -lc "cd ../..; cat results/f5/*; ls -l results results/poc* runs; cat code/stages/*f5*; grep -nE 'R2H|E181|dither|join|stage|psi|recip' code/{d170,dithlib170,var/V_R2H}.py; ls /SSD/actquant_rloop/E-0181/f5; wc -lc results/out/*log results/out/*json" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 176ms:
+math ['quad', 'r2h']
+math acc r2h 79.18 quad 78.29 diff +0.89 [-1.23, 3.01]
+math cap r2h 15.48 quad 15.68 diff -0.21 [-1.92, 1.51]
+math facc r2h 93.68 quad 92.85 diff +0.83 [-0.71, 2.32]
+math n 730 seeds [172001, 172002] NON-INFERIOR
+zebra ['quad', 'r2h']
+zebra acc r2h 85.44 quad 85.90 diff -0.46 [-2.29, 1.37]
+zebra cap r2h 12.00 quad 12.27 diff -0.27 [-1.65, 1.10]
+zebra facc r2h 97.09 quad 97.91 diff -0.83 [-2.26, 0.62]
+zebra ret r2h 97.29 quad 98.02 diff -0.72 [-2.09, 0.64]
+zebra n 546 seeds [172001, 172002] NON-INFERIOR
+2026-12-20T21:08:26Z start r2h_math_s1 gpu 3
+2026-12-20T21:08:46Z start quad_math_s1 gpu 4
+2026-12-20T21:09:06Z start r2h_zebra_s1 gpu 5
+2026-12-20T21:29:17Z done r2h_math_s1 gpu 3 rc 0
+2026-12-20T21:29:17Z start quad_zebra_s1 gpu 3
+2026-12-20T21:29:57Z done r2h_zebra_s1 gpu 5 rc 0
+2026-12-20T21:29:57Z start r2h_math_s2 gpu 5
+2026-12-20T21:33:00Z done quad_math_s1 gpu 4 rc 0
+2026-12-20T21:33:01Z start quad_math_s2 gpu 4
+2026-12-20T21:51:03Z done r2h_math_s2 gpu 5 rc 0
+2026-12-20T21:51:03Z start r2h_zebra_s2 gpu 5
+2026-12-20T21:52:32Z done quad_zebra_s1 gpu 3 rc 0
+2026-12-20T21:52:32Z start quad_zebra_s2 gpu 3
+2026-12-20T21:56:53Z done quad_math_s2 gpu 4 rc 0
+2026-12-20T22:11:40Z done r2h_zebra_s2 gpu 5 rc 0
+2026-12-20T22:15:34Z done quad_zebra_s2 gpu 3 rc 0
+{
+ "math": {
+  "acc": {
+   "r2h": 79.17808219178082,
+   "quad": 78.2876712328767,
+   "diff": 0.8904109589041127,
+   "lo": -1.2328767123287747,
+   "hi": 3.013698630136986
+  },
+  "cap": {
+   "r2h": 15.479452054794521,
+   "quad": 15.684931506849315,
+   "diff": -0.205479452054794,
+   "lo": -1.9178082191780828,
+   "hi": 1.506849315068493
+  },
+  "facc": {
+   "r2h": 93.67909238249594,
+   "quad": 92.85134037367993,
+   "diff": 0.827752008816006,
+   "lo": -0.7126705924705927,
+   "hi": 2.316125166679364
+  },
+  "verdict": "NON-INFERIOR",
+  "n_items": 730,
+  "seeds": [
+   172001,
+   172002
+  ]
+ },
+ "zebra": {
+  "acc": {
+   "r2h": 85.43956043956044,
+   "quad": 85.8974358974359,
+   "diff": -0.4578754578754598,
+   "lo": -2.289377289377285,
+   "hi": 1.3736263736263652
+  },
+  "cap": {
+   "r2h": 11.996336996336996,
+   "quad": 12.27106227106227,
+   "diff": -0.27472527472527375,
+   "lo": -1.6483516483516478,
+   "hi": 1.0989010989010968
+  },
+  "facc": {
+   "r2h": 97.08636836628513,
+   "quad": 97.91231732776617,
+   "diff": -0.8259489614810462,
+   "lo": -2.2577251589485883,
+   "hi": 0.618805366237484
+  },
+  "ret": {
+   "r2h": 97.29448491155047,
+   "quad": 98.01670146137788,
+   "diff": -0.722216549827408,
+   "lo": -2.089977014307749,
+   "hi": 0.6442907107509717
+  },
+  "verdict": "NON-INFERIOR",
+  "n_items": 546,
+  "seeds": [
+   172001,
+   172002
+  ]
+ }
+}[d170] DM 1 joins {"rows": 8, "layers_checked": 192} ORD {"calls": 404, "enc_values": 210501632, "enc_stage_differ": 3, "enc_full_differ": 7043, "enc_full_heads": 12848, "enc_full_heads_differ": 58, "rf_c_heads_differ": 55, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 210501632, "step_big": 0, "step_max_rel": 5.488375336426543e-07, "step_nonzero": 92814621, "rows": 1168, "join_values": 64356352, "join_differ": 0, "join_rows": 8, "step_big_heads": 0}
+results:
+total 28
+drwxr-xr-x 2 leesangjun usercl    94 Dec 21 07:25 f5
+-rw-r--r-- 1 leesangjun usercl 13452 Dec 21 07:25 finding.md
+-rw-r--r-- 1 leesangjun usercl  2747 Dec 21 06:08 frozen_rule_f5.md
+-rw-r--r-- 1 leesangjun usercl    92 Dec 21 06:08 frozen_rule_f5.sha256
+drwxr-xr-x 3 leesangjun usercl  4096 Dec 21 03:43 out
+drwxr-xr-x 2 leesangjun usercl    57 Dec 21 03:43 poc
+drwxr-xr-x 2 leesangjun usercl    57 Dec 21 03:43 poc730
+
+results/poc:
+total 140
+-rw-r--r-- 1 leesangjun usercl   1143 Dec 21 03:17 cmp181.json
+-rw-r--r-- 1 leesangjun usercl 136494 Dec 21 03:43 scored.jsonl
+
+results/poc730:
+total 128
+-rw-r--r-- 1 leesangjun usercl    381 Dec 21 03:37 cmp730.json
+-rw-r--r-- 1 leesangjun usercl 124250 Dec 21 03:43 scored.jsonl
+
+runs:
+total 0
+#!/bin/bash
+# f5worker.sh GPU : claim jobs from the frozen F5 list (mkdir lock), start only when the GPU shows < 100 MiB
+G=$1; R=/SSD/actquant_rloop/E-0181; cd $R; O=$R/f5/out; mkdir -p $O $R/f5/lock
+MATH=/SSD/actquant_rloop/E-0178/conf/math730.json; ZEB=/SSD/actquant_rloop/E-0169/p3/items_final/ZEBRA_MANIFEST169.json
+PLAN=/SSD/actquant_rloop/E-0169/p4/PLANS/HX1017.pt
+for J in r2h:math:1 quad:math:1 r2h:zebra:1 quad:zebra:1 r2h:math:2 quad:math:2 r2h:zebra:2 quad:zebra:2; do
+  IFS=: read ARM TASK S <<< "$J"; N=${ARM}_${TASK}_s$S
+  mkdir $R/f5/lock/$N 2>/dev/null || continue
+  while [ "$(nvidia-smi -i $G --query-gpu=memory.used --format=csv,noheader,nounits)" -ge 100 ]; do sleep 30; done
+  [ $TASK = math ] && IT=$MATH || IT=$ZEB
+  if [ $ARM = r2h ]; then ENG=eng_R2H; export E181_CODEC=r2h; else ENG=eng; unset E181_CODEC; fi
+  echo "$(date -u +%FT%TZ) start $N gpu $G" >> $R/f5/f5.log
+  GPU=$G bash code/stages/serve181.sh $N $ENG $PLAN $TASK $((162000+S)) $IT $O
+  echo "$(date -u +%FT%TZ) done $N gpu $G rc $?" >> $R/f5/f5.log
+done
+code/d170.py:1:"""E-0170 engine glue for the subtractive-dither codec (env E170_DM = 0 off | 1 quad | 2 iid; E170_SEEDBASE = engine seed for the iid sequence seed).
+code/d170.py:4:  python (HF path, one prompt per forward); join copies the count into the device row TT[layer, row]; each decode step reads t = TT (the encode count of this step), decodes the stored state
+code/d170.py:23:def dither_d(t, key, seed):
+code/d170.py:26:    if DM == 1: return D.dither_quad(t, D.psi32(key))
+code/d170.py:27:    return D.dither_iid(t, key, seed)
+code/d170.py:30:def fit_dither(x, bits, w, layer, t, seed, base_fit, group=32, u=None):
+code/d170.py:31:    """statecodecs.fit_codes format (dec, z, rf, c, integer); width-2 heads dithered with the phase of encode count t."""
+code/d170.py:38:    d = dither_d(t, key, seed)
+code/d170.py:47:    print('[d170] DM', DM, 'joins', json.dumps(JOINS), 'ORD', json.dumps(ORD), flush=True)
+code/d170.py:51:    """patch statecodecs.fit_codes (prefill encodes), the build (quantize counter, prefill hook), join (row counters), engine98y's oracle (test mode)."""
+code/d170.py:58:        return fit_dither(x, bits, w, CUR['layer'], CUR['t'], CUR['seed'], base_fit, group, u)
+code/d170.py:60:    def patch_join():
+code/d170.py:61:        j0 = SF.FastStore.join
+code/d170.py:63:        def join(s, sl, r, c1):
+code/d170.py:75:            if TEST:                    # HF-side recon of the prompt-end state (phase t_pe) == torch decode of the joined codes with the kernel-side phase TT - 1 (bitwise)
+code/d170.py:81:                        ORD['join_values'] = ORD.get('join_values', 0) + got.numel(); ORD['join_differ'] = ORD.get('join_differ', 0) + int((got != x[0, h].float()).sum())
+code/d170.py:82:                ORD['join_rows'] = ORD.get('join_rows', 0) + 1
+code/d170.py:84:        if not getattr(SF.FastStore.join, '_d170', False):
+code/d170.py:85:            join._d170 = True; SF.FastStore.join = join
+code/d170.py:90:        patch_join()
+code/d170.py:128:ORD = dict(calls=0, enc_values=0, enc_stage_differ=0, enc_full_differ=0, enc_full_heads=0, enc_full_heads_differ=0, rf_c_heads_differ=0, dec_values=0, dec_differ=0, dec_max=0.0,
+code/d170.py:132:def _dec_codes(L, d, rows, h, tl_, sd_, layer, dither=True):
+code/d170.py:141:    dd = torch.stack([dither_d(int(t), key, int(sd) & 0xFFFFFFFF) for t, sd in zip(tl_, sd_)])
+code/d170.py:146:    """E-0170 oracle for the dither modes (replaces engine98y._oracle).  t_row = TT before this call (the encode count of this step).
+code/d170.py:147:    (1) stage check: expected = dither-encode of the kernel's own O' tile X with the kernel's stored (rr, c) (decoded back) == decode of the stored codes: exact, 0 expected.
+code/d170.py:148:    (2) full check: expected = the reference fit (ref163.fit_parts) of X, then the same dithered stage, vs the stored decode: unequal only where rf / c differ (the rtn classes of E-0168).
+code/d170.py:160:        O['enc_values'] += exp1.numel(); O['enc_stage_differ'] += int((exp1 != got).sum())
+code/dithlib170.py:1:"""E-0170: subtractive-dither phases, 32-bit integer arithmetic with exact wrap-around (torch reference; the Triton kernel uses the same formulas on uint32).
+code/dithlib170.py:5:  psi    = H(H(key) ^ 0xA5170001)                                                              (never stored)
+code/dithlib170.py:6:  quad:  P_t = (t*t * 0x9E3779B9 + t * psi) mod 2^32 ;  d = (P_t >> 8) * 2^-24 - 1/2            (phi * 2^32 = 0x9E3779B9; t = encode count of the sequence, from 0)
+code/dithlib170.py:12:R2H = os.environ.get('E181_CODEC', '') == 'r2h'      # E-0181: R2H codec on every torch-side encode / decode (prefill piece ends, prompt end, join checks); default off = E-0170 codec
+code/dithlib170.py:30:def psi32(key):
+code/dithlib170.py:31:    if R2H:      # key = (layer * 64 + head) * 16384 + i * 128 + j  ->  psi = blk * 0x9E3779B9 + i * 0xC13FA9A9 + j * 0x91E10DA5 (mod 2^32), as V_R2H.py
+code/dithlib170.py:37:    if R2H: return (P >> 9).float() * (2.0 ** -23) - 0.5      # 23 mantissa bits (V_R2H.py: bitcast(0x3F800000 | (P >> 9)) - 1.5)
+code/dithlib170.py:42:    """y = x / (rf c) for the dithered level; R2H: 2 * ((x * (0.5 * (1 / rf))) * (1 / c)) (reciprocal products, 0 where rf or c is 0), else IEEE x / s"""
+code/dithlib170.py:43:    if not R2H: return torch.where(s != 0, xf / s, torch.zeros_like(xf))
+code/dithlib170.py:48:def dither_quad(t, psi):
+code/dithlib170.py:49:    P = ((t * t * PHI32) & M32) + ((t * psi) & M32)
+code/dithlib170.py:53:def dither_iid(t, key, seed):
+code/dithlib170.py:59:    """U [n,H,K,V] fp32, s = rf*c same shape (or broadcast), d [H,K,V]: decoded value of the dithered encode."""
+code/var/V_R2H.py:51:    """dither d in [-1/2, 1/2) for encode count t (uint32 scalar), key uint32 [K, CB] (E-0170 dithlib170): DM 1 = quad, 2 = iid.  E-0181 variant R2 additive lattice psi = off(layer, head) + i g1 + j g2 (per-row and per-column terms, one add per element): DM 1 psi replaced""" 
+code/var/V_R2H.py:88:            hh = tl.join(h0, h1)                                   # [K, G, 2]
+code/var/V_R2H.py:369:# E-0171: Markstein sites per bit class and dither mode: {class: {dm: mask}} (json, env E171_DX); mask bit 1 = x / rr, 2 = y0 / c0, 4 = y0 / c (see _enc); only masks verified bit-equal are set by the launcher
+ls: cannot access '/SSD/actquant_rloop/E-0181/f5': No such file or directory
+    34   2160 results/out/chain181.log
+     2    114 results/out/chk181_L17.log
+     2    114 results/out/chk181_L5.log
+    36   1665 results/out/eq_FG.json.log
+    49   5794 results/out/eq_h2.json.log
+    47   5704 results/out/eq_pt.json.log
+     4    791 results/out/kb1.log
+     5    392 results/out/kb2.log
+     6    634 results/out/kb3.log
+     6    511 results/out/kb4.log
+     6    503 results/out/kb5.log
+    25   2255 results/out/ref181_a.log
+    25   2267 results/out/ref181_c.log
+    25   1586 results/out/ref181e_a.log
+    25   1592 results/out/ref181e_c.log
+   361   3107 results/out/gather181.json
+    53    815 results/out/kb1.json
+    25    390 results/out/kb2.json
+    35    589 results/out/kb3.json
+    29    482 results/out/kb4.json
+    29    476 results/out/kb5.json
+   190   1561 results/out/ptxcount181.json
+     0 256312 results/out/ref181_a.json
+     0 253566 results/out/ref181_c.json
+     0 170862 results/out/ref181e_a.json
+     0 169174 results/out/ref181e_c.json
+  1019 883416 total
+
+exec
+/bin/bash -lc "cd ../..; cat results/out/{kb*.log,chk*log,hash181.txt} results/poc*/cmp* results/frozen_rule_f5.sha256; grep -nE '255|511| 63 |heads' results/out/ref*log; grep -nE 'diff|step 0' results/out/eq_{pt,h2}* | head -14; cat code/stages/serve181.sh; grep -nE 'median|time|range|pass|rtn|quad' code/kbench181.py; ls results/out/tp; grep -nE '39437|39,437|77824|77,824|FFMA|spt|probe' log.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 56ms:
+0 MiB
+0 {'final_dm0': 17.02, 'final_dm1': 27.7, 'H2_dm0': 17.01, 'H2_dm1': 23.97, 'V_H1_dm0': 17.01, 'V_H1_dm1': 25.45, 'V_R2_dm0': 17.02, 'V_R2_dm1': 21.06, 'V_L1_dm0': 17.02, 'V_L1_dm1': 22.95, 'V_K_dm0': 17.02, 'V_K_dm1': 21.58}
+1 {'final_dm0': 17.02, 'final_dm1': 27.72, 'H2_dm0': 17.02, 'H2_dm1': 23.98, 'V_H1_dm0': 17.02, 'V_H1_dm1': 25.45, 'V_R2_dm0': 17.02, 'V_R2_dm1': 21.06, 'V_L1_dm0': 16.56, 'V_L1_dm1': 22.67, 'V_K_dm0': 16.47, 'V_K_dm1': 20.91}
+{"final_dm0": [17.02, 17.02], "final_dm1": [27.7, 27.72], "H2_dm0": [17.01, 17.02], "H2_dm1": [23.97, 23.98], "V_H1_dm0": [17.01, 17.02], "V_H1_dm1": [25.45, 25.45], "V_R2_dm0": [17.02, 17.02], "V_R2_dm1": [21.06, 21.06], "V_L1_dm0": [17.02, 16.56], "V_L1_dm1": [22.95, 22.67], "V_K_dm0": [17.02, 16.47], "V_K_dm1": [21.58, 20.91]}
+0 MiB
+0 {'final_dm0': 17.02, 'final_dm1': 27.72, 'V_R2_dm1': 21.06, 'V_R2D_dm1': 19.3}
+1 {'final_dm0': 17.03, 'final_dm1': 27.74, 'V_R2_dm1': 21.07, 'V_R2D_dm1': 19.32}
+2 {'final_dm0': 17.02, 'final_dm1': 27.71, 'V_R2_dm1': 20.54, 'V_R2D_dm1': 18.7}
+{"final_dm0": [17.02, 17.03, 17.02], "final_dm1": [27.72, 27.74, 27.71], "V_R2_dm1": [21.06, 21.07, 20.54], "V_R2D_dm1": [19.3, 19.32, 18.7]}
+0 MiB
+0 {'final_dm0': 17.03, 'final_dm1': 27.75, 'V_R2D_dm1': 19.31, 'V_R2E_dm1': 19.19, 'V_R2F_dm1': 19.03}
+1 {'final_dm0': 17.01, 'final_dm1': 27.74, 'V_R2D_dm1': 19.31, 'V_R2E_dm1': 19.21, 'V_R2F_dm1': 19.03}
+2 {'final_dm0': 17.02, 'final_dm1': 27.66, 'V_R2D_dm1': 18.84, 'V_R2E_dm1': 18.59, 'V_R2F_dm1': 18.41}
+3 {'final_dm0': 16.48, 'final_dm1': 27.04, 'V_R2D_dm1': 18.69, 'V_R2E_dm1': 18.58, 'V_R2F_dm1': 18.41}
+{"final_dm0": [17.03, 17.01, 17.02, 16.48], "final_dm1": [27.75, 27.74, 27.66, 27.04], "V_R2D_dm1": [19.31, 19.31, 18.84, 18.69], "V_R2E_dm1": [19.19, 19.21, 18.59, 18.58], "V_R2F_dm1": [19.03, 19.03, 18.41, 18.41]}
+0 MiB
+0 {'final_dm0': 17.02, 'final_dm1': 27.73, 'V_R2F_dm1': 19.03, 'V_R2G_dm1': 18.75}
+1 {'final_dm0': 17.03, 'final_dm1': 27.74, 'V_R2F_dm1': 19.03, 'V_R2G_dm1': 18.74}
+2 {'final_dm0': 17.01, 'final_dm1': 27.74, 'V_R2F_dm1': 19.03, 'V_R2G_dm1': 18.74}
+3 {'final_dm0': 17.01, 'final_dm1': 27.35, 'V_R2F_dm1': 18.42, 'V_R2G_dm1': 18.12}
+{"final_dm0": [17.02, 17.03, 17.01, 17.01], "final_dm1": [27.73, 27.74, 27.74, 27.35], "V_R2F_dm1": [19.03, 19.03, 19.03, 18.42], "V_R2G_dm1": [18.75, 18.74, 18.74, 18.12]}
+0 MiB
+0 {'final_dm0': 17.02, 'final_dm1': 27.74, 'V_R2G_dm1': 18.73, 'V_R2H_dm1': 18.6}
+1 {'final_dm0': 17.02, 'final_dm1': 27.75, 'V_R2G_dm1': 18.74, 'V_R2H_dm1': 18.6}
+2 {'final_dm0': 17.01, 'final_dm1': 27.75, 'V_R2G_dm1': 18.73, 'V_R2H_dm1': 18.6}
+3 {'final_dm0': 17.01, 'final_dm1': 27.72, 'V_R2G_dm1': 18.7, 'V_R2H_dm1': 18.01}
+{"final_dm0": [17.02, 17.02, 17.01, 17.01], "final_dm1": [27.74, 27.75, 27.75, 27.72], "V_R2G_dm1": [18.73, 18.74, 18.73, 18.7], "V_R2H_dm1": [18.6, 18.6, 18.6, 18.01]}
+decode: values 31457280 bitwise unequal 0 max abs diff 0.0
+encode: codes 31457280 mismatch 0 zero-step elements 0
+decode: values 19922944 bitwise unequal 0 max abs diff 0.0
+encode: codes 19922944 mismatch 0 zero-step elements 0
+r2h 799947bbc13c15800e2e1c226b5cb8731b168974c8f1d1ca9cb603f2fcc6e345 9696 248.5
+quad c088907d6afd86cb01361b2b7fb1078ec54e2917bb04cb65e08b6e276975bc73 9696 174.5
+{
+ "b1": {
+  "n": 200,
+  "acc": 23.5,
+  "cap": 76.0,
+  "mean_gen": 13916.3
+ },
+ "b2": {
+  "n": 200,
+  "acc": 87.5,
+  "cap": 10.0,
+  "mean_gen": 6042.865
+ },
+ "c2dp": {
+  "n": 200,
+  "acc": 63.5,
+  "cap": 35.5,
+  "mean_gen": 9639.935
+ },
+ "hx": {
+  "n": 200,
+  "acc": 80.5,
+  "cap": 15.5,
+  "mean_gen": 6932.645
+ },
+ "h2tab": {
+  "n": 200,
+  "acc": 78.0,
+  "cap": 15.5,
+  "mean_gen": 6952.695
+ },
+ "qre": {
+  "n": 200,
+  "acc": 80.5,
+  "cap": 15.5,
+  "mean_gen": 6932.645
+ },
+ "r2g": {
+  "n": 200,
+  "acc": 77.5,
+  "cap": 17.5,
+  "mean_gen": 6837.635
+ },
+ "r2h": {
+  "n": 200,
+  "acc": 77.5,
+  "cap": 17.5,
+  "mean_gen": 6837.635
+ },
+ "r2h_vs_hx": {
+  "n": 200,
+  "acc_a": 77.5,
+  "acc_b": 80.5,
+  "diff": -3.0,
+  "lo": -8.0,
+  "hi": 2.0,
+  "b_only": 16,
+  "a_only": 10,
+  "frozen_rule": "reject"
+ },
+ "qre_vs_hx": {
+  "n": 200,
+  "acc_a": 80.5,
+  "acc_b": 80.5,
+  "diff": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "b_only": 0,
+  "a_only": 0,
+  "frozen_rule": "quality-preserving"
+ },
+ "r2h_vs_qre": {
+  "n": 200,
+  "acc_a": 77.5,
+  "acc_b": 80.5,
+  "diff": -3.0,
+  "lo": -8.0,
+  "hi": 2.0,
+  "b_only": 16,
+  "a_only": 10,
+  "frozen_rule": "reject"
+ }
+}{
+ "n": 730,
+ "r2h_acc": 80.41095890410959,
+ "hx_acc": 77.53424657534246,
+ "r2h_cap": 14.520547945205479,
+ "hx_cap": 16.43835616438356,
+ "diff": 2.8767123287671232,
+ "lo": -0.136986301369863,
+ "hi": 5.89041095890411,
+ "r2h_only": 73,
+ "hx_only": 52,
+ "same_ngen": 66,
+ "pooled": {
+  "n": 930,
+  "diff": 1.6129032258064515,
+  "lo": -0.967741935483871,
+  "hi": 4.193548387096775
+ }
+}c78505d4fc1e54d17a5e85bfdbcd3f33696d1d6c1d799a138c72d4ba07b8f2fd  results/frozen_rule_f5.md
+results/out/ref181_a.log:20:19 26 {'rtn': 255.6, 'quad': 171.3, 'r2': 172.8, 'h1': 174.1, 'l1': 174.1} uneq 2 44 s
+results/out/ref181_a.log:25:{"rtn": {"63": 0.3155, "127": 0.4283, "255": 0.5176, "511": 0.5683}, "quad": {"63": 0.3178, "127": 0.3679, "255": 0.3942, "511": 0.4022}, "r2": {"63": 0.3158, "127": 0.3667, "255": 0.3919, "511": 0.4037}, "h1": {"63": 0.3257, "127": 0.3774, "255": 0.3986, "511": 0.4073}, "l1": {"63": 0.3202, "127": 0.369, "255": 0.3906, "511": 0.403}}
+results/out/ref181_c.log:25:{"rtn": {"63": 0.315, "127": 0.4472, "255": 0.5153, "511": 0.6163}, "quad": {"63": 0.3311, "127": 0.387, "255": 0.404, "511": 0.4308}, "r2": {"63": 0.3302, "127": 0.3855, "255": 0.4015, "511": 0.4299}, "h1": {"63": 0.3351, "127": 0.3956, "255": 0.4097, "511": 0.4371}, "l1": {"63": 0.3317, "127": 0.3842, "255": 0.403, "511": 0.4319}}
+results/out/ref181e_a.log:20:19 26 {'rtn': 255.6, 'quad': 171.3, 'r2e': 172.0} uneq 2 35 s
+results/out/ref181e_a.log:25:{"rtn": {"63": 0.3155, "127": 0.4283, "255": 0.5176, "511": 0.5683}, "quad": {"63": 0.3178, "127": 0.3679, "255": 0.3942, "511": 0.4022}, "r2e": {"63": 0.3159, "127": 0.3665, "255": 0.392, "511": 0.4044}}
+results/out/ref181e_c.log:25:{"rtn": {"63": 0.315, "127": 0.4472, "255": 0.5153, "511": 0.6163}, "quad": {"63": 0.3311, "127": 0.387, "255": 0.404, "511": 0.4308}, "r2e": {"63": 0.3302, "127": 0.3851, "255": 0.4022, "511": 0.4303}}
+results/out/eq_pt.json.log:2:DM 0 compared 64 differ 0
+results/out/eq_pt.json.log:3:  DIFF dm 1 layer 0 step 0 aux 4
+results/out/eq_pt.json.log:4:  DIFF dm 1 layer 0 step 0 X(O prime) 3761256
+results/out/eq_pt.json.log:7:  DIFF dm 1 layer 0 step 0 o 2
+results/out/eq_pt.json.log:23:  DIFF dm 1 layer 5 step 0 aux 16
+results/out/eq_pt.json.log:24:  DIFF dm 1 layer 5 step 0 X(O prime) 6440986
+results/out/eq_pt.json.log:27:  DIFF dm 1 layer 5 step 0 o 2
+results/out/eq_pt.json.log:46:DM 1 compared 64 differ 27
+results/out/eq_h2.json.log:2:DM 0 compared 64 differ 0
+results/out/eq_h2.json.log:3:  DIFF dm 1 layer 0 step 0 aux 9
+results/out/eq_h2.json.log:4:  DIFF dm 1 layer 0 step 0 X(O prime) 3353660
+results/out/eq_h2.json.log:25:  DIFF dm 1 layer 5 step 0 codes 4
+results/out/eq_h2.json.log:26:  DIFF dm 1 layer 5 step 0 aux 13
+results/out/eq_h2.json.log:27:  DIFF dm 1 layer 5 step 0 X(O prime) 5744283
+#!/bin/bash
+# serve181.sh NAME ENGDIR PLANFILE TASK SEED ITEMS OUTDIR : one (arm, task, seed) PoC run on GPU 1 (E-0177 serve177.sh settings: E-0173 engine settings, quad DM 1, chunk path, cap 16,384, MF 512), kernel from ENGDIR
+NAME=$1; export ENGDIR=$2; PLAN=$3; TASK=$4; SEED=$5; ITEMS=$6; OUT=$7
+source /SSD/actquant_rloop/E-0181/code/env171x.sh
+source /SSD/actquant_rloop/E-0181/code/dx_env.sh
+export CUDA_VISIBLE_DEVICES=${GPU:-1} E170_DM=1 E126_BP=0 E169_CHUNK=128 E168_PLAN=$PLAN E98T_MARGIN=4 E126_S=1 E126_AUTO=$X159/auto159.json:auto_max E93_MF=512
+[ "$E171_PT" = 1 ] && echo table
+mkdir -p $OUT; cd /SSD/actquant_rloop/E-0181/out
+( while true; do echo "$(date +%s) $(nvidia-smi -i ${GPU:-1} --query-gpu=memory.used --format=csv,noheader,nounits)"; sleep 5; done ) > $OUT/$NAME.mem.log 2>/dev/null &
+PP=$!
+python -u /SSD/actquant_rloop/E-0181/code/run170.py --row K3P --task $TASK --seed $SEED --name $NAME --out $OUT --items $ITEMS --cap 16384 > $OUT/$NAME.run.log 2>&1
+rc=$?; kill $PP; exit $rc
+1:"""E-0181 kernel timing: modules given by path (name=path ...), 24 layers of plan DB7, N=256 rows, synthetic state as kbench170, CUDA events, median of R of the 24-layer pass,
+2:DM 0 (rtn) and DM 1 (quad) per module, interleaved passes. GPU alone. usage: kbench181.py out.json N R PASSES name=path ..."""
+14:for j in range(24):
+22:TT = torch.full((24, N), 300, dtype=torch.int32, device=dev); SB = torch.arange(N, dtype=torch.int32, device=dev); res = {}
+23:for ps in range(PASSES):
+27:            for rep in range(R + 3):
+32:                e1.record(); torch.cuda.synchronize(); ts.append(e0.elapsed_time(e1))
+w181_quad_a.log
+w181_quad_b.log
+w181_r2h_a.log
+w181_r2h_b.log
+w181_rtn_a.log
+w181_rtn_b.log
+17:- 2026-12-21 02:57 result: kernel semantic check of R2H (probe copy, mixed per-row encode counters 0, 1, 2^31-1, 2^32-1 ... wrap): decode bitwise unequal 0 of 19.9 M (layer 5) / 31.5 M (layer 17) values vs torch formula; encode code mismatches 0 of 19.9 M / 31.5 M. Engine 8-item hash: quad (E-0181 copy) c088907d... reproduced; R2H 799947bb... (differs as designed)
+
+exec
+/bin/bash -lc "cd ../..; nl -ba code/kbench181.py; cat code/gather181.py; grep -nE '30\\. |30\\.|300\\.|window' results/out/tp/* | cut -c1-210 | head -24; grep -nE 'r2e|mean|sum|plan|512|255' code/dith181.py; grep -nE 'dec_|step_|enc_|y_level|level_y|D\\.' code/d170.py; grep -nE 'parsed|solution|172000|hit_cap' ../E-0177/code/score177.py; grep -nE 'spills|total|dm|ops|R2H|quad|rtn' results/out/ptxcount181.json; grep -nE 'count|spill|ops|64' code/ptxcount181.py; grep -m1 'r2h' results/poc/scored.jsonl; ls ../E-0178/results/conf" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ exited 2 in 21ms:
+     1	"""E-0181 kernel timing: modules given by path (name=path ...), 24 layers of plan DB7, N=256 rows, synthetic state as kbench170, CUDA events, median of R of the 24-layer pass,
+     2	DM 0 (rtn) and DM 1 (quad) per module, interleaved passes. GPU alone. usage: kbench181.py out.json N R PASSES name=path ..."""
+     3	import os, sys, json, torch, importlib.util
+     4	out = sys.argv[1]; N = int(sys.argv[2]); R = int(sys.argv[3]); PASSES = int(sys.argv[4]); specs = [a.split('=', 1) for a in sys.argv[5:]]
+     5	os.environ['E93_MF'] = str(N)
+     6	def load(name, path):
+     7	    sp = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(sp); sys.modules[name] = m; sp.loader.exec_module(m); return m
+     8	import gdn126 as G0, state98f as SF
+     9	mods = {n: load('gsb_' + n, p) for n, p in specs}
+    10	dev = 'cuda'; plan = torch.load('/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt', map_location='cpu')['plan']; K = V = 128; M = SF.M_PW
+    11	auto = json.load(open(os.environ['E126_AUTO'].rsplit(':', 1)[0]))[os.environ['E126_AUTO'].rsplit(':', 1)[1]]
+    12	PERS = {n: m.per_from(auto) for n, m in mods.items()}
+    13	g = torch.Generator(device=dev).manual_seed(5); layers = []
+    14	for j in range(24):
+    15	    bits = torch.as_tensor(plan[j][0]).int(); L = G0.Lay(bits, plan[j][1].float(), dev); Hh = bits.numel(); Hk = 16
+    16	    d = dict(codes=torch.randint(0, 256, (N, L.NB), dtype=torch.uint8, device=dev, generator=g), aux=(torch.rand(N, L.NA, device=dev, generator=g) * 0.05 + 0.01).half(),
+    17	             qp=torch.randint(0, 120, (N, M, Hh, K), dtype=torch.uint8, device=dev, generator=g), qps=torch.rand(N, M, Hh, device=dev, generator=g) * 0.01,
+    18	             qv=torch.randint(0, 120, (N, M, Hh, V), dtype=torch.uint8, device=dev, generator=g), qvs=torch.rand(N, M, Hh, device=dev, generator=g) * 0.01)
+    19	    inp = dict(qc=torch.randn(N * Hk, K, device=dev, generator=g).bfloat16(), kc=torch.randn(N * Hk, K, device=dev, generator=g).bfloat16(), vc=torch.randn(N * Hh, V, device=dev, generator=g).bfloat16(),
+    20	               gc=-torch.rand(N * Hh, device=dev, generator=g) * 0.1, bc=torch.rand(N * Hh, device=dev, generator=g), o=torch.empty(N * Hh, V, dtype=torch.bfloat16, device=dev), SS=torch.zeros(N, Hh, K, V, device=dev))
+    21	    layers.append((j, L, d, inp, Hh, Hk))
+    22	TT = torch.full((24, N), 300, dtype=torch.int32, device=dev); SB = torch.arange(N, dtype=torch.int32, device=dev); res = {}
+    23	for ps in range(PASSES):
+    24	    for n, mod in mods.items():
+    25	        for DM in ((0, 1) if n in os.environ.get('KB_DM0', 'final').split(',') else (1,)):
+    26	            ts = []
+    27	            for rep in range(R + 3):
+    28	                e0 = torch.cuda.Event(enable_timing=True); e1 = torch.cuda.Event(enable_timing=True); e0.record()
+    29	                for j, L, d, inp, Hh, Hk in layers:
+    30	                    kw = dict(dm=DM, tt=TT[j], sb=SB, ly=j) if DM else {}
+    31	                    mod.step(inp['qc'], inp['kc'], inp['vc'], inp['gc'], inp['bc'], inp['o'], L, d, inp['SS'], L.xcls, 1, N, Hh, Hk, K, V, M, NW=4, per=PERS[n], **kw)
+    32	                e1.record(); torch.cuda.synchronize(); ts.append(e0.elapsed_time(e1))
+    33	            ts = sorted(ts[3:]); res.setdefault(f'{n}_dm{DM}', []).append(ts[len(ts) // 2])
+    34	    print(ps, {k: round(v[-1], 2) for k, v in res.items()}, flush=True)
+    35	print(json.dumps({k: [round(x, 2) for x in v] for k, v in res.items()}), flush=True)
+    36	json.dump(dict(N=N, R=R, ms=res), open(out, 'w'), indent=1)
+"""E-0181: window numbers from out/tp/w181_*_{a,b}.log: final tok/s of the 300 s window, first interval after warm-up (256 rows live), decode step ms from the call counts of the first two intervals"""
+import json, re, glob, os
+O = '/SSD/actquant_rloop/E-0181/out'; res = {}
+for f in sorted(glob.glob(f'{O}/tp/w181_*_[ab].log')):
+    n = os.path.basename(f)[:-4]; L = open(f).read()
+    fin = re.findall(r'finished (\d+)s (\d+) tok (\d+) tok/s MF (\d+) B (\d+) peak ([\d.]+) GiB', L)
+    iv = [(int(a), int(b), int(c), int(d)) for a, b, c, d in re.findall(r'\[e98t\] (\d+)s calls (\d+) live (\d+) pool \d+ tok \d+ rate (\d+) tok/s', L)]
+    first = iv[1] if len(iv) > 1 else None; prev = iv[0] if iv else None
+    st = (30000.0 / (first[1] - prev[1])) if first and prev and first[1] > prev[1] else None
+    res[n] = dict(final_tok_s=int(fin[-1][2]) if fin else None, first_interval=first, step_ms=None if st is None else round(st, 1), intervals=iv)
+    print(n, 'window tok/s', res[n]['final_tok_s'], 'first interval', first, 'step ms', res[n]['step_ms'])
+json.dump(res, open(f'{O}/gather181.json', 'w'), indent=1)
+3:usage: python dith170.py cap.pt out.json [T=512] [layers=all]    (copy of work/dith1220/dith.py; per-head errors added)"""
+8:dev = 'cuda'; cap, out = sys.argv[1:3]; T = int(sys.argv[3]) if len(sys.argv) > 3 else 512
+10:CK = [63, 127, 255, 511]; ARMS = os.environ.get('E181_ARMS', 'rtn,quad,r2,h1,l1,r2e').split(','); SEED = 170001
+11:C = torch.load(cap, map_location='cpu'); plan = torch.load('/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt', map_location='cpu')['plan']
+15:    b0 = torch.as_tensor(plan[j][0]).int(); ix = (b0 == 2).nonzero()[:, 0]
+18:    bits = b0[ix].to(dev); w = plan[j][1][ix].to(dev).float()
+38:                if r == 'r2e':      # variant E/F: 2 d = (P >> 9) 2^-22 - 1 (23 mantissa bits), y = (U * (1/rf)) * (1/c) (reciprocal products)
+46:                yy = (U / rf) / c[:, :, None, :]; zz = (2 * torch.floor(yy / 2) + 1).clamp(-3, 3); uneq += int(((rf * c[:, :, None, :]) * zz != d0).sum())
+50:            Q = torch.einsum('nmhk,nmhv->nhkv', Pq, Vq); nrm[t] = (Sx ** 2).sum((0, 2, 3)).cpu().tolist()
+51:            for r in ARMS: acc[r][t] = ((O[r] + Q - Sx) ** 2).sum((0, 2, 3)).cpu().tolist()
+53:    print(j, H, {r: round(sum(acc[r][CK[-1]]), 1) for r in ARMS}, 'uneq', uneq, round(time.time() - t0), 's', flush=True)
+56:for r in ARMS: res[r] = {str(t): sum(sum(PH[j]['err'][r][str(t)]) for j in PH) / sum(sum(PH[j]['norm'][str(t)]) for j in PH) for t in CK}
+26:    if DM == 1: return D.dither_quad(t, D.psi32(key))
+27:    return D.dither_iid(t, key, seed)
+37:    key = D.keys(layer, torch.arange(H), K, V, x.device)
+39:    y = D.level_y(xf, rf, cc, s)
+80:                        got = _dec_codes(L, dd, [r], h, [int(TT[j, r]) - 1], [int(SB[r])], j)[0][0]
+81:                        ORD['join_values'] = ORD.get('join_values', 0) + got.numel(); ORD['join_differ'] = ORD.get('join_differ', 0) + int((got != x[0, h].float()).sum())
+82:                ORD['join_rows'] = ORD.get('join_rows', 0) + 1
+128:ORD = dict(calls=0, enc_values=0, enc_stage_differ=0, enc_full_differ=0, enc_full_heads=0, enc_full_heads_differ=0, rf_c_heads_differ=0, dec_values=0, dec_differ=0, dec_max=0.0,
+129:           step_values=0, step_big=0, step_max_rel=0.0, step_nonzero=0, rows=0)
+132:def _dec_codes(L, d, rows, h, tl_, sd_, layer, dither=True):
+140:    key = D.keys(layer, torch.tensor([h]), SF.KD, SF.VD, s.device)[0]
+157:        got, s_st, z_st, dd = _dec_codes(L, d, rows, h, tl_, sd_, j)              # stored after this step (phase of t)
+159:        exp1 = D.enc_dec(Xh, s_st, dd)
+160:        O['enc_values'] += exp1.numel(); O['enc_stage_differ'] += int((exp1 != got).sum())
+164:        exp2 = D.enc_dec(Xh, sref, dd); df = (exp2 != got)
+165:        O['enc_full_differ'] += int(df.sum()); O['enc_full_heads'] += len(rows); O['enc_full_heads_differ'] += int(df.flatten(1).any(-1).sum())
+168:        prev, _, _, _ = _dec_codes(L, d0, rows, h, [t - 1 for t in tl_], sd_, j)
+185:        O['step_values'] += dif.numel(); O['step_nonzero'] += int((dif > 0).sum()); big = (dif / sc) > 1e-4
+186:        O['step_big'] += int(big.sum()); O['step_big_heads'] = O.get('step_big_heads', 0) + int(big.flatten(1).any(-1).sum()); O['step_max_rel'] = max(O['step_max_rel'], float((dif / sc).max()))
+16:        cap = bool(r['hit_cap']) if 'hit_cap' in r else (r.get('n_gen', 0) >= 16384 and '<|im_end|>' not in text[-20:])
+19:        out.append(dict(arm=arm, task=task, seed=172000 + int(s[1]), id=r['id'], value=v, hit_cap=cap, n_gen=r['n_gen'], prompt_len=r.get('prompt_len', r.get('n_in')), think_closed='</think>' in text, text=text))
+2: "rtn": {
+3:  "total": 6883,
+5:  "spills": 68,
+65: "quad": {
+66:  "total": 10734,
+68:  "spills": 152,
+129:  "total": 7421,
+131:  "spills": 70,
+1:"""E-0181: static PTX instruction count of the class-2 _sts kernel (layer 0 of DB7) per module and dither mode; per element = count / 64 (64 elements per thread per 128 x 32 block, 2 warps)"""
+34:        c[re.sub(r'\.(rn|u32|s32|f32|b32|b64|lo|f32x2|s16x2|u16|s16|f16|b16)', '', op)] += 1
+35:    out[nm] = dict(total=sum(c.values()), regs=r.n_regs, spills=r.n_spills, top=c.most_common(14))
+36:    print(nm, out[nm]['total'], 'regs', r.n_regs, 'spills', r.n_spills, flush=True)
+37:json.dump(out, open('/SSD/actquant_rloop/E-0181/out/ptxcount181.json', 'w'), indent=1)
+38:for nm in out: print(nm, out[nm]['total'], 'per element vs rtn: %.1f' % ((out[nm]['total'] - out['rtn']['total']) / 64.0))
+{"arm": "r2h", "task": "math", "seed": 172001, "id": "mathtrain|precalculus|602", "value": 1.0, "hit_cap": false, "n_gen": 899, "prompt_len": 54, "think_closed": true}
+ls: cannot access '../E-0178/results/conf': No such file or directory
+
+exec
+/bin/bash -lc "cd ../..; grep -nE 'finished |calls ' results/out/tp/* | grep -E 'finished |\\] ([0-9]|[23][0-9]|[45][0-9])s ' | cut -c1-200; cat code/dithlib170.py | tail -34; cat code/cmp181.py; grep -nE 'tt|psi|floor|encode|decode|1 /' code/chk181.py; grep -nE 'TT|psi|0x|rcp|1\\.0 /' code/var/V_R2H.py | head -24; grep -nE 'fma|FFMA|probe|column|H2' log.md; cat results/out/kb5.json; grep -nE 'f5|F5' jobs.jsonl; ls ../E-0178/results; cat ../E-0177/code/score177.py | head -22" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 0ms:
+results/out/tp/w181_quad_a.log:8:[e98t] 31s calls 1 live 256 pool 0 tok 512 rate 17 tok/s prefill 256 (30s) tiers {256: 1} peak 43.3 GiB
+results/out/tp/w181_quad_a.log:17:[run168-w181_quad_a] finished 300s 1138148 tok 3794 tok/s MF 256 B 256 peak 43.3 GiB
+results/out/tp/w181_quad_b.log:8:[e98t] 31s calls 1 live 256 pool 0 tok 512 rate 16 tok/s prefill 256 (31s) tiers {256: 1} peak 43.3 GiB
+results/out/tp/w181_quad_b.log:17:[run168-w181_quad_b] finished 300s 1136672 tok 3788 tok/s MF 256 B 256 peak 43.3 GiB
+results/out/tp/w181_r2h_a.log:17:[run168-w181_r2h_a] finished 300s 1053847 tok 3513 tok/s MF 256 B 256 peak 43.3 GiB
+results/out/tp/w181_r2h_b.log:8:[e98t] 31s calls 1 live 256 pool 0 tok 512 rate 17 tok/s prefill 256 (31s) tiers {256: 1} peak 43.3 GiB
+results/out/tp/w181_r2h_b.log:17:[run168-w181_r2h_b] finished 300s 1317003 tok 4390 tok/s MF 256 B 256 peak 43.3 GiB
+results/out/tp/w181_rtn_a.log:8:[e98t] 30s calls 51 live 256 pool 0 tok 13312 rate 443 tok/s prefill 256 (28s) tiers {256: 51} peak 43.3 GiB
+results/out/tp/w181_rtn_a.log:17:[run168-w181_rtn_a] finished 300s 1400223 tok 4667 tok/s MF 256 B 256 peak 43.3 GiB
+results/out/tp/w181_rtn_b.log:8:[e98t] 30s calls 66 live 256 pool 0 tok 17152 rate 571 tok/s prefill 256 (27s) tiers {256: 66} peak 43.3 GiB
+results/out/tp/w181_rtn_b.log:17:[run168-w181_rtn_b] finished 300s 1402589 tok 4675 tok/s MF 256 B 256 peak 43.3 GiB
+
+def psi32(key):
+    if R2H:      # key = (layer * 64 + head) * 16384 + i * 128 + j  ->  psi = blk * 0x9E3779B9 + i * 0xC13FA9A9 + j * 0x91E10DA5 (mod 2^32), as V_R2H.py
+        return ((key >> 14) * 0x9E3779B9 + ((key >> 7) & 127) * 0xC13FA9A9 + (key & 127) * 0x91E10DA5) & M32
+    return H(H(key) ^ 0xA5170001)
+
+
+def to_d(P):
+    if R2H: return (P >> 9).float() * (2.0 ** -23) - 0.5      # 23 mantissa bits (V_R2H.py: bitcast(0x3F800000 | (P >> 9)) - 1.5)
+    return (P >> 8).float() * (2.0 ** -24) - 0.5
+
+
+def level_y(xf, rf, cc, s):
+    """y = x / (rf c) for the dithered level; R2H: 2 * ((x * (0.5 * (1 / rf))) * (1 / c)) (reciprocal products, 0 where rf or c is 0), else IEEE x / s"""
+    if not R2H: return torch.where(s != 0, xf / s, torch.zeros_like(xf))
+    ri = torch.where(rf != 0, 0.5 * (1.0 / rf), torch.zeros_like(rf)); ci = torch.where(cc != 0, 1.0 / cc, torch.zeros_like(cc))
+    return 2.0 * ((xf * ri) * ci)
+
+
+def dither_quad(t, psi):
+    P = ((t * t * PHI32) & M32) + ((t * psi) & M32)
+    return to_d(P & M32)
+
+
+def dither_iid(t, key, seed):
+    s = H(seed ^ int(H(torch.tensor(t + 0x1234567, dtype=torch.int64)).item()))
+    return to_d(H(key ^ s))
+
+
+def enc_dec(U, s, d):
+    """U [n,H,K,V] fp32, s = rf*c same shape (or broadcast), d [H,K,V]: decoded value of the dithered encode."""
+    y = torch.where(s != 0, U / s, torch.zeros_like(U))
+    z = (2 * torch.floor((y + 2 * d) / 2) + 1).clamp(-3, 3)
+    return s * (z - 2 * d).clamp(-3, 3)
+"""E-0181 PoC compare: scored rows (score177 format) of E-0178 (arm hx = HX1017 quad, E-0173 engine) and E-0181 (arms r2h, qre) -> accuracy, cap rate, paired differences with 95 % bootstrap CI (items, 10k, rng seed 0 as cmppoc178), frozen rule vs quad.
+usage: cmp181.py E0178_scored.jsonl E0181_scored.jsonl out.json"""
+import json, sys, numpy as np
+A = {}
+for f in sys.argv[1:3]:
+    for l in open(f):
+        r = json.loads(l); A.setdefault(r['arm'], {})[r['id']] = (r['value'], r['hit_cap'], r['n_gen'])
+base = A['hx']; out = {}
+def pair(a, b, rng):
+    ids = sorted(set(A[a]) & set(A[b])); va = np.array([A[a][i][0] for i in ids]); vb = np.array([A[b][i][0] for i in ids]); dv = va - vb
+    bs = [dv[rng.integers(0, len(dv), len(dv))].mean() for _ in range(10000)]
+    return dict(n=len(ids), acc_a=100 * va.mean(), acc_b=100 * vb.mean(), diff=100 * dv.mean(), lo=100 * np.percentile(bs, 2.5), hi=100 * np.percentile(bs, 97.5), b_only=int(((va == 0) & (vb == 1)).sum()), a_only=int(((va == 1) & (vb == 0)).sum()))
+for a in A:
+    ids = sorted(A[a]); out[a] = dict(n=len(ids), acc=100 * np.mean([A[a][i][0] for i in ids]), cap=100 * np.mean([A[a][i][1] for i in ids]), mean_gen=float(np.mean([A[a][i][2] for i in ids])))
+    print(a, out[a])
+for a, b in (('r2h', 'hx'), ('qre', 'hx'), ('r2h', 'qre')):
+    if a in A and b in A:
+        rng = np.random.default_rng(0); p = pair(a, b, rng); out[f'{a}_vs_{b}'] = p
+        verdict = 'reject' if (p['diff'] < -2.0 or p['lo'] < -2.5) else 'quality-preserving'
+        out[f'{a}_vs_{b}']['frozen_rule'] = verdict
+        print(f"{a} vs {b}: {p['diff']:+.1f} pp [{p['lo']:+.1f}, {p['hi']:+.1f}] n {p['n']}  ({a}-only correct {p['a_only']}, {b}-only correct {p['b_only']}) frozen rule (reject if point < -2 or lower < -2.5): {verdict}")
+json.dump(out, open(sys.argv[3], 'w'), indent=1)
+1:"""E-0181 semantic check of the R2 variant kernel (probe copy PR2H: CHK 2 stores the decoded x, CHK 1 the O' tile) against the torch formulas of the codec, MIXED per-row encode counters (including 0, 1, large and near 2^32 wrap).
+2:decode: x == s clamp(z - 2 d(tp)) bitwise; encode: codes_out == level(O' / s, d(te)) with the stored rf, c (count of mismatching codes, boundary cases possible because the kernel divides by reciprocal products).
+19:special = [0, 1, 2, 3, 127, 128, 1000, 65535, 65536, 2**20 + 3, 2**31 - 1, 2**31 + 5, 2**32 - 2, 2**32 - 1]     # encode counts of the first rows (uint32 wrap)
+24:    A.step(inp['qc'], inp['kc'], inp['vc'], inp['gc'], inp['bc'], o, L, d, X, [(c, hl) for c, hl in L.xcls if c == 2], 1, N, Hh, Hk, K, V, M, NW=4, per=PA, chk=chk, dm=1, tt=TT32.clone(), sb=SB, ly=j)
+27:def d_of(t, blk, dev):      # t [N] int64, blk [H] -> d [N,H,K,V] float32 (R2 lattice, 23-bit)
+29:    psi = (blk.view(1, -1, 1, 1) * 0x9E3779B9 + i * 0xC13FA9A9 + jj * 0x91E10DA5) & M32
+30:    tt = t.to(dev).view(-1, 1, 1, 1)
+31:    P = (((tt * tt) & M32) * 0x9E3779B9 & M32) + ((tt * psi) & M32); P = P & M32
+44:# decode check
+50:print('decode: values', xr.numel(), 'bitwise unequal', int((xr.view(torch.int32) != xk.view(torch.int32)).sum()), 'max abs diff', float((xr - xk).abs().max()))
+51:# encode check
+54:d_e = d_of(TT & M32, blk, dev); y = torch.where(s2 != 0, om / s2, torch.zeros_like(om)); zz = (2 * torch.floor((y + 2 * d_e) / 2) + 1).clamp(-3, 3); exp_code = ((zz + 3) * 0.5).long()
+55:bad = (exp_code != code2.to(dev)); print('encode: codes', exp_code.numel(), 'mismatch', int(bad.sum()), 'zero-step elements', int((s2 == 0).sum()))
+51:    """dither d in [-1/2, 1/2) for encode count t (uint32 scalar), key uint32 [K, CB] (E-0170 dithlib170): DM 1 = quad, 2 = iid.  E-0181 variant R2 additive lattice psi = off(layer, head) + i g1 + j g2 (per-row and per-column terms, one add per element): DM 1 psi replaced""" 
+65:    """E-0181 variant G: Bh in [1, 2) = bitcast(0x3F800000 | (P >> 9)) for the R2 lattice phase P (d = Bh - 3/2 exactly; 2 d = 2 Bh - 3)"""
+193:        mg = tl.sum(ax, 1) * (1.0 / 32)
+229:         FQ: tl.constexpr = 0, FD: tl.constexpr = 0, DX: tl.constexpr = 0, WP: tl.constexpr = 0, RC: tl.constexpr = 0, MSEL: tl.constexpr = -1, SP: tl.constexpr = 0, DM: tl.constexpr = 0, TT=None, SB=None, LY=0):
+239:        q = q * (1.0 / tl.sqrt(tl.sum(q * q, 0) + 1e-6)); k = k * (1.0 / tl.sqrt(tl.sum(k * k, 0) + 1e-6))
+245:        te = tl.load(TT + r).to(tl.uint32); tp = te - 1; seedv = tl.load(SB + r).to(tl.uint32); kbase = ((LY * 64 + h) * 128).to(tl.uint32)
+320:            rfv = _half(tl.math.sqrt_rn(tl.div_rn(tl.maximum(rs * (1.0 / V), 1e-20), w)))
+334:                        kx = kx * (1.0 / tl.sqrt(tl.sum(kx * kx, 0) + 1e-6))
+398:                            DX=DXC.get(c, {}).get(dm, z.get('dx', 0)), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, SP=int(bool(z.get('sp', 0)) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False)
+402:                        RC=rc, MSEL=msel, QSH=qsh, SP=int(bool(sp) and c in (3, 4, 6, 8)), DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False)
+11:- 2026-12-21 01:33 kb1 (kernel timing, GPU 1, ms per 24-layer step, 256 rows): rtn 17.0, quad(final) 27.7, quad+table(transposed H2) 24.0, one-round hash 25.5, L1 (key*golden) 22.9, R2 lattice (1 add/element) 21.1, psi=key bound 20.9-21.6. Cause of the table 1-ulp: NOT psi/hash; the compiled t=sum(k*x) reductions fuse mul+add differently (bits match model fma(k0,x0,round(k1*x1)) 100% in table build, mixed 17/15 of 32 columns in baseline) -> ptxas-level contraction pattern changes whenever integer code changes. Launched replay181 (r2,h1,l1 vs quad) on GPU 1.
+17:- 2026-12-21 02:57 result: kernel semantic check of R2H (probe copy, mixed per-row encode counters 0, 1, 2^31-1, 2^32-1 ... wrap): decode bitwise unequal 0 of 19.9 M (layer 5) / 31.5 M (layer 17) values vs torch formula; encode code mismatches 0 of 19.9 M / 31.5 M. Engine 8-item hash: quad (E-0181 copy) c088907d... reproduced; R2H 799947bb... (differs as designed)
+{
+ "N": 256,
+ "R": 20,
+ "ms": {
+  "final_dm0": [
+   17.018688201904297,
+   17.019487380981445,
+   17.011232376098633,
+   17.011295318603516
+  ],
+  "final_dm1": [
+   27.736000061035156,
+   27.745920181274414,
+   27.75494384765625,
+   27.720703125
+  ],
+  "V_R2G_dm1": [
+   18.729087829589844,
+   18.73993682861328,
+   18.72742462158203,
+   18.700767517089844
+  ],
+  "V_R2H_dm1": [
+   18.597951889038086,
+   18.601919174194336,
+   18.59676742553711,
+   18.01215934753418
+  ]
+ }
+}37:{"run_id": "E-0181-f5", "event": "submitted", "where": "gs15 aqrl_main", "gpu": "3,4,5", "cmd": "stages/f5worker.sh x3 (8 runs R2H/quad x math730/zebra546 x 2 seeds)", "at": "2026-12-20T21:08:26+09:00"}
+38:{"run_id": "E-0181-f5", "event": "eta", "eta": "2026-12-21T07:33"}
+39:{"run_id": "E-0181-f5", "event": "done", "where": "gs15 aqrl_main", "gpu": "3,4,5", "at": "2026-12-21T07:25:49+09:00"}
+conf178.log
+heldcheck178.json
+logs
+poc178.log
+probes
+"""E-0177 p1 scorer (aqrl_main, python of env_x19 + E-0176 score176 rule): rows OUTDIR/{arm}_{task}_s{1,2}.jsonl -> one scored record per row. value = score168 rule (math finalize87.score(r,16384,tok); zebra tasks99.zebra_score after </think>; a capped row = 0). usage: python score177.py OUTDIR out.jsonl"""
+import json, sys, os, glob
+X = '/SSD/actquant_rloop/work/rloop/experiments'; OUTD, OUT = sys.argv[1:3]
+sys.path[:0] = [X + '/E-0087/code', X + '/E-0074/code', X + '/E-0068/code']; sys.path.insert(0, X + '/E-0099/code')
+import finalize87 as F, tasks99
+from transformers import AutoTokenizer
+tok = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16')
+out = []
+for f in sorted(glob.glob(f'{OUTD}/*.jsonl')):
+    b = os.path.basename(f)[:-6]
+    if b.startswith('timing_') or b.startswith('pu_'): continue
+    tk = b.replace('_pm', '').split('_'); tk = tk[1:] if tk[0] == 'pf' else tk; arm, task = tk[0], tk[1]; s = tk[2] if len(tk) > 2 else 's1'    # pace rows are TAG_pm.jsonl; pf rows have no seed suffix
+    for l in open(f):
+        if not l.strip(): continue
+        r = json.loads(l); r.setdefault('model', 'hybrid'); text = r['text']
+        cap = bool(r['hit_cap']) if 'hit_cap' in r else (r.get('n_gen', 0) >= 16384 and '<|im_end|>' not in text[-20:])
+        if task == 'math': r['bench'] = 'math'; v = float(F.score(r, 16384, tok)['correct']) * (0 if cap else 1)
+        else: v = 0.0 if cap else float(tasks99.zebra_score(text.split('</think>')[-1], r['gold'])['value'])
+        out.append(dict(arm=arm, task=task, seed=172000 + int(s[1]), id=r['id'], value=v, hit_cap=cap, n_gen=r['n_gen'], prompt_len=r.get('prompt_len', r.get('n_in')), think_closed='</think>' in text, text=text))
+with open(OUT, 'w') as fo:
+    for o in out: fo.write(json.dumps(o) + '\n')
+print('rows', len(out))
+
+codex
+The archived F5 results support the reported decision, but the item-level scores are missing. I also found that the join log reports zero decode differences across zero checked values. I’ll check which comparisons actually ran and what the earlier rows can verify.
+exec
+/bin/bash -lc "cd ../..; grep -n 'calls ' results/out/tp/* | grep -E ':9:|:8:.*r2h|:16:'; grep -nE 'N =|X\\(|xcls|active|numel|X\\[' code/eqk171.py; grep -nE 'plan|PLAN|seed|169000' code/stages/*181*.sh | grep -E 'win|tp|169000'; grep -nE '"'^[0-9]|X'"\\(' results/out/eq_pt.json.log | head; grep -nE 'fma|plain|print|N =' code/diag*181.py; grep -nE 'seed|item|pool|rng|hx' code/cmp730_181.py; grep -nE 'K3|PW|warm|window|graph|plan' code/run170.py; grep -nE '0\\.5|div_rn|265443|3242|2447' code/var/V_R2H.py | head -20; grep -nE 'c088|66eb|d20e|7999' results/out/*tail; grep -nE 'HX1017|DB7' ../E-0178/log.md | cut -c1-240 | head" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 156ms:
+results/out/tp/w181_quad_a.log:9:[e98t] 61s calls 607 live 256 pool 0 tok 155648 rate 5164 tok/s prefill 256 (30s) tiers {256: 607} peak 43.3 GiB
+results/out/tp/w181_quad_a.log:16:[e98t] 271s calls 4617 live 176 pool 0 tok 1046170 rate 3421 tok/s prefill 256 (30s) tiers {256: 4617} peak 43.3 GiB
+results/out/tp/w181_quad_b.log:9:[e98t] 61s calls 608 live 256 pool 0 tok 155904 rate 5172 tok/s prefill 256 (31s) tiers {256: 608} peak 43.3 GiB
+results/out/tp/w181_quad_b.log:16:[e98t] 271s calls 4618 live 176 pool 0 tok 1046346 rate 3420 tok/s prefill 256 (31s) tiers {256: 4618} peak 43.3 GiB
+results/out/tp/w181_r2h_a.log:16:[e98t] 283s calls 4165 live 200 pool 0 tok 982863 rate 4639 tok/s prefill 256 (31s) tiers {256: 4165} peak 43.3 GiB
+results/out/tp/w181_r2h_b.log:9:[e98t] 61s calls 735 live 256 pool 0 tok 188416 rate 6258 tok/s prefill 256 (31s) tiers {256: 735} peak 43.3 GiB
+results/out/tp/w181_r2h_b.log:16:[e98t] 271s calls 5499 live 162 pool 0 tok 1220746 rate 3741 tok/s prefill 256 (31s) tiers {256: 5499} peak 43.3 GiB
+results/out/tp/w181_rtn_a.log:9:[e98t] 60s calls 805 live 256 pool 0 tok 206336 rate 6427 tok/s prefill 256 (28s) tiers {256: 805} peak 43.3 GiB
+results/out/tp/w181_rtn_a.log:16:[e98t] 270s calls 5687 live 176 pool 0 tok 1284771 rate 4124 tok/s prefill 256 (28s) tiers {256: 5687} peak 43.3 GiB
+results/out/tp/w181_rtn_b.log:9:[e98t] 60s calls 820 live 256 pool 0 tok 210176 rate 6432 tok/s prefill 256 (27s) tiers {256: 820} peak 43.3 GiB
+results/out/tp/w181_rtn_b.log:16:[e98t] 270s calls 5701 live 176 pool 0 tok 1287235 rate 4116 tok/s prefill 256 (27s) tiers {256: 5701} peak 43.3 GiB
+4:out = sys.argv[1]; N = int(sys.argv[2]) if len(sys.argv) > 2 else 256; S = int(sys.argv[3]) if len(sys.argv) > 3 else 6
+12:auto = json.load(open(os.environ['E126_AUTO'].rsplit(':', 1)[0]))[os.environ['E126_AUTO'].rsplit(':', 1)[1]]; PER = OLD.per_from(auto); PERN = NEW.per_from(auto)
+18:    bits = torch.as_tensor(plan[j][0]).int(); L = G0.Lay(bits, plan[j][1].float(), dev); Hh = bits.numel(); Hk = 16
+27:def cls(L): return [(c, hl) for c, hl in L.xcls if ONLY < 0 or c == ONLY]
+33:        dO = {k: v.clone() for k, v in d0.items()}; dN = {k: v.clone() for k, v in d0.items()}
+36:            inp = inputs(Hh, Hk); iO = {k: v.clone() for k, v in inp.items()}; iN = {k: v.clone() for k, v in inp.items()}
+48:                    print('  DIFF dm', DM, 'layer', j, 'step', s, 'X(O prime)', df, flush=True)
+50:                    print('   elements', m.sum().item(), 'rows', rr_.unique().numel(), 'heads', hh_.unique().tolist()[:40], 'k-hist', torch.bincount(kk_, minlength=128).nonzero().numel(), 'j-blocks', torch.bincount(jj_ // 32, minlength=4).tolist(),
+4:  DIFF dm 1 layer 0 step 0 X(O prime) 3761256
+9:  DIFF dm 1 layer 0 step 1 X(O prime) 5433168
+14:  DIFF dm 1 layer 0 step 2 X(O prime) 5892830
+19:  DIFF dm 1 layer 0 step 3 X(O prime) 5747354
+24:  DIFF dm 1 layer 5 step 0 X(O prime) 6440986
+30:  DIFF dm 1 layer 5 step 1 X(O prime) 9344258
+36:  DIFF dm 1 layer 5 step 2 X(O prime) 9986347
+42:  DIFF dm 1 layer 5 step 3 X(O prime) 9836412
+code/diag181.py:3:N = 64; os.environ['E93_MF'] = str(N)
+code/diag181.py:24:print('differing elements', int(m.sum()), 'of', m.numel())
+code/diag181.py:26:print('columns with any diff', int((perj > 0).sum()), 'columns with all 128 k differ', int((perj == 128).sum()), 'hist of count (nonzero):', torch.bincount(perj[perj > 0].flatten(), minlength=129).nonzero().flatten().tolist()[:20])
+code/diag181.py:27:perk = m.sum(3); print('rows k with any diff per (n,h): mean', float((perk > 0).float().mean()), ' k-with-all-V-differ', int((perk == 128).sum()))
+code/diag181.py:28:print('heads with diff', torch.nonzero(m.flatten(0, 0).sum((0, 2, 3)) > 0).flatten().tolist())
+code/diag181.py:31:print('ulp distance hist', torch.bincount(ui.clamp(max=8)).tolist())
+code/diag2_181.py:3:N = 32; os.environ['E93_MF'] = str(N)
+code/diag2_181.py:42:    for lab_, u in (('plain', p[:, :, 0] + p[:, :, 1]), ('fmaR0', f32(Q[:, :, 0] + p[:, :, 1].double())), ('fmaR1', f32(Q[:, :, 1] + p[:, :, 0].double()))):
+code/diag2_181.py:45:    mp = (Tl['plain'].view(torch.int32) == tv); mf = (Tl['fmaR0'].view(torch.int32) == tv); mg = (Tl['fmaR1'].view(torch.int32) == tv)
+code/diag2_181.py:46:    print(nm, 'per column j (0..127): [match plain, match fmaR0] fraction; neither count', int((~mp & ~mf).sum()))
+code/diag2_181.py:50:    print(nm, fr[:64], flush=True)
+code/diag2_181.py:51:    print(nm, 'only plain/only fma/both/neither(any model)', int((mp & ~mf).sum()), int((mf & ~mp).sum()), int((mp & mf).sum()), int((~mp & ~mf & ~mg).sum()), flush=True)
+5:    if r['arm'] == 'hx' and r['task'] == 'math' and r['seed'] == 172001: H[r['id']] = (r['value'], r['hit_cap'], r['n_gen'])
+11:rng = np.random.default_rng(0); bs = [dv[rng.integers(0, len(dv), len(dv))].mean() for _ in range(10000)]
+12:out = dict(n=len(ids), r2h_acc=100 * a.mean(), hx_acc=100 * b.mean(), r2h_cap=100 * np.mean([R[i][1] for i in ids]), hx_cap=100 * np.mean([H[i][1] for i in ids]), diff=100 * dv.mean(), lo=100 * np.percentile(bs, 2.5), hi=100 * np.percentile(bs, 97.5), r2h_only=int(((a == 1) & (b == 0)).sum()), hx_only=int(((a == 0) & (b == 1)).sum()), same_ngen=sum(R[i][2] == H[i][2] for i in ids))
+13:print('730 MATH seed 162001 (E-0178 conf hx rows):', out)
+20:    if r['arm'] == 'hx': Q[r['id']] = r['value']
+22:bs = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(10000)]
+23:out['pooled'] = dict(n=len(d), diff=100 * d.mean(), lo=100 * np.percentile(bs, 2.5), hi=100 * np.percentile(bs, 97.5))
+24:print('pooled 930:', out['pooled'])
+6:  arm row K3P               U3 KV (K3 g128) + the state plan file in env E168_PLAN ({'plan': {layer: (bits [H], w [H, K])}}).
+9:usage: python run168.py --row K3P --task math --seed 162001 --out DIR --items f.json [--n N] [--cap 16384] [--name NAME] [--B 0] [--no-rows]"""
+14:if row == 'K3P': os.environ['E126_SPLAN'] = os.environ['E168_PLAN']
+21:if row == 'K3P': A100.ARMS['K3P'] = ('U3', None, 'S2_GGA_PW')
+45:    p.add_argument('--n', type=int, default=0); p.add_argument('--cap', type=int, default=16384); p.add_argument('--window', type=float, default=0.0)
+46:    p.add_argument('--name', default=''); p.add_argument('--B', type=int, default=0); p.add_argument('--no-rows', action='store_true'); p.add_argument('--no-graph', action='store_true')
+58:    eng, ctx = EI.build(model, tok, att, label, kv_pick, state, graph=not a.no_graph)
+91:    print(f'[run168-{name}] kv {label} state {state} MF {EF.MF} B {B} Tmax {Tmax} per_row {per / 2 ** 20:.1f} MiB scratch {scr / 2 ** 30:.2f} GiB free {free / 2 ** 30:.1f} GiB graph {eng.use_graph} seed {seed} ready {tg - t00:.0f}s', flush=True)
+93:        res = sched98t.run(eng, items, B, Tmax, smp, on_done=on_done, window=a.window,
+95:    rec = dict(arm=name, task=a.task, seed=seed, kv=label, state=str(state), cap=a.cap, n=len(todo), MF=EF.MF, B=B, Tmax=Tmax, window=a.window, peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30,
+35:        return tl.div_rn(x, d)
+53:        off = (kbase >> 7) * 2654435769
+54:        rowP = (t * t) * 2654435769 + t * off + (kk.to(tl.uint32) * (t * 3242174889))
+55:        colP = cc_.to(tl.uint32) * (t * 2447445413)
+60:    return (P >> 8).to(tl.float32) * 5.9604644775390625e-08 - 0.5
+66:    off = (kbase >> 7) * 2654435769
+67:    rowP = (t * t) * 2654435769 + t * off + (kk.to(tl.uint32) * (t * 3242174889))
+68:    colP = cc_.to(tl.uint32) * (t * 2447445413)
+194:        rg = _half(tl.math.sqrt_rn(tl.div_rn(tl.maximum(mg, 1e-20), w)))
+198:    y0 = _div(x, rr, tl.div_rn(1.0, rr), DX & 1, FD)
+199:    c0 = _half(tl.div_rn(tl.max(tl.abs(y0), 0), qmax))
+200:    z = _codes_c(_div(y0, c0[None, :], tl.div_rn(1.0, c0)[None, :], (DX >> 1) & 1, FD), BC, qmax)
+203:    c = _half(tl.where(den > 0, tl.div_rn(num, tl.maximum(den, 1e-30)), c0))
+206:        yh = (x * tl.where(rr != 0, 0.5 * tl.div_rn(1.0, rr), 0.0)) * tl.where(c != 0, tl.div_rn(1.0, c), 0.0)[None, :]      # variant H: zero factors (x finite) give 0 without a per-element select
+209:        z = _codes_c(_div(y0, c[None, :], tl.div_rn(1.0, c)[None, :], (DX >> 2) & 1, FD), BC, qmax)
+211:            off = ((z + 3.0) * 0.5).to(tl.int32)
+320:            rfv = _half(tl.math.sqrt_rn(tl.div_rn(tl.maximum(rs * (1.0 / V), 1e-20), w)))
+396:            _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, (mode if mode is not None else L.meta), DK ** -0.5,
+400:        _sts[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, (mode if mode is not None else L.meta), DK ** -0.5,
+grep: ../E-0178/log.md: No such file or directory
+
+exec
+/bin/bash -lc "cd ../..; grep -nE 'elements|"'^N|''^GPU'"' results/out/eq_pt.json.log | head -5; grep -nE 'calls|ready' results/out/tp/w181_r2h_a.log | head -4; grep -nE 'plan|HX|DB7|169000' code/stages/* | grep -E 'DB7|169000'; grep -nE 'f5|E181|d170|path' code/env171x.sh; grep -nE 'd170|seed|warm' code/run170.py; grep -nE 'arm|seed|n_gen' results/poc/scored.jsonl | cut -c1-120 | head -2; grep -nE 'layer|H|key|dither' code/dith181.py | head -23; grep -nE 'R2H|rc|pass|test' results/out/chain181.log | head; nl -ba results/frozen_rule_f5.md | grep -E 'Inferior|Margin|Items'; grep -n 'E-0181' jobs.jsonl | head -6" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 195ms:
+5:   elements 3721970 rows 256 heads [1, 4, 6, 12, 13, 20, 21, 24, 25, 30, 31] k-hist 128 j-blocks [924993, 935573, 927371, 934033] maxabs 4.76837158203125e-07 maxrel 0.08749999850988388
+10:   elements 5361769 rows 256 heads [1, 4, 6, 12, 13, 20, 21, 24, 25, 30, 31] k-hist 128 j-blocks [1339385, 1348505, 1343274, 1330605] maxabs 6.514042615890503e-05 maxrel 0.2640749216079712
+15:   elements 5811468 rows 256 heads [1, 4, 6, 12, 13, 20, 21, 24, 25, 30, 31] k-hist 128 j-blocks [1448326, 1455359, 1454515, 1453268] maxabs 0.00015692412853240967 maxrel 0.5
+20:   elements 5665485 rows 256 heads [1, 4, 6, 12, 13, 20, 21, 24, 25, 30, 31] k-hist 128 j-blocks [1409109, 1416183, 1417740, 1422453] maxabs 0.00048428773880004883 maxrel 0.9350941777229309
+25:   elements 6374016 rows 256 heads [0, 1, 2, 4, 5, 6, 7, 12, 13, 14, 15, 16, 19, 21, 25, 26, 28, 29, 31] k-hist 128 j-blocks [1592450, 1595643, 1592491, 1593432] maxabs 4.76837158203125e-07 maxrel 0.0697808563709259
+2:[run168-w181_r2h_a] kv U3 state S2_GGA_PW MF 256 B 256 Tmax 17408 per_row 125.2 MiB scratch 0.52 GiB free 83.0 GiB graph True seed 169000 ready 6s
+10:[e98t] 103s calls 1 live 256 pool 0 tok 512 rate 5 tok/s prefill 256 (31s) tiers {256: 1} peak 43.3 GiB
+11:[e98t] 133s calls 728 live 256 pool 0 tok 186624 rate 6195 tok/s prefill 256 (31s) tiers {256: 728} peak 43.3 GiB
+12:[e98t] 163s calls 1436 live 250 pool 0 tok 366423 rate 5992 tok/s prefill 256 (31s) tiers {256: 1436} peak 43.3 GiB
+code/stages/join181.sh:7:export E98T_MARGIN=4 E126_S=1 E126_AUTO=$X159/auto159.json:auto_max E93_MF=16 E126_BP=0 E169_CHUNK=128 E170_DM=1 E170_TEST=1 E170_ORL=${E170_ORL:-0} E170_CAPS=40,90,150,256,64,120,200,256 E170_B=4 E168_PLAN=/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt
+code/stages/join181.sh:8:python3 -u /SSD/actquant_rloop/E-0181/code/test170.py /SSD/actquant_rloop/E-0168/plans/plan_DB7.pt /SSD/actquant_rloop/E-0169/p1/zebra8.json $2 256 8
+code/stages/nsys.sh:5:export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} E98T_MARGIN=4 E126_S=1 E126_AUTO=$X159/auto159.json:auto_max E168_PLAN=/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt
+code/stages/nsys.sh:7:export E93_MF=256 E170_DM=$1 E126_BP=0 E169_CHUNK=128 E170_SEEDBASE=169000
+code/stages/nsys.sh:9:nsys profile -o tp/nsys_$2 --force-overwrite true --trace=cuda --cuda-graph-trace=node --delay $3 --duration $4 python3 -u /SSD/actquant_rloop/E-0181/code/run170.py --row K3P --task math --seed 169000 --out tp --items /SSD/actquant_rloop/E-0168/items/tp_mix512.json --n 256 --cap 16384 --name $2 --no-rows --window $(( $3 + $4 + 20 )) > tp/$2.log 2>&1
+code/stages/pre.sh:6:export E98T_MARGIN=4 E126_S=1 E126_AUTO=$X159/auto159.json:auto_max E93_MF=16 E126_BP=0 E169_CHUNK=128 E170_DM=${E170_DM:-0} E170_TEST=0 E170_CAPS=40,90,150,256,64,120,200,256 E170_B=4 E168_PLAN=/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt
+code/stages/pre.sh:7:python3 -u /SSD/actquant_rloop/E-0181/code/test170.py /SSD/actquant_rloop/E-0168/plans/plan_DB7.pt /SSD/actquant_rloop/E-0169/p1/zebra8.json ${OUTN:-pre.json} 256 8
+code/stages/win.sh:5:export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} E98T_MARGIN=4 E126_S=1 E126_AUTO=$X159/auto159.json:auto_max E168_PLAN=/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt
+code/stages/win.sh:7:export E93_MF=256 E170_DM=$2 E126_BP=0 E169_CHUNK=128 E170_SEEDBASE=169000
+code/stages/win.sh:9:python3 -u /SSD/actquant_rloop/E-0181/code/run170.py --row K3P --task math --seed 169000 --out tp --items /SSD/actquant_rloop/E-0168/items/tp_mix512.json --n 256 --cap 16384 --name $1 --no-rows --window ${5:-300} > tp/$1.log 2>&1
+1:# E-0171 engine env: E-0168's env (env168e.sh) pointed at the E-0171 copies (eng/ = gdn126s + engine98y with the dither modes, code168/ = copy of E-0168/code, p1/ = E-0169 p1 chunk path), codec switches as E-0168
+1:"""E-0170 = run169.py (E-0169 p1) + the subtractive-dither glue d170 (env E170_DM 0 | 1 quad | 2 iid; E170_SEEDBASE = --seed).
+5:  --seed S                  engine seed = S + item idx (sampler.SEED_BASE); the two verdict seed ids are 162001 and 162002.
+8:Rows (resumable by id, one file per --name): id idx gold task seed n_tokens gen_ids hit_cap prompt_len text + sampler signals.
+9:usage: python run168.py --row K3P --task math --seed 162001 --out DIR --items f.json [--n N] [--cap 16384] [--name NAME] [--B 0] [--no-rows]"""
+13:if '--seed' in sys.argv: os.environ['E170_SEEDBASE'] = sys.argv[sys.argv.index('--seed') + 1]
+17:import d170; assert d170.DM == 0 or (os.environ.get('E126_BP') == '0' and os.environ.get('E169_CHUNK') == '128'), 'dither modes need the chunk path E126_BP=0 E169_CHUNK=128'
+18:d170.install()
+47:    p.add_argument('--task', default='math', choices=['math', 'zebra', 'ruler']); p.add_argument('--seed', type=int, default=0)
+49:    seed = a.seed or int(os.environ.get('E126_SEED', '0')) or SM.SEED_BASE
+68:    items = [dict(ids=ids_of(x), cap=capof(x), key=x['idx'] if 'idx' in x else i, x=x, stops=(M.IM_END,), ent=[], marg=[], lp=[], gen=torch.Generator().manual_seed(seed + int(x.get('idx', i))))
+86:            f.write(json.dumps(dict(model='hybrid', engine='e168-ref-' + a.row, arm=name, path='packed', bench=a.task, task=a.task, seed=seed, id=x['id'], idx=x.get('idx'), gold=x.get('gold'), cap=it['cap'],
+91:    print(f'[run168-{name}] kv {label} state {state} MF {EF.MF} B {B} Tmax {Tmax} per_row {per / 2 ** 20:.1f} MiB scratch {scr / 2 ** 30:.2f} GiB free {free / 2 ** 30:.1f} GiB graph {eng.use_graph} seed {seed} ready {tg - t00:.0f}s', flush=True)
+95:    rec = dict(arm=name, task=a.task, seed=seed, kv=label, state=str(state), cap=a.cap, n=len(todo), MF=EF.MF, B=B, Tmax=Tmax, window=a.window, peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30,
+1:{"arm": "h2tab", "task": "math", "seed": 172001, "id": "mathtrain|algebra|135", "value": 1.0, "hit_cap": false, "n_gen
+2:{"arm": "h2tab", "task": "math", "seed": 172001, "id": "mathtrain|precalculus|602", "value": 1.0, "hit_cap": false, "n
+cut: write error: Broken pipe
+1:"""E-0170 p1 step 1: reference (torch) forced replay of the subtractive-dither codec, hash phases instead of the stored random psi.
+3:usage: python dith170.py cap.pt out.json [T=512] [layers=all]    (copy of work/dith1220/dith.py; per-head errors added)"""
+12:m = len(C['layers']); uneq = 0; t0 = time.time()
+13:PH = {}     # per layer: per arm per checkpoint: per-head [err2, norm2]
+17:    lay = [C['layers'][r][j] for r in range(m)]; HA = b0.numel(); H = len(ix); ixd = ix.to(dev)
+21:    q, k, v = st('q'), st('k'), st('v')[:, :, ixd]; a, b = st('a').reshape(T, m, HA), st('b').reshape(T, m, HA)
+23:    key = D.keys(j, ixd, K, V, dev)                                   # [H, K, V] int64
+24:    psi = D.psi32(key)                                                # [H, K, V] uint32 values in int64
+26:    x = (key ^ 0xA5170001) & D.M32; x = x ^ (x >> 16); x = (x * 0x7FEB352D) & D.M32; x = x ^ (x >> 15)
+27:    PSI = dict(quad=psi, r2=(blk * 0x9E3779B9 + ii * 0xC13FA9A9 + jj_ * 0x91E10DA5) & D.M32, h1=x, l1=(key * 0x9E3779B9 + 0xA5170001) & D.M32)
+28:    O = {r: RF.fit_parts(S0, bits, w)[0] for r in ARMS}; Pq = torch.zeros(m, 8, H, K, device=dev); Vq = torch.zeros(m, 8, H, V, device=dev); Sx = S0.clone()
+31:        kf = RF.norm_qk(q[t], k[t], K, HA)[1][:, ixd]; dec = g[t].exp(); bk = be[t][..., None] * kf; vf = v[t].float()
+39:                    P = (((t * t * D.PHI32) & D.M32) + ((t * PSI['r2']) & D.M32)) & D.M32; d = (P >> 9).float() * (2.0 ** -23) - 0.5
+43:                    d = D.dither_quad(t, PSI[r])       # [H, K, V] (broadcast over items)
+52:    PH[j] = dict(heads=ixd.cpu().tolist(), norm={str(t): nrm[t] for t in CK}, err={r: {str(t): acc[r][t] for t in CK} for r in ARMS})
+53:    print(j, H, {r: round(sum(acc[r][CK[-1]]), 1) for r in ARMS}, 'uneq', uneq, round(time.time() - t0), 's', flush=True)
+54:    json.dump(dict(cap=cap, T=T, uneq=uneq, layers=PH), open(out, 'w'))
+56:for r in ARMS: res[r] = {str(t): sum(sum(PH[j]['err'][r][str(t)]) for j in PH) / sum(sum(PH[j]['norm'][str(t)]) for j in PH) for t in CK}
+17:2026-12-20T17:39:51Z poc r2h rc 0
+19:2026-12-20T17:50:30Z poc qre rc 0
+27:2026-12-20T18:03:49Z poc h2tab rc 0
+29:2026-12-20T18:14:09Z poc r2g rc 0
+33:2026-12-20T18:34:50Z poc730 r2h rc 0
+    11	Items: 730 MATH (E-0178 conf/math730.json) and 546 ZebraLogic (E-0169/p3/items_final/ZEBRA_MANIFEST169.json). Seeds 162001 and 162002 (score177 labels them 172001/172002). 8 runs total. Quad rows are NOT reused (rerun on this engine); a comparison to the E-0178 rows is reported only as a side check.
+    15	Margin from measured data: earlier paired 930-item MATH set (R2H vs E-0178 HX1017 quad, 200 PoC + 730 extended, seed 162001): mean diff +1.61 pp, SD of item differences 40.28 pp, paired SE = 1.321 pp (experiments/E-0181/se930.json). Non-inferiority margin delta = 2 x SE = 2.64 pp, used for all outcomes and both tasks.
+    21	- Inferior (reject): the point estimate of accuracy diff < -2.64 pp, or any outcome above fails with its CI wholly beyond the margin.
+1:{"run_id": "E-0181-kb1", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/kb181.sh kb1.json 2 final H2 V_H1 V_R2 V_L1 V_K (kernel timing, 24 layers, 256 rows, median of 20)", "at": "2026-12-21T01:20:53+09:00"}
+2:{"run_id": "E-0181-kb1", "event": "eta", "eta": "2026-12-21T01:40"}
+3:{"run_id": "E-0181-kb1", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:33:26+09:00"}
+4:{"run_id": "E-0181-replay1", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/replay181.sh (torch forced replay, T=512, arms rtn quad r2 h1 l1, captures cap_a Zebra + cap_c24 DeepScaleR)", "at": "2026-12-21T01:33:26+09:00"}
+5:{"run_id": "E-0181-replay1", "event": "eta", "eta": "2026-12-21T01:48"}
+6:{"run_id": "E-0181-replay1", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:36:33+09:00"}
+
+exec
+/bin/bash -lc "cd ../..; grep -nE '"'^([05]) '"' results/out/ref181e_a.log; grep -nE 'view|df =|m =' code/eqk171.py; grep -nE 'rtn' results/out/ref181e_c.log | head -24; grep -cE '\"arm\": \"r2h\".*\"value\": 1' results/poc*/scored.jsonl; grep -cE '\"arm\": \"r2h\".*\"hit_cap\": true' results/poc*/scored.jsonl; grep -cE '\"arm\": \"r2h\".*\"prompt_len\": (12[9]|1[3-9][0-9]|[2-9][0-9]{2}|[0-9]{4,}),' results/poc*/scored.jsonl; grep -nE 'R2H|E181|TEST|ENG' code/stages/join181.sh; grep -nE 'rf|cc|zf|floor' code/d170.py | head -10; grep -nE 'class|bits|ONLY' code/eqk171.py; cat code/env171x.sh; grep -n 'R2H\\|r2h\\|quad' results/out/chain181.log" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 0ms:
+1:0 11 {'rtn': 0.5, 'quad': 0.5, 'r2e': 0.5} uneq 0 3 s
+6:5 19 {'rtn': 1.9, 'quad': 1.6, 'r2e': 1.6} uneq 1 11 s
+8:    sp = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(sp); sys.modules[name] = m; sp.loader.exec_module(m); return m
+28:def sig(t): return hashlib.sha256(t.contiguous().view(torch.uint8).cpu().numpy().tobytes()).hexdigest()[:12]
+43:                tot += 1; df = int((dO[nm].view(torch.uint8) != dN[nm].view(torch.uint8)).sum()); bad += int(df > 0)
+46:                df = int((iO['SS'].view(torch.uint8) != iN['SS'].view(torch.uint8)).sum()); tot += 1; bad += int(df > 0)
+49:                    a = iO['SS']; b = iN['SS']; m = (a.view(torch.int32) != b.view(torch.int32)); rr_, hh_, kk_, jj_ = m.nonzero(as_tuple=True)
+53:            tot += 1; df = int((iO['o'].view(torch.uint8) != iN['o'].view(torch.uint8)).sum()); bad += int(df > 0)
+1:0 11 {'rtn': 0.7, 'quad': 0.6, 'r2e': 0.6} uneq 0 3 s
+2:1 19 {'rtn': 0.3, 'quad': 0.3, 'r2e': 0.4} uneq 0 4 s
+3:2 20 {'rtn': 0.4, 'quad': 0.4, 'r2e': 0.4} uneq 0 6 s
+4:3 21 {'rtn': 0.9, 'quad': 1.0, 'r2e': 1.0} uneq 1 8 s
+5:4 19 {'rtn': 0.9, 'quad': 0.8, 'r2e': 0.8} uneq 1 10 s
+6:5 19 {'rtn': 3.1, 'quad': 2.5, 'r2e': 2.6} uneq 1 11 s
+7:6 17 {'rtn': 6.6, 'quad': 3.3, 'r2e': 3.5} uneq 1 13 s
+8:7 15 {'rtn': 13.6, 'quad': 10.7, 'r2e': 10.7} uneq 1 15 s
+9:8 15 {'rtn': 12.2, 'quad': 8.3, 'r2e': 7.9} uneq 1 16 s
+10:9 13 {'rtn': 5.8, 'quad': 4.4, 'r2e': 4.4} uneq 1 18 s
+11:10 23 {'rtn': 30.1, 'quad': 20.1, 'r2e': 19.8} uneq 1 20 s
+12:11 19 {'rtn': 20.1, 'quad': 14.9, 'r2e': 15.0} uneq 1 21 s
+13:12 19 {'rtn': 25.0, 'quad': 15.9, 'r2e': 16.0} uneq 1 23 s
+14:13 20 {'rtn': 13.0, 'quad': 11.9, 'r2e': 12.0} uneq 1 25 s
+15:14 22 {'rtn': 33.6, 'quad': 23.3, 'r2e': 23.8} uneq 1 26 s
+16:15 19 {'rtn': 57.1, 'quad': 34.6, 'r2e': 35.6} uneq 1 28 s
+17:16 23 {'rtn': 172.0, 'quad': 85.1, 'r2e': 84.7} uneq 1 30 s
+18:17 30 {'rtn': 72.5, 'quad': 66.1, 'r2e': 66.0} uneq 1 32 s
+19:18 25 {'rtn': 622.6, 'quad': 486.7, 'r2e': 485.5} uneq 1 33 s
+20:19 26 {'rtn': 276.6, 'quad': 198.3, 'r2e': 195.3} uneq 2 35 s
+21:20 28 {'rtn': 257.5, 'quad': 218.3, 'r2e': 219.4} uneq 2 37 s
+22:21 20 {'rtn': 92.6, 'quad': 104.0, 'r2e': 105.2} uneq 4 38 s
+23:22 26 {'rtn': 301.3, 'quad': 85.1, 'r2e': 83.9} uneq 5 40 s
+24:23 22 {'rtn': 55.2, 'quad': 53.0, 'r2e': 53.5} uneq 6 42 s
+results/poc/scored.jsonl:155
+results/poc730/scored.jsonl:587
+results/poc/scored.jsonl:35
+results/poc730/scored.jsonl:106
+results/poc/scored.jsonl:11
+results/poc730/scored.jsonl:32
+1:# join181.sh GPU OUTN [CODEC=r2h] : E-0170 test170 with oracle + join check (E170_TEST=1), 8 zebra items (7-9 prefill pieces each), R2H kernel, torch-side codec per E181_CODEC
+2:export ENGDIR=eng_R2H
+5:export CUDA_VISIBLE_DEVICES=$1 E181_CODEC=${3:-r2h}
+7:export E98T_MARGIN=4 E126_S=1 E126_AUTO=$X159/auto159.json:auto_max E93_MF=16 E126_BP=0 E169_CHUNK=128 E170_DM=1 E170_TEST=1 E170_ORL=${E170_ORL:-0} E170_CAPS=40,90,150,256,64,120,200,256 E170_B=4 E168_PLAN=/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt
+31:    """statecodecs.fit_codes format (dec, z, rf, c, integer); width-2 heads dithered with the phase of encode count t."""
+33:    dec, zz, rf, cc, integer = base_fit(x, bits, w, group, u)
+35:    if DM == 0 or not bool(two.any()): return dec, zz, rf, cc, integer
+36:    xf = x.float(); s = rf * cc; B, H, K, V = xf.shape
+39:    y = D.level_y(xf, rf, cc, s)
+40:    z2 = (2 * torch.floor((y + 2 * d) / 2) + 1).clamp(-3, 3); dec2 = s * (z2 - 2 * d).clamp(-3, 3)
+42:    return torch.where(sel, dec2, dec), torch.where(sel, z2, zz), rf, cc, integer
+128:ORD = dict(calls=0, enc_values=0, enc_stage_differ=0, enc_full_differ=0, enc_full_heads=0, enc_full_heads_differ=0, rf_c_heads_differ=0, dec_values=0, dec_differ=0, dec_max=0.0,
+138:    rr = d['aux'][rows, ao:ao + nr].float().reshape(n, SF.KD, -1).repeat_interleave(32, -1); cc = d['aux'][rows, ao + nr:ao + na].float()[:, None, :]
+139:    s = rr * cc
+2:usage: eqk171.py out.json [N=256] [S=6] [LAYERS=all|0,5,11] [ONLY=2|-1] [R=15]"""
+5:LY = sys.argv[4] if len(sys.argv) > 4 else 'all'; ONLY = int(sys.argv[5]) if len(sys.argv) > 5 else -1; R = int(sys.argv[6]) if len(sys.argv) > 6 else 15; CHK = os.environ.get('EQ_CHK') == '1'
+18:    bits = torch.as_tensor(plan[j][0]).int(); L = G0.Lay(bits, plan[j][1].float(), dev); Hh = bits.numel(); Hk = 16
+27:def cls(L): return [(c, hl) for c, hl in L.xcls if ONLY < 0 or c == ONLY]
+29:res = dict(N=N, S=S, layers=list(js), only=ONLY, eq={}, ms={})
+# E-0171 engine env: E-0168's env (env168e.sh) pointed at the E-0171 copies (eng/ = gdn126s + engine98y with the dither modes, code168/ = copy of E-0168/code, p1/ = E-0169 p1 chunk path), codec switches as E-0168
+source /SSD/actquant_rloop/work/e98u_code/code/env_x19.sh
+export X171=/SSD/actquant_rloop/E-0181 X168=/SSD/actquant_rloop/E-0168
+export X159=$X171/${ENGDIR:-eng} E126C=$X171/${ENGDIR:-eng}/e126 A126=$X171/${ENGDIR:-eng} E126_PLANDIR=/SSD/actquant_rloop/E-0159/plans
+export PYTHONPATH=$X171/code:$X171/code168:$X159/code/w3:$X159/code:$X159/c52:$X159/e126:$X171/p1:$PYTHONPATH
+export E168_QUOT=${E168_QUOT:-1} E163_RC0=${E163_RC0:-1} E168_REFFIT=${E168_REFFIT:-1}
+2:2026-12-20T16:55:54Z hash r2h: r2h 799947bbc13c15800e2e1c226b5cb8731b168974c8f1d1ca9cb603f2fcc6e345 9696 248.5
+3:2026-12-20T16:59:01Z hash quad: quad c088907d6afd86cb01361b2b7fb1078ec54e2917bb04cb65e08b6e276975bc73 9696 174.5
+6:2026-12-20T17:04:14Z window quad a
+7:2026-12-20T17:09:28Z window quad a done: [run168-w181_quad_a] finished 300s 1138148 tok 3794 tok/s MF 256 B 256 peak 43.3 GiB
+8:2026-12-20T17:09:28Z window r2h a
+9:2026-12-20T17:14:42Z window r2h a done: [run168-w181_r2h_a] finished 300s 1053847 tok 3513 tok/s MF 256 B 256 peak 43.3 GiB
+12:2026-12-20T17:19:55Z window quad b
+13:2026-12-20T17:25:09Z window quad b done: [run168-w181_quad_b] finished 300s 1136672 tok 3788 tok/s MF 256 B 256 peak 43.3 GiB
+14:2026-12-20T17:25:09Z window r2h b
+15:2026-12-20T17:30:22Z window r2h b done: [run168-w181_r2h_b] finished 300s 1317003 tok 4390 tok/s MF 256 B 256 peak 43.3 GiB
+16:2026-12-20T17:30:22Z poc r2h
+17:2026-12-20T17:39:51Z poc r2h rc 0
+32:2026-12-20T18:14:16Z poc730 r2h
+33:2026-12-20T18:34:50Z poc730 r2h rc 0
+
+exec
+/bin/bash -lc "cd ../..; grep -n 'elements' results/out/eq_h2.json.log | grep -E '"'^5:|''^28:'"'; grep -n 'DIFF.*step 0' results/out/eq_FG.json.log | head; grep -n '21 ' results/out/ref181e_a.log; grep -nE '0x|floor|yh' code/var/V_R2H.py | grep '207'; grep -nE 'E181|E170|H2|hash' code/chain181.sh; grep -n 'parsed\\|solution\\|zebra_score' ../E-0099/code/tasks99.py | head -12; grep -n 'n_gen.*16384' results/poc/scored.jsonl | grep 'r2h' | head -1; grep -n 'head\\|N =\\|CHK' code/diag181.py | head -8" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 0ms:
+5:   elements 3321693 rows 256 heads [1, 4, 6, 12, 13, 20, 21, 24, 25, 30, 31] k-hist 128 j-blocks [831563, 832515, 829139, 828476] maxabs 4.76837158203125e-07 maxrel 2.8303887806953947e+19
+28:   elements 5689446 rows 256 heads [0, 1, 2, 4, 5, 6, 7, 12, 13, 14, 15, 16, 19, 21, 25, 26, 28, 29, 31] k-hist 128 j-blocks [1420285, 1421553, 1422307, 1425301] maxabs 4.76837158203125e-07 maxrel 0.25
+3:  DIFF dm 1 layer 0 step 0 codes 1
+4:  DIFF dm 1 layer 0 step 0 aux 5
+14:  DIFF dm 1 layer 5 step 0 codes 1
+15:  DIFF dm 1 layer 5 step 0 aux 19
+24:  DIFF dm 1 layer 17 step 0 codes 1
+25:  DIFF dm 1 layer 17 step 0 aux 30
+4:3 21 {'rtn': 0.7, 'quad': 0.7, 'r2e': 0.7} uneq 0 8 s
+12:11 19 {'rtn': 14.2, 'quad': 10.6, 'r2e': 10.8} uneq 1 21 s
+22:21 20 {'rtn': 88.3, 'quad': 91.5, 'r2e': 93.1} uneq 2 38 s
+207:        off = tl.minimum(tl.maximum(tl.floor(yh + (bh - 1.5)) + 2.0, 0.0), 3.0).to(tl.int32)
+2:# chain181.sh : GPU 1 only. kernel semantic check (mixed counters), engine hash, warm windows (rtn / quad / R2H, passes a, b), PoC arms (R2H, quad rerun)
+11:  cd $R; ENGDIR=$2 E171_OPT=1 E170_DM=1 CUDA_VISIBLE_DEVICES=1 OUTN=pre181_$1.json bash code/stages/pre.sh > out/pre181_$1.log 2>&1
+12:  python3 -c "import json;d=json.load(open('$R/out/pre181_$1.json'));print('$1', d['d170']['hash'], d['d170']['hash_calls'], round(d['sec'],1))" >> out/hash181.txt 2>&1; log "hash $1: $(tail -1 out/hash181.txt)"
+38:                g = M.last_boxed(r['solution'])
+47:                q += f"### Format: You will use the following starter code to write the solution to the problem and enclose your code within delimiters.\n```python\n{r['starter_code']}\n```\n\n"
+59:            head = r['solution']['header']; rows = r['solution']['rows']
+60:            jt = json.dumps(dict(reasoning='___', solution={f'House {i + 1}': {c: '___' for c in head[1:]} for i in range(n)}), indent=4)
+134:def zebra_score(text, gold):
+135:    head, rows = gold['header'], gold['rows']; p = last_json(text); p = p.get('solution') if isinstance(p, dict) else None
+142:    return dict(value=float(ok == tot), cell_acc=ok / tot, parsed=p is not None)
+152:    if task == 'zebra': return zebra_score(tail, x['gold'])
+766:{"arm": "r2h", "task": "math", "seed": 172001, "id": "mathtrain|intermediate_algebra|723", "value": 0.0, "hit_cap": true, "n_gen": 16384, "prompt_len": 101, "think_closed": false}
+1:"""E-0181: where do the O' elements differ between two kernel modules? column-structure analysis (CHK X tensor), layer LY, first step. usage: diag181.py LAYER"""
+3:N = 64; os.environ['E93_MF'] = str(N)
+21:    mod.step(inp['qc'], inp['kc'], inp['vc'], inp['gc'], inp['bc'], o, L, d, X, [(c, hl) for c, hl in L.xcls if c == 2], 1, N, Hh, Hk, K, V, M, NW=4, per=per, chk=int(os.environ.get("DCHK", "1")), dm=1, tt=TT.clone(), sb=SB, ly=j)
+28:print('heads with diff', torch.nonzero(m.flatten(0, 0).sum((0, 2, 3)) > 0).flatten().tolist())
+
+exec
+/bin/bash -lc "cd ../..; grep -nE 'p = |isinstance\\(p|parsed' ../E-0099/code/tasks99.py | tail -8; grep -nE 'E181_CODEC|R2H|win.sh' code/chain181.sh; grep -n 'def |print' code/redlayout.py; grep -n 'R2H\\|r2h' results/out/ptxcount181.json" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 0ms:
+64:        name, cap = LP_TASKS[task]
+69:            keep = {k: it[k] for k in ('nums', 'target', 'ground_truth_cities', 'ground_truth_durations', 'constraints') if k in it}
+135:    head, rows = gold['header'], gold['rows']; p = last_json(text); p = p.get('solution') if isinstance(p, dict) else None
+138:        row = (p or {}).get(f'House {i + 1}') if isinstance(p, dict) else None
+142:    return dict(value=float(ok == tot), cell_acc=ok / tot, parsed=p is not None)
+2:# chain181.sh : GPU 1 only. kernel semantic check (mixed counters), engine hash, warm windows (rtn / quad / R2H, passes a, b), PoC arms (R2H, quad rerun)
+9:for ly in 5 17; do E171_PT=0 python3 -u code/chk181.py $R/code/var/PR2H.py $ly > out/chk181_L$ly.log 2>&1; log "chk L$ly: $(grep -E 'decode:|encode:' out/chk181_L$ly.log | tr '\n' ' ')"; done
+10:for a in "r2h eng_R2H" "quad eng"; do set -- $a
+16:  for a in "rtn 0 eng" "quad 1 eng" "r2h 1 eng_R2H"; do set -- $a
+17:    log "window $1 $p"; CUDA_VISIBLE_DEVICES=1 bash code/stages/win.sh w181_$1_$p $2 $3 1 300 > out/tp/w181_$1_$p.stage 2>&1; log "window $1 $p done: $(cat out/tp/w181_$1_$p.stage | head -1 | cut -c1-120)"
+21:for a in "r2h eng_R2H" "qre eng"; do set -- $a
+128: "r2h": {
+
+exec
+/bin/bash -lc "cd ../..; grep -nE 'p |= None|ok = tot' ../E-0099/code/tasks99.py | grep '"'^13'"'; grep -nE 'Outcomes' results/frozen_rule_f5.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0181/checks/c2
+ succeeded in 0ms:
+135:    head, rows = gold['header'], gold['rows']; p = last_json(text); p = p.get('solution') if isinstance(p, dict) else None
+138:        row = (p or {}).get(f'House {i + 1}') if isinstance(p, dict) else None
+13:Outcomes per task: (1) accuracy; (2) cap share (hit_cap); (3) finished accuracy (accuracy among non-capped rows, pooled over seeds); (4) Zebra only: solution retention among finished = share of non-capped rows whose answer after </think> contains a parsed 'solution' object (score177 `parsed`).
+
+codex
+**Verdict: problem.** The speed and accuracy comparisons largely match the archived results. The F5 non-inferiority decision follows from the reported intervals, but its verification has gaps, and the finding contains two incorrect measurement claims.
+
+### Recomputed results
+
+| Comparison | Independent calculation | Result |
+|---|---:|---|
+| R2H kernel overhead | 18.598 / 17.019 − 1 = 9.28% | Matches |
+| Quad kernel overhead | 27.736 / 17.019 − 1 = 62.97% | Matches |
+| R2H warm throughput relative to rtn | 6,258 / 6,432 = 97.29% | Matches |
+| R2H sustained throughput | 1,317,003 / 300 = 4,390 tok/s | Matches |
+| Zebra replay reduction, 255 / 511 | 24.27% / 28.84% | Matches |
+| DeepScaleR replay reduction, 255 / 511 | 21.95% / 30.18% | Matches |
+| PoC accuracy difference | (10 − 16) / 200 = −3.00 pp | REJECT |
+| Extended accuracy difference | (73 − 52) / 730 = +2.88 pp | Matches |
+| Pooled accuracy difference | 15 / 930 = +1.61 pp | Matches |
+| Frozen margin | 2 × 1.321 = 2.642 pp | Matches |
+
+Sources include `results/out/kb5.json:5-28`, `results/out/tp/w181_r2h_b.log:9-17`, `results/out/ref181e_{a,c}.log:25`, `results/poc/cmp181.json`, and `results/poc730/cmp730.json`. The producing code is in `code/kbench181.py:23-36`, `code/gather181.py:4-12`, `code/dith181.py:38-56`, and `code/cmp181.py:9-21`.
+
+The archived scored rows independently confirm 155/200 and 587/730 R2H successes, 35 and 106 capped generations, and 11 and 32 prompts longer than 128 tokens.
+
+### Material issues
+
+1. **The corrected discrepancy denominator is still wrong for layer 0.** `results/out/eq_pt.json.log:5,25` reports 11 and 19 affected heads respectively, confirmed by `results/out/ref181e_a.log:1,6`. The active denominators are 46,137,344 and 79,691,776 elements. The actual element mismatch rates are 8.07% and 8.00%. Moreover, `code/eqk171.py:46-50` distinguishes differing bytes from differing elements. The finding mixes those counts.
+
+2. **The F5 decode check is empty.** `results/f5/join_check.txt:1` reports both `dec_values: 0` and `dec_differ: 0`. The join comparison genuinely checked 64,356,352 values. The separate mixed-counter probes also support decode correctness, but the F5 run itself provides no direct decode comparison. It additionally records 7,043 full-reference discrepancies across 58 heads, omitted from the finding. The stage reference still uses direct division in `code/dithlib170.py:58-62`.
+
+3. **F5 cannot be independently reconstructed from the archived evidence.** `results/f5/an.log:1-11` and `f5res.json` support all seven reported intervals and the two non-inferiority decisions. However, the scored rows consumed by `code/f5an.py:6` are absent, as is the output of `code/qid_f5.py:4-7`. Consequently, seed-level effects, completeness of pairing, bootstrap intervals, and the 2,552 text-identity comparisons remain unverified. `code/f5an.py:17-20` permits incomplete pairs without asserting coverage.
+
+4. **The frozen rule and implementation differ.** The rejection branch in `code/f5an.py:38-39` omits the wholly-beyond-margin condition specified in `results/frozen_rule_f5.md:21`. This does not change the reported decisions. The previously observed 730 MATH items at seed 162001 also contribute to both margin estimation and F5 evaluation, so F5 is not entirely independent confirmation.
+
+5. **Performance and replay have narrower scope than the conclusion suggests.** Timing and replay use DB7 (`code/kbench181.py:10`, `code/stages/win.sh:5`, `code/dith181.py:11`), whereas F5 uses HX1017. Replay improvement is aggregate. At step 511, layer 21 worsens from 88.3 to 93.1 on Zebra and 92.6 to 105.2 on DeepScaleR (`results/out/ref181e_{a,c}.log:22`). The engine timing also predates the prefill fix.
+
+The compiler-fusion explanation is plausible from `code/diag2_181.py:42-51` and the notebook, but the detailed probe outputs and SASS counts are missing. I could verify the discrepancy itself, not independently establish its proposed cause.
+
+### Settlement
+
+The highest-value measurement is a CPU-only reanalysis of the original F5 scored rows, exporting complete paired records, per-seed results, bootstrap intervals and text-identity counts. Estimated cost is **0 GPU-hours and minutes of CPU time** if the original records remain available. Regenerating all eight runs would otherwise cost approximately 3 GPU-hours.
+
+No experiment or analysis script was executed, and no files were modified.
+
+```text
+verdict: problem
+level: recomputed
+problems: [finding.md:12 incorrect layer-0 denominator and byte/element distinction, finding.md:83 empty decode check and omitted full-reference differences, code/f5an.py:6 missing archived F5 input, code/f5an.py:17-20 incomplete pairing permitted, code/f5an.py:38-39 incomplete frozen rejection rule, results/frozen_rule_f5.md:11-15 prior evaluation overlap, code/kbench181.py:10 DB7 timing versus HX1017 accuracy]
+settle_by: Reanalyse and archive the original F5 paired scored rows with coverage assertions, seed splits, bootstrap intervals and text-identity counts; 0 GPU-hours if retained.
+```
+tokens used
+49,222
+**Verdict: problem.** The speed and accuracy comparisons largely match the archived results. The F5 non-inferiority decision follows from the reported intervals, but its verification has gaps, and the finding contains two incorrect measurement claims.
+
+### Recomputed results
+
+| Comparison | Independent calculation | Result |
+|---|---:|---|
+| R2H kernel overhead | 18.598 / 17.019 − 1 = 9.28% | Matches |
+| Quad kernel overhead | 27.736 / 17.019 − 1 = 62.97% | Matches |
+| R2H warm throughput relative to rtn | 6,258 / 6,432 = 97.29% | Matches |
+| R2H sustained throughput | 1,317,003 / 300 = 4,390 tok/s | Matches |
+| Zebra replay reduction, 255 / 511 | 24.27% / 28.84% | Matches |
+| DeepScaleR replay reduction, 255 / 511 | 21.95% / 30.18% | Matches |
+| PoC accuracy difference | (10 − 16) / 200 = −3.00 pp | REJECT |
+| Extended accuracy difference | (73 − 52) / 730 = +2.88 pp | Matches |
+| Pooled accuracy difference | 15 / 930 = +1.61 pp | Matches |
+| Frozen margin | 2 × 1.321 = 2.642 pp | Matches |
+
+Sources include `results/out/kb5.json:5-28`, `results/out/tp/w181_r2h_b.log:9-17`, `results/out/ref181e_{a,c}.log:25`, `results/poc/cmp181.json`, and `results/poc730/cmp730.json`. The producing code is in `code/kbench181.py:23-36`, `code/gather181.py:4-12`, `code/dith181.py:38-56`, and `code/cmp181.py:9-21`.
+
+The archived scored rows independently confirm 155/200 and 587/730 R2H successes, 35 and 106 capped generations, and 11 and 32 prompts longer than 128 tokens.
+
+### Material issues
+
+1. **The corrected discrepancy denominator is still wrong for layer 0.** `results/out/eq_pt.json.log:5,25` reports 11 and 19 affected heads respectively, confirmed by `results/out/ref181e_a.log:1,6`. The active denominators are 46,137,344 and 79,691,776 elements. The actual element mismatch rates are 8.07% and 8.00%. Moreover, `code/eqk171.py:46-50` distinguishes differing bytes from differing elements. The finding mixes those counts.
+
+2. **The F5 decode check is empty.** `results/f5/join_check.txt:1` reports both `dec_values: 0` and `dec_differ: 0`. The join comparison genuinely checked 64,356,352 values. The separate mixed-counter probes also support decode correctness, but the F5 run itself provides no direct decode comparison. It additionally records 7,043 full-reference discrepancies across 58 heads, omitted from the finding. The stage reference still uses direct division in `code/dithlib170.py:58-62`.
+
+3. **F5 cannot be independently reconstructed from the archived evidence.** `results/f5/an.log:1-11` and `f5res.json` support all seven reported intervals and the two non-inferiority decisions. However, the scored rows consumed by `code/f5an.py:6` are absent, as is the output of `code/qid_f5.py:4-7`. Consequently, seed-level effects, completeness of pairing, bootstrap intervals, and the 2,552 text-identity comparisons remain unverified. `code/f5an.py:17-20` permits incomplete pairs without asserting coverage.
+
+4. **The frozen rule and implementation differ.** The rejection branch in `code/f5an.py:38-39` omits the wholly-beyond-margin condition specified in `results/frozen_rule_f5.md:21`. This does not change the reported decisions. The previously observed 730 MATH items at seed 162001 also contribute to both margin estimation and F5 evaluation, so F5 is not entirely independent confirmation.
+
+5. **Performance and replay have narrower scope than the conclusion suggests.** Timing and replay use DB7 (`code/kbench181.py:10`, `code/stages/win.sh:5`, `code/dith181.py:11`), whereas F5 uses HX1017. Replay improvement is aggregate. At step 511, layer 21 worsens from 88.3 to 93.1 on Zebra and 92.6 to 105.2 on DeepScaleR (`results/out/ref181e_{a,c}.log:22`). The engine timing also predates the prefill fix.
+
+The compiler-fusion explanation is plausible from `code/diag2_181.py:42-51` and the notebook, but the detailed probe outputs and SASS counts are missing. I could verify the discrepancy itself, not independently establish its proposed cause.
+
+### Settlement
+
+The highest-value measurement is a CPU-only reanalysis of the original F5 scored rows, exporting complete paired records, per-seed results, bootstrap intervals and text-identity counts. Estimated cost is **0 GPU-hours and minutes of CPU time** if the original records remain available. Regenerating all eight runs would otherwise cost approximately 3 GPU-hours.
+
+No experiment or analysis script was executed, and no files were modified.
+
+```text
+verdict: problem
+level: recomputed
+problems: [finding.md:12 incorrect layer-0 denominator and byte/element distinction, finding.md:83 empty decode check and omitted full-reference differences, code/f5an.py:6 missing archived F5 input, code/f5an.py:17-20 incomplete pairing permitted, code/f5an.py:38-39 incomplete frozen rejection rule, results/frozen_rule_f5.md:11-15 prior evaluation overlap, code/kbench181.py:10 DB7 timing versus HX1017 accuracy]
+settle_by: Reanalyse and archive the original F5 paired scored rows with coverage assertions, seed splits, bootstrap intervals and text-identity counts; 0 GPU-hours if retained.
+```

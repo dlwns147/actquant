@@ -1,0 +1,56 @@
+HX1017|math200 {'n': 200, 'acc': np.float64(80.5), 'cap': np.float64(15.5), 'fin_n': 169, 'fin_acc': np.float64(95.3)}
+B2T|math200 {'n': 200, 'acc': np.float64(83.5), 'cap': np.float64(12.5), 'fin_n': 175, 'fin_acc': np.float64(95.4)}
+C5q|math200 {'n': 200, 'acc': np.float64(54.0), 'cap': np.float64(44.5), 'fin_n': 111, 'fin_acc': np.float64(97.3)}
+DB7T|math200 {'n': 200, 'acc': np.float64(68.5), 'cap': np.float64(29.0), 'fin_n': 142, 'fin_acc': np.float64(96.5)}
+B2cT|math200 {'n': 200, 'acc': np.float64(21.0), 'cap': np.float64(79.0), 'fin_n': 42, 'fin_acc': np.float64(100.0)}
+HX1017|zebra546 {'n': 546, 'acc': np.float64(84.4), 'cap': np.float64(13.6), 'fin_n': 472, 'fin_acc': np.float64(97.7), 'ret_all': np.float64(84.8), 'ret_fin': np.float64(97.7)}
+B2T|zebra546 {'n': 546, 'acc': np.float64(24.7), 'cap': np.float64(21.4), 'fin_n': 429, 'fin_acc': np.float64(31.5), 'ret_all': np.float64(25.8), 'ret_fin': np.float64(31.5)}
+C5q|zebra150 {'n': 150, 'acc': np.float64(84.7), 'cap': np.float64(15.3), 'fin_n': 127, 'fin_acc': np.float64(100.0), 'ret_all': np.float64(84.7), 'ret_fin': np.float64(100.0)}
+DB7T|zebra150 {'n': 150, 'acc': np.float64(68.0), 'cap': np.float64(20.0), 'fin_n': 120, 'fin_acc': np.float64(85.0), 'ret_all': np.float64(68.7), 'ret_fin': np.float64(85.0)}
+B2T-HX1017|math200 {'acc': [3.0, -2.0, 7.5], 'cap': [-3.0, -7.5, 1.5]}
+C5q-HX1017|math200 {'acc': [-26.5, -33.0, -20.0], 'cap': [29.0, 23.0, 36.0]}
+DB7T-HX1017|math200 {'acc': [-12.0, -18.0, -6.5], 'cap': [13.5, 8.0, 19.0]}
+B2cT-HX1017|math200 {'acc': [-59.5, -66.5, -52.5], 'cap': [63.5, 57.0, 70.0]}
+B2cT-B2T|math200 {'acc': [-62.5, -69.0, -56.0], 'cap': [66.5, 60.0, 73.0]}
+C5q-DB7T|math200 {'acc': [-14.5, -21.5, -7.5], 'cap': [15.5, 8.5, 23.0]}
+C5q-B2cT|math200 {'acc': [33.0, 26.0, 40.0], 'cap': [-34.5, -41.5, -27.5]}
+B2cT-DB7T|math200 {'acc': [-47.5, -54.5, -40.5], 'cap': [50.0, 43.0, 57.0]}
+B2T-HX1017|zebra546 {'acc': [-59.7, -63.9, -55.5], 'cap': [7.9, 5.1, 10.4], 'ret_all': [-59.0, -63.2, -54.6]}
+C5q-DB7T|zebra150 {'acc': [16.7, 10.7, 23.3], 'cap': [-4.7, -9.3, -0.7], 'ret_all': [16.0, 10.0, 22.7]}
+{
+ "C5q": {
+  "math_vs_DB7T": [
+   -14.499999999999998,
+   -21.5,
+   -7.5
+  ],
+  "math_vs_HX1017": [
+   -26.5,
+   -33.0,
+   -20.0
+  ],
+  "zebra_vs_HX1017": null,
+  "zebra_vs_DB7T": {
+   "acc": [
+    16.666666666666664,
+    10.666666666666668,
+    23.333333333333332
+   ],
+   "acc_ok": true,
+   "ret": [
+    16.0,
+    10.0,
+    22.666666666666664
+   ],
+   "ret_ok": true,
+   "cap": [
+    -4.666666666666667,
+    -9.333333333333334,
+    -0.6666666666666667
+   ],
+   "cap_ok": true
+  },
+  "no_zebra_loss_vs_HX1017": false,
+  "verdict": "loses"
+ }
+}
