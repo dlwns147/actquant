@@ -1,4 +1,5 @@
-2026-12-20 23:30 hourly check
+2026-12-21 00:45 hourly check
+TIDY: RESEARCH.md Now is 6919 chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)
 TIDY: RESEARCH.md Now is 6919 chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)
 TIDY: RESEARCH.md Now is 6919 chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)
 RESULT E-0178: 3 run(s) open, no eta for E-0178-poc, E-0178-p5r-resume -> append {"run_id": ..., "event": "eta", "eta": "YYYY-MM-DDTHH:MM"} (when its result is expected) to its jobs.jsonl
@@ -25,5 +26,6 @@ INBOX 261220-1632-actquant-0118 [project:actquant, fixed] watch.py re-reports ~1
 PI ALONE: starts without a plan step: scouts/1220-0120-gemini/areas.md
 PI ALONE: decisions DEC-1220-h name no codex source (PROCESS.md 'Joint plan')
 REVIEW INPUT 261220-2140-input-actquant-667f: [review input] Research check 12-20 21:00: points for the researcher (python3 scripts/issue.py show 261220-2140-input-actquant-667f; advisory, the next review checks it)
+REVIEW INPUT 261221-0021-input-actquant-2d29: [review input] Full review 12-20 15:00-21:00 (template check, Codex astra + Claude Fable) (python3 scripts/issue.py show 261221-0021-input-actquant-2d29; advisory, the next review checks it)
 records committed
 pushed
