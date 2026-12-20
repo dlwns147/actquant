@@ -1,6 +1,6 @@
 # E-0176: does state or KV quantization cause the caps? 2x2 restore from prefill (plan 1220-0838-G_80 S2, user G-106)
 
-status: running (p2) — LOCK176 v2 frozen, parity gate passed, 8-row preflight running on gs15 GPU 3, then main queue on GPUs 3,5,6 (chain176.sh, detached). Nothing scored yet. Panel frozen, code written, jobs queued on gs15 GPU 3, which E-0172's workers hold.
+status: running (p3) — arena OOM fixed (per-arm MF), fp32-state WP assert fixed; preflight arms 2-4 and then 4 throughput probes run detached on gs15 (chain176p3.sh, jobs.jsonl E-0176-p3-chain). Nothing scored; cost decision pending the probes.
 
 ## What exists (2026-12-20, container clock ~00:07)
 - Panel frozen and audited: results/lock/LOCK176.json (+ panel_math176.json 360 items, panel_zebra176.json 183 items, freshness176.json: `all_fresh: true`, 0 id / text / public-puzzle overlaps with E-0132..E-0175 and E-0172's manifests). MATH by level 20/50/80/100/110, Zebra 19 grids (2x3 .. 6x6, 62 items with >= 16 cells for naturally long cases). Outcome-blind: no arm output was read.
@@ -23,3 +23,15 @@ status: running (p2) — LOCK176 v2 frozen, parity gate passed, 8-row preflight 
 1. `ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15 'docker exec aqrl_main bash -c "cat /SSD/actquant_rloop/E-0176/logs/chain176.log /SSD/actquant_rloop/E-0176/logs/pf_gate.txt; cat /SSD/actquant_rloop/E-0176/jobs_remote.jsonl"'`
 2. If the chain stopped (exit 4/5/6/8 in the log), fix and restart it; code changes change LOCK hashes: re-run lock176.py as a v3 and say so. If the first main job's tok/s projects > 32 GPU-h, apply the shrink rule in LOCK176 (touch STOP, rebuild queue_main with fewer items per stratum, never seeds below 1 or the cap).
 3. After results/p1_analysis.md exists on gs15: pull it, write results/probes/p1.md (decision cells first, then tables).
+
+
+## p3 (2026-12-20 container clock ~02:30)
+- Cause of p2 OOM: arena rows E93_MF=512 for every arm; per-row bytes (Tmax 17,408): DB7/K3 125 MiB, fp32/K3 168, DB7/bf16 559, fp32/bf16 601. serve176.sh now picks MF per arm: a1 512, a2 352, a3 96, a4 96 (MF env overrides). Rows per arm are only a concurrency change; cap 16,384, seeds, sampler streams, items unchanged. serve176.sh hash changed -> LOCK176 needs a v3 hash note (not yet written; panel and analysis unchanged).
+- Second bug found once a2 got past the arena: all-fp32 plan makes every GDN layer NB = 1 (no code bytes), so gdn126s.step's WP alignment assert fired at the first decode step (the p2 parity gate ran graph=False prefill only and never saw it). Fix = code/gdn126s.py, a copy of eng/code/w3/gdn126s.py with the assert/int32 view skipped when the layer has no class < 16 (fp32 heads never read codes; no numeric change). It shadows the eng copy through PYTHONPATH (serve176 puts code/ first; verified import path before the patch).
+- Preflight so far (one item, B = 1, tok/s is single-row speed): a2 math 68 tok/s peak 69.1 GiB (16,384 tok, hit cap); a3 math 44 tok/s peak 62.6 GiB (16,384 tok). a1 rows from p2 (44 / 40 tok/s). Remaining at write time: a2 zebra ok, a3 zebra, a4 math/zebra.
+- Chain: code/chain176p3.sh = preflight rows -> KV-width gate (kvw 16 + kvq_calls 0 for a3/a4) -> probes: a1..a4 math subsets (random, seed 5, panel items incl. the preflight item; sizes 360/352/96/96) on GPUs 3,5,6, written under out/ with the main names a?_math_s1 so the main run resumes them. It stops after the probes; the 32 GPU-h projection and shrink decision are made by hand from timing_a?_math_s1.jsonl.
+- Not yet done: batch-1 vs batched identity comparison for one arm-4 row (preflight item is item 0 of every probe file; compare gen_ids of out_pf/pf_a4_math vs out/a4_math_s1), cost projection, main queue, scoring.
+
+## Continue
+1. `ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15 'docker exec aqrl_main bash -c "tail -5 /SSD/actquant_rloop/E-0176/logs/chain176.log; cat /SSD/actquant_rloop/E-0176/logs/pf_gate3.txt; tail -20 /SSD/actquant_rloop/E-0176/jobs_remote.jsonl"'`
+2. When probes end: tok/s per arm from out/timing_a?_math_s1.jsonl -> project 4 arms x panel x 2 seeds (zebra is shorter; use a4 as the slowest) against 32 GPU-h; if over, shrink per LOCK176 rule before any compared row (the probe rows are random panel items, so shrinking by rank keeps a subset of them). Compare the a4 preflight row to its batched twin. Write LOCK176 v3 note (serve176/gdn126s hashes, per-arm MF). Then launch queue_main (a2/a3/a4/a1 order in mkqueue176.py; probe outputs resume by id) via code/queue176.sh on 3,5,6, then score176/analyze176.
