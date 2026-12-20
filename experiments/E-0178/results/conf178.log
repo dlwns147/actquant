@@ -1,0 +1,7 @@
+2026-12-20T11:57:47+00:00 conf launch: 8 lines
+rows 5104
+math b2: n 1460 acc 84.5 cap 12.0 | vs hx +6.2 pp [+4.0, +8.4] (730 items)
+math hx: n 1460 acc 78.3 cap 15.7
+zebra b2: n 1092 acc 24.2 cap 21.5 | vs hx -61.7 pp [-64.8, -58.5] (546 items)
+zebra hx: n 1092 acc 85.9 cap 12.3
+2026-12-20T12:27:22+00:00 conf done

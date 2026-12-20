@@ -21,3 +21,13 @@ Histograms (2/3/4/6/8): HX 421/163/98/68/18; B2 539/87/35/52/55; B1 379/265/51/2
 (B2 has the most 2-bit heads and is best); B2 vs its control (unit sensitivity = B1c ~ B1) = +64 pp: the per-layer boundary sensitivity is what matters.
 C2DP: the ordering gate (E-0179) did not carry to a DP plan far from the 16 screened plans (extrapolation). PoC level: 1 seed, MATH only.
 Confirmation launched 20:57 (conf178.sh): HX1017 vs B2, 730 other MATH + 546 Zebra x 2 seeds, gs15 GPUs 0-7.
+
+## 12-20 21:27 confirmation (conf178.sh; 730 MATH not in the PoC + 546 Zebra, seeds 162001/162002, quad/PW, K3, 6,998,368 B; paired by item)
+- MATH: B2 84.5 vs HX1017 78.3: +6.2 pp [+4.0, +8.4] (730 items), cap 12.0 vs 15.7.
+- ZebraLogic: B2 24.2 vs HX1017 85.9: -61.7 pp [-64.8, -58.5], cap 21.5 vs 12.3; finished accuracy 30.8 % vs 97.9 %.
+- Cause read from outputs: 435 of B2's 593 wrong finished Zebra answers drop the required "solution" object (reasoning text only, often correct
+  reasoning); HX1017: 2 of 20. So B2 loses prompt-format/instruction retention; MATH's boxed habit is unaffected. Plus 158 other wrong vs 18.
+- Verdict: B2 not adoptable. Lesson: B2's layer sensitivity S_l came from teacher-forced reasoning-token boundaries on non-benchmark reasoning
+  traces; it cannot see heads that keep prompt instructions over thousands of tokens and starved them (539 heads at 2 bit). A state cost needs a
+  prompt-retention term (heads whose error changes the use of prompt-specified structure), measured benchmark-free.
+- Check next: E-0177 d7q Zebra finished accuracy 98.3 -> 84.7 may be the same format loss.
