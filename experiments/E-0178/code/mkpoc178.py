@@ -18,4 +18,6 @@ for nm in ('B1', 'B2'):
     b = bits(al[nm]['file']); dup = [k for k, v in seen.items() if np.array_equal(v, b)]
     if dup: print(nm, 'identical to', dup, '-> dropped'); continue
     seen[nm.lower()] = b; lines.append(f'{nm.lower()}_math_s1 quad {al[nm]["file"]} math 162001 {R}/poc/math200.json {R}/poc/out')
+import os
+if os.path.exists(f'{R}/poc/extra.txt'): lines += [l.strip() for l in open(f'{R}/poc/extra.txt') if l.strip()]   # E-0179 C2DP arm (PI 12-20 19:2x), same items/seed/codec
 open(f'{R}/poc/queue.txt', 'w').write('\n'.join(lines) + '\n'); print(len(pick), 'items; bins', collections.Counter(i.get('bin') for i in pick)); print('\n'.join(lines))

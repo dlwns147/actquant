@@ -9,3 +9,4 @@
 - 2026-12-20 18:50 result: gate 1: C2 (grad log p_close x quad readout error) orders 16 equal-byte plans' measured missing-exit share: 47/63 resolved pairs vs Eq. 8 25/63 (Spearman +0.40 vs -0.22; w/o G7 34/50 vs 13/50); C1 anti-ordered 11/63
 - 2026-12-20 18:50 Agent build done (3.8 GPU-h): self-tests finite-diff pass (<1%), read-position pass, teacher-argmax vs sampled stream 83-93% (streams are sampled: target of 99% was wrong). Gate 1 run by PI: results/gate/finding_gate1.md. Next: Codex check; then DP over C2 at 6,998,368 B and PoC vs HX1017 (+quad).
 - 2026-12-20 18:50 check c1 started on finding_gate1.md (Codex astra)
+- 2026-12-20 18:50 DP over frozen C2 at 6,998,368 B: plans/C2DP.pt sha 2c155c78..., hist {2:443,3:175,4:66,6:40,8:44}, 304 heads from HX1017; C2 1.12 vs HX1017 7.74. Added as arm c2dp to the E-0178 PoC queue (same 200 MATH, seed 162001, quad, cap 16384, HX1017 control run fresh).
