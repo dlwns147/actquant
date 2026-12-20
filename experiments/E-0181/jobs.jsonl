@@ -22,3 +22,8 @@
 {"run_id": "E-0181-replay2", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:51:32+09:00"}
 {"run_id": "E-0181-chain", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/chain181.sh: chk181 (mixed counters, layers 5, 17), engine hash (r2h, quad), warm windows rtn/quad/r2h x2, PoC r2h + quad rerun (200 MATH, seed 162001)", "at": "2026-12-21T01:51:32+09:00"}
 {"run_id": "E-0181-chain", "event": "eta", "eta": "2026-12-21T03:41"}
+{"run_id": "E-0181-chain", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T02:52:26+09:00"}
+{"run_id": "E-0181-chk", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "chk181.py PR2H layers 5, 17 (mixed per-row encode counters semantic check); H2 engine hash", "at": "2026-12-21T02:52:26+09:00"}
+{"run_id": "E-0181-chk", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T02:57:16+09:00"}
+{"run_id": "E-0181-chainb", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/chain181b.sh: PoC controls (200 MATH): quad+psi table (eng_H2), R2G (same codec as R2H); then chain181c.sh: R2H on 730 MATH seed 162001 (extended pair set, outside the frozen rule)", "at": "2026-12-21T02:57:16+09:00"}
+{"run_id": "E-0181-chainb", "event": "eta", "eta": "2026-12-21T04:12"}

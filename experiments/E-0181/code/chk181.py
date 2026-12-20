@@ -31,7 +31,7 @@ def d_of(t, blk, dev):      # t [N] int64, blk [H] -> d [N,H,K,V] float32 (R2 la
     P = (((tt * tt) & M32) * 0x9E3779B9 & M32) + ((tt * psi) & M32); P = P & M32
     return (P >> 9).float() * (2.0 ** -23) - 0.5
 ix = (bits == 2).nonzero()[:, 0].tolist(); blk = torch.tensor([j * 64 + h for h in ix], device=dev, dtype=torch.int64)
-meta = L.meta.cpu()
+meta = L.meta.cpu().reshape(-1)
 def unpack(d, hs):
     out = torch.empty(N, len(hs), K, V, dtype=torch.int64); au_rr = torch.empty(N, len(hs), K, V); au_c = torch.empty(N, len(hs), V)
     codes = d['codes'].cpu(); aux = d['aux'].cpu().float()

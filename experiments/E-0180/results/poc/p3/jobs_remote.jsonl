@@ -1,0 +1,20 @@
+{"run_id": "E-0170-pre_weylsd_math_s162001", "event": "started", "t": 1797783809, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-pre_weylsd_math_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797783809, "end": 1797784239, "gpu": 0}
+{"run_id": "E-0170-pre_weylsd_zebra_s162001", "event": "started", "t": 1797784300, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-pre_weylsd_zebra_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797784300, "end": 1797784728, "gpu": 0}
+{"run_id": "E-0170-weylsd_math_s162001", "event": "started", "t": 1797784802, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weylsd_math_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797784802, "end": 1797785834, "gpu": 0}
+{"run_id": "E-0170-weylsd_zebra_s162001", "event": "started", "t": 1797785894, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weylsd_zebra_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797785894, "end": 1797786863, "gpu": 0}
+{"run_id": "E-0170-weyl_math_s162001", "event": "started", "t": 1797786924, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weyl_math_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797786924, "end": 1797787697, "gpu": 0}
+{"run_id": "E-0170-weyl_zebra_s162001", "event": "started", "t": 1797787757, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weyl_zebra_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797787757, "end": 1797788491, "gpu": 0}
+{"run_id": "E-0170-quad_math_s162001", "event": "started", "t": 1797788552, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-quad_math_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797788552, "end": 1797789280, "gpu": 0}
+{"run_id": "E-0170-quad_zebra_s162001", "event": "started", "t": 1797789340, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-quad_zebra_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797789340, "end": 1797790085, "gpu": 0}
+{"run_id": "E-0170-nearest_math_s162001", "event": "started", "t": 1797790145, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-nearest_math_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797790145, "end": 1797790866, "gpu": 0}
+{"run_id": "E-0170-nearest_zebra_s162001", "event": "started", "t": 1797790926, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-nearest_zebra_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797790926, "end": 1797791631, "gpu": 0}
