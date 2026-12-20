@@ -51,3 +51,4 @@
 {"run_id": "E-0179-S4-t11", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "q3_179.sh 7 '11' -> run3_179.sh 11 (S4: grad3 g5 label + g6..g9 Fisher draws, rep3 --rtn2)", "at": "2026-12-20T22:18:17+09:00"}
 {"run_id": "E-0179-S4-t7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "RE-QUEUE: GPU 0 is occupied by another job (14 GiB); my waiting q3 queue for GPU 0 was stopped; q3_179.sh 7 '7 0' waits for GPU 7 (after t11)", "at": "2026-12-20T22:22:40+09:00"}
 {"run_id": "E-0179-S4-t0", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "same re-queue", "at": "2026-12-20T22:22:40+09:00"}
+{"run_id": "E-0179-S4-t7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "GPU 0 became free: q3_179.sh 0 '7'; and q3_179.sh 7 '0' (waits for t11 on GPU 7); earlier waiting queue 7 '7 0' stopped", "at": "2026-12-20T22:32:59+09:00"}

@@ -20,3 +20,5 @@
 - 2026-12-20 20:58 result: C2DP PoC: 63.5 vs HX1017+quad 80.5 MATH acc (-17.0 pp [-23.0, -10.5]), cap 35.5 vs 15.5; 200 MATH, seed 162001
 - 2026-12-20 22:13 budget -> 14 GPU-h
 - 2026-12-20 22:13 Budget 8 -> 14 GPU-h (user G-113): S4 = template-matched label-gradient cost (Eq. 8-type: grad of log p(stream next token)) and JSD/Fisher cost ((1/8) mean over 4 tokens sampled from the teacher of (grad log p(y) . d)^2, unbiased d^T F d), same 12 traces, same rep pipeline, scored on the 16 plans like S2. Distinguishes 'Eq. 8 formula weak' from 'Eq. 8 measured on the wrong data'. Caveat: GGA's Eq. 8 uses future-token CE through the recurrence; the same-token label gradient is its local part.
+- 2026-12-20 23:05 result: S4: on 16 equal-byte plans (nearest pricing) label-gradient cost on template+W4 traces 46/63 resolved pairs (rho 0.50) vs C2 49/63 (0.51), Fisher/JSD 39/63 (0.26), published Eq. 8 (WikiText, FP16) 25/63 (-0.22)
+- 2026-12-20 23:05 check c3 started on finding_gate3.md (Codex astra)
