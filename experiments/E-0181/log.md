@@ -19,3 +19,5 @@
 - 2026-12-21 03:44 result: engine warm, first 30 s (256 rows): R2H 6,258 tok/s (step 40.9 ms) vs rtn 6,432 (39.8) vs quad 5,172 (49.4); 300 s window R2H 4,390 vs rtn 4,675 vs quad 3,788; kernel target (<= +10 % over rtn) met by R2H (+9.3 %); 6,000 gate met in first interval, not in sustained window by any codec
 - 2026-12-21 03:44 result: extended paired set (post hoc, not frozen): R2H vs quad on 730 disjoint MATH +2.9 pp [-0.1, +5.9]; pooled 930 +1.6 [-1.0, +4.2]; PoC 200 frozen rule: R2H -3.0 [-8.0, +2.0] REJECT, control quad+table -2.5 [-8.0, +3.0]
 - 2026-12-21 03:44 check c1 started on finding.md (Codex astra)
+- 2026-12-21 06:06 budget -> 6 GPU-h
+- 2026-12-21 06:06 follow-up F5: prefill codec fix = E181_CODEC=r2h switch in dithlib170 (psi lattice, 23-bit d, reciprocal-product level y) used by d170.fit_dither; verify with E170_TEST join check (GPU 3).

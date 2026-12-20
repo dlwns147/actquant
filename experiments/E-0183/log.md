@@ -6,3 +6,4 @@
 
 ## Notebook
 - 2026-12-21 06:05 review v1 started on plan.md (Codex astra low)
+- 2026-12-21 06:06 review v1 answered: 1 taken: each block-restore hybrid uses a frozen compensation set; add one compensation-only control (B2 with the same compensating exchanges but no restore); a rescue names a candidate block only, not heads. 2 taken: engine ledger for B2, B2c, DB7, HX1017, C5-DP and every hybrid; all compared plans at one identical deployed total; if B2 must be re-optimized it is rerun as its own parent. 3 taken: C5-DP paired vs BOTH DB7 and HX1017; no Zebra loss = paired Zebra CI lower bound > -3 pp and retention (all items) not below HX1017 by CI; else unresolved. 4 taken: retention reported among all items and among finished; safeguard: cap rate not above parent's by CI. 5 taken: 200 MATH + 546/150 Zebra are development data; a locked published-method comparison later uses independent fresh items.

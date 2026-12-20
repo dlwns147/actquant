@@ -77,3 +77,222 @@ Budget ~10 GPU-h on up to 2 free gs15 GPUs.
 wc: experiments/E-0183/results.jsonl: No such file or directory
   346 63389 total
 
+exec
+/bin/bash -lc "cd ../../../..; cat experiments/E-0183/log.md; grep -inE 'retention|benchmark|allocat|published' CHARTER.md | tail -14; grep -inE 'retention|published|allocat' process/goal_sources.md | tail -6 | cut -c1-350; wc -l experiments/E-01{77,78,79,80,81,82}/log.md; ls experiments/E-0178/code" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/reviews/v1
+ succeeded in 0ms:
+# E-0183 (lab investigation)
+- Question: Where does B2 lose prompt-format retention, is its MATH gain from layer sensitivity, and does a DP plan from the template+W4 label-gradient cost (C5) beat DB7 and HX1017 under quad?
+- Goal line: G-80: our per-head state width cost model beats published state methods at equal measured memory
+- Budget: 12 GPU-h
+- Opened: 2026-12-21 06:05
+
+## Notebook
+- 2026-12-21 06:05 review v1 started on plan.md (Codex astra low)
+52:- New search metrics (benchmark-free no longer required, §2a 2026-12-09: they must reflect each benchmark's own mechanism). Each must be derived from a theory of how quantization error reaches the decisions that benchmarks score.
+59:- Using the knapsack's configs or allocations in any way, including:
+62:  - configs matched to their allocation;
+66:- Benchmark (verdict) data in calibration, metric design or selection. Verdict items may only JUDGE or serve as a labelled diagnosis. (§2a 2026-12-09: task-format inputs of a benchmark may be used; the items that judge a locked pick stay held out.)
+70:- (Proposal rule, PROCESS.md) Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the field believes or does. A method is not a tweak when its design follows from an established mechanism or a published failure and it is tested against the strongest existing method at matched cost.
+82:- An accounting audit of past runs that cannot change a future allocation (C-0142: no past run applied the screen).
+87:- Decision: hybrid joint KV + recurrent-state allocation by length (G-31). Model Qwen3.5-4B (verdicts), weights W4 AWQ awqclipstd
+97:  measured-runtime-memory claims on the packed engine (engine98t / engine98k). Baselines: strongest published (frontier.md), their
+119:  - Benchmarks: A100-80GB or H200, QOS add_hpgpu. Same GPU type within any comparison.
+144:- **Feasibility.** On the five knapsack-independent arms with verdicts, even a benchmark oracle loses to the knapsack by 1.01 / 0.92 at 5.155 / 5.762. No selector over the existing pool can win there. Whether ANY admissible config beats the knapsack has never been tested: no metric-free uniform sample was ever verdict-scored.
+159:A frozen procedure (benchmark-free not required since §2a 2026-12-09) (metric and/or search method), applied identically to every model and length, whose locked picks beat BOTH knapsack and grid. The test:
+176:  - benchmark runs on non-A100/H200 GPUs.
+184:- 2026-12-09 · §2a: Transformer side = find an efficient, effective score that reflects each benchmark (user, verbatim); search method follows the score.
+186:- 2026-12-09 · §2a, §3, §7: benchmark-free dropped; a score must reflect what drives each benchmark (user, verbatim); judging items stay held out.
+64:- G-31 2026-12-11 [all, KST 15:05]: "목표를 살짝 바꿔야 할거 같은데, W/KV 공동 최적화가 조금 현실적이지 않을 거라 생각이 듦 weight 는 그냥 최대한 최적으로 설정한 뒤에 거기에 맞춰서 KV 를 최적화 하는게 현실적인 deploy 라고 생각이 들어서, 그래서 KV  동적할당, hybrid model state kv joint 최적화를 목표로 하고 거기에 따라 baseline 을 다시 설정해야 할거 같은데 어떻게 생각하지? codex 랑 논의해도 됨" -> CHARTER 1.1 / 1.2 / 1.3 (weights fixed at the best quantizer; goal =
+83:- G-48 (2026-12-17 01:5x) "GGA 정확도 원문 비교 해봐" -> exec_p59: reproduce GGA@4+PW-S8 and FP32-state accuracy on the paper protocol (AIME, HMMT, 100K cap) and compare with the published numbers.
+115:- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in sco
+116:- G-81 · 12-18 04:1x · "그 단기적인 목표로 state mixed precision 모델링이 기존 최신 최선 연구보다 더 좋게 나오는 거고" -> refines G-80: the short-term target is the STATE mixed-precision model beating the latest best published state modeling (GGA+PW / PACE / STEP); KV model second. Gate and first tests of G-79 candidates take the state candidate first.
+142:- G-105 · 12-20 07:5x · "그럼 2609.39185를 반드시 테스트하고 이겨야겠네?" -> yes by the project rule (the strongest existing method runs faithfully in our setting before a contest): the published 2609.39185 Weyl dither and plain stochastic rounding run as arms at HX1017 widths beside E-0173 (E-0175 p1); E-0067 ran 2609.39185 only at 4.75 bit inside PW-S8 on th
+144:- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with the causes; the next replan must put the model itself first (a width cost derived under subtr
+wc: experiments/E-0177/log.md: No such file or directory
+wc: experiments/E-0178/log.md: No such file or directory
+   26 experiments/E-0179/log.md
+   17 experiments/E-0180/log.md
+   21 experiments/E-0181/log.md
+   12 experiments/E-0182/log.md
+   76 total
+aggS178.py
+b2probe178.py
+cal178.sh
+cap178.py
+cap178.sh
+chain178.sh
+cmpconf178.py
+cmppoc178.py
+conf178.sh
+dbg1.sh
+dbg5.sh
+dp178.py
+heldcheck178.py
+mkpoc178.py
+mksplit178.py
+poc178.sh
+proj178.py
+qconf178.sh
+qpoc178.sh
+rep178.py
+resume178.sh
+resume178b.sh
+selftest178.py
+shadow
+sjob178.sh
+slurm178.sbatch
+smoke178.sh
+smoke_cmd.txt
+watch_scancel178.sh
+
+exec
+/bin/bash -lc "cd ../../../..; grep -inE 'B2|C5|DB7|GPU-h|ledger' experiments/E-01{79,80,81,82}/log.md |cut -c1-600; grep -nE 'B1|B2|budget|cost|width' experiments/E-0178/code/dp178.py; ls experiments/E-0178" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/reviews/v1
+ succeeded in 0ms:
+experiments/E-0179/log.md:4:- Budget: 8 GPU-h
+experiments/E-0179/log.md:10:- 2026-12-20 18:50 Agent build done (3.8 GPU-h): self-tests finite-diff pass (<1%), read-position pass, teacher-argmax vs sampled stream 83-93% (streams are sampled: target of 99% was wrong). Gate 1 run by PI: results/gate/finding_gate1.md. Next: Codex check; then DP over C2 at 6,998,368 B and PoC vs HX1017 (+quad).
+experiments/E-0179/log.md:14:- 2026-12-20 20:16 S1 done (agent, 3.85 GPU-h; E-0179 total ~7.7 of 8): rep2/grad2/agg2, nearest 2-bit block, readouts g3 (repeat-continuation set) and g4 (pivot words), features. Fact: </think> is in the production sampler's support (T 1.0, top-k 20, top-p 0.95) at NO read token of 12 traces. S2 variants fixed before scoring (all 2-bit priced as nearest, matching E-0172 runs): V0 C2-quad (S0), V1 C2-nearest, V2 C3, V3 C4, V4 C2 on boundary reads, V5 C2 on reads with FP p_close in its top 1 % per trace, V6 C2 on late reads (t/T > 0.5), V7 one-sided signed suppressi
+experiments/E-0179/log.md:16:- 2026-12-20 20:18 S2 read: C2 not via local closing (</think> never in sampler support at reads; restricting to closing points reverses). Next: random-rare-token gradient control (is </think> specific?), then fresh equal-byte plans for V1. Budget: E-0179 at ~7.7 of 8 GPU-h -> raise when the next GPU step is set.
+experiments/E-0179/log.md:19:- 2026-12-20 20:58 PoC: C2DP (V0 table) 63.5 vs HX1017 80.5 MATH (-17.0 [-23.0,-10.5], 200 items, 1 seed): the 16-plan ordering gain did not survive DP (plan far from screened ones, 443 2-bit heads). B2 of E-0178 (layer boundary sensitivity x flat error) +7.0 [2.0,12.0].
+experiments/E-0179/log.md:21:- 2026-12-20 22:13 budget -> 14 GPU-h
+experiments/E-0179/log.md:22:- 2026-12-20 22:13 Budget 8 -> 14 GPU-h (user G-113): S4 = template-matched label-gradient cost (Eq. 8-type: grad of log p(stream next token)) and JSD/Fisher cost ((1/8) mean over 4 tokens sampled from the teacher of (grad log p(y) . d)^2, unbiased d^T F d), same 12 traces, same rep pipeline, scored on the 16 plans like S2. Distinguishes 'Eq. 8 formula weak' from 'Eq. 8 measured on the wrong data'. Caveat: GGA's Eq. 8 uses future-token CE through the recurrence; the same-token label gradient is its local part.
+experiments/E-0179/log.md:26:- 2026-12-21 01:00 Consult 1221-0050-accerr (user: gradient-free accumulated-error cost; dither): agreed next = (a) 0 GPU-h codec residual stats quad vs nearest + noise gain from stored gates; (b) new quad truth: ~6 frozen equal-byte plans around HX1017+quad, fresh 200 non-benchmark items incl. JSON-structure prompts, missing exit + structure loss, additivity arm, ~3 GPU-h. compare.md in the consult folder.
+experiments/E-0180/log.md:4:- Budget: 8 GPU-h
+experiments/E-0180/log.md:12:- 2026-12-21 01:22 preflight qual on gs15 GPU0 (rc 0 all): phase fn 0 unequal (DM1,2,5,6,7); encoded-index equality DM7 vs DM5 on identical inputs (kernel, 5 layers, step0 + slot-change step, 7.14M values) 0 unequal incl. o; DM7 kernel stage check 0 unequal over 1.02G values, engine test join_differ 0 (64.4M values), DM5 engine hash 8a23a27e = E-0175 (patch left DM5 untouched), DM0 sha c8bd92c0; ledger 6,997,760 B for DM0/5/7 identical. Replay (HX1017, T512, 24L): rtn/quad/weyl reproduce E-0175 exactly; weylsd Zebra 2.88/9.4/7.8e3/1.3e12 at 63/127/255/511, DSR 2.25
+experiments/E-0180/log.md:15:- 2026-12-21 03:36 PoC done (8 lines + preflight, GPU 0, ~2.5 GPU-h). weylsd MATH 9.0 (cap 78) vs weyl 68.5 / quad 80.5; Zebra 1.3 vs 74.7 / 81.3, solution retention 36% of finished. quad rerun token-identical to E-0178 rows (200/200). results/finding.md
+experiments/E-0181/log.md:4:- Budget: 6 GPU-h
+experiments/E-0182/log.md:4:- Budget: 14 GPU-h
+experiments/E-0182/log.md:9:- 2026-12-21 04:17 review v1 answered: 1 taken: replay/cost inputs restricted to non-benchmark captures (DeepScaleR / E-0178 split traces) with a provenance-checked frozen manifest (source dataset, ids, sha) before any cost is computed; Zebra capture excluded. 2 taken: resolution by item-paired bootstrap 95% CI excluding 0, discordant counts reported, else unresolved; no 2 pp rule. 3 taken: report diagonal energy sum AND squared sum of propagated signed residuals; rank both; their disagreement is a finding. 4 taken: reconcile 6,998,368 vs 6,997,760 with the engine's
+experiments/E-0182/log.md:10:- 2026-12-21 04:31 executor step 0: manifest results/manifest.json (step-1 input cap_c24.pt sha 7b67f43b..., 4 cal76 prompts = DeepScaleR-derived, deduped vs MATH/MATH-500/AIME24; E-0178 split178 12 traces + E-0179 cost2/cost3 npz shas); excluded Zebra cap_a.pt. Ledger: engine bytes_per_seq (ledger170.py, HX1017, A,B,C,D,AB under DM1 and HX1017 DM0) = 6,997,760 B arrays for all; quad adds 4 B x 24 layers row counters (scheduler bookkeeping, d170.py) = 96 B -> deployed 6,997,856 B = lib157.by(HX1017); 6,998,368 is the DP cap REF (DB7's ledger), 512 B above HX1017. 6
+experiments/E-0182/log.md:12:- 2026-12-21 04:31 FORECASTS FROZEN before any generation: experiments/E-0182/results/plans/forecasts.json sha256 ff3712f028aeef1161371be0be4d5f09251e52ade8e63cc7afe762fb097ca807 (6 equal-byte plans HX1017, A flat-fav_h0, B flat-fav_h1, C C2q-fav_h0, D Gsigned-fav_h1, AB=A+B; 7 costs C2n C2q C5 flat Eq8 Gdiag Gsigned; plan files + shas inside; container copy /SSD/actquant_rloop/E-0182/plans/forecasts.json same sha)
+2:Tables [768 heads (layer*32 + head), 5 widths {2,3,4,6,8}] built ONLY from the 'cal' traces (split178.json) of rep178 outputs (t{k}_L{j}.npz) and, for B2, S178_cal.json (per-layer mean 1/r^2):
+3:  B1  price = max(0, L + 176 (L - E)/256), E = mean of reads at lags 32..128 (4), L = mean of reads at lags 160..512 (12); E, L averaged over blocks, then traces equally, then the clip.
+4:  B1c flat  = uniform mean of the same 16 reads.
+5:  B2  price = S_l x flat;   B2c = 1 x flat  (identical numbers to B1c => identical allocation: reported as an exact tie).
+27:    return dict(B1=np.maximum(0.0, Lm + 176 * (Lm - E) / 256), B1c=F, E=E, L=Lm, flat=F, traces=ks)
+46:cost = {'B1': fit['B1'], 'B1c': fit['B1c']}
+47:if S is not None: cost['B2'] = fit['flat'] * np.repeat(S, 32)[:, None]; cost['B2c'] = fit['flat'].copy()
+49:for nm, c in cost.items(): arms[nm] = alloc(c)
+50:hx = plan_bits(a.hx); db7 = plan_bits(a.db7); C7 = np.load(a.calib)['cost'].astype(float)
+56:# ---- frozen exchanges (chosen from the fit table only; widths of HX1017: donor 3 -> 2, recipient 2 -> 3, same bytes)
+60:ex['B1_L17_H16_H27'] = dict(donor=head(17, 16), recipient=head(17, 27), note='HX1017: L17 H16 = 3 bits, H27 = 2 bits; exchange = H16 -> 2, H27 -> 3', hx_widths=[int(hx[head(17, 16)]), int(hx[head(17, 27)])])
+61:ex['B2_L22_H12_H16'] = dict(donor=head(22, 12), recipient=head(22, 16), note='HX1017: L22 H12 = 3 bits, H16 = 2 bits; exchange = H12 -> 2, H16 -> 3', hx_widths=[int(hx[head(22, 12)]), int(hx[head(22, 16)])])
+68:            du = dprice(cost['B2c'], d_, r_); dw = dprice(cost['B2'], d_, r_)
+72:    if best: ex['B2_cross_layer'] = dict(donor=best[1][0], recipient=best[1][1], note='byte-neutral cross-layer HX1017 pair (3->2 / 2->3) where unit-sensitivity and S-weighted prices disagree in sign, largest min(|d_unit|, |d_S|)', hx_widths=[int(hx[best[1][0]]), int(hx[best[1][1]])])
+75:    e['eq8_delta'] = float(dprice(C7, d_, r_)); e['B1_delta_fit'] = float(dprice(cost['B1'], d_, r_)); e['flat_delta_fit'] = float(dprice(cost['B1c'], d_, r_))
+76:    if S is not None: e['B2_delta_fit'] = float(dprice(cost['B2'], d_, r_)); e['unit_delta_fit'] = float(dprice(cost['B2c'], d_, r_)); e['S_donor'] = float(S[d_ // 32]); e['S_recipient'] = float(S[r_ // 32])
+78:json.dump(out, open(f'{a.out}/alloc178.json', 'w'), indent=1); np.savez(f'{a.out}/cost_fit.npz', **{k: v for k, v in cost.items()}, E=fit['E'], L=fit['L'])
+calls
+code
+jobs.jsonl
+report.md
+results
+
+exec
+/bin/bash -lc "cd ../../../..; grep -inE 'B1|B2|retention|GPU-h' experiments/E-0178/report.md |head -12|cut -c1-500; grep -inE 'cost3|quad|C5' experiments/E-0179/code/*3*.py | head -12; grep -nE 'G-11[4-9]' process/goal_sources.md|cut -c1-450; ls experiments/E-0178/results" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/reviews/v1
+ succeeded in 0ms:
+1:# E-0178: trial of idea cycle 1220-1342-G_80-S1 (B1 projected error growth, B2 decision-boundary exposure width costs)
+6:User: "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" / "바꾸라고". Cap kept (check on 116 old MATH arm pairs: 8K cap only 0.87 sign agreement with 16K, 4K 0.70; process/notes/capcut_1220.py). Scoring after the frozen held-out check is cut to a PoC: HX1017 + each distinct model allocation (B1, B2; arms identical to HX1017 or each other dropped), quad, 200 MATH items stratified by length bin from the E-0169 dev panel, one seed 162001 (~0.5 GPU-h per arm, workers on free gs15 GPUs 0-7). Resolves ~10 pp
+7:- 18:45 held t9 capture failed in vLLM warm-up (illegal memory access, MML 10240; t0-t8 fine). resume178.sh relaunched on GPU 0 from t9 (retry as is, then CAP178_MML=11264 override added to cap178.py; MML only sizes the block table) -> t10, t11, B2 held, heldcheck, then the PoC. Lost ~5 min.
+8:- 19:4x resume178 ran t9b (MML 11264) and t10 ok, then t11 (T 9456, MML 10240) hit the same warm-up crash: resume178b.sh runs t11 at MML 11264 -> B2 held -> heldcheck -> PoC. Lost ~40 min (the watcher read chain178.log, whose resume lines were missing; events are in jobs_remote.jsonl).
+9:- 20:3x held-out exchange check (results/heldcheck178.json; truth = held-out B1 replay price delta, 6 held traces): all 3 frozen exchanges sign-agree for B1 and Eq. 8;
+10:  panel of 2,700 same-layer HX1017 pairs: B1 fit 95.3 %, flat mean 95.6 %, Eq. 8 88.8 %. Reading: replay prices are stable across traces, and B1's
+11:  endpoint extrapolation adds nothing over the flat mean; this checks the replay error itself, not exits or accuracy. PoC launched 20:36 (4 arms: hx, b1, b2, c2dp).
+17:| B2 (flat readout error x per-layer boundary sensitivity S_l) | 87.5 | 10.0 | +7.0 [+2.0, +12.0] |
+19:| B1 (endpoint growth; B1c flat = B2c is nearly the same plan) | 23.5 | 76.0 | -57.0 [-64.0, -50.0] |
+20:Histograms (2/3/4/6/8): HX 421/163/98/68/18; B2 539/87/35/52/55; B1 379/265/51/25/48; C2DP 443/175/66/40/44. So the 2-bit count does not explain it
+21:(B2 has the most 2-bit heads and is best); B2 vs its control (unit sensitivity = B1c ~ B1) = +64 pp: the per-layer boundary sensitivity is what matters.
+23:Confirmation launched 20:57 (conf178.sh): HX1017 vs B2, 730 other MATH + 546 Zebra x 2 seeds, gs15 GPUs 0-7.
+experiments/E-0179/code/aggregate3_179.py:4:  cost3.npz    : c5 = mean_reads proj5^2 ; cF = mean_reads (1/4) sum_{k=6..9} proj_k^2 (unbiased Fisher estimate d^T F d) ; both [768,6]; per-trace c5_t{k}, cF_t{k}
+experiments/E-0179/code/aggregate3_179.py:5:  plan_sums3.json : plan sums C5, CF (2q/2n pricing) and Eq. 8.  No accuracy / cap data touched.
+experiments/E-0179/code/aggregate3_179.py:26:C = heads(S / n); out = dict(c5=C[0], cF=C[1])
+experiments/E-0179/code/aggregate3_179.py:29:    out[f'c5_t{k}'] = h[0]; out[f'cF_t{k}'] = h[1]
+experiments/E-0179/code/aggregate3_179.py:30:np.savez(f'{a.out}/cost3.npz', labels=np.array(LAB), traces=np.array(TR), n_reads=n, **out)
+experiments/E-0179/code/aggregate3_179.py:38:    for mode, two in (('quad', 0), ('nearest', 5)):
+experiments/E-0179/code/aggregate3_179.py:40:        for i, nm_ in enumerate(('C5', 'CF')): d[f'{nm_}_{mode}'] = float(np.where(ci >= 0, C[i][ar, np.maximum(ci, 0)], 0.0).sum())       # widths 16/32 -> 0
+experiments/E-0179/code/aggregate3_179.py:43:json.dump(dict(traces=TR, n_reads_total=n, labels=LAB, plans=plans, note='C_k = sum_h mean_reads(proj_k^2) at the plan width; 16/32-bit heads cost 0; quad = 2-bit heads priced with the dithered 2q column, nearest = with 2n'), open(f'{a.out}/plan_sums3.json', 'w'), indent=1)
+experiments/E-0179/code/gate3_179.py:6:c3=np.load('/SSD/actquant_rloop/E-0179/agg3/cost3.npz'); c2=np.load('/SSD/actquant_rloop/E-0179/agg2/cost2.npz')
+experiments/E-0179/code/gate3_179.py:18:for name,T in [('C5 label-grad (Eq.8-type, template, W4)',c3['c5']),('CF Fisher/JSD (template, W4)',c3['cF']),('C2 (ref)',c2['c2'])]:
+experiments/E-0179/code/gate3_179.py:19:    for cn,cols in [('nearest',COL),('quad',COLQ)]:
+experiments/E-0179/code/rep3_179.py:1:"""E-0179 S4 (rep3_179.py: readouts g5..g9 from grad3, proj5..proj9; gnorm = |g5|). Earlier: E-0179 S1 (rep2_179.py) = rep179 + rtn2 block (width axis = [2-quad,3,4,6,8,2-nearest]) + four readouts proj..proj4 (grad2_179 g,g2,g3,g4). Original docstring:
+conf178.log
+heldcheck178.json
+logs
+poc178.log
+probes
+
+exec
+/bin/bash -lc "cd ../../../..; grep -inE 'Zebra|solution|retention' experiments/E-0178/report.md|tail -8; grep -nE 'REF|alloc|budget' experiments/E-0178/code/dp178.py; grep -nE 'Zebra|solution' experiments/E-0180/results/finding.md | head -6" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/reviews/v1
+ succeeded in 0ms:
+23:Confirmation launched 20:57 (conf178.sh): HX1017 vs B2, 730 other MATH + 546 Zebra x 2 seeds, gs15 GPUs 0-7.
+25:## 12-20 21:27 confirmation (conf178.sh; 730 MATH not in the PoC + 546 Zebra, seeds 162001/162002, quad/PW, K3, 6,998,368 B; paired by item)
+27:- ZebraLogic: B2 24.2 vs HX1017 85.9: -61.7 pp [-64.8, -58.5], cap 21.5 vs 12.3; finished accuracy 30.8 % vs 97.9 %.
+28:- Cause read from outputs: 435 of B2's 593 wrong finished Zebra answers drop the required "solution" object (reasoning text only, often correct
+29:  reasoning); HX1017: 2 of 20. So B2 loses prompt-format/instruction retention; MATH's boxed habit is unaffected. Plus 158 other wrong vs 18.
+32:  prompt-retention term (heads whose error changes the use of prompt-specified structure), measured benchmark-free.
+33:- Check next: E-0177 d7q Zebra finished accuracy 98.3 -> 84.7 may be the same format loss.
+1:"""E-0178 prices -> DP -> frozen allocations and exchanges (runs on CPU; numpy + torch for plan files).
+5:  B2  price = S_l x flat;   B2c = 1 x flat  (identical numbers to B1c => identical allocation: reported as an exact tie).
+6:DP = lib157.eq8_plan (menu {2,3,4,6,8}, 6,998,368 B incl. queue + 96 B metadata, largest solution <= REF, strict-improvement tie rule), same call for every table.
+30:def alloc(c):
+49:for nm, c in cost.items(): arms[nm] = alloc(c)
+77:out = dict(fit_traces=fit['traces'], arms=rep, exact_ties=ties, exchanges=ex, REF=L.REF)
+78:json.dump(out, open(f'{a.out}/alloc178.json', 'w'), indent=1); np.savez(f'{a.out}/cost_fit.npz', **{k: v for k, v in cost.items()}, E=fit['E'], L=fit['L'])
+11:- Kernel stage check DM 7 (layers 0,11,23, 300 steps, 4 rows, slot change, 1.02 G values): enc_stage_differ 0; dec path 0 (kt_dm7.json). Engine test (8 Zebra items, chunk path, rollovers): stage differ 0; join (HF decoded prompt-end state vs torch decode with kernel phase TT-1): 0 of 64,356,352 differ, 192 layer-joins.
+13:- Preflight 1 item per task through queue_score170.sh: MATH item finished at 16,313 tokens (scored 0, text degenerates into loops), Zebra item capped.
+18:| ZebraLogic | rtn | .339 | .446 | .539 | .594 |
+35:ZebraLogic 150 (seed-0 draw random.Random(0).sample of the 546 manifest) | acc | cap | finished acc (n) | "solution" retained among finished | among all
+42:| contrast | MATH | Zebra |
+45:| weylsd - quad (MATH: E-0178 rows; Zebra: E-0173 rows) | -71.5 [-78.0, -65.5] (cap +62.5) | -80.0 [-86.7, -72.7] (cap +61.3) |
+
+exec
+/bin/bash -lc "cd ../../../..; grep -n 'MATH:' experiments/E-0178/report.md; grep -n 'quad ' experiments/E-0180/results/finding.md|tail -4" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/reviews/v1
+ succeeded in 0ms:
+26:- MATH: B2 84.5 vs HX1017 78.3: +6.2 pp [+4.0, +8.4] (730 items), cap 12.0 vs 15.7.
+53:- quad rerun vs E-0178 HX1017 rows: 200 of 200 generated token sequences identical (same items, seed, batch 200, engine path, code): the E-0178 rows are an exact reference and the rerun reproduces them. 
+54:- weyl / quad / nearest reruns vs E-0175 / E-0173 rows (processed in 465 / 930-item batches): token sequences differ from about token 45-70 on (batch-composition numerics) but accuracy agrees within noise (weyl 67.5 vs 68.5, nearest 67.0 vs 65.0, MATH; Zebra weyl +4.0 [-2, +10]). The E-0173/E-0175 rows are therefore comparable statistically, not bit-wise; nearest claim kept because the nearest rerun (same batch as weylsd) gives the same conclusion.
+55:- Not mixed: E-0173 quad MATH (76.5) sits 4.0 pp below the E-0178 rows on the same items (CI [-9, +1]); both reported, conclusions identical.
+58:Subtraction with the published linear phase does not rescue Weyl, it breaks it: MATH 9.0 vs 68.5 (non-subtractive Weyl) vs 80.5 (quad), caps 78 %, and Zebra generations lose the required "solution" object (retained in 36 % of the finished ones vs 96-98 %). The replay shows why: error grows geometrically from the first writes (2-3x rtn at t=63), consistent with a constant per-write rounding residual that integrates when the phase step is constant (linear phase), while quad's phase step changes every write. Subtraction is therefore necessary-with-the-right-phase, not sufficient; the quad phase (or an iid phase) is what makes subtractive reconstruction stable. Not tested here: a causal sign-flip/phase ablation inside the engine (alpha vs -alpha; owed per PI notebook), and whether a non-clamped or damped subtractive decode would avoid the blow-up.
+
+codex
+1. **The hybrid intervention cannot localize retention heads.** Restoring a block and compensating elsewhere changes two sets of heads simultaneously. Freeze the compensating exchanges and include a matched control for their effect. Even a successful rescue identifies a candidate block, with individual heads still unresolved. (`step.md`, `experiments/E-0178/report.md:27–32`)
+
+2. **Check actual deployed bytes before comparing allocations.** The original DP uses a 6,998,368 B ceiling, 512 B above HX1017’s deployed 6,997,856 B. Verify B2, B2c and DB7 individually. If B2 must be reoptimized, its previous scores cannot serve as the parent reference. (`experiments/E-0178/code/dp178.py:6`, `experiments/E-0182/log.md:10`)
+
+3. **The C5 advancement rule omits DB7.** The notebook explicitly asks whether C5 beats both DB7 and HX1017. Freeze paired comparisons against both, define what constitutes no Zebra loss, and record an unresolved outcome when the intervals cannot distinguish candidates. This is a screening experiment toward G-80, with published-method superiority still untested. (`experiments/E-0183/log.md:2–3`, `step.md`, `process/goal_sources.md:115–116`)
+
+4. **Define the retention denominator before generation.** A 95% threshold among finished outputs can reward an arm that caps difficult items. Report retention among all items and among finished items, and require a cap-rate safeguard. B2 previously capped 21.5% versus HX1017’s 12.3%. (`experiments/E-0178/report.md:27–29`, `experiments/E-0180/results/finding.md:35`)
+
+5. **Keep the selection panels separate from the eventual verdict.** The 200 MATH and 546 Zebra items already informed the B2 diagnosis and will now select candidates. Designate them as development data and reserve independent items for the locked published-method comparison. (`CHARTER.md:66`, `experiments/E-0178/report.md:6,25–29`)
+
+```text
+points: [
+  Control compensating exchanges before attributing retention recovery to a block.
+  Verify deployed bytes for every allocation, including reused parents.
+  Require explicit C5 comparisons against both DB7 and HX1017.
+  Freeze retention denominators and a cap-rate safeguard.
+  Reserve independent verdict items after candidate selection.
+]
+would_start: yes after adding a compensation control to the hybrid intervention
+```
+tokens used
+13,041
+1. **The hybrid intervention cannot localize retention heads.** Restoring a block and compensating elsewhere changes two sets of heads simultaneously. Freeze the compensating exchanges and include a matched control for their effect. Even a successful rescue identifies a candidate block, with individual heads still unresolved. (`step.md`, `experiments/E-0178/report.md:27–32`)
+
+2. **Check actual deployed bytes before comparing allocations.** The original DP uses a 6,998,368 B ceiling, 512 B above HX1017’s deployed 6,997,856 B. Verify B2, B2c and DB7 individually. If B2 must be reoptimized, its previous scores cannot serve as the parent reference. (`experiments/E-0178/code/dp178.py:6`, `experiments/E-0182/log.md:10`)
+
+3. **The C5 advancement rule omits DB7.** The notebook explicitly asks whether C5 beats both DB7 and HX1017. Freeze paired comparisons against both, define what constitutes no Zebra loss, and record an unresolved outcome when the intervals cannot distinguish candidates. This is a screening experiment toward G-80, with published-method superiority still untested. (`experiments/E-0183/log.md:2–3`, `step.md`, `process/goal_sources.md:115–116`)
+
+4. **Define the retention denominator before generation.** A 95% threshold among finished outputs can reward an arm that caps difficult items. Report retention among all items and among finished items, and require a cap-rate safeguard. B2 previously capped 21.5% versus HX1017’s 12.3%. (`experiments/E-0178/report.md:27–29`, `experiments/E-0180/results/finding.md:35`)
+
+5. **Keep the selection panels separate from the eventual verdict.** The 200 MATH and 546 Zebra items already informed the B2 diagnosis and will now select candidates. Designate them as development data and reserve independent items for the locked published-method comparison. (`CHARTER.md:66`, `experiments/E-0178/report.md:6,25–29`)
+
+```text
+points: [
+  Control compensating exchanges before attributing retention recovery to a block.
+  Verify deployed bytes for every allocation, including reused parents.
+  Require explicit C5 comparisons against both DB7 and HX1017.
+  Freeze retention denominators and a cap-rate safeguard.
+  Reserve independent verdict items after candidate selection.
+]
+would_start: yes after adding a compensation control to the hybrid intervention
+```

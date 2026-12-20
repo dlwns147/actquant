@@ -8,7 +8,8 @@ Formulas (all arithmetic mod 2^32):
   encode: z = level of {-3,-1,1,3} nearest to y + 2d, y = U / s (0 where s = 0), s = rf*c:  z = clamp(2*floor((y+2d)/2)+1, -3, 3)
   decode: x = s * clamp(z - 2d, -3, 3)
 d is in [-1/2, 1/2 - 2^-24], exact in fp32."""
-import torch
+import os, torch
+R2H = os.environ.get('E181_CODEC', '') == 'r2h'      # E-0181: R2H codec on every torch-side encode / decode (prefill piece ends, prompt end, join checks); default off = E-0170 codec
 M32 = 0xFFFFFFFF
 PHI32 = 0x9E3779B9
 
@@ -26,10 +27,22 @@ def keys(layer, heads, K, V, dev):
     return ((layer * 64 + h) * 128 + i) * 128 + jj
 
 
-def psi32(key): return H(H(key) ^ 0xA5170001)
+def psi32(key):
+    if R2H:      # key = (layer * 64 + head) * 16384 + i * 128 + j  ->  psi = blk * 0x9E3779B9 + i * 0xC13FA9A9 + j * 0x91E10DA5 (mod 2^32), as V_R2H.py
+        return ((key >> 14) * 0x9E3779B9 + ((key >> 7) & 127) * 0xC13FA9A9 + (key & 127) * 0x91E10DA5) & M32
+    return H(H(key) ^ 0xA5170001)
 
 
-def to_d(P): return (P >> 8).float() * (2.0 ** -24) - 0.5
+def to_d(P):
+    if R2H: return (P >> 9).float() * (2.0 ** -23) - 0.5      # 23 mantissa bits (V_R2H.py: bitcast(0x3F800000 | (P >> 9)) - 1.5)
+    return (P >> 8).float() * (2.0 ** -24) - 0.5
+
+
+def level_y(xf, rf, cc, s):
+    """y = x / (rf c) for the dithered level; R2H: 2 * ((x * (0.5 * (1 / rf))) * (1 / c)) (reciprocal products, 0 where rf or c is 0), else IEEE x / s"""
+    if not R2H: return torch.where(s != 0, xf / s, torch.zeros_like(xf))
+    ri = torch.where(rf != 0, 0.5 * (1.0 / rf), torch.zeros_like(rf)); ci = torch.where(cc != 0, 1.0 / cc, torch.zeros_like(cc))
+    return 2.0 * ((xf * ri) * ci)
 
 
 def dither_quad(t, psi):

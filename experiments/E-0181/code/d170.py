@@ -36,7 +36,7 @@ def fit_dither(x, bits, w, layer, t, seed, base_fit, group=32, u=None):
     xf = x.float(); s = rf * cc; B, H, K, V = xf.shape
     key = D.keys(layer, torch.arange(H), K, V, x.device)
     d = dither_d(t, key, seed)
-    y = torch.where(s != 0, xf / s, torch.zeros_like(xf))
+    y = D.level_y(xf, rf, cc, s)
     z2 = (2 * torch.floor((y + 2 * d) / 2) + 1).clamp(-3, 3); dec2 = s * (z2 - 2 * d).clamp(-3, 3)
     sel = two[None, :, None, None]
     return torch.where(sel, dec2, dec), torch.where(sel, z2, zz), rf, cc, integer
