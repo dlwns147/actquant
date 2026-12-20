@@ -1,0 +1,21 @@
+DM 0 compared 84 differ 0
+  DIFF dm 1 layer 5 step 0 aux 1
+  DIFF dm 1 layer 5 step 1 aux 7
+  DIFF dm 1 layer 5 step 2 aux 11
+  DIFF dm 1 layer 5 step 3 aux 20
+  DIFF dm 1 layer 5 step 4 aux 22
+  DIFF dm 1 layer 5 step 4 o 7
+  DIFF dm 1 layer 5 step 5 aux 27
+  DIFF dm 1 layer 5 step 5 o 5
+  DIFF dm 1 layer 17 step 0 aux 2
+  DIFF dm 1 layer 17 step 1 aux 5
+  DIFF dm 1 layer 17 step 2 aux 6
+  DIFF dm 1 layer 17 step 2 o 1
+  DIFF dm 1 layer 17 step 3 aux 3
+  DIFF dm 1 layer 17 step 3 o 1
+  DIFF dm 1 layer 17 step 4 aux 2
+  DIFF dm 1 layer 17 step 5 codes 1
+  DIFF dm 1 layer 17 step 5 aux 7
+  DIFF dm 1 layer 17 step 5 o 1
+DM 1 compared 84 differ 18
+{"old_dm0": [1.7554240226745605, 1.7627840042114258], "new_dm0": [1.750815987586975, 1.756608009338379], "old_dm1": [2.5865280628204346, 2.6090240478515625], "new_dm1": [2.5749759674072266, 2.5731520652770996]}

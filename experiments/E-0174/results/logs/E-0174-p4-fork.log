@@ -1,0 +1,14 @@
+START 1797727669 n98 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+-rw-r--r-- 1 9112 5001 662256 Dec 20 00:19 /SSD/actquant_rloop/E-0174/out/roll16.jsonl
+fork rc 0
+[conv126] first call (8, 8192, 1) (8, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[fork174] stage oracle False 149s RuntimeError('Sizes of tensors must match except in dimension 3. Expected size 64 but got size 1 for tensor number 1 in the list.')
+[fork174] stage timing False 6s RuntimeError('Sizes of tensors must match except in dimension 3. Expected size 64 but got size 1 for tensor number 1 in the list.')
+[fork174] stage ceiling True 10s 
+[fork174] stage projection False 0s KeyError('rows')
+[fork174] done
+P3-DONE
+EXIT 0 1797727905

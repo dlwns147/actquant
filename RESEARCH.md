@@ -14,7 +14,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Watch --ok: /data-store1 95 % (shared quota; nothing of ours deleted).
 - Closed 12-20: E-0169 (A1 rejected; HX1017 +14.1/+9.8 over DB7 at equal bytes), E-0170 (quad dither MATH +16.3, Zebra +2.3 n.s., Zebra finished-item accuracy 97.5 -> 85.7). Readings: process/readings/E-0169-p5, E-0170-fin.
 - Reviews: 1220-0736 and 1220-0840 answered in DEC-1220-j / DEC-1220-k (09:4x). Amendments before any verdict row: E-0172 tie rule (amend_tie172.json), E-0173 analysis (amend173.json). E-0174 p3 cancelled for 1220-0840 F4/F6 (replay cadence != decode).
-- Running 09:4x (why -> ends): E-0175 p4 gs15:0 (released by E-0171) published Weyl/SR qual+score, p3 chain failed on a qual log path bug -> ~16:00; E-0172 p1 all other gs15 GPUs -> ~11:00; E-0173 p2 Slurm SR-q/B2 qual running, score queued; E-0176 p1 chain waits gs15:3, 2x2 state x KV restore (plan S2, user G-106) -> ~18:00; E-0174 p4 Slurm 1845782 pending, decode-cadence fork oracle + timing (S1 qualification).
+- Running 09:2x: E-0174 p5 (opus, same failure twice): decode-cadence fork harness crashed in p4 (tensor size 64 vs 1 in a per-token step); fix on the engine's own step path, rerun oracle/timing/projection; Slurm 1, <= 1 GPU-h; qualification only (plan S1), no pricing before E-0176.
 - Next: E-0172 release (~11:00) frees gs15 for E-0175/E-0176; then S3 (mid-history swaps at 2K/8K) once E-0176 shows a resolved effect.
 
 ## Queue (last progress)

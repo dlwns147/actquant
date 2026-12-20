@@ -49,3 +49,4 @@ tail: cannot open 'out/ledger_hx_dm3.log' for reading: No such file or directory
 rc 1 ledger_hx_dm4
 tail: cannot open 'out/ledger_hx_dm4.log' for reading: No such file or directory
 preflight rc 0
+tp nearest rc 0

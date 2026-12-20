@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:02,  6.79it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 171.98it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:01, 214.11it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 233.38it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:01, 239.37it/s]Loading weights:  35%|███▍      | 148/426 [00:00<00:01, 248.68it/s]Loading weights:  42%|████▏     | 181/426 [00:00<00:00, 268.56it/s]Loading weights:  49%|████▉     | 209/426 [00:00<00:00, 255.48it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 264.87it/s]Loading weights:  62%|██████▏   | 266/426 [00:01<00:00, 261.21it/s]Loading weights:  69%|██████▉   | 296/426 [00:01<00:00, 272.16it/s]Loading weights:  76%|███████▌  | 324/426 [00:01<00:00, 266.70it/s]Loading weights:  83%|████████▎ | 355/426 [00:01<00:00, 279.00it/s]Loading weights:  90%|█████████ | 384/426 [00:01<00:00, 267.27it/s]Loading weights:  97%|█████████▋| 412/426 [00:01<00:00, 270.58it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 250.37it/s]
+[run168-after_quad_pt_b] kv U3 state S2_GGA_PW MF 256 B 256 Tmax 17408 per_row 125.2 MiB scratch 0.52 GiB free 82.9 GiB graph True seed 169000 ready 6s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[conv126] first call (256, 8192, 1) (256, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+[e98t] 31s calls 1 live 256 pool 0 tok 512 rate 17 tok/s prefill 256 (30s) tiers {256: 1} peak 43.3 GiB
+[e98t] 61s calls 695 live 256 pool 0 tok 178176 rate 5918 tok/s prefill 256 (30s) tiers {256: 695} peak 43.3 GiB
+[e98t] 91s calls 1366 live 253 pool 0 tok 348977 rate 5693 tok/s prefill 256 (30s) tiers {256: 1366} peak 43.3 GiB
+[e98t] 121s calls 2035 live 238 pool 0 tok 512142 rate 5432 tok/s prefill 256 (30s) tiers {256: 2035} peak 43.3 GiB
+[e98t] 151s calls 2686 live 229 pool 0 tok 664277 rate 5070 tok/s prefill 256 (30s) tiers {256: 2686} peak 43.3 GiB
+[e98t] 181s calls 3324 live 212 pool 0 tok 805042 rate 4691 tok/s prefill 256 (30s) tiers {256: 3324} peak 43.3 GiB
+[e98t] 211s calls 3967 live 192 pool 0 tok 934161 rate 4299 tok/s prefill 256 (30s) tiers {256: 3967} peak 43.3 GiB
+[e98t] 241s calls 4606 live 175 pool 0 tok 1051562 rate 3909 tok/s prefill 256 (30s) tiers {256: 4606} peak 43.3 GiB
+[e98t] 271s calls 5238 live 159 pool 0 tok 1156007 rate 3478 tok/s prefill 256 (30s) tiers {256: 5238} peak 43.3 GiB
+[run168-after_quad_pt_b] finished 300s 1251461 tok 4171 tok/s MF 256 B 256 peak 43.3 GiB
+[d170] DM 1 joins {"rows": 256, "layers_checked": 6144} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}

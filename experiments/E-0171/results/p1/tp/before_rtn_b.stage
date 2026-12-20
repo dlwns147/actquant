@@ -1,0 +1,2 @@
+[e98t] 270s calls 5185 live 187 pool 0 tok 1193356 rate 3974 tok/s prefill 256 (28s) tiers {256: 5185} peak 43.3 GiB
+[run168-before_rtn_b] finished 300s 1304307 tok 4347 tok/s MF 256 B 256 peak 43.3 GiB

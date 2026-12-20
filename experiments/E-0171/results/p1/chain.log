@@ -1,0 +1,28 @@
+2026-12-19T23:39:30 got GPU 0
+2026-12-19T23:39:30 stage s1_hash.sh
+2026-12-19T23:49:34 end s1_hash.sh rc=0
+2026-12-19T23:49:34 stage s2_prof.sh
+2026-12-19T23:51:24 end s2_prof.sh rc=0
+2026-12-19T23:51:24 stage w_before_rtn_a.sh
+2026-12-19T23:56:38 end w_before_rtn_a.sh rc=0
+2026-12-19T23:56:38 stage w_after_rtn_a.sh
+2026-12-20T00:01:52 end w_after_rtn_a.sh rc=0
+2026-12-20T00:01:52 stage w_before_quad_a.sh
+2026-12-20T00:07:05 end w_before_quad_a.sh rc=0
+2026-12-20T00:07:05 stage w_after_quad_a.sh
+2026-12-20T00:12:19 end w_after_quad_a.sh rc=0
+2026-12-20T00:12:19 stage w_after_quad_pt_a.sh
+2026-12-20T00:17:34 end w_after_quad_pt_a.sh rc=0
+2026-12-20T00:17:34 stage w_before_rtn_b.sh
+2026-12-20T00:22:48 end w_before_rtn_b.sh rc=0
+2026-12-20T00:22:48 stage w_after_rtn_b.sh
+2026-12-20T00:28:03 end w_after_rtn_b.sh rc=0
+2026-12-20T00:28:03 stage w_before_quad_b.sh
+2026-12-20T00:33:17 end w_before_quad_b.sh rc=0
+2026-12-20T00:33:17 stage w_after_quad_b.sh
+2026-12-20T00:38:30 end w_after_quad_b.sh rc=0
+2026-12-20T00:38:30 stage w_after_quad_pt_b.sh
+2026-12-20T00:43:45 end w_after_quad_pt_b.sh rc=0
+2026-12-20T00:43:45 stage fin.sh
+2026-12-20T00:43:45 end fin.sh rc=0
+2026-12-20T00:43:45 released GPU 0
