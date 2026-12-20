@@ -8,5 +8,9 @@
   "job_stall_min": 30,
   "idle_min": 10
  },
- "idea_cycle": "2026-12-19 18:05 +0900"
+ "idea_cycle": "2026-12-19 18:05 +0900",
+ "mode": "lab",
+ "gemini": {
+  "enabled": false
+ }
 }
