@@ -1,0 +1,7 @@
+Plan step: 1220-1342-G_80 S1
+Resources: slurm 4; writes 40 GB to /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0178, free 49 GB (quota -s: user quota 1,951 of 2,000 GB; large replay files go to gs15 /SSD when its GPUs free up); gpu_h 48 of 64
+Preflight: first stage — the trial's own <=1 GPU-h smoke (one non-verdict item per scoring path, replay + suffix-probe timing, codec oracle) before any calibration run
+
+**Where.** Slurm `-p RTXPro6000 -q normal` (bitwise equal to gs15; tf5 image via experiments/E-0098/code/slurm98.sbatch; no --time; up to 4 jobs); gs15 GPUs 1-7 belong to E-0177, GPU 0 to E-0175 until their release lines; take gs15 GPUs only after a release line. Copy code from E-0165 / E-0170 / E-0173 / E-0176 (never edit their folders); E-0176 code/queue176.sh + chain pattern; E-0172 fresh manifests and seeds for scoring.
+**Facts from E-0176 (scored 14:04):** state error explains 0.95 [0.78, 1.14] (MATH) / 0.91 [0.82, 0.99] (Zebra) of the DB7/K3 cap gap over fp32/bf16; KV effects unresolved (MDE 3-8 pp); caps are open-thinking; price state error only.
+**Rules.** Never sacct, scontrol write batch_script, pkill, killall, pgrep -f, find /, docker prune; never read ~/.ssh, ~/.claude, ~/.codex/auth.json or HF_TOKEN; kill only exact PIDs you started. Never shorten a generation (16,384 tokens). No RULER (user G-99). Commit nothing. Record every run in jobs.jsonl with gpu_ids and eta.

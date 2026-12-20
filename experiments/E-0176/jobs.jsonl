@@ -18,3 +18,5 @@
 {"run_id": "E-0176-p4-main", "event": "start", "where": "gs15 aqrl_main", "gpus": 7, "gpu_ids": [1,2,3,4,5,6,7], "by": "exec_p4", "at": "2026-12-20T03:35 container", "cmd": "code/chain176p4.sh (queue176.sh workers, queue_main.txt 16 lines; then score176+analyze176)", "eta": "~+6 h (projection ~8-10 GPU-h)"}
 {"run_id": "E-0176-p4-main", "event": "eta", "eta": "2026-12-20T18:40"}
 {"run_id": "E-0176-p4-main", "event": "end", "status": "done", "at": "2026-12-20T13:42", "note": "16 main lines ended; score176 parse crash -> p5 scores (CPU)"}
+{"run_id": "E-0176-p5-score", "event": "start", "where": "gs15 aqrl_main", "gpu_ids": [], "by": "exec_p5", "at": "2026-12-20", "cmd": "score176.py out results/scored176.jsonl; analyze176.py", "eta": "minutes (CPU)"}
+{"run_id": "E-0176-p5-score", "event": "end", "status": "done", "note": "4344 rows scored from 16 files, full counts; p1_analysis.md written; score176 parse fix hash 32d5cef4->8429eda7"}

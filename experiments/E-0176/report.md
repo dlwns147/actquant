@@ -38,3 +38,6 @@ status: running (p3) — arena OOM fixed (per-arm MF), fp32-state WP assert fixe
 
 ## p4 (2026-12-20)
 Projection ~7-10 GPU-h < 32, no shrink; v3 lock note written; main run launched on gs15 GPUs 1-7 (chain176p4.sh). See results/probes/p4.md.
+
+## Status (p5, 2026-12-20)
+2x2 restore run scored (4344 rows, 16 files full counts). State error accounts for ~all resolved excess caps/accuracy loss of DB7/K3 vs A0 (state@K3/joint cap 0.95 MATH, 0.91 Zebra); KV@DB7, KV@fp32, interaction unresolved (MDE 3-8 pp). Details: results/probes/p1.md. Arm-1 identity check vs E-0169/E-0172 not done.

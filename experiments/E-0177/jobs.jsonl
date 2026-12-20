@@ -1,0 +1,1 @@
+{"run_id": "E-0177-p1-preflight", "event": "start", "where": "gs15 aqrl_main", "gpus": 7, "gpu_ids": [1,2,3,4,5,6,7], "by": "exec_p1", "at": "2026-12-20 container", "cmd": "queue177.sh x6 (GPUs 2-7, queue_pf.txt 18 lines) + ledgers177.sh (GPU 1)", "eta": "+1 h"}
