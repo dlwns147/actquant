@@ -31,7 +31,7 @@ ES = contextlib.ExitStack(); ES.enter_context(torch.no_grad()); ES.enter_context
 core = next(m for m in model.modules() if hasattr(m, 'layers') and hasattr(m, 'norm') and len(m.layers) > 8)
 layers = core.layers; NL = len(layers)
 lm = model.get_output_embeddings()
-rec = list(eng.rec); method = eng.method; base = method.base
+rec = list(eng.rec); method = eng.state_store.method; base = eng.state_store.base       # EngineI keeps the codec on its state store (FastStore.method / .base)
 TE = tok.convert_tokens_to_ids('</think>')
 R['env'] = dict(gpu=torch.cuda.get_device_name(), NL=NL, n_gdn=len(rec), rec=rec, chunk=CH.CK['on'], plan=plan_path, plan_layers=sorted(base.plan.keys()), host=os.uname().nodename)
 save()
@@ -50,7 +50,7 @@ def replay(ids, win, L=None, outs=None, record=False, want_h=False):
     try:
         if True:
             if eng.state_store: eng.state_store.begin_prefill()
-            if eng.pw is not None: eng.pw.layers = {}
+            if getattr(eng.state_store, 'pw', None) is not None: eng.state_store.pw.layers = {}
             H._State.active = None
             h = core(input_ids=x, past_key_values=c1, use_cache=True).last_hidden_state[0]
             if eng.state_store: eng.state_store.end_prefill()

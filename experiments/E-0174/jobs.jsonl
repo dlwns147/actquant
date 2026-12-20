@@ -4,3 +4,6 @@
 {"run_id": "E-0174-p2-fork", "event": "eta", "eta": "2026-12-20T12:00"}
 {"run_id": "E-0174-p2-fork", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0174-p2-fork", "event": "end", "status": "done", "rc": 0, "start": 1797725705, "end": 1797725973}
+{"run_id": "E-0174-p3-fork", "launched": "2026-12-20T09:24:26+09:00", "where": "slurm", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0174/results/logs/E-0174-p3-fork.log", "cmd": "bash /SSD/actquant_rloop/E-0174/code/p3.sh", "code_rev": "802345e4dfcfb151", "status": "running", "host": "gsai-login-2", "eta": "2026-12-20T13:00"}
+{"run_id": "E-0174-p3-fork", "event": "submitted", "job_id": "1845727"}
+{"run_id": "E-0174-p3-fork", "event": "end", "status": "cancelled", "at": "2026-12-20T09:37", "note": "PI cancelled before start: review 1220-0840 F4/F6 (forced replay quantizes at 128-token piece ends, decode re-encodes every token; oracle must compare replay with recorded decode)"}

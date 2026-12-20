@@ -1,5 +1,11 @@
 # Findings digests (newest first)
 
+## 2026-12-20 09:4x
+Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. Still missing: a benchmark-free cost that predicts which equal-byte allocation finishes its reasoning and answers correctly, and causal evidence on whether the recurrent state or the KV cache is what stops long answers from ending.
+
+- Does the cost model's own dynamic-program pick win at 7 MB of state on fresh problems? No. On 930 unused math problems and 546 logic puzzles (two seeds, 16,384-token limit, unfinished answers count as wrong), the allocation chosen by how often the model finishes its reasoning from the original question scored 66.2 % math / 78.2 % puzzles, against 52.2 / 68.4 % for the dynamic-program pick (+14.1 and +9.8 points, both well outside noise); the published GGA rule scored 27.0 / 19.8 %. Answers that do finish are right about 97 % of the time in every allocation but the published rule's, so the losses are almost all unfinished answers. This means the current cost model orders allocations the wrong way on what matters. Single audited run. [E-0169 p5, process/readings/E-0169-p5]
+- Does adding a known offset before rounding the 2-bit state heads and removing it on reading help accuracy? Mixed. With a per-element offset that changes every step, math rose from 52.2 to 68.4 % (+16.3, interval 14.0 to 18.5) at zero extra memory, mostly by fewer unfinished answers; puzzles rose only 2.3 points (within noise) because finished puzzle answers became wrong more often (97.5 to 85.7 % correct among finished). A plain random offset was worse on both. So the offset fixes a real error path but adds a second one; a published version of the idea (an offset not removed on reading) is being run as the rival. Single audited run. [E-0170 fin, process/readings/E-0170-fin]
+
 ## 2026-12-20 03:3x
 Where the project stands: a recurrent-state cost model better than the published one (GGA's squared-gradient score) is not met, the same goal for the KV cache is not met, and no theory-design-test cycle is complete. No accuracy was read since the last digest; two scorings are being started (results about 09:00).
 

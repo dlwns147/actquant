@@ -1,0 +1,8 @@
+{"at": "2026-12-20T09:40", "before_any_verdict_row": true, "source": "reviews 1220-0736 F1/F4 and 1220-0840 F1/F2/F5",
+ "amendments": [
+  "Causal flags withdrawn (1220-0840 F1): A1/B2 vs quad contrasts are read as accuracy comparisons only; no C1/C2 mechanism is assigned from arm verdicts. C1 vs C2 is read only from paired finished-wrong transitions (1220-0840 F2), descriptively.",
+  "ZebraLogic is a non-inferiority guard: lower bound of the paired difference > -2 pp (1220-0840 F2); MATH carries the superiority test.",
+  "Grid-stratified paired rescue and damage contrasts (ZebraLogic by grid size, incl. 2-house grids) reported for every arm vs nearest and vs quad (1220-0736 F1).",
+  "Admission thresholds use one frozen population: E-0169's MATH/Zebra manifests that this experiment scores; no reweighted controls mixed in (1220-0736 F4).",
+  "t=0 one-sided rounding of SR-q / B2 (1220-0840 F5) is not changed (codec and lock stay; one write of ~16k per row; mean |bias|/s over 2000 t = 0.0144, p2.md); its size is reported: replay state error at t=0..63 for SR-q/B2 vs quad, and the verdict notes it as a known difference from quad."
+ ]}
