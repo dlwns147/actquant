@@ -24,6 +24,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - E-0178 cap fail: chain178 cap-t0 died 15:09 (device-side index assert in fq125 fused_decode, fp32 plan); retry exec_p5 (fix by shadow copy, relaunch chain on gs15 GPU 0).
 - E-0175 done: generation finished 15:03 (worker rc 0); exec_p5 scores Weyl/SR vs quad at HX1017 widths, no GPU.
 - E-0175 result: Weyl/SR at HX1017 widths: MATH -11.2 / -10.4 pp vs quad (= nearest level), Zebra -5.0 / -6.8 vs quad; plain SR replay error ~3.3x nearest yet nearest-level accuracy (results/probes/p5.md); reading E-0175-p5 (astra) running.
+- E-0175 closed: reading E-0175-p5 (astra) agrees with the PI: published Weyl/SR = nearest level, quad strongest; rounding line ends (no more rounding variants); replay error alone must not retire an accuracy candidate; S2 first step = reconcile the three HX1017 byte ledgers.
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
