@@ -1,7 +1,10 @@
 {
- "experiment": "E-0176 p1",
+ "experiment": "E-0176 p2",
+ "version": 2,
+ "supersedes": "LOCK176 v1 (p1, frozen 2026-12-20T00:07; no arm row compared)",
+ "changes": "review 1220-0935: F1 explicit prefill KV width per arm + parity gate; F2 reference bins defined on one seed, estimated on the other, both directions; F3 gold-present per row, cap-with-gold vs cap-without-gold transitions, full text stored; F6 decision cells + MDE frozen",
  "plan_step": "1220-0838-G_80 S2",
- "frozen_at": "2026-12-20T00:07:22",
+ "frozen_at": "2026-12-20T01:42:33",
  "panel": {
   "math": {
    "n": 360,
@@ -52,16 +55,25 @@
  "cap": 16384,
  "path": "128-token chunk path (E126_BP=0 E169_CHUNK=128), reference-codec env of env168e.sh, sampler prod, thinking on",
  "code": {
-  "run176.py": "fa9d13421136ecb4ad0c7f6ed9c011d44a839bd52d5bf0c22f91772813b2d8fc",
-  "serve176.sh": "58bfae8911ad1bb68291c0b0f8e02867cbb26ce16f665607cda374f55a470ab7",
+  "run176.py": "7c97b8dfb290e9fe82086a7631bcb64ec96a27a61300218e8803dbb34774e071",
+  "serve176.sh": "7ade42b9bbb34ea60e01dd1b9013a1dd2994ec32142b95e053674895fd993ccc",
   "queue176.sh": "6d0ded01669cc13435ea78a44fb46b02ca1a7ca637b3e1229e103611ebcd5543",
-  "score176.py": "20dd91db18fa200c91b5bb5f0c590191e15b3fe3eaff4ed913fee99778ef3a2e",
-  "analyze176.py": "7672dbe28a63e363e4815f5e008dfbff833df2e4a6d2aeffaebe8a839283d0de",
-  "chunk169.py": "e6032d1e0fe91995fb692f7ecd9790fbbe6652e2c17503f15b2b240ebcf98558",
+  "score176.py": "32d5cef4d97540dbe4747c49c5a7202608b7816ddbb31fdf0063bd1adfea123d",
+  "analyze176.py": "1f9e25c0608ad285c64f59cd53bf9d3f41c39886f2e9d2ea7bafb88a9964e0ac",
+  "chunk169.py": "6f90fd75727d669623150a22a73c7232b46a5a36a6570320f44376dd6604f614",
   "mkpanel176.py": "99bc2cf8641962c7ff5677f94af2b39aa8e547c5cb4c1b959c75712c7e6851ee",
-  "chain176.sh": "cb5b2514f51db6d062933c43c8b159696fa14efaaae2aabcc183c47923e3c760"
+  "chain176.sh": "5d8c545beecd0f6681ee387243a8dcccb5fa58aa1d56a27b516c0da77b0cfd7f",
+  "parity176.py": "eaf449da8c9925b8cfcea1a663fa171f506a9dd897216aa7db9b8ba77fa3e8d3"
  },
  "analysis": "analyze176.py as hashed above: item-clustered bootstrap B=4000 rng 176, sup-t simultaneous 95% band over {6 contrasts x cap rate, accuracy} per (task, stratum); strata all + reference-length bins of arm a4 seed s1; transition tables; open vs post-thinking caps; repetition onset (first repeated 64-gram)",
- "prediction": "state@K3 cap-rate effect > half of the joint cap-rate gap (A0 - DB7/K3); KV@DB7 effect not resolved. The plan registers no forecast.",
+ "prediction_unchanged": "state@K3 cap-rate effect > half of the joint cap-rate gap (A0 - DB7/K3); KV@DB7 effect not resolved. The plan registers no forecast.",
+ "decision": {
+  "rule": "the decision rests on the KV-only cells (KV@DB7, KV@fp32) and the interaction, cap rate, stratum all, per task, with simultaneous 95% intervals and MDE=(crit+0.8416)*se printed by analyze176.py; an interval containing 0 is read as UNRESOLVED at that MDE, never as no KV effect; state@K3 is already decided by randomised interventions on file (E-0169 p5 cap_table, E-0170 fin) and does not decide",
+  "no_amendment_after_first_arm_row": true
+ },
+ "gates": {
+  "parity": "code/parity176.py on one 4-9K-token prompt (arm-4 build, label U16): kvq_calls(w=16)==0, kvq_calls(w=3)>0, argmax equal, max|logit diff| chunk(w=16) vs whole-prompt path <= 0.25 x chunk(w=3) diff, prefill KV dtype bf16, label U16; plus per-job timing record kvw (3 for K3P, 16 for B16P) and kvq_calls (0 for B16P)",
+  "preflight": "8 one-item rows to scored rows with tok/s per arm; main queue only after parity + preflight pass"
+ },
  "stop_rules": "identity check fails; projected cost > 32 GPU-h after the preflight (then shrink the panel by the rule above, never the cap)"
 }

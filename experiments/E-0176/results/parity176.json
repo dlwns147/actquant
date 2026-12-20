@@ -1,0 +1,26 @@
+{
+ "label": "U16",
+ "L": 7916,
+ "env_E169_KVW": "16",
+ "chunk_w16_vs_whole": 0.1875,
+ "chunk_w16_argmax_equal": true,
+ "kvq_calls_w16": 0,
+ "chunk_w3_vs_whole": 1.03125,
+ "chunk_w3_argmax_equal": true,
+ "kvq_calls_w3": 8,
+ "kv_dtype": "torch.bfloat16",
+ "kv_w16_vs_whole_maxabs": 4.259765625,
+ "kv_w3_vs_whole_maxabs": 13.65625,
+ "arena_widths": "None",
+ "plain_hf_vs_whole": 1.03125,
+ "plain_hf_vs_chunk_w16": 1.125,
+ "gate": {
+  "kvq0": true,
+  "kvq_seen_w3": true,
+  "argmax": true,
+  "label": true,
+  "dtype": true,
+  "diff": true
+ },
+ "gate_pass": true
+}

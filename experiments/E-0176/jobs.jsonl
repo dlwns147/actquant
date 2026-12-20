@@ -6,3 +6,5 @@
 {"run_id": "E-0176-pf", "event": "note", "at": "2026-12-20T10:40", "note": "PI touched STOP after review 1220-0935 F1 (bf16-KV arms keep K3 chunked prefill: E169_KVW default 3); the running pf_a1_math (DB7/K3) finishes, no further line starts; chain176 exits"}
 {"run_id": "E-0176-pf", "event": "end", "status": "stopped", "at": "2026-12-20T10:45", "note": "STOP by PI (review 1220-0935 F1); replaced by p2"}
 {"run_id": "E-0176-main", "event": "end", "status": "cancelled", "at": "2026-12-20T10:45", "note": "never started; replaced by p2"}
+{"run_id": "E-0176-p2-chain", "event": "start", "where": "gs15 aqrl_main", "gpus": 3, "gpu_ids": [3, 5, 6], "cmd": "code/chain176.sh (pid 3323492): parity gate on GPU 3 -> 8-row preflight on GPU 3 -> gates -> main queue workers on GPUs 3,5,6 -> score176 + analyze176", "note": "LOCK176 v2 written 2026-12-20T01:42 container clock; STOP removed at chain start; v1 pf_a1_math row archived in out_pf_v1 (old code, not compared)", "eta": "parity ~10 min after GPU 3 free; preflight ~1 h; main depends on tok/s"}
+{"run_id": "E-0176-p2-chain", "event": "eta", "eta": "2026-12-20T18:00"}
