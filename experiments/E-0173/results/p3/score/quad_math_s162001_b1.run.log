@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:27,  4.85it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:03, 101.10it/s]Loading weights:  11%|█         | 45/426 [00:00<00:02, 130.54it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:02, 155.54it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 175.35it/s]Loading weights:  25%|██▌       | 108/426 [00:00<00:01, 177.92it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 193.13it/s]Loading weights:  36%|███▌      | 152/426 [00:00<00:01, 184.97it/s]Loading weights:  42%|████▏     | 178/426 [00:01<00:01, 206.58it/s]Loading weights:  47%|████▋     | 200/426 [00:01<00:01, 203.10it/s]Loading weights:  53%|█████▎    | 224/426 [00:01<00:00, 209.35it/s]Loading weights:  58%|█████▊    | 248/426 [00:01<00:00, 216.27it/s]Loading weights:  63%|██████▎   | 270/426 [00:01<00:00, 214.25it/s]Loading weights:  69%|██████▊   | 292/426 [00:01<00:00, 208.44it/s]Loading weights:  73%|███████▎  | 313/426 [00:01<00:00, 195.71it/s]Loading weights:  81%|████████  | 343/426 [00:01<00:00, 222.13it/s]Loading weights:  86%|████████▌ | 366/426 [00:01<00:00, 206.50it/s]Loading weights:  92%|█████████▏| 393/426 [00:02<00:00, 221.72it/s]Loading weights:  98%|█████████▊| 416/426 [00:02<00:00, 210.73it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 191.36it/s]
+[run168-quad_math_s162001_b1] kv U3 state S2_GGA_PW MF 512 B 465 Tmax 17408 per_row 125.2 MiB scratch 1.03 GiB free 81.4 GiB graph True seed 162001 ready 9s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[conv126] first call (512, 8192, 1) (512, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 156s calls 1 live 465 pool 0 tok 930 rate 6 tok/s prefill 465 (56s) tiers {512: 1} peak 76.6 GiB
+[e98t] 186s calls 325 live 465 pool 0 tok 151590 rate 5013 tok/s prefill 465 (56s) tiers {512: 325} peak 76.6 GiB
+[e98t] 216s calls 657 live 465 pool 0 tok 305970 rate 5140 tok/s prefill 465 (56s) tiers {512: 657} peak 76.6 GiB
+[e98t] 246s calls 985 live 460 pool 0 tok 457616 rate 5054 tok/s prefill 465 (56s) tiers {512: 985} peak 76.6 GiB
+[e98t] 276s calls 1313 live 454 pool 0 tok 607346 rate 4984 tok/s prefill 465 (56s) tiers {512: 1313} peak 76.6 GiB
+[e98t] 306s calls 1639 live 429 pool 0 tok 751504 rate 4801 tok/s prefill 465 (56s) tiers {512: 1639} peak 76.6 GiB
+[e98t] 336s calls 1966 live 409 pool 0 tok 888575 rate 4558 tok/s prefill 465 (56s) tiers {512: 1966} peak 76.6 GiB
+[e98t] 366s calls 2291 live 380 pool 0 tok 1016744 rate 4260 tok/s prefill 465 (56s) tiers {512: 2291} peak 76.6 GiB
+[e98t] 396s calls 2610 live 362 pool 0 tok 1135665 rate 3952 tok/s prefill 465 (56s) tiers {512: 2610} peak 76.6 GiB
+[e98t] 426s calls 2927 live 343 pool 0 tok 1246819 rate 3698 tok/s prefill 465 (56s) tiers {512: 2927} peak 76.6 GiB
+[e98t] 456s calls 3245 live 327 pool 0 tok 1353780 rate 3559 tok/s prefill 465 (56s) tiers {512: 3245} peak 76.6 GiB
+[e98t] 486s calls 3564 live 315 pool 0 tok 1455597 rate 3390 tok/s prefill 465 (56s) tiers {512: 3564} peak 76.6 GiB
+[e98t] 516s calls 3883 live 297 pool 0 tok 1552976 rate 3236 tok/s prefill 465 (56s) tiers {512: 3883} peak 76.6 GiB
+[e98t] 546s calls 4202 live 279 pool 0 tok 1644412 rate 3047 tok/s prefill 465 (56s) tiers {512: 4202} peak 76.6 GiB
+[e98t] 576s calls 4519 live 264 pool 0 tok 1730871 rate 2876 tok/s prefill 465 (56s) tiers {512: 4519} peak 76.6 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 606s calls 4903 live 250 pool 0 tok 1829006 rate 3270 tok/s prefill 465 (56s) tiers {512: 4709, 256: 194} peak 76.6 GiB
+[e98t] 636s calls 5415 live 230 pool 0 tok 1950743 rate 4051 tok/s prefill 465 (56s) tiers {512: 4709, 256: 706} peak 76.6 GiB
+[e98t] 666s calls 5929 live 213 pool 0 tok 2064509 rate 3789 tok/s prefill 465 (56s) tiers {512: 4709, 256: 1220} peak 76.6 GiB
+[e98t] 696s calls 6447 live 194 pool 0 tok 2169399 rate 3490 tok/s prefill 465 (56s) tiers {512: 4709, 256: 1738} peak 76.6 GiB
+[e98t] 726s calls 6959 live 177 pool 0 tok 2263436 rate 3129 tok/s prefill 465 (56s) tiers {512: 4709, 256: 2250} peak 76.6 GiB
+[e98t] 757s calls 7476 live 164 pool 0 tok 2352078 rate 2951 tok/s prefill 465 (56s) tiers {512: 4709, 256: 2767} peak 76.6 GiB
+[e98t] 787s calls 7998 live 148 pool 0 tok 2433658 rate 2718 tok/s prefill 465 (56s) tiers {512: 4709, 256: 3289} peak 76.6 GiB
+[e98t] 817s calls 8523 live 137 pool 0 tok 2508900 rate 2507 tok/s prefill 465 (56s) tiers {512: 4709, 256: 3814} peak 76.6 GiB
+[e98t] 847s calls 9046 live 131 pool 0 tok 2579329 rate 2344 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4337} peak 76.6 GiB
+[e98t] 877s calls 9696 live 121 pool 0 tok 2661220 rate 2727 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 475} peak 76.6 GiB
+[e98t] 907s calls 10424 live 110 pool 0 tok 2745315 rate 2803 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 1203} peak 76.6 GiB
+[e98t] 937s calls 11149 live 104 pool 0 tok 2822192 rate 2561 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 1928} peak 76.6 GiB
+[e98t] 967s calls 11878 live 98 pool 0 tok 2895784 rate 2452 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 2657} peak 76.6 GiB
+[e98t] 997s calls 12609 live 95 pool 0 tok 2966955 rate 2370 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 3388} peak 76.6 GiB
+[e98t] 1027s calls 13330 live 89 pool 0 tok 3033527 rate 2218 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 4109} peak 76.6 GiB
+[e98t] 1057s calls 14055 live 88 pool 0 tok 3097770 rate 2140 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 4834} peak 76.6 GiB
+[e98t] 1087s calls 14776 live 86 pool 0 tok 3160920 rate 2103 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 5555} peak 76.6 GiB
+[e98t] 1117s calls 15490 live 84 pool 0 tok 3221534 rate 2019 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 6269} peak 76.6 GiB
+[e98t] 1147s calls 16204 live 83 pool 0 tok 3280905 rate 1978 tok/s prefill 465 (56s) tiers {512: 4709, 256: 4512, 128: 6983} peak 76.6 GiB
+[run168-quad_math_s162001_b1] finished 1157s 3295762 tok 2849 tok/s MF 512 B 465 peak 76.6 GiB
+[d170] DM 1 joins {"rows": 465, "layers_checked": 11160} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}

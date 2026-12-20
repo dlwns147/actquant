@@ -1,0 +1,29 @@
+{
+ "dm": 4,
+ "mode": "check",
+ "layers": [
+  0,
+  11,
+  23
+ ],
+ "T": 300,
+ "ord": {
+  "calls": 900,
+  "enc_values": 1022361600,
+  "enc_stage_differ": 0,
+  "enc_full_differ": 53888,
+  "enc_full_heads": 62400,
+  "enc_full_heads_differ": 410,
+  "rf_c_heads_differ": 410,
+  "dec_values": 0,
+  "dec_differ": 0,
+  "dec_max": 0.0,
+  "step_values": 1022361600,
+  "step_big": 214,
+  "step_max_rel": 0.00913125928491354,
+  "step_nonzero": 364811541,
+  "rows": 3600,
+  "step_big_heads": 5
+ },
+ "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

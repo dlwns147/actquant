@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:01,  6.88it/s]Loading weights:   8%|▊         | 35/426 [00:00<00:02, 164.78it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:01, 212.91it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 232.68it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:01, 238.73it/s]Loading weights:  35%|███▍      | 148/426 [00:00<00:01, 247.95it/s]Loading weights:  42%|████▏     | 181/426 [00:00<00:00, 268.30it/s]Loading weights:  49%|████▉     | 209/426 [00:00<00:00, 253.76it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 262.72it/s]Loading weights:  62%|██████▏   | 266/426 [00:01<00:00, 258.96it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 261.52it/s]Loading weights:  76%|███████▋  | 325/426 [00:01<00:00, 272.39it/s]Loading weights:  83%|████████▎ | 355/426 [00:01<00:00, 277.44it/s]Loading weights:  90%|████████▉ | 383/426 [00:01<00:00, 269.27it/s]Loading weights:  96%|█████████▋| 411/426 [00:01<00:00, 271.52it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 248.49it/s]
+[run168-quad] kv U3 state S2_GGA_PW MF 256 B 256 Tmax 17408 per_row 125.2 MiB scratch 0.52 GiB free 83.0 GiB graph True seed 169000 ready 6s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[conv126] first call (256, 8192, 1) (256, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 129s calls 1 live 256 pool 0 tok 512 rate 4 tok/s prefill 256 (30s) tiers {256: 1} peak 43.3 GiB
+[e98t] 159s calls 586 live 256 pool 0 tok 150272 rate 4987 tok/s prefill 256 (30s) tiers {256: 586} peak 43.3 GiB
+[e98t] 189s calls 1162 live 252 pool 0 tok 297466 rate 4906 tok/s prefill 256 (30s) tiers {256: 1162} peak 43.3 GiB
+[e98t] 219s calls 1736 live 228 pool 0 tok 436336 rate 4627 tok/s prefill 256 (30s) tiers {256: 1736} peak 43.3 GiB
+[e98t] 249s calls 2313 live 204 pool 0 tok 560674 rate 4138 tok/s prefill 256 (30s) tiers {256: 2313} peak 43.3 GiB
+[e98t] 279s calls 2876 live 179 pool 0 tok 669386 rate 3621 tok/s prefill 256 (30s) tiers {256: 2876} peak 43.3 GiB
+[run168-quad] finished 300s 736861 tok 2456 tok/s MF 256 B 256 peak 43.3 GiB
+[d170] DM 1 joins {"rows": 256, "layers_checked": 6144} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}

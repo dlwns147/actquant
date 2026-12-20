@@ -35,3 +35,6 @@ status: running (p3) — arena OOM fixed (per-arm MF), fp32-state WP assert fixe
 ## Continue
 1. `ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15 'docker exec aqrl_main bash -c "tail -5 /SSD/actquant_rloop/E-0176/logs/chain176.log; cat /SSD/actquant_rloop/E-0176/logs/pf_gate3.txt; tail -20 /SSD/actquant_rloop/E-0176/jobs_remote.jsonl"'`
 2. When probes end: tok/s per arm from out/timing_a?_math_s1.jsonl -> project 4 arms x panel x 2 seeds (zebra is shorter; use a4 as the slowest) against 32 GPU-h; if over, shrink per LOCK176 rule before any compared row (the probe rows are random panel items, so shrinking by rank keeps a subset of them). Compare the a4 preflight row to its batched twin. Write LOCK176 v3 note (serve176/gdn126s hashes, per-arm MF). Then launch queue_main (a2/a3/a4/a1 order in mkqueue176.py; probe outputs resume by id) via code/queue176.sh on 3,5,6, then score176/analyze176.
+
+## p4 (2026-12-20)
+Projection ~7-10 GPU-h < 32, no shrink; v3 lock note written; main run launched on gs15 GPUs 1-7 (chain176p4.sh). See results/probes/p4.md.

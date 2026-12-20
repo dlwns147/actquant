@@ -1,0 +1,5 @@
+srq +8: srq 7.17
+null: nearest (incumbent stays) True
+zebra loss b2: srq
+known answer srq-nearest 50.0 (expected 50.0)
+SELFTEST OK

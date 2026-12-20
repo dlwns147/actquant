@@ -1,0 +1,296 @@
+{
+ "math": {
+  "n_items": 930,
+  "acc": {
+   "nearest": 66.23655913978494,
+   "quad": 77.79569892473118
+  },
+  "capped_share": {
+   "nearest": 31.666666666666664,
+   "quad": 16.129032258064516
+  },
+  "contrasts": {
+   "quad-nearest": {
+    "diff_pp": 11.559139784946238,
+    "se_pp": 1.1792646196972587,
+    "ci95": [
+     9.2997311827957,
+     13.81720430107527
+    ],
+    "capped_diff_pp": -15.53763440860215,
+    "capped_ci95": [
+     -17.634408602150536,
+     -13.440860215053766
+    ]
+   }
+  },
+  "seeds_per_item": {
+   "nearest": [
+    2
+   ],
+   "quad": [
+    2
+   ]
+  },
+  "finished_acc": {
+   "nearest": 96.9315499606609,
+   "quad": 92.75641025641026
+  },
+  "finished_n_cells_per_arm": {
+   "nearest": 1271.0,
+   "quad": 1560.0
+  },
+  "paired_cells": {
+   "quad_right_nearest_wrong": 247.0,
+   "nearest_right_quad_wrong": 90.0
+  },
+  "quad_finished_wrong_where_nearest_right": 59.0,
+  "nearest_finished_wrong_where_quad_right": 9.0,
+  "paired_12_discordant": [
+   {
+    "item": "mathtrain|algebra|1003",
+    "nearest": 0.0,
+    "quad": 1.0,
+    "nearest_cap": 1.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|102",
+    "nearest": 0.0,
+    "quad": 1.0,
+    "nearest_cap": 1.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|1037",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.5,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|1044",
+    "nearest": 1.0,
+    "quad": 0.5,
+    "nearest_cap": 0.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|105",
+    "nearest": 1.0,
+    "quad": 0.5,
+    "nearest_cap": 0.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|1091",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.5,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|1095",
+    "nearest": 0.0,
+    "quad": 1.0,
+    "nearest_cap": 1.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|1107",
+    "nearest": 0.0,
+    "quad": 0.5,
+    "nearest_cap": 1.0,
+    "quad_cap": 0.5
+   },
+   {
+    "item": "mathtrain|algebra|1132",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.5,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|1137",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.5,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|1144",
+    "nearest": 0.0,
+    "quad": 1.0,
+    "nearest_cap": 1.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "mathtrain|algebra|1186",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.5,
+    "quad_cap": 0.0
+   }
+  ]
+ },
+ "zebra": {
+  "n_items": 546,
+  "acc": {
+   "nearest": 78.2051282051282,
+   "quad": 85.8974358974359
+  },
+  "capped_share": {
+   "nearest": 20.146520146520146,
+   "quad": 12.27106227106227
+  },
+  "contrasts": {
+   "quad-nearest": {
+    "diff_pp": 7.692307692307687,
+    "se_pp": 1.1159773099276658,
+    "ci95": [
+     5.586080586080588,
+     9.890109890109889
+    ],
+    "capped_diff_pp": -7.875457875457877,
+    "capped_ci95": [
+     -9.89010989010989,
+     -5.952380952380952
+    ]
+   }
+  },
+  "seeds_per_item": {
+   "nearest": [
+    2
+   ],
+   "quad": [
+    2
+   ]
+  },
+  "finished_acc": {
+   "nearest": 97.93577981651376,
+   "quad": 97.91231732776617
+  },
+  "finished_n_cells_per_arm": {
+   "nearest": 872.0,
+   "quad": 958.0
+  },
+  "paired_cells": {
+   "quad_right_nearest_wrong": 89.0,
+   "nearest_right_quad_wrong": 22.0
+  },
+  "quad_finished_wrong_where_nearest_right": 12.0,
+  "nearest_finished_wrong_where_quad_right": 14.0,
+  "grid_strata_first_number": {
+   "houses<=3": {
+    "n": 332,
+    "acc": {
+     "nearest": 92.62048192771084,
+     "quad": 97.28915662650603
+    },
+    "cap": {
+     "nearest": 5.873493975903615,
+     "quad": 1.5060240963855422
+    },
+    "diff_pp": 4.66867469879518
+   },
+   "houses>=4": {
+    "n": 214,
+    "acc": {
+     "nearest": 55.84112149532711,
+     "quad": 68.22429906542055
+    },
+    "cap": {
+     "nearest": 42.28971962616823,
+     "quad": 28.971962616822427
+    },
+    "diff_pp": 12.383177570093459
+   }
+  },
+  "paired_12_discordant": [
+   {
+    "item": "zebra|e169-2x2-17",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.5,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x3-41",
+    "nearest": 0.0,
+    "quad": 1.0,
+    "nearest_cap": 1.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x3-48",
+    "nearest": 0.0,
+    "quad": 0.5,
+    "nearest_cap": 1.0,
+    "quad_cap": 0.5
+   },
+   {
+    "item": "zebra|e169-2x3-61",
+    "nearest": 1.0,
+    "quad": 0.5,
+    "nearest_cap": 0.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x4-103",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.5,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x4-108",
+    "nearest": 0.0,
+    "quad": 1.0,
+    "nearest_cap": 1.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x4-110",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x5-135",
+    "nearest": 0.0,
+    "quad": 1.0,
+    "nearest_cap": 1.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x5-149",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x5-153",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.0,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x6-163",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.5,
+    "quad_cap": 0.0
+   },
+   {
+    "item": "zebra|e169-2x6-165",
+    "nearest": 0.5,
+    "quad": 1.0,
+    "nearest_cap": 0.0,
+    "quad_cap": 0.0
+   }
+  ]
+ }
+}

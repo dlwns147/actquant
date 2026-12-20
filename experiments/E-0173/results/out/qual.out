@@ -1,0 +1,65 @@
+== selftest 01:13:30
+rc 0 selftest
+b2 level at y=-3 / +3: [-3.000000238418579, -3.0, -2.999999761581421] [2.999999761581421, 3.0, 3.000000238418579]
+quad level at y=-3: -2.7443411350250244
+SELFTEST OK
+== phase 01:13:46
+rc 0 phase
+2 16500 23 63 4294967295 unequal 0 min -0.4999956488609314 max 0.4999470114707947
+2 17000 7 1 0 unequal 0 min -0.49997228384017944 max 0.49987709522247314
+TOTAL unequal values 0 in 14 cases of 16384
+== kt_dm3 01:13:49
+rc 0 kt_dm3
+11 done {'calls': 600, 'enc_values': 589824000, 'enc_stage_differ': 0, 'enc_full_differ': 33664, 'enc_full_heads': 36000, 'enc_full_heads_differ': 255, 'rf_c_heads_differ': 255, 'dec_values': 0, 'dec_differ': 0, 'dec_max': 0.0, 'step_values': 589824000, 'step_big': 121, 'step_max_rel': 0.009628, 'st
+23 done {'calls': 900, 'enc_values': 1022361600, 'enc_stage_differ': 0, 'enc_full_differ': 58112, 'enc_full_heads': 62400, 'enc_full_heads_differ': 446, 'rf_c_heads_differ': 446, 'dec_values': 0, 'dec_differ': 0, 'dec_max': 0.0, 'step_values': 1022361600, 'step_big': 216, 'step_max_rel': 0.009628, '
+{"dm": 3, "mode": "check", "layers": [0, 11, 23], "T": 300, "ord": {"calls": 900, "enc_values": 1022361600, "enc_stage_differ": 0, "enc_full_differ": 58112, "enc_full_heads": 62400, "enc_full_heads_differ": 446, "rf_c_heads_differ": 446, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values
+== kt_dm4 01:20:19
+rc 0 kt_dm4
+11 done {'calls': 600, 'enc_values': 589824000, 'enc_stage_differ': 0, 'enc_full_differ': 28416, 'enc_full_heads': 36000, 'enc_full_heads_differ': 214, 'rf_c_heads_differ': 214, 'dec_values': 0, 'dec_differ': 0, 'dec_max': 0.0, 'step_values': 589824000, 'step_big': 121, 'step_max_rel': 0.009131, 'st
+23 done {'calls': 900, 'enc_values': 1022361600, 'enc_stage_differ': 0, 'enc_full_differ': 53888, 'enc_full_heads': 62400, 'enc_full_heads_differ': 410, 'rf_c_heads_differ': 410, 'dec_values': 0, 'dec_differ': 0, 'dec_max': 0.0, 'step_values': 1022361600, 'step_big': 214, 'step_max_rel': 0.009131, '
+{"dm": 4, "mode": "check", "layers": [0, 11, 23], "T": 300, "ord": {"calls": 900, "enc_values": 1022361600, "enc_stage_differ": 0, "enc_full_differ": 53888, "enc_full_heads": 62400, "enc_full_heads_differ": 410, "rf_c_heads_differ": 410, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values
+== kt_dm1 01:25:58
+rc 0 kt_dm1
+11 done {'calls': 600, 'enc_values': 589824000, 'enc_stage_differ': 0, 'enc_full_differ': 33024, 'enc_full_heads': 36000, 'enc_full_heads_differ': 250, 'rf_c_heads_differ': 250, 'dec_values': 0, 'dec_differ': 0, 'dec_max': 0.0, 'step_values': 589824000, 'step_big': 121, 'step_max_rel': 0.009188, 'st
+23 done {'calls': 900, 'enc_values': 1022361600, 'enc_stage_differ': 0, 'enc_full_differ': 57344, 'enc_full_heads': 62400, 'enc_full_heads_differ': 440, 'rf_c_heads_differ': 440, 'dec_values': 0, 'dec_differ': 0, 'dec_max': 0.0, 'step_values': 1022361600, 'step_big': 228, 'step_max_rel': 0.009188, '
+{"dm": 1, "mode": "check", "layers": [0, 11, 23], "T": 300, "ord": {"calls": 900, "enc_values": 1022361600, "enc_stage_differ": 0, "enc_full_differ": 57344, "enc_full_heads": 62400, "enc_full_heads_differ": 440, "rf_c_heads_differ": 440, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values
+== t_dm0 01:27:10
+rc 0 t_dm0
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"plan": "/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt", "kv": "U3", "ntok": 256, "nit": 8, "ids": ["zebra|lgp-test-6x3-28", "zebra|lgp-test-6x3-24", "zebra|lgp-test-6x3-38", "zebra|lgp-test-3x6-7", "zebra|lgp-test-6x3-32", "zebra|lgp-test-3x5-15", "zebra|lgp-test-6x3-1", "zebra|lgp-test-3x5-18"], "
+== t_dm3 01:30:47
+rc 0 t_dm3
+  return forward_call(*args, **kwargs)
+{"plan": "/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt", "kv": "U3", "ntok": 256, "nit": 8, "ids": ["zebra|lgp-test-6x3-28", "zebra|lgp-test-6x3-24", "zebra|lgp-test-6x3-38", "zebra|lgp-test-3x6-7", "zebra|lgp-test-6x3-32", "zebra|lgp-test-3x5-15", "zebra|lgp-test-6x3-1", "zebra|lgp-test-3x5-18"], "
+[d170] DM 3 joins {"rows": 8, "layers_checked": 192} ORD {"calls": 808, "enc_values": 631504896, "enc_stage_differ": 0, "enc_full_differ": 33792, "enc_full_heads": 38544, "enc_full_heads_differ": 263, "rf_c_heads_differ": 263, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 63150489
+== t_dm4 01:33:55
+rc 0 t_dm4
+  return forward_call(*args, **kwargs)
+{"plan": "/SSD/actquant_rloop/E-0168/plans/plan_DB7.pt", "kv": "U3", "ntok": 256, "nit": 8, "ids": ["zebra|lgp-test-6x3-28", "zebra|lgp-test-6x3-24", "zebra|lgp-test-6x3-38", "zebra|lgp-test-3x6-7", "zebra|lgp-test-6x3-32", "zebra|lgp-test-3x5-15", "zebra|lgp-test-6x3-1", "zebra|lgp-test-3x5-18"], "
+[d170] DM 4 joins {"rows": 8, "layers_checked": 192} ORD {"calls": 808, "enc_values": 631504896, "enc_stage_differ": 0, "enc_full_differ": 35584, "enc_full_heads": 38544, "enc_full_heads_differ": 276, "rf_c_heads_differ": 276, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 63150489
+== ledger_hx_dm0 01:36:14
+rc 0 ledger_hx_dm0
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:02,  6.85it/s]Loading weights:   8%|▊         | 32/426 [00:00<00:02, 156.73it/s]Loading weights:  14%|█▍        | 61/426 [00:00<00:01, 209.76it/s]Loading weights:  20%|██        |
+{"bytes_per_seq_engine_fn": 6997760, "dm": 0, "MF": 8, "bytes_per_row_total": 6997760.0, "by_array_per_row": {"codes": 4659200.0, "aux": 716544.0, "qp": 786432.0, "qps": 24576.0, "qv": 786432.0, "qvs": 24576.0}, "counter_bytes_per_row": 0, "layers": 24, "expected": 6997856}
+== ledger_hx_dm1 01:36:26
+rc 0 ledger_hx_dm1
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:02,  6.83it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:02, 135.61it/s]Loading weights:  14%|█▎        | 58/426 [00:00<00:01, 203.23it/s]Loading weights:  19%|█▉        |
+{"bytes_per_seq_engine_fn": 6997760, "dm": 1, "MF": 8, "bytes_per_row_total": 6997760.0, "by_array_per_row": {"codes": 4659200.0, "aux": 716544.0, "qp": 786432.0, "qps": 24576.0, "qv": 786432.0, "qvs": 24576.0}, "counter_bytes_per_row": 4, "layers": 24, "expected": 6997856}
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel"
+== ledger_hx_dm3 01:36:39
+rc 0 ledger_hx_dm3
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:01,  6.88it/s]Loading weights:   8%|▊         | 32/426 [00:00<00:02, 157.12it/s]Loading weights:  14%|█▎        | 58/426 [00:00<00:01, 199.32it/s]Loading weights:  19%|█▉        |
+{"bytes_per_seq_engine_fn": 6997760, "dm": 3, "MF": 8, "bytes_per_row_total": 6997760.0, "by_array_per_row": {"codes": 4659200.0, "aux": 716544.0, "qp": 786432.0, "qps": 24576.0, "qv": 786432.0, "qvs": 24576.0}, "counter_bytes_per_row": 4, "layers": 24, "expected": 6997856}
+[d170] DM 3 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel"
+== ledger_hx_dm4 01:36:52
+rc 0 ledger_hx_dm4
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:02,  6.79it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 170.36it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:01, 206.76it/s]Loading weights:  22%|██▏      
+{"bytes_per_seq_engine_fn": 6997760, "dm": 4, "MF": 8, "bytes_per_row_total": 6997760.0, "by_array_per_row": {"codes": 4659200.0, "aux": 716544.0, "qp": 786432.0, "qps": 24576.0, "qv": 786432.0, "qvs": 24576.0}, "counter_bytes_per_row": 4, "layers": 24, "expected": 6997856}
+[d170] DM 4 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel"
+preflight rc 0
+tp nearest rc 0
+tp quad rc 0
+tp srq rc 0
+tp b2 rc 0
+QUAL-DONE
