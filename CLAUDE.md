@@ -66,9 +66,10 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   and push the records (`git add -A && git commit -m ... && git push`).
 - Wait with `python3 scripts/watch.py` (<= 29 min, Monitor tool, timeout_ms 1800000): it wakes you when a run or check ends and on a line
   of the hourly check that needs an act. A wake with nothing new: re-arm, no text. The hourly check runs by itself from cron (scripts/wake.py:
-  kit update, cleanup, commit / push of the records, tidy; what needs an act -> process/check_news.txt, shown by the wait and the Resume).
+  kit update, cleanup, commit / push of the records, tidy; what needs an act -> process/check_news.txt, shown by the wait and the Resume;
+  the user's hourly status -> process/status.txt, shown to the user by a hook: write no status for it yourself).
 - Kit problem -> `python3 scripts/issue.py report`. Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
 <!-- project:kit -->
-- Kit: 14a6294
+- Kit: c0eb8cd
 <!-- /project:kit -->

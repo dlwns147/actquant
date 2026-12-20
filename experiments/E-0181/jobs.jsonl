@@ -1,0 +1,16 @@
+{"run_id": "E-0181-kb1", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/kb181.sh kb1.json 2 final H2 V_H1 V_R2 V_L1 V_K (kernel timing, 24 layers, 256 rows, median of 20)", "at": "2026-12-21T01:20:53+09:00"}
+{"run_id": "E-0181-kb1", "event": "eta", "eta": "2026-12-21T01:40"}
+{"run_id": "E-0181-kb1", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:33:26+09:00"}
+{"run_id": "E-0181-replay1", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/replay181.sh (torch forced replay, T=512, arms rtn quad r2 h1 l1, captures cap_a Zebra + cap_c24 DeepScaleR)", "at": "2026-12-21T01:33:26+09:00"}
+{"run_id": "E-0181-replay1", "event": "eta", "eta": "2026-12-21T01:48"}
+{"run_id": "E-0181-replay1", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:36:33+09:00"}
+{"run_id": "E-0181-kb2", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/kb181.sh kb2.json 3 final V_R2 V_R2D", "at": "2026-12-21T01:36:33+09:00"}
+{"run_id": "E-0181-kb2", "event": "eta", "eta": "2026-12-21T02:01"}
+{"run_id": "E-0181-kb2", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:38:36+09:00"}
+{"run_id": "E-0181-kb3", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/kb181.sh kb3.json 4 final V_R2D V_R2E V_R2F", "at": "2026-12-21T01:38:36+09:00"}
+{"run_id": "E-0181-kb3", "event": "eta", "eta": "2026-12-21T02:08"}
+{"run_id": "E-0181-kb3", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:45:10+09:00"}
+{"run_id": "E-0181-eqGF", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/eq181.sh var/V_R2F.py var/V_R2G.py (kernel equality F vs G, layers 0,5, 4 steps, class 2)", "at": "2026-12-21T01:45:10+09:00"}
+{"run_id": "E-0181-eqGF", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "at": "2026-12-21T01:45:40+09:00"}
+{"run_id": "E-0181-kb4", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "code/stages/kb181.sh kb4.json 4 final V_R2F V_R2G", "at": "2026-12-21T01:45:40+09:00"}
+{"run_id": "E-0181-kb4", "event": "eta", "eta": "2026-12-21T02:05"}

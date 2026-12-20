@@ -29,6 +29,7 @@ from pathlib import Path
 HOOK = Path(__file__).resolve().parent.parent / "hooks" / "kit-hook.sh"
 GUARD = HOOK.with_name("launch-guard.py")
 GUARDED = "Bash|Write|Edit|MultiEdit|NotebookEdit"
+STATUS = HOOK.with_name("status-hook.py")
 MARK = "# rloop: reuse one ssh connection per server (scripts/install_hook.py)"
 # git hosts are left out: a hung GitHub master stalled every git fetch/push on the machine (12-13).
 OLD_BLOCK = f"\n{MARK}\nHost *\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
@@ -138,6 +139,31 @@ def guard(path: Path, undo=False) -> None:
         pass
 
 
+def status_hook(path: Path, undo=False) -> None:
+    """The hourly status shown in the open lab session (user 12-21; hooks/status-hook.py): a SessionStart entry asks Claude Code to
+    watch process/status.txt, a FileChanged entry shows it. Idempotent; run with the guard at every session start."""
+    try:
+        s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
+        cmd, hk = f"python3 {STATUS}", s.setdefault("hooks", {})
+        has = all(any(h.get("command") == cmd for g in hk.get(ev, []) for h in g.get("hooks", [])) for ev in ("SessionStart", "FileChanged"))
+        if has != undo:
+            return
+        for ev in ("SessionStart", "FileChanged"):
+            gs = hk.setdefault(ev, [])
+            for g in gs:
+                g["hooks"] = [h for h in g.get("hooks", []) if "status-hook.py" not in h.get("command", "")]
+            gs[:] = [g for g in gs if g.get("hooks")]
+            if not undo:
+                gs.append({"hooks": [{"type": "command", "command": cmd, "timeout": 10}]})
+            if not gs:
+                del hk[ev]
+        t = path.with_name(path.name + ".rloop_tmp")
+        t.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
+        os.replace(t, path)
+    except (OSError, ValueError):
+        pass
+
+
 def cap_effort(path: Path) -> None:
     """A top model runs at effort medium at most (user 12-15): a user-level effortLevel above it is set to medium, at the
     top level (the default model is a top one) and for each top model in modelSettings; lower models keep theirs.
@@ -218,6 +244,7 @@ def machine(root: str, cwd: str, a) -> int:
     p = Path(a.settings).expanduser()
     ssh_reuse(Path(a.ssh_dir).expanduser(), True)
     guard(p)
+    status_hook(p)
     cap_effort(p)
     no_push(p, Path(a.global_config).expanduser())
     session_hook(p)
@@ -259,6 +286,7 @@ def main(argv=None) -> int:
         return 0
     if a.guard_only:
         guard(Path(a.settings).expanduser())
+        status_hook(Path(a.settings).expanduser())
         cap_effort(Path(a.settings).expanduser())
         return 0
     ssh_reuse(Path(a.ssh_dir).expanduser(), a.quiet, a.uninstall)
@@ -271,6 +299,7 @@ def main(argv=None) -> int:
         no_push(p, Path(a.global_config).expanduser())
         return 0
     guard(p, a.uninstall)
+    status_hook(p, a.uninstall)
     if not a.uninstall:
         no_push(p, Path(a.global_config).expanduser())
         cap_effort(p)

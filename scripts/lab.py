@@ -349,6 +349,30 @@ def status(resume: bool = False) -> int:
     return 0
 
 
+def brief() -> list:
+    """Two lines of the hourly status (user 12-21: the hourly check reports the state briefly; written by script, no model call):
+    the open investigations with their open runs and reviews to answer, and the newest notebook line."""
+    closed = {o.get("exp") for o in jsonl(Path("knowledge/outcomes.jsonl"))}
+    inv, last = [], (0.0, "")
+    for d in sorted(Path("experiments").glob("E-*")):
+        if not (d / "log.md").is_file() or d.name in closed:
+            continue
+        t = (d / "log.md").read_text(errors="replace")
+        live = [r for r, x in runs(d).items() if x.get("status") in (None, "running", "launched")
+                and not re.search(r"^EXIT -?\d+ \d+", Path(x.get("log", "")).read_text(errors="replace") if Path(x.get("log", "")).is_file() else "", re.M)]
+        todo = [v.name for v in sorted((d / "reviews").glob("v*")) if (v / "review.md").is_file() and not (v / "answered.md").is_file()] \
+            if (d / "reviews").is_dir() else []
+        inv.append(d.name + (f" 실행 {len(live)}" if live else "") + (f" 답할 리뷰 {len(todo)}" if todo else ""))
+        m = (d / "log.md").stat().st_mtime
+        nb = [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")]
+        if nb and m > last[0]:
+            last = (m, f"{d.name} {nb[-1][2:].strip()}")
+    out = [f"조사 {len(inv)}개: " + ", ".join(inv) if inv else "열린 조사 없음"]
+    if last[1]:
+        out.append(f"최근 ({time.strftime('%H:%M', time.localtime(last[0]))}): {last[1][:200]}")
+    return out
+
+
 def main(a: list) -> int:
     if not a:
         print(__doc__)
@@ -397,6 +421,9 @@ def main(a: list) -> int:
         return check(r[0], r[1])
     if c == "close" and len(r) >= 2:
         return close(r[0], " ".join(r[1:]))
+    if c == "brief":
+        print("\n".join(brief()))
+        return 0
     if c == "status":
         return status("--resume" in r)
     if c == "mode":

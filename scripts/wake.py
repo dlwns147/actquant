@@ -142,7 +142,7 @@ def maint_due(root: str) -> bool:
     if not enabled(root) or not os.path.isdir(os.path.join(root, "process")):
         return False
     f = os.path.join(root, "process", "maint_stamp")
-    return not os.path.exists(f) or time.time() - os.path.getmtime(f) >= MAINT_MIN * 60
+    return not os.path.exists(f) or time.time() - os.path.getmtime(f) >= MAINT_MIN * 60 - 120  # slack under the 15-min cron: a stamp from the tick 60 min ago is due (issue 261221-0043)
 
 
 def maint_lock(root: str) -> bool:

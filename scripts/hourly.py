@@ -256,7 +256,7 @@ def maintain(lines: list) -> int:
     which the next wait (watch.py) and the Resume show."""
     out = []
     g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=100)
-    own = ["process/maint.lock", "process/maint_stamp", "process/check_news.txt"]
+    own = ["process/maint.lock", "process/maint_stamp", "process/check_news.txt", "process/status.txt"]
     try:
         if g("rev-parse", "--git-dir").returncode == 0:
             gd = g("rev-parse", "--git-dir").stdout.strip()
@@ -293,9 +293,33 @@ def maintain(lines: list) -> int:
                     lines.append(f"REVIEW INPUT {i['id']}: {str(i.get('title', ''))[:150]} (python3 scripts/issue.py show {i['id']}; advisory, the next review checks it)")
         except (OSError, ValueError, subprocess.TimeoutExpired):
             out.append("review inputs not read (inbox unreachable)")
-    act = [ln for ln in lines if not (ln.startswith("TIDY:") and ln.rstrip().endswith(("dtidy", "mtidy")))]
+    lab = '"lab"' in re.sub(r"\s", "", Path("kit.json").read_text(errors="replace")) if Path("kit.json").is_file() else False
+    act, seen, done = [], set(), []
+    for ln in lines:            # what needs an act, once each, reviews first (12-21: the Resume cut the news at 1200 chars; three equal
+        if ln in seen or (ln.startswith("TIDY:") and ln.rstrip().endswith(("dtidy", "mtidy"))) or (lab and ln.startswith("PI ALONE")):
+            continue            # TIDY lines and closed INBOX rows pushed the review inputs past it; PI ALONE is the PI process, not lab)
+        seen.add(ln)
+        if re.match(r"INBOX \S+ \[[^]]*fixed\]", ln):
+            done.append(ln.split()[1])
+            continue
+        act.append(ln)
+    if done:
+        act.append(f"INBOX fixed, to close after adopting: {' '.join(done)} (python3 scripts/issue.py done <id> --note ...)")
+    act.sort(key=lambda x: 0 if x.startswith("REVIEW") else 1 if "FAIL" in x else 2)
     Path("process").mkdir(exist_ok=True)
     Path("process/check_news.txt").write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))
+    if lab:                     # the hourly status (user 12-21), by script: a hook shows it in the open session (no model turn)
+        try:
+            b = subprocess.run([sys.executable, str(HERE / "lab.py"), "brief"], capture_output=True, text=True, timeout=60).stdout.strip()
+        except (OSError, subprocess.TimeoutExpired):
+            b = "lab.py brief failed"
+        n = {k: sum(1 for x in act if x.startswith(k) and (k != "REVIEW " or not x.startswith(("REVIEW INPUT", "REVIEW FAILED"))))
+             for k in ("REVIEW INPUT", "REVIEW ", "REVIEW FAILED")}
+        todo = [f"{t} {n[k]}" for k, t in (("REVIEW ", "답할 리뷰"), ("REVIEW INPUT", "리뷰 입력"), ("REVIEW FAILED", "실패한 리뷰")) if n[k]]
+        todo += [f"실패 {sum(1 for x in act + out if 'FAIL' in x and not x.startswith('REVIEW'))}"] if any('FAIL' in x and not x.startswith('REVIEW') for x in act + out) else []
+        tmp = Path("process/status.txt.tmp")
+        tmp.write_text(f"[{time.strftime('%H:%M')} 매시 점검] {b}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n")
+        tmp.replace("process/status.txt")
     print("\n".join(act + out))
     return 0
 

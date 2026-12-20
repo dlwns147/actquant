@@ -1,0 +1,7 @@
+{"run_id": "E-0180-p1-preflight", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "CUDA_VISIBLE_DEVICES=0 bash /SSD/actquant_rloop/E-0180/code/stages/p1all180.sh (qual180.sh: phase, eqidx, kernel check DM7, engine test DM0/5/7, ledgers; + forced replay x2 dith180.py)", "at": "2026-12-21T01:10:20+09:00"}
+{"run_id": "E-0180-p1-preflight", "event": "eta", "eta": "2026-12-21T02:00"}
+{"run_id": "E-0180-p1-preflight", "event": "done", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "p1all180.sh rc 0 (qual + 2 replays)", "at": "2026-12-21T01:22:28+09:00"}
+{"run_id": "E-0180-p2-weylsd-preflight1", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "E170_EXTRA='--n 1' queue_score170.sh 0 queue_pre180_w.txt (weylsd math + zebra, 1 item each)", "at": "2026-12-21T01:22:28+09:00"}
+{"run_id": "E-0180-p3-poc-queue", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "CUDA_VISIBLE_DEVICES=0 bash code/queue_score170.sh 0 p3/queue/queue_score180.txt (8 lines: weylsd, weyl, quad, nearest x math200/zebra150, seed 162001, cap 16384, HX1017); worker waits for GPU 0 < 100 MiB x3 after the weylsd preflight", "at": "2026-12-21T01:37:01+09:00"}
+{"run_id": "E-0180-p3-poc-queue", "event": "eta", "eta": "2026-12-21T04:00"}
+{"run_id": "E-0180-p2-weylsd-preflight1", "event": "done", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "weylsd 1 MATH + 1 Zebra item scored through queue_score170.sh, rc 0 both", "at": "2026-12-21T01:40:03+09:00"}

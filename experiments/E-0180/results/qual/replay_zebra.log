@@ -1,0 +1,25 @@
+0 9 {'rtn': 0.2, 'quad': 0.2, 'weyl': 0.2, 'weylsd': 0.2} uneq 0 idx_uneq 0 3 s
+1 19 {'rtn': 0.1, 'quad': 0.1, 'weyl': 0.2, 'weylsd': 0.2} uneq 0 idx_uneq 0 6 s
+2 21 {'rtn': 0.2, 'quad': 0.1, 'weyl': 0.2, 'weylsd': 0.3} uneq 0 idx_uneq 0 8 s
+3 19 {'rtn': 0.2, 'quad': 0.2, 'weyl': 0.2, 'weylsd': 0.2} uneq 0 idx_uneq 0 10 s
+4 14 {'rtn': 0.1, 'quad': 0.0, 'weyl': 0.1, 'weylsd': 0.1} uneq 0 idx_uneq 0 12 s
+5 14 {'rtn': 1.4, 'quad': 1.1, 'weyl': 1.9, 'weylsd': 4.5} uneq 1 idx_uneq 0 14 s
+6 15 {'rtn': 0.7, 'quad': 0.6, 'weyl': 0.9, 'weylsd': 2.7} uneq 1 idx_uneq 0 17 s
+7 12 {'rtn': 7.0, 'quad': 5.5, 'weyl': 9.5, 'weylsd': 22.6} uneq 1 idx_uneq 0 19 s
+8 14 {'rtn': 7.4, 'quad': 4.8, 'weyl': 9.4, 'weylsd': 18.6} uneq 1 idx_uneq 0 21 s
+9 13 {'rtn': 7.9, 'quad': 9.5, 'weyl': 12.5, 'weylsd': 18.3} uneq 1 idx_uneq 0 23 s
+10 17 {'rtn': 13.4, 'quad': 19.1, 'weyl': 31.0, 'weylsd': 27.3} uneq 1 idx_uneq 0 25 s
+11 13 {'rtn': 3.6, 'quad': 2.5, 'weyl': 4.5, 'weylsd': 9.0} uneq 1 idx_uneq 0 27 s
+12 8 {'rtn': 1.0, 'quad': 0.7, 'weyl': 1.5, 'weylsd': 3.1} uneq 1 idx_uneq 0 29 s
+13 12 {'rtn': 2.2, 'quad': 1.5, 'weyl': 3.0, 'weylsd': 5.7} uneq 2 idx_uneq 0 32 s
+14 10 {'rtn': 1.5, 'quad': 1.3, 'weyl': 2.3, 'weylsd': 5.2} uneq 2 idx_uneq 0 34 s
+15 16 {'rtn': 9.7, 'quad': 7.4, 'weyl': 15.3, 'weylsd': 28.3} uneq 2 idx_uneq 0 36 s
+16 26 {'rtn': 186.8, 'quad': 142.4, 'weyl': 414.4, 'weylsd': 256.2} uneq 2 idx_uneq 0 38 s
+17 24 {'rtn': 33.6, 'quad': 22.9, 'weyl': 43.2, 'weylsd': 58.2} uneq 2 idx_uneq 0 40 s
+18 22 {'rtn': 350.4, 'quad': 221.6, 'weyl': 1537.2, 'weylsd': 3197.0} uneq 2 idx_uneq 0 43 s
+19 26 {'rtn': 255.6, 'quad': 171.3, 'weyl': 1066.4, 'weylsd': 54166544274.6} uneq 2 idx_uneq 0 45 s
+20 26 {'rtn': 121.8, 'quad': 92.3, 'weyl': 389.0, 'weylsd': 152283198362.2} uneq 2 idx_uneq 0 47 s
+21 22 {'rtn': 328.9, 'quad': 331.4, 'weyl': 856.2, 'weylsd': 1470.8} uneq 2 idx_uneq 0 50 s
+22 26 {'rtn': 227.0, 'quad': 83.6, 'weyl': 250.9, 'weylsd': 3482248217100465.0} uneq 2 idx_uneq 0 52 s
+23 23 {'rtn': 53.7, 'quad': 54.9, 'weyl': 135.4, 'weylsd': 95.0} uneq 2 idx_uneq 0 55 s
+{"rtn": {"63": 0.3387, "127": 0.4457, "255": 0.5391, "511": 0.5936}, "quad": {"63": 0.3426, "127": 0.3966, "255": 0.4239, "511": 0.432}, "weyl": {"63": 0.9422, "127": 1.3754, "255": 1.7225, "511": 1.7596}, "weylsd": {"63": 2.8754, "127": 9.3772, "255": 7803.5758, "511": 1280471062457.2144}} idx_uneq 0 of 14126415872
