@@ -1,0 +1,381 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180/reviews/v1
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a29433-852b-7b01-9134-73e607d5a26f
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of PROMPT.md first, then follow its instructions and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180/reviews/v1
+ succeeded in 0ms:
+  19 1397 PROMPT.md
+PROMPT.md
+codex.log
+review.md
+step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md; wc -lc review.md step.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180/reviews/v1
+ succeeded in 0ms:
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course,
+a conclusion). You do not approve or block it: the researcher reads your points, answers each in the notebook and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+Say, most important first, at most six points, each with the file it rests on:
+- whether the step answers the goal sentence it names, and what result would change the next step (if none, say so);
+- a flaw that would waste the run or make its result unreadable: comparison not on the same units / settings, a weaker baseline than
+  the one on record, a confound, a bug risk in the code it runs, a budget it cannot finish in;
+- a cheaper or stronger way to get the same answer, or something already measured that answers it;
+- for a conclusion: what the records do not support.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+points: [<one line each>]
+would_start: yes | yes after <the one change> | no: <why>
+```
+   0    0 review.md
+  15 1957 step.md
+  15 1957 total
+
+exec
+/bin/bash -lc 'cat step.md; cd ../../../..; wc -lc CHARTER.md process/goal_sources.md experiments/E-0180/{log.md,results.jsonl}; ls experiments/E-0180/code' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180/reviews/v1
+ succeeded in 0ms:
+# E-0180 plan: subtractive golden-ratio (Weyl) dither vs quad (user 12-21 01:2x "황금비 디더에서 빼는 것도 실험 재봐")
+Question: quad = subtractive dither + quadratic phase d_t = frac(t^2 phi + t psi) - 1/2. Golden-ratio dither (2609.39185) = non-subtractive,
+linear phase u = {o(r,c,l) + t alpha}. E-0175: published Weyl = nearest level (MATH -11.2 vs quad). Which part matters: subtraction or phase?
+Arm weylsd: published phase (E-0175 DM=5 offsets o, alpha = phi - 1), encode/decode exactly as quad (subtract on read): d = u - 1/2,
+z = clamp(2 floor((y + 2d)/2) + 1, -3, 3), decode rf c clamp(z - 2d, -3, 3). Width-2 heads only, HX1017 widths, PW-S8, W4, K3 g128.
+Prior evidence: E-0170 forced replay, subtractive Weyl with per-element random psi DIVERGED (rel. error 684 at t=255, 2e8 at 511).
+Derivation (PI): with a linear phase, re-encoding a nearly unchanged state gives y + 2d_t = n + 2(d_t - d_{t-1}) + small, and
+d_t - d_{t-1} = alpha mod 1 is the SAME every write, so every re-encode adds the same rounding residual: a constant bias per write that a
+slow head (alpha_gate ~ 1) integrates -> drift. Quad's phase step (2t+1) phi + psi changes every write (itself a Weyl sequence), so the
+residuals equidistribute and cancel; iid residuals cancel only as sqrt(N). Prediction (frozen): weylsd below quad on MATH by >= 10 pp,
+at or below nearest, more caps; replay preflight shows growth like E-0170's weyl row.
+Design: preflight = forced replay T=512 (E-0170 code, 4 traces) + engine stage/oracle check of the new mode; then PoC on 1 GPU:
+E-0178 PoC 200 MATH (seed 162001) + 150 ZebraLogic items (fixed seed-0 draw from E-0173's 546), cap 16,384, seed 162001.
+Reference rows: quad and nearest at HX1017 from E-0173 when item, seed, engine path and code sha match; else rerun quad on the same items.
+Paired by item; report acc, cap share, finished accuracy, and required-field (Zebra "solution") retention. ~2-3 GPU-h on one gs15 GPU.
+  187 19709 CHARTER.md
+  151 43222 process/goal_sources.md
+    8   467 experiments/E-0180/log.md
+wc: experiments/E-0180/results.jsonl: No such file or directory
+  346 63398 total
+
+exec
+/bin/bash -lc "cd ../../../..; grep -inE 'dither|디더|Weyl|E-017[358]' CHARTER.md process/goal_sources.md | cut -c1-500 | tail -12; cat experiments/E-0180/log.md; cd experiments; for i in E-017{0,3,5,8}; do wc -lc "'$i/{log.md,results.jsonl}; ls $i/code; done' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180/reviews/v1
+ succeeded in 0ms:
+process/goal_sources.md:41:  - acted on (PI 19:55): T-4 allocation menu = W {2,3,4} b (AWQ/GPTQ; note E-0061: 2B W2 g128 gave malformed outputs, so W2 needs a stronger quantizer or is a boundary arm), KV {2,3,4} b (KIVI); state width left open and decided by evidence: current menu {GGA@44 4.75 b, GGA@44+PW-S8 5.78 b, PACE48 6.44 b, 8 b} (E-0067: zero-byte Weyl fails below 8 b, buffered ~6 b reaches fp at 8K dev), with C-0155 (E-0072, 6 b anchored + Weyl) and the state-model candidates deciding t
+process/goal_sources.md:133:- G-96 · 12-19 22:2x · "압축 방식(코덱) 자체를 바꾸는 아이디어가 뭔데?" -> what codec-change ideas exist; answered from the records (PW queue, error feedback, Weyl rounding, low rank + ring, scale source). The PI asked whether codec change should enter the scope; answered by G-97. [for: G-80; question]
+process/goal_sources.md:137:- G-100 · 12-20 07:0x · "디더 가 왜 느려지는 거임? 커널 패킹 엔진 최적화 해봐 gs15 gpu 1개 써서" -> why the dither is slower (answered from E-0170 p1: about 60 extra integer operations per state element per token, the hash runs twice; state kernel +41 %), and optimize the state kernel / packed engine on one gs15 GPU: E-0171 p1 (bit-identical outputs, toward D-151's 6,000 tok/s). Beside the plan 1220-0646-G_80; suspends nothing. [for: G-80; how to work]
+process/goal_sources.md:140:- G-103 · 12-20 07:1x · "디더가 정확히 멀 하는 거임?" -> what the dither does exactly; answered from E-0170 p1 and the scout record. [for: G-80; question]
+process/goal_sources.md:141:- G-104 · 12-20 07:3x · "다양한 라운딩 계산 아이디어도 더 시도해봐 프로세스를 밟아도 되고, 왜 디더 같은게 기존 weight kv 등 보다 state quant 에서 중요한지 이유가 있나?" -> (a) try more computed-rounding ideas for the state codec (dither variants and others) through the process: a codec idea cycle beside the width-cost cycle (needs the joint plan: `plan` once the user's words are 10+ min old); (b) question: why dither matters for state quantization more than for weights / KV; answered from theory (quantizer inside a f
+process/goal_sources.md:142:- G-105 · 12-20 07:5x · "그럼 2609.39185를 반드시 테스트하고 이겨야겠네?" -> yes by the project rule (the strongest existing method runs faithfully in our setting before a contest): the published 2609.39185 Weyl dither and plain stochastic rounding run as arms at HX1017 widths beside E-0173 (E-0175 p1); E-0067 ran 2609.39185 only at 4.75 bit inside PW-S8 on the old engine. [for: G-80; question]
+process/goal_sources.md:144:- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with the causes; the next replan must put the model itself first (a width cost derived under subtractive dither, tested against HX1017+quad at equal bytes), not more selectors, rounding variants or infra.
+process/goal_sources.md:145:- G-108 · 12-20 13:4x · "아 코덱스랑 논의하셈 그리고 왜 쓸데없는 거에 집중을 해서 진전을 못만들어내는 거지? 같이 논의해서 템플릿 문제면 이슈에 올려라" -> (a) take the model-first direction (width cost derived under subtractive dither) to Codex; (b) find with Codex why the work drifted to non-model work (selectors, rounding variants, infra) instead of the G-80 model; if the cause is the kit/template, file a kit issue.
+process/goal_sources.md:148:- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+# E-0180 (lab investigation)
+- Question: Is subtraction alone enough? Golden-ratio Weyl dither (arXiv 2609.39185 phase) made subtractive vs quad vs nearest at HX1017 widths: accuracy and cap rate on live generation
+- Goal line: G-80: per-head state width under the deployed quad/PW codec beats published state methods at equal measured memory
+- Budget: 8 GPU-h
+- Opened: 2026-12-21 01:05
+
+## Notebook
+- 2026-12-21 01:05 review v1 started on plan.md (Codex astra low)
+wc: E-0170/log.md: No such file or directory
+wc: E-0170/results.jsonl: No such file or directory
+0 0 total
+__pycache__
+ana_ref170.py
+analysis170.py
+chain170.sh
+collect170.py
+d170.py
+dith170.py
+dithlib170.py
+env170_iid.sh
+env170_quad.sh
+env170e.sh
+env170o.sh
+fin
+k_all.sh
+k_run.sh
+kbench170.py
+ktest170.py
+ledger170.py
+mklock170.py
+mkqueue170.py
+patch170.py
+push.sh
+queue_score170.sh
+rr.sh
+run170.py
+serve170.sh
+stages
+test170.py
+test_dith_kernel170.py
+wc: E-0173/log.md: No such file or directory
+wc: E-0173/results.jsonl: No such file or directory
+0 0 total
+ana_p4.py
+ana_ref170.py
+ana_ref173.py
+analysis170.py
+analysis173.py
+chain170.sh
+chain173.sh
+collect170.py
+collect173.py
+cpcode.sh
+d170.py
+dith170.py
+dith173.py
+dithlib170.py
+env170_b2.sh
+env170_iid.sh
+env170_nearest.sh
+env170_quad.sh
+env170_srq.sh
+env170e.sh
+env170o.sh
+gate173.py
+k_all.sh
+k_run.sh
+kbench170.py
+ktest170.py
+ledger170.py
+mklock170.py
+mklock173.py
+mkqueue170.py
+mkqueue173.py
+patch170.py
+patch173.py
+push.sh
+queue_score170.sh
+rr.sh
+run170.py
+selftest173.py
+serve170.sh
+sjob173.sh
+slurm173.sbatch
+stages
+test170.py
+test_dith_kernel170.py
+wc: E-0175/log.md: No such file or directory
+wc: E-0175/results.jsonl: No such file or directory
+0 0 total
+__pycache__
+ana_ref170.py
+analysis170.py
+analysis175.py
+chain170.sh
+chain175.sh
+collect170.py
+collect175.py
+cpcode.sh
+d170.py
+dith170.py
+dith175.py
+dithlib170.py
+env170_sr.sh
+env170_weyl.sh
+env170e.sh
+env170o.sh
+k_all.sh
+k_run.sh
+kbench170.py
+ktest170.py
+ledger170.py
+mklock170.py
+mklock175.py
+mkqueue170.py
+mkqueue175.py
+patch170.py
+patch175.py
+push.sh
+queue_score170.sh
+rr.sh
+run170.py
+serve170.sh
+sjob175.sh
+slurm175.sbatch
+stages
+test170.py
+test_dith_kernel170.py
+wc: E-0178/log.md: No such file or directory
+wc: E-0178/results.jsonl: No such file or directory
+0 0 total
+aggS178.py
+b2probe178.py
+cal178.sh
+cap178.py
+cap178.sh
+chain178.sh
+cmpconf178.py
+cmppoc178.py
+conf178.sh
+dbg1.sh
+dbg5.sh
+dp178.py
+heldcheck178.py
+mkpoc178.py
+mksplit178.py
+poc178.sh
+proj178.py
+qconf178.sh
+qpoc178.sh
+rep178.py
+resume178.sh
+resume178b.sh
+selftest178.py
+shadow
+sjob178.sh
+slurm178.sbatch
+smoke178.sh
+smoke_cmd.txt
+watch_scancel178.sh
+
+exec
+/bin/bash -lc "cd ../../../..; grep -nE 'G-80|"'^# '"' CHARTER.md |cut -c1-300; grep -E '"'^- G-(80 |11[234])'"' process/goal_sources.md|cut -c1-450; cd experiments; ls E-0175; grep -nEi 'weyl|DM == 5|offset|floor' E-0175/code/dith175.py |head -25; grep -nEi 'seed|200|150|zebra' E-0178/code/mkpoc178.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180/reviews/v1
+ succeeded in 0ms:
+1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+18:  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+calls
+code
+jobs.jsonl
+report.md
+results
+10:CK = [63, 127, 255, 511]; ARMS = ['rtn', 'quad', 'weyl', 'sr']; SEED = 170001
+35:                if r == 'weyl': O[r] = D.s_uni(U, s, D.u_weyl(t, key))          # published Weyl dither (u = {o + t alpha}, encode floor(y' + u), plain decode)
+40:                yy = (U / rf) / c[:, :, None, :]; zz = (2 * torch.floor(yy / 2) + 1).clamp(-3, 3); uneq += int(((rf * c[:, :, None, :]) * zz != d0).sum())
+1:"""E-0178 PoC (user G-110/G-111 12-20: PoC size, not verdict size). After the frozen held-out check: 200 MATH items (stratified by length bin,
+2:seed 0, from the E-0169 dev panel MATH_b0+b1 = 930), one seed 162001, cap 16,384 unchanged, quad/PW, K3. Arms: HX1017 (incumbent, run fresh on
+10:rng = random.Random(0); N = 200; pick = []
+13:pick = pick[:N]; json.dump(pick, open(f'{R}/poc/math200.json', 'w'))
+15:al = json.load(open(f'{R}/alloc/alloc178.json'))['arms']; seen = {'hx': bits(HX)}; lines = [f'hx_math_s1 quad {HX} math 162001 {R}/poc/math200.json {R}/poc/out']
+20:    seen[nm.lower()] = b; lines.append(f'{nm.lower()}_math_s1 quad {al[nm]["file"]} math 162001 {R}/poc/math200.json {R}/poc/out')
+22:if os.path.exists(f'{R}/poc/extra.txt'): lines += [l.strip() for l in open(f'{R}/poc/extra.txt') if l.strip()]   # E-0179 C2DP arm (PI 12-20 19:2x), same items/seed/codec
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments; grep -inE 'weyl|nearest|546|162001|684|GPU.h' E-017{0,3,5}/report.md |cut -c1-230 |head -32; grep -nE 'weyl|psi|phi|s_uni|floor' E-0175/code/dithlib170.py |head -28" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180/reviews/v1
+ succeeded in 0ms:
+E-0170/report.md:4:Subtractive dither in the 2-bit state codec, qualified on the live path; locked and queued, not scored. Replay with hash phases: quad lowers the state error against rtn by 23.8 / 29.2 % (ZebraLogic) and 21.6 / 3
+E-0173/report.md:1:# E-0173: trial of 1220-0719-G_80-S2 (computed rounding at HX1017 widths: SR-q, direct decode, quad, nearest)
+E-0173/report.md:4:SR-q (A1) and B2 retired by the frozen replay gate (state error ~3.7x nearest at t=63, diverged by t=255); no generation, no winner. Quad on HX1017 scored: MATH 77.80 vs nearest 66.24 (+11.56, SE 1.18), ZebraLog
+E-0173/report.md:7:status: done (12-20 12:3x). SR-q and B2 retired by the frozen replay gate (no generation). Quad at HX1017 widths vs nearest: MATH +11.56 [9.30, 13.82], Zebra +7.69 [5.59, 9.89]; quad is a control, not a remedy, 
+E-0175/report.md:1:# E-0175: published rounding baselines at HX1017 widths (2609.39185 Weyl dither as published; plain stochastic rounding)
+E-0175/report.md:11:status: done (12-20 15:2x). At HX1017 widths, published Weyl dither (2609.39185) and plain SR vs quad: MATH -11.24 [-13.44, -8.98] / -10.43 [-12.74, -8.23], Zebra -5.04 [-7.05, -3.11] / -6.78 [-8.97, -4.67]; vs
+5:  psi    = H(H(key) ^ 0xA5170001)                                                              (never stored)
+6:  quad:  P_t = (t*t * 0x9E3779B9 + t * psi) mod 2^32 ;  d = (P_t >> 8) * 2^-24 - 1/2            (phi * 2^32 = 0x9E3779B9; t = encode count of the sequence, from 0)
+8:  encode: z = level of {-3,-1,1,3} nearest to y + 2d, y = U / s (0 where s = 0), s = rf*c:  z = clamp(2*floor((y+2d)/2)+1, -3, 3)
+29:def psi32(key): return H(H(key) ^ 0xA5170001)
+35:def dither_quad(t, psi):
+36:    P = ((t * t * PHI32) & M32) + ((t * psi) & M32)
+48:    z = (2 * torch.floor((y + 2 * d) / 2) + 1).clamp(-3, 3)
+53:# Paper rule (Q_u(x) = s floor(x/s + u), eq. 2): u_{r,c,t} = { o_{r,c} + t alpha },  alpha = phi - 1,
+56:#   Encode only; decode is plain  x = s z  (nothing is subtracted).  Grid step in y = x/s units is 2 (levels -3,-1,1,3): k = clamp(floor((y + 3)/2 + u), 0, 3), z = 2k - 3.
+62:def u_weyl(t, key):
+73:    """published rule on the grid: z = 2 clamp(floor((y + 3)/2 + u), 0, 3) - 3, y = U / s (0 where s = 0); same fp32 operation order as the kernel"""
+75:    return (2 * torch.floor((y + 3.0) * 0.5 + u) - 3).clamp(-3, 3)
+91:    return (2 * torch.floor((y + 2 * d) * 0.5) + 1).clamp(-3, 3)
+94:def s_uni(U, s, u): return s * z_uni(U, s, u)
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments; grep -nE 'weyl|psi' E-0170/code/dith170.py; grep -nEi 'nearest|zebra|seed|quad' E-017{3,5}/code/mkqueue17*.py |grep -v queue170 |head -18; grep 'status:' E-0175/report.md |cut -c1-520" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180/reviews/v1
+ succeeded in 0ms:
+1:"""E-0170 p1 step 1: reference (torch) forced replay of the subtractive-dither codec, hash phases instead of the stored random psi.
+24:    psi = D.psi32(key)                                                # [H, K, V] uint32 values in int64
+35:                d = D.dither_quad(t, psi) if r == 'quad' else D.dither_iid(t, key, SEED)       # [H, K, V] (broadcast over items)
+E-0173/code/mkqueue173.py:1:"""E-0173 p1: scoring queue (3 arms x 6 lines = 18): quad / srq / b2 on HX1017 widths; items = E-0169 p4's own blocks (MATH_b0, MATH_b1 of p4/queue, ZebraLogic manifest), same order and seeds as E-0169 p4 (no RULER, user G-99).
+E-0173/code/mkqueue173.py:4:odir = sys.argv[1]; X = '/SSD/actquant_rloop/E-0173'; Q4 = '/SSD/actquant_rloop/E-0169/p4/queue'; Z = '/SSD/actquant_rloop/E-0169/p3/items_final/ZEBRA_MANIFEST169.json'
+E-0173/code/mkqueue173.py:5:PLAN = '/SSD/actquant_rloop/E-0169/p4/PLANS/HX1017.pt'; SERVE = X + '/code/serve170.sh'; OUTD = X + '/p3/score'; ARMS = ['quad', 'srq', 'b2']
+E-0173/code/mkqueue173.py:7:for seed in (162001, 162002):
+E-0173/code/mkqueue173.py:8:    for tag, task, items in ((f'math_s{seed}_b0', 'math', Q4 + '/MATH_b0.json'), (f'math_s{seed}_b1', 'math', Q4 + '/MATH_b1.json'), (f'zebra_s{seed}', 'zebra', Z)):
+E-0173/code/mkqueue173.py:9:        for a in ARMS: L.append(f'{a}_{tag} {PLAN} {task} {seed} {items} {OUTD} 16384 {X}/code/env170_{a}.sh {SERVE}')
+E-0175/code/mkqueue175.py:1:"""E-0175 p1: scoring queue for the two published arms (weyl = DM 5, sr = DM 6) at HX1017: 2 arms x 6 lines = 12 lines, E-0173's line format, items and blocks (E-0169 p4 MATH_b0 / MATH_b1, E-0169 p3 ZebraLogic manifest).
+E-0175/code/mkqueue175.py:2:Order: seed 162001 MATH b0, b1, Zebra; seed 162002 MATH b0, b1, Zebra (arms alternate inside each round).  No RULER (user G-99).   usage: python mkqueue175.py <out_queue_file>"""
+E-0175/code/mkqueue175.py:6:B = '/SSD/actquant_rloop/E-0169/p4/queue'; Z = '/SSD/actquant_rloop/E-0169/p3/items_final/ZEBRA_MANIFEST169.json'; L = []
+E-0175/code/mkqueue175.py:7:for seed in (162001, 162002):
+E-0175/code/mkqueue175.py:8:    for tag, task, items in ((f'math_s{seed}_b0', 'math', f'{B}/MATH_b0.json'), (f'math_s{seed}_b1', 'math', f'{B}/MATH_b1.json'), (f'zebra_s{seed}', 'zebra', Z)):
+E-0175/code/mkqueue175.py:9:        for a in ARMS: L.append(f"{a}_{tag} {PLAN} {task} {seed} {items} {OUTD} 16384 {ARMS[a]} {SERVE}")
+status: done (12-20 15:2x) — see ## Close.
+p2 (08:58 KST): not run — gs15 GPU 6 was busy (about 80 GB in use, live process), so I did not launch; see results/probes/p2.md. status: prepared.
+status: done (12-20 15:2x). At HX1017 widths, published Weyl dither (2609.39185) and plain SR vs quad: MATH -11.24 [-13.44, -8.98] / -10.43 [-12.74, -8.23], Zebra -5.04 [-7.05, -3.11] / -6.78 [-8.97, -4.67]; vs nearest MATH +0.32 / +1.13 (n.s.), Zebra Weyl +2.66 [0.37, 4.95]. Plain SR replay error ~3.3x nearest with nearest-level accuracy: replay error alone does not predict accuracy (cause of the gap vs E-0173 iid not isolated). Reading process/readings/E-0175-p5 (astra): winner none; rounding line ends; quad stay
+
+exec
+/bin/bash -lc "cd ../../../..; grep -nE 'nearest|0169' experiments/E-0173/code/analysis173.py |head -6; grep -nE 'ARMS|iid' experiments/E-0170/code/dith170.py |head -6" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0180/reviews/v1
+ succeeded in 0ms:
+1:"""E-0173 analysis (frozen in LOCK173.json before any verdict row).  Arms: nearest (HX1017, E-0169 p4 rows), quad, srq (A1 SR-q), b2 (B2), all on HX1017 widths.
+3:A generation at the 16,384 cap is wrong (rows carry correct = 0 then).  Contrasts: srq-nearest, b2-nearest, quad-nearest, srq-quad, b2-quad, srq-b2.
+4:Winner rule (fixed text): a remedy (srq, b2) advances over the incumbent (nearest) only when its MATH gain >= +2.5 pp AND > 2 paired SE (lower 95 % bound > 0) and no resolved ZebraLogic loss (95 % upper bound of the Zebra difference < 0
+9:ARMS = ['nearest', 'quad', 'srq', 'b2']; CON = [('srq', 'nearest'), ('b2', 'nearest'), ('quad', 'nearest'), ('srq', 'quad'), ('b2', 'quad'), ('srq', 'b2')]; NB = 4000; USEFUL = 2.5
+33:        m = o['math']['contrasts'][f'{a}-nearest']; z = o['zebra']['contrasts'][f'{a}-nearest']
+39:    else: win = adv[0] if adv else 'nearest (incumbent stays)'
+2:Arms rtn (d = 0), quad, iid.  Phases are 32-bit integer (exact wrap-around), see dithlib170.py.
+10:CK = [63, 127, 255, 511]; ARMS = ['rtn', 'quad', 'iid']; SEED = 170001
+25:    O = {r: RF.fit_parts(S0, bits, w)[0] for r in ARMS}; Pq = torch.zeros(m, 8, H, K, device=dev); Vq = torch.zeros(m, 8, H, V, device=dev); Sx = S0.clone()
+26:    acc = {r: {t: None for t in CK} for r in ARMS}; nrm = {}
+31:        for r in ARMS:
+35:                d = D.dither_quad(t, psi) if r == 'quad' else D.dither_iid(t, key, SEED)       # [H, K, V] (broadcast over items)
+
+codex
+1. **Add published Weyl as a paired reference.** The proposed quad and nearest comparisons cannot isolate the effect of subtraction. E-0175 already ran non-subtractive Weyl on the same parent manifests and seed. Extract those 350 rows and report `weylsd − weyl` alongside `weylsd − quad`. Published Weyl beat nearest by 2.66 pp on ZebraLogic, so nearest is an imperfect substitute. (`step.md`, `experiments/E-0175/report.md`, `experiments/E-0175/code/mkqueue175.py`)
+
+2. **Verify that subtraction is the only implementation change.** Reuse DM=5's exact encoder and phase computation, changing only reconstruction. The proposed encoder is algebraically equivalent to the published encoder, but FP32 operation order differs. Check encoded-index equality on identical inputs before testing recurrent divergence. (`step.md`, `experiments/E-0175/code/dithlib170.py:53–94`)
+
+3. **Check the replay provenance.** The retained E-0170 replay driver contains only `rtn`, `quad`, and `iid`. Its non-quad dither branch defaults to iid, so simply adding `weylsd` to `ARMS` would silently test the wrong phase. Locate the cited divergent Weyl measurement and explicitly implement the published phase in replay. (`experiments/E-0170/code/dith170.py:10,35`, `step.md`)
+
+4. **Specify what changes the next step.** The experiment directly answers the user's subtraction request. A substantial paired improvement over published Weyl that closes the quad gap would challenge the phase explanation. Failure would support retaining quad, without establishing the proposed drift mechanism. Fixed HX1017 widths do not establish progress on G-80's width model. (`step.md`, `experiments/E-0180/log.md`, `CHARTER.md:18`, `process/goal_sources.md`, G-80 and G-107)
+
+5. **Correct the nearest-reference fallback.** E-0173 inherited nearest from E-0169 p4. If comparability fails, rerunning only quad leaves the frozen prediction against nearest untested. Verify nearest independently or omit that claim. E-0178 also supplies a fresh HX1017 quad reference for the exact MATH subset. (`experiments/E-0173/code/analysis173.py:1`, `experiments/E-0178/code/mkpoc178.py:1–15`, `step.md`)
+
+```text
+points: [
+  Include paired published Weyl to isolate subtraction.
+  Preserve DM=5 encoding and verify index equality.
+  Verify replay provenance and explicitly dispatch the Weyl phase.
+  Define the decision consequence and limit the G-80 claim.
+  Validate nearest independently and reuse E-0178 quad where comparable.
+]
+would_start: yes after adding matched published Weyl as the primary subtraction control
+```
+tokens used
+11,608
+1. **Add published Weyl as a paired reference.** The proposed quad and nearest comparisons cannot isolate the effect of subtraction. E-0175 already ran non-subtractive Weyl on the same parent manifests and seed. Extract those 350 rows and report `weylsd − weyl` alongside `weylsd − quad`. Published Weyl beat nearest by 2.66 pp on ZebraLogic, so nearest is an imperfect substitute. (`step.md`, `experiments/E-0175/report.md`, `experiments/E-0175/code/mkqueue175.py`)
+
+2. **Verify that subtraction is the only implementation change.** Reuse DM=5's exact encoder and phase computation, changing only reconstruction. The proposed encoder is algebraically equivalent to the published encoder, but FP32 operation order differs. Check encoded-index equality on identical inputs before testing recurrent divergence. (`step.md`, `experiments/E-0175/code/dithlib170.py:53–94`)
+
+3. **Check the replay provenance.** The retained E-0170 replay driver contains only `rtn`, `quad`, and `iid`. Its non-quad dither branch defaults to iid, so simply adding `weylsd` to `ARMS` would silently test the wrong phase. Locate the cited divergent Weyl measurement and explicitly implement the published phase in replay. (`experiments/E-0170/code/dith170.py:10,35`, `step.md`)
+
+4. **Specify what changes the next step.** The experiment directly answers the user's subtraction request. A substantial paired improvement over published Weyl that closes the quad gap would challenge the phase explanation. Failure would support retaining quad, without establishing the proposed drift mechanism. Fixed HX1017 widths do not establish progress on G-80's width model. (`step.md`, `experiments/E-0180/log.md`, `CHARTER.md:18`, `process/goal_sources.md`, G-80 and G-107)
+
+5. **Correct the nearest-reference fallback.** E-0173 inherited nearest from E-0169 p4. If comparability fails, rerunning only quad leaves the frozen prediction against nearest untested. Verify nearest independently or omit that claim. E-0178 also supplies a fresh HX1017 quad reference for the exact MATH subset. (`experiments/E-0173/code/analysis173.py:1`, `experiments/E-0178/code/mkpoc178.py:1–15`, `step.md`)
+
+```text
+points: [
+  Include paired published Weyl to isolate subtraction.
+  Preserve DM=5 encoding and verify index equality.
+  Verify replay provenance and explicitly dispatch the Weyl phase.
+  Define the decision consequence and limit the G-80 claim.
+  Validate nearest independently and reuse E-0178 quad where comparable.
+]
+would_start: yes after adding matched published Weyl as the primary subtraction control
+```
