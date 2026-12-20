@@ -1,0 +1,4 @@
+START 1797743350 n100 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+[score168] math: 1 rows -> /SSD/actquant_rloop/E-0178/smoke/pu_smoke.jsonl; mean value 1.0000; capped 0
+EXIT 0 1797743564
