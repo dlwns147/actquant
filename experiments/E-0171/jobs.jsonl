@@ -6,3 +6,6 @@
 {"exp": "E-0171", "event": "release", "lanes": "gs15 GPU 0", "call": "p1", "at": "2026-12-20T07:50"}
 {"run_id": "E-0171-chain", "status": "done", "end": "2026-12-20T00:43 container time"}
 {"exp": "E-0171", "event": "claim", "lanes": "gs15 GPU 0", "call": "p1 nsys engine step profile (4 runs)", "at": "2026-12-20T07:55"}
+{"run_id": "E-0171-pre", "status": "done", "note": "unmodified copy reproduced c8bd92c0 before any edit", "at": "2026-12-20T07:20"}
+{"run_id": "E-0171-p1", "event": "end", "status": "done", "gpu_h": 3.5, "at": "2026-12-20T08:15"}
+{"exp": "E-0171", "event": "release", "lanes": "gs15 GPU 0", "call": "p1 end (nsys + final eq done)", "at": "2026-12-20T08:20"}

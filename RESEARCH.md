@@ -16,6 +16,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Reviews: 1220-0736 and 1220-0840 answered in DEC-1220-j / DEC-1220-k (09:4x). Amendments before any verdict row: E-0172 tie rule (amend_tie172.json), E-0173 analysis (amend173.json). E-0174 p3 cancelled for 1220-0840 F4/F6 (replay cadence != decode).
 - Running 09:2x: E-0174 p5 (opus, same failure twice): decode-cadence fork harness crashed in p4 (tensor size 64 vs 1 in a per-token step); fix on the engine's own step path, rerun oracle/timing/projection; Slurm 1, <= 1 GPU-h; qualification only (plan S1), no pricing before E-0176.
 - Next: E-0172 release (~11:00) frees gs15 for E-0175/E-0176; then S3 (mid-history swaps at 2K/8K) once E-0176 shows a resolved effect.
+- Result 09:59 E-0171 p1 (engine speed, bit-identical): decode step rtn 43.9 -> 39.7 ms, quad 51.5 -> 49.5 ms (Markstein reciprocal division, sha unchanged); first-30 s tok/s rtn 6,438 (bar 6,000 met), quad 5,165 (86 %); 300 s window rtn 4,679 / quad 3,795. Quad gap = hash ~4.8 ms + dither arithmetic ~3.9 ms; a psi lookup table reaches ~98 % but changes bits (not applied). Reading: process/readings/E-0171-p1 (Codex sol). GPU 0 released -> E-0175 p4 chain.
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.

@@ -1,4 +1,4 @@
-"""E-0174 p4: fork-replay qualification at DECODE cadence (live EngineI step path, state re-encoded every token), K3 KV, reference codec, E-0169 128-token chunk prefill for the prompt.
+"""E-0174 p4/p5: fork-replay qualification at DECODE cadence (live EngineI step path, state re-encoded every token), K3 KV, reference codec, E-0169 128-token chunk prefill for the prompt.
 usage: fork174.py <rollouts.jsonl from gen174.py> <out.json> [N_TIME=16]   env F174_NO (oracle tokens, 1536), F174_NTOK (timing tokens, 256)
 Replay = eng.prefill(prompt) then the generated tokens fed one at a time through eng.step (forced decode); q_t = p(</think> | x_<t) from the step logits.
 Fork at GDN layer j = decoder layers < L_j are stubbed with their recorded per-step outputs; layers >= L_j run with plan P[j, h -> b'].
@@ -53,14 +53,14 @@ def fdecode(rws, N, record=False, L=None, outs=None, keep_state=False):
     def qof(lg): return (lg[:, TE] - torch.logsumexp(lg, -1)).exp().double()
     sync(); t0 = time.time()
     try:
-        if L:
-            STEP[0] = 0
-            for i in range(L): layers[i].forward = (lambda *a, _i=i, **k: outs[_i][STEP[0]])
         for r, (pid, gid) in enumerate(rws):
             c1, lg = eng.prefill(list(pid)); sl.join(r, c1, len(pid)); del c1
             it = dict(_gen=[gid[0]]); sl.items[r] = it; items.append(it); sl.set_meta(r); qs[r].append(qof(lg.view(1, -1))[0]); nxt.append(gid[0])
         if record:
             for i in OUTS: OUTS[i].clear()                                  # prefill outputs are not step outputs
+        if L:                                                               # p5 fix: stub layers < L only AFTER the prompt prefill (p4 stubbed the prefill too:
+            STEP[0] = 0                                                     # a recorded 1-token step output entered a P-token prefill -> rotary size mismatch)
+            for i in range(L): layers[i].forward = (lambda *a, _i=i, **k: outs[_i][STEP[0]])
         for t in range(1, N):
             m = eng.tier_of(n); toks = torch.full((m,), eng.pad_id, dtype=torch.long)
             for r in range(n): toks[r] = rws[r][1][t - 1]
@@ -70,7 +70,7 @@ def fdecode(rws, N, record=False, L=None, outs=None, keep_state=False):
     finally:
         for hk in hs: hk.remove()
         if L:
-            for i in range(L): del layers[i].forward
+            for i in range(L): layers[i].__dict__.pop('forward', None)
     sync(); dt = time.time() - t0
     out = dict(q=torch.stack([torch.stack(x).cpu() for x in qs]), dt=dt, nstep=N - 1)
     del sl; torch.cuda.empty_cache()
@@ -96,7 +96,9 @@ def window(row):      # gen coordinates: q[t] = p(</think> | x_<t) for generated
 for r in rows: r['win'], r['has_win'] = window(r)
 R['rollouts'] = [dict(id=r['id'], P=len(r['prompt_ids']), n_gen=r['n_gen'], think_end=r['think_end'], hit_cap=r['hit_cap'], has_boxed_window=r['has_win'], win=r['win']) for r in rows]
 save()
+STAGES = os.environ.get('F174_STAGES', 'moves,oracle,timing,ceiling,projection').split(',')
 def sta(name, fn):
+    if name not in STAGES: return None
     t = time.time()
     try: R['stages'][name] = fn(); R['stages'][name]['ok'] = True
     except Exception as e: R['stages'][name] = dict(ok=False, err=repr(e), tb=traceback.format_exc()[-2500:])
@@ -122,7 +124,7 @@ ro = [next(r for r in rows if r['has_win']), next(r for r in rows if not r['has_
 def oracle():
     o = dict(N=NO, rows=[r['id'] for r in ro])
     replay(ro[0], 64)                                                       # warm
-    for k, r in enumerate(ro):
+    for k, r in enumerate(ro[:int(os.environ.get('F174_ORO', '2'))]):
         d = {}; N = min(NO, len(r['gen_ids']))
         a = replay(r, N, record=True); outs = {i: list(v) for i, v in OUTS.items()}; b = replay(r, N)
         d['A_decode_replay_twice_equal'] = eq(a, b); d['t_decode_s'] = [a['dt'], b['dt']]; d['q_mean'] = float(a['q'].mean()); d['q_max'] = float(a['q'].max())

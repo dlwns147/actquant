@@ -8,3 +8,4 @@
 {"run_id": "E-0175-p3-chain", "event": "end", "status": "failed", "at": "2026-12-20T09:20", "note": "qual.sh could not write out/*.log (path); chain stopped at t_dm0 sha gate; nothing qualified"}
 {"run_id": "E-0175-p4", "event": "not_started", "at": "2026-12-20", "note": "qual.sh/p1all.sh paths fixed and pushed to gs15; GPU 0 re-claimed by E-0171 (nsys, claim 07:55) and shows 43-45 GB; GPUs 1-7 busy/other claims; nothing launched"}
 {"run_id": "E-0175-p4-chain", "event": "start", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [0], "cmd": "code/chain175.sh 0 (waits GPU 0 < 100 MiB x3, then qual, gates, lock, worker)", "eta": "2026-12-20T17:00", "at": "2026-12-20T09:5x", "by": "PI"}
+{"run_id": "E-0175-p4", "event": "end", "status": "not_started", "at": "2026-12-20T09:55", "note": "superseded by E-0175-p4-chain (PI launch, waits GPU 0)"}

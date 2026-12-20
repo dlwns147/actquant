@@ -11,3 +11,5 @@
 {"run_id": "E-0174-p4-fork", "event": "submitted", "job_id": "1845782"}
 {"run_id": "E-0174-p4-fork", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0174-p4-fork", "event": "end", "status": "done", "rc": 0, "start": 1797727669, "end": 1797727905}
+{"run_id": "E-0174-p5-fork", "launched": "2026-12-20T09:58:38+09:00", "where": "slurm", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0174/results/logs/E-0174-p5-fork.log", "cmd": "bash /SSD/actquant_rloop/E-0174/code/p5.sh", "code_rev": "f7a46f4621091002", "status": "running", "host": "gsai-login-2", "eta": "60m"}
+{"run_id": "E-0174-p5-fork", "event": "submitted", "job_id": "1845917"}
