@@ -15,3 +15,5 @@
 {"run_id": "E-0178-p3-b2-selftest", "event": "end", "status": "cancelled", "at": "2026-12-20T14:5x", "note": "PI scancel: runs in the gs15 chain"}
 {"run_id": "E-0178-p4-watch", "event": "end", "status": "stopped", "at": "2026-12-20T14:5x", "note": "watcher ended with its call; PI cancelled the Slurm jobs by hand"}
 {"run_id": "E-0178-p4-chain", "event": "eta", "eta": "2026-12-20T20:00"}
+{"run_id": "E-0178-p3-cap-t0", "event": "end", "status": "cancelled", "note": "scancel 1847709 and 1847741 at 2026-12-20T15:04:45+09:00: gs15 chain E-0178-p4-chain started"}
+{"run_id": "E-0178-p4-chain", "event": "end", "status": "failed", "at": "2026-12-20T15:09", "note": "cap-t0 device-side assert (index out of bounds) in fq125 fused_decode; chain stopped exit 6; GPU 0 released; logs/cap_t0.log", "by": "PI"}

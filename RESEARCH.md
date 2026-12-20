@@ -21,6 +21,8 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Running 14:1x: E-0178 p4 (14:5x): p3 built the B1/B2 code (rep178, b2probe178, dp178, heldcheck178; replay split locked e4caeeba) but its Slurm jobs wait until 21:17 / tomorrow; p4 runs the same pipeline on gs15 GPU 0 when E-0175's last line ends (capture -> self-tests -> timing -> calibration -> frozen DP -> held-out check). E-0177 p1 main 36 lines on gs15:1-7 (15-25 GPU-h projected), chain scores at the end.
 - Reading E-0176-p1 (Codex astra, 14:06): winner none; state restoration has positive simultaneous lower bounds at both KV precisions and jointly on both tasks: retain the state pathway; exit pricing stays suspended; plan S3 branch -> replan after S1/S2.
 - E-0178 slurm: Slurm jobs 1847709/1847741 cancelled by PI after p4's login watcher died; chain178 on gs15 GPU 0 waits for E-0175's last line (ETA 20:00).
+- E-0178 cap fail: chain178 cap-t0 died 15:09 (device-side index assert in fq125 fused_decode, fp32 plan); retry exec_p5 (fix by shadow copy, relaunch chain on gs15 GPU 0).
+- E-0175 done: generation finished 15:03 (worker rc 0); exec_p5 scores Weyl/SR vs quad at HX1017 widths, no GPU.
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
