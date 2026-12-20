@@ -1,0 +1,386 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a294e2-50e5-7fd2-ab0a-366507a8a305
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for any large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+ succeeded in 0ms:
+  19 1397 PROMPT.md
+PROMPT.md
+codex.log
+review.md
+step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md; wc -lc step.md review.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+ succeeded in 58ms:
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course,
+a conclusion). You do not approve or block it: the researcher reads your points, answers each in the notebook and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+Say, most important first, at most six points, each with the file it rests on:
+- whether the step answers the goal sentence it names, and what result would change the next step (if none, say so);
+- a flaw that would waste the run or make its result unreadable: comparison not on the same units / settings, a weaker baseline than
+  the one on record, a confound, a bug risk in the code it runs, a budget it cannot finish in;
+- a cheaper or stronger way to get the same answer, or something already measured that answers it;
+- for a conclusion: what the records do not support.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+points: [<one line each>]
+would_start: yes | yes after <the one change> | no: <why>
+```
+  15 1730 step.md
+   0    0 review.md
+  15 1730 total
+
+exec
+/bin/bash -lc 'cat step.md; cd ../..; wc -lc log.md results.jsonl ../../{CHARTER.md,process/goal_sources.md}; ls code; ls checks' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+ exited 2 in 0ms:
+# E-0182 plan (from consult 1221-0050-accerr, agreed with Codex)
+Step 1 (<= 0.5 GPU-h, replay only): on the E-0170/E-0180 forced-replay captures (4 traces, T=512, 24 layers), per head and width:
+ (a) codec residual statistics quad vs nearest at each width: mean, variance, lag-1..32 autocorrelation of scale-normalized writeback
+     residuals, clipping rate;
+ (b) gradient-free noise gain G_h(w) = sum over the trace of the propagated injected residual energy through the stored gate/key
+     transitions, read through the query (tr C P C^T, rank-one propagation of sampled residuals), compared with replay readout error.
+Step 2 (frozen before any generation): 6 equal-byte plans (exact packed budget 6,998,368 B or the HX1017 ledger value) = HX1017 +
+ single width swaps and one combined swap (A+B for additivity), chosen where candidate costs disagree: C2 (quad and nearest pricing),
+ label-grad C5, flat |d|, published Eq. 8, noise gain G. Every cost's predicted order is written to forecasts.json BEFORE generation.
+Step 3 truth (~3 GPU-h, one gs15 GPU): fresh non-benchmark prompts (DeepScaleR not used in E-0172/E-0178 traces) 160 math + 40
+ structured-output prompts that demand a JSON answer with request-specific required keys; quad codec, W4 awqclipstd, K3 g128, PW-S8,
+ production sampler, seed 182001, cap 16,384. Outcomes: missing </think> exit share, required-key loss share (all items), length.
+ Paired by item vs HX1017. Score each cost by pairs ordered correctly among resolved pairs (> 2 pp) and by sign on the combined arm;
+ additivity: dY(A+B) vs dY(A)+dY(B). Unresolved -> 512 x 2 seeds (~15 GPU-h, needs budget raise).
+No benchmark item is used anywhere in the cost or the truth; accuracy is not read here.
+    8   568 log.md
+wc: results.jsonl: No such file or directory
+  187 19709 ../../CHARTER.md
+  151 43222 ../../process/goal_sources.md
+  346 63499 total
+ls: cannot access 'checks': No such file or directory
+
+exec
+/bin/bash -lc "cd ../../../..; cat experiments/E-0182/log.md; grep -inE 'benchmark|cost|allocation|"'^#'"' CHARTER.md; grep -inE '0182|accerr|noise gain|HX1017' process/goal_sources.md; wc -lc experiments/E-01{70,72,78,80}/{log.md,results.jsonl}" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+ exited 1 in 0ms:
+# E-0182 (lab investigation)
+- Question: Under the deployed quad codec, which benchmark-free width cost orders equal-byte width swaps around HX1017 by measured missing-exit and required-structure loss on fresh non-benchmark prompts; and is a gradient-free noise-gain cost competitive?
+- Goal line: G-80: our per-head state width cost model beats published state methods at equal measured memory (benchmark-free cost, accuracy only as verdict)
+- Budget: 14 GPU-h
+- Opened: 2026-12-21 04:16
+
+## Notebook
+- 2026-12-21 04:16 review v1 started on plan.md (Codex astra low)
+1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+6:## 1. Goal
+7:### 1.1 Main goal
+8:(G-31, 2026-12-11) Weights are fixed first at the best available quantizer (our AWQ W4, awqclipstd on Qwen3.5; the AWQ table on dense), as a deployment does; given those weights, find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length: (a) dynamic KV allocation / quantization (per layer, per head, per token or over generation time) and (b) joint KV + recurrent-state optimization on hybrid linear-attention + full-attention models. Success = better long-generation benchmark results than the strongest published KV / state methods at equal measured runtime memory (§7). W / KV joint allocation is no longer the target (earlier verdicts E-0085..E-0094 stay as record).
+10:- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+14:  (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
+24:- D2 (G-31 a): dynamic KV allocation / quantization on a dense model — acceptance: same rule on dense — missing: everything — open (paused by
+29:**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budget, stated as measured peak MB. Measure per part: KV - none validated yet (no matched KV-score test; E-0128 p33 step 4); state - gradient (Eq. 8) costs beat chunked JSD costs in accuracy at equal bytes while chunked JSD ranks the plans the other way (p27, p29), cause open (p33, p34, 2x2 score x corpus). Conversion to one objective: open - raw costs differ in scale (KV summed over T vs state per snapshot; p28 collapse); any conversion is checked by accuracy at equal measured memory. Interactions: the split acts mainly through state bytes (cliff ~7 MB); KV layout at fixed state is neutral (p22). Designs choose KV and state jointly and attribute one part with the other matched (prereg `Contrast:`).
+31:### 1.2 Areas
+32:- Hybrid (T-4, first): W {2,3,4} b and attention-layer KV {2,3,4} b like the Transformer menu; recurrent-state width left to evidence, sub-4-bit state studied (G-8, G-9, G-10, G-18). Development model Qwen3.5-2B, verdicts on Qwen3.5-4B (G-6). Baselines are the strongest published hybrid / SSM quantization and allocation methods, not knapsack / grid (G-6). Per-component standard quantizers follow the literature (G-8, G-13); weights use a calibrated quantizer (AWQ/GPTQ; W2 via AWQ asym + clipping or AutoRound), RTN only as a reference (G-12, G-19, G-20). Analytic state-error model as an allocation metric (G-17); memory model over W / KV / state by seqlen and batch (G-11, G-14); progressive KV on a hybrid (G-16).
+33:- Dense W+KV joint allocation, in parallel with T-4: latest KV-cache research enters as search methods / metrics (G-15, G-16, G-22).
+34:- Transformer: per-benchmark score T-1 first, search methods built on the chosen score afterwards; knapsack and grid are the Transformer baselines (G-5, G-6, G-7).
+36:### 1.3 How work is chosen
+38:- (G-31) One ordered programme: benchmarks (E-0087 set), then one baseline table of published KV / state methods at fixed W, then method contests for (a) and (b); G-29 / G-30 requests are part of it (Q-044 lifted the old freeze).
+40:### 1.4 Rules the user set for the research
+41:- A score counts when it captures, per benchmark, the mechanism that moves that benchmark's score, not when it fits benchmark data; benchmark-free is not required; fresh judging items stay held out (G-7).
+47:## 2. Mode
+50:## 3. Scope / Non-goals
+52:- New search metrics (benchmark-free no longer required, §2a 2026-12-09: they must reflect each benchmark's own mechanism). Each must be derived from a theory of how quantization error reaches the decisions that benchmarks score.
+59:- Using the knapsack's configs or allocations in any way, including:
+62:  - configs matched to their allocation;
+66:- Benchmark (verdict) data in calibration, metric design or selection. Verdict items may only JUDGE or serve as a labelled diagnosis. (§2a 2026-12-09: task-format inputs of a benchmark may be used; the items that judge a locked pick stay held out.)
+70:- (Proposal rule, PROCESS.md) Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the field believes or does. A method is not a tweak when its design follows from an established mechanism or a published failure and it is tested against the strongest existing method at matched cost.
+74:## 2a. Directions the user added
+77:## 2b. Weak for this project
+82:- An accounting audit of past runs that cannot change a future allocation (C-0142: no past run applied the screen).
+86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+87:- Decision: hybrid joint KV + recurrent-state allocation by length (G-31). Model Qwen3.5-4B (verdicts), weights W4 AWQ awqclipstd
+100:## 4. Baseline (S0 calibration target)
+115:## 5. Resources & Constraints
+119:  - Benchmarks: A100-80GB or H200, QOS add_hpgpu. Same GPU type within any comparison.
+138:## 6. What I already know (tacit knowledge)
+144:- **Feasibility.** On the five knapsack-independent arms with verdicts, even a benchmark oracle loses to the knapsack by 1.01 / 0.92 at 5.155 / 5.762. No selector over the existing pool can win there. Whether ANY admissible config beats the knapsack has never been tested: no metric-free uniform sample was ever verdict-scored.
+158:## 7. Success criteria for this charter
+159:A frozen procedure (benchmark-free not required since §2a 2026-12-09) (metric and/or search method), applied identically to every model and length, whose locked picks beat BOTH knapsack and grid. The test:
+167:## 8. Direction-level kill criteria
+170:## 9. Human checkpoints
+176:  - benchmark runs on non-A100/H200 GPUs.
+179:## Changes
+184:- 2026-12-09 · §2a: Transformer side = find an efficient, effective score that reflects each benchmark (user, verbatim); search method follows the score.
+186:- 2026-12-09 · §2a, §3, §7: benchmark-free dropped; a score must reflect what drives each benchmark (user, verbatim); judging items stay held out.
+142:- G-105 · 12-20 07:5x · "그럼 2609.39185를 반드시 테스트하고 이겨야겠네?" -> yes by the project rule (the strongest existing method runs faithfully in our setting before a contest): the published 2609.39185 Weyl dither and plain stochastic rounding run as arms at HX1017 widths beside E-0173 (E-0175 p1); E-0067 ran 2609.39185 only at 4.75 bit inside PW-S8 on the old engine. [for: G-80; question]
+144:- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with the causes; the next replan must put the model itself first (a width cost derived under subtractive dither, tested against HX1017+quad at equal bytes), not more selectors, rounding variants or infra.
+wc: experiments/E-0170/log.md: No such file or directory
+wc: experiments/E-0170/results.jsonl: No such file or directory
+wc: experiments/E-0172/log.md: No such file or directory
+wc: experiments/E-0172/results.jsonl: No such file or directory
+wc: experiments/E-0178/log.md: No such file or directory
+wc: experiments/E-0178/results.jsonl: No such file or directory
+  17 4045 experiments/E-0180/log.md
+   1  381 experiments/E-0180/results.jsonl
+  18 4426 total
+
+exec
+/bin/bash -lc "cd ../../../..; cat experiments/E-0180/log.md; grep -E '"'^- G-(80 |11[0-9])'"' process/goal_sources.md; ls experiments | tail -20; ls" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+ succeeded in 0ms:
+# E-0180 (lab investigation)
+- Question: Is subtraction alone enough? Golden-ratio Weyl dither (arXiv 2609.39185 phase) made subtractive vs quad vs nearest at HX1017 widths: accuracy and cap rate on live generation
+- Goal line: G-80: per-head state width under the deployed quad/PW codec beats published state methods at equal measured memory
+- Budget: 8 GPU-h
+- Opened: 2026-12-21 01:05
+
+## Notebook
+- 2026-12-21 01:05 review v1 started on plan.md (Codex astra low)
+- 2026-12-21 01:06 review v1 answered: 1 taken: E-0175 published Weyl rows (same manifests, seed) are the primary paired control; report weylsd-weyl and weylsd-quad. 2 taken: reuse DM=5 encoder/phase verbatim, change only reconstruction; encoded-index equality vs DM=5 on identical inputs first. 3 taken: replay implements the published phase explicitly (no default-to-iid branch); the E-0170 divergent weyl row is cited as context only. 4 taken: success = weylsd closes most of the quad gap over weyl (challenges the phase explanation); failure supports keeping quad without proving drift; no G-80 width claim. 5 taken: quad reference = E-0178 HX1017 quad PoC rows for MATH 200 where settings match; nearest only if comparability verified, else claim dropped.
+- 2026-12-21 01:09 Consult 1221-0130-ditherlit + PI scalar check: linear subtractive phase gives a constant re-encode residual (+0.373/-0.373 per write, sign follows slope; derived 0.382); quad RMS 10.2 vs iid 18.4 at 4096 writes (ideal scalar, no clip). Owed: capture-level +alpha/-alpha sign-flip test and a first-phase-matched quad-vs-iid control (Codex). Claim scope for quad: regenerated subtractive dither with quadratic phase on re-encoded GDN state; subtractive dither in feedback control is prior art.
+- 2026-12-21 01:10 executor: gs15 work dir /SSD/actquant_rloop/E-0180 built from E-0175 (code, eng, code168, p1); DM=7 weylsd patch (patch180.py: DM5 phase+encode untouched, only decode subtracts); eqidx180.py (index equality vs DM5), dith180.py (replay with explicit rtn/quad/weyl/weylsd dispatch); preflight p1all180.sh launched on GPU 0
+- 2026-12-21 01:22 preflight qual on gs15 GPU0 (rc 0 all): phase fn 0 unequal (DM1,2,5,6,7); encoded-index equality DM7 vs DM5 on identical inputs (kernel, 5 layers, step0 + slot-change step, 7.14M values) 0 unequal incl. o; DM7 kernel stage check 0 unequal over 1.02G values, engine test join_differ 0 (64.4M values), DM5 engine hash 8a23a27e = E-0175 (patch left DM5 untouched), DM0 sha c8bd92c0; ledger 6,997,760 B for DM0/5/7 identical. Replay (HX1017, T512, 24L): rtn/quad/weyl reproduce E-0175 exactly; weylsd Zebra 2.88/9.4/7.8e3/1.3e12 at 63/127/255/511, DSR 2.25/15.8/1.6e5/2.6e14 -> diverges (matches plan prediction). Next: 1-item weylsd preflight, then PoC.
+- 2026-12-21 01:37 preflight weylsd 1 MATH item through scoring launcher: ran 16313 tokens, finished (not capped), scored 0 (looping text late); Zebra preflight running; PoC queue worker started on GPU 0 (8 lines, weylsd first; reruns of weyl/quad/nearest on the same items/GPU as comparability control). E-0178 hx rows rescored with score169 (acc 80.5, cap 31/200).
+- 2026-12-21 01:58 PoC line 1 done: weylsd MATH200 s162001 acc 9.0, capped 156/200 (78%) vs E-0178 HX1017 quad 80.5 / cap 31 (15.5%) and E-0175 weyl MATH ~66 (full-set). 1008 s GPU 0. Remaining 7 lines running (weylsd zebra, weyl/quad/nearest reruns).
+- 2026-12-21 03:36 PoC done (8 lines + preflight, GPU 0, ~2.5 GPU-h). weylsd MATH 9.0 (cap 78) vs weyl 68.5 / quad 80.5; Zebra 1.3 vs 74.7 / 81.3, solution retention 36% of finished. quad rerun token-identical to E-0178 rows (200/200). results/finding.md
+- 2026-12-21 03:36 result: weylsd (subtractive Weyl, DM7) MATH200 acc 9.0 / cap 78 vs published Weyl (E-0175 rows) 68.5 [paired -59.5 CI -66.5,-52.0], vs E-0178 HX1017 quad 80.5 [-71.5, -78.0,-65.5], vs nearest 65.0 [-56.0]; Zebra150 1.3 vs Weyl 74.7 [-73.3], quad 81.3 [-80.0]; seed 162001 cap 16384 HX1017; replay rel err at 511 1.3e12 (Zebra) vs quad .43
+- 2026-12-21 03:36 check c1 started on finding.md (Codex astra)
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+- G-110 · 12-20 16:3x · "실험 병목이 뭐냐고 내말은" / "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" -> verdict runs are too heavy for PoC; size first tests to PoC. Check on existing rows (E-0157/E-0159, 116 MATH arm pairs, scratch capcut.py): cap 8K keeps 59% of tokens but sign agreement with 16K only 0.87 (corr 0.91), 4K 0.70; fp32 MATH 40% at 8K vs 66% at 16K: shortening the cap is not a valid PoC; cut arms/seeds/items instead. [for: G-80; how to work]
+- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+E-0165
+E-0166
+E-0167
+E-0168
+E-0169
+E-0170
+E-0171
+E-0172
+E-0173
+E-0174
+E-0175
+E-0176
+E-0177
+E-0178
+E-0179
+E-0180
+E-0181
+E-0182
+_TEMPLATE
+index.md
+CHARTER.md
+CLAUDE.md
+HISTORY.md
+MOVE.md
+PROCESS.md
+RESEARCH.md
+archive
+context
+decisions.jsonl
+docs
+experiments
+hooks
+iterations
+kit.json
+knowledge
+process
+prompts
+requirements.txt
+scouts
+scripts
+templates
+tools
+work
+
+exec
+/bin/bash -lc "cd ../../../..; ls experiments/E-017{0,8}; ls process/consults/1221-0050*; grep -iE 'E-017[028]|E-0181' experiments/index.md | cut -c1-450; ls experiments/E-0180/code" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+ succeeded in 19ms:
+experiments/E-0170:
+calls
+code
+jobs.jsonl
+report.md
+results
+
+experiments/E-0178:
+calls
+code
+jobs.jsonl
+report.md
+results
+process/consults/1221-0050-accerr_pi.md
+
+process/consults/1221-0050-accerr:
+CHARTER.md
+E-0173_report.md
+E-0175_report.md
+E-0176_reading.md
+E-0177_report.md
+E-0178_report.md
+PROMPT.md
+RESEARCH.md
+answer.jsonl
+answer.md
+check_c2.md
+check_c3.md
+compare.md
+cx.out
+finding_gate1.md
+finding_gate2.md
+finding_gate3.md
+hybrid_memory_model.md
+question.md
+- E-0170 · support ·  · ESTIMAND MISSING
+- E-0172 · - ·  · ESTIMAND MISSING
+ana_ref170.py
+analysis170.py
+analysis175.py
+analysis180.py
+chain170.sh
+chain175.sh
+collect170.py
+collect175.py
+cpcode.sh
+d170.py
+dith170.py
+dith175.py
+dith180.py
+dithlib170.py
+env170_iid.sh
+env170_nearest.sh
+env170_quad.sh
+env170_sr.sh
+env170_weyl.sh
+env170_weylsd.sh
+env170e.sh
+env170o.sh
+eqidx180.py
+k_all.sh
+k_run.sh
+kbench170.py
+ktest170.py
+ledger170.py
+mklock170.py
+mklock175.py
+mkqueue170.py
+mkqueue175.py
+mkqueue180.py
+p1all180.sh
+patch170.py
+patch175.py
+patch180.py
+push.sh
+queue_score170.sh
+rr.sh
+run170.py
+scalar_drift180.py
+serve170.sh
+sjob175.sh
+slurm175.sbatch
+stages
+test170.py
+test_dith_kernel170.py
+tokcmp180.py
+
+exec
+/bin/bash -lc "cd ../../../..; grep -inE 'zebra|dsr|capture' experiments/E-0180/code/dith180.py; grep -inE 'paired|discord|exit|6,99' experiments/E-0178/report.md | cut -c1-420 | tail -9; grep -inE 'swap|resolv|covariance|cross.term' process/consults/1221-0050-accerr/answer.md | cut -c1-350 | head -10" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+ succeeded in 0ms:
+11:  endpoint extrapolation adds nothing over the flat mean; this checks the replay error itself, not exits or accuracy. PoC launched 20:36 (4 arms: hx, b1, b2, c2dp).
+13:## 12-20 20:56 PoC result (200 MATH stratified, seed 162001, quad/PW, K3, 6,998,368 B, cap 16384; paired 95% bootstrap over items)
+25:## 12-20 21:27 confirmation (conf178.sh; 730 MATH not in the PoC + 546 Zebra, seeds 162001/162002, quad/PW, K3, 6,998,368 B; paired by item)
+
+exec
+/bin/bash -lc "cd ../../../..; wc -c experiments/E-0178/report.md; grep -inE 'trace|zebra|dsr|capture|load\\(' experiments/E-0180/code/{dith180.py,p1all180.sh}; grep -iE 'hx|cap|CI' experiments/E-0178/report.md | tail -12" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+ succeeded in 0ms:
+4228 experiments/E-0178/report.md
+experiments/E-0180/code/dith180.py:14:C = torch.load(cap, map_location='cpu'); plan = torch.load(os.environ.get('PLANF', '/SSD/actquant_rloop/E-0169/p4/PLANS/HX1017.pt'), map_location='cpu')['plan']
+experiments/E-0180/code/p1all180.sh:5:python -u $X/code/dith180.py /SSD/actquant_rloop/E-0159/cap/cap_a.pt $X/results/p1/ref_zebra.json 512 > $X/out/replay_zebra.log 2>&1 &
+experiments/E-0180/code/p1all180.sh:7:python -u $X/code/dith180.py /SSD/actquant_rloop/E-0169/p1/cap_c24.pt $X/results/p1/ref_dsr.json 512 > $X/out/replay_dsr.log 2>&1 &
+  panel of 2,700 same-layer HX1017 pairs: B1 fit 95.3 %, flat mean 95.6 %, Eq. 8 88.8 %. Reading: replay prices are stable across traces, and B1's
+  endpoint extrapolation adds nothing over the flat mean; this checks the replay error itself, not exits or accuracy. PoC launched 20:36 (4 arms: hx, b1, b2, c2dp).
+## 12-20 20:56 PoC result (200 MATH stratified, seed 162001, quad/PW, K3, 6,998,368 B, cap 16384; paired 95% bootstrap over items)
+| arm | acc | cap | vs HX1017 |
+| HX1017 (control, fresh) | 80.5 | 15.5 | |
+| C2DP (E-0179 C2, quad pricing) | 63.5 | 35.5 | -17.0 [-23.0, -10.5] |
+Histograms (2/3/4/6/8): HX 421/163/98/68/18; B2 539/87/35/52/55; B1 379/265/51/25/48; C2DP 443/175/66/40/44. So the 2-bit count does not explain it
+Confirmation launched 20:57 (conf178.sh): HX1017 vs B2, 730 other MATH + 546 Zebra x 2 seeds, gs15 GPUs 0-7.
+- MATH: B2 84.5 vs HX1017 78.3: +6.2 pp [+4.0, +8.4] (730 items), cap 12.0 vs 15.7.
+- ZebraLogic: B2 24.2 vs HX1017 85.9: -61.7 pp [-64.8, -58.5], cap 21.5 vs 12.3; finished accuracy 30.8 % vs 97.9 %.
+  reasoning); HX1017: 2 of 20. So B2 loses prompt-format/instruction retention; MATH's boxed habit is unaffected. Plus 158 other wrong vs 18.
+  prompt-retention term (heads whose error changes the use of prompt-specified structure), measured benchmark-free.
+
+exec
+/bin/bash -lc "cd ../../../..; grep -inE 'cap_a|zebra' experiments/E-0159/report.md | head -3 | cut -c1-300; grep -inE 'cap_a|zebra' experiments/E-0159/code/*cap*.py | head -6; grep -inE 'G-10[89]' process/goal_sources.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0182/reviews/v1
+ succeeded in 0ms:
+12:- **S2 cost and precision (proxy variances).** At 480 items and 8 seeds the simultaneous half-width on MATH is 2.05 to 2.92 points and the power is 0.83 (a-b +4) and 0.88 (c-HX1017 +3). Cheapest MATH design resolving both targets: n = 960, s = 3, 26.9 GPU-h (MATH only); with ZebraLogic and RULER-
+145:- G-108 · 12-20 13:4x · "아 코덱스랑 논의하셈 그리고 왜 쓸데없는 거에 집중을 해서 진전을 못만들어내는 거지? 같이 논의해서 템플릿 문제면 이슈에 올려라" -> (a) take the model-first direction (width cost derived under subtractive dither) to Codex; (b) find with Codex why the work drifted to non-model work (selectors, rounding variants, infra) instead of the G-80 model; if the cause is the kit/template, file a kit issue.
+146:- G-109 · 12-20 16:1x · "프로젝트 진행에 대해 코덱스랑 전체적으로 분석해서 제안해봐" -> whole-project review, PI + Codex blind: process/consults/1220-1615-overall (compare.md). [for: all; question]
+
+codex
+1. **The replay inputs may violate the benchmark-free requirement.** `experiments/E-0180/code/p1all180.sh:5–7` explicitly uses a Zebra capture alongside DeepScaleR. `step.md` promises no benchmark items anywhere in the cost. Freeze a provenance-checked manifest of four non-benchmark captures before computing or selecting costs.
+
+2. **The resolution rule will manufacture winners.** `step.md` calls differences above 2 pp resolved. On 40 structured prompts, one discordant item already moves the rate by 2.5 pp. Use paired uncertainty over items, report discordant counts, and leave uncertain comparisons unresolved. `experiments/E-0159/report.md:12` already documents substantial precision requirements for small effects.
+
+3. **Noise gain omits the temporal dependence being investigated.** `step.md` sums propagated individual residual energies, dropping cross-time terms. `experiments/E-0180/log.md` records coherent re-encoding drift under subtractive Weyl. On the same replay, compare the diagonal energy sum with the squared sum of propagated signed residuals. Their discrepancy directly tests whether the independence approximation changes width rankings.
+
+4. **Freeze the actual memory constraint.** `experiments/E-0178/report.md:13` reports 6,998,368 B, while `experiments/E-0180/log.md` records 6,997,760 B. Reconcile the 608-byte difference and require identical deployed ledger totals for all six plans before generation.
+
+5. **Specify how conflicting outcomes change the next step.** `experiments/E-0178/report.md` records B2 gaining 6.2 pp on MATH while losing 61.7 pp on ZebraLogic. Freeze separate exit and structure rankings, a conflict rule, and what qualifies G for subsequent allocation testing. This is a useful G-80 diagnostic, but cannot establish superiority over published methods at equal measured memory (`CHARTER.md:8–14`, `process/goal_sources.md`, G-80).
+
+6. **The fallback exceeds the investigation budget.** `log.md` grants 14 GPU-h. `step.md` estimates 3.5 GPU-h initially plus 15 GPU-h for escalation. Define an affordable fallback or explicitly stop unresolved pending a budget increase.
+
+```
+points: [
+  Verify benchmark-free provenance of all replay captures.
+  Replace the 2 pp resolution threshold with paired uncertainty.
+  Test cross-time contributions to noise gain on replay.
+  Reconcile the two HX1017 byte ledgers.
+  Freeze outcome-conflict and advancement rules.
+  Bound escalation within the approved GPU budget.
+]
+would_start: yes after freezing a verified benchmark-free replay manifest
+```
+tokens used
+11,840
+1. **The replay inputs may violate the benchmark-free requirement.** `experiments/E-0180/code/p1all180.sh:5–7` explicitly uses a Zebra capture alongside DeepScaleR. `step.md` promises no benchmark items anywhere in the cost. Freeze a provenance-checked manifest of four non-benchmark captures before computing or selecting costs.
+
+2. **The resolution rule will manufacture winners.** `step.md` calls differences above 2 pp resolved. On 40 structured prompts, one discordant item already moves the rate by 2.5 pp. Use paired uncertainty over items, report discordant counts, and leave uncertain comparisons unresolved. `experiments/E-0159/report.md:12` already documents substantial precision requirements for small effects.
+
+3. **Noise gain omits the temporal dependence being investigated.** `step.md` sums propagated individual residual energies, dropping cross-time terms. `experiments/E-0180/log.md` records coherent re-encoding drift under subtractive Weyl. On the same replay, compare the diagonal energy sum with the squared sum of propagated signed residuals. Their discrepancy directly tests whether the independence approximation changes width rankings.
+
+4. **Freeze the actual memory constraint.** `experiments/E-0178/report.md:13` reports 6,998,368 B, while `experiments/E-0180/log.md` records 6,997,760 B. Reconcile the 608-byte difference and require identical deployed ledger totals for all six plans before generation.
+
+5. **Specify how conflicting outcomes change the next step.** `experiments/E-0178/report.md` records B2 gaining 6.2 pp on MATH while losing 61.7 pp on ZebraLogic. Freeze separate exit and structure rankings, a conflict rule, and what qualifies G for subsequent allocation testing. This is a useful G-80 diagnostic, but cannot establish superiority over published methods at equal measured memory (`CHARTER.md:8–14`, `process/goal_sources.md`, G-80).
+
+6. **The fallback exceeds the investigation budget.** `log.md` grants 14 GPU-h. `step.md` estimates 3.5 GPU-h initially plus 15 GPU-h for escalation. Define an affordable fallback or explicitly stop unresolved pending a budget increase.
+
+```
+points: [
+  Verify benchmark-free provenance of all replay captures.
+  Replace the 2 pp resolution threshold with paired uncertainty.
+  Test cross-time contributions to noise gain on replay.
+  Reconcile the two HX1017 byte ledgers.
+  Freeze outcome-conflict and advancement rules.
+  Bound escalation within the approved GPU budget.
+]
+would_start: yes after freezing a verified benchmark-free replay manifest
+```

@@ -1,3 +1,3 @@
-[02:48 매시 점검] 조사 3개: E-0179 실행 36, E-0180 실행 3, E-0181 실행 9
-최근 (01:58): E-0180 2026-12-21 01:58 PoC line 1 done: weylsd MATH200 s162001 acc 9.0, capped 156/200 (78%) vs E-0178 HX1017 quad 80.5 / cap 31 (15.5%) and E-0175 weyl MATH ~66 (full-set). 1008 s GPU 0. Remaining 7
-할 일: 없음 (process/check_news.txt)
+[03:50 매시 점검] 조사 3개: E-0179 실행 36, E-0180 실행 3, E-0181 실행 12
+최근 (03:44): E-0181 2026-12-21 03:44 check c1 started on finding.md (Codex astra)
+할 일: 실패 1 (process/check_news.txt)
