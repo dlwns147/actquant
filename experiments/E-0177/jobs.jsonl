@@ -3,3 +3,4 @@
 {"run_id": "E-0177-p1-preflight", "event": "end", "status": "done", "at": "2026-12-20 container 05:30", "note": "18 pf rows + 3 PACE parity checks + 5 ledgers; no failure"}
 {"run_id": "E-0177-p1-main", "event": "start", "where": "gs15 aqrl_main", "gpus": 7, "gpu_ids": [1,2,3,4,5,6,7], "by": "exec_p1", "at": "2026-12-20 container 05:36", "cmd": "code/chain177.sh (queue177.sh workers, queue_main.txt 36 lines; then score177 + analyze177)", "eta": "~+4 h (projection 15-25 GPU-h)"}
 {"run_id": "E-0177-p1-main", "event": "eta", "eta": "2026-12-20T19:00"}
+{"run_id": "E-0177-p1-main", "event": "end", "status": "done", "at": "2026-12-20T17:12 KST", "note": "36 lines + score177 + analyze177; results/p1_analysis.md"}
