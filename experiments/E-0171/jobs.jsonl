@@ -3,3 +3,6 @@
 {"run_id": "E-0171-pre", "event": "eta", "eta": "2026-12-20T10:00"}
 {"run_id": "E-0171-chain", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [0], "cmd": "code/chain171.sh 0: stages s1_hash (engine sha256 opt rtn/quad/pt), s2_prof (kernel profile before/after/pt), 10 engine windows (rtn, quad, quad+pt; before/after; passes a, b), release", "log": "/SSD/actquant_rloop/E-0171/out/chain.log", "status": "running", "host": "gs15"}
 {"run_id": "E-0171-chain", "event": "eta", "eta": "2026-12-20T10:30"}
+{"exp": "E-0171", "event": "release", "lanes": "gs15 GPU 0", "call": "p1", "at": "2026-12-20T07:50"}
+{"run_id": "E-0171-chain", "status": "done", "end": "2026-12-20T00:43 container time"}
+{"exp": "E-0171", "event": "claim", "lanes": "gs15 GPU 0", "call": "p1 nsys engine step profile (4 runs)", "at": "2026-12-20T07:55"}

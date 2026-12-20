@@ -84,3 +84,5 @@
 {"run_id": "E-0173-p2-replay-dsr-w3", "event": "end", "status": "done", "rc": 0, "start": 1797726147, "end": 1797726182}
 {"run_id": "E-0173-p2-qual-w1", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0173-p2-qual-w2", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-qual-w1", "event": "end", "status": "done", "rc": 0, "start": 1797726182, "end": 1797727474}
+{"run_id": "E-0173-p2-qual-w3", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}

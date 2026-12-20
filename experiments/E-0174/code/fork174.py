@@ -1,9 +1,8 @@
-"""E-0174 p2: fork-replay qualification on the E-0169 128-token chunk path (batch 1, HF prefill, reference codec, K3 KV).
-usage (env as E-0172 serve169c.sh): fork174.py <rollouts.jsonl from gen174.py> <out.json> [N_TIME=16]
-Replay = ONE teacher-forced prefill forward of prompt+rollout through the chunk path (piece-end state quantisation + K3 KV), then q_t = p(</think> | x_<t) on the window positions only (lm_head in blocks).
-Fork at GDN layer j = decoder layers < L_j are skipped (their recorded outputs are returned), layers >= L_j run with plan P[j, h -> b'].
-Checks: (A) replay twice = bit equal; (B) no-op fork == independent replay; (C) changed-width fork == independent replay of the changed plan; (D) layer-sharing time vs fork layer; (E) batched-forward ceiling; (F) move counts; (G) projection.
-Writes the json after every stage (partial results survive a crash)."""
+"""E-0174 p4: fork-replay qualification at DECODE cadence (live EngineI step path, state re-encoded every token), K3 KV, reference codec, E-0169 128-token chunk prefill for the prompt.
+usage: fork174.py <rollouts.jsonl from gen174.py> <out.json> [N_TIME=16]   env F174_NO (oracle tokens, 1536), F174_NTOK (timing tokens, 256)
+Replay = eng.prefill(prompt) then the generated tokens fed one at a time through eng.step (forced decode); q_t = p(</think> | x_<t) from the step logits.
+Fork at GDN layer j = decoder layers < L_j are stubbed with their recorded per-step outputs; layers >= L_j run with plan P[j, h -> b'].
+Stages: moves (F); oracle (A twice-equal, B no-op fork, C changed-width fork vs independent, D 16-row batch vs single row = the generating configuration); timing; ceiling; projection. json saved after every stage."""
 import os, sys, json, time, math, traceback
 plan_path = os.environ['E168_PLAN']; os.environ['E126_SPLAN'] = plan_path
 import arms126; arms126.pre('xx')
@@ -36,38 +35,50 @@ TE = tok.convert_tokens_to_ids('</think>')
 R['env'] = dict(gpu=torch.cuda.get_device_name(), NL=NL, n_gdn=len(rec), rec=rec, chunk=CH.CK['on'], plan=plan_path, plan_layers=sorted(base.plan.keys()), host=os.uname().nodename)
 save()
 
-# ---------------------------------------------------------------- replay
-OUTS = {}
-def replay(ids, win, L=None, outs=None, record=False, want_h=False):
-    """-> dict(q [len(win)] fp64 cpu, h_sha, dt). win = (a, b) positions t in [a, b). L: skip decoder layers < L using outs."""
-    x = torch.tensor([ids], device=dev); c1 = A.make_cache(model); hs = []
+# ---------------------------------------------------------------- replay (decode cadence)
+# Forced decode through the live engine path: prompt = eng.prefill (prompt boundary), then the generated tokens go in ONE at a time through eng.step
+# (eager: the state store disables graphs), so the state is re-encoded every token exactly as in generation. q_t = p(</think> | x_<t) from the step logits.
+MFR = EI.EF.MF
+OUTS = {}; STEP = [0]
+def fdecode(rws, N, record=False, L=None, outs=None, keep_state=False):
+    """rws: rows (prompt_ids, gen_ids); N generated tokens fed. -> dict(q [n, N] fp64 cpu: q[r, t] = p(TE | x_<t), dt, nstep, sha [n])
+    L: skip decoder layers < L (single row) and return outs[i][step] instead; record: store every layer's output per step in OUTS."""
+    n = len(rws); Tmax = ((max(len(r[0]) for r in rws) + N + 16 + 1023) // 1024) * 1024
+    hs = []
     if record:
         OUTS.clear()
-        for i, ly in enumerate(layers): hs.append(ly.register_forward_hook(lambda m, a, o, i=i: OUTS.__setitem__(i, o)))
-    if L:
-        for i in range(L): layers[i].forward = (lambda *a, _o=outs[i], **k: _o)
+        for i, ly in enumerate(layers):
+            OUTS[i] = []; hs.append(ly.register_forward_hook(lambda m, a, o, i=i: OUTS[i].append(o)))
+    sl = eng.slice_cls(eng, Tmax); items = []; qs = [[] for _ in range(n)]; nxt = []
+    def qof(lg): return (lg[:, TE] - torch.logsumexp(lg, -1)).exp().double()
     sync(); t0 = time.time()
     try:
-        if True:
-            if eng.state_store: eng.state_store.begin_prefill()
-            if getattr(eng.state_store, 'pw', None) is not None: eng.state_store.pw.layers = {}
-            H._State.active = None
-            h = core(input_ids=x, past_key_values=c1, use_cache=True).last_hidden_state[0]
-            if eng.state_store: eng.state_store.end_prefill()
-            sync(); t1 = time.time()
-            a, b = win; qs = []
-            for s in range(a, b, 512):
-                e = min(b, s + 512); lg = lm(h[s - 1:e - 1]).float(); qs.append((lg[:, TE] - torch.logsumexp(lg, -1)).exp().double().cpu())
-            q = torch.cat(qs) if qs else torch.zeros(0, dtype=torch.float64)
+        if L:
+            STEP[0] = 0
+            for i in range(L): layers[i].forward = (lambda *a, _i=i, **k: outs[_i][STEP[0]])
+        for r, (pid, gid) in enumerate(rws):
+            c1, lg = eng.prefill(list(pid)); sl.join(r, c1, len(pid)); del c1
+            it = dict(_gen=[gid[0]]); sl.items[r] = it; items.append(it); sl.set_meta(r); qs[r].append(qof(lg.view(1, -1))[0]); nxt.append(gid[0])
+        if record:
+            for i in OUTS: OUTS[i].clear()                                  # prefill outputs are not step outputs
+        for t in range(1, N):
+            m = eng.tier_of(n); toks = torch.full((m,), eng.pad_id, dtype=torch.long)
+            for r in range(n): toks[r] = rws[r][1][t - 1]
+            if L: STEP[0] = t - 1
+            lg = eng.step(sl, toks, m); q = qof(lg[:n])
+            for r in range(n): qs[r].append(q[r])
     finally:
         for hk in hs: hk.remove()
         if L:
             for i in range(L): del layers[i].forward
     sync(); dt = time.time() - t0
-    r = dict(q=q, dt=dt, dt_fwd=t1 - t0, hlast=h[-8:].float().cpu())
-    if want_h: r['h'] = h.clone()
-    del c1
-    return r
+    out = dict(q=torch.stack([torch.stack(x).cpu() for x in qs]), dt=dt, nstep=N - 1)
+    del sl; torch.cuda.empty_cache()
+    return out
+
+def replay(row, N, **kw):
+    """single-row forced decode of the first N generated tokens -> dict(q [N], dt)"""
+    o = fdecode([(row['prompt_ids'], row['gen_ids'])], N, **kw); o['q'] = o['q'][0]; return o
 
 def set_width(j, h, b):
     bits, w = base.plan[j]; bits = bits.clone(); old = int(bits[h]); bits[h] = b; base.plan[j] = (bits, w); base._pd.clear(); return old
@@ -76,126 +87,104 @@ def base_plan_snapshot(): return {k: (v[0].clone(), v[1]) for k, v in base.plan.
 # ---------------------------------------------------------------- data
 rows = [json.loads(l) for l in open(rollf)]
 boxed_ids = {i for t, i in tok.get_vocab().items() if 'boxed' in t}
-def window(row):
-    g = row['gen_ids']; P = len(row['prompt_ids']); te = [i for i, t in enumerate(g) if t == TE]
-    bx = [i for i, t in enumerate(g) if t in boxed_ids]
-    end = P + (te[0] + 1 if te else len(g))
-    if te and bx and bx[0] < te[0]: return (P + bx[0] + 1, end), True        # post-conclusion window W_r (first in-think boxed -> </think>)
-    if bx: return (P + bx[0] + 1, P + len(g)), True                          # boxed but no </think>: to the rollout end (cap)
-    return (max(P + 1, P + len(g) - 512), P + len(g)), False                 # no boxed: empty window by the rule; last 512 tokens only to time the lm_head part
-for r in rows:
-    r['ids'] = r['prompt_ids'] + r['gen_ids']; r['win'], r['has_win'] = window(r)
-R['rollouts'] = [dict(id=r['id'], P=len(r['prompt_ids']), n_gen=r['n_gen'], T=len(r['ids']), think_end=r['think_end'], hit_cap=r['hit_cap'], has_boxed_window=r['has_win'], win=r['win']) for r in rows]
+def window(row):      # gen coordinates: q[t] = p(</think> | x_<t) for generated index t
+    g = row['gen_ids']; te = [i for i, t in enumerate(g) if t == TE]; bx = [i for i, t in enumerate(g) if t in boxed_ids]
+    end = te[0] + 1 if te else len(g)
+    if te and bx and bx[0] < te[0]: return (bx[0] + 1, end), True
+    if bx: return (bx[0] + 1, len(g)), True
+    return (max(1, len(g) - 512), len(g)), False
+for r in rows: r['win'], r['has_win'] = window(r)
+R['rollouts'] = [dict(id=r['id'], P=len(r['prompt_ids']), n_gen=r['n_gen'], think_end=r['think_end'], hit_cap=r['hit_cap'], has_boxed_window=r['has_win'], win=r['win']) for r in rows]
 save()
-
 def sta(name, fn):
     t = time.time()
-    try:
-        R['stages'][name] = fn(); R['stages'][name]['ok'] = True
-    except Exception as e:
-        R['stages'][name] = dict(ok=False, err=repr(e), tb=traceback.format_exc()[-2500:])
-    R['stages'][name]['wall'] = time.time() - t; save(); print('[fork174] stage', name, R['stages'][name].get('ok'), f'{R["stages"][name]["wall"]:.0f}s', flush=True)
+    try: R['stages'][name] = fn(); R['stages'][name]['ok'] = True
+    except Exception as e: R['stages'][name] = dict(ok=False, err=repr(e), tb=traceback.format_exc()[-2500:])
+    R['stages'][name]['wall'] = time.time() - t; save(); print('[fork174] stage', name, R['stages'][name].get('ok'), f'{R["stages"][name]["wall"]:.0f}s', R['stages'][name].get('err', ''), flush=True)
     return R['stages'][name]
-
-eq = lambda a, b: bool(torch.equal(a['q'], b['q']) and torch.equal(a['hlast'], b['hlast']))
-# menu neighbours of a head at width b (menu 2,3,4,6,8)
+eq = lambda a, b: bool(torch.equal(a['q'], b['q']))
+mad = lambda a, b: float((a['q'] - b['q']).abs().max())
 MENU = [2, 3, 4, 6, 8]
 nb = lambda b: [m for m in MENU if m != b and abs(MENU.index(m) - MENU.index(b)) == 1] if b in MENU else []
 
-# ---------------------------------------------------------------- (F) move counts
 def moves():
     out = dict(per_layer={}, by_width={}); tot = 0
     for j in sorted(base.plan):
-        bits = base.plan[j][0].tolist(); n = 0
-        for b in bits:
+        n = 0
+        for b in base.plan[j][0].tolist():
             out['by_width'][str(b)] = out['by_width'].get(str(b), 0) + 1; n += len(nb(int(b)))
         out['per_layer'][str(j)] = n; tot += n
     out['moves_per_iteration'] = tot; out['heads'] = sum(len(base.plan[j][0]) for j in base.plan); return out
 sta('moves', moves)
 
-# ---------------------------------------------------------------- (A)(B)(C) oracle on the first rollout with a window
-r0 = next(r for r in rows if r['has_win']) if any(r['has_win'] for r in rows) else rows[0]
+NO = int(os.environ.get('F174_NO', '1536'))
+ro = [next(r for r in rows if r['has_win']), next(r for r in rows if not r['has_win'])] if any(r['has_win'] for r in rows) else rows[:2]
 def oracle():
-    o = {}; ids, win = r0['ids'], r0['win']
-    replay(ids[:600], (300, 500))                                           # warm
-    a = replay(ids, win, record=True); outs = {i: v for i, v in OUTS.items()}
-    b = replay(ids, win)
-    o['A_replay_twice_equal'] = eq(a, b); o['T'] = len(ids); o['win'] = win; o['t_full'] = [a['dt'], b['dt']]; o['q_mean_win'] = float(a['q'].mean()) if len(a['q']) else None
-    o['q_max'] = float(a['q'].max()) if len(a['q']) else None
-    o['B_noop_fork'] = {}
-    for j in (0, 3, 11, 23):
-        L = rec[j]; f = replay(ids, win, L=L, outs=outs); o['B_noop_fork'][str(j)] = dict(L=L, equal=eq(a, f), dt=f['dt'], max_abs_dq=float((a['q'] - f['q']).abs().max()) if len(a['q']) else 0.0)
-    o['C_changed_width_fork'] = {}
-    plan0 = base.plan[0][0]
-    for (j, h) in ((0, 0), (3, 5), (11, 17), (23, 31)):
-        b0 = int(base.plan[j][0][h]); nbs = nb(b0)
-        if not nbs: o['C_changed_width_fork'][f'{j}.{h}'] = dict(skipped=f'width {b0} has no menu neighbour'); continue
-        for bn in nbs[:2]:
-            old = set_width(j, h, bn)
-            try:
-                ind = replay(ids, win)                                          # independent replay of the changed plan (no skipping)
-                f = replay(ids, win, L=rec[j], outs=outs)                       # fork: shared layers from the DB7 record
-            finally: set_width(j, h, old)
-            dq = (ind['q'] - a['q']).abs()
-            o['C_changed_width_fork'][f'{j}.{h}:{b0}->{bn}'] = dict(fork_equals_independent=eq(ind, f), changed_vs_base_max_dq=float(dq.max()) if len(dq) else 0.0, changed_vs_base_sum_dq=float((ind['q'] - a['q']).sum()) if len(dq) else 0.0)
+    o = dict(N=NO, rows=[r['id'] for r in ro])
+    replay(ro[0], 64)                                                       # warm
+    for k, r in enumerate(ro):
+        d = {}; N = min(NO, len(r['gen_ids']))
+        a = replay(r, N, record=True); outs = {i: list(v) for i, v in OUTS.items()}; b = replay(r, N)
+        d['A_decode_replay_twice_equal'] = eq(a, b); d['t_decode_s'] = [a['dt'], b['dt']]; d['q_mean'] = float(a['q'].mean()); d['q_max'] = float(a['q'].max())
+        # D: the generating configuration = 16 rows in one slice (B=16 production batch), this row among them; q must equal the single-row decode
+        others = [x for x in rows if x is not r][:15]; rb = fdecode([(x['prompt_ids'], x['gen_ids']) for x in [r] + others], N)
+        dq = (rb['q'][0] - a['q']).abs(); d['D_batch16_vs_single_row'] = dict(max_abs_dq=float(dq.max()), equal=bool(torch.equal(rb['q'][0], a['q'])), max_rel=float((dq / a['q'].clamp_min(1e-30)).max()))
+        d['B_noop_fork'] = {}
+        for j in (0, 3, 11, 23):
+            f = replay(r, N, L=rec[j], outs=outs); d['B_noop_fork'][str(j)] = dict(L=rec[j], equal=eq(a, f), max_abs_dq=mad(a, f), dt=f['dt'])
+        d['C_changed_width_fork'] = {}
+        for (j, h) in ((0, 0), (3, 5), (11, 17), (23, 31)):
+            b0 = int(base.plan[j][0][h]); nbs = nb(b0)
+            if not nbs: d['C_changed_width_fork'][f'{j}.{h}'] = dict(skipped=f'width {b0} has no menu neighbour'); continue
+            for bn in nbs[:2]:
+                old = set_width(j, h, bn)
+                try: ind = replay(r, N); f = replay(r, N, L=rec[j], outs=outs)
+                finally: set_width(j, h, old)
+                d['C_changed_width_fork'][f'{j}.{h}:{b0}->{bn}'] = dict(fork_equals_independent=eq(ind, f), max_abs_dq=mad(ind, f), changed_vs_base_max_dq=mad(ind, a), changed_vs_base_sum_dq=float((ind['q'] - a['q']).sum()))
+        o[f'row{k}'] = d; del outs; torch.cuda.empty_cache(); save()
     return o
 sta('oracle', oracle)
 
-# ---------------------------------------------------------------- (D) timing on N_TIME rollouts
+NTOK = int(os.environ.get('F174_NTOK', '256'))
 def timing():
-    t = []; sel = rows[:NT]
-    for r in sel:
-        ids, win = r['ids'], r['win']; a = replay(ids, win, record=True); outs = {i: v for i, v in OUTS.items()}; d = dict(id=r['id'], T=len(ids), t_full=a['dt'], t_fwd=a['dt_fwd'], forks={})
+    t = []
+    for r in rows[:NT]:
+        N = min(NTOK, len(r['gen_ids'])); pre = replay(r, 1)['dt']; a = replay(r, N, record=True); outs = {i: list(v) for i, v in OUTS.items()}
+        d = dict(id=r['id'], P=len(r['prompt_ids']), N=N, t_prefill=pre, t_full=a['dt'], forks={})
         for j in (1, 6, 12, 18, 23):
             b0 = int(base.plan[j][0][3]); nbs = nb(b0); bn = nbs[0] if nbs else b0
             old = set_width(j, 3, bn)
-            try: f = replay(ids, win, L=rec[j], outs=outs)
+            try: f = replay(r, N, L=rec[j], outs=outs)
             finally: set_width(j, 3, old)
-            d['forks'][str(j)] = dict(L=rec[j], dt=f['dt'], dt_fwd=f['dt_fwd'])
+            d['forks'][str(j)] = dict(L=rec[j], dt=f['dt'])
         t.append(d); del outs; torch.cuda.empty_cache()
-    return dict(rows=t, tok_per_s_full=sum(x['T'] for x in t) / sum(x['t_full'] for x in t), peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30)
+    return dict(rows=t, step_s_full=sum(x['t_full'] - x['t_prefill'] for x in t) / sum(x['N'] - 1 for x in t), peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30)
 sta('timing', timing)
 
-# ---------------------------------------------------------------- (E) batched ceilings (no codec, no K3: the cheapest possible batched replay) and the codec tile cost
 def ceiling():
-    o = {}; CH.CK['on'] = 0
-    try:
-        for B, T in ((1, 4096), (4, 4096), (16, 2048)):
-            x = torch.randint(1000, 20000, (B, T), device=dev)
-            with torch.no_grad():
-                for k in range(2):
-                    c1 = A.make_cache(model); sync(); t0 = time.time(); core(input_ids=x, past_key_values=c1, use_cache=True); sync(); dt = time.time() - t0; del c1
-            o[f'B{B}_T{T}'] = dict(sec=dt, tok_per_s=B * T / dt)
-    finally: CH.CK['on'] = int(os.environ.get('E169_CHUNK', '128'))
-    S = torch.randn(16, 32, 128, 128, device=dev); j = 0
-    with torch.no_grad():
-        for n in (16, 1):
-            base.quantize(S[:n], j); sync(); t0 = time.time()
-            for _ in range(5): base.quantize(S[:n], j)
-            sync(); o[f'quantize_rows{n}_ms'] = (time.time() - t0) / 5 * 1e3
-    o['quantize_calls_per_8k_replay'] = len(rec) * (8192 // 128)
+    o = {}; N = 128; r1 = replay(rows[0], N); r1b = replay(rows[0], N); o['rows1_s'] = r1b['dt']
+    rb = fdecode([(x['prompt_ids'], x['gen_ids']) for x in rows[:16]], N); o['rows16_s'] = rb['dt']
+    o['speedup_16_rows_vs_16_single'] = 16 * r1b['dt'] / rb['dt']; o['note'] = 'same plan in all 16 rows: an upper bound for per-row-plan batching (per-row widths are not implemented in the codec)'
     return o
 sta('ceiling', ceiling)
 
-# ---------------------------------------------------------------- (G) projection
 def projection():
-    mv = R['stages']['moves']; tm = R['stages']['timing']; ce = R['stages'].get('ceiling', {})
-    rows_t = tm['rows']; cfull = sum(x['t_full'] for x in rows_t) / sum(x['T'] for x in rows_t)       # s/token, batch-1 full replay, incl. lm_head on the window
-    js = [1, 6, 12, 18, 23]; frac = {j: sum(x['forks'][str(j)]['dt'] for x in rows_t) / sum(x['t_full'] for x in rows_t) for j in js}
+    mv = R['stages']['moves']; tm = R['stages']['timing']; ce = R['stages'].get('ceiling', {}); rows_t = tm['rows']
+    step = tm['step_s_full']; js = [1, 6, 12, 18, 23]; den = sum(x['t_full'] - x['t_prefill'] for x in rows_t)
+    frac = {j: sum(x['forks'][str(j)]['dt'] - x['t_prefill'] for x in rows_t) / den for j in js}
     def fr(j):
         if j <= js[0]: return frac[js[0]]
         for a, b in zip(js, js[1:]):
             if j <= b: return frac[a] + (frac[b] - frac[a]) * (j - a) / (b - a)
         return frac[js[-1]]
-    mean_T_ref = 8047 + 700                                                                         # E-0172 mean rollout 8,047 + prompt (~700, DeepScaleR chat prompt; measured below)
-    P_mean = sum(len(r['prompt_ids']) for r in rows) / len(rows); mean_T = sum(r['n_gen'] for r in rows) / len(rows) + P_mean
-    out = dict(c_full_s_per_tok=cfull, frac_by_layer=frac, mean_T_measured=mean_T, mean_T_ref=8047 + P_mean)
-    for name, T in (('measured_mean_T', mean_T), ('E0172_mean_T', 8047 + P_mean)):
-        s_iter = sum(n * fr(int(j)) for j, n in ((int(k), v) for k, v in mv['per_layer'].items())) * 256 * T * cfull       # all moves, 256 rollouts
-        out[name] = dict(batch1_shared_gpu_h_per_iter=s_iter / 3600, batch1_shared_gpu_h_two_iters=2 * s_iter / 3600, batch1_noshare_gpu_h_two_iters=2 * mv['moves_per_iteration'] * 256 * T * cfull / 3600)
-        if ce:
-            sp = ce['B16_T2048']['tok_per_s'] / ce['B1_T4096']['tok_per_s']; out[name]['batched16_forward_ceiling_speedup'] = sp
-            out[name]['lower_bound_gpu_h_two_iters_at_ceiling'] = 2 * s_iter / 3600 / max(sp, 1.0)
+    T = 8047; out = dict(step_s=step, frac_by_layer=frac, tokens_per_rollout=T, moves=mv['moves_per_iteration'])
+    share = sum(n * fr(int(j)) for j, n in ((int(k), v) for k, v in mv['per_layer'].items()))
+    noshare = mv['moves_per_iteration']
+    out['batch1_shared_gpu_h_per_iter'] = share * 256 * T * step / 3600; out['batch1_noshare_gpu_h_per_iter'] = noshare * 256 * T * step / 3600
+    out['batch1_shared_gpu_h_two_iters'] = 2 * out['batch1_shared_gpu_h_per_iter']
+    sp = ce.get('speedup_16_rows_vs_16_single', 1.0); out['batched16_ceiling_speedup'] = sp
+    out['lower_bound_two_iters_batched_ceiling'] = out['batch1_shared_gpu_h_two_iters'] / max(sp, 1.0)
+    out['lower_bound_two_iters_at_production_3996_tok_s'] = 2 * share * 256 * T / 3996 / 3600
     out['gate_gpu_h_two_iters'] = 18.0
     return out
 sta('projection', projection)

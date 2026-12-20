@@ -1,0 +1,31 @@
+## Research
+
+The immediate question is whether state or KV compression causes answers to run out of tokens, and whether that mechanism yields a better state-width allocation model. The user wants predictive validation, benchmark-independent calibration and long-output accuracy, with hardware-friendly codec changes allowed (`process/goal_sources.md`, G-81, G-85, G-89, G-97, G-99, G-106).
+
+**The mechanism is worth pursuing. The allocation model remains unproven.** Since E-0169, the proposed conditional selector has tied three plans at 869/1,024 missing exits and selected DB7. Its empty-history control selected HX1017, winning by 14.09 and 9.80 percentage points on MATH and ZebraLogic. Eq. 8 misordered 54.5% and 44.4% of resolved pairs (`process/readings/E-0169-p5/reading.md`).
+
+E-0170 provides unusually strong evidence that rounding matters. At unchanged DB7 widths, quad gained 16.29 points on MATH. On ZebraLogic it prevented 12.36 points of caps but gained only 2.29 points of accuracy. Even iid rounding prevented 8.79 points of caps while **losing** 3.75 points of accuracy (`experiments/E-0170/results/probes/fin.md`). The neglected opportunity is explaining why restored completion produces wrong answers.
+
+The new combination of own-rollout head pricing and constrained replanning is a plausible research contribution. Its causal justification remains weak. Summing exit-probability changes ignores the value of continuing and changes in which histories the model visits (`process/derivations/cst1/derivation.md`, `process/ideas/1220-0719-G_80-S1/trial.md`). Its forecast advantage over HX1017 is about 4/3 points against simultaneous half-widths of at least 4.22/3.53. A true zero cannot ordinarily pass the superiority rule, but the proposed effect itself will frequently fail. HX1017 and the empty-history selector are essential rivals. Published Weyl and ordinary stochastic rounding remain unscored (`experiments/E-0175/report.md`).
+
+## Process and validity
+
+The blind planning round changed the experiment usefully. The PI proposed restoring selected DB7 histories and deriving a first-passage decomposition. Codex proposed a factorial intervention using E-0172 items. The referee separated diagnostic and verdict panels, retained the factorial design, and required matched-history evidence before exit pricing. E-0176 actually froze 543 independent diagnostic items (`process/plans/1220-0838-G_80.pi.md`, `codex.md`, `referee.md`, `experiments/E-0176/report.md`). This protects the subsequent selection trial.
+
+**The implementation misses an essential intervention.** E-0176 changes the packed KV label to U16, while its chunked prefill independently defaults to three bits. The launcher supplies no override. Earlier ZebraLogic prompts spanned seven to nine pieces, so this matters (`experiments/E-0169/results/probes/path.md`). The queued preflight counts rows and prints performance without enforcing the registered precision identity or budget checks (`experiments/E-0176/code/chain176.sh`, `results/lock/LOCK176.json`).
+
+There is also a statistical trap. The reference-capped stratum is defined using A0 seed one, then both seeds contribute to its estimated effects. Even identical policies would give A0 an artificially elevated cap rate there under independent sampling (`experiments/E-0176/code/analyze176.py:53–65`). Preserve the overall factorial estimates and cross-fit the length analysis.
+
+I would repair these checks before scoring, then use S3 to distinguish recoverable cache damage from earlier trajectory changes. Even a successful restore establishes a causal fact. The requested model still needs prospective ordering and equal-byte selection wins (`process/plans/1220-0838-G_80/plan.md`, S3–S4).
+
+## New idea
+
+Test whether **correct rescues repeat on the same prompts across seeds**. The large difference between completion and correctness gains in E-0170 suggests that an average rescue may conceal unstable changes in sampled reasoning. For each item and seed, assign +1 for capped-to-correct, −1 for the reverse, zero otherwise. Compare the mean cross-seed product with the product after shuffling seed-two items within task and difficulty. A reproducible excess would support seeking a prompt-conditioned mechanism. No excess would weaken that direction. This uses existing outcomes solely for diagnosis.
+
+```review
+findings:
+  - {claim: "E-0176's BF16 KV arms retain K3 chunked prefill under the supplied launcher.", evidence: "experiments/E-0176/code/chunk169.py:10,53–57 defaults E169_KVW to 3; serve176.sh:7 sets only chunk size; run176.py:31 changes the packed label.", consequence: "The factorial cannot establish full KV restoration from prefill or a clean A0 reference.", fix: "Set prefill width explicitly per arm, verify long-prompt BF16 parity and enforce the registered preflight gates before releasing the queue.", now: true}
+  - {claim: "Reference-length strata reuse the seed that selected them.", evidence: "experiments/E-0176/code/analyze176.py:53–65; one of two A0 observations in the capped bin is capped by construction.", consequence: "Length-specific restore effects can reflect selection even under a null intervention.", fix: "Define bins with one reference seed and estimate with the other, then swap and cluster by item.", now: false}
+  - {claim: "The width trial has limited resolution for its own forecast.", evidence: "process/ideas/1220-0719-G_80-S1/trial.md:12,38; forecast +4/+3 pp versus simultaneous half-widths 4.22/3.53 pp or larger.", consequence: "A failed superiority test can retire a useful model without excluding its predicted gain.", fix: "Keep the adoption gate and distinguish excluded forecast from unresolved superiority in the retirement decision.", now: false}
+idea: {text: "Measure cross-seed reproducibility of signed correct rescues to distinguish stable prompt susceptibility from sampling-dependent rescue.", test: "Compare paired rescue products against within-difficulty shuffled seed-two products on E-0170 rows. Reject stable susceptibility if the excess has no positive paired lower bound.", cost: "Existing two-seed rows, CPU analysis, zero GPU-hours."}
+```

@@ -1,0 +1,51 @@
+START 1797727474 n100 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+== selftest 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/selftest.log: No such file or directory
+rc 1 selftest
+tail: cannot open 'out/selftest.log' for reading: No such file or directory
+== phase 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/phase.log: No such file or directory
+rc 1 phase
+tail: cannot open 'out/phase.log' for reading: No such file or directory
+== kt_dm3 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/kt_dm3.log: No such file or directory
+rc 1 kt_dm3
+tail: cannot open 'out/kt_dm3.log' for reading: No such file or directory
+== kt_dm4 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/kt_dm4.log: No such file or directory
+rc 1 kt_dm4
+tail: cannot open 'out/kt_dm4.log' for reading: No such file or directory
+== kt_dm1 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/kt_dm1.log: No such file or directory
+rc 1 kt_dm1
+tail: cannot open 'out/kt_dm1.log' for reading: No such file or directory
+== t_dm0 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/t_dm0.log: No such file or directory
+rc 1 t_dm0
+tail: cannot open 'out/t_dm0.log' for reading: No such file or directory
+== t_dm3 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/t_dm3.log: No such file or directory
+rc 1 t_dm3
+tail: cannot open 'out/t_dm3.log' for reading: No such file or directory
+== t_dm4 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/t_dm4.log: No such file or directory
+rc 1 t_dm4
+tail: cannot open 'out/t_dm4.log' for reading: No such file or directory
+== ledger_hx_dm0 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/ledger_hx_dm0.log: No such file or directory
+rc 1 ledger_hx_dm0
+tail: cannot open 'out/ledger_hx_dm0.log' for reading: No such file or directory
+== ledger_hx_dm1 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/ledger_hx_dm1.log: No such file or directory
+rc 1 ledger_hx_dm1
+tail: cannot open 'out/ledger_hx_dm1.log' for reading: No such file or directory
+== ledger_hx_dm3 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/ledger_hx_dm3.log: No such file or directory
+rc 1 ledger_hx_dm3
+tail: cannot open 'out/ledger_hx_dm3.log' for reading: No such file or directory
+== ledger_hx_dm4 00:44:35
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/ledger_hx_dm4.log: No such file or directory
+rc 1 ledger_hx_dm4
+tail: cannot open 'out/ledger_hx_dm4.log' for reading: No such file or directory
+preflight rc 0
