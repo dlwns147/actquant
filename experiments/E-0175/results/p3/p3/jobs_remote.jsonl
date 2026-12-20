@@ -1,0 +1,24 @@
+{"run_id": "E-0170-weyl_math_s162001_b0", "event": "started", "t": 1797729334, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weyl_math_s162001_b0", "event": "end", "status": "done", "rc": 0, "start": 1797729334, "end": 1797730626, "gpu": 0}
+{"run_id": "E-0170-sr_math_s162001_b0", "event": "started", "t": 1797730687, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-sr_math_s162001_b0", "event": "end", "status": "done", "rc": 0, "start": 1797730687, "end": 1797731989, "gpu": 0}
+{"run_id": "E-0170-weyl_math_s162001_b1", "event": "started", "t": 1797732049, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weyl_math_s162001_b1", "event": "end", "status": "done", "rc": 0, "start": 1797732049, "end": 1797733347, "gpu": 0}
+{"run_id": "E-0170-sr_math_s162001_b1", "event": "started", "t": 1797733408, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-sr_math_s162001_b1", "event": "end", "status": "done", "rc": 0, "start": 1797733408, "end": 1797734729, "gpu": 0}
+{"run_id": "E-0170-weyl_zebra_s162001", "event": "started", "t": 1797734789, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weyl_zebra_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797734789, "end": 1797736302, "gpu": 0}
+{"run_id": "E-0170-sr_zebra_s162001", "event": "started", "t": 1797736362, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-sr_zebra_s162001", "event": "end", "status": "done", "rc": 0, "start": 1797736362, "end": 1797737942, "gpu": 0}
+{"run_id": "E-0170-weyl_math_s162002_b0", "event": "started", "t": 1797738003, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weyl_math_s162002_b0", "event": "end", "status": "done", "rc": 0, "start": 1797738003, "end": 1797739284, "gpu": 0}
+{"run_id": "E-0170-sr_math_s162002_b0", "event": "started", "t": 1797739344, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-sr_math_s162002_b0", "event": "end", "status": "done", "rc": 0, "start": 1797739344, "end": 1797740651, "gpu": 0}
+{"run_id": "E-0170-weyl_math_s162002_b1", "event": "started", "t": 1797740711, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weyl_math_s162002_b1", "event": "end", "status": "done", "rc": 0, "start": 1797740711, "end": 1797742005, "gpu": 0}
+{"run_id": "E-0170-sr_math_s162002_b1", "event": "started", "t": 1797742066, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-sr_math_s162002_b1", "event": "end", "status": "done", "rc": 0, "start": 1797742066, "end": 1797743351, "gpu": 0}
+{"run_id": "E-0170-weyl_zebra_s162002", "event": "started", "t": 1797743411, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-weyl_zebra_s162002", "event": "end", "status": "done", "rc": 0, "start": 1797743411, "end": 1797744954, "gpu": 0}
+{"run_id": "E-0170-sr_zebra_s162002", "event": "started", "t": 1797745014, "gpu": 0, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0170-sr_zebra_s162002", "event": "end", "status": "done", "rc": 0, "start": 1797745014, "end": 1797746598, "gpu": 0}

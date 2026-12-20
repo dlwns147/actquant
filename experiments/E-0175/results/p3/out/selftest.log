@@ -1,0 +1,3 @@
+known answer weyl-quad: diff 50.0 (expected 50.0)
+true -6 weyl-quad: -6.83 [-10.42, -3.17] {'diff_pp': -6.83333333333333, 'ci95': [-10.416666666666668, -3.166666666666668], 'beats': False, 'at_least': False, 'below': True}
+SELFTEST OK
