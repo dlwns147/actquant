@@ -2,3 +2,5 @@
 {"run_id": "E-0174-p2-fork", "event": "submitted", "job_id": "1845421"}
 {"run_id": "E-0174-p2-fork", "event": "eta", "eta": "unknown (Slurm RTXPro6000 queue, state PENDING/Priority at 08:30; run itself ~0.5 GPU-h)", "why": "no start estimate from squeue --start"}
 {"run_id": "E-0174-p2-fork", "event": "eta", "eta": "2026-12-20T12:00"}
+{"run_id": "E-0174-p2-fork", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0174-p2-fork", "event": "end", "status": "done", "rc": 0, "start": 1797725705, "end": 1797725973}

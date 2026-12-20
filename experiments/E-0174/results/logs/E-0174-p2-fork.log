@@ -1,0 +1,15 @@
+START 1797725705 n100 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+16
+gen rc 0
+[e98t] 132s calls 4961 live 16 pool 0 tok 79392 rate 876 tok/s prefill 16 (1s) tiers {16: 4961} peak 11.2 GiB
+[e98t] 163s calls 6584 live 15 pool 0 tok 104125 rate 824 tok/s prefill 16 (1s) tiers {16: 6584} peak 11.2 GiB
+[run168-roll16] finished 192s 128230 tok 667 tok/s MF 16 B 16 peak 11.2 GiB
+fork rc 1
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0174/code/fork174.py", line 34, in <module>
+    rec = list(eng.rec); method = eng.method; base = method.base
+                                  ^^^^^^^^^^
+AttributeError: 'EngineI' object has no attribute 'method'
+P2-DONE
+EXIT 0 1797725973

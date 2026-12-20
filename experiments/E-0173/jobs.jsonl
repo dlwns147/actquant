@@ -22,3 +22,36 @@
 {"run_id": "E-0173-p2-qual", "event": "submitted", "job_id": "1845393"}
 {"run_id": "E-0173-p2-score", "launched": "2026-12-20T08:08:45+09:00", "where": "slurm", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-score.log", "cmd": "E170_SKIPFREE=1 bash /SSD/actquant_rloop/E-0173/code/queue_score170.sh 0 /SSD/actquant_rloop/E-0173/p3/queue/queue_score173.txt", "code_rev": "2982a69573b17b19", "status": "running", "host": "gsai-login-2", "eta": "2026-12-22T08:08:45+09:00"}
 {"run_id": "E-0173-p2-score", "event": "submitted", "job_id": "1845394"}
+{"run_id": "E-0173-p2-replay-zebra-w1", "launched": "2026-12-20T08:52:12+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-replay-zebra-w1.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-replay-zebra-w1", "event": "submitted", "job_id": "1845607"}
+{"run_id": "E-0173-p2-replay-zebra-w2", "launched": "2026-12-20T08:52:12+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-replay-zebra-w2.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-replay-zebra-w2", "event": "submitted", "job_id": "1845608"}
+{"run_id": "E-0173-p2-replay-zebra-w3", "launched": "2026-12-20T08:52:12+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-replay-zebra-w3.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-replay-zebra-w3", "event": "submitted", "job_id": "1845609"}
+{"run_id": "E-0173-p2-replay-zebra", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-replay-zebra", "event": "end", "status": "done", "rc": 0, "start": 1797724332, "end": 1797724376}
+{"run_id": "E-0173-p2-replay-dsr-w1", "launched": "2026-12-20T08:52:56+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-replay-dsr-w1.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-replay-dsr-w1", "event": "submitted", "job_id": "1845612"}
+{"run_id": "E-0173-p2-replay-dsr-w2", "launched": "2026-12-20T08:52:56+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-replay-dsr-w2.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-replay-dsr-w2", "event": "submitted", "job_id": "1845613"}
+{"run_id": "E-0173-p2-replay-dsr-w3", "launched": "2026-12-20T08:52:56+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-replay-dsr-w3.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-replay-dsr-w3", "event": "submitted", "job_id": "1845614"}
+{"run_id": "E-0173-p2-replay-dsr", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-replay-dsr", "event": "end", "status": "done", "rc": 0, "start": 1797724376, "end": 1797724410}
+{"run_id": "E-0173-p2-qual-w1", "launched": "2026-12-20T08:53:31+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-qual-w1.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-qual-w1", "event": "submitted", "job_id": "1845619"}
+{"run_id": "E-0173-p2-qual-w2", "launched": "2026-12-20T08:53:31+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-qual-w2.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-qual-w2", "event": "submitted", "job_id": "1845620"}
+{"run_id": "E-0173-p2-qual-w3", "launched": "2026-12-20T08:53:31+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-qual-w3.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-qual-w3", "event": "submitted", "job_id": "1845621"}
+{"run_id": "E-0173-p2-qual", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-qual", "event": "end", "status": "done", "rc": 0, "start": 1797724411, "end": 1797725703}
+{"run_id": "E-0173-p2-score-w1", "launched": "2026-12-20T09:15:03+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-score-w1.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-score-w1", "event": "submitted", "job_id": "1845704"}
+{"run_id": "E-0173-p2-score-w2", "launched": "2026-12-20T09:15:03+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-score-w2.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-score-w2", "event": "submitted", "job_id": "1845705"}
+{"run_id": "E-0173-p2-score-w3", "launched": "2026-12-20T09:15:03+09:00", "where": "slurm", "gpus": 1, "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0173/results/logs/E-0173-p2-score-w3.log", "status": "running", "eta": ""}
+{"run_id": "E-0173-p2-score-w3", "event": "submitted", "job_id": "1845706"}
+{"run_id": "E-0173-p2-score", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-score", "event": "end", "status": "done", "rc": 0, "start": 1797725703, "end": 1797725705}
+{"run_id": "E-0173-p2-replay-zebra-w1", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}

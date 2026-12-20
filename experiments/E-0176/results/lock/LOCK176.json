@@ -1,0 +1,67 @@
+{
+ "experiment": "E-0176 p1",
+ "plan_step": "1220-0838-G_80 S2",
+ "frozen_at": "2026-12-20T00:07:22",
+ "panel": {
+  "math": {
+   "n": 360,
+   "sha256": "5cc4e6df7cf77393fb8555c8656afa278dd962a2d1abe538d67c2b5e5ebd509f"
+  },
+  "zebra": {
+   "n": 183,
+   "sha256": "3b1f083ff4824c39201266ef9a44037e941d814512a7e2b8428b1669c2273e60"
+  },
+  "freshness": "afe0e7837cee4f7b78a5cf23ec1b176c460df51d56ba6a748977db58036a81aa",
+  "sampling": "MATH: E-0120 pool, per level seeded shuffle (Random(176)), first k fresh by id/text audit, k = 20/50/80/100/110 for Level 1..5; ZebraLogic: generator seed 176003 (mix176.json), strata = grid, rank by Random(177). No model output of any arm was read."
+ },
+ "shrink_rule": "if the preflight projects > 32 GPU-h: keep per stratum the first ceil(f * n_stratum) items by rank (f in (0,1]); seeds (162001, 162002) and the 16,384-token cap are never reduced below that",
+ "arms": {
+  "a1": {
+   "row": "K3P",
+   "plan": "DB7",
+   "kv": "K3 g128",
+   "state": "DB7 nearest PW-S8"
+  },
+  "a2": {
+   "row": "K3P",
+   "plan": "F32",
+   "kv": "K3 g128",
+   "state": "fp32 (all heads 32 bits, DB7 metadata)"
+  },
+  "a3": {
+   "row": "B16P",
+   "plan": "DB7",
+   "kv": "bf16",
+   "state": "DB7 nearest PW-S8"
+  },
+  "a4": {
+   "row": "B16P",
+   "plan": "F32",
+   "kv": "bf16",
+   "state": "fp32 = A0"
+  }
+ },
+ "plans": {
+  "DB7": "4a5692fb71689d8a24343a73d4c53096a42dfbddc94244feefdc58d9f1563a64",
+  "F32": "8ac6026e68b55b218b8e7c1016e2e823f50cfb34d1cd6cf6c8ebd46b713733ee"
+ },
+ "seeds": [
+  162001,
+  162002
+ ],
+ "cap": 16384,
+ "path": "128-token chunk path (E126_BP=0 E169_CHUNK=128), reference-codec env of env168e.sh, sampler prod, thinking on",
+ "code": {
+  "run176.py": "fa9d13421136ecb4ad0c7f6ed9c011d44a839bd52d5bf0c22f91772813b2d8fc",
+  "serve176.sh": "58bfae8911ad1bb68291c0b0f8e02867cbb26ce16f665607cda374f55a470ab7",
+  "queue176.sh": "6d0ded01669cc13435ea78a44fb46b02ca1a7ca637b3e1229e103611ebcd5543",
+  "score176.py": "20dd91db18fa200c91b5bb5f0c590191e15b3fe3eaff4ed913fee99778ef3a2e",
+  "analyze176.py": "7672dbe28a63e363e4815f5e008dfbff833df2e4a6d2aeffaebe8a839283d0de",
+  "chunk169.py": "e6032d1e0fe91995fb692f7ecd9790fbbe6652e2c17503f15b2b240ebcf98558",
+  "mkpanel176.py": "99bc2cf8641962c7ff5677f94af2b39aa8e547c5cb4c1b959c75712c7e6851ee",
+  "chain176.sh": "cb5b2514f51db6d062933c43c8b159696fa14efaaae2aabcc183c47923e3c760"
+ },
+ "analysis": "analyze176.py as hashed above: item-clustered bootstrap B=4000 rng 176, sup-t simultaneous 95% band over {6 contrasts x cap rate, accuracy} per (task, stratum); strata all + reference-length bins of arm a4 seed s1; transition tables; open vs post-thinking caps; repetition onset (first repeated 64-gram)",
+ "prediction": "state@K3 cap-rate effect > half of the joint cap-rate gap (A0 - DB7/K3); KV@DB7 effect not resolved. The plan registers no forecast.",
+ "stop_rules": "identity check fails; projected cost > 32 GPU-h after the preflight (then shrink the panel by the rule above, never the cap)"
+}

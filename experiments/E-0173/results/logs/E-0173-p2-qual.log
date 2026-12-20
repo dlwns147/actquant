@@ -1,0 +1,60 @@
+sbatch: [36m[GSAI 안내][0m --time 이 지정되지 않아 파티션 기본값(최대 3일)으로 설정됩니다. 예상 시간을 지정하면 스케줄링에 유리합니다.
+sbatch: [36m[GSAI 안내][0m --time 이 지정되지 않아 파티션 기본값(최대 3일)으로 설정됩니다. 예상 시간을 지정하면 스케줄링에 유리합니다.
+sbatch: [36m[GSAI 안내][0m --time 이 지정되지 않아 파티션 기본값(최대 3일)으로 설정됩니다. 예상 시간을 지정하면 스케줄링에 유리합니다.
+START 1797724411 n100 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+== selftest 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/selftest.log: No such file or directory
+rc 1 selftest
+tail: cannot open 'out/selftest.log' for reading: No such file or directory
+== phase 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/phase.log: No such file or directory
+rc 1 phase
+tail: cannot open 'out/phase.log' for reading: No such file or directory
+== kt_dm3 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/kt_dm3.log: No such file or directory
+rc 1 kt_dm3
+tail: cannot open 'out/kt_dm3.log' for reading: No such file or directory
+== kt_dm4 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/kt_dm4.log: No such file or directory
+rc 1 kt_dm4
+tail: cannot open 'out/kt_dm4.log' for reading: No such file or directory
+== kt_dm1 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/kt_dm1.log: No such file or directory
+rc 1 kt_dm1
+tail: cannot open 'out/kt_dm1.log' for reading: No such file or directory
+== t_dm0 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/t_dm0.log: No such file or directory
+rc 1 t_dm0
+tail: cannot open 'out/t_dm0.log' for reading: No such file or directory
+== t_dm3 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/t_dm3.log: No such file or directory
+rc 1 t_dm3
+tail: cannot open 'out/t_dm3.log' for reading: No such file or directory
+== t_dm4 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/t_dm4.log: No such file or directory
+rc 1 t_dm4
+tail: cannot open 'out/t_dm4.log' for reading: No such file or directory
+== ledger_hx_dm0 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/ledger_hx_dm0.log: No such file or directory
+rc 1 ledger_hx_dm0
+tail: cannot open 'out/ledger_hx_dm0.log' for reading: No such file or directory
+== ledger_hx_dm1 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/ledger_hx_dm1.log: No such file or directory
+rc 1 ledger_hx_dm1
+tail: cannot open 'out/ledger_hx_dm1.log' for reading: No such file or directory
+== ledger_hx_dm3 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/ledger_hx_dm3.log: No such file or directory
+rc 1 ledger_hx_dm3
+tail: cannot open 'out/ledger_hx_dm3.log' for reading: No such file or directory
+== ledger_hx_dm4 23:53:31
+/SSD/actquant_rloop/E-0173/code/stages/qual.sh: line 5: out/ledger_hx_dm4.log: No such file or directory
+rc 1 ledger_hx_dm4
+tail: cannot open 'out/ledger_hx_dm4.log' for reading: No such file or directory
+preflight rc 0
+tp nearest rc 0
+tp quad rc 0
+tp srq rc 0
+tp b2 rc 0
+QUAL-DONE
+EXIT 0 1797725703

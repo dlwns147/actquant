@@ -1,0 +1,51 @@
+{
+ "n_math": 360,
+ "n_zebra": 183,
+ "math_by_level": {
+  "Level 1": 20,
+  "Level 2": 50,
+  "Level 3": 80,
+  "Level 4": 100,
+  "Level 5": 110
+ },
+ "zebra_by_grid": {
+  "2*3": 10,
+  "2*4": 10,
+  "2*5": 10,
+  "2*6": 10,
+  "3*3": 12,
+  "3*4": 12,
+  "3*5": 7,
+  "3*6": 8,
+  "4*2": 10,
+  "4*3": 12,
+  "5*2": 10,
+  "5*3": 10,
+  "5*5": 6,
+  "5*6": 10,
+  "6*2": 8,
+  "6*3": 8,
+  "6*4": 10,
+  "6*5": 10,
+  "6*6": 10
+ },
+ "zebra_by_class": {
+  "z_small(<=8)": 30,
+  "z_mid(9-15)": 91,
+  "z_large(>=16)": 62
+ },
+ "prior_ids": 8658,
+ "prior_texts": 5422,
+ "dropped_while_sampling": {
+  "id_used": 455
+ },
+ "id_overlap": 0,
+ "text_overlap": 0,
+ "zebra_puzzle_in_public": 0,
+ "zebra_puzzle_in_E0169_E0172": 0,
+ "all_fresh": true,
+ "sha256": {
+  "panel_math176.json": "5cc4e6df7cf77393fb8555c8656afa278dd962a2d1abe538d67c2b5e5ebd509f",
+  "panel_zebra176.json": "3b1f083ff4824c39201266ef9a44037e941d814512a7e2b8428b1669c2273e60"
+ }
+}
