@@ -1,0 +1,63 @@
+{
+ "experiment": "E-0177 p1",
+ "plan_step": "1220-1342-G_80 S2",
+ "frozen_at": "2026-12-20T05:36:14",
+ "items": {
+  "math": {
+   "n": 441,
+   "sha256": "334d3d0452d03173cfbe2e559f2bacf98b77fff59a5d8e16a9585b51400e87da",
+   "source": "E-0172 MATH_MANIFEST172"
+  },
+  "zebra": {
+   "n": 546,
+   "sha256": "da7abc4c887336a548bb685de7c1c710af79835e3be5a35baab6a5a2a66edece",
+   "source": "E-0172 ZEBRA_MANIFEST172"
+  }
+ },
+ "seeds": [
+  172001,
+  172002
+ ],
+ "cap": 16384,
+ "kv": "K3 g128",
+ "sampler": "prod, thinking on",
+ "arms": {
+  "g7n": "GGA+PW rule at 7 MB native (plan G7 = E-0168 plan_G7), nearest, E-0173 engine DM0",
+  "d7n": "Eq. 8 DP DB7 nearest (DM0)",
+  "d7q": "Eq. 8 DP DB7 quad (DM1)",
+  "st91": "STEP+PW native at 9,108,064 B (plan_STEP579, repository codec path of E-0164), nearest DM0",
+  "d91n": "Eq. 8 DP 9,108,064 B nearest",
+  "d91q": "same, quad",
+  "pc109": "PACE-4/8 native, fp32 scales, INT8 buffer, 10,911,744 B (E-0160 run131r path: vLLM, prompt cut 256, rounding every 8 tokens; seed = S + idx)",
+  "d109n": "Eq. 8 DP 10,911,584 B nearest (DM0)",
+  "d109q": "same, quad (DM1)"
+ },
+ "plans": {
+  "G7": "ec138cc540de93c081483dc0433a00179645380efc23a0d59a85eddab9fffe02",
+  "DB7": "4a5692fb71689d8a24343a73d4c53096a42dfbddc94244feefdc58d9f1563a64",
+  "plan_STEP579": "1f8028f773f2333f88211ceb03281ec5a6d5b922d7d03fdb5ece7d30920f8206",
+  "plan_DP579": "54766c4336bd91cb8a11d78c7b1b5e3002291d120672c3ca043adf8b4fe0f224",
+  "plan_DP1091": "c833362aea07d97516ee18c35bc5cba346335c6844039cf12ef18f5d999aac00"
+ },
+ "ledger_bytes": {
+  "G7/DB7 engine": 6998272,
+  "STEP579 / DP579": 9108064,
+  "DP1091": 10911584,
+  "PACE fp32": 10911744
+ },
+ "ledger_tolerance_B": 1024,
+ "engine_note": "all arms except pc109 run in the E-0173 (E-0170) engine; pc109 runs in the E-0160 vLLM path: the native PACE codec exists only there. Cross-engine contrast pc109 vs d109n/d109q is labelled as such; a same-engine PACE-vs-DP row (d109n on run131) is not in this lock.",
+ "code": {
+  "serve177.sh": "2049902db8f29763508f78ba89d11644b1425f03a8eca7f1e0ef4040eb1ee292",
+  "pace177.sh": "7d6fb4dabd36d2254d9bf2d997ae2199293ae2f54043291937af14efda893129",
+  "queue177.sh": "7157434f4818df40a3d1c23b013adcf12756b606d0d859ed6532402826051b7c",
+  "mkqueue177.py": "cb97f8c5b23b9a9f261fb593798f67b12169ca9a8a83e266567329309b78dc21",
+  "mkdp1091.py": "5a0e3825d375983537fa04d00722ecfee6c66ba46c881053cce4bfa590229f9e",
+  "score177.py": "b42c5040b82c14234ec456eaf0582e4691a2516d12592da8d1cdc5a7bb847ff8",
+  "analyze177.py": "7bdcdc7e8631a935b708ee88abf8b34768de5f9ff10e2129a53df6f9722fb232",
+  "ledgers177.sh": "022d4ca381f440230ce6910b402c02d0d46ad987348cd778abde38416cee05cd"
+ },
+ "analysis": "analyze177.py as hashed: paired item-clustered bootstrap B=4000 rng 177, sup-t simultaneous 95% over {9 contrasts x accuracy, cap rate, finished accuracy} per (task, stratum); strata all, MATH manifest bin, Zebra grid; contrasts per cap DPn-native, DPq-native, DPq-DPn",
+ "prediction": "Eq. 8 DP above each native published model by 7-20 MATH points at its cap (E-0156, E-0168); rival: native paths close the gap",
+ "stop_rules": "a native ledger differs from E-0160 p1 by more than 1 KB; a native path fails reference parity on the preflight item; no amendment after the first main row"
+}

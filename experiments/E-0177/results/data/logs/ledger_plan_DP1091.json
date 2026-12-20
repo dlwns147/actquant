@@ -1,0 +1,17 @@
+{
+ "bytes_per_seq_engine_fn": 10911488,
+ "dm": 0,
+ "MF": 128,
+ "bytes_per_row_total": 10911488.0,
+ "by_array_per_row": {
+  "codes": 7436288.0,
+  "aux": 1853184.0,
+  "qp": 786432.0,
+  "qps": 24576.0,
+  "qv": 786432.0,
+  "qvs": 24576.0
+ },
+ "counter_bytes_per_row": 0,
+ "layers": 24,
+ "expected": 6997856
+}

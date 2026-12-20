@@ -1,0 +1,36 @@
+{"run_id": "E-0177-pf_g7n_math", "event": "started", "t": 1797743038, "gpu": 7}
+{"run_id": "E-0177-pf_g7n_zebra", "event": "started", "t": 1797743039, "gpu": 6}
+{"run_id": "E-0177-pf_d7n_math", "event": "started", "t": 1797743043, "gpu": 3}
+{"run_id": "E-0177-pf_d7n_zebra", "event": "started", "t": 1797743045, "gpu": 5}
+{"run_id": "E-0177-pf_d7q_math", "event": "started", "t": 1797743054, "gpu": 4}
+{"run_id": "E-0177-pf_d7q_zebra", "event": "started", "t": 1797743056, "gpu": 2}
+{"run_id": "E-0177-pf_d7q_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797743056, "end": 1797743301, "gpu": 2}
+{"run_id": "E-0177-pf_d7n_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797743045, "end": 1797743330, "gpu": 5}
+{"run_id": "E-0177-pf_g7n_math", "event": "end", "status": "done", "rc": 0, "start": 1797743038, "end": 1797743377, "gpu": 7}
+{"run_id": "E-0177-pf_g7n_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797743039, "end": 1797743379, "gpu": 6}
+{"run_id": "E-0177-pf_st91_math", "event": "started", "t": 1797743394, "gpu": 2}
+{"run_id": "E-0177-pf_st91_zebra", "event": "started", "t": 1797743428, "gpu": 5}
+{"run_id": "E-0177-pf_d7n_math", "event": "end", "status": "done", "rc": 0, "start": 1797743043, "end": 1797743434, "gpu": 3}
+{"run_id": "E-0177-pf_d91n_math", "event": "started", "t": 1797743467, "gpu": 6}
+{"run_id": "E-0177-pf_d91n_zebra", "event": "started", "t": 1797743474, "gpu": 7}
+{"run_id": "E-0177-pf_d7q_math", "event": "end", "status": "done", "rc": 0, "start": 1797743054, "end": 1797743492, "gpu": 4}
+{"run_id": "E-0177-pf_d91q_math", "event": "started", "t": 1797743514, "gpu": 3}
+{"run_id": "E-0177-pf_st91_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797743428, "end": 1797743547, "gpu": 5}
+{"run_id": "E-0177-pf_d91q_zebra", "event": "started", "t": 1797743579, "gpu": 4}
+{"run_id": "E-0177-pf_d91n_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797743474, "end": 1797743611, "gpu": 7}
+{"run_id": "E-0177-pf_pc109_math", "event": "started", "t": 1797743624, "gpu": 5}
+{"run_id": "E-0177-pf_pc109_zebra", "event": "started", "t": 1797743709, "gpu": 7}
+{"run_id": "E-0177-pf_d91n_math", "event": "end", "status": "done", "rc": 0, "start": 1797743467, "end": 1797743774, "gpu": 6}
+{"run_id": "E-0177-pf_st91_math", "event": "end", "status": "done", "rc": 0, "start": 1797743394, "end": 1797743798, "gpu": 2}
+{"run_id": "E-0177-pf_d91q_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797743579, "end": 1797743801, "gpu": 4}
+{"run_id": "E-0177-pf_pc109_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797743709, "end": 1797743806, "gpu": 7}
+{"run_id": "E-0177-pf_d109n_math", "event": "started", "t": 1797743863, "gpu": 2}
+{"run_id": "E-0177-pf_d109n_zebra", "event": "started", "t": 1797743864, "gpu": 6}
+{"run_id": "E-0177-pf_d109q_math", "event": "started", "t": 1797743881, "gpu": 4}
+{"run_id": "E-0177-pf_d109q_zebra", "event": "started", "t": 1797743905, "gpu": 7}
+{"run_id": "E-0177-pf_pc109_math", "event": "end", "status": "done", "rc": 0, "start": 1797743624, "end": 1797743935, "gpu": 5}
+{"run_id": "E-0177-pf_d109n_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797743864, "end": 1797743995, "gpu": 6}
+{"run_id": "E-0177-pf_d91q_math", "event": "end", "status": "done", "rc": 0, "start": 1797743514, "end": 1797743998, "gpu": 3}
+{"run_id": "E-0177-pf_d109q_zebra", "event": "end", "status": "done", "rc": 0, "start": 1797743905, "end": 1797744104, "gpu": 7}
+{"run_id": "E-0177-pf_d109n_math", "event": "end", "status": "done", "rc": 0, "start": 1797743863, "end": 1797744214, "gpu": 2}
+{"run_id": "E-0177-pf_d109q_math", "event": "end", "status": "done", "rc": 0, "start": 1797743881, "end": 1797744233, "gpu": 4}
