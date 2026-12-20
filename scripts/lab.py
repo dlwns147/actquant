@@ -35,6 +35,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import socket
 import subprocess
 import sys
@@ -169,13 +170,36 @@ def runs(d: Path) -> dict:
     return last
 
 
+def hours_used(x: dict) -> float | None:
+    """Measured hours of an ended run: its log's START..EXIT, or the Slurm job's elapsed time when longer (a submit
+    that does not wait ends at once); None while it runs (12-21: every ended or failed run counted its whole reservation)."""
+    f = Path(x.get("log", ""))
+    t = f.read_text(errors="replace") if f.is_file() else ""
+    a, b = re.search(r"^START (\d+)", t, re.M), re.findall(r"^EXIT -?\d+ (\d+)", t, re.M)
+    if not (a and b):
+        return None
+    h = max(0, int(b[-1]) - int(a.group(1))) / 3600
+    if x.get("job_id") and shutil.which("sacct"):
+        try:
+            r = subprocess.run(["sacct", "-n", "-X", "-P", "-o", "ElapsedRaw,State", "-j", str(x["job_id"])],
+                               capture_output=True, text=True, timeout=10).stdout.split()
+            el = [int(v.split("|")[0]) for v in r if v.split("|")[0].isdigit()]
+            if el and not any(v.split("|")[-1].startswith(("RUNNING", "PENDING")) for v in r):
+                h = max(h, max(el) / 3600)
+            elif el:
+                return None
+        except (OSError, subprocess.SubprocessError, ValueError):
+            pass
+    return h
+
+
 def used(d: Path) -> float:
-    """GPU-h reserved by every run of the investigation (an ended run counts its measured hours when known)."""
+    """GPU-h of every run of the investigation: an ended run its measured hours, a running one its reservation."""
     s = 0.0
     for x in runs(d).values():
         g = float(x.get("gpus") or 0)
-        h = x.get("hours_used")
-        s += g * float(h if h is not None else x.get("hours") or 0)
+        h = hours_used(x)
+        s += g * (h if h is not None else float(x.get("hours") or 0))
     return s
 
 
@@ -201,7 +225,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
     if gpus and unreviewed(d):
         return die(unreviewed(d))
     if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:
-        return die(f"{e}: {used(d):g} GPU-h reserved of {budget_of(d):g}; this run adds {gpus * hours:g}. Raise it with "
+        return die(f"{e}: {round(used(d), 2):g} GPU-h reserved of {budget_of(d):g}; this run adds {gpus * hours:g}. Raise it with "
                    f"`lab.py budget {e} <GPU-h>` (one notebook line says why) or shorten the run")
     k = 1 + max([int(m.group(1)) for r in runs(d) if (m := re.search(r"-r(\d+)$", r))] or [0])
     rid, to = f"{e}-r{k}", d / "runs" / f"r{k}"
@@ -342,7 +366,7 @@ def status(resume: bool = False) -> int:
         cs = [f"{c.name} {verdict(c)}" for c in sorted((d / "checks").glob("c*"))] if (d / "checks").is_dir() else []
         cs += [f"{v.name} {'answered' if (v / 'answered.md').is_file() else 'to answer' if (v / 'review.md').is_file() else 'running'}"
                for v in sorted((d / "reviews").glob("v*"))] if (d / "reviews").is_dir() else []
-        print(f"{d.name}: {q.group(1)[:140] if q else '?'}\n  GPU-h {used(d):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
+        print(f"{d.name}: {q.group(1)[:140] if q else '?'}\n  GPU-h {round(used(d), 2):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
               f"runs {len(rs)} ({len(live)} open: {' '.join(live) or '-'}); results {len(jsonl(d / 'results.jsonl'))}; "
               f"checks / reviews: {'; '.join(cs) or '-'}")
         if resume:                                     # after a compaction: where the researcher stood, from the notebook itself

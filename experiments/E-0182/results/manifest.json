@@ -1,0 +1,219 @@
+{
+ "purpose": "E-0182 step 1 cost inputs: NON-benchmark only (DeepScaleR-Preview derived calib76, deduped vs MATH train+test, MATH-500, AIME24/25)",
+ "step1_capture": {
+  "file": "/SSD/actquant_rloop/E-0169/p1/cap_c24.pt",
+  "sha256": "7b67f43b36f076fcff79515146ae14d449d2339b5e5623c82941275b0d166b08",
+  "items_file": "/SSD/actquant_rloop/E-0132/items/cal76.json",
+  "items_file_sha256": "17c4982f7d5592063aa09f72d751397a6f1d42c9dfc3d3c0df83c986ee847511",
+  "rows": [
+   {
+    "row": 0,
+    "idx": 900000,
+    "id": "cal76|32358",
+    "dataset": "calib76",
+    "source": "DeepScaleR-Preview (AIME<=2023/AMC/Omni-MATH/STILL), deduped vs MATH train+test, MATH-500, AIME24/25, all E-0132 items",
+    "user_sha256": "697d834751267aef32222e35c3ef2d999b72a1bf17e26040c32ae3600b9facbb",
+    "decode_steps": 2099
+   },
+   {
+    "row": 1,
+    "idx": 900001,
+    "id": "cal76|21332",
+    "dataset": "calib76",
+    "source": "DeepScaleR-Preview (AIME<=2023/AMC/Omni-MATH/STILL), deduped vs MATH train+test, MATH-500, AIME24/25, all E-0132 items",
+    "user_sha256": "2264ba2e62c9f856981f2cb256fbfed4d3f0da77a601e4ed10229c2a2088899c",
+    "decode_steps": 2099
+   },
+   {
+    "row": 2,
+    "idx": 900002,
+    "id": "cal76|10945",
+    "dataset": "calib76",
+    "source": "DeepScaleR-Preview (AIME<=2023/AMC/Omni-MATH/STILL), deduped vs MATH train+test, MATH-500, AIME24/25, all E-0132 items",
+    "user_sha256": "578e8bee9e1d2960a8a2731547d4b607147a06249b71ab2dabb5da4405566c72",
+    "decode_steps": 2099
+   },
+   {
+    "row": 3,
+    "idx": 900003,
+    "id": "cal76|6464",
+    "dataset": "calib76",
+    "source": "DeepScaleR-Preview (AIME<=2023/AMC/Omni-MATH/STILL), deduped vs MATH train+test, MATH-500, AIME24/25, all E-0132 items",
+    "user_sha256": "65a10ac434fda7b075511f3a97d7c9809b791995b19306912f2828908ace9b20",
+    "decode_steps": 2099
+   }
+  ],
+  "capture_script": "/SSD/actquant_rloop/E-0169/p1/cap169.py (plain vLLM, W4 awqclipstd, fp32 state, 24 GDN layers; first 4 cal76 items)"
+ },
+ "existing_cost_tables": {
+  "split178": {
+   "file": "/SSD/actquant_rloop/E-0178/split178.json",
+   "sha256": "e4caeeba822d07a355f9a1cb1bb94689ac6862c77a0b5ca05386f0b28699f2f3",
+   "source": "E-0155/data/c24_traces.json (cal76, non-benchmark) minus the 12 E-0165 traces",
+   "traces": [
+    {
+     "k": 0,
+     "id": "cal76|20964#1",
+     "T": 4672,
+     "ids_sha256": "1099f697e75fc80c12fe6580d434172c1d15df6f99af188c079a3311fcea4f42",
+     "role": "cal"
+    },
+    {
+     "k": 1,
+     "id": "cal76|21802#1",
+     "T": 5936,
+     "ids_sha256": "2090fce00b33f5c681792756bd1fa7dd654b35cc51618954b1953c90b71ff247",
+     "role": "cal"
+    },
+    {
+     "k": 2,
+     "id": "cal76|10945#1",
+     "T": 12192,
+     "ids_sha256": "6fd0721f98a0d4d3288faf178975183ecddf8ece14ede7ac87686b5b4ce18849",
+     "role": "cal"
+    },
+    {
+     "k": 3,
+     "id": "cal76|9877#1",
+     "T": 16464,
+     "ids_sha256": "902f8eda1b4aa3945ce22f497663abb9905e1c75c219bb175b9936edd9fcb49b",
+     "role": "cal"
+    },
+    {
+     "k": 4,
+     "id": "cal76|14138#1",
+     "T": 16480,
+     "ids_sha256": "8efbe1151c30025d7250cd477a9cee044b12ab9a101eb3d40efa050fa744a406",
+     "role": "cal"
+    },
+    {
+     "k": 5,
+     "id": "cal76|7534#0",
+     "T": 16432,
+     "ids_sha256": "cc7d0c657cd22563cd0823a4b45be8a59a56fc85d9a3e3d37c56cd3bf449c25c",
+     "role": "cal"
+    },
+    {
+     "k": 6,
+     "id": "cal76|6464#1",
+     "T": 10912,
+     "ids_sha256": "97f3a8dfae0f3433eb28c11485d34b58f8574d7437bbbe1d15958b0f8cca8e82",
+     "role": "held"
+    },
+    {
+     "k": 7,
+     "id": "cal76|21502#1",
+     "T": 14112,
+     "ids_sha256": "15c3e0f0cb97a55bc368cb166b24ba9ffc16ebe90a0b42a6169780d89b390a3a",
+     "role": "held"
+    },
+    {
+     "k": 8,
+     "id": "cal76|18493#0",
+     "T": 7664,
+     "ids_sha256": "551957672a6c209c37cc160938e598b05b54dc43c671bbd1e7d7e5ef7384352a",
+     "role": "held"
+    },
+    {
+     "k": 9,
+     "id": "cal76|26033#1",
+     "T": 9360,
+     "ids_sha256": "84633075a6f0705ff235ebf2d1431a50aff71faa6ad4b47c8cdc746e573cbe6a",
+     "role": "held"
+    },
+    {
+     "k": 10,
+     "id": "cal76|32358#1",
+     "T": 7360,
+     "ids_sha256": "9363f09b1d6c1eeb0a9bbf949bd8a5c64635ccbb71a1bc64a8e17bb27ff89b5c",
+     "role": "held"
+    },
+    {
+     "k": 11,
+     "id": "cal76|12355#0",
+     "T": 9456,
+     "ids_sha256": "4d5df7cecb13b7347956a3e56b36dfe873b9ae9a5e82c270c0b3e9e52a6edd28",
+     "role": "held"
+    }
+   ],
+   "note": "captures t{k}_L{j}.pt were deleted; their derived tables are used as published: E-0179 cost2.npz / cost3.npz (traces 0-11 of this split; E-0178 rep outputs)"
+  },
+  "c24_traces": {
+   "file": "/SSD/actquant_rloop/E-0155/data/c24_traces.json",
+   "sha256": "9536c65bec56c72f0641e5737fd9fe1e430aca03d9844712fdbcd6fe98cc0901"
+  },
+  "cost2": {
+   "file": "/SSD/actquant_rloop/E-0179/agg2/cost2.npz",
+   "sha256": "5df544717b3f971662ebe35e788fc11c5e1ac6988be5d65ad588f1a4ec951c46"
+  },
+  "cost3": {
+   "file": "/SSD/actquant_rloop/E-0179/agg3/cost3.npz",
+   "sha256": "4646d471b8fe4a665b1fbb6c7436b6286ddb8bc673514a0bf57a1cbaebfb5438"
+  },
+  "raw_agg2": [
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t0.npz",
+    "sha256": "740bfd1fe0a09fea9339a41eee81e95408836958206c34a1c294c034a4acf460"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t1.npz",
+    "sha256": "cce325295cf2ca20c43b09f8184bd2f9e1e05055dc6d5864436110c4b7c2a32e"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t2.npz",
+    "sha256": "aaba0346589c19913cc49492ba69561da311ccccfa27bc152d8772c00cc05729"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t3.npz",
+    "sha256": "56146ef90fe9aa2adf2bd7acc6ac74fa8389dfb668632ffe1aabba61735991d5"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t4.npz",
+    "sha256": "c0b7878e2256ffd9ff8f07f6dd01b6e796971ab166f32b78956545a07920ca07"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t5.npz",
+    "sha256": "3380f0408e7029a07e4285e617d1377e33263fe8f24f878337865b6a95d5b2b0"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t6.npz",
+    "sha256": "21b25980d94c906513834ece38579b6fe2a6d40476c4200411b8a8c60d97721a"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t7.npz",
+    "sha256": "77cea38f9e63b3e7b08ca2c919a169db027752717e5d357d777d6e98219f32f5"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t8.npz",
+    "sha256": "b51a70f432fcff0336d45196b6381e5323630ad9b37333299965fc172d44347f"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t9.npz",
+    "sha256": "b56d84837720b1ce7990ca54e0cd130108b0286260cb5526f09fcdc33e77324b"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t10.npz",
+    "sha256": "59dafe177aeff1895d2ecd1de6017f4d48409240c0814349432632fde3bb2752"
+   },
+   {
+    "file": "/SSD/actquant_rloop/E-0179/agg2/raw_t11.npz",
+    "sha256": "cc868d9b835a08cb6e24841e1fc3d7211eb562c17761e598c7d0e8905be6c8a0"
+   }
+  ],
+  "eq8_published": {
+   "file": "/SSD/actquant_rloop/E-0128/p52/calib152.npz",
+   "sha256": "a87d20b3e41961ccdf4cc5c67605ff7f82e71fd8735f41371202a5d36510c125",
+   "note": "published Eq. 8 table: WikiText-2 calibration text (no benchmark item)"
+  }
+ },
+ "excluded": [
+  {
+   "file": "/SSD/actquant_rloop/E-0159/cap/cap_a.pt",
+   "reason": "ZebraLogic capture (benchmark): used by E-0180 p1all180.sh replay; NOT used here"
+  },
+  {
+   "file": "E-0180/poc/math200.json, zebra150.json; E-0172 MATH/zebra items",
+   "reason": "benchmark items: not used in cost or truth"
+  }
+ ]
+}

@@ -75,5 +75,5 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
 - Kit problem -> `python3 scripts/issue.py report`. Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
 <!-- project:kit -->
-- Kit: 891fc8f
+- Kit: 00ebb70
 <!-- /project:kit -->

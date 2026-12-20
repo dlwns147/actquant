@@ -69,6 +69,8 @@ CRON_MARK = "# rloop-wake"
 
 
 def cron(undo=False, quiet=False):
+    # `export`: a bare `PATH=x a && b` reaches only a, so the wake ran with cron's /usr/bin:/bin and every Codex
+    # call it started (the 12-21 03:45 research reviews) found no codex
     if not shutil.which("crontab"):
         if not quiet:
             print("no crontab on this machine: no cron wake (scripts/wake.py) here")
@@ -77,7 +79,7 @@ def cron(undo=False, quiet=False):
     old = [ln for ln in (r.stdout.splitlines() if r.returncode == 0 else []) if CRON_MARK not in ln]
     wake = Path(__file__).resolve().with_name("wake.py")
     log = Path.home() / ".cache" / "rloop" / "wake" / "cron.log"
-    new = old + ([] if undo else [f"*/15 * * * * PATH={os.environ.get('PATH', '/usr/bin:/bin')} mkdir -p {log.parent} && "
+    new = old + ([] if undo else [f"*/15 * * * * export PATH={os.environ.get('PATH', '/usr/bin:/bin')}; mkdir -p {log.parent} && "
                                   f"python3 {wake} tick >> {log} 2>&1 {CRON_MARK}"])
     subprocess.run(["crontab", "-"], input="".join(x + "\n" for x in new), text=True, check=False)
     if not quiet:

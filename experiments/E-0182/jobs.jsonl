@@ -1,0 +1,10 @@
+{"run_id": "E-0182-s1-smoke", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "rep182.py --layers 0 --T 512 --stride 64 --conv180 (exactness vs E-0180 ref_dsr.json: ratio 1.0 rtn/quad, 20s)", "at": "2026-12-21T04:23:39+09:00"}
+{"run_id": "E-0182-s1-smoke", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "ok", "at": "2026-12-21T04:23:39+09:00"}
+{"run_id": "E-0182-s1-full", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "rep182.py --out /SSD/actquant_rloop/E-0182/results/s1 --T 2048 --stride 128 all 24 layers, cap_c24.pt (4 rows)", "at": "2026-12-21T04:23:39+09:00"}
+{"run_id": "E-0182-s1-full", "event": "eta", "eta": "2026-12-21T06:30"}
+{"run_id": "E-0182-s1-full", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "rc see log", "at": "2026-12-21T04:27:13+09:00"}
+{"run_id": "E-0182-ledger", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "ledger182.sh: engine ledger170.py for plans HX1017/A/B/C/D/AB under DM1 + HX1017 DM0", "at": "2026-12-21T04:29:47+09:00"}
+{"run_id": "E-0182-ledger", "event": "eta", "eta": "2026-12-21T04:50"}
+{"run_id": "E-0182-ledger", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "ledger182.sh rc 0 x7", "at": "2026-12-21T04:31:29+09:00"}
+{"run_id": "E-0182-truth-a", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "truth182.sh 1 a items_a.json HX1017 A B C D AB (200 items: 160 DeepScaleR + 40 struct; quad DM1, seed 182001, cap 16384)", "at": "2026-12-21T04:32:16+09:00"}
+{"run_id": "E-0182-truth-a", "event": "eta", "eta": "2026-12-21T06:15"}
