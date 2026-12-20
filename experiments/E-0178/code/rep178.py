@@ -48,8 +48,8 @@ bitsP = torch.tensor([w for w in WL for _ in range(HD)] + ([2] * HD if a.rtn2 el
 TWO = torch.zeros(NP, dtype=torch.bool, device=dev); TWO[:HD] = True                                  # dithered pseudo-heads (quad): the first block only
 
 
-def run_layer(j, k_):
-    t00 = time.time(); C = torch.load(f'{a.capdir}/t{k_}_L{j}.pt', map_location='cpu', weights_only=False)
+def run_layer(j, tk):
+    t00 = time.time(); C = torch.load(f'{a.capdir}/t{tk}_L{j}.pt', map_location='cpu', weights_only=False)
     T = C['q'].shape[0] if not a.steps else min(C['q'].shape[0], NIN + a.steps)
     Q, Kk, Vv, Z, Gt, Bt = [C[n][:T].to(dev) for n in ('q', 'k', 'v', 'z', 'g', 'beta')]; S0 = C['S0'].to(dev)[None]
     def ex(x): return torch.cat([x.repeat_interleave(2, 1)] * (NW + (1 if a.rtn2 else 0)), 1)        # [T,16,128] -> [T,NP,128]  (head m reads k head (m % 32) // 2)
@@ -77,7 +77,7 @@ def run_layer(j, k_):
         Sf, of = fp_step(Sf, q_[:, :HD].float(), k_[:, :HD].float(), v_[:, :HD].float(), g_[:, :HD], b_[:, :HD])
         if a.selftest and wcount in (1, 64, 127):
             selft[wcount] = dict(O2=O[:, :HD].clone(), Om2=Om[:, :HD].clone(), s2=(r['rf'][:, :HD] * r['cc'][:, :HD, None, :]).clone())
-        if a.smoke and wcount == 200: torch.cuda.synchronize(); print(f'[rep178] layer {j} trace {k_}: 200 writes {time.time() - t0:.2f}s ({(time.time() - t0) / 200 * 1e3:.1f} ms/write, {NP} pseudo-heads)', flush=True)
+        if a.smoke and wcount == 200: torch.cuda.synchronize(); print(f'[rep178] layer {j} trace {tk}: 200 writes {time.time() - t0:.2f}s ({(time.time() - t0) / 200 * 1e3:.1f} ms/write, {NP} pseudo-heads)', flush=True)
         lag = (wcount - 1) % BLK + 1; blk = (wcount - 1) // BLK
         if lag % STRIDE == 0 and blk < nwr:
             z_ = Z[t].float().view(HD, KD)
@@ -88,7 +88,7 @@ def run_layer(j, k_):
             if a.rtn2: errr[blk, lag // STRIDE - 1] = e[NW].cpu().numpy()
             nrm[blk, lag // STRIDE - 1] = (y32 ** 2).sum(-1).cpu().numpy()
     torch.cuda.synchronize(); chain_s = time.time() - t0
-    res = dict(layer=j, trace=k_, T=T, steps=T - NIN, chain_s=chain_s, ms_per_write=chain_s / max(T - NIN, 1) * 1e3, nblk=nwr, pseudo_heads=NP, total_s=time.time() - t00)
+    res = dict(layer=j, trace=tk, T=T, steps=T - NIN, chain_s=chain_s, ms_per_write=chain_s / max(T - NIN, 1) * 1e3, nblk=nwr, pseudo_heads=NP, total_s=time.time() - t00)
     if a.val and j in (0, 12):
         V_ = torch.load(a.val, map_location='cpu'); n0 = min(2048, T); oc = V_[('o', j)][NIN:n0].to(dev)
         # replay the FP32 chain again only for the first n0 steps is not needed: Sf chain output of the first steps was not stored; recompute (cheap)
@@ -97,9 +97,9 @@ def run_layer(j, k_):
             Sx, o_ = fp_step(Sx, Qe[t, :, :HD].float(), Ke[t, :, :HD].float(), Ve[t, :, :HD].float(), Ge[t, :, :HD], Be[t, :, :HD]); of_l.append(o_[0])
         ofc = torch.stack(of_l); res['val_o_rel'] = float((ofc - oc).norm() / oc.norm())
     if a.selftest:
-        torch.save(selft, f'{a.out}/selftest_L{j}_t{k_}.pt')
-    np.savez_compressed(f'{a.out}/t{k_}_L{j}.npz', err=err, rtn2=errr, nrm=nrm, widths=np.array(WL))
-    json.dump(res, open(f'{a.out}/t{k_}_L{j}.json', 'w')); print('[rep178]', json.dumps(res), flush=True)
+        torch.save(selft, f'{a.out}/selftest_L{j}_t{tk}.pt')
+    np.savez_compressed(f'{a.out}/t{tk}_L{j}.npz', err=err, rtn2=errr, nrm=nrm, widths=np.array(WL))
+    json.dump(res, open(f'{a.out}/t{tk}_L{j}.json', 'w')); print('[rep178]', json.dumps(res), flush=True)
 
 
 for k_ in TR:
