@@ -208,7 +208,7 @@ def install_score(model):
     model.forward = fwd
 
 
-MML = (T + 8 + 1023) // 1024 * 1024
+MML = (T + 8 + 1023) // 1024 * 1024; MML = int(os.environ.get('CAP178_MML', MML))
 print(f'[h154 v1] T {T} nin {NIN} stride {STRIDE} cells {[c[0] for c in CELLS]} perts {PERTS} MML {MML}', flush=True)
 llm = LLM(model=a.model, dtype=os.environ.get('P69_DTYPE', 'bfloat16'), max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=4, max_num_batched_tokens=65536,
           enable_prefix_caching=False, enable_chunked_prefill=True, async_scheduling=False, mamba_ssm_cache_dtype='float32', seed=0,
