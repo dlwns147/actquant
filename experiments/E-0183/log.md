@@ -16,3 +16,5 @@
 - 2026-12-21 07:35 result: B2T MATH200 83.5 vs HX1017 80.5 (+3.0 [-2.0,+7.5]); B2T Zebra546 acc 24.7 vs 84.4, retention(all) 25.8 vs 84.8; B2cT MATH 21.0 (-62.5 vs B2T); C5q MATH 54.0 (-26.5 [-33,-20] vs HX1017, -14.5 vs DB7T 68.5); C5q Zebra150 84.7 vs DB7T 68.0; hybrids/control not run (stopped)
 - 2026-12-21 07:35 all started lines finished, finding at experiments/E-0183/results/finding.md; hybrids/CTRL/B2old/HX Zebra150 not run (coordinator stop). Next: nothing queued.
 - 2026-12-21 07:36 check c1 started on finding.md (Codex astra)
+- 2026-12-21 07:49 check c1 answered: Accepted: C5q is BELOW DB7T on MATH (-14.5 [-21.5,-7.5]), finding sign fixed in reading; P2/P3 wording overstated; retention metrics differ from E-0178's; ledger coverage and GPU-h per jobs.jsonl. B2old bridge not run (line stopped by the course change).
+- 2026-12-21 07:49 learned amended after c1: C5-DP loses to DB7T and HX1017 on MATH; B2T vs B2old budget effect unmeasured.

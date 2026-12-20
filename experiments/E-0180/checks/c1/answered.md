@@ -1,0 +1,1 @@
+Accepted: decoder zero-difference claim and early error ratios overstated; mechanism (constant re-encode residual) not established in the engine; accuracy collapse stands. The instrumented DM7 replay goes into E-0184 Exp 2 as the blow-up amplification measurement, not a separate run.

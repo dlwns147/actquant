@@ -1,0 +1,1 @@
+Accepted: shared counter overcounted (deployed bytes differ by the counter accounting, equal across all six plans, so comparisons stand); 'local optimum' not claimed, only selected swaps are worse; historical pairs used the old 2 pp threshold.

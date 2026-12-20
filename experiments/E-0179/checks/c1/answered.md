@@ -1,0 +1,1 @@
+Accepted as unclear. The 16-plan pair gate is retired as a selection criterion (review 1221-0345 F6), so the CPU reanalysis is not run; C1/C2 gate scores stay exploratory and are not used for any decision.

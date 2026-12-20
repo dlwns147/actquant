@@ -1,4 +1,4 @@
-[06:47 매시 점검] 조사 5개: E-0179, E-0180, E-0181, E-0182, E-0183
-최근 (06:38): E-0182 2026-12-21 06:38 result: CORRECTION of previous line: F3 required-vs-decoy first-key log-odds delta vs HX1017 (38 matched prefixes, quad, HX1017 margin 20.3 nats): A -0.39, B -1.13, C +0.09 (ci
+[07:49 매시 점검] 조사 6개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184; 답할 검증: E-0179 c1, E-0179 c2, E-0179 c3, E-0180 c1, E-0181 c1, E-0181 c2, E-0182 c1, E-0183 c1
+최근 (07:38): E-0184 2026-12-21 07:38 Coordinator input (Exp 3 / localisation): E-0183 B2T vs HX1017 at 6,997,856 B: MATH 83.5 vs 80.5, Zebra 24.7 vs 84.4, solution retention 25.8% vs 84.8%; B2 has layers 8,11,14,1
 GPU: gs15 빔 1, shared:A100-80GB,H200 사용 0 빔 4, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 사용 0 빔 4, shared:RTXPro6000 사용 0 빔 4
-할 일: 실패 1 (process/check_news.txt)
+할 일: 답할 검증 9, 실패 1 (process/check_news.txt)

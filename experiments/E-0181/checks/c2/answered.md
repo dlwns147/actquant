@@ -1,0 +1,1 @@
+Accepted: R2H adoption deferred until a CPU reanalysis archives the paired F5 rows with coverage assertions, seed splits and text-identity counts and applies the complete frozen rule; denominators corrected; DB7 timing vs HX1017 accuracy noted. 0 GPU-h, queued.

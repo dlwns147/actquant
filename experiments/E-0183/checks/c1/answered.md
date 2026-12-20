@@ -1,0 +1,1 @@
+Accepted: C5q is BELOW DB7T on MATH (-14.5 [-21.5,-7.5]), finding sign fixed in reading; P2/P3 wording overstated; retention metrics differ from E-0178's; ledger coverage and GPU-h per jobs.jsonl. B2old bridge not run (line stopped by the course change).

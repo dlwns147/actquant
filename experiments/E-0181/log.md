@@ -26,3 +26,6 @@
 - 2026-12-21 07:25 result: F5 frozen run R2H vs quad (fixed prefill), 730 MATH + 546 Zebra x 2 seeds: MATH acc +0.89 [-1.23,+3.01], cap -0.21, finished +0.83; Zebra acc -0.46 [-2.29,+1.37], retention -0.72 [-2.09,+0.64]; margin 2.64 pp (2 x SE 1.32); NON-INFERIOR both; quad rows text-identical to E-0178
 - 2026-12-21 07:25 F5 done: join check 0 differences; 8 frozen runs scored; non-inferior on MATH and Zebra; finding.md updated (denominator, wording, prefill bug). Note: stray log line 'start log line time:' earlier was accidental
 - 2026-12-21 07:26 check c2 started on finding.md (Codex astra)
+- 2026-12-21 07:49 check c1 answered: Accepted and fixed by F5: prefill used the old codec; corrected run done; impossibility and noise wording weakened; denominator corrected.
+- 2026-12-21 07:49 check c2 answered: Accepted: R2H adoption deferred until a CPU reanalysis archives the paired F5 rows with coverage assertions, seed splits and text-identity counts and applies the complete frozen rule; denominators corrected; DB7 timing vs HX1017 accuracy noted. 0 GPU-h, queued.
+- 2026-12-21 07:49 learned amended after c2: R2H non-inferiority (MATH +0.9 [-1.2,+3.0], Zebra -0.5 [-2.3,+1.4]) is provisional until the archived reanalysis; margin 2.64 pp overlaps prior evaluation data.

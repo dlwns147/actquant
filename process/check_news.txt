@@ -1,5 +1,14 @@
-2026-12-21 06:47 hourly check
+2026-12-21 07:49 hourly check
 CHECK PART FAILED: inbox (TimeoutExpired): run python3 scripts/hourly.py
+CHECK E-0179 c1 unclear (recomputed): answer it (lab.py answer E-0179 c1 "..." [--learned "<corrected>"])
+CHECK E-0179 c2 problem (recomputed): answer it (lab.py answer E-0179 c2 "..." [--learned "<corrected>"])
+CHECK E-0179 c3 problem (recomputed): answer it (lab.py answer E-0179 c3 "..." [--learned "<corrected>"])
+CHECK E-0180 c1 problem (recomputed): answer it (lab.py answer E-0180 c1 "..." [--learned "<corrected>"])
+CHECK E-0181 c1 problem (recomputed): answer it (lab.py answer E-0181 c1 "..." [--learned "<corrected>"])
+CHECK E-0181 c2 problem (recomputed): answer it (lab.py answer E-0181 c2 "..." [--learned "<corrected>"])
+CHECK E-0182 c1 problem (recomputed): answer it (lab.py answer E-0182 c1 "..." [--learned "<corrected>"])
+CHECK E-0183 c1 problem (recomputed): answer it (lab.py answer E-0183 c1 "..." [--learned "<corrected>"])
+KIT TO DO: - 51a45b2: URGENT (process/kit_todo.md: do it, then delete its line)
 TIDY: RESEARCH.md Now is 6919 chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)
 records committed
 pushed
