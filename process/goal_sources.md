@@ -148,3 +148,4 @@
 - G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
 - G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
 - (how to work) 12-20 19:1x · "제미나이 사용하지머셈 사용량없으니까" -> stop using Gemini (no quota left): kit.json gemini.enabled=false; suspends D-153 until the user says otherwise; then "이번만 사용": this one call (1220-1900-termlit, already finished) is used, later ones are not. [for: all; how to work]
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]

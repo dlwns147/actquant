@@ -18,3 +18,5 @@
 - 2026-12-20 20:37 C2DP is in the E-0178 PoC (launched 20:36 KST, 200 MATH, quad); note its table is V0 (quad pricing), which matches the PoC's quad runs.
 - 2026-12-20 20:58 PoC: C2DP (V0 table) 63.5 vs HX1017 80.5 MATH (-17.0 [-23.0,-10.5], 200 items, 1 seed): the 16-plan ordering gain did not survive DP (plan far from screened ones, 443 2-bit heads). B2 of E-0178 (layer boundary sensitivity x flat error) +7.0 [2.0,12.0].
 - 2026-12-20 20:58 result: C2DP PoC: 63.5 vs HX1017+quad 80.5 MATH acc (-17.0 pp [-23.0, -10.5]), cap 35.5 vs 15.5; 200 MATH, seed 162001
+- 2026-12-20 22:13 budget -> 14 GPU-h
+- 2026-12-20 22:13 Budget 8 -> 14 GPU-h (user G-113): S4 = template-matched label-gradient cost (Eq. 8-type: grad of log p(stream next token)) and JSD/Fisher cost ((1/8) mean over 4 tokens sampled from the teacher of (grad log p(y) . d)^2, unbiased d^T F d), same 12 traces, same rep pipeline, scored on the 16 plans like S2. Distinguishes 'Eq. 8 formula weak' from 'Eq. 8 measured on the wrong data'. Caveat: GGA's Eq. 8 uses future-token CE through the recurrence; the same-token label gradient is its local part.
