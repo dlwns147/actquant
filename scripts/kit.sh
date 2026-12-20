@@ -13,7 +13,7 @@ HOST_TAG="@$(hostname -s 2>/dev/null || hostname)"   # pids are per machine: lin
 
 # cresult <receipt> <out.md>: exit 1 when a Claude call failed or answered nothing; else write its answer.
 # Reads a --output-format json receipt or a stream-json log (its last "result" event).
-cresult() { pi_only cresult || return 1; python3 - "$1" "$2" <<'PY'
+cresult() { python3 - "$1" "$2" <<'PY'
 import json, sys
 t = open(sys.argv[1], encoding="utf-8", errors="replace").read()
 try:
@@ -35,7 +35,7 @@ PY
 # sfin <claude|agy> <stream> <receipt> <out>: a call streams its output to <stream> as it is made (user 12-20: a Carbon answer
 # cut at its time limit was lost whole, the quota spent). The last result event becomes <receipt>, as a json receipt was; a call
 # with no full answer leaves what it wrote as <out>.partial (first line says so; never read as an answer). The stream goes after a full answer.
-sfin() { pi_only sfin || return 1; python3 - "$@" <<'PY'
+sfin() { python3 - "$@" <<'PY'
 import json, os, sys
 kind, st, rc, out = sys.argv[1:5]
 res, buf, last = None, "", ""

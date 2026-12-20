@@ -689,6 +689,10 @@ def reconcile():
     """Append end lines for runs that have ended (Slurm job left the queue, local pid gone, or the log carries its EXIT
     stamp, or an ssh run's `end_file` on its server does), from sacct or the log stamps; nothing found -> "unknown".
     Never edits a line. Prints what it wrote and what still runs."""
+    import fcntl
+    lk = open("process/reconcile.lock", "a") if os.path.isdir("process") else None
+    if lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)                 # one writer at a time (a run's exit and the hourly check): no duplicate ends
     wrote, still = [], []
     runs = open_runs()      # every experiment: one with an outcomes row (a probe result) still has runs to close (261217-1040)
     ids = {}
@@ -743,7 +747,7 @@ def reconcile():
         if rid in ids and not sa and line.get("from") == "log" and line.get("end", 0) - line.get("start", 0) < 120:
             # a wrapper that ended within two minutes only submitted: its times are the submission's, not the job's
             line.pop("start", None)
-            line["hours"] = "unknown: no Slurm accounting; the log is the submit wrapper's"
+            line.update(status="unknown", hours_note="no Slurm accounting; the log is the submit wrapper's, not the job's")
         if g.isdigit() and line.get("start") and line.get("end"):
             line["gpu_h"] = round(int(g) * (line["end"] - line["start"]) / 3600, 4)
         with open(f, "a") as fh:

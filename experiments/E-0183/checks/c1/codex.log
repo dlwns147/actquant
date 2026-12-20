@@ -1,0 +1,939 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a29599-2083-7593-bba6-12e85b4fa9c4
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check `PROMPT.md` and file sizes first, then use targeted searches for any large files.
+exec
+/bin/bash -lc 'ls -lh; wc -l PROMPT.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+ succeeded in 0ms:
+total 20K
+-rw-r--r-- 1 leesangjun usercl 1.6K Dec 21 07:36 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl    0 Dec 21 07:36 check.md
+-rw-r--r-- 1 leesangjun usercl  987 Dec 21 07:36 codex.log
+-rw-r--r-- 1 leesangjun usercl 5.4K Dec 21 07:36 finding.md
+-rw-r--r-- 1 leesangjun usercl   42 Dec 21 07:36 root.txt
+21 PROMPT.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md finding.md root.txt' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+ succeeded in 0ms:
+You check one finding of a research investigation, independently of the researcher who wrote it. You do not approve or block
+anything: the finding is recorded whatever you say, with your verdict and the level your check reached beside it.
+
+finding.md (this folder) is the researcher's statement. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183: its log.md (the
+notebook), code/, runs/rK/ (cmd.txt, code.tgz, log.txt), results.jsonl, jobs.jsonl. Read only; run nothing.
+
+Do, in this order, as far as the records allow:
+1. Trace each number in the finding to the raw output it comes from (a log line, a result file) and to the code that produced it.
+2. Recompute what can be recomputed from the raw outputs (means, differences, the comparison) and say whether it matches.
+3. Look for what would make the finding wrong: the comparison not on the same units or settings, a baseline weaker than the one on
+   record, leakage between fit and test, a bug in the code path that produced the number, a result that holds on the average only
+   (split by task, model, setting; read outputs where the average hides them), outcomes of this investigation that the finding leaves out.
+4. Say what single rerun or extra measurement would settle what you could not, with its cost.
+
+End with this block:
+```
+verdict: consistent | problem | unclear
+level: inspected | recomputed | rerun needed
+problems: [<each with file:line>]
+settle_by: <one run or measurement, or none>
+```
+# E-0183 finding (DEVELOPMENT data only: 200 MATH + 546/150 Zebra items informed the B2 diagnosis and select candidates; a published-method comparison needs independent fresh items)
+
+## What ran and what was stopped
+Frozen before generation: results/frozen183.md sha256 f7d9eb6f5ef91de8c408dccaa8c5f017203f13616a1e3afc4bec955ad20b001f (plans, predictions, rules). Quad codec, W4, K3 g128, PW-S8, seed 162001, cap 16,384, E-0180 engine copy, gs15 RTX PRO 6000, 4 GPUs.
+RAN (9 lines): HX1017 MATH200 + Zebra546; B2T MATH200 + Zebra546; C5q MATH200 + Zebra150; DB7T MATH200 + Zebra150; B2cT MATH200.
+STOPPED by the coordinator's change of course (root-cause analysis only, 07:1x), never launched (14 lines): the 4 block hybrids H0_5/H6_11/H12_17/H18_23 and CTRL (MATH200 + Zebra546 each), B2old (both), B2cT Zebra150, HX1017 Zebra150. So predictions P1 (block localization) and rule R1 are NOT tested; the compensation control was never run. No Slurm used.
+
+## Step A and ledger (0 GPU)
+- Per-layer width diff (results/A.json): heads differing: B2 vs HX1017 359, B2 vs d7q (=DB7) 316, HX1017 vs d7q 229. B2 puts 32/32 heads at 2 bit in layers 8, 11, 14, 17, 20-23 and 28-31/32 in layers 2, 3, 13, 18-19; it gives layers 1, 6, 10, 12 (8-bit: 11, 12, 7, 17 heads) +66/+115/+168/+204 KB over HX1017. d7q stays within +-37 KB of HX1017 in every layer.
+- B1 != B2c (25 heads differ); B1c == B2c exactly. So B2c was a never-scored plan; scored here as B2cT.
+- Ledger (engine bytes_per_seq + 96 counters; all verified by ledger170.py, results/ledger183.json): HX1017 6,997,856 B; old B1/B2/B2c/DB7 6,998,368 B (512 B above). All compared plans re-optimized by exact-budget DP at T = 6,997,856: B2T (3 heads differ from B2), B2cT (3 from B2c), DB7T (3 from DB7), C5q, C5n (not scored), 4 hybrids, CTRL. Plan shas in results/frozen183.md. B2 needed re-optimization, so B2T is its own parent here; the old B2 rows are not used.
+
+## Results (item-paired bootstrap, 4,000, seed 183, 95% CI; acc counts capped as wrong)
+MATH 200 | acc | cap | finished acc (n) | vs HX1017 pp [CI]
+- HX1017 80.5 | 15.5 | 95.3 (169) | (token-identical 200/200 to the E-0180 quad rerun = E-0178 rows)
+- B2T 83.5 | 12.5 | 95.4 (175) | +3.0 [-2.0, +7.5]   (E-0178 B2: +7.0 [2.0, 12.0]; at the exact-total plan the gain is not resolved)
+- DB7T 68.5 | 29.0 | 96.5 (142) | -12.0 [-18.0, -6.5]
+- C5q 54.0 | 44.5 | 97.3 (111) | -26.5 [-33.0, -20.0]
+- B2cT 21.0 | 79.0 | 100 (42) | -59.5 [-66.5, -52.5]; vs B2T -62.5 [-69.0, -56.0]
+
+Zebra 546 | acc | cap | finished acc | solution retention all / finished
+- HX1017 84.4 | 13.6 | 97.7 | 84.8 / 97.7
+- B2T 24.7 | 21.4 | 31.5 | 25.8 / 31.5 ; vs HX1017 acc -59.7 [-63.9, -55.5], cap +7.9 [+5.1, +10.4], retention(all) -59.0 [-63.2, -54.6]  (reproduces E-0178: -61.7)
+
+Zebra 150 (E-0180 draw) | acc | cap | finished acc | retention all / finished
+- C5q 84.7 | 15.3 | 100 | 84.7 / 100 ; DB7T 68.0 | 20.0 | 85.0 | 68.7 / 85.0
+- C5q - DB7T: acc +16.7 [+10.7, +23.3], retention(all) +16.0 [+10.0, +22.7], cap -4.7 [-9.3, -0.7]
+- The frozen HX1017 Zebra150 line was stopped. Indicative reference only (not the frozen arm): E-0180 quad HX1017 rerun on the same 150 items/seed/engine (acc 81.3, cap 16.7, retention 84.0), and the HX1017 Zebra546 rows restricted to those 150 (acc 81.3, retention 82.0; different batch). C5q - E-0180 quad: acc +3.3 [-0.7, +8.0], retention(all) +0.7 [-3.3, +4.7], cap -1.3 [-5.3, +2.0]; DB7T - E-0180 quad: acc -13.3 [-20.7, -6.0], retention -15.3 [-22.7, -8.0].
+
+## Frozen-rule outcomes
+- R2 (C5q vs BOTH DB7T and HX1017): C5q LOSES on MATH vs both (vs DB7T -14.5 [-21.5, -7.5]; vs HX1017 -26.5 [-33.0, -20.0]). Not a cost candidate for the published-method comparison; the "no Zebra loss" test against the frozen HX1017 Zebra150 arm could not be computed (stopped); against the indicative reference C5q shows no Zebra loss (acc lower bound -0.7 > -3; retention and cap not worse by CI), i.e. C5q keeps format retention and loses on MATH by capping (cap 44.5 vs 15.5, finished acc 97.3).
+- R1 (hybrid rescue): not run (stopped). P1/P2/P3: P2 holds (B2T Zebra retention 25.8%, below 40%; MATH gain +3.0, below the predicted +4 to +9, CI includes 0); P3: C5q does not beat HX1017 (predicted, probability 75%); Zebra retention within 10 pp of HX1017 (holds vs the reference); B2cT lies BELOW HX1017 by 59.5 pp, not between B1 and HX1017: it is as bad as B1 (23.5 in E-0178), i.e. B2cT ~ B1.
+
+## Readings (scope: one seed, development items, MATH/Zebra only)
+1. B vs its never-scored unit-sensitivity twin: B2T 83.5 vs B2cT 21.0 on identical MATH items and total bytes (-62.5 [-69.0, -56.0]): the per-layer boundary sensitivity S_l is what separates a good MATH plan from a catastrophic one, confirming the E-0178 +64 pp contrast with the previously missing B2c arm (B1 != B2c by only 25 heads, and both fail). The S_l-weighted plan's MATH advantage over HX1017 is modest at the exact total (+3.0, CI includes 0), while its Zebra retention loss (-59 pp) is large and exactly reproduced.
+2. The deployed-total correction (512 B) moved only 3 heads per DP plan; it does not explain any contrast above.
+3. Both label-gradient/Eq. 8 DP plans (C5q, DB7T) lose MATH against HX1017 through more caps, so a DP over these costs does not beat the hybrid incumbent; C5q is better than DB7T (+14.5 MATH, +16.7 Zebra).
+Not answered (stopped): which layer block carries prompt-format retention; effect of the compensation set.
+GPU-h: about 4.9 (9 lines, see jobs_remote.jsonl; 4 GPUs; ledger 0.1).
+/login2-data/leesangjun/SJ/actquant/rloop
+
+exec
+/bin/bash -lc 'cd ../..; ls -lh; ls -lh results; ls code; ls runs; nl -ba checks/c1/finding.md | cut -c1-55' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+ succeeded in 0ms:
+total 20K
+drwxr-xr-x 3 leesangjun usercl   24 Dec 21 07:36 checks
+drwxr-xr-x 2 leesangjun usercl 4.0K Dec 21 06:24 code
+drwxr-xr-x 3 leesangjun usercl   24 Dec 21 07:08 ideas
+-rw-r--r-- 1 leesangjun usercl 2.8K Dec 21 07:35 jobs.jsonl
+-rw-r--r-- 1 leesangjun usercl 3.7K Dec 21 07:36 log.md
+-rw-r--r-- 1 leesangjun usercl 1.5K Dec 21 06:05 plan.md
+drwxr-xr-x 2 leesangjun usercl  181 Dec 21 07:35 results
+-rw-r--r-- 1 leesangjun usercl  322 Dec 21 07:35 results.jsonl
+drwxr-xr-x 3 leesangjun usercl   24 Dec 21 06:05 reviews
+drwxr-xr-x 2 leesangjun usercl   10 Dec 21 06:05 runs
+total 56K
+-rw-r--r-- 1 leesangjun usercl  17K Dec 21 06:14 A.json
+-rw-r--r-- 1 leesangjun usercl 3.6K Dec 21 07:35 analysis183.json
+-rw-r--r-- 1 leesangjun usercl 2.6K Dec 21 07:35 analysis_out.txt
+-rw-r--r-- 1 leesangjun usercl 5.4K Dec 21 07:35 finding.md
+-rw-r--r-- 1 leesangjun usercl 7.6K Dec 21 06:15 frozen183.md
+-rw-r--r-- 1 leesangjun usercl 3.9K Dec 21 06:14 ledger183.json
+-rw-r--r-- 1 leesangjun usercl 5.2K Dec 21 06:14 plans183.json
+a183.py
+analysis183.py
+g.sh
+get.sh
+jl.py
+ledger183.sh
+mk183.py
+mkqueue183.py
+put.sh
+queue_score183.sh
+wait183.sh
+     1	# E-0183 finding (DEVELOPMENT data only: 200 MAT
+     2	
+     3	## What ran and what was stopped
+     4	Frozen before generation: results/frozen183.md s
+     5	RAN (9 lines): HX1017 MATH200 + Zebra546; B2T MA
+     6	STOPPED by the coordinator's change of course (r
+     7	
+     8	## Step A and ledger (0 GPU)
+     9	- Per-layer width diff (results/A.json): heads d
+    10	- B1 != B2c (25 heads differ); B1c == B2c exactl
+    11	- Ledger (engine bytes_per_seq + 96 counters; al
+    12	
+    13	## Results (item-paired bootstrap, 4,000, seed 1
+    14	MATH 200 | acc | cap | finished acc (n) | vs HX1
+    15	- HX1017 80.5 | 15.5 | 95.3 (169) | (token-ident
+    16	- B2T 83.5 | 12.5 | 95.4 (175) | +3.0 [-2.0, +7.
+    17	- DB7T 68.5 | 29.0 | 96.5 (142) | -12.0 [-18.0, 
+    18	- C5q 54.0 | 44.5 | 97.3 (111) | -26.5 [-33.0, -
+    19	- B2cT 21.0 | 79.0 | 100 (42) | -59.5 [-66.5, -5
+    20	
+    21	Zebra 546 | acc | cap | finished acc | solution 
+    22	- HX1017 84.4 | 13.6 | 97.7 | 84.8 / 97.7
+    23	- B2T 24.7 | 21.4 | 31.5 | 25.8 / 31.5 ; vs HX10
+    24	
+    25	Zebra 150 (E-0180 draw) | acc | cap | finished a
+    26	- C5q 84.7 | 15.3 | 100 | 84.7 / 100 ; DB7T 68.0
+    27	- C5q - DB7T: acc +16.7 [+10.7, +23.3], retentio
+    28	- The frozen HX1017 Zebra150 line was stopped. I
+    29	
+    30	## Frozen-rule outcomes
+    31	- R2 (C5q vs BOTH DB7T and HX1017): C5q LOSES on
+    32	- R1 (hybrid rescue): not run (stopped). P1/P2/P
+    33	
+    34	## Readings (scope: one seed, development items,
+    35	1. B vs its never-scored unit-sensitivity twin: 
+    36	2. The deployed-total correction (512 B) moved o
+    37	3. Both label-gradient/Eq. 8 DP plans (C5q, DB7T
+    38	Not answered (stopped): which layer block carrie
+    39	GPU-h: about 4.9 (9 lines, see jobs_remote.jsonl
+
+exec
+/bin/bash -lc 'cd ../..; cat log.md results.jsonl; nl -ba code/analysis183.py; cat results/analysis_out.txt; cat jobs.jsonl' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+ succeeded in 0ms:
+# E-0183 (lab investigation)
+- Question: Where does B2 lose prompt-format retention, is its MATH gain from layer sensitivity, and does a DP plan from the template+W4 label-gradient cost (C5) beat DB7 and HX1017 under quad?
+- Goal line: G-80: our per-head state width cost model beats published state methods at equal measured memory
+- Budget: 12 GPU-h
+- Opened: 2026-12-21 06:05
+
+## Notebook
+- 2026-12-21 06:05 review v1 started on plan.md (Codex astra low)
+- 2026-12-21 06:06 review v1 answered: 1 taken: each block-restore hybrid uses a frozen compensation set; add one compensation-only control (B2 with the same compensating exchanges but no restore); a rescue names a candidate block only, not heads. 2 taken: engine ledger for B2, B2c, DB7, HX1017, C5-DP and every hybrid; all compared plans at one identical deployed total; if B2 must be re-optimized it is rerun as its own parent. 3 taken: C5-DP paired vs BOTH DB7 and HX1017; no Zebra loss = paired Zebra CI lower bound > -3 pp and retention (all items) not below HX1017 by CI; else unresolved. 4 taken: retention reported among all items and among finished; safeguard: cap rate not above parent's by CI. 5 taken: 200 MATH + 546/150 Zebra are development data; a locked published-method comparison later uses independent fresh items.
+- 2026-12-21 06:15 FROZEN before any generation: experiments/E-0183/results/frozen183.md sha256 f7d9eb6f5ef91de8c408dccaa8c5f017203f13616a1e3afc4bec955ad20b001f (plans183.json sha 2752c98c...; queue.txt sha e727ed60...). Step A: B2 vs HX1017 358 heads differ, B2 vs d7q(DB7) 316, HX vs d7q 229; B1 != B2c (25 heads), B1c == B2c exactly -> B2cT scored. Ledger (engine bytes_per_seq + 96): HX1017 6,997,856; old B1/B2/B2c/DB7 6,998,368 (512 B above) -> B2T, B2cT, DB7T, C5q, C5n re-optimized by exact-budget DP at T=6,997,856; 4 hybrids + CTRL also 6,997,856 (all engine-verified). Predictions in frozen183.md (P1: block 0-5).
+- 2026-12-21 06:35 generation started 2 GPUs (0,2) queue 23 lines; HX1017 MATH200 on my plan file = E-0180 quad rerun token-identical 200/200 (acc 80.5, cap 15.5). waiting; analysis script code/analysis183.py ready
+- 2026-12-21 07:05 coordinator: added gs15 GPUs 4,7 as workers on the same claims queue (all gs15 RTX PRO 6000, same engine copy; no Slurm needed: 23 lines, 4 GPUs). Token identity is only checked per-machine; nothing moved to Slurm.
+- 2026-12-21 07:08 ideas i1 started, blind, input only: decision=Codex astra, design=Claude Opus, outside=Claude Fable -> experiments/E-0183/ideas/i1/<angle>/answer.md; note what you take, set aside and why
+- 2026-12-21 07:11 Course change (user 07:1x root cause only; consult 1221-0720-rootcause): unstarted lines (hybrids, C5-DP, DB7, B2c) not launched; running lines finish; block localisation moves to E-0184 same-history swaps.
+- 2026-12-21 07:14 STOP (coordinator, root-cause only): 14 unstarted queue lines pre-claimed so they never launch (B2cT_zebra150, HX1017_zebra150, H0_5/H6_11/H12_17/H18_23 math200+zebra546, CTRL x2, B2old x2); 9 lines already running/claimed finish (HX1017 math200+zebra546, B2T math200+zebra546, C5q math200+zebra150, DB7T math200+zebra150, B2cT math200). No Slurm.
+- 2026-12-21 07:35 result: B2T MATH200 83.5 vs HX1017 80.5 (+3.0 [-2.0,+7.5]); B2T Zebra546 acc 24.7 vs 84.4, retention(all) 25.8 vs 84.8; B2cT MATH 21.0 (-62.5 vs B2T); C5q MATH 54.0 (-26.5 [-33,-20] vs HX1017, -14.5 vs DB7T 68.5); C5q Zebra150 84.7 vs DB7T 68.0; hybrids/control not run (stopped)
+- 2026-12-21 07:35 all started lines finished, finding at experiments/E-0183/results/finding.md; hybrids/CTRL/B2old/HX Zebra150 not run (coordinator stop). Next: nothing queued.
+- 2026-12-21 07:36 check c1 started on finding.md (Codex astra)
+{"t": "2026-12-21 07:35", "run": "", "result": "B2T MATH200 83.5 vs HX1017 80.5 (+3.0 [-2.0,+7.5]); B2T Zebra546 acc 24.7 vs 84.4, retention(all) 25.8 vs 84.8; B2cT MATH 21.0 (-62.5 vs B2T); C5q MATH 54.0 (-26.5 [-33,-20] vs HX1017, -14.5 vs DB7T 68.5); C5q Zebra150 84.7 vs DB7T 68.0; hybrids/control not run (stopped)"}
+     1	"""E-0183 analysis: reads /SSD/actquant_rloop/E-0183/score/pu_<arm>_<panel>.jsonl; item-paired bootstrap (4000, seed 183, percentile 95%); writes results/analysis183.json + prints tables and the frozen-rule outcomes.
+     2	usage: analysis183.py [outjson]"""
+     3	import json, sys, os, numpy as np
+     4	S = '/SSD/actquant_rloop/E-0183/score'; rng_seed = 183; NB = 4000
+     5	def load(arm, panel):
+     6	    f = f'{S}/pu_{arm}_{panel}.jsonl'
+     7	    if not os.path.exists(f): return None
+     8	    return {r['id']: r for r in map(json.loads, open(f)) if True}
+     9	def vec(d, ids, key):
+    10	    return np.array([float(d[i][key]) for i in ids])
+    11	def boot(a, b, ids_n):
+    12	    rng = np.random.default_rng(rng_seed); d = a - b; ix = rng.integers(0, ids_n, (NB, ids_n)); m = d[ix].mean(1) * 100
+    13	    return float(d.mean() * 100), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
+    14	def stats(d, task):
+    15	    ids = sorted(d); v = vec(d, ids, 'value'); cap = vec(d, ids, 'hit_cap'); fin = cap == 0
+    16	    o = dict(n=len(ids), acc=100 * v.mean(), cap=100 * cap.mean(), fin_n=int(fin.sum()), fin_acc=100 * v[fin].mean() if fin.any() else None)
+    17	    if task == 'zebra':
+    18	        p = vec(d, ids, 'parsed'); o['ret_all'] = 100 * p.mean(); o['ret_fin'] = 100 * p[fin].mean() if fin.any() else None
+    19	    return o
+    20	def paired(d1, d2, key):
+    21	    ids = sorted(set(d1) & set(d2)); assert len(ids) == len(d1) == len(d2), (len(ids), len(d1), len(d2)); return boot(vec(d1, ids, key), vec(d2, ids, key), len(ids))
+    22	res = dict(arms={}, contrasts={})
+    23	B = ['HX1017', 'B2T', 'B2old', 'H0_5', 'H6_11', 'H12_17', 'H18_23', 'CTRL']; C = ['HX1017', 'C5q', 'DB7T', 'B2cT']
+    24	data = {}
+    25	for panel, task, arms in (('math200', 'math', B + ['C5q', 'DB7T', 'B2cT']), ('zebra546', 'zebra', B), ('zebra150', 'zebra', C)):
+    26	    for a in arms:
+    27	        d = load(a, panel)
+    28	        if d is None: continue
+    29	        data[(a, panel)] = d; res['arms'][f'{a}|{panel}'] = stats(d, task)
+    30	def con(a, b, panel, task):
+    31	    if (a, panel) not in data or (b, panel) not in data: return None
+    32	    o = dict(acc=paired(data[(a, panel)], data[(b, panel)], 'value'), cap=paired(data[(a, panel)], data[(b, panel)], 'hit_cap'))
+    33	    if task == 'zebra': o['ret_all'] = paired(data[(a, panel)], data[(b, panel)], 'parsed')
+    34	    return o
+    35	for panel, task, pairs in (('math200', 'math', [(a, 'HX1017') for a in B[1:] + ['C5q', 'DB7T', 'B2cT']] + [(a, 'B2T') for a in B[3:] + ['B2cT']] + [('C5q', 'DB7T'), ('C5q', 'B2cT'), ('B2cT', 'DB7T'), ('B2old', 'B2T'), ('CTRL', 'B2T')] + [(a, 'CTRL') for a in B[3:7]]),
+    36	                           ('zebra546', 'zebra', [(a, 'HX1017') for a in B[1:]] + [(a, 'B2T') for a in B[3:]] + [(a, 'CTRL') for a in B[3:7]] + [('B2old', 'B2T')]),
+    37	                           ('zebra150', 'zebra', [('C5q', 'HX1017'), ('C5q', 'DB7T'), ('DB7T', 'HX1017'), ('B2cT', 'HX1017'), ('C5q', 'B2cT')])):
+    38	    for a, b in pairs:
+    39	        c = con(a, b, panel, task)
+    40	        if c: res['contrasts'][f'{a}-{b}|{panel}'] = c
+    41	def tf(x): return 'None' if x is None else f'{x:.1f}'
+    42	for k, v in res['arms'].items(): print(k, {a: (round(b, 1) if isinstance(b, float) else b) for a, b in v.items()})
+    43	for k, v in res['contrasts'].items(): print(k, {a: [round(x, 1) for x in b] for a, b in v.items()})
+    44	# ---- frozen rules
+    45	rules = {}
+    46	A_ = res['arms']; Cn = res['contrasts']
+    47	def has(k): return k in Cn
+    48	for blk in ('H0_5', 'H6_11', 'H12_17', 'H18_23'):
+    49	    kz = f'{blk}|zebra546'
+    50	    if kz not in A_ or f'HX1017|zebra546' not in A_: continue
+    51	    hx = A_['HX1017|zebra546']; h = A_[kz]; r = {}
+    52	    r['a_ret_vs_B2T'] = Cn.get(f'{blk}-B2T|zebra546', {}).get('ret_all'); r['a'] = bool(r['a_ret_vs_B2T'] and r['a_ret_vs_B2T'][1] > 0)
+    53	    r['b_ret_vs_CTRL'] = Cn.get(f'{blk}-CTRL|zebra546', {}).get('ret_all'); r['b'] = bool(r['b_ret_vs_CTRL'] and r['b_ret_vs_CTRL'][1] > 0)
+    54	    r['c'] = bool(h['ret_fin'] is not None and h['ret_fin'] >= 0.95 * hx['ret_fin'] and h['ret_all'] >= 0.95 * hx['ret_all'])
+    55	    cc = Cn.get(f'{blk}-HX1017|zebra546', {}).get('cap'); r['d_cap_vs_HX'] = cc; r['d'] = bool(cc and not (cc[1] > 0))
+    56	    mm = Cn.get(f'{blk}-HX1017|math200', {}).get('acc'); r['e_math_vs_HX'] = mm; r['e'] = bool(mm and mm[1] > 0)
+    57	    gap = hx['ret_all'] - A_['B2T|zebra546']['ret_all'] if 'B2T|zebra546' in A_ else None
+    58	    r['closure_ret_all'] = None if not gap else (h['ret_all'] - A_['B2T|zebra546']['ret_all']) / gap
+    59	    r['verdict'] = 'restores retention' + (' + MATH' if r['e'] else ' (no MATH gain)') if (r['a'] and r['b'] and r['c'] and r['d']) else 'not restored'
+    60	    rules[blk] = r
+    61	if 'C5q|math200' in A_:
+    62	    r = {}
+    63	    m1 = Cn.get('C5q-DB7T|math200', {}).get('acc'); m2 = Cn.get('C5q-HX1017|math200', {}).get('acc'); z = Cn.get('C5q-HX1017|zebra150', {}); zd = Cn.get('C5q-DB7T|zebra150', {})
+    64	    r['math_vs_DB7T'] = m1; r['math_vs_HX1017'] = m2
+    65	    def nz(z):
+    66	        if not z: return None
+    67	        return dict(acc=z['acc'], acc_ok=bool(z['acc'][1] > -3), ret=z['ret_all'], ret_ok=bool(not (z['ret_all'][2] < 0)), cap=z['cap'], cap_ok=bool(not (z['cap'][1] > 0)))
+    68	    r['zebra_vs_HX1017'] = nz(z); r['zebra_vs_DB7T'] = nz(zd)
+    69	    zl = r['zebra_vs_HX1017']; no_loss = bool(zl and zl['acc_ok'] and zl['ret_ok'] and zl['cap_ok'])
+    70	    adv = bool(m1 and m2 and m1[1] > 0 and m2[1] > 0 and no_loss); lose = bool((m1 and m1[2] < 0) or (m2 and m2[2] < 0)); r['no_zebra_loss_vs_HX1017'] = no_loss
+    71	    r['verdict'] = 'advances' if adv else ('loses' if lose else 'unresolved'); rules['C5q'] = r
+    72	print(json.dumps(rules, indent=1))
+    73	res['rules'] = rules; json.dump(res, open(sys.argv[1] if len(sys.argv) > 1 else '/SSD/actquant_rloop/E-0183/analysis183.json', 'w'), indent=1)
+HX1017|math200 {'n': 200, 'acc': np.float64(80.5), 'cap': np.float64(15.5), 'fin_n': 169, 'fin_acc': np.float64(95.3)}
+B2T|math200 {'n': 200, 'acc': np.float64(83.5), 'cap': np.float64(12.5), 'fin_n': 175, 'fin_acc': np.float64(95.4)}
+C5q|math200 {'n': 200, 'acc': np.float64(54.0), 'cap': np.float64(44.5), 'fin_n': 111, 'fin_acc': np.float64(97.3)}
+DB7T|math200 {'n': 200, 'acc': np.float64(68.5), 'cap': np.float64(29.0), 'fin_n': 142, 'fin_acc': np.float64(96.5)}
+B2cT|math200 {'n': 200, 'acc': np.float64(21.0), 'cap': np.float64(79.0), 'fin_n': 42, 'fin_acc': np.float64(100.0)}
+HX1017|zebra546 {'n': 546, 'acc': np.float64(84.4), 'cap': np.float64(13.6), 'fin_n': 472, 'fin_acc': np.float64(97.7), 'ret_all': np.float64(84.8), 'ret_fin': np.float64(97.7)}
+B2T|zebra546 {'n': 546, 'acc': np.float64(24.7), 'cap': np.float64(21.4), 'fin_n': 429, 'fin_acc': np.float64(31.5), 'ret_all': np.float64(25.8), 'ret_fin': np.float64(31.5)}
+C5q|zebra150 {'n': 150, 'acc': np.float64(84.7), 'cap': np.float64(15.3), 'fin_n': 127, 'fin_acc': np.float64(100.0), 'ret_all': np.float64(84.7), 'ret_fin': np.float64(100.0)}
+DB7T|zebra150 {'n': 150, 'acc': np.float64(68.0), 'cap': np.float64(20.0), 'fin_n': 120, 'fin_acc': np.float64(85.0), 'ret_all': np.float64(68.7), 'ret_fin': np.float64(85.0)}
+B2T-HX1017|math200 {'acc': [3.0, -2.0, 7.5], 'cap': [-3.0, -7.5, 1.5]}
+C5q-HX1017|math200 {'acc': [-26.5, -33.0, -20.0], 'cap': [29.0, 23.0, 36.0]}
+DB7T-HX1017|math200 {'acc': [-12.0, -18.0, -6.5], 'cap': [13.5, 8.0, 19.0]}
+B2cT-HX1017|math200 {'acc': [-59.5, -66.5, -52.5], 'cap': [63.5, 57.0, 70.0]}
+B2cT-B2T|math200 {'acc': [-62.5, -69.0, -56.0], 'cap': [66.5, 60.0, 73.0]}
+C5q-DB7T|math200 {'acc': [-14.5, -21.5, -7.5], 'cap': [15.5, 8.5, 23.0]}
+C5q-B2cT|math200 {'acc': [33.0, 26.0, 40.0], 'cap': [-34.5, -41.5, -27.5]}
+B2cT-DB7T|math200 {'acc': [-47.5, -54.5, -40.5], 'cap': [50.0, 43.0, 57.0]}
+B2T-HX1017|zebra546 {'acc': [-59.7, -63.9, -55.5], 'cap': [7.9, 5.1, 10.4], 'ret_all': [-59.0, -63.2, -54.6]}
+C5q-DB7T|zebra150 {'acc': [16.7, 10.7, 23.3], 'cap': [-4.7, -9.3, -0.7], 'ret_all': [16.0, 10.0, 22.7]}
+{
+ "C5q": {
+  "math_vs_DB7T": [
+   -14.499999999999998,
+   -21.5,
+   -7.5
+  ],
+  "math_vs_HX1017": [
+   -26.5,
+   -33.0,
+   -20.0
+  ],
+  "zebra_vs_HX1017": null,
+  "zebra_vs_DB7T": {
+   "acc": [
+    16.666666666666664,
+    10.666666666666668,
+    23.333333333333332
+   ],
+   "acc_ok": true,
+   "ret": [
+    16.0,
+    10.0,
+    22.666666666666664
+   ],
+   "ret_ok": true,
+   "cap": [
+    -4.666666666666667,
+    -9.333333333333334,
+    -0.6666666666666667
+   ],
+   "cap_ok": true
+  },
+  "no_zebra_loss_vs_HX1017": false,
+  "verdict": "loses"
+ }
+}
+{"run_id": "E-0183-ledger", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "ledger183.sh 0 (engine ledger170 for 12 plans, quad DM1)", "at": "2026-12-21T06:12:05+09:00"}
+{"run_id": "E-0183-ledger", "event": "eta", "eta": "2026-12-21T06:50"}
+{"run_id": "E-0183-q-g0", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "queue_score183.sh 0 queue.txt (23 lines: B panel 8 arms x math200+zebra546, C panel C5q/DB7T/B2cT x math200+zebra150 + HX1017 zebra150; quad, seed 162001)", "at": "2026-12-21T06:15:32+09:00"}
+{"run_id": "E-0183-q-g0", "event": "eta", "eta": "2026-12-21T10:30"}
+{"run_id": "E-0183-q-g2", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 2, "cmd": "queue_score183.sh 2 queue.txt (23 lines: B panel 8 arms x math200+zebra546, C panel C5q/DB7T/B2cT x math200+zebra150 + HX1017 zebra150; quad, seed 162001)", "at": "2026-12-21T06:15:32+09:00"}
+{"run_id": "E-0183-q-g2", "event": "eta", "eta": "2026-12-21T10:30"}
+{"run_id": "E-0183-eta-all", "event": "eta", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "queue 23 lines on gpus 0,2", "at": "2026-12-21T06:24:02+09:00"}
+{"run_id": "E-0183-eta-all", "event": "eta", "eta": "2026-12-21T11:00"}
+{"run_id": "E-0183-q-g4", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 4, "cmd": "queue_score183.sh 4 queue.txt (extra worker, same shared claims queue, gs15)", "at": "2026-12-21T07:05:27+09:00"}
+{"run_id": "E-0183-q-g4", "event": "eta", "eta": "2026-12-21T11:00"}
+{"run_id": "E-0183-q-g7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "queue_score183.sh 7 queue.txt (extra worker, same shared claims queue, gs15)", "at": "2026-12-21T07:05:27+09:00"}
+{"run_id": "E-0183-q-g7", "event": "eta", "eta": "2026-12-21T11:00"}
+{"run_id": "E-0183-stop-unstarted", "event": "eta", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "coordinator change of course 07:1x: 14 unstarted lines pre-claimed (not run): B2cT_zebra150 HX1017_zebra150 H*_math200/zebra546 x4 CTRL B2old; 9 started lines finish", "at": "2026-12-21T07:14:39+09:00"}
+{"run_id": "E-0183-stop-unstarted", "event": "eta", "eta": "2026-12-21T11:00"}
+{"run_id": "E-0183-q-g0", "event": "done", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "worker ended (queue exhausted/stopped)", "at": "2026-12-21T07:35:49+09:00"}
+{"run_id": "E-0183-q-g2", "event": "done", "where": "gs15 aqrl_main", "gpu": 2, "cmd": "worker ended (queue exhausted/stopped)", "at": "2026-12-21T07:35:49+09:00"}
+{"run_id": "E-0183-q-g4", "event": "done", "where": "gs15 aqrl_main", "gpu": 4, "cmd": "worker ended (queue exhausted/stopped)", "at": "2026-12-21T07:35:49+09:00"}
+{"run_id": "E-0183-q-g7", "event": "done", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "worker ended (queue exhausted/stopped)", "at": "2026-12-21T07:35:49+09:00"}
+
+exec
+/bin/bash -lc "cd ../..; ls /SSD/actquant_rloop/E-0183/score; cat code/a183.py code/queue_score183.sh; grep -nE 'P[123]|R[12]|B2old|B2cT|512|seed|GPU' results/frozen183.md; grep -nE 'diff|B1|B2|HX|d7q' results/A.json | head -35; head -25 results/ledger183.json; ls ../E-01{78,80}/results" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+ succeeded in 0ms:
+ls: cannot access '/SSD/actquant_rloop/E-0183/score': No such file or directory
+"""E-0183 step A: per-layer width diff B2 vs HX1017 vs d7q(=DB7 plan under quad); exact B1 vs B2c; ledger by() of every plan."""
+import sys, json, numpy as np, torch
+sys.path.insert(0, '/SSD/actquant_rloop/E-0172/code'); import lib157 as L
+R = '/SSD/actquant_rloop'
+def bits(f): d = torch.load(f, map_location='cpu', weights_only=False); return np.concatenate([d['plan'][k][0].numpy() for k in sorted(d['plan'])]).astype(int)
+P = dict(HX1017=bits(f'{R}/E-0172/plans/HX1017.pt'), d7q=bits(f'{R}/E-0172/plans/DB7.pt'), DB7_E0177=bits(f'{R}/E-0177/plans/DB7.pt'))
+for n in ('B1', 'B1c', 'B2', 'B2c'): P[n] = bits(f'{R}/E-0178/alloc/{n}.pt')
+out = dict(by={k: L.by(v) for k, v in P.items()}, hist={k: {int(w): int((v == w).sum()) for w in (2, 3, 4, 6, 8)} for k, v in P.items()})
+out['DB7_same_file_as_E0172'] = bool((P['d7q'] == P['DB7_E0177']).all())
+for a, b in (('B2', 'HX1017'), ('B2', 'd7q'), ('HX1017', 'd7q'), ('B1', 'B2c'), ('B1', 'B1c'), ('B1c', 'B2c')): out[f'ndiff_{a}_{b}'] = int((P[a] != P[b]).sum())
+out['B1_equals_B2c'] = bool((P['B1'] == P['B2c']).all())
+rows = []
+for l in range(24):
+    s = slice(l * 32, (l + 1) * 32); r = dict(layer=l)
+    for n in ('HX1017', 'B2', 'd7q', 'B1', 'B2c'): r[n + '_sumbits'] = int(P[n][s].sum()); r[n + '_bytes'] = int(sum(L.hb(int(x)) for x in P[n][s])); r[n + '_hist'] = [int((P[n][s] == w).sum()) for w in (2, 3, 4, 6, 8)]
+    r['n_diff_B2_HX'] = int((P['B2'][s] != P['HX1017'][s]).sum()); r['n_diff_B2_d7q'] = int((P['B2'][s] != P['d7q'][s]).sum()); r['n_diff_HX_d7q'] = int((P['HX1017'][s] != P['d7q'][s]).sum())
+    r['bytes_B2_minus_HX'] = r['B2_bytes'] - r['HX1017_bytes']; r['bytes_d7q_minus_HX'] = r['d7q_bytes'] - r['HX1017_bytes']
+    rows.append(r)
+out['layers'] = rows
+json.dump(out, open('/SSD/actquant_rloop/E-0183/results/A.json', 'w'), indent=1)
+print(json.dumps({k: v for k, v in out.items() if k != 'layers'}, indent=1))
+print('layer | HX hist(2,3,4,6,8) | B2 hist | d7q hist | B2-HX bytes | d7q-HX bytes | #diff B2/HX')
+for r in rows: print(r['layer'], r['HX1017_hist'], r['B2_hist'], r['d7q_hist'], r['bytes_B2_minus_HX'], r['bytes_d7q_minus_HX'], r['n_diff_B2_HX'])
+#!/bin/bash
+# queue_score170.sh GPU QUEUE : worker of the E-0170 scoring queue (copy of E-0169 queue_score169.sh; E-0170 claim / score dirs). Columns TAG PLANFILE TASK SEED ITEMS OUTDIR CAP ENVFILE SERVEFILE.
+# can use the p1 engine. Workers share one queue file through claim directories (a line runs once, in line order). Line: TAG PLANFILE TASK SEED ITEMS OUTDIR CAP ENVFILE SERVEFILE
+# Resume: delete claims/TAG of an unfinished line and start the worker again; run168.py skips item ids already in TAG.jsonl. The GPU must show < 100 MiB (checked 3 times, 20 s apart) before every launch.
+G=$1; Q=$2; X=/SSD/actquant_rloop/E-0183; X168=/SSD/actquant_rloop/E-0168; J=$X/jobs_remote.jsonl; mkdir -p $X/claims $X/logs
+free() { for i in 1 2 3; do u=$(nvidia-smi -i $G --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' '); [ "$u" -lt 100 ] || return 1; sleep 20; done; return 0; }
+while read TAG PLAN TASK SEED ITEMS OUT CAP ENVF SERVE; do
+  [ -z "$TAG" ] && continue
+  mkdir $X/claims/$TAG 2>/dev/null || continue
+  [ -n "$E170_SKIPFREE" ] || until free; do sleep 60; [ -e $X/STOP ] && exit 0; done      # E170_SKIPFREE=1: the caller (chain170.sh stage) already holds the GPU
+  [ "$ENVF" = "-" ] || [ -z "$ENVF" ] && ENVF=$X168/code/env168e.sh; [ "$SERVE" = "-" ] || [ -z "$SERVE" ] && SERVE=$X168/code/serve168.sh
+  s=$(date +%s); echo "{\"run_id\": \"E-0183-$TAG\", \"event\": \"started\", \"t\": $s, \"gpu\": $G, \"gpu_type\": \"RTX PRO 6000\"}" >> $J
+  ( source $ENVF; export TRITON_CACHE_DIR=$X/triton_${TAG}; cd $X
+    CUDA_VISIBLE_DEVICES=$G $SERVE $TAG $PLAN $TASK $SEED $ITEMS $OUT ${CAP:-16384} && \
+    python /SSD/actquant_rloop/E-0169/p3/score169.py $OUT/$TAG.jsonl --task $TASK --out $OUT/pu_$TAG.jsonl > $OUT/$TAG.score.log 2>&1 )
+  rc=$?; e=$(date +%s); echo "{\"run_id\": \"E-0183-$TAG\", \"event\": \"end\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e, \"gpu\": $G}" >> $J
+  rm -rf $X/triton_${TAG}
+done < $Q
+4:T = 6,997,856 B deployed (engine arrays 6,997,760 + 96) = HX1017's. Earlier DP plans (B1, B2, B2c, DB7) were at 6,998,368 B (512 B above HX1017): B2, B2c, DB7 are re-optimized at exactly T (exact-budget DP, same costs); B2T differs from the old B2 in 3 heads, DB7T from DB7 in 3 heads, B2cT from B2c in 3 heads. B2old (6,998,368) is scored as a bridge only.
+9:| B2old | 6,998,368 | 6,998,272 | 6,998,368 | 96960de941eb6e5154ab7f1e34cc26e01d8f59496d4d70f0c3106287a0b195d3 | 359 | 3 | 539/87/35/52/55 |
+11:| B2cT | 6,997,856 | 6,997,760 | 6,997,856 | 7a551e337ee1a801b4e2753b16c440be5a3cf6851cef96430b05da5d73c9ee62 | 343 | 417 | 381/264/50/24/49 |
+23:Costs: B2T = exact DP over B2 cost (E-0178 cost_fit.npz 'B2'); B2cT = same on 'B2c' (flat, unit sensitivity); DB7T = Eq. 8 (calib152 cost, ALPHA); C5q = C5 label-gradient cost (E-0179 agg3 cost3.npz c5, quad-priced columns 2q,3,4,6,8), C5n = nearest-priced columns (2n,3,4,6,8): recorded and ledger-checked, NOT scored (C5q is the DP over the quad-priced table, matching the quad deployment).
+24:Step A: B1 != B2c (25 heads differ; B1c == B2c exactly, 0 differ) so B2c (as B2cT) is scored in C.
+30:quad codec (E-0180 env170_quad.sh), W4 awqclipstd, K3 g128, PW-S8, seed 162001, cap 16,384, E-0180 engine copy via queue_score170 pattern (queue.txt sha256 e727ed60e3e1fb6e90937ada535963379798dac5179d1f2c3ef1914eb7337961), same engine/batch per task for every arm: MATH 200 (E-0178 PoC set, sha 1524d5ca...), Zebra 546 manifest (B panel: HX1017, B2T, B2old, H0_5, H6_11, H12_17, H18_23, CTRL) and Zebra 150 (E-0180 draw random.Random(0).sample of the 546; C panel: HX1017, C5q, DB7T, B2cT; B2T/DB7T also scored here for the B-C bridge only through the 546 rows). Earlier rows are not reused; HX1017 on MATH200 is token-checked against E-0180 quad rerun (expected 200/200 identical). Metrics: accuracy (capped = wrong), cap rate, finished accuracy, Zebra 'solution' retention (tasks99.zebra_score 'parsed') among ALL items and among finished. Paired item bootstrap, 4,000 resamples, seed 183, percentile 95% CI. DEVELOPMENT DATA ONLY: these 200 MATH + 546/150 Zebra items informed the B2 diagnosis and now select candidates; a published-method comparison needs independent fresh items.
+33:P1 (block localization): the block where B2T removed the most width is 0-5 (171 bits over 66 heads vs 6-11 88/44, 12-17 91/62, 18-23 49/44). Prediction: H0_5 closes >= 50% of the Zebra retention(all) gap between B2T and HX1017; H6_11, H12_17, H18_23 each close < 25%; CTRL retention(all) within 10 pp of B2T's. If no hybrid closes >= 25% the retention loss is distributed over blocks (no single block).
+34:P2: B2T reproduces the E-0178 profile (MATH above HX1017 by +4 to +9 pp; Zebra accuracy below 40, retention(all) below 40%); B2old ~ B2T (3-head difference).
+35:P3 (C panel): C5q DP does not beat HX1017 on MATH 200 with CI lower bound > 0 (my probability 25%); it keeps Zebra retention(all) within 10 pp of HX1017 (probability 50%) because C5 was measured on template+W4 traces; B2cT (flat, never scored before) lands between B1 (-57) and HX1017 on MATH (probability 70%), so the +64 pp 'B2 vs B1' contrast was mostly the S_l factor only if B2cT is also far below B2T.
+39:R1 (hybrid rescue, plan rule, F1/F4): hybrid X 'restores retention' iff (a) retention(all) paired diff vs B2T has CI lower bound > 0 AND (b) retention(all) vs CTRL paired diff lower bound > 0 (otherwise the effect is attributed to the compensation) AND (c) retention among finished >= 95% of HX1017's and retention(all) point estimate >= 95% of HX1017's AND (d) cap rate not above HX1017's by CI (CI of cap diff does not lie entirely above 0) AND (e) MATH paired diff vs HX1017 lower bound > 0. (a)-(d) without (e) = retention restored without MATH gain; a rescue names a candidate BLOCK only, not heads.
+40:R2 (C5 vs BOTH DB7T and HX1017; screening toward G-80, no published-method claim): C5q 'advances' iff MATH paired diff lower bound > 0 vs DB7T AND vs HX1017, AND no Zebra loss vs HX1017: paired Zebra(150) accuracy diff lower bound > -3 pp AND retention(all) not below HX1017's by CI (the CI of the paired difference does not lie entirely below 0) AND cap rate not above HX1017's by CI (the CI of the paired difference does not lie entirely above 0). 'Loses' iff the MATH paired upper bound < 0 vs either. Everything else = unresolved. The same Zebra test is reported against DB7T. B2cT is a reported contrast, not a candidate.
+3:  "HX1017": 6997856,
+4:  "d7q": 6998368,
+6:  "B1": 6998368,
+7:  "B1c": 6998368,
+8:  "B2": 6998368,
+9:  "B2c": 6998368
+12:  "HX1017": {
+19:  "d7q": {
+33:  "B1": {
+40:  "B1c": {
+47:  "B2": {
+54:  "B2c": {
+63: "ndiff_B2_HX1017": 359,
+64: "ndiff_B2_d7q": 316,
+65: "ndiff_HX1017_d7q": 229,
+66: "ndiff_B1_B2c": 25,
+67: "ndiff_B1_B1c": 25,
+68: "ndiff_B1c_B2c": 0,
+69: "B1_equals_B2c": false,
+73:   "HX1017_sumbits": 155,
+74:   "HX1017_bytes": 340736,
+75:   "HX1017_hist": [
+82:   "B2_sumbits": 147,
+83:   "B2_bytes": 325888,
+84:   "B2_hist": [
+91:   "d7q_sumbits": 150,
+92:   "d7q_bytes": 332032,
+93:   "d7q_hist": [
+100:   "B1_sumbits": 77,
+101:   "B1_bytes": 188672,
+102:   "B1_hist": [
+109:   "B2c_sumbits": 76,
+110:   "B2c_bytes": 187392,
+111:   "B2c_hist": [
+118:   "n_diff_B2_HX": 15,
+grep: write error: Broken pipe
+{
+ "HX1017": {
+  "bytes_per_seq_engine_fn": 6997760,
+  "dm": 1,
+  "MF": 8,
+  "bytes_per_row_total": 6997760.0,
+  "by_array_per_row": {
+   "codes": 4659200.0,
+   "aux": 716544.0,
+   "qp": 786432.0,
+   "qps": 24576.0,
+   "qv": 786432.0,
+   "qvs": 24576.0
+  },
+  "counter_bytes_per_row": 4,
+  "layers": 24,
+  "expected": 6997856
+ },
+ "B2old": {
+  "bytes_per_seq_engine_fn": 6998272,
+  "dm": 1,
+  "MF": 8,
+  "bytes_per_row_total": 6998272.0,
+  "by_array_per_row": {
+   "codes": 4569088.0,
+../E-0178/results:
+conf178.log
+heldcheck178.json
+logs
+poc178.log
+probes
+
+../E-0180/results:
+finding.md
+p1
+poc
+qual
+
+exec
+/bin/bash -lc "cd ../..; grep -nE 'layer\"|bytes_.*minus' results/A.json; grep -nE '"'^ "|expected'"' results/ledger183.json; grep -nE 'cost|dp|diff|B2|DB7|C5' code/mk183.py; cat code/mkqueue183.py; grep -nE 'B1|B2|HX1017' ../E-0178/results/poc178.log | cut -c1-180 | tail -20; grep -nE '81.3|80.5|84.0|identical' ../E-0180/results/finding.md | cut -c1-360; ls ../E-0180/results/poc; ls ../E-0169/p3/score169.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+ exited 2 in 0ms:
+72:   "layer": 0,
+121:   "bytes_B2_minus_HX": -14848,
+122:   "bytes_d7q_minus_HX": -8704
+125:   "layer": 1,
+174:   "bytes_B2_minus_HX": 66048,
+175:   "bytes_d7q_minus_HX": -6144
+178:   "layer": 2,
+227:   "bytes_B2_minus_HX": -70400,
+228:   "bytes_d7q_minus_HX": -2816
+231:   "layer": 3,
+280:   "bytes_B2_minus_HX": -82944,
+281:   "bytes_d7q_minus_HX": -12800
+284:   "layer": 4,
+333:   "bytes_B2_minus_HX": -77824,
+334:   "bytes_d7q_minus_HX": 1792
+337:   "layer": 5,
+386:   "bytes_B2_minus_HX": -54528,
+387:   "bytes_d7q_minus_HX": -16640
+390:   "layer": 6,
+439:   "bytes_B2_minus_HX": 115456,
+440:   "bytes_d7q_minus_HX": 11776
+443:   "layer": 7,
+492:   "bytes_B2_minus_HX": 23808,
+493:   "bytes_d7q_minus_HX": 20736
+496:   "layer": 8,
+545:   "bytes_B2_minus_HX": -72192,
+546:   "bytes_d7q_minus_HX": 4864
+549:   "layer": 9,
+598:   "bytes_B2_minus_HX": 65024,
+599:   "bytes_d7q_minus_HX": 36864
+602:   "layer": 10,
+651:   "bytes_B2_minus_HX": 167936,
+652:   "bytes_d7q_minus_HX": -1536
+655:   "layer": 11,
+704:   "bytes_B2_minus_HX": -63232,
+705:   "bytes_d7q_minus_HX": -9728
+708:   "layer": 12,
+757:   "bytes_B2_minus_HX": 204288,
+758:   "bytes_d7q_minus_HX": -18176
+761:   "layer": 13,
+810:   "bytes_B2_minus_HX": -52992,
+811:   "bytes_d7q_minus_HX": -22528
+814:   "layer": 14,
+863:   "bytes_B2_minus_HX": -48640,
+864:   "bytes_d7q_minus_HX": -17408
+867:   "layer": 15,
+916:   "bytes_B2_minus_HX": -20224,
+917:   "bytes_d7q_minus_HX": 2304
+920:   "layer": 16,
+969:   "bytes_B2_minus_HX": -5376,
+970:   "bytes_d7q_minus_HX": 9984
+973:   "layer": 17,
+1022:   "bytes_B2_minus_HX": -12288,
+1023:   "bytes_d7q_minus_HX": -7680
+1026:   "layer": 18,
+1075:   "bytes_B2_minus_HX": -11520,
+1076:   "bytes_d7q_minus_HX": 4352
+1079:   "layer": 19,
+1128:   "bytes_B2_minus_HX": -5120,
+1129:   "bytes_d7q_minus_HX": 4096
+1132:   "layer": 20,
+1181:   "bytes_B2_minus_HX": -7680,
+1182:   "bytes_d7q_minus_HX": 1536
+1185:   "layer": 21,
+1234:   "bytes_B2_minus_HX": -16896,
+1235:   "bytes_d7q_minus_HX": 8704
+1238:   "layer": 22,
+1287:   "bytes_B2_minus_HX": -9728,
+1288:   "bytes_d7q_minus_HX": 6144
+1291:   "layer": 23,
+1340:   "bytes_B2_minus_HX": -15616,
+1341:   "bytes_d7q_minus_HX": 11520
+2: "HX1017": {
+17:  "expected": 6997856
+19: "B2old": {
+34:  "expected": 6997856
+36: "B2T": {
+51:  "expected": 6997856
+53: "B2cT": {
+68:  "expected": 6997856
+70: "DB7T": {
+85:  "expected": 6997856
+87: "C5q": {
+102:  "expected": 6997856
+104: "C5n": {
+119:  "expected": 6997856
+121: "H0_5": {
+136:  "expected": 6997856
+138: "H6_11": {
+153:  "expected": 6997856
+155: "H12_17": {
+170:  "expected": 6997856
+172: "H18_23": {
+187:  "expected": 6997856
+189: "CTRL": {
+204:  "expected": 6997856
+2:DP = lib157.dp with the EXACT budget (v[bu], not argmin over <=), costs as named. Template plan file = DB7.pt (as dp178.save_plan).
+3:Hybrids: B2T with HX1017 widths on layer block X (192 heads), bytes repaired by a frozen deterministic greedy on heads OUTSIDE X (B2 cost per byte, moves that would overshoot the exact target are skipped).
+10:HXF = f'{R}/E-0172/plans/HX1017.pt'; DBF = f'{R}/E-0172/plans/DB7.pt'; hx = bits(HXF); db7 = bits(DBF); b2old = bits(f'{R}/E-0178/alloc/B2.pt'); b1 = bits(f'{R}/E-0178/alloc/B1.pt'); b2c_old = bits(f'{R}/E-0178/alloc/B2c.pt')
+12:cf = np.load(f'{R}/E-0178/alloc/cost_fit.npz'); cB2 = cf['B2'].astype(float); cB2c = cf['B2c'].astype(float)
+13:c5 = np.load(f'{R}/E-0179/agg3/cost3.npz')['c5'].astype(float); c5q = c5[:, [0, 1, 2, 3, 4]]; c5n = c5[:, [5, 1, 2, 3, 4]]
+14:eq8 = np.load(f'{R}/E-0128/p52/calib152.npz')['cost'][:, :5].astype(float)
+16:def dp_exact(cost, budget_units):
+17:    N, Cn = cost.shape; units = np.tile(L.UNITS, (N, 1)); v = np.full(budget_units + 1, np.inf); v[0] = 0.; back = np.full((N, budget_units + 1), -1, dtype=np.int8)
+21:            u = int(units[i, j]); t = v[:budget_units + 1 - u] + cost[i, j]; bt = t < nx[u:]; nx[u:][bt] = t[bt]; back[i, u:][bt] = j
+26:def dpplan(c): return dp_exact(c, bu)
+27:def greedy(b, cost, heads, target_delta):
+28:    """move bytes by exactly target_delta (+ = add bytes, - = remove) using single menu-step moves on `heads`, best cost-change per byte first, skipping moves that overshoot. returns (b, touched, remaining)."""
+37:            dc = cost[h, j] - cost[h, i]                                          # cost change
+38:            key = dc / abs(db)                                                    # lower is better (negative = cost falls)
+43:def finish(b, cost, allowed, touched, rem):
+44:    """exact fix for a remainder `rem` bytes the single-step greedy cannot hit: exact DP (B2 cost) over S = the K untouched allowed heads (touched heads stay as the greedy left them) with the smallest |marginal cost per byte| of an up/down step."""
+50:        if i > 0: v.append(abs(cost[h, i - 1] - cost[h, i]) / (HB[i] - HB[i - 1]))
+51:        if i < 4: v.append(abs(cost[h, i + 1] - cost[h, i]) / (HB[i + 1] - HB[i]))
+56:        try: nb = dp_exact(cost[S], bu_s)
+64:        diff_HX1017=int((b != hx).sum()), diff_B2T=None)
+67:tmpl_same = all(torch.equal(torch.as_tensor(tmh['plan'][k][1]), torch.as_tensor(tmd['plan'][k][1])) for k in tmh['plan']); print('template w equal HX1017 vs DB7:', tmpl_same, 'top keys', [k for k in tmh if k != 'plan'] == [k for k in tmd if k != 'plan'])
+68:P = {}; P['HX1017'] = hx.copy(); P['B2old'] = b2old; P['B2T'] = dpplan(cB2); P['B2cT'] = dpplan(cB2c); P['DB7T'] = dpplan(eq8 * L.ALPHA); P['C5q'] = dpplan(c5q); P['C5n'] = dpplan(c5n)
+71:b2t = P['B2T']; info = {}
+74:    X = hm(ls); b = b2t.copy(); b[X] = hx[X]; delta = L.by(b) - T                         # >0: restore costs bytes, shave outside
+75:    outside = np.setdiff1d(np.arange(768), X); bb, touched, rem = greedy(b, cB2, outside, -delta); bb, touched = finish(bb, cB2, outside, touched, rem); assert L.by(bb) == T, nm
+80:b, t1, r1 = greedy(b, cB2, np.setdiff1d(all_, hm(blocks['0_5'])), -D['0_5']); b, t1 = finish(b, cB2, np.setdiff1d(all_, hm(blocks['0_5'])), t1, r1)
+81:cand2 = np.setdiff1d(np.setdiff1d(all_, hm(blocks['6_11'])), np.array(sorted(t1))); b, t2, r2 = greedy(b, cB2, cand2, -D['6_11']); b, t2 = finish(b, cB2, cand2, t2, r2)
+84:    pool = np.setdiff1d(all_, np.array(sorted(touched))); b, t3, r3 = greedy(b, cB2, pool, net); touched |= t3; b, touched = finish(b, cB2, pool, touched, r3)
+86:info['CTRL'] = dict(shave_bytes=int(D['0_5']), add_bytes=int(-D['6_11']), net_fix=int(net), n_changed_vs_B2T=int((b != b2t).sum()))
+89:    m = save(nm, b); m['diff_B2T'] = int((b != b2t).sum()); m['diff_DB7_E0177'] = int((b != db7).sum()); m.update(info.get(nm, {})); meta[nm] = m
+90:    print(nm, m['by'], m['hist'], 'diff HX', m['diff_HX1017'], 'diff B2T', m['diff_B2T'])
+94:    X = hm(ls); stat[nm] = dict(heads_narrowed_by_B2T=int((b2t[X] < hx[X]).sum()), bits_removed=int(np.maximum(hx[X] - b2t[X], 0).sum()), bytes_B2T_minus_HX=int(sum(L.hb(int(x)) for x in b2t[X]) - sum(L.hb(int(x)) for x in hx[X])))
+95:json.dump(dict(T=T, plans=meta, block_stats=stat, template_w_equal=tmpl_same, ties={a + '==' + c: bool(np.array_equal(P[a], P[c])) for a in P for c in P if a < c and np.array_equal(P[a], P[c])}, B1_eq_B2c_old=bool((b1 == b2c_old).all()), B2cT_vs_B2c_old=int((P['B2cT'] != b2c_old).sum())), open(f'{OUT}/plans183.json', 'w'), indent=1)
+"""E-0183 queue (queue_score170.sh line format: TAG PLAN TASK SEED ITEMS OUT CAP ENVF SERVE). quad codec (E-0180 env170_quad.sh), seed 162001, cap 16384, E-0180 engine copy.
+B panel: arms x {math200, zebra546}; C panel: arms x {math200, zebra150}. usage: mkqueue183.py OUTFILE"""
+import sys
+X = '/SSD/actquant_rloop/E-0183'; E0 = '/SSD/actquant_rloop/E-0180'; PL = X + '/plans'; OUT = X + '/score'; SERVE = E0 + '/code/serve170.sh'; ENV = E0 + '/code/env170_quad.sh'
+M = E0 + '/poc/math200.json'; Z150 = E0 + '/poc/zebra150.json'; Z546 = '/SSD/actquant_rloop/E-0169/p3/items_final/ZEBRA_MANIFEST169.json'; seed = 162001
+def ln(arm, task, items, tag): return f"{arm}_{tag} {PL}/{arm}.pt {task} {seed} {items} {OUT} 16384 {ENV} {SERVE}"
+L = []
+for arm in ('HX1017', 'B2T'): L += [ln(arm, 'math', M, 'math200'), ln(arm, 'zebra', Z546, 'zebra546')]
+for arm in ('C5q', 'DB7T', 'B2cT'): L += [ln(arm, 'math', M, 'math200'), ln(arm, 'zebra', Z150, 'zebra150')]
+L += [ln('HX1017', 'zebra', Z150, 'zebra150')]
+for arm in ('H0_5', 'H6_11', 'H12_17', 'H18_23', 'CTRL', 'B2old'): L += [ln(arm, 'math', M, 'math200'), ln(arm, 'zebra', Z546, 'zebra546')]
+open(sys.argv[1], 'w').write('\n'.join(L) + '\n'); print(len(L), 'lines')
+5:hx_math_s1 quad /SSD/actquant_rloop/E-0169/p4/PLANS/HX1017.pt math 162001 /SSD/actquant_rloop/E-0178/poc/math200.json /SSD/actquant_rloop/E-0178/poc/out
+6:b1_math_s1 quad /SSD/actquant_rloop/E-0178/alloc/B1.pt math 162001 /SSD/actquant_rloop/E-0178/poc/math200.json /SSD/actquant_rloop/E-0178/poc/out
+7:b2_math_s1 quad /SSD/actquant_rloop/E-0178/alloc/B2.pt math 162001 /SSD/actquant_rloop/E-0178/poc/math200.json /SSD/actquant_rloop/E-0178/poc/out
+9:- Encoded-index equality DM 7 vs DM 5 on identical inputs (kernel gdn126s.step, E-0159 capture, layers 0,5,11,17,23, step 0 and slot-change step, 7,139,200 values): 0 unequal in codes, aux, queue arrays and o (eqidx.json). Replay: 0 of 1.41e10 stored levels unequal between enc_mode(7) and enc_mode(5) on the same U, s, u.
+12:- DM 5 engine hash unchanged vs E-0175 (8a23a27e...), switch-off sha c8bd92c0..., ledger 6,997,760 B for DM 0/5/7 (identical; E-0175's own ledger file gives the same 6,997,760).
+32:- quad, E-0178 HX1017 rows 80.5 | 15.5 | 95.3 (169);  quad rerun here 80.5 | 15.5 | 95.3 (169)
+38:- quad E-0173 81.3 | 16.7 | 97.6 (125) | 97.6% | 82.0%;  quad rerun 81.3 | 16.7 | 97.6 (125) | 98.4% | 84.0%
+47:| weylsd - weyl (rerun, same batch) | -58.5 [-65.0, -51.5] | -77.3 [-84.0, -70.7] |
+53:- quad rerun vs E-0178 HX1017 rows: 200 of 200 generated token sequences identical (same items, seed, batch 200, engine path, code): the E-0178 rows are an exact reference and the rerun reproduces them. 
+55:- Not mixed: E-0173 quad MATH (76.5) sits 4.0 pp below the E-0178 rows on the same items (CI [-9, +1]); both reported, conclusions identical.
+58:Subtraction with the published linear phase does not rescue Weyl, it breaks it: MATH 9.0 vs 68.5 (non-subtractive Weyl) vs 80.5 (quad), caps 78 %, and Zebra generations lose the required "solution" object (retained in 36 % of the finished ones vs 96-98 %). The replay shows why: error grows geometrically from the first writes (2-3x rtn at t=63), consistent
+p3
+poc
+results_analysis180.json
+ls: cannot access '../E-0169/p3/score169.py': No such file or directory
+
+exec
+/bin/bash -lc "cd ../..; grep -Pzo '\"B2_hist\": \\[["'^]]+'"\\]' results/A.json | tr -d ' \\n' | tr '\\0' '\\n'; grep -n 'bytes_per_seq_engine' results/ledger183.json; grep -nE 'diff_B2T|diff_DB7|old|template' results/plans183.json | head -15; tail -5 results/plans183.json; cat code/ledger183.sh; grep -nE '61.7|87.5|23.5|64.0|7.0 ' ../E-0178/{log.md,results.jsonl,results/conf178.log} | cut -c1-350 | tail -12; find ../E-0169 -name score169.py; ls ../E-0178/code | grep -E 'cost|dp|fit'; grep -nE 'B2c|B2["'^a-z]'"' ../E-0178/code/*fit*.py | head -15; grep -nE 'math|zebra' results/analysis183.json | head -22" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+ succeeded in 0ms:
+"B2_hist":[11,3,2,10,6]
+"B2_hist":[17,1,1,2,11]
+"B2_hist":[28,4,0,0,0]
+"B2_hist":[31,1,0,0,0]
+"B2_hist":[22,9,1,0,0]
+"B2_hist":[15,13,3,1,0]
+"B2_hist":[8,2,6,4,12]
+"B2_hist":[3,18,5,5,1]
+"B2_hist":[32,0,0,0,0]
+"B2_hist":[7,8,11,5,1]
+"B2_hist":[1,6,3,15,7]
+"B2_hist":[32,0,0,0,0]
+"B2_hist":[2,0,3,10,17]
+"B2_hist":[31,1,0,0,0]
+"B2_hist":[32,0,0,0,0]
+"B2_hist":[19,13,0,0,0]
+"B2_hist":[27,5,0,0,0]
+"B2_hist":[32,0,0,0,0]
+"B2_hist":[31,1,0,0,0]
+"B2_hist":[30,2,0,0,0]
+"B2_hist":[32,0,0,0,0]
+"B2_hist":[32,0,0,0,0]
+"B2_hist":[32,0,0,0,0]
+"B2_hist":[32,0,0,0,0]
+3:  "bytes_per_seq_engine_fn": 6997760,
+20:  "bytes_per_seq_engine_fn": 6998272,
+37:  "bytes_per_seq_engine_fn": 6997760,
+54:  "bytes_per_seq_engine_fn": 6997760,
+71:  "bytes_per_seq_engine_fn": 6997760,
+88:  "bytes_per_seq_engine_fn": 6997760,
+105:  "bytes_per_seq_engine_fn": 6997760,
+122:  "bytes_per_seq_engine_fn": 6997760,
+139:  "bytes_per_seq_engine_fn": 6997760,
+156:  "bytes_per_seq_engine_fn": 6997760,
+173:  "bytes_per_seq_engine_fn": 6997760,
+190:  "bytes_per_seq_engine_fn": 6997760,
+16:   "diff_B2T": 358,
+17:   "diff_DB7_E0177": 229
+19:  "B2old": {
+20:   "file": "/SSD/actquant_rloop/E-0183/plans/B2old.pt",
+31:   "diff_B2T": 3,
+32:   "diff_DB7_E0177": 316
+46:   "diff_B2T": 0,
+47:   "diff_DB7_E0177": 315
+61:   "diff_B2T": 417,
+62:   "diff_DB7_E0177": 394
+76:   "diff_B2T": 316,
+77:   "diff_DB7_E0177": 3
+91:   "diff_B2T": 383,
+92:   "diff_DB7_E0177": 370
+106:   "diff_B2T": 386,
+ "template_w_equal": true,
+ "ties": {},
+ "B1_eq_B2c_old": false,
+ "B2cT_vs_B2c_old": 3
+}#!/bin/bash
+# E-0183: engine's own ledger (bytes_per_seq via ledger170.py, E-0180 engine copy) for every plan under quad (DM 1). usage: ledger183.sh GPU
+X=/SSD/actquant_rloop/E-0183; X180=/SSD/actquant_rloop/E-0180; mkdir -p $X/results/ledger; cd $X/results/ledger
+source $X180/code/env170e.sh
+export CUDA_VISIBLE_DEVICES=$1 E98T_MARGIN=4 E126_S=1 E126_AUTO=$X159/auto159.json:auto_max E93_MF=8 E126_BP=0 E169_CHUNK=128
+for p in HX1017 B2old B2T B2cT DB7T C5q C5n H0_5 H6_11 H12_17 H18_23 CTRL; do
+  E170_DM=1 python3 -u $X180/code/ledger170.py $X/plans/$p.pt ledger_${p}_dm1.json > ledger_${p}_dm1.log 2>&1; echo "$p dm1 rc $?"
+done
+echo LEDGER-DONE
+grep: ../E-0178/log.md: No such file or directory
+grep: ../E-0178/results.jsonl: No such file or directory
+../E-0178/results/conf178.log:3:math b2: n 1460 acc 84.5 cap 12.0 | vs hx +6.2 pp [+4.0, +8.4] (730 items)
+../E-0178/results/conf178.log:5:zebra b2: n 1092 acc 24.2 cap 21.5 | vs hx -61.7 pp [-64.8, -58.5] (546 items)
+../E-0169/code/score169.py
+../E-0169/code/p4/score169.py
+dp178.py
+grep: ../E-0178/code/*fit*.py: No such file or directory
+3:  "HX1017|math200": {
+10:  "B2T|math200": {
+17:  "C5q|math200": {
+24:  "DB7T|math200": {
+31:  "B2cT|math200": {
+38:  "HX1017|zebra546": {
+47:  "B2T|zebra546": {
+56:  "C5q|zebra150": {
+65:  "DB7T|zebra150": {
+76:  "B2T-HX1017|math200": {
+88:  "C5q-HX1017|math200": {
+100:  "DB7T-HX1017|math200": {
+112:  "B2cT-HX1017|math200": {
+124:  "B2cT-B2T|math200": {
+136:  "C5q-DB7T|math200": {
+148:  "C5q-B2cT|math200": {
+160:  "B2cT-DB7T|math200": {
+172:  "B2T-HX1017|zebra546": {
+189:  "C5q-DB7T|zebra150": {
+209:   "math_vs_DB7T": [
+214:   "math_vs_HX1017": [
+219:   "zebra_vs_HX1017": null,
+
+exec
+/bin/bash -lc "cd ../..; ls ../E-0178; cat ../E-0178/results/poc178.log | tail -10; grep -nE 'B2|S_l|fit' ../E-0178/code/dp178.py | head -22; grep -nE 'parsed|hit_cap|value|zebra' ../E-0169/code/score169.py; grep -nE '162001|81.3|84.0|200/200' ../E-0180/results/poc/results_analysis180.json | cut -c1-120 | head; grep -nE 'gpu|GPU|hour' plan.md; grep -nE '23.5|87.5|61.7|7.0 ' ../E-0178/*.md | cut -c1-250 | head -14; grep -n 'expected\\|counter' ../E-0180/code/ledger170.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+ succeeded in 67ms:
+calls
+code
+jobs.jsonl
+report.md
+results
+b1_math_s1 quad /SSD/actquant_rloop/E-0178/alloc/B1.pt math 162001 /SSD/actquant_rloop/E-0178/poc/math200.json /SSD/actquant_rloop/E-0178/poc/out
+b2_math_s1 quad /SSD/actquant_rloop/E-0178/alloc/B2.pt math 162001 /SSD/actquant_rloop/E-0178/poc/math200.json /SSD/actquant_rloop/E-0178/poc/out
+c2dp_math_s1 quad /SSD/actquant_rloop/E-0179/plans/C2DP.pt math 162001 /SSD/actquant_rloop/E-0178/poc/math200.json /SSD/actquant_rloop/E-0178/poc/out
+2026-12-20T11:36:02+00:00 poc launch: 4 arms x 200 MATH, seed 162001
+rows 800
+b1: n 200 acc 23.5 cap 76.0 | vs hx -57.0 pp [-64.0, -50.0]
+b2: n 200 acc 87.5 cap 10.0 | vs hx +7.0 pp [+2.0, +12.0]
+c2dp: n 200 acc 63.5 cap 35.5 | vs hx -17.0 pp [-23.0, -10.5]
+hx: n 200 acc 80.5 cap 15.5
+2026-12-20T11:56:14+00:00 poc done
+2:Tables [768 heads (layer*32 + head), 5 widths {2,3,4,6,8}] built ONLY from the 'cal' traces (split178.json) of rep178 outputs (t{k}_L{j}.npz) and, for B2, S178_cal.json (per-layer mean 1/r^2):
+5:  B2  price = S_l x flat;   B2c = 1 x flat  (identical numbers to B1c => identical allocation: reported as an exact tie).
+44:fit = tables('cal'); S = None
+46:cost = {'B1': fit['B1'], 'B1c': fit['B1c']}
+47:if S is not None: cost['B2'] = fit['flat'] * np.repeat(S, 32)[:, None]; cost['B2c'] = fit['flat'].copy()
+56:# ---- frozen exchanges (chosen from the fit table only; widths of HX1017: donor 3 -> 2, recipient 2 -> 3, same bytes)
+61:ex['B2_L22_H12_H16'] = dict(donor=head(22, 12), recipient=head(22, 16), note='HX1017: L22 H12 = 3 bits, H16 = 2 bits; exchange = H12 -> 2, H16 -> 3', hx_widths=[int(hx[head(22, 12)]), int(hx[head(22, 16)])])
+68:            du = dprice(cost['B2c'], d_, r_); dw = dprice(cost['B2'], d_, r_)
+72:    if best: ex['B2_cross_layer'] = dict(donor=best[1][0], recipient=best[1][1], note='byte-neutral cross-layer HX1017 pair (3->2 / 2->3) where unit-sensitivity and S-weighted prices disagree in sign, largest min(|d_unit|, |d_S|)', hx_widths=[int(hx[best[1][0]]), int(hx[best[1][1]])])
+75:    e['eq8_delta'] = float(dprice(C7, d_, r_)); e['B1_delta_fit'] = float(dprice(cost['B1'], d_, r_)); e['flat_delta_fit'] = float(dprice(cost['B1c'], d_, r_))
+76:    if S is not None: e['B2_delta_fit'] = float(dprice(cost['B2'], d_, r_)); e['unit_delta_fit'] = float(dprice(cost['B2c'], d_, r_)); e['S_donor'] = float(S[d_ // 32]); e['S_recipient'] = float(S[r_ // 32])
+77:out = dict(fit_traces=fit['traces'], arms=rep, exact_ties=ties, exchanges=ex, REF=L.REF)
+78:json.dump(out, open(f'{a.out}/alloc178.json', 'w'), indent=1); np.savez(f'{a.out}/cost_fit.npz', **{k: v for k, v in cost.items()}, E=fit['E'], L=fit['L'])
+3:  zebra: E-0132 score_p5 path: tasks99.zebra_score(text after </think>, gold); value = exact; a capped row = 0 (the brief counts cap hits as wrong); cell_acc kept.
+5:usage: python score168.py rows.jsonl[,rows2.jsonl] --task math|zebra|ruler --out per_unit.jsonl   (env: E-0098 env.sh + PYTHONPATH of E-0128 code125; ruler needs the tf5 env's nltk)"""
+18:        out.append(dict(task='math', arm=r['arm'], id=r['id'], idx=r['idx'], seed=r['seed'], value=float(sc['correct']) * (0 if r['hit_cap'] else 1), hit_cap=bool(r['hit_cap']), n_in=r['prompt_len'], n_gen=r['n_tokens']))
+19:elif a.task == 'zebra':
+23:        s = tasks99.zebra_score(r['text'].split('</think>')[-1], r['gold'])
+24:        out.append(dict(task='zebra', arm=r['arm'], id=r['id'], idx=r['idx'], seed=r['seed'], value=0.0 if r['hit_cap'] else float(s['value']), cell_acc=0.0 if r['hit_cap'] else float(s['cell_acc']),
+25:                        parsed=s['parsed'], hit_cap=bool(r['hit_cap']), n_in=r['prompt_len'], n_gen=r['n_tokens']))
+33:        sc = C.score(cell, items[cell][r['id']], r['text']); s = sc['value'] if isinstance(sc, dict) and 'value' in sc else sc
+34:        out.append(dict(task='ruler', arm=r['arm'], cell=cell, id=r['id'], seed=r['seed'], value=float(s), hit_cap=bool(r['hit_cap']), n_in=r['n_in'], n_gen=r['n_tokens']))
+37:print(f'[score168] {a.task}: {len(out)} rows -> {a.out}; mean value {sum(o["value"] for o in out) / max(1, len(out)):.4f}; capped {sum(o["hit_cap"] for o in out)}')
+260:    "acc": 81.33333333333333,
+290:    "acc": 81.33333333333333,
+295:    "solution_retention_all": 84.0,
+334:     -84.0,
+2:A (0 GPU-h): per-layer width diff of B2 vs HX1017 vs E-0177 d7q; exact comparison of B1 and B2c width vectors (E-0178 dp178.py); if
+15:Budget ~10 GPU-h on up to 2 free gs15 GPUs.
+10:  panel of 2,700 same-layer HX1017 pairs: B1 fit 95.3 %, flat mean 95.6 %, Eq. 8 88.8 %. Reading: replay prices are stable across traces, and B1's
+17:| B2 (flat readout error x per-layer boundary sensitivity S_l) | 87.5 | 10.0 | +7.0 [+2.0, +12.0] |
+18:| C2DP (E-0179 C2, quad pricing) | 63.5 | 35.5 | -17.0 [-23.0, -10.5] |
+19:| B1 (endpoint growth; B1c flat = B2c is nearly the same plan) | 23.5 | 76.0 | -57.0 [-64.0, -50.0] |
+23:Confirmation launched 20:57 (conf178.sh): HX1017 vs B2, 730 other MATH + 546 Zebra x 2 seeds, gs15 GPUs 0-7.
+25:## 12-20 21:27 confirmation (conf178.sh; 730 MATH not in the PoC + 546 Zebra, seeds 162001/162002, quad/PW, K3, 6,998,368 B; paired by item)
+26:- MATH: B2 84.5 vs HX1017 78.3: +6.2 pp [+4.0, +8.4] (730 items), cap 12.0 vs 15.7.
+27:- ZebraLogic: B2 24.2 vs HX1017 85.9: -61.7 pp [-64.8, -58.5], cap 21.5 vs 12.3; finished accuracy 30.8 % vs 97.9 %.
+17:res = dict(bytes_per_seq_engine_fn=bps, dm=d170.DM, MF=MF, bytes_per_row_total=tot / MF, by_array_per_row={k: v / MF for k, v in per.items()}, counter_bytes_per_row=(0 if d170.DM == 0 else 4), layers=len(sl['S']), expected=6997856)
+
+codex
+I found a sign error in the MATH conclusion. The saved results put C5q 14.5 points below DB7T. I’ll check the frozen predictions and GPU-hour estimate next. The item files are on an unmounted path, so I can verify the saved summaries but can’t independently reproduce the paired intervals.
+exec
+/bin/bash -lc "cd ../..; grep -nEi 'retention|parsed|solution' ../E-0178/report.md; grep -nE 'acc|cap|ret_all|fin_n' results/analysis183.json | head -31; grep -nE 'quad|identical' ../E-0180/results/poc/results_analysis180.json | head -20; grep -nE 'B2|gpu' jobs.jsonl | cut -c1-110; grep -nE 'B2|HX' ../E-0178/results/poc178.log -i | tail -4; grep -nE 'counter|bytes_per_seq' ../E-0180/code/ledger170.py; grep -nE 'seed|gpu|GPU' results/frozen183.md | cut -c1-140" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0183/checks/c1
+ succeeded in 0ms:
+28:- Cause read from outputs: 435 of B2's 593 wrong finished Zebra answers drop the required "solution" object (reasoning text only, often correct
+29:  reasoning); HX1017: 2 of 20. So B2 loses prompt-format/instruction retention; MATH's boxed habit is unaffected. Plus 158 other wrong vs 18.
+32:  prompt-retention term (heads whose error changes the use of prompt-specified structure), measured benchmark-free.
+5:   "acc": 80.5,
+6:   "cap": 15.5,
+7:   "fin_n": 169,
+8:   "fin_acc": 95.26627218934911
+12:   "acc": 83.5,
+13:   "cap": 12.5,
+14:   "fin_n": 175,
+15:   "fin_acc": 95.42857142857143
+19:   "acc": 54.0,
+20:   "cap": 44.5,
+21:   "fin_n": 111,
+22:   "fin_acc": 97.2972972972973
+26:   "acc": 68.5,
+27:   "cap": 28.999999999999996,
+28:   "fin_n": 142,
+29:   "fin_acc": 96.47887323943662
+33:   "acc": 21.0,
+34:   "cap": 79.0,
+35:   "fin_n": 42,
+36:   "fin_acc": 100.0
+40:   "acc": 84.43223443223444,
+41:   "cap": 13.553113553113553,
+42:   "fin_n": 472,
+43:   "fin_acc": 97.66949152542372,
+44:   "ret_all": 84.7985347985348,
+49:   "acc": 24.725274725274726,
+50:   "cap": 21.428571428571427,
+51:   "fin_n": 429,
+52:   "fin_acc": 31.46853146853147,
+53:   "ret_all": 25.82417582417583,
+58:   "acc": 84.66666666666667,
+19:   "quad_E178": {
+26:   "quad_E173": {
+47:   "quad_re": {
+70:   "weylsd - quad_E178": {
+77:   "weylsd - quad_E173": {
+98:   "weylsd - quad_re": {
+112:   "weyl_E175 - quad_E178": {
+126:   "quad_re - quad_E178": {
+133:   "quad_E173 - quad_E178": {
+156:   "weylsd - quad_E178": {
+163:   "weylsd - quad_E173": {
+184:   "weylsd - quad_re": {
+198:   "weyl_E175 - quad_E178": {
+212:   "quad_re - quad_E178": {
+219:   "quad_E173 - quad_E178": {
+258:   "quad_E173": {
+288:   "quad_re": {
+317:   "weylsd - quad_E173": {
+338:   "weylsd - quad_re": {
+352:   "weyl_E175 - quad_E173": {
+1:{"run_id": "E-0183-ledger", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "ledger183.sh 
+3:{"run_id": "E-0183-q-g0", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "queue_score183.
+5:{"run_id": "E-0183-q-g2", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 2, "cmd": "queue_score183.
+7:{"run_id": "E-0183-eta-all", "event": "eta", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "queue 23 lines on 
+9:{"run_id": "E-0183-q-g4", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 4, "cmd": "queue_score183.
+11:{"run_id": "E-0183-q-g7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "queue_score183
+13:{"run_id": "E-0183-stop-unstarted", "event": "eta", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "coordinato
+15:{"run_id": "E-0183-q-g0", "event": "done", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "worker ended (queue
+16:{"run_id": "E-0183-q-g2", "event": "done", "where": "gs15 aqrl_main", "gpu": 2, "cmd": "worker ended (queue
+17:{"run_id": "E-0183-q-g4", "event": "done", "where": "gs15 aqrl_main", "gpu": 4, "cmd": "worker ended (queue
+18:{"run_id": "E-0183-q-g7", "event": "done", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "worker ended (queue
+11:b1: n 200 acc 23.5 cap 76.0 | vs hx -57.0 pp [-64.0, -50.0]
+12:b2: n 200 acc 87.5 cap 10.0 | vs hx +7.0 pp [+2.0, +12.0]
+13:c2dp: n 200 acc 63.5 cap 35.5 | vs hx -17.0 pp [-23.0, -10.5]
+14:hx: n 200 acc 80.5 cap 15.5
+16:bps = eng.state_store.bytes_per_seq() if hasattr(eng.state_store, 'bytes_per_seq') else None
+17:res = dict(bytes_per_seq_engine_fn=bps, dm=d170.DM, MF=MF, bytes_per_row_total=tot / MF, by_array_per_row={k: v / MF for k, v in per.items()}, counter_bytes_per_row=(0 if d170.DM == 0 else 4), layers=len(sl['S']), expected=6997856)
+30:quad codec (E-0180 env170_quad.sh), W4 awqclipstd, K3 g128, PW-S8, seed 162001, cap 16,384, E-0180 engine copy via queue_score170 pattern
+
+codex
+**The finding contains a material sign error.** C5q loses to DB7T on MATH by 14.5 percentage points and wins on Zebra by 16.7 points. The frozen R2 rejection is correct.
+
+### Numerical check
+
+Reconstructed counts from `results/analysis183.json:3–73`, using the scoring definitions in `code/analysis183.py:11–21`.
+
+| Panel | Arm | Correct | Capped | Finished accuracy |
+|---|---|---:|---:|---:|
+| MATH200 | HX1017 | 161 | 31 | 95.3% |
+| | B2T | 167 | 25 | 95.4% |
+| | DB7T | 137 | 58 | 96.5% |
+| | C5q | 108 | 89 | 97.3% |
+| | B2cT | 42 | 158 | 100% |
+| Zebra546 | HX1017 | 461 | 74 | 97.7% |
+| | B2T | 135 | 117 | 31.5% |
+| Zebra150 | C5q | 127 | 23 | 100% |
+| | DB7T | 102 | 30 | 85.0% |
+
+All tabulated point estimates agree. Zebra546 retention is 463/546 versus 141/546, a −59.0 pp difference. B2cT versus B2T is −125/200 = −62.5 pp.
+
+The reported within-investigation confidence intervals match `results/analysis_out.txt:10–19`. The bootstrap implementation pairs by item ID and uses the declared seed and resample count. The raw `/SSD` score files are unavailable locally, so independent bootstrap reproduction, token identity, and the cross-investigation paired intervals remain unverified.
+
+### Additional findings
+
+- **Allocation and memory.** `results/A.json:63–69` supports 359/316/229 differing heads and 25/0 for the controls. The layer histograms and byte differences agree. The engine ledger gives 6,997,760 + 24 × 4 = 6,997,856 bytes for all scored plans. Old B2 is 512 bytes higher. Old B1, B2c and DB7 have analytical totals in `A.json:4–9` but are absent from the engine ledger (`code/ledger183.sh:6–8`).
+- **Predictions.** P2 only partially holds. Its frozen MATH range was +4 to +9 pp, observed +3.0, and B2old was stopped. P3's frozen text assigns 25% to the stated no-win prediction, whereas the finding reports 75% (`results/frozen183.md:34–35`).
+- **Interpretation.** The sensitivity ablation is supported by `../E-0178/code/dp178.py:44–47` and `code/mk183.py:12–26,68`. Its large equal-budget MATH contrast is credible at the aggregate level. The claim that the 512-byte correction explains nothing is unsupported without the bridge. Historical B2 scored 87.5% versus B2T's 83.5% (`../E-0178/results/poc178.log:12`).
+- **Historical comparison.** E-0178's −61.7 pp was two-seed Zebra accuracy, whereas −59.0 pp here measures single-seed retention (`../E-0178/results/conf178.log:5`). The qualitative failure recurs. Exact retention reproduction is unestablished.
+- **Cost.** Worker submission-to-completion intervals total approximately 3.69 GPU-hours, including waiting, before the claimed 0.1 ledger hours (`jobs.jsonl:3–18`). The stated 4.9 GPU-hours exceeds this accounting. `jobs_remote.jsonl` is unavailable.
+- **Scope.** The nine completed arms and fourteen stopped arms agree with the queue and notebook. The development-data limitation is appropriately disclosed. No independent generalization claim follows.
+
+```text
+verdict: problem
+level: recomputed
+problems: [finding.md:37 reverses C5q versus DB7T MATH sign, finding.md:32 overstates P2 and changes P3 probability, finding.md:36 excludes an unmeasured budget effect, finding.md:35 claims exact retention reproduction across different metrics, finding.md:11 overstates engine-ledger coverage, finding.md:39 GPU-hours conflict with jobs.jsonl:3–18]
+settle_by: Run the frozen B2old MATH200 bridge against existing B2T rows with identical engine and seed, reporting paired accuracy and cap differences. Estimated 0.3–0.5 GPU-hours on one RTX PRO 6000.
+```
+tokens used
+29,834
+**The finding contains a material sign error.** C5q loses to DB7T on MATH by 14.5 percentage points and wins on Zebra by 16.7 points. The frozen R2 rejection is correct.
+
+### Numerical check
+
+Reconstructed counts from `results/analysis183.json:3–73`, using the scoring definitions in `code/analysis183.py:11–21`.
+
+| Panel | Arm | Correct | Capped | Finished accuracy |
+|---|---|---:|---:|---:|
+| MATH200 | HX1017 | 161 | 31 | 95.3% |
+| | B2T | 167 | 25 | 95.4% |
+| | DB7T | 137 | 58 | 96.5% |
+| | C5q | 108 | 89 | 97.3% |
+| | B2cT | 42 | 158 | 100% |
+| Zebra546 | HX1017 | 461 | 74 | 97.7% |
+| | B2T | 135 | 117 | 31.5% |
+| Zebra150 | C5q | 127 | 23 | 100% |
+| | DB7T | 102 | 30 | 85.0% |
+
+All tabulated point estimates agree. Zebra546 retention is 463/546 versus 141/546, a −59.0 pp difference. B2cT versus B2T is −125/200 = −62.5 pp.
+
+The reported within-investigation confidence intervals match `results/analysis_out.txt:10–19`. The bootstrap implementation pairs by item ID and uses the declared seed and resample count. The raw `/SSD` score files are unavailable locally, so independent bootstrap reproduction, token identity, and the cross-investigation paired intervals remain unverified.
+
+### Additional findings
+
+- **Allocation and memory.** `results/A.json:63–69` supports 359/316/229 differing heads and 25/0 for the controls. The layer histograms and byte differences agree. The engine ledger gives 6,997,760 + 24 × 4 = 6,997,856 bytes for all scored plans. Old B2 is 512 bytes higher. Old B1, B2c and DB7 have analytical totals in `A.json:4–9` but are absent from the engine ledger (`code/ledger183.sh:6–8`).
+- **Predictions.** P2 only partially holds. Its frozen MATH range was +4 to +9 pp, observed +3.0, and B2old was stopped. P3's frozen text assigns 25% to the stated no-win prediction, whereas the finding reports 75% (`results/frozen183.md:34–35`).
+- **Interpretation.** The sensitivity ablation is supported by `../E-0178/code/dp178.py:44–47` and `code/mk183.py:12–26,68`. Its large equal-budget MATH contrast is credible at the aggregate level. The claim that the 512-byte correction explains nothing is unsupported without the bridge. Historical B2 scored 87.5% versus B2T's 83.5% (`../E-0178/results/poc178.log:12`).
+- **Historical comparison.** E-0178's −61.7 pp was two-seed Zebra accuracy, whereas −59.0 pp here measures single-seed retention (`../E-0178/results/conf178.log:5`). The qualitative failure recurs. Exact retention reproduction is unestablished.
+- **Cost.** Worker submission-to-completion intervals total approximately 3.69 GPU-hours, including waiting, before the claimed 0.1 ledger hours (`jobs.jsonl:3–18`). The stated 4.9 GPU-hours exceeds this accounting. `jobs_remote.jsonl` is unavailable.
+- **Scope.** The nine completed arms and fourteen stopped arms agree with the queue and notebook. The development-data limitation is appropriately disclosed. No independent generalization claim follows.
+
+```text
+verdict: problem
+level: recomputed
+problems: [finding.md:37 reverses C5q versus DB7T MATH sign, finding.md:32 overstates P2 and changes P3 probability, finding.md:36 excludes an unmeasured budget effect, finding.md:35 claims exact retention reproduction across different metrics, finding.md:11 overstates engine-ledger coverage, finding.md:39 GPU-hours conflict with jobs.jsonl:3–18]
+settle_by: Run the frozen B2old MATH200 bridge against existing B2T rows with identical engine and seed, reporting paired accuracy and cap differences. Estimated 0.3–0.5 GPU-hours on one RTX PRO 6000.
+```

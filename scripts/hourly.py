@@ -4,6 +4,7 @@
 
   python3 scripts/hourly.py --new  only what needs an act and was not shown in the last 12 h: watch.py runs it every hour and wakes the PI on it
   python3 scripts/hourly.py --maint  the same where no wait runs it (scripts/wake.py from cron), plus commit / push and tidy; wakes nobody
+  python3 scripts/hourly.py --scratch  only the run-host scratch sweep (part of every check; sites.md `- Run scratch:` lines)
   python3 scripts/hourly.py        every fact in one block (on demand: the user asks for the state, or a wake.py recovery turn)
 
 Runs the existing collectors, each with a timeout, and prints one labelled section per part, so the PI reads the
@@ -77,6 +78,79 @@ def cleanup_script() -> str:
         if Path(f).exists():
             return f
     return ""
+
+
+SCRATCH_LIST = r'''
+for g in "$@"; do for p in $g; do [ -e "$p" ] || continue
+  r=$(find "$p" -mmin -1440 -print -quit 2>/dev/null); k=$(du -sk "$p" 2>/dev/null | cut -f1)
+  printf '%s\t%s\t%s\n' "$p" "${r:+recent}" "${k:-0}"; done; done
+'''
+
+
+def scratch() -> int:
+    """Run-host scratch (user 12-21: the hourly check removes temporary files where the runs are too; since cron on the login node owns
+    the check, gs14 /SSD filled to 98 %). Each `- Run scratch: <route> :: <glob>...` line of this site's block in process/sites.md
+    (route: the command that reaches the host or container, e.g. `ssh gs14 docker exec -i box`; each glob names E-* folders) is
+    listed there; a folder is removed only when its investigation is closed with no check owed, no run of any investigation is live
+    or names it, process/keep.jsonl does not keep it, nothing under it changed in 24 h and unused.py finds it unused there. Fails
+    closed: an unreachable host or an unknown folder stays. One line per route: removed, freed, kept."""
+    import shlex
+    sys.path.insert(0, str(HERE))
+    import lab
+    import sites
+    _, block = sites.mine()
+    decl = [m.group(1) for ln in block or [] if (m := re.match(r"^\s*-\s*Run scratch:\s*(.+?)\s*$", ln))]
+    if not decl or lab.mode() != "lab":
+        return 0
+    closed = lab.closed_exps()
+    names = []                                         # paths named by a live run of any investigation, or kept
+    for d in Path("experiments").glob("E-*"):
+        for x in lab.runs(d).values():
+            if lab.run_state(x)[0] != "ended":
+                names += [str(x.get(k, "")) for k in ("cmd", "log", "end_file")]
+    names += [str(r.get("path", "")) for r in lab.jsonl(Path("process/keep.jsonl")) if "released" not in r]
+    for spec in decl:
+        route, _, globs = spec.partition("::")
+        route, globs = route.strip(), globs.split()
+        if not route or not globs:
+            print(f"run scratch: unreadable line `{spec}` (`<route> :: <glob>...`)")
+            continue
+        try:
+            r = subprocess.run(shlex.split(route) + ["bash -s -- " + " ".join(shlex.quote(g) for g in globs)], input=SCRATCH_LIST,
+                               capture_output=True, text=True, timeout=300)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            print(f"run scratch {route}: not reached ({type(e).__name__}); nothing removed")
+            continue
+        if r.returncode:
+            print(f"run scratch {route}: not reached (rc {r.returncode} {r.stderr.strip()[:120]}); nothing removed")
+            continue
+        go, kept, kb = [], {}, 0
+        for ln in r.stdout.splitlines():
+            path, recent, size = (ln.split("\t") + ["", "", "0"])[:3]
+            m = re.match(r"(E-\d+)", Path(path).name)
+            e = m.group(1) if m else ""
+            why = ("not an investigation" if not e else "open" if e not in closed
+                   else "check owed" if (Path("experiments") / e).is_dir() and lab.pending(Path("experiments") / e)
+                   else "named by a live run or kept" if any(n and (path in n or n.rstrip("/") in path) for n in names if len(n) > 8)
+                   else "changed in 24 h" if recent else "")
+            if why:
+                kept[why] = kept.get(why, 0) + 1
+            else:
+                go.append((path, int(size) if size.isdigit() else 0))
+        removed = 0
+        for path, size in go:
+            u = subprocess.run([sys.executable, str(HERE / "unused.py"), "--ssh", route, path], capture_output=True, text=True, timeout=180)
+            if u.returncode:
+                kept["in use there"] = kept.get("in use there", 0) + 1
+                continue
+            d = subprocess.run(shlex.split(route) + ["rm -rf -- " + shlex.quote(path)], capture_output=True, text=True, timeout=600)
+            if d.returncode:
+                kept["remove failed"] = kept.get("remove failed", 0) + 1
+            else:
+                removed, kb = removed + 1, kb + size
+        print(f"run scratch {route}: {removed} removed, {kb / 1048576:.1f} GB freed; kept "
+              + (", ".join(f"{n} {w}" for w, n in sorted(kept.items())) or "none"))
+    return 0
 
 
 PLAN_SINCE = 1797620400.0            # 2026-12-19 04:00 KST: every start names its plan step (kit.sh PLAN_SINCE)
@@ -225,6 +299,8 @@ def new_only(maint: bool = False) -> int:
         lines.append(f"CLEANUP NOT RUN: {cl} deletes without scripts/unused.py")
     else:
         lines.append("NO CLEANUP SCRIPT: write process/site_cleanup.sh from the template's templates/site_cleanup.example.sh")
+    out = part("run-host scratch", [py, str(HERE / "hourly.py"), "--scratch"], 900)
+    lines += [ln for ln in out.splitlines() if "not reached" in ln or "unreadable" in ln]
     part("run ends (watch.py --reconcile: the one writer of end rows)", [py, str(HERE / "watch.py"), "--reconcile"], 120)
     out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
     lines += [ln for ln in out.splitlines() if NEEDS_ACT.search(ln)]
@@ -245,6 +321,8 @@ def new_only(maint: bool = False) -> int:
     lines += [f"INBOX {ln}" for ln in out.splitlines() if ln.strip()]
     if lab.mode() != "lab":                                          # the PI process's own audit; lab has no plan steps
         lines += [ln for ln in consult().splitlines() if ln.startswith("PI ALONE")]
+    else:                                                            # lab: checks owed an answer, open or closed investigations
+        lines += [ln for ln in part("checks owed", [py, str(HERE / "lab.py"), "pending"], 60).splitlines() if ln.startswith("CHECK ")]
     if maint:
         return maintain(lines, gpu)
     news = unseen(lines, 12)
@@ -280,7 +358,7 @@ def maintain(lines: list, gpu: str = "") -> int:
     which the next wait (watch.py) and the Resume show."""
     out = []
     g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=100)
-    own = ["process/maint.lock", "process/maint_stamp", "process/check_news.txt", "process/status.txt"]
+    own = ["process/maint.lock", "process/reconcile.lock", "process/maint_stamp", "process/check_news.txt", "process/status.txt"]
     try:
         if g("rev-parse", "--git-dir").returncode == 0:
             gd = g("rev-parse", "--git-dir").stdout.strip()
@@ -331,7 +409,7 @@ def maintain(lines: list, gpu: str = "") -> int:
         act.append(ln)
     if done:
         act.append(f"INBOX fixed, to close after adopting: {' '.join(done)} (python3 scripts/issue.py done <id> --note ...)")
-    act.sort(key=lambda x: 0 if x.startswith("REVIEW") else 1 if "FAIL" in x else 2)
+    act.sort(key=lambda x: 0 if x.startswith("REVIEW") else 1 if x.startswith("CHECK ") else 2 if "FAIL" in x else 3)
     Path("process").mkdir(exist_ok=True)
     tmp = Path("process/check_news.txt.tmp")                     # whole or nothing: hooks/status-hook.py reads it at any tool call
     tmp.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))
@@ -343,7 +421,9 @@ def maintain(lines: list, gpu: str = "") -> int:
             b = "lab.py brief failed"
         n = {k: sum(1 for x in act if x.startswith(k) and (k != "REVIEW " or not x.startswith(("REVIEW INPUT", "REVIEW FAILED"))))
              for k in ("REVIEW INPUT", "REVIEW ", "REVIEW FAILED")}
-        todo = [f"{t} {n[k]}" for k, t in (("REVIEW ", "답할 리뷰"), ("REVIEW INPUT", "리뷰 입력"), ("REVIEW FAILED", "실패한 리뷰")) if n[k]]
+        n["CHECK "] = sum(1 for x in act if x.startswith("CHECK "))
+        todo = [f"{t} {n[k]}" for k, t in (("REVIEW ", "답할 리뷰"), ("CHECK ", "답할 검증"), ("REVIEW INPUT", "리뷰 입력"),
+                                          ("REVIEW FAILED", "실패한 리뷰")) if n[k]]
         todo += [f"실패 {sum(1 for x in act + out if 'FAIL' in x and not x.startswith('REVIEW'))}"] if any('FAIL' in x and not x.startswith('REVIEW') for x in act + out) else []
         tmp = Path("process/status.txt.tmp")
         tmp.write_text(f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n")
@@ -356,6 +436,8 @@ def main() -> int:
     if not Path("CHARTER.md").exists():
         print("hourly.py: run it from the project root (no CHARTER.md here)")
         return 1
+    if "--scratch" in sys.argv[1:]:
+        sys.exit(scratch())
     if "--maint" in sys.argv[1:]:
         return new_only(maint=True)
     if "--new" in sys.argv[1:]:
@@ -380,6 +462,7 @@ def main() -> int:
     else:
         print("=== temp files ===\nNO CLEANUP SCRIPT: write process/site_cleanup.sh from "
               "<template clone>/templates/site_cleanup.example.sh (PROCESS.md 'Regular check', Storage)")
+    run("run-host scratch (sites.md Run scratch)", [py, str(HERE / "hourly.py"), "--scratch"], 900)
     run("storage (df)", ["df", "-h", "--output=pcent,avail,target", "."], 30)
     for tidy in sorted(Path("process/tidy").glob("*/check.txt")) or [Path("process/tidy/check.txt")]:
         if tidy.exists():
@@ -392,10 +475,11 @@ def main() -> int:
         print(f"=== UNSCOPED GENERAL ({len(ug)}): add `drv-n` or `scope: ...`, or write 'measured on ... only' "
               "(PROCESS.md 'General statements') ===")
         print("\n".join(ug[:MAXL]))
-    print("=== Codex in the choices, last 24 h (PROCESS.md 'Result reading', 'Joint plan') ===")
-    print(consult())
     sys.path.insert(0, str(HERE))
     import lab
+    if lab.mode() != "lab":
+        print("=== Codex in the choices, last 24 h (PROCESS.md 'Result reading', 'Joint plan') ===")
+        print(consult())
     if lab.mode() == "lab":
         run("investigations (lab.py status)", [py, str(HERE / "lab.py"), "status"], 60)
     else:
@@ -404,8 +488,9 @@ def main() -> int:
         run("plans (plan.py show)", [py, str(HERE / "plan.py"), "show"], 60)
         if Path("process/ideas").is_dir():
             run("idea cycles (idea.py show)", [py, str(HERE / "idea.py"), "show"], 60)
-    print("=== RESEARCH.md Now and Queue ===")
-    print(section("RESEARCH.md", ("Now", "Queue")))
+    if lab.mode() != "lab":
+        print("=== RESEARCH.md Now and Queue ===")
+        print(section("RESEARCH.md", ("Now", "Queue")))
     return 0
 
 

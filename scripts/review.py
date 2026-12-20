@@ -155,13 +155,16 @@ def start(why: str, s: dict) -> str:
     for k, m in enumerate(seats):
         P = d / m
         P.mkdir(parents=True)
-        (P / "PROMPT.md").write_text(next(f for f in (Path("prompts") / pr, HERE.parent / "prompts" / pr) if f.is_file()).read_text())
+        (P / "PROMPT.md").write_text((HERE.parent / "prompts" / "review_principle.md").read_text() +
+                                     next(f for f in (Path("prompts") / pr, HERE.parent / "prompts" / pr) if f.is_file()).read_text())
         (P / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
         (P / "event.md").write_text(f"Why now: {why}.\nReviewers: {', '.join(seats)}" + (f" ({gem}: Gemini sits out)" if gem else "") + ".\n")
         mine = [x for j in range(len(EXTRA)) if j % len(seats) == k for x in EXTRA[(n + j) % len(EXTRA)]]   # two seats: none left out
         (P / "assigned.md").write_text("Your items: 1, 6 and " + " and ".join(mine) + ".\n")
         if last:
-            (P / "last.md").write_text(last[-1].read_text() + ((R / "open.md").read_text() if lab and (R / "open.md").is_file() else ""))
+            ch = rows_answering().get(last[-1].parent.name) if lab else None
+            (P / "last.md").write_text(last[-1].read_text() + (f"\n## The researcher's choice\n{json.dumps(ch)}\n" if ch else "")
+                                       + ((R / "open.md").read_text() if lab and (R / "open.md").is_file() else ""))
     got = [i for i in inputs() if isinstance(i, dict) and i.get("id")]
     if got:                                             # one reviewer, in turn, checks them after its own reading (blindness of the others)
         m = seats[n % len(seats)]
@@ -226,26 +229,42 @@ def answers(d: Path) -> dict:
 def merge(rid: str) -> int:
     d = R / rid
     got = answers(d)
-    rows, ideas, who = [], [], {}
+    rows, ideas, who, dirs, blocks = [], [], {}, [], []
     for m, b in got.items():
         for x in (b.get("findings") or [])[:3]:
             if isinstance(x, dict) and x.get("claim"):
                 rows.append((m, x))
         if isinstance(b.get("idea"), dict) and b["idea"].get("text"):
             ideas.append((m, b["idea"]))
+        if isinstance(b.get("direction"), dict) and b["direction"].get("next"):    # lab (user 12-21: a review gives direction)
+            dirs.append((m, b["direction"]))
+        blocks += [(m, x) for x in (b.get("blockers") or []) if isinstance(x, dict) and x.get("claim")]
     import random
     random.Random(rid).shuffle(rows)
+    random.Random(rid).shuffle(dirs)
     seats = sorted({m for m in WHO if (d / m).is_dir()})
     bad = [m for m in seats if m not in got or got[m].get("unreadable")]
     if bad:
         (d / "failed.txt").write_text(" ".join(bad) + "\n")
     nxt = ("the next review (process/review/open.md, given to its reviewers)" if is_lab() else
            "the next plan (process/review/open.md, read by both plan authors and the referee)")
-    out = [f"# Research review {rid} ({len(got) - sum(1 for m in got if got[m].get('unreadable'))} of {len(seats)} reviewers answered; authors hidden until the decisions row)", "",
-           next((x.read_text().strip() for x in (d / m / "event.md" for m in seats) if x.is_file()), ""), "",
+    ask = ("Choose in ONE decisions.jsonl row on the wake that shows it: "
+           f'{{"review": "process/review/{rid}", "chosen": "D1 | D2 | both | your own course", "why": "...", "test": "the next decisive test", '
+           f'"blockers": {{"B1": "how it is resolved"}}}}: every B id resolved. Then tell the user each direction and what you do.'
+           if dirs or blocks else
            "Answer every finding in ONE decisions.jsonl row on the wake that shows it: "
            f'{{"review": "process/review/{rid}", "taken": ["F1"], "not": {{"F2": "why, with the file"}}}}: every F id in taken or not. '
-           f"A finding not taken goes to {nxt}. An idea (I id) needs no answer.", ""]
+           f"A finding not taken goes to {nxt}. An idea (I id) needs no answer.")
+    out = [f"# Research review {rid} ({len(got) - sum(1 for m in got if got[m].get('unreadable'))} of {len(seats)} reviewers answered; authors hidden until the decisions row)", "",
+           next((x.read_text().strip() for x in (d / m / "event.md" for m in seats) if x.is_file()), ""), "", ask, ""]
+    for k, (m, x) in enumerate(blocks, 1):
+        who[f"B{k}"] = m
+        out += [f"## B{k} (blocker: the running step may be invalid)", f"- claim: {x.get('claim')}", f"- evidence: {x.get('evidence', '')}",
+                f"- fix: {x.get('fix', '')}", ""]
+    for k, (m, x) in enumerate(dirs, 1):
+        who[f"D{k}"] = m
+        out += [f"## D{k} (direction)", f"- next: {x.get('next')}", f"- why: {x.get('why', '')}", f"- evidence: {x.get('evidence', '')}",
+                f"- test: {x.get('test', '')}; cost: {x.get('cost', '')}", f"- decide: {x.get('decide', '')}", ""]
     for k, (m, x) in enumerate(rows, 1):
         who[f"F{k}"] = m
         out += [f"## F{k}{'  NOW: the running step may be invalid' if x.get('now') is True else ''}",
@@ -254,16 +273,17 @@ def merge(rid: str) -> int:
     for k, (m, i) in enumerate(ideas, 1):
         who[f"I{k}"] = m
         out += [f"## I{k} (idea)", f"- {i.get('text')}", f"- test: {i.get('test', '')}; cost: {i.get('cost', '')}", ""]
-    if not rows and not ideas:
+    if not rows and not ideas and not dirs and not blocks:
         out.append("No reviewer answered: the review failed (run.log)." if len(bad) == len(seats) else "No finding: nothing would change what is done.")
     (d / "findings.md").write_text("\n".join(out) + "\n")
     (d / "authors.json").write_text(json.dumps(who) + "\n")
     close_inputs(d, got)
-    if rows:                                            # said at once, not at the next hourly check (hooks/status-hook.py gives it on)
+    if rows or dirs or blocks:                          # said at once, not at the next hourly check (hooks/status-hook.py gives it on)
         f = Path("process/check_news.txt")
         try:
             t = f.read_text(errors="replace") if f.is_file() else f"{datetime.now(KST).strftime('%Y-%m-%d %H:%M')} review merged\n"
-            ln = f"REVIEW {rid}: answer every finding in one decisions.jsonl row (process/review/{rid}/findings.md)"
+            ln = (f"REVIEW {rid}: choose a direction in one decisions.jsonl row (process/review/{rid}/findings.md)" if dirs or blocks else
+                  f"REVIEW {rid}: answer every finding in one decisions.jsonl row (process/review/{rid}/findings.md)")
             if ln not in t:
                 head, _, rest = t.partition("\n")
                 (f.parent / "check_news.txt.tmp").write_text(head + "\n" + ln + "\n" + rest)
@@ -308,13 +328,16 @@ def rows_answering() -> dict:
 
 
 def owed() -> list:
-    """Reviews with a finding (F id) that no decisions.jsonl row takes or declines."""
+    """Reviews with a finding (F id) that no decisions.jsonl row takes or declines; in lab, a direction (D ids) with no row that says
+    which was chosen, or a blocker (B id) the row does not resolve."""
     ans, out = rows_answering(), []
     for f in sorted(R.glob("*/findings.md")):
-        fs = set(re.findall(r"^## (F\d+)\b", f.read_text(errors="replace"), re.M))
+        text = f.read_text(errors="replace")
+        fs = set(re.findall(r"^## ([FB]\d+)\b", text, re.M))
         x = ans.get(f.parent.name) or {}
-        done = (set(x.get("taken") or []) | set((x.get("not") or {}).keys())) if isinstance(x, dict) else set()
-        if fs - done:
+        done = (set(x.get("taken") or []) | set((x.get("not") or {}).keys()) | set((x.get("blockers") or {}).keys())
+                if isinstance(x, dict) else set())
+        if fs - done or (re.search(r"^## D\d+\b", text, re.M) and not (isinstance(x, dict) and x.get("chosen"))):
             out.append(f.parent.name)
     return out
 

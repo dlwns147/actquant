@@ -31,7 +31,7 @@ def root(cwd: str) -> str:
 
 
 def act(ln: str) -> bool:
-    return ln.startswith("REVIEW") or "FAIL" in ln.split(":")[0]
+    return ln.startswith(("REVIEW", "CHECK ")) or "FAIL" in ln.split(":")[0]
 
 
 def news(r: str, seen: str) -> str:

@@ -1,0 +1,3 @@
+- 51a45b2: URGENT
+- 0b6c0a8: a project whose runs write outside the login host (gs14, gs11, gs15 scratch) adds to its login site block in process/sites.md one line per host: `- Run scratch: <command that reaches it, e.g. ssh ... gs14 docker exec -i <container>> :: <globs of per-investigation folders, e.g. /SSD/agentq/E-*>`
+- 5ba02eb: URGENT

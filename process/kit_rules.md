@@ -27,3 +27,21 @@
 - Kit problem -> `python3 scripts/issue.py report`. Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when
   what you observe contradicts it (a disk, a stack, which GPUs a workload can use), correct that block at once, keeping the user's
   allocation rules.
+  its verdict and level (consistent / problem / unclear; inspected / recomputed / rerun needed). A `problem` or `unclear`: answer it with
+  `lab.py answer E-NNNN cK "<fix, rerun, or why it does not apply>"`, adding `--learned "<corrected sentence>"` when it changes what the
+  investigation learned (`CHECK` lines remind you). Closing does not wait for a check: the conclusion stays provisional, and its
+  evidence kept, until each check is answered. Only checked findings enter RESEARCH.md Results or claims.jsonl.
+- An investigation's plan starts from `lab.py ideas E-NNNN` (user 12-21): blind authors search the live literature and our records
+  for the gap, the hypothesis against its strongest rival, the test that kills it, and ideas with their nearest published prior
+  (prompts/gap.md). Read their answers, then write the plan: what you take, what you set aside and why. `lab.py review` attaches the
+  round, and the first GPU run waits until that review is answered. Run it again when a result kills the current design
+  (`--angle <one>` to reopen one direction); add experiments/E-NNNN/facts.md first (incumbent, measured deficit, raw cases) if the
+  records do not hold them.
+  status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md: each reviewer recommends a
+  direction (D ids: what to do next, why, the decisive test), and a blocker (B id) only when the running step cannot answer its question.
+  Choose in one decisions.jsonl row `{"review": "process/review/<id>", "chosen": "D1 | D2 | both | your own course", "why": "...",
+  "test": "...", "blockers": {"B1": "how resolved"}}` (an older review with F ids: `"taken"` / `"not"` as it asks). Advice, not a vote:
+  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each direction in plain words,
+  which you take and what you will do (or why not); the 5-line limit does not apply to this report.
+- Every analysis (research, a failure, a slow step, the process) goes to the root cause (user 12-21): ask why until the mechanism; never
+  change one small thing and measure it in place of finding the cause.

@@ -10,12 +10,15 @@ Do, in this order, as far as the records allow:
 3. Look for what would make the finding wrong: the comparison not on the same units or settings, a baseline weaker than the one on
    record, leakage between fit and test, a bug in the code path that produced the number, a result that holds on the average only
    (split by task, model, setting; read outputs where the average hides them), outcomes of this investigation that the finding leaves out.
-4. Say what single rerun or extra measurement would settle what you could not, with its cost.
+4. Give the strongest conclusion the verified evidence permits and what the researcher should do with it; when something could not
+   be settled, the single cheapest measurement that would settle it, its cost and what each outcome changes.
 
 End with this block:
 ```
+learned: <the supported statement, narrowed or corrected where needed>
+next: <how to use it, or which decision to hold and why>
+evidence: <the decisive file:line and arithmetic>
+settle_by: <one run or measurement with its cost and decision rule | none>
 verdict: consistent | problem | unclear
 level: inspected | recomputed | rerun needed
-problems: [<each with file:line>]
-settle_by: <one run or measurement, or none>
 ```

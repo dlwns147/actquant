@@ -63,6 +63,8 @@ try:
     LAB = isinstance(_k, dict) and _k.get("mode") == "lab"
 except (OSError, ValueError):
     LAB = False
+if LAB:                                 # lab: no PI check job, no PI queue (the PI process's lines stay out of its Resume)
+    out = [x for x in out if not x.startswith("CHECK JOB")]
 if LAB:
     out[1] = ("LAB MODE: you are the researcher (CLAUDE.md); PROCESS.md, plans and gates do not apply. A research review comes every 6 h (process/review/: "
               "answer every finding in one decisions.jsonl row). CronList: CronDelete any kit check job.")
@@ -128,42 +130,43 @@ if d is not None:
                    "grep those ids in process/directives.md before deciding")
         tidy.append(f"TIDY: directives Active does not fit the Resume ({len(gone)} entries not shown): dtidy")
 
-if r is not None:
+if r is not None and not LAB:          # lab: the investigations above are the queue, the run records their status (one reader)
     q = section(r, "queue")
     if q:
         out += ["", "## RESEARCH.md — Queue (an item with no progress for 6 h gets its next step first)", cap(q, 1300, "RESEARCH.md")]
         if len(q) > 1300:
             tidy.append(f"TIDY: RESEARCH.md Queue is {len(q)} chars, the Resume shows 1300: reconcile it with finished work")
 
-closed = {o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")}
-run, stale = [], {}
-for f in sorted(glob.glob("experiments/*/jobs.jsonl")):
-    exp = f.split("/")[1]
-    last = {}
-    for x in jsonl(f):
-        if x.get("run_id"):
-            last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
-    for rid, x in last.items():
-        if x.get("status") in (None, "running", "launched", "unknown"):
-            if exp in closed:
-                stale.setdefault(exp, []).append(rid)
-            else:
-                run.append(f"- {exp} {rid} {x.get('where', '')} {x.get('status') or ''}".rstrip())
-out += ["", "## Jobs not reconciled yet (experiments/*/jobs.jsonl)"] + (run[-12:] or ["- none"])
-if len(run) > 12:
-    out.append(f"... {len(run) - 12} more: read experiments/*/jobs.jsonl")
-if stale:                               # one line: a long list here pushed decisions and the goal out of the Resume
-    lst = ", ".join(f"{e} ({len(i)})" for e, i in stale.items())
-    out.append(f"- CLOSED experiments with open run lines: {lst[:300]}{' ...' if len(lst) > 300 else ''} -> "
-               "`python3 scripts/watch.py --reconcile`")
+if not LAB:
+    closed = {o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")}
+    run, stale = [], {}
+    for f in sorted(glob.glob("experiments/*/jobs.jsonl")):
+        exp = f.split("/")[1]
+        last = {}
+        for x in jsonl(f):
+            if x.get("run_id"):
+                last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
+        for rid, x in last.items():
+            if x.get("status") in (None, "running", "launched", "unknown"):
+                if exp in closed:
+                    stale.setdefault(exp, []).append(rid)
+                else:
+                    run.append(f"- {exp} {rid} {x.get('where', '')} {x.get('status') or ''}".rstrip())
+    out += ["", "## Jobs not reconciled yet (experiments/*/jobs.jsonl)"] + (run[-12:] or ["- none"])
+    if len(run) > 12:
+        out.append(f"... {len(run) - 12} more: read experiments/*/jobs.jsonl")
+    if stale:                               # one line: a long list here pushed decisions and the goal out of the Resume
+        lst = ", ".join(f"{e} ({len(i)})" for e, i in stale.items())
+        out.append(f"- CLOSED experiments with open run lines: {lst[:300]}{' ...' if len(lst) > 300 else ''} -> "
+                   "`python3 scripts/watch.py --reconcile`")
 
 byid = {}
 for x in jsonl("decisions.jsonl"):
     k = x.get("id", len(byid))
     byid[k] = {**byid.get(k, {}), **x}
 dec = [f"- {k} {x.get('what', '')}"[:200] for k, x in byid.items() if x.get("status", "open") == "open"]
-out += ["", "## Open decisions (decisions.jsonl)"] + (dec[-10:] or ["- none"])
-if len(dec) > 10:
+out += [] if LAB else ["", "## Open decisions (decisions.jsonl)"] + (dec[-10:] or ["- none"])
+if len(dec) > 10 and not LAB:
     out.append(f"... {len(dec) - 10} more: read decisions.jsonl")
 
 ch = read("CHARTER.md")                 # the goal and the research directions the user added drive the work

@@ -30,8 +30,16 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.
 - A finding you want to report or build on (a gain, a cause, a closed route): write it to a short file with its numbers and where
   they come from, then `lab.py check E-NNNN <file>`: Codex checks it from the raw records. It blocks nothing; report the finding with
-  its verdict and level (consistent / problem / unclear; inspected / recomputed / rerun needed). A `problem`: answer it in the notebook
-  (fix, rerun, or why it does not apply). Only checked findings enter RESEARCH.md Results or claims.jsonl.
+  its verdict and level (consistent / problem / unclear; inspected / recomputed / rerun needed). A `problem` or `unclear`: answer it with
+  `lab.py answer E-NNNN cK "<fix, rerun, or why it does not apply>"`, adding `--learned "<corrected sentence>"` when it changes what the
+  investigation learned (`CHECK` lines remind you). Closing does not wait for a check: the conclusion stays provisional, and its
+  evidence kept, until each check is answered. Only checked findings enter RESEARCH.md Results or claims.jsonl.
+- An investigation's plan starts from `lab.py ideas E-NNNN` (user 12-21): blind authors search the live literature and our records
+  for the gap, the hypothesis against its strongest rival, the test that kills it, and ideas with their nearest published prior
+  (prompts/gap.md). Read their answers, then write the plan: what you take, what you set aside and why. `lab.py review` attaches the
+  round, and the first GPU run waits until that review is answered. Run it again when a result kills the current design
+  (`--angle <one>` to reopen one direction); add experiments/E-NNNN/facts.md first (incumbent, measured deficit, raw cases) if the
+  records do not hold them.
 - Before an important step, Codex astra reviews it (user 12-20): an investigation's plan before its first GPU run (`lab.py run` waits
   for its answer; the only review you wait for), a change of course, a large or irreversible run, a conclusion you will report; while
   it runs, go on with independent work. Write the step to a file (question, design,
@@ -39,17 +47,19 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   the answer and record each point taken or not, with why: `lab.py answer E-NNNN vN "<...>"`. It is advice: you decide, and say why.
 - Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable, blind, on the
   chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
-  status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md and answer every F id in one decisions.jsonl row
-  `{"review": "process/review/<id>", "taken": ["F1"], "not": {"F2": "why, with the file"}}`. Advice, not a vote: you decide, and say why.
+  status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md: each reviewer recommends a
+  direction (D ids: what to do next, why, the decisive test), and a blocker (B id) only when the running step cannot answer its question.
+  Choose in one decisions.jsonl row `{"review": "process/review/<id>", "chosen": "D1 | D2 | both | your own course", "why": "...",
+  "test": "...", "blockers": {"B1": "how resolved"}}` (an older review with F ids: `"taken"` / `"not"` as it asks). Advice, not a vote:
+  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each direction in plain words,
+  which you take and what you will do (or why not); the 5-line limit does not apply to this report.
   `REVIEW INPUT <id>`: a point from the template's analysts, advisory until a review confirms it (`python3 scripts/issue.py show <id>`).
 - Help when you want it, never a vote: other models give ideas, criticism or math, and you decide what to use.
-  Ideas: `lab.py ideas E-NNNN` (blind authors, one call each on three angles: the same decision taken better, another design, from
-  outside; `--angle <one>` when only one direction needs reopening). Use it before committing to a design and after a result kills
-  the current one; add experiments/E-NNNN/facts.md first (incumbent, measured deficit, raw cases) if the records do not hold them.
-  Log what you take, what you set aside and why.
   Codex: `source scripts/kit.sh; cxs <folder> <out.md> <log>` (gpt-6.2-sol; a folder with PROMPT.md and the files it needs).
   Fable for a hard derivation or proof, or a design you are stuck on: an Agent call with model "fable", or `CL_MODEL=fable cl
   <folder> <out.md> <log>`; Sonnet agents for bulk code. Top models (Opus, Fable, astra) at effort medium or lower. One notebook line per use, with why.
+- Every analysis (research, a failure, a slow step, the process) goes to the root cause (user 12-21): ask why until the mechanism; never
+  change one small thing and measure it in place of finding the cause.
 - Research quality is yours: compare on the goal's own measure against the strongest result on record; never judge by the average
   alone (split by task, model, setting, constraint; read outputs, tokens, logits); no heuristic, incremental or superficial idea
   when a principled one is in reach; a model or theory is credited only after it predicted something measured.
@@ -82,5 +92,5 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   allocation rules.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
 <!-- project:kit -->
-- Kit: 240ab3e
+- Kit: 6144043
 <!-- /project:kit -->
