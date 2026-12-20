@@ -1,0 +1,1 @@
+{"t": "2026-12-20 18:50", "run": "", "result": "gate 1: C2 (grad log p_close x quad readout error) orders 16 equal-byte plans' measured missing-exit share: 47/63 resolved pairs vs Eq. 8 25/63 (Spearman +0.40 vs -0.22; w/o G7 34/50 vs 13/50); C1 anti-ordered 11/63"}
