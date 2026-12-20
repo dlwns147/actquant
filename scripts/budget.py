@@ -152,6 +152,7 @@ def check(brief: Path) -> str:
             "<cap> [counting <run_id prefix>, ...]'")
     if not res:
         return f"add {form}: the totals of the whole call, not of its first unit"
+    res = re.sub(r"^gpus?\s+none\b", "none", res)     # 'gpus none' (as the form reads) means no GPU (261220-1136)
     gp = re.match(r"gpus?\s+\S+|slurm\s+\d+|none\b", res)
     wr = re.search(r"writes\s+([\d.]+)\s*GB(?:\s+to\s+(\S+?),?\s+free\s+([\d.]+)\s*GB\s*\(.{2,}?\))?", res)
     gh = re.search(r"gpu_h\s+([\d.]+)\s+of\s+([\d.]+)(?:\s+counting\s+([^;]+))?", res)

@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Lab mode (user 12-20, on trial in one project): one researcher session owns an investigation from question to scored result; ideas
+from other models are input, never a gate; checks sit on results, not on intentions. This script keeps the records and starts runs and
+checks; it decides nothing. Run from the project root.
+
+  lab.py switch [--off]          kit.json "mode": "lab" (or back): renders CLAUDE.md from templates/LAB.md (or templates/CLAUDE.md),
+                                 the project: fields kept, the old file saved in process/; lists what still runs. Then a fresh session.
+  lab.py new "<question>" --goal "<charter sentence it serves>" --budget <GPU-h>   -> experiments/E-NNNN/log.md (prints the id)
+  lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
+  lab.py run E-NNNN --gpus N --hours H [--note "<why>"] -- <cmd...>
+                                 starts the command detached with provenance (code snapshot + sha, git HEAD, command, GPUs, hours) in
+                                 experiments/E-NNNN/runs/rK/, a jobs.jsonl line the wait follows, a keep.jsonl row until close; refused
+                                 when the reserved GPU-h would pass the budget (`lab.py budget E-NNNN <GPU-h>` raises it, logged).
+  lab.py result E-NNNN "<numbers against what>" [--run rK]   every scored outcome, failures too (results.jsonl + notebook)
+  lab.py check E-NNNN <finding.md>  an independent check (Codex astra, read-only): consistent / problem / unclear, with the level it reached
+                                 (inspected / recomputed / rerun needed). It blocks nothing; the finding is reported with its level.
+  lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row, keep rows released
+  lab.py mode                    prints lab or pi
+  lab.py status                  open investigations: question, GPU-h used of budget, last entry age, runs, checks
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import tarfile
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+KIT = HERE.parent
+
+
+def mode(root: Path = Path(".")) -> str:
+    """'lab' when the project's kit.json says so; anything else (missing, malformed) is the PI process."""
+    try:
+        d = json.loads((Path(root) / "kit.json").read_text())
+    except (OSError, ValueError):
+        return "pi"
+    return "lab" if isinstance(d, dict) and d.get("mode") == "lab" else "pi"
+
+
+def now() -> str:
+    return time.strftime("%Y-%m-%d %H:%M")
+
+
+def jsonl(p: Path) -> list:
+    out = []
+    try:
+        for ln in p.read_text(errors="replace").splitlines():
+            try:
+                out.append(json.loads(ln))
+            except ValueError:
+                pass
+    except OSError:
+        pass
+    return out
+
+
+def add(p: Path, row: dict) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a") as f:
+        f.write(json.dumps(row) + "\n")
+
+
+def die(msg: str) -> int:
+    print(msg, file=sys.stderr)
+    return 1
+
+
+def exp(e: str) -> Path:
+    d = Path("experiments") / e
+    if not re.fullmatch(r"E-\d+", e) or not (d / "log.md").is_file():
+        raise SystemExit(f"{e}: no investigation (experiments/{e}/log.md); `lab.py new` opens one")
+    return d
+
+
+def log(e: str, text: str) -> None:
+    with (exp(e) / "log.md").open("a") as f:
+        f.write(f"- {now()} {text.strip()}\n")
+
+
+def switch(off: bool) -> int:
+    if not Path("CHARTER.md").exists() or not Path("process").is_dir():
+        return die("lab.py: run it from the project root (CHARTER.md, process/)")
+    sys.path.insert(0, str(HERE))
+    from kit_sync import render
+    tpl = Path("templates") / ("CLAUDE.md" if off else "LAB.md")
+    if not tpl.is_file():
+        return die(f"{tpl} missing: run python3 scripts/kit_sync.py first")
+    try:
+        k = json.loads(Path("kit.json").read_text())
+        k = k if isinstance(k, dict) else {}
+    except (OSError, ValueError):
+        k = {}
+    want = "pi" if off else "lab"
+    if mode() == want:
+        print(f"already in {want} mode")
+        return 0
+    mine = Path("CLAUDE.md").read_text(encoding="utf-8")
+    kitline = re.search(r"Kit:\s*`?([0-9a-f]{7,40})", mine)
+    Path(f"process/CLAUDE.{mode()}.md").write_text(mine)
+    new = render(tpl.read_text(encoding="utf-8"), mine)
+    if kitline:
+        new = re.sub(r"(Kit:\s*`?)(\{template commit\}|[0-9a-f]{7,40})", lambda m: m.group(1) + kitline.group(1), new, count=1)
+    Path("CLAUDE.md").write_text(new)
+    if off:
+        k.pop("mode", None)
+    else:
+        k["mode"] = "lab"
+    Path("kit.json").write_text(json.dumps(k, indent=2) + "\n")
+    print(f"mode: {want}. CLAUDE.md rendered from {tpl} (the old one: process/CLAUDE.{'lab' if off else 'pi'}.md).")
+    live = []
+    for f, what in (("process/helpers.txt", "helper"), ("process/calls_running.txt", "call")):
+        for ln in (Path(f).read_text().splitlines() if Path(f).exists() else []):
+            pid = ln.split()[0].split("@")[0] if ln.split() else ""
+            if pid.isdigit() and Path(f"/proc/{pid}").exists():
+                live.append(f"  {what}: {ln[:160]}")
+    if live:
+        print("Still running (they finish on their own; nothing of the old process starts new work):\n" + "\n".join(live))
+    print("Start a fresh session now (/clear): the running one still holds the old rules.")
+    return 0
+
+
+def new(q: str, goal: str, budget: float) -> int:
+    if not Path("CHARTER.md").exists():
+        return die("lab.py: run it from the project root")
+    if mode() != "lab":
+        return die("lab.py new: this project is not in lab mode (lab.py switch)")
+    ns = [int(m.group(1)) for p in Path("experiments").glob("E-*") if (m := re.fullmatch(r"E-(\d+)", p.name))]
+    e = f"E-{(max(ns) if ns else 0) + 1:04d}"
+    d = Path("experiments") / e
+    for s in ("code", "runs"):
+        (d / s).mkdir(parents=True, exist_ok=True)
+    (d / "log.md").write_text(f"# {e} (lab investigation)\n- Question: {q.strip()}\n- Goal line: {goal.strip()}\n"
+                              f"- Budget: {budget:g} GPU-h\n- Opened: {now()}\n\n## Notebook\n")
+    print(e)
+    return 0
+
+
+def budget_of(d: Path) -> float:
+    t = (d / "log.md").read_text(errors="replace")
+    b = re.findall(r"^- (?:Budget|\S+ \S+ budget ->):? ?([\d.]+) GPU-h", t, re.M)
+    return float(b[-1]) if b else 0.0
+
+
+def runs(d: Path) -> dict:
+    last = {}
+    for x in jsonl(d / "jobs.jsonl"):
+        if x.get("run_id"):
+            last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
+    return last
+
+
+def used(d: Path) -> float:
+    """GPU-h reserved by every run of the investigation (an ended run counts its measured hours when known)."""
+    s = 0.0
+    for x in runs(d).values():
+        g = float(x.get("gpus") or 0)
+        h = x.get("hours_used")
+        s += g * float(h if h is not None else x.get("hours") or 0)
+    return s
+
+
+def snapshot(d: Path, to: Path) -> str:
+    code = d / "code"
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as t:
+        for p in sorted(code.rglob("*")) if code.is_dir() else []:
+            if p.is_file() and p.stat().st_size < 20_000_000:
+                t.add(p, arcname=str(p.relative_to(d)))
+    (to / "code.tgz").write_bytes(buf.getvalue())
+    h = hashlib.sha256()
+    for p in sorted(code.rglob("*")) if code.is_dir() else []:
+        if p.is_file():
+            h.update(str(p.relative_to(code)).encode() + b"\0" + p.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
+    d = exp(e)
+    if not cmd:
+        return die("lab.py run: give the command after --")
+    if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:
+        return die(f"{e}: {used(d):g} GPU-h reserved of {budget_of(d):g}; this run adds {gpus * hours:g}. Raise it with "
+                   f"`lab.py budget {e} <GPU-h>` (one notebook line says why) or shorten the run")
+    k = 1 + max([int(m.group(1)) for r in runs(d) if (m := re.search(r"-r(\d+)$", r))] or [0])
+    rid, to = f"{e}-r{k}", d / "runs" / f"r{k}"
+    to.mkdir(parents=True, exist_ok=True)
+    rev = snapshot(d, to)
+    head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    line = " ".join(cmd)
+    (to / "cmd.txt").write_text(line + "\n")
+    logf = to / "log.txt"
+    sh = f'echo "START $(date +%s)"; {line}; rc=$?; echo "EXIT $rc $(date +%s)"; exit $rc'
+    with logf.open("a") as out:
+        p = subprocess.Popen(["bash", "-c", sh], stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True)
+    time.sleep(1.5)
+    job = re.search(r"Submitted batch job (\d+)", logf.read_text(errors="replace"))
+    row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "where": "slurm" if job else "local", "host": socket.gethostname().split(".")[0], "pid": p.pid, "gpus": gpus,
+           "hours": hours, "log": str(logf), "cmd": line, "code_rev": rev, "git": head, "status": "running", "note": note,
+           "eta": time.strftime("%Y-%m-%dT%H:%M", time.localtime(time.time() + hours * 3600))}
+    add(d / "jobs.jsonl", row)
+    if job:
+        add(d / "jobs.jsonl", {"run_id": rid, "event": "submitted", "job_id": job.group(1)})
+    add(Path("process/keep.jsonl"), {"path": str(to), "for": f"{e} evidence until it closes", "until": "close", "added": now()})
+    log(e, f"run {rid} started ({gpus} GPU x {hours:g} h, code {rev}){': ' + note if note else ''}")
+    print(f"{rid} started: pid {p.pid}{', job ' + job.group(1) if job else ''}; log {logf}")
+    return 0
+
+
+def result(e: str, text: str, rk: str) -> int:
+    d = exp(e)
+    add(d / "results.jsonl", {"t": now(), "run": rk, "result": text.strip()})
+    log(e, f"result{' ' + rk if rk else ''}: {text}")
+    return 0
+
+
+def check(e: str, finding: str) -> int:
+    d = exp(e)
+    f = Path(finding)
+    if not f.is_file():
+        return die(f"{finding}: no such file")
+    n = 1 + len(list((d / "checks").glob("c*"))) if (d / "checks").is_dir() else 1
+    p = d / "checks" / f"c{n}"
+    p.mkdir(parents=True)
+    (p / "finding.md").write_text(f.read_text(errors="replace"))
+    (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
+    (p / "PROMPT.md").write_text((KIT / "prompts" / "lab_check.md").read_text().replace("@ROOT@", str(Path.cwd().resolve()))
+                                 .replace("@EXP@", str((d).resolve())))
+    out = p / "check.md"
+    cmd = ["codex", "exec", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium", "--sandbox", "read-only",
+           "--skip-git-repo-check", "-C", str(p.resolve()), "--output-last-message", str(out.resolve()),
+           "Read PROMPT.md and follow it. For large files grep first and read only the matching lines."]
+    if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
+        cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str(out.resolve())]
+    with (p / "codex.log").open("w") as lf:
+        q = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True)
+    with Path("process/calls_running.txt").open("a") as c:
+        c.write(f"{q.pid} lab-check-{e}-c{n} {out}\n")
+    log(e, f"check c{n} started on {f.name} (Codex astra)")
+    print(f"check {e}/c{n} started: pid {q.pid}; answer in {out}")
+    return 0
+
+
+def close(e: str, text: str) -> int:
+    d = exp(e)
+    add(Path("knowledge/outcomes.jsonl"), {"exp": e, "date": now(), "kind": "lab", "learned": text.strip()})
+    k = Path("process/keep.jsonl")
+    if k.exists():
+        rows = jsonl(k)
+        for r in rows:
+            if str(r.get("path", "")).startswith(str(d) + "/") and "released" not in r:
+                r["released"] = f"{now()}, {e} closed"
+        k.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    log(e, f"closed: {text}")
+    return 0
+
+
+def verdict(c: Path) -> str:
+    t = (c / "check.md").read_text(errors="replace") if (c / "check.md").is_file() else ""
+    v = re.search(r"^\W*verdict:\s*(\w+)", t, re.M)
+    lv = re.search(r"^\W*level:\s*([\w -]+)", t, re.M)
+    return f"{v.group(1)} ({lv.group(1).strip()})" if v else ("running" if not t else "no verdict line")
+
+
+def status() -> int:
+    closed = {o.get("exp") for o in jsonl(Path("knowledge/outcomes.jsonl"))}
+    shown = 0
+    for d in sorted(Path("experiments").glob("E-*")):
+        if not (d / "log.md").is_file() or d.name in closed:
+            continue
+        t = (d / "log.md").read_text(errors="replace")
+        q = re.search(r"^- Question: (.*)", t, re.M)
+        age = (time.time() - (d / "log.md").stat().st_mtime) / 3600
+        rs = runs(d)
+        live = [r for r, x in rs.items() if x.get("status") in (None, "running", "launched")
+                and not re.search(r"^EXIT -?\d+ \d+", Path(x.get("log", "")).read_text(errors="replace") if Path(x.get("log", "")).is_file() else "", re.M)]
+        cs = [f"{c.name} {verdict(c)}" for c in sorted((d / "checks").glob("c*"))] if (d / "checks").is_dir() else []
+        print(f"{d.name}: {q.group(1)[:140] if q else '?'}\n  GPU-h {used(d):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
+              f"runs {len(rs)} ({len(live)} open: {' '.join(live) or '-'}); results {len(jsonl(d / 'results.jsonl'))}; "
+              f"checks: {'; '.join(cs) or '-'}")
+        shown += 1
+    if not shown:
+        print("no open investigation: `lab.py new \"<question>\" --goal \"<charter sentence>\" --budget <GPU-h>`")
+    return 0
+
+
+def main(a: list) -> int:
+    if not a:
+        print(__doc__)
+        return 1
+    c, r = a[0], a[1:]
+    def opt(name, default=None):
+        if name in r:
+            i = r.index(name)
+            v = r[i + 1] if i + 1 < len(r) else default
+            del r[i:i + 2]
+            return v
+        return default
+    if c == "switch":
+        return switch("--off" in r)
+    if c == "new" and r:
+        g, b = opt("--goal", ""), opt("--budget")
+        if not g or b is None:
+            return die('lab.py new "<question>" --goal "<charter sentence it serves>" --budget <GPU-h>')
+        return new(r[0], g, float(b))
+    if c == "log" and len(r) >= 2:
+        log(r[0], " ".join(r[1:]))
+        return 0
+    if c == "budget" and len(r) == 2:
+        exp(r[0])
+        log(r[0], f"budget -> {float(r[1]):g} GPU-h")
+        return 0
+    if c == "run" and r and "--" in r:
+        i = r.index("--")
+        head, cmd = r[:i], r[i + 1:]
+        r = head
+        g, h, n = opt("--gpus", "0"), opt("--hours"), opt("--note", "")
+        if h is None or not r:
+            return die("lab.py run E-NNNN --gpus N --hours H [--note \"<why>\"] -- <cmd...>")
+        return run(r[0], int(g), float(h), n, cmd)
+    if c == "result" and len(r) >= 2:
+        rk = opt("--run", "")
+        return result(r[0], " ".join(r[1:]), rk)
+    if c == "check" and len(r) == 2:
+        return check(r[0], r[1])
+    if c == "close" and len(r) >= 2:
+        return close(r[0], " ".join(r[1:]))
+    if c == "status":
+        return status()
+    if c == "mode":
+        print(mode())
+        return 0
+    print(__doc__)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

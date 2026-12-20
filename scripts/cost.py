@@ -368,7 +368,7 @@ def gemini_receipts(root: Path, cut: float) -> dict:
 
 def gemini_today(root: Path | None = None) -> tuple[int, int]:
     """(this project calls today, all projects calls today) from ~/.cache/rloop/gemini_usage_YYYYMMDD.json."""
-    p = Path.home() / ".cache" / "rloop" / f"gemini_usage_{dt.date.today().strftime('%Y%m%d')}.json"
+    p = Path(os.environ.get("KIT_GEMINI_USAGE_DIR") or Path.home() / ".cache" / "rloop") / f"gemini_usage_{dt.date.today().strftime('%Y%m%d')}.json"
     try:
         u = json.loads(p.read_text(encoding="utf-8"))
         if not isinstance(u, dict):

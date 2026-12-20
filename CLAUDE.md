@@ -38,7 +38,7 @@
   research and data already give. Math components close by a derivation;
   a fitted relation is a fact and a rival, never their model (Now keeps each one's `Math target`).
 - Write little (user 12-20). A wake with nothing to decide: no text, or one line. A result or decision: at most 5 lines (what came out against
-  what, what follows); its details are in their file. The full status summary only at the regular check, at most 12 lines. A user's question:
+  what, what follows); its details are in their file. The full status summary only when the user asks for the state, at most 12 lines. A user's question:
   the answer first, about 15 lines unless they ask for more. No narration before or between tool calls. A fact is written once, in its one record: Now and
   briefs point to the file, never repeat it.
 - Replies (after compaction too): plain Korean, answer first, terms in words, numbers with comparison;
@@ -73,7 +73,7 @@
    record; write it first.
 3. A question to the user pauses only the step that needs its answer: the next step the user already authorized
    starts in the same turn ("Idle lanes: report" too). Options for the user come from both plans, never from you alone.
-4. Every wake and turn end: `--lanes` and one wait (`python3 scripts/watch.py --until <next check>`, <= 30 min,
+4. Every wake and turn end: `--lanes` and one wait (`python3 scripts/watch.py`, <= 29 min,
    Monitor tool, timeout_ms 1800000; never nohup / &). When no job or call is running, no new outcome landed, and no
    idle lane can be filled, re-arm one wait (<= 30 min) rather than waking repeatedly on the same unchanged idle state.
    Failures, stalls, idle lanes and Queue items with no progress for 6 h: handled in that wake; idle lanes (`fill`) mean
@@ -87,6 +87,15 @@
 - A user instruction at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md section 1, words
   verbatim in process/goal_sources.md, ending with its mark `[for: <goal ids | all>; direction | question | answer | how to work]` (in doubt: direction); how to work -> process/directives.md; an option they rejected (their words; a
   question is none) -> `rejected: <option> (why)` there, checked before proposing.
+- Words and readings apart (user 12-20): an entry is `user: "<words>"` (with `answers: "<the question>"` when it answers one) `-> reading: <yours>`.
+  A reading that narrows the goal or its acceptance (adds a condition, excludes a route) is asked back before it enters CHARTER or the card;
+  there it is marked `(PI reading, asked <date>)` until the user's words settle it. Assumptions and controls the research needs are justified by
+  the authors, not by the user.
+- A user's remark that doubts a rule, constraint or reading the work applies, also when worded as a question ("why must ...", "how will you
+  prove ...", "I said this before"): besides its goal_sources entry (mark `direction`), one line in process/disputes.md
+  `- <date> · user: "<words>" · disputes: <the line, its file> · status: open`; the disputed line gets `[disputed: <date>]`; no plan, referee,
+  selection or consult decides on it (scripts carry disputes.md to them). Ask "keep or drop?" only when their correction is unclear; it closes with
+  `status: settled by G-.. -> <kept | dropped | changed to ...>`.
 - Before long work -> Now: run ids, why, what follows each end. Now current at every turn end; records have no size cap but are
   kept tidy: each `TIDY:` line (a part the Resume cannot show whole) handled in that check.
 - An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8; a candidate closed
@@ -98,13 +107,12 @@
 - Lessons, preferences, pointers -> process/memory.md, never Claude's own memory.
 
 ## Regular check and kit update
-Every session start: `CronList`; missing -> `CronCreate` (`17 */3 * * *`, recurring; replaces any other check job, an hourly one too) with:
-> Regular PI check (kit, every 3 hours): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Regular check" in full; status summary.
-
-Between checks the wait runs the script part every hour and wakes you only on something new. The kit updates itself in the check; do what
-process/kit_todo.md lists, never the kit's test suite (the template runs it before every push). The user asks for an update -> `python3 scripts/kit_sync.py`.
-`REVIEW <id>` (the project's own research review, three blind reviewers; scripts start it): one decisions.jsonl row answering every finding
-(PROCESS.md "Research review"); a finding not taken goes to the next plan.
+No fixed check (user 12-20). Every session start: `CronList`; a kit check job (`17 */3 * * *`, "Regular PI check (kit, every 3 hours)", or an
+hourly one) -> `CronDelete` it; create none. Keep `python3 scripts/watch.py` armed with the Monitor tool: its hourly script check
+(`hourly.py --new`) updates the kit, starts reviews and wakes you only on a line that needs an act (PROCESS.md "Regular check"). Do what a
+`KIT TO DO` line lists, never the kit's test suite (the template runs it before every push). The user asks for the state -> `python3 scripts/hourly.py`
+and the status summary; for an update -> `python3 scripts/kit_sync.py`. `REVIEW <id>` (the project's own research review, three blind
+reviewers; scripts start it): one decisions.jsonl row answering every finding (PROCESS.md "Research review"); a finding not taken goes to the next plan.
 <!-- project:kit -->
-- Kit: 3535a09
+- Kit: bdd4fe4
 <!-- /project:kit -->

@@ -6,7 +6,7 @@
 kit.sh runs it for every packet whose prompt names `tried.md` (plans and their referee, the second stage of scouts and idea
 authors, design proposals). The subject is the packet's own goal, request or scope file, never the PI's draft.
 Sources: the options the user rejected (process/directives.md, goal_card.md `Dropped`), knowledge/graveyard.jsonl, derivations
-that ended without a design, outcomes that missed, remedies an idea cycle's selection excluded or left out (untested: eligible again)."""
+that ended without a design, outcomes that missed or did not pass (in between, unresolved, diverged), remedies an idea cycle's selection excluded or left out (untested: eligible again)."""
 import json
 import math
 import re
@@ -21,6 +21,8 @@ from candidates import block  # noqa: E402
 
 SUBJECT = ("goal_card.md", "goal.md", "question.md", "request.md", "areas.md", "topic.txt", "evidence.md", "task.md")
 MISSED = re.compile(r"kill|reject|fail|miss|refut|no reversal|does not|dead", re.I)
+OPEN = re.compile(r"in between|inconclusive|unresolved|stopp|abandon|diverg|not adopted|not pursued", re.I)     # a test that did not pass either
+NOREPEAT = re.compile(r"diverg|not to be repeated|do not repeat|worse than (zero|the rival|baseline|uniform)", re.I)
 
 
 def terms(s: str) -> set:
@@ -78,7 +80,10 @@ def text(packet: Path, root: Path = Path(".")) -> str:
            for x in rows(K / "derivations.jsonl") if x.get("id") and (x.get("verdict") or x.get("status")) and re.match(r"\W*(none|unsupported|$)", str(x.get("design", "")).lower())]
     bad = [f"- {x.get('exp', '?')}{' ' + str(x['probe']) if x.get('probe') else ''}: {cut(first(x, 'computed_verdict', 'outcome', 'result'), 120)} | "
            f"{cut(first(x, 'finding', 'note'), 320)}" for x in rows(K / "outcomes.jsonl")
-           if MISSED.search(" ".join(str(x.get(k, "")) for k in ("outcome", "computed_verdict", "verdict"))) and first(x, "finding", "note")]
+           if first(x, "finding", "note") and (MISSED.search(v := " ".join(str(x.get(k, "")) for k in ("outcome", "computed_verdict", "verdict", "result")))
+                                               or OPEN.search(v) or NOREPEAT.search(first(x, "finding", "note")))]   # E-0098 'in between', diverged (261220-0757)
+    disp = [cut(" ".join(e.split()), 600) for e in re.findall(r"^- .*(?:\n(?!- ).+)*", (root / "process/disputes.md").read_text(errors="replace"), re.M)
+            if re.search(r"status:\s*open", e)] if (root / "process/disputes.md").is_file() else []
     unrun = []                                                       # remedies a selection excluded or left out: never tested
     for sf in sorted((root / "process/ideas").glob("*/select.md")) if (root / "process/ideas").is_dir() else []:
         try:
@@ -98,9 +103,10 @@ def text(packet: Path, root: Path = Path(".")) -> str:
            "Evidence, not a veto: a proposal that repeats a line says what is different now (the `open again if`, a changed assumption). An option the user rejected stays out "
            "unless their later words reopen it. A result that closed one design did not close its question. A remedy under 'Not run' was never tested: it may come again "
            "when the number that removed it is answered."]
-    for head, items, room, src in (("Rejected by the user", no, 3000, "process/directives.md, process/goal_card.md"), ("Closed ideas", dead, 5000, "knowledge/graveyard.jsonl"),
+    for head, items, room, src in (("Disputed by the user, open (no decision rests on the disputed line)", disp, 3000, "process/disputes.md"),
+                                   ("Rejected by the user", no, 3000, "process/directives.md, process/goal_card.md"), ("Closed ideas", dead, 5000, "knowledge/graveyard.jsonl"),
                                    ("Derivations that gave no design", der, 2500, "knowledge/derivations.jsonl"),
-                                   ("Tests that missed", bad, 2500, "knowledge/outcomes.jsonl"),
+                                   ("Tests that missed or did not pass", bad, 4000, "knowledge/outcomes.jsonl"),
                                    ("Not run: remedies a selection excluded or left out", unrun, 2500, "process/ideas/*/select.md")):
         got, left = near(items, want, room) if items else ([], 0)
         out += ["", f"## {head} ({src}; {left} more there)" if left else f"## {head} ({src})", *(got or ["none on record"])]

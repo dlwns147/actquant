@@ -8,7 +8,7 @@ Also writes experiments/index.md (one line per experiment; missing estimands fla
 Reads: experiments/*/ (prereg.md title / estimand / Code change, prereg.lock, report.md status, verdict.json,
 audit.md or audit.json, jobs.jsonl or results/jobs.jsonl), knowledge/outcomes.jsonl, knowledge/claims.jsonl,
 knowledge/graveyard.jsonl, scouts/*/, decisions.jsonl. Writes HISTORY.md (overwritten each time).
-Run it after every closed decision and at the regular check.
+Run it after every closed decision.
 """
 from __future__ import annotations
 

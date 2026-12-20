@@ -13,7 +13,9 @@ scripts/idea_cycle.sh calls new / pack / trial.
                                         --used, record who selected in selector.json
   idea.py trial <id>                    trial.md, the fixed part of the brief
   idea.py brief <id> <exec_pN.PROMPT.md> [operations.md]   the brief: trial.md, your operations, the executor prompt
+  idea.py new <plan> <S> ["<search>: <file newer than it>: <the premise it changes>"]   (the last, after a search that passed nothing)
   idea.py check <brief | prereg.md>     exit 1 and the reason when the run may not start
+  idea.py refresh <id>                  the user's words changed since the cycle began: new words and card in, the selection again
   idea.py show                          the cycles and their state"""
 from __future__ import annotations
 
@@ -34,9 +36,10 @@ import plan  # noqa: E402
 from candidates import block, fields  # noqa: E402
 
 IDEAS = Path("process/ideas")
+STALE_SINCE = float(os.environ.get("KIT_STALE_SINCE", 1797716400))   # 2026-12-20 06:40 KST: cycles made since then are checked
 WHY_OUT = ("unchanged", "repeat", "infeasible")
 WHY_NUM = ("below_incumbent", "under_ceiling", "unresolvable")     # numeric reasons (user 12-20): a cited file:line each
-SELECTORS = ("sol", "sonnet", "gemini")                              # the selection rotates by the cycle's turn (user 12-20)
+SELECTORS = ("sol", "sonnet")         # the selection rotates by the cycle's turn (user 12-20); Gemini out of it for now (user 12-20, quota)
 REC = {"sol": "jsonl", "sonnet": "json", "gemini": "json"}
 CITE = re.compile(r"([\w./-]+\.(?:md|json|jsonl|csv|txt|py|yaml)):(\d+)")
 NEED = ("cause", "changed_choice", "incumbent_choice", "example", "predicted", "rival_predicts", "falsifier", "nearest_method",
@@ -79,18 +82,18 @@ def remedies(f: Path) -> list:
 
 def common(d: Path, to: Path) -> None:
     to.mkdir(parents=True, exist_ok=True)
-    for n in ("CHARTER.md", "user_words.md", "goal_card.md", "directives.md", "goal.md", "index.md", "evidence.md", "before.md", "result.md"):
+    for n in ("CHARTER.md", "user_words.md", "goal_card.md", "directives.md", "goal.md", "index.md", "evidence.md", "before.md", "result.md", "disputes.md"):
         if (d / n).is_file():
             shutil.copy(d / n, to / n)
 
 
-def make(i: str, step: str, goal: str, does: str) -> Path:
+def make(i: str, step: str, goal: str, does: str, changed: str = "") -> Path:
     import subprocess
     d = IDEAS / i
     if d.exists():
         die(f"{d} exists: run `bash scripts/idea_cycle.sh {i}` again to go on with it")
     d.mkdir(parents=True)
-    (d / "start.md").write_text(f"Plan step: {step}\n")
+    (d / "start.md").write_text(f"Plan step: {step}\n" + (f"Changed since {changed}\n" if changed else ""))   # after a search that passed nothing
     r = subprocess.run([sys.executable, str(HERE / "plan.py"), "check", "idea", str(d / "start.md")], capture_output=True, text=True)
     if r.returncode:
         shutil.rmtree(d)
@@ -100,21 +103,29 @@ def make(i: str, step: str, goal: str, does: str) -> Path:
         shutil.copy(plan.words(), d / "user_words.md")
     if plan.card(goal):
         (d / "goal_card.md").write_text(plan.card(goal))
+    if Path("process/disputes.md").is_file():
+        shutil.copy("process/disputes.md", d / "disputes.md")
     r = subprocess.run([sys.executable, str(HERE / "directives.py"), "every"], capture_output=True, text=True)
     (d / "directives.md").write_text(r.stdout if r.returncode == 0 else "(none)\n")
     (d / "index.md").write_text(plan.index(Path.cwd().resolve()))
+    m = re.match(r"`?([\w.-]+)`?[\s/]+S\d+", step)
+    pf = plan.PLANS / m.group(1) / "plan.md" if m else None
+    pb = block(pf.read_text(errors="replace"), "plan") if pf and pf.is_file() else None
+    ms = " ".join(str(pb.get("measures") or "").split()) if isinstance(pb, dict) else ""
     (d / "goal.md").write_text(f"Goal: {goal} (its text and criterion: CHARTER.md; the user's own words: user_words.md)\n"
-                               f"The plan step this cycle serves: {does}\nRoot folder: {Path.cwd().resolve()}\n")
+                               f"The plan step this cycle serves: {does}\n"
+                               + (f"The plan's measures (the trial scores these, not another benchmark of the goal card; 261220-1149): {ms}\n" if ms else "")
+                               + f"Root folder: {Path.cwd().resolve()}\n")
     return d
 
 
-def new(pid: str, sid: str) -> int:
+def new(pid: str, sid: str, changed: str = "") -> int:
     p = plan.in_force(plan.PLANS / pid) if (plan.PLANS / pid / "plan.md").is_file() else die(f"{pid} is not an agreed plan")
     twin = [f.parent.name for f in IDEAS.glob("*/start.md") if re.search(rf"^Plan step: {re.escape(pid)} {sid}\s*$", f.read_text(), re.M)]
     if twin:
         die(f"{pid} {sid} already has the cycle {twin[0]}: one cycle per step")
     does = next((s.get("does", "") for s in p["steps"] if s["id"] == sid), "")
-    print(make(f"{pid}-{sid}", f"{pid} {sid}", plan.meta(plan.PLANS / pid).get("goal", ""), does).name)
+    print(make(f"{pid}-{sid}", f"{pid} {sid}", plan.meta(plan.PLANS / pid).get("goal", ""), does, changed).name)
     return 0
 
 
@@ -301,7 +312,7 @@ def selectors(d: Path) -> list:
     """The selectors in turn, first the one due by the cycle's turn (angles.json; a second round keeps the first's)."""
     f, first = d / "angles.json", IDEAS / d.name.removesuffix("-2") / "angles.json"
     n = next((json.loads(x.read_text())["turn"] for x in (f, first) if x.is_file()), 0)
-    return [SELECTORS[(n + k) % 3] for k in range(3)]
+    return [SELECTORS[(n + k) % len(SELECTORS)] for k in range(len(SELECTORS))]
 
 
 def selector(i: str, used: str = "", skipped: str = "") -> int:
@@ -310,7 +321,7 @@ def selector(i: str, used: str = "", skipped: str = "") -> int:
     if not used:
         print(" ".join(order))
         return 0
-    if used not in SELECTORS:
+    if used not in (*SELECTORS, "gemini"):
         die(f"--used {used}: one of {', '.join(SELECTORS)}")
     (d / "selector.json").write_text(json.dumps({"due": order[0], "used": used, "skipped": skipped.strip()}) + "\n")
     return 0
@@ -383,8 +394,21 @@ def selection(d: Path) -> dict:
     return p
 
 
+PLAN_LINE = ("Plan: build and preflight the selected remedies in resumable stages, then run every arm on the same units for the goal's final "
+             "score in one comparison call")
+OPS_LINE = ("Operations below say where and how to run. They never change the arms, controls, units, metric or rules above. Missing remedy code "
+            "and intermediate inputs are work to do: build them; look on every site of process/sites.md before calling an input unavailable. "
+            "Stop and report only a conflict with the text above, a demonstrated infeasibility, an exhausted limit or a triggered Stop if.")
+OLD_LINES = {"Plan: the goal's final score of every arm on the same units, in this one call": PLAN_LINE,    # before 261220-1419
+             "Operations below say where and how to run. They never change the arms, controls, units, metric or rules above; on a conflict, or when a "
+             "remedy cannot be built as written, stop and report it.": OPS_LINE}
+
+
 def _old(t: str) -> str:
-    """A trial text written before 12-20 also held three form lines, and an "Already measured" line after one of them."""
+    """A trial text written before 12-20 also held three form lines, and an "Already measured" line after one of them; one before 261220-1419
+    said 'in this one call' and stopped when a remedy could not be built as written."""
+    for a, b in OLD_LINES.items():
+        t = t.replace(a, b)
     return re.sub(r"^(Feeds: not math — a scored trial|Grounding: |Advances: ).*\n", "", t, flags=re.M)
 
 
@@ -402,14 +426,13 @@ def trial_text(d: Path) -> str:
         f"Contribution: new — {g('contribution')}; source: {(d / 'select.md').as_posix()}", f"Stop if: {g('stop_if')}",
         f"Analysis: {g('analysis')}", f"Derivation: none — the remedies' causes and equations are below and in {d.as_posix()}",
         f"Already measured: {(d / 'evidence.md').as_posix()}, failed attempts",
-        "Plan: the goal's final score of every arm on the same units, in this one call", "",
+        PLAN_LINE, "",
         "Winner: a remedy advances only when its paired gain over the incumbent exceeds the useful margin and two paired standard errors "
         "and it meets every constraint; two that do and lie within two paired standard errors of each other: the cheaper; none: the "
         "incumbent stays. Report each arm's score, the paired differences with their standard errors, and 12 paired outputs.", "",
         "Decision:", *[f"- {flat(x)}" for x in p["decision"]], "",
         *[f"## Remedy {i}\n{fields(rs[i])}\n" for i in p["chosen"]],
-        "Operations below say where and how to run. They never change the arms, controls, units, metric or rules above; on a conflict, or when a "
-        "remedy cannot be built as written, stop and report it.", "<!-- end of the fixed text -->", ""])
+        OPS_LINE, "<!-- end of the fixed text -->", ""])
 
 
 def plan_line(d: Path) -> str:
@@ -445,10 +468,60 @@ def said_by_call(f: Path) -> str:
     return out
 
 
+def started(d: Path) -> list:
+    """The briefs of this selection whose executor call began (its receipt exists)."""
+    return [b for b, _ in trial_runs(d) if (b.parent / (b.name.split(".")[0] + ".jsonl")).exists()]
+
+
+def stale(d: Path) -> list:
+    """The user's words for this cycle's goal (an answer or a direction; not a question or how to work) added since the cycle copied
+    them; [] for a cycle made before STALE_SINCE (user 12-20: E-0537's brief kept 'margin unknown' after the user set +3 pp)."""
+    old = d / "user_words.md"
+    if not old.is_file() or plan.words().name == "CHARTER.md" or (d / "start.md").stat().st_mtime < STALE_SINCE:
+        return []
+    m = re.search(r"^Goal:\s*(\S+)", (d / "goal.md").read_text(errors="replace"), re.M) if (d / "goal.md").is_file() else None
+    goal, had, out = (m.group(1).lower() if m else ""), set(plan.entries(old)), []
+    for e in plan.entries(plan.words()):
+        if e in had:
+            continue
+        k = re.search(r"\[for:\s*([^;\]]+);\s*([^\]]+)\]\W*$", e, re.I)
+        if k and not ({goal, "all"} & set(re.split(r"[,\s]+", k.group(1).strip().lower()))):
+            continue
+        if k and re.match(r"\s*(question|how to work)\b", k.group(2), re.I):
+            continue
+        out.append(e)
+    return out
+
+
+def refresh(i: str) -> int:
+    """New user words and card into the cycle; the selection (and its trial) is asked again on them; the authors' remedies stay."""
+    d = cycle(i)
+    new = stale(d)
+    if not new:
+        die(f"{d}: no new words of the user for its goal")
+    if started(d):
+        die(f"{d}: its trial already runs ({started(d)[0]}): the new words go to that run's reading and the next plan")
+    shutil.copy(plan.words(), d / "user_words.md")
+    m = re.search(r"^Goal:\s*(\S+)", (d / "goal.md").read_text(errors="replace"), re.M)
+    if m and plan.card(m.group(1)):
+        (d / "goal_card.md").write_text(plan.card(m.group(1)))
+    old = d / f"stale_{datetime.now().strftime('%m%d-%H%M')}"
+    old.mkdir(exist_ok=True)
+    for x in [*d.glob("select*"), d / "trial.md", d / "cycle.done", d / "pk_select", *(b for b, _ in trial_runs(d))]:
+        if x.exists() and x != old:
+            shutil.move(str(x), str(old / (x.name if x.parent == d else f"{x.parts[1]}_{x.name}")))
+    print(f"{d}: {len(new)} new entries in; the earlier selection is in {old}; `idea_go {i}` asks the selection again")
+    return 0
+
+
 def verify(d: Path) -> str:
     """Empty when the cycle's selection is the referee's own answer on the authors' own remedies, unchanged."""
     if not (d / "start.md").is_file():
         return f"{d} is no idea cycle"
+    new = stale(d)
+    if new and not started(d):
+        return (f"{d}: the user's words for its goal changed since the cycle began ({len(new)} new, first: {new[0][:160]}): the trial "
+                f"would carry the old criteria: `idea_refresh {d.name}` (the selection again on the new words; the remedies stay)")
     try:
         who = json.loads((d / "authors.json").read_text())
     except (OSError, ValueError) as e:
@@ -604,7 +677,7 @@ def main(a) -> int:
         remedies(cycle(r[0]) / f"{r[1]}.md")
         return 0
     try:
-        return {"new": lambda: new(*r), "again": lambda: again(*r), "pack": lambda: pack(*r), "trial": lambda: trial(*r),
+        return {"new": lambda: new(*r), "refresh": lambda: refresh(*r), "again": lambda: again(*r), "pack": lambda: pack(*r), "trial": lambda: trial(*r),
                 "brief": lambda: brief(r[0], r[1], r[2] if len(r) > 2 else None), "show": show}[c]()
     except (KeyError, IndexError, TypeError):
         sys.exit(__doc__)

@@ -54,10 +54,17 @@ def jsonl(p):
 
 tidy = []
 out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these, do not re-read code or logs",
-       "CHECK JOB: CronList now; if the kit's regular check job (every 3 hours) is missing, CronCreate it with the verbatim text in "
-       "the template's templates/CLAUDE.md \"Regular check and kit update\" (17 */3 * * *, recurring), replacing any other check job (an hourly one too).",
-       "REPLIES: plain Korean, answer first, ids and terms in words; quiet wake: no text; result: at most 5 lines; summary: only at the regular check (CLAUDE.md); files in English."]
+       "CHECK JOB: CronList now; CronDelete every kit check job (17 */3 * * *, 'Regular PI check (kit, every 3 hours)', or an hourly one), create none "
+       "(user 12-20: no fixed check; the armed watch's hourly script check wakes you when something needs an act).",
+       "REPLIES: plain Korean, answer first, ids and terms in words; quiet wake: no text; result: at most 5 lines; summary: only when the user asks for the state (CLAUDE.md); files in English."]
 import re, subprocess
+try:
+    _k = json.load(open("kit.json"))
+    LAB = isinstance(_k, dict) and _k.get("mode") == "lab"
+except (OSError, ValueError):
+    LAB = False
+if LAB:
+    out[1] = "LAB MODE: you are the researcher (CLAUDE.md); PROCESS.md, plans, gates and reviews do not apply. CronList: CronDelete any kit check job."
 
 def section(text, name):
     body, f = [], False
@@ -77,11 +84,18 @@ if r is None:
     out += ["", "(no RESEARCH.md: write it from templates/RESEARCH.md)"]
 else:
     now = section(r, "now")
-    need = ["Goal status", "Plan", "Method in use", "Reply owed", "Running", "Next", "Ruled out"]
+    need = ["Goal status", "Investigations", "Running", "Next", "Results"] if LAB else ["Goal status", "Plan", "Method in use", "Reply owed", "Running", "Next", "Ruled out"]
     miss = [k for k in need if not re.search(r"^\s*-\s*" + re.escape(k) + r"\b", now, re.M | re.I)]
     if miss:
-        out += ["", f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now (templates/RESEARCH.md): write them first"]
+        out += ["", f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now ({'CLAUDE.md, Records' if LAB else 'templates/RESEARCH.md'}): write them first"]
     out += ["", "## RESEARCH.md — Now", cap(now, 2600, "RESEARCH.md")]
+    if LAB:                             # lab mode (kit.json): the researcher's open investigations, from their notebooks
+        try:
+            st = subprocess.run(["python3", os.path.join(os.path.dirname(os.environ.get("SITEPY", "scripts/sites.py")), "lab.py"), "status"],
+                                capture_output=True, text=True, timeout=20).stdout.strip()
+        except (OSError, subprocess.TimeoutExpired):
+            st = "lab.py status failed: run it"
+        out += ["", "## Investigations (lab mode: scripts/lab.py status)", cap(st, 1500, "python3 scripts/lab.py status")]
     if len(now) > 2600:   # TIDY lines: a part the Resume cannot show whole (the only size limit, user 12-18)
         tidy.append(f"TIDY: RESEARCH.md Now is {len(now)} chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)")
 
@@ -184,7 +198,8 @@ if m is not None:
     if len(keep) < len(items):
         out.append(f"... {len(items) - len(keep)} older items not shown: read process/memory.md")
         tidy.append(f"TIDY: memory has {len(items) - len(keep)} items the Resume cannot show: mtidy")
-out += ["", "Helpers: `source scripts/kit.sh` (cl, cx, ex, cresult). Wait: `python3 scripts/watch.py --until <next check, <= 30 min>` (PROCESS.md, The loop)."]
+out += ["", "Lab: `python3 scripts/lab.py` (new, log, run, result, check, close, status). Wait: `python3 scripts/watch.py` (<= 29 min)." if LAB else
+        "Helpers: `source scripts/kit.sh` (cl, cx, ex, cresult). Wait: `python3 scripts/watch.py` (<= 29 min) (PROCESS.md, The loop)."]
 
 text = cap("\n".join(out[:3] + tidy + out[3:]), LIMIT - 200, "RESEARCH.md / process/directives.md")
 if os.environ["RULES"] == "1":

@@ -7,6 +7,11 @@ decision it serves), `CHARTER.md`, `directives.md`, `earlier/` (earlier derivati
 with their criterion, units and scope). For large records grep first. Use the latest and best related work: cite the
 passage you build on and say what you extend.
 
+**Records beyond this folder** (user 12-20). What this folder holds was chosen and partly written by the PI. The project's records are under
+the folder in `root.txt` (map: `index.md`): search them yourself (experiments/*/results and report.md, process/readings/, knowledge/, process/goal_sources.md)
+for facts that bear on the question, above all ones this folder leaves out or contradicts; check each fact you rely on at its source and cite
+`file:line`. Say in one line which records you read beyond this folder and what they changed (`none` is an answer).
+
 **First, the framing.** `task.md` states the question, its candidate answers, scope and the decision each settles
 (`Framing source:` says where that came from). Before anything else, judge them as posed: is the premise true on the
 facts, are the candidate answers exhaustive, could neither, both or none be decidable, is the scope right for the

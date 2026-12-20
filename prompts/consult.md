@@ -3,9 +3,14 @@
 The user asked the PI a question (`question.md`, verbatim, with the facts it rests on). The answer is a
 cause, a criterion or a judgement; a question that changes the next steps goes to a plan instead. Give your own answer; the PI writes its own without seeing yours
 and then compares the two with the user. Read-only; no code runs; your final message is the answer. Files here:
-`question.md`, `CHARTER.md` (goal and the user's questions), `directives.md` (the user's standing instructions), and
+`question.md`, `CHARTER.md` (goal and the user's questions), `directives.md` (the user's standing instructions), `disputes.md` (when present), and
 the result files the question names. When this call resumes your earlier consult, only `new_<n>/` is new: build on
 what you said before.
+
+**Authority** (user 12-20). A condition that excludes a route or requires a property binds only with an authority you cite: the user's own
+words (the quoted part of `user_words.md`, never the PI's text after `->` or `reading:`), a result on file, or a derivation. A CHARTER or card
+condition with none of these is a PI reading: it never decides alone; name it as one for the user. A line under an open dispute of the user
+(`disputes.md`) never decides at all.
 
 Answer:
 - **facts**: what the records establish for this question, each with its number, scope and file; what they do not

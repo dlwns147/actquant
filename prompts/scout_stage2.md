@@ -11,9 +11,10 @@ survives them and is among your strongest (say `lead L<n>` in `first_pass`); oth
 `L<n>: dropped - <the specific reason>`. Every lead gets one of the two answers. Your first-pass entries are not
 displaced by a lead because it came from the PI.
 
-**Earlier batches on these areas.** When `stage2/prior_dispositions.md` is there, it holds the dispositions of the
-last batches on the same areas: each candidate, both gates' verdicts and why it died. Do not propose one of them again
-in other words; a gap that revisits one names it and the measured fact that changed since.
+**Earlier batches on this question.** When `stage2/prior_dispositions.md` is there, it holds the dispositions of the
+last batches on the same goal (or the same areas): each candidate, both gates' verdicts and why it died. Do not propose one of them again
+in other words; a gap that revisits one names it and the measured fact that changed since. Where one of them or `tried.md` holds a
+measured miss close to your candidate, name it, what it established and what it left open, and say how your candidate uses that.
 
 **Tried before.** `tried.md` holds what failed, gave no design or was rejected by the user, nearest to this subject first: a candidate that repeats a line names it and what is
 different now; one the user rejected is left out. A closed design does not close its question.

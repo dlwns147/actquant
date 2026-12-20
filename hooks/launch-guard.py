@@ -17,7 +17,8 @@ processes share 5 cores there).
 Anywhere on the machine it refuses starting a top-model call (Opus, Fable, Mythos, gpt-6.3-astra, or no model named)
 above effort medium (`--effort high|xhigh|max`, `model_reasoning_effort=...`, an effort env variable) (user 12-15).
 In a project folder it refuses code written under experiments/ by a session a person talks to (Write, Edit, a redirect, tee, sed -i, cp, mv):
-the PI briefs, an executor (`claude -p`, started by `ex`) writes the code (user 12-20).
+the PI briefs, an executor (`claude -p`, started by `ex`) writes the code (user 12-20). A project in lab mode (kit.json "mode": "lab")
+gets neither this nor the launch check: its researcher codes and runs; the machine-safety refusals stay.
 In a project folder it refuses `nohup` and a background `&` (unless the command `wait`s or uses setsid): such a job
 stays in the Bash call's process group, which Claude Code kills when the call is stopped or outlives the session
 (issue 261218-0745-qtopics-b90a: three chains vanished with empty logs); `spawn` / `bg` start their own session."""
@@ -120,6 +121,16 @@ def project_root(p: Path):
     return None
 
 
+def lab(root) -> bool:
+    """The project runs in lab mode (kit.json "mode": "lab", scripts/lab.py): its researcher writes and runs its own code; no
+    pre-run approval. Read from the project the command or file belongs to; malformed or missing -> not lab."""
+    try:
+        d = json.loads((Path(root) / "kit.json").read_text())
+    except (OSError, ValueError, TypeError):
+        return False
+    return isinstance(d, dict) and d.get("mode") == "lab"
+
+
 def check(exp: Path) -> str:
     """Empty when the full run may start; else why not."""
     lock = exp / "prereg.lock"
@@ -210,7 +221,7 @@ def main() -> None:
     out = code_written(cmd, cwd) if cmd else str(i.get("file_path") or i.get("notebook_path") or "")
     if out and (cmd or CODE.search(out)):
         root = project_root(Path(out).parent if out.startswith("/") else cwd)
-        if root and (root / "process").is_dir() and typed():
+        if root and (root / "process").is_dir() and typed() and not lab(root):
             deny(f"You do not write experiment code (kit guard, user 12-20): {out}. Say what it must do in a brief and start an executor: "
                  "`source scripts/kit.sh; ex <E-id> pN` (PROCESS.md \"Step 5: Write the brief\"); it writes, tests and runs it. A number you need from finished rows is a probe brief too.")
     if d.get("tool_name") != "Bash":
@@ -252,13 +263,13 @@ def main() -> None:
         if "$" in path or not path.endswith("code/launch.sh"):
             if not path.endswith("code/launch.sh") and "experiments/" not in cmd + str(cwd):
                 continue
-            if project_root(cwd):
+            if project_root(cwd) and not lab(project_root(cwd)):
                 deny("Write the launch.sh path out literally (experiments/E-XXXX/code/launch.sh): the kit's launch "
                      "guard checks that experiment's lock and pre-launch check before a full run.")
             continue
         p = Path(os.path.expanduser(path))
         p = p if p.is_absolute() else cwd / p
-        if p.parent.name != "code" or not project_root(p.parent.parent):
+        if p.parent.name != "code" or not project_root(p.parent.parent) or lab(project_root(p.parent.parent)):
             continue
         why = check(p.parent.parent.resolve())
         if why:

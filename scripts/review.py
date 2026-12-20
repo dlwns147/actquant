@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """The project's own research review (PROCESS.md "Research review"; user 12-20): three blind reviewers (Codex astra medium, Claude Opus
 medium, Gemini Neon medium) answer prompts/review.md from the raw records when something happened, and the PI answers every finding in
-one decisions.jsonl row at the next regular check. No decision is made here: the script starts the review when it is due and lists
+one decisions.jsonl row when `REVIEW <id>` wakes it. No decision is made here: the script starts the review when it is due and lists
 the findings unchanged, authors hidden.
 
   python3 scripts/review.py tick       (hourly.py runs it) merge a finished review; start one when due; prints what needs an act
   python3 scripts/review.py due        why a review is due now, or nothing
-  python3 scripts/review.py owed       reviews whose findings no decisions.jsonl row answers yet (the regular check prints them)
+  python3 scripts/review.py owed       reviews whose findings no decisions.jsonl row answers yet (the hourly script check wakes on them)
   python3 scripts/review.py merge <id> findings.md from the reviewers' answers
 
-Due (at most CAP a KST day; none while process/review/pause exists): the first tick after the kit brings this (at once, user 12-20);
-a newly agreed plan or a new idea-cycle trial (before its run); six hours without a decision-changing result (a reading, an agreed
-plan, a selection or winner), then every twelve hours while that stays so. Gemini joins only while its weekly quota allows the day's
-share (about 1 % a call); otherwise the review runs with two and says so."""
+Due: the first tick after the kit brings it, then every 6 hours (REVIEW_GAP_H; user 12-20: no event starts one); none while
+process/review/pause exists. Gemini sits out only while its weekly quota left is under 20 % (REVIEW_GEMINI_FLOOR); then the review runs
+with two and says so."""
 from __future__ import annotations
 
 import json
@@ -32,9 +31,11 @@ R = Path("process/review")
 STATE = R / "state.json"
 CAP = int(os.environ.get("REVIEW_CAP", "4"))
 QUIET_H, AGAIN_H = 6.0, 12.0
+GAP_H = float(os.environ.get("REVIEW_GAP_H", "6"))     # one review every 6 h, no event triggers (user 12-20: subset ran 4 in under 3 h)
 WHO = ("codex", "claude", "gemini")
 EXTRA = (["2"], ["3"], ["4", "5"])                     # items 1 and 6 for everyone; the rest rotate (one each)
 KST = timezone(timedelta(hours=9))
+FLOOR = int(os.environ.get("REVIEW_GEMINI_FLOOR", "20"))  # weekly % left under which Gemini leaves the reviews
 
 
 def now() -> float:
@@ -72,44 +73,48 @@ def today(s: dict) -> int:
     return s.get("days", {}).get(datetime.fromtimestamp(now(), KST).strftime("%Y-%m-%d"), 0)
 
 
+def last_start(s: dict) -> float:
+    if s.get("started"):
+        return float(s["started"])
+    ds = [d.stat().st_mtime for d in R.glob("*/") if d.is_dir()] if R.is_dir() else []
+    return max(ds, default=0.0)
+
+
 def due(s: dict) -> str:
     if (R / "pause").exists() or today(s) >= CAP:
         return ""
     if not s.get("count"):
         return "first review: the kit just brought the project's own review (user 12-20)"
-    p = [k for k in plans() if k not in s.get("plans", [])]
-    t = [k for k, m in trials().items() if s.get("trials", {}).get(k) != m]
-    if p or t:
-        return "before a run: " + ", ".join([*(f"plan {k} agreed" for k in p), *(f"trial of {k} written" for k in t)])
-    last = last_result()
-    if now() - last >= QUIET_H * 3600:
-        b = s.get("blockage") or {}
-        if b.get("since") != last:
-            return f"{QUIET_H:.0f} h without a decision-changing result (last {datetime.fromtimestamp(last, KST):%m-%d %H:%M})"
-        if now() - b.get("reviewed", 0) >= AGAIN_H * 3600:
-            return f"still no decision-changing result since {datetime.fromtimestamp(last, KST):%m-%d %H:%M}: again after {AGAIN_H:.0f} h"
+    if now() - last_start(s) >= GAP_H * 3600:          # every 6 hours, nothing else starts one (user 12-20)
+        return f"{GAP_H:g} h since the last review"
     return ""
 
 
 def gemini_ok() -> str:
-    """Empty when Gemini may take a seat today, else why not: the weekly quota left over the days to its reset, about 1 % a call."""
+    """Empty when Gemini takes a seat, else why not: it sits out only while its weekly quota left is under FLOOR % (user 12-20, rule B)."""
     g = os.environ.get("GEMINI") or str(Path.home() / ".gemini/bin/agy")
     try:
         out = subprocess.run([g, "usage"], capture_output=True, text=True, timeout=25, stdin=subprocess.DEVNULL).stdout
     except (OSError, subprocess.TimeoutExpired):
         return "agy not reachable"
-    m = re.search(r"^Gemini Models\tWeekly Limit Remaining\t(\d+)%\t(\S+)", out, re.M)
-    if not m:
-        return ""                                       # unknown: the call itself is skipped when capped
-    left, reset = int(m.group(1)), datetime.fromisoformat(m.group(2).replace("Z", "+00:00")).timestamp()
-    share = left / max(1.0, (reset - now()) / 86400)
-    used = 0
-    f = Path.home() / f".cache/rloop/gemini_usage_{datetime.fromtimestamp(now()).strftime('%Y%m%d')}.json"
+    m = re.search(r"^Gemini Models\tWeekly Limit Remaining\t(\d+)%", out, re.M)
+    if m and int(m.group(1)) < FLOOR:
+        return f"Gemini's weekly quota is at {m.group(1)} % (under {FLOOR} %): kept for the idea authors"
+    return ""                                           # unknown: the call itself is skipped when capped
+
+
+def inputs() -> list:
+    """Open review inputs of the template analysts for this project (issue.py inputs); none when the inbox is not reachable or in a test."""
+    f = os.environ.get("REVIEW_INPUTS")
     try:
-        used = sum(int(v) for v in json.loads(f.read_text()).values() if isinstance(v, int))
-    except (OSError, ValueError):
-        pass
-    return "" if used + 1 <= share else f"Gemini's share today is used ({used} calls, {share:.0f} % a day left of {left} %)"
+        if f:
+            return json.loads(Path(f).read_text())
+        if os.environ.get("KIT_NO_INBOX"):
+            return []
+        r = subprocess.run([sys.executable, str(HERE / "issue.py"), "inputs"], capture_output=True, text=True, timeout=180)
+        return json.loads(r.stdout) if r.returncode == 0 else []
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return []
 
 
 def start(why: str, s: dict) -> str:
@@ -130,7 +135,13 @@ def start(why: str, s: dict) -> str:
         (P / "assigned.md").write_text("Your items: 1, 6 and " + " and ".join(EXTRA[(n + WHO.index(m)) % 3]) + ".\n")
         if last:
             (P / "last.md").write_text(last[-1].read_text())
+    got = [i for i in inputs() if isinstance(i, dict) and i.get("id")]
+    if got:                                             # one reviewer, in turn, checks them after its own reading (blindness of the others)
+        m = seats[n % len(seats)]
+        (d / m / "input.md").write_text("".join(f"## {i['id']}\n{i.get('title', '')}\n\n{i.get('body', '')}\n\n" for i in got))
+        (d / "inputs.json").write_text(json.dumps({"seat": m, "ids": [i["id"] for i in got]}) + "\n")
     s["count"] = n + 1
+    s["started"] = now()
     day = datetime.fromtimestamp(now(), KST).strftime("%Y-%m-%d")
     s["days"] = {day: today(s) + 1}
     s["plans"], s["trials"] = sorted(plans()), trials()
@@ -172,8 +183,8 @@ def merge(rid: str) -> int:
     random.Random(rid).shuffle(rows)
     seats = sorted({m for m in WHO if (d / m).is_dir()})
     out = [f"# Research review {rid} ({len(got)} of {len(seats)} reviewers answered; authors hidden until the decisions row)", "",
-           (d / seats[0] / "event.md").read_text().strip() if seats else "", "",
-           "Answer every finding in ONE decisions.jsonl row at the next regular check: "
+           next((x.read_text().strip() for x in (d / m / "event.md" for m in seats) if x.is_file()), ""), "",
+           "Answer every finding in ONE decisions.jsonl row on the wake that shows it: "
            f'{{"review": "process/review/{rid}", "taken": ["F1"], "not": {{"F2": "why, with the file"}}}}. A finding not taken goes to the next plan '
            "(process/review/open.md, read by both plan authors and the referee).", ""]
     for k, (m, x) in enumerate(rows, 1):
@@ -188,7 +199,28 @@ def merge(rid: str) -> int:
         out.append("No finding: nothing would change what is done.")
     (d / "findings.md").write_text("\n".join(out) + "\n")
     (d / "authors.json").write_text(json.dumps(who) + "\n")
+    close_inputs(d, got)
     return 0
+
+
+def close_inputs(d: Path, got: dict) -> None:
+    """Close the review inputs the reviewer gave a disposition; an unanswered one stays open and goes to the next review."""
+    f = d / "inputs.json"
+    if not f.is_file():
+        return
+    j = json.loads(f.read_text())
+    ans = (got.get(j["seat"]) or {}).get("inputs")
+    done = {}
+    for iid in j["ids"]:
+        v = ans.get(iid) if isinstance(ans, dict) else None
+        if v and not os.environ.get("KIT_NO_INBOX"):
+            r = subprocess.run([sys.executable, str(HERE / "issue.py"), "close-input", iid, "--note", f"review {d.name}: {' '.join(str(v).split())[:300]}"],
+                               capture_output=True, text=True, timeout=180)
+            if r.returncode == 0:
+                done[iid] = str(v)
+        elif v:
+            done[iid] = str(v)
+    (d / "inputs_closed.json").write_text(json.dumps(done) + "\n")
 
 
 def rows_answering() -> dict:
@@ -260,6 +292,10 @@ def tick() -> int:
 
 def main(a: list) -> int:
     c = a[0] if a else ""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import lab
+    if c in ("tick", "owed", "due") and lab.mode() == "lab":     # lab mode: findings are checked one by one (lab.py check), no review cycle
+        return 0
     if c == "tick":
         return tick()
     if c == "due":

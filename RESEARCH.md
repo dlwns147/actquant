@@ -26,6 +26,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - E-0175 result: Weyl/SR at HX1017 widths: MATH -11.2 / -10.4 pp vs quad (= nearest level), Zebra -5.0 / -6.8 vs quad; plain SR replay error ~3.3x nearest yet nearest-level accuracy (results/probes/p5.md); reading E-0175-p5 (astra) running.
 - E-0175 closed: reading E-0175-p5 (astra) agrees with the PI: published Weyl/SR = nearest level, quad strongest; rounding line ends (no more rounding variants); replay error alone must not retire an accuracy candidate; S2 first step = reconcile the three HX1017 byte ledgers.
 - E-0178 p5: capture crash = stale compaction index at dummy batch len = MML (vllm113 shadow clamp, identity in range); chain2 past codec oracle (bit-equal), B2 teacher top-1 1.00, corrected projection 32.9 GPU-h (p4's gate had passed on a CAPWALL parse bug); open before any verdict: B1 vs engine's own state not built, B2 costs from 10 probes; calibration -> freeze -> held-out, ETA 20:36.
+- Kit sync (user 12-20 16:0x "템플릿 업데이트"): applied; kit todos done: cron check deleted; process/disputes.md written (G-106, G-107/G-108 open); PI readings marked "asked 12-20" in CHARTER 1 (D1 long-input no-loss, D3 6,000 tok/s, component structure) and goal card (two seeds, HX1017+quad as bar, side-work list, 6,000 tok/s); questions put to the user.
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.

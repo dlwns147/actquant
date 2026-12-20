@@ -86,6 +86,14 @@ f = P / sys.argv[3]
 t = f.read_text(errors="replace") if f.is_file() else ""
 if "gap.md" in t and (K / "gap.md").is_file() and not (P / "gap.md").exists():
     shutil.copy(K / "gap.md", P / "gap.md")
+if "disputes.md" in t and Path("process/disputes.md").is_file() and not (P / "disputes.md").exists():
+    shutil.copy("process/disputes.md", P / "disputes.md")                  # the user's open disputes reach every deciding call (user 12-20)
+if "Records beyond this folder" in t and Path("CHARTER.md").is_file():       # the model searches the records itself (user 12-20)
+    if not (P / "root.txt").exists():
+        (P / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
+    if not (P / "index.md").exists():
+        sys.path.insert(0, str(K.parent / "scripts")); import plan
+        (P / "index.md").write_text(plan.index(Path.cwd().resolve()))
 if "tried.md" in t and (Path("knowledge").is_dir() or Path("process").is_dir()):
     if subprocess.run([sys.executable, str(K.parent / "scripts/tried.py"), str(P)]).returncode:
         sys.exit(f"{P}: scripts/tried.py failed, and the prompt names tried.md: fix the record it stops at first")            # what failed or was rejected, nearest to this packet's subject
@@ -97,7 +105,8 @@ if own and m and not re.search(r"\battack|objection|write no gaps", t[:1500], re
              "`gap \"<topic>\" \"<the user's words>\"` runs it with the kit's definition, scouts and gates (PROCESS.md 'Step 1: Gap search')")
 PYEOF
 }
-framing_check() { pk_check "$1" || return 1; python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" "$CHANGES_SINCE" "$PROOF_SINCE" <<'PYEOF'
+framing_check() { [ "$(python3 "$_KD/lab.py" mode 2>/dev/null)" = lab ] && return 0   # lab mode: no pre-run framing or plan checks
+  pk_check "$1" || return 1; python3 - "$1" "$FRAMING_SINCE" "$PLAN_SINCE" "$PLANPY" "$CHANGES_SINCE" "$PROOF_SINCE" <<'PYEOF'
 import re, subprocess, sys
 from datetime import datetime
 from pathlib import Path
@@ -144,7 +153,7 @@ if T.stat().st_mtime >= datetime.strptime(sys.argv[5], "%Y-%m-%d %H:%M %z").time
 PYEOF
 }
 # Read-only calls (scout, gate, review, audit, cross-review): cx (Codex) / cl (Claude) <packet> <out.md> <log|receipt>
-cx() { framing_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cx() { framing_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
 # cxok <out.md>: exit 1 (and say so) when a Codex answer has no fenced result block (every read-only kit prompt ends
 # with one; a prose-only call, e.g. a diff review, checks its own answer instead): a sandbox or start failure
 # ("sandbox failed", "paste PROMPT.md") must never pass as an answer. A long answer without a block passes with a note (261219-1529).
@@ -152,6 +161,14 @@ cx() { framing_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c w
 # cxok then fails when the new answer is under a quarter of it (issue 261217-1824-actquant-8187: a revision's 494 B
 # final message replaced the 37 KB derivation) and says where the old text is; a passing answer drops the .prev.
 cxprev() { rm -f "$1.prev"; [ -s "$1" ] && mv "$1" "$1.prev"; rm -f "$1"; return 0; }
+# cxend <rc> <helper> <its args>: a turn the provider refused (turn.failed, e.g. its prompt filter) leaves an empty answer: asked once
+# more; a second refusal writes <answer>.failed with the reason, so the wake says FAILED, not ended (261220-0815)
+cxend() { local rc=$1 fn=$2 why; shift 2
+  if [ ! -s "$2" ] && grep -qs '"turn.failed"' "$3"; then
+    why=$(grep -o '"turn.failed".*' "$3" | tail -1 | grep -o '"message":"[^"]*' | head -1 | cut -c12-)
+    if [ -z "${CX_AGAIN:-}" ]; then mv "$3" "$3.failed1"; echo "Codex turn failed (${why:-no reason}): asked once more" >&2; CX_AGAIN=1 "$fn" "$@"; return; fi
+    echo "Codex refused twice: ${why:-no reason}; record $3" > "$2.failed"; echo "Codex call failed twice (${why:-no reason}): $2.failed" >&2; return 1; fi
+  [ "$rc" = 0 ] && cxok "$2"; }
 cxok() { if [ -s "$1.prev" ] && [ "$(wc -c < "$1" 2>/dev/null || echo 0)" -lt $(( $(wc -c < "$1.prev") / 4 )) ]; then
   echo "Codex answer $1 is $(wc -c < "$1" 2>/dev/null || echo 0) B, under a quarter of the $(wc -c < "$1.prev") B it replaced (kept as $1.prev): the call likely wrote the file itself and its final message is a summary; the full text is in the call's .jsonl" >&2; return 1; fi
   rm -f "$1.prev"; cxok1 "$1"; }
@@ -164,7 +181,7 @@ cxok1() { grep -q '^```' "$1" 2>/dev/null && return 0
 # scout repairs, both Codex scout stages since 12-13). astra (cx / cxr) stays only where a result is fixed: value gates, result readings and
 # the full-run audit of a verdict whose analysis code is new. The old
 # engine measured one astra call at ~10x the plan-window share of one sol call (reference/engine/rloop/models.py).
-cxm() { framing_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxm() { framing_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
 # big <prev.jsonl>: refuse to resume a Codex thread that has read over 1.5M input tokens (a receipt's usage sums the whole thread, cached included): each resume
 # re-reads the whole thread (12-14: a launch recheck chain grew 0.4M -> 3.0M per call, re-gates 0.8M -> 3.0M). Start a
 # fresh call on a new packet (the diff, the open issues) instead.
@@ -189,25 +206,26 @@ cxmr() { pk_check "$1" "${5:-stage2/PROMPT.md}" || return 1; cxprev "$2"; big "$
 # copy in process/tidy/; `directives.py --check[-memory]` verifies every entry line survived (merged originals move
 # verbatim to Retired / Archive) and the active part fits the Resume; only then the tidied file replaces the record;
 # otherwise process/tidy/check.txt says why and nothing changes. Run when the Resume or --lanes prints `TIDY:`.
-_tidy() { local name=$1 rec=$2 flag=$3 T=$PWD/process/tidy; mkdir -p "$T" || return 1
+_tidy() { local name=$1 rec=$2 flag=$3 T; T=$PWD/process/tidy/$1;   # one folder per kind: dtidy and mtidy together clobbered one (261220-0656)
+  mkdir -p "$T" || return 1
   local sha; sha=$(sha256sum "$rec" | cut -c1-16)                  # no second call on an input whose tidy already failed
   if [ -f "$T/$name.failed" ] && [ "$(cat "$T/$name.failed")" = "$sha" ]; then
-    echo "${name:0:1}tidy: $rec unchanged since its tidy failed (process/tidy/check.txt): merge by hand"; return 1; fi
+    echo "${name:0:1}tidy: $rec unchanged since its tidy failed (process/tidy/$name/check.txt): merge by hand"; return 1; fi
   rm -f "$T/$name.new.md" "$T/check.txt" &&
   cp "$rec" "$T/$name.md" && cp "prompts/tidy_$name.md" "$T/PROMPT.md" || return 1
   ( if CL_MODEL=sonnet cl "$T" "$T/$name.new.md" "$T/call.json" > "$T/call.err" 2>&1; then   # cl cds into $T: paths absolute
       if python3 scripts/directives.py "$flag" "$rec" "$T/$name.new.md" > "$T/check.txt" 2>&1; then
         cp "$T/$name.new.md" "$rec"; rm -f "$T/$name.failed"; else echo "$sha" > "$T/$name.failed"; fi
-    else echo "call failed (see process/tidy/call.err, call.json): $rec unchanged" > "$T/check.txt"; fi ) > /dev/null 2>&1 &
-  track "${name:0:1}tidy" "$T/check.txt"; echo "${name:0:1}tidy started (pid $!): process/tidy/check.txt when done"; }
+    else echo "call failed (see process/tidy/$name/call.err, call.json): $rec unchanged" > "$T/check.txt"; fi ) > /dev/null 2>&1 &
+  track "${name:0:1}tidy" "$T/check.txt"; echo "${name:0:1}tidy started (pid $!): process/tidy/$name/check.txt when done"; }
 dtidy() { _tidy directives process/directives.md --check; }
 mtidy() { _tidy memory process/memory.md --check-memory; }
 # cls / clsr: the Claude read-only call on Sonnet (scout repairs, frontier reader); cl / clr stay Opus (scouts, gates)
 cls() { CL_MODEL=sonnet cl "$@"; }
 clsr() { CL_MODEL=sonnet clr "$@"; }
 # cxs: a light Codex call with live search (gpt-6.2-sol, low) for literature and frontier readers (user 12-12)
-cxs() { pk_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
-cxl() { pk_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxs() { pk_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
+cxl() { pk_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
 RO="--setting-sources user --max-budget-usd 5 --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format json"
 # cstamp <receipt> <start>: add the call's own times, model and folder to a Claude receipt (12-18: receipts had no time,
 # so cost.py windowed them by file mtime, which a copy or mass touch resets; $37-$120 a day were counted as untimed).
@@ -254,7 +272,7 @@ try:
     model = re.sub(r"-x?high$", "-medium", model)                       # the effort is the end of the model id; medium at most
 except (OSError, ValueError, TypeError):
     sys.exit(7)
-p = os.path.expanduser(f"~/.cache/rloop/gemini_usage_{dt.date.today().strftime('%Y%m%d')}.json")
+p = os.path.join(os.environ.get("KIT_GEMINI_USAGE_DIR") or os.path.expanduser("~/.cache/rloop"), f"gemini_usage_{dt.date.today().strftime('%Y%m%d')}.json")
 os.makedirs(os.path.dirname(p), exist_ok=True)
 with open(p + ".lock", "w", encoding="utf-8") as lf:
     fcntl.flock(lf, fcntl.LOCK_EX)
@@ -308,10 +326,11 @@ gm() { framing_check "$1" || return 1; local role=${4:-idea_author} rnd=${5:-rou
   m=$(gcap "$role" reserve 1 "$rnd") || return $?
   s=$(date -u +%FT%T); slot
   local prompt="Read PROMPT.md and follow it. Read each file once; read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}."
-  GEMINI="$GEMINI" CL_ROOT="${CL_ROOT:-}" timeout 600 $LOW bash -c 'source "$0"; d=$1; shift; agyro "$d" "$@"' "$KITSH" "$1" -p "$prompt" ${CL_ROOT:+--add-dir "$CL_ROOT"} \
-    --model "$m" --sandbox --disable-slash-commands --print-timeout 570s --output-format json < /dev/null > "$3"; r=$?
+  local T=600; case "$role" in idea_author|review) T=1500;; esac     # an author or reviewer that reads the records ran out at 9m30s (261220-0628): the quota was spent, no answer
+  GEMINI="$GEMINI" CL_ROOT="${CL_ROOT:-}" timeout $T $LOW bash -c 'source "$0"; d=$1; shift; agyro "$d" "$@"' "$KITSH" "$1" -p "$prompt" ${CL_ROOT:+--add-dir "$CL_ROOT"} \
+    --model "$m" --sandbox --disable-slash-commands --print-timeout $((T - 30))s --output-format json < /dev/null > "$3"; r=$?
   CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gresult "$3" "$2"; }
-cl() { framing_check "$1" || return 1; local s; s=$(date -u +%FT%T); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}." \
+cl() { framing_check "$1" || return 1; local s CL_ROOT=${CL_ROOT:-}; s=$(date -u +%FT%T); [ -z "$CL_ROOT" ] && [ -s "$1/root.txt" ] && grep -qs "Records beyond this folder" "$1/PROMPT.md" && CL_ROOT=$(cat "$1/root.txt"); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}." \
   ${CL_ROOT:+--add-dir "$CL_ROOT"} \
   --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 # resume a finished read-only call with a new message (stage 2 of a scout): same folder, cache reused
@@ -362,21 +381,29 @@ gap_go() { track "gap/$(basename "$1")" "$1/gap.done" "$(KIT_NO_HOOK=1 spawn "$1
 # idea_advance <id> <reading.md>: the novelty check of the winner that Result reading names, by the model that did not write it.
 # review_run <id>: the three blind reviewers of process/review/<id>/ (scripts/review.py starts it; PROCESS.md "Research review"), then the
 # merge. Codex astra medium (cx), Claude Opus medium (cl, reads the project root), Gemini Neon medium (gm, role review) when it has a seat.
-review_run() { local D=process/review/$1; [ -d "$D" ] || return 1; export CL_ROOT=$PWD
-  [ -d "$D/codex" ] && { cx "$PWD/$D/codex" "$PWD/$D/codex/answer.md" "$PWD/$D/codex/answer.jsonl" || echo "codex failed" >> "$D/run.log"; } &
-  [ -d "$D/claude" ] && { cl "$PWD/$D/claude" "$PWD/$D/claude/answer.md" "$PWD/$D/claude/answer.json" || echo "claude failed" >> "$D/run.log"; } &
-  [ -d "$D/gemini" ] && { gm "$PWD/$D/gemini" "$PWD/$D/gemini/answer.md" "$PWD/$D/gemini/answer.json" review || echo "gemini failed or capped" >> "$D/run.log"; } &
-  wait; python3 "$_KD/review.py" merge "$1"; }
-# note_discuss <note id>: Codex (astra medium, user 12-20) answers a template research note blind, from the records, after the PI wrote its own answer in
-# process/notes/<id>/pi.md (PROCESS.md "Research notes from the template session"); its answer: process/notes/<id>/codex/answer.md.
-note_discuss() { local N=process/notes/$1 C=process/notes/$1/codex; [ -s "$N/note.md" ] || { echo "note_discuss: no $N/note.md" >&2; return 1; }
-  [ -s "$N/pi.md" ] || { echo "note_discuss: first write your own answer to each point in $N/pi.md (Codex's comes blind)" >&2; return 1; }
-  [ ! -s "$C/answer.md" ] || { echo "note_discuss: $C/answer.md exists" >&2; return 1; }
-  mkdir -p "$C" && cp "$N/note.md" CHARTER.md "$C/" && cp prompts/note_discuss.md "$C/PROMPT.md" || return 1
-  python3 "$_KD/directives.py" all > "$C/directives.md" 2>/dev/null || echo "(none)" > "$C/directives.md"; pwd > "$C/root.txt"
-  cx "$PWD/$C" "$PWD/$C/answer.md" "$PWD/$C/answer.jsonl" & track "note/$1" "$PWD/$C/answer.md"; }
-idea() { local i; i=$(python3 "$_KD/idea.py" new "$1" "$2") || return 1; idea_go "$i"; }
+review_run() { local D=process/review/$1 m ran=" " k; [ -d "$D" ] || return 1; export CL_ROOT=$PWD
+  for k in 1 2; do                                     # a seat folder made after the start (the user adds one) runs in a second pass
+    for m in codex claude gemini; do
+      [ -d "$D/$m" ] && [ ! -s "$D/$m/answer.md" ] && [[ "$ran" != *" $m "* ]] || continue; ran="$ran$m "
+      case $m in
+        codex) { cx "$PWD/$D/codex" "$PWD/$D/codex/answer.md" "$PWD/$D/codex/answer.jsonl" || echo "codex failed" >> "$D/run.log"; } & ;;
+        claude) { cl "$PWD/$D/claude" "$PWD/$D/claude/answer.md" "$PWD/$D/claude/answer.json" || echo "claude failed" >> "$D/run.log"; } & ;;
+        gemini) { gm "$PWD/$D/gemini" "$PWD/$D/gemini/answer.md" "$PWD/$D/gemini/answer.json" review || echo "gemini failed or capped" >> "$D/run.log"; } & ;;
+      esac
+    done; wait
+  done
+  python3 "$_KD/review.py" merge "$1"; }
+# novelty <reading.md> "<arm>": a gain over the existing methods (the reading's `gains`) is checked against related work before anything calls it
+# new (user 12-20): Codex astra with live search reads the method in the records; an idea-cycle winner keeps idea_advance. process/novelty/<id>/novelty.md
+novelty() { local R=$1 a=$2 id N; [ -s "$R" ] && [ -n "$a" ] || { echo "novelty <process/readings/<id>/reading.md> \"<arm>\"" >&2; return 1; }
+  id=$(basename "$(dirname "$R")")-$(printf '%s' "$a" | tr -cs 'A-Za-z0-9' '-' | cut -c1-30); id=${id%-}; N=process/novelty/$id
+  [ ! -s "$N/novelty.md" ] || { echo "novelty: $N/novelty.md exists" >&2; return 1; }
+  mkdir -p "$N" && cp "$R" "$N/reading.md" && cp CHARTER.md prompts/novelty.md "$N/" && mv "$N/novelty.md" "$N/PROMPT.md" && printf 'Arm: %s\nReading: %s\n' "$a" "$R" > "$N/arm.md" || return 1
+  python3 "$_KD/directives.py" all > "$N/directives.md" 2>/dev/null || echo "(none)" > "$N/directives.md"
+  cx "$PWD/$N" "$PWD/$N/novelty.md" "$PWD/$N/novelty.jsonl" & track "novelty/$id" "$PWD/$N/novelty.md"; }
+idea() { local i; i=$(python3 "$_KD/idea.py" new "$@") || return 1; idea_go "$i"; }
 idea_again() { local i; i=$(python3 "$_KD/idea.py" again "$@") || return 1; idea_go "$i"; }
+idea_refresh() { python3 "$_KD/idea.py" refresh "$1" && idea_go "$1"; }
 idea_go() { local d=process/ideas/$1; rm -f "$d/cycle.done"
   track "idea/$1" "$d/cycle.done" "$(KIT_NO_HOOK=1 spawn "$d/cycle.err" "$d/cycle.err" bash "$_KD/idea_cycle.sh" "$1")"; echo "idea cycle $1 started: $d/cycle.done when it ends"; }
 idea_appeal() { local d=process/ideas/$1 A=$PWD/process/ideas/$1 w x; w=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["used"])' "$d/selector.json" 2>/dev/null || echo sol)
@@ -614,7 +641,9 @@ elif kind in ("committed", "retry"):
     f = find(ref)
     if not f or f.resolve() == B.resolve():
         refuse(f"Basis {kind} {ref} not found in {D}/calls; {why}")
-    if kind == "retry" and B.stat().st_mtime >= ts(sys.argv[13]):
+    prev = D / "results" / "probes" / (f.name.split(".")[0][5:] + ".md")
+    launched = prev.is_file() and (re.findall(r"^\W*status:\s*(\w+)", prev.read_text(errors="replace"), re.M) or [""])[-1] == "launched"
+    if kind == "retry" and B.stat().st_mtime >= ts(sys.argv[13]) and not launched:     # finishing a launched call is no failure (261220-0638)
         fb = line("Failed because")
         if not fb or not re.search(r"\w.{9,};\s*changed:\s*\S.{2,}", fb.group(1)):
             refuse("a retry needs 'Failed because: <the cause and its evidence file | unknown: <what was checked>>; changed: "

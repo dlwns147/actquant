@@ -7,9 +7,9 @@
 PROCESS.md, scripts/, prompts/, hooks/, templates/ (12-20: three PIs spent 87 calls in 12 h doing this by hand):
   a file the project never changed -> replaced; a file new in the kit -> added; a file the project changed -> three-way merge; a merge
   that conflicts -> left as it is and listed; a file the project removed, or that the kit dropped -> left alone.
-CLAUDE.md: rebuilt from templates/CLAUDE.md the same way, the title and the `project:` fields kept; then its `Kit:` line.
+CLAUDE.md: rebuilt from templates/CLAUDE.md (templates/LAB.md when kit.json says "mode": "lab") the same way, the title and the `project:` fields kept; then its `Kit:` line.
 What is left for the PI (a row of UPGRADING.md that asks for more than copying, a conflict) goes to process/kit_todo.md, shown at
-every regular check until its line is deleted. The template is read from git objects, so a clone somebody edits is safe to read.
+every hourly script check (again after 12 h) until its line is deleted. The template is read from git objects, so a clone somebody edits is safe to read.
 """
 from __future__ import annotations
 
@@ -87,6 +87,14 @@ def merge(ours: bytes, base: bytes, theirs: bytes, name: str):
     return r.stdout
 
 
+def lab_mode() -> bool:
+    try:
+        d = json.loads(Path("kit.json").read_text())
+    except (OSError, ValueError):
+        return False
+    return isinstance(d, dict) and d.get("mode") == "lab"
+
+
 def render(tpl: str, mine: str) -> str:
     """The template's CLAUDE.md with this project's title and `project:` fields."""
     f = {m.group(1): m.group(0) for m in FIELD.finditer(mine)}
@@ -130,9 +138,12 @@ def main(argv=None) -> int:
         had = set(rows(show(kit, "UPGRADING.md").decode(errors="replace")))
         new = [r for r in rows(show(head, "UPGRADING.md").decode(errors="replace")) if r not in had]
         old_t, new_t = tree(c, kit), tree(c, head)
-        t0, t1 = (git(c, "show", f"{r}:templates/CLAUDE.md").decode() for r in (kit, head))
+        tp = "templates/LAB.md" if lab_mode() else "templates/CLAUDE.md"      # lab mode (scripts/lab.py): the researcher's instructions
+        t0, t1 = (git(c, "show", f"{r}:{tp}", check=False).decode() for r in (kit, head))
+        if not t0:                                         # LAB.md newer than the project's kit: lab.py switch rendered the local copy
+            t0 = Path(tp).read_text(encoding="utf-8") if Path(tp).is_file() else t1
         if "<!-- project:kit -->" not in t1:
-            raise RuntimeError("templates/CLAUDE.md without its project:kit field")
+            raise RuntimeError(f"{tp} without its project:kit field")
     except (RuntimeError, subprocess.TimeoutExpired, ValueError) as e:
         print(f"UNKNOWN: template not read ({e})")
         return 1

@@ -1,8 +1,13 @@
 # Cross-review: the other model's conclusion
 
 You read another model's answer (`other.md`: a scout list, a design, an analysis or a review) against the records in
-this folder. You cannot run code; read only the files here, and search the web for the papers the answer's
+this folder. You cannot run code; read the files here and the project's records (below), and search the web for the papers the answer's
 judgment rests on (open the cited passage or table; say what you could not verify).
+
+**Records beyond this folder** (user 12-20). What this folder holds was chosen and partly written by the PI. The project's records are under
+the folder in `root.txt` (map: `index.md`): search them yourself (experiments/*/results and report.md, process/readings/, knowledge/, process/goal_sources.md)
+for facts that bear on the question, above all ones this folder leaves out or contradicts; check each fact you rely on at its source and cite
+`file:line`. Say in one line which records you read beyond this folder and what they changed (`none` is an answer). Never read the other model's call records (*.json, *.jsonl).
 
 **Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an

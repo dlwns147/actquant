@@ -3,6 +3,11 @@
 You did not write it. Read-only; your final message is the whole answer. Files here: `derivation.md`, `task.md`,
 `CHARTER.md`, `directives.md`, `earlier/`, `facts/`. Judge the mathematics, not whether a measurement agrees with it.
 
+**Records beyond this folder** (user 12-20). What this folder holds was chosen and partly written by the PI. The project's records are under
+the folder in `root.txt` (map: `index.md`): search them yourself (experiments/*/results and report.md, process/readings/, knowledge/, process/goal_sources.md)
+for facts that bear on the question, above all ones this folder leaves out or contradicts; check each fact you rely on at its source and cite
+`file:line`. Say in one line which records you read beyond this folder and what they changed (`none` is an answer). Never read the author's call records (*.json, *.jsonl).
+
 Check, in order; but read 5 and 6 first: when the design makes the same decisions as an existing method and no `Review for:` line in `task.md`
 asks for the statement itself, answer `verdict: "known"` with the citation and skip the line-by-line proof check.
 1. **Each step** of the proof: does it follow (algebra, the conditions of every cited result, the assumption it names)?

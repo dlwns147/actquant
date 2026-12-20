@@ -66,6 +66,7 @@ Answer, for the results together:
   result that cancels any later stage (a full evaluation included).
 - **method** (when a brief has a `Method:` line): `unchanged` but an arm decides something no existing method or record does -> say so as the first `does_not_show` item (`method changed under "unchanged": <what>`).
 - **winner** (a brief with `Basis: selection process/ideas/<id>`): apply its `Winner:` rule to the paired numbers yourself: the remedy that meets it, or none; "too imprecise to tell" is none.
+- **gains** (user 12-20): every arm that beats the strongest existing method in this result on the goal's final score, beyond two paired standard errors, with the comparator, the difference ± SE, the scope and the method's file; `none: <why>` names the comparison that shows none (another comparator, an average or 'exploratory' never hides one). A gain is checked against related work before anything calls it new.
 - **ceiling**: for an effect or a mechanism the result shows: what the goal's final score would gain at most if it were corrected perfectly, from these numbers or a file; under the margin that counts ->
   `stop_here: yes`, however clear the effect. Not derivable -> the oracle or restore arm that gives it is the `next`, before any other measurement of the effect.
 - **variants**: count the probes in `earlier/`, `results/` and `related.md` (other experiments) that changed settings
@@ -85,6 +86,7 @@ fixed_untested: [{setting: "...", fixed_in: "pN or brief", conclusion_rests_on_i
 how_sure: "..."
 plan: "none | <plan id> S<k>: <outcome> -> S<j> | replan | stop; or: <plan id> S<k>: uncovered, <why>"
 winner: "none | process/ideas/<id> <A1 | A2 | B1 | B2>: its score, the existing method's, the paired difference and SE"
+gains: "none: <why> | <arm> over <strongest existing>: <diff ± SE> on <score>, <scope>, method <file>; <next gain ...>"
 answers_request: "yes | narrower: <how>, directive <quote>"
 analysis: "what follows without measuring; the one unknown left; briefs that ignored a derivation"
 ceiling: "none shown | at most <gain on the final score>, <from> | unknown: <the arm that gives it>"

@@ -34,7 +34,7 @@ fi
 wait $P1; r1=$?; wait $P2; r2=$?
 [ -z "$P3" ] || wait $P3 || true                     # optional low-frequency Gemini seat: cap/failure never stalls the cycle
 [ $r1 = 0 ] && [ $r2 = 0 ] || stop "the authors (claude $r1, codex $r2)"
-if [ ! -s "$D/select.md" ]; then                     # the selectors take turns (user 12-20): sol, Sonnet, Gemini; one not reachable -> the next
+if [ ! -s "$D/select.md" ]; then                     # the selectors take turns (user 12-20): sol, Sonnet (Gemini out for now); one not reachable -> the next
   py pack "$I" select || stop "a remedies block (delete that author's answer to ask again)"
   rm -f "$D/select.jsonl" "$D/select.json" "$D/selector.json"; SEL=""; SKIP=""
   for w in $(py selector "$I"); do

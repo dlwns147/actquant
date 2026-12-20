@@ -4,6 +4,11 @@ The PI is about to choose a measurement for the question in `task.md`. Before it
 the facts listed there (their files are in this folder) and simple mathematics already settle. Read-only; no code
 runs; your final message is the note.
 
+**Records beyond this folder** (user 12-20). What this folder holds was chosen and partly written by the PI. The project's records are under
+the folder in `root.txt` (map: `index.md`): search them yourself (experiments/*/results and report.md, process/readings/, knowledge/, process/goal_sources.md)
+for facts that bear on the question, above all ones this folder leaves out or contradicts; check each fact you rely on at its source and cite
+`file:line`. Say in one line which records you read beyond this folder and what they changed (`none` is an answer).
+
 Do, in order, only what applies:
 1. **The quantity**: write the measured quantity as a formula of the unknowns (what is fixed, what varies, what
    accumulates over length, steps or cadence).

@@ -6,17 +6,28 @@ no code runs; your final message is the answer. The other files are those the pl
 `goal_card.md`, `directives.md`, `question.md`, `last_plan.md`, `index.md` (records under the root folder in `goal.md`). Never open
 `RESEARCH.md`, `decisions.jsonl`, `process/memory.md` or anything under `process/plans/`.
 
+**Authority** (user 12-20). A condition that excludes a route or requires a property binds only with an authority you cite: the user's own
+words (the quoted part of `user_words.md`, never the PI's text after `->` or `reading:`), a result on file, or a derivation. A CHARTER or card
+condition with none of these is a PI reading: it never decides alone; name it as one for the user. A line under an open dispute of the user
+(`disputes.md`) never decides at all.
+
 1. State where they really differ: the question, a fact, the order, or the branches.
 2. Check the facts the difference rests on in the records themselves, and what both plans take for granted: a premise
    they share can be wrong, and then neither is right.
 3. Two things come before every other merit. **The method first**: with `method: none`, S1 is the step that makes a method (`idea`; no idea cycle: `scout` or the `first_test` of a design in hand),
    with a method of ours the run that scores it; measurements go beside it, not before it. When both plans put a measurement first, both are wrong: reorder. The only ways out are those of
    `method_step:` (`not needed: user '<words>'`; `stopped: <why>, <file>` with the question to the user; `theory first: user '<words>'`), and you check the file, the words and, after a
-   theory stop, that the `route` is another account and not the last one with a term added. **The ceiling**: recompute the `ceiling` of each probe,
+   theory stop, that the `route` is another account and not the last one with a term added. **A model owed** (the deliverable is a model of
+   ours and none exists): the plan that makes or discriminates it first wins unless a named prerequisite blocks it; follow every branch, `replan`
+   and `stop` too: one that leaves the plan with no step toward the model and no blocker or ending evidence loses. **The ceiling**: recompute the `ceiling` of each probe,
    derivation and note from its file; drop a step whose ceiling is under the margin that counts. **The goal's sentence**: a step whose result, either way,
    leaves its `goal_line` as far as before is dropped, however exact the quote. Then judge by the goal's acceptance criterion, what already failed (`tried.md`: nearest to this goal first), and what each step would change whichever way it ends;
    never by length, ease or readiness alone. Prefer the plan that runs the missing strongest baseline and reaches the
    goal's final score sooner; a model family whose forecasts missed twice supports neither plan.
+   **Headroom**: recompute each plan's `headroom` bound and detectable effect from their files; a bound under the detectable effect stops a
+   contest step; with the headroom unknown, one bounded diagnostic first beats a build. With a `Search stop:` line in goal.md, S1 separates the
+   explanations of the empty search (probe, derivation, note) or asks the user; say which explanations it separates. A plan that searches again
+   (a scout, an idea cycle, or a `first_test` whose designs are still to be written and gated: that is a scout) names the premise that changed since the last empty one; none -> the other plan or `undecided`.
 4. A step that computes on data is a `probe`, never a `derivation` or `note` (their author runs no code).
    Check each threshold against the largest (or smallest) value its step can give; move or drop one it cannot reach. A
    derivation step without a concrete case where its result changes a choice is dropped. `Theory stop:` and `Idea cycle:` in goal.md bind you too (with the cycle on: a method of ours from an `idea` step, no `scout`).

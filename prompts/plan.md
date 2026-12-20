@@ -4,6 +4,11 @@ You and the PI each write a plan for the goal named in `goal.md`, blind to each 
 review: you pose the question, find the facts, and name the steps; nobody has given you options. Work starts only
 from the plan both sides end up with. Read-only; no code runs; your final message is the answer.
 
+**Authority** (user 12-20). A condition that excludes a route or requires a property binds only with an authority you cite: the user's own
+words (the quoted part of `user_words.md`, never the PI's text after `->` or `reading:`), a result on file, or a derivation. A CHARTER or card
+condition with none of these is a PI reading: it never decides alone; name it as one for the user. A line under an open dispute of the user
+(`disputes.md`) never decides at all.
+
 Files here: `goal.md` (the goal, why a plan is due now, the project's root folder), `CHARTER.md` (goals, acceptance
 criteria, constraints), `user_words.md` (the user's directions, verbatim), `directives.md` (standing instructions and
 rejected options), `question.md` (a question the user just asked, verbatim, when there is one), `goal_card.md` (the goal in five lines: deliverable, final score, rivals, what counts only
@@ -33,16 +38,29 @@ about 30,000 tokens in all is enough to start, more only for a fact your plan re
 - A different direction that deserves the same effort, and why yours is better.
 
 **The method first.** With `method: none`, S1 is the step that makes a method: the `idea` step when `goal.md` says `Idea cycle: on`, else a `scout` or the
-`first_test` of a design in hand. With a method of ours, S1 is the smallest run that gives it the goal's final score (a cheap check that could kill it is that run's first
+`first_test` of a design in hand (one already written and gated; a step that has authors write designs and gates judge them is a `scout`, whatever it is called). With a method of ours, S1 is the smallest run that gives it the goal's final score (a cheap check that could kill it is that run's first
 stage). Measurements, baselines and proofs run beside S1 as later steps, never before it; do not ask for one more fact first: the authors and the trial find the missing ones.
 When `last_plan.md` had such a step that never ran, yours starts with it. Three ways out, on `method_step:`: `not needed: user '<their words>'` (the user wants no method of ours), or
 `stopped: <what showed that the deficit is not there or cannot be won>, <file>`, with the question where to go next in `ask:`;
-or `theory first: user '<their words that ask for this goal's theory or model now or first>'`, with that derivation as S1 and the strongest existing method's missing comparisons beside it. A missing literature gap alone stops nothing when
+or `theory first: user '<their words that ask for this goal's theory or model now or first>'`, with that derivation as S1 and the strongest existing method's missing comparisons beside it (also with idea cycles on: a cost model the user asked for starts this way).
+**A model owed** (the goal's deliverable is a model of ours, e.g. `deliverable: math`, and none exists yet): name the step that makes or discriminates it and start there unless a named
+prerequisite blocks it; every branch, `replan` and `stop` too, leads to model progress, that blocker, or the evidence that ends the route. Codecs, selectors and causal probes go beside it, never in its place. A missing literature gap alone stops nothing when
 a measured deficit against the reference is large: name that deficit.
 
 **The ceiling.** A `probe`, `derivation` or `note` step says in `ceiling` what the goal's final score would gain at most if what it studies were corrected perfectly, with the file it
 follows from; not known: a probe's first stage gives it (`measured here: <the oracle or restore arm>`), before any derivation or note on it. Under the margin that counts, it is no step. A run that scores an existing method,
-a setup, or a method of ours says `baseline:`, `setup:` or `trial:` instead.
+a setup, or a method of ours says `baseline:`, `setup:` or `trial:` instead. A ceiling closes only the decision and candidates it bounds: a derivation of an owed model names the
+decision on new candidates it could settle; a fixed menu's reranking ceiling does not bound it.
+
+**Headroom first** (261220-0819). `headroom:` gives a bound on what any method could gain here on the final score (scoped, with its file; a gap
+between two incumbents is no bound on a new method) or `unknown: <why>`, and the smallest effect the planned test resolves, from its design, units
+and measured spread (with the file and what it assumes). A bound under the detectable effect: S1 changes the precision or the scope, or the
+plan stops. Unknown: S1 may be one bounded diagnostic (a probe, derivation or note, or a cheap first test) when its answer changes the next
+step. S1 asks one thing: never the research answer, its implementation and the final contest at once.
+
+**Search stop:** when `goal.md` has a `Search stop:` line, the last search of this goal passed nothing and no fact came since: S1 is a probe,
+derivation or note that separates the candidate explanations of why it passed nothing, or an `ask:` to the user; a search comes again only
+after a new fact, named in its start (`Changed since <that search>: <file>: <the premise it changes>`). A gated design of a plan step counts as a search.
 
 **Theory stop:** when `goal.md` has a `Theory stop:` line, the theory route has run dry for now: your first step is a
 comparison that reaches the goal's final score (with the idea cycle on: the `idea` step, the missing baselines beside it; else the strongest baselines not yet run count), and a change of scope you think
@@ -93,6 +111,7 @@ method_step: "S1 | not needed: user '<words>' | stopped: <why>, <file> | theory 
 baseline: "the strongest one, with its number and file | not run yet: S<k> runs it"
 measures: "what the steps score vs the goal's final score; confirmed: <the user's words, source> | practice: <what published work scores with, what it misses>, <source>[; ask: <one plain question, what each answer changes>]"
 prediction: "what theory predicts vs the rival | none: <missing fact>"
+headroom: "bound: at most <gain any method could show on the final score>, <file> | unknown: <why>; detectable: <smallest effect the test resolves>, <design, units, spread, file>; so: <what the two decide>"
 steps:
 - {id: S1, kind: "idea | scout | derivation | note | probe | first_test | prereg", does: "what, concretely (a scout: its areas)", advances: "theory | design | prediction | test | revision", goal_line: "<copied words> -> <what is closer, which decision it changes> | S<k> -> <why>", branches: ["<outcome> -> S2", "<outcome> -> replan", "not measured (<what could fail>): <repair or fallback> -> S1"], ceiling: "at most <gain on the final score>, <file> | measured here: <arm> | baseline: <method> | setup: <what> | trial: <method>; idea, scout, first_test, prereg: leave out", cost: "GPU-hours / calls"}
 caps: {scouts: 0, derivations: 1}

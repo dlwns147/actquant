@@ -25,7 +25,7 @@ Wakes (prints `WAKE <time> <what>` lines and exits 0) when:
     end and is never judged) or a running job's log has not changed for stall_min / job_stall_min -> stalled;
   - runs of an experiment whose executor call is still alive are left to that executor (its stream shows if it is stuck);
   - a site line appears, or an "idle" lane stays idle for idle_min minutes;
-  - the time limit is reached ("wait ended, no event": GPU checker, re-arm; not the regular check), listing what is still pending;
+  - the time limit is reached ("wait ended, no event": GPU checker, re-arm), listing what is still pending;
   - a process of the project older than 2 h that no record owns appears (a forgotten loop or driver).
 Helpers started with `bg` (scripts/kit.sh, process/helpers.txt) are ended here when their experiment closes.
 An end or stall that already holds when the wait starts wakes at once: handle it (write the run's end line, end a
@@ -226,7 +226,7 @@ def squeue(ids):
     return dict(ln.split()[:2] for ln in r.stdout.splitlines() if len(ln.split()) >= 2)
 
 
-REAPED = []          # helpers ended by this watch (reported at the regular check)
+REAPED = []          # helpers ended by this watch (reported in the wake)
 SKIP = ("watch.py", "issue.py", "slots.py", "sleep", "sshd", "ssh-agent", "tmux", "screen", "code-server", "node")
 
 
@@ -360,7 +360,10 @@ def snapshot(cfg) -> dict:
             else:
                 c[f"defer:call {name}"] = f"call {name} (pid {pid}, deferred) ended; full answer: {out or '(no output file)'}"
         elif ended(pid):
-            c[f"end:call {name}"] = f"call {name} (pid {pid}) ended; full answer: {out or '(no output file)'}"
+            bad = out and (os.path.exists(out + ".failed") or (os.path.isfile(out) and os.path.getsize(out) == 0))
+            c[f"end:call {name}"] = (f"call {name} (pid {pid}) FAILED: empty answer {out}"
+                                     + (f" ({open(out + '.failed', errors='replace').read().strip()[:200]})" if os.path.exists(out + ".failed") else "")
+                                     if bad else f"call {name} (pid {pid}) ended; full answer: {out or '(no output file)'}")
         elif "exec" in name:
             for e in set(re.findall(r"E-\d+", name)):
                 busy.setdefault(e, []).append(name)
@@ -821,7 +824,7 @@ def unarmed() -> str:
         if is_wait(argv) and not _detached(pid):
             return ""
     return ("UNARMED: no watch.py waits in this project (a `nohup ... >/dev/null &` watch wakes nobody), so an ended "
-            "call or run waits for the next scheduled prompt -> start `python3 scripts/watch.py --until <next check>` "
+            "call or run waits for a wake.py recovery -> start `python3 scripts/watch.py` "
             "with the Monitor tool (timeout_ms 1800000) now, first act of this check")
 
 
@@ -1020,6 +1023,27 @@ def unassessed() -> list:
     return out
 
 
+NOVELTY_SINCE = float(os.environ.get("KIT_NOVELTY_SINCE", 1797723000))     # 2026-12-20 08:30 KST: readings after it
+
+
+def novelty_due() -> list:
+    """(reading, arm) of each gain a reading names (`gains:`) that no novelty check (process/novelty/*/arm.md) nor an idea cycle's advance covers."""
+    out, done = [], " ".join(f.read_text(errors="replace") for f in Path("process/novelty").glob("*/arm.md")) if Path("process/novelty").is_dir() else ""
+    for r in sorted(Path("process/readings").glob("*/reading.md")) if Path("process/readings").is_dir() else []:
+        if r.stat().st_mtime < NOVELTY_SINCE:
+            continue
+        m = re.search(r"^\s*gains:\s*[\"']?(.*?)[\"']?\s*$", r.read_text(errors="replace"), re.M)
+        if not m or re.match(r"\W*none\b", m.group(1), re.I):
+            continue
+        for g in [x.strip() for x in m.group(1).split(";") if " over " in x]:
+            arm = g.split(" over ")[0].strip(" -`*")
+            w = re.search(r"process/ideas/([\w.-]+)", arm)
+            if f"Arm: {arm}\nReading: {r}" in done or f"Reading: {r}" in done and arm in done or (w and Path(f"process/ideas/{w.group(1)}/advance.md").is_file()):
+                continue
+            out.append((str(r), arm))
+    return out
+
+
 def lanes() -> int:
     """The GPU checker: one run of this machine's probe; idle lanes first. Exit 1 when the project has no probe."""
     try:
@@ -1051,34 +1075,43 @@ def lanes() -> int:
         print(kb)
     for t in resume_tidy():                            # parts the Resume cannot show whole (user 12-18: no file caps)
         print(t)
-    sd = strategy_due()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lab as _lab
+    lab = _lab.mode() == "lab"                         # lab mode: the researcher's own judgment, none of the PI process's due lines
+    sd = None if lab else strategy_due()
     if sd:
         print(sd)
     try:                                               # a plan waiting for its answer, or whose branches do not fit
+        if lab:
+            raise StopIteration
         import contextlib, io, plan
         with contextlib.redirect_stdout(io.StringIO()) as o:
             plan.show(None)
         for x in o.getvalue().splitlines():
             if "WAITING" in x or "PLAN DUE" in x or x.startswith(("THEORY STOP", "ASK THE USER")):
                 print(x)
+    except StopIteration:
+        pass
     except (Exception, SystemExit) as e:
         print(f"plans not read: {e}")
-    ua_ = unassessed()
+    for r, arm in ([] if lab else novelty_due()):
+        print(f"NOVELTY DUE: {r} {arm}: a gain over the existing methods -> novelty {r} \"{arm}\" before anything calls it new (PROCESS.md 'Result reading')")
+    ua_ = [] if lab else unassessed()
     if ua_:
         print(f"UNASSESSED: {', '.join(ua_)}: valid models never scored for prediction -> a predictive assessment each "
               "(frozen, vs a simple strong rival, retrodiction on data in hand first) or `assessment: \"none — not "
               "predictive: <why>\"` (PROCESS.md \"Predictive assessment\")")
     fd = Path("process/findings.md")                  # findings digest every 4 h (PROCESS.md Regular check; user 12-15)
-    if Path("CHARTER.md").exists() and (not fd.exists() or time.time() - fd.stat().st_mtime > 4 * 3600):
+    if not lab and Path("CHARTER.md").exists() and (not fd.exists() or time.time() - fd.stat().st_mtime > 4 * 3600):
         age = f"last {(time.time() - fd.stat().st_mtime) / 3600:.1f} h ago" if fd.exists() else "none yet"
-        print(f"FINDINGS DIGEST due ({age}): write it in this check for a reader outside the project: plain words, no bare ids or codes (PROCESS.md \"Regular check\")")
+        print(f"FINDINGS DIGEST due ({age}): write it now for a reader outside the project: plain words, no bare ids or codes (PROCESS.md \"Regular check\")")
     idle = [ln for ln in ls if ln.startswith("idle")]
     if not ls:                                        # 261213-1940 / 261218-0028: say that nothing was listed
         print(f"all our lanes busy (the probe {probe} printed no lane line: print `busy <lane>` for each busy lane, "
               "templates/site_status.example.sh, so a probe that checks no GPU cannot pass as busy)")
         return 0
     print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
-    if idle:
+    if idle and not lab:
         print(f"{len(idle)} idle lane(s) -> fill now (PROCESS.md idle order)")
     ua = unarmed()
     if ua:
@@ -1501,7 +1534,7 @@ CHECK_SEEN = Path("process/check_seen.json")
 
 
 def hourly_news(every_min: float) -> list:
-    """Between two regular checks the PI does not look (12-20): once an hour the wait itself runs `hourly.py --new` and wakes only
+    """The only scheduled check (user 12-20: no fixed PI check): once an hour the wait itself runs `hourly.py --new` and wakes only
     on a line it has not shown before. The first use sets the clock."""
     if not CHECK_SEEN.parent.is_dir() or not os.path.exists("CHARTER.md"):
         return []
@@ -1526,7 +1559,7 @@ NOTES = []          # said in the wake itself, never before it: a line printed a
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=3600)
-    ap.add_argument("--until", help="HH:MM (next regular check); a wait ends after 29 min at most")
+    ap.add_argument("--until", help="HH:MM (optional); a wait ends after 29 min at most")
     ap.add_argument("--ok", action="append", default=[], help="substring of a known, recorded condition to ignore")
     ap.add_argument("--now", action="store_true")
     ap.add_argument("--reconcile", action="store_true", help="append end lines for ended runs, then exit")
@@ -1625,8 +1658,7 @@ def main(argv=None) -> int:
     pend = settle_ends(snapshot(cfg))
     # 12-15: this timeout was labelled "hourly check", so a PI could run the full check at every 30-min wait end
     still = [f"- still: {v}" for k, v in pend.items() if not k.startswith(("ended:", "released:", "defer:"))]
-    emit([f"WAKE {stamp()} wait ended, no event{' (29 min cap)' if capped else ''}: GPU checker, re-arm, no text; the "
-          "regular check comes only from its scheduled prompt"] + NOTES + [f"- recorded without waking: {s}" for s in SETTLED]
+    emit([f"WAKE {stamp()} wait ended, no event{' (29 min cap)' if capped else ''}: GPU checker, re-arm, no text"] + NOTES + [f"- recorded without waking: {s}" for s in SETTLED]
          + [f"- ended: {m}" for m in REAPED] + (still or ["- nothing pending"]) + (["--- deferred calls that ended:"]
          if ride(pend) else []), ride(pend) or None, pend)
     return 0

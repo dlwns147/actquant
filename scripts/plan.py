@@ -52,6 +52,7 @@ THEORY_MAX = 3
 # 12-20: five plans in a row held the idea step last and were replaced before it. Plans made after this put the method first (`method_first`),
 # give each diagnosis its ceiling, and follow each other only for a reason (`due`); they come with the goal's card
 METHOD_SINCE = float(os.environ.get("KIT_METHOD_SINCE", 1797701400))       # 2026-12-20 02:30 KST
+SEARCH_SINCE = float(os.environ.get("KIT_SEARCH_SINCE", 1797723000))       # 2026-12-20 08:30 KST: search stop and headroom (261220-0813, -0819)
 CARD = Path("process/goal_card.md")
 CARD_LINES = ("Deliverable", "Final score", "Rivals", "Later", "Dropped")
 GOAL_SINCE = float(os.environ.get("KIT_GOAL_SINCE", 1797710400))           # 2026-12-20 05:00 KST: each step names the sentence of the goal it serves
@@ -172,6 +173,57 @@ STOP = ("the newest derivations of this goal ended without a design ({ids}): the
 def stop_text(goal: str) -> str:
     s = theory_stop(goal)
     return STOP.format(ids=", ".join(s[:4])) if s else ""
+
+
+FACTS = ("experiments/*/results/probes/p*.md", "experiments/*/report.md", "process/readings/*/reading.md", "process/derivations/*/derivation.md",
+         "process/derivations/*/review_*.md", "process/goal_sources.md", "process/disputes.md")
+
+
+ADOPTED = re.compile(r"(?:->|\|)\s*(?:adopted|first[ _]test)\b", re.I)   # a disposition's own verdict, not prose about adoption (261220-1312)
+
+
+def searches(goal: str) -> list:
+    """(end time, folder, passed) of this goal's ended searches: every scout folder of the goal with dispositions.md (a gap batch or a gated design of
+    a plan step; its end is batch.done, else dispositions.md; passed: a candidate adopted or sent to a first test), every idea cycle (passed: its
+    selection kept a remedy and its trial did not end `winner: none`)."""
+    out = []
+    for d in Path("scouts").glob("*/dispositions.md") if Path("scouts").is_dir() else []:
+        if goal_of(d.parent / "areas.md") == goal:
+            e = d.parent / "batch.done"
+            out.append(((e if e.is_file() else d).stat().st_mtime, d.parent, bool(ADOPTED.search(d.read_text(errors="replace")))))
+    for c in Path("process/ideas").glob("*/cycle.done") if Path("process/ideas").is_dir() else []:
+        s = c.parent / "start.md"
+        m = re.match(r"`?([\w.-]+)`?[\s/]+S\d+", line_of(s)) if s.is_file() else None
+        none = "every remedy was excluded" in c.read_text(errors="replace") or re.search(r"^\W*winner:\s*none\b", "".join(
+            g.read_text(errors="replace") for g in Path("process/readings").glob(f"*/reading.md") if c.parent.as_posix() in g.read_text(errors="replace")), re.M)
+        if m and meta(PLANS / m.group(1)).get("goal") == goal:
+            out.append((c.stat().st_mtime, c.parent, not none))
+    return sorted(out, key=lambda r: r[0])
+
+
+def goal_of(f: Path) -> str:
+    """The goal of the plan a file's `Plan step: <plan> S<n>` line names ('' when none)."""
+    m = re.match(r"`?([\w.-]+)`?[\s/]+S\d+", line_of(f)) if f.is_file() else None
+    return str(meta(PLANS / m.group(1)).get("goal") or "") if m else ""
+
+
+def search_stop(goal: str, f: Path | None = None) -> str:
+    """Why another search of this goal may not start (user 12-20, 261220-0813): the last one passed nothing and the new one names no fact since
+    (`Changed since <that search>: <a result, reading, derivation or user words newer than its end>: <the premise it changes>`)."""
+    s = searches(goal)
+    if not s or s[-1][2]:
+        return ""
+    t, d, _ = s[-1]
+    if f is not None and f.is_file():
+        for m in re.finditer(r"^\W*Changed since\b([^:]*):\s*`?([\w./-]+)`?\s*:\s*(\S.{9,})$", f.read_text(errors="replace"), re.M):
+            if d.name not in m.group(1):
+                continue                                         # it names another search than the last one
+            x = Path(m.group(2))
+            if x.is_file() and x.stat().st_mtime > t and any(x.match(g) for g in FACTS):
+                return ""
+    return (f"the last search of this goal ({d}) passed nothing and no fact came since: another search starts only with "
+            f"'Changed since {d.name}: <a result, reading, derivation or the user's words newer than it>: <the premise it changes>'; "
+            "else the plan's first step is a probe, derivation or note that separates the candidate explanations, or a question to the user")
 
 
 def asks(*files: Path) -> list:
@@ -310,6 +362,8 @@ def method_first(p: dict, goal: str, who: str) -> None:
             return
         die(f"{who}: 'method_step: stopped: <what showed that this deficit is not there or cannot be won>, <file>' needs that file and, in "
             "`measures`, an `ask:` that puts the next direction to the user")
+    if s["kind"] in ("probe", "derivation", "note") and (search_stop(goal) or re.match(r"\W*unknown:", " ".join(str(p.get("headroom", "")).split()))):
+        return                                       # one diagnostic first: the search passed nothing, or nobody knows the headroom (261220-0813, -0819)
     test = s["kind"] in ("first_test", "prereg") or (s["kind"] == "probe" and re.search(r"\btest\b", str(s.get("advances", ""))))
     if s["kind"] == "idea" or (test and (m.startswith("new") or (stop_text(goal) and not ideas_on()))):
         return
@@ -400,7 +454,7 @@ def changed(prev: Path, goal: str) -> set:
     return out
 
 
-def validate(p, who: str, fresh: float = -1) -> dict:
+def validate(p, who: str, fresh: float = -1, headroom: bool = True) -> dict:
     """The form of a plan. fresh: when it was written, -1 for one whose later rules are not asked."""
     if not isinstance(p, dict):
         die(f"{who} has no ```plan block")
@@ -435,6 +489,10 @@ def validate(p, who: str, fresh: float = -1) -> dict:
             die(f"{who} {s['id']}: add `ceiling:` 'at most <gain on the goal's final score if what it studies were corrected perfectly>, <file>' | "
                 "'measured here: <the oracle or restore arm that gives it>' (a probe) | 'baseline: <the existing method it scores>' | 'setup: <what>' | "
                 "'trial: <the method it scores>'")
+    h = " ".join(str(p.get("headroom", "")).split())
+    if headroom and fresh >= SEARCH_SINCE and not (re.search(r"\b(bound|unknown):\s*\S.{4,}", h) and re.search(r"\bdetectable:\s*\S.{4,}", h)):
+        die(f"{who}: add `headroom: \"bound: at most <gain on the final score any method could show here>, <file> | unknown: <why>; detectable: <the "
+            "smallest effect the planned test resolves, from its design, units and measured spread, file>; so: <what the two numbers decide>\"`")
     caps = p.get("caps")
     if not isinstance(caps, dict) or not all(isinstance(caps.get(k), int) for k in ("scouts", "derivations")):
         die(f"{who}: caps need whole numbers for scouts and derivations")
@@ -447,7 +505,15 @@ def validate(p, who: str, fresh: float = -1) -> dict:
 def plan_of(f: Path, who: str) -> dict:
     if not f.is_file() or not f.stat().st_size:
         die(f"{who}: {f} is missing or empty")
-    return validate(block(f.read_text(errors="replace"), "plan"), who, min(f.stat().st_mtime, meta(f.parent).get("made", 9e12)))
+    return validate(block(f.read_text(errors="replace"), "plan"), who, min(f.stat().st_mtime, meta(f.parent).get("made", 9e12)), asked(f))
+
+
+def asked(f: Path) -> bool:
+    """The plan's folder was made with a prompt that asks for `headroom` (a project syncs the kit later than its date)."""
+    d = f.with_suffix("").with_suffix("") if f.name.endswith(".pi.md") else f.parent
+    d = d.parent if d.name == "referee" else d
+    pr = d / "PROMPT.md"
+    return not pr.is_file() or "headroom:" in pr.read_text(errors="replace")
 
 
 def in_force(d: Path) -> dict:
@@ -542,10 +608,13 @@ def new(a) -> int:
         shutil.copy(prev[0][1] / "plan.md", d / "last_plan.md")
     if card(a.goal):
         (d / "goal_card.md").write_text(card(a.goal))
+    if Path("process/disputes.md").is_file():
+        shutil.copy("process/disputes.md", d / "disputes.md")
     (d / "index.md").write_text(index(root))
     (d / "goal.md").write_text(f"Goal: {a.goal} (its text and criterion: CHARTER.md)\nPlan due because: {why}\nRoot folder: {root}\n"
                                  + ("Idea cycle: on (a new method comes from an `idea` step; no `scout` steps)\n" if ideas_on() else "")
-                                 + (f"Theory stop: {stop_text(a.goal)}\n" if stop_text(a.goal) else ""))
+                                 + (f"Theory stop: {stop_text(a.goal)}\n" if stop_text(a.goal) else "")
+                                 + (f"Search stop: {search_stop(a.goal)}\n" if search_stop(a.goal) else ""))
     shutil.copy("prompts/plan.md", d / "PROMPT.md")
     shutil.copy2(draft, PLANS / f"{pid}.pi.md")
     (d / "meta.json").write_text(json.dumps({"goal": a.goal, "tier": tier, "why": why, "words": digest(), "made": time.time()}))
@@ -563,7 +632,7 @@ def referee(a) -> int:
         die(f"{a.id}: PI and Codex wrote the exact same plan; skip the astra referee and run "
             f"`python3 scripts/plan.py agree {a.id} codex` (or pass --force)")
     r.mkdir()
-    for n in ("CHARTER.md", "user_words.md", "goal_card.md", "directives.md", "question.md", "last_plan.md", "index.md", "goal.md"):
+    for n in ("CHARTER.md", "user_words.md", "goal_card.md", "directives.md", "question.md", "last_plan.md", "index.md", "goal.md", "disputes.md"):
         if (d / n).is_file():
             shutil.copy(d / n, r / n)
     pair = [pi, cx]
@@ -735,6 +804,8 @@ def check(a) -> int:
     if a.kind in ("scout", "derivation") and me.get("made", 0) >= THEORY_SINCE and me.get("by") != "user" and stop_text(me["goal"]) and not (
             a.kind == "derivation" and sid == first and theory_first(p, me["goal"], pid)):
         die(stop_text(me["goal"]))
+    if a.kind in ("scout", "idea") and f.stat().st_mtime >= SEARCH_SINCE and search_stop(me["goal"], f):
+        die(search_stop(me["goal"], f))
     u = uncovered(pid, me["agreed"])
     if u:
         die(f"{u} says the result fits none of the branches of {pid}: make a new plan")

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""The regular check's facts in one block (no decision, no side effect beyond what the collectors already do).
+"""The project's check (no decision, no side effect beyond what the collectors already do). There is no fixed PI check any more (user
+12-20): the wait runs `--new` every hour and wakes the PI only on a line that needs an act; the full block is for when the PI or the user wants it.
 
-  python3 scripts/hourly.py        (from the project root, at the regular check every 3 hours)
-  python3 scripts/hourly.py --new  only what needs an act and was not shown before: watch.py runs it every hour and wakes the PI on it
+  python3 scripts/hourly.py --new  only what needs an act and was not shown in the last 12 h: watch.py runs it every hour and wakes the PI on it
+  python3 scripts/hourly.py        every fact in one block (on demand: the user asks for the state, or a wake.py recovery turn)
 
 Runs the existing collectors, each with a timeout, and prints one labelled section per part, so the PI reads the
 whole check in one call and then acts (PROCESS.md "Regular check"; user 12-15: every PI call re-reads its whole
@@ -176,7 +177,8 @@ def resume_runs() -> str:
     return "\n".join(rows[-3:]) or "none logged for this project (the hook did not run here since the kit logged it)"
 
 
-NEEDS_ACT = re.compile(r"^(BLOCKED|NO GPU PROBE|GPU PROBE FAILED|FOLLOW-UP|RESULT .*(OVERDUE|no eta))")
+NEEDS_ACT = re.compile(r"^(BLOCKED|NOVELTY DUE|NO GPU PROBE|GPU PROBE FAILED|FOLLOW-UP|RESULT .*(OVERDUE|no eta)|TIDY:|PLAN DUE|THEORY STOP|ASK THE USER"
+                       r"|STRATEGY REVIEW due|UNASSESSED|FINDINGS DIGEST due)")
 
 
 def unseen(lines: list, most: int = 999) -> list:
@@ -196,35 +198,49 @@ def unseen(lines: list, most: int = 999) -> list:
 
 
 def new_only() -> int:
-    """The site's cleanup and the collectors a wait does not read by itself; prints lines that need an act and were not shown in the last
-    12 h (process/check_seen.json). A number that only grows (hours overdue) does not make a line new."""
-    cl, lines = cleanup_script(), []
-    if cl and "unused.py" in Path(cl).read_text(errors="replace"):
+    """Every hour from the wait (the only scheduled check, user 12-20): the kit update, the site's cleanup and the collectors a wait does not
+    read by itself; prints the lines that need an act and were not shown in the last 12 h (process/check_seen.json; an outstanding one comes
+    back after 12 h). A number that only grows (hours overdue) does not make a line new. Each part has its own timeout; one that fails says so."""
+    py, lines, t0 = sys.executable, [], time.time()
+    left = lambda: max(20, int(380 - (time.time() - t0)))           # the wait gives this check 420 s
+    def part(name, cmd, timeout):
         try:
-            subprocess.run(["bash", cl], capture_output=True, timeout=180)
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-    try:
-        r = subprocess.run([sys.executable, str(HERE / "watch.py"), "--lanes"], capture_output=True, text=True, timeout=200)
-        lines = [ln for ln in r.stdout.splitlines() if NEEDS_ACT.search(ln)]
-        if r.returncode and not lines:
-            lines = [f"the GPU checker failed: {(r.stderr.strip().splitlines() or ['no output'])[-1][:200]}"]
-    except (OSError, subprocess.TimeoutExpired) as e:
-        lines = [f"the GPU checker did not answer ({type(e).__name__})"]
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=min(timeout, left()))
+            return r.stdout
+        except (OSError, subprocess.TimeoutExpired) as e:
+            lines.append(f"CHECK PART FAILED: {name} ({type(e).__name__}): run python3 scripts/hourly.py")
+            return ""
+    part("kit update", [py, str(HERE / "kit_sync.py"), "--auto"], 120)
+    todo = Path("process/kit_todo.md")
+    t = todo.read_text(errors="replace").strip() if todo.exists() else ""
+    if t:
+        lines.append(f"KIT TO DO: {t.splitlines()[0][:200]} (process/kit_todo.md: do it, then delete its line)")
+    cl = cleanup_script()
+    if cl and "unused.py" in Path(cl).read_text(errors="replace"):
+        part("cleanup", ["bash", cl], 120)
+    elif cl:
+        lines.append(f"CLEANUP NOT RUN: {cl} deletes without scripts/unused.py")
+    else:
+        lines.append("NO CLEANUP SCRIPT: write process/site_cleanup.sh from the template's templates/site_cleanup.example.sh")
+    out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
+    lines += [ln for ln in out.splitlines() if NEEDS_ACT.search(ln)]
     try:
         import shutil
         u = shutil.disk_usage(".")
         if u.used / u.total > 0.9:
-            lines.append(f"storage over 90 % at {Path.cwd()}")
+            lines.insert(0, f"storage over 90 % at {Path.cwd()}: handle it before anything else starts")
     except OSError:
         pass
-    try:                                                  # the project's own research review (review.py): starts when due; wakes only for NOW
-        r = subprocess.run([sys.executable, str(HERE / "review.py"), "tick"], capture_output=True, text=True, timeout=120)
-        lines += [ln for ln in r.stdout.splitlines() if ln.startswith("REVIEW NOW")]
-    except (OSError, subprocess.TimeoutExpired):
-        pass
+    sys.path.insert(0, str(HERE))
+    import lab
+    out = "" if lab.mode() == "lab" else part("research review", ["bash", "-c", f"'{py}' '{HERE / 'review.py'}' tick; '{py}' '{HERE / 'review.py'}' owed"], 60)
+    now_ = [ln for ln in out.splitlines() if ln.startswith("REVIEW NOW")]
+    lines = now_ + lines + [ln for ln in out.splitlines() if ln.startswith("REVIEW ") and not ln.startswith("REVIEW NOW")]
+    out = part("inbox", [py, str(HERE / "issue.py"), "list"], 60) if not __import__("os").environ.get("KIT_NO_INBOX") else ""
+    lines += [f"INBOX {ln}" for ln in out.splitlines() if ln.strip()]
+    lines += [ln for ln in consult().splitlines() if ln.startswith("PI ALONE")]
     news = unseen(lines, 12)
-    print("\n".join(news[:12]) + (f"\n... {len(news) - 12} more: scripts/watch.py --lanes" if len(news) > 12 else ""), end="")
+    print("\n".join(news[:12]) + (f"\n... {len(news) - 12} more: python3 scripts/hourly.py" if len(news) > 12 else ""), end="")
     return 0
 
 
@@ -255,10 +271,10 @@ def main() -> int:
         print("=== temp files ===\nNO CLEANUP SCRIPT: write process/site_cleanup.sh from "
               "<template clone>/templates/site_cleanup.example.sh (PROCESS.md 'Regular check', Storage)")
     run("storage (df)", ["df", "-h", "--output=pcent,avail,target", "."], 30)
-    tidy = Path("process/tidy/check.txt")
-    if tidy.exists():
-        print(f"=== last dtidy ({(time.time() - tidy.stat().st_mtime) / 3600:.1f} h ago) ===")
-        print(tidy.read_text(errors="replace").strip() or "(empty: still running?)")
+    for tidy in sorted(Path("process/tidy").glob("*/check.txt")) or [Path("process/tidy/check.txt")]:
+        if tidy.exists():
+            print(f"=== last tidy of {tidy.parent.name if tidy.parent.name != 'tidy' else 'directives'} ({(time.time() - tidy.stat().st_mtime) / 3600:.1f} h ago) ===")
+            print(tidy.read_text(errors="replace").strip() or "(empty: still running?)")
     print("=== Resume hook (kit-hook.sh log: time, trigger, root, folder, bytes, seconds) ===")
     print(resume_runs())
     ug = unscoped_general()
@@ -268,11 +284,16 @@ def main() -> int:
         print("\n".join(ug[:MAXL]))
     print("=== Codex in the choices, last 24 h (PROCESS.md 'Result reading', 'Joint plan') ===")
     print(consult())
-    run("research review (review.py tick, owed; PROCESS.md 'Research review')", ["bash", "-c",
-        f"'{py}' '{HERE / 'review.py'}' tick; '{py}' '{HERE / 'review.py'}' owed"], 150)
-    run("plans (plan.py show)", [py, str(HERE / "plan.py"), "show"], 60)
-    if Path("process/ideas").is_dir():
-        run("idea cycles (idea.py show)", [py, str(HERE / "idea.py"), "show"], 60)
+    sys.path.insert(0, str(HERE))
+    import lab
+    if lab.mode() == "lab":
+        run("investigations (lab.py status)", [py, str(HERE / "lab.py"), "status"], 60)
+    else:
+        run("research review (review.py tick, owed; PROCESS.md 'Research review')", ["bash", "-c",
+            f"'{py}' '{HERE / 'review.py'}' tick; '{py}' '{HERE / 'review.py'}' owed"], 150)
+        run("plans (plan.py show)", [py, str(HERE / "plan.py"), "show"], 60)
+        if Path("process/ideas").is_dir():
+            run("idea cycles (idea.py show)", [py, str(HERE / "idea.py"), "show"], 60)
     print("=== RESEARCH.md Now and Queue ===")
     print(section("RESEARCH.md", ("Now", "Queue")))
     return 0

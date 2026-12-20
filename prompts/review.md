@@ -28,10 +28,16 @@ a file; plain words; at most 900 words. Answer the items `assigned.md` gives you
 5. USAGE: spending that changed nothing. Never a smaller PI context window.
 6. VALIDITY and the user (always): what would make the result wrong; requests misread or unanswered.
 
+**Input from the template analysts** (`input.md`, only in one reviewer's folder): points the template session's daily cross-project check
+found that earlier reviews may have missed. Read it only after your own answer to item 1 stands. Check each point in the raw records yourself;
+a point you confirm becomes one of your findings on your own evidence, never on the input's word. Give every input id a disposition in the
+block (`inputs:`); leave the field out when you have no `input.md`.
+
 End with exactly one block, at most three findings, most consequential first (none when nothing would change what is done):
 ```review
 findings:
   - {claim: "...", evidence: "file: number, arithmetic", consequence: "what goes wrong if ignored", fix: "the smallest correction", now: false}
 idea: {text: "...", test: "...", cost: "..."}
+inputs: {"<input id>": "confirmed (F1) | wrong | cannot tell: <file and number that decides it>"}
 ```
 `now: true` only when a fact on file shows the running step invalid (it cannot answer its question, or breaks a constraint).

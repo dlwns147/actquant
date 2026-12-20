@@ -4,6 +4,11 @@
 `index.md` (records under the root folder in `goal.md`) are what they had. No code runs; read-only. Never open `RESEARCH.md`, `decisions.jsonl`, `process/memory.md`, `process/findings.md` or the plans'
 `*.pi.md` / `*.draft.md`. You do not judge which idea is good or likely: an unusual idea stays. You remove only what cannot win, by a number on record, and the trial's score decides the rest.
 
+**Authority** (user 12-20). A condition that excludes a route or requires a property binds only with an authority you cite: the user's own
+words (the quoted part of `user_words.md`, never the PI's text after `->` or `reading:`), a result on file, or a derivation. A CHARTER or card
+condition with none of these is a PI reading: it never decides alone; name it as one for the user. A line under an open dispute of the user
+(`disputes.md`) never decides at all.
+
 1. **Exclude** only for one of these, with the evidence:
    - `unchanged`: on its own example it decides the same as the existing method (the worked example redone);
    - `repeat`: a failed attempt already tested the same change under equivalent conditions (file and number);
@@ -35,7 +40,7 @@ chosen: [A1, B1]
 why: "one sentence"
 trial:
   question: "..."
-  metric: "the goal's final score"
+  metric: "the goal's final score as the plan's measures in goal.md give it: quote that clause, then how this trial scores it"
   margin: "the smallest useful gain, source"
   incumbent: "the strongest existing method, its score, file"
   arms: "every arm, what differs between them and what is equal"

@@ -5,7 +5,8 @@ reached with the ssh key git already uses (no API token).
   python scripts/issue.py report "title" --body-file f.md      a project reports a problem with the kit
   python scripts/issue.py list [--all] | show ID | comment ID --note "..."
   python scripts/issue.py fixed ID --sha abc123 --note "..."   the template session answers
-  python scripts/issue.py send PROJECT --title "..." --body-file f.md   the template session sends a project a research note
+  python scripts/issue.py send PROJECT --title "..." --body-file f.md   the template session: a point for the project's next research review
+  python scripts/issue.py inputs | close-input ID --note "..."   review.py (project side): those points, and their close
   python scripts/issue.py done ID --note "..."                 the project closes it after adopting the fix
   python scripts/issue.py wait                                 exits when something new needs this side (run it as a
                                                                background task: its exit wakes the session)
@@ -226,28 +227,35 @@ def report(title: str, body: str) -> dict:
     return {"number": iid, "url": f"inbox:issues/{iid}.json"}
 
 
-NOTE_HEAD = ("A research note from the template session's review: advice, not an order and not a kit fix. Handle it as PROCESS.md "
-             "\"Research notes from the template session\" says: save this text as `process/notes/{iid}/note.md`, write your own answer "
-             "in `process/notes/{iid}/pi.md`, run `note_discuss {iid}` (Codex answers blind), change nothing in the plan in force, and close it with "
-             "`python scripts/issue.py done {iid} --note \"saved, discussed\"`.\n\n")
+INPUT_HEAD = ("Input for this project's next research review (PROCESS.md \"Research review\"): review.py gives it to one reviewer, who checks it in "
+              "the records; the PI does nothing with it here.\n\n")
 
 
 def send(project: str, title: str, body: str) -> dict:
-    """Template side: a research note for one project. Labelled `fixed` too, the label every project's list and wait
-    already show, so it arrives without the project updating first; the template does not see it as an open problem."""
-    iid = f"{dt.datetime.now():%y%m%d-%H%M}-note-{project[:20]}-{secrets.token_hex(2)}"
+    """Template side: a point the template analysts found that the project's own reviews may have missed (user 12-20: the research review is
+    the project's own). Labelled `review-input`: no session's list or wait shows it; the project's review.py fetches and closes it."""
+    iid = f"{dt.datetime.now():%y%m%d-%H%M}-input-{project[:20]}-{secrets.token_hex(2)}"
     title, body = redact(title), redact(body)
 
     def change(d: Path) -> dict:
         if project not in {i["project"] for i in _load(d)}:
             raise SystemExit(f"no project {project!r} has ever written to the inbox: check the name")
-        i = {"id": iid, "title": f"[research note] {title}", "project": project, "state": "open", "labels": ["note", "fixed"],
+        i = {"id": iid, "title": f"[review input] {title}", "project": project, "state": "open", "labels": ["review-input"],
              "created": _now(), "updated": _now(), "host": redact(socket.gethostname()), "root": "", "engine": "kit",
-             "body": NOTE_HEAD.format(iid=iid) + body, "comments": []}
+             "body": INPUT_HEAD + body, "comments": []}
         (d / "issues" / f"{iid}.json").write_text(json.dumps(i, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         return i
-    _write(change, f"note {iid}: {title[:60]}")
+    _write(change, f"review input {iid}: {title[:60]}")
     return {"number": iid, "url": f"inbox:issues/{iid}.json"}
+
+
+def inputs() -> list[dict]:
+    """Project side: the open review inputs for this project, whole."""
+    with _locked():
+        _sync()
+        issues = _load(_dir())
+    p = cfg()["project"]
+    return [i for i in issues if i.get("state", "open") == "open" and i.get("project") == p and "review-input" in i.get("labels", [])]
 
 
 def _update(iid: str, fn, msg: str) -> dict:
@@ -311,9 +319,10 @@ def done(iid: str, note: str = "") -> None:
 def waiting() -> list[dict]:
     """What needs this side now: the template sees open issues without `fixed`; a project sees its `fixed` ones."""
     c = cfg()
+    quiet = ("review-input", "note")       # review inputs go to review.py; old research notes are retired (user 12-20)
     if c["role"] == "template":
-        return [i for i in list_issues("open") if "fixed" not in i["labels"]]
-    return [i for i in list_issues("open", f"project:{c['project']}") if "fixed" in i["labels"]]
+        return [i for i in list_issues("open") if "fixed" not in i["labels"] and not set(quiet) & set(i["labels"])]
+    return [i for i in list_issues("open", f"project:{c['project']}") if "fixed" in i["labels"] and not set(quiet) & set(i["labels"])]
 
 
 def _seen_path() -> Path:
@@ -355,9 +364,9 @@ def wait(poll_s: float | None = None, max_s: float | None = None) -> list[dict]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["report", "list", "show", "wait", "fixed", "done", "comment", "send"])
+    ap.add_argument("action", choices=["report", "list", "show", "wait", "fixed", "done", "comment", "send", "inputs", "close-input"])
     ap.add_argument("arg", nargs="?", help="report: title; send: project; show / fixed / done / comment: issue id")
-    ap.add_argument("--title", default="", help="send: the note's title")
+    ap.add_argument("--title", default="", help="send: the input's title")
     ap.add_argument("--body", default="")
     ap.add_argument("--body-file", default=None)
     ap.add_argument("--sha", default="")
@@ -378,6 +387,11 @@ def main(argv=None) -> int:
         if not (a.arg and a.title and body.strip()):
             ap.error("send PROJECT --title T --body-file F")
         print(json.dumps(send(a.arg, a.title, body)))
+    elif a.action == "inputs":
+        print(json.dumps(inputs(), ensure_ascii=False))
+    elif a.action == "close-input":
+        done(a.arg, a.note)
+        print(f"{a.arg}: closed")
     elif a.action == "list":
         for i in (list_issues("open") if a.all else waiting()):
             print(f"{i['number']} [{', '.join(i['labels'])}] {i['title']}")

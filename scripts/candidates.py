@@ -107,6 +107,17 @@ def area_keys(a: str) -> frozenset:
 
 
 def prior(b: Path, areas: str, root: Path = Path(".")) -> int:
+    """The dispositions of the last two earlier batches on the same question: of the same plan goal when the batch names its plan step
+    (261220-0811: two batches of one goal with other topic words started blind to each other; plan.py search_stop is the only stop then),
+    else of the same areas."""
+    import plan
+    goal = plan.goal_of(b / "areas.md")
+    if goal:
+        same = [r.parent for r in sorted((root / "scouts").glob("*/dispositions.md"))
+                if r.parent.resolve() != b.resolve() and plan.goal_of(r.parent / "areas.md") == goal]
+        for d in same[-2:]:
+            print(d / "dispositions.md")
+        return 0
     keys = area_keys(areas)
     if not keys:
         return 0
