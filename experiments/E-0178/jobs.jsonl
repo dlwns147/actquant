@@ -9,3 +9,9 @@
 {"run_id": "E-0178-p3-b2-selftest", "event": "submitted", "job_id": "1847741"}
 {"run_id": "E-0178-p3-cap-t0", "event": "eta", "eta": "2026-12-21T00:00", "why": "Slurm RTXPro6000 queue: pending (Resources), scheduler estimate start 2026-12-20T21:17; a gs15 GPU may serve earlier after the E-0177 release line (eta 15:30)"}
 {"run_id": "E-0178-p3-b2-selftest", "event": "eta", "eta": "2026-12-21T00:00", "why": "Slurm RTXPro6000 queue: pending (Resources), scheduler estimate start 2026-12-20T21:17; a gs15 GPU may serve earlier after the E-0177 release line (eta 15:30)"}
+{"run_id": "E-0178-p4-chain", "launched": "2026-12-20T14:51:32+09:00", "where": "gs15 aqrl_main", "gpus": 1, "gpu_ids": [0], "gpu_type": "gs15 GPU", "log": "/SSD/actquant_rloop/E-0178/logs/chain178.log (gs15)", "cmd": "docker exec -d aqrl_main bash -c 'setsid bash /SSD/actquant_rloop/E-0178/code/chain178.sh'; steps in jobs_remote.jsonl on gs15", "code_rev": "5164de30c2250fd1", "status": "running", "host": "gs15", "eta": "2026-12-21T04:00", "supersedes": "E-0178-p3-cap-t0,E-0178-p3-b2-selftest (Slurm 1847709/1847741 pending)", "changed": "same p3 pipeline on gs15 GPU 0 after E-0175 frees it; waits GPU 0 <100 MiB x3"}
+{"run_id": "E-0178-p4-watch", "event": "pid", "pid": "1325796@gsai-login-2", "note": "login-node watcher: scancel 1847709/1847741 when gs15 chain starts capture"}
+{"run_id": "E-0178-p3-cap-t0", "event": "end", "status": "cancelled", "at": "2026-12-20T14:5x", "note": "PI scancel: the same stage runs in the gs15 GPU 0 chain (E-0178-p4-chain)"}
+{"run_id": "E-0178-p3-b2-selftest", "event": "end", "status": "cancelled", "at": "2026-12-20T14:5x", "note": "PI scancel: runs in the gs15 chain"}
+{"run_id": "E-0178-p4-watch", "event": "end", "status": "stopped", "at": "2026-12-20T14:5x", "note": "watcher ended with its call; PI cancelled the Slurm jobs by hand"}
+{"run_id": "E-0178-p4-chain", "event": "eta", "eta": "2026-12-20T20:00"}
