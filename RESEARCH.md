@@ -31,6 +31,7 @@ Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
 - Next ~08:35: `plan G-80 <draft> process/plans/G-80.question.md` (user G-106: establish causally that state / KV error makes answers not end; Codex blind) once the words are 10+ min old.
 - Plan 1220-0838-G_80 (user G-106 question, Codex astra blind): PI draft = S2 restore arms first (fp32 state / bf16 KV restored at T on capped and finished DB7 traces; A0 vs K3-only vs state-only on 200 MATH items), S1 idea cycle on the measured cause, S3 first-passage derivation. E-0173/E-0175 (codec arms) and E-0174 p2 continue under 1220-0719-G_80 until the new plan is agreed.
 - Review 1220-0736 F5: E-0172 tie rule 'lower Eq. 8' withdrawn before any selector row (experiments/E-0172/results/lock/amend_tie172.json): tied set is reported and all members scored.
+- Running 09:2x: E-0174 p3 (fork174.py AttributeError on EngineI.method; fix and rerun fork stages on the existing 16 DB7 rollouts; Slurm 1, <= 1 GPU-h; qualification only, no pricing until E-0176).
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.
 - [12-19 00:5x] R: G-90 cost models from any field: 6 gated in two rounds, none gave a design (lup1 known); strategy review 3 done (DEC-1219-b); fpt1 known; ops1 known; E-0155 p2 undecided; next from the joint plan.

@@ -55,3 +55,31 @@
 {"run_id": "E-0173-p2-score", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0173-p2-score", "event": "end", "status": "done", "rc": 0, "start": 1797725703, "end": 1797725705}
 {"run_id": "E-0173-p2-replay-zebra-w1", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-qual", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-qual-w1", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-qual-w2", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-qual-w3", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-replay-dsr", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-replay-dsr-w1", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-replay-dsr-w2", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-replay-dsr-w3", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-replay-zebra", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-replay-zebra-w1", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-replay-zebra-w2", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-replay-zebra-w3", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-score", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-score-w1", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-score-w2", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-score-w3", "event": "eta", "eta": "2026-12-22T08:00"}
+{"run_id": "E-0173-p2-replay-zebra-w1", "event": "end", "status": "done", "rc": 0, "start": 1797725973, "end": 1797726008}
+{"run_id": "E-0173-p2-replay-zebra-w2", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-replay-zebra-w2", "event": "end", "status": "done", "rc": 0, "start": 1797726008, "end": 1797726044}
+{"run_id": "E-0173-p2-replay-zebra-w3", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-replay-zebra-w3", "event": "end", "status": "done", "rc": 0, "start": 1797726044, "end": 1797726079}
+{"run_id": "E-0173-p2-replay-dsr-w1", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-replay-dsr-w1", "event": "end", "status": "done", "rc": 0, "start": 1797726079, "end": 1797726113}
+{"run_id": "E-0173-p2-replay-dsr-w2", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-replay-dsr-w2", "event": "end", "status": "done", "rc": 0, "start": 1797726114, "end": 1797726147}
+{"run_id": "E-0173-p2-replay-dsr-w3", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0173-p2-replay-dsr-w3", "event": "end", "status": "done", "rc": 0, "start": 1797726147, "end": 1797726182}
+{"run_id": "E-0173-p2-qual-w1", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
