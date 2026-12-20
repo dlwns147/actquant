@@ -28,6 +28,15 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   they come from, then `lab.py check E-NNNN <file>`: Codex checks it from the raw records. It blocks nothing; report the finding with
   its verdict and level (consistent / problem / unclear; inspected / recomputed / rerun needed). A `problem`: answer it in the notebook
   (fix, rerun, or why it does not apply). Only checked findings enter RESEARCH.md Results or claims.jsonl.
+- Before an important step, Codex astra reviews it (user 12-20): an investigation's plan before its first GPU run (`lab.py run` waits
+  for it), a change of course, a large or irreversible run, a conclusion you will report. Write the step to a file (question, design,
+  comparison, what each result changes, budget), `lab.py review E-NNNN <file>` (low; `--medium` for a large or irreversible step), read
+  the answer and record each point taken or not, with why: `lab.py answer E-NNNN vN "<...>"`. It is advice: you decide, and say why.
+- Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable, blind, on the
+  chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (wait, Resume, process/check_news.txt):
+  read process/review/<id>/findings.md and answer every F id in one decisions.jsonl row
+  `{"review": "process/review/<id>", "taken": ["F1"], "not": {"F2": "why, with the file"}}`. Advice, not a vote: you decide, and say why.
+  `REVIEW INPUT <id>`: a point from the template's analysts, advisory until a review confirms it (`python3 scripts/issue.py show <id>`).
 - Help when you want it, never a vote: other models give ideas, criticism or math, and you decide what to use.
   Codex: `source scripts/kit.sh; cxs <folder> <out.md> <log>` (gpt-6.2-sol; a folder with PROMPT.md and the files it needs).
   Fable for a hard derivation or proof, or a design you are stuck on: an Agent call with model "fable", or `CL_MODEL=fable cl
@@ -46,11 +55,17 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   (`lab.py status` + RESEARCH.md Now) only when asked. Files in English. Write little.
 
 ## Records and the wait
+- Your memory is the files, not the conversation: a compaction or a new session keeps only what is written. Before long work, a wait or
+  the end of a turn, the notebook's last line of each open investigation says where it stands and the next step; RESEARCH.md Now says
+  the same in one line each. After a start or a compaction with no "# Resume" above: `bash hooks/session-start.sh .` (it prints Now, each
+  investigation's last notebook lines, directives with the user's rejections, open jobs, the goal and process/memory.md); act from
+  those, read an investigation's whole log.md before changing its course, and never rebuild state from code or logs.
 - RESEARCH.md Now: Goal status (the charter criterion, met / not, the best checked result against the reference), Investigations
   (id, question, where it stands), Running, Next, Results (checked findings with their level). Keep it current at every turn end; commit
   and push the records (`git add -A && git commit -m ... && git push`).
-- Wait with `python3 scripts/watch.py` (<= 29 min, Monitor tool, timeout_ms 1800000): it wakes you when a run or check ends and once an
-  hour runs the kit update. A wake with nothing new: re-arm, no text.
+- Wait with `python3 scripts/watch.py` (<= 29 min, Monitor tool, timeout_ms 1800000): it wakes you when a run or check ends and on a line
+  of the hourly check that needs an act. A wake with nothing new: re-arm, no text. The hourly check runs by itself from cron (scripts/wake.py:
+  kit update, cleanup, commit / push of the records, tidy; what needs an act -> process/check_news.txt, shown by the wait and the Resume).
 - Kit problem -> `python3 scripts/issue.py report`. Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
 <!-- project:kit -->

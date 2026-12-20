@@ -107,8 +107,8 @@
 
 ## Regular check and kit update
 No fixed check (user 12-20). Every session start: `CronList`; a kit check job (`17 */3 * * *`, "Regular PI check (kit, every 3 hours)", or an
-hourly one) -> `CronDelete` it; create none. Keep `python3 scripts/watch.py` armed with the Monitor tool: its hourly script check
-(`hourly.py --new`) updates the kit, starts reviews and wakes you only on a line that needs an act (PROCESS.md "Regular check"). Do what a
+hourly one) -> `CronDelete` it; create none. Keep `python3 scripts/watch.py` armed with the Monitor tool: the hourly script check
+(cron, scripts/wake.py -> `hourly.py --maint`) updates the kit, cleans up, commits and pushes the records and starts reviews; the wait wakes you only on a line of it that needs an act (PROCESS.md "Regular check"). Do what a
 `KIT TO DO` line lists, never the kit's test suite (the template runs it before every push). The user asks for the state -> `python3 scripts/hourly.py`
 and the status summary; for an update -> `python3 scripts/kit_sync.py`. `REVIEW <id>` (the project's own research review, three blind
 reviewers; scripts start it): one decisions.jsonl row answering every finding (PROCESS.md "Research review"); a finding not taken goes to the next plan.

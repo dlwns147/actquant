@@ -2,14 +2,16 @@
 """Bring this project's copy of the kit to the template's main. Decides nothing: it copies, merges and lists. Run from the project root.
 
   python3 scripts/kit_sync.py           now (the user asks for an update, or a row below says so)
-  python3 scripts/kit_sync.py --auto    from hourly.py: only when 11 h passed since the last sync, or a new row is marked URGENT
+  python3 scripts/kit_sync.py --auto    from hourly.py: when EVERY_H (1 h by default, user 12-20; 11 h in f24cd11 kept a fix from the
+                                        projects for 10 h) passed since the last sync, or at once when a new row is marked URGENT
 
 PROCESS.md, scripts/, prompts/, hooks/, templates/ (12-20: three PIs spent 87 calls in 12 h doing this by hand):
   a file the project never changed -> replaced; a file new in the kit -> added; a file the project changed -> three-way merge; a merge
   that conflicts -> left as it is and listed; a file the project removed, or that the kit dropped -> left alone.
 CLAUDE.md: rebuilt from templates/CLAUDE.md (templates/LAB.md when kit.json says "mode": "lab") the same way, the title and the `project:` fields kept; then its `Kit:` line.
 What is left for the PI (a row of UPGRADING.md that asks for more than copying, a conflict) goes to process/kit_todo.md, shown at
-every hourly script check (again after 12 h) until its line is deleted. The template is read from git objects, so a clone somebody edits is safe to read.
+every hourly script check (again after 12 h) until its line is deleted. CLAUDE.md lines a sync changed go to
+process/kit_rules.md, which the PI's next wait says once in its wake (the running session still holds the old text). The template is read from git objects, so a clone somebody edits is safe to read.
 """
 from __future__ import annotations
 
@@ -23,7 +25,7 @@ import time
 from pathlib import Path
 
 PARTS = ["PROCESS.md", "scripts", "prompts", "hooks", "templates"]
-EVERY_H = 11
+EVERY_H = 1                                                # the default interval (user 12-20); URGENT rows skip it
 STAMP, TODO = Path("process/kit_sync.json"), Path("process/kit_todo.md")
 FIELD = re.compile(r"<!-- project:(\w+) -->.*?<!-- /project:\1 -->", re.S)
 
@@ -100,6 +102,10 @@ def render(tpl: str, mine: str) -> str:
     f = {m.group(1): m.group(0) for m in FIELD.finditer(mine)}
     t = FIELD.sub(lambda m: f.get(m.group(1), m.group(0)), tpl)
     h = re.match(r"# .*", mine)
+    if h and "researcher instructions" in tpl[:200]:   # lab mode's title (templates/LAB.md): the project name kept, the role named
+        return re.sub(r"\A# .*", lambda _: re.sub(r"PI instructions", "researcher instructions", h.group(0)), t)
+    if h and "PI instructions" in tpl[:200]:
+        return re.sub(r"\A# .*", lambda _: re.sub(r"researcher instructions", "PI instructions", h.group(0)), t)
     return re.sub(r"\A# .*", lambda _: h.group(0), t) if h else t
 
 
@@ -133,7 +139,6 @@ def main(argv=None) -> int:
     try:
         git(c, "fetch", "-q", "origin", "main")
         head = git(c, "rev-parse", "FETCH_HEAD").decode().strip()
-        n = int(git(c, "rev-list", "--count", f"{kit}..{head}") or 0)
         show = lambda rev, f: git(c, "show", f"{rev}:{f}", check=False)
         had = set(rows(show(kit, "UPGRADING.md").decode(errors="replace")))
         new = [r for r in rows(show(head, "UPGRADING.md").decode(errors="replace")) if r not in had]
@@ -156,8 +161,8 @@ def main(argv=None) -> int:
         stamp()
         print(f"kit up to date ({kit})")
         return 0
-    if auto and time.time() - last < EVERY_H * 3600 and not any("URGENT" in r for r in new):
-        print(f"kit {n} commit(s) behind, none urgent: synced by itself after {time.strftime('%H:%M', time.localtime(last + EVERY_H * 3600))}")
+    if auto and time.time() - last < EVERY_H * 3600 - 600 and not any("URGENT" in r for r in new):   # 10 min slack: the hourly check drifts
+        print(f"kit behind, none urgent: synced by itself after {time.strftime('%H:%M', time.localtime(last + EVERY_H * 3600 - 600))}")
         return 0
     done, merged, todo, rules = [], [], [], []
     for f, (sha, mode) in sorted(new_t.items()):
@@ -207,6 +212,9 @@ def main(argv=None) -> int:
         return 1
     mine = re.sub(r"(Kit:\s*`?)[0-9a-f]{7,40}", lambda x: x.group(1) + head[:7], mine, count=1)
     put(Path("CLAUDE.md"), mine.encode(), Path("CLAUDE.md").stat().st_mode & 0o777)
+    if rules:                                              # said once by the next wait (watch.py), the session holds the old text
+        kr = Path("process/kit_rules.md")
+        put(kr, ((kr.read_text(errors="replace") if kr.exists() else "") + "".join(x + "\n" for x in rules)).encode(), 0o644)
     stamp()
     if git(c, "branch", "--show-current", check=False).strip() == b"main" and not git(c, "status", "--porcelain", "-uno").strip():   # a clone nobody edits follows main; its hook installer runs
         git(c, "merge", "-q", "--ff-only", "FETCH_HEAD", check=False)

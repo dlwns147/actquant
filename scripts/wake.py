@@ -131,12 +131,66 @@ def state(root, cwd, ps, idle):
     return "wake"
 
 
+MAINT_MIN = 60
+LOCK_MIN = 30
+
+
+def maint_due(root: str) -> bool:
+    """The hourly check is owed: kit.json does not say wake: false and the root's own clock (process/maint_stamp, written when a check
+    starts) is older than an hour or missing. Watched or not: this tick is its only owner (user 12-20, Codex review: lab researchers never
+    ran watch.py, so the check inside the wait never ran)."""
+    if not enabled(root) or not os.path.isdir(os.path.join(root, "process")):
+        return False
+    f = os.path.join(root, "process", "maint_stamp")
+    return not os.path.exists(f) or time.time() - os.path.getmtime(f) >= MAINT_MIN * 60
+
+
+def maint_lock(root: str) -> bool:
+    """One check per root at a time, across machines that share the folder: process/maint.lock made exclusively (host, pid, time);
+    one older than LOCK_MIN is stale. Then the due time is checked again and the clock set."""
+    lk = os.path.join(root, "process", "maint.lock")
+    try:
+        if os.path.exists(lk) and time.time() - os.path.getmtime(lk) > LOCK_MIN * 60:
+            os.unlink(lk)
+        fd = os.open(lk, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except OSError:
+        return False
+    os.write(fd, f"{os.uname().nodename} {os.getpid()} {time.strftime('%Y-%m-%d %H:%M:%S')}\n".encode())
+    os.close(fd)
+    if not maint_due(root):
+        os.unlink(lk)
+        return False
+    Path(root, "process", "maint_stamp").write_text(time.strftime("%Y-%m-%d %H:%M:%S") + "\n")
+    return True
+
+
+def maintain(root: str) -> int:
+    """The project's own kit_sync first (an old project gets an hourly.py that has --maint), then a fresh hourly.py --maint if it has
+    it; detached, low priority; the lock goes when it ends."""
+    DIR.mkdir(parents=True, exist_ok=True)
+    log = open(DIR / f"{slug(root)}.maint.log", "a")
+    log.write(f"\n=== maint {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+    log.flush()
+    sh = ("timeout 300 python3 scripts/kit_sync.py --auto; "
+          "if grep -q -- --maint scripts/hourly.py; then timeout 900 python3 scripts/hourly.py --maint; "
+          "else echo 'hourly.py has no --maint yet (kit not synced): nothing else this hour'; fi; rm -f process/maint.lock")
+    p = subprocess.Popen(["nice", "-n", "10", "bash", "-c", sh], cwd=root, stdout=log, stderr=subprocess.STDOUT,
+                         stdin=subprocess.DEVNULL, start_new_session=True, env={**os.environ, "KIT_NO_HOOK": "1"})
+    return p.pid
+
+
 def tick(idle: int, dry: bool) -> int:
     if not dry:
         try:
             node_log()
         except Exception as e:                         # noqa: BLE001  the record never stops a wake
             print(f"node log failed: {e}")
+    for root in roots():
+        if maint_due(root):
+            if dry:
+                print(f"{root}: would run the hourly check")
+            elif maint_lock(root):
+                print(f"{root}: hourly check (pid {maintain(root)})")
     ps = cwds()
     for root, cwd in roots().items():
         s = state(root, cwd, ps, idle)
@@ -255,7 +309,7 @@ def loop(idle: int) -> int:
     while True:
         try:
             print(time.strftime("%Y-%m-%d %H:%M:%S"), flush=True)
-            tick(idle, False)
+            subprocess.run([sys.executable, str(Path(__file__).resolve()), "tick", "--idle-min", str(idle)], timeout=600)   # the newest wake.py each tick
         except Exception as e:                         # noqa: BLE001  a bad tick never ends the loop
             print(f"tick failed: {e}", flush=True)
         sys.stdout.flush()

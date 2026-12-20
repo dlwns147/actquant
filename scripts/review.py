@@ -2,7 +2,8 @@
 """The project's own research review (PROCESS.md "Research review"; user 12-20): three blind reviewers (Codex astra medium, Claude Opus
 medium, Gemini Neon medium) answer prompts/review.md from the raw records when something happened, and the PI answers every finding in
 one decisions.jsonl row when `REVIEW <id>` wakes it. No decision is made here: the script starts the review when it is due and lists
-the findings unchanged, authors hidden.
+the findings unchanged, authors hidden. Lab mode (kit.json "mode": "lab", user 12-20): two seats, Codex astra medium and Claude Fable
+medium, on prompts/lab_review6.md (the research chain: gap, hypothesis, ideas, test, learning); the first one at LAB_FIRST, then every 6 h.
 
   python3 scripts/review.py tick       (hourly.py runs it) merge a finished review; start one when due; prints what needs an act
   python3 scripts/review.py due        why a review is due now, or nothing
@@ -10,8 +11,9 @@ the findings unchanged, authors hidden.
   python3 scripts/review.py merge <id> findings.md from the reviewers' answers
 
 Due: the first tick after the kit brings it, then every 6 hours (REVIEW_GAP_H; user 12-20: no event starts one); none while
-process/review/pause exists. Gemini sits out only while its weekly quota left is under 20 % (REVIEW_GEMINI_FLOOR); then the review runs
-with two and says so."""
+process/review/pause exists. Gemini takes a seat only when kit.json turns it on ({"gemini": {"on": true}}, off by default: user 12-20,
+quota) and its weekly quota left is at least 20 % (REVIEW_GEMINI_FLOOR); else the review runs with two, says so and splits every item
+between them."""
 from __future__ import annotations
 
 import json
@@ -80,9 +82,25 @@ def last_start(s: dict) -> float:
     return max(ds, default=0.0)
 
 
+LAB_FIRST = 1797789600.0    # 2026-12-21 03:00 KST: the first project review in lab mode (user 12-20: the 21:00 one ran in the template)
+
+
+def is_lab() -> bool:
+    try:
+        import lab
+        return lab.mode() == "lab"
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def due(s: dict) -> str:
     if (R / "pause").exists() or today(s) >= CAP:
         return ""
+    if is_lab():                                       # fixed 6-hour windows from LAB_FIRST, so hourly polling does not drift
+        if now() < LAB_FIRST:
+            return ""
+        slot = LAB_FIRST + int((now() - LAB_FIRST) // (GAP_H * 3600)) * GAP_H * 3600
+        return "" if last_start(s) >= slot else f"lab review window {datetime.fromtimestamp(slot, KST).strftime('%m-%d %H:%M')}"
     if not s.get("count"):
         return "first review: the kit just brought the project's own review (user 12-20)"
     if now() - last_start(s) >= GAP_H * 3600:          # every 6 hours, nothing else starts one (user 12-20)
@@ -91,7 +109,13 @@ def due(s: dict) -> str:
 
 
 def gemini_ok() -> str:
-    """Empty when Gemini takes a seat, else why not: it sits out only while its weekly quota left is under FLOOR % (user 12-20, rule B)."""
+    """Empty when Gemini takes a seat, else why not: off in kit.json (the default, user 12-20) or its weekly quota left under FLOOR %."""
+    try:
+        cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
+    except (OSError, ValueError, AttributeError):
+        cfg = {}
+    if not isinstance(cfg, dict) or cfg.get("on") is not True or (cfg.get("roles") is not None and "review" not in cfg["roles"]):
+        return "Gemini is off in kit.json"
     g = os.environ.get("GEMINI") or str(Path.home() / ".gemini/bin/agy")
     try:
         out = subprocess.run([g, "usage"], capture_output=True, text=True, timeout=25, stdin=subprocess.DEVNULL).stdout
@@ -123,18 +147,21 @@ def start(why: str, s: dict) -> str:
     d = R / rid
     if d.exists():
         return ""
-    gem = gemini_ok()
+    lab = is_lab()
+    gem = "lab mode: Codex astra and Claude Fable" if lab else gemini_ok()
     seats = [m for m in WHO if m != "gemini" or not gem]
+    pr = "lab_review6.md" if lab else "review.md"
     last = sorted(R.glob("*/findings.md"))
     for k, m in enumerate(seats):
         P = d / m
         P.mkdir(parents=True)
-        (P / "PROMPT.md").write_text(next(f for f in (Path("prompts/review.md"), HERE.parent / "prompts/review.md") if f.is_file()).read_text())
+        (P / "PROMPT.md").write_text(next(f for f in (Path("prompts") / pr, HERE.parent / "prompts" / pr) if f.is_file()).read_text())
         (P / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
         (P / "event.md").write_text(f"Why now: {why}.\nReviewers: {', '.join(seats)}" + (f" ({gem}: Gemini sits out)" if gem else "") + ".\n")
-        (P / "assigned.md").write_text("Your items: 1, 6 and " + " and ".join(EXTRA[(n + WHO.index(m)) % 3]) + ".\n")
+        mine = [x for j in range(len(EXTRA)) if j % len(seats) == k for x in EXTRA[(n + j) % len(EXTRA)]]   # two seats: none left out
+        (P / "assigned.md").write_text("Your items: 1, 6 and " + " and ".join(mine) + ".\n")
         if last:
-            (P / "last.md").write_text(last[-1].read_text())
+            (P / "last.md").write_text(last[-1].read_text() + ((R / "open.md").read_text() if lab and (R / "open.md").is_file() else ""))
     got = [i for i in inputs() if isinstance(i, dict) and i.get("id")]
     if got:                                             # one reviewer, in turn, checks them after its own reading (blindness of the others)
         m = seats[n % len(seats)]
@@ -146,7 +173,7 @@ def start(why: str, s: dict) -> str:
     s["days"] = {day: today(s) + 1}
     s["plans"], s["trials"] = sorted(plans()), trials()
     lr = last_result()
-    if now() - lr >= QUIET_H * 3600:
+    if not lab and now() - lr >= QUIET_H * 3600:
         s["blockage"] = {"since": lr, "reviewed": now()}
     s["running"] = rid
     save(s)
@@ -182,11 +209,16 @@ def merge(rid: str) -> int:
     import random
     random.Random(rid).shuffle(rows)
     seats = sorted({m for m in WHO if (d / m).is_dir()})
-    out = [f"# Research review {rid} ({len(got)} of {len(seats)} reviewers answered; authors hidden until the decisions row)", "",
+    bad = [m for m in seats if m not in got or got[m].get("unreadable")]
+    if bad:
+        (d / "failed.txt").write_text(" ".join(bad) + "\n")
+    nxt = ("the next review (process/review/open.md, given to its reviewers)" if is_lab() else
+           "the next plan (process/review/open.md, read by both plan authors and the referee)")
+    out = [f"# Research review {rid} ({len(got) - sum(1 for m in got if got[m].get('unreadable'))} of {len(seats)} reviewers answered; authors hidden until the decisions row)", "",
            next((x.read_text().strip() for x in (d / m / "event.md" for m in seats) if x.is_file()), ""), "",
            "Answer every finding in ONE decisions.jsonl row on the wake that shows it: "
-           f'{{"review": "process/review/{rid}", "taken": ["F1"], "not": {{"F2": "why, with the file"}}}}. A finding not taken goes to the next plan '
-           "(process/review/open.md, read by both plan authors and the referee).", ""]
+           f'{{"review": "process/review/{rid}", "taken": ["F1"], "not": {{"F2": "why, with the file"}}}}: every F id in taken or not. '
+           f"A finding not taken goes to {nxt}. An idea (I id) needs no answer.", ""]
     for k, (m, x) in enumerate(rows, 1):
         who[f"F{k}"] = m
         out += [f"## F{k}{'  NOW: the running step may be invalid' if x.get('now') is True else ''}",
@@ -196,7 +228,7 @@ def merge(rid: str) -> int:
         who[f"I{k}"] = m
         out += [f"## I{k} (idea)", f"- {i.get('text')}", f"- test: {i.get('test', '')}; cost: {i.get('cost', '')}", ""]
     if not rows and not ideas:
-        out.append("No finding: nothing would change what is done.")
+        out.append("No reviewer answered: the review failed (run.log)." if len(bad) == len(seats) else "No finding: nothing would change what is done.")
     (d / "findings.md").write_text("\n".join(out) + "\n")
     (d / "authors.json").write_text(json.dumps(who) + "\n")
     close_inputs(d, got)
@@ -238,8 +270,15 @@ def rows_answering() -> dict:
 
 
 def owed() -> list:
-    ans = rows_answering()
-    return [f.parent.name for f in sorted(R.glob("*/findings.md")) if f.parent.name not in ans and "No finding" not in f.read_text()]
+    """Reviews with a finding (F id) that no decisions.jsonl row takes or declines."""
+    ans, out = rows_answering(), []
+    for f in sorted(R.glob("*/findings.md")):
+        fs = set(re.findall(r"^## (F\d+)\b", f.read_text(errors="replace"), re.M))
+        x = ans.get(f.parent.name) or {}
+        done = (set(x.get("taken") or []) | set((x.get("not") or {}).keys())) if isinstance(x, dict) else set()
+        if fs - done:
+            out.append(f.parent.name)
+    return out
 
 
 def open_findings() -> None:
@@ -281,6 +320,8 @@ def tick() -> int:
         s["running"] = ""
         save(s)
         text = (d / "findings.md").read_text()
+        if (d / "failed.txt").is_file():
+            print(f"REVIEW FAILED {rid}: no usable answer from {(d / 'failed.txt').read_text().strip()} (process/review/{rid}/run.log)")
         if "NOW: the running step" in text:
             print(f"REVIEW NOW {rid}: a reviewer finds the running step may be invalid: check it in the files at once (process/review/{rid}/findings.md)")
     open_findings()
@@ -293,9 +334,6 @@ def tick() -> int:
 def main(a: list) -> int:
     c = a[0] if a else ""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import lab
-    if c in ("tick", "owed", "due") and lab.mode() == "lab":     # lab mode: findings are checked one by one (lab.py check), no review cycle
-        return 0
     if c == "tick":
         return tick()
     if c == "due":

@@ -142,7 +142,7 @@ def gemini_enabled(role: str = "idea_author", second: bool = False) -> bool:
         cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
     except (OSError, ValueError):
         cfg = {}
-    if not isinstance(cfg, dict) or not cfg.get("enabled", True):      # on by default (user 12-19)
+    if not isinstance(cfg, dict) or cfg.get("on") is not True:         # off unless asked for (user 12-20, quota; kit.sh gcap)
         return False
     if second:
         r2 = cfg.get("round2", True)

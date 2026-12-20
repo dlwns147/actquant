@@ -7,16 +7,21 @@ checks; it decides nothing. Run from the project root.
                                  the project: fields kept, the old file saved in process/; lists what still runs. Then a fresh session.
   lab.py new "<question>" --goal "<charter sentence it serves>" --budget <GPU-h>   -> experiments/E-NNNN/log.md (prints the id)
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
-  lab.py run E-NNNN --gpus N --hours H [--note "<why>"] -- <cmd...>
+  lab.py run E-NNNN --gpus N --hours H [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted word = a shell line)
                                  starts the command detached with provenance (code snapshot + sha, git HEAD, command, GPUs, hours) in
                                  experiments/E-NNNN/runs/rK/, a jobs.jsonl line the wait follows, a keep.jsonl row until close; refused
                                  when the reserved GPU-h would pass the budget (`lab.py budget E-NNNN <GPU-h>` raises it, logged).
   lab.py result E-NNNN "<numbers against what>" [--run rK]   every scored outcome, failures too (results.jsonl + notebook)
+  lab.py review E-NNNN <step.md> [--medium]   Codex astra (low; medium for a large or irreversible step) reviews a plan, a start or
+                                 a decision before it is taken; the researcher answers each point with `lab.py answer E-NNNN vN "<..>"`.
+                                 The first GPU run of an investigation opened after LAB_REVIEW_SINCE waits until a review is answered
+                                 (user 12-20); nothing waits for agreement.
   lab.py check E-NNNN <finding.md>  an independent check (Codex astra, read-only): consistent / problem / unclear, with the level it reached
                                  (inspected / recomputed / rerun needed). It blocks nothing; the finding is reported with its level.
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row, keep rows released
   lab.py mode                    prints lab or pi
-  lab.py status                  open investigations: question, GPU-h used of budget, last entry age, runs, checks
+  lab.py status [--resume]       open investigations: question, GPU-h used of budget, last entry age, runs, checks (--resume: and the
+                                 last four notebook lines of each, for the session-start Resume)
 """
 from __future__ import annotations
 
@@ -25,6 +30,7 @@ import io
 import json
 import os
 import re
+import shlex
 import socket
 import subprocess
 import sys
@@ -33,6 +39,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+LAB_REVIEW_SINCE = 1797753600        # 2026-12-20 17:00 KST: investigations opened before it start without a review
 KIT = HERE.parent
 
 
@@ -186,6 +193,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
     d = exp(e)
     if not cmd:
         return die("lab.py run: give the command after --")
+    if gpus and unreviewed(d):
+        return die(unreviewed(d))
     if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:
         return die(f"{e}: {used(d):g} GPU-h reserved of {budget_of(d):g}; this run adds {gpus * hours:g}. Raise it with "
                    f"`lab.py budget {e} <GPU-h>` (one notebook line says why) or shorten the run")
@@ -194,7 +203,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
     to.mkdir(parents=True, exist_ok=True)
     rev = snapshot(d, to)
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    line = " ".join(cmd)
+    line = cmd[0] if len(cmd) == 1 else shlex.join(cmd)        # one word = a shell line; several = argv, kept word for word
     (to / "cmd.txt").write_text(line + "\n")
     logf = to / "log.txt"
     sh = f'echo "START $(date +%s)"; {line}; rc=$?; echo "EXIT $rc $(date +%s)"; exit $rc'
@@ -234,8 +243,15 @@ def check(e: str, finding: str) -> int:
     (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
     (p / "PROMPT.md").write_text((KIT / "prompts" / "lab_check.md").read_text().replace("@ROOT@", str(Path.cwd().resolve()))
                                  .replace("@EXP@", str((d).resolve())))
-    out = p / "check.md"
-    cmd = ["codex", "exec", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium", "--sandbox", "read-only",
+    q, out = codex(p, "check.md", "medium", f"lab-check-{e}-c{n}")
+    log(e, f"check c{n} started on {f.name} (Codex astra)")
+    print(f"check {e}/c{n} started: pid {q.pid}; answer in {out}")
+    return 0
+
+
+def codex(p: Path, name: str, effort: str, label: str):
+    out = p / name
+    cmd = ["codex", "exec", "-m", "gpt-6.3-astra", "-c", f"model_reasoning_effort={effort}", "--sandbox", "read-only",
            "--skip-git-repo-check", "-C", str(p.resolve()), "--output-last-message", str(out.resolve()),
            "Read PROMPT.md and follow it. For large files grep first and read only the matching lines."]
     if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
@@ -243,10 +259,46 @@ def check(e: str, finding: str) -> int:
     with (p / "codex.log").open("w") as lf:
         q = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True)
     with Path("process/calls_running.txt").open("a") as c:
-        c.write(f"{q.pid} lab-check-{e}-c{n} {out}\n")
-    log(e, f"check c{n} started on {f.name} (Codex astra)")
-    print(f"check {e}/c{n} started: pid {q.pid}; answer in {out}")
+        c.write(f"{q.pid} {label} {out}\n")
+    return q, out
+
+
+def review(e: str, step: str, effort: str) -> int:
+    d = exp(e)
+    f = Path(step)
+    if not f.is_file():
+        return die(f"{step}: no such file")
+    n = 1 + len(list((d / "reviews").glob("v*"))) if (d / "reviews").is_dir() else 1
+    p = d / "reviews" / f"v{n}"
+    p.mkdir(parents=True)
+    (p / "step.md").write_text(f.read_text(errors="replace"))
+    (p / "PROMPT.md").write_text((KIT / "prompts" / "lab_review.md").read_text().replace("@ROOT@", str(Path.cwd().resolve()))
+                                 .replace("@EXP@", str(d.resolve())))
+    q, out = codex(p, "review.md", effort, f"lab-review-{e}-v{n}")
+    log(e, f"review v{n} started on {f.name} (Codex astra {effort})")
+    print(f"review {e}/v{n} started: pid {q.pid}; answer in {out}; then `lab.py answer {e} v{n} \"<each point: taken / not, why>\"`")
     return 0
+
+
+def answer(e: str, v: str, text: str) -> int:
+    d = exp(e)
+    if not (d / "reviews" / v / "review.md").is_file():
+        return die(f"{e}/{v}: no review answer yet (reviews/{v}/review.md)")
+    (d / "reviews" / v / "answered.md").write_text(text.strip() + "\n")
+    log(e, f"review {v} answered: {text}")
+    return 0
+
+
+def unreviewed(d: Path) -> str:
+    """'' when the investigation may start a GPU run; else why not (user 12-20: a start is reviewed by Codex first)."""
+    t = (d / "log.md").read_text(errors="replace")
+    m = re.search(r"^- Opened: (\d{4}-\d\d-\d\d \d\d:\d\d)", t, re.M)
+    if not m or time.mktime(time.strptime(m.group(1), "%Y-%m-%d %H:%M")) < LAB_REVIEW_SINCE:
+        return ""
+    if any((v / "answered.md").is_file() for v in (d / "reviews").glob("v*")) if (d / "reviews").is_dir() else False:
+        return ""
+    return (f"{d.name}: its first GPU run waits for a Codex review of the plan, answered: write the plan (question, design, comparison, "
+            f"what each result changes, budget) to a file, `lab.py review {d.name} <file>`, then `lab.py answer {d.name} v1 \"...\"`")
 
 
 def close(e: str, text: str) -> int:
@@ -270,7 +322,7 @@ def verdict(c: Path) -> str:
     return f"{v.group(1)} ({lv.group(1).strip()})" if v else ("running" if not t else "no verdict line")
 
 
-def status() -> int:
+def status(resume: bool = False) -> int:
     closed = {o.get("exp") for o in jsonl(Path("knowledge/outcomes.jsonl"))}
     shown = 0
     for d in sorted(Path("experiments").glob("E-*")):
@@ -283,9 +335,14 @@ def status() -> int:
         live = [r for r, x in rs.items() if x.get("status") in (None, "running", "launched")
                 and not re.search(r"^EXIT -?\d+ \d+", Path(x.get("log", "")).read_text(errors="replace") if Path(x.get("log", "")).is_file() else "", re.M)]
         cs = [f"{c.name} {verdict(c)}" for c in sorted((d / "checks").glob("c*"))] if (d / "checks").is_dir() else []
+        cs += [f"{v.name} {'answered' if (v / 'answered.md').is_file() else 'to answer' if (v / 'review.md').is_file() else 'running'}"
+               for v in sorted((d / "reviews").glob("v*"))] if (d / "reviews").is_dir() else []
         print(f"{d.name}: {q.group(1)[:140] if q else '?'}\n  GPU-h {used(d):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
               f"runs {len(rs)} ({len(live)} open: {' '.join(live) or '-'}); results {len(jsonl(d / 'results.jsonl'))}; "
-              f"checks: {'; '.join(cs) or '-'}")
+              f"checks / reviews: {'; '.join(cs) or '-'}")
+        if resume:                                     # after a compaction: where the researcher stood, from the notebook itself
+            for ln in [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")][-4:]:
+                print(f"  {ln[:320]}")
         shown += 1
     if not shown:
         print("no open investigation: `lab.py new \"<question>\" --goal \"<charter sentence>\" --budget <GPU-h>`")
@@ -329,12 +386,19 @@ def main(a: list) -> int:
     if c == "result" and len(r) >= 2:
         rk = opt("--run", "")
         return result(r[0], " ".join(r[1:]), rk)
+    if c == "review" and r:
+        eff = "medium" if "--medium" in r else "low"
+        r = [x for x in r if x != "--medium"]
+        if len(r) == 2:
+            return review(r[0], r[1], eff)
+    if c == "answer" and len(r) >= 3:
+        return answer(r[0], r[1], " ".join(r[2:]))
     if c == "check" and len(r) == 2:
         return check(r[0], r[1])
     if c == "close" and len(r) >= 2:
         return close(r[0], " ".join(r[1:]))
     if c == "status":
-        return status()
+        return status("--resume" in r)
     if c == "mode":
         print(mode())
         return 0

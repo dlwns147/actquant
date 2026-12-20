@@ -32,6 +32,57 @@ sys.exit(1) if j.get("is_error") or not r else open(sys.argv[2], "w").write(r + 
 PY
 }
 
+# sfin <claude|agy> <stream> <receipt> <out>: a call streams its output to <stream> as it is made (user 12-20: a Carbon answer
+# cut at its time limit was lost whole, the quota spent). The last result event becomes <receipt>, as a json receipt was; a call
+# with no full answer leaves what it wrote as <out>.partial (first line says so; never read as an answer). The stream goes after a full answer.
+sfin() { python3 - "$@" <<'PY'
+import json, os, sys
+kind, st, rc, out = sys.argv[1:5]
+res, buf, last = None, "", ""
+try:
+    lines = open(st, encoding="utf-8", errors="replace").read().splitlines()
+except OSError:
+    lines = []
+for ln in lines:
+    try:
+        x = json.loads(ln)
+    except ValueError:
+        continue
+    if not isinstance(x, dict):
+        continue
+    if kind == "agy":
+        if x.get("event") == "result" and isinstance(x.get("result"), dict):
+            res = x["result"]
+        u = x.get("step_update") or {}
+        if u.get("step_type") == "agent_response" and u.get("text_delta"):
+            if u.get("step_index") != last:
+                buf, last = "", u.get("step_index")
+            buf += u["text_delta"]
+    else:
+        if x.get("type") == "result":
+            res = x
+        e = x.get("event") or {}
+        if x.get("type") == "stream_event" and e.get("type") == "message_start":
+            buf = ""
+        if x.get("type") == "stream_event" and (e.get("delta") or {}).get("type") == "text_delta":
+            buf += e["delta"].get("text", "")
+        if x.get("type") == "assistant":
+            t = "".join(c.get("text", "") for c in (x.get("message") or {}).get("content") or [] if isinstance(c, dict) and c.get("type") == "text")
+            if t.strip():
+                last, buf = t, ""
+if res is not None:
+    json.dump(res, open(rc, "w"))
+ans = (res or {}).get("response" if kind == "agy" else "result")
+ok = isinstance(ans, str) and ans.strip() and not (res or {}).get("is_error") and str((res or {}).get("status") or "SUCCESS").upper() in ("SUCCESS", "OK")
+if ok:
+    os.remove(st)
+else:
+    part = (buf or (last if kind != "agy" else "")).strip()
+    if part:
+        open(out + ".partial", "w", encoding="utf-8").write(f"PARTIAL: the call ended before its answer was finished ({st}).\n\n{part}\n")
+PY
+}
+
 # track <name> [out] [pid]: register a background process (default $!) for scripts/watch.py.
 # trackd <name> <out> [pid]: the same for a call the PI's next step does not wait on (PROCESS.md "The wait": deferred
 # calls wake nobody when they end; they come with the next wake, or wake on a stop marker / after defer_max_min).
@@ -168,7 +219,23 @@ cxend() { local rc=$1 fn=$2 why; shift 2
     why=$(grep -o '"turn.failed".*' "$3" | tail -1 | grep -o '"message":"[^"]*' | head -1 | cut -c12-)
     if [ -z "${CX_AGAIN:-}" ]; then mv "$3" "$3.failed1"; echo "Codex turn failed (${why:-no reason}): asked once more" >&2; CX_AGAIN=1 "$fn" "$@"; return; fi
     echo "Codex refused twice: ${why:-no reason}; record $3" > "$2.failed"; echo "Codex call failed twice (${why:-no reason}): $2.failed" >&2; return 1; fi
-  [ "$rc" = 0 ] && cxok "$2"; }
+  [ -s "$2" ] || cxpart "$3" "$2"; [ "$rc" = 0 ] && cxok "$2"; }
+# cxpart <jsonl> <out>: a Codex call cut before its final message: the messages it did write (its --json stream) go to <out>.partial
+cxpart() { python3 - "$1" "$2" <<'PY' 2>/dev/null || true
+import json, sys
+t = []
+for ln in open(sys.argv[1], encoding="utf-8", errors="replace"):
+    try:
+        x = json.loads(ln)
+    except ValueError:
+        continue
+    i = x.get("item") or {} if isinstance(x, dict) else {}
+    if x.get("type") == "item.completed" and i.get("type") == "agent_message" and (i.get("text") or "").strip():
+        t.append(i["text"].strip())
+if t:
+    open(sys.argv[2] + ".partial", "w", encoding="utf-8").write(f"PARTIAL: the call ended before its final message ({sys.argv[1]}).\n\n" + "\n\n".join(t) + "\n")
+PY
+}
 cxok() { if [ -s "$1.prev" ] && [ "$(wc -c < "$1" 2>/dev/null || echo 0)" -lt $(( $(wc -c < "$1.prev") / 4 )) ]; then
   echo "Codex answer $1 is $(wc -c < "$1" 2>/dev/null || echo 0) B, under a quarter of the $(wc -c < "$1.prev") B it replaced (kept as $1.prev): the call likely wrote the file itself and its final message is a summary; the full text is in the call's .jsonl" >&2; return 1; fi
   rm -f "$1.prev"; cxok1 "$1"; }
@@ -215,7 +282,9 @@ _tidy() { local name=$1 rec=$2 flag=$3 T; T=$PWD/process/tidy/$1;   # one folder
   cp "$rec" "$T/$name.md" && cp "prompts/tidy_$name.md" "$T/PROMPT.md" || return 1
   ( if CL_MODEL=sonnet cl "$T" "$T/$name.new.md" "$T/call.json" > "$T/call.err" 2>&1; then   # cl cds into $T: paths absolute
       if python3 scripts/directives.py "$flag" "$rec" "$T/$name.new.md" > "$T/check.txt" 2>&1; then
-        cp "$T/$name.new.md" "$rec"; rm -f "$T/$name.failed"; else echo "$sha" > "$T/$name.failed"; fi
+        if [ "$(sha256sum "$rec" | cut -c1-16)" = "$sha" ]; then cp "$T/$name.new.md" "$rec"; rm -f "$T/$name.failed"
+        else echo "$rec changed while the tidy ran: unchanged, tidied again next time" > "$T/check.txt"; fi
+      else echo "$sha" > "$T/$name.failed"; fi
     else echo "call failed (see process/tidy/$name/call.err, call.json): $rec unchanged" > "$T/check.txt"; fi ) > /dev/null 2>&1 &
   track "${name:0:1}tidy" "$T/check.txt"; echo "${name:0:1}tidy started (pid $!): process/tidy/$name/check.txt when done"; }
 dtidy() { _tidy directives process/directives.md --check; }
@@ -226,7 +295,7 @@ clsr() { CL_MODEL=sonnet clr "$@"; }
 # cxs: a light Codex call with live search (gpt-6.2-sol, low) for literature and frontier readers (user 12-12)
 cxs() { pk_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
 cxl() { pk_check "$1" || return 1; cxprev "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
-RO="--setting-sources user --max-budget-usd 5 --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format json"
+RO="--setting-sources user --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format stream-json --verbose --include-partial-messages"
 # cstamp <receipt> <start>: add the call's own times, model and folder to a Claude receipt (12-18: receipts had no time,
 # so cost.py windowed them by file mtime, which a copy or mass touch resets; $37-$120 a day were counted as untimed).
 cstamp() { python3 - "$1" "$2" "${CL_MODEL:-opus}" "$(basename "$(dirname "$1")")" <<'PY' 2>/dev/null || true
@@ -242,25 +311,25 @@ if isinstance(j, dict):
 PY
 }
 # Gemini slot via Antigravity CLI (`agy`, since `@google/gemini-cli` consumer OAuth ended 2026-06-18).
-# On by default, without a daily cap (user 12-19: its own quota is the limit; a refused call is skipped). Optional in kit.json: {"gemini":
-# {"enabled": false, "models": {"idea_author": "gemini-4-carbon-medium", "idea_select": "gemini-4-neon-medium"}, "model": "<every role>", "daily_cap": N,
-# "global_daily_cap": N, "round2": false, "roles": ["idea_author", "idea_select", "scout"]}}. Defaults: idea authors carbon-medium (the top tier like
-# the other authors), every other role (selector, scout) neon-medium (user 12-20).
-# Returns exit 7 when disabled, capped, skipped on round2 or binary missing so callers fall back to Claude/Codex.
+# Off unless kit.json says {"gemini": {"on": true}} (user 12-20: its weekly quota ran out in a day and a half; the old "enabled" key is ignored,
+# so an earlier opt-in does not turn it back on). Only Neon (gemini-4-neon-low / -medium) ever runs: every role, any model in kit.json
+# becomes gemini-4-neon-medium (user 12-20: no Carbon call of an idea author ever returned an answer). Optional in kit.json: {"gemini":
+# {"on": true, "model": "<neon id>", "models": {"<role>": "<neon id>"}, "daily_cap": N, "global_daily_cap": N, "round2": false,
+# "roles": ["idea_author", "idea_select", "scout"]}}.
+# Returns exit 7 when off, capped, skipped on round2 or binary missing so callers fall back to Claude/Codex.
 gcap() { python3 - "${1:-idea_author}" "${2:-check}" "${3:-1}" "${4:-round1}" <<'PY'
 import datetime as dt, fcntl, json, os, re, sys
 role, mode, rnd = sys.argv[1], sys.argv[2], sys.argv[4]
 try:
     need = max(1, int(sys.argv[3]))
     cfg = (json.loads(open("kit.json", encoding="utf-8").read()) if os.path.isfile("kit.json") else {}).get("gemini") or {}
-    if not isinstance(cfg, dict) or not cfg.get("enabled", True):      # on by default (user 12-19)
+    if not isinstance(cfg, dict) or cfg.get("on") is not True:         # off unless asked for (user 12-20, quota)
         sys.exit(7)
     roles = cfg.get("roles")
     if roles is not None and role not in roles:                         # e.g. ["idea_author", "idea_select"]: no Gemini scout (261220-0502)
         sys.exit(7)
     cap, gcap_all = int(cfg.get("daily_cap", 10**6)), int(cfg.get("global_daily_cap", 10**6))
-    # an author is the top tier like the other two authors (astra, Opus); every other role the mid tier (user 12-20)
-    dflt = "gemini-4-carbon-medium" if role == "idea_author" else "gemini-4-neon-medium"
+    dflt = "gemini-4-neon-medium"                                       # Neon for every role (user 12-20)
     model = str((cfg.get("models") or {}).get(role) or cfg.get("model") or dflt)
     if rnd == "round2":
         r2 = cfg.get("round2", True)
@@ -268,8 +337,7 @@ try:
             sys.exit(7)
         if isinstance(r2, str):
             model = r2.strip()
-    model = model if model.startswith("gemini-") else dflt
-    model = re.sub(r"-x?high$", "-medium", model)                       # the effort is the end of the model id; medium at most
+    model = model if re.fullmatch(r"gemini-4-neon-(low|medium)", model) else dflt   # Neon only, medium at most, whatever kit.json says
 except (OSError, ValueError, TypeError):
     sys.exit(7)
 p = os.path.join(os.environ.get("KIT_GEMINI_USAGE_DIR") or os.path.expanduser("~/.cache/rloop"), f"gemini_usage_{dt.date.today().strftime('%Y%m%d')}.json")
@@ -328,15 +396,15 @@ gm() { framing_check "$1" || return 1; local role=${4:-idea_author} rnd=${5:-rou
   local prompt="Read PROMPT.md and follow it. Read each file once; read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}."
   local T=600; case "$role" in idea_author|review) T=1500;; esac     # an author or reviewer that reads the records ran out at 9m30s (261220-0628): the quota was spent, no answer
   GEMINI="$GEMINI" CL_ROOT="${CL_ROOT:-}" timeout $T $LOW bash -c 'source "$0"; d=$1; shift; agyro "$d" "$@"' "$KITSH" "$1" -p "$prompt" ${CL_ROOT:+--add-dir "$CL_ROOT"} \
-    --model "$m" --sandbox --disable-slash-commands --print-timeout $((T - 30))s --output-format json < /dev/null > "$3"; r=$?
-  CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gresult "$3" "$2"; }
+    --model "$m" --sandbox --disable-slash-commands --print-timeout $((T - 30))s --output-format stream-json < /dev/null > "$3.stream"; r=$?
+  sfin agy "$3.stream" "$3" "$2"; CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gresult "$3" "$2"; }
 cl() { framing_check "$1" || return 1; local s CL_ROOT=${CL_ROOT:-}; s=$(date -u +%FT%T); [ -z "$CL_ROOT" ] && [ -s "$1/root.txt" ] && grep -qs "Records beyond this folder" "$1/PROMPT.md" && CL_ROOT=$(cat "$1/root.txt"); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}." \
   ${CL_ROOT:+--add-dir "$CL_ROOT"} \
-  --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
+  --model "${CL_MODEL:-opus}" --effort medium --max-budget-usd "${CL_BUDGET:-5}" $RO < /dev/null > "$3.stream"); local r=$?; sfin claude "$3.stream" "$3" "$2"; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 # resume a finished read-only call with a new message (stage 2 of a scout): same folder, cache reused
 clr() { pk_check "$1" "${5:-stage2/PROMPT.md}" || return 1; local s; s=$(date -u +%FT%T); sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
   FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." ${CL_ROOT:+--add-dir "$CL_ROOT"} --resume "$sid" --model "${CL_MODEL:-opus}" --effort medium \
-  $RO < /dev/null > "$3"); local r=$?; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
+  --max-budget-usd "${CL_BUDGET:-5}" $RO < /dev/null > "$3.stream"); local r=$?; sfin claude "$3.stream" "$3" "$2"; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 cxr() { pk_check "$1" "${5:-stage2/PROMPT.md}" || return 1; cxprev "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.3-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
@@ -381,16 +449,23 @@ gap_go() { track "gap/$(basename "$1")" "$1/gap.done" "$(KIT_NO_HOOK=1 spawn "$1
 # idea_advance <id> <reading.md>: the novelty check of the winner that Result reading names, by the model that did not write it.
 # review_run <id>: the three blind reviewers of process/review/<id>/ (scripts/review.py starts it; PROCESS.md "Research review"), then the
 # merge. Codex astra medium (cx), Claude Opus medium (cl, reads the project root), Gemini Neon medium (gm, role review) when it has a seat.
-review_run() { local D=process/review/$1 m ran=" " k; [ -d "$D" ] || return 1; export CL_ROOT=$PWD
+# lab mode (kit.json): the claude seat is Fable (CL_MODEL, budget 10 USD); every seat ends by 20 min (a hung seat never blocks the next round)
+review_run() { local D=process/review/$1 m ran=" " k g pg wd; [ -d "$D" ] || return 1; export CL_ROOT=$PWD
+  grep -qs '"mode": *"lab"' kit.json && export CL_MODEL=fable CL_BUDGET=10
   for k in 1 2; do                                     # a seat folder made after the start (the user adds one) runs in a second pass
+    pg=(); set -m                                      # each seat its own process group: the watchdog ends exactly those
     for m in codex claude gemini; do
       [ -d "$D/$m" ] && [ ! -s "$D/$m/answer.md" ] && [[ "$ran" != *" $m "* ]] || continue; ran="$ran$m "
       case $m in
         codex) { cx "$PWD/$D/codex" "$PWD/$D/codex/answer.md" "$PWD/$D/codex/answer.jsonl" || echo "codex failed" >> "$D/run.log"; } & ;;
         claude) { cl "$PWD/$D/claude" "$PWD/$D/claude/answer.md" "$PWD/$D/claude/answer.json" || echo "claude failed" >> "$D/run.log"; } & ;;
         gemini) { gm "$PWD/$D/gemini" "$PWD/$D/gemini/answer.md" "$PWD/$D/gemini/answer.json" review || echo "gemini failed or capped" >> "$D/run.log"; } & ;;
-      esac
-    done; wait
+      esac; pg+=($!)
+    done; set +m
+    [ ${#pg[@]} -gt 0 ] || continue
+    ( trap 'kill $s 2>/dev/null; exit 0' TERM; sleep "${REVIEW_SEAT_S:-1200}" & s=$!; wait $s
+      for g in "${pg[@]}"; do kill -- -"$g" 2>/dev/null && echo "seat group $g ended at the time limit" >> "$D/run.log"; done ) > /dev/null 2>&1 & wd=$!
+    wait "${pg[@]}"; kill "$wd" 2>/dev/null
   done
   python3 "$_KD/review.py" merge "$1"; }
 # novelty <reading.md> "<arm>": a gain over the existing methods (the reading's `gains`) is checked against related work before anything calls it
@@ -410,6 +485,7 @@ idea_appeal() { local d=process/ideas/$1 A=$PWD/process/ideas/$1 w x; w=$(python
   x=json; [ "$w" = sol ] && x=jsonl                                # the appeal goes to the model that selected
   [ -s "$2" ] && [ -s "$d/select.$x" ] || { echo "idea_appeal <id> <facts.md>, after a selection" >&2; return 1; }
   [ ! -e "$d/appeal.md" ] || { echo "one appeal per selection" >&2; return 1; }
+  [ "$w" != gemini ] || gcap idea_select check >/dev/null 2>&1 || { echo "the selection was Gemini's and Gemini is off now: no appeal" >&2; return 1; }
   ! grep -lsq "^Basis: selection $d\$" experiments/*/calls/exec_p*.PROMPT.md || { echo "its trial has a brief already" >&2; return 1; }
   cp "$2" "$d/appeal.md"; mkdir -p "$d/pk_select/appeal"; cp "$2" "$d/pk_select/appeal/facts.md"; cp prompts/idea_appeal.md "$d/pk_select/appeal/PROMPT.md"
   cp "$d/select.md" "$d/select_before_appeal.md"; mv "$d/select.$x" "$d/select_before_appeal.$x"; rm -f "$d/trial.md"

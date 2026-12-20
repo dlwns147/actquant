@@ -270,7 +270,7 @@ state).
     is not stalled while one of them runs; three or more quiet runs of one experiment wake as one line);
   - a lane of ours stays idle (10 min), or an executor releases lanes while it still runs (`release` line);
   - the wait time ends ("wait ended, no event": the GPU checker and a re-arm, no text);
-  - the hourly script check inside the wait (`hourly.py --new`, the only scheduled check: the kit update, the site cleanup, GPU probe,
+  - the hourly script check (cron: scripts/wake.py -> `hourly.py --maint`, the only scheduled check, whether a wait runs or not: the kit update, the site cleanup, commit / push of the records, GPU probe,
     overdue results, follow-ups, blocked calls, plans due, tidy, owed reviews, kit to-do, inbox, storage) finds a line not shown in the last 12 h.
   An executor that ended `status: launched` while its runs are open wakes nobody: its runs do, and its line comes with the
   next wake. No Monitor or loop of your own that reports progress; one of your own only for an event watch.py cannot see,
@@ -335,7 +335,7 @@ state).
    names the next event and what follows it.
 
 ### Regular check (no fixed time: the hourly script check's lines; user 12-20)
-There is no scheduled PI check. The wait runs `hourly.py --new` every hour ("The wait") and wakes you only on a line that needs an act; act
+There is no scheduled PI check. Cron runs `hourly.py --maint` every hour (scripts/wake.py) and the wait wakes you only on a line of it that needs an act; act
 on each line by the rules below, in this order, with the maintenance commands (history.py, commit / push) batched in one call. The full
 block, `python3 scripts/hourly.py` (every fact: `watch.py --lanes` with CHECKERS, results and follow-ups; slots; issues; spend; storage; the
 last dtidy; RESEARCH.md Now and Queue), runs only when the user asks for the state, in a wake.py recovery turn, or after `CHECK PART FAILED`;
@@ -727,7 +727,7 @@ Theses say what every adopted claim must move; user directions change them and t
 ### Step 1: Gap search
 What a gap, a hypothesis and a solution are is defined once, in **prompts/gap.md**; read it before you say whether something is one.
 - `gap "<topic>" "<the user's words, verbatim>"` (kit.sh; or `"<plan id> S<k>"` for a plan's scout step) runs by itself in the background and wakes you once, at its end:
-  two blind readers map what works best now on the topic -> the scouts in two stages with the kit's prompts (Gemini too) -> both value gates on every candidate ->
+  two blind readers map what works best now on the topic -> the scouts in two stages with the kit's prompts (Gemini too when on) -> both value gates on every candidate ->
   one repair by the author -> both gates again -> `scouts/<id>/result.md`. No pre-gate attack. You write the topic and the words; no prompt, criterion, list of ideas or ranking of yours.
   A failed call -> `gap_go scouts/<id>`.
 - result.md keeps three answers apart per candidate: is the question open, does the hypothesis or solution hold, what follows (the table of "Apply the gate verdicts", applied by
@@ -806,7 +806,7 @@ final score decides. **The PI picks nothing here.**
   | Step | Who (blind to the PI) | Result |
   |---|---|---|
   | evidence: goal, strongest existing method, deficit, 12 raw cases, failed attempts, papers | Sonnet; sol medium checks every number | `evidence.md` |
-  | two causes, then two remedies, **each author on its own angle** (`angle.md`, from prompts/idea_angles.md) | astra, Opus and Gemini (Carbon medium, the top tier like the other two; one `agy` call a round, no daily cap). Three angles: the same decision, taken better; another design; from outside the field. They move one author on with every cycle of the project and every fourth cycle has none; `idea.py` sets it (`angles.json`), the PI does not. Each alone, reading the records itself. Gemini out of quota, not logged in or off (`"gemini": {"enabled": false}` in kit.json) -> Opus's second remedy takes its angle when that is known at the start, else the cycle goes on with two authors | `codex.md`, `claude.md`, `gemini.md` |
+  | two causes, then two remedies, **each author on its own angle** (`angle.md`, from prompts/idea_angles.md) | astra, Opus and, only when kit.json turns it on, Gemini (Neon medium; one `agy` call a round). Three angles: the same decision, taken better; another design; from outside the field. They move one author on with every cycle of the project and every fourth cycle has none; `idea.py` sets it (`angles.json`), the PI does not. Each alone, reading the records itself. Gemini off (the default since 12-20: weekly quota; on only by `"gemini": {"on": true}` in kit.json), out of quota or not logged in -> Opus's second remedy takes its angle when that is known at the start, else the cycle goes on with two authors | `codex.md`, `claude.md`, `gemini.md` |
   | selection: excludes only `unchanged`, `repeat`, `infeasible`, or by a number on record cited as file:line (`below_incumbent`: its own forecast at or below the strongest method or a sham on the same measure; `under_ceiling`: a measured upper bound under the margin; `unresolvable`: a measured spread the largest affordable run cannot resolve); no arm is owed to an author; chooses up to the number of authors, the rest in `left_out` with the arithmetic; none left -> no trial; writes the trial | the selectors take turns by the cycle's turn: sol medium, Sonnet medium (Gemini out for now, user 12-20; one not reachable -> the next; `selector.json`); authors unnamed | `select.md`, `trial.md` |
 - **`Needs the user:`** in an author's answer (a sound idea outside the charter's scope): the PI passes it to the user as written, with the goal's next report, and goes on; the charter changes only on the user's word.
 - **The trial**: `python3 scripts/idea.py brief <id> experiments/<E>/calls/exec_pN.PROMPT.md <operations.md>` puts the fixed text, your operations (code to start from, paths, GPUs, site notes) and the
@@ -940,7 +940,7 @@ source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.
 - `candidates.py` writes `$B/counts.json` (candidates per seat and added, outside the blind packet); no acceptance
   quota applies.
 
-- **Gemini, third scout** (user 12-19; not on a co-proposal batch; Neon medium, user 12-20): one call beside the two, with both sources, for mechanisms from outside the field (prompts/scout_onecall.md); one or
+- **Gemini, third scout** (user 12-19; not on a co-proposal batch; Neon medium; only when kit.json turns Gemini on, off by default since 12-20): one call beside the two, with both sources, for mechanisms from outside the field (prompts/scout_onecall.md); one or
   two gaps. It is optional: off, out of quota or failed, the batch goes on without it. It only proposes: Claude's seat attacks its candidate, a fresh `cls` (as for a PI candidate) answers and repairs it, and both gates judge it
   like any other. Its `Needs the user:` paragraph is passed on as in the idea cycle.
 
@@ -1686,8 +1686,8 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
 
 ## Keeping up with the kit
 The template publishes; the hourly script check brings this project up to date by script (`scripts/kit_sync.py --auto`).
-- It runs about twice a day, or at the next hourly script check when a new UPGRADING.md row is marked `URGENT`; the user asks for an
-  update -> `python3 scripts/kit_sync.py` at once.
+- It runs every hour (at once when a new UPGRADING.md row is marked `URGENT`); the user asks for an update -> `python3 scripts/kit_sync.py` at once. CLAUDE.md lines
+  it changed come once in your next wake (`KIT RULES`): they hold from then on.
 - It replaces the kit files this project never changed, merges the ones it did, rebuilds CLAUDE.md with the `project:`
   fields kept, sets `Kit:`, and prints what is new. You copy nothing by hand and do not read UPGRADING.md.
 - What needs you (a conflict, a row that asks for more than files) is in process/kit_todo.md, shown at every regular
@@ -1705,7 +1705,8 @@ locally. The template session answers with `fixed`; adopt it, then `python scrip
 
 ## Research review (the project's own)
 Three reviewers read this project's raw records blind and review the research itself (`prompts/review.md`, user 12-20): Codex astra medium,
-Claude Opus medium and Gemini Neon medium (Gemini sits out while its weekly quota left is under 20 %, kept for the idea authors; then two, and the review says so).
+Claude Opus medium and Gemini Neon medium when kit.json turns Gemini on (off by default since 12-20; it also sits out while its weekly quota left is
+under 20 %); with two, the review says so and splits every item between them.
 Each answers items 1 (the research: where the chain stands, whether the work in progress can win and be resolved, results nobody follows, one
 new idea with its smallest test) and 6 (validity, the user's requests), plus one rotating item (process / models and roles / operation and usage).
 - `scripts/review.py tick` (run by the hourly script check) starts it: at once when the kit first brings it, then every 6 hours (user 12-20; no

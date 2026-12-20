@@ -1,6 +1,6 @@
 # Research review of this project (one of three blind reviewers)
 
-Read-only review of a live research project; its root folder is in `root.txt`. Two other reviewers (other models) do the same separately; nobody here
+Read-only review of a live research project; its root folder is in `root.txt`. One or two other reviewers (other models; `event.md` names them) do the same separately; nobody here
 sees the others' answers until all are in. Run no project code, write nothing, never print secrets. Grep or read parts (about 60k tokens).
 
 **Order matters.** First reconstruct the research question yourself from the user's own words (`process/goal_sources.md`, CHARTER.md) and the
@@ -8,7 +8,7 @@ measurements on file (experiments/*/results/probes, report.md, process/readings/
 [Claude] plan, codex.md, referee.md, plan.md = agreed), decisions.jsonl, process/ideas/, process/derivations/, scouts/, experiments/*/calls/*.PROMPT.md,
 RESEARCH.md and the git log. The kit's rules: PROCESS.md (grep by ###), prompts/. `event.md` says why this review runs now and what changed since
 the last one (`last.md`, when present: the findings already given; do not repeat one unless it is still open and new evidence bears on it).
-Who does what here: PI and executors = Claude; plans = both blind, Codex referee; ideas = Opus, astra, Gemini; gates, readings, derivations,
+Who does what here: PI and executors = Claude; plans = both blind, Codex referee; ideas = Opus, astra (and Gemini when it is on); gates, readings, derivations,
 audits, launch checks = mostly Codex.
 
 The question is not mainly whether jobs ran without trouble. It is whether the research and the process do what they are FOR. Every claim with

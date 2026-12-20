@@ -3,6 +3,7 @@
 12-20): the wait runs `--new` every hour and wakes the PI only on a line that needs an act; the full block is for when the PI or the user wants it.
 
   python3 scripts/hourly.py --new  only what needs an act and was not shown in the last 12 h: watch.py runs it every hour and wakes the PI on it
+  python3 scripts/hourly.py --maint  the same where no wait runs it (scripts/wake.py from cron), plus commit / push and tidy; wakes nobody
   python3 scripts/hourly.py        every fact in one block (on demand: the user asks for the state, or a wake.py recovery turn)
 
 Runs the existing collectors, each with a timeout, and prints one labelled section per part, so the PI reads the
@@ -197,7 +198,7 @@ def unseen(lines: list, most: int = 999) -> list:
     return news
 
 
-def new_only() -> int:
+def new_only(maint: bool = False) -> int:
     """Every hour from the wait (the only scheduled check, user 12-20): the kit update, the site's cleanup and the collectors a wait does not
     read by itself; prints the lines that need an act and were not shown in the last 12 h (process/check_seen.json; an outstanding one comes
     back after 12 h). A number that only grows (hours overdue) does not make a line new. Each part has its own timeout; one that fails says so."""
@@ -210,7 +211,8 @@ def new_only() -> int:
         except (OSError, subprocess.TimeoutExpired) as e:
             lines.append(f"CHECK PART FAILED: {name} ({type(e).__name__}): run python3 scripts/hourly.py")
             return ""
-    part("kit update", [py, str(HERE / "kit_sync.py"), "--auto"], 120)
+    if not maint:                                                    # --maint: scripts/wake.py ran kit_sync just before
+        part("kit update", [py, str(HERE / "kit_sync.py"), "--auto"], 120)
     todo = Path("process/kit_todo.md")
     t = todo.read_text(errors="replace").strip() if todo.exists() else ""
     if t:
@@ -233,14 +235,68 @@ def new_only() -> int:
         pass
     sys.path.insert(0, str(HERE))
     import lab
-    out = "" if lab.mode() == "lab" else part("research review", ["bash", "-c", f"'{py}' '{HERE / 'review.py'}' tick; '{py}' '{HERE / 'review.py'}' owed"], 60)
+    out = part("research review", [py, str(HERE / "review.py"), "tick"], 240) + part("reviews owed", [py, str(HERE / "review.py"), "owed"], 30)
     now_ = [ln for ln in out.splitlines() if ln.startswith("REVIEW NOW")]
     lines = now_ + lines + [ln for ln in out.splitlines() if ln.startswith("REVIEW ") and not ln.startswith("REVIEW NOW")]
     out = part("inbox", [py, str(HERE / "issue.py"), "list"], 60) if not __import__("os").environ.get("KIT_NO_INBOX") else ""
     lines += [f"INBOX {ln}" for ln in out.splitlines() if ln.strip()]
     lines += [ln for ln in consult().splitlines() if ln.startswith("PI ALONE")]
+    if maint:
+        return maintain(lines)
     news = unseen(lines, 12)
     print("\n".join(news[:12]) + (f"\n... {len(news) - 12} more: python3 scripts/hourly.py" if len(news) > 12 else ""), end="")
+    return 0
+
+
+def maintain(lines: list) -> int:
+    """`--maint`: the hourly check, run by scripts/wake.py from cron for every registered project, watched or not (its only owner; user 12-20:
+    lab researchers never ran watch.py, so the check inside the wait never ran: no kit from 16:05, records uncommitted). Wakes nobody.
+    Besides new_only's parts: the records are committed and pushed (not while git is busy or the researcher has staged changes), a
+    `TIDY: ... dtidy` / `mtidy` line starts that tidy (at most once in 6 h each), and what needs an act goes to process/check_news.txt,
+    which the next wait (watch.py) and the Resume show."""
+    out = []
+    g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=100)
+    own = ["process/maint.lock", "process/maint_stamp", "process/check_news.txt"]
+    try:
+        if g("rev-parse", "--git-dir").returncode == 0:
+            gd = g("rev-parse", "--git-dir").stdout.strip()
+            if any(Path(gd, x).exists() for x in ("index.lock", "MERGE_HEAD", "rebase-merge", "rebase-apply", "CHERRY_PICK_HEAD")):
+                out.append("records not committed this hour: git is busy (lock, merge or rebase)")
+            elif g("diff", "--cached", "--quiet").returncode:
+                out.append("records not committed this hour: changes are staged (the researcher's own commit in progress)")
+            else:
+                g("add", "-A", ".")
+                for f in own:
+                    g("reset", "-q", "--", f)
+                if g("diff", "--cached", "--quiet").returncode:
+                    c = g("commit", "-qm", f"records {time.strftime('%Y-%m-%d %H:%M')} (hourly)")
+                    out.append("records committed" if c.returncode == 0 else f"COMMIT FAILED: {(c.stderr or c.stdout).strip()[:200]}")
+            if g("rev-list", "--count", "@{u}..HEAD").stdout.strip() not in ("", "0"):
+                p = g("push", "-q")
+                out.append("pushed" if p.returncode == 0 else f"PUSH FAILED: {(p.stderr or p.stdout).strip()[:200]}")
+    except (OSError, subprocess.TimeoutExpired) as e:
+        out.append(f"GIT FAILED ({type(e).__name__})")
+    for name, rec in (("dtidy", "directives"), ("mtidy", "memory")):
+        st = Path(f"process/tidy/{rec}/started")
+        if any(ln.startswith("TIDY:") and ln.rstrip().endswith(name) for ln in lines) and \
+                (not st.exists() or time.time() - st.stat().st_mtime > 6 * 3600):          # _tidy also skips an input whose tidy failed
+            st.parent.mkdir(parents=True, exist_ok=True)
+            st.touch()
+            subprocess.Popen(["bash", "-c", f"source scripts/kit.sh; {name}"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, start_new_session=True)
+            out.append(f"{name} started")
+    if not __import__("os").environ.get("KIT_NO_INBOX"):     # the template analysts' points, shown at once (also checked by the next review)
+        try:
+            r = subprocess.run([sys.executable, str(HERE / "issue.py"), "inputs"], capture_output=True, text=True, timeout=120)
+            for i in (json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else []):
+                if isinstance(i, dict) and i.get("id"):
+                    lines.append(f"REVIEW INPUT {i['id']}: {str(i.get('title', ''))[:150]} (python3 scripts/issue.py show {i['id']}; advisory, the next review checks it)")
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            out.append("review inputs not read (inbox unreachable)")
+    act = [ln for ln in lines if not (ln.startswith("TIDY:") and ln.rstrip().endswith(("dtidy", "mtidy")))]
+    Path("process").mkdir(exist_ok=True)
+    Path("process/check_news.txt").write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))
+    print("\n".join(act + out))
     return 0
 
 
@@ -248,6 +304,8 @@ def main() -> int:
     if not Path("CHARTER.md").exists():
         print("hourly.py: run it from the project root (no CHARTER.md here)")
         return 1
+    if "--maint" in sys.argv[1:]:
+        return new_only(maint=True)
     if "--new" in sys.argv[1:]:
         return new_only()
     py = sys.executable

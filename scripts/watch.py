@@ -513,7 +513,9 @@ def snapshot(cfg) -> dict:
                     if kind == "end" and any(owned(ln.split()[1] if len(ln.split()) > 1 else "", busy[e])
                                              for e in set(re.findall(r"E-\d+", ln)) & set(busy)):
                         continue
-                    c[f"{kind}:{ln}"] = ln
+                    # an `end <id>` line is keyed by its id: its age or wording changes between probes, and a new key woke every
+                    # poll (261220-1632-actquant-0118: ~100 old remote step ends re-reported on every wake)
+                    c[f"{kind}:{' '.join(ln.split()[:2])}" if kind == "end" else f"{kind}:{ln}"] = ln
         except (OSError, subprocess.TimeoutExpired):
             pass
     return c
@@ -1229,8 +1231,9 @@ def _quiet_key(k: str, m: str):
 def away_quiet(k: str, m: str) -> bool:
     """An away: condition (another machine's run, Slurm unreachable) that a wake already printed with the same message
     less than 2 h ago: it does not wake again at arming (12-18: 41 away wakes a day in one project); a changed message
-    or 2 h later it does. It still rides along when something else wakes. The same for a site probe's `end <run>` line,
-    which the probe repeats until the end line is written (261219-0046: 77 lines woke every new wait at once)."""
+    or 2 h later it does. It still rides along when something else wakes. A site probe's `end <id>` line, which the probe repeats
+    until an end line is written (261219-0046: 77 lines woke every new wait at once), is told once by its id and never again,
+    nor rides along (261220-1632: remote steps no record closes came back with every wake)."""
     k, m = _quiet_key(k, m)
     if not k:
         return False
@@ -1238,6 +1241,8 @@ def away_quiet(k: str, m: str) -> bool:
         m0, t0 = json.load(open(AWAY_SEEN)).get(k, ["", 0])
     except (OSError, ValueError):
         return False
+    if k.startswith("end:end ") and t0:               # a probe's end line is told once: the probe repeats it for steps no record
+        return True                                    # can close (261220-1632-actquant-0118: ~100 every wake, new ends buried)
     return m0 == m and time.time() - t0 < 7200
 
 
@@ -1246,10 +1251,10 @@ def mark_away(items) -> None:
         d = json.load(open(AWAY_SEEN)) if os.path.exists(AWAY_SEEN) else {}
     except (OSError, ValueError):
         d = {}
-    d = {k: v for k, v in d.items() if time.time() - v[1] < 86400}
+    d = {k: v for k, v in d.items() if time.time() - v[1] < (14 * 86400 if k.startswith("end:end ") else 86400)}
     for k, m in items:
         k, m = _quiet_key(k, m)
-        if k and not (d.get(k, [""])[0] == m and time.time() - d[k][1] < 7200):
+        if k and not (d.get(k, [""])[0] == m and (k.startswith("end:end ") or time.time() - d[k][1] < 7200)):
             d[k] = [m, time.time()]
     try:
         with open(AWAY_SEEN, "w") as fh:
@@ -1534,22 +1539,21 @@ CHECK_SEEN = Path("process/check_seen.json")
 
 
 def hourly_news(every_min: float) -> list:
-    """The only scheduled check (user 12-20: no fixed PI check): once an hour the wait itself runs `hourly.py --new` and wakes only
-    on a line it has not shown before. The first use sets the clock."""
-    if not CHECK_SEEN.parent.is_dir() or not os.path.exists("CHARTER.md"):
-        return []
+    """The hourly check runs from cron (scripts/wake.py -> hourly.py --maint, its only owner since 12-20: lab researchers never ran this
+    wait); the wait only delivers what it wrote to process/check_news.txt and wakes on a line not shown in the last 12 h."""
+    f, mark = Path("process/check_news.txt"), Path("process/check_news.read")
     try:
-        if not CHECK_SEEN.exists():
-            CHECK_SEEN.write_text("{}\n")
+        if not f.exists() or (mark.exists() and mark.stat().st_mtime >= f.stat().st_mtime):
             return []
-        if time.time() - CHECK_SEEN.stat().st_mtime < every_min * 60:
-            return []
-        os.utime(CHECK_SEEN)
-        r = subprocess.run([sys.executable, str(Path(__file__).with_name("hourly.py")), "--new"], capture_output=True, text=True, timeout=420)
-        out = r.stdout if r.returncode == 0 else f"the hourly script check failed: {(r.stderr.strip().splitlines() or ['no output'])[-1][:200]}"
-    except (OSError, subprocess.TimeoutExpired) as e:
-        return [("check:failed", f"the hourly script check did not run ({type(e).__name__})")]
-    return [("check:" + ln, ln) for ln in out.splitlines() if ln.strip()]
+        lines = f.read_text(errors="replace").splitlines()[1:]
+        mark.touch()
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import hourly
+        quiet = re.compile(r"^(records committed|pushed|[dm]tidy started)$")
+        news = hourly.unseen([ln for ln in lines if ln.strip() and not quiet.match(ln)], 12)
+    except (OSError, ImportError) as e:
+        return [("check:failed", f"the hourly check's news could not be read ({type(e).__name__})")]
+    return [("check:" + ln, ln) for ln in news]
 
 
 SETTLED = []
@@ -1600,6 +1604,10 @@ def main(argv=None) -> int:
     if a.now:
         print("\n".join(NOTES + [f"- {v}" for v in base.values()]) or "- nothing pending")
         return 0
+    kr = Path("process/kit_rules.md")
+    if kr.is_file():                                    # CLAUDE.md lines the hourly kit sync changed: said once, in this wait's wake
+        NOTES.append("KIT RULES (CLAUDE.md lines changed by the kit sync; they hold from now on):\n" + kr.read_text(errors="replace").strip()[:2000])
+        kr.unlink()
     base = settle_ends(base)
     first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k]) and not away_quiet(k, base[k]))
              for k in base}
@@ -1648,7 +1656,7 @@ def main(argv=None) -> int:
                                                   else cfg["gather_s"]))
         if got and time.time() >= gather_end:
             pend = [(k, v) for k, v in cur.items() if k.startswith(("end:", "stall:", "away:")) and v not in [m for _, m in got]
-                    and not ok(k, v)]
+                    and not ok(k, v) and not (k.startswith("end:end ") and away_quiet(k, v))]   # told ones never ride along
             pend += [x for x in ride(cur) if x[0] not in [k for k, _ in got + pend]]
             emit([f"WAKE {stamp()} {m}" for _, m in got + pend] + NOTES, got + pend, cur,
                  [f"- recorded without waking: {s}" for s in SETTLED])

@@ -57,14 +57,15 @@ out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any su
        "CHECK JOB: CronList now; CronDelete every kit check job (17 */3 * * *, 'Regular PI check (kit, every 3 hours)', or an hourly one), create none "
        "(user 12-20: no fixed check; the armed watch's hourly script check wakes you when something needs an act).",
        "REPLIES: plain Korean, answer first, ids and terms in words; quiet wake: no text; result: at most 5 lines; summary: only when the user asks for the state (CLAUDE.md); files in English."]
-import re, subprocess
+import re, subprocess, time
 try:
     _k = json.load(open("kit.json"))
     LAB = isinstance(_k, dict) and _k.get("mode") == "lab"
 except (OSError, ValueError):
     LAB = False
 if LAB:
-    out[1] = "LAB MODE: you are the researcher (CLAUDE.md); PROCESS.md, plans, gates and reviews do not apply. CronList: CronDelete any kit check job."
+    out[1] = ("LAB MODE: you are the researcher (CLAUDE.md); PROCESS.md, plans and gates do not apply. A research review comes every 6 h (process/review/: "
+              "answer every finding in one decisions.jsonl row). CronList: CronDelete any kit check job.")
 
 def section(text, name):
     body, f = [], False
@@ -91,11 +92,14 @@ else:
     out += ["", "## RESEARCH.md — Now", cap(now, 2600, "RESEARCH.md")]
     if LAB:                             # lab mode (kit.json): the researcher's open investigations, from their notebooks
         try:
-            st = subprocess.run(["python3", os.path.join(os.path.dirname(os.environ.get("SITEPY", "scripts/sites.py")), "lab.py"), "status"],
+            st = subprocess.run(["python3", os.path.join(os.path.dirname(os.environ.get("SITEPY", "scripts/sites.py")), "lab.py"), "status", "--resume"],
                                 capture_output=True, text=True, timeout=20).stdout.strip()
         except (OSError, subprocess.TimeoutExpired):
             st = "lab.py status failed: run it"
-        out += ["", "## Investigations (lab mode: scripts/lab.py status)", cap(st, 1500, "python3 scripts/lab.py status")]
+        out += ["", "## Investigations (lab mode: scripts/lab.py status)", cap(st, 2600, "python3 scripts/lab.py status --resume")]
+    cn = "process/check_news.txt"       # the hourly check run from cron (scripts/wake.py, hourly.py --maint): what it did and what needs an act
+    if os.path.isfile(cn) and time.time() - os.path.getmtime(cn) < 12 * 3600:
+        out += ["", "## Hourly check (process/check_news.txt)", cap(open(cn, errors="replace").read().strip(), 1200, cn)]
     if len(now) > 2600:   # TIDY lines: a part the Resume cannot show whole (the only size limit, user 12-18)
         tidy.append(f"TIDY: RESEARCH.md Now is {len(now)} chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)")
 
