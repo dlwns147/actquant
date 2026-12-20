@@ -81,3 +81,173 @@ Benchmarks are not used to build anything; E-0176 benchmark histories are used o
 wc: experiments/E-0184/results.jsonl: No such file or directory
   347 63620 total
 
+exec
+/bin/bash -lc "cd ../../../..; cat experiments/E-0184/log.md; grep -inE 'root cause|mechanism|benchmark|held.out|no.stop|C_h' CHARTER.md process/goal_sources.md |cut -c1-350 |tail -24; for d in experiments/E-017{6,8}; do wc -lc "'$d/log.md; grep '"'"'^#'"' "'$d/log.md|tail -10; done' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0184/reviews/v1
+ succeeded in 0ms:
+# E-0184 (lab investigation)
+- Question: Root cause: which state-error component, where and when, makes the quantized hybrid fail to stop and lose prompt constraints? Same-history state swaps, error decomposition at first divergence, rule-component transplant
+- Goal line: G-80: a theory-grounded per-head state width cost (mechanism first, benchmark-free)
+- Budget: 14 GPU-h
+- Opened: 2026-12-21 07:11
+
+## Notebook
+- 2026-12-21 07:11 review v1 started on plan.md (Codex astra low)
+- 2026-12-21 07:11 ideas i1 started, blind, input only: decision=Claude Fable, design=Codex astra, outside=Claude Opus -> experiments/E-0184/ideas/i1/<angle>/answer.md; note what you take, set aside and why
+CHARTER.md:41:- A score counts when it captures, per benchmark, the mechanism that moves that benchmark's score, not when it fits benchmark data; benchmark-free is not required; fresh judging items stay held out (G-7).
+CHARTER.md:52:- New search metrics (benchmark-free no longer required, §2a 2026-12-09: they must reflect each benchmark's own mechanism). Each must be derived from a theory of how quantization error reaches the decisions that benchmarks score.
+CHARTER.md:66:- Benchmark (verdict) data in calibration, metric design or selection. Verdict items may only JUDGE or serve as a labelled diagnosis. (§2a 2026-12-09: task-format inputs of a benchmark may be used; the items that judge a locked pick stay held out.)
+CHARTER.md:70:- (Proposal rule, PROCESS.md) Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an association read as a mechanism; a peripheral app
+CHARTER.md:72:**Contributions:** both — new search METHODS and new search METRICS (§1), each derived from a stated mechanism and tested against knapsack and grid at matched memory; diagnostics count only when they state which metric or method their answer changes.
+CHARTER.md:119:  - Benchmarks: A100-80GB or H200, QOS add_hpgpu. Same GPU type within any comparison.
+CHARTER.md:144:- **Feasibility.** On the five knapsack-independent arms with verdicts, even a benchmark oracle loses to the knapsack by 1.01 / 0.92 at 5.155 / 5.762. No selector over the existing pool can win there. Whether ANY admissible config beats the knapsack has never been tested: no metric-free uniform sample was ever verdict-scored.
+CHARTER.md:159:A frozen procedure (benchmark-free not required since §2a 2026-12-09) (metric and/or search method), applied identically to every model and length, whose locked picks beat BOTH knapsack and grid. The test:
+CHARTER.md:165:Results are reported per task with tokens and logits. A mechanism supported by an audited experiment, together with a PoC that passes its preregistered criterion, closes the charter's first phase.
+CHARTER.md:168:- A metric-free uniform sample shows no knapsack-beating config at either target, AND no supported mechanism explains the knapsack's win. The direction then pivots to the search SPACE.
+CHARTER.md:176:  - benchmark runs on non-A100/H200 GPUs.
+CHARTER.md:184:- 2026-12-09 · §2a: Transformer side = find an efficient, effective score that reflects each benchmark (user, verbatim); search method follows the score.
+CHARTER.md:186:- 2026-12-09 · §2a, §3, §7: benchmark-free dropped; a score must reflect what drives each benchmark (user, verbatim); judging items stay held out.
+process/goal_sources.md:14:- G-5 2026-12-09 [Transformer]: "tf쪽은 각 벤치마크 성능을 잘 반영하는 efficient effective score 를 찾는게 중요하지 않나? 탐색 방법은 그걸 기반으로 맞춰도 되고" -> CHARTER 1.2 (Transformer: per-benchmark score first, methods on top)
+process/goal_sources.md:15:  - acted on: on Transformers the search METRIC comes first (thesis T-1 leads; a score judged per benchmark: rank agreement with each task's results, and its cost per configuration); search methods are built on the chosen score afterwards.
+process/goal_sources.md:18:- G-7 2026-12-09 [Transformer]: "benchmark free 여부는 크게 상관 없고 어쨋든 benchmark 마다의 특성 (데이터 같은 걸 말하는게 아니라 실제로 무었때문에 성능이 오르는지)를 반영할수 있기만 하면 됨" -> CHARTER 1.4 (benchmark-free dropped; score must reflect each benchmark's mechanism)
+process/goal_sources.md:19:  - acted on: benchmark-free is no longer required. A score counts when it captures, per benchmark, the mechanism that actually moves that benchmark's score (what makes accuracy rise or fall: e.g. copy fidelity of records, class-decision shifts, abstention, length / termination), not when it fits benchmark data. Task-form
+process/goal_sources.md:46:- G-21 2026-12-10 [all]: "어떤 벤치마크와 테스트를 해야할지 제안해봐" -> CHARTER 1.3 (benchmark suite proposal; screen before verdict items)
+process/goal_sources.md:52:- G-24 2026-12-10 [all]: "왤케 정리가 안되지? 긴추론 할려면 긴추론의 벤치마크를 골라야 하잖아" + "범위가 넓어서 다룰게 많은건 아는데 좀 중구난방임" -> CHARTER 1.3 (one question, one benchmark set first; Q-019)
+process/goal_sources.md:53:  - acted on: Q-019. One question (which W + KV allocation is most accurate on long reasoning at equal peak memory), one benchmark set chosen first (E-0087), then one baseline table, then one method contest. Scope: raises long reasoning; long-context and state-mechanism work waits.
+process/goal_sources.md:73:- G-38 2026-12-16 [all, KST 11:2x]: "하 좀 분리해서 볼거는 분리해서 보고 합쳐서봐야할때 합쳐서 보라고 계속 이런게 생기는데 원인이뭐임 대체" -> root cause recorded in process/memory.md (bundled comparisons read as single-factor); rule: differs/same line on every comparison, bundles not attributed, factorial designs include single-factor cells.
+process/goal_sources.md:75:- G-40 2026-12-16 [all, KST 15:3x]: "math 로 벤치마크하는데 왜 w2를 사용하는게 성능이 더 좋은데" -> causal question: why WikiText-2 calibration beats MATH calibration on a MATH benchmark; exec_p43 separates human-written vs self-generated text and domain.
+process/goal_sources.md:112:- G-77 · 12-18 01:3x · "quant 만 보지말고 좀 넓게봐라" -> two broader literature readers (process/lit/1218-areas/r4 state compression beyond quantization; r5 memory / recurrence-error theory, long-CoT failure mechanisms); batch areas widened accordingly.
+process/goal_sources.md:124:- G-89 · 12-18 20:5x · "그니까 정답률 자체를 쓰면 벤치마크에 너무 종속적이 잖아" -> accuracy does not define, calibrate or train the cost; the cost comes from benchmark-free quantities of the model and codec; held-out benchmarks (more than one task) are the verdict only. Consult process/consults/1218-2015 (answer_3).
+wc: experiments/E-0176/log.md: No such file or directory
+grep: experiments/E-0176/log.md: No such file or directory
+wc: experiments/E-0178/log.md: No such file or directory
+grep: experiments/E-0178/log.md: No such file or directory
+
+exec
+/bin/bash -lc "cd ../../../..; grep 'G-80\\|"'^-'"' process/goal_sources.md|tail -5; grep 'G-80' process/goal_sources.md; ls experiments|tail -15; find . -iname '*0176*' -o -iname '*0178*' |head -20" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0184/reviews/v1
+ succeeded in 165ms:
+- G-110 · 12-20 16:3x · "실험 병목이 뭐냐고 내말은" / "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" -> verdict runs are too heavy for PoC; size first tests to PoC. Check on existing rows (E-0157/E-0159, 116 MATH arm pairs, scratch capcut.py): cap 8K keeps 59% of tokens but sign agreement with 16K only 0.87 (corr 0.91), 4K 0.70; fp32 MATH 40% at 8K vs 66% at 16K: shortening the cap is not a valid PoC; cut arms/seeds/items instead. [for: G-80; how to work]
+- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+- (how to work) 12-20 19:1x · "제미나이 사용하지머셈 사용량없으니까" -> stop using Gemini (no quota left): kit.json gemini.enabled=false; suspends D-153 until the user says otherwise; then "이번만 사용": this one call (1220-1900-termlit, already finished) is used, later ones are not. [for: all; how to work]
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+- G-81 · 12-18 04:1x · "그 단기적인 목표로 state mixed precision 모델링이 기존 최신 최선 연구보다 더 좋게 나오는 거고" -> refines G-80: the short-term target is the STATE mixed-precision model beating the latest best published state modeling (GGA+PW / PACE / STEP); KV model second. Gate and first tests of G-79 candidates take the state candidate first.
+- G-91 · 12-19 05:0x · "gradient 보다 더 좋은 수학적 모델링이 존재 안하나? gradient 의 단점은 뭐고 사용할만한 아이디어나 연구를 다양한 방면에서 찾으면 안되나? 관련 프로세스를 밟아봐" -> a question and a request: (a) what are the weaknesses of gradient-based state cost modelling, (b) is there a better mathematical model than the gradient, (c) search ideas and research in many fields and follow the process. Adds an area under G-80 / G-90, suspends nothing: plan 1219-0445-G_80 and batch IP4E go on. Survey: knowledge/surveys/2026-12-19-beyond-gradient-sensitivity.md. Taken up as a blind PI + Codex proposal and a two-reader survey: scouts/261219-0501-req-YPuy.
+- G-93 · 12-19 15:1x · "왜 아무것도 제안을 안함" -> the PI had asked whether 6,000 tok/s is a condition without saying what it recommends. Reply: the PI's proposal next to Codex's. Not a yes to dropping the condition. [for: G-80; question]
+- G-94 · 12-19 15:4x · "왜 모델링안하냐고" -> the user asks for the modelling itself, not more engine checks or a yes/no question: new G-80 plan with this as its question; record analysis of the width law (experiments/E-0157/results/width_law.md). [for: G-80; direction]
+- G-95 · 12-19 21:5x · "숫자하나로만 매기는게 문제인가? 뭐 벡터로 재면 더 나아지나?" -> is one number per head the problem, and would a vector-valued cost do better; consult process/consults/1219-2150. [for: G-80; question]
+- G-96 · 12-19 22:2x · "압축 방식(코덱) 자체를 바꾸는 아이디어가 뭔데?" -> what codec-change ideas exist; answered from the records (PW queue, error feedback, Weyl rounding, low rank + ring, scale source). The PI asked whether codec change should enter the scope; answered by G-97. [for: G-80; question]
+- G-97 · 12-19 23:3x · "같은 비트에서 오차가 덜 쌓이도록 저장 방식 자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨" -> yes to changing the codec at equal bits, on the condition that it is hardware-friendly. The user gave no number for that condition; the existing D-151 bar (packed engine >= 6k tok/s per RTX PRO 6000) stays as the deployment condition. Adds to G-80, suspends nothing. Now answered by: remedy B1 of 1219-1822-G_80-S1-2 (E-0169 p1). [for: G-80; direction]
+- G-99 · 12-20 05:0x · "RULER 를 왜재는거지 긴 입력태스크라서? 긴입력은 성능 차이 없는거 알잖아. 긴입력 태스크는 잠시 미루고 긴출력에 집중" -> long-input tasks (RULER-hard, HELMET, LBv2) are deferred; scoring concentrates on long output (MATH, ZebraLogic). RULER had been run as a no-loss guard in the frozen criteria (E-0168: all arms 91.2-91.3). Acted at once: E-0169's 5 RULER lines claimed as deferred, E-0170's 2 running RULER lines stopped, freed GPUs given to E-0169's MATH/ZebraLogic lines. The RULER guard in the E-0169/E-0170 locks is read as "not measured (deferred by the user)". [for: G-80, G-81; direction]
+- G-100 · 12-20 07:0x · "디더 가 왜 느려지는 거임? 커널 패킹 엔진 최적화 해봐 gs15 gpu 1개 써서" -> why the dither is slower (answered from E-0170 p1: about 60 extra integer operations per state element per token, the hash runs twice; state kernel +41 %), and optimize the state kernel / packed engine on one gs15 GPU: E-0171 p1 (bit-identical outputs, toward D-151's 6,000 tok/s). Beside the plan 1220-0646-G_80; suspends nothing. [for: G-80; how to work]
+- G-102 · 12-20 07:1x · "최적화만하지말고 다른것도 진행해 계속" -> keep the research going beside the engine work: the inputs of the 1220-0646-G_80 S1 trial that do not wait for the remedies (fresh manifests, a common plan pool, the empty-history selector on it) start on gs15 GPUs 1-7 (E-0172 p1). [for: G-80; how to work]
+- G-103 · 12-20 07:1x · "디더가 정확히 멀 하는 거임?" -> what the dither does exactly; answered from E-0170 p1 and the scout record. [for: G-80; question]
+- G-104 · 12-20 07:3x · "다양한 라운딩 계산 아이디어도 더 시도해봐 프로세스를 밟아도 되고, 왜 디더 같은게 기존 weight kv 등 보다 state quant 에서 중요한지 이유가 있나?" -> (a) try more computed-rounding ideas for the state codec (dither variants and others) through the process: a codec idea cycle beside the width-cost cycle (needs the joint plan: `plan` once the user's words are 10+ min old); (b) question: why dither matters for state quantization more than for weights / KV; answered from theory (quantizer inside a feedback loop: re-quantized every step, coherent vs incoherent error accumulation, lost small updates; DSP limit cycles, stochastic rounding in low-precision accumulation). [for: G-80; direction]
+- G-105 · 12-20 07:5x · "그럼 2609.39185를 반드시 테스트하고 이겨야겠네?" -> yes by the project rule (the strongest existing method runs faithfully in our setting before a contest): the published 2609.39185 Weyl dither and plain stochastic rounding run as arms at HX1017 widths beside E-0173 (E-0175 p1); E-0067 ran 2609.39185 only at 4.75 bit inside PW-S8 on the old engine. [for: G-80; question]
+- G-106 · 12-20 08:2x · "그리고 뭔가 인과가 반대인거 같은데 state 나 kv의 오차로 답이 안끝나는 건지를 파악해야 하지 않나? 답이 안끝나는 걸로 스코어를 구해도 되긴하는데, 같이 논의하고 프로세스 밟아봐" -> establish causally whether state or KV error makes the answer not end (rather than only scoring by non-termination); discuss with Codex and go through the process (joint plan with the user's question). [for: G-80, G-81; direction]
+- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with the causes; the next replan must put the model itself first (a width cost derived under subtractive dither, tested against HX1017+quad at equal bytes), not more selectors, rounding variants or infra.
+- G-108 · 12-20 13:4x · "아 코덱스랑 논의하셈 그리고 왜 쓸데없는 거에 집중을 해서 진전을 못만들어내는 거지? 같이 논의해서 템플릿 문제면 이슈에 올려라" -> (a) take the model-first direction (width cost derived under subtractive dither) to Codex; (b) find with Codex why the work drifted to non-model work (selectors, rounding variants, infra) instead of the G-80 model; if the cause is the kit/template, file a kit issue.
+- G-110 · 12-20 16:3x · "실험 병목이 뭐냐고 내말은" / "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" -> verdict runs are too heavy for PoC; size first tests to PoC. Check on existing rows (E-0157/E-0159, 116 MATH arm pairs, scratch capcut.py): cap 8K keeps 59% of tokens but sign agreement with 16K only 0.87 (corr 0.91), 4K 0.70; fp32 MATH 40% at 8K vs 66% at 16K: shortening the cap is not a valid PoC; cut arms/seeds/items instead. [for: G-80; how to work]
+- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+E-0172
+E-0173
+E-0174
+E-0175
+E-0176
+E-0177
+E-0178
+E-0179
+E-0180
+E-0181
+E-0182
+E-0183
+E-0184
+_TEMPLATE
+index.md
+./.git/objects/68/1fc153590ac38048c65b413addce9001784fee
+./.git/objects/12/d95fc2579253aca01781b08e893d08f88f97d2
+./.git/objects/73/104740ddd5258e980176ac43619729827caf5c
+./.git/objects/ee/5083368fbada8f7659aa212f01789f19e43010
+./experiments/E-0128/results/dp/v0/plans/fp017847.json
+./experiments/E-0176
+./experiments/E-0178
+./experiments/E-0178/results/logs/E-0178-p1-smoke-hx1017-quad.log
+./process/readings/E-0176-p1
+./process/consults/1220-1615-overall/E-0178_report.md
+./process/consults/1220-1615-overall/E-0176_reading.md
+./process/consults/1220-1615-overall/E-0178_p5.md
+./process/consults/1220-1720-termcost/E-0176_reading.md
+./process/consults/1220-1900-termlit/E-0176_reading.md
+./process/consults/1221-0050-accerr/E-0178_report.md
+./process/consults/1221-0050-accerr/E-0176_reading.md
+./process/consults/1221-0720-rootcause/E-0176_report.md
+./process/consults/1221-0720-rootcause/E-0176_reading.md
+./process/consults/1221-0720-rootcause/E-0178_report.md
+
+exec
+/bin/bash -lc "cd ../../../; for f in E-017{6,8}/report.md; do grep -iE 'loop|B2|K3|format' "'$f|cut -c1-280|tail -6; done' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0184/reviews/v1
+ succeeded in 0ms:
+- F1: serve176.sh sets E169_KVW=16 for row B16P (3 for K3P); chunk169 counts K3 prefill quantisations (kvq_calls); run176 writes kvw + kvq_calls into each timing record; chain gate requires kvw=16 and kvq_calls=0 for pf_a3/pf_a4 and kvw=3 for pf_a1/pf_a2. code/parity176.py (arm-4
+- LOCK176 v2 written before any arm row (v1 kept as results/lock/LOCK176_v1.json). The old p1 preflight row pf_a1_math (old code, K3 either way) is archived in out_pf_v1 on gs15 and is not compared.
+1. `ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15 'docker exec aqrl_main bash -c "cat /SSD/actquant_rloop/E-0176/logs/chain176.log /SSD/actquant_rloop/E-0176/logs/pf_gate.txt; cat /SSD/actquant_rloop/E-0176/jobs_remote.jsonl"'`
+- Cause of p2 OOM: arena rows E93_MF=512 for every arm; per-row bytes (Tmax 17,408): DB7/K3 125 MiB, fp32/K3 168, DB7/bf16 559, fp32/bf16 601. serve176.sh now picks MF per arm: a1 512, a2 352, a3 96, a4 96 (MF env overrides). Rows per arm are only a concurrency change; cap 16,384
+1. `ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15 'docker exec aqrl_main bash -c "tail -5 /SSD/actquant_rloop/E-0176/logs/chain176.log; cat /SSD/actquant_rloop/E-0176/logs/pf_gate3.txt; tail -20 /SSD/actquant_rloop/E-0176/jobs_remote.jsonl"'`
+2x2 restore run scored (4344 rows, 16 files full counts). State error accounts for ~all resolved excess caps/accuracy loss of DB7/K3 vs A0 (state@K3/joint cap 0.95 MATH, 0.91 Zebra); KV@DB7, KV@fp32, interaction unresolved (MDE 3-8 pp). Details: results/probes/p1.md. Arm-1 identi
+- MATH: B2 84.5 vs HX1017 78.3: +6.2 pp [+4.0, +8.4] (730 items), cap 12.0 vs 15.7.
+- ZebraLogic: B2 24.2 vs HX1017 85.9: -61.7 pp [-64.8, -58.5], cap 21.5 vs 12.3; finished accuracy 30.8 % vs 97.9 %.
+- Cause read from outputs: 435 of B2's 593 wrong finished Zebra answers drop the required "solution" object (reasoning text only, often correct
+  reasoning); HX1017: 2 of 20. So B2 loses prompt-format/instruction retention; MATH's boxed habit is unaffected. Plus 158 other wrong vs 18.
+- Verdict: B2 not adoptable. Lesson: B2's layer sensitivity S_l came from teacher-forced reasoning-token boundaries on non-benchmark reasoning
+- Check next: E-0177 d7q Zebra finished accuracy 98.3 -> 84.7 may be the same format loss.
+
+codex
+1. **A failed swap is insufficient grounds to stop the head search.** E-0176 already attributes 95% of excess MATH caps and 91% of excess Zebra caps to state restoration at K3. A late swap leaves earlier state-induced errors in the attention cache. Include an early sustained FP32 restoration as a positive control before interpreting a null rescue. If only early restoration works, investigate accumulated downstream damage. (`E-0176/report.md`, `step.md`)
+
+2. **The lost-update restoration has the wrong sign as written.** With \(e=Q(s+u)-Q(s)-u\), restoration must subtract \(e\) from the quantized increment. Also, if \(Q(s)=s\), this restores the entire increment, including rounding and clipping errors. Isolate genuinely lost updates with an explicit mask and verify the intervention numerically. (`step.md`, Exp 2)
+
+3. **The stopping criterion needs a measurable threshold.** Define the minimum paired rescue and reverse-harm effects that advance each symptom independently. Treat 1K branches as screening observations, with a prespecified subset continued to 16,384 regardless of early improvement. Earlier records show even 8K changes comparison signs. (`step.md`, `process/goal_sources.md`, G-110)
+
+4. **Keep benchmark diagnosis separate from cost selection.** The plan uses benchmark trajectories to decide whether to search heads and potentially which components enter \(C_h(b)\). Confirm those decisions independently on non-benchmark histories before locking the cost. (`CHARTER.md` §2, `process/goal_sources.md` G-89, `step.md`)
+
+5. **The proposed output only partially answers G-80.** A causal component identifies what to measure. Establishing a width cost additionally requires showing that its predicted marginal damage tracks actual single-head width changes under the intended codec. Include a small matched-width perturbation test on fresh histories. (`process/goal_sources.md` G-80, G-81, G-107, `step.md`)
+
+6. **Prioritize the format mechanism independently.** E-0178 found 435 of 593 wrong finished B2 Zebra answers omitted the required object, versus 2 of 20 for HX1017. Test rule retention on finished histories even if the termination intervention fails. Restricting Exp 3 to the winning termination head group could miss a separate mechanism. (`E-0178/report.md`, `step.md`)
+
+```text
+points: [
+  Add early sustained restoration before interpreting a null swap.
+  Correct the residual sign and isolate lost updates.
+  Prespecify symptom-specific advancement criteria and full-cap checks.
+  Keep benchmark diagnosis separate from cost selection.
+  Validate predicted marginal damage against actual width changes.
+  Investigate format retention independently of termination rescue.
+]
+would_start: yes after adding the early sustained restoration positive control to Exp 1
+```
+tokens used
+11,570
+1. **A failed swap is insufficient grounds to stop the head search.** E-0176 already attributes 95% of excess MATH caps and 91% of excess Zebra caps to state restoration at K3. A late swap leaves earlier state-induced errors in the attention cache. Include an early sustained FP32 restoration as a positive control before interpreting a null rescue. If only early restoration works, investigate accumulated downstream damage. (`E-0176/report.md`, `step.md`)
+
+2. **The lost-update restoration has the wrong sign as written.** With \(e=Q(s+u)-Q(s)-u\), restoration must subtract \(e\) from the quantized increment. Also, if \(Q(s)=s\), this restores the entire increment, including rounding and clipping errors. Isolate genuinely lost updates with an explicit mask and verify the intervention numerically. (`step.md`, Exp 2)
+
+3. **The stopping criterion needs a measurable threshold.** Define the minimum paired rescue and reverse-harm effects that advance each symptom independently. Treat 1K branches as screening observations, with a prespecified subset continued to 16,384 regardless of early improvement. Earlier records show even 8K changes comparison signs. (`step.md`, `process/goal_sources.md`, G-110)
+
+4. **Keep benchmark diagnosis separate from cost selection.** The plan uses benchmark trajectories to decide whether to search heads and potentially which components enter \(C_h(b)\). Confirm those decisions independently on non-benchmark histories before locking the cost. (`CHARTER.md` §2, `process/goal_sources.md` G-89, `step.md`)
+
+5. **The proposed output only partially answers G-80.** A causal component identifies what to measure. Establishing a width cost additionally requires showing that its predicted marginal damage tracks actual single-head width changes under the intended codec. Include a small matched-width perturbation test on fresh histories. (`process/goal_sources.md` G-80, G-81, G-107, `step.md`)
+
+6. **Prioritize the format mechanism independently.** E-0178 found 435 of 593 wrong finished B2 Zebra answers omitted the required object, versus 2 of 20 for HX1017. Test rule retention on finished histories even if the termination intervention fails. Restricting Exp 3 to the winning termination head group could miss a separate mechanism. (`E-0178/report.md`, `step.md`)
+
+```text
+points: [
+  Add early sustained restoration before interpreting a null swap.
+  Correct the residual sign and isolate lost updates.
+  Prespecify symptom-specific advancement criteria and full-cap checks.
+  Keep benchmark diagnosis separate from cost selection.
+  Validate predicted marginal damage against actual width changes.
+  Investigate format retention independently of termination rescue.
+]
+would_start: yes after adding the early sustained restoration positive control to Exp 1
+```
