@@ -1,0 +1,1762 @@
+{
+ "N": 200,
+ "n_math": 160,
+ "n_struct": 40,
+ "tags": [
+  "a"
+ ],
+ "arms": [
+  "HX1017",
+  "A",
+  "B",
+  "C",
+  "D",
+  "AB"
+ ],
+ "rates": {
+  "HX1017": {
+   "exit_all": 0.62,
+   "exit_math": 0.7625,
+   "exit_struct": 0.05,
+   "structure": 0.05,
+   "struct_given_exit": 0.0,
+   "length": 12325.825,
+   "cap": 0.61
+  },
+  "A": {
+   "exit_all": 0.715,
+   "exit_math": 0.85625,
+   "exit_struct": 0.15,
+   "structure": 0.175,
+   "struct_given_exit": 0.029411764705882353,
+   "length": 13487.27,
+   "cap": 0.725
+  },
+  "B": {
+   "exit_all": 0.71,
+   "exit_math": 0.8375,
+   "exit_struct": 0.2,
+   "structure": 0.2,
+   "struct_given_exit": 0.0,
+   "length": 13239.835,
+   "cap": 0.72
+  },
+  "C": {
+   "exit_all": 0.655,
+   "exit_math": 0.79375,
+   "exit_struct": 0.1,
+   "structure": 0.1,
+   "struct_given_exit": 0.0,
+   "length": 12519.525,
+   "cap": 0.655
+  },
+  "D": {
+   "exit_all": 0.77,
+   "exit_math": 0.9,
+   "exit_struct": 0.25,
+   "structure": 0.25,
+   "struct_given_exit": 0.0,
+   "length": 14044.96,
+   "cap": 0.77
+  },
+  "AB": {
+   "exit_all": 0.775,
+   "exit_math": 0.9,
+   "exit_struct": 0.275,
+   "structure": 0.325,
+   "struct_given_exit": 0.06896551724137931,
+   "length": 14226.24,
+   "cap": 0.815
+  }
+ },
+ "vs_ref": {
+  "A": {
+   "exit_all": {
+    "d": 0.095,
+    "lo": 0.045,
+    "hi": 0.145,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 25,
+    "disc_b_only": 6
+   },
+   "exit_math": {
+    "d": 0.09375,
+    "lo": 0.03125,
+    "hi": 0.15625,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 20,
+    "disc_b_only": 5
+   },
+   "exit_struct": {
+    "d": 0.1,
+    "lo": 0.0,
+    "hi": 0.225,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 5,
+    "disc_b_only": 1
+   },
+   "structure": {
+    "d": 0.125,
+    "lo": 0.0,
+    "hi": 0.25,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 6,
+    "disc_b_only": 1
+   },
+   "length_all": {
+    "d": 1161.445,
+    "lo": 632.986375,
+    "hi": 1701.5430000000001,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "B": {
+   "exit_all": {
+    "d": 0.09,
+    "lo": 0.04,
+    "hi": 0.14,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 22,
+    "disc_b_only": 4
+   },
+   "exit_math": {
+    "d": 0.075,
+    "lo": 0.01875,
+    "hi": 0.13125,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 16,
+    "disc_b_only": 4
+   },
+   "exit_struct": {
+    "d": 0.15,
+    "lo": 0.05,
+    "hi": 0.275,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 6,
+    "disc_b_only": 0
+   },
+   "structure": {
+    "d": 0.15,
+    "lo": 0.05,
+    "hi": 0.275,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 6,
+    "disc_b_only": 0
+   },
+   "length_all": {
+    "d": 914.01,
+    "lo": 415.857375,
+    "hi": 1439.346625,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "C": {
+   "exit_all": {
+    "d": 0.035,
+    "lo": -0.005,
+    "hi": 0.075,
+    "resolved": false,
+    "n": 200,
+    "disc_a_only": 13,
+    "disc_b_only": 6
+   },
+   "exit_math": {
+    "d": 0.03125,
+    "lo": -0.01875,
+    "hi": 0.08125,
+    "resolved": false,
+    "n": 160,
+    "disc_a_only": 11,
+    "disc_b_only": 6
+   },
+   "exit_struct": {
+    "d": 0.05,
+    "lo": 0.0,
+    "hi": 0.125,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 2,
+    "disc_b_only": 0
+   },
+   "structure": {
+    "d": 0.05,
+    "lo": 0.0,
+    "hi": 0.125,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 2,
+    "disc_b_only": 0
+   },
+   "length_all": {
+    "d": 193.7,
+    "lo": -223.522625,
+    "hi": 611.8563750000001,
+    "resolved": false,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "D": {
+   "exit_all": {
+    "d": 0.15,
+    "lo": 0.095,
+    "hi": 0.205,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 33,
+    "disc_b_only": 3
+   },
+   "exit_math": {
+    "d": 0.1375,
+    "lo": 0.075,
+    "hi": 0.2,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 25,
+    "disc_b_only": 3
+   },
+   "exit_struct": {
+    "d": 0.2,
+    "lo": 0.1,
+    "hi": 0.325,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 8,
+    "disc_b_only": 0
+   },
+   "structure": {
+    "d": 0.2,
+    "lo": 0.1,
+    "hi": 0.325,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 8,
+    "disc_b_only": 0
+   },
+   "length_all": {
+    "d": 1719.135,
+    "lo": 1215.2341250000002,
+    "hi": 2250.0481250000003,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "AB": {
+   "exit_all": {
+    "d": 0.155,
+    "lo": 0.1,
+    "hi": 0.21,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 34,
+    "disc_b_only": 3
+   },
+   "exit_math": {
+    "d": 0.1375,
+    "lo": 0.08125,
+    "hi": 0.2,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 24,
+    "disc_b_only": 2
+   },
+   "exit_struct": {
+    "d": 0.225,
+    "lo": 0.075,
+    "hi": 0.375,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 10,
+    "disc_b_only": 1
+   },
+   "structure": {
+    "d": 0.275,
+    "lo": 0.125,
+    "hi": 0.425,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 12,
+    "disc_b_only": 1
+   },
+   "length_all": {
+    "d": 1900.415,
+    "lo": 1343.663125,
+    "hi": 2504.671375,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  }
+ },
+ "pairs": {
+  "HX1017-A": {
+   "exit_all": {
+    "d": -0.095,
+    "lo": -0.145,
+    "hi": -0.045,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 6,
+    "disc_b_only": 25
+   },
+   "exit_math": {
+    "d": -0.09375,
+    "lo": -0.15625,
+    "hi": -0.03125,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 5,
+    "disc_b_only": 20
+   },
+   "exit_struct": {
+    "d": -0.1,
+    "lo": -0.225,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 5
+   },
+   "structure": {
+    "d": -0.125,
+    "lo": -0.25,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 6
+   },
+   "length_all": {
+    "d": -1161.445,
+    "lo": -1701.5430000000001,
+    "hi": -632.9863749999997,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "HX1017-B": {
+   "exit_all": {
+    "d": -0.09,
+    "lo": -0.14,
+    "hi": -0.04,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 4,
+    "disc_b_only": 22
+   },
+   "exit_math": {
+    "d": -0.075,
+    "lo": -0.13125,
+    "hi": -0.01875,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 4,
+    "disc_b_only": 16
+   },
+   "exit_struct": {
+    "d": -0.15,
+    "lo": -0.275,
+    "hi": -0.05,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 0,
+    "disc_b_only": 6
+   },
+   "structure": {
+    "d": -0.15,
+    "lo": -0.275,
+    "hi": -0.05,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 0,
+    "disc_b_only": 6
+   },
+   "length_all": {
+    "d": -914.01,
+    "lo": -1439.346625,
+    "hi": -415.857375,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "HX1017-C": {
+   "exit_all": {
+    "d": -0.035,
+    "lo": -0.075,
+    "hi": 0.005,
+    "resolved": false,
+    "n": 200,
+    "disc_a_only": 6,
+    "disc_b_only": 13
+   },
+   "exit_math": {
+    "d": -0.03125,
+    "lo": -0.08125,
+    "hi": 0.01875,
+    "resolved": false,
+    "n": 160,
+    "disc_a_only": 6,
+    "disc_b_only": 11
+   },
+   "exit_struct": {
+    "d": -0.05,
+    "lo": -0.125,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 0,
+    "disc_b_only": 2
+   },
+   "structure": {
+    "d": -0.05,
+    "lo": -0.125,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 0,
+    "disc_b_only": 2
+   },
+   "length_all": {
+    "d": -193.7,
+    "lo": -611.8563750000001,
+    "hi": 223.5226250000001,
+    "resolved": false,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "HX1017-D": {
+   "exit_all": {
+    "d": -0.15,
+    "lo": -0.205,
+    "hi": -0.095,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 3,
+    "disc_b_only": 33
+   },
+   "exit_math": {
+    "d": -0.1375,
+    "lo": -0.2,
+    "hi": -0.075,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 3,
+    "disc_b_only": 25
+   },
+   "exit_struct": {
+    "d": -0.2,
+    "lo": -0.325,
+    "hi": -0.1,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 0,
+    "disc_b_only": 8
+   },
+   "structure": {
+    "d": -0.2,
+    "lo": -0.325,
+    "hi": -0.1,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 0,
+    "disc_b_only": 8
+   },
+   "length_all": {
+    "d": -1719.135,
+    "lo": -2250.0481250000003,
+    "hi": -1215.234125,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "HX1017-AB": {
+   "exit_all": {
+    "d": -0.155,
+    "lo": -0.21,
+    "hi": -0.1,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 3,
+    "disc_b_only": 34
+   },
+   "exit_math": {
+    "d": -0.1375,
+    "lo": -0.2,
+    "hi": -0.08125,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 2,
+    "disc_b_only": 24
+   },
+   "exit_struct": {
+    "d": -0.225,
+    "lo": -0.375,
+    "hi": -0.075,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 10
+   },
+   "structure": {
+    "d": -0.275,
+    "lo": -0.425,
+    "hi": -0.125,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 12
+   },
+   "length_all": {
+    "d": -1900.415,
+    "lo": -2504.671375,
+    "hi": -1343.6631249999998,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "A-B": {
+   "exit_all": {
+    "d": 0.005,
+    "lo": -0.04,
+    "hi": 0.05,
+    "resolved": false,
+    "n": 200,
+    "disc_a_only": 11,
+    "disc_b_only": 10
+   },
+   "exit_math": {
+    "d": 0.01875,
+    "lo": -0.03125,
+    "hi": 0.06875,
+    "resolved": false,
+    "n": 160,
+    "disc_a_only": 9,
+    "disc_b_only": 6
+   },
+   "exit_struct": {
+    "d": -0.05,
+    "lo": -0.175,
+    "hi": 0.075,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 2,
+    "disc_b_only": 4
+   },
+   "structure": {
+    "d": -0.025,
+    "lo": -0.15,
+    "hi": 0.1,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 3,
+    "disc_b_only": 4
+   },
+   "length_all": {
+    "d": 247.435,
+    "lo": -292.45675,
+    "hi": 781.66025,
+    "resolved": false,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "A-C": {
+   "exit_all": {
+    "d": 0.06,
+    "lo": 0.02,
+    "hi": 0.1,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 15,
+    "disc_b_only": 3
+   },
+   "exit_math": {
+    "d": 0.0625,
+    "lo": 0.01875,
+    "hi": 0.1125,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 12,
+    "disc_b_only": 2
+   },
+   "exit_struct": {
+    "d": 0.05,
+    "lo": -0.05,
+    "hi": 0.15,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 3,
+    "disc_b_only": 1
+   },
+   "structure": {
+    "d": 0.075,
+    "lo": -0.025,
+    "hi": 0.175,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 4,
+    "disc_b_only": 1
+   },
+   "length_all": {
+    "d": 967.745,
+    "lo": 487.126625,
+    "hi": 1470.3996250000005,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "A-D": {
+   "exit_all": {
+    "d": -0.055,
+    "lo": -0.095,
+    "hi": -0.015,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 3,
+    "disc_b_only": 14
+   },
+   "exit_math": {
+    "d": -0.04375,
+    "lo": -0.0875,
+    "hi": -0.00625,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 2,
+    "disc_b_only": 9
+   },
+   "exit_struct": {
+    "d": -0.1,
+    "lo": -0.225,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 5
+   },
+   "structure": {
+    "d": -0.075,
+    "lo": -0.2,
+    "hi": 0.05,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 2,
+    "disc_b_only": 5
+   },
+   "length_all": {
+    "d": -557.69,
+    "lo": -1017.184625,
+    "hi": -112.94849999999998,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "A-AB": {
+   "exit_all": {
+    "d": -0.06,
+    "lo": -0.105,
+    "hi": -0.015,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 5,
+    "disc_b_only": 17
+   },
+   "exit_math": {
+    "d": -0.04375,
+    "lo": -0.09375,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 160,
+    "disc_a_only": 4,
+    "disc_b_only": 11
+   },
+   "exit_struct": {
+    "d": -0.125,
+    "lo": -0.25,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 6
+   },
+   "structure": {
+    "d": -0.15,
+    "lo": -0.3,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 2,
+    "disc_b_only": 8
+   },
+   "length_all": {
+    "d": -738.97,
+    "lo": -1291.942375,
+    "hi": -226.24599999999995,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "B-C": {
+   "exit_all": {
+    "d": 0.055,
+    "lo": 0.01,
+    "hi": 0.1,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 16,
+    "disc_b_only": 5
+   },
+   "exit_math": {
+    "d": 0.04375,
+    "lo": 0.0,
+    "hi": 0.09375,
+    "resolved": false,
+    "n": 160,
+    "disc_a_only": 11,
+    "disc_b_only": 4
+   },
+   "exit_struct": {
+    "d": 0.1,
+    "lo": 0.0,
+    "hi": 0.225,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 5,
+    "disc_b_only": 1
+   },
+   "structure": {
+    "d": 0.1,
+    "lo": 0.0,
+    "hi": 0.225,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 5,
+    "disc_b_only": 1
+   },
+   "length_all": {
+    "d": 720.31,
+    "lo": 275.2905,
+    "hi": 1182.43575,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "B-D": {
+   "exit_all": {
+    "d": -0.06,
+    "lo": -0.1,
+    "hi": -0.025,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 2,
+    "disc_b_only": 14
+   },
+   "exit_math": {
+    "d": -0.0625,
+    "lo": -0.10625,
+    "hi": -0.01875,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 2,
+    "disc_b_only": 12
+   },
+   "exit_struct": {
+    "d": -0.05,
+    "lo": -0.125,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 0,
+    "disc_b_only": 2
+   },
+   "structure": {
+    "d": -0.05,
+    "lo": -0.125,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 0,
+    "disc_b_only": 2
+   },
+   "length_all": {
+    "d": -805.125,
+    "lo": -1204.9371250000002,
+    "hi": -407.29425,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "B-AB": {
+   "exit_all": {
+    "d": -0.065,
+    "lo": -0.11,
+    "hi": -0.02,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 5,
+    "disc_b_only": 18
+   },
+   "exit_math": {
+    "d": -0.0625,
+    "lo": -0.1125,
+    "hi": -0.0125,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 4,
+    "disc_b_only": 14
+   },
+   "exit_struct": {
+    "d": -0.075,
+    "lo": -0.175,
+    "hi": 0.025,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 4
+   },
+   "structure": {
+    "d": -0.125,
+    "lo": -0.25,
+    "hi": 0.0,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 6
+   },
+   "length_all": {
+    "d": -986.405,
+    "lo": -1522.106,
+    "hi": -473.166625,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "C-D": {
+   "exit_all": {
+    "d": -0.115,
+    "lo": -0.16,
+    "hi": -0.07,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 1,
+    "disc_b_only": 24
+   },
+   "exit_math": {
+    "d": -0.10625,
+    "lo": -0.15625,
+    "hi": -0.0625,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 0,
+    "disc_b_only": 17
+   },
+   "exit_struct": {
+    "d": -0.15,
+    "lo": -0.275,
+    "hi": -0.025,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 7
+   },
+   "structure": {
+    "d": -0.15,
+    "lo": -0.275,
+    "hi": -0.025,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 7
+   },
+   "length_all": {
+    "d": -1525.435,
+    "lo": -2001.673375,
+    "hi": -1078.3055,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "C-AB": {
+   "exit_all": {
+    "d": -0.12,
+    "lo": -0.165,
+    "hi": -0.075,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": 1,
+    "disc_b_only": 25
+   },
+   "exit_math": {
+    "d": -0.10625,
+    "lo": -0.15625,
+    "hi": -0.0625,
+    "resolved": true,
+    "n": 160,
+    "disc_a_only": 0,
+    "disc_b_only": 17
+   },
+   "exit_struct": {
+    "d": -0.175,
+    "lo": -0.3,
+    "hi": -0.05,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 8
+   },
+   "structure": {
+    "d": -0.225,
+    "lo": -0.375,
+    "hi": -0.075,
+    "resolved": true,
+    "n": 40,
+    "disc_a_only": 1,
+    "disc_b_only": 10
+   },
+   "length_all": {
+    "d": -1706.715,
+    "lo": -2275.15275,
+    "hi": -1164.3913749999997,
+    "resolved": true,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  },
+  "D-AB": {
+   "exit_all": {
+    "d": -0.005,
+    "lo": -0.05,
+    "hi": 0.04,
+    "resolved": false,
+    "n": 200,
+    "disc_a_only": 10,
+    "disc_b_only": 11
+   },
+   "exit_math": {
+    "d": 0.0,
+    "lo": -0.04375,
+    "hi": 0.04375,
+    "resolved": false,
+    "n": 160,
+    "disc_a_only": 7,
+    "disc_b_only": 7
+   },
+   "exit_struct": {
+    "d": -0.025,
+    "lo": -0.15,
+    "hi": 0.1,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 3,
+    "disc_b_only": 4
+   },
+   "structure": {
+    "d": -0.075,
+    "lo": -0.2,
+    "hi": 0.05,
+    "resolved": false,
+    "n": 40,
+    "disc_a_only": 2,
+    "disc_b_only": 5
+   },
+   "length_all": {
+    "d": -181.28,
+    "lo": -644.595625,
+    "hi": 278.27275000000026,
+    "resolved": false,
+    "n": 200,
+    "disc_a_only": null,
+    "disc_b_only": null
+   }
+  }
+ },
+ "additivity": {
+  "exit_all": {
+   "dAB": 0.155,
+   "dA": 0.095,
+   "dB": 0.09,
+   "dAB_minus_sum": -0.03,
+   "lo": -0.095,
+   "hi": 0.035,
+   "nonadditive": false
+  },
+  "exit_math": {
+   "dAB": 0.1375,
+   "dA": 0.09375,
+   "dB": 0.075,
+   "dAB_minus_sum": -0.03125,
+   "lo": -0.10625,
+   "hi": 0.04375,
+   "nonadditive": false
+  },
+  "exit_struct": {
+   "dAB": 0.225,
+   "dA": 0.1,
+   "dB": 0.15,
+   "dAB_minus_sum": -0.025,
+   "lo": -0.15,
+   "hi": 0.1,
+   "nonadditive": false
+  },
+  "structure": {
+   "dAB": 0.275,
+   "dA": 0.125,
+   "dB": 0.15,
+   "dAB_minus_sum": 0.0,
+   "lo": -0.15,
+   "hi": 0.15,
+   "nonadditive": false
+  },
+  "length_all": {
+   "dAB": 1900.415,
+   "dA": 1161.445,
+   "dB": 914.01,
+   "dAB_minus_sum": -175.04,
+   "lo": -871.16675,
+   "hi": 513.31125,
+   "nonadditive": false
+  }
+ },
+ "cost_scores": {
+  "exit": {
+   "C2n": {
+    "correct": 10,
+    "resolved_pairs": 12,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-A",
+      false
+     ],
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      true
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "A-C",
+      true
+     ],
+     [
+      "A-D",
+      true
+     ],
+     [
+      "A-AB",
+      true
+     ],
+     [
+      "B-C",
+      true
+     ],
+     [
+      "B-D",
+      true
+     ],
+     [
+      "B-AB",
+      false
+     ],
+     [
+      "C-D",
+      true
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   },
+   "C2q": {
+    "correct": 10,
+    "resolved_pairs": 12,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-A",
+      true
+     ],
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      true
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "A-C",
+      true
+     ],
+     [
+      "A-D",
+      false
+     ],
+     [
+      "A-AB",
+      true
+     ],
+     [
+      "B-C",
+      true
+     ],
+     [
+      "B-D",
+      false
+     ],
+     [
+      "B-AB",
+      true
+     ],
+     [
+      "C-D",
+      true
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   },
+   "C5": {
+    "correct": 2,
+    "resolved_pairs": 12,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": -1.0,
+     "reversed": true
+    },
+    "detail": [
+     [
+      "HX1017-A",
+      false
+     ],
+     [
+      "HX1017-B",
+      false
+     ],
+     [
+      "HX1017-D",
+      false
+     ],
+     [
+      "HX1017-AB",
+      false
+     ],
+     [
+      "A-C",
+      false
+     ],
+     [
+      "A-D",
+      true
+     ],
+     [
+      "A-AB",
+      false
+     ],
+     [
+      "B-C",
+      false
+     ],
+     [
+      "B-D",
+      true
+     ],
+     [
+      "B-AB",
+      false
+     ],
+     [
+      "C-D",
+      false
+     ],
+     [
+      "C-AB",
+      false
+     ]
+    ]
+   },
+   "flat": {
+    "correct": 2,
+    "resolved_pairs": 12,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": -1.0,
+     "reversed": true
+    },
+    "detail": [
+     [
+      "HX1017-A",
+      false
+     ],
+     [
+      "HX1017-B",
+      false
+     ],
+     [
+      "HX1017-D",
+      false
+     ],
+     [
+      "HX1017-AB",
+      false
+     ],
+     [
+      "A-C",
+      false
+     ],
+     [
+      "A-D",
+      true
+     ],
+     [
+      "A-AB",
+      false
+     ],
+     [
+      "B-C",
+      false
+     ],
+     [
+      "B-D",
+      true
+     ],
+     [
+      "B-AB",
+      false
+     ],
+     [
+      "C-D",
+      false
+     ],
+     [
+      "C-AB",
+      false
+     ]
+    ]
+   },
+   "Eq8": {
+    "correct": 10,
+    "resolved_pairs": 12,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-A",
+      true
+     ],
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      true
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "A-C",
+      true
+     ],
+     [
+      "A-D",
+      false
+     ],
+     [
+      "A-AB",
+      true
+     ],
+     [
+      "B-C",
+      true
+     ],
+     [
+      "B-D",
+      false
+     ],
+     [
+      "B-AB",
+      true
+     ],
+     [
+      "C-D",
+      true
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   },
+   "Gdiag": {
+    "correct": 7,
+    "resolved_pairs": 12,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-A",
+      true
+     ],
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      false
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "A-C",
+      true
+     ],
+     [
+      "A-D",
+      false
+     ],
+     [
+      "A-AB",
+      true
+     ],
+     [
+      "B-C",
+      false
+     ],
+     [
+      "B-D",
+      false
+     ],
+     [
+      "B-AB",
+      true
+     ],
+     [
+      "C-D",
+      false
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   },
+   "Gsigned": {
+    "correct": 8,
+    "resolved_pairs": 12,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-A",
+      true
+     ],
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      false
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "A-C",
+      true
+     ],
+     [
+      "A-D",
+      false
+     ],
+     [
+      "A-AB",
+      true
+     ],
+     [
+      "B-C",
+      true
+     ],
+     [
+      "B-D",
+      false
+     ],
+     [
+      "B-AB",
+      true
+     ],
+     [
+      "C-D",
+      false
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   }
+  },
+  "structure": {
+   "C2n": {
+    "correct": 5,
+    "resolved_pairs": 5,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      true
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "C-D",
+      true
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   },
+   "C2q": {
+    "correct": 5,
+    "resolved_pairs": 5,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      true
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "C-D",
+      true
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   },
+   "C5": {
+    "correct": 0,
+    "resolved_pairs": 5,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": -1.0,
+     "reversed": true
+    },
+    "detail": [
+     [
+      "HX1017-B",
+      false
+     ],
+     [
+      "HX1017-D",
+      false
+     ],
+     [
+      "HX1017-AB",
+      false
+     ],
+     [
+      "C-D",
+      false
+     ],
+     [
+      "C-AB",
+      false
+     ]
+    ]
+   },
+   "flat": {
+    "correct": 0,
+    "resolved_pairs": 5,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": -1.0,
+     "reversed": true
+    },
+    "detail": [
+     [
+      "HX1017-B",
+      false
+     ],
+     [
+      "HX1017-D",
+      false
+     ],
+     [
+      "HX1017-AB",
+      false
+     ],
+     [
+      "C-D",
+      false
+     ],
+     [
+      "C-AB",
+      false
+     ]
+    ]
+   },
+   "Eq8": {
+    "correct": 5,
+    "resolved_pairs": 5,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      true
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "C-D",
+      true
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   },
+   "Gdiag": {
+    "correct": 3,
+    "resolved_pairs": 5,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      false
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "C-D",
+      false
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   },
+   "Gsigned": {
+    "correct": 3,
+    "resolved_pairs": 5,
+    "combined_arm": {
+     "resolved": true,
+     "measured_sign": 1.0,
+     "cost_sign": 1.0,
+     "reversed": false
+    },
+    "detail": [
+     [
+      "HX1017-B",
+      true
+     ],
+     [
+      "HX1017-D",
+      false
+     ],
+     [
+      "HX1017-AB",
+      true
+     ],
+     [
+      "C-D",
+      false
+     ],
+     [
+      "C-AB",
+      true
+     ]
+    ]
+   }
+  }
+ },
+ "qualify": {
+  "C2n": {
+   "qualifies": true,
+   "why": []
+  },
+  "C2q": {
+   "qualifies": true,
+   "why": []
+  },
+  "C5": {
+   "qualifies": false,
+   "why": [
+    "exit: 2/12 < best rival 10",
+    "exit: reversed on combined arm",
+    "structure: 0/5 < best rival 5",
+    "structure: reversed on combined arm"
+   ]
+  },
+  "flat": {
+   "qualifies": false,
+   "why": [
+    "exit: 2/12 < best rival 10",
+    "exit: reversed on combined arm",
+    "structure: 0/5 < best rival 5",
+    "structure: reversed on combined arm"
+   ]
+  },
+  "Eq8": {
+   "qualifies": true,
+   "why": []
+  },
+  "Gdiag": {
+   "qualifies": false,
+   "why": [
+    "exit: 7/12 < best rival 10",
+    "structure: 3/5 < best rival 5"
+   ]
+  },
+  "Gsigned": {
+   "qualifies": false,
+   "why": [
+    "exit: 8/12 < best rival 10",
+    "structure: 3/5 < best rival 5"
+   ]
+  }
+ },
+ "items_sha256": {
+  "a": "55a6bcefe3b00104adbe3ae7f44227cc4cb3f8a6f6f586463c82ddd3f1bc7d39"
+ }
+}

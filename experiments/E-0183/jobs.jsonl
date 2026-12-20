@@ -10,3 +10,5 @@
 {"run_id": "E-0183-q-g4", "event": "eta", "eta": "2026-12-21T11:00"}
 {"run_id": "E-0183-q-g7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "queue_score183.sh 7 queue.txt (extra worker, same shared claims queue, gs15)", "at": "2026-12-21T07:05:27+09:00"}
 {"run_id": "E-0183-q-g7", "event": "eta", "eta": "2026-12-21T11:00"}
+{"run_id": "E-0183-stop-unstarted", "event": "eta", "where": "gs15 aqrl_main", "gpu": 0, "cmd": "coordinator change of course 07:1x: 14 unstarted lines pre-claimed (not run): B2cT_zebra150 HX1017_zebra150 H*_math200/zebra546 x4 CTRL B2old; 9 started lines finish", "at": "2026-12-21T07:14:39+09:00"}
+{"run_id": "E-0183-stop-unstarted", "event": "eta", "eta": "2026-12-21T11:00"}

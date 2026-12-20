@@ -20,3 +20,5 @@
 {"run_id": "E-0182-esc-g1", "event": "eta", "eta": "2026-12-21T08:30"}
 {"run_id": "E-0182-esc-g6", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 6, "cmd": "truth182.sh 6 b items_b.json S2 C", "at": "2026-12-21T06:39:21+09:00"}
 {"run_id": "E-0182-esc-g6", "event": "eta", "eta": "2026-12-21T08:30"}
+{"run_id": "E-0182-esc-g1", "event": "done", "where": "gs15 aqrl_main", "gpu": 1, "cmd": "STOPPED by coordinator (root-cause only): exact pids killed; HX1017_b complete, S1_b partial", "at": "2026-12-21T07:13:15+09:00"}
+{"run_id": "E-0182-esc-g6", "event": "done", "where": "gs15 aqrl_main", "gpu": 6, "cmd": "STOPPED by coordinator: S2_b complete, C_b partial", "at": "2026-12-21T07:13:15+09:00"}
