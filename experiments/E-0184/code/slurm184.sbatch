@@ -15,7 +15,7 @@ trap 'docker rm -f $NAME > /dev/null 2>&1' EXIT
 trap 'exit 143' TERM INT
 docker image inspect $IMAGE > /dev/null 2>&1 || docker load -i $IMAGE_TAR
 CPUS=$(grep Cpus_allowed_list /proc/self/status | awk '{print $2}')
-docker run --rm --name $NAME "${GPUFLAG[@]}" --cpuset-cpus $CPUS --ipc=host --user $(id -u):$(id -g) -e HOME=/tmp -e USER=leesangjun -e PYTHONDONTWRITEBYTECODE=1 -e BR=${BR:-br184} -e ENVF=${ENVF:-env184.sh} -e E126_LS=${E126_LS:-1073741824} ${E168_PLAN:+-e E168_PLAN=$E168_PLAN} \
+docker run --rm --name $NAME "${GPUFLAG[@]}" --cpuset-cpus $CPUS --ipc=host --user $(id -u):$(id -g) -e HOME=/tmp -e USER=leesangjun -e PYTHONDONTWRITEBYTECODE=1 -e BR=${BR:-br184} -e ENVF=${ENVF:-env184.sh} -e E126_LS=${E126_LS:-1073741824} -e E184_QDEC=${E184_QDEC:-1} ${E168_PLAN:+-e E168_PLAN=$E168_PLAN} \
   $MOUNTS --entrypoint bash $IMAGE -c "cd /SSD/actquant_rloop/work/rloop/experiments/E-0098 && source code/env.sh && cd /SSD/actquant_rloop/E-0184 && bash code/run184.sh $TAG 0 specs/$TAG.json $MFX" &
 wait $!; rc=$?; e=$(date +%s); echo "EXIT $rc $e"
 echo "{\"run_id\": \"$RID\", \"event\": \"done\", \"where\": \"slurm $(hostname -s)\", \"gpu\": \"$GPU\", \"rc\": $rc, \"wall_s\": $((e-s)), \"cmd\": \"$BR $TAG MF $MFX\", \"at\": \"$(date -Iseconds)\"}" >> $J
