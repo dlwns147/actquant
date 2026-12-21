@@ -1,0 +1,1 @@
+WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh audit 'rm -f logs/audit_paths.txt; source code/env185.sh; export CUDA_VISIBLE_DEVICES=0 E93_MF=1; python -u code/audit185.py logs/audit_paths.txt code/br185.py --spec specs/g14smoke.json --out out/audit_smoke.jsonl --no-graph > logs/audit.log 2>&1'

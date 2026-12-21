@@ -1,0 +1,1 @@
+for g in 0 1 2 3 4 5 6 7; do BRARGS=' ' bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/gs14w185.sh $g dev_0$g:88 & sleep 2; done; wait

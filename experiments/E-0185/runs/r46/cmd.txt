@@ -1,0 +1,1 @@
+g=0; for t in fmT_0 fmT_1 fmT_2 fmT_3 fmS_0 fmS_1 fmS_2 fmS_3; do bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/gs14w185.sh $g $t:14 & g=$((g+1)); sleep 2; done; wait

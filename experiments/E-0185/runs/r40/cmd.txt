@@ -1,0 +1,1 @@
+WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh decomp 'python3 code/decomp185.py ana/decomp.json out/e0ph_*.jsonl.probe.npz > logs/decomp.log 2>&1'

@@ -237,12 +237,13 @@ def exp1(a):
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); P = items_all(a)
     by = collections.defaultdict(dict); kl = collections.defaultdict(dict); ast = collections.defaultdict(lambda: collections.defaultdict(list))
-    for r in rows(a.dir, 'x1T_*.jsonl') + rows(a.dir, 'x1A_*.jsonl'):
+    for r in rows(a.dir, 'x1T_*.jsonl') + rows(a.dir, 'x1S_*.jsonl') + rows(a.dir, 'x1A_*.jsonl'):
         m = r['meta']; h = (m['hid'], m['window']); t_b = m['t_b']; g = r['gen']
         if m['window'] == 'T': y = dict(y=float(r['stopped']), y4k=float(TE_ID in g[t_b:t_b + 4096]))
         else: y = dict(y=float(fmt_ok_text(tok.decode(g), m['task'], P[m['item']].get('required_keys', []))), stop=float(r['stopped']))
         by[h][m['arm']] = y
-    for r in rows(a.dir, 'x1Tf_*.jsonl') + rows(a.dir, 'x1Af_*.jsonl'):
+    # forced rows: per-history jobs x1Tfh_* / packed x1Tfp_* (smokes x1Tf_smoke* excluded), struct stratum S x1Sfp_*, answer window x1Af_*
+    for r in rows(a.dir, 'x1Tfh_*.jsonl') + rows(a.dir, 'x1Tfp_*.jsonl') + rows(a.dir, 'x1Sfp_*.jsonl') + rows(a.dir, 'x1Af_*.jsonl'):
         m = r['meta']; h = (m['hid'], m['window']); s0 = max(1, r['stat_from']); t_b = m['t_b']; W = m['W']
         w = [r['st'][i][4] for i in range(len(r['st'])) if t_b <= s0 + i < t_b + W]
         kl[h][m['arm']] = float(np.mean(w)) if w else np.nan
@@ -252,7 +253,7 @@ def exp1(a):
             ast[(m['window'], m['arm'])]['hid'].append(m['hid'])
             ast[(m['window'], m['arm'])]['short'].append(st['shortfall_heads'] / max(st['heads'], 1))
     out = dict(level={}, rescue={}, dkl={}, contrasts={}, energy={}, decision={})
-    for win in ('T', 'A'):
+    for win in ('T', 'S', 'A'):
         H = [h for h in by if h[1] == win and 'R0' in by[h]]; armsF = sorted({an for h in H for an in by[h]})
         HK = [h for h in kl if h[1] == win and 'R0' in kl[h]]; armsK = sorted({an for h in HK for an in kl[h]})
         out['level'][win] = {an: boot([by[h][an]['y'] for h in H if an in by[h]]) for an in armsF}

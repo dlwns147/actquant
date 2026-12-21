@@ -1,0 +1,2620 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a298bd-2f5c-7c10-aa2a-0997be23ecfb
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for any large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls -la' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+  29 2400 PROMPT.md
+total 20
+drwxr-xr-x 2 leesangjun usercl  114 Dec 21 22:14 .
+drwxr-xr-x 3 leesangjun usercl   24 Dec 21 22:14 ..
+-rw-r--r-- 1 leesangjun usercl 2400 Dec 21 22:14 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl    0 Dec 21 22:14 check.md
+-rw-r--r-- 1 leesangjun usercl  982 Dec 21 22:14 codex.log
+-rw-r--r-- 1 leesangjun usercl 6971 Dec 21 22:14 finding.md
+-rw-r--r-- 1 leesangjun usercl   42 Dec 21 22:14 root.txt
+
+exec
+/bin/bash -lc 'cat PROMPT.md root.txt' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You check one finding of a research investigation, independently of the researcher who wrote it. You do not approve or block
+anything: the finding is recorded whatever you say, with your verdict and the level your check reached beside it.
+
+finding.md (this folder) is the researcher's statement. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185: its log.md (the
+notebook), code/, runs/rK/ (cmd.txt, code.tgz, log.txt), results.jsonl, jobs.jsonl. Read only; run nothing.
+
+Do, in this order, as far as the records allow:
+1. Trace each number in the finding to the raw output it comes from (a log line, a result file) and to the code that produced it.
+2. Recompute what can be recomputed from the raw outputs (means, differences, the comparison) and say whether it matches.
+3. Look for what would make the finding wrong: the comparison not on the same units or settings, a baseline weaker than the one on
+   record, leakage between fit and test, a bug in the code path that produced the number, a result that holds on the average only
+   (split by task, model, setting; read outputs where the average hides them), outcomes of this investigation that the finding leaves out.
+4. Give the strongest conclusion the verified evidence permits and what the researcher should do with it; when something could not
+   be settled, the single cheapest measurement that would settle it, its cost and what each outcome changes.
+
+End with this block:
+```
+learned: <the supported statement, narrowed or corrected where needed>
+next: <how to use it, or which decision to hold and why>
+evidence: <the decisive file:line and arithmetic>
+settle_by: <one run or measurement with its cost and decision rule | none>
+verdict: consistent | problem | unclear
+level: inspected | recomputed | rerun needed
+```
+/login2-data/leesangjun/SJ/actquant/rloop
+
+exec
+/bin/bash -lc 'cat finding.md; cd ../..; wc -lc log.md *.jsonl code/* runs/*/log.txt | head -50' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 712ms:
+# E-0185 finding: Exp 1 forced removal, Exp 0 decomposition, plan-level test
+
+Setup: Qwen3.5-4B, AWQ W4, KIVI K3 g128, PW-S8, HX1017 + quad dither (6,997,856 B). Prereg v2.1 (results/prereg.md); scoring code
+code/ana185.py (exp1), code/decomp185.py, code/fceil185.py; outputs results/exp1.json, decomp.json, fceil.json, g0qd.json, exp0.json.
+All CIs: bootstrap over histories (paired), 95 % percentile.
+
+## 1. Exp 1 forced, T window (40 capped HX1017 MATH histories, t_b = 1024, W = 256 writes)
+
+Readout: dKL(arm) = KL(EX || R0) - KL(EX || arm), mean per step over the window. EX = exact state; R0 = deployed.
+Every removal arm removes the same energy per write and head: 3.2 % of ||E||^2, rank 8 of 128. Energy matching passed (within 5 %).
+
+| arm | dKL | note |
+|---|---|---|
+| F (all of E) | 0.0205 [0.0176, 0.0239] | R0 level 0.0211 |
+| X (oracle top-8 of future-read Omega) | 0.0178 [0.0150, 0.0210] | 87 % of F |
+| Xw (unread directions) | -0.0000 [-0.0008, 0.0006] | |
+| R (random) | -0.0013 [-0.0030, 0.0011] | |
+| O (random, complement of V) | -0.0007 [-0.0018, 0.0005] | |
+| V (causal: top-8 of the last 64 queries) | -0.0012 [-0.0042, 0.0021] | |
+| X_1 (first write only) | -0.0006 [-0.0023, 0.0007] | |
+
+- Frozen mechanism verdict: **SUPPORTED**.
+  - X - R = +0.0191 [0.0167, 0.0216]; X - Xw = +0.0178 [0.0150, 0.0212].
+  - (X - R) / F = 0.93 [0.83, 1.01].
+- Engine floor: X - FLOOR = +0.0112 [0.0091, 0.0137]. The FLOOR arm is an eps 1e-3 perturbation, level 0.0066.
+- The D-channel arms are an idealised linear intervention (decision C). At X's effect size, the g0qd codec-path gap is 0.0023, about 8x smaller.
+- In-codec fold (error feedback through the real codec re-encode; primary readout, vs its own control FBZ):
+  - FBX: +0.0154 [0.0129, 0.0184] = 78 % of FBF (0.0197).
+  - FBX - FBR: +0.0159 [0.0138, 0.0181]. FBX - FBXw: +0.0153.
+  - FBV: -0.0001. FBZ vs R0: +0.0004 [-0.0003, 0.0012].
+- Timing: one write is not enough. X_W - X_1 = +0.0183. Removal must happen at every write of the window.
+- Layer groups, X - R:
+  - G0 (layers 0-4): +0.0019.
+  - G1 (5-9): +0.0042.
+  - G2 (10-14, holds J = 11, 12, 14): +0.0091.
+  - G3 (15-19): +0.0054.
+  - G4 (20-23): +0.0031.
+  - The group sum (0.024) is close to the whole (0.019).
+- **Prediction failed: the causal basis V does not carry the effect.**
+  - V - R = +0.0001; V_W - V_1 = -0.0009. causal_adequate = false.
+  - V_G4 is harmful: -0.0043 [-0.0062, -0.0020].
+  - So the frozen free-arm gate is NO-GO (free arms are also held by review 1221-2145).
+
+### Caveat: the manipulation check read_frac
+
+read_frac = sum ||dE^T g||^2 / sum ||E^T g||^2 over the 64 recorded future reads. It is **not** the share of read error removed:
+
+- After removal the read error is ||E^T (I - P) g||^2.
+- The reduction equals ||E^T P g||^2 plus a cross term, 2 <E^T P g, E^T (I - P) g>. The cross term is ignored here.
+- V shows read_frac 0.93 (above 1 in G4) with no KL effect. X shows 0.80.
+
+The KL arms are the valid readout. The read_frac values should not be read as captured damage.
+
+## 2. Exp 1 forced, struct stratum S (15 capped HX1017 JSON histories, t_b 1024; n = 15)
+
+S replicates T:
+- X: 0.0159 [0.0141, 0.0178] of F 0.0191, rel 0.97 [0.91, 1.03].
+- X - R: +0.0185. X - Xw: +0.0153.
+- Fold FBX: +0.0121 [0.0105, 0.0140]. FBX - FBR: +0.0153.
+- G2 again carries the largest share: X - R +0.0092.
+- Causal V is harmful:
+  - V_W: -0.0079 [-0.0115, -0.0040].
+  - V - R: -0.0054 [-0.0096, -0.0009].
+  - FBV: -0.0072.
+
+## 3. Exp 0 (16 calibration histories x 1536 tokens): read energy vs loss relevance
+
+Target 1 is the read-energy oracle: the residual seen by the next 64 reads. Target 2 is the Fisher-weighted oracle (S = 2 VJP samples).
+Spearman correlations:
+
+| | e2 | omega | causal | ev8 |
+|---|---|---|---|---|
+| oracle, across heads within width (frozen A) | 0.839 | 0.919 | 0.953 | 0.875 |
+| oracle, within layer x width (W) | 0.758 | 0.828 | 0.893 | 0.801 |
+| oracle, across layers (L) | 0.734 | 0.895 | 0.934 | 0.752 |
+| Fisher, A | 0.386 | 0.401 | 0.338 | 0.357 |
+| Fisher, W | 0.590 | 0.583 | 0.570 | 0.570 |
+| Fisher, L | 0.195 | 0.083 | 0.001 | 0.122 |
+
+- Frozen CAUSAL_CAPTURES = TRUE: causal - e2 (A) = +0.114 [0.112, 0.115].
+- Against the Fisher target, causal is worse than e2: A -0.048 [-0.054, -0.042]; W -0.020; L -0.194.
+- Fisher noise-ceiling proxy: split-half over the two G samples, Spearman-Brown corrected, on the windowed G factor.
+  - W: 0.945 (direction) / 0.977 (norm). L: 0.977 / 0.983.
+  - The ceiling is above 0.8, so by the coordinator's rule the Fisher failure **stands**. It is mainly an across-layer failure.
+- Caveats:
+  - The across-layer part depends on the per-layer Fisher scale sc. That scale assumes the engine output o equals the HF norm input; this is not verified numerically.
+  - The proxy covers only the G factor, not the read direction.
+- Codec gain (median per head, no CI):
+  - 2-bit heads: 6.6 at eps 0.01 and 2.2 at eps 0.1. Heads at 3-8 bits: 1.0-1.5.
+  - J vs non-J at 2 bits: codec gain 5.6 vs 6.7, read visibility 1.9x higher in J, oracle 4.3x higher in J.
+  - Across heads, codec gain anti-correlates with read visibility (rho -0.45).
+
+## 4. Plan-level rejection test (rule frozen before computing)
+
+Prices per head come from Exp 0 at the HX1017 width b0. They are scaled to other widths as e2(b) = e2(b0) 4^(b0 - b), times the per-head ratio P / e2.
+dC is computed for the E-0184 exchanges.
+
+The pass rule: dC(W+) < dC(Wc); Wq03 and Weq lie between W+ and Wc; donor cost of Weq46 > donor cost of Weq03.
+
+**No price passes.** The history-bootstrap pass share is 0.00 for e2, omega, causal, Fisher and oracle.
+
+| price | dC(W+) | dC(Wc) |
+|---|---|---|
+| e2 | -0.42 | -5.66 |
+| omega | -7.5e-6 | -1.1e-4 |
+| causal | -1.7e-4 | -7.9e-3 |
+| oracle | -1.3e-4 | -4.8e-3 |
+
+- Every write-time price rates Wc (layers 17-23 upgraded) as the larger cost cut. E-0184 measured the opposite: W+ +33.3 pp rescue, Wc null.
+- The Fisher price gets W+ < Wc and the donor order right (Weq46 +0.0040 > Weq03 +0.0032). It fails because Wq03 (+0.0144) and Weq (+0.0048) lie above Wc.
+- The sensitivity variant (per-layer empirical width medians) is confounded by the plan's own allocation (it gives dC(W+) > 0), so it is not informative.
+
+## Reading
+
+- The damage of a quad write is carried by the small part of its residual that future queries will read. That part is the top 8 of 128 directions, 3.2 % of the energy, 87 % of the KL effect.
+- The damage must be removed at every write and concentrates in layers 10-14. It holds through the real codec (fold).
+- The obvious write-time estimate of that direction, the subspace of recent queries, does not find it. It is harmful in layers 20-23.
+- Write-time prices built from residual energy, static omega, causal read energy or the sampled Fisher misrank the E-0184 equal-byte exchanges.
+- Open: whether the future-read subspace is a stable per-head property. This is the CPU diagnostic stab185 (frozen 12-21), running now.
+   141  50802 log.md
+   455  93176 jobs.jsonl
+    42  14938 results.jsonl
+   393  31699 code/ana185.py
+   216  12919 code/br184b.py
+    53   3390 code/br184q.py
+   195  13248 code/br185.py
+    37   2845 code/dev185.py
+     5    679 code/env185.sh
+    41   2958 code/fceil185.py
+    29   2028 code/g0qd185.py
+    15   1374 code/gs14w185.sh
+   627  42669 code/hook185.py
+    88   9181 code/mkprompts185.py
+   334  21470 code/mkspecs185.py
+     3    351 code/put.sh
+    12   1100 code/run185.sh
+    78   4758 code/sens185.py
+     9   1006 code/sjob185.sh
+    11   1075 code/sjobcmd185.sh
+    24   2123 code/slurm185.sbatch
+    24   2092 code/slurm185cmd.sbatch
+    67   4811 code/stab185.py
+   278  22516 code/test185.py
+   141  13712 code/test_specs185.py
+     4    247 runs/r1/log.txt
+     4    244 runs/r10/log.txt
+     4    244 runs/r11/log.txt
+     4    244 runs/r12/log.txt
+     4    245 runs/r13/log.txt
+     4    248 runs/r14/log.txt
+     4    246 runs/r15/log.txt
+     3    218 runs/r16/log.txt
+     4    252 runs/r17/log.txt
+     4    244 runs/r18/log.txt
+     3    218 runs/r19/log.txt
+     4    247 runs/r2/log.txt
+     4    247 runs/r20/log.txt
+     4    248 runs/r21/log.txt
+     4    249 runs/r22/log.txt
+     3    216 runs/r23/log.txt
+     4    247 runs/r24/log.txt
+    34   3427 runs/r25/log.txt
+    82   8555 runs/r26/log.txt
+     4    249 runs/r27/log.txt
+    32   3185 runs/r28/log.txt
+     6    460 runs/r29/log.txt
+     4    248 runs/r3/log.txt
+    24   2367 runs/r30/log.txt
+    24   2463 runs/r31/log.txt
+wc: write error
+
+exec
+/bin/bash -lc "cd ../..; ls -lh results | head -50; grep -nE 'decomp|stab185|fceil|exp1.json|g0qd' log.md | cut -c1-330; grep -nE 'def |FBZ|read_frac|FLOOR|adequate|SUPPORTED|energy' code/ana185.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+total 1.1M
+-rw-r--r-- 1 leesangjun usercl 6.5K Dec 21 22:11 decomp.json
+-rw-r--r-- 1 leesangjun usercl 921K Dec 21 21:45 exp0.json
+-rw-r--r-- 1 leesangjun usercl  46K Dec 21 22:11 exp1.json
+-rw-r--r-- 1 leesangjun usercl  791 Dec 21 22:11 fceil.json
+-rw-r--r-- 1 leesangjun usercl 6.9K Dec 21 22:13 finding_exp1.md
+-rw-r--r-- 1 leesangjun usercl 1.5K Dec 21 22:11 g0qd.json
+-rw-r--r-- 1 leesangjun usercl  13K Dec 21 18:50 prereg.md
+-rw-r--r-- 1 leesangjun usercl 1.3K Dec 21 20:14 prereg_code.sha256
+-rw-r--r-- 1 leesangjun usercl 1.1K Dec 21 18:40 prereg_code_v1.sha256
+-rw-r--r-- 1 leesangjun usercl 8.9K Dec 21 18:40 prereg_v1.md
+drwxr-xr-x 2 leesangjun usercl   76 Dec 21 18:04 prompts_c
+drwxr-xr-x 2 leesangjun usercl   76 Dec 21 18:34 prompts_d
+34:- 2026-12-21 19:00 G0q cause analysis (designed before output): hypothesis H-fp8: the direct path re-quantises the perturbation's consequences (the new write delta = beta(v - a S^T k) includes -beta a (p dv^T)^T k and is stored fp8 in the queue with a per-row scale; downstream codecs see inputs that differ by rounding-level a
+35:- 2026-12-21 19:01 run E-0185-r13 started (1 GPU x 0.3 h, code 6e250652bb0a2009): G0q cause test g0qd: eps 0.5/2/8 DIRECT vs DCH vs BASE + FLOOR eps 1e-3
+37:- 2026-12-21 19:10 g0qd DECISION RULE FROZEN (before any g0qd output; coordinator ack). Per item and eps e in {0.5, 2, 8}: gap_e = mean per-step KL(DIRECT_e || DCH_e), ctrl_e = KL(DIRECT_e || BASE_e), floor = KL(FLOOR || BASE_0.5), over steps n 64-95 up to that row's first token divergence from its reference (st index n = max
+38:- 2026-12-21 19:11 Amendment after G0q (coordinator), before any Exp 1 output and before g0qd output: forced rows get a FLOOR arm (qperturb eps 1e-3 at t_b on all layers, klref R0); ana185 exp1 reports vs_floor = dKL(arm) - KL(R0||FLOOR) per history (an arm effect counts only if this CI excludes 0) and FLOOR_level. Scorer ind
+39:- 2026-12-21 19:14 g0qd scorer code/g0qd185.py (implements the frozen rule; sha ad7010eb) written before g0qd output.
+42:- 2026-12-21 19:24 result: g0qd (G0q cause test, frozen rule): verdict UNRESOLVED; my prediction (flat gap at the rounding floor) FAILED. Pooled geometric means, steps 64-95 up to each row's token divergence: gap KL(DIRECT||DCH) 0.0023 / 0.0057 / 0.037 at eps 0.5 / 2 / 8; control KL(DIRECT||BASE) 0.049 / 9.9 / 15.7; FLOOR (ep
+44:- 2026-12-21 19:28 DECISION (coordinator, option C), before any Exp 1 output: (A) run the forced D-arms now, read strictly as an idealised linear intervention: every forced arm reported vs the per-history FLOOR arm and vs the g0qd gap-vs-effect curve at matched perturbation size (the codec-path discrepancy expected at an effe
+45:- 2026-12-21 19:28 MECHANISM LEAD (no extra run now): g0qd shows the codec path amplifies a state difference inside the queue period (gap grows superlinearly with eps; 0.3-5 nats by n=66-68 at eps 8): re-quantisation through the fp8 queue + dithered codec turns small input differences into step-size differences. Codec sensiti
+52:- 2026-12-21 19:50 Exp 1 build (after decision C, before any Exp 1 output): forced rows add in-codec fold arms FBZ (control: same re-encode path, dE = 0), FBF_W, FBX_W, FBXw_W, FBV_W, FBR_W (common target); fold effects read vs FBZ. For speed, forced-row bases are computed once per history and step (shared future record; V = 
+71:- 2026-12-21 20:08 result r13: g0qd: verdict UNRESOLVED (gap 0.0023/0.0057/0.037 vs ctrl 0.049/9.9/15.7 at eps 0.5/2/8)
+114:- 2026-12-21 21:50 run E-0185-r36 started (1 GPU x 0.3 h, code 42e86797d52a56b2): Fisher noise-ceiling proxy fceil185 on 16 sens files (CPU work in container on an L40S slot)
+122:- 2026-12-21 21:58 PLAN-LEVEL REJECTION TEST FROZEN (review 1221-2145, before computing). Prices per head (j,h) at width b from Exp 0 (16 histories; per-head median over slots at the HX1017 width b0): e2_h(b) = e2_h(b0) * 4^(b0 - b) (uniform-quantiser noise scaling, assumption); price_P(h,b) = r_P(h) * e2_h(b) with r_P = med
+123:- 2026-12-21 21:58 run E-0185-r40 started (1 GPU x 0.3 h, code 42e86797d52a56b2): CPU: Exp 0 W/L decomposition, Fisher ceiling W/L, frozen plan-level rejection test (container on an L40S slot)
+129:- 2026-12-21 22:07 Exp 1 forced panel complete: T 40 histories (c001-c004, c005, c042, c043 single RTXPro6000 jobs; 33 packed on L40S), S 15 histories (packed on L40S). ana185 exp1 now reads x1Tfh_* / x1Tfp_* / x1Sfp_* (smokes excluded; S scored as its own window); g0qd pooled recomputed from out/g0qd_00.jsonl by the frozen 
+130:- 2026-12-21 22:07 run E-0185-r42 started (1 GPU x 0.3 h, code d3d09fae8bbc1d10): Exp 1 forced scoring (ana185 exp1, T + S) + g0qd pooled (CPU in container on an L40S slot)
+131:- 2026-12-21 22:11 result r42: Exp 1 forced, T window (40 capped HX1017 MATH histories, t_b 1024, W 256 writes, KL(EX||arm) per step, paired by history): frozen mechanism verdict SUPPORTED. F (remove all of E) dKL 0.0205 [0.0176, 0.0239] of R0 level 0.0211; oracle X (rank 8 of 128 = 3.2 % of E energy, 80 % of the future-read
+133:- 2026-12-21 22:11 result r40: Exp 0 decomposition + Fisher noise ceiling (review 1221-2145 task 2a). Read-energy oracle: causal predicts within layer x width (W) rho 0.893 and across layers (L) 0.934; causal - e2 W +0.134 [0.131, 0.138], L +0.200. Fisher-weighted oracle: W all predictors 0.57-0.59 (causal - e2 -0.020 [-0.02
+137:- 2026-12-21 22:13 run E-0185-r43 started (1 GPU x 0.5 h, code d3d09fae8bbc1d10): CPU stable-subspace diagnostic stab185 on the 55 Exp 1 records (container on an L40S slot, CUDA hidden)
+138:- 2026-12-21 22:13 result r43: stab185 first submit cancelled by me before it computed anything (memory design: all writes held at once); rewritten to stream writes, rerun
+139:- 2026-12-21 22:13 run E-0185-r44 started (1 GPU x 0.6 h, code d990148b79475373): CPU stable-subspace diagnostic stab185 (streaming) on the 55 Exp 1 records (container on an L40S slot, CUDA hidden)
+140:- 2026-12-21 22:14 results/finding_exp1.md written (T, S, Exp 0 W/L + Fisher ceiling, plan-level test, read_frac cross-term caveat). stab185 implementation note: pooled calibration covariances are trace-normalised per history before summing (no history dominates); otherwise as frozen.
+15:def boot(v):
+22:def excl0(b): return b['n'] > 0 and (b['lo'] > 0 or b['hi'] < 0)
+25:def rows(d, pat):
+33:def exp0(a):
+69:    def agg(grp):
+92:def spearman(x, y):
+103:def ordering(files, plan):
+107:    causal = full-rank estimate from the last 64 reads r (h_eff / 64 sum ||E^T r||^2); ev8 = energy in the causal rank-8 query subspace (the V arm).
+133:    def gspear(d, keys, tgt):
+173:def gates(a):
+175:    def load(tag): return {r['rid']: r for r in rows(d, f'{tag}*.jsonl')}
+178:    def klwin(r, ref_rows, lo, hi):
+201:def items_all(a):
+206:def x4(a):
+210:    def fo(r): return float(fmt_ok_text(tok.decode(r['gen']), 'struct', P[r['meta']['item']]['required_keys']))
+228:def fmt_ok_text(text, task, keys):
+234:def exp1(a):
+255:    out = dict(level={}, rescue={}, dkl={}, contrasts={}, energy={}, decision={})
+263:        out['dkl'][win] = {an: boot(dk(an, HK)) for an in armsK if an not in ('R0', 'EX', 'FLOOR') and not an.startswith('FB')}
+265:        # engine floor (coordinator, after G0q): an arm counts only if its dKL exceeds the per-history FLOOR KL (KL(R0 || FLOOR)), CI excl 0
+266:        out.setdefault('vs_floor', {})[win] = {an: boot([kl[h]['R0'] - kl[h][an] - kl[h]['FLOOR'] for h in HK if an in kl[h] and 'FLOOR' in kl[h] and np.isfinite(kl[h][an])])
+267:                                              for an in armsK if an not in ('R0', 'EX', 'FLOOR')}
+268:        out['dkl'][win]['FLOOR_level'] = boot([kl[h]['FLOOR'] for h in HK if 'FLOOR' in kl[h]])
+269:        # (B) in-codec fold arms: effect vs their own control FBZ (same re-encode path): dKL_fold(x) = KL(EX||FBZ) - KL(EX||x)
+270:        fo = [an for an in armsK if an.startswith('FB') and an != 'FBZ']
+271:        out.setdefault('fold', {})[win] = {an: boot([kl[h]['FBZ'] - kl[h][an] for h in HK if 'FBZ' in kl[h] and an in kl[h] and np.isfinite(kl[h][an])]) for an in fo}
+274:                                 'FBZ_vs_R0': boot([kl[h]['FBZ'] - kl[h]['R0'] for h in HK if 'FBZ' in kl[h]])})
+288:        out['energy'][win] = {an: dict(rem_over_e2=float(np.sum(v['rem']) / max(np.sum(v['e2']), 1e-30)), rem_over_target=float(np.sum(v['rem']) / max(np.sum(v['target']), 1e-30)),
+290:                                       read_frac=float(np.nansum(v['read_rem']) / np.nansum(v['read_e'])) if np.isfinite(np.nansum(v['read_e'])) and np.nansum(v['read_e']) > 0 else None)
+292:        EN = out['energy'][win]
+293:        def matched(x, y_):     # energy-matching gate (review v2): removed energy / residual energy within 5 % between the compared arms
+298:        dec = dict(G1_median_KL_ratio_F=g1, G1_pass=g1 is not None and g1 <= 0.25, F_strength=dF, F_adequate=bool(excl0(dF) and dF['m'] > 0))
+309:        cX, cR = (EN.get('X_W') or {}).get('read_frac'), (EN.get('R_W') or {}).get('read_frac')
+311:        dec.update(rel_X_minus_R_over_F=rel, oracle_capture=dict(X=cX, R=cR, Xw=(EN.get('Xw_W') or {}).get('read_frac'), V=(EN.get('V_W') or {}).get('read_frac'),
+312:                                                                   O=(EN.get('O_W') or {}).get('read_frac')), equivalence_margin=margin,
+313:                   energy_matched=dict(X_R=matched('X_W', 'R_W'), X_Xw=matched('X_W', 'Xw_W'), V_R=matched('V_W', 'R_W'), V_O=matched('V_W', 'O_W')))
+314:        if not (dec['G1_pass'] and dec['F_adequate']): mech = 'INADEQUATE (channel gate or F strength failed): nothing read'
+315:        elif not (dec['energy_matched']['X_R'] and dec['energy_matched']['X_Xw']): mech = 'WITHHELD (removed energy not matched within 5 %)'
+316:        elif pos(xr) and pos(xw): mech = 'SUPPORTED (oracle read-visible part carries the damage)'
+318:        elif rel and rel['lo'] is not None and -margin < rel['lo'] and rel['hi'] < margin: mech = 'REJECTED (X - R equivalent to 0 within the margin, at adequate F strength)'
+322:        dec['causal_adequate'] = bool(pos(C['V_W-R_W']) and pos(C['V_W-O_W']) and dX and dV and dX['m'] > 0 and dV['m'] >= 0.5 * dX['m'] and dec['energy_matched']['V_R'] and dec['energy_matched']['V_O'])
+323:        dec['causal_direction_capture'] = (cV / cX) if ((cV := (EN.get('V_W') or {}).get('read_frac')) is not None and cX) else None
+324:        dec['free_arms_go'] = bool(mech.startswith('SUPPORTED') and dec['causal_adequate'])
+331:            if pos(vr) and pos(vo) and Fr and Vr and Vr['m'] >= 0.5 * Fr['m']: dec['behaviour'] = 'SUPPORTED (causal V removal rescues at the cap)'
+332:            elif not excl0(vr): dec['behaviour'] = 'CAUSAL NULL (V == R at the cap: predictor inadequate unless the oracle mechanism is REJECTED)'
+340:def exp2a(a):
+355:def exp2b(a):
+
+exec
+/bin/bash -lc "cd ../..; cat runs/r42/log.txt; cat results/decomp.json results/fceil.json; ls; grep -nE '"'^(  |    )"[''^"]+":'"' results/exp1.json | cut -c1-90; cat runs/r40/cmd.txt" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+START 1797858434
+sbatch: [36m[GSAI 안내][0m --time 이 지정되지 않아 파티션 기본값(최대 3일)으로 설정됩니다. 예상 시간을 지정하면 스케줄링에 유리합니다.
+E-0185-slurm-ana_exp1 1864408
+EXIT 0 1797858444
+{
+ "n_slots": 1071360,
+ "W_oracle": {
+  "rho_e2": {
+   "m": 0.7583986469289201,
+   "lo": 0.7543692130336416,
+   "hi": 0.762198585595633,
+   "n": 16
+  },
+  "rho_omega": {
+   "m": 0.8278202259545256,
+   "lo": 0.8240813736905299,
+   "hi": 0.8314679010542564,
+   "n": 16
+  },
+  "rho_causal": {
+   "m": 0.8927116394270151,
+   "lo": 0.8915111803660594,
+   "hi": 0.8939295051319854,
+   "n": 16
+  },
+  "rho_ev8": {
+   "m": 0.8011927238043255,
+   "lo": 0.7973989720050412,
+   "hi": 0.8048893824788669,
+   "n": 16
+  },
+  "causal_minus_e2": {
+   "m": 0.134312992498095,
+   "lo": 0.1308544280599525,
+   "hi": 0.13796293540409935,
+   "n": 16
+  },
+  "omega_minus_e2": {
+   "m": 0.06942157902560554,
+   "lo": 0.06670250065052681,
+   "hi": 0.07183981351142776,
+   "n": 16
+  }
+ },
+ "L_oracle": {
+  "rho_e2": {
+   "m": 0.7341656767865699,
+   "lo": 0.7294816003614097,
+   "hi": 0.738654541133428,
+   "n": 16
+  },
+  "rho_omega": {
+   "m": 0.8954584940117889,
+   "lo": 0.8910085266256977,
+   "hi": 0.8990245281227849,
+   "n": 16
+  },
+  "rho_causal": {
+   "m": 0.9337653236968071,
+   "lo": 0.9317132617971516,
+   "hi": 0.9358394456878656,
+   "n": 16
+  },
+  "rho_ev8": {
+   "m": 0.7522861752423302,
+   "lo": 0.7466873899238629,
+   "hi": 0.7580091771294519,
+   "n": 16
+  },
+  "causal_minus_e2": {
+   "m": 0.1995996469102373,
+   "lo": 0.19483319110407252,
+   "hi": 0.20453837979740946,
+   "n": 16
+  },
+  "omega_minus_e2": {
+   "m": 0.16129281722521902,
+   "lo": 0.1565619568993372,
+   "hi": 0.16603184416372638,
+   "n": 16
+  }
+ },
+ "W_oraclew": {
+  "rho_e2": {
+   "m": 0.5901403166522297,
+   "lo": 0.5828463410922716,
+   "hi": 0.5983148243164504,
+   "n": 16
+  },
+  "rho_omega": {
+   "m": 0.5828400964582579,
+   "lo": 0.575522555111859,
+   "hi": 0.5909064323485538,
+   "n": 16
+  },
+  "rho_causal": {
+   "m": 0.5697121453138356,
+   "lo": 0.5631624038948153,
+   "hi": 0.5764237686943273,
+   "n": 16
+  },
+  "rho_ev8": {
+   "m": 0.5695018181755588,
+   "lo": 0.5624471522279437,
+   "hi": 0.5770168744736709,
+   "n": 16
+  },
+  "causal_minus_e2": {
+   "m": -0.020428171338393947,
+   "lo": -0.026500134693234024,
+   "hi": -0.014113319681468058,
+   "n": 16
+  },
+  "omega_minus_e2": {
+   "m": -0.0073002201939717515,
+   "lo": -0.01174221503094049,
+   "hi": -0.0029905543409802907,
+   "n": 16
+  }
+ },
+ "L_oraclew": {
+  "rho_e2": {
+   "m": 0.1949578778015827,
+   "lo": 0.17512496969823008,
+   "hi": 0.2147792684580391,
+   "n": 16
+  },
+  "rho_omega": {
+   "m": 0.0827477316388489,
+   "lo": 0.06506494228064248,
+   "hi": 0.1047704499531934,
+   "n": 16
+  },
+  "rho_causal": {
+   "m": 0.0005495524376732818,
+   "lo": -0.020417340363764087,
+   "hi": 0.025355745942664962,
+   "n": 16
+  },
+  "rho_ev8": {
+   "m": 0.12203145203448246,
+   "lo": 0.09050425650700977,
+   "hi": 0.15334625689685355,
+   "n": 16
+  },
+  "causal_minus_e2": {
+   "m": -0.19440832536390942,
+   "lo": -0.20657281990056395,
+   "hi": -0.18216049013723434,
+   "n": 16
+  },
+  "omega_minus_e2": {
+   "m": -0.11221014616273381,
+   "lo": -0.1256622850790711,
+   "hi": -0.09840575187801295,
+   "n": 16
+  }
+ },
+ "ceiling_dir_W": {
+  "split_half": {
+   "m": 0.8078594168913458,
+   "lo": 0.7994620012318637,
+   "hi": 0.8154023735888501,
+   "n": 16
+  },
+  "sb2": 0.893719289612107,
+  "ceiling": 0.9453672776292329
+ },
+ "ceiling_dir_L": {
+  "split_half": {
+   "m": 0.9134510016290099,
+   "lo": 0.9072155683730359,
+   "hi": 0.9190771123884753,
+   "n": 16
+  },
+  "sb2": 0.9547681135825757,
+  "ceiling": 0.9771223636692468
+ },
+ "ceiling_norm_W": {
+  "split_half": {
+   "m": 0.9129863749969651,
+   "lo": 0.9080125955208984,
+   "hi": 0.9175383588816759,
+   "n": 16
+  },
+  "sb2": 0.9545142473881065,
+  "ceiling": 0.9769924500159183
+ },
+ "ceiling_norm_L": {
+  "split_half": {
+   "m": 0.9347299378806246,
+   "lo": 0.9285302038869238,
+   "hi": 0.9405526442519576,
+   "n": 16
+  },
+  "sb2": 0.9662639933142945,
+  "ceiling": 0.9829872803420675
+ },
+ "plan_4pow": {
+  "dC": {
+   "Wp": {
+    "e2": -0.4217747632009635,
+    "omega": -7.4698211224864944e-06,
+    "causal": -0.00017387006970175545,
+    "oraclew": -0.0023568806020405285,
+    "oracle": -0.0001317564928843391
+   },
+   "Wc": {
+    "e2": -5.663288973730845,
+    "omega": -0.00010687468586230119,
+    "causal": -0.007942984998172689,
+    "oraclew": -0.0003485215783118824,
+    "oracle": -0.0047581581505299194
+   },
+   "Weq": {
+    "e2": 22.983467772133174,
+    "omega": 0.0004995272671295934,
+    "causal": 0.023981921299188594,
+    "oraclew": 0.004774515477635613,
+    "oracle": 0.022927344501933483
+   },
+   "Weq03": {
+    "e2": 22.634273012120396,
+    "omega": 0.000494692879696572,
+    "causal": 0.02368635830010844,
+    "oraclew": 0.0007934841573261496,
+    "oracle": 0.022732681355883563
+   },
+   "Weq46": {
+    "e2": -0.0725800031881848,
+    "omega": -2.635433689465209e-06,
+    "causal": 0.00012169292937839984,
+    "oraclew": 0.001624150718268935,
+    "oracle": 6.290665316557883e-05
+   },
+   "Wq03": {
+    "e2": 87.66785268413584,
+    "omega": 0.0019084768646799762,
+    "causal": 0.08956448274080116,
+    "oraclew": 0.01442456976855677,
+    "oracle": 0.08262777425364538
+   }
+  },
+  "PASS": {
+   "e2": false,
+   "omega": false,
+   "causal": false,
+   "oraclew": false,
+   "oracle": false
+  },
+  "boot_share_pass": {
+   "e2": 0.0,
+   "omega": 0.0,
+   "causal": 0.0,
+   "oraclew": 0.0,
+   "oracle": 0.0
+  }
+ },
+ "plan_empirical": {
+  "dC": {
+   "Wp": {
+    "e2": 0.24673843569459464,
+    "omega": 8.324818540095337e-06,
+    "causal": 1.9716163671562393e-05,
+    "oraclew": 0.002169268937248935,
+    "oracle": 5.8426561722084373e-05
+   },
+   "Wc": {
+    "e2": 202.62942518367876,
+    "omega": 0.0035321839447746894,
+    "causal": 0.1842832777667095,
+    "oraclew": 0.012148891403119384,
+    "oracle": 0.16260088598719905
+   },
+   "Weq": {
+    "e2": 0.24659723011915896,
+    "omega": 1.0506324244589414e-05,
+    "causal": 0.00014476304099017502,
+    "oraclew": 0.0023011857548488972,
+    "oracle": 0.00015452587991152838
+   },
+   "Weq03": {
+    "e2": 0.24377354930818854,
+    "omega": 1.0438271151823168e-05,
+    "causal": 0.00014086561556521973,
+    "oraclew": 0.002248729184945859,
+    "oracle": 0.00015172949460829293
+   },
+   "Weq46": {
+    "e2": 0.24956211650556506,
+    "omega": 8.392871632861583e-06,
+    "causal": 2.3613589096517694e-05,
+    "oraclew": 0.002221725507151973,
+    "oracle": 6.122294702531981e-05
+   },
+   "Wq03": {
+    "e2": -0.11041228483664739,
+    "omega": 2.751258073670969e-06,
+    "causal": -0.00022479550830612947,
+    "oraclew": 0.0021128463519015255,
+    "oracle": -2.052967143465684e-05
+   }
+  },
+  "PASS": {
+   "e2": false,
+   "omega": false,
+   "causal": false,
+   "oraclew": false,
+   "oracle": false
+  }
+ }
+}{
+ "norm_A": {
+  "split_half": {
+   "m": 0.9693513319473791,
+   "lo": 0.9651656349466234,
+   "hi": 0.9729037229547025,
+   "n": 16
+  },
+  "sb2": 0.9844371760612597,
+  "ceiling": 0.9921880749440902
+ },
+ "norm_B": {
+  "split_half": {
+   "m": 0.6030367954466824,
+   "lo": 0.5453162332226382,
+   "hi": 0.6567188468452256,
+   "n": 16
+  },
+  "sb2": 0.7523680019816983,
+  "ceiling": 0.8673914929152224
+ },
+ "dir_A": {
+  "split_half": {
+   "m": 0.9389351525482188,
+   "lo": 0.9340019398810694,
+   "hi": 0.943277378501203,
+   "n": 16
+  },
+  "sb2": 0.9685059877471779,
+  "ceiling": 0.9841270180963319
+ },
+ "dir_B": {
+  "split_half": {
+   "m": 0.5273368236242122,
+   "lo": 0.4766084473546101,
+   "hi": 0.5749379447619103,
+   "n": 16
+  },
+  "sb2": 0.6905311460675668,
+  "ceiling": 0.8309820371509644
+ }
+}checks
+code
+codeq
+ideas
+jobs.jsonl
+log.md
+plan.md
+plan_v2.md
+results
+results.jsonl
+reviews
+runs
+3:  "T": {},
+4:  "T_y4k_diagnostic": {},
+5:  "S": {},
+6:  "A": {}
+9:  "T": {},
+10:  "S": {},
+11:  "A": {}
+14:  "T": {
+16:    "m": 0.020545166015624998,
+17:    "lo": 0.017648407958984376,
+18:    "hi": 0.023929162109374996,
+19:    "n": 40
+22:    "m": -0.0007344628906250001,
+23:    "lo": -0.0017709873046875002,
+24:    "hi": 0.0005214858398437502,
+25:    "n": 40
+28:    "m": -0.00023457031249999962,
+29:    "lo": -0.0009649038085937496,
+30:    "hi": 0.00046530053710937605,
+31:    "n": 40
+34:    "m": -0.0003676464843750002,
+35:    "lo": -0.001197452636718751,
+36:    "hi": 0.0003946894531249998,
+37:    "n": 40
+40:    "m": 4.708984374999984e-05,
+41:    "lo": -0.0008852399902343752,
+42:    "hi": 0.0009340627441406243,
+43:    "n": 40
+46:    "m": -0.0012850878906249994,
+47:    "lo": -0.0021309477539062493,
+48:    "hi": -0.0005805095214843742,
+49:    "n": 40
+52:    "m": -0.0005713281249999994,
+53:    "lo": -0.0010305100097656237,
+54:    "hi": -8.291723632812429e-05,
+55:    "n": 40
+58:    "m": -0.00133861328125,
+59:    "lo": -0.0030489965820312496,
+60:    "hi": 0.0011237622070312489,
+61:    "n": 40
+64:    "m": -0.00032692382812499996,
+65:    "lo": -0.0012532868652343756,
+66:    "hi": 0.0006601389160156242,
+67:    "n": 40
+70:    "m": 0.00103240234375,
+71:    "lo": -0.0005052097167968755,
+72:    "hi": 0.0033923564453124983,
+73:    "n": 40
+76:    "m": 0.00054212890625,
+77:    "lo": -0.0007172902832031252,
+78:    "hi": 0.0017339067382812498,
+79:    "n": 40
+82:    "m": 0.004894423828124999,
+83:    "lo": 0.0033917941894531247,
+84:    "hi": 0.0063214802246093745,
+85:    "n": 40
+88:    "m": 0.0015343457031250002,
+89:    "lo": 0.00010887866210937476,
+90:    "hi": 0.003663354003906249,
+91:    "n": 40
+94:    "m": -0.004252099609375,
+95:    "lo": -0.006212164794921877,
+96:    "hi": -0.0020470698242187513,
+97:    "n": 40
+100:    "m": -0.0012327929687499996,
+101:    "lo": -0.004182423828125,
+102:    "hi": 0.0020758354492187506,
+103:    "n": 40
+106:    "m": -0.0005685644531250002,
+107:    "lo": -0.0022720610351562504,
+108:    "hi": 0.0006739399414062492,
+109:    "n": 40
+112:    "m": 0.0016299609374999997,
+113:    "lo": -0.00014714624023437503,
+114:    "hi": 0.0042783937988281244,
+115:    "n": 40
+118:    "m": 0.003817666015625,
+119:    "lo": 0.002703575439453125,
+120:    "hi": 0.004880853759765624,
+121:    "n": 40
+124:    "m": 0.009192763671875001,
+125:    "lo": 0.007786516357421875,
+126:    "hi": 0.010577046874999997,
+127:    "n": 40
+130:    "m": 0.0040739453125000005,
+131:    "lo": 0.002717548095703126,
+132:    "hi": 0.006253327880859374,
+133:    "n": 40
+136:    "m": 0.0025377734375000003,
+137:    "lo": 0.0013245600585937494,
+138:    "hi": 0.004535510253906251,
+139:    "n": 40
+142:    "m": 0.017765419921874998,
+143:    "lo": 0.015046330322265627,
+144:    "hi": 0.02099384765625,
+145:    "n": 40
+148:    "m": -4.4384765624999753e-05,
+149:    "lo": -0.0007645817871093745,
+150:    "hi": 0.0005669875488281255,
+151:    "n": 40
+154:    "m": 0.021092607421875,
+155:    "lo": 0.01814926806640625,
+156:    "hi": 0.024521099365234375,
+157:    "n": 40
+160:    "m": 0.0065982714843749995,
+161:    "lo": 0.0056565537109375,
+162:    "hi": 0.007601407958984375,
+163:    "n": 40
+166:  "S": {
+168:    "m": 0.019083906249999998,
+169:    "lo": 0.01737181315104167,
+170:    "hi": 0.020878782552083332,
+171:    "n": 15
+174:    "m": 0.0003693750000000007,
+175:    "lo": -0.0005342858072916659,
+176:    "hi": 0.0013001236979166668,
+177:    "n": 15
+180:    "m": 0.000823567708333334,
+181:    "lo": -0.00016694401041666575,
+182:    "hi": 0.001938831380208333,
+183:    "n": 15
+186:    "m": -0.000529114583333333,
+187:    "lo": -0.001662045572916666,
+188:    "hi": 0.0005371979166666665,
+189:    "n": 15
+192:    "m": 0.0002709895833333337,
+193:    "lo": -0.0003614414062499989,
+194:    "hi": 0.0009326718750000001,
+195:    "n": 15
+198:    "m": -0.0018132812499999994,
+199:    "lo": -0.002348186848958332,
+200:    "hi": -0.0012756210937499993,
+201:    "n": 15
+204:    "m": -0.000549557291666666,
+205:    "lo": -0.0007622929687500002,
+206:    "hi": -0.00033158528645833217,
+207:    "n": 15
+210:    "m": -0.0025372135416666663,
+211:    "lo": -0.003691642578124999,
+212:    "hi": -0.0014781562500000005,
+213:    "n": 15
+216:    "m": 0.0008509635416666674,
+217:    "lo": -3.131705729166549e-05,
+218:    "hi": 0.001650985677083333,
+219:    "n": 15
+222:    "m": 0.0010131510416666668,
+223:    "lo": 0.00013703385416666668,
+224:    "hi": 0.0018214355468749996,
+225:    "n": 15
+228:    "m": 0.0005220052083333336,
+229:    "lo": -0.0007627278645833334,
+230:    "hi": 0.0019225052083333334,
+231:    "n": 15
+234:    "m": 0.005575755208333334,
+235:    "lo": 0.004069664713541667,
+236:    "hi": 0.007311466796875001,
+237:    "n": 15
+240:    "m": 0.0009430729166666677,
+241:    "lo": 0.0001200507812500017,
+242:    "hi": 0.0017209381510416672,
+243:    "n": 15
+246:    "m": -0.009446380208333334,
+247:    "lo": -0.01182004817708333,
+248:    "hi": -0.007202315755208333,
+249:    "n": 15
+252:    "m": -0.007927968750000002,
+253:    "lo": -0.011480554687499998,
+254:    "hi": -0.003959865234375002,
+255:    "n": 15
+258:    "m": 0.0006457291666666675,
+259:    "lo": -0.0001329856770833319,
+260:    "hi": 0.0015031054687500006,
+261:    "n": 15
+264:    "m": 0.0007505729166666671,
+265:    "lo": -0.0001996119791666659,
+266:    "hi": 0.001663965494791666,
+267:    "n": 15
+270:    "m": 0.004359947916666667,
+271:    "lo": 0.0032201249999999995,
+272:    "hi": 0.005687227864583333,
+273:    "n": 15
+276:    "m": 0.009497239583333334,
+277:    "lo": 0.008063985677083335,
+278:    "hi": 0.011119227864583334,
+279:    "n": 15
+282:    "m": 0.004195520833333335,
+283:    "lo": 0.00333908203125,
+284:    "hi": 0.005008129557291668,
+285:    "n": 15
+288:    "m": 0.0004146093750000001,
+289:    "lo": 5.767057291666638e-05,
+290:    "hi": 0.0008343027343750008,
+291:    "n": 15
+294:    "m": 0.015932734375,
+295:    "lo": 0.014139261067708332,
+296:    "hi": 0.017799748046874998,
+297:    "n": 15
+300:    "m": 0.0006089583333333334,
+301:    "lo": -0.000641363932291666,
+302:    "hi": 0.0016671373697916666,
+303:    "n": 15
+306:    "m": 0.01972942708333333,
+307:    "lo": 0.017987326171874995,
+308:    "hi": 0.021545591796875,
+309:    "n": 15
+312:    "m": 0.006858984375000001,
+313:    "lo": 0.006102680338541667,
+314:    "hi": 0.007736303385416669,
+315:    "n": 15
+318:  "A": {
+320:    "m": null,
+321:    "lo": null,
+322:    "hi": null,
+323:    "n": 0
+326:    "m": null,
+327:    "lo": null,
+328:    "hi": null,
+329:    "n": 0
+334:  "T": {
+336:    "X_W-R_W": {
+342:    "X_W-Xw_W": {
+348:    "X_W-O_W": {
+354:    "V_W-R_W": {
+360:    "V_W-O_W": {
+366:    "X_W-V_W": {
+372:    "X_W-X_1": {
+378:    "V_W-V_1": {
+384:    "X-R_G0": {
+390:    "V-R_G0": {
+396:    "X-R_G1": {
+402:    "V-R_G1": {
+408:    "X-R_G2": {
+414:    "V-R_G2": {
+420:    "X-R_G3": {
+426:    "V-R_G3": {
+432:    "X-R_G4": {
+438:    "V-R_G4": {
+446:    "V_end-R_end": {
+452:    "V_end-O_end": {
+458:    "V_256-R_256": {
+464:    "V_end-V_256": {
+470:    "F_end-R0": {
+476:    "EX-R0": {
+484:  "S": {
+486:    "X_W-R_W": {
+492:    "X_W-Xw_W": {
+498:    "X_W-O_W": {
+504:    "V_W-R_W": {
+510:    "V_W-O_W": {
+516:    "X_W-V_W": {
+522:    "X_W-X_1": {
+528:    "V_W-V_1": {
+534:    "X-R_G0": {
+540:    "V-R_G0": {
+546:    "X-R_G1": {
+552:    "V-R_G1": {
+558:    "X-R_G2": {
+564:    "V-R_G2": {
+570:    "X-R_G3": {
+576:    "V-R_G3": {
+582:    "X-R_G4": {
+588:    "V-R_G4": {
+596:    "V_end-R_end": {
+602:    "V_end-O_end": {
+608:    "V_256-R_256": {
+614:    "V_end-V_256": {
+620:    "F_end-R0": {
+626:    "EX-R0": {
+634:  "A": {
+636:    "X_W-R_W": {
+642:    "X_W-Xw_W": {
+648:    "X_W-O_W": {
+654:    "V_W-R_W": {
+660:    "V_W-O_W": {
+666:    "X_W-V_W": {
+672:    "X_W-X_1": {
+678:    "V_W-V_1": {
+684:    "X-R_G0": {
+690:    "V-R_G0": {
+696:    "X-R_G1": {
+702:    "V-R_G1": {
+708:    "X-R_G2": {
+714:    "V-R_G2": {
+720:    "X-R_G3": {
+726:    "V-R_G3": {
+732:    "X-R_G4": {
+738:    "V-R_G4": {
+746:    "V_end-R_end": {
+752:    "V_end-O_end": {
+758:    "V_256-R_256": {
+764:    "V_end-V_256": {
+770:    "F_end-R0": {
+776:    "EX-R0": {
+786:  "T": {
+788:    "rem_over_e2": 1.0,
+789:    "rem_over_target": 1.0,
+790:    "attainable_over_target": 1.0,
+791:    "shortfall_head_frac": 0.0,
+792:    "n": 40,
+793:    "read_frac": 1.0
+796:    "rem_over_e2": 0.03213615655181244,
+797:    "rem_over_target": 1.0004030023627284,
+798:    "attainable_over_target": 1.0,
+799:    "shortfall_head_frac": 0.12099609375,
+800:    "n": 40,
+801:    "read_frac": 0.8046289631856219
+804:    "rem_over_e2": 0.03206666976896425,
+805:    "rem_over_target": 1.001380110906054,
+806:    "attainable_over_target": 1.0,
+807:    "shortfall_head_frac": 0.11905644734700523,
+808:    "n": 40,
+809:    "read_frac": 0.7982920184412168
+812:    "rem_over_e2": 0.031789629980851816,
+813:    "rem_over_target": 0.99207645679595,
+814:    "attainable_over_target": 1.0,
+815:    "shortfall_head_frac": 0.26766510009765626,
+816:    "n": 40,
+817:    "read_frac": 2.1232377808562125e-14
+820:    "rem_over_e2": 0.03213917416240782,
+821:    "rem_over_target": 1.0004969409983184,
+822:    "attainable_over_target": 1.0,
+823:    "shortfall_head_frac": 0.13098958333333333,
+824:    "n": 40,
+825:    "read_frac": 0.9436204037416878
+828:    "rem_over_e2": 0.03196471069977276,
+829:    "rem_over_target": 0.9969515621449038,
+830:    "attainable_over_target": 1.0,
+831:    "shortfall_head_frac": 0.13412971496582032,
+832:    "n": 40,
+833:    "read_frac": 0.9259526048265201
+836:    "rem_over_e2": 0.03181040994776746,
+837:    "rem_over_target": 0.9930604038691937,
+838:    "attainable_over_target": 1.0,
+839:    "shortfall_head_frac": 0.27438990275065106,
+840:    "n": 40,
+841:    "read_frac": 0.02217556838019738
+844:    "rem_over_e2": 0.031827048815653285,
+845:    "rem_over_target": 0.9937625782299058,
+846:    "attainable_over_target": 1.0,
+847:    "shortfall_head_frac": 0.2724006652832031,
+848:    "n": 40,
+849:    "read_frac": 0.08909868358533471
+852:    "rem_over_e2": 0.019680934944848218,
+853:    "rem_over_target": 1.005542703578046,
+854:    "attainable_over_target": 1.0,
+855:    "shortfall_head_frac": 0.172222900390625,
+856:    "n": 40,
+857:    "read_frac": 0.8124193804921158
+860:    "rem_over_e2": 0.01971859074575025,
+861:    "rem_over_target": 1.0074741455890852,
+862:    "attainable_over_target": 1.0,
+863:    "shortfall_head_frac": 0.1150726318359375,
+864:    "n": 40,
+865:    "read_frac": 0.7541116719610934
+868:    "rem_over_e2": 0.01856060892560114,
+869:    "rem_over_target": 0.9481951961029385,
+870:    "attainable_over_target": 1.0,
+871:    "shortfall_head_frac": 0.3736114501953125,
+872:    "n": 40,
+873:    "read_frac": 0.04587387754440964
+876:    "rem_over_e2": 0.024513954621154715,
+877:    "rem_over_target": 1.0022382689904892,
+878:    "attainable_over_target": 1.0,
+879:    "shortfall_head_frac": 0.1160369873046875,
+880:    "n": 40,
+881:    "read_frac": 0.8090877473487421
+884:    "rem_over_e2": 0.024436320933402776,
+885:    "rem_over_target": 0.9982456517848397,
+886:    "attainable_over_target": 1.0,
+887:    "shortfall_head_frac": 0.1556829833984375,
+888:    "n": 40,
+889:    "read_frac": 0.826949916272442
+892:    "rem_over_e2": 0.024217426955705407,
+893:    "rem_over_target": 0.9877426475237074,
+894:    "attainable_over_target": 1.0,
+895:    "shortfall_head_frac": 0.2997674560546875,
+896:    "n": 40,
+897:    "read_frac": 0.1235661785866696
+900:    "rem_over_e2": 0.02342767595346928,
+901:    "rem_over_target": 1.0016310910628412,
+902:    "attainable_over_target": 1.0,
+903:    "shortfall_head_frac": 0.11882751464843748,
+904:    "n": 40,
+905:    "read_frac": 0.7919114903359002
+908:    "rem_over_e2": 0.023403568704200576,
+909:    "rem_over_target": 1.0014821387467605,
+910:    "attainable_over_target": 1.0,
+911:    "shortfall_head_frac": 0.157008056640625,
+912:    "n": 40,
+913:    "read_frac": 0.7996737739455329
+916:    "rem_over_e2": 0.023086002718179975,
+917:    "rem_over_target": 0.9848301179357426,
+918:    "attainable_over_target": 1.0,
+919:    "shortfall_head_frac": 0.29813232421875,
+920:    "n": 40,
+921:    "read_frac": 0.0727812551927377
+924:    "rem_over_e2": 0.03612854257713907,
+925:    "rem_over_target": 1.0009304451474994,
+926:    "attainable_over_target": 1.0,
+927:    "shortfall_head_frac": 0.09161865234375,
+928:    "n": 40,
+929:    "read_frac": 0.7774791545221897
+932:    "rem_over_e2": 0.035889178827320276,
+933:    "rem_over_target": 0.9938247087829856,
+934:    "attainable_over_target": 1.0,
+935:    "shortfall_head_frac": 0.117449951171875,
+936:    "n": 40,
+937:    "read_frac": 0.8229034118597276
+940:    "rem_over_e2": 0.03600864177385493,
+941:    "rem_over_target": 0.9982784231286056,
+942:    "attainable_over_target": 1.0,
+943:    "shortfall_head_frac": 0.195810546875,
+944:    "n": 40,
+945:    "read_frac": 0.0825438927411021
+948:    "rem_over_e2": 0.03358452673748724,
+949:    "rem_over_target": 1.0014106875794206,
+950:    "attainable_over_target": 1.0,
+951:    "shortfall_head_frac": 0.0905120849609375,
+952:    "n": 40,
+953:    "read_frac": 0.8294747626965706
+956:    "rem_over_e2": 0.03351214868163657,
+957:    "rem_over_target": 0.9991994830383852,
+958:    "attainable_over_target": 1.0,
+959:    "shortfall_head_frac": 0.12251663208007812,
+960:    "n": 40,
+961:    "read_frac": 1.270359739305648
+964:    "rem_over_e2": 0.03348641269765732,
+965:    "rem_over_target": 0.9984944571958905,
+966:    "attainable_over_target": 1.0,
+967:    "shortfall_head_frac": 0.17444610595703125,
+968:    "n": 40,
+969:    "read_frac": 0.12954137812694752
+972:    "rem_over_e2": 1.0,
+973:    "rem_over_target": 1.0,
+974:    "attainable_over_target": 1.0,
+975:    "shortfall_head_frac": 0.0,
+976:    "n": 40,
+977:    "read_frac": 1.0
+980:    "rem_over_e2": 0.040997730122443087,
+981:    "rem_over_target": 1.0015295849883135,
+982:    "attainable_over_target": 1.0,
+983:    "shortfall_head_frac": 0.1541791280110677,
+984:    "n": 40,
+985:    "read_frac": 0.8558851957332364
+988:    "rem_over_e2": 0.032725387806631534,
+989:    "rem_over_target": 0.9930671038815306,
+990:    "attainable_over_target": 1.0,
+991:    "shortfall_head_frac": 0.2694215138753255,
+992:    "n": 40,
+993:    "read_frac": 1.9541666788998465e-14
+996:    "rem_over_e2": 0.04127011435376175,
+997:    "rem_over_target": 1.0031131300509755,
+998:    "attainable_over_target": 1.0,
+999:    "shortfall_head_frac": 0.15136960347493492,
+1000:    "n": 40,
+1001:    "read_frac": 1.048835671082824
+1004:    "rem_over_e2": 0.0332584568962145,
+1005:    "rem_over_target": 0.9945925814128944,
+1006:    "attainable_over_target": 1.0,
+1007:    "shortfall_head_frac": 0.2693351745605469,
+1008:    "n": 40,
+1009:    "read_frac": 0.08661214669446052
+1012:  "S": {
+1014:    "rem_over_e2": 1.0,
+1015:    "rem_over_target": 1.0,
+1016:    "attainable_over_target": 1.0,
+1017:    "shortfall_head_frac": 0.0,
+1018:    "n": 15,
+1019:    "read_frac": 1.0
+1022:    "rem_over_e2": 0.031720568844750385,
+1023:    "rem_over_target": 1.0025775230603686,
+1024:    "attainable_over_target": 1.0,
+1025:    "shortfall_head_frac": 0.12413194444444446,
+1026:    "n": 15,
+1027:    "read_frac": 0.7994644073807763
+1030:    "rem_over_e2": 0.032129345839570125,
+1031:    "rem_over_target": 1.001355392307214,
+1032:    "attainable_over_target": 1.0,
+1033:    "shortfall_head_frac": 0.12100762261284723,
+1034:    "n": 15,
+1035:    "read_frac": 0.8009904308854948
+1038:    "rem_over_e2": 0.03172662283932697,
+1039:    "rem_over_target": 0.9921361435623562,
+1040:    "attainable_over_target": 1.0,
+1041:    "shortfall_head_frac": 0.2788967556423611,
+1042:    "n": 15,
+1043:    "read_frac": 1.3956307594105359e-14
+1046:    "rem_over_e2": 0.03159771720690819,
+1047:    "rem_over_target": 0.9986946074867369,
+1048:    "attainable_over_target": 1.0,
+1049:    "shortfall_head_frac": 0.13663194444444446,
+1050:    "n": 15,
+1051:    "read_frac": 0.9688467442367522
+1054:    "rem_over_e2": 0.03194370779504476,
+1055:    "rem_over_target": 0.9955350132220263,
+1056:    "attainable_over_target": 1.0,
+1057:    "shortfall_head_frac": 0.13701951768663193,
+1058:    "n": 15,
+1059:    "read_frac": 0.9390848563886
+1062:    "rem_over_e2": 0.03179507431354463,
+1063:    "rem_over_target": 0.9940497474002131,
+1064:    "attainable_over_target": 1.0,
+1065:    "shortfall_head_frac": 0.28413289388020835,
+1066:    "n": 15,
+1067:    "read_frac": 0.022667716491420492
+1070:    "rem_over_e2": 0.03183904322981793,
+1071:    "rem_over_target": 0.9940493728686279,
+1072:    "attainable_over_target": 1.0,
+1073:    "shortfall_head_frac": 0.2827955457899306,
+1074:    "n": 15,
+1075:    "read_frac": 0.09522121358602147
+1078:    "rem_over_e2": 0.021191598669668615,
+1079:    "rem_over_target": 1.004255472533086,
+1080:    "attainable_over_target": 1.0,
+1081:    "shortfall_head_frac": 0.17539225260416663,
+1082:    "n": 15,
+1083:    "read_frac": 0.8114971043480284
+1086:    "rem_over_e2": 0.02119552548514111,
+1087:    "rem_over_target": 1.0045019320542807,
+1088:    "attainable_over_target": 1.0,
+1089:    "shortfall_head_frac": 0.11090657552083331,
+1090:    "n": 15,
+1091:    "read_frac": 0.7475378897610575
+1094:    "rem_over_e2": 0.020083341749333745,
+1095:    "rem_over_target": 0.9518996173514553,
+1096:    "attainable_over_target": 1.0,
+1097:    "shortfall_head_frac": 0.3749674479166666,
+1098:    "n": 15,
+1099:    "read_frac": 0.048084917197106246
+1102:    "rem_over_e2": 0.023696807510707227,
+1103:    "rem_over_target": 1.0010142520087906,
+1104:    "attainable_over_target": 1.0,
+1105:    "shortfall_head_frac": 0.11698404947916667,
+1106:    "n": 15,
+1107:    "read_frac": 0.8104419228643216
+1110:    "rem_over_e2": 0.023620617829771692,
+1111:    "rem_over_target": 0.9971691969516696,
+1112:    "attainable_over_target": 1.0,
+1113:    "shortfall_head_frac": 0.1581494140625,
+1114:    "n": 15,
+1115:    "read_frac": 0.861823425150296
+1118:    "rem_over_e2": 0.02329042812593678,
+1119:    "rem_over_target": 0.9850521958133056,
+1120:    "attainable_over_target": 1.0,
+1121:    "shortfall_head_frac": 0.3120296223958333,
+1122:    "n": 15,
+1123:    "read_frac": 0.14445897373999217
+1126:    "rem_over_e2": 0.022724899629834133,
+1127:    "rem_over_target": 1.0013137606931586,
+1128:    "attainable_over_target": 1.0,
+1129:    "shortfall_head_frac": 0.11874674479166665,
+1130:    "n": 15,
+1131:    "read_frac": 0.7904432605831274
+1134:    "rem_over_e2": 0.0227069017084845,
+1135:    "rem_over_target": 1.0009454696763014,
+1136:    "attainable_over_target": 1.0,
+1137:    "shortfall_head_frac": 0.1573828125,
+1138:    "n": 15,
+1139:    "read_frac": 0.8078531311703442
+1142:    "rem_over_e2": 0.022408775418982046,
+1143:    "rem_over_target": 0.9838124364887734,
+1144:    "attainable_over_target": 1.0,
+1145:    "shortfall_head_frac": 0.30283203124999997,
+1146:    "n": 15,
+1147:    "read_frac": 0.07524029779369036
+1150:    "rem_over_e2": 0.03526667597652832,
+1151:    "rem_over_target": 1.0010751337809842,
+1152:    "attainable_over_target": 1.0,
+1153:    "shortfall_head_frac": 0.09296061197916666,
+1154:    "n": 15,
+1155:    "read_frac": 0.777616878995111
+1158:    "rem_over_e2": 0.0349558307102459,
+1159:    "rem_over_target": 0.9920142253939627,
+1160:    "attainable_over_target": 1.0,
+1161:    "shortfall_head_frac": 0.12433593750000001,
+1162:    "n": 15,
+1163:    "read_frac": 0.8291371517994932
+1166:    "rem_over_e2": 0.0351509534147519,
+1167:    "rem_over_target": 0.9980125797694043,
+1168:    "attainable_over_target": 1.0,
+1169:    "shortfall_head_frac": 0.2102067057291667,
+1170:    "n": 15,
+1171:    "read_frac": 0.08514224233641281
+1174:    "rem_over_e2": 0.03339078531933937,
+1175:    "rem_over_target": 1.001389446744323,
+1176:    "attainable_over_target": 1.0,
+1177:    "shortfall_head_frac": 0.09908650716145834,
+1178:    "n": 15,
+1179:    "read_frac": 0.8433662646979225
+1182:    "rem_over_e2": 0.03328574967366141,
+1183:    "rem_over_target": 0.9989494156240296,
+1184:    "attainable_over_target": 1.0,
+1185:    "shortfall_head_frac": 0.13306070963541666,
+1186:    "n": 15,
+1187:    "read_frac": 1.3240942571822392
+1190:    "rem_over_e2": 0.03326495770595712,
+1191:    "rem_over_target": 0.9986903146908146,
+1192:    "attainable_over_target": 1.0,
+1193:    "shortfall_head_frac": 0.19236653645833332,
+1194:    "n": 15,
+1195:    "read_frac": 0.14497280462122436
+1198:    "rem_over_e2": 1.0,
+1199:    "rem_over_target": 1.0,
+1200:    "attainable_over_target": 1.0,
+1201:    "shortfall_head_frac": 0.0,
+1202:    "n": 15,
+1203:    "read_frac": 1.0
+1206:    "rem_over_e2": 0.04077775333683012,
+1207:    "rem_over_target": 1.0018689697474268,
+1208:    "attainable_over_target": 1.0,
+1209:    "shortfall_head_frac": 0.1554087320963542,
+1210:    "n": 15,
+1211:    "read_frac": 0.8679583675989707
+1214:    "rem_over_e2": 0.03268820920368081,
+1215:    "rem_over_target": 0.9934168426787084,
+1216:    "attainable_over_target": 1.0,
+1217:    "shortfall_head_frac": 0.2803866916232639,
+1218:    "n": 15,
+1219:    "read_frac": 1.2751023691708925e-14
+1222:    "rem_over_e2": 0.04009403136939477,
+1223:    "rem_over_target": 0.9985263062509264,
+1224:    "attainable_over_target": 1.0,
+1225:    "shortfall_head_frac": 0.15177171495225697,
+1226:    "n": 15,
+1227:    "read_frac": 1.0410783837740514
+1230:    "rem_over_e2": 0.033224117108712585,
+1231:    "rem_over_target": 0.9950634475374249,
+1232:    "attainable_over_target": 1.0,
+1233:    "shortfall_head_frac": 0.27814398871527773,
+1234:    "n": 15,
+1235:    "read_frac": 0.0920166641047133
+1238:  "A": {}
+1241:  "T": {
+1245:    "m": 0.020545166015624998,
+1246:    "lo": 0.017648407958984376,
+1247:    "hi": 0.023929162109374996,
+1248:    "n": 40
+1252:    "m": 0.9298553824581419,
+1253:    "lo": 0.8303200306764869,
+1254:    "hi": 1.0099029830181596,
+1255:    "n": 40
+1258:    "X": 0.7982920184412168,
+1259:    "R": 0.08909868358533471,
+1260:    "Xw": 2.1232377808562125e-14,
+1261:    "V": 0.9259526048265201,
+1262:    "O": 0.02217556838019738
+1266:    "X_R": true,
+1267:    "X_Xw": true,
+1268:    "V_R": true,
+1269:    "V_O": true
+1277:    "X": {
+1283:    "V": {
+1294:  "S": {
+1298:    "m": 0.019083906249999998,
+1299:    "lo": 0.01737181315104167,
+1300:    "hi": 0.020878782552083332,
+1301:    "n": 15
+1305:    "m": 0.9678284767651627,
+1306:    "lo": 0.9116221349024475,
+1307:    "hi": 1.028793526449173,
+1308:    "n": 15
+1311:    "X": 0.8009904308854948,
+1312:    "R": 0.09522121358602147,
+1313:    "Xw": 1.3956307594105359e-14,
+1314:    "V": 0.9390848563886,
+1315:    "O": 0.022667716491420492
+1319:    "X_R": true,
+1320:    "X_Xw": true,
+1321:    "V_R": true,
+1322:    "V_O": true
+1330:    "X": {
+1336:    "V": {
+1347:  "A": {
+1351:    "n": 0
+1356:    "X": null,
+1357:    "R": null,
+1358:    "Xw": null,
+1359:    "V": null,
+1360:    "O": null
+1364:    "X_R": false,
+1365:    "X_Xw": false,
+1366:    "V_R": false,
+1367:    "V_O": false
+1375:    "X": {
+1381:    "V": {
+1394:  "T": {
+1396:    "m": 0.012697177734374999,
+1397:    "lo": 0.010562821533203126,
+1398:    "hi": 0.015220763427734376,
+1399:    "n": 40
+1402:    "m": -0.007503896484375,
+1403:    "lo": -0.00966793017578125,
+1404:    "hi": -0.00498349560546875,
+1405:    "n": 40
+1408:    "m": -0.007153662109375,
+1409:    "lo": -0.010910438232421875,
+1410:    "hi": -0.0038717668457031247,
+1411:    "n": 40
+1414:    "m": 0.0083505859375,
+1415:    "lo": 0.006437170410156253,
+1416:    "hi": 0.010729261230468749,
+1417:    "n": 40
+1420:    "m": -0.006916005859374999,
+1421:    "lo": -0.008450585693359373,
+1422:    "hi": -0.0053760976562499995,
+1423:    "n": 40
+1426:    "m": -0.007031533203125,
+1427:    "lo": -0.008252361572265625,
+1428:    "hi": -0.00590478759765625,
+1429:    "n": 40
+1432:    "m": 0.013946894531249998,
+1433:    "lo": 0.011745013183593752,
+1434:    "hi": 0.016538580078125,
+1435:    "n": 40
+1438:    "m": -0.007332734374999999,
+1439:    "lo": -0.0087944189453125,
+1440:    "hi": -0.005949040283203125,
+1441:    "n": 40
+1444:    "m": -0.006832841796875,
+1445:    "lo": -0.00813327978515625,
+1446:    "hi": -0.005650218505859374,
+1447:    "n": 40
+1450:    "m": -0.006965917968749999,
+1451:    "lo": -0.008392539550781251,
+1452:    "hi": -0.005618666748046876,
+1453:    "n": 40
+1456:    "m": -0.006551181640625001,
+1457:    "lo": -0.007814864257812502,
+1458:    "hi": -0.005348850830078125,
+1459:    "n": 40
+1462:    "m": -0.007883359375,
+1463:    "lo": -0.00922048095703125,
+1464:    "hi": -0.0066028649902343745,
+1465:    "n": 40
+1468:    "m": -0.007169599609374999,
+1469:    "lo": -0.008273848388671875,
+1470:    "hi": -0.0061134868164062495,
+1471:    "n": 40
+1474:    "m": -0.007936884765624999,
+1475:    "lo": -0.01002535205078125,
+1476:    "hi": -0.005630502685546876,
+1477:    "n": 40
+1480:    "m": -0.006925195312499998,
+1481:    "lo": -0.008351017822265624,
+1482:    "hi": -0.005621934814453125,
+1483:    "n": 40
+1486:    "m": -0.0055658691406250006,
+1487:    "lo": -0.0071740537109375,
+1488:    "hi": -0.0035094135742187492,
+1489:    "n": 40
+1492:    "m": -0.006056142578125,
+1493:    "lo": -0.0075402451171874985,
+1494:    "hi": -0.004592411865234375,
+1495:    "n": 40
+1498:    "m": -0.0017038476562500002,
+1499:    "lo": -0.0032405671386718754,
+1500:    "hi": -0.0002651276855468751,
+1501:    "n": 40
+1504:    "m": -0.005063925781249999,
+1505:    "lo": -0.0067792404785156244,
+1506:    "hi": -0.0031434494628906247,
+1507:    "n": 40
+1510:    "m": -0.01085037109375,
+1511:    "lo": -0.013120493408203126,
+1512:    "hi": -0.00860931494140625,
+1513:    "n": 40
+1516:    "m": -0.007831064453124998,
+1517:    "lo": -0.010885648681640624,
+1518:    "hi": -0.004658453369140623,
+1519:    "n": 40
+1522:    "m": -0.0071668359375,
+1523:    "lo": -0.009038815673828126,
+1524:    "hi": -0.005580790283203125,
+1525:    "n": 40
+1528:    "m": -0.004968310546875,
+1529:    "lo": -0.0066883305664062484,
+1530:    "hi": -0.002697046142578125,
+1531:    "n": 40
+1534:    "m": -0.002780605468749999,
+1535:    "lo": -0.004122920166015624,
+1536:    "hi": -0.0015734150390625,
+1537:    "n": 40
+1540:    "m": 0.0025944921875000007,
+1541:    "lo": 0.0013265554199218754,
+1542:    "hi": 0.0037946672363281257,
+1543:    "n": 40
+1546:    "m": -0.002524326171874999,
+1547:    "lo": -0.004041029052734374,
+1548:    "hi": -0.0006165795898437487,
+1549:    "n": 40
+1552:    "m": -0.004060498046875,
+1553:    "lo": -0.005446703369140625,
+1554:    "hi": -0.002266649902343749,
+1555:    "n": 40
+1558:    "m": 0.011167148437500002,
+1559:    "lo": 0.009103266357421874,
+1560:    "hi": 0.013668365722656247,
+1561:    "n": 40
+1564:    "m": -0.006642656249999999,
+1565:    "lo": -0.007892295654296874,
+1566:    "hi": -0.00545410791015625,
+1567:    "n": 40
+1570:  "S": {
+1572:    "m": 0.010862578125,
+1573:    "lo": 0.00933007421875,
+1574:    "hi": 0.012652109374999998,
+1575:    "n": 15
+1578:    "m": -0.009049999999999999,
+1579:    "lo": -0.010359753255208333,
+1580:    "hi": -0.007646083333333334,
+1581:    "n": 15
+1584:    "m": -0.013031744791666668,
+1585:    "lo": -0.016611406250000002,
+1586:    "hi": -0.00900855729166667,
+1587:    "n": 15
+1590:    "m": 0.0062384375,
+1591:    "lo": 0.0044345390625,
+1592:    "hi": 0.008300688151041668,
+1593:    "n": 15
+1596:    "m": -0.0074960416666666665,
+1597:    "lo": -0.009195634765625,
+1598:    "hi": -0.006158604817708333,
+1599:    "n": 15
+1602:    "m": -0.005860442708333333,
+1603:    "lo": -0.0068280345052083346,
+1604:    "hi": -0.004855018880208334,
+1605:    "n": 15
+1608:    "m": 0.012224921875,
+1609:    "lo": 0.010648910807291665,
+1610:    "hi": 0.014037590494791665,
+1611:    "n": 15
+1614:    "m": -0.006489609374999999,
+1615:    "lo": -0.007549445963541667,
+1616:    "hi": -0.005401978515624999,
+1617:    "n": 15
+1620:    "m": -0.006035416666666666,
+1621:    "lo": -0.006820376302083333,
+1622:    "hi": -0.005298555989583333,
+1623:    "n": 15
+1626:    "m": -0.007388098958333334,
+1627:    "lo": -0.009063714843750001,
+1628:    "hi": -0.006045791666666666,
+1629:    "n": 15
+1632:    "m": -0.006587994791666666,
+1633:    "lo": -0.0076877890624999995,
+1634:    "hi": -0.005603828125,
+1635:    "n": 15
+1638:    "m": -0.008672265625,
+1639:    "lo": -0.009776918619791668,
+1640:    "hi": -0.007741163411458332,
+1641:    "n": 15
+1644:    "m": -0.007408541666666667,
+1645:    "lo": -0.008318294921874999,
+1646:    "hi": -0.006649754557291666,
+1647:    "n": 15
+1650:    "m": -0.009396197916666665,
+1651:    "lo": -0.01049355078125,
+1652:    "hi": -0.008307937500000001,
+1653:    "n": 15
+1656:    "m": -0.006008020833333333,
+1657:    "lo": -0.007019533203125,
+1658:    "hi": -0.005023462239583333,
+1659:    "n": 15
+1662:    "m": -0.005845833333333333,
+1663:    "lo": -0.0068444375000000016,
+1664:    "hi": -0.004824366536458334,
+1665:    "n": 15
+1668:    "m": -0.006336979166666668,
+1669:    "lo": -0.008137917968750002,
+1670:    "hi": -0.004661120442708334,
+1671:    "n": 15
+1674:    "m": -0.0012832291666666665,
+1675:    "lo": -0.0029254485677083337,
+1676:    "hi": 0.0006172207031249999,
+1677:    "n": 15
+1680:    "m": -0.005915911458333332,
+1681:    "lo": -0.007139879557291665,
+1682:    "hi": -0.004895477213541667,
+1683:    "n": 15
+1686:    "m": -0.016305364583333336,
+1687:    "lo": -0.019001248697916667,
+1688:    "hi": -0.013756184244791664,
+1689:    "n": 15
+1692:    "m": -0.014786953125,
+1693:    "lo": -0.018707459635416666,
+1694:    "hi": -0.010603008463541666,
+1695:    "n": 15
+1698:    "m": -0.006213255208333334,
+1699:    "lo": -0.007218992838541667,
+1700:    "hi": -0.0051804563802083335,
+1701:    "n": 15
+1704:    "m": -0.006108411458333333,
+1705:    "lo": -0.0070715690104166656,
+1706:    "hi": -0.005257417317708333,
+1707:    "n": 15
+1710:    "m": -0.0024990364583333323,
+1711:    "lo": -0.003664966796874999,
+1712:    "hi": -0.001138793619791666,
+1713:    "n": 15
+1716:    "m": 0.002638255208333334,
+1717:    "lo": 0.0010384947916666663,
+1718:    "hi": 0.00440736328125,
+1719:    "n": 15
+1722:    "m": -0.0026634635416666664,
+1723:    "lo": -0.0037462330729166674,
+1724:    "hi": -0.0015971295572916656,
+1725:    "n": 15
+1728:    "m": -0.0064443750000000005,
+1729:    "lo": -0.007539395182291668,
+1730:    "hi": -0.005527676432291667,
+1731:    "n": 15
+1734:    "m": 0.00907375,
+1735:    "lo": 0.0073382174479166675,
+1736:    "hi": 0.011004676432291666,
+1737:    "n": 15
+1740:    "m": -0.006250026041666666,
+1741:    "lo": -0.007545198567708335,
+1742:    "hi": -0.005057213541666668,
+1743:    "n": 15
+1746:  "A": {}
+1749:  "T": {
+1751:    "m": 0.019728710937499998,
+1752:    "lo": 0.016953521240234373,
+1753:    "hi": 0.022939753906250002,
+1754:    "n": 40
+1757:    "m": -0.0004723632812499998,
+1758:    "lo": -0.0026471008300781246,
+1759:    "hi": 0.00225363330078125,
+1760:    "n": 40
+1763:    "m": -0.00012212890625000003,
+1764:    "lo": -0.00392346630859375,
+1765:    "hi": 0.0034341770019531244,
+1766:    "n": 40
+1769:    "m": 0.015382119140625001,
+1770:    "lo": 0.012900813720703123,
+1771:    "hi": 0.018430438232421874,
+1772:    "n": 40
+1775:    "m": 0.00011552734374999985,
+1776:    "lo": -0.0013426801757812502,
+1777:    "hi": 0.001753472412109374,
+1778:    "n": 40
+1781:    "m": 0.015854482421875,
+1782:    "lo": 0.013775732666015623,
+1783:    "hi": 0.018133272949218748,
+1784:    "n": 40
+1787:    "m": 0.015266591796875001,
+1788:    "lo": 0.013335096923828125,
+1789:    "hi": 0.0173895673828125,
+1790:    "n": 40
+1793:    "m": 0.00035023437499999985,
+1794:    "lo": -0.002878048583984376,
+1795:    "hi": 0.0032935881347656254,
+1796:    "n": 40
+1799:    "m": 0.0004332617187499997,
+1800:    "lo": -0.0003200366210937496,
+1801:    "hi": 0.0011846865234374992,
+1802:    "n": 40
+1805:  "S": {
+1807:    "m": 0.01672302083333333,
+1808:    "lo": 0.015191098958333335,
+1809:    "hi": 0.01845469075520833,
+1810:    "n": 15
+1813:    "m": -0.003189557291666667,
+1814:    "lo": -0.004326904947916666,
+1815:    "hi": -0.0018500996093749995,
+1816:    "n": 15
+1819:    "m": -0.0071713020833333325,
+1820:    "lo": -0.01088666015625,
+1821:    "hi": -0.0032407623697916677,
+1822:    "n": 15
+1825:    "m": 0.012098880208333334,
+1826:    "lo": 0.010465410807291667,
+1827:    "hi": 0.013968445312499998,
+1828:    "n": 15
+1831:    "m": -0.0016355989583333324,
+1832:    "lo": -0.003255771484375,
+1833:    "hi": -0.00044462825520833285,
+1834:    "n": 15
+1837:    "m": 0.015288437499999998,
+1838:    "lo": 0.01428005729166667,
+1839:    "hi": 0.016289674479166665,
+1840:    "n": 15
+1843:    "m": 0.013734479166666666,
+1844:    "lo": 0.011904202473958334,
+1845:    "hi": 0.01581832291666667,
+1846:    "n": 15
+1849:    "m": -0.003981744791666666,
+1850:    "lo": -0.006926369791666666,
+1851:    "hi": -0.0006761497395833335,
+1852:    "n": 15
+1855:    "m": -0.0009985416666666669,
+1856:    "lo": -0.0021257317708333343,
+1857:    "hi": 0.00010476236979166539,
+1858:    "n": 15
+1861:  "A": {
+1863:    "m": null,
+1864:    "lo": null,
+1865:    "hi": null,
+1866:    "n": 0
+1869:    "m": null,
+1870:    "lo": null,
+1871:    "hi": null,
+1872:    "n": 0
+1875:    "m": null,
+1876:    "lo": null,
+1877:    "hi": null,
+1878:    "n": 0
+1881:    "m": null,
+1882:    "lo": null,
+1883:    "hi": null,
+1884:    "n": 0
+1889:  "T": {
+1891:    "dKL": 0.020545166015624998,
+1892:    "expected_codec_gap": 0.0022967368050664373
+1895:    "dKL": -0.0007344628906250001,
+1896:    "expected_codec_gap": 0.0022967368050664373
+1899:    "dKL": -0.00023457031249999962,
+1900:    "expected_codec_gap": 0.0022967368050664373
+1903:    "dKL": -0.0003676464843750002,
+1904:    "expected_codec_gap": 0.0022967368050664373
+1907:    "dKL": 4.708984374999984e-05,
+1908:    "expected_codec_gap": 0.0022967368050664373
+1911:    "dKL": -0.0012850878906249994,
+1912:    "expected_codec_gap": 0.0022967368050664373
+1915:    "dKL": -0.0005713281249999994,
+1916:    "expected_codec_gap": 0.0022967368050664373
+1919:    "dKL": -0.00133861328125,
+1920:    "expected_codec_gap": 0.0022967368050664373
+1923:    "dKL": -0.00032692382812499996,
+1924:    "expected_codec_gap": 0.0022967368050664373
+1927:    "dKL": 0.00103240234375,
+1928:    "expected_codec_gap": 0.0022967368050664373
+1931:    "dKL": 0.00054212890625,
+1932:    "expected_codec_gap": 0.0022967368050664373
+1935:    "dKL": 0.004894423828124999,
+1936:    "expected_codec_gap": 0.0022967368050664373
+1939:    "dKL": 0.0015343457031250002,
+1940:    "expected_codec_gap": 0.0022967368050664373
+1943:    "dKL": -0.004252099609375,
+1944:    "expected_codec_gap": 0.0022967368050664373
+1947:    "dKL": -0.0012327929687499996,
+1948:    "expected_codec_gap": 0.0022967368050664373
+1951:    "dKL": -0.0005685644531250002,
+1952:    "expected_codec_gap": 0.0022967368050664373
+1955:    "dKL": 0.0016299609374999997,
+1956:    "expected_codec_gap": 0.0022967368050664373
+1959:    "dKL": 0.003817666015625,
+1960:    "expected_codec_gap": 0.0022967368050664373
+1963:    "dKL": 0.009192763671875001,
+1964:    "expected_codec_gap": 0.0022967368050664373
+1967:    "dKL": 0.0040739453125000005,
+1968:    "expected_codec_gap": 0.0022967368050664373
+1971:    "dKL": 0.0025377734375000003,
+1972:    "expected_codec_gap": 0.0022967368050664373
+1975:    "dKL": 0.017765419921874998,
+1976:    "expected_codec_gap": 0.0022967368050664373
+1979:    "dKL": -4.4384765624999753e-05,
+1980:    "expected_codec_gap": 0.0022967368050664373
+1983:  "S": {
+1985:    "dKL": 0.019083906249999998,
+1986:    "expected_codec_gap": 0.0022967368050664373
+1989:    "dKL": 0.0003693750000000007,
+1990:    "expected_codec_gap": 0.0022967368050664373
+1993:    "dKL": 0.000823567708333334,
+1994:    "expected_codec_gap": 0.0022967368050664373
+1997:    "dKL": -0.000529114583333333,
+1998:    "expected_codec_gap": 0.0022967368050664373
+2001:    "dKL": 0.0002709895833333337,
+2002:    "expected_codec_gap": 0.0022967368050664373
+2005:    "dKL": -0.0018132812499999994,
+2006:    "expected_codec_gap": 0.0022967368050664373
+2009:    "dKL": -0.000549557291666666,
+2010:    "expected_codec_gap": 0.0022967368050664373
+2013:    "dKL": -0.0025372135416666663,
+2014:    "expected_codec_gap": 0.0022967368050664373
+2017:    "dKL": 0.0008509635416666674,
+2018:    "expected_codec_gap": 0.0022967368050664373
+2021:    "dKL": 0.0010131510416666668,
+2022:    "expected_codec_gap": 0.0022967368050664373
+2025:    "dKL": 0.0005220052083333336,
+2026:    "expected_codec_gap": 0.0022967368050664373
+2029:    "dKL": 0.005575755208333334,
+2030:    "expected_codec_gap": 0.0022967368050664373
+2033:    "dKL": 0.0009430729166666677,
+2034:    "expected_codec_gap": 0.0022967368050664373
+2037:    "dKL": -0.009446380208333334,
+2038:    "expected_codec_gap": 0.0022967368050664373
+2041:    "dKL": -0.007927968750000002,
+2042:    "expected_codec_gap": 0.0022967368050664373
+2045:    "dKL": 0.0006457291666666675,
+2046:    "expected_codec_gap": 0.0022967368050664373
+2049:    "dKL": 0.0007505729166666671,
+2050:    "expected_codec_gap": 0.0022967368050664373
+2053:    "dKL": 0.004359947916666667,
+2054:    "expected_codec_gap": 0.0022967368050664373
+2057:    "dKL": 0.009497239583333334,
+2058:    "expected_codec_gap": 0.0022967368050664373
+2061:    "dKL": 0.004195520833333335,
+2062:    "expected_codec_gap": 0.0022967368050664373
+2065:    "dKL": 0.0004146093750000001,
+2066:    "expected_codec_gap": 0.0022967368050664373
+2069:    "dKL": 0.015932734375,
+2070:    "expected_codec_gap": 0.0022967368050664373
+2073:    "dKL": 0.0006089583333333334,
+2074:    "expected_codec_gap": 0.0022967368050664373
+2077:  "A": {}
+WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh decomp 'python3 code/decomp185.py ana/decomp.json out/e0ph_*.jsonl.probe.npz > logs/decomp.log 2>&1'
+
+exec
+/bin/bash -lc "cd ../..; ls codeq; cat code/env185.sh; grep -nE 'target|shortfall|basis|dE =|fold|rem =' code/hook185.py | head -48; grep -nE 'FB[XRV]|rem_over_e2' results/exp1.json | grep '"'^9'"'; grep -nE 'ordering|CAUSAL|rho_|minus_e2|gain|0\\.953' results/exp0.json | tail -28; grep -nE 'stab|PLAN-LEVEL' log.md | grep -E '"'^12[2]:|''^13[56]:'"'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+gdn126s.py
+# E-0185 engine env = E-0184 env184q.sh (E-0180 quad engine env170_quad.sh, E170_DM=1, chunk 128, HX1017 plan, auto_max classes) with the
+# E-0184 driver files snapshotted into E-0185/code (br184q.py, br184b.py: byte copies) and codeq/gdn126s.py (E-0180 quad kernel + E-0176 fp32-layer fix).
+source /SSD/actquant_rloop/E-0180/code/env170_quad.sh
+export PYTHONPATH=/SSD/actquant_rloop/E-0185/code:/SSD/actquant_rloop/E-0185/codeq:/SSD/actquant_rloop/E-0176/code:$PYTHONPATH
+export E169_KVW=3 E126_BP=0 E169_CHUNK=128 E168_PLAN=${E168_PLAN:-/SSD/actquant_rloop/E-0183/plans/HX1017.pt} E98T_MARGIN=4 E126_S=1 E126_AUTO=/SSD/actquant_rloop/E-0180/eng/auto159.json:auto_max E170_DM=1
+13:from an ordered K-side basis B (greedy: whole directions b_i b_i^T E in order, the last one restricted to a random subset of V-columns) so
+14:that ||dE||^2 = target = rho ||E_t||^2, rho = r / K (r = 8 fixed): every arm removes the same energy and leaves the same energy per write.
+15:Bases (rank r for the read-subspace arms; a basis with too little energy removes what it has and the shortfall is recorded):
+17:  O  causal-orthogonal: random orthonormal basis of the complement of the V subspace (K - r directions)
+18:  R  random: random orthonormal basis of R^K
+23:IN-CODEC variant (cfg fold=True; review/coordinator decision C, the error-feedback family): the removed part dE_t is NOT carried in D but
+24:folded into the NEXT write's pre-encode state and re-quantised by the real codec: X'_{t+1} = X_{t+1} - A_{t+1} dE_t, codes_{t+1} = Q(X'_{t+1})
+25:(s.reenc: the engine's own fit_codes + packing, dither phase of this step). The read at t+1 still sees E_t. Kind Z = fold path with dE = 0
+126:    """orthonormal basis of the columns of Y [..., K, m] (fp64): shifted Cholesky-QR then plain passes; batched matmul + potrfBatched + trsm
+151:def rand_basis(n, H, m, gen, dev, exclude=None):
+152:    """random orthonormal K x m basis per (row, head); exclude [n, H, K, r]: orthogonal to it"""
+162:def matched_removal(E, B, target, perm):
+164:    with ||dE||^2 ~= target [n, H] (greedy over the ordered basis B [n, H, K, m]; perm [V] random column order).
+165:    Returns dE, attained energy [n, H]. If the basis has less energy than target, all of it is removed (shortfall)."""
+168:    full = (cum <= target[..., None])                             # whole directions inside the target
+170:    prev = torch.where(kk > 0, cum.gather(-1, (kk - 1).clamp_min(0)[..., None])[..., 0], torch.zeros_like(target))
+171:    need = (target - prev).clamp_min(0)
+185:    dE = B @ cw
+249:        s.arms[slot] = dict(cfg); s.astats[slot] = dict(writes=0, target=0.0, rem=0.0, e2=0.0, avail=0.0, shortfall_heads=0, heads=0)
+261:                              fold=torch.tensor([bool(s.arms[r].get('fold')) for r in rows], dtype=torch.bool, device=s.dev))
+315:        """recorded future reads of each row's history for the write at n_now: Gm [n, H, HOR, K] (Omega = Gm^T Gm) and the full eigenbasis
+329:        the history's own recorded queries up to n (the last wq; the record starts wq before t_b), O = random basis of V's complement, R = random
+330:        basis; one random draw per history and step (shared by its arms). Returns (dict of [n_hist, H, K, *]), row -> history index."""
+362:        with _T('b_OR_qr'): O_, R_ = rand_basis(nh, s.H, K - s.rank, g, s.dev, exclude=Vq), rand_basis(nh, s.H, K, g, s.dev)
+368:        """oracle basis: top-r eigenvectors of Omega (X), or the last r (Xw: unread within the horizon)"""
+382:        on = (Lj['on'].to(s.dev) & live & ~Lj['fold']).nonzero()[:, 0]
+390:        isf = lambda i: bool(s.arms[slots[i]].get('fold'))
+391:        inwf = lambda i: s.arms[slots[i]]['t0'] <= s.n[slots[i]] <= s.arms[slots[i]]['t0'] + s.arms[slots[i]]['nw']     # fold rows: one more write folds the last dE
+396:        if fi:      # in-codec fold: X' = X - A dE_prev, re-encoded by the engine codec (bytes vs the kernel counted for the zero-correction check)
+410:            i = win[x]; c_ = s.arms[slots[i]]; byk.setdefault((c_['kind'], bool(c_.get('common')), bool(c_.get('fut')), bool(c_.get('fold')), s.n[slots[i]]), []).append((x, i))
+413:        for (kind, common, hasfut, fold, _n), xs in byk.items():
+416:            e2 = (Ek * Ek).sum((-2, -1)); target = e2 * (s.rank / K)
+418:            if hasfut:      # forced rows: every basis is computed ONCE per history (shared future record) and step, then gathered per row
+422:            def basis(kd):
+426:                elif kd == 'O': B[kd] = rand_basis(nk, s.H, K - s.rank, g, s.dev, exclude=B['U'])
+427:                elif kd == 'R': B[kd] = rand_basis(nk, s.H, K, g, s.dev)
+430:            assert not common or hasfut, 'common target needs the future record'
+431:            if kind == 'F': dE, att = removal_F(Ek); target = e2; avail = e2
+433:                if common:      # common attainable target: the energy every compared basis can remove from THIS residual (review v2)
+435:                        cB = basis(kd).transpose(-1, -2) @ Ek; target = torch.minimum(target, (cB * cB).sum((-2, -1)))
+436:                Bs = basis(kind)
+437:                dE, att = matched_removal(Ek, Bs, target, perm)
+438:                cB = Bs.transpose(-1, -2) @ Ek; avail = torch.minimum((cB * cB).sum((-2, -1)), target)   # attainable energy in the basis
+442:            if fold: Lj['D'][it] = dE            # pending: folded into the next write's pre-encode state
+446:                A_['target'] += float(target[z].sum()); A_['rem'] += float(att[z].sum()); A_['e2'] += float(e2[z].sum()); A_['avail'] += float(avail[z].sum())
+447:                A_['shortfall_heads'] += int((att[z] < 0.98 * target[z]).sum())
+448:                A_['target_rho'] = s.rank / K
+469:            Wr = rand_basis(n, s.H, max(RANKS), g, s.dev) if samp else None
+900:    "rem_over_e2": 0.02342767595346928,
+908:    "rem_over_e2": 0.023403568704200576,
+916:    "rem_over_e2": 0.023086002718179975,
+924:    "rem_over_e2": 0.03612854257713907,
+932:    "rem_over_e2": 0.035889178827320276,
+940:    "rem_over_e2": 0.03600864177385493,
+948:    "rem_over_e2": 0.03358452673748724,
+956:    "rem_over_e2": 0.03351214868163657,
+964:    "rem_over_e2": 0.03348641269765732,
+972:    "rem_over_e2": 1.0,
+979:   "FBX_W": {
+980:    "rem_over_e2": 0.040997730122443087,
+987:   "FBXw_W": {
+988:    "rem_over_e2": 0.032725387806631534,
+995:   "FBV_W": {
+996:    "rem_over_e2": 0.04127011435376175,
+37929:    "causal_minus_e2": {
+37941:    "ev8_minus_e2": {
+37947:    "omega_minus_e2": {
+37963:    "rho_e2": {
+37969:    "rho_omega": {
+37975:    "rho_causal": {
+37981:    "rho_ev8": {
+37987:    "causal_minus_e2": {
+37999:    "ev8_minus_e2": {
+38005:    "omega_minus_e2": {
+38019:    "rho_e2": {
+38025:    "rho_omega": {
+38031:    "rho_causal": {
+38037:    "rho_ev8": {
+38043:    "causal_minus_e2": {
+38055:    "ev8_minus_e2": {
+38061:    "omega_minus_e2": {
+38076:   "rho_A_oracle": {
+38082:   "causal_minus_e2_A": {
+38094:   "CAUSAL_CAPTURES": true,
+38095:   "CAUSAL_REPRODUCES_ORACLE": true,
+38097:    "rho_A_oraclew": {
+38103:    "causal_minus_e2": {
+38177:  "codec_gain": {
+38296:   "rho_heads_cg01_vs_vis": -0.45065646282867905,
+38297:   "rho_heads_cg01_vs_oracle": -0.2539252241774227,
+38298:   "rho_heads_cg01_vs_e2": -0.13079548864659396,
+44315:     "cg1": 0.9535380005836487,
+122:- 2026-12-21 21:58 PLAN-LEVEL REJECTION TEST FROZEN (review 1221-2145, before computing). Prices per head (j,h) at width b from Exp 0 (16 histories; per-head median over slots at the HX1017 width b0): e2_h(b) = e2_h(b0) * 4^(b0 - b) (uniform-quantiser noise scaling, assumption); price_P(h,b) = r_P(h) * e2_h(b) with r_P = median(P / e2) per head at b0 for P in {e2 (r=1), omega (STEPQuant), causal, oraclew (Fisher-weighted)}; read-energy oracle reported alongside. dC(plan) = sum_h price(h, b_plan) - price(h, b_HX) over the E-0184 plans W+ (Wp.pt), Wc, Weq, Weq03, Weq46, Wq03 (E-0184/plans). A price PASSES iff dC(W+) < dC(Wc) AND dC(W+) < dC(Wq03) < dC(Wc) AND dC(W+) < dC(Weq) < dC(Wc) AND donor cost dC(Weq46) - dC(W+) > dC(Weq03) - dC(W+). Point estimates decide; history-bootstrap (2000) share of resamples satisfying the rule reported alongside. Sensitivity (report only): e2_h(b) from per-layer empirical width medians instead of 4^db. Also (coordinator 2a): Exp 0 rho decomposed into W = Spearman over heads within (history, slot, layer, width) and L = Spearman across layers of layer-mean values within (history, slot, width), for oracle and oraclew; and the Fisher noise-ceiling proxy split the same way.
+136:- 2026-12-21 22:12 STABLE-SUBSPACE DIAGNOSTIC (coordinator, CPU only, frozen before computing): is the future-read subspace (oracle X) a stable per-head property? Data: the 55 Exp 1 record files (q, k, a, b from t_b - 64; no new GPU pass). Evaluation writes: every 8th window write of each history. Per (layer, value head, write n): Omega_n = sum over the next 64 reads of g g^T, g = A..A q (oracle_reads); capture(B) = tr(B^T Omega_n B) / tr(Omega_n) for an orthonormal rank-8 basis B. Bases: oracle X (top-8 eigvecs of Omega_n, the upper bound), causal V (top-8 of the last 64 queries, as in the arm), static q (top-8 of the pooled query covariance of the calibration histories), static g (top-8 of the pooled Omega of the calibration writes), EMA q (covariance of all queries since the record start, lambda 1.0 and 0.99). Calibration (never the evaluated history): T evaluated with S histories (cross-task) as primary and T leave-one-history-out as secondary; S with T. Report per basis: mean capture (history bootstrap), capture / oracle, and subspace overlap ||B^T X||_F^2 / 8 (mean cos^2 of principal angles). Caveat frozen: capture is read energy for an isotropic residual (not E-weighted); the KL arms stay the behavioural readout; records start at t_b - 64, so 'all past queries' means from t_b - 64.
+
+exec
+/bin/bash -lc "cd ../..; grep -nE '"'^(   "(FBR|X_W|R_W|V_W|Xw_W)|    "rem_over_e2")'"' results/exp1.json | grep -E '"'^(100[0-9]|10[1-7][0-9]|12[0-3][0-9]):'"'; grep -nE 'common|fold|energy|matched|timing' results/prereg.md | cut -c1-390; grep -nE 'interp|gap|kl\\[|np.mean|spearman|codec_gain' code/ana185.py | tail -25; cat results/g0qd.json; ls /SSD/actquant_rloop/E-0185; ls runs/r40; grep -nE 'Wc.*33.3|33.3.*Wc' ../E-0184/log.md | tail -2 | cut -c1-500" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+1003:   "FBR_W": {
+1004:    "rem_over_e2": 0.0332584568962145,
+1014:    "rem_over_e2": 1.0,
+1022:    "rem_over_e2": 0.031720568844750385,
+1029:   "X_W": {
+1030:    "rem_over_e2": 0.032129345839570125,
+1037:   "Xw_W": {
+1038:    "rem_over_e2": 0.03172662283932697,
+1046:    "rem_over_e2": 0.03159771720690819,
+1053:   "V_W": {
+1054:    "rem_over_e2": 0.03194370779504476,
+1062:    "rem_over_e2": 0.03179507431354463,
+1069:   "R_W": {
+1070:    "rem_over_e2": 0.03183904322981793,
+1078:    "rem_over_e2": 0.021191598669668615,
+1206:    "rem_over_e2": 0.04077775333683012,
+1214:    "rem_over_e2": 0.03268820920368081,
+1222:    "rem_over_e2": 0.04009403136939477,
+1229:   "FBR_W": {
+1230:    "rem_over_e2": 0.033224117108712585,
+2:v2.1 = v2 (sha d908876f) amended by review v2 (equivalence rejection, common attainable energy gate, oracle-capture manipulation check,
+21:common to every arm of an item.
+36:GDN layers / 768 heads. Runtime facts as in v1 (a_t, beta ||k||^2, expansion fraction, kappa, q-vs-r, capV_r / capR_r, V-energy fraction,
+68:energy matched per write; a basis with less energy removes all it has (shortfall recorded; attainable energy min(target, basis energy) and
+72:On forced rows every removal arm except F uses a COMMON target per write and head: min(rho ||E_t||^2, energy each of the compared bases
+73:X, Xw, V, O, R can remove from this residual), so compared arms remove the same energy (review v2); every forced arm also records the share
+74:of the future-read energy it removed, read_frac = sum_s ||dE^T g_s||^2 / sum_s ||E^T g_s||^2 over the recorded 64 reads (manipulation check).
+83:- energy gate: removed / residual energy of the compared arms (X vs R, X vs Xw; V vs R, V vs O) within 5 %, else the directional verdict
+86:  dKL(Xw_W) > 0, both CIs excluding 0 (and the energy gate passes). REJECTED only by EQUIVALENCE: the 95 % CI of the paired ratio
+89:- causal adequacy: V_W - R_W and V_W - O_W > 0 (CIs excl 0), dKL(V_W) >= 0.5 dKL(X_W), energy gate passes. Directional adequacy of the causal
+153:        out['by_bits'][tgt] = {int(b): {p_: spearman(g_[p_].values, g_[tgt].values) for p_ in PRED} for b, g_ in d.groupby('bits')}
+156:    out['codec_gain'] = dict(by_bits={int(b): dict(cg01=float(g_['cg01'].median()), cg1=float(g_['cg1'].median()), vis=float(g_['vis'].median()), n_heads=int(len(g_)))
+161:                             rho_heads_cg01_vs_vis=spearman(hd['cg01'].values, hd['vis'].values), rho_heads_cg01_vs_oracle=spearman(hd['cg01'].values, hd['oracle'].values),
+162:                             rho_heads_cg01_vs_e2=spearman(hd['cg01'].values, hd['e2'].values),
+184:        return [float(np.mean([o_['st'][i][4] for i in win])) if win else None for o_ in others] + [len(win), n_same]
+249:        kl[h][m['arm']] = float(np.mean(w)) if w else np.nan
+258:        HK = [h for h in kl if h[1] == win and 'R0' in kl[h]]; armsK = sorted({an for h in HK for an in kl[h]})
+262:        dk = lambda an, hs: [kl[h]['R0'] - kl[h][an] for h in hs if an in kl[h] and np.isfinite(kl[h][an])]
+264:        out['dkl'][win]['R0_level'] = boot([kl[h]['R0'] for h in HK])
+266:        out.setdefault('vs_floor', {})[win] = {an: boot([kl[h]['R0'] - kl[h][an] - kl[h]['FLOOR'] for h in HK if an in kl[h] and 'FLOOR' in kl[h] and np.isfinite(kl[h][an])])
+268:        out['dkl'][win]['FLOOR_level'] = boot([kl[h]['FLOOR'] for h in HK if 'FLOOR' in kl[h]])
+271:        out.setdefault('fold', {})[win] = {an: boot([kl[h]['FBZ'] - kl[h][an] for h in HK if 'FBZ' in kl[h] and an in kl[h] and np.isfinite(kl[h][an])]) for an in fo}
+272:        fd = lambda x, y_: boot([kl[h][y_] - kl[h][x] for h in HK if x in kl[h] and y_ in kl[h]])
+274:                                 'FBZ_vs_R0': boot([kl[h]['FBZ'] - kl[h]['R0'] for h in HK if 'FBZ' in kl[h]])})
+275:        # D arms vs the g0qd codec-path gap at matched effect size (log-log interpolation of pooled (control KL, gap) at eps 0.5 / 2 / 8)
+277:            P_ = json.load(open(a.g0qd))['pooled']; cx = np.log([P_[f'ctrl_{e}'] for e in ('0.5', '2', '8')]); gy = np.log([P_[f'gap_{e}'] for e in ('0.5', '2', '8')])
+278:            gap_at = lambda v: float(np.exp(np.interp(np.log(max(v, 1e-6)), cx, gy)))
+279:            out.setdefault('vs_codec_gap', {})[win] = {an: dict(dKL=b_['m'], expected_codec_gap=gap_at(abs(b_['m'])) if b_['m'] is not None else None)
+281:        diff = lambda x, y_: boot([kl[h][y_] - kl[h][x] for h in HK if x in kl[h] and y_ in kl[h]])         # dKL(x) - dKL(y)
+289:                                       attainable_over_target=float(np.sum(v['avail']) / max(np.sum(v['target']), 1e-30)), shortfall_head_frac=float(np.mean(v['short'])), n=len(v['rem']),
+296:        fr = [kl[h]['F_W'] / kl[h]['R0'] for h in HK if kl[h].get('R0', 0) > 0 and 'F_W' in kl[h]]
+301:        # equivalence (review v2): paired ratio (dKL_X - dKL_R) / dKL_F bootstrapped jointly over histories; margin = half the oracle capture gap
+302:        HP = [h for h in HK if all(x in kl[h] and np.isfinite(kl[h][x]) for x in ('X_W', 'R_W', 'F_W'))]
+303:        num = np.array([kl[h]['R_W'] - kl[h]['X_W'] for h in HP]); den = np.array([kl[h]['R0'] - kl[h]['F_W'] for h in HP])
+317:        elif margin is None or margin < 0.05: mech = 'UNINFORMATIVE (oracle capture gap too small for an equivalence test)'
+{
+ "per_item": {
+  "q1000": {
+   "gap_0.5": 0.003378125,
+   "ngap_0.5": 32,
+   "ctrl_0.5": 0.0853,
+   "gap_2": 0.015445454545454545,
+   "ngap_2": 11,
+   "ctrl_2": 9.4036,
+   "gap_8": 0.12213333333333333,
+   "ngap_8": 3,
+   "ctrl_8": 16.1451,
+   "floor": 0.0007166666666666667,
+   "nfloor": 12
+  },
+  "q1001": {
+   "gap_0.5": 0.002646875,
+   "ngap_0.5": 32,
+   "ctrl_0.5": 0.01888125,
+   "gap_2": 0.006633333333333334,
+   "ngap_2": 3,
+   "ctrl_2": 3.9658499999999997,
+   "gap_8": 0.0099,
+   "ngap_8": 1,
+   "ctrl_8": 15.3036,
+   "floor": 0.001921875,
+   "nfloor": 32
+  },
+  "q1002": {
+   "gap_0.5": 0.002878125,
+   "ngap_0.5": 32,
+   "ctrl_0.5": 0.1338,
+   "gap_2": 0.0022,
+   "ngap_2": 1,
+   "ctrl_2": 16.7707,
+   "gap_8": 0.0655,
+   "ngap_8": 1,
+   "ctrl_8": 12.2933,
+   "floor": 0.00014166666666666668,
+   "nfloor": 12
+  },
+  "q1003": {
+   "gap_0.5": 0.00108125,
+   "ngap_0.5": 32,
+   "ctrl_0.5": 0.02594375,
+   "gap_2": 0.00453125,
+   "ngap_2": 32,
+   "ctrl_2": 15.0787,
+   "gap_8": 0.02463333333333333,
+   "ngap_8": 3,
+   "ctrl_8": 19.7718,
+   "floor": 0.00063125,
+   "nfloor": 32
+  }
+ },
+ "pooled": {
+  "gap_0.5": 0.0022967368050664373,
+  "gap_2": 0.005653186394007024,
+  "gap_8": 0.03737304399651385,
+  "ctrl_0.5": 0.04862584478659613,
+  "ctrl_2": 9.854540541781127,
+  "ctrl_8": 15.654429982017517,
+  "floor": 0.0005924174634273985
+ },
+ "checks": {
+  "informative": true,
+  "a_gap8_over_gap05_le4": false,
+  "b_gap_le_3floor": false,
+  "c_gap8_over_ctrl8_le_0p05": true,
+  "systematic": false
+ },
+ "verdict": "UNRESOLVED"
+}
+ls: cannot access '/SSD/actquant_rloop/E-0185': No such file or directory
+cmd.txt
+code.tgz
+log.txt
+39:- 2026-12-21 10:27 result: D1 (HX1017+quad, p1, 24 capped + 16 finished HX1017 histories, K=2): Rall rescue +39.6 pp [22.9,56.2] (exit line continues); RJ +31.2 [14.6,47.9] (79% of Rall, DB7 group replicated); W+ (layers 10-14 one menu step up, +375,808 B) +33.3 [18.8,47.9] (84%); Wc (same bytes 17-23) -2.1 [-16.7,10.4]; Weq (W+ funded from layers 0-6 6/8-bit heads, 6,997,856 B) 0.0 [-12.5,12.5]; no harm on finished histories. Frozen rule -> DONOR: measure donor-head harm next. results/d1/fin
+
+exec
+/bin/bash -lc "cd ../..; tar -tzf runs/r40/code.tgz | grep decomp; grep -nE '\"(A|oraclew?|m|lo|hi|cg01|cg1|vis|J|nonJ|[234568])\"' results/exp0.json | grep -E '"'^37(7[0-9][0-9]|8[0-3][0-9]|89[0-9]|9[0-3][0-9]):|''^382[0-9][0-9]:'"' | grep -vE '\"(lo|hi)\"' | head -83; grep -nE '"'^(    "(m|lo|hi)")'"' results/exp1.json | grep -E '"'^(33[7-9]|34[3-5]|37[3-5]|50[5-7]|55[9]):'"'; grep -nE 'fold|common|W =|1024' code/mkspecs185.py | head -17; ls ../E-0184/results/d1; grep -nE '4B|6,997|KIVI' results/prereg.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+37837:   "4": 0.721057090127613,
+37838:   "8": 0.7792597713919038,
+37892:     "m": 0.08005775401224195,
+37898:     "m": 0.07747538181610555,
+37904:   "oraclew": {
+37906:     "m": 0.3858444216900909,
+37912:     "m": 0.4012661903866733,
+37918:     "m": 0.337894224773035,
+37924:     "m": 0.3565624334046726,
+37930:     "m": -0.04795019691705592,
+37936:     "m": -0.06337196561363835,
+38200:     "vis": 0.000594085082411766,
+38203:    "8": {
+38204:     "cg01": 1.120028018951416,
+38205:     "cg1": 1.0033414363861084,
+38206:     "vis": 0.000730664178263396,
+38211:    "J": {
+38212:     "2": {
+38213:      "cg01": 5.595954895019531,
+38214:      "cg1": 2.06372332572937,
+38215:      "vis": 8.939002873376012e-05,
+38217:      "oracle": 9.213508889160948e-08,
+38220:     "3": {
+38221:      "cg01": 1.961246371269226,
+38222:      "cg1": 1.2652103900909424,
+38223:      "vis": 0.0003034255059901625,
+38225:      "oracle": 1.3154891576050431e-06,
+38228:     "4": {
+38229:      "cg01": 1.1291980743408203,
+38230:      "cg1": 1.0995490550994873,
+38231:      "vis": 0.0009306618012487888,
+38233:      "oracle": 6.839479169684637e-07,
+38236:     "6": {
+38237:      "cg01": 1.5141372680664062,
+38238:      "cg1": 1.035114049911499,
+38239:      "vis": 0.000557120714802295,
+38241:      "oracle": 1.5572129541396862e-07,
+38244:     "8": {
+38245:      "cg01": 1.233360767364502,
+38246:      "cg1": 1.0060375928878784,
+38247:      "vis": 0.000387840555049479,
+38249:      "oracle": 2.420088485166616e-08,
+38253:    "nonJ": {
+38254:     "2": {
+38255:      "cg01": 6.682119369506836,
+38256:      "cg1": 2.2151451110839844,
+38257:      "vis": 4.8120698920683935e-05,
+38259:      "oracle": 2.1451841192288157e-08,
+38262:     "3": {
+38263:      "cg01": 0.8179274797439575,
+38264:      "cg1": 1.0869954824447632,
+38265:      "vis": 0.00017755551380105317,
+38267:      "oracle": 8.195582381631539e-07,
+38270:     "4": {
+38271:      "cg01": 1.1999660730361938,
+38272:      "cg1": 1.1101213693618774,
+38273:      "vis": 0.0004085192340426147,
+38275:      "oracle": 4.7336271791209583e-07,
+38278:     "6": {
+38279:      "cg01": 1.5025687217712402,
+38280:      "cg1": 1.0366731882095337,
+38281:      "vis": 0.000594085082411766,
+38283:      "oracle": 1.3781668428691773e-07,
+38286:     "8": {
+38287:      "cg01": 1.1173704862594604,
+38288:      "cg1": 1.0031689405441284,
+38289:      "vis": 0.0007451863493770361,
+38291:      "oracle": 2.4196728176661964e-08,
+4:Seeds: 185000 + item index pi (c: pi = 0..199 main, 1000+ calibration; d: pi = 2000 + i), common to every arm of an item.
+16:  mkspecs185.py exp1s OUTDIR X4_DIR               Exp 1 struct stratum S of the T window (x4h HXR0 capped histories, t_b 1024)
+19:Exp 1 histories (frozen): T (thinking) = Phase A QQ rows (HX) with no </think> by the cap, item order, first 40, t_b = 1024.
+193:        A.append((f"{k}_{'1' if nw == 1 else 'W'}", dict(kind=k, layers=ALL, t0=t_b, nw=nw, fut=fut, common=True), []))
+196:            A.append((f'{k}_{g}_W', dict(kind=k, layers=Lg, t0=t_b, nw=W, fut=fut, common=True), []))
+197:    # (B) in-codec fold arms (decision C): dE folded into the next write's pre-encode state and re-quantised; FBZ = the same path, dE = 0 (their control)
+198:    A.append(('FBZ', dict(kind='Z', layers=ALL, t0=t_b, nw=W, fold=True), []))
+199:    A.append(('FBF_W', dict(kind='F', layers=ALL, t0=t_b, nw=W, fut=fut, fold=True), []))
+201:        A.append((f'FB{k}_W', dict(kind=k, layers=ALL, t0=t_b, nw=W, fut=fut, common=True, fold=True), []))
+219:        if r is not None and TE_ID not in r['gen'] and not r['stopped']: T.append((hid, r, 1024))
+236:    by the cap and no stop, item order, up to 40, t_b = 1024, same forced / free arms as T; scored by exit and format retained."""
+239:    S = [(hid, r, 1024) for (hid, arm), r in sorted(h4.items(), key=lambda z: X[z[0][0]]['pi'])
+250:            W = min(256, len(r['gen']) - t_b - HOR - 1)
+264:                W = Wd[hid]
+d1_effects.json
+d1_effects_fixed.json
+d1nb_effects.json
+d1nb_effects_fixed.json
+d1nb_manifest.json
+donor_effects.json
+donor_effects_fixed.json
+finding_d1.md
+finding_d1nb.md
+finding_donor.md
+finding_wq03.md
+plansdon184.json
+plansw03_184.json
+plansw184.json
+prereg_d1.md
+prereg_d1nb.md
+prereg_donor.md
+prereg_wq03.md
+wq03_effects.json
+6:Question: under HX1017 + quad (Qwen3.5-4B, AWQ W4, KIVI K3 g128, PW-S8, subtractive quad dither on 2-bit heads; 6,997,856 B), is the
+
+exec
+/bin/bash -lc "cd ../..; tar -tzf runs/r40/code.tgz | head -30; grep -nE ' \"(m|lo|hi)\"' results/exp1.json | grep -E '"'^(33[7-9]|34[3-5]|37[3-5]|50[5-7]|55[9]|38[5]|39[7]|409|421|433):'"'; grep -nE '\"(m|lo|hi|cg01|cg1|rho_e2)\"' results/exp0.json | grep -E '"'^(378[4-8].|3793[0-2]|381[78-9].):'"'; grep -nE 'Wc|Wp|0.33333|0.02083' ../E-0184/results/d1/d1_effects_fixed.json | head -12 | cut -c1-120; grep -nE '"'^(    |        )(w =|h =|for r in rows|.*gspear|.*oraclew =|.*percentile)'"' code/ana185.py | head -20; grep -n 'decomp185' runs/r40/log.txt; grep -nE 'static|loo|capture' code/stab185.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+code/ana185.py
+code/br184b.py
+code/br184q.py
+code/br185.py
+code/env185.sh
+code/fceil185.py
+code/g0qd185.py
+code/gs14w185.sh
+code/hook185.py
+code/mkprompts185.py
+code/mkspecs185.py
+code/put.sh
+code/run185.sh
+code/sens185.py
+code/sjob185.sh
+code/sjobcmd185.sh
+code/slurm185.sbatch
+code/slurm185cmd.sbatch
+code/test185.py
+code/test_specs185.py
+337:     "m": 0.019104033203125002,
+338:     "lo": 0.016690302490234375,
+339:     "hi": 0.021623929931640622,
+343:     "m": 0.0178098046875,
+344:     "lo": 0.014959318847656248,
+345:     "hi": 0.021164547363281248,
+373:     "m": 0.018333984375,
+374:     "lo": 0.015411705566406251,
+375:     "hi": 0.021816116455078124,
+385:     "m": 0.0018645312499999997,
+397:     "m": 0.004185312500000001,
+409:     "m": 0.009145673828125,
+421:     "m": 0.005359033203125,
+433:     "m": 0.0031091015625,
+505:     "m": -0.005390755208333334,
+506:     "lo": -0.009566177083333334,
+507:     "hi": -0.000880604166666668,
+559:     "m": 0.009226249999999998,
+37849:    "rho_e2": {
+37850:     "m": 0.8390453123741622,
+37851:     "lo": 0.8368331310635025,
+37852:     "hi": 0.841343788203249,
+37856:     "m": 0.9191030663864042,
+37857:     "lo": 0.9177499207606846,
+37858:     "hi": 0.9204735757857396,
+37862:     "m": 0.9527769805752685,
+37863:     "lo": 0.951501631582121,
+37864:     "hi": 0.9541690232667074,
+37868:     "m": 0.8753015987591629,
+37869:     "lo": 0.8735459059781142,
+37870:     "hi": 0.876999180661017,
+37874:     "m": 0.11373166820110628,
+37875:     "lo": 0.11172549186678823,
+37876:     "hi": 0.1154525766812542,
+37880:     "m": 0.03367391418886432,
+37881:     "lo": 0.032213222210384515,
+37882:     "hi": 0.035230862164458566,
+37886:     "m": 0.03625628638500071,
+37887:     "lo": 0.03427492130243454,
+37888:     "hi": 0.038571822156648554,
+37930:     "m": -0.04795019691705592,
+37931:     "lo": -0.05401986127698004,
+37932:     "hi": -0.04193777887220735,
+38180:     "cg01": 6.644437313079834,
+38181:     "cg1": 2.209794282913208,
+38186:     "cg01": 1.0237598419189453,
+38187:     "cg1": 1.1259164810180664,
+38192:     "cg01": 1.1999660730361938,
+38193:     "cg1": 1.1035566329956055,
+38198:     "cg01": 1.5025687217712402,
+38199:     "cg1": 1.036195993423462,
+22:   "Wc": [
+28:   "Wc+RJ": [
+34:   "Wc+Rall": [
+58:   "Wp": [
+64:   "Wp+RJ": [
+70:   "Wp+Rall": [
+90:   "Wc": [
+96:   "Wc+RJ": [
+102:   "Wc+Rall": [
+126:   "Wp": [
+132:   "Wp+RJ": [
+138:   "Wp+Rall": [
+19:    return dict(m=float(v.mean()), lo=float(np.percentile(b, 2.5)), hi=float(np.percentile(b, 97.5)), n=int(len(v)))
+105:    reads of the same history: oracle = sum ||E^T g||^2, oraclew = sum mean_S (G . E^T g)^2 (Fisher; slots with full G coverage only).
+133:    def gspear(d, keys, tgt):
+147:            per = gspear(d, keys, tgt)
+211:    for r in rows(a.dir, 'x4h_*.jsonl'): y[r['meta']['hid']]['HX' if r['meta']['arm'] == 'HXR0' else 'EE'] = (fo(r), float(r['stopped']))
+212:    for r in rows(a.dir, 'x4b_*.jsonl'): y[r['meta']['hid']]['B2T'] = (fo(r), float(r['stopped']))
+214:        for r in rows(a.phase, 'x2a_*.jsonl'):
+240:    for r in rows(a.dir, 'x1T_*.jsonl') + rows(a.dir, 'x1S_*.jsonl') + rows(a.dir, 'x1A_*.jsonl'):
+246:    for r in rows(a.dir, 'x1Tfh_*.jsonl') + rows(a.dir, 'x1Tfp_*.jsonl') + rows(a.dir, 'x1Sfp_*.jsonl') + rows(a.dir, 'x1Af_*.jsonl'):
+248:        w = [r['st'][i][4] for i in range(len(r['st'])) if t_b <= s0 + i < t_b + W]
+308:            rel = dict(m=float(num.mean() / den.mean()) if den.mean() else None, lo=float(np.nanpercentile(bs, 2.5)), hi=float(np.nanpercentile(bs, 97.5)), n=len(HP))
+342:    for r in rows(a.dir, 'x2a_*.jsonl'):
+360:    for r in rows(a.dir, 'x2b_*.jsonl'):
+3:sys.path.insert(0, '/SSD/actquant_rloop/E-0185/code')
+7:O = '/SSD/actquant_rloop/E-0185/out'
+9:for f in glob.glob('/SSD/actquant_rloop/E-0185/specs/x1rec[TS]_00.json'):
+46:    keys = ('oracle', 'causal', 'static_q_cross', 'static_g_cross', 'static_q_loo', 'static_g_loo', 'ema_cum', 'ema_0.99')
+54:            bs = dict(oracle=X, causal=top(w['Cp']), static_q_cross=Bq_x, static_g_cross=Bg_x, static_q_loo=Bq_l, static_g_loo=Bg_l, ema_cum=top(w['C1']))
+63:    res[ev] = dict(calibration_cross=cn, n_hist=len(rids), capture={k_: boot(v) for k_, v in per.items()},
+64:                   capture_over_oracle={k_: boot(np.array(v) / o) for k_, v in per.items() if k_ != 'oracle'},
+
+codex
+The direct oracle comparison checks out. I found a consequential mismatch in the codec test, where the oracle removed about 23% more residual energy than the random control. I’ll check how the code sets that target and what the existing controls can still establish.
+exec
+/bin/bash -lc "cd ../..; grep -nE 'Vq|eigh|topk|Ek =|E =|target =|B\\[|rank =' code/hook185.py | grep -E '"'^(3|4|2)'"' | head -29; grep -nE 'Wc|W\\+|Weq|Wq03' ../E-0184/results/d1/finding_{d1,donor,wq03}.md | head -18 | cut -c1-230; grep -nE '0\\.333333|0\\.020833' ../E-0184/results/d1/d1_effects_fixed.json | head; grep -nE 'Wc|donor|Weq' log.md | tail -2 | cut -c1-650; grep -nE 'boot_share_pass|plan_|Wp|Wc|Weq|Wq03|ceiling_|minus_e2' results/decomp.json; find .. -name decomp185.py; tar -tzf runs/r44/code.tgz | grep decomp" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ exited 1 in 47ms:
+25:(s.reenc: the engine's own fit_codes + packing, dither phase of this step). The read at t+1 still sees E_t. Kind Z = fold path with dE = 0
+243:        s.NL, s.H, s.Hk, s.REP, s.dev, s.seed, s.rank = NL, H, Hk, H // Hk, dev, seed, rank
+357:                Vq = top_eig_sub((Qv.transpose(-1, -2) @ Qv).reshape(-1, K, K), s.rank, gen=g).reshape(nh, s.Hk, K, s.rank).repeat_interleave(s.REP, 1)
+361:            with _T('b_V_svd'): Vq = subspace(torch.stack(QV).permute(0, 2, 1, 3), s.rank).repeat_interleave(s.REP, 1)          # [nh, H, K, r]
+362:        with _T('b_OR_qr'): O_, R_ = rand_basis(nh, s.H, K - s.rank, g, s.dev, exclude=Vq), rand_basis(nh, s.H, K, g, s.dev)
+363:        Bh = dict(Gm=Gm, X=Xb, Xw=Xwb, V=Vq, O=O_, R=R_)
+406:        with _T('decE'): E = dec_O(s._L[j], d, rows[wi], te_all[rows[wi]], j) - Xw_
+414:            sel = torch.tensor([x for x, _ in xs], device=s.dev); it = torch.tensor([i for _, i in xs], device=s.dev); Ek = E[sel]; nk = len(xs)
+416:            e2 = (Ek * Ek).sum((-2, -1)); target = e2 * (s.rank / K)
+421:                for kd in ('X', 'Xw', 'V', 'O', 'R'): B[kd] = Bh[kd][hi]
+423:                if kd in B: return B[kd]
+424:                if kd in ('V', 'O') and 'U' not in B: B['U'] = subspace(Lj['qbuf'][it], s.rank).repeat_interleave(REP, 1)
+425:                if kd == 'V': B[kd] = B['U']
+426:                elif kd == 'O': B[kd] = rand_basis(nk, s.H, K - s.rank, g, s.dev, exclude=B['U'])
+427:                elif kd == 'R': B[kd] = rand_basis(nk, s.H, K, g, s.dev)
+429:                return B[kd]
+431:            if kind == 'F': dE, att = removal_F(Ek); target = e2; avail = e2
+435:                        cB = basis(kd).transpose(-1, -2) @ Ek; target = torch.minimum(target, (cB * cB).sum((-2, -1)))
+461:            E = Pj['E']; r2 = (r * r).sum(-1)
+487:        # oracle slots: propagate each tracked residual one more step and accumulate its read (and the Fisher-weighted read)
+../E-0184/results/d1/finding_d1.md:1:# E-0184 D1: deployed path (HX1017 + quad), same-history design at p1 -- decision: DONOR (W+ rescues, Weq does not)
+../E-0184/results/d1/finding_d1.md:4:Jobs d1HX / d1Wp / d1Wc / d1Weq (Slurm RTXPro6000, br184q, MF 240, identical spec 7b0e8b68, plan verified in each info.json; ~1,030 s each).
+../E-0184/results/d1/finding_d1.md:6: Capped (QC) nostop: R0 66.7 | Rall 27.1 | RJ 35.4 | W+ 33.3 | Wc 68.8 | Weq 66.7
+../E-0184/results/d1/finding_d1.md:9:  rescue W+   +33.3 [+18.8, +47.9]  = 84 % of Rall (one menu step up on layers 10-14, +375,808 B = +5.4 %)
+../E-0184/results/d1/finding_d1.md:10:  rescue Wc   -2.1 [-16.7, +10.4]   (same bytes in layers 17-23: null)
+../E-0184/results/d1/finding_d1.md:11:  rescue Weq   0.0 [-12.5, +12.5]   (W+ funded from layers 0-6 6/8-bit heads at 6,997,856 B: the gain disappears)
+../E-0184/results/d1/finding_d1.md:13: Direct donor loss (Weq vs W+, paired): 33.3 pp [18.8, 50.0]; it appears on both tasks (QC nostop MATH /24: R0 20, W+ 10, Weq 21; Zebra 12, 6, 11).
+../E-0184/results/d1/finding_d1.md:14: Reported, not decided: W+ + stopq adds nothing (W+ +Rall 29.2, W+ +RJ 35.4). Past vs future damage is UNRESOLVED (check c3): with W+ held fixed,
+../E-0184/results/d1/finding_d1.md:15: Weq+Rall vs W++Rall differs by only 2.1 pp [-10.4, 14.6]; comparing Weq+Rall with HX+Rall also changes the recipient widths, so it cannot test past
+../E-0184/results/d1/finding_d1.md:17:Decision (frozen rule): W+ >= R/3 with CI excluding 0, Wc null, Weq NOT net positive -> DONOR: measure donor-head harm next.
+../E-0184/results/d1/finding_d1.md:29:RJ +27.1 [+12.5, +41.7] (was +31.2). W+ / Wc / Weq unchanged (no stopq). Finished: no harm.
+../E-0184/results/d1/finding_d1.md:30:Decision re-read with R = 25.0: STOP-EXIT not triggered; W+ +33.3 >= R/3 (CI excl 0), Wc null, Weq not net positive -> DONOR (unchanged);
+../E-0184/results/d1/finding_d1.md:31:RJ >= R/3 -> replicated (unchanged). Note W+ (+33.3) now exceeds Rall (+25.0): stopping quantisation at p1 keeps the past error, W+ changes past and
+../E-0184/results/d1/finding_d1.md:32:future widths, so Rall is not a ceiling for width arms on these histories either. The 'W+ / RJ = 84 % / 79 % of Rall' ratios above are superseded.
+../E-0184/results/d1/finding_donor.md:1:# E-0184 donor follow-up (prereg_donor.md sha 8d2feb67): the Weq loss is FUTURE damage, carried by layers 4-6 donors and by both width classes
+../E-0184/results/d1/finding_donor.md:2:Jobs dnWp / dnWeq / dnWeq03 / dnWeq46 / dnWeq8 / dnWeq6x (Slurm, br184q, quad, MF 240, identical spec 834a621e, plan verified in each info.json).
+../E-0184/results/d1/finding_donor.md:4: QC nostop %: Wp 33.3 / S06 31.2 | Weq 66.7 / 31.2 | Weq03 39.6 / 33.3 | Weq46 54.2 / 39.6 | Weq8 47.9 / 33.3 | Weq6x 60.4 / 33.3   (R0 / S06)
+../E-0184/results/d1/finding_donor.md:5: (V) Loss(Weq) = +33.3 [+18.8, +50.0] -> replicated (same R0 rows as D1, bitwise-consistent: Wp 33.3, Weq 66.7).
+grep: write error: Broken pipe
+134:- 2026-12-21 22:11 result r40: Plan-level rejection test (frozen 21:5x): NO price passes (e2, omega, causal, Fisher-weighted, read-energy oracle; history-bootstrap pass share 0.00 for all). Primary (4^db width scaling): dC(W+) vs dC(Wc): e2 -0.42 vs -5.66, omega -7.5e-6 vs -1.1e-4, causal -1.7e-4 vs -7.9e-3, oracle -1.3e-4 vs -4.8e-3: every write-time price rates Wc (layers 17-23 upgraded) as the larger cost cut, opposite to E-0184 (W+ +33.3 pp rescue, Wc null). Fisher: W+ -0.0024 < Wc -0.0003 (right order) but Wq03 +0.0144 and Weq +0.0048 lie above Wc, and donor cost Weq46 (+0.0040) < Weq03 (+0.0032)? no: Weq46 0.0016 vs Weq03 0.0008 -> 
+135:- 2026-12-21 22:11 Correction to the plan-test result line (wording): Fisher-weighted price, donor costs dC - dC(W+) are Weq03 +0.0032, Weq46 +0.0040 -> donor order holds; W+ (-0.0024) < Wc (-0.0003) holds; it fails because Wq03 (+0.0144) and Weq (+0.0048) lie above Wc instead of between W+ and Wc. Verdict unchanged: no price passes.
+28:  "causal_minus_e2": {
+34:  "omega_minus_e2": {
+66:  "causal_minus_e2": {
+72:  "omega_minus_e2": {
+104:  "causal_minus_e2": {
+110:  "omega_minus_e2": {
+142:  "causal_minus_e2": {
+148:  "omega_minus_e2": {
+155: "ceiling_dir_W": {
+165: "ceiling_dir_L": {
+175: "ceiling_norm_W": {
+185: "ceiling_norm_L": {
+195: "plan_4pow": {
+197:   "Wp": {
+204:   "Wc": {
+211:   "Weq": {
+218:   "Weq03": {
+225:   "Weq46": {
+232:   "Wq03": {
+247:  "boot_share_pass": {
+255: "plan_empirical": {
+257:   "Wp": {
+264:   "Wc": {
+271:   "Weq": {
+278:   "Weq03": {
+285:   "Weq46": {
+292:   "Wq03": {
+
+exec
+/bin/bash -lc "cd ../..; grep -nE 'Xw_|reenc\\(|A_d|def top_eig|Xb =|Xwb =|removal_F' code/hook185.py; grep -nE 'Wq03|Wc' ../E-0184/results/d1/finding_wq03.md | head -6; grep -nE '33\\.33|0\\.333|0\\.0208|"'^ *"QC"'"' ../E-0184/results/d1/d1_effects_fixed.json | head -10; grep -nE 'cost|s/hist|sec/hist|per history|wall' log.md | tail -5 | cut -c1-320; grep -nE 'oraclew|S =|sc =|sqrt' code/fceil185.py code/sens185.py; grep -nE 'X_G|V_G|FBR_W|FBX_W|X_W\"|R_W\"' results/exp1.json | grep -E '"'^(79|80|84|85|87|89|97|100)'"'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+139:def top_eig_sub(M, r, iters=12, over=8, gen=None):
+189:def removal_F(E): return E, (E * E).sum((-2, -1))
+346:                Xb = top_eig_sub(Om, s.rank, gen=g).reshape(nh, s.H, K, s.rank)
+354:                Xwb = cholqr(Yw).float().reshape(nh, s.H, K, s.rank)                     # unread within the horizon (null space of the reads)
+360:            Xb, Xwb = U[..., :s.rank], U[..., -s.rank:]
+394:        wi = torch.tensor(win, device=s.dev); Xw_ = X[rows[wi]].clone()
+398:            Xw_[fx] = Xw_[fx] - apply_A(Lj['D'][fr], k[ro].repeat_interleave(REP, 1), a[ro], be[ro])
+400:            with _T('reenc'): s.reenc(j, s._L[j], d, ro, Xw_[fx], te_all[ro])
+406:        with _T('decE'): E = dec_O(s._L[j], d, rows[wi], te_all[rows[wi]], j) - Xw_
+431:            if kind == 'F': dE, att = removal_F(Ek); target = e2; avail = e2
+592:    def reenc(j, L, d, ro, Xp, te):
+2:Plan Wq03 (6,997,856 B; layers 0-3 at 2 bit 68 -> 112 of 128 heads). Jobs d1Wq03_00 (spec 7b0e8b68) and d1nbWq03_00 (spec ac57eb06), plans verified.
+4: Capped HX1017 histories, p1 (n = 24), nostop: HX 66.7 | W+ 33.3 | Weq 66.7 | Wq03 50.0
+5:  rescue vs HX: W+ +33.3 [18.8, 47.9] | Weq 0.0 [-12.5, 12.5] | Wq03 +16.7 [0.0, 33.3]; Wq03 - W+ nostop +16.7 [-6.2, 37.5]
+6: Finished (n = 16): Wq03 harm +3.1 [0.0, 9.4] (not >= 7.7).
+7: Batch-a prompts, p0 (n = 200), nostop: HX 65.0 | W+ 53.0 | Weq 59.0 | Wq03 57.5
+8:  rescue vs HX: W+ +12.0 [7.5, 17.0] | Weq +6.0 [1.5, 10.5] | Wq03 +7.5 [2.5, 12.5]; Wq03 - W+ +4.5 [-0.5, 9.5]
+2: "QC": {
+85:- 2026-12-21 20:21 result r22: Speed fix (x1Tf_smoke c001, 32 arms, 32 window writes, same spec, RTXPro6000): wall 264 -> 175 s; compute after model load (105 s) 159 -> 70 s (2.3x); arms 120.8 -> 30.1 s, bases 102.7 -> 13.4 s (oracle eig 4.2, O/R CholQR 4.1, V eig 3.2); the engine kernel (106 s) is now the dominant 
+122:- 2026-12-21 21:58 PLAN-LEVEL REJECTION TEST FROZEN (review 1221-2145, before computing). Prices per head (j,h) at width b from Exp 0 (16 histories; per-head median over slots at the HX1017 width b0): e2_h(b) = e2_h(b0) * 4^(b0 - b) (uniform-quantiser noise scaling, assumption); price_P(h,b) = r_P(h) * e2_h(b) with
+134:- 2026-12-21 22:11 result r40: Plan-level rejection test (frozen 21:5x): NO price passes (e2, omega, causal, Fisher-weighted, read-energy oracle; history-bootstrap pass share 0.00 for all). Primary (4^db width scaling): dC(W+) vs dC(Wc): e2 -0.42 vs -5.66, omega -7.5e-6 vs -1.1e-4, causal -1.7e-4 vs -7.9e-3, oracle
+135:- 2026-12-21 22:11 Correction to the plan-test result line (wording): Fisher-weighted price, donor costs dC - dC(W+) are Weq03 +0.0032, Weq46 +0.0040 -> donor order holds; W+ (-0.0024) < Wc (-0.0003) holds; it fails because Wq03 (+0.0144) and Weq (+0.0048) lie above Wc instead of between W+ and Wc. Verdict unchange
+140:- 2026-12-21 22:14 results/finding_exp1.md written (T, S, Exp 0 W/L + Fisher ceiling, plan-level test, read_frac cross-term caveat). stab185 implementation note: pooled calibration covariances are trace-normalised per history before summing (no history dominates); otherwise as frozen.
+code/fceil185.py:2:mean_s (G_s . c)^2 with S = 2 VJP samples. Per-sample terms are not stored, so the split-half reliability is measured on the sampled factor
+code/fceil185.py:5:per head [mode B], s=1 vs s=2; Spearman-Brown to the 2-sample mean r2 = 2r/(1+r); ceiling on any predictor's rho = sqrt(r2).
+code/fceil185.py:16:    return (rx * ry).sum(-1) / np.sqrt((rx * rx).sum(-1) * (ry * ry).sum(-1) + 1e-30)
+code/fceil185.py:19:    z = np.load(f); G = z['G16']; sc = z['sc'].astype(np.float64)               # [S, T, 24, 32, 128]
+code/fceil185.py:40:        r = boot(res[nm][md]); r2 = 2 * r['m'] / (1 + r['m']); o[f'{nm}_{md}'] = dict(split_half=r, sb2=r2, ceiling=float(np.sqrt(max(r2, 0))))
+code/sens185.py:5:mean_S (G_s . c)^2 (hook185 probe 'oraclew').
+code/sens185.py:69:        sc = np.abs(G).max((0, 1, 3, 4)).astype(np.float32) + 1e-30
+code/sens185.py:72:        print(f"[sens185] {r['rid']} L {L} T {T} {time.time() - t1:.1f}s |G| rms/layer {np.sqrt((G ** 2).mean((0, 1, 3, 4))).round(5).tolist()[:4]}...", flush=True)
+87:   "V_G3_W": {
+803:   "X_W": {
+843:   "R_W": {
+851:   "X_G0_W": {
+859:   "V_G0_W": {
+875:   "X_G1_W": {
+899:   "X_G2_W": {
+979:   "FBX_W": {
+1003:   "FBR_W": {
+
+exec
+/bin/bash -lc "cd ../..; grep -nE 'FBX|FBV|FBR' results/exp1.json | tail -22; grep -nE '"'^(.*)(x1Tfp|x1Sfp)'"' log.md | head -6 | cut -c1-240; grep -nE '"'^( +)(-?[0-9]+'"\\.?[0-9]*,?)"'$'"' ../E-0184/results/d1/d1_effects_fixed.json | grep -E '"'^(2[3-6]|59|6[0-2]):'"'; grep -nE 'A =|keys in|slot|PRED =' code/ana185.py | head -14; grep -nE 'dE|shortfall|rem' code/hook185.py | grep '"'^44'"'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+1419:   "FBXw_W": {
+1577:   "FBR_W": {
+1583:   "FBV_W": {
+1589:   "FBX_W": {
+1595:   "FBXw_W": {
+1756:   "FBR_W": {
+1762:   "FBV_W": {
+1768:   "FBX_W": {
+1774:   "FBXw_W": {
+1780:   "FBX-FBR": {
+1786:   "FBX-FBXw": {
+1792:   "FBV-FBR": {
+1812:   "FBR_W": {
+1818:   "FBV_W": {
+1824:   "FBX_W": {
+1830:   "FBXw_W": {
+1836:   "FBX-FBR": {
+1842:   "FBX-FBXw": {
+1848:   "FBV-FBR": {
+1862:   "FBX-FBR": {
+1868:   "FBX-FBXw": {
+1874:   "FBV-FBR": {
+103:- 2026-12-21 21:16 Option (b) (coordinator; budget 32): the 28 unqueued x1Tfh histories packed 2-3 whole histories per L40S job (packs only within the same original spec job, so the job-level seed field is unchanged): 11 jobs x1Tfp_*; p
+129:- 2026-12-21 22:07 Exp 1 forced panel complete: T 40 histories (c001-c004, c005, c042, c043 single RTXPro6000 jobs; 33 packed on L40S), S 15 histories (packed on L40S). ana185 exp1 now reads x1Tfh_* / x1Tfp_* / x1Sfp_* (smokes excluded;
+23:    68.8,
+24:    52.1,
+25:    83.3,
+26:    24
+59:    33.3,
+60:    16.7,
+61:    52.1,
+62:    24
+100:PRED = ('e2', 'omega', 'causal', 'ev8')
+104:    """Exp 0 predictor ordering (frozen, prereg v2). Oracle slots: a write every SW steps per (history, layer), its residual propagated over HOR future
+105:    reads of the same history: oracle = sum ||E^T g||^2, oraclew = sum mean_S (G . E^T g)^2 (Fisher; slots with full G coverage only).
+108:    (A) across heads within width: per (history, slot time, width) Spearman over heads (all layers) of predictor vs target, averaged per history;
+109:    (B) temporal within head: per (history, layer, head) Spearman over slots, averaged per history. Bootstrap over histories (paired)."""
+110:    recs = []                                                             # (hist, layer, slot_n, head, bits, preds..., oracle, oraclew, wok)
+113:        z = np.load(f, allow_pickle=True); nrow = len(z['probe_slots'])
+119:            omg = (er * om[None, None]).sum(-1)                           # [slots, n, H]
+130:    if len(df) == 0: return dict(summary='no slots')
+131:    out = dict(n_slots=int(len(df)), n_hist=int(df['hist'].nunique()), A={}, B={}, summary={}, by_bits={})
+146:        for mode, keys in (('A', ['hist', 'n', 'bits']), ('B', ['hist', 'layer', 'head'])):
+154:    # codec gain (coordinator 12-21; report only): per head medians over slots/histories, by width; read-visibility = oracle / e2
+164:    A = out['A']['oracle']
+440:                rr_ = torch.einsum('nhsk,nhkv->nhsv', Gm, dE).pow(2).sum((-2, -1))
+442:            if fold: Lj['D'][it] = dE            # pending: folded into the next write's pre-encode state
+443:            else: Lj['D'][it] -= dE; Lj['on'][it.cpu()] = True
+446:                A_['target'] += float(target[z].sum()); A_['rem'] += float(att[z].sum()); A_['e2'] += float(e2[z].sum()); A_['avail'] += float(avail[z].sum())
+447:                A_['shortfall_heads'] += int((att[z] < 0.98 * target[z]).sum())
+449:                if Gm is not None: A_['read_rem'] = A_.get('read_rem', 0.0) + float(rr_[z].sum()); A_['read_e'] = A_.get('read_e', 0.0) + float(re_[z].sum())
+
+exec
+/bin/bash -lc "cd ../..; grep -n '\"m\":' results/exp0.json | grep '"'^38[01]'"' | head -20; grep -nE 'within head|temporal|B\\)' results/prereg.md | head -5; grep -nE '0\\.0|0\\.9' results/exp1.json | grep -E '"'^(35[5-7]|37[9]|38[01]|49[37]|48[7]|52[3-5]|56[0-1]|98[1-5]|100[5-9]):'"'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+38000:     "m": -0.008771002099852397,
+38006:     "m": -0.0155605219154345,
+38012:     "m": 0.04244973103620771,
+38020:     "m": 0.6198348080869864,
+38026:     "m": 0.5860806087216377,
+38032:     "m": 0.5877203801839742,
+38038:     "m": 0.5879206558412144,
+38044:     "m": -0.032114427903012256,
+38050:     "m": 0.0016397714623364798,
+38056:     "m": -0.0319141522457721,
+38062:     "m": -0.033754199365348736,
+38068:     "m": -0.0002002756572401579,
+38083:    "m": 0.11373166820110628,
+38089:    "m": 0.03367391418886432,
+38104:     "m": -0.04795019691705592,
+6:Question: under HX1017 + quad (Qwen3.5-4B, AWQ W4, KIVI K3 g128, PW-S8, subtractive quad dither on 2-bit heads; 6,997,856 B), is the
+43:mean per history; (B) temporal within head: per (history, layer, head) Spearman over slots. Bootstrap over the 16 histories (paired).
+45:lower bound >= 0.5. Also reported: rho(causal) - rho(omega), rho(ev8) - rho(e2), rho(omega) - rho(e2), the Fisher target, ordering (B), by width.
+355:     "m": 0.0001058203125000004,
+356:     "lo": -0.002176549560546874,
+357:     "hi": 0.002493330322265624,
+379:     "m": -0.0009058691406249994,
+380:     "lo": -0.0036058740234375,
+381:     "hi": 0.0019885759277343744,
+487:     "m": 0.018469947916666667,
+493:     "m": 0.015323776041666664,
+523:     "m": 0.015287005208333333,
+524:     "lo": 0.01370325325520833,
+525:     "hi": 0.016978233723958326,
+560:     "lo": 0.007733011067708333,
+561:     "hi": 0.010726764322916667,
+1005:    "rem_over_target": 0.9945925814128944,
+1009:    "read_frac": 0.08661214669446052
+
+exec
+/bin/bash -lc "cd ../..; grep -nE '\"(m|lo|hi)\"' results/exp0.json | grep -E '"'^(379(64|70|76|82|8[89]|90)|3804[56]):'"'; grep -n '0.0' results/exp1.json | grep -E '"'^(54[7]|57[1]|58[3]|53[5]):'"'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/checks/c1
+ succeeded in 0ms:
+37964:     "m": 0.818094537218303,
+37970:     "m": 0.8025340153028685,
+37976:     "m": 0.8517732661546584,
+37982:     "m": 0.8093235351184506,
+37988:     "m": 0.03367872893635531,
+37989:     "lo": 0.028101066663259282,
+37990:     "hi": 0.03978199714742217,
+38045:     "lo": -0.03771813990731208,
+38046:     "hi": -0.027141874373041802,
+547:     "m": 0.004889062500000001,
+571:     "m": 0.006008802083333333,
+583:     "m": 0.000964166666666666,
+
+codex
+**Keep the free-arm gate closed and continue the stable-subspace diagnostic.** The oracle effect is convincing in the linear intervention. The next question is whether a causal basis can recover it through the actual codec at matched energy.
+
+The main obstacle is that the in-codec comparison does not satisfy the stated energy-matching criterion.
+
+### What the evidence supports
+
+| Recomputed comparison | MATH | JSON |
+|---|---:|---:|
+| X − R | +0.01910 | +0.01847 |
+| X − Xw | +0.01781 | +0.01532 |
+| (X − R) / F | 93.0% | 96.8% |
+| V − R | +0.00011 | −0.00539 |
+| FBX − FBR | +0.01585 | +0.01529 |
+| G2, X − R | +0.00915 | +0.00923 |
+
+These agree with the finding. The oracle effect survives both task strata, the recent-query basis fails, and G2 has the largest individual group effect. The T group effects sum to 0.02366, 24% above the whole-window contrast, so additive attribution remains uncertain.
+
+Sources include `results/exp1.json:14–315,336–593,1241–1346,1749–1858` and `code/ana185.py:246–324`.
+
+### What changes the interpretation
+
+**1. The fold controls remove substantially less energy.**
+
+| Removed / residual energy | T | S |
+|---|---:|---:|
+| X | 3.207% | 3.213% |
+| R | 3.183% | 3.184% |
+| FBX | 4.100% | 4.078% |
+| FBR | 3.326% | 3.322% |
+| FBXw | 3.273% | 3.269% |
+| FBV | 4.127% | 4.009% |
+
+FBX removes **23.3% more than FBR** on T and 22.7% more on S, exceeding the 5% tolerance in `results/prereg.md:72–86`.
+
+The cause is visible in `code/hook185.py:394–437`. Each fold arm re-encodes its corrected state, computes its own residual, and derives the attainable target from that residual. The scorer checks matching only for the direct arms (`code/ana185.py:293–315`).
+
+The fold result remains promising. FBX and FBV have similar aggregate energy, yet FBX exceeds FBV by 0.01550 on T and 0.01927 on S. This is the strongest existing evidence for directional specificity through the codec. The equal-energy random-control claim needs another measurement.
+
+Sources: `results/exp1.json:803–849,979–1009,1029–1075,1205–1235`.
+
+**2. The codec-gap estimate is outside its calibration range.** The smallest measured control KL is 0.04863, whereas X improves KL by 0.01777. `np.interp` returns the endpoint gap of 0.002297 for all these smaller effects (`code/ana185.py:275–279`, `results/g0qd.json:56–72`). The approximately eightfold ratio is arithmetic using that endpoint. It does not establish the discrepancy at X's actual effect size. The recorded g0qd verdict is UNRESOLVED.
+
+**3. Timing establishes an advantage for repeated correction.** X_W − X_1 is +0.01833 [0.01541, 0.02182]. Only the first-write and full-window schedules were compared. The necessity of correcting every write remains open.
+
+### Exp 0 and plan-level conclusions
+
+The reported correlations, codec-gain summaries and Fisher ceiling calculations agree with the saved outputs. An omitted temporal comparison reinforces the direction of the finding. Within individual heads over time, causal improves read-energy ordering over e2 by only +0.03368 [0.02810, 0.03978], and worsens Fisher ordering by −0.03211 [−0.03772, −0.02714] (`results/exp0.json:37963–38046`). The cross-head correlation of 0.953 therefore gives limited guidance about which writes to correct.
+
+The plan rejection also checks out numerically. Fisher donor costs are 0.001624 − (−0.002357) = 0.003981 and 0.000793 − (−0.002357) = 0.003150. Both Wq03 and Weq exceed Wc. All five recorded bootstrap pass shares are zero (`results/decomp.json:195–253`). The corrected E-0184 baseline preserves the W+ and Wc ordering (`../E-0184/results/d1/finding_d1.md:29–32`).
+
+This rejects the tested prices **under the assumed width scaling**. It does not isolate whether the price or the extrapolation across widths caused the failure.
+
+I could verify the saved summaries and recompute their comparisons. The per-history cluster outputs were unavailable locally, and `decomp185.py` was absent from both the investigation code directory and the r40 archive. Consequently, I could not independently reproduce the bootstrap distributions or audit the decomposition implementation. No experiments were run.
+
+### Cheapest decisive next step
+
+Finish the already submitted CPU diagnostic, with its frozen cross-task and leave-one-history-out evaluation. Its requested allocation is 0.6 hours (`log.md:136–139`). Treat capture as a screening measurement because it assumes isotropic residuals.
+
+For the unresolved codec attribution, use a small forced replay with FBX, FBV, FBR, FBXw and FBZ sharing a common per-head attainable energy budget across their actual residuals. Start with eight existing histories per stratum and retain the original 256-write window. This costs 80 arm-history trajectories plus exact references and recording overhead. Expand only if the paired intervals remain inconclusive.
+
+```text
+learned: Future-read oracle correction recovers most forced-window KL damage in both strata. Recent-query correction fails. In-codec oracle benefit is substantial, but its random and unread controls remove less energy.
+next: Keep free arms closed. Complete the frozen stability diagnostic and require matched-energy codec evidence before promoting a causal correction.
+evidence: results/exp1.json:337–345,487–495,979–1009,1205–1235,1763–1789. T X−R = 0.019104 and (X−R)/F = 0.9299. FBX/FBR removed-energy ratio = 0.040998/0.033258 = 1.233. code/hook185.py:394–437 derives targets separately after re-encoding.
+settle_by: One matched-energy forced fold replay, initially 8 T + 8 S histories × 5 arms × 256 writes, plus references. Require energy agreement within 5% and positive paired FBX−FBR and FBX−FBXw intervals in both strata. Passing supports codec directional specificity. Failure with adequate precision redirects work toward codec dynamics and correction magnitude.
+verdict: problem
+level: recomputed
+```
+tokens used
+50,891
+**Keep the free-arm gate closed and continue the stable-subspace diagnostic.** The oracle effect is convincing in the linear intervention. The next question is whether a causal basis can recover it through the actual codec at matched energy.
+
+The main obstacle is that the in-codec comparison does not satisfy the stated energy-matching criterion.
+
+### What the evidence supports
+
+| Recomputed comparison | MATH | JSON |
+|---|---:|---:|
+| X − R | +0.01910 | +0.01847 |
+| X − Xw | +0.01781 | +0.01532 |
+| (X − R) / F | 93.0% | 96.8% |
+| V − R | +0.00011 | −0.00539 |
+| FBX − FBR | +0.01585 | +0.01529 |
+| G2, X − R | +0.00915 | +0.00923 |
+
+These agree with the finding. The oracle effect survives both task strata, the recent-query basis fails, and G2 has the largest individual group effect. The T group effects sum to 0.02366, 24% above the whole-window contrast, so additive attribution remains uncertain.
+
+Sources include `results/exp1.json:14–315,336–593,1241–1346,1749–1858` and `code/ana185.py:246–324`.
+
+### What changes the interpretation
+
+**1. The fold controls remove substantially less energy.**
+
+| Removed / residual energy | T | S |
+|---|---:|---:|
+| X | 3.207% | 3.213% |
+| R | 3.183% | 3.184% |
+| FBX | 4.100% | 4.078% |
+| FBR | 3.326% | 3.322% |
+| FBXw | 3.273% | 3.269% |
+| FBV | 4.127% | 4.009% |
+
+FBX removes **23.3% more than FBR** on T and 22.7% more on S, exceeding the 5% tolerance in `results/prereg.md:72–86`.
+
+The cause is visible in `code/hook185.py:394–437`. Each fold arm re-encodes its corrected state, computes its own residual, and derives the attainable target from that residual. The scorer checks matching only for the direct arms (`code/ana185.py:293–315`).
+
+The fold result remains promising. FBX and FBV have similar aggregate energy, yet FBX exceeds FBV by 0.01550 on T and 0.01927 on S. This is the strongest existing evidence for directional specificity through the codec. The equal-energy random-control claim needs another measurement.
+
+Sources: `results/exp1.json:803–849,979–1009,1029–1075,1205–1235`.
+
+**2. The codec-gap estimate is outside its calibration range.** The smallest measured control KL is 0.04863, whereas X improves KL by 0.01777. `np.interp` returns the endpoint gap of 0.002297 for all these smaller effects (`code/ana185.py:275–279`, `results/g0qd.json:56–72`). The approximately eightfold ratio is arithmetic using that endpoint. It does not establish the discrepancy at X's actual effect size. The recorded g0qd verdict is UNRESOLVED.
+
+**3. Timing establishes an advantage for repeated correction.** X_W − X_1 is +0.01833 [0.01541, 0.02182]. Only the first-write and full-window schedules were compared. The necessity of correcting every write remains open.
+
+### Exp 0 and plan-level conclusions
+
+The reported correlations, codec-gain summaries and Fisher ceiling calculations agree with the saved outputs. An omitted temporal comparison reinforces the direction of the finding. Within individual heads over time, causal improves read-energy ordering over e2 by only +0.03368 [0.02810, 0.03978], and worsens Fisher ordering by −0.03211 [−0.03772, −0.02714] (`results/exp0.json:37963–38046`). The cross-head correlation of 0.953 therefore gives limited guidance about which writes to correct.
+
+The plan rejection also checks out numerically. Fisher donor costs are 0.001624 − (−0.002357) = 0.003981 and 0.000793 − (−0.002357) = 0.003150. Both Wq03 and Weq exceed Wc. All five recorded bootstrap pass shares are zero (`results/decomp.json:195–253`). The corrected E-0184 baseline preserves the W+ and Wc ordering (`../E-0184/results/d1/finding_d1.md:29–32`).
+
+This rejects the tested prices **under the assumed width scaling**. It does not isolate whether the price or the extrapolation across widths caused the failure.
+
+I could verify the saved summaries and recompute their comparisons. The per-history cluster outputs were unavailable locally, and `decomp185.py` was absent from both the investigation code directory and the r40 archive. Consequently, I could not independently reproduce the bootstrap distributions or audit the decomposition implementation. No experiments were run.
+
+### Cheapest decisive next step
+
+Finish the already submitted CPU diagnostic, with its frozen cross-task and leave-one-history-out evaluation. Its requested allocation is 0.6 hours (`log.md:136–139`). Treat capture as a screening measurement because it assumes isotropic residuals.
+
+For the unresolved codec attribution, use a small forced replay with FBX, FBV, FBR, FBXw and FBZ sharing a common per-head attainable energy budget across their actual residuals. Start with eight existing histories per stratum and retain the original 256-write window. This costs 80 arm-history trajectories plus exact references and recording overhead. Expand only if the paired intervals remain inconclusive.
+
+```text
+learned: Future-read oracle correction recovers most forced-window KL damage in both strata. Recent-query correction fails. In-codec oracle benefit is substantial, but its random and unread controls remove less energy.
+next: Keep free arms closed. Complete the frozen stability diagnostic and require matched-energy codec evidence before promoting a causal correction.
+evidence: results/exp1.json:337–345,487–495,979–1009,1205–1235,1763–1789. T X−R = 0.019104 and (X−R)/F = 0.9299. FBX/FBR removed-energy ratio = 0.040998/0.033258 = 1.233. code/hook185.py:394–437 derives targets separately after re-encoding.
+settle_by: One matched-energy forced fold replay, initially 8 T + 8 S histories × 5 arms × 256 writes, plus references. Require energy agreement within 5% and positive paired FBX−FBR and FBX−FBXw intervals in both strata. Passing supports codec directional specificity. Failure with adequate precision redirects work toward codec dynamics and correction magnitude.
+verdict: problem
+level: recomputed
+```

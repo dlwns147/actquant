@@ -410,6 +410,21 @@ class Hook:
             i = win[x]; c_ = s.arms[slots[i]]; byk.setdefault((c_['kind'], bool(c_.get('common')), bool(c_.get('fut')), bool(c_.get('fold')), s.n[slots[i]]), []).append((x, i))
         g = torch.Generator(device=s.dev); g.manual_seed((s.seed * 1000003 + j * 7919 + s.step_no) & 0x7FFFFFFF)
         perm = torch.randperm(V, generator=g, device=s.dev)
+        # shared fold budget (check c1, matched-energy fold replay): rows with cfg 'share' (fold + common + fut) of the same history and write get ONE
+        # per-head target = min over those rows of (r/K ||E_row||^2, energy each basis X / Xw / V / O / R can remove from that row's own residual)
+        shT = {}
+        shx = [x for x in win_rm if s.arms[slots[win[x]]].get('share')]
+        if shx:
+            sel = torch.tensor(shx, device=s.dev); Es = E[sel]; sls = [slots[win[x]] for x in shx]
+            with _T('bases'): Bh, hi = s._hist_bases([s.arms[r]['fut'] for r in sls], j, s.n[sls[0]], g)
+            t_ = (Es * Es).sum((-2, -1)) * (s.rank / K)
+            for kd in ('X', 'Xw', 'V', 'O', 'R'):
+                cB = Bh[kd][hi].transpose(-1, -2) @ Es; t_ = torch.minimum(t_, (cB * cB).sum((-2, -1)))
+            grp = {}
+            for z, r in enumerate(sls): grp.setdefault(s.arms[r]['fut'], []).append(z)
+            for f_, zs in grp.items():
+                m_ = t_[zs].min(0).values
+                for z in zs: shT[shx[z]] = m_
         for (kind, common, hasfut, fold, _n), xs in byk.items():
             sel = torch.tensor([x for x, _ in xs], device=s.dev); it = torch.tensor([i for _, i in xs], device=s.dev); Ek = E[sel]; nk = len(xs)
             sl_ = [slots[i] for _, i in xs]
@@ -433,6 +448,7 @@ class Hook:
                 if common:      # common attainable target: the energy every compared basis can remove from THIS residual (review v2)
                     for kd in ('X', 'Xw', 'V', 'O', 'R'):
                         cB = basis(kd).transpose(-1, -2) @ Ek; target = torch.minimum(target, (cB * cB).sum((-2, -1)))
+                if shT and all(x in shT for x, _ in xs): target = torch.stack([shT[x] for x, _ in xs])
                 Bs = basis(kind)
                 dE, att = matched_removal(Ek, Bs, target, perm)
                 cB = Bs.transpose(-1, -2) @ Ek; avail = torch.minimum((cB * cB).sum((-2, -1)), target)   # attainable energy in the basis

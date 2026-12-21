@@ -14,6 +14,7 @@ usage:
                                                     batch d struct + batch c struct[:40]; HX R0/EE of batch c struct come from Phase A QQ/EE)
   mkspecs185.py exp1 OUTDIR PHASEA_DIR X4_DIR       Exp 1: record passes (x1rec*), forced arm rows (x1*f), free to-cap arm rows (x1T, x1A)
   mkspecs185.py exp1s OUTDIR X4_DIR               Exp 1 struct stratum S of the T window (x4h HXR0 capped histories, t_b 1024)
+  mkspecs185.py dev OUTDIR --per-job 88            headroom dev verdict: HXR0 vs EE (FP32 state) on E-0180 math200 + zebra150, full cap
   mkspecs185.py exp2b OUTDIR PHASEA_DIR EXP2A_JSON  Exp 2 Phase B (only if the Phase A all<J effect reproduces: EE - JE nostop CI > 0)
 Exp 1 histories (frozen): T (thinking) = Phase A QQ rows (HX) with no </think> by the cap, item order, first 40, t_b = 1024.
 A (answer) = x4b B2T R0 rows that emitted </think> at te and stopped; format-loss rows first (struct: no JSON object with all required keys
@@ -300,6 +301,24 @@ def exp2b(a, tok):
     json.dump(dict(disc=[h for h, *_ in disc], conc_used=[h for h, *_ in conc[:32]], n_conc=len(conc), skipped=skip), open(f'{a.outdir}/x2b_selection.json', 'w'), indent=1)
 
 
+# ------------------------------------------------------------------ headroom dev verdict (review 1221-2145)
+def dev(a, tok):
+    """FP32-state (EE: stopq on every GDN layer from t=1 = mode-0 fp32 slab; == F32 plan bitwise, E-0184 parity gate) vs HX1017+quad (HXR0) on
+    the E-0183 dev items (E-0180 poc math200 + zebra150), free to 16,384, both rows of an item in one job, row seed = 162001 + idx (run170's seed)."""
+    M_ = json.load(open('/SSD/actquant_rloop/E-0180/poc/math200.json')); Z_ = json.load(open('/SSD/actquant_rloop/E-0180/poc/zebra150.json'))
+    its = [(x, 'math') for x in M_] + [(x, 'zebra') for x in Z_]
+    order = []; mi, zi = [x for x in its if x[1] == 'math'], [x for x in its if x[1] == 'zebra']
+    while mi or zi:                                       # interleave so every job has both tasks
+        for L_, k in ((mi, 4), (zi, 3)):
+            order += L_[:k]; del L_[:k]
+    gr = []
+    for x, task in order:
+        ids = ids_of(tok, x); g = f"v{task[0]}{int(x['idx'])}"; sd = 162001 + int(x['idx'])
+        meta = dict(hid=g, item=x['id'], idx=int(x['idx']), task=task, gold=x['gold'], plan='HX1017')
+        gr.append([row(f'{g}_HXR0', g, ids, sd, 1, meta=dict(meta, arm='HXR0')), row(f'{g}_EE', g, ids, sd, 1, [f'stopq@{L2S(ALL)}'], meta=dict(meta, arm='EE'))])
+    write_jobs(a.outdir, 'dev', gr, a.per_job, extra=dict(plan='HX1017'))
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('cmd'); p.add_argument('outdir'); p.add_argument('rest', nargs='*')
     p.add_argument('--pdir', default='/SSD/actquant_rloop/E-0185/prompts_c'); p.add_argument('--pdir_d', default='/SSD/actquant_rloop/E-0185/prompts_d')
@@ -312,4 +331,4 @@ if __name__ == '__main__':
     if a.cmd == 'exp2b': a.phase, a.x2a_json = R
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(TOKP)
-    dict(gates=gates, exp2a=exp2a, e0gen=e0gen, e0probe=e0probe, x4=x4, exp1=exp1, exp1s=exp1s, exp2b=exp2b)[a.cmd](a, tok)
+    dict(gates=gates, exp2a=exp2a, e0gen=e0gen, e0probe=e0probe, x4=x4, exp1=exp1, exp1s=exp1s, dev=dev, exp2b=exp2b)[a.cmd](a, tok)
