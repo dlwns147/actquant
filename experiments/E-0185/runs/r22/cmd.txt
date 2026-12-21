@@ -1,0 +1,1 @@
+WAIT=1 E185_PROF=1 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh x1Tf_smoke2 'E185_PROF=1 bash code/run185.sh x1Tf_smoke2 0 specs/x1Tf_smoke.json 32 --no-graph'

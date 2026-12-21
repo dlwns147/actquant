@@ -13,6 +13,7 @@ usage:
   mkspecs185.py x4 OUTDIR                           B2T format-deficit reproduction: x4h (HX: R0 + EE on batch d struct), x4b (B2T: R0 on
                                                     batch d struct + batch c struct[:40]; HX R0/EE of batch c struct come from Phase A QQ/EE)
   mkspecs185.py exp1 OUTDIR PHASEA_DIR X4_DIR       Exp 1: record passes (x1rec*), forced arm rows (x1*f), free to-cap arm rows (x1T, x1A)
+  mkspecs185.py exp1s OUTDIR X4_DIR               Exp 1 struct stratum S of the T window (x4h HXR0 capped histories, t_b 1024)
   mkspecs185.py exp2b OUTDIR PHASEA_DIR EXP2A_JSON  Exp 2 Phase B (only if the Phase A all<J effect reproduces: EE - JE nostop CI > 0)
 Exp 1 histories (frozen): T (thinking) = Phase A QQ rows (HX) with no </think> by the cap, item order, first 40, t_b = 1024.
 A (answer) = x4b B2T R0 rows that emitted </think> at te and stopped; format-loss rows first (struct: no JSON object with all required keys
@@ -192,6 +193,11 @@ def forced_arms(t_b, W, fut):
     for g, Lg in GROUPS.items():
         for k in ('X', 'V', 'R'):
             A.append((f'{k}_{g}_W', dict(kind=k, layers=Lg, t0=t_b, nw=W, fut=fut, common=True), []))
+    # (B) in-codec fold arms (decision C): dE folded into the next write's pre-encode state and re-quantised; FBZ = the same path, dE = 0 (their control)
+    A.append(('FBZ', dict(kind='Z', layers=ALL, t0=t_b, nw=W, fold=True), []))
+    A.append(('FBF_W', dict(kind='F', layers=ALL, t0=t_b, nw=W, fut=fut, fold=True), []))
+    for k in ('X', 'Xw', 'V', 'R'):
+        A.append((f'FB{k}_W', dict(kind=k, layers=ALL, t0=t_b, nw=W, fut=fut, common=True, fold=True), []))
     return A
 
 
@@ -220,6 +226,24 @@ def exp1(a, tok):
     Aset = (loss + kept)[:32]
     sel = dict(T=[h for h, _, _ in T], A=[h for h, _, _ in Aset], A_loss=[h for h, _, _ in loss][:32], n_T_available=len(T), n_A_loss=len(loss), n_A_kept=len(kept))
     for win, S, plan in (('T', T, 'HX1017'), ('A', Aset, 'B2T')):
+        build_window(a, win, S, plan, X, sel)
+    json.dump(sel, open(f'{a.outdir}/x1_selection.json', 'w'), indent=1)
+
+
+def exp1s(a, tok):
+    """struct stratum of the T window (coordinator 12-21, A-window option iii): x4h HX1017 R0 (HXR0) batch-d struct histories with no </think>
+    by the cap and no stop, item order, up to 40, t_b = 1024, same forced / free arms as T; scored by exit and format retained."""
+    assert tok.convert_tokens_to_ids('</think>') == TE_ID
+    D = items_d(a.pdir_d); X = {f"d{x['pi']}": x for x in D}; h4 = read_phase(a.x4dir, 'x4h')
+    S = [(hid, r, 1024) for (hid, arm), r in sorted(h4.items(), key=lambda z: X[z[0][0]]['pi'])
+         if arm == 'HXR0' and TE_ID not in r['gen'] and not r['stopped']]
+    sel = dict(S=[h for h, _, _ in S][:40], n_S_available=len(S), A_loss=[])
+    build_window(a, 'S', S[:40], 'HX1017', X, sel)
+    json.dump(sel, open(f'{a.outdir}/x1S_selection.json', 'w'), indent=1)
+
+
+def build_window(a, win, S, plan, X, sel):
+    if True:
         recg, fog, frg, Wd = [], [], [], {}
         for hid, r, t_b in S:
             W = min(256, len(r['gen']) - t_b - HOR - 1)
@@ -229,7 +253,7 @@ def exp1(a, tok):
             if hid not in Wd: continue
             x = X[hid]; meta = dict(hid=hid, item=x['id'], task=x['kind'], window=win, t_b=t_b, W=Wd[hid], plan=plan, arm='REC', row='record')
             recg.append([row(f'{hid}{win}r', f'{hid}{win}r', r['prompt_ids'], r['seed'], t_b, hist=r['gen'], after='forced', n_end=t_b + Wd[hid] + HOR + 1,
-                             record=t_b, meta=meta)])
+                             record=t_b - 64, meta=meta)])         # from t_b - 64: the causal V subspace of the forced arms uses the history's queries
         rj = write_jobs(a.outdir, f'x1rec{win}', recg, 64, extra=dict(plan=plan))
         fut = {rw['meta']['hid']: f'{OUTD}/{nm}.jsonl.rec_{rw["rid"]}.npz' for nm, rows in rj for rw in rows}
         for hid, r, t_b in S:
@@ -244,7 +268,6 @@ def exp1(a, tok):
                         for an, arm, acts in free_arms(t_b)])
         write_jobs(a.outdir, f'x1{win}f', fog, a.per_job, extra=dict(plan=plan))
         write_jobs(a.outdir, f'x1{win}', frg, a.per_job, extra=dict(plan=plan))
-    json.dump(sel, open(f'{a.outdir}/x1_selection.json', 'w'), indent=1)
 
 
 # ------------------------------------------------------------------ Exp 2 Phase B
@@ -285,7 +308,8 @@ if __name__ == '__main__':
     a = p.parse_args(); R = a.rest
     if a.cmd == 'e0probe': a.phase, a.sens = R
     if a.cmd == 'exp1': a.phase, a.x4dir = R
+    if a.cmd == 'exp1s': a.x4dir, = R
     if a.cmd == 'exp2b': a.phase, a.x2a_json = R
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(TOKP)
-    dict(gates=gates, exp2a=exp2a, e0gen=e0gen, e0probe=e0probe, x4=x4, exp1=exp1, exp2b=exp2b)[a.cmd](a, tok)
+    dict(gates=gates, exp2a=exp2a, e0gen=e0gen, e0probe=e0probe, x4=x4, exp1=exp1, exp1s=exp1s, exp2b=exp2b)[a.cmd](a, tok)

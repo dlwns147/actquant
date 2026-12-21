@@ -1,0 +1,1 @@
+WAIT=1 PART=A100-80GB bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh e0ph_1000 'E185_PROF=1 bash code/run185.sh e0ph_1000 0 specs/e0ph_1000.json 64 --no-graph'

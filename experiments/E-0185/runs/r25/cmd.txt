@@ -1,0 +1,1 @@
+for t in e0ph_1000 e0ph_1001 e0ph_1002 e0ph_1003 e0ph_1004 e0ph_1005 e0ph_1006 e0ph_1007 e0ph_1008 e0ph_1009 e0ph_1010 e0ph_1011 e0ph_1020 e0ph_1021 e0ph_1022 e0ph_1023 ; do WAIT=1 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh $t "bash code/run185.sh $t 0 specs/$t.json 1 --no-graph" & sleep 1; done; wait

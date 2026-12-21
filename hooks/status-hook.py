@@ -7,7 +7,8 @@ scripts/install_hook.py (no per-project step):
                 (owned(): one per project, 12-21) waits for an act line of process/check_news.txt (act()) not yet given, then exits 2 with it, which Claude Code puts before the model at
                 once: mid-turn, or by waking an idle session (12-21: the 03:45 reviews sat unanswered; the news reached only watch.py,
                 which the researchers did not run). Each line once per session (~/.cache/rloop/watch/<host>-<session>.told); the
-                watcher ends with its session.
+                watcher ends with its session. It runs the hook file as it is now: when the file changes it re-executes itself
+                (12-21: the watchers started before 754e304 kept the old code and the per-session lock, so no session got ENDED / IDLE).
 The project root is found as kit-hook.sh finds it: the session folder, its .kit-root file, or the one project up to 3 folders below."""
 import glob
 import json
@@ -133,8 +134,18 @@ def watch(e: dict) -> int:
         gp = 0
     cc = gp if gp > 1 and "claude" in (open(f"/proc/{gp}/cmdline", "rb").read().decode(errors="replace").lower()
                                        if os.path.exists(f"/proc/{gp}/cmdline") else "") else parent
-    claim = e.get("hook_event_name") == "SessionStart" and e.get("source", "startup") in ("startup", "resume", "clear")
+    claim = (e.get("hook_event_name") == "SessionStart" and e.get("source", "startup") in ("startup", "resume", "clear")
+             and not os.environ.get("KIT_WATCH_EVENT"))
+    me = os.path.abspath(__file__)
+    born = os.path.getmtime(me)
     while os.getppid() == parent and (gp <= 1 or os.path.exists(f"/proc/{gp}")):
+        try:
+            if os.path.getmtime(me) != born:            # the kit updated this hook: go on as the new code (same pid, lock re-taken)
+                lk.close()
+                os.environ["KIT_WATCH_EVENT"] = json.dumps(e)
+                os.execv(sys.executable, [sys.executable, me, "--watch"])
+        except OSError:
+            pass
         msg = owned(r, sid, cc, claim, lambda: news(r, key + ".told"))
         claim = False
         if msg:
@@ -148,7 +159,7 @@ def main() -> int:
     if os.environ.get("KIT_NO_HOOK"):
         return 0
     try:
-        e = json.load(sys.stdin)
+        e = json.loads(os.environ["KIT_WATCH_EVENT"]) if "--watch" in sys.argv[1:] and os.environ.get("KIT_WATCH_EVENT") else json.load(sys.stdin)
     except ValueError:
         return 0
     if "--watch" in sys.argv[1:]:

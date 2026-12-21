@@ -97,6 +97,15 @@ for s_ in range(Hs):
 check('T3 oracle Omega == brute force', torch.allclose(Om, bf_, atol=1e-10), f'{float((Om - bf_).abs().max()):.1e}')
 Gm_ = HK.oracle_reads(qf, kf, af, bf).double(); Om2 = Gm_.transpose(-1, -2) @ Gm_
 check('T3 oracle_reads (vector recursion, fp32) Gm^T Gm == brute-force Omega', torch.allclose(Om2, bf_, rtol=1e-4, atol=1e-5 * float(bf_.abs().max())), f'{float((Om2 - bf_).abs().max() / bf_.abs().max()):.1e}')
+# GPU-path linear algebra (batched CholQR + subspace iteration) vs exact
+Yt = torch.randn(6, K, 40, dtype=torch.float64); Qt = HK.cholqr(Yt)
+check('T3 cholqr orthonormal + same span', torch.allclose(Qt.transpose(-1, -2) @ Qt, torch.eye(40, dtype=torch.float64).expand(6, 40, 40), atol=1e-10)
+      and torch.allclose(Qt @ (Qt.transpose(-1, -2) @ Yt), Yt, atol=1e-8))
+Gd = torch.randn(6, 64, K, dtype=torch.float64) * torch.logspace(0, -4, 64, dtype=torch.float64)[None, :, None]; Md = Gd.transpose(-1, -2) @ Gd
+Ue = torch.linalg.eigh(Md)[1].flip(-1)[..., :8]; Ui = HK.top_eig_sub(Md, 8).double()
+check('T3 top_eig_sub == exact top-8 eigenspace (projector)', float((Ui @ Ui.transpose(-1, -2) - Ue @ Ue.transpose(-1, -2)).abs().max()) < 1e-3, f'{float((Ui @ Ui.transpose(-1, -2) - Ue @ Ue.transpose(-1, -2)).abs().max()):.1e}')
+Rb = HK.rand_basis(2, 3, 120, torch.Generator().manual_seed(1), 'cpu', exclude=HK.rand_basis(2, 3, 8, torch.Generator().manual_seed(2), 'cpu'))
+check('T3 rand_basis (CholQR) orthonormal', torch.allclose(Rb.transpose(-1, -2) @ Rb, torch.eye(120).expand(2, 3, 120, 120), atol=1e-5))
 
 # ---------------- T4 linear superposition (fp64)
 def gdn(S, q, k, v, a, be, fq=False):
@@ -135,7 +144,7 @@ SS = torch.zeros(m, Hh, K, V)   # engine scratch layout [MF, H, K, V]
 hk = HK.Hook(NL=NL, H=Hh, Hk=Hk, dev=dev, seed=3)
 t0, T = 20, 60
 # rows: 0 deployed (probe), 1 F to end, 2 X oracle to end (futures from pass 1), 3 V window 16, 4 G (dinit) channel, 5 perturbed state
-HK.HOR = 8; HK.SW = 4
+HK.HOR = 8; HK.SW = 4; HK.PSUB = 1
 import numpy as np
 inputs = []                     # pass 1: record row 0's reads (q, k, a, beta) -> future file for the X arm
 hk0 = HK.Hook(NL=NL, H=Hh, Hk=Hk, dev=dev, seed=3); hk0.add_record(0, 10); hk0.finalize(m); hk0._L = {0: Lt}
@@ -238,6 +247,11 @@ for s_ in range(1, HK.HOR + 1):
 hk.n = {r_: nX for r_ in range(m)}
 Ux = hk._omega([2], 0, hk.n)[0]; evb, Ub = torch.linalg.eigh(Om_b); Ub = Ub.flip(-1)[..., :8].float()
 check('T6 X oracle subspace == brute-force top-8 eigenspace (from recorded futures)', float((Ux @ Ux.transpose(-1, -2) - Ub @ Ub.transpose(-1, -2)).abs().max()) < 1e-3)
+Bh_, _ = hk._hist_bases([FUT], 0, nX, torch.Generator().manual_seed(9)); Uxg = Bh_['X'][0].double(); Uwg = Bh_['Xw'][0].double()
+check('T6 GPU-path oracle X == exact top-8 eigenspace', float((Uxg @ Uxg.transpose(-1, -2) - Ub.double() @ Ub.double().transpose(-1, -2)).abs().max()) < 1e-2,
+      f'{float((Uxg @ Uxg.transpose(-1, -2) - Ub.double() @ Ub.double().transpose(-1, -2)).abs().max()):.1e}')
+rwg = float(torch.diagonal(Uwg.transpose(-1, -2) @ Om_b @ Uwg, dim1=-2, dim2=-1).sum(-1).max() / evb[..., -1].min())
+check('T6 GPU-path Xw (null space of the reads) unread', rwg < 1e-4, f'{rwg:.1e}')
 Uw = hk._omega([2], 0, hk.n, low=True)[0].double(); rw = float(torch.diagonal(Uw.transpose(-1, -2) @ Om_b @ Uw, dim1=-2, dim2=-1).sum(-1).max() / evb[..., -1].min())
 check('T6 Xw basis is (numerically) unread by the recorded futures', rw < 1e-4, f'{rw:.1e}')
 # probe oracle slot == brute force: sum over HOR reads of ||(A..A E_n)^T q_s||^2 and the G-weighted version

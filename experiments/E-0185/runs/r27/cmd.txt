@@ -1,0 +1,1 @@
+WAIT=1 PART=H200 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh x1Tf_smokeH 'bash code/run185.sh x1Tf_smokeH 0 specs/x1Tf_smoke.json 32 --no-graph'

@@ -1,0 +1,1 @@
+WAIT=1 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh x1recS_00 'bash code/run185.sh x1recS_00 0 specs/x1recS_00.json 15 --no-graph'

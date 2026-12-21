@@ -45,8 +45,9 @@ def exp0(a):
                 b = int(plan[j][0][h]); key = (j, h, b)
                 lv = live[:, :, h]; hs = has[:, :, h]
                 A_[key].append(X[:, kx['a'], :, h][lv]); B_[key].append(X[:, kx['bk2'], :, h][lv])
-                for k in ['e2', 'vis2', 'visq2', 'iso'] + [f'resV{r}' for r in RANKS] + [f'resR{r}' for r in RANKS]:
+                for k in ['e2', 'vis2', 'visq2', 'iso', 'vis2s'] + [f'resV{r}' for r in RANKS] + [f'resR{r}' for r in RANKS]:
                     S[key][k] += float(np.nansum(np.where(hs, X[:, kx[k], :, h], 0.0)))
+                S[key]['ns'] += float((hs & np.isfinite(X[:, kx['vis2s'], :, h])).sum())       # subsampled subspace-read steps (PSUB)
                 for k in ['e2w'] + [f'ev{r}' for r in RANKS]:
                     S[key][k] += float(np.nansum(X[:, kx[k], :, h]))
                 for r in RANKS: S[key][f'rcap{r}'] += float(np.nansum(np.where(hs, X[:, kx[f'rcap{r}'], :, h], 0.0)))
@@ -60,15 +61,15 @@ def exp0(a):
         expand = av * np.maximum(1.0, np.abs(1.0 - bv))
         out['heads'][f'{j}:{h}'] = dict(bits=b, a_q=[float(x) for x in np.quantile(av, [0, .01, .5, .99, 1])], bk2_q=[float(x) for x in np.quantile(bv, [0, .01, .5, .99, 1])],
                                        frac_expanding=float((expand > 1 + 1e-6).mean()), e2=s['e2'] / max(s['n'], 1), align=s['vis2'] / max(s['iso'], 1e-30),
-                                       q_vs_r=s['visq2'] / max(s['vis2'], 1e-30), capV={r: 1 - s[f'resV{r}'] / max(s['vis2'], 1e-30) for r in RANKS},
-                                       capR={r: 1 - s[f'resR{r}'] / max(s['vis2'], 1e-30) for r in RANKS}, evfrac={r: s[f'ev{r}'] / max(s['e2w'], 1e-30) for r in RANKS},
-                                       rcap={r: s[f'rcap{r}'] / max(s['n'], 1) for r in RANKS}, n=s['n'])
+                                       q_vs_r=s['visq2'] / max(s['vis2'], 1e-30), capV={r: 1 - s[f'resV{r}'] / max(s['vis2s'], 1e-30) for r in RANKS},
+                                       capR={r: 1 - s[f'resR{r}'] / max(s['vis2s'], 1e-30) for r in RANKS}, evfrac={r: s[f'ev{r}'] / max(s['e2w'], 1e-30) for r in RANKS},
+                                       rcap={r: s[f'rcap{r}'] / max(s['ns'], 1) for r in RANKS}, n=s['n'])
         for grp in (('bits', b), ('layer', j), ('all', 0)):
             for k, v in s.items(): tot[(grp, k)] += v
     def agg(grp):
         g = lambda k: tot[(grp, k)]
         return dict(n=g('n'), align=g('vis2') / max(g('iso'), 1e-30), q_vs_r=g('visq2') / max(g('vis2'), 1e-30), e2=g('e2') / max(g('n'), 1),
-                    capV={r: 1 - g(f'resV{r}') / max(g('vis2'), 1e-30) for r in RANKS}, capR={r: 1 - g(f'resR{r}') / max(g('vis2'), 1e-30) for r in RANKS},
+                    capV={r: 1 - g(f'resV{r}') / max(g('vis2s'), 1e-30) for r in RANKS}, capR={r: 1 - g(f'resR{r}') / max(g('vis2s'), 1e-30) for r in RANKS},
                     evfrac={r: g(f'ev{r}') / max(g('e2w'), 1e-30) for r in RANKS})
     for b in sorted({k[1] for (k, _) in tot if k[0] == 'bits'}): out['by_bits'][b] = agg(('bits', b))
     for j in range(24):
@@ -154,6 +155,9 @@ def ordering(files, plan):
     hd = df.assign(vis=df['oracle'] / df['e2'].clip(lower=1e-30)).groupby(['layer', 'head', 'bits'])[['cg01', 'cg1', 'vis', 'e2', 'oracle']].median().reset_index()
     out['codec_gain'] = dict(by_bits={int(b): dict(cg01=float(g_['cg01'].median()), cg1=float(g_['cg1'].median()), vis=float(g_['vis'].median()), n_heads=int(len(g_)))
                                       for b, g_ in hd.groupby('bits')},
+                             J_vs_nonJ={grp: {int(b): dict(cg01=float(g_['cg01'].median()), cg1=float(g_['cg1'].median()), vis=float(g_['vis'].median()),
+                                                           e2=float(g_['e2'].median()), oracle=float(g_['oracle'].median()), n_heads=int(len(g_))) for b, g_ in hh.groupby('bits')}
+                                        for grp, hh in (('J', hd[hd['layer'].isin([11, 12, 14])]), ('nonJ', hd[~hd['layer'].isin([11, 12, 14])]))},
                              rho_heads_cg01_vs_vis=spearman(hd['cg01'].values, hd['vis'].values), rho_heads_cg01_vs_oracle=spearman(hd['cg01'].values, hd['oracle'].values),
                              rho_heads_cg01_vs_e2=spearman(hd['cg01'].values, hd['e2'].values),
                              heads=hd.round(6).to_dict(orient='records'))
@@ -255,12 +259,24 @@ def exp1(a):
         if win == 'T': out['level']['T_y4k_diagnostic'] = {an: boot([by[h][an]['y4k'] for h in H if an in by[h]]) for an in armsF}
         out['rescue'][win] = {an: boot([by[h][an]['y'] - by[h]['R0']['y'] for h in H if an in by[h]]) for an in armsF if an != 'R0'}
         dk = lambda an, hs: [kl[h]['R0'] - kl[h][an] for h in hs if an in kl[h] and np.isfinite(kl[h][an])]
-        out['dkl'][win] = {an: boot(dk(an, HK)) for an in armsK if an not in ('R0', 'EX', 'FLOOR')}
+        out['dkl'][win] = {an: boot(dk(an, HK)) for an in armsK if an not in ('R0', 'EX', 'FLOOR') and not an.startswith('FB')}
         out['dkl'][win]['R0_level'] = boot([kl[h]['R0'] for h in HK])
         # engine floor (coordinator, after G0q): an arm counts only if its dKL exceeds the per-history FLOOR KL (KL(R0 || FLOOR)), CI excl 0
         out.setdefault('vs_floor', {})[win] = {an: boot([kl[h]['R0'] - kl[h][an] - kl[h]['FLOOR'] for h in HK if an in kl[h] and 'FLOOR' in kl[h] and np.isfinite(kl[h][an])])
                                               for an in armsK if an not in ('R0', 'EX', 'FLOOR')}
         out['dkl'][win]['FLOOR_level'] = boot([kl[h]['FLOOR'] for h in HK if 'FLOOR' in kl[h]])
+        # (B) in-codec fold arms: effect vs their own control FBZ (same re-encode path): dKL_fold(x) = KL(EX||FBZ) - KL(EX||x)
+        fo = [an for an in armsK if an.startswith('FB') and an != 'FBZ']
+        out.setdefault('fold', {})[win] = {an: boot([kl[h]['FBZ'] - kl[h][an] for h in HK if 'FBZ' in kl[h] and an in kl[h] and np.isfinite(kl[h][an])]) for an in fo}
+        fd = lambda x, y_: boot([kl[h][y_] - kl[h][x] for h in HK if x in kl[h] and y_ in kl[h]])
+        out['fold'][win].update({'FBX-FBR': fd('FBX_W', 'FBR_W'), 'FBX-FBXw': fd('FBX_W', 'FBXw_W'), 'FBV-FBR': fd('FBV_W', 'FBR_W'),
+                                 'FBZ_vs_R0': boot([kl[h]['FBZ'] - kl[h]['R0'] for h in HK if 'FBZ' in kl[h]])})
+        # D arms vs the g0qd codec-path gap at matched effect size (log-log interpolation of pooled (control KL, gap) at eps 0.5 / 2 / 8)
+        if a.g0qd:
+            P_ = json.load(open(a.g0qd))['pooled']; cx = np.log([P_[f'ctrl_{e}'] for e in ('0.5', '2', '8')]); gy = np.log([P_[f'gap_{e}'] for e in ('0.5', '2', '8')])
+            gap_at = lambda v: float(np.exp(np.interp(np.log(max(v, 1e-6)), cx, gy)))
+            out.setdefault('vs_codec_gap', {})[win] = {an: dict(dKL=b_['m'], expected_codec_gap=gap_at(abs(b_['m'])) if b_['m'] is not None else None)
+                                                         for an, b_ in out['dkl'][win].items() if isinstance(b_, dict) and b_.get('m') is not None and not an.endswith('_level')}
         diff = lambda x, y_: boot([kl[h][y_] - kl[h][x] for h in HK if x in kl[h] and y_ in kl[h]])         # dKL(x) - dKL(y)
         C = {f'{x}-{y_}': diff(x, y_) for x, y_ in (('X_W', 'R_W'), ('X_W', 'Xw_W'), ('X_W', 'O_W'), ('V_W', 'R_W'), ('V_W', 'O_W'), ('X_W', 'V_W'), ('X_W', 'X_1'), ('V_W', 'V_1'))}
         for g in ('G0', 'G1', 'G2', 'G3', 'G4'):
@@ -371,6 +387,6 @@ def exp2b(a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('cmd'); p.add_argument('files', nargs='*'); p.add_argument('--out', required=True); p.add_argument('--plan')
     p.add_argument('--pdir', default='/SSD/actquant_rloop/E-0185/prompts_c'); p.add_argument('--pdir_d', default='/SSD/actquant_rloop/E-0185/prompts_d')
-    p.add_argument('--phase', default=None)
+    p.add_argument('--phase', default=None); p.add_argument('--g0qd', default=None)
     a = p.parse_args(); a.dir = a.files[0] if a.files else None
     dict(exp0=exp0, gates=gates, x4=x4, exp1=exp1, exp2a=exp2a, exp2b=exp2b)[a.cmd](a)
