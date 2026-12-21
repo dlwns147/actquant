@@ -1,4 +1,5 @@
-2026-12-21 09:49 hourly check
+2026-12-21 10:48 hourly check
 KIT TO DO: - 51a45b2: URGENT (process/kit_todo.md: do it, then delete its line)
+INBOX fixed, to close after adopting: 261207-2232-actquant-9799 261215-0341-actquant-a947 261215-2108-actquant-32e8 261217-1824-actquant-8187 261217-2025-actquant-ec2b 261217-2229-actquant-8a73 261217-2324-actquant-de5a 261218-0407-actquant-2551 261219-0046-actquant-0b3e 261219-0304-actquant-ed69 261219-0346-actquant-9122 261219-1346-actquant-f078 261219-2323-actquant-752b 261220-0638-actquant-2527 261220-0936-actquant-6053 261220-1341-actquant-cbd8 261220-1342-actquant-5f96 261220-1419-actquant-5819 261220-1632-actquant-0118 261221-0043-actquant-b6e5 261221-0708-actquant-159c (python3 scripts/issue.py done <id> --note ...)
 records committed
 pushed

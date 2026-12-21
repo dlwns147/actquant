@@ -1,4 +1,4 @@
-[09:49 매시 점검] 조사 6개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184
-최근 (09:34): E-0184 2026-12-21 09:34 Non-benchmark confirmation prereg frozen: results/exp2/prereg_nb.md sha 8547a4662372a454; 200 E-0182 batch-a prompts x 6 arms (R0/RJ/Rall, H0/HJ/Hall) at p0, nb_00..04 submitte
+[10:48 매시 점검] 조사 6개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184
+최근 (10:30): E-0184 2026-12-21 10:30 learned amended after c3: W+ recovers 84% of the Rall rescue on this panel; the full donor package removes that gain on both tasks; past-state attribution and individual donor
 GPU: shared:A100-80GB,H200 사용 0 빔 4, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 사용 0 빔 4
-할 일: 답할 검증 1, 실패 1 (process/check_news.txt)
+할 일: 없음 (process/check_news.txt)
