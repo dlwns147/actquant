@@ -34,3 +34,5 @@
 {"run_id": "E-0187-r8", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797874448, "from": "log", "start": 1797871303, "gpu_h": 0.8736}
 {"run_id": "E-0187-r9", "event": "where", "where": "local"}
 {"run_id": "E-0187-r9", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797874987, "from": "log", "start": 1797873551, "gpu_h": 0.3989}
+{"run_id": "E-0187-r10", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T03:25:00", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "log": "experiments/E-0187/runs/r10/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/code/gate187.sh 5", "code_rev": "33bdae57802b2e7a", "git": "535ccd6b8", "status": "running", "note": "stage-2 gate: qtest187 + gen187 HX/Q9 2x64 alloc/phase + par187 parity", "eta": "2026-12-22T03:55"}
+{"run_id": "E-0187-r10", "event": "started", "pid": 3176725}

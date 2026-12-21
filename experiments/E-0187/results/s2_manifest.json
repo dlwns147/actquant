@@ -1,0 +1,125 @@
+{
+ "items": "/SSD/actquant_rloop/E-0187/results/items_stage2.json",
+ "items_sha256": "d529a3e5f0cb88ff31ade5f57f0238a686698a2c7306bca7bf5e7f2a4176ae05",
+ "sets": [
+  "fresh",
+  "devfill"
+ ],
+ "per_job": 88,
+ "n_rows": 1276,
+ "n_math": 730,
+ "n_zebra": 546,
+ "by_label": {
+  "fresh": 88,
+  "devfill": 1188
+ },
+ "cap": 16384,
+ "seed_rule": "162001 + idx",
+ "jobs": [
+  {
+   "job": "s2_00",
+   "rows": 88,
+   "math": 52,
+   "zebra": 36,
+   "sha256": "2a88b0cdb46b1dbae9e5f55df92cafbc020c0192cb41c0cd078321929a3889fc"
+  },
+  {
+   "job": "s2_01",
+   "rows": 88,
+   "math": 49,
+   "zebra": 39,
+   "sha256": "6225174dc8f6d2c1345fdd5dbcab0f630e4ab3b366b69b4e7fa6317d5e4a1ea6"
+  },
+  {
+   "job": "s2_02",
+   "rows": 88,
+   "math": 51,
+   "zebra": 37,
+   "sha256": "a3f99a9e7610db2e8fc688c2f4db3f55f0adf1922104648fe4250971240995ba"
+  },
+  {
+   "job": "s2_03",
+   "rows": 88,
+   "math": 50,
+   "zebra": 38,
+   "sha256": "8ead11a27f82ea9b8459fa2b17db465020a50a03a207ef4779a63ca7478b8dea"
+  },
+  {
+   "job": "s2_04",
+   "rows": 88,
+   "math": 50,
+   "zebra": 38,
+   "sha256": "f52974af5a2a97c692c8fe95d3468cb137ad9ef6c66cc10fba8d77f5b894795d"
+  },
+  {
+   "job": "s2_05",
+   "rows": 88,
+   "math": 51,
+   "zebra": 37,
+   "sha256": "291caa944acd5564cf3270f10c57639f8bcbef569790aade504d7196ec35b3a2"
+  },
+  {
+   "job": "s2_06",
+   "rows": 88,
+   "math": 49,
+   "zebra": 39,
+   "sha256": "a24ab85efe376152aa908b45315e17bfc0217b2df063ff0f516aa4bf742d4384"
+  },
+  {
+   "job": "s2_07",
+   "rows": 88,
+   "math": 52,
+   "zebra": 36,
+   "sha256": "5de3b7dac22793ead2f834de4728f1e803fd57eef88286e6d406a07c962411e7"
+  },
+  {
+   "job": "s2_08",
+   "rows": 88,
+   "math": 49,
+   "zebra": 39,
+   "sha256": "4bc7fc5eb032d2ab2f8d0589779cff615d73f9acb2899cc616e5a61ea91ca722"
+  },
+  {
+   "job": "s2_09",
+   "rows": 88,
+   "math": 51,
+   "zebra": 37,
+   "sha256": "1995d069c06273aae1a782667c21f5bad5a1a005bf656f46fe1c5739f261d20e"
+  },
+  {
+   "job": "s2_10",
+   "rows": 88,
+   "math": 50,
+   "zebra": 38,
+   "sha256": "b9d031e5dd390c5e971a0b8aa8c2e3bb85e78996e7d4c6ce099687522dee14b0"
+  },
+  {
+   "job": "s2_11",
+   "rows": 88,
+   "math": 50,
+   "zebra": 38,
+   "sha256": "94cc1d1214f415a106b7efe835b32159780a0a7f784d60bf1d0a58cd5dff70fd"
+  },
+  {
+   "job": "s2_12",
+   "rows": 88,
+   "math": 51,
+   "zebra": 37,
+   "sha256": "54257257263c09e1921c58a26f3142bf05adfd43d2af4c7518fcaca2da3d7169"
+  },
+  {
+   "job": "s2_13",
+   "rows": 88,
+   "math": 49,
+   "zebra": 39,
+   "sha256": "ae8aea825f58d4ab5f80b4ae5215408e886f23d3d08f5a2d1a95eb626531ae04"
+  },
+  {
+   "job": "s2_14",
+   "rows": 44,
+   "math": 26,
+   "zebra": 18,
+   "sha256": "101cafd08b7c4ff0d2231ead42135d0b03b997010d89524ed962853e9585e812"
+  }
+ ]
+}

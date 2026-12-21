@@ -1,0 +1,102 @@
+{
+ "items": "/SSD/actquant_rloop/E-0187/results/items_stage2_fresh.json",
+ "items_sha256": "09255b4e0bb059868366bd05ede7fcd649c9f5e58c5fa84970da8ce0a9658c75",
+ "sets": [
+  "fresh_zebra"
+ ],
+ "per_job": 78,
+ "n_rows": 546,
+ "n_math": 0,
+ "n_zebra": 546,
+ "by_label": {
+  "fresh": 546
+ },
+ "cap": 16384,
+ "seed_rule": "162001 + idx (idx 187000 + k)",
+ "prompt_tokens": {
+  "mean": 760.021978021978,
+  "p10": 610,
+  "p50": 728,
+  "p90": 892,
+  "max": 1543
+ },
+ "jobs": [
+  {
+   "job": "s2f_00",
+   "rows": 78,
+   "math": 0,
+   "zebra": 78,
+   "sha256": "73d154809d853237bc1944f10921a29a97588185f2cac9d26659480d59c3d0c7",
+   "prompt_tokens": {
+    "min": 557,
+    "max": 1439
+   }
+  },
+  {
+   "job": "s2f_01",
+   "rows": 78,
+   "math": 0,
+   "zebra": 78,
+   "sha256": "c20cb7fd5c44a7413a6c93e46fb221c019f882202f49dbeceef456dbd84e5e20",
+   "prompt_tokens": {
+    "min": 561,
+    "max": 1377
+   }
+  },
+  {
+   "job": "s2f_02",
+   "rows": 78,
+   "math": 0,
+   "zebra": 78,
+   "sha256": "450547cee800940a03c684c049f31d5ce5bb33cd3831c5f68c53b0a56f88deec",
+   "prompt_tokens": {
+    "min": 548,
+    "max": 1515
+   }
+  },
+  {
+   "job": "s2f_03",
+   "rows": 78,
+   "math": 0,
+   "zebra": 78,
+   "sha256": "0fbccf5b59350c78697612dbdb52cf7dca26f3749561968a82e5b1a2a2e1cfbe",
+   "prompt_tokens": {
+    "min": 556,
+    "max": 1520
+   }
+  },
+  {
+   "job": "s2f_04",
+   "rows": 78,
+   "math": 0,
+   "zebra": 78,
+   "sha256": "48d2eef17373f359ecfc2093cb50aba92c1cd57253caec560c29054cf7fe2834",
+   "prompt_tokens": {
+    "min": 560,
+    "max": 1444
+   }
+  },
+  {
+   "job": "s2f_05",
+   "rows": 78,
+   "math": 0,
+   "zebra": 78,
+   "sha256": "38331850a7100e55ae176c8d5e172d2cd8af2f51e907457533af8231282d6537",
+   "prompt_tokens": {
+    "min": 555,
+    "max": 1416
+   }
+  },
+  {
+   "job": "s2f_06",
+   "rows": 78,
+   "math": 0,
+   "zebra": 78,
+   "sha256": "e0a3897bbb5265841cfcefd093007c72cd65cacd64d8904b344aa5754b3909f6",
+   "prompt_tokens": {
+    "min": 565,
+    "max": 1543
+   }
+  }
+ ]
+}

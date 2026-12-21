@@ -221,11 +221,36 @@ def _enc(x, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr,
 
 
 @triton.jit
+def _replay(x, pb, h, kk, cc_, PK, PG, PB, PRC, PRS, PVC, PVS, H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr,
+            L2: tl.constexpr, NOQ: tl.constexpr, PST: tl.constexpr):
+    """one pending write (slot pb = row * SMAX + i) applied to the matrix block x [K, CB]: x = a (x - beta k (k.x)) + r v^T (Q: r = beta k)"""
+    ki = tl.load(PK + (pb * HK + h // REP) * K + kk).to(tl.float32)
+    if L2:
+        ki = ki * (1.0 / tl.sqrt(tl.sum(ki * ki, 0) + 1e-6))
+    ai = tl.exp(tl.load(PG + pb * H + h).to(tl.float32)); bi = tl.load(PB + (pb * H + h) * PST).to(tl.float32)
+    vi = tl.load(PVC + (pb * H + h) * V + cc_).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(PVS + (pb * H + h) * PST).to(tl.float32)
+    if NOQ:
+        ri = bi * ki
+    else:
+        ri = tl.load(PRC + (pb * H + h) * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(PRS + pb * H + h)
+    ti = tl.sum(ki[:, None] * x, 0)
+    return ai * (x - (bi * ki)[:, None] * ti[None, :]) + ri[:, None] * vi[None, :]
+
+
+@triton.jit
 def _sts7(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, HL, Wt, MODE, scale,
           PK, PG, PB, PRC, PRS, PVC, PVS, NPEND, SLOT, SMAX: tl.constexpr, ENC: tl.constexpr, NOQ: tl.constexpr,
          H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr,
          L2: tl.constexpr, CB: tl.constexpr, NC: tl.constexpr, BC: tl.constexpr, QSH: tl.constexpr = 1, CHK: tl.constexpr = 0,
-         FQ: tl.constexpr = 0, FD: tl.constexpr = 0, DX: tl.constexpr = 0, WP: tl.constexpr = 0, RC: tl.constexpr = 0, MSEL: tl.constexpr = -1, SP: tl.constexpr = 0, DM: tl.constexpr = 0, TT=None, SB=None, LY=0):
+         FQ: tl.constexpr = 0, FD: tl.constexpr = 0, DX: tl.constexpr = 0, WP: tl.constexpr = 0, RC: tl.constexpr = 0, MSEL: tl.constexpr = -1, SP: tl.constexpr = 0, DM: tl.constexpr = 0, TT=None, SB=None, LY=0,
+         DYN: tl.constexpr = 0, PHP=None, PST: tl.constexpr = 1):
+    """E-0187 (review v3 fix, 12-22): NOQ (Q layout) = no PW queue at all: the queue arrays are NOT read (they may hold the pending tuples, PST = 2
+    carved layout), the read / the written matrix use the exact GDN update of the replayed matrix (= the hook's mode-0 f32 arithmetic):
+    st = a x + k ((v - k.(a x)) beta), o = st^T q, and the matrix handed to the encoder at a commit is st, which CONTAINS the current (commit)
+    write beta k v^T (the pre-fix kernel dropped it: om = a (x - beta k t) + r0 v0 with an empty queue). Pending value: fp8 with the scale
+    rounded to fp16 BEFORE the division (= hook187.fp8_rows(v, float16)). DYN = 1: the pending count is per row, read from PHP[r]
+    (0 .. SMAX): replay PHP[r] tuples, commit (encode) iff PHP[r] == SMAX, else append this write's tuple at slot PHP[r] (graph-safe; the
+    driver advances PHP / TT after the last layer). DYN = 0 and NOQ = 0: the pre-existing code path, unchanged (p = 1 == gdn126s)."""
     i = tl.program_id(0)
     r = i // NC; h = tl.load(HL + i % NC)
     pid = r * H + h
@@ -244,6 +269,16 @@ def _sts7(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, 
         te = tl.load(TT + r).to(tl.uint32); tp = te - 1; seedv = tl.load(SB + r).to(tl.uint32); kbase = ((LY * 64 + h) * 128).to(tl.uint32)
     else:
         te = 0; tp = 0; seedv = 0; kbase = 0
+    if DYN:     # E-0187 Q9 engine: per-row pending count (graph-safe)
+        npr = tl.load(PHP + r)
+        encv = npr >= SMAX
+        apv = npr < SMAX
+        slotv = npr
+    else:
+        npr = NPEND
+        encv = ENC
+        apv = ENC == 0
+        slotv = SLOT
     if MSEL >= 0:      # p10 K3-LS20: only rows whose mode (MODE[r]: 0 = fp32 phase, 1 = S plan) equals MSEL run; the others loop 0 times
         NBK = tl.where(tl.load(MODE + r) == MSEL, V // CB, 0)
     if BC == 32:
@@ -261,14 +296,15 @@ def _sts7(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, 
             tl.store(AUX32 + a32 + off2, st)
     else:
         jj = tl.arange(0, M); qr = (r * M + jj) * H + h
-        P = tl.load(QP + qr[:, None] * K + kk[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qr)[:, None]
-        Ap = a * (P - bk[None, :] * tl.sum(k[None, :] * P, 1)[:, None])
-        Rc, Rs = _fp8(Ap, 1)
-        Rv = Rc.to(tl.float32) * Rs[:, None]
-        cj = tl.sum((Rv - Ap) * q[None, :], 1)
-        r0 = tl.sum(tl.where(jj[:, None] == 0, Rv, 0.0), 0)
-        if FQ and BC != 16:
-            pk = tl.sum(k[None, :] * P, 1); pq = tl.sum(q[None, :] * P, 1); kq = tl.sum(k * q, 0)
+        if NOQ == 0:
+            P = tl.load(QP + qr[:, None] * K + kk[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qr)[:, None]
+            Ap = a * (P - bk[None, :] * tl.sum(k[None, :] * P, 1)[:, None])
+            Rc, Rs = _fp8(Ap, 1)
+            Rv = Rc.to(tl.float32) * Rs[:, None]
+            cj = tl.sum((Rv - Ap) * q[None, :], 1)
+            r0 = tl.sum(tl.where(jj[:, None] == 0, Rv, 0.0), 0)
+            if FQ and BC != 16:
+                pk = tl.sum(k[None, :] * P, 1); pq = tl.sum(q[None, :] * P, 1); kq = tl.sum(k * q, 0)
         if BC != 16 and BC != 2:
             w = tl.load(Wt + h * K + kk)
             rs = tl.zeros([K], tl.float32)
@@ -277,99 +313,112 @@ def _sts7(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, 
         for cb in range(0, NBK):
             cc_ = cb * CB + tl.arange(0, CB); off2 = kk[:, None] * V + cc_[None, :]
             x = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP, DM if BC == 2 else 0, tp, seedv, kbase)
-            for ip in range(0, NPEND):     # E-0187: replay the pending writes on top of the checkpoint (exact for the intermediate tokens)
-                pb = r * SMAX + ip
-                ki = tl.load(PK + (pb * HK + h // REP) * K + kk).to(tl.float32)
-                if L2:
-                    ki = ki * (1.0 / tl.sqrt(tl.sum(ki * ki, 0) + 1e-6))
-                ai = tl.exp(tl.load(PG + pb * H + h).to(tl.float32)); bi = tl.load(PB + pb * H + h).to(tl.float32)
-                vi = tl.load(PVC + (pb * H + h) * V + cc_).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(PVS + pb * H + h).to(tl.float32)
-                if NOQ:
-                    ri = bi * ki
-                else:
-                    ri = tl.load(PRC + (pb * H + h) * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(PRS + pb * H + h)
-                ti = tl.sum(ki[:, None] * x, 0)
-                x = ai * (x - (bi * ki)[:, None] * ti[None, :]) + ri[:, None] * vi[None, :]
-            v_ = tl.load(Vp + pid * V + cc_).to(tl.float32)
-            Vb = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
-            t = tl.sum(k[:, None] * x, 0)
-            if FQ and BC != 16:
-                kv = a * (t + tl.sum(pk[:, None] * Vb, 0))
-                delta = (v_ - kv) * beta
-                o = a * (tl.sum(q[:, None] * x, 0) + tl.sum(pq[:, None] * Vb, 0)) + delta * kq
+            if DYN:     # per-row count: fixed trip count SMAX with a runtime guard (graph-safe; identical ops per replayed write)
+                for ip in range(0, SMAX):
+                    if ip < npr:
+                        x = _replay(x, r * SMAX + ip, h, kk, cc_, PK, PG, PB, PRC, PRS, PVC, PVS, H, HK, REP, K, V, L2, NOQ, PST)
             else:
-                s = x
-                for j in tl.static_range(M):
-                    qi = (r * M + j) * H + h
-                    p = tl.load(QP + qi * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qi)
-                    vj = tl.load(QV + qi * V + cc_).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qi)
-                    s = s + p[:, None] * vj[None, :]
-                st = s * a
+                for ip in range(0, npr):     # E-0187: replay the pending writes on top of the checkpoint (exact for the intermediate tokens)
+                    x = _replay(x, r * SMAX + ip, h, kk, cc_, PK, PG, PB, PRC, PRS, PVC, PVS, H, HK, REP, K, V, L2, NOQ, PST)
+            v_ = tl.load(Vp + pid * V + cc_).to(tl.float32)
+            if NOQ:
+                # exact GDN update of the replayed matrix (hook187 Q row = ls126 mode-0 arithmetic); st includes this write's beta k v^T
+                st = x * a
                 kv = tl.sum(st * k[:, None], 0)
                 delta = (v_ - kv) * beta
                 st = st + k[:, None] * delta[None, :]
                 o = tl.sum(st * q[:, None], 0)
-            dl = tl.sum(cj[:, None] * Vb, 0)
-            o = o.to(tl.bfloat16).to(tl.float32) + dl
-            om = a * (x - bk[:, None] * t[None, :])
-            v0 = tl.sum(tl.where(jj[:, None] == 0, Vb, 0.0), 0)
-            om = om + r0[:, None] * v0[None, :]
+                om = st
+            else:
+                Vb = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
+                t = tl.sum(k[:, None] * x, 0)
+                if FQ and BC != 16:
+                    kv = a * (t + tl.sum(pk[:, None] * Vb, 0))
+                    delta = (v_ - kv) * beta
+                    o = a * (tl.sum(q[:, None] * x, 0) + tl.sum(pq[:, None] * Vb, 0)) + delta * kq
+                else:
+                    s = x
+                    for j in tl.static_range(M):
+                        qi = (r * M + j) * H + h
+                        p = tl.load(QP + qi * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qi)
+                        vj = tl.load(QV + qi * V + cc_).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qi)
+                        s = s + p[:, None] * vj[None, :]
+                    st = s * a
+                    kv = tl.sum(st * k[:, None], 0)
+                    delta = (v_ - kv) * beta
+                    st = st + k[:, None] * delta[None, :]
+                    o = tl.sum(st * q[:, None], 0)
+                dl = tl.sum(cj[:, None] * Vb, 0)
+                o = o.to(tl.bfloat16).to(tl.float32) + dl
+                om = a * (x - bk[:, None] * t[None, :])
+                v0 = tl.sum(tl.where(jj[:, None] == 0, Vb, 0.0), 0)
+                om = om + r0[:, None] * v0[None, :]
             tl.store(O + pid * V + cc_, o.to(tl.bfloat16))
             if BC == 16:
                 tl.store(AUX + abase + off2, st.to(tl.float16))
             elif BC == 2:
                 if CHK:
                     tl.store(X + xbase + off2, om)
-                if ENC:
+                if encv:
                     _enc(om, tl.load(Wt + h * K + kk), om, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, 0, DM, te, seedv, kbase)
             else:
-                if CHK or (not RC and ENC):
+                if CHK:
                     tl.store(X + xbase + off2, om)
+                elif not RC:
+                    if encv:
+                        tl.store(X + xbase + off2, om)
                 rs = rs + tl.sum(tl.abs(om), 1)
                 if SP:
                     omk = om
-        if BC != 16 and BC != 2 and ENC:
-            tl.debug_barrier()
-            rfv = _half(tl.math.sqrt_rn(tl.div_rn(tl.maximum(rs * (1.0 / V), 1e-20), w)))
-            if SP:        # p10: CB == V, one block: O' stays in registers, the row factor is the K-wise sum over the whole V extent, codes are read once
-                if NBK > 0:
-                    _enc(omk, w, rfv, CODES, C32, AUX, cbase, abase, kk, tl.arange(0, CB), 0, K, V, CB, BC, FD, DX, WP, 1)
+        if BC != 16 and BC != 2:
+            if encv:
+                tl.debug_barrier()
+                rfv = _half(tl.math.sqrt_rn(tl.div_rn(tl.maximum(rs * (1.0 / V), 1e-20), w)))
+                if SP:        # p10: CB == V, one block: O' stays in registers, the row factor is the K-wise sum over the whole V extent, codes are read once
+                    if NBK > 0:
+                        _enc(omk, w, rfv, CODES, C32, AUX, cbase, abase, kk, tl.arange(0, CB), 0, K, V, CB, BC, FD, DX, WP, 1)
+                        tl.debug_barrier()
+                        tl.store(AUX + abase + kk, rfv.to(tl.float16))
+                for cb in range(0, 0 if SP else NBK):
+                    cc_ = cb * CB + tl.arange(0, CB)
+                    if RC:     # recompute path: valid only without pending writes (step7 forces RC = 0 on every deferred call)
+                        tl.static_assert(NOQ == 0)
+                        x2 = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP)
+                        Vb2 = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
+                        # k reloaded (same ops -> same values): reusing k / bk here trips Triton's RemoveLayoutConversions (dominance error, CHK = 0)
+                        kx = tl.load(Kp + hk * K + kk).to(tl.float32)
+                        if L2:
+                            kx = kx * (1.0 / tl.sqrt(tl.sum(kx * kx, 0) + 1e-6))
+                        bkx = beta * kx
+                        t2 = tl.sum(kx[:, None] * x2, 0)
+                        om1 = a * (x2 - bkx[:, None] * t2[None, :])
+                        v02 = tl.sum(tl.where(jj[:, None] == 0, Vb2, 0.0), 0)
+                        om2 = om1 + r0[:, None] * v02[None, :]
+                    else:
+                        om2 = tl.load(X + xbase + kk[:, None] * V + cc_[None, :])
+                    _enc(om2, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, RC)
+                if RC and not SP:
                     tl.debug_barrier()
                     tl.store(AUX + abase + kk, rfv.to(tl.float16))
-            for cb in range(0, 0 if SP else NBK):
-                cc_ = cb * CB + tl.arange(0, CB)
-                if RC:
-                    x2 = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP)
-                    Vb2 = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
-                    # k reloaded (same ops -> same values): reusing k / bk here trips Triton's RemoveLayoutConversions (dominance error, CHK = 0)
-                    kx = tl.load(Kp + hk * K + kk).to(tl.float32)
-                    if L2:
-                        kx = kx * (1.0 / tl.sqrt(tl.sum(kx * kx, 0) + 1e-6))
-                    bkx = beta * kx
-                    t2 = tl.sum(kx[:, None] * x2, 0)
-                    om1 = a * (x2 - bkx[:, None] * t2[None, :])
-                    v02 = tl.sum(tl.where(jj[:, None] == 0, Vb2, 0.0), 0)
-                    om2 = om1 + r0[:, None] * v02[None, :]
-                else:
-                    om2 = tl.load(X + xbase + kk[:, None] * V + cc_[None, :])
-                _enc(om2, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, RC)
-            if RC and not SP:
-                tl.debug_barrier()
-                tl.store(AUX + abase + kk, rfv.to(tl.float16))
-        if not ENC:
-            vall2 = tl.arange(0, V); ps_ = r * SMAX + SLOT
+        if apv:
+            vall2 = tl.arange(0, V); ps_ = r * SMAX + slotv
             if h % REP == 0:
                 tl.store(PK + (ps_ * HK + h // REP) * K + kk, tl.load(Kp + hk * K + kk))
-            tl.store(PG + ps_ * H + h, tl.load(Gp + pid)); tl.store(PB + ps_ * H + h, tl.load(Bp + pid))
+            tl.store(PG + ps_ * H + h, tl.load(Gp + pid)); tl.store(PB + (ps_ * H + h) * PST, tl.load(Bp + pid))
             if NOQ:
-                vcn, vsn = _fp8(tl.load(Vp + pid * V + vall2).to(tl.float32), 0)
-                tl.store(PVC + (ps_ * H + h) * V + vall2, vcn.to(tl.uint8, bitcast=True)); tl.store(PVS + ps_ * H + h, vsn.to(tl.float16))
+                # = hook187.fp8_rows(v, float16): scale amax / 448 rounded to fp16 FIRST, codes = e4m3(clamp(v / scale16)), scale16 stored
+                vx = tl.load(Vp + pid * V + vall2).to(tl.float32)
+                s16 = tl.div_rn(tl.max(tl.abs(vx), 0), 448.0).to(tl.float16).to(tl.float32)
+                safe = tl.where(s16 > 0, s16, 1.0)
+                vcn = tl.minimum(tl.maximum(tl.div_rn(vx, safe), -448.0), 448.0).to(tl.float8e4nv)
+                tl.store(PVC + (ps_ * H + h) * V + vall2, vcn.to(tl.uint8, bitcast=True)); tl.store(PVS + (ps_ * H + h) * PST, tl.where(s16 > 0, s16, 0.0).to(tl.float16))
             else:
                 r0c = tl.sum(tl.where(jj[:, None] == 0, Rc.to(tl.uint8, bitcast=True).to(tl.int32), 0), 0)
                 tl.store(PRC + (ps_ * H + h) * K + kk, r0c.to(tl.uint8)); tl.store(PRS + ps_ * H + h, tl.sum(tl.where(jj == 0, Rs, 0.0), 0))
                 v0c = tl.sum(tl.where(jj[:, None] == 0, tl.load(QV + qr[:, None] * V + vall2[None, :]).to(tl.int32), 0), 0)
-                tl.store(PVC + (ps_ * H + h) * V + vall2, v0c.to(tl.uint8)); tl.store(PVS + ps_ * H + h, tl.sum(tl.where(jj == 0, tl.load(QVS + qr), 0.0), 0))
+                tl.store(PVC + (ps_ * H + h) * V + vall2, v0c.to(tl.uint8)); tl.store(PVS + (ps_ * H + h) * PST, tl.sum(tl.where(jj == 0, tl.load(QVS + qr), 0.0), 0))
         if QSH:
+            tl.static_assert(NOQ == 0)
             vall = tl.arange(0, V)
             Vc = tl.load(QV + qr[:, None] * V + vall[None, :]); Vs = tl.load(QVS + qr)
             pc, ps = _fp8(beta * k, 0)
@@ -387,23 +436,48 @@ def _sts7(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, 
             tl.store(QV + ql * V + vall, vc.to(tl.uint8, bitcast=True)); tl.store(QVS + ql, vs * live)
 
 
+def carve(d):
+    """E-0187 packed Q layout: the pending buffer IS the PW queue storage (no extra allocation). Per (row, slot, value head) 264 B:
+    qp [MF, 8, H, K] u8 -> k bf16 [MF, 8, Hk, K] (one k per key head = 128 B per value head); qv -> fp8 values (128 B); qps f32 -> g (4 B);
+    qvs f32 (4 B) -> fp16 value scale (bytes 0-1) + bf16 beta (bytes 2-3), PST = 2. prc / prs are unused under NOQ (dummies)."""
+    qvs16 = d['qvs'].view(torch.int16)                     # [MF, 8, H * 2]
+    return dict(pk=d['qp'].view(torch.bfloat16), pg=d['qps'], pb=qvs16.view(torch.bfloat16).view(-1)[1:], pvs=qvs16.view(torch.float16),
+                pvc=d['qv'], prc=d['qp'], prs=d['qps'], _carved=True)
 
 
-def step7(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, pend, npend, slot, enc, noq=0, NW=4, chk=False, per=None, mode=None, msel=-1, qsh=1, dm=0, tt=None, sb=None, ly=0):
+def step7(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, pend, npend, slot, enc, noq=0, NW=4, chk=False, per=None, mode=None, msel=-1, qsh=1, dm=0, tt=None, sb=None, ly=0,
+          dyn=0, ph=None, nw=None):
     """gdn126s.step with the E-0187 deferred-commit switches: pend = dict(pk [MF,S,Hk,K] bf16, pg [MF,S,H] f32, pb [MF,S,H] bf16, prc [MF,S,H,K] u8,
-    prs [MF,S,H] f32, pvc [MF,S,H,V] u8, pvs [MF,S,H] f32 (D) | f16 (Q)); npend = writes to replay on top of the stored checkpoint; enc = 1 commit
-    (encode O'), 0 append this write's tuple at `slot`; noq = 1: no PW queue (Q layout: pending key factor = beta k; run with qsh = 0)."""
+    prs [MF,S,H] f32, pvc [MF,S,H,V] u8, pvs [MF,S,H] f32 (D) | f16 (Q)) or carve(d) (Q, packed: the queue arrays hold the tuples); npend = writes to
+    replay on top of the stored checkpoint; enc = 1 commit (encode O'), 0 append this write's tuple at `slot`; noq = 1: no PW queue (Q layout,
+    the queue arrays are never read; run with qsh = 0); dyn = 1 (noq only): npend / enc / slot per row from ph [MF] int32 (commit iff ph == S).
+    Every deferred call (npend > 0, dyn or noq) runs with RC = 0: the RC recompute path re-derives O' from the checkpoint alone (no pending replay,
+    no current write under noq), so it cannot be used when the matrix is not the checkpoint (review v3: 're-encode path that recomputes the matrix')."""
     a32 = d['aux'].view(torch.float32)
     if per and any(z.get('wp') for z in per.values()) and any(c < 16 for c, _ in cls):
         assert L.NB % 4 == 0 and all(co % 4 == 0 for _, co, _, _, _ in L.heads) and d['codes'].is_contiguous()
         c32 = d['codes'].view(torch.int32)
     else:
         c32 = a32
+    if pend is None:
+        assert noq, 'pend=None needs noq (carved Q layout)'
+        pend = carve(d)
     S = pend['pg'].shape[1]
+    pst = 2 if pend.get('_carved') else 1
+    deferred = bool(dyn or noq or int(npend) > 0)
+    if noq:
+        assert not qsh, 'noq: the queue does not exist (qsh must be 0)'
+        assert all(c not in (16, 32) for c, _ in cls), 'noq: width-16/32 heads would store the full state every write'
+    if dyn:
+        assert noq and ph is not None and ph.dtype == torch.int32 and ph.numel() >= m
+    else:
+        ph = tt if tt is not None else a32           # unused pointer
     for c, hl in cls:
-        nc = hl.numel(); z = (per or {}).get(c, {}); w_ = z.get('nw', NW)
+        nc = hl.numel(); z = (per or {}).get(c, {}); w_ = (nw or {}).get(c, z.get('nw', NW))
+        rc_ = 0 if deferred else z.get('rc', 0)
         _sts7[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], c32, d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, (mode if mode is not None else L.meta), DK ** -0.5,
                          pend['pk'], pend['pg'], pend['pb'], pend['prc'], pend['prs'], pend['pvc'], pend['pvs'], int(npend), int(slot), S, int(enc), int(noq),
                          H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=32, NC=nc, BC=c, CHK=int(chk), FQ=z.get('fq', 0), FD=z.get('fd', 0),
-                         DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, SP=0, DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False)
+                         DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=rc_, MSEL=msel, QSH=qsh, SP=0, DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly,
+                         DYN=int(dyn), PHP=ph, PST=pst, num_warps=w_, enable_fp_fusion=False)
     return o

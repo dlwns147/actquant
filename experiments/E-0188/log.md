@@ -19,3 +19,5 @@
 - 2026-12-22 02:19 run E-0188-r1 started (1 GPU x 0.4 h, code c1bebd2b8d497137): CAL rows cal_0 (8 calibration histories): s_V, gamma
 - 2026-12-22 02:19 run E-0188-r2 started (1 GPU x 0.4 h, code c1bebd2b8d497137): CAL rows cal_1 (8 calibration histories): s_V, gamma
 - 2026-12-22 02:19 run E-0188-r3 started (1 GPU x 0.5 h, code c1bebd2b8d497137): sens188 L_or: same-window Fisher of the 16 eval histories
+- 2026-12-22 03:43 result r3: sens188 L_or done rc 0: 16 lor_*.pt (same-window value-side Fisher of eval histories) in E-0188/cal; ~83 min on L40S (estimate was 0.5 h)
+- 2026-12-22 03:43 SLOW: cal_0/cal_1 (r1/r2) at ~21 s per forced-window step, GPU util 13 %, ~2,500 % CPU per process, load 110/64 cores: per-write arm math runs on the host (suspect LAPACK eigh / fp64 / no thread cap). Root-cause + fix delegated to a build agent before stage 1; cal jobs left to finish. r3 sens L_or done (top-4 value-side Fisher share per history 0.42-0.50).

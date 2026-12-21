@@ -1,0 +1,202 @@
+{
+ "sm89/b2/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm89/b2/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm89/b2/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 256
+ },
+ "sm89/b2/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 8192
+ },
+ "sm89/b3/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 2048
+ },
+ "sm89/b3/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 2048
+ },
+ "sm89/b3/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 2048
+ },
+ "sm89/b3/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 2048
+ },
+ "sm89/b4/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm89/b4/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm89/b4/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm89/b4/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm89/b6/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 4096
+ },
+ "sm89/b6/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 4096
+ },
+ "sm89/b6/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 4096
+ },
+ "sm89/b6/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 4096
+ },
+ "sm89/b8/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm89/b8/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm89/b8/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm89/b8/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b2/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b2/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b2/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 256
+ },
+ "sm120/b2/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 8192
+ },
+ "sm120/b3/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 2048
+ },
+ "sm120/b3/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 2048
+ },
+ "sm120/b3/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 2048
+ },
+ "sm120/b3/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 2048
+ },
+ "sm120/b4/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b4/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b4/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b4/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b6/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 4096
+ },
+ "sm120/b6/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 4096
+ },
+ "sm120/b6/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 4096
+ },
+ "sm120/b6/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 4096
+ },
+ "sm120/b8/q9_dyn": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b8/q9_static_commit": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b8/q9_static_append": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ },
+ "sm120/b8/p1_deployed": {
+  "ok": true,
+  "n_regs": null,
+  "shared": 1024
+ }
+}
