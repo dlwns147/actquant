@@ -2,3 +2,9 @@
 {"run_id": "E-0187-r1", "event": "started", "pid": 2499902}
 {"run_id": "E-0187-r1", "event": "where", "where": "local"}
 {"run_id": "E-0187-r1", "exp": "E-0187", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 1, "end": 1797864351, "from": "log", "start": 1797864343, "gpu_h": 0.0022}
+{"run_id": "E-0187-r2", "exp": "E-0187", "event": "launch", "launched": "2026-12-21T23:49:45", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "log": "experiments/E-0187/runs/r2/log.txt", "cmd": "bash experiments/E-0187/code/gs14w187.sh 1 'smoke_00:HX1017 smokef_00:D4F'", "code_rev": "1724cd1c75f36e82", "git": "de8dce2b3", "status": "running", "note": "smoke retry (r1 container env fix): gates G1/G2/recon, c001 40 writes, HX then D4F, gs14 GPU 1", "eta": "2026-12-22T00:19"}
+{"run_id": "E-0187-r2", "event": "started", "pid": 2512605}
+{"run_id": "E-0187-r3", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T00:01:17", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0187/runs/r3/log.txt", "cmd": "bash experiments/E-0187/code/kb187.sh 4", "code_rev": "526d63a97be453d9", "git": "de8dce2b3", "status": "running", "note": "kernel screen: deployed one-step formula check (G2 debug: D-ref mismatch 1.5e-3 at step 1), step7 p=1 bitwise, deferred kernel parity, latency at 256 rows; gs14 GPU 4", "eta": "2026-12-22T00:19"}
+{"run_id": "E-0187-r3", "event": "started", "pid": 2545124}
+{"run_id": "E-0187-r2", "event": "where", "where": "local"}
+{"run_id": "E-0187-r2", "exp": "E-0187", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797865340, "from": "log", "start": 1797864585, "gpu_h": 0.2097}

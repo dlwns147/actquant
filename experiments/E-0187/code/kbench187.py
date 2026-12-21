@@ -50,6 +50,23 @@ for j in range(24):
     G7.step7(inp['qc'], inp['kc'], inp['vc'], inp['gc'], inp['bc'], o2, L, d2, S2, L.xcls, 1, 8, Hh, Hk, K, V, M, pend_buf(8, 3, Hh, 0), 0, 0, 1, per=PER, chk=True, **kw)
     g1.append(int(sum(int((d[k] != d2[k]).sum()) for k in d) + int((inp['o'] != o2).sum()) + int((inp['SS'] != S2).sum())))
 res['G1_kernel_differ_per_layer'] = g1; print('G1', g1, flush=True)
+# ---- deployed one-step check (gdn126s.step, CHK): X == A dec_O(TT - 1) + r0 v0^T, queue == torch fp8 arithmetic, per width class
+import hook187 as HK7
+dchk = {}
+for j in (0, 12, 23):
+    _, L, d, inp, Hh = mk_layer(j, 4, M); n = 4; REP = Hh // Hk; TTd = torch.full((n,), 300, dtype=torch.int32, device=dev); ia = torch.arange(n, device=dev)
+    x0 = H5.dec_O(L, d, ia, TTd - 1, j); qp0, qps0, qv0, qvs0 = d['qp'].clone(), d['qps'].clone(), d['qv'].clone(), d['qvs'].clone()
+    o = torch.empty(n * Hh, V, dtype=torch.bfloat16, device=dev); SS = torch.zeros(n, Hh, K, V, device=dev)
+    GS.step(inp['qc'][:n * Hk], inp['kc'][:n * Hk], inp['vc'][:n * Hh], inp['gc'][:n * Hh], inp['bc'][:n * Hh], o, L, d, SS, L.xcls, 1, n, Hh, Hk, K, V, M, NW=4, per=PER, chk=True, dm=1, tt=TTd, sb=TTd, ly=j)
+    k = H5.l2n(inp['kc'][:n * Hk].view(n, Hk, K).float()).repeat_interleave(REP, 1); a = inp['gc'][:n * Hh].view(n, Hh).float().exp(); be = inp['bc'][:n * Hh].view(n, Hh).float()
+    Pq = SF.fp8_vals(qp0, qps0); Vq = SF.fp8_vals(qv0, qvs0)
+    Ap = a[:, None, :, None] * (Pq - (be[..., None] * k)[:, None] * (k[:, None] * Pq).sum(-1, keepdim=True)); Rc, Rs = HK7.fp8_rows(Ap); Rv = HK7.fp8_val(Rc, Rs)
+    om = H5.apply_A(x0, k, a, be) + Rv[:, 0, :, :, None] * Vq[:, 0, :, None, :]
+    per_head = ((SS - om).pow(2).sum((-2, -1)) / om.pow(2).sum((-2, -1))).sqrt()          # [n, H]
+    dchk[j] = dict(bits=[int(b) for b in L.bits], X_rel_by_head=per_head.max(0).values.tolist(), qp_differ=int((Rc[:, 1:].view(torch.uint8) != d['qp'][:, :-1]).sum()),
+                   qps_differ=int((Rs[:, 1:] != d['qps'][:, :-1]).sum()), qps_maxrel=float(((Rs[:, 1:] - d['qps'][:, :-1]).abs() / d['qps'][:, :-1].abs().clamp_min(1e-30)).max()))
+    print('deployed check', j, {kk: (vv if kk != 'X_rel_by_head' else sorted(zip(vv, dchk[j]['bits']))[-4:]) for kk, vv in dchk[j].items() if kk != 'bits'}, flush=True)
+res['deployed_check'] = dchk
 # ---- parity of the deferred kernel vs a torch replay (layer 12 of HX1017: 2/3/4/... widths, 4 rows, p = 4)
 j = 12; _, L, d, inp, Hh = mk_layer(j, 4, M); n = 4; P4 = pend_buf(n, 3, Hh, 0); REP = Hh // Hk
 TTp = torch.full((n,), 300, dtype=torch.int32, device=dev)

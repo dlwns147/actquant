@@ -1,0 +1,1 @@
+bash -c 'XENV=E186_PROBE=1 bash experiments/E-0186/code/gs14w186.sh 1 probe_nemotron_b8 '"'"'arms --model nemotron --hist /work/out/hist_mt_nemotron.jsonl --out /work/out/probe_nemotron_b8.jsonl --bits 8 --idx 4 --rows R0,EX'"'"''

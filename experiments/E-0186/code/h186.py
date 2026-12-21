@@ -30,6 +30,7 @@ ARMS_D = ('F', 'X', 'R', 'Xw', 'V', 'Xa')
 # ------------------------------------------------------------------ pure math (CPU-testable)
 def rtn(S, bits):
     """asymmetric min-max RTN over the last axis (common layout [.., Kr, Vd]: one scale per read-axis index)"""
+    if not bits: return S.clone()          # 0 = fp passthrough (sanity sweep)
     mn = S.amin(-1, keepdim=True); mx = S.amax(-1, keepdim=True); L = float(2 ** bits - 1)
     s = ((mx - mn) / L).clamp_min(1e-30)
     return (torch.round((S - mn) / s).clamp(0, L)) * s + mn
@@ -150,7 +151,7 @@ class Hook:
         s.r = Kr // RANKFRAC; s.rho = s.r / Kr
         s.mode = 'off'; s.cur = None; s.n = 0; s.rec_on = False; s.rec = {}; s.orig = None
         s.rows = None; s.n0 = None; s.W = None; s.D = {}; s.B = None; s.stats = {}; s.expA = None; s.expA_every = 4; s.seed = 0
-        s.calls = 0; s.capture = False; s.last_o = {}
+        s.calls = 0; s.capture = False; s.last_o = {}; s.probe = False; s._write = None; s._la = None
 
     # ----- bookkeeping
     def set_mode(s, mode, rows=None):
@@ -159,6 +160,8 @@ class Hook:
             s.D = {}; s.stats = {k: torch.zeros(s.NL, 9, dtype=torch.float64, device=s.dev) for k in rows}
             s.expA = torch.zeros(s.NL, s.H, len(EXPA_KEYS), dtype=torch.float64, device=s.dev)
             s.unc = torch.zeros(s.NL, len(UNC_KEYS), dtype=torch.float64, device=s.dev)
+            s.ser = {}
+            s.pst = torch.zeros(s.NL, s.H, len(PROBE_KEYS), dtype=torch.float64, device=s.dev)
 
     def end_step(s): s.n += 1
 
@@ -176,7 +179,7 @@ class Hook:
     # ----- per-step oracle / causal bases (window writes), all layers at once
     def begin_step(s):
         s.B = None
-        if not s.in_window(): return
+        if not s.in_window() or s.probe: return
         n = s.n; fut = list(range(n + 1, n + 1 + HOR)); past = list(range(n - RING + 1, n + 1))
         assert all(t in s.rec for t in fut + past), ('record does not cover', n)
         NL, H, Kr = s.NL, s.H, s.Kr
@@ -234,6 +237,15 @@ class Hook:
             qm = torch.tensor(quant, device=Sp.device)[:, None, None, None]; Q = torch.where(qm, Q, Sp)
         if not win: return Seff, Q
         E = Q - Sp
+        if s.probe:     # swamping / stagnation probe (R0 row only; frozen definitions in log.md)
+            i = rows.index('R0'); Wr = s._write[i]; step = ((Sp[i].amax(-1, keepdim=True) - Sp[i].amin(-1, keepdim=True)) / float(2 ** s.bits - 1)).clamp_min(1e-30)
+            ratio = (Wr.abs() / step).reshape(s.H, -1)
+            e2h = (E[i] * E[i]).sum((-2, -1)); a = s._la[i].exp()
+            st = torch.stack([torch.ones_like(e2h), ratio.median(-1).values, a, e2h, (ratio < 0.5).float().mean(-1), (Wr * Wr).sum((-2, -1)), step.mean((-2, -1)),
+                              (E[i].sum(-1).pow(2).sum(-1) / (E[i].shape[-1] * e2h.clamp_min(1e-30))), (Sp[i] * Sp[i]).sum((-2, -1))], -1)
+            s.pst[j] += st.double()
+            s.ser.setdefault(s.n, [0.0, 0.0]); s.ser[s.n][0] += float(e2h.sum()); s.ser[s.n][1] += float((Sp[i] * Sp[i]).sum())
+            return Seff, Q
         Bj = {k: s.B[k][j] for k in ('X', 'Xw', 'R', 'Xa', 'V', 'G')}
         e2 = (E * E).sum((-2, -1))                                       # [b, H]
         ix = {k: i for i, k in enumerate(rows)}
@@ -319,6 +331,7 @@ class Hook:
         S = S + k_t.unsqueeze(-1) * delta.unsqueeze(-2)                                  # S'_t (codec path), [b, H, K, V]
         la_t, be_t = decay[:, :, 0], beta[:, :, 0]
         s._record(j, q=q_t, k=k_t, la=la_t, b=be_t)
+        s._write = k_t.unsqueeze(-1) * delta.unsqueeze(-2); s._la = la_t
         Seff, St = s._store(j, S, lambda D: gdn_apply_A(D, k_t, la_t, be_t), q_t)
         out = (Seff * q_t.unsqueeze(-1)).sum(dim=-2)
         if s.capture: s.last_o[j] = out.detach().clone()
@@ -345,6 +358,7 @@ class Hook:
         ssm = state * dA + dBx                                                             # S'_t (codec path), HF layout [b, H, P, N]
         la_t = (dt.float() * A.float())[..., 0, 0]                                         # log a [b, H] (A, dt constant over P, N)
         s._record(j, C=C.float(), Bv=Bv.float(), la=la_t)
+        s._write = dBx.transpose(-1, -2); s._la = la_t
         Seff_c, St_c = s._store(j, ssm.transpose(-1, -2), lambda Dc: dA[..., :1, :1] * Dc, None)
         Seff = Seff_c.transpose(-1, -2); St = St_c.transpose(-1, -2)
         state.copy_(St.to(state.dtype))
@@ -361,6 +375,7 @@ class Hook:
 
 
 EXPA_KEYS = ['n', 'r80', 'r80_noerase', 'ev_r', 'align', 'align_noerase', 'rho_k', 'ovS', 'ovV', 'loga_mean', 'top1', 'readE', 'e2']
+PROBE_KEYS = ['n', 'r_med', 'a', 'e2', 'frac_below_half', 'w2', 'step', 'row_bias', 's2']
 UNC_KEYS = ['e2', 'readE', 'rem_Xu', 'readrem_Xu', 'rem_Ru', 'readrem_Ru', 'rem_Xwu', 'readrem_Xwu']
 STAT_KEYS = ['e2', 'target', 'removed', 'readE', 'read_dE', 'read_rem', 'shortfall_heads', 'heads', 'writes']
 

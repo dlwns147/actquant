@@ -1,0 +1,1 @@
+{"t": "2026-12-21 23:49", "run": "r1", "result": "r1 smoke FAILED at start (no output): container aqrl_e187 lacked HOME/USER env (getpass KeyError uid 1002); recreated with aqrl_e185's env (HOME=/tmp USER HF_HUB_OFFLINE PYTHONDONTWRITEBYTECODE)"}

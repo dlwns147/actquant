@@ -138,14 +138,15 @@ def kl_rows(lg, iex):
 
 
 @torch.inference_mode()
-def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS):
-    hk.bits = bits; hk.seed = seed; hk.rec = {}; hk.rec_on = False
+def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS, prefix_bits=None):
+    pb = bits if prefix_bits is None else prefix_bits
+    hk.bits = pb; hk.seed = seed; hk.rec = {}; hk.rec_on = False
     prompt = torch.tensor([h['prompt_ids']], device=DEV); g = h['gen_ids']
     assert len(g) >= n0 + Wn + HK.HOR, len(g)
     T = {}; t0 = time.time()
     hk.mode = 'off'
     _, cache = fwd(model, prompt, None)
-    HK.quantise_cache(cache, hk, bits)
+    HK.quantise_cache(cache, hk, pb)
     hk.mode = 'prefix'
     say('prefill done', prompt.shape[1])
     for i in range(n0):
@@ -153,7 +154,8 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
         fwd(model, g[i], cache)
         if i % 256 == 0: say('prefix', i)
     T['prefix'] = time.time() - t0; t0 = time.time()
-    snap = copy.deepcopy(cache); res = dict(iid=h['iid'], idx=h['idx'], bits=bits, n0=n0, W=Wn, rows=list(rows), r=hk.r, Kr=hk.Kr, H=hk.H, NL=hk.NL)
+    hk.bits = bits
+    snap = copy.deepcopy(cache); res = dict(prefix_bits=pb, iid=h['iid'], idx=h['idx'], bits=bits, n0=n0, W=Wn, rows=list(rows), r=hk.r, Kr=hk.Kr, H=hk.H, NL=hk.NL)
     if parity:      # hook-off == native HF (bitwise), 8 steps from the same state
         P = {}
         for m in ('native', 'off'):
@@ -186,6 +188,7 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
     res['stats'] = {k: v.cpu().tolist() for k, v in hk.stats.items()}; res['stat_keys'] = HK.STAT_KEYS
     res['expA'] = hk.expA.cpu().tolist(); res['expA_keys'] = HK.EXPA_KEYS
     res['unc'] = hk.unc.cpu().tolist(); res['unc_keys'] = HK.UNC_KEYS
+    if hk.probe: res['probe'] = hk.pst.cpu().tolist(); res['probe_keys'] = HK.PROBE_KEYS; res['ser'] = [hk.ser[t] for t in sorted(hk.ser)]
     res['time'] = T; res['steps_per_s_arms'] = (Wn + 1) / T['arms']
     hk.rec = {}; hk.D = {}; hk.B = None
     return res
@@ -193,7 +196,7 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
 
 def arms(a):
     model, tok = load(a.model)
-    hk = HK.install(model, 'cuda', a.bits)
+    hk = HK.install(model, 'cuda', a.bits); hk.probe = os.environ.get('E186_PROBE', '0') == '1'
     H = [json.loads(l) for l in open(a.hist)]; H = [h for h in H if h['usable']]
     if a.idx: H = [H[int(i)] for i in a.idx.split(',')]
     done = set()
@@ -201,7 +204,12 @@ def arms(a):
     for k, h in enumerate(H):
         if (h['iid'], a.bits) in done: continue
         t0 = time.time()
-        res = run_history(model, hk, h, a.bits, n0=h.get('t_b') or N0, parity=a.parity or k == 0, seed=h['idx'], rows=a.rows.split(','))
+        for bits in [int(x) for x in a.sweep.split(',')] if a.sweep else [a.bits]:
+          for pbits in ([bits] if a.prefix_bits < 0 else [a.prefix_bits]):
+            res = run_history(model, hk, h, bits, n0=h.get('t_b') or N0, Wn=a.W, parity=a.parity or k == 0, seed=h['idx'], rows=a.rows.split(','), prefix_bits=pbits)
+            res['model'] = a.model; res['wall'] = 0.0
+            if a.sweep: open(a.out, 'a').write(json.dumps(res) + '\n'); print(f"[sweep] {a.model} b{bits} prefix{pbits} kl {res['kl_mean']} rel_e2 {sum(x[0] for x in res.get('ser', [[0, 1]])) / max(sum(x[1] for x in res.get('ser', [[0, 1]])), 1e-30):.3e}", flush=True)
+        if a.sweep: continue
         if 'asst_mask' in h: res['asst_frac_window'] = sum(h['asst_mask'][res['n0']:res['n0'] + W]) / W; res['t_b_moved'] = h.get('t_b_moved')
         res['model'] = a.model; res['wall'] = time.time() - t0
         open(a.out, 'a').write(json.dumps(res) + '\n')
@@ -211,7 +219,7 @@ def arms(a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--model', required=True); p.add_argument('--prompts'); p.add_argument('--hist')
     p.add_argument('--out', required=True); p.add_argument('--n', type=int, default=64); p.add_argument('--bs', type=int, default=8)
-    p.add_argument('--bits', type=int, default=4); p.add_argument('--idx', default=''); p.add_argument('--parity', action='store_true'); p.add_argument('--rows', default=','.join(ROWS))
+    p.add_argument('--bits', type=int, default=4); p.add_argument('--idx', default=''); p.add_argument('--parity', action='store_true'); p.add_argument('--rows', default=','.join(ROWS)); p.add_argument('--W', type=int, default=W); p.add_argument('--sweep', default=''); p.add_argument('--prefix_bits', type=int, default=-1)
     a = p.parse_args()
     if a.mode == 'gen':
         open(a.out, 'a').close(); gen(a)

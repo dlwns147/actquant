@@ -1,0 +1,93 @@
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:29,  8.95it/s]Loading weights:   7%|▋         | 19/263 [00:00<00:02, 95.39it/s]Loading weights:  13%|█▎        | 35/263 [00:00<00:01, 115.61it/s]Loading weights:  20%|█▉        | 52/263 [00:00<00:01, 132.70it/s]Loading weights:  25%|██▌       | 66/263 [00:00<00:01, 131.23it/s]Loading weights:  31%|███       | 81/263 [00:00<00:01, 135.08it/s]Loading weights:  36%|███▌      | 95/263 [00:00<00:01, 134.52it/s]Loading weights:  41%|████▏     | 109/263 [00:00<00:01, 134.15it/s]Loading weights:  47%|████▋     | 123/263 [00:00<00:01, 133.99it/s]Loading weights:  52%|█████▏    | 138/263 [00:01<00:00, 132.76it/s]Loading weights:  59%|█████▉    | 155/263 [00:01<00:00, 136.74it/s]Loading weights:  64%|██████▍   | 169/263 [00:01<00:00, 131.04it/s]Loading weights:  71%|███████   | 187/263 [00:01<00:00, 129.31it/s]Loading weights:  78%|███████▊  | 206/263 [00:01<00:00, 139.34it/s]Loading weights:  87%|████████▋ | 230/263 [00:01<00:00, 153.84it/s]Loading weights:  94%|█████████▎| 246/263 [00:01<00:00, 152.24it/s]Loading weights: 100%|█████████▉| 262/263 [00:01<00:00, 139.47it/s]Loading weights: 100%|██████████| 263/263 [00:02<00:00, 123.23it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[prog] 14:53:03 prefill done 150
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 14:53:03 prefix 0
+[prog] 14:53:09 prefix 256
+[prog] 14:53:15 prefix 512
+[prog] 14:53:20 prefix 768
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 14:53:30 record done {'prefix': 24.146374464035034, 'record': 3.415003538131714}
+[prog] 14:53:30 arms step 0 bases 0.00s fwd 0.06s
+[prog] 14:53:30 arms step 1 bases 0.00s fwd 0.04s
+[prog] 14:53:30 arms step 2 bases 0.00s fwd 0.04s
+[prog] 14:53:30 arms step 16 bases 0.00s fwd 0.04s
+[prog] 14:53:32 arms step 64 bases 0.00s fwd 0.03s
+[sweep] nemotron b4 prefix4 kl {'R0': 0.9403720803451547, 'EX': 0.0} rel_e2 9.365e-05
+[prog] 14:53:32 prefill done 150
+[prog] 14:53:32 prefix 0
+[prog] 14:53:38 prefix 256
+[prog] 14:53:44 prefix 512
+[prog] 14:53:50 prefix 768
+[prog] 14:53:59 record done {'prefix': 23.834166049957275, 'record': 3.3917195796966553}
+[prog] 14:53:59 arms step 0 bases 0.00s fwd 0.04s
+[prog] 14:53:59 arms step 1 bases 0.00s fwd 0.04s
+[prog] 14:53:59 arms step 2 bases 0.00s fwd 0.04s
+[prog] 14:54:00 arms step 16 bases 0.00s fwd 0.04s
+[prog] 14:54:02 arms step 64 bases 0.00s fwd 0.03s
+[sweep] nemotron b6 prefix6 kl {'R0': 0.47963272505308346, 'EX': 0.0} rel_e2 4.575e-05
+[prog] 14:54:02 prefill done 150
+[prog] 14:54:02 prefix 0
+[prog] 14:54:08 prefix 256
+[prog] 14:54:14 prefix 512
+[prog] 14:54:19 prefix 768
+[prog] 14:54:30 record done {'prefix': 23.987223386764526, 'record': 4.0544116497039795}
+[prog] 14:54:30 arms step 0 bases 0.00s fwd 0.04s
+[prog] 14:54:30 arms step 1 bases 0.00s fwd 0.04s
+[prog] 14:54:30 arms step 2 bases 0.00s fwd 0.07s
+[prog] 14:54:31 arms step 16 bases 0.00s fwd 0.07s
+[prog] 14:54:34 arms step 64 bases 0.00s fwd 0.05s
+[sweep] nemotron b8 prefix8 kl {'R0': 0.5529857884777816, 'EX': 0.0} rel_e2 1.032e-05
+[prog] 14:54:34 prefill done 150
+[prog] 14:54:34 prefix 0
+[prog] 14:54:41 prefix 256
+[prog] 14:54:48 prefix 512
+[prog] 14:54:56 prefix 768
+[prog] 14:55:07 record done {'prefix': 28.907347440719604, 'record': 4.052836894989014}
+[prog] 14:55:07 arms step 0 bases 0.00s fwd 0.07s
+[prog] 14:55:07 arms step 1 bases 0.00s fwd 0.06s
+[prog] 14:55:07 arms step 2 bases 0.00s fwd 0.07s
+[prog] 14:55:08 arms step 16 bases 0.00s fwd 0.06s
+[prog] 14:55:11 arms step 64 bases 0.00s fwd 0.04s
+[sweep] nemotron b10 prefix10 kl {'R0': 0.0009541764293169798, 'EX': 0.0} rel_e2 1.596e-06
+[prog] 14:55:11 prefill done 150
+[prog] 14:55:11 prefix 0
+[prog] 14:55:18 prefix 256
+[prog] 14:55:25 prefix 512
+[prog] 14:55:33 prefix 768
+[prog] 14:55:44 record done {'prefix': 28.926915407180786, 'record': 4.18018102645874}
+[prog] 14:55:44 arms step 0 bases 0.00s fwd 0.07s
+[prog] 14:55:44 arms step 1 bases 0.00s fwd 0.06s
+[prog] 14:55:44 arms step 2 bases 0.00s fwd 0.06s
+[prog] 14:55:45 arms step 16 bases 0.00s fwd 0.04s
+[prog] 14:55:48 arms step 64 bases 0.00s fwd 0.04s
+[sweep] nemotron b12 prefix12 kl {'R0': 0.0004310423935926382, 'EX': 0.0} rel_e2 1.756e-07
+[prog] 14:55:48 prefill done 150
+[prog] 14:55:48 prefix 0
+[prog] 14:55:56 prefix 256
+[prog] 14:56:03 prefix 512
+[prog] 14:56:10 prefix 768
+[prog] 14:56:21 record done {'prefix': 28.771511793136597, 'record': 4.1998131275177}
+[prog] 14:56:21 arms step 0 bases 0.00s fwd 0.08s
+[prog] 14:56:21 arms step 1 bases 0.00s fwd 0.06s
+[prog] 14:56:21 arms step 2 bases 0.00s fwd 0.06s
+[prog] 14:56:22 arms step 16 bases 0.00s fwd 0.07s
+[prog] 14:56:25 arms step 64 bases 0.00s fwd 0.05s
+[sweep] nemotron b16 prefix16 kl {'R0': 0.00014171425222539934, 'EX': 0.0} rel_e2 9.922e-10
+[prog] 14:56:25 prefill done 150
+[prog] 14:56:25 prefix 0
+[prog] 14:56:32 prefix 256
+[prog] 14:56:39 prefix 512
+[prog] 14:56:46 prefix 768
+[prog] 14:56:56 record done {'prefix': 27.105704069137573, 'record': 3.784813165664673}
+[prog] 14:56:56 arms step 0 bases 0.00s fwd 0.07s
+[prog] 14:56:56 arms step 1 bases 0.00s fwd 0.07s
+[prog] 14:56:56 arms step 2 bases 0.00s fwd 0.07s
+[prog] 14:56:57 arms step 16 bases 0.00s fwd 0.06s
+[prog] 14:57:00 arms step 64 bases 0.00s fwd 0.04s
+[sweep] nemotron b0 prefix0 kl {'R0': 0.0, 'EX': 0.0} rel_e2 0.000e+00

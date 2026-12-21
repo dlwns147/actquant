@@ -542,3 +542,15 @@
 {"run_id": "E-0185-gs14-fcT_3", "event": "started", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "at": "2026-12-21T23:44:49+09:00"}
 {"run_id": "E-0185-gs14-fcS_0", "event": "started", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "at": "2026-12-21T23:44:51+09:00"}
 {"run_id": "E-0185-gs14-fcS_1", "event": "started", "where": "gs14 gpu 7", "gpu": "NVIDIA L40S", "at": "2026-12-21T23:44:53+09:00"}
+{"run_id": "E-0185-gs14-fcT_0", "event": "done", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 656, "at": "2026-12-21T23:55:39+09:00"}
+{"run_id": "E-0185-gs14-fcS_2", "event": "started", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "at": "2026-12-21T23:55:39+09:00"}
+{"run_id": "E-0185-gs14-fcT_2", "event": "done", "where": "gs14 gpu 4", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 657, "at": "2026-12-21T23:55:44+09:00"}
+{"run_id": "E-0185-gs14-fcS_0", "event": "done", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 656, "at": "2026-12-21T23:55:47+09:00"}
+{"run_id": "E-0185-gs14-fcS_1", "event": "done", "where": "gs14 gpu 7", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 658, "at": "2026-12-21T23:55:51+09:00"}
+{"run_id": "E-0185-gs14-fcT_3", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 663, "at": "2026-12-21T23:55:52+09:00"}
+{"run_id": "E-0185-gs14-fcT_1", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 667, "at": "2026-12-21T23:55:52+09:00"}
+{"run_id": "E-0185-gs14-fcS_3", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-21T23:55:52+09:00"}
+{"run_id": "E-0185-gs14-fcS_2", "event": "done", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 670, "at": "2026-12-22T00:06:49+09:00"}
+{"run_id": "E-0185-gs14-fcS_3", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 669, "at": "2026-12-22T00:07:01+09:00"}
+{"run_id": "E-0185-r54", "event": "where", "where": "local"}
+{"run_id": "E-0185-r54", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797865621, "from": "log", "start": 1797864283, "gpu_h": 2.23}
