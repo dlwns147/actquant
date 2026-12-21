@@ -21,3 +21,12 @@ reproduces 84 % of the exact-state rescue; the same bytes in 17-23 do nothing). 
 so the donor package is not free: the next measurement is which donors cost what. The package includes 12 three-bit heads (3->2 exactness moves)
 besides 47 six-bit and 16 eight-bit heads, so the loss is not yet attributable to high-width heads alone. Finished-history safety is inconclusive
 (Rall harm +3.1 [-6.2, 12.5]: no harm detected, meaningful harm not excluded).
+
+## Correction (2026-12-21, dither-decode bug in stopq under quad; re-run d1HXf_00, identical spec, fixed br184q)
+br184b.eff_state decoded quad 2-bit codes without subtracting the dither, so every stopq arm started its exact phase from a state with a one-shot
+dither-sized error on the stopped 2-bit heads. Fixed (br184q eff_state_q, d170._dec_codes at phase TT-1); R0 rows reproduce 80/80 bitwise.
+Corrected (results/d1/d1_effects_fixed.json): capped nostop R0 66.7 | Rall 41.7 | RJ 39.6;  rescue Rall +25.0 [+8.3, +41.7] (was +39.6),
+RJ +27.1 [+12.5, +41.7] (was +31.2). W+ / Wc / Weq unchanged (no stopq). Finished: no harm.
+Decision re-read with R = 25.0: STOP-EXIT not triggered; W+ +33.3 >= R/3 (CI excl 0), Wc null, Weq not net positive -> DONOR (unchanged);
+RJ >= R/3 -> replicated (unchanged). Note W+ (+33.3) now exceeds Rall (+25.0): stopping quantisation at p1 keeps the past error, W+ changes past and
+future widths, so Rall is not a ceiling for width arms on these histories either. The 'W+ / RJ = 84 % / 79 % of Rall' ratios above are superseded.

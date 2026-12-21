@@ -12,3 +12,13 @@ Open: why exact state on all layers from token 1 under the quad engine stops les
 fresh hard math prompts are limited by other error sources (W4 / K3 KV; DB7 exact H0 was 70 % nostop on math), and partial quantisation changes
 lengths non-monotonically; (b) a quad-specific interaction of the mode-0 path at p0 (the D1 parity gates covered mode 1 only). Not resolved here.
 I report the frozen outcome and leave the stop/continue call to the coordinator.
+
+## Follow-up (coordinator: exit line continues; STOP-EXIT premise failed)
+(a) Mode-0 parity gate under quad: F32 plan, 16 batch-a prompts, plain fp32-state engine (E126_LS=0) vs LS rows stopped at t=1: 16/16 generations
+bitwise equal over 1,023 steps. The mode-0 exact-state path is exact; it does not explain the anomaly.
+The investigation found the quad dither-decode bug in stopq (see finding_d1.md correction). Re-run d1nbHXf_00..02 (fixed; R0 rows 200/200 bitwise):
+ nostop R0 65.0 | Rall 59.0 | RJ 53.5;  rescue Rall +6.0 [+1.5, +11.0], RJ +11.5 [+7.0, +16.5] (W+ / Wc / Weq unchanged: +12.0 / +0.5 / +6.0).
+ Rall - RJ nostop +5.5 [+1.0, +10.5]: the anomaly SURVIVES the fix. Exact state on all layers from token 1 stops less often than exact state on
+ J only, on these fresh prompts. Neither the mode-0 path nor the decode explains it; remaining candidates: non-monotone interaction between the
+ exact layers and the quantised rest (e.g. exact early/late layers changing output length on hard math prompts where even exact rows rarely finish),
+ not tested here. The frozen STOP-EXIT reading stays inapplicable (Rall is not a ceiling).

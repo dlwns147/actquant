@@ -1,4 +1,4 @@
-[10:48 매시 점검] 조사 6개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184
-최근 (10:30): E-0184 2026-12-21 10:30 learned amended after c3: W+ recovers 84% of the Rall rescue on this panel; the full donor package removes that gain on both tasks; past-state attribution and individual donor
+[11:45 매시 점검] 조사 6개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184
+최근 (11:40): E-0184 2026-12-21 11:40 Dither-decode gate: fixed eff_state brings the first post-stopq steps to arithmetic noise (mean KL(R0||S) step 0/1: 2e-5/3e-5 vs old 2.1e-4/9e-5, 16 forced rows, HX1017+quad);
 GPU: shared:A100-80GB,H200 사용 0 빔 4, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 사용 0 빔 4
 할 일: 없음 (process/check_news.txt)
