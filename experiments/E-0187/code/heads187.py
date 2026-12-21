@@ -2,7 +2,7 @@
 mean read error ||(S_arm - S_EX)^T q||^2 per window step and mean commit-residual energy per commit, pooled over histories (sum / count).
 Reports: share of heads whose read error is lower than R0's (D4, Q9, Q1), median ratio arm / R0, and the ratio by HX width.
 usage: heads187.py OUTDIR out.json"""
-import sys, glob, json, numpy as np, torch
+import sys, glob, json, numpy as np
 D, OUT = sys.argv[1], sys.argv[2]
 W = np.load('/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/results/bytes187_bits.npz')['HX'].reshape(24, 32)
 acc = {}
@@ -11,6 +11,7 @@ for f in sorted(glob.glob(f'{D}/hx_[0-9][0-9].jsonl.heads.npz')):
     for k in z.files:
         rid, key = k.split('|'); arm = rid.split('_')[-1]; win = rid.split('_')[0][-1]
         a = acc.setdefault((win, arm), {}); a[key] = a.get(key, 0) + z[k]
+        if key == 'rerr': a['nh'] = a.get('nh', 0) + 1
 res = {}
 for win in ('T', 'S'):
     if (win, 'R0') not in acc: continue
@@ -22,5 +23,5 @@ for win in ('T', 'S'):
         res[f'{win}_{arm}'] = dict(share_heads_lower=float((ratio < 1).mean()), median_ratio=float(np.median(ratio)),
                                    median_ratio_by_width={int(w): float(np.median(ratio[W == w])) for w in np.unique(W)},
                                    commits_per_write=float(a['nc'].sum() / max(r0['nc'].sum(), 1)), median_commit_e2_ratio=float(np.median(e2c / np.maximum(e20, 1e-30))),
-                                   init_e2_over_commit_e2=float(np.median(a['e2init'] / np.maximum(a['nc'] / max(a['nc'].max(), 1), 1e-9) / np.maximum(e2c, 1e-30))) if 'e2init' in a and a['e2init'].any() else None)
+                                   init_e2_over_commit_e2=float(np.median(a['e2init'] / a['nh'] / np.maximum(e2c, 1e-30))) if a['e2init'].any() else None)
 json.dump(res, open(OUT, 'w'), indent=1); print(json.dumps(res, indent=1))

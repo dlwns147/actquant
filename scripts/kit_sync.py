@@ -7,9 +7,12 @@
 
 scripts/, prompts/, hooks/, templates/ and, until every project dropped it, PROCESS.md (12-20: three PIs spent 87 calls in 12 h doing this by hand):
   a file the project never changed -> replaced; a file new in the kit -> added; a file the project changed -> three-way merge; a merge
-  that conflicts -> left as it is and listed; a file the project removed -> left alone; a file the kit dropped -> removed (an edited one kept in process/kit_retired/).
-CLAUDE.md: rebuilt from templates/LAB.md the same way, the title and the `project:` fields kept; then its `Kit:` line.
-What is left for the researcher (a row of UPGRADING.md that asks for more than copying, a conflict) goes to process/kit_todo.md, shown at
+  that conflicts -> the kit's version, the project's kept in process/kit_retired/ (the kit's files are the kit's: 12-22, a hand merge
+  listed in kit_todo.md reached no one); a file the project removed -> left alone; a file the kit dropped -> removed (an edited one kept there).
+CLAUDE.md: always templates/LAB.md with the project's title (the project name) and `project:` fields, at every sync, also when the
+template did not change (12-22: a title edit next to a changed line conflicted and left every project on the old text); text outside the
+fields that differs is kept in process/kit_retired/; then its `Kit:` line.
+What is left for the researcher (a row of UPGRADING.md that asks for more than copying) goes to process/kit_todo.md, shown at
 every hourly script check (again after 12 h) until its line is deleted. CLAUDE.md lines a sync changed go to
 process/kit_rules.md (the running session still holds the old text). The template is read from git objects, so a clone somebody edits is safe to read.
 """
@@ -93,10 +96,8 @@ def render(tpl: str, mine: str) -> str:
     """The template's CLAUDE.md with this project's title and `project:` fields."""
     f = {m.group(1): m.group(0) for m in FIELD.finditer(mine)}
     t = FIELD.sub(lambda m: f.get(m.group(1), m.group(0)), tpl)
-    h = re.match(r"# .*", mine)
-    if h and "researcher instructions" in tpl[:200]:   # lab mode's title (templates/LAB.md): the project name kept, the role named
-        return re.sub(r"\A# .*", lambda _: re.sub(r"PI instructions", "researcher instructions", h.group(0)), t)
-    return re.sub(r"\A# .*", lambda _: h.group(0), t) if h else t
+    h = re.match(r"# (.*?) — ", mine)                  # the project's name kept; the rest of the title is the template's
+    return re.sub(r"\A# \{Project\}", lambda _: "# " + h.group(1), t) if h else t
 
 
 def left_to_do(row: str) -> str:
@@ -148,11 +149,12 @@ def main(argv=None) -> int:
     except (OSError, ValueError, KeyError, TypeError):
         last = 0.0
     stamp = lambda: STAMP.write_text(json.dumps({"t": time.time(), "kit": head[:7]}) + "\n")
-    if head.startswith(kit):
+    norm = lambda x: re.sub(r"Kit:\s*`?[0-9a-f]{7,40}", "Kit:", x)
+    if head.startswith(kit) and norm(mine) == norm(render(t1, mine)):
         stamp()
         print(f"kit up to date ({kit})")
         return 0
-    if auto and time.time() - last < EVERY_H * 3600 - 600 and not any("URGENT" in r for r in new):   # 10 min slack: the hourly check drifts
+    if auto and not head.startswith(kit) and time.time() - last < EVERY_H * 3600 - 600 and not any("URGENT" in r for r in new):   # 10 min slack: the hourly check drifts
         print(f"kit behind, none urgent: synced by itself after {time.strftime('%H:%M', time.localtime(last + EVERY_H * 3600 - 600))}")
         return 0
     done, merged, todo, rules = [], [], [], []
@@ -176,8 +178,8 @@ def main(argv=None) -> int:
         r = merge(ours, b, theirs, f)
         if r is not None and p.read_bytes() != ours:
             r = None                                       # edited while this ran
-        if r is None:
-            todo.append(f"- {f}: the project's own edits conflict with the kit's change `{kit}..{head[:7]}`: merge it by hand")
+        if r is None:                                      # the kit's file wins; the project's edit kept aside
+            put(Path("process/kit_retired") / f, ours, 0o644); put(p, theirs, int(mode[-3:], 8)); merged.append(f + " (yours in process/kit_retired/)")
         else:
             put(p, r, p.stat().st_mode & 0o777); merged.append(f)
     gone = []
@@ -194,20 +196,19 @@ def main(argv=None) -> int:
     mine = Path("CLAUDE.md").read_text(encoding="utf-8")       # again: the session may have edited it meanwhile
     read = mine
     want = render(t1, mine)
-    if t0 != t1:
-        r = want.encode() if mine == render(t0, mine) else merge(mine.encode(), render(t0, mine).encode(), want.encode(), "CLAUDE.md")
-        if r is None:
-            todo.append(f"- CLAUDE.md: the project's own edits outside the `project:` fields conflict with templates/LAB.md `{kit}..{head[:7]}`: merge by hand")
-        else:
-            was, mine = mine.splitlines(), r.decode()
-            done.append("CLAUDE.md")
-            rules = [ln for ln in mine.splitlines() if ln.strip() and ln not in was]   # the session still holds the old text
+    if norm(mine) != norm(want):
+        if norm(mine) != norm(render(t0, mine)):           # text of the project's own outside the fields: kept, never lost
+            put(Path("process/kit_retired/CLAUDE.md"), mine.encode(), 0o644)
+        was, mine = mine.splitlines(), want
+        done.append("CLAUDE.md")
+        rules = [ln for ln in mine.splitlines()[1:] if ln.strip() and ln not in was and "Kit:" not in ln]   # the session holds the old text (the title is no rule)
     for r in new:
         a = left_to_do(r)
         if a:
             todo.append(f"- {r.split('|')[1].strip()}: {a}")
-    if TODO.exists() and re.search(r"^- [0-9a-f]{7,40}: URGENT\s*$", TODO.read_text(), re.M):   # to-dos the old reading made
-        put(TODO, "".join(ln for ln in TODO.read_text().splitlines(True) if not re.match(r"^- [0-9a-f]{7,40}: URGENT\s*$", ln)).encode(), 0o644)
+    stale = r"^- (?:[0-9a-f]{7,40}: URGENT\s*$|\S+: the project's own edits (?:outside the `project:` fields )?conflict)"   # to-dos older syncs made
+    if TODO.exists() and re.search(stale, TODO.read_text(), re.M):
+        put(TODO, "".join(ln for ln in TODO.read_text().splitlines(True) if not re.match(stale, ln)).encode(), 0o644)
     if todo:                                               # before `Kit:` moves: a sync that dies here is simply done again
         had_todo = TODO.read_text() if TODO.exists() else ""
         put(TODO, (had_todo + "".join(x + "\n" for x in todo if x not in had_todo)).encode(), 0o644)
