@@ -28,6 +28,7 @@ facts here; research state stays in the other files. -->
 - Site notes: process/site_notes.md "## gsai-login-2"
 - Probe: process/site_status.sh
 - Ssh gs15: ssh -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15
+- Run scratch: ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15 docker exec -i aqrl_main :: /SSD/actquant_rloop/E-*
 
 ## gs15
 - Download: inside aqrl_main (`docker exec aqrl_main ...`) to /SSD/huggingface (D-051); HF_TOKEN from the container env, never printed
