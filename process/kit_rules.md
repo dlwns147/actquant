@@ -45,3 +45,11 @@
   which you take and what you will do (or why not); the 5-line limit does not apply to this report.
 - Every analysis (research, a failure, a slow step, the process) goes to the root cause (user 12-21): ask why until the mechanism; never
   change one small thing and measure it in place of finding the cause.
+  Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | both | "own: ..."> --why "..." --test "..." [--blocker B1="how resolved"]`
+  (one answer per review; a second is refused; an older review with F ids: one decisions.jsonl row `"taken"` / `"not"` as it asks). Advice, not a vote:
+- While runs, reviews or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
+  wait to arm. What needs you comes by itself to the session opened last (the project's owner, process/owner.json; hooks/status-hook.py):
+  `ENDED` (a run, check, review or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
+  nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
+  6 h). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
+  failures; the user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.

@@ -25,6 +25,8 @@ checks; it decides nothing. Run from the project root.
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while a check runs or is unanswered
                                  (its evidence kept until then)
   lab.py answer E-NNNN vN|cK "<...>" [--learned "<corrected>"]   a review or a check answered; --learned amends what was learned
+  lab.py choose <review id> <D1|D2|both|"own: ..."> --why ".." --test ".." [--blocker B1=".."]   the one answer to a 6-hour review
+  lab.py news "<line>"           an act line to process/check_news.txt at once (the status hook gives it to the owning session)
   lab.py mode                    prints lab or pi
   lab.py status [--resume]       open investigations: question, GPU-h used of budget, last entry age, runs, checks (--resume: and the
                                  last four notebook lines of each, for the session-start Resume)
@@ -244,7 +246,9 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
     (to / "cmd.txt").write_text(line + "\n")
     logf = to / "log.txt"
     rec = shlex.join([sys.executable, str(Path(__file__).resolve().with_name("watch.py")), "--reconcile"])
-    sh = f'echo "START $(date +%s)"; {line}; rc=$?; echo "EXIT $rc $(date +%s)"; {rec} > /dev/null 2>&1; exit $rc'   # its end row at once
+    me = shlex.join([sys.executable, str(Path(__file__).resolve())])
+    sh = (f'echo "START $(date +%s)"; {line}; rc=$?; echo "EXIT $rc $(date +%s)"; {me} where {e} {rid} > /dev/null 2>&1; '
+          f'{rec} > /dev/null 2>&1; exit $rc')   # where it went (a Slurm job id), then its end row at once: never ended before its job id is on record
     row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, "log": str(logf), "cmd": line,
            "code_rev": rev, "git": head, "status": "running", "note": note,
@@ -253,16 +257,10 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
     with logf.open("a") as out:
         p = subprocess.Popen(["bash", "-c", sh], stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True)
     add(d / "jobs.jsonl", {"run_id": rid, "event": "started", "pid": p.pid})
-    job = None
-    for _ in range(20):                                # a slow sbatch prints its id late
-        time.sleep(0.5)
-        job = re.search(r"Submitted batch job (\d+)", logf.read_text(errors="replace"))
-        if job or "EXIT " in logf.read_text(errors="replace"):
-            break
-    add(d / "jobs.jsonl", {"run_id": rid, "event": "where", "where": "slurm" if job else "local", **({"job_id": job.group(1)} if job else {})})
     add(Path("process/keep.jsonl"), {"path": str(to), "for": f"{e} evidence until it closes", "until": "close", "added": now()})
+    news(drop="IDLE")                                  # something runs again
     log(e, f"run {rid} started ({gpus} GPU x {hours:g} h, code {rev}){': ' + note if note else ''}")
-    print(f"{rid} started: pid {p.pid}{', job ' + job.group(1) if job else ''}; log {logf}")
+    print(f"{rid} started: pid {p.pid}; log {logf} (a Slurm job id goes on record when its submit ends)")
     return 0
 
 
@@ -285,19 +283,21 @@ def check(e: str, finding: str) -> int:
     (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
     (p / "PROMPT.md").write_text(((KIT / "prompts" / "review_principle.md").read_text() + (KIT / "prompts" / "lab_check.md").read_text()).replace("@ROOT@", str(Path.cwd().resolve()))
                                  .replace("@EXP@", str((d).resolve())))
-    q, out = codex(p, "check.md", "medium", f"lab-check-{e}-c{n}")
+    q, out = codex(p, "check.md", "medium", f"lab-check-{e}-c{n}", ("check", e, f"c{n}"))
     log(e, f"check c{n} started on {f.name} (Codex astra)")
     print(f"check {e}/c{n} started: pid {q.pid}; answer in {out}")
     return 0
 
 
-def codex(p: Path, name: str, effort: str, label: str):
+def codex(p: Path, name: str, effort: str, label: str, end: tuple = ()):
     out = p / name
     cmd = ["codex", "exec", "-m", "gpt-6.3-astra", "-c", f"model_reasoning_effort={effort}", "--sandbox", "read-only",
            "--skip-git-repo-check", "-C", str(p.resolve()), "--output-last-message", str(out.resolve()),
            "Read PROMPT.md and follow it. For large files grep first and read only the matching lines."]
     if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
         cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str(out.resolve())]
+    if end:
+        cmd = wrap(cmd, *end)
     with (p / "codex.log").open("w") as lf:
         q = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True)
     with Path("process/calls_running.txt").open("a") as c:
@@ -322,7 +322,7 @@ def review(e: str, step: str, effort: str) -> int:
                                            if a.stat().st_size > 200))
     (p / "PROMPT.md").write_text(((KIT / "prompts" / "review_principle.md").read_text() + (KIT / "prompts" / "lab_review.md").read_text()).replace("@ROOT@", str(Path.cwd().resolve()))
                                  .replace("@EXP@", str(d.resolve())))
-    q, out = codex(p, "review.md", effort, f"lab-review-{e}-v{n}")
+    q, out = codex(p, "review.md", effort, f"lab-review-{e}-v{n}", ("review", e, f"v{n}"))
     log(e, f"review v{n} started on {f.name} (Codex astra {effort})")
     print(f"review {e}/v{n} started: pid {q.pid}; answer in {out}; then `lab.py answer {e} v{n} \"<each point: taken / not, why>\"`")
     return 0
@@ -521,6 +521,7 @@ def ideas(e: str, only: str = "") -> int:
         cmd = ["bash", "-c", f"source scripts/kit.sh; {call}"]
         if os.environ.get("LAB_CHECK_CMD"):                   # tests: never a real model
             cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str((p / "answer.md").resolve())]
+        cmd = wrap(cmd, "ideas", e, f"i{n}/{a}")
         with (p / "call.log").open("w") as lf:
             proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True,
                                     env={**os.environ, "KIT_NO_HOOK": "1"})
@@ -557,6 +558,103 @@ def brief() -> list:
     if last[1]:
         out.append(f"최근 ({time.strftime('%H:%M', time.localtime(last[0]))}): {last[1][:200]}")
     return out
+
+
+def news(line: str = "", drop: str = "") -> None:
+    """An act line into process/check_news.txt at once (after its head line, once, whole or nothing; `drop`: remove lines starting
+    with it): the status hook's watcher gives it to the project's owning session (hooks/status-hook.py). Every writer of the file
+    (this, review merges, the hourly rewrite) holds process/news.lock."""
+    import fcntl
+    f = Path("process/check_news.txt")
+    try:
+        with open("process/news.lock", "a") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            t = f.read_text(errors="replace") if f.is_file() else f"{time.strftime('%Y-%m-%d %H:%M')} news\n"
+            head, _, rest = t.partition("\n")
+            body = [ln for ln in rest.splitlines() if not (drop and ln.startswith(drop))]
+            if line and line not in body:
+                body.insert(0, line)
+            new = head + "\n" + "".join(ln + "\n" for ln in body)
+            if new != t:
+                tmp = f.with_name(f"check_news.txt.tmp{os.getpid()}")
+                tmp.write_text(new)
+                os.replace(tmp, f)
+    except OSError:
+        pass
+
+
+def ended_text(x: dict) -> str:
+    """The ENDED line of a run's end row (the same text from reconcile at once and from the hourly check: told once)."""
+    t = x.get("end") or time.time()
+    return (f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(float(t)))} {x.get('run_id')} {x.get('status')} rc={x.get('rc')}: "
+            f"read its result and take the next step")
+
+
+def recent_ends(hours: float = 3) -> list:
+    """ENDED lines of the runs whose end row is younger than `hours` (end rows are the durable record: a line lost between the row
+    and the news comes back at the next hourly check). A submit-only wrapper's end is no run end."""
+    out = []
+    for f in Path("experiments").glob("E-*/jobs.jsonl"):
+        for x in jsonl(f):
+            if x.get("event") == "end" and x.get("status") != "unknown" and time.time() - float(x.get("end") or 0) < hours * 3600:
+                out.append(ended_text(x))
+    return sorted(out)
+
+
+def ended(kind: str, e: str, k: str) -> None:
+    """A model call of an investigation has ended (its wrapper runs this): one line to the news. A check owed an answer gives the CHECK line
+    the hourly check would give (one identity); an ideas round speaks when its last angle ends."""
+    d = exp(e)
+    at = time.strftime("%m-%d %H:%M")
+    if kind == "check":
+        v = verdict(d / "checks" / k)
+        owed = [c for c, _ in pending(d)]
+        news(f"CHECK {e} {k} {v}: answer it (lab.py answer {e} {k} \"...\" [--learned \"<corrected>\"])" if k in owed and v != "running"
+             else f"ENDED {at} check {e} {k} {v}: report the finding with this verdict and level")
+    elif kind == "review":
+        news(f"ENDED {at} review {e} {k}: read reviews/{k}/review.md, then `lab.py answer {e} {k} \"...\"`")
+    elif kind == "ideas":
+        r, a = k.split("/", 1)
+        (d / "ideas" / r / a / "ended").write_text(now() + "\n")
+        if all((x / "ended").is_file() for x in (d / "ideas" / r).iterdir() if x.is_dir()):
+            got = sum(1 for x in (d / "ideas" / r).glob("*/answer.md") if x.stat().st_size > 200)
+            news(f"ENDED {at} ideas {e} {r} ({got} answers): read ideas/{r}/*/answer.md, then write the plan")
+
+
+def wrap(cmd: list, kind: str, e: str, k: str) -> list:
+    """The call, then its end line (a completion wrapper, not a poller)."""
+    me = shlex.quote(str(Path(__file__).resolve()))
+    return ["bash", "-c", f'"$@"; rc=$?; {shlex.quote(sys.executable)} {me} ended {kind} {e} {shlex.quote(k)} >/dev/null 2>&1; exit $rc',
+            "x", *cmd]
+
+
+def choose(rid: str, pick: str, why: str, test: str, blockers: dict) -> int:
+    """The researcher's one answer to a project review (user 12-21: two sessions of one project chose D1 and D2 for the same review, one
+    of them in a file no reader opens): one row in the root decisions.jsonl; a second choice for the same review is refused."""
+    f = Path("process/review") / rid / "findings.md"
+    if not f.is_file():
+        return die(f"no review {rid} (process/review/{rid}/findings.md)")
+    import fcntl
+    sys.path.insert(0, str(HERE))
+    import review
+    text = f.read_text(errors="replace")
+    ds, ids = set(re.findall(r"^## (D\d+)\b", text, re.M)), set(re.findall(r"^## (B\d+)\b", text, re.M))
+    if not why or not test or not (set(re.findall(r"\bD\d+\b", pick)) <= ds and (re.search(r"\bD\d+\b|^both$", pick) and ds
+                                                                                   or pick.startswith("own:"))):
+        return die(f'lab.py choose {rid} <{" | ".join(sorted(ds)) or "no D id"} | both | "own: ..."> --why "..." --test "<the next decisive '
+                   f'test>" [--blocker B1="..."]')
+    if ids - set(blockers) or set(blockers) - ids:
+        miss = " ".join(f'--blocker {b}="..."' for b in sorted(ids - set(blockers)))
+        return die(f"resolve every blocker and only those ({', '.join(sorted(ids)) or 'none'}): {miss}")
+    with open("process/decisions.lock", "a") as lk:     # read, check and append as one (two sessions at once)
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        had = review.rows_answering().get(rid)
+        if had:
+            return die(f"review {rid} already answered: {json.dumps(had)[:400]}")
+        add(Path("decisions.jsonl"), {"review": f"process/review/{rid}", "time": now(), "chosen": pick, "why": why, "test": test,
+                                      **({"blockers": blockers} if blockers else {})})
+    print(f"review {rid}: {pick} chosen; now tell the user each direction and what you do")
+    return 0
 
 
 def main(a: list) -> int:
@@ -617,6 +715,26 @@ def main(a: list) -> int:
         return close(r[0], " ".join(r[1:]))
     if c == "ideas" and r:
         return ideas(r[0], opt("--angle", "") or "")
+    if c == "news" and r:
+        news(" ".join(r))
+        return 0
+    if c == "ended" and len(r) == 3:                    # a call's wrapper (wrap)
+        ended(*r)
+        return 0
+    if c == "where" and len(r) == 2:                    # a run's wrapper, after its command: the Slurm job it submitted, if any
+        d = exp(r[0])
+        lf = d / "runs" / r[1].rsplit("-r", 1)[-1].join(["r", ""]) / "log.txt"
+        j = re.findall(r"Submitted batch job (\d+)", lf.read_text(errors="replace")) if lf.is_file() else []
+        add(d / "jobs.jsonl", {"run_id": r[1], "event": "where", "where": "slurm" if j else "local", **({"job_id": j[-1]} if j else {})})
+        return 0
+    if c == "choose" and r:
+        bl = {}
+        while "--blocker" in r:
+            k, _, v = (opt("--blocker", "") or "").partition("=")
+            bl[k.strip()] = v.strip()
+        w, ts = opt("--why", ""), opt("--test", "")
+        if len(r) >= 2:
+            return choose(r[0], " ".join(r[1:]), w or "", ts or "", bl)
     if c == "brief":
         print("\n".join(brief()))
         return 0

@@ -1,0 +1,20 @@
+{
+ "tag": "d",
+ "n_math": 0,
+ "n_struct": 120,
+ "deepscaler_rows": 40315,
+ "kept_after_filters": 27377,
+ "dropped": {
+  "overlap": 3748,
+  "exact": 7833,
+  "long": 1,
+  "short": 12,
+  "used": 1344
+ },
+ "n_bench_texts": 22487,
+ "used_rows_excluded": 1344,
+ "item_texts_added": 9457,
+ "math_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "struct_sha256": "bba72a0e71965274856cc29a07ccdcda1e5d16fa40c386deef048b2ea839777f",
+ "src_rows": []
+}

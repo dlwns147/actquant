@@ -753,6 +753,10 @@ def reconcile():
         with open(f, "a") as fh:
             fh.write(json.dumps(line) + "\n")
         wrote.append(f"{exp} {rid} -> {line['status']} rc={line.get('rc')} ({line['from']})")
+        if lab_mode() and line.get("status") != "unknown":    # lab: said at once to the owning session (hooks/status-hook.py)
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import lab
+            lab.news(lab.ended_text(line))
     print("wrote:\n" + ("\n".join(f"- {w}" for w in wrote) or "- none"))
     print(f"still open ({len(still)}):\n" + "\n".join(f"- {s}" for s in still))
     return 0
@@ -1592,6 +1596,10 @@ def main(argv=None) -> int:
         return reconcile()
     if a.lanes:
         return lanes()
+    if lab_mode():                                     # lab (12-21): one delivery path, hooks/status-hook.py, to the owning session
+        print("lab mode: no wait. Run and call ends (ENDED), reviews, checks owed, IDLE and lasting maintenance failures (MAINT) "
+              "come by themselves to this project's owning session (hooks/status-hook.py); go on with the next step or end the turn.")
+        return 0
     cfg = {**CFG, **(json.loads(Path("kit.json").read_text()).get("watch", {}) if Path("kit.json").exists() else {})}
     cfg["gather_s"] = float(os.environ.get("KIT_WATCH_GATHER_S", cfg["gather_s"]))   # tests set 0
     cfg["calm_gather_s"] = float(os.environ.get("KIT_WATCH_GATHER_S", cfg["calm_gather_s"]))

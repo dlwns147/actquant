@@ -1,34 +1,34 @@
-"""E-0185 hook185: per-write residual instrumentation (Exp 0) and equal-energy residual-removal arms (Exp 1) inside the br184q quad engine.
+"""E-0185 hook185 (v2, after review v1): per-write residual instrumentation (Exp 0), matched-energy residual removal with causal and
+ORACLE directions (Exp 1), and recording of the read inputs (q, k, a, beta) for the oracle, inside the br184q quad engine.
 
-Engine facts this module relies on (read from codeq/gdn126s._sts, E-0184): per decode step and (row, head) the kernel
-  1. decodes the stored O (2-bit heads: subtractive quad decode with the phase of the previous encode count, TT - 1),
-  2. forms the effective state S = O + sum_j p_j v_j^T (8 fp8 PW terms) and st = a S + k delta^T, delta = beta (v - a S^T k),
-  3. reads o = st^T q  (FQ form: a S^T q + delta (k.q); the same linear map of S),
-  4. writes O' = a (I - beta k k^T) O + R0 v0^T (the oldest queue item rolls into O) and encodes it: stored O_new = Q(O').
-So the per-write residual is E_t = dec(Q(O'_t)) - O'_t (K x V per head), and its FIRST consumer is step t+1 THROUGH A_{t+1}:
-the output of step t+1 changes by (A_{t+1} E_t)^T q_{t+1} = E_t^T r_{t+1},  r_{t+1} = a_{t+1} (I - beta_{t+1} k_{t+1} k_{t+1}^T) q_{t+1}
-(A symmetric; q, k as the kernel uses them: l2-normalised, q scaled by K^-1/2). The kernel's own O' is read from the scratch X, which the
-kernel writes for every quantised class when CHK = 1 (2-bit) / RC = 0 (other classes; E163_RC0 = 1 in the env).
+Engine facts (codeq/gdn126s._sts, E-0184): per step and (row, head) the kernel decodes the stored O (2-bit: subtractive quad decode, phase
+TT - 1), forms S = O + sum_j p_j v_j^T (8 fp8 PW terms) and st = a S + k delta^T, reads o = st^T q (FQ form a S^T q + delta (k.q): the
+same linear map of S), then writes O' = a (I - beta k k^T) O + R0 v0^T and encodes it. Residual of write t: E_t = dec(Q(O'_t)) - O'_t,
+O'_t read from the kernel scratch X (CHK = 1 on the S-plan launch; other classes write X with RC = 0). First consumer: step t+1 through
+A_{t+1}: delta o_{t+1} = E_t^T r_{t+1}, r = a (I - beta k k^T) q (q, k l2-normalised, q scaled by K^-1/2). A later read at step s sees
+(A_s ... A_{t+1} E_t)^T q_s = E_t^T g_{t,s},  g_{t,s} = A_{t+1} ... A_s q_s  (A symmetric).
 
-Exp 1 removal (additive correction channel, exact superposition of the linear GDN state map): the state of an arm row is
-S_arm = S_codec + D with D kept in fp32 outside the codec:  per step  D <- A_t D  (propagation),  o_t += (A_t D_{t-1})^T q_t  (read),
-and at each write t inside the arm's window  D <- D - dE_t,  dE_t = the removed component of the actual residual E_t of that write:
-  V: dE = U U^T E            U = top-r left singular vectors of the K x Wq matrix of the head's last Wq queries (queries up to t only)
-  O: dE = alpha (I - U U^T) E, alpha = sqrt(e_V / ||(I - U U^T) E||^2)     (orthogonal to the read subspace, equal energy)
-  R: dE = alpha W W^T E,       W = uniform random rank-r subspace (fresh per write), alpha = sqrt(e_V / ||W W^T E||^2)   (equal energy)
-  F: dE = E                  (all of the residual: the window ceiling of this channel; F to the end ~ stopq up to the PW fp8 terms)
-with e_V = ||U U^T E||_F^2 per (row, head, write): every arm removes the same Frobenius energy as V at that write (F excepted).
-The codec itself never sees D (its later residuals are computed on S_codec): the arms remove the residual of each write from the state
-and let it propagate linearly; under dithered encoding later residuals depend on the input only through the fitted scales.
+Removal channel (Exp 1): S_arm = S_codec + D, D fp32 outside the codec: per step D <- A_t D, o_t += (A_t D_{t-1})^T q_t; at window writes
+D <- D - dE_t.  dE_t = an ORTHOGONAL PROJECTION of E_t (so removed energy + remaining energy = ||E_t||^2 exactly) onto a subspace built
+from an ordered K-side basis B (greedy: whole directions b_i b_i^T E in order, the last one restricted to a random subset of V-columns) so
+that ||dE||^2 = target = rho ||E_t||^2, rho = r / K (r = 8 fixed): every arm removes the same energy and leaves the same energy per write.
+Bases (rank r for the read-subspace arms; a basis with too little energy removes what it has and the shortfall is recorded):
+  V  causal: top-r left singular vectors of the head's last 64 queries (queries up to t only)
+  O  causal-orthogonal: random orthonormal basis of the complement of the V subspace (K - r directions)
+  R  random: random orthonormal basis of R^K
+  X  ORACLE: top-r eigenvectors of Omega_t = sum_{s=t+1}^{t+H} g_{t,s} g_{t,s}^T from the RECORDED future reads of the same history
+     (R0 forced record pass; H = 64) - forced rows only (diagnosis)
+  Xw oracle weakly visible: bottom-r eigenvectors of Omega_t (least read)
+  F  all of E (no matching; the ceiling of the channel);  G  no removal (D only from dinit / qdinit: gates)
 """
 import os, math, torch
 
 K = V = 128
-RANKS = (4, 8, 16, 32)          # Exp 0 capture ranks
-NLAG = 32                       # Exp 0 lag-correlation horizon
+RANKS = (4, 8, 16, 32)
+NLAG = 32
+SW = 16; HOR = 64            # Exp 0 oracle: a sampled write every SW steps, tracked over HOR future reads
 SER_KEYS = ['a', 'bk2', 'live', 'has', 'e2', 'r2', 'vis2', 'visq2', 'iso'] + [f'{p}{r}' for r in (4, 8, 16, 32) for p in ('resV', 'resR', 'rcap')] + ['e2w'] + [f'ev{r}' for r in (4, 8, 16, 32)]
-# read-side keys (vis2, resV.., ...) refer to the PREVIOUS write's residual read by this step; write-side keys (e2w, ev<r> = ||U_r U_r^T E_t||^2,
-# U_r from queries up to t) refer to THIS step's write
+# read-side keys (vis2, resV.., ...) refer to the PREVIOUS write's residual read by this step; write-side keys (e2w, ev<r>) to THIS write
 PHI32 = 0x9E3779B9; M32 = 0xFFFFFFFF
 
 
@@ -37,7 +37,7 @@ def l2n(x): return x * (1.0 / torch.sqrt((x * x).sum(-1, keepdim=True) + 1e-6))
 
 
 def read_vec(q, k, a, be):
-    """r = a (q - beta k (k.q)) for value heads: q, k [n, H, K] (already expanded to value heads), a, be [n, H] -> [n, H, K]"""
+    """r = a (q - beta k (k.q)): q, k [..., K], a, be [...]"""
     return a[..., None] * (q - be[..., None] * k * (k * q).sum(-1, keepdim=True))
 
 
@@ -47,55 +47,87 @@ def apply_A(D, k, a, be):
     return a[..., None, None] * (D - be[..., None, None] * k[..., :, None] * t[..., None, :])
 
 
-def read_out(D, q):
-    """o-contribution D^T q: [n, H, V]"""
-    return torch.einsum('nhk,nhkv->nhv', q, D)
+def AMA(M, k, a, be):
+    """A M A for symmetric M [.., K, K], A = a (I - beta k k^T)"""
+    Mk = (M @ k[..., None])[..., 0]; kMk = (k * Mk).sum(-1)
+    bb = be[..., None, None]
+    out = M - bb * (k[..., :, None] * Mk[..., None, :] + Mk[..., :, None] * k[..., None, :]) + (be ** 2 * kMk)[..., None, None] * (k[..., :, None] * k[..., None, :])
+    return (a ** 2)[..., None, None] * out
+
+
+def oracle_reads(qf, kf, af, bf):
+    """the future read vectors g_s = A_1 ... A_s q_s, s = 1..H, as rows of Gm [n, H, K] (vector backward recursion: at s = H..1 put q_s in slot s,
+    then apply A_s to every slot >= s; slots < s are still 0 and stay 0). O(H^2 K) per head instead of O(H K^3) for the A M A recursion."""
+    Hh, n = qf.shape[0], qf.shape[1]; Gm = torch.zeros(n, Hh, K, device=qf.device, dtype=torch.float32)
+    for s in range(Hh - 1, -1, -1):
+        Gm[:, s] = qf[s].float()
+        k = kf[s].float(); Gm = af[s].float()[:, None, None] * (Gm - bf[s].float()[:, None, None] * k[:, None, :] * (Gm * k[:, None, :]).sum(-1, keepdim=True))
+    return Gm
+
+
+def oracle_omega(qf, kf, af, bf):
+    """Omega_t = sum_{s=1..H} g_s g_s^T, g_s = A_1 ... A_s q_s, from future reads ordered s = 1..H: qf, kf [H, n, K], af, bf [H, n] -> [n, K, K]"""
+    Hh = qf.shape[0]; M = torch.zeros(qf.shape[1], K, K, device=qf.device, dtype=torch.float64)
+    for s in range(Hh - 1, -1, -1):
+        q = qf[s].double(); M = AMA(M + q[:, :, None] * q[:, None, :], kf[s].double(), af[s].double(), bf[s].double())
+    return M
+
+
+def read_out(D, q): return torch.einsum('nhk,nhkv->nhv', q, D)
 
 
 def subspace(qbuf, r):
-    """qbuf [n, Hk, Wq, K] (rows = queries) -> U [n, Hk, K, r] orthonormal columns (top-r left singular vectors of the K x Wq matrix)"""
-    Mx = qbuf.transpose(-1, -2).double()
-    U, S, _ = torch.linalg.svd(Mx, full_matrices=False)
+    """qbuf [n, Hk, Wq, K] -> U [n, Hk, K, r] (top-r left singular vectors of the K x Wq matrix, descending)"""
+    U, S, _ = torch.linalg.svd(qbuf.transpose(-1, -2).double(), full_matrices=False)
     return U[..., :r].float()
 
 
-def rand_subspace(n, H, r, gen, dev):
-    G = torch.randn(n, H, K, r, generator=gen, device=dev, dtype=torch.float64)
+def rand_basis(n, H, m, gen, dev, exclude=None):
+    """random orthonormal K x m basis per (row, head); exclude [n, H, K, r]: orthogonal to it"""
+    G = torch.randn(n, H, K, m, generator=gen, device=dev, dtype=torch.float64)
+    if exclude is not None:
+        Ex = exclude.double(); G = G - Ex @ (Ex.transpose(-1, -2) @ G)
     Q, _ = torch.linalg.qr(G)
+    if exclude is not None:
+        Ex = exclude.double(); Q = Q - Ex @ (Ex.transpose(-1, -2) @ Q); Q, _ = torch.linalg.qr(Q)
     return Q.float()
 
 
-def proj(U, E):
-    """U U^T E: U [n, H, K, r], E [n, H, K, V]"""
-    return U @ (U.transpose(-1, -2) @ E)
+def matched_removal(E, B, target, perm):
+    """orthogonal projection of E [n, H, K, V] onto span{b_1 c_1^T, ..., b_{k-1} c_{k-1}^T, b_k (c_k restricted to a column prefix of perm)}
+    with ||dE||^2 ~= target [n, H] (greedy over the ordered basis B [n, H, K, m]; perm [V] random column order).
+    Returns dE, attained energy [n, H]. If the basis has less energy than target, all of it is removed (shortfall)."""
+    c = B.transpose(-1, -2) @ E                                   # [n, H, m, V]
+    ce = (c * c).sum(-1); cum = torch.cumsum(ce, -1)             # [n, H, m]
+    full = (cum <= target[..., None])                             # whole directions inside the target
+    kk = full.sum(-1).clamp(max=B.shape[-1] - 1)                  # index of the partial direction
+    prev = torch.where(kk > 0, cum.gather(-1, (kk - 1).clamp_min(0)[..., None])[..., 0], torch.zeros_like(target))
+    need = (target - prev).clamp_min(0)
+    cp = c.gather(2, kk[..., None, None].expand(*kk.shape, 1, c.shape[-1]))[..., 0, :]     # [n, H, V]
+    cpp = cp[..., perm]; ccum = torch.cumsum(cpp * cpp, -1)
+    ncol = (ccum < need[..., None]).sum(-1)                       # columns strictly below need, +1 reaches it
+    lo = torch.where(ncol > 0, ccum.gather(-1, (ncol - 1).clamp_min(0)[..., None])[..., 0], torch.zeros_like(need))
+    hi = ccum.gather(-1, ncol.clamp(max=V - 1)[..., None])[..., 0]
+    take = torch.where((hi - need).abs() < (need - lo).abs(), ncol + 1, ncol)
+    colmask_p = torch.arange(V, device=E.device)[None, None, :] < take[..., None]
+    colmask = torch.zeros_like(colmask_p); colmask[..., perm] = colmask_p
+    w = full.float()[..., None].expand_as(c).clone()
+    idx = torch.arange(B.shape[-1], device=E.device)[None, None, :]
+    part = (idx == kk[..., None]) & ~(full.gather(-1, kk[..., None]))   # partial direction only if it is not a full one
+    w = torch.where(part[..., None], colmask[..., None, :].float().expand_as(c), w)
+    cw = c * w
+    dE = B @ cw
+    return dE, (cw * cw).sum((-2, -1))
 
 
-def removal(E, U, kind, W=None):
-    """removed component dE of the residual E [n, H, K, V] for arm kind in V / O / R / F; U [n, H, K, r] (value-head expanded).
-    returns dE and per-(row, head) stats: eV (target energy), rem (||dE||^2), e2 (||E||^2), d2 (||E - dE||^2 - ||E||^2), alpha"""
-    e2 = (E * E).sum((-2, -1))
-    if kind == 'F':
-        dE = E; eV = e2; al = torch.ones_like(e2)
-    else:
-        PV = proj(U, E); eV = (PV * PV).sum((-2, -1))
-        if kind == 'V':
-            dE = PV; al = torch.ones_like(e2)
-        else:
-            B = (E - PV) if kind == 'O' else proj(W, E)
-            b2 = (B * B).sum((-2, -1))
-            al = torch.where(b2 > 0, torch.sqrt(eV / b2.clamp_min(1e-30)), torch.zeros_like(b2))
-            dE = al[..., None, None] * B
-    rem = (dE * dE).sum((-2, -1)); R = E - dE
-    return dE, dict(eV=eV, rem=rem, e2=e2, d2=(R * R).sum((-2, -1)) - e2, alpha=al)
+def removal_F(E): return E, (E * E).sum((-2, -1))
 
 
 def quad_dither(t, psi):
-    """E-0170 quad phase d in [-1/2, 1/2) for per-row encode counts t [n] (int64) and psi [K, V] (int64): [n, K, V]
-    (same integer arithmetic as dithlib170.dither_quad with a python int t: (t*t*PHI mod 2^32) + (t*psi mod 2^32), mod 2^32)"""
+    """E-0170 quad phase for per-row counts t [n] (int64), psi [K, V] -> [n, K, V] (dithlib170.dither_quad arithmetic)"""
     t = t.long()[:, None, None]
     P = (((t * t) & M32) * PHI32 & M32) + ((t * psi[None]) & M32)
-    P = P & M32
-    return (P >> 8).float() * (2.0 ** -24) - 0.5
+    return ((P & M32) >> 8).float() * (2.0 ** -24) - 0.5
 
 
 # ------------------------------------------------------------------ engine glue
@@ -110,8 +142,7 @@ def psi_of(j, h, dev):
 
 
 def dec_O(L, d, ia, te, j, quad=True):
-    """stored O of every head of rows ia decoded as the NEXT kernel step decodes it: [n, H, K, V] fp32.
-    2-bit heads: s clamp(z - 2 d(te), -3, 3) with te = this step's encode count per row (= the next step's TT - 1); other widths plain."""
+    """stored O of every head of rows ia as the NEXT step decodes it: [n, H, K, V] fp32 (2-bit: phase te = this step's encode count)."""
     import packed98 as P
     n = ia.numel(); out = torch.empty(n, L.H, K, V, device=ia.device)
     for h, (b, co, ao, nb, na) in enumerate(L.heads):
@@ -122,165 +153,251 @@ def dec_O(L, d, ia, te, j, quad=True):
             nr = K * V // 32
             rr = d['aux'][ia, ao:ao + nr].float().reshape(n, K, -1).repeat_interleave(32, -1); cc = d['aux'][ia, ao + nr:ao + na].float()[:, None, :]
             z = code * 2 - 3; s = rr * cc
-            if quad: out[:, h] = s * (z - 2 * quad_dither(te, psi_of(j, h, ia.device))).clamp(-3, 3)
-            else: out[:, h] = s * z
+            out[:, h] = s * (z - 2 * quad_dither(te, psi_of(j, h, ia.device))).clamp(-3, 3) if quad else s * z
         else:
             z = code - (2 ** (b - 1) - 1)
-            rr = d['aux'][ia, ao:ao + K].float()[:, :, None]; cc = d['aux'][ia, ao + K:ao + na].float()[:, None, :]
-            out[:, h] = (rr * cc) * z
+            out[:, h] = (d['aux'][ia, ao:ao + K].float()[:, :, None] * d['aux'][ia, ao + K:ao + na].float()[:, None, :]) * z
     return out
 
 
+def gauss_D(seed, j, H, f32_layer):
+    """N(0,1) * rms of the row-layer state [H, K, V] (CPU generator (seed, j))"""
+    g = torch.Generator().manual_seed(int(seed) * 100 + j)
+    return torch.randn(H, K, V, generator=g) * float(f32_layer.float().pow(2).mean().sqrt().cpu())
+
+
+def gauss_v(seed, j, H, v_layer):
+    """N(0,1) * rms of the newest PW value vectors [H, V] (CPU generator)"""
+    g = torch.Generator().manual_seed(int(seed) * 100 + 50 + j)
+    return torch.randn(H, V, generator=g) * float(v_layer.float().pow(2).mean().sqrt().cpu())
+
+
 class Hook:
-    """rows: slot -> cfg. Arm cfg: dict(kind in V/O/R/F, layers, t0, nw, rank, wq). Probe rows (Exp 0): every layer."""
+    def __init__(s, NL, H, Hk, dev, seed=185, rank=8):
+        s.NL, s.H, s.Hk, s.REP, s.dev, s.seed, s.rank = NL, H, Hk, H // Hk, dev, seed, rank
+        s.arms = {}; s.probe = []; s.record = {}; s.n = {}; s.live = set(); s.step_no = 0
+        s.L = {}; s.P = {}; s.astats = {}; s.wq = 64; s._L = {}
+        s.G = None; s.Gsc = None; s.Gn0 = 0; s.fut = {}; s.recs = {}; s.orec = {}
 
-    def __init__(s, NL, H, Hk, dev, seed=185):
-        s.NL, s.H, s.Hk, s.REP, s.dev, s.seed = NL, H, Hk, H // Hk, dev, seed
-        s.arms = {}; s.probe = []; s.dinit = {}; s.n = {}; s.live = set(); s.step_no = 0
-        s.L = {}       # layer -> dict(rows=tensor, idx={slot: i}, D, qbuf, qn, cfg list)
-        s.P = {}       # probe state per layer
-        s.astats = {}  # slot -> accumulated arm stats
-        s.pstats = {}  # probe outputs
-        s.wq = 64
-
-    # ---- registration (after admission, before the first step)
     def add_arm(s, slot, cfg):
-        s.arms[slot] = dict(cfg); s.astats[slot] = dict(writes=0, eV=0.0, rem=0.0, e2=0.0, d2=0.0, alpha_gt1=0, heads=0, dnorm_end=None)
+        s.arms[slot] = dict(cfg); s.astats[slot] = dict(writes=0, target=0.0, rem=0.0, e2=0.0, avail=0.0, shortfall_heads=0, heads=0)
 
     def add_probe(s, slot): s.probe.append(slot)
+
+    def add_record(s, slot, n0): s.record[slot] = int(n0); s.recs[slot] = []
 
     def finalize(s, MF):
         for j in range(s.NL):
             rows = sorted(r for r, c in s.arms.items() if j in c['layers'])
             if rows:
-                wq = max(s.arms[r].get('wq', 64) for r in rows)
                 s.L[j] = dict(rows=torch.tensor(rows, device=s.dev), idx={r: i for i, r in enumerate(rows)}, D=torch.zeros(len(rows), s.H, K, V, device=s.dev),
-                              qbuf=torch.zeros(len(rows), s.Hk, wq, K, device=s.dev), qn=torch.zeros(len(rows), dtype=torch.long), wq=wq, on=torch.zeros(len(rows), dtype=torch.bool))
+                              qbuf=torch.zeros(len(rows), s.Hk, s.wq, K, device=s.dev), on=torch.zeros(len(rows), dtype=torch.bool))
             if s.probe:
-                n = len(s.probe); assert s.wq >= max(RANKS), 'probe query window must hold the largest capture rank'
+                n = len(s.probe); assert s.wq >= max(RANKS)
                 s.P[j] = dict(rows=torch.tensor(s.probe, device=s.dev), E=torch.zeros(n, s.H, K, V, device=s.dev), U=torch.zeros(n, s.Hk, K, max(RANKS), device=s.dev),
                               has=torch.zeros(n, dtype=torch.bool, device=s.dev), qbuf=torch.zeros(n, s.Hk, s.wq, K, device=s.dev), qn=torch.zeros(n, dtype=torch.long),
+                              rbuf=torch.zeros(n, s.H, s.wq, K, device=s.dev), abuf=torch.zeros(n, s.H, s.wq, device=s.dev),
                               xr=torch.zeros(n, s.H, NLAG, V, device=s.dev), xn=torch.zeros(n, dtype=torch.long),
                               lag=torch.zeros(n, s.H, NLAG + 1, dtype=torch.float64, device=s.dev), lagc=torch.zeros(n, s.H, NLAG + 1, dtype=torch.float64, device=s.dev),
-                              lagn=torch.zeros(n, s.H, NLAG + 1, dtype=torch.float64, device=s.dev))
-        s.ser = {j: [] for j in s.P}      # per-step probe series (stride 1, fp16 on CPU at the end)
-        s.active = bool(s.L) or bool(s.P)
+                              lagn=torch.zeros(n, s.H, NLAG + 1, dtype=torch.float64, device=s.dev), slots=[],
+                              om=torch.zeros(s.H, K, dtype=torch.float64, device=s.dev), omn=torch.zeros((), dtype=torch.float64, device=s.dev))
+                s.orec[j] = []
+        s.ser = {j: [] for j in s.P}
+        for r, c in s.arms.items():
+            if c['kind'] in ('X', 'Xw') and c['fut'] not in s.fut:
+                import numpy as np
+                z = np.load(c['fut']); s.fut[c['fut']] = dict(n0=int(z['n0']), q=torch.tensor(z['q']).to(s.dev), k=torch.tensor(z['k']).to(s.dev),
+                                                              a=torch.tensor(z['a']).to(s.dev), b=torch.tensor(z['b']).to(s.dev))   # [T, NL, Hk|H, (K)]
+        s.active = bool(s.L) or bool(s.P) or bool(s.record)
 
-    def init_D(s, slot, seed, eps, layers, f32):
-        """G0 gate: D := eps * rms(f32 state of the row, per layer) * N(0,1) (CPU generator: the same tensor as the 'perturb' action)."""
-        for j in layers:
-            Lj = s.L[j]; i = Lj['idx'][slot]
-            Lj['D'][i] = gauss_D(seed, j, s.H, f32[j]).to(s.dev) * eps
-            Lj['on'][i] = True
+    def load_sens(s, path_by_slot, n0):
+        """Exp 0: G [S, steps, NL, H, V] per probe row (sens185.py, fp16), stacked [n_probe, S, steps, NL, H, V] on the GPU"""
+        import numpy as np
+        def ld(fn):
+            z = np.load(fn)
+            if 'G' in z.files: return torch.tensor(z['G']).half(), torch.ones(z['G'].shape[2])
+            return torch.tensor(z['G16']), torch.tensor(z['sc']).float()             # sens185 storage: G = G16 * sc[layer] (fp16 range kept)
+        gs = [ld(path_by_slot[r]) for r in s.probe]
+        T = min(g.shape[1] for g, _ in gs); s.G = torch.stack([g[:, :T] for g, _ in gs]).to(s.dev); s.Gsc = torch.stack([c for _, c in gs]).to(s.dev); s.Gn0 = n0
 
-    # ---- per GDN layer call (eager), wraps the engine's step for layer j
+    def init_D(s, slot, D_by_layer):
+        for j, Dj in D_by_layer.items():
+            Lj = s.L[j]; i = Lj['idx'][slot]; Lj['D'][i] = Dj.to(s.dev); Lj['on'][i] = True
+
+    # ---- per GDN layer call
     def layer(s, j, qc, kc, gc, bc, o, d, SS, l2, m, run_kernel, te_all):
         Lj = s.L.get(j); Pj = s.P.get(j)
-        if Lj is None and Pj is None: return run_kernel()
-        Hh, Hk, REP = s.H, s.Hk, s.REP
+        if Lj is None and Pj is None and not s.record: return run_kernel()
+        Hh, Hk = s.H, s.Hk
+        assert qc.numel() == m * Hk * K, 'E185_HK mismatch'
         q = qc.view(m, Hk, K).float(); k = kc.view(m, Hk, K).float()
         if l2: q = l2n(q); k = l2n(k)
         q = q * (K ** -0.5)
         a = gc.view(m, Hh).float().exp(); be = bc.view(m, Hh).float()
         run_kernel()
         s.mode_c = d['mode'].tolist()
-        X = SS[:m].reshape(m, Hh, K, V)
-        ov = o.view(m, Hh, V)
+        X = SS[:m].reshape(m, Hh, K, V); ov = o.view(m, Hh, V)
+        for r, n0 in s.record.items():
+            if r in s.live and s.n[r] >= n0: s.recs[r].append((s.n[r], j, q[r].half().cpu(), k[r].half().cpu(), a[r].cpu(), be[r].cpu()))
         if Lj is not None: s._arms_layer(j, Lj, q, k, a, be, ov, X, d, te_all)
         if Pj is not None: s._probe_layer(j, Pj, q, k, a, be, X, d, te_all)
+
+    def _oracle(s, slots, j, n_now):
+        """recorded future reads of each row's history for the write at n_now: Gm [n, H, HOR, K] (Omega = Gm^T Gm) and the full eigenbasis
+        U [n, H, K, K] of Omega, descending (columns beyond HOR span its null space)"""
+        Q, Kx, Aa, Bb = [], [], [], []
+        for r in slots:
+            F = s.fut[s.arms[r]['fut']]; i0 = n_now[r] + 1 - F['n0']
+            q = F['q'][i0:i0 + HOR, j].float(); kk = F['k'][i0:i0 + HOR, j].float()
+            assert i0 >= 0 and q.shape[0] == HOR, ('future record does not cover the reads', r, n_now[r], F['n0'], F['q'].shape)
+            Q.append(q.repeat_interleave(s.REP, 1)); Kx.append(kk.repeat_interleave(s.REP, 1)); Aa.append(F['a'][i0:i0 + HOR, j].float()); Bb.append(F['b'][i0:i0 + HOR, j].float())
+        Gm = oracle_reads(torch.cat(Q, 1), torch.cat(Kx, 1), torch.cat(Aa, 1), torch.cat(Bb, 1))      # [len(slots) * H, HOR, K]
+        U, sv, _ = torch.linalg.svd(Gm.transpose(-1, -2), full_matrices=True)
+        return Gm.reshape(len(slots), s.H, HOR, K), U.float().reshape(len(slots), s.H, K, K)
+
+    def _omega(s, slots, j, n_now, low=False):
+        """oracle basis: top-r eigenvectors of Omega (X), or the last r (Xw: unread within the horizon)"""
+        _, U = s._oracle(slots, j, n_now)
+        return U[..., -s.rank:] if low else U[..., :s.rank]
 
     def _arms_layer(s, j, Lj, q, k, a, be, ov, X, d, te_all):
         rows = Lj['rows']; slots = rows.tolist(); REP = s.REP
         live = torch.tensor([r in s.live for r in slots], device=s.dev)
         if not bool(live.any()): return
-        # query ring (queries up to and including this step): only rows that will need U
-        i_live = live.nonzero()[:, 0]
-        rec = [i for i in i_live.tolist() if s.arms[slots[i]]['kind'] != 'F' and s.arms[slots[i]]['t0'] - Lj['wq'] <= s.n[slots[i]] < s.arms[slots[i]]['t0'] + s.arms[slots[i]]['nw']]
+        i_live = live.nonzero()[:, 0].tolist()
+        inw = lambda i: s.arms[slots[i]]['t0'] <= s.n[slots[i]] < s.arms[slots[i]]['t0'] + s.arms[slots[i]]['nw']
+        rec = [i for i in i_live if (s.arms[slots[i]]['kind'] in ('V', 'O') or s.arms[slots[i]].get('common')) and s.arms[slots[i]]['t0'] - s.wq <= s.n[slots[i]] < s.arms[slots[i]]['t0'] + s.arms[slots[i]]['nw']]
         if rec:
             ri = torch.tensor(rec, device=s.dev)
-            Lj['qbuf'][ri] = torch.cat([Lj['qbuf'][ri][:, :, 1:], q[rows[ri]][:, :, None]], 2); Lj['qn'][ri.cpu()] += 1
-        # propagation + read of the correction (rows whose D is on)
+            Lj['qbuf'][ri] = torch.cat([Lj['qbuf'][ri][:, :, 1:], q[rows[ri]][:, :, None]], 2)
         on = (Lj['on'].to(s.dev) & live).nonzero()[:, 0]
         if on.numel():
             ro = rows[on]
-            kx = k[ro].repeat_interleave(REP, 1); qx = q[ro].repeat_interleave(REP, 1)
-            AD = apply_A(Lj['D'][on], kx, a[ro], be[ro])
-            corr = read_out(AD, qx)
-            ov[ro] = (ov[ro].float() + corr).to(ov.dtype)
+            AD = apply_A(Lj['D'][on], k[ro].repeat_interleave(REP, 1), a[ro], be[ro])
+            ov[ro] = (ov[ro].float() + read_out(AD, q[ro].repeat_interleave(REP, 1))).to(ov.dtype)
             Lj['D'][on] = AD
-        # removals at writes inside the window (mode-1 rows)
-        win = [i for i in i_live.tolist() if s.arms[slots[i]]['t0'] <= s.n[slots[i]] < s.arms[slots[i]]['t0'] + s.arms[slots[i]]['nw']
-               and s.mode_c[slots[i]] == 1]
+        win = [i for i in i_live if inw(i) and s.mode_c[slots[i]] == 1 and s.arms[slots[i]]['kind'] != 'G']
         if not win: return
-        wi = torch.tensor(win, device=s.dev); ia = rows[wi]
-        E = dec_O(s._L[j], d, ia, te_all[ia], j) - X[ia]
+        wi = torch.tensor(win, device=s.dev); E = dec_O(s._L[j], d, rows[wi], te_all[rows[wi]], j) - X[rows[wi]]
         byk = {}
-        for i in win:
-            c = s.arms[slots[i]]; byk.setdefault((c['kind'], c.get('rank', 8), c.get('wq', 64)), []).append(i)
-        for (kind, rk, wq), ii in byk.items():
-            sel = torch.tensor([win.index(i) for i in ii], device=s.dev); it = torch.tensor(ii, device=s.dev)
-            Ek = E[sel]; U = W = None
-            if kind != 'F':
-                U = subspace(Lj['qbuf'][it][:, :, -wq:], rk).repeat_interleave(REP, 1)
-                if kind == 'R':
-                    g = torch.Generator(device=s.dev); g.manual_seed((s.seed * 1000003 + j * 7919 + s.step_no) & 0x7FFFFFFF)
-                    W = rand_subspace(len(ii), s.H, rk, g, s.dev)
-            dE, st = removal(Ek, U, kind, W)
+        for x, i in enumerate(win): byk.setdefault(s.arms[slots[i]]['kind'], []).append((x, i))
+        g = torch.Generator(device=s.dev); g.manual_seed((s.seed * 1000003 + j * 7919 + s.step_no) & 0x7FFFFFFF)
+        perm = torch.randperm(V, generator=g, device=s.dev)
+        for kind, xs in byk.items():
+            sel = torch.tensor([x for x, _ in xs], device=s.dev); it = torch.tensor([i for _, i in xs], device=s.dev); Ek = E[sel]; nk = len(xs)
+            sl_ = [slots[i] for _, i in xs]; cfg0 = s.arms[sl_[0]]
+            common = bool(cfg0.get('common')); hasfut = bool(cfg0.get('fut'))
+            assert all(bool(s.arms[r].get('common')) == common and bool(s.arms[r].get('fut')) == hasfut for r in sl_), 'mixed common / fut rows in one kind'
+            e2 = (Ek * Ek).sum((-2, -1)); target = e2 * (s.rank / K)
+            Gm = None
+            if hasfut or (common and kind != 'F'): Gm, Uo = s._oracle(sl_, j, s.n)
+            B = {}
+            def basis(kd):
+                if kd in B: return B[kd]
+                if kd in ('V', 'O') and 'U' not in B: B['U'] = subspace(Lj['qbuf'][it], s.rank).repeat_interleave(REP, 1)
+                if kd == 'V': B[kd] = B['U']
+                elif kd == 'O': B[kd] = rand_basis(nk, s.H, K - s.rank, g, s.dev, exclude=B['U'])
+                elif kd == 'R': B[kd] = rand_basis(nk, s.H, K, g, s.dev)
+                elif kd == 'X': B[kd] = Uo[..., :s.rank]
+                elif kd == 'Xw': B[kd] = Uo[..., -s.rank:]
+                else: raise ValueError(kd)
+                return B[kd]
+            if kind == 'F': dE, att = removal_F(Ek); target = e2; avail = e2
+            else:
+                if common:      # common attainable target: the energy every compared basis can remove from THIS residual (review v2)
+                    for kd in ('X', 'Xw', 'V', 'O', 'R'):
+                        cB = basis(kd).transpose(-1, -2) @ Ek; target = torch.minimum(target, (cB * cB).sum((-2, -1)))
+                Bs = basis(kind)
+                dE, att = matched_removal(Ek, Bs, target, perm)
+                cB = Bs.transpose(-1, -2) @ Ek; avail = torch.minimum((cB * cB).sum((-2, -1)), target)   # attainable energy in the basis
+            if Gm is not None:      # manipulation check: future-read energy of the residual and of the removed part (recorded reads, HOR)
+                rr_ = torch.einsum('nhsk,nhkv->nhsv', Gm, dE).pow(2).sum((-2, -1))
+                re_ = torch.einsum('nhsk,nhkv->nhsv', Gm, Ek).pow(2).sum((-2, -1))
             Lj['D'][it] -= dE; Lj['on'][it.cpu()] = True
-            for x, i in enumerate(ii):
-                A = s.astats[slots[i]]; A['writes'] += 1; A['heads'] += s.H
-                for nm in ('eV', 'rem', 'e2', 'd2'): A[nm] += float(st[nm][x].sum())
-                A['alpha_gt1'] += int((st['alpha'][x] > 1).sum())
+            for z, (_, i) in enumerate(xs):
+                A_ = s.astats[slots[i]]; A_['writes'] += 1; A_['heads'] += s.H
+                A_['target'] += float(target[z].sum()); A_['rem'] += float(att[z].sum()); A_['e2'] += float(e2[z].sum()); A_['avail'] += float(avail[z].sum())
+                A_['shortfall_heads'] += int((att[z] < 0.98 * target[z]).sum())
+                A_['target_rho'] = s.rank / K
+                if Gm is not None: A_['read_rem'] = A_.get('read_rem', 0.0) + float(rr_[z].sum()); A_['read_e'] = A_.get('read_e', 0.0) + float(re_[z].sum())
 
     def _probe_layer(s, j, Pj, q, k, a, be, X, d, te_all):
-        rows = Pj['rows']; slots = rows.tolist(); REP = s.REP
+        rows = Pj['rows']; slots = rows.tolist(); REP = s.REP; n = len(slots)
         live = torch.tensor([r in s.live and s.mode_c[r] == 1 for r in slots], device=s.dev)
         if not bool(live.any()): return
         qx = q[rows].repeat_interleave(REP, 1); kx = k[rows].repeat_interleave(REP, 1); ar = a[rows]; br = be[rows]
-        r = read_vec(qx, kx, ar, br)                                   # read vector of THIS step (first consumer of the previous write's residual)
+        r = read_vec(qx, kx, ar, br)
+        Pj['om'] += torch.where(live[:, None, None], r.double() ** 2, torch.zeros_like(r.double())).sum(0); Pj['omn'] += live.double().sum()     # STEPQuant omega = E[g_i^2]
         rec = {}
         h_ok = Pj['has'] & live
         if bool(h_ok.any()):
             E = Pj['E']; r2 = (r * r).sum(-1)
-            x = torch.einsum('nhk,nhkv->nhv', r, E)                    # read-visible part of the previous residual, E_{t}^T r_{t+1}
-            xq = torch.einsum('nhk,nhkv->nhv', qx, E)                  # the same with q_{t+1} directly (the wrong first consumer)
-            e2 = (E * E).sum((-2, -1))
+            x = torch.einsum('nhk,nhkv->nhv', r, E); xq = torch.einsum('nhk,nhkv->nhv', qx, E); e2 = (E * E).sum((-2, -1))
             rec.update(e2=e2, r2=r2, vis2=(x * x).sum(-1), visq2=(xq * xq).sum(-1), iso=e2 * r2 / K)
             Ux = Pj['U'].repeat_interleave(REP, 1)
             g = torch.Generator(device=s.dev); g.manual_seed((s.seed * 7 + j * 104729 + s.step_no) & 0x7FFFFFFF)
-            Wr = rand_subspace(len(slots), s.H, max(RANKS), g, s.dev)
+            Wr = rand_basis(n, s.H, max(RANKS), g, s.dev)
             for rk in RANKS:
                 Ur = Ux[..., :rk]; rres = r - (Ur @ (Ur.transpose(-1, -2) @ r[..., None]))[..., 0]
                 xr_ = torch.einsum('nhk,nhkv->nhv', rres, E); rec[f'resV{rk}'] = (xr_ * xr_).sum(-1)
                 rec[f'rcap{rk}'] = ((Ur.transpose(-1, -2) @ r[..., None])[..., 0] ** 2).sum(-1) / r2.clamp_min(1e-30)
                 Wk = Wr[..., :rk]; wres = r - (Wk @ (Wk.transpose(-1, -2) @ r[..., None]))[..., 0]
                 xw = torch.einsum('nhk,nhkv->nhv', wres, E); rec[f'resR{rk}'] = (xw * xw).sum(-1)
-            # signed lag correlation of read-visible parts: <x_t, x_{t-l}>, l = 0..NLAG
             xr = Pj['xr']; nx = Pj['xn']
-            okm = h_ok
             for l in range(0, NLAG + 1):
                 prev = x if l == 0 else xr[:, :, NLAG - l]
-                valid = okm & (nx.to(s.dev) >= l)
+                valid = h_ok & (nx.to(s.dev) >= l)
                 dot = (x * prev).sum(-1).double(); nrm = torch.sqrt((x * x).sum(-1) * (prev * prev).sum(-1)).double().clamp_min(1e-30)
                 Pj['lag'][:, :, l] += torch.where(valid[:, None], dot, torch.zeros_like(dot))
                 Pj['lagc'][:, :, l] += torch.where(valid[:, None], dot / nrm, torch.zeros_like(dot))
                 Pj['lagn'][:, :, l] += valid[:, None].double().expand_as(dot)
-            Pj['xr'] = torch.where(okm[:, None, None, None], torch.cat([xr[:, :, 1:], x[:, :, None]], 2), xr)
-            Pj['xn'] = Pj['xn'] + okm.long().cpu()
+            Pj['xr'] = torch.where(h_ok[:, None, None, None], torch.cat([xr[:, :, 1:], x[:, :, None]], 2), xr)
+            Pj['xn'] = Pj['xn'] + h_ok.long().cpu()
         rec.update(a=ar, bk2=br * (kx * kx).sum(-1), live=live[:, None].expand(-1, s.H).float(), has=h_ok[:, None].expand(-1, s.H).float())
-        # this step's write: residual + the causal read subspace (queries up to t)
+        # oracle slots: propagate each tracked residual one more step and accumulate its read (and the Fisher-weighted read)
+        keep = []
+        for sl in Pj['slots']:
+            sl['P'] = apply_A(sl['P'], kx, ar, br); c = read_out(sl['P'], qx)                     # [n, H, V]
+            m_ = sl['live'] & live
+            sl['oracle'] += torch.where(m_[:, None], (c * c).sum(-1), torch.zeros_like(sl['oracle']))
+            if s.G is not None:
+                nraw = torch.tensor([s.n[rr] - s.Gn0 for rr in slots], device=s.dev); gv = (nraw >= 0) & (nraw < s.G.shape[2])
+                nn_ = nraw.clamp(0, s.G.shape[2] - 1)
+                Gs = s.G[torch.arange(n, device=s.dev), :, nn_, j].float()                         # [n, S, H, V]
+                if s.Gsc is not None: Gs = Gs * s.Gsc[:, j, None, None, None]
+                w = ((Gs * c[:, None]).sum(-1) ** 2).mean(1)
+                sl['oraclew'] += torch.where((m_ & gv)[:, None], w, torch.zeros_like(w)); sl['wcov'] += (m_ & gv).long()   # wcov: reads with G coverage
+            sl['live'] = m_; sl['steps'] += 1
+            if sl['steps'] >= HOR:
+                s.orec[j].append({kk: (v.cpu() if torch.is_tensor(v) else v) for kk, v in sl.items() if kk != 'P'})
+            else: keep.append(sl)
+        Pj['slots'] = keep
+        # this step's write
         Pj['qbuf'] = torch.where(live[:, None, None, None], torch.cat([Pj['qbuf'][:, :, 1:], q[rows][:, :, None]], 2), Pj['qbuf'])
+        Pj['rbuf'] = torch.where(live[:, None, None, None], torch.cat([Pj['rbuf'][:, :, 1:], r[:, :, None]], 2), Pj['rbuf'])
+        Pj['abuf'] = torch.where(live[:, None, None], torch.cat([Pj['abuf'][:, :, 1:], ar[:, :, None]], 2), Pj['abuf'])
         Pj['qn'] += live.long().cpu()
         E = dec_O(s._L[j], d, rows, te_all[rows], j) - X[rows]
         Pj['E'] = torch.where(live[:, None, None, None], E, Pj['E'])
         full = (Pj['qn'] >= s.wq).to(s.dev)
         Pj['U'] = torch.where((live & full)[:, None, None, None], subspace(Pj['qbuf'], max(RANKS)), Pj['U'])
         Pj['has'] = live & full
-        Ux = Pj['U'].repeat_interleave(REP, 1); UE = Ux.transpose(-1, -2) @ E          # [n, H, 32, V]
-        rec['e2w'] = torch.where((live & full)[:, None], (E * E).sum((-2, -1)), torch.full_like(rec['a'], float('nan')))
-        for rk in RANKS: rec[f'ev{rk}'] = torch.where((live & full)[:, None], (UE[:, :, :rk] ** 2).sum((-2, -1)), torch.full_like(rec['a'], float('nan')))
-        z = torch.full((len(slots), s.H), float('nan'), device=s.dev)
-        s.ser[j].append(torch.stack([rec.get(kk, z).float() for kk in SER_KEYS]).bfloat16())      # bf16: fp32 range (8-bit residual energies underflow fp16)
+        Ux = Pj['U'].repeat_interleave(REP, 1); UE = Ux.transpose(-1, -2) @ E
+        nanv = torch.full_like(rec['a'], float('nan'))
+        rec['e2w'] = torch.where((live & full)[:, None], (E * E).sum((-2, -1)), nanv)
+        for rk in RANKS: rec[f'ev{rk}'] = torch.where((live & full)[:, None], (UE[:, :, :rk] ** 2).sum((-2, -1)), nanv)
+        s.ser[j].append(torch.stack([rec.get(kk, nanv).float() for kk in SER_KEYS]).bfloat16())
+        # new oracle slot every SW writes (rows with a full query ring): predictors known at write time + the residual to propagate
+        nrow = s.n[slots[live.nonzero()[0, 0].item()]]
+        if bool((live & full).any()) and nrow % SW == 0:
+            mm = live & full
+            abar = Pj['abuf'].mean(-1)                                                              # [n, H]
+            heff = sum(abar ** (2 * i) for i in range(HOR))
+            caus = torch.einsum('nhwk,nhkv->nhwv', Pj['rbuf'], E).pow(2).sum((-2, -1)) * heff / s.wq   # causal full-rank estimate of the oracle
+            s_ = dict(n=nrow, j=j, live=mm.clone(), P=E.clone(), e2=(E * E).sum((-2, -1)), erow=(E * E).sum(-1).half(),
+                      ev={rk: (UE[:, :, :rk] ** 2).sum((-2, -1)) for rk in RANKS}, causal=caus, oracle=torch.zeros(n, s.H, device=s.dev),
+                      oraclew=torch.zeros(n, s.H, device=s.dev), wcov=torch.zeros(n, dtype=torch.long, device=s.dev), steps=0, rows=list(slots))
+            Pj['slots'].append(s_)
 
     def results(s):
         out = dict(arms={str(r): s.astats[r] for r in s.astats})
@@ -289,34 +406,42 @@ class Hook:
         return out
 
     def probe_arrays(s):
-        """{L<j>_ser: [steps, n_keys, n_probe, H] fp32 (bf16 precision) (key order SER_KEYS), L<j>_lag*: [n_probe, H, NLAG + 1]}"""
         out = dict(ser_keys=SER_KEYS)
         for j, ser in s.ser.items():
             if ser: out[f'L{j}_ser'] = torch.stack(ser).float().cpu().numpy()
             Pj = s.P[j]
             for nm in ('lag', 'lagc', 'lagn'): out[f'L{j}_{nm}'] = Pj[nm].cpu().numpy()
+            out[f'L{j}_omega'] = (Pj['om'] / Pj['omn'].clamp_min(1)).float().cpu().numpy()
+            sl = s.orec[j]
+            if sl:
+                out[f'L{j}_or_n'] = torch.tensor([x['n'] for x in sl]).numpy()
+                for nm in ('live', 'e2', 'causal', 'oracle', 'oraclew', 'wcov'): out[f'L{j}_or_{nm}'] = torch.stack([x[nm].float() for x in sl]).numpy()
+                out[f'L{j}_or_erow'] = torch.stack([x['erow'] for x in sl]).float().numpy()
+                for rk in RANKS: out[f'L{j}_or_ev{rk}'] = torch.stack([x['ev'][rk].float().cpu() for x in sl]).numpy()
         out['probe_slots'] = torch.tensor(s.probe).numpy()
         return out
 
-
-def gauss_D(seed, j, H, f32_layer):
-    """eps-free random D for row-layer: N(0,1) * rms of the row's state (f32_layer [H, K, V]), CPU generator seeded (seed, j)."""
-    g = torch.Generator().manual_seed(int(seed) * 100 + j)
-    Z = torch.randn(H, K, V, generator=g)
-    return Z * float(f32_layer.float().pow(2).mean().sqrt().cpu())
+    def record_arrays(s, r):
+        """record row r: q, k [T, NL, Hk, K], a, b [T, NL, H] indexed by step n0 .. n0 + T - 1"""
+        import numpy as np
+        R = s.recs[r]; ns = sorted({x[0] for x in R}); n0 = ns[0]; T = len(ns)
+        q = np.zeros((T, s.NL, s.Hk, K), np.float16); k = np.zeros_like(q); a = np.zeros((T, s.NL, s.H), np.float32); b = np.zeros_like(a)
+        for (nn, j, qq, kk, aa, bb) in R:
+            i = nn - n0; q[i, j] = qq.numpy(); k[i, j] = kk.numpy(); a[i, j] = aa.numpy(); b[i, j] = bb.numpy()
+        assert ns == list(range(n0, n0 + T))
+        return dict(n0=n0, q=q, k=k, a=a, b=b)
 
 
 HOOK = None
 
 
 def install(hook, ls126, d170, GS):
-    """replace ls126.step_ls by the br184q quad step with CHK = 1 on the S-plan launch (2-bit O' -> scratch X; codes/o unchanged)
-    plus the hook around it; eager only (no CUDA graph)."""
+    """replace ls126.step_ls by the br184q quad step with CHK = 1 on the S-plan launch (scratch X; codes / o unchanged) + the hook; eager only"""
     global HOOK
     HOOK = hook
 
     def step_ls_h(GS_, s, j, qc, kc, vc, gc, bc, o, L, d, SS, l2, m, Hh, Hk, DK, DV, MM, NW, NWC, PER):
-        hook._L = getattr(hook, '_L', {}); hook._L[j] = L
+        hook._L[j] = L
         te_all = d170.TT.clone() if d170.TT is not None else torch.zeros(m, dtype=torch.int32, device=qc.device)
 
         def run():

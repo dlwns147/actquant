@@ -1,0 +1,607 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a297fb-ab84-70c1-b526-4099704325d0
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first, then follow its instructions and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ succeeded in 0ms:
+  24 2102 PROMPT.md
+PROMPT.md
+codex.log
+ideas.txt
+review.md
+step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md; wc -lc ideas.txt review.md step.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course,
+a conclusion). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold. For a conclusion: the strongest claim the records support.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+    1    28 ideas.txt
+    0     0 review.md
+  356 37161 step.md
+  357 37189 total
+
+exec
+/bin/bash -lc "cat ideas.txt; grep -nE '"'^#|goal sentence|''^'"\\*\\*' step.md; cd ../../../..; wc -lc CHARTER.md process/goal_sources.md experiments/E-0185/{log.md,results.jsonl}" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ exited 1 in 0ms:
+experiments/E-0185/ideas/i1
+1:# E-0185 plan v2 (review v1 answered; prereg v2 frozen, sha d908876f; no GPU output yet)
+11:# E-0185 pre-registration v2 (after review v1; frozen before any E-0185 GPU output exists; code sha256 in results/prereg_code.sha256)
+18:## Engine (br185 = E-0184 br184q, fixed quad decode; code/hook185.py)
+25:## Prompts
+31:## Gates (a failed gate stops the dependent experiment; smoke on 1 item before each full run)
+40:## Exp 0 (predictors vs the oracle; frozen criterion, no arm decision)
+60:## Exp 2 Phase A (2x2; also the source of the thinking-window histories)
+65:## Answer window: B2T format-deficit reproduction (x4) + HX1017 headroom
+71:## Exp 1 (CAUSE)
+99:## Exp 2 Phase B (built ONLY if Phase A EE - JE nostop > 0 with CI excluding 0; else not run and reported as not reproduced)
+108:## Not run now
+112:## Budget (16 GPU-h): gates + smokes 0.7; Exp 0 0.7; Phase A ~2.5; x4 ~1.5; Exp 1 ~8 (eager; rate from the smoke; if the projection exceeds
+116:## Ideas round i1 (blind authors' answers)
+118:### decision
+121:# E-0185 · decision angle: pricing state widths under the codec that is actually served
+123:## 1. Evidence
+125:**Our records**
+133:**Published**
+139:## 2. Gap
+147:**Gain ceiling:** about 3 pp MATH. FP32 state at K3 scores 80.97 % (`E-0176 p1.md:16`) against 77.8 % for the incumbent. The two item sets are not matched, so this is an estimate, not a measured paired bound. The cheapest verdict scorer has a paired 95 % half-width of about ±2.2 pp on MATH (fin.md:26). The ceiling is only about 1.4× the noise, so this matters for the model, but any accuracy win will be marginal. The Zebra ceiling is unknown from my files.
+149:## 3. Hypothesis
+151:**Mine (H-RV).** Under quad, the first-order damage that state error does to a head's readout is
+164:**Rival (chaos).** Once a long trajectory diverges, any perturbation of a given size does similar damage, whichever direction it points (E-0146, W = 1.000; memory note p74: "replay = chaos not bug").
+166:**The 2×2 anomaly** (all-layer restore < restore of layers 11, 12, 14):
+170:**Cheapest separating test (one GPU slice, teacher-forced, same batch):**
+175:**Kills H-RV:** damage from (b) is ≥ 0.5× damage from (a) at equal size, or the ranking of heads by D_u correlates with damage less well than the ranking by ‖ΔS_nearest‖ (paired bootstrap on the 20 heads).
+179:## 4. Idea (conditional): pricing widths under the codec that is served
+181:**Rule.** Keep the decision (one width per head from the menu at fixed bytes) and the exact per-head DP. Replace the price: use D_u(b) from §3 with Δ_u(b) taken from quad's own scale rule and c_k computed offline from the quad schedule. Compute R_u once, without gradients, by forward replay of the fp state transitions on the existing calibration traces (CPU or one GPU-hour).
+183:**Where it decides differently.** It decides differently wherever ρ_u(b) = D_u(b) / (Eq.-8-form cost with ΔS_nearest) varies across heads. That happens for heavy-tailed heads, where ρ ≫ 1 and widening is under-priced by the nearest-based selector, and for heads with large dither lag correlation.
+185:**No concrete case yet.** None of my files contain per-head residual or read-Gramian values, so I cannot show a head pair where the existing method picks x and this one picks y. Until the ρ_u table exists (CPU, existing snapshots, about 1 h), this is the same method by the prompt's rule. If no equal-byte pair of HX1017 heads has a ρ ratio above 2, retire it.
+187:**Cost.** Run time: none, since only the widths change and the bytes are identical. Offline: one replay pass.
+189:**Predicted scores.**
+193:**Retired by:**
+197:**Simplest control.** Re-solve with the same DP using size only (σ²Δ², no R_u). If that control gains as much, the gain comes from re-pricing for dither, not from read-visibility.
+199:**Nearest published method by decision.** GGA Eq. 8 (per-head width from a weighted squared residual, [2610.39931](https://arxiv.org/html/2610.39931)). The difference: the residual statistic is the codec's signal-independent dither variance with its lag correlation, and the weight is a gradient-free transported query Gramian. STEPQuant ([2609.38169](https://arxiv.org/html/2609.38169)) prices size × retention lifetime with no queries.
+201:**Relation to tried.md.**
+212:### design
+213:## 1. Evidence
+215:**Published**
+221:**Ours**
+230:## 2. Gap
+236:**Open question:** is the exit and format damage set by how often white residual is re-injected into directions that upcoming queries read, or by the per-read residual size, which only width changes? No paper combines a quantized base with deferred materialization, and the one nearby remedy we recorded (B1, `tried.md:52`) was not run.
+238:**Gain:**
+243:**"All-layer restore < layers 11,12,14":** the difference is 2.1 pp against intervals of ±15, and Exp 3 shows the opposite order (97.9 vs 62.5, `finding.md:8`). It is not an established fact. Compute the paired RJ − Rall interval on the existing rows (0 GPU-h) before explaining it.
+245:## 3. Hypothesis
+247:**H (read-visible re-injection).** Behavioural damage scales with the residual component along recently written keys, which later queries read and which the delta rule had just corrected. That component is renewed at full size s²/6 by every dense re-encode.
+249:**Rival (size).** Damage follows the per-read residual magnitude, so only width matters and re-encode frequency and direction are irrelevant.
+251:**Cheapest test.** The E-0184 D1 panel and stopq harness (br184q, p1, 24 capped + 16 finished histories, K = 2; about 1,030 s per job), with interventions on layers 11,12,14 only. Tile is 128 × 128, K_8 = span of the last 8 keys:
+261:**H is killed** if V is null while Z rescues. The token/error swap 2×2 in the question is not needed for this.
+263:## 4. Idea: quantized-base delta log (block-merged state)
+265:**Wrong decision.** At every token quad re-rounds all 16,384 elements of a head to absorb a change that is exactly one scalar and one rank-1 term.
+267:**Design.** Same codes, widths (HX1017), quad dither and bytes.
+273:**Worked case.** A 2-bit head in layer 12 over the 512-write replay (`B.md:7`). Per-encode dither variance is s²/6 (Weyl paper, Lemma 2); erase is ignored in the arithmetic below.
+282:**Cost.**
+289:**Assumptions to measure first, on replay:**
+293:**Prediction.** Unknown for both arms on the goal measure; the incumbent is 77.8 / 85.9. Run test M8 first. Its rescue on the panel is the forecast, with a ceiling near +25 to +33 pp exit.
+295:**Retire if** M8 and V are null, or MATH/Zebra accuracy at equal bytes has a paired upper bound below +2 pp over HX1017+quad.
+297:**Control.** If the gain is really from write retention rather than fewer re-injections, the same block-flush queue with a per-token base re-encode will give the same gain. Block merging keeps a write exact for 1–8 steps (mean 4.5), against a rolling 8 now.
+299:**Nearest published method by decision.** DeltaLog decides when to materialize, for speed, on an FP32 base. Here the same deferral decides when rounding error enters a low-bit base, and the delta rule's erase acts as error feedback that needs no stored residual, which the Weyl paper (Sec. 7) says noise shaping would require.
+301:**Against `tried.md` B1 (not run).** B1 halved encodes and cut the queue to 6 slots. This folds the erase into the value factor, so there are 8× fewer encodes with all 8 slots kept.
+304:### outside
+305:## Evidence
+307:**Closed quantity.** The per-head bit-width vector under a fixed state-memory budget. The open decision is which information about a write must survive for the model to behave correctly. Keep HX1017+quad fixed while identifying that information (`question.md:3–4`, `user_words.md:97,144`).
+319:## Gap
+321:**Can a write error invisible to subsequent exact recurrent reads become behaviorally damaging through the next quantization operation?**
+327:## Hypothesis
+329:**Cause.** Import the finite-horizon unobservable subspace from control theory. Dahleh, Dahleh and Verghese establish that the nullspace of the stacked observation operator contains precisely the initial perturbations invisible over that horizon ([Discrete-Time Analysis, §24.3, equation 24.3 and following discussion](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Book%3A_Dynamic_Systems_and_Control_%28Dahleh_Dahleh_and_Verghese%29/24%3A_Observability/24.03%3A_Discrete-Time_Analysis)).
+337:**Proposition.** With identical inputs, unchanged PW contributions and exact subsequent transitions, injecting \(N\) after write \(t\) leaves both reads unchanged. With requantization, this guarantee disappears.
+339:**Proof sketch.** Exact read differences stack to \(ON=0\). At the next write, let \(D(X)=Q(X)-X\). The additional state difference is \(D(X+A_{t+1}N)-D(X)\). This difference need not lie in the remaining observation kernel. Even coordinatewise rounding can map a cancelling pair of perturbations into unequal code changes.
+343:## Cheapest discriminating measurement
+352:**Kill condition.** Retire requantization-mediated invisibility if live-\(N\) produces no resolved excess behavioral effect over frozen-\(N\) while matched \(V\) does, or if the restoration ordering follows the imposed token alone. A null result with insufficient precision remains unresolved.
+356:**No allocation remedy yet.** No recorded head-level case establishes this conversion or an equal-byte width decision it would reverse. Measure that first. The diagnostic adds no serving operations or stored bytes. Its GPU cost and prospective accuracy gain remain unknown.
+  187 19709 CHARTER.md
+  151 43222 process/goal_sources.md
+   18  9083 experiments/E-0185/log.md
+wc: experiments/E-0185/results.jsonl: No such file or directory
+  356 72014 total
+
+exec
+/bin/bash -lc "grep -nE '"'^.{0,}'"' step.md | grep -E '"'^([1-9]|[1-9][0-9]|10[0-9]|11[0-5]):'"'; cd ../../../..; grep -n '"'^#'"' CHARTER.md process/goal_sources.md; ls experiments/E-0184/results" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ succeeded in 0ms:
+1:# E-0185 plan v2 (review v1 answered; prereg v2 frozen, sha d908876f; no GPU output yet)
+2:
+3:What was taken from the ideas round i1 (decision / design / outside) and why:
+4:- design + outside: STEPQuant (2609.38169) prices error through the read with a STATIC omega = E[g_i^2]; GGA Eq. 8 uses future-loss gradients. Taken as Exp 0 baselines: our causal write-time read estimate and the oracle future-read energy are compared against e2 and the static omega within width; the Fisher (VJP) oracle stands in for the gradient-weighted read.
+5:- design: error feedback (2611.38968, 8-bit state lossless on Qwen3.5-4B with it) logged as the candidate solution family if the oracle read-visible mechanism is supported; no run now.
+6:- outside: one-shot vs sustained restoration and the all<J anomaly (E-0184) kept as Exp 1 sustained arms and the Exp 2 2x2 replay; B2T format failures moved the answer window to a fresh B2T reproduction.
+7:- decision angle (re-price widths under the served codec) set aside for now: it is Exp 3 / donor-recipient exchanges, only on the coordinator's order after Exp 1.
+8:
+9:What each result changes: see the FROZEN rules below (Exp 0 CAUSAL_CAPTURES decides how a causal null is read; Exp 1 oracle X vs R is the only rejection route; x4 decides whether the answer window has an effect to explain; Phase B is built only if Phase A reproduces).
+10:
+11:# E-0185 pre-registration v2 (after review v1; frozen before any E-0185 GPU output exists; code sha256 in results/prereg_code.sha256)
+12:v1 (sha ad9c138c...7a85, results/prereg_v1.md) is superseded in full; no GPU output existed when v2 was written.
+13:
+14:Question: under HX1017 + quad (Qwen3.5-4B, AWQ W4, KIVI K3 g128, PW-S8, subtractive quad dither on 2-bit heads; 6,997,856 B), is the
+15:damage of a per-write state residual carried by the part that future reads see (read-visible), rather than by its size; can a write-time
+16:(causal) estimate find that part; and why does exact state on all layers stop LESS often than exact state on J = {11,12,14} (E-0184)?
+17:
+18:## Engine (br185 = E-0184 br184q, fixed quad decode; code/hook185.py)
+19:Per step and head the kernel decodes O, reads o = (a S + k delta^T)^T q over S = O + 8 fp8 PW terms, then encodes
+20:O' = a (I - beta k k^T) O + R0 v0^T. Residual of write t: E_t = dec(Q(O'_t)) - O'_t (O'_t from the kernel scratch X, CHK = 1; next-step
+21:decode, 2-bit phase TT; bitwise == d170._dec_codes). First consumer: step t+1 through A_{t+1}; a read at s sees E_t^T g_{t,s},
+22:g_{t,s} = A_{t+1} ... A_s q_s. Removal channel: S_arm = S_codec + D (fp32, outside the codec, no re-encoding change), D <- A_t D each step,
+23:o_t += (A_t D_{t-1})^T q_t, D <- D - dE_t at window writes (exact superposition of the linear state map; T6).
+24:
+25:## Prompts
+26:Batch c (results/prompts_c; E-0182 generator, seed 1855): main panel P = math[:160] + struct[:40] (Phase A, Exp 1 thinking, Exp 2);
+27:calibration C = math[160:180] + struct[40:48] (gates, Exp 0). Batch d (results/prompts_d; same generator, tag d seed 1856, struct only,
+28:120 items, 0 text overlap with c; struct sha bba72a0e...777f): answer-window B2T reproduction. Seeds 185000 + item index (d: 185000 + 2000 + i),
+29:common to every arm of an item.
+30:
+31:## Gates (a failed gate stops the dependent experiment; smoke on 1 item before each full run)
+32:- P (parity): 16 C rows, 512 tokens: graph vs eager, eager vs eager + hook with a null arm (G, D = 0) on every row. Required: eager ==
+33:  eager+null-hook bitwise 16/16 (graph vs eager reported; Exp 1 arms and their R0 controls always run eager in the same job).
+34:- G0 (mode-0 channel): 4 C rows, stopq all at t = 1; at t = 64 PERT adds eps N(0,1) rms (eps 0.05) to the f32 slab, DIN puts the same tensor
+35:  into D. Required: mean KL(PERT || DIN) over steps 64-95 (up to the first token divergence) <= 0.05 x KL(PERT || EX), 4/4.
+36:- G0q (real deployed engine, quad rows, PW queue on): at t = 64 DIRECT adds eps rms N(0,1) (eps 0.5) to the newest PW value vector v_7 on all
+37:  layers (re-packed fp8; the applied change dv after packing); DCH puts p_7 dv^T into D with the codec untouched; BASE nothing.
+38:  Required: mean KL(DIRECT || DCH) <= 0.05 x KL(DIRECT || BASE) over steps 64-95, 4/4 (64-71 also reported: before the entry rolls into O).
+39:
+40:## Exp 0 (predictors vs the oracle; frozen criterion, no arm decision)
+41:e0gen: 16 C prompts (12 math, 4 struct), deployed free rows from p0 to 1,536 tokens (graph). sens185: HF model (bf16 = the W4 AWQ weights
+42:dequantised, FP state, torch chunk path) on each history: G_s = d/do_s sum_{t >= s} log p_t(y_t), y_t ~ p_t (T = 1, S = 2 draws), o = the
+43:GDN core output (norm input) of every linear layer, stored for n >= 128. e0probe: probes forced along the same histories (eager), all 24
+44:GDN layers / 768 heads. Runtime facts as in v1 (a_t, beta ||k||^2, expansion fraction, kappa, q-vs-r, capV_r / capR_r, V-energy fraction,
+45:lag autocorrelation) are reported. Oracle slots: every 16th write per (history, layer), once the 64-query ring is full, E_t is propagated
+46:over the next 64 reads of the same history: ORACLE = sum_s ||E_t^T g_{t,s}||^2; FISHER ORACLE = sum_s mean_S (G_s . E_t^T g_{t,s})^2 (slots with
+47:full G coverage). Predictors known at write time: e2 = ||E_t||^2; omega = sum_k ||E_t[k,:]||^2 omega_hk with the static STEPQuant omega
+48:(arXiv 2609.38169: E[g_k^2]; here E[r_k^2] pooled over the run); causal = (h_eff / 64) sum over the last 64 reads ||E_t^T r||^2, h_eff = sum_i abar^(2i);
+49:ev8 = ||U_8 U_8^T E_t||^2 (U_8 = top-8 subspace of the last 64 queries; the Exp 1 V arm's direction).
+50:Orderings: (A) across heads WITHIN WIDTH: per (history, slot time, bit width) Spearman over heads (all layers) of predictor vs target,
+51:mean per history; (B) temporal within head: per (history, layer, head) Spearman over slots. Bootstrap over the 16 histories (paired).
+52:FROZEN: CAUSAL_CAPTURES iff (A, oracle) rho(causal) - rho(e2) > 0 with CI excluding 0; CAUSAL_REPRODUCES_ORACLE iff (A, oracle) rho(causal) CI
+53:lower bound >= 0.5. Also reported: rho(causal) - rho(omega), rho(ev8) - rho(e2), rho(omega) - rho(e2), the Fisher target, ordering (B), by width.
+54:Use in Exp 1: if CAUSAL_CAPTURES fails, the free causal arms (V_end, O_end, V_256) are still run but any V null is read as "causal predictor
+55:inadequate", never as rejection; the coordinator is told before Exp 1 starts.
+56:Predictions (mine): A_t never expands; CAUSAL_CAPTURES yes (causal - e2 rho > 0.2); CAUSAL_REPRODUCES_ORACLE no (rho(causal) ~ 0.4-0.7:
+57:reads beyond 64 steps and q drift); omega beats e2 but is below causal (static omega cannot follow the time-varying read direction);
+58:ev8 between e2 and causal; the Fisher target ranks heads close to the oracle (rho(oracle, oraclew) high) but with layer-dependent scale.
+59:
+60:## Exp 2 Phase A (2x2; also the source of the thinking-window histories)
+61:P, free full-cap rows (16,384) from p0: QQ (deployed), JE (stopq@J at t = 1), OE (stopq@the other 21 layers), EE (stopq@all 24). Outcome
+62:nostop. Reported: levels, EE - JE, rescues vs QQ, interaction (QQ - JE) - (OE - EE), discordant counts, by task.
+63:Predictions: EE nostop > JE nostop in sign (E-0184 batch a +5.5 pp [1.0, 10.5]), CI may include 0 at n = 200; OE rescue < JE rescue.
+64:
+65:## Answer window: B2T format-deficit reproduction (x4) + HX1017 headroom
+66:x4h (plan HX1017): batch d R0 and EE (stopq all at t = 1) to the cap; x4b (plan B2T, /SSD/actquant_rloop/E-0183/plans/B2T.pt): R0 on batch d
+67:+ batch c struct[:40] (HX R0 / EE of these from Phase A QQ / EE, same seeds). Format retained = a JSON object with all required keys after
+68:the last </think>. Reported paired: deficit HX - B2T, headroom EE - HX, EE - B2T (all, d, c). B2T_DEFICIT_REPRODUCED iff HX - B2T > 0 with
+69:CI excluding 0. Prediction: reproduced (E-0183 Zebra -61.7 was format loss), deficit >= 20 pp; HX headroom small (<= 5 pp).
+70:
+71:## Exp 1 (CAUSE)
+72:Histories. T (thinking): Phase A QQ rows (HX1017) with no </think> by 16,384, item order, first 40, t_b = 1024. A (answer): x4b B2T R0 rows
+73:that emitted </think> at te and stopped; format-loss first, then retained, item order, up to 32; t_b = te + 1; all A rows run under B2T.
+74:Removal (every arm, every write in its window, every quantised head of its scope): dE = orthogonal projection of E_t onto an ordered K-side
+75:basis (whole directions, the last one on a random V-column prefix) with ||dE||^2 = (8/128) ||E_t||^2: FIXED rank 8, removed AND remaining
+76:energy matched per write; a basis with less energy removes all it has (shortfall recorded; attainable energy min(target, basis energy) and
+77:removed / target reported per arm). Bases: X ORACLE = top-8 eigenvectors of Omega_t = sum_{s=t+1..t+64} g g^T from the recorded future reads of
+78:the same history (record pass = forced R0 along the history; forced rows only: diagnosis); Xw = bottom-8 (unread within the horizon);
+79:V causal = top-8 subspace of the last 64 queries; O = random basis of V's complement; R = random basis of R^K; F = all of E (no matching).
+80:Forced rows (along the history, eager; window W_h = min(256, len - t_b - 65) writes, W_h >= 32 else no forced rows; mechanism read
+81:dKL_X = mean over the window of KL(EX || R0) - KL(EX || X); EX = stopq@all at t_b): R0, EX, F_W, X_1, X_W, Xw_W, V_1, V_W, O_W, R_W,
+82:{X, V, R}_g_W for G0 0-4, G1 5-9, G2 10-14, G3 15-19, G4 20-23.
+83:Free rows (to the 16,384 cap; the verdict): R0, EX, F_end, V_end, O_end, R_end, V_256, R_256. Outcome y: T = stopped by the cap
+84:(4,096-token exit y4k = local diagnostic only); A = format retained.
+85:FROZEN DECISIONS per window (code/ana185.py exp1):
+86:- G1 channel: median KL(EX || F_W) / KL(EX || R0) <= 0.25. F strength adequate: dKL(F_W) > 0 with CI excluding 0.
+87:- mechanism (oracle): if G1 fails or F is not adequate: INADEQUATE, nothing read. SUPPORTED iff dKL(X_W) - dKL(R_W) > 0 and dKL(X_W) -
+88:  dKL(Xw_W) > 0, both CIs excluding 0. REJECTED iff the X - R CI includes 0 AND |X - R| < dKL(F_W) / 3 (an oracle null at adequate strength is
+89:  the ONLY rejection of the read-visible account). Else UNRESOLVED.
+90:- causal adequacy: V_W - R_W and V_W - O_W > 0 (CIs excl 0) and dKL(V_W) >= 0.5 dKL(X_W). A causal-only null = "predictor inadequate".
+91:- sustained: X_W - X_1 and V_W - V_1 (CIs) reported.
+92:- behaviour (free, at the cap; needs G2: EX rescue y(EX) - y(R0) > 0, CI excl 0): SUPPORTED iff y(V_end) - y(R_end) and y(V_end) - y(O_end)
+93:  > 0 (CIs excl 0) and rescue(V_end) >= 0.5 rescue(F_end); CAUSAL NULL iff V_end - R_end CI includes 0 (read as predictor inadequate unless the
+94:  oracle mechanism is REJECTED); else UNRESOLVED. Layer groups: X/V/R_g_W dKL and X - R, V - R per group reported, no decision.
+95:Predictions (mine): G0, G0q, G1 pass; F adequate on both windows; oracle mechanism SUPPORTED (X >= 2x R, Xw ~ 0); causal V adequate on T
+96:(V >= 0.5 X), possibly not on A (the answer's read direction changes at </think>); behaviour: G2 passes on T (EX rescue +10 to +25 pp) and A
+97:(B2T deficit); V_end rescue > R_end on T; G2 (layers 10-14) has the largest group X dKL.
+98:
+99:## Exp 2 Phase B (built ONLY if Phase A EE - JE nostop > 0 with CI excluding 0; else not run and reported as not reproduced)
+100:Items: discordant (nostop(JE_A) != nostop(EE_A)) + up to 32 concordant, first divergence n* >= 2. From the same pre-divergence state
+101:(EE[:n*] forced): 2x2 {precision EE = stopq all, JE = stopq J} x {token at n* = EE's, JE's}, then free to the cap; INJP / INJM (EE mode,
+102:at n* outside-J state += +/-(state(SRC) - state(row)), SRC = JE mode forced along EE[:n*]). toward(.) = (.) x s, s = nostop(JE_A) - nostop(EE_A).
+103:FROZEN READING (discordant): NOT REPRODUCED iff toward(JEtokJE - EEtokEE) is not > 0 (CI excl 0); else TOKEN (path change) iff mean token
+104:effect toward > 0 (CI excl 0) and mean precision effect CI includes 0; STATE iff precision > 0 (CI excl 0) and token CI includes 0; TOKEN + STATE
+105:iff both > 0; else UNRESOLVED; '+ signed outside-J contribution' iff STATE and INJP toward > 0 and INJP - INJM > 0 (CIs excl 0).
+106:Prediction (mine): Phase A does not reach CI > 0 at n = 200 (then Phase B is not run); if it does: TOKEN (path change).
+107:
+108:## Not run now
+109:Exp 3 (solution) and the prospective equal-byte donor/recipient exchanges where our model disagrees with Eq. 8 / STEPQuant omega: only on the
+110:coordinator's order. Candidate solution family logged: error feedback (residual carried to the next write; arXiv 2611.38968) if X/V is confirmed.
+111:
+112:## Budget (16 GPU-h): gates + smokes 0.7; Exp 0 0.7; Phase A ~2.5; x4 ~1.5; Exp 1 ~8 (eager; rate from the smoke; if the projection exceeds
+113:8 GPU-h the T and A panels are cut to the first 24 / 20 histories in selection order before any Exp 1 output is read); Phase B ~1.5 if built.
+114:
+115:
+CHARTER.md:1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+CHARTER.md:6:## 1. Goal
+CHARTER.md:7:### 1.1 Main goal
+CHARTER.md:31:### 1.2 Areas
+CHARTER.md:36:### 1.3 How work is chosen
+CHARTER.md:40:### 1.4 Rules the user set for the research
+CHARTER.md:47:## 2. Mode
+CHARTER.md:50:## 3. Scope / Non-goals
+CHARTER.md:74:## 2a. Directions the user added
+CHARTER.md:77:## 2b. Weak for this project
+CHARTER.md:86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+CHARTER.md:100:## 4. Baseline (S0 calibration target)
+CHARTER.md:115:## 5. Resources & Constraints
+CHARTER.md:138:## 6. What I already know (tacit knowledge)
+CHARTER.md:158:## 7. Success criteria for this charter
+CHARTER.md:167:## 8. Direction-level kill criteria
+CHARTER.md:170:## 9. Human checkpoints
+CHARTER.md:179:## Changes
+process/goal_sources.md:1:# Goal sources: the user's research directions, verbatim
+d1
+exp0
+exp1
+exp2
+exp3
+plansw184.json
+
+exec
+/bin/bash -lc "cd ../../../..; grep -nE 'state|cause|goal|mechanism' CHARTER.md | head -15; grep -nEi 'quad|HX1017|E-0185|원인' process/goal_sources.md | tail -5; cd experiments/E-0185; grep -nE 'review|goal|order' log.md; ls code; ls ../E-0184; grep -nE 'REJECT|shortfall|dkl|G1' code/ana185.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ succeeded in 0ms:
+4:> Adapted 2026-12-02 from the PI's standing goal and the project record (`context/`). Changes are recorded in `process/CHANGELOG.md`.
+7:### 1.1 Main goal
+8:(G-31, 2026-12-11) Weights are fixed first at the best available quantizer (our AWQ W4, awqclipstd on Qwen3.5; the AWQ table on dense), as a deployment does; given those weights, find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length: (a) dynamic KV allocation / quantization (per layer, per head, per token or over generation time) and (b) joint KV + recurrent-state optimization on hybrid linear-attention + full-attention models. Success = better long-generation benchmark results than the strongest published KV / state methods at equal measured runtime memory (§7). W / KV joint allocation is no longer the target (earlier verdicts E-0085..E-0094 stay as record).
+10:- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+11:  equal measured runtime memory over the best static KV x state cell and the strongest published KV / state methods (KIVI g128, GGA+PW,
+14:  (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
+18:  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+19:  than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /
+27:  >= 6,000 generated tok/s per RTX PRO 6000 for every joint arm (the number is a PI reading of D-087 "vllm급 처리량", asked 12-20) — missing: state arms at 3.5-3.8K (engine98u) — in progress.
+29:**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budget, stated as measured peak MB. Measure per part: KV - none validated yet (no matched KV-score test; E-0128 p33 step 4); state - gradient (Eq. 8) costs beat chunked JSD costs in accuracy at equal bytes while chunked JSD ranks the plans the other way (p27, p29), cause open (p33, p34, 2x2 score x corpus). Conversion to one objective: open - raw costs differ in scale (KV summed over T vs state per snapshot; p28 collapse); any conversion is checked by accuracy at equal measured memory. Interactions: the split acts mainly through state bytes (cliff ~7 MB); KV layout at fixed state is neutral (p22). Designs choose KV and state jointly and attribute one part with the other matched (prereg `Contrast:`).
+32:- Hybrid (T-4, first): W {2,3,4} b and attention-layer KV {2,3,4} b like the Transformer menu; recurrent-state width left to evidence, sub-4-bit state studied (G-8, G-9, G-10, G-18). Development model Qwen3.5-2B, verdicts on Qwen3.5-4B (G-6). Baselines are the strongest published hybrid / SSM quantization and allocation methods, not knapsack / grid (G-6). Per-component standard quantizers follow the literature (G-8, G-13); weights use a calibrated quantizer (AWQ/GPTQ; W2 via AWQ asym + clipping or AutoRound), RTN only as a reference (G-12, G-19, G-20). Analytic state-error model as an allocation metric (G-17); memory model over W / KV / state by seqlen and batch (G-11, G-14); progressive KV on a hybrid (G-16).
+38:- (G-31) One ordered programme: benchmarks (E-0087 set), then one baseline table of published KV / state methods at fixed W, then method contests for (a) and (b); G-29 / G-30 requests are part of it (Q-044 lifted the old freeze).
+41:- A score counts when it captures, per benchmark, the mechanism that moves that benchmark's score, not when it fits benchmark data; benchmark-free is not required; fresh judging items stay held out (G-7).
+45:- Literature surveys the user asked for live in knowledge/surveys/: 2026-12-10 hybrid KV+state and dynamic KV gap survey -> knowledge/surveys/2026-12-10-hybrid-kv-dynamic-kv-gaps.md (G-29; weights excluded; 3 candidates, 0 adopted).
+50:## 3. Scope / Non-goals
+77:- G-42 2026-12-16 [all, KST 16:0x]: "원인들 이제 중요도 좀 내려도됨" -> cause work deprioritised: p45 stopped; already-built p42 (GPU 0 chain) and p43 accuracy jobs finish on their GPUs; main line resumes: joint KV x state one-score DP (exec_p46).
+99:- G-64 · 12-17 18:5x · "아 그니까 왜 그룹 보정이 이기는지 분석을 하라고" + "아니 좀 실험 결과만 띡 내놓지 말고 잘안되면 원인을 분석하든가 해야 개선을 하지" -> p73
+142:- G-105 · 12-20 07:5x · "그럼 2609.39185를 반드시 테스트하고 이겨야겠네?" -> yes by the project rule (the strongest existing method runs faithfully in our setting before a contest): the published 2609.39185 Weyl dither and plain stochastic rounding run as arms at HX1017 widths beside E-0173 (E-0175 p1); E-0067 ran 2609.39185 only at 4.75 bit inside PW-S8 on the old engine. [for: G-80; question]
+144:- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with the causes; the next replan must put the model itself first (a width cost derived under subtractive dither, tested against HX1017+quad at equal bytes), not more selectors, rounding variants or infra.
+149:- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+10:- 2026-12-21 17:43 review v1 started on plan.md (Codex astra low)
+11:- 2026-12-21 17:52 executor start (coordinator brief): build + CPU-test Exp 0/1/2 code and freeze prereg before any GPU run; no GPU until review v1 answered. Engine facts from source (codeq/gdn126s._sts): per step the kernel decodes stored O (2-bit: subtractive quad decode, phase TT-1), forms st = a S + k delta^T over S = O + 8 fp8 PW terms, reads o = st^T q, then encodes O' = a(I - beta k k^T) O + R0 v0^T (oldest queue item rolls in). So the residual E_t = dec(Q(O'_t)) - O'_t is FIRST consumed at step t+1 through A_{t+1}: its output contribution is E_t^T r_{t+1}, r_{t+1} = a_{t+1}(I - beta_{t+1} k k^T) q_{t+1} (A symmetric), not E_t^T q_{t+1}; Exp 0 records both. HX1017: all 768 GDN heads quantised (2/3/4/6/8 bit), 32 value heads / 16 key heads per layer.
+14:- 2026-12-21 18:14 PREREG FROZEN results/prereg.md sha256 ad9c138c8862d1d543ab32e1450f0407a4059e23db3d038df9fa1e7173ff7a85 (code hashes results/prereg_code.sha256; hook185 446d7669, br185 cdb75365, ana185 adf9ab24, mkspecs185 2caf03c0), before any E-0185 GPU output. Gates P (eager == eager+null hook bitwise 16/16) and G0 (KL(PERT||DIN) <= 0.05 KL(PERT||EX), 4/4); Exp 0 rank rule (smallest r in {4,8,16,32} with pooled capV_r >= 0.5); Exp 1 gates G1 (median KL(EX||F_all_256)/KL(EX||R0) <= 0.25), G2 (EX rescue CI excl 0) and decisions SUPPORTED / REJECTED (V==R: V-R CI incl 0 and |V-R| < F/3) / UNRESOLVED for mechanism (dKL, *_all_256) and behaviour (*_all_end); sustained>one write = dKL V_all_256 - V_all_1 CI excl 0; Exp 2 Phase A 2x2 and Phase B readings PATH CHANGE / SIGNED CONTRIBUTION / MULTI-WRITE / UNRESOLVED / NOT REPRODUCED. Predictions: V > R,O at equal energy (mechanism SUPPORTED), sustained > one write, path change in Exp 2. Next: wait for the coordinator (review v1); then gates P/G0 + smokes on gs15 GPUs showing < 100 MiB, Exp 0 and Phase A in parallel, rank rule -> Exp 1 specs, Phase B. No GPU run started.
+15:- 2026-12-21 18:15 review v1 answered: Taken all. (1) Exp 0 compares three predictors within matched heads/widths: residual energy, ORACLE future-read propagated energy (observed future r=A q, diagnostic), causal write-time estimate (recent-query subspace), plus the output-sensitivity-weighted version; causal must reproduce the oracle ordering before Exp 1. (2) Exp 1 gets an oracle-direction arm on common forced continuations; causal arms for free generation; fixed rank, matched removed AND remaining energy, attainable energy reported; a causal-only null does not reject the mechanism (stop rule rewritten: rejection needs oracle V == R with adequate strength). (3) Residual location vs the PW queue: executor's fp32 correction term D on top of the codec (no re-encoding change), gated by null-hook bitwise parity and direct-perturb == D-perturb on the real engine. (4) Answer window uses a fresh B2T format-deficit reproduction (HX1017 headroom measured alongside). (5) 4K exit is local diagnostic; behaviour verdict on to-end arms at the 16,384 cap. (6) Prospective equal-byte donor/recipient exchanges where the model disagrees with conventional costs (Eq. 8, STEPQuant omega) frozen before DP; deferred until Exp 1. (7) Exp 2 Phase A factorial first; divergence swaps only if the interaction reproduces, replaying both tokens from the same pre-divergence state under both precisions. Prereg re-frozen with these changes before any output.
+16:- 2026-12-21 18:41 Design v2 (review v1 amendments, before any output): Exp 0 compares predictors e2 / STEPQuant static omega (arXiv 2609.38169) / causal full-rank write-time estimate / rank-8 query-subspace energy against an ORACLE (residual propagated over the next 64 recorded reads of the same history, g = A..A q) and a Fisher oracle (sens185: HF VJP of sampled log-probs to every GDN core output, S=2); frozen CAUSAL_CAPTURES = within-width across-head Spearman causal - e2 > 0 (CI excl 0). Exp 1 removal = orthogonal projection with fixed rank 8 and matched removed/remaining energy (r/K of ||E||^2) per write, attainable energy recorded; oracle X (top-8 eigvecs of Omega from a forced R0 record pass) and Xw (unread) arms on forced rows; causal V/O/R arms; free arms to the 16,384 cap (4K exit = diagnostic). Rejection only by oracle X == R at adequate F strength. Gate G0q added: on deployed quad rows (PW queue on) a direct perturbation of the newest PW value == the same change in D. Answer window moved to a fresh B2T format-deficit reproduction (new struct batch d, seed 1856, 120 items, 0 overlap with c) with HX1017 headroom (EE) alongside. Phase B only if Phase A EE-JE CI > 0; replays both tokens from the same pre-divergence state under both precisions (2x2) + signed injections. Oracle Omega computed by a vector backward recursion (O(H^2 K), fp32) instead of the A M A recursion (fp64 K^3 is too slow on RTXPro6000). Tests: test185 47/47, test_specs185 31/31 (gs15 CPU). Candidate solution family logged, no run: error feedback carrying the residual to the next write (arXiv 2611.38968: 8-bit state lossless on Qwen3.5) if X/V is confirmed.
+18:- 2026-12-21 18:43 review v2 started on plan_v2.md (Codex astra low)
+ana185.py
+br184b.py
+br184q.py
+br185.py
+env185.sh
+hook185.py
+mkprompts185.py
+mkspecs185.py
+put.sh
+run185.sh
+sens185.py
+sjob185.sh
+slurm185.sbatch
+test185.py
+test_specs185.py
+checks
+code
+codeq
+ideas
+jobs.jsonl
+log.md
+plan.md
+results
+results.jsonl
+reviews
+runs
+237:            ast[(m['window'], m['arm'])]['short'].append(st['shortfall_heads'] / max(st['heads'], 1))
+238:    out = dict(level={}, rescue={}, dkl={}, contrasts={}, energy={}, decision={})
+246:        out['dkl'][win] = {an: boot(dk(an, HK)) for an in armsK if an not in ('R0', 'EX')}
+247:        out['dkl'][win]['R0_level'] = boot([kl[h]['R0'] for h in HK])
+250:        for g in ('G0', 'G1', 'G2', 'G3', 'G4'):
+254:        out['contrasts'][win] = dict(dkl=C, behav=CB)
+256:                                       attainable_over_target=float(np.sum(v['avail']) / max(np.sum(v['target']), 1e-30)), shortfall_head_frac=float(np.mean(v['short'])), n=len(v['rem']))
+259:        g1 = float(np.median(fr)) if fr else None; dF = out['dkl'][win].get('F_W', dict(n=0))
+260:        dec = dict(G1_median_KL_ratio_F=g1, G1_pass=g1 is not None and g1 <= 0.25, F_strength=dF, F_adequate=bool(excl0(dF) and dF['m'] > 0))
+263:        if not (dec['G1_pass'] and dec['F_adequate']): mech = 'INADEQUATE (channel gate or F strength failed): nothing read'
+265:        elif (not excl0(xr)) and abs(xr['m']) < dF['m'] / 3: mech = 'REJECTED (oracle X == R at adequate F strength)'
+268:        dX, dV = out['dkl'][win].get('X_W'), out['dkl'][win].get('V_W')
+277:            elif not excl0(vr): dec['behaviour'] = 'CAUSAL NULL (V == R at the cap: predictor inadequate unless the oracle mechanism is REJECTED)'
+
+exec
+/bin/bash -lc "cd ../../../..; grep '"'^[-] G-11[34]'"' process/goal_sources.md; cd experiments; find E-018{3,4}/results -iname '*.md' | tail -20; grep -nE 'target|prefix|avail|shortfall|cumsum' E-0185/code/hook185.py; grep -nE 'W_h|te |format|forced' E-0185/code/mkspecs185.py |tail -18; grep -nE 'STEPQuant|GGA' E-0185/reviews/v2/step.md |grep '"'^21'"'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ succeeded in 0ms:
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+E-0184/results/exp1/exp1_tables.md
+E-0184/results/exp2/prereg_loc.md
+E-0184/results/exp2/prereg_emu.md
+E-0184/results/exp2/finding_loc.md
+E-0184/results/exp2/prereg_conf.md
+E-0184/results/exp2/prereg_emu_v2.md
+E-0184/results/exp2/finding_conf.md
+E-0184/results/exp2/prereg_nb.md
+E-0184/results/exp2/finding_nb.md
+E-0184/results/exp2/finding_emu.md
+E-0184/results/exp3/prereg_q.md
+E-0184/results/exp3/finding.md
+E-0184/results/d1/prereg_d1.md
+E-0184/results/d1/finding_d1.md
+E-0184/results/d1/prereg_donor.md
+E-0184/results/d1/prereg_d1nb.md
+E-0184/results/d1/finding_donor.md
+E-0184/results/d1/finding_d1nb.md
+E-0184/results/d1/prereg_wq03.md
+E-0184/results/d1/finding_wq03.md
+14:that ||dE||^2 = target = rho ||E_t||^2, rho = r / K (r = 8 fixed): every arm removes the same energy and leaves the same energy per write.
+15:Bases (rank r for the read-subspace arms; a basis with too little energy removes what it has and the shortfall is recorded):
+96:def matched_removal(E, B, target, perm):
+97:    """orthogonal projection of E [n, H, K, V] onto span{b_1 c_1^T, ..., b_{k-1} c_{k-1}^T, b_k (c_k restricted to a column prefix of perm)}
+98:    with ||dE||^2 ~= target [n, H] (greedy over the ordered basis B [n, H, K, m]; perm [V] random column order).
+99:    Returns dE, attained energy [n, H]. If the basis has less energy than target, all of it is removed (shortfall)."""
+101:    ce = (c * c).sum(-1); cum = torch.cumsum(ce, -1)             # [n, H, m]
+102:    full = (cum <= target[..., None])                             # whole directions inside the target
+104:    prev = torch.where(kk > 0, cum.gather(-1, (kk - 1).clamp_min(0)[..., None])[..., 0], torch.zeros_like(target))
+105:    need = (target - prev).clamp_min(0)
+107:    cpp = cp[..., perm]; ccum = torch.cumsum(cpp * cpp, -1)
+183:        s.arms[slot] = dict(cfg); s.astats[slot] = dict(writes=0, target=0.0, rem=0.0, e2=0.0, avail=0.0, shortfall_heads=0, heads=0)
+283:            e2 = (Ek * Ek).sum((-2, -1)); target = e2 * (s.rank / K)
+284:            if kind == 'F': dE, att = removal_F(Ek); target = e2; avail = e2
+292:                dE, att = matched_removal(Ek, Bs, target, perm)
+293:                cB = Bs.transpose(-1, -2) @ Ek; avail = torch.minimum((cB * cB).sum((-2, -1)), target)   # attainable energy in the basis
+297:                A_['target'] += float(target[z].sum()); A_['rem'] += float(att[z].sum()); A_['e2'] += float(e2[z].sum()); A_['avail'] += float(avail[z].sum())
+298:                A_['shortfall_heads'] += int((att[z] < 0.98 * target[z]).sum())
+12:  mkspecs185.py e0probe OUTDIR E0GEN_DIR SENS_DIR    Exp 0 probe rows forced along the e0gen histories (+ sensitivity files from sens185)
+13:  mkspecs185.py x4 OUTDIR                           B2T format-deficit reproduction: x4h (HX: R0 + EE on batch d struct), x4b (B2T: R0 on
+15:  mkspecs185.py exp1 OUTDIR PHASEA_DIR X4_DIR       Exp 1: record passes (x1rec*), forced arm rows (x1*f), free to-cap arm rows (x1T, x1A)
+18:A (answer) = x4b B2T R0 rows that emitted </think> at te and stopped; format-loss rows first (struct: no JSON object with all required keys
+19:after the last </think>), then retained, item order, up to 32 in all; t_b = te + 1. A rows run under the B2T plan.
+20:Forced arms (along the history; KL window W_h = min(256, len(hist) - t_b - 65) writes from t_b, W_h >= 32 else no forced rows; klref = EX):
+104:    """format retained (frozen): text after the last </think> holds a JSON object with all required keys (struct) / a \\boxed{ (math)"""
+161:        gr.append([row(rid, rid, r['prompt_ids'], r['seed'], 1, hist=r['gen'], after='forced', n_end=len(r['gen']), probe=1,
+185:def forced_arms(t_b, W, fut):
+218:        te = len(r['gen']) - 1 - r['gen'][::-1].index(TE_ID)
+219:        (kept if fmt_ok(tok.decode(r['gen']), X[hid]) else loss).append((hid, r, te + 1))
+228:        # record pass (forced R0 along the history, q/k/a/b from t_b) -> future reads for the X / Xw arms
+232:            recg.append([row(f'{hid}{win}r', f'{hid}{win}r', r['prompt_ids'], r['seed'], t_b, hist=r['gen'], after='forced', n_end=t_b + Wd[hid] + HOR + 1,
+241:                fog.append([row(f'{hid}{win}f_{an}', f'{hid}{win}f', ids, seed, t_b, acts, hist=hist, after='forced', n_end=t_b + W + 1,
+242:                                klref=None if an == 'EX' else f'{hid}{win}f_EX', arm=arm, meta=dict(meta, arm=an, row='forced', W=W))
+243:                            for an, arm, acts in forced_arms(t_b, W, fut[hid])])
+270:        G = [row(src, g, ids, s, n, sched=[st_J], hist=pre, after='forced', n_end=n + 1, meta=dict(meta, arm='SRC'))]
+216:- **STEPQuant** ([2609.38169](https://arxiv.org/html/2609.38169); Qwen3.8-27B, Kimi-Linear-48B) re-quantizes the whole state at every step (Eq. 4). It prices error through the read: Δy = Σ g_i E_i with g = Aᵀq, row weight ω_i = E[g_i²] (Eqs. 9–10), which is a static second moment. Width goes by lifetime L_u (Eqs. 7–8). Table 1: INT4 12.73 vs STEPQuant@4bit 80.51 (FP32 80.60). It names deferred materialization only as future work.
+
+exec
+/bin/bash -lc "cd ../../..; grep -hiE '5\\.5|97\\.9|one.shot|sustained|EE.*JE' E-0184/results/{d1,exp3}/finding*.md |cut -c1-400 |head -12; grep -hiE 'B2T.*format|format.*B2T' E-0183/log.md |cut -c1-500 |tail -3; grep -nE 'boot|excl0|HK =' E-0185/code/ana185.py |head -12; grep -nE 'G-80|G-11' ../process/goal_sources.md |tail -3; ls ../knowledge" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ succeeded in 0ms:
+br184b.eff_state decoded quad 2-bit codes without subtracting the dither, so every stopq arm started its exact phase from a state with a one-shot
+ Rall - RJ nostop +5.5 [+1.0, +10.5]: the anomaly SURVIVES the fix. Exact state on all layers from token 1 stops less often than exact state on
+ pA: R0 20.8 | Rall 97.9 (+77.1 [67.7, 86.5]) | RB2 89.6 (+68.8 [59.4, 78.1]) | RJ 62.5 (+41.7 [30.2, 52.1]) | RL 60.4 (+39.6 [27.1, 52.1]) | HX 82.3 (+61.5 [49.0, 74.0])
+15:def boot(v):
+22:def excl0(b): return b['n'] > 0 and (b['lo'] > 0 or b['hi'] < 0)
+146:            res = {f'rho_{p_}': boot(fin(per[p_].values)) for p_ in PRED}
+148:                res[f'{x}_minus_{y_}'] = boot(fin((per[x] - per[y_]).values))
+153:                          CAUSAL_CAPTURES=bool(excl0(A['causal_minus_e2']) and A['causal_minus_e2']['m'] > 0),
+206:        out[sub] = dict(n=len(H), fmt={k: boot(f(k)) for k in ('HX', 'B2T', 'EE')}, stop={k: boot(f(k, 1)) for k in ('HX', 'B2T', 'EE')},
+207:                        deficit_HX_minus_B2T=boot(f('HX') - f('B2T')), headroom_EE_minus_HX=boot(f('EE') - f('HX')), EE_minus_B2T=boot(f('EE') - f('B2T')))
+208:    out['B2T_DEFICIT_REPRODUCED'] = bool(excl0(out['all']['deficit_HX_minus_B2T']) and out['all']['deficit_HX_minus_B2T']['m'] > 0)
+241:        HK = [h for h in kl if h[1] == win and 'R0' in kl[h]]; armsK = sorted({an for h in HK for an in kl[h]})
+242:        out['level'][win] = {an: boot([by[h][an]['y'] for h in H if an in by[h]]) for an in armsF}
+243:        if win == 'T': out['level']['T_y4k_diagnostic'] = {an: boot([by[h][an]['y4k'] for h in H if an in by[h]]) for an in armsF}
+244:        out['rescue'][win] = {an: boot([by[h][an]['y'] - by[h]['R0']['y'] for h in H if an in by[h]]) for an in armsF if an != 'R0'}
+148:- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+149:- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+151:- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+INDEX.md
+SCHEMA.md
+candidates.jsonl
+claims.jsonl
+claims_index.md
+derivations.jsonl
+graveyard.jsonl
+hybrid_memory_model.md
+literature
+outcomes.jsonl
+surveys
+threads.json
+
+exec
+/bin/bash -lc "cd ../../..; grep -H '5.5 \\[' E-0184/results/d1/finding*.md; ls E-0183/results; grep -nE 'B2T|format' E-0184/results/exp3/finding.md |head -5; grep -iE 'stepquant|2610.39931|2611.38968' ../knowledge/claims.jsonl |cut -c1-340 |tail -5; grep -nE 'G0q|DIRECT|DCH|stopq' E-0185/code/mkspecs185.py |head -12" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ succeeded in 0ms:
+E-0184/results/d1/finding_d1nb.md: Rall - RJ nostop +5.5 [+1.0, +10.5]: the anomaly SURVIVES the fix. Exact state on all layers from token 1 stops less often than exact state on
+A.json
+analysis183.json
+analysis_out.txt
+finding.md
+frozen183.md
+ledger183.json
+plans183.json
+1:# E-0184 Exp 3: the B2T format loss (missing Zebra solution object) is produced by the ONGOING state writes of the answer phase
+2:Prereg results/exp3/prereg_q.md (sha 98f9459b, amended before any run to add the HX1017 job). Plan B2T under quad (6,997,856 B), br184q.
+3:Stopq arms are the FIXED-decode re-run q3Bf_00..04 (dither-decode bug, see results/d1/finding_d1.md); B2T R0 rows reproduce 240/240 bitwise.
+4:HX arm = q3H R0 rows (B2T history read with HX1017 widths from the prompt; no stopq, unaffected). Scored with code/score_q184.py (tasks99, gs15 CPU;
+5:checked against the stored E-0183 labels). Panel: 32 format-loss items (B2T finished unparsed, HX1017 parsed) + 8 retained items; K = 3; pA = te - 64,
+{"id": "C-0145", "kind": "hypothesis", "title": "Recurrent query blocks cause wrong-record retrieval", "statement": "In a GDN hybrid, the answer record is chosen by a query built in a few recurrent Address blocks (state + projections). Error there moves the query toward a neighbouring key, and the softmax reader then copies that record. T
+{"id": "C-0146", "kind": "hypothesis", "title": "Update-direction score for state-bit allocation", "statement": "Under round-to-nearest, a head's contribution to task loss is set by how many of its decode-time updates are lost (below half a quantization step) or reversed, weighted by the reader's sensitivity along the key directions, not 
+{"id": "C-0153", "kind": "hypothesis", "title": "Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5 b on GDN", "statement": "On Qwen3.5-4B (GatedDeltaNet hybrid) at a ~4-5 b recurrent-state codec (GGA@44 per arXiv:2610.39931), most of a recent-write buffer's (PW-S8) gain over RTN is removal of sub-step rounding bias: ze
+120:        ids = ids_of(tok, x); g = f"g{x['pi']}"; s = SEED0 + x['pi']; st1 = [1, [f'stopq@{L2S(ALL)}']]
+125:        # G0q: deployed quad rows (PW queue on). DIRECT: newest PW value += eps rms N(0,1) (re-packed fp8, the applied change p_7 dv^T);
+126:        # DCH: the same applied change put into D (codec untouched); BASE: none. KL(DIRECT || DCH) vs KL(DIRECT || BASE), steps 64-71 / 64-95.
+128:        g0q.append([row(f'{gq}_DIRECT', gq, ids, s, 1, sched=[[64, [f'qperturb:{s}:0.5@{L2S(ALL)}']]], n_end=96, meta=dict(arm='DIRECT')),
+129:                    row(f'{gq}_DCH', gq, ids, s, 1, sched=[[64, [f'qdinit:{s}:0.5@{L2S(ALL)}']]], n_end=96, klref=f'{gq}_DIRECT',
+130:                        arm=dict(kind='G', layers=ALL, t0=E_, nw=0), meta=dict(arm='DCH')),
+131:                    row(f'{gq}_BASE', gq, ids, s, 1, n_end=96, klref=f'{gq}_DIRECT', meta=dict(arm='BASE'))])
+139:    arms = [('QQ', []), ('JE', [f'stopq@{L2S(J)}']), ('OE', [f'stopq@{L2S(OUT)}']), ('EE', [f'stopq@{L2S(ALL)}'])]
+175:                  row(f'{g}_EE', g, ids, SEED0 + x['pi'], 1, [f'stopq@{L2S(ALL)}'], meta=dict(meta, arm='EE'))])
+186:    A = [('R0', None, []), ('EX', None, [f'stopq@{L2S(ALL)}']), ('F_W', dict(kind='F', layers=ALL, t0=t_b, nw=W), [])]
+200:    A = [('R0', None, []), ('EX', None, [f'stopq@{L2S(ALL)}']), ('F_end', dict(kind='F', layers=ALL, t0=t_b, nw=E_), [])]
+267:        st_all = [1, [f'stopq@{L2S(ALL)}']]; st_J = [1, [f'stopq@{L2S(J)}']]; src = f'{g}_SRC'; pre = ee['gen'][:n]
+
+codex
+The fixed-decode results support repeating the all-layer comparison. I also found that the analysis can reject the read-visible hypothesis even when the data leave a large effect plausible. I’ll check the intervention code and prior measurements for the cheapest way to resolve that.
+exec
+/bin/bash -lc "cd ../../..; grep -nE 'pB|pA|one|ongoing' E-0184/results/exp3/finding.md; grep -nE 'R0|RJ|Rall' E-0184/results/d1/finding_d1nb.md |head -9; grep -nE 'B2T|format' E-0183/results/finding.md |head -4; grep -nE 'INJP|INJM|tokJE|toward' E-0185/code/{mkspecs185,ana185}.py |tail -12; find ../knowledge/literature -iname '*stepquant*' -o -iname '*39931*'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ succeeded in 0ms:
+5:checked against the stored E-0183 labels). Panel: 32 format-loss items (B2T finished unparsed, HX1017 parsed) + 8 retained items; K = 3; pA = te - 64,
+6:pB = te + 1 (right after </think>). results/exp3/q3_effects.json.
+8: pA: R0 20.8 | Rall 97.9 (+77.1 [67.7, 86.5]) | RB2 89.6 (+68.8 [59.4, 78.1]) | RJ 62.5 (+41.7 [30.2, 52.1]) | RL 60.4 (+39.6 [27.1, 52.1]) | HX 82.3 (+61.5 [49.0, 74.0])
+9: pB: R0 27.1 | Rall 100  (+72.9 [62.5, 82.3]) | RB2 94.8 (+67.7 [57.3, 77.1]) | RJ 69.8 (+42.7 [32.3, 53.1]) | RL 83.3 (+56.2 [42.7, 67.7]) | HX 96.9 (+69.8 [60.4, 79.2])
+10: B2T R0 still FINISHES (stopped 83 % at pA, 95 % at pB) but parses only 25-29 % of finished rows: a format failure, not a no-stop failure.
+13: RB2 (8,11,14,17,20-23: B2T's all-2-bit layers) 89-93 % of Rall; RL (20-23) 51 % at pA, 77 % at pB; RJ (11,12,14) 54 % / 59 %. Groups overlap.
+15:Key reading: stopping quantisation AT THE FIRST ANSWER TOKEN (pB, after the whole thinking phase was generated under B2T) restores retention to 100 %
+18:Predictions: Rall >= 20 at pA (held), smaller at pB (wrong: equal); RB2 >= 1/3 (held); RL >= 1/3 (held); RJ < 1/3 (wrong: 54-59 %).
+1:# E-0184 D1 on non-benchmark prompts (prereg_d1nb.md sha 83d5d5b6): frozen rule -> STOP-EXIT (Rall rescue < 10 pp), but Rall is not the ceiling here
+2:Jobs d1nbHX_00..02 (R0 / RJ / Rall), d1nbWp / d1nbWc / d1nbWeq (R0 rows), br184q, quad, MF 240 everywhere, plans verified. 200 E-0182 batch-a prompts, p0.
+3: nostop %: HX R0 65.0 | Rall 60.0 | RJ 52.5 | W+ 53.0 | Wc 64.5 | Weq 59.0   (math 78.1 / 73.1 / 65.6 / 65.0 / 77.5 / 72.5; struct 12.5 / 7.5 / 0 / 5.0 / 12.5 / 5.0)
+4: rescue vs HX R0 (paired, bootstrap over prompts; results/d1/d1nb_effects.json):
+5:  Rall +5.0 [+0.5, +9.5] | RJ +12.5 [+7.5, +17.5] | W+ +12.0 [+7.5, +17.0] | Wc +0.5 [-3.5, +4.5] | Weq +6.0 [+1.5, +10.5]
+6:Frozen decision: R = Rall rescue = 5.0 < 10 pp -> STOP-EXIT ("state error no longer limits exit under HX1017 + quad" on these prompts).
+7:But the rule's premise fails: stopping quantisation on ALL layers rescues LESS than on J = {11,12,14} alone (Rall - RJ nostop +7.5 [+3.0, +12.5]) and
+8:less than W+ (+7.0 [+1.5, +12.5]). On the benchmark capped histories (D1, p1) the order was Rall > W+ > RJ. So "Rall rescue small" here does not mean
+10:CI excl 0, so it is net positive here, unlike D1). Under DB7 (finding_nb.md) Rall 17.0 >= RJ 14.5 on the same prompts.
+5:RAN (9 lines): HX1017 MATH200 + Zebra546; B2T MATH200 + Zebra546; C5q MATH200 + Zebra150; DB7T MATH200 + Zebra150; B2cT MATH200.
+11:- Ledger (engine bytes_per_seq + 96 counters; all verified by ledger170.py, results/ledger183.json): HX1017 6,997,856 B; old B1/B2/B2c/DB7 6,998,368 B (512 B above). All compared plans re-optimized by exact-budget DP at T = 6,997,856: B2T (3 heads differ from B2), B2cT (3 from B2c), DB7T (3 from DB7), C5q, C5n (not scored), 4 hybrids, CTRL. Plan shas in results/frozen183.md. B2 needed re-optimization, so B2T is its own parent here; the old B2 rows are not used.
+16:- B2T 83.5 | 12.5 | 95.4 (175) | +3.0 [-2.0, +7.5]   (E-0178 B2: +7.0 [2.0, 12.0]; at the exact-total plan the gain is not resolved)
+19:- B2cT 21.0 | 79.0 | 100 (42) | -59.5 [-66.5, -52.5]; vs B2T -62.5 [-69.0, -56.0]
+E-0185/code/ana185.py:302:    toward(.) = (.) * s, s = nostop(JE_A) - nostop(EE_A) from Phase A (unbiased under a null manipulation)."""
+E-0185/code/ana185.py:304:    AR = ('EEtokEE', 'EEtokJE', 'JEtokEE', 'JEtokJE', 'INJP', 'INJM')
+E-0185/code/ana185.py:315:                        total_toward=tw(y('JEtokJE') - y('EEtokEE')),
+E-0185/code/ana185.py:316:                        token_toward=dict(at_EE=tw(y('EEtokJE') - y('EEtokEE')), at_JE=tw(y('JEtokJE') - y('JEtokEE')), mean=tw(0.5 * (y('EEtokJE') - y('EEtokEE') + y('JEtokJE') - y('JEtokEE')))),
+E-0185/code/ana185.py:317:                        precision_toward=dict(at_EEtok=tw(y('JEtokEE') - y('EEtokEE')), at_JEtok=tw(y('JEtokJE') - y('EEtokJE')), mean=tw(0.5 * (y('JEtokEE') - y('EEtokEE') + y('JEtokJE') - y('EEtokJE')))),
+E-0185/code/ana185.py:318:                        interaction=boot((y('JEtokJE') - y('JEtokEE')) - (y('EEtokJE') - y('EEtokEE'))),
+E-0185/code/ana185.py:319:                        INJP_toward=tw(y('INJP') - y('EEtokEE')), INJM_toward=tw(y('INJM') - y('EEtokEE')), INJP_minus_INJM=boot(y('INJP') - y('INJM')))
+E-0185/code/ana185.py:323:        if not pos(D['total_toward']): r = 'NOT REPRODUCED (JEtokJE - EEtokEE toward not > 0): nothing read'
+E-0185/code/ana185.py:325:            tk, pr = pos(D['token_toward']['mean']), pos(D['precision_toward']['mean'])
+E-0185/code/ana185.py:326:            r = 'TOKEN + STATE' if tk and pr else 'PATH CHANGE (token)' if tk and not excl0(D['precision_toward']['mean']) else \
+E-0185/code/ana185.py:327:                'STATE (precision at fixed token)' if pr and not excl0(D['token_toward']['mean']) else 'UNRESOLVED'
+E-0185/code/ana185.py:328:            if pr and pos(D['INJP_toward']) and pos(D['INJP_minus_INJM']): r += '; signed outside-J contribution'
+../knowledge/literature/2610.39931.md
+
+exec
+/bin/bash -lc "cd ../../../..; grep -inE 'gradient|Eq.? ?8' knowledge/literature/2610.39931.md |head -3 |cut -c1-400; grep -nE '5.5|fix|correct' experiments/E-0184/results/d1/finding_d1nb.md; grep -nE 'INJP|INJM' experiments/E-0185/code/mkspecs185.py; grep -nE '2611.38968|2609.38169' experiments/E-0185/ideas/i1/*md |head -4 |cut -c1-300" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v2
+ succeeded in 0ms:
+18:Calibration for standalone GGA allocation uses 32 frozen token sequences from the WikiText-2 training split, each containing 2048 tokens, with data sampling seed 0. Each sequence is processed in a separate forward pass, and the language-model loss is the sum of the 2047 next-token cross-entropies within that sequence. Updated states are collected every 8 tokens, giving 8192 candidate positions 
+20:Calibration for GGA@ 6 +PW-S8 uses a PW reference trajectory with window length  m=8 , in which the historical states of non-pivot heads are stored in FP32 and the recent queue uses a scaled FP8 representation. Candidate costs retain the squared-gradient weighting in Eq. (8), using snapshots of the historical state  O_{u,t}  and the gradient of the full-model cross-entropy loss with respect to 
+1:# E-0184 D1 on non-benchmark prompts (prereg_d1nb.md sha 83d5d5b6): frozen rule -> STOP-EXIT (Rall rescue < 10 pp), but Rall is not the ceiling here
+19:The investigation found the quad dither-decode bug in stopq (see finding_d1.md correction). Re-run d1nbHXf_00..02 (fixed; R0 rows 200/200 bitwise):
+21: Rall - RJ nostop +5.5 [+1.0, +10.5]: the anomaly SURVIVES the fix. Exact state on all layers from token 1 stops less often than exact state on
+274:        G.append(row(f'{g}_INJP', g, ids, s, n, sched=[st_all, [n, [f'inject:{src}:+1@{L2S(OUT)}']]], hist=pre, meta=dict(meta, arm='INJP')))
+275:        G.append(row(f'{g}_INJM', g, ids, s, n, sched=[st_all, [n, [f'inject:{src}:-1@{L2S(OUT)}']]], hist=pre, meta=dict(meta, arm='INJM')))
+grep: experiments/E-0185/ideas/i1/*md: No such file or directory
+
+codex
+**Keep the oracle experiment, but change its rejection rule before running it.** The most useful next result is whether future-read visibility explains damage beyond residual size. That determines whether to develop a new state-width cost model or redirect the effort toward the codec itself.
+
+### What the existing evidence establishes
+
+- The all-layer anomaly warrants replication. After correcting the decoder, exact restoration on all layers increased nontermination by **5.5 pp [1.0, 10.5]** relative to restoring J alone (`E-0184/results/d1/finding_d1nb.md:19–21`). Phase A is justified.
+- Ongoing answer-phase quantization already has strong causal evidence. On the selected B2T panel, stopping quantization immediately after `</think>` raised format retention from **27.1% to 100%** (`E-0184/results/exp3/finding.md:9–15`). The fresh x4 experiment establishes whether that deficit generalizes.
+- Neither result identifies which residual directions matter. That is the remaining gap relevant to G-80, G-107 and G-112 (`CHARTER.md:14–22`, `process/goal_sources.md:144–149`).
+
+### Make the oracle experiment decisive
+
+**1. Require equivalence evidence for rejection.** `code/ana185.py:263–265` rejects the mechanism whenever the X−R interval includes zero and the point estimate is smaller than F/3. That permits rejection even when the interval contains a substantial oracle advantage.
+
+Bootstrap the paired contrast relative to F jointly by history. Require the entire interval to lie within a prespecified equivalence margin before rejecting a practically meaningful oracle advantage. Otherwise report unresolved. Also justify the margin against the measured oracle capture fraction. Removing 6.25% of residual energy need not recover one-third of the full-removal effect.
+
+**2. Make energy matching a decision gate.** `code/hook185.py:96–107,283–298` allows each basis to remove whatever energy it can attain. `code/ana185.py:255–265` reports shortfalls without conditioning the verdict on them. Consequently, X can beat R or Xw because it removes more energy.
+
+On forced rows, compute a common attainable target from the recorded residual and comparison bases, then verify actual removed and remaining energy in the intervention runs. If matching fails materially, withhold the directional verdict. Report the fraction of future-read energy each intervention actually removes as a manipulation check.
+
+**3. Separate predictor adequacy from directional adequacy.** Exp 0 judges the full-rank causal score against residual size, whereas Exp 1 intervenes in the top-eight query subspace (`step.md:47–55,74–79`). A successful head ranking does not establish that this subspace captures the oracle directions. Use the already planned V-versus-X capture measurement directly when interpreting a causal null.
+
+### Which ideas to pursue
+
+The decision idea is the strongest eventual route to the user's deliverable. GGA already prices candidate widths with historical-state residuals and squared loss gradients (`knowledge/literature/2610.39931.md:20`). The proposed Fisher diagnostic is informative, but it does not reproduce that competitor. Preserve the prospective equal-byte disagreement test before claiming a better allocation model.
+
+The design idea's deferred materialization remains worth retaining. Exp 1 cannot establish whether reducing re-encoding frequency helps independently of direction. The outside idea identifies another genuine boundary. The additive D channel deliberately excludes subsequent requantization of the correction. Its verdict concerns the direct transported residual, and a negative result leaves requantization-mediated damage open.
+
+I would run the forced oracle comparison before committing the full free-generation budget. If oracle visibility wins and V captures it, continue to the behavioral arms. If X wins but V fails, improve the causal estimate. If a well-powered, energy-matched oracle comparison establishes equivalence, prioritize a live-versus-frozen requantization test before developing a read-based width rule.
+
+```
+next: change the step: retain Phase A, x4 and Exp 0, but amend the oracle rejection, energy-matching and directional-adequacy rules before GPU output.
+why: E-0184/results/d1/finding_d1nb.md:19–21 and E-0184/results/exp3/finding.md:9–15 establish behavioral effects while leaving residual direction unidentified. E-0185/code/ana185.py:255–265 permits an inconclusive or energy-confounded oracle verdict.
+test: 0 GPU-h for the decision-rule amendment and CPU synthetic checks, then use the already budgeted Exp 0 and forced Exp 1 rows. X advantage with adequate V supports behavioral testing, X advantage without V redirects predictor development, demonstrated equivalence redirects investigation toward requantization, insufficient precision remains unresolved.
+blocker: The frozen rejection rule in step.md:86–89 treats failure to distinguish X from R as evidence of equivalence. The removal implementation in code/hook185.py:283–298 also permits unequal intervention strengths without a corresponding verdict gate.
+```
+tokens used
+24,580
+**Keep the oracle experiment, but change its rejection rule before running it.** The most useful next result is whether future-read visibility explains damage beyond residual size. That determines whether to develop a new state-width cost model or redirect the effort toward the codec itself.
+
+### What the existing evidence establishes
+
+- The all-layer anomaly warrants replication. After correcting the decoder, exact restoration on all layers increased nontermination by **5.5 pp [1.0, 10.5]** relative to restoring J alone (`E-0184/results/d1/finding_d1nb.md:19–21`). Phase A is justified.
+- Ongoing answer-phase quantization already has strong causal evidence. On the selected B2T panel, stopping quantization immediately after `</think>` raised format retention from **27.1% to 100%** (`E-0184/results/exp3/finding.md:9–15`). The fresh x4 experiment establishes whether that deficit generalizes.
+- Neither result identifies which residual directions matter. That is the remaining gap relevant to G-80, G-107 and G-112 (`CHARTER.md:14–22`, `process/goal_sources.md:144–149`).
+
+### Make the oracle experiment decisive
+
+**1. Require equivalence evidence for rejection.** `code/ana185.py:263–265` rejects the mechanism whenever the X−R interval includes zero and the point estimate is smaller than F/3. That permits rejection even when the interval contains a substantial oracle advantage.
+
+Bootstrap the paired contrast relative to F jointly by history. Require the entire interval to lie within a prespecified equivalence margin before rejecting a practically meaningful oracle advantage. Otherwise report unresolved. Also justify the margin against the measured oracle capture fraction. Removing 6.25% of residual energy need not recover one-third of the full-removal effect.
+
+**2. Make energy matching a decision gate.** `code/hook185.py:96–107,283–298` allows each basis to remove whatever energy it can attain. `code/ana185.py:255–265` reports shortfalls without conditioning the verdict on them. Consequently, X can beat R or Xw because it removes more energy.
+
+On forced rows, compute a common attainable target from the recorded residual and comparison bases, then verify actual removed and remaining energy in the intervention runs. If matching fails materially, withhold the directional verdict. Report the fraction of future-read energy each intervention actually removes as a manipulation check.
+
+**3. Separate predictor adequacy from directional adequacy.** Exp 0 judges the full-rank causal score against residual size, whereas Exp 1 intervenes in the top-eight query subspace (`step.md:47–55,74–79`). A successful head ranking does not establish that this subspace captures the oracle directions. Use the already planned V-versus-X capture measurement directly when interpreting a causal null.
+
+### Which ideas to pursue
+
+The decision idea is the strongest eventual route to the user's deliverable. GGA already prices candidate widths with historical-state residuals and squared loss gradients (`knowledge/literature/2610.39931.md:20`). The proposed Fisher diagnostic is informative, but it does not reproduce that competitor. Preserve the prospective equal-byte disagreement test before claiming a better allocation model.
+
+The design idea's deferred materialization remains worth retaining. Exp 1 cannot establish whether reducing re-encoding frequency helps independently of direction. The outside idea identifies another genuine boundary. The additive D channel deliberately excludes subsequent requantization of the correction. Its verdict concerns the direct transported residual, and a negative result leaves requantization-mediated damage open.
+
+I would run the forced oracle comparison before committing the full free-generation budget. If oracle visibility wins and V captures it, continue to the behavioral arms. If X wins but V fails, improve the causal estimate. If a well-powered, energy-matched oracle comparison establishes equivalence, prioritize a live-versus-frozen requantization test before developing a read-based width rule.
+
+```
+next: change the step: retain Phase A, x4 and Exp 0, but amend the oracle rejection, energy-matching and directional-adequacy rules before GPU output.
+why: E-0184/results/d1/finding_d1nb.md:19–21 and E-0184/results/exp3/finding.md:9–15 establish behavioral effects while leaving residual direction unidentified. E-0185/code/ana185.py:255–265 permits an inconclusive or energy-confounded oracle verdict.
+test: 0 GPU-h for the decision-rule amendment and CPU synthetic checks, then use the already budgeted Exp 0 and forced Exp 1 rows. X advantage with adequate V supports behavioral testing, X advantage without V redirects predictor development, demonstrated equivalence redirects investigation toward requantization, insufficient precision remains unresolved.
+blocker: The frozen rejection rule in step.md:86–89 treats failure to distinguish X from R as evidence of equivalence. The removal implementation in code/hook185.py:283–298 also permits unequal intervention strengths without a corresponding verdict gate.
+```

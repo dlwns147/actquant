@@ -1,24 +1,30 @@
-"""E-0185 spec builders (run in the container: tokenizer). Panel = batch c (code/mkprompts185.py, results/prompts_c):
-main panel P = math[:160] + struct[:40] (200 items, Exp 1 + Exp 2), calibration C = math[160:180] + struct[40:48] (28 items, Exp 0 only).
-Seeds: 185000 + item index (common to every arm of an item).  J = {11, 12, 14} (E-0184 nomination), OUT = the other 21 GDN layers.
+"""E-0185 spec builders v2 (after review v1; run in the container: tokenizer).
+Prompts: batch c (results/prompts_c): main panel P = math[:160] + struct[:40] (Phase A, Exp 1 thinking window, Exp 2), calibration
+C = math[160:180] + struct[40:48] (gates, Exp 0). Batch d (results/prompts_d, struct only, fresh): answer-window B2T reproduction.
+Seeds: 185000 + item index pi (c: pi = 0..199 main, 1000+ calibration; d: pi = 2000 + i), common to every arm of an item.
+J = {11, 12, 14} (E-0184 nomination), OUT = the other 21 GDN layers. Plans: HX1017 (default env) and B2T (spec field 'plan': br185 refuses a
+spec whose plan differs from E168_PLAN).
 usage:
-  mkspecs185.py exp2a OUTDIR                      Phase A 2x2 (QQ / JE / OE / EE) free full-cap rows from p0 (t_b = 1), MF 240 jobs
-  mkspecs185.py gates OUTDIR                      gate jobs: parity (16 C rows, 512 tokens) and G0 superposition (mode-0 perturb vs channel)
-  mkspecs185.py exp0 OUTDIR [--n 16 --T 1536]     probe rows (R0 free from p0) on C items
-  mkspecs185.py exp1 OUTDIR PHASEA_DIR --rank R   Exp 1 forced + free rows from the Phase A QQ histories (selection rules below)
-  mkspecs185.py exp2b OUTDIR PHASEA_DIR           Exp 2 Phase B (first-divergence swap / signed re-injection) rows
-Exp 1 history selection (frozen): T (thinking) = QQ rows with no </think> by the cap, item order, first 40, t_b = 1024;
-A (answer) = QQ rows that emitted </think> at te and stopped; format-loss rows first (struct: no JSON object with all required keys after the
-last </think>; math: no \\boxed after the last </think>), then retained rows, item order, up to 32 in all; t_b = te + 1 (the window starts with
-the write of the step that reads </think>).
-Arms (per history, identical seed): R0; EX = stopq on all layers at t_b (positive control, exact state from t_b, past error kept);
-F_all_256, F_all_end; {V, O, R}_all_{1, 256, end}; {V, O, R}_g_{1, 256} for the 5 layer groups G0 0-4, G1 5-9, G2 10-14, G3 15-19, G4 20-23.
-Free rows: thinking n_end = t_b + 4096, answer n_end = t_b + 2048.  Forced rows (no *_end arms: inside the 256-step KL window they equal the
-*_256 arms): along the QQ history, n_end = t_b + 320, klref = EX's forced row."""
+  mkspecs185.py gates OUTDIR                        gpar (16 C rows, 512 tok), gparh (+ null hook arm G), g0 (mode-0 perturb vs dinit),
+                                                    g0q (mode-1 quad rows: newest PW value perturbed directly vs the same change in D)
+  mkspecs185.py exp2a OUTDIR                        Phase A 2x2 (QQ / JE / OE / EE) free full-cap rows from p0 on P
+  mkspecs185.py e0gen OUTDIR [--n 16 --T 1536]      Exp 0 deployed free histories on C (graph)
+  mkspecs185.py e0probe OUTDIR E0GEN_DIR SENS_DIR    Exp 0 probe rows forced along the e0gen histories (+ sensitivity files from sens185)
+  mkspecs185.py x4 OUTDIR                           B2T format-deficit reproduction: x4h (HX: R0 + EE on batch d struct), x4b (B2T: R0 on
+                                                    batch d struct + batch c struct[:40]; HX R0/EE of batch c struct come from Phase A QQ/EE)
+  mkspecs185.py exp1 OUTDIR PHASEA_DIR X4_DIR       Exp 1: record passes (x1rec*), forced arm rows (x1*f), free to-cap arm rows (x1T, x1A)
+  mkspecs185.py exp2b OUTDIR PHASEA_DIR EXP2A_JSON  Exp 2 Phase B (only if the Phase A all<J effect reproduces: EE - JE nostop CI > 0)
+Exp 1 histories (frozen): T (thinking) = Phase A QQ rows (HX) with no </think> by the cap, item order, first 40, t_b = 1024.
+A (answer) = x4b B2T R0 rows that emitted </think> at te and stopped; format-loss rows first (struct: no JSON object with all required keys
+after the last </think>), then retained, item order, up to 32 in all; t_b = te + 1. A rows run under the B2T plan.
+Forced arms (along the history; KL window W_h = min(256, len(hist) - t_b - 65) writes from t_b, W_h >= 32 else no forced rows; klref = EX):
+R0 (also the record pass source), EX, F_W, X_1, X_W, Xw_W, V_1, V_W, O_W, R_W, {X, V, R}_g_W for G0..G4.
+Free arms (to the 16,384 cap): R0, EX, F_end, V_end, O_end, R_end, V_256, R_256."""
 import json, sys, os, hashlib, argparse, re
 NL = 24; J = [11, 12, 14]; OUT = [j for j in range(NL) if j not in J]; ALL = list(range(NL))
 GROUPS = {'G0': list(range(0, 5)), 'G1': list(range(5, 10)), 'G2': list(range(10, 15)), 'G3': list(range(15, 20)), 'G4': list(range(20, 24))}
-SEED0 = 185000; TOKP = '/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'
+SEED0 = 185000; TOKP = '/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'; OUTD = '/SSD/actquant_rloop/E-0185/out'
+HOR = 64; E_ = 10 ** 9
 L2S = lambda L: ','.join(map(str, L))
 
 
@@ -29,73 +35,54 @@ def items(pdir):
     return P, C
 
 
+def items_d(pdir_d):
+    return [dict(x, pi=2000 + i) for i, x in enumerate(json.load(open(f'{pdir_d}/struct.json')))]
+
+
 def ids_of(tok, x):
     return tok(tok.apply_chat_template([{'role': 'user', 'content': x['user']}], tokenize=False, add_generation_prompt=True, enable_thinking=True), add_special_tokens=False).input_ids
 
 
-def row(rid, g, ids, seed, t_b=1, actions=(), sched=(), hist=(), after='free', n_end=16384, klref=None, arm=None, probe=0, meta=None):
+def row(rid, g, ids, seed, t_b=1, actions=(), sched=(), hist=(), after='free', n_end=16384, klref=None, arm=None, probe=0, meta=None, record=None):
     r = dict(rid=rid, group=g, prompt_ids=ids, hist=list(hist), kind='Q', t_b=t_b, actions=list(actions), sched=[list(z) for z in sched], after=after, seed=seed,
              n_end=n_end, klref=klref, meta=meta or {})
     if arm: r['arm'] = arm
     if probe: r['probe'] = 1
+    if record is not None: r['record'] = int(record)
     return r
 
 
-def write_jobs(outdir, tag, groups, per_job, extra=None):
-    os.makedirs(outdir, exist_ok=True); jobs, cur = [], []
+def pack(groups, per_job):
+    jobs, cur = [], []
     for gr in groups:
         if cur and sum(map(len, cur)) + len(gr) > per_job: jobs.append(cur); cur = []
         cur.append(gr)
     if cur: jobs.append(cur)
-    man = []
-    for i, job in enumerate(jobs):
-        rows = [r for gr in job for r in gr]; fn = f'{outdir}/{tag}_{i:02d}.json'
-        json.dump(dict(rows=rows, seed=185 + i, **(extra or {})), open(fn, 'w'))
-        man.append(dict(job=f'{tag}_{i:02d}', rows=len(rows), groups=len(job), sha256=hashlib.sha256(open(fn, 'rb').read()).hexdigest()))
-    json.dump(dict(tag=tag, jobs=man), open(f'{outdir}/{tag}_manifest.json', 'w'), indent=1)
-    print(tag, [(m['job'], m['rows']) for m in man]); return man
+    return jobs
 
 
-def exp2a(a, tok):
-    P, _ = items(a.pdir); groups = []
-    arms = [('QQ', []), ('JE', [f'stopq@{L2S(J)}']), ('OE', [f'stopq@{L2S(OUT)}']), ('EE', [f'stopq@{L2S(ALL)}'])]
-    for x in P:
-        ids = ids_of(tok, x); g = f"c{x['pi']:03d}"; meta = dict(hid=g, item=x['id'], task=x['kind'], pi=x['pi'])
-        groups.append([row(f'{g}_{an}', g, ids, SEED0 + x['pi'], 1, acts, meta=dict(meta, arm=an)) for an, acts in arms])
-    write_jobs(a.outdir, 'x2a', groups, 240)
+def write_jobs(outdir, tag, groups, per_job, extra=None, extra_fn=None):
+    """returns [(job name, rows)]; extra_fn(rows) -> per-job extra spec fields"""
+    os.makedirs(outdir, exist_ok=True); man, res = [], []
+    for i, job in enumerate(pack(groups, per_job)):
+        rows = [r for gr in job for r in gr]; nm = f'{tag}_{i:02d}'; fn = f'{outdir}/{nm}.json'
+        ex = dict(extra or {}); ex.update(extra_fn(rows) if extra_fn else {})
+        json.dump(dict(rows=rows, seed=185 + i, **ex), open(fn, 'w'))
+        man.append(dict(job=nm, rows=len(rows), groups=len(job), sha256=hashlib.sha256(open(fn, 'rb').read()).hexdigest())); res.append((nm, rows))
+    json.dump(dict(tag=tag, jobs=man, extra=extra or {}), open(f'{outdir}/{tag}_manifest.json', 'w'), indent=1)
+    print(tag, [(m['job'], m['rows']) for m in man]); return res
 
 
-def gates(a, tok):
-    _, C = items(a.pdir)
-    # parity: 16 C rows R0 free 512 tokens; the same spec runs (i) graph, (ii) eager, (iii) eager with a null hook row set (arm G, no dinit: D = 0)
-    gp = [[row(f"p{x['pi']}", f"p{x['pi']}", ids_of(tok, x), SEED0 + x['pi'], 1, n_end=512, meta=dict(item=x['id'], arm='R0'))] for x in C[:16]]
-    write_jobs(a.outdir, 'gpar', gp, 64)
-    gn = [[dict(r, arm=dict(kind='G', layers=ALL, t0=10 ** 9, nw=0, rank=8, wq=64)) for r in gr] for gr in gp]
-    write_jobs(a.outdir, 'gparh', gn, 64)
-    # G0: mode-0 rows (stopq all at t = 1); at t = 64: PERT += eps N(0,1) rms on all layers, DIN = the same tensor in the channel; EX untouched.
-    # forced along a common history? none exists yet -> free rows with the same seed (identical until t = 64); KL(PERT || DIN) read on steps 64..95.
-    g0 = []
-    for x in C[:4]:
-        ids = ids_of(tok, x); g = f"g{x['pi']}"; s = SEED0 + x['pi']; st1 = [1, [f'stopq@{L2S(ALL)}']]
-        g0.append([row(f'{g}_PERT', g, ids, s, 1, sched=[st1, [64, [f'perturb:{s}:0.05@{L2S(ALL)}']]], n_end=96, meta=dict(arm='PERT')),
-                   row(f'{g}_DIN', g, ids, s, 1, sched=[st1, [64, [f'dinit:{s}:0.05@{L2S(ALL)}']]], n_end=96, klref=f'{g}_PERT',
-                       arm=dict(kind='G', layers=ALL, t0=10 ** 9, nw=0, rank=8, wq=64), meta=dict(arm='DIN')),
-                   row(f'{g}_EX', g, ids, s, 1, sched=[st1], n_end=96, klref=f'{g}_PERT', meta=dict(arm='EX'))])
-    write_jobs(a.outdir, 'g0', g0, 64)
-
-
-def exp0(a, tok):
-    _, C = items(a.pdir); C = [x for x in C if x['kind'] == 'math'][:a.n - a.n // 4] + [x for x in C if x['kind'] == 'struct'][:a.n // 4]
-    gr = [[row(f"e0_{x['pi']}", f"e0_{x['pi']}", ids_of(tok, x), SEED0 + x['pi'], 1, n_end=a.T, probe=1, meta=dict(item=x['id'], task=x['kind'], arm='R0probe'))] for x in C]
-    write_jobs(a.outdir, 'e0', gr, 64)
+def read_rows(d, tag):
+    out = {}
+    for f in sorted(os.listdir(d)):
+        if f.startswith(tag + '_') and f.endswith('.jsonl'):
+            for l in open(f'{d}/{f}'): r = json.loads(l); out[r['rid']] = r
+    return out
 
 
 def read_phase(d, tag='x2a'):
-    out = {}
-    for f in sorted(os.listdir(d)):
-        if f.startswith(tag) and f.endswith('.jsonl'):
-            for l in open(f'{d}/{f}'): r = json.loads(l); out[(r['meta']['hid'], r['meta']['arm'])] = r
-    return out
+    return {(r['meta']['hid'], r['meta']['arm']): r for r in read_rows(d, tag).values()}
 
 
 TE_ID = 248069     # </think> (Qwen3.5 tokenizer; verified against tok at build time)
@@ -121,54 +108,151 @@ def fmt_ok(text, x):
     return '\\boxed' in ans
 
 
-def arms_list(t_b, rank, wq=64):
-    E = 10 ** 9; A = []
-    A.append(('R0', None, [])); A.append(('EX', None, [f'stopq@{L2S(ALL)}']))
-    A.append(('F_all_256', dict(kind='F', layers=ALL, t0=t_b, nw=256), [])); A.append(('F_all_end', dict(kind='F', layers=ALL, t0=t_b, nw=E), []))
-    for k in 'VOR':
-        for wn, nw in (('1', 1), ('256', 256), ('end', E)): A.append((f'{k}_all_{wn}', dict(kind=k, layers=ALL, t0=t_b, nw=nw), []))
+# ------------------------------------------------------------------ gates
+def gates(a, tok):
+    _, C = items(a.pdir)
+    gp = [[row(f"p{x['pi']}", f"p{x['pi']}", ids_of(tok, x), SEED0 + x['pi'], 1, n_end=512, meta=dict(item=x['id'], arm='R0'))] for x in C[:16]]
+    write_jobs(a.outdir, 'gpar', gp, 64)
+    gn = [[dict(r, arm=dict(kind='G', layers=ALL, t0=E_, nw=0)) for r in gr] for gr in gp]
+    write_jobs(a.outdir, 'gparh', gn, 64)
+    g0, g0q = [], []
+    for x in C[:4]:
+        ids = ids_of(tok, x); g = f"g{x['pi']}"; s = SEED0 + x['pi']; st1 = [1, [f'stopq@{L2S(ALL)}']]
+        g0.append([row(f'{g}_PERT', g, ids, s, 1, sched=[st1, [64, [f'perturb:{s}:0.05@{L2S(ALL)}']]], n_end=96, meta=dict(arm='PERT')),
+                   row(f'{g}_DIN', g, ids, s, 1, sched=[st1, [64, [f'dinit:{s}:0.05@{L2S(ALL)}']]], n_end=96, klref=f'{g}_PERT',
+                       arm=dict(kind='G', layers=ALL, t0=E_, nw=0), meta=dict(arm='DIN')),
+                   row(f'{g}_EX', g, ids, s, 1, sched=[st1], n_end=96, klref=f'{g}_PERT', meta=dict(arm='EX'))])
+        # G0q: deployed quad rows (PW queue on). DIRECT: newest PW value += eps rms N(0,1) (re-packed fp8, the applied change p_7 dv^T);
+        # DCH: the same applied change put into D (codec untouched); BASE: none. KL(DIRECT || DCH) vs KL(DIRECT || BASE), steps 64-71 / 64-95.
+        gq = f"q{x['pi']}"
+        g0q.append([row(f'{gq}_DIRECT', gq, ids, s, 1, sched=[[64, [f'qperturb:{s}:0.5@{L2S(ALL)}']]], n_end=96, meta=dict(arm='DIRECT')),
+                    row(f'{gq}_DCH', gq, ids, s, 1, sched=[[64, [f'qdinit:{s}:0.5@{L2S(ALL)}']]], n_end=96, klref=f'{gq}_DIRECT',
+                        arm=dict(kind='G', layers=ALL, t0=E_, nw=0), meta=dict(arm='DCH')),
+                    row(f'{gq}_BASE', gq, ids, s, 1, n_end=96, klref=f'{gq}_DIRECT', meta=dict(arm='BASE'))])
+    write_jobs(a.outdir, 'g0', g0, 64)
+    write_jobs(a.outdir, 'g0q', g0q, 64)
+
+
+# ------------------------------------------------------------------ Phase A
+def exp2a(a, tok):
+    P, _ = items(a.pdir); groups = []
+    arms = [('QQ', []), ('JE', [f'stopq@{L2S(J)}']), ('OE', [f'stopq@{L2S(OUT)}']), ('EE', [f'stopq@{L2S(ALL)}'])]
+    for x in P:
+        ids = ids_of(tok, x); g = f"c{x['pi']:03d}"; meta = dict(hid=g, item=x['id'], task=x['kind'], pi=x['pi'])
+        groups.append([row(f'{g}_{an}', g, ids, SEED0 + x['pi'], 1, acts, meta=dict(meta, arm=an)) for an, acts in arms])
+    write_jobs(a.outdir, 'x2a', groups, 240)
+
+
+# ------------------------------------------------------------------ Exp 0
+def calib(a):
+    _, C = items(a.pdir)
+    return [x for x in C if x['kind'] == 'math'][:a.n - a.n // 4] + [x for x in C if x['kind'] == 'struct'][:a.n // 4]
+
+
+def e0gen(a, tok):
+    gr = [[row(f"e0_{x['pi']}", f"e0_{x['pi']}", ids_of(tok, x), SEED0 + x['pi'], 1, n_end=a.T, meta=dict(item=x['id'], task=x['kind'], arm='R0'))] for x in calib(a)]
+    write_jobs(a.outdir, 'e0gen', gr, 64)
+
+
+def e0probe(a, tok):
+    H = read_rows(a.phase, 'e0gen'); gr = []; sens = {}
+    for x in calib(a):
+        r = H[f"e0_{x['pi']}"]; rid = f"e0p_{x['pi']}"
+        gr.append([row(rid, rid, r['prompt_ids'], r['seed'], 1, hist=r['gen'], after='forced', n_end=len(r['gen']), probe=1,
+                       meta=dict(item=x['id'], task=x['kind'], arm='R0probe', src=r['rid']))])
+        sens[rid] = f"{a.sens}/sens_{r['rid']}.npz"
+    write_jobs(a.outdir, 'e0probe', gr, 64, extra_fn=lambda rows: dict(sens={r['rid']: sens[r['rid']] for r in rows}, sens_n0=a.n0))
+
+
+# ------------------------------------------------------------------ answer window: B2T reproduction
+def x4(a, tok):
+    P, _ = items(a.pdir); D = items_d(a.pdir_d); cs = [x for x in P if x['kind'] == 'struct']
+    assert len(cs) == 40 and len(D) >= 100
+    h = []
+    for x in D:
+        ids = ids_of(tok, x); g = f"d{x['pi']}"; meta = dict(hid=g, item=x['id'], task=x['kind'], pi=x['pi'], plan='HX1017')
+        h.append([row(f'{g}_HXR0', g, ids, SEED0 + x['pi'], 1, meta=dict(meta, arm='HXR0')),
+                  row(f'{g}_EE', g, ids, SEED0 + x['pi'], 1, [f'stopq@{L2S(ALL)}'], meta=dict(meta, arm='EE'))])
+    write_jobs(a.outdir, 'x4h', h, 240, extra=dict(plan='HX1017'))
+    b = []
+    for x in D + cs:
+        ids = ids_of(tok, x); g = f"d{x['pi']}" if x['pi'] >= 2000 else f"c{x['pi']:03d}"
+        b.append([row(f'{g}_B2T', g, ids, SEED0 + x['pi'], 1, meta=dict(hid=g, item=x['id'], task=x['kind'], pi=x['pi'], plan='B2T', arm='B2TR0'))])
+    write_jobs(a.outdir, 'x4b', b, 240, extra=dict(plan='B2T'))
+
+
+# ------------------------------------------------------------------ Exp 1
+def forced_arms(t_b, W, fut):
+    A = [('R0', None, []), ('EX', None, [f'stopq@{L2S(ALL)}']), ('F_W', dict(kind='F', layers=ALL, t0=t_b, nw=W), [])]
+    for k, nw in (('X', 1), ('X', W), ('Xw', W), ('V', 1), ('V', W), ('O', W), ('R', W)):
+        c = dict(kind=k, layers=ALL, t0=t_b, nw=nw)
+        if k in ('X', 'Xw'): c['fut'] = fut
+        A.append((f"{k}_{'1' if nw == 1 else 'W'}", c, []))
     for g, Lg in GROUPS.items():
-        for k in 'VOR':
-            for wn, nw in (('1', 1), ('256', 256)): A.append((f'{k}_{g}_{wn}', dict(kind=k, layers=Lg, t0=t_b, nw=nw), []))
-    return [(n, dict(c, rank=rank, wq=wq) if c else None, acts) for n, c, acts in A]
+        for k in ('X', 'V', 'R'):
+            c = dict(kind=k, layers=Lg, t0=t_b, nw=W)
+            if k == 'X': c['fut'] = fut
+            A.append((f'{k}_{g}_W', c, []))
+    return A
+
+
+def free_arms(t_b):
+    A = [('R0', None, []), ('EX', None, [f'stopq@{L2S(ALL)}']), ('F_end', dict(kind='F', layers=ALL, t0=t_b, nw=E_), [])]
+    for k in 'VOR': A.append((f'{k}_end', dict(kind=k, layers=ALL, t0=t_b, nw=E_), []))
+    for k in 'VR': A.append((f'{k}_256', dict(kind=k, layers=ALL, t0=t_b, nw=256), []))
+    return A
 
 
 def exp1(a, tok):
     assert tok.convert_tokens_to_ids('</think>') == TE_ID
-    P, _ = items(a.pdir); X = {f"c{x['pi']:03d}": x for x in P}; ph = read_phase(a.phase)
-    T, Aset = [], []
-    for hid in sorted(X):
+    P, _ = items(a.pdir); D = items_d(a.pdir_d); X = {f"c{x['pi']:03d}": x for x in P}; X.update({f"d{x['pi']}": x for x in D})
+    ph = read_phase(a.phase); b2 = read_phase(a.x4dir, 'x4b')
+    T = []
+    for hid in sorted(k for k in X if k.startswith('c')):
         r = ph.get((hid, 'QQ'))
-        if r is None: continue
-        g = r['gen']
-        if TE_ID not in g and not r['stopped']: T.append((hid, r, 1024))
+        if r is not None and TE_ID not in r['gen'] and not r['stopped']: T.append((hid, r, 1024))
     T = T[:40]
     loss, kept = [], []
-    for hid in sorted(X):
-        r = ph.get((hid, 'QQ'))
-        if r is None or TE_ID not in r['gen'] or not r['stopped']: continue
+    for (hid, arm), r in sorted(b2.items()):
+        if TE_ID not in r['gen'] or not r['stopped']: continue
         te = len(r['gen']) - 1 - r['gen'][::-1].index(TE_ID)
         (kept if fmt_ok(tok.decode(r['gen']), X[hid]) else loss).append((hid, r, te + 1))
+    loss.sort(key=lambda z: X[z[0]]['pi']); kept.sort(key=lambda z: X[z[0]]['pi'])
     Aset = (loss + kept)[:32]
-    sel = dict(T=[h for h, _, _ in T], A=[h for h, _, _ in Aset], A_loss=[h for h, _, _ in loss[:32]], n_T_available=None)
-    for win, S, extra in (('T', T, 4096), ('A', Aset, 2048)):
-        free, forced = [], []
+    sel = dict(T=[h for h, _, _ in T], A=[h for h, _, _ in Aset], A_loss=[h for h, _, _ in loss][:32], n_T_available=len(T), n_A_loss=len(loss), n_A_kept=len(kept))
+    for win, S, plan in (('T', T, 'HX1017'), ('A', Aset, 'B2T')):
+        recg, fog, frg, Wd = [], [], [], {}
         for hid, r, t_b in S:
-            x = X[hid]; ids = r['prompt_ids'] if 'prompt_ids' in r else ids_of(tok, x); seed = r['seed']; hist = r['gen']
-            meta = dict(hid=hid, item=x['id'], task=x['kind'], window=win, t_b=t_b, fmt_loss=hid in sel['A_loss'])
-            fr, fo = [], []
-            for an, arm, acts in arms_list(t_b, a.rank):
-                fr.append(row(f'{hid}{win}_{an}', f'{hid}{win}', ids, seed, t_b, acts, hist=hist[:t_b], n_end=t_b + extra, arm=arm, meta=dict(meta, arm=an, row='free')))
-                if an.endswith('_end'): continue        # forced KL window = the 256 writes from t_b: an *_end arm equals its *_256 arm there
-                fo.append(row(f'{hid}{win}f_{an}', f'{hid}{win}f', ids, seed, t_b, acts, hist=hist, after='forced', n_end=min(len(hist), t_b + 320),
-                              klref=None if an == 'EX' else f'{hid}{win}f_EX', arm=arm, meta=dict(meta, arm=an, row='forced')))
-            free.append(fr); forced.append(fo)
-        write_jobs(a.outdir, f'x1{win}', free, a.per_job)
-        write_jobs(a.outdir, f'x1{win}f', forced, a.per_job)
+            W = min(256, len(r['gen']) - t_b - HOR - 1)
+            if W >= 32: Wd[hid] = W
+        # record pass (forced R0 along the history, q/k/a/b from t_b) -> future reads for the X / Xw arms
+        for hid, r, t_b in S:
+            if hid not in Wd: continue
+            x = X[hid]; meta = dict(hid=hid, item=x['id'], task=x['kind'], window=win, t_b=t_b, W=Wd[hid], plan=plan, arm='REC', row='record')
+            recg.append([row(f'{hid}{win}r', f'{hid}{win}r', r['prompt_ids'], r['seed'], t_b, hist=r['gen'], after='forced', n_end=t_b + Wd[hid] + HOR + 1,
+                             record=t_b, meta=meta)])
+        rj = write_jobs(a.outdir, f'x1rec{win}', recg, 64, extra=dict(plan=plan))
+        fut = {rw['meta']['hid']: f'{OUTD}/{nm}.jsonl.rec_{rw["rid"]}.npz' for nm, rows in rj for rw in rows}
+        for hid, r, t_b in S:
+            x = X[hid]; ids = r['prompt_ids']; seed = r['seed']; hist = r['gen']
+            meta = dict(hid=hid, item=x['id'], task=x['kind'], window=win, t_b=t_b, plan=plan, fmt_loss=hid in sel['A_loss'])
+            if hid in Wd:
+                W = Wd[hid]
+                fog.append([row(f'{hid}{win}f_{an}', f'{hid}{win}f', ids, seed, t_b, acts, hist=hist, after='forced', n_end=t_b + W + 1,
+                                klref=None if an == 'EX' else f'{hid}{win}f_EX', arm=arm, meta=dict(meta, arm=an, row='forced', W=W))
+                            for an, arm, acts in forced_arms(t_b, W, fut[hid])])
+            frg.append([row(f'{hid}{win}_{an}', f'{hid}{win}', ids, seed, t_b, acts, hist=hist[:t_b], n_end=16384, arm=arm, meta=dict(meta, arm=an, row='free'))
+                        for an, arm, acts in free_arms(t_b)])
+        write_jobs(a.outdir, f'x1{win}f', fog, a.per_job, extra=dict(plan=plan))
+        write_jobs(a.outdir, f'x1{win}', frg, a.per_job, extra=dict(plan=plan))
     json.dump(sel, open(f'{a.outdir}/x1_selection.json', 'w'), indent=1)
 
 
+# ------------------------------------------------------------------ Exp 2 Phase B
 def exp2b(a, tok):
+    A2 = json.load(open(a.x2a_json))['all']['EE_minus_JE']
+    if not (A2['lo'] > 0):
+        print('Phase B NOT BUILT: the all<J effect did not reproduce in Phase A (EE - JE nostop', A2, ')'); return
     P, _ = items(a.pdir); X = {f"c{x['pi']:03d}": x for x in P}; ph = read_phase(a.phase)
     disc, conc, skip = [], [], []
     for hid in sorted(X):
@@ -179,25 +263,30 @@ def exp2b(a, tok):
         (disc if je['stopped'] != ee['stopped'] else conc).append((hid, n, je, ee))
     S = disc + conc[:32]; groups = []
     for hid, n, je, ee in S:
-        x = X[hid]; ids = ee['prompt_ids'] if 'prompt_ids' in ee else ids_of(tok, x); s = ee['seed']; g = f'{hid}b'
-        st_all = [1, [f'stopq@{L2S(ALL)}']]; st_J = [1, [f'stopq@{L2S(J)}']]; src = f'{g}_SRC'
+        x = X[hid]; ids = ee['prompt_ids']; s = ee['seed']; g = f'{hid}b'
+        st_all = [1, [f'stopq@{L2S(ALL)}']]; st_J = [1, [f'stopq@{L2S(J)}']]; src = f'{g}_SRC'; pre = ee['gen'][:n]
+        tE, tJ = ee['gen'][n], je['gen'][n]
         meta = dict(hid=hid, item=x['id'], task=x['kind'], n_div=n, disc=hid in [h for h, *_ in disc], je_stop=je['stopped'], ee_stop=ee['stopped'])
-        groups.append([
-            row(src, g, ids, s, n, sched=[st_J], hist=ee['gen'][:n], after='forced', n_end=n + 1, meta=dict(meta, arm='SRC')),
-            row(f'{g}_BASE', g, ids, s, n, sched=[st_all], hist=ee['gen'][:n], meta=dict(meta, arm='BASE')),
-            row(f'{g}_JEREP', g, ids, s, n, sched=[st_J], hist=ee['gen'][:n], meta=dict(meta, arm='JEREP')),
-            row(f'{g}_SWAP', g, ids, s, n + 1, sched=[st_all], hist=ee['gen'][:n] + [je['gen'][n]], meta=dict(meta, arm='SWAP')),
-            row(f'{g}_INJP', g, ids, s, n, sched=[st_all, [n, [f'inject:{src}:+1@{L2S(OUT)}']]], hist=ee['gen'][:n], meta=dict(meta, arm='INJP')),
-            row(f'{g}_INJM', g, ids, s, n, sched=[st_all, [n, [f'inject:{src}:-1@{L2S(OUT)}']]], hist=ee['gen'][:n], meta=dict(meta, arm='INJM'))])
+        G = [row(src, g, ids, s, n, sched=[st_J], hist=pre, after='forced', n_end=n + 1, meta=dict(meta, arm='SRC'))]
+        for prec, st in (('EE', st_all), ('JE', st_J)):
+            for tn, tk in (('EE', tE), ('JE', tJ)):
+                G.append(row(f'{g}_{prec}tok{tn}', g, ids, s, n + 1, sched=[st], hist=pre + [tk], meta=dict(meta, arm=f'{prec}tok{tn}')))
+        G.append(row(f'{g}_INJP', g, ids, s, n, sched=[st_all, [n, [f'inject:{src}:+1@{L2S(OUT)}']]], hist=pre, meta=dict(meta, arm='INJP')))
+        G.append(row(f'{g}_INJM', g, ids, s, n, sched=[st_all, [n, [f'inject:{src}:-1@{L2S(OUT)}']]], hist=pre, meta=dict(meta, arm='INJM')))
+        groups.append(G)
     write_jobs(a.outdir, 'x2b', groups, 240)
     json.dump(dict(disc=[h for h, *_ in disc], conc_used=[h for h, *_ in conc[:32]], n_conc=len(conc), skipped=skip), open(f'{a.outdir}/x2b_selection.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('cmd'); p.add_argument('outdir'); p.add_argument('phase', nargs='?')
-    p.add_argument('--pdir', default='/SSD/actquant_rloop/E-0185/prompts_c'); p.add_argument('--rank', type=int, default=8)
-    p.add_argument('--n', type=int, default=16); p.add_argument('--T', type=int, default=1536); p.add_argument('--per-job', type=int, default=258)
-    a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('cmd'); p.add_argument('outdir'); p.add_argument('rest', nargs='*')
+    p.add_argument('--pdir', default='/SSD/actquant_rloop/E-0185/prompts_c'); p.add_argument('--pdir_d', default='/SSD/actquant_rloop/E-0185/prompts_d')
+    p.add_argument('--n', type=int, default=16); p.add_argument('--T', type=int, default=1536); p.add_argument('--n0', type=int, default=128)
+    p.add_argument('--per-job', type=int, default=258)
+    a = p.parse_args(); R = a.rest
+    if a.cmd == 'e0probe': a.phase, a.sens = R
+    if a.cmd == 'exp1': a.phase, a.x4dir = R
+    if a.cmd == 'exp2b': a.phase, a.x2a_json = R
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(TOKP)
-    dict(exp2a=exp2a, gates=gates, exp0=exp0, exp1=exp1, exp2b=exp2b)[a.cmd](a, tok)
+    dict(gates=gates, exp2a=exp2a, e0gen=e0gen, e0probe=e0probe, x4=x4, exp1=exp1, exp2b=exp2b)[a.cmd](a, tok)

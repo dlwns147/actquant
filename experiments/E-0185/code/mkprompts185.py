@@ -5,7 +5,7 @@
 import json, glob, re, random, hashlib, sys, os
 import pyarrow as pa, pyarrow.ipc as ipc
 OUT, TAG, NM, NS = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); os.makedirs(OUT, exist_ok=True)
-SEEDS = {'a': 182, 'b': 1822, 'c': 1855}; IDX0 = {'a': 182000, 'b': 183000, 'c': 185000}
+SEEDS = {'a': 182, 'b': 1822, 'c': 1855, 'd': 1856}; IDX0 = {'a': 182000, 'b': 183000, 'c': 185000, 'd': 186000}
 norm = lambda s: re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9]+', ' ', s.lower())).strip()
 def grams(s, n=8):
     w = norm(s).split(); return {' '.join(w[i:i + n]) for i in range(max(0, len(w) - n + 1))}

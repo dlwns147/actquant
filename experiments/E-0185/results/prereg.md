@@ -1,87 +1,103 @@
-# E-0185 pre-registration (frozen before any E-0185 GPU output exists; code sha256 in results/prereg_code.sha256)
+# E-0185 pre-registration v2 (after review v1; frozen before any E-0185 GPU output exists; code sha256 in results/prereg_code.sha256)
+v1 (sha ad9c138c...7a85, results/prereg_v1.md) is superseded in full; no GPU output existed when v2 was written.
 
 Question: under HX1017 + quad (Qwen3.5-4B, AWQ W4, KIVI K3 g128, PW-S8, subtractive quad dither on 2-bit heads; 6,997,856 B), is the
-behavioural damage of the per-write state residual carried by the part of the residual that future queries read (read-visible), rather
-than by its size; and why does exact state on all layers stop LESS often than exact state on J = {11,12,14} on fresh prompts (E-0184 D1-nb)?
+damage of a per-write state residual carried by the part that future reads see (read-visible), rather than by its size; can a write-time
+(causal) estimate find that part; and why does exact state on all layers stop LESS often than exact state on J = {11,12,14} (E-0184)?
 
 ## Engine (br185 = E-0184 br184q, fixed quad decode; code/hook185.py)
 Per step and head the kernel decodes O, reads o = (a S + k delta^T)^T q over S = O + 8 fp8 PW terms, then encodes
-O' = a (I - beta k k^T) O + R0 v0^T. Residual of write t: E_t = dec(Q(O'_t)) - O'_t, with O'_t read from the kernel's scratch X
-(CHK = 1 on the S-plan launch) and the decode of the next step (2-bit: phase TT; unit-tested bitwise against d170._dec_codes).
-First consumer (source-verified, T4): step t+1 through A_{t+1}: delta o_{t+1} = E_t^T r_{t+1}, r_{t+1} = a (I - beta k k^T) q_{t+1}.
-Removal channel: S_arm = S_codec + D, D <- A_t D each step, o_t += (A_t D_{t-1})^T q_t, D <- D - dE_t at window writes (exact
-superposition of the linear state map; T6: F-to-end == exact-from-t0 to 3e-8 on a toy codec; dinit == perturbed state).
+O' = a (I - beta k k^T) O + R0 v0^T. Residual of write t: E_t = dec(Q(O'_t)) - O'_t (O'_t from the kernel scratch X, CHK = 1; next-step
+decode, 2-bit phase TT; bitwise == d170._dec_codes). First consumer: step t+1 through A_{t+1}; a read at s sees E_t^T g_{t,s},
+g_{t,s} = A_{t+1} ... A_s q_s. Removal channel: S_arm = S_codec + D (fp32, outside the codec, no re-encoding change), D <- A_t D each step,
+o_t += (A_t D_{t-1})^T q_t, D <- D - dE_t at window writes (exact superposition of the linear state map; T6).
 
 ## Prompts
-Batch c (code/mkprompts185.py = E-0182 generator, tag c, seed 1855): 180 DeepScaleR math + 48 JSON-struct, 0 overlap with batches a/b
-(src_row and text). Main panel P = math[:160] + struct[:40] (Exp 1 + 2); calibration C = math[160:180] + struct[40:48] (Exp 0 only).
-math.json sha256 d972842f...916f, struct.json fa780290...3002. Seeds 185000 + item index, common to all arms of an item.
+Batch c (results/prompts_c; E-0182 generator, seed 1855): main panel P = math[:160] + struct[:40] (Phase A, Exp 1 thinking, Exp 2);
+calibration C = math[160:180] + struct[40:48] (gates, Exp 0). Batch d (results/prompts_d; same generator, tag d seed 1856, struct only,
+120 items, 0 text overlap with c; struct sha bba72a0e...777f): answer-window B2T reproduction. Seeds 185000 + item index (d: 185000 + 2000 + i),
+common to every arm of an item.
 
-## Gates (smoke, before the experiments; a failed gate stops the dependent experiment)
-- P (parity): 16 C rows, 512 tokens: graph vs eager plain path, and eager vs eager with the hook installed and a null arm on every row
-  (CHK = 1, D = 0). Required: eager == eager+null-hook bitwise 16/16 (graph vs eager reported; if not bitwise, every Exp 1 arm and its
-  R0 control run eager in the same job anyway).
-- G0 (channel on the real engine): mode-0 rows; at t = 64 PERT adds eps N(0,1) rms (eps 0.05, all layers) to the f32 slab, DIN puts the
-  same tensor into D. Required: mean KL(PERT || DIN) over steps 64-95 (before any token divergence) <= 0.05 x KL(PERT || EX) on 4/4 rows.
-- Smoke on 1 item per probe before each experiment's full run.
+## Gates (a failed gate stops the dependent experiment; smoke on 1 item before each full run)
+- P (parity): 16 C rows, 512 tokens: graph vs eager, eager vs eager + hook with a null arm (G, D = 0) on every row. Required: eager ==
+  eager+null-hook bitwise 16/16 (graph vs eager reported; Exp 1 arms and their R0 controls always run eager in the same job).
+- G0 (mode-0 channel): 4 C rows, stopq all at t = 1; at t = 64 PERT adds eps N(0,1) rms (eps 0.05) to the f32 slab, DIN puts the same tensor
+  into D. Required: mean KL(PERT || DIN) over steps 64-95 (up to the first token divergence) <= 0.05 x KL(PERT || EX), 4/4.
+- G0q (real deployed engine, quad rows, PW queue on): at t = 64 DIRECT adds eps rms N(0,1) (eps 0.5) to the newest PW value vector v_7 on all
+  layers (re-packed fp8; the applied change dv after packing); DCH puts p_7 dv^T into D with the codec untouched; BASE nothing.
+  Required: mean KL(DIRECT || DCH) <= 0.05 x KL(DIRECT || BASE) over steps 64-95, 4/4 (64-71 also reported: before the entry rolls into O).
 
-## Exp 0 (runtime facts; no decision except the rank rule)
-16 C prompts (12 math, 4 struct), deployed free rows from p0 to 1,536 tokens, probes on all 24 GDN layers / 768 heads. Reported per head,
-per bit width and per layer: quantiles of a_t and beta_t ||k_t||^2; fraction of steps where A_t = a_t (I - beta k k^T) expands
-(a max(1, |1 - beta ||k||^2|) > 1); ||E_t||^2; alignment kappa = sum ||E_t^T r_{t+1}||^2 / sum (||E_t||^2 ||r_{t+1}||^2 / K);
-sum ||E_t^T q_{t+1}||^2 / sum ||E_t^T r_{t+1}||^2 (wrong-consumer check); causal capture capV_r = 1 - sum ||E_t^T (I - U_r U_r^T) r_{t+1}||^2 /
-sum ||E_t^T r_{t+1}||^2 (U_r from queries up to t, window 64) vs the same with a random rank-r subspace (capR_r), r in {4, 8, 16, 32};
-energy fraction ||U_r U_r^T E_t||^2 / ||E_t||^2; signed lag autocorrelation rho(l) of x_t = E_t^T r_{t+1}, l = 1..32, and its sum.
-FROZEN RANK RULE: r = smallest of {4, 8, 16, 32} with pooled (all quantised heads, energy weighted) capV_r >= 0.5; none -> 32.
-Predictions (mine): A_t never expands (fraction 0: a <= 1, beta in (0, 1), ||k|| = 1); kappa in [1, 4] for 2-bit heads; q-vs-r ratio in
-[0.9, 1.3]; capV_8 in [0.4, 0.8] with capR_8 ~ 8/128; rank rule picks 8 or 16; V-energy fraction at r = 8 in [0.05, 0.2]; lag sum of rho
-for 2-bit heads <= 0 (quad residuals anti-correlated, as E-0182 measured on the state).
+## Exp 0 (predictors vs the oracle; frozen criterion, no arm decision)
+e0gen: 16 C prompts (12 math, 4 struct), deployed free rows from p0 to 1,536 tokens (graph). sens185: HF model (bf16 = the W4 AWQ weights
+dequantised, FP state, torch chunk path) on each history: G_s = d/do_s sum_{t >= s} log p_t(y_t), y_t ~ p_t (T = 1, S = 2 draws), o = the
+GDN core output (norm input) of every linear layer, stored for n >= 128. e0probe: probes forced along the same histories (eager), all 24
+GDN layers / 768 heads. Runtime facts as in v1 (a_t, beta ||k||^2, expansion fraction, kappa, q-vs-r, capV_r / capR_r, V-energy fraction,
+lag autocorrelation) are reported. Oracle slots: every 16th write per (history, layer), once the 64-query ring is full, E_t is propagated
+over the next 64 reads of the same history: ORACLE = sum_s ||E_t^T g_{t,s}||^2; FISHER ORACLE = sum_s mean_S (G_s . E_t^T g_{t,s})^2 (slots with
+full G coverage). Predictors known at write time: e2 = ||E_t||^2; omega = sum_k ||E_t[k,:]||^2 omega_hk with the static STEPQuant omega
+(arXiv 2609.38169: E[g_k^2]; here E[r_k^2] pooled over the run); causal = (h_eff / 64) sum over the last 64 reads ||E_t^T r||^2, h_eff = sum_i abar^(2i);
+ev8 = ||U_8 U_8^T E_t||^2 (U_8 = top-8 subspace of the last 64 queries; the Exp 1 V arm's direction).
+Orderings: (A) across heads WITHIN WIDTH: per (history, slot time, bit width) Spearman over heads (all layers) of predictor vs target,
+mean per history; (B) temporal within head: per (history, layer, head) Spearman over slots. Bootstrap over the 16 histories (paired).
+FROZEN: CAUSAL_CAPTURES iff (A, oracle) rho(causal) - rho(e2) > 0 with CI excluding 0; CAUSAL_REPRODUCES_ORACLE iff (A, oracle) rho(causal) CI
+lower bound >= 0.5. Also reported: rho(causal) - rho(omega), rho(ev8) - rho(e2), rho(omega) - rho(e2), the Fisher target, ordering (B), by width.
+Use in Exp 1: if CAUSAL_CAPTURES fails, the free causal arms (V_end, O_end, V_256) are still run but any V null is read as "causal predictor
+inadequate", never as rejection; the coordinator is told before Exp 1 starts.
+Predictions (mine): A_t never expands; CAUSAL_CAPTURES yes (causal - e2 rho > 0.2); CAUSAL_REPRODUCES_ORACLE no (rho(causal) ~ 0.4-0.7:
+reads beyond 64 steps and q drift); omega beats e2 but is below causal (static omega cannot follow the time-varying read direction);
+ev8 between e2 and causal; the Fisher target ranks heads close to the oracle (rho(oracle, oraclew) high) but with layer-dependent scale.
 
-## Exp 2 Phase A (2x2; also the source of Exp 1's histories)
-P, free full-cap rows (16,384) from p0: QQ (deployed), JE (stopq@J at t = 1), OE (stopq@the other 21 layers), EE (stopq@all 24).
-Outcome nostop. Reported: levels, EE - JE, rescues vs QQ, interaction (QQ - JE) - (OE - EE), discordant counts; by task.
-Predictions: the anomaly replicates in sign (EE nostop > JE nostop; E-0184 batch a +5.5 pp [1.0, 10.5]) but its CI may include 0 at n = 200;
-OE rescue < JE rescue; negative interaction (the two exact regions are not additive).
+## Exp 2 Phase A (2x2; also the source of the thinking-window histories)
+P, free full-cap rows (16,384) from p0: QQ (deployed), JE (stopq@J at t = 1), OE (stopq@the other 21 layers), EE (stopq@all 24). Outcome
+nostop. Reported: levels, EE - JE, rescues vs QQ, interaction (QQ - JE) - (OE - EE), discordant counts, by task.
+Predictions: EE nostop > JE nostop in sign (E-0184 batch a +5.5 pp [1.0, 10.5]), CI may include 0 at n = 200; OE rescue < JE rescue.
+
+## Answer window: B2T format-deficit reproduction (x4) + HX1017 headroom
+x4h (plan HX1017): batch d R0 and EE (stopq all at t = 1) to the cap; x4b (plan B2T, /SSD/actquant_rloop/E-0183/plans/B2T.pt): R0 on batch d
++ batch c struct[:40] (HX R0 / EE of these from Phase A QQ / EE, same seeds). Format retained = a JSON object with all required keys after
+the last </think>. Reported paired: deficit HX - B2T, headroom EE - HX, EE - B2T (all, d, c). B2T_DEFICIT_REPRODUCED iff HX - B2T > 0 with
+CI excluding 0. Prediction: reproduced (E-0183 Zebra -61.7 was format loss), deficit >= 20 pp; HX headroom small (<= 5 pp).
 
 ## Exp 1 (CAUSE)
-Histories: Phase A QQ rows. T (thinking window): no </think> by 16,384, item order, first 40, branch t_b = 1024, free rows to t_b + 4,096,
-outcome y = </think> emitted within the 4,096 tokens (exit). A (answer window): </think> at te and stopped; format-loss rows first
-(struct: no JSON object with all required keys after the last </think>; math: no \boxed after it), then retained, item order, up to 32;
-t_b = te + 1, free rows to t_b + 2,048, outcome y = format retained. Forced rows (both windows, along the QQ history, 320 tokens):
-mechanism read dKL_X = mean over the 256 window steps of KL(EX || R0) - KL(EX || X).
-Arms (same seed per history): R0; EX = stopq@all at t_b (positive control); F_all_{256, end}; {V, O, R}_all_{1, 256, end};
-{V, O, R}_g_{1, 256} for G0 0-4, G1 5-9, G2 10-14, G3 15-19, G4 20-23 (all 24 layers covered). All quantised heads of the scope.
-V: dE = U U^T E (rank from the rule, window 64 queries up to t); O: alpha (I - U U^T) E; R: alpha W W^T E (W uniform random rank r per
-write); alpha sets ||dE||_F^2 = ||U U^T E||_F^2 per row, head and write (equal energy); F: dE = E. 'end' = every write to the end of the row.
-Added to the plan's one-write / 256-window arms: the 'end' arms, because E-0184 found behaviour moved only by sustained-to-the-end changes
-(one-shot null both ways); the forced KL window has 256 writes, where end == 256, so forced rows carry no end arms.
-Gates: G1 channel validity: median over histories of KL(EX || F_all_256) / KL(EX || R0) <= 0.25 (F removes the codec residual of O; the
-PW fp8 terms stay). G2 positive control: EX rescue (y(EX) - y(R0)) CI excludes 0 -> behavioural reading informative.
+Histories. T (thinking): Phase A QQ rows (HX1017) with no </think> by 16,384, item order, first 40, t_b = 1024. A (answer): x4b B2T R0 rows
+that emitted </think> at te and stopped; format-loss first, then retained, item order, up to 32; t_b = te + 1; all A rows run under B2T.
+Removal (every arm, every write in its window, every quantised head of its scope): dE = orthogonal projection of E_t onto an ordered K-side
+basis (whole directions, the last one on a random V-column prefix) with ||dE||^2 = (8/128) ||E_t||^2: FIXED rank 8, removed AND remaining
+energy matched per write; a basis with less energy removes all it has (shortfall recorded; attainable energy min(target, basis energy) and
+removed / target reported per arm). Bases: X ORACLE = top-8 eigenvectors of Omega_t = sum_{s=t+1..t+64} g g^T from the recorded future reads of
+the same history (record pass = forced R0 along the history; forced rows only: diagnosis); Xw = bottom-8 (unread within the horizon);
+V causal = top-8 subspace of the last 64 queries; O = random basis of V's complement; R = random basis of R^K; F = all of E (no matching).
+Forced rows (along the history, eager; window W_h = min(256, len - t_b - 65) writes, W_h >= 32 else no forced rows; mechanism read
+dKL_X = mean over the window of KL(EX || R0) - KL(EX || X); EX = stopq@all at t_b): R0, EX, F_W, X_1, X_W, Xw_W, V_1, V_W, O_W, R_W,
+{X, V, R}_g_W for G0 0-4, G1 5-9, G2 10-14, G3 15-19, G4 20-23.
+Free rows (to the 16,384 cap; the verdict): R0, EX, F_end, V_end, O_end, R_end, V_256, R_256. Outcome y: T = stopped by the cap
+(4,096-token exit y4k = local diagnostic only); A = format retained.
 FROZEN DECISIONS per window (code/ana185.py exp1):
-- mechanism (if G1): SUPPORTED iff dKL(V_all_256) - dKL(R_all_256) and dKL(V_all_256) - dKL(O_all_256) both > 0 with CIs excluding 0
-  AND dKL(V_all_256) >= 0.5 dKL(F_all_256); REJECTED iff the V - R CI includes 0 and |V - R| < dKL(F_all_256) / 3; else UNRESOLVED.
-- behaviour (if G1 and G2): the same rule on rescue y(X) - y(R0) with the *_all_end arms (V >= 0.5 F_all_end).
-  "V == R" (REJECTED) rejects the read-visible account.
-- sustained > one write: dKL(V_all_256) - dKL(V_all_1) CI excluding 0 (and behaviour V_all_256 - V_all_1 reported).
-- layer groups: V_g_256 dKL and rescue per group reported with V - R; no decision.
-Predictions (mine): G1 passes; G2 passes on T (EX rescue +10 to +25 pp) and possibly not on A; mechanism SUPPORTED on both windows
-(V recovers >= 50 % of F's dKL, O and R <= 25 %); behaviour SUPPORTED on T if G2 passes; dKL(V_256) > dKL(V_1); among groups G2 (10-14)
-has the largest V dKL. My uncertainty: persistent slow-decay heads keep E_t for hundreds of steps, read by queries outside the 64-query
-subspace, so V may carry clearly less than half of F (then UNRESOLVED, not REJECTED, unless V == R).
+- G1 channel: median KL(EX || F_W) / KL(EX || R0) <= 0.25. F strength adequate: dKL(F_W) > 0 with CI excluding 0.
+- mechanism (oracle): if G1 fails or F is not adequate: INADEQUATE, nothing read. SUPPORTED iff dKL(X_W) - dKL(R_W) > 0 and dKL(X_W) -
+  dKL(Xw_W) > 0, both CIs excluding 0. REJECTED iff the X - R CI includes 0 AND |X - R| < dKL(F_W) / 3 (an oracle null at adequate strength is
+  the ONLY rejection of the read-visible account). Else UNRESOLVED.
+- causal adequacy: V_W - R_W and V_W - O_W > 0 (CIs excl 0) and dKL(V_W) >= 0.5 dKL(X_W). A causal-only null = "predictor inadequate".
+- sustained: X_W - X_1 and V_W - V_1 (CIs) reported.
+- behaviour (free, at the cap; needs G2: EX rescue y(EX) - y(R0) > 0, CI excl 0): SUPPORTED iff y(V_end) - y(R_end) and y(V_end) - y(O_end)
+  > 0 (CIs excl 0) and rescue(V_end) >= 0.5 rescue(F_end); CAUSAL NULL iff V_end - R_end CI includes 0 (read as predictor inadequate unless the
+  oracle mechanism is REJECTED); else UNRESOLVED. Layer groups: X/V/R_g_W dKL and X - R, V - R per group reported, no decision.
+Predictions (mine): G0, G0q, G1 pass; F adequate on both windows; oracle mechanism SUPPORTED (X >= 2x R, Xw ~ 0); causal V adequate on T
+(V >= 0.5 X), possibly not on A (the answer's read direction changes at </think>); behaviour: G2 passes on T (EX rescue +10 to +25 pp) and A
+(B2T deficit); V_end rescue > R_end on T; G2 (layers 10-14) has the largest group X dKL.
 
-## Exp 2 Phase B (only items with a first divergence n* >= 2 between JE and EE)
-Items: every discordant item (nostop(JE_A) != nostop(EE_A)) + up to 32 concordant ones (controls). Rows per item (same seed): SRC (JE
-mode, forced along EE[:n*], source only); BASE (EE mode, forced to n*, then free); JEREP (JE mode, forced to n*, then free); SWAP (EE mode,
-token n* forced to JE's, then free); INJP / INJM (EE mode; at n* the outside-J layers' exact state += +/-(state(SRC) - state(BASE row))
-i.e. JE's signed outside-J error put into / sign-flipped into the exact row once, exact after). Outcome nostop at 16,384.
-Score: toward_X = (y(X) - y(BASE)) * s with s = nostop(JE_A) - nostop(EE_A) from Phase A (unbiased under a null manipulation; a sign
-from the Phase B replay would be biased, shown on synthetic data); JEREP's toward = the effect to explain in this job.
-FROZEN READING (discordant items): path change iff SWAP toward > 0 (CI excl 0) and >= 1/3 of JEREP's, while INJP - INJM CI includes 0;
-signed contribution iff INJP toward > 0 (CI excl 0) and INJP - INJM > 0 (CI excl 0); multi-write interaction iff SWAP, INJP and INJM
-toward all have CIs including 0 while JEREP toward > 0 (CI excl 0); otherwise unresolved; if JEREP toward is not > 0 (CI excl 0) the
-anomaly does not reproduce in the replay and nothing is read. Concordant items: every toward ~ 0 expected (s = 0 there; levels reported).
-Prediction (mine): path change (SWAP carries the effect; one-shot +/- injection does nothing, like E-0184's one-shot nulls).
+## Exp 2 Phase B (built ONLY if Phase A EE - JE nostop > 0 with CI excluding 0; else not run and reported as not reproduced)
+Items: discordant (nostop(JE_A) != nostop(EE_A)) + up to 32 concordant, first divergence n* >= 2. From the same pre-divergence state
+(EE[:n*] forced): 2x2 {precision EE = stopq all, JE = stopq J} x {token at n* = EE's, JE's}, then free to the cap; INJP / INJM (EE mode,
+at n* outside-J state += +/-(state(SRC) - state(row)), SRC = JE mode forced along EE[:n*]). toward(.) = (.) x s, s = nostop(JE_A) - nostop(EE_A).
+FROZEN READING (discordant): NOT REPRODUCED iff toward(JEtokJE - EEtokEE) is not > 0 (CI excl 0); else TOKEN (path change) iff mean token
+effect toward > 0 (CI excl 0) and mean precision effect CI includes 0; STATE iff precision > 0 (CI excl 0) and token CI includes 0; TOKEN + STATE
+iff both > 0; else UNRESOLVED; '+ signed outside-J contribution' iff STATE and INJP toward > 0 and INJP - INJM > 0 (CIs excl 0).
+Prediction (mine): Phase A does not reach CI > 0 at n = 200 (then Phase B is not run); if it does: TOKEN (path change).
 
-## Budget (16 GPU-h): gates + smokes 0.5; Exp 0 0.5; Phase A ~2; Exp 1 ~6-8 (eager; rate measured in the smoke; if the projection exceeds
-8 GPU-h the T and A panels are cut to the first 24 / 20 histories, in item order, before any Exp 1 output is read); Phase B ~1.5.
-Not run without the coordinator: Exp 3.
+## Not run now
+Exp 3 (solution) and the prospective equal-byte donor/recipient exchanges where our model disagrees with Eq. 8 / STEPQuant omega: only on the
+coordinator's order. Candidate solution family logged: error feedback (residual carried to the next write; arXiv 2611.38968) if X/V is confirmed.
+
+## Budget (16 GPU-h): gates + smokes 0.7; Exp 0 0.7; Phase A ~2.5; x4 ~1.5; Exp 1 ~8 (eager; rate from the smoke; if the projection exceeds
+8 GPU-h the T and A panels are cut to the first 24 / 20 histories in selection order before any Exp 1 output is read); Phase B ~1.5 if built.

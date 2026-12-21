@@ -63,24 +63,40 @@ for h, b in enumerate(bits):
 check('T2 16/32-bit pass-through', torch.equal(out[:, 5], d['aux'][:, L.heads[5][2]:L.heads[5][2] + K * V].float().reshape(n, K, V)) and
       torch.equal(out[:, 6], d['aux'][:, L.heads[6][2]:L.heads[6][2] + 2 * K * V].contiguous().view(torch.float32).reshape(n, K, V)))
 
-# ---------------- T3
+# ---------------- T3 matched-energy orthogonal-projection removal + oracle Omega
 nH, r = 4, 8
 E = torch.randn(2, nH, K, V)
 Q = torch.randn(2, nH, 64, K); U = HK.subspace(Q, r)
 check('T3 U orthonormal', torch.allclose(U.transpose(-1, -2) @ U, torch.eye(r).expand(2, nH, r, r), atol=1e-5))
-g = torch.Generator().manual_seed(1); W = HK.rand_subspace(2, nH, r, g, 'cpu')
-res = {}
-for kind in 'VORF':
-    dE, st = HK.removal(E, U, kind, W if kind == 'R' else None); res[kind] = (dE, st)
-eV = res['V'][1]['eV']
-check('T3 V removes U U^T E', torch.allclose(res['V'][0], U @ (U.transpose(-1, -2) @ E), atol=1e-5))
-for kind in 'OR':
-    check(f'T3 {kind} equal energy', torch.allclose(res[kind][1]['rem'], eV, rtol=1e-4), f"{float((res[kind][1]['rem'] / eV - 1).abs().max()):.2e}")
-check('T3 O orthogonal to the read subspace', float((U.transpose(-1, -2) @ res['O'][0]).abs().max()) < 1e-4)
-check('T3 R inside the random subspace', torch.allclose(W @ (W.transpose(-1, -2) @ res['R'][0]), res['R'][0], atol=1e-4))
-check('T3 F removes all', torch.equal(res['F'][0], E))
-check('T3 V error energy drops by e_V', torch.allclose(res['V'][1]['d2'], -eV, rtol=1e-3, atol=1e-2))
-check('T3 V read-visible removal on U reads', float((torch.einsum('nhk,nhkv->nhv', U[..., 0], E - res['V'][0])).abs().max()) < 1e-3)
+g = torch.Generator().manual_seed(1); perm = torch.randperm(V, generator=g)
+e2 = (E * E).sum((-2, -1)); target = e2 * (r / K)
+bases = dict(V=U, O=HK.rand_basis(2, nH, K - r, g, 'cpu', exclude=U), R=HK.rand_basis(2, nH, K, g, 'cpu'))
+check('T3 O basis orthogonal to U', float((U.transpose(-1, -2) @ bases['O']).abs().max()) < 1e-5)
+for kind, B in bases.items():
+    dE, att = HK.matched_removal(E, B, target, perm)
+    Rm = E - dE; cross = float(((Rm * dE).sum((-2, -1)) / e2).abs().max())
+    inside = float((B @ (B.transpose(-1, -2) @ dE) - dE).abs().max())
+    benergy = ((B.transpose(-1, -2) @ E) ** 2).sum((-2, -1))
+    ok_t = torch.where(benergy >= target, (att - target).abs() / target < 0.02, (att - benergy).abs() / benergy < 1e-4)
+    check(f'T3 {kind}: removal is an orthogonal projection of E (remaining = e2 - removed)', cross < 1e-5 and torch.allclose((Rm * Rm).sum((-2, -1)), e2 - att, rtol=1e-4), f'cross {cross:.1e}')
+    check(f'T3 {kind}: removal inside its basis span', inside < 1e-4, f'{inside:.1e}')
+    check(f'T3 {kind}: removed energy == target (2 %) or the whole basis energy (shortfall)', bool(ok_t.all()), f"rel {float(((att - target) / target).abs().max()):.3e}, shortfall heads {int((benergy < target).sum())}")
+dO, _ = HK.matched_removal(E, bases['O'], target, perm); check('T3 O removal invisible to U reads', float((U.transpose(-1, -2) @ dO).abs().max()) < 1e-4)
+Ec = torch.zeros_like(E); Ec[..., :2, :] = E[..., :2, :]          # energy only in 2 K-rows: a rank-8 random basis cannot reach the target
+Bc = torch.eye(K)[:, 2:10].expand(2, nH, K, 8)
+dc_, ac_ = HK.matched_removal(Ec, Bc, (Ec * Ec).sum((-2, -1)) * 0.5, perm); check('T3 shortfall: basis without energy removes ~0', float(ac_.max()) < 1e-6)
+# oracle Omega == brute force sum of g_s g_s^T with g_s = A_1 ... A_s q_s
+Hs, nn_ = 6, 3
+qf = torch.randn(Hs, nn_, K, dtype=torch.float64); kf = HK.l2n(torch.randn(Hs, nn_, K, dtype=torch.float64)); af = torch.rand(Hs, nn_, dtype=torch.float64); bf = torch.rand(Hs, nn_, dtype=torch.float64)
+Om = HK.oracle_omega(qf, kf, af, bf)
+bf_ = torch.zeros(nn_, K, K, dtype=torch.float64)
+for s_ in range(Hs):
+    gv = qf[s_].clone()
+    for u in range(s_, -1, -1): gv = af[u][:, None] * (gv - bf[u][:, None] * kf[u] * (kf[u] * gv).sum(-1, keepdim=True))
+    bf_ += gv[:, :, None] * gv[:, None, :]
+check('T3 oracle Omega == brute force', torch.allclose(Om, bf_, atol=1e-10), f'{float((Om - bf_).abs().max()):.1e}')
+Gm_ = HK.oracle_reads(qf, kf, af, bf).double(); Om2 = Gm_.transpose(-1, -2) @ Gm_
+check('T3 oracle_reads (vector recursion, fp32) Gm^T Gm == brute-force Omega', torch.allclose(Om2, bf_, rtol=1e-4, atol=1e-5 * float(bf_.abs().max())), f'{float((Om2 - bf_).abs().max() / bf_.abs().max()):.1e}')
 
 # ---------------- T4 linear superposition (fp64)
 def gdn(S, q, k, v, a, be, fq=False):
@@ -118,25 +134,45 @@ for rr_ in range(m): dt['aux'][rr_] = S0.half().reshape(-1)
 SS = torch.zeros(m, Hh, K, V)   # engine scratch layout [MF, H, K, V]
 hk = HK.Hook(NL=NL, H=Hh, Hk=Hk, dev=dev, seed=3)
 t0, T = 20, 60
-# rows: 0 deployed, 1 F to end, 2 V full rank to end, 3 V r=8 window 16, 4 G (dinit) channel, 5 perturbed state (gauss_D) -> compare 4 vs 5
-hk.add_arm(1, dict(kind='F', layers=[0], t0=t0, nw=10 ** 9, rank=8, wq=64))
-hk.add_arm(2, dict(kind='V', layers=[0], t0=t0, nw=10 ** 9, rank=K, wq=K))
-hk.add_arm(3, dict(kind='V', layers=[0], t0=t0, nw=16, rank=8, wq=64))
-hk.add_arm(4, dict(kind='G', layers=[0], t0=10 ** 9, nw=0, rank=8, wq=64))
-hk.wq = 32; hk.add_probe(0); hk.finalize(m); hk._L = {0: Lt}
-gq = torch.Generator().manual_seed(5)
-Sref = None; outs = {r_: [] for r_ in range(m)}; refo = []; exp_vis = []; Eprev = [None]
-for t in range(T):
+# rows: 0 deployed (probe), 1 F to end, 2 X oracle to end (futures from pass 1), 3 V window 16, 4 G (dinit) channel, 5 perturbed state
+HK.HOR = 8; HK.SW = 4
+import numpy as np
+inputs = []                     # pass 1: record row 0's reads (q, k, a, beta) -> future file for the X arm
+hk0 = HK.Hook(NL=NL, H=Hh, Hk=Hk, dev=dev, seed=3); hk0.add_record(0, 10); hk0.finalize(m); hk0._L = {0: Lt}
+gq0 = torch.Generator().manual_seed(5)
+dt0 = dict(codes=torch.zeros(m, 0, dtype=torch.uint8), aux=torch.zeros(m, Lt.NA, dtype=torch.float16), mode=torch.ones(m, dtype=torch.int32))
+for rr_ in range(m): dt0['aux'][rr_] = S0.half().reshape(-1)
+SS0 = torch.zeros(m, Hh, K, V)
+def toy_inputs(gq):
     qc = torch.randn(m * Hk, K, generator=gq); kc = torch.randn(m * Hk, K, generator=gq); vc = torch.randn(m * Hh, V, generator=gq)
     gc = -torch.rand(m * Hh, generator=gq) * 0.2; bc = torch.rand(m * Hh, generator=gq)
-    qc[:] = qc[:1].repeat(m, 1) if False else qc
-    # every row reads the same inputs (twins): broadcast row 0's inputs
     qc = qc.view(m, Hk, K)[:1].expand(m, Hk, K).reshape(m * Hk, K).contiguous(); kc = kc.view(m, Hk, K)[:1].expand(m, Hk, K).reshape(m * Hk, K).contiguous()
     vc = vc.view(m, Hh, V)[:1].expand(m, Hh, V).reshape(m * Hh, V).contiguous(); gc = gc.view(m, Hh)[:1].expand(m, Hh).reshape(-1).contiguous(); bc = bc.view(m, Hh)[:1].expand(m, Hh).reshape(-1).contiguous()
+    return qc, kc, vc, gc, bc
+for t in range(T + 10):
+    qc, kc, vc, gc, bc = toy_inputs(gq0); o = torch.zeros(m * Hh, V)
+    def run0():
+        q_ = HK.l2n(qc.view(m, Hk, K).float()).repeat_interleave(REP, 1) * K ** -0.5; k_ = HK.l2n(kc.view(m, Hk, K).float()).repeat_interleave(REP, 1)
+        st, o_ = gdn(dt0['aux'].float().reshape(m, Hh, K, V), q_, k_, vc.view(m, Hh, V), gc.view(m, Hh).exp(), bc.view(m, Hh))
+        o.view(m, Hh, V)[:] = o_; SS0[:] = st; dt0['aux'][:] = st.half().reshape(m, -1)
+    hk0.live = set(range(m)); hk0.n = {r_: t for r_ in range(m)}
+    hk0.layer(0, qc, kc, gc, bc, o, dt0, SS0, True, m, run0, torch.zeros(m, dtype=torch.long)); hk0.step_no += 1
+ra = hk0.record_arrays(0); check('T6 record arrays cover n0 .. n0+T-1', ra['n0'] == 10 and ra['q'].shape == (T, 1, Hk, K))
+np.savez(f'{os.environ.get("TMPD", "/tmp")}/fut185_test.npz', **ra)
+hk = HK.Hook(NL=NL, H=Hh, Hk=Hk, dev=dev, seed=3)
+hk.add_arm(1, dict(kind='F', layers=[0], t0=t0, nw=10 ** 9))
+hk.add_arm(2, dict(kind='X', layers=[0], t0=t0, nw=16, fut=f'{os.environ.get("TMPD", "/tmp")}/fut185_test.npz'))
+hk.add_arm(3, dict(kind='V', layers=[0], t0=t0, nw=16))
+hk.add_arm(4, dict(kind='G', layers=[0], t0=10 ** 9, nw=0))
+hk.wq = 32; hk.add_probe(0); hk.finalize(m); hk._L = {0: Lt}
+GS_ = torch.randn(1, 2, T, NL, Hh, V) * 0.1; hk.G = GS_; hk.Gn0 = 0
+gq = torch.Generator().manual_seed(5)
+Sref = None; outs = {r_: [] for r_ in range(m)}; refo = []; exp_vis = []; Eprev = [None]; Elist = []
+for t in range(T):
+    qc, kc, vc, gc, bc = toy_inputs(gq); inputs.append((qc, kc, vc, gc, bc))
     o = torch.zeros(m * Hh, V, dtype=torch.float32)
     if t == t0:     # G row 4 and perturbed row 5 (same tensor)
-        f = {0: dt['aux'][4].float().reshape(Hh, K, V)}
-        hk.init_D(4, 77, 0.05, [0], f)
+        hk.init_D(4, {0: 0.05 * HK.gauss_D(77, 0, Hh, dt['aux'][4].float().reshape(Hh, K, V))})
         dt['aux'][5] = (dt['aux'][5].float().reshape(Hh, K, V) + 0.05 * HK.gauss_D(77, 0, Hh, dt['aux'][5].float().reshape(Hh, K, V))).half().reshape(-1)
         Sref = dt['aux'][1].float().reshape(Hh, K, V).double()      # exact-from-t0 reference starts from the codec state at t0
         Sref5 = dt['aux'][5].float().reshape(Hh, K, V).double()
@@ -150,7 +186,7 @@ for t in range(T):
         SS[:] = st; dt['aux'][:] = st.half().reshape(m, -1)
         rv = HK.read_vec(q_[:1], k_[:1], a_[:1], b_[:1])
         exp_vis.append(None if Eprev[0] is None else (torch.einsum('nhk,nhkv->nhv', rv, Eprev[0]) ** 2).sum(-1)[0])
-        Eprev[0] = (st.half().float() - st)[:1]
+        Eprev[0] = (st.half().float() - st)[:1]; Elist.append(Eprev[0][0].clone())
     hk.live = set(range(m)); hk.n = {r_: t for r_ in range(m)}
     hk.layer(0, qc, kc, gc, bc, o, dt, SS, True, m, run, torch.zeros(m, dtype=torch.long)); hk.step_no += 1
     for r_ in range(m): outs[r_].append(o.view(m, Hh, V)[r_].clone())
@@ -159,14 +195,42 @@ for t in range(T):
         a_ = gc.view(m, Hh)[:1].double().exp(); b_ = bc.view(m, Hh)[:1].double()
         if t > t0 or True:
             Sref_n, oref = gdn(Sref[None], q_, k_, vc.view(m, Hh, V)[:1].double(), a_, b_); Sref = Sref_n[0]; refo.append(oref[0])
-o_dep = torch.stack(outs[0][t0:]); o_F = torch.stack(outs[1][t0:]); o_V = torch.stack(outs[2][t0:]); o_ref = torch.stack(refo).float()
+o_dep = torch.stack(outs[0][t0:]); o_F = torch.stack(outs[1][t0:]); o_ref = torch.stack(refo).float()
 eF = float((o_F - o_ref).abs().max()); eD = float((o_dep - o_ref).abs().max())
 check('T6 F to end == exact from t0 (channel algebra, fp32)', eF < 2e-4 and eD > 20 * eF, f'F {eF:.2e} deployed {eD:.2e}')
-check('T6 V full rank (r = K, Wq = K) == F', float((o_V - o_F).abs().max()) < 2e-4, f'{float((o_V - o_F).abs().max()):.2e}')
 o_W = torch.stack(outs[3]); check('T6 V window rows equal deployed before t0', torch.equal(o_W[:t0], torch.stack(outs[0][:t0])))
 eG = float((torch.stack(outs[4][t0:]) - torch.stack(outs[5][t0:])).abs().max()); eG0 = float((torch.stack(outs[4][t0:]) - o_dep).abs().max())
 check('T6 G (dinit channel) == perturbed state', eG < 0.05 * eG0, f'{eG:.2e} vs effect {eG0:.2e}')
-st3 = hk.astats[3]; check('T6 window arm wrote 16 times', st3['writes'] == 16, str(st3['writes']))
+for rr_ in (2, 3):
+    A_ = hk.astats[rr_]; check(f'T6 arm {rr_} removed energy == attainable min(r/K e2, basis energy), target == r/K e2', A_['writes'] == 16 and abs(A_['rem'] / A_['avail'] - 1) < 0.02 and abs(A_['target'] / A_['e2'] - 8 / K) < 1e-3, f"rem/attainable {A_['rem'] / A_['avail']:.4f}, rem/target {A_['rem'] / A_['target']:.4f}, shortfall heads {A_['shortfall_heads']}")
+# oracle basis of the X arm == top-8 eigenvectors of the brute-force Omega from the actual future reads (write n = t0)
+nX = t0; Om_b = torch.zeros(Hh, K, K, dtype=torch.float64)
+for s_ in range(1, HK.HOR + 1):
+    gv = None
+    qc_, kc_, vc_, gc_, bc_ = inputs[nX + s_]
+    qv_ = HK.l2n(qc_.view(m, Hk, K)[0].double()).repeat_interleave(REP, 0) * K ** -0.5
+    gv = qv_
+    for u in range(nX + s_, nX, -1):
+        qcu, kcu, vcu, gcu, bcu = inputs[u]
+        ku = HK.l2n(kcu.view(m, Hk, K)[0].double()).repeat_interleave(REP, 0); au = gcu.view(m, Hh)[0].double().exp(); bu = bcu.view(m, Hh)[0].double()
+        gv = au[:, None] * (gv - bu[:, None] * ku * (ku * gv).sum(-1, keepdim=True))
+    Om_b += gv[:, :, None] * gv[:, None, :]
+hk.n = {r_: nX for r_ in range(m)}
+Ux = hk._omega([2], 0, hk.n)[0]; evb, Ub = torch.linalg.eigh(Om_b); Ub = Ub.flip(-1)[..., :8].float()
+check('T6 X oracle subspace == brute-force top-8 eigenspace (from recorded futures)', float((Ux @ Ux.transpose(-1, -2) - Ub @ Ub.transpose(-1, -2)).abs().max()) < 1e-3)
+Uw = hk._omega([2], 0, hk.n, low=True)[0].double(); rw = float(torch.diagonal(Uw.transpose(-1, -2) @ Om_b @ Uw, dim1=-2, dim2=-1).sum(-1).max() / evb[..., -1].min())
+check('T6 Xw basis is (numerically) unread by the recorded futures', rw < 1e-4, f'{rw:.1e}')
+# probe oracle slot == brute force: sum over HOR reads of ||(A..A E_n)^T q_s||^2 and the G-weighted version
+sl0 = hk.orec[0][0]; n0_ = sl0['n']; En = Elist[n0_]
+Pb = En.clone().double(); orc = torch.zeros(Hh, dtype=torch.float64); orw = torch.zeros(Hh, dtype=torch.float64)
+for s_ in range(1, HK.HOR + 1):
+    qcu, kcu, vcu, gcu, bcu = inputs[n0_ + s_]
+    ku = HK.l2n(kcu.view(m, Hk, K)[0].float()).repeat_interleave(REP, 0).double(); qu = (HK.l2n(qcu.view(m, Hk, K)[0].float()) * K ** -0.5).repeat_interleave(REP, 0).double()
+    au = gcu.view(m, Hh)[0].float().exp().double(); bu = bcu.view(m, Hh)[0].double()
+    Pb = HK.apply_A(Pb[None], ku[None], au[None], bu[None])[0]; c = torch.einsum('hk,hkv->hv', qu, Pb)
+    orc += (c * c).sum(-1); orw += ((GS_[0, :, n0_ + s_, 0].double() * c[None]).sum(-1) ** 2).mean(0)
+check('T6 probe oracle slot == brute force', torch.allclose(sl0['oracle'][0].double(), orc, rtol=1e-3), f"{float(((sl0['oracle'][0].double() - orc) / orc).abs().max()):.1e}")
+check('T6 probe Fisher-weighted oracle == brute force', torch.allclose(sl0['oraclew'][0].double(), orw, rtol=1e-3), f"{float(((sl0['oraclew'][0].double() - orw) / orw).abs().max()):.1e}")
 check('T6 probe series recorded', len(hk.ser[0]) == T and hk.ser[0][-1].shape == (len(HK.SER_KEYS), 1, Hh))
 # probe: vis2 at step t = ||E_{t-1}^T r_t||^2 with E = fp16(st) - st of row 0 -> recompute on the fly is hard after the fact; check internal consistency
 last = hk.ser[0][-1].float(); kx = {kk: i for i, kk in enumerate(HK.SER_KEYS)}

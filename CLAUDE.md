@@ -49,8 +49,8 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
   status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md: each reviewer recommends a
   direction (D ids: what to do next, why, the decisive test), and a blocker (B id) only when the running step cannot answer its question.
-  Choose in one decisions.jsonl row `{"review": "process/review/<id>", "chosen": "D1 | D2 | both | your own course", "why": "...",
-  "test": "...", "blockers": {"B1": "how resolved"}}` (an older review with F ids: `"taken"` / `"not"` as it asks). Advice, not a vote:
+  Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | both | "own: ..."> --why "..." --test "..." [--blocker B1="how resolved"]`
+  (one answer per review; a second is refused; an older review with F ids: one decisions.jsonl row `"taken"` / `"not"` as it asks). Advice, not a vote:
   you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each direction in plain words,
   which you take and what you will do (or why not); the 5-line limit does not apply to this report.
   `REVIEW INPUT <id>`: a point from the template's analysts, advisory until a review confirms it (`python3 scripts/issue.py show <id>`).
@@ -82,15 +82,16 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
 - RESEARCH.md Now: Goal status (the charter criterion, met / not, the best checked result against the reference), Investigations
   (id, question, where it stands), Running, Next, Results (checked findings with their level). Keep it current at every turn end; commit
   and push the records (`git add -A && git commit -m ... && git push`).
-- While runs, reviews or agents work, advance another independent step; only when nothing useful can advance, wait with
-  `python3 scripts/watch.py` (<= 29 min, Monitor tool, timeout_ms 1800000): it wakes you when a run or check ends and on a line
-  of the hourly check that needs an act. A wake with nothing new: re-arm, no text. The hourly check runs by itself from cron (scripts/wake.py:
-  kit update, cleanup, commit / push of the records, tidy; what needs an act -> process/check_news.txt, shown by the wait and the Resume;
-  the user's hourly status -> process/status.txt, shown to the user by a hook: write no status for it yourself).
+- While runs, reviews or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
+  wait to arm. What needs you comes by itself to the session opened last (the project's owner, process/owner.json; hooks/status-hook.py):
+  `ENDED` (a run, check, review or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
+  nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
+  6 h). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
+  failures; the user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.
 - Kit problem -> `python3 scripts/issue.py report`. Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when
   what you observe contradicts it (a disk, a stack, which GPUs a workload can use), correct that block at once, keeping the user's
   allocation rules.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
 <!-- project:kit -->
-- Kit: 2547a30
+- Kit: df32725
 <!-- /project:kit -->

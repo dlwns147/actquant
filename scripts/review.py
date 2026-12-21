@@ -248,9 +248,10 @@ def merge(rid: str) -> int:
         (d / "failed.txt").write_text(" ".join(bad) + "\n")
     nxt = ("the next review (process/review/open.md, given to its reviewers)" if is_lab() else
            "the next plan (process/review/open.md, read by both plan authors and the referee)")
-    ask = ("Choose in ONE decisions.jsonl row on the wake that shows it: "
-           f'{{"review": "process/review/{rid}", "chosen": "D1 | D2 | both | your own course", "why": "...", "test": "the next decisive test", '
-           f'"blockers": {{"B1": "how it is resolved"}}}}: every B id resolved. Then tell the user each direction and what you do.'
+    ask = (f'Choose on the wake that shows it: `python3 scripts/lab.py choose {rid} <D1 | D2 | both | "own: ..."> --why "..." '
+           f'--test "<the next decisive test>"' + "".join(f' --blocker B{k}="<how it is resolved>"' for k in range(1, len(blocks) + 1)) +
+           '` (one answer per review, the root decisions.jsonl). Then tell the user each direction and what you do.'
+           
            if dirs or blocks else
            "Answer every finding in ONE decisions.jsonl row on the wake that shows it: "
            f'{{"review": "process/review/{rid}", "taken": ["F1"], "not": {{"F2": "why, with the file"}}}}: every F id in taken or not. '
@@ -278,18 +279,9 @@ def merge(rid: str) -> int:
     (d / "findings.md").write_text("\n".join(out) + "\n")
     (d / "authors.json").write_text(json.dumps(who) + "\n")
     close_inputs(d, got)
-    if rows or dirs or blocks:                          # said at once, not at the next hourly check (hooks/status-hook.py gives it on)
-        f = Path("process/check_news.txt")
-        try:
-            t = f.read_text(errors="replace") if f.is_file() else f"{datetime.now(KST).strftime('%Y-%m-%d %H:%M')} review merged\n"
-            ln = (f"REVIEW {rid}: choose a direction in one decisions.jsonl row (process/review/{rid}/findings.md)" if dirs or blocks else
-                  f"REVIEW {rid}: answer every finding in one decisions.jsonl row (process/review/{rid}/findings.md)")
-            if ln not in t:
-                head, _, rest = t.partition("\n")
-                (f.parent / "check_news.txt.tmp").write_text(head + "\n" + ln + "\n" + rest)
-                os.replace(f.parent / "check_news.txt.tmp", f)
-        except OSError:
-            pass
+    if rows or dirs or blocks:                          # said at once (hooks/status-hook.py gives it on)
+        import lab
+        lab.news(owed_line(rid))
     return 0
 
 
@@ -325,6 +317,14 @@ def rows_answering() -> dict:
             if m:
                 out[m.group(1)] = x
     return out
+
+
+def owed_line(rid: str) -> str:
+    """The one text of a review's act line (the merge says it at once, the hourly check while it is owed: told once)."""
+    f = R / rid / "findings.md"
+    if f.is_file() and re.search(r"^## [DB]\d+\b", f.read_text(errors="replace"), re.M):
+        return f"REVIEW {rid}: choose a direction with `python3 scripts/lab.py choose {rid} ...` (process/review/{rid}/findings.md)"
+    return f"REVIEW {rid}: answer every finding in one decisions.jsonl row (process/review/{rid}/findings.md)"
 
 
 def owed() -> list:
@@ -384,7 +384,7 @@ def tick() -> int:
         if (d / "failed.txt").is_file():
             print(f"REVIEW FAILED {rid}: no usable answer from {(d / 'failed.txt').read_text().strip()} (process/review/{rid}/run.log)"
                   + ("" if rid in (s.get("retried") or []) else "; that seat runs once more, answer the merged findings then"))
-        if "NOW: the running step" in text:
+        if "NOW: the running step" in text or re.search(r"^## B\d+ \(blocker", text, re.M):
             print(f"REVIEW NOW {rid}: a reviewer finds the running step may be invalid: check it in the files at once (process/review/{rid}/findings.md)")
     open_findings()
     if not s.get("running") and retry(s):
@@ -405,7 +405,7 @@ def main(a: list) -> int:
         return 0
     if c == "owed":
         for r in owed():
-            print(f"REVIEW {r}: answer every finding in one decisions.jsonl row (process/review/{r}/findings.md)")
+            print(owed_line(r))
         return 0
     if c == "merge" and len(a) == 2:
         return merge(a[1])

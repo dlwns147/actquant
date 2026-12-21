@@ -3,8 +3,8 @@
 scripts/install_hook.py (no per-project step):
   SessionStart: in a lab project (kit.json "mode": "lab") it asks Claude Code to watch <root>/process/status.txt (watchPaths);
   FileChanged:  when the hourly check rewrites it, its lines are shown to the user as a terminal notification (no model turn).
-  --watch (async, asyncRewake; started at SessionStart and at every Stop, one per session): waits for an act line of
-                process/check_news.txt (REVIEW, a FAIL) not yet given, then exits 2 with it, which Claude Code puts before the model at
+  --watch (async, asyncRewake; started at SessionStart and at every Stop, one per session): in the project's owning session
+                (owned(): one per project, 12-21) waits for an act line of process/check_news.txt (act()) not yet given, then exits 2 with it, which Claude Code puts before the model at
                 once: mid-turn, or by waking an idle session (12-21: the 03:45 reviews sat unanswered; the news reached only watch.py,
                 which the researchers did not run). Each line once per session (~/.cache/rloop/watch/<host>-<session>.told); the
                 watcher ends with its session.
@@ -31,7 +31,9 @@ def root(cwd: str) -> str:
 
 
 def act(ln: str) -> bool:
-    return ln.startswith(("REVIEW", "CHECK ")) or "FAIL" in ln.split(":")[0]
+    """What needs the researcher (12-21): a review to choose or answer, a check owed, a run or call that ended, idleness, a maintenance
+    failure lasting 6 h, full storage. A transient maintenance failure is the hourly check's own to retry (no line here)."""
+    return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "MAINT ", "storage over")) and not ln.startswith("REVIEW FAILED")
 
 
 def news(r: str, seen: str) -> str:
@@ -71,8 +73,46 @@ def lab_root(cwd: str) -> str:
         return ""
 
 
+LEASE_H = float(os.environ.get("KIT_OWNER_LEASE_H", "3"))
+
+
+def alive(pid) -> bool:
+    return str(pid).isdigit() and os.path.exists(f"/proc/{pid}")
+
+
+def owned(r: str, sid: str, pid: int, claim: bool, give) -> str:
+    """One session owns a project's act lines (12-21: two actquant sessions answered the same review with D1 and D2). The lease
+    <root>/process/owner.json {host, sid, pid, renewed} is read, taken and used under one lock: the newest session opened by the user
+    claims it (SessionStart startup / resume / clear, not a compaction); any session takes it when the owner's Claude Code process is gone
+    (same host) or its lease was not renewed for LEASE_H hours (another host). Only the owner's watcher gives lines (give())."""
+    import fcntl
+    import socket
+    host = socket.gethostname().split(".")[0]
+    f = os.path.join(r, "process", "owner.json")
+    try:
+        with open(os.path.join(r, "process", "owner.lock"), "a") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            try:
+                cur = json.load(open(f))
+            except (OSError, ValueError):
+                cur = {}
+            mine = cur.get("sid") == sid and cur.get("host") == host
+            gone = (not cur or (cur.get("host") == host and not alive(cur.get("pid")))
+                    or time.time() - float(cur.get("renewed") or 0) > LEASE_H * 3600)
+            if not (mine or claim or gone):
+                return ""
+            t = f"{f}.tmp{os.getpid()}"
+            with open(t, "w") as o:
+                json.dump({"host": host, "sid": sid, "pid": pid, "renewed": time.time()}, o)
+            os.replace(t, f)
+            return give()
+    except OSError:
+        return ""
+
+
 def watch(e: dict) -> int:
-    """One watcher per session (an flock held for its life); it ends with its session (its parent gone) or after giving news."""
+    """One watcher per session (an flock held for its life); it ends with its session (its parent gone) or after giving news. Only the
+    project's owning session gives news (owned())."""
     import fcntl
     import socket
     r = lab_root(e.get("cwd") or os.getcwd())
@@ -91,8 +131,12 @@ def watch(e: dict) -> int:
         gp = int(open(f"/proc/{parent}/stat").read().rsplit(")", 1)[1].split()[1])
     except (OSError, ValueError, IndexError):
         gp = 0
+    cc = gp if gp > 1 and "claude" in (open(f"/proc/{gp}/cmdline", "rb").read().decode(errors="replace").lower()
+                                       if os.path.exists(f"/proc/{gp}/cmdline") else "") else parent
+    claim = e.get("hook_event_name") == "SessionStart" and e.get("source", "startup") in ("startup", "resume", "clear")
     while os.getppid() == parent and (gp <= 1 or os.path.exists(f"/proc/{gp}")):
-        msg = news(r, key + ".told")
+        msg = owned(r, sid, cc, claim, lambda: news(r, key + ".told"))
+        claim = False
         if msg:
             print(msg, file=sys.stderr)
             return 2

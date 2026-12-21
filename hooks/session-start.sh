@@ -100,7 +100,7 @@ else:
             st = "lab.py status failed: run it"
         out += ["", "## Investigations (lab mode: scripts/lab.py status)", cap(st, 2600, "python3 scripts/lab.py status --resume")]
     cn = "process/check_news.txt"       # the hourly check run from cron (scripts/wake.py, hourly.py --maint): what it did and what needs an act
-    if os.path.isfile(cn) and time.time() - os.path.getmtime(cn) < 12 * 3600:
+    if not LAB and os.path.isfile(cn) and time.time() - os.path.getmtime(cn) < 12 * 3600:   # lab: the status hook gives it (one path)
         out += ["", "## Hourly check (process/check_news.txt)", cap(open(cn, errors="replace").read().strip(), 1200, cn)]
     if len(now) > 2600:   # TIDY lines: a part the Resume cannot show whole (the only size limit, user 12-18)
         tidy.append(f"TIDY: RESEARCH.md Now is {len(now)} chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)")
@@ -205,7 +205,8 @@ if m is not None:
     if len(keep) < len(items):
         out.append(f"... {len(items) - len(keep)} older items not shown: read process/memory.md")
         tidy.append(f"TIDY: memory has {len(items) - len(keep)} items the Resume cannot show: mtidy")
-out += ["", "Lab: `python3 scripts/lab.py` (new, log, run, result, check, close, status). Wait: `python3 scripts/watch.py` (<= 29 min)." if LAB else
+out += ["", "Lab: `python3 scripts/lab.py` (new, log, run, result, check, close, choose, status). No wait: ends, reviews, checks owed and "
+        "IDLE come by themselves to the session opened last (process/owner.json)." if LAB else
         "Helpers: `source scripts/kit.sh` (cl, cx, ex, cresult). Wait: `python3 scripts/watch.py` (<= 29 min) (PROCESS.md, The loop)."]
 
 text = cap("\n".join(out[:3] + tidy + out[3:]), LIMIT - 200, "RESEARCH.md / process/directives.md")

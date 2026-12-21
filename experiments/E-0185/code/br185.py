@@ -3,8 +3,11 @@
   (2) actions  inject:SRC:+1|-1@layers  target f32 slab (mode 0 rows) += s * (state(SRC) - f32(target)) on those layers, read before any
                target is written (state = SRC's f32 slab where SRC is in mode 0, else its effective quad state O + PW terms, fixed decode);
                s = +1 puts SRC's signed error into the exact row, s = -1 its sign-flipped copy (Exp 2);
-               perturb:SEED:EPS@layers  f32 slab += EPS * rms(row state) * N(0,1) (CPU generator (SEED, layer)) (G0 gate, mode-0 rows);
-               dinit:SEED:EPS@layers    the same tensor put into the hook's additive correction channel D instead (G0 gate);
+               perturb:SEED:EPS@layers  f32 slab += EPS * rms(row state) * N(0,1) (CPU generator (SEED, layer)) (G0a gate, mode-0 rows);
+               dinit:SEED:EPS@layers    the same tensor put into the hook's additive correction channel D instead (G0a gate);
+               qperturb:SEED:EPS@layers (mode-1 rows, PW queue on) newest PW value vector v_7 += EPS rms N(0,1), re-packed fp8; the applied
+                                        state change is p_7 (fp8(v_7 + w) - v_7)^T (G0q gate: direct perturbation of the deployed state);
+               qdinit:SEED:EPS@layers   the same p_7 dv^T (computed from the row's own identical state) put into D instead (G0q gate);
   (3) hook185 rows (eager only, --no-graph): 'arm': dict(kind V|O|R|F|G, layers, t0, nw, rank, wq) = Exp 1 residual removal over writes
       t0 .. t0 + nw - 1 (G = no removal, D from dinit only); 'probe': 1 = Exp 0 per-write residual statistics on every GDN layer.
 Rows without arm / probe run the deployed path; with no hook row at all the module is the br184q path exactly (graph allowed).
@@ -15,10 +18,11 @@ B = br184q.B
 import torch, numpy as np
 import ls126, d170, gdn126s as GS
 import hook185 as HK
+import state98f as SF
 import engine98u as EU, engine98t as ET, engine98i as EI, engine98f as EF
 import hyb93b as H, gen98 as G98, lib97, mathscore as M
 
-MINE = ('inject', 'perturb', 'dinit')
+MINE = ('inject', 'perturb', 'dinit', 'qperturb', 'qdinit')
 
 
 def src_state(ss, d, j, r):
@@ -41,7 +45,7 @@ def apply185(eng, sl, todo, rid2row, hook):
         for a0 in acts:
             a, LL = B._sel(a0, stA); kind = a.split(':')[0]
             if kind not in MINE: continue
-            for j in LL: assert int(stA[j]['mode'][r]) == 0, ('E-0185', kind, 'needs a mode-0 target row', r, j)
+            for j in LL: assert int(stA[j]['mode'][r]) == (1 if kind.startswith('q') else 0), ('E-0185', kind, 'wrong row mode', r, j)
             if kind == 'inject':
                 s = float(a.split(':')[2])
                 for j in LL:
@@ -52,7 +56,21 @@ def apply185(eng, sl, todo, rid2row, hook):
                     f = stA[j]['f32'][r]; f.add_(float(eps) * HK.gauss_D(int(seed), j, f.shape[0], f).to(f.device))
             elif kind == 'dinit':
                 _, seed, eps = a.split(':')
-                hook.init_D(r, int(seed), float(eps), LL, {j: stA[j]['f32'][r] for j in LL})
+                hook.init_D(r, {j: float(eps) * HK.gauss_D(int(seed), j, stA[j]['f32'].shape[1], stA[j]['f32'][r]) for j in LL})
+            elif kind in ('qperturb', 'qdinit'):
+                _, seed, eps = a.split(':'); Dd = {}
+                for j in LL:
+                    d = stA[j]; M = SF.M_PW
+                    v0 = SF.fp8_vals(d['qv'][r, M - 1], d['qvs'][r, M - 1])                                  # [H, V]
+                    p0 = SF.fp8_vals(d['qp'][r, M - 1], d['qps'][r, M - 1])                                  # [H, K]
+                    nv = v0 + float(eps) * HK.gauss_v(int(seed), j, v0.shape[0], v0).to(v0.device)
+                    sc = nv.abs().amax(-1) / 448.0; safe = torch.where(sc > 0, sc, torch.ones_like(sc))
+                    codes = (nv / safe[:, None]).clamp(-448.0, 448.0).to(torch.float8_e4m3fn)
+                    dv = codes.float() * torch.where(sc > 0, safe, torch.zeros_like(safe))[:, None] - v0
+                    if kind == 'qperturb':
+                        d['qv'][r, M - 1] = codes.view(torch.uint8); d['qvs'][r, M - 1] = torch.where(sc > 0, safe, torch.zeros_like(safe))
+                    else: Dd[j] = p0[:, :, None] * dv[:, None, :]
+                if kind == 'qdinit': hook.init_D(r, Dd)
     torch.cuda.synchronize()
 
 
@@ -61,7 +79,8 @@ def main():
     p.add_argument('--stat-from', type=int, default=16, help='stats are stored from t_b - this')
     a = p.parse_args()
     spec = json.load(open(a.spec)); rows = spec['rows']
-    need_hook = any(x.get('arm') or x.get('probe') for x in rows)
+    if spec.get('plan'): assert os.path.basename(os.environ['E168_PLAN']) == spec['plan'] + '.pt', ('E-0185: spec plan', spec['plan'], 'env', os.environ['E168_PLAN'])
+    need_hook = any(x.get('arm') or x.get('probe') or x.get('record') is not None for x in rows)
     assert not need_hook or a.no_graph, 'E-0185: hook rows need --no-graph (python hook inside the GDN layer step)'
     MF = EF.MF; assert len(rows) <= MF, (len(rows), MF)
     model, tok, rt, wck = lib97.load(); att = H.Engine(model).att
@@ -92,12 +111,15 @@ def main():
         print(f'[br185] admitted {len(rows)} rows {time.time() - t0:.0f}s', flush=True)
         if need_hook:
             L0 = eng.state_store.lay[0]
-            hook = HK.Hook(NL=len(sl.state['S']), H=L0.H, Hk=int(os.environ.get('E185_HK', '16')), dev=eng.dev, seed=int(spec.get('seed', 185)))
+            hook = HK.Hook(NL=len(sl.state['S']), H=L0.H, Hk=int(os.environ.get('E185_HK', '16')), dev=eng.dev, seed=int(spec.get('seed', 185)), rank=int(spec.get('rank', 8)))
             for r, it in enumerate(its):
                 x = it['x']
                 if x.get('arm'): hook.add_arm(r, x['arm'])
                 if x.get('probe'): hook.add_probe(r)
-            hook.finalize(MF); HK.install(hook, ls126, d170, GS)
+                if x.get('record') is not None: hook.add_record(r, x['record'])
+            hook.finalize(MF)
+            if spec.get('sens'): hook.load_sens({r: spec['sens'][its[r]['x']['rid']] for r in hook.probe}, int(spec['sens_n0']))
+            HK.install(hook, ls126, d170, GS)
         ref = torch.full((MF,), -1, dtype=torch.long)
         for r, it in enumerate(its):
             if it['x'].get('klref'): ref[r] = rid2row[it['x']['klref']]
@@ -149,8 +171,10 @@ def main():
         for r, it in enumerate(its):
             x = it['x']; g = it['_gen']
             f.write(json.dumps(dict(rid=x['rid'], group=x['group'], t_b=x['t_b'], after=x['after'], kind=x['kind'], actions=x.get('actions', []), sched=x.get('sched', []),
-                                    arm=x.get('arm'), probe=x.get('probe', 0), seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
                                     stopped=bool(g) and g[-1] in (IM, EOS) and not forced_at(it, len(g) - 1), arm_stats=hres['arms'].get(str(r)), meta=x.get('meta', {}))) + '\n')
+    if hook is not None:
+        for r in hook.record: np.savez_compressed(a.out + f".rec_{its[r]['x']['rid']}.npz", **hook.record_arrays(r))
     if hook is not None and hook.probe:
         arr = hook.probe_arrays(); arr['probe_rids'] = np.array([its[r]['x']['rid'] for r in hook.probe])
         np.savez_compressed(a.out + '.probe.npz', **arr)

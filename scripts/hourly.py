@@ -303,6 +303,56 @@ def unseen(lines: list, most: int = 999) -> list:
     return news
 
 
+def idle_line() -> list:
+    """Lab: open investigations and nothing of theirs runs or is called for an hour -> one IDLE line, the same text for the whole idle
+    episode (told once); a launch drops it (lab.run). 12-21: two projects sat 3 h with ended runs unread and GPUs free."""
+    sys.path.insert(0, str(HERE))
+    import lab
+    closed = lab.closed_exps()
+    opened = [d for d in sorted(Path("experiments").glob("E-*")) if d.name not in closed and (d / "log.md").is_file()
+              and "(lab investigation)" in (d / "log.md").read_text(errors="replace")[:200]]
+    if not opened:
+        return []
+    if any(lab.run_state(x)[0] == "live" for d in opened for x in lab.runs(d).values()):
+        return []
+    calls = Path("process/calls_running.txt").read_text(errors="replace") if Path("process/calls_running.txt").is_file() else ""
+    if any((k := ln.split()[0].split("@")[0]).isdigit() and lab.alive(k) for ln in calls.splitlines() if ln.split()):
+        return []
+    marks = [f.stat().st_mtime for d in opened for pat in ("jobs.jsonl", "checks/*/check.md", "reviews/*/review.md", "ideas/*/*/answer.md")
+             for f in d.glob(pat)]
+    since = max(marks or [max((d / "log.md").stat().st_mtime for d in opened)])
+    if time.time() - since < 3600:
+        return []
+    return [f"IDLE since {time.strftime('%m-%d %H:%M', time.localtime(since))}: open {', '.join(d.name for d in opened)}; nothing of "
+            f"theirs runs or is called: start the next step, or write in the notebook what it waits for"]
+
+
+MAINT_FAIL = re.compile(r"^(maint: (.+?) failed|(PUSH|COMMIT|GIT) FAILED|run scratch (\S+).*not reached|review inputs not read)")
+
+
+def lasting(found: list) -> list:
+    """A maintenance failure is retried by the next hourly check and wakes nobody (12-21: researchers spent turns rerunning the check
+    for inbox and git timeouts); one that lasts 6 h becomes one MAINT act line (its since-time fixed: told once). Kept in
+    process/maint_fail.json, cleared when the failure is gone."""
+    f = Path("process/maint_fail.json")
+    try:
+        old = json.loads(f.read_text()) if f.is_file() else {}
+    except ValueError:
+        old = {}
+    keys = {}
+    for ln in found:
+        m = MAINT_FAIL.match(ln)
+        if m:
+            keys[m.group(2) or m.group(3) or m.group(4) or m.group(1)] = ln
+    now_ = {k: old.get(k, time.time()) for k in keys}
+    try:
+        f.write_text(json.dumps(now_) + "\n")
+    except OSError:
+        pass
+    return [f"MAINT {k} failing since {time.strftime('%m-%d %H:%M', time.localtime(s))}: {keys[k][:200]}"
+            for k, s in now_.items() if time.time() - s >= 6 * 3600]
+
+
 def new_only(maint: bool = False) -> int:
     """Every hour from the wait (the only scheduled check, user 12-20): the kit update, the site's cleanup and the collectors a wait does not
     read by itself; prints the lines that need an act and were not shown in the last 12 h (process/check_seen.json; an outstanding one comes
@@ -314,7 +364,7 @@ def new_only(maint: bool = False) -> int:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=min(timeout, left()))
             return r.stdout
         except (OSError, subprocess.TimeoutExpired) as e:
-            lines.append(f"CHECK PART FAILED: {name} ({type(e).__name__}): run python3 scripts/hourly.py")
+            lines.append(f"maint: {name} failed ({type(e).__name__}), retried next hour")   # no act (12-21): MAINT only if it lasts
             return ""
     if not maint:                                                    # --maint: scripts/wake.py ran kit_sync just before
         part("kit update", [py, str(HERE / "kit_sync.py"), "--auto"], 120)
@@ -352,6 +402,7 @@ def new_only(maint: bool = False) -> int:
         lines += [ln for ln in consult().splitlines() if ln.startswith("PI ALONE")]
     else:                                                            # lab: checks owed an answer, open or closed investigations
         lines += [ln for ln in part("checks owed", [py, str(HERE / "lab.py"), "pending"], 60).splitlines() if ln.startswith("CHECK ")]
+        lines += lab.recent_ends(3) + idle_line()
     if maint:
         return maintain(lines, gpu)
     news = unseen(lines, 12)
@@ -387,7 +438,8 @@ def maintain(lines: list, gpu: str = "") -> int:
     which the next wait (watch.py) and the Resume show."""
     out = []
     g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=100)
-    own = ["process/maint.lock", "process/reconcile.lock", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", "process/maint_stamp", "process/check_news.txt", "process/status.txt"]
+    own = ["process/maint.lock", "process/reconcile.lock", "process/news.lock", "process/decisions.lock", "process/maint_fail.json",
+           "process/owner.json", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", "process/maint_stamp", "process/check_news.txt", "process/status.txt"]
     try:
         if g("rev-parse", "--git-dir").returncode == 0:
             gd = g("rev-parse", "--git-dir").stdout.strip()
@@ -438,11 +490,22 @@ def maintain(lines: list, gpu: str = "") -> int:
         act.append(ln)
     if done:
         act.append(f"INBOX fixed, to close after adopting: {' '.join(done)} (python3 scripts/issue.py done <id> --note ...)")
-    act.sort(key=lambda x: 0 if x.startswith("REVIEW") else 1 if x.startswith("CHECK ") else 2 if "FAIL" in x else 3)
+    act += lasting(act + out)
     Path("process").mkdir(exist_ok=True)
-    tmp = Path("process/check_news.txt.tmp")                     # whole or nothing: hooks/status-hook.py reads it at any tool call
-    tmp.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))
-    os.replace(tmp, "process/check_news.txt")
+    import fcntl
+    with open("process/news.lock", "a") as lk:                   # one writer at a time (lab.news, review merges)
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        f = Path("process/check_news.txt")
+        cut = time.time() - 3 * 3600                             # a call's ENDED line (no record to derive it from) stays 3 h
+        for ln in (f.read_text(errors="replace").splitlines()[1:] if f.is_file() else []):
+            m = re.match(r"ENDED (\d\d-\d\d \d\d:\d\d) ", ln)
+            if m and ln not in act and time.mktime(time.strptime(f"{time.strftime('%Y')}-{m.group(1)}", "%Y-%m-%d %H:%M")) > cut:
+                act.append(ln)
+        order = ("REVIEW", "CHECK ", "ENDED", "IDLE", "MAINT")
+        act.sort(key=lambda x: next((i for i, k in enumerate(order) if x.startswith(k)), len(order)))
+        tmp = Path(f"process/check_news.txt.tmp{os.getpid()}")   # whole or nothing: hooks/status-hook.py reads it at any tool call
+        tmp.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))
+        os.replace(tmp, f)
     if lab:                     # the hourly status (user 12-21), by script: a hook shows it in the open session (no model turn)
         try:
             b = subprocess.run([sys.executable, str(HERE / "lab.py"), "brief"], capture_output=True, text=True, timeout=60).stdout.strip()

@@ -1,8 +1,9 @@
 """E-0185 scoring (frozen with results/prereg.md; definitions here are the prereg's). Bootstrap: paired over histories / items, 10,000 resamples,
 numpy default_rng(0), 95 % percentile CI.
 usage:
-  ana185.py exp0 PROBE.npz [PROBE2.npz ...] --plan HX1017.pt --out exp0.json      runtime facts + the rank rule
-  ana185.py gates OUTDIR --out gates.json                                         parity (gpar graph / eager / eager+null hook) + G0
+  ana185.py exp0 PROBE.npz [PROBE2.npz ...] --plan HX1017.pt --out exp0.json      runtime facts + predictor ordering vs the oracle (v2)
+  ana185.py gates OUTDIR --out gates.json                                         parity (gpar graph / eager / eager+null hook) + G0 + G0q
+  ana185.py x4 OUTDIR --out x4.json                                               B2T format deficit + HX1017 headroom (answer window)
   ana185.py exp1 OUTDIR --out exp1.json                                           Exp 1 contrasts + frozen decision
   ana185.py exp2a OUTDIR --out exp2a.json                                         Phase A 2x2
   ana185.py exp2b OUTDIR --out exp2b.json                                         Phase B manipulations at the first divergence"""
@@ -80,10 +81,79 @@ def exp0(a):
         L = lag[(j, 'lag')]; C = lag[(j, 'lagc')]; N = lag[(j, 'lagn')]
         rho = L.sum(0) / max(L.sum(0)[0], 1e-30); cosm = C.sum(0) / np.maximum(N.sum(0), 1)
         out['lag'][j] = dict(rho=[float(x) for x in rho], sum_rho_1_32=float(rho[1:].sum()), mean_cos=[float(x) for x in cosm], sum_cos_1_32=float(cosm[1:].sum()))
-    # frozen rank rule: smallest r with pooled capV_r >= 0.5 (all quantised heads, energy weighted); none -> 32
-    cap = out['all']['capV']; out['rank_rule'] = dict(capV=cap, rank=next((r for r in RANKS if cap[r] >= 0.5), 32))
+    # v2: rank is FIXED at 8 (review v1); the v1 rank rule is reported only
+    cap = out['all']['capV']; out['rank_rule_v1_report_only'] = dict(capV=cap, rank=next((r for r in RANKS if cap[r] >= 0.5), 32))
+    out['ordering'] = ordering(a.files, plan)
     json.dump(out, open(a.out, 'w'), indent=1)
-    print(json.dumps(dict(all=out['all'], by_bits=out['by_bits'], rank_rule=out['rank_rule']), indent=1))
+    print(json.dumps(dict(all=out['all'], by_bits=out['by_bits'], ordering=out['ordering']['summary']), indent=1))
+
+
+def spearman(x, y):
+    from scipy.stats import rankdata
+    if len(x) < 3: return np.nan
+    rx, ry = rankdata(x), rankdata(y)
+    if rx.std() == 0 or ry.std() == 0: return np.nan
+    return float(np.corrcoef(rx, ry)[0, 1])
+
+
+PRED = ('e2', 'omega', 'causal', 'ev8')
+
+
+def ordering(files, plan):
+    """Exp 0 predictor ordering (frozen, prereg v2). Oracle slots: a write every SW steps per (history, layer), its residual propagated over HOR future
+    reads of the same history: oracle = sum ||E^T g||^2, oraclew = sum mean_S (G . E^T g)^2 (Fisher; slots with full G coverage only).
+    Predictors known at write time: e2 = ||E||^2; omega = sum_k ||E_k.||^2 omega_hk (STEPQuant static omega = E[r_k^2], pooled over the run);
+    causal = full-rank estimate from the last 64 reads r (h_eff / 64 sum ||E^T r||^2); ev8 = energy in the causal rank-8 query subspace (the V arm).
+    (A) across heads within width: per (history, slot time, width) Spearman over heads (all layers) of predictor vs target, averaged per history;
+    (B) temporal within head: per (history, layer, head) Spearman over slots, averaged per history. Bootstrap over histories (paired)."""
+    recs = []                                                             # (hist, layer, slot_n, head, bits, preds..., oracle, oraclew, wok)
+    hid = 0
+    for f in files:
+        z = np.load(f, allow_pickle=True); nrow = len(z['probe_slots'])
+        for j in range(24):
+            if f'L{j}_or_n' not in z: continue
+            om = z[f'L{j}_omega']                                         # [H, K]
+            n_ = z[f'L{j}_or_n']; live = z[f'L{j}_or_live'] > 0; e2 = z[f'L{j}_or_e2']; ca = z[f'L{j}_or_causal']; orc = z[f'L{j}_or_oracle']
+            orw = z[f'L{j}_or_oraclew']; wc = z[f'L{j}_or_wcov']; er = z[f'L{j}_or_erow']; ev = z[f'L{j}_or_ev8']
+            omg = (er * om[None, None]).sum(-1)                           # [slots, n, H]
+            for si in range(len(n_)):
+                for r in range(nrow):
+                    if not live[si, r].all(): continue
+                    for h in range(e2.shape[-1]):
+                        recs.append((hid + r, j, int(n_[si]), h, int(plan[j][0][h]), e2[si, r, h], omg[si, r, h], ca[si, r, h], ev[si, r, h], orc[si, r, h], orw[si, r, h], wc[si, r] >= 64))
+        hid += nrow
+    import pandas as pd
+    df = pd.DataFrame(recs, columns=['hist', 'layer', 'n', 'head', 'bits'] + list(PRED) + ['oracle', 'oraclew', 'wok'])
+    if len(df) == 0: return dict(summary='no slots')
+    out = dict(n_slots=int(len(df)), n_hist=int(df['hist'].nunique()), A={}, B={}, summary={}, by_bits={})
+
+    def gspear(d, keys, tgt):
+        cols = list(PRED) + [tgt]; Rk = d.groupby(keys)[cols].rank(); Rk[keys] = d[keys].values
+        Cc = Rk[cols] - Rk.groupby(keys)[cols].transform('mean'); Cc[keys] = d[keys].values
+        cnt = Cc.groupby(keys)[tgt].count(); res = {}
+        for p_ in PRED:
+            num = (Cc[p_] * Cc[tgt]).groupby([Cc[k] for k in keys]).sum()
+            den = np.sqrt((Cc[p_] ** 2).groupby([Cc[k] for k in keys]).sum() * (Cc[tgt] ** 2).groupby([Cc[k] for k in keys]).sum())
+            rho = (num / den.replace(0, np.nan))[cnt >= 5]
+            res[p_] = rho.groupby(level='hist').mean()                   # per-history mean over groups
+        return pd.DataFrame(res)
+    for tgt in ('oracle', 'oraclew'):
+        d = df if tgt == 'oracle' else df[df['wok'] > 0]
+        if len(d) == 0: continue
+        for mode, keys in (('A', ['hist', 'n', 'bits']), ('B', ['hist', 'layer', 'head'])):
+            per = gspear(d, keys, tgt)
+            fin = lambda v: v[np.isfinite(v)]
+            res = {f'rho_{p_}': boot(fin(per[p_].values)) for p_ in PRED}
+            for x, y_ in (('causal', 'e2'), ('causal', 'omega'), ('ev8', 'e2'), ('omega', 'e2'), ('causal', 'ev8')):
+                res[f'{x}_minus_{y_}'] = boot(fin((per[x] - per[y_]).values))
+            out[mode][tgt] = res
+        out['by_bits'][tgt] = {int(b): {p_: spearman(g_[p_].values, g_[tgt].values) for p_ in PRED} for b, g_ in d.groupby('bits')}
+    A = out['A']['oracle']
+    out['summary'] = dict(rho_A_oracle={p: A[f'rho_{p}']['m'] for p in PRED}, causal_minus_e2_A=A['causal_minus_e2'], causal_minus_omega_A=A['causal_minus_omega'],
+                          CAUSAL_CAPTURES=bool(excl0(A['causal_minus_e2']) and A['causal_minus_e2']['m'] > 0),
+                          CAUSAL_REPRODUCES_ORACLE=bool(A['rho_causal']['m'] is not None and A['rho_causal']['lo'] >= 0.5),
+                          fisher=dict(rho_A_oraclew={p: out['A']['oraclew'][f'rho_{p}']['m'] for p in PRED}, causal_minus_e2=out['A']['oraclew']['causal_minus_e2']))
+    return out
 
 
 # ------------------------------------------------------------------ gates
@@ -91,19 +161,52 @@ def gates(a):
     d = a.dir; out = {}
     def load(tag): return {r['rid']: r for r in rows(d, f'{tag}*.jsonl')}
     G, E_, H = load('gpar_g_'), load('gpar_e_'), load('gparh_e_')
-    out['parity'] = dict(graph_vs_eager=sum(G[k]['gen'] == E_[k]['gen'] for k in G if k in E_), eager_vs_nullhook=sum(E_[k]['gen'] == H[k]['gen'] for k in E_ if k in H), n=len(G))
-    g0 = load('g0_'); res = []
-    for k, r in g0.items():
-        if not k.endswith('_DIN'): continue
-        p = g0[k.replace('_DIN', '_PERT')]; ex = g0[k.replace('_DIN', '_EX')]
-        n_same = next((i for i in range(min(len(r['gen']), len(p['gen']))) if r['gen'][i] != p['gen'][i]), min(len(r['gen']), len(p['gen'])))
-        # st rows start at stat_from; step index i of st <-> emitted count stat_from + i; KL to PERT is column 4
-        s0 = r['stat_from']; win = [i for i in range(len(r['st'])) if 64 <= s0 + i < min(96, n_same)]
-        res.append(dict(rid=k, kl_din=float(np.mean([r['st'][i][4] for i in win])) if win else None, kl_ex=float(np.mean([ex['st'][i][4] for i in win])) if win else None, steps=len(win), first_token_div=n_same))
-    out['G0'] = res
-    out['G0_pass'] = len(res) == 4 and all(x['kl_din'] is not None and x['kl_din'] <= 0.05 * x['kl_ex'] for x in res)
+    out['parity'] = dict(graph_vs_eager=sum(G[k]['gen'] == E_[k]['gen'] for k in G if k in E_), eager_vs_nullhook=sum(E_[k]['gen'] == H[k]['gen'] for k in E_ if k in H), n=len(E_))
+    def klwin(r, ref_rows, lo, hi):
+        p, others = ref_rows
+        n_same = min(next((i for i in range(min(len(o['gen']), len(p['gen']))) if o['gen'][i] != p['gen'][i]), min(len(o['gen']), len(p['gen']))) for o in others)
+        s0 = others[0]['stat_from']; win = [i for i in range(len(others[0]['st'])) if lo <= s0 + i < min(hi, n_same + 1)]
+        return [float(np.mean([o['st'][i][4] for i in win])) if win else None for o in others] + [len(win), n_same]
+    for tag, (A, B, C) in (('G0', ('PERT', 'DIN', 'EX')), ('G0q', ('DIRECT', 'DCH', 'BASE'))):
+        g0 = load('g0q_' if tag == 'G0q' else 'g0_'); res = []
+        for k, r in g0.items():
+            if not k.endswith('_' + B): continue
+            p = g0[k.replace('_' + B, '_' + A)]; c = g0[k.replace('_' + B, '_' + C)]
+            for lo, hi in ((64, 72), (64, 96)):
+                kb, kc, nw, ns = klwin(None, (p, [r, c]), lo, hi)
+                res.append(dict(rid=k, window=f'{lo}-{hi - 1}', kl_channel=kb, kl_control=kc, ratio=(kb / kc) if (kb is not None and kc) else None, steps=nw, first_token_div=ns))
+        out[tag] = res
+        main = [x for x in res if x['window'] == '64-95']
+        out[tag + '_pass'] = len(main) == 4 and all(x['ratio'] is not None and x['ratio'] <= 0.05 for x in main)
     out['P_pass'] = out['parity']['eager_vs_nullhook'] == out['parity']['n'] == 16
     json.dump(out, open(a.out, 'w'), indent=1); print(json.dumps(out, indent=1))
+
+
+# ------------------------------------------------------------------ answer window reproduction (x4)
+def items_all(a):
+    P = {x['id']: x for x in json.load(open(f'{a.pdir}/math.json')) + json.load(open(f'{a.pdir}/struct.json'))}
+    P.update({x['id']: x for x in json.load(open(f'{a.pdir_d}/struct.json'))}); return P
+
+
+def x4(a):
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); P = items_all(a)
+    y = collections.defaultdict(dict)
+    def fo(r): return float(fmt_ok_text(tok.decode(r['gen']), 'struct', P[r['meta']['item']]['required_keys']))
+    for r in rows(a.dir, 'x4h_*.jsonl'): y[r['meta']['hid']]['HX' if r['meta']['arm'] == 'HXR0' else 'EE'] = (fo(r), float(r['stopped']))
+    for r in rows(a.dir, 'x4b_*.jsonl'): y[r['meta']['hid']]['B2T'] = (fo(r), float(r['stopped']))
+    if a.phase:
+        for r in rows(a.phase, 'x2a_*.jsonl'):
+            m = r['meta']
+            if m['task'] == 'struct' and m['arm'] in ('QQ', 'EE'): y[m['hid']]['HX' if m['arm'] == 'QQ' else 'EE'] = (fo(r), float(r['stopped']))
+    out = {}
+    for sub in ('all', 'd', 'c'):
+        H = [h for h in y if (sub == 'all' or h.startswith(sub)) and all(k in y[h] for k in ('HX', 'B2T', 'EE'))]
+        f = lambda k, i=0: np.array([y[h][k][i] for h in H])
+        out[sub] = dict(n=len(H), fmt={k: boot(f(k)) for k in ('HX', 'B2T', 'EE')}, stop={k: boot(f(k, 1)) for k in ('HX', 'B2T', 'EE')},
+                        deficit_HX_minus_B2T=boot(f('HX') - f('B2T')), headroom_EE_minus_HX=boot(f('EE') - f('HX')), EE_minus_B2T=boot(f('EE') - f('B2T')))
+    out['B2T_DEFICIT_REPRODUCED'] = bool(excl0(out['all']['deficit_HX_minus_B2T']) and out['all']['deficit_HX_minus_B2T']['m'] > 0)
+    json.dump(out, open(a.out, 'w'), indent=1); print(json.dumps(out['all'], indent=1), out['B2T_DEFICIT_REPRODUCED'])
 
 
 # ------------------------------------------------------------------ Exp 1
@@ -114,61 +217,65 @@ def fmt_ok_text(text, task, keys):
 
 
 def exp1(a):
+    """v2 (prereg v2). Forced rows: dKL_X = mean over the W_h window writes of KL(EX || R0) - KL(EX || X). Free rows to the 16,384 cap:
+    T: y = stopped by the cap (verdict), diagnostic y4k = </think> within 4,096 tokens of t_b; A: y = format retained."""
     from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16')
-    P = {x['id']: x for x in json.load(open(f'{a.pdir}/math.json')) + json.load(open(f'{a.pdir}/struct.json'))}
-    by = collections.defaultdict(dict); kl = collections.defaultdict(dict); task = {}
+    tok = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); P = items_all(a)
+    by = collections.defaultdict(dict); kl = collections.defaultdict(dict); ast = collections.defaultdict(lambda: collections.defaultdict(list))
     for r in rows(a.dir, 'x1T_*.jsonl') + rows(a.dir, 'x1A_*.jsonl'):
-        m = r['meta']; h = (m['hid'], m['window']); t_b = m['t_b']; g = r['gen']; task[h] = m['task']
-        if m['window'] == 'T': y = float(TE_ID in g[t_b:])                                     # exit within 4096 tokens of the branch
-        else: y = float(fmt_ok_text(tok.decode(g), m['task'], P[m['item']].get('required_keys', [])))   # format retained
-        by[h][m['arm']] = dict(y=y, stop=float(r['stopped']))
+        m = r['meta']; h = (m['hid'], m['window']); t_b = m['t_b']; g = r['gen']
+        if m['window'] == 'T': y = dict(y=float(r['stopped']), y4k=float(TE_ID in g[t_b:t_b + 4096]))
+        else: y = dict(y=float(fmt_ok_text(tok.decode(g), m['task'], P[m['item']].get('required_keys', []))), stop=float(r['stopped']))
+        by[h][m['arm']] = y
     for r in rows(a.dir, 'x1Tf_*.jsonl') + rows(a.dir, 'x1Af_*.jsonl'):
-        m = r['meta']; h = (m['hid'], m['window']); s0 = r['stat_from']; t_b = m['t_b']
-        w = [r['st'][i][4] for i in range(len(r['st'])) if t_b <= s0 + i < t_b + 256]
+        m = r['meta']; h = (m['hid'], m['window']); s0 = r['stat_from']; t_b = m['t_b']; W = m['W']
+        w = [r['st'][i][4] for i in range(len(r['st'])) if t_b <= s0 + i < t_b + W]
         kl[h][m['arm']] = float(np.mean(w)) if w else np.nan
-    arms = sorted({an for h in by for an in by[h]})
-    out = dict(level={}, rescue={}, dkl={}, contrasts={}, decision={})
+        st = r.get('arm_stats')
+        if st and st.get('writes'):
+            for k in ('rem', 'target', 'avail', 'e2'): ast[(m['window'], m['arm'])][k].append(st[k])
+            ast[(m['window'], m['arm'])]['short'].append(st['shortfall_heads'] / max(st['heads'], 1))
+    out = dict(level={}, rescue={}, dkl={}, contrasts={}, energy={}, decision={})
     for win in ('T', 'A'):
-        H = [h for h in by if h[1] == win and 'R0' in by[h]]
-        out['level'][win] = {an: boot([by[h][an]['y'] for h in H if an in by[h]]) for an in arms}
-        out['rescue'][win] = {an: boot([by[h][an]['y'] - by[h]['R0']['y'] for h in H if an in by[h]]) for an in arms if an != 'R0'}
-        HK = [h for h in kl if h[1] == win and 'R0' in kl[h]]
-        out['dkl'][win] = {an: boot([kl[h]['R0'] - kl[h][an] for h in HK if an in kl[h] and np.isfinite(kl[h][an])]) for an in arms if an not in ('R0', 'EX')}
+        H = [h for h in by if h[1] == win and 'R0' in by[h]]; armsF = sorted({an for h in H for an in by[h]})
+        HK = [h for h in kl if h[1] == win and 'R0' in kl[h]]; armsK = sorted({an for h in HK for an in kl[h]})
+        out['level'][win] = {an: boot([by[h][an]['y'] for h in H if an in by[h]]) for an in armsF}
+        if win == 'T': out['level']['T_y4k_diagnostic'] = {an: boot([by[h][an]['y4k'] for h in H if an in by[h]]) for an in armsF}
+        out['rescue'][win] = {an: boot([by[h][an]['y'] - by[h]['R0']['y'] for h in H if an in by[h]]) for an in armsF if an != 'R0'}
+        dk = lambda an, hs: [kl[h]['R0'] - kl[h][an] for h in hs if an in kl[h] and np.isfinite(kl[h][an])]
+        out['dkl'][win] = {an: boot(dk(an, HK)) for an in armsK if an not in ('R0', 'EX')}
         out['dkl'][win]['R0_level'] = boot([kl[h]['R0'] for h in HK])
-        C = {}
-        for scope in ['all'] + [f'G{i}' for i in range(5)]:
-            for wn in ('1', '256', 'end'):
-                if f'V_{scope}_{wn}' not in arms: continue
-                for oth in ('R', 'O'):
-                    C[f'V-{oth}_{scope}_{wn}'] = dict(behav=boot([by[h][f'V_{scope}_{wn}']['y'] - by[h][f'{oth}_{scope}_{wn}']['y'] for h in H]),
-                                                      dkl=boot([kl[h][f'{oth}_{scope}_{wn}'] - kl[h][f'V_{scope}_{wn}'] for h in HK if f'V_{scope}_{wn}' in kl[h]]))
-            if f'V_{scope}_256' in arms:
-                C[f'V256-V1_{scope}'] = dict(behav=boot([by[h][f'V_{scope}_256']['y'] - by[h][f'V_{scope}_1']['y'] for h in H]),
-                                             dkl=boot([kl[h][f'V_{scope}_1'] - kl[h][f'V_{scope}_256'] for h in HK]))
-        out['contrasts'][win] = C
-        # frozen decision (prereg): gates G1 (channel: F_all_end forced dKL >= 0.75 of the R0 KL gap to EX, i.e. KL(EX||F_end) <= 0.25 KL(EX||R0)),
-        # G2 (positive control: EX rescue CI excl 0 -> behavioural reading informative)
-        fr = [kl[h]['F_all_256'] / kl[h]['R0'] for h in HK if kl[h].get('R0', 0) > 0 and 'F_all_256' in kl[h]]
-        g1 = float(np.median(fr)) if fr else None
-        g2 = excl0(out['rescue'][win].get('EX', dict(n=0)))
-        sgn = 1.0      # rescue direction: thinking = more exits (y up), answer = more retained (y up)
-        V, R, O, F = (out['rescue'][win].get(f'{k}_all_end') for k in 'VROF')
-        vr, vo = C.get('V-R_all_end', {}).get('behav'), C.get('V-O_all_end', {}).get('behav')
-        dv, dr, do_, df = (out['dkl'][win].get(f'{k}_all_256') for k in 'VROF')      # forced window = the 256 writes (end arms equal 256 arms there)
-        mk = C.get('V-R_all_256', {}).get('dkl'), C.get('V-O_all_256', {}).get('dkl')
-        dec = dict(G1_median_KL_ratio_F=g1, G1_pass=g1 is not None and g1 <= 0.25, G2_EX_rescue=out['rescue'][win].get('EX'), G2_pass=g2)
-        if dec['G1_pass']:
-            mech = 'SUPPORTED' if (mk[0] and excl0(mk[0]) and mk[0]['m'] > 0 and excl0(mk[1]) and mk[1]['m'] > 0 and dv['m'] >= 0.5 * df['m']) else \
-                   ('REJECTED' if (mk[0] and not excl0(mk[0]) and abs(mk[0]['m']) < df['m'] / 3) else 'UNRESOLVED')
-            dec['mechanism_dKL'] = mech
-        if dec['G1_pass'] and g2 and vr is not None:
-            beh = 'SUPPORTED' if (excl0(vr) and vr['m'] > 0 and excl0(vo) and vo['m'] > 0 and V['m'] >= 0.5 * F['m']) else \
-                  ('REJECTED' if (not excl0(vr) and abs(vr['m']) < abs(F['m']) / 3) else 'UNRESOLVED')
-            dec['behaviour'] = beh
-        else: dec['behaviour'] = 'UNINFORMATIVE (gate failed)'
-        s1 = C.get('V256-V1_all', {})
-        dec['sustained_gt_one_write'] = dict(dkl=s1.get('dkl'), behav=s1.get('behav'))
+        diff = lambda x, y_: boot([kl[h][y_] - kl[h][x] for h in HK if x in kl[h] and y_ in kl[h]])         # dKL(x) - dKL(y)
+        C = {f'{x}-{y_}': diff(x, y_) for x, y_ in (('X_W', 'R_W'), ('X_W', 'Xw_W'), ('X_W', 'O_W'), ('V_W', 'R_W'), ('V_W', 'O_W'), ('X_W', 'V_W'), ('X_W', 'X_1'), ('V_W', 'V_1'))}
+        for g in ('G0', 'G1', 'G2', 'G3', 'G4'):
+            C[f'X-R_{g}'] = diff(f'X_{g}_W', f'R_{g}_W'); C[f'V-R_{g}'] = diff(f'V_{g}_W', f'R_{g}_W')
+        Bb = lambda x, y_: boot([by[h][x]['y'] - by[h][y_]['y'] for h in H if x in by[h] and y_ in by[h]])
+        CB = {f'{x}-{y_}': Bb(x, y_) for x, y_ in (('V_end', 'R_end'), ('V_end', 'O_end'), ('V_256', 'R_256'), ('V_end', 'V_256'), ('F_end', 'R0'), ('EX', 'R0'))}
+        out['contrasts'][win] = dict(dkl=C, behav=CB)
+        out['energy'][win] = {an: dict(rem_over_e2=float(np.sum(v['rem']) / max(np.sum(v['e2']), 1e-30)), rem_over_target=float(np.sum(v['rem']) / max(np.sum(v['target']), 1e-30)),
+                                       attainable_over_target=float(np.sum(v['avail']) / max(np.sum(v['target']), 1e-30)), shortfall_head_frac=float(np.mean(v['short'])), n=len(v['rem']))
+                              for (w_, an), v in ast.items() if w_ == win}
+        fr = [kl[h]['F_W'] / kl[h]['R0'] for h in HK if kl[h].get('R0', 0) > 0 and 'F_W' in kl[h]]
+        g1 = float(np.median(fr)) if fr else None; dF = out['dkl'][win].get('F_W', dict(n=0))
+        dec = dict(G1_median_KL_ratio_F=g1, G1_pass=g1 is not None and g1 <= 0.25, F_strength=dF, F_adequate=bool(excl0(dF) and dF['m'] > 0))
+        pos = lambda b: b is not None and excl0(b) and b['m'] > 0
+        xr, xw = C['X_W-R_W'], C['X_W-Xw_W']
+        if not (dec['G1_pass'] and dec['F_adequate']): mech = 'INADEQUATE (channel gate or F strength failed): nothing read'
+        elif pos(xr) and pos(xw): mech = 'SUPPORTED (oracle read-visible part carries the damage)'
+        elif (not excl0(xr)) and abs(xr['m']) < dF['m'] / 3: mech = 'REJECTED (oracle X == R at adequate F strength)'
+        else: mech = 'UNRESOLVED'
+        dec['mechanism_oracle'] = mech
+        dX, dV = out['dkl'][win].get('X_W'), out['dkl'][win].get('V_W')
+        dec['causal_adequate'] = bool(pos(C['V_W-R_W']) and pos(C['V_W-O_W']) and dX and dV and dX['m'] > 0 and dV['m'] >= 0.5 * dX['m'])
+        dec['V_over_X'] = (dV['m'] / dX['m']) if (dX and dV and dX['m']) else None
+        dec['sustained'] = dict(X=C['X_W-X_1'], V=C['V_W-V_1'])
+        g2 = pos(out['rescue'][win].get('EX')); dec['G2_EX_rescue'] = out['rescue'][win].get('EX'); dec['G2_pass'] = g2
+        if not g2: dec['behaviour'] = 'UNINFORMATIVE (EX rescue CI includes 0)'
+        else:
+            vr, vo = CB['V_end-R_end'], CB['V_end-O_end']; Fr = out['rescue'][win].get('F_end'); Vr = out['rescue'][win].get('V_end')
+            if pos(vr) and pos(vo) and Fr and Vr and Vr['m'] >= 0.5 * Fr['m']: dec['behaviour'] = 'SUPPORTED (causal V removal rescues at the cap)'
+            elif not excl0(vr): dec['behaviour'] = 'CAUSAL NULL (V == R at the cap: predictor inadequate unless the oracle mechanism is REJECTED)'
+            else: dec['behaviour'] = 'UNRESOLVED'
         out['decision'][win] = dec
     json.dump(out, open(a.out, 'w'), indent=1)
     for win in out['decision']: print(win, json.dumps(out['decision'][win], indent=1))
@@ -191,38 +298,41 @@ def exp2a(a):
 
 
 def exp2b(a):
+    """v2: 2x2 token x precision replays from the same pre-divergence state (n* = first divergence JE vs EE in Phase A) + signed injections.
+    toward(.) = (.) * s, s = nostop(JE_A) - nostop(EE_A) from Phase A (unbiased under a null manipulation)."""
     by = collections.defaultdict(dict); meta = {}
+    AR = ('EEtokEE', 'EEtokJE', 'JEtokEE', 'JEtokJE', 'INJP', 'INJM')
     for r in rows(a.dir, 'x2b_*.jsonl'):
         m = r['meta']
         if m['arm'] == 'SRC': continue
         by[m['hid']][m['arm']] = 0.0 if r['stopped'] else 1.0; meta[m['hid']] = m
     out = {}
     for sub in ('disc', 'conc'):
-        H = [h for h in by if bool(meta[h]['disc']) == (sub == 'disc') and len(by[h]) == 5]
-        # target direction from PHASE A (independent of Phase B noise): s = nostop(JE_A) - nostop(EE_A) = ee_stop - je_stop (0 on concordant items).
-        # toward_X = (X - BASE) * s: X and BASE are exchangeable under a null manipulation, so its mean is 0 under the null. (A sign taken from the
-        # Phase B JE replay instead would be biased upward: selecting items where JEREP != BASE makes any replay look 'toward JE'; caught on synthetic data.)
-        y = lambda an: np.array([by[h][an] for h in H])
-        s = np.array([float(meta[h]['ee_stop']) - float(meta[h]['je_stop']) for h in H])
-        tgt = y('JEREP') - y('BASE')
-        out[sub] = dict(n=len(H), nostop={an: boot(y(an)) for an in ('BASE', 'JEREP', 'SWAP', 'INJP', 'INJM')},
-                        JEREP_minus_BASE=boot(tgt), SWAP_minus_BASE=boot(y('SWAP') - y('BASE')), INJP_minus_BASE=boot(y('INJP') - y('BASE')), INJM_minus_BASE=boot(y('INJM') - y('BASE')),
-                        INJP_minus_INJM=boot(y('INJP') - y('INJM')),
-                        toward_JE={an: boot((y(an) - y('BASE')) * s) for an in ('JEREP', 'SWAP', 'INJP', 'INJM')}, n_target_nonzero=int((tgt != 0).sum()))
+        H = [h for h in by if bool(meta[h]['disc']) == (sub == 'disc') and all(k in by[h] for k in AR)]
+        y = lambda an: np.array([by[h][an] for h in H]); s = np.array([float(meta[h]['ee_stop']) - float(meta[h]['je_stop']) for h in H])
+        tw = lambda v: boot(v * s)
+        out[sub] = dict(n=len(H), nostop={an: boot(y(an)) for an in AR},
+                        total_toward=tw(y('JEtokJE') - y('EEtokEE')),
+                        token_toward=dict(at_EE=tw(y('EEtokJE') - y('EEtokEE')), at_JE=tw(y('JEtokJE') - y('JEtokEE')), mean=tw(0.5 * (y('EEtokJE') - y('EEtokEE') + y('JEtokJE') - y('JEtokEE')))),
+                        precision_toward=dict(at_EEtok=tw(y('JEtokEE') - y('EEtokEE')), at_JEtok=tw(y('JEtokJE') - y('EEtokJE')), mean=tw(0.5 * (y('JEtokEE') - y('EEtokEE') + y('JEtokJE') - y('EEtokJE')))),
+                        interaction=boot((y('JEtokJE') - y('JEtokEE')) - (y('EEtokJE') - y('EEtokEE'))),
+                        INJP_toward=tw(y('INJP') - y('EEtokEE')), INJM_toward=tw(y('INJM') - y('EEtokEE')), INJP_minus_INJM=boot(y('INJP') - y('INJM')))
     D = out.get('disc')
     if D and D['n']:
-        t = D['toward_JE']; ip = D['INJP_minus_INJM']; pos = lambda b: excl0(b) and b['m'] > 0
-        if not pos(t['JEREP']): r = 'NOT REPRODUCED (JEREP toward not > 0): nothing read'
-        elif pos(t['SWAP']) and t['SWAP']['m'] >= t['JEREP']['m'] / 3 and not excl0(ip): r = 'PATH CHANGE'
-        elif pos(t['INJP']) and pos(ip): r = 'SIGNED CONTRIBUTION'
-        elif not excl0(t['SWAP']) and not excl0(t['INJP']) and not excl0(t['INJM']): r = 'MULTI-WRITE INTERACTION'
-        else: r = 'UNRESOLVED'
+        pos = lambda b: excl0(b) and b['m'] > 0
+        if not pos(D['total_toward']): r = 'NOT REPRODUCED (JEtokJE - EEtokEE toward not > 0): nothing read'
+        else:
+            tk, pr = pos(D['token_toward']['mean']), pos(D['precision_toward']['mean'])
+            r = 'TOKEN + STATE' if tk and pr else 'PATH CHANGE (token)' if tk and not excl0(D['precision_toward']['mean']) else \
+                'STATE (precision at fixed token)' if pr and not excl0(D['token_toward']['mean']) else 'UNRESOLVED'
+            if pr and pos(D['INJP_toward']) and pos(D['INJP_minus_INJM']): r += '; signed outside-J contribution'
         out['reading'] = r; print('reading:', r)
     json.dump(out, open(a.out, 'w'), indent=1); print(json.dumps(out, indent=1))
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('cmd'); p.add_argument('files', nargs='*'); p.add_argument('--out', required=True); p.add_argument('--plan')
-    p.add_argument('--pdir', default='/SSD/actquant_rloop/E-0185/prompts_c')
+    p.add_argument('--pdir', default='/SSD/actquant_rloop/E-0185/prompts_c'); p.add_argument('--pdir_d', default='/SSD/actquant_rloop/E-0185/prompts_d')
+    p.add_argument('--phase', default=None)
     a = p.parse_args(); a.dir = a.files[0] if a.files else None
-    dict(exp0=exp0, gates=gates, exp1=exp1, exp2a=exp2a, exp2b=exp2b)[a.cmd](a)
+    dict(exp0=exp0, gates=gates, x4=x4, exp1=exp1, exp2a=exp2a, exp2b=exp2b)[a.cmd](a)
