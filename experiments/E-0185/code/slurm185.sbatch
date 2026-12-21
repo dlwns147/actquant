@@ -11,7 +11,9 @@ s=$(date +%s); echo "START $s $(hostname)"
 GPUFLAG=(--gpus "\"device=$(nvidia-smi -L | cut -d '(' -f 2 | awk '{print $2}' | tr -d ')' | paste -s -d, -)\""); GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
 echo "{\"run_id\": \"$RID\", \"event\": \"started\", \"where\": \"slurm $(hostname -s)\", \"gpu\": \"$GPU\", \"at\": \"$(date -Iseconds)\"}" >> $J
 NAME=leesangjun_aqrl_${SLURM_JOB_ID}
-trap 'docker rm -f $NAME > /dev/null 2>&1' EXIT
+# Admin 12-21: write the Slurm log on the node's /local-data, copy it to the login disk once at exit
+copy_log() { docker rm -f $NAME > /dev/null 2>&1; L=/local-data/user-data/$USER/job_${SLURM_JOB_ID}/slurm/${SLURM_JOB_NAME}_${SLURM_JOB_ID}.out; [ -n "${FINAL_LOG:-}" ] && [ -f "$L" ] && cp "$L" "$FINAL_LOG"; }
+trap copy_log EXIT
 trap 'exit 143' TERM INT
 docker image inspect $IMAGE > /dev/null 2>&1 || docker load -i $IMAGE_TAR
 CPUS=$(grep Cpus_allowed_list /proc/self/status | awk '{print $2}')
