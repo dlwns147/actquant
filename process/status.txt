@@ -1,4 +1,4 @@
-[08:45 매시 점검] 조사 6개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184; 답할 검증: E-0184 c1
-최근 (08:33): E-0184 2026-12-21 08:33 Exp 1 scored (results/exp1/finding.md; check c1 started): cause = codec error injected at every write over the continuing decode; one-shot state swaps null both ways (R3, H4),
-GPU: shared:A100-80GB,H200 사용 0 빔 4, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 사용 0 빔 4, shared:RTXPro6000 사용 1 빔 3
-할 일: 답할 검증 1 (process/check_news.txt)
+[09:49 매시 점검] 조사 6개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184
+최근 (09:34): E-0184 2026-12-21 09:34 Non-benchmark confirmation prereg frozen: results/exp2/prereg_nb.md sha 8547a4662372a454; 200 E-0182 batch-a prompts x 6 arms (R0/RJ/Rall, H0/HJ/Hall) at p0, nb_00..04 submitte
+GPU: shared:A100-80GB,H200 사용 0 빔 4, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 사용 0 빔 4
+할 일: 답할 검증 1, 실패 1 (process/check_news.txt)
