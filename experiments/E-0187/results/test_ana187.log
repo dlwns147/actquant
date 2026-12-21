@@ -1,0 +1,19 @@
+ok   val187 passes on an identical table ()
+ok   val187 Q9 own-input parity ok on 1 T + 1 S sample history ({'T': (0.0, 1), 'S': (0.0, 1)})
+ok   val187 transient sensitivity reported (0 on a stationary synthetic)
+ok   val187 fails when measured Q9 is x2 on 8-bit heads (A3 catches the width pattern)
+ scores {'POW4': 0.853, 'PACE': 0.991, 'DECO': 0.999, 'SWMP': 0.999, 'SEP': 0.998, 'EMP': 0.999}
+ok   exchange diagnostic: generating law SWMP wins or ties within 0.01 (SWMP, margin 0.0004, tie True)
+ok   EMP ceiling >= 0.95
+ok   POW4 below SWMP by > 0.02
+ok   forecasts saved
+ alloc {'POW4': (0.215, 177), 'PACE': (0.955, 204), 'DECO': (0.998, 204), 'SWMP': (0.998, 204), 'SEP': (0.969, 204), 'EMP': (0.998, 206), 'P69': (-0.241, 140)} winner EMP
+ok   allocation test: 7 competitors, one exact-byte DP plan each, all within budget
+ok   HO oracle plan is optimal on HO (regret >= 0 for every plan)
+ok   generating law SWMP captures >= 90 % of the attainable HO improvement and more than POW4 (0.998 vs 0.215)
+ok   late-only sensitivity and plans saved
+ok   alloc187 HXQ (exact-byte DP) within budget (bytes 6997856, slack 0, moved 204) 
+ok   plan187.py compiles
+ok   rec187.py compiles
+ok   mkspecs187r.py compiles
+ALL PASS

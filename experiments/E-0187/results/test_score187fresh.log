@@ -1,0 +1,38 @@
+ok   pass: runs ()
+ok   pass: 634 = 88 + 546 pairs
+ok   pass/pooled: d_acc 11.830 [9.464, 14.353] == independent 11.830 [9.464, 14.353]
+ok   pass/pooled: cap / finished-wrong decomposition sums to -d_acc
+ok   pass/math: d_acc 10.227 [4.545, 17.045] == independent 10.227 [4.545, 17.045]
+ok   pass/math: cap / finished-wrong decomposition sums to -d_acc
+ok   pass/zebra: d_acc 12.088 [9.341, 14.835] == independent 12.088 [9.341, 14.835]
+ok   pass/zebra: cap / finished-wrong decomposition sums to -d_acc
+ok   pass: verdict PASS == PASS
+ok   pass: per-job tok/s ratio over the 9 job pairs holding fresh rows (s2_00, s2_01, s2f_00..06): ['s2_00', 's2_01', 's2f_00', 's2f_01', 's2f_02', 's2f_03', 's2f_04', 's2f_05', 's2f_06']
+ok   loss: runs ()
+ok   loss: 634 = 88 + 546 pairs
+ok   loss/pooled: d_acc -17.508 [-20.505, -14.511] == independent -17.508 [-20.505, -14.511]
+ok   loss/pooled: cap / finished-wrong decomposition sums to -d_acc
+ok   loss/math: d_acc -18.182 [-26.136, -10.227] == independent -18.182 [-26.136, -10.227]
+ok   loss/math: cap / finished-wrong decomposition sums to -d_acc
+ok   loss/zebra: d_acc -17.399 [-20.696, -14.286] == independent -17.399 [-20.696, -14.286]
+ok   loss/zebra: cap / finished-wrong decomposition sums to -d_acc
+ok   loss: verdict LOSS == LOSS
+ok   loss: per-job tok/s ratio over the 9 job pairs holding fresh rows (s2_00, s2_01, s2f_00..06): ['s2_00', 's2_01', 's2f_00', 's2f_01', 's2f_02', 's2f_03', 's2f_04', 's2f_05', 's2f_06']
+ok   guard: runs ()
+ok   guard: 634 = 88 + 546 pairs
+ok   guard/pooled: d_acc 19.085 [14.984, 23.190] == independent 19.085 [14.984, 23.190]
+ok   guard/pooled: cap / finished-wrong decomposition sums to -d_acc
+ok   guard/math: d_acc -50.000 [-60.227, -39.773] == independent -50.000 [-60.227, -39.773]
+ok   guard/math: cap / finished-wrong decomposition sums to -d_acc
+ok   guard/zebra: d_acc 30.220 [26.374, 34.066] == independent 30.220 [26.374, 34.066]
+ok   guard/zebra: cap / finished-wrong decomposition sums to -d_acc
+ok   guard: math CI hi -39.77 < 0 -> INCONCLUSIVE (pooled lo 14.98)
+ok   guard: per-job tok/s ratio over the 9 job pairs holding fresh rows (s2_00, s2_01, s2f_00..06): ['s2_00', 's2_01', 's2f_00', 's2f_01', 's2f_02', 's2f_03', 's2f_04', 's2f_05', 's2f_06']
+ok   devfill rows ignored
+ok   refuses missing_fresh_math: AssertionError: ('Q9: fresh set incomplete or foreign', {'n': 632, 'missing': ['s2m304467', 's2m306144'], 'n_missing': 2, 'extra': []})
+ok   refuses missing_fresh_zebra: AssertionError: ('HX: fresh set incomplete or foreign', {'n': 633, 'missing': ['s2fz187003'], 'n_missing': 1, 'extra': []})
+ok   refuses duplicate: AssertionError: ('duplicate row', 'HX', 's2fz187000', '/SSD/actquant_rloop/E-0187/tmp_test187fresh/src_duplicate/HX_s2f_00.jsonl')
+ok   refuses relabel: AssertionError: ('s2 label vs items_stage2 fresh_math list disagree', 'HX', 's2m304467', 'devfill', 'math')
+ok   refuses gold: AssertionError: ('gold differs from the frozen item file', 's2fz187001')
+ok   refuses seed: AssertionError: ('pair rows differ in prompt/seed/cap', 's2fz187002')
+ALL PASS

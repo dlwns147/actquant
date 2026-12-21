@@ -12,30 +12,103 @@ def proj(B, E):
     return B @ (B.transpose(-1, -2) @ E)
 
 
-def topk_eig(M, r, exact=False, gen=None, iters=20, over=8):
-    """top-r eigenvectors of symmetric PSD M [B, n, n], descending. exact: LAPACK eigh (host); else batched subspace iteration
-    (hook185.top_eig_sub arithmetic: shift, CholQR, Rayleigh-Ritz)."""
-    M = M.double()
-    if exact or M.shape[-1] <= r + over:
-        lam, W = torch.linalg.eigh(((M + M.transpose(-1, -2)) / 2).cpu())
-        return W.flip(-1)[..., :r].to(M.device)
-    import hook185 as H5
-    return H5.top_eig_sub(M, r, iters=iters, over=over, gen=gen).double()
+def _chol(G, sink=None):
+    """Cholesky factor. sink None: torch.linalg.cholesky (raises at once; on CUDA its error check is a host sync). sink = list: cholesky_ex
+    (the same factorisation kernel, bitwise the same factor) with the info tensor appended to sink and checked later in one sync
+    (check_sink). v2 speed fix: the v1 hook paid one host sync per Cholesky (688 per layer-step in the CAL job)."""
+    if sink is None: return torch.linalg.cholesky(G)
+    L, info = torch.linalg.cholesky_ex(G); sink.append(info.reshape(-1)); return L
 
 
-def qera(E, Om, r, ridge=1e-6, exact=False, gen=None, iters=20):
-    """rank-r minimiser of tr((E - D)^T Om (E - D)) (QERA 2410.06040 Thm 1, any square root of Om): Om' = Om + ridge tr(Om)/K I = L L^T,
-    D* = L^-T SVD_r(L^T E). E [B, K, V], Om [B, K, K] PSD. Returns D [B, K, V] (fp64) and the stored factors (P [B, K, r], C [B, r, V]),
-    D = P C (2 r (K + V) numbers: the same storage as an orthogonal rank-r correction B, B^T E)."""
+def check_sink(sink, flag=None):
+    """reduce a sink of Cholesky infos to one device bool (no sync); returns the running flag (or None)"""
+    if sink:
+        f = torch.cat(sink).ne(0).any(); sink.clear(); flag = f if flag is None else flag | f
+    return flag
+
+
+def cholqr(Y, passes=3, sink=None):
+    """= hook185.cholqr arithmetic (shifted Cholesky-QR then plain passes), Cholesky through _chol"""
+    Y = Y.double(); Km, m = Y.shape[-2], Y.shape[-1]
+    for p_ in range(passes):
+        G = Y.transpose(-1, -2) @ Y
+        if p_ == 0:
+            sh = 11 * (Km * m + m * (m + 1)) * 1.1e-16 * G.diagonal(dim1=-2, dim2=-1).sum(-1).clamp_min(1e-300)
+            G = G + sh[..., None, None] * torch.eye(m, dtype=G.dtype, device=G.device)
+        L = _chol(G, sink)
+        Y = torch.linalg.solve_triangular(L, Y.transpose(-1, -2), upper=False).transpose(-1, -2)
+    return Y
+
+
+def rand_basis(n, H, m, gen, dev, sink=None):
+    """= hook185.rand_basis (exclude=None, GPU_BASES): random orthonormal K x m basis per (row, head) by CholQR3; same draws, fp32 out"""
+    G = torch.randn(n, H, K, m, generator=gen, device=dev, dtype=torch.float64)
+    return cholqr(G, sink=sink).float()
+
+
+class EigBatch:
+    """top-r eigenvectors of many symmetric PSD [B, n, n] problems solved in ONE batched block subspace iteration (v2 speed fix).
+    add() draws the start block from its generator AT ONCE (the same torch.randn call, size and order as v1's top_eig_sub, so every
+    generator stream - and every later draw from it, e.g. the random bases - is unchanged); run() iterates all queued problems together
+    (hook185.top_eig_sub arithmetic: shift mu = 1e-6 tr / n, iters x CholQR2(M Y), Rayleigh-Ritz eigh, fp32 rounding of the result);
+    get() returns [B, n, r] fp64. exact (CPU tests) or n <= r + over: LAPACK eigh per problem as v1 (no draw)."""
+    def __init__(s, exact=False, sink=None): s.exact, s.sink, s.q, s.res = exact, sink, [], None
+
+    def add(s, M, r, gen=None, iters=20, over=8):
+        M = M.double()
+        if s.exact or M.shape[-1] <= r + over:
+            s.q.append(('x', M, r, None, None)); return len(s.q) - 1
+        B, Kk = M.shape[0], M.shape[-1]
+        mu = 1e-6 * M.diagonal(dim1=-2, dim2=-1).sum(-1).clamp_min(1e-300) / Kk
+        Ms = M + mu[:, None, None] * torch.eye(Kk, dtype=M.dtype, device=M.device)
+        Y = torch.randn(B, Kk, r + over, dtype=torch.float64, device=M.device, generator=gen)
+        s.q.append(('s', Ms, r, Y, iters)); return len(s.q) - 1
+
+    def run(s):
+        s.res = [None] * len(s.q); grp = {}
+        for i, (t, M, r, Y, it) in enumerate(s.q):
+            if t == 'x':
+                lam, W = torch.linalg.eigh(((M + M.transpose(-1, -2)) / 2).cpu()); s.res[i] = W.flip(-1)[..., :r].to(M.device)
+            else: grp.setdefault((M.shape[-1], Y.shape[-1], it, M.device), []).append(i)
+        for (n, w, it, dv), ids in grp.items():
+            M = torch.cat([s.q[i][1] for i in ids]); Y = torch.cat([s.q[i][3] for i in ids])
+            for _ in range(it): Y = cholqr(M @ Y, passes=2, sink=s.sink)
+            T = Y.transpose(-1, -2) @ M @ Y; ev, W = torch.linalg.eigh((T + T.transpose(-1, -2)) / 2)
+            Z = (Y @ W.flip(-1)).float().double(); o = 0
+            for i in ids:
+                b = s.q[i][1].shape[0]; s.res[i] = Z[o:o + b, :, :s.q[i][2]]; o += b
+        return s
+
+    def get(s, h): return s.res[h]
+
+
+def topk_eig(M, r, exact=False, gen=None, iters=20, over=8, sink=None):
+    """top-r eigenvectors of symmetric PSD M [B, n, n], descending (one-problem EigBatch; v1 arithmetic)"""
+    eb = EigBatch(exact, sink); h = eb.add(M, r, gen, iters, over); return eb.run().get(h)
+
+
+def qera_prep(E, Om, r, ridge=1e-6, eb=None, gen=None, iters=20):
+    """first half of qera: Om' = sym(Om) + ridge tr/K I = L L^T, M = L^T E, queue SVD_r(M) (top-r eigvecs of M M^T) in eb"""
     E = E.double(); Om = Om.double(); Kk = Om.shape[-1]
     tr = Om.diagonal(dim1=-2, dim2=-1).sum(-1).clamp_min(1e-300)
     Om = (Om + Om.transpose(-1, -2)) / 2 + (ridge * tr / Kk)[..., None, None] * torch.eye(Kk, dtype=Om.dtype, device=Om.device)
-    L = torch.linalg.cholesky(Om)
+    L = _chol(Om, eb.sink)
     M = L.transpose(-1, -2) @ E                                         # L^T E
-    U = topk_eig(M @ M.transpose(-1, -2), r, exact=exact, gen=gen, iters=iters)   # top-r left singular vectors of L^T E
+    return (L, M, eb.add(M @ M.transpose(-1, -2), r, gen, iters))
+
+
+def qera_finish(pr, eb):
+    L, M, h = pr; U = eb.get(h)                                         # top-r left singular vectors of L^T E
     C = U.transpose(-1, -2) @ M                                         # [B, r, V]
     P = torch.linalg.solve_triangular(L.transpose(-1, -2), U, upper=True)          # L^-T U
     return P @ C, (P, C)
+
+
+def qera(E, Om, r, ridge=1e-6, exact=False, gen=None, iters=20, sink=None):
+    """rank-r minimiser of tr((E - D)^T Om (E - D)) (QERA 2410.06040 Thm 1, any square root of Om): Om' = Om + ridge tr(Om)/K I = L L^T,
+    D* = L^-T SVD_r(L^T E). E [B, K, V], Om [B, K, K] PSD. Returns D [B, K, V] (fp64) and the stored factors (P [B, K, r], C [B, r, V]),
+    D = P C (2 r (K + V) numbers: the same storage as an orthogonal rank-r correction B, B^T E)."""
+    eb = EigBatch(exact, sink); pr = qera_prep(E, Om, r, ridge, eb, gen, iters); return qera_finish(pr, eb.run())
 
 
 def wnorm2(Om, Z):

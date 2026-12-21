@@ -10,3 +10,59 @@
 {"run_id": "E-0188-gs14-sens", "event": "done", "where": "gs14 gpu 4", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 4989, "at": "2026-12-22T03:42:41+09:00"}
 {"run_id": "E-0188-r3", "event": "where", "where": "local"}
 {"run_id": "E-0188-r3", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797878562, "from": "log", "start": 1797873572, "gpu_h": 1.3861}
+{"run_id": "E-0188-gs14-cal_1", "event": "done", "where": "gs14 gpu 3", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 5339, "at": "2026-12-22T03:48:30+09:00"}
+{"run_id": "E-0188-r2", "event": "where", "where": "local"}
+{"run_id": "E-0188-r2", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797878910, "from": "log", "start": 1797873571, "gpu_h": 1.4831}
+{"run_id": "E-0188-gs14-cal_0", "event": "done", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 5368, "at": "2026-12-22T03:48:59+09:00"}
+{"run_id": "E-0188-r1", "event": "where", "where": "local"}
+{"run_id": "E-0188-r1", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797878939, "from": "log", "start": 1797873571, "gpu_h": 1.4911}
+{"run_id": "E-0188-r4", "exp": "E-0188", "event": "launch", "launched": "2026-12-22T04:09:14", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0188/runs/r4/log.txt", "cmd": "bash experiments/E-0188/code/gs14w188.sh 0 smoke:33", "code_rev": "a0480950a501be36", "git": "d21f60265", "status": "running", "note": "smoke c001, 64 writes, 33 rows, post speed fix: wall, peak, F rem/e2=1, sidecar mismatch", "eta": "2026-12-22T04:27"}
+{"run_id": "E-0188-r4", "event": "started", "pid": 3312111}
+{"run_id": "E-0188-gs14-smoke", "event": "started", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:09:14+09:00"}
+{"run_id": "E-0188-gs14-smoke", "event": "done", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 377, "at": "2026-12-22T04:15:31+09:00"}
+{"run_id": "E-0188-r4", "event": "where", "where": "local"}
+{"run_id": "E-0188-r4", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797880531, "from": "log", "start": 1797880154, "gpu_h": 0.1047}
+{"run_id": "E-0188-r5", "exp": "E-0188", "event": "launch", "launched": "2026-12-22T04:16:06", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0188/runs/r5/log.txt", "cmd": "bash experiments/E-0188/code/gs14w188.sh 0 'evT_c001:33 evT_c002:33 evT_c003:33'", "code_rev": "a0480950a501be36", "git": "d21f60265", "status": "running", "note": "stage 1 evT_c001:33 evT_c002:33 evT_c003:33 (gs14 GPU 0)", "eta": "2026-12-22T05:04"}
+{"run_id": "E-0188-r5", "event": "started", "pid": 3329916}
+{"run_id": "E-0188-gs14-evT_c001", "event": "started", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:16:06+09:00"}
+{"run_id": "E-0188-r6", "exp": "E-0188", "event": "launch", "launched": "2026-12-22T04:16:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0188/runs/r6/log.txt", "cmd": "bash experiments/E-0188/code/gs14w188.sh 3 'evT_c004:33 evT_c005:33 evT_c006:33'", "code_rev": "a0480950a501be36", "git": "d21f60265", "status": "running", "note": "stage 1 evT_c004:33 evT_c005:33 evT_c006:33 (gs14 GPU 3)", "eta": "2026-12-22T05:04"}
+{"run_id": "E-0188-r6", "event": "started", "pid": 3329938}
+{"run_id": "E-0188-gs14-evT_c004", "event": "started", "where": "gs14 gpu 3", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:16:07+09:00"}
+{"run_id": "E-0188-r7", "exp": "E-0188", "event": "launch", "launched": "2026-12-22T04:16:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0188/runs/r7/log.txt", "cmd": "bash experiments/E-0188/code/gs14w188.sh 4 'evT_c007:33 evT_c008:33 evS_d2008:33'", "code_rev": "a0480950a501be36", "git": "d21f60265", "status": "running", "note": "stage 1 evT_c007:33 evT_c008:33 evS_d2008:33 (gs14 GPU 4)", "eta": "2026-12-22T05:04"}
+{"run_id": "E-0188-r7", "event": "started", "pid": 3329965}
+{"run_id": "E-0188-gs14-evT_c007", "event": "started", "where": "gs14 gpu 4", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:16:07+09:00"}
+{"run_id": "E-0188-r8", "exp": "E-0188", "event": "launch", "launched": "2026-12-22T04:16:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0188/runs/r8/log.txt", "cmd": "bash experiments/E-0188/code/gs14w188.sh 6 'evS_d2013:33 evS_d2018:33 evS_d2023:33'", "code_rev": "a0480950a501be36", "git": "d21f60265", "status": "running", "note": "stage 1 evS_d2013:33 evS_d2018:33 evS_d2023:33 (gs14 GPU 6)", "eta": "2026-12-22T05:04"}
+{"run_id": "E-0188-r8", "event": "started", "pid": 3329989}
+{"run_id": "E-0188-gs14-evS_d2013", "event": "started", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:16:07+09:00"}
+{"run_id": "E-0188-r9", "exp": "E-0188", "event": "launch", "launched": "2026-12-22T04:16:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0188/runs/r9/log.txt", "cmd": "bash experiments/E-0188/code/gs14w188.sh 7 'evS_d2033:33 evS_d2038:33'", "code_rev": "a0480950a501be36", "git": "d21f60265", "status": "running", "note": "stage 1 evS_d2033:33 evS_d2038:33 (gs14 GPU 7)", "eta": "2026-12-22T05:04"}
+{"run_id": "E-0188-r9", "event": "started", "pid": 3330014}
+{"run_id": "E-0188-gs14-evS_d2033", "event": "started", "where": "gs14 gpu 7", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:16:07+09:00"}
+{"run_id": "E-0188-r10", "exp": "E-0188", "event": "launch", "launched": "2026-12-22T04:16:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0188/runs/r10/log.txt", "cmd": "bash experiments/E-0188/code/gs14w188.sh 1 'evS_d2048:33 evS_d2053:33'", "code_rev": "a0480950a501be36", "git": "d21f60265", "status": "running", "note": "stage 1 evS_d2048:33 evS_d2053:33 (gs14 GPU 1)", "eta": "2026-12-22T05:04"}
+{"run_id": "E-0188-r10", "event": "started", "pid": 3330033}
+{"run_id": "E-0188-gs14-evS_d2048", "event": "started", "where": "gs14 gpu 1", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:16:07+09:00"}
+{"run_id": "E-0188-gs14-evT_c007", "event": "done", "where": "gs14 gpu 4", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 717, "at": "2026-12-22T04:28:04+09:00"}
+{"run_id": "E-0188-gs14-evT_c008", "event": "started", "where": "gs14 gpu 4", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:28:04+09:00"}
+{"run_id": "E-0188-gs14-evT_c001", "event": "done", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 725, "at": "2026-12-22T04:28:11+09:00"}
+{"run_id": "E-0188-gs14-evT_c002", "event": "started", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:28:11+09:00"}
+{"run_id": "E-0188-gs14-evT_c004", "event": "done", "where": "gs14 gpu 3", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 733, "at": "2026-12-22T04:28:20+09:00"}
+{"run_id": "E-0188-gs14-evT_c005", "event": "started", "where": "gs14 gpu 3", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:28:20+09:00"}
+{"run_id": "E-0188-gs14-evS_d2033", "event": "done", "where": "gs14 gpu 7", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 733, "at": "2026-12-22T04:28:20+09:00"}
+{"run_id": "E-0188-gs14-evS_d2038", "event": "started", "where": "gs14 gpu 7", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:28:20+09:00"}
+{"run_id": "E-0188-gs14-evS_d2013", "event": "done", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 735, "at": "2026-12-22T04:28:22+09:00"}
+{"run_id": "E-0188-gs14-evS_d2018", "event": "started", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:28:22+09:00"}
+{"run_id": "E-0188-gs14-evS_d2048", "event": "done", "where": "gs14 gpu 1", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 735, "at": "2026-12-22T04:28:22+09:00"}
+{"run_id": "E-0188-gs14-evS_d2053", "event": "started", "where": "gs14 gpu 1", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:28:22+09:00"}
+{"run_id": "E-0188-gs14-evT_c002", "event": "done", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 715, "at": "2026-12-22T04:40:06+09:00"}
+{"run_id": "E-0188-gs14-evT_c003", "event": "started", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:40:06+09:00"}
+{"run_id": "E-0188-gs14-evT_c008", "event": "done", "where": "gs14 gpu 4", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 733, "at": "2026-12-22T04:40:17+09:00"}
+{"run_id": "E-0188-gs14-evS_d2008", "event": "started", "where": "gs14 gpu 4", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:40:17+09:00"}
+{"run_id": "E-0188-gs14-evT_c005", "event": "done", "where": "gs14 gpu 3", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 725, "at": "2026-12-22T04:40:25+09:00"}
+{"run_id": "E-0188-gs14-evT_c006", "event": "started", "where": "gs14 gpu 3", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:40:25+09:00"}
+{"run_id": "E-0188-gs14-evS_d2038", "event": "done", "where": "gs14 gpu 7", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 729, "at": "2026-12-22T04:40:29+09:00"}
+{"run_id": "E-0188-r9", "event": "where", "where": "local"}
+{"run_id": "E-0188-r9", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882029, "from": "log", "start": 1797880567, "gpu_h": 0.4061}
+{"run_id": "E-0188-gs14-evS_d2053", "event": "done", "where": "gs14 gpu 1", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 731, "at": "2026-12-22T04:40:33+09:00"}
+{"run_id": "E-0188-r10", "event": "where", "where": "local"}
+{"run_id": "E-0188-r10", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882033, "from": "log", "start": 1797880567, "gpu_h": 0.4072}
+{"run_id": "E-0188-gs14-evS_d2018", "event": "done", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 734, "at": "2026-12-22T04:40:36+09:00"}
+{"run_id": "E-0188-gs14-evS_d2023", "event": "started", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:40:36+09:00"}

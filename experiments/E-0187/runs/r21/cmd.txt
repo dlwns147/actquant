@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/sjobcmd187.sh rp_test2 'TEST_OUT=results/test_replay187_gpu.json TEST_DEV=cuda python -u code/test_replay187.py > logs/test_replay187_gpu.log 2>&1; r=$?; python -u code/prof_replay187.py --dev cuda --out results/prof_replay187.json > logs/prof_replay187.log 2>&1; exit $r'

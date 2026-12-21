@@ -1,0 +1,21 @@
+START 1797880946 n93
+[replay187] codec fit = fitref168(ref163.fit_parts)
+ok   commit counts: HX every write, Qp floor(T/p)
+ok   boundary encode charged on Q layouts only
+   diff rerr head 3 Q1 w6 batched 0.00343113 ref 0.0033951 rel 1.06e-02
+   diff rerr head 3 Q3 w6 batched 0.00163224 ref 0.00162134 rel 6.72e-03
+   diff rerr head 3 Q3 w8 batched 0.0001093 ref 0.000108723 rel 5.31e-03
+   diff rerr head 3 Q5 w6 batched 0.00106089 ref 0.00106107 rel 1.76e-04
+   diff rerr head 3 Q9 w6 batched 0.000784846 ref 0.000784387 rel 5.86e-04
+   diff rerr head 3 Q3x w6 batched 0.00160349 ref 0.00160425 rel 4.72e-04
+   diff rerr head 3 Q5x w6 batched 0.00102371 ref 0.00102449 rel 7.61e-04
+   diff e2c head 3 Q5x w6 batched 1.45078 ref 1.45061 rel 1.15e-04
+   diff rerr head 5 Q3 w8 batched 0.00012012 ref 0.000119769 rel 2.93e-03
+   diff rerr head 7 Q1 w8 batched 0.000288881 ref 0.000289644 rel 2.64e-03
+   diff e2c head 7 Q1 w8 batched 0.645625 ref 0.64552 rel 1.63e-04
+FAIL batched replay == per-head hook187-formula reference: 0.9885 of 960 entries within 1e-4 (>= 0.99), max rel 1.1e-02 (<= 1e-2; fp32 summation order flips a codec level now and then, as stage-1 G2)
+own-width rerr HX / Q9 / Q1: [(2, 0.4744, 0.2668, 0.5761), (3, 0.1995, 0.1235, 0.187), (4, 0.0479, 0.0176, 0.0435), (8, 0.0006, 0.0001, 0.0002), (6, 0.0044, 0.0011, 0.0052), (2, 0.3318, 0.213, 0.4361), (3, 0.1332, 0.0794, 0.1174), (4, 0.0407, 0.0168, 0.0355)]
+[replay187] codec fit = fitref168(ref163.fit_parts)
+ok   identity codec + fp8: every layout == exact recursion (max ferr / mean ||S||^2 = 3.22e-14)
+1 FAILED
+EXIT 1 1797880959

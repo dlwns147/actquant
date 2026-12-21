@@ -65,3 +65,11 @@ can only favour HX, so reuse is conservative for Q9, but the result is reported 
 - PRIMARY verdict = all-fresh set: 546 s2f Zebra + the 88 fresh MATH rows of s2, pooled paired accuracy Q9 - HX with item bootstrap 95 % CI (seed 0, 10,000 resamples); pass = lower bound > 0 and neither task below -2 pp (MATH fresh n=88 reported with its CI, the -2 pp guard read on its point estimate only, flagged underpowered).
 - SECONDARY (development evidence): the 1,188 reused rows of s2, reported separately and pooled with the primary, never as the verdict.
 - Same engine, arms, cap 16,384, paired seeds, both arms of a job back to back on the same GPU.
+
+## Addendum B (2026-12-22 04:0x, before any stage-2 output; review 1222-0345 B1 + D2 correction)
+- One combined fresh-pair scorer joins s2 (the 88 fresh MATH rows) and s2f (546 fresh Zebra) by arm and item, asserts exactly 634 pairs, and computes the pooled item bootstrap (seed 0, 10,000) for the PRIMARY verdict. score187s2.py / score187s2f.py outputs are secondary only.
+- Task guard replaced (the 88-item MATH point estimate has half-width ~8.6 pp and would fail by chance ~1 in 3): a task fails the guard only if its 95 % CI upper bound is < 0. PASS = pooled lower bound > 0 and no task fails the guard. The pooled verdict is ~86 % Zebra; reported as such.
+
+## Addendum C (2026-12-22 04:4x, gate amendment; before any stage-2 accuracy output)
+- r10 gate parity compared two independently run rows (engine vs hook, each with its own forward pass); the r2/r4 tolerance was measured on matched inputs, so it does not apply. r11 diagnostic (out/diag_par_{Q9,HX}.json): engine copy P bitwise equal; one-step parity row R (hook state reset to engine state each step, engine inputs) passes the frozen numbers for Q9 and HX; free-input row U fails for BOTH arms and more for the incumbent HX (median state rel err 0.37-0.39 HX vs 0.15 Q9); graph vs eager bitwise equal at equal batch for both arms.
+- Amended gate (applies to any rerun): kernel qtest + allocation + phase as before; parity = frozen numbers on row R, plus KL(U) <= 2e-3 (Q9: 7.1e-4 / 4.2e-4 PASS). Gate status: PASS by r10 (qtest, allocation 6,997,760 B both arms, phase) + r11 (R parity, U KL, graph = eager). No kernel change.

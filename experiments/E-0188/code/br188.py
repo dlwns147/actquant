@@ -17,6 +17,7 @@ import os, sys, json, time, argparse
 import br184q                                  # E-0184 quad composition (asserts E170_DM=1, E126_BP=0, chunk 128) + fixed eff_state
 B = br184q.B
 import torch, numpy as np
+torch.set_num_threads(int(os.environ.get('E188_THREADS', '8')))   # v2: the default (= all 64 host cores per process) oversubscribed gs14 (log 12-22)
 import ls126, d170, gdn126s as GS
 import hook185 as HK
 import hook188 as HK8

@@ -1,0 +1,5 @@
+ok   DP == exhaustive search on 60 small instances (max rel gap 0.0e+00)
+ok   review swap 741 up / 466 down is profitable on p69 (gain 4.532e-06)
+ok   DP on p69 at the exact budget: cost 1.687216e-03 <= swapped HX1017 1.965350e-03 < HX1017 1.969882e-03; bytes 6997856 (slack 0), heads moved 140
+   info: DP(p69) vs E-0128 H7: 3 heads differ, bytes H7 6998368; DP(p69) vs HX1017: 140 (HX1017 = H7 + accuracy-selected layers 10-17)
+ALL PASS

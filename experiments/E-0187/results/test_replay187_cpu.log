@@ -1,0 +1,37 @@
+[replay187] codec fit = statecodecs(E-0067)
+ok   commit counts: HX every write, Qp floor(T/p)
+ok   boundary encode charged on Q layouts only
+ok   codec events align batched vs reference (2872 vs 2872)
+   diff rerr head 4 Q1 w4 batched 0.0535796 ref 0.0534687 rel 2.07e-03
+   diff e2c head 4 Q1 w4 batched 99.0665 ref 99.0912 rel 2.50e-04
+   diff rerr head 5 Q5x w8 batched 6.78558e-05 ref 6.7836e-05 rel 2.92e-04
+   fp32 entrywise: 0.9969 of 960 within 1e-4, max rel 2.07e-03
+   fp32 codec events 2872, with a level flip 35, flipped elements 81477; max input divergence at the FIRST flip of each (head, layout, width): see per entry; max continuous decoded diff over all events 1.0e-04
+   entry head 4 Q1 w4: flip events 18, flipped elements 79147, first flip at step 2 with input divergence 6.8e-08 (fp32 summation order scale ~1e-7)
+   entry head 5 Q5x w8: flip events 4, flipped elements 677, first flip at step 4 with input divergence 1.2e-07 (fp32 summation order scale ~1e-7)
+ok   T2e deviation fully explained by codec level flips: with the batched codec outputs forced into the reference every entry agrees (max rel 1.5e-06 <= 1e-4); every entry > 1e-4 has >= 1 flip (2 entries, unexplained 0); input divergence at first flips <= 1.3e-07 (<= 1e-5: summation order, not a formula error)
+ok   T2b fp32 flip-invariant criterion: 960 of 960 entries agree or are flip-explained
+ok   T2a fp64: 1.0000 of 960 entries within 1e-4 (>= 0.99), max rel 1.2e-15 (<= 1e-2); codec events with a flip 0 of 2872 (fp32: 35)
+own-width rerr HX / Q9 / Q1: [(2, 0.4707, 0.2665, 0.5761), (3, 0.1957, 0.1234, 0.187), (4, 0.0488, 0.0177, 0.0437), (8, 0.0006, 0.0001, 0.0002), (6, 0.0045, 0.0011, 0.0052), (2, 0.3323, 0.2131, 0.436), (3, 0.134, 0.0795, 0.1174), (4, 0.041, 0.0168, 0.0355)]
+[replay187] codec fit = statecodecs(E-0067)
+ok   identity codec + fp8: every layout == exact recursion (max ferr / mean ||S||^2 = 3.31e-14)
+ALL PASS
+{
+ "dev": "cpu",
+ "codec": "statecodecs(E-0067)",
+ "fp32": {
+  "within": 0.996875,
+  "maxrel": 0.0020740130985411292,
+  "flip_events": 35,
+  "events": 2872,
+  "bad_entries": 2,
+  "forced_maxrel": 1.4657000893261382e-06,
+  "first_flip_input_div": 1.3419986544249696e-07
+ },
+ "fp64": {
+  "within": 1.0,
+  "maxrel": 1.2451623129618874e-15,
+  "flip_events": 0
+ }
+}
+[exited with code 0]

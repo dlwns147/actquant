@@ -1,0 +1,13 @@
+# v2 code, 2026-12-22T04:05:24+09:00, login node CPU, CUDA hidden
+PASS E1 stage-1 (31 arms) read outputs o (all rows, 6 steps x 3 layers) max rel 0.00e+00
+PASS E1 stage-1 (31 arms) D / D^F / sidecar M states max rel 0.00e+00
+PASS E1 stage-1 (31 arms) per-arm statistics max rel 0.00e+00 at ('F', 'writes')
+PASS E1 stage-1 (31 arms) true read-error reduction / removed share per arm max abs diff reduction 0.00e+00, removed share rel 0.00e+00; v2 values: F 1.000/1.000, Xn 0.929/0.063, Rn 0.063/0.063, Vn 0.059/0.063, Vs 0.051/0.023, OBn 0.062/0.062
+PASS E0 control: the harness sees a change (v2 with another generator seed differs from v1) max rel 2.18e-03
+PASS E2 CAL (4 histories) read outputs o (all rows, 5 steps x 3 layers) max rel 0.00e+00
+PASS E2 CAL (4 histories) D / D^F / sidecar M states max rel 0.00e+00
+PASS E2 CAL (4 histories) per-arm statistics max rel 0.00e+00 at ('CAL', 'writes')
+PASS E2 CAL (4 histories) CAL accumulators (s_V, gamma inputs) max rel 0.00e+00
+INFO E3 top-8 projector error vs exact eigh: fp64 subspace 2.13e-02, fp32 subspace 2.68e-02 (fp32 Cholesky failures 0 of 1280)
+PASS E3 fp32 subspace iteration would NOT reproduce the frozen fp64 bases within 1e-4 (so the per-write linear algebra stays fp64) ||P32 - P64||_F max over heads 3.82e-02
+10/10 passed

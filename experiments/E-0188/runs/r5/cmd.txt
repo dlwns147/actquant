@@ -1,0 +1,1 @@
+bash experiments/E-0188/code/gs14w188.sh 0 'evT_c001:33 evT_c002:33 evT_c003:33'

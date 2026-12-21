@@ -1,1 +1,219 @@
 START 1797877500
+{
+ "reasons": [
+  "parity gate failed: {\"gm306654\": {\"pre_commit\": false, \"state\": false, \"logits\": true}, \"gz40394\": {\"pre_commit\": false, \"state\": false, \"logits\": true}}"
+ ],
+ "qtest": {
+  "PASS": true,
+  "n_fail": 0,
+  "layers": 25,
+  "orig_a_X_rel": [
+   1.0,
+   1.0
+  ]
+ },
+ "alloc_hx": {
+  "state_plus_queue": 6997760,
+  "per_row": {
+   "codes": 4659200,
+   "aux": 716544,
+   "qp": 786432,
+   "qps": 24576,
+   "qv": 786432,
+   "qvs": 24576
+  },
+  "ledger_minus_measured": 96,
+  "cuda_slice_delta": 262510080,
+  "extra": {
+   "TT_bytes_per_row": 4,
+   "ph_bytes_per_row": 0,
+   "scratch_SS": null,
+   "scratch_SO": null
+  },
+  "tok_s": 0.833996898811249,
+  "phase": [
+   {
+    "step": 1,
+    "dTT": [
+     1
+    ]
+   },
+   {
+    "step": 2,
+    "dTT": [
+     2
+    ]
+   },
+   {
+    "step": 8,
+    "dTT": [
+     8
+    ]
+   },
+   {
+    "step": 9,
+    "dTT": [
+     9
+    ]
+   },
+   {
+    "step": 10,
+    "dTT": [
+     10
+    ]
+   },
+   {
+    "step": 18,
+    "dTT": [
+     18
+    ]
+   },
+   {
+    "step": 19,
+    "dTT": [
+     19
+    ]
+   },
+   {
+    "step": 27,
+    "dTT": [
+     27
+    ]
+   }
+  ],
+  "gpu": "NVIDIA L40S"
+ },
+ "alloc_q9": {
+  "state_plus_queue": 6997760,
+  "per_row": {
+   "codes": 4659200,
+   "aux": 716544,
+   "qp": 786432,
+   "qps": 24576,
+   "qv": 786432,
+   "qvs": 24576
+  },
+  "ledger_minus_measured": 96,
+  "cuda_slice_delta": 262510080,
+  "extra": {
+   "TT_bytes_per_row": 4,
+   "ph_bytes_per_row": 4,
+   "scratch_SS": null,
+   "scratch_SO": null
+  },
+  "tok_s": 0.8676790163927087,
+  "phase": [
+   {
+    "step": 1,
+    "dTT": [
+     0
+    ],
+    "ph": [
+     1
+    ]
+   },
+   {
+    "step": 2,
+    "dTT": [
+     0
+    ],
+    "ph": [
+     2
+    ]
+   },
+   {
+    "step": 8,
+    "dTT": [
+     0
+    ],
+    "ph": [
+     8
+    ]
+   },
+   {
+    "step": 9,
+    "dTT": [
+     1
+    ],
+    "ph": [
+     0
+    ]
+   },
+   {
+    "step": 10,
+    "dTT": [
+     1
+    ],
+    "ph": [
+     1
+    ]
+   },
+   {
+    "step": 18,
+    "dTT": [
+     2
+    ],
+    "ph": [
+     0
+    ]
+   },
+   {
+    "step": 19,
+    "dTT": [
+     2
+    ],
+    "ph": [
+     1
+    ]
+   },
+   {
+    "step": 27,
+    "dTT": [
+     3
+    ],
+    "ph": [
+     0
+    ]
+   }
+  ],
+  "gpu": "NVIDIA L40S"
+ },
+ "parity": {
+  "gm306654": {
+   "pre_commit_max": 0.022316034883260727,
+   "median": 0.1587534174323082,
+   "max": 0.25366368889808655,
+   "kl_mean": 0.0008235345953299996,
+   "kl_max": 0.020851584151387215,
+   "dlp_max": 0.1650378704071045,
+   "graph_vs_eager": {
+    "kl_mean": 0.0008053659790696228,
+    "dlp_max": 1.1875
+   },
+   "gate": {
+    "pre_commit": false,
+    "state": false,
+    "logits": true
+   }
+  },
+  "gz40394": {
+   "pre_commit_max": 0.017300384119153023,
+   "median": 0.13400068879127502,
+   "max": 0.2263835072517395,
+   "kl_mean": 0.00031336254841080047,
+   "kl_max": 0.0033911489881575108,
+   "dlp_max": 0.1128230094909668,
+   "graph_vs_eager": {
+    "kl_mean": 0.0004989010044456343,
+    "dlp_max": 6.90625
+   },
+   "gate": {
+    "pre_commit": false,
+    "state": false,
+    "logits": true
+   }
+  }
+ },
+ "PASS": false
+}
+EXIT 1 1797880036

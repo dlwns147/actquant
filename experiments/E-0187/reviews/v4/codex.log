@@ -1,0 +1,662 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a29a0d-dd49-73b0-b517-56bc862b7c90
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll read `PROMPT.md` first and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -c PROMPT.md; cat PROMPT.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 0ms:
+2102 PROMPT.md
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course,
+a conclusion). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold. For a conclusion: the strongest claim the records support.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+
+exec
+/bin/bash -lc 'wc -c step.md ../../{log.md,results.jsonl} ../../../../{CHARTER.md,process/goal_sources.md}; head -60 step.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 0ms:
+ 36125 step.md
+ 38772 ../../log.md
+  4249 ../../results.jsonl
+ 19709 ../../../../CHARTER.md
+ 43222 ../../../../process/goal_sources.md
+142077 total
+# E-0187 step 3: per-head width x commit-layout read-error table (offline shadow replay), law test, plan test, HXQ
+
+Status: built and unit-tested on CPU; no GPU run started. All gates below are frozen here, before any recorder or replay output exists.
+
+## Question
+
+Stage 1 showed that Q9 (the PW queue bytes used as 8 pending writes, with a commit every 9 writes) halves forced-window KL at exactly 6,997,856 B. The per-width Q9/HX error ratio falls from 0.94 at 2 bits to 0.13 at 8 bits. That is a width x layout interaction.
+
+Three questions follow:
+1. Which law predicts how a head's read error responds to width under each commit layout?
+   - 4^-b (the E-0185 assumption);
+   - PACE (arXiv 2610.29545, Eq. 5);
+   - the commit-error decomposition D_h(w, p);
+   - a two-regime swamping law.
+2. Does E-0185's frozen plan-level rejection still hold once the assumed 4^-b is replaced by the measured width response?
+3. Under the winning law, what width plan (HXQ) does the incumbent allocator choose for Q9 at the HX1017 budget?
+
+## What already exists, and what was missing
+
+The per-head inputs are not recorded anywhere:
+- Stage 1 `out/hx_*.jsonl.heads.npz` stores only per-head sums (rerr, ferr, nst, e2c, nc, e2init; [24, 32] per row).
+- The E-0185 record files (`hook185.record_arrays`) store q, k, a and b, but no v and no boundary state.
+
+A recorder was therefore written.
+
+## Design
+
+**1. Recorder: `code/rec187.py`.**
+- It runs br187 unchanged and wraps `ls126.step_ls` after `hook187.install`, copying tensors only.
+- For each recorded row, over the stage-1 window n in [t_b, t_b + 256] (257 writes, t_b = 1024), it stores:
+  - q and k [T, 24, 16, 128] bf16;
+  - v [T, 24, 32, 128] bf16;
+  - g, beta;
+  - the boundary: deployed O0 decoded at phase TT - 1 plus the PW queue and TT0 (R0 rows), or F0 = the fp32 slab (EX rows);
+  - per-layer widths and codec weights L.w.
+- Engine snapshots (O, Seff, F) at steps 0, 1, 2, 8, 64, 128 and 256 are taken for a frozen 96-head sample stratified by width x layer band (`results/heads187r.json`).
+
+**2. History sets: `code/mkspecs187r.py`, already generated.**
+- **val**: the 55 stage-1 scoring histories (T40 + S15), with EX + R0 rows copied from `specs/hx_*.json`. Specs: `rec_val_00..03`.
+- **cal / ho**: 24 + 24 new histories from the E-0185 pools (`x2a` T-like, `x4h` S-like). They are disjoint from the 55, have length >= t_b + 257, and contain no `</think>` in the first 1,281 tokens. The first 32 T and 16 S in permutation order are alternated between cal and ho. Specs: `rec_cal_00/01`, `rec_ho_00/01`.
+- Manifest: `specs/rec_manifest.json`, with sha256 per spec.
+
+**3. Replay: `code/replay187.py`.**
+- Batched GPU, fp32. The per-step loop issues a fixed set of batched kernels with no host linear algebra.
+- Each head is carried alone (value columns do not mix), from the same recorded boundary, at widths {2, 3, 4, 6, 8}, in these layouts:
+  - HX: deployed per-write re-encode + PW queue + quad on width 2;
+  - Q1, Q3, Q5, Q9: boundary effective state encoded once (charged), commit every p writes, fp8 pending values;
+  - Q3x, Q5x, Q9x: exact pending writes (diagnostic for the fp8 pending storage).
+- The exact-intermediate reference runs from the deployed effective state on the same inputs.
+- Codec: the engine's fit (`fitref168.fit_codes_ref` under E168_REFFIT=1) with the d170 quad dither (key(layer, head), phase = encode count).
+- Outputs per head and cell: rerr, ferr, e2c, nc, sp2, e2init; per head: write energy, decay moments and nst.
+- Parity on validation histories: the exact path is also run on the EX row's own inputs from F0, giving `rerr_par` (what stage 1 measured) and the snapshot relative errors.
+
+**4. Validation gate: `code/val187.py`, zero free parameters.** At each head's own HX1017 width, pooled per stratum (T, S) over the 55 histories as in heads187 (D = sum rerr / sum nst), the table is compared with the stage-1 per-head R0 (for HX) and Q9 (for Q9):
+- A1 = median over heads of |log10(D_table / D_measured)|;
+- A2 = Spearman over heads;
+- A3 = for each HX width class, |log10| of the median Q9/HX table ratio over the median measured ratio.
+
+**5. Law comparison: `code/laws187.py`.**
+- Laws are fitted on CAL only and scored on HO.
+
+exec
+/bin/bash -lc "grep -nE '"'^#|gate|cost|GPU|plan-level|threshold'"' step.md | head -48; cd ../../../..; grep -nE '"'^#|HX|forced'"' CHARTER.md process/goal_sources.md | tail -45; cat experiments/E-0187/results.jsonl" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 0ms:
+1:# E-0187 step 3: per-head width x commit-layout read-error table (offline shadow replay), law test, plan test, HXQ
+3:Status: built and unit-tested on CPU; no GPU run started. All gates below are frozen here, before any recorder or replay output exists.
+5:## Question
+15:2. Does E-0185's frozen plan-level rejection still hold once the assumed 4^-b is replaced by the measured width response?
+18:## What already exists, and what was missing
+26:## Design
+44:- Batched GPU, fp32. The per-step loop issues a fixed set of batched kernels with no host linear algebra.
+54:**4. Validation gate: `code/val187.py`, zero free parameters.** At each head's own HX1017 width, pooled per stratum (T, S) over the 55 histories as in heads187 (D = sum rerr / sum nst), the table is compared with the stage-1 per-head R0 (for HX) and Q9 (for Q9):
+90:- Start from H7 (a DP on the p69 costs).
+91:- Swap in HG7 widths for layers 10-17 (p69 rescaled per 8-head group to the p65 group costs).
+92:- Rebalance to equal bytes with a greedy on the p69 costs.
+98:## Frozen gates and decisions
+105:Diagnostics, which do not gate:
+130:## Cost (measured where stated)
+133:- 8 Slurm L40S jobs (the stage-1 GPU type): 4 val jobs (32/32/32/14 rows, EX + R0 recorded) and 4 cal/ho jobs (32/16/32/16 rows, R0 recorded).
+134:- Stage-1 48-row jobs took about 40 min, so this is about 15-40 min per job, about 2-4 GPU-h in total. This is an estimate, not a measurement.
+139:- GPU: not yet profiled. The projection is about 10 ms per step per chunk, about 20 s per history, under 1 GPU-h total. The first GPU action is the profile below. If it is above 0.1 s per step per chunk on L40S, rerun with `--chunk 192`.
+143:Total: about 3-5 GPU-h.
+145:## Tests (CPU, no GPU run)
+151:  - The GPU path (fitref168 fit, Triton fp8) is not covered yet. Run `TEST_DEV=cuda` first.
+159:## Launch commands (project root `rloop/`; container cwd `/SSD/actquant_rloop/E-0187`)
+162:# 0) GPU checks first (replay arithmetic on the GPU codec; profile)
+163:python3 scripts/lab.py run E-0187 --gpus 1 --hours 0.3 --note "step3 replay GPU test + profile" -- bash experiments/E-0187/code/sjobcmd187.sh rp_test 'TEST_DEV=cuda python code/test_replay187.py && python code/prof_replay187.py --dev cuda'
+164:# 1) recorder (8 jobs)
+167:# 2) replay (after all 8 recorder jobs)
+170:# 3) analysis (CPU, container, CUDA hidden)
+172:CUDA_VISIBLE_DEVICES= python code/laws187.py out/replay specs/rec_manifest.json code/costs69.npz results/laws187.json --forecast-dir out/fc
+177:## Open issues
+179:- The GPU codec path (fitref168, Triton fp8) is tested only by step 0 above. The CPU T2 used statecodecs.
+182:- omega uses p69 costs (KV off, W4, fp32 compute). Some c69 entries may be 0 (reported as omega_zero_share). The p69 harness codec (PW and quad on or off) is not confirmed.
+184:- `costs69.npz` and `bits_HX1017.npy` are byte copies in `code/` (md5 659553e9..., 19d3b193...), because the gs14 `work/rloop` mount is stale.
+187:## Ideas round i1 (blind authors' answers)
+189:### decision
+190:# Deferred commit: the period decision, taken by a read-averaged injection law
+192:## 1. Evidence
+206:## 2. Gap
+220:## 3. Hypothesis
+231:**Cheapest test** (forced replay, no byte matching, under 1 GPU-h).
+239:## 4. Idea: commit when the queue is full, and stop buying period by a price-free rule
+264:- The rule chooses p = 8 on the existing 2,112 B queue. It holds raw (k, v, α, β) instead of propagated branches and commits once when full. No width is lowered. Predicted read-error ratio: 1/8.
+276:- Build: the commit trigger plus raw-slot replay, behind the plan's two gates (p = 1 bitwise equal, unquantised replay equal to the GDN reference).
+280:- Forced D_8 − HX is below 0.004 nats/step in either stratum (the plan's gate).
+281:- FP8 raw-slot replay fails the reference gate.
+297:### design
+298:## Evidence
+306:## Gap
+314:## Hypothesis
+320:## Idea — retain two writes across each checkpoint
+grep: write error: Broken pipe
+CHARTER.md:1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+CHARTER.md:6:## 1. Goal
+CHARTER.md:7:### 1.1 Main goal
+CHARTER.md:31:### 1.2 Areas
+CHARTER.md:36:### 1.3 How work is chosen
+CHARTER.md:40:### 1.4 Rules the user set for the research
+CHARTER.md:47:## 2. Mode
+CHARTER.md:50:## 3. Scope / Non-goals
+CHARTER.md:74:## 2a. Directions the user added
+CHARTER.md:77:## 2b. Weak for this project
+CHARTER.md:86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+CHARTER.md:100:## 4. Baseline (S0 calibration target)
+CHARTER.md:115:## 5. Resources & Constraints
+CHARTER.md:138:## 6. What I already know (tacit knowledge)
+CHARTER.md:158:## 7. Success criteria for this charter
+CHARTER.md:167:## 8. Direction-level kill criteria
+CHARTER.md:170:## 9. Human checkpoints
+CHARTER.md:179:## Changes
+process/goal_sources.md:1:# Goal sources: the user's research directions, verbatim
+process/goal_sources.md:98:- G-63 · 12-17 18:4x · "아니 그리고 생성한 거나 topk 로짓정도만 저장하게 하면 안됨? 만들어 놓은 토큰을 분석하든지 하면 되지 않나?" -> p72 (teacher-forced JSD on saved MATH generations)
+process/goal_sources.md:142:- G-105 · 12-20 07:5x · "그럼 2609.39185를 반드시 테스트하고 이겨야겠네?" -> yes by the project rule (the strongest existing method runs faithfully in our setting before a contest): the published 2609.39185 Weyl dither and plain stochastic rounding run as arms at HX1017 widths beside E-0173 (E-0175 p1); E-0067 ran 2609.39185 only at 4.75 bit inside PW-S8 on the old engine. [for: G-80; question]
+process/goal_sources.md:144:- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with the causes; the next replan must put the model itself first (a width cost derived under subtractive dither, tested against HX1017+quad at equal bytes), not more selectors, rounding variants or infra.
+{"t": "2026-12-21 23:49", "run": "r1", "result": "r1 smoke FAILED at start (no output): container aqrl_e187 lacked HOME/USER env (getpass KeyError uid 1002); recreated with aqrl_e185's env (HOME=/tmp USER HF_HUB_OFFLINE PYTHONDONTWRITEBYTECODE)"}
+{"t": "2026-12-22 00:36", "run": "r3", "result": "Kernel SCREEN (r3, L40S, state kernels of all 24 HX1017 layers, 256 rows, quad, synthetic state; median of 20): deployed gdn126s 45.5 ms/step; deferred kernel gdn187k at p=1 48.0 ms (+5.6 %) and bitwise equal to gdn126s on all 24 layers; D4 cycle 11.0/13.3/16.5 (non-commit, 0-2 pending replays) + 56.4 (commit) = mean 24.1 ms (-47 % vs deployed); Q9 cycle 8.4..25.7 (0-7 replays) + 72.9 (commit) = mean 23.1 ms (-49 %). The encode dominates the state kernel, so skipping it on non-commit writes outweighs the replay. Screen only (review v2 (4)): synthetic states, kernel-only, no tok/s, the 43.4 ms E-0169 step reference is from another GPU/plan so no step-level % is claimed; commit steps are 1.2-1.6x the deployed step (a latency spike unless commits are staggered across heads). Kernel parity vs torch replay: o_rel 3e-3 (bf16 output), O' at commit 3.4e-3 (fp8 tie flips in the rolled-out entry, as G2)."}
+{"t": "2026-12-22 01:43", "run": "", "result": "--help"}
+{"t": "2026-12-22 01:43", "run": "r2", "result": "Smoke r2 (c001, 40 writes, HX plan + D4F plan): G1 PASS (D p=1 row bitwise == R0, 57/57 steps); Q9 reconstruction from stored checkpoint + pending tuples PASS (recon_rel median 1.5e-7, max 4e-7); D-arm reference FAILED as built (torch vs Triton fp8 cast at rounding ties; fixed in the reference, see r4); funded klx path works (D4F/R0F scored vs saved HX EX log-probs)."}
+{"t": "2026-12-22 01:43", "run": "r4", "result": "Smoke r4 (c001, 40 writes, after reference cast fix): G1 PASS again (P1 == R0 bitwise). G2 accepted at fp-noise level, NOT bitwise: before the first commit D state S_rel <= 1.5e-3, read o_rel ~3e-3 (bf16 output rounding), reconstruction median 1.1e-5 (D4) / 1.5e-7 (Q9); bitwise queue parity unattainable (reduction order -> ulp -> fp8 tie flips ~700 of 65k bytes per layer per step); after commits 2-bit dithered codes amplify the noise (S_rel up to 0.08)."}
+{"t": "2026-12-22 02:19", "run": "r5", "result": "hx_06 done rc 0 (HX1017 EX/R0/arms, last HX job); all 7 HX jobs now landed; no reading before all funded jobs land (frozen scorer)"}
+{"t": "2026-12-22 02:33", "run": "r7", "result": "fd_01 done rc 0 (funded D4F job); waiting for fd_02 (r8) and fd_03 (r9) before frozen scoring"}
+{"t": "2026-12-22 02:34", "run": "r8", "result": "fd_02 done rc 0 (funded D4F job); waiting for fd_03 (r9) before frozen scoring"}
+{"t": "2026-12-22 02:43", "run": "r9", "result": "fd_03 done rc 0. STAGE 1 frozen scorer (results/stage1.json, heads187.json): PASS Q9 and D4, FAIL D4F and Q1 (as predicted). Forced-window KL(EX||arm) nats/step: T (n=40) HX 0.0213 -> Q9 0.0089 (gain +0.0124 [0.0103, 0.0146]), D4 0.0092, Q1 0.0487, D4F 0.0753; S (n=15) HX 0.0189 -> Q9 0.0100 (gain +0.0089 [0.0074, 0.0106]), D4 0.0091, D4F 0.0803. Z1 validity within +-0.002 (T -0.0009, S +0.0001). Q9 is EXACTLY equal bytes (6,997,856 B, PW queue repurposed). Funding width for a buffer loses (D4F -0.054 T / -0.061 S); deferral recovers only ~1/2 of the narrowed-width cost (D4F vs R0F within +0.016 T). Head stats (Q9 vs HX error ratio by width, T): 2b 0.94, 3b 0.66, 4b 0.46, 6b 0.25, 8b 0.13: deferral helps wide heads, barely 2-bit heads; Q9 commits 0.109/write with 5.9x error per commit. Q1 (period 1, fp8 pending) worse than HX: fp8 pending error dominates at p=1. Forced-window KL only; not accuracy."}
+{"t": "2026-12-22 04:08", "run": "r10", "result": "stage-2 gate FAIL (out/gate187.json): kernel qtest PASS (orig kernel reproduces the drop, fixed passes), allocation equal 6,997,760 B both arms (ledger -96 B constant; Q9 +4 B phase counter), engine phase convention as frozen; PARITY FAIL: engine-Q9 vs hook-Q9 state rel err median 0.13-0.16, max 0.23-0.25, pre-commit 0.017-0.022 (tol 1.5e-3), logits pass (KL 3e-4-8e-4); graph-vs-eager dlp_max 6.9 on one prompt. Stage 2 generation NOT launched; root cause analysis delegated (phase/dither alignment, decode-start checkpoint, fp8 pending, HX baseline parity, graph replay)."}
+
+exec
+/bin/bash -lc "grep -nE '.' step.md | awk -F: '"'$1>=61&&$1<=129||$1>=180&&$1<=186'"'; grep -n '"'^#'"' step.md | tail -25; cd ../../../..; grep -E 'G-80 ·|G-11[0-9] ·' process/goal_sources.md |tail -9; grep -iE 'width|G-80' CHARTER.md |head -5; grep -nE '"'^#|E-0185'"' experiments/E-0187/log.md|tail -14" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 0ms:
+61:- Shared information set: the read error at the own width in each layout, encode energies eps at every cell, decay, and write energy. No law sees CAL read errors at w != w0.
+62:- Laws (formulas in the docstring):
+63:  - POW4: own-width anchor x 4^(w0 - w);
+64:  - PACE: Eq. 5 as e(w) / (1 - a^(2p)), anchored at (w0, Q1);
+65:  - DECO: G_h eps_commit(w, p) / p plus the width-free fp8 pending term;
+66:  - SWMP: 1/p + (1 - 1/p)/(1 + rho^2), with rho^2 = write energy / (K V spacing^2).
+67:- References: SEP (no interaction) and EMP (the full CAL table, as a ceiling).
+68:- Score, in the allocator's currency J_h(w) = omega_h D[h, Q9, w], with omega_h = c69_h(w0) / D_CAL[h, HX, w0]:
+69:  - Exchanges are byte-balanced, starting from HX1017: h moves up one menu step and g moves down one step with equal bytes (2<->3: 1,280 B; 3<->4: 2,048 B; 4<->6 and 6<->8: 4,096 B).
+70:  - PRIMARY = the |dJ_true|-weighted share of correct predicted signs on the CONTESTED exchanges, i.e. those with |dJ_true| <= the median over all exchanges. This set is taken from HO truth and is the same for every law.
+71:  - The all-pairs share is also reported. All-pairs does not discriminate: on synthetic data POW4 scored 0.985 vs 1.000 even with a 0.7-sigma per-(head, width) departure from 4^-w, while on the contested set it scored 0.853 vs 0.999.
+72:  - An HO history bootstrap (200 resamples) gives each law's best share.
+73:- Secondary outputs: the same scores under HX, Q3 and Q5; the within-head interaction (median over heads of (Q9/HX at 8 b) / (Q9/HX at 2 b) on HO); and the forecast log error.
+75:**6. Plan-level rejection rerun: `code/plan187.py`.**
+76:- Copies E-0185 decomp185 part (3) unchanged, except for the width response:
+77:  - `4pow` reproduces E-0185 r40 (a check);
+78:  - `meas_eps` uses the measured eps[HX] ratio;
+79:  - `meas_read` uses the measured D[HX] ratio.
+80:- Inputs are the E-0185 Exp 0 probe files and the E-0184 plans (Wp, Wc, Weq, Weq03, Weq46, Wq03).
+81:- Menu widths outside {2, 3, 4, 6, 8} fall back to 4pow, and the count is reported.
+83:**7. HXQ allocator: `code/alloc187.py`.**
+84:- It uses the incumbent greedy (byte-identical to bytes187 / E-0128 p73) from HX1017, with all 768 heads free (no layer list), at 6,997,856 B.
+85:- Cost = omega_h F_winner[h, Q9, w], clipped and isotonic. Variant `--price p69ratio`: c69 F[Q9]/F[HX].
+86:- Q9 needs no extra bytes, so the width budget is unchanged.
+87:- It writes `plans/HXQ.pt`.
+89:**Incumbent allocator's per-head weights (the review question).** HX1017 comes from E-0128 `code/p73/mkp73hyb.py`:
+90:- Start from H7 (a DP on the p69 costs).
+91:- Swap in HG7 widths for layers 10-17 (p69 rescaled per 8-head group to the p65 group costs).
+92:- Rebalance to equal bytes with a greedy on the p69 costs.
+94:p69 = measured single-head output JSD vs the fp32-state reference: 64 windows, W4, fp32 compute, KV off, clipped and isotonic.
+96:So the weights are measurement-derived (output JSD). They are not gradient-derived; DB7 was the gradient plan, and it lost. They are not accuracy-derived per head either. The layer 10-17 structure, however, was chosen after accuracy runs (p73: HX1017 55.8 vs H7 37.9 vs HX0 32.5). Not checked: whether the codec weights L.w are gradient-derived.
+98:## Frozen gates and decisions
+100:**G-V (validation).** PASS iff, in BOTH strata, all three hold:
+101:- A1 <= 0.10 (a factor of 1.26);
+102:- A2 >= 0.90, for HX and for Q9;
+103:- A3 <= log10(1.25) at every width.
+105:Diagnostics, which do not gate:
+106:- parity A1 on rerr_par, expected << 0.10;
+107:- the determinism of the recorder's own R0 stats vs stage 1;
+108:- boundary init_rel;
+109:- snapshot medians.
+111:How to read the outcome:
+112:- Parity passes and G-V fails: the gap is cross-layer input drift, i.e. cross-head interaction. The table is not used for allocation, and modelling cross-head interaction comes first.
+113:- Parity fails: replay arithmetic is wrong. Fix it and rerun before reading anything else.
+115:**G-L (law).** Run only after G-V passes.
+116:- The winner is the highest PRIMARY among POW4, PACE, DECO and SWMP.
+117:- A margin < 0.01 is reported as a tie, and the tied laws all go to alloc.
+118:- A law counts as usable only if its PRIMARY is >= 0.90 and its bootstrap best share is >= 0.5.
+119:- If EMP itself is < 0.90, the per-head table does not carry exchange signs across histories, and no law is adopted.
+121:**G-P (plan test).**
+122:- The E-0185 PASS rule is applied per mode.
+123:- 4pow must reproduce r40 (no price passes). If it does not, the copy is wrong.
+124:- meas_* is the answer to E-0185 check c1 ("holds under the assumed width scaling only").
+126:**HXQ.**
+127:- Produced only if G-V passes and G-L names a usable law.
+128:- Its accuracy is NOT claimed from this step. It needs a forced panel (HXQ vs Q9-on-HX1017 vs HX on T40 + S15 via br187 with an HXQ plan) and then free generation, each preregistered separately.
+180:- Snapshot parity covers 96 heads only. rerr_par covers all 768 heads.
+181:- The table measures LOCAL error (exact and arm driven by the same R0 inputs). Stage 1 measured each row on its own inputs. The difference is cross-layer drift, which is what the parity diagnostic separates out.
+182:- omega uses p69 costs (KV off, W4, fp32 compute). Some c69 entries may be 0 (reported as omega_zero_share). The p69 harness codec (PW and quad on or off) is not confirmed.
+183:- Codec weights L.w: origin not checked.
+184:- `costs69.npz` and `bits_HX1017.npy` are byte copies in `code/` (md5 659553e9..., 19d3b193...), because the gs14 `work/rloop` mount is stale.
+130:## Cost (measured where stated)
+145:## Tests (CPU, no GPU run)
+159:## Launch commands (project root `rloop/`; container cwd `/SSD/actquant_rloop/E-0187`)
+162:# 0) GPU checks first (replay arithmetic on the GPU codec; profile)
+164:# 1) recorder (8 jobs)
+167:# 2) replay (after all 8 recorder jobs)
+170:# 3) analysis (CPU, container, CUDA hidden)
+177:## Open issues
+187:## Ideas round i1 (blind authors' answers)
+189:### decision
+190:# Deferred commit: the period decision, taken by a read-averaged injection law
+192:## 1. Evidence
+206:## 2. Gap
+220:## 3. Hypothesis
+239:## 4. Idea: commit when the queue is full, and stop buying period by a price-free rule
+297:### design
+298:## Evidence
+306:## Gap
+314:## Hypothesis
+320:## Idea — retain two writes across each checkpoint
+342:### outside
+349:## 1. Evidence
+360:## 2. Gap
+369:## 3. Hypothesis
+396:## 4. Idea: deferred-commit log in the PW-S8 bytes (FABsum rule)
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+- G-110 · 12-20 16:3x · "실험 병목이 뭐냐고 내말은" / "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" -> verdict runs are too heavy for PoC; size first tests to PoC. Check on existing rows (E-0157/E-0159, 116 MATH arm pairs, scratch capcut.py): cap 8K keeps 59% of tokens but sign agreement with 16K only 0.87 (corr 0.91), 4K 0.70; fp32 MATH 40% at 8K vs 66% at 16K: shortening the cap is not a valid PoC; cut arms/seeds/items instead. [for: G-80; how to work]
+- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budget, stated as measured peak MB. Measure per part: KV - none validated yet (no matched KV-score test; E-0128 p33 step 4); state - gradient (Eq. 8) costs beat chunked JSD costs in accuracy at equal bytes while chunked JSD ranks the plans the other way (p27, p29), cause open (p33, p34, 2x2 score x corpus). Conversion to one objective: open - raw costs differ in scale (KV summed over T vs state per snapshot; p28 collapse); any conversion is checked by accuracy at equal measured memory. Interactions: the split acts mainly through state bytes (cliff ~7 MB); KV layout at fixed state is neutral (p22). Designs choose KV and state jointly and attribute one part with the other matched (prereg `Contrast:`).
+- Hybrid (T-4, first): W {2,3,4} b and attention-layer KV {2,3,4} b like the Transformer menu; recurrent-state width left to evidence, sub-4-bit state studied (G-8, G-9, G-10, G-18). Development model Qwen3.5-2B, verdicts on Qwen3.5-4B (G-6). Baselines are the strongest published hybrid / SSM quantization and allocation methods, not knapsack / grid (G-6). Per-component standard quantizers follow the literature (G-8, G-13); weights use a calibrated quantizer (AWQ/GPTQ; W2 via AWQ asym + clipping or AutoRound), RTN only as a reference (G-12, G-19, G-20). Analytic state-error model as an allocation metric (G-17); memory model over W / KV / state by seqlen and batch (G-11, G-14); progressive KV on a hybrid (G-16).
+1:# E-0187 (lab investigation)
+2:- Question: Solution from the E-0185 mechanism without future-read prediction: does deferred commit (re-encode the GDN state every p writes, intermediate writes replayed from a short bf16 k,v,a,b buffer at read) reduce per-byte damage more than spending the same bytes on width, on ALL GDN heads at equal measured bytes vs HX1017+quad?
+7:## Notebook
+12:- 2026-12-21 23:36 executor start (coordinator brief 12-21): stage 1 only (bytes -> replay + gates -> prereg -> forced T40+S15 256 writes), then STOP and report. Engine = E-0185 br184q/hook185 stack (HX1017+quad, AWQ W4, KIVI K3, PW-S8), own container aqrl_e187 on gs14 (same image/binds as aqrl_e185, which is busy with E-0185 jobs).
+17:- 2026-12-21 23:41 Implementation (code/hook187.py, br187.py, mkspecs187.py, mkplan187.py, run187.sh, gs14w187.sh; E-0185 br185/br184q/br184b/hook185/codeq gdn126s SNAPSHOTTED byte-identical, md5 b3c6fc06 3f3fb68c efe72388 8087ff4b d1437937, gs14 == cluster). D arm = simulation of the replay buffer on the real kernel: non-commit writes restore the row's codes/aux after the kernel and its encode count TT after the step (checkpoint keeps its quad phase; the kernel keeps decoding O_c), the exact matrix O_t = A_t O_{t-1} + r0_t v0_t^T is carried as D_t = O_t - dec(O_c) (read += (A_t D_{t-1})^T q, write O_t = X_t + A_t D_{t-1}, X_t = kernel scratch O' incl. the rolled-in queue entry), commit = engine codec reenc of O_t at phase TT, D = 0; the queue is the kernel's own (advances once per logical write). D = 0 identically at p=1 -> no reenc -> the deployed row (gate G1). Q arm = mode-0 f32 slab from t_b (stopq@all) + per write: non-commit S += beta k (fp8(v) - v)^T (fp16-scale fp8 value, the 264 B slot), commit S := dec(Q(S)) via reenc + dec_O at its own consecutive commit phase. Reference shadow (G2): independent torch replay of the deployed recurrence skipping only the intermediate matrix quantisations (own fp8 queue arithmetic, commits through the same codec in a spare row), compared per step: queue bytes, effective state, read. Container aqrl_e187 (image actquant:tf5-gs15, aqrl_e185's binds) on gs14; plans/D4F.pt sha a868ec39 (HX1017.pt widths == ledger input checked). Specs: hx_00..06 (55 histories x EX/R0/Z1/D4/Q9/Q1, 8 histories per job), fd_00..03 (EX/R0F/D4F under plan D4F); smoke = c001, 40-write window, + P1 (D p=1 for G1), D4ref, Dinfref (p=1e9: unquantised replay), Q9ref. The smoke's KL contrasts are not computed (gates and timing only) before the prereg.
+27:- 2026-12-22 00:17 Smoke r4 after the cast fix: G1 PASS again (P1 == R0 bitwise). G2: bitwise queue parity is NOT attainable: the reference's k.P reductions differ from Triton's in order, so Ap differs at ulp and the frequent fp8 ties still flip (~700 bytes of ~65k per layer, every step); measured noise floor before the first commit: D state S_rel <= 1.5e-3 (first step 4.7e-4), read o_rel ~3e-3 (= bf16 output rounding 2^-8), reconstruction from stored checkpoint + tuples median 1.1e-5 (D4) / 1.5e-7 (Q9); after commits the codec amplifies fp noise (2-bit dithered codes flip; S_rel up to 0.08, the E-0185 'Z re-encode then divergence' effect). Q9 vs its reference: S_rel 1.7e-7 before the first commit, recon 1.5e-7, queue n/a. Reading: no bookkeeping error is visible; the signatures of the bugs G2 targets (wrong decode phase on 2-bit heads, a missing/double queue advance, a dropped D) are O(0.1) per step from the first write, two orders above this floor. G2 PASSED at the fp-noise level (not bitwise; stated as such). Funded smoke r2: klx vs the HX EX distribution runs (R0F/D4F). Kernel screen r3: step7 at p=1 == gdn126s bitwise on all 24 layers; timing still running.
+49:- 2026-12-22 02:50 build agent (stage-2 prep, review v3 taken all) start: CPU only, no GPU runs; deliverables = packed Q9 commit fix (gdn187k), kernel/parity/allocation test scripts, Q9 in the E-0185 free-generation driver (separate arm jobs), item audit -> results/items_stage2.json, prereg_s2.md.
+68:- 2026-12-22 04:21 step3 build (subagent): inputs NOT already recorded (stage-1 heads.npz = per-head sums only; E-0185 record_arrays = q,k,a,b, no v, no boundary state) -> recorder code/rec187.py (br187 unchanged + ls126.step_ls wrapper after hook187.install: q,k,v,g,beta over the 257-write window, boundary O0+queue / F0, L.w, snapshots on 96 stratified heads results/heads187r.json)
+69:- 2026-12-22 04:21 step3 history sets (code/mkspecs187r.py): val = the 55 stage-1 histories (rec_val_00..03, EX+R0); cal 24 / ho 24 new from E-0185 x2a (T) / x4h (S) pools, disjoint from the 55, no </think> in first 1281 tokens (rec_cal_00/01, rec_ho_00/01); manifest specs/rec_manifest.json; replay job lists specs/replay_val.txt (55, with EX parity) and specs/replay_calho.txt (48)
+71:- 2026-12-22 04:21 step3 analysis code: val187 (frozen gate A1<=0.10, A2>=0.90, A3<=log10 1.25, both strata), laws187 (POW4, PACE, DECO, SWMP; refs SEP, EMP; primary = |dJ|-weighted sign share on contested byte-balanced exchanges, |dJ_true|<=median; all-pairs share does not discriminate: synthetic POW4 0.985 vs 1.0 all-pairs, 0.853 vs 0.999 contested), plan187 (E-0185 part 3 with measured width response), alloc187 (incumbent greedy, all heads free, HXQ at 6,997,856 B). test_ana187 ALL PASS (gs14 container, CUDA hidden)
+
+exec
+/bin/bash -lc "cd ../../code; grep -nE 'w0|O0|init|rerr_par|HX|parity' replay187.py; grep -nE 'Q9|par|pass' val187.py; grep -nE 'r40|plan-level' ../../E-0185/results.jsonl | cut -c1-1000; grep -nE 'cost|omega|PACE|eps|SWMP' laws187.py|head -32" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 0ms:
+11:  HX   deployed: stored matrix O re-encoded EVERY write (phase TT0 + i) + the 8-slot PW queue (fp8 key factor + fp32 scale, fp8 value + fp32
+13:       Boundary: the recorded deployed O0 and queue (own width); at w != own width O0 is re-encoded once at w (phase TT0 - 1).
+14:  Qp   (p = 1, 3, 5, 9) queue bytes re-purposed as p - 1 pending slots: boundary = the deployed effective state (O0 + queue terms) encoded once at
+21:squared grid spacing (r*c, x2 for width 2), e2init (Q layouts: the boundary encode); per head: wr2 = sum of the exact write energy
+23:--parity (validation histories with an EX record): the exact path is also run on the EX row's OWN inputs from its own recorded F0, giving
+24:  rerr_par = sum ||(S_HX,own width - S_EX,own inputs)^T q_R0||^2 (= what stage 1 measured for R0, up to replay arithmetic), and relative errors
+25:  vs the engine snapshots (HX own width O and Seff; EX F) at the recorded snapshot steps.
+32:LAYOUTS = ['HX', 'Q1', 'Q3', 'Q5', 'Q9', 'Q3x', 'Q5x', 'Q9x']
+34:STATS = ['rerr', 'ferr', 'e2c', 'nc', 'sp2', 'e2init']
+65:    def __init__(s, dev=torch.device('cpu')):
+107:    w0 = torch.tensor([int(R['layers'][j]['bits'][h]) for j, h in heads], device=dev)
+109:    O0 = torch.stack([R['init'][j]['O0'][h] for j, h in heads]).to(dev).float()
+111:    P0 = torch.stack([deq(R['init'][j]['qp'][:, h], R['init'][j]['qps'][:, h]) for j, h in heads]).to(dev)       # [nh, M, K]
+112:    V0 = torch.stack([deq(R['init'][j]['qv'][:, h], R['init'][j]['qvs'][:, h]) for j, h in heads]).to(dev)       # [nh, M, V]
+113:    TT0 = R['init'][0]['TT0']; assert all(R['init'][j]['TT0'] == TT0 for j in range(NL))
+114:    eff0 = O0 + torch.einsum('nmk,nmv->nkv', P0, V0)
+117:    bits = torch.tensor(WIDTHS, device=dev).repeat(nh); wB = rep(wts); psiB = rep(psi); own = rep(w0) == bits
+121:    Oh = rep(O0).clone(); nown = ~own
+124:    HXs = dict(O=Oh, P=rep(P0).clone(), V=rep(V0).clone())
+128:        if L == 'HX': continue
+129:        S[L] = q0.clone(); st[L]['e2init'] += (q0 - x0).pow(2).sum((-2, -1)).double()
+136:    if E is not None:                               # parity: exact path on the EX row's own inputs from its own F0
+138:        F0 = torch.stack([E['init'][j]['F0'][h] for j, h in heads]).to(dev).float()
+140:        par = dict(rerr_par=torch.zeros(nh, dtype=torch.float64, device=dev), init_rel=float(((eff0 - F0).norm() / F0.norm()).item()), snap={})
+148:            if L == 'HX':
+149:                O, P, Vq = HXs['O'], HXs['P'], HXs['V']; bk = bB[:, None] * kB
+156:                HXs.update(O=On, P=P, V=Vq); Sf = On + torch.einsum('nmk,nmv->nkv', P, Vq)
+171:            if 'HX' in nw:
+172:                Sf_own = (HXs['O'] + torch.einsum('nmk,nmv->nkv', HXs['P'], HXs['V']))[iown]
+173:                par['rerr_par'] += torch.einsum('nk,nkv->nv', q, Sf_own - SexE).pow(2).sum(-1).double()
+175:                    par['snap'][i] = snap_rel(R, E, i, heads, HXs['O'][iown], Sf_own, SexE)
+182:        out['rerr_par'] = par['rerr_par'].cpu().numpy(); out['par_init_rel'] = np.array(par['init_rel'])
+222:        if E is not None: res['par_init_rel'] = np.array([o_['par_init_rel'] for o_ in parts])
+223:        res.update(heads=np.array(heads), w0=np.array([int(R['layers'][j]['bits'][h]) for j, h in heads]), widths=np.array(WIDTHS), layouts=np.array(nw),
+1:"""E-0187 step 3 validation gate (FROZEN in step3.md before any replay output; zero free parameters).
+4:the SAME recorded R0-row inputs) and the stage-1 per-head stats (out/hx_*.jsonl.heads.npz: R0 and Q9 rows vs the in-batch EX row, each row with
+6:Metrics, per stratum, for HX (vs measured R0) and Q9 (vs measured Q9):
+8:  A3 = per HX width class b: |log10(median_b(Q9/HX)_table / median_b(Q9/HX)_measured)|  (the stage-1 width pattern 0.94 ... 0.13)
+9:GATE (frozen): PASS iff in BOTH strata A1 <= 0.10 (a factor 1.26) and A2 >= 0.90 for HX and for Q9, and A3 <= log10(1.25) for every width.
+10:Diagnostics (no gate): parity = the same metrics for rerr_par (HX own width vs the exact path on the EX row's OWN inputs: what stage 1 measured,
+11:up to replay arithmetic; expected A1 << 0.10; if parity passes and the gate fails, the gap is input drift from other layers = cross-head
+39:    if not rid.startswith(('c', 'd')) or 'rerr_par' not in z.files: continue          # validation histories carry parity (EX record)
+43:    t = tab.setdefault(win, dict(HX=0, Q9=0, par=0, nst=0, ratio_hx=0)); n_ = z['nst']
+44:    t['HX'] = t['HX'] + z['rerr'][np.arange(nh), L.index('HX'), wi]; t['Q9'] = t['Q9'] + z['rerr'][np.arange(nh), L.index('Q9'), wi]
+45:    t['par'] = t['par'] + z['rerr_par']; t['nst'] = t['nst'] + n_
+46:    m = meta.setdefault(win, dict(n=0, init_rel=[], snap={})); m['n'] += 1; m['init_rel'] += list(np.atleast_1d(z['par_init_rel']))
+50:res = dict(thresholds=dict(A1=TH_A1, A2=TH_A2, A3=TH_A3), strata={}, pass_=True)
+52:    w0 = meta[win]['w0']; D = {k: t[k] / np.maximum(t['nst'], 1) for k in ('HX', 'Q9', 'par')}; R = {}
+53:    for name, tv, mv in (('HX', D['HX'], meas[(win, 'R0')]), ('Q9', D['Q9'], meas[(win, 'Q9')]), ('parity_R0', D['par'], meas[(win, 'R0')]),
+60:    rt = D['Q9'] / np.maximum(D['HX'], 1e-30); rm = meas[(win, 'Q9')] / np.maximum(meas[(win, 'R0')], 1e-30)
+63:    gate = (R['HX']['A1'] <= TH_A1 and R['HX']['A2'] >= TH_A2 and R['Q9']['A1'] <= TH_A1 and R['Q9']['A2'] >= TH_A2 and all(v['A3'] <= TH_A3 for v in R['A3'].values()))
+64:    R['gate'] = bool(gate); res['pass_'] = res['pass_'] and gate
+68:res['pass_'] = bool(res['pass_'] and set(tab) == {'T', 'S'})
+40:{"t": "2026-12-21 22:11", "run": "r40", "result": "Exp 0 decomposition + Fisher noise ceiling (review 1221-2145 task 2a). Read-energy oracle: causal predicts within layer x width (W) rho 0.893 and across layers (L) 0.934; causal - e2 W +0.134 [0.131, 0.138], L +0.200. Fisher-weighted oracle: W all predictors 0.57-0.59 (causal - e2 -0.020 [-0.027, -0.014]); L nearly unpredictable (e2 0.195, omega 0.083, causal 0.001 [-0.020, 0.025]). Ceiling proxy (G-sample split-half, Spearman-Brown): W 0.945 (direction) / 0.977 (norm), L 0.977 / 0.983 -> by the coordinator's rule the Fisher failure STANDS (ceiling > 0.8), mainly across layers. Caveat: the across-layer part depends on the per-layer Fisher scale sc (engine o vs HF norm input, unverified), the proxy covers the G factor only, not the read direction."}
+41:{"t": "2026-12-21 22:11", "run": "r40", "result": "Plan-level rejection test (frozen 21:5x): NO price passes (e2, omega, causal, Fisher-weighted, read-energy oracle; history-bootstrap pass share 0.00 for all). Primary (4^db width scaling): dC(W+) vs dC(Wc): e2 -0.42 vs -5.66, omega -7.5e-6 vs -1.1e-4, causal -1.7e-4 vs -7.9e-3, oracle -1.3e-4 vs -4.8e-3: every write-time price rates Wc (layers 17-23 upgraded) as the larger cost cut, opposite to E-0184 (W+ +33.3 pp rescue, Wc null). Fisher: W+ -0.0024 < Wc -0.0003 (right order) but Wq03 +0.0144 and Weq +0.0048 lie above Wc, and donor cost Weq46 (+0.0040) < Weq03 (+0.0032)? no: Weq46 0.0016 vs Weq03 0.0008 -> donor order holds; fails on 'between'. Sensitivity with per-layer empirical width medians is confounded by the plan's own allocation (layers hold their high-e2 heads at high widths: dC(W+) > 0) and is not informative."}
+4:eps[h, L, w] = sum e2c / sum nc (energy injected per encode); sp2 (mean squared grid spacing per element per encode); per head a_bar = mean decay,
+6:Common information set (every law, CAL only): the read error at the head's OWN width w0 in each layout, the injection energies eps at every cell
+7:(an encode-side quantity, like PACE's e_h, measured per width), decay and write statistics. No law sees CAL read errors at w != w0.
+10:  PACE  arXiv 2610.29545 Eq. 5, E_h = e_h / (1 - a_h^(2 dP)), e_h = energy one rounding adds (measured per width: eps[Q1, w]); dP = the commit period;
+11:        anchored once per head at (w0, Q1): F[Qp|Qpx, w] = D[Q1, w0] * (eps[Q1, w] / eps[Q1, w0]) * (1 - a^2) / (1 - a^(2p)); F[HX, w] =
+12:        D[HX, w0] * eps[Q1, w] / eps[Q1, w0] (PACE has no queue term)
+13:  DECO  commit-error decomposition D(w, p) = (1/p) G_h eps_commit(w, p) + D_pending(p) + C, G_h = D[Q1, w0] / eps[Q1, w0] (anchor (w0, Q1)),
+14:        eps_commit = the measured per-commit energy at (w, p) (exact-pending variant Qpx: pure commit term), D_pending(p) = max(D[Qp, w0] - D[Qpx, w0], 0)
+15:        (fp8 pending storage, width-free), C = 0: F[Qpx, w] = G_h eps[Qpx, w] / p; F[Qp, w] = F[Qpx, w] + D_pending(p); F[HX, w] = D[HX, w0] *
+16:        eps[HX, w] / eps[HX, w0]
+17:  SWMP  two-regime swamping: ratio D(w, p) / D(w, 1) = 1/p + (1 - 1/p) / (1 + rho^2), rho_h(w) = rms write element / rms grid spacing at w =
+18:        sqrt(wr / (K V sp2[Q1, w])) (-> 1/p for writes >> step, -> 1 for writes << step); D(w, 1) = D[Q1, w0] * eps[Q1, w] / eps[Q1, w0]; HX as PACE
+19:  references (not contestants): SEP = no interaction, F[L, w] = D[L, w0] * eps[HX, w] / eps[HX, w0];  EMP = the full CAL table D[L, w] (ceiling)
+22:unchanged). Value in the allocator's currency J_h(w) = omega_h D[h, Q9, w], omega_h = c69_h(w0) / D_CAL[h, HX, w0] (the incumbent's p69 single-head
+23:JSD cost per unit of its own deployed read error; the cross-head weight is held fixed so the laws differ only in the width x layout response).
+26:identical set for every law): all-pairs exchanges are dominated by between-head omega*D gaps that every law gets right from the shared own-width
+28:as weighted_all. A winner margin < 0.01 is reported as a tie (no law selected by this score). Winner = highest primary score among POW4 / PACE / DECO / SWMP; history bootstrap over HO (200) gives each
+31:usage: laws187.py REPLAY_DIR MANIFEST(rec_manifest.json) COSTS69(costs69.npz) out.json [--forecast-dir DIR]  (writes DIR/F_<law>.npy for alloc187)"""
+44:LAWS = ['POW4', 'PACE', 'DECO', 'SWMP']; REFS = ['SEP', 'EMP']
+58:    return dict(D=acc['rerr'] / np.maximum(nst, 1), eps=acc['e2c'] / np.maximum(acc['nc'], 1), sp2=acc['sp2'] / np.maximum(acc['nc'], 1),
+64:    D, eps, sp2, a, wr = T['D'], T['eps'], T['sp2'], T['a'], T['wr']; Wv = np.array(W, float)
+66:    rel = lambda l: eps[:, L.index(l), :] / np.maximum(own(eps, l), 1e-30)
+73:            for n in ('PACE', 'SWMP'): F[n][:, li] = own(D, 'HX') * rel('Q1')
+76:        F['PACE'][:, li] = base * ((1 - a ** 2) / np.maximum(1 - a ** (2 * p), 1e-30))[:, None]
+78:        F['SWMP'][:, li] = base * (1.0 / p + (1 - 1.0 / p) / (1 + rho2))
+79:        G = own(D, 'Q1') / np.maximum(own(eps, 'Q1'), 1e-30)
+80:        if p == 1: F['DECO'][:, li] = G * eps[:, li]
+82:            lx = L.index(f'Q{p}x'); commit = G * eps[:, lx] / p
+116:    p = argparse.ArgumentParser(); p.add_argument('rd'); p.add_argument('manifest'); p.add_argument('costs'); p.add_argument('out'); p.add_argument('--forecast-dir', default='')
+124:    c69 = np.maximum(np.load(a.costs)['mean'], 0)
+128:    res = dict(n_cal=len(cal), n_ho=len(ho), n_exchanges=int(len(ex)), omega_zero_share=float((om == 0).mean()), scores={})
+150:        np.save(f'{a.forecast_dir}/omega.npy', om); json.dump(dict(layouts=L, widths=W), open(f'{a.forecast_dir}/axes.json', 'w'), default=_jd)
+
+exec
+/bin/bash -lc "cd ../../code; grep -nE '69|om =|w0 =' laws187.py; grep -nE 'width|fallback|bits|ratio' plan187.py|tail -16; python3 -B -c \"import numpy as n; a=n.load('costs69.npz');print(a.files,a['mean'].shape);print(n.unique(n.load('bits_HX1017.npy'),return_counts=True))\"; grep -nE 'PACE|2610.29545' ../reviews/v4/step.md|tail -6" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 155ms:
+22:unchanged). Value in the allocator's currency J_h(w) = omega_h D[h, Q9, w], omega_h = c69_h(w0) / D_CAL[h, HX, w0] (the incumbent's p69 single-head
+31:usage: laws187.py REPLAY_DIR MANIFEST(rec_manifest.json) COSTS69(costs69.npz) out.json [--forecast-dir DIR]  (writes DIR/F_<law>.npy for alloc187)"""
+63:    L, W, w0 = meta['L'], meta['W'], meta['w0']; nh = len(w0); i0 = np.array([W.index(int(b)) for b in w0]); ar = np.arange(nh)
+121:    Tc, Th = tables(Ac), tables(Ah); L, W, w0 = meta['L'], meta['W'], meta['w0']
+124:    c69 = np.maximum(np.load(a.costs)['mean'], 0)
+125:    for k in range(1, 5): c69[:, k] = np.minimum(c69[:, k], c69[:, k - 1])                # clip + isotonic, as the incumbent allocator
+126:    om = c69[ar, i0] / np.maximum(Tc['D'][ar, L.index('HX'), i0], 1e-30)
+128:    res = dict(n_cal=len(cal), n_ho=len(ho), n_exchanges=int(len(ex)), omega_zero_share=float((om == 0).mean()), scores={})
+2:below except the width response) with the MEASURED per-head width response in place of the assumed 4^(b0 - b).
+3:E-0185: per head, e2_h(b0) = median per-write residual energy at the HX1017 width (Exp 0, 16 e0gen histories), and e2_h(b) = e2_h(b0) * 4^(b0 - b);
+6:dC(Weq46) - dC(W+) > dC(Weq03) - dC(W+). Result then: NO price passes under 4^db (check c1: 'holds under the assumed width scaling only').
+11:The Exp 0 probe histories (e0gen, C prompts) are disjoint from every E-0187 table set; the response is a per-head ratio, so the Exp-0 level
+18:hx = ldp(HXP); bits0 = np.array([[int(hx[j][0][h]) for h in range(32)] for j in range(24)])
+33:                    recs.append((hid + r, j, int(n_[si]), h, int(bits0[j, h]), e2[si, r, h], omg[si, r, h], ca[si, r, h], ev[si, r, h], orc[si, r, h], orw[si, r, h], wc[si, r] >= 64))
+35:df = pd.DataFrame(recs, columns=['hist', 'layer', 'n', 'head', 'bits'] + PRED + ['oracle', 'oraclew', 'wok'])
+50:# ---- measured width response from the E-0187 table (CAL + HO pooled)
+54:    if acc is None: acc = {k: np.zeros_like(z[k], dtype=np.float64) for k in ('rerr', 'e2c', 'nc', 'nst')}; LAY = list(z['layouts']); W = list(z['widths'])
+60:    if mode == '4pow' or b not in W or b0 not in W: return 4.0 ** (b0 - b)     # widths outside the table menu keep the assumed law (counted below)
+70:                if b[j, h] != bits0[j, h]: out[j, h] = out[j, h] * resp(mode, j, h, int(b[j, h]), int(bits0[j, h]))
+96:moved = {nm: [(j, h, int(bits0[j, h]), int(b[j, h])) for j in range(24) for h in range(32) if b[j, h] != bits0[j, h]] for nm, b in plans.items()}
+['mean', 'se', 'meas'] (768, 5)
+(array([2, 3, 4, 6, 8]), array([421, 163,  98,  68,  18]))
+211:- PACE prices the error at the commit instant, under nearest rounding, where independence is an assumption. It never trades p against bits.
+214:- Remedy B2 of 1220-0646 (not run) copied the PACE form.
+227:**Rival (PACE Eq. 5 used as the price).** The ratio is (1−a²)/(1−a^{2p}), so fast heads gain almost nothing. At a = 0.7, p = 8 the rival predicts 0.51 and H predicts 0.125.
+285:**Nearest published.** PACE decides one global d_P and ranks heads for 8 bits by commit-instant E_h under nearest rounding. This rule prices period and width in one objective by the read-averaged 1/p law under dither, and stops by a weight-free within-head comparison.
+289:- 1220-0646 B2. Its PACE-form objective is the rival here.
+294:Sources: [arXiv:2610.39931](https://arxiv.org/html/2610.39931v1), [arXiv:2610.29545](https://arxiv.org/html/2610.29545)
+
+exec
+/bin/bash -lc "cd ../../code; python3 -B -c \"import numpy as n; a=n.minimum.accumulate(n.load('costs69.npz')['mean'].clip(0),axis=1); w=n.load('bits_HX1017.npy').flatten(); print([(b,len(a[w==b]),sum(a[w==b,i]==0),sum((a[w==b,i]==0)&(a[w==b,0]>0))) for i,b in enumerate([2,3,4,6,8])])\"; grep -nE 'price|greedy|cost|om' alloc187.py|tail -17; grep -nE 'Q9|r10' ../log.md|tail -4|cut -c1-450" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 66ms:
+[(2, 421, np.int64(0), np.int64(0)), (3, 163, np.int64(0), np.int64(0)), (4, 98, np.int64(0), np.int64(0)), (6, 68, np.int64(0), np.int64(0)), (8, 18, np.int64(0), np.int64(0))]
+8:HXQ cost (frozen): cost[h, w] = omega_h * F_law[h, Q9, w], omega_h = c69_h(w0) / D_CAL[h, HX, w0] (laws187: the incumbent's per-head JSD price
+9:per unit of its own deployed read error), F_law = the WINNING law's Q9 forecast from the calibration table (laws187 --forecast-dir); variant
+10:--price p69ratio: cost = c69[h, w] * F_law[h, Q9, w] / F_law[h, HX, w] (p69's own width response, re-weighted by the measured Q9/HX layout ratio).
+11:Then clip >= 0 and isotonic in width (as the incumbent), the incumbent greedy (downgrade by least cost increase per byte, upgrade by most cost
+12:decrease per byte while it fits) from HX1017 with ALL 768 heads free (no layer list), budget 6,997,856 B on the lib157 ledger. Q9 needs no extra
+14:predicted cost change; --plan-out writes plans/HXQ.pt (container: torch; HX1017.pt with the widths replaced, as mkplan187.py).
+15:usage: alloc187.py FORECAST_DIR LAW out.json [--price omega|p69ratio] [--plan-out /SSD/actquant_rloop/E-0187/plans/HXQ.pt]"""
+30:HERE_ = _os.path.dirname(_os.path.abspath(__file__))     # costs69.npz / bits_HX1017.npy: byte copies of E-0128 results/p69, results/p73 (md5 in the log)
+34:def greedy(c, b0, ref):
+35:    """bytes187.greedy (= E-0128 mkp73hyb) with all heads free"""
+61:    p = argparse.ArgumentParser(); p.add_argument('fdir'); p.add_argument('law'); p.add_argument('out'); p.add_argument('--price', default='omega', choices=['omega', 'p69ratio'])
+64:    F = np.load(f'{a.fdir}/F_{a.law}.npy'); om = np.load(f'{a.fdir}/omega.npy')
+65:    c69 = np.maximum(np.load(f'{HERE_}/costs69.npz')['mean'], 0)
+67:    if a.price == 'omega': c = om[:, None] * F[:, L.index('Q9'), :]
+71:    b = greedy(c, HX, BUDGET); i0 = np.array([MENU.index(int(x)) for x in HX]); i1 = np.array([MENU.index(int(x)) for x in b]); ar = np.arange(n)
+73:    res = dict(law=a.law, price=a.price, bytes=by(b), budget=BUDGET, slack=BUDGET - by(b), heads_moved=int(mv.size),
+74:               up=int((b > HX).sum()), down=int((b < HX).sum()), cost_HX=float(c[ar, i0].sum()), cost_HXQ=float(c[ar, i1].sum()),
+65:- 2026-12-22 04:18 debug agent (r10 parity FAIL, CPU only): cause = the gate design, not a kernel/schedule bug (pending GPU confirmation by diag187). par187 compares two rows that each run their own forward pass (code/par187.py:112-147: E row engine, K row hook, untied), so after the first discrete flip (bf16 read rounding, KIVI K3 code, 2-bit dithered state code) the two rows' GDN INPUTS differ and the state error is trajectory divergence; th
+66:- 2026-12-22 04:18 debug agent: built diagnostic (no gate change, par187.py untouched): code/par187d.py (rows per prompt E engine / P second engine row (row independence, expect bitwise) / U hook free (= r10) / T hook with GDN inputs q,k,v,g,beta tied to E every layer / R tied + state re-synced to E's effective state before every step = one-step parity; --arm Q9 (hook Q, init stored) and --arm HX (hook D p1 force1 = Z1, the incumbent's torch-c
+67:- 2026-12-22 04:19 run E-0187-r11 started (1 GPU x 0.7 h, code 1def4ac9ce39e45c): r10 parity diagnostic: rows E/P/U/T/R Q9+HX, graph vs eager (gs14 GPU 2)
+70:- 2026-12-22 04:21 step3 replay code/replay187.py (GPU-batched fp32; widths 2,3,4,6,8; HX, Q1, Q3, Q5, Q9, Q3x, Q5x, Q9x; exact-intermediate reference; parity on EX inputs). CPU tests test_replay187: T1 identity codec 3.3e-14, T2 independent hook187-formula loop 0.9969 of 960 within 1e-4 (max rel 2.1e-3, frozen tol >=0.99 / <=1e-2), T3 commit counts: ALL PASS. CPU profile: 0.167 s/step per 96-head chunk, 343 s/history, 9.8 CPU-h total; GPU not
+
+exec
+/bin/bash -lc "grep -nE '.' ../../code/alloc187.py|awk -F: '"'$1>=34&&$1<=59||$1>=76'"'; grep -nE 'greedy|moved' step.md|head" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 119ms:
+34:def greedy(c, b0, ref):
+35:    """bytes187.greedy (= E-0128 mkp73hyb) with all heads free"""
+36:    b = b0.copy(); cur = by(b)
+37:    while cur > ref:
+38:        best = None
+39:        for h in range(n):
+40:            i = MENU.index(int(b[h]))
+41:            if i == 0: continue
+42:            r = (c[h, i - 1] - c[h, i]) / (hb(MENU[i]) - hb(MENU[i - 1]))
+43:            if best is None or r < best[0]: best = (r, h, i - 1)
+44:        cur -= hb(MENU[best[2] + 1]) - hb(MENU[best[2]]); b[best[1]] = MENU[best[2]]
+45:    while True:
+46:        best = None
+47:        for h in range(n):
+48:            i = MENU.index(int(b[h]))
+49:            if i == 4: continue
+50:            s = hb(MENU[i + 1]) - hb(MENU[i])
+51:            if cur + s > ref: continue
+52:            r = (c[h, i] - c[h, i + 1]) / s
+53:            if best is None or r > best[0]: best = (r, h, i + 1)
+54:        if best is None or best[0] <= 0: break
+55:        cur += hb(MENU[best[2]]) - hb(MENU[best[2] - 1]); b[best[1]] = MENU[best[2]]
+56:    # downgrade-then-upgrade can leave a profitable pairwise swap at equal bytes; the incumbent stops here too (kept identical)
+57:    return b
+76:               hist_HX={w: int((HX == w).sum()) for w in MENU}, hist_HXQ={w: int((b == w).sum()) for w in MENU},
+77:               moves=[(int(h // 32), int(h % 32), int(HX[h]), int(b[h])) for h in mv])
+78:    np.save(a.out.replace('.json', '') + '_bits_HXQ.npy', b)
+79:    if a.plan_out:
+80:        import torch, copy
+81:        tm = torch.load('/SSD/actquant_rloop/E-0183/plans/HX1017.pt', map_location='cpu', weights_only=False); ks = sorted(tm['plan'])
+82:        assert (np.concatenate([tm['plan'][k][0].numpy() for k in ks]).astype(int) == HX).all(), 'HX1017.pt widths != ledger input'
+83:        e = copy.deepcopy(tm)
+84:        for l, k in enumerate(ks): e['plan'][k] = (torch.tensor(b[l * 32:(l + 1) * 32], dtype=tm['plan'][k][0].dtype), tm['plan'][k][1])
+85:        torch.save(e, a.plan_out); res['plan_sha256'] = hashlib.sha256(open(a.plan_out, 'rb').read()).hexdigest()
+86:    json.dump(res, open(a.out, 'w'), indent=1, default=_jd); print(json.dumps({k: v for k, v in res.items() if k not in ('moves',)}, indent=1, default=_jd))
+89:if __name__ == '__main__': main()
+84:- It uses the incumbent greedy (byte-identical to bytes187 / E-0128 p73) from HX1017, with all 768 heads free (no layer list), at 6,997,856 B.
+92:- Rebalance to equal bytes with a greedy on the p69 costs.
+
+exec
+/bin/bash -lc "cd ../../code; grep -nE '"'^import|''^from|BUDGET|HX =|def by|def hb'"' alloc187.py; python3 -B -c \"import alloc187 as a, numpy as n; c=n.zeros((768,5)); c[0]=[100,50,25,10,0]; print(a.by(a.HX),a.BUDGET,(a.greedy(c,a.HX,a.BUDGET)"'!=a.HX).sum())"' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 50ms:
+16:import sys, json, argparse, hashlib
+17:import numpy as np
+26:def hb(b): return b * D * D // 8 + 2 * D + (2 * D * D // 32 if b == 2 else 2 * D)
+27:QPH = 8 * (D + D + 8); FIX = QPH * n + 96; BUDGET = 6997856
+29:import os as _os
+31:HX = np.load(f'{HERE_}/bits_HX1017.npy').astype(int); assert by(HX) == BUDGET
+71:    b = greedy(c, HX, BUDGET); i0 = np.array([MENU.index(int(x)) for x in HX]); i1 = np.array([MENU.index(int(x)) for x in b]); ar = np.arange(n)
+73:    res = dict(law=a.law, price=a.price, bytes=by(b), budget=BUDGET, slack=BUDGET - by(b), heads_moved=int(mv.size),
+76:               hist_HX={w: int((HX == w).sum()) for w in MENU}, hist_HXQ={w: int((b == w).sum()) for w in MENU},
+6997856 6997856 0
+
+exec
+/bin/bash -lc "cd ../../code; python3 -B -c \"import alloc187 as a,numpy as n; b=a.HX.copy();c=n.minimum.accumulate(n.load('costs69.npz')['mean'].clip(0),1); d=c[:,0]-c[:,1]; u=max(n.where(b==2)[0],key=d.take);v=min(n.where(b==3)[0],key=d.take);print(u,v,d[u],d[v],sum(a.greedy(c,b,a.BUDGET)"'!=b));b[u]=3;b[v]=2;print(a.by(b))"' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v4
+ succeeded in 143ms:
+741 466 4.991237468665588e-06 4.596582424687412e-07 0
+6997856
+
+codex
+**Keep the replay experiment, but fix the allocator before launching it.** The proposed HXQ allocator is guaranteed to return HX1017 unchanged, regardless of which law wins. This prevents the experiment from translating a better width model into a better allocation, the central deliverable of G-80 and G-107.
+
+### 1. The allocation question already has an answer
+
+`code/alloc187.py:31–57` starts at HX1017, whose cost is exactly 6,997,856 B. Its downgrade loop runs only when over budget. Its upgrade loop requires spare bytes. Neither can make a move.
+
+I verified this on CPU using the actual `costs69.npz` and `bits_HX1017.npy`.
+
+| Check | Result |
+|---|---:|
+| Starting bytes | 6,997,856 |
+| Budget | 6,997,856 |
+| Heads moved by proposed greedy | 0 |
+| Best observed 2→3 upgrade benefit | 4.99e-6 |
+| Cheapest 3→2 downgrade damage | 4.60e-7 |
+| Bytes after exchanging those heads | 6,997,856 |
+
+Even the existing p69 costs admit a profitable exchange, upgrading flattened head 741 and downgrading head 466. The proposed allocator misses it.
+
+Use the existing H7-style multiple-choice knapsack DP with an exact byte constraint. Run the **same optimizer** on p69, POW4, PACE, the proposed laws and EMP. Keep HX1017 as the deployed reference. This separates improvement from optimization from improvement attributable to the cost model.
+
+### 2. The replay is worth doing, with a stronger decision test
+
+Stage 1 establishes a substantial equal-byte benefit for Q9. It does not establish the within-head width interaction. The 0.94 to 0.13 ratios come from different populations of heads selected by HX1017. Only 18 heads have 8 bits, versus 421 at 2 bits. The proposed counterfactual replay addresses that confounding directly. Existing records lack the values and boundary states needed to reconstruct it.
+
+The strongest rival explanation is that **the conversion from local read damage to downstream damage is wrong**, even if the width law is excellent.
+
+E-0185 `results.jsonl`, r40, already found:
+
+- Causal prediction of read energy across layers reached ρ = 0.934.
+- Fisher-weighted prediction across layers was approximately zero for causal and 0.195 for residual energy.
+- Even the read-energy oracle preferred Wc over W+, opposite to the observed rescue.
+
+That makes the proposed G-P rerun particularly valuable. Preserve it independently of which law wins G-L. If measured width response restores the plan ordering, the scaling assumption becomes a credible explanation for the earlier rejection. If every price still fails, prioritize downstream sensitivity and cross-layer pricing before further refinement of local error laws.
+
+I also checked the proposed p69 anchors. All 768 own-width costs remain positive after the specified clipping and monotonicity operation. Zero weights are not the immediate problem.
+
+### 3. Select laws by the allocation decisions they induce
+
+Keep the contested-exchange score as a diagnostic. Add an allocation-level held-out test using the same replay files, at negligible additional GPU cost.
+
+For each CAL-derived plan \(b_f\), compute
+
+\[
+J_{\mathrm{HO}}(b_f)=
+\sum_h \omega_h D_{\mathrm{HO}}(h,Q9,b_{f,h}).
+\]
+
+Report its improvement over HX1017 and its regret relative to the HO-optimal plan, with paired history bootstrap intervals. Include EMP and SEP as actual competitors.
+
+This matters because an exchange-sign winner can still make poor decisions at the allocation boundary. Conversely, a law can miss many nearly indifferent exchanges while capturing almost all attainable improvement. EMP uses information already collected by this experiment and is the strongest feasible empirical alternative. An analytic law should demonstrate either better transfer or a concrete calibration-cost advantage.
+
+The subsequent forced panel remains necessary. This held-out objective still assumes the p69 conversion weights are correct.
+
+### 4. Narrow the validation interpretation
+
+`code/replay187.py:136–175` computes `rerr_par` for HX against EX. `code/val187.py:43–63` has no corresponding own-input Q9 parity measurement. Consequently, HX parity passing while Q9 validation fails cannot identify cross-layer drift as the cause. A Q9-specific replay discrepancy remains possible.
+
+Record a small Q9 own-input sample alongside EX/R0 and check its replay before assigning that cause. The ongoing r11 tied-input diagnostic in `log.md:65–67` is relevant evidence. Also report an HX sensitivity excluding the boundary transient, because off-width HX incurs an extra initial re-encode while own-width HX does not (`replay187.py:121–129`).
+
+The period-only and retained-write ideas can remain secondary. Stage 1 has already established a promising layout, and the funded-width result gives a strong reason to investigate width opportunity cost first.
+
+```
+next: change the step: replace the no-op HXQ greedy with exact-budget DP shared by all competitors, add held-out plan regret and Q9-specific parity, then proceed with replay and G-P.
+why: code/alloc187.py:31–57 guarantees zero moves at the starting budget. A CPU check on costs69.npz found a profitable equal-byte swap. E-0185/results.jsonl r40 shows that accurate local read prediction can still reverse the observed plan ordering.
+test: CPU-only allocator regression first, seconds. Require recovery of a profitable equal-byte exchange and agreement with exhaustive search on a small instance. Then use the proposed 3–5 GPU-h replay plus a small Q9 parity sample. If measured scaling restores G-P and improves held-out allocation, advance to the forced panel. If G-P still fails, prioritize downstream pricing. If EMP wins, retain it as the empirical baseline.
+blocker: code/alloc187.py:31–57 cannot produce a changed HXQ plan at the exact starting budget. code/replay187.py:136–175 and code/val187.py:43–63 cannot isolate Q9 arithmetic from input drift using HX-only parity.
+```
+tokens used
+24,046
+**Keep the replay experiment, but fix the allocator before launching it.** The proposed HXQ allocator is guaranteed to return HX1017 unchanged, regardless of which law wins. This prevents the experiment from translating a better width model into a better allocation, the central deliverable of G-80 and G-107.
+
+### 1. The allocation question already has an answer
+
+`code/alloc187.py:31–57` starts at HX1017, whose cost is exactly 6,997,856 B. Its downgrade loop runs only when over budget. Its upgrade loop requires spare bytes. Neither can make a move.
+
+I verified this on CPU using the actual `costs69.npz` and `bits_HX1017.npy`.
+
+| Check | Result |
+|---|---:|
+| Starting bytes | 6,997,856 |
+| Budget | 6,997,856 |
+| Heads moved by proposed greedy | 0 |
+| Best observed 2→3 upgrade benefit | 4.99e-6 |
+| Cheapest 3→2 downgrade damage | 4.60e-7 |
+| Bytes after exchanging those heads | 6,997,856 |
+
+Even the existing p69 costs admit a profitable exchange, upgrading flattened head 741 and downgrading head 466. The proposed allocator misses it.
+
+Use the existing H7-style multiple-choice knapsack DP with an exact byte constraint. Run the **same optimizer** on p69, POW4, PACE, the proposed laws and EMP. Keep HX1017 as the deployed reference. This separates improvement from optimization from improvement attributable to the cost model.
+
+### 2. The replay is worth doing, with a stronger decision test
+
+Stage 1 establishes a substantial equal-byte benefit for Q9. It does not establish the within-head width interaction. The 0.94 to 0.13 ratios come from different populations of heads selected by HX1017. Only 18 heads have 8 bits, versus 421 at 2 bits. The proposed counterfactual replay addresses that confounding directly. Existing records lack the values and boundary states needed to reconstruct it.
+
+The strongest rival explanation is that **the conversion from local read damage to downstream damage is wrong**, even if the width law is excellent.
+
+E-0185 `results.jsonl`, r40, already found:
+
+- Causal prediction of read energy across layers reached ρ = 0.934.
+- Fisher-weighted prediction across layers was approximately zero for causal and 0.195 for residual energy.
+- Even the read-energy oracle preferred Wc over W+, opposite to the observed rescue.
+
+That makes the proposed G-P rerun particularly valuable. Preserve it independently of which law wins G-L. If measured width response restores the plan ordering, the scaling assumption becomes a credible explanation for the earlier rejection. If every price still fails, prioritize downstream sensitivity and cross-layer pricing before further refinement of local error laws.
+
+I also checked the proposed p69 anchors. All 768 own-width costs remain positive after the specified clipping and monotonicity operation. Zero weights are not the immediate problem.
+
+### 3. Select laws by the allocation decisions they induce
+
+Keep the contested-exchange score as a diagnostic. Add an allocation-level held-out test using the same replay files, at negligible additional GPU cost.
+
+For each CAL-derived plan \(b_f\), compute
+
+\[
+J_{\mathrm{HO}}(b_f)=
+\sum_h \omega_h D_{\mathrm{HO}}(h,Q9,b_{f,h}).
+\]
+
+Report its improvement over HX1017 and its regret relative to the HO-optimal plan, with paired history bootstrap intervals. Include EMP and SEP as actual competitors.
+
+This matters because an exchange-sign winner can still make poor decisions at the allocation boundary. Conversely, a law can miss many nearly indifferent exchanges while capturing almost all attainable improvement. EMP uses information already collected by this experiment and is the strongest feasible empirical alternative. An analytic law should demonstrate either better transfer or a concrete calibration-cost advantage.
+
+The subsequent forced panel remains necessary. This held-out objective still assumes the p69 conversion weights are correct.
+
+### 4. Narrow the validation interpretation
+
+`code/replay187.py:136–175` computes `rerr_par` for HX against EX. `code/val187.py:43–63` has no corresponding own-input Q9 parity measurement. Consequently, HX parity passing while Q9 validation fails cannot identify cross-layer drift as the cause. A Q9-specific replay discrepancy remains possible.
+
+Record a small Q9 own-input sample alongside EX/R0 and check its replay before assigning that cause. The ongoing r11 tied-input diagnostic in `log.md:65–67` is relevant evidence. Also report an HX sensitivity excluding the boundary transient, because off-width HX incurs an extra initial re-encode while own-width HX does not (`replay187.py:121–129`).
+
+The period-only and retained-write ideas can remain secondary. Stage 1 has already established a promising layout, and the funded-width result gives a strong reason to investigate width opportunity cost first.
+
+```
+next: change the step: replace the no-op HXQ greedy with exact-budget DP shared by all competitors, add held-out plan regret and Q9-specific parity, then proceed with replay and G-P.
+why: code/alloc187.py:31–57 guarantees zero moves at the starting budget. A CPU check on costs69.npz found a profitable equal-byte swap. E-0185/results.jsonl r40 shows that accurate local read prediction can still reverse the observed plan ordering.
+test: CPU-only allocator regression first, seconds. Require recovery of a profitable equal-byte exchange and agreement with exhaustive search on a small instance. Then use the proposed 3–5 GPU-h replay plus a small Q9 parity sample. If measured scaling restores G-P and improves held-out allocation, advance to the forced panel. If G-P still fails, prioritize downstream pricing. If EMP wins, retain it as the empirical baseline.
+blocker: code/alloc187.py:31–57 cannot produce a changed HXQ plan at the exact starting budget. code/replay187.py:136–175 and code/val187.py:43–63 cannot isolate Q9 arithmetic from input drift using HX-only parity.
+```

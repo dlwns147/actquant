@@ -1,0 +1,1 @@
+bash experiments/E-0188/code/gs14w188.sh 1 'evS_d2048:33 evS_d2053:33'

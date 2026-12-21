@@ -1,0 +1,60 @@
+START 1797880764
+local md5:
+4c087c7fa4ac7a2ea690b14aa312f478  code/par187d.py
+70d12118023550f804c1b4b4455f9578  code/cmplsm187.py
+46dd9435a3b7c2637b30cad14b2dd1db  code/gen187.py
+d981e8828cb25b91d5a0b5d064e14fba  code/hook187.py
+f6592971dc2f3bdbdc2dbfa9275d3296  code/par187.py
+b3c6fc06bf752984122feb8ae1afbb5a  code/br185.py
+83ddb2dd64c80a4fa46e9e6613909163  codeq/gdn187k.py
+d143793718c35a7452b6dc084d5f9a3e  codeq/gdn126s.py
+gs14 md5:
+4c087c7fa4ac7a2ea690b14aa312f478  code/par187d.py
+70d12118023550f804c1b4b4455f9578  code/cmplsm187.py
+46dd9435a3b7c2637b30cad14b2dd1db  code/gen187.py
+d981e8828cb25b91d5a0b5d064e14fba  code/hook187.py
+f6592971dc2f3bdbdc2dbfa9275d3296  code/par187.py
+b3c6fc06bf752984122feb8ae1afbb5a  code/br185.py
+83ddb2dd64c80a4fa46e9e6613909163  codeq/gdn187k.py
+d143793718c35a7452b6dc084d5f9a3e  codeq/gdn126s.py
+[par187d] HX step 3 ph [0] dTT [3] gm306654 P:0.0e+00 U:4.0e-02 T:1.0e-03 R:8.8e-06 | gz40394 P:0.0e+00 U:3.7e-02 T:3.4e-04 R:4.4e-05
+[par187d] HX step 8 ph [0] dTT [8] gm306654 P:0.0e+00 U:7.0e-02 T:2.1e-03 R:2.8e-06 | gz40394 P:0.0e+00 U:7.1e-02 T:2.5e-03 R:5.4e-06
+[par187d] HX step 9 ph [0] dTT [9] gm306654 P:0.0e+00 U:9.6e-02 T:4.9e-03 R:1.6e-05 | gz40394 P:0.0e+00 U:1.0e-01 T:2.4e-03 R:2.3e-05
+[par187d] HX step 10 ph [0] dTT [10] gm306654 P:0.0e+00 U:1.2e-01 T:7.9e-03 R:2.0e-05 | gz40394 P:0.0e+00 U:1.2e-01 T:9.2e-03 R:9.3e-05
+[par187d] HX step 18 ph [0] dTT [18] gm306654 P:0.0e+00 U:2.8e-01 T:2.2e-02 R:3.3e-06 | gz40394 P:0.0e+00 U:2.5e-01 T:4.4e-02 R:1.6e-05
+[par187d] HX step 27 ph [0] dTT [27] gm306654 P:0.0e+00 U:3.6e-01 T:5.0e-02 R:4.8e-06 | gz40394 P:0.0e+00 U:3.6e-01 T:9.0e-02 R:9.9e-06
+[par187d] HX step 36 ph [0] dTT [36] gm306654 P:0.0e+00 U:4.3e-01 T:6.3e-02 R:7.1e-04 | gz40394 P:0.0e+00 U:4.0e-01 T:1.1e-01 R:2.3e-03
+[par187d] HX step 45 ph [0] dTT [45] gm306654 P:0.0e+00 U:4.1e-01 T:6.7e-02 R:2.5e-05 | gz40394 P:0.0e+00 U:3.8e-01 T:1.1e-01 R:6.1e-05
+[par187d] HX step 54 ph [0] dTT [54] gm306654 P:0.0e+00 U:4.5e-01 T:7.8e-02 R:1.4e-05 | gz40394 P:0.0e+00 U:4.1e-01 T:1.4e-01 R:1.0e-06
+[par187d] HX step 63 ph [0] dTT [63] gm306654 P:0.0e+00 U:4.3e-01 T:8.8e-02 R:3.7e-06 | gz40394 P:0.0e+00 U:4.0e-01 T:1.6e-01 R:2.1e-05
+[par187d] HX step 64 ph [0] dTT [64] gm306654 P:0.0e+00 U:4.3e-01 T:9.1e-02 R:8.5e-06 | gz40394 P:0.0e+00 U:3.9e-01 T:1.7e-01 R:3.8e-05
+[par187d] HX gm306654 P: pre8 0.00e+00 med 0.00e+00 max 0.00e+00 L0max 0.00e+00 kl 0.00e+00 onset None@LNone pre_enc_max None frozen True
+[par187d] HX gm306654 U: pre8 7.03e-02 med 3.89e-01 max 4.47e-01 L0max 2.09e-02 kl 1.45e-03 onset 1@L16 pre_enc_max 0.6371632814407349 frozen False
+[par187d] HX gm306654 T: pre8 2.19e-03 med 5.86e-02 max 9.11e-02 L0max 2.09e-02 kl 2.55e-04 onset 1@L16 pre_enc_max 0.13205519318580627 frozen False
+[par187d] HX gm306654 R: pre8 8.13e-04 med 1.58e-05 max 4.29e-03 L0max 1.97e-05 kl 0.00e+00 onset 1@L16 pre_enc_max 0.0 frozen True
+[par187d] HX gz40394 P: pre8 0.00e+00 med 0.00e+00 max 0.00e+00 L0max 0.00e+00 kl 0.00e+00 onset None@LNone pre_enc_max None frozen True
+[par187d] HX gz40394 U: pre8 7.10e-02 med 3.72e-01 max 4.10e-01 L0max 5.94e-02 kl 1.05e-03 onset 2@L19 pre_enc_max 0.5046806931495667 frozen False
+[par187d] HX gz40394 T: pre8 2.52e-03 med 1.04e-01 max 1.67e-01 L0max 5.94e-02 kl 1.10e-04 onset 2@L19 pre_enc_max 0.198503315448761 frozen False
+[par187d] HX gz40394 R: pre8 4.39e-05 med 1.60e-05 max 2.27e-03 L0max 2.98e-05 kl 0.00e+00 onset 13@L12 pre_enc_max 0.0 frozen True
+[par187d] Q9 step 1 ph [1] dTT [0] gm306654 P:0.0e+00 U:1.1e-07 T:1.1e-07 R:1.1e-07 | gz40394 P:0.0e+00 U:1.5e-02 T:1.1e-07 R:1.1e-07
+[par187d] Q9 step 2 ph [2] dTT [0] gm306654 P:0.0e+00 U:1.6e-02 T:1.6e-07 R:1.2e-07 | gz40394 P:0.0e+00 U:1.9e-02 T:1.4e-07 R:1.0e-07
+[par187d] Q9 step 3 ph [3] dTT [0] gm306654 P:0.0e+00 U:1.7e-02 T:1.8e-07 R:1.1e-07 | gz40394 P:0.0e+00 U:1.9e-02 T:1.7e-07 R:1.1e-07
+[par187d] Q9 step 8 ph [8] dTT [0] gm306654 P:0.0e+00 U:1.7e-02 T:3.6e-07 R:9.8e-08 | gz40394 P:0.0e+00 U:1.6e-02 T:2.9e-07 R:1.1e-07
+[par187d] Q9 step 9 ph [0] dTT [1] gm306654 P:0.0e+00 U:9.0e-02 T:7.8e-04 R:1.2e-03 | gz40394 P:0.0e+00 U:7.7e-02 T:1.4e-03 R:1.4e-03
+[par187d] Q9 step 10 ph [1] dTT [1] gm306654 P:0.0e+00 U:8.3e-02 T:7.6e-04 R:1.1e-07 | gz40394 P:0.0e+00 U:7.4e-02 T:1.4e-03 R:1.1e-07
+[par187d] Q9 step 18 ph [0] dTT [2] gm306654 P:0.0e+00 U:1.3e-01 T:1.0e-03 R:2.5e-04 | gz40394 P:0.0e+00 U:1.1e-01 T:2.6e-03 R:2.3e-03
+[par187d] Q9 step 27 ph [0] dTT [3] gm306654 P:0.0e+00 U:1.6e-01 T:9.8e-04 R:3.0e-04 | gz40394 P:0.0e+00 U:1.4e-01 T:5.8e-03 R:2.8e-04
+[par187d] Q9 step 36 ph [0] dTT [4] gm306654 P:0.0e+00 U:2.0e-01 T:1.3e-03 R:7.5e-04 | gz40394 P:0.0e+00 U:1.7e-01 T:6.6e-03 R:3.8e-04
+[par187d] Q9 step 45 ph [0] dTT [5] gm306654 P:0.0e+00 U:2.2e-01 T:2.2e-03 R:1.6e-04 | gz40394 P:0.0e+00 U:1.8e-01 T:7.6e-03 R:5.5e-05
+[par187d] Q9 step 54 ph [0] dTT [6] gm306654 P:0.0e+00 U:2.5e-01 T:2.9e-03 R:6.2e-04 | gz40394 P:0.0e+00 U:2.0e-01 T:9.0e-03 R:3.2e-03
+[par187d] Q9 step 63 ph [0] dTT [7] gm306654 P:0.0e+00 U:2.6e-01 T:1.3e-02 R:5.6e-04 | gz40394 P:0.0e+00 U:2.2e-01 T:1.3e-02 R:1.1e-03
+[par187d] Q9 step 64 ph [1] dTT [7] gm306654 P:0.0e+00 U:2.6e-01 T:1.3e-02 R:9.2e-08 | gz40394 P:0.0e+00 U:2.1e-01 T:1.3e-02 R:9.0e-08
+[par187d] Q9 gm306654 P: pre8 0.00e+00 med 0.00e+00 max 0.00e+00 L0max 0.00e+00 kl 0.00e+00 onset None@LNone pre_enc_max None frozen True
+[par187d] Q9 gm306654 U: pre8 2.11e-02 med 1.49e-01 max 2.62e-01 L0max 7.72e-05 kl 7.13e-04 onset 2@L22 pre_enc_max 0.22587831318378448 frozen False
+[par187d] Q9 gm306654 T: pre8 3.65e-07 med 1.00e-03 max 1.32e-02 L0max 7.72e-05 kl 1.50e-04 onset 9@L21 pre_enc_max 0.0027148397639393806 frozen False
+[par187d] Q9 gm306654 R: pre8 1.51e-07 med 9.98e-08 max 1.24e-03 L0max 2.61e-05 kl 2.16e-04 onset 9@L12 pre_enc_max 2.8106268246119726e-07 frozen True
+[par187d] Q9 gz40394 P: pre8 0.00e+00 med 0.00e+00 max 0.00e+00 L0max 0.00e+00 kl 0.00e+00 onset None@LNone pre_enc_max None frozen True
+[par187d] Q9 gz40394 U: pre8 1.93e-02 med 1.45e-01 max 2.20e-01 L0max 3.54e-03 kl 4.20e-04 onset 1@L19 pre_enc_max 0.1914682537317276 frozen False
+[par187d] Q9 gz40394 T: pre8 2.86e-07 med 5.84e-03 max 1.29e-02 L0max 3.54e-03 kl 1.19e-04 onset 9@L10 pre_enc_max 0.008954517543315887 frozen False
+[par187d] Q9 gz40394 R: pre8 1.12e-07 med 1.01e-07 max 3.20e-03 L0max 2.22e-05 kl 7.33e-05 onset 9@L8 pre_enc_max 3.619860535764019e-07 frozen True
+EXIT 0 1797881953

@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/sjobcmd187.sh rp_test 'TEST_DEV=cuda python code/test_replay187.py && python code/prof_replay187.py --dev cuda'

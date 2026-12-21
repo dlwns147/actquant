@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/gs14w187s2.sh 5 's2_01:HX s2_01:Q9 s2f_02:HX s2f_02:Q9 s2f_03:HX s2f_03:Q9'
