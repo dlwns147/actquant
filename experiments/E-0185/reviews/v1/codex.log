@@ -1,0 +1,385 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a297c5-3d51-74f3-b424-fb2a11b29ade
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first, then follow its instructions and use grep to limit reads of large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+ succeeded in 0ms:
+  24 2102 PROMPT.md
+PROMPT.md
+codex.log
+review.md
+step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md; wc -lc step.md review.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course,
+a conclusion). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold. For a conclusion: the strongest claim the records support.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+  23 2570 step.md
+   0    0 review.md
+  23 2570 total
+
+exec
+/bin/bash -lc 'cat step.md; cd ../../../..; wc -lc CHARTER.md process/goal_sources.md experiments/E-0185/{log.md,results.jsonl}' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+ exited 1 in 0ms:
+# E-0185 plan: head-level root cause of per-write state damage under HX1017+quad (consults 1221-1235-mechcost, 1221-1300-crossfield; review 1221-1545 D2)
+Engine: br184q (HX1017+quad, fixed dither decode), E-0184 branch machinery; idle gs15 GPUs first, Slurm RTXPro6000 for overflow.
+Histories: FRESH non-benchmark prompts (new batch, not batch-a), thinking + answer windows; decision points = exit (</think> / EOS) region and
+first answer tokens (format object). E-0184 data used only to reject, never to fit.
+
+Exp 0 (CPU + <0.5 GPU-h) runtime facts: distributions of a_t and b_t||k_t||^2 per head (is A_t = a_t(I-b k k^T) non-expanding?);
+per write: residual E_t = decode(Q(S_t)) - S_t; its read-visible part E_t q_{t+1} (first consumer, verify update/read order in engine) vs
+||E_t||; signed lag correlation of read-visible parts.
+Exp 1 (5-7 GPU-h) CAUSE: at each branch point, for heads of one layer group at a time (all 24 layers covered, not only 10-14), remove from the
+actual quad write residual, with EQUAL Frobenius energy: (V) the read-visible component (projection onto the subspace spanned by recent
+queries, estimated causally from queries up to t only - write-time feasible) / (O) an orthogonal component / (R) a random direction; arms for
+one write at the branch, and sustained over a 256-token window. Score: exit hazard and free-run no-stop at 4k tokens (thinking window),
+format retention (answer window); KL/JS of next-token distribution only as mechanism read.
+Prediction frozen before output (prereg): V-removal rescues more than O and R at equal energy, sustained > one write; if V == R the
+read-visible account is rejected.
+Exp 2 (3-4 GPU-h) all<subset: same fresh prompts and seeds, 2x2 {J=11,12,14} x {outside-J} exact/quant; at the first divergent token between
+J-exact and all-exact: (a) swap the token only, (b) re-inject the outside-J signed error into all-exact, (c) sign-flipped error control.
+Decides path-change vs signed-contribution vs multi-write interaction.
+Exp 3 (later, only if Exp 1 passes) SOLUTION: (i) allocation by per-byte reduction of read-visible error (computed on calibration text,
+benchmark-free) -> DP at 6,997,856 B; (ii) codec variant that spends the same bits preserving the causally estimated read subspace
+(task-based quantisation). Accuracy (MATH, Zebra, cap 16,384) is the verdict only, vs HX1017+quad and published controls.
+Stop rules: Exp 1 V not > R (CI) -> read-direction cause rejected, nonlinear branching becomes main line; no head-level property separates
+-> layer-group interactions. Budget 16 GPU-h.
+  187 19709 CHARTER.md
+  151 43222 process/goal_sources.md
+   10  1142 experiments/E-0185/log.md
+wc: experiments/E-0185/results.jsonl: No such file or directory
+  348 64073 total
+
+exec
+/bin/bash -lc "cd ../../../..; cat experiments/E-0185/log.md; grep -nE '"'^#|6,997|16,384|benchmark-free'"' CHARTER.md; grep -nE '12-21|E-018[45]' process/goal_sources.md | cut -c1-450; cd experiments/E-0184; wc -lc log.md results.jsonl; ls code; grep -nE '"'^#|11,12,14'"' log.md | tail -15" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+ succeeded in 0ms:
+# E-0185 (lab investigation)
+- Question: Root cause, head level: is the behavioural damage of a quad state write carried by the component of the write residual that future queries read (read-visible) rather than its size, for exit and answer format, under HX1017+quad; and what explains all-layer restore < restore of layers 11,12,14 (2x2 with first-divergence token/error swaps)?
+- Goal line: Build our own theory-grounded per-head state width cost model that beats published state methods at equal measured memory
+- Budget: 16 GPU-h
+- Opened: 2026-12-21 17:41
+
+## Notebook
+- 2026-12-21 17:41 ideas i1 started, blind, input only: decision=Claude Opus, design=Claude Fable, outside=Codex astra -> experiments/E-0185/ideas/i1/<angle>/answer.md; note what you take, set aside and why
+- 2026-12-21 17:42 Plan written (plan.md): Exp0 runtime facts, Exp1 equal-energy read-visible vs orthogonal vs random residual removal, Exp2 2x2 all<subset with first-divergence swaps, Exp3 solution only after Exp1. Review 1221-1545 D2 chosen; user steer: root cause, no heuristic layer lists.
+- 2026-12-21 17:43 review v1 started on plan.md (Codex astra low)
+1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+6:## 1. Goal
+7:### 1.1 Main goal
+31:### 1.2 Areas
+36:### 1.3 How work is chosen
+40:### 1.4 Rules the user set for the research
+41:- A score counts when it captures, per benchmark, the mechanism that moves that benchmark's score, not when it fits benchmark data; benchmark-free is not required; fresh judging items stay held out (G-7).
+47:## 2. Mode
+50:## 3. Scope / Non-goals
+52:- New search metrics (benchmark-free no longer required, §2a 2026-12-09: they must reflect each benchmark's own mechanism). Each must be derived from a theory of how quantization error reaches the decisions that benchmarks score.
+74:## 2a. Directions the user added
+77:## 2b. Weak for this project
+86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+90:  generation cap 16,384 tokens (D-086), scorer finalize87 (boxed answer, capped = 0); bins by own / fp output length <4K, 4-8K, 8-16K, cap.
+100:## 4. Baseline (S0 calibration target)
+115:## 5. Resources & Constraints
+138:## 6. What I already know (tacit knowledge)
+158:## 7. Success criteria for this charter
+159:A frozen procedure (benchmark-free not required since §2a 2026-12-09) (metric and/or search method), applied identically to every model and length, whose locked picks beat BOTH knapsack and grid. The test:
+167:## 8. Direction-level kill criteria
+170:## 9. Human checkpoints
+179:## Changes
+186:- 2026-12-09 · §2a, §3, §7: benchmark-free dropped; a score must reflect what drives each benchmark (user, verbatim); judging items stay held out.
+   63 24255 log.md
+   12  5424 results.jsonl
+   75 29679 total
+ana1_184.py
+ana_conf184.py
+ana_d1_184.py
+ana_d1nb184.py
+ana_dn184.py
+ana_loc184.py
+ana_q184.py
+br184.py
+br184b.py
+br184c.py
+br184q.py
+cmp184.py
+env184.sh
+env184q.sh
+mkconf184.py
+mkd1_184.py
+mkdon184.py
+mkemu184.py
+mkjobs184.py
+mkloc184.py
+mknb184.py
+mkq184.py
+mkqspec184.py
+mkspec184.py
+mkw03_184.py
+mkw184.py
+peek184.py
+put.sh
+queue184.sh
+run184.sh
+score_q184.py
+select184.py
+sjob184.sh
+slurm184.sbatch
+1:# E-0184 (lab investigation)
+7:## Notebook
+27:- 2026-12-21 09:15 Exp 2 step 0 localisation done (7 Slurm jobs, ~0.55 GPU-h): forced-KL rescue concentrates in middle GDN layers 10-14 (shares 0.16-0.20 each, together 0.89), ~0 in the 2-bit-starved layers 17-23 (Glate 0.03); harm ranks alike (Spearman 0.73); CHKall path check 40/40. Frozen rule nominates J={11,12,14} (cum 0.57); control C={19,20,22}. Prediction (a) distributed falsified, (b)-(d) held. results/exp2/finding_loc.md. Confirmation prereg frozen: results/exp2/prereg_conf.md sha e6f9527c0dec9db4cc91f833caf406e5c4021cec96aa6dad5c7cb208bd9216fa.
+28:- 2026-12-21 09:17 Emulator smoke 1 (br184c; h00 Q, h40 F; p1; W64; free +256): runs. Forced mean KL: Q R0 0.010, R5 0.008, EN 0.031, ED 0.389, EL 0.008; F H5 0.021, EN 0.038, ED 0.410, EL 0.006. (1) EN (per-step nearest re-encode, no PW queue) has 3.0x (Q) / 1.8x (F) the deployed KL: the deployed PureWrite also re-encodes O every step (state98f S2: Om = A(O) + oldest queue item, enc each step) but reads out O + the 8 latest fp8 rank-1 updates, so the emulator lacks the queue's exact recent updates; the prereg V KL clause [0.5, 2] would fail on Q. (2) ED (subtractive iid dither, same per-step error size) is 13x EN's KL and destroys the free rows (mean log p chosen -1.6 vs -0.25): fresh independent per-step error accumulates as a random walk through slowly decaying heads, while nearest re-encoding is nearly idempotent (sticky). Same failure family as E-0180 weylsd. ED is therefore NOT a size-matched decorrelation arm (prereg size-control clause). (3) EL lost-update mask rate 0.85-0.88 per step, KL at the R5 level: most elements keep their code each step, so restoring them restores almost everything; added control ER = random mask with the same per-row rate (rmask) to test specificity. Smoke 2 (with ER) submitted (1857867). Confirmation conf_00/01 (J={11,12,14}, C, all-layer, M5) submitted (1857863/4).
+31:- 2026-12-21 09:33 result: Exp 2 confirmation (paired free full-cap, p1, 40 histories, K=2): forced-KL-nominated J={11,12,14} CONFIRMED: rescue -37.5 pp [-54.2,-20.8] (Rall -50.0), harm +34.4 [+15.6,+53.1] (Hall +56.2); width-matched control {19,20,22} rescue 0.0 [-12.5,12.5], harm +9.4 [0,18.8]. 3/24 middle GDN layers carry 75% of rescue, 61% of harm; layers 10-14 carry 83%. Location is by layer, not by 2-bit head count. Benchmark histories only; non-benchmark confirmation pending. results/exp2/finding_conf.md
+36:- 2026-12-21 10:00 result: Non-benchmark confirmation (DB7, p0, 200 E-0182 batch-a prompts): J={11,12,14} carries 85% of the all-layer rescue (RJ 14.5 pp [10.0,19.5] vs Rall 17.0) and 92% of the harm (HJ 18.5 [13.5,24.0] vs Hall 20.0); struct prompts alike. Confirmed off-benchmark under DB7; D1 retests on HX1017+quad. results/exp2/finding_nb.md
+47:- 2026-12-21 10:30 learned amended after c2: J={11,12,14} passes both behavioural thresholds at p1 on the selected benchmark histories and beats a layer-count-matched control; on fresh prompts (DB7) it carries 85-92% of the all-layer effects.
+
+exec
+/bin/bash -lc "cd ../../../..; grep -inE 'per-head state|quad|root cause' CHARTER.md process/goal_sources.md |cut -c1-400 |tail -10; cd experiments; tail -4 E-0184/results.jsonl; grep -nE 'state|quad|einsum|decode|quant' E-0184/code/br184q.py | head -35; wc -lc E-0185/ideas/i1/*/answer.md; ls ../ |grep -E 'consult|review'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+ exited 1 in 0ms:
+process/goal_sources.md:73:- G-38 2026-12-16 [all, KST 11:2x]: "하 좀 분리해서 볼거는 분리해서 보고 합쳐서봐야할때 합쳐서 보라고 계속 이런게 생기는데 원인이뭐임 대체" -> root cause recorded in process/memory.md (bundled comparisons read as single-factor); rule: differs/same line on every comparison, bundles not attributed, factorial designs include single-factor cells.
+process/goal_sources.md:144:- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with the causes; the next replan must put the model itself first (a width cost derived under subtractive dither, tested agai
+{"t": "2026-12-21 11:49", "run": "", "result": "Byte-neutral W+ funded only from layers 0-3 (Wq03, 6,997,856 B): capped HX1017 histories p1 rescue +16.7 pp [0.0,33.3] (W+ +33.3, Weq 0.0), batch-a p0 +7.5 [2.5,12.5] (W+ +12.0, Weq +6.0); finished harm +3.1 [0,9.4]. Frozen rule: not net positive on both (capped CI touches 0); keeps ~50-63% of W+. results/d1/finding_wq03.md"}
+{"t": "2026-12-21 12:08", "run": "", "result": "Correction after the quad dither-decode bug (stopq arms re-run, R0 rows bitwise reproduced): D1 capped Rall rescue +25.0 pp [8.3,41.7] (was 39.6), RJ +27.1 [12.5,41.7] (was 31.2); decisions unchanged (DONOR; RJ replicated); W+ +33.3 exceeds Rall. Donor: Past(Weq) -8.3 [-22.9,4.2], Future +41.7 [20.8,64.6] -> FUTURE unchanged."}
+{"t": "2026-12-21 12:21", "run": "", "result": "Mode-0 parity gate under quad passed (16/16 bitwise vs plain fp32-state engine, 1,023 steps). D1-nb re-run with the fixed decode (R0 200/200 bitwise): Rall +6.0 pp [1.5,11.0], RJ +11.5 [7.0,16.5]; Rall-RJ nostop +5.5 [1.0,10.5]: the Rall<RJ anomaly is real, not a path or decode artefact; cause open."}
+{"t": "2026-12-21 12:32", "run": "", "result": "Exp 3 (B2T quad, 32 Zebra format-loss items, fixed stopq decode): retention R0 20.8/27.1% at pA/pB; stopping quantisation of all layers at the first answer token (pB) restores 100% (+72.9 pp [62.5,82.3]); RB2 (B2T's all-2-bit layers 8,11,14,17,20-23) +67.7 [57.3,77.1]; RL (20-23) +56.2; RJ +42.7; HX widths over the whole run +69.8. B2T rows finish but do not parse: format damage is made by ongoing answer-phase writes, mainly in the starved layers. results/exp3/finding.md"}
+1:"""E-0184 br184q = br184b under the quad codec (E-0180 env170_quad.sh, E170_DM = 1), for Exp 3 (B2T / HX1017 plans of E-0183).
+4: (2) ls126.step_ls passes d170.kw(j, d) to the S-plan (msel = 1) launch and calls d170.after(j), so mode-1 rows are encoded with the quad phase of
+6:Limits: F rows (no piece quantisation) break d170's prefill encode-count assertion -> Q rows only; reencode (fit_codes on the f32 slab) would use the
+8:Parity check (required before use): E126_LS=0 (plain quad engine) vs LS on with every row in mode 1 must be bitwise equal at the same MF.
+30:# (3) stopq / eff_from / f32_from read the stored state in torch (br184b.eff_state -> engine98y._dec_torch), which decodes width-2 codes as plain
+31:#     nearest levels; under quad the stored codes are SUBTRACTIVELY dithered, so the true reconstruction subtracts the dither of the row's phase
+32:#     (stored codes were written with phase TT - 1; d170._dec_codes is the oracle decode). Without this, every stopped 2-bit head starts from a
+33:#     state carrying a one-shot dither-sized error (bug found 2026-12-21 by the mode-0 / Rall < RJ investigation). E184_QDEC=0 restores the old decode.
+35:_eff0 = B.eff_state
+38:def eff_state_q(ss, d, j, rows):
+49:B.eff_state = eff_state_q
+51:def _no_reencode(*a, **k): raise RuntimeError('br184q: reencode under quad would use the wrong dither phase (not supported)')
+0 0 E-0185/ideas/i1/outside/answer.md
+
+exec
+/bin/bash -lc "cd ../../../..; grep -E '"'^- G-(80 |11[0-9] )'"' process/goal_sources.md; grep -nE 'state|head' CHARTER.md |head -5; find . -iname '*1221-1545*' -o -iname '*1221-1235*' -o -iname '*1221-1300*'; ls -R experiments/E-0185/ideas |head -35" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+ succeeded in 2448ms:
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+- G-110 · 12-20 16:3x · "실험 병목이 뭐냐고 내말은" / "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" -> verdict runs are too heavy for PoC; size first tests to PoC. Check on existing rows (E-0157/E-0159, 116 MATH arm pairs, scratch capcut.py): cap 8K keeps 59% of tokens but sign agreement with 16K only 0.87 (corr 0.91), 4K 0.70; fp32 MATH 40% at 8K vs 66% at 16K: shortening the cap is not a valid PoC; cut arms/seeds/items instead. [for: G-80; how to work]
+- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+8:(G-31, 2026-12-11) Weights are fixed first at the best available quantizer (our AWQ W4, awqclipstd on Qwen3.5; the AWQ table on dense), as a deployment does; given those weights, find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length: (a) dynamic KV allocation / quantization (per layer, per head, per token or over generation time) and (b) joint KV + recurrent-state optimization on hybrid linear-attention + full-attention models. Success = better long-generation benchmark results than the strongest published KV / state methods at equal measured runtime memory (§7). W / KV joint allocation is no longer the target (earlier verdicts E-0085..E-0094 stay as record).
+10:- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+11:  equal measured runtime memory over the best static KV x state cell and the strongest published KV / state methods (KIVI g128, GGA+PW,
+14:  (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
+18:  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+grep: write error: Broken pipe
+./process/consults/1221-1235-mechcost
+./process/consults/1221-1300-crossfield
+./process/review/1221-1545
+experiments/E-0185/ideas:
+i1
+
+experiments/E-0185/ideas/i1:
+decision
+design
+outside
+
+experiments/E-0185/ideas/i1/decision:
+CHARTER.md
+PROMPT.md
+answer.json.stream
+call.log
+gap.md
+question.md
+root.txt
+tried.md
+user_words.md
+
+experiments/E-0185/ideas/i1/design:
+CHARTER.md
+PROMPT.md
+answer.json.stream
+call.log
+gap.md
+question.md
+root.txt
+tried.md
+user_words.md
+
+experiments/E-0185/ideas/i1/outside:
+CHARTER.md
+PROMPT.md
+answer.jsonl
+answer.md
+
+exec
+/bin/bash -lc "cd ../../../..; ls process/review/1221-1545; grep -iE 'quer|visible|readout' process/consults/1221-*/compare.md |grep -E '1235|1300'|cut -c1-400|head -6; grep -nE 'queue|eff_state|stopq' experiments/E-0184/code/br184b.py |head -12; grep -inE 'query|read|projection' experiments/E-0185/ideas/i1/design/tried.md|cut -c1-300|tail -5" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+ succeeded in 0ms:
+authors.json
+claude
+codex
+findings.md
+pid
+run.log
+process/consults/1221-1300-crossfield/compare.md:relative to READ (query) matters more than error size; codec change (task-based / readout-preserving quantisation) is a real alternative to bits.
+process/consults/1221-1300-crossfield/compare.md:Open: whether read-direction protection is implementable at write time (next query unknown at write); both say widths must come from write
+2:(f32_from / eff_from / q_from / stopq / reencode); without "@" all layers (= br184). Initial row mode is set on every layer.
+11:  f32_from:SRC  target f32 slab := SRC f32 slab, PW queue zeroed, mode 0      (state-only swap to fp32, sustained)
+12:  q_from:SRC    target codes/aux/queue := SRC's, mode 1                       (state-only swap to the DB7 state, quantised thereafter)
+13:  eff_from:SRC  target f32 slab := effective DB7 state of SRC (O + sum_j p_j v_j^T), queue zeroed, mode 0
+14:  stopq         target f32 slab := its own effective DB7 state, queue zeroed, mode 0 (stop quantising from t_b, keep past error)
+15:  reencode      ls126.reencode(target): f32 slab -> DB7 codes, queue emptied, mode 1 (one-shot quantisation)
+52:def eff_state(ss, d, j, rows):
+53:    """effective DB7 state O + sum_j p_j v_j^T of rows (decoded in torch from codes / aux / queue): [n, H, K, V] fp32."""
+87:                elif k == 'eff_from': srcs[(k, rs)] = {j: eff_state(ss, d, j, [rs])[0] for j, d in stA.items()}
+103:            elif k == 'stopq':
+105:                    d['f32'][r].copy_(eff_state(ss, d, j, [r])[0])
+20:- G-0161: Coherence-ratio replay at copy steps versus prose, killed if the ratio is at most 1.3 in every layer. | failed: With identical sibling attention and identical output-projection slices the ratio equals the group size for any attention row, so sharp versus diffuse attention supplies no th
+21:- G-0178: ksm1: KV precision cost from signed task margins under exact attention reweighting | failed: proof review_1 known: Theorems 1-4 valid, but decision content restates E-0108 saturation and the pOCl gates; mixed-plan spread and signed-vs-rival gain only [-100,100] pp; rival predicts identi
+24:- irl1: Recall-information cost of a plan with full covariances; saturating and concave under independent additive error; but for a fixed clean-optimal linear-Gaussian decoder the cost is exactly the linearized forward-weighted readout MSE at every error size (Woodbury, review_1), and every order
+26:- vsp1: state precision cost as the change in P(correct by the cap): exact performance-difference identity; best additive head price over random equal-byte plans and its unbiased estimator; conditional ordering rule vs Eq. 8 | valid; predictive not ready; design unsupported (price ...; design: no
+36:- E-0019: abandoned | pre-run check: The audited E-0019 run already found higher projected error for the knapsack than for s0le at both target budgets, resolving the registered test against its hypothesis.
+
+exec
+/bin/bash -lc "cd ../../../..; grep -iE 'D2|read|head' process/review/1221-1545/findings.md |cut -c1-480|head -7; grep -E '"'^[''^#]'"' process/consults/1221-1235-mechcost/compare.md|head -7; wc -c experiments/E-0185/ideas/i1/*/answer.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+ succeeded in 0ms:
+Choose in ONE decisions.jsonl row on the wake that shows it: {"review": "process/review/1221-1545", "chosen": "D1 | D2 | both | your own course", "why": "...", "test": "the next decisive test", "blockers": {"B1": "how it is resolved"}}: every B id resolved. Then tell the user each direction and what you do.
+- decide: if order and additivity both pass then extend the table to per-head x width, DP at 6,997,856 B, freeze the forecast and score vs HX1017+quad; if order passes but additivity fails then allocate by layer blocks with interaction terms instead of a per-head DP; if the order fails then forced local measures cannot see the failure and the first-divergence token/error swap experiments become the main line; separately, if Wq03 accuracy is below HX1017 then add a finished-an
+## D2 (direction)
+- next: Test a benchmark-free, phase-specific width cost derived from the future readout of actual quad write errors. Run the missing fresh B2T retention reproduction in parallel, then freeze equal-byte donor and recipient forecasts.
+- why: The project has established causal sensitivity to subsequent writes but lacks a head property that predicts affordable improvements across termination and answer retention. Existing-plan rankings have repeatedly failed under optimization.
+- test: On fresh non-benchmark traces compare equal-energy removal of future-read-visible, weakly visible and random write residual components within matched heads, for one write and a sustained window. Freeze the resulting two-phase model against reasoning-only and conventional-cost disagreement exchanges at 6,997,856 bytes. Require prospective donor, recipient and retention predictions before generated benchmark evaluation.; cost: Estimated 3-6 GPU-hours for the initial tes
+- decide: If directional removal and held-out exchanges both succeed, test the retention-constrained allocation against HX1017+quad. If removal fails, reject read-direction sensitivity. If fixed-history predictions fail in free generation, test nonlinear branching. If accurate phase costs conflict under static allocation, test a single equal-budget delimiter switch. If the fresh format deficit is absent, repair the retention probe first.
+Agreed:
+- Layers 10-14 / 20-23 are observations; E-0184 is used only to reject a candidate, never to fit it (also user steer 12-21).
+- First candidate = propagated per-write codec error weighted by output sensitivity (PI "A" ~ Codex C_A: Fisher/KL of summed propagated writes, VJP shared over heads).
+- Donor and late-layer format effects must be predicted together; termination and answer windows checked separately.
+- All-layer < subset anomaly needs a 2x2 (base / J exact / outside-J exact / all exact) on the same prompts+seeds, with first-divergence step.
+Codex adds: B = short replay with real per-write codec, CVaR90 of JS (catches nonlinear gate/scale feedback); abandon additive per-head cost if
+combined interventions flip rankings vs single ones -> group-level interaction instead.
+0 experiments/E-0185/ideas/i1/outside/answer.md
+
+exec
+/bin/bash -lc "cd ../../../..; grep -A3 '"'^## B'"' process/review/1221-1545/findings.md; grep '"'^- G-'"' process/goal_sources.md |tail -2|cut -c1-400" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/reviews/v1
+ succeeded in 0ms:
+- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+
+codex
+**Keep D2, but separate the causal mechanism from the feasibility of predicting it at write time.** The proposed experiment conflates these questions. A negative result could discard the right mechanism because recent queries are a poor predictor of future reads.
+
+### What the evidence establishes
+
+- The corrected HX1017+quad experiment shows that stopping future quantization rescues termination, and restoring J alone outperforms restoring everything by 5.5 pp [1.0, 10.5] on non-benchmark prompts. This establishes a real interaction to investigate, but does not identify its mechanism.
+- The strongest format result comes from **B2T**, where stopping quantization at the answer boundary restored retention from 27.1% to 100%. HX1017 may have too little format damage to distinguish the proposed interventions.
+- The byte-neutral Wq03 exchange retained only approximately 50–63% of the wider recipient's benefit. Predicting donor damage is therefore essential to the cost-model question.
+
+These are recorded in `experiments/E-0184/results.jsonl`. They support the direction in `process/review/1221-1545/findings.md`, including its fresh B2T reproduction and prospective exchange tests, both missing from this plan.
+
+### Change the experiment
+
+**1. Make Exp 0 discriminate between mechanisms.** On fresh, fixed histories, measure the actual quad write residual and its propagated contribution to subsequent reads. Compare three predictors within matched heads and widths:
+
+- Residual energy alone.
+- Future-query-weighted propagated residual energy, using observed future queries as a diagnostic oracle.
+- The same quantity estimated using only information available at write time.
+
+Include the output-sensitivity-weighted version proposed in `process/consults/1221-1235-mechcost/compare.md`. A large state read can have negligible downstream effect. Measure whether the causal estimate captures the oracle's ordering before spending GPU-hours intervening on it.
+
+Verify the residual location against the PureWrite queue. `experiments/E-0184/code/br184b.py` distinguishes the encoded old state from the effective state including queued updates, and `br184q.py` explicitly disables re-encoding because of dither-phase correctness. Require a zero-intervention replay to reproduce the deployed path bitwise.
+
+**2. Add an oracle arm to Exp 1.** Compare removal along actual future-read-sensitive directions, causal recent-query directions, weakly visible directions and random directions. Match removed energy and remaining residual energy within each write. Fix the subspace rank and report attainable removal energy, since a full-rank recent-query span leaves no orthogonal control.
+
+Use the oracle on common forced continuations for diagnosis. Use causal interventions for free generation. A positive oracle result with a negative causal result calls for better prediction of future reads. A negative oracle result with adequate intervention strength favors testing downstream sensitivity or nonlinear branching. An inconclusive interval alone cannot reject the mechanism.
+
+In parallel, reproduce the fresh B2T format deficit and measure HX1017's available retention headroom. Treat 4K no-stop as a local diagnostic only. `process/goal_sources.md` G-110 records only 0.70 sign agreement between 4K and 16K MATH comparisons.
+
+**3. Test width prediction before committing to DP or a new codec.** Freeze a small set of equal-byte donor/recipient exchanges where the proposed model disagrees with conventional costs. Measure each side separately and together, including answer retention. Directional rescue establishes sensitivity, while these exchanges determine whether that sensitivity predicts the marginal benefit of changing width. This is the shortest route to G-80 and G-107.
+
+Keep Exp 2's factorial, but defer expensive divergence swaps until the factorial or prospective exchanges show interaction. Replay both alternative tokens from the same pre-divergence state under both precision conditions. Signed error reinjection alone cannot distinguish token-mediated effects from subsequent state feedback.
+
+The ideas round was still incomplete when inspected, so its individual proposals and disposition could not yet be assessed.
+
+```
+next: change the step: separate oracle future-read sensitivity from causal prediction, reproduce fresh B2T retention, and require prospective equal-byte exchange predictions before DP.
+why: experiments/E-0184/results.jsonl establishes ongoing-write damage, donor costs and the corrected all-versus-subset anomaly. process/review/1221-1545/findings.md D2 requires retention reproduction and prospective exchanges. Neither record establishes recent-query predictability.
+test: Use Exp 0's <0.5 GPU-h allowance for fixed-history oracle versus causal versus energy comparisons and replay parity. If the oracle separates but the causal estimate fails, improve the predictor. If both separate, proceed to matched interventions and held-out exchanges. If the oracle fails despite adequate signal, prioritize downstream sensitivity and branching. Reproduce B2T retention before interpreting answer-phase nulls.
+blocker: step.md Exp 1 and its stop rule use failure of a recent-query proxy to reject future-read sensitivity. That inference is unidentified. experiments/E-0184/code/br184q.py also explicitly disables re-encoding, so demonstrate phase-correct residual intervention and null replay parity before the main run.
+```
+tokens used
+13,034
+**Keep D2, but separate the causal mechanism from the feasibility of predicting it at write time.** The proposed experiment conflates these questions. A negative result could discard the right mechanism because recent queries are a poor predictor of future reads.
+
+### What the evidence establishes
+
+- The corrected HX1017+quad experiment shows that stopping future quantization rescues termination, and restoring J alone outperforms restoring everything by 5.5 pp [1.0, 10.5] on non-benchmark prompts. This establishes a real interaction to investigate, but does not identify its mechanism.
+- The strongest format result comes from **B2T**, where stopping quantization at the answer boundary restored retention from 27.1% to 100%. HX1017 may have too little format damage to distinguish the proposed interventions.
+- The byte-neutral Wq03 exchange retained only approximately 50–63% of the wider recipient's benefit. Predicting donor damage is therefore essential to the cost-model question.
+
+These are recorded in `experiments/E-0184/results.jsonl`. They support the direction in `process/review/1221-1545/findings.md`, including its fresh B2T reproduction and prospective exchange tests, both missing from this plan.
+
+### Change the experiment
+
+**1. Make Exp 0 discriminate between mechanisms.** On fresh, fixed histories, measure the actual quad write residual and its propagated contribution to subsequent reads. Compare three predictors within matched heads and widths:
+
+- Residual energy alone.
+- Future-query-weighted propagated residual energy, using observed future queries as a diagnostic oracle.
+- The same quantity estimated using only information available at write time.
+
+Include the output-sensitivity-weighted version proposed in `process/consults/1221-1235-mechcost/compare.md`. A large state read can have negligible downstream effect. Measure whether the causal estimate captures the oracle's ordering before spending GPU-hours intervening on it.
+
+Verify the residual location against the PureWrite queue. `experiments/E-0184/code/br184b.py` distinguishes the encoded old state from the effective state including queued updates, and `br184q.py` explicitly disables re-encoding because of dither-phase correctness. Require a zero-intervention replay to reproduce the deployed path bitwise.
+
+**2. Add an oracle arm to Exp 1.** Compare removal along actual future-read-sensitive directions, causal recent-query directions, weakly visible directions and random directions. Match removed energy and remaining residual energy within each write. Fix the subspace rank and report attainable removal energy, since a full-rank recent-query span leaves no orthogonal control.
+
+Use the oracle on common forced continuations for diagnosis. Use causal interventions for free generation. A positive oracle result with a negative causal result calls for better prediction of future reads. A negative oracle result with adequate intervention strength favors testing downstream sensitivity or nonlinear branching. An inconclusive interval alone cannot reject the mechanism.
+
+In parallel, reproduce the fresh B2T format deficit and measure HX1017's available retention headroom. Treat 4K no-stop as a local diagnostic only. `process/goal_sources.md` G-110 records only 0.70 sign agreement between 4K and 16K MATH comparisons.
+
+**3. Test width prediction before committing to DP or a new codec.** Freeze a small set of equal-byte donor/recipient exchanges where the proposed model disagrees with conventional costs. Measure each side separately and together, including answer retention. Directional rescue establishes sensitivity, while these exchanges determine whether that sensitivity predicts the marginal benefit of changing width. This is the shortest route to G-80 and G-107.
+
+Keep Exp 2's factorial, but defer expensive divergence swaps until the factorial or prospective exchanges show interaction. Replay both alternative tokens from the same pre-divergence state under both precision conditions. Signed error reinjection alone cannot distinguish token-mediated effects from subsequent state feedback.
+
+The ideas round was still incomplete when inspected, so its individual proposals and disposition could not yet be assessed.
+
+```
+next: change the step: separate oracle future-read sensitivity from causal prediction, reproduce fresh B2T retention, and require prospective equal-byte exchange predictions before DP.
+why: experiments/E-0184/results.jsonl establishes ongoing-write damage, donor costs and the corrected all-versus-subset anomaly. process/review/1221-1545/findings.md D2 requires retention reproduction and prospective exchanges. Neither record establishes recent-query predictability.
+test: Use Exp 0's <0.5 GPU-h allowance for fixed-history oracle versus causal versus energy comparisons and replay parity. If the oracle separates but the causal estimate fails, improve the predictor. If both separate, proceed to matched interventions and held-out exchanges. If the oracle fails despite adequate signal, prioritize downstream sensitivity and branching. Reproduce B2T retention before interpreting answer-phase nulls.
+blocker: step.md Exp 1 and its stop rule use failure of a recent-query proxy to reject future-read sensitivity. That inference is unidentified. experiments/E-0184/code/br184q.py also explicitly disables re-encoding, so demonstrate phase-correct residual intervention and null replay parity before the main run.
+```
