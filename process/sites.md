@@ -9,7 +9,7 @@ facts here; research state stays in the other files. -->
 - Claude binary: auto
 - Compute (D-064): dedicated first = gs15 via ssh (8x RTX PRO 6000 Blackwell; only GPUs free at launch; default ssh
   server); shared = Slurm (jobs aqrl_*, pools in site notes; no sacct; 64 GPU-h per experiment, no total), used at
-  the same time; gs14 (8x L40S, sm89) kernel tests; E-0185 runs allowed by the user 12-21 20:3x (own container aqrl_e185, never touch others); never other servers
+  the same time; gs14 (8x L40S, sm89) kernel tests; USER 12-21 21:3x: gs14 FIRST for runs (driver upgrade by user), gs15 NOT to be used for now, Slurm as much as needed (own container aqrl_e185, never touch others); never other servers
 - Shared queue: Slurm, per-user limits not readable (sacctmgr denied): keep up to 4 aqrl_ jobs queued or running per
   pool, filled with gated work: 80 GB+ `-p A100-80GB,H200 -q add_hpgpu`; `-p H200-ZT,H200-PCIe-ZT,B200-ZT -q zt`;
   `-p RTXPro6000 -q normal` (tf5 image via experiments/E-0098/code/slurm98.sbatch: bitwise equal to gs15); 48 GB pool only
