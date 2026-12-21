@@ -66,3 +66,15 @@
 {"run_id": "E-0188-r10", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882033, "from": "log", "start": 1797880567, "gpu_h": 0.4072}
 {"run_id": "E-0188-gs14-evS_d2018", "event": "done", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 734, "at": "2026-12-22T04:40:36+09:00"}
 {"run_id": "E-0188-gs14-evS_d2023", "event": "started", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:40:36+09:00"}
+{"run_id": "E-0188-gs14-evS_d2008", "event": "done", "where": "gs14 gpu 4", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 714, "at": "2026-12-22T04:52:11+09:00"}
+{"run_id": "E-0188-r7", "event": "where", "where": "local"}
+{"run_id": "E-0188-gs14-evT_c003", "event": "done", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 726, "at": "2026-12-22T04:52:12+09:00"}
+{"run_id": "E-0188-r5", "event": "where", "where": "local"}
+{"run_id": "E-0188-r7", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882731, "from": "log", "start": 1797880567, "gpu_h": 0.6011}
+{"run_id": "E-0188-r5", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882732, "from": "log", "start": 1797880566, "gpu_h": 0.6017}
+{"run_id": "E-0188-gs14-evS_d2023", "event": "done", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 713, "at": "2026-12-22T04:52:29+09:00"}
+{"run_id": "E-0188-r8", "event": "where", "where": "local"}
+{"run_id": "E-0188-r8", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882749, "from": "log", "start": 1797880567, "gpu_h": 0.6061}
+{"run_id": "E-0188-gs14-evT_c006", "event": "done", "where": "gs14 gpu 3", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 728, "at": "2026-12-22T04:52:33+09:00"}
+{"run_id": "E-0188-r6", "event": "where", "where": "local"}
+{"run_id": "E-0188-r6", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882753, "from": "log", "start": 1797880567, "gpu_h": 0.6072}

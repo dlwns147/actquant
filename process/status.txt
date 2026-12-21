@@ -1,4 +1,4 @@
-[01:56 매시 점검] 조사 10개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184, E-0185, E-0186, E-0187 실행 3, E-0188
-최근 (01:55): E-0187 2026-12-22 01:55 Kit rule change (coordinator 01:55): executor stops launching/waiting. In flight: r5 (hx_06, gs14 GPU5), r7 (fd_01, GPU1), r8 (fd_02, GPU2). Remaining: fd_03 after hx_06, then
-GPU: shared:A100-80GB,H200 사용 0 빔 4, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 사용 0 빔 4, shared:RTXPro6000 사용 0 빔 4
-할 일: 없음 (process/check_news.txt)
+[04:48 매시 점검] 조사 10개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184, E-0185, E-0186, E-0187 실행 16, E-0188 실행 4
+최근 (04:44): E-0187 2026-12-22 04:44 result r21: r12 rerun ALL PASS on L40S: fp32 flip-invariant 960/960 (93 flip events / 2872), fp64 1.0000 within 1e-4, 0 flips, max rel 1.2e-15; identity codec 3.2e-14. Profile:
+GPU: gs15 빔 4, shared:A100-80GB,H200 사용 0 빔 4, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 사용 0 빔 4
+할 일: 답할 리뷰 1 (process/check_news.txt)

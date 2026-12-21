@@ -1,66 +1,30 @@
-2026-12-22 01:56 hourly check
-ENDED 12-22 02:43 E-0187-r9 done rc=0: read its result and take the next step
-ENDED 12-22 02:34 E-0187-r8 done rc=0: read its result and take the next step
-ENDED 12-22 02:32 E-0187-r7 done rc=0: read its result and take the next step
-ENDED 12-22 02:18 E-0187-r5 done rc=0: read its result and take the next step
-KIT RULES: the kit changed 2 line(s) of CLAUDE.md; they hold from now on: read process/kit_rules.told.md
-ENDED 12-21 23:00 E-0186-r6 done rc=0: read its result and take the next step
-ENDED 12-21 23:10 E-0186-r7 done rc=0: read its result and take the next step
-ENDED 12-21 23:10 E-0186-r8 done rc=0: read its result and take the next step
-ENDED 12-21 23:12 E-0185-r49 failed rc=143: read its result and take the next step
-ENDED 12-21 23:12 E-0185-r50 failed rc=143: read its result and take the next step
-ENDED 12-21 23:16 E-0186-r9 done rc=0: read its result and take the next step
-ENDED 12-21 23:17 E-0186-r10 done rc=0: read its result and take the next step
-ENDED 12-21 23:18 E-0185-r52 done rc=0: read its result and take the next step
-ENDED 12-21 23:20 E-0185-r51 done rc=0: read its result and take the next step
-ENDED 12-21 23:22 E-0186-r11 done rc=0: read its result and take the next step
-ENDED 12-21 23:24 E-0186-r12 done rc=0: read its result and take the next step
-ENDED 12-21 23:24 E-0186-r13 done rc=0: read its result and take the next step
-ENDED 12-21 23:30 E-0186-r14 done rc=0: read its result and take the next step
-ENDED 12-21 23:30 E-0186-r15 failed rc=143: read its result and take the next step
-ENDED 12-21 23:33 E-0186-r16 done rc=0: read its result and take the next step
-ENDED 12-21 23:35 E-0186-r17 done rc=0: read its result and take the next step
-ENDED 12-21 23:36 E-0186-r18 failed rc=3: read its result and take the next step
-ENDED 12-21 23:40 E-0186-r20 done rc=0: read its result and take the next step
-ENDED 12-21 23:44 E-0185-r53 done rc=0: read its result and take the next step
-ENDED 12-21 23:44 E-0186-r19 done rc=0: read its result and take the next step
-ENDED 12-21 23:44 E-0186-r21 done rc=0: read its result and take the next step
-ENDED 12-21 23:45 E-0187-r1 failed rc=1: read its result and take the next step
-ENDED 12-21 23:48 E-0186-r22 done rc=0: read its result and take the next step
-ENDED 12-21 23:51 E-0186-r23 done rc=0: read its result and take the next step
-ENDED 12-21 23:57 E-0186-r24 failed rc=3: read its result and take the next step
-ENDED 12-22 00:02 E-0187-r2 done rc=0: read its result and take the next step
-ENDED 12-22 00:07 E-0185-r54 done rc=0: read its result and take the next step
-ENDED 12-22 00:13 E-0186-r25 done rc=0: read its result and take the next step
-ENDED 12-22 00:15 E-0187-r4 done rc=0: read its result and take the next step
-ENDED 12-22 00:19 E-0186-r26 done rc=0: read its result and take the next step
-ENDED 12-22 00:19 E-0186-r27 done rc=0: read its result and take the next step
-ENDED 12-22 00:22 E-0186-r28 done rc=0: read its result and take the next step
-ENDED 12-22 00:22 E-0186-r29 done rc=0: read its result and take the next step
-ENDED 12-22 00:27 E-0186-r30 done rc=0: read its result and take the next step
-ENDED 12-22 00:27 E-0186-r31 done rc=0: read its result and take the next step
-ENDED 12-22 00:29 E-0187-r3 done rc=0: read its result and take the next step
-ENDED 12-22 00:30 E-0186-r32 done rc=0: read its result and take the next step
-ENDED 12-22 00:30 E-0186-r33 done rc=0: read its result and take the next step
-ENDED 12-22 00:36 E-0186-r34 done rc=0: read its result and take the next step
-ENDED 12-22 00:36 E-0186-r35 done rc=0: read its result and take the next step
-ENDED 12-22 00:36 E-0186-r36 done rc=0: read its result and take the next step
-ENDED 12-22 00:36 E-0186-r37 done rc=0: read its result and take the next step
-ENDED 12-22 00:46 E-0186-r38 done rc=0: read its result and take the next step
-ENDED 12-22 00:55 E-0186-r39 done rc=0: read its result and take the next step
-ENDED 12-22 00:55 E-0186-r40 done rc=0: read its result and take the next step
-ENDED 12-22 00:55 E-0186-r41 done rc=0: read its result and take the next step
-ENDED 12-22 00:55 E-0186-r42 done rc=0: read its result and take the next step
-ENDED 12-22 01:40 E-0186-r43 done rc=0: read its result and take the next step
-ENDED 12-22 01:40 E-0186-r44 done rc=0: read its result and take the next step
-ENDED 12-22 01:40 E-0186-r45 done rc=0: read its result and take the next step
-ENDED 12-22 01:40 E-0186-r46 done rc=0: read its result and take the next step
+2026-12-22 04:48 hourly check
+ENDED 12-22 04:54 E-0187-r29 done rc=0: read its result and take the next step
+ENDED 12-22 04:54 E-0187-r27 done rc=0: read its result and take the next step
+ENDED 12-22 04:54 E-0187-r25 done rc=0: read its result and take the next step
+ENDED 12-22 04:52 E-0188-r6 done rc=0: read its result and take the next step
+ENDED 12-22 04:52 E-0188-r8 done rc=0: read its result and take the next step
+ENDED 12-22 04:52 E-0188-r5 done rc=0: read its result and take the next step
+ENDED 12-22 04:52 E-0188-r7 done rc=0: read its result and take the next step
+REVIEW NOW 1222-0345: a reviewer finds the running step may be invalid: check it in the files at once (process/review/1222-0345/findings.md)
 ENDED 12-22 01:49 E-0187-r6 done rc=0: read its result and take the next step
-ENDED 12-22 01:46 review E-0188 v1: read reviews/v1/review.md whole, then `lab.py answer E-0188 v1 "..."`
-ENDED 12-22 01:43 ideas E-0188 i1 (3 answers): read ideas/i1/*/answer.md, then write the plan
-ENDED 12-21 23:42 review E-0187 v2: read reviews/v2/review.md whole, then `lab.py answer E-0187 v2 "..."`
-ENDED 12-21 23:29 ideas E-0187 i1 (3 answers): read ideas/i1/*/answer.md, then write the plan
-ENDED 12-21 23:26 review E-0187 v1: read reviews/v1/review.md whole, then `lab.py answer E-0187 v1 "..."`
-INBOX fixed, to close after adopting: 261207-2232-actquant-9799 261215-0341-actquant-a947 261215-2108-actquant-32e8 261217-1824-actquant-8187 261217-2025-actquant-ec2b 261217-2229-actquant-8a73 261217-2324-actquant-de5a 261218-0407-actquant-2551 261219-0046-actquant-0b3e 261219-0304-actquant-ed69 261219-0346-actquant-9122 261219-1346-actquant-f078 261219-2323-actquant-752b 261220-0638-actquant-2527 261220-0936-actquant-6053 261220-1341-actquant-cbd8 261220-1342-actquant-5f96 261220-1419-actquant-5819 261220-1632-actquant-0118 261221-0043-actquant-b6e5 261221-0708-actquant-159c (python3 scripts/issue.py done <id> --note ...)
+ENDED 12-22 02:18 E-0187-r5 done rc=0: read its result and take the next step
+ENDED 12-22 02:32 E-0187-r7 done rc=0: read its result and take the next step
+ENDED 12-22 02:34 E-0187-r8 done rc=0: read its result and take the next step
+ENDED 12-22 02:43 E-0187-r9 done rc=0: read its result and take the next step
+ENDED 12-22 03:42 E-0188-r3 done rc=0: read its result and take the next step
+ENDED 12-22 03:48 E-0188-r1 done rc=0: read its result and take the next step
+ENDED 12-22 03:48 E-0188-r2 done rc=0: read its result and take the next step
+ENDED 12-22 04:07 E-0187-r10 failed rc=1: read its result and take the next step
+ENDED 12-22 04:15 E-0188-r4 done rc=0: read its result and take the next step
+ENDED 12-22 04:22 E-0187-r12 failed rc=1: read its result and take the next step
+ENDED 12-22 04:39 E-0187-r11 done rc=0: read its result and take the next step
+ENDED 12-22 04:40 E-0188-r10 done rc=0: read its result and take the next step
+ENDED 12-22 04:40 E-0188-r9 done rc=0: read its result and take the next step
+ENDED 12-22 04:43 E-0187-r21 done rc=0: read its result and take the next step
+ENDED 12-22 04:23 review E-0187 v4: read reviews/v4/review.md whole, then `lab.py answer E-0187 v4 "..."`
+ENDED 12-22 02:45 review E-0187 v3: read reviews/v3/review.md whole, then `lab.py answer E-0187 v3 "..."`
+TIDY: RESEARCH.md Now is 2709 chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)
+maint: inbox failed (TimeoutExpired), retried next hour
 records committed
 pushed
