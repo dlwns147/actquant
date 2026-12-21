@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:   0%|          | 1/723 [00:00<04:29,  2.68it/s]Loading weights:   2%|▏         | 14/723 [00:00<00:18, 37.64it/s]Loading weights:   4%|▍         | 32/723 [00:00<00:09, 74.38it/s]Loading weights:   6%|▌         | 45/723 [00:00<00:07, 89.33it/s]Loading weights:   9%|▊         | 62/723 [00:00<00:05, 111.22it/s]Loading weights:  11%|█         | 78/723 [00:00<00:05, 122.25it/s]Loading weights:  13%|█▎        | 93/723 [00:01<00:05, 123.12it/s]Loading weights:  15%|█▍        | 107/723 [00:01<00:05, 116.19it/s]Loading weights:  17%|█▋        | 120/723 [00:01<00:05, 119.30it/s]Loading weights:  19%|█▊        | 134/723 [00:01<00:04, 124.35it/s]Loading weights:  20%|██        | 148/723 [00:01<00:04, 128.48it/s]Loading weights:  23%|██▎       | 167/723 [00:01<00:03, 140.52it/s]Loading weights:  25%|██▌       | 182/723 [00:01<00:03, 139.41it/s]Loading weights:  27%|██▋       | 197/723 [00:01<00:03, 138.31it/s]Loading weights:  29%|██▉       | 211/723 [00:01<00:04, 126.25it/s]Loading weights:  31%|███       | 225/723 [00:02<00:03, 129.81it/s]Loading weights:  33%|███▎      | 239/723 [00:02<00:03, 125.10it/s]Loading weights:  35%|███▌      | 254/723 [00:02<00:03, 131.56it/s]Loading weights:  38%|███▊      | 273/723 [00:02<00:03, 142.40it/s]Loading weights:  40%|███▉      | 288/723 [00:02<00:03, 140.37it/s]Loading weights:  42%|████▏     | 303/723 [00:02<00:02, 142.87it/s]Loading weights:  44%|████▍     | 318/723 [00:02<00:03, 122.87it/s]Loading weights:  46%|████▌     | 332/723 [00:02<00:03, 125.59it/s]Loading weights:  48%|████▊     | 346/723 [00:02<00:02, 129.36it/s]Loading weights:  50%|████▉     | 360/723 [00:03<00:02, 132.27it/s]Loading weights:  52%|█████▏    | 379/723 [00:03<00:02, 143.56it/s]Loading weights:  54%|█████▍    | 394/723 [00:03<00:02, 142.05it/s]Loading weights:  57%|█████▋    | 411/723 [00:03<00:02, 138.01it/s]Loading weights:  59%|█████▉    | 430/723 [00:03<00:01, 151.43it/s]Loading weights:  76%|███████▌  | 546/723 [00:03<00:00, 427.96it/s]Loading weights:  93%|█████████▎| 669/723 [00:03<00:00, 654.21it/s]Loading weights: 100%|██████████| 723/723 [00:03<00:00, 191.70it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[prog] 15:32:17 prefill done 153
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:32:17 prefix 0
+[prog] 15:32:26 prefix 256
+[prog] 15:32:34 prefix 512
+[prog] 15:32:42 prefix 768
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:33:02 record done {'prefix': 33.41766715049744, 'record': 12.106996774673462}
+[prog] 15:33:04 arms step 0 bases 0.74s fwd 0.92s
+[prog] 15:33:05 arms step 1 bases 0.40s fwd 0.15s
+[prog] 15:33:05 arms step 2 bases 0.40s fwd 0.15s
+[prog] 15:33:17 arms step 16 bases 0.76s fwd 0.96s
+[prog] 15:33:54 arms step 64 bases 0.66s fwd 0.77s
+[prog] 15:34:41 arms step 128 bases 0.66s fwd 0.78s
+[arms] qwen b7 st182e|2|mt 235s {'prefix': 33.41766715049744, 'record': 12.106996774673462, 'arms': 189.70130014419556} kl {'R0': 0.04048, 'EX': 0.0, 'F': 0.00029, 'X': 0.00683, 'R': 0.04395, 'Xw': 0.03496, 'V': 0.01656, 'Xa': 0.00832} parity {'bitwise': True, 'maxabs': 0.0}
