@@ -175,7 +175,7 @@ exit $busy
 def remote(cmd: str, paths) -> int:
     argv = shlex.split(cmd) + ["bash -s -- " + " ".join(shlex.quote(p) for p in paths)]
     try:
-        r = subprocess.run(argv, input=REMOTE, capture_output=True, text=True, timeout=120)
+        r = subprocess.run(argv, input=REMOTE, capture_output=True, text=True, timeout=120 + 60 * len(paths))
     except (OSError, subprocess.TimeoutExpired) as e:
         print(f"in use: {' '.join(paths)} (check failed: {e})")
         return 1

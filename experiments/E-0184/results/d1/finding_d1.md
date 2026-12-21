@@ -10,10 +10,14 @@ Jobs d1HX / d1Wp / d1Wc / d1Weq (Slurm RTXPro6000, br184q, MF 240, identical spe
   rescue Wc   -2.1 [-16.7, +10.4]   (same bytes in layers 17-23: null)
   rescue Weq   0.0 [-12.5, +12.5]   (W+ funded from layers 0-6 6/8-bit heads at 6,997,856 B: the gain disappears)
  Finished (QN) nostop: R0 3.1 %, every arm 0-6.2 %: no harm anywhere (all CIs include 0).
- Reported, not decided: W+ + stopq adds nothing (W+ +Rall 29.2, W+ +RJ 35.4); Weq + RJ 20.8 and Weq + Rall 27.1 are BELOW RJ / Rall on HX1017
- (31.2 / 39.6), consistent with donor damage that stopping the 10-14 / all-layer writes after p1 does not undo (it sits in the past state / KV).
+ Direct donor loss (Weq vs W+, paired): 33.3 pp [18.8, 50.0]; it appears on both tasks (QC nostop MATH /24: R0 20, W+ 10, Weq 21; Zebra 12, 6, 11).
+ Reported, not decided: W+ + stopq adds nothing (W+ +Rall 29.2, W+ +RJ 35.4). Past vs future damage is UNRESOLVED (check c3): with W+ held fixed,
+ Weq+Rall vs W++Rall differs by only 2.1 pp [-10.4, 14.6]; comparing Weq+Rall with HX+Rall also changes the recipient widths, so it cannot test past
+ damage. The matched test is the donor follow-up (prereg_donor.md, S06 arms).
 Decision (frozen rule): W+ >= R/3 with CI excluding 0, Wc null, Weq NOT net positive -> DONOR: measure donor-head harm next.
 Caveat: a width arm reads the HX1017 history to p1 with its own widths (past and future both change); stopq changes only the future.
 Reading: on the deployed path the no-stop effect is located in GDN layers 10-14 AND it is width-addressable there (a finite +5.4 % on those layers
 reproduces 84 % of the exact-state rescue; the same bytes in 17-23 do nothing). Taking those bytes from the 6/8-bit heads of layers 0-6 cancels it,
-so layers 0-6 high-width heads are not free donors: the next measurement is which donors cost what.
+so the donor package is not free: the next measurement is which donors cost what. The package includes 12 three-bit heads (3->2 exactness moves)
+besides 47 six-bit and 16 eight-bit heads, so the loss is not yet attributable to high-width heads alone. Finished-history safety is inconclusive
+(Rall harm +3.1 [-6.2, 12.5]: no harm detected, meaningful harm not excluded).

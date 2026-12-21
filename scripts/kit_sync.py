@@ -112,6 +112,7 @@ def render(tpl: str, mine: str) -> str:
 def left_to_do(row: str) -> str:
     """What a row asks beyond copying, '' when nothing: after `sync;` or, in older rows, after the first `Copy ...` sentence."""
     a = [x.strip() for x in row.strip().strip("|").split(" | ")][-1]
+    a = re.sub(r"[;,]?\s*\bURGENT\b[;,.]?", "", a).strip()    # a flag for the interval (main), never an act (12-21: `sync; URGENT` became a to-do)
     if re.match(r"(sync|none)\b", a, re.I):
         return re.sub(r"^\w+[\s;.:,]*(then:?\s*)?", "", a)
     if a.startswith("Copy "):
@@ -204,6 +205,8 @@ def main(argv=None) -> int:
         a = left_to_do(r)
         if a:
             todo.append(f"- {r.split('|')[1].strip()}: {a}")
+    if TODO.exists() and re.search(r"^- [0-9a-f]{7,40}: URGENT\s*$", TODO.read_text(), re.M):   # to-dos the old reading made
+        put(TODO, "".join(ln for ln in TODO.read_text().splitlines(True) if not re.match(r"^- [0-9a-f]{7,40}: URGENT\s*$", ln)).encode(), 0o644)
     if todo:                                               # before `Kit:` moves: a sync that dies here is simply done again
         had_todo = TODO.read_text() if TODO.exists() else ""
         put(TODO, (had_todo + "".join(x + "\n" for x in todo if x not in had_todo)).encode(), 0o644)

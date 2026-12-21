@@ -1,0 +1,43 @@
+{
+ "points": "pA,pB",
+ "K": 3,
+ "L": 4096,
+ "arms": "R0,Rall,RJ,RL,RB2",
+ "jobs": [
+  {
+   "job": "q3_00",
+   "rows": 240,
+   "groups": 16,
+   "steps": 10213,
+   "sha256": "81e45ee9e71b86f0cc045ff8629e024c992c0bf37ea8ecd36c8adf7802c46017"
+  },
+  {
+   "job": "q3_01",
+   "rows": 240,
+   "groups": 16,
+   "steps": 16241,
+   "sha256": "ccd1be2d62188db92f922629c4279f00f91b16e0da6c9de090639aadcbcb4eeb"
+  },
+  {
+   "job": "q3_02",
+   "rows": 240,
+   "groups": 16,
+   "steps": 16384,
+   "sha256": "e7d7265ff3a02d3ac70a612648030f568a9cadb8a7473425c31988bb151e4f74"
+  },
+  {
+   "job": "q3_03",
+   "rows": 240,
+   "groups": 16,
+   "steps": 16384,
+   "sha256": "16a4345df906245298ea8ad441f5035e4b09dedf03e38e1908a6bb21db8bb347"
+  },
+  {
+   "job": "q3_04",
+   "rows": 240,
+   "groups": 16,
+   "steps": 16384,
+   "sha256": "72df06a9d4fb6183517ee7ab51bd2bd282d24cdc56facfe7dc848919662407a2"
+  }
+ ]
+}

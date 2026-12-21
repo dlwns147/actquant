@@ -4,7 +4,7 @@
 
   python3 scripts/hourly.py --new  only what needs an act and was not shown in the last 12 h: watch.py runs it every hour and wakes the PI on it
   python3 scripts/hourly.py --maint  the same where no wait runs it (scripts/wake.py from cron), plus commit / push and tidy; wakes nobody
-  python3 scripts/hourly.py --scratch  only the run-host scratch sweep (part of every check; sites.md `- Run scratch:` lines)
+  python3 scripts/hourly.py --scratch  the run-host scratch sweep (every check starts it detached; sites.md `- Run scratch:` lines)
   python3 scripts/hourly.py        every fact in one block (on demand: the user asks for the state, or a wake.py recovery turn)
 
 Runs the existing collectors, each with a timeout, and prints one labelled section per part, so the PI reads the
@@ -87,6 +87,20 @@ for g in "$@"; do for p in $g; do [ -e "$p" ] || continue
 '''
 
 
+def scratch_start() -> str:
+    """The sweep runs on its own, never inside the check's time (12-21: subset's first sweep over 38 folders on gs11 hit the check's
+    380 s and was cut); one at a time (process/scratch.lock, taken by the sweep); returns the last finished sweep's lines."""
+    f = Path("process/scratch.txt")
+    try:
+        block = __import__("sites").mine()[1] or []
+    except Exception:                                  # noqa: BLE001
+        block = []
+    if any(re.match(r"^\s*-\s*Run scratch:", ln) for ln in block):
+        subprocess.Popen([sys.executable, str(HERE / "hourly.py"), "--scratch"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+    return f.read_text(errors="replace") if f.is_file() else ""
+
+
 def scratch() -> int:
     """Run-host scratch (user 12-21: the hourly check removes temporary files where the runs are too; since cron on the login node owns
     the check, gs14 /SSD filled to 98 %). Each `- Run scratch: <route> :: <glob>...` line of this site's block in process/sites.md
@@ -98,10 +112,18 @@ def scratch() -> int:
     sys.path.insert(0, str(HERE))
     import lab
     import sites
+    import fcntl
     _, block = sites.mine()
     decl = [m.group(1) for ln in block or [] if (m := re.match(r"^\s*-\s*Run scratch:\s*(.+?)\s*$", ln))]
     if not decl or lab.mode() != "lab":
         return 0
+    lock = open("process/scratch.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return 0                                       # a sweep still runs
+    report = []
+    print = lambda s: report.append(s)                 # noqa: A001  the result goes to process/scratch.txt
     closed = lab.closed_exps()
     names = []                                         # paths named by a live run of any investigation, or kept
     for d in Path("experiments").glob("E-*"):
@@ -138,18 +160,26 @@ def scratch() -> int:
             else:
                 go.append((path, int(size) if size.isdigit() else 0))
         removed = 0
-        for path, size in go:
-            u = subprocess.run([sys.executable, str(HERE / "unused.py"), "--ssh", route, path], capture_output=True, text=True, timeout=180)
-            if u.returncode:
-                kept["in use there"] = kept.get("in use there", 0) + 1
-                continue
-            d = subprocess.run(shlex.split(route) + ["rm -rf -- " + shlex.quote(path)], capture_output=True, text=True, timeout=600)
-            if d.returncode:
-                kept["remove failed"] = kept.get("remove failed", 0) + 1
-            else:
-                removed, kb = removed + 1, kb + size
+        if go:                                         # one in-use check and one remove for all of them
+            u = subprocess.run([sys.executable, str(HERE / "unused.py"), "--ssh", route, *[x for x, _ in go]], capture_output=True,
+                               text=True, timeout=300 + 60 * len(go))
+            busy = set(re.findall(r"^in use: (\S+)", u.stdout, re.M))
+            if u.returncode and not busy or "check failed" in u.stdout:
+                busy = {x for x, _ in go}
+            free = [(x, s) for x, s in go if x.rstrip("/") not in busy]
+            if len(free) < len(go):
+                kept["in use there"] = len(go) - len(free)
+            if free:
+                d = subprocess.run(shlex.split(route) + ["rm -rf -- " + " ".join(shlex.quote(x) for x, _ in free)], capture_output=True,
+                                   text=True, timeout=3600)
+                if d.returncode:
+                    kept["remove failed (rc %d)" % d.returncode] = len(free)
+                else:
+                    removed, kb = len(free), sum(s for _, s in free)
         print(f"run scratch {route}: {removed} removed, {kb / 1048576:.1f} GB freed; kept "
               + (", ".join(f"{n} {w}" for w, n in sorted(kept.items())) or "none"))
+    Path("process/scratch.tmp").write_text(f"{time.strftime('%Y-%m-%d %H:%M')}\n" + "".join(x + "\n" for x in report))
+    os.replace("process/scratch.tmp", "process/scratch.txt")
     return 0
 
 
@@ -299,8 +329,7 @@ def new_only(maint: bool = False) -> int:
         lines.append(f"CLEANUP NOT RUN: {cl} deletes without scripts/unused.py")
     else:
         lines.append("NO CLEANUP SCRIPT: write process/site_cleanup.sh from the template's templates/site_cleanup.example.sh")
-    out = part("run-host scratch", [py, str(HERE / "hourly.py"), "--scratch"], 900)
-    lines += [ln for ln in out.splitlines() if "not reached" in ln or "unreadable" in ln]
+    lines += [ln for ln in scratch_start().splitlines() if "not reached" in ln or "unreadable" in ln or "failed" in ln]
     part("run ends (watch.py --reconcile: the one writer of end rows)", [py, str(HERE / "watch.py"), "--reconcile"], 120)
     out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
     lines += [ln for ln in out.splitlines() if NEEDS_ACT.search(ln)]
@@ -358,7 +387,7 @@ def maintain(lines: list, gpu: str = "") -> int:
     which the next wait (watch.py) and the Resume show."""
     out = []
     g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=100)
-    own = ["process/maint.lock", "process/reconcile.lock", "process/maint_stamp", "process/check_news.txt", "process/status.txt"]
+    own = ["process/maint.lock", "process/reconcile.lock", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", "process/maint_stamp", "process/check_news.txt", "process/status.txt"]
     try:
         if g("rev-parse", "--git-dir").returncode == 0:
             gd = g("rev-parse", "--git-dir").stdout.strip()
@@ -462,7 +491,7 @@ def main() -> int:
     else:
         print("=== temp files ===\nNO CLEANUP SCRIPT: write process/site_cleanup.sh from "
               "<template clone>/templates/site_cleanup.example.sh (PROCESS.md 'Regular check', Storage)")
-    run("run-host scratch (sites.md Run scratch)", [py, str(HERE / "hourly.py"), "--scratch"], 900)
+    print("=== run-host scratch (sites.md Run scratch; the last sweep, a new one started) ===\n" + (scratch_start().strip() or "none yet"))
     run("storage (df)", ["df", "-h", "--output=pcent,avail,target", "."], 30)
     for tidy in sorted(Path("process/tidy").glob("*/check.txt")) or [Path("process/tidy/check.txt")]:
         if tidy.exists():

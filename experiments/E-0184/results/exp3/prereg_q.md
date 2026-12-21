@@ -1,6 +1,10 @@
 # E-0184 Exp 3 pre-registration: where the B2T format loss (missing Zebra solution object) lives in the state (frozen before the run)
 Plan B2T (E-0183, 6,997,856 B, quad codec, K3 g128, W4 awqclipstd); same-history branches in ONE B2T engine (br184q = br184b + d170 quad glue in ls126,
-gated by the plain-vs-LS bitwise parity smoke qsmoke/qsmokeP). Panel results/panelq184.json (code/mkq184.py, seed 184):
+gated by the D1 parity smoke: LS vs plain quad engine bitwise 16/16, batch independence at fixed MF 16/16). AMENDED before any Exp 3 run (coordinator
+'B2T/HX1017'): the identical spec (q3_00..04, sha 81e45ee9 / ccd1be2d / e7d7265f / 16a4345d / 72df06a9; MF 250) also runs under HX1017.pt (jobs q3H_*):
+its R0 rows = arm HX (the B2T history read with HX1017 widths from the prompt on: past AND future widths), its stopq rows reported only.
+Added rule (W): HX - R0 retention >= 20 pp with CI excl 0 at a point = the HX1017 widths restore the format when they also shape the history;
+compared with Rall at the same point it separates 'width of the whole run' from 'exact future only'. Scoring: code/score_q184.py (gs15 container). Panel results/panelq184.json (code/mkq184.py, seed 184):
  32 format-loss items (B2T finished without a parsed solution while HX1017 parsed; 284 of 546 qualify) + 8 retained items (B2T finished and parsed).
 Points: pA = te - 64 (before </think>), pB = te + 1 (answer phase starts); te = position of </think> in the stored B2T history (median 3,764; answer median 293 tokens).
 Arms (Q rows only; stopq = exact fp32 state from t_b, past error kept): R0 (B2T), Rall (all 24 GDN layers), RJ (11,12,14: the confirmed no-stop group),

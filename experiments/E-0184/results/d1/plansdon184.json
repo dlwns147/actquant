@@ -1,0 +1,36 @@
+{
+ "n_donors": 75,
+ "donor_hist": {
+  "3": 12,
+  "6": 47,
+  "8": 16
+ },
+ "Weq03": {
+  "by": 7157344,
+  "delta_vs_HX": 159488,
+  "delta_vs_Wp": -216320,
+  "donors": 41,
+  "sha256": "a1f14a9d077121a0881132ed08c7aace48bd9003f88456426e166fb98d80898a"
+ },
+ "Weq46": {
+  "by": 7214176,
+  "delta_vs_HX": 216320,
+  "delta_vs_Wp": -159488,
+  "donors": 34,
+  "sha256": "b3ce44c063f58f2a1b82d1adda2f9ae72c2af7ea93af25db06a396939e61a100"
+ },
+ "Weq8": {
+  "by": 7299936,
+  "delta_vs_HX": 302080,
+  "delta_vs_Wp": -73728,
+  "donors": 16,
+  "sha256": "ee1c00f958079b2460f468386faef3aff871d4b6dd0100a786aeef0280b41ce3"
+ },
+ "Weq6x": {
+  "by": 7071584,
+  "delta_vs_HX": 73728,
+  "delta_vs_Wp": -302080,
+  "donors": 59,
+  "sha256": "5730b5aeedca04e90a2d747c2a9f3e926f69c81db1f4c626c95f94483cbab2ea"
+ }
+}
