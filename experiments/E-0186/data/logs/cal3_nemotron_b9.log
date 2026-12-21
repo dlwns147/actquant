@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:32,  7.99it/s]Loading weights:   7%|▋         | 18/263 [00:00<00:02, 82.84it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:02, 107.71it/s]Loading weights:  19%|█▉        | 50/263 [00:00<00:01, 115.85it/s]Loading weights:  24%|██▍       | 63/263 [00:00<00:01, 115.16it/s]Loading weights:  29%|██▉       | 77/263 [00:00<00:01, 120.44it/s]Loading weights:  34%|███▍      | 90/263 [00:00<00:01, 116.63it/s]Loading weights:  40%|███▉      | 104/263 [00:00<00:01, 111.61it/s]Loading weights:  44%|████▍     | 116/263 [00:01<00:01, 105.49it/s]Loading weights:  51%|█████     | 133/263 [00:01<00:01, 110.16it/s]Loading weights:  55%|█████▌    | 145/263 [00:01<00:01, 110.59it/s]Loading weights:  62%|██████▏   | 162/263 [00:01<00:00, 112.53it/s]Loading weights:  67%|██████▋   | 175/263 [00:01<00:00, 109.91it/s]Loading weights:  71%|███████   | 187/263 [00:01<00:00, 109.89it/s]Loading weights:  78%|███████▊  | 205/263 [00:01<00:00, 120.32it/s]Loading weights:  83%|████████▎ | 218/263 [00:01<00:00, 122.24it/s]Loading weights:  88%|████████▊ | 231/263 [00:02<00:00, 117.24it/s]Loading weights:  92%|█████████▏| 243/263 [00:02<00:00, 106.51it/s]Loading weights:  97%|█████████▋| 255/263 [00:02<00:00, 98.02it/s] Loading weights: 100%|██████████| 263/263 [00:02<00:00, 98.21it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[prog] 15:24:08 prefill done 150
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:24:08 prefix 0
+[prog] 15:24:13 prefix 256
+[prog] 15:24:18 prefix 512
+[prog] 15:24:23 prefix 768
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:24:37 record done {'prefix': 21.526254415512085, 'record': 7.9141762256622314}
+[prog] 15:24:41 arms step 0 bases 2.00s fwd 1.95s
+[prog] 15:24:42 arms step 1 bases 1.00s fwd 0.06s
+[prog] 15:24:43 arms step 2 bases 1.04s fwd 0.06s
+[prog] 15:25:08 arms step 16 bases 1.72s fwd 1.33s
+[prog] 15:26:15 arms step 64 bases 1.64s fwd 1.32s
+[prog] 15:27:47 arms step 128 bases 1.97s fwd 1.93s
+[arms] nemotron b9 st182e|4|mt 405s {'prefix': 21.526254415512085, 'record': 7.9141762256622314, 'arms': 375.2974109649658} kl {'R0': 0.07697, 'EX': 0.0} parity {'bitwise': True, 'maxabs': 0.0}

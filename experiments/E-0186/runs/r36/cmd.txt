@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/gs14w186.sh 2 pilot3_qwen_2 'arms --model qwen --hist /work/out/hist_mt_qwen.jsonl --out /work/out/pilot3_qwen_b7_2.jsonl --bits 7 --idx 2 --prefix_bits 0'

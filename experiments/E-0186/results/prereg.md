@@ -1,3 +1,27 @@
+# E-0186 pre-registration v3 (frozen 2026-12-22 before any pilot output under it; v2 = prereg_v2.md, v1 = prereg_v1.md; code sha256 in results/prereg_code.sha256)
+
+## Changes from v2 (each logged in log.md before its output)
+1. Mamba-2 arm: granite replaced by NVIDIA-Nemotron-3-Nano-4B-BF16 (coordinator 12-21; granite histories were loops).
+2. Histories: multi-turn, both models (frozen rule in log.md 12-21 23:27; r16 qwen, r17 nemotron, 24 each). t_b = first assistant token at
+   generated index >= 1024 (moved if needed, recorded); inserted user-turn tokens in the window are teacher-forced and scored like the rest.
+3. EXACT pre-window history (coordinator 12-22, option b): the prompt state and every write before t_b are NOT quantised
+   (run186.py --prefix_bits 0); RTN starts at the first window write. Reason: a quantised prefix makes EX width-dependent
+   (nemotron start-state energy +26 % at 8 bit), which confounds the window question. Pre-window fragility is a separate descriptive finding.
+4. Width per model by the frozen calibration rule (history 4, R0/EX, 256 steps, band [0.0105, 0.042]; amendment 12-22: candidates
+   {6,7,8,9}, fallback = closest to 0.021 within 0.4x-2.5x flagged 'band edge'):
+   - qwen: 7 bit (KL 0.0272, in band).
+   - nemotron: NO width (6/7/8/9 bit = 8.58 / 1.74 / 0.130 / 0.077, none within 0.4x-2.5x). Nemotron pilot not run until the
+     coordinator decides; if a width is set later it is added here as a logged amendment before its output.
+5. Pilot: histories 0-3 per model, all arms (R0, EX, F, X, R, Xw, V, Xa), at the model's width, W = 256, exact pre-window history.
+   Qwen first. QWEN PASS (positive control) = the frozen v2 verdict SUPPORTED at its width (gates PAR / FLOOR / ENERGY / DEN pass,
+   rel = mean dKL_X / mean dKL_F >= 0.5, X - R paired bootstrap CI lower > 0). Nemotron runs only after a qwen pass AND a nemotron width.
+   After the pilot: report and stop (expansion is the coordinator's call).
+6. Widths replace v2's 'primary 4 bit / 2 bit replication'; the 4-bit pilot (prereg v2, quantised prefix) stays as a record only.
+
+Everything else (harness, arms, rank 8, shared energy target, transported reads, scorer ana186.py, gates, verdict, decision table,
+Exp A descriptives) is unchanged from v2 below.
+
+---
 # E-0186 pre-registration v2 (frozen before any E-0186 GPU output; reviews v1 and v2 taken; ideas i1 read; code sha256 in results/prereg_code.sha256; v1 = prereg_v1.md, superseded, no output existed)
 
 Question: is the E-0185 mechanism (the per-write state-quantisation residual damages the output mainly through its component in the
