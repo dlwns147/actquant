@@ -76,3 +76,596 @@ experiments/E-0187/ideas/i1
 200:## 3. Hypothesis
 227:## 4. Idea: deferred-commit log in the PW-S8 bytes (FABsum rule)
 
+exec
+/bin/bash -lc "cd ../../../..; wc -lc CHARTER.md process/goal_sources.md experiments/E-0187/{log.md,results.jsonl}; grep -nE '"'^#|accuracy|equal bytes'"' CHARTER.md process/goal_sources.md |cut -c1-280; cd experiments/E-0187; grep -nE '"'^#|Q9'"' log.md|tail -35; grep -nE '"'^.{1,}'"' reviews/v3/step.md |grep -E '"'^([1-9]|1[0-7]):'"'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v3
+ succeeded in 0ms:
+  187 19709 CHARTER.md
+  151 43222 process/goal_sources.md
+   47 19968 experiments/E-0187/log.md
+    9  3620 experiments/E-0187/results.jsonl
+  394 86519 total
+CHARTER.md:1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+CHARTER.md:6:## 1. Goal
+CHARTER.md:7:### 1.1 Main goal
+CHARTER.md:10:- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+CHARTER.md:29:**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budge
+CHARTER.md:31:### 1.2 Areas
+CHARTER.md:36:### 1.3 How work is chosen
+CHARTER.md:40:### 1.4 Rules the user set for the research
+CHARTER.md:47:## 2. Mode
+CHARTER.md:50:## 3. Scope / Non-goals
+CHARTER.md:74:## 2a. Directions the user added
+CHARTER.md:77:## 2b. Weak for this project
+CHARTER.md:86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+CHARTER.md:100:## 4. Baseline (S0 calibration target)
+CHARTER.md:115:## 5. Resources & Constraints
+CHARTER.md:138:## 6. What I already know (tacit knowledge)
+CHARTER.md:158:## 7. Success criteria for this charter
+CHARTER.md:167:## 8. Direction-level kill criteria
+CHARTER.md:170:## 9. Human checkpoints
+CHARTER.md:179:## Changes
+process/goal_sources.md:1:# Goal sources: the user's research directions, verbatim
+process/goal_sources.md:19:  - acted on: benchmark-free is no longer required. A score counts when it captures, per benchmark, the mechanism that actually moves that benchmark's score (what makes accuracy rise or fall: e.g. copy fidelity of records, class-decision shifts, abstent
+process/goal_sources.md:76:- G-41 2026-12-16 [all, KST 15:4x]: "actquant no chat w2 setting으로 dp 해봐 state 먼저해서 gradient state 랑 비교해" -> exec_p44: state unit costs with the actquant wt2_jsd_pp512_s128 protocol (no chat), same DP, compare with gradient-state DG82 at equal bytes.
+process/goal_sources.md:77:- G-42 2026-12-16 [all, KST 16:0x]: "원인들 이제 중요도 좀 내려도됨" -> cause work deprioritised: p45 stopped; already-built p42 (GPU 0 chain) and p43 accuracy jobs finish on their GPUs; main line resumes: joint KV x state one-score DP (exec_p46).
+process/goal_sources.md:83:- G-48 (2026-12-17 01:5x) "GGA 정확도 원문 비교 해봐" -> exec_p59: reproduce GGA@4+PW-S8 and FP32-state accuracy on the paper protocol (AIME, HMMT, 100K cap) and compare with the published numbers.
+process/goal_sources.md:100:- G-65 · 12-17 18:5x · "지금 state 도 확정못하는데 왜 계속 KV+state 까지하려고하는데" -> p70 accuracy runs killed; state only until settled
+process/goal_sources.md:124:- G-89 · 12-18 20:5x · "그니까 정답률 자체를 쓰면 벤치마크에 너무 종속적이 잖아" -> accuracy does not define, calibrate or train the cost; the cost comes from benchmark-free quantities of the model and codec; held-out benchmarks (more than one task) are the verdict only. Cons
+process/goal_sources.md:144:- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with
+1:# E-0187 (lab investigation)
+7:## Notebook
+13:- 2026-12-21 23:36 ideas i1 outside (Codex: deferred-commit log INSIDE the PW-S8 bytes, fp8 slots, commit when full, zero added bytes; control = same log with p=1): TAKEN as the primary equal-byte arm Q (coordinator amendment 1). Layout found exact: slot = k bf16 shared by the 2 value heads of a key head (128 B/value head, so k is EXACT) + v fp8 128 + fp16 v-scale 2 + g fp32 4 + beta bf16 2 = 264 B = one PW slot; 8 slots -> 8 pending writes, commit period 9 (Q9), total 6,997,856 B exactly. Its p=1 control (Q1 = no queue, whole state quantised every write) taken as a diagnostic row (cheap, same mechanism): separates 'no propagated/re-rounded branches' from 'fewer encodes'. Its 1/p law prediction recorded as a prediction (Q9 KL reduction ~ (1-1/9) x F).
+14:- 2026-12-21 23:36 ideas i1 decision (Fable: read-averaged injection law D_h(p) = e_h L_h / p under subtractive dither; rival PACE Eq.5 (1-a^2)/(1-a^{2p}); price-free rule: raise p_h while s p_h < 2048/log2 r_h): law-fitting arms NOT added now (coordinator amendment 2: no extra arm); TAKEN as per-head instrumentation: every arm row records per (layer, head) commit-residual energy and read error vs the in-batch EX state, so the law can be fitted on calibration histories and tested on held-out ones afterwards. Its phase control (per-step commit with phase advanced once per p) not run in stage 1 (no arm budget; logged as follow-up if Q9 wins).
+16:- 2026-12-21 23:36 BYTES FROZEN (CPU, code/bytes187.py -> results/bytes187.json; lib157 ledger: sum hb(b_h) + FIX, FIX = 8 x 264 B queue x 768 + 96 = 1,622,112; HX1017 = 6,997,856 checked; HX hist 2:421 3:163 4:98 6:68 8:18). Layouts per value head per pending write (arrays per row-layer, 4 B aligned): naive bf16 k,v,a,b 516 B (p=4: 1,188,864 B, the review's number); D (PW queue KEPT, exact replay of the deployed recurrence minus intermediate matrix quantisations) = k bf16 stored once per KEY head (128 B/value head; 2 value heads share k) + g fp32 4 + beta bf16 2 + the queue entry that rolled into the matrix at that write in the deployed slot format (fp8 key factor + fp32 scale + fp8 value + fp32 scale = 264) = 398 B -> D4 buffer 916,992 B/row (13.1 % of budget), D2 305,664; Q (queue re-purposed) 264 B = one PW slot, Q9 (8 slots) = 1,622,016 = the queue -> total 6,997,856 exactly. Metadata 0 B: pending count = sequence position mod p (KV length already held), checkpoint quad phase = per-row encode count TT frozen between commits (d170 bookkeeping, already held); alternative explicit counter +4 B/row reported. Dtypes g fp32 / beta bf16 to be verified at the GPU smoke (amend here if not). FUNDED D4F = HX1017's own allocator (E-0128 p73 mkp73hyb greedy on the clipped isotonic p69 head costs: downgrade by least cost increase per byte, then upgrade while it fits) started from HX1017 with ALL 768 heads free (no layer list), budget 6,997,856 - 916,992: widths 6,080,864 + buffer = 6,997,856 (slack 0); 305 heads moved (3->2 137, 4->2 57, 4->3 27, 6->2 4, 6->3 36, 6->4 26, 8->3 2, 8->4 13, 8->6 3), all 24 layers touched, hist 2:619 3:91 4:53 6:5 8:0, p69 cost 8547e-6 vs HX 1970e-6 (4.3x). (D2F for the record: 137 heads moved, slack 768 B; not run.) WB = the same allocator at 6,997,856 with no buffer = HX1017 exactly (0 heads changed) -> WB COLLAPSES into HX; the contest is funded D4 vs HX, and Q9 vs HX at zero added bytes.
+17:- 2026-12-21 23:41 Implementation (code/hook187.py, br187.py, mkspecs187.py, mkplan187.py, run187.sh, gs14w187.sh; E-0185 br185/br184q/br184b/hook185/codeq gdn126s SNAPSHOTTED byte-identical, md5 b3c6fc06 3f3fb68c efe72388 8087ff4b d1437937, gs14 == cluster). D arm = simulation of the replay buffer on the real kernel: non-commit writes restore the row's codes/aux after the kernel and its encode count TT after the step (checkpoint keeps its quad phase; the kernel keeps decoding O_c), the exact matrix O_t = A_t O_{t-1} + r0_t v0_t^T is carried as D_t = O_t - dec(O_c) (read += (A_t D_{t-1})^T q, write O_t = X_t + A_t D_{t-1}, X_t = kernel scratch O' incl. the rolled-in queue entry), commit = engine codec reenc of O_t at phase TT, D = 0; the queue is the kernel's own (advances once per logical write). D = 0 identically at p=1 -> no reenc -> the deployed row (gate G1). Q arm = mode-0 f32 slab from t_b (stopq@all) + per write: non-commit S += beta k (fp8(v) - v)^T (fp16-scale fp8 value, the 264 B slot), commit S := dec(Q(S)) via reenc + dec_O at its own consecutive commit phase. Reference shadow (G2): independent torch replay of the deployed recurrence skipping only the intermediate matrix quantisations (own fp8 queue arithmetic, commits through the same codec in a spare row), compared per step: queue bytes, effective state, read. Container aqrl_e187 (image actquant:tf5-gs15, aqrl_e185's binds) on gs14; plans/D4F.pt sha a868ec39 (HX1017.pt widths == ledger input checked). Specs: hx_00..06 (55 histories x EX/R0/Z1/D4/Q9/Q1, 8 histories per job), fd_00..03 (EX/R0F/D4F under plan D4F); smoke = c001, 40-write window, + P1 (D p=1 for G1), D4ref, Dinfref (p=1e9: unquantised replay), Q9ref. The smoke's KL contrasts are not computed (gates and timing only) before the prereg.
+19:- 2026-12-21 23:43 review v2 answered: Taken all. (1) Q9 initial checkpoint made representable: encode the effective deployed state (incl. the 8 PW contributions) once at the boundary with the deployed codec, charge its error, apply the same initialisation to Q1; smoke verifies reconstruction from the actual checkpoint + pending tuples at every step. (2) D4F scored against the SAME HX EX reference trajectory (saved HX-EX logits or explicit conversion from the same boundary state); R0F vs D4F kept as within-width diagnostic; gain frozen as KL(EX||HX) - KL(EX||arm). (3) 1/p claim reserved: Q1 vs Q9 changes both encode count and fp8 pending error; D4 vs HX is the cleaner isolation; phase control only if needed. (4) Rolling checkpoint deferred (revisit if Q9 shows excess damage just after commits). (5) Triton latency is a screen only; equal-memory / hardware claims need packed peak bytes, op counts and comparative tok/s per CHARTER.
+20:- 2026-12-21 23:45 Review v2 changes implemented before any stage-1 output: (1) Q9/Q1 boundary checkpoint encoded once at t_b with the deployed codec (phase TT; error charged and recorded per head as e2init), commits then at TT+1, ...; ref mode now also reconstructs the arm's matrix from the STORED checkpoint codes (decoded at their own phase) + the pending tuples (k, a, beta, key factor, value) at every step (recon_rel). (2) HX jobs save the EX row's full log-prob vectors over the window (out/hx_XX.jsonl.lp_<g>_EX.pt, fp16); funded jobs score R0F and D4F against that common HX EX distribution per step (klx) in addition to their own EX (within-width diagnostic). D4F's deferral runs from the first decode write (t0=1; the deployed config: its widths and its deferral both act before t_b), stats from t_b. Contest gain = KL(EX_HX || HX) - KL(EX_HX || arm). (3) 1/p claim reserved. (4) Kernel latency = screen only (code/kbench187.py + codeq/gdn187k.py: _sts with replay of NPEND pending tuples after the checkpoint decode, encode only at commit, tuple append otherwise; NOQ = Q layout); its parity vs a torch replay and its p=1 bitwise identity with gdn126s are checked in the same run.
+25:- 2026-12-22 00:10 Smoke r2 (c001, 40 writes): G1 PASS (D p=1 row st == R0 st bitwise, 57/57 steps). Q9 reconstruction from stored checkpoint + tuples PASS (recon_rel median 1.5e-7, max 4e-7; Q9 vs reference S_rel median 1.5e-5, max 2e-2 at commits where fp32-order differences flip codes). D reference FAILED as built: queue bytes differ from step 1 (~300/65k per layer), S_rel 1.5e-3 at step 1 even with no commits (Dinf). Cause (kbench r3 deployed one-step check on synthetic data, gdn126s itself): my reference cast fp8 with torch, the kernel with Triton .to(float8e4nv); they disagree at rounding ties, which are COMMON here (queue values are fp8 values times scale ratios, so x/scale often lands on midpoints): qp codes differ 0.4 %, scales only at ulp (3e-7); the tie-flipped rolled-out entry r0 alone moves O' by ~1 % per head on synthetic data. The engine D arm uses the kernel's own queue (faithful); the reference now uses the kernel's own cast (tiny Triton cast kernel, hook187.tl_fp8). Smoke rerun for G2.
+27:- 2026-12-22 00:17 Smoke r4 after the cast fix: G1 PASS again (P1 == R0 bitwise). G2: bitwise queue parity is NOT attainable: the reference's k.P reductions differ from Triton's in order, so Ap differs at ulp and the frequent fp8 ties still flip (~700 bytes of ~65k per layer, every step); measured noise floor before the first commit: D state S_rel <= 1.5e-3 (first step 4.7e-4), read o_rel ~3e-3 (= bf16 output rounding 2^-8), reconstruction from stored checkpoint + tuples median 1.1e-5 (D4) / 1.5e-7 (Q9); after commits the codec amplifies fp noise (2-bit dithered codes flip; S_rel up to 0.08, the E-0185 'Z re-encode then divergence' effect). Q9 vs its reference: S_rel 1.7e-7 before the first commit, recon 1.5e-7, queue n/a. Reading: no bookkeeping error is visible; the signatures of the bugs G2 targets (wrong decode phase on 2-bit heads, a missing/double queue advance, a dropped D) are O(0.1) per step from the first write, two orders above this floor. G2 PASSED at the fp-noise level (not bitwise; stated as such). Funded smoke r2: klx vs the HX EX distribution runs (R0F/D4F). Kernel screen r3: step7 at p=1 == gdn126s bitwise on all 24 layers; timing still running.
+28:- 2026-12-22 00:17 PREREG FROZEN results/prereg.md sha256 bec82593 (code + spec hashes results/prereg_code.sha256; gs14 copy identical) before any stage-1 output. Contest arms Q9 and D4F (equal bytes; WB == HX), PASS = gain >= 0.004 nats/step AND CI lower > 0 in both strata, gain = KL(EX||R0) - KL(EX||arm) with D4F scored on the HX EX distribution. Predictions: Z1 |gain| < 0.001; D4 PASS (T 0.008-0.015); Q9 PASS (T 0.008-0.016); Q1 gain < 0; D4F FAIL (gain < 0). Run plan: 7 HX jobs on gs14 GPUs 5/6/7 (3 workers), then 4 funded jobs (need the HX EX log-probs).
+29:- 2026-12-22 00:17 run E-0187-r5 started (3 GPU x 2.5 h, code cb655d46f11a261e): stage 1 HX jobs hx_00..06 (55 histories x EX/R0/Z1/D4/Q9/Q1), gs14 L40S GPUs 5,6,7
+32:- 2026-12-22 00:36 result r3: Kernel SCREEN (r3, L40S, state kernels of all 24 HX1017 layers, 256 rows, quad, synthetic state; median of 20): deployed gdn126s 45.5 ms/step; deferred kernel gdn187k at p=1 48.0 ms (+5.6 %) and bitwise equal to gdn126s on all 24 layers; D4 cycle 11.0/13.3/16.5 (non-commit, 0-2 pending replays) + 56.4 (commit) = mean 24.1 ms (-47 % vs deployed); Q9 cycle 8.4..25.7 (0-7 replays) + 72.9 (commit) = mean 23.1 ms (-49 %). The encode dominates the state kernel, so skipping it on non-commit writes outweighs the replay. Screen only (review v2 (4)): synthetic states, kernel-only, no tok/s, the 43.4 ms E-0169 step reference is from another GPU/plan so no step-level % is claimed; commit steps are 1.2-1.6x the deployed step (a latency spike unless commits are staggered across heads). Kernel parity vs torch replay: o_rel 3e-3 (bf16 output), O' at commit 3.4e-3 (fp8 tie flips in the rolled-out entry, as G2).
+38:- 2026-12-22 01:43 result r2: Smoke r2 (c001, 40 writes, HX plan + D4F plan): G1 PASS (D p=1 row bitwise == R0, 57/57 steps); Q9 reconstruction from stored checkpoint + pending tuples PASS (recon_rel median 1.5e-7, max 4e-7); D-arm reference FAILED as built (torch vs Triton fp8 cast at rounding ties; fixed in the reference, see r4); funded klx path works (D4F/R0F scored vs saved HX EX log-probs).
+39:- 2026-12-22 01:43 result r4: Smoke r4 (c001, 40 writes, after reference cast fix): G1 PASS again (P1 == R0 bitwise). G2 accepted at fp-noise level, NOT bitwise: before the first commit D state S_rel <= 1.5e-3, read o_rel ~3e-3 (bf16 output rounding), reconstruction median 1.1e-5 (D4) / 1.5e-7 (Q9); bitwise queue parity unattainable (reduction order -> ulp -> fp8 tie flips ~700 of 65k bytes per layer per step); after commits 2-bit dithered codes amplify the noise (S_rel up to 0.08).
+46:- 2026-12-22 02:43 result r9: fd_03 done rc 0. STAGE 1 frozen scorer (results/stage1.json, heads187.json): PASS Q9 and D4, FAIL D4F and Q1 (as predicted). Forced-window KL(EX||arm) nats/step: T (n=40) HX 0.0213 -> Q9 0.0089 (gain +0.0124 [0.0103, 0.0146]), D4 0.0092, Q1 0.0487, D4F 0.0753; S (n=15) HX 0.0189 -> Q9 0.0100 (gain +0.0089 [0.0074, 0.0106]), D4 0.0091, D4F 0.0803. Z1 validity within +-0.002 (T -0.0009, S +0.0001). Q9 is EXACTLY equal bytes (6,997,856 B, PW queue repurposed). Funding width for a buffer loses (D4F -0.054 T / -0.061 S); deferral recovers only ~1/2 of the narrowed-width cost (D4F vs R0F within +0.016 T). Head stats (Q9 vs HX error ratio by width, T): 2b 0.94, 3b 0.66, 4b 0.46, 6b 0.25, 8b 0.13: deferral helps wide heads, barely 2-bit heads; Q9 commits 0.109/write with 5.9x error per commit. Q1 (period 1, fp8 pending) worse than HX: fp8 pending error dominates at p=1. Forced-window KL only; not accuracy.
+1:# E-0187 stage 2 — does Q9 (deferred commit inside the PW queue bytes) win accuracy at equal bytes?
+3:Stage 1 (results/stage1.json, frozen scorer): Q9 halves forced-window KL vs the deployed HX1017+quad at exactly 6,997,856 B (T 0.0213 -> 0.0089, gain +0.0124 [0.0103, 0.0146]; S 0.0189 -> 0.0100, +0.0089 [0.0074, 0.0106]). D4F (buffer funded by width) and Q1 fail. Head stats: Q9 error ratio by width 2b 0.94 ... 8b 0.13.
+5:Question: does Q9 raise free-generation accuracy (MATH, ZebraLogic, cap 16,384) over HX1017+quad at equal measured bytes, and does it beat the published controls (GGA+PW, STEP, PACE) at the same bytes?
+7:Design:
+8:- Engine: packed generation engine with the Q9 kernel (r3 screen: bitwise equal at p=1; commits every 9 writes from the repurposed 8-slot fp8 queue; boundary checkpoint encoded with its error). Gate before scoring: 64-token parity of the engine Q9 path vs the stage-1 hook Q9 on 2 prompts (state error and logits within the r2 G2 tolerance), and measured peak state bytes = 6,997,856 B.
+9:- Items: fresh, never used for selection: MATH and ZebraLogic sets disjoint from the E-0185 dev verdict 350 items and from all earlier tuning sets; size from the dev verdict: HX 79.7 vs exact 88.0 pooled (+8.3); Q9 removes ~58 % of forced KL, so a plausible accuracy gain is 2-5 pp; n = 730 MATH + 546 Zebra (the E-0181 frozen sets if unused for selection, else fresh), 1 seed, paired.
+10:- Arms (equal bytes 6,997,856 B): HX1017+quad (incumbent), Q9+quad (ours), GGA+PW, STEP+PW, PACE (published, native implementations from E-0177). EX (exact state) as headroom reference on a 200-item subset.
+11:- Primary: paired accuracy difference Q9 - HX pooled with bootstrap 95 % CI; secondary per task, caps, finished-wrong, length bins. Pass: CI lower bound > 0 pooled and no task below -2 pp.
+12:- Latency: commit steps 1.2-1.6x a deployed step (r3 screen). Report packed peak bytes, ops, and comparative tok/s; stagger commits across heads (phase offset per head, bytes unchanged) only if tok/s falls below 6k/s per RTXPro6000.
+13:- Mechanism follow-up (not a gate): Q9 gains are concentrated on wide heads (8b 0.13 vs 2b 0.94). A width re-allocation under Q9 (allocator re-run with Q9's per-width error law) is the natural next step after accuracy, as a separate prereg.
+15:Cost: 5 arms x 1,276 items x ~16k tokens; on RTXPro6000 Slurm + gs14 (the E-0177 rate); estimate ~10 GPU-h of the remaining ~11 in budget; if it exceeds, run Q9 vs HX first (decisive), controls second (already measured vs HX in E-0177 at same bytes; reuse if same items and engine).
+
+exec
+/bin/bash -lc "cd ../../../..; grep -nE '"'^(## 1.1|[- ]|'"\\*)' CHARTER.md|grep -E '"'^([789]|1[0-9]|2[0-8]|4[1-6]|11[6-9]|12[0-9]):'"'|cut -c1-450; grep -E 'G-(10[89]|11.|8[01]|9[6789]) ' process/goal_sources.md|cut -c1-400; cd experiments; wc -c E-0{177,181,185}/results.jsonl; cat E-0187/results.jsonl; ls E-0187/code" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v3
+ succeeded in 0ms:
+9:**Deliverable components** (kit 616e7e0; status and evidence in RESEARCH.md Now):
+10:- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+11:  equal measured runtime memory over the best static KV x state cell and the strongest published KV / state methods (KIVI g128, GGA+PW,
+12:  PM-KVQ) on the Suite v1 long-output bench, no loss on long input (long input deferred by G-99; whether the no-loss condition stays: PI reading, asked 12-20) — missing: the method (the E-0108 grid shows the best cell changes with
+13:  output length: K3S5 below 8K, R at 8-16K) and its test — in progress.
+14:  (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
+15:  derived, reviewed as a proof, with measurements for its assumptions and for the predictive assessment of every model it
+16:  proposes (scored against a simple strong rival before it is relied on or credited; G-85) — `deliverable: math` for that part
+17:  (confirmed by the user 2026-12-17, G-46; derivation process/derivations/cak1).
+18:  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+19:  than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /
+20:  MultiAlloc / HqeKV); the joint split comes after. (G-81) The short-term target is the STATE model first; KV second.
+21:  (G-90, 2026-12-18) The modelling may come from any applicable research field, not only from quantization work.
+22:  (G-97, 2026-12-19) The storage method (codec) itself may be changed so that less error builds up at the same bits: "같은 비트에서 오차가 덜 쌓이도록 저장 방식
+23:  자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨". Condition: hardware-friendly. Same measured bytes; every codec change reports its added operations and measured tok/s next to the unchanged codec.
+24:- D2 (G-31 a): dynamic KV allocation / quantization on a dense model — acceptance: same rule on dense — missing: everything — open (paused by
+25:  D-089 scope).
+26:- D3 (D-087): a packed engine that measures the runtime memory of every D1 arm at serving throughput — acceptance: codec oracle pass and
+27:  >= 6,000 generated tok/s per RTX PRO 6000 for every joint arm (the number is a PI reading of D-087 "vllm급 처리량", asked 12-20) — missing: state arms at 3.5-3.8K (engine98u) — in progress.
+41:- A score counts when it captures, per benchmark, the mechanism that moves that benchmark's score, not when it fits benchmark data; benchmark-free is not required; fresh judging items stay held out (G-7).
+42:- One procedure, objective and set of global hyperparameters for every model and length (1K-1M); demonstrate on Qwen3-8B and Llama-3.1-8B at 16-128K first (G-1).
+43:- Transformer weights come from the precomputed AWQ table, not rebuilt each run (G-13).
+44:- Memory is the equal-memory unit: byte caps name their (batch, seqlen) regime (G-11, G-28).
+45:- Literature surveys the user asked for live in knowledge/surveys/: 2026-12-10 hybrid KV+state and dynamic KV gap survey -> knowledge/surveys/2026-12-10-hybrid-kv-dynamic-kv-gaps.md (G-29; weights excluded; 3 candidates, 0 adopted).
+116:- Cycle: 4 h (wall clock, submission to scored rows; longer studies staged, smallest decisive slice first)
+117:- Compute: SLURM.
+118:  - Probes: L40S, QOS normal. The actquant docker image does NOT run on RTXPro6000.
+119:  - Benchmarks: A100-80GB or H200, QOS add_hpgpu. Same GPU type within any comparison.
+120:  - The queues are congested (hundreds pending), so expect hours of waiting.
+121:- GPUs are plentiful (PI, 12-03): many Slurm GPUs may be used at once.
+122:- Max GPU-hours per single experiment: 64. Anything larger needs PI approval (blocking escalation).
+123:- Breadth is expected: run several independent hypotheses / PoCs in parallel threads (`split`), each with its own minimal PoC, instead of one serial chain. A pending diagnostic never blocks GPU PoCs of other threads.
+124:- Code and data: `/login2-data/leesangjun/SJ/actquant/search`.
+125:  - Probes: `tests/*.py`.
+126:  - Judges: `tests/analysis/*.py`.
+127:  - Archive: `save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats` (10,520 configs with J).
+128:  - Verdict outputs: as in §4.
+129:  - Configs: `archs.csv` per arm directory.
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+- G-81 · 12-18 04:1x · "그 단기적인 목표로 state mixed precision 모델링이 기존 최신 최선 연구보다 더 좋게 나오는 거고" -> refines G-80: the short-term target is the STATE mixed-precision model beating the latest best published state modeling (GGA+PW / PACE / STEP); KV model second. Gate and first tests of G-79 candidates take the state candidate first.
+- G-91 · 12-19 05:0x · "gradient 보다 더 좋은 수학적 모델링이 존재 안하나? gradient 의 단점은 뭐고 사용할만한 아이디어나 연구를 다양한 방면에서 찾으면 안되나? 관련 프로세스를 밟아봐" -> a question and a request: (a) what are the weaknesses of gradient-based state cost modelling, (b) is there a better mathematical model than the gradient, (c) search ideas and research in many fields and follow the process. Adds an area under G-80 / G-90, suspends nothing: 
+- G-94 · 12-19 15:4x · "왜 모델링안하냐고" -> the user asks for the modelling itself, not more engine checks or a yes/no question: new G-80 plan with this as its question; record analysis of the width law (experiments/E-0157/results/width_law.md). [for: G-80; direction]
+- G-96 · 12-19 22:2x · "압축 방식(코덱) 자체를 바꾸는 아이디어가 뭔데?" -> what codec-change ideas exist; answered from the records (PW queue, error feedback, Weyl rounding, low rank + ring, scale source). The PI asked whether codec change should enter the scope; answered by G-97. [for: G-80; question]
+- G-97 · 12-19 23:3x · "같은 비트에서 오차가 덜 쌓이도록 저장 방식 자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨" -> yes to changing the codec at equal bits, on the condition that it is hardware-friendly. The user gave no number for that condition; the existing D-151 bar (packed engine >= 6k tok/s per RTX PRO 6000) stays as the deployment condition. Adds to G-80, suspends nothing. Now answered by: remedy B1 of 1219-1822-G_80-S1-2 
+- G-98 · 12-20 01:1x · "gemini 도 써라" -> use Gemini too: third blind author in idea cycles and third scout from outside the field (kit 83e81da, no daily cap); never reviews, judges, edits or codes. Works here (~/.gemini/bin/agy, test call ok 01:15). [for: all; process]
+- G-99 · 12-20 05:0x · "RULER 를 왜재는거지 긴 입력태스크라서? 긴입력은 성능 차이 없는거 알잖아. 긴입력 태스크는 잠시 미루고 긴출력에 집중" -> long-input tasks (RULER-hard, HELMET, LBv2) are deferred; scoring concentrates on long output (MATH, ZebraLogic). RULER had been run as a no-loss guard in the frozen criteria (E-0168: all arms 91.2-91.3). Acted at once: E-0169's 5 RULER lines claimed as deferred, E-0170's 2 running RULER lines stopped,
+- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with the causes; the next replan must put the model itself first (a width cost derived under subtractive dither, tested against HX1017+quad at equal byt
+- G-108 · 12-20 13:4x · "아 코덱스랑 논의하셈 그리고 왜 쓸데없는 거에 집중을 해서 진전을 못만들어내는 거지? 같이 논의해서 템플릿 문제면 이슈에 올려라" -> (a) take the model-first direction (width cost derived under subtractive dither) to Codex; (b) find with Codex why the work drifted to non-model work (selectors, rounding variants, infra) instead of the G-80 model; if the cause is the kit/template, file a kit issue.
+- G-109 · 12-20 16:1x · "프로젝트 진행에 대해 코덱스랑 전체적으로 분석해서 제안해봐" -> whole-project review, PI + Codex blind: process/consults/1220-1615-overall (compare.md). [for: all; question]
+- G-110 · 12-20 16:3x · "실험 병목이 뭐냐고 내말은" / "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" -> verdict runs are too heavy for PoC; size first tests to PoC. Check on existing rows (E-0157/E-0159, 116 MATH arm pairs, scratch capcut.py): cap 8K keeps 59% of tokens but sign agreement with 16K only 0.87 (corr 0.91), 4K 0.70; fp32 MATH 40% at 8K vs 66% at 16K: shortening the cap is not a valid PoC; cut arms
+- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+wc: E-0177/results.jsonl: No such file or directory
+ 2604 E-0181/results.jsonl
+23249 E-0185/results.jsonl
+25853 total
+{"t": "2026-12-21 23:49", "run": "r1", "result": "r1 smoke FAILED at start (no output): container aqrl_e187 lacked HOME/USER env (getpass KeyError uid 1002); recreated with aqrl_e185's env (HOME=/tmp USER HF_HUB_OFFLINE PYTHONDONTWRITEBYTECODE)"}
+{"t": "2026-12-22 00:36", "run": "r3", "result": "Kernel SCREEN (r3, L40S, state kernels of all 24 HX1017 layers, 256 rows, quad, synthetic state; median of 20): deployed gdn126s 45.5 ms/step; deferred kernel gdn187k at p=1 48.0 ms (+5.6 %) and bitwise equal to gdn126s on all 24 layers; D4 cycle 11.0/13.3/16.5 (non-commit, 0-2 pending replays) + 56.4 (commit) = mean 24.1 ms (-47 % vs deployed); Q9 cycle 8.4..25.7 (0-7 replays) + 72.9 (commit) = mean 23.1 ms (-49 %). The encode dominates the state kernel, so skipping it on non-commit writes outweighs the replay. Screen only (review v2 (4)): synthetic states, kernel-only, no tok/s, the 43.4 ms E-0169 step reference is from another GPU/plan so no step-level % is claimed; commit steps are 1.2-1.6x the deployed step (a latency spike unless commits are staggered across heads). Kernel parity vs torch replay: o_rel 3e-3 (bf16 output), O' at commit 3.4e-3 (fp8 tie flips in the rolled-out entry, as G2)."}
+{"t": "2026-12-22 01:43", "run": "", "result": "--help"}
+{"t": "2026-12-22 01:43", "run": "r2", "result": "Smoke r2 (c001, 40 writes, HX plan + D4F plan): G1 PASS (D p=1 row bitwise == R0, 57/57 steps); Q9 reconstruction from stored checkpoint + pending tuples PASS (recon_rel median 1.5e-7, max 4e-7); D-arm reference FAILED as built (torch vs Triton fp8 cast at rounding ties; fixed in the reference, see r4); funded klx path works (D4F/R0F scored vs saved HX EX log-probs)."}
+{"t": "2026-12-22 01:43", "run": "r4", "result": "Smoke r4 (c001, 40 writes, after reference cast fix): G1 PASS again (P1 == R0 bitwise). G2 accepted at fp-noise level, NOT bitwise: before the first commit D state S_rel <= 1.5e-3, read o_rel ~3e-3 (bf16 output rounding), reconstruction median 1.1e-5 (D4) / 1.5e-7 (Q9); bitwise queue parity unattainable (reduction order -> ulp -> fp8 tie flips ~700 of 65k bytes per layer per step); after commits 2-bit dithered codes amplify the noise (S_rel up to 0.08)."}
+{"t": "2026-12-22 02:19", "run": "r5", "result": "hx_06 done rc 0 (HX1017 EX/R0/arms, last HX job); all 7 HX jobs now landed; no reading before all funded jobs land (frozen scorer)"}
+{"t": "2026-12-22 02:33", "run": "r7", "result": "fd_01 done rc 0 (funded D4F job); waiting for fd_02 (r8) and fd_03 (r9) before frozen scoring"}
+{"t": "2026-12-22 02:34", "run": "r8", "result": "fd_02 done rc 0 (funded D4F job); waiting for fd_03 (r9) before frozen scoring"}
+{"t": "2026-12-22 02:43", "run": "r9", "result": "fd_03 done rc 0. STAGE 1 frozen scorer (results/stage1.json, heads187.json): PASS Q9 and D4, FAIL D4F and Q1 (as predicted). Forced-window KL(EX||arm) nats/step: T (n=40) HX 0.0213 -> Q9 0.0089 (gain +0.0124 [0.0103, 0.0146]), D4 0.0092, Q1 0.0487, D4F 0.0753; S (n=15) HX 0.0189 -> Q9 0.0100 (gain +0.0089 [0.0074, 0.0106]), D4 0.0091, D4F 0.0803. Z1 validity within +-0.002 (T -0.0009, S +0.0001). Q9 is EXACTLY equal bytes (6,997,856 B, PW queue repurposed). Funding width for a buffer loses (D4F -0.054 T / -0.061 S); deferral recovers only ~1/2 of the narrowed-width cost (D4F vs R0F within +0.016 T). Head stats (Q9 vs HX error ratio by width, T): 2b 0.94, 3b 0.66, 4b 0.46, 6b 0.25, 8b 0.13: deferral helps wide heads, barely 2-bit heads; Q9 commits 0.109/write with 5.9x error per commit. Q1 (period 1, fp8 pending) worse than HX: fp8 pending error dominates at p=1. Forced-window KL only; not accuracy."}
+ana187.py
+br184b.py
+br184q.py
+br185.py
+br187.py
+bytes187.py
+bytes187_bits.npz
+env187.sh
+gs14w187.sh
+heads187.py
+hook185.py
+hook187.py
+kb187.sh
+kbench187.py
+mkplan187.py
+mkspecs187.py
+run187.sh
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments; ls E-0177; cat E-0181/results.jsonl; grep -inE '350|discord|79.7|tok/s' E-0185/results.jsonl |cut -c1-600| tail -6; grep -nEi 'Q9|t_b|fp8|beta' E-0187/code/hook187.py|tail -28; grep -nEi 'budget|gpu.h|stage 2' E-0187/log.md|cut -c1-250|head -8; grep -nEi '730|546|1276|1,276|PACE' ../RESEARCH.md|cut -c1-340|head -12" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v3
+ succeeded in 0ms:
+calls
+code
+jobs.jsonl
+report.md
+results
+{"t": "2026-12-21 01:36", "run": "", "result": "forced replay (torch, T=512, E-0170 ref code + new arms), reduction of relative squared state error vs rtn at t=255/511: Zebra quad 23.8/29.2 (reproduces E-0170), R2 lattice psi 24.3/29.0, L1 (key*golden) 24.5/29.1, one-round hash 23.0/28.3; DeepScaleR quad 21.6/30.1, R2 22.1/30.2, L1 21.8/29.9, H1 20.5/29.1; bar >= 20 % at both steps: all pass (H1 marginal 20.5)"}
+{"t": "2026-12-21 01:51", "run": "", "result": "replay of the final candidate codec (R2 lattice phase, 23-bit d, reciprocal-product y; arm r2e): Zebra 24.3/28.8 % below rtn at t=255/511 (quad 23.8/29.2), DeepScaleR 21.9/30.2 % (quad 21.6/30.1): >= 20 % at both steps, both captures. Kernel (kb5, ms per 24-layer step, 256 rows, GPU 1): rtn 17.02, quad 27.74, R2G 18.73 (+10.1 %), R2H 18.60 (+9.3 %)"}
+{"t": "2026-12-21 02:52", "run": "", "result": "PoC 200 MATH (E-0178 items, HX1017, seed 162001, cap 16384, quad/PW K3): quad rerun on E-0181 engine (Markstein kernel) 80.5 % = E-0178 HX1017 row 80.5 %, 0 of 200 item scores differ (engine reproduces the paired baseline exactly); R2H candidate 77.5 % (cap 17.5 vs 15.5 %): paired -3.0 pp [-8.0, +2.0] vs quad -> frozen rule (reject if point < -2 or lower < -2.5): REJECT (CI contains 0; discordant items 10 vs 16)"}
+{"t": "2026-12-21 02:57", "run": "", "result": "kernel semantic check of R2H (probe copy, mixed per-row encode counters 0, 1, 2^31-1, 2^32-1 ... wrap): decode bitwise unequal 0 of 19.9 M (layer 5) / 31.5 M (layer 17) values vs torch formula; encode code mismatches 0 of 19.9 M / 31.5 M. Engine 8-item hash: quad (E-0181 copy) c088907d... reproduced; R2H 799947bb... (differs as designed)"}
+{"t": "2026-12-21 03:44", "run": "", "result": "engine warm, first 30 s (256 rows): R2H 6,258 tok/s (step 40.9 ms) vs rtn 6,432 (39.8) vs quad 5,172 (49.4); 300 s window R2H 4,390 vs rtn 4,675 vs quad 3,788; kernel target (<= +10 % over rtn) met by R2H (+9.3 %); 6,000 gate met in first interval, not in sustained window by any codec"}
+{"t": "2026-12-21 03:44", "run": "", "result": "extended paired set (post hoc, not frozen): R2H vs quad on 730 disjoint MATH +2.9 pp [-0.1, +5.9]; pooled 930 +1.6 [-1.0, +4.2]; PoC 200 frozen rule: R2H -3.0 [-8.0, +2.0] REJECT, control quad+table -2.5 [-8.0, +3.0]"}
+{"t": "2026-12-21 07:25", "run": "", "result": "F5 frozen run R2H vs quad (fixed prefill), 730 MATH + 546 Zebra x 2 seeds: MATH acc +0.89 [-1.23,+3.01], cap -0.21, finished +0.83; Zebra acc -0.46 [-2.29,+1.37], retention -0.72 [-2.09,+0.64]; margin 2.64 pp (2 x SE 1.32); NON-INFERIOR both; quad rows text-identical to E-0178"}
+3:{"t": "2026-12-21 19:44", "run": "", "result": "Phase A (200 fresh batch-c items, free to 16,384, paired by item): nostop QQ 71.0 [64.5, 77.0], JE 59.5 [53.0, 66.0], OE 79.0 [73.5, 84.5], EE 63.0 [56.5, 69.5] %. EE - JE = +3.5 pp [-1.5, 8.5]: the all<J sign replicates (E-0184 +5.5 [1.0, 10.5]) but the CI includes 0 (prediction met: sign yes, CI may include 0). Rescues vs QQ: JE +11.5 [6.5, 17.0], EE +8.0 [3.5, 13.0], OE -8.0 [-13.0, -3.5] (exact state on the 21 outside-J layers INCREASES nontermination); interaction -4.5 [-11.5, 2.5]; discordant JE-stops/EE-not 17, EE-stops/JE-not 10. By tas
+44:{"t": "2026-12-21 22:21", "run": "r41", "result": "HEADROOM DEV VERDICT (frozen design; 350 dev items, paired, same seeds, full cap 16,384, gs14 L40S): FP32 state (EE) vs deployed HX1017+quad (HXR0). Pooled: acc 88.0 vs 79.7, d_acc +8.3 pp [+4.0, +12.6]; d_cap -4.3 [-8.0, -0.6]; d_finished_wrong -4.0 [-6.3, -2.0]; discordant 44 EE-only / 15 HX-only. MATH200: 85.0 vs 80.5, +4.5 [-1.5, +10.5] (cap -1.0 [-6.5, +4.5], finished-wrong -3.5 [-6.0, -1.0]); HXR0 80.5 equals the E-0183 HX1017 MATH200 score. Zebra150: 92.0 vs 78.7, +13.3 [+8.0, +18.7] (cap -8.7 [-13.3, -4.7], finished-wrong -4.7 [-8.0
+3:Deployed step (codeq/gdn126s._sts, E-0185 17:52 notes): decode stored O (2-bit: subtractive quad decode, phase TT - 1), S = O + 8 fp8 PW
+4:terms, read o = (A S + beta k v^T)^T q (queue key factors re-rounded to fp8 after A), then O' = A_t O + r0 v0^T (the oldest queue entry rolls
+5:into the matrix), encode O' (phase TT); queue shifts once (new entry fp8(beta k), fp8(v)); TT += 1 per row per step.
+16:  This is a simulation of the replay buffer: D stands for the p - 1 stored (k, g, beta, rolled-out queue entry) tuples replayed at read
+19:  (driver action stopq@all at t_b: f32 := deployed effective state, queue zeroed). After each kernel write:
+20:    non-commit: the write's value is the stored fp8 one: S += beta k (v8 - v)^T, v8 = fp8(v) with fp16 scale (264 B slot); the read of
+27:  quantisations (own fp8 queue arithmetic, own O_ref, commits quantised through the same codec into a spare row), compared per step with
+45:def tl_fp8(y):
+52:def fp8_rows(x, scale_dtype=torch.float32):
+53:    """gdn98k._fp8 along the last axis: amax / 448 scale (optionally rounded to fp16 first), IEEE division, the kernel's cast -> (codes e4m3, scale)"""
+57:    c = tl_fp8((x / safe[..., None]).clamp(-448.0, 448.0))
+61:def fp8_val(c, s): return c.float() * s[..., None]
+93:        if not getattr(s, '_dt', False): s._dt = True; print(f'[hook187] input dtypes q {qc.dtype} k {kc.dtype} v {vc.dtype} g {gc.dtype} beta {bc.dtype}', flush=True)
+146:                    c8, s8 = fp8_rows(v[r], torch.float16); dv = fp8_val(c8, s8) - v[r]
+162:            p = SF.fp8_vals(d['qp'][r, i], d['qps'][r, i]); vv = SF.fp8_vals(d['qv'][r, i], d['qvs'][r, i])
+203:            Rc, Rs = fp8_rows(Ap); Rv = fp8_val(Rc, Rs)
+212:            pc, ps = fp8_rows(bk); vc8, vs = fp8_rows(vh)
+224:                c8, s8 = fp8_rows(vh, torch.float16); v8 = fp8_val(c8, s8); tup = (kh, ar, br, br[:, None] * kh, v8)
+229:        # pending tuples (k, a, beta, key factor, value), replayed in order; must equal the arm's matrix state
+4:- Budget: 24 GPU-h
+10:- 2026-12-21 23:27 review v1 answered: Taken all. (1) Add an unfunded diagnostic arm D_p at unchanged HX1017 widths (excess memory allowed for this forced diagnostic only) next to funded D_p, WB and HX on identical histories: unfunded-vs-HX tests 
+14:- 2026-12-21 23:36 ideas i1 decision (Fable: read-averaged injection law D_h(p) = e_h L_h / p under subtractive dither; rival PACE Eq.5 (1-a^2)/(1-a^{2p}); price-free rule: raise p_h while s p_h < 2048/log2 r_h): law-fitting arms NOT added now (co
+16:- 2026-12-21 23:36 BYTES FROZEN (CPU, code/bytes187.py -> results/bytes187.json; lib157 ledger: sum hb(b_h) + FIX, FIX = 8 x 264 B queue x 768 + 96 = 1,622,112; HX1017 = 6,997,856 checked; HX hist 2:421 3:163 4:98 6:68 8:18). Layouts per value hea
+31:- 2026-12-22 00:29 STATE: r5 running (hx_00..06 on gs14 GPUs 5/6/7, ~8 s per window step with 48 rows -> ~40 min per job, 3 waves); r3 kernel screen still compiling Triton specialisations (no timing yet). Next: fd_00 (needs hx_00 + hx_01 EX log-pr
+6:- Goal status: G-80 state cost model beats published state methods at equal memory: NOT MET; KV cost model: NOT MET. Best checked: Eq. 8 DP vs native published controls (E-0177): 7 MB vs GGA+PW MATH +22.7 (+39.0 with quad); 9.1 MB vs STEP+PW MATH +14.1, Zebra +4.6; 10.9 MB vs PACE MATH +12.5, Zebra +1.7. Own cost B2 not adoptable (Zebra
+7:- Investigations: E-0185 (root cause of state-error damage: future-read subspace; circularity cross-scoring test frozen, gs14); E-0186 (read-subspace mechanism in non-GDN state models: pilot SUPPORTED for Qwen GDN 7 b X/F 0.88 and Nemotron Mamba-2 10 b X/F 0.86, n=4 each, simplified harness; causal past-read basis V/F 0.89 Mamba-2 vs 0.
+9:- Next: E-0187 stage 1 -> stage 2 free generation vs HX1017+quad, GGA+PW, STEP, PACE; per-head damage law D_h(p,w) ~ e_h L_h / p fitted on calibration, tested held-out (route to our per-head price).
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments; grep -nEi '7 MB|PACE|STEP|7,|tok/s|seed' E-0177/report.md|cut -c1-360|head -25; grep -nEi '730|546|holdout|fresh|remaining' E-0178/report.md E-0181/log.md|cut -c1-340|tail -12; grep -nE 'NOQ|NPEND|pending|store\\(' E-0187/code/kbench187.py |head -24; grep -nEi 'prior|PACE|phase|D2|FABsum|control|test' E-0187/reviews/v3/step.md|cut -c1-235|tail -24; grep -nE '"'^(13[0-7]|8[7-9]|9[0-9]):'"' <(grep -n . ../CHARTER.md)|cut -c1-250" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v3
+ succeeded in 0ms:
+5:## 12-20 17:12 result (p1 main, 441 MATH + 546 Zebra x 2 seeds; simultaneous 95%)
+7:- 7 MB vs GGA+PW: MATH +22.7 [17.2, 28.1] nearest, +39.0 [33.0, 45.1] with quad; Zebra +50.8 / +51.9.
+8:- 9.1 MB vs STEP+PW: MATH +14.1 [9.3, 18.9] (quad +13.3); Zebra +4.6 [2.0, 7.1].
+9:- 10.9 MB vs PACE-4/8: MATH +12.5 [7.5, 17.5] (quad +12.8); Zebra +1.7 [-0.1, 3.6] (quad +2.1 [0.4, 3.8]).
+10:- Finished accuracy unchanged in every MATH contrast (|diff| <= 1.2): the whole gain is fewer caps. quad helps only at 7 MB (MATH +16.3; Zebra finished acc 98.3 -> 84.7 at d7q).
+11:Caveats before any claim: STEP RC0/RC1 path parity not verified; PACE ran on its native engine (different sampler/batch) -> 10.9 MB contrast is reference only. Credit = allocator over a published cost, not our cost model (G-80 still not met).
+E-0178/report.md:16:| HX1017 (control, fresh) | 80.5 | 15.5 | |
+E-0178/report.md:23:Confirmation launched 20:57 (conf178.sh): HX1017 vs B2, 730 other MATH + 546 Zebra x 2 seeds, gs15 GPUs 0-7.
+E-0178/report.md:25:## 12-20 21:27 confirmation (conf178.sh; 730 MATH not in the PoC + 546 Zebra, seeds 162001/162002, quad/PW, K3, 6,998,368 B; paired by item)
+E-0178/report.md:26:- MATH: B2 84.5 vs HX1017 78.3: +6.2 pp [+4.0, +8.4] (730 items), cap 12.0 vs 15.7.
+E-0181/log.md:18:- 2026-12-21 03:44 DONE (executor): cause of table 1-ulp = compiler mul+add pairing pattern in reductions (+ layout of reduce operand), not psi; no bit-identical fast quad. R2H (R2 lattice psi, 23-bit d, reciprocal y, direct level) state kernel +9.3 % over rtn (18.60 vs 17.02 ms; quad 27.74), engine first-30s 6,258 vs rtn
+E-0181/log.md:20:- 2026-12-21 03:44 result: extended paired set (post hoc, not frozen): R2H vs quad on 730 disjoint MATH +2.9 pp [-0.1, +5.9]; pooled 930 +1.6 [-1.0, +4.2]; PoC 200 frozen rule: R2H -3.0 [-8.0, +2.0] REJECT, control quad+table -2.5 [-8.0, +3.0]
+E-0181/log.md:26:- 2026-12-21 07:25 result: F5 frozen run R2H vs quad (fixed prefill), 730 MATH + 546 Zebra x 2 seeds: MATH acc +0.89 [-1.23,+3.01], cap -0.21, finished +0.83; Zebra acc -0.46 [-2.29,+1.37], retention -0.72 [-2.09,+0.64]; margin 2.64 pp (2 x SE 1.32); NON-INFERIOR both; quad rows text-identical to E-0178
+E-0181/log.md:32:- 2026-12-21 07:50 check c1 answered: Taken: prefill still uses the old d170 codec while decode uses R2H, so the 200-item reject and the 730 'no loss' both rest on a mixed codec; noise attribution, impossibility claim and the layer-5 denominator withdrawn/corrected. Settle_by adopted: prefill fixed, instrumented multi-chu
+12:- Latency: commit steps 1.2-1.6x a deployed step (r3 screen). Report packed peak bytes, ops, and comparative tok/s; stagger commits across heads (phase offset per head, bytes unchanged) only if tok/s falls below 6k/s per RTXPro6000.
+15:Cost: 5 arms x 1,276 items x ~16k tokens; on RTXPro6000 Slurm + gs14 (the E-0177 rate); estimate ~10 GPU-h of the remaining ~11 in budget; if it exceeds, run Q9 vs HX first (decisive), controls second (already measured vs HX in E-01
+27:- **PACE** ([arXiv:2610.29545](https://arxiv.org/html/2610.29545), §3.1, Eq. 5, §5.2–5.3, App. A Table 3, Limitations). It rounds once every d_P tokens and buffers (a, k, v). d_P is one global value per configuration. Eq. 5 is E_h =
+42:- PACE prices the error at the commit instant, under nearest rounding, where independence is an assumption. It never trades p against bits.
+45:- Remedy B2 of 1220-0646 (not run) copied the PACE form.
+55:- This holds for every head, whatever its decay, and equally in every direction, so it also holds in the future-read subspace that carries 87 % of the KL (`finding_exp1.md:15`).
+58:**Rival (PACE Eq. 5 used as the price).** The ratio is (1−a²)/(1−a^{2p}), so fast heads gain almost nothing. At a = 0.7, p = 8 the rival predicts 0.51 and H predicts 0.125.
+60:**Second rival.** Injections are not independent, because the quad phases or clamp overload at 2 bits correlate them (derivation wlw1: the lag covariances decide). The slope is then not −1.
+62:**Cheapest test** (forced replay, no byte matching, under 1 GPU-h).
+114:**Control if the cause is wrong.** Per-step commit with the dither phase advanced once per 8 steps (t → ⌊t/8⌋). This gives the same phase sequence with 8× more injections. If it gains as much, the effect is the phase, not the injec
+116:**Nearest published.** PACE decides one global d_P and ranks heads for 8 bits by commit-instant E_h under nearest rounding. This rule prices period and width in one objective by the read-averaged 1/p law under dither, and stops by 
+120:- 1220-0646 B2. Its PACE-form objective is the rival here.
+149:Test overlapping and disjoint replay at identical period, widths, buffer reservation and dither sequence. Independently compare the longest feasible disjoint period. Reject the overlap explanation if retaining the tail produces no 
+165:The width-cost model to test is the realized per-head read error under this checkpoint recurrence at each candidate width, against immediate-writeback error at the same width. Replay preserves cross-write terms. Require correct pro
+167:**Cost and controls.** Steady state averages 3.5 transitions and 0.5 encodings per token per head. Fuse replay by value tiles without global temporary matrices. Compare HX1017+quad, period-two disjoint, period-four disjoint, and im
+171:**Prediction and retirement.** Incumbent development accuracy is 80.5% MATH and 78.7% ZebraLogic. Candidate accuracy is unknown. Lock all arms before fresh paired 16,384-token generation and score correctness, caps and finished err
+189:  - The blocked/FABsum family ([Blanchard, Higham, Mary 2020](https://epubs.siam.org/doi/pdf/10.1137/19M1257780); I saw it only through search snippets, the PDF did not open) cuts the error constant roughly n/b times by rounding th
+202:**The derivation.** Under subtractive (quad) dither, each re-encode error is independent of the state, which is the independence assumption of the summation model. Commit every p steps, keep the writes in between exact, and average
+223:**Cheapest test.** Replay the 40 capped T histories with E-0185's readout (one GPU job on existing code paths). Arms: p ∈ {1, 2, 4, 8}, with the FP8 log at fixed widths.
+227:## 4. Idea: deferred-commit log in the PW-S8 bytes (FABsum rule)
+235:- Stagger the commit phase by head (head h commits when t ≡ h mod 8) so the load per step stays flat. This is standard load levelling from operations.
+248:- Accuracy: unknown. Run the KL test first. The ceiling is +8.3 pp.
+254:**Control.** Use the same unpropagated FP8 log with p = 1 (commit every step; same bytes and same format). If that arm gets the gain, the cause is that the branches are no longer re-rounded, not the fewer state re-encodes.
+261:3. A KL-level kill test runs before any accuracy job.
+76:87:- Decision: hybrid joint KV + recurrent-state allocation by length (G-31). Model Qwen3.5-4B (verdicts), weights W4 AWQ awqclipstd
+77:88:  (fixed), thinking chat template, sampler = model's recommended (temperature / top-p / top-k), per-item seed SEED_BASE + idx.
+78:89:- Long output: MATH test (EleutherAI/hendrycks_math), items short200 (Level 1-2, seed 100121) + e90 (E-0090) + new200 (E-0097),
+79:90:  generation cap 16,384 tokens (D-086), scorer finalize87 (boxed answer, capped = 0); bins by own / fp output length <4K, 4-8K, 8-16K, cap.
+80:91:- Long input (DEFERRED 12-20, G-99: no scoring until the user lifts it; long output only): RULER-hard (multikey NIAH-3, variable tracking, cwe, qa_2) at 8K / 16K / 32K, 50 generated instances per task and length,
+81:92:  string-match scorer (E-0106 run106 / tasks99); bins = input length.
+82:93:- Arms (joint grid, KV g128 = KIVI K per channel / V per token, groups of 128, Hadamard, recent tokens bf16 until the group completes):
+83:94:  KV {4, 3, 2} x state {fp32, GGA+PW 5.78 b}; A0 = bf16 KV + fp32 state reference.
+84:95:- Memory unit: bytes per sequence = KV payload + g128 scales / zeros + bf16 window + state codes + PW queue, at the item's length.
+85:96:- Runtime: research iterations on stock vLLM 0.35 with fake quantization of KV and state at the packed codec's exact values (D-088);
+86:97:  measured-runtime-memory claims on the packed engine (engine98t / engine98k). Baselines: strongest published (frontier.md), their
+87:98:  released code where it exists.
+117:130:- Running a GPU job:
+118:131:  - Wrap the command in the docker job script: `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && py
+119:132:  - Submit it with sbatch as in `process/site_notes.md` (job name `aqrl_*`, START / EXIT log stamps, a jobs.jsonl line per run). It runs inside the search directory in the container. (12-07: the engine and `python -m rloop job` are gone.)
+120:133:  - CPU analysis: `sbatch -p cpu-max10 -q nogpu --job-name=aqrl_<name> ... sbatch/actquant/cpu_job.sh python3 -u <script>`. Never heavy work on the login node. Every Slurm job of this project is named `aqrl_*`.
+121:134:  - Raw arrays and other result files above ~50 MB go to `/data-store1/leesangjun/SSD/SJ/actquant_rloop/<E-id>/` with a pointer file in `results/`; experiment folders are copied into every model call.
+122:135:- Every new probe gets a one-item smoke job (results/smoke/) before the full run, wrapped like every job. (12-04: E-0023's prose one-item line failed with rc 127.)
+123:136:- Smoke-test every new probe on ONE item before submitting. Two jobs were lost on 12-02 to an OOM and a missing no_grad.
+
+codex
+The records show that STEP and PACE ran at larger budgets, and the proposed item sets already informed earlier decisions. I’ll check the packed kernel and the item records to see what can support a clean comparison.
+exec
+/bin/bash -lc "cd ../../../..; cd experiments; grep -nEi 'NOQ|NPEND|pending|store\\(' E-0187/codeq/gdn187k.py |tail -35; grep -nEi 'zebra|546|disjoint' E-0185/log.md |cut -c1-290|tail -8; grep -nEi 'bytes|pace|step' E-0177/results/*.md |cut -c1-230|head -12; grep -nE '("'^[[:digit:]]|''^[-*])'"' E-0178/report.md|grep -E '27:|28:|29:|30:'; grep -inE 'fresh|unused|546|zebra' E-0183/log.md|cut -c1-280|tail -5; grep -n 'Q1\\|Q9\\|commit' E-0187/code/hook187.py|tail -15" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v3
+ succeeded in 0ms:
+158:            tl.store(C32 + wb + kk[:, None] * RW + g[None, :], w.to(tl.int32, bitcast=True))
+161:            tl.store(CODES + cbase + kk[:, None] * RB + cc_[None, :], off.to(tl.uint8))
+168:                    tl.store(CODES + cbase + kk[:, None] * RB + g[None, :] * 3 + j, ((word >> (8 * j)) & 255).to(tl.uint8))
+175:                    tl.store(CODES + cbase + kk[:, None] * RB + g[None, :] * nbg + j, ((word >> (8 * j)) & 255).to(tl.uint8))
+214:        tl.store(AUX + abase + kk * (V // 32) + cb, rg.to(tl.float16))
+215:        tl.store(AUX + abase + K * V // 32 + cc_, c.to(tl.float16))
+219:                tl.store(AUX + abase + kk, rfv.to(tl.float16))
+220:        tl.store(AUX + abase + K + cc_, c.to(tl.float16))
+225:          PK, PG, PB, PRC, PRS, PVC, PVS, NPEND, SLOT, SMAX: tl.constexpr, ENC: tl.constexpr, NOQ: tl.constexpr,
+260:            tl.store(O + pid * V + cc_, o.to(tl.bfloat16))
+261:            tl.store(AUX32 + a32 + off2, st)
+280:            for ip in range(0, NPEND):     # E-0187: replay the pending writes on top of the checkpoint (exact for the intermediate tokens)
+287:                if NOQ:
+317:            tl.store(O + pid * V + cc_, o.to(tl.bfloat16))
+319:                tl.store(AUX + abase + off2, st.to(tl.float16))
+322:                    tl.store(X + xbase + off2, om)
+327:                    tl.store(X + xbase + off2, om)
+338:                    tl.store(AUX + abase + kk, rfv.to(tl.float16))
+358:                tl.store(AUX + abase + kk, rfv.to(tl.float16))
+362:                tl.store(PK + (ps_ * HK + h // REP) * K + kk, tl.load(Kp + hk * K + kk))
+363:            tl.store(PG + ps_ * H + h, tl.load(Gp + pid)); tl.store(PB + ps_ * H + h, tl.load(Bp + pid))
+364:            if NOQ:
+366:                tl.store(PVC + (ps_ * H + h) * V + vall2, vcn.to(tl.uint8, bitcast=True)); tl.store(PVS + ps_ * H + h, vsn.to(tl.float16))
+369:                tl.store(PRC + (ps_ * H + h) * K + kk, r0c.to(tl.uint8)); tl.store(PRS + ps_ * H + h, tl.sum(tl.where(jj == 0, Rs, 0.0), 0))
+371:                tl.store(PVC + (ps_ * H + h) * V + vall2, v0c.to(tl.uint8)); tl.store(PVS + ps_ * H + h, tl.sum(tl.where(jj == 0, tl.load(QVS + qr), 0.0), 0))
+381:            tl.store(QP + qs[:, None] * K + kk[None, :], Rc.to(tl.uint8, bitcast=True), mask=sm[:, None] & (kk[None, :] < K))
+382:            tl.store(QPS + qs, Rs, mask=sm)
+383:            tl.store(QV + qs[:, None] * V + vall[None, :], Vc, mask=sm[:, None] & (vall[None, :] < V))
+384:            tl.store(QVS + qs, Vs, mask=sm)
+386:            tl.store(QP + ql * K + kk, pc.to(tl.uint8, bitcast=True)); tl.store(QPS + ql, ps * live)
+387:            tl.store(QV + ql * V + vall, vc.to(tl.uint8, bitcast=True)); tl.store(QVS + ql, vs * live)
+392:def step7(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, pend, npend, slot, enc, noq=0, NW=4, chk=False, per=None, mode=None, msel=-1, qsh=1, dm=0, tt=None, sb=None, ly=0):
+394:    prs [MF,S,H] f32, pvc [MF,S,H,V] u8, pvs [MF,S,H] f32 (D) | f16 (Q)); npend = writes to replay on top of the stored checkpoint; enc = 1 commit
+395:    (encode O'), 0 append this write's tuple at `slot`; noq = 1: no PW queue (Q layout: pending key factor = beta k; run with qsh = 0)."""
+406:                         pend['pk'], pend['pg'], pend['pb'], pend['prc'], pend['prs'], pend['pvc'], pend['pvs'], int(npend), int(slot), S, int(enc), int(noq),
+49:- 2026-12-21 19:44 result: x4 answer window (160 struct items: 120 fresh batch d + 40 batch c; paired; format retained = JSON with all required keys after the last </think>): HX1017 85.0 [79.4, 90.0], B2T 89.4 [84.4, 93.8], EE 93.1 [88.8, 96.9] %. B2T deficit NOT reproduced: HX - B2T = 
+54:- 2026-12-21 19:53 result: Prediction FAILED (answer window): the E-0183 / E-0184 B2T Zebra format failure did not transfer to fresh JSON prompts: HX - B2T format retention -4.4 pp [-10.6, +1.3] on 160 struct items, and the fresh-JSON format loss is almost all non-stopping, not a wrong 
+125:- 2026-12-21 22:01 HEADROOM DEV VERDICT (review 1221-2145, task 3), design frozen before any output: FP32 state (EE = stopq on all 24 GDN layers from t=1, the mode-0 fp32 slab, bitwise equal to the F32 plan per the E-0184 parity gate; K3, W4 unchanged) vs deployed HX1017+quad (HXR0), o
+128:- 2026-12-21 22:02 run E-0185-r41 started (8 GPU x 0.7 h, code 5cbca4b2119cd5d9): headroom dev verdict on gs14: 8 jobs dev_00..07 (HXR0 + EE, math200 + zebra150, free to 16,384, graph), one per gs14 L40S GPU
+148:- 2026-12-21 22:21 result r41: HEADROOM DEV VERDICT (frozen design; 350 dev items, paired, same seeds, full cap 16,384, gs14 L40S): FP32 state (EE) vs deployed HX1017+quad (HXR0). Pooled: acc 88.0 vs 79.7, d_acc +8.3 pp [+4.0, +12.6]; d_cap -4.3 [-8.0, -0.6]; d_finished_wrong -4.0 [-6.
+27:- ZebraLogic: B2 24.2 vs HX1017 85.9: -61.7 pp [-64.8, -58.5], cap 21.5 vs 12.3; finished accuracy 30.8 % vs 97.9 %.
+28:- Cause read from outputs: 435 of B2's 593 wrong finished Zebra answers drop the required "solution" object (reasoning text only, often correct
+30:- Verdict: B2 not adoptable. Lesson: B2's layer sensitivity S_l came from teacher-forced reasoning-token boundaries on non-benchmark reasoning
+15:- 2026-12-21 07:14 STOP (coordinator, root-cause only): 14 unstarted queue lines pre-claimed so they never launch (B2cT_zebra150, HX1017_zebra150, H0_5/H6_11/H12_17/H18_23 math200+zebra546, CTRL x2, B2old x2); 9 lines already running/claimed finish (HX1017 math200+zebra546, B2
+16:- 2026-12-21 07:35 result: B2T MATH200 83.5 vs HX1017 80.5 (+3.0 [-2.0,+7.5]); B2T Zebra546 acc 24.7 vs 84.4, retention(all) 25.8 vs 84.8; B2cT MATH 21.0 (-62.5 vs B2T); C5q MATH 54.0 (-26.5 [-33,-20] vs HX1017, -14.5 vs DB7T 68.5); C5q Zebra150 84.7 vs DB7T 68.0; hybrids/cont
+17:- 2026-12-21 07:35 all started lines finished, finding at experiments/E-0183/results/finding.md; hybrids/CTRL/B2old/HX Zebra150 not run (coordinator stop). Next: nothing queued.
+21:- 2026-12-21 07:50 check c1 answered: Taken: C5q LOSES to DB7T on MATH (-14.5 pp) and wins on Zebra150 (+16.7); P2 only partly held (+3.0 vs frozen +4..+9), P3 probability restated as frozen; budget effect (B2old 512 B higher) not excluded; retention numbers are different metr
+22:- 2026-12-21 07:50 learned amended after c1: C5q DP plan: MATH -26.5 vs HX1017, -14.5 vs DB7T; Zebra150 +16.7 vs DB7T; B2's MATH gain at equal bytes is +3.0 [-2.0,+7.5] (not resolved); B2c loses 62.5 pp, so per-layer sensitivity matters
+7:Arm 'D' (PW queue KEPT; cfg p, t0): the matrix is re-quantised only at commits (window write i = n - t0, commit iff (i + 1) % p == 0).
+8:  Between commits the stored codes stay the checkpoint O_c (codes / aux restored after the kernel; TT restored by the driver, so the kernel
+12:    commit: encode O_t with the engine codec (hook185 reenc = statecodecs.fit_codes as patched by d170, phase te = TT), D = 0.
+14:  the row IS the deployed row (gate G1: bitwise). cfg force=1 re-encodes every commit through reenc even when D = 0 (row Z1: codec-path
+20:    non-commit: the write's value is the stored fp8 one: S += beta k (v8 - v)^T, v8 = fp8(v) with fp16 scale (264 B slot); the read of
+22:    commit:     S := dec(Q(S)) (reenc into the row's unused codes + dec_O, phase = own commit counter starting at TT(t0), consecutive)
+25:  commits the residual energy ||dec(Q(O)) - O||^2 (R0 / Z1: every write; D / Q: commit writes).
+27:  quantisations (own fp8 queue arithmetic, own O_ref, commits quantised through the same codec into a spare row), compared per step with
+83:    def commit(s, r):
+88:        s.tt_restore = {r for r, c in s.arms.items() if c['kind'] == 'D' and r in s.live and s.win(r) and not s.commit(r)}
+106:            if c['kind'] == 'D' and not s.commit(r): saved[r] = (d['codes'][r].clone(), d['aux'][r].clone())
+111:                # stored checkpoint: encode it once with the deployed codec at phase TT (its error is charged), then commits continue at TT + 1, ...
+120:            c = s.arms[r]; ia = torch.tensor([r], device=s.dev); stt = s.st.get((r, j)); com = s.commit(r)
+166:    # ------------------------------------------------------------------ stats-only rows (R0: deployed path, every write is a commit)
+197:        out = dict(step=s.n[r], j=j, commit=bool(com))
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments/E-0187; grep -nE 'QSH|NOQ|om =|vsn|_fp8|beta|ar =|st =|st \\+|o =|tl.exp|TT ' codeq/gdn187k.py |tail -40; grep -nEi 'stopq|t_b|t0|Q9' code/br187.py|head -14; grep -nEi 'T |S |histories' results/prereg.md|cut -c1-250|head -10; grep -n 'DEV VERDICT .*design' ../E-0185/log.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v3
+ succeeded in 0ms:
+2:encode only when ENC, append of the write tuple otherwise; NOQ = Q layout without the PW queue). Used for the latency gate and a kernel parity
+23:from gdn98k import _fp8, _half
+102:            lo = tl.load(CODES + cbase + kk[:, None] * RB + bi).to(tl.int32)
+200:        sst = rr * c[None, :]
+225:          PK, PG, PB, PRC, PRS, PVC, PVS, NPEND, SLOT, SMAX: tl.constexpr, ENC: tl.constexpr, NOQ: tl.constexpr,
+227:         L2: tl.constexpr, CB: tl.constexpr, NC: tl.constexpr, BC: tl.constexpr, QSH: tl.constexpr = 1, CHK: tl.constexpr = 0,
+232:    co = tl.load(META + h * 4 + 1); ao = tl.load(META + h * 4 + 2)
+240:    a = tl.exp(tl.load(Gp + pid).to(tl.float32)); beta = tl.load(Bp + pid).to(tl.float32)
+241:    bk = beta * k
+244:        te = tl.load(TT + r).to(tl.uint32); tp = te - 1; seedv = tl.load(SB + r).to(tl.uint32); kbase = ((LY * 64 + h) * 128).to(tl.uint32)
+255:            st = s * a
+257:            delta = (v_ - kv) * beta
+258:            st = st + k[:, None] * delta[None, :]
+259:            o = tl.sum(st * q[:, None], 0)
+266:        Rc, Rs = _fp8(Ap, 1)
+285:                ai = tl.exp(tl.load(PG + pb * H + h).to(tl.float32)); bi = tl.load(PB + pb * H + h).to(tl.float32)
+287:                if NOQ:
+298:                delta = (v_ - kv) * beta
+299:                o = a * (tl.sum(q[:, None] * x, 0) + tl.sum(pq[:, None] * Vb, 0)) + delta * kq
+307:                st = s * a
+309:                delta = (v_ - kv) * beta
+310:                st = st + k[:, None] * delta[None, :]
+311:                o = tl.sum(st * q[:, None], 0)
+313:            o = o.to(tl.bfloat16).to(tl.float32) + dl
+314:            om = a * (x - bk[:, None] * t[None, :])
+316:            om = om + r0[:, None] * v0[None, :]
+348:                    bkx = beta * kx
+364:            if NOQ:
+365:                vcn, vsn = _fp8(tl.load(Vp + pid * V + vall2).to(tl.float32), 0)
+366:                tl.store(PVC + (ps_ * H + h) * V + vall2, vcn.to(tl.uint8, bitcast=True)); tl.store(PVS + ps_ * H + h, vsn.to(tl.float16))
+372:        if QSH:
+375:            pc, ps = _fp8(beta * k, 0)
+376:            vc, vs = _fp8(tl.load(Vp + pid * V + vall).to(tl.float32), 0)
+395:    (encode O'), 0 append this write's tuple at `slot`; noq = 1: no PW queue (Q layout: pending key factor = beta k; run with qsh = 0)."""
+408:                         DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, SP=0, DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False)
+1:"""E-0187 driver = E-0185 br185 (br184q composition: HX1017 + quad, fixed dither decode in stopq / eff_from; forced / free rows; actions incl.
+2:stopq@layers; KL(p_ref || p_row) per step with klref) with hook187 rows ('arm187': dict(kind D|Q|R, p, t0, nw, force, ex=<EX rid>, ref)).
+18:    p.add_argument('--stat-from', type=int, default=16, help='stats are stored from t_b - this')
+34:    t0 = time.time(); hook = None
+47:            if x['hist'] and len(x['hist']) > 0 and (x['t_b'] > 0 or x['after'] == 'forced'): tk = int(x['hist'][0])
+52:            it['sched'] = sorted([(int(t), list(ac)) for t, ac in x.get('sched', [])] + ([(int(x['t_b']), list(x['actions']))] if x.get('actions') else []), key=lambda z: z[0])
+53:        print(f'[br187] admitted {len(rows)} rows {time.time() - t0:.0f}s', flush=True)
+108:                if 'lp_save' in it and x['t_b'] <= n: it['lp_save'].append(lsm[r].half().cpu())
+111:                if n >= x['t_b'] - a.stat_from: it['st'].append([round(v, 4) for v in S[r]])
+116:                print(f'[br187] {now - t0:.0f}s steps {steps} live {len(live)} {steps / (now - tl0):.2f} steps/s', flush=True); last = now
+117:    wall = time.time() - t0
+122:            f.write(json.dumps(dict(rid=x['rid'], group=x['group'], t_b=x['t_b'], after=x['after'], kind=x['kind'], actions=x.get('actions', []), sched=x.get('sched', []),
+123:                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+125:            if it.get('lp_save'): torch.save(dict(n0=x['t_b'], lp=torch.stack(it['lp_save'])), a.out + f".lp_{x['rid']}.pt")
+1:# E-0187 stage-1 preregistration (frozen before any stage-1 output; smoke = gates only)
+3:Question: does deferred commit reduce forced-window damage at equal bytes vs the deployed HX1017+quad (6,997,856 B), on all GDN heads?
+5:Data: the E-0185 forced histories (T = 40 capped HX1017 MATH, S = 15 capped HX1017 JSON), t_b = 1024, window W_h writes (256 for all
+6:but a few), forced along the history; all rows of a history in one job (HX jobs hx_00..06, plan HX1017; funded jobs fd_00..03, plan D4F.pt
+9:Measure: per history and arm, mean over window steps n in [t_b, t_b + W) of KL(EX || arm), EX = the HX job's exact-state row from the
+10:deployed boundary state (stopq at t_b). Funded arms (R0F, D4F) are scored against the SAME HX EX distribution (saved full log-probs,
+11:klx). Gain(arm) = KL(EX || R0) - KL(EX || arm) per history (positive = less damage), history bootstrap 2000, seed 0, within stratum.
+13:Arms: R0 = HX1017+quad deployed (incumbent; = WB, which collapses: the allocator without buffer returns HX1017 exactly);
+14:Z1 = codec-path control (torch re-encode every write); D4 = deferred commit p=4, PW queue kept, HX widths (+916,992 B: over budget,
+15:diagnostic); Q9 = PW queue re-purposed as 8 pending 264 B slots, commit period 9, HX widths, boundary state encoded once at t_b
+125:- 2026-12-21 22:01 HEADROOM DEV VERDICT (review 1221-2145, task 3), design frozen before any output: FP32 state (EE = stopq on all 24 GDN layers from t=1, the mode-0 fp32 slab, bitwise equal to the F32 plan per the E-0184 parity gate; K3, W4 unchanged) vs deployed HX1017+quad (HXR0), on the E-0183 dev items (E-0180 poc math200 + zebra150), free to the 16,384 cap, both rows of an item in the same job, row seed 162001 + idx (run170's), graph mode. Scoring = E-0169 score169 (math finalize87; zebra tasks99 exact; capped = wrong). Report per task and pooled: accuracy, cap rate, finished-wrong rate and EE - HX with item-bootstrap 95 % CIs (d_acc = -d_cap - d_finished_wrong). 8 jobs x 88 rows on gs14 (8 L40S). No Wq03 run. code: mkspecs185.py dev, dev185.py.
+148:- 2026-12-21 22:21 result r41: HEADROOM DEV VERDICT (frozen design; 350 dev items, paired, same seeds, full cap 16,384, gs14 L40S): FP32 state (EE) vs deployed HX1017+quad (HXR0). Pooled: acc 88.0 vs 79.7, d_acc +8.3 pp [+4.0, +12.6]; d_cap -4.3 [-8.0, -0.6]; d_finished_wrong -4.0 [-6.3, -2.0]; discordant 44 EE-only / 15 HX-only. MATH200: 85.0 vs 80.5, +4.5 [-1.5, +10.5] (cap -1.0 [-6.5, +4.5], finished-wrong -3.5 [-6.0, -1.0]); HXR0 80.5 equals the E-0183 HX1017 MATH200 score. Zebra150: 92.0 vs 78.7, +13.3 [+8.0, +18.7] (cap -8.7 [-13.3, -4.7], finished-wrong -4.7 [-8.0, -1.3]; 20 EE-only / 0 HX-only). State quantisation costs 8.3 pp on this dev set, half through caps and half through wrong finished answers; on MATH the gap is mostly wrong answers, on Zebra mostly caps. results/dev_verdict.json.
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments/E-0187; grep -nE 'r0 |v0 |Vb |QPS|qp |WP|bk\\[|\\* v_|om ' codeq/gdn187k.py|tail -26; grep -nE 'safe|scale_dtype' code/hook187.py; grep -nE 'noq|Q9|qsh|wp' code/kbench187.py |head -20; grep -nA6 'def _fp8' codeq/gdn98k.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v3
+ exited 2 in 0ms:
+69:    if WP:
+109:def _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr, V: tl.constexpr, CB: tl.constexpr, BC: tl.constexpr, WP: tl.constexpr, DM: tl.constexpr = 0, tp=0, seedv=0, kbase=0):
+114:        code = _unpack(CODES, C32, cbase, kk, cc_, cb, K, V, CB, BC, WP)
+134:def _pack(off, CODES, C32, cbase, kk, cc_, cb, K: tl.constexpr, V: tl.constexpr, CB: tl.constexpr, BC: tl.constexpr, WP: tl.constexpr):
+136:    if WP:
+180:         FD: tl.constexpr, DX: tl.constexpr, WP: tl.constexpr, RC: tl.constexpr, DM: tl.constexpr = 0, te=0, seedv=0, kbase=0):
+181:    """gdn126._enc_d with DX / WP; RC = 1: the row factor is NOT stored here (step stores it after the last block)."""
+212:    _pack(off, CODES, C32, cbase, kk, cc_, cb, K, V, CB, BC, WP)
+224:def _sts7(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, HL, Wt, MODE, scale,
+228:         FQ: tl.constexpr = 0, FD: tl.constexpr = 0, DX: tl.constexpr = 0, WP: tl.constexpr = 0, RC: tl.constexpr = 0, MSEL: tl.constexpr = -1, SP: tl.constexpr = 0, DM: tl.constexpr = 0, TT=None, SB=None, LY=0):
+264:        P = tl.load(QP + qr[:, None] * K + kk[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qr)[:, None]
+265:        Ap = a * (P - bk[None, :] * tl.sum(k[None, :] * P, 1)[:, None])
+269:        r0 = tl.sum(tl.where(jj[:, None] == 0, Rv, 0.0), 0)
+279:            x = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP, DM if BC == 2 else 0, tp, seedv, kbase)
+294:            Vb = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
+304:                    p = tl.load(QP + qi * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qi)
+314:            om = a * (x - bk[:, None] * t[None, :])
+315:            v0 = tl.sum(tl.where(jj[:, None] == 0, Vb, 0.0), 0)
+316:            om = om + r0[:, None] * v0[None, :]
+324:                    _enc(om, tl.load(Wt + h * K + kk), om, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, 0, DM, te, seedv, kbase)
+336:                    _enc(omk, w, rfv, CODES, C32, AUX, cbase, abase, kk, tl.arange(0, CB), 0, K, V, CB, BC, FD, DX, WP, 1)
+342:                    x2 = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP)
+355:                _enc(om2, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, RC)
+382:            tl.store(QPS + qs, Rs, mask=sm)
+386:            tl.store(QP + ql * K + kk, pc.to(tl.uint8, bitcast=True)); tl.store(QPS + ql, ps * live)
+408:                         DX=z.get('dx', 0), WP=z.get('wp', 0) if c < 16 else 0, RC=z.get('rc', 0), MSEL=msel, QSH=qsh, SP=0, DM=(dm if c == 2 else 0), TT=tt, SB=sb, LY=ly, num_warps=w_, enable_fp_fusion=False)
+52:def fp8_rows(x, scale_dtype=torch.float32):
+55:    if scale_dtype != torch.float32: s = s.to(scale_dtype).float()
+56:    safe = torch.where(s > 0, s, torch.ones_like(s))
+57:    c = tl_fp8((x / safe[..., None]).clamp(-448.0, 448.0))
+58:    return c, torch.where(s > 0, safe, torch.zeros_like(safe))
+4:npend 3 commit) -> mean over the cycle; Q p=9 cycle (no PW queue: M = 1 zero queue, qsh 0; npend 0..7 append, 8 commit); no-queue baseline.
+101:def dep(LS, Mq, qsh=1):
+104:            GS.step(inp['qc'], inp['kc'], inp['vc'], inp['gc'], inp['bc'], inp['o'], L, d, inp['SS'], L.xcls, 1, N, Hh, Hk, K, V, Mq, NW=4, per=PER, qsh=qsh, dm=1, tt=TT, sb=SB, ly=j)
+108:def dfr(LS, PS, Mq, npend, enc, noq, slot):
+111:            G7.step7(inp['qc'], inp['kc'], inp['vc'], inp['gc'], inp['bc'], inp['o'], L, d, inp['SS'], L.xcls, 1, N, Hh, Hk, K, V, Mq, pb, npend, slot, enc, noq=noq, per=PER,
+112:                     qsh=0 if noq else 1, dm=1, tt=TT, sb=SB, ly=j)
+119:    tm.setdefault('noqueue_p1', []).append(timed(dep(LQ, 1, qsh=0)))
+122:    tm.setdefault('Q9_cycle', []).append([timed(dfr(LQ, PQ, 1, i, int(i == 8), 1, min(i, 7))) for i in range(9)])
+126:D4 = min(sum(c) / 4 for c in tm['D4_cycle']); Q9 = min(sum(c) / 9 for c in tm['Q9_cycle'])
+128:res['summary'] = dict(deployed_ms=dep_ms, D4_mean_ms=D4, Q9_mean_ms=Q9, D4_kernel_rel=D4 / dep_ms - 1, Q9_kernel_rel=Q9 / dep_ms - 1,
+129:                      D4_step_rel=(D4 - dep_ms) / STEP, Q9_step_rel=(Q9 - dep_ms) / STEP, step_ref_ms=STEP, gpu=torch.cuda.get_device_name())
+grep: codeq/gdn98k.py: No such file or directory
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments/E-0187; grep -nE 'om2|omk|rfv|x2 |t2 |r0|NOQ|v0|xi |vi |bi |ai ' codeq/gdn187k.py |tail -28; grep -nE 'LQ|zero|PVS|pvs' code/kbench187.py|head -14; grep -nE 'kbench|NOQ|commit' log.md|grep -E '"'^(2[1-6]|3[03]):'"'|cut -c1-380" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v3
+ succeeded in 0ms:
+219:                tl.store(AUX + abase + kk, rfv.to(tl.float16))
+225:          PK, PG, PB, PRC, PRS, PVC, PVS, NPEND, SLOT, SMAX: tl.constexpr, ENC: tl.constexpr, NOQ: tl.constexpr,
+269:        r0 = tl.sum(tl.where(jj[:, None] == 0, Rv, 0.0), 0)
+276:                omk = tl.zeros([K, CB], tl.float32)
+285:                ai = tl.exp(tl.load(PG + pb * H + h).to(tl.float32)); bi = tl.load(PB + pb * H + h).to(tl.float32)
+286:                vi = tl.load(PVC + (pb * H + h) * V + cc_).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(PVS + pb * H + h).to(tl.float32)
+287:                if NOQ:
+288:                    ri = bi * ki
+292:                x = ai * (x - (bi * ki)[:, None] * ti[None, :]) + ri[:, None] * vi[None, :]
+315:            v0 = tl.sum(tl.where(jj[:, None] == 0, Vb, 0.0), 0)
+316:            om = om + r0[:, None] * v0[None, :]
+330:                    omk = om
+333:            rfv = _half(tl.math.sqrt_rn(tl.div_rn(tl.maximum(rs * (1.0 / V), 1e-20), w)))
+336:                    _enc(omk, w, rfv, CODES, C32, AUX, cbase, abase, kk, tl.arange(0, CB), 0, K, V, CB, BC, FD, DX, WP, 1)
+338:                    tl.store(AUX + abase + kk, rfv.to(tl.float16))
+342:                    x2 = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP)
+349:                    t2 = tl.sum(kx[:, None] * x2, 0)
+350:                    om1 = a * (x2 - bkx[:, None] * t2[None, :])
+351:                    v02 = tl.sum(tl.where(jj[:, None] == 0, Vb2, 0.0), 0)
+352:                    om2 = om1 + r0[:, None] * v02[None, :]
+354:                    om2 = tl.load(X + xbase + kk[:, None] * V + cc_[None, :])
+355:                _enc(om2, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, RC)
+358:                tl.store(AUX + abase + kk, rfv.to(tl.float16))
+364:            if NOQ:
+368:                r0c = tl.sum(tl.where(jj[:, None] == 0, Rc.to(tl.uint8, bitcast=True).to(tl.int32), 0), 0)
+369:                tl.store(PRC + (ps_ * H + h) * K + kk, r0c.to(tl.uint8)); tl.store(PRS + ps_ * H + h, tl.sum(tl.where(jj == 0, Rs, 0.0), 0))
+370:                v0c = tl.sum(tl.where(jj[:, None] == 0, tl.load(QV + qr[:, None] * V + vall2[None, :]).to(tl.int32), 0), 0)
+371:                tl.store(PVC + (ps_ * H + h) * V + vall2, v0c.to(tl.uint8)); tl.store(PVS + ps_ * H + h, tl.sum(tl.where(jj == 0, tl.load(QVS + qr), 0.0), 0))
+4:npend 3 commit) -> mean over the cycle; Q p=9 cycle (no PW queue: M = 1 zero queue, qsh 0; npend 0..7 append, 8 commit); no-queue baseline.
+25:               SS=torch.zeros(n, Hh, K, V, device=dev))
+30:    return dict(pk=torch.zeros(n, S, Hk, K, dtype=torch.bfloat16, device=dev), pg=torch.zeros(n, S, Hh, device=dev), pb=torch.zeros(n, S, Hh, dtype=torch.bfloat16, device=dev),
+31:                prc=torch.zeros(n, S, Hh, K, dtype=torch.uint8, device=dev), prs=torch.zeros(n, S, Hh, device=dev), pvc=torch.zeros(n, S, Hh, V, dtype=torch.uint8, device=dev),
+32:                pvs=torch.zeros(n, S, Hh, device=dev, dtype=torch.float16 if q else torch.float32))
+59:    o = torch.empty(n * Hh, V, dtype=torch.bfloat16, device=dev); SS = torch.zeros(n, Hh, K, V, device=dev)
+79:    o = torch.empty(n * Hh, V, dtype=torch.bfloat16, device=dev); SS = torch.zeros(n, Hh, K, V, device=dev)
+97:LD = [mk_layer(j, N, M) for j in range(24)]; LQ = [mk_layer(j, N, 1) for j in range(24)]
+98:PD = [pend_buf(N, 3, Hh, 0) for (_, _, _, _, Hh) in LD]; PQ = [pend_buf(N, 8, Hh, 1) for (_, _, _, _, Hh) in LQ]
+119:    tm.setdefault('noqueue_p1', []).append(timed(dep(LQ, 1, qsh=0)))
+122:    tm.setdefault('Q9_cycle', []).append([timed(dfr(LQ, PQ, 1, i, int(i == 8), 1, min(i, 7))) for i in range(9)])
+25:- 2026-12-22 00:10 Smoke r2 (c001, 40 writes): G1 PASS (D p=1 row st == R0 st bitwise, 57/57 steps). Q9 reconstruction from stored checkpoint + tuples PASS (recon_rel median 1.5e-7, max 4e-7; Q9 vs reference S_rel median 1.5e-5, max 2e-2 at commits where fp32-order differences flip codes). D reference FAILED as built: queue bytes differ from step 1 (~300/65k per layer), S_re
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments/E-0187; grep -nE 'qp|qv|rand|mk_layer|parity' code/kbench187.py|head -19; grep -nE 'v_ =|ENC|if RC|if DX' codeq/gdn187k.py |tail -16; grep -nE 'com:|if com|v8|bk|Snew' code/hook187.py|tail -12" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v3
+ succeeded in 0ms:
+1:"""E-0187 latency gate + kernel parity (pattern: E-0180 kbench170). State kernel of one decode step, ALL 24 layers of HX1017, N rows (256 as
+18:def mk_layer(j, n, Mq):
+20:    d = dict(codes=torch.randint(0, 256, (n, L.NB), dtype=torch.uint8, device=dev, generator=g), aux=(torch.rand(n, L.NA, device=dev, generator=g) * 0.05 + 0.01).half(),
+21:             qp=torch.randint(0, 120, (n, Mq, Hh, K), dtype=torch.uint8, device=dev, generator=g), qps=torch.rand(n, Mq, Hh, device=dev, generator=g) * 0.01 * (Mq > 1),
+22:             qv=torch.randint(0, 120, (n, Mq, Hh, V), dtype=torch.uint8, device=dev, generator=g), qvs=torch.rand(n, Mq, Hh, device=dev, generator=g) * 0.01 * (Mq > 1))
+23:    inp = dict(qc=torch.randn(n * Hk, K, device=dev, generator=g).bfloat16(), kc=torch.randn(n * Hk, K, device=dev, generator=g).bfloat16(), vc=torch.randn(n * Hh, V, device=dev, generator=g).bfloat16(),
+24:               gc=-torch.rand(n * Hh, device=dev, generator=g) * 0.1, bc=torch.rand(n * Hh, device=dev, generator=g).bfloat16(), o=torch.empty(n * Hh, V, dtype=torch.bfloat16, device=dev),
+47:    _, L, d, inp, Hh = mk_layer(j, 8, M); d2 = {k: v.clone() for k, v in d.items()}; o2 = inp['o'].clone(); S2 = inp['SS'].clone()
+57:    _, L, d, inp, Hh = mk_layer(j, 4, M); n = 4; REP = Hh // Hk; TTd = torch.full((n,), 300, dtype=torch.int32, device=dev); ia = torch.arange(n, device=dev)
+58:    x0 = H5.dec_O(L, d, ia, TTd - 1, j); qp0, qps0, qv0, qvs0 = d['qp'].clone(), d['qps'].clone(), d['qv'].clone(), d['qvs'].clone()
+62:    Pq = SF.fp8_vals(qp0, qps0); Vq = SF.fp8_vals(qv0, qvs0)
+66:    dchk[j] = dict(bits=[int(b) for b in L.bits], X_rel_by_head=per_head.max(0).values.tolist(), qp_differ=int((Rc[:, 1:].view(torch.uint8) != d['qp'][:, :-1]).sum()),
+67:                   qps_differ=int((Rs[:, 1:] != d['qps'][:, :-1]).sum()), qps_maxrel=float(((Rs[:, 1:] - d['qps'][:, :-1]).abs() / d['qps'][:, :-1].abs().clamp_min(1e-30)).max()))
+70:# ---- parity of the deferred kernel vs a torch replay (layer 12 of HX1017: 2/3/4/... widths, 4 rows, p = 4)
+71:j = 12; _, L, d, inp, Hh = mk_layer(j, 4, M); n = 4; P4 = pend_buf(n, 3, Hh, 0); REP = Hh // Hk
+76:    st = dict(qc=torch.randn(n * Hk, K, device=dev, generator=g).bfloat16(), kc=torch.randn(n * Hk, K, device=dev, generator=g).bfloat16(), vc=torch.randn(n * Hh, V, device=dev, generator=g).bfloat16(),
+77:              gc=-torch.rand(n * Hh, device=dev, generator=g) * 0.1, bc=torch.rand(n * Hh, device=dev, generator=g).bfloat16())
+78:    qp0, qps0, qv0, qvs0 = d['qp'].clone(), d['qps'].clone(), d['qv'].clone(), d['qvs'].clone()
+84:    Pq = SF.fp8_vals(qp0, qps0); Vq = SF.fp8_vals(qv0, qvs0)                                # [n, M, H, *]
+2:encode only when ENC, append of the write tuple otherwise; NOQ = Q layout without the PW queue). Used for the latency gate and a kernel parity
+30:    if DX:
+225:          PK, PG, PB, PRC, PRS, PVC, PVS, NPEND, SLOT, SMAX: tl.constexpr, ENC: tl.constexpr, NOQ: tl.constexpr,
+254:            v_ = tl.load(Vp + pid * V + cc_).to(tl.float32)
+293:            v_ = tl.load(Vp + pid * V + cc_).to(tl.float32)
+323:                if ENC:
+326:                if CHK or (not RC and ENC):
+331:        if BC != 16 and BC != 2 and ENC:
+341:                if RC:
+356:            if RC and not SP:
+359:        if not ENC:
+20:    non-commit: the write's value is the stored fp8 one: S += beta k (v8 - v)^T, v8 = fp8(v) with fp16 scale (264 B slot); the read of
+127:                if com:
+141:                if com:
+201:            bk = br[:, None] * kh
+202:            Ap = ar[None, :, None] * (P - bk[None] * (kh[None] * P).sum(-1, keepdim=True))
+209:            om = ar[:, None, None] * (R['O'] - bk[:, :, None] * torch.einsum('hk,hkv->hv', kh, R['O'])[:, None, :]) + Rv[0][:, :, None] * Vq[0][:, None, :]
+210:            R['O'] = s._ref_quant(j, d, om, int(te_all[r])) if com else om
+212:            pc, ps = fp8_rows(bk); vc8, vs = fp8_rows(vh)
+220:            if com:
+224:                c8, s8 = fp8_rows(vh, torch.float16); v8 = fp8_val(c8, s8); tup = (kh, ar, br, br[:, None] * kh, v8)
+225:                R['O'] = ar[:, None, None] * (O - br[:, None, None] * kh[:, :, None] * kO[:, None, :]) + br[:, None, None] * kh[:, :, None] * v8[:, None, :]
+231:        if com: TP.clear()
+
+codex
+**Keep Q9 as the candidate, but repair and verify the packed implementation before spending the accuracy budget.** Then run the paired Q9 versus HX1017+quad comparison first. The stage-1 result justifies that experiment.
+
+### The packed kernel currently drops the commit write
+
+This is the decisive implementation issue. In `codeq/gdn187k.py:314–316`, the stored matrix receives the transformed checkpoint plus the oldest PW queue contribution. The Q9 benchmark uses a zero-valued queue (`code/kbench187.py:21–22,97–122`). Consequently, the ninth write's \(\beta kv^\top\) contribution is absent from the committed matrix. The hook includes that contribution.
+
+The reported p=1 identity and D4 replay parity do not exercise this Q9 case. The proposed 64-token gate should catch it, but a cheaper deterministic test isolates it immediately.
+
+Fix the Q9 commit path, including any re-encoding path that recomputes the matrix. Also reconcile the FP8 scale rounding order with `code/hook187.py:52–58`. The timing harness allocates unused queue and pending-factor arrays, so its allocation cannot establish the proposed packed byte count.
+
+### What the evidence warrants
+
+- **Q9 deserves free generation.** `results/stage1.json` shows substantial gains in both strata. D4 also succeeds, while D4F loses badly. Repurposing queue storage is the strongest feasible direction.
+- **The accuracy gain remains unknown.** `results/prereg.md:5–11` uses short forced windows on histories selected for capping. E-0185's dev verdict found that roughly half the accuracy headroom came from finished-wrong answers. A 58% KL reduction cannot establish a 2–5 pp accuracy improvement.
+- **The proposed published comparison is infeasible as described.** `../E-0177/report.md:7–11` places native STEP at 9.1 MB and PACE at 10.9 MB. PACE also used a different sampler and batch. Only GGA+PW has the cited 7 MB comparison. Establish the precise byte match before including it.
+- **The proposed frozen items have already informed selection.** `../E-0178/report.md:25–30` used the 730 MATH and 546 Zebra items to reject B2. `../E-0181/results.jsonl` reused them for codec evaluation. Audit unused item IDs before freezing the verdict. If insufficient, explicitly label reused items as development evidence.
+
+### Recommended experiment
+
+Keep the full 16,384-token cap, paired item seeds, fixed K3 and W4, and the proposed task guard. Freeze the decode-start checkpoint and phase convention. Measure sustained throughput and actual packed allocations on the same GPU type for both arms. Staggering changes the codec trajectory and requires separate validation.
+
+At the proposed rate, the two principal arms cost approximately **4 GPU-hours**. With discordance comparable to E-0185's 59/350, 1,276 pairs give an approximate 95% half-width of 2.3 pp. A small positive result may remain inconclusive.
+
+Reserve the remaining budget for the actual G-80 deliverable. The measured width dependence and 5.9× commit error undermine a constant-injection \(1/p\) price. Test a width-dependent read-error model against the incumbent price on held-out histories before reallocating. The phase control remains useful for mechanism attribution. The overlapping-checkpoint alternative can wait until commit-local damage is demonstrated.
+
+```text
+next: change the step: repair packed Q9, verify commit semantics and bytes, then run paired Q9 versus HX first on audited items.
+why: results/stage1.json supports Q9 at equal ledger bytes. ../E-0185/results.jsonl leaves accuracy unresolved. ../E-0177/report.md and ../E-0178/report.md invalidate the proposed control and freshness assumptions.
+test: One synthetic nine-write cycle with zero initial state and only the ninth value nonzero, then two cycles with nonzero pending writes across all widths. Minutes, under 0.1 GPU-h. Failure requires kernel repair. Success permits the two-prompt parity and memory gate, then approximately 4 GPU-h paired generation. A win advances Q9 to matched controls and width modelling. A clear loss retires fixed-width Q9. An inconclusive result warrants no superiority claim.
+blocker: codeq/gdn187k.py:314–316 with code/kbench187.py:21–22 drops the current write at Q9 commit. Native STEP and PACE at the proposed budget are unsupported by ../E-0177/report.md:7–11.
+```
+tokens used
+34,770
+**Keep Q9 as the candidate, but repair and verify the packed implementation before spending the accuracy budget.** Then run the paired Q9 versus HX1017+quad comparison first. The stage-1 result justifies that experiment.
+
+### The packed kernel currently drops the commit write
+
+This is the decisive implementation issue. In `codeq/gdn187k.py:314–316`, the stored matrix receives the transformed checkpoint plus the oldest PW queue contribution. The Q9 benchmark uses a zero-valued queue (`code/kbench187.py:21–22,97–122`). Consequently, the ninth write's \(\beta kv^\top\) contribution is absent from the committed matrix. The hook includes that contribution.
+
+The reported p=1 identity and D4 replay parity do not exercise this Q9 case. The proposed 64-token gate should catch it, but a cheaper deterministic test isolates it immediately.
+
+Fix the Q9 commit path, including any re-encoding path that recomputes the matrix. Also reconcile the FP8 scale rounding order with `code/hook187.py:52–58`. The timing harness allocates unused queue and pending-factor arrays, so its allocation cannot establish the proposed packed byte count.
+
+### What the evidence warrants
+
+- **Q9 deserves free generation.** `results/stage1.json` shows substantial gains in both strata. D4 also succeeds, while D4F loses badly. Repurposing queue storage is the strongest feasible direction.
+- **The accuracy gain remains unknown.** `results/prereg.md:5–11` uses short forced windows on histories selected for capping. E-0185's dev verdict found that roughly half the accuracy headroom came from finished-wrong answers. A 58% KL reduction cannot establish a 2–5 pp accuracy improvement.
+- **The proposed published comparison is infeasible as described.** `../E-0177/report.md:7–11` places native STEP at 9.1 MB and PACE at 10.9 MB. PACE also used a different sampler and batch. Only GGA+PW has the cited 7 MB comparison. Establish the precise byte match before including it.
+- **The proposed frozen items have already informed selection.** `../E-0178/report.md:25–30` used the 730 MATH and 546 Zebra items to reject B2. `../E-0181/results.jsonl` reused them for codec evaluation. Audit unused item IDs before freezing the verdict. If insufficient, explicitly label reused items as development evidence.
+
+### Recommended experiment
+
+Keep the full 16,384-token cap, paired item seeds, fixed K3 and W4, and the proposed task guard. Freeze the decode-start checkpoint and phase convention. Measure sustained throughput and actual packed allocations on the same GPU type for both arms. Staggering changes the codec trajectory and requires separate validation.
+
+At the proposed rate, the two principal arms cost approximately **4 GPU-hours**. With discordance comparable to E-0185's 59/350, 1,276 pairs give an approximate 95% half-width of 2.3 pp. A small positive result may remain inconclusive.
+
+Reserve the remaining budget for the actual G-80 deliverable. The measured width dependence and 5.9× commit error undermine a constant-injection \(1/p\) price. Test a width-dependent read-error model against the incumbent price on held-out histories before reallocating. The phase control remains useful for mechanism attribution. The overlapping-checkpoint alternative can wait until commit-local damage is demonstrated.
+
+```text
+next: change the step: repair packed Q9, verify commit semantics and bytes, then run paired Q9 versus HX first on audited items.
+why: results/stage1.json supports Q9 at equal ledger bytes. ../E-0185/results.jsonl leaves accuracy unresolved. ../E-0177/report.md and ../E-0178/report.md invalidate the proposed control and freshness assumptions.
+test: One synthetic nine-write cycle with zero initial state and only the ninth value nonzero, then two cycles with nonzero pending writes across all widths. Minutes, under 0.1 GPU-h. Failure requires kernel repair. Success permits the two-prompt parity and memory gate, then approximately 4 GPU-h paired generation. A win advances Q9 to matched controls and width modelling. A clear loss retires fixed-width Q9. An inconclusive result warrants no superiority claim.
+blocker: codeq/gdn187k.py:314–316 with code/kbench187.py:21–22 drops the current write at Q9 commit. Native STEP and PACE at the proposed budget are unsupported by ../E-0177/report.md:7–11.
+```
