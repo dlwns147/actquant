@@ -1,0 +1,1 @@
+WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh e0ph_1002 'bash code/run185.sh e0ph_1002 0 specs/e0ph_1002.json 1 --no-graph' & sleep 1; WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh x1Tfh_c003 'bash code/run185.sh x1Tfh_c003 0 specs/x1Tfh_c003.json 32 --no-graph' & wait

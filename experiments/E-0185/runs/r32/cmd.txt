@@ -1,0 +1,1 @@
+WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh ana_exp0 'python3 code/ana185.py exp0 out/e0ph_*.jsonl.probe.npz --plan /SSD/actquant_rloop/E-0183/plans/HX1017.pt --out ana/exp0.json > logs/ana_exp0.log 2>&1'

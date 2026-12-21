@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/gs14w185.sh 0 g14smoke:1
