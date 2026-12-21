@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/466 [00:00<?, ?it/s]Loading weights:   5%|▌         | 25/466 [00:00<00:01, 239.71it/s]Loading weights:  17%|█▋        | 81/466 [00:00<00:00, 422.11it/s]Loading weights:  30%|███       | 140/466 [00:00<00:00, 484.36it/s]Loading weights:  42%|████▏     | 196/466 [00:00<00:00, 510.97it/s]Loading weights:  54%|█████▍    | 252/466 [00:00<00:00, 527.81it/s]Loading weights:  65%|██████▌   | 305/466 [00:00<00:00, 527.78it/s]Loading weights:  77%|███████▋  | 358/466 [00:00<00:00, 519.82it/s]Loading weights:  89%|████████▉ | 416/466 [00:00<00:00, 534.15it/s]Loading weights: 100%|██████████| 466/466 [00:00<00:00, 509.73it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[gen] granite batch 0 45s usable 8
+[gen] granite batch 8 27s usable 8
+[gen] granite batch 16 45s usable 8

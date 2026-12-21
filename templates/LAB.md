@@ -46,11 +46,12 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   the answer and record each point taken or not, with why: `lab.py answer E-NNNN vN "<...>"`. It is advice: you decide, and say why.
 - Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable, blind, on the
   chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
-  status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md: each reviewer recommends a
-  direction (D ids: what to do next, why, the decisive test), and a blocker (B id) only when the running step cannot answer its question.
+  status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
+  (the progress toward the goal, its root cause, the comparisons) under its direction (D ids: what to do next, why, the decisive test), and a
+  blocker (B id) only when the running step cannot answer its question.
   Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | both | "own: ..."> --why "..." --test "..." [--blocker B1="how resolved"]`
   (one answer per review; a second is refused; an older review with F ids: one decisions.jsonl row `"taken"` / `"not"` as it asks). Advice, not a vote:
-  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each direction in plain words,
+  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,
   which you take and what you will do (or why not); the 5-line limit does not apply to this report.
   `REVIEW INPUT <id>`: a point from the template's analysts, advisory until a review confirms it (`python3 scripts/issue.py show <id>`).
 - Help when you want it, never a vote: other models give ideas, criticism or math, and you decide what to use.

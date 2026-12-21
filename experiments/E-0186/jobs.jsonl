@@ -1,0 +1,16 @@
+{"run_id": "E-0186-r1", "exp": "E-0186", "event": "launch", "launched": "2026-12-21T22:39:33", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "log": "experiments/E-0186/runs/r1/log.txt", "cmd": "bash experiments/E-0186/code/gs14w186.sh 0 gen_qwen 'gen --model qwen --prompts /work/data/prompts_e/prompts.json --out /work/out/hist_qwen.jsonl --n 24 --bs 8'", "code_rev": "3deade65bd1631d8", "git": "cb19c696f", "status": "running", "note": "FP histories qwen (24 prompts batch e, T0.6, 1344 tokens)", "eta": "2026-12-21T23:03"}
+{"run_id": "E-0186-r1", "event": "started", "pid": 2208796}
+{"run_id": "E-0186-r2", "exp": "E-0186", "event": "launch", "launched": "2026-12-21T22:39:33", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0186/runs/r2/log.txt", "cmd": "bash experiments/E-0186/code/gs14w186.sh 1 gen_granite 'gen --model granite --prompts /work/data/prompts_e/prompts.json --out /work/out/hist_granite.jsonl --n 24 --bs 8'", "code_rev": "3deade65bd1631d8", "git": "cb19c696f", "status": "running", "note": "FP histories granite (24 prompts batch e)", "eta": "2026-12-21T22:57"}
+{"run_id": "E-0186-r2", "event": "started", "pid": 2208813}
+{"run_id": "E-0186-r2", "event": "where", "where": "local"}
+{"run_id": "E-0186-r1", "event": "where", "where": "local"}
+{"run_id": "E-0186-r2", "exp": "E-0186", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 1, "end": 1797860381, "from": "log", "start": 1797860373, "gpu_h": 0.0022}
+{"run_id": "E-0186-r1", "exp": "E-0186", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 1, "end": 1797860384, "from": "log", "start": 1797860373, "gpu_h": 0.0031}
+{"run_id": "E-0186-r3", "exp": "E-0186", "event": "launch", "launched": "2026-12-21T22:42:02", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "log": "experiments/E-0186/runs/r3/log.txt", "cmd": "bash experiments/E-0186/code/gs14w186.sh 0 gen_qwen 'gen --model qwen --prompts /work/data/prompts_e/prompts.json --out /work/out/hist_qwen.jsonl --n 24 --bs 8'", "code_rev": "83a8e708cf55664c", "git": "cb19c696f", "status": "running", "note": "FP histories qwen (retry after use_kernels fix)", "eta": "2026-12-21T23:06"}
+{"run_id": "E-0186-r3", "event": "started", "pid": 2216146}
+{"run_id": "E-0186-r4", "exp": "E-0186", "event": "launch", "launched": "2026-12-21T22:42:02", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0186/runs/r4/log.txt", "cmd": "bash experiments/E-0186/code/gs14w186.sh 1 gen_granite 'gen --model granite --prompts /work/data/prompts_e/prompts.json --out /work/out/hist_granite.jsonl --n 24 --bs 8'", "code_rev": "83a8e708cf55664c", "git": "cb19c696f", "status": "running", "note": "FP histories granite (retry)", "eta": "2026-12-21T23:00"}
+{"run_id": "E-0186-r4", "event": "started", "pid": 2216166}
+{"run_id": "E-0186-r4", "event": "where", "where": "local"}
+{"run_id": "E-0186-r4", "exp": "E-0186", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797860647, "from": "log", "start": 1797860522, "gpu_h": 0.0347}
+{"run_id": "E-0186-r3", "event": "where", "where": "local"}
+{"run_id": "E-0186-r3", "exp": "E-0186", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797860673, "from": "log", "start": 1797860522, "gpu_h": 0.0419}

@@ -53,3 +53,7 @@
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
   6 h). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
   failures; the user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.
+  status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
+  (the progress toward the goal, its root cause, the comparisons) under its direction (D ids: what to do next, why, the decisive test), and a
+  blocker (B id) only when the running step cannot answer its question.
+  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,

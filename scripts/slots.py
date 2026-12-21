@@ -128,7 +128,7 @@ def mem_ok():
     except OSError:
         return True, -1, None
     avail, total = m.get("MemAvailable", 0), m.get("MemTotal", 0)
-    um = user_mem()
+    um = None if os.environ.get("KIT_NO_USER_MEM") else user_mem()      # tests: the editors' memory on this node is no test's business
     return (avail >= min(16 * 1024, total // 10) and (um is None or um[0] + CALL_MB <= 0.92 * um[1])), avail, um
 
 

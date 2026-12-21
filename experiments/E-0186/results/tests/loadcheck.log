@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/466 [00:00<?, ?it/s]Loading weights:  90%|█████████ | 421/466 [00:00<00:00, 4194.05it/s]Loading weights: 100%|██████████| 466/466 [00:00<00:00, 4134.09it/s]
+granite GraniteMoeHybridForCausalLM arch mamba n_rec_layers 36 H 48 Kr 128 Vd 64 G 1 Hk 48 r 8
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GraniteMoeHybridForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+granite parity bitwise True calls 108 text '17' eos [100257] state dtype torch.float32 (1, 48, 64, 128)
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights: 100%|██████████| 263/263 [00:00<00:00, 4335.21it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron NemotronHForCausalLM arch mamba n_rec_layers 21 H 96 Kr 128 Vd 80 G 8 Hk 96 r 8
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+nemotron parity bitwise True calls 63 text 'We' eos [2, 11] state dtype torch.float32 (1, 96, 80, 128)
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  55%|█████▍    | 397/723 [00:00<00:00, 3952.24it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 3592.81it/s]
+qwen Qwen3_5ForConditionalGeneration arch gdn n_rec_layers 24 H 32 Kr 128 Vd 128 G 1 Hk 16 r 8
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+qwen parity bitwise True calls 72 text 'Thinking' eos [248044, 248046] state dtype torch.float32 (1, 32, 128, 128)

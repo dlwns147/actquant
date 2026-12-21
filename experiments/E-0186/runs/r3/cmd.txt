@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/gs14w186.sh 0 gen_qwen 'gen --model qwen --prompts /work/data/prompts_e/prompts.json --out /work/out/hist_qwen.jsonl --n 24 --bs 8'

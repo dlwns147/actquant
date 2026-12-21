@@ -22,7 +22,9 @@ missed opportunity belongs in the answer only if it changes the recommendation. 
 your own judgment stands. Check each point in the raw records yourself; one you confirm enters your recommendation, on your own evidence,
 when it changes it. Give every input id a disposition in the block (`inputs:`); leave the field out when you have no `input.md`.
 
-Return plain English Markdown. Lead with the recommendation, state material uncertainties and cite files and run ids or times alongside claims.
+Return plain English Markdown; the researcher reads all of it. Lead with the recommendation, then the progress: what changed toward the
+goal in six hours and over three days, what the last chosen direction's test established, left open or never tested (judged against the goal,
+not as a grade of its `decide`), and the root cause where it stalled. State material uncertainties and cite files and run ids or times alongside claims.
 End with exactly one block:
 ```review
 direction: {next: "...", why: "...", evidence: "files, run ids, numbers", test: "the cheapest decisive comparison", cost: "...", decide: "if A then ...; otherwise ..."}

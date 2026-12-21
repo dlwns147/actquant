@@ -158,6 +158,7 @@ class Hook:
         if mode == 'arms':
             s.D = {}; s.stats = {k: torch.zeros(s.NL, 9, dtype=torch.float64, device=s.dev) for k in rows}
             s.expA = torch.zeros(s.NL, s.H, len(EXPA_KEYS), dtype=torch.float64, device=s.dev)
+            s.unc = torch.zeros(s.NL, len(UNC_KEYS), dtype=torch.float64, device=s.dev)
 
     def end_step(s): s.n += 1
 
@@ -258,6 +259,12 @@ class Hook:
             st += torch.stack([e2[i].sum(), tgt[i].sum(), rem[i].sum(), rE[i].sum(), rdE[i].sum(), rRem[i].sum(),
                                (rem[i] < 0.98 * tgt[i]).sum(), torch.tensor(float(s.H), device=Sp.device), torch.tensor(1.0, device=Sp.device)]).double()
         if (s.n - s.n0) % s.expA_every == 0 and 'R0' in ix: s._expA(j, E[ix['R0']], Sp[ix['R0']], Gj)
+        if 'R0' in ix:      # review v2: UNTRUNCATED fixed-rank projections of the R0 residual (descriptive; rank vs energy cap separable)
+            E0 = E[ix['R0']]; un = [e2[ix['R0']].sum(), rE[ix['R0']].sum()]
+            for kb in ('X', 'R', 'Xw'):
+                P0 = Bj[kb] @ (Bj[kb].transpose(-1, -2) @ E0)
+                un += [(P0 * P0).sum(), rd((E0 - P0)[None])[0].sum()]
+            s.unc[j] += torch.stack(un).double()
         # D update (rows with a removal arm)
         newD = (AD if AD is not None else torch.zeros_like(Sp)) - dE
         keep = torch.tensor([k in ARMS_D for k in rows], device=Sp.device)[:, None, None, None]
@@ -354,6 +361,7 @@ class Hook:
 
 
 EXPA_KEYS = ['n', 'r80', 'r80_noerase', 'ev_r', 'align', 'align_noerase', 'rho_k', 'ovS', 'ovV', 'loga_mean', 'top1', 'readE', 'e2']
+UNC_KEYS = ['e2', 'readE', 'rem_Xu', 'readrem_Xu', 'rem_Ru', 'readrem_Ru', 'rem_Xwu', 'readrem_Xwu']
 STAT_KEYS = ['e2', 'target', 'removed', 'readE', 'read_dE', 'read_rem', 'shortfall_heads', 'heads', 'writes']
 
 

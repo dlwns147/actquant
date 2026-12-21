@@ -226,6 +226,21 @@ def answers(d: Path) -> dict:
     return out
 
 
+def analysis(seat: Path, tag: str) -> list:
+    """The reviewer's whole answer under its direction (user 12-21: the merge kept only the block, so the progress account, the root
+    cause and the comparisons never reached the researcher). The block is the summary above; the author's name is left out."""
+    f = seat / "answer.md"
+    if not f.is_file():
+        return []
+    t = re.sub(r"```review\b.*?```", "", f.read_text(), flags=re.S).strip()
+    t = re.sub(r"\s*\((?:Claude|Codex|Fable|Opus|Gemini|astra)[^)]*\)", "", t, flags=re.I)
+    body, fence = [], False
+    for ln in t.splitlines():                           # demote Markdown headings, never a line inside a code fence
+        fence ^= ln.lstrip().startswith("```")
+        body.append("####" + ln.lstrip("#") if ln.startswith("#") and not fence else ln)
+    return [f"### {tag}: the reviewer's whole analysis (read it all before choosing)", ""] + body + [""]
+
+
 def merge(rid: str) -> int:
     d = R / rid
     got = answers(d)
@@ -250,7 +265,8 @@ def merge(rid: str) -> int:
            "the next plan (process/review/open.md, read by both plan authors and the referee)")
     ask = (f'Choose on the wake that shows it: `python3 scripts/lab.py choose {rid} <D1 | D2 | both | "own: ..."> --why "..." '
            f'--test "<the next decisive test>"' + "".join(f' --blocker B{k}="<how it is resolved>"' for k in range(1, len(blocks) + 1)) +
-           '` (one answer per review, the root decisions.jsonl). Then tell the user each direction and what you do.'
+           '` (one answer per review, the root decisions.jsonl). Read each whole analysis first; then tell the user '
+           "each reviewer's account of the progress and its root cause, each direction, and what you do."
            
            if dirs or blocks else
            "Answer every finding in ONE decisions.jsonl row on the wake that shows it: "
@@ -265,7 +281,11 @@ def merge(rid: str) -> int:
     for k, (m, x) in enumerate(dirs, 1):
         who[f"D{k}"] = m
         out += [f"## D{k} (direction)", f"- next: {x.get('next')}", f"- why: {x.get('why', '')}", f"- evidence: {x.get('evidence', '')}",
-                f"- test: {x.get('test', '')}; cost: {x.get('cost', '')}", f"- decide: {x.get('decide', '')}", ""]
+                f"- test: {x.get('test', '')}; cost: {x.get('cost', '')}", f"- decide: {x.get('decide', '')}", ""] + analysis(d / m, f"D{k}")
+    for m in seats:                                     # a seat with no direction (blockers only, or an unparsed block) keeps its analysis
+        if m in got and dirs and m not in {s for s, _ in dirs}:
+            out += analysis(d / m, "Another reviewer (no direction" + (": blockers " + ", ".join(b for b, s in who.items() if s == m and b[0] == "B")
+                                                                      if any(s == m and b[0] == "B" for b, s in who.items()) else "") + ")")
     for k, (m, x) in enumerate(rows, 1):
         who[f"F{k}"] = m
         out += [f"## F{k}{'  NOW: the running step may be invalid' if x.get('now') is True else ''}",

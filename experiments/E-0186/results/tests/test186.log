@@ -1,0 +1,57 @@
+PASS T2 rtn 2b levels <= 4 and |err| <= s/2  (4, 0.49977758526802063)
+PASS T2 rtn 4b levels <= 16 and |err| <= s/2  (13, 0.4998019337654114)
+PASS T3 gdn_reads == A_1..A_s q_s  1.1920928955078125e-07
+PASS T3 decay_reads == prod a * r_s
+== qwen: gdn layers [0, 1, 2] H 4 Kr 32 Vd 16 G 1 r 2
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+PASS T1 qwen hook-off == native (logits + states, bitwise)
+PASS T1 qwen hook path was called  18
+PASS T4 qwen first consumer + transport: delta read == E^T g (rel err)  1.4601903330913046e-07
+PASS T5 qwen parity inside run_history  {'bitwise': True, 'maxabs': 0.0}
+PASS T5 qwen F reproduces EX (KL(EX||F) <= 1e-6 KL(EX||R0))  (5.159743674182519e-16, 5.551910938344995e-06)
+PASS T5 qwen X/R/Xw removed energy equal (spread < 2 %) and == target  ({'X': 3.906690835719928e-05, 'R': 3.9671889680903405e-05, 'Xw': 3.9199938328238204e-05}, {'X': 3.9420796383637935e-05, 'R': 3.9420796383637935e-05, 'Xw': 3.9420796383637935e-05})
+PASS T5 qwen read share removed: X > R, Xw ~ 0  {'X': 0.669219434261322, 'R': 0.047428425401449203, 'Xw': 1.992915661912169e-16}
+PASS T5 qwen F removes all residual energy  (0.0008856478380039334, 0.0008856478380039334)
+PASS T5 qwen Exp A accumulated  24.0
+PASS T5 qwen uncapped rank-r projection: read-error reduction X >= capped X, Xw ~ 0  {'X': 0.8141188621520996, 'R': 0.062422215938568115, 'Xw': 0.0}
+   kl_mean {'R0': '5.552e-06', 'EX': '0.000e+00', 'F': '5.160e-16', 'X': '1.609e-06', 'R': '5.453e-06', 'Xw': '5.552e-06', 'V': '4.998e-06', 'Xa': '6.028e-07'} r0 batch vs record 1.7881393432617188e-07
+PASS T6 qwen scorer runs; ENERGY + FLOOR + PAR gates pass on the tiny model  ({'PAR': True, 'FLOOR': True, 'ENERGY': True, 'DEN': True}, 'SUPPORTED')
+== granite: mamba layers [0, 2] H 4 Kr 32 Vd 32 G 2 r 2
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GraniteMoeHybridForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+PASS T1 granite hook-off == native (logits + states, bitwise)
+PASS T1 granite hook path was called  12
+PASS T4 granite first consumer + transport: delta read == E^T g (rel err)  1.6645917355617712e-07
+PASS T5 granite parity inside run_history  {'bitwise': True, 'maxabs': 0.0}
+PASS T5 granite F reproduces EX (KL(EX||F) <= 1e-6 KL(EX||R0))  (0.0, 1.6852430680831877e-10)
+PASS T5 granite X/R/Xw removed energy equal (spread < 2 %) and == target  ({'X': 2.9443117455230094e-07, 'R': 2.931593598987092e-07, 'Xw': 2.935076395260694e-07}, {'X': 2.9491008035620325e-07, 'R': 2.9491008035620325e-07, 'Xw': 2.9491008035620325e-07})
+PASS T5 granite read share removed: X > R, Xw ~ 0  {'X': 0.4617058038711548, 'R': 0.04664861410856247, 'Xw': 1.8981758208551635e-16}
+PASS T5 granite F removes all residual energy  (6.544850293721538e-06, 6.544850293721538e-06)
+PASS T5 granite Exp A accumulated  16.0
+PASS T5 granite uncapped rank-r projection: read-error reduction X >= capped X, Xw ~ 0  {'X': 0.627231240272522, 'R': 0.07678204774856567, 'Xw': 5.960464477539063e-08}
+   kl_mean {'R0': '1.685e-10', 'EX': '0.000e+00', 'F': '0.000e+00', 'X': '5.743e-11', 'R': '1.531e-10', 'Xw': '1.685e-10', 'V': '1.612e-10', 'Xa': '1.429e-11'} r0 batch vs record 2.980232238769531e-07
+PASS T6 granite scorer runs; ENERGY + FLOOR + PAR gates pass on the tiny model  ({'PAR': True, 'FLOOR': True, 'ENERGY': True, 'DEN': True}, 'SUPPORTED')
+== nemotron: mamba layers [0, 3] H 4 Kr 32 Vd 32 G 2 r 2
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+PASS T1 nemotron hook-off == native (logits + states, bitwise)
+PASS T1 nemotron hook path was called  12
+PASS T4 nemotron first consumer + transport: delta read == E^T g (rel err)  1.4601614850562328e-07
+PASS T5 nemotron parity inside run_history  {'bitwise': True, 'maxabs': 0.0}
+PASS T5 nemotron F reproduces EX (KL(EX||F) <= 1e-6 KL(EX||R0))  (0.0, 4.294843133015893e-13)
+PASS T5 nemotron X/R/Xw removed energy equal (spread < 2 %) and == target  ({'X': 4.50729287226892e-10, 'R': 4.5035566942353e-10, 'Xw': 4.5119932789994266e-10}, {'X': 4.5050796426693296e-10, 'R': 4.5050796426693296e-10, 'Xw': 4.5050796426693296e-10})
+PASS T5 nemotron read share removed: X > R, Xw ~ 0  {'X': 0.35437673330307007, 'R': 0.05366735905408859, 'Xw': 1.921350112896449e-16}
+PASS T5 nemotron F removes all residual energy  (1.1472820915514603e-08, 1.1472820915514603e-08)
+PASS T5 nemotron Exp A accumulated  16.0
+PASS T5 nemotron uncapped rank-r projection: read-error reduction X >= capped X, Xw ~ 0  {'X': 0.44964438676834106, 'R': 0.07202732563018799, 'Xw': 0.0}
+   kl_mean {'R0': '4.295e-13', 'EX': '0.000e+00', 'F': '0.000e+00', 'X': '2.103e-13', 'R': '3.828e-13', 'Xw': '4.295e-13', 'V': '4.126e-13', 'Xa': '4.716e-14'} r0 batch vs record 2.682209014892578e-07
+PASS T6 nemotron scorer runs; ENERGY + FLOOR + PAR gates pass on the tiny model  ({'PAR': True, 'FLOOR': True, 'ENERGY': True, 'DEN': True}, 'NOT_SUPPORTED')
+37/37 passed

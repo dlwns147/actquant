@@ -1,0 +1,15 @@
+{
+ "tag": "e",
+ "seed": 1857,
+ "n": 80,
+ "excluded_texts": 348,
+ "clash": 0,
+ "sha256": "a3f26ad191947910fdc1da29757731b43f63d4eba74729372a46367595bfedcd",
+ "families": {
+  "fam_shop": 16,
+  "fam_seq": 16,
+  "fam_gcd": 16,
+  "fam_time": 16,
+  "fam_logic": 16
+ }
+}

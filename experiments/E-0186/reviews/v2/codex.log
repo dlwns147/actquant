@@ -1,0 +1,434 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v2
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a298d1-637a-7f22-93bd-7b275e3c962b
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls -lh' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v2
+ succeeded in 0ms:
+  24 2102 PROMPT.md
+total 40K
+-rw-r--r-- 1 leesangjun usercl 2.1K Dec 21 22:36 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl  976 Dec 21 22:36 codex.log
+-rw-r--r-- 1 leesangjun usercl   28 Dec 21 22:36 ideas.txt
+-rw-r--r-- 1 leesangjun usercl    0 Dec 21 22:36 review.md
+-rw-r--r-- 1 leesangjun usercl  26K Dec 21 22:36 step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md ideas.txt; grep -n "''^#" step.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v2
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course,
+a conclusion). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold. For a conclusion: the strongest claim the records support.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+experiments/E-0186/ideas/i1
+1:# E-0186 step for review v2: the amended plan (review v1 all taken) with the ideas round i1 attached; first GPU run = FP histories + 1-history smoke + pilot
+28:## Ideas round i1 (blind authors' answers)
+30:### decision
+31:## 1. Evidence
+43:## 2. Gap
+53:## 3. Hypothesis and decisive measurement
+85:## 4. Method decision
+89:### design
+94:## 1. Evidence
+114:## 2. Gap
+127:## 3. Hypothesis
+158:## 4. Idea
+174:### outside
+175:## 1. Evidence
+192:## 2. Gap
+206:## 3. Hypothesis
+225:## 4. Idea (one; conditional on the overlap check)
+
+exec
+/bin/bash -lc "grep -nE '"'^.{100}|''^[-*]'"' step.md | head -23; cd ../../../../; wc -lc CHARTER.md process/goal_sources.md experiments/E-0186/{log.md,results.jsonl}; ls experiments/E-0186/code" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v2
+ succeeded in 0ms:
+1:# E-0186 step for review v2: the amended plan (review v1 all taken) with the ideas round i1 attached; first GPU run = FP histories + 1-history smoke + pilot
+3:Question, design, arms, gates, frozen decision, staging and predictions: results/prereg.md (frozen, code sha in results/prereg_code.sha256;
+4:no GPU output yet). Code: code/h186.py (harness), run186.py (driver), ana186.py (scorer), test186.py (CPU tests 34/34, results/tests/),
+5:mkprompts186.py (prompts batch e). Load check of the three real models (offline, native classes, parity bitwise): results/tests/loadcheck.log.
+8:1. Rank fixed at Kr/16 = 8 for all three models (all have read dim 128); r80 descriptive; Xa adaptive-rank secondary; removed energy,
+9:   read share of removed part, exact read-error reduction (with cross term) and KL rescue reported separately.
+10:2. Transported reads: GDN A = a(I - beta k k^T) products; Mamba-2 (prod a) C_s with the real group mapping (granite 1 group / 48 heads,
+11:   nemotron 8 groups / 12 heads each); first consumer verified on tiny models (rel err 1.5e-7). Horizon 64.
+12:3. One common attainable target T per head and write shared by X, R, Xw; scorer gate ENERGY (5 %); corrections stay in the D channel and
+13:   do NOT enter the next re-quantisation (stated); all arms start from one snapshot; gate FLOOR (F vs EX).
+14:4. Pilot qwen + granite, 4 histories each at 4 bit, after a 1-history qwen smoke; expansion rule frozen in prereg.
+15:5. Mamba-2 failure is not read as delta-rule causation; erase-omitted GDN Gramian computed on the same records (descriptive).
+17:Ideas i1 (dispositions logged in log.md, one line each): taken - BASS (Shang & Cao) as the Mamba-2 prior; read-error reduction incl. cross
+18:term; rho_k (H-erase) and V arm (design); ovS / ovV overlaps and per-group statement (outside). Not taken - fold/re-quantise as primary
+19:(E-0185 c1 energy-matching failure), symmetric INT4, K-perp arm, S / P write-time arms (next investigation if ovS >> chance).
+21:Known deviations: simplified harness (no W / KV quant, no dither / PW / HX1017; RTN per read-axis row); prompts are the generator's
+22:programmatic JSON-answer arithmetic families only (DeepScaleR pool is gs15-only and gs15 is off-limits); histories selected by length
+25:Budget 8 GPU-h: generation ~0.3 GPU-h per model; pilot measured before expansion. What each result changes: see prereg "Reading".
+33:**Published.** Shang and Cao find that Mamba-2 state energy concentrates in a bias-like direction, while the output reads a different, low-dimensional subspace. Their BASS+SPAR method halves state dimension across 130M–2.7B checkpoints at an average WikiText-2 perplexity increase of 0.3, versus 1.6 for GHOST. They estimate joint write/read subspaces from calibration. Their experiment concerns truncating stored states, leaving the direction of fresh rounding errors unresolved. [Balanced State Subspaces, Fig. 1 and §§5–6](https://arxiv.org/pdf/2610.36617)
+35:Chen and He derive mixed-precision costs from an observability Gramian, approximated by decay and normalized squared range. Mamba-2 has scalar decay within each head and no delta-rule erasure. Their evaluation includes Nemotron-3-Nano-4B, with row-level allocation for Mamba-2. The approximation makes assumptions about read direction and output normalization that the authors explicitly qualify. [Low-Bit Recurrent States, §§2–4, Eqs. 1–4](https://arxiv.org/pdf/2609.30950)
+37:Yao et al. allocate precision by error magnitude and lifetime, using key-row sensitivity in scale fitting. Their reported evaluations cover Qwen3.8-27B and Kimi-Linear-48B-A3B-Instruct. [STEPQuant, abstract and released method](https://github.com/Dreamer-Toby/STEPQuant)
+39:**Our measurements.** On 40 capped Qwen3.5-4B HX1017 histories, sustained oracle removal at rank 8/128 and 3.2% residual energy recovered 0.0178 nats/token of the full correction’s 0.0205. Oracle minus matched random was +0.0191 [0.0167, 0.0216]. Re-encoding through the real codec preserved the advantage, +0.0159 [0.0138, 0.0181]. Past-query directions failed (`E-0185/results.jsonl:38`).
+41:Crucially, even exact future-read energy misordered allocations. It predicted a larger cost reduction for Wc than W+ (0.0048 versus 0.00013), whereas W+ rescued 33.3 percentage points and Wc was null. All five tested prices failed the plan-level criterion (`E-0185/results.jsonl:41`).
+grep: write error: Broken pipe
+  187 19709 CHARTER.md
+  151 43222 process/goal_sources.md
+   26  5245 experiments/E-0186/log.md
+wc: experiments/E-0186/results.jsonl: No such file or directory
+  364 68176 total
+ana186.py
+gs14w186.sh
+h186.py
+loadcheck186.py
+mkprompts186.py
+put186.sh
+run186.py
+test186.py
+
+exec
+/bin/bash -lc "cd ../..; cat log.md; wc -lc results/prereg.md; grep -nE '"'^#|pilot|gate|PASS|FAIL'"' results/prereg.md; cd ../..; grep -inE 'recurrent|state quant|"'^# '"' CHARTER.md process/goal_sources.md | cut -c1-350 | tail -15" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v2
+ succeeded in 0ms:
+# E-0186 (lab investigation)
+- Question: Is the E-0185 read-direction mechanism specific to GatedDeltaNet? On small Mamba-2 hybrids (Nemotron-Nano-9B-v2, Falcon-H1-7B) with the same simplified harness as a Qwen3.5-4B GDN reference (bf16 model, per-head RTN state fake-quant every token): how concentrated are future reads (rank for 80 % read energy), what share of per-write residual energy is read, and does removing the oracle future-read component vs equal-energy random recover forced-window KL?
+- Goal line: Build our own theory-grounded per-head state width cost model that beats published state methods at equal measured memory
+- Budget: 8 GPU-h
+- Opened: 2026-12-21 22:20
+
+## Notebook
+- 2026-12-21 22:20 ideas i1 started, blind, input only: decision=Codex astra, design=Claude Opus, outside=Claude Fable -> experiments/E-0186/ideas/i1/<angle>/answer.md; note what you take, set aside and why
+- 2026-12-21 22:20 review v1 started on plan.md (Codex astra low)
+- 2026-12-21 22:22 review v1 answered: Taken all. (1) Primary rank fixed at N/16 of state dim (E-0185's 8/128); rank-for-80 % only descriptive, adaptive-rank oracle secondary; report captured read energy, removed residual energy and KL rescue separately. (2) Read Gramian from transported reads: Mamba-2 g = (prod a) C_s with the actual head/group mapping and verified first consumer; GDN delta-rule transition products; 64-read horizon as E-0185. (3) X, R, Xw share one attainable per-head per-write energy budget, achieved energy verified (5 % gate), correction semantics stated (enters next recurrent write or not), all arms from the same exact prefix, F reproduces EX within floor. (4) Staged: pilot Qwen + Granite, 4 histories each, 4-bit, measure throughput, expand to Nemotron and 2-bit only if the Qwen positive control and damage denominator are informative. (5) A Mamba failure will not be read as delta-rule causation; cheap follow-up: recompute GDN Gramian on recorded trajectories with the erase factor omitted (read-concentration only).
+- 2026-12-21 22:27 Ideas i1 read (coordinator): plan v1 already reviewed and amended; nearest prior for Mamba-2 from the decision angle: Shang & Cao (state energy in a bias-like direction, output reads a different low-dim subspace; BASS+SPAR). Executor logs per-idea dispositions before the prereg freeze.
+- 2026-12-21 22:35 Ideas i1 dispositions (one line each follow).
+- 2026-12-21 22:35 idea decision/Shang-Cao BASS (Mamba-2 state energy in a bias direction, reads a different low-dim subspace): TAKEN as nearest prior for the Mamba-2 prediction (prereg).
+- 2026-12-21 22:35 idea decision/proposition D_t(E)=tr(E^T Omega E) + report actual read-error reduction incl. cross term: TAKEN (read_error_reduction per arm).
+- 2026-12-21 22:35 idea decision/requantise later writes after a correction (fold): NOT taken as primary; D-channel kept (E-0185 decision C) because fold arms broke energy matching in E-0185 c1; stated in prereg.
+- 2026-12-21 22:35 idea decision/symmetric INT4: NOT taken; asymmetric min-max RTN per read-axis row, same rule all models (stated).
+- 2026-12-21 22:35 idea design/H-erase rho_k (residual share in span of last 64 keys / B): TAKEN as Exp A descriptive.
+- 2026-12-21 22:35 idea design/V arm (recent reads; group C for Mamba-2), energy-matched: TAKEN as secondary arm, not in the verdict.
+- 2026-12-21 22:35 idea design/K-perp arm (oracle minus recent-key span): NOT taken (GDN-only refinement, outside the generality question; revisit if V-R splits by architecture).
+- 2026-12-21 22:35 idea outside/state top-8 singular subspace overlap with oracle X (and V overlap), chance r/Kr: TAKEN as Exp A descriptive (ovS, ovV).
+- 2026-12-21 22:35 idea outside/arms S and P (content-parallel removal, write-time feasible): NOT taken now (a write-time estimator is a next-investigation question); revisit if ovS >> chance.
+- 2026-12-21 22:35 idea outside/Mamba-2 Omega per layer/group not per head: TAKEN (prereg states sharing; per-head numbers differ only via decay).
+- 2026-12-21 22:35 Built code/h186.py (patches HF torch reference: GDN torch_recurrent_gated_delta_rule, Mamba-2 mamba2_selective_state_update; common layout S[Kr,V]; RTN; D-channel removal; transported reads; matched energy), run186.py, ana186.py, mkprompts186.py (batch e: programmatic family only, DeepScaleR half is gs15-only), loadcheck186.py. CPU tests test186.py 34/34 on tiny qwen3_5 / granitemoehybrid / nemotron_h (parity bitwise, transport, first consumer rel 1.5e-7, F==EX, energy matched, scorer) -> results/tests/test186.log.
+- 2026-12-21 22:35 Load check (gs14 container aqrl_e186, CPU, HF_HUB_OFFLINE=1, native classes, no remote code): granite 36 Mamba-2 x 48 heads N128 P64 G1; nemotron 21 Mamba-2 x 96 heads N128 P80 G8; qwen 24 GDN x 32 heads K128 V128; hook-off == native bitwise 3 steps on a real prompt, all three; no missing weights -> results/tests/loadcheck.log. Models on gs14 /SSD/actquant_rloop/e186/models (10.3 GB); qwen mounted ro from e185/qwen.
+- 2026-12-21 22:35 Prereg v1 frozen: results/prereg.md + prereg_code.sha256 (before any GPU output). Next: smoke 1 qwen history on a free gs14 L40S, then pilot qwen + granite 4 hist 4 bit.
+- 2026-12-21 22:36 review v2 started on step_v2.md (Codex astra low)
+  78 7935 results/prereg.md
+1:# E-0186 pre-registration v1 (frozen before any E-0186 GPU output; review v1 points 1-5 taken; ideas i1 read; code sha256 in results/prereg_code.sha256)
+7:## Models (bf16, transformers 5.26 native classes, HF_HUB_OFFLINE=1, no trust_remote_code; load + parity checked on CPU)
+14:## Harness (code/h186.py, run186.py; simplified, NOT the deployed engine; stated deviations)
+36:## Arms (rank r = Kr / 16 = 8 for all three models, FIXED: review point 1)
+47:## Readout and frozen decision (code/ana186.py)
+51:**Verdict per model x width: SUPPORTED iff gates pass, rel = mean dKL_X / mean dKL_F >= 0.5 and X - R CI lower > 0; NOT_SUPPORTED iff the
+52:gates pass and that fails; INCONCLUSIVE iff a gate fails.** Primary width 4 bit; 2 bit a replication.
+59:## Exp A (descriptive, R0 row, every 4th window write, per head; no decision)
+66:## Staging (review point 4)
+68:only if, in the pilot, qwen passes PAR / FLOOR / ENERGY with dKL_F > 0 in every history and X - R mean > 0, and granite passes PAR /
+69:FLOOR / ENERGY with dKL_F > 0 in at least 3 of 4 histories. The pilot histories are the first 4 of the 24 (same code, rule frozen now).
+70:Budget 8 GPU-h; throughput measured in the pilot decides how much of 24 x 3 models x 2 widths fits.
+72:## Predictions (mine, before output)
+CHARTER.md:1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+CHARTER.md:8:(G-31, 2026-12-11) Weights are fixed first at the best available quantizer (our AWQ W4, awqclipstd on Qwen3.5; the AWQ table on dense), as a deployment does; given those weights, find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length: (a) dynamic KV allocation / quantization (per layer, per 
+CHARTER.md:10:- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+CHARTER.md:29:**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budget, stated as measured peak MB. Measure per part: KV - none validated y
+CHARTER.md:32:- Hybrid (T-4, first): W {2,3,4} b and attention-layer KV {2,3,4} b like the Transformer menu; recurrent-state width left to evidence, sub-4-bit state studied (G-8, G-9, G-10, G-18). Development model Qwen3.5-2B, verdicts on Qwen3.5-4B (G-6). Baselines are the strongest published hybrid / SSM quantization and allocation methods, not k
+CHARTER.md:87:- Decision: hybrid joint KV + recurrent-state allocation by length (G-31). Model Qwen3.5-4B (verdicts), weights W4 AWQ awqclipstd
+process/goal_sources.md:1:# Goal sources: the user's research directions, verbatim
+process/goal_sources.md:21:  - acted on: before any hybrid allocation work, a survey of what the latest work uses per component (weight quantizer / KV quantizer of the attention layers / recurrent-state quantizer, plus their calibration or optimization: rotation, smoothing, GPTQ-style, learned scales, mixed precision) decides the per-component quan
+process/goal_sources.md:23:  - acted on: the hybrid allocation menu starts from the Transformer one, {2, 3, 4} bits for weights and for the attention-layer KV; the recurrent-state menu is checked against the literature first (published state quantizers work at 4 / 6 / 8 bits, below 4 is untested) and proposed to the user (pending answer).
+process/goal_sources.md:24:- G-10 2026-12-09 [hybrid]: "state 저비튿 ㅗ더 찾아봐" (= state 저비트도 더 찾아봐) -> CHARTER 1.2 (sub-4-bit state quantization literature)
+process/goal_sources.md:25:  - acted on: a literature reader on sub-4-bit (1-3 bit) recurrent-state quantization of linear-attention / SSM / hybrid models (what exists, at which bits, with which fixes, what breaks); its answer decides whether {2, 3} enters the state menu.
+process/goal_sources.md:38:- G-17 2026-12-09 [hybrid]: "그럼 stage quant 의 경우는 수학적인 모델링이 가능할거 같은데" (= recurrent-state quantization) -> CHARTER 1.2 (analytic state-quantization error model as allocation metric)
+process/goal_sources.md:113:- G-78 · 12-18 01:3x · "스칼라 모델링을 하는데 스칼라가 아닌 모델링을 하면 수학적인 이점이 있나? 프로세스 밟아봐 관련 수학적 모델링을 고려해서" -> R: matrix / covariance / operator model of state quantization cost; req batch scouts/261218-0115-req-yYwk (PI draft + Codex co-proposal -> value gate; deliverable math -> derivation if valuable).
+process/goal_sources.md:141:- G-104 · 12-20 07:3x · "다양한 라운딩 계산 아이디어도 더 시도해봐 프로세스를 밟아도 되고, 왜 디더 같은게 기존 weight kv 등 보다 state quant 에서 중요한지 이유가 있나?" -> (a) try more computed-rounding ideas for the state codec (dither variants and others) through the process: a codec idea cycle beside the width-cost cycle (needs the joint plan: `plan` once the user's 
+
+exec
+/bin/bash -lc "cd ../..; cat results/prereg.md; grep -nE 'ENERGY|FLOOR|PAR|rel|gate' code/ana186.py; grep -nE 'G-11[0-9]|G-10[89]' ../../process/goal_sources.md; grep -nE 'oracle|Wc' ../E-0185/results.jsonl | grep -E '"'^(38|41):'"' | cut -c1-950" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v2
+ succeeded in 0ms:
+# E-0186 pre-registration v1 (frozen before any E-0186 GPU output; review v1 points 1-5 taken; ideas i1 read; code sha256 in results/prereg_code.sha256)
+
+Question: is the E-0185 mechanism (the per-write state-quantisation residual damages the output mainly through its component in the
+FUTURE-read subspace; removing that small part of its energy at every write recovers most forced-window KL, equal-energy random does not)
+specific to GatedDeltaNet, or does it hold in Mamba-2 hybrids?
+
+## Models (bf16, transformers 5.26 native classes, HF_HUB_OFFLINE=1, no trust_remote_code; load + parity checked on CPU)
+| key | model | recurrent layers | heads | read dim Kr | value dim | read-vector sharing |
+|---|---|---|---|---|---|---|
+| qwen (GDN reference) | Qwen3.5-4B | 24 GDN | 32 v-heads (16 k-heads) | K = 128 | 128 | q per k-head |
+| granite | granite-4.0-h-1b-base | 36 Mamba-2 | 48 | N = 128 | P = 64 | C shared by all 48 heads (1 group) |
+| nemotron | NVIDIA-Nemotron-3-Nano-4B-BF16 | 21 Mamba-2 | 96 | N = 128 | P = 80 | C shared within 8 groups of 12 heads |
+
+## Harness (code/h186.py, run186.py; simplified, NOT the deployed engine; stated deviations)
+- W and attention KV unquantised; conv states unquantised; every recurrent state fake-quantised after every write by per-(head, read-axis
+  index) asymmetric min-max RTN over the value axis (common layout S [Kr, V], read o = S^T g). No dither, no PW queue, no HX1017 plan
+  (deviation from E-0185's deployed codec). State kept in fp32 (the HF cache dtype); reads as HF (GDN fp32; Mamba-2 bf16 bmm).
+- Step order = HF's torch reference: S'_t = A_t S_{t-1} + W_t, the read of step t uses the exact S'_t, the stored state is Q(S'_t).
+  Residual E_t = Q(S'_t) - S'_t; first consumer step t+1 (verified on tiny models: perturbing a stored state by E changes the layer's
+  reads at s > t by exactly E^T g_{t,s}, rel. err 1.5e-7, all three architectures).
+- Transported reads (review point 2): GDN g_{t,s} = A_{t+1} ... A_s q_s, A = a (I - beta k k^T) (q, k l2-normed, q scaled K^-1/2);
+  Mamba-2 g_{t,s} = (prod_{u=t+1..s} a_u) C_s, a = exp(dt A_h), C of the head's group. Horizon 64 reads (E-0185). Omega_t = sum_s g g^T
+  from the R0 RECORD pass of the same history (oracle; diagnosis only).
+- Removal channel (E-0185 decision C, idealised linear): S_arm = S_codec + D, D fp32 outside the codec, D <- A_t D (each row's own A),
+  D <- D - dE_t at window writes. Corrections do NOT enter the codec's re-quantisation (statement for review point 3); F (dE = E)
+  reproduces EX by superposition (tiny models: KL(EX||F) <= 5e-16).
+- Histories: prompts batch e (results/prompts_e, sha a3f26ad1...: the programmatic JSON-answer arithmetic families of the E-0185 / E-0182
+  generator, tag e seed 1857; deviation: its DeepScaleR half lives only on gs15, not used). FP bf16 native generation, T = 0.6, top_p 0.95,
+  per model (qwen / nemotron chat template, thinking on by default; granite base: "Question: ... Answer: Let us think step by step.").
+  A history is usable iff no EOS within its first 1,344 generated tokens; usable histories in item order. Prompt prefilled natively
+  (chunk path), its final state quantised once; then one quantised write per generated token.
+- Per history and width b: prefix steps 0..1023 (R0, batch 1) -> snapshot; parity (first history of each job: hook-off == native HF,
+  bitwise, 8 steps); record pass R0 steps 1024..1343 (reads); arms pass from the same snapshot (all rows identical at t_b = 1024),
+  batch rows R0, EX, F, X, R, Xw, V, Xa; window writes 1024..1279 (W = 256); KL(EX || row) over the logits of steps 1025..1280.
+
+## Arms (rank r = Kr / 16 = 8 for all three models, FIXED: review point 1)
+- R0 quantised, no removal. EX no quantisation from t_b. F removes all of E_t.
+- X: top-8 eigenvectors of Omega_t. Xw: 8 random directions in the null space of the 64 future reads (unread within the horizon).
+  R: 8 random orthonormal directions. ONE per-head per-write energy target shared by X, R, Xw (review point 3):
+  T = min over the three rows of min((r / Kr) ||E_row||^2, energy of E_row in that row's basis); each removes exactly T (ordered projection,
+  hook185 matched_removal). Achieved energy is checked by the scorer.
+- Secondary (not in the verdict): V = top-8 of the head's last 64 raw reads (causal: q, or the group's C), target T (shortfall recorded);
+  Xa = full projection on the top-r80 eigenvectors (adaptive rank, unmatched; review point 1).
+- Reported separately per arm (review point 1): removed residual energy share, share of read energy carried by the removed part
+  (sum ||dE^T g||^2 / sum ||E^T g||^2), exact read-error reduction 1 - sum ||(E - dE)^T g||^2 / sum ||E^T g||^2, KL rescue.
+
+## Readout and frozen decision (code/ana186.py)
+dKL(arm) = KL(EX||R0) - KL(EX||arm), mean over the window per history; paired bootstrap over histories (10,000, rng 0, 95 % percentile).
+Gates per model x width: PAR (parity bitwise), FLOOR (mean KL(EX||F) <= 0.05 mean KL(EX||R0)), ENERGY (X, R, Xw removed / target within
+5 %, max / min removed across them <= 1.05), DEN (dKL_F CI lower > 0).
+**Verdict per model x width: SUPPORTED iff gates pass, rel = mean dKL_X / mean dKL_F >= 0.5 and X - R CI lower > 0; NOT_SUPPORTED iff the
+gates pass and that fails; INCONCLUSIVE iff a gate fails.** Primary width 4 bit; 2 bit a replication.
+Reading (review table + point 5): qwen and both Mamba-2 SUPPORTED -> the read-direction mechanism is shared by GDN and Mamba-2 (a
+transported-read model with a separate downstream sensitivity term is the next step); a Mamba-2 model NOT_SUPPORTED with concentrated reads
+(Exp A r80 / Kr low) -> look at requantisation / downstream sensitivity, NOT read as delta-rule causation (architecture, weights, read
+geometry and codec response all change together); Mamba-2 NOT_SUPPORTED but Xa succeeds -> geometry generalises, cheap low rank does not;
+qwen fails or DEN fails -> the harness does not transfer; no cross-model reading.
+
+## Exp A (descriptive, R0 row, every 4th window write, per head; no decision)
+r80 = rank for 80 % of tr Omega (and r80 / Kr; Mamba-2: chance and group structure stated, Omega differs across a group's heads only
+through the decays), residual share in the top-8 (ev_r), alignment = sum ||E^T g||^2 / (||E||^2 tr Omega / Kr), mean decay a over the
+horizon, top-1 eigen share; GDN only meaningful: the same with the erase factor omitted (review point 5; concentration only, not causal).
+From ideas i1: rho_k = share of E in the span of the last 64 written keys (GDN k; Mamba-2 B) / (that span's dim / Kr) (design angle);
+overlap of the oracle X with the state's own top-8 left singular subspace (ovS) and with V (ovV), chance 8 / 128 (outside angle).
+
+## Staging (review point 4)
+Pilot: qwen + granite, histories 0-3 each, 4 bit (1-history smoke on qwen first). Expansion to 24 histories per model, nemotron, and 2 bit
+only if, in the pilot, qwen passes PAR / FLOOR / ENERGY with dKL_F > 0 in every history and X - R mean > 0, and granite passes PAR /
+FLOOR / ENERGY with dKL_F > 0 in at least 3 of 4 histories. The pilot histories are the first 4 of the 24 (same code, rule frozen now).
+Budget 8 GPU-h; throughput measured in the pilot decides how much of 24 x 3 models x 2 widths fits.
+
+## Predictions (mine, before output)
+- qwen (positive control): SUPPORTED at 4 bit; rel in [0.6, 0.95].
+- Mamba-2 (granite, nemotron): SUPPORTED. Nearest prior: Shang & Cao (BASS, arXiv 2610.36617) find Mamba-2 state energy in a bias-like
+  direction while the output reads a different low-dimensional subspace; with C shared across a group and scalar decay, Omega should be
+  concentrated (r80 / Kr <= 0.15, below qwen's), and row-wise RTN spreads residual energy over all read-axis rows, so a few % of E carries
+  most read error, as in GDN.
+- Design angle (H-erase) descriptive predictions: rho_k < 0.7 in qwen, ~1 in Mamba-2; V - R >= 0.5 (X - R) in Mamba-2 (no erase), ~0 in qwen.
+4:Gates (per model x bits): PAR every parity-checked history bitwise; FLOOR mean KL_F <= 0.05 mean KL_R0; ENERGY X, R, Xw removed / target
+6:Verdict SUPPORTED iff all gates pass, rel = mean dKL_X / mean dKL_F >= 0.5 and (X - R) CI lower > 0; NOT_SUPPORTED iff gates pass and not;
+7:INCONCLUSIVE iff a gate fails."""
+33:    out['rel_X_F'] = boot_ratio(d['X'], d['F']); out['rel_XmR_F'] = boot_ratio(d['X'] - d['R'], d['F']); out['rel_V_F'] = boot_ratio(d['V'], d['F'])
+45:    gates = dict(PAR=bool(par) and all(par), FLOOR=bool(km['F'].mean() <= 0.05 * km['R0'].mean()),
+46:                 ENERGY=bool(all(abs(man[k]['removed_over_target'] - 1) <= 0.05 for k in ('X', 'R', 'Xw')) and max(rem) / min(rem) <= 1.05),
+48:    out['gates'] = gates
+49:    ok = all(gates.values())
+50:    sup = out['rel_X_F']['m'] >= 0.5 and out['contrast']['X-R']['lo'] > 0
+79:        print(k, 'n', v['n'], v['verdict'], 'gates', v['gates'], 'rel', {x: round(y, 3) for x, y in v['rel_X_F'].items() if x != 'n'},
+145:- G-108 · 12-20 13:4x · "아 코덱스랑 논의하셈 그리고 왜 쓸데없는 거에 집중을 해서 진전을 못만들어내는 거지? 같이 논의해서 템플릿 문제면 이슈에 올려라" -> (a) take the model-first direction (width cost derived under subtractive dither) to Codex; (b) find with Codex why the work drifted to non-model work (selectors, rounding variants, infra) instead of the G-80 model; if the cause is the kit/template, file a kit issue.
+146:- G-109 · 12-20 16:1x · "프로젝트 진행에 대해 코덱스랑 전체적으로 분석해서 제안해봐" -> whole-project review, PI + Codex blind: process/consults/1220-1615-overall (compare.md). [for: all; question]
+147:- G-110 · 12-20 16:3x · "실험 병목이 뭐냐고 내말은" / "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" -> verdict runs are too heavy for PoC; size first tests to PoC. Check on existing rows (E-0157/E-0159, 116 MATH arm pairs, scratch capcut.py): cap 8K keeps 59% of tokens but sign agreement with 16K only 0.87 (corr 0.91), 4K 0.70; fp32 MATH 40% at 8K vs 66% at 16K: shortening the cap is not a valid PoC; cut arms/seeds/items instead. [for: G-80; how to work]
+148:- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+149:- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+151:- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+38:{"t": "2026-12-21 22:11", "run": "r42", "result": "Exp 1 forced, T window (40 capped HX1017 MATH histories, t_b 1024, W 256 writes, KL(EX||arm) per step, paired by history): frozen mechanism verdict SUPPORTED. F (remove all of E) dKL 0.0205 [0.0176, 0.0239] of R0 level 0.0211; oracle X (rank 8 of 128 = 3.2 % of E energy, 80 % of the future-read energy) 0.0178 [0.0150, 0.0210] = 87 % of F (rel (X-R)/F 0.93 [0.83, 1.01]); X - R +0.0191 [0.0167, 0.0216], X - Xw +0.0178 [0.0150, 0.0212], X - O +0.0185; energy matched (all 3.2 %). Above the engine floor: X - FLOOR +0.0112 [0.0091, 0.0137]; X dKL 8x the g0qd codec-path gap at that size (0.0023). In-codec fold (error feedback through the real codec, primary per review): FBX vs FBZ +0.0154 [0.0129, 0.0184] = 78 % of FBF 0.0197; FBX - FBR +0.0159 [0.0138, 0.0181], FBX - FBXw +0.0153. Timing: X_1 (first write only) -0.0006 [-0.0023, 0.0007]; sustained X_W - X_1 +0.0183: the damage is carried b
+41:{"t": "2026-12-21 22:11", "run": "r40", "result": "Plan-level rejection test (frozen 21:5x): NO price passes (e2, omega, causal, Fisher-weighted, read-energy oracle; history-bootstrap pass share 0.00 for all). Primary (4^db width scaling): dC(W+) vs dC(Wc): e2 -0.42 vs -5.66, omega -7.5e-6 vs -1.1e-4, causal -1.7e-4 vs -7.9e-3, oracle -1.3e-4 vs -4.8e-3: every write-time price rates Wc (layers 17-23 upgraded) as the larger cost cut, opposite to E-0184 (W+ +33.3 pp rescue, Wc null). Fisher: W+ -0.0024 < Wc -0.0003 (right order) but Wq03 +0.0144 and Weq +0.0048 lie above Wc, and donor cost Weq46 (+0.0040) < Weq03 (+0.0032)? no: Weq46 0.0016 vs Weq03 0.0008 -> donor order holds; fails on 'between'. Sensitivity with per-layer empirical width medians is confounded by the plan's own allocation (layers hold their high-e2 heads at high widths: dC(W+) > 0) and is not informative."}
+
+exec
+/bin/bash -lc "grep -nE 'Xa|target|proj|energy|remov|rank|eigh' ../../code/h186.py; grep -nE '"'^-. G-80|''^- G-80'"' ../../../../process/goal_sources.md; grep -nE 'BASS|Shang|arxiv|ovS|K-perp' step.md | cut -c1-180; ls ../../../../ | grep -E 'paper|lit'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v2
+ exited 1 in 0ms:
+2:built on the transformers 5.26 torch reference paths (no fused kernels in the tf5 image). Generalises E-0185 hook185 (forced removal arms).
+23:RANKFRAC = 16          # primary rank r = Kr / 16 (E-0185: 8 / 128)
+26:ARMS_MATCHED = ('X', 'R', 'Xw')     # share ONE attainable per-head per-write energy target
+27:ARMS_D = ('F', 'X', 'R', 'Xw', 'V', 'Xa')
+68:def _eigh(M):
+69:    """batched symmetric eigh; host LAPACK for CUDA batches (cuSOLVER loops per matrix: E-0185 profile)"""
+71:        lam, W = torch.linalg.eigh(M.cpu()); return lam.to(M.device), W.to(M.device)
+72:    return torch.linalg.eigh(M)
+79:    lam, W = _eigh((M + M.transpose(-1, -2)) / 2)
+87:def rank_frac(lam, frac=0.8):
+106:def matched_removal(E, B, target, perm):
+107:    """hook185.matched_removal for general sizes: orthogonal projection of E [b, H, K, V] onto span{b_1 c_1^T, .., b_{k-1} c_{k-1}^T,
+108:    b_k (c_k on a column prefix of perm)} with ||dE||^2 ~= target [b, H]; B [b|1, H, K, m] ordered basis. Returns dE, attained [b, H]."""
+112:    full = (cum <= target[..., None])
+114:    prev = torch.where(kk > 0, cum.gather(-1, (kk - 1).clamp_min(0)[..., None])[..., 0], torch.zeros_like(target))
+115:    need = (target - prev).clamp_min(0)
+132:def proj_energy(E, B):
+145:    quantised, reads recorded when rec is on), 'arms' (rows = list of kinds; window writes n0 .. n0+W-1 get removals)."""
+202:        r80 = rank_frac(lam)
+204:        Xa = (U.float() * amask[:, None, :])
+209:        s.B = dict(G=sh(Gm), X=sh(X), Xw=sh(Xw), R=sh(R), Xa=sh(Xa), V=sh(Vb), r80=sh(r80), lam=sh(lam.float()))
+213:            s.B.update(Gn=sh(Gn), r80n=sh(rank_frac(lamn)), lamn=sh(lamn.float()), UW=sh(UW.float()), rW=sh(okW.sum(-1)), la_mean=sh(la.reshape(HOR, NL * H).mean(0)))
+236:        Bj = {k: s.B[k][j] for k in ('X', 'Xw', 'R', 'Xa', 'V', 'G')}
+242:                i = ix[k]; t_ = torch.minimum(s.rho * e2[i], proj_energy(E[i], Bj[k]))
+248:                d_, _ = matched_removal(E[i:i + 1], Bj[k][None], T[None], s.perm); dE[i] = d_[0]; tgt[i] = T
+249:            elif k == 'Xa':
+250:                Ua = Bj['Xa']; dE[i] = Ua @ (Ua.transpose(-1, -2) @ E[i]); tgt[i] = (dE[i] * dE[i]).sum((-2, -1))
+251:        # stats: e2, target, removed, read energy of E, of dE, of E - dE (recorded R0 future reads), shortfall heads, heads
+261:        # D update (rows with a removal arm)
+273:        evr = proj_energy(E, X) / e2
+280:        rho_k = proj_energy(E, UW) / e2 / (rW / Kr)
+281:        Sd = Sp.double(); _, Ws = _eigh(Sd @ Sd.transpose(-1, -2)); Us = Ws.flip(-1)[..., :r].float()   # top-r left singular (read-axis) vectors of the state
+357:STAT_KEYS = ['e2', 'target', 'removed', 'readE', 'read_dE', 'read_rem', 'shortfall_heads', 'heads', 'writes']
+115:- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+17:Ideas i1 (dispositions logged in log.md, one line each): taken - BASS (Shang & Cao) as the Mamba-2 prior; read-error reduction incl. cross
+18:term; rho_k (H-erase) and V arm (design); ovS / ovV overlaps and per-group statement (outside). Not taken - fold/re-quantise as primary
+19:(E-0185 c1 energy-matching failure), symmetric INT4, K-perp arm, S / P write-time arms (next investigation if ovS >> chance).
+33:**Published.** Shang and Cao find that Mamba-2 state energy concentrates in a bias-like direction, while the output reads a different, low-dimensional subspace. Their BASS+SPAR 
+35:Chen and He derive mixed-precision costs from an observability Gramian, approximated by decay and normalized squared range. Mamba-2 has scalar decay within each head and no delt
+47:BASS establishes directional structure in stored information. Chen and He supply a tractable lifetime-based allocation criterion. Neither result establishes whether two equally 
+104:- **GDN update** ([2412.06464 Eq. 10](https://arxiv.org/html/2412.06464v3)): `S_t = S_{t−1}(α_t(I − β_t k_t k_tᵀ)) + β_t v_t k_tᵀ`.
+107:- **Read vectors in Mamba-2 are shared across heads.** [BASS, 2610.36617 §3](https://arxiv.org/html/2610.36617) says B and C are shared within a group. The configs give:
+111:- **Mamba-2 state shape.** BASS Table 1 (pure Mamba-2, 130M-2.7B, fp32, WikiText-2) reports a median effective rank per head of 1.16-1.33. The leading direction carries 87-93 %
+112:- **GDN head regimes.** [2602.02195](https://arxiv.org/html/2602.02195v1) finds two kinds of heads in Qwen3-Next: high-rank and low-rank. Pruning the low-rank heads collapses N
+164:It is the nearest relative of [BASS](https://arxiv.org/html/2610.36617), which keeps a fixed basis from calibration Gramians. The difference: the basis would follow the erase o
+167:- [Gated Delta Networks, arXiv 2412.06464 (HTML v3)](https://arxiv.org/html/2412.06464v3)
+168:- [BASS: Balanced State Subspaces for Mamba-2 State Compression, arXiv 2610.36617](https://arxiv.org/html/2610.36617)
+169:- [State Rank Dynamics in Linear Attention LLMs, arXiv 2602.02195](https://arxiv.org/html/2602.02195v1)
+186:- Gated DeltaNet ([arXiv 2412.06464v3](https://arxiv.org/html/2412.06464v3), Eq. 10, §3.4): S_t = S_{t-1}·α_t(I − β_t k_t k_tᵀ) + β_t v_t k_tᵀ, read o = S q, with "L2 normaliza
+188:- "Low-Bit Recurrent States in Hybrid Language Models" ([arXiv 2609.30950v1](https://arxiv.org/html/2609.30950v1), §2 Prop. 1, Eq. 2-3): observability-Gramian weight Γ_i from f
+189:- ReplaySSM ([arXiv 2610.13778](https://arxiv.org/abs/2610.13778), abstract only): a low-precision checkpoint serves reads and a higher-precision one serves recurrence, on Mamb
+190:- Outside source, Guo et al., ICML 2020 ([arXiv 1908.10396](https://ar5iv.labs.arxiv.org/html/1908.10396)): stored vectors x_i are quantized before the queries are known. With 
+229:**Cause:** the future-read direction is where the stored rows point ([arXiv 1908.10396](https://ar5iv.labs.arxiv.org/html/1908.10396), Thm 3.2-3.4).
+
+web search: 
+web search: https://arxiv.org/abs/2610.36617
+web search: 
+web search: https://arxiv.org/abs/2609.30950
+exec
+/bin/bash -lc "grep -nE 'fold|Wc|W\\+' ../../../E-0185/results.jsonl | grep -vE '"'^(38|41):'"' | tail -4 | cut -c1-420; grep -nE 'Vb|past|hist|V\\x27' ../../code/h186.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v2
+ succeeded in 0ms:
+5:{"t": "2026-12-21 19:45", "run": "", "result": "Smokes: (1) Exp 0 probe with host LAPACK for the batched SVD/QR: 0.76 steps/s with 1 row (was 0.2 with cuSOLVER), codec gain + Fisher slots run. (2) In-codec fold (error feedback through the real codec re-encode, statecodecs.fit_codes as patched by d170 + packed98): Z (zero correction) re-encode bytes differ from the kernel's in 1,421 / 1,390 of 693M bytes (2e-6) over
+24:{"t": "2026-12-21 20:08", "run": "r18", "result": "fold smoke: Z re-encode bytes differ from kernel in 2e-6 (1,421 of 693M); tokens diverge from R0, so fold arms read vs FBZ"}
+39:{"t": "2026-12-21 22:11", "run": "r42", "result": "Exp 1 forced, struct stratum S (15 capped HX1017 JSON histories, t_b 1024): replicates T. X 0.0159 [0.0141, 0.0178] of F 0.0191 (rel 0.97 [0.91, 1.03]); X - R +0.0185, X - Xw +0.0153; fold FBX vs FBZ +0.0121 [0.0105, 0.0140], FBX - FBR +0.0153; causal V harmful: V_W -0.0079 [-0.0115, -0.0040], V - R -0.0054 [-0.0096, -0.0009], FBV -0.0072; G2 again the largest gro
+46:{"t": "2026-12-21 22:31", "run": "", "result": "r46 done (gs14 L40S x8, rc 0 all, ~575 s each). MATCHED-ENERGY FOLD REPLAY (check c1, frozen rule): PASS. Energy gate holds: removed energy vs FBR T: FBX +0.63 %, FBXw -0.27 %, FBV -0.10 %; S: +0.65 %, -0.17 %, -0.22 % (all within 5 %). Paired dKL, bootstrap 95 % CI, n=8 histories per stratum: T FBX-FBR +0.0194 [+0.0137, +0.0264], FBX-FBXw +0.0138 [+0.0105, +0.0173];
+179:        n = s.n; fut = list(range(n + 1, n + 1 + HOR)); past = list(range(n - RING + 1, n + 1))
+180:        assert all(t in s.rec for t in fut + past), ('record does not cover', n)
+188:            rp = s.rec_stack('q', past); wp = s.rec_stack('k', past)
+195:            rp = s.rec_stack('C', past)[:, :, grp]; wp = s.rec_stack('Bv', past)[:, :, grp]
+207:        Vb = UV[..., :r].float()
+209:        s.B = dict(G=sh(Gm), X=sh(X), Xw=sh(Xw), R=sh(R), Xa=sh(Xa), V=sh(Vb), r80=sh(r80), lam=sh(lam.float()))
+272:        X = B['X'][j]; Vb = B['V'][j]
+283:        ovV = (Vb.transpose(-1, -2) @ X).pow(2).sum((-2, -1)) / r
+
+exec
+/bin/bash -lc "grep -nE 'rec|RING|prefix' ../../code/run186.py; grep -n 'r46 done' ../../../E-0185/results.jsonl | cut -c420-1100" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v2
+ succeeded in 0ms:
+3:  run186.py arms  --model KEY --hist hist.jsonl --out res.jsonl --bits 4 [--idx 0,1,..] [--parity]   prefix / record / arms per history
+6:recurrent state is quantised once); window writes i = n0 .. n0+W-1; KL(EX || row) over the logits of steps n0+1 .. n0+W."""
+83:    hk.bits = bits; hk.seed = seed; hk.rec = {}; hk.rec_on = False
+90:    hk.mode = 'prefix'
+92:        hk.n = i; hk.rec_on = i >= n0 - HK.RING
+94:    T['prefix'] = time.time() - t0; t0 = time.time()
+99:            c = copy.deepcopy(snap); hk.mode = m; hk.rec_on = False; L = []
+104:    # record pass (R0, batch 1): reads of steps n0 .. n0+Wn+HOR-1
+105:    c = copy.deepcopy(snap); hk.mode = 'record'; hk.rec_on = True; L0 = []
+109:    hk.rec_on = False; del c
+110:    T['record'] = time.time() - t0; t0 = time.time()
+123:    res['r0_batch_vs_record_maxabs'] = float((torch.stack(LR0) - torch.cat(L0)).abs().max())
+127:    hk.rec = {}; hk.D = {}; hk.B = None
+; S FBX-FBR +0.0141 [+0.0121, +0.0162], FBX-FBXw +0.0117 [+0.0093, +0.0144]. So at equal removed energy the read-weighted direction (X) beats random (R) and unread (Xw) folds in both strata: the c1 energy confound does not explain the fold effect. Vs FBZ: FBX +0.0149 T / +0.0114 S; FBXw +0.0011 [-0.0004, +0.0027] T / -0.0003 S (unread removal does nothing, as predicted); FBR is HARMFUL -0.0045 [-0.0084, -0.0019] T / -0.0028 [-0.0042, -0.0012] S (folding random energy adds codec error). Causal FBV: T +0.0060 [+0.0017, +0.0113] vs FBZ but S -0.0028 [-0.0063, +0.0009]; FBV-FBR S -0.0000: the causal basis does not transfer to S (consistent with Exp 1 V failing). FBZ vs R0 ~0 b
+
+codex
+**Keep the four-history pilot, but change the expansion decision.** The pilot can establish whether the directional effect transfers. The more important question for G-80 is whether that effect explains the cost of changing a head’s width. The existing evidence separates those questions sharply.
+
+### What the record changes
+
+- **The fold objection has already been resolved.** `E-0185/results.jsonl:46` reports the matched-energy replay passing at 22:31, before this plan froze. FBX beat FBR by +0.0194 and +0.0141 nats/token in the two strata, with energy discrepancies below 0.7%. Correct the disposition in `E-0186/log.md`. Keeping the independent correction channel for the initial geometry experiment remains reasonable.
+- **The strongest counterexample is already available.** `E-0185/results.jsonl:41` shows that even the future-read oracle priced Wc above W+, opposite their measured rescue. Fisher weighting recovered that ordering but failed the broader plan test. A successful three-model oracle experiment would leave this central allocation failure unresolved.
+- **The literature supports the question.** [BASS](https://arxiv.org/abs/2610.36617) establishes a distinction between stored-state and output subspaces. [Low-Bit Recurrent States](https://arxiv.org/abs/2609.30950) derives decay-based allocation from observability. Neither establishes that fresh rounding residuals have the proposed directional KL effect. Shared C vectors across heads also do not imply low temporal rank within a head.
+
+### Make the pilot discriminate
+
+Retain X, R, Xw and F. Use the existing `read_error_reduction` measurements to distinguish three outcomes.
+
+| Pilot observation | Next decision |
+|---|---|
+| X reduces read error and rescues KL substantially more than R | Transfer is plausible. Prioritize explaining the W+/Wc reversal before expanding widths. |
+| X reduces read error substantially but KL barely improves | Investigate downstream sensitivity and propagation through the codec. |
+| X removes little read error despite concentrated reads | Check whether the common energy cap truncates the oracle projection before attributing failure to the architecture. |
+
+For the last case, compute the **untruncated fixed-rank X projection** on the recorded residuals as an additional descriptive statistic. `code/h186.py:242–250` currently changes both rank and removal budget in Xa. Consequently, Xa succeeding where X fails cannot establish that rank eight was insufficient. This diagnostic requires no extra model forward passes.
+
+The V, overlap and erase diagnostics are worth retaining. Deferring K-perp, symmetric INT4 and the S/P interventions is reasonable for this pilot. A positive overlap alone would still need an intervention before supporting a causal estimator.
+
+The strongest alternative to full expansion is a Qwen experiment measuring actual width-change effects for the W+ and Wc head groups under the deployed codec. That directly targets the discrepancy between read distortion and allocation value identified in `CHARTER.md` and `process/goal_sources.md:115`. I would spend the remaining budget there unless the pilot reveals a specific cross-architecture discrepancy worth resolving.
+
+```text
+next: change the step: retain the smoke and four-history pilot, add uncapped rank-eight read-error diagnostics, and reconsider expansion against the W+/Wc allocation failure.
+why: E-0185/results.jsonl:38,41,46 establishes directional rescue, rejects all five allocation prices, and resolves the matched-energy fold objection.
+test: Compute uncapped rank-eight read-error reduction from existing pilot tensors, zero additional model forwards. If the cap explains failure, revise the intervention. If read rescue survives but KL does not, investigate downstream sensitivity. If both transfer, prioritize deployed-codec width-change measurements.
+blocker: results/prereg.md and code/h186.py:242–250 cannot distinguish insufficient rank from insufficient removal energy using Xa versus X. No blocker to the primary matched-energy pilot.
+```
+tokens used
+18,569
+**Keep the four-history pilot, but change the expansion decision.** The pilot can establish whether the directional effect transfers. The more important question for G-80 is whether that effect explains the cost of changing a head’s width. The existing evidence separates those questions sharply.
+
+### What the record changes
+
+- **The fold objection has already been resolved.** `E-0185/results.jsonl:46` reports the matched-energy replay passing at 22:31, before this plan froze. FBX beat FBR by +0.0194 and +0.0141 nats/token in the two strata, with energy discrepancies below 0.7%. Correct the disposition in `E-0186/log.md`. Keeping the independent correction channel for the initial geometry experiment remains reasonable.
+- **The strongest counterexample is already available.** `E-0185/results.jsonl:41` shows that even the future-read oracle priced Wc above W+, opposite their measured rescue. Fisher weighting recovered that ordering but failed the broader plan test. A successful three-model oracle experiment would leave this central allocation failure unresolved.
+- **The literature supports the question.** [BASS](https://arxiv.org/abs/2610.36617) establishes a distinction between stored-state and output subspaces. [Low-Bit Recurrent States](https://arxiv.org/abs/2609.30950) derives decay-based allocation from observability. Neither establishes that fresh rounding residuals have the proposed directional KL effect. Shared C vectors across heads also do not imply low temporal rank within a head.
+
+### Make the pilot discriminate
+
+Retain X, R, Xw and F. Use the existing `read_error_reduction` measurements to distinguish three outcomes.
+
+| Pilot observation | Next decision |
+|---|---|
+| X reduces read error and rescues KL substantially more than R | Transfer is plausible. Prioritize explaining the W+/Wc reversal before expanding widths. |
+| X reduces read error substantially but KL barely improves | Investigate downstream sensitivity and propagation through the codec. |
+| X removes little read error despite concentrated reads | Check whether the common energy cap truncates the oracle projection before attributing failure to the architecture. |
+
+For the last case, compute the **untruncated fixed-rank X projection** on the recorded residuals as an additional descriptive statistic. `code/h186.py:242–250` currently changes both rank and removal budget in Xa. Consequently, Xa succeeding where X fails cannot establish that rank eight was insufficient. This diagnostic requires no extra model forward passes.
+
+The V, overlap and erase diagnostics are worth retaining. Deferring K-perp, symmetric INT4 and the S/P interventions is reasonable for this pilot. A positive overlap alone would still need an intervention before supporting a causal estimator.
+
+The strongest alternative to full expansion is a Qwen experiment measuring actual width-change effects for the W+ and Wc head groups under the deployed codec. That directly targets the discrepancy between read distortion and allocation value identified in `CHARTER.md` and `process/goal_sources.md:115`. I would spend the remaining budget there unless the pilot reveals a specific cross-architecture discrepancy worth resolving.
+
+```text
+next: change the step: retain the smoke and four-history pilot, add uncapped rank-eight read-error diagnostics, and reconsider expansion against the W+/Wc allocation failure.
+why: E-0185/results.jsonl:38,41,46 establishes directional rescue, rejects all five allocation prices, and resolves the matched-energy fold objection.
+test: Compute uncapped rank-eight read-error reduction from existing pilot tensors, zero additional model forwards. If the cap explains failure, revise the intervention. If read rescue survives but KL does not, investigate downstream sensitivity. If both transfer, prioritize deployed-codec width-change measurements.
+blocker: results/prereg.md and code/h186.py:242–250 cannot distinguish insufficient rank from insufficient removal energy using Xa versus X. No blocker to the primary matched-energy pilot.
+```

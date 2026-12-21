@@ -609,10 +609,10 @@ def ended(kind: str, e: str, k: str) -> None:
     if kind == "check":
         v = verdict(d / "checks" / k)
         owed = [c for c, _ in pending(d)]
-        news(f"CHECK {e} {k} {v}: answer it (lab.py answer {e} {k} \"...\" [--learned \"<corrected>\"])" if k in owed and v != "running"
-             else f"ENDED {at} check {e} {k} {v}: report the finding with this verdict and level")
+        news(f"CHECK {e} {k} {v}: read checks/{k}/check.md whole, then answer it (lab.py answer {e} {k} \"...\" [--learned \"<corrected>\"])" if k in owed and v != "running"
+             else f"ENDED {at} check {e} {k} {v}: read checks/{k}/check.md whole; report the finding with this verdict and level")
     elif kind == "review":
-        news(f"ENDED {at} review {e} {k}: read reviews/{k}/review.md, then `lab.py answer {e} {k} \"...\"`")
+        news(f"ENDED {at} review {e} {k}: read reviews/{k}/review.md whole, then `lab.py answer {e} {k} \"...\"`")
     elif kind == "ideas":
         r, a = k.split("/", 1)
         (d / "ideas" / r / a / "ended").write_text(now() + "\n")

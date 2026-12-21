@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/gs14w186.sh 1 gen_granite 'gen --model granite --prompts /work/data/prompts_e/prompts.json --out /work/out/hist_granite.jsonl --n 24 --bs 8'

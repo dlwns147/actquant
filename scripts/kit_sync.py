@@ -7,7 +7,7 @@
 
 PROCESS.md, scripts/, prompts/, hooks/, templates/ (12-20: three PIs spent 87 calls in 12 h doing this by hand):
   a file the project never changed -> replaced; a file new in the kit -> added; a file the project changed -> three-way merge; a merge
-  that conflicts -> left as it is and listed; a file the project removed, or that the kit dropped -> left alone.
+  that conflicts -> left as it is and listed; a file the project removed -> left alone; a file the kit dropped -> removed (an edited one kept in process/kit_retired/).
 CLAUDE.md: rebuilt from templates/CLAUDE.md (templates/LAB.md when kit.json says "mode": "lab") the same way, the title and the `project:` fields kept; then its `Kit:` line.
 What is left for the PI (a row of UPGRADING.md that asks for more than copying, a conflict) goes to process/kit_todo.md, shown at
 every hourly script check (again after 12 h) until its line is deleted. CLAUDE.md lines a sync changed go to
@@ -190,6 +190,17 @@ def main(argv=None) -> int:
             todo.append(f"- {f}: the project's own edits conflict with the kit's change `{kit}..{head[:7]}`: merge it by hand")
         else:
             put(p, r, p.stat().st_mode & 0o777); merged.append(f)
+    gone = []
+    for f, (sha, _) in sorted(old_t.items()):              # a file the kit dropped (12-21: lab only, the PI process deleted)
+        p = Path(f)
+        if f in new_t or not p.is_file():
+            continue
+        if p.read_bytes() != git(c, "cat-file", "blob", sha):  # the project changed it: kept aside, never lost
+            put(Path("process/kit_retired") / f, p.read_bytes(), 0o644)
+        p.unlink(); gone.append(f)
+        d = p.parent
+        while d != Path(".") and d.is_dir() and not any(d.iterdir()):
+            d.rmdir(); d = d.parent
     mine = Path("CLAUDE.md").read_text(encoding="utf-8")       # again: the session may have edited it meanwhile
     read = mine
     want = render(t1, mine)
@@ -224,7 +235,8 @@ def main(argv=None) -> int:
         hook = Path(c) / "scripts" / "install_hook.py"
         if hook.exists():
             subprocess.run([sys.executable, str(hook), "--no-push-only"], capture_output=True, timeout=60)
-    print(f"kit {kit} -> {head[:7]}: {len(done)} file(s) updated" + (f", merged with local edits: {', '.join(merged)}" if merged else ""))
+    print(f"kit {kit} -> {head[:7]}: {len(done)} file(s) updated" + (f", merged with local edits: {', '.join(merged)}" if merged else "")
+          + (f", {len(gone)} the kit dropped removed (an edited one kept in process/kit_retired/)" if gone else ""))
     for r in new:
         t = re.search(r"\*\*(.+?)\*\*", r)
         print("  new: " + (t.group(1) if t else r.split(" | ")[1][:160]))
