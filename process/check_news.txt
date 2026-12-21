@@ -1,7 +1,4 @@
 2026-12-21 09:49 hourly check
-REVIEW 1221-0945: choose a direction in one decisions.jsonl row (process/review/1221-0945/findings.md)
-CHECK PART FAILED: inbox (TimeoutExpired): run python3 scripts/hourly.py
 KIT TO DO: - 51a45b2: URGENT (process/kit_todo.md: do it, then delete its line)
-TIDY: RESEARCH.md Now is 6919 chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)
 records committed
 pushed

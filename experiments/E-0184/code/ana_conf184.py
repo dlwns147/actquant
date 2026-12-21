@@ -7,7 +7,8 @@ by = collections.defaultdict(lambda: collections.defaultdict(list)); side = {}
 for r in rows:
     m = r['meta']
     if m.get('row') != 'free' or r['n_end'] != 16384: continue
-    by[m['hid']][m['arm']].append(0.0 if r['stopped'] else 1.0); side[m['hid']] = 'F' if m['stratum'] == 'FH' else 'Q'
+    sd = 'F' if m['arm'].startswith('H') else 'Q'                           # side by arm (a prompt can carry both sides, e.g. non-benchmark p0)
+    by[(sd, m['hid'])][m['arm']].append(0.0 if r['stopped'] else 1.0); side[(sd, m['hid'])] = sd
 rng = np.random.default_rng(0); out = {}
 def boot(v):
     v = np.asarray(v); b = v[rng.integers(0, len(v), (10000, len(v)))].mean(1); return [float(v.mean() * 100), float(np.percentile(b, 2.5) * 100), float(np.percentile(b, 97.5) * 100), len(v)]
