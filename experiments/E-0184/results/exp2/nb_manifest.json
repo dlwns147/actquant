@@ -1,0 +1,36 @@
+{
+ "J": "11,12,14",
+ "items": 200,
+ "jobs": [
+  {
+   "job": "nb_00",
+   "rows": 240,
+   "groups": 40,
+   "sha256": "18165f534cf97659d26e57986d161523eb6d67034c9dbc2fc474ffee5423b7ec"
+  },
+  {
+   "job": "nb_01",
+   "rows": 240,
+   "groups": 40,
+   "sha256": "1c51fdc0fb0f66e2a18b2c5c9c326b68d0bdcb241d45c3fa34547c4dcdaab83f"
+  },
+  {
+   "job": "nb_02",
+   "rows": 240,
+   "groups": 40,
+   "sha256": "8228340e37aabc3dc8a0309faa7b7dd25f477b941b0a1f3f8a2fbabe1b34818c"
+  },
+  {
+   "job": "nb_03",
+   "rows": 240,
+   "groups": 40,
+   "sha256": "cd786aff1802b268e69f83fa2498db30289e9a386fce388f340584fcf769df57"
+  },
+  {
+   "job": "nb_04",
+   "rows": 240,
+   "groups": 40,
+   "sha256": "9a973698d5b7de917152fa868677e6a54adb285b18d9e86b16d81020533b212a"
+  }
+ ]
+}
