@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/gs14w186.sh 2 pilot3_nem_2 'arms --model nemotron --hist /work/out/hist_mt_nemotron.jsonl --out /work/out/pilot3_nemotron_b10_2.jsonl --bits 10 --idx 2 --prefix_bits 0'

@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<01:08,  3.82it/s]Loading weights:   5%|▍         | 12/263 [00:00<00:06, 37.34it/s]Loading weights:   9%|▊         | 23/263 [00:00<00:04, 58.47it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:03, 62.33it/s]Loading weights:  16%|█▋        | 43/263 [00:00<00:03, 70.83it/s]Loading weights:  21%|██▏       | 56/263 [00:00<00:02, 77.30it/s]Loading weights:  25%|██▌       | 67/263 [00:01<00:02, 83.23it/s]Loading weights:  30%|██▉       | 78/263 [00:01<00:02, 87.58it/s]Loading weights:  33%|███▎      | 88/263 [00:01<00:01, 88.32it/s]Loading weights:  37%|███▋      | 98/263 [00:01<00:02, 79.58it/s]Loading weights:  42%|████▏     | 111/263 [00:01<00:01, 90.46it/s]Loading weights:  46%|████▌     | 121/263 [00:01<00:01, 86.54it/s]Loading weights:  49%|████▉     | 130/263 [00:01<00:01, 86.86it/s]Loading weights:  53%|█████▎    | 139/263 [00:01<00:01, 74.31it/s]Loading weights:  57%|█████▋    | 151/263 [00:02<00:01, 84.17it/s]Loading weights:  61%|██████    | 160/263 [00:02<00:01, 73.10it/s]Loading weights:  64%|██████▍   | 168/263 [00:02<00:01, 73.08it/s]Loading weights:  68%|██████▊   | 179/263 [00:02<00:01, 76.84it/s]Loading weights:  71%|███████   | 187/263 [00:02<00:01, 74.09it/s]Loading weights:  76%|███████▋  | 201/263 [00:02<00:00, 89.96it/s]Loading weights:  81%|████████  | 213/263 [00:02<00:00, 82.33it/s]Loading weights:  88%|████████▊ | 231/263 [00:02<00:00, 98.02it/s]Loading weights:  92%|█████████▏| 242/263 [00:03<00:00, 89.91it/s]Loading weights:  97%|█████████▋| 254/263 [00:03<00:00, 85.40it/s]Loading weights: 100%|██████████| 263/263 [00:03<00:00, 51.18it/s]Loading weights: 100%|██████████| 263/263 [00:03<00:00, 72.09it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[prog] 15:48:10 prefill done 161
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:48:10 prefix 0
+[prog] 15:48:16 prefix 256
+[prog] 15:48:21 prefix 512
+[prog] 15:48:26 prefix 768
+[prog] 15:48:31 prefix 1024
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:48:40 record done {'prefix': 22.744899034500122, 'record': 7.8979973793029785}
+[prog] 15:48:45 arms step 0 bases 2.23s fwd 2.20s
+[prog] 15:48:46 arms step 1 bases 1.10s fwd 0.15s
+[prog] 15:48:47 arms step 2 bases 1.09s fwd 0.15s
+[prog] 15:49:12 arms step 16 bases 1.67s fwd 1.45s
+[prog] 15:50:25 arms step 64 bases 1.69s fwd 1.46s
+[prog] 15:52:03 arms step 128 bases 1.67s fwd 1.47s
+[arms] nemotron b10 st182e|2|mt 429s {'prefix': 22.744899034500122, 'record': 7.8979973793029785, 'arms': 398.0300314426422} kl {'R0': 0.00447, 'EX': 0.0, 'F': 0.00017, 'X': 0.00095, 'R': 0.00367, 'Xw': 0.00347, 'V': 0.00105, 'Xa': 0.00042} parity {'bitwise': True, 'maxabs': 0.0}

@@ -1,0 +1,4 @@
+START 1797868079
+tar: out: file changed as we read it
+rc 0
+EXIT 0 1797868526

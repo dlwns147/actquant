@@ -10,8 +10,9 @@
 4. Width per model by the frozen calibration rule (history 4, R0/EX, 256 steps, band [0.0105, 0.042]; amendment 12-22: candidates
    {6,7,8,9}, fallback = closest to 0.021 within 0.4x-2.5x flagged 'band edge'):
    - qwen: 7 bit (KL 0.0272, in band).
-   - nemotron: NO width (6/7/8/9 bit = 8.58 / 1.74 / 0.130 / 0.077, none within 0.4x-2.5x). Nemotron pilot not run until the
-     coordinator decides; if a width is set later it is added here as a logged amendment before its output.
+   - nemotron: none of 6/7/8/9 bit (8.58 / 1.74 / 0.130 / 0.077) within 0.4x-2.5x. AMENDMENT (coordinator 12-22, frozen in log.md before
+     output): 10 bit measured -> 0.0222 (1.06x, in band) -> nemotron width = 10 bit. No further width searches.
+   - Descriptive addition: per-segment X/F and (X-R)/F over window steps 1-64, 65-128, 129-256 (code/seg186.py, paired bootstrap over histories).
 5. Pilot: histories 0-3 per model, all arms (R0, EX, F, X, R, Xw, V, Xa), at the model's width, W = 256, exact pre-window history.
    Qwen first. QWEN PASS (positive control) = the frozen v2 verdict SUPPORTED at its width (gates PAR / FLOOR / ENERGY / DEN pass,
    rel = mean dKL_X / mean dKL_F >= 0.5, X - R paired bootstrap CI lower > 0). Nemotron runs only after a qwen pass AND a nemotron width.

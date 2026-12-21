@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:46,  5.65it/s]Loading weights:   5%|▍         | 12/263 [00:00<00:05, 48.42it/s]Loading weights:   9%|▊         | 23/263 [00:00<00:03, 66.67it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:03, 72.47it/s]Loading weights:  16%|█▋        | 43/263 [00:00<00:02, 74.30it/s]Loading weights:  21%|██▏       | 56/263 [00:00<00:02, 82.47it/s]Loading weights:  25%|██▌       | 66/263 [00:00<00:02, 84.72it/s]Loading weights:  29%|██▉       | 76/263 [00:01<00:02, 83.26it/s]Loading weights:  33%|███▎      | 86/263 [00:01<00:02, 80.94it/s]Loading weights:  37%|███▋      | 97/263 [00:01<00:02, 78.57it/s]Loading weights:  42%|████▏     | 111/263 [00:01<00:01, 92.45it/s]Loading weights:  46%|████▋     | 122/263 [00:01<00:01, 90.57it/s]Loading weights:  50%|█████     | 132/263 [00:01<00:01, 92.59it/s]Loading weights:  54%|█████▍    | 142/263 [00:01<00:01, 84.17it/s]Loading weights:  58%|█████▊    | 152/263 [00:01<00:01, 86.93it/s]Loading weights:  61%|██████    | 161/263 [00:02<00:01, 80.94it/s]Loading weights:  67%|██████▋   | 175/263 [00:02<00:01, 84.97it/s]Loading weights:  70%|██████▉   | 184/263 [00:02<00:00, 84.62it/s]Loading weights:  74%|███████▍  | 195/263 [00:02<00:00, 83.51it/s]Loading weights:  78%|███████▊  | 205/263 [00:02<00:00, 86.70it/s]Loading weights:  81%|████████▏ | 214/263 [00:02<00:00, 83.21it/s]Loading weights:  87%|████████▋ | 230/263 [00:02<00:00, 103.26it/s]Loading weights:  92%|█████████▏| 241/263 [00:02<00:00, 85.08it/s] Loading weights:  95%|█████████▌| 251/263 [00:03<00:00, 73.65it/s]Loading weights:  99%|█████████▉| 260/263 [00:03<00:00, 62.66it/s]Loading weights: 100%|██████████| 263/263 [00:03<00:00, 69.86it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[prog] 15:48:10 prefill done 139
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:48:10 prefix 0
+[prog] 15:48:15 prefix 256
+[prog] 15:48:20 prefix 512
+[prog] 15:48:25 prefix 768
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:48:39 record done {'prefix': 21.04582643508911, 'record': 7.812414884567261}
+[prog] 15:48:43 arms step 0 bases 1.85s fwd 2.16s
+[prog] 15:48:44 arms step 1 bases 1.08s fwd 0.16s
+[prog] 15:48:45 arms step 2 bases 1.12s fwd 0.16s
+[prog] 15:49:13 arms step 16 bases 1.70s fwd 2.00s
+[prog] 15:50:28 arms step 64 bases 1.66s fwd 1.55s
+[prog] 15:52:07 arms step 128 bases 1.64s fwd 1.45s
+[arms] nemotron b10 st182e|1|mt 439s {'prefix': 21.04582643508911, 'record': 7.812414884567261, 'arms': 409.61013317108154} kl {'R0': 0.00475, 'EX': 0.0, 'F': 0.00018, 'X': 0.00169, 'R': 0.00463, 'Xw': 0.00545, 'V': 0.00229, 'Xa': 0.00192} parity {'bitwise': True, 'maxabs': 0.0}
