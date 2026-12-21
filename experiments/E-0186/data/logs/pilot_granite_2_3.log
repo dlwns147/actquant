@@ -1,0 +1,34 @@
+Loading weights:   0%|          | 0/466 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 56/466 [00:00<00:00, 530.67it/s]Loading weights:  24%|██▎       | 110/466 [00:00<00:00, 526.90it/s]Loading weights:  35%|███▍      | 163/466 [00:00<00:00, 521.32it/s]Loading weights:  46%|████▋     | 216/466 [00:00<00:00, 512.07it/s]Loading weights:  58%|█████▊    | 268/466 [00:00<00:00, 504.04it/s]Loading weights:  70%|██████▉   | 324/466 [00:00<00:00, 508.61it/s]Loading weights:  81%|████████▏ | 379/466 [00:00<00:00, 512.86it/s]Loading weights:  93%|█████████▎| 433/466 [00:00<00:00, 520.82it/s]Loading weights: 100%|██████████| 466/466 [00:00<00:00, 513.42it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GraniteMoeHybridForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[prog] 14:02:35 prefill done 138
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 14:02:35 prefix 0
+[prog] 14:02:44 prefix 256
+[prog] 14:02:54 prefix 512
+[prog] 14:03:03 prefix 768
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 14:03:26 record done {'prefix': 38.608015298843384, 'record': 13.173712730407715}
+[prog] 14:03:29 arms step 0 bases 1.47s fwd 1.37s
+[prog] 14:03:30 arms step 1 bases 0.71s fwd 0.21s
+[prog] 14:03:31 arms step 2 bases 0.70s fwd 0.21s
+[prog] 14:03:51 arms step 16 bases 1.37s fwd 1.35s
+[prog] 14:04:56 arms step 64 bases 1.35s fwd 1.30s
+[prog] 14:06:22 arms step 128 bases 1.36s fwd 1.31s
+[arms] granite b4 st182e|19 408s {'prefix': 38.608015298843384, 'record': 13.173712730407715, 'arms': 355.8481328487396} kl {'R0': 4.22837, 'EX': 0.0, 'F': 0.04133, 'X': 1.57214, 'R': 3.64043, 'Xw': 3.69427, 'V': 1.79298, 'Xa': 1.20373} parity {'bitwise': True, 'maxabs': 0.0}
+[prog] 14:09:22 prefill done 129
+[prog] 14:09:22 prefix 0
+[prog] 14:09:32 prefix 256
+[prog] 14:09:41 prefix 512
+[prog] 14:09:51 prefix 768
+[prog] 14:10:14 record done {'prefix': 39.2968316078186, 'record': 13.016040086746216}
+[prog] 14:10:17 arms step 0 bases 1.35s fwd 1.40s
+[prog] 14:10:18 arms step 1 bases 0.69s fwd 0.27s
+[prog] 14:10:19 arms step 2 bases 0.69s fwd 0.27s
+[prog] 14:10:41 arms step 16 bases 1.39s fwd 1.67s
+[prog] 14:12:06 arms step 64 bases 1.63s fwd 1.92s
+[prog] 14:13:51 arms step 128 bases 1.33s fwd 1.76s
+[arms] granite b4 st182e|21 459s {'prefix': 39.2968316078186, 'record': 13.016040086746216, 'arms': 406.63127756118774} kl {'R0': 2.59487, 'EX': 0.0, 'F': 0.14381, 'X': 1.44795, 'R': 2.28904, 'Xw': 2.41104, 'V': 1.74001, 'Xa': 1.47446} parity None

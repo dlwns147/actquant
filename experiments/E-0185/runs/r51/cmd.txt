@@ -1,0 +1,1 @@
+WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh stabg 'STAB_DEV=cuda python3 code/stab185.py ana/stab.json > logs/stabg.log 2>&1'

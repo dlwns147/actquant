@@ -60,7 +60,7 @@ def score(rows):
     q = lambda x: [float(v) for v in np.quantile(x, [0.1, 0.5, 0.9])]
     out['expA'] = dict(Kr=Kr, r=r_, chance_overlap=r_ / Kr, heads={k: q(v) for k, v in per.items()},
                        r80_frac=q(per['r80'] / Kr), a_mean=q(np.exp(per['loga_mean'])),
-                       read_weighted_ev_r=float((A[..., ak['ev_r']] * A[..., ak['readE']] / n).sum() / max((A[..., ak['readE']] / n).sum(), 1e-30)),
+                       read_weighted_ev_r=float(((A[..., ak['ev_r']] / n) * (A[..., ak['readE']] / n)).sum() / max((A[..., ak['readE']] / n).sum(), 1e-30)),   # per-head mean ev_r weighted by per-head mean read energy (fixed 12-21: was inflated by the write count)
                        by_layer_r80=[float(x) for x in per['r80'].mean(1)])
     out['time'] = dict(arms_steps_per_s=float(np.mean([r['steps_per_s_arms'] for r in rows])), wall_s=float(np.mean([r['wall'] for r in rows])),
                        prefix_s=float(np.mean([r['time']['prefix'] for r in rows])))

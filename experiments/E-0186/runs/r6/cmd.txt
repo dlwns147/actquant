@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/gs14w186.sh 0 smoke_qwen 'arms --model qwen --hist /work/out/hist_qwen.jsonl --out /work/out/smoke_qwen_b4.jsonl --bits 4 --idx 0 --parity'

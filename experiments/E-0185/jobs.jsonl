@@ -500,3 +500,31 @@
 {"run_id": "E-0185-gs14-fmT_1", "event": "done", "where": "gs14 gpu 1", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 595, "at": "2026-12-21T22:30:28+09:00"}
 {"run_id": "E-0185-r46", "event": "where", "where": "local"}
 {"run_id": "E-0185-r46", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797859828, "from": "log", "start": 1797859231, "gpu_h": 1.3267}
+{"run_id": "E-0185-r48", "event": "where", "where": "local"}
+{"run_id": "E-0185-r48", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 143, "end": 1797861056, "from": "log", "start": 1797859670, "gpu_h": 0.385}
+{"run_id": "E-0185-r44", "event": "where", "where": "local"}
+{"run_id": "E-0185-r44", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 143, "end": 1797861059, "from": "log", "start": 1797858809, "gpu_h": 0.625}
+{"run_id": "E-0185-r49", "exp": "E-0185", "event": "launch", "launched": "2026-12-21T22:51:23", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "log": "experiments/E-0185/runs/r49/log.txt", "cmd": "WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh stabg 'STAB_DEV=cuda python3 code/stab185.py ana/stab.json > logs/stabg.log 2>&1'", "code_rev": "53319170d3ccd54f", "git": "01cd40cc8", "status": "running", "note": "stab185 frozen diagnostic rerun on GPU (STAB_DEV=cuda), L40S", "eta": "2026-12-21T23:21"}
+{"run_id": "E-0185-r49", "event": "started", "pid": 2269261}
+{"run_id": "E-0185-r50", "exp": "E-0185", "event": "launch", "launched": "2026-12-21T22:51:23", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "log": "experiments/E-0185/runs/r50/log.txt", "cmd": "WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh stab2g 'STAB_DEV=cuda python3 code/stab2_185.py ana/stab2.json > logs/stab2g.log 2>&1'", "code_rev": "53319170d3ccd54f", "git": "01cd40cc8", "status": "running", "note": "stab2_185 addendum (a)+(b) rerun on GPU (STAB_DEV=cuda), L40S", "eta": "2026-12-21T23:21"}
+{"run_id": "E-0185-r50", "event": "started", "pid": 2269279}
+{"run_id": "E-0185-slurm-stabg", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-21T22:51:26+09:00"}
+{"run_id": "E-0185-slurm-stab2g", "event": "started", "where": "slurm n95", "gpu": "NVIDIA L40S", "at": "2026-12-21T22:51:26+09:00"}
+{"run_id": "E-0185-r49", "event": "where", "where": "local"}
+{"run_id": "E-0185-r50", "event": "where", "where": "local"}
+{"run_id": "E-0185-r49", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 143, "end": 1797862341, "from": "log", "start": 1797861083, "gpu_h": 0.3494}
+{"run_id": "E-0185-r50", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 143, "end": 1797862341, "from": "log", "start": 1797861083, "gpu_h": 0.3494}
+{"run_id": "E-0185-r51", "exp": "E-0185", "event": "launch", "launched": "2026-12-21T23:12:37", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "log": "experiments/E-0185/runs/r51/log.txt", "cmd": "WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh stabg 'STAB_DEV=cuda python3 code/stab185.py ana/stab.json > logs/stabg.log 2>&1'", "code_rev": "e10880c951a5b6c9", "git": "01cd40cc8", "status": "running", "note": "stab185 frozen diagnostic, GPU path with top_eig_sub, L40S", "eta": "2026-12-21T23:42"}
+{"run_id": "E-0185-r51", "event": "started", "pid": 2394471}
+{"run_id": "E-0185-r52", "exp": "E-0185", "event": "launch", "launched": "2026-12-21T23:12:37", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "log": "experiments/E-0185/runs/r52/log.txt", "cmd": "WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh stab2g 'STAB_DEV=cuda python3 code/stab2_185.py ana/stab2.json > logs/stab2g.log 2>&1'", "code_rev": "e10880c951a5b6c9", "git": "01cd40cc8", "status": "running", "note": "stab2_185 addendum (a)+(b), GPU path with top_eig_sub, L40S", "eta": "2026-12-21T23:42"}
+{"run_id": "E-0185-r52", "event": "started", "pid": 2394486}
+{"run_id": "E-0185-slurm-stabg", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-21T23:12:58+09:00"}
+{"run_id": "E-0185-slurm-stab2g", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-21T23:12:58+09:00"}
+{"run_id": "E-0185-slurm-stab2g", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 290, "cmd": "br185  MF  ", "at": "2026-12-21T23:17:48+09:00"}
+{"run_id": "E-0185-slurm-stab2g", "event": "submitted", "where": "slurm L40S", "gpu": 1, "cmd": "STAB_DEV=cuda python3 code/stab2_185.py ana/stab2.json > logs/stab2g.log 2>&1 job 1864712", "at": "2026-12-21T23:18:07+09:00"}
+{"run_id": "E-0185-r52", "event": "where", "where": "local"}
+{"run_id": "E-0185-r52", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797862687, "from": "log", "start": 1797862357, "gpu_h": 0.0917}
+{"run_id": "E-0185-slurm-stabg", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 457, "cmd": "br185  MF  ", "at": "2026-12-21T23:20:35+09:00"}
+{"run_id": "E-0185-slurm-stabg", "event": "submitted", "where": "slurm L40S", "gpu": 1, "cmd": "STAB_DEV=cuda python3 code/stab185.py ana/stab.json > logs/stabg.log 2>&1 job 1864711", "at": "2026-12-21T23:20:47+09:00"}
+{"run_id": "E-0185-r51", "event": "where", "where": "local"}
+{"run_id": "E-0185-r51", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797862847, "from": "log", "start": 1797862357, "gpu_h": 0.1361}

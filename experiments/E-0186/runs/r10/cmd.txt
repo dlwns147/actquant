@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/gs14w186.sh 3 pilot_granite_2_3 'arms --model granite --hist /work/out/hist_granite.jsonl --out /work/out/pilot_granite_b4_2_3.jsonl --bits 4 --idx 2,3'

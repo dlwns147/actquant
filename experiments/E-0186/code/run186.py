@@ -8,6 +8,12 @@ import os, sys, json, time, copy, argparse
 import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import h186 as HK
+torch.set_num_threads(int(os.environ.get('E186_THREADS', '8')))
+PROG = os.environ.get('E186_PROG', '1') == '1'
+
+
+def say(*a):
+    if PROG: print('[prog]', time.strftime('%H:%M:%S'), *a, flush=True)
 
 ROOT = os.environ.get('E186_MODELS', '/models')
 MODELS = dict(qwen='Qwen3.5-4B', granite='granite-4.0-h-1b-base', nemotron='NVIDIA-Nemotron-3-Nano-4B-BF16')
@@ -88,9 +94,11 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
     _, cache = fwd(model, prompt, None)
     HK.quantise_cache(cache, hk, bits)
     hk.mode = 'prefix'
+    say('prefill done', prompt.shape[1])
     for i in range(n0):
         hk.n = i; hk.rec_on = i >= n0 - HK.RING
         fwd(model, g[i], cache)
+        if i % 256 == 0: say('prefix', i)
     T['prefix'] = time.time() - t0; t0 = time.time()
     snap = copy.deepcopy(cache); res = dict(iid=h['iid'], idx=h['idx'], bits=bits, n0=n0, W=Wn, rows=list(rows), r=hk.r, Kr=hk.Kr, H=hk.H, NL=hk.NL)
     if parity:      # hook-off == native HF (bitwise), 8 steps from the same state
@@ -107,12 +115,13 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
         hk.n = i; lg, _ = fwd(model, g[i], c)
         if i <= n0 + Wn: L0.append(lg)
     hk.rec_on = False; del c
-    T['record'] = time.time() - t0; t0 = time.time()
+    T['record'] = time.time() - t0; t0 = time.time(); say('record done', T)
     # arms pass
     B = len(rows); c = snap; c.reorder_cache(torch.zeros(B, dtype=torch.long, device=DEV))
     hk.set_mode('arms', list(rows)); hk.n0 = n0; hk.W = Wn; iex = rows.index('EX'); KL = []; flips = []; LR0 = []
     for i in range(n0, n0 + Wn + 1):
-        hk.n = i; hk.begin_step(); lg, _ = fwd(model, g[i], c, B)
+        ta = time.time(); hk.n = i; hk.begin_step(); tb = time.time(); lg, _ = fwd(model, g[i], c, B)
+        if i - n0 in (0, 1, 2, 16, 64, 128): torch.cuda.synchronize() if DEV == 'cuda' else None; say('arms step', i - n0, f'bases {tb - ta:.2f}s fwd {time.time() - tb:.2f}s')
         if i > n0:
             KL.append(kl_rows(lg, iex)); flips.append((lg.argmax(-1) != lg[iex].argmax()).float())
         LR0.append(lg[rows.index('R0')])
@@ -139,7 +148,7 @@ def arms(a):
     for k, h in enumerate(H):
         if (h['iid'], a.bits) in done: continue
         t0 = time.time()
-        res = run_history(model, hk, h, a.bits, parity=a.parity or k == 0, seed=h['idx'])
+        res = run_history(model, hk, h, a.bits, parity=a.parity or k == 0, seed=h['idx'], rows=a.rows.split(','))
         res['model'] = a.model; res['wall'] = time.time() - t0
         open(a.out, 'a').write(json.dumps(res) + '\n')
         print(f"[arms] {a.model} b{a.bits} {h['iid']} {res['wall']:.0f}s {res['time']} kl {dict((k_, round(v, 5)) for k_, v in res['kl_mean'].items())} parity {res.get('parity')}", flush=True)
@@ -148,7 +157,7 @@ def arms(a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--model', required=True); p.add_argument('--prompts'); p.add_argument('--hist')
     p.add_argument('--out', required=True); p.add_argument('--n', type=int, default=64); p.add_argument('--bs', type=int, default=8)
-    p.add_argument('--bits', type=int, default=4); p.add_argument('--idx', default=''); p.add_argument('--parity', action='store_true')
+    p.add_argument('--bits', type=int, default=4); p.add_argument('--idx', default=''); p.add_argument('--parity', action='store_true'); p.add_argument('--rows', default=','.join(ROWS))
     a = p.parse_args()
     if a.mode == 'gen':
         open(a.out, 'a').close(); gen(a)

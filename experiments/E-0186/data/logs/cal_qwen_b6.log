@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:   0%|          | 1/723 [00:00<02:13,  5.39it/s]Loading weights:   4%|▎         | 26/723 [00:00<00:06, 103.53it/s]Loading weights:   6%|▌         | 45/723 [00:00<00:05, 133.44it/s]Loading weights:   9%|▉         | 66/723 [00:00<00:04, 153.75it/s]Loading weights:  12%|█▏        | 89/723 [00:00<00:03, 168.63it/s]Loading weights:  15%|█▍        | 107/723 [00:00<00:03, 165.57it/s]Loading weights:  18%|█▊        | 131/723 [00:00<00:03, 186.71it/s]Loading weights:  21%|██        | 151/723 [00:00<00:03, 188.19it/s]Loading weights:  26%|██▌       | 186/723 [00:01<00:02, 230.14it/s]Loading weights:  29%|██▉       | 210/723 [00:01<00:02, 220.91it/s]Loading weights:  32%|███▏      | 233/723 [00:01<00:02, 220.03it/s]Loading weights:  35%|███▌      | 256/723 [00:01<00:02, 204.32it/s]Loading weights:  38%|███▊      | 277/723 [00:01<00:02, 196.29it/s]Loading weights:  41%|████      | 297/723 [00:01<00:02, 196.50it/s]Loading weights:  44%|████▍     | 317/723 [00:01<00:02, 188.30it/s]Loading weights:  47%|████▋     | 338/723 [00:01<00:02, 192.05it/s]Loading weights:  50%|████▉     | 359/723 [00:01<00:01, 194.84it/s]Loading weights:  53%|█████▎    | 380/723 [00:02<00:01, 198.19it/s]Loading weights:  55%|█████▌    | 400/723 [00:02<00:01, 186.88it/s]Loading weights:  58%|█████▊    | 419/723 [00:02<00:01, 180.71it/s]Loading weights:  72%|███████▏  | 522/723 [00:02<00:00, 415.41it/s]Loading weights:  90%|████████▉ | 648/723 [00:02<00:00, 653.20it/s]Loading weights: 100%|██████████| 723/723 [00:02<00:00, 281.12it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[prog] 14:20:47 prefill done 144
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 14:20:47 prefix 0
+[prog] 14:20:56 prefix 256
+[prog] 14:21:05 prefix 512
+[prog] 14:21:14 prefix 768
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 14:21:36 record done {'prefix': 36.605371952056885, 'record': 12.364727258682251}
+[prog] 14:21:37 arms step 0 bases 0.71s fwd 0.91s
+[prog] 14:21:38 arms step 1 bases 0.42s fwd 0.07s
+[prog] 14:21:38 arms step 2 bases 0.43s fwd 0.07s
+[prog] 14:21:50 arms step 16 bases 0.80s fwd 0.92s
+[prog] 14:22:24 arms step 64 bases 0.67s fwd 0.72s
+[prog] 14:23:06 arms step 128 bases 0.66s fwd 0.72s
+[arms] qwen b6 st182e|4 222s {'prefix': 36.605371952056885, 'record': 12.364727258682251, 'arms': 173.06823754310608} kl {'R0': 0.57745, 'EX': 0.0} parity {'bitwise': True, 'maxabs': 0.0}
