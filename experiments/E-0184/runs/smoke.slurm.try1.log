@@ -1,0 +1,4 @@
+START 1797810386 n98
+code/run184.sh: line 4: logs/smoke.pid: No such file or directory
+code/run184.sh: line 9: logs/smoke.log: No such file or directory
+EXIT 0 1797810387

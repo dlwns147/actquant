@@ -17,3 +17,52 @@
 {"run_id": "E-0184-loc-worker-g2", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 2, "cmd": "BR=br184b queue184.sh 2 queue_loc.txt 330 (Exp 2 step 0 per-layer localisation, 7 jobs x 1536 steps)", "at": "2026-12-21T08:33:29+09:00"}
 {"run_id": "E-0184-loc-worker-g7", "event": "submitted", "where": "gs15 aqrl_main", "gpu": 7, "cmd": "BR=br184b queue184.sh 7 queue_loc.txt 330 (Exp 2 step 0 per-layer localisation, 7 jobs x 1536 steps)", "at": "2026-12-21T08:33:29+09:00"}
 {"run_id": "E-0184-slurm-smoke", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184 smoke MF 32 job 1857687", "at": "2026-12-21T08:37:30+09:00"}
+{"run_id": "E-0184-slurm-smoke", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T08:46:26+09:00"}
+{"run_id": "E-0184-slurm-smoke", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 1, "cmd": "br184 smoke MF 32", "at": "2026-12-21T08:46:27+09:00"}
+{"run_id": "E-0184-slurm-smoke", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184 smoke MF 32 job 1857732", "at": "2026-12-21T08:47:54+09:00"}
+{"run_id": "E-0184-slurm-smoke", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T08:47:55+09:00"}
+{"run_id": "E-0184-slurm-smoke", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 153, "cmd": "br184 smoke MF 32", "at": "2026-12-21T08:50:28+09:00"}
+{"run_id": "E-0184-slurm-loc_00", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184b loc_00 MF 330 job 1857745", "at": "2026-12-21T08:52:02+09:00"}
+{"run_id": "E-0184-slurm-loc_01", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184b loc_01 MF 330 job 1857746", "at": "2026-12-21T08:52:02+09:00"}
+{"run_id": "E-0184-slurm-loc_02", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184b loc_02 MF 330 job 1857747", "at": "2026-12-21T08:52:02+09:00"}
+{"run_id": "E-0184-slurm-loc_03", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184b loc_03 MF 330 job 1857748", "at": "2026-12-21T08:52:02+09:00"}
+{"run_id": "E-0184-slurm-loc_04", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184b loc_04 MF 330 job 1857749", "at": "2026-12-21T08:52:02+09:00"}
+{"run_id": "E-0184-slurm-loc_05", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184b loc_05 MF 330 job 1857750", "at": "2026-12-21T08:52:02+09:00"}
+{"run_id": "E-0184-slurm-loc_06", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184b loc_06 MF 330 job 1857751", "at": "2026-12-21T08:52:02+09:00"}
+{"run_id": "E-0184-slurm-loc_00", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T08:52:03+09:00"}
+{"run_id": "E-0184-slurm-emusmoke_00", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184c emusmoke_00 MF 32 job 1857774", "at": "2026-12-21T08:56:00+09:00"}
+{"run_id": "E-0184-slurm-loc_00", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 249, "cmd": "br184b loc_00 MF 330", "at": "2026-12-21T08:56:12+09:00"}
+{"run_id": "E-0184-slurm-loc_01", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T08:56:12+09:00"}
+{"run_id": "E-0184-slurm-loc_01", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 252, "cmd": "br184b loc_01 MF 330", "at": "2026-12-21T09:00:24+09:00"}
+{"run_id": "E-0184-slurm-loc_02", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:00:24+09:00"}
+{"run_id": "E-0184-slurm-loc_02", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 264, "cmd": "br184b loc_02 MF 330", "at": "2026-12-21T09:04:48+09:00"}
+{"run_id": "E-0184-slurm-loc_03", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:04:48+09:00"}
+{"run_id": "E-0184-slurm-loc_04", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:08:29+09:00"}
+{"run_id": "E-0184-slurm-loc_05", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:08:30+09:00"}
+{"run_id": "E-0184-slurm-loc_06", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:08:33+09:00"}
+{"run_id": "E-0184-slurm-emusmoke_00", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:09:03+09:00"}
+{"run_id": "E-0184-slurm-loc_03", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 297, "cmd": "br184b loc_03 MF 330", "at": "2026-12-21T09:09:45+09:00"}
+{"run_id": "E-0184-slurm-emusmoke_00", "event": "done", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 162, "cmd": "br184c emusmoke_00 MF 32", "at": "2026-12-21T09:11:45+09:00"}
+{"run_id": "E-0184-slurm-loc_06", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 268, "cmd": "br184b loc_06 MF 330", "at": "2026-12-21T09:13:01+09:00"}
+{"run_id": "E-0184-slurm-loc_05", "event": "done", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 300, "cmd": "br184b loc_05 MF 330", "at": "2026-12-21T09:13:30+09:00"}
+{"run_id": "E-0184-slurm-loc_04", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 310, "cmd": "br184b loc_04 MF 330", "at": "2026-12-21T09:13:39+09:00"}
+{"run_id": "E-0184-slurm-conf_00", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184b conf_00 MF 200 job 1857863", "at": "2026-12-21T09:16:00+09:00"}
+{"run_id": "E-0184-slurm-conf_01", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184b conf_01 MF 200 job 1857864", "at": "2026-12-21T09:16:00+09:00"}
+{"run_id": "E-0184-slurm-conf_01", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:16:01+09:00"}
+{"run_id": "E-0184-slurm-conf_00", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:16:01+09:00"}
+{"run_id": "E-0184-slurm-emusmoke2_00", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184c emusmoke2_00 MF 32 job 1857867", "at": "2026-12-21T09:16:52+09:00"}
+{"run_id": "E-0184-slurm-emusmoke2_00", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:16:53+09:00"}
+{"run_id": "E-0184-slurm-emusmoke2_00", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 180, "cmd": "br184c emusmoke2_00 MF 32", "at": "2026-12-21T09:19:53+09:00"}
+{"run_id": "E-0184-slurm-emusmoke3_00", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184c emusmoke3_00 MF 32 job 1857881", "at": "2026-12-21T09:20:39+09:00"}
+{"run_id": "E-0184-slurm-emusmoke3_00", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:20:40+09:00"}
+{"run_id": "E-0184-slurm-emusmoke3_00", "event": "done", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 152, "cmd": "br184c emusmoke3_00 MF 32", "at": "2026-12-21T09:23:12+09:00"}
+{"run_id": "E-0184-slurm-emu_00", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184c emu_00 MF 250 job 1857904", "at": "2026-12-21T09:24:04+09:00"}
+{"run_id": "E-0184-slurm-emu_01", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184c emu_01 MF 250 job 1857905", "at": "2026-12-21T09:24:04+09:00"}
+{"run_id": "E-0184-slurm-emu_02", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184c emu_02 MF 250 job 1857906", "at": "2026-12-21T09:24:04+09:00"}
+{"run_id": "E-0184-slurm-emu_00", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:24:05+09:00"}
+{"run_id": "E-0184-slurm-emu_01", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:24:05+09:00"}
+{"run_id": "E-0184-slurm-emu_02", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:24:05+09:00"}
+{"run_id": "E-0184-slurm-emu_03", "event": "submitted", "where": "slurm RTXPro6000", "gpu": 1, "cmd": "br184c emu_03 MF 32 job 1857907", "at": "2026-12-21T09:24:08+09:00"}
+{"run_id": "E-0184-slurm-emu_03", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-21T09:24:09+09:00"}
+{"run_id": "E-0184-slurm-conf_00", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 945, "cmd": "br184b conf_00 MF 200", "at": "2026-12-21T09:31:46+09:00"}
+{"run_id": "E-0184-slurm-conf_01", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 962, "cmd": "br184b conf_01 MF 200", "at": "2026-12-21T09:32:03+09:00"}

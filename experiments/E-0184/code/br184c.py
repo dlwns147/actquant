@@ -5,6 +5,9 @@
     dith  subtractive iid dither: same scales / clipping, error independent across steps (same size, temporal structure destroyed)
     lost  nearest, but elements whose code did not change while the exact state moved (a lost update; clipped elements excluded) keep the exact value
           (= the quantised increment corrected by -e, e = Q(s+u) - Q(s) - u, on the explicit mask only)
+    rmask control for lost: same per-row mask RATE as the lost mask at that step, elements drawn at random (clipped excluded)
+  emu["every"] = M (default 1): the op runs only every M steps after t_b (M = 8 = the deployed PW fold cadence; exact updates accumulate in between)
+  emu["alpha"] = a (default 1): the written state is x + a * (op(x) - x): same error structure, size scaled (dose arm)
   per-step stats of the emulator (mask rate, error norms) are accumulated per row in it['emu_st'].
 Original: E-0184 br184b = br184.py + PER-LAYER ls126 modes (each GDN layer its own mode tensor) and layer selectors on actions: "<action>@j1,j2,..." applies to those GDN layers only
 (f32_from / eff_from / q_from / stopq / reencode); without "@" all layers (= br184). Initial row mode is set on every layer.
@@ -169,22 +172,28 @@ def apply_emu(eng, sl, live):
     for r in live:
         it = sl.items[r]; e = it['x'].get('emu')
         if not e or len(it['_gen']) < it['x']['t_b']: continue
+        if (len(it['_gen']) - it['x']['t_b']) % int(e.get('every', 1)) != 0: continue   # re-encode cadence (deployed PW folds every M_PW = 8 steps)
         for j in e['layers']: act[(e['op'], j)].append(r)
     rate = collections.defaultdict(list)
     for (op, j), rows in act.items():
         d = st[j]; bits, w = ls126._plan(ss, j); ia = torch.tensor(rows, dtype=torch.long, device=ss.dev); x = d['f32'][ia]
         q, z, clip, sc = emu_op(x, bits, w, op, EMUS['gen'])
-        if op == 'lost':
+        if op in ('lost', 'rmask'):
             key = j
             if key not in EMUS['prev']: EMUS['prev'][key] = torch.full((len(EMUS['slot']),) + tuple(x.shape[1:]), float('nan'), device=ss.dev)
             si = torch.tensor([EMUS['slot'][r] for r in rows], dtype=torch.long, device=ss.dev); qp = EMUS['prev'][key][si]
             two = (bits == 2).to(x.device)[None, :, None, None]
             zo = torch.where(two, torch.where(qp >= 0, 1., -1.) * torch.where((qp / sc).abs() >= 2, 3., 1.), torch.round(qp / sc))
             m = (z == zo) & (x != qp) & ~clip & ~torch.isnan(qp)                  # update absorbed by the rounding (same scales): a lost update
+            if op == 'rmask':                                                       # control: random mask, per-row rate matched to the lost mask
+                rt = m.flatten(1).float().mean(1).view(-1, 1, 1, 1)
+                m = (torch.rand(x.shape, generator=EMUS['gen'], device=x.device) < rt) & ~clip & ~torch.isnan(qp)
             q = torch.where(m, x, q)
             mr = m.flatten(1).float().mean(1).tolist()
             for r, v in zip(rows, mr): rate[r].append(v)
             EMUS['prev'][key][si] = q
+        al = torch.tensor([float((sl.items[r]['x']['emu']).get('alpha', 1.0)) for r in rows], device=ss.dev).view(-1, 1, 1, 1)
+        if bool((al != 1).any()): q = x + al * (q - x)                         # size knob: error scaled by alpha, structure (sign, timing) kept
         d['f32'][ia] = q
     for r, v in rate.items():
         it = sl.items[r]; es = it.setdefault('emu_st', [])
@@ -231,7 +240,7 @@ def main():
             it['_gen'].append(tk); it['next'] = tk; its.append(it)
         print(f'[br184] admitted {len(rows)} rows {time.time() - t0:.0f}s', flush=True)
         for r, it in enumerate(its):
-            if (it['x'].get('emu') or {}).get('op') == 'lost': EMUS['slot'][r] = len(EMUS['slot'])
+            if (it['x'].get('emu') or {}).get('op') in ('lost', 'rmask'): EMUS['slot'][r] = len(EMUS['slot'])
         ref = torch.full((MF,), -1, dtype=torch.long)
         for r, it in enumerate(its):
             if it['x'].get('klref'): ref[r] = rid2row[it['x']['klref']]
