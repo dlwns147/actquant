@@ -3,3 +3,5 @@ job hx_02 plan HX1017 gpu 7 rc 0
 job hx_00 plan HX1017 gpu 5 rc 0
 job hx_01 plan HX1017 gpu 6 rc 0
 job hx_03 plan HX1017 gpu 5 rc 0
+job hx_04 plan HX1017 gpu 6 rc 0
+job hx_05 plan HX1017 gpu 7 rc 0

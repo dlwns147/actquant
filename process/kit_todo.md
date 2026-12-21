@@ -1,0 +1,1 @@
+- 8b57a89: each executor agent running now: ask it by SendMessage to hand back its code, run ids, decisions, caveats and next step, write them in the notebook, then stop it (detached runs keep running)

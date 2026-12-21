@@ -56,7 +56,13 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
 - Help when you want it, never a vote: other models give ideas, criticism or math, and you decide what to use.
   Codex: `source scripts/kit.sh; cxs <folder> <out.md> <log>` (gpt-6.2-sol; a folder with PROMPT.md and the files it needs).
   Fable for a hard derivation or proof, or a design you are stuck on: an Agent call with model "fable", or `CL_MODEL=fable cl
-  <folder> <out.md> <log>`; Sonnet agents for bulk code. Top models (Opus, Fable, astra) at effort medium or lower. One notebook line per use, with why.
+  <folder> <out.md> <log>`. Top models (Opus, Fable, astra) at effort medium or lower. One notebook line per use, with why.
+- You own each investigation: you launch its runs (`lab.py run`), read their results and decide what follows; independent conditions
+  run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (Sonnet agents for bulk code, agents for
+  derivations or independent analyses): each agent returns its deliverable with the decisions and open issues needed to continue, then
+  exits. An agent never owns an investigation, never starts a GPU run and never waits on one (sleep, Monitor, polling): a run's end
+  reaches you (`ENDED`), not an agent, and an agent's waiting rereads its growing context at every poll. Between runs the investigation
+  lives in the notebook and the run records; advance other work meanwhile.
 - Every analysis (research, a failure, a slow step, the process) goes to the root cause (user 12-21): ask why until the mechanism; never
   change one small thing and measure it in place of finding the cause.
 - Research quality is yours: compare on the goal's own measure against the strongest result on record; never judge by the average

@@ -65,3 +65,10 @@
   research) -> `python3 scripts/issue.py report "title" --body-file f.md` (what happened, the file, the evidence, the smallest fix), then
   work around it locally; the template answers with `fixed`, adopted by the hourly kit sync; then `python3 scripts/issue.py done <id>`.
   Never run the kit's own tests (tests/). Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when
+  <folder> <out.md> <log>`. Top models (Opus, Fable, astra) at effort medium or lower. One notebook line per use, with why.
+- You own each investigation: you launch its runs (`lab.py run`), read their results and decide what follows; independent conditions
+  run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (Sonnet agents for bulk code, agents for
+  derivations or independent analyses): each agent returns its deliverable with the decisions and open issues needed to continue, then
+  exits. An agent never owns an investigation, never starts a GPU run and never waits on one (sleep, Monitor, polling): a run's end
+  reaches you (`ENDED`), not an agent, and an agent's waiting rereads its growing context at every poll. Between runs the investigation
+  lives in the notebook and the run records; advance other work meanwhile.
