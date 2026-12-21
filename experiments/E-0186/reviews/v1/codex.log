@@ -176,3 +176,170 @@ benchmark-free) -> DP at 6,997,856 B; (ii) codec variant that spends the same bi
 Stop rules: Exp 1 V not > R (CI) -> read-direction cause rejected, nonlinear branching becomes main line; no head-level property separates
 -> layer-group interactions. Budget 16 GPU-h.
 
+exec
+/bin/bash -lc "cd ../../../..; grep -nEi 'oracle|Xw|X.R|rank|future' experiments/E-0185/log.md |tail -12 |cut -c1-630; grep -Ei 'oracle|Xw|rank|future' experiments/E-0185/results.jsonl |tail -6|cut -c1-500; grep -n '"'^-'"' process/goal_sources.md|tail -5|cut -c1-250; ls -R experiments/E-0186/ideas" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v1
+ succeeded in 0ms:
+120:- 2026-12-21 21:57 result r37: gs14 smoke PASSED (3rd retry, after adding E-0095 w4.safetensors and E-0093 packed W4): g14smoke c001_QQ free R0 on gs14 L40S (driver 620.70) = RTXPro6000 x2a_00 c001_QQ tokens 64/64 (graph vs eager, 1 row vs batch: P gate showed these equal). Load 155 s. The Slurm open() audit (r39) was cancelled by me as no longer needed.
+122:- 2026-12-21 21:58 PLAN-LEVEL REJECTION TEST FROZEN (review 1221-2145, before computing). Prices per head (j,h) at width b from Exp 0 (16 histories; per-head median over slots at the HX1017 width b0): e2_h(b) = e2_h(b0) * 4^(b0 - b) (uniform-quantiser noise scaling, assumption); price_P(h,b) = r_P(h) * e2_h(b) with r_P = median(P / e2) per head at b0 for P in {e2 (r=1), omega (STEPQuant), causal, oraclew (Fisher-weighted)}; read-energy oracle reported alongside. dC(plan) = sum_h price(h, b_plan) - price(h, b_HX) over the E-0184 plans W+ (Wp.pt), Wc, Weq, Weq03, Weq46, Wq03 (E-0184/plans). A price PASSES iff dC(W+) < dC
+129:- 2026-12-21 22:07 Exp 1 forced panel complete: T 40 histories (c001-c004, c005, c042, c043 single RTXPro6000 jobs; 33 packed on L40S), S 15 histories (packed on L40S). ana185 exp1 now reads x1Tfh_* / x1Tfp_* / x1Sfp_* (smokes excluded; S scored as its own window); g0qd pooled recomputed from out/g0qd_00.jsonl by the frozen g0qd185.py for vs_codec_gap. Per review 1221-2145: fold arms vs FBZ primary; free arms NOT started.
+131:- 2026-12-21 22:11 result r42: Exp 1 forced, T window (40 capped HX1017 MATH histories, t_b 1024, W 256 writes, KL(EX||arm) per step, paired by history): frozen mechanism verdict SUPPORTED. F (remove all of E) dKL 0.0205 [0.0176, 0.0239] of R0 level 0.0211; oracle X (rank 8 of 128 = 3.2 % of E energy, 80 % of the future-read energy) 0.0178 [0.0150, 0.0210] = 87 % of F (rel (X-R)/F 0.93 [0.83, 1.01]); X - R +0.0191 [0.0167, 0.0216], X - Xw +0.0178 [0.0150, 0.0212], X - O +0.0185; energy matched (all 3.2 %). Above the engine floor: X - FLOOR +0.0112 [0.0091, 0.0137]; X dKL 8x the g0qd codec-path gap at that size (0.0023)
+132:- 2026-12-21 22:11 result r42: Exp 1 forced, struct stratum S (15 capped HX1017 JSON histories, t_b 1024): replicates T. X 0.0159 [0.0141, 0.0178] of F 0.0191 (rel 0.97 [0.91, 1.03]); X - R +0.0185, X - Xw +0.0153; fold FBX vs FBZ +0.0121 [0.0105, 0.0140], FBX - FBR +0.0153; causal V harmful: V_W -0.0079 [-0.0115, -0.0040], V - R -0.0054 [-0.0096, -0.0009], FBV -0.0072; G2 again the largest group (X - R +0.0092). n = 15.
+133:- 2026-12-21 22:11 result r40: Exp 0 decomposition + Fisher noise ceiling (review 1221-2145 task 2a). Read-energy oracle: causal predicts within layer x width (W) rho 0.893 and across layers (L) 0.934; causal - e2 W +0.134 [0.131, 0.138], L +0.200. Fisher-weighted oracle: W all predictors 0.57-0.59 (causal - e2 -0.020 [-0.027, -0.014]); L nearly unpredictable (e2 0.195, omega 0.083, causal 0.001 [-0.020, 0.025]). Ceiling proxy (G-sample split-half, Spearman-Brown): W 0.945 (direction) / 0.977 (norm), L 0.977 / 0.983 -> by the coordinator's rule the Fisher failure STANDS (ceiling > 0.8), mainly across layers. Caveat: th
+134:- 2026-12-21 22:11 result r40: Plan-level rejection test (frozen 21:5x): NO price passes (e2, omega, causal, Fisher-weighted, read-energy oracle; history-bootstrap pass share 0.00 for all). Primary (4^db width scaling): dC(W+) vs dC(Wc): e2 -0.42 vs -5.66, omega -7.5e-6 vs -1.1e-4, causal -1.7e-4 vs -7.9e-3, oracle -1.3e-4 vs -4.8e-3: every write-time price rates Wc (layers 17-23 upgraded) as the larger cost cut, opposite to E-0184 (W+ +33.3 pp rescue, Wc null). Fisher: W+ -0.0024 < Wc -0.0003 (right order) but Wq03 +0.0144 and Weq +0.0048 lie above Wc, and donor cost Weq46 (+0.0040) < Weq03 (+0.0032)? no: Weq46 0.0016
+136:- 2026-12-21 22:12 STABLE-SUBSPACE DIAGNOSTIC (coordinator, CPU only, frozen before computing): is the future-read subspace (oracle X) a stable per-head property? Data: the 55 Exp 1 record files (q, k, a, b from t_b - 64; no new GPU pass). Evaluation writes: every 8th window write of each history. Per (layer, value head, write n): Omega_n = sum over the next 64 reads of g g^T, g = A..A q (oracle_reads); capture(B) = tr(B^T Omega_n B) / tr(Omega_n) for an orthonormal rank-8 basis B. Bases: oracle X (top-8 eigvecs of Omega_n, the upper bound), causal V (top-8 of the last 64 queries, as in the arm), static q (top-8 of the
+142:- 2026-12-21 22:17 check c1 answered: Taken all. (1) Fold arms are not energy-matched (FBX removes 23 % more than FBR; targets derived per arm after re-encoding): the in-codec directional claim is withdrawn to 'FBX beats FBV at similar energy (+0.0155 T, +0.0193 S)'; a matched-energy fold replay (FBX/FBV/FBR/FBXw/FBZ sharing one per-head attainable budget, 8 T + 8 S histories, 256 writes, 5 % gate, require FBX-FBR and FBX-FBXw CI > 0 in both strata) is queued. (2) The '8x the codec gap' line is withdrawn: interpolation returned the endpoint (effects below the g0qd range). (3) Timing: only first-write vs whole-window co
+143:- 2026-12-21 22:17 learned amended after c1: Oracle future-read correction recovers ~93-97 % of forced-window KL damage vs equal-energy random in both strata (linear D-arms); recent-query correction fails. In-codec: oracle fold beats recent-query fold at similar energy, but equal-energy random/unread fold controls removed ~23 % less energy, so codec directional specificity is not yet shown. Tested write-time prices fail the plan-level test under the assumed width scaling.
+145:- 2026-12-21 22:19 MATCHED-ENERGY FOLD REPLAY (check c1), frozen before any output. Arms: FBZ (zero correction), FBX_W, FBV_W, FBR_W, FBXw_W (in-codec fold, 256 writes from t_b 1024) + EX (KL reference) + R0, on the first 8 T (c001 ...) and first 8 S (d2008 ...) histories with their existing records. NEW: the four removal arms carry cfg share=True: at each write and head ONE target shared by the arms of the same history = min over those arms of (r/K ||E_arm||^2, energy each of the bases X / Xw / V / O / R can remove from that arm's own re-encoded residual), so all arms remove the same absolute energy (hook185 shT). Sco
+147:- 2026-12-21 22:20 run E-0185-r46 started (8 GPU x 0.4 h, code 3452ab12b025fc6c): matched-energy fold replay (check c1): 8 T + 8 S histories, FBZ/FBX/FBV/FBR/FBXw share=True + EX + R0, 2 histories per job, gs14 GPUs 0-7
+{"t": "2026-12-21 20:21", "run": "r22", "result": "Speed fix (x1Tf_smoke c001, 32 arms, 32 window writes, same spec, RTXPro6000): wall 264 -> 175 s; compute after model load (105 s) 159 -> 70 s (2.3x); arms 120.8 -> 30.1 s, bases 102.7 -> 13.4 s (oracle eig 4.2, O/R CholQR 4.1, V eig 3.2); the engine kernel (106 s) is now the dominant term. Every-step bases kept (no refresh-8)."}
+{"t": "2026-12-21 21:45", "run": "r32", "result": "Exp 0 (16 deployed histories x 1536 tok, HX1017+quad, 1.07M oracle slots; bootstrap over histories, paired). Frozen criterion CAUSAL_CAPTURES = TRUE: across heads within width, Spearman with the read-energy oracle (residual over the next 64 recorded reads) is causal 0.953, omega (STEPQuant) 0.919, ev8 0.875, e2 0.839; causal - e2 = +0.114 [0.112, 0.115], causal - omega = +0.034 [0.032, 0.035]; temporal within head (B): causal - e2 +0.034 [0.028,
+{"t": "2026-12-21 22:11", "run": "r42", "result": "Exp 1 forced, T window (40 capped HX1017 MATH histories, t_b 1024, W 256 writes, KL(EX||arm) per step, paired by history): frozen mechanism verdict SUPPORTED. F (remove all of E) dKL 0.0205 [0.0176, 0.0239] of R0 level 0.0211; oracle X (rank 8 of 128 = 3.2 % of E energy, 80 % of the future-read energy) 0.0178 [0.0150, 0.0210] = 87 % of F (rel (X-R)/F 0.93 [0.83, 1.01]); X - R +0.0191 [0.0167, 0.0216], X - Xw +0.0178 [0.0150, 0.0212], X - O +0.01
+{"t": "2026-12-21 22:11", "run": "r42", "result": "Exp 1 forced, struct stratum S (15 capped HX1017 JSON histories, t_b 1024): replicates T. X 0.0159 [0.0141, 0.0178] of F 0.0191 (rel 0.97 [0.91, 1.03]); X - R +0.0185, X - Xw +0.0153; fold FBX vs FBZ +0.0121 [0.0105, 0.0140], FBX - FBR +0.0153; causal V harmful: V_W -0.0079 [-0.0115, -0.0040], V - R -0.0054 [-0.0096, -0.0009], FBV -0.0072; G2 again the largest group (X - R +0.0092). n = 15."}
+{"t": "2026-12-21 22:11", "run": "r40", "result": "Exp 0 decomposition + Fisher noise ceiling (review 1221-2145 task 2a). Read-energy oracle: causal predicts within layer x width (W) rho 0.893 and across layers (L) 0.934; causal - e2 W +0.134 [0.131, 0.138], L +0.200. Fisher-weighted oracle: W all predictors 0.57-0.59 (causal - e2 -0.020 [-0.027, -0.014]); L nearly unpredictable (e2 0.195, omega 0.083, causal 0.001 [-0.020, 0.025]). Ceiling proxy (G-sample split-half, Spearman-Brown): W 0.945 (d
+{"t": "2026-12-21 22:11", "run": "r40", "result": "Plan-level rejection test (frozen 21:5x): NO price passes (e2, omega, causal, Fisher-weighted, read-energy oracle; history-bootstrap pass share 0.00 for all). Primary (4^db width scaling): dC(W+) vs dC(Wc): e2 -0.42 vs -5.66, omega -7.5e-6 vs -1.1e-4, causal -1.7e-4 vs -7.9e-3, oracle -1.3e-4 vs -4.8e-3: every write-time price rates Wc (layers 17-23 upgraded) as the larger cost cut, opposite to E-0184 (W+ +33.3 pp rescue, Wc null). Fisher: W+ -0
+147:- G-110 · 12-20 16:3x · "실험 병목이 뭐냐고 내말은" / "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" -> verdict runs are too heavy for PoC; size first tests to PoC. Check on existing rows (E-0157/E-0159, 116 MATH arm pairs, scratch capcut.py): cap 8K keeps 59
+148:- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+149:- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+150:- (how to work) 12-20 19:1x · "제미나이 사용하지머셈 사용량없으니까" -> stop using Gemini (no quota left): kit.json gemini.enabled=false; suspends D-153 until the user says otherwise; then "이번만 사용": this one call (1220-1900-termlit, already finished) is used, lat
+151:- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost
+experiments/E-0186/ideas:
+i1
+
+experiments/E-0186/ideas/i1:
+decision
+design
+outside
+
+experiments/E-0186/ideas/i1/decision:
+CHARTER.md
+PROMPT.md
+call.log
+gap.md
+question.md
+root.txt
+tried.md
+user_words.md
+
+experiments/E-0186/ideas/i1/design:
+CHARTER.md
+PROMPT.md
+call.log
+gap.md
+question.md
+root.txt
+tried.md
+user_words.md
+
+experiments/E-0186/ideas/i1/outside:
+CHARTER.md
+PROMPT.md
+call.log
+gap.md
+question.md
+root.txt
+tried.md
+user_words.md
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments/E-0186/ideas/i1/decision; wc -lc {gap,question,tried,user_words}.md; grep -iE 'Mamba|GDN|state model|0185' {gap,question,tried,user_words}.md |tail -7|cut -c1-400; cd ../../../../E-0185; grep -nE 'D-arm|linear D|shadow|first consumer' log.md|head -5|cut -c1-500" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v1
+ succeeded in 0ms:
+   41  3874 gap.md
+    7   646 question.md
+   54 15033 tried.md
+  151 43222 user_words.md
+  253 62775 total
+tried.md:- G-0169: State writeback during ingestion causes wrong-record retrieval in GDN hybrids (revival of G-0164) | failed: E-0057 (audit pass): at 4/3/2-bit writeback on Qwen3.5-2B the model emits malformed answers (96-100%), not wrong records; KV2 is the only arm with excess wrong records | open again if: a state codec that keeps answers well-formed (>= 90% parsable) at <= 4 bits and still sh
+tried.md:- E-0143: stop rules met (p1 features insufficient; p2 K_T > sqrt(99)) | norm-type and feature-region bounds cannot certify low-width GDN state stability ex ante; observed growth 1.23-1.45x vs bounds >= 111x
+tried.md:- E-0141: REJECT (registered 1.5x rule, byte-weighted) | recent off-subspace writes carry little of a GDN head's late readout at 7 MB except on fast-decay heads (a < 0.9); slow heads want permanent rank
+user_words.md:  - acted on (PI 19:40): PI-12 to the value gate — an analytic error-propagation model of quantized GDN state (rounding bias / erasure + correlated rounding transported through the delta-rule transitions + KV write-through) used as the per-head allocation and codec-choice metric, tested against GGA and PACE.
+user_words.md:- G-67 · 12-17 19:5x · "아니 최종적으로는 kv3 을 고정해서 쓸게 아니잖아, 생성 길이 문제는 어케 해결할수 잇는데? 관련 연구는 뭐지? 지금 대부분의 선택을 pi가 하나 코덱스 없이?" -> Codex reading + decision review + literature reader started; PI hypothesis: GDN gate memory length (per-step rounding noise steady-state ~ 1/(1-a^2)) under-priced by 512-token windows.
+user_words.md:- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+user_words.md:- G-81 · 12-18 04:1x · "그 단기적인 목표로 state mixed precision 모델링이 기존 최신 최선 연구보다 더 좋게 나오는 거고" -> refines G-80: the short-term target is the STATE mixed-precision model beating the latest best published state modeling (GGA+PW / PACE / STEP); KV model second. Gate and first tests of G-79 candidates take the state candidate first.
+37:- 2026-12-21 19:10 g0qd DECISION RULE FROZEN (before any g0qd output; coordinator ack). Per item and eps e in {0.5, 2, 8}: gap_e = mean per-step KL(DIRECT_e || DCH_e), ctrl_e = KL(DIRECT_e || BASE_e), floor = KL(FLOOR || BASE_0.5), over steps n 64-95 up to that row's first token divergence from its reference (st index n = max(1, stat_from) + i); pooled over the 4 items by geometric mean (zeros clipped at 1e-5). Informative only if ctrl_8 / ctrl_0.5 >= 16. ROUNDING FLOOR iff (a) gap_8 / gap_0.
+42:- 2026-12-21 19:24 result: g0qd (G0q cause test, frozen rule): verdict UNRESOLVED; my prediction (flat gap at the rounding floor) FAILED. Pooled geometric means, steps 64-95 up to each row's token divergence: gap KL(DIRECT||DCH) 0.0023 / 0.0057 / 0.037 at eps 0.5 / 2 / 8; control KL(DIRECT||BASE) 0.049 / 9.9 / 15.7; FLOOR (eps 1e-3) 0.00059. Checks: informative yes (ctrl ratio 322); (a) gap_8/gap_0.5 = 16.3 > 4 FAIL; (b) gap <= 3 floor FAIL; (c) gap_8/ctrl_8 = 0.0024 <= 0.05 pass; systematic 
+44:- 2026-12-21 19:28 DECISION (coordinator, option C), before any Exp 1 output: (A) run the forced D-arms now, read strictly as an idealised linear intervention: every forced arm reported vs the per-history FLOOR arm and vs the g0qd gap-vs-effect curve at matched perturbation size (the codec-path discrepancy expected at an effect of that size, log-log interpolation of pooled (control KL, gap) at eps 0.5/2/8). Reason: g0qd showed D equals the direct perturbation's linear part (first read near ex
+143:- 2026-12-21 22:17 learned amended after c1: Oracle future-read correction recovers ~93-97 % of forced-window KL damage vs equal-energy random in both strata (linear D-arms); recent-query correction fails. In-codec: oracle fold beats recent-query fold at similar energy, but equal-energy random/unread fold controls removed ~23 % less energy, so codec directional specificity is not yet shown. Tested write-time prices fail the plan-level test under the assumed width scaling.
+
+exec
+/bin/bash -lc "cd ../../../..; cd experiments/E-0186/ideas/i1; cat decision/question.md; grep -Ei 'Mamba|0185|GDN' decision/gap.md; ls */answer.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reviews/v1
+ exited 2 in 0ms:
+# E-0186
+
+Question: Is the E-0185 read-direction mechanism specific to GatedDeltaNet? On small Mamba-2 hybrids (Nemotron-Nano-9B-v2, Falcon-H1-7B) with the same simplified harness as a Qwen3.5-4B GDN reference (bf16 model, per-head RTN state fake-quant every token): how concentrated are future reads (rank for 80 % read energy), what share of per-write residual energy is read, and does removing the oracle future-read component vs equal-energy random recover forced-window KL?
+Goal sentence: Build our own theory-grounded per-head state width cost model that beats published state methods at equal measured memory
+
+## Scored results
+(none yet)
+ls: cannot access '*/answer.md': No such file or directory
+
+codex
+**Run the small cross-model test, but change what it discriminates.** The most useful question is whether a *small, fixed-budget* read subspace explains disproportionate state damage across architectures. Choosing each model’s rank to capture 80% of future-read energy risks building the desired result into the intervention.
+
+### What the evidence supports
+
+- `experiments/E-0185/log.md`, r42, shows that rank 8/128 captured 80% of future-read energy using only 3.2% of residual energy. Oracle removal recovered 87% of full-removal KL improvement on the thinking window. That is a strong positive control.
+- The same notebook, r40, shows the important limitation. Even the read-energy oracle failed the plan-level allocation test, and causal read energy barely predicted Fisher-weighted sensitivity across layers. The central obstacle to G-80/G-81 in `process/goal_sources.md` is translating read exposure into decision-relevant width cost.
+- The 22:17 amendment in `experiments/E-0185/log.md` withdrew the in-codec directional claim because correction energies differed by 23%. E-0186 should incorporate that lesson immediately.
+
+Existing results establish the GDN reference but cannot answer the Mamba question. The user's explicit request in `step.md` justifies this small investigation before further allocation work. The blind ideas round has no completed `answer.md` files yet, so its alternatives and dispositions cannot be assessed.
+
+### Change the experiment
+
+1. **Separate concentration from consequence.** Keep rank-for-80% as a descriptive measurement. Make the primary intervention rank a fixed fraction of state dimension, initially 1/16 as in E-0185. Report captured read energy, removed residual energy and KL rescue separately. An adaptive-rank oracle can remain a secondary diagnostic.
+2. **Use the transported future reads.** For Mamba-2, construct the read Gramian from \(g_{t,s}=(\prod_{u=t+1}^{s}a_u)C_s\), with the actual head/group mapping and verified first consumer. For GDN use the corresponding delta-rule transition products. Fix the same 64-read horizon as E-0185. Mean decay alone misses the interaction between persistence and read direction.
+3. **Match actual correction energy.** Give X, R and Xw one attainable per-head, per-write budget across arms. Verify achieved energy and define whether corrections enter the next recurrent write. Start all arms from the same exact prefix and verify F reproduces EX within the numerical floor.
+4. **Stage the spending.** Start with Qwen and Granite, four histories each at 4 bits, using the proposed 256-token windows. This is 8 of the proposed 144 model-history-width combinations, roughly 6% of the replay workload before fixed overhead. Measure throughput before committing the remaining budget. Expand to Nemotron and 2 bits once the harness and damage denominator are informative.
+
+### Interpret the outcomes
+
+| Result | Decision |
+|---|---|
+| Qwen passes and Granite passes at fixed rank | Replicate on Nemotron. Pursue a shared transported-read model, retaining a separate downstream sensitivity term. |
+| Granite needs much higher rank but adaptive X succeeds | Read geometry generalises, while cheap low-rank protection may be architecture-dependent. |
+| Granite has concentrated reads but X fails against matched controls | Investigate recurrent requantisation and downstream sensitivity before attributing the difference to delta-rule erasure. |
+| Qwen fails or F barely improves KL | Resolve harness transfer or measurement sensitivity before interpreting cross-model differences. |
+
+A negative Mamba result cannot establish that GDN's erase operation causes the difference. Architecture, trained weights, read geometry and codec response all change together. A cheap follow-up is to recompute the GDN Gramian on the existing recorded trajectories with the erase factor omitted, holding queries and scalar decay fixed. This isolates its contribution to **read concentration**, though it cannot establish its causal effect on full-model KL.
+
+```text
+next: change the step: retain the cross-model pilot, use fixed fractional rank and verified equal-energy interventions, and condition expansion on the Qwen positive control.
+why: experiments/E-0185/log.md r42 establishes strong low-rank oracle rescue, r40 shows that read energy alone fails allocation, and the 22:17 amendment establishes the need for achieved-energy matching. CHARTER.md §1.1 and process/goal_sources.md G-80/G-81 make predictive width cost the target.
+test: Qwen and Granite, four histories each, 4-bit, 256 writes, rank N/16, six paired arms. About 6% of planned replay work plus setup. Shared rescue warrants expansion, diffuse reads motivate adaptive-rank diagnosis, concentrated reads without rescue redirect attention downstream, and a failed reference stops interpretation.
+blocker: step.md Exp B cannot infer GDN-specific delta-rule causation from Mamba failure. Its adaptive rank also leaves the low-rank efficiency hypothesis untested. Neither issue prevents the revised pilot.
+```
+tokens used
+15,782
+**Run the small cross-model test, but change what it discriminates.** The most useful question is whether a *small, fixed-budget* read subspace explains disproportionate state damage across architectures. Choosing each model’s rank to capture 80% of future-read energy risks building the desired result into the intervention.
+
+### What the evidence supports
+
+- `experiments/E-0185/log.md`, r42, shows that rank 8/128 captured 80% of future-read energy using only 3.2% of residual energy. Oracle removal recovered 87% of full-removal KL improvement on the thinking window. That is a strong positive control.
+- The same notebook, r40, shows the important limitation. Even the read-energy oracle failed the plan-level allocation test, and causal read energy barely predicted Fisher-weighted sensitivity across layers. The central obstacle to G-80/G-81 in `process/goal_sources.md` is translating read exposure into decision-relevant width cost.
+- The 22:17 amendment in `experiments/E-0185/log.md` withdrew the in-codec directional claim because correction energies differed by 23%. E-0186 should incorporate that lesson immediately.
+
+Existing results establish the GDN reference but cannot answer the Mamba question. The user's explicit request in `step.md` justifies this small investigation before further allocation work. The blind ideas round has no completed `answer.md` files yet, so its alternatives and dispositions cannot be assessed.
+
+### Change the experiment
+
+1. **Separate concentration from consequence.** Keep rank-for-80% as a descriptive measurement. Make the primary intervention rank a fixed fraction of state dimension, initially 1/16 as in E-0185. Report captured read energy, removed residual energy and KL rescue separately. An adaptive-rank oracle can remain a secondary diagnostic.
+2. **Use the transported future reads.** For Mamba-2, construct the read Gramian from \(g_{t,s}=(\prod_{u=t+1}^{s}a_u)C_s\), with the actual head/group mapping and verified first consumer. For GDN use the corresponding delta-rule transition products. Fix the same 64-read horizon as E-0185. Mean decay alone misses the interaction between persistence and read direction.
+3. **Match actual correction energy.** Give X, R and Xw one attainable per-head, per-write budget across arms. Verify achieved energy and define whether corrections enter the next recurrent write. Start all arms from the same exact prefix and verify F reproduces EX within the numerical floor.
+4. **Stage the spending.** Start with Qwen and Granite, four histories each at 4 bits, using the proposed 256-token windows. This is 8 of the proposed 144 model-history-width combinations, roughly 6% of the replay workload before fixed overhead. Measure throughput before committing the remaining budget. Expand to Nemotron and 2 bits once the harness and damage denominator are informative.
+
+### Interpret the outcomes
+
+| Result | Decision |
+|---|---|
+| Qwen passes and Granite passes at fixed rank | Replicate on Nemotron. Pursue a shared transported-read model, retaining a separate downstream sensitivity term. |
+| Granite needs much higher rank but adaptive X succeeds | Read geometry generalises, while cheap low-rank protection may be architecture-dependent. |
+| Granite has concentrated reads but X fails against matched controls | Investigate recurrent requantisation and downstream sensitivity before attributing the difference to delta-rule erasure. |
+| Qwen fails or F barely improves KL | Resolve harness transfer or measurement sensitivity before interpreting cross-model differences. |
+
+A negative Mamba result cannot establish that GDN's erase operation causes the difference. Architecture, trained weights, read geometry and codec response all change together. A cheap follow-up is to recompute the GDN Gramian on the existing recorded trajectories with the erase factor omitted, holding queries and scalar decay fixed. This isolates its contribution to **read concentration**, though it cannot establish its causal effect on full-model KL.
+
+```text
+next: change the step: retain the cross-model pilot, use fixed fractional rank and verified equal-energy interventions, and condition expansion on the Qwen positive control.
+why: experiments/E-0185/log.md r42 establishes strong low-rank oracle rescue, r40 shows that read energy alone fails allocation, and the 22:17 amendment establishes the need for achieved-energy matching. CHARTER.md §1.1 and process/goal_sources.md G-80/G-81 make predictive width cost the target.
+test: Qwen and Granite, four histories each, 4-bit, 256 writes, rank N/16, six paired arms. About 6% of planned replay work plus setup. Shared rescue warrants expansion, diffuse reads motivate adaptive-rank diagnosis, concentrated reads without rescue redirect attention downstream, and a failed reference stops interpretation.
+blocker: step.md Exp B cannot infer GDN-specific delta-rule causation from Mamba failure. Its adaptive rank also leaves the low-rank efficiency hypothesis untested. Neither issue prevents the revised pilot.
+```

@@ -1,0 +1,1 @@
+WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh x1prec_00 'bash code/run185.sh x1prec_00 0 specs/x1prec_00.json 55 --no-graph'

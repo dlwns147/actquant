@@ -476,3 +476,27 @@
 {"run_id": "E-0185-gs14-fmS_1", "event": "started", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "at": "2026-12-21T22:20:41+09:00"}
 {"run_id": "E-0185-gs14-fmS_2", "event": "started", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "at": "2026-12-21T22:20:43+09:00"}
 {"run_id": "E-0185-gs14-fmS_3", "event": "started", "where": "gs14 gpu 7", "gpu": "NVIDIA L40S", "at": "2026-12-21T22:20:45+09:00"}
+{"run_id": "E-0185-r47", "exp": "E-0185", "event": "launch", "launched": "2026-12-21T22:21:59", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0185/runs/r47/log.txt", "cmd": "WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh x1prec_00 'bash code/run185.sh x1prec_00 0 specs/x1prec_00.json 55 --no-graph'", "code_rev": "3452ab12b025fc6c", "git": "ebd9edb8f", "status": "running", "note": "prefill-only record pass x1prec_00 (55 histories, q/k/a/b of the prompt tokens) for the SQuat-style basis (Slurm L40S)", "eta": "2026-12-21T22:39"}
+{"run_id": "E-0185-r47", "event": "started", "pid": 2162511}
+{"run_id": "E-0185-slurm-x1prec_00", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-21T22:22:20+09:00"}
+{"run_id": "E-0185-slurm-decomp2", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 300, "cmd": "br185  MF  ", "at": "2026-12-21T22:22:58+09:00"}
+{"run_id": "E-0185-slurm-decomp2", "event": "submitted", "where": "slurm L40S", "gpu": 1, "cmd": "CUDA_VISIBLE_DEVICES= python3 code/decomp185.py ana/decomp_perhist.json out/e0ph_*.jsonl.probe.npz > logs/decomp2.log 2>&1 job 1864465", "at": "2026-12-21T22:23:19+09:00"}
+{"run_id": "E-0185-r45", "event": "where", "where": "local"}
+{"run_id": "E-0185-r45", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797859399, "from": "log", "start": 1797859068, "gpu_h": 0.0919}
+{"run_id": "E-0185-slurm-x1prec_00", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 292, "cmd": "br185  MF  ", "at": "2026-12-21T22:27:11+09:00"}
+{"run_id": "E-0185-slurm-x1prec_00", "event": "submitted", "where": "slurm L40S", "gpu": 1, "cmd": "bash code/run185.sh x1prec_00 0 specs/x1prec_00.json 55 --no-graph job 1864483", "at": "2026-12-21T22:27:29+09:00"}
+{"run_id": "E-0185-r47", "event": "where", "where": "local"}
+{"run_id": "E-0185-r47", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797859649, "from": "log", "start": 1797859319, "gpu_h": 0.0917}
+{"run_id": "E-0185-r48", "exp": "E-0185", "event": "launch", "launched": "2026-12-21T22:27:50", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "log": "experiments/E-0185/runs/r48/log.txt", "cmd": "WAIT=1 PART=L40S bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0185/code/sjobcmd185.sh stab2 'CUDA_VISIBLE_DEVICES= python3 code/stab2_185.py ana/stab2.json > logs/stab2.log 2>&1'", "code_rev": "c991fba25dabfb2d", "git": "ebd9edb8f", "status": "running", "note": "CPU stab2_185 addendum (a) static_r + (b) prompt q/r bases, frozen 12-21, on the 55 window records + x1prec_00 (container on L40S slot, CUDA hidden)", "eta": "2026-12-21T22:57"}
+{"run_id": "E-0185-r48", "event": "started", "pid": 2178835}
+{"run_id": "E-0185-slurm-stab2", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-21T22:27:58+09:00"}
+{"run_id": "E-0185-gs14-fmT_0", "event": "done", "where": "gs14 gpu 0", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 573, "at": "2026-12-21T22:30:04+09:00"}
+{"run_id": "E-0185-gs14-fmS_0", "event": "done", "where": "gs14 gpu 4", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 569, "at": "2026-12-21T22:30:08+09:00"}
+{"run_id": "E-0185-gs14-fmT_2", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 573, "at": "2026-12-21T22:30:08+09:00"}
+{"run_id": "E-0185-gs14-fmS_2", "event": "done", "where": "gs14 gpu 6", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 569, "at": "2026-12-21T22:30:12+09:00"}
+{"run_id": "E-0185-gs14-fmT_3", "event": "done", "where": "gs14 gpu 3", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 578, "at": "2026-12-21T22:30:15+09:00"}
+{"run_id": "E-0185-gs14-fmS_1", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 574, "at": "2026-12-21T22:30:15+09:00"}
+{"run_id": "E-0185-gs14-fmS_3", "event": "done", "where": "gs14 gpu 7", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 575, "at": "2026-12-21T22:30:20+09:00"}
+{"run_id": "E-0185-gs14-fmT_1", "event": "done", "where": "gs14 gpu 1", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 595, "at": "2026-12-21T22:30:28+09:00"}
+{"run_id": "E-0185-r46", "event": "where", "where": "local"}
+{"run_id": "E-0185-r46", "exp": "E-0185", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797859828, "from": "log", "start": 1797859231, "gpu_h": 1.3267}
