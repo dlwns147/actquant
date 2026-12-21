@@ -1,4 +1,4 @@
-# Angles: each author works on a different thing (scripts/idea.py writes every author's angle.md; the angles move one author on with each cycle, every fourth is free)
+# Angles: each author works on a different thing (scripts/lab.py ideas gives each author one angle, rotating with each round)
 
 ## all
 Read in the charter what this goal leaves open before you start: a remedy outside it cannot be tried. When the goal itself fixes the quantity or the design your angle would change, use your angle on what is still open (from which information, in which order,

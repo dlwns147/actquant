@@ -19,7 +19,7 @@ A call mostly waits on the network (12-12, 48 cores: ~0.8% CPU and ~280 MB each)
 not the count, protect the machine; cores // 8 (6 here) left calls waiting 25 min at load 2 of 48, and the old least
 cap of 4 (2 a project) held 18 calls of one project in a small container in a day (12-19).
 There is no limit on how many calls a project makes in a day; the gate only spaces them by what the machine can take.
---touch keeps FILE's modification time fresh while waiting (a waiting executor's stream is not judged stalled).
+--touch keeps FILE's modification time fresh while waiting (a waiting call's stream is not judged stalled).
 """
 import glob
 import os

@@ -1,5 +1,5 @@
 #!/bin/bash
-# SessionStart hook (startup, resume, compact, clear): print what a fresh or compacted PI session needs; Claude Code
+# SessionStart hook (startup, resume, compact, clear): print what a fresh or compacted researcher session needs; Claude Code
 # adds this output to the session's context. Install in the settings of the folder the session is opened at:
 #   {"hooks": {"SessionStart": [{"hooks": [{"type": "command",
 #      "command": "bash /path/to/project/hooks/session-start.sh /path/to/project [--with-rules]"}]}]}}
@@ -8,7 +8,7 @@
 # The whole output stays under LIMIT characters: Claude Code moves a longer hook output to a file and shows the
 # model only a 2 KB preview (measured 12-07: 5 of 6 compactions lost the Resume part that way). The live state comes
 # first; the rules come last and are replaced by a pointer when they do not fit.
-# Executors and scouts are started with `--setting-sources user` and never see this.
+# Read-only model calls are started with `--setting-sources user` and never see this.
 SITEPY="$(cd "$(dirname "${BASH_SOURCE[0]}")/../scripts" 2>/dev/null && pwd)/sites.py"   # the kit's copy next to this hook
 root="${1:-.}"; cd "$root" || exit 0
 RULES=0; [ "$2" = "--with-rules" ] && RULES=1
@@ -53,21 +53,11 @@ def jsonl(p):
     return out
 
 tidy = []
-out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these, do not re-read code or logs",
-       "CHECK JOB: CronList now; CronDelete every kit check job (17 */3 * * *, 'Regular PI check (kit, every 3 hours)', or an hourly one), create none "
-       "(user 12-20: no fixed check; the armed watch's hourly script check wakes you when something needs an act).",
+out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these",
+       "You are the researcher (CLAUDE.md). A research review comes every 6 h (process/review/<id>/findings.md: read each analysis whole, "
+       "then `python3 scripts/lab.py choose <id> ...`). CronList: CronDelete any kit check job (the hourly check runs from cron by itself).",
        "REPLIES: plain Korean, answer first, ids and terms in words; quiet wake: no text; result: at most 5 lines; summary: only when the user asks for the state (CLAUDE.md); files in English."]
 import re, subprocess, time
-try:
-    _k = json.load(open("kit.json"))
-    LAB = isinstance(_k, dict) and _k.get("mode") == "lab"
-except (OSError, ValueError):
-    LAB = False
-if LAB:                                 # lab: no PI check job, no PI queue (the PI process's lines stay out of its Resume)
-    out = [x for x in out if not x.startswith("CHECK JOB")]
-if LAB:
-    out[1] = ("LAB MODE: you are the researcher (CLAUDE.md); PROCESS.md, plans and gates do not apply. A research review comes every 6 h (process/review/: "
-              "answer every finding in one decisions.jsonl row). CronList: CronDelete any kit check job.")
 
 def section(text, name):
     body, f = [], False
@@ -79,29 +69,24 @@ def section(text, name):
             body.append(ln)
     return "\n".join(ln for ln in body if not ln.lstrip().startswith(("<!--", "-->"))).strip()
 
-# Order = what a compacted PI must not lose (12-17 review: Queue was never printed, directives and Now were cut,
-# rejections and stale requests came after long narrative): Now, directives (rejections first), Queue, jobs,
-# decisions, then goal, site and memory. The total is capped at the end, so the last parts give way first.
+# Order = what a compacted session must not lose: Now, the investigations, directives (rejections first), then goal, site and memory.
+# The total is capped at the end (the hook's output limit), so the last parts give way first.
 r = read("RESEARCH.md")
 if r is None:
     out += ["", "(no RESEARCH.md: write it from templates/RESEARCH.md)"]
 else:
     now = section(r, "now")
-    need = ["Goal status", "Investigations", "Running", "Next", "Results"] if LAB else ["Goal status", "Plan", "Method in use", "Reply owed", "Running", "Next", "Ruled out"]
+    need = ["Goal status", "Investigations", "Running", "Next", "Results"]
     miss = [k for k in need if not re.search(r"^\s*-\s*" + re.escape(k) + r"\b", now, re.M | re.I)]
     if miss:
-        out += ["", f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now ({'CLAUDE.md, Records' if LAB else 'templates/RESEARCH.md'}): write them first"]
+        out += ["", f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now (CLAUDE.md, Records): write them first"]
     out += ["", "## RESEARCH.md — Now", cap(now, 2600, "RESEARCH.md")]
-    if LAB:                             # lab mode (kit.json): the researcher's open investigations, from their notebooks
-        try:
-            st = subprocess.run(["python3", os.path.join(os.path.dirname(os.environ.get("SITEPY", "scripts/sites.py")), "lab.py"), "status", "--resume"],
-                                capture_output=True, text=True, timeout=20).stdout.strip()
-        except (OSError, subprocess.TimeoutExpired):
-            st = "lab.py status failed: run it"
-        out += ["", "## Investigations (lab mode: scripts/lab.py status)", cap(st, 2600, "python3 scripts/lab.py status --resume")]
-    cn = "process/check_news.txt"       # the hourly check run from cron (scripts/wake.py, hourly.py --maint): what it did and what needs an act
-    if not LAB and os.path.isfile(cn) and time.time() - os.path.getmtime(cn) < 12 * 3600:   # lab: the status hook gives it (one path)
-        out += ["", "## Hourly check (process/check_news.txt)", cap(open(cn, errors="replace").read().strip(), 1200, cn)]
+    try:                                # the open investigations, from their notebooks
+        st = subprocess.run(["python3", os.path.join(os.path.dirname(os.environ.get("SITEPY", "scripts/sites.py")), "lab.py"), "status", "--resume"],
+                            capture_output=True, text=True, timeout=20).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        st = "lab.py status failed: run it"
+    out += ["", "## Investigations (scripts/lab.py status)", cap(st, 2600, "python3 scripts/lab.py status --resume")]
     if len(now) > 2600:   # TIDY lines: a part the Resume cannot show whole (the only size limit, user 12-18)
         tidy.append(f"TIDY: RESEARCH.md Now is {len(now)} chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)")
 
@@ -124,50 +109,11 @@ if d is not None:
         keep.append(e); n += len(e) + 1
     keep = [e for e in items if e in keep]                            # file order
     gone = [re.match(r"-\s*(\S+)", e).group(1) for e in items if e not in keep and re.match(r"-\s*(\S+)", e)]
-    out += ["", "## Active directives (whole entries, rejections always; the PI's readings are in the file)"] + keep
+    out += ["", "## Active directives (whole entries, rejections always)"] + keep
     if gone:
         out.append(f"DIRECTIVES INCOMPLETE: {len(gone)} of {len(items)} active not shown ({', '.join(gone)[:300]}): "
                    "grep those ids in process/directives.md before deciding")
         tidy.append(f"TIDY: directives Active does not fit the Resume ({len(gone)} entries not shown): dtidy")
-
-if r is not None and not LAB:          # lab: the investigations above are the queue, the run records their status (one reader)
-    q = section(r, "queue")
-    if q:
-        out += ["", "## RESEARCH.md — Queue (an item with no progress for 6 h gets its next step first)", cap(q, 1300, "RESEARCH.md")]
-        if len(q) > 1300:
-            tidy.append(f"TIDY: RESEARCH.md Queue is {len(q)} chars, the Resume shows 1300: reconcile it with finished work")
-
-if not LAB:
-    closed = {o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")}
-    run, stale = [], {}
-    for f in sorted(glob.glob("experiments/*/jobs.jsonl")):
-        exp = f.split("/")[1]
-        last = {}
-        for x in jsonl(f):
-            if x.get("run_id"):
-                last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
-        for rid, x in last.items():
-            if x.get("status") in (None, "running", "launched", "unknown"):
-                if exp in closed:
-                    stale.setdefault(exp, []).append(rid)
-                else:
-                    run.append(f"- {exp} {rid} {x.get('where', '')} {x.get('status') or ''}".rstrip())
-    out += ["", "## Jobs not reconciled yet (experiments/*/jobs.jsonl)"] + (run[-12:] or ["- none"])
-    if len(run) > 12:
-        out.append(f"... {len(run) - 12} more: read experiments/*/jobs.jsonl")
-    if stale:                               # one line: a long list here pushed decisions and the goal out of the Resume
-        lst = ", ".join(f"{e} ({len(i)})" for e, i in stale.items())
-        out.append(f"- CLOSED experiments with open run lines: {lst[:300]}{' ...' if len(lst) > 300 else ''} -> "
-                   "`python3 scripts/watch.py --reconcile`")
-
-byid = {}
-for x in jsonl("decisions.jsonl"):
-    k = x.get("id", len(byid))
-    byid[k] = {**byid.get(k, {}), **x}
-dec = [f"- {k} {x.get('what', '')}"[:200] for k, x in byid.items() if x.get("status", "open") == "open"]
-out += [] if LAB else ["", "## Open decisions (decisions.jsonl)"] + (dec[-10:] or ["- none"])
-if len(dec) > 10 and not LAB:
-    out.append(f"... {len(dec) - 10} more: read decisions.jsonl")
 
 ch = read("CHARTER.md")                 # the goal and the research directions the user added drive the work
 if ch is not None:
@@ -183,7 +129,7 @@ if ch is not None:
     out += ["", "## CHARTER.md — goal (section 1: main goal, areas, how work is chosen, rules)",
             cap("\n".join(goal).strip(), 1500, "CHARTER.md")]
     if dirs:
-        out += ["", "## CHARTER.md — directions the user added (act on them: PROCESS.md, Theses)",
+        out += ["", "## CHARTER.md — directions the user added (act on them)",
                 cap("\n".join(dirs).strip(), 1000, "CHARTER.md")]
 
 try:                                    # this machine's block of process/sites.md, or a NEW SITE note (scripts/sites.py)
@@ -205,9 +151,8 @@ if m is not None:
     if len(keep) < len(items):
         out.append(f"... {len(items) - len(keep)} older items not shown: read process/memory.md")
         tidy.append(f"TIDY: memory has {len(items) - len(keep)} items the Resume cannot show: mtidy")
-out += ["", "Lab: `python3 scripts/lab.py` (new, log, run, result, check, close, choose, status). No wait: ends, reviews, checks owed and "
-        "IDLE come by themselves to the session opened last (process/owner.json)." if LAB else
-        "Helpers: `source scripts/kit.sh` (cl, cx, ex, cresult). Wait: `python3 scripts/watch.py` (<= 29 min) (PROCESS.md, The loop)."]
+out += ["", "Lab: `python3 scripts/lab.py` (new, log, run, result, ideas, review, check, close, choose, status). No wait: ends, reviews, "
+        "checks owed and IDLE come by themselves to the session opened last (process/owner.json)."]
 
 text = cap("\n".join(out[:3] + tidy + out[3:]), LIMIT - 200, "RESEARCH.md / process/directives.md")
 if os.environ["RULES"] == "1":

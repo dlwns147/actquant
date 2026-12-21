@@ -1,0 +1,92 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:   0%|          | 1/723 [00:00<01:21,  8.83it/s]Loading weights:   4%|▎         | 27/723 [00:00<00:04, 143.47it/s]Loading weights:   6%|▋         | 46/723 [00:00<00:04, 159.22it/s]Loading weights:   9%|▉         | 67/723 [00:00<00:03, 175.04it/s]Loading weights:  13%|█▎        | 93/723 [00:00<00:03, 198.00it/s]Loading weights:  16%|█▌        | 113/723 [00:00<00:03, 194.99it/s]Loading weights:  18%|█▊        | 133/723 [00:00<00:03, 190.96it/s]Loading weights:  21%|██        | 153/723 [00:00<00:03, 180.81it/s]Loading weights:  25%|██▍       | 180/723 [00:00<00:02, 200.42it/s]Loading weights:  28%|██▊       | 201/723 [00:01<00:02, 193.47it/s]Loading weights:  31%|███       | 224/723 [00:01<00:02, 201.08it/s]Loading weights:  34%|███▍      | 247/723 [00:01<00:02, 202.72it/s]Loading weights:  37%|███▋      | 268/723 [00:01<00:02, 194.39it/s]Loading weights:  40%|████      | 290/723 [00:01<00:02, 197.06it/s]Loading weights:  43%|████▎     | 310/723 [00:01<00:02, 192.18it/s]Loading weights:  46%|████▌     | 330/723 [00:01<00:02, 191.88it/s]Loading weights:  49%|████▉     | 354/723 [00:01<00:01, 203.49it/s]Loading weights:  52%|█████▏    | 375/723 [00:01<00:01, 198.30it/s]Loading weights:  55%|█████▍    | 397/723 [00:02<00:01, 199.60it/s]Loading weights:  58%|█████▊    | 418/723 [00:02<00:01, 182.37it/s]Loading weights:  73%|███████▎  | 530/723 [00:02<00:00, 429.72it/s]Loading weights:  92%|█████████▏| 663/723 [00:02<00:00, 676.73it/s]Loading weights: 100%|██████████| 723/723 [00:02<00:00, 290.56it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[prog] 15:08:26 prefill done 144
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:08:26 prefix 0
+[prog] 15:08:35 prefix 256
+[prog] 15:08:43 prefix 512
+[prog] 15:08:52 prefix 768
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:09:06 record done {'prefix': 35.06920599937439, 'record': 5.0734543800354}
+[prog] 15:09:06 arms step 0 bases 0.00s fwd 0.06s
+[prog] 15:09:06 arms step 1 bases 0.00s fwd 0.05s
+[prog] 15:09:06 arms step 2 bases 0.00s fwd 0.05s
+[prog] 15:09:07 arms step 16 bases 0.00s fwd 0.05s
+[prog] 15:09:09 arms step 64 bases 0.00s fwd 0.04s
+[sweep] qwen b4 prefix4 kl {'R0': 3.9370046754683266, 'EX': 0.0} rel_e2 2.476e-04
+[prog] 15:09:09 prefill done 144
+[prog] 15:09:09 prefix 0
+[prog] 15:09:18 prefix 256
+[prog] 15:09:26 prefix 512
+[prog] 15:09:35 prefix 768
+[prog] 15:09:49 record done {'prefix': 34.76927590370178, 'record': 4.9884772300720215}
+[prog] 15:09:49 arms step 0 bases 0.00s fwd 0.05s
+[prog] 15:09:49 arms step 1 bases 0.00s fwd 0.05s
+[prog] 15:09:49 arms step 2 bases 0.00s fwd 0.05s
+[prog] 15:09:49 arms step 16 bases 0.00s fwd 0.05s
+[prog] 15:09:52 arms step 64 bases 0.00s fwd 0.04s
+[sweep] qwen b6 prefix6 kl {'R0': 0.36468646994072385, 'EX': 0.0} rel_e2 2.815e-04
+[prog] 15:09:52 prefill done 144
+[prog] 15:09:52 prefix 0
+[prog] 15:10:00 prefix 256
+[prog] 15:10:09 prefix 512
+[prog] 15:10:18 prefix 768
+[prog] 15:10:31 record done {'prefix': 34.65680909156799, 'record': 4.979743003845215}
+[prog] 15:10:31 arms step 0 bases 0.00s fwd 0.05s
+[prog] 15:10:31 arms step 1 bases 0.00s fwd 0.05s
+[prog] 15:10:32 arms step 2 bases 0.00s fwd 0.05s
+[prog] 15:10:32 arms step 16 bases 0.00s fwd 0.05s
+[prog] 15:10:34 arms step 64 bases 0.00s fwd 0.04s
+[sweep] qwen b8 prefix8 kl {'R0': 0.01800741040654883, 'EX': 0.0} rel_e2 5.852e-05
+[prog] 15:10:34 prefill done 144
+[prog] 15:10:35 prefix 0
+[prog] 15:10:43 prefix 256
+[prog] 15:10:52 prefix 512
+[prog] 15:11:00 prefix 768
+[prog] 15:11:14 record done {'prefix': 34.70704627037048, 'record': 5.173551559448242}
+[prog] 15:11:14 arms step 0 bases 0.00s fwd 0.05s
+[prog] 15:11:14 arms step 1 bases 0.00s fwd 0.05s
+[prog] 15:11:14 arms step 2 bases 0.00s fwd 0.05s
+[prog] 15:11:15 arms step 16 bases 0.00s fwd 0.05s
+[prog] 15:11:17 arms step 64 bases 0.00s fwd 0.04s
+[sweep] qwen b10 prefix10 kl {'R0': 0.0008877344640250707, 'EX': 0.0} rel_e2 5.562e-06
+[prog] 15:11:17 prefill done 144
+[prog] 15:11:17 prefix 0
+[prog] 15:11:26 prefix 256
+[prog] 15:11:35 prefix 512
+[prog] 15:11:43 prefix 768
+[prog] 15:11:57 record done {'prefix': 34.668495178222656, 'record': 4.978422164916992}
+[prog] 15:11:57 arms step 0 bases 0.00s fwd 0.05s
+[prog] 15:11:57 arms step 1 bases 0.00s fwd 0.05s
+[prog] 15:11:57 arms step 2 bases 0.00s fwd 0.05s
+[prog] 15:11:58 arms step 16 bases 0.00s fwd 0.05s
+[prog] 15:12:00 arms step 64 bases 0.00s fwd 0.04s
+[sweep] qwen b12 prefix12 kl {'R0': 0.0003738133134473458, 'EX': 0.0} rel_e2 4.731e-07
+[prog] 15:12:00 prefill done 144
+[prog] 15:12:00 prefix 0
+[prog] 15:12:09 prefix 256
+[prog] 15:12:17 prefix 512
+[prog] 15:12:26 prefix 768
+[prog] 15:12:40 record done {'prefix': 34.61089873313904, 'record': 4.982046842575073}
+[prog] 15:12:40 arms step 0 bases 0.00s fwd 0.05s
+[prog] 15:12:40 arms step 1 bases 0.00s fwd 0.05s
+[prog] 15:12:40 arms step 2 bases 0.00s fwd 0.05s
+[prog] 15:12:40 arms step 16 bases 0.00s fwd 0.05s
+[prog] 15:12:43 arms step 64 bases 0.00s fwd 0.04s
+[sweep] qwen b16 prefix16 kl {'R0': 0.00026287193913127434, 'EX': 0.0} rel_e2 2.168e-09
+[prog] 15:12:43 prefill done 144
+[prog] 15:12:43 prefix 0
+[prog] 15:12:51 prefix 256
+[prog] 15:12:59 prefix 512
+[prog] 15:13:07 prefix 768
+[prog] 15:13:20 record done {'prefix': 32.52825140953064, 'record': 4.697016000747681}
+[prog] 15:13:20 arms step 0 bases 0.00s fwd 0.05s
+[prog] 15:13:20 arms step 1 bases 0.00s fwd 0.04s
+[prog] 15:13:20 arms step 2 bases 0.00s fwd 0.04s
+[prog] 15:13:21 arms step 16 bases 0.00s fwd 0.05s
+[prog] 15:13:23 arms step 64 bases 0.00s fwd 0.04s
+[sweep] qwen b0 prefix0 kl {'R0': 0.0, 'EX': 0.0} rel_e2 0.000e+00

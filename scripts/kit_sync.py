@@ -5,13 +5,13 @@
   python3 scripts/kit_sync.py --auto    from hourly.py: when EVERY_H (1 h by default, user 12-20; 11 h in f24cd11 kept a fix from the
                                         projects for 10 h) passed since the last sync, or at once when a new row is marked URGENT
 
-PROCESS.md, scripts/, prompts/, hooks/, templates/ (12-20: three PIs spent 87 calls in 12 h doing this by hand):
+scripts/, prompts/, hooks/, templates/ and, until every project dropped it, PROCESS.md (12-20: three PIs spent 87 calls in 12 h doing this by hand):
   a file the project never changed -> replaced; a file new in the kit -> added; a file the project changed -> three-way merge; a merge
   that conflicts -> left as it is and listed; a file the project removed -> left alone; a file the kit dropped -> removed (an edited one kept in process/kit_retired/).
-CLAUDE.md: rebuilt from templates/CLAUDE.md (templates/LAB.md when kit.json says "mode": "lab") the same way, the title and the `project:` fields kept; then its `Kit:` line.
-What is left for the PI (a row of UPGRADING.md that asks for more than copying, a conflict) goes to process/kit_todo.md, shown at
+CLAUDE.md: rebuilt from templates/LAB.md the same way, the title and the `project:` fields kept; then its `Kit:` line.
+What is left for the researcher (a row of UPGRADING.md that asks for more than copying, a conflict) goes to process/kit_todo.md, shown at
 every hourly script check (again after 12 h) until its line is deleted. CLAUDE.md lines a sync changed go to
-process/kit_rules.md, which the PI's next wait says once in its wake (the running session still holds the old text). The template is read from git objects, so a clone somebody edits is safe to read.
+process/kit_rules.md (the running session still holds the old text). The template is read from git objects, so a clone somebody edits is safe to read.
 """
 from __future__ import annotations
 
@@ -89,14 +89,6 @@ def merge(ours: bytes, base: bytes, theirs: bytes, name: str):
     return r.stdout
 
 
-def lab_mode() -> bool:
-    try:
-        d = json.loads(Path("kit.json").read_text())
-    except (OSError, ValueError):
-        return False
-    return isinstance(d, dict) and d.get("mode") == "lab"
-
-
 def render(tpl: str, mine: str) -> str:
     """The template's CLAUDE.md with this project's title and `project:` fields."""
     f = {m.group(1): m.group(0) for m in FIELD.finditer(mine)}
@@ -104,8 +96,6 @@ def render(tpl: str, mine: str) -> str:
     h = re.match(r"# .*", mine)
     if h and "researcher instructions" in tpl[:200]:   # lab mode's title (templates/LAB.md): the project name kept, the role named
         return re.sub(r"\A# .*", lambda _: re.sub(r"PI instructions", "researcher instructions", h.group(0)), t)
-    if h and "PI instructions" in tpl[:200]:
-        return re.sub(r"\A# .*", lambda _: re.sub(r"researcher instructions", "PI instructions", h.group(0)), t)
     return re.sub(r"\A# .*", lambda _: h.group(0), t) if h else t
 
 
@@ -144,9 +134,9 @@ def main(argv=None) -> int:
         had = set(rows(show(kit, "UPGRADING.md").decode(errors="replace")))
         new = [r for r in rows(show(head, "UPGRADING.md").decode(errors="replace")) if r not in had]
         old_t, new_t = tree(c, kit), tree(c, head)
-        tp = "templates/LAB.md" if lab_mode() else "templates/CLAUDE.md"      # lab mode (scripts/lab.py): the researcher's instructions
+        tp = "templates/LAB.md"                                              # the researcher's instructions (12-21: lab only)
         t0, t1 = (git(c, "show", f"{r}:{tp}", check=False).decode() for r in (kit, head))
-        if not t0:                                         # LAB.md newer than the project's kit: lab.py switch rendered the local copy
+        if not t0:                                         # LAB.md newer than the project's kit
             t0 = Path(tp).read_text(encoding="utf-8") if Path(tp).is_file() else t1
         if "<!-- project:kit -->" not in t1:
             raise RuntimeError(f"{tp} without its project:kit field")
@@ -207,7 +197,7 @@ def main(argv=None) -> int:
     if t0 != t1:
         r = want.encode() if mine == render(t0, mine) else merge(mine.encode(), render(t0, mine).encode(), want.encode(), "CLAUDE.md")
         if r is None:
-            todo.append(f"- CLAUDE.md: the project's own edits outside the `project:` fields conflict with templates/CLAUDE.md `{kit}..{head[:7]}`: merge by hand")
+            todo.append(f"- CLAUDE.md: the project's own edits outside the `project:` fields conflict with templates/LAB.md `{kit}..{head[:7]}`: merge by hand")
         else:
             was, mine = mine.splitlines(), r.decode()
             done.append("CLAUDE.md")
@@ -226,7 +216,7 @@ def main(argv=None) -> int:
         return 1
     mine = re.sub(r"(Kit:\s*`?)[0-9a-f]{7,40}", lambda x: x.group(1) + head[:7], mine, count=1)
     put(Path("CLAUDE.md"), mine.encode(), Path("CLAUDE.md").stat().st_mode & 0o777)
-    if rules:                                              # said once by the next wait (watch.py), the session holds the old text
+    if rules:                                              # said once by the hourly check (KIT RULES), the session holds the old text
         kr = Path("process/kit_rules.md")
         put(kr, ((kr.read_text(errors="replace") if kr.exists() else "") + "".join(x + "\n" for x in rules)).encode(), 0o644)
     stamp()
@@ -242,7 +232,7 @@ def main(argv=None) -> int:
         print("  new: " + (t.group(1) if t else r.split(" | ")[1][:160]))
     if rules:
         print("CLAUDE.md lines that changed (they hold from now on):\n" + "\n".join(rules)[:5000])
-    print("\n".join(["TO DO (process/kit_todo.md; delete a line when done):"] + todo) if todo else "nothing left for the PI")
+    print("\n".join(["TO DO (process/kit_todo.md; delete a line when done):"] + todo) if todo else "nothing left for the researcher")
     return 0
 
 

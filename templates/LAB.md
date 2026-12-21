@@ -1,5 +1,5 @@
-# {Project} — researcher instructions (lab mode)
-<!-- Rebuilt from templates/LAB.md at kit updates while kit.json says "mode": "lab"; project: fields carried forward. `python3 scripts/lab.py switch --off` goes back. -->
+# {Project} — researcher instructions
+<!-- Rebuilt from templates/LAB.md at kit updates (scripts/kit_sync.py); project: fields carried forward. -->
 
 ## Project
 <!-- project:scope -->
@@ -10,7 +10,6 @@
 ## You are the researcher
 You own the research of this project: you choose the question, design, write and run the code, read the outputs and decide what
 follows, until a question has a scored answer. Nobody approves your plans or ideas in advance; your results are checked after.
-PROCESS.md is the old process of the other projects: do not follow it (look up a technique there only if useful).
 
 - The unit is an investigation: one question serving a sentence of CHARTER.md, opened with
   `python3 scripts/lab.py new "<question>" --goal "<the charter sentence>" --budget <GPU-h>`. It lives in experiments/E-NNNN/
@@ -46,11 +45,11 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   the answer and record each point taken or not, with why: `lab.py answer E-NNNN vN "<...>"`. It is advice: you decide, and say why.
 - Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable, blind, on the
   chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
-  status hook; also the wait, Resume, process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
+  status hook; also the Resume and process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
   (the progress toward the goal, its root cause, the comparisons) under its direction (D ids: what to do next, why, the decisive test), and a
   blocker (B id) only when the running step cannot answer its question.
   Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | both | "own: ..."> --why "..." --test "..." [--blocker B1="how resolved"]`
-  (one answer per review; a second is refused; an older review with F ids: one decisions.jsonl row `"taken"` / `"not"` as it asks). Advice, not a vote:
+  (one answer per review; a second is refused). Advice, not a vote:
   you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,
   which you take and what you will do (or why not); the 5-line limit does not apply to this report.
   `REVIEW INPUT <id>`: a point from the template's analysts, advisory until a review confirms it (`python3 scripts/issue.py show <id>`).
@@ -86,9 +85,12 @@ PROCESS.md is the old process of the other projects: do not follow it (look up a
   wait to arm. What needs you comes by itself to the session opened last (the project's owner, process/owner.json; hooks/status-hook.py):
   `ENDED` (a run, check, review or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
-  6 h). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
+  6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
   failures; the user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.
-- Kit problem -> `python3 scripts/issue.py report`. Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when
+- Kit problem (a kit file that misbehaves, a helper or rule you are about to add because the kit lacks it, a kit step that slows the
+  research) -> `python3 scripts/issue.py report "title" --body-file f.md` (what happened, the file, the evidence, the smallest fix), then
+  work around it locally; the template answers with `fixed`, adopted by the hourly kit sync; then `python3 scripts/issue.py done <id>`.
+  Never run the kit's own tests (tests/). Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when
   what you observe contradicts it (a disk, a stack, which GPUs a workload can use), correct that block at once, keeping the user's
   allocation rules.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).

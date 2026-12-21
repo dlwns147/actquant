@@ -1,4 +1,4 @@
-# RESEARCH.md — {project} (PI state page; rewritten in place, not appended; Now and Queue fit the Resume)
+# RESEARCH.md — {project} (the researcher's state page; rewritten in place, not appended; Now and Queue fit the Resume)
 
 Updated: {date}
 
@@ -13,7 +13,7 @@ Updated: {date}
   step; a fitted relation is a fact, not this; changed only by a recorded decision)
 - Reply owed: (the answer the user is still owed, or none)
 - Running: (experiment, run ids, assigned GPUs and their release condition, when each result is expected (eta),
-  executor / Codex calls — and what to do when each ends)
+  agents / model calls — and what to do when each ends)
 - Next: (the next action, its trigger and why)
 - Ruled out: (options dropped, each with why and by whom: user rejection id or decision id)
 - Portfolio: (topic of each of the last six first tests; per active goal its last first test and the last decision it

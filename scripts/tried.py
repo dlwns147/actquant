@@ -3,8 +3,7 @@
 
   python3 scripts/tried.py <packet folder>      writes <packet>/tried.md
 
-kit.sh runs it for every packet whose prompt names `tried.md` (plans and their referee, the second stage of scouts and idea
-authors, design proposals). The subject is the packet's own goal, request or scope file, never the PI's draft.
+`lab.py ideas` runs it for the frozen packet of the idea authors. The subject is the packet's own goal, request or scope file.
 Sources: the options the user rejected (process/directives.md, goal_card.md `Dropped`), knowledge/graveyard.jsonl, derivations
 that ended without a design, outcomes that missed or did not pass (in between, unresolved, diverged), remedies an idea cycle's selection excluded or left out (untested: eligible again)."""
 import json
@@ -17,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from directives import entries  # noqa: E402
-from candidates import block  # noqa: E402
+from block import block  # noqa: E402
 
 SUBJECT = ("goal_card.md", "goal.md", "question.md", "request.md", "areas.md", "topic.txt", "evidence.md", "task.md")
 MISSED = re.compile(r"kill|reject|fail|miss|refut|no reversal|does not|dead", re.I)

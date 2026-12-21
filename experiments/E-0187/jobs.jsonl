@@ -8,3 +8,9 @@
 {"run_id": "E-0187-r3", "event": "started", "pid": 2545124}
 {"run_id": "E-0187-r2", "event": "where", "where": "local"}
 {"run_id": "E-0187-r2", "exp": "E-0187", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797865340, "from": "log", "start": 1797864585, "gpu_h": 0.2097}
+{"run_id": "E-0187-r4", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T00:10:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0187/runs/r4/log.txt", "cmd": "bash experiments/E-0187/code/gs14w187.sh 6 smoke_00:HX1017", "code_rev": "74a20e4068738549", "git": "044fb5051", "status": "running", "note": "smoke rerun after the reference fp8-cast fix (G2): c001 40 writes, HX plan, gs14 GPU 6", "eta": "2026-12-22T00:28"}
+{"run_id": "E-0187-r4", "event": "started", "pid": 2567949}
+{"run_id": "E-0187-r4", "event": "where", "where": "local"}
+{"run_id": "E-0187-r4", "exp": "E-0187", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797866151, "from": "log", "start": 1797865807, "gpu_h": 0.0956}
+{"run_id": "E-0187-r5", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T00:17:04", "host": "gsai-login-2", "gpus": 3, "hours": 2.5, "log": "experiments/E-0187/runs/r5/log.txt", "cmd": "bash experiments/E-0187/code/gs14w187.sh 5 'hx_00:HX1017 hx_03:HX1017 hx_06:HX1017' & bash experiments/E-0187/code/gs14w187.sh 6 'hx_01:HX1017 hx_04:HX1017' & bash experiments/E-0187/code/gs14w187.sh 7 'hx_02:HX1017 hx_05:HX1017' & wait", "code_rev": "cb655d46f11a261e", "git": "044fb5051", "status": "running", "note": "stage 1 HX jobs hx_00..06 (55 histories x EX/R0/Z1/D4/Q9/Q1), gs14 L40S GPUs 5,6,7", "eta": "2026-12-22T02:47"}
+{"run_id": "E-0187-r5", "event": "started", "pid": 2584164}

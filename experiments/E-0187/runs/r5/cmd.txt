@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/gs14w187.sh 5 'hx_00:HX1017 hx_03:HX1017 hx_06:HX1017' & bash experiments/E-0187/code/gs14w187.sh 6 'hx_01:HX1017 hx_04:HX1017' & bash experiments/E-0187/code/gs14w187.sh 7 'hx_02:HX1017 hx_05:HX1017' & wait

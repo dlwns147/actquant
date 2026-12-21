@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Lab mode (user 12-20, on trial in one project): one researcher session owns an investigation from question to scored result; ideas
+"""The lab (user 12-20; the only way the kit runs since 12-21): one researcher session owns an investigation from question to scored result; ideas
 from other models are input, never a gate; checks sit on results, not on intentions. This script keeps the records and starts runs and
 checks; it decides nothing. Run from the project root.
 
-  lab.py switch [--off]          kit.json "mode": "lab" (or back): renders CLAUDE.md from templates/LAB.md (or templates/CLAUDE.md),
-                                 the project: fields kept, the old file saved in process/; lists what still runs. Then a fresh session.
   lab.py new "<question>" --goal "<charter sentence it serves>" --budget <GPU-h>   -> experiments/E-NNNN/log.md (prints the id)
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
   lab.py run E-NNNN --gpus N --hours H [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted word = a shell line)
@@ -27,7 +25,6 @@ checks; it decides nothing. Run from the project root.
   lab.py answer E-NNNN vN|cK "<...>" [--learned "<corrected>"]   a review or a check answered; --learned amends what was learned
   lab.py choose <review id> <D1|D2|both|"own: ..."> --why ".." --test ".." [--blocker B1=".."]   the one answer to a 6-hour review
   lab.py news "<line>"           an act line to process/check_news.txt at once (the status hook gives it to the owning session)
-  lab.py mode                    prints lab or pi
   lab.py status [--resume]       open investigations: question, GPU-h used of budget, last entry age, runs, checks (--resume: and the
                                  last four notebook lines of each, for the session-start Resume)
 """
@@ -50,15 +47,6 @@ HERE = Path(__file__).resolve().parent
 LAB_REVIEW_SINCE = 1797753600        # 2026-12-20 17:00 KST: investigations opened before it start without a review
 LAB_IDEAS_SINCE = 1797829200         # 2026-12-21 14:00 KST: investigations opened after it start after a plan review with an ideas round
 KIT = HERE.parent
-
-
-def mode(root: Path = Path(".")) -> str:
-    """'lab' when the project's kit.json says so; anything else (missing, malformed) is the PI process."""
-    try:
-        d = json.loads((Path(root) / "kit.json").read_text())
-    except (OSError, ValueError):
-        return "pi"
-    return "lab" if isinstance(d, dict) and d.get("mode") == "lab" else "pi"
 
 
 def now() -> str:
@@ -101,53 +89,9 @@ def log(e: str, text: str) -> None:
         f.write(f"- {now()} {text.strip()}\n")
 
 
-def switch(off: bool) -> int:
-    if not Path("CHARTER.md").exists() or not Path("process").is_dir():
-        return die("lab.py: run it from the project root (CHARTER.md, process/)")
-    sys.path.insert(0, str(HERE))
-    from kit_sync import render
-    tpl = Path("templates") / ("CLAUDE.md" if off else "LAB.md")
-    if not tpl.is_file():
-        return die(f"{tpl} missing: run python3 scripts/kit_sync.py first")
-    try:
-        k = json.loads(Path("kit.json").read_text())
-        k = k if isinstance(k, dict) else {}
-    except (OSError, ValueError):
-        k = {}
-    want = "pi" if off else "lab"
-    if mode() == want:
-        print(f"already in {want} mode")
-        return 0
-    mine = Path("CLAUDE.md").read_text(encoding="utf-8")
-    kitline = re.search(r"Kit:\s*`?([0-9a-f]{7,40})", mine)
-    Path(f"process/CLAUDE.{mode()}.md").write_text(mine)
-    new = render(tpl.read_text(encoding="utf-8"), mine)
-    if kitline:
-        new = re.sub(r"(Kit:\s*`?)(\{template commit\}|[0-9a-f]{7,40})", lambda m: m.group(1) + kitline.group(1), new, count=1)
-    Path("CLAUDE.md").write_text(new)
-    if off:
-        k.pop("mode", None)
-    else:
-        k["mode"] = "lab"
-    Path("kit.json").write_text(json.dumps(k, indent=2) + "\n")
-    print(f"mode: {want}. CLAUDE.md rendered from {tpl} (the old one: process/CLAUDE.{'lab' if off else 'pi'}.md).")
-    live = []
-    for f, what in (("process/helpers.txt", "helper"), ("process/calls_running.txt", "call")):
-        for ln in (Path(f).read_text().splitlines() if Path(f).exists() else []):
-            pid = ln.split()[0].split("@")[0] if ln.split() else ""
-            if pid.isdigit() and Path(f"/proc/{pid}").exists():
-                live.append(f"  {what}: {ln[:160]}")
-    if live:
-        print("Still running (they finish on their own; nothing of the old process starts new work):\n" + "\n".join(live))
-    print("Start a fresh session now (/clear): the running one still holds the old rules.")
-    return 0
-
-
 def new(q: str, goal: str, budget: float) -> int:
     if not Path("CHARTER.md").exists():
         return die("lab.py: run it from the project root")
-    if mode() != "lab":
-        return die("lab.py new: this project is not in lab mode (lab.py switch)")
     ns = [int(m.group(1)) for p in Path("experiments").glob("E-*") if (m := re.fullmatch(r"E-(\d+)", p.name))]
     e = f"E-{(max(ns) if ns else 0) + 1:04d}"
     d = Path("experiments") / e
@@ -472,6 +416,24 @@ def status(resume: bool = False) -> int:
 ANGLES = ("decision", "design", "outside")
 
 
+def gemini_on() -> bool:
+    """Gemini authors only when kit.json says {"gemini": {"on": true}} (user 12-20: off by default, its weekly quota)."""
+    if os.environ.get("KIT_NO_GEMINI"):
+        return False
+    try:
+        cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
+    except (OSError, ValueError, AttributeError):
+        cfg = {}
+    return isinstance(cfg, dict) and cfg.get("on") is True
+
+
+def angle_text(a: str) -> str:
+    """One angle of prompts/idea_angles.md, with its common part."""
+    f = KIT / "prompts" / "idea_angles.md"
+    part = dict(re.findall(r"^## (\w+)\n(.*?)(?=^## |\Z)", f.read_text(), re.M | re.S)) if f.is_file() else {}
+    return "\n".join(part.get(k, "").strip() + "\n" for k in (a, "all"))
+
+
 def ideas(e: str, only: str = "") -> int:
     """Blind authors, one per angle (prompts/idea_angles.md), each in its own call (user 12-21: the idea roles back in lab mode, all three
     by default, one when the researcher picks it). Codex astra, Claude Opus and a third (Gemini Neon when kit.json turns it on, else
@@ -480,11 +442,9 @@ def ideas(e: str, only: str = "") -> int:
     d = exp(e)
     if only and only not in ANGLES:
         return die(f"--angle: one of {', '.join(ANGLES)}")
-    sys.path.insert(0, str(HERE))
-    import idea
     turn_f = Path("process/lab_ideas_turn")
     turn = int(turn_f.read_text().strip() or 0) if turn_f.is_file() else 0
-    third = "gemini" if idea.gemini_enabled() else "fable"
+    third = "gemini" if gemini_on() else "fable"
     models = ("codex", "claude", third)                     # model k takes angle (turn + k) % 3
     pick = {ANGLES[(turn + k) % 3]: m for k, m in enumerate(models)}
     n = 1 + len(list((d / "ideas").glob("i*"))) if (d / "ideas").is_dir() else 1
@@ -513,7 +473,7 @@ def ideas(e: str, only: str = "") -> int:
         subprocess.run([sys.executable, str(HERE / "tried.py"), str(p)], capture_output=True, timeout=120)   # failed / rejected / untested, nearest first
         tf = p / "tried.md"
         tf.write_text((tf.read_text(errors="replace") if tf.is_file() else "") + "\n## Closed lab investigations (what they learned)\n" + (learned_txt or "(none)\n"))
-        (p / "PROMPT.md").write_text(template.replace("@ANGLE@", idea.angle([a])))
+        (p / "PROMPT.md").write_text(template.replace("@ANGLE@", angle_text(a)))
         call = {"codex": f'cx "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.jsonl").resolve()}"',
                 "claude": f'CL_ROOT="$PWD" cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
                 "fable": f'CL_ROOT="$PWD" CL_MODEL=fable cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
@@ -669,8 +629,6 @@ def main(a: list) -> int:
             del r[i:i + 2]
             return v
         return default
-    if c == "switch":
-        return switch("--off" in r)
     if c == "new" and r:
         g, b = opt("--goal", ""), opt("--budget")
         if not g or b is None:
@@ -740,9 +698,6 @@ def main(a: list) -> int:
         return 0
     if c == "status":
         return status("--resume" in r)
-    if c == "mode":
-        print(mode())
-        return 0
     print(__doc__)
     return 1
 

@@ -6,8 +6,8 @@
 #   - exactly one project root up to 3 folders below cwd (a parent folder)   -> its Resume and its CLAUDE.md;
 #   - several below                                                            -> one line naming them;
 #   - a `.kit-root` file in the session folder (one line: the root, absolute or relative) -> that root.
-# Never upward (a packet folder inside a project must stay blind), never in `claude -p` calls (executors, scouts,
-# reviewers load user settings too), never when KIT_NO_HOOK is set, and not where the folder's own settings already
+# Never upward (a packet folder inside a project must stay blind), never in `claude -p` calls (reviewers, checks,
+# idea authors load user settings too), never when KIT_NO_HOOK is set, and not where the folder's own settings already
 # install session-start.sh (no double output).
 [ -n "$KIT_NO_HOOK" ] && exit 0
 p=$PPID
@@ -44,7 +44,7 @@ resume() {                                         # print the Resume, log the r
   ( maint ) </dev/null >/dev/null 2>&1 &
   exit 0
 }
-reg() {                                            # register for scripts/wake.py (cron wake after a lost watch)
+reg() {                                            # register for scripts/wake.py (the hourly check from cron)
   d=${KIT_WAKE_DIR:-$HOME/.cache/rloop/wake}; mkdir -p "$d" 2>/dev/null &&
     { grep -vxF "$(printf '%s\t%s' "$1" "$cwd")" "$d/roots.txt" 2>/dev/null; printf '%s\t%s\n' "$1" "$cwd"; } > "$d/roots.tmp" &&
     mv "$d/roots.tmp" "$d/roots.txt"

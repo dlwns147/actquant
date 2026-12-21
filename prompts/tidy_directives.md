@@ -14,7 +14,7 @@ Rules (nothing else changes):
   ` — merged into D-<n>`. That D-<n> must be in Active and its `merged ...` list must name the entry (checked). Use the widest scope among them, or one merged entry per scope.
 - An entry that a later entry replaces in full moves to Retired with ` — superseded by D-<n>`. A clause is never
   dropped because it looks obvious, old or covered by the kit; when unsure, keep it Active.
-- Indented `PI reading:` lines stay under their entry (or are folded into the merged rule).
-- Order Active by scope (all, PI, exec, scout, gate, audit), newest first within a scope.
+- Indented `reading:` lines stay under their entry (or are folded into the merged rule).
+- Order Active by scope (`all` first), newest first within a scope.
 
 Answer with the whole new file and nothing else: no code fence, no comment before or after it.

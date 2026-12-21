@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:   0%|          | 1/723 [00:00<02:48,  4.28it/s]Loading weights:   3%|▎         | 25/723 [00:00<00:07, 92.13it/s]Loading weights:   6%|▌         | 41/723 [00:00<00:06, 109.84it/s]Loading weights:   8%|▊         | 61/723 [00:00<00:04, 132.97it/s]Loading weights:  11%|█         | 79/723 [00:00<00:04, 140.05it/s]Loading weights:  13%|█▎        | 95/723 [00:00<00:04, 138.12it/s]Loading weights:  16%|█▌        | 115/723 [00:00<00:03, 154.09it/s]Loading weights:  18%|█▊        | 132/723 [00:01<00:03, 154.35it/s]Loading weights:  20%|██        | 148/723 [00:01<00:03, 147.86it/s]Loading weights:  23%|██▎       | 168/723 [00:01<00:03, 160.82it/s]Loading weights:  26%|██▌       | 185/723 [00:01<00:03, 152.23it/s]Loading weights:  28%|██▊       | 201/723 [00:01<00:03, 153.77it/s]Loading weights:  31%|███       | 221/723 [00:01<00:03, 165.39it/s]Loading weights:  33%|███▎      | 238/723 [00:01<00:02, 161.85it/s]Loading weights:  35%|███▌      | 255/723 [00:01<00:03, 155.91it/s]Loading weights:  38%|███▊      | 274/723 [00:01<00:02, 164.34it/s]Loading weights:  40%|████      | 291/723 [00:02<00:02, 161.89it/s]Loading weights:  43%|████▎     | 308/723 [00:02<00:02, 155.54it/s]Loading weights:  45%|████▌     | 327/723 [00:02<00:02, 163.68it/s]Loading weights:  48%|████▊     | 344/723 [00:02<00:02, 153.71it/s]Loading weights:  50%|████▉     | 360/723 [00:02<00:02, 152.98it/s]Loading weights:  52%|█████▏    | 378/723 [00:02<00:02, 159.44it/s]Loading weights:  55%|█████▍    | 397/723 [00:02<00:01, 164.57it/s]Loading weights:  57%|█████▋    | 414/723 [00:02<00:01, 164.30it/s]Loading weights:  66%|██████▌   | 474/723 [00:02<00:00, 287.16it/s]Loading weights:  84%|████████▍ | 609/723 [00:02<00:00, 590.09it/s]Loading weights: 100%|██████████| 723/723 [00:03<00:00, 235.04it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[prog] 15:15:46 prefill done 144
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:15:46 prefix 0
+[prog] 15:15:54 prefix 256
+[prog] 15:16:02 prefix 512
+[prog] 15:16:10 prefix 768
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[prog] 15:16:30 record done {'prefix': 32.720245361328125, 'record': 11.846590518951416}
+[prog] 15:16:31 arms step 0 bases 0.72s fwd 0.86s
+[prog] 15:16:32 arms step 1 bases 0.42s fwd 0.07s
+[prog] 15:16:32 arms step 2 bases 0.43s fwd 0.07s
+[prog] 15:16:44 arms step 16 bases 0.82s fwd 0.93s
+[prog] 15:17:18 arms step 64 bases 0.67s fwd 0.70s
+[prog] 15:17:59 arms step 128 bases 0.66s fwd 0.69s
+[arms] qwen b6 st182e|4|mt 215s {'prefix': 32.720245361328125, 'record': 11.846590518951416, 'arms': 170.32832670211792} kl {'R0': 0.32594, 'EX': 0.0} parity {'bitwise': True, 'maxabs': 0.0}

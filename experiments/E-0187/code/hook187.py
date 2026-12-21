@@ -33,12 +33,28 @@ K = V = 128
 SST = int(os.environ.get('E187_SST', '1'))      # per-head stats every SST window steps
 
 
+import triton, triton.language as tl
+
+
+@triton.jit
+def _cast8(X, Y, N, BLOCK: tl.constexpr):
+    i = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK); mk = i < N
+    tl.store(Y + i, tl.load(X + i, mask=mk, other=0.0).to(tl.float8e4nv).to(tl.uint8, bitcast=True), mask=mk)
+
+
+def tl_fp8(y):
+    """the kernel's own fp32 -> e4m3 cast (Triton .to(float8e4nv)); torch's cast differs at rounding ties (smoke 12-22: 0.4 % of queue codes)"""
+    y = y.contiguous().float(); out = torch.empty(y.shape, dtype=torch.uint8, device=y.device); n = y.numel()
+    _cast8[(triton.cdiv(n, 1024),)](y, out, n, BLOCK=1024)
+    return out.view(torch.float8_e4m3fn)
+
+
 def fp8_rows(x, scale_dtype=torch.float32):
-    """gdn98k._fp8 along the last axis: amax / 448 scale (optionally rounded to fp16 first), RN cast -> (codes e4m3, scale)"""
+    """gdn98k._fp8 along the last axis: amax / 448 scale (optionally rounded to fp16 first), IEEE division, the kernel's cast -> (codes e4m3, scale)"""
     amax = x.abs().amax(-1); s = amax / 448.0
     if scale_dtype != torch.float32: s = s.to(scale_dtype).float()
     safe = torch.where(s > 0, s, torch.ones_like(s))
-    c = (x / safe[..., None]).clamp(-448.0, 448.0).to(torch.float8_e4m3fn)
+    c = tl_fp8((x / safe[..., None]).clamp(-448.0, 448.0))
     return c, torch.where(s > 0, safe, torch.zeros_like(safe))
 
 
@@ -74,6 +90,7 @@ class Hook187:
     # ------------------------------------------------------------------ per GDN layer
     def layer(s, j, qc, kc, vc, gc, bc, o, d, SS, l2, m, run_kernel, te_all):
         Hh, Hk, REP = s.H, s.Hk, s.REP
+        if not getattr(s, '_dt', False): s._dt = True; print(f'[hook187] input dtypes q {qc.dtype} k {kc.dtype} v {vc.dtype} g {gc.dtype} beta {bc.dtype}', flush=True)
         act = [r for r in s.arms if s.arms[r]['kind'] in ('D', 'Q') and r in s.live and s.win(r)]
         exl = [r for r in act if s.arms[r].get('ex') is not None]
         if not act: return run_kernel()

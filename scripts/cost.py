@@ -275,7 +275,7 @@ def codex_usage(hours: float = 24, root: Path | None = None) -> str:
                 s += f", full ~{dt.datetime.fromtimestamp(full).strftime('%m-%d %H:%M')}"
     else:
         s += "window unknown"
-    s += " (information only: never ration Codex for it, PROCESS.md \"Roles and models\")"
+    s += " (information only: never ration Codex for it)"
     tot_usd = sum(u[1] for u in use.values())
     s += f"; last {hours:.0f} h: " + (", ".join(f"{k} {v[0] / 1e6:.1f}M tok ${v[1]:.0f}" for k, v in sorted(use.items()))
                                      or "no calls") + f" (API-equivalent ${tot_usd:.0f}"
@@ -442,8 +442,8 @@ def line(m: dict, root: Path | None = None) -> str:
 
 
 def cycles(root: Path):
-    """Completed theory -> design -> test -> theory cycles, summed over the Goal status lines of RESEARCH.md Now
-    (PROCESS.md "Goal status first"); None when Now does not say."""
+    """Completed theory -> design -> test -> theory cycles, summed over the Goal status lines of RESEARCH.md Now;
+    None when Now does not say."""
     try:
         now = (root / "RESEARCH.md").read_text(errors="replace").split("## Now", 1)[1].split("\n## ", 1)[0]
     except (OSError, IndexError):

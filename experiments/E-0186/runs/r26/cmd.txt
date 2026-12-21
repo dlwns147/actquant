@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/gs14w186.sh 0 cal3_qwen_b6 'arms --model qwen --hist /work/out/hist_mt_qwen.jsonl --out /work/out/cal3_qwen_b6.jsonl --bits 6 --idx 4 --rows R0,EX --prefix_bits 0'

@@ -4,7 +4,7 @@
 {"run_id": "E-0012-full-s0", "event": "end", "status": "done", "rc": 0, "start": 1764900000, "end": 1764903600}
 {"run_id": "E-0012-full-s1", "exp": "E-0012", "event": "launch", "launched": "2026-12-05T10:00:05", "where": "ssh:gs15", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX3090", "log": "/ssd/user/E-0012/full-s1.log (gs15)", "end_file": "/ssd/user/E-0012/full-s1.log", "cmd": "python experiments/E-0012/code/run.py --seed 1", "code_rev": "abc123", "status": "running", "eta": "2026-12-05T13:30"}
 {"run_id": "E-0012-full-s1", "event": "submitted", "pid": 41233, "host": "gs15"}
-{"run_id": "E-0012-full-s1", "event": "end", "status": "failed", "rc": 1, "start": 1764900005, "end": 1764900300, "by": "PI check", "from": "log"}
+{"run_id": "E-0012-full-s1", "event": "end", "status": "failed", "rc": 1, "start": 1764900005, "end": 1764900300, "by": "watch.py --reconcile", "from": "log"}
 {"run_id": "E-0012-full-s1b", "exp": "E-0012", "event": "launch", "supersedes": "E-0012-full-s1", "where": "ssh:gs15", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX3090", "log": "experiments/E-0012/results/logs/E-0012-full-s1b.log", "cmd": "python experiments/E-0012/code/run.py --seed 1", "code_rev": "abd124", "status": "running", "eta": "2026-12-05T13:45"}
 {"run_id": "E-0012-full-s1b", "event": "submitted", "pid": 41987, "host": "gs15"}
 {"exp": "E-0012", "event": "eta", "eta": "2026-12-05T16:00", "why": "finalize and score after the last run"}

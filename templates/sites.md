@@ -1,5 +1,5 @@
 # Sites
-<!-- One block per machine or container the project runs on (PROCESS.md, "Moving to another site"). The hook prints
+<!-- One block per machine or container the project runs on (README, "Moving to another site"). The hook prints
 the block of the machine the session runs on (scripts/sites.py: $KIT_SITE, else the short host name; extra names after
 the first one also match, e.g. a container's id). Only machine facts here; research state stays in the other files.
 "Claude binary: auto" = the one found on the machine. "Download:" = how models and datasets are fetched on this

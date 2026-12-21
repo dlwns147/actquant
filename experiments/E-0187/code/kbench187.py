@@ -86,7 +86,7 @@ for i in range(4):
     delta = (v - a[..., None] * torch.einsum('nhk,nhkv->nhv', kh, S_)) * be[..., None]
     o_ref = torch.einsum('nhk,nhkv->nhv', qh, a[..., None, None] * S_ + kh[..., :, None] * delta[..., None, :])
     Ap = a[:, None, :, None] * (Pq - (be[..., None] * kh)[:, None] * (kh[:, None] * Pq).sum(-1, keepdim=True))
-    amax = Ap.abs().amax(-1); s8 = amax / 448.0; safe = torch.where(s8 > 0, s8, torch.ones_like(s8)); Rv = (Ap / safe[..., None]).clamp(-448, 448).to(torch.float8_e4m3fn).float() * torch.where(s8 > 0, safe, 0 * safe)[..., None]
+    Rc_, Rs_ = HK7.fp8_rows(Ap); Rv = HK7.fp8_val(Rc_, Rs_)
     o_ref = o_ref + torch.einsum('nmh,nmhv->nhv', ((Rv - Ap) * qh[:, None]).sum(-1), Vq)
     Oex = H5.apply_A(Oex, kh, a, be) + Rv[:, 0, :, :, None] * Vq[:, 0, :, None, :]
     rec = dict(i=i, o_rel=float((o.view(n, Hh, V).float() - o_ref).norm() / o_ref.norm()))

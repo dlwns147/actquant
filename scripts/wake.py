@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
-"""Wake a PI session whose watch died (issue 261211-0448: a Claude Code restart kills the armed background watch and
-nothing re-arms it; the resumed session slept 11 h with idle GPUs). Makes no decision: it only starts a PI turn.
+"""The hourly check of every registered project, from cron (its only owner, user 12-20): the project's own kit_sync.py --auto, then
+hourly.py --maint, detached and at low priority, once an hour per project (process/maint_stamp, process/maint.lock across machines). It
+wakes no session: what needs the researcher reaches the project's owning session through hooks/status-hook.py.
 
-  python3 scripts/wake.py tick [--idle-min 45] [--dry]      run by cron every 15 min (install_hook.py adds the line)
-  python3 scripts/wake.py list                              registered projects and their state
+  python3 scripts/wake.py tick [--dry]      run by cron every 15 min (install_hook.py adds the line)
+  python3 scripts/wake.py list              registered projects and whether their check is due
+  python3 scripts/wake.py loop              where cron does not work (containers): a tick every 15 min
 
 Projects register themselves: the user-level hook (hooks/kit-hook.sh) appends "<root>\t<session folder>" to
-~/.cache/rloop/wake/roots.txt at every interactive session start. A tick wakes a project only when all hold:
-  - no live watch.py or issue.py wait runs in its root (the session's own wake still works);
-  - its newest session transcript (~/.claude/projects/<folder>/*.jsonl) is older than --idle-min (nobody works);
-  - no wake turn of it still runs; kit.json does not say "wake": false.
-A lab project (kit.json "mode": "lab") is never woken here: its session's watcher (hooks/status-hook.py) does that.
-It then starts `claude -p --continue <PROMPT>` in the session folder (detached, log in ~/.cache/rloop/wake/), so the
-turn has the PI's context. The turn runs the full hourly.py, acts on it and ends; the next tick comes from cron.
+~/.cache/rloop/wake/roots.txt at every interactive session start. kit.json "wake": false turns a project's check off.
 
 Every tick also appends one line on this user's load here to ~/.cache/rloop/node/<host>.jsonl (7 days kept): CPU,
 memory, limits reached, processes by kind with their age. Nothing prints it; it is read when a login node stalls or
@@ -31,12 +27,6 @@ import time
 from pathlib import Path
 
 DIR = Path(os.environ.get("KIT_WAKE_DIR", Path.home() / ".cache" / "rloop" / "wake"))
-PROMPT = ("Wake (scripts/wake.py, from cron): no watch ran for this project and the session was idle for "
-          "{idle} min, so its background watch died (client restart?). Run `python3 scripts/hourly.py` now and act "
-          "on what it finds (PROCESS.md \"Regular check\": ended runs, idle lanes, inbox, kit to-do, owed reviews). Do not arm a background watch: this turn ends and nothing "
-          "reads it; the next wake comes from cron while no interactive session runs a watch.")
-
-
 def roots() -> dict:
     """{root: session folder}, the last registration of each root wins."""
     out = {}
@@ -48,57 +38,8 @@ def roots() -> dict:
     return out
 
 
-def cwds() -> list[tuple[int, list[str], str]]:
-    out, uid = [], os.getuid()
-    for d in glob.glob("/proc/[0-9]*"):
-        try:
-            if os.stat(d).st_uid != uid:
-                continue
-            argv = open(d + "/cmdline", "rb").read().decode(errors="replace").split("\0")[:-1]
-            out.append((int(d[6:]), argv, os.readlink(d + "/cwd")))
-        except (OSError, ValueError):
-            continue
-    return out
-
-
-def watching(root: str, ps) -> bool:
-    """A live watch.py / issue.py wait whose working folder is the root (or below it)."""
-    for pid, argv, cwd in ps:
-        a = " ".join(argv)
-        if ("watch.py" in a or ("issue.py" in a and "wait" in argv)) and "--now" not in argv \
-                and (cwd == root or cwd.startswith(root + "/")) and not detached(pid):
-            return True
-    return False
-
-
-def detached(pid: int) -> bool:
-    """Output thrown away (nohup ... >/dev/null &): its exit wakes no session (12-14: two PIs armed this way and
-    reacted only at the scheduled check)."""
-    try:
-        return os.readlink(f"/proc/{pid}/fd/1") == "/dev/null"
-    except OSError:
-        return False
-
-
-def idle_min(cwd: str):
-    """Minutes since the newest transcript of sessions opened at cwd changed (None: no transcript)."""
-    d = Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", cwd)
-    ts = [p.stat().st_mtime for p in d.glob("*.jsonl")] if d.is_dir() else []
-    return (time.time() - max(ts)) / 60 if ts else None
-
-
 def slug(root: str) -> str:
     return root.strip("/").replace("/", "_")
-
-
-def running(root: str) -> bool:
-    f = DIR / f"{slug(root)}.pid"
-    try:
-        pid = int(f.read_text().split()[0])
-        os.kill(pid, 0)
-        return True
-    except (OSError, ValueError, IndexError):
-        return False
 
 
 def enabled(root: str) -> bool:
@@ -106,34 +47,6 @@ def enabled(root: str) -> bool:
         return json.loads(Path(root, "kit.json").read_text()).get("wake", True) is not False
     except (OSError, ValueError):
         return True
-
-
-def claude() -> str:
-    try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("kit_sites", Path(__file__).with_name("sites.py"))
-        m = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(m)
-        return m.claude_found()
-    except Exception:  # noqa: BLE001
-        return ""
-
-
-def state(root, cwd, ps, idle):
-    if not enabled(root):
-        return "off (kit.json wake: false)"
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import lab
-    if lab.mode(root) == "lab":       # lab: the session's own watcher (hooks/status-hook.py) wakes it on news; a headless
-        return "lab (no cron turn)"   # cron turn ran the PI's regular check without its permissions (qtopics 12-21 06:01)
-    if watching(root, ps):
-        return "watched"
-    if running(root):
-        return "wake turn running"
-    m = idle_min(cwd)
-    if m is not None and m < idle:
-        return f"active ({m:.0f} min ago)"
-    return "wake"
 
 
 MAINT_MIN = 60
@@ -184,7 +97,7 @@ def maintain(root: str) -> int:
     return p.pid
 
 
-def tick(idle: int, dry: bool) -> int:
+def tick(dry: bool) -> int:
     if not dry:
         try:
             node_log()
@@ -196,26 +109,6 @@ def tick(idle: int, dry: bool) -> int:
                 print(f"{root}: would run the hourly check")
             elif maint_lock(root):
                 print(f"{root}: hourly check (pid {maintain(root)})")
-    ps = cwds()
-    for root, cwd in roots().items():
-        s = state(root, cwd, ps, idle)
-        if s != "wake":
-            continue
-        exe = claude()
-        if not exe:
-            print(f"{root}: no claude binary found")
-            continue
-        if dry:
-            print(f"{root}: would wake in {cwd}")
-            continue
-        DIR.mkdir(parents=True, exist_ok=True)
-        log = open(DIR / f"{slug(root)}.log", "a")
-        log.write(f"\n=== wake {time.strftime('%Y-%m-%d %H:%M:%S')} in {cwd}\n")
-        log.flush()
-        p = subprocess.Popen([exe, "-p", "--continue", PROMPT.format(idle=idle)], cwd=cwd, stdout=log,
-                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
-        (DIR / f"{slug(root)}.pid").write_text(f"{p.pid}\n")
-        print(f"{root}: woke (pid {p.pid})")
     return 0
 
 
@@ -284,20 +177,19 @@ def node_log(keep_days: int = 7) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["tick", "list", "loop"])
-    ap.add_argument("--idle-min", type=int, default=45)
+    ap.add_argument("--idle-min", type=int, default=45)                 # ignored (old cron lines pass it)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "list":
-        ps = cwds()
         for root, cwd in roots().items():
-            print(f"{root} ({cwd}): {state(root, cwd, ps, a.idle_min)}")
+            print(f"{root} ({cwd}): " + ("off (kit.json wake: false)" if not enabled(root) else "check due" if maint_due(root) else "checked this hour"))
         return 0
     if a.cmd == "loop":
-        return loop(a.idle_min)
-    return tick(a.idle_min, a.dry)
+        return loop()
+    return tick(a.dry)
 
 
-def loop(idle: int) -> int:
+def loop() -> int:
     """Where cron does not work (containers): tick every 15 min for as long as the machine runs. One per machine: a
     second start finds the lock held and exits. install_hook.py --machine starts it at every session start."""
     import fcntl
@@ -314,7 +206,7 @@ def loop(idle: int) -> int:
     while True:
         try:
             print(time.strftime("%Y-%m-%d %H:%M:%S"), flush=True)
-            subprocess.run([sys.executable, str(Path(__file__).resolve()), "tick", "--idle-min", str(idle)], timeout=600)   # the newest wake.py each tick
+            subprocess.run([sys.executable, str(Path(__file__).resolve()), "tick"], timeout=600)   # the newest wake.py each tick
         except Exception as e:                         # noqa: BLE001  a bad tick never ends the loop
             print(f"tick failed: {e}", flush=True)
         sys.stdout.flush()

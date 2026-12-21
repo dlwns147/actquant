@@ -14,8 +14,7 @@ already. Why: every poll of a remote GPU through jump hosts opened a new multi-h
 the login node at load 18 (12-07). With reuse a check costs ~0.15 s and ~0.004 s CPU.
 
 It also adds one crontab line (marked "# rloop-wake"; `--no-cron` skips it, --uninstall removes it) that runs
-scripts/wake.py tick every 15 min: a project whose watch died with its client and whose session sat idle gets a PI
-turn (issue 261211-0448). Where crontab is missing (most containers) it says so and goes on.
+scripts/wake.py tick every 15 min: the hourly check of every registered project. Where crontab is missing (most containers) it says so and goes on.
 """
 import argparse
 import json
@@ -118,8 +117,8 @@ def no_push(path: Path, glob_cfg: Path = None) -> None:
 
 
 def guard(path: Path, undo=False) -> None:
-    """The PreToolUse launch guard (hooks/launch-guard.py) in the user settings: every session on the machine, PI or
-    `claude -p` executor, loads it. Idempotent; the session-start hook runs it, so it needs no step of its own."""
+    """The PreToolUse launch guard (hooks/launch-guard.py) in the user settings: every session on the machine, the researcher's or a
+    `claude -p` call, loads it. Idempotent; the session-start hook runs it, so it needs no step of its own."""
     try:
         s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
         pre = s.setdefault("hooks", {}).setdefault("PreToolUse", [])
@@ -217,7 +216,7 @@ def wake_loop() -> None:
 
 
 def register(root: str, cwd: str) -> None:
-    """The same line kit-hook.sh writes: wake.py wakes this root's session folder after a lost watch."""
+    """The same line kit-hook.sh writes: wake.py runs this root's hourly check."""
     d = Path(os.environ.get("KIT_WAKE_DIR", Path.home() / ".cache" / "rloop" / "wake"))
     d.mkdir(parents=True, exist_ok=True)
     f, line = d / "roots.txt", f"{root}\t{cwd}"

@@ -75,7 +75,7 @@ def _default_role() -> str:
     """The template repo itself answers issues; a plain `list` there hid every open one (12-18: role defaulted to project)."""
     r = ctx.root
     # a project always has CHARTER.md; a stray UPGRADING.md copy in one made subset the "template" and listed every project's issues
-    return "template" if r and (r / "UPGRADING.md").is_file() and (r / "templates" / "CLAUDE.md").is_file() \
+    return "template" if r and (r / "UPGRADING.md").is_file() and (r / "templates" / "LAB.md").is_file() \
         and not (r / "CHARTER.md").is_file() else "project"
 
 
@@ -229,8 +229,8 @@ def report(title: str, body: str) -> dict:
     return {"number": iid, "url": f"inbox:issues/{iid}.json"}
 
 
-INPUT_HEAD = ("Input for this project's next research review (PROCESS.md \"Research review\"): review.py gives it to one reviewer, who checks it in "
-              "the records; the PI does nothing with it here.\n\n")
+INPUT_HEAD = ("Input for this project's next research review (the 6-hour review, prompts/lab_review6.md): review.py gives it to one reviewer, who checks it in "
+              "the records; the researcher does nothing with it here.\n\n")
 
 
 def send(project: str, title: str, body: str) -> dict:

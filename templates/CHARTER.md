@@ -5,7 +5,7 @@
 
 ## 1. Goal
 <!-- Organized, not a list of messages: when the user adds or changes research direction (a goal, an area, a
-priority, a criterion), the PI folds it into the right subsection below at once, rewriting it so the whole section
+priority, a criterion), the researcher folds it into the right subsection below at once, rewriting it so the whole section
 reads as one current goal, and appends the user's words verbatim with the date to process/goal_sources.md
 (templates/goal_sources.md), citing its id here, e.g. "(G-7)". Scouts, gates and reviews read this section. -->
 ### 1.1 Main goal
@@ -13,13 +13,12 @@ reads as one current goal, and appends the user's words verbatim with the date t
 **Deliverable components.** For each: its user goal source (G-id), the artifact or answer required, its acceptance
 criterion and the evidence still missing. A component must be necessary to satisfy the user's goal; a candidate,
 comparison, setting, benchmark or intermediate claim is not a component unless the user explicitly requires that
-output. The PI records status and evidence in RESEARCH.md Now and revalidates components and assignments whenever the
+output. The researcher records status and evidence in RESEARCH.md Now and revalidates components and assignments whenever the
 goal changes.
 Each component also says how it is closed: `deliverable: experiment` (the default: a measured result) or
 `deliverable: math` (a derivation reviewed as a proof: assumptions, statement, proof; measurements for its constants
 and assumption checks, for the predictive assessment of every model it proposes (scored against a simple strong rival
-before the model is relied on or credited), and for the final acceptance test if this line names one; PROCESS.md
-"Step 1: Derivation").
+before the model is relied on or credited), and for the final acceptance test if this line names one).
 **Component structure** (when a goal has several parts that share a budget or interact): the parts and the decision
 unit of each; what is shared (budget, memory, time); the measure that fits each part and how it was validated for
 that part; how part costs convert to one objective (and its check); known interactions. Designs choose the shared
@@ -36,7 +35,7 @@ parts jointly and attribute one part's effect with the others matched (prereg `C
 - In scope:
 - Contributions: <!-- explanations / methods / both. Explanation-only scopes run dry when candidate and rival
   predictions keep coinciding; methods derived from established mechanisms are a common way out -->
-- Out of scope (never propose): heuristic, incremental or superficial ideas (PROCESS.md proposal rule);
+- Out of scope (never propose): heuristic, incremental or superficial ideas;
 
 ## 2b. Weak for this project
 <!-- Patterns that look like research here but are not (the value gate and the scouts read this). Add one whenever
@@ -57,12 +56,12 @@ runtime it must run on; rows that are smoke-only or proxies, marked. A change bu
 - Compute: <!-- e.g. SLURM partition, ssh server gs15 GPUs 6-7 -->
 - Idle lanes: fill  <!-- fill | report: report keeps idle GPU lanes as a Now line (no wake, no batch for them); for math-first projects -->
 - Cycle: 4 h  <!-- wall clock from submission to a readable result per run; a longer value needs a reason -->
-- Per-experiment cap: <!-- GPU-hours, the owner's number (e.g. 24); the PI never invents or tightens it -->
-- Model budget: <!-- e.g. executor <= $10 per call -->
+- Per-experiment cap: <!-- GPU-hours, the owner's number (e.g. 24); the researcher never invents or tightens it -->
+- Model budget: <!-- e.g. an agent or model call <= $10 -->
 
 ## 5. What counts as a result
 <!-- the endpoint and paired intervals against the measured baselines; for methods, the matched-cost unit; the
-Breakdown factors every result is read by (PROCESS.md analysis rule) -->
+Breakdown factors every result is read by -->
 
 ## Changes
 <!-- date · what changed -->

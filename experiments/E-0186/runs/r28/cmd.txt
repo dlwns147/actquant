@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/gs14w186.sh 2 cal3_nemotron_b6 'arms --model nemotron --hist /work/out/hist_mt_nemotron.jsonl --out /work/out/cal3_nemotron_b6.jsonl --bits 6 --idx 4 --rows R0,EX --prefix_bits 0'

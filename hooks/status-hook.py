@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The hourly status and the act lines of the hourly check in the open lab session (user 12-21). User-level hook, installed by
+"""The hourly status and the act lines of the hourly check in the project's session (user 12-21). User-level hook, installed by
 scripts/install_hook.py (no per-project step):
-  SessionStart: in a lab project (kit.json "mode": "lab") it asks Claude Code to watch <root>/process/status.txt (watchPaths);
+  SessionStart: in a project it asks Claude Code to watch <root>/process/status.txt (watchPaths);
   FileChanged:  when the hourly check rewrites it, its lines are shown to the user as a terminal notification (no model turn).
   --watch (async, asyncRewake; started at SessionStart and at every Stop, one per session): in the project's owning session
                 (owned(): one per project, 12-21) waits for an act line of process/check_news.txt (act()) not yet given, then exits 2 with it, which Claude Code puts before the model at
@@ -31,10 +31,16 @@ def root(cwd: str) -> str:
     return found.pop() if len(found) == 1 else ""
 
 
+def proj(cwd: str) -> str:
+    """The project root of a session (one with process/: never the template's own templates/ folder)."""
+    r = root(cwd)
+    return r if r and os.path.isdir(os.path.join(r, "process")) else ""
+
+
 def act(ln: str) -> bool:
     """What needs the researcher (12-21): a review to choose or answer, a check owed, a run or call that ended, idleness, a maintenance
-    failure lasting 6 h, full storage. A transient maintenance failure is the hourly check's own to retry (no line here)."""
-    return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "MAINT ", "storage over")) and not ln.startswith("REVIEW FAILED")
+    failure lasting 6 h, full storage, CLAUDE.md lines the kit changed. A transient maintenance failure is the hourly check's own to retry (no line here)."""
+    return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "MAINT ", "storage over", "KIT RULES")) and not ln.startswith("REVIEW FAILED")
 
 
 def news(r: str, seen: str) -> str:
@@ -64,14 +70,6 @@ def news(r: str, seen: str) -> str:
     except OSError:
         return ""
     return "From the hourly check (process/check_news.txt), act on it now, before going on:\n" + "\n".join(x[:1400] for x in give)
-
-
-def lab_root(cwd: str) -> str:
-    r = root(cwd)
-    try:
-        return r if r and json.load(open(os.path.join(r, "kit.json"))).get("mode") == "lab" else ""
-    except (OSError, ValueError):
-        return ""
 
 
 LEASE_H = float(os.environ.get("KIT_OWNER_LEASE_H", "3"))
@@ -116,7 +114,7 @@ def watch(e: dict) -> int:
     project's owning session gives news (owned())."""
     import fcntl
     import socket
-    r = lab_root(e.get("cwd") or os.getcwd())
+    r = proj(e.get("cwd") or os.getcwd())
     if not r:
         return 0
     sid = "".join(c for c in str(e.get("session_id") or os.getppid()) if c.isalnum() or c in "-_")
@@ -166,12 +164,8 @@ def main() -> int:
         return watch(e)
     ev = e.get("hook_event_name", "")
     if ev == "SessionStart":
-        r = root(e.get("cwd") or os.getcwd())
-        try:
-            lab = r and json.load(open(os.path.join(r, "kit.json"))).get("mode") == "lab"
-        except (OSError, ValueError):
-            lab = False
-        if lab:
+        r = proj(e.get("cwd") or os.getcwd())
+        if r:
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                                      "watchPaths": [os.path.join(os.path.abspath(r), "process", "status.txt")]}}))
     elif ev == "FileChanged":

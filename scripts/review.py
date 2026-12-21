@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""The project's own research review (PROCESS.md "Research review"; user 12-20): three blind reviewers (Codex astra medium, Claude Opus
-medium, Gemini Neon medium) answer prompts/review.md from the raw records when something happened, and the PI answers every finding in
-one decisions.jsonl row when `REVIEW <id>` wakes it. No decision is made here: the script starts the review when it is due and lists
-the findings unchanged, authors hidden. Lab mode (kit.json "mode": "lab", user 12-20): two seats, Codex astra medium and Claude Fable
-medium, on prompts/lab_review6.md (the research chain: gap, hypothesis, ideas, test, learning); the first one at LAB_FIRST, then every 6 h.
+"""The project's own research review (user 12-20; prompts/lab_review6.md): two blind reviewers, Codex astra medium and Claude Fable medium
+(Gemini Neon a third when kit.json turns it on and its weekly quota allows), read the project from its raw records every 6 hours (fixed
+windows from LAB_FIRST) and each recommends one direction (D ids), with blockers (B ids) only for an invalid running step. The merge
+puts each reviewer's whole analysis under its direction, authors hidden; the researcher answers with `lab.py choose`. No decision is made here.
 
   python3 scripts/review.py tick       (hourly.py runs it) merge a finished review; start one when due; prints what needs an act
   python3 scripts/review.py due        why a review is due now, or nothing
-  python3 scripts/review.py owed       reviews whose findings no decisions.jsonl row answers yet (the hourly script check wakes on them)
+  python3 scripts/review.py owed       reviews no `lab.py choose` row answers yet (the hourly script check says them)
   python3 scripts/review.py merge <id> findings.md from the reviewers' answers
 
-Due: the first tick after the kit brings it, then every 6 hours (REVIEW_GAP_H; user 12-20: no event starts one); none while
-process/review/pause exists. Gemini takes a seat only when kit.json turns it on ({"gemini": {"on": true}}, off by default: user 12-20,
-quota) and its weekly quota left is at least 20 % (REVIEW_GEMINI_FLOOR); else the review runs with two, says so and splits every item
-between them."""
+None while process/review/pause exists."""
 from __future__ import annotations
 
 import json
@@ -27,15 +23,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from candidates import block  # noqa: E402
+from block import block  # noqa: E402
 
 R = Path("process/review")
 STATE = R / "state.json"
-CAP = int(os.environ.get("REVIEW_CAP", "4"))
-QUIET_H, AGAIN_H = 6.0, 12.0
-GAP_H = float(os.environ.get("REVIEW_GAP_H", "6"))     # one review every 6 h, no event triggers (user 12-20: subset ran 4 in under 3 h)
+CAP = int(os.environ.get("REVIEW_CAP", "4"))           # reviews a day at most (tests: 0)
+GAP_H = float(os.environ.get("REVIEW_GAP_H", "6"))     # one review every 6 h, no event triggers (user 12-20)
 WHO = ("codex", "claude", "gemini")
-EXTRA = (["2"], ["3"], ["4", "5"])                     # items 1 and 6 for everyone; the rest rotate (one each)
 KST = timezone(timedelta(hours=9))
 FLOOR = int(os.environ.get("REVIEW_GEMINI_FLOOR", "20"))  # weekly % left under which Gemini leaves the reviews
 
@@ -56,21 +50,6 @@ def save(s: dict) -> None:
     STATE.write_text(json.dumps(s, indent=1) + "\n")
 
 
-def plans() -> dict:
-    return {f.parent.name: f.stat().st_mtime for f in Path("process/plans").glob("*/plan.md")}
-
-
-def trials() -> dict:
-    return {f.parent.name: f.stat().st_mtime for f in Path("process/ideas").glob("*/trial.md")}
-
-
-def last_result() -> float:
-    """When the course last changed: a reading, an agreed plan, a selection or a winner."""
-    fs = [*Path("process/readings").glob("*/reading.md"), *Path("process/plans").glob("*/plan.md"),
-          *Path("process/ideas").glob("*/select.md"), *Path("process/ideas").glob("*/winner.md")]
-    return max((f.stat().st_mtime for f in fs), default=0.0)
-
-
 def today(s: dict) -> int:
     return s.get("days", {}).get(datetime.fromtimestamp(now(), KST).strftime("%Y-%m-%d"), 0)
 
@@ -85,27 +64,11 @@ def last_start(s: dict) -> float:
 LAB_FIRST = 1797789600.0    # 2026-12-21 03:00 KST: the first project review in lab mode (user 12-20: the 21:00 one ran in the template)
 
 
-def is_lab() -> bool:
-    try:
-        import lab
-        return lab.mode() == "lab"
-    except Exception:  # noqa: BLE001
-        return False
-
-
 def due(s: dict) -> str:
-    if (R / "pause").exists() or today(s) >= CAP:
+    if (R / "pause").exists() or today(s) >= CAP or now() < LAB_FIRST:
         return ""
-    if is_lab():                                       # fixed 6-hour windows from LAB_FIRST, so hourly polling does not drift
-        if now() < LAB_FIRST:
-            return ""
-        slot = LAB_FIRST + int((now() - LAB_FIRST) // (GAP_H * 3600)) * GAP_H * 3600
-        return "" if last_start(s) >= slot else f"lab review window {datetime.fromtimestamp(slot, KST).strftime('%m-%d %H:%M')}"
-    if not s.get("count"):
-        return "first review: the kit just brought the project's own review (user 12-20)"
-    if now() - last_start(s) >= GAP_H * 3600:          # every 6 hours, nothing else starts one (user 12-20)
-        return f"{GAP_H:g} h since the last review"
-    return ""
+    slot = LAB_FIRST + int((now() - LAB_FIRST) // (GAP_H * 3600)) * GAP_H * 3600    # fixed windows: hourly polling does not drift
+    return "" if last_start(s) >= slot else f"lab review window {datetime.fromtimestamp(slot, KST).strftime('%m-%d %H:%M')}"
 
 
 def gemini_ok() -> str:
@@ -147,10 +110,9 @@ def start(why: str, s: dict) -> str:
     d = R / rid
     if d.exists():
         return ""
-    lab = is_lab()
-    gem = "lab mode: Codex astra and Claude Fable" if lab else gemini_ok()
+    gem = gemini_ok()
     seats = [m for m in WHO if m != "gemini" or not gem]
-    pr = "lab_review6.md" if lab else "review.md"
+    pr = "lab_review6.md"
     last = sorted(R.glob("*/findings.md"))
     for k, m in enumerate(seats):
         P = d / m
@@ -159,12 +121,9 @@ def start(why: str, s: dict) -> str:
                                      next(f for f in (Path("prompts") / pr, HERE.parent / "prompts" / pr) if f.is_file()).read_text())
         (P / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
         (P / "event.md").write_text(f"Why now: {why}.\nReviewers: {', '.join(seats)}" + (f" ({gem}: Gemini sits out)" if gem else "") + ".\n")
-        mine = [x for j in range(len(EXTRA)) if j % len(seats) == k for x in EXTRA[(n + j) % len(EXTRA)]]   # two seats: none left out
-        (P / "assigned.md").write_text("Your items: 1, 6 and " + " and ".join(mine) + ".\n")
         if last:
-            ch = rows_answering().get(last[-1].parent.name) if lab else None
-            (P / "last.md").write_text(last[-1].read_text() + (f"\n## The researcher's choice\n{json.dumps(ch)}\n" if ch else "")
-                                       + ((R / "open.md").read_text() if lab and (R / "open.md").is_file() else ""))
+            ch = rows_answering().get(last[-1].parent.name)
+            (P / "last.md").write_text(last[-1].read_text() + (f"\n## The researcher's choice\n{json.dumps(ch)}\n" if ch else ""))
     got = [i for i in inputs() if isinstance(i, dict) and i.get("id")]
     if got:                                             # one reviewer, in turn, checks them after its own reading (blindness of the others)
         m = seats[n % len(seats)]
@@ -174,10 +133,6 @@ def start(why: str, s: dict) -> str:
     s["started"] = now()
     day = datetime.fromtimestamp(now(), KST).strftime("%Y-%m-%d")
     s["days"] = {day: today(s) + 1}
-    s["plans"], s["trials"] = sorted(plans()), trials()
-    lr = last_result()
-    if not lab and now() - lr >= QUIET_H * 3600:
-        s["blockage"] = {"since": lr, "reviewed": now()}
     s["running"] = rid
     save(s)
     if os.environ.get("REVIEW_NO_RUN"):                 # tests: the packets only
@@ -244,34 +199,21 @@ def analysis(seat: Path, tag: str) -> list:
 def merge(rid: str) -> int:
     d = R / rid
     got = answers(d)
-    rows, ideas, who, dirs, blocks = [], [], {}, [], []
+    who, dirs, blocks = {}, [], []
     for m, b in got.items():
-        for x in (b.get("findings") or [])[:3]:
-            if isinstance(x, dict) and x.get("claim"):
-                rows.append((m, x))
-        if isinstance(b.get("idea"), dict) and b["idea"].get("text"):
-            ideas.append((m, b["idea"]))
-        if isinstance(b.get("direction"), dict) and b["direction"].get("next"):    # lab (user 12-21: a review gives direction)
+        if isinstance(b.get("direction"), dict) and b["direction"].get("next"):    # user 12-21: a review gives direction
             dirs.append((m, b["direction"]))
         blocks += [(m, x) for x in (b.get("blockers") or []) if isinstance(x, dict) and x.get("claim")]
     import random
-    random.Random(rid).shuffle(rows)
     random.Random(rid).shuffle(dirs)
     seats = sorted({m for m in WHO if (d / m).is_dir()})
     bad = [m for m in seats if m not in got or got[m].get("unreadable")]
     if bad:
         (d / "failed.txt").write_text(" ".join(bad) + "\n")
-    nxt = ("the next review (process/review/open.md, given to its reviewers)" if is_lab() else
-           "the next plan (process/review/open.md, read by both plan authors and the referee)")
     ask = (f'Choose on the wake that shows it: `python3 scripts/lab.py choose {rid} <D1 | D2 | both | "own: ..."> --why "..." '
            f'--test "<the next decisive test>"' + "".join(f' --blocker B{k}="<how it is resolved>"' for k in range(1, len(blocks) + 1)) +
            '` (one answer per review, the root decisions.jsonl). Read each whole analysis first; then tell the user '
-           "each reviewer's account of the progress and its root cause, each direction, and what you do."
-           
-           if dirs or blocks else
-           "Answer every finding in ONE decisions.jsonl row on the wake that shows it: "
-           f'{{"review": "process/review/{rid}", "taken": ["F1"], "not": {{"F2": "why, with the file"}}}}: every F id in taken or not. '
-           f"A finding not taken goes to {nxt}. An idea (I id) needs no answer.")
+           "each reviewer's account of the progress and its root cause, each direction, and what you do.")
     out = [f"# Research review {rid} ({len(got) - sum(1 for m in got if got[m].get('unreadable'))} of {len(seats)} reviewers answered; authors hidden until the decisions row)", "",
            next((x.read_text().strip() for x in (d / m / "event.md" for m in seats) if x.is_file()), ""), "", ask, ""]
     for k, (m, x) in enumerate(blocks, 1):
@@ -283,23 +225,15 @@ def merge(rid: str) -> int:
         out += [f"## D{k} (direction)", f"- next: {x.get('next')}", f"- why: {x.get('why', '')}", f"- evidence: {x.get('evidence', '')}",
                 f"- test: {x.get('test', '')}; cost: {x.get('cost', '')}", f"- decide: {x.get('decide', '')}", ""] + analysis(d / m, f"D{k}")
     for m in seats:                                     # a seat with no direction (blockers only, or an unparsed block) keeps its analysis
-        if m in got and dirs and m not in {s for s, _ in dirs}:
+        if (d / m / "answer.md").is_file() and m not in {s for s, _ in dirs}:
             out += analysis(d / m, "Another reviewer (no direction" + (": blockers " + ", ".join(b for b, s in who.items() if s == m and b[0] == "B")
                                                                       if any(s == m and b[0] == "B" for b, s in who.items()) else "") + ")")
-    for k, (m, x) in enumerate(rows, 1):
-        who[f"F{k}"] = m
-        out += [f"## F{k}{'  NOW: the running step may be invalid' if x.get('now') is True else ''}",
-                f"- claim: {x.get('claim')}", f"- evidence: {x.get('evidence', '')}", f"- consequence: {x.get('consequence', '')}",
-                f"- fix: {x.get('fix', '')}", ""]
-    for k, (m, i) in enumerate(ideas, 1):
-        who[f"I{k}"] = m
-        out += [f"## I{k} (idea)", f"- {i.get('text')}", f"- test: {i.get('test', '')}; cost: {i.get('cost', '')}", ""]
-    if not rows and not ideas and not dirs and not blocks:
-        out.append("No reviewer answered: the review failed (run.log)." if len(bad) == len(seats) else "No finding: nothing would change what is done.")
+    if not dirs and not blocks:
+        out.append("No reviewer answered: the review failed (run.log)." if len(bad) == len(seats) else "No direction given (the analyses above).")
     (d / "findings.md").write_text("\n".join(out) + "\n")
     (d / "authors.json").write_text(json.dumps(who) + "\n")
     close_inputs(d, got)
-    if rows or dirs or blocks:                          # said at once (hooks/status-hook.py gives it on)
+    if dirs or blocks:                                  # said at once (hooks/status-hook.py gives it on)
         import lab
         lab.news(owed_line(rid))
     return 0
@@ -341,41 +275,21 @@ def rows_answering() -> dict:
 
 def owed_line(rid: str) -> str:
     """The one text of a review's act line (the merge says it at once, the hourly check while it is owed: told once)."""
-    f = R / rid / "findings.md"
-    if f.is_file() and re.search(r"^## [DB]\d+\b", f.read_text(errors="replace"), re.M):
-        return f"REVIEW {rid}: choose a direction with `python3 scripts/lab.py choose {rid} ...` (process/review/{rid}/findings.md)"
-    return f"REVIEW {rid}: answer every finding in one decisions.jsonl row (process/review/{rid}/findings.md)"
+    return f"REVIEW {rid}: choose a direction with `python3 scripts/lab.py choose {rid} ...` (process/review/{rid}/findings.md)"
 
 
 def owed() -> list:
-    """Reviews with a finding (F id) that no decisions.jsonl row takes or declines; in lab, a direction (D ids) with no row that says
-    which was chosen, or a blocker (B id) the row does not resolve."""
+    """Reviews with directions (D ids) no row chooses among, or a blocker (B id) the row does not resolve. Reviews of the old PI process
+    (F ids only) are not owed any more (12-21: the PI process was deleted)."""
     ans, out = rows_answering(), []
     for f in sorted(R.glob("*/findings.md")):
         text = f.read_text(errors="replace")
-        fs = set(re.findall(r"^## ([FB]\d+)\b", text, re.M))
+        bs, ds = set(re.findall(r"^## (B\d+)\b", text, re.M)), re.search(r"^## D\d+\b", text, re.M)
         x = ans.get(f.parent.name) or {}
-        done = (set(x.get("taken") or []) | set((x.get("not") or {}).keys()) | set((x.get("blockers") or {}).keys())
-                if isinstance(x, dict) else set())
-        if fs - done or (re.search(r"^## D\d+\b", text, re.M) and not (isinstance(x, dict) and x.get("chosen"))):
+        x = x if isinstance(x, dict) else {}
+        if bs - set((x.get("blockers") or {}).keys()) or (ds and not x.get("chosen")):
             out.append(f.parent.name)
     return out
-
-
-def open_findings() -> None:
-    """process/review/open.md: findings the PI did not take, with its reason, for the next plan's authors and referee."""
-    out = ["# Review findings the PI did not take (for both plan authors and the referee; process/review/*/findings.md)", ""]
-    for rid, x in sorted(rows_answering().items()):
-        f = R / rid / "findings.md"
-        if not f.is_file() or not isinstance(x.get("not"), dict):
-            continue
-        text = f.read_text(errors="replace")
-        for fid, why in x["not"].items():
-            m = re.search(rf"^## {re.escape(fid)}\b.*?\n(.*?)(?=^## |\Z)", text, re.M | re.S)
-            if m:
-                out += [f"## {rid} {fid} (PI: {' '.join(str(why).split())})", m.group(1).strip(), ""]
-    if len(out) > 2:
-        (R / "open.md").write_text("\n".join(out) + "\n")
 
 
 def alive(pid: str) -> bool:
@@ -404,9 +318,8 @@ def tick() -> int:
         if (d / "failed.txt").is_file():
             print(f"REVIEW FAILED {rid}: no usable answer from {(d / 'failed.txt').read_text().strip()} (process/review/{rid}/run.log)"
                   + ("" if rid in (s.get("retried") or []) else "; that seat runs once more, answer the merged findings then"))
-        if "NOW: the running step" in text or re.search(r"^## B\d+ \(blocker", text, re.M):
+        if re.search(r"^## B\d+ \(blocker", text, re.M):
             print(f"REVIEW NOW {rid}: a reviewer finds the running step may be invalid: check it in the files at once (process/review/{rid}/findings.md)")
-    open_findings()
     if not s.get("running") and retry(s):
         return 0
     why = due(s)

@@ -130,7 +130,7 @@ def notes():
             return (pre + "\n\n" + "\n".join(v).strip()).strip()
     if not b:
         return text.strip()
-    return (pre + f"\n\n(no `## {name()}` section in process/site_notes.md: write it before briefing an executor)").strip()
+    return (pre + f"\n\n(no `## {name()}` section in process/site_notes.md: write it before a run there)").strip()
 
 
 def probe():
@@ -167,7 +167,7 @@ def main():
         except (OSError, subprocess.TimeoutExpired):
             gpus = ""
         print(f"NEW SITE {name()}: process/sites.md has no block for this machine. Before starting anything, follow "
-              f"PROCESS.md 'Moving to another site' (arriving): write the block. Found here: Project root {os.getcwd()}; "
+              f"README 'Moving to another site' (arriving): write the block. Found here: Project root {os.getcwd()}; "
               f"Claude binary {claude_found() or 'not found'}; Template clone {template_found() or 'not found'}; "
               f"sbatch {'yes' if shutil.which('sbatch') else 'no'}; GPUs {gpus or 'none visible'}.")
         return 0

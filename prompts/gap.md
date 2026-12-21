@@ -1,4 +1,4 @@
-# Gap, hypothesis, solution: what each is (the one definition: scouts, gates, proposals and the PI use it)
+# Gap, hypothesis, solution: what each is (the one definition: idea authors, reviews and the researcher use it)
 
 ## Gap: an unresolved question that matters
 One of:
