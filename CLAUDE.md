@@ -92,7 +92,8 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   wait to arm. What needs you comes by itself to the session opened last (the project's owner, process/owner.json; hooks/status-hook.py):
   `ENDED` (a run, check, review or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
-  6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
+  6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
+  delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
   failures; the user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.
 - Kit problem (a kit file that misbehaves, a helper or rule you are about to add because the kit lacks it, a kit step that slows the
   research) -> `python3 scripts/issue.py report "title" --body-file f.md` (what happened, the file, the evidence, the smallest fix), then
@@ -102,5 +103,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   allocation rules.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
 <!-- project:kit -->
-- Kit: a3f1590
+- Kit: 78d2165
 <!-- /project:kit -->

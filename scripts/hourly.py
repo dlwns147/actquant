@@ -355,7 +355,7 @@ def maintain(lines: list, gpu: str = "") -> int:
             m = re.match(r"ENDED (\d\d-\d\d \d\d:\d\d) ", ln)
             if m and ln not in act and time.mktime(time.strptime(f"{time.strftime('%Y')}-{m.group(1)}", "%Y-%m-%d %H:%M")) > cut:
                 act.append(ln)
-        order = ("REVIEW", "CHECK ", "KIT RULES", "ENDED", "IDLE", "MAINT")
+        order = ("REVIEW", "CHECK ", "KIT RULES", "KIT TO DO", "ENDED", "IDLE", "MAINT")
         act.sort(key=lambda x: next((i for i, k in enumerate(order) if x.startswith(k)), len(order)))
         tmp = Path(f"process/check_news.txt.tmp{os.getpid()}")   # whole or nothing: hooks/status-hook.py reads it at any tool call
         tmp.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))

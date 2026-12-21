@@ -72,3 +72,5 @@
   exits. An agent never owns an investigation, never starts a GPU run and never waits on one (sleep, Monitor, polling): a run's end
   reaches you (`ENDED`), not an agent, and an agent's waiting rereads its growing context at every poll. Between runs the investigation
   lives in the notebook and the run records; advance other work meanwhile.
+  6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
+  delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
