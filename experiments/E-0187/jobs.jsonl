@@ -16,3 +16,9 @@
 {"run_id": "E-0187-r5", "event": "started", "pid": 2584164}
 {"run_id": "E-0187-r3", "event": "where", "where": "local"}
 {"run_id": "E-0187-r3", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797866988, "from": "log", "start": 1797865277, "gpu_h": 0.4753}
+{"run_id": "E-0187-r6", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T00:57:22", "host": "gsai-login-2", "gpus": 1, "hours": 1.5, "log": "experiments/E-0187/runs/r6/log.txt", "cmd": "bash experiments/E-0187/code/gs14w187.sh 4 fd_00:D4F", "code_rev": "f83cce81898d194c", "git": "fac69ca63", "status": "running", "note": "stage 1 funded job fd_00 (16 histories x EX/R0F/D4F, plan D4F, klx vs hx_00/hx_01 EX log-probs), gs14 GPU 4", "eta": "2026-12-22T02:27"}
+{"run_id": "E-0187-r6", "event": "started", "pid": 2735983}
+{"run_id": "E-0187-r7", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T01:40:27", "host": "gsai-login-2", "gpus": 1, "hours": 1.5, "log": "experiments/E-0187/runs/r7/log.txt", "cmd": "bash experiments/E-0187/code/gs14w187.sh 1 fd_01:D4F", "code_rev": "f83cce81898d194c", "git": "1a9b7c761", "status": "running", "note": "stage 1 funded job fd_01 (16 histories x EX/R0F/D4F, plan D4F, klx vs hx_02/hx_03 EX log-probs), gs14 GPU 1", "eta": "2026-12-22T03:10"}
+{"run_id": "E-0187-r7", "event": "started", "pid": 2847614}
+{"run_id": "E-0187-r8", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T01:41:43", "host": "gsai-login-2", "gpus": 1, "hours": 1.5, "log": "experiments/E-0187/runs/r8/log.txt", "cmd": "bash experiments/E-0187/code/gs14w187.sh 2 fd_02:D4F", "code_rev": "f83cce81898d194c", "git": "1a9b7c761", "status": "running", "note": "stage 1 funded job fd_02 (16 histories x EX/R0F/D4F, plan D4F, klx vs hx_04/hx_05 EX log-probs), gs14 GPU 2", "eta": "2026-12-22T03:11"}
+{"run_id": "E-0187-r8", "event": "started", "pid": 2851524}

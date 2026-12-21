@@ -1,0 +1,275 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0188/reviews/v1
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2997d-d31b-7fa3-a317-1af9dcd5095d
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for any large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0188/reviews/v1
+ succeeded in 0ms:
+  24 2102 PROMPT.md
+PROMPT.md
+codex.log
+ideas.txt
+review.md
+step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md; wc -lc *.md ideas.txt' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0188/reviews/v1
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course,
+a conclusion). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0188 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold. For a conclusion: the strongest claim the records support.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+   24  2102 PROMPT.md
+    0     0 review.md
+  297 28168 step.md
+    1    28 ideas.txt
+  322 30298 total
+
+exec
+/bin/bash -lc "cat ideas.txt; grep -nE '"'^#|goal sentence|''^'"\\*\\*' step.md; cd ../../../..; wc -lc CHARTER.md process/goal_sources.md experiments/E-0188/{log.md,results.jsonl}" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0188/reviews/v1
+ exited 1 in 0ms:
+experiments/E-0188/ideas/i1
+1:# E-0188 plan v1 — which write-time-computable correction recovers the oracle future-read gain?
+7:## What I take and why
+17:## Stage 1 — forced-window replay (E-0185 harness, histories T 8 + S 8 held-out, calibration histories disjoint; energy gate as r46)
+34:## Stage 2 (only for a surviving write-time arm)
+41:## Ideas round i1 (blind authors' answers)
+43:### decision
+44:# E-0188: how to choose the write-time correction, judged by true read error rather than captured read energy
+46:## 1. Evidence
+48:**Ours**
+58:**Published**
+63:## 2. Gap
+65:**Source:** our own observation, which the published account (capture the read subspace, then project) does not explain. A basis that captures more future read energy than the oracle (V, 0.93 vs 0.80) removes almost none of the damage.
+67:**Why the evidence leaves it open:** every causal or static basis tried so far was ranked by a quantity with no cross term. So we do not know whether the failure lies in the estimate of Ω or in the criterion that turns an estimate into a correction.
+69:**Gain:**
+74:## 3. Hypothesis
+76:**Mine.** The current choice applies the top-8 projector of a point estimate Ω̂. That decision is wrong in two ways:
+86:**Rival.** Future transported reads in GDN are genuinely unpredictable from the past: the delta-rule erase depends on future keys (`facts.md:15`). Then Ω̄ is nearly isotropic in the part that matters, and any E-aware rule collapses to the SVD of E itself.
+88:**Cheapest test.** E-0186 forced-row harness: 1 GPU, about 4 min per history (`pilot3_qwen_b7.json:279-283`), with at least 8 T histories. All arms at rank 8 with equal stored factors. Readouts: true read-error reduction over the next 64 reads, with cross terms, and dKL/F. The arms form a 2×2 of estimate × criterion, plus single-factor cells and controls:
+101:**Ω̄** is the posterior-mean predictor: a nonnegative least-squares combination of the past-64 query covariance, the pooled Ω from calibration histories (cross-window, as `static_g_cross`), and tr/128·I. It is fitted once on calibration reads by regressing onto the realised trace-normalised Ω_t. It uses reads only, with no benchmark data and no hand-set constants.
+103:**The result that kills mine:** arm 4 ≤ arm 5, or arm 4 − arm 1 with a CI containing 0.
+105:## 4. Idea: the Bayes, read-error-weighted choice of the rank-8 correction
+107:**What the existing method gets wrong:**
+111:**Rule (per head, per write, every step):**
+119:**Cost.** Bytes are the same as any rank-8 stored correction: 2 KB per head. On all 768 heads that is 1.57 MB, which must be funded inside 6,997,856 B by the allocator, as E-0187 does. Compute is about 4–6 MFLOP per head per token. On all heads that is probably incompatible with 6,000 tok/s; measure tok/s first on the heads it is funded for.
+121:**Predicted scores:**
+126:**Retired if:** arm 4 < 0.5 × arm 6 in dKL, which is E-0185's own causal-adequacy line (`prereg.md:89`), or arm 4 ≤ arm 5.
+128:**Simplest control** that would give the same gain if the cause were wrong: arm 5 (E-SVD), plus arm 2, which changes the estimate alone.
+130:**Nearest published method:** QERA (link above) decides the same thing, a rank-k correction from SVD(R^{1/2}E). Difference: R is a static activation covariance for weights, whereas here it is a per-write posterior mean of the future transported-read covariance of a recurring state, re-solved every step.
+132:**Relation to `tried.md`:** the E-0185 static, EMA and prompt bases all kept the orthogonal top-8 criterion. What is new is the criterion (E-aware, Bayes under uncertainty in Ω), not the basis source.
+140:### design
+141:# E-0188 design angle: protect the value side of the state, not a predicted read subspace
+143:**Result in one line:** the gain is not yet measured, so this stops at one measurement (a value-side removal arm on the E-0185 histories) and one conditional idea that follows from it.
+145:## 1. Evidence
+147:**Published** (PDF bodies of 2611.38968 and 2610.39931 were not machine-readable; those two are cited from their abstract pages only):
+155:**Ours:**
+164:## 2. Gap
+166:**Closed quantity.** Every method in the question and every failed basis here (causal, static, r = Aq, prompt-query, EMA) chooses the same thing: which key-side directions of the write residual to protect, fixed before the reads that consume them. Deferral does not escape this. A committed base is always first read by a query later than any query known at commit; deferral only lowers the injection count (E-0187's subject).
+168:**Open question.** Is the damage of the read error E·r concentrated in a small, stable subspace of the value side (the output space of the head)? If so, protection needs no read prediction at all.
+170:**Why it is open.** All E-0185 arms project E on the right. No arm projected on the left. The one value-side quantity on record (G) was used only as a scalar head price.
+172:**Gain.** Upper bound is the headroom, +8.3 pp pooled (Zebra +13.3, MATH +4.5 n.s.). In the cheapest scorer, F = 0.0205 nats/step with CI half-width about 0.003 (n = 40) and E-0187's pass margin 0.004. The value-side share of F is unknown.
+174:## 3. Hypothesis
+176:**Mine.** Window KL ≈ ½ Σ_t (E r_t)ᵀ F_h (E r_t), where F_h is the head's output-space Fisher. F_h has a few dominant eigenvectors U_h that are stable over time. Removing U_h U_hᵀ E at every write, with rank m = 4 (about 4/128 = 3.1 % of residual energy, matched to X), recovers most of F.
+178:**Support.** V removes read-error energy without removing damage, so energy along reads is not the damaging quantity. The only price with a value-side factor is the only one with the right exchange order. G's direction is reproducible.
+180:**Rival (the record's reading).** Damage is fixed by the read subspace and is isotropic in value space. Left rank-4 removal then gives its energy share, about 3 % of F, indistinguishable from arm R (−0.0013).
+182:**Cheapest test.** Same E-0185 harness, histories (T 40, S 15) and energy gate. Four new arms, removal at every write:
+190:**Kills mine:** L_or − L_rand below 0.5·F in either stratum. **Kills deployability:** L_c and L_w both below 0.7·L_or.
+192:## 4. Idea (only if L_c or L_w passes): exact value-side side-state
+194:**Wrong decision today.** HX1017 gives all 128 value rows of a head one width, and read-subspace remedies must guess r.
+196:**Rule.** For head h with fixed orthonormal U ∈ R^{128×m}, store M_t = Uᵀ S_t (m×128) beside the coarse codes. Because every transition in Eq. 10 acts on the right, M obeys a closed recurrence:
+202:**Read.** o = S̃ r + U (M r − Uᵀ S̃ r). U is static, so nothing is predicted.
+204:**Assumption to check in the engine.** α and β are scalars per head. If the deployed erase is computed from the decoded state, M uses the same α, β, k.
+206:**Concrete case.** A 2-bit head in layers 10-14 (group G2, where X − R is largest at 0.0091; `finding_exp1.md:35`):
+211:**Cost.**
+216:**Predicted score.**
+220:**Retired by:** the equal-byte funded arm minus HX below 0.004 nats/step in either stratum.
+222:**Control if my cause is wrong:** the same sidecar with a random U at the same bytes and funding. If it matches, the gain is extra bits, not direction.
+224:**Nearest published.** KVTC decides a transform basis by the variance of a write-once cache and quantizes all coefficients. Here the basis is chosen by downstream sensitivity on a recurrent state, and the protected coefficients follow their own exact recurrence instead of being re-quantized.
+226:**Relation to `tried.md`.** G-0172 (fixed key basis + ring) projected on the key side and replaced the state; this projects on the value side and adds to it. GGA Eq. 8 and the failed Fisher price use the gradient as a scalar per head; here it only picks directions inside a head, and L_w needs no gradient.
+237:### outside
+238:## Evidence
+240:**Closed quantity:** the write-time choice of which key-space directions to protect against future reads. Changing the predictor, ranking or construction of that basis remains inside the existing decision.
+248:## Gap
+250:**How much of the damaging accumulated read error is predictable from the corrupted historical read itself, once the current query and erase operation are known?**
+260:## Hypothesis
+262:**Cause.** Repeated dithered storage makes the historical read a noisy measurement of its clean counterpart. Some accumulated corruption should therefore point along the observed historical read, even when individual storage errors have zero mean.
+285:**Strongest rival.** The consequential corruption changes the direction of the historical value vector. Its component parallel to the observation is negligible or behaviorally harmless. The oracle succeeds by restoring information unavailable from the observed vector. Prior replay error already failed to predict deployed accuracy for stochastic rounding (`tried.md:40`).
+287:## Cheapest discriminating measurement
+293:**Kill result.** If even the parallel-component oracle recovers less than half the full gain with its upper confidence bound below half, discard scalar read estimation as an explanation for most of the oracle gain. If the parallel oracle succeeds but frozen coefficients fail, discard the stationary per-head explanation. If pooling matches per-head estimation, discard head specificity.
+297:**Stop at measurement.** No cited record contains the required signed read-error moments or a concrete head where the estimated correction differs beneficially from the incumbent. Consequently, a deployable remedy and its predicted accuracy are premature (`gap.md:14–18,31–34`).
+  187 19709 CHARTER.md
+  151 43222 process/goal_sources.md
+   10  1355 experiments/E-0188/log.md
+wc: experiments/E-0188/results.jsonl: No such file or directory
+  348 64286 total
+
+exec
+/bin/bash -lc "grep -nE '"'^.{1,}'"' step.md | grep -E '"'^([1-9]|[12][0-9]|3[0-9]|40):'"'; cd ../../../..; cat experiments/E-0188/log.md; grep -inE '6000|6,000|6997856|6,997|"'^# '"' CHARTER.md process/goal_sources.md |cut -c1-300; ls experiments/E-0185" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0188/reviews/v1
+ succeeded in 0ms:
+1:# E-0188 plan v1 — which write-time-computable correction recovers the oracle future-read gain?
+3:Question: E-0185 showed that the residual component in the future-read subspace carries 87-97 % of forced-window KL damage (oracle X), and E-0186 that this holds in Qwen GDN (X/F 0.85-0.88) and Mamba-2 (0.86). Write-time bases built from past or static reads fail (dKL/F 0.54 GDN; ~0 in E-0185 T). Can a write-time-computable correction recover most of the oracle gain, and at what bytes?
+5:Inputs: ideas round i1 (ideas/i1/{decision,design,outside}/answer.md); literature scout process/consults/1222-0110-readsubspace-lit/answer.md (finding not published; nearest 2609.30950 diagonal observability Gramian for bit allocation; STEPQuant coordinatewise readout energy; public Mamba-2 note where projecting error along the CURRENT readout hurt ppl).
+7:## What I take and why
+9:Three mechanisms, each with its own cause and kill test. They are independent and all run in the same E-0185 forced-window harness, so stage 1 runs them at once (lab rule: independent conditions together).
+11:H1 (decision angle, criterion not basis): the causal basis failed because the projector criterion has no cross term: V captures 0.93 read energy but true read-error reduction 0.135 (E-0186 pilot3_qwen_b7.json). The Bayes rank-8 correction under the full objective tr((E-D)^T Omega (E-D)) is QERA's D* = Omega_bar^{-1/2} SVD_8(Omega_bar^{1/2} E_t) (QERA 2410.06040, Thm 1), with Omega_bar a predicted future-read covariance (NNLS mix of past-64 query covariance, pooled calibration Omega, isotropic), fitted on calibration reads only.
+12:H2 (design angle, value side): every GDN transition acts on the key side, so M_t = U^T S_t obeys an exact closed recurrence M_t = a M_{t-1}(I - b k k^T) + b (U^T v) k^T. If damage concentrates in a small stable value-side (output-sensitive) subspace U, an exact sidecar M (m = 4, 512 B per head at 8 bit) protects it with no read prediction at all.
+13:H3 (outside angle, estimation): the corrupted historical read z_t = O^T A q is a noisy measurement of the clean read; a per-head LMMSE shrinkage c_hat = gamma_h z_t (projection theorem; subtractive-dither estimation, Rapp-Dawson-Goyal 1811.06856) may recover the correction without any basis.
+15:Set aside: deferred commit (E-0187 covers it); rolling Gramian bit allocation (2609.30950 diagonal = prior, and E-0185 price tests failed); stochastic rounding (E-0186 swamping test failed); lookahead pseudo-queries (FBQ 2611.33679) until H1 shows whether a better Omega estimate matters (arm 2 vs 4 below).
+17:## Stage 1 — forced-window replay (E-0185 harness, histories T 8 + S 8 held-out, calibration histories disjoint; energy gate as r46)
+19:Arms (removal or correction applied every write; KL to EX; paired history bootstrap):
+20:- Controls: HX (none), F (full residual removal), X (oracle top-8 orth), R (random equal energy).
+21:- H1: V-orth (incumbent causal), top8(Omega_bar)-orth (estimate only), Cp-QERA (criterion only), Omega_bar-QERA (both), E-SVD (no Omega; rival), X-QERA (oracle bound). All rank 8, equal stored factors.
+22:- H2: L_or (U from same-window value-side second moments of G = dKL/do), L_c (U from 16 calibration histories), L_w (U from top right-singular vectors of the head's o_proj block, gradient-free), L_rand. Rank m = 4 at matched residual energy share; implemented as exact sidecar recurrence (not post-hoc projection) and verified equal to projection in a smoke.
+23:- H3: gamma_h frozen (fit on calibration), parallel-component oracle, perpendicular complement, pooled single gamma.
+24:Readouts: dKL/F per stratum; true read-error reduction with cross terms; energy removed.
+26:Frozen kill rules:
+27:- H1 dead if Omega_bar-QERA <= E-SVD, or Omega_bar-QERA - V-orth CI contains 0, or Omega_bar-QERA < 0.5 X in either stratum.
+28:- H2 dead if L_or - L_rand < 0.5 F in either stratum; not deployable if L_c and L_w both < 0.7 L_or.
+29:- H3 dead if the parallel-component oracle < 0.5 F (upper CI below); not stationary if frozen gamma fails where parallel oracle passes.
+30:Must also explain the public Mamba-2 result (projection along current readout hurt): include a 'current-read projection' arm (B = current q only) to see if it hurts here too.
+32:Cost: ~16 histories x arms; ~0.3 GPU-h per job on L40S; about 6-8 GPU-h. gs14 first, Slurm RTXPro6000 if needed.
+34:## Stage 2 (only for a surviving write-time arm)
+36:Equal-byte funded plan at 6,997,856 B (bytes from HX1017's allocator as E-0187 D4F), forced window then free generation on fresh MATH + Zebra vs HX1017+quad, with GGA+PW, STEP, PACE controls. Latency: Triton screen, then packed peak bytes, ops and comparative tok/s for any claim.
+38:Budget: 24 GPU-h.
+# E-0188 (lab investigation)
+- Question: Can a write-time-computable codec or correction (from published methods: lookahead/observability-weighted quantization, error feedback restricted to a predicted read subspace, deferred commit, read-time correction) recover most of the oracle future-read gain (E-0185 X/F 0.87-0.97) on Qwen3.5-4B GDN state at equal measured memory, closing the gap between causal bases (0.54-0.86) and the oracle?
+- Goal line: G-80: our per-head state cost model / codec beats published state methods (GGA+PW, STEP, PACE) at equal measured memory on long output (MATH, ZebraLogic, cap 16,384)
+- Budget: 24 GPU-h
+- Opened: 2026-12-22 01:36
+
+## Notebook
+- 2026-12-22 01:36 ideas i1 started, blind, input only: decision=Claude Opus, design=Claude Fable, outside=Codex astra -> experiments/E-0188/ideas/i1/<angle>/answer.md; note what you take, set aside and why
+- 2026-12-22 01:44 plan v1 from ideas i1: take all three (H1 QERA-criterion Bayes correction, H2 exact value-side sidecar, H3 LMMSE read shrinkage) as independent stage-1 arms in the E-0185 harness; set aside deferral (E-0187), diagonal Gramian allocation (2609.30950 prior; price tests failed), stochastic rounding (E-0186 swamping failed), lookahead queries (until H1 arm 2 vs 4 says estimation matters)
+- 2026-12-22 01:44 review v1 started on plan.md (Codex astra low)
+CHARTER.md:1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+CHARTER.md:27:  >= 6,000 generated tok/s per RTX PRO 6000 for every joint arm (the number is a PI reading of D-087 "vllm급 처리량", asked 12-20) — missing: state arms at 3.5-3.8K (engine98u) — in progress.
+CHARTER.md:118:  - Probes: L40S, QOS normal. The actquant docker image does NOT run on RTXPro6000.
+process/goal_sources.md:1:# Goal sources: the user's research directions, verbatim
+process/goal_sources.md:130:- G-93 · 12-19 15:1x · "왜 아무것도 제안을 안함" -> the PI had asked whether 6,000 tok/s is a condition without saying what it recommends. Reply: the PI's proposal next to Codex's. Not a yes to dropping the condition. [for: G-80; question]
+process/goal_sources.md:134:- G-97 · 12-19 23:3x · "같은 비트에서 오차가 덜 쌓이도록 저장 방식 자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨" -> yes to changing the codec at equal bits, on the condition that it is hardware-friendly. The user gave no number for that condition; the existing D-151 bar (packed engine >= 6k tok/s per RTX
+process/goal_sources.md:137:- G-100 · 12-20 07:0x · "디더 가 왜 느려지는 거임? 커널 패킹 엔진 최적화 해봐 gs15 gpu 1개 써서" -> why the dither is slower (answered from E-0170 p1: about 60 extra integer operations per state element per token, the hash runs twice; state kernel +41 %), and optimize the state kernel / packed e
+checks
+code
+codeq
+ideas
+jobs.jsonl
+log.md
+out
+plan.md
+plan_v2.md
+results
+results.jsonl
+reviews
+runs
+
+exec
+/bin/bash -lc "cd ../../../..; grep -E '"'^- G-80 |''^- G-97 '"' process/goal_sources.md; grep -E 'G-80|equal measured' CHARTER.md; cd experiments; find E-018{5,6} -name 'finding_exp1.md' -o -name pilot3_qwen_b7.json; grep -iE 'X/F|V/F|r46|static_g_cross' E-0185/log.md | tail -6 |cut -c1-600; grep -iE 'V/F|X/F|cross term' E-0186/log.md|tail -4|cut -c1-550; grep -E 'parallel|oracle|γ|gamma' E-0188/reviews/v1/step.md|tail -7" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0188/reviews/v1
+ succeeded in 0ms:
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+- G-97 · 12-19 23:3x · "같은 비트에서 오차가 덜 쌓이도록 저장 방식 자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨" -> yes to changing the codec at equal bits, on the condition that it is hardware-friendly. The user gave no number for that condition; the existing D-151 bar (packed engine >= 6k tok/s per RTX PRO 6000) stays as the deployment condition. Adds to G-80, suspends nothing. Now answered by: remedy B1 of 1219-1822-G_80-S1-2 (E-0169 p1). [for: G-80; direction]
+(G-31, 2026-12-11) Weights are fixed first at the best available quantizer (our AWQ W4, awqclipstd on Qwen3.5; the AWQ table on dense), as a deployment does; given those weights, find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length: (a) dynamic KV allocation / quantization (per layer, per head, per token or over generation time) and (b) joint KV + recurrent-state optimization on hybrid linear-attention + full-attention models. Success = better long-generation benchmark results than the strongest published KV / state methods at equal measured runtime memory (§7). W / KV joint allocation is no longer the target (earlier verdicts E-0085..E-0094 stay as record).
+  equal measured runtime memory over the best static KV x state cell and the strongest published KV / state methods (KIVI g128, GGA+PW,
+  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budget, stated as measured peak MB. Measure per part: KV - none validated yet (no matched KV-score test; E-0128 p33 step 4); state - gradient (Eq. 8) costs beat chunked JSD costs in accuracy at equal bytes while chunked JSD ranks the plans the other way (p27, p29), cause open (p33, p34, 2x2 score x corpus). Conversion to one objective: open - raw costs differ in scale (KV summed over T vs state per snapshot; p28 collapse); any conversion is checked by accuracy at equal measured memory. Interactions: the split acts mainly through state bytes (cliff ~7 MB); KV layout at fixed state is neutral (p22). Designs choose KV and state jointly and attribute one part with the other matched (prereg `Contrast:`).
+E-0185/results/finding_exp1.md
+E-0186/results/pilot3_qwen_b7.json
+- 2026-12-21 22:17 check c1 answered: Taken all. (1) Fold arms are not energy-matched (FBX removes 23 % more than FBR; targets derived per arm after re-encoding): the in-codec directional claim is withdrawn to 'FBX beats FBV at similar energy (+0.0155 T, +0.0193 S)'; a matched-energy fold replay (FBX/FBV/FBR/FBXw/FBZ sharing one per-head attainable budget, 8 T + 8 S histories, 256 writes, 5 % gate, require FBX-FBR and FBX-FBXw CI > 0 in both strata) is queued. (2) The '8x the codec gap' line is withdrawn: interpolation returned the endpoint (effects below the g0qd range). (3) Timing: only firs
+- 2026-12-21 22:20 run E-0185-r46 started (8 GPU x 0.4 h, code 3452ab12b025fc6c): matched-energy fold replay (check c1): 8 T + 8 S histories, FBZ/FBX/FBV/FBR/FBXw share=True + EX + R0, 2 histories per job, gs14 GPUs 0-7
+- 2026-12-21 22:31 result: r46 done (gs14 L40S x8, rc 0 all, ~575 s each). MATCHED-ENERGY FOLD REPLAY (check c1, frozen rule): PASS. Energy gate holds: removed energy vs FBR T: FBX +0.63 %, FBXw -0.27 %, FBV -0.10 %; S: +0.65 %, -0.17 %, -0.22 % (all within 5 %). Paired dKL, bootstrap 95 % CI, n=8 histories per stratum: T FBX-FBR +0.0194 [+0.0137, +0.0264], FBX-FBXw +0.0138 [+0.0105, +0.0173]; S FBX-FBR +0.0141 [+0.0121, +0.0162], FBX-FBXw +0.0117 [+0.0093, +0.0144]. So at equal removed energy the read-weighted direction (X) beats random (R) and unread (Xw) folds in both strata: the c1 energy 
+- 2026-12-21 22:51 result: r44 cancelled by me (scancel 1864424, own job), no output file: CPU stab185 ran at ~2.3 min per history (9 of 55 scored after 37 min, ~100 min left). Partial per-history capture (T c001-c005, CPU): oracle 0.95, causal 0.81-0.82, static_q_cross 0.79-0.81, static_g_cross 0.80-0.82, static_q_loo 0.81-0.82, static_g_loo 0.83, ema 0.82-0.83 (descriptive only; kept as a CPU parity reference for the GPU rerun).
+- 2026-12-21 23:22 result: r51 done (L40S, GPU path top_eig_sub; parity vs CPU eigh: 80 values / 10 histories, max abs diff 0 at 3 decimals). STABLE-SUBSPACE DIAGNOSTIC (frozen 22:12), capture of Omega (isotropic read energy, rank 8 of 128), history bootstrap 95 % CI. T (n=40, cross cal = S): oracle X 0.951 [0.950, 0.952]; causal V 0.817 (0.859 of oracle); static_q_cross 0.788 (0.828), static_g_cross 0.798 (0.839); static_q_loo 0.815 (0.857), static_g_loo 0.828 (0.870); EMA cum 0.827, EMA 0.99 0.829 (0.872). Minus causal: static cross -0.029 [-0.032, -0.026] (q) / -0.019 (g); LOO -0.002 [-0.00
+- 2026-12-22 00:58 STOPPED after the 4+4 pilot (prereg v3): qwen GDN 7 b SUPPORTED (X/F 0.88, X-R CI > 0), nemotron Mamba-2 10 b SUPPORTED (X/F 0.86, X-R CI > 0), both in band. The future-read-subspace mechanism is not GDN-specific in this harness (pilot n=4 per model; simplified codec: RTN per row, no dither/PW, exact pre-window history). Expansion (24 histories, other widths) is the coordinator's call. Caveats: n=4, nemotron level dominated by history 0; nemotron needs 3 more bits than qwen for equal damage (separate from the ratio result); p
+- 2026-12-22 01:35 FROZEN before output (user request via coordinator 12-22): qwen pilot at 8 bit as a USER-REQUESTED WIDTH ROBUSTNESS ARM, flagged 'band edge' (calibration KL 0.0103 = 0.49x of 0.021). Same prereg v3 protocol (histories 0-3, all arms, exact pre-window history, frozen ana186 + seg186). It does NOT replace the qwen 7 b verdict (primary). Reported side by side with 7 b: X/F, X-R, X-Xw, V/F, per-segment X/F. Cap 6 GPU-h total (used ~3.7).
+- 2026-12-22 01:41 result r46: Qwen 8 bit BAND EDGE robustness arm (user request; calibration 0.49x target; not a replacement of the 7 b verdict; prereg v3 protocol, histories 0-3, frozen ana186): SUPPORTED by the frozen rule, gates pass. Pilot KL(EX||R0) 0.0073. Side by side 7 b vs 8 b: X/F 0.883 [0.851, 0.918] vs 0.848 [0.819, 0.876]; X-R +0.0246 [0.0158, 0.0332] vs +0.0060 [0.0049, 0.0072]; X-Xw +0.0268 [0.0195, 0.0331] vs +0.0061 [0.0048, 0.0069]; V/F 0.54 [0.39, 0.62] vs 0.62 [0.60, 0.63]; (X-R)/F 0.80 vs 0.85; per-segment X/F steps 1-64 /
+- 2026-12-22 01:41 STOPPED after the qwen 8 b band-edge arm: ratio readouts (X/F, (X-R)/F, per-segment X/F) are width-robust between 7 and 8 bit; the 7 b verdict stays primary. GPU-h used ~4.0 of the 6 cap.
+\widehat c_t=\gamma_h z_t,\qquad
+\gamma_h=\frac{\mathbb E[z_t^\top c_t]}
+Expanding the squared estimation error gives the formula and a reduction of \((\mathbb E[z^\top c])^2/\mathbb E\|z\|^2\). If \(z=s+n,\ c=-n\), and clean signal and noise are orthogonal in expectation, then \(\gamma_h<0\) whenever noise has positive energy. This prediction requires no future-read basis.
+**Strongest rival.** The consequential corruption changes the direction of the historical value vector. Its component parallel to the observation is negligible or behaviorally harmless. The oracle succeeds by restoring information unavailable from the observed vector. Prior replay error already failed to predict deployed accuracy for stochastic rounding (`tried.md:40`).
+1. Reuse the E-0185 calibration split and forced-window definitions (`experiments/E-0185/results/prereg.md:18–20,76–80`). Record \(z_t,c_t\) for every quantized head using the existing full-removal shadow. Fit one \(\gamma_h\) per head by the ratio of summed inner products above. Freeze before testing.
+2. On disjoint T and S histories, compare unchanged HX1017, full correction, the frozen estimate, and an offline oracle retaining only the component of \(c_t\) parallel to \(z_t\), defined as zero when \(z_t=0\). Include the complementary perpendicular component and a single pooled coefficient as controls. Apply corrections every step before output normalization, leaving state writes unchanged.
+**Kill result.** If even the parallel-component oracle recovers less than half the full gain with its upper confidence bound below half, discard scalar read estimation as an explanation for most of the oracle gain. If the parallel oracle succeeds but frozen coefficients fail, discard the stationary per-head explanation. If pooling matches per-head estimation, discard head specificity.
+
+exec
+/bin/bash -lc "cd ../../..; grep -inE 'capture|true|0\\.93|0\\.135|0\\.80' E-0186/results/pilot3_qwen_b7.json|head -24; grep -iE 'V |F |energy' E-0185/results/finding_exp1.md |head -10; grep -inE 'V |causal|energy' E-0185/results/prereg.md|head -10; grep -iE 'current|diagonal' ../process/consults/1222-0110-readsubspace-lit/answer.md|head -3|cut -c1-400; ls E-0186/code" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0188/reviews/v1
+ succeeded in 0ms:
+95:   "m": 0.8025748687773799,
+153:    "read_error_reduction": 0.13506892575876484,
+159:    "read_share_of_removed": 0.8010745660070485,
+160:    "read_error_reduction": 0.8010745593446293,
+179:   "PAR": true,
+180:   "FLOOR": true,
+181:   "ENERGY": true,
+182:   "DEN": true
+Every removal arm removes the same energy per write and head: 3.2 % of ||E||^2, rank 8 of 128. Energy matching passed (within 5 %).
+| F (all of E) | 0.0205 [0.0176, 0.0239] | R0 level 0.0211 |
+| X (oracle top-8 of future-read Omega) | 0.0178 [0.0150, 0.0210] | 87 % of F |
+| O (random, complement of V) | -0.0007 [-0.0018, 0.0005] | |
+| V (causal: top-8 of the last 64 queries) | -0.0012 [-0.0042, 0.0021] | |
+  - (X - R) / F = 0.93 [0.83, 1.01].
+  - FBX: +0.0154 [0.0129, 0.0184] = 78 % of FBF (0.0197).
+- Timing: one write is not enough. X_W - X_1 = +0.0183. Removal must happen at every write of the window.
+- **Prediction failed: the causal basis V does not carry the effect.**
+  - V - R = +0.0001; V_W - V_1 = -0.0009. causal_adequate = false.
+2:v2.1 = v2 (sha d908876f) amended by review v2 (equivalence rejection, common attainable energy gate, oracle-capture manipulation check,
+8:(causal) estimate find that part; and why does exact state on all layers stop LESS often than exact state on J = {11,12,14} (E-0184)?
+29:  layers (re-packed fp8; the applied change dv after packing); DCH puts p_7 dv^T into D with the codec untouched; BASE nothing.
+36:GDN layers / 768 heads. Runtime facts as in v1 (a_t, beta ||k||^2, expansion fraction, kappa, q-vs-r, capV_r / capR_r, V-energy fraction,
+40:(arXiv 2609.38169: E[g_k^2]; here E[r_k^2] pooled over the run); causal = (h_eff / 64) sum over the last 64 reads ||E_t^T r||^2, h_eff = sum_i abar^(2i);
+41:ev8 = ||U_8 U_8^T E_t||^2 (U_8 = top-8 subspace of the last 64 queries; the Exp 1 V arm's direction).
+44:FROZEN: CAUSAL_CAPTURES iff (A, oracle) rho(causal) - rho(e2) > 0 with CI excluding 0; CAUSAL_REPRODUCES_ORACLE iff (A, oracle) rho(causal) CI
+45:lower bound >= 0.5. Also reported: rho(causal) - rho(omega), rho(ev8) - rho(e2), rho(omega) - rho(e2), the Fisher target, ordering (B), by width.
+46:Use in Exp 1: if CAUSAL_CAPTURES fails, the free causal arms (V_end, O_end, V_256) are still run but any V null is read as "causal predictor
+48:Predictions (mine): A_t never expands; CAUSAL_CAPTURES yes (causal - e2 rho > 0.2); CAUSAL_REPRODUCES_ORACLE no (rho(causal) ~ 0.4-0.7:
+1. 2609.30950 Low-Bit Recurrent States in Hybrid LMs: per-channel weight = DIAGONAL of expected observability Gramian over future transported queries; deployed proxy drops query term; bit allocation only; Qwen3.5 + Nemotron-3-Nano-4B. Ours: off-diagonal low-rank structure, direction controls, oracle vs causal gap.
+4. github thymeed/ssm-state-quantization (Mamba-2 130M/370M): projecting RTN error out along CURRENT C_t HURTS ppl (+13.4) -- must reconcile (off-grid?).
+ana186.py
+gs14w186.sh
+h186.py
+loadcheck186.py
+mkprompts186.py
+put186.sh
+run186.py
+seg186.py
+sjob186.sh
+slurm186.sbatch
+stag186.py
+test186.py
+
