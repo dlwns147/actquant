@@ -275,6 +275,7 @@ class Hook:
                 import numpy as np
                 z = np.load(c['fut']); s.fut[c['fut']] = dict(n0=int(z['n0']), q=torch.tensor(z['q']).to(s.dev), k=torch.tensor(z['k']).to(s.dev),
                                                               a=torch.tensor(z['a']).to(s.dev), b=torch.tensor(z['b']).to(s.dev))   # [T, NL, Hk|H, (K)]
+        s.need_half = any(c.get('kind') in ('XA', 'XB') for c in s.arms.values())
         s.active = bool(s.L) or bool(s.P) or bool(s.record)
 
     def load_sens(s, path_by_slot, n0):
@@ -361,6 +362,14 @@ class Hook:
             with _T('b_V_svd'): Vq = subspace(torch.stack(QV).permute(0, 2, 1, 3), s.rank).repeat_interleave(s.REP, 1)          # [nh, H, K, r]
         with _T('b_OR_qr'): O_, R_ = rand_basis(nh, s.H, K - s.rank, g, s.dev, exclude=Vq), rand_basis(nh, s.H, K, g, s.dev)
         Bh = dict(Gm=Gm, X=Xb, Xw=Xwb, V=Vq, O=O_, R=R_)
+        if getattr(s, 'need_half', False):     # oracle circularity test (consult 1221-2330): XA / XB = top-r of Omega from the future reads at
+            # absolute positions p = n + 1 + s with half(p) = (p // 2) % 2 == 0 (A) / == 1 (B) only; one global mask for every write and history
+            with _T('b_half_eig'):
+                p_ = n + 1 + torch.arange(HOR, device=s.dev); mA = ((p_ // 2) % 2 == 0).double()
+                Gf = Gm.reshape(nh * s.H, HOR, K).double()
+                for nm, mk in (('XA', mA), ('XB', 1.0 - mA)):
+                    Gh = Gf * mk[None, :, None]
+                    Bh[nm] = top_eig_sub(Gh.transpose(-1, -2) @ Gh, s.rank, gen=g).reshape(nh, s.H, K, s.rank)
         s._hbc = dict(key=key, B=Bh)
         return Bh, hi
 
@@ -418,7 +427,9 @@ class Hook:
             sel = torch.tensor(shx, device=s.dev); Es = E[sel]; sls = [slots[win[x]] for x in shx]
             with _T('bases'): Bh, hi = s._hist_bases([s.arms[r]['fut'] for r in sls], j, s.n[sls[0]], g)
             t_ = (Es * Es).sum((-2, -1)) * (s.rank / K)
-            for kd in ('X', 'Xw', 'V', 'O', 'R'):
+            shk = sorted({s.arms[r]['kind'] for r in sls} - {'F', 'Z', 'G'})
+            kds = tuple(shk) if any(x_ in ('XA', 'XB') for x_ in shk) else ('X', 'Xw', 'V', 'O', 'R')    # circularity test: budget over its own arms
+            for kd in kds:
                 cB = Bh[kd][hi].transpose(-1, -2) @ Es; t_ = torch.minimum(t_, (cB * cB).sum((-2, -1)))
             grp = {}
             for z, r in enumerate(sls): grp.setdefault(s.arms[r]['fut'], []).append(z)
@@ -433,7 +444,8 @@ class Hook:
             if hasfut:      # forced rows: every basis is computed ONCE per history (shared future record) and step, then gathered per row
                 with _T('bases'): Bh, hi = s._hist_bases([s.arms[r]['fut'] for r in sl_], j, s.n[sl_[0]], g)
                 Gm = Bh['Gm'][hi]
-                for kd in ('X', 'Xw', 'V', 'O', 'R'): B[kd] = Bh[kd][hi]
+                for kd in Bh:
+                    if kd != 'Gm': B[kd] = Bh[kd][hi]
             def basis(kd):
                 if kd in B: return B[kd]
                 if kd in ('V', 'O') and 'U' not in B: B['U'] = subspace(Lj['qbuf'][it], s.rank).repeat_interleave(REP, 1)

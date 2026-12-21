@@ -53,13 +53,13 @@ class Hook187:
         s.stat = {}          # slot -> dict of [NL, H] float64 accumulators
         s.ref = {}           # (slot, j) -> reference shadow
         s.refrep = {}        # slot -> list of per-step comparison dicts
-        s.tt_restore = set()
+        s.tt_restore = set(); s.tup = {}
 
     def add_arm(s, slot, cfg):
         s.arms[slot] = dict(cfg)
         if cfg.get('ex') is not None:
             z = lambda: torch.zeros(s.NL, s.H, dtype=torch.float64, device=s.dev)
-            s.stat[slot] = dict(rerr=z(), ferr=z(), nst=z(), e2c=z(), nc=z())
+            s.stat[slot] = dict(rerr=z(), ferr=z(), nst=z(), e2c=z(), nc=z(), e2init=z())
 
     def win(s, r):
         c = s.arms[r]; return c['t0'] <= s.n[r] < c['t0'] + c.get('nw', 10 ** 9)
@@ -86,12 +86,17 @@ class Hook187:
         saved = {}
         for r in act:
             c = s.arms[r]
-            if c.get('ref') and (r, j) not in s.ref and s.n[r] == c['t0']: s._ref_init(r, j, d, te_all)
             if c['kind'] == 'D' and not s.commit(r): saved[r] = (d['codes'][r].clone(), d['aux'][r].clone())
             if c['kind'] == 'D' and (r, j) not in s.st:      # window start: checkpoint = the stored codes, encoded with phase TT - 1
-                s.st[(r, j)] = dict(D=None, decC=H5.dec_O(L, d, torch.tensor([r], device=s.dev), te_all[[r]] - 1, j)[0])
+                s.st[(r, j)] = dict(D=None, tec=int(te_all[r]) - 1, decC=H5.dec_O(L, d, torch.tensor([r], device=s.dev), te_all[[r]] - 1, j)[0])
             if c['kind'] == 'Q' and (r, j) not in s.st:
-                s.st[(r, j)] = dict(cc=int(te_all[r]))
+                # review v2 (1): the queue bytes become the pending buffer, so the boundary state (stopq: deployed O + 8 PW terms) must itself be a
+                # stored checkpoint: encode it once with the deployed codec at phase TT (its error is charged), then commits continue at TT + 1, ...
+                ia0 = torch.tensor([r], device=s.dev); cc = torch.tensor([int(te_all[r])], device=s.dev, dtype=te_all.dtype); x0 = d['f32'][r].clone()
+                s.reenc(j, L, d, ia0, x0[None], cc); dq = H5.dec_O(L, d, ia0, cc, j)[0]; d['f32'][r].copy_(dq)
+                s.st[(r, j)] = dict(cc=int(te_all[r]) + 1)
+                if r in s.stat: s.stat[r]['e2init'][j] += (dq - x0).pow(2).sum((-2, -1)).double()
+            if c.get('ref') and (r, j) not in s.ref and s.n[r] == c['t0']: s._ref_init(r, j, d, te_all)
         run_kernel()
         X = SS[:m].reshape(m, Hh, K, V); ov = o.view(m, Hh, V)
         for r in act:
@@ -107,11 +112,11 @@ class Hook187:
                         s.reenc(j, L, d, ia, Oex[None], te_all[[r]])
                     newdec = H5.dec_O(L, d, ia, te_all[[r]], j)[0]
                     E2 = (newdec - Oex).pow(2).sum((-2, -1))
-                    stt['D'] = None; stt['decC'] = newdec; Seff_mat = newdec
+                    stt['D'] = None; stt['decC'] = newdec; stt['tec'] = int(te_all[r]); Seff_mat = newdec
                 else:
                     cd, ca = saved[r]; d['codes'][r].copy_(cd); d['aux'][r].copy_(ca)
                     stt['D'] = Oex - stt['decC']; Seff_mat = Oex
-                if (r in exl and (s.n[r] - c['t0']) % SST == 0) or c.get('ref'):
+                if (r in exl and (s.n[r] - c['t0']) % SST == 0 and s.n[r] >= c.get('s0', c['t0'])) or c.get('ref'):
                     Seff = Seff_mat + s._queue_terms(d, r)
             else:   # 'Q'
                 f = d['f32']
@@ -123,15 +128,15 @@ class Hook187:
                 else:
                     c8, s8 = fp8_rows(v[r], torch.float16); dv = fp8_val(c8, s8) - v[r]
                     f[r].add_(be[r][:, None, None] * kr[r][:, :, None] * dv[:, None, :])
-                Seff = f[r]
+                Seff = f[r]; Seff_mat = f[r]
             if r in s.stat:
                 st_ = s.stat[r]
-                if E2 is not None: st_['e2c'][j] += E2.double(); st_['nc'][j] += 1
-                if (s.n[r] - c['t0']) % SST == 0:
+                if E2 is not None and s.n[r] >= c.get('s0', c['t0']): st_['e2c'][j] += E2.double(); st_['nc'][j] += 1
+                if (s.n[r] - c['t0']) % SST == 0 and s.n[r] >= c.get('s0', c['t0']):
                     ex = c['ex']; err = Seff - d['f32'][ex]
                     st_['rerr'][j] += torch.einsum('hk,hkv->hv', qr[r], err).pow(2).sum(-1).double()
                     st_['ferr'][j] += err.pow(2).sum((-2, -1)).double(); st_['nst'][j] += 1
-            if c.get('ref'): s._ref_step(r, j, d, q, k, v, a, be, ov, Seff, te_all, com)
+            if c.get('ref'): s._ref_step(r, j, d, q, k, v, a, be, ov, Seff, te_all, com, Seff_mat, stt['tec'] if c['kind'] == 'D' else stt['cc'] - 1)
 
     def _queue_terms(s, d, r):
         import state98f as SF
@@ -161,14 +166,14 @@ class Hook187:
             s.ref[(r, j)] = dict(O=H5.dec_O(L, d, ia, te_all[[r]] - 1, j)[0], qp=d['qp'][r].clone(), qps=d['qps'][r].clone(), qv=d['qv'][r].clone(),
                                  qvs=d['qvs'][r].clone(), cc=int(te_all[r]))
         else:
-            s.ref[(r, j)] = dict(O=d['f32'][r].clone(), cc=int(te_all[r]))
+            s.ref[(r, j)] = dict(O=d['f32'][r].clone(), cc=int(te_all[r]) + 1)
 
     def _ref_quant(s, j, d, x, te):
         sp = torch.tensor([s.spare], device=s.dev); tt = torch.tensor([te], device=s.dev, dtype=torch.int32)
         s.reenc(j, s._L[j], d, sp, x[None], tt)
         return H5.dec_O(s._L[j], d, sp, tt, j)[0]
 
-    def _ref_step(s, r, j, d, q, k, v, a, be, ov, Seff, te_all, com):
+    def _ref_step(s, r, j, d, q, k, v, a, be, ov, Seff, te_all, com, mat, ckph):
         """independent replay of one write; compares with the arm row (Seff = the arm's effective state after the write, o = its read)"""
         R = s.ref[(r, j)]; c = s.arms[r]; REP = s.REP
         qh = q[r].repeat_interleave(REP, 0); kh = k[r].repeat_interleave(REP, 0); vh = v[r]; ar = a[r]; br = be[r]
@@ -186,6 +191,7 @@ class Hook187:
             o_ref = torch.einsum('hk,hkv->hv', qh, st).to(torch.bfloat16).float() + torch.einsum('mh,mhv->hv', ((Rv - Ap) * qh[None]).sum(-1), Vq)
             om = ar[:, None, None] * (R['O'] - bk[:, :, None] * torch.einsum('hk,hkv->hv', kh, R['O'])[:, None, :]) + Rv[0][:, :, None] * Vq[0][:, None, :]
             R['O'] = s._ref_quant(j, d, om, int(te_all[r])) if com else om
+            tup = (kh, ar, br, Rv[0], Vq[0])
             pc, ps = fp8_rows(bk); vc8, vs = fp8_rows(vh)
             R['qp'] = torch.cat([Rc[1:].view(torch.uint8), pc.view(torch.uint8)[None]]); R['qps'] = torch.cat([Rs[1:], ps[None]])
             R['qv'] = torch.cat([R['qv'][1:], vc8.view(torch.uint8)[None]]); R['qvs'] = torch.cat([R['qvs'][1:], vs[None]])
@@ -198,10 +204,19 @@ class Hook187:
                 st = ar[:, None, None] * O + kh[:, :, None] * ((vh - ar[:, None] * kO) * br[:, None])[:, None, :]
                 R['O'] = s._ref_quant(j, d, st, R['cc']); R['cc'] += 1
             else:
-                c8, s8 = fp8_rows(vh, torch.float16); v8 = fp8_val(c8, s8)
+                c8, s8 = fp8_rows(vh, torch.float16); v8 = fp8_val(c8, s8); tup = (kh, ar, br, br[:, None] * kh, v8)
                 R['O'] = ar[:, None, None] * (O - br[:, None, None] * kh[:, :, None] * kO[:, None, :]) + br[:, None, None] * kh[:, :, None] * v8[:, None, :]
             Sref = R['O']
         out['S_rel'] = float((Seff - Sref).norm() / Sref.norm().clamp_min(1e-30))
+        # review v2 (1): reconstruction from what a packed layout would hold: the stored checkpoint codes (decoded at their own phase) + the
+        # pending tuples (k, a, beta, key factor, value), replayed in order; must equal the arm's matrix state
+        TP = s.tup.setdefault((r, j), [])
+        if com: TP.clear()
+        else: TP.append(tup)
+        x = H5.dec_O(s._L[j], d, torch.tensor([r], device=s.dev), torch.tensor([ckph], device=s.dev, dtype=torch.int32), j)[0]
+        for (k_, a_, b_, r_, v_) in TP:
+            x = a_[:, None, None] * (x - b_[:, None, None] * k_[:, :, None] * torch.einsum('hk,hkv->hv', k_, x)[:, None, :]) + r_[:, :, None] * v_[:, None, :]
+        out['recon_rel'] = float((x - mat).norm() / mat.norm().clamp_min(1e-30)); out['npend'] = len(TP)
         out['S_rel_maxhead'] = float(((Seff - Sref).pow(2).sum((-2, -1)) / Sref.pow(2).sum((-2, -1)).clamp_min(1e-30)).sqrt().max())
         s.refrep.setdefault(r, []).append(out)
 

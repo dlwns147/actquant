@@ -1,0 +1,4 @@
+START 1797864343
+job smoke_00 plan HX1017 gpu 1 rc 1
+job smokef_00 plan D4F gpu 1 rc 1
+EXIT 1 1797864351

@@ -274,5 +274,27 @@ check('T6 probe vis2 == ||E_t^T r_{t+1}||^2 recomputed (fp16 storage)', torch.al
 check('T6 probe has=0 before the ring is full', bool((hk.ser[0][5][kx['has']] == 0).all()) and bool((hk.ser[0][-1][kx['has']] == 1).all()))
 check('T6 probe vis2 <= e2 * r2 (Cauchy-Schwarz)', bool((last[kx['vis2']] <= last[kx['e2']] * last[kx['r2']] * 1.01 + 1e-12).all()))
 check('T6 probe full-rank capture of r == 1 at rank 32? (r in K=128: rcap32 <= 1)', bool((last[kx['rcap32']] <= 1.001).all()))
+# ---------------- T7 oracle circularity test (consult 1221-2330): half-masked oracle bases XA / XB
+HK.HOR = 64                                                             # T6 set HOR = 8; the deployed horizon is 64
+def _t7(seed_pert=None):
+    h7 = HK.Hook(NL=1, H=4, Hk=2, dev=dev, seed=7); h7.need_half = True; h7.wq = 8
+    g7 = torch.Generator().manual_seed(11); Tn = HK.HOR + 20
+    F = dict(n0=0, q=HK.l2n(torch.randn(Tn, 1, 2, K, generator=g7)) * K ** -0.5, k=HK.l2n(torch.randn(Tn, 1, 2, K, generator=g7)),
+             a=torch.rand(Tn, 1, 4, generator=g7) * 0.2 + 0.8, b=torch.rand(Tn, 1, 4, generator=g7))
+    if seed_pert is not None:   # perturb only the queries at half-B positions of the reads of write n = 9
+        p = torch.arange(Tn); mB = ((p // 2) % 2 == 1) & (p >= 10)
+        F['q'][mB] = HK.l2n(torch.randn(int(mB.sum()), 1, 2, K, generator=torch.Generator().manual_seed(seed_pert))) * K ** -0.5
+    h7.fut = {'f': {k_: (v.to(dev) if torch.is_tensor(v) else v) for k_, v in F.items()}}
+    gg = torch.Generator(device=dev); gg.manual_seed(1)
+    Bh, _ = h7._hist_bases(['f'], 0, 9, gg); return Bh
+B7 = _t7(); Gm7 = B7['Gm'][0].double()                                   # [H, HOR, K], reads at positions 10 .. 10 + HOR - 1
+pA = ((9 + 1 + torch.arange(HK.HOR, device=dev)) // 2) % 2 == 0
+OmA = Gm7[:, pA].transpose(-1, -2) @ Gm7[:, pA]; UA = torch.linalg.eigh(OmA)[1].flip(-1)[..., :8]
+XA = B7['XA'][0].double(); dA = float((XA @ XA.transpose(-1, -2) - UA @ UA.transpose(-1, -2)).abs().max())
+check('T7 XA == exact top-8 of Omega over half-A reads only', dA < 1e-3, f'{dA:.1e}')
+check('T7 mask halves are alternating pairs of absolute positions, equal size', int(pA.sum()) == HK.HOR // 2 and bool(pA[0::4].eq(pA[0]).all()) and bool(pA[0] == pA[1]) and bool(pA[1] != pA[2]))
+B7p = _t7(seed_pert=99); XAp = B7p['XA'][0].double(); XBp = B7p['XB'][0].double(); XB = B7['XB'][0].double()
+dP = float((XAp @ XAp.transpose(-1, -2) - XA @ XA.transpose(-1, -2)).abs().max()); dB = float((XBp @ XBp.transpose(-1, -2) - XB @ XB.transpose(-1, -2)).abs().max())
+check('T7 XA unchanged when only half-B queries change (no scored query enters the basis); XB changes', dP < 1e-3 and dB > 1e-2, f'XA {dP:.1e} XB {dB:.1e}')
 print(f'{sum(c for _, c in ok)}/{len(ok)} passed', flush=True)
 sys.exit(0 if all(c for _, c in ok) else 1)

@@ -1,0 +1,4 @@
+{"run_id": "E-0187-r1", "exp": "E-0187", "event": "launch", "launched": "2026-12-21T23:45:43", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "log": "experiments/E-0187/runs/r1/log.txt", "cmd": "bash experiments/E-0187/code/gs14w187.sh 1 'smoke_00:HX1017 smokef_00:D4F'", "code_rev": "0d32eaaddce60a0b", "git": "0143d8bea", "status": "running", "note": "smoke + gates G1/G2/recon (c001, 40-write window; HX then D4F plan), gs14 L40S GPU 1", "eta": "2026-12-22T00:15"}
+{"run_id": "E-0187-r1", "event": "started", "pid": 2499902}
+{"run_id": "E-0187-r1", "event": "where", "where": "local"}
+{"run_id": "E-0187-r1", "exp": "E-0187", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "failed", "rc": 1, "end": 1797864351, "from": "log", "start": 1797864343, "gpu_h": 0.0022}

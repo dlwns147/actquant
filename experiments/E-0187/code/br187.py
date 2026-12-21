@@ -46,6 +46,9 @@ def main():
             tk = smp(lg.view(1, -1), [(it, 0)])[0]
             if x['hist'] and len(x['hist']) > 0 and (x['t_b'] > 0 or x['after'] == 'forced'): tk = int(x['hist'][0])
             it['_gen'].append(tk); it['next'] = tk; its.append(it)
+            if x.get('klext'):
+                z = torch.load(x['klext'], map_location='cpu'); it['klx_n0'] = int(z['n0']); it['klx_lp'] = z['lp']; it['klx'] = []
+            if x.get('save_lp'): it['lp_save'] = []
             it['sched'] = sorted([(int(t), list(ac)) for t, ac in x.get('sched', [])] + ([(int(x['t_b']), list(x['actions']))] if x.get('actions') else []), key=lambda z: z[0])
         print(f'[br187] admitted {len(rows)} rows {time.time() - t0:.0f}s', flush=True)
         if need_hook:
@@ -102,6 +105,9 @@ def main():
             S = torch.stack([lsm.gather(1, cd[:, None])[:, 0], lsm[:, TE], lsm[:, IM], ent, kl], 1).cpu().tolist()
             for r in live:
                 it = sl.items[r]; n = len(it['_gen']); x = it['x']
+                if 'lp_save' in it and x['t_b'] <= n: it['lp_save'].append(lsm[r].half().cpu())
+                if 'klx' in it and 0 <= n - it['klx_n0'] < it['klx_lp'].shape[0]:
+                    le = it['klx_lp'][n - it['klx_n0']].to(lsm.device).float(); it['klx'].append([n, round(float((le.exp() * (le - lsm[r])).sum()), 6)])
                 if n >= x['t_b'] - a.stat_from: it['st'].append([round(v, 4) for v in S[r]])
                 it['_gen'].append(tk[r]); it['next'] = tk[r]
                 if len(it['_gen']) >= it['cap'] or (tk[r] in it['stops'] and not forced_at(it, len(it['_gen']) - 1)): fin(r)
@@ -115,7 +121,8 @@ def main():
             x = it['x']; g = it['_gen']
             f.write(json.dumps(dict(rid=x['rid'], group=x['group'], t_b=x['t_b'], after=x['after'], kind=x['kind'], actions=x.get('actions', []), sched=x.get('sched', []),
                                     arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
-                                    stopped=bool(g) and g[-1] in (IM, EOS) and not forced_at(it, len(g) - 1), arm_stats=hres['arms'].get(str(r)), meta=x.get('meta', {}))) + '\n')
+                                    stopped=bool(g) and g[-1] in (IM, EOS) and not forced_at(it, len(g) - 1), arm_stats=hres['arms'].get(str(r)), klx=it.get('klx'), meta=x.get('meta', {}))) + '\n')
+            if it.get('lp_save'): torch.save(dict(n0=x['t_b'], lp=torch.stack(it['lp_save'])), a.out + f".lp_{x['rid']}.pt")
     if hook is not None and hook.stat:
         res = hook.results(); arr = {}
         for r, st in res.items():

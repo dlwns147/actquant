@@ -73,6 +73,59 @@ def gen(a):
         print(f'[gen] {a.model} batch {b0} {time.time() - t0:.0f}s usable {sum(1 for r in range(len(bt)) if True)}', flush=True)
 
 
+def turn_insert(tok, user, eos_tok):
+    """token ids that close the finished assistant turn (if the generated EOS did not already) and open a new user turn + the generation
+    prompt, rendered by the model's own chat template: suffix of render([u:A, a:BXB, u:CXC]) after the assistant content"""
+    P2 = tok.apply_chat_template([dict(role='user', content='AXA'), dict(role='assistant', content='BXB'), dict(role='user', content='CXC')],
+                                 add_generation_prompt=True, tokenize=False)
+    suf = P2[P2.index('BXB') + 3:].replace('CXC', user)
+    e = tok.decode([eos_tok]) if eos_tok is not None else ''
+    if e and suf.startswith(e): suf = suf[len(e):]
+    return tok(suf, add_special_tokens=False)['input_ids']
+
+
+@torch.inference_mode()
+def gen_mt(a):
+    """multi-turn histories (coordinator 12-21, option i): conversation k starts with prompt k; after each answer (EOS) the next prompt
+    k + NC*j is appended as a new user turn (unchanged chat template; earlier thinking stays in context: the token stream is concatenated,
+    never re-rendered) and generation continues, until t_b (first ASSISTANT token at generated index >= 1024) + W + HOR tokens exist."""
+    model, tok = load(a.model); items = json.load(open(a.prompts)); NC = a.n
+    tok.padding_side = 'left'
+    if tok.pad_token_id is None: tok.pad_token = tok.eos_token
+    eos = eos_ids(model, tok); out = open(a.out, 'a')
+    C = [dict(k=k, turn=0, pid=tok(prompt_text(a.model, tok, items[k]['user']), add_special_tokens=False)['input_ids'], gen=[], mask=[], turns=[items[k]['id']]) for k in range(NC)]
+    def tb(c):
+        return next((i for i in range(N0, len(c['gen'])) if c['mask'][i]), None)
+    def done(c):
+        t = tb(c); return t is not None and len(c['gen']) >= t + W + HK.HOR
+    rnd = 0
+    while True:
+        live = [c for c in C if not done(c)]
+        if not live: break
+        for b0 in range(0, len(live), a.bs):
+            bt = live[b0:b0 + a.bs]; t0 = time.time()
+            seqs = [c['pid'] + c['gen'] for c in bt]; L = max(map(len, seqs)); pad = tok.pad_token_id
+            ids = torch.tensor([[pad] * (L - len(x)) + x for x in seqs], device=DEV); am = torch.tensor([[0] * (L - len(x)) + [1] * len(x) for x in seqs], device=DEV)
+            need = max(max(tb(c) or len(c['gen']), N0) + W + HK.HOR + 64 - len(c['gen']) for c in bt)
+            torch.manual_seed(186000 + 7919 * rnd + bt[0]['k'])
+            o = model.generate(input_ids=ids, attention_mask=am, do_sample=True, temperature=TEMP, top_p=TOPP, top_k=0, max_new_tokens=max(need, 16), pad_token_id=pad)
+            for r, c in enumerate(bt):
+                g = o[r, L:].tolist(); cut = next((i for i, t in enumerate(g) if t in eos), None)
+                g = g if cut is None else g[:cut + 1]
+                c['gen'] += g; c['mask'] += [1] * len(g)
+                if cut is not None and not done(c):
+                    c['turn'] += 1; j = c['k'] + NC * c['turn']; it = items[j % len(items)]; c['turns'].append(it['id'])
+                    ins = turn_insert(tok, it['user'], g[-1]); c['gen'] += ins; c['mask'] += [0] * len(ins)
+            print(f'[gen_mt] {a.model} round {rnd} batch {b0} {time.time() - t0:.0f}s lens {[len(c["gen"]) for c in bt]}', flush=True)
+        rnd += 1
+        assert rnd < 12, 'too many rounds'
+    for c in C:
+        t = tb(c)
+        out.write(json.dumps(dict(iid=items[c['k']]['id'] + '|mt', idx=items[c['k']]['idx'], model=a.model, prompt_ids=c['pid'], gen_ids=c['gen'], asst_mask=c['mask'],
+                                  turns=c['turns'], t_b=t, t_b_moved=t != N0, usable=True, T=TEMP, top_p=TOPP, multi_turn=True)) + '\n')
+    out.flush()
+
+
 def fwd(model, ids, cache, B=1):
     t = torch.tensor([[ids]] * B, device=DEV) if isinstance(ids, int) else ids
     o = model(input_ids=t, past_key_values=cache, use_cache=True, logits_to_keep=1)
@@ -148,7 +201,8 @@ def arms(a):
     for k, h in enumerate(H):
         if (h['iid'], a.bits) in done: continue
         t0 = time.time()
-        res = run_history(model, hk, h, a.bits, parity=a.parity or k == 0, seed=h['idx'], rows=a.rows.split(','))
+        res = run_history(model, hk, h, a.bits, n0=h.get('t_b') or N0, parity=a.parity or k == 0, seed=h['idx'], rows=a.rows.split(','))
+        if 'asst_mask' in h: res['asst_frac_window'] = sum(h['asst_mask'][res['n0']:res['n0'] + W]) / W; res['t_b_moved'] = h.get('t_b_moved')
         res['model'] = a.model; res['wall'] = time.time() - t0
         open(a.out, 'a').write(json.dumps(res) + '\n')
         print(f"[arms] {a.model} b{a.bits} {h['iid']} {res['wall']:.0f}s {res['time']} kl {dict((k_, round(v, 5)) for k_, v in res['kl_mean'].items())} parity {res.get('parity')}", flush=True)
@@ -161,4 +215,6 @@ if __name__ == '__main__':
     a = p.parse_args()
     if a.mode == 'gen':
         open(a.out, 'a').close(); gen(a)
+    elif a.mode == 'gen_mt':
+        open(a.out, 'a').close(); gen_mt(a)
     else: arms(a)

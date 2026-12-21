@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:32,  8.02it/s]Loading weights:   7%|▋         | 19/263 [00:00<00:02, 84.93it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:02, 100.82it/s]Loading weights:  19%|█▉        | 50/263 [00:00<00:01, 124.47it/s]Loading weights:  24%|██▍       | 63/263 [00:00<00:01, 105.97it/s]Loading weights:  35%|███▌      | 93/263 [00:00<00:01, 148.78it/s]Loading weights:  41%|████▏     | 109/263 [00:00<00:01, 146.41it/s]Loading weights:  47%|████▋     | 124/263 [00:00<00:00, 139.08it/s]Loading weights:  53%|█████▎    | 139/263 [00:01<00:00, 125.54it/s]Loading weights:  59%|█████▉    | 156/263 [00:01<00:00, 129.22it/s]Loading weights:  65%|██████▍   | 170/263 [00:01<00:00, 131.96it/s]Loading weights:  70%|██████▉   | 184/263 [00:01<00:00, 133.95it/s]Loading weights:  76%|███████▌  | 199/263 [00:01<00:00, 138.01it/s]Loading weights:  81%|████████  | 213/263 [00:01<00:00, 136.92it/s]Loading weights:  88%|████████▊ | 231/263 [00:01<00:00, 148.70it/s]Loading weights:  94%|█████████▎| 246/263 [00:01<00:00, 143.26it/s]Loading weights:  99%|█████████▉| 261/263 [00:02<00:00, 128.07it/s]Loading weights: 100%|██████████| 263/263 [00:02<00:00, 118.70it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[gen_mt] nemotron round 0 batch 0 37s lens [375, 741, 1095, 582, 496, 328, 528, 1064]
+[gen_mt] nemotron round 0 batch 8 37s lens [349, 409, 536, 577, 1047, 573, 391, 609]
+[gen_mt] nemotron round 0 batch 16 37s lens [752, 861, 368, 451, 493, 721, 453, 379]
+[gen_mt] nemotron round 1 batch 0 31s lens [787, 1308, 1690, 1392, 842, 755, 867, 1458]
+[gen_mt] nemotron round 1 batch 8 30s lens [969, 882, 1052, 1008, 1625, 1420, 808, 1031]
+[gen_mt] nemotron round 1 batch 16 29s lens [1229, 1271, 654, 798, 1098, 1256, 850, 1058]
+[gen_mt] nemotron round 2 batch 0 20s lens [1261, 1719, 1242, 1085, 1353, 1378, 1352, 1524]
+[gen_mt] nemotron round 2 batch 8 22s lens [1383, 1562, 1463, 1448, 1460, 990, 1552, 1528]
+[gen_mt] nemotron round 2 batch 16 13s lens [1577, 1196, 1471]
+[gen_mt] nemotron round 3 batch 0 10s lens [1536, 1441, 1503, 1266, 1392]
+[gen_mt] nemotron round 4 batch 0 3s lens [1408]
