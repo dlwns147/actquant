@@ -65,11 +65,11 @@ sel = json.load(open(f'{S}/x1_selection.json')); check('exp1 selection T <= 40 (
 rec = spec_rows(S, 'x1recT'); recA = spec_rows(S, 'x1recA')
 check('record rows: forced R0 with record = t_b, n_end = t_b + W + 65', all(r['record'] == r['t_b'] and r['after'] == 'forced' and r['n_end'] == r['t_b'] + r['meta']['W'] + 65 for r in rec + recA))
 fT = spec_rows(S, 'x1Tf'); fA = spec_rows(S, 'x1Af')
-nT = len({r['meta']['hid'] for r in fT}); check('forced T: 25 arms per history, W = 256', len(fT) == 25 * nT and all(r['meta']['W'] == 256 for r in fT), f'{len(fT)} / {nT}')
+nT = len({r['meta']['hid'] for r in fT}); check('forced T: 26 arms per history (incl. FLOOR), W = 256', len(fT) == 26 * nT and all(r['meta']['W'] == 256 for r in fT), f'{len(fT)} / {nT}')
 rj = {r['meta']['hid']: (os.path.basename(f)[:-5], r['rid']) for f in glob.glob(f'{S}/x1rec[TA]_[0-9]*.json') for r in json.load(open(f))['rows']}
 xs = [r for r in fT + fA if r.get('arm') and r['arm']['kind'] in ('X', 'Xw')]
 check('X / Xw arms point at their history record file', len(xs) > 0 and all(r['arm']['fut'] == f"/SSD/actquant_rloop/E-0185/out/{rj[r['meta']['hid']][0]}.jsonl.rec_{rj[r['meta']['hid']][1]}.npz" for r in xs))
-check('forced klref EX, n_end = t_b + W + 1', all((r['klref'] is None) == (r['meta']['arm'] == 'EX') and r['n_end'] == r['t_b'] + r['meta']['W'] + 1 for r in fT + fA))
+check('forced klref EX (FLOOR -> R0), n_end = t_b + W + 1', all((r['klref'] is None) == (r['meta']['arm'] == 'EX') and (r['meta']['arm'] != 'FLOOR' or r['klref'].endswith('f_R0')) and r['n_end'] == r['t_b'] + r['meta']['W'] + 1 for r in fT + fA))
 check('forced A window W in [32, 256] and history covers W + 65', all(32 <= r['meta']['W'] <= 256 and len(r['hist']) >= r['t_b'] + r['meta']['W'] + 65 for r in fA))
 frT = spec_rows(S, 'x1T'); frA = spec_rows(S, 'x1A')
 check('free arms: 8 per history, to the 16,384 cap', len(frT) == 8 * len(sel['T']) and len(frA) == 8 * len(sel['A']) and all(r['n_end'] == 16384 for r in frT + frA))
@@ -77,7 +77,7 @@ check('A jobs plan B2T, T jobs HX1017', all(json.load(open(f))['plan'] == 'B2T' 
       and all(json.load(open(f))['plan'] == 'HX1017' for f in glob.glob(f'{S}/x1T*_[0-9]*.json')))
 if frA: r = frA[0]; check('answer window t_b = te + 1 (reads </think> first)', r['hist'][r['t_b'] - 1] == TE, str(r['t_b']))
 r0 = [r for r in fT if r['meta']['arm'] == 'X_G2_W'][0]
-check('X_G2_W cfg', r0['arm']['kind'] == 'X' and r0['arm']['layers'] == [10, 11, 12, 13, 14] and r0['arm']['nw'] == 256 and r0['arm']['t0'] == 1024)
+check('X_G2_W cfg (common target, fut)', r0['arm'].get('common') is True and r0['arm']['kind'] == 'X' and r0['arm']['layers'] == [10, 11, 12, 13, 14] and r0['arm']['nw'] == 256 and r0['arm']['t0'] == 1024)
 check('exp1 jobs <= 258 rows', all(len(json.load(open(f))['rows']) <= 258 for f in glob.glob(f'{S}/x1*_[0-9]*.json')))
 # exp2b gating
 json.dump(dict(all=dict(EE_minus_JE=dict(m=0.0, lo=-0.05, hi=0.05, n=200))), open(f'{W}/x2a_null.json', 'w'))
@@ -98,13 +98,16 @@ for pat in ('x1T_', 'x1A_', 'x1Tf_', 'x1Af_', 'x2b_'):
             for r in json.load(open(f))['rows']:
                 gg = r['hist'] + ([TE] if rnd.random() < 0.4 else []) + [rnd.randrange(100, 5000) for _ in range(30)]
                 sf = max(0, r['t_b'] - 16); st = [[0, 0, 0, 0, rnd.random() * 0.1] for _ in range(len(gg) - sf)]
-                ast = dict(writes=10, target=8.0, rem=7.9, e2=128.0, avail=7.95, shortfall_heads=1, heads=320) if r.get('arm') else None
+                ast = dict(writes=10, target=8.0, rem=7.9, e2=128.0, avail=7.95, shortfall_heads=1, heads=320, read_rem=0.5 if r['meta']['arm'].startswith('X') else 0.06, read_e=1.0) if r.get('arm') else None
                 fo.write(json.dumps(dict(rid=r['rid'], group=r['group'], gen=gg, stopped=rnd.random() < 0.5, seed=r['seed'], meta=r['meta'], st=st, stat_from=sf, arm_stats=ast)) + '\n')
 for cmd in ('exp1', 'exp2a', 'exp2b'): sh(f'{C}/ana185.py', cmd, O, '--out', f'{W}/{cmd}.json')
 sh(f'{C}/ana185.py', 'x4', O, '--phase', O, '--out', f'{W}/x4.json')
 e1 = json.load(open(f'{W}/exp1.json'))
 check('ana exp1 v2 decision keys', set(e1['decision']) == {'T', 'A'} and all(k in e1['decision']['T'] for k in ('G1_pass', 'F_adequate', 'mechanism_oracle', 'causal_adequate', 'behaviour')))
 check('ana exp1 energy report (rem / attainable / target)', abs(e1['energy']['T']['X_W']['rem_over_target'] - 7.9 / 8) < 1e-6 and abs(e1['energy']['T']['X_W']['attainable_over_target'] - 7.95 / 8) < 1e-6)
+check('ana exp1 energy gate + oracle capture recorded', e1['decision']['T']['energy_matched']['X_R'] and abs(e1['decision']['T']['oracle_capture']['X'] - 0.5) < 1e-9 and abs(e1['decision']['T']['equivalence_margin'] - 0.22) < 1e-9)
+check('forced removal arms carry fut; all but F carry common', all(r['arm'].get('fut') and (r['arm'].get('common') is True) == (r['arm']['kind'] != 'F') for r in fT + fA if r.get('arm')))
+check('free arms carry neither fut nor common', all(not r['arm'].get('fut') and not r['arm'].get('common') for r in frT + frA if r.get('arm')))
 check('ana exp1 random data -> not SUPPORTED', not e1['decision']['T']['mechanism_oracle'].startswith('SUPPORTED'), e1['decision']['T']['mechanism_oracle'])
 e2b = json.load(open(f'{W}/exp2b.json')); check('ana exp2b 2x2 keys', 'token_toward' in e2b['disc'] and 'precision_toward' in e2b['disc'], e2b.get('reading', ''))
 x4j = json.load(open(f'{W}/x4.json')); check('ana x4 deficit + headroom, n = 160', x4j['all']['n'] == 160 and 'headroom_EE_minus_HX' in x4j['all'], str(x4j['all']['n']))
@@ -128,10 +131,11 @@ for j in range(24):
     e2 = g_.lognormal(0, 1, (ns, nr, H)); ca = g_.lognormal(0, 1, (ns, nr, H)); orc = ca * g_.lognormal(0, 0.2, (ns, nr, H))
     z.update({f'L{j}_or_n': np.arange(ns) * 16 + 64, f'L{j}_or_live': np.ones((ns, nr)), f'L{j}_or_e2': e2, f'L{j}_or_causal': ca, f'L{j}_or_oracle': orc,
               f'L{j}_or_oraclew': orc, f'L{j}_or_wcov': np.full((ns, nr), 64.0), f'L{j}_or_erow': g_.random((ns, nr, H, 128)), f'L{j}_omega': g_.random((H, 128)),
-              f'L{j}_or_ev8': g_.random((ns, nr, H))})
+              f'L{j}_or_ev8': g_.random((ns, nr, H)), f'L{j}_or_cg0.01': g_.random((ns, nr, H)) + 1, f'L{j}_or_cg0.1': g_.random((ns, nr, H)) + 1})
 np.savez(f'{W}/probe_syn.npz', **z)
 sys.path.insert(0, C); import ana185
 o_ = ana185.ordering([f'{W}/probe_syn.npz'], plan['plan'])
 check('ana exp0 ordering: causal > e2 on synthetic oracle = causal x noise', o_['summary']['CAUSAL_CAPTURES'] and o_['A']['oracle']['rho_causal']['m'] > 0.8 and abs(o_['A']['oracle']['rho_e2']['m']) < 0.2,
       json.dumps(o_['summary']['rho_A_oracle']))
+check('ana exp0 codec gain report', 'codec_gain' in o_ and len(o_['codec_gain']['heads']) == 24 * 32)
 print(f'{sum(ok)}/{len(ok)} passed'); sys.exit(0 if all(ok) else 1)

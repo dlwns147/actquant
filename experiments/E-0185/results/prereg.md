@@ -1,4 +1,6 @@
-# E-0185 pre-registration v2 (after review v1; frozen before any E-0185 GPU output exists; code sha256 in results/prereg_code.sha256)
+# E-0185 pre-registration v2.1 (after reviews v1 and v2; frozen before any E-0185 GPU output exists; code sha256 in results/prereg_code.sha256)
+v2.1 = v2 (sha d908876f) amended by review v2 (equivalence rejection, common attainable energy gate, oracle-capture manipulation check,
+forced-before-free run order); still no GPU output.
 v1 (sha ad9c138c...7a85, results/prereg_v1.md) is superseded in full; no GPU output existed when v2 was written.
 
 Question: under HX1017 + quad (Qwen3.5-4B, AWQ W4, KIVI K3 g128, PW-S8, subtractive quad dither on 2-bit heads; 6,997,856 B), is the
@@ -67,6 +69,10 @@ energy matched per write; a basis with less energy removes all it has (shortfall
 removed / target reported per arm). Bases: X ORACLE = top-8 eigenvectors of Omega_t = sum_{s=t+1..t+64} g g^T from the recorded future reads of
 the same history (record pass = forced R0 along the history; forced rows only: diagnosis); Xw = bottom-8 (unread within the horizon);
 V causal = top-8 subspace of the last 64 queries; O = random basis of V's complement; R = random basis of R^K; F = all of E (no matching).
+On forced rows every removal arm except F uses a COMMON target per write and head: min(rho ||E_t||^2, energy each of the compared bases
+X, Xw, V, O, R can remove from this residual), so compared arms remove the same energy (review v2); every forced arm also records the share
+of the future-read energy it removed, read_frac = sum_s ||dE^T g_s||^2 / sum_s ||E^T g_s||^2 over the recorded 64 reads (manipulation check).
+Free rows keep the plain rho target (no oracle at generation time; shortfall reported).
 Forced rows (along the history, eager; window W_h = min(256, len - t_b - 65) writes, W_h >= 32 else no forced rows; mechanism read
 dKL_X = mean over the window of KL(EX || R0) - KL(EX || X); EX = stopq@all at t_b): R0, EX, F_W, X_1, X_W, Xw_W, V_1, V_W, O_W, R_W,
 {X, V, R}_g_W for G0 0-4, G1 5-9, G2 10-14, G3 15-19, G4 20-23.
@@ -74,10 +80,18 @@ Free rows (to the 16,384 cap; the verdict): R0, EX, F_end, V_end, O_end, R_end, 
 (4,096-token exit y4k = local diagnostic only); A = format retained.
 FROZEN DECISIONS per window (code/ana185.py exp1):
 - G1 channel: median KL(EX || F_W) / KL(EX || R0) <= 0.25. F strength adequate: dKL(F_W) > 0 with CI excluding 0.
+- energy gate: removed / residual energy of the compared arms (X vs R, X vs Xw; V vs R, V vs O) within 5 %, else the directional verdict
+  is WITHHELD.
 - mechanism (oracle): if G1 fails or F is not adequate: INADEQUATE, nothing read. SUPPORTED iff dKL(X_W) - dKL(R_W) > 0 and dKL(X_W) -
-  dKL(Xw_W) > 0, both CIs excluding 0. REJECTED iff the X - R CI includes 0 AND |X - R| < dKL(F_W) / 3 (an oracle null at adequate strength is
-  the ONLY rejection of the read-visible account). Else UNRESOLVED.
-- causal adequacy: V_W - R_W and V_W - O_W > 0 (CIs excl 0) and dKL(V_W) >= 0.5 dKL(X_W). A causal-only null = "predictor inadequate".
+  dKL(Xw_W) > 0, both CIs excluding 0 (and the energy gate passes). REJECTED only by EQUIVALENCE: the 95 % CI of the paired ratio
+  (dKL_X - dKL_R) / dKL_F (histories resampled jointly) lies inside +/- m, m = 0.5 (read_frac_X - read_frac_R) (half the effect the read-visible
+  account predicts from the measured oracle capture); m < 0.05 -> UNINFORMATIVE. Otherwise UNRESOLVED. A failure to separate is never rejection.
+- causal adequacy: V_W - R_W and V_W - O_W > 0 (CIs excl 0), dKL(V_W) >= 0.5 dKL(X_W), energy gate passes. Directional adequacy of the causal
+  subspace is read from read_frac_V / read_frac_X (not from Exp 0's head ranking). A causal-only null = "predictor inadequate".
+- RUN ORDER: forced rows (both windows) first. Free to-cap arms run only if the T-window oracle mechanism is SUPPORTED and the causal V is
+  adequate; otherwise the coordinator is told before any free-arm GPU time (X wins / V fails -> improve the causal estimate; equivalence ->
+  a live-vs-frozen requantization test comes before any read-based width rule). Boundary: D is never re-quantised, so the verdict concerns
+  the transported residual; requantization-mediated damage stays open if X == R.
 - sustained: X_W - X_1 and V_W - V_1 (CIs) reported.
 - behaviour (free, at the cap; needs G2: EX rescue y(EX) - y(R0) > 0, CI excl 0): SUPPORTED iff y(V_end) - y(R_end) and y(V_end) - y(O_end)
   > 0 (CIs excl 0) and rescue(V_end) >= 0.5 rescue(F_end); CAUSAL NULL iff V_end - R_end CI includes 0 (read as predictor inadequate unless the

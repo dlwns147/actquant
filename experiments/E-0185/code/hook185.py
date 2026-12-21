@@ -20,12 +20,18 @@ Bases (rank r for the read-subspace arms; a basis with too little energy removes
      (R0 forced record pass; H = 64) - forced rows only (diagnosis)
   Xw oracle weakly visible: bottom-r eigenvectors of Omega_t (least read)
   F  all of E (no matching; the ceiling of the channel);  G  no removal (D only from dinit / qdinit: gates)
+IN-CODEC variant (cfg fold=True; review/coordinator decision C, the error-feedback family): the removed part dE_t is NOT carried in D but
+folded into the NEXT write's pre-encode state and re-quantised by the real codec: X'_{t+1} = X_{t+1} - A_{t+1} dE_t, codes_{t+1} = Q(X'_{t+1})
+(s.reenc: the engine's own fit_codes + packing, dither phase of this step). The read at t+1 still sees E_t. Kind Z = fold path with dE = 0
+(control: every window write is re-encoded through the same path; its bytes vs the kernel's are counted).
 """
 import os, math, torch
 
 K = V = 128
 RANKS = (4, 8, 16, 32)
 NLAG = 32
+GROUP = int(os.environ.get('E185_GROUP', '32'))
+CG_EPS = (0.01, 0.1)        # codec-gain perturbation sizes (relative to the head's state rms)
 SW = 16; HOR = 64            # Exp 0 oracle: a sampled write every SW steps, tracked over HOR future reads
 SER_KEYS = ['a', 'bk2', 'live', 'has', 'e2', 'r2', 'vis2', 'visq2', 'iso'] + [f'{p}{r}' for r in (4, 8, 16, 32) for p in ('resV', 'resR', 'rcap')] + ['e2w'] + [f'ev{r}' for r in (4, 8, 16, 32)]
 # read-side keys (vis2, resV.., ...) refer to the PREVIOUS write's residual read by this step; write-side keys (e2w, ev<r>) to THIS write
@@ -76,9 +82,25 @@ def oracle_omega(qf, kf, af, bf):
 def read_out(D, q): return torch.einsum('nhk,nhkv->nhv', q, D)
 
 
+LINALG_CPU = os.environ.get('E185_LINALG_CPU', '1') == '1'   # batched SVD / QR of 128-row matrices: cuSOLVER loops per matrix (~ms each); LAPACK on the
+                                                                # host is ~10x faster for these batches (smoke: 0.2 steps/s with GPU linalg)
+
+
+def _svd(A, full=False):
+    if LINALG_CPU and A.is_cuda:
+        U, S, Vh = torch.linalg.svd(A.cpu(), full_matrices=full); return U.to(A.device), S.to(A.device), Vh.to(A.device)
+    return torch.linalg.svd(A, full_matrices=full)
+
+
+def _qr(A):
+    if LINALG_CPU and A.is_cuda:
+        Q, R = torch.linalg.qr(A.cpu()); return Q.to(A.device), R.to(A.device)
+    return torch.linalg.qr(A)
+
+
 def subspace(qbuf, r):
     """qbuf [n, Hk, Wq, K] -> U [n, Hk, K, r] (top-r left singular vectors of the K x Wq matrix, descending)"""
-    U, S, _ = torch.linalg.svd(qbuf.transpose(-1, -2).double(), full_matrices=False)
+    U, S, _ = _svd(qbuf.transpose(-1, -2).double())
     return U[..., :r].float()
 
 
@@ -87,9 +109,9 @@ def rand_basis(n, H, m, gen, dev, exclude=None):
     G = torch.randn(n, H, K, m, generator=gen, device=dev, dtype=torch.float64)
     if exclude is not None:
         Ex = exclude.double(); G = G - Ex @ (Ex.transpose(-1, -2) @ G)
-    Q, _ = torch.linalg.qr(G)
+    Q, _ = _qr(G)
     if exclude is not None:
-        Ex = exclude.double(); Q = Q - Ex @ (Ex.transpose(-1, -2) @ Q); Q, _ = torch.linalg.qr(Q)
+        Ex = exclude.double(); Q = Q - Ex @ (Ex.transpose(-1, -2) @ Q); Q, _ = _qr(Q)
     return Q.float()
 
 
@@ -177,7 +199,7 @@ class Hook:
         s.NL, s.H, s.Hk, s.REP, s.dev, s.seed, s.rank = NL, H, Hk, H // Hk, dev, seed, rank
         s.arms = {}; s.probe = []; s.record = {}; s.n = {}; s.live = set(); s.step_no = 0
         s.L = {}; s.P = {}; s.astats = {}; s.wq = 64; s._L = {}
-        s.G = None; s.Gsc = None; s.Gn0 = 0; s.fut = {}; s.recs = {}; s.orec = {}
+        s.G = None; s.Gsc = None; s.Gn0 = 0; s.fut = {}; s.recs = {}; s.orec = {}; s._hbc = {}
 
     def add_arm(s, slot, cfg):
         s.arms[slot] = dict(cfg); s.astats[slot] = dict(writes=0, target=0.0, rem=0.0, e2=0.0, avail=0.0, shortfall_heads=0, heads=0)
@@ -191,7 +213,8 @@ class Hook:
             rows = sorted(r for r, c in s.arms.items() if j in c['layers'])
             if rows:
                 s.L[j] = dict(rows=torch.tensor(rows, device=s.dev), idx={r: i for i, r in enumerate(rows)}, D=torch.zeros(len(rows), s.H, K, V, device=s.dev),
-                              qbuf=torch.zeros(len(rows), s.Hk, s.wq, K, device=s.dev), on=torch.zeros(len(rows), dtype=torch.bool))
+                              qbuf=torch.zeros(len(rows), s.Hk, s.wq, K, device=s.dev), on=torch.zeros(len(rows), dtype=torch.bool),
+                              fold=torch.tensor([bool(s.arms[r].get('fold')) for r in rows], dtype=torch.bool, device=s.dev))
             if s.probe:
                 n = len(s.probe); assert s.wq >= max(RANKS)
                 s.P[j] = dict(rows=torch.tensor(s.probe, device=s.dev), E=torch.zeros(n, s.H, K, V, device=s.dev), U=torch.zeros(n, s.Hk, K, max(RANKS), device=s.dev),
@@ -204,7 +227,7 @@ class Hook:
                 s.orec[j] = []
         s.ser = {j: [] for j in s.P}
         for r, c in s.arms.items():
-            if c['kind'] in ('X', 'Xw') and c['fut'] not in s.fut:
+            if c.get('fut') and c['fut'] not in s.fut:
                 import numpy as np
                 z = np.load(c['fut']); s.fut[c['fut']] = dict(n0=int(z['n0']), q=torch.tensor(z['q']).to(s.dev), k=torch.tensor(z['k']).to(s.dev),
                                                               a=torch.tensor(z['a']).to(s.dev), b=torch.tensor(z['b']).to(s.dev))   # [T, NL, Hk|H, (K)]
@@ -252,8 +275,30 @@ class Hook:
             assert i0 >= 0 and q.shape[0] == HOR, ('future record does not cover the reads', r, n_now[r], F['n0'], F['q'].shape)
             Q.append(q.repeat_interleave(s.REP, 1)); Kx.append(kk.repeat_interleave(s.REP, 1)); Aa.append(F['a'][i0:i0 + HOR, j].float()); Bb.append(F['b'][i0:i0 + HOR, j].float())
         Gm = oracle_reads(torch.cat(Q, 1), torch.cat(Kx, 1), torch.cat(Aa, 1), torch.cat(Bb, 1))      # [len(slots) * H, HOR, K]
-        U, sv, _ = torch.linalg.svd(Gm.transpose(-1, -2), full_matrices=True)
+        U, sv, _ = _svd(Gm.transpose(-1, -2), full=True)
         return Gm.reshape(len(slots), s.H, HOR, K), U.float().reshape(len(slots), s.H, K, K)
+
+    def _hist_bases(s, futs, j, n, g):
+        """per-history bases at write n of layer j (forced rows share the history's tokens): X / Xw from the recorded future reads, V = top-r subspace of
+        the history's own recorded queries up to n (the last wq; the record starts wq before t_b), O = random basis of V's complement, R = random
+        basis; one random draw per history and step (shared by its arms). Returns (dict of [n_hist, H, K, *]), row -> history index."""
+        u = sorted(set(futs)); hi = torch.tensor([u.index(f) for f in futs], device=s.dev)
+        key = (tuple(u), j, n, s.step_no)
+        if s._hbc.get('key') == key: return s._hbc['B'], hi
+        Q, Kx, Aa, Bb, QV = [], [], [], [], []
+        for f in u:
+            F = s.fut[f]; i0 = n + 1 - F['n0']
+            assert i0 >= 1 and F['q'].shape[0] >= i0 + HOR, ('future record does not cover the reads', f, n, F['n0'], F['q'].shape)
+            Q.append(F['q'][i0:i0 + HOR, j].float().repeat_interleave(s.REP, 1)); Kx.append(F['k'][i0:i0 + HOR, j].float().repeat_interleave(s.REP, 1))
+            Aa.append(F['a'][i0:i0 + HOR, j].float()); Bb.append(F['b'][i0:i0 + HOR, j].float())
+            QV.append(F['q'][max(0, i0 - s.wq):i0, j].float())                                       # queries up to n (inclusive), [<=wq, Hk, K]
+        nh = len(u)
+        Gm = oracle_reads(torch.cat(Q, 1), torch.cat(Kx, 1), torch.cat(Aa, 1), torch.cat(Bb, 1)).reshape(nh, s.H, HOR, K)
+        U, _, _ = _svd(Gm.reshape(nh * s.H, HOR, K).transpose(-1, -2), full=True); U = U.float().reshape(nh, s.H, K, K)
+        Vq = subspace(torch.stack(QV).permute(0, 2, 1, 3), s.rank).repeat_interleave(s.REP, 1)          # [nh, H, K, r]
+        Bh = dict(Gm=Gm, X=U[..., :s.rank], Xw=U[..., -s.rank:], V=Vq, O=rand_basis(nh, s.H, K - s.rank, g, s.dev, exclude=Vq), R=rand_basis(nh, s.H, K, g, s.dev))
+        s._hbc = dict(key=key, B=Bh)
+        return Bh, hi
 
     def _omega(s, slots, j, n_now, low=False):
         """oracle basis: top-r eigenvectors of Omega (X), or the last r (Xw: unread within the horizon)"""
@@ -270,38 +315,53 @@ class Hook:
         if rec:
             ri = torch.tensor(rec, device=s.dev)
             Lj['qbuf'][ri] = torch.cat([Lj['qbuf'][ri][:, :, 1:], q[rows[ri]][:, :, None]], 2)
-        on = (Lj['on'].to(s.dev) & live).nonzero()[:, 0]
+        on = (Lj['on'].to(s.dev) & live & ~Lj['fold']).nonzero()[:, 0]
         if on.numel():
             ro = rows[on]
             AD = apply_A(Lj['D'][on], k[ro].repeat_interleave(REP, 1), a[ro], be[ro])
             ov[ro] = (ov[ro].float() + read_out(AD, q[ro].repeat_interleave(REP, 1))).to(ov.dtype)
             Lj['D'][on] = AD
-        win = [i for i in i_live if inw(i) and s.mode_c[slots[i]] == 1 and s.arms[slots[i]]['kind'] != 'G']
+        isf = lambda i: bool(s.arms[slots[i]].get('fold'))
+        inwf = lambda i: s.arms[slots[i]]['t0'] <= s.n[slots[i]] <= s.arms[slots[i]]['t0'] + s.arms[slots[i]]['nw']     # fold rows: one more write folds the last dE
+        win = [i for i in i_live if (inwf(i) if isf(i) else inw(i)) and s.mode_c[slots[i]] == 1 and s.arms[slots[i]]['kind'] != 'G']
         if not win: return
-        wi = torch.tensor(win, device=s.dev); E = dec_O(s._L[j], d, rows[wi], te_all[rows[wi]], j) - X[rows[wi]]
+        wi = torch.tensor(win, device=s.dev); Xw_ = X[rows[wi]].clone()
+        fi = [x for x, i in enumerate(win) if isf(i)]
+        if fi:      # in-codec fold: X' = X - A dE_prev, re-encoded by the engine codec (bytes vs the kernel counted for the zero-correction check)
+            fx = torch.tensor(fi, device=s.dev); fr = wi[fx]; ro = rows[fr]
+            Xw_[fx] = Xw_[fx] - apply_A(Lj['D'][fr], k[ro].repeat_interleave(REP, 1), a[ro], be[ro])
+            c0, a0 = d['codes'][ro].clone(), d['aux'][ro].clone()
+            s.reenc(j, s._L[j], d, ro, Xw_[fx], te_all[ro])
+            dc = (c0 != d['codes'][ro]).flatten(1).sum(1) + (a0.view(torch.uint8) != d['aux'][ro].view(torch.uint8)).flatten(1).sum(1)
+            nb = c0[0].numel() + a0[0].numel() * a0.element_size()
+            for z, x in enumerate(fi):
+                A_ = s.astats[slots[win[x]]]; A_['reenc_bytes'] = A_.get('reenc_bytes', 0) + nb; A_['reenc_differ'] = A_.get('reenc_differ', 0) + int(dc[z])
+            Lj['D'][fr] = 0
+        E = dec_O(s._L[j], d, rows[wi], te_all[rows[wi]], j) - Xw_
+        win_rm = [x for x, i in enumerate(win) if inw(i) and s.arms[slots[i]]['kind'] != 'Z']    # writes whose residual is (partly) removed
         byk = {}
-        for x, i in enumerate(win): byk.setdefault(s.arms[slots[i]]['kind'], []).append((x, i))
+        for x in win_rm:
+            i = win[x]; c_ = s.arms[slots[i]]; byk.setdefault((c_['kind'], bool(c_.get('common')), bool(c_.get('fut')), bool(c_.get('fold'))), []).append((x, i))
         g = torch.Generator(device=s.dev); g.manual_seed((s.seed * 1000003 + j * 7919 + s.step_no) & 0x7FFFFFFF)
         perm = torch.randperm(V, generator=g, device=s.dev)
-        for kind, xs in byk.items():
+        for (kind, common, hasfut, fold), xs in byk.items():
             sel = torch.tensor([x for x, _ in xs], device=s.dev); it = torch.tensor([i for _, i in xs], device=s.dev); Ek = E[sel]; nk = len(xs)
-            sl_ = [slots[i] for _, i in xs]; cfg0 = s.arms[sl_[0]]
-            common = bool(cfg0.get('common')); hasfut = bool(cfg0.get('fut'))
-            assert all(bool(s.arms[r].get('common')) == common and bool(s.arms[r].get('fut')) == hasfut for r in sl_), 'mixed common / fut rows in one kind'
+            sl_ = [slots[i] for _, i in xs]
             e2 = (Ek * Ek).sum((-2, -1)); target = e2 * (s.rank / K)
-            Gm = None
-            if hasfut or (common and kind != 'F'): Gm, Uo = s._oracle(sl_, j, s.n)
-            B = {}
+            Gm = None; B = {}
+            if hasfut:      # forced rows: every basis is computed ONCE per history (shared future record) and step, then gathered per row
+                Bh, hi = s._hist_bases([s.arms[r]['fut'] for r in sl_], j, s.n[sl_[0]], g)
+                Gm = Bh['Gm'][hi]
+                for kd in ('X', 'Xw', 'V', 'O', 'R'): B[kd] = Bh[kd][hi]
             def basis(kd):
                 if kd in B: return B[kd]
                 if kd in ('V', 'O') and 'U' not in B: B['U'] = subspace(Lj['qbuf'][it], s.rank).repeat_interleave(REP, 1)
                 if kd == 'V': B[kd] = B['U']
                 elif kd == 'O': B[kd] = rand_basis(nk, s.H, K - s.rank, g, s.dev, exclude=B['U'])
                 elif kd == 'R': B[kd] = rand_basis(nk, s.H, K, g, s.dev)
-                elif kd == 'X': B[kd] = Uo[..., :s.rank]
-                elif kd == 'Xw': B[kd] = Uo[..., -s.rank:]
                 else: raise ValueError(kd)
                 return B[kd]
+            assert not common or hasfut, 'common target needs the future record'
             if kind == 'F': dE, att = removal_F(Ek); target = e2; avail = e2
             else:
                 if common:      # common attainable target: the energy every compared basis can remove from THIS residual (review v2)
@@ -313,7 +373,8 @@ class Hook:
             if Gm is not None:      # manipulation check: future-read energy of the residual and of the removed part (recorded reads, HOR)
                 rr_ = torch.einsum('nhsk,nhkv->nhsv', Gm, dE).pow(2).sum((-2, -1))
                 re_ = torch.einsum('nhsk,nhkv->nhsv', Gm, Ek).pow(2).sum((-2, -1))
-            Lj['D'][it] -= dE; Lj['on'][it.cpu()] = True
+            if fold: Lj['D'][it] = dE            # pending: folded into the next write's pre-encode state
+            else: Lj['D'][it] -= dE; Lj['on'][it.cpu()] = True
             for z, (_, i) in enumerate(xs):
                 A_ = s.astats[slots[i]]; A_['writes'] += 1; A_['heads'] += s.H
                 A_['target'] += float(target[z].sum()); A_['rem'] += float(att[z].sum()); A_['e2'] += float(e2[z].sum()); A_['avail'] += float(avail[z].sum())
@@ -394,7 +455,8 @@ class Hook:
             abar = Pj['abuf'].mean(-1)                                                              # [n, H]
             heff = sum(abar ** (2 * i) for i in range(HOR))
             caus = torch.einsum('nhwk,nhkv->nhwv', Pj['rbuf'], E).pow(2).sum((-2, -1)) * heff / s.wq   # causal full-rank estimate of the oracle
-            s_ = dict(n=nrow, j=j, live=mm.clone(), P=E.clone(), e2=(E * E).sum((-2, -1)), erow=(E * E).sum(-1).half(),
+            cg = s.cgain(j, s._L[j], X[rows], te_all[rows]) if getattr(s, 'cgain', None) else {}      # codec gain per head (coordinator 12-21)
+            s_ = dict(n=nrow, j=j, live=mm.clone(), P=E.clone(), **{f'cg{e_}': v_ for e_, v_ in cg.items()}, e2=(E * E).sum((-2, -1)), erow=(E * E).sum(-1).half(),
                       ev={rk: (UE[:, :, :rk] ** 2).sum((-2, -1)) for rk in RANKS}, causal=caus, oracle=torch.zeros(n, s.H, device=s.dev),
                       oraclew=torch.zeros(n, s.H, device=s.dev), wcov=torch.zeros(n, dtype=torch.long, device=s.dev), steps=0, rows=list(slots))
             Pj['slots'].append(s_)
@@ -416,6 +478,7 @@ class Hook:
             if sl:
                 out[f'L{j}_or_n'] = torch.tensor([x['n'] for x in sl]).numpy()
                 for nm in ('live', 'e2', 'causal', 'oracle', 'oraclew', 'wcov'): out[f'L{j}_or_{nm}'] = torch.stack([x[nm].float() for x in sl]).numpy()
+                for nm in [k_ for k_ in sl[0] if k_.startswith('cg')]: out[f'L{j}_or_{nm}'] = torch.stack([x[nm].float().cpu() for x in sl]).numpy()
                 out[f'L{j}_or_erow'] = torch.stack([x['erow'] for x in sl]).float().numpy()
                 for rk in RANKS: out[f'L{j}_or_ev{rk}'] = torch.stack([x['ev'][rk].float().cpu() for x in sl]).numpy()
         out['probe_slots'] = torch.tensor(s.probe).numpy()
@@ -453,3 +516,41 @@ def install(hook, ls126, d170, GS):
         hook.layer(j, qc, kc, gc, bc, o, d, SS, l2, m, run, te_all)
 
     ls126.step_ls = step_ls_h
+
+    @torch.no_grad()
+    def reenc(j, L, d, ro, Xp, te):
+        """engine codec re-encode of the pre-encode states Xp [n, H, K, V] of rows ro (ls126._write arithmetic: statecodecs.fit_codes as patched
+        by d170 for the quad dither, phase = this step's encode count te per row; packed98 packing); queue untouched"""
+        import statecodecs as C, packed98 as P, pre126 as PR
+        bits = torch.tensor(list(L.bits), dtype=torch.int32, device=Xp.device); w = L.w.to(Xp.device)
+        for t in sorted(set(te.tolist())):
+            sel = (te == t).nonzero()[:, 0]; g = ro[sel]; x = Xp[sel]; R = g.numel()
+            d170.CUR['layer'] = j; d170.CUR['t'] = int(t)
+            _, z, r_full, c, _i = C.fit_codes(x, bits, w, GROUP, None)
+            for b, (hs, cidx, aidx) in PR._plan(L, x.device).items():
+                n = hs.numel()
+                if b == 32: d['aux'][g[:, None, None], aidx[None]] = x[:, hs].float().contiguous().view(torch.float16).reshape(R, n, -1); continue
+                if b == 16: d['aux'][g[:, None, None], aidx[None]] = x[:, hs].half().reshape(R, n, -1); continue
+                zz = z[:, hs]; off = (zz + 3) / 2 if b == 2 else zz + (2 ** (b - 1) - 1)
+                d['codes'][g[:, None, None], cidx[None]] = P.pack_codes(off.reshape(R * n, *off.shape[2:]), b).reshape(R, n, -1)
+                rr = r_full[:, hs][..., ::32] if b == 2 else r_full[:, hs][..., :1]
+                d['aux'][g[:, None, None], aidx[None]] = torch.cat([rr.half().reshape(R, n, -1), c[:, hs].half().reshape(R, n, -1)], 2)
+    hook.reenc = reenc
+
+    @torch.no_grad()
+    def cgain(j, L, X, te):
+        """codec gain per (row, head): ||dec(Q(X + delta)) - dec(Q(X))||_F / ||delta||_F, delta = eps rms_head(X) N(0,1) (fixed seed per layer),
+        eps in CG_EPS; the engine codec (fit_codes as patched by d170, phase te per row). Nothing is written."""
+        import statecodecs as C
+        bits = torch.tensor(list(L.bits), dtype=torch.int32, device=X.device); w = L.w.to(X.device); out = {}
+        gen = torch.Generator(device=X.device); gen.manual_seed(185000 + j)
+        nz = torch.randn(X.shape, generator=gen, device=X.device); rms = X.float().pow(2).mean((-2, -1), keepdim=True).sqrt()
+        res = {e: torch.zeros(X.shape[0], X.shape[1], device=X.device) for e in CG_EPS}
+        for t in sorted(set(te.tolist())):
+            sel = (te == t).nonzero()[:, 0]; d170.CUR['layer'] = j; d170.CUR['t'] = int(t)
+            x = X[sel].float(); d0 = C.fit_codes(x, bits, w, GROUP, None)[0].float()
+            for e in CG_EPS:
+                dl = e * rms[sel] * nz[sel]; d1 = C.fit_codes(x + dl, bits, w, GROUP, None)[0].float()
+                res[e][sel] = (d1 - d0).pow(2).sum((-2, -1)).sqrt() / dl.pow(2).sum((-2, -1)).sqrt().clamp_min(1e-30)
+        return {str(e): v for e, v in res.items()}
+    hook.cgain = cgain

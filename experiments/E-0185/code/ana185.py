@@ -116,14 +116,16 @@ def ordering(files, plan):
             n_ = z[f'L{j}_or_n']; live = z[f'L{j}_or_live'] > 0; e2 = z[f'L{j}_or_e2']; ca = z[f'L{j}_or_causal']; orc = z[f'L{j}_or_oracle']
             orw = z[f'L{j}_or_oraclew']; wc = z[f'L{j}_or_wcov']; er = z[f'L{j}_or_erow']; ev = z[f'L{j}_or_ev8']
             omg = (er * om[None, None]).sum(-1)                           # [slots, n, H]
+            cg1 = z[f'L{j}_or_cg0.01'] if f'L{j}_or_cg0.01' in z else np.full(e2.shape, np.nan); cg2 = z[f'L{j}_or_cg0.1'] if f'L{j}_or_cg0.1' in z else np.full(e2.shape, np.nan)
             for si in range(len(n_)):
                 for r in range(nrow):
                     if not live[si, r].all(): continue
                     for h in range(e2.shape[-1]):
-                        recs.append((hid + r, j, int(n_[si]), h, int(plan[j][0][h]), e2[si, r, h], omg[si, r, h], ca[si, r, h], ev[si, r, h], orc[si, r, h], orw[si, r, h], wc[si, r] >= 64))
+                        recs.append((hid + r, j, int(n_[si]), h, int(plan[j][0][h]), e2[si, r, h], omg[si, r, h], ca[si, r, h], ev[si, r, h], orc[si, r, h], orw[si, r, h], wc[si, r] >= 64,
+                                     cg1[si, r, h], cg2[si, r, h]))
         hid += nrow
     import pandas as pd
-    df = pd.DataFrame(recs, columns=['hist', 'layer', 'n', 'head', 'bits'] + list(PRED) + ['oracle', 'oraclew', 'wok'])
+    df = pd.DataFrame(recs, columns=['hist', 'layer', 'n', 'head', 'bits'] + list(PRED) + ['oracle', 'oraclew', 'wok', 'cg01', 'cg1'])
     if len(df) == 0: return dict(summary='no slots')
     out = dict(n_slots=int(len(df)), n_hist=int(df['hist'].nunique()), A={}, B={}, summary={}, by_bits={})
 
@@ -148,6 +150,13 @@ def ordering(files, plan):
                 res[f'{x}_minus_{y_}'] = boot(fin((per[x] - per[y_]).values))
             out[mode][tgt] = res
         out['by_bits'][tgt] = {int(b): {p_: spearman(g_[p_].values, g_[tgt].values) for p_ in PRED} for b, g_ in d.groupby('bits')}
+    # codec gain (coordinator 12-21; report only): per head medians over slots/histories, by width; read-visibility = oracle / e2
+    hd = df.assign(vis=df['oracle'] / df['e2'].clip(lower=1e-30)).groupby(['layer', 'head', 'bits'])[['cg01', 'cg1', 'vis', 'e2', 'oracle']].median().reset_index()
+    out['codec_gain'] = dict(by_bits={int(b): dict(cg01=float(g_['cg01'].median()), cg1=float(g_['cg1'].median()), vis=float(g_['vis'].median()), n_heads=int(len(g_)))
+                                      for b, g_ in hd.groupby('bits')},
+                             rho_heads_cg01_vs_vis=spearman(hd['cg01'].values, hd['vis'].values), rho_heads_cg01_vs_oracle=spearman(hd['cg01'].values, hd['oracle'].values),
+                             rho_heads_cg01_vs_e2=spearman(hd['cg01'].values, hd['e2'].values),
+                             heads=hd.round(6).to_dict(orient='records'))
     A = out['A']['oracle']
     out['summary'] = dict(rho_A_oracle={p: A[f'rho_{p}']['m'] for p in PRED}, causal_minus_e2_A=A['causal_minus_e2'], causal_minus_omega_A=A['causal_minus_omega'],
                           CAUSAL_CAPTURES=bool(excl0(A['causal_minus_e2']) and A['causal_minus_e2']['m'] > 0),
@@ -163,10 +172,12 @@ def gates(a):
     G, E_, H = load('gpar_g_'), load('gpar_e_'), load('gparh_e_')
     out['parity'] = dict(graph_vs_eager=sum(G[k]['gen'] == E_[k]['gen'] for k in G if k in E_), eager_vs_nullhook=sum(E_[k]['gen'] == H[k]['gen'] for k in E_ if k in H), n=len(E_))
     def klwin(r, ref_rows, lo, hi):
-        p, others = ref_rows
-        n_same = min(next((i for i in range(min(len(o['gen']), len(p['gen']))) if o['gen'][i] != p['gen'][i]), min(len(o['gen']), len(p['gen']))) for o in others)
-        s0 = others[0]['stat_from']; win = [i for i in range(len(others[0]['st'])) if lo <= s0 + i < min(hi, n_same + 1)]
-        return [float(np.mean([o['st'][i][4] for i in win])) if win else None for o in others] + [len(win), n_same]
+        # st[i] is the step with n = len(gen) = s0 + i (s0 = max(1, stat_from): the first decode step is n = 1), whose distribution emits gen[n]
+        # from the context gen[:n]; the window runs until the CHANNEL row's first token divergence from the reference (inclusive: same context)
+        p, others = ref_rows; o = others[0]
+        n_same = next((i for i in range(min(len(o['gen']), len(p['gen']))) if o['gen'][i] != p['gen'][i]), min(len(o['gen']), len(p['gen'])))
+        s0 = max(1, others[0]['stat_from']); win = [i for i in range(len(others[0]['st'])) if lo <= s0 + i < min(hi, n_same + 1)]
+        return [float(np.mean([o_['st'][i][4] for i in win])) if win else None for o_ in others] + [len(win), n_same]
     for tag, (A, B, C) in (('G0', ('PERT', 'DIN', 'EX')), ('G0q', ('DIRECT', 'DCH', 'BASE'))):
         g0 = load('g0q_' if tag == 'G0q' else 'g0_'); res = []
         for k, r in g0.items():
@@ -228,12 +239,13 @@ def exp1(a):
         else: y = dict(y=float(fmt_ok_text(tok.decode(g), m['task'], P[m['item']].get('required_keys', []))), stop=float(r['stopped']))
         by[h][m['arm']] = y
     for r in rows(a.dir, 'x1Tf_*.jsonl') + rows(a.dir, 'x1Af_*.jsonl'):
-        m = r['meta']; h = (m['hid'], m['window']); s0 = r['stat_from']; t_b = m['t_b']; W = m['W']
+        m = r['meta']; h = (m['hid'], m['window']); s0 = max(1, r['stat_from']); t_b = m['t_b']; W = m['W']
         w = [r['st'][i][4] for i in range(len(r['st'])) if t_b <= s0 + i < t_b + W]
         kl[h][m['arm']] = float(np.mean(w)) if w else np.nan
         st = r.get('arm_stats')
         if st and st.get('writes'):
-            for k in ('rem', 'target', 'avail', 'e2'): ast[(m['window'], m['arm'])][k].append(st[k])
+            for k in ('rem', 'target', 'avail', 'e2', 'read_rem', 'read_e'): ast[(m['window'], m['arm'])][k].append(st.get(k, np.nan))
+            ast[(m['window'], m['arm'])]['hid'].append(m['hid'])
             ast[(m['window'], m['arm'])]['short'].append(st['shortfall_heads'] / max(st['heads'], 1))
     out = dict(level={}, rescue={}, dkl={}, contrasts={}, energy={}, decision={})
     for win in ('T', 'A'):
@@ -243,8 +255,12 @@ def exp1(a):
         if win == 'T': out['level']['T_y4k_diagnostic'] = {an: boot([by[h][an]['y4k'] for h in H if an in by[h]]) for an in armsF}
         out['rescue'][win] = {an: boot([by[h][an]['y'] - by[h]['R0']['y'] for h in H if an in by[h]]) for an in armsF if an != 'R0'}
         dk = lambda an, hs: [kl[h]['R0'] - kl[h][an] for h in hs if an in kl[h] and np.isfinite(kl[h][an])]
-        out['dkl'][win] = {an: boot(dk(an, HK)) for an in armsK if an not in ('R0', 'EX')}
+        out['dkl'][win] = {an: boot(dk(an, HK)) for an in armsK if an not in ('R0', 'EX', 'FLOOR')}
         out['dkl'][win]['R0_level'] = boot([kl[h]['R0'] for h in HK])
+        # engine floor (coordinator, after G0q): an arm counts only if its dKL exceeds the per-history FLOOR KL (KL(R0 || FLOOR)), CI excl 0
+        out.setdefault('vs_floor', {})[win] = {an: boot([kl[h]['R0'] - kl[h][an] - kl[h]['FLOOR'] for h in HK if an in kl[h] and 'FLOOR' in kl[h] and np.isfinite(kl[h][an])])
+                                              for an in armsK if an not in ('R0', 'EX', 'FLOOR')}
+        out['dkl'][win]['FLOOR_level'] = boot([kl[h]['FLOOR'] for h in HK if 'FLOOR' in kl[h]])
         diff = lambda x, y_: boot([kl[h][y_] - kl[h][x] for h in HK if x in kl[h] and y_ in kl[h]])         # dKL(x) - dKL(y)
         C = {f'{x}-{y_}': diff(x, y_) for x, y_ in (('X_W', 'R_W'), ('X_W', 'Xw_W'), ('X_W', 'O_W'), ('V_W', 'R_W'), ('V_W', 'O_W'), ('X_W', 'V_W'), ('X_W', 'X_1'), ('V_W', 'V_1'))}
         for g in ('G0', 'G1', 'G2', 'G3', 'G4'):
@@ -253,20 +269,42 @@ def exp1(a):
         CB = {f'{x}-{y_}': Bb(x, y_) for x, y_ in (('V_end', 'R_end'), ('V_end', 'O_end'), ('V_256', 'R_256'), ('V_end', 'V_256'), ('F_end', 'R0'), ('EX', 'R0'))}
         out['contrasts'][win] = dict(dkl=C, behav=CB)
         out['energy'][win] = {an: dict(rem_over_e2=float(np.sum(v['rem']) / max(np.sum(v['e2']), 1e-30)), rem_over_target=float(np.sum(v['rem']) / max(np.sum(v['target']), 1e-30)),
-                                       attainable_over_target=float(np.sum(v['avail']) / max(np.sum(v['target']), 1e-30)), shortfall_head_frac=float(np.mean(v['short'])), n=len(v['rem']))
+                                       attainable_over_target=float(np.sum(v['avail']) / max(np.sum(v['target']), 1e-30)), shortfall_head_frac=float(np.mean(v['short'])), n=len(v['rem']),
+                                       read_frac=float(np.nansum(v['read_rem']) / np.nansum(v['read_e'])) if np.isfinite(np.nansum(v['read_e'])) and np.nansum(v['read_e']) > 0 else None)
                               for (w_, an), v in ast.items() if w_ == win}
+        EN = out['energy'][win]
+        def matched(x, y_):     # energy-matching gate (review v2): removed energy / residual energy within 5 % between the compared arms
+            if x not in EN or y_ not in EN or not EN[y_]['rem_over_e2']: return False
+            return abs(EN[x]['rem_over_e2'] / EN[y_]['rem_over_e2'] - 1) <= 0.05
         fr = [kl[h]['F_W'] / kl[h]['R0'] for h in HK if kl[h].get('R0', 0) > 0 and 'F_W' in kl[h]]
         g1 = float(np.median(fr)) if fr else None; dF = out['dkl'][win].get('F_W', dict(n=0))
         dec = dict(G1_median_KL_ratio_F=g1, G1_pass=g1 is not None and g1 <= 0.25, F_strength=dF, F_adequate=bool(excl0(dF) and dF['m'] > 0))
         pos = lambda b: b is not None and excl0(b) and b['m'] > 0
         xr, xw = C['X_W-R_W'], C['X_W-Xw_W']
+        # equivalence (review v2): paired ratio (dKL_X - dKL_R) / dKL_F bootstrapped jointly over histories; margin = half the oracle capture gap
+        HP = [h for h in HK if all(x in kl[h] and np.isfinite(kl[h][x]) for x in ('X_W', 'R_W', 'F_W'))]
+        num = np.array([kl[h]['R_W'] - kl[h]['X_W'] for h in HP]); den = np.array([kl[h]['R0'] - kl[h]['F_W'] for h in HP])
+        rel = None
+        if len(HP):
+            rng = np.random.default_rng(0); ix = rng.integers(0, len(HP), (NB, len(HP)))
+            bs = num[ix].mean(1) / np.where(den[ix].mean(1) == 0, np.nan, den[ix].mean(1))
+            rel = dict(m=float(num.mean() / den.mean()) if den.mean() else None, lo=float(np.nanpercentile(bs, 2.5)), hi=float(np.nanpercentile(bs, 97.5)), n=len(HP))
+        cX, cR = (EN.get('X_W') or {}).get('read_frac'), (EN.get('R_W') or {}).get('read_frac')
+        margin = 0.5 * (cX - cR) if (cX is not None and cR is not None) else None
+        dec.update(rel_X_minus_R_over_F=rel, oracle_capture=dict(X=cX, R=cR, Xw=(EN.get('Xw_W') or {}).get('read_frac'), V=(EN.get('V_W') or {}).get('read_frac'),
+                                                                   O=(EN.get('O_W') or {}).get('read_frac')), equivalence_margin=margin,
+                   energy_matched=dict(X_R=matched('X_W', 'R_W'), X_Xw=matched('X_W', 'Xw_W'), V_R=matched('V_W', 'R_W'), V_O=matched('V_W', 'O_W')))
         if not (dec['G1_pass'] and dec['F_adequate']): mech = 'INADEQUATE (channel gate or F strength failed): nothing read'
+        elif not (dec['energy_matched']['X_R'] and dec['energy_matched']['X_Xw']): mech = 'WITHHELD (removed energy not matched within 5 %)'
         elif pos(xr) and pos(xw): mech = 'SUPPORTED (oracle read-visible part carries the damage)'
-        elif (not excl0(xr)) and abs(xr['m']) < dF['m'] / 3: mech = 'REJECTED (oracle X == R at adequate F strength)'
+        elif margin is None or margin < 0.05: mech = 'UNINFORMATIVE (oracle capture gap too small for an equivalence test)'
+        elif rel and rel['lo'] is not None and -margin < rel['lo'] and rel['hi'] < margin: mech = 'REJECTED (X - R equivalent to 0 within the margin, at adequate F strength)'
         else: mech = 'UNRESOLVED'
         dec['mechanism_oracle'] = mech
         dX, dV = out['dkl'][win].get('X_W'), out['dkl'][win].get('V_W')
-        dec['causal_adequate'] = bool(pos(C['V_W-R_W']) and pos(C['V_W-O_W']) and dX and dV and dX['m'] > 0 and dV['m'] >= 0.5 * dX['m'])
+        dec['causal_adequate'] = bool(pos(C['V_W-R_W']) and pos(C['V_W-O_W']) and dX and dV and dX['m'] > 0 and dV['m'] >= 0.5 * dX['m'] and dec['energy_matched']['V_R'] and dec['energy_matched']['V_O'])
+        dec['causal_direction_capture'] = (cV / cX) if ((cV := (EN.get('V_W') or {}).get('read_frac')) is not None and cX) else None
+        dec['free_arms_go'] = bool(mech.startswith('SUPPORTED') and dec['causal_adequate'])
         dec['V_over_X'] = (dV['m'] / dX['m']) if (dX and dV and dX['m']) else None
         dec['sustained'] = dict(X=C['X_W-X_1'], V=C['V_W-V_1'])
         g2 = pos(out['rescue'][win].get('EX')); dec['G2_EX_rescue'] = out['rescue'][win].get('EX'); dec['G2_pass'] = g2

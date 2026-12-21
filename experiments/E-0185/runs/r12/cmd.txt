@@ -1,0 +1,1 @@
+WAIT=1 PLAN=B2T bash experiments/E-0185/code/sjob185.sh x4b_00 160

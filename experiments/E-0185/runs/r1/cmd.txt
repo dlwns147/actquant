@@ -1,0 +1,1 @@
+WAIT=1 SPECN=gpar_00 bash experiments/E-0185/code/sjob185.sh gpar_g_00 16

@@ -1,0 +1,1 @@
+WAIT=1 bash experiments/E-0185/code/sjob185.sh g0q_00 12 --no-graph

@@ -1,0 +1,1 @@
+WAIT=1 bash experiments/E-0185/code/sjobcmd185.sh sens_smoke 'python -u code/sens185.py --inp out/e0gen_00.jsonl --outdir sens_smoke --max 1 > logs/sens_smoke.log 2>&1'

@@ -1,0 +1,1 @@
+WAIT=1 SPECN=gparh_00 bash experiments/E-0185/code/sjob185.sh gparh_e_00 16 --no-graph

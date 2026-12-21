@@ -126,7 +126,7 @@ U8 = HK.subspace(Qs, 8); qq = Qs[:, :, -1]
 check('T5 last query inside U (rank = #queries)', torch.allclose((U8 @ (U8.transpose(-1, -2) @ qq[..., None]))[..., 0], qq, atol=1e-5))
 
 # ---------------- T6 toy engine through Hook.layer (fp16 'codec' on 16-bit heads, no PW queue): channel algebra end to end
-Hh, Hk = 4, 2; REP = Hh // Hk; m = 6; NL = 1
+Hh, Hk = 4, 2; REP = Hh // Hk; m = 10; NL = 1
 Lt = FakeL([16] * Hh); dev = 'cpu'
 dt = dict(codes=torch.zeros(m, 0, dtype=torch.uint8), aux=torch.zeros(m, Lt.NA, dtype=torch.float16), mode=torch.ones(m, dtype=torch.int32))
 S0 = torch.randn(Hh, K, V) * 0.3
@@ -164,6 +164,16 @@ hk.add_arm(1, dict(kind='F', layers=[0], t0=t0, nw=10 ** 9))
 hk.add_arm(2, dict(kind='X', layers=[0], t0=t0, nw=16, fut=f'{os.environ.get("TMPD", "/tmp")}/fut185_test.npz'))
 hk.add_arm(3, dict(kind='V', layers=[0], t0=t0, nw=16))
 hk.add_arm(4, dict(kind='G', layers=[0], t0=10 ** 9, nw=0))
+FUT = f'{os.environ.get("TMPD", "/tmp")}/fut185_test.npz'
+hk.add_arm(6, dict(kind='X', layers=[0], t0=t0, nw=16, fut=FUT, common=True))      # common attainable target (review v2)
+hk.add_arm(7, dict(kind='R', layers=[0], t0=t0, nw=16, fut=FUT, common=True))
+hk.add_arm(8, dict(kind='Z', layers=[0], t0=t0, nw=30, fold=True))                 # in-codec fold path, zero correction
+hk.add_arm(9, dict(kind='F', layers=[0], t0=t0, nw=30, fold=True))                 # in-codec full error feedback
+def toy_reenc(j, L, d, ro, Xp, te): d['aux'][ro] = Xp.half().reshape(ro.numel(), -1)
+hk.reenc = toy_reenc
+def toy_cgain(j, L, X, te):
+    dl = 0.01 * torch.randn(X.shape); return {'0.01': ((X + dl).half().float() - X.half().float()).pow(2).sum((-2, -1)).sqrt() / dl.pow(2).sum((-2, -1)).sqrt()}
+hk.cgain = toy_cgain
 hk.wq = 32; hk.add_probe(0); hk.finalize(m); hk._L = {0: Lt}
 GS_ = torch.randn(1, 2, T, NL, Hh, V) * 0.1; hk.G = GS_; hk.Gn0 = 0
 gq = torch.Generator().manual_seed(5)
@@ -195,8 +205,18 @@ for t in range(T):
         a_ = gc.view(m, Hh)[:1].double().exp(); b_ = bc.view(m, Hh)[:1].double()
         if t > t0 or True:
             Sref_n, oref = gdn(Sref[None], q_, k_, vc.view(m, Hh, V)[:1].double(), a_, b_); Sref = Sref_n[0]; refo.append(oref[0])
+A6, A7 = hk.astats[6], hk.astats[7]
+check('T6 common target: X and R rows remove the same energy (identical residuals), <= r/K e2, rem == target',
+      abs(A6['target'] / A7['target'] - 1) < 1e-4 and A6['target'] <= A6['e2'] * 8 / K * (1 + 1e-6) and abs(A6['rem'] / A6['target'] - 1) < 0.02 and abs(A7['rem'] / A7['target'] - 1) < 0.02,
+      f"target X {A6['target']:.4e} R {A7['target']:.4e} rho*e2 {A6['e2'] * 8 / K:.4e} rem/target {A6['rem'] / A6['target']:.4f} {A7['rem'] / A7['target']:.4f}")
+check('T6 manipulation check: X removes a larger share of the future-read energy than R', A6['read_rem'] / A6['read_e'] > 2 * A7['read_rem'] / A7['read_e'],
+      f"X {A6['read_rem'] / A6['read_e']:.4f} R {A7['read_rem'] / A7['read_e']:.4f}")
+o_Z = torch.stack(outs[8]); check('T6 fold Z (re-encode, zero correction) == deployed bitwise', torch.equal(o_Z, torch.stack(outs[0])) and hk.astats[8]['reenc_differ'] == 0, f"bytes differ {hk.astats[8].get('reenc_differ')}")
 o_dep = torch.stack(outs[0][t0:]); o_F = torch.stack(outs[1][t0:]); o_ref = torch.stack(refo).float()
 eF = float((o_F - o_ref).abs().max()); eD = float((o_dep - o_ref).abs().max())
+o_FB = torch.stack(outs[9][t0 + 5:t0 + 30]); o_rf = o_ref[5:30]; o_dp = torch.stack(outs[0][t0 + 5:t0 + 30])
+eFB, eDP = float((o_FB - o_rf).pow(2).mean().sqrt()), float((o_dp - o_rf).pow(2).mean().sqrt())
+check('T6 fold F (error feedback, re-quantised) tracks exact-from-t0 better than deployed', eFB < 0.7 * eDP and torch.equal(torch.stack(outs[9][:t0 + 1]), torch.stack(outs[0][:t0 + 1])), f'rms FB {eFB:.2e} deployed {eDP:.2e}')
 check('T6 F to end == exact from t0 (channel algebra, fp32)', eF < 2e-4 and eD > 20 * eF, f'F {eF:.2e} deployed {eD:.2e}')
 o_W = torch.stack(outs[3]); check('T6 V window rows equal deployed before t0', torch.equal(o_W[:t0], torch.stack(outs[0][:t0])))
 eG = float((torch.stack(outs[4][t0:]) - torch.stack(outs[5][t0:])).abs().max()); eG0 = float((torch.stack(outs[4][t0:]) - o_dep).abs().max())
@@ -231,6 +251,7 @@ for s_ in range(1, HK.HOR + 1):
     orc += (c * c).sum(-1); orw += ((GS_[0, :, n0_ + s_, 0].double() * c[None]).sum(-1) ** 2).mean(0)
 check('T6 probe oracle slot == brute force', torch.allclose(sl0['oracle'][0].double(), orc, rtol=1e-3), f"{float(((sl0['oracle'][0].double() - orc) / orc).abs().max()):.1e}")
 check('T6 probe Fisher-weighted oracle == brute force', torch.allclose(sl0['oraclew'][0].double(), orw, rtol=1e-3), f"{float(((sl0['oraclew'][0].double() - orw) / orw).abs().max()):.1e}")
+check('T6 probe codec gain recorded per slot (toy fp16 codec: ~1)', 'cg0.01' in sl0 and 0.8 < float(sl0['cg0.01'].mean()) < 1.2, f"{float(sl0['cg0.01'].mean()):.3f}")
 check('T6 probe series recorded', len(hk.ser[0]) == T and hk.ser[0][-1].shape == (len(HK.SER_KEYS), 1, Hh))
 # probe: vis2 at step t = ||E_{t-1}^T r_t||^2 with E = fp16(st) - st of row 0 -> recompute on the fly is hard after the fact; check internal consistency
 last = hk.ser[0][-1].float(); kx = {kk: i for i, kk in enumerate(HK.SER_KEYS)}

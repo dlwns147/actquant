@@ -183,16 +183,15 @@ def x4(a, tok):
 
 # ------------------------------------------------------------------ Exp 1
 def forced_arms(t_b, W, fut):
-    A = [('R0', None, []), ('EX', None, [f'stopq@{L2S(ALL)}']), ('F_W', dict(kind='F', layers=ALL, t0=t_b, nw=W), [])]
+    """every removal arm on forced rows carries the history's future record (manipulation check: share of the future-read energy removed)
+    and, except F, the COMMON attainable target (review v2): per write and head the energy every compared basis X, Xw, V, O, R can remove"""
+    A = [('R0', None, []), ('EX', None, [f'stopq@{L2S(ALL)}']), ('F_W', dict(kind='F', layers=ALL, t0=t_b, nw=W, fut=fut), []),
+         ('FLOOR', None, [f'qperturb:{t_b}:0.001@{L2S(ALL)}'])]      # engine rounding floor (g0qd): KL(R0 || FLOOR), klref = R0
     for k, nw in (('X', 1), ('X', W), ('Xw', W), ('V', 1), ('V', W), ('O', W), ('R', W)):
-        c = dict(kind=k, layers=ALL, t0=t_b, nw=nw)
-        if k in ('X', 'Xw'): c['fut'] = fut
-        A.append((f"{k}_{'1' if nw == 1 else 'W'}", c, []))
+        A.append((f"{k}_{'1' if nw == 1 else 'W'}", dict(kind=k, layers=ALL, t0=t_b, nw=nw, fut=fut, common=True), []))
     for g, Lg in GROUPS.items():
         for k in ('X', 'V', 'R'):
-            c = dict(kind=k, layers=Lg, t0=t_b, nw=W)
-            if k == 'X': c['fut'] = fut
-            A.append((f'{k}_{g}_W', c, []))
+            A.append((f'{k}_{g}_W', dict(kind=k, layers=Lg, t0=t_b, nw=W, fut=fut, common=True), []))
     return A
 
 
@@ -239,7 +238,7 @@ def exp1(a, tok):
             if hid in Wd:
                 W = Wd[hid]
                 fog.append([row(f'{hid}{win}f_{an}', f'{hid}{win}f', ids, seed, t_b, acts, hist=hist, after='forced', n_end=t_b + W + 1,
-                                klref=None if an == 'EX' else f'{hid}{win}f_EX', arm=arm, meta=dict(meta, arm=an, row='forced', W=W))
+                                klref=None if an == 'EX' else (f'{hid}{win}f_R0' if an == 'FLOOR' else f'{hid}{win}f_EX'), arm=arm, meta=dict(meta, arm=an, row='forced', W=W))
                             for an, arm, acts in forced_arms(t_b, W, fut[hid])])
             frg.append([row(f'{hid}{win}_{an}', f'{hid}{win}', ids, seed, t_b, acts, hist=hist[:t_b], n_end=16384, arm=arm, meta=dict(meta, arm=an, row='free'))
                         for an, arm, acts in free_arms(t_b)])
