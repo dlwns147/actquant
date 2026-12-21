@@ -57,3 +57,11 @@
   (the progress toward the goal, its root cause, the comparisons) under its direction (D ids: what to do next, why, the decisive test), and a
   blocker (B id) only when the running step cannot answer its question.
   you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,
+<!-- Rebuilt from templates/LAB.md at kit updates (scripts/kit_sync.py); project: fields carried forward. -->
+  status hook; also the Resume and process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
+  (one answer per review; a second is refused). Advice, not a vote:
+  6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
+- Kit problem (a kit file that misbehaves, a helper or rule you are about to add because the kit lacks it, a kit step that slows the
+  research) -> `python3 scripts/issue.py report "title" --body-file f.md` (what happened, the file, the evidence, the smallest fix), then
+  work around it locally; the template answers with `fixed`, adopted by the hourly kit sync; then `python3 scripts/issue.py done <id>`.
+  Never run the kit's own tests (tests/). Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when

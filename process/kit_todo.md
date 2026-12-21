@@ -1,1 +1,0 @@
-- CLAUDE.md: the project's own edits outside the `project:` fields conflict with templates/CLAUDE.md `2c5d734..ba25505`: merge by hand
