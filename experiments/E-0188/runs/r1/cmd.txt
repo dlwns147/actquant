@@ -1,0 +1,1 @@
+bash experiments/E-0188/code/gs14w188.sh 0 cal_0:8

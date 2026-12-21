@@ -1,1 +1,3 @@
 START 1797871303
+job fd_02 plan D4F gpu 2 rc 0
+EXIT 0 1797874448

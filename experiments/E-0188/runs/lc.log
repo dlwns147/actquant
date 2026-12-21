@@ -1,0 +1,19 @@
+slurmstepd-n4: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n4: error: Setting TMPDIR to /tmp
+[ucal188] lc sens_e0_1000.npz T 1408 6s
+[ucal188] lc sens_e0_1001.npz T 1408 12s
+[ucal188] lc sens_e0_1002.npz T 1408 19s
+[ucal188] lc sens_e0_1003.npz T 1408 25s
+[ucal188] lc sens_e0_1004.npz T 1408 32s
+[ucal188] lc sens_e0_1005.npz T 1408 39s
+[ucal188] lc sens_e0_1006.npz T 1408 45s
+[ucal188] lc sens_e0_1007.npz T 1408 52s
+[ucal188] lc sens_e0_1008.npz T 1408 58s
+[ucal188] lc sens_e0_1009.npz T 1408 65s
+[ucal188] lc sens_e0_1010.npz T 1408 71s
+[ucal188] lc sens_e0_1011.npz T 1408 77s
+[ucal188] lc sens_e0_1020.npz T 1198 82s
+[ucal188] lc sens_e0_1021.npz T 1408 88s
+[ucal188] lc sens_e0_1022.npz T 1408 95s
+[ucal188] lc sens_e0_1023.npz T 1408 102s
+[ucal188] lc top-4 Fisher share (mean over heads) 0.3262

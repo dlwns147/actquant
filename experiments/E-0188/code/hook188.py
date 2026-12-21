@@ -258,7 +258,7 @@ class Hook:
         perm = torch.randperm(V, generator=gq, device=s.dev)
         for f, rows in byh.items():
             n_ = n_of(rows[0]); assert all(n_of(r) == n_ for r in rows)
-            lp = s.arms[rows[0]].get('lor')
+            lp = next((s.arms[r]['lor'] for r in rows if s.arms[r].get('lor')), None)
             with _T('bases'): B = hist_bases(s.fut[f], j, n_, Hh, REP, s.rank, s.m, s.C, s.lor.get(lp) if lp else None, s.seed, s.step_no, s.dev)
             Gm = B['Gm']
             rd = lambda Z: torch.einsum('hsk,hkv->hsv', Gm, Z.double()).pow(2).sum((-2, -1))

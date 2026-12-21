@@ -59,7 +59,7 @@ def nnls_small(G, b):
     best_w = torch.zeros_like(b); best_f = torch.zeros(b.shape[:-1], dtype=b.dtype, device=b.device)
     for mask in range(1, 2 ** p):
         idx = [i for i in range(p) if mask >> i & 1]
-        Gs = G[..., idx][..., :, idx]; bs = b[..., idx]
+        Gs = G[..., idx, :][..., :, idx]; bs = b[..., idx]
         Gs = Gs + 1e-12 * Gs.diagonal(dim1=-2, dim2=-1).mean(-1).clamp_min(1e-300)[..., None, None] * torch.eye(len(idx), dtype=G.dtype, device=G.device)
         ws = torch.linalg.solve(Gs, bs[..., None])[..., 0]
         w = torch.zeros_like(b); w[..., idx] = ws

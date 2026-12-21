@@ -1,0 +1,25 @@
+PASS T1.0 QERA == Eckart-Young bound f 2.869735e+01 bound 2.869735e+01
+PASS T1.0 QERA <= all competitors f 2.869735e+01 best other 2.869735e+01
+PASS T1.0 stored factors rank r, D = P C 
+PASS T1.1 QERA == Eckart-Young bound f 3.109918e-08 bound 3.109918e-08
+PASS T1.1 QERA <= all competitors f 3.109918e-08 best other 3.483782e-07
+PASS T1.1 stored factors rank r, D = P C 
+PASS T1.2 QERA == Eckart-Young bound f 7.144404e+01 bound 7.144404e+01
+PASS T1.2 QERA <= all competitors f 7.144404e+01 best other 7.144404e+01
+PASS T1.2 stored factors rank r, D = P C 
+PASS T1 Omega = I -> SVD_8(E) 4.20e-14
+PASS T1 subspace-iteration QERA objective == exact (rank-deficient Omega, ridge 1e-6) exact 1.958738e+06 subspace 1.958738e+06
+PASS T2 sidecar read == post-hoc value-projection read (every step) max diff 3.89e-16 (correction size 7.27e-01)
+PASS T2 sidecar M == (pre-store S_codec + A D) U max 6.66e-16
+PASS T3 write-time bases unchanged under future perturbation 
+PASS T3 write-time arms dE bitwise unchanged {'Vn': 0.0, 'Vs': 0.0, 'OBn': 0.0, 'CpQ': 0.0, 'ObQ': 0.0, 'ES': 0.0, 'CR': 0.0, 'Rn': 0.0}
+PASS T3 oracle arms do change (perturbation reaches the oracle) 
+PASS T3 control: perturbing the CURRENT query (index n) changes V / CR (the test can see a change) 
+PASS T4 mk set: removed energy == shared target (pooled <= 1 %, per head <= 5 %: one-column granularity) max err / tol 0.823
+PASS T4 mv set: value-side removal == shared target (pooled over the 4 toy heads 2 %, head 5 %: one-row granularity) and lies in span(U) max err / tol 0.624
+PASS T5 q8 error <= scale/2 per column (+fp16 scale rounding) bytes/head 520
+PASS T6 NNLS exact <= projected gradient (all 50) max 4.44e-16
+PASS T7 s* maximises g and == (a+b)/(2a) s* 1.0078
+PASS T8 par + perp == c, par parallel to z 
+PASS T8 gamma arm 
+24/24 passed

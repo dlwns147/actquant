@@ -1,0 +1,41 @@
+{
+ "rel_err_nnls": 0.2640339098213056,
+ "rel_err_cp": 0.30732804817513504,
+ "rel_err_pool": 0.289587035082702,
+ "rel_err_iso": 0.9870904996494325,
+ "w_mean": [
+  0.44161357128454676,
+  0.5567743363438746,
+  0.004207710118101766
+ ],
+ "w_median": [
+  0.4477527373151089,
+  0.5482340357666283,
+  0.000848169062845558
+ ],
+ "share_zero": [
+  0.0,
+  0.0,
+  0.453125
+ ],
+ "writes_per_hist": 64,
+ "hist": [
+  "../E-0185/out/x1recT_00.jsonl.rec_c010Tr.npz",
+  "../E-0185/out/x1recT_00.jsonl.rec_c011Tr.npz",
+  "../E-0185/out/x1recT_00.jsonl.rec_c013Tr.npz",
+  "../E-0185/out/x1recT_00.jsonl.rec_c014Tr.npz",
+  "../E-0185/out/x1recT_00.jsonl.rec_c017Tr.npz",
+  "../E-0185/out/x1recT_00.jsonl.rec_c018Tr.npz",
+  "../E-0185/out/x1recT_00.jsonl.rec_c019Tr.npz",
+  "../E-0185/out/x1recT_00.jsonl.rec_c020Tr.npz",
+  "../E-0185/out/x1recT_00.jsonl.rec_c021Tr.npz",
+  "../E-0185/out/x1recS_00.jsonl.rec_d2058Sr.npz",
+  "../E-0185/out/x1recS_00.jsonl.rec_d2062Sr.npz",
+  "../E-0185/out/x1recS_00.jsonl.rec_d2063Sr.npz",
+  "../E-0185/out/x1recS_00.jsonl.rec_d2098Sr.npz",
+  "../E-0185/out/x1recS_00.jsonl.rec_d2108Sr.npz",
+  "../E-0185/out/x1recS_00.jsonl.rec_d2113Sr.npz",
+  "../E-0185/out/x1recS_00.jsonl.rec_d2118Sr.npz"
+ ],
+ "wall_s": 903.9323420524597
+}
