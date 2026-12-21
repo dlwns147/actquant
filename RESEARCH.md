@@ -1,16 +1,17 @@
 # RESEARCH.md — actquant rloop (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-18 23:47 KST (PI on gsai-login-2, gs15 + Slurm; kit 122ec3c)
+Updated: 2026-12-21 23:50 KST (PI on gsai-login-2, gs14 first + Slurm RTXPro6000; gs15 not used per user 12-21)
 
 ## Now
-- Goal status: G-80 state cost model beats published state methods at equal memory: NOT MET; KV cost model: NOT MET. Best checked: Eq. 8 DP vs native published controls (E-0177): 7 MB vs GGA+PW MATH +22.7 (+39.0 with quad); 9.1 MB vs STEP+PW MATH +14.1, Zebra +4.6; 10.9 MB vs PACE MATH +12.5, Zebra +1.7; all from fewer caps (finished accuracy level). Own cost B2: MATH +6.2 [4.0, 8.4] vs HX1017 but Zebra -61.7 (format loss): not adoptable.
-- Investigations: E-0182 (cost truth under quad: 6 frozen equal-byte swaps around HX1017, fresh non-benchmark math + JSON prompts, exit and structure loss; truth run on gs15:1); E-0183 (B2 retention localisation, B1 vs B2c, C5 DP plan vs DB7/HX1017 under quad; review pending); E-0181 (cheap quad kernel R2H: kernel +9 % vs rtn, replay passes; frozen 730 MATH + 546 Zebra x 2 seeds non-inferiority run after prefill fix); E-0179 (costs on the retired 16-plan gate; open only for its checks); E-0180 done (subtractive golden-ratio Weyl diverges: MATH 9.0 vs weyl 68.5 / quad 80.5).
-- Running: E-0182 truth (gs15:1); E-0181 frozen rerun (gs15 up to 3 GPUs).
-- Next: E-0182 scores -> qualifying cost to DP vs HX1017+quad; E-0183 after review; R2H adoption decision.
-- Codec: quad (regenerated subtractive dither, quadratic phase) is ours with a narrow claim (consult 1221-0130-ditherlit); report codec gain separately from cost-model gain.
-- Scope (user G-99): long-input deferred; long output (MATH, ZebraLogic, cap 16,384). Gemini disabled (user 12-20). Replies in Korean.
-- Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups (G-62), gradient costs as OUR method (DEC-1217-d), KV first (G-81), JSD as required score (G-87), 16-plan pair gate as selection criterion (review 1221-0345 F6), shorter caps (8K sign agreement 0.87).
-- Watch --ok: /data-store1 user quota ~98 % (rloop share 48 GB; rest user data; user told).
+- Goal status: G-80 state cost model beats published state methods at equal memory: NOT MET; KV cost model: NOT MET. Best checked: Eq. 8 DP vs native published controls (E-0177): 7 MB vs GGA+PW MATH +22.7 (+39.0 with quad); 9.1 MB vs STEP+PW MATH +14.1, Zebra +4.6; 10.9 MB vs PACE MATH +12.5, Zebra +1.7. Own cost B2 not adoptable (Zebra format loss).
+- Investigations: E-0185 (root cause of state-error damage: future-read subspace; circularity cross-scoring test frozen, gs14); E-0186 (does the read-subspace mechanism hold in non-GDN state models: Qwen vs Nemotron-3-Nano, 8-bit calibration then pilot 4+4); E-0187 (deferred commit Q9 / D4F vs HX1017 at equal bytes; review v2 answered: representable checkpoint, common EX reference; stage 1 next on gs14); E-0182/E-0183/E-0181/E-0179 parked for checks.
+- Running: E-0185 cross-scoring (gs14); E-0186 calibration (gs14 aqrl_e186); E-0187 stage-1 prep (executor agent).
+- Next: E-0187 stage 1 -> stage 2 free generation vs HX1017+quad, GGA+PW, STEP, PACE; per-head damage law D_h(p,w) ~ e_h L_h / p fitted on calibration, tested held-out (route to our per-head price).
+- Results (checked): E-0185 matched-energy fold PASS (future-read residual = 87-97 % of forced-window KL at 3.2 % of residual energy; random/unread ~0; repeated removal needed); no write-time basis reaches oracle (0.73-0.86 vs 0.95). Headroom: exact state vs HX1017+quad pooled +8.3 [4.0, 12.6] (Zebra +13.3, MATH +4.5 n.s.). Price-from-Fisher plan test failed. Weyl subtractive dither diverges (E-0180).
+- Codec: quad is ours with a narrow claim (consult 1221-0130-ditherlit); report codec gain separately from cost-model gain.
+- Scope (user G-99): long-input deferred; long output (MATH, ZebraLogic, cap 16,384). Gemini disabled. No heuristic layer lists as rules (user 12-21). Replies in Korean.
+- Ruled out: stride 1 (G-51), 2-bit-base costs (G-57), head groups (G-62), gradient costs as OUR method (DEC-1217-d), KV first (G-81), JSD as required score (G-87), 16-plan pair gate (review 1221-0345 F6), shorter caps, full error feedback on all 768 heads (12.6 MB > budget).
+- Watch --ok: /data-store1 quota ~98 %; gs14 /SSD ~90 % (minimal footprint). Slurm logs node-local, copied at exit (admin 12-21).
 - Older Now text: process/notes/now_before_1221-0610.md.
 
 ## Queue (last progress)

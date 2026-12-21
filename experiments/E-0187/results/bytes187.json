@@ -1,0 +1,261 @@
+{
+ "ledger": {
+  "FIX": 1622112,
+  "QPH": 2112,
+  "queue_bytes": 1622016,
+  "HX1017": 6997856,
+  "hist_HX": {
+   "2": 421,
+   "3": 163,
+   "4": 98,
+   "6": 68,
+   "8": 18
+  }
+ },
+ "layouts": {
+  "naive_p2": {
+   "pending_slots": 1,
+   "bytes_per_row": 396288,
+   "per_value_head_per_write": 516.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 7394144
+  },
+  "naive_p4": {
+   "pending_slots": 3,
+   "bytes_per_row": 1188864,
+   "per_value_head_per_write": 516.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 8186720
+  },
+  "naive_p8": {
+   "pending_slots": 7,
+   "bytes_per_row": 2774016,
+   "per_value_head_per_write": 516.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 9771872
+  },
+  "naive_p9": {
+   "pending_slots": 8,
+   "bytes_per_row": 3170304,
+   "per_value_head_per_write": 516.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 10168160
+  },
+  "D_p2": {
+   "pending_slots": 1,
+   "bytes_per_row": 305664,
+   "per_value_head_per_write": 398.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 7303520
+  },
+  "D_p4": {
+   "pending_slots": 3,
+   "bytes_per_row": 916992,
+   "per_value_head_per_write": 398.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 7914848
+  },
+  "D_p8": {
+   "pending_slots": 7,
+   "bytes_per_row": 2139648,
+   "per_value_head_per_write": 398.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 9137504
+  },
+  "D_p9": {
+   "pending_slots": 8,
+   "bytes_per_row": 2445312,
+   "per_value_head_per_write": 398.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 9443168
+  },
+  "Q_p2": {
+   "pending_slots": 1,
+   "bytes_per_row": 202752,
+   "per_value_head_per_write": 264.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 5578592
+  },
+  "Q_p4": {
+   "pending_slots": 3,
+   "bytes_per_row": 608256,
+   "per_value_head_per_write": 264.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 5984096
+  },
+  "Q_p8": {
+   "pending_slots": 7,
+   "bytes_per_row": 1419264,
+   "per_value_head_per_write": 264.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 6795104
+  },
+  "Q_p9": {
+   "pending_slots": 8,
+   "bytes_per_row": 1622016,
+   "per_value_head_per_write": 264.0,
+   "counter_alt_bytes": 4,
+   "total_unfunded": 6997856
+  }
+ },
+ "Q8_equal_bytes": {
+  "total": 6997856
+ },
+ "WB": {
+  "bytes": 6997856,
+  "equals_HX": true,
+  "heads_changed": 0
+ },
+ "D4F": {
+  "buffer": 916992,
+  "width_bytes": 6080864,
+  "total": 6997856,
+  "slack": 0,
+  "heads_changed": 305,
+  "hist": {
+   "2": 619,
+   "3": 91,
+   "4": 53,
+   "6": 5,
+   "8": 0
+  },
+  "layers_changed": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "per_layer_mean_bits": [
+   3.062,
+   2.688,
+   2.562,
+   2.562,
+   2.625,
+   2.562,
+   2.531,
+   2.375,
+   2.469,
+   2.125,
+   2.125,
+   2.188,
+   2.156,
+   2.0,
+   2.062,
+   2.062,
+   2.0,
+   2.0,
+   2.0,
+   2.094,
+   2.094,
+   2.281,
+   2.031,
+   2.125
+  ],
+  "p69_cost_e6": 8547.425517450376,
+  "p69_cost_HX_e6": 1969.8818481204823,
+  "moves": {
+   "3->2": 137,
+   "4->2": 57,
+   "4->3": 27,
+   "6->2": 4,
+   "6->3": 36,
+   "6->4": 26,
+   "8->3": 2,
+   "8->4": 13,
+   "8->6": 3
+  }
+ },
+ "D2F": {
+  "buffer": 305664,
+  "width_bytes": 6691424,
+  "total": 6997088,
+  "slack": 768,
+  "heads_changed": 137,
+  "hist": {
+   "2": 494,
+   "3": 136,
+   "4": 72,
+   "6": 57,
+   "8": 9
+  },
+  "layers_changed": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   20,
+   23
+  ],
+  "per_layer_mean_bits": [
+   4.594,
+   3.312,
+   3.094,
+   3.312,
+   3.531,
+   3.438,
+   3.344,
+   3.062,
+   3.188,
+   2.625,
+   2.406,
+   2.531,
+   2.531,
+   2.344,
+   2.219,
+   2.281,
+   2.125,
+   2.094,
+   2.281,
+   2.188,
+   2.156,
+   2.375,
+   2.219,
+   2.312
+  ],
+  "p69_cost_e6": 2818.329855499992,
+  "p69_cost_HX_e6": 1969.8818481204823,
+  "moves": {
+   "3->2": 64,
+   "4->2": 9,
+   "4->3": 36,
+   "6->3": 1,
+   "6->4": 18,
+   "8->4": 1,
+   "8->6": 8
+  }
+ }
+}

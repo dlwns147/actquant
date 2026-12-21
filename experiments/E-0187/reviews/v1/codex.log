@@ -72,3 +72,251 @@ D_p vs HX1017+quad, WB, GGA+PW, STEP, PACE at equal bytes; accuracy verdict with
 finished-wrong reported separately (dev headroom: +8.3 pp, half each).
 Budget 24 GPU-h; gs14 first, Slurm L40S/RTXPro6000 overflow, no gs15.
 
+exec
+/bin/bash -lc "cd ../../../..; wc -lc CHARTER.md process/goal_sources.md experiments/E-018{5,7}/{log.md,results.jsonl}; find . -iname '*2330*' -o -name compare.md | tail -15; ls experiments/E-0187" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v1
+ succeeded in 1738ms:
+   187  19709 CHARTER.md
+   151  43222 process/goal_sources.md
+   165  63352 experiments/E-0185/log.md
+    51  21352 experiments/E-0185/results.jsonl
+     9    832 experiments/E-0187/log.md
+wc: experiments/E-0187/results.jsonl: No such file or directory
+   563 148467 total
+./process/consults/1220-1615-overall/compare.md
+./process/consults/1220-1720-termcost/compare.md
+./process/consults/1220-1900-termlit/compare.md
+./process/consults/1221-0050-accerr/compare.md
+./process/consults/1221-0130-ditherlit/compare.md
+./process/consults/1221-0720-rootcause/compare.md
+./process/consults/1221-1235-mechcost/compare.md
+./process/consults/1221-1300-crossfield/compare.md
+./process/consults/1221-2230-readlit/compare.md
+./process/consults/1221-2330-solution
+./process/consults/1221-2330-solution/compare.md
+./scouts/261209-2330-dense-peak-MmAj
+./scouts/261213-2330-twin
+./scouts/261213-2330-twin/pk_codex/scouts/261213-2330-twin
+code
+ideas
+log.md
+plan.md
+reviews
+runs
+
+exec
+/bin/bash -lc "cd ../../../..; cat experiments/E-0187/log.md; wc -c process/consults/1221-2330-solution/*md experiments/E-0187/ideas/*; grep -nE '"'^#|6,997|PACE|latency'"' CHARTER.md; grep -nE '12-21|"'^#'"' process/goal_sources.md |tail -12 |cut -c1-400; grep -E 'r5[12]|periodic|defer' experiments/E-0185/log.md |tail -6 |cut -c1-700" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v1
+ succeeded in 0ms:
+# E-0187 (lab investigation)
+- Question: Solution from the E-0185 mechanism without future-read prediction: does deferred commit (re-encode the GDN state every p writes, intermediate writes replayed from a short bf16 k,v,a,b buffer at read) reduce per-byte damage more than spending the same bytes on width, on ALL GDN heads at equal measured bytes vs HX1017+quad?
+- Goal line: Build our own theory-grounded per-head state width cost model that beats published state methods at equal measured memory
+- Budget: 24 GPU-h
+- Opened: 2026-12-21 23:25
+
+## Notebook
+- 2026-12-21 23:25 ideas i1 started, blind, input only: decision=Claude Fable, design=Codex astra, outside=Claude Opus -> experiments/E-0187/ideas/i1/<angle>/answer.md; note what you take, set aside and why
+- 2026-12-21 23:25 review v1 started on plan.md (Codex astra low)
+   2469 process/consults/1221-2330-solution/PROMPT.md
+   1182 process/consults/1221-2330-solution/_pi.md
+   9374 process/consults/1221-2330-solution/answer.md
+   1705 process/consults/1221-2330-solution/compare.md
+   9111 process/consults/1221-2330-solution/finding_exp1.md
+  14442 process/consults/1221-2330-solution/readlit_answer.md
+wc: experiments/E-0187/ideas/i1      0 experiments/E-0187/ideas/i1
+: Is a directory
+  38283 total
+1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+6:## 1. Goal
+7:### 1.1 Main goal
+19:  than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /
+31:### 1.2 Areas
+36:### 1.3 How work is chosen
+40:### 1.4 Rules the user set for the research
+47:## 2. Mode
+50:## 3. Scope / Non-goals
+74:## 2a. Directions the user added
+77:## 2b. Weak for this project
+86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+100:## 4. Baseline (S0 calibration target)
+115:## 5. Resources & Constraints
+138:## 6. What I already know (tacit knowledge)
+158:## 7. Success criteria for this charter
+167:## 8. Direction-level kill criteria
+168:- A metric-free uniform sample shows no knapsack-beating config at either target, AND no supported mechanism explains the knapsack's win. The direction then pivots to the search SPACE.
+170:## 9. Human checkpoints
+179:## Changes
+1:# Goal sources: the user's research directions, verbatim
+- 2026-12-21 18:15 review v1 answered: Taken all. (1) Exp 0 compares three predictors within matched heads/widths: residual energy, ORACLE future-read propagated energy (observed future r=A q, diagnostic), causal write-time estimate (recent-query subspace), plus the output-sensitivity-weighted version; causal must reproduce the oracle ordering before Exp 1. (2) Exp 1 gets an oracle-direction arm on common forced continuations; causal arms for free generation; fixed rank, matched removed AND remaining energy, attainable energy reported; a causal-only null does not reject the mechanism (stop rule rewritten: rejection needs oracle V == R with adequate strength). (3) Residual location vs the PW 
+- 2026-12-21 18:50 review v2 answered: Taken all, before any GPU output. (1) Rejection now needs EQUIVALENCE: 95% CI of the paired ratio (dKL_X - dKL_R)/dKL_F (histories resampled jointly) inside +/- m, m = 0.5 (read_frac_X - read_frac_R) from the measured oracle capture; m < 0.05 -> UNINFORMATIVE; non-separation alone -> UNRESOLVED. (2) Energy matching is a gate: on forced rows every removal arm except F uses a common target per write/head = min(r/K ||E||^2, energy each of X, Xw, V, O, R can remove from that residual); removed/residual energy of compared arms must agree within 5% or the directional verdict is WITHHELD; every forced arm records read_frac = share of the recorded future-read e
+- 2026-12-21 23:12 run E-0185-r51 started (1 GPU x 0.5 h, code e10880c951a5b6c9): stab185 frozen diagnostic, GPU path with top_eig_sub, L40S
+- 2026-12-21 23:12 run E-0185-r52 started (1 GPU x 0.5 h, code e10880c951a5b6c9): stab2_185 addendum (a)+(b), GPU path with top_eig_sub, L40S
+- 2026-12-21 23:22 result: r51 done (L40S, GPU path top_eig_sub; parity vs CPU eigh: 80 values / 10 histories, max abs diff 0 at 3 decimals). STABLE-SUBSPACE DIAGNOSTIC (frozen 22:12), capture of Omega (isotropic read energy, rank 8 of 128), history bootstrap 95 % CI. T (n=40, cross cal = S): oracle X 0.951 [0.950, 0.952]; causal V 0.817 (0.859 of oracle); static_q_cross 0.788 (0.828), static_g_cross 0.798 (0.839); static_q_loo 0.815 (0.857), static_g_loo 0.828 (0.870); EMA cum 0.827, EMA 0.99 0.829 (0.872). Minus causal: static cross -0.029 [-0.032, -0.026] (q) / -0.019 (g); LOO -0.002 [-0.005, +0.001] (q) / +0.011 (g); EMA +0.010..+0.012. S (n=15, cal = T): oracle 0.954; causal 0.822 (0.86
+- 2026-12-21 23:22 result: r52 done (L40S, GPU path; parity vs CPU: 20 values / 2 histories, max abs diff 0). STAB ADDENDUM (a)+(b) (frozen 22:21). (a) static_r (effective query r = A q, SketchSSM-style): T cross 0.795 [0.791, 0.798] (-0.023 vs causal), LOO 0.823 (+0.006 [+0.003, +0.008]); S cross 0.822 (-0.000 [-0.002, +0.001]), LOO 0.853 (+0.031 [+0.021, +0.037]). r = A q adds +0.007..+0.009 over static_q, slightly below static_g (pooled Omega). (b) SQuat-style prompt bases are WORSE than causal in both strata: T own prompt q 0.738 [0.733, 0.744] (-0.079 [-0.085, -0.073] vs causal), own r 0.741, cross 0.734/0.738, LOO 0.768/0.774 (-0.049/-0.043); S own q 0.772 (-0.050), own r 0.777, cross 
+
+exec
+/bin/bash -lc "cd ../../../..; cat process/consults/1221-2330-solution/compare.md; grep -nE 'buffer|PACE|byte' process/consults/1221-2330-solution/answer.md |cut -c1-480; grep -nE 'state|equal|measured' CHARTER.md |head -13; grep -Ei 'state|GGA' process/goal_sources.md |tail -4|cut -c1-450; wc -c experiments/E-0187/ideas/i1/*/answer.md; grep -Ei '6,997|6997856|heads|PW slots' experiments/E-0185/log.md |head -4|cut -c1-400" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v1
+ succeeded in 0ms:
+# Compare PI (_pi.md) vs Codex (answer.md), 1221-2330-solution
+Agreed:
+- Solutions must not need the future read direction at write time: read-time residual correction, deferred commit, error feedback.
+- Full-matrix error feedback for all 768 heads (INT8 12.6 MB) exceeds the 6,997,856 B budget; partial/low-bit variants only.
+- Circularity: the oracle is chosen and scored on the same reads. Cheap test: cross-scoring (alternate token positions choose the basis vs
+  score KL, then swap; folds keep running), pass = cross-scored oracle - random CI > 0 in both strata and >= half the self-scored gain.
+Disagree (PI, with the user's standing steer 12-21 'no heuristic layer lists'):
+- Codex restricts the candidate to layers 10-14 and funds it from layers 0-3 (the Wq03 menu). That is the observed layer list used as a rule.
+  PI: apply the mechanism-derived change to ALL GDN heads (or choose heads by a measured, benchmark-free quantity) and fund it inside the
+  global width DP at equal bytes.
+- Deferred commit is close to PW/PACE (PW already keeps 8 fp8 writes but HX1017 re-encodes the old matrix every step). The mechanism says
+  damage scales with the number of re-encode injections into the read subspace, so the testable claim is: commit period p reduces KL per
+  byte better than spending the same bytes on width. PACE is the prior; our addition must be the mechanism-derived choice of p/heads.
+Next: (1) E-0185 cross-scored circularity test on existing T/S records (small GPU). (2) E-0187: one frozen candidate, deferred commit on
+all GDN heads at equal measured bytes vs HX1017+quad and vs an equal-byte width control, forced KL first, then free generation vs
+HX1017+quad, GGA+PW, STEP, PACE.
+12:| **2. 양자화를 미루고 읽을 때 재생** | 마지막 양자화 상태와 이후 최대 3개의 BF16 \(k,v\), decay, \(\beta\)를 저장합니다. 입력 한 슬롯이 **516 B/헤드**이므로 **1,548 B/헤드, 247,680 B**입니다. 읽을 때 GDN 갱신을 순서대로 적용하고 4번째 쓰기에서 quad로 커밋합니다. 기존 PW와 결합할 때는 갱신이 중복 적용되지 않도록 체크포인트와 큐의 경계를 맞춥니다. | 블록 커널에 넣으면 중간 쓰기마다 저비트 상태를 다시 읽고 쓰는 비용을 줄일 수 있습니다. 대신 현재 읽기마다 최대 3개의 과거 갱신을 재생합니다. 10–14층만 oracle로 교정했을 때 랜덤 대비 **+0.0091 / +0.0092**였으므로, 순이득 **+0.004 / +0.004**를 첫 실험의 목표로 잡겠습니다. 쓰기 횟수가 75% 줄어도 KL이 같은 비율로 줄지는 않습니다. 블록 경계의 양자화 한 번이 블록 
+27:- **정확도 승리 판정.** 위 기준을 통과한 한 설정을 미사용 문항에서 자유 생성으로 평가합니다. 동일 W4/K3, 문항, 생성 한도, 바이트 회계로 **HX1017+quad, 일반 폭 증가 대조군, GGA+PW, STEPQuant, PACE**와 비교합니다. 각 비교의 paired 정확도 차이에 대해 다중 비교를 보정한 95% 하한이 모두 0을 넘어야 동일 바이트 승리로 판정합니다. MATH·Zebra와 capped·finished 결과도 함께 보고합니다. [GGA/PW](https://arxiv.org/abs/2610.39931) · [STEPQuant](https://arxiv.org/abs/2609.38169) · [PACE](https://arxiv.org/abs/2610.29545)
+29:지연 커밋 자체는 PACE에서 이미 제안했습니다. 여기서 검증할 것은 **E-0184가 찾아낸 10–14층에만 적용하고 HX1017+quad 위에서 비용을 조달했을 때**, 동일 바이트의 폭 증가와 PACE 자체보다 정확도가 더 오르는지입니다. 강제 KL만 통과하면 메커니즘에 대한 증거로 기록하고, 정확도 승리는 자유 생성 결과로 판정합니다.
+8:(G-31, 2026-12-11) Weights are fixed first at the best available quantizer (our AWQ W4, awqclipstd on Qwen3.5; the AWQ table on dense), as a deployment does; given those weights, find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length: (a) dynamic KV allocation / quantization (per layer, per head, per token or over generation time) and (b) joint KV + recurrent-state optimization on hybrid linear-attention + full-attention models. Success = better long-generation benchmark results than the strongest published KV / state methods at equal measured runtime memory (§7). W / KV joint allocation is no longer the target (earlier verdicts E-0085..E-0094 stay as record).
+10:- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+11:  equal measured runtime memory over the best static KV x state cell and the strongest published KV / state methods (KIVI g128, GGA+PW,
+14:  (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
+18:  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+19:  than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /
+23:  자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨". Condition: hardware-friendly. Same measured bytes; every codec change reports its added operations and measured tok/s next to the unchanged codec.
+27:  >= 6,000 generated tok/s per RTX PRO 6000 for every joint arm (the number is a PI reading of D-087 "vllm급 처리량", asked 12-20) — missing: state arms at 3.5-3.8K (engine98u) — in progress.
+29:**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budget, stated as measured peak MB. Measure per part: KV - none validated yet (no matched KV-score test; E-0128 p33 step 4); state - gradient (Eq. 8) costs beat chunked JSD costs in accuracy at equal bytes while chunked JSD ranks the plans the other way (p27, p29), cause open (p33, p34, 2x2 score x corpus). Conversion to one objective: open - raw costs differ in scale (KV summed over T vs state per snapshot; p28 collapse); any conversion is checked by accuracy at equal measured memory. Interactions: the split acts mainly through state bytes (cliff ~7 MB); KV layout at fixed state is neutral (p22). Designs choose KV and state jointly and attribute one part with the other matched (prereg `Contrast:`).
+32:- Hybrid (T-4, first): W {2,3,4} b and attention-layer KV {2,3,4} b like the Transformer menu; recurrent-state width left to evidence, sub-4-bit state studied (G-8, G-9, G-10, G-18). Development model Qwen3.5-2B, verdicts on Qwen3.5-4B (G-6). Baselines are the strongest published hybrid / SSM quantization and allocation methods, not knapsack / grid (G-6). Per-component standard quantizers follow the literature (G-8, G-13); weights use a calibrated quantizer (AWQ/GPTQ; W2 via AWQ asym + clipping or AutoRound), RTN only as a reference (G-12, G-19, G-20). Analytic state-error model as an allocation metric (G-17); memory model over W / KV / state by seqlen and batch (G-11, G-14); progressive KV on a hybrid (G-16).
+38:- (G-31) One ordered programme: benchmarks (E-0087 set), then one baseline table of published KV / state methods at fixed W, then method contests for (a) and (b); G-29 / G-30 requests are part of it (Q-044 lifted the old freeze).
+44:- Memory is the equal-memory unit: byte caps name their (batch, seqlen) regime (G-11, G-28).
+45:- Literature surveys the user asked for live in knowledge/surveys/: 2026-12-10 hybrid KV+state and dynamic KV gap survey -> knowledge/surveys/2026-12-10-hybrid-kv-dynamic-kv-gaps.md (G-29; weights excluded; 3 candidates, 0 adopted).
+grep: write error: Broken pipe
+- G-100 · 12-20 07:0x · "디더 가 왜 느려지는 거임? 커널 패킹 엔진 최적화 해봐 gs15 gpu 1개 써서" -> why the dither is slower (answered from E-0170 p1: about 60 extra integer operations per state element per token, the hash runs twice; state kernel +41 %), and optimize the state kernel / packed engine on one gs15 GPU: E-0171 p1 (bit-identical outputs, toward D-151's 6,000 tok/s). Beside the plan 1220-0646-G_80; suspends nothing. [for: G-80; how to work]
+- G-101 · 12-20 07:0x · "이번 6시간 분석은 다음으로 넘겨" / "템플릿의 6시간 분석은 다음으로 넘기자" -> the kit's research review due now (plan 1220-0646-G_80 agreed; six-hour quiet rule) is skipped this round: process/review/state.json marks the plan seen and resets the quiet clock (skipped entry recorded); later reviews run as the kit schedules them. [for: all; how to work]
+- G-104 · 12-20 07:3x · "다양한 라운딩 계산 아이디어도 더 시도해봐 프로세스를 밟아도 되고, 왜 디더 같은게 기존 weight kv 등 보다 state quant 에서 중요한지 이유가 있나?" -> (a) try more computed-rounding ideas for the state codec (dither variants and others) through the process: a codec idea cycle beside the width-cost cycle (needs the joint plan: `plan` once the user's words are 10+ min old); (b) question: why dither matters for state quantization more than for weights / KV; answered from theory
+- G-106 · 12-20 08:2x · "그리고 뭔가 인과가 반대인거 같은데 state 나 kv의 오차로 답이 안끝나는 건지를 파악해야 하지 않나? 답이 안끝나는 걸로 스코어를 구해도 되긴하는데, 같이 논의하고 프로세스 밟아봐" -> establish causally whether state or KV error makes the answer not end (rather than only scoring by non-termination); discuss with Codex and go through the process (joint plan with the user's question). [for: G-80, G-81; direction]
+0 experiments/E-0187/ideas/i1/design/answer.md
+grep: write error: Broken pipe
+- 2026-12-21 17:52 executor start (coordinator brief): build + CPU-test Exp 0/1/2 code and freeze prereg before any GPU run; no GPU until review v1 answered. Engine facts from source (codeq/gdn126s._sts): per step the kernel decodes stored O (2-bit: subtractive quad decode, phase TT-1), forms st = a S + k delta^T over S = O + 8 fp8 PW terms, reads o = st^T q, then encodes O' = a(I - beta k k^T) O 
+- 2026-12-21 18:15 review v1 answered: Taken all. (1) Exp 0 compares three predictors within matched heads/widths: residual energy, ORACLE future-read propagated energy (observed future r=A q, diagnostic), causal write-time estimate (recent-query subspace), plus the output-sensitivity-weighted version; causal must reproduce the oracle ordering before Exp 1. (2) Exp 1 gets an oracle-direction arm o
+- 2026-12-21 19:53 LEAD (Phase A, no run now): OE rescue -8.0 pp [-13.0, -3.5]: exact state on the 21 non-J layers INCREASES nontermination in both tasks, i.e. quad noise outside J helps termination; EE (exact everywhere) still has 63 % nostop, so W4 / K3 carry much of the remaining cap. Exp 0 will report codec gain and read-visibility for J vs non-J heads separately (harmful vs helpful noise in k
+- 2026-12-21 21:45 result r32: Exp 0 (16 deployed histories x 1536 tok, HX1017+quad, 1.07M oracle slots; bootstrap over histories, paired). Frozen criterion CAUSAL_CAPTURES = TRUE: across heads within width, Spearman with the read-energy oracle (residual over the next 64 recorded reads) is causal 0.953, omega (STEPQuant) 0.919, ev8 0.875, e2 0.839; causal - e2 = +0.114 [0.112, 0.115], causal - ome
+
+exec
+/bin/bash -lc "cd ../../../..; grep -E '17:52 executor|result r(4|3).*KL' experiments/E-0185/log.md |cut -c1-950|tail -6; grep 'G-80 ·' process/goal_sources.md|cut -c1-600; find .. -name gdn126s.py |head; grep -iE 'PACE|period' process/consults/1221-2330-solution/readlit_answer.md|head -2|cut -c1-450" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v1
+exec
+/bin/bash -lc "cd ../../../..; ls codeq/gdn126s.py ../codeq/gdn126s.py; grep -inE 'phase|TT.*%|TT.*&' codeq/gdn126s.py |head; grep 'result.*S window' experiments/E-0185/log.md|cut -c1-350; wc -c experiments/E-0187/ideas/i1/*/answer.md" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v1
+ succeeded in 0ms:
+ls: cannot access 'codeq/gdn126s.py': No such file or directory
+ls: cannot access '../codeq/gdn126s.py': No such file or directory
+grep: codeq/gdn126s.py: No such file or directory
+0 experiments/E-0187/ideas/i1/design/answer.md
+
+codex
+The deployed kernel already keeps eight recent writes. I’m checking how replay would interact with that queue and the quantizer’s timing, since both affect what a KL improvement would mean.
+exec
+/bin/bash -lc "cd ../../../..; grep -inE 'gdn126s|quad.*phase' experiments/E-0185/code/*.py |head -8|cut -c1-220; grep '22:.*result' experiments/E-0185/log.md|cut -c1-260|tail -6; grep -i 'phase' experiments/E-0170/log.md|head -2|cut -c1-350" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v1
+ succeeded in 0ms:
+experiments/E-0185/code/br184q.py:4: (2) ls126.step_ls passes d170.kw(j, d) to the S-plan (msel = 1) launch and calls d170.after(j), so mode-1 rows are encoded with the quad phase of
+experiments/E-0185/code/br184q.py:31:#     nearest levels; under quad the stored codes are SUBTRACTIVELY dithered, so the true reconstruction subtracts the dither of the row's phase
+experiments/E-0185/code/br184q.py:51:def _no_reencode(*a, **k): raise RuntimeError('br184q: reencode under quad would use the wrong dither phase (not supported)')
+experiments/E-0185/code/br185.py:19:import ls126, d170, gdn126s as GS
+experiments/E-0185/code/hook185.py:4:Engine facts (codeq/gdn126s._sts, E-0184): per step and (row, head) the kernel decodes the stored O (2-bit: subtractive quad decode, phase
+experiments/E-0185/code/hook185.py:193:    """E-0170 quad phase for per-row counts t [n] (int64), psi [K, V] -> [n, K, V] (dithlib170.dither_quad arithmetic)"""
+experiments/E-0185/code/hook185.py:610:        by d170 for the quad dither, phase = this step's encode count te per row; packed98 packing); queue untouched"""
+experiments/E-0185/code/test185.py:2:T1 quad phase == dithlib170.dither_quad;  T2 dec_O (2-bit) == d170._dec_codes (the oracle decode fixed in E-0184), other widths == the
+- 2026-12-21 22:21 result r41: HEADROOM DEV VERDICT (frozen design; 350 dev items, paired, same seeds, full cap 16,384, gs14 L40S): FP32 state (EE) vs deployed HX1017+quad (HXR0). Pooled: acc 88.0 vs 79.7, d_acc +8.3 pp [+4.0, +12.6]; d_cap -4.3 [-8.0, -0.6]; 
+- 2026-12-21 22:27 result: r47 done (rc 0, Slurm L40S n94, 152 s, peak 14.7 GiB): prefill record pass x1prec_00 wrote 55/55 rec_<rid>P.npz (q/k/a/b of prompt tokens after the first 8). Input to stab2_185 addendum (b); no scores yet.
+- 2026-12-21 22:31 result: r46 done (gs14 L40S x8, rc 0 all, ~575 s each). MATCHED-ENERGY FOLD REPLAY (check c1, frozen rule): PASS. Energy gate holds: removed energy vs FBR T: FBX +0.63 %, FBXw -0.27 %, FBV -0.10 %; S: +0.65 %, -0.17 %, -0.22 % (all within 5 
+- 2026-12-21 22:51 result: r44 cancelled by me (scancel 1864424, own job), no output file: CPU stab185 ran at ~2.3 min per history (9 of 55 scored after 37 min, ~100 min left). Partial per-history capture (T c001-c005, CPU): oracle 0.95, causal 0.81-0.82, stat
+- 2026-12-21 22:51 result: r48 cancelled by me (scancel 1864514, own job), no output file: CPU stab2 ran at ~9 min per history (~8 h for 55; shared node with r44). Parity reference T c001Tr CPU: oracle 0.951, causal 0.82, static_r_cross 0.814, static_r_loo 0.8
+- 2026-12-21 23:22 result: r52 done (L40S, GPU path; parity vs CPU: 20 values / 2 histories, max abs diff 0). STAB ADDENDUM (a)+(b) (frozen 22:21). (a) static_r (effective query r = A q, SketchSSM-style): T cross 0.795 [0.791, 0.798] (-0.023 vs causal), LOO 0.
+grep: experiments/E-0170/log.md: No such file or directory
+
+ succeeded in 66192ms:
+- 2026-12-21 17:52 executor start (coordinator brief): build + CPU-test Exp 0/1/2 code and freeze prereg before any GPU run; no GPU until review v1 answered. Engine facts from source (codeq/gdn126s._sts): per step the kernel decodes stored O (2-bit: subtractive quad decode, phase TT-1), forms st = a S + k delta^T over S = O + 8 fp8 PW terms, reads o = st^T q, then encodes O' = a(I - beta k k^T) O + R0 v0^T (oldest queue item rolls in). So the residual E_t = dec(Q(O'_t)) - O'_t is FIRST consumed at step t+1 through A_{t+1}: its output contribution is E_t^T r_{t+1}, r_{t+1} = a_{t+1}(I - beta_{t+1} k k^T) q_{t+1} (A symmetric), not E_t^T q_{t+1}; Exp 0 records both. HX1017: all 768 GDN heads quantised (2/3/4/6/8 bit), 32 value heads / 16 key heads per layer.
+- 2026-12-21 22:11 result r42: Exp 1 forced, T window (40 capped HX1017 MATH histories, t_b 1024, W 256 writes, KL(EX||arm) per step, paired by history): frozen mechanism verdict SUPPORTED. F (remove all of E) dKL 0.0205 [0.0176, 0.0239] of R0 level 0.0211; oracle X (rank 8 of 128 = 3.2 % of E energy, 80 % of the future-read energy) 0.0178 [0.0150, 0.0210] = 87 % of F (rel (X-R)/F 0.93 [0.83, 1.01]); X - R +0.0191 [0.0167, 0.0216], X - Xw +0.0178 [0.0150, 0.0212], X - O +0.0185; energy matched (all 3.2 %). Above the engine floor: X - FLOOR +0.0112 [0.0091, 0.0137]; X dKL 8x the g0qd codec-path gap at that size (0.0023). In-codec fold (error feedback through the real codec, primary per review): FBX vs FBZ +0.0154 [0.0129, 0.0184] = 78 % of FBF 0.0197; FBX - FBR +0.0159 [0.0138, 0.0181], FBX - FBXw +0.0153. Timing: X_1 (first write only) -0.0006 [-0.0023, 0.0007]; sustained X_W - X_1 +0.0183: the damage is carried by every write, not one.
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+../rloop/experiments/E-0126/code/gdn126s.py
+../rloop/experiments/E-0126/results/gs15/p3/code4/gdn126s.py
+../rloop/experiments/E-0159/code/w3/gdn126s.py
+../rloop/experiments/E-0161/code/w3/gdn126s.py
+../rloop/experiments/E-0176/code/gdn126s.py
+../rloop/experiments/E-0184/codeq/gdn126s.py
+../rloop/experiments/E-0185/codeq/gdn126s.py
+../rloop/process/derivations/orc1/facts/gdn126s.py
+../rloop/process/derivations/orc1/review_1/facts/gdn126s.py
+- **PACE / DAMP / Weyl dither / Quamba — 오차의 빈도·수명·분포를 다루는 방법.** PACE는 최근 토큰을 버퍼링해 반올림 횟수를 줄이고 상태 열 안에서 스케일을 공유합니다. DAMP는 감쇠를 이용해 비트를 배분합니다. Weyl dither는 결정론적 저불일치 수열로 반올림 오차 누적을 줄입니다. Quamba 계열은 선택적 SSM의 저정밀 추론을 다루며 Quamba2는 8비트 상태 캐시를 사용합니다. 이 방법들은 쓰기 전에 미래 query 부분공간을 계산하지 않습니다. [PACE](https://arxiv.org/abs/2610.29545) · [DAMP](https://arxiv.org/abs/2608.27513) · [Weyl dither](https://arxiv.org/abs/2609.39185) · [Quamba](https://arxiv.org/abs/
+
+codex
+**Keep deferred commit, but separate the benefit of fewer re-encodes from the cost of funding them.** The proposed equal-byte contest is worth running. A small additional forced control would make a negative result substantially more informative and give the project a route toward the per-head cost model it actually wants.
+
+### What the evidence supports
+
+- E-0185 r42 found that sustained oracle correction recovered 0.0178 nats/step on T, while first-write-only correction recovered −0.0006. The real-codec feedback contrast recovered 0.0154. Repeated injections are a credible intervention target (`experiments/E-0185/log.md`, 22:11).
+- The claim that future-read directions are unpredictable is too strong. In r51/r52, causal rank-eight bases captured 0.817/0.822 against oracle 0.951/0.954. The unresolved problem is converting substantial predictable read energy into useful correction of the actual residual. Deferred commit sensibly avoids depending on that conversion.
+- The +8.3 pp accuracy headroom in r41 establishes that state improvement matters. It does not establish that reducing forced KL by 0.004 will translate into accuracy. Keep the fresh-generation verdict.
+
+### The cheapest decisive improvement
+
+Add a diagnostic arm **Dₚ at unchanged HX1017 widths**, permitting excess memory only for this forced diagnostic. Run it alongside the proposed funded Dₚ and width-only control on identical histories.
+
+| Contrast | Question answered |
+|---|---|
+| Unfunded Dₚ vs HX | Does reducing commit frequency actually reduce damage? |
+| Funded vs unfunded Dₚ | How much benefit does narrower storage consume? |
+| Funded Dₚ vs WB and HX | Is the intervention competitive at deployment memory? |
+
+If the first contrast fails, abandon the injection-count explanation for this implementation. A block commit can produce a larger, differently aligned residual. If only the funded arm fails, the next research question is which heads earn their replay bytes. Estimate marginal avoided read-visible damage per byte on independent calibration data and let the global allocator choose between width and replay. This would directly address G-80 without introducing a heuristic layer list.
+
+Before GPU work, enumerate the reachable packed layouts. At the consultation's 516 B per head per pending write, p=4 costs **1,188,864 B** across 768 heads before alignment, roughly 17% of the entire budget. Check whether shared keys can be stored once, and include metadata and packing. Freeze the resulting WB allocation explicitly. If WB already equals HX, collapse that duplicate comparison.
+
+### Implementation and novelty
+
+The deployed recurrence matters here. `experiments/E-0185/code/hook185.py` and the 17:52 notebook entry describe an old matrix plus eight FP8 PW terms, with the oldest term folded into the matrix each step. Replay must advance that queue exactly once per logical write and decode the checkpoint using its actual stored quad phase. Test across queue rollover and commit boundaries against a reference that skips only the intermediate matrix quantizations. The proposed unquantized GDN parity check alone cannot detect every queue or dither error.
+
+PACE is already identified as the nearest prior in `process/consults/1221-2330-solution/compare.md`. A globally fixed period selected by affordability establishes a codec feasibility result. A mechanism-derived allocation gain requires predicting when replay beats width. Preserve that distinction when interpreting success, consistent with `CHARTER.md` §1.1 and `process/goal_sources.md` G-80.
+
+The ideas round was still unfinished when inspected, so its individual recommendations could not be evaluated.
+
+```
+next: change the step: add an unchanged-width deferred-commit diagnostic, freeze packed byte feasibility and PW/quad replay semantics, then retain the proposed equal-byte and generation gates
+why: E-0185/log.md r42 establishes sustained correction benefit but does not measure periodic commits or their width opportunity cost. The 17:52 engine record and code/hook185.py establish the queue and phase dependencies. process/consults/1221-2330-solution/compare.md identifies PACE as nearest prior.
+test: CPU layout enumeration and recurrence parity, then one additional forced arm over 55 × 256 writes. Budget approximately 1 GPU-h initially, subject to measured replay throughput. No unchanged-width gain ends this candidate. Gain lost to funding directs work toward calibrated per-head replay versus width allocation. Equal-byte success advances to fresh generation.
+blocker: none for the proposed equal-byte contest. Its current contrasts cannot distinguish ineffective deferred commit from excessive width sacrifice if the candidate loses.
+```
+tokens used
+14,158
+**Keep deferred commit, but separate the benefit of fewer re-encodes from the cost of funding them.** The proposed equal-byte contest is worth running. A small additional forced control would make a negative result substantially more informative and give the project a route toward the per-head cost model it actually wants.
+
+### What the evidence supports
+
+- E-0185 r42 found that sustained oracle correction recovered 0.0178 nats/step on T, while first-write-only correction recovered −0.0006. The real-codec feedback contrast recovered 0.0154. Repeated injections are a credible intervention target (`experiments/E-0185/log.md`, 22:11).
+- The claim that future-read directions are unpredictable is too strong. In r51/r52, causal rank-eight bases captured 0.817/0.822 against oracle 0.951/0.954. The unresolved problem is converting substantial predictable read energy into useful correction of the actual residual. Deferred commit sensibly avoids depending on that conversion.
+- The +8.3 pp accuracy headroom in r41 establishes that state improvement matters. It does not establish that reducing forced KL by 0.004 will translate into accuracy. Keep the fresh-generation verdict.
+
+### The cheapest decisive improvement
+
+Add a diagnostic arm **Dₚ at unchanged HX1017 widths**, permitting excess memory only for this forced diagnostic. Run it alongside the proposed funded Dₚ and width-only control on identical histories.
+
+| Contrast | Question answered |
+|---|---|
+| Unfunded Dₚ vs HX | Does reducing commit frequency actually reduce damage? |
+| Funded vs unfunded Dₚ | How much benefit does narrower storage consume? |
+| Funded Dₚ vs WB and HX | Is the intervention competitive at deployment memory? |
+
+If the first contrast fails, abandon the injection-count explanation for this implementation. A block commit can produce a larger, differently aligned residual. If only the funded arm fails, the next research question is which heads earn their replay bytes. Estimate marginal avoided read-visible damage per byte on independent calibration data and let the global allocator choose between width and replay. This would directly address G-80 without introducing a heuristic layer list.
+
+Before GPU work, enumerate the reachable packed layouts. At the consultation's 516 B per head per pending write, p=4 costs **1,188,864 B** across 768 heads before alignment, roughly 17% of the entire budget. Check whether shared keys can be stored once, and include metadata and packing. Freeze the resulting WB allocation explicitly. If WB already equals HX, collapse that duplicate comparison.
+
+### Implementation and novelty
+
+The deployed recurrence matters here. `experiments/E-0185/code/hook185.py` and the 17:52 notebook entry describe an old matrix plus eight FP8 PW terms, with the oldest term folded into the matrix each step. Replay must advance that queue exactly once per logical write and decode the checkpoint using its actual stored quad phase. Test across queue rollover and commit boundaries against a reference that skips only the intermediate matrix quantizations. The proposed unquantized GDN parity check alone cannot detect every queue or dither error.
+
+PACE is already identified as the nearest prior in `process/consults/1221-2330-solution/compare.md`. A globally fixed period selected by affordability establishes a codec feasibility result. A mechanism-derived allocation gain requires predicting when replay beats width. Preserve that distinction when interpreting success, consistent with `CHARTER.md` §1.1 and `process/goal_sources.md` G-80.
+
+The ideas round was still unfinished when inspected, so its individual recommendations could not be evaluated.
+
+```
+next: change the step: add an unchanged-width deferred-commit diagnostic, freeze packed byte feasibility and PW/quad replay semantics, then retain the proposed equal-byte and generation gates
+why: E-0185/log.md r42 establishes sustained correction benefit but does not measure periodic commits or their width opportunity cost. The 17:52 engine record and code/hook185.py establish the queue and phase dependencies. process/consults/1221-2330-solution/compare.md identifies PACE as nearest prior.
+test: CPU layout enumeration and recurrence parity, then one additional forced arm over 55 × 256 writes. Budget approximately 1 GPU-h initially, subject to measured replay throughput. No unchanged-width gain ends this candidate. Gain lost to funding directs work toward calibrated per-head replay versus width allocation. Equal-byte success advances to fresh generation.
+blocker: none for the proposed equal-byte contest. Its current contrasts cannot distinguish ineffective deferred commit from excessive width sacrifice if the candidate loses.
+```

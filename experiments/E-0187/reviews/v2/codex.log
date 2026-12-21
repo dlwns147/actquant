@@ -1,0 +1,384 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v2
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2990c-e3d2-7c42-a1f8-2812a04228f4
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v2
+ succeeded in 0ms:
+  24 2102 PROMPT.md
+PROMPT.md
+codex.log
+ideas.txt
+review.md
+step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md; wc -lc *.md ideas.txt' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v2
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course,
+a conclusion). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold. For a conclusion: the strongest claim the records support.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+   24  2102 PROMPT.md
+    0     0 review.md
+  282 25387 step.md
+    1    28 ideas.txt
+  307 27517 total
+
+exec
+/bin/bash -lc 'cd ../../../..; s=experiments/E-0187; f=$s/reviews/v2/step.md; wc -lc CHARTER.md process/goal_sources.md $s/{log.md,results.jsonl}; grep -nE '"'"'^#|goal|''^'"\\*\\*|"'^next:'"' "'$f; cat $s/reviews/v2/ideas.txt' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v2
+ succeeded in 0ms:
+  187 19709 CHARTER.md
+  151 43222 process/goal_sources.md
+   18  8435 experiments/E-0187/log.md
+wc: experiments/E-0187/results.jsonl: No such file or directory
+  356 71366 total
+1:# E-0187 plan v2 (after review v1 and ideas i1; amends plan.md)
+6:## Bytes (frozen, CPU, results/bytes187.json)
+14:## Stage 1 (forced, existing E-0185 T 40 + S 15 histories, t_b 1024, 256 writes, KL(EX || arm) per step, paired by history)
+33:## Ideas round i1 (blind authors' answers)
+35:### decision
+36:# Deferred commit: the period decision, taken by a read-averaged injection law
+38:## 1. Evidence
+40:**Published**
+44:**Ours**
+52:## 2. Gap
+54:**Question.** By which law does a head's read damage fall with commit period p, and therefore how should bytes be split between period and width?
+56:**Why it is open.**
+62:**Gain.**
+66:## 3. Hypothesis
+68:**H (read-averaged injection law).** Under subtractive dither each commit injects error of energy e_h, independent of the update and of earlier injections. An injection contributes e_h·L_h summed over later reads, where L_h is its lifetime under the exact transitions replayed from the buffer. There are N/p commits per N reads, so the mean read error is D_h(p) = e_h·L_h/p = D_h(1)/p.
+73:**Rival (PACE Eq. 5 used as the price).** The ratio is (1−a²)/(1−a^{2p}), so fast heads gain almost nothing. At a = 0.7, p = 8 the rival predicts 0.51 and H predicts 0.125.
+75:**Second rival.** Injections are not independent, because the quad phases or clamp overload at 2 bits correlate them (derivation wlw1: the lag covariances decide). The slope is then not −1.
+77:**Cheapest test** (forced replay, no byte matching, under 1 GPU-h).
+83:**Kills H.** Pooled slope shallower than −0.5, or the fast tercile following (1−a²)/(1−a^{2p}).
+85:## 4. Idea: commit when the queue is full, and stop buying period by a price-free rule
+87:**The decision taken wrongly.**
+91:**Rule derived from H.** Minimise Σ_h c_h(b_h)/p_h under Σ_h [2048·b_h + s·(p_h − 1)] ≤ B.
+99:**Worked case: a 2-bit head of HX1017 (491 of 768 heads are width 2 in the DB7 plan; `p1.md` item 1).**
+113:**Predicted score.**
+118:**Cost.**
+124:**Retire if** any of these holds:
+129:**Control if the cause is wrong.** Per-step commit with the dither phase advanced once per 8 steps (t → ⌊t/8⌋). This gives the same phase sequence with 8× more injections. If it gains as much, the effect is the phase, not the injection count.
+131:**Nearest published.** PACE decides one global d_P and ranks heads for 8 bits by commit-instant E_h under nearest rounding. This rule prices period and width in one objective by the read-averaged 1/p law under dither, and stops by a weight-free within-head comparison.
+133:**Repeats.**
+138:**Not proposed.** Per-head p_h ∝ √(c_h/s) across heads needs a cross-head price that the records do not have.
+143:### design
+144:## Evidence
+152:## Gap
+154:**Can delaying the historical checkpoint while preserving a rolling interval of uncommitted writes beat both immediate writeback and disjoint-window replay at equal bytes?**
+160:## Hypothesis
+166:## Idea — retain two writes across each checkpoint
+178:**Concrete decision.** In E-0185’s 256-write MATH window beginning at 1024, immediate writeback makes 256 historical encodings. Starting empty, this design makes 127. At write four it commits through write two, preserving writes three and four. Ordinary period-two LeapQuant commits through four. This directly changes when the measured repeated perturbation enters recurrence. (`E-0185/results/finding_exp1.md:7,20,31`)
+182:**Cost and controls.** Steady state averages 3.5 transitions and 0.5 encodings per token per head. Fuse replay by value tiles without global temporary matrices. Compare HX1017+quad, period-two disjoint, period-four disjoint, and immediate encoding spending reclaimed queue bytes on width. Measure packed peak bytes and tok/s alongside every arm. The throughput target is 6,000 tok/s, feasibility unknown. (`CHARTER.md:22–27,95–98`)
+186:**Prediction and retirement.** Incumbent development accuracy is 80.5% MATH and 78.7% ZebraLogic. Candidate accuracy is unknown. Lock all arms before fresh paired 16,384-token generation and score correctness, caps and finished errors separately. Retire if the candidate cannot beat the strongest equal-byte control or fails hardware qualification. (`E-0185/results.jsonl:44`; `CHARTER.md:87–98,116–122`)
+188:### outside
+189:**Answer for E-0187: deferred commit inside the existing PW-S8 bytes (outside angle)**
+193:**Quantity every attempt chooses (closed to this angle):** the per-head state width. What is still open is when the state is re-encoded and in what precision the pending writes wait.
+195:## 1. Evidence
+206:## 2. Gap
+215:## 3. Hypothesis
+217:**The derivation.** Under subtractive (quad) dither, each re-encode error is independent of the state, which is the independence assumption of the summation model. Commit every p steps, keep the writes in between exact, and average the read over the commit phase. The read error variance then becomes Δ²/(p(1−a²)) instead of Δ²/(1−a²): a factor of p, for any decay a.
+219:**Cost per head (128×128 state, 16,384 values; p = 8).**
+228:**Prediction.** At fixed HX1017 widths, KL(EX‖arm) in the T window falls about p-fold.
+236:**Rival explanation.** Static content error: damage comes from content rounded coarsely once and then read many times. Then the number of re-encodes does not matter and the gain is about 1×.
+238:**Cheapest test.** Replay the 40 capped T histories with E-0185's readout (one GPU job on existing code paths). Arms: p ∈ {1, 2, 4, 8}, with the FP8 log at fixed widths.
+240:**What kills the hypothesis.** If dKL(p=8) < 0.0105 (less than a 2× variance cut, against a predicted 8×), the hypothesis is dead.
+242:## 4. Idea: deferred-commit log in the PW-S8 bytes (FABsum rule)
+244:**Decision the incumbent gets wrong.** PW re-quantizes the old state at every step (p = 1) and stores propagated branches p_{j,t} = A_t p_{j,t−1}. Those branches are also re-rounded each step.
+246:**Rule.**
+252:**Bytes.** Exactly 6,997,856 B, the same as the incumbent. No width moves, so the closed quantity is untouched.
+254:**Run-time cost.** Re-encodes drop 8×. Rank-1 work per 8 tokens is about the same as PW. The read adds about 2·d·8 FLOPs per head. Report measured tok/s next to the unchanged codec, as G-97 requires.
+256:**Concrete case.** Take a G2 head (layers 10–14, the largest share, `finding_exp1.md:35`) at 2 bits with a ≥ 0.999.
+261:**Predicted score.**
+265:**What retires it.**
+269:**Control.** Use the same unpropagated FP8 log with p = 1 (commit every step; same bytes and same format). If that arm gets the gain, the cause is that the branches are no longer re-rounded, not the fewer state re-encodes.
+271:**Nearest published method.** [GGA+PW, 2610.39931 §4.3](https://arxiv.org/html/2610.39931v1) decides the same queue and bytes, but re-quantizes the state every step and propagates branches. This idea re-quantizes once per m writes and replays the transitions at read.
+273:**Overlap with `tried.md:51`.** This is close to B1, "R1 whole-queue fold (re-encode once per 8 writes)". B1 was not run; it was set aside on a forecast of 60% MATH against HX1017's 66.24%. What is different now:
+278:**Sources:**
+experiments/E-0187/ideas/i1
+
+exec
+/bin/bash -lc 'cd ../../../..; s=experiments/E-0187; f=$s/reviews/v2/step.md; grep -nE '"'"'^'"' "'$f | grep -E '"'"'^([1-9]|[12][0-9]|3[012]):'"'; grep -nE '"'^#|G-97|defer|throughput'"' CHARTER.md; grep -nE 'G-97|defer' process/goal_sources.md; grep -nE '"'^#|v2'"' "'$s/log.md; ls $s' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v2
+ succeeded in 0ms:
+1:# E-0187 plan v2 (after review v1 and ideas i1; amends plan.md)
+2:
+3:Question: does deferred commit (re-quantise each GDN head's matrix only every p writes, intermediate writes kept exact and replayed at read)
+4:reduce forced-window damage at equal measured bytes vs the deployed HX1017+quad (6,997,856 B), on ALL GDN heads, no layer list?
+5:
+6:## Bytes (frozen, CPU, results/bytes187.json)
+7:- D layout (PW queue kept, exact replay of the deployed recurrence minus intermediate matrix quantisations): 398 B per value head per pending
+8:  write (k bf16 stored once per key head, g fp32, beta bf16, the rolled-out queue entry in slot format 264 B). D4 buffer 916,992 B/row.
+9:- Q layout (ideas i1 outside, coordinator amendment 1: the PW-S8 queue re-purposed as the pending buffer): slot = k bf16 shared (128) + v fp8
+10:  (128) + fp16 v-scale + g fp32 + beta bf16 = 264 B = one PW slot; 8 slots -> commit period 9, total exactly 6,997,856 B.
+11:- Funded D4F: HX1017's own allocator (p73 greedy on p69 head costs) from HX1017, all 768 heads free, budget minus buffer: 305 heads moved, all
+12:  layers, slack 0. WB (same allocator, no buffer) == HX1017 exactly -> WB collapses into HX.
+13:
+14:## Stage 1 (forced, existing E-0185 T 40 + S 15 histories, t_b 1024, 256 writes, KL(EX || arm) per step, paired by history)
+15:Arms: HX (R0, deployed), Z1 (codec-path control: torch re-encode every write), D4 unfunded (HX widths + D buffer; over budget, diagnostic),
+16:Q9 (equal bytes, primary contest arm), Q1 (no queue, quantise every write: control separating "no propagated branches" from "fewer
+17:encodes"), D4F funded (separate engine jobs, plan D4F, own EX and R0F).
+18:Gates before output: G1 D p=1 rows bitwise = deployed (in-batch); G2 per-step parity vs an independent torch replay that skips only the
+19:intermediate matrix quantisations (queue bytes, state, read) across queue rollover and commits; D p=1e9 = unquantised replay; latency of a
+20:kernel-level replay variant (Triton microbenchmark) reported, +10 % limit for a deployment claim.
+21:Per-head instrumentation (ideas i1 decision, amendment 2): per (layer, head) commit-residual energy and read error vs the in-batch EX state,
+22:for later fitting of D_h(p) ~ e_h L_h / p on calibration histories and test on held-out ones (no extra arm now).
+23:Pass (contest): arm - HX >= 0.004 nats/step with paired history-bootstrap 95 % CI > 0 in both strata, for funded D4F and for Q9; D4F - WB
+24:collapses to D4F - HX. Readings: D4 unfunded fails -> injection-count account fails for this implementation; only D4F fails -> the follow-up
+25:is a calibrated per-head replay-vs-width price; Q9 passes -> equal-byte deferred commit inside the queue bytes works (PACE / LeapQuant-like
+26:period, but in the PW bytes and with quad dither).
+27:Caveat: arms act from t_b only (as E-0185); D4F's coarser pre-window widths are not charged in the window KL (favours D4F).
+28:Stage 2 (free generation vs HX1017+quad, GGA+PW, STEP, PACE on fresh items) only on the coordinator's order.
+29:Not taken now: rolling checkpoint (ideas design; later variant); per-head period rule and phase control (ideas decision; after stage 1).
+30:Budget: 24 GPU-h; stage 1 ~ 11 jobs x ~0.3 h + smokes on gs14 L40S.
+31:
+32:
+1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+6:## 1. Goal
+7:### 1.1 Main goal
+12:  PM-KVQ) on the Suite v1 long-output bench, no loss on long input (long input deferred by G-99; whether the no-loss condition stays: PI reading, asked 12-20) — missing: the method (the E-0108 grid shows the best cell changes with
+22:  (G-97, 2026-12-19) The storage method (codec) itself may be changed so that less error builds up at the same bits: "같은 비트에서 오차가 덜 쌓이도록 저장 방식
+26:- D3 (D-087): a packed engine that measures the runtime memory of every D1 arm at serving throughput — acceptance: codec oracle pass and
+31:### 1.2 Areas
+36:### 1.3 How work is chosen
+40:### 1.4 Rules the user set for the research
+47:## 2. Mode
+50:## 3. Scope / Non-goals
+74:## 2a. Directions the user added
+77:## 2b. Weak for this project
+86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+100:## 4. Baseline (S0 calibration target)
+115:## 5. Resources & Constraints
+138:## 6. What I already know (tacit knowledge)
+158:## 7. Success criteria for this charter
+167:## 8. Direction-level kill criteria
+170:## 9. Human checkpoints
+179:## Changes
+133:- G-96 · 12-19 22:2x · "압축 방식(코덱) 자체를 바꾸는 아이디어가 뭔데?" -> what codec-change ideas exist; answered from the records (PW queue, error feedback, Weyl rounding, low rank + ring, scale source). The PI asked whether codec change should enter the scope; answered by G-97. [for: G-80; question]
+134:- G-97 · 12-19 23:3x · "같은 비트에서 오차가 덜 쌓이도록 저장 방식 자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨" -> yes to changing the codec at equal bits, on the condition that it is hardware-friendly. The user gave no number for that condition; the existing D-151 bar (packed engine >= 6k tok/s per RTX PRO 6000) stays as the deployment condition. Adds to G-80, suspends nothing. Now answered by: remedy B1 of 1219-1822-G_80-S1-2 (E-0169 p1). [for: G-80; direction]
+136:- G-99 · 12-20 05:0x · "RULER 를 왜재는거지 긴 입력태스크라서? 긴입력은 성능 차이 없는거 알잖아. 긴입력 태스크는 잠시 미루고 긴출력에 집중" -> long-input tasks (RULER-hard, HELMET, LBv2) are deferred; scoring concentrates on long output (MATH, ZebraLogic). RULER had been run as a no-loss guard in the frozen criteria (E-0168: all arms 91.2-91.3). Acted at once: E-0169's 5 RULER lines claimed as deferred, E-0170's 2 running RULER lines stopped, freed GPUs given to E-0169's MATH/ZebraLogic lines. The RULER guard in the E-0169/E-0170 locks is read as "not measured (deferred by the user)". [for: G-80, G-81; direction]
+1:# E-0187 (lab investigation)
+7:## Notebook
+18:- 2026-12-21 23:41 review v2 started on plan_v2.md (Codex astra low)
+code
+codeq
+ideas
+log.md
+plan.md
+plan_v2.md
+results
+reviews
+runs
+
+exec
+/bin/bash -lc 'cd ../../../..; s=experiments/E-0187; f=$s/reviews/v2/step.md; grep -nE '"'diagnos|queue|KL|review v1|bytes' "'$s/log.md; ls $s/results; grep -nE '"'KL|EX |R0|queue' experiments/E-0185/results/finding_exp1.md | head -14; grep -nE '"'^(8|9|2[3457]|9[5678]):'"' <(grep -n . CHARTER.md); ls "'$s/codeq' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v2
+ succeeded in 0ms:
+2:- Question: Solution from the E-0185 mechanism without future-read prediction: does deferred commit (re-encode the GDN state every p writes, intermediate writes replayed from a short bf16 k,v,a,b buffer at read) reduce per-byte damage more than spending the same bytes on width, on ALL GDN heads at equal measured bytes vs HX1017+quad?
+9:- 2026-12-21 23:25 review v1 started on plan.md (Codex astra low)
+10:- 2026-12-21 23:27 review v1 answered: Taken all. (1) Add an unfunded diagnostic arm D_p at unchanged HX1017 widths (excess memory allowed for this forced diagnostic only) next to funded D_p, WB and HX on identical histories: unfunded-vs-HX tests the injection-count account (fail -> drop it for this implementation), funded-vs-unfunded measures the width cost, funded-vs-WB/HX is the deployment contest. (2) Before GPU: enumerate reachable packed layouts on CPU (p=4 at 516 B/head/pending write = 1,188,864 B before alignment, ~17 % of budget; check shared/compact k storage, metadata, packing), freeze the WB allocation explicitly; collapse WB if it equals HX. (3) Replay semantics: advance the PW queue exactly once per logical write, decode the checkpoint with its stored quad phase; parity tests across queue rollover and commit boundaries against a reference that skips only the intermediate matrix quantisations. (4) Wording corrected: future-read directions are partly predictable (causal 0.82 vs oracle 0.95 capture); the open problem is converting that into useful correction. (5) Interpretation kept separate: a fixed period chosen by affordability = codec feasibility (PACE is the prior); a mechanism-derived allocation gain needs a calibrated per-head replay-vs-width price, the follow-up if only the funded arm fails.
+11:- 2026-12-21 23:29 Ideas i1 read (coordinator): taken as amendments - (outside) fund deferred commit inside the existing PW-S8 queue bytes first; (decision) per-head damage law e_h(w) x L_h(p) recorded in stage 1 for a later held-out fit = route to our per-head period-vs-width price (PACE uses one global d_P); (design) rolling-interval commit noted for later, not in stage 1.
+12:- 2026-12-21 23:36 executor start (coordinator brief 12-21): stage 1 only (bytes -> replay + gates -> prereg -> forced T40+S15 256 writes), then STOP and report. Engine = E-0185 br184q/hook185 stack (HX1017+quad, AWQ W4, KIVI K3, PW-S8), own container aqrl_e187 on gs14 (same image/binds as aqrl_e185, which is busy with E-0185 jobs).
+13:- 2026-12-21 23:36 ideas i1 outside (Codex: deferred-commit log INSIDE the PW-S8 bytes, fp8 slots, commit when full, zero added bytes; control = same log with p=1): TAKEN as the primary equal-byte arm Q (coordinator amendment 1). Layout found exact: slot = k bf16 shared by the 2 value heads of a key head (128 B/value head, so k is EXACT) + v fp8 128 + fp16 v-scale 2 + g fp32 4 + beta bf16 2 = 264 B = one PW slot; 8 slots -> 8 pending writes, commit period 9 (Q9), total 6,997,856 B exactly. Its p=1 control (Q1 = no queue, whole state quantised every write) taken as a diagnostic row (cheap, same mechanism): separates 'no propagated/re-rounded branches' from 'fewer encodes'. Its 1/p law prediction recorded as a prediction (Q9 KL reduction ~ (1-1/9) x F).
+15:- 2026-12-21 23:36 ideas i1 design (Fable/astra: rolling checkpoint, commit through write t-2 keep the last two; disjoint vs overlapping replay test): NOT in stage 1 (coordinator amendment 3), kept as a later variant; also its 'replace PW-S8 by 3 bf16 tuples' is dominated by the exact 264 B Q slot found here (8 slots in the same bytes).
+16:- 2026-12-21 23:36 BYTES FROZEN (CPU, code/bytes187.py -> results/bytes187.json; lib157 ledger: sum hb(b_h) + FIX, FIX = 8 x 264 B queue x 768 + 96 = 1,622,112; HX1017 = 6,997,856 checked; HX hist 2:421 3:163 4:98 6:68 8:18). Layouts per value head per pending write (arrays per row-layer, 4 B aligned): naive bf16 k,v,a,b 516 B (p=4: 1,188,864 B, the review's number); D (PW queue KEPT, exact replay of the deployed recurrence minus intermediate matrix quantisations) = k bf16 stored once per KEY head (128 B/value head; 2 value heads share k) + g fp32 4 + beta bf16 2 + the queue entry that rolled into the matrix at that write in the deployed slot format (fp8 key factor + fp32 scale + fp8 value + fp32 scale = 264) = 398 B -> D4 buffer 916,992 B/row (13.1 % of budget), D2 305,664; Q (queue re-purposed) 264 B = one PW slot, Q9 (8 slots) = 1,622,016 = the queue -> total 6,997,856 exactly. Metadata 0 B: pending count = sequence position mod p (KV length already held), checkpoint quad phase = per-row encode count TT frozen between commits (d170 bookkeeping, already held); alternative explicit counter +4 B/row reported. Dtypes g fp32 / beta bf16 to be verified at the GPU smoke (amend here if not). FUNDED D4F = HX1017's own allocator (E-0128 p73 mkp73hyb greedy on the clipped isotonic p69 head costs: downgrade by least cost increase per byte, then upgrade while it fits) started from HX1017 with ALL 768 heads free (no layer list), budget 6,997,856 - 916,992: widths 6,080,864 + buffer = 6,997,856 (slack 0); 305 heads moved (3->2 137, 4->2 57, 4->3 27, 6->2 4, 6->3 36, 6->4 26, 8->3 2, 8->4 13, 8->6 3), all 24 layers touched, hist 2:619 3:91 4:53 6:5 8:0, p69 cost 8547e-6 vs HX 1970e-6 (4.3x). (D2F for the record: 137 heads moved, slack 768 B; not run.) WB = the same allocator at 6,997,856 with no buffer = HX1017 exactly (0 heads changed) -> WB COLLAPSES into HX; the contest is funded D4 vs HX, and Q9 vs HX at zero added bytes.
+17:- 2026-12-21 23:41 Implementation (code/hook187.py, br187.py, mkspecs187.py, mkplan187.py, run187.sh, gs14w187.sh; E-0185 br185/br184q/br184b/hook185/codeq gdn126s SNAPSHOTTED byte-identical, md5 b3c6fc06 3f3fb68c efe72388 8087ff4b d1437937, gs14 == cluster). D arm = simulation of the replay buffer on the real kernel: non-commit writes restore the row's codes/aux after the kernel and its encode count TT after the step (checkpoint keeps its quad phase; the kernel keeps decoding O_c), the exact matrix O_t = A_t O_{t-1} + r0_t v0_t^T is carried as D_t = O_t - dec(O_c) (read += (A_t D_{t-1})^T q, write O_t = X_t + A_t D_{t-1}, X_t = kernel scratch O' incl. the rolled-in queue entry), commit = engine codec reenc of O_t at phase TT, D = 0; the queue is the kernel's own (advances once per logical write). D = 0 identically at p=1 -> no reenc -> the deployed row (gate G1). Q arm = mode-0 f32 slab from t_b (stopq@all) + per write: non-commit S += beta k (fp8(v) - v)^T (fp16-scale fp8 value, the 264 B slot), commit S := dec(Q(S)) via reenc + dec_O at its own consecutive commit phase. Reference shadow (G2): independent torch replay of the deployed recurrence skipping only the intermediate matrix quantisations (own fp8 queue arithmetic, commits through the same codec in a spare row), compared per step: queue bytes, effective state, read. Container aqrl_e187 (image actquant:tf5-gs15, aqrl_e185's binds) on gs14; plans/D4F.pt sha a868ec39 (HX1017.pt widths == ledger input checked). Specs: hx_00..06 (55 histories x EX/R0/Z1/D4/Q9/Q1, 8 histories per job), fd_00..03 (EX/R0F/D4F under plan D4F); smoke = c001, 40-write window, + P1 (D p=1 for G1), D4ref, Dinfref (p=1e9: unquantised replay), Q9ref. The smoke's KL contrasts are not computed (gates and timing only) before the prereg.
+bytes187.json
+bytes187_bits.npz
+9:Readout: dKL(arm) = KL(EX || R0) - KL(EX || arm), mean per step over the window. EX = exact state; R0 = deployed.
+12:| arm | dKL | note |
+14:| F (all of E) | 0.0205 [0.0176, 0.0239] | R0 level 0.0211 |
+30:  - FBV: -0.0001. FBZ vs R0: +0.0004 [-0.0003, 0.0012].
+50:- V shows read_frac 0.93 (above 1 in G4) with no KL effect. X shows 0.80.
+52:The KL arms are the valid readout. The read_frac values should not be read as captured damage.
+115:- The damage of a quad write is carried by the small part of its residual that future queries will read. That part is the top 8 of 128 directions, 3.2 % of the energy, 87 % of the KL effect.
+138:   - X's effect (0.018) is below the smallest calibrated control KL (0.049). np.interp therefore returned the endpoint gap (0.0023) for every arm.
+6:8:(G-31, 2026-12-11) Weights are fixed first at the best available quantizer (our AWQ W4, awqclipstd on Qwen3.5; the AWQ table on dense), as a deployment does; given those weights, find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length: (a) dynamic KV allocation / quantization (per layer, per head, per token or over generation time) and (b) joint KV + recurrent-state optimization on hybrid linear-attention + full-attention models. Success = better long-generation benchmark results than the strongest published KV / state methods at equal measured runtime memory (§7). W / KV joint allocation is no longer the target (earlier verdicts E-0085..E-0094 stay as record).
+7:9:**Deliverable components** (kit 616e7e0; status and evidence in RESEARCH.md Now):
+21:23:  자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨". Condition: hardware-friendly. Same measured bytes; every codec change reports its added operations and measured tok/s next to the unchanged codec.
+22:24:- D2 (G-31 a): dynamic KV allocation / quantization on a dense model — acceptance: same rule on dense — missing: everything — open (paused by
+23:25:  D-089 scope).
+25:27:  >= 6,000 generated tok/s per RTX PRO 6000 for every joint arm (the number is a PI reading of D-087 "vllm급 처리량", asked 12-20) — missing: state arms at 3.5-3.8K (engine98u) — in progress.
+84:95:- Memory unit: bytes per sequence = KV payload + g128 scales / zeros + bf16 window + state codes + PW queue, at the item's length.
+85:96:- Runtime: research iterations on stock vLLM 0.35 with fake quantization of KV and state at the packed codec's exact values (D-088);
+86:97:  measured-runtime-memory claims on the packed engine (engine98t / engine98k). Baselines: strongest published (frontier.md), their
+87:98:  released code where it exists.
+gdn126s.py
+
+exec
+/bin/bash -lc 'cd ../../../..; s=experiments/E-0187; f=$s/reviews/v2/step.md; grep -nE '"'Q9|Q1|qref|Qref|fp8|read|stopq|phase' "'$s/code/hook187.py | head -43; grep -nE '"'S |S\\)|0\\.00|0\\.01' experiments/E-0185/results/finding_exp1.md | head -16; grep -nE 'PACE|LeapQuant' "'$f | head -8' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v2
+ succeeded in 0ms:
+3:Deployed step (codeq/gdn126s._sts, E-0185 17:52 notes): decode stored O (2-bit: subtractive quad decode, phase TT - 1), S = O + 8 fp8 PW
+4:terms, read o = (A S + beta k v^T)^T q (queue key factors re-rounded to fp8 after A), then O' = A_t O + r0 v0^T (the oldest queue entry rolls
+5:into the matrix), encode O' (phase TT); queue shifts once (new entry fp8(beta k), fp8(v)); TT += 1 per row per step.
+9:  keeps decoding O_c with its own phase), and the exact matrix O_t = A_t O_{t-1} + r0_t v0_t^T is carried as D_t = O_t - dec(O_c) in fp32:
+10:    read:  o_t += (A_t D_{t-1})^T q_t        (the kernel read is linear in the matrix; = hook185's channel)
+12:    commit: encode O_t with the engine codec (hook185 reenc = statecodecs.fit_codes as patched by d170, phase te = TT), D = 0.
+16:  This is a simulation of the replay buffer: D stands for the p - 1 stored (k, g, beta, rolled-out queue entry) tuples replayed at read
+19:  (driver action stopq@all at t_b: f32 := deployed effective state, queue zeroed). After each kernel write:
+20:    non-commit: the write's value is the stored fp8 one: S += beta k (v8 - v)^T, v8 = fp8(v) with fp16 scale (264 B slot); the read of
+21:                this step used the exact v (as the deployed path reads the current write exactly)
+22:    commit:     S := dec(Q(S)) (reenc into the row's unused codes + dec_O, phase = own commit counter starting at TT(t0), consecutive)
+24:  steps of ||(S_row - S_EX)^T q_row||^2 (read error vs the in-batch exact state, after this step's write) and ||S_row - S_EX||_F^2, and at
+27:  quantisations (own fp8 queue arithmetic, own O_ref, commits quantised through the same codec into a spare row), compared per step with
+28:  the arm row: queue bytes, effective matrix, read output."""
+36:def fp8_rows(x, scale_dtype=torch.float32):
+37:    """gdn98k._fp8 along the last axis: amax / 448 scale (optionally rounded to fp16 first), RN cast -> (codes e4m3, scale)"""
+45:def fp8_val(c, s): return c.float() * s[..., None]
+91:            if c['kind'] == 'D' and (r, j) not in s.st:      # window start: checkpoint = the stored codes, encoded with phase TT - 1
+103:                if AD is not None: ov[r] = (ov[r].float() + H5.read_out(AD[None], qr[[r]])[0]).to(ov.dtype)
+124:                    c8, s8 = fp8_rows(v[r], torch.float16); dv = fp8_val(c8, s8) - v[r]
+140:            p = SF.fp8_vals(d['qp'][r, i], d['qps'][r, i]); vv = SF.fp8_vals(d['qv'][r, i], d['qvs'][r, i])
+172:        """independent replay of one write; compares with the arm row (Seff = the arm's effective state after the write, o = its read)"""
+181:            Rc, Rs = fp8_rows(Ap); Rv = fp8_val(Rc, Rs)
+189:            pc, ps = fp8_rows(bk); vc8, vs = fp8_rows(vh)
+201:                c8, s8 = fp8_rows(vh, torch.float16); v8 = fp8_val(c8, s8)
+242:        """= hook185 reenc: engine codec re-encode (statecodecs.fit_codes as patched by d170, phase te per row; packed98 packing)"""
+14:| F (all of E) | 0.0205 [0.0176, 0.0239] | R0 level 0.0211 |
+15:| X (oracle top-8 of future-read Omega) | 0.0178 [0.0150, 0.0210] | 87 % of F |
+16:| Xw (unread directions) | -0.0000 [-0.0008, 0.0006] | |
+17:| R (random) | -0.0013 [-0.0030, 0.0011] | |
+18:| O (random, complement of V) | -0.0007 [-0.0018, 0.0005] | |
+19:| V (causal: top-8 of the last 64 queries) | -0.0012 [-0.0042, 0.0021] | |
+20:| X_1 (first write only) | -0.0006 [-0.0023, 0.0007] | |
+23:  - X - R = +0.0191 [0.0167, 0.0216]; X - Xw = +0.0178 [0.0150, 0.0212].
+25:- Engine floor: X - FLOOR = +0.0112 [0.0091, 0.0137]. The FLOOR arm is an eps 1e-3 perturbation, level 0.0066.
+26:- The D-channel arms are an idealised linear intervention (decision C). At X's effect size, the g0qd codec-path gap is 0.0023, about 8x smaller.
+28:  - FBX: +0.0154 [0.0129, 0.0184] = 78 % of FBF (0.0197).
+29:  - FBX - FBR: +0.0159 [0.0138, 0.0181]. FBX - FBXw: +0.0153.
+30:  - FBV: -0.0001. FBZ vs R0: +0.0004 [-0.0003, 0.0012].
+31:- Timing: one write is not enough. X_W - X_1 = +0.0183. Removal must happen at every write of the window.
+33:  - G0 (layers 0-4): +0.0019.
+34:  - G1 (5-9): +0.0042.
+25:is a calibrated per-head replay-vs-width price; Q9 passes -> equal-byte deferred commit inside the queue bytes works (PACE / LeapQuant-like
+28:Stage 2 (free generation vs HX1017+quad, GGA+PW, STEP, PACE on fresh items) only on the coordinator's order.
+42:- **PACE** ([arXiv:2610.29545](https://arxiv.org/html/2610.29545), §3.1, Eq. 5, §5.2–5.3, App. A Table 3, Limitations). It rounds once every d_P tokens and buffers (a, k, v). d_P is one global value per configuration. Eq. 5 is E_h = e_h/(1 − a_h^{2·d_P}), assuming independent errors, and the top quarter of heads per layer by E_h get 8 bits. "We round to nearest throughout." Qwen3.5-4B INT4 averages 76.7 / 84.1 / 86.0 at d_P = 1 / 8 / 32. Period and width are not optimised jointly, and stochastic rounding under periodic rounding is untested.
+57:- PACE prices the error at the commit instant, under nearest rounding, where independence is an assumption. It never trades p against bits.
+60:- Remedy B2 of 1220-0646 (not run) copied the PACE form.
+73:**Rival (PACE Eq. 5 used as the price).** The ratio is (1−a²)/(1−a^{2p}), so fast heads gain almost nothing. At a = 0.7, p = 8 the rival predicts 0.51 and H predicts 0.125.
+131:**Nearest published.** PACE decides one global d_P and ranks heads for 8 bits by commit-instant E_h under nearest rounding. This rule prices period and width in one objective by the read-averaged 1/p law under dither, and stops by a weight-free within-head comparison.
+135:- 1220-0646 B2. Its PACE-form objective is the rival here.
+
+exec
+/bin/bash -lc 'cd ../../../..; s=experiments/E-0187; f=$s/reviews/v2/step.md; grep -nE '"'LeapQuant' "'$f | tail -4; grep -nE '"'stopq|R0F|EX|Q9' "'$s/code/mkspecs187.py; grep -nE '"'S15|S stratum|S set|S:|short|S window' experiments/E-0185/log.md | cut -c1-320 | tail -5; find . -iname '*29545*' -o -iname '*leapquant*' | head" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v2
+ succeeded in 0ms:
+25:is a calibrated per-head replay-vs-width price; Q9 passes -> equal-byte deferred commit inside the queue bytes works (PACE / LeapQuant-like
+148:- Pan et al., [LeapQuant, Tables 2–3](https://arxiv.org/pdf/2609.38166#page=9), already establish periodic commit. On Qwen3.5-9B, INT8 per-window quantization raises AIME 2026 accuracy from 7.1% to 82.4% and LiveCodeBench v6 from 9.2% to 60.6%. Their window-length ablation includes four compensator tokens. Neither comparison prices the buffer against mixed low-bit widths under our cap.
+156:LeapQuant establishes the value of skipping commits. PW establishes the value of keeping recent writes separate. Their evidence leaves open whether the newest writes should enter the checkpoint at every block boundary. That distinction matters when even a small newly introduced residual can be amplified by the next encoding.
+178:**Concrete decision.** In E-0185’s 256-write MATH window beginning at 1024, immediate writeback makes 256 historical encodings. Starting empty, this design makes 127. At write four it commits through write two, preserving writes three and four. Ordinary period-two LeapQuant commits through four. This directly changes when the measured repeated perturbation enters recurrence. (`E-0185/results/finding_exp1.md:7,20,31`)
+4:Rows per history (klref = EX for all but EX):
+5:  HX-plan jobs (plan HX1017):  EX (stopq@all at t_b = exact state from the deployed state at t_b), R0 (deployed, stats), Z1 (D p=1 force:
+7:                               Q9 (stopq@all at t_b + Q p=9: queue re-purposed, 6,997,856 B), Q1 (stopq@all + Q p=1: no queue, every write)
+8:  funded jobs (plan D4F):      EX, R0F (D4F widths deployed, diagnostic), D4F (D p=4, funded: 6,997,856 B)
+19:            if r['meta']['arm'] == 'EX':
+30:                 seed=h['seed'], n_end=ne, klref=None if an == 'EX' else f'{g}_EX', meta=dict(hid=h['hid'], window=h['win'], task=h['task'], item=h['item'], arm=an, W=h['W']))
+31:        if arm is not None: r['arm187'] = dict(arm, t0=h['t_b'], ex=None if arm.get('noex') else f'{g}_EX')
+36:SQ = [f'stopq@{ALL}']
+37:ARMS_HX = [('EX', SQ, None), ('R0', [], dict(kind='R', p=1)), ('Z1', [], dict(kind='D', p=1, force=1)), ('D4', [], dict(kind='D', p=4)),
+38:           ('Q9', SQ, dict(kind='Q', p=9)), ('Q1', SQ, dict(kind='Q', p=1))]
+39:ARMS_F = [('EX', SQ, None), ('R0F', [], dict(kind='R', p=1)), ('D4F', [], dict(kind='D', p=4))]
+63:                          ('Q9ref', SQ, dict(kind='Q', p=9, ref=1, noex=1))]
+97:- 2026-12-21 21:14 L40S smoke works (e0ph_1002 ~1.7 steps/s, x1Tfh_c003 window ~1 step/s; model load ~8 min from /data-store1 on L40S nodes; RTXPro6000 ~2x faster per job). Moved 39 pending jobs (all pending e0ph + 25 x1Tfh) from RTXPro6000 to L40S: cancelled by exact id (1863665 1863666 1863667 1863668 1863669 1863
+98:- 2026-12-21 21:15 run E-0185-r30 started (4 GPU x 1.2 h, code 8aa5c8c35a2bb4c4): fan-out to L40S: 12 moved e0ph jobs (one history each)
+104:- 2026-12-21 21:16 run E-0185-r31 started (6 GPU x 1.2 h, code 8aa5c8c35a2bb4c4): x1Tf packed on L40S: 28 histories in 11 jobs (2-3 histories each)
+118:- 2026-12-21 21:53 run E-0185-r38 started (4 GPU x 0.8 h, code 42e86797d52a56b2): x1Tf rest + x1Sf packed on L40S: 7 jobs (2-3 histories each)
+154:- 2026-12-21 22:31 result: r46 done (gs14 L40S x8, rc 0 all, ~575 s each). MATCHED-ENERGY FOLD REPLAY (check c1, frozen rule): PASS. Energy gate holds: removed energy vs FBR T: FBX +0.63 %, FBXw -0.27 %, FBV -0.10 %; S: +0.65 %, -0.17 %, -0.22 % (all within 5 %). Paired dKL, bootstrap 95 % CI, n=8 histories per str
+
+web search: 
+web search: https://arxiv.org/html/2610.29545
+web search: 
+web search: 'buffer'
+codex
+**Run the Q9 experiment first, with a representable starting checkpoint and a common reference.** It is the strongest feasible test of whether reducing repeated quantization pays for itself within HX1017’s memory budget. Keep D4 as the mechanism diagnostic. Change how D4F is compared before treating it as a contest result.
+
+### What the evidence supports
+
+E-0185 establishes a worthwhile opportunity. Removing all write residuals recovers 0.0205 of 0.0211 nats/step, while correcting only the first write recovers essentially nothing. The causal projection also fails despite capturing substantial read energy. Reducing the number of residual injections is therefore a sensible next intervention. The existing results cannot establish how much periodic encoding will recover. (`E-0185/results/finding_exp1.md:14–31,50–52`)
+
+Q9 is especially attractive because the proposed layout preserves every HX1017 width. D4F downgrades 305 heads and raises the allocator’s estimated cost 4.3-fold. The CPU ledger also establishes that WB collapses into HX, so another WB run adds nothing. (`E-0187/log.md:16`, `results/bytes187.json`)
+
+### Two changes before the contest
+
+1. **Make Q9’s initial checkpoint physically realizable.** `code/hook187.py:19–22` starts from the full FP32 effective deployed state, including all eight PW contributions. Q9 immediately repurposes their storage and carries that effective state without encoding it until its first commit. A packed implementation needs somewhere to retain that checkpoint. Encode the effective state once at the boundary, charge its error, and apply the same initialization to Q1. Alternatively, start Q9 before the scored window and reach the boundary through its own committed representation. Verify reconstruction from the actual checkpoint and pending tuples at every smoke step. The present simulation gives Q9 a free initial checkpoint precisely where E-0185 found that residuals can persist.
+
+2. **Compare D4F and HX against the same EX trajectory.** `code/mkspecs187.py:5–8,30–39` creates a separate EX from each plan’s deployed boundary state. Subtracting those KLs compares damage accumulated around different targets. Pairing histories cannot remove that difference. Save HX-EX reference logits for the funded jobs, or run the funded intervention from the same boundary state with an explicit conversion. Keep R0F versus D4F as the within-width diagnostic. Also freeze the gain as `KL(EX || HX) − KL(EX || arm)`, consistent with E-0185. The literal inequality in `step.md:23` reverses the improvement direction if applied to raw KL.
+
+### What the ideas round changes
+
+- **Outside:** Take Q9. [PACE §5.1](https://arxiv.org/html/2610.29545) already charges a decode buffer and shares keys across value heads. [LeapQuant](https://arxiv.org/pdf/2609.38166) also establishes periodic encoding. The open question is whether replacing PW propagation with this particular compact replay layout wins against mixed-width quad at the same budget.
+- **Decision:** Keep the instrumentation, but reserve the \(1/p\) claim. Q1 versus Q9 changes both encoding frequency and FP8 pending-value error. D4 versus HX keeps PW semantics and better isolates the intervention. A failed D4 rejects its practical benefit at that period, without identifying whether correlated residuals, phase, or changed injection energy caused the failure. Add the phase control if that distinction becomes consequential.
+- **Design:** Defer rolling checkpoints. The cheaper Q slot establishes a capacity advantage over the proposed BF16 layout, but leaves the separate hypothesis about protecting recent writes unresolved. Revisit it if Q9 shows excess damage immediately after commits.
+
+Finally, the proposed Triton latency measurement is useful for screening. Equal measured memory and hardware qualification still require packed peak bytes, added operations and comparative tok/s under `CHARTER.md:22–27,95–98`. A simulated FP32 carry and a 10% microbenchmark threshold cannot establish those claims.
+
+```text
+next: change the step: run Q9/Q1 with a representable boundary checkpoint, retain D4, and score D4F against the common HX-EX reference.
+why: E-0185/results/finding_exp1.md:14–31 shows repeated write damage is recoverable. E-0187/log.md:16 shows Q9 preserves widths while D4F downgrades 305 heads.
+test: Extend the existing 40-write smoke with checkpoint-only reconstruction, then run the seven HX jobs (~2.1 GPU-h) and four corrected funded jobs (~1.2 GPU-h), plus smoke and reference overhead. Q9 beating HX and Q1 supports compact deferred replay. Q9 beating HX alone leaves the mechanism unresolved. D4 winning while D4F loses motivates a calibrated period-versus-width allocation. Neither replay arm winning weakens the case for pursuing this codec.
+blocker: code/hook187.py:19–22 gives Q9 an unencoded initial effective checkpoint. code/mkspecs187.py:5–8,30–39 gives D4F a different EX target. Both prevent the proposed equal-byte contest interpretation.
+```
+tokens used
+17,064
+**Run the Q9 experiment first, with a representable starting checkpoint and a common reference.** It is the strongest feasible test of whether reducing repeated quantization pays for itself within HX1017’s memory budget. Keep D4 as the mechanism diagnostic. Change how D4F is compared before treating it as a contest result.
+
+### What the evidence supports
+
+E-0185 establishes a worthwhile opportunity. Removing all write residuals recovers 0.0205 of 0.0211 nats/step, while correcting only the first write recovers essentially nothing. The causal projection also fails despite capturing substantial read energy. Reducing the number of residual injections is therefore a sensible next intervention. The existing results cannot establish how much periodic encoding will recover. (`E-0185/results/finding_exp1.md:14–31,50–52`)
+
+Q9 is especially attractive because the proposed layout preserves every HX1017 width. D4F downgrades 305 heads and raises the allocator’s estimated cost 4.3-fold. The CPU ledger also establishes that WB collapses into HX, so another WB run adds nothing. (`E-0187/log.md:16`, `results/bytes187.json`)
+
+### Two changes before the contest
+
+1. **Make Q9’s initial checkpoint physically realizable.** `code/hook187.py:19–22` starts from the full FP32 effective deployed state, including all eight PW contributions. Q9 immediately repurposes their storage and carries that effective state without encoding it until its first commit. A packed implementation needs somewhere to retain that checkpoint. Encode the effective state once at the boundary, charge its error, and apply the same initialization to Q1. Alternatively, start Q9 before the scored window and reach the boundary through its own committed representation. Verify reconstruction from the actual checkpoint and pending tuples at every smoke step. The present simulation gives Q9 a free initial checkpoint precisely where E-0185 found that residuals can persist.
+
+2. **Compare D4F and HX against the same EX trajectory.** `code/mkspecs187.py:5–8,30–39` creates a separate EX from each plan’s deployed boundary state. Subtracting those KLs compares damage accumulated around different targets. Pairing histories cannot remove that difference. Save HX-EX reference logits for the funded jobs, or run the funded intervention from the same boundary state with an explicit conversion. Keep R0F versus D4F as the within-width diagnostic. Also freeze the gain as `KL(EX || HX) − KL(EX || arm)`, consistent with E-0185. The literal inequality in `step.md:23` reverses the improvement direction if applied to raw KL.
+
+### What the ideas round changes
+
+- **Outside:** Take Q9. [PACE §5.1](https://arxiv.org/html/2610.29545) already charges a decode buffer and shares keys across value heads. [LeapQuant](https://arxiv.org/pdf/2609.38166) also establishes periodic encoding. The open question is whether replacing PW propagation with this particular compact replay layout wins against mixed-width quad at the same budget.
+- **Decision:** Keep the instrumentation, but reserve the \(1/p\) claim. Q1 versus Q9 changes both encoding frequency and FP8 pending-value error. D4 versus HX keeps PW semantics and better isolates the intervention. A failed D4 rejects its practical benefit at that period, without identifying whether correlated residuals, phase, or changed injection energy caused the failure. Add the phase control if that distinction becomes consequential.
+- **Design:** Defer rolling checkpoints. The cheaper Q slot establishes a capacity advantage over the proposed BF16 layout, but leaves the separate hypothesis about protecting recent writes unresolved. Revisit it if Q9 shows excess damage immediately after commits.
+
+Finally, the proposed Triton latency measurement is useful for screening. Equal measured memory and hardware qualification still require packed peak bytes, added operations and comparative tok/s under `CHARTER.md:22–27,95–98`. A simulated FP32 carry and a 10% microbenchmark threshold cannot establish those claims.
+
+```text
+next: change the step: run Q9/Q1 with a representable boundary checkpoint, retain D4, and score D4F against the common HX-EX reference.
+why: E-0185/results/finding_exp1.md:14–31 shows repeated write damage is recoverable. E-0187/log.md:16 shows Q9 preserves widths while D4F downgrades 305 heads.
+test: Extend the existing 40-write smoke with checkpoint-only reconstruction, then run the seven HX jobs (~2.1 GPU-h) and four corrected funded jobs (~1.2 GPU-h), plus smoke and reference overhead. Q9 beating HX and Q1 supports compact deferred replay. Q9 beating HX alone leaves the mechanism unresolved. D4 winning while D4F loses motivates a calibrated period-versus-width allocation. Neither replay arm winning weakens the case for pursuing this codec.
+blocker: code/hook187.py:19–22 gives Q9 an unencoded initial effective checkpoint. code/mkspecs187.py:5–8,30–39 gives D4F a different EX target. Both prevent the proposed equal-byte contest interpretation.
+```
