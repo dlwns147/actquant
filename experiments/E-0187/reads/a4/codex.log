@@ -1,0 +1,348 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a29dcb-0e4a-7c02-918b-e1bfc1897828
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for any large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls -la' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 0ms:
+  27 2342 PROMPT.md
+total 12
+drwxr-xr-x 2 leesangjun usercl   89 Dec 22 21:47 .
+drwxr-xr-x 6 leesangjun usercl   66 Dec 22 21:47 ..
+-rw-r--r-- 1 leesangjun usercl 2342 Dec 22 21:47 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl 1985 Dec 22 21:47 ask.md
+-rw-r--r-- 1 leesangjun usercl  981 Dec 22 21:48 codex.log
+-rw-r--r-- 1 leesangjun usercl    0 Dec 22 21:47 read.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md ask.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You read the raw outputs of finished runs at the same time as the researcher, before a conclusion is written. The two readings are
+compared, so yours must be your own.
+
+ask.md (this folder) gives the question, what each outcome would mean, and the runs. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is
+/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187: plan and prereg files, code/, runs/rK/ (cmd.txt, code.tgz, log.txt), the result files the commands write. Read only; you may
+compute on saved files with short read-only scripts, never start a run. Do not open what states the researcher's reading of these
+runs: results.jsonl, checks/, reviews/, and the log.md entries after the runs started (earlier ones are fine).
+
+1. Find the raw records of these runs and the strongest comparator on record; say what is missing or not comparable (units, settings,
+   population, a bug in the code that produced the number).
+2. Answer the question from per-item records, not from the summary: pair the items, split by what matters here (task, setting, kind of
+   failure, length), and open the outputs where the arms differ. Say where the difference comes from.
+3. State the explanation the records support and the strongest rival still standing. If the saved records can separate them, do that
+   now instead of proposing a run. Mark a split you looked for only after seeing the data as exploratory.
+
+Answer in at most 500 words, then this block:
+```
+answer: <the strongest statement the records support, with its numbers and what they compare to>
+from: <the paired breakdown that carries it, file and arithmetic>
+rival: <the explanation not excluded | none>
+next: <the cheapest action that changes the decision, from saved records if possible, and what each outcome changes>
+```
+# Question
+step6b.md, amended design (frozen; /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_00..19.jsonl, 80 Zebra items x 3 seeds x EX / SW / ST / HX from the same forced text at the solved grid, R = tokens to </think> truncated at 8,192): does state error matter at fixed text (TOTAL = HX - EX), and which part carries it: later writes (HX - ST), stored GDN error (ST - SW), or what earlier error left in the attention cache (SW - EX)? NO MATERIAL EFFECT means the text already written carries the extra length. Also: is the exact state on HX's text as long as HX's own, and what do the long continuations do?
+
+# Runs
+- E-0187-r51 (done, launched 2026-12-22T21:21:25): step 6b main, batches 00 04 08 12 16 (4 items x 3 seeds x EX/SW/ST/HX each): later writes vs stored GDN error vs KV history
+  log: experiments/E-0187/runs/r51/log.txt
+  cmd: env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6main_0 'bash code/run187s6.sh 00 04 08 12 16 '
+- E-0187-r52 (done, launched 2026-12-22T21:21:25): step 6b main, batches 01 05 09 13 17 (4 items x 3 seeds x EX/SW/ST/HX each): later writes vs stored GDN error vs KV history
+  log: experiments/E-0187/runs/r52/log.txt
+  cmd: env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6main_1 'bash code/run187s6.sh 01 05 09 13 17 '
+- E-0187-r53 (done, launched 2026-12-22T21:21:25): step 6b main, batches 02 06 10 14 18 (4 items x 3 seeds x EX/SW/ST/HX each): later writes vs stored GDN error vs KV history
+  log: experiments/E-0187/runs/r53/log.txt
+  cmd: env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6main_2 'bash code/run187s6.sh 02 06 10 14 18 '
+- E-0187-r54 (done, launched 2026-12-22T21:21:25): step 6b main, batches 03 07 11 15 19 (4 items x 3 seeds x EX/SW/ST/HX each): later writes vs stored GDN error vs KV history
+  log: experiments/E-0187/runs/r54/log.txt
+  cmd: env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6main_3 'bash code/run187s6.sh 03 07 11 15 19 '
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; wc -lc step6b.md; ls code/*s6*; wc -l $D/s6/s6_??.jsonl; grep -m1 "''^{" $D/s6/s6_00.jsonl |cut -c1-500; grep -n "''^#" step6b.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 0ms:
+  39 4965 step6b.md
+code/costs69.npz
+code/mkspecs187s6.py
+code/run187s6.sh
+code/score187s6.py
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_00.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_01.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_02.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_03.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_04.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_05.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_06.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_07.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_08.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_09.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_10.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_11.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_12.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_13.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_14.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_15.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_16.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_17.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_18.jsonl
+       48 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_19.jsonl
+      960 total
+{"rid": "s2fz187126_EX_s0", "group": "s2fz187126", "t_b": 549, "after": "free", "kind": "Q", "actions": [], "sched": [[1, ["stopq"]]], "arm": null, "probe": 0, "prompt_ids": [248045, 846, 198, 2, 12996, 57986, 4558, 3733, 513, 220, 18, 14533, 11, 47193, 220, 16, 310, 220, 18, 494, 2047, 310, 1245, 11, 430, 3753, 494, 3808, 279, 8329, 13, 8618, 3626, 369, 23598, 539, 264, 2086, 1637, 13, 8618, 3626, 682, 264, 4752, 6816, 364, 1754, 314, 279, 2614, 16935, 25, 198, 471, 8618, 1637, 682, 264, 4752, 
+1:# E-0187 step 6b: why does the model go on after it has the right grid? (plan for review, 2026-12-22)
+4:## Hypotheses
+9:## Design (identical prefix; only the state differs)
+15:## Outcomes (freeze after review; bootstrap over items, 10,000)
+20:## What each result changes
+23:## Limits
+25:## Cost
+27:## AMENDED DESIGN after review v6 (frozen before any output; replaces the design and outcomes above where they differ)
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; cat step6b.md; wc -lc code/*s6*.py; cat code/run187s6.sh; grep -m1 '\"rid\"' "'$D/s6/s6_00.jsonl|python -c '"'import sys,json;print({k:str(v)[:70] for k,v in json.load(sys.stdin).items()})'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 0ms:
+# E-0187 step 6b: why does the model go on after it has the right grid? (plan for review, 2026-12-22)
+Known (step6a_text.md, exploratory): about 2/3 of HX's extra Zebra length comes after the running grid is already right; false statements are not more frequent; the
+extra text repeats cells already right. Closing (</think>) at the model's own close point is not suppressed in HX (step 4), so this is about the thousands of tokens before it.
+## Hypotheses
+- H-STORED: at the solved point the state already holds an error made earlier (what is settled / checked is not in the text as such). Exact updates from there on do not help.
+- H-ONGOING: errors of the writes after the solved point keep restarting the search. The state at the solved point is good enough.
+- H-TEXT (rival): the text written so far (messier under HX) causes it. Then even an exact state on the same HX text goes on for as long.
+- H-SAMPLE (rival): selection: texts chosen because they were long regress when resampled. Handled by resampling HX itself, on both HX and exact texts.
+## Design (identical prefix; only the state differs)
+Prefix = text up to the solved point (first point with >= 80 % of cells right and none wrong; code/textfail187.py). 30 Zebra items x 2 prefixes (HX's text and the exact
+arm's text of the same item), chosen at random among items solved in both arms with a solved point in [500, 8,000]; termination is not a criterion.
+Arms from the solved point, free generation, 4 sampling seeds shared across arms, horizon 4,096 new tokens:
+- EX: exact state all along the prefix and after. HX: the deployed state all along and after. ST: the deployed state up to the solved point, exact updates after (existing action stopq).
+240 rows per arm.
+## Outcomes (freeze after review; bootstrap over items, 10,000)
+R = tokens to </think>, truncated at 4,096 (mean), and the share closed. Per prefix source.
+- HX - EX <= 0 or CI across 0 on both prefixes: H-TEXT (state error after the prefix is given does not matter) -> the target is what makes the text messy before.
+- HX - EX > 0: state error matters at fixed text. Split: STORED share = (ST - EX) / (HX - EX); >= 0.67 with CI above 0.5 -> STORED; <= 0.33 with CI below 0.5 -> ONGOING; else both.
+- EX on HX text minus EX on exact text = the text's own effect.
+## What each result changes
+STORED: the error to price is the accumulated error in what is read (E-0186 addendum C: successive write errors add up, 1.7x), at reads after a conclusion; next, find which
+stored component, by the future-read decomposition at this point. ONGOING: per-write error matters; the write rule is the target. TEXT: go back to the first 2,000 tokens.
+## Limits
+Zebra only; solved point by regex; one plan (HX1017 + quad), one model. An allocation or codec follows only after this.
+## Cost
+720 rows x (prefix ~2,000 forced + up to 4,096) on L40S, ~2 GPU-h. Used ~32 of 36; raise to 40. Smoke 1 item first.
+## AMENDED DESIGN after review v6 (frozen before any output; replaces the design and outcomes above where they differ)
+Audit (code/boundary187.py, existing texts): boundary now = the token that ENDS the qualifying line, checked by reparsing the cut text (490 / 490 pass). It is a "consistent grid with >= 80 % of
+cells", not always a finished puzzle. HX - exact after it, to </think> (477 pairs): +319 [187, 452] within 4,096 tokens, +871 [655, 1,091] within 8,192, +1,006 without limit; within 2,048 only
++46 [-8, 100]. So the horizon is 8,192, and the damage appears late, not right at the boundary.
+- 80 items (rng 0 among those solved in both arms, boundary in [500, 8,000] in both; ending is not a criterion), HX's own text up to the boundary, 3 sampling seeds shared by the arms.
+- Arms, same forced tokens: EX (KV, GDN, later writes all exact), SW (HX's KV, exact GDN state put in at the boundary, exact after), ST (HX's KV and GDN state, exact after), HX (deployed).
+- HX - EX = (HX - ST: later writes) + (ST - SW: accumulated GDN state) + (SW - EX: what the earlier error left in the attention cache). Exact sum.
+Outcome R = tokens from the boundary to </think>, truncated at 8,192, mean over seeds, bootstrap over items 10,000 (rng 0). Also share closed.
+- TOTAL = HX - EX. CI lo > 0: state error matters at fixed text. CI inside +-290 (a third of 871): NO MATERIAL EFFECT -> the text already written carries it. Else INCONCLUSIVE.
+- Given TOTAL > 0, a component is NAMED if its CI lo > 0; all three are always reported. None named -> unresolved split. Shares are descriptive.
+- Text effect (descriptive): EX on HX's text minus the exact arm's own continuation from its own boundary (existing rows; prefix length differs).
+WRITES named -> the write rule is the target. GDN named -> price the accumulated read error. KV named -> the damage has moved into the attention cache, so a state-only cost misses it.
+GPU: RTXPro6000 (L40S slots are taken by E-0189); all arms of an item are in one batch. ~14 batches, ~2.5 GPU-h. Budget 40.
+  16 1800 code/mkspecs187s6.py
+  17 1793 code/score187s6.py
+  33 3593 total
+#!/bin/bash
+# run187s6.sh BATCH...: step 6b (HX1017 + quad engine, graph mode). Output out/s6/s6_BATCH.jsonl
+cd /SSD/actquant_rloop/E-0187; mkdir -p out/s6; source code/env187.sh
+for b in "$@"; do export E93_MF=$(python3 -c "import json;print(len(json.load(open('specs/s6_$b.json'))['rows']))") TRITON_CACHE_DIR=/tmp/triton_s6; python -u code/br185.py --spec specs/s6_$b.json --out out/s6/s6_$b.jsonl > logs/s6_$b.log 2>&1 || { tail -5 logs/s6_$b.log; exit 1; }; echo "$b ok"; done
+{'rid': 's2fz187126_EX_s0', 'group': 's2fz187126', 't_b': '549', 'after': 'free', 'kind': 'Q', 'actions': '[]', 'sched': "[[1, ['stopq']]]", 'arm': 'None', 'probe': '0', 'prompt_ids': '[248045, 846, 198, 2, 12996, 57986, 4558, 3733, 513, 220, 18, 14533, 1', 'seed': '610126', 'n_end': '8741', 'gen': '[760, 1156, 6587, 728, 310, 11290, 264, 11870, 23850, 4283, 310, 279, ', 'stat_from': '533', 'st': '[[-0.0, -26.707, -23.3438, 0.0001, 0.0], [-0.0032, -23.2532, -17.3157,', 'stopped': 'True', 'arm_stats': 'None', 'meta': "{'item': 'zebra|e187-2x5-126', 'idx': 187126, 'task': 'zebra', 'gold':"}
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; cat code/{mkspecs187s6,score187s6,boundary187}.py; grep -nE 'stopq|swap|t_b|sched|gdn' code/br185.py |tail -35; which python; python -c 'import numpy,tokenizers'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 6ms:
+"""mkspecs187s6.py: step 6b specs. 80 items x 3 seeds x EX / SW / ST / HX on HX's text cut at the boundary (results/boundary187.json); 20 batches of 4 items (48 rows); smoke = 2 items, 1 seed, 64 new tokens."""
+import json, numpy as np
+D = '/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/'
+B = json.load(open('experiments/E-0187/results/boundary187.json')); P = {x['group']: x for i in range(8) for x in json.load(open(D + f'specs/ex_0{i}.json'))['rows']}
+G = {r['id']: r['gen_ids'] for r in map(json.loads, open(D + 'results/rows_HX_zebra.jsonl'))}
+el = sorted(i for i, o in B.items() if all(a in o and o[a]['ok'] and 500 <= o[a]['t'] <= 8000 for a in ('EE', 'HX'))); pk = [el[j] for j in np.random.default_rng(0).permutation(len(el))[:80]]
+pk.sort(key=lambda i: B[i]['HX']['t'])                      # batches of similar prefix length (compute only)
+def rows(k, seeds, H):
+    t = B[k]['HX']['t']; src = f'{k}_EX_s{seeds[0]}'; out = []
+    for s in seeds:
+        for arm, sch in (('EX', [[1, ['stopq']]]), ('SW', [[t, ['f32_from:' + src]]]), ('ST', [[t, ['stopq']]]), ('HX', [])):
+            out.append(dict(rid=f'{k}_{arm}_s{s}', group=k, prompt_ids=P[k]['prompt_ids'], hist=G[k][:t], kind='Q', t_b=t, actions=[], sched=sch, after='free', seed=610000 + 1000 * s + int(k[-3:]), n_end=t + H,
+                            klref=None if arm == 'EX' else f'{k}_EX_s{s}', meta=dict(P[k]['meta'], arm=arm, s=s, t=t)))
+    return out
+for b in range(20): json.dump(dict(plan='HX1017', rows=[r for k in pk[4 * b:4 * b + 4] for r in rows(k, (0, 1, 2), 8192)]), open(D + f'specs/s6_{b:02d}.json', 'w'))
+json.dump(dict(plan='HX1017', rows=[r for k in pk[:2] for r in rows(k, (0,), 64)]), open(D + 'specs/s6_smoke.json', 'w')); print(len(el), 'eligible; boundaries', [B[k]['HX']['t'] for k in pk][::13])
+"""score187s6.py OUT_DIR RESULT.json: step 6b scorer (step6b.md amended design; written before any output)."""
+import json, glob, sys
+import numpy as np
+from tokenizers import Tokenizer
+TE = Tokenizer.from_file('/data-store1/leesangjun/SSD/SJ/actquant_rloop/models/q35_4b_w4awqclipstd_bf16/tokenizer.json').token_to_id('</think>')
+R = {}
+for f in glob.glob(sys.argv[1] + '/s6_[0-9][0-9].jsonl'):
+    for r in map(json.loads, open(f)):
+        t = r['t_b']; new = r['gen'][t:]; R[r['group'], r['meta']['arm'], r['meta']['s']] = (min(new.index(TE) if TE in new else 8192, 8192), float(TE in new))
+I = sorted({k[0] for k in R}); A = ('EX', 'SW', 'ST', 'HX'); assert len(I) == 80 and len(R) == 960, (len(I), len(R))
+M = {a: np.array([[np.mean([R[i, a, s][q] for s in range(3)]) for q in (0, 1)] for i in I]) for a in A}; ix = np.random.default_rng(0).integers(0, 80, (10000, 80))
+def ci(d): b = d[ix].mean(1); return [round(float(v), 3) for v in (d.mean(), np.percentile(b, 2.5), np.percentile(b, 97.5))]
+C = dict(TOTAL=('HX', 'EX'), WRITES=('HX', 'ST'), GDN=('ST', 'SW'), KV=('SW', 'EX')); o = dict(arms={a: dict(R=float(M[a][:, 0].mean()), closed=float(M[a][:, 1].mean())) for a in A}, contrasts={c: dict(R=ci(M[x][:, 0] - M[y][:, 0]), closed=ci(M[x][:, 1] - M[y][:, 1])) for c, (x, y) in C.items()})
+T = o['contrasts']['TOTAL']['R']; o['verdict'] = 'STATE_MATTERS' if T[1] > 0 else 'NO_MATERIAL_EFFECT' if -290 < T[1] and T[2] < 290 else 'INCONCLUSIVE'
+o['named'] = [c for c in ('WRITES', 'GDN', 'KV') if o['contrasts'][c]['R'][1] > 0] if T[1] > 0 else []
+B = json.load(open('experiments/E-0187/results/boundary187.json')); o['text_effect'] = ci(M['EX'][:, 0] - np.array([min(B[i]['EE']['rem'], 8192) for i in I]))
+json.dump(o, open(sys.argv[2], 'w'), indent=1); print(json.dumps(o, indent=1))
+"""boundary187.py (CPU): token-exact solved boundary = first token index whose decoded text contains the END of the line at which the running grid has >= 80 % of cells, none false (before </think>).
+Verified by reparsing the truncated text. Reports restricted continuation lengths min(tokens from the boundary to </think> or cap, H) for H = 2048..16384, exact vs HX. Writes results/boundary187.json."""
+import json, re, sys
+import numpy as np
+sys.path.insert(0, 'experiments/E-0187/code'); import textfail187 as X
+def bound(t, gold):
+    hd = gold['header'][1:]; G = {(int(w[0]), a): X.norm(v) for w in gold['rows'] for a, v in zip(hd, w[1:])}; val = {v: a for (h, a), v in G.items()}; vals = sorted(val, key=len, reverse=True)
+    cur = {}; pos = 0; th = t.find('</think>')
+    for line in t.split('\n'):
+        p0 = pos; pos += len(line) + 1
+        if th >= 0 and p0 > th: return None
+        for s in re.split(r'(?<=[.;])\s|→|->', line):
+            hs = set(re.findall(r'\b(?:house|h)\s*#?(\d)\b', s, re.I)); ns = ' ' + X.norm(s) + ' '
+            if len(hs) != 1 or X.HYP.search(s): continue
+            h = int(next(iter(hs))); by = {}
+            for v in vals:
+                if ' ' + v + ' ' in ns: by.setdefault(val[v], []).append(v)
+            for a, vs in by.items():
+                if len(vs) == 1 and (h, a) in G and not re.search(r'\b(left|right|next|between|neighbor)', s, re.I): cur[h, a] = G[h, a] == vs[0]
+        if len(cur) >= .8 * len(G) and all(cur.values()): return p0 + len(line)
+    return None
+P = X.prompts(); TE = X.T.token_to_id('</think>'); out = {}
+for a in ('EE', 'HX', 'Q9'):
+    for r in map(json.loads, open(X.D + f'E-0187/results/rows_{a}_zebra.jsonl')):
+        g = r['gen_ids']; e = bound(r['text'], P[r['id']][1]['gold']); 
+        if e is None: continue
+        lo, hi = 1, len(g)
+        while lo < hi:
+            m = (lo + hi) // 2
+            if len(X.T.decode(g[:m], skip_special_tokens=False)) >= e: hi = m
+            else: lo = m + 1
+        tx = X.T.decode(g[:lo], skip_special_tokens=False); ok = bound(tx, P[r['id']][1]['gold']) is not None and '</think>' not in tx
+        c = g.index(TE) if TE in g else len(g); out.setdefault(r['id'], {})[a] = dict(t=lo, ok=ok, rem=c - lo, closed=TE in g, n=len(g))
+json.dump(out, open('experiments/E-0187/results/boundary187.json', 'w'))
+for a in ('EE', 'HX', 'Q9'): v = [o[a] for o in out.values() if a in o]; print(a, 'solved', len(v), 'reparse ok', sum(x['ok'] for x in v), 'median t', np.median([x['t'] for x in v]))
+rng = np.random.default_rng(0)
+for a in ('HX', 'Q9'):
+    I = [i for i, o in out.items() if 'EE' in o and a in o and o['EE']['ok'] and o[a]['ok']]; j = rng.integers(0, len(I), (4000, len(I))); el = [i for i in I if all(500 <= out[i][b]['t'] <= 8000 for b in ('EE', a))]
+    print(a, 'pairs', len(I), 'eligible 500-8000', len(el))
+    for H in (1024, 2048, 4096, 8192, 99999):
+        d = np.array([min(out[i][a]['rem'], H) - min(out[i]['EE']['rem'], H) for i in I], float); m = d[j].mean(1); print(f'  H {H}: excess to </think> {d.mean():+.0f} [{np.percentile(m, 2.5):+.0f}, {np.percentile(m, 97.5):+.0f}] sd {d.std():.0f}; EE mean {np.mean([min(out[i]["EE"]["rem"], H) for i in I]):.0f}')
+    d = np.array([out[i][a]['t'] - out[i]['EE']['t'] for i in I]); print('  before boundary', d.mean().round())
+1:"""E-0185 branch driver = E-0184 br184q (HX1017 + quad, fixed dither decode in stopq / eff_from) + br184b's driver loop, extended with
+2:  (1) 'sched': [[t, [actions]], ...] per row: action lists fired when the row has emitted t tokens (as t_b / actions; both may be given);
+19:import ls126, d170, gdn126s as GS
+79:    p.add_argument('--stat-from', type=int, default=16, help='stats are stored from t_b - this')
+108:            if x['hist'] and len(x['hist']) > 0 and (x['t_b'] > 0 or x['after'] == 'forced'): tk = int(x['hist'][0])
+110:            it['sched'] = sorted([(int(t), list(ac)) for t, ac in x.get('sched', [])] + ([(int(x['t_b']), list(x['actions']))] if x.get('actions') else []), key=lambda z: z[0])
+138:                for i, (t, ac) in enumerate(it['sched']):
+162:                if n >= x['t_b'] - a.stat_from: it['st'].append([round(v, 4) for v in S[r]])
+173:            f.write(json.dumps(dict(rid=x['rid'], group=x['group'], t_b=x['t_b'], after=x['after'], kind=x['kind'], actions=x.get('actions', []), sched=x.get('sched', []),
+174:                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+191:    if n < x['t_b']: return True
+/usr/bin/python
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; grep -nE 'f32_from|import .*br|action|seed' code/br185.py; grep -l 'f32_from' code/*.py; grep -h -o -m1 '\"id\": \"["'^"]*"'"' "'$D/../results/rows_{EE,HX}_zebra.jsonl; grep -m1 -o '"'\"s2fz187126\"["'^}]*}'"' results/boundary187.json; grep -h -c '\"group\": \"s2fz' "'$D/s6/s6_??.jsonl; grep -nE '"'def |HYP' code/textfail187.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 109ms:
+2:  (1) 'sched': [[t, [actions]], ...] per row: action lists fired when the row has emitted t tokens (as t_b / actions; both may be given);
+3:  (2) actions  inject:SRC:+1|-1@layers  target f32 slab (mode 0 rows) += s * (state(SRC) - f32(target)) on those layers, read before any
+16:import br184q                                  # E-0184 quad composition (asserts E170_DM=1, E126_BP=0, chunk 128) + fixed eff_state
+43:    if std: B.apply_actions(eng, sl, std, rid2row)
+54:                _, seed, eps = a.split(':')
+56:                    f = stA[j]['f32'][r]; f.add_(float(eps) * HK.gauss_D(int(seed), j, f.shape[0], f).to(f.device))
+58:                _, seed, eps = a.split(':')
+59:                hook.init_D(r, {j: float(eps) * HK.gauss_D(int(seed), j, stA[j]['f32'].shape[1], stA[j]['f32'][r]) for j in LL})
+61:                _, seed, eps = a.split(':'); Dd = {}
+66:                    nv = v0 + float(eps) * HK.gauss_v(int(seed), j, v0.shape[0], v0).to(v0.device)
+78:    p = argparse.ArgumentParser(); p.add_argument('--spec', required=True); p.add_argument('--out', required=True); p.add_argument('--no-graph', action='store_true')
+102:            g = torch.Generator().manual_seed(int(x['seed']))
+110:            it['sched'] = sorted([(int(t), list(ac)) for t, ac in x.get('sched', [])] + ([(int(x['t_b']), list(x['actions']))] if x.get('actions') else []), key=lambda z: z[0])
+114:            hook = HK.Hook(NL=len(sl.state['S']), H=L0.H, Hk=int(os.environ.get('E185_HK', '16')), dev=eng.dev, seed=int(spec.get('seed', 185)), rank=int(spec.get('rank', 8)))
+173:            f.write(json.dumps(dict(rid=x['rid'], group=x['group'], t_b=x['t_b'], after=x['after'], kind=x['kind'], actions=x.get('actions', []), sched=x.get('sched', []),
+174:                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+code/br184b.py
+code/br184q.py
+code/mkspecs187s6.py
+"id": "s2fz187000"
+"id": "s2fz187000"
+"s2fz187126": {"EE": {"t": 764, "ok": true, "rem": 3701, "closed": true, "n": 4832}
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+11:HYP = re.compile(r"\b(if|assume|assuming|suppose|case|option|scenario|could|might|may|maybe|possib|either|or|cannot|can't|not|isn't|try|test|hypothes|would|should|unless|contradict|wait)\w*|≠|!=|\?|/", re.I)
+14:def prompts():
+22:def lev_ok(q, c):
+24:def feats(r, clues, gold):
+31:        if k not in clues or HYP.search(q): continue
+45:            if len(hs) != 1 or HYP.search(s): continue
+65:    def ci(x, y): d = x - y; b = d[ix].mean(1); return f'{d.mean():+.2f} [{np.percentile(b, 2.5):+.2f}, {np.percentile(b, 97.5):+.2f}]'
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; grep -nE 'f32_from|stopq|conv|copy_' code/br184{b,q}.py; grep -nE 'return|norm|cur|repeat' code/textfail187.py; grep -m1 '\"rid\"' "'$D/s6/s6_00.jsonl|python -c '"'import sys,json;print(json.load(sys.stdin)[\"meta\"])'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 0ms:
+code/br184b.py:2:(f32_from / eff_from / q_from / stopq / reencode); without "@" all layers (= br184). Initial row mode is set on every layer.
+code/br184b.py:11:  f32_from:SRC  target f32 slab := SRC f32 slab, PW queue zeroed, mode 0      (state-only swap to fp32, sustained)
+code/br184b.py:14:  stopq         target f32 slab := its own effective DB7 state, queue zeroed, mode 0 (stop quantising from t_b, keep past error)
+code/br184b.py:85:                if k == 'f32_from': srcs[(k, rs)] = {j: d['f32'][rs].clone() for j, d in stA.items()}
+code/br184b.py:92:            if k in ('f32_from', 'eff_from'):
+code/br184b.py:95:                    d['f32'][r].copy_(X[j])
+code/br184b.py:101:                    for n, t in X[j].items(): d[n][r].copy_(t)
+code/br184b.py:103:            elif k == 'stopq':
+code/br184b.py:105:                    d['f32'][r].copy_(eff_state(ss, d, j, [r])[0])
+code/br184b.py:127:    TE = tok.convert_tokens_to_ids('</think>'); IM = M.IM_END; EOS = tok.eos_token_id
+code/br184q.py:7: prefill-time phase, not the row's TT -> not used (rescue arms only: stopq / stopq@layers).
+code/br184q.py:30:# (3) stopq / eff_from / f32_from read the stored state in torch (br184b.eff_state -> engine98y._dec_torch), which decodes width-2 codes as plain
+3:against gold (first correct, repeat, false, flip = a cell last asserted correctly now asserted false), hesitation markers, and t_solve = first point where the running grid
+10:norm = lambda s: re.sub(r'[^a-z0-9 ]+', '', s.lower().replace('-', ' ')).strip()
+21:    return P
+23:    q, c = norm(q), norm(c); return len(q) >= 12 and (c.startswith(q) or q.startswith(c) or q in c)
+25:    t = r['text']; n = r['n_gen']; sc = n / max(len(t), 1); hd = gold['header'][1:]; G = {(int(w[0]), a): norm(v) for w in gold['rows'] for a, v in zip(hd, w[1:])}
+27:    o = dict(n=n, cap=float(r['hit_cap']), quotes=0, q_verb=0, q_swap=0, q_alt=0, correct_new=0, repeat=0, false=0, flip=0, marks=len(MARK.findall(t)))
+32:        words = set(norm(q).split()); cw = set(norm(clues[k]).split())
+33:        if len(words & cw) < 3 and not any(len(words & set(norm(c).split())) >= 5 for c in clues.values()): continue        # not a quotation
+39:    cur = {}; seen = set(); ts = None; th = t.find('</think>'); pos = 0; house = None
+44:            hs = set(re.findall(r'\b(?:house|h)\s*#?(\d)\b', s, re.I)); ns = ' ' + norm(s) + ' '
+52:                    o['repeat' if c in seen else 'correct_new'] += 1; seen.add(c)
+54:                    o['false'] += 1; o['flip'] += c in cur and cur[c]
+55:                cur[c] = ok
+56:        if ts is None and len(cur) >= .8 * len(G) and all(cur.values()): ts = p0 * sc
+58:    return o, alt
+65:    def ci(x, y): d = x - y; b = d[ix].mean(1); return f'{d.mean():+.2f} [{np.percentile(b, 2.5):+.2f}, {np.percentile(b, 97.5):+.2f}]'
+68:    for nm, u, v in (('altered quote / quote', 'q_alt', 'quotes'), ('swapped quote / quote', 'q_swap', 'quotes'), ('false / 1K tok', 'false', 'n'), ('flip / 1K tok', 'flip', 'n'), ('repeat / 1K tok', 'repeat', 'n'), ('quotes / 1K tok', 'quotes', 'n'), ('marks / 1K tok', 'marks', 'n')):
+77:    for k in ('false', 'flip', 'q_alt', 'repeat', 'quotes', 'marks'): print('HX-EE per text', k, ci(A['HX'][k], A['EE'][k]))
+{'item': 'zebra|e187-2x5-126', 'idx': 187126, 'task': 'zebra', 'gold': {'header': ['House', 'Name', 'Birthday', 'HouseStyle', 'Cigar', 'CarModel'], 'rows': [['1', 'Carol', 'jan', 'victorian', 'yellow monster', 'ford f150'], ['2', 'Bob', 'feb', 'mediterranean', 'pall mall', 'toyota camry']]}, 'label': 'fresh', 'plan': 'HX1017', 'bin': None, 'level': 'zebra', 'subject': '2*5', 'arm': 'EX', 's': 0, 't': 549}
+

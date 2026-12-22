@@ -1,4 +1,4 @@
-[20:45 매시 점검] 조사 10개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184, E-0185, E-0186, E-0187 실행 3, E-0188
-최근 (20:32): E-0186 2026-12-22 20:3x ideas i2 (Codex, decision angle) read. Taken: the harness squares each write's propagated read error separately, so it cannot see cancellation between writes; hypothesis: V des
-GPU: shared:A100-80GB,H200 사용 0 빔 4, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 사용 0 빔 4, shared:RTXPro6000 사용 0 빔 4
+[21:45 매시 점검] 조사 11개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184, E-0185, E-0186, E-0187 실행 2, E-0188, E-0189 실행 4
+최근 (21:21): E-0187 2026-12-22 21:21 run E-0187-r54 started (1 GPU x 0.8 h, code 42f0653aa2ed4061): step 6b main, batches 03 07 11 15 19 (4 items x 3 seeds x EX/SW/ST/HX each): later writes vs stored GDN error vs
+GPU: gs15 빔 8, shared:A100-80GB,H200 사용 0 빔 4, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 사용 0 빔 4, shared:RTXPro6000 사용 2 빔 2
 할 일: 없음 (process/check_news.txt)

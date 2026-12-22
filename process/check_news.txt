@@ -1,27 +1,6 @@
-2026-12-22 20:45 hourly check
-ENDED 12-22 21:21 E-0187-r50 done rc=0: read its result and take the next step
-ENDED 12-22 21:16 review E-0187 v6: read reviews/v6/review.md whole, then `lab.py answer E-0187 v6 "..."`
-ENDED 12-22 21:13 read E-0186 a1: read reads/a1/read.md whole beside your own reading; one notebook line says where they differ and what decides it
-ENDED 12-22 21:12 E-0186-r67 done rc=0: read its result and take the next step
-ENDED 12-22 21:12 ideas E-0187 i3 (3 answers): read ideas/i3/*/answer.md, then write the plan
-ENDED 12-22 21:07 read E-0187 a3: read reads/a3/read.md whole beside your own reading; one notebook line says where they differ and what decides it
-ENDED 12-22 21:05 E-0186-r66 done rc=0: read its result and take the next step
-ENDED 12-22 21:05 E-0187-r49 done rc=0: read its result and take the next step
-ENDED 12-22 21:04 E-0187-r46 done rc=0: read its result and take the next step
-ENDED 12-22 21:03 E-0187-r47 done rc=0: read its result and take the next step
-ENDED 12-22 21:00 E-0189-r1 done rc=0: read its result and take the next step
-ENDED 12-22 20:52 E-0187-r48 done rc=0: read its result and take the next step
-ENDED 12-22 20:52 review E-0189 v2: read reviews/v2/review.md whole, then `lab.py answer E-0189 v2 "..."`
-ENDED 12-22 20:50 ideas E-0189 i1 (1 answers): read ideas/i1/*/answer.md, then write the plan
-ENDED 12-22 20:47 review E-0189 v1: read reviews/v1/review.md whole, then `lab.py answer E-0189 v1 "..."`
-KIT RULES: the kit changed 5 line(s) of CLAUDE.md; they hold from now on: read process/kit_rules.told.md
-ENDED 12-22 17:59 E-0187-r37 done rc=0: read its result and take the next step
-ENDED 12-22 18:17 E-0187-r36 done rc=0: read its result and take the next step
-ENDED 12-22 18:33 E-0187-r35 done rc=0: read its result and take the next step
-ENDED 12-22 18:39 E-0186-r47 done rc=0: read its result and take the next step
-ENDED 12-22 18:41 E-0186-r48 done rc=0: read its result and take the next step
-ENDED 12-22 18:44 E-0186-r50 done rc=0: read its result and take the next step
-ENDED 12-22 18:44 E-0186-r51 done rc=0: read its result and take the next step
+2026-12-22 21:45 hourly check
+ENDED 12-22 21:47 E-0187-r54 done rc=0: read its result and take the next step
+ENDED 12-22 21:46 E-0187-r53 done rc=0: read its result and take the next step
 ENDED 12-22 18:48 E-0186-r52 done rc=0: read its result and take the next step
 ENDED 12-22 18:52 E-0186-r49 done rc=0: read its result and take the next step
 ENDED 12-22 18:52 E-0186-r54 done rc=0: read its result and take the next step
@@ -45,11 +24,29 @@ ENDED 12-22 20:15 E-0187-r42 done rc=0: read its result and take the next step
 ENDED 12-22 20:16 E-0187-r44 done rc=0: read its result and take the next step
 ENDED 12-22 20:25 E-0187-r45 done rc=0: read its result and take the next step
 ENDED 12-22 20:28 E-0186-r65 done rc=0: read its result and take the next step
+ENDED 12-22 20:52 E-0187-r48 done rc=0: read its result and take the next step
+ENDED 12-22 21:00 E-0189-r1 done rc=0: read its result and take the next step
+ENDED 12-22 21:03 E-0187-r47 done rc=0: read its result and take the next step
+ENDED 12-22 21:04 E-0187-r46 done rc=0: read its result and take the next step
+ENDED 12-22 21:05 E-0186-r66 done rc=0: read its result and take the next step
+ENDED 12-22 21:05 E-0187-r49 done rc=0: read its result and take the next step
+ENDED 12-22 21:12 E-0186-r67 done rc=0: read its result and take the next step
+ENDED 12-22 21:21 E-0187-r50 done rc=0: read its result and take the next step
+ENDED 12-22 21:45 E-0187-r51 done rc=0: read its result and take the next step
+ENDED 12-22 21:45 E-0187-r52 done rc=0: read its result and take the next step
+ENDED 12-22 21:16 review E-0187 v6: read reviews/v6/review.md whole, then `lab.py answer E-0187 v6 "..."`
+ENDED 12-22 21:13 read E-0186 a1: read reads/a1/read.md whole beside your own reading; one notebook line says where they differ and what decides it
+ENDED 12-22 21:12 ideas E-0187 i3 (3 answers): read ideas/i3/*/answer.md, then write the plan
+ENDED 12-22 21:07 read E-0187 a3: read reads/a3/read.md whole beside your own reading; one notebook line says where they differ and what decides it
+ENDED 12-22 20:52 review E-0189 v2: read reviews/v2/review.md whole, then `lab.py answer E-0189 v2 "..."`
+ENDED 12-22 20:50 ideas E-0189 i1 (1 answers): read ideas/i1/*/answer.md, then write the plan
+ENDED 12-22 20:47 review E-0189 v1: read reviews/v1/review.md whole, then `lab.py answer E-0189 v1 "..."`
 ENDED 12-22 20:31 ideas E-0186 i2 (1 answers): read ideas/i2/*/answer.md, then write the plan
 ENDED 12-22 20:20 review E-0187 v5: read reviews/v5/review.md whole, then `lab.py answer E-0187 v5 "..."`
 ENDED 12-22 20:18 read E-0187 a2: read reads/a2/read.md whole beside your own reading; one notebook line says where they differ and what decides it
 ENDED 12-22 19:49 read E-0187 a1: read reads/a1/read.md whole beside your own reading; one notebook line says where they differ and what decides it
 ENDED 12-22 19:23 ideas E-0187 i2 (1 answers): read ideas/i2/*/answer.md, then write the plan
+TIDY: RESEARCH.md Now is 3102 chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)
 INBOX fixed, to close after adopting: 261207-2232-actquant-9799 261215-0341-actquant-a947 261215-2108-actquant-32e8 261217-1824-actquant-8187 261217-2025-actquant-ec2b 261217-2229-actquant-8a73 261217-2324-actquant-de5a 261218-0407-actquant-2551 261219-0046-actquant-0b3e 261219-0304-actquant-ed69 261219-0346-actquant-9122 261219-1346-actquant-f078 261219-2323-actquant-752b 261220-0638-actquant-2527 261220-0936-actquant-6053 261220-1341-actquant-c683 261220-1341-actquant-cbd8 261220-1342-actquant-5f96 261220-1419-actquant-5819 261220-1632-actquant-0118 261221-0043-actquant-b6e5 261221-0708-actquant-159c (python3 scripts/issue.py done <id> --note ...)
 records committed
 pushed
