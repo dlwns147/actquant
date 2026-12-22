@@ -147,3 +147,32 @@
 {"run_id": "E-0190-slurm-s3_a", "event": "started", "where": "slurm n97", "gpu": "NVIDIA L40S", "at": "2026-12-23T02:18:11+09:00"}
 {"run_id": "E-0190-slurm-s3_b", "event": "started", "where": "slurm n97", "gpu": "NVIDIA L40S", "at": "2026-12-23T02:25:43+09:00"}
 {"run_id": "E-0190-slurm-s3_c", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-23T02:26:44+09:00"}
+{"run_id": "E-0190-slurm-s3_d", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T03:03:02+09:00"}
+{"run_id": "E-0190-slurm-s3_a", "event": "done", "where": "slurm n97", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 3835, "at": "2026-12-23T03:22:06+09:00"}
+{"run_id": "E-0190-r24", "event": "where", "where": "local"}
+{"run_id": "E-0190-r24", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797963755, "from": "log", "start": 1797959775, "gpu_h": 1.1056}
+{"run_id": "E-0190-slurm-s3_b", "event": "done", "where": "slurm n97", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 3704, "at": "2026-12-23T03:27:27+09:00"}
+{"run_id": "E-0190-r25", "event": "where", "where": "local"}
+{"run_id": "E-0190-r25", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797964073, "from": "log", "start": 1797959775, "gpu_h": 1.1939}
+{"run_id": "E-0190-slurm-s3_c", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 3707, "at": "2026-12-23T03:28:31+09:00"}
+{"run_id": "E-0190-r26", "event": "where", "where": "local"}
+{"run_id": "E-0190-r26", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797964137, "from": "log", "start": 1797959775, "gpu_h": 1.2117}
+{"run_id": "E-0190-r28", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T03:29:02", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0190/runs/r28/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh j_smoke 'for t in F2 F3 R2; do bash $C/runj.sh $t smoke || exit 1; done'", "code_rev": "7fcbbe783f2e5312", "git": "278dbdb09", "status": "running", "note": "smoke of the joint-step driver: FP16 state at KV 2 / 3 bit, RSR at KV 2 bit, 3 items x 96 tokens", "eta": "2026-12-23T03:47"}
+{"run_id": "E-0190-r28", "event": "started", "pid": 2148362}
+{"run_id": "E-0190-slurm-j_smoke", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-23T03:29:26+09:00"}
+{"run_id": "E-0190-slurm-j_smoke", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 1, "wall_s": 1, "at": "2026-12-23T03:29:27+09:00"}
+{"run_id": "E-0190-r28", "event": "where", "where": "local"}
+{"run_id": "E-0190-r28", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1797964184, "from": "log", "start": 1797964142, "gpu_h": 0.0117}
+{"run_id": "E-0190-r29", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T03:29:56", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0190/runs/r29/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh j_smoke2 'for t in F2 F3 R2; do bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/runj.sh $t smoke || exit 1; done'", "code_rev": "7fcbbe783f2e5312", "git": "278dbdb09", "status": "running", "note": "smoke of the joint-step driver (path fixed): FP16 state at KV 2 / 3 bit, RSR at KV 2 bit, 3 items x 96 tokens", "eta": "2026-12-23T03:47"}
+{"run_id": "E-0190-r29", "event": "started", "pid": 2149838}
+{"run_id": "E-0190-slurm-j_smoke2", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-23T03:30:26+09:00"}
+{"run_id": "E-0190-slurm-j_smoke2", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 265, "at": "2026-12-23T03:34:51+09:00"}
+{"run_id": "E-0190-r29", "event": "where", "where": "local"}
+{"run_id": "E-0190-r29", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797964495, "from": "log", "start": 1797964196, "gpu_h": 0.0831}
+{"run_id": "E-0190-r30", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T03:35:25", "host": "gsai-login-2", "gpus": 1, "hours": 1.2, "log": "experiments/E-0190/runs/r30/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh j_F2a 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/runj.sh F2 07 00 01 02'", "code_rev": "7fcbbe783f2e5312", "git": "278dbdb09", "status": "running", "note": "stage 4: FP16 state + KV 2 bit, chunks 07 00 01 02", "eta": "2026-12-23T04:47"}
+{"run_id": "E-0190-r30", "event": "started", "pid": 2160856}
+{"run_id": "E-0190-r31", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T03:35:25", "host": "gsai-login-2", "gpus": 1, "hours": 1.2, "log": "experiments/E-0190/runs/r31/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh j_F2b 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/runj.sh F2 03 04 05 06'", "code_rev": "7fcbbe783f2e5312", "git": "278dbdb09", "status": "running", "note": "stage 4: FP16 state + KV 2 bit, chunks 03-06", "eta": "2026-12-23T04:47"}
+{"run_id": "E-0190-r31", "event": "started", "pid": 2160880}
+{"run_id": "E-0190-r32", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T03:35:25", "host": "gsai-login-2", "gpus": 1, "hours": 2.4, "log": "experiments/E-0190/runs/r32/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh j_F3 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/runj.sh F3 07 00 01 02 03 04 05 06'", "code_rev": "7fcbbe783f2e5312", "git": "278dbdb09", "status": "running", "note": "stage 4: FP16 state + KV 3 bit, all chunks", "eta": "2026-12-23T05:59"}
+{"run_id": "E-0190-r32", "event": "started", "pid": 2160898}
+{"run_id": "E-0190-slurm-j_F2a", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-23T03:35:27+09:00"}

@@ -111,3 +111,16 @@ New arms DBQ (DB7 + quad) and DBR (DB7 + quad + RSR; table, r 8, lam 32 unchange
 Primary: HXR - DBR accuracy, paired. CI hi < 3 and no task with CI lo > 3: DB7 + RSR becomes the state plan and work moves to the joint plan. CI lo > 3: the plan still matters; build a width cost under RSR. Else UNRESOLVED:
 one attempt at that cost, then the stronger benchmark-free plan goes on. Interaction = (HXR - DBR) - (HXQ - DBQ): negative = RSR shrinks the plan gap. Also DBR - DBQ: does RSR carry over to widths it was not tested on.
 Known before: E-0169 HX over DB7 by 14.1 MATH, 9.8 Zebra (other items); DB7 nearest 67.5 here.
+
+## Stage 4: first KV x state cells (agreed with Codex, process/consults/1223-0300, corrected after p5; frozen 2026-12-23 before any output beyond a 3-item x 96-token smoke)
+Same 634 items, seeds, cap 16,384, W4, L40S. Cells: KV {2, 3 bit KIVI g128} x state {FP16 stored after every write with unquantized prefill (F2, F3), S7 + quad + RSR on the width plan stage 3 selects (R2; KV3 cell exists)}.
+Budget length 16,384: F2 100.5 MB (without rings, see amendment), S7/KV3 116 MB, R2 82.5 MB, F3 134 MB (6,000 tokens reported beside). F3 is over the 116 MB ceiling: interaction only.
+Primary (budget): F2 - S7/KV3 accuracy, paired. Observed >= 0 -> FP16 + KV2 is the design at the 116 MB ceiling; S7/KV3 ahead by >= 3 -> compressed state first; else both stay. CI always reported.
+Second: R2 - F2 and R2 - S7/KV3 (what 18 and 33.5 MB buy). Interaction (R2 - F2) - (S7/KV3 - F3): |observed| >= 4 -> calibrate costs conditional on the KV width; below, separate curves provisionally. No equivalence claim (half CI about 2.9).
+Limits: F arms differ from S7 arms also in prefill (unquantized vs quantized pieces); that is part of the deployed method, not a single-factor effect. Failures split into cap / unparsed / parsed wrong.
+Cost about 2 GPU-h per arm. F2 and F3 do not depend on stage 3 and start now; R2 after stage 3 is scored.
+
+Stage 4 amendment (after partner p6, before any F2 / F3 accuracy was read): the memory figures above omitted the packed KV rings (8.39 MB, same in every cell; packed98.py, seq_bytes). Corrected, tokens = prompt + output:
+16,384: S7/KV3 124.4, FP16/KV2 109.1, S7/KV2 90.9, FP16/KV3 142.6 MB; 18,432 (Zebra capacity): 138.1 / 118.5 / 100.3 / 156.2; 6,000: 55.3 / 61.2 / 43.0 / 73.5. Crossover S7/KV3 = FP16/KV2 at about 8,870 tokens, unchanged.
+"116 MB ceiling" now reads "the footprint of S7/KV3 at the declared length"; the accuracy rule is unchanged. The FP16 arm is a numerical emulation (FP32 slab in the GPU), its bytes are computed, not allocated; the RSR table (3.5 MB, shared) is extra.
+R2 runs the plan stage 3 selects: tag R2 = DB7, tag RH2 = HX1017 (specs made; each run asserts spec plan = plan file).

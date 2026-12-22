@@ -66,3 +66,13 @@
 
 - 2026-12-23 03:00 literature + second Codex consult (process/consults/1223-0300): after stage 3, first joint cells are KV2 x {exact, S7+RSR}; stage 3 continues unchanged.
 - 2026-12-23 partner p5 read. TAKEN, both checked against code and stored rows: (1) the exact arm is FP32 (50.3 MB) after HX-quantized prefill, not FP16 25 MB: the joint step needs a real FP16 path first, and FP16/KV3 for the interaction (consults/1223-0300/agreed.md corrected). (2) stage 3 scoring reports cap hits, unparseable finishes and parsed-wrong separately for DBQ and DBR. The G7M3 counts (223 of 228 unparseable) are p5's, not recounted. Stage 3 unchanged. NEXT: score s3 when r24-r27 end; meanwhile write the FP16 state path.
+- 2026-12-23 r24 ended rc 0 (chunks smoke, 07, 00; both arms). Stage 3 scorer code/score190s3.py written before any stage 3 accuracy was read; reports cap / unparsed finish / parsed wrong separately. NEXT: score when r25-r27 end.
+- 2026-12-23 r25 ended rc 0 (chunks 01, 02). Waiting for r26, r27; meanwhile FP16 state path.
+- 2026-12-23 03:29 run E-0190-r28 started (1 GPU x 0.3 h, code 7fcbbe783f2e5312): smoke of the joint-step driver: FP16 state at KV 2 / 3 bit, RSR at KV 2 bit, 3 items x 96 tokens
+- 2026-12-23 03:29 run E-0190-r29 started (1 GPU x 0.3 h, code 7fcbbe783f2e5312): smoke of the joint-step driver (path fixed): FP16 state at KV 2 / 3 bit, RSR at KV 2 bit, 3 items x 96 tokens
+- 2026-12-23 r26 ended. Joint-step driver written (code/brj190.py, runj.sh, mkspecsj.py): F2 / F3 = state stored in FP16 after every write, prompt pieces unquantized, KV 2 / 3 bit; R2 = DB7 + quad + RSR at KV 2 bit. r28 failed at once (undefined path variable, no measurement); relaunched with the full path as the next run. NEXT: read the smoke; when r27 ends score stage 3 (code/score190s3.py).
+- 2026-12-23 r29 smoke passed: FP16 state 25,165,824 B per request, |S| max 7.6, no overflow, KV2 per-row memory as expected; F3 follows the FP32 arm for 12 / 45 / 53 of 96 tokens. Stage 4 rules frozen in plan.md; F2 and F3 launched.
+- 2026-12-23 03:35 run E-0190-r30 started (1 GPU x 1.2 h, code 7fcbbe783f2e5312): stage 4: FP16 state + KV 2 bit, chunks 07 00 01 02
+- 2026-12-23 03:35 run E-0190-r31 started (1 GPU x 1.2 h, code 7fcbbe783f2e5312): stage 4: FP16 state + KV 2 bit, chunks 03-06
+- 2026-12-23 03:35 run E-0190-r32 started (1 GPU x 2.4 h, code 7fcbbe783f2e5312): stage 4: FP16 state + KV 3 bit, all chunks
+- 2026-12-23 partner p6 read. TAKEN, checked in code: (1) R2 was tied to DB7: tag RH2 (HX1017) added, plan follows the tag; (2) KV rings 8.39 MB were missing: all cells corrected in plan.md, order and crossover unchanged. p6 shows finish counts of 6 chunks (HX+RSR above DB7+RSR); not used, the frozen rule waits for grading.

@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh j_smoke2 'for t in F2 F3 R2; do bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/runj.sh $t smoke || exit 1; done'

@@ -1,0 +1,11 @@
+START 1797959891 n97
+[br190] rsr: 3 rows, 285 writes, codes changed 0.0735, error energy x 1.141
+DBR smoke ok
+DBQ smoke ok
+[br190] rsr: 88 rows, 791114 writes, codes changed 0.0695, error energy x 1.137
+DBR 07 ok
+DBQ 07 ok
+[br190] rsr: 78 rows, 683171 writes, codes changed 0.0694, error energy x 1.137
+DBR 00 ok
+DBQ 00 ok
+EXIT 0 1797963726
