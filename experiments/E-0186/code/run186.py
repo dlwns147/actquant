@@ -140,7 +140,7 @@ def kl_rows(lg, iex):
 
 
 @torch.inference_mode()
-def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS, prefix_bits=None):
+def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS, prefix_bits=None, accum=False):
     pb = bits if prefix_bits is None else prefix_bits
     hk.bits = pb; hk.seed = seed; hk.rec = {}; hk.rec_on = False
     prompt = torch.tensor([h['prompt_ids']], device=DEV); g = h['gen_ids']
@@ -177,7 +177,11 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
     # arms pass
     B = len(rows); c = snap; c.reorder_cache(torch.zeros(B, dtype=torch.long, device=DEV))
     if hk.hx is not None: hk.hx.st = {}
-    hk.set_mode('arms', list(rows)); hk.n0 = n0; hk.W = Wn; iex = rows.index('EX'); KL = []; flips = []; LR0 = []
+    hk.set_mode('arms', list(rows)); hk.n0 = n0; hk.W = Wn; hk.accum = None
+    if accum:       # addendum C: accumulated read error on the frozen R0 trajectory (accum186)
+        import accum186; assert hk.arch == 'gdn' and not hk.probe and HK.FRAC, '--accum: GDN, no probe, --frac_match'
+        hk.accum = accum186.Accum(hk.NL, hk.H, hk.Kr, hk.Vd, rows, DEV, n0, seed=seed)
+    iex = rows.index('EX'); KL = []; flips = []; LR0 = []
     for i in range(n0, n0 + Wn + 1):
         ta = time.time(); hk.n = i; hk.begin_step(); tb = time.time(); lg, _ = fwd(model, g[i], c, B)
         if i - n0 in (0, 1, 2, 16, 64, 128): torch.cuda.synchronize() if DEV == 'cuda' else None; say('arms step', i - n0, f'bases {tb - ta:.2f}s fwd {time.time() - tb:.2f}s')
@@ -193,6 +197,7 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
     res['expA'] = hk.expA.cpu().tolist(); res['expA_keys'] = HK.EXPA_KEYS
     res['unc'] = hk.unc.cpu().tolist(); res['unc_keys'] = HK.UNC_KEYS
     if hk.probe: res['probe'] = hk.pst.cpu().tolist(); res['probe_keys'] = HK.PROBE_KEYS; res['ser'] = [hk.ser[t] for t in sorted(hk.ser)]
+    if hk.accum is not None: res['accum'] = hk.accum.result(); hk.accum = None
     res['time'] = T; res['steps_per_s_arms'] = (Wn + 1) / T['arms']
     hk.rec = {}; hk.D = {}; hk.B = None
     return res
@@ -213,7 +218,7 @@ def arms(a):
         t0 = time.time()
         for bits in [int(x) for x in a.sweep.split(',')] if a.sweep else [a.bits]:
           for pbits in ([bits] if a.prefix_bits < 0 else [a.prefix_bits]):
-            res = run_history(model, hk, h, bits, n0=h.get('t_b') or N0, Wn=a.W, parity=a.parity or k == 0, seed=h['idx'], rows=a.rows.split(','), prefix_bits=pbits)
+            res = run_history(model, hk, h, bits, n0=h.get('t_b') or N0, Wn=a.W, parity=a.parity or k == 0, seed=h['idx'], rows=a.rows.split(','), prefix_bits=pbits, accum=a.accum)
             res['model'] = a.model; res['wall'] = 0.0; res["codec"] = a.codec; res["frac_match"] = a.frac_match
             if a.sweep: open(a.out, 'a').write(json.dumps(res) + '\n'); print(f"[sweep] {a.model} b{bits} prefix{pbits} kl {res['kl_mean']} rel_e2 {sum(x[0] for x in res.get('ser', [[0, 1]])) / max(sum(x[1] for x in res.get('ser', [[0, 1]])), 1e-30):.3e}", flush=True)
         if a.sweep: continue
@@ -227,7 +232,7 @@ def arms(a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--model', required=True); p.add_argument('--prompts'); p.add_argument('--hist')
     p.add_argument('--out', required=True); p.add_argument('--n', type=int, default=64); p.add_argument('--bs', type=int, default=8)
-    p.add_argument('--bits', type=int, default=4); p.add_argument('--idx', default=''); p.add_argument('--parity', action='store_true'); p.add_argument('--rows', default=','.join(ROWS)); p.add_argument('--W', type=int, default=W); p.add_argument('--sweep', default=''); p.add_argument('--prefix_bits', type=int, default=-1); p.add_argument('--codec', default='rtn', choices=['rtn', 'hx']); p.add_argument('--frac_match', action='store_true')
+    p.add_argument('--bits', type=int, default=4); p.add_argument('--idx', default=''); p.add_argument('--parity', action='store_true'); p.add_argument('--rows', default=','.join(ROWS)); p.add_argument('--W', type=int, default=W); p.add_argument('--sweep', default=''); p.add_argument('--prefix_bits', type=int, default=-1); p.add_argument('--codec', default='rtn', choices=['rtn', 'hx']); p.add_argument('--frac_match', action='store_true'); p.add_argument('--accum', action='store_true')
     a = p.parse_args()
     if a.mode == 'gen':
         open(a.out, 'a').close(); gen(a)

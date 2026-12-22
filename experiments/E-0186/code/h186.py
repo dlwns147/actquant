@@ -160,6 +160,7 @@ class Hook:
         s.mode = 'off'; s.cur = None; s.n = 0; s.rec_on = False; s.rec = {}; s.orig = None
         s.rows = None; s.n0 = None; s.W = None; s.D = {}; s.B = None; s.stats = {}; s.expA = None; s.expA_every = 4; s.seed = 0
         s.calls = 0; s.capture = False; s.last_o = {}; s.probe = False; s._write = None; s._la = None
+        s.accum = None; s._qkab = None          # addendum C (run186 --accum): accum186.Accum, None = off
         s.codec = 'rtn'; s.hx = None; s._hxQ = None        # addendum B: codec 'hx' = E-0185 deployed codec (codec186.HX), GDN only
 
     # ----- bookkeeping
@@ -249,6 +250,7 @@ class Hook:
         if not all(quant):
             qm = torch.tensor(quant, device=Sp.device)[:, None, None, None]; Q = torch.where(qm, Q, Sp)
             if s.codec == 'hx': s.hx.set_exact(j, ~qm[:, 0, 0, 0], Sp)
+        if s.accum is not None: s.accum.read(j, s.n, *s._qkab)
         if not win: return Seff, Q
         E = Q - Sp
         if s.probe:     # swamping / stagnation probe (R0 row only; frozen definitions in log.md)
@@ -291,6 +293,7 @@ class Hook:
                 P0 = Bj[kb] @ (Bj[kb].transpose(-1, -2) @ E0)
                 un += [(P0 * P0).sum(), rd((E0 - P0)[None])[0].sum()]
             s.unc[j] += torch.stack(un).double()
+        if s.accum is not None: s.accum.write(j, E, dE, Bj, s.rho, s.perm)
         # D update (rows with a removal arm)
         newD = (AD if AD is not None else torch.zeros_like(Sp)) - dE
         keep = torch.tensor([k in ARMS_D for k in rows], device=Sp.device)[:, None, None, None]
@@ -346,6 +349,7 @@ class Hook:
         la_t, be_t = decay[:, :, 0], beta[:, :, 0]
         s._record(j, q=q_t, k=k_t, la=la_t, b=be_t)
         s._write = k_t.unsqueeze(-1) * delta.unsqueeze(-2); s._la = la_t
+        if s.accum is not None: s._qkab = (q_t, k_t, la_t, be_t)
         if s.codec == 'hx' and s.mode in ('record', 'arms'):          # deployed write from the hook-held O + PW queue (codec186.HX)
             if j not in s.hx.st: s.hx.init(j, initial_state.to(torch.float32))
             s._hxQ = s.hx.write(j, k_t, v_t, la_t.exp(), be_t, s.n + 1)

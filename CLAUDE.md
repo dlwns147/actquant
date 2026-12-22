@@ -67,8 +67,11 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   Fable for a hard derivation or proof, or a design you are stuck on: an Agent call with model "fable", or `CL_MODEL=fable cl
   <folder> <out.md> <log>`. Top models (Opus, Fable, astra) at effort medium or lower. One notebook line per use, with why.
 - You own each investigation: you launch its runs (`lab.py run`), read their results and decide what follows; independent conditions
-  run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (code, derivations; an agent
-  runs on Sonnet unless the call names a model: name opus or fable when that task's reasoning needs it): each agent returns its deliverable with the decisions and open issues needed to continue, then
+  run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (code, derivations). An agent
+  runs on Sonnet unless the call names a model: name opus (fable for a hard derivation) when a plausible mistake could change a research
+  conclusion and escape the checks already planned, often new measurement, scoring or generation logic, a method's core, a derivation,
+  the cause of an unexpected result. When Sonnet gets stuck or makes a reasoning error (not a slip), hand the task and what was
+  learned to opus. Each agent returns its deliverable with the decisions and open issues needed to continue, then
   exits. An agent never owns an investigation, never starts a GPU run and never waits on one (sleep, Monitor, polling): a run's end
   reaches you (`ENDED`), not an agent, and an agent's waiting rereads its growing context at every poll. Between runs the investigation
   lives in the notebook and the run records; advance other work meanwhile.
@@ -113,5 +116,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 9bcc83d
+- Kit: 587bb2f
 <!-- /project:kit -->

@@ -90,3 +90,8 @@
   run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (code, derivations; an agent
   runs on Sonnet unless the call names a model: name opus or fable when that task's reasoning needs it): each agent returns its deliverable with the decisions and open issues needed to continue, then
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's owner, process/owner.json, until it is closed; hooks/status-hook.py):
+  run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (code, derivations). An agent
+  runs on Sonnet unless the call names a model: name opus (fable for a hard derivation) when a plausible mistake could change a research
+  conclusion and escape the checks already planned, often new measurement, scoring or generation logic, a method's core, a derivation,
+  the cause of an unexpected result. When Sonnet gets stuck or makes a reasoning error (not a slip), hand the task and what was
+  learned to opus. Each agent returns its deliverable with the decisions and open issues needed to continue, then
