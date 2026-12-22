@@ -502,3 +502,323 @@ K=sorted(R['E']);C=collections.Counter
 def state(k):return ''.join(R[a][k]['w'] for a in A)
 print(C(map(state,K)))
 PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a2
+ succeeded in 17463ms:
+E 634
+Q 634
+H 634
+Counter({'SSS': 494, 'CCC': 41, 'SCC': 35, 'SCS': 31, 'SSC': 16, 'SSW': 6, 'SCW': 4, 'CSS': 4, 'CCS': 2, 'WWW': 1})
+
+codex
+I matched all 634 items across the three arms and verified the prompts, seeds, caps, and gold answers. Q9 capped on 70 items EE solved, while EE capped on four Q9 solved. I’ll check the paired intervals and inspect those outputs for where generation went off course.
+exec
+/bin/bash -lc "cd ../..; python3 -B - <<'PY'
+import json,glob,subprocess,sys,numpy as np,collections
+from tokenizers import Tokenizer
+sys.path[:0]=['../E-00'+x+'/code' for x in ['99','87','74','68']]
+import types
+sys.modules['hybridquant.eval']=types.SimpleNamespace(extract_answer=lambda x:None)
+import tasks99,finalize87,mathscore
+D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187'
+T=Tokenizer.from_file(D+'/../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+def dec(g):return T.decode(g,skip_special_tokens=False)
+def rows(p,pat):
+ for f in sorted(glob.glob(p)):
+  with subprocess.Popen(['grep','-E',pat,f],stdout=subprocess.PIPE) as s:
+   for l in s.stdout:yield json.loads(l)
+A='EQH';R={}
+for a in A:
+ v=R[a]={}
+ if a"'!='"'E':pu={r['id']:r for r in rows('results/pu_'+dict(Q='Q9',H='HX')[a]+'_*.jsonl','\"id\": \"s2(fz|m)')}
+ for r in rows(D+'/out/'+('ex/ex_0?.jsonl' if a=='E' else 's2/'+a+'*_s2*.jsonl'),'\"rid\": \"s2(fz|m).*\"label\": \"fresh\"'):
+  k=r['group'];m=r['meta'];g=r['gen'];t=m['task']
+  assert k not in v and r['rid']==k+('_EE' if a=='E' else '')
+  if a"'!='"'E':
+   e=R['E'][k];assert all(e[x]==r[x] for x in ['prompt_ids','seed','n_end']) and e['meta']['gold']==m['gold']
+   assert pu[k]['hit_cap']==(not r['stopped']) and pu[k]['n_gen']==len(g)
+  if not r['stopped']:assert len(g)==16384;w='C'
+  else:
+   ok=tasks99.zebra_score(dec(g).split('</think>')[-1],m['gold'])['value'] if t=='zebra' else finalize87.score(dict(model='hybrid',bench=t,gen_ids=g,gold=m['gold']),16384,T)['correct']
+   w='S' if ok else 'W'
+  if a"'!='"'E':assert (w=='S')==pu[k]['value']
+  v[k]=dict(r,w=w,n=len(g),t=t)
+ print(a,len(v))
+K=sorted(R['E']);C=collections.Counter
+def state(k):return ''.join(R[a][k]['w'] for a in A)
+for t in ['all','math','zebra']:
+ I=[k for k in K if t in ['all',R['E'][k]['t']]]
+ print(t,C(map(state,I)))
+ for a in A:print(a,C(R[a][k]['w'] for k in I),np.median([R[a][k]['n'] for k in I]))
+ for w in 'CS':
+  for i,j in [(1,0),(2,0),(1,2)]:
+   d=np.array([int(state(k)[i]==w)-int(state(k)[j]==w) for k in I]);print(w,A[i],A[j],np.round(np.r_[d.mean(),np.percentile(d[np.random.default_rng(0).integers(len(I),size=(10000,len(I)))].mean(1),[2.5,97.5])]*100,3))
+ for lo,hi in zip([0,2048,4096,8192],[2048,4096,8192,16384]):
+  print(lo,C(state(k)[1:] for k in I if state(k)[0]=='S' and lo<R['E'][k]['n']<=hi))
+ J=sorted([k for k in I if state(k)[:2]=='SC'],key=lambda k:R['E'][k]['n'])
+ if not J:continue
+ print('extras',np.percentile([R['E'][k]['n'] for k in J],[0,25,50,75,100]),C(R['E'][k]['meta']['subject'] for k in J))
+ print('think end, unique last 256 tokens',C(248069 in R['Q'][k]['gen'] for k in J),np.percentile([len(set(R['Q'][k]['gen'][-256:])) for k in J],[0,25,50,75,100]))
+ if t=='all':continue
+ for k in [J[0],J[len(J)//2],J[-1]]+[k for k in I if state(k)[:2]=='CS'][:1]:
+  print(k,state(k))
+  for a in A:
+   r=R[a][k];print(a,r['n'],repr(dec(r['gen'][-90:])))
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a2
+ succeeded in 19469ms:
+E 634
+Q 634
+H 634
+all Counter({'SSS': 494, 'CCC': 41, 'SCC': 35, 'SCS': 31, 'SSC': 16, 'SSW': 6, 'SCW': 4, 'CSS': 4, 'CCS': 2, 'WWW': 1})
+E Counter({'S': 586, 'C': 47, 'W': 1}) 5137.0
+Q Counter({'S': 520, 'C': 113, 'W': 1}) 6171.5
+H Counter({'S': 531, 'C': 92, 'W': 11}) 6255.5
+C Q E [10.41   8.04  12.934]
+C H E [7.098 4.89  9.31 ]
+C Q H [3.312 1.104 5.521]
+S Q E [-10.41  -12.934  -8.04 ]
+S H E [ -8.675 -11.199  -6.309]
+S Q H [-1.735 -4.101  0.631]
+0 Counter({'SS': 88})
+2048 Counter({'SS': 154, 'SW': 2, 'CS': 1})
+4096 Counter({'SS': 218, 'CS': 12, 'SC': 7, 'CW': 2, 'SW': 2, 'CC': 2})
+8192 Counter({'SS': 34, 'CC': 33, 'CS': 18, 'SC': 9, 'SW': 2, 'CW': 2})
+extras [ 2531.    8430.75 10709.   12561.75 16353.  ] Counter({'6*2': 11, 'algebra': 7, '4*3': 6, '5*3': 6, 'precalculus': 5, '3*4': 4, '2*6': 4, 'number_theory': 4, '6*3': 4, '5*6': 4, '6*4': 3, '5*2': 2, '6*5': 2, 'intermediate_algebra': 2, '2*4': 1, '3*3': 1, '5*5': 1, '4*5': 1, 'prealgebra': 1, '2*5': 1})
+think end, unique last 256 tokens Counter({False: 62, True: 8}) [ 38.   76.   89.5  97.  125. ]
+math Counter({'SSS': 51, 'SCC': 13, 'CCC': 9, 'SCS': 6, 'CSS': 3, 'CCS': 2, 'SSC': 2, 'WWW': 1, 'SSW': 1})
+E Counter({'S': 73, 'C': 14, 'W': 1}) 6121.0
+Q Counter({'S': 57, 'C': 30, 'W': 1}) 5665.0
+H Counter({'S': 62, 'C': 24, 'W': 2}) 4338.0
+C Q E [18.182  9.091 28.409]
+C H E [11.364  2.273 20.455]
+C Q H [ 6.818  0.    13.636]
+S Q E [-18.182 -28.409  -9.091]
+S H E [-12.5   -22.727  -2.273]
+S Q H [ -5.682 -13.636   1.136]
+0 Counter({'SS': 16})
+2048 Counter({'SS': 9, 'CS': 1, 'SW': 1})
+4096 Counter({'SS': 23, 'CC': 2})
+8192 Counter({'CC': 11, 'CS': 5, 'SS': 3, 'SC': 2})
+extras [ 2531.   8818.  11685.  14273.5 16334. ] Counter({'algebra': 7, 'precalculus': 5, 'number_theory': 4, 'intermediate_algebra': 2, 'prealgebra': 1})
+think end, unique last 256 tokens Counter({False: 18, True: 1}) [ 38.   74.5  93.  100.  113. ]
+s2m304898 SCS
+E 2531 '$.**\nDivide both sides by 3:\n$$ n = \\frac{12}{3} $$\n$$ n = 4 $$\n\n**Verification:**\n$$ 4^6 = (2^2)^6 = 2^{12} $$\n$$ 8^4 = (2^3)^4 = 2^{12} $$\nBoth sides are equal.\n\n\\boxed{4}<|im_end|>'
+Q 16384 " Answer: \\boxed{4}.\nOkay.\nDone.\nI'll write the solution now.\nWait, is there any possibility of negative bases?\nNo, $4$ and $8$ are positive.\nOkay.\nReady.\nFinal Answer: \\boxed{4}.\nI will now produce the output.\nThe solution is 4.\nOkay.\nI'll write it.\nThe reasoning is step-by"
+H 4220 '**\nDivide both sides by 3:\n$$n = \\frac{12}{3}$$\n$$n = 4$$\n\n**Verification:**\nCalculate the value of the original expression with $n=4$:\nLHS: $4^6 = 4096$\nRHS: $8^4 = 4096$\nThe values match.\n\n\\boxed{4}<|im_end|>'
+s2m305498 SCS
+E 11685 '3. $13^2 = 169 > 157$. Since no prime $\\le \\sqrt{157}$ divides 157, it is prime.\n\n5.  **Identify the largest prime divisor:**\n    The prime factors of 5809 are 37 and 157. The largest is 157.\n\n\\boxed{157}<|im_end|>'
+Q 16384 " 6^2)^2$? No.\n    $72 = 18 \\times 4$.\n    $25^2 + 72^2 = (5^2)^2 + (18 \\cdot 2)^2$.\n    \n    Let's look at $5809$.\n    $5809 = 76^2 - 5^2$? No."
+H 15204 '157. Thus, 157 is a prime number.\n\n5.  **Conclusion:**\n    The prime factorization of $25^2 + 72^2 = 5809$ is $37 \\times 157$. The prime factors are 37 and 157. The largest prime divisor is 157.\n\n\\boxed{157}<|im_end|>'
+s2m307108 SCC
+E 16334 'To round to the nearest thousandth, we look at the digit in the ten-thousandths place (the 3). Since 3 is less than 5, we do not round up; we keep the digit in the thousandths place as is.\nTherefore, 66.4503 rounded to the nearest thousandth is 66.450.\n\n\\boxed{66.450}<|im_end|>'
+Q 16384 ' the result is an integer or terminates, you write it as is. If it\'s 66.4503, you round it.\nI\'ll write 66.450 to respect the "thousandth" instruction (which implies 3 decimal places).\nBut actually, the standard answer is just the number. 66.45.\nLet me re-read: "put your final answer within \\'
+H 16384 'th decimal digit (3). Since 3 < 5, we round down (keep the thousandths digit as is).\nSo the rounded number is 66.450.\nWait.\nThe 3rd decimal digit is 0. The 4th is 3.\nSo we keep 0. The result is 66.450.\n\nIs it 66.45 or '
+s2m305071 CSS
+E 16384 ".\n    Okay.\n    Ready.\n    Wait, I'll check if I should check if the answer is backed with duration.\n    Yes.\n    Okay.\n    Ready.\n    Wait, I'll check if I should check if the answer is backed with period.\n    Yes.\n    Okay.\n    Ready.\n    Wait, I'll check if I should check if the answer is backed with frequency."
+Q 1509 '\n\n5.  **Determine the correct sign:**\n    We are given that angle $A$ lies in the **second quadrant**.\n    In the second quadrant, the cosine function is negative (while sine is positive).\n    Therefore, we select the negative root:\n    $$ \\cos A = -\\frac{\\sqrt{7}}{4} $$\n\n\\boxed{-\\frac{\\sqrt{7}}{4}}<|im_end|>'
+H 2149 '+$)\n    - Cosine is negative ($-$)\n\n    Since we are given that $\\sin A = \\frac{3}{4}$ (which is positive, consistent with the second quadrant), the cosine value must be negative.\n\nTherefore, we select the negative solution:\n$$ \\cos A = -\\frac{\\sqrt{7}}{4} $$\n\n\\boxed{-\\frac{\\sqrt{7}}{4}}<|im_end|>'
+zebra Counter({'SSS': 443, 'CCC': 32, 'SCS': 25, 'SCC': 22, 'SSC': 14, 'SSW': 5, 'SCW': 4, 'CSS': 1})
+E Counter({'S': 513, 'C': 33}) 4940.5
+Q Counter({'S': 463, 'C': 83}) 6249.0
+H Counter({'S': 469, 'C': 68, 'W': 9}) 6316.0
+C Q E [ 9.158  6.777 11.722]
+C H E [6.41  4.396 8.608]
+C Q H [2.747 0.366 5.128]
+S Q E [ -9.158 -11.722  -6.777]
+S H E [ -8.059 -10.44   -5.861]
+S Q H [-1.099 -3.48   1.282]
+0 Counter({'SS': 72})
+2048 Counter({'SS': 145, 'SW': 1})
+4096 Counter({'SS': 195, 'CS': 12, 'SC': 7, 'CW': 2, 'SW': 2})
+8192 Counter({'SS': 31, 'CC': 22, 'CS': 13, 'SC': 7, 'SW': 2, 'CW': 2})
+extras [ 4548.   8106.5 10563.  12144.5 16353. ] Counter({'6*2': 11, '4*3': 6, '5*3': 6, '3*4': 4, '2*6': 4, '6*3': 4, '5*6': 4, '6*4': 3, '5*2': 2, '6*5': 2, '2*4': 1, '3*3': 1, '5*5': 1, '4*5': 1, '2*5': 1})
+think end, unique last 256 tokens Counter({False: 44, True: 7}) [ 56.  76.  88.  96. 125.]
+s2fz187289 SCS
+E 4548 '\n            "Name": "Carol",\n            "Animal": "fish",\n            "Cigar": "pall mall",\n            "Drink": "milk"\n        },\n        "House 3": {\n            "Name": "Peter",\n            "Animal": "cat",\n            "Cigar": "yellow monster",\n            "Drink": "water"\n        }\n    }\n}<|im_end|>'
+Q 16384 'Eric`, `Carol`, `Peter`\n- Animals: `dog`, `fish`, `cat`\n- Cigar: `prince`, `pall mall`, `yellow monster`\n- Drink: `coffee`, `milk`, `water`\n\nI will use these exact strings in the JSON.\n\nOne final check on the "Reasoning" field. It should be a string. I\'ll make sure there are no un'
+H 9415 '\n            "Name": "Carol",\n            "Animal": "fish",\n            "Cigar": "pall mall",\n            "Drink": "milk"\n        },\n        "House 3": {\n            "Name": "Peter",\n            "Animal": "cat",\n            "Cigar": "yellow monster",\n            "Drink": "water"\n        }\n    }\n}<|im_end|>'
+s2fz187486 SCC
+E 10563 '\n        },\n        "House 4": {\n            "Name": "Eric",\n            "Pet": "hamster"\n        },\n        "House 5": {\n            "Name": "Alice",\n            "Pet": "dog"\n        },\n        "House 6": {\n            "Name": "Carol",\n            "Pet": "fish"\n        }\n    }\n}<|im_end|>'
+Q 16384 ' H3 (2 away) or H7. H3 is Bob. So Eric cannot be H3. So Fish cannot be H5.\nIf Fish is H5, is it possible Eric is not at H3?\n|5 - Eric| = 2. Eric could be 3 or 7.\nIf Eric is not at 3, no solution.\nSo Fish must be H6.\n\nEverything holds up.'
+H 16384 '8 state that Peter has a rabbit, Bob has a bird, and Peter is directly left of Bob. Since House 1 has a cat, the [Peter, Bob] pair must be in Houses 2-3, 3-4, 4-5, or 5-6. Clue 1 says the fish is to the right of the rabbit. Clue 4 says there are two houses between the hamster owner'
+s2fz187142 SCC
+E 16353 'sman",\n            "Drink": "milk",\n            "Pet": "rabbit",\n            "Animal": "rabbit"\n        },\n        "House 2": {\n            "Name": "Arnold",\n            "HouseStyle": "modern",\n            "Drink": "coffee",\n            "Pet": "cat",\n            "Animal": "fish"\n        }\n    }\n}<|im_end|>'
+Q 16384 ' Arnold. House 2 is Coffee, House 1 is Milk.\n  - If House 1 is Milk, it cannot be the Fish enthusiast (who drinks Coffee). So House 1 is not Fish enthusiast.\n  - So House 1 Animal must be Rabbit. House 2 Animal must be Fish.\n  - House 2 is Coffee (Arnold).\n  - House 1 is Milk (Alice).\n  -'
+H 16384 ' clues, it might be free. But that would be a bad puzzle.\nLet\'s check if the names are fixed to positions.\nWait, Clue 2 says "Rabbit owner is left of Modern house".\nThis tells us House 1 has Rabbit, House 2 is Modern.\nIt doesn\'t tell us who owns the Rabbit.\nBut we know House 1 has Pet=Rabbit.\nHouse 2 has Pet'
+s2fz187406 CSS
+E 16384 '3 is Arnold. Drink is Boba Tea. Correct.\n\nWait, check Clue 5: "The person who loves jazz music is the one who only drinks water."\nHouse 1 is Jazz. Drink is Water. Correct.\n\nWait, check Clue 1: "Peter and the tea drinker are next to each other."\nHouse 1 is Peter. House 2 is Tea. They are next to each other'
+Q 8029 'Genre": "hip hop"\n        },\n        "House 3": {\n            "Name": "Arnold",\n            "Drink": "boba tea",\n            "MusicGenre": "pop"\n        },\n        "House 4": {\n            "Name": "Alice",\n            "Drink": "coffee",\n            "MusicGenre": "rock"\n        }\n    }\n}<|im_end|>'
+H 5267 'Genre": "hip hop"\n        },\n        "House 3": {\n            "Name": "Arnold",\n            "Drink": "boba tea",\n            "MusicGenre": "pop"\n        },\n        "House 4": {\n            "Name": "Alice",\n            "Drink": "coffee",\n            "MusicGenre": "rock"\n        }\n    }\n}<|im_end|>'
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; grep -nE 'zebra|solution|parsed|House' ../E-0099/code/tasks99.py | tail -20; grep -nE 'box|equiv|def ' ../E-0074/code/mathscore.py | tail -24; grep -nE 'budget|constraint|next' step4.md | tail -6" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a2
+ succeeded in 0ms:
+12:LONG_OUT = ['math', 'lcb', 'zebra', 'countdown_8k', 'travel_8k', 'path_2k']; LONG_IN = ['html_2k', 'lbv2', *RULER_TASKS]
+38:                g = M.last_boxed(r['solution'])
+47:                q += f"### Format: You will use the following starter code to write the solution to the problem and enclose your code within delimiters.\n```python\n{r['starter_code']}\n```\n\n"
+53:    elif task == 'zebra':
+56:        for r in pq.read_table(f'{D}/zebralogic_wildeval_data/grid_mode/test-00000-of-00001.parquet').to_pylist():
+59:            head = r['solution']['header']; rows = r['solution']['rows']
+60:            jt = json.dumps(dict(reasoning='___', solution={f'House {i + 1}': {c: '___' for c in head[1:]} for i in range(n)}), indent=4)
+61:            out.append(dict(id=f'zebra|{r["id"]}', doc=f'zebra|{r["id"]}', gold=dict(header=head, rows=rows), meta=dict(size=r['size']), **msg(tpl.replace('{puzzle}', r['puzzle']).replace('{json_template}', jt), True)))
+134:def zebra_score(text, gold):
+135:    head, rows = gold['header'], gold['rows']; p = last_json(text); p = p.get('solution') if isinstance(p, dict) else None
+138:        row = (p or {}).get(f'House {i + 1}') if isinstance(p, dict) else None
+142:    return dict(value=float(ok == tot), cell_acc=ok / tot, parsed=p is not None)
+152:    if task == 'zebra': return zebra_score(tail, x['gold'])
+2:strictly before slot `cap` and a </think> before it) with the answer = the LAST \\boxed{...} (or \\fbox{...}) of the text
+3:after the first </think>, brace-matched. Equivalence: Hendrycks MATH `is_equiv` normalisation (strip_string: spaces,
+7:  cap_open_think, cap_after_think, stop_open_think, no_boxed (stopped after </think>, no \\boxed), wrong_answer, correct."""
+15:def last_boxed(text):
+18:    i = max(text.rfind("\\boxed"), text.rfind("\\fbox"))
+24:    if text[i:j].strip() not in ("\\boxed", "\\fbox"):           # "\boxed 5" form
+25:        m = re.match(r"\\boxed\s+([^\s$]+)", text[i:])
+38:def _fix_fracs(s):
+55:def _fix_a_slash_b(s):
+67:def _remove_right_units(s):
+73:def _fix_sqrt(s):
+82:def strip_string(s):
+100:    s = re.sub(r"\\text\{(.*?)\}", r"\1", s).replace("\\mbox", "")
+106:def _num(s):
+113:def is_equiv(a, g):
+126:def score_ids(ids, gold, cap, decode):
+136:    ans = last_boxed(tail) if tail is not None else None
+143:        ftype = "no_boxed"
+145:        ftype = "correct" if is_equiv(ans, gold) else "wrong_answer"
+146:    # diagnostic only (never scored): gold present in the thinking trace as a boxed answer
+148:    gold_boxed_in_think = any(is_equiv(m, gold) for m in _all_boxed(think_txt)) if gold else False
+152:            "gold_boxed_in_think": gold_boxed_in_think}
+155:def _all_boxed(text):
+158:        i = text.find("\\boxed{", i)
+57:  - Note: the read at a commit write still uses the pre-commit exact state, as in the engine. The commit's error first appears at the next read.
+181:- **SELECTION or NO_DEFICIT:** the closing decision is not locally impaired. The caps are a trajectory effect, so the O set is the next readout:
+227:**Total:** about 9-14 GPU-h. E-0187 has 12.6 GPU-h left (21.4 of 34 used). Tier a fits; tier b probably needs a budget raise.
+241:# 3) tier b (mirror + own text), coordinator's call on budget
+261:- **Cost and memory at 114 rows and Tmax ~18k are unmeasured.** The probe exists for that. Tier b likely exceeds the remaining budget.
+
+exec
+/bin/bash -lc "cd ../..; python3 -B - <<'PY'
+import json,glob,subprocess,sys,numpy as np,collections
+from tokenizers import Tokenizer
+sys.path[:0]=['../E-00'+x+'/code' for x in ['99','87','74','68']]
+import types
+sys.modules['hybridquant.eval']=types.SimpleNamespace(extract_answer=lambda x:None)
+import tasks99,finalize87,mathscore
+D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187'
+T=Tokenizer.from_file(D+'/../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+def dec(g):return T.decode(g,skip_special_tokens=False)
+def rows(p,pat):
+ for f in sorted(glob.glob(p)):
+  with subprocess.Popen(['grep','-E',pat,f],stdout=subprocess.PIPE) as s:
+   for l in s.stdout:yield json.loads(l)
+A='EQH';R={}
+for a in A:
+ v=R[a]={}
+ if a"'!='"'E':pu={r['id']:r for r in rows('results/pu_'+dict(Q='Q9',H='HX')[a]+'_*.jsonl','\"id\": \"s2(fz|m)')}
+ for r in rows(D+'/out/'+('ex/ex_0?.jsonl' if a=='E' else 's2/'+a+'*_s2*.jsonl'),'\"rid\": \"s2(fz|m).*\"label\": \"fresh\"'):
+  k=r['group'];m=r['meta'];g=r['gen'];t=m['task']
+  assert k not in v and r['rid']==k+('_EE' if a=='E' else '')
+  if a"'!='"'E':
+   e=R['E'][k];assert all(e[x]==r[x] for x in ['prompt_ids','seed','n_end']) and e['meta']['gold']==m['gold']
+   assert pu[k]['hit_cap']==(not r['stopped']) and pu[k]['n_gen']==len(g)
+  if not r['stopped']:assert len(g)==16384;w='C'
+  else:
+   w='S' if a=='E' or pu[k]['value'] else 'W'
+  if a"'!='"'E':assert (w=='S')==pu[k]['value']
+  v[k]=dict(r,w=w,n=len(g),t=t)
+ print(a,len(v))
+K=sorted(R['E']);C=collections.Counter
+def state(k):return ''.join(R[a][k]['w'] for a in A)
+for t in ['math','zebra']:
+ for pat in ['SC','CC']:
+  J=[k for k in K if state(k)[:2]==pat and R['Q'][k]['t']==t]
+  def check(k,n):
+   r=R['Q'][k];txt=dec(r['gen'][:n]).split('</think>')[0];gold=r['meta']['gold']
+   if t=='zebra':return int(tasks99.zebra_score(txt,gold)['value'])
+   b=mathscore.last_boxed(txt);return int(bool(b and mathscore.is_equiv(b,gold)))
+  print(t,pat,len(J),[sum(check(k,n) for k in J) for n in [8192,12288,15360,16384]], [16384-R['Q'][k]['gen'].index(248069) for k in J if 248069 in R['Q'][k]['gen']])
+for n in [4096,8192,12288,15360]:
+ print(n,[(a,sum(R[a][k]['n']>n for k in K)) for a in A])
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a2
+ succeeded in 19283ms:
+E 634
+Q 634
+H 634
+math SC 19 [1, 0, 1, 1] [136]
+math CC 11 [0, 0, 0, 0] []
+zebra SC 51 [1, 3, 7, 8] [225, 93, 478, 340, 532, 159, 1139]
+zebra CC 32 [0, 0, 0, 0] []
+4096 [('E', 389), ('Q', 429), ('H', 418)]
+8192 [('E', 146), ('Q', 253), ('H', 240)]
+12288 [('E', 73), ('Q', 156), ('H', 142)]
+15360 [('E', 53), ('Q', 120), ('H', 97)]
+
+codex
+**Prioritize preserving the reasoning trajectory under quantization, especially on long generations.** The frozen verdict is **Q9_ADDS_CAPS**. Exact state substantially outperforms both quantized arms. HX’s higher closing hazard compensates for some of the damage, but still leaves considerable headroom.
+
+| Arm | Caps | Accuracy | Finished wrong |
+|---|---:|---:|---:|
+| EE | 47/634 (7.41%) | 92.43% | 1 |
+| HX | 92/634 (14.51%) | 83.75% | 11 |
+| Q9 | 113/634 (17.82%) | 82.02% | 1 |
+
+Paired bootstrap 95% intervals for excess caps over EE are **Q9 +10.41 pp [8.04, 12.93]** and HX +7.10 pp [4.89, 9.31]. Q9’s entire accuracy deficit against EE comes from caps.
+
+Q9 capped on 70 EE successes, with four reverse cases. MATH contributes 19 versus 3 (+18.18 pp), Zebra 51 versus 1 (+9.16 pp). HX solves 31 of those 70, caps on 35 and finishes wrong on four.
+
+**Exploratory split by EE’s successful generation length**
+
+| EE tokens | Q9 caps / EE successes |
+|---|---:|
+| ≤2,048 | 0/88 |
+| 2,049–4,096 | 1/157 |
+| 4,097–8,192 | 16/243 |
+| >8,192 | 53/98 |
+
+The effect concentrates on long solutions, yet 17 losses have at least half the budget available at EE completion. Across all items, 253 Q9 generations remain unfinished at 8,192 tokens versus 146 EE. The divergence is already substantial halfway through.
+
+Of the 70 losses, 62 never emit `</think>`. On `s2m304898`, EE finishes correctly in 2,531 tokens while Q9 repeatedly states the correct boxed 4 and announces it will answer. On `s2fz187289`, EE finishes in 4,548 while Q9 is still checking JSON formatting at the cap. Conversely, `s2m305498` shows Q9 still exploring arithmetic alternatives. Both redundant verification and unresolved reasoning occur.
+
+The strongest rival is a distributed delay in committing to an answer. Length dependence alone cannot establish accumulated state corruption. Test whether exact-state intervention on Q9’s own unfinished prefixes restores useful completion before choosing a head group or adding closing pressure.
+
+```
+answer: Q9_ADDS_CAPS. Q9 113 vs EE 47 caps, +10.41 pp [8.04,12.93]; HX 92. EE gains 66 correct over Q9.
+from: out/ex/ex_0[0-7].jsonl matched to out/s2 and results/pu_{HX,Q9}_*.jsonl by item, prompt, seed and cap. Independently graded EE in memory. (19−3 + 51−1)/634; paired bootstrap 10,000, rng 0.
+rival: Delayed commitment versus accumulated reasoning drift remains unresolved. Free trajectories diverge.
+next: Replay Q9 prefixes at 4k and 8k with exact state, then compare paired free continuations against Q9, including successful controls. Early-only rescue favors preventive state protection; late rescue favors adaptive restoration; neither favors investigating earlier divergence. Require correct completions, since HX also adds finished errors.
+```
+tokens used
+23,316
+**Prioritize preserving the reasoning trajectory under quantization, especially on long generations.** The frozen verdict is **Q9_ADDS_CAPS**. Exact state substantially outperforms both quantized arms. HX’s higher closing hazard compensates for some of the damage, but still leaves considerable headroom.
+
+| Arm | Caps | Accuracy | Finished wrong |
+|---|---:|---:|---:|
+| EE | 47/634 (7.41%) | 92.43% | 1 |
+| HX | 92/634 (14.51%) | 83.75% | 11 |
+| Q9 | 113/634 (17.82%) | 82.02% | 1 |
+
+Paired bootstrap 95% intervals for excess caps over EE are **Q9 +10.41 pp [8.04, 12.93]** and HX +7.10 pp [4.89, 9.31]. Q9’s entire accuracy deficit against EE comes from caps.
+
+Q9 capped on 70 EE successes, with four reverse cases. MATH contributes 19 versus 3 (+18.18 pp), Zebra 51 versus 1 (+9.16 pp). HX solves 31 of those 70, caps on 35 and finishes wrong on four.
+
+**Exploratory split by EE’s successful generation length**
+
+| EE tokens | Q9 caps / EE successes |
+|---|---:|
+| ≤2,048 | 0/88 |
+| 2,049–4,096 | 1/157 |
+| 4,097–8,192 | 16/243 |
+| >8,192 | 53/98 |
+
+The effect concentrates on long solutions, yet 17 losses have at least half the budget available at EE completion. Across all items, 253 Q9 generations remain unfinished at 8,192 tokens versus 146 EE. The divergence is already substantial halfway through.
+
+Of the 70 losses, 62 never emit `</think>`. On `s2m304898`, EE finishes correctly in 2,531 tokens while Q9 repeatedly states the correct boxed 4 and announces it will answer. On `s2fz187289`, EE finishes in 4,548 while Q9 is still checking JSON formatting at the cap. Conversely, `s2m305498` shows Q9 still exploring arithmetic alternatives. Both redundant verification and unresolved reasoning occur.
+
+The strongest rival is a distributed delay in committing to an answer. Length dependence alone cannot establish accumulated state corruption. Test whether exact-state intervention on Q9’s own unfinished prefixes restores useful completion before choosing a head group or adding closing pressure.
+
+```
+answer: Q9_ADDS_CAPS. Q9 113 vs EE 47 caps, +10.41 pp [8.04,12.93]; HX 92. EE gains 66 correct over Q9.
+from: out/ex/ex_0[0-7].jsonl matched to out/s2 and results/pu_{HX,Q9}_*.jsonl by item, prompt, seed and cap. Independently graded EE in memory. (19−3 + 51−1)/634; paired bootstrap 10,000, rng 0.
+rival: Delayed commitment versus accumulated reasoning drift remains unresolved. Free trajectories diverge.
+next: Replay Q9 prefixes at 4k and 8k with exact state, then compare paired free continuations against Q9, including successful controls. Early-only rescue favors preventive state protection; late rescue favors adaptive restoration; neither favors investigating earlier divergence. Require correct completions, since HX also adds finished errors.
+```
