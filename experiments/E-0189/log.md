@@ -19,3 +19,10 @@
 - 2026-12-22 21:04 run E-0189-r3 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 00, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
 - 2026-12-22 21:05 run E-0189-r4 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 01, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
 - 2026-12-22 21:12 run E-0189-r5 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 02, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+- 2026-12-22 22:24 run E-0189-r6 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 03, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+- 2026-12-22 22:24 run E-0189-r7 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 04, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+- 2026-12-22 22:24 run E-0189-r8 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 05, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+- 2026-12-22 22:2x r2, r3 read: chunks 07 and 00 complete (6 arms x 88 / 78 rows, rc 0); not scored alone (frozen: all 8 chunks). Chunks 03, 04, 05 launched on L40S, the plan's GPU type (not moved to RTXPro6000: HX / exact rows ran on L40S).
+- 2026-12-22 22:2x r4 read: chunk 01 complete (row counts per arm checked), rc 0; not scored alone. Chunk 06 goes in when chunk 02 ends (4 per pool).
+- 2026-12-22 22:32 run E-0189-r9 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 06, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+- 2026-12-22 22:3x r5 read: chunk 02 complete (rows per arm checked), rc 0; not scored alone. Chunk 06, the last, launched; 03, 04, 05 in the queue.

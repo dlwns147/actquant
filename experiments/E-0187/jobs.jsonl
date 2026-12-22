@@ -331,3 +331,15 @@
 {"run_id": "E-0187-slurm-s6c_2", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:51:34+09:00"}
 {"run_id": "E-0187-slurm-s6c_0", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:51:51+09:00"}
 {"run_id": "E-0187-slurm-s6c_3", "event": "started", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:52:04+09:00"}
+{"run_id": "E-0187-slurm-s6c_1", "event": "done", "where": "slurm n101", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 1359, "at": "2026-12-22T22:14:13+09:00"}
+{"run_id": "E-0187-r56", "event": "where", "where": "local"}
+{"run_id": "E-0187-r56", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797945260, "from": "log", "start": 1797943874, "gpu_h": 0.385}
+{"run_id": "E-0187-slurm-s6c_2", "event": "done", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 1433, "at": "2026-12-22T22:15:27+09:00"}
+{"run_id": "E-0187-r57", "event": "where", "where": "local"}
+{"run_id": "E-0187-r57", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797945357, "from": "log", "start": 1797943874, "gpu_h": 0.4119}
+{"run_id": "E-0187-slurm-s6c_3", "event": "done", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 1493, "at": "2026-12-22T22:16:57+09:00"}
+{"run_id": "E-0187-r58", "event": "where", "where": "local"}
+{"run_id": "E-0187-r58", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797945421, "from": "log", "start": 1797943875, "gpu_h": 0.4294}
+{"run_id": "E-0187-slurm-s6c_0", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 1530, "at": "2026-12-22T22:17:21+09:00"}
+{"run_id": "E-0187-r55", "event": "where", "where": "local"}
+{"run_id": "E-0187-r55", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797945452, "from": "log", "start": 1797943874, "gpu_h": 0.4383}

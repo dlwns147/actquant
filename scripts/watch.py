@@ -169,6 +169,9 @@ def open_runs(closed=()):
     return out
 
 
+SLURM_END = ("COMPLETED", "FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL", "BOOT_FAIL", "DEADLINE", "PREEMPTED")
+
+
 def scontrol(j):
     """(state, rc, elapsed_s, end_epoch) of a job that just ended, or None: sacct can be closed to users."""
     try:
@@ -326,7 +329,7 @@ def reconcile():
         line = {"run_id": rid, "exp": exp, "event": "end", "by": "watch.py --reconcile"}
         src = "sacct"
         sa = sacct(ids[rid]) if rid in ids else None
-        if not sa and not le and rid in ids:
+        if not sa and rid in ids:
             sa, src = scontrol(ids[rid]), "scontrol"
         if sa and sa[0] not in ("PENDING", "RUNNING"):
             line.update(status="done" if sa[0] == "COMPLETED" and sa[1] == 0 else "failed", rc=sa[1], slurm_state=sa[0],

@@ -16,3 +16,23 @@
 {"run_id": "E-0189-r5", "exp": "E-0189", "event": "launch", "launched": "2026-12-22T21:12:38", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0189/runs/r5/log.txt", "cmd": "bash experiments/E-0189/code/sjobcmd189.sh main_02 'bash code/run189.sh n-G7_02 n-G7M3_02 n-F3_02 n-DPM4_02 n-DB7_02 q-G7M3_02'", "code_rev": "66b73d201d14af60", "git": "5ed11640d", "status": "running", "note": "main: item chunk 02, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)", "eta": "2026-12-22T22:48"}
 {"run_id": "E-0189-r5", "event": "started", "pid": 1208114}
 {"run_id": "E-0189-slurm-main_02", "event": "started", "where": "slurm n97", "gpu": "NVIDIA L40S", "at": "2026-12-22T21:12:59+09:00"}
+{"run_id": "E-0189-slurm-main_00", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 4756, "at": "2026-12-22T22:23:45+09:00"}
+{"run_id": "E-0189-r3", "event": "where", "where": "local"}
+{"run_id": "E-0189-r3", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797945837, "from": "log", "start": 1797941059, "gpu_h": 1.3272}
+{"run_id": "E-0189-slurm-main_07", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 4848, "at": "2026-12-22T22:24:16+09:00"}
+{"run_id": "E-0189-r2", "event": "where", "where": "local"}
+{"run_id": "E-0189-r2", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797945860, "from": "log", "start": 1797940986, "gpu_h": 1.3539}
+{"run_id": "E-0189-slurm-main_01", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 4719, "at": "2026-12-22T22:24:37+09:00"}
+{"run_id": "E-0189-r6", "exp": "E-0189", "event": "launch", "launched": "2026-12-22T22:24:39", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0189/runs/r6/log.txt", "cmd": "bash experiments/E-0189/code/sjobcmd189.sh main_03 'bash code/run189.sh n-G7_03 n-G7M3_03 n-F3_03 n-DPM4_03 n-DB7_03 q-G7M3_03'", "code_rev": "66b73d201d14af60", "git": "6a7388920", "status": "running", "note": "main: item chunk 03, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)", "eta": "2026-12-23T00:00"}
+{"run_id": "E-0189-r6", "event": "started", "pid": 1382064}
+{"run_id": "E-0189-r7", "exp": "E-0189", "event": "launch", "launched": "2026-12-22T22:24:39", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0189/runs/r7/log.txt", "cmd": "bash experiments/E-0189/code/sjobcmd189.sh main_04 'bash code/run189.sh n-G7_04 n-G7M3_04 n-F3_04 n-DPM4_04 n-DB7_04 q-G7M3_04'", "code_rev": "66b73d201d14af60", "git": "6a7388920", "status": "running", "note": "main: item chunk 04, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)", "eta": "2026-12-23T00:00"}
+{"run_id": "E-0189-r7", "event": "started", "pid": 1382084}
+{"run_id": "E-0189-r8", "exp": "E-0189", "event": "launch", "launched": "2026-12-22T22:24:59", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0189/runs/r8/log.txt", "cmd": "bash experiments/E-0189/code/sjobcmd189.sh main_05 'bash code/run189.sh n-G7_05 n-G7M3_05 n-F3_05 n-DPM4_05 n-DB7_05 q-G7M3_05'", "code_rev": "66b73d201d14af60", "git": "6a7388920", "status": "running", "note": "main: item chunk 05, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)", "eta": "2026-12-23T00:00"}
+{"run_id": "E-0189-r8", "event": "started", "pid": 1382484}
+{"run_id": "E-0189-r4", "event": "where", "where": "local"}
+{"run_id": "E-0189-r4", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797945901, "from": "log", "start": 1797941154, "gpu_h": 1.3186}
+{"run_id": "E-0189-slurm-main_02", "event": "done", "where": "slurm n97", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 4708, "at": "2026-12-22T22:31:27+09:00"}
+{"run_id": "E-0189-r5", "event": "where", "where": "local"}
+{"run_id": "E-0189-r5", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797946304, "from": "log", "start": 1797941558, "gpu_h": 1.3183}
+{"run_id": "E-0189-r9", "exp": "E-0189", "event": "launch", "launched": "2026-12-22T22:32:01", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0189/runs/r9/log.txt", "cmd": "bash experiments/E-0189/code/sjobcmd189.sh main_06 'bash code/run189.sh n-G7_06 n-G7M3_06 n-F3_06 n-DPM4_06 n-DB7_06 q-G7M3_06'", "code_rev": "66b73d201d14af60", "git": "6a7388920", "status": "running", "note": "main: item chunk 06, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)", "eta": "2026-12-23T00:08"}
+{"run_id": "E-0189-r9", "event": "started", "pid": 1392069}

@@ -1,0 +1,438 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v7
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a29de4-7609-76d0-ab3f-ae600305d18c
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use grep to narrow any large files to relevant lines.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v7
+ succeeded in 0ms:
+  23 2029 PROMPT.md
+PROMPT.md
+codex.log
+ideas.txt
+review.md
+step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md; wc -lc ideas.txt review.md step.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v7
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+    1    28 ideas.txt
+    0     0 review.md
+  300 28518 step.md
+  301 28546 total
+
+exec
+/bin/bash -lc "cat ideas.txt; grep -nE '"'^#|''^Goal|''^next:|''^Decision|''^'"\\*\\*' step.md; cd ../..; wc -lc log.md results.jsonl ../../{CHARTER.md,process/goal_sources.md}" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v7
+ succeeded in 0ms:
+experiments/E-0187/ideas/i4
+1:# E-0187 step 6d: which part of the arriving error is it - old content re-rounded, or the increment kept badly? (plan for review, 2026-12-22)
+5:## Split of one write (matrix O behind the 8-slot queue; Q = HX's own codec, same phase in both calls)
+8:## Stage M0: offline replay on the recorded kernel inputs (replay187.py; about 13 s per history; no generation)
+16:## Stage G: generation, step-6b harness (80 items x 3 seeds, HX text to the boundary, 8,192 more tokens)
+23:## What follows
+27:## Limits and cost
+31:## Ideas round i4 (blind authors' answers)
+33:### decision
+34:# E-0187 i4, decision angle: gap, hypothesis and one conditional idea
+36:## 1. Evidence
+38:**Published (opened today, arXiv HTML):**
+46:**Ours:**
+55:## 2. Question, then gap
+64:**Gap (papers that disagree).** SR cures "thinks longer" at bf16 (2611.12127) but harms at INT4 (2610.15139) and is mixed at INT6 (2611.01864). No paper says which property of the arriving error drives length. Our unbiased 2-bit codec still leaves +939 tokens and +7.1 pp caps (`question.md:50,62`).
+66:**Possible gain.** The upper bound for any write rule is the ST arm: −1,422 tokens, closed 99.6 vs 88.8 %. In accuracy the bound is at most exact minus HX = 8.6 pp (92.4 vs 83.8). Scorer noise: the 6b design has a CI half-width of about 320 tokens at about 2.5 GPU-h; 634 items give about ±2.4 pp.
+68:## 3. Hypothesis
+70:**H-INNOV.** Length is driven by the innovation rate: the variance each write injects into every stored element, whether or not that element received content.
+81:**Strongest rival, H-READ.** Instantaneous noise at decision tokens (the read-error size) sets the choice to re-check. State memory plays no role.
+83:**Second rival, H-BIAS.** Swallowed small writes, as in 2611.12127.
+85:**Cheapest tests:**
+95:## 4. Idea (conditional on the CPU test or N3): minimum-innovation unbiased write
+97:**Decision taken wrongly.** Quad chooses, per element and step, the level nearest to y + fresh phase on a refitted grid. That minimises one-step error and ignores the change relative to what was stored.
+99:**Right criterion.** Minimise E‖Ŝ_t − Ŝ_{t−1} − (true update)‖² subject to E[Ŝ_t | Ŝ_{t−1}] = aŜ_{t−1} + w. The constraint is the no-swallowing condition.
+101:**Solution per element.** Hold the grid and move the previous code by ⌊δ + u⌋, where δ is the update in level spacings and u is an iid hash. Variance is (2s)²p(1−p), the minimum for an unbiased integer move.
+103:**Holding the grid.** s comes from a power-of-two ladder and changes only when the block max leaves [s_max/2, s_max]. Only then is the block re-rolled.
+105:**Cost.** Stores are unchanged: the ladder exponent sits in the existing scale field, so bytes are equal. Run time is one hash instead of quad's two and a plain decode. The step is up to 2× coarser than a fitted scale.
+107:**Concrete case** (2-bit slow head, a = 0.999, y = 1, no write on the row): δ = −0.0005.
+112:**Prediction.** Unknown. Measure first:
+116:**Retire if** M0 gives a mean innovation at or above s²/3, or the 6b excess over ST is not cut by at least half.
+118:**Controls if my cause is wrong:**
+122:**Nearest published.** SR and Weyl (2611.01864, 2609.39185) decide the rounding threshold on a grid refitted each step. This rule decides to keep the grid and the previous code, so the injected change is proportional to the true movement.
+124:**Repeats `tried.md:10,32`** (plain SR, fixed dither). Different now: those ran on the per-step fitted scale, where every element re-rolls, and fixed dither was deterministic and so swallowed small writes. Whether that scale really moved at most steps is M0's first output; if it did not, this idea is the same method and is dropped.
+127:### design
+128:## 1. Evidence
+141:## 2. Question and gap
+156:**Potential gain.** Repairing only HX caps following a detected correct grid can recover at most 25/546 = **4.58 Zebra accuracy points** on these records, assuming every repaired case becomes correct. This is an exploratory ceiling. The broader exact-state advantage is 8.7 pooled points [6.3, 11.2]. The cheapest causal scorer resolves a 1,422-token effect with approximately ±326-token paired uncertainty and a 10.8-point closure effect with [6.7, 15.4] points of improvement (`step6a_text.md:9–10`, `question.md:50`, `results/step6b.json:33–42`). The attainable equal-byte gain and MATH transfer remain unknown.
+158:## 3. Hypothesis and decisive measurement
+160:**Hypothesis.** Verification requires a succession of mutually consistent reads. A standing distortion can remain compatible with that succession. Fresh write errors repeatedly change the direction of the distortion, causing another verification pass even when individual facts remain accessible.
+164:### Intervention
+190:## 4. Design decision
+192:**Stop at the intervention.** No recorded result yet establishes that changing read direction causes the delay. A persistent correction buffer would consume bytes currently protecting recent writes, and its expected accuracy is unknown. The experiment determines whether such a representation deserves an equal-byte implementation and throughput test under `CHARTER.md:22–23`.
+194:### outside
+195:# E-0187 · arriving state error: increments lost vs old content re-rounded
+197:**The quantity every attempt chooses (closed to me):** how many bits each GDN state head gets, plus the rounding rule applied when the whole state is re-encoded at each step. Still open (CHARTER.md:22-23, G-97): which information gets re-rounded, and when, at equal bytes.
+199:## 1. Evidence
+201:**Our records**
+211:**Outside sources**
+219:## 2. Question, then gap
+225:**What the project would do under each answer:**
+232:**Gap.** Of the error that keeps arriving, which part lengthens the text — lost increments or churned content — is unresolved. Nothing on record or in print separates them.
+236:## 3. Hypothesis
+238:**Best supported: B, content churn.** Rounding noise that arrives every step on elements that received no new information makes the readout of stored facts (the cells already verified) move. The model then re-checks them.
+242:**Strongest rival: A, increment under-recording.** The record "this cell was checked" is never written cleanly, so it is redone.
+245:**Cheapest test, in two stages**
+259:**Kill condition for B:** CON lengthens by less than 1/3 of HX−ST (under about 470 tokens) while INC lengthens by 2/3 or more.
+261:## 4. Idea
+265:**Name: Lazy-decay integer state (decay held in the scale; only increments are rounded).**
+267:**Decision the incumbent gets wrong.** HX re-encodes every element every step. An element whose new write is about zero still receives fresh error that is uniform on ±Δ/2 under quad dither, with variance Δ²/12 per step. Here Δ is the quantization step.
+269:**Rule**
+276:**Concrete case.** A cell that is already right and is not rewritten during the post-grid stretch, which is 2/3 of the excess (facts.md:20):
+282:**Cost**
+287:**Predicted score**
+291:**Retired if:** in the 6b design, the arm is not at least 470 tokens shorter than HX at equal bytes.
+293:**Simplest control.** Keep the lazy-decay scale but keep re-encoding the whole state with quad dither. If that alone gives the same gain, the cause is how decay and scale are handled (the 2610.15139 line), not churn.
+295:**Nearest published method:** [LoReS, 2611.01864](https://arxiv.org/abs/2611.01864). It applies SR to the whole state at each re-quantization. This rule rounds only the increment and never re-rounds content because of decay.
+297:**Repeats from tried.md**
+   198  71017 log.md
+    56  17007 results.jsonl
+   187  19709 ../../CHARTER.md
+   154  44239 ../../process/goal_sources.md
+   595 151972 total
+
+exec
+/bin/bash -lc "grep -n '"'^'"' step.md | grep -E '"'^([1-9]|[12][0-9]):'"'; cd ../..; grep -nE 'G-97|E-0187|"'^# '"' ../../{CHARTER.md,process/goal_sources.md} | cut -c1-500; grep -i '6[bc]' results.jsonl | tail -5; ls ideas/i4" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v7
+ succeeded in 0ms:
+1:# E-0187 step 6d: which part of the arriving error is it - old content re-rounded, or the increment kept badly? (plan for review, 2026-12-22)
+2:Known: 6b, same text: later writes +1,422 [1,091, 1,743] tokens; error already stored does not lengthen. From ideas i4: CHURN (B) vs increment under-recorded (A); rival: read noise at decisions.
+3:Against CHURN, from our own record (E-0184 09:17, emulator, nearest rounding, invalid as a copy of the codec): 85-88 % of elements keep their code at a write, and per-step nearest re-encoding is
+4:nearly idempotent. In HX only the 2-bit heads carry quad dither (fresh phase each write); 3-bit and wider heads use nearest. So churn can only be large in the 2-bit heads unless the refitted scale moves.
+5:## Split of one write (matrix O behind the 8-slot queue; Q = HX's own codec, same phase in both calls)
+6:delta = -a beta k (k^T O) + (oldest queue item). e = Q(aO + delta) - (aO + delta) = e_con + e_inc, exactly:
+7:e_con = Q(aO) - aO (nothing but decay happened); e_inc = [Q(aO + delta) - Q(aO)] - delta (what the codec does to the change).
+8:## Stage M0: offline replay on the recorded kernel inputs (replay187.py; about 13 s per history; no generation)
+9:New layouts, each with HX's queue, at every width: CON (O' = Q(aO) + delta), INC (O' = aO + Q(aO + delta) - Q(aO)), LAZY (codes held; decay goes into one scalar per head; only delta is rounded, stochastic,
+10:unbiased; full re-encode when the scalar has halved or a code saturates), LAZYN (same, nearest: loses small increments), HOLDQ (LAZY's held grid, but every element re-encoded with quad: isolates the grid).
+11:Outputs per head x width: read error against exact on the same inputs (rerr, all writes and writes >= 16), share of codes that change per write, share of elements with |delta| / spacing < 0.092,
+12:re-encodes per 1,000 writes, share of writes where HX's fitted scale changes. Summary at HX1017's own widths, by width class, bootstrap over histories.
+13:Rules (frozen): (1) LAZY / HX total read error at own widths: CI lo >= 1 -> this construction is dropped, whatever the cause. CI hi < 1 -> it may go to the engine, only after stage G. Else UNRESOLVED.
+14:(2) If in the 2-bit heads CON's read error is < 1/3 of HX's and INC's >= 2/3, churn is not the main read error there. M0 alone does NOT confirm churn: read error and KL have not predicted length (Q9).
+15:Scalar bytes (768 x 4 B) are charged; byte parity is required before any accuracy claim.
+16:## Stage G: generation, step-6b harness (80 items x 3 seeds, HX text to the boundary, 8,192 more tokens)
+17:Arms from the boundary, starting at HX's own state: ST and HX (existing rows), HXs (HX simulated by the hook: parity), CON, INC. All else as 6b; R and bootstrap as 6b.
+18:Valid only if HXs - HX has CI inside +-470 (a third of 1,422). With D = HXs - ST:
+19:- CHURN: CON - ST >= D/2 with CI lo > 0, and CON - INC CI lo > 0. -> write rule that leaves unchanged content alone.
+20:- INCREMENT: INC - ST >= D/2 with CI lo > 0, and INC - CON CI lo > 0. -> the write must be kept better; LAZY is not the answer.
+21:- BOTH if each is >= D/3 with CI lo > 0 and neither is larger by CI. Else UNRESOLVED. Kill of churn: CON - ST < D/3 and INC - ST >= 2D/3.
+22:The parts need not add up (closed loop); no share is claimed from their sum.
+23:## What follows
+24:CHURN and LAZY alive -> engine LAZY at equal bytes, against HX, GGA+PW with 3 bit, and LeapQuant (2609.38166) shrunk to the budget. Otherwise the storage rule is dropped, and named so.
+25:Nearest published: LeapQuant (whole state re-quantised every 16 tokens, recent writes buffered; bytes ~8 KiB per head do not fit 7 MB at 768 heads), LoReS 2611.01864 (SR on the full state each step),
+26:2611.12127 (bf16, no split of stored / arriving / kind). Its loss and ours concern the same failure; the split is ours, the failure is not.
+27:## Limits and cost
+28:Zebra, one model, one plan. M0 ~0.3 GPU-h; G ~3 GPU-h if the hook runs near 6b speed (smoke on 1 item decides; profile first). Budget 40 -> 44.
+29:
+../../CHARTER.md:1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+../../CHARTER.md:22:  (G-97, 2026-12-19) The storage method (codec) itself may be changed so that less error builds up at the same bits: "같은 비트에서 오차가 덜 쌓이도록 저장 방식
+../../process/goal_sources.md:1:# Goal sources: the user's research directions, verbatim
+../../process/goal_sources.md:133:- G-96 · 12-19 22:2x · "압축 방식(코덱) 자체를 바꾸는 아이디어가 뭔데?" -> what codec-change ideas exist; answered from the records (PW queue, error feedback, Weyl rounding, low rank + ring, scale source). The PI asked whether codec change should enter the scope; answered by G-97. [for: G-80; question]
+../../process/goal_sources.md:134:- G-97 · 12-19 23:3x · "같은 비트에서 오차가 덜 쌓이도록 저장 방식 자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨" -> yes to changing the codec at equal bits, on the condition that it is hardware-friendly. The user gave no number for that condition; the existing D-151 bar (packed engine >= 6k tok/s per RTX PRO 6000) stays as the deployment condition. Adds to G-80, suspends nothing. Now answered by: remedy B1 of 1219-1822-G_80-S1-2 (E-0169 p1). [for: G-80; direction]
+../../process/goal_sources.md:153:- 2026-12-22 user: "그니까 왜 근본적인 원인을 안찾고 그냥 또 하나하나 바꿔서 돌려보는걸하냐고 왜 갑자기 이런걸 하는거지? state 오차쪽은 왜 진행안하고" -> reading: group-by-group width swaps (E-0187 step 5 P2 / PW) are not root-cause work; hold them; continue the state-error mechanism line (how the error forms, accumulates and reaches the text). [for: G-80; how to work, direction]
+{"t": "2026-12-22 21:47", "run": "r51", "result": "Step 6b part done rc 0; scored when all 960 rows are in"}
+{"t": "2026-12-22 21:47", "run": "r52", "result": "Step 6b part done rc 0; scored when all 960 rows are in"}
+{"t": "2026-12-22 21:47", "run": "r53", "result": "Step 6b part done rc 0; all 960 rows in"}
+{"t": "2026-12-22 21:47", "run": "r54", "result": "Step 6b part done rc 0; all 960 rows in"}
+{"t": "2026-12-22 21:48", "run": "r51", "result": "Step 6b (frozen, 80 Zebra items x 3 seeds, same text up to the solved grid, tokens to </think> truncated at 8,192): STATE_MATTERS, named WRITES. HX 4,517 / exact 3,577 (+939 [623, 1,251]). Later writes (HX - ST) +1,422 [1,091, 1,743]; stored GDN error (ST - SW) -485 [-760, -205] (shortens); KV history (SW - EX) +3 [-246, 247]. Closed within the horizon: HX 88.8 %, ST 99.6, SW 98.8, EX 99.2. Exact state on HX's text is as long as the exact arm's own text (-113 [-552, 315])"}
+decision
+design
+outside
+
+exec
+/bin/bash -lc "grep -nE '"'^(30:|30[''^0-9])|set aside|defer|chosen|reject|instead|''^.{0,15}Q9'"' step.md | cut -c1-450; cd ../..; grep -nE '6d|6c|Q9|i4|LeapQuant' log.md | tail -8 |cut -c1-700; ls code |grep -E 'replay|6b'; grep -nE 'quad|phase|scale|queue|delta|rerr' code/replay187.py | head -40; grep -n -A1 'G-97' ../../CHARTER.md; grep 'G-80 ·|"'^-'"' ../../process/goal_sources.md |tail -1" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v7
+ succeeded in 0ms:
+57:The question in `question.md` (deferred commit vs width) is answered on our units: inconclusive leaning loss, with forced KL blind to the failure (`question.md:38,50`). I work from the question in `facts.md:29`: which property of arriving error keeps the search going.
+77:- Q9 re-rolls less often but 5.9× larger at each commit (`question.md:15`), so it is not expected to be shorter.
+105:**Cost.** Stores are unchanged: the ladder exponent sits in the existing scale field, so bytes are equal. Run time is one hash instead of quad's two and a plain decode. The step is up to 2× coarser than a fitted scale.
+137:Our Q9 reduces forced divergence from 0.0213 to 0.0089 at equal bytes, yet loses 1.7 accuracy points [−4.1, +0.6] against HX. Every observed Q9-only accuracy loss involves a cap (`question.md:15,38`).
+143:Replace the deferred-commit question with **does repeated disruption of the readout erase evidence that verification is complete, even when the accumulated state remains sufficient to recover the solution?**
+206:- Q9 halves forced KL but barely changes the 2-bit heads (error ratio 0.94; 3-bit 0.66, 4-bit 0.46). It is not shorter and caps more (question.md:15, :50).
+230:The question in question.md asks whether deferral beats width. It cannot separate A from B: Q9 both defers the content re-rounding and sums nine increments before rounding them.
+243:- Fits Q9: summing nine sub-step-size increments on 2-bit heads still falls below the 2-bit step, hence 0.94.
+284:- Run time: an add plus SR per element instead of a full encode. The encode dominates the state kernel (r3: skipping it gave −47 %).
+298:- **tried.md:49** ("deferred old-state transformation", not run). What is new: 6b now shows that the error arriving after the solved grid, not the error already stored, sets the length. The rule also never re-rounds for decay, rather than deferring it.
+299:- **E-0175** (tried.md:32; plain SR rejected). There, SR re-rounded the whole state every step, so its noise fell on all content.
+192:- 2026-12-22 21:51 run E-0187-r56 started (1 GPU x 0.6 h, code 2ccad7582c746054): step 6c: late stop / swap on HX texts still open 4,096 tokens after the solved grid, batches c01 c05 c09 c13
+193:- 2026-12-22 21:51 run E-0187-r57 started (1 GPU x 0.6 h, code 2ccad7582c746054): step 6c: late stop / swap on HX texts still open 4,096 tokens after the solved grid, batches c02 c06 c10 c14
+194:- 2026-12-22 21:51 run E-0187-r58 started (1 GPU x 0.6 h, code 2ccad7582c746054): step 6c: late stop / swap on HX texts still open 4,096 tokens after the solved grid, batches c03 c07 c11 c15
+195:- 2026-12-22 22:2x review 1222-2145: both. D1 = step 6c launched (r55-r58). D2 = gain / rest split of the post-boundary writes: needs new hook code; design after ideas i4 lands.
+196:- 2026-12-22 22:3x read a4 (Codex) vs mine: same verdict and numbers. It adds: HX - EX grows +51 / +265 / +939 at 2,048 / 4,096 / 8,192; even among 186 pairs whose final grids are both right HX uses +655 tokens; HX +51 repeated correct cells, +1.7 false. Its rival (early write errors start a rechecking that then persists) is what step 6c tests (stop at +4,096). Not differing, nothing to change. Ideas i4 design answer read (decision / outside pending): candidate step 6d = exact read plus one injected error at a time: half size, last write only, last write rescaled, fixed vs refreshed direction at equal size; merges with review D2 (loss of content vs the rest).
+197:- 2026-12-22 22:4x ideas i4 all read: decision and outside converge on CHURN (content that did not change is re-rounded with fresh error at every write), rival = increments under-recorded, second rival = read noise at decisions. CPU age test (hazard187.py): HX/EE hazard of re-stating a right cell rises 1.09 -> 1.31 from age 0-50 to 800-1600 tokens, but the log-slope per doubling over all bins is +0.042 [-0.009, 0.098]: INCONCLUSIVE, neither killed. NEAREST PRIOR read in full: 2611.12127 (bf16 recurrent state lengthens reasoning, x1.265 on Qwen3.5-9B; stochastic rounding removes it); it has no identical-prefix or on/off switch test, no stored-vs-arriving split, no position after the solut
+198:- 2026-12-22 22:15 review v7 started on step6d.md (Codex astra low)
+199:- 2026-12-22 22:3x r56 read: ended rc 0, one of four parts of step 6c; not scored alone (frozen rule needs r55, r57, r58). step6d.md written (M0 replay, then CON / INC generation), review v7 started, M0 code given to an Opus agent. Counter-evidence to churn put in the plan: E-0184 emulator, 85-88 % of elements keep their code under nearest; only 2-bit heads have quad. LeapQuant (2609.38166) read: per-step whole-state re-quantisation as the failure and a windowed fix are published; it goes into the baselines.
+prof_replay187.py
+replay187.py
+test_replay187.py
+8:d170 quad subtractive dither on width-2 heads (dithlib170 key(layer, head), phase = encode count), group 32, the plan's per-head codec weights
+11:  HX   deployed: stored matrix O re-encoded EVERY write (phase TT0 + i) + the 8-slot PW queue (fp8 key factor + fp32 scale, fp8 value + fp32
+12:       scale; key factors re-rounded to fp8 after A each write; the oldest entry rolls into the matrix): hook187 _ref_step 'D' arithmetic.
+13:       Boundary: the recorded deployed O0 and queue (own width); at w != own width O0 is re-encoded once at w (phase TT0 - 1).
+14:  Qp   (p = 1, 3, 5, 9) queue bytes re-purposed as p - 1 pending slots: boundary = the deployed effective state (O0 + queue terms) encoded once at
+15:       phase TT0 (charged, as stage 1), then exact GDN writes; window write i commits iff (i + 1) % p == 0 (encode at phase TT0 + 1, + 2, ...);
+16:       a non-commit write stores its value fp8 with an fp16 scale (S += beta k (v8 - v)^T), as hook187 'Q' (Q1 never stores a pending value).
+19:Per (head, layout, width), summed over the W + 1 window writes (as hook187 stats, SST = 1): rerr = sum ||(S - S_ex)^T q||^2 (after the write,
+22:||beta k delta^T||^2, a1 = sum a, a2 = sum a^2, nst.
+24:  rerr_par = sum ||(S_HX,own width - S_EX,own inputs)^T q_R0||^2 (= what stage 1 measured for R0, up to replay arithmetic), and relative errors
+29:rerr_late (review v4 (4)): rerr over window writes i >= TRANS = 16 only (boundary-transient sensitivity).
+30:--parity with a 4th job field (the Q9 row's own record): rerr_parQ9 = Q9 at own width from the Q9 row's own stopq boundary on its own inputs vs the
+40:STATS = ['rerr', 'ferr', 'e2c', 'nc', 'sp2', 'e2init', 'rerr_late']
+41:TRANS = 16                                       # boundary transient: rerr_late sums window writes i >= TRANS only (review v4 (4))
+47:def fp8_rows(x, scale16=False):
+48:    """hook187.fp8_rows: amax / 448 scale (fp16-rounded for pending values), the kernel's e4m3 cast -> the decoded values (fp32)"""
+50:    if scale16: s = s.to(torch.float16).float()
+59:def quad(t, psi):
+60:    """dithlib170.dither_quad for per-state counts t [n] (int64) and psi [n, K, V] (int64)"""
+71:    reference fit, ref163.fit_parts; GPU only), else E-0067 statecodecs.fit_codes (torch); d170 then adds the quad dither on width-2 heads."""
+91:            i2 = two.nonzero()[:, 0]; d = quad(t[i2], psi[i2])
+99:    """recorded raw inputs -> per-step per-head tensors [T, nh, .] in cdt (fp32 = hook187 arithmetic; l2n / scale done in fp32, then cast)"""
+109:    """exact GDN write: st = a S + k ((v - k.(a S)) beta)^T  -> (st, write energy ||k delta^T||^2)"""
+153:        par = dict(rerr_par=torch.zeros(nh, dtype=torch.float64, device=dev), rerr_par_late=torch.zeros(nh, dtype=torch.float64, device=dev),
+161:            par.update(rerr_parQ9=torch.zeros(nh, dtype=torch.float64, device=dev), rerr_parQ9_late=torch.zeros(nh, dtype=torch.float64, device=dev),
+190:            st[L]['rerr'] += re_; st[L]['ferr'] += err.pow(2).sum((-2, -1)).double()
+191:            if i >= TRANS: st[L]['rerr_late'] += re_
+197:                rp_ = torch.einsum('nk,nkv->nv', q, Sf_own - SexE).pow(2).sum(-1).double(); par['rerr_par'] += rp_
+198:                if i >= TRANS: par['rerr_par_late'] += rp_
+207:                rq_ = torch.einsum('nk,nkv->nv', XQ['q'][i], SQ - SexE).pow(2).sum(-1).double(); par['rerr_parQ9'] += rq_
+208:                if i >= TRANS: par['rerr_parQ9_late'] += rq_
+216:        out['rerr_par'] = par['rerr_par'].cpu().numpy(); out['rerr_par_late'] = par['rerr_par_late'].cpu().numpy(); out['par_init_rel'] = np.array(par['init_rel'])
+220:            out['rerr_parQ9'] = par['rerr_parQ9'].cpu().numpy(); out['rerr_parQ9_late'] = par['rerr_parQ9_late'].cpu().numpy(); out['parQ_init_rel'] = np.array(par['initQ_rel'])
+22:  (G-97, 2026-12-19) The storage method (codec) itself may be changed so that less error builds up at the same bits: "같은 비트에서 오차가 덜 쌓이도록 저장 방식
+23-  자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨". Condition: hardware-friendly. Same measured bytes; every codec change reports its added operations and measured tok/s next to the unchanged codec.
+
+exec
+/bin/bash -lc "cd ../..; grep -nE 'ST |stop|queue|quad' code/hook187.py |head -25; grep -nE '"'^( *)return|''^ *[A-Za-z]+ ='"' code/replay187.py |grep -E '"'^(6[0-9]|9[0-8]):'"'; grep -E 'Q9.*(0.94|0.0089|1.7)' results.jsonl |cut -c1-500; grep -E 'G-80 ·|"'^.*154'"' ../../process/goal_sources.md |cut -c1-350; grep -n '"'^'"' reviews/v7/step.md |grep -E '"'^(16[5-9]|17[0-5]|27[0-5]):'"'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v7
+ succeeded in 0ms:
+1:"""E-0187 hook187: deferred-commit arms inside the br184q quad engine (eager; installed in place of ls126.step_ls).
+3:Deployed step (codeq/gdn126s._sts, E-0185 17:52 notes): decode stored O (2-bit: subtractive quad decode, phase TT - 1), S = O + 8 fp8 PW
+4:terms, read o = (A S + beta k v^T)^T q (queue key factors re-rounded to fp8 after A), then O' = A_t O + r0 v0^T (the oldest queue entry rolls
+5:into the matrix), encode O' (phase TT); queue shifts once (new entry fp8(beta k), fp8(v)); TT += 1 per row per step.
+7:Arm 'D' (PW queue KEPT; cfg p, t0): the matrix is re-quantised only at commits (window write i = n - t0, commit iff (i + 1) % p == 0).
+13:  The queue advances exactly once per logical write (the kernel's own shift, untouched). D is identically 0 at p = 1, so no reenc runs and
+16:  This is a simulation of the replay buffer: D stands for the p - 1 stored (k, g, beta, rolled-out queue entry) tuples replayed at read
+18:Arm 'Q' (PW queue RE-PURPOSED as the pending buffer; cfg p): the row runs in mode 0 (ls126 f32 slab, exact GDN arithmetic, no queue) from t0
+19:  (driver action stopq@all at t_b: f32 := deployed effective state, queue zeroed). After each kernel write:
+27:  quantisations (own fp8 queue arithmetic, own O_ref, commits quantised through the same codec into a spare row), compared per step with
+28:  the arm row: queue bytes, effective matrix, read output."""
+33:SST = int(os.environ.get('E187_SST', '1'))      # per-head stats every SST window steps
+46:    """the kernel's own fp32 -> e4m3 cast (Triton .to(float8e4nv)); torch's cast differs at rounding ties (smoke 12-22: 0.4 % of queue codes)"""
+110:                # review v2 (1): the queue bytes become the pending buffer, so the boundary state (stopq: deployed O + 8 PW terms) must itself be a
+136:                if (r in exl and (s.n[r] - c['t0']) % SST == 0 and s.n[r] >= c.get('s0', c['t0'])) or c.get('ref'):
+137:                    Seff = Seff_mat + s._queue_terms(d, r)
+152:                if (s.n[r] - c['t0']) % SST == 0 and s.n[r] >= c.get('s0', c['t0']):
+158:    def _queue_terms(s, d, r):
+174:            if (s.n[r] - c['t0']) % SST == 0:
+175:                err = newdec + s._queue_terms(d, r) - d['f32'][c['ex']]
+215:            out['queue_bytes_differ'] = int((R['qp'] != d['qp'][r]).sum() + (R['qv'] != d['qv'][r]).sum()) + int((R['qps'] != d['qps'][r]).sum() + (R['qvs'] != d['qvs'][r]).sum())
+248:    """ls126.step_ls -> br184q quad step with CHK = 1 on the S-plan launch (scratch X = O' per head) + hook187; eager only."""
+61:    t = t.long()[:, None, None]
+62:    P = (((t * t) & M32) * PHI32 & M32) + ((t * psi) & M32)
+63:    return ((P & M32) >> 8).float() * (2.0 ** -24) - 0.5
+95:        return dec.to(dt), sp2
+{"t": "2026-12-22 02:43", "run": "r9", "result": "fd_03 done rc 0. STAGE 1 frozen scorer (results/stage1.json, heads187.json): PASS Q9 and D4, FAIL D4F and Q1 (as predicted). Forced-window KL(EX||arm) nats/step: T (n=40) HX 0.0213 -> Q9 0.0089 (gain +0.0124 [0.0103, 0.0146]), D4 0.0092, Q1 0.0487, D4F 0.0753; S (n=15) HX 0.0189 -> Q9 0.0100 (gain +0.0089 [0.0074, 0.0106]), D4 0.0091, D4F 0.0803. Z1 validity within +-0.002 (T -0.0009, S +0.0001). Q9 is EXACTLY equal bytes (6,997,856 B, PW queue r
+{"t": "2026-12-22 05:20", "run": "r31", "result": "val replay done rc 0; frozen validation gate (val187, results/val187.json) FAILS in both strata, only on criterion A3 at 2-bit heads: Q9/HX median ratio table 1.81 vs measured 0.94 (T), 2.37 vs 1.20 (S); all other widths within 1.25x (3b 0.69/0.66, 4b 0.44/0.46, 6b 0.20/0.25, 8b 0.12/0.13 T). Per-head A1/A2 pass for HX (0.051, 0.924 T) and Q9 (0.041, 0.977 T); replay arithmetic exact on own inputs (parity R0 A1 0.002; parity Q9 7e-5; determinism
+{"t": "2026-12-22 16:55", "run": "r32", "result": "Stage 2 primary (634 fresh pairs, Q9 vs HX1017+quad, equal 6,997,760 B): INCONCLUSIVE by prereg, leaning loss. Pooled -1.7 pp [-4.1, +0.6]; MATH (n=88) -5.7 [-13.6, +1.1]; Zebra (n=546) -1.1 [-3.5, +1.3]; no task guard fail. Decomposition (post hoc, not prereg): EVERY Q9 loss is a Q9 cap hit (MATH 8/8, Zebra 25/25); cap-discordant pairs Q9-only vs HX-only: Zebra 29 vs 14, MATH 8 vs 2, pooled 37 vs 16 (sign test p~0.005). On pairs where both arms
+{"t": "2026-12-22 20:16", "run": "r44", "result": "Exact-state arm verdict (step4_exact.md, 634 fresh items, frozen rule): Q9_ADDS_CAPS. Pooled acc EE 92.4 / HX 83.8 / Q9 82.0; caps 7.4 / 14.5 / 17.8 %; finished-wrong 0.2 / 1.7 / 0.2 %. Q9-EE cap +10.4 [8.0,12.9], acc -10.4 [-12.9,-8.0]; HX-EE cap +7.1 [4.9,9.3], acc -8.7 [-11.2,-6.3]; Q9-HX cap +3.3 [1.1,5.5]. MATH acc 83.0/70.5/64.8, Zebra 94.0/85.9/84.8. Of the 37 Q9-only caps the exact state solves 35. Descriptive: on the 501 items all three
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/
+165:
+166:Reuse the frozen 6b prefixes, seeds, sampler and 8,192-token horizon. Begin every diagnostic arm at the deployed HX boundary. Maintain two shadow states per head receiving identical current keys, values and gates from that arm.
+167:
+168:\[
+169:F_t=T_t(F_{t-1}),\qquad H_t=Q_{\rm HX}(T_t(H_{t-1})),
+170:\qquad F_0=H_0.
+171:\]
+172:
+173:Use the complete deployed HX representation, including its queue. Define \(E_t=H_t-F_t\), the write innovation \(e_t=H_t-T_t(H_{t-1})\), and the readable error \(d_t=E_tq_t\), using the implementation’s actual read timing. Inject the following errors into the exact read before normalization. Keep both shadow updates unchanged.
+174:
+175:| Intervention | Prediction and falsifier |
+270:- Store integer codes C, plus one fp32 scalar per head, c_t = ∏α. Decay only multiplies c_t, so the codes are never re-rounded because of it.
+271:- Each step, compute u_t = β(v − Ŝk)kᵀ / (c_t·Δ) in fp32 from the dequantized state Ŝ.
+272:- Update C ← C + SR(u_t), where SR is stochastic rounding using the existing hash.
+273:- An element with u ≈ 0 then gets error ≈ 0: its error variance is Δ²·p(1−p) with p = |u|. Under HX it gets Δ²/12.
+274:- Re-encode a head in full only when c_t has halved or a code saturates. For α ≈ 0.99 that is about once per 70 steps.
+275:
+
+exec
+/bin/bash -lc "cd ../..; grep -n 'ST ' step6b*.md |head -4; grep -n '09:17' ../E-0184/log.md |cut -c1-420; grep -n '"'^'"' code/replay187.py |grep -E '"'^(8[7-9]|9[0-4]):'"'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v7
+ succeeded in 0ms:
+18:- HX - EX > 0: state error matters at fixed text. Split: STORED share = (ST - EX) / (HX - EX); >= 0.67 with CI above 0.5 -> STORED; <= 0.33 with CI below 0.5 -> ONGOING; else both.
+32:- Arms, same forced tokens: EX (KV, GDN, later writes all exact), SW (HX's KV, exact GDN state put in at the boundary, exact after), ST (HX's KV and GDN state, exact after), HX (deployed).
+33:- HX - EX = (HX - ST: later writes) + (ST - SW: accumulated GDN state) + (SW - EX: what the earlier error left in the attention cache). Exact sum.
+28:- 2026-12-21 09:17 Emulator smoke 1 (br184c; h00 Q, h40 F; p1; W64; free +256): runs. Forced mean KL: Q R0 0.010, R5 0.008, EN 0.031, ED 0.389, EL 0.008; F H5 0.021, EN 0.038, ED 0.410, EL 0.006. (1) EN (per-step nearest re-encode, no PW queue) has 3.0x (Q) / 1.8x (F) the deployed KL: the deployed PureWrite also re-encodes O every step (state98f S2: Om = A(O) + oldest queue item, enc each step) but reads out O + t
+87:        dt = x.dtype; x = x.float()                  # the engine codec runs on fp32 input; --fp64 only changes the arithmetic BEFORE the fit
+88:        dec, z, rf, c, integer = s.fit(x[None], bits, w, GROUP, None)
+89:        dec = dec[0].clone(); sp = (rf * c)[0]; two = bits == 2
+90:        if bool(two.any()):
+91:            i2 = two.nonzero()[:, 0]; d = quad(t[i2], psi[i2])
+92:            _, dec2 = s.D.enc_mode(1, x[i2], sp[i2], d); dec[i2] = dec2
+93:        sp2 = (sp * sp).mean((-2, -1)) * torch.where(two, 4.0, 1.0)
+94:        if s.trace is not None: s.trace.append((x.cpu(), dec.float().cpu()))
+
+web search: 
+web search: https://arxiv.org/abs/2609.38166
+web search: 
+web search: https://arxiv.org/abs/2609.38166
+codex
+**Keep the mechanism question in 6d, but change the intervention before spending the generation budget.** Measure the two error components along the same HX trajectory, then selectively remove their accumulated contributions from the readout. This would establish which error actually prolongs reasoning and give a stronger basis for choosing a storage rule.
+
+### What the records establish
+
+Step 6b is compelling evidence for investigating arriving error. On identical prefixes, subsequent HX writes added 1,422 tokens [1,091, 1,743]. The already-stored GDN error shortened generation by 485 tokens [205, 760], and the KV contribution was negligible (`results.jsonl`, r51).
+
+The existing evidence cannot distinguish churn from increment loss. Q9 improved forced KL from 0.0213 to 0.0089, yet increased caps by 3.3 percentage points [1.1, 5.5] against HX (`results.jsonl`, r9, r44). Its measured two-bit read-error ratio was 0.94 on T and 1.20 on S (r31). Deferral changes both the frequency of re-rounding and the size of the increment being rounded. The age analysis is also inconclusive (`log.md:197`).
+
+The literature supports investigating this mechanism. [LeapQuant](https://arxiv.org/abs/2609.38166) is the relevant deferred-write comparator. [LoReS](https://arxiv.org/abs/2611.01864) already combines decay-sensitive allocation and stochastic rounding. The [bf16 reasoning-length study](https://arxiv.org/abs/2611.12127) establishes the importance of rounding for verbosity. The distinctive contribution available here is identifying which component of arriving error causes the behavioral failure.
+
+### Why the proposed split needs a change
+
+The identity in `step.md:6–7` is correct. The problem arises when CON and INC become independent recurrent codecs.
+
+Consider a scalar on a unit-spaced nearest-rounding grid, with \(aO=0.49\) and \(\delta=0.02\). Then
+
+\[
+e_{\rm con}=-0.49,\qquad e_{\rm inc}=+0.98,\qquad e=+0.49.
+\]
+
+The increment component is twice the entire error. A tiny increment crossed a rounding threshold. It was amplified, not swallowed. The two components cancel substantially.
+
+The deployed implementation adds another interaction. `code/replay187.py:87–93` fits the grid from the input before applying the two-bit dither. Using the same phase in both calls still permits different fitted grids. INC therefore includes changes to the representation of existing content caused by the increment.
+
+Once the proposed arms feed their own altered states back into the next write, they also change subsequent fits, threshold crossings and error cancellation. Their generation contrast can identify which artificial recurrence performs better. It cannot reliably establish the proposed physical explanation for HX.
+
+### Cheapest decisive sequence
+
+1. **Extend M0 on the existing recorded inputs.** Maintain the true HX state and accumulate both contributions using the same HX gates and writes:
+   \[
+   C_t=A_tC_{t-1}+e_{\rm con,t},\qquad
+   I_t=A_tI_{t-1}+e_{\rm inc,t}.
+   \]
+   Start both at zero at the boundary. Separately accumulate queue rounding error. Verify that their sum reconstructs the HX-minus-exact effective state on identical inputs, respecting the pre-encode read timing in `code/hook187.py:3–5`.
+
+2. **Measure cancellation and grid sensitivity.** Report the two projected squared norms, their signed cross term, and the reconstruction residual. Repeat the attribution with the actual full-write grid frozen for both calls. If dominance reverses, grid refitting is itself the mechanism to investigate. If cancellation is large, abandon the simple component-size interpretation.
+
+3. **Use generation for causal removal.** Keep HX updating normally inside each arm. Subtract either accumulated contribution from its read before normalization, using that arm's own inputs. Retain the HXs parity test and include a queue-preserving control with both matrix contributions removed. ST makes subsequent operations exact, whereas the proposed arms retain FP8 queue errors (`step6b*.md:32–33`, `code/hook187.py:3–7`). That control establishes how much of the 1,422-token effect the matrix can explain.
+
+4. **Decide from rescue.** If removing churn rescues substantially more length, advance LAZY. If removing increment error wins, investigate increment preservation, including signed bias versus variance. If neither alone rescues length but removing both does, investigate interaction. If even removing both fails, prioritize queue error before changing the matrix codec. Retain the direction-refresh intervention from i4 design as the next discriminator if error magnitude and behavioral rescue disagree.
+
+The 6c result should inform the intervention window when all four batches are scored. It cannot substitute for this component test.
+
+### What to retain from the ideas round
+
+- **Outside:** Keep lazy decay as a conditional engineering candidate. Measure actual saturation-triggered refits immediately. A head-wide refit on any saturated element could eliminate its intended advantage.
+- **Decision:** Keep the held-grid alternative as a diagnostic control. The innovation hypothesis remains plausible, but minimum one-step variance does not establish minimum reasoning length.
+- **Design:** Adopt its shadow-state intervention now. Defer the additional direction and amplitude arms until the component experiment identifies a reason to run them.
+
+I would also remove the rule that automatically retires LAZY whenever aggregate read error fails to improve (`step.md:13`). Q9 already demonstrates the weakness of this surrogate for the behavioral endpoint. Aggregate read error is useful for diagnosing the construction, but insufficient to veto a mechanism supported by generation.
+
+Any eventual engine candidate still owes measured equal bytes, added operations and throughput under `CHARTER.md:22–23` and G-97. The proposed scalar accounting is appropriate.
+
+```
+next: change the step: preserve HX recurrence, attribute accumulated matrix and queue errors on common inputs, then selectively remove their readable contributions in generation.
+why: results.jsonl r51 establishes a +1,422-token arriving-write effect. r9, r31 and r44 show that lower forced error does not establish behavioral improvement. code/replay187.py:87–93 and code/hook187.py:3–5 expose grid and queue interactions.
+test: extend the planned ~0.3 GPU-h M0 with reconstruction, cross terms and frozen-grid attribution. If stable, run paired removal arms and a queue-preserving control, profiling first against the proposed ~3 GPU-h estimate. Churn rescue advances LAZY, increment rescue redirects to write preservation, joint-only rescue identifies interaction, and absent matrix rescue redirects to queue error.
+blocker: step.md:9–21 feeds each isolated component into a different recurrence and compares against an exact-after-boundary ST control. The resulting contrast cannot uniquely attribute HX lengthening to churn versus lost increments.
+```
+tokens used
+14,769
+**Keep the mechanism question in 6d, but change the intervention before spending the generation budget.** Measure the two error components along the same HX trajectory, then selectively remove their accumulated contributions from the readout. This would establish which error actually prolongs reasoning and give a stronger basis for choosing a storage rule.
+
+### What the records establish
+
+Step 6b is compelling evidence for investigating arriving error. On identical prefixes, subsequent HX writes added 1,422 tokens [1,091, 1,743]. The already-stored GDN error shortened generation by 485 tokens [205, 760], and the KV contribution was negligible (`results.jsonl`, r51).
+
+The existing evidence cannot distinguish churn from increment loss. Q9 improved forced KL from 0.0213 to 0.0089, yet increased caps by 3.3 percentage points [1.1, 5.5] against HX (`results.jsonl`, r9, r44). Its measured two-bit read-error ratio was 0.94 on T and 1.20 on S (r31). Deferral changes both the frequency of re-rounding and the size of the increment being rounded. The age analysis is also inconclusive (`log.md:197`).
+
+The literature supports investigating this mechanism. [LeapQuant](https://arxiv.org/abs/2609.38166) is the relevant deferred-write comparator. [LoReS](https://arxiv.org/abs/2611.01864) already combines decay-sensitive allocation and stochastic rounding. The [bf16 reasoning-length study](https://arxiv.org/abs/2611.12127) establishes the importance of rounding for verbosity. The distinctive contribution available here is identifying which component of arriving error causes the behavioral failure.
+
+### Why the proposed split needs a change
+
+The identity in `step.md:6–7` is correct. The problem arises when CON and INC become independent recurrent codecs.
+
+Consider a scalar on a unit-spaced nearest-rounding grid, with \(aO=0.49\) and \(\delta=0.02\). Then
+
+\[
+e_{\rm con}=-0.49,\qquad e_{\rm inc}=+0.98,\qquad e=+0.49.
+\]
+
+The increment component is twice the entire error. A tiny increment crossed a rounding threshold. It was amplified, not swallowed. The two components cancel substantially.
+
+The deployed implementation adds another interaction. `code/replay187.py:87–93` fits the grid from the input before applying the two-bit dither. Using the same phase in both calls still permits different fitted grids. INC therefore includes changes to the representation of existing content caused by the increment.
+
+Once the proposed arms feed their own altered states back into the next write, they also change subsequent fits, threshold crossings and error cancellation. Their generation contrast can identify which artificial recurrence performs better. It cannot reliably establish the proposed physical explanation for HX.
+
+### Cheapest decisive sequence
+
+1. **Extend M0 on the existing recorded inputs.** Maintain the true HX state and accumulate both contributions using the same HX gates and writes:
+   \[
+   C_t=A_tC_{t-1}+e_{\rm con,t},\qquad
+   I_t=A_tI_{t-1}+e_{\rm inc,t}.
+   \]
+   Start both at zero at the boundary. Separately accumulate queue rounding error. Verify that their sum reconstructs the HX-minus-exact effective state on identical inputs, respecting the pre-encode read timing in `code/hook187.py:3–5`.
+
+2. **Measure cancellation and grid sensitivity.** Report the two projected squared norms, their signed cross term, and the reconstruction residual. Repeat the attribution with the actual full-write grid frozen for both calls. If dominance reverses, grid refitting is itself the mechanism to investigate. If cancellation is large, abandon the simple component-size interpretation.
+
+3. **Use generation for causal removal.** Keep HX updating normally inside each arm. Subtract either accumulated contribution from its read before normalization, using that arm's own inputs. Retain the HXs parity test and include a queue-preserving control with both matrix contributions removed. ST makes subsequent operations exact, whereas the proposed arms retain FP8 queue errors (`step6b*.md:32–33`, `code/hook187.py:3–7`). That control establishes how much of the 1,422-token effect the matrix can explain.
+
+4. **Decide from rescue.** If removing churn rescues substantially more length, advance LAZY. If removing increment error wins, investigate increment preservation, including signed bias versus variance. If neither alone rescues length but removing both does, investigate interaction. If even removing both fails, prioritize queue error before changing the matrix codec. Retain the direction-refresh intervention from i4 design as the next discriminator if error magnitude and behavioral rescue disagree.
+
+The 6c result should inform the intervention window when all four batches are scored. It cannot substitute for this component test.
+
+### What to retain from the ideas round
+
+- **Outside:** Keep lazy decay as a conditional engineering candidate. Measure actual saturation-triggered refits immediately. A head-wide refit on any saturated element could eliminate its intended advantage.
+- **Decision:** Keep the held-grid alternative as a diagnostic control. The innovation hypothesis remains plausible, but minimum one-step variance does not establish minimum reasoning length.
+- **Design:** Adopt its shadow-state intervention now. Defer the additional direction and amplitude arms until the component experiment identifies a reason to run them.
+
+I would also remove the rule that automatically retires LAZY whenever aggregate read error fails to improve (`step.md:13`). Q9 already demonstrates the weakness of this surrogate for the behavioral endpoint. Aggregate read error is useful for diagnosing the construction, but insufficient to veto a mechanism supported by generation.
+
+Any eventual engine candidate still owes measured equal bytes, added operations and throughput under `CHARTER.md:22–23` and G-97. The proposed scalar accounting is appropriate.
+
+```
+next: change the step: preserve HX recurrence, attribute accumulated matrix and queue errors on common inputs, then selectively remove their readable contributions in generation.
+why: results.jsonl r51 establishes a +1,422-token arriving-write effect. r9, r31 and r44 show that lower forced error does not establish behavioral improvement. code/replay187.py:87–93 and code/hook187.py:3–5 expose grid and queue interactions.
+test: extend the planned ~0.3 GPU-h M0 with reconstruction, cross terms and frozen-grid attribution. If stable, run paired removal arms and a queue-preserving control, profiling first against the proposed ~3 GPU-h estimate. Churn rescue advances LAZY, increment rescue redirects to write preservation, joint-only rescue identifies interaction, and absent matrix rescue redirects to queue error.
+blocker: step.md:9–21 feeds each isolated component into a different recurrence and compares against an exact-after-boundary ST control. The resulting contrast cannot uniquely attribute HX lengthening to churn versus lost increments.
+```

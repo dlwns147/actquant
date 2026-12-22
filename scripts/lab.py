@@ -227,8 +227,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     wait = "".join(f'exec {9 + i}>{shlex.quote(str(GPU_LOCKS / x.replace(":", "_")))}.lock; flock {9 + i}; ' for i, x in enumerate(held))
     wait = (f'echo "QUEUED {",".join(held)} $(date +%s)"; ' + wait) if held else ""
     body = f"if {me} snap {e} {rid}; then\n{line}\nrc=$?; else rc=97; fi" if held else f"{line}; rc=$?"
-    sh = (f'{wait}echo "START $(date +%s)"; {body}; echo "EXIT $rc $(date +%s)"; {me} where {e} {rid} > /dev/null 2>&1; '
-          f'{rec} > /dev/null 2>&1; {me} partner {e} > /dev/null 2>&1; exit $rc')   # where it went (a Slurm job id), then its end row at once: never ended before its job id is on record
+    sh = (f'{wait}echo "START $(date +%s)"; {body}; {me} where {e} {rid} $rc 2> /dev/null || echo "EXIT $rc $(date +%s)"; '
+          f'{rec} > /dev/null 2>&1; {me} partner {e} > /dev/null 2>&1; exit $rc')   # where: a submitted Slurm job goes on record and is waited for; only then the EXIT stamp and the end row
     row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, **({"on": held} if held else {}), "log": str(logf), "cmd": line,
            "code_rev": rev, "git": head, "status": "running", "note": note,
@@ -241,8 +241,43 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     news(drop="IDLE")                                  # something runs again
     log(e, f"run {rid} started ({gpus} GPU x {hours:g} h, code {rev or 'taken when it starts'}){': ' + note if note else ''}")
     tell_partner(e)
-    print(f"{rid} started: pid {p.pid}; log {logf} (a Slurm job id goes on record when its submit ends)"
+    print(f"{rid} started: pid {p.pid}; log {logf} (an sbatch command: it ends when its Slurm job ends)"
           + (f"; it starts when {', '.join(held)} {'are' if len(held) > 1 else 'is'} free of other `--on` runs (QUEUED / START in the log)" if held else ""))
+    return 0
+
+
+def where(e: str, rid: str, rc: int) -> int:
+    """After a run's command: the Slurm jobs it submitted go on record, then are waited for (one look a minute; Slurm keeps an ended
+    job's state 5 minutes), and their real START / EXIT are printed into the log. 1 when it submitted none: the wrapper stamps its own
+    EXIT. sbatch returns at once, and that return was told as the run's end while the job was pending (subset 12-22)."""
+    import watch
+    d = exp(e)
+    lf = d / "runs" / rid.rsplit("-", 1)[1] / "log.txt"
+    js = list(dict.fromkeys(re.findall(r"Submitted batch job (\d+)", lf.read_text(errors="replace")))) if lf.is_file() else []
+    add(d / "jobs.jsonl", {"run_id": rid, "event": "where", "where": "slurm" if js else "local", **({"job_id": js[-1]} if js else {})})
+    if not js:
+        return 1
+    ends, miss = {}, dict.fromkeys(js, 0)
+    while len(ends) < len(js):
+        for j in [x for x in js if x not in ends]:
+            s = watch.scontrol(j)
+            if s and s[0] in watch.SLURM_END:
+                ends[j] = s
+            elif s:
+                miss[j] = 0
+            elif watch.squeue([j]) == {}:                    # Slurm answers and does not know it any more
+                miss[j] += 1
+                if miss[j] > 2:
+                    ends[j] = None
+        if len(ends) < len(js):
+            time.sleep(float(os.environ.get("KIT_SLURM_POLL", 60)))
+    got = [x for x in ends.values() if x]
+    if len(got) < len(js):
+        print(f"Slurm job {', '.join(j for j in js if not ends[j])} left the queue and its exit code was not seen", flush=True)
+        return 0                                              # no EXIT stamp: the end row says unknown, never done
+    end = int(max(x[3] or time.time() for x in got))
+    bad = [x for x in got if x[0] != "COMPLETED" or x[1]]
+    print(f"Slurm {' '.join(f'{j}={ends[j][0]}' for j in js)}\nSTART {end - max(x[2] for x in got)}\nEXIT {(bad[0][1] or 1) if bad else rc} {end}", flush=True)
     return 0
 
 
@@ -802,12 +837,8 @@ def main(a: list) -> int:
     if c == "ended" and len(r) == 3:                    # a call's wrapper (wrap)
         ended(*r)
         return 0
-    if c == "where" and len(r) == 2:                    # a run's wrapper, after its command: the Slurm job it submitted, if any
-        d = exp(r[0])
-        lf = d / "runs" / r[1].rsplit("-r", 1)[-1].join(["r", ""]) / "log.txt"
-        j = re.findall(r"Submitted batch job (\d+)", lf.read_text(errors="replace")) if lf.is_file() else []
-        add(d / "jobs.jsonl", {"run_id": r[1], "event": "where", "where": "slurm" if j else "local", **({"job_id": j[-1]} if j else {})})
-        return 0
+    if c == "where" and len(r) == 3:                    # a run's wrapper, after its command (rc r[2])
+        return where(r[0], r[1], int(r[2]))
     if c == "choose" and r:
         bl = {}
         while "--blocker" in r:

@@ -112,3 +112,4 @@
   rewrite the Question line of log.md, a notebook line says why. Then write experiments/E-NNNN/plan.md: question, design, comparison, what each result changes,
   budget, what you take from the ideas, what you set aside and why. The first `lab.py run` with a GPU hands it to the partner and asks you to
   run again after its answer (about 2 minutes; go on with independent work). Run the ideas again when a result kills the current design
+  its own GPUs; a run whose command is `sbatch ...` ends when its Slurm job ends, no `--wait` needed); someone else's job on the GPU is not seen.

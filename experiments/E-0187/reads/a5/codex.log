@@ -1,0 +1,699 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a29de6-db0e-7a12-b78a-47ae390ffe6b
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for any large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls -lh' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 0ms:
+  27 2342 PROMPT.md
+total 12K
+-rw-r--r-- 1 leesangjun usercl 2.3K Dec 22 22:18 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl 1.7K Dec 22 22:18 ask.md
+-rw-r--r-- 1 leesangjun usercl  981 Dec 22 22:18 codex.log
+-rw-r--r-- 1 leesangjun usercl    0 Dec 22 22:18 read.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md ask.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You read the raw outputs of finished runs at the same time as the researcher, before a conclusion is written. The two readings are
+compared, so yours must be your own.
+
+ask.md (this folder) gives the question, what each outcome would mean, and the runs. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is
+/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187: plan and prereg files, code/, runs/rK/ (cmd.txt, code.tgz, log.txt), the result files the commands write. Read only; you may
+compute on saved files with short read-only scripts, never start a run. Do not open what states the researcher's reading of these
+runs: results.jsonl, checks/, reviews/, and the log.md entries after the runs started (earlier ones are fine).
+
+1. Find the raw records of these runs and the strongest comparator on record; say what is missing or not comparable (units, settings,
+   population, a bug in the code that produced the number).
+2. Answer the question from per-item records, not from the summary: pair the items, split by what matters here (task, setting, kind of
+   failure, length), and open the outputs where the arms differ. Say where the difference comes from.
+3. State the explanation the records support and the strongest rival still standing. If the saved records can separate them, do that
+   now instead of proposing a run. Mark a split you looked for only after seeing the data as exploratory.
+
+Answer in at most 500 words, then this block:
+```
+answer: <the strongest statement the records support, with its numbers and what they compare to>
+from: <the paired breakdown that carries it, file and arithmetic>
+rival: <the explanation not excluded | none>
+next: <the cheapest action that changes the decision, from saved records if possible, and what each outcome changes>
+```
+# Question
+step6c.md (frozen): raw rows /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_c00..c15.jsonl, 128 HX prefixes (63 Zebra items) still open 4,096 tokens after the solved grid, arms EX / SW / ST / HX switched there, 2 seeds, 4,096 more tokens. Is the failure still reversible late (LATE RESCUE), stored by then, or carried by the text? Recompute; look at what the texts do after the switch, and name the strongest rival.
+
+# Runs
+- E-0187-r55 (done, launched 2026-12-22T21:51:14): step 6c: late stop / swap on HX texts still open 4,096 tokens after the solved grid, batches c00 c04 c08 c12 
+  log: experiments/E-0187/runs/r55/log.txt
+  cmd: env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6c_0 'bash code/run187s6.sh c00 c04 c08 c12 '
+- E-0187-r56 (done, launched 2026-12-22T21:51:14): step 6c: late stop / swap on HX texts still open 4,096 tokens after the solved grid, batches c01 c05 c09 c13 
+  log: experiments/E-0187/runs/r56/log.txt
+  cmd: env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6c_1 'bash code/run187s6.sh c01 c05 c09 c13 '
+- E-0187-r57 (done, launched 2026-12-22T21:51:14): step 6c: late stop / swap on HX texts still open 4,096 tokens after the solved grid, batches c02 c06 c10 c14 
+  log: experiments/E-0187/runs/r57/log.txt
+  cmd: env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6c_2 'bash code/run187s6.sh c02 c06 c10 c14 '
+- E-0187-r58 (done, launched 2026-12-22T21:51:15): step 6c: late stop / swap on HX texts still open 4,096 tokens after the solved grid, batches c03 c07 c11 c15 
+  log: experiments/E-0187/runs/r58/log.txt
+  cmd: env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6c_3 'bash code/run187s6.sh c03 c07 c11 c15 '
+
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; ls -lh *6* code/*s6*; ls -lh $d | tail -20; wc -lc step6c.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 0ms:
+-rw-r--r-- 1 leesangjun usercl  65K Dec 22 04:16 code/costs69.npz
+-rw-r--r-- 1 leesangjun usercl 1.8K Dec 22 21:17 code/mkspecs187s6.py
+-rw-r--r-- 1 leesangjun usercl 1.4K Dec 22 21:51 code/mkspecs187s6c.py
+-rw-r--r-- 1 leesangjun usercl  482 Dec 22 21:17 code/run187s6.sh
+-rw-r--r-- 1 leesangjun usercl 1.8K Dec 22 21:17 code/score187s6.py
+-rw-r--r-- 1 leesangjun usercl 1.5K Dec 22 21:51 code/score187s6c.py
+-rw-r--r-- 1 leesangjun usercl 2.2K Dec 22 21:14 step6a_text.md
+-rw-r--r-- 1 leesangjun usercl 4.9K Dec 22 21:17 step6b.md
+-rw-r--r-- 1 leesangjun usercl 1.1K Dec 22 21:51 step6c.md
+-rw-r--r-- 1 leesangjun usercl 5.7K Dec 22 22:18 step6d.md
+-rw-r--r-- 1 leesangjun usercl 9.5M Dec 22 22:03 s6_c07.jsonl
+-rw-r--r-- 1 leesangjun usercl  419 Dec 22 22:03 s6_c07.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 8.2M Dec 22 22:11 s6_c08.jsonl
+-rw-r--r-- 1 leesangjun usercl  418 Dec 22 22:11 s6_c08.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl  11M Dec 22 22:07 s6_c09.jsonl
+-rw-r--r-- 1 leesangjun usercl  418 Dec 22 22:07 s6_c09.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 8.5M Dec 22 22:08 s6_c10.jsonl
+-rw-r--r-- 1 leesangjun usercl  419 Dec 22 22:08 s6_c10.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl  10M Dec 22 22:09 s6_c11.jsonl
+-rw-r--r-- 1 leesangjun usercl  418 Dec 22 22:09 s6_c11.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl  11M Dec 22 22:17 s6_c12.jsonl
+-rw-r--r-- 1 leesangjun usercl  418 Dec 22 22:17 s6_c12.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl  11M Dec 22 22:14 s6_c13.jsonl
+-rw-r--r-- 1 leesangjun usercl  417 Dec 22 22:14 s6_c13.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl  13M Dec 22 22:15 s6_c14.jsonl
+-rw-r--r-- 1 leesangjun usercl  417 Dec 22 22:15 s6_c14.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl  12M Dec 22 22:16 s6_c15.jsonl
+-rw-r--r-- 1 leesangjun usercl  418 Dec 22 22:16 s6_c15.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl  86K Dec 22 21:21 s6_smoke.jsonl
+-rw-r--r-- 1 leesangjun usercl  410 Dec 22 21:21 s6_smoke.jsonl.info.json
+   9 1118 step6c.md
+
+exec
+/bin/bash -lc "cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; cat step6{b,c}.md code/{mkspecs187s6c.py,score187s6c.py,run187s6.sh}; grep -m1 'HX' "'$d/s6_c00.jsonl | cut -c1-500; ls $d/*.jsonl | head' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 0ms:
+# E-0187 step 6b: why does the model go on after it has the right grid? (plan for review, 2026-12-22)
+Known (step6a_text.md, exploratory): about 2/3 of HX's extra Zebra length comes after the running grid is already right; false statements are not more frequent; the
+extra text repeats cells already right. Closing (</think>) at the model's own close point is not suppressed in HX (step 4), so this is about the thousands of tokens before it.
+## Hypotheses
+- H-STORED: at the solved point the state already holds an error made earlier (what is settled / checked is not in the text as such). Exact updates from there on do not help.
+- H-ONGOING: errors of the writes after the solved point keep restarting the search. The state at the solved point is good enough.
+- H-TEXT (rival): the text written so far (messier under HX) causes it. Then even an exact state on the same HX text goes on for as long.
+- H-SAMPLE (rival): selection: texts chosen because they were long regress when resampled. Handled by resampling HX itself, on both HX and exact texts.
+## Design (identical prefix; only the state differs)
+Prefix = text up to the solved point (first point with >= 80 % of cells right and none wrong; code/textfail187.py). 30 Zebra items x 2 prefixes (HX's text and the exact
+arm's text of the same item), chosen at random among items solved in both arms with a solved point in [500, 8,000]; termination is not a criterion.
+Arms from the solved point, free generation, 4 sampling seeds shared across arms, horizon 4,096 new tokens:
+- EX: exact state all along the prefix and after. HX: the deployed state all along and after. ST: the deployed state up to the solved point, exact updates after (existing action stopq).
+240 rows per arm.
+## Outcomes (freeze after review; bootstrap over items, 10,000)
+R = tokens to </think>, truncated at 4,096 (mean), and the share closed. Per prefix source.
+- HX - EX <= 0 or CI across 0 on both prefixes: H-TEXT (state error after the prefix is given does not matter) -> the target is what makes the text messy before.
+- HX - EX > 0: state error matters at fixed text. Split: STORED share = (ST - EX) / (HX - EX); >= 0.67 with CI above 0.5 -> STORED; <= 0.33 with CI below 0.5 -> ONGOING; else both.
+- EX on HX text minus EX on exact text = the text's own effect.
+## What each result changes
+STORED: the error to price is the accumulated error in what is read (E-0186 addendum C: successive write errors add up, 1.7x), at reads after a conclusion; next, find which
+stored component, by the future-read decomposition at this point. ONGOING: per-write error matters; the write rule is the target. TEXT: go back to the first 2,000 tokens.
+## Limits
+Zebra only; solved point by regex; one plan (HX1017 + quad), one model. An allocation or codec follows only after this.
+## Cost
+720 rows x (prefix ~2,000 forced + up to 4,096) on L40S, ~2 GPU-h. Used ~32 of 36; raise to 40. Smoke 1 item first.
+## AMENDED DESIGN after review v6 (frozen before any output; replaces the design and outcomes above where they differ)
+Audit (code/boundary187.py, existing texts): boundary now = the token that ENDS the qualifying line, checked by reparsing the cut text (490 / 490 pass). It is a "consistent grid with >= 80 % of
+cells", not always a finished puzzle. HX - exact after it, to </think> (477 pairs): +319 [187, 452] within 4,096 tokens, +871 [655, 1,091] within 8,192, +1,006 without limit; within 2,048 only
++46 [-8, 100]. So the horizon is 8,192, and the damage appears late, not right at the boundary.
+- 80 items (rng 0 among those solved in both arms, boundary in [500, 8,000] in both; ending is not a criterion), HX's own text up to the boundary, 3 sampling seeds shared by the arms.
+- Arms, same forced tokens: EX (KV, GDN, later writes all exact), SW (HX's KV, exact GDN state put in at the boundary, exact after), ST (HX's KV and GDN state, exact after), HX (deployed).
+- HX - EX = (HX - ST: later writes) + (ST - SW: accumulated GDN state) + (SW - EX: what the earlier error left in the attention cache). Exact sum.
+Outcome R = tokens from the boundary to </think>, truncated at 8,192, mean over seeds, bootstrap over items 10,000 (rng 0). Also share closed.
+- TOTAL = HX - EX. CI lo > 0: state error matters at fixed text. CI inside +-290 (a third of 871): NO MATERIAL EFFECT -> the text already written carries it. Else INCONCLUSIVE.
+- Given TOTAL > 0, a component is NAMED if its CI lo > 0; all three are always reported. None named -> unresolved split. Shares are descriptive.
+- Text effect (descriptive): EX on HX's text minus the exact arm's own continuation from its own boundary (existing rows; prefix length differs).
+WRITES named -> the write rule is the target. GDN named -> price the accumulated read error. KV named -> the damage has moved into the attention cache, so a state-only cost misses it.
+GPU: RTXPro6000 (L40S slots are taken by E-0189); all arms of an item are in one batch. ~14 batches, ~2.5 GPU-h. Budget 40.
+# E-0187 step 6c: is the failure still reversible late? (review 1222-2145 D1; frozen 2026-12-22 before any output)
+Prefixes: every step-6b HX continuation (80 items x 3 seeds) with no </think> in its first 4,096 tokens, cut there (their own text, generated under HX). Arms EX / SW / ST / HX as in 6b, switched at the
+new cut; 2 fresh sampling seeds shared by the arms; horizon 4,096 more tokens. The HX arm is resampled, so "chosen because it was long" is in all arms alike.
+R = tokens from the cut to </think>, truncated at 4,096; mean over a prefix's seeds, then over an item's prefixes; bootstrap over items 10,000 (rng 0). Also: share closed.
+- LATE RESCUE: HX - ST CI lo > 0 and mean >= 300. The failure is sustained by error that keeps arriving, and stopping it ends the text even late.
+- STORED LATE: not LATE RESCUE and ST - SW CI lo > 0. The damage has moved into the state by then.
+- TEXT: HX - EX CI inside +-300: even an exact state does not help; the earlier trajectory carries it.
+- else UNRESOLVED. All three differences reported.
+Limits: Zebra, one model, one plan, diagnostic. RTXPro6000, ~1.5 GPU-h.
+"""mkspecs187s6c.py: step 6c specs from the 6b HX rows still open 4,096 tokens after the boundary."""
+import json, glob
+D = '/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/'; TE = 248069
+H = sorted((r for f in glob.glob(D + 'out/s6/s6_[0-9][0-9].jsonl') for r in map(json.loads, open(f)) if r['meta']['arm'] == 'HX' and len(r['gen']) >= r['t_b'] + 4096 and TE not in r['gen'][r['t_b']:r['t_b'] + 4096]), key=lambda r: (r['t_b'], r['rid']))
+print('open prefixes', len(H), 'items', len({r['group'] for r in H})); P = 8; n = 0
+for b in range(0, len(H), P):
+    R = []
+    for r in H[b:b + P]:
+        t = r['t_b'] + 4096; k = r['rid']; src = f'{k}_c_EX_s0'
+        for s in (0, 1):
+            for arm, sch in (('EX', [[1, ['stopq']]]), ('SW', [[t, ['f32_from:' + src]]]), ('ST', [[t, ['stopq']]]), ('HX', [])):
+                R.append(dict(rid=f'{k}_c_{arm}_s{s}', group=r['group'], prompt_ids=r['prompt_ids'], hist=r['gen'][:t], kind='Q', t_b=t, actions=[], sched=sch, after='free', seed=720000 + 1000 * s + 10 * int(r['group'][-3:]) + r['meta']['s'], n_end=t + 4096,
+                              klref=None if arm == 'EX' else f'{k}_c_EX_s{s}', meta=dict({m: r['meta'][m] for m in ('item', 'idx', 'task', 'gold')}, arm=arm, s=s, t=t, prefix=k)))
+    json.dump(dict(plan='HX1017', rows=R), open(D + f'specs/s6_c{n:02d}.json', 'w')); n += 1
+print('batches', n)
+"""score187s6c.py OUT_DIR RESULT.json NPREFIX: step 6c scorer (step6c.md; written before any output)."""
+import json, glob, sys
+import numpy as np
+TE = 248069; R = {}
+for f in glob.glob(sys.argv[1] + '/s6_c[0-9][0-9].jsonl'):
+    for r in map(json.loads, open(f)): new = r['gen'][r['t_b']:]; R[r['group'], r['meta']['prefix'], r['meta']['arm'], r['meta']['s']] = (min(new.index(TE) if TE in new else 4096, 4096), float(TE in new))
+px = sorted({k[:2] for k in R}); assert len(px) == int(sys.argv[3]) and len(R) == 8 * len(px), (len(px), len(R)); I = sorted({g for g, _ in px}); A = ('EX', 'SW', 'ST', 'HX')
+M = {a: np.array([np.mean([np.mean([R[g, p, a, s] for s in (0, 1)], 0) for g, p in px if g == i], 0) for i in I]) for a in A}; ix = np.random.default_rng(0).integers(0, len(I), (10000, len(I)))
+def ci(d): b = d[ix].mean(1); return [round(float(v), 3) for v in (d.mean(), np.percentile(b, 2.5), np.percentile(b, 97.5))]
+C = dict(TOTAL=('HX', 'EX'), WRITES=('HX', 'ST'), GDN=('ST', 'SW'), KV=('SW', 'EX')); o = dict(n_items=len(I), n_prefix=len(px), arms={a: [float(v) for v in M[a].mean(0).round(3)] for a in A}, contrasts={c: dict(R=ci(M[x][:, 0] - M[y][:, 0]), closed=ci(M[x][:, 1] - M[y][:, 1])) for c, (x, y) in C.items()})
+w, g, t = (o['contrasts'][c]['R'] for c in ('WRITES', 'GDN', 'TOTAL'))
+o['verdict'] = 'LATE_RESCUE' if w[1] > 0 and w[0] >= 300 else 'STORED_LATE' if g[1] > 0 else 'TEXT' if t[1] > -300 and t[2] < 300 else 'UNRESOLVED'
+json.dump(o, open(sys.argv[2], 'w'), indent=1); print(json.dumps(o, indent=1))
+#!/bin/bash
+# run187s6.sh BATCH...: step 6b (HX1017 + quad engine, graph mode). Output out/s6/s6_BATCH.jsonl
+cd /SSD/actquant_rloop/E-0187; mkdir -p out/s6; source code/env187.sh
+for b in "$@"; do export E93_MF=$(python3 -c "import json;print(len(json.load(open('specs/s6_$b.json'))['rows']))") TRITON_CACHE_DIR=/tmp/triton_s6; python -u code/br185.py --spec specs/s6_$b.json --out out/s6/s6_$b.jsonl > logs/s6_$b.log 2>&1 || { tail -5 logs/s6_$b.log; exit 1; }; echo "$b ok"; done
+{"rid": "s2fz187126_HX_s0_c_EX_s0", "group": "s2fz187126", "t_b": 4645, "after": "free", "kind": "Q", "actions": [], "sched": [[1, ["stopq"]]], "arm": null, "probe": 0, "prompt_ids": [248045, 846, 198, 2, 12996, 57986, 4558, 3733, 513, 220, 18, 14533, 11, 47193, 220, 16, 310, 220, 18, 494, 2047, 310, 1245, 11, 430, 3753, 494, 3808, 279, 8329, 13, 8618, 3626, 369, 23598, 539, 264, 2086, 1637, 13, 8618, 3626, 682, 264, 4752, 6816, 364, 1754, 314, 279, 2614, 16935, 25, 198, 471, 8618, 1637, 682, 26
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_00.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_01.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_02.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_03.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_04.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_05.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_06.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_07.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_08.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6/s6_09.jsonl
+
+exec
+/bin/bash -lc "cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; grep -h -c '\"rid\": \"s2fz.*_HX_s[012]' "'$d/s6_{[0-9],c}[0-9]*jsonl | sort | uniq -c; grep -m1 '"'\"rid\"' "'$d/s6_c00.jsonl | python3 -c '"'import sys,json;print([(k,str(v)[:100]) for k,v in json.load(sys.stdin).items()])'; grep -nE 'stopq|f32_from|sched|seed' code/br185.py; python3 -c 'import numpy'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 3135ms:
+     20 12
+     16 64
+[('rid', 's2fz187126_HX_s0_c_EX_s0'), ('group', 's2fz187126'), ('t_b', '4645'), ('after', 'free'), ('kind', 'Q'), ('actions', '[]'), ('sched', "[[1, ['stopq']]]"), ('arm', 'None'), ('probe', '0'), ('prompt_ids', '[248045, 846, 198, 2, 12996, 57986, 4558, 3733, 513, 220, 18, 14533, 11, 47193, 220, 16, 310, 220, 1'), ('seed', '721260'), ('n_end', '8741'), ('gen', '[760, 1156, 6587, 728, 310, 11290, 264, 11870, 23850, 4283, 310, 279, 52237, 579, 423, 3201, 694, 44'), ('stat_from', '4629'), ('st', '[[-0.0038, -23.4881, -26.3387, 0.0391, 0.0], [-0.041, -24.2754, -21.8223, 0.1964, 0.0], [-0.0126, -2'), ('stopped', 'True'), ('arm_stats', 'None'), ('meta', "{'item': 'zebra|e187-2x5-126', 'idx': 187126, 'task': 'zebra', 'gold': {'header': ['House', 'Name', ")]
+1:"""E-0185 branch driver = E-0184 br184q (HX1017 + quad, fixed dither decode in stopq / eff_from) + br184b's driver loop, extended with
+2:  (1) 'sched': [[t, [actions]], ...] per row: action lists fired when the row has emitted t tokens (as t_b / actions; both may be given);
+54:                _, seed, eps = a.split(':')
+56:                    f = stA[j]['f32'][r]; f.add_(float(eps) * HK.gauss_D(int(seed), j, f.shape[0], f).to(f.device))
+58:                _, seed, eps = a.split(':')
+59:                hook.init_D(r, {j: float(eps) * HK.gauss_D(int(seed), j, stA[j]['f32'].shape[1], stA[j]['f32'][r]) for j in LL})
+61:                _, seed, eps = a.split(':'); Dd = {}
+66:                    nv = v0 + float(eps) * HK.gauss_v(int(seed), j, v0.shape[0], v0).to(v0.device)
+102:            g = torch.Generator().manual_seed(int(x['seed']))
+110:            it['sched'] = sorted([(int(t), list(ac)) for t, ac in x.get('sched', [])] + ([(int(x['t_b']), list(x['actions']))] if x.get('actions') else []), key=lambda z: z[0])
+114:            hook = HK.Hook(NL=len(sl.state['S']), H=L0.H, Hk=int(os.environ.get('E185_HK', '16')), dev=eng.dev, seed=int(spec.get('seed', 185)), rank=int(spec.get('rank', 8)))
+138:                for i, (t, ac) in enumerate(it['sched']):
+173:            f.write(json.dumps(dict(rid=x['rid'], group=x['group'], t_b=x['t_b'], after=x['after'], kind=x['kind'], actions=x.get('actions', []), sched=x.get('sched', []),
+174:                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+
+exec
+/bin/bash -lc "cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; grep -nE 'tokeniz|MODEL|/data' code/{textfail187.py,env187.sh,boundary187.py}; grep -nE 'f32_from|stopq' code/br184q.py; python3 -c 'import tokenizers'; grep -hcE '\"rid\": \"s2fz[0-9]+_(HX|ST|EX|SW)_s[012]\"' "'$d/s6_[0-9]*jsonl |sort|uniq -c' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 3ms:
+code/textfail187.py:7:from tokenizers import Tokenizer
+code/textfail187.py:8:D = '/data-store1/leesangjun/SSD/SJ/actquant_rloop/'; ARMS = ('EE', 'HX', 'Q9', 'A8')
+code/textfail187.py:9:T = Tokenizer.from_file(D + 'models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+7: prefill-time phase, not the row's TT -> not used (rescue arms only: stopq / stopq@layers).
+30:# (3) stopq / eff_from / f32_from read the stored state in torch (br184b.eff_state -> engine98y._dec_torch), which decodes width-2 codes as plain
+     20 48
+
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; cd $d; grep -hE '"'\"rid\": \"s2fz[0-9]+_(HX|ST|EX|SW)_s[012]' s6_[0-9]*jsonl s6_c[0-9][0-9].jsonl | python3 -c \""'$(cat <<'"'PY'
+import json,sys,numpy as np,collections
+from tokenizers import Tokenizer
+T=Tokenizer.from_file('../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+A=['HX','ST','SW','EX']; B={};C={};H={};E=248069
+for l in sys.stdin:
+ r=json.loads(l);m=r['meta'];g=r['group'];a=m['arm'];s=m['s'];t=r['t_b'];z=r['gen'];u=z[t:];n=u.index(E) if E in u else len(u)
+ if 'prefix' not in m:
+  B[g,s,a]=min(n,8192)
+  if a=='HX' and n>=4096:H[r['rid']]=(z[:t+4096],n-4096)
+ else:
+  p=m['prefix'];assert H[p][0]==z[:t] and (n<4096 and E in u or n==4096)
+  C[g,p,s,a]=n,u[:n],r['seed']
+K=sorted(set(k[:3] for k in C));I=sorted(set(k[0] for k in K))
+assert all(len(set(C[k+(a,)][2] for a in A))==1 for k in K)
+X=np.array([[C[k+(a,)][0] for a in A] for k in K])
+def avg(x):return np.array([x[[k[0]==i for k in K]].mean(0) for i in I])
+def report(x):
+ ix=np.random.default_rng(0).integers(len(x),size=(10000,len(x)))
+ print(x.shape,x.mean(0))
+ for i,j in [(0,1),(1,2),(2,3),(0,3)]:
+  d=x[:,i]-x[:,j];print(A[i],A[j],d.mean(),np.percentile(d[ix].mean(1),[2.5,97.5]),sum(d>0),sum(d<0))
+np.set_printoptions(precision=3)
+print(len(B),len(H),len(C));report(avg(X));report(avg(X<4096));report(np.array([[np.mean([B[g,s,a] for s in range(3)]) for a in A] for g in sorted(set(k[0] for k in B))]))
+print(collections.Counter(map(tuple,X[:,:2]<4096)))
+for j in np.where((X[:,0]==4096)&(X[:,1]<4096))[0][:4]:
+ k=K[j];print(k,X[j],T.decode(H[k[1]][0][-80:]))
+ for a in A[:2]:print(a,T.decode(C[k+(a,)][1][-100:]))
+PY
+)\"" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+Exception: No such file or directory (os error 2)
+grep: write error: Broken pipe
+
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; cd $d; grep -hE '"'\"rid\": \"s2fz[0-9]+_(HX|ST|EX|SW)_s[012]' s6_[0-9]*jsonl s6_c[0-9][0-9].jsonl | python3 -c \""'$(cat <<'"'PY'
+import json,sys,numpy as np,collections
+from tokenizers import Tokenizer
+T=Tokenizer.from_file('../../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+A=['HX','ST','SW','EX']; B={};C={};H={};E=248069
+for l in sys.stdin:
+ r=json.loads(l);m=r['meta'];g=r['group'];a=m['arm'];s=m['s'];t=r['t_b'];z=r['gen'];u=z[t:];n=u.index(E) if E in u else len(u)
+ if 'prefix' not in m:
+  B[g,s,a]=min(n,8192)
+  if a=='HX' and n>=4096:H[r['rid']]=(z[:t+4096],n-4096)
+ else:
+  p=m['prefix'];assert H[p][0]==z[:t] and (n<4096 and E in u or n==4096)
+  C[g,p,s,a]=n,u[:n],r['seed']
+K=sorted(set(k[:3] for k in C));I=sorted(set(k[0] for k in K))
+assert all(len(set(C[k+(a,)][2] for a in A))==1 for k in K)
+X=np.array([[C[k+(a,)][0] for a in A] for k in K])
+def avg(x):return np.array([x[[k[0]==i for k in K]].mean(0) for i in I])
+def report(x):
+ ix=np.random.default_rng(0).integers(len(x),size=(10000,len(x)))
+ print(x.shape,x.mean(0))
+ for i,j in [(0,1),(1,2),(2,3),(0,3)]:
+  d=x[:,i]-x[:,j];print(A[i],A[j],d.mean(),np.percentile(d[ix].mean(1),[2.5,97.5]),sum(d>0),sum(d<0))
+np.set_printoptions(precision=3)
+print(len(B),len(H),len(C));report(avg(X));report(avg(X<4096));report(np.array([[np.mean([B[g,s,a] for s in range(3)]) for a in A] for g in sorted(set(k[0] for k in B))]))
+print(collections.Counter(map(tuple,X[:,:2]<4096)))
+for j in np.where((X[:,0]==4096)&(X[:,1]<4096))[0][:3]:
+ k=K[j];print(k,X[j],T.decode(H[k[1]][0][-60:]))
+ for a in A[:2]:print(a,T.decode(C[k+(a,)][1][-80:]))
+PY
+)\"" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ exited 1 in 5396ms:
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+AssertionError
+grep: write error: Broken pipe
+
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; cd $d; grep -hE '"'\"rid\": \"s2fz[0-9]+_(HX|ST|EX|SW)_s[012]' s6_[0-9]*jsonl s6_c[0-9][0-9].jsonl | python3 -c \""'$(cat <<'"'PY'
+import json,sys,numpy as np,collections
+from tokenizers import Tokenizer
+T=Tokenizer.from_file('../../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+A=['HX','ST','SW','EX']; B={};C={};H={};E=248069
+for l in sys.stdin:
+ r=json.loads(l);m=r['meta'];g=r['group'];a=m['arm'];s=m['s'];t=r['t_b'];z=r['gen'];u=z[t:];n=u.index(E) if E in u else len(u)
+ if 'prefix' not in m:
+  B[g,s,a]=min(n,8192)
+  if a=='HX' and n>=4096:H[r['rid']]=(z[:t+4096],n-4096)
+ else:
+  p=m['prefix'];assert H[p][0]==z[:t];
+  if n<4096 and E not in u:print('early',p,a,n,u[-5:]);n=4096
+  C[g,p,s,a]=n,u[:n],r['seed']
+K=sorted(set(k[:3] for k in C));I=sorted(set(k[0] for k in K))
+assert all(len(set(C[k+(a,)][2] for a in A))==1 for k in K)
+X=np.array([[C[k+(a,)][0] for a in A] for k in K])
+def avg(x):return np.array([x[[k[0]==i for k in K]].mean(0) for i in I])
+def report(x):
+ ix=np.random.default_rng(0).integers(len(x),size=(10000,len(x)))
+ print(x.shape,x.mean(0))
+ for i,j in [(0,1),(1,2),(2,3),(0,3)]:
+  d=x[:,i]-x[:,j];print(A[i],A[j],d.mean(),np.percentile(d[ix].mean(1),[2.5,97.5]),sum(d>0),sum(d<0))
+np.set_printoptions(precision=3)
+print(len(B),len(H),len(C));report(avg(X));report(avg(X<4096));report(np.array([[np.mean([B[g,s,a] for s in range(3)]) for a in A] for g in sorted(set(k[0] for k in B))]))
+print(collections.Counter(map(tuple,X[:,:2]<4096)))
+for j in np.where((X[:,0]==4096)&(X[:,1]<4096))[0][:3]:
+ k=K[j];print(k,X[j],T.decode(H[k[1]][0][-60:]))
+ for a in A[:2]:print(a,T.decode(C[k+(a,)][1][-80:]))
+PY
+)\"" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 8590ms:
+early s2fz187126_HX_s2 HX 1409 [6707, 279, 1965, 13, 248046]
+early s2fz187163_HX_s0 HX 3866 [198, 92, 198, 71093, 248046]
+early s2fz187237_HX_s1 HX 622 [310, 6707, 2468, 13, 248046]
+early s2fz187335_HX_s0 HX 485 [198, 92, 198, 71093, 248046]
+early s2fz187329_HX_s0 HX 3034 [31248, 11, 5354, 13, 248046]
+early s2fz187230_HX_s0 HX 187 [279, 4566, 1381, 13, 248046]
+early s2fz187486_HX_s2 HX 2954 [198, 92, 198, 71093, 248046]
+960 128 1024
+(63, 4) [2238.722 1609.021 1442.534 1399.854]
+HX ST 629.7010582010581 [457.855 798.226] 51 12
+ST SW 166.48677248677248 [-38.399 369.014] 39 24
+SW EX 42.67989417989418 [-132.939  213.08 ] 36 27
+HX EX 838.8677248677247 [ 630.113 1046.231] 56 7
+(63, 4) [0.754 0.952 0.971 0.963]
+HX ST -0.19841269841269843 [-0.263 -0.139] 3 35
+ST SW -0.018518518518518517 [-0.054  0.016] 5 10
+SW EX 0.007936507936507934 [-0.022  0.038] 6 4
+HX EX -0.208994708994709 [-0.266 -0.155] 1 36
+(80, 4) [4503.217 3094.912 3579.946 3577.4  ]
+HX ST 1408.3041666666663 [1081.428 1726.582] 67 13
+ST SW -485.0333333333334 [-759.906 -205.277] 21 59
+SW EX 2.5458333333333543 [-245.711  246.931] 43 37
+HX EX 925.8166666666668 [ 612.622 1233.527] 60 20
+Counter({(np.True_, np.True_): 177, (np.False_, np.True_): 63, (np.True_, np.False_): 10, (np.False_, np.False_): 6})
+('s2fz187126', 's2fz187126_HX_s2', 0) [4096  694  950  770]  mall'. This leaves 'yellow monster' for House 1. Filling in the missing values by elimination, House 1's birthday is 'jan', House 2's house style is 'mediterranean'.",
+    "solution": {
+        "House 1": {
+           
+HX  `mediterranean`, `yellow monster`, `pall mall`, `ford f150`, `toyota camry`. My solution uses these values. Names are capitalized.
+
+Final check. Looks good.
+
+One final detail: the prompt example output had "House 1", "House 2". I will stick with that.
+
+I'm ready to generate the response.
+ST  and covers the logic.
+
+One small detail: "Each house has a unique attribute for each of the following characteristics".
+The solution object should include all characteristics for each house.
+House 1: Name, Birthday, HouseStyle, Cigar, CarModel.
+House 2: Name, Birthday, HouseStyle, Cigar, CarModel.
+
+Okay, ready to generate.
+
+('s2fz187132', 's2fz187132_HX_s0', 1) [4096  440 1367 2795]  From Clue 1, Peter owns the Toyota Camry, so Peter is in House 1 and Carol is in House 2. From Clue 5, the bird owner owns the Toyota Camry, so Peter keeps a bird. From Clue 2, the milk drinker owns
+HX  3: Ford F150 is next to Brown hair (House 1) -> Ford F150 is House 2.
+3. Car deduction: House 1 = Toyota Camry, House 2 = Ford F150.
+4. Name deduction: Peter owns Toyota Camry -> House 1. Carol owns Ford F150 -> House 2
+ST  has both).
+Clue 3: Ford F150 (House 2) next to Brown hair (House 1). (True, neighbors).
+Clue 4: Red hair not in first house. (True, Red is House 2).
+Clue 5: Bird owner owns Toyota Camry. (True, Peter has both).
+
+Looks good.
+
+('s2fz187132', 's2fz187132_HX_s2', 1) [4096 2204  569  126]  output properly.
+The user wants a specific JSON format with "reasoning" and "solution".
+I will ensure the JSON is valid.
+
+One more thing: The example solution uses camelCase for keys in the nested objects ("Name", "Drink", etc.), but the prompt asks for a
+HX  the JSON string values unless they are part of the text. The reasoning string should be a single string, not multiple lines.
+
+Okay.
+
+Final check:
+House 1: Peter, Brown Hair, Bird, Toyota Camry, Coffee.
+House 2: Carol, Red Hair, Rabbit, Ford F150, Milk.
+
+Clue 1: Toyota Camry =
+ST  },
+        "House 2": {
+            "Name": "Carol",
+            "Drink": "milk",
+            "HairColor": "red",
+            "Pet": "rabbit",
+            "CarModel": "ford f150"
+        }
+    }
+}
+```
+This looks correct. I will now generate the final response.
+
+
+codex
+The late switch clears the frozen rescue threshold. I also found seven HX continuations that ended without `</think>`. I’ll check how much those rows affect the estimate and compare what the arms write over equal spans.
+exec
+/bin/bash -lc "cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; cat code/score187s6.py; grep -nE 'def |gold|solution' code/textfail187.py; grep -m1 '\"rid\"' "'$d/s6_c00.jsonl |python3 -c '"'import json,sys;print(json.load(sys.stdin)[\"meta\"])'; grep -nE 'f32_from|stopq' code/br184b.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 0ms:
+"""score187s6.py OUT_DIR RESULT.json: step 6b scorer (step6b.md amended design; written before any output)."""
+import json, glob, sys
+import numpy as np
+from tokenizers import Tokenizer
+TE = Tokenizer.from_file('/data-store1/leesangjun/SSD/SJ/actquant_rloop/models/q35_4b_w4awqclipstd_bf16/tokenizer.json').token_to_id('</think>')
+R = {}
+for f in glob.glob(sys.argv[1] + '/s6_[0-9][0-9].jsonl'):
+    for r in map(json.loads, open(f)):
+        t = r['t_b']; new = r['gen'][t:]; R[r['group'], r['meta']['arm'], r['meta']['s']] = (min(new.index(TE) if TE in new else 8192, 8192), float(TE in new))
+I = sorted({k[0] for k in R}); A = ('EX', 'SW', 'ST', 'HX'); assert len(I) == 80 and len(R) == 960, (len(I), len(R))
+M = {a: np.array([[np.mean([R[i, a, s][q] for s in range(3)]) for q in (0, 1)] for i in I]) for a in A}; ix = np.random.default_rng(0).integers(0, 80, (10000, 80))
+def ci(d): b = d[ix].mean(1); return [round(float(v), 3) for v in (d.mean(), np.percentile(b, 2.5), np.percentile(b, 97.5))]
+C = dict(TOTAL=('HX', 'EX'), WRITES=('HX', 'ST'), GDN=('ST', 'SW'), KV=('SW', 'EX')); o = dict(arms={a: dict(R=float(M[a][:, 0].mean()), closed=float(M[a][:, 1].mean())) for a in A}, contrasts={c: dict(R=ci(M[x][:, 0] - M[y][:, 0]), closed=ci(M[x][:, 1] - M[y][:, 1])) for c, (x, y) in C.items()})
+T = o['contrasts']['TOTAL']['R']; o['verdict'] = 'STATE_MATTERS' if T[1] > 0 else 'NO_MATERIAL_EFFECT' if -290 < T[1] and T[2] < 290 else 'INCONCLUSIVE'
+o['named'] = [c for c in ('WRITES', 'GDN', 'KV') if o['contrasts'][c]['R'][1] > 0] if T[1] > 0 else []
+B = json.load(open('experiments/E-0187/results/boundary187.json')); o['text_effect'] = ci(M['EX'][:, 0] - np.array([min(B[i]['EE']['rem'], 8192) for i in I]))
+json.dump(o, open(sys.argv[2], 'w'), indent=1); print(json.dumps(o, indent=1))
+3:against gold (first correct, repeat, false, flip = a cell last asserted correctly now asserted false), hesitation markers, and t_solve = first point where the running grid
+14:def prompts():
+22:def lev_ok(q, c):
+24:def feats(r, clues, gold):
+25:    t = r['text']; n = r['n_gen']; sc = n / max(len(t), 1); hd = gold['header'][1:]; G = {(int(w[0]), a): norm(v) for w in gold['rows'] for a, v in zip(hd, w[1:])}
+62:        for r in map(json.loads, open(D + f'E-0187/results/rows_{a}_zebra.jsonl')): F[a, r['id']], ALT[a, r['id']] = feats(r, *[(x[0], x[1]['gold']) for x in [P[r['id']]]][0])
+65:    def ci(x, y): d = x - y; b = d[ix].mean(1); return f'{d.mean():+.2f} [{np.percentile(b, 2.5):+.2f}, {np.percentile(b, 97.5):+.2f}]'
+{'item': 'zebra|e187-2x5-126', 'idx': 187126, 'task': 'zebra', 'gold': {'header': ['House', 'Name', 'Birthday', 'HouseStyle', 'Cigar', 'CarModel'], 'rows': [['1', 'Carol', 'jan', 'victorian', 'yellow monster', 'ford f150'], ['2', 'Bob', 'feb', 'mediterranean', 'pall mall', 'toyota camry']]}, 'arm': 'EX', 's': 0, 't': 4645, 'prefix': 's2fz187126_HX_s0'}
+2:(f32_from / eff_from / q_from / stopq / reencode); without "@" all layers (= br184). Initial row mode is set on every layer.
+11:  f32_from:SRC  target f32 slab := SRC f32 slab, PW queue zeroed, mode 0      (state-only swap to fp32, sustained)
+14:  stopq         target f32 slab := its own effective DB7 state, queue zeroed, mode 0 (stop quantising from t_b, keep past error)
+85:                if k == 'f32_from': srcs[(k, rs)] = {j: d['f32'][rs].clone() for j, d in stA.items()}
+92:            if k in ('f32_from', 'eff_from'):
+103:            elif k == 'stopq':
+
+exec
+/bin/bash -lc "cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; grep -nE 'stop|EOS|2480|n_end' code/br185.py; grep -m1 '\"rid\"' "'$d/s6_c00.jsonl |python3 -c '"'import json,sys;z=json.load(sys.stdin)[\"gen\"];print(len(z)-z.index(248069))'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 0ms:
+1:"""E-0185 branch driver = E-0184 br184q (HX1017 + quad, fixed dither decode in stopq / eff_from) + br184b's driver loop, extended with
+89:    TE = tok.convert_tokens_to_ids('</think>'); IM = M.IM_END; EOS = tok.eos_token_id
+91:    Tmax = ((max(len(x['prompt_ids']) + x['n_end'] for x in rows) + 16 + 1023) // 1024) * 1024
+103:            it = dict(x=x, ids=list(x['prompt_ids']), cap=x['n_end'], gen=g, ent=[], marg=[], lp=[], stops=(IM, EOS), st=[], fired=set())
+132:            if len(it['_gen']) >= it['cap'] or (it['next'] in it['stops'] and not forced_at(it, 0)): fin(r)
+164:                if len(it['_gen']) >= it['cap'] or (tk[r] in it['stops'] and not forced_at(it, len(it['_gen']) - 1)): fin(r)
+174:                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+175:                                    stopped=bool(g) and g[-1] in (IM, EOS) and not forced_at(it, len(g) - 1), arm_stats=hres['arms'].get(str(r)), meta=x.get('meta', {}))) + '\n')
+357
+
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; cd $d; grep -hE '"'\"rid\": \"s2fz[0-9]+_(HX|ST|EX|SW)_s[012]' s6_[0-9]*jsonl s6_c[0-9][0-9].jsonl | python3 -c \""'$(cat <<'"'PY'
+import json,sys,numpy as np,collections
+from tokenizers import Tokenizer
+T=Tokenizer.from_file('../../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+A=['HX','ST','SW','EX']; B={};C={};H={};E=248069
+for l in sys.stdin:
+ r=json.loads(l);m=r['meta'];g=r['group'];a=m['arm'];s=m['s'];t=r['t_b'];z=r['gen'];u=z[t:];n=u.index(E) if E in u else len(u)
+ if 'prefix' not in m:
+  B[g,s,a]=n if E in u else 8192
+  if a=='HX' and n>=4096:H[r['rid']]=(z[:t+4096],n-4096)
+ else:
+  p=m['prefix'];assert H[p][0]==z[:t];
+  if n<4096 and E not in u:n=4096
+  C[g,p,s,a]=n,u[:n],r['seed'],u[n+1:],m['gold']
+K=sorted(set(k[:3] for k in C));I=sorted(set(k[0] for k in K))
+assert all(len(set(C[k+(a,)][2] for a in A))==1 for k in K)
+X=np.array([[C[k+(a,)][0] for a in A] for k in K])
+def avg(x):return np.array([x[[k[0]==i for k in K]].mean(0) for i in I])
+def report(x):
+ ix=np.random.default_rng(0).integers(len(x),size=(10000,len(x)))
+ print(x.shape,x.mean(0))
+ for i,j in [(0,1),(1,2),(2,3),(0,3)]:
+  d=x[:,i]-x[:,j];print(A[i],A[j],d.mean(),np.percentile(d[ix].mean(1),[2.5,97.5]),sum(d>0),sum(d<0))
+np.set_printoptions(precision=3)
+print(len(B),len(H),len(C));report(avg(X));report(avg(X<4096));report(np.array([[np.mean([B[g,s,a] for s in range(3)]) for a in A] for g in sorted(set(k[0] for k in B))]))
+print(collections.Counter(map(tuple,X[:,:2]<4096)))
+import re
+def good(k,a):
+ n,z,seed,y,g=C[k+(a,)];txt=T.decode(y)
+ for b in re.finditer(r'\\{',txt):
+  try:
+   obj=json.JSONDecoder().raw_decode(txt[b.start():])[0]['solution']
+   return int(all(obj['House '+w[0]][h].lower()==v.lower() for w in g['rows'] for h,v in zip(g['header'][1:],w[1:])))
+  except:pass
+ return -1
+Y=np.array([[good(k,a) for a in A] for k in K])
+for j in range(4):print(A[j],collections.Counter(Y[:,j]),collections.Counter(Y[X[:,j]<4096,j]))
+for b in [True,False]:
+ for c in [True,False]:
+  mask=((X[:,0]<4096)==b)&((X[:,1]<4096)==c)
+  print(b,c,mask.sum(),avg((X[:,0]-X[:,1])*mask).mean(),collections.Counter(map(tuple,Y[mask,:2])))
+Z=np.array([[len(C[k+(a,)][1]) for a in A] for k in K]);report(avg(Z))
+for j in np.where((X[:,0]<4096)&(X[:,1]==4096))[0][:1]:
+ print(K[j]); 
+ for a in A[:2]:print(a,T.decode(C[K[j]+(a,)][1][-90:]))
+for j in np.where((Y[:,1]<1)&(X[:,1]<4096))[0][:2]:print(T.decode(C[K[j]+('ST',)][3][-140:]))
+
+PY
+)\"" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 8783ms:
+960 128 1024
+(63, 4) [2238.722 1609.021 1442.534 1399.854]
+HX ST 629.7010582010581 [457.855 798.226] 51 12
+ST SW 166.48677248677248 [-38.399 369.014] 39 24
+SW EX 42.67989417989418 [-132.939  213.08 ] 36 27
+HX EX 838.8677248677247 [ 630.113 1046.231] 56 7
+(63, 4) [0.754 0.952 0.971 0.963]
+HX ST -0.19841269841269843 [-0.263 -0.139] 3 35
+ST SW -0.018518518518518517 [-0.054  0.016] 5 10
+SW EX 0.007936507936507934 [-0.022  0.038] 6 4
+HX EX -0.208994708994709 [-0.266 -0.155] 1 36
+(80, 4) [4516.85  3094.912 3579.946 3577.4  ]
+HX ST 1421.9375 [1091.067 1742.958] 67 13
+ST SW -485.0333333333334 [-759.906 -205.277] 21 59
+SW EX 2.5458333333333543 [-245.711  246.931] 43 37
+HX EX 939.45 [ 622.967 1250.526] 60 20
+Counter({(np.True_, np.True_): 177, (np.False_, np.True_): 63, (np.True_, np.False_): 10, (np.False_, np.False_): 6})
+HX Counter({np.int64(1): 168, np.int64(-1): 88}) Counter({np.int64(1): 168, np.int64(-1): 19})
+ST Counter({np.int64(1): 227, np.int64(-1): 29}) Counter({np.int64(1): 227, np.int64(-1): 13})
+SW Counter({np.int64(1): 236, np.int64(-1): 20}) Counter({np.int64(1): 236, np.int64(-1): 12})
+EX Counter({np.int64(1): 240, np.int64(-1): 16}) Counter({np.int64(1): 240, np.int64(-1): 7})
+True True 177 164.0621693121693 Counter({(np.int64(1), np.int64(1)): 155, (np.int64(-1), np.int64(1)): 14, (np.int64(1), np.int64(-1)): 8})
+True False 10 -53.88756613756614 Counter({(np.int64(-1), np.int64(-1)): 5, (np.int64(1), np.int64(-1)): 5})
+False True 63 519.5264550264551 Counter({(np.int64(-1), np.int64(1)): 58, (np.int64(-1), np.int64(-1)): 5})
+False False 6 0.0 Counter({(np.int64(-1), np.int64(-1)): 6})
+(63, 4) [2164.455 1609.021 1442.534 1399.854]
+HX ST 555.4338624338625 [393.872 715.135] 49 14
+ST SW 166.48677248677248 [-38.399 369.014] 39 24
+SW EX 42.67989417989418 [-132.939  213.08 ] 36 27
+HX EX 764.6005291005291 [560.756 975.777] 55 8
+('s2fz187154', 's2fz187154_HX_s2', 1)
+HX  drinks Blueberry smoothies."
+This implies: Location(April) > Location(Blueberry).
+Since indices are 1 and 2, 2 > 1, so April is in 2, Blueberry is in 1.
+This forces Birthday of House 1 to be May.
+And Name of House 1 to be Peter.
+So everything follows logically.
+
+I will now write the final response.
+
+ST  3".
+So Clue 1 uses lowercase.
+Clue 2: "Blueberry". Lowercase.
+Clue 3: "doctorate", "April". Mixed.
+Clue 4: "May". Capitalized.
+The bullet points are the definition.
+`bachelor`, `doctorate`. `may`, `april`.
+So I will use lowercase for these.
+Names: `Peter
+ House 2. This leaves Arnold in House 3 (with height 'short'). Consequently, House 1 (Bob) must be 'super tall'. Clue 4 states Arnold loves Swimming. Clue 1 states Volleyball is to the right of 'super tall' (House 1). Since Arnold (House 3) loves Swimming, Volleyball must be in House 2 (Carol). By elimination, Bob (House 1) loves Tennis. The final configuration is House 1: Bob, Super Tall, Tennis; House 2: Carol, Very Short, Volleyball; House 3: Arnold, Short, Swimming.",
+    "solution": {
+        "
+ residents. Clue 1 states Alice is in House 1. Clue 3 states Bob is not in House 2. Since House 1 is occupied by Alice, Bob must be in House 3. This leaves Peter for House 2. Next, determine the cigars and colors. Dunhill is not in House 2 (Clue 5) and Blue Master is not in House 1 (Clue 2). If Dunhill were in House 3, Blue Master would have to be in House 2 (since it cannot be H1 or H3 for Dunhill). However, Clue 6 says Blue Master corresponds to the color Blue, so House 
+
+exec
+/bin/bash -lc "cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; grep -nE \"TE|\\['st'\\]|klref\" code/br185.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 0ms:
+89:    TE = tok.convert_tokens_to_ids('</think>'); IM = M.IM_END; EOS = tok.eos_token_id
+125:            if it['x'].get('klref'): ref[r] = rid2row[it['x']['klref']]
+159:            S = torch.stack([lsm.gather(1, cd[:, None])[:, 0], lsm[:, TE], lsm[:, IM], ent, kl], 1).cpu().tolist()
+162:                if n >= x['t_b'] - a.stat_from: it['st'].append([round(v, 4) for v in S[r]])
+174:                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s6; cd $d; grep -hE '"'\"rid\": \"s2fz[0-9]+_(HX|ST|EX|SW)_s[012]' s6_[0-9]*jsonl s6_c[0-9][0-9].jsonl | python3 -c \""'$(cat <<'"'PY'
+import json,sys,numpy as np,collections
+from tokenizers import Tokenizer
+T=Tokenizer.from_file('../../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+A=['HX','ST','SW','EX']; B={};C={};H={};E=248069
+for l in sys.stdin:
+ r=json.loads(l);m=r['meta'];g=r['group'];a=m['arm'];s=m['s'];t=r['t_b'];z=r['gen'];u=z[t:];n=u.index(E) if E in u else len(u)
+ if 'prefix' not in m:
+  B[g,s,a]=n if E in u else 8192
+  if a=='HX' and n>=4096:H[r['rid']]=(z[:t+4096],n-4096)
+ else:
+  p=m['prefix'];assert H[p][0]==z[:t];
+  if n<4096 and E not in u:n=4096
+  C[g,p,s,a]=n,u[:n],r['seed'],u[n+1:],m['gold']
+K=sorted(set(k[:3] for k in C));I=sorted(set(k[0] for k in K))
+assert all(len(set(C[k+(a,)][2] for a in A))==1 for k in K)
+X=np.array([[C[k+(a,)][0] for a in A] for k in K])
+def avg(x):return np.array([x[[k[0]==i for k in K]].mean(0) for i in I])
+def report(x):
+ ix=np.random.default_rng(0).integers(len(x),size=(10000,len(x)))
+ print(x.shape,x.mean(0))
+ for i,j in [(0,1),(1,2),(2,3),(0,3)]:
+  d=x[:,i]-x[:,j];print(A[i],A[j],d.mean(),np.percentile(d[ix].mean(1),[2.5,97.5]),sum(d>0),sum(d<0))
+np.set_printoptions(precision=3)
+import re
+def feat(z,h):
+ seen=set(zip(*(h[i:] for i in range(8))))
+ f=np.mean([q in seen for q in zip(*(z[i:] for i in range(8)))])
+ txt=T.decode(z).lower()
+ return [f,*[bool(re.search(p,txt)) for p in ('check|verif','json|format','house [1-9]','clue','ready|final')]]
+for n in (512,1024):
+ vals=np.array([[feat(C[k+(a,)][1][:n],H[k[1]][0][-4096:]) for a in A[:2]] for j,k in enumerate(K) if min(X[j,:2])>=n])
+ print(len(vals),vals.mean(0))
+v=[]
+for j,k in enumerate(K):
+ if X[j,0]==4096 and X[j,1]<4096 and len(C[k+('HX',)][1])==4096:
+  v.append(feat(C[k+('HX',)][1][X[j,1]:],H[k[1]][0][-4096:]))
+print(len(v),np.sum(v,0))
+for n in (1024,2048,3072,4096):print(n,avg(np.minimum(X,n)).mean(0))
+
+PY
+)\"" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a5
+ succeeded in 9198ms:
+193 [[0.164 0.803 0.503 0.917 0.99  0.544]
+ [0.156 0.788 0.585 0.917 0.974 0.554]]
+136 [[0.158 0.971 0.772 0.941 1.    0.824]
+ [0.146 0.978 0.772 0.956 1.    0.772]]
+56 [ 7.946 54.    50.    55.    55.    49.   ]
+1024 [897.749 811.696 788.225 798.185]
+2048 [1529.824 1281.429 1190.873 1197.444]
+3072 [1945.46  1518.28  1378.557 1340.98 ]
+4096 [2238.722 1609.021 1442.534 1399.854]
+
+codex
+**LATE RESCUE. Target ongoing write error.** Stopping quantization even 4,096 tokens after the qualifying grid saves 630 tokens and raises closure from 75.4% to 95.2%. The frozen threshold is comfortably met. Replacing accumulated state buys much less, with uncertainty spanning zero.
+
+| Contrast | Tokens saved | 95% item-bootstrap CI |
+|---|---:|---:|
+| HX − ST, future writes | 630 | [458, 798] |
+| ST − SW, stored GDN | 166 | [−38, 369] |
+| SW − EX, earlier KV | 43 | [−133, 213] |
+| HX − EX, total | 839 | [630, 1,046] |
+
+Future writes account for 75% of the estimated total. ST improves mean length on 51/63 items. The earlier step-6b switch also favored ST over HX by 1,422 [1,091, 1,743] tokens, though its population and 8,192-token horizon differ.
+
+**Where the saving comes from.** Across 256 matched prefix-seed pairs, 63 close only under ST, 10 only under HX, 177 under both and six under neither. The discordant pairs contribute 466 of the 630 item-weighted tokens saved. The gap grows from 86 at 1,024 tokens to 248 at 2,048 and 630 at 4,096.
+
+Exploratory text inspection suggests repeated verification and answer preparation. On item 132, HX goes through car and name deductions again while ST finishes checking the clues and closes. Item 154 shows the reverse, with ST debating capitalization. Among 56 ST-only closures where HX actually exhausts its budget, the remaining HX text mentions checking or verification in 54 and JSON or formatting in 50. Yet in 136 pairs surviving 1,024 tokens under both arms, checking appears equally often (97% versus 98%). The difference looks more like failure to finish this behavior than a distinctive new kind of reasoning.
+
+Premature closure looks unlikely to explain the gain. An exploratory exact-value JSON check recovered the gold solution after closure in 58/63 ST-only cases. Seven HX rows ended without `</think>` and receive the frozen cap. Counting their actual lengths still gives 555 [394, 715] tokens saved.
+
+The strongest rival is a general shift in stopping propensity under exact updates. Free continuations cannot identify whether quantization specifically restarts verification or simply delays exit.
+
+```
+answer: LATE RESCUE. HX − ST = 630 [458, 798] tokens, versus 839 [630, 1046] for HX − EX.
+from: out/s6/s6_c00..c15.jsonl, 1,024 rows. Verified 128 prefixes against 6b HX. Mean seeds then prefixes then 63 items, 10,000 item bootstraps, rng 0. ST-only +520, HX-only −54, both +164.
+rival: General stopping-propensity change versus repeated verification induced by ongoing write error. A smaller stored contribution remains possible.
+next: Replay identical late verification passages under HX and ST, comparing close probabilities at matched completion cues and ordinary positions. A broad shift favors stopping calibration. Selective divergence around renewed checks favors targeting writes during verification.
+```
+tokens used
+20,755
+**LATE RESCUE. Target ongoing write error.** Stopping quantization even 4,096 tokens after the qualifying grid saves 630 tokens and raises closure from 75.4% to 95.2%. The frozen threshold is comfortably met. Replacing accumulated state buys much less, with uncertainty spanning zero.
+
+| Contrast | Tokens saved | 95% item-bootstrap CI |
+|---|---:|---:|
+| HX − ST, future writes | 630 | [458, 798] |
+| ST − SW, stored GDN | 166 | [−38, 369] |
+| SW − EX, earlier KV | 43 | [−133, 213] |
+| HX − EX, total | 839 | [630, 1,046] |
+
+Future writes account for 75% of the estimated total. ST improves mean length on 51/63 items. The earlier step-6b switch also favored ST over HX by 1,422 [1,091, 1,743] tokens, though its population and 8,192-token horizon differ.
+
+**Where the saving comes from.** Across 256 matched prefix-seed pairs, 63 close only under ST, 10 only under HX, 177 under both and six under neither. The discordant pairs contribute 466 of the 630 item-weighted tokens saved. The gap grows from 86 at 1,024 tokens to 248 at 2,048 and 630 at 4,096.
+
+Exploratory text inspection suggests repeated verification and answer preparation. On item 132, HX goes through car and name deductions again while ST finishes checking the clues and closes. Item 154 shows the reverse, with ST debating capitalization. Among 56 ST-only closures where HX actually exhausts its budget, the remaining HX text mentions checking or verification in 54 and JSON or formatting in 50. Yet in 136 pairs surviving 1,024 tokens under both arms, checking appears equally often (97% versus 98%). The difference looks more like failure to finish this behavior than a distinctive new kind of reasoning.
+
+Premature closure looks unlikely to explain the gain. An exploratory exact-value JSON check recovered the gold solution after closure in 58/63 ST-only cases. Seven HX rows ended without `</think>` and receive the frozen cap. Counting their actual lengths still gives 555 [394, 715] tokens saved.
+
+The strongest rival is a general shift in stopping propensity under exact updates. Free continuations cannot identify whether quantization specifically restarts verification or simply delays exit.
+
+```
+answer: LATE RESCUE. HX − ST = 630 [458, 798] tokens, versus 839 [630, 1046] for HX − EX.
+from: out/s6/s6_c00..c15.jsonl, 1,024 rows. Verified 128 prefixes against 6b HX. Mean seeds then prefixes then 63 items, 10,000 item bootstraps, rng 0. ST-only +520, HX-only −54, both +164.
+rival: General stopping-propensity change versus repeated verification induced by ongoing write error. A smaller stored contribution remains possible.
+next: Replay identical late verification passages under HX and ST, comparing close probabilities at matched completion cues and ordinary positions. A broad shift favors stopping calibration. Selective divergence around renewed checks favors targeting writes during verification.
+```
