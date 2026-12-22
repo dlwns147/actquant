@@ -143,3 +143,12 @@
 - 2026-12-22 18:53 result r55: Addendum B pilot qwen9 3 bit, one of histories 1-2, done rc 0; scored with all four together when r57 ends.
 - 2026-12-22 18:53 result r56: Addendum B pilot qwen9 3 bit, one of histories 1-2, done rc 0; scored with all four together when r57 ends.
 - 2026-12-22 18:59 result r57: Addendum B pilot qwen9 (Qwen3.5-9B, deployed-style codec, uniform 3 bit, n=4): frozen verdict INCONCLUSIVE, gate ENERGY failed (removed/target X 0.998, R 0.953, Xw 0.947; limit 0.95); PAR, FLOOR, DEN pass. Effect as measured: R0 KL 0.0184; X/F 0.885 [0.835,0.921]; X-R +0.0173 [0.0146,0.0224]; per history X/F 0.89/0.81/0.93/0.90. Controls removed ~5 % less energy than X; likely column-rounding in matched_removal (synthetic heavy columns reproduce 0.950). Addendum B2: exact matching, fresh histories 5-8.
+- 2026-12-22 18:59 run E-0186-r59 started (1 GPU x 0.3 h, code 0eee3aa44e1c22d2): addendum B2 qwen9 hx 3 bit history 5, exact energy matching
+- 2026-12-22 18:59 run E-0186-r60 started (1 GPU x 0.3 h, code 0eee3aa44e1c22d2): addendum B2 qwen9 hx 3 bit history 6, exact energy matching
+- 2026-12-22 18:59 run E-0186-r61 started (1 GPU x 0.3 h, code 0eee3aa44e1c22d2): addendum B2 qwen9 hx 3 bit history 7, exact energy matching
+- 2026-12-22 18:59 run E-0186-r62 started (1 GPU x 0.3 h, code 0eee3aa44e1c22d2): addendum B2 qwen9 hx 3 bit history 8, exact energy matching
+- 2026-12-22 19:03 result r62: Addendum B2 history 8 done rc 0; scored when 5-8 are all in.
+- 2026-12-22 19:04 result r59: Addendum B2 history done rc 0; scored jointly (see the r62 verdict entry).
+- 2026-12-22 19:04 result r60: Addendum B2 history done rc 0; scored jointly (see the r62 verdict entry).
+- 2026-12-22 19:04 result r61: Addendum B2 history done rc 0; scored jointly (see the r62 verdict entry).
+- 2026-12-22 19:04 result r62: Addendum B2 verdict: SUPPORTED, all gates pass (removed/target 1.000 in X, R, Xw). Qwen3.5-9B, deployed-style codec (quad + fp8 queue), uniform 3 bit, FRESH histories 5-8: R0 KL 0.0259; X/F 0.850 [0.785,0.912]; X-R +0.0274 [0.0173,0.0366]; per history 0.94/0.71/0.82/0.85. Equal-energy random removal does not help (R KL above R0). Causal arm V (basis from PAST reads) is harmful here: V/F -2.40 [-4.28,-1.79] (KL 0.07-0.11), unlike RTN on 4B (+0.54), so past reads do not give a deployable basis under this codec. The histories 0-3 pilot stays INCONCLUSIVE and is not pooled. Limits: n=4, one model, uniform width, torch reference codec, forced KL only.
