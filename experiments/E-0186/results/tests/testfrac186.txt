@@ -1,0 +1,9 @@
+light prefix removed/target 0.9996 heads short >2% 0.008
+light frac removed/target 1.0000 heads short >2% 0.000
+heavy prefix removed/target 0.9495 heads short >2% 0.359
+heavy frac removed/target 1.0000 heads short >2% 0.000
+PASS
+[prog] 09:58:58 arms step 1 bases 0.00s fwd 0.01s
+[prog] 09:58:58 arms step 2 bases 0.00s fwd 0.01s
+PASS T6 nemotron scorer runs; ENERGY + FLOOR + PAR gates pass on the tiny model  ({'PAR': True, 'FLOOR': True, 'ENERGY': True, 'DEN': True}, 'NOT_SUPPORTED')
+37/37 passed

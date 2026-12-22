@@ -1,3 +1,14 @@
+# Addendum B2 (frozen 2026-12-22 19:0x, AFTER the B pilot output, BEFORE any output on histories 5-8)
+B pilot (qwen9, hx 3 bit, histories 0-3): INCONCLUSIVE by the frozen rule and it stays so. X/F 0.885 [0.835, 0.921], X-R +0.0173 [0.0146,
+0.0224], but gate ENERGY failed: removed / target X 0.998, R 0.953, Xw 0.947 (limit 0.95).
+Likely cause: matched_removal fills the target by whole value columns; a few heavy columns of the codec residual make that rounding fall short.
+code/testfrac186.py reproduces the size on synthetic heavy columns (0.950; light columns 1.000). Not shown on the real residual.
+Fix: --frac_match scales the boundary column so removed = target (synthetic 1.0000 for both); default off, so A and the 4B path are unchanged.
+Confirmation run: qwen9, hx 3 bit (width kept), FRESH histories 5-8, all rows, --frac_match, same scorer, gates and verdict rule. Scored alone,
+never pooled with 0-3. Histories 0-3 are not rerun. Whatever the verdict, no further variant of this gate. Route: RTXPro6000, code dir code_b2.
+Prediction: gates pass, SUPPORTED, X/F in [0.80, 0.95].
+
+---
 # E-0186 pre-registration ADDENDA A and B (frozen 2026-12-22 before any 9B or deployed-codec output; user request 12-22 via the coordinator).
 # v3 (below) is unchanged and stays the protocol; code sha256 now in results/prereg_code.sha256 (v3's list kept as prereg_code_v3.sha256).
 

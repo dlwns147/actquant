@@ -1,0 +1,7 @@
+slurmstepd-n2: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n2: error: Setting TMPDIR to /tmp
+qwen9_b3 n 4 INCONCLUSIVE gates {'PAR': True, 'FLOOR': True, 'ENERGY': False, 'DEN': True} rel {'m': 0.885, 'lo': 0.835, 'hi': 0.921} X-R {'m': 0.01732, 'lo': 0.01461, 'hi': 0.02237} F 0.01827
+1-64 {'KL_R0': 0.0131, 'dKL_F': 0.0129, 'XF': 0.9537, 'XF_ci': [0.918, 0.982], 'XmR_F': 1.1269, 'XmR_F_ci': [0.897, 1.301], 'per_hist_XF': [0.941, 0.99, 0.909, 0.939]}
+65-128 {'KL_R0': 0.0217, 'dKL_F': 0.0215, 'XF': 0.914, 'XF_ci': [0.87, 0.949], 'XmR_F': 1.0425, 'XmR_F_ci': [0.744, 1.288], 'per_hist_XF': [0.952, 0.87, 0.941, 0.869]}
+129-256 {'KL_R0': 0.0194, 'dKL_F': 0.0193, 'XF': 0.8459, 'XF_ci': [0.729, 0.92], 'XmR_F': 0.8364, 'XmR_F_ci': [0.72, 0.945], 'per_hist_XF': [0.826, 0.637, 0.935, 0.904]}
+all {'KL_R0': 0.0184, 'dKL_F': 0.0183, 'XF': 0.8849, 'XF_ci': [0.835, 0.921], 'XmR_F': 0.9482, 'XmR_F_ci': [0.821, 1.125], 'per_hist_XF': [0.894, 0.813, 0.933, 0.903]}

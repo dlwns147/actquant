@@ -104,6 +104,9 @@ def rand_basis(n, K, r, gen, dev):
     return cholqr(torch.randn(n, K, r, generator=gen, device=dev, dtype=torch.float64)).float()
 
 
+FRAC = False       # addendum B2: scale the boundary column so the removed energy equals the target exactly (run186 --frac_match)
+
+
 def matched_removal(E, B, target, perm):
     """hook185.matched_removal for general sizes: orthogonal projection of E [b, H, K, V] onto span{b_1 c_1^T, .., b_{k-1} c_{k-1}^T,
     b_k (c_k on a column prefix of perm)} with ||dE||^2 ~= target [b, H]; B [b|1, H, K, m] ordered basis. Returns dE, attained [b, H]."""
@@ -120,7 +123,12 @@ def matched_removal(E, B, target, perm):
     lo = torch.where(ncol > 0, ccum.gather(-1, (ncol - 1).clamp_min(0)[..., None])[..., 0], torch.zeros_like(need))
     hi = ccum.gather(-1, ncol.clamp(max=Vd - 1)[..., None])[..., 0]
     take = torch.where((hi - need).abs() < (need - lo).abs(), ncol + 1, ncol)
-    colmask_p = torch.arange(Vd, device=E.device) < take[..., None]
+    ar = torch.arange(Vd, device=E.device)
+    if FRAC:
+        f = ((need - lo) / (hi - lo).clamp_min(1e-30)).clamp(0, 1).sqrt()
+        colmask_p = (ar < ncol[..., None]).float() + (ar == ncol[..., None]).float() * f[..., None]
+    else:
+        colmask_p = ar < take[..., None]
     colmask = torch.zeros_like(colmask_p); colmask[..., perm] = colmask_p
     w = full.float()[..., None].expand_as(c).clone()
     idx = torch.arange(B.shape[-1], device=E.device)

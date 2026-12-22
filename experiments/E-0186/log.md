@@ -132,3 +132,14 @@
 - 2026-12-22 18:42 result r48: Addendum A histories nemotron9: 24/24 usable, 2-3 turns each, t_b moved out of a user turn in 7 of 24 (history 4 not moved). End-of-turn ids checked in histories 0-4: each turn closed once (12, then newline, 11), no doubled end token. RTN 6-10 calibration launched (r53). qwen9 RTN 9/10 waits for an L40S slot.
 - 2026-12-22 18:45 result r50: Addendum B calibration qwen9, deployed-style codec (quad + 8-slot fp8 queue, uniform width), history 4: 2 bit KL(EX||R0) 2.834 nats/step (out of band); parity bitwise, peak 21.4 GB, 189 s.
 - 2026-12-22 18:45 result r51: Same, 3 bit: KL 0.0202 (0.96x of the 0.021 target, in band); parity bitwise. Width choice waits for 4 bit (r52) as the frozen rule compares all three.
+- 2026-12-22 18:49 result r52: Addendum B calibration qwen9 4 bit: KL 0.00812. Frozen band rule picks 3 bit. Pilot (histories 0-3) launched on RTXPro6000, same GPU type as the calibration.
+- 2026-12-22 18:49 run E-0186-r54 started (1 GPU x 0.3 h, code 9cfc79b4aa125644): addendum B pilot qwen9 deployed-style codec 3 bit history 0, all arms
+- 2026-12-22 18:49 run E-0186-r55 started (1 GPU x 0.3 h, code 9cfc79b4aa125644): addendum B pilot qwen9 deployed-style codec 3 bit history 1, all arms
+- 2026-12-22 18:49 run E-0186-r56 started (1 GPU x 0.3 h, code 9cfc79b4aa125644): addendum B pilot qwen9 deployed-style codec 3 bit history 2, all arms
+- 2026-12-22 18:49 run E-0186-r57 started (1 GPU x 0.3 h, code 9cfc79b4aa125644): addendum B pilot qwen9 deployed-style codec 3 bit history 3, all arms
+- 2026-12-22 18:52 result r54: Addendum B pilot qwen9 3 bit history 0 done rc 0; scored with histories 1-3 together.
+- 2026-12-22 18:52 result r49: Addendum A calibration qwen9 RTN, history 4: KL 6 bit 8.513, 7 bit 3.835, 8 bit 0.0387 (in band); parity bitwise. 9/10 bit launched; choice after them.
+- 2026-12-22 18:52 run E-0186-r58 started (1 GPU x 0.3 h, code 9cfc79b4aa125644): addendum A calibration qwen9 RTN 9,10 (one job)
+- 2026-12-22 18:53 result r55: Addendum B pilot qwen9 3 bit, one of histories 1-2, done rc 0; scored with all four together when r57 ends.
+- 2026-12-22 18:53 result r56: Addendum B pilot qwen9 3 bit, one of histories 1-2, done rc 0; scored with all four together when r57 ends.
+- 2026-12-22 18:59 result r57: Addendum B pilot qwen9 (Qwen3.5-9B, deployed-style codec, uniform 3 bit, n=4): frozen verdict INCONCLUSIVE, gate ENERGY failed (removed/target X 0.998, R 0.953, Xw 0.947; limit 0.95); PAR, FLOOR, DEN pass. Effect as measured: R0 KL 0.0184; X/F 0.885 [0.835,0.921]; X-R +0.0173 [0.0146,0.0224]; per history X/F 0.89/0.81/0.93/0.90. Controls removed ~5 % less energy than X; likely column-rounding in matched_removal (synthetic heavy columns reproduce 0.950). Addendum B2: exact matching, fresh histories 5-8.
