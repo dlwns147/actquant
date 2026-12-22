@@ -3,7 +3,8 @@
 from other models are input, never a gate; checks sit on results, not on intentions. This script keeps the records and starts runs and
 checks; it decides nothing. Run from the project root.
 
-  lab.py new "<question>" --goal "<charter sentence it serves>" --budget <GPU-h>   -> experiments/E-NNNN/log.md (prints the id)
+  lab.py new "<question>" --goal "<charter sentence it serves>" --budget <GPU-h>   -> experiments/E-NNNN/log.md (prints the id); starts `prior`
+  lab.py prior E-NNNN            one Codex call: has published work already answered its question (prior/kN/answer.md)? Input only; again after a rewrite
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
   lab.py run E-NNNN --gpus N --hours H [--on host:gpu,...] [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted word = a shell line)
                                  --on: the run owns those GPUs from start to end (a lock per host:gpu, shared by every project of this
@@ -18,10 +19,11 @@ checks; it decides nothing. Run from the project root.
                                  a decision before it is taken; the researcher answers each point with `lab.py answer E-NNNN vN "<..>"`.
                                  The first GPU run of an investigation opened after LAB_REVIEW_SINCE waits until a review is answered
                                  (user 12-20); nothing waits for agreement.
-  lab.py ideas E-NNNN [--angle decision|design|outside]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon when on
+  lab.py ideas E-NNNN [--angle decision|design|outside|problem]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon when on
                                  else Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
                                  facts.md if you wrote one, closed investigations), not the notebook: where gain is possible and how to
-                                 take it. Default all three angles; --angle for one. Input only: you decide and log what you take.
+                                 take it. The first full round adds `problem`: one author with the goal but without the question looks for
+                                 a better problem (prompts/lab_problem.md). Default all three angles; --angle for one. Input only: you decide and log what you take.
   lab.py read E-NNNN "<question, and what each outcome means>" --runs r3,r4   when runs a decision rests on have ended: Codex astra reads
                                  their raw outputs at the same time as you, blind to your reading (reads/aN/read.md); nothing waits for it.
   lab.py check E-NNNN <finding.md>  an independent check (Codex astra, read-only): consistent / problem / unclear, with the level it reached
@@ -108,7 +110,56 @@ def new(q: str, goal: str, budget: float) -> int:
     (d / "log.md").write_text(f"# {e} (lab investigation)\n- Question: {q.strip()}\n- Goal line: {goal.strip()}\n"
                               f"- Budget: {budget:g} GPU-h\n- Opened: {now()}\n\n## Notebook\n")
     print(e)
-    print(f"next: `lab.py ideas {e}` (gap -> hypothesis -> idea from the literature); the plan (plan.md) and the first GPU run rest on it", file=sys.stderr)
+    print(f"next: experiments/{e}/plan.md (what is measured first, against what, what each result changes); the first GPU run hands it to the partner. "
+          f"`lab.py ideas {e}` when a loss or a cause is in hand, or earlier if you want it", file=sys.stderr)
+    if not os.environ.get("KIT_NO_PRIOR"):
+        prior(e)
+    return 0
+
+
+def asked(d: Path) -> tuple:
+    """The question and the goal sentence, as the notebook's head has them now."""
+    t = (d / "log.md").read_text(errors="replace")
+    q, g = re.search(r"^- Question: (.*)", t, re.M), re.search(r"^- Goal line: (.*)", t, re.M)
+    return (q.group(1) if q else "?"), (g.group(1) if g else "?")
+
+
+def start(cmd: list, p: Path, kind: str, e: str, k: str) -> None:
+    """A model call of an investigation, detached, on the packet p: its end line comes from the wrapper, its pid is in calls_running.txt."""
+    if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
+        cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str((p / "answer.md").resolve())]
+    with (p / "call.log").open("w") as lf:
+        proc = subprocess.Popen(wrap(cmd, kind, e, k), stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True,
+                                env={**os.environ, "KIT_NO_HOOK": "1"})
+    with Path("process/calls_running.txt").open("a") as c:
+        c.write(f"{proc.pid} lab-{kind}-{e}-{k.replace('/', '-')} {(p / 'answer.md')}\n")
+
+
+def prior_ok(f: Path) -> bool:
+    """An answer of the prior-work check, not an error message: its first lines carry one of the three verdicts of prompts/lab_prior.md."""
+    return f.is_file() and bool(re.search(r"ANSWERED|PARTLY|NO CONTRARY EVIDENCE", f.read_text(errors="replace")[:400]))
+
+
+def prior_done(d: Path) -> Path | None:
+    """The newest answered check of the question as it is worded now; None while it runs, failed or the question was rewritten."""
+    q, g = asked(d)
+    for k in sorted((d / "prior").glob("k*"), key=lambda x: int(x.name[1:]), reverse=True):
+        if (k / "question.md").read_text(errors="replace") == f"Question: {q}\nGoal it serves: {g}\n":
+            return k / "answer.md" if prior_ok(k / "answer.md") else None
+    return None
+
+
+def prior(e: str) -> int:
+    """Has published work already answered the question? One call with nothing else to do (12-23: asked alone it found the paper on 4 of 4
+    answered questions; beside other tasks it was skipped, work/1223-problem-test, work/1222-papers)."""
+    d = exp(e)
+    q, g = asked(d)
+    p = d / "prior" / f"k{1 + len(list((d / 'prior').glob('k*')))}"
+    p.mkdir(parents=True)
+    (p / "question.md").write_text(f"Question: {q}\nGoal it serves: {g}\n")
+    (p / "PROMPT.md").write_text((KIT / "prompts" / "lab_prior.md").read_text())
+    start(["bash", "-c", f'source scripts/kit.sh; cx "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.jsonl").resolve()}"'], p, "prior", e, p.name)
+    print(f"prior-work check {p.name} started: {p}/answer.md in a few minutes (ENDED line); read it before the plan", file=sys.stderr)
     return 0
 
 
@@ -432,12 +483,12 @@ def alive(pid: str) -> bool:
 
 
 def ideas_done(d: Path):
-    """The newest ideas round with every call ended and at least one real answer (an empty, failed or running round is none)."""
+    """The newest ideas round with every call ended and at least one real answer (an empty, failed or running round is none, nor is the problem author alone)."""
     live = Path("process/calls_running.txt").read_text(errors="replace") if Path("process/calls_running.txt").is_file() else ""
     for r in sorted((d / "ideas").glob("i*"), key=lambda x: int(x.name[1:]) if x.name[1:].isdigit() else 0, reverse=True):
         tag = f"lab-ideas-{d.name}-{r.name}-"
         running = [ln for ln in live.splitlines() if tag in ln and (k := ln.split()[0].split("@")[0]).isdigit() and alive(k)]
-        if not running and any(a.stat().st_size > 200 for a in r.glob("*/answer.md")):
+        if not running and any(a.stat().st_size > 200 for a in r.glob("*/answer.md") if a.parent.name != "problem"):
             return r
     return None
 
@@ -581,18 +632,16 @@ def ideas(e: str, only: str = "") -> int:
     Claude Fable) rotate over the angles with each full call (process/lab_ideas_turn). Each reads a frozen packet, not the notebook
     (Codex review 12-21: the notebook anchors them on the researcher's favourite). Input only: nothing selects or votes."""
     d = exp(e)
-    if only and only not in ANGLES:
-        return die(f"--angle: one of {', '.join(ANGLES)}")
+    if only and only not in (*ANGLES, "problem"):
+        return die(f"--angle: one of {', '.join(ANGLES)}, problem")
     turn_f = Path("process/lab_ideas_turn")
     turn = int(turn_f.read_text().strip() or 0) if turn_f.is_file() else 0
     third = "gemini" if gemini_on() else "fable"
     models = ("codex", "claude", third)                     # model k takes angle (turn + k) % 3
-    pick = {ANGLES[(turn + k) % 3]: m for k, m in enumerate(models)}
+    pick = {ANGLES[(turn + k) % 3]: m for k, m in enumerate(models)} | {"problem": "codex"}
     n = 1 + len(list((d / "ideas").glob("i*"))) if (d / "ideas").is_dir() else 1
     base = d / "ideas" / f"i{n}"
-    t = (d / "log.md").read_text(errors="replace")
-    q = re.search(r"^- Question: (.*)", t, re.M)
-    g = re.search(r"^- Goal line: (.*)", t, re.M)
+    q, g = asked(d)
     res = (d / "results.jsonl").read_text(errors="replace") if (d / "results.jsonl").is_file() else "(none yet)\n"
     known = []
     for x in sorted(closed_exps()):
@@ -601,33 +650,31 @@ def ideas(e: str, only: str = "") -> int:
             known.append(f"- {x}: {t}" + (f" (provisional: check {', '.join(f'{c} {v}' for c, v in p_)})" if p_ else "") + "\n")
     learned_txt = "".join(known)
     template = (KIT / "prompts" / "lab_ideas.md").read_text()
+    full = any(len(list(i.glob("*/PROMPT.md"))) >= len(ANGLES) for i in (d / "ideas").glob("i*"))
+    problem = "problem"                                       # gets the goal without the question or the facts (user 12-23): an author of its own,
+    #                                                           since the three angles need the measured failure (E-0190 came from it)
     started = []
-    for a in ([only] if only else ANGLES):
+    for a in ([only] if only else ANGLES if full else (*ANGLES, problem)):
         m, p = pick[a], base / a
         p.mkdir(parents=True)
-        (p / "question.md").write_text(f"# {e}\n\nQuestion: {q.group(1) if q else '?'}\nGoal sentence: {g.group(1) if g else '?'}\n\n## Scored results\n{res}")
+        if a == problem:
+            (p / "goal.md").write_text(f"Goal sentence: {g}\n")
+        else:
+            (p / "question.md").write_text(f"# {e}\n\nQuestion: {q}\nGoal sentence: {g}\n\n## Scored results\n{res}")
         for src, dst in (("CHARTER.md", "CHARTER.md"), ("process/goal_sources.md", "user_words.md"), (f"{d}/facts.md", "facts.md")):
-            if Path(src).is_file():
+            if Path(src).is_file() and not (a == problem and dst == "facts.md"):
                 (p / dst).write_text(Path(src).read_text(errors="replace"))
         (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
         (p / "gap.md").write_text((KIT / "prompts" / "gap.md").read_text())
         subprocess.run([sys.executable, str(HERE / "tried.py"), str(p)], capture_output=True, timeout=120)   # failed / rejected / untested, nearest first
         tf = p / "tried.md"
         tf.write_text((tf.read_text(errors="replace") if tf.is_file() else "") + "\n## Closed lab investigations (what they learned)\n" + (learned_txt or "(none)\n"))
-        (p / "PROMPT.md").write_text(template.replace("@ANGLE@", angle_text(a)))
+        (p / "PROMPT.md").write_text((KIT / "prompts" / "lab_problem.md").read_text() if a == problem else template.replace("@ANGLE@", angle_text(a)))
         call = {"codex": f'cx "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.jsonl").resolve()}"',
                 "claude": f'CL_ROOT="$PWD" cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
                 "fable": f'CL_ROOT="$PWD" CL_MODEL=fable cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
                 "gemini": f'CL_ROOT="$PWD" gm "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}" idea_author'}[m]
-        cmd = ["bash", "-c", f"source scripts/kit.sh; {call}"]
-        if os.environ.get("LAB_CHECK_CMD"):                   # tests: never a real model
-            cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str((p / "answer.md").resolve())]
-        cmd = wrap(cmd, "ideas", e, f"i{n}/{a}")
-        with (p / "call.log").open("w") as lf:
-            proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True,
-                                    env={**os.environ, "KIT_NO_HOOK": "1"})
-        with Path("process/calls_running.txt").open("a") as c:
-            c.write(f"{proc.pid} lab-ideas-{e}-i{n}-{a} {(p / 'answer.md')}\n")
+        start(["bash", "-c", f"source scripts/kit.sh; {call}"], p, "ideas", e, f"i{n}/{a}")
         started.append(f"{a}={'Codex astra' if m == 'codex' else 'Claude Opus' if m == 'claude' else 'Claude Fable' if m == 'fable' else 'Gemini Neon'}")
     if not only:
         turn_f.write_text(f"{turn + 1}\n")
@@ -724,7 +771,12 @@ def ended(kind: str, e: str, k: str) -> None:
         (d / "ideas" / r / a / "ended").write_text(now() + "\n")
         if all((x / "ended").is_file() for x in (d / "ideas" / r).iterdir() if x.is_dir()):
             got = sum(1 for x in (d / "ideas" / r).glob("*/answer.md") if x.stat().st_size > 200)
-            news(f"ENDED {at} ideas {e} {r} ({got} answers): read ideas/{r}/*/answer.md, then write the plan")
+            news(f"ENDED {at} ideas {e} {r} ({got} answers): read ideas/{r}/*/answer.md; the notebook says what you take, set aside and why")
+    elif kind == "prior":
+        f = d / "prior" / k / "answer.md"
+        ok = prior_ok(f)
+        news(f"ENDED {at} prior {e} {k}: read prior/{k}/answer.md (has published work answered the question?) before the plan; one notebook line says what it changes" if ok
+             else f"ENDED {at} prior {e} {k} FAILED (prior/{k}/call.log): `lab.py prior {e}` asks again")
 
 
 def wrap(cmd: list, kind: str, e: str, k: str) -> list:
@@ -831,6 +883,8 @@ def main(a: list) -> int:
         return close(r[0], " ".join(r[1:]))
     if c == "ideas" and r:
         return ideas(r[0], opt("--angle", "") or "")
+    if c == "prior" and len(r) == 1:
+        return prior(r[0])
     if c == "news" and r:
         news(" ".join(r))
         return 0

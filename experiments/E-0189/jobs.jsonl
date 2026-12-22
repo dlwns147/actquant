@@ -47,3 +47,10 @@
 {"run_id": "E-0189-slurm-main_06", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T00:20:20+09:00"}
 {"run_id": "E-0189-slurm-main_03", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 4747, "at": "2026-12-23T00:35:51+09:00"}
 {"run_id": "E-0189-r6", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797953761, "from": "log", "start": 1797945879, "gpu_h": 2.1894}
+{"run_id": "E-0189-slurm-main_04", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 4725, "at": "2026-12-23T01:06:03+09:00"}
+{"run_id": "E-0189-r7", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797955586, "from": "log", "start": 1797945879, "gpu_h": 2.6964}
+{"run_id": "E-0189-slurm-main_05", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 4724, "at": "2026-12-23T01:17:03+09:00"}
+{"run_id": "E-0189-r8", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797956246, "from": "log", "start": 1797945899, "gpu_h": 2.8742}
+{"run_id": "E-0189-slurm-main_06", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 4743, "at": "2026-12-23T01:39:23+09:00"}
+{"run_id": "E-0189-r10", "event": "where", "where": "local"}
+{"run_id": "E-0189-r10", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797957574, "from": "log", "start": 1797952763, "gpu_h": 1.3364}

@@ -1,0 +1,1 @@
+- 2cee776: ask the user once, in plain Korean, how far this project may look for new problems (inside the goal / adjacent areas / anywhere) and write their answer in CHARTER.md section 2 as `- Search for problems: ...`; until they answer, inside the goal

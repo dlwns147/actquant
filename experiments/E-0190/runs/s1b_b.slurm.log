@@ -1,0 +1,8 @@
+START 1797954053 n99
+[br190] bdr: 48 rows, 359604 writes, codes changed 0.0318, error energy x 1.107
+b03 ok
+[br190] bdr: 48 rows, 330501 writes, codes changed 0.0317, error energy x 1.107
+b02 ok
+[br190] bdr: 48 rows, 289994 writes, codes changed 0.0316, error energy x 1.105
+b01 ok
+EXIT 0 1797955220

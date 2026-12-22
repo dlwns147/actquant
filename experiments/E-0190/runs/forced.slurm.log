@@ -1,0 +1,27 @@
+START 1797955828 n100
+smoke ok
+HX ok
+EX ok
+all 0-63 {'HX_kl_per_token': 0.00454, 'RSR/HX': [0.901, 0.901, 0.901], 'FLIP/HX': [1.592, 1.592, 1.592], 'BDR/HX': [0.981, 0.981, 0.981], 'dlp_think HX': -0.084, 'dlp_think RSR': 0.247, 'dlp_think FLIP': 0.048, 'dlp_think BDR': -0.123}
+all 0-63 {'HX_kl_per_token': 0.00454, 'RSR/HX': [0.901, 0.901, 0.901], 'FLIP/HX': [1.592, 1.592, 1.592], 'BDR/HX': [0.981, 0.981, 0.981], 'dlp_think HX': -0.084, 'dlp_think RSR': 0.247, 'dlp_think FLIP': 0.048, 'dlp_think BDR': -0.123}
+HX 0-63 {'HX_kl_per_token': 0.00454, 'RSR/HX': [0.901, 0.901, 0.901], 'FLIP/HX': [1.592, 1.592, 1.592], 'BDR/HX': [0.981, 0.981, 0.981], 'dlp_think HX': -0.084, 'dlp_think RSR': 0.247, 'dlp_think FLIP': 0.048, 'dlp_think BDR': -0.123}
+HX 0-63 {'HX_kl_per_token': 0.00454, 'RSR/HX': [0.901, 0.901, 0.901], 'FLIP/HX': [1.592, 1.592, 1.592], 'BDR/HX': [0.981, 0.981, 0.981], 'dlp_think HX': -0.084, 'dlp_think RSR': 0.247, 'dlp_think FLIP': 0.048, 'dlp_think BDR': -0.123}
+all 0-256 {'HX_kl_per_token': 0.01507, 'RSR/HX': [0.679, 0.619, 0.735], 'FLIP/HX': [1.176, 1.068, 1.264], 'BDR/HX': [0.94, 0.85, 1.014], 'dlp_think HX': 0.118, 'dlp_think RSR': 0.104, 'dlp_think FLIP': 0.194, 'dlp_think BDR': -0.069}
+all 256-1024 {'HX_kl_per_token': 0.04245, 'RSR/HX': [0.708, 0.657, 0.757], 'FLIP/HX': [1.231, 1.184, 1.269], 'BDR/HX': [1.223, 1.121, 1.353], 'dlp_think HX': 0.163, 'dlp_think RSR': 0.126, 'dlp_think FLIP': 0.422, 'dlp_think BDR': 0.163}
+all 1024-2048 {'HX_kl_per_token': 0.05598, 'RSR/HX': [0.652, 0.613, 0.691], 'FLIP/HX': [1.106, 1.061, 1.156], 'BDR/HX': [1.457, 1.402, 1.514], 'dlp_think HX': 0.395, 'dlp_think RSR': 0.33, 'dlp_think FLIP': 0.687, 'dlp_think BDR': 0.382}
+all 2048-4096 {'HX_kl_per_token': 0.05995, 'RSR/HX': [0.685, 0.654, 0.712], 'FLIP/HX': [1.108, 1.074, 1.142], 'BDR/HX': [1.543, 1.47, 1.619], 'dlp_think HX': 0.518, 'dlp_think RSR': 0.324, 'dlp_think FLIP': 0.829, 'dlp_think BDR': 0.519}
+all 4096-6143 {'HX_kl_per_token': 0.06739, 'RSR/HX': [0.726, 0.706, 0.748], 'FLIP/HX': [1.061, 1.035, 1.087], 'BDR/HX': [1.562, 1.494, 1.634], 'dlp_think HX': 0.547, 'dlp_think RSR': 0.254, 'dlp_think FLIP': 0.82, 'dlp_think BDR': 0.501}
+all 0-6143 {'HX_kl_per_token': 0.05771, 'RSR/HX': [0.698, 0.678, 0.717], 'FLIP/HX': [1.102, 1.079, 1.125], 'BDR/HX': [1.5, 1.456, 1.541], 'dlp_think HX': 0.446, 'dlp_think RSR': 0.267, 'dlp_think FLIP': 0.725, 'dlp_think BDR': 0.421}
+HX 0-256 {'HX_kl_per_token': 0.01444, 'RSR/HX': [0.652, 0.561, 0.739], 'FLIP/HX': [1.17, 1.016, 1.291], 'BDR/HX': [0.904, 0.765, 1.02], 'dlp_think HX': 0.132, 'dlp_think RSR': 0.138, 'dlp_think FLIP': 0.171, 'dlp_think BDR': -0.058}
+HX 256-1024 {'HX_kl_per_token': 0.04005, 'RSR/HX': [0.713, 0.639, 0.785], 'FLIP/HX': [1.241, 1.187, 1.287], 'BDR/HX': [1.228, 1.091, 1.424], 'dlp_think HX': 0.209, 'dlp_think RSR': 0.17, 'dlp_think FLIP': 0.458, 'dlp_think BDR': 0.21}
+HX 1024-2048 {'HX_kl_per_token': 0.05307, 'RSR/HX': [0.631, 0.586, 0.687], 'FLIP/HX': [1.112, 1.042, 1.198], 'BDR/HX': [1.439, 1.35, 1.52], 'dlp_think HX': 0.372, 'dlp_think RSR': 0.324, 'dlp_think FLIP': 0.629, 'dlp_think BDR': 0.326}
+HX 2048-4096 {'HX_kl_per_token': 0.05551, 'RSR/HX': [0.642, 0.604, 0.685], 'FLIP/HX': [1.079, 1.027, 1.138], 'BDR/HX': [1.489, 1.398, 1.601], 'dlp_think HX': 0.492, 'dlp_think RSR': 0.299, 'dlp_think FLIP': 0.833, 'dlp_think BDR': 0.475}
+HX 4096-6143 {'HX_kl_per_token': 0.06059, 'RSR/HX': [0.724, 0.701, 0.751], 'FLIP/HX': [1.093, 1.065, 1.119], 'BDR/HX': [1.537, 1.422, 1.662], 'dlp_think HX': 0.471, 'dlp_think RSR': 0.109, 'dlp_think FLIP': 0.713, 'dlp_think BDR': 0.385}
+HX 0-6143 {'HX_kl_per_token': 0.05315, 'RSR/HX': [0.678, 0.654, 0.704], 'FLIP/HX': [1.106, 1.069, 1.148], 'BDR/HX': [1.468, 1.399, 1.527], 'dlp_think HX': 0.415, 'dlp_think RSR': 0.217, 'dlp_think FLIP': 0.685, 'dlp_think BDR': 0.365}
+EX 0-256 {'HX_kl_per_token': 0.0157, 'RSR/HX': [0.704, 0.637, 0.778], 'FLIP/HX': [1.181, 1.019, 1.303], 'BDR/HX': [0.974, 0.864, 1.052], 'dlp_think HX': 0.105, 'dlp_think RSR': 0.07, 'dlp_think FLIP': 0.216, 'dlp_think BDR': -0.079}
+EX 256-1024 {'HX_kl_per_token': 0.04486, 'RSR/HX': [0.703, 0.634, 0.767], 'FLIP/HX': [1.222, 1.141, 1.28], 'BDR/HX': [1.217, 1.091, 1.397], 'dlp_think HX': 0.118, 'dlp_think RSR': 0.082, 'dlp_think FLIP': 0.386, 'dlp_think BDR': 0.116}
+EX 1024-2048 {'HX_kl_per_token': 0.05889, 'RSR/HX': [0.671, 0.612, 0.724], 'FLIP/HX': [1.101, 1.045, 1.158], 'BDR/HX': [1.473, 1.408, 1.558], 'dlp_think HX': 0.417, 'dlp_think RSR': 0.336, 'dlp_think FLIP': 0.744, 'dlp_think BDR': 0.439}
+EX 2048-4096 {'HX_kl_per_token': 0.06439, 'RSR/HX': [0.721, 0.698, 0.741], 'FLIP/HX': [1.134, 1.1, 1.169], 'BDR/HX': [1.59, 1.492, 1.69], 'dlp_think HX': 0.544, 'dlp_think RSR': 0.348, 'dlp_think FLIP': 0.825, 'dlp_think BDR': 0.564}
+EX 4096-6143 {'HX_kl_per_token': 0.07419, 'RSR/HX': [0.728, 0.696, 0.762], 'FLIP/HX': [1.035, 1.002, 1.068], 'BDR/HX': [1.583, 1.512, 1.662], 'dlp_think HX': 0.623, 'dlp_think RSR': 0.398, 'dlp_think FLIP': 0.927, 'dlp_think BDR': 0.617}
+EX 0-6143 {'HX_kl_per_token': 0.06227, 'RSR/HX': [0.714, 0.688, 0.738], 'FLIP/HX': [1.098, 1.07, 1.124], 'BDR/HX': [1.528, 1.478, 1.583], 'dlp_think HX': 0.478, 'dlp_think RSR': 0.318, 'dlp_think FLIP': 0.765, 'dlp_think BDR': 0.478}
+EXIT 0 1797956481

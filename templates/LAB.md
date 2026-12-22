@@ -14,14 +14,18 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
 - The unit is an investigation: one question serving a sentence of CHARTER.md, opened with
   `python3 scripts/lab.py new "<question>" --goal "<the charter sentence>" --budget <GPU-h>`. It lives in experiments/E-NNNN/
   (log.md = your notebook, code/, runs/). It runs until it has a scored answer (a win, a clean loss, or a measured reason it cannot be
-  answered), then `lab.py close E-NNNN "<what was learned>"`. Changing your mind, the design or the hypothesis inside it is normal: log it.
+  answered), then `lab.py close E-NNNN "<what was learned; the loss that remains and the cheapest experiment on it>"`: a loss still worth having becomes a candidate problem. Changing your mind, the design or the hypothesis inside it is normal: log it.
   Two or three investigations at once at most; finish before opening more.
-- Keep questions in flight: get to a measured number fast, the smallest run that can tell your idea from the current best on the goal's
-  own measure, on code that exists, before building anything large. Run independent conditions at once wherever compatible GPUs and
+- Before `lab.py new`, choose the problem by prompts/gap.md: what the strongest methods still lose, and what is important but under-studied, side by side (RESEARCH.md Candidate problems),
+  within the search the charter allows. Then: size of the loss -> cause -> several ideas, one that makes the shared assumption unnecessary -> the crudest version
+  against the strongest and the strongest with the simplest fix -> proof at equal tuning and cost, predicted in advance on a second model or task. A step whose answer is
+  on record is not run again; where the charter's acceptance is not a win (a proof, a bound, an explanation), that is the end point.
+- How far the search may go is the user's (CHARTER.md `Search for problems`). No answer of theirs written there: ask them once (inside the goal / adjacent areas / anywhere) and write it; until then inside the goal.
+- Keep questions in flight: get to a measured number fast, on the goal's own measure and code that exists, before building anything large. The first
+  runs may only measure: the strongest methods tuned, or a grid of conditions with the raw outputs read; say in the plan what ends the tuning. Run independent conditions at once wherever compatible GPUs and
   the budget allow; one after another only for a real dependency (an earlier result changes a later run) or a resource limit (disk,
   memory, a stack only one machine has), said in the notebook. Free GPUs buy another useful question, design or first test, never more
-  seeds or settings of a test that ran; a faithful rebuild of a published rival, more seeds, more settings come when a result is worth
-  claiming.
+  seeds or settings of a test that ran; more seeds and settings come when a result is worth claiming.
 - Every GPU run starts with `python3 scripts/lab.py run E-NNNN --gpus N --hours H --note "<what it tells>" -- <cmd>` (detached, with
   code snapshot and provenance; refused past the budget: `lab.py budget E-NNNN <GPU-h>` with a notebook line why). Never `nohup` or `&`.
   GPUs: only those this machine's block of process/sites.md gives the project; check they are free first. On named GPUs add
@@ -41,18 +45,19 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   A `CHECK` line says it reads the records differently: `lab.py close E-NNNN "<the sentence, corrected, or kept with why>"` once more is the
   last word. Only a finding whose runs a partner answer has read enters RESEARCH.md Results or claims.jsonl, with the narrower of the two statements
   where you still differ.
-- An investigation opened before 12-22 23:00 keeps the old commands until it closes (`lab.py` lists them): `review` + `answer` for a plan or a
+- An investigation opened before 12-22 23:00 keeps the old commands until it closes (`lab.py` lists them): an ideas round before the plan, `review` + `answer` for a plan or a
   change of course, `read` when runs a decision rests on have ended, `check` + `answer` for a finding.
-- An investigation's plan starts from `lab.py ideas E-NNNN` (user 12-21): blind authors search the live literature and our records
-  for the gap, the hypothesis against its strongest rival, the test that kills it, and ideas with their nearest published prior
-  (prompts/gap.md). Your question is provisional until then: they also say whether it can serve the goal or a better one exists; keep it or
-  rewrite the Question line of log.md, a notebook line says why. Then write experiments/E-NNNN/plan.md: question, design, comparison, what each result changes,
-  budget, what you take from the ideas, what you set aside and why. The first `lab.py run` with a GPU hands it to the partner and asks you to
-  run again after its answer (about 2 minutes; go on with independent work). Run the ideas again when a result kills the current design
-  (`--angle <one>` to reopen one direction); add experiments/E-NNNN/facts.md first (incumbent, measured deficit, raw cases) if the
-  records do not hold them.
+- `lab.py new` starts one separate check of whether published work already answers the question (Codex, about 3 minutes; `ENDED ... prior`): read it before the plan
+  and say in the notebook what it changes. Advice: `ANSWERED` means take that answer or say what is still open. After rewriting the Question line: `lab.py prior E-NNNN`.
+- Write experiments/E-NNNN/plan.md: question, what is measured first and against what, what each result changes, budget. The first `lab.py run` with a GPU hands it to
+  the partner and asks you to run again after its answer (about 2 minutes; go on with independent work). No idea is needed to start measuring.
+- Ideas come from `lab.py ideas E-NNNN` (user 12-21), when a loss, a failure or a cause is in hand, or earlier when you want them: blind authors on the angles of
+  prompts/idea_angles.md. Write experiments/E-NNNN/facts.md first (the strongest methods with our numbers, the measured loss, raw failures): they start from it. The first round
+  adds a fourth author who gets the goal without your question and looks for a better problem: take it, or keep it as a candidate. Your question is provisional until then. The
+  notebook says what you take, set aside and why. When a design dies and a worthwhile loss remains, run them again with the raw failure in
+  facts.md, and choose between the authors' explanations by the cheapest intervention on which their predictions differ (`--angle <one>` for one direction).
 - Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable, blind, on the
-  chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
+  chain problem -> cause -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
   status hook; also the Resume and process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
   (the progress toward the goal, its root cause, the comparisons) under its direction (D ids: what to do next, why, the decisive test), and a
   blocker (B id) only when the running step cannot answer its question.
@@ -65,8 +70,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   Codex: `source scripts/kit.sh; cxs <folder> <out.md> <log>` (gpt-6.2-sol; a folder with PROMPT.md and the files it needs).
   Fable for a hard derivation or proof, or a design you are stuck on: an Agent call with model "fable", or `CL_MODEL=fable cl
   <folder> <out.md> <log>`. Top models (Opus, Fable, astra) at effort medium or lower. One notebook line per use, with why.
-- You own each investigation: you launch its runs (`lab.py run`), read their results and decide what follows; independent conditions
-  run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (code, derivations). An agent
+- You own each investigation: you launch its runs (`lab.py run`), read their results and decide what follows. Delegate bounded work freely and in parallel (code, derivations). An agent
   runs on Sonnet unless the call names a model: name opus (fable for a hard derivation) when a plausible mistake could change a research
   conclusion and escape the checks already planned, often new measurement, scoring or generation logic, a method's core, a derivation,
   the cause of an unexpected result. When Sonnet gets stuck or makes a reasoning error (not a slip), hand the task and what was
@@ -78,7 +82,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   change one small thing and measure it in place of finding the cause.
 - Research quality is yours: compare on the goal's own measure against the strongest result on record; never judge by the average
   alone (split by task, model, setting, constraint; read outputs, tokens, logits); no heuristic, incremental or superficial idea
-  when a principled one is in reach; a model or theory is credited only after it predicted something measured.
+  when a principled one is in reach; an empirical model or theory is credited only after it predicted something measured.
 - Spend: GPU-h by the budgets; no rule limits model calls you find useful, but say what a call bought in the notebook.
 
 ## The user steers
@@ -100,7 +104,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   and push the records (`git add -A && git commit -m ... && git push`).
 - While runs, reviews or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's owner, process/owner.json, until it is closed; hooks/status-hook.py):
-  `ENDED` (a run, check, review or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
+  `ENDED` (a run, check, review, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
   delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own

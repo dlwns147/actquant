@@ -113,3 +113,26 @@
   budget, what you take from the ideas, what you set aside and why. The first `lab.py run` with a GPU hands it to the partner and asks you to
   run again after its answer (about 2 minutes; go on with independent work). Run the ideas again when a result kills the current design
   its own GPUs; a run whose command is `sbatch ...` ends when its Slurm job ends, no `--wait` needed); someone else's job on the GPU is not seen.
+  answered), then `lab.py close E-NNNN "<what was learned; the loss that remains and the cheapest experiment on it>"`: a loss still worth having becomes a candidate problem. Changing your mind, the design or the hypothesis inside it is normal: log it.
+- Before `lab.py new`, choose the problem by prompts/gap.md: what the strongest methods still lose, and what is important but under-studied, side by side (RESEARCH.md Candidate problems),
+  within the search the charter allows. Then: size of the loss -> cause -> several ideas, one that makes the shared assumption unnecessary -> the crudest version
+  against the strongest and the strongest with the simplest fix -> proof at equal tuning and cost, predicted in advance on a second model or task. A step whose answer is
+  on record is not run again; where the charter's acceptance is not a win (a proof, a bound, an explanation), that is the end point.
+- How far the search may go is the user's (CHARTER.md `Search for problems`). No answer of theirs written there: ask them once (inside the goal / adjacent areas / anywhere) and write it; until then inside the goal.
+- Keep questions in flight: get to a measured number fast, on the goal's own measure and code that exists, before building anything large. The first
+  runs may only measure: the strongest methods tuned, or a grid of conditions with the raw outputs read; say in the plan what ends the tuning. Run independent conditions at once wherever compatible GPUs and
+  seeds or settings of a test that ran; more seeds and settings come when a result is worth claiming.
+- An investigation opened before 12-22 23:00 keeps the old commands until it closes (`lab.py` lists them): an ideas round before the plan, `review` + `answer` for a plan or a
+- `lab.py new` starts one separate check of whether published work already answers the question (Codex, about 3 minutes; `ENDED ... prior`): read it before the plan
+  and say in the notebook what it changes. Advice: `ANSWERED` means take that answer or say what is still open. After rewriting the Question line: `lab.py prior E-NNNN`.
+- Write experiments/E-NNNN/plan.md: question, what is measured first and against what, what each result changes, budget. The first `lab.py run` with a GPU hands it to
+  the partner and asks you to run again after its answer (about 2 minutes; go on with independent work). No idea is needed to start measuring.
+- Ideas come from `lab.py ideas E-NNNN` (user 12-21), when a loss, a failure or a cause is in hand, or earlier when you want them: blind authors on the angles of
+  prompts/idea_angles.md. Write experiments/E-NNNN/facts.md first (the strongest methods with our numbers, the measured loss, raw failures): they start from it. The first round
+  adds a fourth author who gets the goal without your question and looks for a better problem: take it, or keep it as a candidate. Your question is provisional until then. The
+  notebook says what you take, set aside and why. When a design dies and a worthwhile loss remains, run them again with the raw failure in
+  facts.md, and choose between the authors' explanations by the cheapest intervention on which their predictions differ (`--angle <one>` for one direction).
+  chain problem -> cause -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
+- You own each investigation: you launch its runs (`lab.py run`), read their results and decide what follows. Delegate bounded work freely and in parallel (code, derivations). An agent
+  when a principled one is in reach; an empirical model or theory is credited only after it predicted something measured.
+  `ENDED` (a run, check, review, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and

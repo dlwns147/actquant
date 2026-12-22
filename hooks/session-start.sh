@@ -151,7 +151,7 @@ if m is not None:
     if len(keep) < len(items):
         out.append(f"... {len(items) - len(keep)} older items not shown: read process/memory.md")
         tidy.append(f"TIDY: memory has {len(items) - len(keep)} items the Resume cannot show: mtidy")
-out += ["", "Lab: `python3 scripts/lab.py` (new, log, run, result, ideas, review, check, close, choose, status). No wait: ends, reviews, "
+out += ["", "Lab: `python3 scripts/lab.py` (new, prior, log, run, result, ideas, review, check, close, choose, status). No wait: ends, reviews, "
         "checks owed and IDLE come by themselves to the session opened last (process/owner.json)."]
 
 text = cap("\n".join(out[:3] + tidy + out[3:]), LIMIT - 200, "RESEARCH.md / process/directives.md")

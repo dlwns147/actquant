@@ -1,0 +1,1 @@
+bash experiments/E-0190/code/sjobcmd190.sh g_a 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/run190g.sh smoke n-G7 n-G7M3 n-F3'

@@ -10,7 +10,9 @@ What is new is at the end. Read only: short read-only scripts on saved files are
   reading of the same runs. Look for the strongest alternative, including that the question or the comparison cannot give the answer the
   user wants.
 - New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
-- A plan: whether its gap and hypothesis rest on the sources cited, the nearest prior, the rival left untested, whether the test can kill it.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate prior-work check when there is one: use it, do not repeat it.
 - Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
   test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
 - You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.

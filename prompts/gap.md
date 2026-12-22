@@ -1,41 +1,40 @@
-# Gap, hypothesis, solution: what each is (the one definition: idea authors, reviews and the researcher use it)
+# Problem, hypothesis, solution: what each is (the one definition: idea authors, reviews and the researcher use it)
 
-## Gap: an unresolved question that matters
-One of:
-- two recent papers that disagree, or a result that contradicts the field's standard account;
-- a recent result whose explanation is assumed, not tested, and a rival explanation predicts something else;
-- a limitation or failure a recent paper reports and leaves unexplained, not relied on fully: a stated limitation is the authors' view, weigh it against what you can check;
-- an observation of ours that the best published account cannot explain;
-- a method whose design follows from an established mechanism (ours, audited, or published) or from a failure a recent
-  paper reports, where the charter allows methods.
-It matters when its answer changes what the field believes or does. A gap does **not** need its cause, a method, the size of the gain or a budget.
+## Problem worth work (the gap)
+All three:
+1. someone's decision or cost depends on it, outside this project too;
+2. a large effect is measured, or can be measured cheaply, that the best thing available today, properly tuned, does not remove;
+3. we can get information about it that others do not have.
 
-**Start from an unresolved question that matters**, from any source: papers that disagree, a stated limitation, a
-prediction, or a failure we measured; say which source generated it. **Measured damage is required for a method
-whose value is repairing a deficit**: `areas.md` (when present) gives per area the strongest recipe we measured on our
-units, its cost, its outcome, the damage it leaves and where; such a method says what it changes on those damaged
-units and why that could close a meaningful share; with no measurement there, say what the baseline run must show
-first. **"An existing method fails here"** is a research gap only when (a) the baseline ran faithfully (released
-recipe or stated deviations, its tuning and calibration allowance, matched cost) and (b) it contradicts the paper on
-its own setting (reproduce the closest published row within a tolerance first), or it fails in a setting practitioners
-actually use that the paper did not test (cite why the setting matters), or an intervention separates the rival
-explanations on fresh units. First check that an existing remedy, an implementation fix or a simple control does not
-remove the deficit; otherwise it is a local engineering issue, not a gap. A theory goal the charter sets keeps its route (prediction before method). For a component the charter marks
-`deliverable: math`, the candidate is a statement to prove: the model, the proposition, its assumptions and a proof
-sketch; measurements appear only as checks of named assumptions or constants, never as the test of the candidate.
+Two ways in, compared side by side:
+- **The strongest methods of an important task**: where do they still lose much, and which assumption do they share? Take the strongest, tuned and
+  faithful (released recipe or stated deviations, matched cost), and another only where it could change what is done next; say before measuring what ends the tuning. Replace a part by an ideal version to see how much returns, then by one that uses only information
+  a real method would have: the second is the prize. A deficit that tuning, an existing remedy or a simple control removes is an engineering issue; the remedy becomes the strongest method.
+- **Important but under-studied**: something many people decide or pay for where evidence is thin. Signals: costs and workarounds in real use (deployments, issues,
+  defaults), a belief everyone acts on and nobody tested, two results in conflict, an order that reverses under other conditions, a metric or an average that hides the
+  outcome, a variable left out, one cause behind methods treated as different, things that became possible recently, parts studied apart but used together. "Nobody
+  studied it" alone is a warning: it may be worthless, solved under another name, or impossible; say which of these is excluded and how. The strongest method there is what people do today, however simple.
 
-## Hypothesis: a candidate answer to the gap
-A mechanism or model that predicts something the strongest published account does not, on the same units and endpoint: a number or a direction, the result that
-would refute it, and the cheapest test that decides between the two. An observation, a disagreement or an absence restated is not a hypothesis.
+A surprise in our own records counts when it meets the three; repeat it independently before much is spent on it. A problem needs no cause, method or size of gain yet.
 
-## Solution: a method that follows from the mechanism
-It changes a decision the strongest existing method takes wrongly. It gives the rule or equation, the principle it follows from and its assumptions, one concrete
-case where the two choose differently, where and why it beats the strongest existing method at matched cost (as the charter defines cost), and the closest
-published method with the difference. A tuned knob, or known parts put together without a reason, is not one. Theory, empirical work and derived methods all count.
+**Prior work** is judged by claim, cause and condition, not by topic: same claim and same decision, the question is answered; explanation missing, opposite result under
+other conditions, or a fundamental limit of the known remedy, it is open. A limitation the authors state is their view; look for the one they do not see: what must hold for
+the claim, when the method does harm, whether the conclusion holds at another size of model or data, whether the claimed cause is the cause, a handicapped baseline, whether a stripped version does the same.
+
+**Choosing**: compare candidates by their weakest side (consequence, evidence that the effect is there, openness, generality, a simple fix defeats it, whether the GPU-h at hand can decide it), never by a total; the
+first measurement tests that side. A theory goal the charter sets keeps its route (prediction before method): there a counterexample or a missing assumption is a problem. For a component marked
+`deliverable: math`, the candidate is a statement to prove: the model, the proposition, its assumptions and a proof sketch; measurements only check named assumptions or constants.
+
+## Hypothesis: a candidate cause
+A mechanism or model that predicts something the strongest rival account does not, on the same units and endpoint: a number or a direction, the result that
+would refute it, and the cheapest intervention that decides between the two. An observation, a disagreement or an absence restated is not a hypothesis.
+
+## Solution: a method that follows from the cause
+It takes rightly a decision the strongest existing method takes wrongly, or makes that decision or the assumption under it unnecessary. It gives the rule, equation or design, the principle
+it follows from and its assumptions, one concrete case where the two behave differently, where and why it beats the strongest method, and the strongest with the simplest fix, at matched cost (as the
+charter defines cost), and the closest published method with the difference. A tuned knob, or known parts put together without a reason, is not one. Theory, empirical work and derived methods all count.
 
 ## Judge the three apart
-1. Is the question open? No only when a cited passage or our own record answers it on these units, endpoint and cost.
-2. Does the hypothesis or solution hold (the rival account, the counterexample, novelty)?
-3. Is it worth the work (what the field does differently, the most the final score could gain, the cost)?
-
-A no at 2 or 3 retires that answer, never the question: it stays on record as open. "There is no gap" is said only when every question found has a no at 1.
+1. Is the problem open and worth work? Not when a cited passage or our own record already gives the answer and the decision, or when the effect is measured small.
+2. Does the hypothesis or solution hold (the rival account, the counterexample, novelty)? A no retires that answer, not the problem.
+3. Is it worth its cost (what others would do differently, the most the final score could gain)?

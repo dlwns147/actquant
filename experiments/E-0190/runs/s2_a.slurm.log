@@ -1,0 +1,10 @@
+START 1797954113 n97
+[br190] rsr: 3 rows, 285 writes, codes changed 0.0674, error energy x 1.156
+RSR smoke ok
+[br190] rsr: 88 rows, 591131 writes, codes changed 0.0645, error energy x 1.151
+RSR 07 ok
+[br190] rsr: 78 rows, 485676 writes, codes changed 0.0645, error energy x 1.148
+RSR 00 ok
+[br190] rsr: 78 rows, 486695 writes, codes changed 0.0645, error energy x 1.148
+RSR 01 ok
+EXIT 0 1797957059

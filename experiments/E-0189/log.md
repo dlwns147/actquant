@@ -29,3 +29,5 @@
 - 2026-12-23 00:19 r9 read: failed after 3,895 steps of its first arm, CUDA uncorrectable ECC error on n95 (hardware; no output written, nothing to discard). Relaunched whole on L40S without n95 (sjobcmd189x.sh).
 - 2026-12-23 00:19 run E-0189-r10 started (1 GPU x 1.6 h, code 771999a0ae3e42af): main: item chunk 06 again (r9 died of an ECC error on n95), six arms
 - 2026-12-23 00:36 r6 read: chunk 03 complete (6 arms x 78 rows, rc 0); not scored alone. Left: 04, 05, 06 (running).
+- 2026-12-23 01:06 r7 read: chunk 04 complete (rows per arm checked), rc 0; not scored alone. Left: 05, 06.
+- 2026-12-23 01:17 r8 read: chunk 05 complete, rc 0; not scored alone. Left: 06.

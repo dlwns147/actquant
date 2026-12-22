@@ -33,6 +33,8 @@ parts jointly and attribute one part's effect with the others matched (prereg `C
 
 ## 2. Scope
 - In scope:
+- Search for problems: <!-- the user's: how far it may go (inside the goal / adjacent areas / anywhere), the most GPU-h it may take, and whether the
+  researcher may change the goal or must ask; empty = inside the goal -->
 - Contributions: <!-- explanations / methods / both. Explanation-only scopes run dry when candidate and rival
   predictions keep coinciding; methods derived from established mechanisms are a common way out -->
 - Out of scope (never propose): heuristic, incremental or superficial ideas;

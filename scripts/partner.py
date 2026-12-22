@@ -125,7 +125,8 @@ def ask(d: Path, kind: str, u: dict, ts: list) -> str:
     out = [p.replace("@ROOT@", str(Path.cwd().resolve())).replace("@EXP@", str(d.resolve())), f"# This turn ({lab.now()})"]
     if kind == "plan":
         r = lab.ideas_done(d)
-        out.append(f"The plan, before the first GPU run: experiments/{e}/plan.md" + (f"; the blind authors' ideas it rests on: experiments/{e}/ideas/{r.name}/*/answer.md" if r else "") +
+        k = lab.prior_done(d)
+        out.append(f"The plan, before the first GPU run: experiments/{e}/plan.md" + (f"; the blind authors' ideas it rests on: experiments/{e}/ideas/{r.name}/*/answer.md" if r else "") + (f"; the prior-work check: experiments/{e}/prior/{k.parent.name}/answer.md" if k else "") +
                    ". The researcher waits for this answer.")
     if u["code"]:
         out.append("New or changed code behind a GPU run: " + ", ".join(f"{r} ({h:g} GPU-h)" for r, h in u["code"]) + " (code.tgz of the run; compare with the run before).")
@@ -239,12 +240,9 @@ def gate(d: Path) -> str:
     if any(t["kind"] == "plan" for t in turns(d)):
         return ""
     e = d.name
-    if not lab.ideas_done(d):
-        return (f"{e}: its first GPU run rests on an ideas round: `lab.py ideas {e}`, read the answers (gap -> hypothesis -> idea from the literature; "
-                f"`no defensible gap` is an answer), then write experiments/{e}/plan.md and run this again")
     if not (d / "plan.md").is_file():
-        return (f"{e}: write experiments/{e}/plan.md first (question, design, comparison, what each result changes, budget; what you took from the ideas and "
-                f"why), then run this again: the partner (Codex) reads it before the first GPU run")
+        return (f"{e}: write experiments/{e}/plan.md first (question, what is measured first and against what, what each result changes, budget; what you took from "
+                f"the prior-work check and from ideas, when there are any), then run this again: the partner (Codex) reads it before the first GPU run")
     (d / "partner").mkdir(exist_ok=True)
     (d / "partner" / "asked").touch()
     wake(e)

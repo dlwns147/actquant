@@ -84,3 +84,24 @@ Forced KL promised in stage 1 is not in these specs. If the gate is missed: a sh
 - Beside it: RSR - exact, cap hits, finished-but-wrong, tokens. Wrong early closing shows as finished-but-wrong going up.
 - BDR arm on the same items if its stage-1 length is not worse than HX's (CI hi of BDR - HX > 0 is allowed; excluded only if CI lo > 0). RSR - BDR is then the comparison with the nearest published rounding rule.
 - Published allocation: GGA+PW, 2/4/6/8 and with 3 bit, from E-0189 on the same items (both nearest rounding, G7M3 also with quad). RSR - each of them is reported as a whole-method difference: widths and rounding differ at once.
+## After BDR in stage 1 (2026-12-23): what about an error lengthens? (exploratory, no gate; does not touch stage 2)
+Total read error misorders the arms (BDR 0.93 -> +1,827 tokens; FLIP 1.29 -> about HX; RSR 0.65 -> -1,258). BDR's error is not like the others': it always leans toward the sign of the write, so it may add up as a
+systematic gain, where FLIP's and quad's errors have changing signs. Hypothesis H-bias: the length follows the part of the read error that keeps its direction over time (or is proportional to the exact read), not its power.
+Rival H-late: BDR's error grows past the ~1,300 replayed tokens. Rival H-heads: a few heads, unseen in sums, decide.
+Test: replay with the same 24 histories, arms HX, RSR-W, FLIP (lam 32), BDR (0.2): per head, (a) gain = sum <do, o> / sum |o|^2, (b) power of the running mean of do over 64 and 256 reads against total power, (c) both and
+the total in 4 time quarters. H-bias predicts BDR > FLIP and HX, RSR lowest, on (a) or (b); H-late predicts BDR / HX rising over the quarters. Neither -> H-heads or something not in the read; no new score is built on this
+from 4 arms: a statistic that orders them must be frozen and tested on arms not used here.
+## Long forced replay (2026-12-23, before its run; exploratory, tests H-late)
+Correction: the stage-0 records hold 257 reads from position 1,024, every arm starting from zero error there. So stage 0 and replay190c see only the first 257 writes of build-up; H-late is open and stage 0's ordering is an
+ordering of EARLY error. Test: the same long text forced through EX (exact), HX, RSR, FLIP, BDR, each arm from token 1; KL to EX per position, 6,144 tokens. 9 texts written by HX (Zebra, seed 0) and 9 written by the exact
+state, the longest of each in the stage-1 items by item order. H-late: BDR / HX KL is near or below 1 in tokens 0-256 and well above 1 after 1,000. If BDR / HX is flat near 1, KL on a common text does not explain
+the length either. Reported: KL ratio to HX by position bin (paired bootstrap over texts) and log p(</think>) minus EX.
+## Late KL as a predictor: forecast frozen 2026-12-23 before E-0189 is scored (its last chunk is still running; no E-0189 accuracy has been read)
+Seen: on 4 arms, KL to the exact state on a common long text orders the generation lengths only after token ~1,024. Prior on record against KL: Q9 halved a SHORT-window forced KL without shorter text (E-0187); a short window
+is what failed there too, so this is a claim about late KL only.
+Score L(arm) = mean KL(exact || arm) over tokens 1,024-6,144 of the same 18 texts (9 HX-written, 9 exact-written, Zebra), arm applied from the prompt on. Arms: the six of E-0189 (n-G7, n-G7M3, n-DPM4, n-DB7, n-F3, q-G7M3).
+Forecast: pooled accuracy on the 634 items falls as L rises. Test after both are in: Spearman over the 6 arms (HX, exact reported but not counted). HOLDS if rho <= -0.8 and no pair with an accuracy difference whose CI excludes
+0 is ordered wrongly by L; FAILS if rho > -0.5 or two or more such pairs are wrong; else OPEN. Rivals computed on the same files: KL over tokens 0-256 and 0-1,024. If a rival does as well, lateness is not the point.
+Limits: texts are Zebra; MATH reported apart; 6 arms; older results for G7-like and quad arms on other items (E-0177) are known to me, so the order G7 < quad is not a blind call.
+AMENDED after partner p4 (before any forecast value or E-0189 accuracy was read): the reference is each plan's own exact continuation after its own prefill. Late KL is a diagnostic only (CHARTER 58); HOLDS would not make it
+an allocation score, and is stated only after the decisive pair is checked against one shared reference.

@@ -31,7 +31,12 @@ Updated: {date}
 ## Queue
 <!-- One line per open user request or deliverable, best first: source, completion condition, last substantive
 progress and time (no progress for 6 h -> its next step at the next wake, before new work), next action or blocker, and when there is one the locked test and its design reviews so far.
-Gaps / hypotheses waiting for a prereg or a GPU lane, one line each with the source. -->
+-->
+
+## Candidate problems
+<!-- Best first, one line each, both kinds side by side (prompts/gap.md): who decides differently; what the strongest available today still loses, with our number
+or "unmeasured"; closest work; its weakest side and the cheapest test of it. One that cannot be attacked yet names what would unlock it: look at these when a new paper,
+tool or result arrives. One dropped stays one line with why, so it is not found again. -->
 
 ## Recent
 <!-- The last 10 closed decisions, one line each (older ones live in knowledge/outcomes.jsonl). -->

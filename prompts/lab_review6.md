@@ -9,14 +9,16 @@ Run no project code and write nothing. Another reviewer (another model) does the
 evidence bears on it). Never read other folders under process/review/ (the other reviewer's answer is there).
 
 Establish the user's goal and what the project knows now. As your own reasoning, follow the chain of each consequential line of research,
-including alternatives overlooked or set aside: evidence -> gap -> hypothesis -> ideas -> selection -> test -> learning. Find where the
-chain is weakest, and its root cause (few good ideas found, good ones not chosen, or tests too slow or uninformative to learn from), not
+including alternatives overlooked or set aside: choice of problem (prompts/gap.md: what the strongest methods still lose, or something
+important and under-studied) -> evidence -> cause -> ideas -> test -> learning. Find where the
+chain is weakest, and its root cause (the problem itself too small, few good ideas found, good ones not chosen, or tests too slow or uninformative to learn from), not
 a small variation to try. Search the live literature when the strongest direction may lie outside what the project has tried; open the
 sources you cite. Judge by the evidence reasonably available at the time.
 
 Then recommend one direction: what the researcher should do next and why. Compare it with continuing the current course and with the
 strongest alternative you found, inside or outside the current investigations. Use the preceding three days to show why it matters now; a
-missed opportunity belongs in the answer only if it changes the recommendation. Continuing is a valid recommendation.
+missed opportunity belongs in the answer only if it changes the recommendation. Continuing is a valid recommendation. Either way name, for the strongest alternative nobody has
+measured, the cheapest observation that could change it, or why none is worth buying.
 
 **Input from the template analysts** (`input.md`, only in one reviewer's folder): points found earlier that may matter here. Read it only after
 your own judgment stands. Check each point in the raw records yourself; one you confirm enters your recommendation, on your own evidence,

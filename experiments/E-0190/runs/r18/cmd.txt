@@ -1,0 +1,1 @@
+bash experiments/E-0190/code/sjobcmd190.sh c_1 'C=/SSD/actquant_rloop/work/rloop/experiments/E-0190/code; E=/SSD/actquant_rloop/E-0187; python -u $C/replay190c.py --jobs $E/specs/replay_calho.txt --only rec_cal_ --root $E --basis out/basis --outdir out/replay_c --shard 1/2 > logs/c_1.log 2>&1'
