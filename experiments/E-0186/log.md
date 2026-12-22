@@ -123,3 +123,12 @@
 - 2026-12-22 18:34 budget -> 11 GPU-h
 - 2026-12-22 18:34 run E-0186-r47 started (1 GPU x 0.4 h, code 9cfc79b4aa125644): addendum A: 24 multi-turn histories qwen9 (user 12-22: larger models)
 - 2026-12-22 18:34 run E-0186-r48 started (1 GPU x 0.4 h, code 9cfc79b4aa125644): addendum A: 24 multi-turn histories nemotron9 (user 12-22: larger models)
+- 2026-12-22 18:39 result r47: Addendum A histories qwen9: 24/24 usable multi-turn histories, history 4 t_b 1024 not moved. Calibrations launched: RTN 6/7/8 (L40S), deployed-codec hx 2/3/4 (RTXPro6000); RTN 9/10 when an L40S slot frees (4 jobs per pool).
+- 2026-12-22 18:39 run E-0186-r49 started (1 GPU x 0.5 h, code 9cfc79b4aa125644): addendum A calibration qwen9 RTN 6,7,8 (one job)
+- 2026-12-22 18:39 run E-0186-r50 started (1 GPU x 0.25 h, code 9cfc79b4aa125644): addendum B calibration qwen9 deployed-style codec 2 bit
+- 2026-12-22 18:39 run E-0186-r51 started (1 GPU x 0.25 h, code 9cfc79b4aa125644): addendum B calibration qwen9 deployed-style codec 3 bit
+- 2026-12-22 18:39 run E-0186-r52 started (1 GPU x 0.25 h, code 9cfc79b4aa125644): addendum B calibration qwen9 deployed-style codec 4 bit
+- 2026-12-22 18:42 run E-0186-r53 started (1 GPU x 0.9 h, code 9cfc79b4aa125644): addendum A calibration nemotron9 RTN 6-10 (one job)
+- 2026-12-22 18:42 result r48: Addendum A histories nemotron9: 24/24 usable, 2-3 turns each, t_b moved out of a user turn in 7 of 24 (history 4 not moved). End-of-turn ids checked in histories 0-4: each turn closed once (12, then newline, 11), no doubled end token. RTN 6-10 calibration launched (r53). qwen9 RTN 9/10 waits for an L40S slot.
+- 2026-12-22 18:45 result r50: Addendum B calibration qwen9, deployed-style codec (quad + 8-slot fp8 queue, uniform width), history 4: 2 bit KL(EX||R0) 2.834 nats/step (out of band); parity bitwise, peak 21.4 GB, 189 s.
+- 2026-12-22 18:45 result r51: Same, 3 bit: KL 0.0202 (0.96x of the 0.021 target, in band); parity bitwise. Width choice waits for 4 bit (r52) as the frozen rule compares all three.

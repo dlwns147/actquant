@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/sjob186.sh calB_qwen9_hx_b2 RTXPro6000 'arms --model qwen9 --hist /work/out/hist_mt_qwen9.jsonl --out /work/out/calB_qwen9_hx_b2.jsonl --bits 2 --idx 4 --rows R0,EX --prefix_bits 0 --codec hx'

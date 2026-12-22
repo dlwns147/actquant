@@ -221,3 +221,5 @@
 {"run_id": "E-0187-r38", "event": "started", "pid": 800722}
 {"run_id": "E-0187-r39", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T18:34:05", "host": "gsai-login-2", "gpus": 1, "hours": 2.0, "log": "experiments/E-0187/runs/r39/log.txt", "cmd": "bash experiments/E-0187/code/sjobcmd187.sh s4_s4b_01 'bash code/run187s4.sh s4b_01 0'", "code_rev": "edf6ec5b36aa6587", "git": "4e5013a83", "status": "running", "note": "step4 tier b s4b_01 (mirror + own text): is Q9's cap excess local or trajectory", "eta": "2026-12-22T20:34"}
 {"run_id": "E-0187-r39", "event": "started", "pid": 800740}
+{"run_id": "E-0187-slurm-s4_s4b_01", "event": "started", "where": "slurm n97", "gpu": "NVIDIA L40S", "at": "2026-12-22T18:34:10+09:00"}
+{"run_id": "E-0187-slurm-s4_s4b_00", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-22T18:34:11+09:00"}

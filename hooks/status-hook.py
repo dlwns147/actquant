@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The hourly status and the act lines of the hourly check in the project's session (user 12-21). User-level hook, installed by
 scripts/install_hook.py (no per-project step):
-  SessionStart, FileChanged: gives the session's Bash commands the login node's shared limit (env(): scripts/login_cap.sh, 12-22);
+  SessionStart: gives the session's Bash commands the login node's shared limit (env(): scripts/login_cap.sh, 12-22);
   SessionStart: in a project it asks Claude Code to watch <root>/process/status.txt (watchPaths);
   FileChanged:  when the hourly check rewrites it, its lines are shown to the user as a terminal notification (no model turn).
   --watch (async, asyncRewake; started at SessionStart and at every Stop, one per session): in the project's owning session
@@ -40,8 +40,9 @@ def proj(cwd: str) -> str:
 
 
 def env() -> None:
-    """Claude Code runs the lines of CLAUDE_ENV_FILE before every Bash command of the session, its agents' too: each command's shell first joins
-    the user's limited slice on a capped login node. It never fails or prints; elsewhere login_cap.sh does nothing."""
+    """Claude Code runs the lines of CLAUDE_ENV_FILE before every Bash command of the session, its agents' too: each command's shell first
+    joins the user's limited slice on a capped login node. It never fails or prints; elsewhere login_cap.sh does nothing. The file is read
+    once per Claude Code process: it holds from a start or resume on, compactions included; a running process never takes a new line (12-22)."""
     f, cap = os.environ.get("CLAUDE_ENV_FILE"), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "login_cap.sh")
     if not f or not os.path.isfile(cap):
         return
@@ -189,7 +190,6 @@ def main() -> int:
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                                      "watchPaths": [os.path.join(os.path.abspath(r), "process", "status.txt")]}}))
     elif ev == "FileChanged":
-        env()                                           # a session open since before the line existed takes it with the next hourly status
         f = e.get("file_path", "")
         if os.path.basename(f) == "status.txt" and e.get("event") != "unlink" and os.path.isfile(f):
             t = open(f, errors="replace").read().strip()
