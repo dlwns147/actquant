@@ -1,0 +1,561 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reads/a1
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a29daa-fd97-7880-9e1e-8cf1a8de9244
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls -lh' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reads/a1
+ succeeded in 0ms:
+  27 2342 PROMPT.md
+total 12K
+-rw-r--r-- 1 leesangjun usercl 2.3K Dec 22 21:12 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl 1.4K Dec 22 21:12 ask.md
+-rw-r--r-- 1 leesangjun usercl  977 Dec 22 21:12 codex.log
+-rw-r--r-- 1 leesangjun usercl    0 Dec 22 21:12 read.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md ask.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reads/a1
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You read the raw outputs of finished runs at the same time as the researcher, before a conclusion is written. The two readings are
+compared, so yours must be your own.
+
+ask.md (this folder) gives the question, what each outcome would mean, and the runs. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is
+/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186: plan and prereg files, code/, runs/rK/ (cmd.txt, code.tgz, log.txt), the result files the commands write. Read only; you may
+compute on saved files with short read-only scripts, never start a run. Do not open what states the researcher's reading of these
+runs: results.jsonl, checks/, reviews/, and the log.md entries after the runs started (earlier ones are fine).
+
+1. Find the raw records of these runs and the strongest comparator on record; say what is missing or not comparable (units, settings,
+   population, a bug in the code that produced the number).
+2. Answer the question from per-item records, not from the summary: pair the items, split by what matters here (task, setting, kind of
+   failure, length), and open the outputs where the arms differ. Say where the difference comes from.
+3. State the explanation the records support and the strongest rival still standing. If the saved records can separate them, do that
+   now instead of proposing a run. Mark a split you looked for only after seeing the data as exploratory.
+
+Answer in at most 500 words, then this block:
+```
+answer: <the strongest statement the records support, with its numbers and what they compare to>
+from: <the paired breakdown that carries it, file and arithmetic>
+rival: <the explanation not excluded | none>
+next: <the cheapest action that changes the decision, from saved records if possible, and what each outcome changes>
+```
+# Question
+Addendum C (results/prereg.md, frozen; files /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out/pilotC_qwen9_b8.jsonl and /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out/pilotC_qwen9_hx_b3.jsonl, histories 9-12): under the 3-bit codec, do residuals of successive writes partly cancel in what is read, and does past-read removal V destroy that cancellation (accumulated read error up while the independent per-write error goes down)? SUPPORTED explains the V reversal by accumulation; RETIRED points to downstream sensitivity; is the sum carried by a few heads?
+
+# Runs
+- E-0186-r66 (done, launched 2026-12-22T20:48:30): addendum C qwen9 RTN 8 bit histories 9-12, accumulated read error
+  log: experiments/E-0186/runs/r66/log.txt
+  cmd: bash experiments/E-0186/code/sjob186c.sh pilotC_qwen9_b8 L40S 'arms --model qwen9 --hist /work/out/hist_mt_qwen9.jsonl --out /work/out/pilotC_qwen9_b8.jsonl --bits 8 --idx 9,10,11,12 --prefix_bits 0 --frac_match --accum'
+- E-0186-r67 (done, launched 2026-12-22T20:53:13): addendum C qwen9 hx 3 bit histories 9-12, accumulated read error
+  log: experiments/E-0186/runs/r67/log.txt
+  cmd: bash experiments/E-0186/code/sjob186c.sh pilotC_qwen9_hx_b3 L40S 'arms --model qwen9 --hist /work/out/hist_mt_qwen9.jsonl --out /work/out/pilotC_qwen9_hx_b3.jsonl --bits 3 --idx 9,10,11,12 --prefix_bits 0 --codec hx --frac_match --accum'
+
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out; ls -lh results/prereg.md code; wc -lc $d/pilotC* runs/r6{6,7}/log.txt; grep -nEi "addendum C|accum|cancel|carried|independent" results/prereg.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reads/a1
+ succeeded in 0ms:
+-rw-r--r-- 1 leesangjun usercl  27K Dec 22 20:46 results/prereg.md
+
+code:
+total 172K
+drwxr-xr-x 2 leesangjun usercl   43 Dec 22 21:12 __pycache__
+-rw-r--r-- 1 leesangjun usercl 6.0K Dec 22 20:34 accum186.py
+-rw-r--r-- 1 leesangjun usercl 5.9K Dec 21 23:20 ana186.py
+-rw-r--r-- 1 leesangjun usercl 9.3K Dec 22 20:46 ana186c.py
+-rw-r--r-- 1 leesangjun usercl 7.1K Dec 22 18:21 codec186.py
+-rw-r--r-- 1 leesangjun usercl 4.7K Dec 22 18:20 dithlib170.py
+-rwxr-xr-x 1 leesangjun usercl  996 Dec 21 23:47 gs14w186.sh
+-rw-r--r-- 1 leesangjun usercl  26K Dec 22 20:34 h186.py
+-rw-r--r-- 1 leesangjun usercl 1.7K Dec 22 18:14 loadcheck186.py
+-rw-r--r-- 1 leesangjun usercl 6.1K Dec 21 22:34 mkprompts186.py
+-rwxr-xr-x 1 leesangjun usercl  348 Dec 21 22:33 put186.sh
+-rw-r--r-- 1 leesangjun usercl  15K Dec 22 20:34 run186.py
+-rw-r--r-- 1 leesangjun usercl 1.3K Dec 22 00:38 seg186.py
+-rwxr-xr-x 1 leesangjun usercl 1.1K Dec 21 22:36 sjob186.sh
+-rw-r--r-- 1 leesangjun usercl 1.1K Dec 22 18:58 sjob186c.sh
+-rw-r--r-- 1 leesangjun usercl 2.5K Dec 22 18:14 slurm186.sbatch
+-rw-r--r-- 1 leesangjun usercl 2.5K Dec 22 18:58 slurm186c.sbatch
+-rw-r--r-- 1 leesangjun usercl 2.4K Dec 21 23:50 stag186.py
+-rw-r--r-- 1 leesangjun usercl  11K Dec 21 22:39 test186.py
+-rw-r--r-- 1 leesangjun usercl 7.4K Dec 22 18:25 test186b.py
+-rw-r--r-- 1 leesangjun usercl  14K Dec 22 20:36 test186c.py
+-rw-r--r-- 1 leesangjun usercl  927 Dec 22 18:58 testfrac186.py
+      4 4162001 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out/pilotC_qwen9_b8.jsonl
+      4 4085810 /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out/pilotC_qwen9_hx_b3.jsonl
+      4     253 runs/r66/log.txt
+      4     256 runs/r67/log.txt
+     16 8248320 total
+1:# Addendum C (frozen 2026-12-22, BEFORE any output on histories 9-12): does past-read removal V destroy cancellation between writes?
+2:Source: ideas i2 (Codex, decision angle), taken by the coordinator. Observation: on qwen9 V lowers the independent per-write read error by about the
+4:error squares every write separately, so it cannot see writes cancelling each other in a read.
+5:Hypothesis: under hx successive residuals partly cancel in readout space and V removes the cancelling part. Rival: V lowers the accumulated error
+15:Measured (code/accum186.py, run186 --accum; default off, outputs without the flag unchanged). Per GDN layer and head, zero at t_b, on the R0 row's
+20:Independent-write counterpart, identical (read, write) pairs, full window: sum_t ||q_s^T A_s .. A_{t+1} (E_t - P_m(E_t))||^2, computed EXACTLY by the second
+25:Also: the live rows' own accumulated effective state error, G_i <- A_i G_i + E_i - dE_i, read with the row's query (= effective state minus an
+27:Quantities per codec (code/ana186c.py; paired bootstrap over histories, 10,000, rng 0, ratio of history means): coherence acc_0 / ind_0 (< 1 = cancellation);
+33:"carried by few heads" with the top head named.
+39:- CANCELLATION SUPPORTED iff the reversal reproduces and V: acc up and ind down under hx, acc down and ind down under RTN.
+40:- CANCELLATION RETIRED iff the reversal reproduces and V's acc is down under both. Next then: downstream sensitivity.
+43:Wording: "V destroys cancellation" is said only if hx coherence is also < 1 (CI). SUPPORTED with coherence >= 1 is worded "V makes the accumulated error larger
+44:although each write's own error is smaller", since the residuals then did not cancel on net before V.
+49:removed / target X, R 1.000, V 0.94 / 0.93. Seen there: KL per arm and the sign-control ratios; accumulated V / X / R changes were not looked at.
+88:if the calibration picks a width). The two models are independent (the 4B qwen positive control already passed in this harness); no
+207:- Reported separately per arm (review point 1): removed residual energy share, share of read energy carried by the removed part
+
+exec
+/bin/bash -lc "cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out; grep -n '"'^'"' results/prereg.md | grep -E '"'^([1-9]|[1-4][0-9]|50):'"'; cat runs/r6{6,7}/log.txt; cat code/ana186c.py; grep -m1 'V' "'$d/pilotC*q*b3* | cut -c1-600' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reads/a1
+ succeeded in 0ms:
+1:# Addendum C (frozen 2026-12-22, BEFORE any output on histories 9-12): does past-read removal V destroy cancellation between writes?
+2:Source: ideas i2 (Codex, decision angle), taken by the coordinator. Observation: on qwen9 V lowers the independent per-write read error by about the
+3:same share under both codecs (0.317 RTN 8 bit, 0.330 hx 3 bit), yet rescues KL under RTN (V/F +0.84) and harms under hx (V/F -2.40). That read
+4:error squares every write separately, so it cannot see writes cancelling each other in a read.
+5:Hypothesis: under hx successive residuals partly cancel in readout space and V removes the cancelling part. Rival: V lowers the accumulated error
+6:under both codecs, but what it leaves falls on heads / value directions the output is more sensitive to.
+7:
+8:What differs / what is the same between the two arms of the comparison
+9:- Same: model (qwen9, bf16), histories 9-12 (fresh: never run in any arm), exact pre-window history, 256 forced steps, all 8 rows, rank 8, bases,
+10:  exact fractional energy matching (--frac_match, now also under RTN), GPU type (L40S), code, scorer.
+11:- Differs: the codec AS A BUNDLE: RTN 8 bit (per read-axis row min-max, asymmetric) vs hx 3 bit (rank-1 scale, symmetric, 8-slot fp8 queue; no dither at
+12:  3 bit). A difference is credited to the bundle, not to width, scale structure or queue.
+13:- Not comparable one to one with the earlier pilots: A ran RTN without --frac_match; B2 ran hx on RTXPro6000.
+14:
+15:Measured (code/accum186.py, run186 --accum; default off, outputs without the flag unchanged). Per GDN layer and head, zero at t_b, on the R0 row's
+16:own transitions A_t, queries q_t and residuals E_t:
+17:  U <- A U + E;  C_m <- A C_m + P_m(E), m in {X, V, R};  read of step s = n0+1 .. n0+256 before its write: acc_0 = ||q^T A U||^2, acc_m = ||q^T A (U - C_m)||^2.
+18:  P_m = the live arm's matched removal on the R0 residual, one target per head and write T = min(rho ||E||^2, attainable by X, R, Xw) (the live rule).
+19:  V can fall short of T (removed / target 0.92-0.94 in the earlier pilots), as in the live arm; reported, not corrected.
+20:Independent-write counterpart, identical (read, write) pairs, full window: sum_t ||q_s^T A_s .. A_{t+1} (E_t - P_m(E_t))||^2, computed EXACTLY by the second
+21:moment M <- A M A^T + (E - P)(E - P)^T, read q^T M q (primary, ind_*). Control (sgn_*): the same recursions with one random sign per (write, layer, head),
+22:the same for residual and removal, 8 replicas; NOT scored. Variance check: one replica's relative sd of the sum is 0.6 % on synthetic heads but 9 % (RTN) and
+23:41 % (hx) on the real qwen9 CPU smoke, i.e. 14 % standard error for hx with 8 and 10 % with 16 replicas: too noisy to score. Hence the exact form (added by
+24:the builder; no sampling error, cheaper). It equals the mean over all 2^T sign patterns (test C2); on the smoke sgn / ind averages 1.00 / 0.99 over the 768 heads.
+25:Also: the live rows' own accumulated effective state error, G_i <- A_i G_i + E_i - dE_i, read with the row's query (= effective state minus an
+26:exact shadow driven by that row's inputs), relative to live R0. Descriptive.
+27:Quantities per codec (code/ana186c.py; paired bootstrap over histories, 10,000, rng 0, ratio of history means): coherence acc_0 / ind_0 (< 1 = cancellation);
+28:relative change of acc and of ind under V, X, R (sum over layers and heads = the scored value; also median head, per layer, reads 1-64 / 65-128 / 129-256);
+29:live KL V/F and X/F from the frozen ana186.
+30:Sums over heads weigh a head by the size of its read error, NOT by the output's sensitivity to it. Few heads carry the sum: in the smoke one head (layer 0,
+31:head 5) held 31 % (RTN) and 67 % (hx) of it. So the layer mean (each layer's relative change, layers equal) and the median head are printed beside the
+32:sum; the sum stays the scored value, but if V's acc change under hx has the opposite sign in the layer mean or the median head, the reading is reported as
+33:"carried by few heads" with the top head named.
+34:
+35:Frozen readings (on V; "up" = CI lower > 0, "down" = CI upper < 0; coded in ana186c.reading, tested):
+36:- Gates, both codecs: ana186's PAR, FLOOR, ENERGY, DEN; replay X and R removed / target within 5 %; live R0 == acc_0 within 1e-3; all four histories
+37:  present under both codecs. A failed gate -> UNRESOLVED (gate).
+38:- KL reversal REPRODUCES iff V/F is down under hx and up under RTN. It is ABSENT iff the two point estimates do not have the signs hx < 0 < RTN.
+39:- CANCELLATION SUPPORTED iff the reversal reproduces and V: acc up and ind down under hx, acc down and ind down under RTN.
+40:- CANCELLATION RETIRED iff the reversal reproduces and V's acc is down under both. Next then: downstream sensitivity.
+41:- CODEC ATTRIBUTION RETIRED iff the reversal is absent.
+42:- UNRESOLVED otherwise (including right signs with a CI across 0).
+43:Wording: "V destroys cancellation" is said only if hx coherence is also < 1 (CI). SUPPORTED with coherence >= 1 is worded "V makes the accumulated error larger
+44:although each write's own error is smaller", since the residuals then did not cancel on net before V.
+45:Predictions (Codex's): V ind down under both; V acc up under hx, down under RTN; X acc down under both. n = 4: the bootstrap interval is close to the
+46:range of the histories; one model, one width per codec, forced KL only. No further history or variant is added to this question after the output.
+47:CPU checks before freezing (gs14 container, no GPU): results/tests/test186c.txt (20 / 20), test186 37 / 37, test186b 5 / 5, testfrac186 PASS.
+48:Real-weight CPU smoke (qwen9, a Qwen3.5-4B calibration history, 64 prefix tokens, 16 window steps; plumbing only): both codecs run, live R0 = acc_0, F = EX = 0,
+49:removed / target X, R 1.000, V 0.94 / 0.93. Seen there: KL per arm and the sign-control ratios; accumulated V / X / R changes were not looked at.
+50:
+START 1797940110
+sbatch: [36m[GSAI 안내][0m --time 이 지정되지 않아 파티션 기본값(최대 3일)으로 설정됩니다. 예상 시간을 지정하면 스케줄링에 유리합니다.
+E-0186-slurm-pilotC_qwen9_b8 1872625
+EXIT 0 1797941112
+START 1797940393
+sbatch: [36m[GSAI 안내][0m --time 이 지정되지 않아 파티션 기본값(최대 3일)으로 설정됩니다. 예상 시간을 지정하면 스케줄링에 유리합니다.
+E-0186-slurm-pilotC_qwen9_hx_b3 1872641
+EXIT 0 1797941555
+"""E-0186 addendum C scorer (frozen with results/prereg.md, top). Accumulated vs independent-write read error on the frozen R0 trajectory.
+usage: ana186c.py --rtn RES.jsonl [..] --hx RES.jsonl [..] --out score.json      (run186 arms --frac_match --accum outputs)
+Per codec, bootstrap paired over histories (10,000, default_rng(0), 95 % percentile), ratios = ratio of history means (as ana186.boot_ratio):
+  coherence   acc_0 / ind_0 (< 1 = successive writes cancel in readout space, > 1 = they add up); same for the residual left by X, V, R
+  d_acc[m]    sum_heads acc_m / sum_heads acc_0 - 1; d_ind[m] the same on ind_* (exact); d_sgn[m] on the random-sign control; d_live[m] on the
+              live row's own accumulated effective state error
+  layer mean  per history the mean over layers of the layer's relative change, then the bootstrap over histories
+  median head per history the median over heads of the per-head relative change, then the bootstrap over histories; per layer: point values
+  beside the live KL ratios V/F and X/F and the gates of ana186.
+Sums over heads weigh a head by the size of its read error, NOT by how strongly the output depends on that head.
+Reading (frozen): see reading()."""
+import json, argparse
+import numpy as np
+import ana186 as AN
+
+ARMS = ('X', 'V', 'R'); IIDS = [f'st182e|{i}|mt' for i in (9, 10, 11, 12)]
+
+
+def rel(a, b):
+    r = AN.boot_ratio(a, b); return dict(m=r['m'] - 1, lo=r['lo'] - 1, hi=r['hi'] - 1, n=r['n'], per_hist=[float(x) for x in np.asarray(a) / np.asarray(b) - 1])
+
+
+def med(a, b):
+    """a, b [hist, layer, head]: median over heads with b > 0 of a / b - 1 per history"""
+    v = [float(np.median(x[y > 0] / y[y > 0] - 1)) for x, y in zip(a, b)]; return dict(AN.boot(v), per_hist=v)
+
+
+def lay(a, b):
+    """a, b [hist, layer, head]: mean over layers of the layer's relative change (heads summed inside a layer; every layer weighs the same)"""
+    v = [float(np.mean(x.sum(-1) / y.sum(-1) - 1)) for x, y in zip(a, b)]; return dict(AN.boot(v), per_hist=v)
+
+
+def codec_score(rows):
+    A = [r['accum'] for r in rows]; k = {n: i for i, n in enumerate(A[0]['keys'])}; ri = {n: i for i, n in enumerate(A[0]['rows'])}; wk = {n: i for i, n in enumerate(A[0]['wkeys'])}
+    O = np.array([a['out'] for a in A]); L = np.array([a['live'] for a in A]); Wr = np.array([a['write'] for a in A]); rep = np.array([a['rep'] for a in A])
+    # O [hist, layer, seg, key, head]; L [hist, layer, seg, row, head]; Wr [hist, layer, wkey, head]; rep [hist, layer, seg, replica, 4]
+    old = AN.score(rows)
+    def block(segs):
+        o = O[:, :, segs].sum(2); l = L[:, :, segs].sum(2); tot = lambda key: o[:, :, k[key]].sum((1, 2)); lt = lambda row: l[:, :, ri[row]].sum((1, 2)); d = {}
+        d['coherence'] = {m: AN.boot_ratio(tot(f'acc_{m}'), tot(f'ind_{m}')) for m in ('0',) + ARMS}
+        d['coherence']['0']['per_hist'] = [float(x) for x in tot('acc_0') / tot('ind_0')]
+        d['coherence_sgn_control'] = AN.boot_ratio(tot('sgn_0'), tot('ind_0'))
+        d['coherence_median_head'] = med(o[:, :, k['acc_0']] + o[:, :, k['ind_0']], o[:, :, k['ind_0']])          # (acc + ind) / ind - 1 = acc / ind
+        for fam in ('acc', 'ind', 'sgn'):
+            d[f'd_{fam}'] = {m: rel(tot(f'{fam}_{m}'), tot(f'{fam}_0')) for m in ARMS}
+            if fam != 'sgn': d[f'd_{fam}_layer_mean'] = {m: lay(o[:, :, k[f'{fam}_{m}']], o[:, :, k[f'{fam}_0']]) for m in ARMS}
+            if fam != 'sgn': d[f'd_{fam}_median_head'] = {m: med(o[:, :, k[f'{fam}_{m}']], o[:, :, k[f'{fam}_0']]) for m in ARMS}
+        d['d_live'] = {m: rel(lt(m), lt('R0')) for m in ARMS + ('Xw', 'Xa')}
+        d['heads_V_acc_up'] = float(np.mean(o[:, :, k['acc_V']] > o[:, :, k['acc_0']]))
+        return d, o
+    full, o = block([0, 1, 2]); out = dict(n=len(rows), iids=[r['iid'] for r in rows], full=full)
+    out['segments'] = {}
+    for i, name in enumerate(A[0]['segs']):
+        if O[:, :, i, k['n']].sum() == 0: continue
+        b, _ = block([i]); lo, hi = [(0, 64), (64, 128), (128, 256)][i]
+        kl = {a: np.array([np.mean(r['kl'][r['rows'].index(a)][lo:hi]) for r in rows]) for a in ('R0', 'F', 'V', 'X')}
+        b['kl_V_F'] = AN.boot_ratio(kl['R0'] - kl['V'], kl['R0'] - kl['F']); b['kl_X_F'] = AN.boot_ratio(kl['R0'] - kl['X'], kl['R0'] - kl['F']); out['segments'][name] = b
+    P = o.sum(0).sum(-1)              # [layer, key], histories pooled
+    out['per_layer'] = dict(share_acc=(P[:, k['acc_0']] / P[:, k['acc_0']].sum()).tolist(), coherence=(P[:, k['acc_0']] / P[:, k['ind_0']]).tolist(),
+                            **{f'd_{f}_{m}': (P[:, k[f'{f}_{m}']] / P[:, k[f'{f}_0']] - 1).tolist() for f in ('acc', 'ind') for m in ARMS})
+    h = o[:, :, k['acc_0']].mean(0).ravel(); out['top10_head_share_acc'] = float(np.sort(h)[::-1][:10].sum() / h.sum()); out['top_head'] = dict(layer=int(h.argmax() // o.shape[-1]), head=int(h.argmax() % o.shape[-1]), share_acc=float(h.max() / h.sum()))
+    w = Wr.sum((0, 1, 3)); out['removed_over_target'] = {m: float(w[wk[f'rem_{m}']] / w[wk['target']]) for m in ARMS}; out['removed_share'] = {m: float(w[wk[f'rem_{m}']] / w[wk['e2']]) for m in ARMS}
+    rp = rep.sum((1, 2)); nr = rp.shape[1]                       # [hist, replica, 0/X/V/R]
+    out['sign_control'] = dict(nrep=nr, rel_se_sgn_0=[float(x) for x in rp[..., 0].std(1, ddof=1) / np.sqrt(nr) / rp[..., 0].mean(1)],
+                               se_d_sgn_V=[float(x) for x in (rp[..., 2] / rp[..., 0]).std(1, ddof=1) / np.sqrt(nr)])
+    a0, l0 = o[:, :, k['acc_0']].sum((1, 2)), L.sum(2)[:, :, ri['R0']].sum((1, 2)); fl = L.sum(2)[:, :, ri['F']].sum((1, 2))
+    out['checks'] = dict(live_R0_vs_acc_0=float(np.abs(l0 / a0 - 1).max()), live_F_over_R0=float((fl / l0).max()))
+    out['kl'] = dict(V_F=old['rel_V_F'], X_F=old['rel_X_F'], R0=old['level']['R0'], gates=old['gates'], verdict_ana186=old['verdict'])
+    out['gates_ok'] = bool(all(old['gates'].values()) and out['checks']['live_R0_vs_acc_0'] < 1e-3 and all(abs(out['removed_over_target'][m] - 1) <= 0.05 for m in ('X', 'R'))
+                           and all(r.get('frac_match') for r in rows))
+    return out
+
+
+def reading(S):
+    """frozen: rtn / hx scores -> (reading, facts). Up = CI lower > 0, down = CI upper < 0."""
+    r, h = S['rtn'], S['hx']; up = lambda x: x['lo'] > 0; dn = lambda x: x['hi'] < 0
+    if sorted(r['iids']) != sorted(IIDS) or sorted(h['iids']) != sorted(IIDS): return 'NOT SCORED (needs histories 9-12 under both codecs)', {}
+    f = dict(gates=r['gates_ok'] and h['gates_ok'], reversal_reproduces=dn(h['kl']['V_F']) and up(r['kl']['V_F']), reversal_absent=not (h['kl']['V_F']['m'] < 0 < r['kl']['V_F']['m']),
+             hx_acc_up=up(h['full']['d_acc']['V']), hx_acc_down=dn(h['full']['d_acc']['V']), hx_ind_down=dn(h['full']['d_ind']['V']),
+             rtn_acc_down=dn(r['full']['d_acc']['V']), rtn_ind_down=dn(r['full']['d_ind']['V']),
+             hx_coherence_below_1=h['full']['coherence']['0']['hi'] < 1)            # not part of the rule; qualifies the wording (prereg)
+    if not f['gates']: return 'UNRESOLVED (gate)', f
+    if f['reversal_absent']: return 'CODEC ATTRIBUTION RETIRED', f
+    if f['reversal_reproduces'] and f['hx_acc_up'] and f['hx_ind_down'] and f['rtn_acc_down'] and f['rtn_ind_down']: return 'CANCELLATION SUPPORTED', f
+    if f['reversal_reproduces'] and f['hx_acc_down'] and f['rtn_acc_down']: return 'CANCELLATION RETIRED', f
+    return 'UNRESOLVED', f
+
+
+def load(fs, codec):
+    R = {}
+    for f in fs:
+        for l in open(f):
+            r = json.loads(l); assert r['codec'] == codec and 'accum' in r, (f, r['codec']); R.setdefault(r['iid'], r)
+    R = sorted(R.values(), key=lambda r: r['idx']); assert len({(r['model'], r['bits']) for r in R}) == 1; return R
+
+
+def main():
+    p = argparse.ArgumentParser(); p.add_argument('--rtn', nargs='+', required=True); p.add_argument('--hx', nargs='+', required=True); p.add_argument('--out', required=True); a = p.parse_args()
+    S = {'rtn': codec_score(load(a.rtn, 'rtn')), 'hx': codec_score(load(a.hx, 'hx'))}; S['reading'], S['facts'] = reading(S)
+    json.dump(S, open(a.out, 'w'), indent=1); c = lambda x: f"{x['m']:+.3f} [{x['lo']:+.3f}, {x['hi']:+.3f}]"
+    for n in ('rtn', 'hx'):
+        s = S[n]; b = s['full']; print(f"== {n} n {s['n']} gates_ok {s['gates_ok']} {s['kl']['gates']} removed/target { {m: round(v, 3) for m, v in s['removed_over_target'].items()} } checks {s['checks']}")
+        print('  coherence acc/ind', c(b['coherence']['0']), 'median head', c(b['coherence_median_head']), '| sign control / exact', c(b['coherence_sgn_control']), '| per history', np.round(b['coherence']['0']['per_hist'], 3).tolist())
+        for m in ARMS: print(f'  {m}: acc', c(b['d_acc'][m]), 'ind', c(b['d_ind'][m]), 'sgn', c(b['d_sgn'][m]), 'live', c(b['d_live'][m]), '| layer mean acc', c(b['d_acc_layer_mean'][m]), 'ind', c(b['d_ind_layer_mean'][m]), '| median head acc', c(b['d_acc_median_head'][m]), 'ind', c(b['d_ind_median_head'][m]))
+        print('  KL V/F', c(s['kl']['V_F']), 'X/F', c(s['kl']['X_F']), '| acc share of top 10 heads', round(s['top10_head_share_acc'], 3), 'top head', s['top_head'], '| heads with V acc up', round(b['heads_V_acc_up'], 3))
+        for g, x in s['segments'].items(): print(f"  reads {g}: coherence", c(x['coherence']['0']), 'V acc', c(x['d_acc']['V']), 'V ind', c(x['d_ind']['V']), 'KL V/F', c(x['kl_V_F']))
+    print('READING:', S['reading'], S['facts'])
+
+
+if __name__ == '__main__':
+    main()
+{"prefix_bits": 0, "iid": "st182e|9|mt", "idx": 187509, "bits": 3, "n0": 1024, "W": 256, "rows": ["R0", "EX", "F", "X", "R", "Xw", "V", "Xa"], "r": 8, "Kr": 128, "H": 32, "NL": 24, "parity": {"bitwise": true, "maxabs": 0.0}, "kl": [[2.447638665812714e-08, 6.257370984989107e-08, 6.544037844720318e-08, 1.5187728103383577e-05, 0.008279352217407372, 7.011579020507024e-07, 7.489274931863776e-05, 8.122012239222324e-06, 2.5814506089120407e-07, 2.712993695386305e-07, 0.0034089171633425335, 0.00027940005886382697, 1.0189923706116259e-05, 1.4293770405256408e-05, 0.003582231636826771, 4.2146017578123126e
+
+exec
+/bin/bash -lc "cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out; python -B -c 'import numpy'; grep -nE 'kl|level|gate|ratio' code/ana186.py; grep -cE '\"iid\": \"st182e\\|(9|10|11|12)\\|mt\"' "'$d/pilotC*; ls $d | grep qwen9 | head -40' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reads/a1
+ succeeded in 0ms:
+6:Verdict SUPPORTED iff all gates pass, rel = mean dKL_X / mean dKL_F >= 0.5 and (X - R) CI lower > 0; NOT_SUPPORTED iff gates pass and not;
+7:INCONCLUSIVE iff a gate fails."""
+20:def boot_ratio(a, b):
+28:    km = {k: np.array([r['kl_mean'][k] for r in rows]) for k in R}
+30:    out = dict(n=len(rows), iids=[r['iid'] for r in rows], level=dict(R0=boot(km['R0']), F_floor=boot(km['F'])))
+33:    out['rel_X_F'] = boot_ratio(d['X'], d['F']); out['rel_XmR_F'] = boot_ratio(d['X'] - d['R'], d['F']); out['rel_V_F'] = boot_ratio(d['V'], d['F'])
+48:    gates = dict(PAR=bool(par) and all(par), FLOOR=bool(km['F'].mean() <= 0.05 * km['R0'].mean()),
+51:    out['gates'] = gates
+52:    ok = all(gates.values())
+82:        print(k, 'n', v['n'], v['verdict'], 'gates', v['gates'], 'rel', {x: round(y, 3) for x, y in v['rel_X_F'].items() if x != 'n'},
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out/pilotC_qwen9_b8.jsonl:4
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out/pilotC_qwen9_hx_b3.jsonl:4
+cal9_qwen9_b10.jsonl
+cal9_qwen9_b6.jsonl
+cal9_qwen9_b7.jsonl
+cal9_qwen9_b8.jsonl
+cal9_qwen9_b9.jsonl
+calB_qwen9_hx_b2.jsonl
+calB_qwen9_hx_b3.jsonl
+calB_qwen9_hx_b4.jsonl
+hist_mt_qwen9.jsonl
+pilot9_qwen9_b8_0.jsonl
+pilot9_qwen9_b8_1.jsonl
+pilot9_qwen9_b8_2.jsonl
+pilot9_qwen9_b8_3.jsonl
+pilotB2_qwen9_hx_b3_5.jsonl
+pilotB2_qwen9_hx_b3_6.jsonl
+pilotB2_qwen9_hx_b3_7.jsonl
+pilotB2_qwen9_hx_b3_8.jsonl
+pilotB_qwen9_hx_b3_0.jsonl
+pilotB_qwen9_hx_b3_1.jsonl
+pilotB_qwen9_hx_b3_2.jsonl
+pilotB_qwen9_hx_b3_3.jsonl
+pilotC_qwen9_b8.jsonl
+pilotC_qwen9_hx_b3.jsonl
+
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out; cd code; python -B - "$d" <<'"'PY'
+import sys,json,numpy as np,ana186c as c,subprocess
+def get(f):
+ return list(map(json.loads,subprocess.check_output(['grep','-E',r'\"iid\": \"st182e\\|(9|10|11|12)\\|mt\"',sys.argv[1]+'/'+f]).splitlines()))
+for name in ['b8','hx_b3']:
+ rows=get('pilotC_qwen9_'+name+'.jsonl')
+ s=c.codec_score(rows); b=s['full']
+ a=rows[0]['accum']; O=np.array([r['accum']['out'] for r in rows]).sum(2)
+ val=lambda k: O[:,:,a['keys'].index(k)]
+ A,V,I,J=map(val,['acc_0','acc_V','ind_0','ind_V'])
+ K=np.array([r['kl'] for r in rows]); k=lambda m: K[:,rows[0]['rows'].index(m)]
+ D=k('R0')-k('V'); B=k('R0')-k('F')
+ print(name)
+ fmt=lambda v:np.round([v[t] for t in ['m','lo','hi']],5)
+ print(s['iids'],s['gates_ok'],s['removed_over_target'],s['checks'],s['top_head'],s['top10_head_share_acc'])
+ for m in 'VXR':
+  print(m,*[fmt(b[t][m]) for t in ['d_acc','d_ind','d_live','d_acc_layer_mean','d_acc_median_head']])
+ print('coh',fmt(b['coherence']['0']),fmt(b['coherence']['V']),b['heads_V_acc_up'],fmt(b['coherence_median_head']))
+ print('kl',fmt(s['kl']['V_F']),fmt(s['kl']['X_F']))
+ for g,x in s['segments'].items(): print(g,fmt(x['coherence']['0']),fmt(x['d_acc']['V']),fmt(x['d_ind']['V']),fmt(x['kl_V_F']))
+ for i,r in enumerate(rows):
+  print(r['iid'],r['n0'],*[round(t,5) for t in [A[i].sum()/I[i].sum(),V[i].sum()/A[i].sum()-1,J[i].sum()/I[i].sum()-1,D[i].sum()/B[i].sum()]],k('R0')[i].mean(),k('V')[i].mean(),np.argmax(abs(D[i]))+1,D[i,np.argmax(abs(D[i]))])
+ print(rows[0].keys())
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reads/a1
+ succeeded in 566ms:
+b8
+['st182e|9|mt', 'st182e|10|mt', 'st182e|11|mt', 'st182e|12|mt'] True {'X': 0.9999999983710965, 'V': 0.9209424246722253, 'R': 0.9999999988096464} {'live_R0_vs_acc_0': 0.0, 'live_F_over_R0': 0.0} {'layer': 0, 'head': 5, 'share_acc': 0.20330413621363763} 0.8362864628175855
+V [-0.29062 -0.3698  -0.16717] [-0.32869 -0.36794 -0.30069] [-0.28963 -0.3684  -0.16682] [-0.16405 -0.24834 -0.07975] [-0.44717 -0.46404 -0.43646]
+X [-0.85327 -0.87663 -0.81864] [-0.76703 -0.79104 -0.74555] [-0.85278 -0.87568 -0.81835] [-0.81672 -0.83367 -0.79865] [-0.89951 -0.91053 -0.8885 ]
+R [-0.04586 -0.05101 -0.04256] [-0.02228 -0.03676 -0.00581] [-0.04567 -0.05107 -0.04123] [0.0492  0.03123 0.06483] [0.04658 0.04576 0.04761]
+coh [5.49075 4.14239 7.18044] [5.80215 4.88493 6.86175] 0.2060546875 [1.01353 1.0114  1.01555]
+kl [0.68037 0.66194 0.7036 ] [0.88718 0.85681 0.91193]
+1-64 [2.09786 1.75775 2.47402] [-0.64228 -0.67842 -0.60802] [-0.62673 -0.68292 -0.58047] [0.67082 0.4702  0.84743]
+65-128 [4.46696 3.31465 5.9247 ] [-0.4903  -0.55749 -0.37453] [-0.38271 -0.43901 -0.33938] [0.76826 0.74949 0.79226]
+129-256 [7.10967 5.22547 9.3416 ] [-0.20118 -0.29255 -0.05943] [-0.20172 -0.22554 -0.17774] [0.65918 0.61618 0.68056]
+st182e|9|mt 1024 4.96231 -0.19159 -0.38942 0.66552 0.021338659581654026 0.007317398046172828 256 0.38992405342350994
+st182e|10|mt 1024 3.68592 -0.13584 -0.30655 0.66041 0.016640441026719768 0.0057816882113628405 227 0.5170970715373648
+st182e|11|mt 1024 7.92117 -0.39473 -0.32728 0.71432 0.02237745948332262 0.006597807206243018 208 0.8904206551576667
+st182e|12|mt 1024 5.48776 -0.33618 -0.29493 0.66751 0.008630863610940998 0.002962355973511001 200 0.1338490005219315
+dict_keys(['prefix_bits', 'iid', 'idx', 'bits', 'n0', 'W', 'rows', 'r', 'Kr', 'H', 'NL', 'parity', 'kl', 'flip', 'kl_mean', 'r0_batch_vs_record_maxabs', 'stats', 'stat_keys', 'expA', 'expA_keys', 'unc', 'unc_keys', 'accum', 'time', 'steps_per_s_arms', 'model', 'wall', 'codec', 'frac_match', 'asst_frac_window', 't_b_moved', 'peak_mem_gb'])
+hx_b3
+['st182e|9|mt', 'st182e|10|mt', 'st182e|11|mt', 'st182e|12|mt'] True {'X': 0.9999999769692842, 'V': 0.9313722537469286, 'R': 0.9999999998582625} {'live_R0_vs_acc_0': 0.0, 'live_F_over_R0': 0.0} {'layer': 0, 'head': 19, 'share_acc': 0.13725227116137165} 0.7854454359627163
+V [0.4616  0.09766 0.86522] [-0.29078 -0.32228 -0.26709] [0.45195 0.08839 0.85514] [7.46189 6.25903 9.17548] [-0.29752 -0.30942 -0.28143]
+X [-0.71998 -0.74541 -0.69261] [-0.64351 -0.66235 -0.62768] [-0.71999 -0.7455  -0.69246] [-0.67833 -0.69616 -0.65406] [-0.85785 -0.8842  -0.83149]
+R [-0.01    -0.06406  0.08048] [-0.00152 -0.00783  0.00339] [-0.01005 -0.06427  0.07992] [0.08727 0.07734 0.09514] [0.0287  0.02249 0.03303]
+coh [1.70467 1.55231 1.89811] [3.51307 2.93153 4.03554] 0.3893229166666667 [1.11751 1.10911 1.13052]
+kl [-2.74017 -4.48714 -1.16835] [0.82683 0.78341 0.87538]
+1-64 [2.03905 1.7653  2.49502] [-0.45774 -0.5814  -0.32521] [-0.48069 -0.50454 -0.45194] [-0.06095 -0.53934  0.13224]
+65-128 [1.77627 1.50296 2.12975] [-0.04571 -0.32075  0.26879] [-0.37424 -0.39781 -0.35476] [-0.69385 -2.55956 -0.09549]
+129-256 [1.6294  1.48141 1.77262] [0.82052 0.38389 1.29558] [-0.23408 -0.26822 -0.20872] [-3.98569 -6.84064 -1.39451]
+st182e|9|mt 1024 1.72004 0.169 -0.26132 -5.54403 0.020358519123957457 0.13174909972064133 229 -3.399179390134745
+st182e|10|mt 1024 2.01352 0.03948 -0.33642 -1.72904 0.023305897938826304 0.06324216371033385 225 -1.785365675389347
+st182e|11|mt 1024 1.57161 0.88129 -0.28265 -3.01959 0.02417466423645647 0.09642872553166056 241 -3.824591913883704
+st182e|12|mt 1024 1.53306 0.84878 -0.2824 -0.40644 0.01716241207420872 0.024070861544260042 221 -0.4339806699326973
+dict_keys(['prefix_bits', 'iid', 'idx', 'bits', 'n0', 'W', 'rows', 'r', 'Kr', 'H', 'NL', 'parity', 'kl', 'flip', 'kl_mean', 'r0_batch_vs_record_maxabs', 'stats', 'stat_keys', 'expA', 'expA_keys', 'unc', 'unc_keys', 'accum', 'time', 'steps_per_s_arms', 'model', 'wall', 'codec', 'frac_match', 'asst_frac_window', 't_b_moved', 'peak_mem_gb'])
+
+codex
+All four histories show the same reversal. Under hx, V lowers independent error and raises accumulated error, but the baseline already shows net reinforcement. I’ll check which heads drive the increase and whether those heads show cancellation before V.
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out; cd code; python -B - "$d" <<'"'PY'
+import sys,json,numpy as np,ana186c as c,subprocess
+def get(f):
+ return list(map(json.loads,subprocess.check_output(['grep','-E',r'\"iid\": \"st182e\\|(9|10|11|12)\\|mt\"',sys.argv[1]+'/'+f]).splitlines()))
+for name in ['b8','hx_b3']:
+ rows=get('pilotC_qwen9_'+name+'.jsonl')
+ s=c.codec_score(rows); b=s['full']
+ a=rows[0]['accum']; O=np.array([r['accum']['out'] for r in rows]).sum(2)
+ val=lambda k: O[:,:,a['keys'].index(k)]
+ A,V,I,J=map(val,['acc_0','acc_V','ind_0','ind_V'])
+ K=np.array([r['kl'] for r in rows]); k=lambda m: K[:,rows[0]['rows'].index(m)]
+ D=k('R0')-k('V'); B=k('R0')-k('F')
+ print(name)
+ if name=='b8': continue
+ T=lambda x:x.sum(0).ravel()
+ p,q,u,v=map(T,[A,V,I,J]); delta=q-p
+ order=delta.argsort()[::-1]
+ for h in order[:8].tolist()+[19]:
+  print(divmod(int(h),32), np.round([p[h]/p.sum(),delta[h]/delta.sum(),p[h]/u[h],q[h]/v[h],v[h]/u[h]-1],4),np.round((V-A).reshape(4,-1)[:,h]/A.sum((1,2)),3))
+ for mask in [p<u, np.arange(768)<32, *[np.isin(np.arange(768),order[:n]) for n in [1,3,5,10]]]:
+  print(mask.sum(),delta[mask].sum()/delta.sum(),delta[~mask].sum()/p[~mask].sum(),p[mask].sum()/u[mask].sum(),v[mask].sum()/u[mask].sum()-1)
+ for i,t in enumerate(abs(D).argmax(1)): print(i+9,t+1,K[i,:,t])
+ print([x.sum() for x in [A,V,I,J]])
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reads/a1
+ succeeded in 586ms:
+b8
+hx_b3
+(0, 26) [ 0.0282  0.1982  2.5343 10.5827  0.0154] [-0.038  0.012  0.184  0.226]
+(0, 29) [ 0.0413  0.165   1.6934  7.0296 -0.3148] [0.216 0.002 0.086 0.017]
+(0, 3) [ 0.0613  0.1626  1.065   3.4371 -0.3109] [0.049 0.01  0.014 0.245]
+(0, 14) [ 0.0608  0.1509  1.2736  3.8221 -0.2854] [0.02  0.085 0.06  0.11 ]
+(0, 27) [ 0.0113  0.1457  1.1478  8.6333 -0.0748] [-0.005  0.014  0.122  0.15 ]
+(0, 5) [ 0.0989  0.1129  1.0117  2.1173 -0.2706] [ 0.005  0.082  0.166 -0.054]
+(0, 9) [ 0.0274  0.1127  0.8294  4.0585 -0.4082] [ 0.038  0.035  0.155 -0.018]
+(0, 28) [ 0.0327  0.0733  1.2863  4.3399 -0.397 ] [0.001 0.02  0.033 0.084]
+(0, 19) [ 0.1373 -0.2612  6.0764  2.9146 -0.7469] [-0.106 -0.169 -0.183 -0.012]
+167 0.1434577255683804 0.4071303356093526 0.8304669250049773 -0.3263295022615478
+32 0.6741471556437572 7.348571510711104 1.7079048130578856 -0.3151732064532494
+1 0.1981783544624295 0.38087404164619465 2.5342574253409316 0.015445530597363977
+3 0.5257365450945554 0.2518760404165104 1.405442397844874 -0.2728754016100957
+5 0.822334038876952 0.1028956766348176 1.3468230998312254 -0.2639129587546474
+10 1.234866926174935 -0.1737664525163649 1.2020380762740386 -0.2872790097327319
+9 229 [1.20449062e-02 0.00000000e+00 3.79874115e-04 1.02329211e-02
+ 5.79034810e-02 1.11765198e-02 3.41122430e+00 1.43467544e-02]
+10 225 [4.41451353e-01 0.00000000e+00 1.34766069e-03 3.76517933e-02
+ 6.04185335e-01 6.63899034e-01 2.22681703e+00 2.54761635e-01]
+11 241 [1.06216938e-01 0.00000000e+00 1.52381537e-03 2.50013630e-02
+ 7.75172670e-02 1.03057476e-01 3.93080885e+00 2.65995342e-02]
+12 221 [6.13445106e-03 0.00000000e+00 3.97016251e-08 1.46308703e-03
+ 2.50784103e-03 2.17825530e-02 4.40115121e-01 1.42552423e-03]
+[np.float64(885.1499430356375), np.float64(1293.7357788583422), np.float64(519.249430361541), np.float64(368.26409075231425)]
+
+exec
+/bin/bash -lc 'cd ../..; d=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0186/out; cd code; python -B - "$d" <<'"'PY'
+import sys,json,numpy as np,ana186c as c,subprocess
+def get(f):
+ return list(map(json.loads,subprocess.check_output(['grep','-E',r'\"iid\": \"st182e\\|(9|10|11|12)\\|mt\"',sys.argv[1]+'/'+f]).splitlines()))
+for name in ['b8','hx_b3']:
+ rows=get('pilotC_qwen9_'+name+'.jsonl')
+ s=c.codec_score(rows); b=s['full']
+ a=rows[0]['accum']; O=np.array([r['accum']['out'] for r in rows]).sum(2)
+ val=lambda k: O[:,:,a['keys'].index(k)]
+ A,V,I,J=map(val,['acc_0','acc_V','ind_0','ind_V'])
+ K=np.array([r['kl'] for r in rows]); k=lambda m: K[:,rows[0]['rows'].index(m)]
+ D=k('R0')-k('V'); B=k('R0')-k('F')
+ print(name)
+ if name=='b8': continue
+ for x,y in [(A,V),(I,J)]:
+  print(x[:,0].sum()/x.sum(),(y-x)[:,1:].sum((1,2))/x.sum((1,2)),(y-x)[:,0].sum(1)/x.sum((1,2)))
+  print((y.sum((0,2))/x.sum((0,2))-1).round(2))
+ print('late share',D[:,128:].sum()/D.sum())
+ print('loo')
+ for i in range(4):
+  z=(V-A).reshape(4,-1); ix=(z.sum(0)-z[i]).argsort()[-10:]; print(i,z[i,ix].sum()/A[i].sum(),(z[i].sum()-z[i,ix].sum())/A[i].sum())
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0186/reads/a1
+ succeeded in 553ms:
+b8
+hx_b3
+0.9795315454496804 [0.17128661 0.14034924 0.13175368 0.16090283] [-0.0022893  -0.10086955  0.74954069  0.68787245]
+[ 3.200e-01 -3.800e-01 -2.400e-01  3.470e+00  9.000e-02  1.990e+00
+  5.330e+00  1.400e-01  2.000e-02  9.200e-01 -6.000e-02 -8.000e-02
+  1.040e+00  8.300e-01  1.200e+00  1.320e+00  9.670e+00  1.667e+01
+  6.810e+00  3.030e+00  5.508e+01  4.790e+00  1.867e+01  4.164e+01]
+0.9776774118394411 [0.01671651 0.01993502 0.01697417 0.01590647] [-0.27803946 -0.35635268 -0.29962496 -0.29830361]
+[-0.32 -0.24 -0.36 -0.07 -0.38 -0.48 -0.34 -0.29 -0.34 -0.1  -0.13 -0.32
+ -0.17 -0.19  0.04 -0.12  0.89  1.71  1.01  0.53  3.34  0.58  2.37  2.87]
+late share 0.9348381711109749
+loo
+0 0.34790689495687604 -0.17890958327109438
+1 0.2780232091140752 -0.23854352191106257
+2 0.850737556253761 0.030556811146848006
+3 0.6746704741714133 0.1741048000422828
+
+codex
+**Keep accumulation as the leading explanation, and test downstream sensitivity next.** Addendum C meets the frozen **CANCELLATION SUPPORTED** rule, with an important qualification. Under hx, writes already reinforce each other on net. V strengthens that reinforcement despite reducing independent-write error. The records do not support saying V destroys net cancellation.
+
+All gates pass. The matched RTN run is the strongest comparator. Both runs use the same four qwen9 histories, exact 1,024-token prefixes, 256 forced steps, fractional matching and L40S hardware. Earlier pilots differ in matching or hardware. Attribution remains to the codec bundle.
+
+| Metric | hx 3-bit | RTN 8-bit |
+|---|---:|---:|
+| Baseline accumulated / independent | 1.705 | 5.491 |
+| After V | 3.513 | 5.802 |
+| V independent change | −29.1% | −32.9% |
+| V accumulated change | +46.2% | −29.1% |
+| KL rescue V/F | −2.740 | +0.680 |
+
+Paired 95% bootstrap intervals for accumulated change are [+9.8%, +86.5%] and [−37.0%, −16.7%], respectively. Both independent changes and KL rescue signs exclude zero. hx baseline coherence is [1.552, 1.898].
+
+**The reversal holds individually.**
+
+| History | hx accumulated Δ | RTN accumulated Δ | hx V/F | RTN V/F |
+|---|---:|---:|---:|---:|
+| 9 | +16.9% | −19.2% | −5.54 | +0.67 |
+| 10 | +3.9% | −13.6% | −1.73 | +0.66 |
+| 11 | +88.1% | −39.5% | −3.02 | +0.71 |
+| 12 | +84.9% | −33.6% | −0.41 | +0.67 |
+
+The hx accumulated change progresses from −45.8% to −4.6% to +82.1% across the three read windows. The final 128 reads account for 93.5% of excess KL. History 9, read 229 illustrates this directly: R0 KL 0.012, V 3.411, X 0.010. Live accumulated error confirms replay (+45.2%). X reduces both accumulated error (−72.0%) and KL (X/F +0.827).
+
+**Few heads carry the sum.** The hx median head improves 29.8%, while the equal-layer mean worsens 746%. Layer 0 head 19 holds 13.7% of baseline error and improves under V.
+
+Exploratory decomposition identifies different heads driving harm. Layer 0 heads 26, 29, 3, 14 and 27 contribute 82.2% of the net increase together. All five already have baseline coherence above one. Excluding the ten largest positive contributors reverses the remaining change to −17.4%. Yet layer 0 improves overall on histories 9 and 10 despite substantial KL harm. This weakens a purely magnitude-based causal account.
+
+```text
+answer: CANCELLATION SUPPORTED by the frozen rule. hx V raises accumulated error 46.2% while lowering independent error 29.1%. Baseline coherence 1.705 excludes net cancellation.
+from: pilotC_qwen9_hx_b3.jsonl and pilotC_qwen9_b8.jsonl, paired histories 9–12, accum.out summed over segments, layers and heads. hx acc 885.15→1293.74, ind 519.25→368.26. RTN changes −29.1% and −32.9%.
+rival: Downstream sensitivity determines which amplified errors cause KL harm. Saved scalar read energies cannot establish mediation.
+next: In a separate follow-up, selectively restore the dominant amplified heads to R0 during live V and compare late KL against matched control heads. Selective KL recovery supports concentrated accumulation as the driver. Little recovery redirects work toward downstream-sensitive heads and value directions.
+```
+tokens used
+19,185
+**Keep accumulation as the leading explanation, and test downstream sensitivity next.** Addendum C meets the frozen **CANCELLATION SUPPORTED** rule, with an important qualification. Under hx, writes already reinforce each other on net. V strengthens that reinforcement despite reducing independent-write error. The records do not support saying V destroys net cancellation.
+
+All gates pass. The matched RTN run is the strongest comparator. Both runs use the same four qwen9 histories, exact 1,024-token prefixes, 256 forced steps, fractional matching and L40S hardware. Earlier pilots differ in matching or hardware. Attribution remains to the codec bundle.
+
+| Metric | hx 3-bit | RTN 8-bit |
+|---|---:|---:|
+| Baseline accumulated / independent | 1.705 | 5.491 |
+| After V | 3.513 | 5.802 |
+| V independent change | −29.1% | −32.9% |
+| V accumulated change | +46.2% | −29.1% |
+| KL rescue V/F | −2.740 | +0.680 |
+
+Paired 95% bootstrap intervals for accumulated change are [+9.8%, +86.5%] and [−37.0%, −16.7%], respectively. Both independent changes and KL rescue signs exclude zero. hx baseline coherence is [1.552, 1.898].
+
+**The reversal holds individually.**
+
+| History | hx accumulated Δ | RTN accumulated Δ | hx V/F | RTN V/F |
+|---|---:|---:|---:|---:|
+| 9 | +16.9% | −19.2% | −5.54 | +0.67 |
+| 10 | +3.9% | −13.6% | −1.73 | +0.66 |
+| 11 | +88.1% | −39.5% | −3.02 | +0.71 |
+| 12 | +84.9% | −33.6% | −0.41 | +0.67 |
+
+The hx accumulated change progresses from −45.8% to −4.6% to +82.1% across the three read windows. The final 128 reads account for 93.5% of excess KL. History 9, read 229 illustrates this directly: R0 KL 0.012, V 3.411, X 0.010. Live accumulated error confirms replay (+45.2%). X reduces both accumulated error (−72.0%) and KL (X/F +0.827).
+
+**Few heads carry the sum.** The hx median head improves 29.8%, while the equal-layer mean worsens 746%. Layer 0 head 19 holds 13.7% of baseline error and improves under V.
+
+Exploratory decomposition identifies different heads driving harm. Layer 0 heads 26, 29, 3, 14 and 27 contribute 82.2% of the net increase together. All five already have baseline coherence above one. Excluding the ten largest positive contributors reverses the remaining change to −17.4%. Yet layer 0 improves overall on histories 9 and 10 despite substantial KL harm. This weakens a purely magnitude-based causal account.
+
+```text
+answer: CANCELLATION SUPPORTED by the frozen rule. hx V raises accumulated error 46.2% while lowering independent error 29.1%. Baseline coherence 1.705 excludes net cancellation.
+from: pilotC_qwen9_hx_b3.jsonl and pilotC_qwen9_b8.jsonl, paired histories 9–12, accum.out summed over segments, layers and heads. hx acc 885.15→1293.74, ind 519.25→368.26. RTN changes −29.1% and −32.9%.
+rival: Downstream sensitivity determines which amplified errors cause KL harm. Saved scalar read energies cannot establish mediation.
+next: In a separate follow-up, selectively restore the dominant amplified heads to R0 during live V and compare late KL against matched control heads. Selective KL recovery supports concentrated accumulation as the driver. Little recovery redirects work toward downstream-sensitive heads and value directions.
+```

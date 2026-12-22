@@ -18,3 +18,4 @@
 - 2026-12-22 21:03 run E-0189-r2 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 07, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
 - 2026-12-22 21:04 run E-0189-r3 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 00, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
 - 2026-12-22 21:05 run E-0189-r4 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 01, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+- 2026-12-22 21:12 run E-0189-r5 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 02, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
