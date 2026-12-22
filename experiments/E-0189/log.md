@@ -13,3 +13,7 @@
 - 2026-12-22 20:51 review v2 started on plan.md (Codex astra low)
 - 2026-12-22 20:52 review v2 answered: All taken: RESERVE = DB7 - F3 and DOMF = RESERVE - WIDTH added per task as the primary attribution (plan amendment 10, scorer, synthetic test rerun); DOM kept as the operational contrast; the claim that the optimizer's Eq. 8 difference bounds its accuracy effect is dropped. Ideas i1: F3 arm and dominance contrast taken, 120 x 4 seeds not taken (634 fresh items already carry exact and HX rows).
 - 2026-12-22 20:52 run E-0189-r1 started (1 GPU x 0.4 h, code 938874852bf4d8fd): smoke: plans, specs, 6 arms x 2 rows x 64 tokens; nearest path and 16-bit heads in the driver
+- 2026-12-22 21:00 result r1: Smoke: 6 arms x 2 rows x 64 tokens rc 0; plan widths as designed, G7 / DB7 plan files equal E-0168's; nearest (DM 0) and quad (DM 1) paths both run, graph captured
+- 2026-12-22 21:04 state: smoke OK. NEXT, as each L40S slot frees (4-job limit): bash experiments/E-0189/code/launch189.sh 07, then 00, 01 .. 06 (one chunk = six arms, ~1.2 h); after all 8: lab.py read, then score189.py results. E-0189 goes before E-0187 P2 / PW (user request).
+- 2026-12-22 21:03 run E-0189-r2 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 07, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+- 2026-12-22 21:04 run E-0189-r3 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 00, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)

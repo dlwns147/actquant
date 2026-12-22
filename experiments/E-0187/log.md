@@ -159,3 +159,10 @@
 - 2026-12-22 20:26 run E-0187-r47 started (1 GPU x 0.9 h, code c096203577b83053): step 5 A8 (all heads 8 bit) free generation: A8_02 A8_03 A8_04
 - 2026-12-22 20:26 run E-0187-r48 started (1 GPU x 0.9 h, code c096203577b83053): step 5 A8 (all heads 8 bit) free generation: A8_05 A8_06
 - 2026-12-22 20:26 result r45: Step-5 smoke: plans written (P2 421 heads, PW the wider ones, A8 all to 8 bit), 3 x 2 rows x 64 tokens rc 0, plan names verified in info. A8 full arm launched on 3 L40S jobs.
+- 2026-12-22 20:53 result r48: Step-5 A8 chain 3 (A8_05, A8_06) done rc 0; scored when all 634 rows are in
+- 2026-12-22 21:03 result r47: Step-5 A8 chain 2 (A8_02-04) done rc 0; scored when all 634 rows are in
+- 2026-12-22 21:04 read a3 started on E-0187-r46, E-0187-r47, E-0187-r48 (Codex astra, blind to our reading): step5.md (frozen): all 768 state heads raised to 8 bit (A8, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s5/A8_00..07.jsonl, 634 fresh items, free generation) against HX1017+quad and the e
+- 2026-12-22 21:04 run E-0187-r49 started (1 GPU x 0.1 h, code 2ca201209b2517ed): score step-5 A8 (grader needs the container; CPU work)
+- 2026-12-22 21:05 result r46: Step-5 A8 chain 1 (A8_07, 00, 01) done rc 0; all 634 rows in
+- 2026-12-22 21:05 result r49: A8 (all 768 heads at 8 bit, NOT equal memory) vs HX1017+quad, 634 items, frozen rule: STRONG. Pooled length -1550 tokens [-1798, -1300] (exact: -1354), acc 90.7 vs 83.8 (+6.9 [4.4, 9.5]), caps 8.8 vs 14.5 (-5.7 [-8.0, -3.5]). A8 - exact: acc -1.7 [-3.5, 0.0], cap +1.4 [-0.3, 3.2], length -195 [-405, +10]. Per task: Zebra (546) acc 92.7 / HX 85.9 / exact 94.0; MATH (88) 78.4 / 70.5 / 83.0
+- 2026-12-22 21:1x my reading of A8 (before Codex a3): STRONG by the frozen rule, so P2 / PW are informative. NEW: the length gap is Zebra only (HX - exact +1576); on MATH mean length is equal (HX 7,949, exact 7,967, A8 8,003; n = 88) although HX caps more (27.3 vs 15.9). 'State error lengthens reasoning' therefore holds for Zebra, not shown for MATH, where the spread of lengths rather than the mean must differ. NEXT: P2 / PW (6 L40S chains) after E-0189's chunks.

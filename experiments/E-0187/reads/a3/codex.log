@@ -1,0 +1,555 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a29da3-7e61-7863-a935-cc6197ca3e28
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls -lh' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 0ms:
+  27 2342 PROMPT.md
+total 12K
+-rw-r--r-- 1 leesangjun usercl 2.3K Dec 22 21:04 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl 1.4K Dec 22 21:04 ask.md
+-rw-r--r-- 1 leesangjun usercl  977 Dec 22 21:04 codex.log
+-rw-r--r-- 1 leesangjun usercl    0 Dec 22 21:04 read.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md ask.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You read the raw outputs of finished runs at the same time as the researcher, before a conclusion is written. The two readings are
+compared, so yours must be your own.
+
+ask.md (this folder) gives the question, what each outcome would mean, and the runs. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is
+/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187: plan and prereg files, code/, runs/rK/ (cmd.txt, code.tgz, log.txt), the result files the commands write. Read only; you may
+compute on saved files with short read-only scripts, never start a run. Do not open what states the researcher's reading of these
+runs: results.jsonl, checks/, reviews/, and the log.md entries after the runs started (earlier ones are fine).
+
+1. Find the raw records of these runs and the strongest comparator on record; say what is missing or not comparable (units, settings,
+   population, a bug in the code that produced the number).
+2. Answer the question from per-item records, not from the summary: pair the items, split by what matters here (task, setting, kind of
+   failure, length), and open the outputs where the arms differ. Say where the difference comes from.
+3. State the explanation the records support and the strongest rival still standing. If the saved records can separate them, do that
+   now instead of proposing a run. Mark a split you looked for only after seeing the data as exploratory.
+
+Answer in at most 500 words, then this block:
+```
+answer: <the strongest statement the records support, with its numbers and what they compare to>
+from: <the paired breakdown that carries it, file and arithmetic>
+rival: <the explanation not excluded | none>
+next: <the cheapest action that changes the decision, from saved records if possible, and what each outcome changes>
+```
+# Question
+step5.md (frozen): all 768 state heads raised to 8 bit (A8, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s5/A8_00..07.jsonl, 634 fresh items, free generation) against HX1017+quad and the exact state (graded rows pu_HX_*, pu_EE_* in experiments/E-0187/results). Is A8 STRONG (the length reduction vs HX has CI lo > 677 tokens = substantial recovery, so the P2 / PW split into 2-bit and wider heads is informative) or WEAK (8 bit itself does not recover the length, so the split is limited to this codec)? Is A8 distinguishable from exact in accuracy, caps, length? Which items still cap under A8 but not under exact, and why?
+
+# Runs
+- E-0187-r46 (done, launched 2026-12-22T20:26:13): step 5 A8 (all heads 8 bit) free generation: A8_07 A8_00 A8_01
+  log: experiments/E-0187/runs/r46/log.txt
+  cmd: bash experiments/E-0187/code/sjobcmd187.sh s5_A8_1 'bash code/run187s5.sh A8_07 A8_00 A8_01'
+- E-0187-r47 (done, launched 2026-12-22T20:26:13): step 5 A8 (all heads 8 bit) free generation: A8_02 A8_03 A8_04
+  log: experiments/E-0187/runs/r47/log.txt
+  cmd: bash experiments/E-0187/code/sjobcmd187.sh s5_A8_2 'bash code/run187s5.sh A8_02 A8_03 A8_04'
+- E-0187-r48 (done, launched 2026-12-22T20:26:13): step 5 A8 (all heads 8 bit) free generation: A8_05 A8_06
+  log: experiments/E-0187/runs/r48/log.txt
+  cmd: bash experiments/E-0187/code/sjobcmd187.sh s5_A8_3 'bash code/run187s5.sh A8_05 A8_06'
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; wc -lc step5.md; ls code; ls -lh results/pu_{HX,EE}_*; ls -lh $D/s5; ls $D' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 274ms:
+  38 3995 step5.md
+alloc187.py
+ana187.py
+ana187s4.py
+bits_H7.npy
+bits_HX1017.npy
+br184b.py
+br184q.py
+br185.py
+br187.py
+br187s4.py
+build_zebra_items187.py
+bytes187.py
+bytes187_bits.npz
+ccheck187.py
+cmplsm187.py
+costs69.npz
+diag187.sh
+env187.sh
+feas187.py
+gate187.sh
+gatesum187.py
+gen187.py
+gen_zebra187.py
+gs14w187.sh
+gs14w187s2.sh
+gs14w187s4.sh
+heads187.py
+hook185.py
+hook187.py
+hook187s4.py
+items187.py
+kb187.sh
+kbench187.py
+laws187.py
+mkplan187.py
+mkplan187s5.py
+mkspecs187.py
+mkspecs187ex.py
+mkspecs187r.py
+mkspecs187s2.py
+mkspecs187s2f.py
+mkspecs187s4.py
+mkspecs187s5.py
+par187.py
+par187d.py
+plan187.py
+prof_replay187.py
+qtest187.py
+rec187.py
+replay187.py
+run187.sh
+run187ex.sh
+run187s2.sh
+run187s4.sh
+run187s5.sh
+runrec187.sh
+score187fresh.py
+score187s2.py
+score187s2f.py
+score187s5.py
+scoreex187.py
+sjob187.sh
+sjobcmd187.sh
+slurm187.sbatch
+slurm187cmd.sbatch
+smoke187s4.py
+sync187s4.sh
+test_alloc187.py
+test_ana187.py
+test_ana187s4.py
+test_hook187s4.py
+test_par187d.py
+test_replay187.py
+test_score187fresh.py
+val187.py
+zebra187f.py
+-rw-r--r-- 1 leesangjun usercl 12K Dec 22 20:16 results/pu_EE_math.jsonl
+-rw-r--r-- 1 leesangjun usercl 94K Dec 22 20:16 results/pu_EE_zebra.jsonl
+-rw-r--r-- 1 leesangjun usercl 12K Dec 22 16:55 results/pu_HX_math.jsonl
+-rw-r--r-- 1 leesangjun usercl 94K Dec 22 16:55 results/pu_HX_zebra.jsonl
+total 174M
+-rw-r--r-- 1 leesangjun usercl 21M Dec 22 20:52 A8_00.jsonl
+-rw-r--r-- 1 leesangjun usercl 380 Dec 22 20:52 A8_00.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 21M Dec 22 21:04 A8_01.jsonl
+-rw-r--r-- 1 leesangjun usercl 380 Dec 22 21:04 A8_01.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 20M Dec 22 20:39 A8_02.jsonl
+-rw-r--r-- 1 leesangjun usercl 380 Dec 22 20:39 A8_02.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 21M Dec 22 20:51 A8_03.jsonl
+-rw-r--r-- 1 leesangjun usercl 380 Dec 22 20:51 A8_03.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 19M Dec 22 21:03 A8_04.jsonl
+-rw-r--r-- 1 leesangjun usercl 380 Dec 22 21:03 A8_04.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 22M Dec 22 20:40 A8_05.jsonl
+-rw-r--r-- 1 leesangjun usercl 380 Dec 22 20:40 A8_05.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 21M Dec 22 20:52 A8_06.jsonl
+-rw-r--r-- 1 leesangjun usercl 380 Dec 22 20:52 A8_06.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 32M Dec 22 20:40 A8_07.jsonl
+-rw-r--r-- 1 leesangjun usercl 381 Dec 22 20:40 A8_07.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 13K Dec 22 20:22 A8_smoke.jsonl
+-rw-r--r-- 1 leesangjun usercl 371 Dec 22 20:22 A8_smoke.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 13K Dec 22 20:24 P2_smoke.jsonl
+-rw-r--r-- 1 leesangjun usercl 371 Dec 22 20:24 P2_smoke.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 13K Dec 22 20:25 PW_smoke.jsonl
+-rw-r--r-- 1 leesangjun usercl 371 Dec 22 20:25 PW_smoke.jsonl.info.json
+ccheck187.json
+diag_HX_e.jsonl
+diag_HX_e.jsonl.info.json
+diag_HX_g.jsonl
+diag_HX_g.jsonl.info.json
+diag_Q9_e.jsonl
+diag_Q9_e.jsonl.info.json
+diag_Q9_g.jsonl
+diag_Q9_g.jsonl.info.json
+diag_cmp_HX_graph_vs_eager.json
+diag_cmp_Q9_graph_rerun.json
+diag_cmp_Q9_graph_vs_eager.json
+diag_par_HX.json
+diag_par_Q9.json
+ex
+fd_00.jsonl
+fd_00.jsonl.heads.npz
+fd_00.jsonl.info.json
+fd_01.jsonl
+fd_01.jsonl.heads.npz
+fd_01.jsonl.info.json
+fd_02.jsonl
+fd_02.jsonl.heads.npz
+fd_02.jsonl.info.json
+fd_03.jsonl
+fd_03.jsonl.heads.npz
+fd_03.jsonl.info.json
+gate187.json
+gate_hx.jsonl
+gate_hx.jsonl.info.json
+gate_par.json
+gate_q9.jsonl
+gate_q9.jsonl.info.json
+gate_q9.lsm.pt
+hx_00.jsonl
+hx_00.jsonl.heads.npz
+hx_00.jsonl.info.json
+hx_00.jsonl.lp_c001T_EX.pt
+hx_00.jsonl.lp_c002T_EX.pt
+hx_00.jsonl.lp_c003T_EX.pt
+hx_00.jsonl.lp_c004T_EX.pt
+hx_00.jsonl.lp_c005T_EX.pt
+hx_00.jsonl.lp_c006T_EX.pt
+hx_00.jsonl.lp_c007T_EX.pt
+hx_00.jsonl.lp_c008T_EX.pt
+hx_01.jsonl
+hx_01.jsonl.heads.npz
+hx_01.jsonl.info.json
+hx_01.jsonl.lp_c010T_EX.pt
+hx_01.jsonl.lp_c011T_EX.pt
+hx_01.jsonl.lp_c013T_EX.pt
+hx_01.jsonl.lp_c014T_EX.pt
+hx_01.jsonl.lp_c017T_EX.pt
+hx_01.jsonl.lp_c018T_EX.pt
+hx_01.jsonl.lp_c019T_EX.pt
+hx_01.jsonl.lp_c020T_EX.pt
+hx_02.jsonl
+hx_02.jsonl.heads.npz
+hx_02.jsonl.info.json
+hx_02.jsonl.lp_c021T_EX.pt
+hx_02.jsonl.lp_c022T_EX.pt
+hx_02.jsonl.lp_c024T_EX.pt
+hx_02.jsonl.lp_c025T_EX.pt
+hx_02.jsonl.lp_c026T_EX.pt
+hx_02.jsonl.lp_c027T_EX.pt
+hx_02.jsonl.lp_c028T_EX.pt
+hx_02.jsonl.lp_c030T_EX.pt
+hx_03.jsonl
+hx_03.jsonl.heads.npz
+hx_03.jsonl.info.json
+hx_03.jsonl.lp_c031T_EX.pt
+hx_03.jsonl.lp_c034T_EX.pt
+hx_03.jsonl.lp_c035T_EX.pt
+hx_03.jsonl.lp_c036T_EX.pt
+hx_03.jsonl.lp_c037T_EX.pt
+hx_03.jsonl.lp_c038T_EX.pt
+hx_03.jsonl.lp_c039T_EX.pt
+hx_03.jsonl.lp_c040T_EX.pt
+hx_04.jsonl
+hx_04.jsonl.heads.npz
+hx_04.jsonl.info.json
+hx_04.jsonl.lp_c041T_EX.pt
+hx_04.jsonl.lp_c042T_EX.pt
+hx_04.jsonl.lp_c043T_EX.pt
+hx_04.jsonl.lp_c044T_EX.pt
+hx_04.jsonl.lp_c045T_EX.pt
+hx_04.jsonl.lp_c047T_EX.pt
+hx_04.jsonl.lp_c050T_EX.pt
+hx_04.jsonl.lp_c051T_EX.pt
+hx_05.jsonl
+hx_05.jsonl.heads.npz
+hx_05.jsonl.info.json
+hx_05.jsonl.lp_d2008S_EX.pt
+hx_05.jsonl.lp_d2013S_EX.pt
+hx_05.jsonl.lp_d2018S_EX.pt
+hx_05.jsonl.lp_d2023S_EX.pt
+hx_05.jsonl.lp_d2033S_EX.pt
+hx_05.jsonl.lp_d2038S_EX.pt
+hx_05.jsonl.lp_d2048S_EX.pt
+hx_05.jsonl.lp_d2053S_EX.pt
+hx_06.jsonl
+hx_06.jsonl.heads.npz
+hx_06.jsonl.info.json
+hx_06.jsonl.lp_d2058S_EX.pt
+hx_06.jsonl.lp_d2062S_EX.pt
+hx_06.jsonl.lp_d2063S_EX.pt
+hx_06.jsonl.lp_d2098S_EX.pt
+hx_06.jsonl.lp_d2108S_EX.pt
+hx_06.jsonl.lp_d2113S_EX.pt
+hx_06.jsonl.lp_d2118S_EX.pt
+kbench187.json
+qtest187_cpu.json
+qtest187_gpu.json
+rec
+replay
+s2
+s4
+s5
+smoke_00.jsonl
+smoke_00.jsonl.heads.npz
+smoke_00.jsonl.info.json
+smoke_00.jsonl.lp_c001T_EX.pt
+smoke_00.jsonl.ref.json
+smokef_00.jsonl
+smokef_00.jsonl.heads.npz
+smokef_00.jsonl.info.json
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; cat step5.md $D/s5/A8_00*info*; wc -lc code/score187{s5,fresh}.py; grep -m1 '"'{' "'$D/s5/A8_00.jsonl | cut -c1-350; grep -m1 '"'{' results/pu_HX_zebra.jsonl; python -c 'import numpy'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 47ms:
+# E-0187 step 5: which state error lengthens the reasoning (plan for review, 2026-12-22)
+## Known (634 fresh items, same prompts, seeds, cap)
+- acc / cap %: exact 92.4 / 7.4, HX1017+quad 83.8 / 14.5, Q9 82.0 / 17.8. On the 501 items all three close, accuracy is 98.6-99.8 % and mean length
+  4,476 / 5,590 / 5,755 tokens. The loss is mostly longer reasoning that meets the cap.
+- Q9 cuts forced-window KL 2.1x (S) to 2.4x (T) against HX and does not shorten reasoning. Its read error vs HX by width (T): 2 bit 0.94, 3 bit 0.66,
+  4 bit 0.46, 6 bit 0.25, 8 bit 0.13. So the error both arms share sits mostly in the 421 two-bit heads (of 768).
+## Hypotheses
+- H-2BIT: error of the 2-bit heads lengthens reasoning. It explains why Q9 changes KL but not length.
+- H-WIDE (rival): error of the wider heads does it. Step 4 points here for closing: exact wide heads raised p(</think>), exact 2-bit heads lowered it.
+- H-ANY (rival): any error above a small level does it, from either group.
+- H-EARLY vs H-LATE (Codex read a2): the damage is done by the first ~4k tokens and is not undone by an exact state later, or it needs the error to continue.
+## Arms (free generation to 16,384, HX kernel, quad, PW queue, KIVI K3, L40S; existing EE / HX rows are the references). Diagnostic: NOT equal memory.
+- P2: 2-bit heads raised to 8 bit, others as HX1017. PW: every wider head raised to 8 bit, 2-bit heads as is. A8: all heads 8 bit (check that 8 bit ~ exact).
+  Only plan files change; no new kernel code.
+- (DEFERRED) L4: HX1017, quantisation stopped at generated token 4,096 (existing driver action stopq by schedule; the state keeps the error it has). Rows run only
+  for items whose HX text is longer than 4,096; the other items keep their HX outcome, which is identical by construction (checked: the first 4,096
+  tokens of L4 must equal the HX row; if under 90 % of rows match, L4 is compared as an unpaired-prefix arm and said so).
+## Outcomes (FROZEN after review v5, before any output; paired item bootstrap 10,000, rng 0; pooled, and per task as description)
+L = mean of min(n, 16,384) in tokens. Benefits: G2 = L_HX - L_P2, GW = L_HX - L_PW, GA = L_HX - L_A8. Interaction I = GA - G2 - GW.
+(I < 0: overlapping benefits; I > 0: complementary.) Conditional effects: 2-bit given wide fixed = GA - GW; wide given 2-bit fixed = GA - G2.
+- A8 first. STRONG if GA CI lo > 0.5 x (L_HX - L_EE) = 677 tokens; this is substantial recovery, not equality with exact. Otherwise WEAK: P2 / PW are
+  read as limited to the 8-bit codec.
+- Group: G2 - GW CI > 0 -> 2-bit heads carry more; < 0 -> wider heads carry more; else group unresolved.
+- Interaction: CI of I excludes 0 -> non-additive (sign reported); CI inside +-339 tokens (a quarter of the HX - EE gap) -> additive within that margin;
+  else additivity unresolved.
+- Every contrast is shown with accuracy, cap and finished-wrong. A length gain without an accuracy gain is not a success.
+L4 is deferred: stopq keeps the past error, so a failure to recover would not separate a corrupted state from a diverted text.
+## What each result changes
+- One group dominates: the next equal-byte test spends bytes on that group. Additive: summed per-head costs fitted to length are worth testing.
+- Non-additive: prices must be conditional on the other group; summed prices lose their basis.
+## Limits
+Raising 421 heads to 8 bit adds more bytes than raising 347 mixed ones: a group effect is not a per-byte effect. HX plan only. Same 634 items were
+used to form the hypotheses about length, so a positive result needs fresh items before it is a claim.
+## Cost
+~1.8 GPU-h per arm, ~5.4 GPU-h. Used 27.7 of 34 -> raise to 36 (margin for smoke and scoring). Smoke: 2 rows, 64 tokens per plan.
+## From the inputs
+Codex read a2 asked for timing before a head group; its test on Q9 prefixes at 4k and 8k is run here on HX at 4k (the incumbent; Q9 needs new driver
+code). Group and timing run together because they answer different questions and share all references.
+{"wall": 702.1626484394073, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 24.94345188140869, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0187/plans/A8.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}   39  3919 code/score187s5.py
+  169 12338 code/score187fresh.py
+  208 16257 total
+{"rid": "s2fz187000_A8", "group": "s2fz187000", "t_b": 1, "after": "free", "kind": "Q", "actions": [], "sched": [], "arm": null, "probe": 0, "prompt_ids": [248045, 846, 198, 2, 12996, 57986, 4558, 3733, 513, 220, 18, 14533, 11, 47193, 220, 16, 310, 220, 18, 494, 2047, 310, 1245, 11, 430, 3753, 494, 3808, 279, 8329, 13, 8618, 3626, 369, 23598, 539, 
+{"task": "zebra", "arm": "HX", "id": "s2fz187000", "idx": 187000, "seed": 349001, "value": 1.0, "cell_acc": 1.0, "parsed": true, "hit_cap": false, "n_in": 568, "n_gen": 1048}
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; cat code/score187s5.py; grep -nE 'def |import |grade|parsed|hit_cap|value|glob|OUT|seed' code/score187fresh.py; grep -m1 '\"rid\"' "'$D/s5/A8_00.jsonl | python -c '"'import json,sys;print([(k,str(v)[:40]) for k,v in json.load(sys.stdin).items()])'; ls "'$D/s{2,4} | grep -E '"'EE|HX|ee|hx' | head -40" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 39ms:
+"""score187s5.py RESULTS_DIR ARM[,ARM..] : step-5 scorer (rules of step5.md, written before any full output was read). Grades out/s5/<ARM>_0?.jsonl with score169,
+joins pu_{HX,EE,<ARM>}_{task}.jsonl by item; L = min(n_gen, 16384); paired item bootstrap 10,000 (rng 0). Group / interaction need A8, P2, PW all graded."""
+import sys, os, json, glob, subprocess
+import numpy as np
+od = sys.argv[1]; S169 = '/SSD/actquant_rloop/E-0169/p3/score169.py'; CAP = 16384; ARMS = sys.argv[2].split(',')
+new = [a for a in ARMS if not os.path.exists(f'{od}/pu_{a}_zebra.jsonl')]
+if new:
+    from transformers import AutoTokenizer
+    T = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16')
+for a in new:
+    R = {}
+    for f in sorted(glob.glob(f'out/s5/{a}_0?.jsonl')):
+        for r in map(json.loads, open(f)): assert r['group'] not in R; R[r['group']] = r
+    assert len(R) == 634, (a, len(R))
+    for task in ('math', 'zebra'):
+        L = [dict(model='hybrid', bench=task, task=task, arm=a, seed=r['seed'], id=k, idx=r['meta']['idx'], gold=r['meta']['gold'], gen_ids=r['gen'], hit_cap=not r['stopped'], prompt_len=len(r['prompt_ids']),
+                  n_tokens=len(r['gen']), n_gen=len(r['gen']), text=T.decode(r['gen'], skip_special_tokens=False)) for k, r in sorted(R.items()) if r['meta']['task'] == task]
+        fn = f'{od}/rows_{a}_{task}.jsonl'; open(fn, 'w').write(''.join(json.dumps(o) + '\n' for o in L)); subprocess.run([sys.executable, S169, fn, '--task', task, '--out', f'{od}/pu_{a}_{task}.jsonl'], check=True)
+sc = {(a, u['id']): (float(u['value']), float(u['hit_cap']), min(u['n_gen'], CAP), task, u['seed']) for a in ['HX', 'EE', 'Q9'] + ARMS for task in ('math', 'zebra') for u in map(json.loads, open(f'{od}/pu_{a}_{task}.jsonl'))}
+ids0 = sorted(k for a, k in sc if a == 'EE'); assert len(ids0) == 634 and all(sc[a, k][4] == sc['EE', k][4] for a in ARMS + ['HX'] for k in ids0)
+def ci(d):
+    b = d[np.random.default_rng(0).integers(0, len(d), (10000, len(d)))].mean(1); return dict(m=float(d.mean()), lo=float(np.percentile(b, 2.5)), hi=float(np.percentile(b, 97.5)))
+out = {}
+for name in ('pooled', 'math', 'zebra'):
+    ids = [k for k in ids0 if name in ('pooled', sc['EE', k][3])]; V = {a: np.array([sc[a, k][:3] for k in ids], float) for a in ['HX', 'EE', 'Q9'] + ARMS}; o = dict(n=len(ids), arms={}, vs_HX={}, vs_EE={})
+    q = lambda v: np.stack([v[:, 2], v[:, 0] * 100, v[:, 1] * 100, (1 - v[:, 0] - v[:, 1]) * 100], 1); M = ('len', 'acc', 'cap', 'finished_wrong'); Z = {a: q(V[a]) for a in V}
+    for a in Z: o['arms'][a] = dict(zip(M, Z[a].mean(0).round(2).tolist()))
+    for a in ARMS + ['EE']: o['vs_HX'][a] = {m: ci(Z[a][:, i] - Z['HX'][:, i]) for i, m in enumerate(M)}
+    for a in ARMS: o['vs_EE'][a] = {m: ci(Z[a][:, i] - Z['EE'][:, i]) for i, m in enumerate(M)}
+    if all(a in Z for a in ('A8', 'P2', 'PW')):
+        for nm, f in (('G2-GW', lambda z: z['PW'] - z['P2']), ('I', lambda z: z['P2'] + z['PW'] - z['HX'] - z['A8']), ('2bit_given_wide', lambda z: z['PW'] - z['A8']), ('wide_given_2bit', lambda z: z['P2'] - z['A8'])):
+            d = f(Z); o[nm] = {m: ci(d[:, i]) for i, m in enumerate(M)}       # signed as a REDUCTION of the metric
+    out[name] = o
+P = out['pooled']; gap = P['arms']['HX']['len'] - P['arms']['EE']['len']; v = out['verdict'] = dict(gap_tokens=gap)
+if 'A8' in ARMS: v['A8'] = 'STRONG' if -P['vs_HX']['A8']['len']['hi'] > 0.5 * gap else 'WEAK'
+if 'I' in P:
+    g, i = P['G2-GW']['len'], P['I']['len']; v['group'] = '2BIT' if g['lo'] > 0 else ('WIDE' if g['hi'] < 0 else 'UNRESOLVED')
+    v['interaction'] = 'NON_ADDITIVE_' + ('COMPLEMENTARY' if i['lo'] > 0 else 'OVERLAPPING') if i['lo'] > 0 or i['hi'] < 0 else ('ADDITIVE' if max(abs(i['lo']), abs(i['hi'])) < gap / 4 else 'UNRESOLVED')
+json.dump(out, open(f'{od}/step5_{"_".join(ARMS)}.json', 'w'), indent=1); print(json.dumps(v)); print(json.dumps(out['pooled'], indent=1))
+4:present, identical prompt ids / seed / cap per pair, and gold equal to the frozen item files. Scoring = E-0169 score169 (as score187s2.py: math via
+15:usage: score187fresh.py OUTDIR [--src DIR] [--items F] [--items-fresh F] [--score169 F] [--tok PATH|ids]
+17:import sys, os, json, glob, subprocess, argparse
+18:import numpy as np
+24:def load_rows(src, pat):
+27:    for f in sorted(glob.glob(f'{src}/*_{pat}_[0-9][0-9].jsonl')):
+40:def select(items, items_fresh, s2, s2f):
+63:        assert h['prompt_ids'] == q['prompt_ids'] and h['seed'] == q['seed'] and h['n_end'] == q['n_end'], ('pair rows differ in prompt/seed/cap', rid)
+65:        assert int(h['seed']) == 162001 + idx, ('seed rule', rid, h['seed'])
+70:def score(pick, want, od, score169, tok):
+71:    """(arm, rid) -> (value, hit_cap) through score169 (hit_cap = not stopped, as score187s2.py)"""
+74:        from transformers import AutoTokenizer
+83:                L.append(dict(model='hybrid', bench=task, task=task, arm=arm, seed=r['seed'], id=rid, idx=m['idx'], gold=m['gold'], gen_ids=g, hit_cap=not r['stopped'],
+89:                u = json.loads(l); assert (arm, u['id']) not in sc; sc[(arm, u['id'])] = (float(u['value']), bool(u['hit_cap'])); n += 1
+94:def ci(d):
+99:def analyse(want, pick, sc):
+116:    out['verdict'] = 'PASS' if (P['lo'] > 0 and not any(guard.values())) else ('LOSS' if P['hi'] < 0 else 'INCONCLUSIVE')
+122:def throughput(files):
+135:    for t in thr.values():
+141:    r = [v['q9_over_hx_sustained'] for v in ratios.values()]
+146:def main():
+159:                         n_math=sum(t == 'math' for t, _ in want.values()), n_zebra=sum(t == 'zebra' for t, _ in want.values()),
+[('rid', 's2fz187000_A8'), ('group', 's2fz187000'), ('t_b', '1'), ('after', 'free'), ('kind', 'Q'), ('actions', '[]'), ('sched', '[]'), ('arm', 'None'), ('probe', '0'), ('prompt_ids', '[248045, 846, 198, 2, 12996, 57986, 4558'), ('seed', '349001'), ('n_end', '16384'), ('gen', '[760, 1156, 6587, 728, 310, 11290, 264, '), ('stat_from', '0'), ('st', '[[-0.0069, -20.8194, -18.5069, 0.048, 0.'), ('stopped', 'True'), ('arm_stats', 'None'), ('meta', "{'item': 'zebra|e187-2x2-0', 'idx': 1870")]
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s2:
+HX_s2_00.jsonl
+HX_s2_00.jsonl.info.json
+HX_s2_01.jsonl
+HX_s2_01.jsonl.info.json
+HX_s2f_00.jsonl
+HX_s2f_00.jsonl.info.json
+HX_s2f_01.jsonl
+HX_s2f_01.jsonl.info.json
+HX_s2f_02.jsonl
+HX_s2f_02.jsonl.info.json
+HX_s2f_03.jsonl
+HX_s2f_03.jsonl.info.json
+HX_s2f_04.jsonl
+HX_s2f_04.jsonl.info.json
+HX_s2f_05.jsonl
+HX_s2f_05.jsonl.info.json
+HX_s2f_06.jsonl
+HX_s2f_06.jsonl.info.json
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s4:
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; ls results/pu_A8*; ls $D/s4 | head; ls $D/../..//models/q35_4b_w4awqclipstd_bf16/*token*; python -B -c '"'import tokenizers'; grep -nE 'def |import |value|cap' "'$D/../../E-0169/p3/score169.py; grep -m1 '"'{' results/pu_EE_math.jsonl; ls "'$D/ex | head' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 26ms:
+ls: cannot access 'results/pu_A8*': No such file or directory
+s4a_00.jsonl
+s4a_00.jsonl.info.json
+s4a_00.jsonl.npz
+s4a_00_probe300.jsonl
+s4a_00_probe300.jsonl.info.json
+s4a_00_probe300.jsonl.npz
+s4a_01.jsonl
+s4a_01.jsonl.info.json
+s4a_01.jsonl.npz
+s4a_02.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/../..//models/q35_4b_w4awqclipstd_bf16/tokenizer.json
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/../..//models/q35_4b_w4awqclipstd_bf16/tokenizer_config.json
+2:  math : E-0111 / E-0118 path: finalize87.score(row, 16384, tok) on gen_ids, model 'hybrid' (a capped row = 0).
+3:  zebra: E-0132 score_p5 path: tasks99.zebra_score(text after </think>, gold); value = exact; a capped row = 0 (the brief counts cap hits as wrong); cell_acc kept.
+6:import json, sys, os, argparse
+13:    import finalize87 as F
+14:    from transformers import AutoTokenizer
+18:        out.append(dict(task='math', arm=r['arm'], id=r['id'], idx=r['idx'], seed=r['seed'], value=float(sc['correct']) * (0 if r['hit_cap'] else 1), hit_cap=bool(r['hit_cap']), n_in=r['prompt_len'], n_gen=r['n_tokens']))
+21:    import tasks99
+24:        out.append(dict(task='zebra', arm=r['arm'], id=r['id'], idx=r['idx'], seed=r['seed'], value=0.0 if r['hit_cap'] else float(s['value']), cell_acc=0.0 if r['hit_cap'] else float(s['cell_acc']),
+25:                        parsed=s['parsed'], hit_cap=bool(r['hit_cap']), n_in=r['prompt_len'], n_gen=r['n_tokens']))
+27:    sys.path.insert(0, X + '/E-0106/code'); import common106 as C
+33:        sc = C.score(cell, items[cell][r['id']], r['text']); s = sc['value'] if isinstance(sc, dict) and 'value' in sc else sc
+34:        out.append(dict(task='ruler', arm=r['arm'], cell=cell, id=r['id'], seed=r['seed'], value=float(s), hit_cap=bool(r['hit_cap']), n_in=r['n_in'], n_gen=r['n_tokens']))
+37:print(f'[score168] {a.task}: {len(out)} rows -> {a.out}; mean value {sum(o["value"] for o in out) / max(1, len(out)):.4f}; capped {sum(o["hit_cap"] for o in out)}')
+{"task": "math", "arm": "EE", "id": "s2m304467", "idx": 304467, "seed": 466468, "value": 0.0, "hit_cap": true, "n_in": 217, "n_gen": 16384}
+ex_00.jsonl
+ex_00.jsonl.info.json
+ex_01.jsonl
+ex_01.jsonl.info.json
+ex_02.jsonl
+ex_02.jsonl.info.json
+ex_03.jsonl
+ex_03.jsonl.info.json
+ex_04.jsonl
+ex_04.jsonl.info.json
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; grep -nE 'X =|path|F.score|tasks99' "'$D/../../E-0169/p3/score169.py; grep -nE '"'EE|glob' code/scoreex187.py; ls "'$D/..; grep -m1 '"'rid' "'$D/ex/ex_00.jsonl | cut -c1-120; find $D/../../E-0{087,099} ../../experiments/E-0{087,099} -name '"'tasks99.py' -o -name 'finalize87.py'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; ls $D/../results/pu_A8*; grep -nE '"'"'^import|''^from|def score|tok'"\\.|gold' ../E-0087/code/finalize87.py ../E-0099/code/tasks99.py | head -30; ls results/pu_A8*" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ exited 2 in 0ms:
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/../results/pu_A8_math.jsonl
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/../results/pu_A8_zebra.jsonl
+../E-0087/code/finalize87.py:3:import argparse, collections, json, math, os, re, sys
+../E-0087/code/finalize87.py:4:import numpy as np
+../E-0087/code/finalize87.py:17:def score(x, cap, tok):
+../E-0087/code/finalize87.py:19:    M.THINK_END, M.IM_END, M.EOT = TH[x['model']]; dec = lambda t: tok.decode(t, skip_special_tokens=False); g = list(x['gen_ids'])
+../E-0087/code/finalize87.py:21:    r = M.score_ids(g, x['gold'], cap, dec)
+../E-0087/code/finalize87.py:24:        r.update(answer=ans, ftype='no_letter' if ans is None else 'correct' if ans == x['gold'] else 'wrong_answer', correct=ans == x['gold'])
+../E-0087/code/finalize87.py:67:                ou.write(json.dumps(dict({k: x[k] for k in ('model', 'arm', 'bench', 'id', 'level', 'subject', 'gold', 'answer', 'acc', 'ftype', 'acc16', 'cap_hit', 'cap16', 'n_tokens', 'prompt_len', 'rep', 'margin_median', 'low_margin_frac', 'ent_mean', 'lp_mean')}, text_head=x['text'][:300], text_tail=x['text'][-1200:], raw=a.raw)) + '\n')
+../E-0087/code/finalize87.py:95:                    if y: ex.append(f"- **{md}/{b}/{arm} {nm}** {y['id']} · {y['ftype']} · answer {y['answer']!r} · gold {y['gold']!r} · {y['n_tokens']} tokens · median margin {y['margin_median']:.2f} · mean lp {y['lp_mean']:.2f} · repeat {y['rep']:.2f}\n  - tail: {y['text'][-300:]!r}")
+../E-0099/code/tasks99.py:4:import base64, contextlib, hashlib, io, json, os, pickle, random, re, sys, zlib
+../E-0099/code/tasks99.py:18:    return tok.apply_chat_template(x['messages'], tokenize=False, add_generation_prompt=True, enable_thinking=x['think']) + x['prefix']
+../E-0099/code/tasks99.py:31:    """-> list of items: id, doc (source-document id), messages/think/prefix, gold, cap (None = thinking, set by the manifest), meta."""
+../E-0099/code/tasks99.py:40:                    out.append(dict(id=f'math|{i}', doc=f'math|{i}', gold=g, problem=r['problem'], meta=dict(level=r['level'], subject=s), **msg(r['problem'] + SUF, True)))
+../E-0099/code/tasks99.py:52:            out.append(dict(id=f'lcb|{r["question_id"]}', doc=f'lcb|{r.get("contest_id")}', gold=r['question_id'], meta=dict(difficulty=r.get('difficulty'), platform=r.get('platform'), date=r.get('contest_date')), **msg(q, True, LCB_SYS)))
+../E-0099/code/tasks99.py:61:            out.append(dict(id=f'zebra|{r["id"]}', doc=f'zebra|{r["id"]}', gold=dict(header=head, rows=rows), meta=dict(size=r['size']), **msg(tpl.replace('{puzzle}', r['puzzle']).replace('{json_template}', jt), True)))
+../E-0099/code/tasks99.py:70:            out.append(dict(id=f'{task}|{tid}', doc=doc, gold=d['reference_output'], item=json.loads(json.dumps(it, default=str)) if task == 'travel_8k' else keep, src_index=j, cap=cap, meta={}, **msg(d['input_prompt'], False)))
+../E-0099/code/tasks99.py:74:            out.append(dict(id=f'lbv2|{r["_id"]}', doc=f'lbv2|{h(r["context"])}', gold=r['answer'], q={k: r[k].strip() for k in ('question', 'choice_A', 'choice_B', 'choice_C', 'choice_D')}, cap=1024,
+../E-0099/code/tasks99.py:85:            out.append(dict(id=f'{task}|32k|s{SEED}|{j}', doc=f'{task}|{h(d["input"])}', gold=list(d['outputs']), cap=ruler_cap(y), meta=dict(max_length=d['max_length']), **msg(d['input'], False, prefix=d['gen_prefix'])))
+../E-0099/code/tasks99.py:134:def zebra_score(text, gold):
+../E-0099/code/tasks99.py:135:    head, rows = gold['header'], gold['rows']; p = last_json(text); p = p.get('solution') if isinstance(p, dict) else None
+../E-0099/code/tasks99.py:145:def score(task, x, text, tok=None, ids=None, cap=None):
+../E-0099/code/tasks99.py:150:        s = M.score_ids(ids, x['gold'], cap, lambda t: tok.decode(t, skip_special_tokens=False))
+../E-0099/code/tasks99.py:152:    if task == 'zebra': return zebra_score(tail, x['gold'])
+../E-0099/code/tasks99.py:156:        with contextlib.redirect_stdout(io.StringIO()): m, info = fn(text, dict(reference_output=x['gold'], item=dict(x['item'], reference_output=x['gold'])))
+../E-0099/code/tasks99.py:159:        a = lb_extract(text); return dict(value=float(a == x['gold']), pred=a)
+../E-0099/code/tasks99.py:162:    doc = dict(outputs=x['gold'], max_length=x['meta']['max_length'])
+ls: cannot access 'results/pu_A8*': No such file or directory
+
+ exited 1 in 22877ms:
+2:  math : E-0111 / E-0118 path: finalize87.score(row, 16384, tok) on gen_ids, model 'hybrid' (a capped row = 0).
+3:  zebra: E-0132 score_p5 path: tasks99.zebra_score(text after </think>, gold); value = exact; a capped row = 0 (the brief counts cap hits as wrong); cell_acc kept.
+4:  ruler: E-0108 score108 path: common106.score(cell, item, text); items looked up by cell/id in E-0106 raw items (or E-0108 items_extra).
+8:X = '/SSD/actquant_rloop/work/rloop/experiments'
+12:    sys.path[:0] = [X + '/E-0087/code', X + '/E-0074/code', X + '/E-0068/code']
+17:        r['bench'] = 'math'; sc = F.score(r, 16384, tok)
+20:    sys.path.insert(0, X + '/E-0099/code')
+21:    import tasks99
+23:        s = tasks99.zebra_score(r['text'].split('</think>')[-1], r['gold'])
+27:    sys.path.insert(0, X + '/E-0106/code'); import common106 as C
+32:            fe = os.path.join(os.environ.get('E169_RULER_ITEMS', '/SSD/actquant_rloop/E-0169/p3/ruler/cells'), cell + '.json'); fi = fe if os.path.exists(fe) else C.item_file(cell); fi = fi if os.path.exists(fi) else f'/SSD/actquant_rloop/E-0108/items_extra/{cell}.json'; items[cell] = {x['id']: x for x in json.load(open(fi))}
+1:"""scoreex187.py RESULTS_DIR : step4_exact.md scorer (written before any full EE output was read). Grades out/ex/ex_0?.jsonl (EE) with score169 as
+3:import sys, os, json, glob, subprocess
+10:for f in sorted(glob.glob('out/ex/ex_0?.jsonl')):
+15:    L = [dict(model='hybrid', bench=task, task=task, arm='EE', seed=r['seed'], id=k, idx=r['meta']['idx'], gold=r['meta']['gold'], gen_ids=r['gen'], hit_cap=not r['stopped'],
+17:    fn = f'{od}/rows_EE_{task}.jsonl'; open(fn, 'w').write(''.join(json.dumps(o) + '\n' for o in L)); subprocess.run([sys.executable, S169, fn, '--task', task, '--out', f'{od}/pu_EE_{task}.jsonl'], check=True)
+18:    for a in ('HX', 'Q9', 'EE'):
+20:for k in R: assert sc['EE', k][4] == sc['HX', k][4] == sc['Q9', k][4]
+23:    ids = [k for k in sorted(R) if name in ('pooled', sc['EE', k][3])]; v = {a: np.array([sc[a, k][:3] for k in ids]) for a in ('HX', 'Q9', 'EE')}; o = dict(n=len(ids))
+25:    for a, b in (('Q9', 'EE'), ('HX', 'EE'), ('Q9', 'HX')):
+28:q, h = out['pooled']['Q9-EE']['cap'], out['pooled']['HX-EE']['cap']
+code
+codeq
+jobs_remote.jsonl
+logs
+out
+pairs_s4.json
+plans
+prefix
+results
+specs
+step3.md
+zebra_fresh
+{"rid": "s2fz187000_EE", "group": "s2fz187000", "t_b": 1, "after": "free", "kind": "Q", "actions": ["stopq@0,1,2,3,4,5,6
+find: ‘/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/../../E-0087’: No such file or directory
+../../experiments/E-0087/code/finalize87.py
+../../experiments/E-0099/code/tasks99.py
+

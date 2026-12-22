@@ -1,0 +1,1 @@
+bash experiments/E-0189/code/sjobcmd189.sh main_07 'bash code/run189.sh n-G7_07 n-G7M3_07 n-F3_07 n-DPM4_07 n-DB7_07 q-G7M3_07'

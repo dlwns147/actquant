@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s5scoreA8 'CUDA_VISIBLE_DEVICES= python -u code/score187s5.py results A8 > logs/s5scoreA8.log 2>&1'

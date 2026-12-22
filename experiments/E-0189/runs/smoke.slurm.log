@@ -1,0 +1,23 @@
+START 1797940377 n101
+G7 {2: 659, 4: 49, 6: 28, 16: 32}
+G7M3 {2: 638, 3: 37, 4: 32, 6: 29, 16: 32}
+DPM4 {2: 525, 4: 153, 6: 73, 8: 17}
+DB7 {2: 491, 3: 69, 4: 113, 6: 76, 8: 19}
+F3 {2: 624, 3: 57, 4: 27, 6: 28, 16: 32}
+ref G7 width diff 0 other fields equal True keys True
+ref DB7 width diff 0 other fields equal True keys True
+specs ok
+n-G7_smoke DM=0 ok
+n-G7M3_smoke DM=0 ok
+n-DPM4_smoke DM=0 ok
+n-DB7_smoke DM=0 ok
+n-F3_smoke DM=0 ok
+q-G7M3_smoke DM=1 ok
+n-G7 /SSD/actquant_rloop/E-0189/plans/G7.pt {'captured': 1, 'failed': None, 'replays': 62} [64, 64] 14.7 63
+n-G7M3 /SSD/actquant_rloop/E-0189/plans/G7M3.pt {'captured': 1, 'failed': None, 'replays': 62} [64, 64] 14.7 63
+n-DPM4 /SSD/actquant_rloop/E-0189/plans/DPM4.pt {'captured': 1, 'failed': None, 'replays': 62} [64, 64] 14.7 63
+n-DB7 /SSD/actquant_rloop/E-0189/plans/DB7.pt {'captured': 1, 'failed': None, 'replays': 62} [64, 64] 14.7 63
+n-F3 /SSD/actquant_rloop/E-0189/plans/F3.pt {'captured': 1, 'failed': None, 'replays': 62} [64, 64] 14.7 63
+q-G7M3 /SSD/actquant_rloop/E-0189/plans/G7M3.pt {'captured': 1, 'failed': None, 'replays': 62} [64, 64] 14.7 63
+n vs q G7M3 differ True | n arms all equal False
+EXIT 0 1797940801

@@ -1,3 +1,12 @@
 {"run_id": "E-0189-r1", "exp": "E-0189", "event": "launch", "launched": "2026-12-22T20:52:33", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "log": "experiments/E-0189/runs/r1/log.txt", "cmd": "bash experiments/E-0189/code/sjobcmd189.sh smoke 'bash code/smoke189.sh'", "code_rev": "938874852bf4d8fd", "git": "c4a9c1bdc", "status": "running", "note": "smoke: plans, specs, 6 arms x 2 rows x 64 tokens; nearest path and 16-bit heads in the driver", "eta": "2026-12-22T21:16"}
 {"run_id": "E-0189-r1", "event": "started", "pid": 1173079}
 {"run_id": "E-0189-slurm-smoke", "event": "started", "where": "slurm n101", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T20:52:57+09:00"}
+{"run_id": "E-0189-slurm-smoke", "event": "done", "where": "slurm n101", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 424, "at": "2026-12-22T21:00:01+09:00"}
+{"run_id": "E-0189-r1", "event": "where", "where": "local"}
+{"run_id": "E-0189-r1", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797940811, "from": "log", "start": 1797940353, "gpu_h": 0.1272}
+{"run_id": "E-0189-r2", "exp": "E-0189", "event": "launch", "launched": "2026-12-22T21:03:06", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0189/runs/r2/log.txt", "cmd": "bash experiments/E-0189/code/sjobcmd189.sh main_07 'bash code/run189.sh n-G7_07 n-G7M3_07 n-F3_07 n-DPM4_07 n-DB7_07 q-G7M3_07'", "code_rev": "66b73d201d14af60", "git": "cad7805f4", "status": "running", "note": "main: item chunk 07, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)", "eta": "2026-12-22T22:39"}
+{"run_id": "E-0189-r2", "event": "started", "pid": 1190056}
+{"run_id": "E-0189-slurm-main_07", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-22T21:03:28+09:00"}
+{"run_id": "E-0189-r3", "exp": "E-0189", "event": "launch", "launched": "2026-12-22T21:04:19", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0189/runs/r3/log.txt", "cmd": "bash experiments/E-0189/code/sjobcmd189.sh main_00 'bash code/run189.sh n-G7_00 n-G7M3_00 n-F3_00 n-DPM4_00 n-DB7_00 q-G7M3_00'", "code_rev": "66b73d201d14af60", "git": "cad7805f4", "status": "running", "note": "main: item chunk 00, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)", "eta": "2026-12-22T22:40"}
+{"run_id": "E-0189-r3", "event": "started", "pid": 1192312}
+{"run_id": "E-0189-slurm-main_00", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-22T21:04:29+09:00"}
