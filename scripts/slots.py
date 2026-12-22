@@ -92,9 +92,11 @@ def reservations(root):
 
 
 def user_mem():
-    """(unreclaimable MB, limit MB) of this user's memory cgroup (v2 memory.high, else memory.max), or None.
+    """(unreclaimable MB, limit MB) of this user's memory cgroup (v2 memory.high, else memory.max), or None; of several limited levels
+    (the slice of login_cap.sh inside the user's), the one with the least room.
     A login node often caps each user (12-14, 48 cores / 251 GB: 14 GB high for all of a user's processes, editor
     windows included); past it the kernel reclaims in a loop: 59% system CPU, load 68, every session stalled."""
+    best = None
     try:
         rel = [ln.split(":", 2)[2].strip() for ln in open("/proc/self/cgroup") if ln.startswith("0::")][0]
         d = "/sys/fs/cgroup" + rel
@@ -111,11 +113,12 @@ def user_mem():
             if lim:
                 st = dict(ln.split() for ln in open(f"{d}/memory.stat"))
                 used = sum(int(st.get(k, 0)) for k in ("anon", "kernel", "shmem")) // 2**20
-                return used, lim
+                if best is None or 0.92 * lim - used < 0.92 * best[1] - best[0]:
+                    best = used, lim
             d = os.path.dirname(d)
     except (OSError, IndexError, ValueError):
         pass
-    return None
+    return best
 
 
 def mem_ok():

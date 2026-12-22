@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/sjobcmd187.sh s4_s4a_02 'bash code/run187s4.sh s4a_02 0'

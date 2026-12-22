@@ -1,0 +1,9 @@
+[hook187] input dtypes q torch.bfloat16 k torch.bfloat16 v torch.bfloat16 g torch.float32 beta torch.bfloat16
+T1 per-row Q vs batched QB max |diff| over 30 writes: 0.0
+   (QB differs from EX, as it must): 0.15069854259490967
+T2 commit phase counters after 30 writes (TT0 = 7): {2: 10, 3: 10, 4: 10, 5: 10, 6: 10} | per-row Q: 10
+T3 restore rows vs EX on their heads, max |diff|: 0.0
+   restore-2 row off its heads differs from EX: 0.1431073546409607
+T4 forced-commit row phases n=1..30: [0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7]
+T5 natural QB phases: [0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2]
+ALL PASS

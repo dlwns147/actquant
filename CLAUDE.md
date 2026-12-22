@@ -105,7 +105,9 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   Never run the kit's own tests (tests/). Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when
   what you observe contradicts it (a disk, a stack, which GPUs a workload can use), correct that block at once, keeping the user's
   allocation rules.
-- Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
+- Machine: never kill by pattern (`pkill -f`): the exact pid; anything that computes (over ~10 s, a pool, a loop of workers) as a
+  CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
+  third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 406905a
+- Kit: 99a5a8f
 <!-- /project:kit -->

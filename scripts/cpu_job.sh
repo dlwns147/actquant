@@ -6,12 +6,16 @@
 #   - CPU fallback: -p <GPU partitions with idle cards, the weakest first> -q <QOS> --gres=gpu:1
 # The wait is Slurm's own forecast at submission; with a dependency (-d) that of a job without it. CPU_WAIT_S: the limit in seconds.
 # Never left pending (user 12-20): still pending after CPU_WATCH_S (default 900; 0 = off) for a reason other than a dependency -> cancelled and
-# sent to the GPU fallback, and when that pends too, run here on the login node under a CPU limit (nice 19, 4 cores); the log says so.
-set -u; [ $# -ge 3 ] || { sed -n '2,9p' "$0" >&2; exit 2; }
+# sent to the GPU fallback, and when that pends too, run here on the login node (nice 19, 4 cores, the shared memory limit of login_cap.sh; never
+# without it on a node that caps the user); the log says so.
+set -u; [ $# -ge 3 ] || { sed -n '2,10p' "$0" >&2; exit 2; }
 H=$(cd "$(dirname "$0")" && pwd); n=$1 log=$2 cmd=$3; shift 3; X=("$@"); O=(-c 4 --mem 16G -t 30 "$@")
 if [ "${CPU_STAGE:-}" = local ]; then echo "cpu_job: $n ran on $(hostname -s) under nice 19 / 4 cores (Slurm kept it pending)" >> "$log"
+  bash "$H/login_cap.sh" $$ > /dev/null 2>&1; r=$?; [ $r = 0 ] || [ $r = 3 ] || { echo "cpu_job: $n NOT run: its memory could not be limited here; submit it again" >> "$log"; exit 1; }
   k=$(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:4])))')   # 4 of the cores this process may use
-  cd "${CPU_DIR:-.}" && exec nice -n 19 taskset -c "$k" bash -c "$cmd" >> "$log" 2>&1; fi
+  cd "${CPU_DIR:-.}" || exit 1; nice -n 19 taskset -c "$k" bash -c "$cmd" >> "$log" 2>&1; rc=$?
+  [ $rc = 137 ] && echo "cpu_job: $n was killed (137), probably over this node's shared memory limit (login_cap.sh): it needs a Slurm node" >> "$log"
+  exit $rc; fi
 read -ra C <<< "${CPU_PART:-$(python3 "$H/sites.py" get 'CPU partitions' 2>/dev/null | tr -d '`')}"
 read -ra G <<< "${CPU_FALL:-$(python3 "$H/sites.py" get 'CPU fallback' 2>/dev/null | tr -d '`')}"
 [ ${#C[@]} -gt 0 ] || { echo "cpu_job: no '- CPU partitions:' line for this machine in process/sites.md" >&2; exit 2; }

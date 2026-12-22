@@ -79,3 +79,6 @@
   ends (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
   its own GPUs); someone else's job on the GPU is not seen.
+- Machine: never kill by pattern (`pkill -f`): the exact pid; anything that computes (over ~10 s, a pool, a loop of workers) as a
+  CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
+  third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.

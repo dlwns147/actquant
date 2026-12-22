@@ -1,0 +1,50 @@
+[
+ {
+  "job": "s4a_00",
+  "rows": 114,
+  "groups": 22,
+  "max_len": 16053,
+  "sum_len": 1670991,
+  "sha256": "2a7612f960c3cdd0678319c5687e508710aab80837d77ebb43acb0aa04cece12"
+ },
+ {
+  "job": "s4a_01",
+  "rows": 114,
+  "groups": 27,
+  "max_len": 13276,
+  "sum_len": 1277139,
+  "sha256": "3cd65902c144576185b86ac5a1c935913aeff3aecba450d34b794635ba40f8ca"
+ },
+ {
+  "job": "s4a_02",
+  "rows": 114,
+  "groups": 28,
+  "max_len": 9132,
+  "sum_len": 791406,
+  "sha256": "f0fc261e586259cad277c7f10d313a99cf635f6dbf98acc8a8f094864ac2b5bd"
+ },
+ {
+  "job": "s4b_00",
+  "rows": 114,
+  "groups": 38,
+  "max_len": 16384,
+  "sum_len": 1866153,
+  "sha256": "8444a096b69f09662f625b60440c4764e4900314bc8c7e00570ffa9b21fc196f"
+ },
+ {
+  "job": "s4b_01",
+  "rows": 45,
+  "groups": 15,
+  "max_len": 14906,
+  "sum_len": 531798,
+  "sha256": "b424d68d9ddab424b1e002e5150847193a74336760a7fa2309cdd5f3ff3f5aae"
+ },
+ {
+  "job": "s4smoke_00",
+  "rows": 8,
+  "groups": 1,
+  "max_len": 2695,
+  "sum_len": 21560,
+  "sha256": "18df4765f7195c79da5d1378fb21e816bd1d1f0acc6161a2e79b9ce6c5c48b34"
+ }
+]

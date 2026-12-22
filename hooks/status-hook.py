@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The hourly status and the act lines of the hourly check in the project's session (user 12-21). User-level hook, installed by
 scripts/install_hook.py (no per-project step):
+  SessionStart, FileChanged: gives the session's Bash commands the login node's shared limit (env(): scripts/login_cap.sh, 12-22);
   SessionStart: in a project it asks Claude Code to watch <root>/process/status.txt (watchPaths);
   FileChanged:  when the hourly check rewrites it, its lines are shown to the user as a terminal notification (no model turn).
   --watch (async, asyncRewake; started at SessionStart and at every Stop, one per session): in the project's owning session
@@ -13,6 +14,7 @@ The project root is found as kit-hook.sh finds it: the session folder, its .kit-
 import glob
 import json
 import os
+import shlex
 import sys
 import time
 
@@ -35,6 +37,21 @@ def proj(cwd: str) -> str:
     """The project root of a session (one with process/: never the template's own templates/ folder)."""
     r = root(cwd)
     return r if r and os.path.isdir(os.path.join(r, "process")) else ""
+
+
+def env() -> None:
+    """Claude Code runs the lines of CLAUDE_ENV_FILE before every Bash command of the session, its agents' too: each command's shell first joins
+    the user's limited slice on a capped login node. It never fails or prints; elsewhere login_cap.sh does nothing."""
+    f, cap = os.environ.get("CLAUDE_ENV_FILE"), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "login_cap.sh")
+    if not f or not os.path.isfile(cap):
+        return
+    ln = f"timeout 5 bash {shlex.quote(cap)} $$ > /dev/null 2>&1 < /dev/null || :\n"
+    try:
+        if not os.path.exists(f) or ln not in open(f).read():
+            with open(f, "a") as o:
+                o.write(ln)
+    except OSError:
+        pass
 
 
 def act(ln: str) -> bool:
@@ -164,11 +181,15 @@ def main() -> int:
         return watch(e)
     ev = e.get("hook_event_name", "")
     if ev == "SessionStart":
-        r = proj(e.get("cwd") or os.getcwd())
+        cwd = e.get("cwd") or os.getcwd()
+        r = proj(cwd)
+        if r or os.path.isfile(os.path.join(cwd, "UPGRADING.md")):       # a project's session, or the template's own
+            env()
         if r:
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                                      "watchPaths": [os.path.join(os.path.abspath(r), "process", "status.txt")]}}))
     elif ev == "FileChanged":
+        env()                                           # a session open since before the line existed takes it with the next hourly status
         f = e.get("file_path", "")
         if os.path.basename(f) == "status.txt" and e.get("event") != "unlink" and os.path.isfile(f):
             t = open(f, errors="replace").read().strip()

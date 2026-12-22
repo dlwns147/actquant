@@ -43,9 +43,25 @@ def deny(why: str) -> None:
 
 
 def project_root(p: Path):
+    """The project of a working folder: the nearest folder upward that is a root, points to one (.kit-root) or is a session folder registered
+    by kit-hook.sh (roots.txt). 12-22: sessions opened beside or above their root had no project here, so none of these checks."""
+    reg = {}
+    try:
+        w = Path(os.environ.get("KIT_WAKE_DIR") or Path.home() / ".cache" / "rloop" / "wake")
+        reg = {c: r for r, _, c in (ln.partition("\t") for ln in (w / "roots.txt").read_text().splitlines())}
+    except OSError:
+        pass
     for d in [p, *p.parents][:6]:
-        if (d / "CHARTER.md").exists():
-            return d
+        to = [d]
+        try:
+            to.append(d / (d / ".kit-root").read_text().split("\n")[0].strip())
+        except OSError:
+            pass
+        if str(d) in reg:
+            to.append(Path(reg[str(d)]))
+        for r in to:
+            if (r / "CHARTER.md").exists():
+                return r.resolve()
     return None
 
 
@@ -119,7 +135,8 @@ def main() -> None:
         deny("No `nohup` or background `&` (kit guard): the job stays in this Bash call's process group, which Claude "
              "Code kills when the call is stopped, times out or the session ends, so it vanishes with an empty log. "
              "Start it in its own session: `source <kit>/scripts/kit.sh; spawn <log> <log> <cmd...>` (prints its pid) "
-             "or `bg <E-id> <name> <hours> <cmd...>` for a helper.")
+             "or `bg <E-id> <name> <hours> <cmd...>` for a helper. On a login node only for what waits (ssh, sbatch, a model call): "
+             "computing goes through `bash scripts/cpu_job.sh <name> <log> '<command>'` to a Slurm node.")
     if DL.search(cmd) and not ELSEWHERE.search(cmd) and project_root(cwd):
         why = download_here(project_root(cwd))
         if why:
