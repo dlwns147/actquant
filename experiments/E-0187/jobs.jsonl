@@ -261,3 +261,16 @@
 {"run_id": "E-0187-r44", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797938168, "from": "log", "start": 1797938126, "gpu_h": 0.0117}
 {"run_id": "E-0187-r45", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T20:20:52", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0187/runs/r45/log.txt", "cmd": "bash experiments/E-0187/code/sjobcmd187.sh s5_smoke 'python code/mkplan187s5.py > logs/mkplan187s5.log 2>&1 && bash code/run187s5.sh A8_smoke P2_smoke PW_smoke'", "code_rev": "c096203577b83053", "git": "743f58689", "status": "running", "note": "step 5: write plans, smoke A8/P2/PW (2 rows, 64 tokens each)", "eta": "2026-12-22T20:38"}
 {"run_id": "E-0187-r45", "event": "started", "pid": 1047306}
+{"run_id": "E-0187-slurm-s5_smoke", "event": "started", "where": "slurm n93", "gpu": "NVIDIA L40S", "at": "2026-12-22T20:21:05+09:00"}
+{"run_id": "E-0187-slurm-s5_smoke", "event": "done", "where": "slurm n93", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 282, "at": "2026-12-22T20:25:47+09:00"}
+{"run_id": "E-0187-r45", "event": "where", "where": "local"}
+{"run_id": "E-0187-r45", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797938750, "from": "log", "start": 1797938452, "gpu_h": 0.0828}
+{"run_id": "E-0187-r46", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T20:26:13", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "log": "experiments/E-0187/runs/r46/log.txt", "cmd": "bash experiments/E-0187/code/sjobcmd187.sh s5_A8_1 'bash code/run187s5.sh A8_07 A8_00 A8_01'", "code_rev": "c096203577b83053", "git": "ab90959a9", "status": "running", "note": "step 5 A8 (all heads 8 bit) free generation: A8_07 A8_00 A8_01", "eta": "2026-12-22T21:20"}
+{"run_id": "E-0187-r46", "event": "started", "pid": 1054044}
+{"run_id": "E-0187-r47", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T20:26:13", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "log": "experiments/E-0187/runs/r47/log.txt", "cmd": "bash experiments/E-0187/code/sjobcmd187.sh s5_A8_2 'bash code/run187s5.sh A8_02 A8_03 A8_04'", "code_rev": "c096203577b83053", "git": "ab90959a9", "status": "running", "note": "step 5 A8 (all heads 8 bit) free generation: A8_02 A8_03 A8_04", "eta": "2026-12-22T21:20"}
+{"run_id": "E-0187-r47", "event": "started", "pid": 1054062}
+{"run_id": "E-0187-r48", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T20:26:13", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "log": "experiments/E-0187/runs/r48/log.txt", "cmd": "bash experiments/E-0187/code/sjobcmd187.sh s5_A8_3 'bash code/run187s5.sh A8_05 A8_06'", "code_rev": "c096203577b83053", "git": "ab90959a9", "status": "running", "note": "step 5 A8 (all heads 8 bit) free generation: A8_05 A8_06", "eta": "2026-12-22T21:20"}
+{"run_id": "E-0187-r48", "event": "started", "pid": 1054105}
+{"run_id": "E-0187-slurm-s5_A8_2", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-22T20:26:23+09:00"}
+{"run_id": "E-0187-slurm-s5_A8_1", "event": "started", "where": "slurm n93", "gpu": "NVIDIA L40S", "at": "2026-12-22T20:26:25+09:00"}
+{"run_id": "E-0187-slurm-s5_A8_3", "event": "started", "where": "slurm n97", "gpu": "NVIDIA L40S", "at": "2026-12-22T20:26:25+09:00"}

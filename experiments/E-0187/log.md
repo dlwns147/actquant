@@ -155,3 +155,7 @@
 - 2026-12-22 20:20 review v5 answered: All taken. (1) BOTH_NEEDED / EITHER dropped; interaction I and conditional effects estimated with an additivity margin frozen. (2) A8 runs first; its gate means substantial recovery only. (3) L4 deferred (stopq keeps past error; prefix fallback mixed the comparison). (4) accuracy, caps, finished-wrong beside every contrast. (5) closing-swap sampler stays deferred. (6) Budget 36 instead of 40: 5.4 GPU-h leaves no room for smoke and scoring under 34. Noted: HX references mix L40S and RTXPro6000; new arms are all L40S.
 - 2026-12-22 20:20 budget -> 36 GPU-h
 - 2026-12-22 20:20 run E-0187-r45 started (1 GPU x 0.3 h, code c096203577b83053): step 5: write plans, smoke A8/P2/PW (2 rows, 64 tokens each)
+- 2026-12-22 20:26 run E-0187-r46 started (1 GPU x 0.9 h, code c096203577b83053): step 5 A8 (all heads 8 bit) free generation: A8_07 A8_00 A8_01
+- 2026-12-22 20:26 run E-0187-r47 started (1 GPU x 0.9 h, code c096203577b83053): step 5 A8 (all heads 8 bit) free generation: A8_02 A8_03 A8_04
+- 2026-12-22 20:26 run E-0187-r48 started (1 GPU x 0.9 h, code c096203577b83053): step 5 A8 (all heads 8 bit) free generation: A8_05 A8_06
+- 2026-12-22 20:26 result r45: Step-5 smoke: plans written (P2 421 heads, PW the wider ones, A8 all to 8 bit), 3 x 2 rows x 64 tokens rc 0, plan names verified in info. A8 full arm launched on 3 L40S jobs.

@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/sjobcmd187.sh s5_A8_3 'bash code/run187s5.sh A8_05 A8_06'
