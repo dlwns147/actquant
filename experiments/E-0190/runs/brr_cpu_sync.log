@@ -1,0 +1,27 @@
+W1222 21:51:08.707000 93 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[br190] table /tmp/tmpjk18fhvl/tab.npz: 24 histories, 0.1 MiB shared by all rows, lam 32.0
+[br190] row 1: rsr from token 1
+[br190] row 2: rsr from token 1
+[br190] row 3: rsr from token 1
+[br190] row 4: rsr from token 1
+[br190] row 5: rsr from token 1
+ok   R9 one changed KV byte before the restore is refused
+[br190] table /tmp/tmpjk18fhvl/tab.npz: 24 histories, 0.1 MiB shared by all rows, lam 32.0
+[br190] row 1: rsr from token 1
+[br190] row 2: rsr from token 1
+[br190] row 3: rsr from token 1
+[br190] row 4: rsr from token 1
+[br190] row 5: rsr from token 1
+[brr190] token 3: 4 rows restored, all byte checks passed; |S - S_EX|^2 / |S_EX|^2 (layer mean): NONE 1.180e-01, ST 1.440e-01, BOTH 1.440e-01; bytes synced 2
+[brr190] KL of the first token after the restore (unrounded): {np.str_('EX'): 0.0, np.str_('NONE'): 0.0197525005787611, np.str_('ST'): 0.037730101495981216, np.str_('KV'): 0.0197525005787611, np.str_('BOTH'): 0.03772969916462898, np.str_('COPY'): 0.0} max |KL - NONE| before it: {'ST': 0.0, 'KV': 9.999983012676239e-05, 'BOTH': 0.0, 'COPY': 0.0}
+[brr190] COPY row: KL 0.0 on all 3 later tokens
+[brr190] ALL CHECKS PASSED, checked before the restore at [2, 'restore']
+ok   R10 BRR_SYNC counts it at both checks (2) and goes on
+ALL PASS
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+
+real	3m40.894s
+user	3m38.669s
+sys	0m20.527s
+RC 0

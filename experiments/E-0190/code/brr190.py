@@ -194,7 +194,7 @@ def finish(rows, out):
     np.savez_compressed(out + '.kl.npz', kl=kl, first=ex, arm=arm, text=np.array([x['meta']['text'] for x in rows]), rid=np.array([x['rid'] for x in rows]), t=t, state_err=err, sync_bytes=P['sync_bytes'], checks=np.array([str(c) for c in P['checks']]),
                         mf=BR.EF.MF, plan=os.environ['E168_PLAN'])
     pre = {a: float(np.abs(kl[[g[0] for g in P['groups'] if g[3] == a], :t - 1] - kl[[g[1] for g in P['groups'] if g[3] == a], :t - 1]).max()) for a in ARMS if any(g[3] == a for g in P['groups'])}
-    print('[brr190] KL of the first token after the restore (unrounded):', {a: float(ex[arm == a, 0].mean().round(7)) for a in dict.fromkeys(arm)}, 'max |KL - NONE| before it:', pre, flush=True)
+    print('[brr190] KL of the first token after the restore (unrounded):', {str(a): float(ex[arm == a, 0].mean().round(7)) for a in dict.fromkeys(arm)}, 'max |KL - NONE| before it:', pre, flush=True)
     assert SYNC or not any(pre.values()), ('KL before the restore differs from NONE', pre)
     if (arm == 'COPY').any(): c = kl[arm == 'COPY'][:, t - 1:]; assert float(np.abs(ex[arm == 'COPY']).max()) == 0.0 and float(np.abs(c).max()) == 0.0, ('COPY is not EX: a carry was forgotten, or rows of a batch are not position-independent', float(np.abs(c).max())); print('[brr190] COPY row: KL 0.0 on all', c.shape[1], 'later tokens', flush=True)
     if os.environ.get('BRR_KEEP', '0') != '1': os.remove(out)

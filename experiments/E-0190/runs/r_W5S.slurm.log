@@ -1,0 +1,6 @@
+START 1797976740 n98
+[brr190] token 3072: 54 rows restored, all byte checks passed; |S - S_EX|^2 / |S_EX|^2 (layer mean): NONE 6.179e-01, ST 6.201e-02, BOTH 6.201e-02; bytes synced 0
+[brr190] KL of the first token after the restore (unrounded): {'EX': 0.0, 'NONE': 0.031064700335264206, 'ST': 0.003060000017285347, 'KV': 0.04446079954504967, 'BOTH': 0.001137100043706596} max |KL - NONE| before it: {'ST': 0.0, 'KV': 0.0, 'BOTH': 0.0}
+[brr190] ALL CHECKS PASSED, checked before the restore at [2, 64, 512, 'restore']
+W5S 0 ok
+EXIT 0 1797977175

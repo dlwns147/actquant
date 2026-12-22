@@ -1,0 +1,7 @@
+START 1797976521 n99
+[brr190] token 64: 4 rows restored, all byte checks passed; |S - S_EX|^2 / |S_EX|^2 (layer mean): NONE 2.176e-01, ST 4.456e-02, BOTH 4.456e-02; bytes synced 0
+[brr190] KL of the first token after the restore (unrounded): {'EX': 0.0, 'NONE': 9.60000033956021e-06, 'ST': 1.4399999599845614e-05, 'KV': 5.599999894911889e-06, 'BOTH': 1.7999999499807018e-06, 'COPY': 0.0} max |KL - NONE| before it: {'ST': 0.0, 'KV': 0.0, 'BOTH': 0.0, 'COPY': 0.0}
+[brr190] COPY row: KL 0.0 on all 192 later tokens
+[brr190] ALL CHECKS PASSED, checked before the restore at [2, 'restore']
+smoke 0 ok
+EXIT 0 1797976702
