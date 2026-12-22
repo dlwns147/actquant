@@ -1,0 +1,833 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a29ea5-3da9-7bd3-af8e-af532d03c8b3
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls -lh' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 0ms:
+  27 2342 PROMPT.md
+total 12K
+-rw-r--r-- 1 leesangjun usercl 2.3K Dec 23 01:45 PROMPT.md
+-rw-r--r-- 1 leesangjun usercl 2.7K Dec 23 01:45 ask.md
+-rw-r--r-- 1 leesangjun usercl  977 Dec 23 01:46 codex.log
+-rw-r--r-- 1 leesangjun usercl    0 Dec 23 01:45 read.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md ask.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You read the raw outputs of finished runs at the same time as the researcher, before a conclusion is written. The two readings are
+compared, so yours must be your own.
+
+ask.md (this folder) gives the question, what each outcome would mean, and the runs. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is
+/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189: plan and prereg files, code/, runs/rK/ (cmd.txt, code.tgz, log.txt), the result files the commands write. Read only; you may
+compute on saved files with short read-only scripts, never start a run. Do not open what states the researcher's reading of these
+runs: results.jsonl, checks/, reviews/, and the log.md entries after the runs started (earlier ones are fine).
+
+1. Find the raw records of these runs and the strongest comparator on record; say what is missing or not comparable (units, settings,
+   population, a bug in the code that produced the number).
+2. Answer the question from per-item records, not from the summary: pair the items, split by what matters here (task, setting, kind of
+   failure, length), and open the outputs where the arms differ. Say where the difference comes from.
+3. State the explanation the records support and the strongest rival still standing. If the saved records can separate them, do that
+   now instead of proposing a run. Mark a split you looked for only after seeing the data as exploratory.
+
+Answer in at most 500 words, then this block:
+```
+answer: <the strongest statement the records support, with its numbers and what they compare to>
+from: <the paired breakdown that carries it, file and arithmetic>
+rival: <the explanation not excluded | none>
+next: <the cheapest action that changes the decision, from saved records if possible, and what each outcome changes>
+```
+# Question
+At 7 MB, is GGA+PW's loss caused by the 32 forced FP16 heads rather than by the missing 3-bit width? Supported if removing them recovers most of the gap on MATH and Zebra; otherwise the menu or its interaction. Also: why does quad on G7M3 give 36 % finished-but-wrong Zebra answers (read texts)?
+
+# Runs
+- E-0189-r2 (done, launched 2026-12-22T21:03:06): main: item chunk 07, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+  log: experiments/E-0189/runs/r2/log.txt
+  cmd: bash experiments/E-0189/code/sjobcmd189.sh main_07 'bash code/run189.sh n-G7_07 n-G7M3_07 n-F3_07 n-DPM4_07 n-DB7_07 q-G7M3_07'
+- E-0189-r3 (done, launched 2026-12-22T21:04:19): main: item chunk 00, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+  log: experiments/E-0189/runs/r3/log.txt
+  cmd: bash experiments/E-0189/code/sjobcmd189.sh main_00 'bash code/run189.sh n-G7_00 n-G7M3_00 n-F3_00 n-DPM4_00 n-DB7_00 q-G7M3_00'
+- E-0189-r4 (done, launched 2026-12-22T21:05:54): main: item chunk 01, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+  log: experiments/E-0189/runs/r4/log.txt
+  cmd: bash experiments/E-0189/code/sjobcmd189.sh main_01 'bash code/run189.sh n-G7_01 n-G7M3_01 n-F3_01 n-DPM4_01 n-DB7_01 q-G7M3_01'
+- E-0189-r5 (done, launched 2026-12-22T21:12:38): main: item chunk 02, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+  log: experiments/E-0189/runs/r5/log.txt
+  cmd: bash experiments/E-0189/code/sjobcmd189.sh main_02 'bash code/run189.sh n-G7_02 n-G7M3_02 n-F3_02 n-DPM4_02 n-DB7_02 q-G7M3_02'
+- E-0189-r6 (done, launched 2026-12-22T22:24:39): main: item chunk 03, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+  log: experiments/E-0189/runs/r6/log.txt
+  cmd: bash experiments/E-0189/code/sjobcmd189.sh main_03 'bash code/run189.sh n-G7_03 n-G7M3_03 n-F3_03 n-DPM4_03 n-DB7_03 q-G7M3_03'
+- E-0189-r7 (done, launched 2026-12-22T22:24:39): main: item chunk 04, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+  log: experiments/E-0189/runs/r7/log.txt
+  cmd: bash experiments/E-0189/code/sjobcmd189.sh main_04 'bash code/run189.sh n-G7_04 n-G7M3_04 n-F3_04 n-DPM4_04 n-DB7_04 q-G7M3_04'
+- E-0189-r8 (done, launched 2026-12-22T22:24:59): main: item chunk 05, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+  log: experiments/E-0189/runs/r8/log.txt
+  cmd: bash experiments/E-0189/code/sjobcmd189.sh main_05 'bash code/run189.sh n-G7_05 n-G7M3_05 n-F3_05 n-DPM4_05 n-DB7_05 q-G7M3_05'
+- E-0189-r10 (done, launched 2026-12-23T00:19:23): main: item chunk 06 again (r9 died of an ECC error on n95), six arms
+  log: experiments/E-0189/runs/r10/log.txt
+  cmd: env EXCL=n95 bash experiments/E-0189/code/sjobcmd189x.sh main_06 'bash code/run189.sh n-G7_06 n-G7M3_06 n-F3_06 n-DPM4_06 n-DB7_06 q-G7M3_06'
+
+exec
+/bin/bash -lc 'cd ../..; ls -lh; ls -lh code; cat code/run189.sh; wc -lc *md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 0ms:
+total 44K
+drwxr-xr-x  2 leesangjun usercl 4.0K Dec 23 00:19 code
+-rw-r--r--  1 leesangjun usercl 1.3K Dec 22 20:46 facts.md
+drwxr-xr-x  3 leesangjun usercl   24 Dec 22 20:48 ideas
+-rw-r--r--  1 leesangjun usercl  11K Dec 23 01:39 jobs.jsonl
+-rw-r--r--  1 leesangjun usercl 6.5K Dec 23 01:46 log.md
+-rw-r--r--  1 leesangjun usercl 4.8K Dec 22 20:52 plan.md
+drwxr-xr-x  3 leesangjun usercl   24 Dec 23 01:45 reads
+drwxr-xr-x  2 leesangjun usercl   60 Dec 23 01:45 results
+-rw-r--r--  1 leesangjun usercl 1.0K Dec 23 01:45 results.jsonl
+drwxr-xr-x  4 leesangjun usercl   38 Dec 22 20:51 reviews
+drwxr-xr-x 12 leesangjun usercl 4.0K Dec 23 01:17 runs
+total 80K
+-rw-r--r-- 1 leesangjun usercl  896 Dec 22 20:46 bits_DB7.npy
+-rw-r--r-- 1 leesangjun usercl 6.2K Dec 22 20:46 bits_DPM4.npy
+-rw-r--r-- 1 leesangjun usercl 6.2K Dec 22 20:50 bits_F3.npy
+-rw-r--r-- 1 leesangjun usercl  896 Dec 22 20:46 bits_G7.npy
+-rw-r--r-- 1 leesangjun usercl 6.2K Dec 22 20:46 bits_G7M3.npy
+-rw-r--r-- 1 leesangjun usercl 3.4K Dec 22 20:46 br184q.py
+-rw-r--r-- 1 leesangjun usercl 1.8K Dec 22 20:50 fixpiv189.py
+-rw-r--r-- 1 leesangjun usercl  497 Dec 22 21:00 launch189.sh
+-rw-r--r-- 1 leesangjun usercl 1.9K Dec 22 20:46 mkbits189.py
+-rw-r--r-- 1 leesangjun usercl 1.3K Dec 22 20:50 mkplan189.py
+-rw-r--r-- 1 leesangjun usercl  526 Dec 22 20:50 mkspecs189.py
+-rw-r--r-- 1 leesangjun usercl  879 Dec 22 20:46 run189.sh
+-rw-r--r-- 1 leesangjun usercl 4.0K Dec 22 20:52 score189.py
+-rw-r--r-- 1 leesangjun usercl  989 Dec 22 20:46 sjobcmd189.sh
+-rw-r--r-- 1 leesangjun usercl 1.1K Dec 23 00:19 sjobcmd189x.sh
+-rw-r--r-- 1 leesangjun usercl 2.0K Dec 22 20:46 slurm189cmd.sbatch
+-rw-r--r-- 1 leesangjun usercl  624 Dec 22 20:50 smoke189.sh
+#!/bin/bash
+# run189.sh TAG...: free generation; TAG = <n|q>-<PLAN>_<00..07|smoke>, n = nearest rounding (GGA+PW's codec), q = quad dither. Output out/TAG.jsonl.
+X=/SSD/actquant_rloop/E-0189
+for t in "$@"; do
+  c=${t%%-*}; s=${t#*-}; export E168_PLAN=$X/plans/${s%%_*}.pt; cd /SSD/actquant_rloop/E-0187; source code/env187.sh
+  [ $c = n ] && export E170_DM=0 || export E170_DM=1
+  export PYTHONPATH=$X/code:$PYTHONPATH; cd $X
+  export E93_MF=$(python3 -c "import json;print(len(json.load(open('specs/$s.json'))['rows']))") TRITON_CACHE_DIR=/tmp/triton_189_$t
+  python -u -c "import sys,runpy,br184q; assert br184q.__file__.startswith('$X'); sys.argv=['br185.py','--spec','specs/$s.json','--out','out/$t.jsonl']; runpy.run_path('/SSD/actquant_rloop/E-0187/code/br185.py',run_name='__main__')" > logs/$t.log 2>&1 || { tail -5 logs/$t.log; exit 1; }
+  echo "$t DM=$E170_DM ok"
+done
+   12  1237 facts.md
+   36  6650 log.md
+   46  4908 plan.md
+   94 12795 total
+
+exec
+/bin/bash -lc 'cd ../..; cat plan.md facts.md code/score189.py; ls -lh results; ls -lh /SSD/actquant_rloop/E-0189/out | head; cat code/slurm189cmd.sbatch' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 0ms:
+# E-0189 plan (for review, before any output)
+Question (user): with a 3-bit width added, does GGA+PW close its 7 MB gap? How much of our win was the menu, how much the 32 forced FP16 heads?
+## Design: 2 x 2 at equal bytes, plus one codec-matched arm
+634 fresh items of E-0187 (88 MATH, 546 Zebra; same prompts, seeds, cap 16,384), same engine, W4, KV K3, PW queue, L40S. Only the 768 widths differ.
+| | {2,4,6,8} | + 3 bit |
+|---|---|---|
+| 32 FP16 heads (GGA+PW rule) | n-G7 | n-G7M3 |
+| none (one-stage Eq. 8 DP) | n-DPM4 | n-DB7 |
+n = nearest rounding (GGA+PW's own codec). q-G7M3 = the 3-bit GGA+PW plan with our quad dither, against the existing HX1017 + quad rows: same codec,
+allocation only. Existing exact-state rows are the ceiling.
+## Outcomes (paired item bootstrap 10,000, rng 0, 95 %, pooled; MATH and Zebra shown apart; acc with cap = 0, cap rate, finished-wrong, mean length)
+- MENU = n-G7M3 - n-G7. CI lo > 0: 3 bit helps the published rule. CI inside +-3 pp: no effect worth reporting. Else unresolved.
+- FP16 = n-DB7 - n-G7M3 (both have 3 bit). CI lo > 0: the forced FP16 heads cost accuracy at 7 MB even with the full menu.
+- ALLOC = HX1017q - q-G7M3. CI lo > 0: our allocation wins under one codec against the strengthened baseline.
+- Descriptive: n-DPM4 - n-G7, n-DB7 - n-DPM4 and the interaction.
+Forecast from Eq. 8 sums (12.6, 11.6, 2.0, 1.9), frozen: MENU small (< 5 pp), FP16 large (> 10 pp).
+## What each result changes
+From now on G7M3 stands beside published GGA+PW in every 7 MB table. If FP16 is large and MENU small, the earlier +22.7 is reported as "forced FP16 heads do not
+fit a 7 MB budget", not as a better cost. If MENU is large, the earlier claims are cut to the G7M3 gap.
+## Limits
+7 MB is below the budgets the paper reports, so G7 is their rule moved to our budget. Eq. 8 is their cost: DB7 is an allocator change, not our cost model.
+HX rows ran before these arms (same engine and GPU type). n-G7M3 is 1,792 B under the cap (nominal-bit search, as the paper's rule).
+## Cost
+5 arms x ~2 GPU-h = 10 of 14 GPU-h, 3-4 L40S jobs at a time; smoke 2 rows per arm first. No ideas round: the user fixed the comparison; it is a control, not a new method.
+## Amendments after review v1 (frozen before any output)
+1. "FP16" is renamed RULE GAP: the rows of the 2 x 2 differ in the forced FP16 heads AND in the optimizer. CPU check (code/fixpiv189.py): with G7M3's 32 FP16
+   heads fixed, a byte-aware DP reaches Eq. 8 sum 11.38 against 11.63 for the rule's plan (27 heads differ); with G7's heads fixed and the {2,4,6,8} menu it
+   returns G7 exactly; a pivot-free DP in nominal bits reaches 1.90 against DB7's 1.87. So in Eq. 8 units about 9.5 of the 9.8 gap goes with the forced heads
+   and at most 0.25 with the optimizer. This is by the cost table, not by accuracy; the accuracy claim names "the forced-head rule" with this check beside it.
+2. MENU is the response of the whole rule: adding 3 bit also moves 17 of the 32 FP16 heads. Not a fixed-head width effect.
+3. Equivalence first: MENU CI inside +-3 pp = NO_EFFECT even when it excludes 0. MATH and Zebra get their own contrasts; the pooled value is 86 % Zebra and is
+   never quoted alone.
+4. Not taken now: G7M3 on E-0177's 882 MATH pairs. Items and per-item rows of E-0177 are on gs15, which the user asked us not to use for now. So this run does
+   NOT decompose the +22.7 itself; it repeats both endpoints (G7, DB7) on fresh items and decomposes that gap.
+5. HX1017 carries accuracy-informed layer structure: ALLOC is an allocation gap, not evidence for a cost model.
+## Amendments after ideas i1 (Codex, decision angle; before any output)
+6. Taken: sixth arm n-F3 = G7's exact 32 FP16 heads, the other 736 heads re-solved with {2,3,4,6,8} under the byte cap (6,998,112 B, Eq. 8 sum 10.92; 57 heads
+   differ from G7). F3 - G7 = the width effect at fixed FP16 heads; G7M3 - F3 = reselection (plus the nominal-bit solver). F3 is also the lower-cost baseline.
+7. Taken: DOM = RULE GAP - MENU, per task. CI > 0: the forced-head rule is the larger factor; < 0: retired; across 0: attribution unresolved.
+8. Not taken: 120 items x 4 seeds (we use 634 fresh items x 1 seed, which already have exact and HX1017 + quad rows); nearest HX1017 (its quad row is the incumbent).
+9. Codex's stop: this is a stronger baseline and an attribution, not a cost-model result. Agreed.
+Cost now 6 arms, ~12 GPU-h; budget 16.
+## Amendments after review v2 (before any output)
+10. PRIMARY attribution, per task: RESERVE = n-DB7 - n-F3 (G7's FP16 reservation removed, same byte-aware optimizer and menu) and WIDTH = n-F3 - n-G7;
+    they sum to DB7 - G7 exactly. DOMF = RESERVE - WIDTH: CI > 0 reservation dominates, < 0 the width dominates, across 0 unresolved. DOM stays, as the
+    operational question about the published procedure. The Eq. 8 optimizer check (0.25) bounds nothing in accuracy (Eq. 8 misorders MATH pairs, E-0169).
+# E-0189 facts (2026-12-22)
+- User: "GGAPW mixed precision 방법은 왜 3비트가 없지? 넣고 비교해야 할거 같은데" (why does GGA+PW have no 3-bit; add it and compare).
+- The paper (arXiv 2610.39931) uses widths {2,4,6,8} "following STEPQuant" and keeps 32 heads FP16; no reason or width ablation found in the text we read.
+- All plans at the 7 MB cap (6,998,368 B), costs = the same Eq. 8 table (calib152):
+  | plan | 2 | 3 | 4 | 6 | 8 | 16 | bytes | Eq. 8 sum |
+  | G7 (published rule) | 659 | - | 49 | 28 | 0 | 32 | 6,998,368 | 12.63 |
+  | G7M3 (rule + 3 bit) | 638 | 37 | 32 | 29 | 0 | 32 | 6,996,576 | 11.63 |
+  | DPM4 (no FP16 heads, no 3 bit) | 525 | - | 153 | 73 | 17 | 0 | 6,997,856 | 2.01 |
+  | DB7 (no FP16 heads, 3 bit) | 491 | 69 | 113 | 76 | 19 | 0 | 6,998,368 | 1.87 |
+- Scored before (E-0156, 120 items x 4 seeds, nearest): DPM4 - DB7 = MATH -4.2 [-7.7, -0.4] (simultaneous [-8.4, +0.1]), Zebra -2.5 [-7.5, +2.5].
+- E-0156, larger budgets, GGA+PW - DP: 9.1 MB MATH -1.5 [-5.6, 2.7], Zebra -3.5 [-6.7, -0.6]; 10.1 MB MATH +2.1 [-1.0, 5.0], Zebra +2.9 [0.2, 5.8].
+- E-0177, 7 MB: DB7 - G7 = MATH +22.7 [17.2, 28.1] (nearest), +39.0 with quad on DB7 only. This mixes menu, FP16 heads and (second number) quad.
+"""score189.py RESULTS_DIR (cwd E-0189, container, CPU): plan.md scorer, written before any output. Grades out/<ARM>_0?.jsonl with score169; HX (HX1017 + quad) and EE (exact)
+rows are the E-0187 files pu_{HX,EE}_{task}.jsonl copied into RESULTS_DIR. Paired item bootstrap 10,000 (rng 0)."""
+import sys, os, json, glob, subprocess
+import numpy as np
+od = sys.argv[1]; S169 = '/SSD/actquant_rloop/E-0169/p3/score169.py'; CAP = 16384; ARMS = ['n-G7', 'n-G7M3', 'n-DPM4', 'n-DB7', 'n-F3', 'q-G7M3']
+new = [a for a in ARMS if not os.path.exists(f'{od}/pu_{a}_zebra.jsonl')]
+if new:
+    from transformers import AutoTokenizer
+    T = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16')
+for a in new:
+    R = {}
+    for f in sorted(glob.glob(f'out/{a}_0?.jsonl')):
+        info = json.load(open(f + '.info.json')); assert info['plan'].endswith('/' + a[2:] + '.pt'), (f, info['plan'])
+        for r in map(json.loads, open(f)): assert r['group'] not in R and r['meta']['arm'] == a[2:]; R[r['group']] = r
+    assert len(R) == 634, (a, len(R))
+    for task in ('math', 'zebra'):
+        L = [dict(model='hybrid', bench=task, task=task, arm=a, seed=r['seed'], id=k, idx=r['meta']['idx'], gold=r['meta']['gold'], gen_ids=r['gen'], hit_cap=not r['stopped'], prompt_len=len(r['prompt_ids']),
+                  n_tokens=len(r['gen']), n_gen=len(r['gen']), text=T.decode(r['gen'], skip_special_tokens=False)) for k, r in sorted(R.items()) if r['meta']['task'] == task]
+        fn = f'{od}/rows_{a}_{task}.jsonl'; open(fn, 'w').write(''.join(json.dumps(o) + '\n' for o in L)); subprocess.run([sys.executable, S169, fn, '--task', task, '--out', f'{od}/pu_{a}_{task}.jsonl'], check=True)
+ALL = ARMS + ['HX', 'EE']
+sc = {(a, u['id']): (float(u['value']), float(u['hit_cap']), min(u['n_gen'], CAP), task, u['seed']) for a in ALL for task in ('math', 'zebra') for u in map(json.loads, open(f'{od}/pu_{a}_{task}.jsonl'))}
+ids0 = sorted(k for a, k in sc if a == 'EE'); assert len(ids0) == 634 and all(sc[a, k][4] == sc['EE', k][4] for a in ALL for k in ids0)
+def ci(d): b = d[np.random.default_rng(0).integers(0, len(d), (10000, len(d)))].mean(1); return dict(m=round(float(d.mean()), 2), lo=round(float(np.percentile(b, 2.5)), 2), hi=round(float(np.percentile(b, 97.5)), 2))
+CON = dict(RESERVE=lambda z: z['n-DB7'] - z['n-F3'], DOMF=lambda z: z['n-DB7'] - 2 * z['n-F3'] + z['n-G7'], DOM=lambda z: z['n-DB7'] - 2 * z['n-G7M3'] + z['n-G7'], width_fixed_pivots=lambda z: z['n-F3'] - z['n-G7'], reselection=lambda z: z['n-G7M3'] - z['n-F3'], MENU=lambda z: z['n-G7M3'] - z['n-G7'], FP16=lambda z: z['n-DB7'] - z['n-G7M3'], ALLOC=lambda z: z['HX'] - z['q-G7M3'], menu_nopivot=lambda z: z['n-DB7'] - z['n-DPM4'],
+           fp16_menu4=lambda z: z['n-DPM4'] - z['n-G7'], interaction=lambda z: z['n-DB7'] - z['n-DPM4'] - z['n-G7M3'] + z['n-G7'], total=lambda z: z['n-DB7'] - z['n-G7'], quad_G7M3=lambda z: z['q-G7M3'] - z['n-G7M3'])
+M = ('acc', 'cap', 'finished_wrong', 'len'); out = {}
+for name in ('pooled', 'math', 'zebra'):
+    ids = [k for k in ids0 if name in ('pooled', sc['EE', k][3])]; z = {}
+    for a in ALL: v = np.array([sc[a, k][:3] for k in ids], float); z[a] = np.stack([v[:, 0] * 100, v[:, 1] * 100, (1 - v[:, 0] - v[:, 1]) * 100, v[:, 2]], 1)
+    out[name] = dict(n=len(ids), arms={a: dict(zip(M, z[a].mean(0).round(2).tolist())) for a in ALL}, contrasts={c: {m: ci(f(z)[:, i]) for i, m in enumerate(M)} for c, f in CON.items()})
+C = {c: out['pooled']['contrasts'][c]['acc'] for c in CON}; pos = lambda c: 'POSITIVE' if c['lo'] > 0 else 'NEGATIVE' if c['hi'] < 0 else 'UNRESOLVED'
+out['verdict'] = dict(MENU='NO_EFFECT' if -3 < C['MENU']['lo'] and C['MENU']['hi'] < 3 else pos(C['MENU']), FP16=pos(C['FP16']), ALLOC=pos(C['ALLOC']), **{c: {t: pos(out[t]['contrasts'][c]['acc']) for t in ('math', 'zebra')} for c in ('DOMF', 'RESERVE', 'width_fixed_pivots')}, DOM={t: pos(out[t]['contrasts']['DOM']['acc']) for t in ('math', 'zebra')})
+json.dump(out, open(f'{od}/score189.json', 'w'), indent=1); print(json.dumps(out['verdict'])); print(json.dumps(out['pooled'], indent=1))
+total 20K
+-rw-r--r-- 1 leesangjun usercl 1.6K Dec 22 20:52 freeze.sha256
+-rw-r--r-- 1 leesangjun usercl  16K Dec 23 01:45 score189.json
+ls: cannot access '/SSD/actquant_rloop/E-0189/out': No such file or directory
+#!/bin/bash
+# One E-0187 python command (env CMD; cwd /SSD/actquant_rloop/E-0187 after env187.sh; RID) on a Slurm GPU in the tf5 image (= E-0185 slurm185cmd.sbatch).
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=96G
+X=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0098; J=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/jobs.jsonl
+source $X/code/env_cluster.sh
+s=$(date +%s); echo "START $s $(hostname)"
+GPUFLAG=(--gpus "\"device=$(nvidia-smi -L | cut -d '(' -f 2 | awk '{print $2}' | tr -d ')' | paste -s -d, -)\""); GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
+echo "{\"run_id\": \"$RID\", \"event\": \"started\", \"where\": \"slurm $(hostname -s)\", \"gpu\": \"$GPU\", \"at\": \"$(date -Iseconds)\"}" >> $J
+NAME=leesangjun_aqrl_${SLURM_JOB_ID}
+copy_log() { docker rm -f $NAME > /dev/null 2>&1; L=/local-data/user-data/$USER/job_${SLURM_JOB_ID}/slurm/${SLURM_JOB_NAME}_${SLURM_JOB_ID}.out; [ -n "${FINAL_LOG:-}" ] && [ -f "$L" ] && cp "$L" "$FINAL_LOG"; }
+trap copy_log EXIT
+trap 'exit 143' TERM INT
+docker image inspect $IMAGE > /dev/null 2>&1 || docker load -i $IMAGE_TAR
+CPUS=$(grep Cpus_allowed_list /proc/self/status | awk '{print $2}')
+docker run --rm --name $NAME "${GPUFLAG[@]}" --cpuset-cpus $CPUS --ipc=host --user $(id -u):$(id -g) -e HOME=/tmp -e USER=leesangjun -e PYTHONDONTWRITEBYTECODE=1 -e SLURM_JOB_ID=$SLURM_JOB_ID -e E168_PLAN=$PLANF \
+  $MOUNTS --entrypoint bash $IMAGE -c "cd /SSD/actquant_rloop/work/rloop/experiments/E-0098 && source code/env.sh && cd /SSD/actquant_rloop/E-0187 && source code/env187.sh && cd /SSD/actquant_rloop/E-0189 && export TRITON_CACHE_DIR=/tmp/triton_\$SLURM_JOB_ID && $CMD" &
+wait $!; rc=$?; e=$(date +%s); echo "EXIT $rc $e"
+echo "{\"run_id\": \"$RID\", \"event\": \"done\", \"where\": \"slurm $(hostname -s)\", \"gpu\": \"$GPU\", \"rc\": $rc, \"wall_s\": $((e-s)), \"at\": \"$(date -Iseconds)\"}" >> $J
+exit $rc
+
+exec
+/bin/bash -lc 'cd ../..; cat ../E-0098/code/env_cluster.sh; ls -lh runs/r10; python3 -c "import numpy"; grep -hE "EXIT|_06 DM" runs/r10/log.txt' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 15ms:
+# E-0098 on the cluster (host side, sourced by slurm98.sbatch / sjob.sh). The experiment code and the env chain (env.sh -> E-0096 -> E-0091 -> E-0093 -> E-0090 -> E-0068)
+# hard-code gs15 paths, in Python too; instead of editing them, the cluster folders are mounted AT those paths inside the tf5 container, where `source code/env.sh` runs unchanged.
+PROJ=/login2-data/leesangjun/SJ/actquant/rloop
+ASSETS=/data-store1/leesangjun/SSD/SJ/actquant_rloop          # container /SSD/actquant_rloop (E-0054, E-0067, E-0091, E-0097, E-0098; work/, models/ are mount points)
+HFC=/data-store1/leesangjun/SSD/huggingface                   # container /SSD/huggingface (read-only): actquant_E-0093, actquant_E-0095
+M4B_HOST=$HFC/Qwen/Qwen3.5-4B
+TF5_HOST=$ASSETS/E-0098/search_tf5                            # gs15 snapshot of search_tf5; /login2-data/leesangjun/SJ/actquant/search_tf5 is stale and not used
+IMAGE=actquant:tf5-gs15
+IMAGE_TAR=/data-store1/leesangjun/images/actquant_tf5_261208.tar
+MOUNTS="-v $ASSETS:/SSD/actquant_rloop -v $HFC:/SSD/huggingface:ro -v $M4B_HOST:/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B:ro \
+ -v $PROJ:/SSD/actquant_rloop/work/rloop -v $TF5_HOST:/SSD/actquant_rloop/work/search_tf5 -v $ASSETS/E-0067/results:/SSD/actquant_rloop/work/rloop/experiments/E-0067/results:ro"
+total 20K
+-rw-r--r-- 1 leesangjun usercl 142 Dec 23 00:19 cmd.txt
+-rw-r--r-- 1 leesangjun usercl 11K Dec 23 00:19 code.tgz
+-rw-r--r-- 1 leesangjun usercl 224 Dec 23 01:39 log.txt
+EXIT 0 1797957574
+
+exec
+/bin/bash -lc "cd /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0189; ls; find . -name \"*zebra.jsonl\" -printf \"%p %s\\n\" | head -30; grep -nEi \"zebra|cap|pred\" ../E-0169/p3/score169.py; grep -m1 \"group\" out/n-G7_06.jsonl | cut -c1-200" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 82ms:
+code
+logs
+out
+plans
+results
+specs
+./results/pu_HX_zebra.jsonl 95738
+./results/pu_EE_zebra.jsonl 95652
+./results/rows_n-G7_zebra.jsonl 67558317
+./results/pu_n-G7_zebra.jsonl 97155
+./results/rows_n-G7M3_zebra.jsonl 69455499
+./results/pu_n-G7M3_zebra.jsonl 98298
+./results/rows_n-DPM4_zebra.jsonl 51926366
+./results/pu_n-DPM4_zebra.jsonl 98169
+./results/rows_n-DB7_zebra.jsonl 52727766
+./results/pu_n-DB7_zebra.jsonl 97546
+./results/rows_n-F3_zebra.jsonl 69225953
+./results/pu_n-F3_zebra.jsonl 97163
+./results/rows_q-G7M3_zebra.jsonl 43785336
+./results/pu_q-G7M3_zebra.jsonl 98282
+2:  math : E-0111 / E-0118 path: finalize87.score(row, 16384, tok) on gen_ids, model 'hybrid' (a capped row = 0).
+3:  zebra: E-0132 score_p5 path: tasks99.zebra_score(text after </think>, gold); value = exact; a capped row = 0 (the brief counts cap hits as wrong); cell_acc kept.
+5:usage: python score168.py rows.jsonl[,rows2.jsonl] --task math|zebra|ruler --out per_unit.jsonl   (env: E-0098 env.sh + PYTHONPATH of E-0128 code125; ruler needs the tf5 env's nltk)"""
+18:        out.append(dict(task='math', arm=r['arm'], id=r['id'], idx=r['idx'], seed=r['seed'], value=float(sc['correct']) * (0 if r['hit_cap'] else 1), hit_cap=bool(r['hit_cap']), n_in=r['prompt_len'], n_gen=r['n_tokens']))
+19:elif a.task == 'zebra':
+23:        s = tasks99.zebra_score(r['text'].split('</think>')[-1], r['gold'])
+24:        out.append(dict(task='zebra', arm=r['arm'], id=r['id'], idx=r['idx'], seed=r['seed'], value=0.0 if r['hit_cap'] else float(s['value']), cell_acc=0.0 if r['hit_cap'] else float(s['cell_acc']),
+25:                        parsed=s['parsed'], hit_cap=bool(r['hit_cap']), n_in=r['prompt_len'], n_gen=r['n_tokens']))
+34:        out.append(dict(task='ruler', arm=r['arm'], cell=cell, id=r['id'], seed=r['seed'], value=float(s), hit_cap=bool(r['hit_cap']), n_in=r['n_in'], n_gen=r['n_tokens']))
+37:print(f'[score168] {a.task}: {len(out)} rows -> {a.out}; mean value {sum(o["value"] for o in out) / max(1, len(out)):.4f}; capped {sum(o["hit_cap"] for o in out)}')
+{"rid": "s2fz187006_G7", "group": "s2fz187006", "t_b": 1, "after": "free", "kind": "Q", "actions": [], "sched": [], "arm": null, "probe": 0, "prompt_ids": [248045, 846, 198, 2, 12996, 57986, 4558, 373
+
+exec
+/bin/bash -lc "cd /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0189; grep -m1 '\"id\"' results/pu_q-G7M3_zebra.jsonl; grep -m1 '\"id\"' results/rows_q-G7M3_zebra.jsonl | cut -c1-600; ls ../E-0187; grep -n 'zebra' /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0099/code/tasks99.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 0ms:
+{"task": "zebra", "arm": "q-G7M3", "id": "s2fz187000", "idx": 187000, "seed": 349001, "value": 0.0, "cell_acc": 0.0, "parsed": false, "hit_cap": false, "n_in": 568, "n_gen": 3264}
+{"model": "hybrid", "bench": "zebra", "task": "zebra", "arm": "q-G7M3", "seed": 349001, "id": "s2fz187000", "idx": 187000, "gold": {"header": ["House", "Name", "CarModel"], "rows": [["1", "Bob", "chevrolet silverado"], ["2", "Carol", "toyota camry"]]}, "gen_ids": [760, 1156, 6587, 728, 310, 11290, 264, 11870, 23850, 3018, 383, 279, 3766, 3010, 3443, 13, 271, 332, 47, 14513, 11956, 64700, 198, 12, 5447, 314, 14533, 25, 220, 17, 318, 27672, 220, 16, 11, 4526, 220, 17, 553, 198, 12, 8586, 25, 13853, 11, 9946, 13, 198, 12, 33967, 25, 40970, 14527, 2055, 11, 28245, 6384, 856, 13, 271, 332, 4904, 11
+code
+codeq
+jobs_remote.jsonl
+logs
+out
+pairs_s4.json
+plans
+prefix
+results
+specs
+step3.md
+zebra_fresh
+12:LONG_OUT = ['math', 'lcb', 'zebra', 'countdown_8k', 'travel_8k', 'path_2k']; LONG_IN = ['html_2k', 'lbv2', *RULER_TASKS]
+53:    elif task == 'zebra':
+56:        for r in pq.read_table(f'{D}/zebralogic_wildeval_data/grid_mode/test-00000-of-00001.parquet').to_pylist():
+61:            out.append(dict(id=f'zebra|{r["id"]}', doc=f'zebra|{r["id"]}', gold=dict(header=head, rows=rows), meta=dict(size=r['size']), **msg(tpl.replace('{puzzle}', r['puzzle']).replace('{json_template}', jt), True)))
+134:def zebra_score(text, gold):
+152:    if task == 'zebra': return zebra_score(tail, x['gold'])
+
+exec
+/bin/bash -lc "cd /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0189; python3 -B - <<'PY'
+import subprocess as s,json,numpy as np,collections as c
+def read(f,pat='\"id\"'):
+ return map(json.loads,s.Popen(['grep','-E',pat,f],stdout=s.PIPE).stdout)
+A='n-G7 n-F3 n-DB7 n-G7M3 n-DPM4 q-G7M3 HX EE'.split()
+def data(t):
+ R=[{r['id']:r for r in read('results/pu_'+a+'_'+t+'.jsonl')} for a in A]
+ I=sorted(R[0])
+ assert all(sorted(d)==I and all(d[i]['seed']==R[0][i]['seed'] for i in I) for d in R)
+ return R,I
+def st(r):return 'C' if r['hit_cap'] else 'Y' if r['value'] else 'W'
+for t in ['math','zebra']:
+ R,I=data(t)
+ for a,d in zip(A,R):print(a,c.Counter(st(r) for r in d.values()),int(np.mean([r['n_gen'] for r in d.values()])),sum(st(r)=='W' and not r.get('parsed',1) for r in d.values()))
+ g,f,b,m,d,q,h,e=np.array([[r[i]['value'] for i in I] for r in R])
+ ix=np.random.default_rng(0).integers(0,len(I),(10000,len(I)))
+ for k,x in zip('W R DF MENU RULE DOM D-G B-D I Q-M H-Q'.split(),[f-g,b-f,b-2*f+g,m-g,b-m,b-2*m+g,d-g,b-d,b-d-m+g,q-m,h-q]):print(k,x.sum(),np.round(np.percentile(x[ix].mean(1)*100,[2.5,97.5]),1))
+ for a,z in [(0,1),(1,2),(3,5),(5,6)]:print(a,z,c.Counter(st(R[a][i])+st(R[z][i]) for i in I))
+for r in read('results/rows_q-G7M3_zebra.jsonl','s2fz18700[0-6]'):
+ print(r['id'],st(R[5][r['id']]),r['text'][-370:])
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 514ms:
+n-G7 Counter({'C': 58, 'Y': 29, 'W': 1}) 12707 0
+n-F3 Counter({'C': 61, 'Y': 27}) 12967 0
+n-DB7 Counter({'Y': 51, 'C': 37}) 10327 0
+n-G7M3 Counter({'C': 66, 'Y': 22}) 13596 0
+n-DPM4 Counter({'Y': 45, 'C': 43}) 10847 0
+q-G7M3 Counter({'Y': 55, 'C': 33}) 8726 0
+HX Counter({'Y': 62, 'C': 24, 'W': 2}) 7948 0
+EE Counter({'Y': 73, 'C': 14, 'W': 1}) 7966 0
+W -2.0 [-10.2   6.8]
+R 24.0 [18.2 37.5]
+DF 26.0 [13.6 45.5]
+MENU -7.0 [-15.9   0. ]
+RULE 29.0 [22.7 43.2]
+DOM 36.0 [23.9 58. ]
+D-G 16.0 [ 9.1 27.3]
+B-D 6.0 [ 0.  13.6]
+I 13.0 [ 2.3 27.3]
+Q-M 33.0 [26.1 48.9]
+H-Q 7.0 [-1.1 17. ]
+0 1 Counter({'CC': 52, 'YY': 21, 'YC': 8, 'CY': 6, 'WC': 1})
+1 2 Counter({'CC': 36, 'YY': 26, 'CY': 25, 'YC': 1})
+3 5 Counter({'CY': 35, 'CC': 31, 'YY': 20, 'YC': 2})
+5 6 Counter({'YY': 49, 'CC': 19, 'CY': 13, 'YC': 5, 'CW': 1, 'YW': 1})
+n-G7 Counter({'C': 398, 'Y': 132, 'W': 16}) 14436 8
+n-F3 Counter({'C': 418, 'Y': 119, 'W': 9}) 14749 7
+n-DB7 Counter({'Y': 377, 'C': 162, 'W': 7}) 11189 5
+n-G7M3 Counter({'C': 446, 'Y': 93, 'W': 7}) 14854 3
+n-DPM4 Counter({'Y': 364, 'C': 160, 'W': 22}) 11028 11
+q-G7M3 Counter({'W': 228, 'C': 160, 'Y': 158}) 9328 223
+HX Counter({'Y': 469, 'C': 68, 'W': 9}) 7426 9
+EE Counter({'Y': 513, 'C': 33}) 5851 0
+W -13.0 [-5.7  0.9]
+R 258.0 [43.  51.5]
+DF 271.0 [43.2 56. ]
+MENU -39.0 [-10.6  -3.7]
+RULE 284.0 [47.8 56. ]
+DOM 323.0 [52.6 65.6]
+D-G 232.0 [38.5 46.7]
+B-D 13.0 [-1.3  5.9]
+I 52.0 [ 4.6 14.5]
+Q-M 65.0 [ 7.3 16.5]
+H-Q 311.0 [52.7 61.4]
+0 1 Counter({'CC': 361, 'YY': 81, 'YC': 48, 'CY': 31, 'WC': 9, 'WY': 7, 'CW': 6, 'YW': 3})
+1 2 Counter({'CY': 254, 'CC': 161, 'YY': 116, 'WY': 7, 'YW': 3, 'CW': 3, 'WC': 1, 'WW': 1})
+3 5 Counter({'CW': 172, 'CC': 160, 'CY': 114, 'YW': 53, 'YY': 40, 'WY': 4, 'WW': 3})
+5 6 Counter({'WY': 226, 'YY': 155, 'CY': 88, 'CC': 67, 'CW': 5, 'YW': 3, 'WC': 1, 'WW': 1})
+s2fz187000 W House 1: Bob, Chevrolet silverado
+House 2: Carol, Toyota camry
+
+This is the solution.
+</think>
+
+{
+    "reasoning": "From Clue 1, Bob is not in House 2, so he must be in House 1. Consequently, Carol is in House 2. From Clue 2, Bob owns the Chevrolet silverado, so House 1 has the Chevrolet silverado. By elimination, Carol (in House 2) owns the Toyota camry."
+}<|im_end|>
+s2fz187001 W equently, Peter (in House 1) must have the remaining hair color, which is blonde. This solution satisfies all clues and the constraints of the puzzle."
+
+"solution": {
+        "House 1": {
+            "Name": "Peter",
+            "HairColor": "blonde"
+        },
+        "House 2": {
+            "Name": "Carol",
+            "HairColor": "red"
+        }
+    }
+}<|im_end|>
+s2fz187002 W thusiast' is directly left of Alice. Since House 1 is directly left of House 2, the horse enthusiast must be in House 1, and Alice must be in House 2. Since Arnold is the other person, he must be the one in House 1. Since House 1 has the horse, and Alice is in House 2, she must have the cat. This results in House 1: Arnold, Horse; House 2: Alice, Cat."
+}
+```<|im_end|>
+s2fz187003 Y st be in House 2. This leaves House 1 with the remaining food, stew. Thus, the solution is Eric with stew in House 1, and Carol with stir fry in House 2.
+",
+    "solution": {
+        "House 1": {
+            "Name": "Eric",
+            "Food": "stew"
+        },
+        "House 2": {
+            "Name": "Carol",
+            "Food": "stir fry"
+        }
+    }
+}<|im_end|>
+s2fz187004 W on in House 1 is Eric (the other available name), and his mother is Sarah. The person in House 2 is Carol, and her mother is Janelle (the other available mother).\n\nThis results in: House 1 (Eric, Mother Sarah) and House 2 (Carol, Mother Janelle). This satisfies the condition that the person with Mother=Sarah (House 1) is to the left of Carol (House 2).
+"
+}<|im_end|>
+s2fz187005 W </think>
+
+{
+    "reasoning": "From Clue 2, Arnold is not in the second house, so Arnold must be in House 1. From Clue 1, Arnold owns a dog, so House 1 has a dog. Since there are only two houses, House 2 is occupied by Eric. The remaining pet, fish, belongs to House 2.\n\nTherefore, House 1 contains Arnold with a dog, and House 2 contains Eric with a fish."
+}<|im_end|>
+s2fz187006 Y  house must have red hair. Consequently, the second house must have gray hair. The names are also determined: Arnold in House 1, Carol in House 2."
+,
+    "solution": {
+        "House 1": {
+            "Name": "Arnold",
+            "HairColor": "red"
+        },
+        "House 2": {
+            "Name": "Carol",
+            "HairColor": "gray"
+        }
+    }
+}<|im_end|>
+
+exec
+/bin/bash -lc "cd ../..; grep -A15 '"'^def zebra_score'"' ../E-0099/code/tasks99.py; cat code/br184q.py; cat runs/r10/log.txt" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 133ms:
+def zebra_score(text, gold):
+    head, rows = gold['header'], gold['rows']; p = last_json(text); p = p.get('solution') if isinstance(p, dict) else None
+    tot = len(rows) * (len(head) - 1); ok = 0
+    for i, r in enumerate(rows):
+        row = (p or {}).get(f'House {i + 1}') if isinstance(p, dict) else None
+        for j in range(1, len(head)):
+            v = row.get(head[j]) if isinstance(row, dict) else None
+            ok += v is not None and str(v).lower().strip() == r[j].lower().strip()
+    return dict(value=float(ok == tot), cell_acc=ok / tot, parsed=p is not None)
+
+
+def score(task, x, text, tok=None, ids=None, cap=None):
+    """text = generated text (LongBench v2: the ANSWER call's text; thinking tasks: full text incl. </think>). lcb is scored by lcb99.py."""
+    tail = text.split('</think>')[-1]
+    if task == 'math':
+        import mathscore as M
+"""E-0184 br184q = br184b under the quad codec (E-0180 env170_quad.sh, E170_DM = 1), for Exp 3 (B2T / HX1017 plans of E-0183).
+Composition fixes (ls126 was written before the dither glue):
+ (1) d170.install() before the engine is built (as run170.py), so prefill encodes, join counters (TT) and the 2-bit dither phases exist;
+ (2) ls126.step_ls passes d170.kw(j, d) to the S-plan (msel = 1) launch and calls d170.after(j), so mode-1 rows are encoded with the quad phase of
+     their own encode count and the shared count advances once per step exactly as on the plain path (engine98y non-LS branch).
+Limits: F rows (no piece quantisation) break d170's prefill encode-count assertion -> Q rows only; reencode (fit_codes on the f32 slab) would use the
+ prefill-time phase, not the row's TT -> not used (rescue arms only: stopq / stopq@layers).
+Parity check (required before use): E126_LS=0 (plain quad engine) vs LS on with every row in mode 1 must be bitwise equal at the same MF.
+usage: as br184.py (env: env184q.sh)"""
+import os, sys
+assert int(os.environ.get('E170_DM', '0')) in (0, 1)   # E-0189: 0 = nearest (published codec), 1 = quad
+sys.argv = [sys.argv[0]] + sys.argv[1:]
+import br184b as B                      # module top: arms126.pre, engine98y, chunk169, engines, PureWrite patch (no engine built yet)
+import d170
+assert os.environ.get('E126_BP') == '0' and os.environ.get('E169_CHUNK') == '128'
+d170.install()
+import ls126, torch, engine98y
+
+
+def step_ls_q(GS, s, j, qc, kc, vc, gc, bc, o, L, d, SS, l2, m, Hh, Hk, DK, DV, MM, NW, NWC, PER):
+    mode = d['mode']
+    GS.step(qc, kc, vc, gc, bc, o, L, d, SS, L.xcls, l2, m, Hh, Hk, DK, DV, MM, NW=NW, nw=NWC, per=PER, mode=mode, msel=1, **d170.kw(j, d))
+    L32, d32 = ls126.lay32(L, d, mode.shape[0])
+    GS.step(qc, kc, vc, gc, bc, o, L32, d32, SS, L32.xcls, l2, m, Hh, Hk, DK, DV, MM, NW=NW, nw=NWC, per=None, mode=mode, msel=0, qsh=0)
+    d170.after(j)
+
+
+ls126.step_ls = step_ls_q
+
+# (3) stopq / eff_from / f32_from read the stored state in torch (br184b.eff_state -> engine98y._dec_torch), which decodes width-2 codes as plain
+#     nearest levels; under quad the stored codes are SUBTRACTIVELY dithered, so the true reconstruction subtracts the dither of the row's phase
+#     (stored codes were written with phase TT - 1; d170._dec_codes is the oracle decode). Without this, every stopped 2-bit head starts from a
+#     state carrying a one-shot dither-sized error (bug found 2026-12-21 by the mode-0 / Rall < RJ investigation). E184_QDEC=0 restores the old decode.
+QDEC = int(os.environ.get('E184_QDEC', '1'))
+_eff0 = B.eff_state
+
+
+def eff_state_q(ss, d, j, rows):
+    out = _eff0(ss, d, j, rows)
+    if not QDEC or d170.TT is None: return out
+    L = ss.lay[j]; ia = torch.as_tensor(rows, dtype=torch.long, device=ss.dev)
+    tl_ = [int(d170.TT[r]) - 1 for r in rows]; sd_ = [int(d170.SB[r]) for r in rows]
+    plain = engine98y._dec_torch(L, d, ia)                                  # what _eff0 used for O (the PW queue terms are kept)
+    for h, (b, co, ao, nb, na) in enumerate(L.heads):
+        if b == 2: out[:, h] += d170._dec_codes(L, d, ia, h, tl_, sd_, j)[0] - plain[h]
+    return out
+
+
+B.eff_state = eff_state_q
+_re = ls126.reencode
+def _no_reencode(*a, **k): raise RuntimeError('br184q: reencode under quad would use the wrong dither phase (not supported)')
+ls126.reencode = _no_reencode
+if __name__ == '__main__': B.main()
+START 1797952763
+sbatch: [36m[GSAI 안내][0m --time 이 지정되지 않아 파티션 기본값(최대 3일)으로 설정됩니다. 예상 시간을 지정하면 스케줄링에 유리합니다.
+1873740
+EXIT 0 1797957574
+
+exec
+/bin/bash -lc "cd ../..; grep -A15 '"'^def last_json'"' ../E-0099/code/tasks99.py; cat code/mkspecs189.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 0ms:
+def last_json(s):
+    stack, start, last = [], None, None
+    for i, c in enumerate(s):
+        if c == '{':
+            stack.append(i); start = i if start is None else start
+        elif c == '}' and stack:
+            stack.pop()
+            if not stack: last, start = s[start:i + 1], None
+    if last:
+        try: return json.loads(last.replace('\n', ''))
+        except json.JSONDecodeError: return None
+    return None
+
+
+def zebra_score(text, gold):
+    head, rows = gold['header'], gold['rows']; p = last_json(text); p = p.get('solution') if isinstance(p, dict) else None
+"""mkspecs189.py: E-0189 specs = the E-0187 exact-arm specs with no action, same prompts / seeds / caps; one set per plan."""
+import json
+A = '/SSD/actquant_rloop/'
+for pl in ('G7', 'G7M3', 'DPM4', 'DB7', 'F3'):
+    for t in [f'0{i}' for i in range(8)] + ['smoke']:
+        R = [dict(r, actions=[], rid=r['group'] + '_' + pl, meta=dict(r['meta'], arm=pl)) for r in json.load(open(f'{A}E-0187/specs/ex_{t}.json'))['rows']]
+        json.dump(dict(plan=pl, rows=R), open(f'{A}E-0189/specs/{pl}_{t}.json', 'w'))
+print('specs ok')
+
+codex
+The paired scores point to the FP16 reservation on both tasks. I also found a denominator issue in the Zebra question. I’ll check how many wrong outputs contain a recoverable grid and how many omit it.
+exec
+/bin/bash -lc "cd /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0189; python3 -B - <<'PY'
+import subprocess as s,json,numpy as np,collections as c
+def read(f,pat='\"id\"'):
+ return map(json.loads,s.Popen(['grep','-E',pat,f],stdout=s.PIPE).stdout)
+A='n-G7 n-F3 n-DB7 n-G7M3 n-DPM4 q-G7M3 HX EE'.split()
+def data(t):
+ R=[{r['id']:r for r in read('results/pu_'+a+'_'+t+'.jsonl')} for a in A]
+ I=sorted(R[0])
+ assert all(sorted(d)==I and all(d[i]['seed']==R[0][i]['seed'] for i in I) for d in R)
+ return R,I
+def st(r):return 'C' if r['hit_cap'] else 'Y' if r['value'] else 'W'
+R,I=data('zebra')
+import re
+C=c.Counter();D=c.defaultdict(c.Counter);ex={}
+for r in read('results/rows_q-G7M3_zebra.jsonl','\"id\": \"s2fz'):
+ i=r['id'];u=R[5][i];t=r['text'].split('</think>')[-1].replace('\\n','');g=r['gold'];l=len(g['rows'])
+ k=st(u)
+ if k=='W':
+  k='parsed' if u['parsed'] else 'absent' if 'House 1\"' not in t else 'grid'
+  m=re.search(r'\"solution\"\\s*:\\s*(\\{)',t)
+  if m:
+   try:
+    p=json.JSONDecoder().raw_decode(t[m.start(1):])[0]
+    ok=all(str(p['House '+row[0]][a]).strip().lower()==b.lower() for row in g['rows'] for a,b in zip(g['header'][1:],row[1:]))
+    k+='OK' if ok else 'bad'
+   except: k+='fail'
+  ex.setdefault(k,(i,t[-350:]))
+ C[k]+=1;D[l][k]+=1;D['len'+str(u['n_gen']//4096)][k]+=1;D[st(R[3][i])+'-near'][k]+=1
+print(C,dict(D),ex)
+for a in ['n-F3','n-DB7']:
+ for task in ['math','zebra']:
+  R,I=data(task)
+  ids=[i for i in I if st(R[1][i])+st(R[2][i])=='CY'][:2]
+  for r in read('results/rows_'+a+'_'+task+'.jsonl','|'.join(ids)):print(a,r['id'],r['text'][-175:])
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 916ms:
+Counter({'C': 160, 'Y': 158, 'absent': 149, 'gridOK': 65, 'gridfail': 5, 'parsedfail': 4, 'grid': 3, 'parsedbad': 1, 'absentfail': 1}) {2: Counter({'absent': 90, 'Y': 72, 'gridOK': 26, 'C': 6, 'grid': 3, 'gridfail': 2, 'parsedbad': 1}), 'len0': Counter({'absent': 62, 'Y': 50, 'gridOK': 12, 'grid': 1, 'parsedbad': 1}), 'C-near': Counter({'C': 160, 'Y': 114, 'absent': 106, 'gridOK': 55, 'gridfail': 5, 'parsedfail': 4, 'grid': 1, 'absentfail': 1}), 'Y-near': Counter({'absent': 41, 'Y': 40, 'gridOK': 10, 'parsedbad': 1, 'grid': 1}), 'len1': Counter({'Y': 66, 'absent': 50, 'gridOK': 25, 'gridfail': 4, 'grid': 2, 'parsedfail': 1}), 'len2': Counter({'Y': 28, 'absent': 25, 'gridOK': 20, 'parsedfail': 1, 'gridfail': 1, 'absentfail': 1}), 'W-near': Counter({'Y': 4, 'absent': 2, 'grid': 1}), 'len3': Counter({'Y': 14, 'absent': 12, 'gridOK': 8, 'parsedfail': 2}), 'len4': Counter({'C': 160}), 3: Counter({'Y': 52, 'absent': 33, 'C': 22, 'gridOK': 20, 'parsedfail': 3, 'gridfail': 2}), 4: Counter({'C': 33, 'Y': 18, 'absent': 15, 'gridOK': 14, 'absentfail': 1, 'gridfail': 1}), 5: Counter({'C': 38, 'absent': 10, 'Y': 10, 'gridOK': 4}), 6: Counter({'C': 61, 'Y': 6, 'gridOK': 1, 'parsedfail': 1, 'absent': 1})} {'absent': ('s2fz187000', '{    "reasoning": "From Clue 1, Bob is not in House 2, so he must be in House 1. Consequently, Carol is in House 2. From Clue 2, Bob owns the Chevrolet silverado, so House 1 has the Chevrolet silverado. By elimination, Carol (in House 2) owns the Toyota camry."}<|im_end|>'), 'gridOK': ('s2fz187001', ', Peter (in House 1) must have the remaining hair color, which is blonde. This solution satisfies all clues and the constraints of the puzzle.""solution": {        "House 1": {            "Name": "Peter",            "HairColor": "blonde"        },        "House 2": {            "Name": "Carol",            "HairColor": "red"        }    }}<|im_end|>'), 'grid': ('s2fz187053', 'alaxy s21) and education level (doctorate)." solution": {        "House 1": {            "Name": "Eric",            "PhoneModel": "xiaomi mi 11",            "Education": "trade school"        },        "House 2": {            "Name": "Peter",            "PhoneModel": "samsung galaxy s21",            "Education": "doctorate"        }    }}<|im_end|>'), 'parsedbad': ('s2fz187104', 's, Jazz).",    "solution": {        "House 1": {            "Name": "Alice",            "Drink": "water",            "Flower": "daffodils",            "MusicGenre": "hipp hop"        },        "House 2": {            "Name": "Carol",            "Drink": "coffee",            "Flower": "roses",            "MusicGenre": "jazz"        }    }}<|im_end|>'), 'gridfail': ('s2fz187154', 'thie": "blueberry",            "CarModel": "Tesla Model 3",            "Education": "bachelor",            "Birthday": "may"        },        "House 2": {            "Name": "Arnold",            "Smoothie": "dragonfruit",            "carModel": "ford f150",            "education": "doctorate",            "Birthday": "april"        }    }}<|im_end|>'), 'parsedfail': ('s2fz187285', '        },        "House 2": {            "Name": "Peter",            "vacation": "cultural",            "Smoothie": "dragonfruit",            "Height": "super tall"        },        "House 3": {            "Name": "Arnold",            "Vacation": "cruise",            "Smoothie": "watermelon",            "Height": "average"        }    }}<|im_end|>'), 'absentfail': ('s2fz187401', '6). House 4 Name=Peter (since Alice is left of Trade School, House 4 is Trade School), Sport=Volleyball (Clue 2). House 3 is Alice, Master\'s degree (Clue 7). Remaining sport for Alice is Swimming (since Basketball, Soccer, Volleyball are taken). House 2 Education is Associate (since H1 cannot be Associate). House 1 Education is Bachelor."<|im_end|>')}
+n-F3 s2m304531  Number of ways to choose meat: 3
+    Number of ways to choose 2 veg from 4: 6
+    Number of ways to choose dessert: 4
+    Product: 3 × 6 × 4 = 72.
+    
+    Wait, could "order
+n-F3 s2m304716 ing to imply a specific ranking system where "5" is not a rank but something else? No, the prompt defines "13 ranks".
+    
+    Wait, what if the prompt is a trick?
+    "Two of
+n-F3 s2fz187001 e) and House 2 is Carol (Red).
+
+Is there any constraint about "directly left"? No, "directly left" clues are in the "Example Puzzle" section, not the "Puzzle to Solve".
+The "P
+n-F3 s2fz187004 n House 2.
+So House 2 Name is Carol.
+House 1 Name is Eric.
+Mothers: House 1 = Sarah, House 2 = Janelle.
+
+Wait, is it possible "somewhere to the left of Carol" means the person
+n-DB7 s2m304531 combinations of two vegetables, and 4 choices for dessert.
+
+$$ 3 \times 6 \times 4 = 72 $$
+
+The total number of different meals Tyler might choose is 72.
+
+\boxed{72}<|im_end|>
+n-DB7 s2m304716 ator and the denominator are divisible by 4.
+    $$ \frac{4}{52} = \frac{1}{13} $$
+
+The probability that the top card is a 5 is $\frac{1}{13}$.
+
+\boxed{\frac{1}{13}}<|im_end|>
+n-DB7 s2fz187001      "Name": "Peter",
+            "HairColor": "blonde"
+        },
+        "House 2": {
+            "Name": "Carol",
+            "HairColor": "red"
+        }
+    }
+}<|im_end|>
+n-DB7 s2fz187004          "Name": "Eric",
+            "Mother": "Sarah"
+        },
+        "House 2": {
+            "Name": "Carol",
+            "Mother": "Janelle"
+        }
+    }
+}<|im_end|>
+
+exec
+/bin/bash -lc "cd /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0189; python3 -B - <<'PY'
+import subprocess as s,json,numpy as np,collections as c
+def read(f,pat='\"id\"'):
+ return map(json.loads,s.Popen(['grep','-E',pat,f],stdout=s.PIPE).stdout)
+A='n-G7 n-F3 n-DB7 n-G7M3 n-DPM4 q-G7M3 HX EE'.split()
+def data(t):
+ R=[{r['id']:r for r in read('results/pu_'+a+'_'+t+'.jsonl')} for a in A]
+ I=sorted(R[0])
+ assert all(sorted(d)==I and all(d[i]['seed']==R[0][i]['seed'] for i in I) for d in R)
+ return R,I
+def st(r):return 'C' if r['hit_cap'] else 'Y' if r['value'] else 'W'
+R,I=data('zebra')
+import re
+C=c.Counter();D=c.defaultdict(c.Counter);ex={}
+for r in read('results/rows_q-G7M3_zebra.jsonl','\"id\": \"s2fz'):
+ i=r['id'];u=R[5][i];t=r['text'].split('</think>')[-1].replace('\\n','');g=r['gold'];l=len(g['rows'])
+ if st(u)"'!='"'W': continue
+ m=re.search(r'\"House 1\"\\s*:',t)
+ if not m:
+  C['noHouse',bool(re.search('\"solution\"',t)), '</think>' in r['text']]+=1
+  continue
+ try:
+  p=json.JSONDecoder().raw_decode('{'+t[m.start():])[0]
+  ok=all(str({x.lower():v for x,v in p['House '+row[0]].items()}[a.lower()]).strip().lower()==b.lower() for row in g['rows'] for a,b in zip(g['header'][1:],row[1:]))
+  C[u['parsed'],ok,bool(re.search(r'\"\\s*\"solution\"',t))]+=1
+ except: C['fail',u['parsed']]+=1
+print(C)
+for task in ['math','zebra']:
+ R,I=data(task)
+ for a in [1,2]:
+  T=c.Counter()
+  for r in read('results/rows_'+A[a]+'_'+task+'.jsonl','\"hit_cap\": true'):
+   if st(R[3-a][r['id']])=='Y':T['</think>' in r['text']]+=1
+  print(task,a,T)
+ if task=='zebra':
+  for lo,hi in [(0,4096),(4096,8192),(8192,16385)]:
+   J=[i for i in I if lo<=R[7][i]['n_gen']<hi]
+   print(len(J),[sum(d[i]['value'] for i in J) for d in R])
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 1840ms:
+Counter({('noHouse', False, True): 147, (False, True, False): 56, (False, True, True): 15, (True, True, False): 3, ('fail', False): 2, ('noHouse', False, False): 2, (True, False, False): 1, ('noHouse', True, False): 1, ('fail', True): 1})
+math 1 Counter({False: 25})
+math 2 Counter({False: 1})
+zebra 1 Counter({False: 244, True: 10})
+zebra 2 Counter()
+218 [103.0, 98.0, 205.0, 82.0, 205.0, 90.0, 217.0, 218.0]
+218 [29.0, 21.0, 155.0, 11.0, 144.0, 63.0, 207.0, 218.0]
+110 [0.0, 0.0, 17.0, 0.0, 15.0, 5.0, 45.0, 77.0]
+
+exec
+/bin/bash -lc "cd /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0189; python3 -B - <<'PY'
+import subprocess as s,json,numpy as np,collections as c
+def read(f,pat='\"id\"'):
+ return map(json.loads,s.Popen(['grep','-E',pat,f],stdout=s.PIPE).stdout)
+A='n-G7 n-F3 n-DB7 n-G7M3 n-DPM4 q-G7M3 HX EE'.split()
+def data(t):
+ R=[{r['id']:r for r in read('results/pu_'+a+'_'+t+'.jsonl')} for a in A]
+ I=sorted(R[0])
+ assert all(sorted(d)==I and all(d[i]['seed']==R[0][i]['seed'] for i in I) for d in R)
+ return R,I
+def st(r):return 'C' if r['hit_cap'] else 'Y' if r['value'] else 'W'
+R,I=data('zebra')
+import re
+C=c.Counter();D=c.defaultdict(c.Counter);ex={}
+for r in read('results/rows_q-G7M3_zebra.jsonl','\"id\": \"s2fz'):
+ i=r['id'];u=R[5][i];t=r['text'].split('</think>')[-1].replace('\\n','');g=r['gold'];l=len(g['rows'])
+ if st(u)"'!='"'W' or '\"House 1\"' in t:continue
+ try:C[tuple(json.loads(t.replace('<|im_end|>','').strip(' "'`json'"')).keys())]+=1
+ except:C['invalid']+=1
+print(C)
+V=[]
+for task in ['zebra','math']:
+ R,I=data(task)
+ V.extend([[d[i]['value'] for d in R] for i in I])
+g,f,b,m,d,q,h,e=np.array(V).T
+for x in [m-g,b-m,h-q]:
+ print(x.mean()*100,np.percentile(x[np.random.default_rng(0).integers(0,len(x),(10000,len(x)))].mean(1)*100,[2.5,97.5]))
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reads/a1
+ succeeded in 939ms:
+Counter({('reasoning',): 102, 'invalid': 48})
+-7.255520504731862 [-10.56782334  -4.10094637]
+49.369085173501574 [45.42586751 53.47003155]
+50.1577287066246 [45.89905363 54.25867508]
+
+codex
+**Remove the 32 forced FP16 heads at 7 MB.** Keep 3-bit available, but the reservation explains more than the entire observed accuracy gap on both tasks. The main failure is getting stuck in reasoning until the token cap.
+
+### Attribution
+
+Paired accuracy counts on the same items and seeds, nearest rounding throughout.
+
+| Allocation | MATH /88 | Zebra /546 |
+|---|---:|---:|
+| G7, published rule | 29 | 132 |
+| F3, add 3-bit with heads fixed | 27 | 119 |
+| G7M3, add 3-bit and reselect heads | 22 | 93 |
+| DPM4, remove reservation without 3-bit | 45 | 364 |
+| DB7, remove reservation with 3-bit | 51 | 377 |
+
+The preregistered decomposition gives these percentage-point differences with paired bootstrap 95% intervals.
+
+| Contrast | MATH | Zebra |
+|---|---:|---:|
+| WIDTH | −2.3 [−10.2, 6.8] | −2.4 [−5.7, 0.9] |
+| RESERVE | +27.3 [18.2, 37.5] | +47.3 [43.0, 51.5] |
+| RESERVE − WIDTH | +29.5 [13.6, 45.5] | +49.6 [43.2, 56.0] |
+
+F3→DB7 converts 25 MATH and 254 Zebra caps into correct answers, with respectively one and zero reverse transitions. Of those rescued caps, 25 and 244 never reached `</think>`. On `s2m304531`, F3 computes 72 correctly but keeps reconsidering; DB7 boxes 72.
+
+The menu interacts with allocation. Adding 3-bit helps without the reservation by 6 MATH and 13 Zebra answers, while G7M3 loses 7 and 39 against G7. This establishes reservation dominance at this budget, without independently reproducing E-0177’s larger population or establishing a superior cost model.
+
+### Why quad finishes wrong
+
+**228/546 = 41.8% of Zebra**, or 36.0% of all 634 items. Of 228 failures, 223 lack a scorer-recognized solution.
+
+Exploratory text inspection found 150 without a quoted `House 1` field, including 102 valid reasoning-only JSON objects. `s2fz187000` correctly assigns both cars in prose but omits the grid. Another 65 contain an independently decodable, exactly correct `solution` object inside malformed output, including `s2fz187001` with a missing comma.
+
+Quad converts 172 nearest caps and 53 nearest successes into finished errors. Even crediting every finished error gives 386/546, below matched HX1017+quad’s 469/546. Exact state reaches 513/546. Formatting alone cannot close that gap.
+
+```text
+answer: Removing the reservation gains 24/88 MATH and 258/546 Zebra over F3, exceeding the total DB7−G7 gains of 22 and 245.
+from: E-0189/results/pu_{n-G7,n-F3,n-DB7,n-G7M3,n-DPM4,q-G7M3,HX,EE}_{math,zebra}.jsonl on the cluster asset mount, paired by ID and seed. Texts in rows_*.jsonl. DOMF = DB7−2F3+G7.
+rival: Menu interaction remains real. Quad's omitted grids may conceal reasoning errors as well as serialization failures.
+next: Retain reservation-free DP. Blind-grade the 150 grid-absent saved answers against gold from prose. High recovery supports constrained answer formatting; low recovery favors addressing reasoning degradation. Neither outcome overturns HX's allocation advantage.
+```
+tokens used
+21,130
+**Remove the 32 forced FP16 heads at 7 MB.** Keep 3-bit available, but the reservation explains more than the entire observed accuracy gap on both tasks. The main failure is getting stuck in reasoning until the token cap.
+
+### Attribution
+
+Paired accuracy counts on the same items and seeds, nearest rounding throughout.
+
+| Allocation | MATH /88 | Zebra /546 |
+|---|---:|---:|
+| G7, published rule | 29 | 132 |
+| F3, add 3-bit with heads fixed | 27 | 119 |
+| G7M3, add 3-bit and reselect heads | 22 | 93 |
+| DPM4, remove reservation without 3-bit | 45 | 364 |
+| DB7, remove reservation with 3-bit | 51 | 377 |
+
+The preregistered decomposition gives these percentage-point differences with paired bootstrap 95% intervals.
+
+| Contrast | MATH | Zebra |
+|---|---:|---:|
+| WIDTH | −2.3 [−10.2, 6.8] | −2.4 [−5.7, 0.9] |
+| RESERVE | +27.3 [18.2, 37.5] | +47.3 [43.0, 51.5] |
+| RESERVE − WIDTH | +29.5 [13.6, 45.5] | +49.6 [43.2, 56.0] |
+
+F3→DB7 converts 25 MATH and 254 Zebra caps into correct answers, with respectively one and zero reverse transitions. Of those rescued caps, 25 and 244 never reached `</think>`. On `s2m304531`, F3 computes 72 correctly but keeps reconsidering; DB7 boxes 72.
+
+The menu interacts with allocation. Adding 3-bit helps without the reservation by 6 MATH and 13 Zebra answers, while G7M3 loses 7 and 39 against G7. This establishes reservation dominance at this budget, without independently reproducing E-0177’s larger population or establishing a superior cost model.
+
+### Why quad finishes wrong
+
+**228/546 = 41.8% of Zebra**, or 36.0% of all 634 items. Of 228 failures, 223 lack a scorer-recognized solution.
+
+Exploratory text inspection found 150 without a quoted `House 1` field, including 102 valid reasoning-only JSON objects. `s2fz187000` correctly assigns both cars in prose but omits the grid. Another 65 contain an independently decodable, exactly correct `solution` object inside malformed output, including `s2fz187001` with a missing comma.
+
+Quad converts 172 nearest caps and 53 nearest successes into finished errors. Even crediting every finished error gives 386/546, below matched HX1017+quad’s 469/546. Exact state reaches 513/546. Formatting alone cannot close that gap.
+
+```text
+answer: Removing the reservation gains 24/88 MATH and 258/546 Zebra over F3, exceeding the total DB7−G7 gains of 22 and 245.
+from: E-0189/results/pu_{n-G7,n-F3,n-DB7,n-G7M3,n-DPM4,q-G7M3,HX,EE}_{math,zebra}.jsonl on the cluster asset mount, paired by ID and seed. Texts in rows_*.jsonl. DOMF = DB7−2F3+G7.
+rival: Menu interaction remains real. Quad's omitted grids may conceal reasoning errors as well as serialization failures.
+next: Retain reservation-free DP. Blind-grade the 150 grid-absent saved answers against gold from prose. High recovery supports constrained answer formatting; low recovery favors addressing reasoning degradation. Neither outcome overturns HX's allocation advantage.
+```

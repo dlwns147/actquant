@@ -105,3 +105,9 @@ Forecast: pooled accuracy on the 634 items falls as L rises. Test after both are
 Limits: texts are Zebra; MATH reported apart; 6 arms; older results for G7-like and quad arms on other items (E-0177) are known to me, so the order G7 < quad is not a blind call.
 AMENDED after partner p4 (before any forecast value or E-0189 accuracy was read): the reference is each plan's own exact continuation after its own prefill. Late KL is a diagnostic only (CHARTER 58); HOLDS would not make it
 an allocation score, and is stated only after the decisive pair is checked against one shared reference.
+## Stage 3: does RSR make a benchmark-free width plan sufficient? (agreed with Codex, process/consults/1223-0200; frozen 2026-12-23 before any output)
+HX1017's widths carry accuracy-informed layer structure, so D1 still lacks a benchmark-free state plan. 2 x 2 on the 634 items: plan {HX1017, DB7 = byte-aware DP on Eq. 8, menu 2/3/4/6/8} x {quad, quad + RSR}; HX cells exist.
+New arms DBQ (DB7 + quad) and DBR (DB7 + quad + RSR; table, r 8, lam 32 unchanged). Same items, seeds, chunks, cap, L40S; each job runs both arms on the same chunks. About 5.5 GPU-h.
+Primary: HXR - DBR accuracy, paired. CI hi < 3 and no task with CI lo > 3: DB7 + RSR becomes the state plan and work moves to the joint plan. CI lo > 3: the plan still matters; build a width cost under RSR. Else UNRESOLVED:
+one attempt at that cost, then the stronger benchmark-free plan goes on. Interaction = (HXR - DBR) - (HXQ - DBQ): negative = RSR shrinks the plan gap. Also DBR - DBQ: does RSR carry over to widths it was not tested on.
+Known before: E-0169 HX over DB7 by 14.1 MATH, 9.8 Zebra (other items); DB7 nearest 67.5 here.

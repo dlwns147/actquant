@@ -46,6 +46,7 @@
 
 ## 2. Mode
 solve
+- Search for problems: asked the user 2026-12-23 (inside the goal / adjacent areas / anywhere); NO ANSWER YET, so inside the goal. Replace this line with their words.
 
 ## 3. Scope / Non-goals
 **In scope**
