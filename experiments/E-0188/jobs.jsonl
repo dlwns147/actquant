@@ -103,3 +103,16 @@
 {"run_id": "E-0188-r14", "exp": "E-0188", "event": "launch", "launched": "2026-12-22T16:56:09", "host": "gsai-login-2", "gpus": 2, "hours": 1.5, "on": ["gs14:2", "gs14:5"], "log": "experiments/E-0188/runs/r14/log.txt", "cmd": "bash experiments/E-0188/code/gs14w188s2.sh T 2 5; bash experiments/E-0188/code/gs14w188s2.sh S 2 5", "code_rev": "191f88ea4119d48f", "git": "67c268b24", "status": "running", "note": "step-2 A main: strata T then S, HX/DPF/DPR(+SC8c) equal-byte, prereg_s2", "eta": "2026-12-22T18:26"}
 {"run_id": "E-0188-r14", "event": "started", "pid": 561737}
 {"run_id": "E-0188-gs14-s2HX_T", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-22T16:56:09+09:00"}
+{"run_id": "E-0188-gs14-s2HX_T", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 313, "at": "2026-12-22T17:01:22+09:00"}
+{"run_id": "E-0188-gs14-s2DPF_T", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-22T17:01:22+09:00"}
+{"run_id": "E-0188-gs14-s2DPR_T", "event": "started", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "at": "2026-12-22T17:01:22+09:00"}
+{"run_id": "E-0188-gs14-s2DPF_T", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 238, "at": "2026-12-22T17:05:20+09:00"}
+{"run_id": "E-0188-gs14-s2DPR_T", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 338, "at": "2026-12-22T17:07:00+09:00"}
+{"run_id": "E-0188-gs14-s2HX_S", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-22T17:07:00+09:00"}
+{"run_id": "E-0188-gs14-s2HX_S", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 320, "at": "2026-12-22T17:12:20+09:00"}
+{"run_id": "E-0188-gs14-s2DPF_S", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-22T17:12:20+09:00"}
+{"run_id": "E-0188-gs14-s2DPR_S", "event": "started", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "at": "2026-12-22T17:12:20+09:00"}
+{"run_id": "E-0188-gs14-s2DPF_S", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 238, "at": "2026-12-22T17:16:18+09:00"}
+{"run_id": "E-0188-gs14-s2DPR_S", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 339, "at": "2026-12-22T17:17:59+09:00"}
+{"run_id": "E-0188-r14", "event": "where", "where": "local"}
+{"run_id": "E-0188-r14", "exp": "E-0188", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797927479, "from": "log", "start": 1797926169, "gpu_h": 0.7278}
