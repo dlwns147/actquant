@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/sjobcmd187.sh s5_smoke 'python code/mkplan187s5.py > logs/mkplan187s5.log 2>&1 && bash code/run187s5.sh A8_smoke P2_smoke PW_smoke'

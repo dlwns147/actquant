@@ -12,25 +12,27 @@
 ## Arms (free generation to 16,384, HX kernel, quad, PW queue, KIVI K3, L40S; existing EE / HX rows are the references). Diagnostic: NOT equal memory.
 - P2: 2-bit heads raised to 8 bit, others as HX1017. PW: every wider head raised to 8 bit, 2-bit heads as is. A8: all heads 8 bit (check that 8 bit ~ exact).
   Only plan files change; no new kernel code.
-- L4: HX1017, quantisation stopped at generated token 4,096 (existing driver action stopq by schedule; the state keeps the error it has). Rows run only
+- (DEFERRED) L4: HX1017, quantisation stopped at generated token 4,096 (existing driver action stopq by schedule; the state keeps the error it has). Rows run only
   for items whose HX text is longer than 4,096; the other items keep their HX outcome, which is identical by construction (checked: the first 4,096
   tokens of L4 must equal the HX row; if under 90 % of rows match, L4 is compared as an unpaired-prefix arm and said so).
-## Outcomes (paired item bootstrap, 10,000, rng 0; pooled and per task)
-Primary: truncated length min(n, 16,384); shown with cap rate and accuracy. Recovery R(X) = (len_HX - len_X) / (len_HX - len_EE), CI by the same bootstrap.
-Gate: R(A8) CI lo > 0.5, else 8 bit is not a stand-in for exact and P2 / PW are read only as "8-bit" arms.
-- 2BIT: R(P2) - R(PW) CI > 0.  WIDE: CI < 0.  BOTH_NEEDED: CI contains 0 and R(P2) + R(PW) < 0.7.  EITHER: CI contains 0 and the sum >= 0.7.
-- EARLY: R(L4) CI hi < 0.5 of what remained possible (computed only over items longer than 4,096 in HX).  LATE: CI lo > 0.5.  else UNRESOLVED.
-Three primary contrasts (group, timing, gate): each reported, no correction, stated.
+## Outcomes (FROZEN after review v5, before any output; paired item bootstrap 10,000, rng 0; pooled, and per task as description)
+L = mean of min(n, 16,384) in tokens. Benefits: G2 = L_HX - L_P2, GW = L_HX - L_PW, GA = L_HX - L_A8. Interaction I = GA - G2 - GW.
+(I < 0: overlapping benefits; I > 0: complementary.) Conditional effects: 2-bit given wide fixed = GA - GW; wide given 2-bit fixed = GA - G2.
+- A8 first. STRONG if GA CI lo > 0.5 x (L_HX - L_EE) = 677 tokens; this is substantial recovery, not equality with exact. Otherwise WEAK: P2 / PW are
+  read as limited to the 8-bit codec.
+- Group: G2 - GW CI > 0 -> 2-bit heads carry more; < 0 -> wider heads carry more; else group unresolved.
+- Interaction: CI of I excludes 0 -> non-additive (sign reported); CI inside +-339 tokens (a quarter of the HX - EE gap) -> additive within that margin;
+  else additivity unresolved.
+- Every contrast is shown with accuracy, cap and finished-wrong. A length gain without an accuracy gain is not a success.
+L4 is deferred: stopq keeps the past error, so a failure to recover would not separate a corrupted state from a diverted text.
 ## What each result changes
-- 2BIT: the budget question becomes how to cut 2-bit error at equal bytes (Q9 does not); a cost must be fitted to length, not KL.
-- WIDE: Q9's remaining wide-head error or its commit pattern matters; look at Q9 by width.
-- BOTH_NEEDED: no head-group price; per-head additivity is in doubt and allocation by summed prices loses its basis.
-- EARLY: protect the state at the start of generation. LATE: adaptive precision late in a long generation is possible.
+- One group dominates: the next equal-byte test spends bytes on that group. Additive: summed per-head costs fitted to length are worth testing.
+- Non-additive: prices must be conditional on the other group; summed prices lose their basis.
 ## Limits
 Raising 421 heads to 8 bit adds more bytes than raising 347 mixed ones: a group effect is not a per-byte effect. HX plan only. Same 634 items were
 used to form the hypotheses about length, so a positive result needs fresh items before it is a claim.
 ## Cost
-~1.8 GPU-h per full arm (EE measured ~1.7), L4 ~1.3: ~6.7 GPU-h. Used 27.7 of 34 -> raise to 40. Smoke: 2 rows, 64 tokens per plan.
+~1.8 GPU-h per arm, ~5.4 GPU-h. Used 27.7 of 34 -> raise to 36 (margin for smoke and scoring). Smoke: 2 rows, 64 tokens per plan.
 ## From the inputs
 Codex read a2 asked for timing before a head group; its test on Q9 prefixes at 4k and 8k is run here on HX at 4k (the incumbent; Q9 needs new driver
 code). Group and timing run together because they answer different questions and share all references.

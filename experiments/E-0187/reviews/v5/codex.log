@@ -60,3 +60,359 @@ blocker: <why the step cannot answer its question or breaks a constraint, with t
     1    28 ideas.txt
   108 12485 total
 
+exec
+/bin/bash -lc 'cat step.md ideas.txt; cd ../../../..; wc -lc CHARTER.md process/goal_sources.md experiments/E-0187/{log.md,results.jsonl}' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v5
+ succeeded in 0ms:
+# E-0187 step 5: which state error lengthens the reasoning (plan for review, 2026-12-22)
+## Known (634 fresh items, same prompts, seeds, cap)
+- acc / cap %: exact 92.4 / 7.4, HX1017+quad 83.8 / 14.5, Q9 82.0 / 17.8. On the 501 items all three close, accuracy is 98.6-99.8 % and mean length
+  4,476 / 5,590 / 5,755 tokens. The loss is mostly longer reasoning that meets the cap.
+- Q9 cuts forced-window KL 2.1x (S) to 2.4x (T) against HX and does not shorten reasoning. Its read error vs HX by width (T): 2 bit 0.94, 3 bit 0.66,
+  4 bit 0.46, 6 bit 0.25, 8 bit 0.13. So the error both arms share sits mostly in the 421 two-bit heads (of 768).
+## Hypotheses
+- H-2BIT: error of the 2-bit heads lengthens reasoning. It explains why Q9 changes KL but not length.
+- H-WIDE (rival): error of the wider heads does it. Step 4 points here for closing: exact wide heads raised p(</think>), exact 2-bit heads lowered it.
+- H-ANY (rival): any error above a small level does it, from either group.
+- H-EARLY vs H-LATE (Codex read a2): the damage is done by the first ~4k tokens and is not undone by an exact state later, or it needs the error to continue.
+## Arms (free generation to 16,384, HX kernel, quad, PW queue, KIVI K3, L40S; existing EE / HX rows are the references). Diagnostic: NOT equal memory.
+- P2: 2-bit heads raised to 8 bit, others as HX1017. PW: every wider head raised to 8 bit, 2-bit heads as is. A8: all heads 8 bit (check that 8 bit ~ exact).
+  Only plan files change; no new kernel code.
+- L4: HX1017, quantisation stopped at generated token 4,096 (existing driver action stopq by schedule; the state keeps the error it has). Rows run only
+  for items whose HX text is longer than 4,096; the other items keep their HX outcome, which is identical by construction (checked: the first 4,096
+  tokens of L4 must equal the HX row; if under 90 % of rows match, L4 is compared as an unpaired-prefix arm and said so).
+## Outcomes (paired item bootstrap, 10,000, rng 0; pooled and per task)
+Primary: truncated length min(n, 16,384); shown with cap rate and accuracy. Recovery R(X) = (len_HX - len_X) / (len_HX - len_EE), CI by the same bootstrap.
+Gate: R(A8) CI lo > 0.5, else 8 bit is not a stand-in for exact and P2 / PW are read only as "8-bit" arms.
+- 2BIT: R(P2) - R(PW) CI > 0.  WIDE: CI < 0.  BOTH_NEEDED: CI contains 0 and R(P2) + R(PW) < 0.7.  EITHER: CI contains 0 and the sum >= 0.7.
+- EARLY: R(L4) CI hi < 0.5 of what remained possible (computed only over items longer than 4,096 in HX).  LATE: CI lo > 0.5.  else UNRESOLVED.
+Three primary contrasts (group, timing, gate): each reported, no correction, stated.
+## What each result changes
+- 2BIT: the budget question becomes how to cut 2-bit error at equal bytes (Q9 does not); a cost must be fitted to length, not KL.
+- WIDE: Q9's remaining wide-head error or its commit pattern matters; look at Q9 by width.
+- BOTH_NEEDED: no head-group price; per-head additivity is in doubt and allocation by summed prices loses its basis.
+- EARLY: protect the state at the start of generation. LATE: adaptive precision late in a long generation is possible.
+## Limits
+Raising 421 heads to 8 bit adds more bytes than raising 347 mixed ones: a group effect is not a per-byte effect. HX plan only. Same 634 items were
+used to form the hypotheses about length, so a positive result needs fresh items before it is a claim.
+## Cost
+~1.8 GPU-h per full arm (EE measured ~1.7), L4 ~1.3: ~6.7 GPU-h. Used 27.7 of 34 -> raise to 40. Smoke: 2 rows, 64 tokens per plan.
+## From the inputs
+Codex read a2 asked for timing before a head group; its test on Q9 prefixes at 4k and 8k is run here on HX at 4k (the incumbent; Q9 needs new driver
+code). Group and timing run together because they answer different questions and share all references.
+
+
+## Ideas round i2 (blind authors' answers)
+
+### decision
+## 1. Evidence
+
+Huang, Huang and Yin allocate GDN head widths using gradient-weighted quantization residuals. Their PW-S8 queue preserves recent writes but re-encodes the old state every step. On Qwen3.5-4B, GGA@4 scores 50.92% across seven tasks, GGA@4+PW-S8 scores 69.83%, and GGA@6 scores 71.83%. These comparisons establish the importance of allocation and write maintenance without identifying which errors prevent correct termination. [GGA, §§4.2–4.3, Table 2 and Algorithm 1](https://arxiv.org/pdf/2610.39931).
+
+Haller, Laitenberger and Akbik already defer recurrent-state rounding. On Qwen3.5-4B, their eight-token PACE-4/8 with an INT8 buffer scores 80.8% at 6.44 resident bits/value, versus 79.1% with the mixed buffer at 6.82 bits/value. The ordering reverses on their three larger backbones. Periodic encoding therefore has published precedent, and buffer precision alone does not explain task performance. [PACE, Table 1 and §7.3](https://arxiv.org/pdf/2610.29545).
+
+Our Q9 and HX1017+quad occupy 6,997,760 state bytes each. Q9 reduces forced-window KL from 0.0213 to 0.0089 on T and 0.0189 to 0.0100 on S. Its measured error ratio relative to HX ranges from 0.94 at two bits to 0.13 at eight bits on T. The replay model incorrectly predicts 1.81 at two bits, blocking allocation analysis (`question.md:15–16,30`).
+
+On 634 fresh generations, Q9 nevertheless scores 82.02% versus HX’s 83.75%. Q9 incurs 21 additional caps and ten fewer finished errors (`results/stage2_fresh.json:3–32`). All 33 HX-only correct outcomes are Q9 caps (`question.md:38`).
+
+The intervention evidence is particularly informative. On HX closing prefixes, making Q9’s two-bit heads exact **reduces** closing log-probability by 0.469, whereas making its wider heads exact **increases** it by 0.390. On Q9’s own unclosed texts, integrated closing log-hazard relative to exact is +0.097 for Q9 and +0.953 for HX. Neither comparison establishes a free-generation causal effect (`question.md:43,45`).
+
+## 2. Gap
+
+**Does recurrent-state precision change correct termination primarily through the probability of emitting `</think>` on an otherwise unchanged reasoning path, or through the reasoning path that reaches that decision?**
+
+This determines whether a per-head width model can legitimately price signed changes in closing probability. The opposing interventions establish that reducing state error can move closing probability in either direction. The existing measurements cannot tell whether those movements occur at opportunities where answering would succeed. The published comparisons above report downstream performance without isolating that distinction.
+
+The observed oracle ceiling for repairing Q9’s HX-only losses while preserving every Q9 success is 33/634 = **5.21 accuracy points**, comprising 9.09 points on MATH and 4.58 on Zebra. Recovering twelve outcomes would reverse the pooled point estimate. The paired accuracy interval is −4.10 to +0.63 points, approximately ±2.37 points around the estimate (`question.md:38`; `results/stage2_fresh.json:3–32`). The achievable gain from changing widths is **unknown**.
+
+## 3. Hypothesis and decisive measurement
+
+**Hypothesis.** HX’s additional closing probability directly rescues otherwise unfinished reasoning often enough to explain its accuracy advantage, although some additional closures produce incorrect answers. The signed effect of state error on closing therefore matters independently of its magnitude. This predicts both fewer caps and more finished errors, as observed above.
+
+**Strongest rival.** HX changes ordinary reasoning-token choices, thereby reaching more answerable prefixes. Its elevated closing probability on forced text is incidental or prematurely ends unsuccessful reasoning. A single equal-byte width exchange already produces divergent sampled paths on every tested long trace (`tried.md:40`). Exact state also stopped more frequently than HX in E-0185 despite the forced-text hazard ordering (`question.md:45`).
+
+**Cheapest discriminating intervention.** On independent calibration items, couple Q9 with a diagnostic sampler that substitutes only HX’s post-temperature, post-top-k/top-p closing probability. Run both state representations on the same generated prefix. Let \(q_t,h_t\) be their respective normalized probabilities of `</think>`. Draw one common uniform variate for closing and another for a token from Q9’s conditional nonclosing distribution. The control closes when \(U_t<q_t\), the intervention when \(U_t<h_t\). After closing, generate the answer with Q9 unchanged. Preserve EOS, the original cap and the task scorer. Branch computation only when the closing decisions disagree.
+
+First perform a cheaper feasibility check on saved unclosed Q9 paths, labelled diagnosis only. Conditional on the observed Q9 nonclosures, the probability of at least one earlier intervention close is
+
+\[
+R_i=1-\prod_t\left(1-\frac{(h_t-q_t)_+}{1-q_t}\right).
+\]
+
+This follows because the shared uniform conditional on Q9 continuing is uniform on \([q_t,1]\). Use actual sampler probabilities throughout. Summing \(R_i\) over the 33 HX-only successes bounds expected rescues on those cases even if every induced answer is correct. If the sum is at most eleven, that route alone cannot reverse the observed deficit. Saved probability availability and replay cost are unknown (`question.md:43–45`).
+
+For the prospective test, score complete paired generations, including newly wrong answers. Report accuracy, caps and finished errors separately by task. Include an identical Q9-to-Q9 substitution control and the reciprocal HX-with-Q9-closing intervention. Smoke-test one item, measure throughput, then size within 64 GPU-hours on the same approved GPU type (`CHARTER.md:115–122,135–136`; `user_words.md:147`).
+
+Retire the direct-closing explanation as sufficient if its paired upper confidence bound excludes recovery of the matched HX advantage. A cap reduction accompanied by equally many additional wrong answers also defeats its use as a width objective.
+
+## 4. Decision
+
+Stop at the intervention. No recorded individual equal-byte head exchange yet demonstrates that increasing closing probability improves correct completion. The aggregate exact-head interventions cannot establish such an ordering. Proposing a width allocator now would repeat the unsupported transfer in `tried.md:25,27` and the expensive per-head rollout approach in `tried.md:41`. The measurement above decides whether deriving a signed closing cost is warranted before committing to that search.
+experiments/E-0187/ideas/i2
+   187  19709 CHARTER.md
+   151  43222 process/goal_sources.md
+   154  60135 experiments/E-0187/log.md
+    44  14261 experiments/E-0187/results.jsonl
+   536 137327 total
+
+exec
+/bin/bash -lc "cd ../../../..; grep -nE '"'^#|64 GPU|equal bytes|goal sentence'"' CHARTER.md; grep -nEi '64 GPU|reasoning|goal sentence' process/goal_sources.md |cut -c1-320 |tail -7; cd experiments/E-0187; grep -nEi 'stopq|4096|4,096|501|goal sentence' log.md |cut -c1-480; grep -nE 'fresh|hazard' results.jsonl |cut -c1-330; grep -n 'stopq' code/*.py |head -20" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v5
+ succeeded in 0ms:
+1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+6:## 1. Goal
+7:### 1.1 Main goal
+29:**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budget, stated as measured peak MB. Measure per part: KV - none validated yet (no matched KV-score test; E-0128 p33 step 4); state - gradient (Eq. 8) costs beat chunked JSD costs in accuracy at equal bytes while chunked JSD ranks the plans the other way (p27, p29), cause open (p33, p34, 2x2 score x corpus). Conversion to one objective: open - raw costs differ in scale (KV summed over T vs state per snapshot; p28 collapse); any conversion is checked by accuracy at equal measured memory. Interactions: the split acts mainly through state bytes (cliff ~7 MB); KV layout at fixed state is neutral (p22). Designs choose KV and state jointly and attribute one part with the other matched (prereg `Contrast:`).
+31:### 1.2 Areas
+36:### 1.3 How work is chosen
+40:### 1.4 Rules the user set for the research
+47:## 2. Mode
+50:## 3. Scope / Non-goals
+74:## 2a. Directions the user added
+77:## 2b. Weak for this project
+86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+100:## 4. Baseline (S0 calibration target)
+115:## 5. Resources & Constraints
+138:## 6. What I already know (tacit knowledge)
+158:## 7. Success criteria for this charter
+167:## 8. Direction-level kill criteria
+170:## 9. Human checkpoints
+175:  - any experiment above 64 GPU-h;
+179:## Changes
+51:  - acted on (PI): correct; MATH / GPQA / MBPP are short input + long output. The primary evaluation regime is long input (16-128K, D-007) + long output; short-input reasoning is secondary.
+53:  - acted on: Q-019. One question (which W + KV allocation is most accurate on long reasoning at equal peak memory), one benchmark set chosen first (E-0087), then one baseline table, then one method contest. Scope: raises long reasoning; long-context and state-mechanism work waits.
+59:  - acted on: E-0091 p3 (CPU lengths, results/probes/p3_tasks.md) -> proposal 12-10 11:30: long input = LongProc html_to_tsv 2k (116 items >= 16K, gold ~1.6K), LongBench v2 16-64K subset with thinking, LooGLE summarization (345 >= 16K, ~250 out); long output (rule-scored, spread) = LongProc path_traversal 2k (~1.4K)
+151:- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+17:- 2026-12-21 23:41 Implementation (code/hook187.py, br187.py, mkspecs187.py, mkplan187.py, run187.sh, gs14w187.sh; E-0185 br185/br184q/br184b/hook185/codeq gdn126s SNAPSHOTTED byte-identical, md5 b3c6fc06 3f3fb68c efe72388 8087ff4b d1437937, gs14 == cluster). D arm = simulation of the replay buffer on the real kernel: non-commit writes restore the row's codes/aux after the kernel and its encode count TT after the step (checkpoint keeps its quad phase; the kernel keeps deco
+65:- 2026-12-22 04:18 debug agent (r10 parity FAIL, CPU only): cause = the gate design, not a kernel/schedule bug (pending GPU confirmation by diag187). par187 compares two rows that each run their own forward pass (code/par187.py:112-147: E row engine, K row hook, untied), so after the first discrete flip (bf16 read rounding, KIVI K3 code, 2-bit dithered state code) the two rows' GDN INPUTS differ and the state error is trajectory divergence; the r2/r4 G2 tolerance (1.5e-3 /
+144:- 2026-12-22 19:27 result r40: Exact-state arm smoke: rc 0, 2 rows x 64 tokens, stopq on all 24 GDN layers applied. Full arm (634 items, 3 chained L40S jobs) launched.
+152:- 2026-12-22 20:16 result r44: Exact-state arm verdict (step4_exact.md, 634 fresh items, frozen rule): Q9_ADDS_CAPS. Pooled acc EE 92.4 / HX 83.8 / Q9 82.0; caps 7.4 / 14.5 / 17.8 %; finished-wrong 0.2 / 1.7 / 0.2 %. Q9-EE cap +10.4 [8.0,12.9], acc -10.4 [-12.9,-8.0]; HX-EE cap +7.1 [4.9,9.3], acc -8.7 [-11.2,-6.3]; Q9-HX cap +3.3 [1.1,5.5]. MATH acc 83.0/70.5/64.8, Zebra 94.0/85.9/84.8. Of the 37 Q9-only caps the exact state solves 35. Descriptive: on the 501 items all t
+12:{"t": "2026-12-22 04:40", "run": "r11", "result": "r11 parity diagnostic rc 0: root cause of r10 gate failure confirmed = gate design (two independently run rows drift after the first rounding flip), not the Q9 kernel: P (engine copy) bitwise equal; R (one-step, matched inputs) passes frozen numbers for Q9 and HX (Q9 max 1.2e
+23:{"t": "2026-12-22 05:18", "run": "r15", "result": "stage-2 fresh job s2f_04 HX done rc 0 (Slurm RTXPro6000); no reading before all 634 pairs land (frozen scorer)"}
+25:{"t": "2026-12-22 05:27", "run": "r16", "result": "stage-2 fresh job s2f_04 Q9 done rc 0 (Slurm RTXPro6000); no reading before all 634 pairs land"}
+32:{"t": "2026-12-22 16:55", "run": "r32", "result": "Stage 2 primary (634 fresh pairs, Q9 vs HX1017+quad, equal 6,997,760 B): INCONCLUSIVE by prereg, leaning loss. Pooled -1.7 pp [-4.1, +0.6]; MATH (n=88) -5.7 [-13.6, +1.1]; Zebra (n=546) -1.1 [-3.5, +1.3]; no task guard fail. Decomposition (post hoc, not prereg): EVERY Q9 loss
+39:{"t": "2026-12-22 19:21", "run": "r38", "result": "Step-4 tier b scored (all 5 jobs; tier a numbers unchanged). Own text (31 items where Q9 capped without closing, forced on Q9's text): integrated closing log-hazard Q9-EX +0.097 [-0.236,+0.410] (not different from exact), HX-EX +0.953 [+0.616,+1.284] (HX closes ~2.6x more rea
+44:{"t": "2026-12-22 20:16", "run": "r44", "result": "Exact-state arm verdict (step4_exact.md, 634 fresh items, frozen rule): Q9_ADDS_CAPS. Pooled acc EE 92.4 / HX 83.8 / Q9 82.0; caps 7.4 / 14.5 / 17.8 %; finished-wrong 0.2 / 1.7 / 0.2 %. Q9-EE cap +10.4 [8.0,12.9], acc -10.4 [-12.9,-8.0]; HX-EE cap +7.1 [4.9,9.3], acc -8.7 [-1
+code/br184b.py:2:(f32_from / eff_from / q_from / stopq / reencode); without "@" all layers (= br184). Initial row mode is set on every layer.
+code/br184b.py:14:  stopq         target f32 slab := its own effective DB7 state, queue zeroed, mode 0 (stop quantising from t_b, keep past error)
+code/br184b.py:103:            elif k == 'stopq':
+code/br184q.py:7: prefill-time phase, not the row's TT -> not used (rescue arms only: stopq / stopq@layers).
+code/br184q.py:30:# (3) stopq / eff_from / f32_from read the stored state in torch (br184b.eff_state -> engine98y._dec_torch), which decodes width-2 codes as plain
+code/br185.py:1:"""E-0185 branch driver = E-0184 br184q (HX1017 + quad, fixed dither decode in stopq / eff_from) + br184b's driver loop, extended with
+code/br187.py:1:"""E-0187 driver = E-0185 br185 (br184q composition: HX1017 + quad, fixed dither decode in stopq / eff_from; forced / free rows; actions incl.
+code/br187.py:2:stopq@layers; KL(p_ref || p_row) per step with klref) with hook187 rows ('arm187': dict(kind D|Q|R, p, t0, nw, force, ex=<EX rid>, ref)).
+code/br187s4.py:2:modes, stopq via br184b actions) with hook187s4.Hook4 rows, forced along a stage-2 text from the first decode write to its end.
+code/hook187.py:19:  (driver action stopq@all at t_b: f32 := deployed effective state, queue zeroed). After each kernel write:
+code/hook187.py:110:                # review v2 (1): the queue bytes become the pending buffer, so the boundary state (stopq: deployed O + 8 PW terms) must itself be a
+code/hook187s4.py:4:  the row is in mode 0 (ls126 f32 slab, exact GDN step) from decode write t0 (driver action stopq@all at t_b = t0 = 1: f32 = the stored prompt-end
+code/hook187s4.py:75:            assert int(d['mode'][r]) == 0, ('E-0187 s4: QB row must be in mode 0 (stopq at t_b)', r, j)
+code/mkspecs187.py:5:  HX-plan jobs (plan HX1017):  EX (stopq@all at t_b = exact state from the deployed state at t_b), R0 (deployed, stats), Z1 (D p=1 force:
+code/mkspecs187.py:7:                               Q9 (stopq@all at t_b, boundary state encoded once (review v2), + Q p=9: queue re-purposed, 6,997,856 B), Q1 (same init, p=1)
+code/mkspecs187.py:41:SQ = [f'stopq@{ALL}']
+code/mkspecs187ex.py:2:actions = the E-0185 dev-verdict EE action (stopq on all GDN layers); only the 88 fresh MATH of s2_00/01 and all s2f rows. + exsmoke (2 rows, 64 tokens)."""
+code/mkspecs187r.py:2:Every history gets two rows, as stage 1: EX (stopq@all at t_b: exact state from the deployed boundary) and R0 (deployed HX1017+quad, hook187
+code/mkspecs187r.py:37:    ex = dict(base, rid=f'{g}_EX', actions=[f'stopq@{ALL}'], klref=None, meta=dict(meta, arm='EX'))
+code/mkspecs187s4.py:16:  EX    stopq@all at decode write 1: exact fp32 GDN recurrence from the stored prompt-end state (the same prompt-end encode every arm has)
+grep: write error: Broken pipe
+
+exec
+/bin/bash -lc "cd ../../../..; grep -nE '"'^8|D1 |''^The goal|''^We '"' CHARTER.md |head -4; grep 'G-80 ·' process/goal_sources.md |cut -c1-550; cd experiments/E-0187; grep -nE 'sched|t_b|force' code/br187.py |head -23; grep -nE 'L40S|RTXPro' log.md|tail -5|cut -c1-260; ls results |grep -E 'fresh|exact'; grep -niE '4096|4k|stopq' ../E-0185/results.jsonl|tail -3|cut -c1-500" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v5
+ succeeded in 0ms:
+10:- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+14:  (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
+26:- D3 (D-087): a packed engine that measures the runtime memory of every D1 arm at serving throughput — acceptance: codec oracle pass and
+29:**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budget, stated as measured peak MB. Measure per part: KV - none validated yet (no matched KV-score test; E-0128 p33 step 4); state - gradient (Eq. 8) costs beat chunked JSD costs in accuracy at equal bytes while chunked JSD ranks the plans the other way (p27, p29), cause open (p33, p34, 2x2 score x corpus). Conversion to one objective: open - raw costs differ in scale (KV summed over T vs state per snapshot; p28 collapse); any conversion is checked by accuracy at equal measured memory. Interactions: the split acts mainly through state bytes (cliff ~7 MB); KV layout at fixed state is neutral (p22). Designs choose KV and state jointly and attribute one part with the other matched (prereg `Contrast:`).
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+1:"""E-0187 driver = E-0185 br185 (br184q composition: HX1017 + quad, fixed dither decode in stopq / eff_from; forced / free rows; actions incl.
+2:stopq@layers; KL(p_ref || p_row) per step with klref) with hook187 rows ('arm187': dict(kind D|Q|R, p, t0, nw, force, ex=<EX rid>, ref)).
+8:from br185 import B, apply185, forced_at
+18:    p.add_argument('--stat-from', type=int, default=16, help='stats are stored from t_b - this')
+47:            if x['hist'] and len(x['hist']) > 0 and (x['t_b'] > 0 or x['after'] == 'forced'): tk = int(x['hist'][0])
+52:            it['sched'] = sorted([(int(t), list(ac)) for t, ac in x.get('sched', [])] + ([(int(x['t_b']), list(x['actions']))] if x.get('actions') else []), key=lambda z: z[0])
+74:            if len(it['_gen']) >= it['cap'] or (it['next'] in it['stops'] and not forced_at(it, 0)): fin(r)
+80:                for i, (t, ac) in enumerate(it['sched']):
+102:                if forced_at(it, n): tk[r] = int(it['x']['hist'][n])
+108:                if 'lp_save' in it and x['t_b'] <= n: it['lp_save'].append(lsm[r].half().cpu())
+111:                if n >= x['t_b'] - a.stat_from: it['st'].append([round(v, 4) for v in S[r]])
+113:                if len(it['_gen']) >= it['cap'] or (tk[r] in it['stops'] and not forced_at(it, len(it['_gen']) - 1)): fin(r)
+122:            f.write(json.dumps(dict(rid=x['rid'], group=x['group'], t_b=x['t_b'], after=x['after'], kind=x['kind'], actions=x.get('actions', []), sched=x.get('sched', []),
+123:                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+124:                                    stopped=bool(g) and g[-1] in (IM, EOS) and not forced_at(it, len(g) - 1), arm_stats=hres['arms'].get(str(r)), klx=it.get('klx'), meta=x.get('meta', {}))) + '\n')
+125:            if it.get('lp_save'): torch.save(dict(n0=x['t_b'], lp=torch.stack(it['lp_save'])), a.out + f".lp_{x['rid']}.pt")
+114:- 2026-12-22 05:27 result r16: stage-2 fresh job s2f_04 Q9 done rc 0 (Slurm RTXPro6000); no reading before all 634 pairs land
+124:- 2026-12-22 17:16 run E-0187-r33 started (1 GPU x 0.4 h, code edf6ec5b36aa6587): step4 smoke (1 pair, 8 rows) on Slurm L40S; gs14 full
+126:- 2026-12-22 17:23 result r34: Step-4 probe (s4a_00, 114 rows, 300 steps, Slurm L40S): 0.81 s/step, peak 30.5 GiB, Tmax 17,408, queue tensors empty at decode start. Tier a = 38,461 steps / 3 jobs -> ~2.9 h each, ~8.7 GPU-h (fits remaining E-0187 budget). T
+127:- 2026-12-22 17:26 result r33: Step-4 smoke (1 pair, 8 rows, 2,694 steps, 0.16 s/step, 14.7 GiB): gate PASS (smoke187s4). Tier a launched on Slurm L40S.
+144:- 2026-12-22 19:27 result r40: Exact-state arm smoke: rc 0, 2 rows x 64 tokens, stopq on all 24 GDN layers applied. Full arm (634 items, 3 chained L40S jobs) launched.
+exact_fresh.json
+items_stage2_fresh.json
+score187fresh.log
+stage2_fresh.json
+test_score187fresh.log
+
+exec
+/bin/bash -lc "cd ../../../..; grep -A9 '"'^- D1'"' CHARTER.md; cd experiments/E-0187; grep -nE 'sample|rng|seed|rand' code/br187.py; grep -m1 . results/{exact_fresh,items_stage2_fresh}.json|cut -c1-250; grep -nE '2-bit|two-bit' results.jsonl |tail -3|cut -c1-550; ls ../E-0185 |head -30" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v5
+ succeeded in 0ms:
+- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+  equal measured runtime memory over the best static KV x state cell and the strongest published KV / state methods (KIVI g128, GGA+PW,
+  PM-KVQ) on the Suite v1 long-output bench, no loss on long input (long input deferred by G-99; whether the no-loss condition stays: PI reading, asked 12-20) — missing: the method (the E-0108 grid shows the best cell changes with
+  output length: K3S5 below 8K, R at 8-16K) and its test — in progress.
+  (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
+  derived, reviewed as a proof, with measurements for its assumptions and for the predictive assessment of every model it
+  proposes (scored against a simple strong rival before it is relied on or credited; G-85) — `deliverable: math` for that part
+  (confirmed by the user 2026-12-17, G-46; derivation process/derivations/cak1).
+  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+  than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /
+41:            g = torch.Generator().manual_seed(int(x['seed']))
+123:                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+results/exact_fresh.json:{
+results/items_stage2_fresh.json:{
+24:{"t": "2026-12-22 05:20", "run": "r31", "result": "val replay done rc 0; frozen validation gate (val187, results/val187.json) FAILS in both strata, only on criterion A3 at 2-bit heads: Q9/HX median ratio table 1.81 vs measured 0.94 (T), 2.37 vs 1.20 (S); all other widths within 1.25x (3b 0.69/0.66, 4b 0.44/0.46, 6b 0.20/0.25, 8b 0.12/0.13 T). Per-head A1/A2 pass for HX (0.051, 0.924 T) and Q9 (0.041, 0.977 T); replay arithmetic exact on own inputs (parity R0 A1 0.002; parity Q9 7e-5; determinism 0). Laws / plan / allocation analyses NOT run 
+37:{"t": "2026-12-22 18:34", "run": "r35", "result": "Step-4 tier a scored (ana187s4, 36 pairs where only Q9 capped, forced on HX text; 20 both-closed control pairs). Frozen verdict LOCAL + KL_BLIND, attribution NEITHER, no commit-phase effect. log p(</think>) at the HX close: Q9-HX -0.581 [-0.879,-0.318], selection-corrected -0.369 [-0.708,-0.052]; mean KL Q9-HX -0.025. BUT the reference changes the reading: Q9-EX -0.077 [-0.299,+0.130] (no deficit shown vs exact state), HX-EX +0.504 [+0.235,+0.800] (raw; includes selection s_hat +0.212). So t
+44:{"t": "2026-12-22 20:16", "run": "r44", "result": "Exact-state arm verdict (step4_exact.md, 634 fresh items, frozen rule): Q9_ADDS_CAPS. Pooled acc EE 92.4 / HX 83.8 / Q9 82.0; caps 7.4 / 14.5 / 17.8 %; finished-wrong 0.2 / 1.7 / 0.2 %. Q9-EE cap +10.4 [8.0,12.9], acc -10.4 [-12.9,-8.0]; HX-EE cap +7.1 [4.9,9.3], acc -8.7 [-11.2,-6.3]; Q9-HX cap +3.3 [1.1,5.5]. MATH acc 83.0/70.5/64.8, Zebra 94.0/85.9/84.8. Of the 37 Q9-only caps the exact state solves 35. Descriptive: on the 501 items all three close, mean length EE 4,476, HX 5,590, Q9 5,75
+checks
+code
+codeq
+ideas
+jobs.jsonl
+log.md
+out
+plan.md
+plan_v2.md
+results
+results.jsonl
+reviews
+runs
+
+exec
+/bin/bash -lc "cd ../..; grep -inE 'rescue|switch|stopq|late' ../E-0185/results.jsonl|tail -4|cut -c1-400; grep -m10 '\"' results/exact_fresh.json |cut -c1-150; grep -m10 '\"' results/items_stage2_fresh.json|cut -c1-150; grep -nE '\\bg\\b|draw' code/br187.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v5
+ succeeded in 0ms:
+2:{"t": "2026-12-21 19:24", "run": "", "result": "g0qd (G0q cause test, frozen rule): verdict UNRESOLVED; my prediction (flat gap at the rounding floor) FAILED. Pooled geometric means, steps 64-95 up to each row's token divergence: gap KL(DIRECT||DCH) 0.0023 / 0.0057 / 0.037 at eps 0.5 / 2 / 8; control KL(DIRECT||BASE) 0.049 / 9.9 / 15.7; FLOOR (eps 1e-3) 0.00059. Checks: informative yes (ctrl rat
+3:{"t": "2026-12-21 19:44", "run": "", "result": "Phase A (200 fresh batch-c items, free to 16,384, paired by item): nostop QQ 71.0 [64.5, 77.0], JE 59.5 [53.0, 66.0], OE 79.0 [73.5, 84.5], EE 63.0 [56.5, 69.5] %. EE - JE = +3.5 pp [-1.5, 8.5]: the all<J sign replicates (E-0184 +5.5 [1.0, 10.5]) but the CI includes 0 (prediction met: sign yes, CI may include 0). Rescues vs QQ: JE +11.5 [6.5, 17.0]
+32:{"t": "2026-12-21 21:45", "run": "r32", "result": "Exp 0 (16 deployed histories x 1536 tok, HX1017+quad, 1.07M oracle slots; bootstrap over histories, paired). Frozen criterion CAUSAL_CAPTURES = TRUE: across heads within width, Spearman with the read-energy oracle (residual over the next 64 recorded reads) is causal 0.953, omega (STEPQuant) 0.919, ev8 0.875, e2 0.839; causal - e2 = +0.114 [0.11
+41:{"t": "2026-12-21 22:11", "run": "r40", "result": "Plan-level rejection test (frozen 21:5x): NO price passes (e2, omega, causal, Fisher-weighted, read-energy oracle; history-bootstrap pass share 0.00 for all). Primary (4^db width scaling): dC(W+) vs dC(Wc): e2 -0.42 vs -5.66, omega -7.5e-6 vs -1.1e-4, causal -1.7e-4 vs -7.9e-3, oracle -1.3e-4 vs -4.8e-3: every write-time price rates Wc (layers 
+ "pooled": {
+  "n": 634,
+  "HX": {
+   "acc": 83.75394321766562,
+   "cap": 14.511041009463725,
+   "finished_wrong": 1.7350157728706623,
+   "median_len": 6255.5
+  "Q9": {
+   "acc": 82.01892744479495,
+   "cap": 17.823343848580443,
+ "experiment": "E-0187",
+ "purpose": "stage-2 FRESH ZebraLogic set (546) replacing the reused ZEBRA_MANIFEST172 546 (development evidence); paired HX vs Q9 on these rows",
+ "script": "experiments/E-0187/code/zebra187f.py",
+ "all_checks": true,
+ "generator": {
+  "gen": "experiments/E-0187/code/gen_zebra187.py (= E-0172 code/p3/gen_zebra169.py, id prefix e187; lineage E-0169 gen_zebra169.py, public clue gramm
+  "build": "experiments/E-0187/code/build_zebra_items187.py (= E-0172 build_zebra_items169.py: output ZEBRA_FRESH187.json, idx 187000 + k, local tasks
+  "seed": 187003,
+  "E169_MULT": {
+   "not_in": 2.6,
+41:            g = torch.Generator().manual_seed(int(x['seed']))
+42:            it = dict(x=x, ids=list(x['prompt_ids']), cap=x['n_end'], gen=g, ent=[], marg=[], lp=[], stops=(IM, EOS), st=[], fired=set())
+121:            x = it['x']; g = it['_gen']
+123:                                    arm=x.get('arm'), probe=x.get('probe', 0), prompt_ids=x['prompt_ids'], seed=x['seed'], n_end=x['n_end'], gen=g, stat_from=max(0, x['t_b'] - a.stat_from), st=it['st'],
+124:                                    stopped=bool(g) and g[-1] in (IM, EOS) and not forced_at(it, len(g) - 1), arm_stats=hres['arms'].get(str(r)), klx=it.get('klx'), meta=x.get('meta', {}))) + '\n')
+
+exec
+/bin/bash -lc "cd ../..; grep -nE '"'^(.*)(multinomial|pick|sample|'"\\[.gen.\\]|forced_at|draw)' code/br187.py; grep -nE 'JE|OE' ../E-0185/plan.md|head -3|cut -c1-350; grep -n 'r35\"' results.jsonl|cut -c550-1090" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v5
+ succeeded in 0ms:
+8:from br185 import B, apply185, forced_at
+26:    label, kv_pick, state, entry = G98.resolve('K3P')
+27:    eng, ctx = EI.build(model, tok, att, label, kv_pick, state, graph=not a.no_graph)
+74:            if len(it['_gen']) >= it['cap'] or (it['next'] in it['stops'] and not forced_at(it, 0)): fin(r)
+102:                if forced_at(it, n): tk[r] = int(it['x']['hist'][n])
+113:                if len(it['_gen']) >= it['cap'] or (tk[r] in it['stops'] and not forced_at(it, len(it['_gen']) - 1)): fin(r)
+124:                                    stopped=bool(g) and g[-1] in (IM, EOS) and not forced_at(it, len(g) - 1), arm_stats=hres['arms'].get(str(r)), klx=it.get('klx'), meta=x.get('meta', {}))) + '\n')
+the gap is mainly HX closing MORE readily than the exact state, not Q9 suppressed below it. Secondary candidate-position test does not confirm: D_cand -0.383 [-0.769,+0.040], corrected -0.328 [-0.822,+0.209]. Interventions vs Q9: exact 2-bit heads LOWER log p close (-0.469 [-0.603,-0.336]); exact wide heads RAISE it (+0.390 [+0.204,+0.601]): the two error groups push opposite ways and roughly cancel in Q9. Forced commit before close -0.007 (null). Limits: pairs selected on HX closing and Q9 capping; one close per pair; simulation hook.
+
+codex
+**Run the head-group experiment, but change the decision rules and make the timing experiment conditional.** The strongest next step toward G-80 is to determine whether the effect of state precision on reasoning length is separable across head groups. The proposed four width configurations already support a factorial test of that question.
+
+### What the evidence supports
+
+The exact-state result establishes a substantial target for recovery. Across 634 items, HX loses 8.7 accuracy points and adds 7.1 percentage points of caps relative to EE (`results.jsonl`, r44). The 1,114-token difference among jointly completed items also supports investigating length.
+
+The attribution to two-bit heads remains open. Q9/HX error ratios measure relative improvement within each width. They do not establish how much absolute error each group contributes or how consequential that error is. Moreover, the two-bit replay prediction failed in both strata (r31). The opposing closing-probability interventions (r35) make the wider-head rival particularly credible.
+
+The nearest prior is `../E-0185/results.jsonl`, Phase A and r40. Selective layer repair sometimes outperformed full repair, and every tested write-time price failed the plan-level rejection test. Together these results give a concrete reason to measure interactions before investing in another additive cost model.
+
+### Use the factorial design already available
+
+Let \(L_X\) denote mean capped generation length. Estimate the following paired contrasts directly in tokens.
+
+| Contrast | What it measures |
+|---|---|
+| \(L_{HX}-L_{P2}\) | Benefit of raising two-bit heads alone |
+| \(L_{HX}-L_{PW}\) | Benefit of raising wider heads alone |
+| \(L_{HX}-L_{A8}\) | Joint benefit |
+| \(L_{HX}-L_{P2}-L_{PW}+L_{A8}\) | Departure from additive recovery |
+
+Bootstrap the interaction alongside the group difference. Positive interaction indicates overlapping benefits, negative interaction indicates complementary benefits. Report both conditional effects for each group and preserve an unresolved outcome when intervals cannot distinguish practically important alternatives.
+
+The proposed `BOTH_NEEDED` and `EITHER` rules cannot establish their labels. For example, \(R(P2)=R(PW)=0.4\) and \(R(A8)=0.8\) satisfy `EITHER` under the proposed rule, despite perfectly additive recovery and neither intervention individually recovering the joint benefit. A null group difference also leaves both effects potentially negligible.
+
+Keep accuracy, caps and finished-wrong rates alongside every contrast. Shortening reasoning through premature wrong answers would invalidate length as a useful allocation objective. Treat the A8 gate as evidence of substantial recovery only. Its current threshold cannot establish equivalence to exact state.
+
+### Timing and the alternative idea
+
+Defer L4 until the width results identify a useful intervention. `code/br184b.py:14` explicitly says `stopq` retains accumulated error. Failure to recover after 4,096 tokens therefore leaves at least two explanations open, persistent state corruption and an already diverted reasoning trajectory. It cannot establish that early protection is sufficient.
+
+If timing is pursued, compare matched continuations from saved HX prefixes, with one continuing HX and the other applying `stopq`. Require prefix identity for that causal comparison. The existing HX references include RTXPro6000 runs (`log.md:114`), while the proposed intervention uses L40S. The 90% fallback mixes prefix divergence into the timing estimate. Also define the remaining-length denominator explicitly, since selecting on HX survival changes the population relative to EE.
+
+The ideas-round closing-probability substitution is a worthwhile rival mechanism test. Its strongest contribution is the inexpensive conditional rescue bound. However, the 33 HX-only successes concern Q9 versus HX, whose accuracy difference remains inconclusive (r32). The larger established gap is HX versus EE. I would reserve the sampler intervention for a result where width repair changes closing behavior without improving correct completion. Published GGA and PACE comparisons cited in the ideas round motivate studying precision maintenance, but neither resolves this attribution question.
+
+The three width arms cost approximately 5.4 GPU-hours, bringing cumulative use to 33.1 of 34 GPU-hours. This fits the existing envelope before smoke-test overhead and avoids a budget increase for an ambiguous timing result.
+
+```
+next: change the step: run A8, P2 and PW as a paired factorial experiment, replace BOTH_NEEDED/EITHER with an interaction estimate, and defer L4.
+why: E-0187/results.jsonl r31, r35, r44 establish failed two-bit prediction, opposing closing effects and a real exact-state recovery target. E-0185/results.jsonl Phase A and r40 make nonadditivity a serious rival.
+test: ~5.4 GPU-h. Run A8 first. Weak recovery limits attribution to the 8-bit codec. Strong recovery warrants P2/PW. Dominant group effects direct subsequent equal-byte tests, substantial interaction motivates conditional costs, and additive recovery supports testing summed costs. Require agreement with correct completion.
+blocker: step.md's group classification cannot distinguish additivity from redundancy or complementarity. Its EARLY inference is unidentified because code/br184b.py:14 preserves past state error and the proposed prefix-mismatch fallback changes the comparison.
+```
+tokens used
+16,109
+**Run the head-group experiment, but change the decision rules and make the timing experiment conditional.** The strongest next step toward G-80 is to determine whether the effect of state precision on reasoning length is separable across head groups. The proposed four width configurations already support a factorial test of that question.
+
+### What the evidence supports
+
+The exact-state result establishes a substantial target for recovery. Across 634 items, HX loses 8.7 accuracy points and adds 7.1 percentage points of caps relative to EE (`results.jsonl`, r44). The 1,114-token difference among jointly completed items also supports investigating length.
+
+The attribution to two-bit heads remains open. Q9/HX error ratios measure relative improvement within each width. They do not establish how much absolute error each group contributes or how consequential that error is. Moreover, the two-bit replay prediction failed in both strata (r31). The opposing closing-probability interventions (r35) make the wider-head rival particularly credible.
+
+The nearest prior is `../E-0185/results.jsonl`, Phase A and r40. Selective layer repair sometimes outperformed full repair, and every tested write-time price failed the plan-level rejection test. Together these results give a concrete reason to measure interactions before investing in another additive cost model.
+
+### Use the factorial design already available
+
+Let \(L_X\) denote mean capped generation length. Estimate the following paired contrasts directly in tokens.
+
+| Contrast | What it measures |
+|---|---|
+| \(L_{HX}-L_{P2}\) | Benefit of raising two-bit heads alone |
+| \(L_{HX}-L_{PW}\) | Benefit of raising wider heads alone |
+| \(L_{HX}-L_{A8}\) | Joint benefit |
+| \(L_{HX}-L_{P2}-L_{PW}+L_{A8}\) | Departure from additive recovery |
+
+Bootstrap the interaction alongside the group difference. Positive interaction indicates overlapping benefits, negative interaction indicates complementary benefits. Report both conditional effects for each group and preserve an unresolved outcome when intervals cannot distinguish practically important alternatives.
+
+The proposed `BOTH_NEEDED` and `EITHER` rules cannot establish their labels. For example, \(R(P2)=R(PW)=0.4\) and \(R(A8)=0.8\) satisfy `EITHER` under the proposed rule, despite perfectly additive recovery and neither intervention individually recovering the joint benefit. A null group difference also leaves both effects potentially negligible.
+
+Keep accuracy, caps and finished-wrong rates alongside every contrast. Shortening reasoning through premature wrong answers would invalidate length as a useful allocation objective. Treat the A8 gate as evidence of substantial recovery only. Its current threshold cannot establish equivalence to exact state.
+
+### Timing and the alternative idea
+
+Defer L4 until the width results identify a useful intervention. `code/br184b.py:14` explicitly says `stopq` retains accumulated error. Failure to recover after 4,096 tokens therefore leaves at least two explanations open, persistent state corruption and an already diverted reasoning trajectory. It cannot establish that early protection is sufficient.
+
+If timing is pursued, compare matched continuations from saved HX prefixes, with one continuing HX and the other applying `stopq`. Require prefix identity for that causal comparison. The existing HX references include RTXPro6000 runs (`log.md:114`), while the proposed intervention uses L40S. The 90% fallback mixes prefix divergence into the timing estimate. Also define the remaining-length denominator explicitly, since selecting on HX survival changes the population relative to EE.
+
+The ideas-round closing-probability substitution is a worthwhile rival mechanism test. Its strongest contribution is the inexpensive conditional rescue bound. However, the 33 HX-only successes concern Q9 versus HX, whose accuracy difference remains inconclusive (r32). The larger established gap is HX versus EE. I would reserve the sampler intervention for a result where width repair changes closing behavior without improving correct completion. Published GGA and PACE comparisons cited in the ideas round motivate studying precision maintenance, but neither resolves this attribution question.
+
+The three width arms cost approximately 5.4 GPU-hours, bringing cumulative use to 33.1 of 34 GPU-hours. This fits the existing envelope before smoke-test overhead and avoids a budget increase for an ambiguous timing result.
+
+```
+next: change the step: run A8, P2 and PW as a paired factorial experiment, replace BOTH_NEEDED/EITHER with an interaction estimate, and defer L4.
+why: E-0187/results.jsonl r31, r35, r44 establish failed two-bit prediction, opposing closing effects and a real exact-state recovery target. E-0185/results.jsonl Phase A and r40 make nonadditivity a serious rival.
+test: ~5.4 GPU-h. Run A8 first. Weak recovery limits attribution to the 8-bit codec. Strong recovery warrants P2/PW. Dominant group effects direct subsequent equal-byte tests, substantial interaction motivates conditional costs, and additive recovery supports testing summed costs. Require agreement with correct completion.
+blocker: step.md's group classification cannot distinguish additivity from redundancy or complementarity. Its EARLY inference is unidentified because code/br184b.py:14 preserves past state error and the proposed prefix-mismatch fallback changes the comparison.
+```
