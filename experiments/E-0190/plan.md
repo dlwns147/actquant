@@ -124,3 +124,15 @@ Stage 4 amendment (after partner p6, before any F2 / F3 accuracy was read): the 
 16,384: S7/KV3 124.4, FP16/KV2 109.1, S7/KV2 90.9, FP16/KV3 142.6 MB; 18,432 (Zebra capacity): 138.1 / 118.5 / 100.3 / 156.2; 6,000: 55.3 / 61.2 / 43.0 / 73.5. Crossover S7/KV3 = FP16/KV2 at about 8,870 tokens, unchanged.
 "116 MB ceiling" now reads "the footprint of S7/KV3 at the declared length"; the accuracy rule is unchanged. The FP16 arm is a numerical emulation (FP32 slab in the GPU), its bytes are computed, not allocated; the RSR table (3.5 MB, shared) is extra.
 R2 runs the plan stage 3 selects: tag R2 = DB7, tag RH2 = HX1017 (specs made; each run asserts spec plan = plan file).
+
+## Stage 5: a benchmark-free width cost under RSR (triggered by stage 3; one attempt; review 1223-0345 D1 + D2's structure check). Written 2026-12-23
+Loss: DB7+RSR 82.0 vs HX1017+RSR 89.6. HX1017 moves +60 bits into layers 10-14 except layer 9-side donors (per layer HX - DB7: L9 -18, L12-L14 +13 / +14 / +13); 229 heads differ. HX1017's layers 10-17 were chosen after accuracy runs.
+Costs, both measured on the 24 calibration histories (no MATH-500 / Zebra verdict item), each head replayed closed loop at 2/3/4/6/8 bit with quad + RSR feeding its own rounded state: (R) accumulated squared read error;
+(O) finite difference of the head's delivered output after normalisation, gate and output projection. Long subset past 1,024 writes. Check against the live engine at 2 bit first (E-0187 r31 failed there).
+CPU gate before any generation: byte DP on each cost at 6,997,856 B. A cost goes on only if its plan moves bits toward layers 12-14 against DB7 (net > 0) and its order of held-out equal-byte exchanges agrees with measured layer-output change. HX1017 is used only as this
+diagnostic, never to fit a weight; passing it is not evidence of accuracy. If R and O give the same plan, R is kept.
+Verdict: one plan, 634 items (development evidence), against DB7+RSR and HX1017+RSR. Success: recovers at least half of the 7.6 points with CI lo > 0 against DB7+RSR; then a fresh item set. Neither cost passes the gate -> no generation, name the failed assumption.
+
+Stage 5 amendment (partner p7, before any code or output): (1) the gate "moves bits toward layers 12-14" is DROPPED: HX1017 agreement would leak accuracy into the choice; it is reported only. (2) Cross-fit: RSR basis and width costs from fold A, exchanges judged on fold B
+histories, and the reverse (stored fold bases out/basis); refit on all 24 only after the cost is chosen. (3) Deciding CPU test: held-out equal-byte exchanges on which R and O disagree, against the measured change of the layer's combined projected output (cross-head cancellation included):
+O better -> O; agree -> R; neither -> check cancellation before any generation. (4) Verdict reports both tasks; MATH or Zebra CI hi < 0 against DB7+RSR stops the plan even when pooled passes.
