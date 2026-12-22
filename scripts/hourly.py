@@ -183,7 +183,7 @@ def idle_line() -> list:
     calls = Path("process/calls_running.txt").read_text(errors="replace") if Path("process/calls_running.txt").is_file() else ""
     if any((k := ln.split()[0].split("@")[0]).isdigit() and lab.alive(k) for ln in calls.splitlines() if ln.split()):
         return []
-    marks = [f.stat().st_mtime for d in opened for pat in ("jobs.jsonl", "checks/*/check.md", "reviews/*/review.md", "ideas/*/*/answer.md")
+    marks = [f.stat().st_mtime for d in opened for pat in ("jobs.jsonl", "checks/*/check.md", "reviews/*/review.md", "partner/p*.md", "ideas/*/*/answer.md")
              for f in d.glob(pat)]
     since = max(marks or [max((d / "log.md").stat().st_mtime for d in opened)])
     if time.time() - since < 3600:

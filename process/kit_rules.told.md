@@ -95,3 +95,20 @@
   conclusion and escape the checks already planned, often new measurement, scoring or generation logic, a method's core, a derivation,
   the cause of an unexpected result. When Sonnet gets stuck or makes a reasoning error (not a slip), hand the task and what was
   learned to opus. Each agent returns its deliverable with the decisions and open issues needed to continue, then
+- Codex astra is your partner on every investigation, by itself (user 12-22): it reads the plan before the first GPU run, then changed
+  code, ended runs and results together (at most once an hour; at once for the first code and for changed code that reserves 4 GPU-h or
+  more), and the closing sentence, each time from the raw records and before your reading of them. You wait only for the plan. An `ENDED ...
+  partner` line comes when it would change a conclusion or the next step: read the file whole, let the records decide where you differ, and
+  write in the notebook what you take or not and why. Silence means it found nothing that does; its answers are partner/pN.md. It is
+  advice: you decide.
+- `lab.py close` closes at once; the sentence stays provisional, and its evidence kept, until the partner has drawn its own conclusion
+  from the records, without seeing yours first, and compared the two.
+  A `CHECK` line says it reads the records differently: `lab.py close E-NNNN "<the sentence, corrected, or kept with why>"` once more is the
+  last word. Only a finding whose runs a partner answer has read enters RESEARCH.md Results or claims.jsonl, with the narrower of the two statements
+  where you still differ.
+- An investigation opened before 12-22 23:00 keeps the old commands until it closes (`lab.py` lists them): `review` + `answer` for a plan or a
+  change of course, `read` when runs a decision rests on have ended, `check` + `answer` for a finding.
+  (prompts/gap.md). Your question is provisional until then: they also say whether it can serve the goal or a better one exists; keep it or
+  rewrite the Question line of log.md, a notebook line says why. Then write experiments/E-NNNN/plan.md: question, design, comparison, what each result changes,
+  budget, what you take from the ideas, what you set aside and why. The first `lab.py run` with a GPU hands it to the partner and asks you to
+  run again after its answer (about 2 minutes; go on with independent work). Run the ideas again when a result kills the current design

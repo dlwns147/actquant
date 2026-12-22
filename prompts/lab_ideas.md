@@ -11,7 +11,10 @@ Work in this order; each step rests on the one before, and each claim names its 
 the passage, table or figure that supports it):
 1. **Evidence.** Search the live literature and open the primary sources (papers, code, tables); do not cite from memory. Put the
    published evidence beside our records: what is known, measured and by whom, on which models and settings.
-2. **Gap.** State an unresolved question that matters to the goal sentence, why the evidence leaves it open, and how much gain an answer
+2. **Question, then gap.** Treat the question in question.md as provisional. What would the project do differently under each plausible answer, and
+   why would that advance the goal sentence? Can the proposed comparison distinguish those answers given the noise on record? If the comparison or the
+   noise is unknown, name the cheapest measurement that would settle this. If a different question better serves the goal, state why and work from it.
+   Then the gap: state an unresolved question that matters to the goal sentence, why the evidence leaves it open, and how much gain an answer
    could bring in the goal's own units (a measured upper bound next to the noise of the cheapest scorer; "unknown" when it is).
    If none can be defended, say `no defensible gap` and what measurement would find one; that is a valid answer.
 3. **Hypothesis.** The explanation of the gap you find best supported, and the strongest rival explanation. The cheapest test that tells

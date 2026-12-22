@@ -31,27 +31,27 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
   its own GPUs); someone else's job on the GPU is not seen.
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.
-- When runs a decision rests on have ended (a claim, a mechanism, which way to go next; not a smoke test), start
-  `lab.py read E-NNNN "<question, and what each outcome means>" --runs rK[,rL]` before you read them yourself: Codex reads the same raw
-  outputs at the same time, blind to your reading (user 12-22). Do not wait for it; when it lands, compare: where the two differ, the
-  records decide, and one notebook line says what changed. Output analysis goes there, not to an agent.
-- A finding you want to report or build on (a gain, a cause, a closed route): write it to a short file with its numbers and where
-  they come from, then `lab.py check E-NNNN <file>`: Codex checks it from the raw records. It blocks nothing; report the finding with
-  its verdict and level (consistent / problem / unclear; inspected / recomputed / rerun needed). A `problem` or `unclear`: answer it with
-  `lab.py answer E-NNNN cK "<fix, rerun, or why it does not apply>"`, adding `--learned "<corrected sentence>"` when it changes what the
-  investigation learned (`CHECK` lines remind you). Closing does not wait for a check: the conclusion stays provisional, and its
-  evidence kept, until each check is answered. Only checked findings enter RESEARCH.md Results or claims.jsonl.
+- Codex astra is your partner on every investigation, by itself (user 12-22): it reads the plan before the first GPU run, then changed
+  code, ended runs and results together (at most once an hour; at once for the first code and for changed code that reserves 4 GPU-h or
+  more), and the closing sentence, each time from the raw records and before your reading of them. You wait only for the plan. An `ENDED ...
+  partner` line comes when it would change a conclusion or the next step: read the file whole, let the records decide where you differ, and
+  write in the notebook what you take or not and why. Silence means it found nothing that does; its answers are partner/pN.md. It is
+  advice: you decide.
+- `lab.py close` closes at once; the sentence stays provisional, and its evidence kept, until the partner has drawn its own conclusion
+  from the records, without seeing yours first, and compared the two.
+  A `CHECK` line says it reads the records differently: `lab.py close E-NNNN "<the sentence, corrected, or kept with why>"` once more is the
+  last word. Only a finding whose runs a partner answer has read enters RESEARCH.md Results or claims.jsonl, with the narrower of the two statements
+  where you still differ.
+- An investigation opened before 12-22 23:00 keeps the old commands until it closes (`lab.py` lists them): `review` + `answer` for a plan or a
+  change of course, `read` when runs a decision rests on have ended, `check` + `answer` for a finding.
 - An investigation's plan starts from `lab.py ideas E-NNNN` (user 12-21): blind authors search the live literature and our records
   for the gap, the hypothesis against its strongest rival, the test that kills it, and ideas with their nearest published prior
-  (prompts/gap.md). Read their answers, then write the plan: what you take, what you set aside and why. `lab.py review` attaches the
-  round, and the first GPU run waits until that review is answered. Run it again when a result kills the current design
+  (prompts/gap.md). Your question is provisional until then: they also say whether it can serve the goal or a better one exists; keep it or
+  rewrite the Question line of log.md, a notebook line says why. Then write experiments/E-NNNN/plan.md: question, design, comparison, what each result changes,
+  budget, what you take from the ideas, what you set aside and why. The first `lab.py run` with a GPU hands it to the partner and asks you to
+  run again after its answer (about 2 minutes; go on with independent work). Run the ideas again when a result kills the current design
   (`--angle <one>` to reopen one direction); add experiments/E-NNNN/facts.md first (incumbent, measured deficit, raw cases) if the
   records do not hold them.
-- Before an important step, Codex astra reviews it (user 12-20): an investigation's plan before its first GPU run (`lab.py run` waits
-  for its answer; the only review you wait for), a change of course, a large or irreversible run; while
-  it runs, go on with independent work. Write the step to a file (question, design,
-  comparison, what each result changes, budget), `lab.py review E-NNNN <file>` (low; `--medium` for a large or irreversible step), read
-  the answer and record each point taken or not, with why: `lab.py answer E-NNNN vN "<...>"`. It is advice: you decide, and say why.
 - Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable, blind, on the
   chain gap -> hypothesis -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
   status hook; also the Resume and process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
@@ -116,5 +116,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 587bb2f
+- Kit: e8a6328
 <!-- /project:kit -->
