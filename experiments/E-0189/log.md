@@ -17,3 +17,4 @@
 - 2026-12-22 21:04 state: smoke OK. NEXT, as each L40S slot frees (4-job limit): bash experiments/E-0189/code/launch189.sh 07, then 00, 01 .. 06 (one chunk = six arms, ~1.2 h); after all 8: lab.py read, then score189.py results. E-0189 goes before E-0187 P2 / PW (user request).
 - 2026-12-22 21:03 run E-0189-r2 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 07, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
 - 2026-12-22 21:04 run E-0189-r3 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 00, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
+- 2026-12-22 21:05 run E-0189-r4 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 01, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)

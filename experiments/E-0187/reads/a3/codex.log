@@ -553,3 +553,398 @@ find: ‘/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/../../E-0087�
 ../../experiments/E-0087/code/finalize87.py
 ../../experiments/E-0099/code/tasks99.py
 
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; python -B - "$D" <<'"'PY'
+import numpy as np,json,sys,subprocess,glob,collections
+D=sys.argv[1]
+def rows(files,pattern):
+ return map(json.loads,subprocess.Popen(['grep','-h',pattern]+sorted(glob.glob(files)),stdout=subprocess.PIPE).stdout)
+A,H,E=[{r['id']:r for r in rows((D+'/../' if a=='A8' else '')+'results/pu_'+a+'_*.jsonl','\"id\"')} for a in ['A8','HX','EE']]
+K=sorted(A)
+assert len(K)==634 and A.keys()==H.keys()==E.keys()
+def s(r):return 'C' if r['hit_cap'] else 'Y' if r['value'] else 'W'
+def l(r):return r['n_gen']
+def raw(p,ids=K):return {r['group']:r for r in rows(D+p,'\"group\": \"'+('\\\\('+'\\\\|'.join(ids)+'\\\\)\"' if len(ids)<100 else 's2')) if r['group'] in ids}
+
+for t in ['all','math','zebra']:
+ k=[i for i in K if t in ('all',A[i]['task'])]
+ def v(r):return [l(r),r['value']*100,r['hit_cap']*100,100*(s(r)=='W')]
+ x,h,e=[np.array([v(a[i]) for i in k]) for a in (A,H,E)]
+ print(t,len(k))
+ for a in (x,h,e):print(a.mean(0).round(3),a.sum(0))
+ for a in (h,e):
+  d=x-a;b=np.random.default_rng(0).integers(0,len(k),(10000,len(k)))
+  print(d.mean(0).round(3),np.percentile(d[b].mean(1),[2.5,97.5],axis=0).round(3))
+ for a in (H,E):
+  print(collections.Counter(s(A[i])+s(a[i]) for i in k))
+  for c in ['00','01','10','11']:
+   z=[l(a[i])-l(A[i]) for i in k if ''.join(str(int(m[i]['hit_cap'])) for m in (A,a))==c]
+   print(c,len(z),sum(z),round(np.mean(z),1))
+for i in K:
+ if s(A[i])"'!=s(E[i]): print(i,*[s(a[i])+str(l(a[i])) for a in (A,E,H)])
+PY' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 1268ms:
+all 634
+[5.949232e+03 9.069400e+01 8.833000e+00 4.730000e-01] [3.771813e+06 5.750000e+04 5.600000e+03 3.000000e+02]
+[7.499126e+03 8.375400e+01 1.451100e+01 1.735000e+00] [4.754446e+06 5.310000e+04 9.200000e+03 1.100000e+03]
+[6.144719e+03 9.242900e+01 7.413000e+00 1.580000e-01] [3.895752e+06 5.860000e+04 4.700000e+03 1.000000e+02]
+[-1.549894e+03  6.940000e+00 -5.678000e+00 -1.262000e+00] [[-1.798480e+03  4.416000e+00 -8.044000e+00 -2.366000e+00]
+ [-1.300396e+03  9.464000e+00 -3.470000e+00 -3.150000e-01]]
+[-195.487   -1.735    1.42     0.315] [[-4.05075e+02 -3.47000e+00 -3.15000e-01  0.00000e+00]
+ [ 9.50900e+00  0.00000e+00  3.15500e+00  7.89000e-01]]
+Counter({'YY': 519, 'YC': 46, 'CC': 45, 'CY': 11, 'YW': 10, 'WY': 1, 'WW': 1, 'WC': 1})
+00 531 734393 1383.0
+01 47 295205 6281.0
+10 11 -46965 -4269.5
+11 45 0 0.0
+Counter({'YY': 564, 'CC': 35, 'CY': 21, 'YC': 11, 'WY': 1, 'WW': 1, 'WC': 1})
+00 566 139427 246.3
+01 12 83304 6942.0
+10 21 -98792 -4704.4
+11 35 0 0.0
+math 88
+[8.0030e+03 7.8409e+01 1.9318e+01 2.2730e+00] [7.04264e+05 6.90000e+03 1.70000e+03 2.00000e+02]
+[7.948739e+03 7.045500e+01 2.727300e+01 2.273000e+00] [6.99489e+05 6.20000e+03 2.40000e+03 2.00000e+02]
+[7.966807e+03 8.295500e+01 1.590900e+01 1.136000e+00] [7.01079e+05 7.30000e+03 1.40000e+03 1.00000e+02]
+[54.261  7.955 -7.955  0.   ] [[-800.287   -2.273  -18.182   -3.409]
+ [ 904.122   18.182    2.273    3.409]]
+[36.193 -4.545  3.409  1.136] [[-885.538  -13.636   -5.682    0.   ]
+ [ 941.055    4.545   12.5      3.409]]
+Counter({'YY': 55, 'YC': 13, 'CC': 10, 'CY': 7, 'WW': 1, 'WC': 1, 'YW': 1})
+00 57 -47107 -826.4
+01 14 81528 5823.4
+10 7 -39196 -5599.4
+11 10 0 0.0
+Counter({'YY': 63, 'CY': 10, 'CC': 7, 'YC': 6, 'WW': 1, 'WC': 1})
+00 64 -8829 -138.0
+01 7 61414 8773.4
+10 10 -55770 -5577.0
+11 7 0 0.0
+zebra 546
+[5.618222e+03 9.267400e+01 7.143000e+00 1.830000e-01] [3.067549e+06 5.060000e+04 3.900000e+03 1.000000e+02]
+[7.426661e+03 8.589700e+01 1.245400e+01 1.648000e+00] [4.054957e+06 4.690000e+04 6.800000e+03 9.000000e+02]
+[5851.049   93.956    6.044    0.   ] [3194673.   51300.    3300.       0.]
+[-1.80844e+03  6.77700e+00 -5.31100e+00 -1.46500e+00] [[-2.063905e+03  4.396000e+00 -7.509000e+00 -2.747000e+00]
+ [-1.559588e+03  9.158000e+00 -3.297000e+00 -3.660000e-01]]
+[-2.32828e+02 -1.28200e+00  1.09900e+00  1.83000e-01] [[-4.22953e+02 -2.74700e+00 -3.66000e-01  0.00000e+00]
+ [-4.36250e+01  1.83000e-01  2.56400e+00  5.49000e-01]]
+Counter({'YY': 464, 'CC': 35, 'YC': 33, 'YW': 9, 'CY': 4, 'WY': 1})
+00 474 781500 1648.7
+01 33 213677 6475.1
+10 4 -7769 -1942.2
+11 35 0 0.0
+Counter({'YY': 501, 'CC': 28, 'CY': 11, 'YC': 5, 'WY': 1})
+00 502 148256 295.3
+01 5 21890 4378.0
+10 11 -43022 -3911.1
+11 28 0 0.0
+s2fz187142 C16384 Y16353 C16384
+s2fz187293 W6156 Y5185 Y12817
+s2fz187296 C16384 Y14304 Y13955
+s2fz187325 C16384 Y11606 Y13673
+s2fz187406 Y4180 C16384 Y5267
+s2fz187412 C16384 Y14092 C16384
+s2fz187455 C16384 Y7814 Y14545
+s2fz187460 C16384 Y9226 C16384
+s2fz187470 Y15051 C16384 C16384
+s2fz187471 C16384 Y16205 C16384
+s2fz187473 C16384 Y10845 C16384
+s2fz187475 Y13426 C16384 C16384
+s2fz187506 Y13973 C16384 C16384
+s2fz187519 Y13400 C16384 C16384
+s2fz187525 C16384 Y11989 C16384
+s2fz187530 C16384 Y15326 C16384
+s2fz187533 C16384 Y9442 Y15594
+s2m304759 W9230 C16384 C16384
+s2m304999 C16384 Y13898 Y14952
+s2m305071 Y4054 C16384 Y2149
+s2m305118 Y3811 C16384 Y5142
+s2m305420 Y1876 C16384 Y4779
+s2m305594 C16384 Y5568 Y2092
+s2m305625 C16384 Y14649 Y14197
+s2m305923 Y14569 C16384 C16384
+s2m306122 C16384 Y8812 Y14332
+s2m306136 C16384 Y12814 C16384
+s2m306249 C16384 Y8473 Y10348
+s2m306326 Y6781 C16384 C16384
+s2m306728 C16384 Y9343 C16384
+s2m306851 Y12953 C16384 C16384
+s2m306962 C16384 Y15738 C16384
+s2m307047 C16384 Y6142 C16384
+s2m307072 C16384 Y12633 C16384
+
+codex
+A8 clears the frozen threshold. Zebra accounts for the pooled length gain, while math averages 54 tokens longer than HX. I’ll inspect the 21 cases where A8 hit the cap and exact finished, including whether A8 had already started its final answer.
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; python -B - "$D" <<'"'PY'
+import numpy as np,json,sys,subprocess,glob,collections
+D=sys.argv[1]
+def rows(files,pattern):
+ return map(json.loads,subprocess.Popen(['grep','-h',pattern]+sorted(glob.glob(files)),stdout=subprocess.PIPE).stdout)
+A,H,E=[{r['id']:r for r in rows((D+'/../' if a=='A8' else '')+'results/pu_'+a+'_*.jsonl','\"id\"')} for a in ['A8','HX','EE']]
+K=sorted(A)
+assert len(K)==634 and A.keys()==H.keys()==E.keys()
+def s(r):return 'C' if r['hit_cap'] else 'Y' if r['value'] else 'W'
+def l(r):return r['n_gen']
+def raw(p,ids=K):return {r['group']:r for r in rows(D+p,'\"group\": \"'+('\\\\('+'\\\\|'.join(ids)+'\\\\)\"' if len(ids)<100 else 's2')) if r['group'] in ids}
+
+from tokenizers import Tokenizer
+T=Tokenizer.from_file(D+'/../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+ids=[i for i in K if s(A[i])=='C' and s(E[i])=='Y']
+a=raw('/s5/A8_0?.jsonl',ids)
+e=raw('/ex/ex_0?.jsonl',ids)
+def dec(g):return T.decode(g,skip_special_tokens=False)
+for i in ids:
+ g=a[i]['gen'];u=e[i]['gen'];t=dec(g)
+ print(i,a[i]['meta']['item'],l(E[i]),next(j for j,(x,y) in enumerate(zip(g,u)) if x"'!=y),t.count('"'</think>'),len(set(zip(*(g[j:] for j in range(12))))),repr(t[-180:]))
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 3217ms:
+s2fz187142 zebra|e187-2x5-142 16353 15 0 15522 ', so House 2 is Modern. (Implies House 1 is Craftsman).\n4. Clue 3 (Alice=Milk) & Clue 4 (Fish=Coffee) -> Arnold=Coffee=Fish. Alice=Milk=Rabbit(Animal).\n5. Since Clue 2 refers to "R'
+s2fz187296 zebra|e187-3x4-296 14304 122 0 15644 'rresponds to the position, we assign Animal Fish to House 2 and Animal Horse to House 3. 6. With Horse in House 3, Red must be in House 2 (neighbor). Since Purple is not in House 1'
+s2fz187325 zebra|e187-3x5-325 11606 31 0 15169 'ho is very tall."\n    Matches H2 (Mother Holly) > H1 (Very Tall).\n\n    "The person with a high school diploma is in the second house."\n    Matches H2.\n\n    "The person who is short'
+s2fz187412 zebra|e187-4x5-412 14092 37 0 15113 '`, `mountain`.\nHowever, Names are `Peter`, `Eric`, `Arnold`.\nI will follow the casing in the definitions list for values (lowercase for attributes, Capitalized for Names).\nActually'
+s2fz187455 zebra|e187-5x3-455 7814 17 0 15620 'ion: Mother Sarah is at House 3. Victorian is at House 5. 5 is right of 3. Correct.\n\nSeems solid.\n\nFinal JSON structure:\n{\n    "reasoning": "...",\n    "solution": {\n        "House '
+s2fz187460 zebra|e187-5x3-460 9226 271 0 14639 'c.\nHouse 4 Peter.\nHouse 1: Bob?\nHouse 2: Carol.\nHouse 3: Eric.\nHouse 4: Peter.\nHouse 5: Arnold.\nBob is 1.\nOne house between Bob(1) and Blue -> Blue is 3.\nHouse 3 is Eric. So House '
+s2fz187471 zebra|e187-5x6-471 16205 0 0 15926 "ning color.\nNo clues specify Arnold's sport. Volleyball is remaining.\nNo clues specify Arnold's genre. Historical Fiction is assigned via Watermelon clue.\nNo clues specify Arnold's"
+s2fz187473 zebra|e187-5x6-473 10845 12 0 15491 '              - H4 is Cooking.\n                        - H2 is Bob/April.\n                        - H5 is Photography.\n                        - H3 is ?\n                        - H'
+s2fz187525 zebra|e187-6x4-525 11989 12 0 15865 '. Blonde at 3. |6-3|=3. Correct.\nCheck Clue 5: One house between Peter and Roses.\nPeter 4, Roses 6. One house (5). Correct.\nCheck Clue 8: Carol directly left of Red Color.\nCarol 3.'
+s2fz187530 zebra|e187-6x5-530 15326 78 0 15237 "omance.\n    If YM is H1 (Coffee). Book = Romance.\n    If YM is H4. Book = Romance.\n    \n    Let's look at Mystery = Cruise.\n    If Mystery is H3. Then H3 Book = Mystery, Vac Cruise"
+s2fz187533 zebra|e187-6x5-533 9442 12 0 15474 ' Pixel 6 would be House 3. But Brit is left of German. If Carol is House 3, Brit is House 2 (Peter). But Carol (German) uses Huawei, and Pixel 6 is House 3. Contradiction. So Peter'
+s2m304999 mathtrain|precalculus|299 13898 95 0 13738 '$ is parallel to the line.\n        But "lie on the line" usually refers to position.\n        So $\\mathbf{a}$ and $\\mathbf{b}$ are position vectors.\n\n        What if the line passes'
+s2m305594 mathtrain|precalculus|285 5568 253 0 14305 'qrt{3}$ implies $y > |x|$.\n    Wait... wait... wait.\n    Wait...\n    $120^\\circ$ is $120^\\circ$.\n    $\\theta = 120^\\circ$.\n    This is $90^\\circ + 30^\\circ$.\n    Wait... if $\\theta'
+s2m305625 mathtrain|algebra|1119 14649 80 0 14804 's.\n    (-7, 15): $2(-7) + 8(15) = -14 + 120 = 106$. No.\n    (15, -7): $2(15) + 8(-7) = 30 - 56 = -26$. No.\n    (-15, 7): $2(-15) + 8(7) = -30 + 56 = 26$. No.\n    So only $(7, -15)$'
+s2m306122 mathtrain|algebra|1717 8812 5 1 15488 ' < 400 $$\nWe want to find the greatest possible sum of these two integers. The sum $S$ is:\n$$ S = n + (n+1) = 2n + 1 $$\nTo maximize the sum $S$, we must maximize the integer $n$.\n\n'
+s2m306136 mathtrain|precalculus|234 12814 159 0 11521 'ow 2: 0, 0, 1.\n        Row 3: 1, 0, 0.\n        Is this correct?\n        Col 1: (0,0,1). Yes.\n        Col 2: (1,0,0). Yes.\n        Col 3: (0,1,0). Yes.\n        So this is correct.\n\n'
+s2m306249 mathtrain|precalculus|254 8473 119 0 14263 'Vector = $2(1,0) = (2,0)$.\n    Okay, seems correct.\n\n    Wait, I think I am overthinking the scalar part.\n    If the scalar projection was 4, then the vector projection is a vector'
+s2m306728 mathtrain|algebra|1678 9343 299 0 15378 "^2}+3` confirms the denominator term corresponds to the numerator's square root term.\nThis implies they are the same expression.\nSo $u = \\sqrt{1+4a^2}$ is the correct substitution."
+s2m306962 mathtrain|number_theory|78 15738 199 0 14355 'mod{20}$. Find largest 3-digit $n$.\n    Solutions are periodic. We just check the range.\n    \n    Is it possible that the modulus 260 is a typo in my transcription?\n    "55n \\equiv'
+s2m307047 mathtrain|algebra|1628 6142 31 1 15880 'the post plus 10 feet in that direction:\n        $$D = (4, 3) + 10 \\cdot (0.8, 0.6) = (4, 3) + (8, 6) = (12, 9)$$\n    *   The distance from the origin $(0, 0)$ to this point $(12, '
+s2m307072 mathtrain|precalculus|357 12633 68 0 13391 '}(\\cos(A-B) - \\cos(A+B))$.\n    $\\frac{1}{2}(\\cos(36) - \\cos(72))$.\n    So $\\sin 54 \\sin 18 = \\frac{1}{2}(\\cos 36 - \\cos 72)$.\n    Wait. This is circular.\n    $\\cos 36 - \\cos 72 = 2'
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; grep -m1 'rid' "'$D/s2/HX_s2_00.jsonl |cut -c1-140; grep -m1 '"'rid' "'$D/s2/HX_s2f_00.jsonl |cut -c1-140; grep -nE '"'group|rid|idx' code/score187fresh.py | head -18; grep -h 'plan' "'$D/s5/A8_0*info* |grep -o '"'\"plan\": \"["'^"]*"'"' | sort | uniq -c" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 0ms:
+{"rid": "s2m304467", "group": "s2m304467", "t_b": 1, "after": "free", "kind": "Q", "actions": [], "sched": [], "arm": null, "probe": 0, "pro
+{"rid": "s2fz187000", "group": "s2fz187000", "t_b": 1, "after": "free", "kind": "Q", "actions": [], "sched": [], "arm": null, "probe": 0, "p
+2:Joins the s2 outputs (ONLY the 88 fresh MATH rows, identified by the items_stage2.json fresh_math idx list AND meta.label == 'fresh') and the s2f
+3:outputs (546 fresh generated Zebra, items_stage2_fresh.json) by arm (HX, Q9) and item id (rid); asserts exactly 634 paired items with both arms
+25:    """{arm: {rid: row}} from SRC/<ARM>_<pat>_NN.jsonl; duplicate rid within an arm is an error"""
+34:            assert r['rid'] not in R, ('duplicate row', arm, r['rid'], f)
+35:            assert r['meta'].get('arm') in (None, arm), ('row arm != file arm', f, r['rid'], r['meta'].get('arm'))
+36:            R[r['rid']] = r
+41:    """the 634 fresh pairs: {rid: (task, idx)}; asserts the exact sets in both arms"""
+42:    fm = {int(x['idx']): x for x in items['fresh_math']}; fz = {int(x['idx']): x for x in items_fresh['fresh_zebra']}
+50:        for rid, r in s2.get(arm, {}).items():                 # s2: fresh MATH only (labels AND the frozen idx list must agree)
+52:            in_list = m.get('task') == 'math' and int(m['idx']) in fm
+53:            assert is_f == in_list, ('s2 label vs items_stage2 fresh_math list disagree', arm, rid, m.get('label'), m.get('task'))
+54:            if is_f: got[rid] = r
+55:        for rid, r in s2f.get(arm, {}).items():
+56:            m = r['meta']; assert m.get('label') == 'fresh' and m.get('task') == 'zebra' and int(m['idx']) in fz, ('s2f row not a fresh Zebra item', arm, rid)
+57:            assert rid not in got, ('rid in both s2 and s2f', rid); got[rid] = r
+61:    for rid, (task, idx) in want.items():
+62:        h, q = pick['HX'][rid], pick['Q9'][rid]; src = fm[idx] if task == 'math' else fz[idx]
+63:        assert h['prompt_ids'] == q['prompt_ids'] and h['seed'] == q['seed'] and h['n_end'] == q['n_end'], ('pair rows differ in prompt/seed/cap', rid)
+      8 "plan": "/SSD/actquant_rloop/E-0187/plans/A8.pt"
+
+exec
+/bin/bash -lc "cd ../..; python -B - /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out <<'PY'
+import numpy as np,json,sys,subprocess,glob,collections
+D=sys.argv[1]
+def rows(files,pattern):
+ return map(json.loads,subprocess.Popen(['grep','-h',pattern]+sorted(glob.glob(files)),stdout=subprocess.PIPE).stdout)
+A,H,E=[{r['id']:r for r in rows((D+'/../' if a=='A8' else '')+'results/pu_'+a+'_*.jsonl','\"id\"')} for a in ['A8','HX','EE']]
+K=sorted(A)
+assert len(K)==634 and A.keys()==H.keys()==E.keys()
+def s(r):return 'C' if r['hit_cap'] else 'Y' if r['value'] else 'W'
+def l(r):return r['n_gen']
+def raw(p,ids=K):return {r['group']:r for r in rows(D+p,'\"group\": \"'+('\\\\('+'\\\\|'.join(ids)+'\\\\)\"' if len(ids)<100 else 's2')) if r['group'] in ids}
+from tokenizers import Tokenizer
+T=Tokenizer.from_file(D+'/../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+end=T.token_to_id('</think>')
+def get(p,b):
+ out={}
+ for r in rows(D+p,'\"group\": \"s2'):
+  i=r['group']
+  if i not in b:continue
+  g=r['gen']
+  assert i not in out and len(g)==l(b[i]) and r['seed']==b[i]['seed'] and r['stopped']"'!=b[i]['"'hit_cap']
+  out[i]=(r['prompt_ids'],r['seed'],r['n_end'],r['meta']['gold'],g.index(end)+1 if end in g else len(g),g[:400])
+  if b==A and s(A[i])=='W':print(i,str(r['meta']['gold'])[:200],repr(T.decode(g[-110:])))
+  if s(b[i])=='C' and ((b==A and s(E[i])"'!='"'C') or (b==E and s(A[i])"'!='"'C')) and end in g:print('closed',i,len(g)-g.index(end)-1)
+ return out
+a=get('/s5/A8_0?.jsonl',A);e=get('/ex/ex_0?.jsonl',E);h=get('/s2/HX_s2*_0?.jsonl',H)
+assert all(a[i][:4]==e[i][:4]==h[i][:4] for i in K)
+for t in ['math','zebra']:
+ k=[i for i in K if A[i]['task']==t]
+ print(t,[(sum(b[i][4] for i in k),sum(b[i][4]==16384 for i in k)) for b in (a,h,e)])
+ print('both finished thinking gain',sum(h[i][4]-a[i][4] for i in k if 'C' not in s(A[i])+s(H[i])))
+print('early',sum(a[i][-1][:300]"'!=e[i][-1][:300] for i in K),sum(a[i][-1][:300]!=e[i][-1][:300] and s(A[i])==s(E[i])=='"'Y' for i in K))
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 9858ms:
+s2fz187293 {'header': ['House', 'Name', 'Birthday', 'Pet', 'FavoriteSport'], 'rows': [['1', 'Peter', 'sept', 'hamster', 'baseball'], ['2', 'Alice', 'mar', 'cat', 'basketball'], ['3', 'Arnold', 'feb', 'rabbit', ' '\n            "FavoriteSport": "baseball"\n        },\n        "House 2": {\n            "Name": "Alice",\n            "Birthday": "mar",\n            "Pet": "cat",\n            "FavoriteSport": "basketball"\n        },\n        "House 3": {\n            "Name": "Arnold",\n            "Birthday": "feb",\n            "Pet": "rabbit",\n            "FavoriteSport": "swimming"\n        }\n    }\n}'
+s2m304746 2\frac{1}{2} ' 2, 3, 10\\}$ uniquely maximizes the difference.\n\nThe numbers in the set are 1, 2, 3, and 10.\nThe smallest is 1 and the largest is 10.\nThe "other two" numbers are 2 and 3.\nThe average of these two numbers is:\n$$\\frac{2 + 3}{2} = \\frac{5}{2} = 2.5$$\n\n\\boxed{2.5}'
+s2m304759 \$187.12 'quarterly} - A_{annual}$$\n$$\\text{Difference} \\approx 9628.23867 - 9441.09696$$\n$$\\text{Difference} \\approx 187.14171$$\n\n**Rounding:**\nRounding to the nearest cent (2 decimal places), we get:\n$$\\text{Difference} = \\$187.14$$\n\n\\boxed{187.14}'
+closed s2m306122 117
+closed s2m307047 749
+closed s2fz187519 521
+math [(661713, 15), (666101, 24), (657323, 13)]
+both finished thinking gain -46192
+zebra [(2866664, 38), (3835350, 62), (2985773, 32)]
+both finished thinking gain 749045
+early 616 550
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; python -B - "$D" <<'"'PY'
+import numpy as np,json,sys,subprocess,glob,collections
+D=sys.argv[1]
+def rows(files,pattern):
+ return map(json.loads,subprocess.Popen(['grep','-h',pattern]+sorted(glob.glob(files)),stdout=subprocess.PIPE).stdout)
+A,H,E=[{r['id']:r for r in rows((D+'/../' if a=='A8' else '')+'results/pu_'+a+'_*.jsonl','\"id\"')} for a in ['A8','HX','EE']]
+K=sorted(A)
+assert len(K)==634 and A.keys()==H.keys()==E.keys()
+def s(r):return 'C' if r['hit_cap'] else 'Y' if r['value'] else 'W'
+def l(r):return r['n_gen']
+def raw(p,ids=K):return {r['group']:r for r in rows(D+p,'\"group\": \"'+('\\\\('+'\\\\|'.join(ids)+'\\\\)\"' if len(ids)<100 else 's2')) if r['group'] in ids}
+
+from tokenizers import Tokenizer
+T=Tokenizer.from_file(D+'/../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+for r in raw('/s5/A8_0?.jsonl',['s2fz187293']).values():print(A[r['group']],r['meta']['gold'],T.decode(r['gen'][-200:],skip_special_tokens=False))
+import math
+for n,x in [(33,11),(33,12),(32,11)]:print(2*sum(math.comb(n,j) for j in range(x+1))/2**n)
+for i in K:
+ if s(A[i])+s(E[i])=='CY':continue
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 736ms:
+{'task': 'zebra', 'arm': 'A8', 'id': 's2fz187293', 'idx': 187293, 'seed': 349294, 'value': 0.0, 'cell_acc': 0.9166666666666666, 'parsed': True, 'hit_cap': False, 'n_in': 779, 'n_gen': 6156} {'header': ['House', 'Name', 'Birthday', 'Pet', 'FavoriteSport'], 'rows': [['1', 'Peter', 'sept', 'hamster', 'baseball'], ['2', 'Alice', 'mar', 'cat', 'basketball'], ['3', 'Arnold', 'feb', 'rabbit', 'swimming']]} House 3) has birthday Feb. From Clue 1, Mar is not in House 1. House 1 cannot be Feb (it's Feb in House 3). Therefore, House 1 has Sep, and House 2 has Mar.",
+    "solution": {
+        "House 1": {
+            "Name": "Peter",
+            "Birthday": "sep",
+            "Pet": "hamster",
+            "FavoriteSport": "baseball"
+        },
+        "House 2": {
+            "Name": "Alice",
+            "Birthday": "mar",
+            "Pet": "cat",
+            "FavoriteSport": "basketball"
+        },
+        "House 3": {
+            "Name": "Arnold",
+            "Birthday": "feb",
+            "Pet": "rabbit",
+            "FavoriteSport": "swimming"
+        }
+    }
+}<|im_end|>
+0.08014331245794892
+0.16275565745308995
+0.11018416518345475
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; python -B - "$D" <<'"'PY'
+import numpy as np,json,sys,subprocess,glob,collections
+D=sys.argv[1]
+def rows(files,pattern):
+ return map(json.loads,subprocess.Popen(['grep','-h',pattern]+sorted(glob.glob(files)),stdout=subprocess.PIPE).stdout)
+A,H,E=[{r['id']:r for r in rows((D+'/../' if a=='A8' else '')+'results/pu_'+a+'_*.jsonl','\"id\"')} for a in ['A8','HX','EE']]
+K=sorted(A)
+assert len(K)==634 and A.keys()==H.keys()==E.keys()
+def s(r):return 'C' if r['hit_cap'] else 'Y' if r['value'] else 'W'
+def l(r):return r['n_gen']
+def raw(p,ids=K):return {r['group']:r for r in rows(D+p,'\"group\": \"'+('\\\\('+'\\\\|'.join(ids)+'\\\\)\"' if len(ids)<100 else 's2')) if r['group'] in ids}
+
+for t in ['math','zebra','all']:
+ for lo,hi in [(0,8192),(8192,12288),(12288,16385)]:
+  k=[i for i in K if t in ('all',A[i]['task']) and not E[i]['hit_cap'] and lo<=l(E[i])<hi]
+  print(t,lo,len(k),sum(A[i]['hit_cap'] for i in k))
+print([i for i in K if s(A[i])+s(E[i])+s(H[i])=='CYC'])
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a3
+ succeeded in 10ms:
+math 0 52 2
+math 8192 12 3
+math 12288 10 5
+zebra 0 436 1
+zebra 8192 61 5
+zebra 12288 16 5
+all 0 488 3
+all 8192 73 8
+all 12288 26 10
+['s2fz187142', 's2fz187412', 's2fz187460', 's2fz187471', 's2fz187473', 's2fz187525', 's2fz187530', 's2m306136', 's2m306728', 's2m306962', 's2m307047', 's2m307072']
+
+codex
+**STRONG. Proceed with P2 and PW.** A8 recovers 114% of the observed HX-to-exact length gap while improving accuracy. The recovery is overwhelmingly a Zebra result. Keep the frozen pooled decision, but report the head-group contrasts separately by task.
+
+### Paired results
+
+All 634 raw triples match on prompt tokens, seed, generation limit and gold. I verified generated lengths and stopping flags against the graded rows.
+
+| Metric | HX1017+quad | A8 | Exact |
+|---|---:|---:|---:|
+| Mean tokens | 7,499 | 5,949 | 6,145 |
+| Correct | 531 | 575 | 586 |
+| Capped | 92 | 56 | 47 |
+| Finished wrong | 11 | 3 | 1 |
+
+The frozen paired bootstrap gives **GA = 1,550 tokens [1,300, 1,798]**, comfortably clearing 677. Accuracy improves 6.94 percentage points [4.42, 9.46] against HX.
+
+A8 is **not distinguishable from exact on any pooled primary metric** at the frozen 95% level. A8 minus exact is −195 tokens [−405, 10], −1.74 accuracy points [−3.47, 0], and +1.42 cap points [−0.32, 3.15]. This leaves meaningful accuracy harm possible.
+
+Zebra saves 1,808 tokens/item against HX and gains 37 correct answers. Math costs 54 extra tokens/item and gains seven correct answers. Among 474 Zebra pairs that both finish, A8 saves 781,500 tokens, including 749,045 before `</think>`. Shorter reasoning carries the recovery even without cap transitions.
+
+### The 21 A8-only caps against exact
+
+All 21 are correct under exact. Twelve also cap under HX, marked **\*** below. IDs share the indicated prefix.
+
+- `s2fz187` — 142*, 296, 325, 412*, 455, 460*, 471*, 473*, 525*, 530*, 533.
+- `s2m` — 304999, 305594, 305625, 306122, 306136*, 306249, 306728*, 306962*, 307047*, 307072*.
+
+Nineteen never emit `</think>`. The other two, 306122 and 307047, leave only 117 and 749 tokens for their unfinished answers. Decoded tails show renewed case analysis, verification and second-guessing. For example, 187455 is drafting JSON inside reasoning, while 306249 explicitly reopens a projection calculation.
+
+**Exploratory:** A8 caps on 3/488 exact finishes below 8,192 tokens, 8/73 between 8,192 and 12,287, and 10/26 above that. Limited remaining budget explains much of the vulnerability. Conversely, A8 finishes 12 exact caps. Sampling-path variation remains a credible rival to systematic residual codec damage.
+
+```text
+answer: STRONG. HX−A8 = 1,550 [1,300, 1,798] tokens versus 677 required. A8 gains 44 correct over HX and trails exact by 11.
+from: out/s5/A8_0?.jsonl, out/ex/ex_0?.jsonl, out/s2/HX_s2*_0?.jsonl and results/pu_{A8,HX,EE}_*.jsonl. Paired savings = (987,408 Zebra − 4,775 math)/634. Bootstrap 10,000, rng 0.
+rival: Residual 8-bit error versus ordinary trajectory variation on long items remains unresolved.
+next: Run frozen P2/PW. Positive G2−GW CI favors two-bit heads, negative favors wider heads, overlap leaves priority unresolved. Require accuracy recovery and use interaction to decide whether additive head pricing is justified.
+```
+tokens used
+25,904
+**STRONG. Proceed with P2 and PW.** A8 recovers 114% of the observed HX-to-exact length gap while improving accuracy. The recovery is overwhelmingly a Zebra result. Keep the frozen pooled decision, but report the head-group contrasts separately by task.
+
+### Paired results
+
+All 634 raw triples match on prompt tokens, seed, generation limit and gold. I verified generated lengths and stopping flags against the graded rows.
+
+| Metric | HX1017+quad | A8 | Exact |
+|---|---:|---:|---:|
+| Mean tokens | 7,499 | 5,949 | 6,145 |
+| Correct | 531 | 575 | 586 |
+| Capped | 92 | 56 | 47 |
+| Finished wrong | 11 | 3 | 1 |
+
+The frozen paired bootstrap gives **GA = 1,550 tokens [1,300, 1,798]**, comfortably clearing 677. Accuracy improves 6.94 percentage points [4.42, 9.46] against HX.
+
+A8 is **not distinguishable from exact on any pooled primary metric** at the frozen 95% level. A8 minus exact is −195 tokens [−405, 10], −1.74 accuracy points [−3.47, 0], and +1.42 cap points [−0.32, 3.15]. This leaves meaningful accuracy harm possible.
+
+Zebra saves 1,808 tokens/item against HX and gains 37 correct answers. Math costs 54 extra tokens/item and gains seven correct answers. Among 474 Zebra pairs that both finish, A8 saves 781,500 tokens, including 749,045 before `</think>`. Shorter reasoning carries the recovery even without cap transitions.
+
+### The 21 A8-only caps against exact
+
+All 21 are correct under exact. Twelve also cap under HX, marked **\*** below. IDs share the indicated prefix.
+
+- `s2fz187` — 142*, 296, 325, 412*, 455, 460*, 471*, 473*, 525*, 530*, 533.
+- `s2m` — 304999, 305594, 305625, 306122, 306136*, 306249, 306728*, 306962*, 307047*, 307072*.
+
+Nineteen never emit `</think>`. The other two, 306122 and 307047, leave only 117 and 749 tokens for their unfinished answers. Decoded tails show renewed case analysis, verification and second-guessing. For example, 187455 is drafting JSON inside reasoning, while 306249 explicitly reopens a projection calculation.
+
+**Exploratory:** A8 caps on 3/488 exact finishes below 8,192 tokens, 8/73 between 8,192 and 12,287, and 10/26 above that. Limited remaining budget explains much of the vulnerability. Conversely, A8 finishes 12 exact caps. Sampling-path variation remains a credible rival to systematic residual codec damage.
+
+```text
+answer: STRONG. HX−A8 = 1,550 [1,300, 1,798] tokens versus 677 required. A8 gains 44 correct over HX and trails exact by 11.
+from: out/s5/A8_0?.jsonl, out/ex/ex_0?.jsonl, out/s2/HX_s2*_0?.jsonl and results/pu_{A8,HX,EE}_*.jsonl. Paired savings = (987,408 Zebra − 4,775 math)/634. Bootstrap 10,000, rng 0.
+rival: Residual 8-bit error versus ordinary trajectory variation on long items remains unresolved.
+next: Run frozen P2/PW. Positive G2−GW CI favors two-bit heads, negative favors wider heads, overlap leaves priority unresolved. Require accuracy recovery and use interaction to decide whether additive head pricing is justified.
+```
