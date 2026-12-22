@@ -327,3 +327,7 @@
 {"run_id": "E-0187-r57", "event": "started", "pid": 1324397}
 {"run_id": "E-0187-r58", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T21:51:15", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "log": "experiments/E-0187/runs/r58/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6c_3 'bash code/run187s6.sh c03 c07 c11 c15 '", "code_rev": "2ccad7582c746054", "git": "dae4a0efe", "status": "running", "note": "step 6c: late stop / swap on HX texts still open 4,096 tokens after the solved grid, batches c03 c07 c11 c15 ", "eta": "2026-12-22T22:27"}
 {"run_id": "E-0187-r58", "event": "started", "pid": 1324416}
+{"run_id": "E-0187-slurm-s6c_1", "event": "started", "where": "slurm n101", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:51:34+09:00"}
+{"run_id": "E-0187-slurm-s6c_2", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:51:34+09:00"}
+{"run_id": "E-0187-slurm-s6c_0", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:51:51+09:00"}
+{"run_id": "E-0187-slurm-s6c_3", "event": "started", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:52:04+09:00"}

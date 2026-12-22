@@ -1,4 +1,5 @@
 2026-12-22 21:45 hourly check
+ENDED 12-22 21:52 read E-0187 a4: read reads/a4/read.md whole beside your own reading; one notebook line says where they differ and what decides it
 REVIEW 1222-2145: choose a direction with `python3 scripts/lab.py choose 1222-2145 ...` (process/review/1222-2145/findings.md)
 ENDED 12-22 21:47 E-0187-r54 done rc=0: read its result and take the next step
 ENDED 12-22 21:46 E-0187-r53 done rc=0: read its result and take the next step
