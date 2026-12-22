@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh s6c_1 'bash code/run187s6.sh c01 c05 c09 c13 '

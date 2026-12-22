@@ -16,3 +16,16 @@ Zebra has a gold grid and explicit clues, so a statement in the text can be chec
 ## Asked
 The mechanism between read error and the unfinished text: what does the model get wrong at the moment it reads a corrupted state (a wrongly recalled clue,
 a lost deduction, a repeated check), a measurement that would prove or kill it, and the state quantity that would then be the right target of a codec / cost.
+# UPDATE 2026-12-22 22:10 (supersedes "Asked" above)
+- 6a (exploratory, 546 Zebra texts): HX's extra length is repetition of cells already right (+46 per text), not wrong facts (14.1 vs 14.0); 2/3 of it comes after a right grid.
+- 6b (frozen, 80 items x 3 seeds, same forced text to the solved grid, tokens to </think> up to 8,192): HX 4,517, exact 3,577. Later writes (HX - ST) +1,422 [1,091, 1,743];
+  GDN error stored at that point (ST - SW) -485 [-760, -205]; KV history +3 [-246, 247]. ST = the deployed state with its error, exact updates afterwards: closed 99.6 % (HX 88.8 %).
+  So error that KEEPS ARRIVING lengthens the text; error already stored does not.
+- Q9 (one commit per 9 writes, each about 5.9x larger, forced KL halved) is no shorter. Not yet run with the 6b design.
+- Prior work: the scale runaway and its removal by an fp-state scale (arXiv 2610.15139); RTN errors of successive writes reinforce, stochastic rounding removes the cross terms in expectation
+  (arXiv 2611.01864 Prop 3); overthinking after weight PTQ (2606.00206). No published link found between recurrent-state re-encoding and post-solution length.
+- Bounds: same ~7 MB per sequence; benchmark-free cost; no width swaps by head group; sampler fixed.
+## Asked now
+1. The mechanism: why does arriving error, but not standing error of the same state, keep the search going? Separate at least: size of the new error, its changing at every write (a moving
+   readout), its accumulation over the next thousands of tokens, and noise at decision tokens. Give the cheapest test that kills each.
+2. Only if the mechanism allows it: a write rule at equal bytes that removes that property, with the nearest published method and what differs.

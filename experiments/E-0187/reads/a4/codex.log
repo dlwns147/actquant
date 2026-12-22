@@ -346,3 +346,508 @@ code/br184q.py:30:# (3) stopq / eff_from / f32_from read the stored state in tor
 77:    for k in ('false', 'flip', 'q_alt', 'repeat', 'quotes', 'marks'): print('HX-EE per text', k, ci(A['HX'][k], A['EE'][k]))
 {'item': 'zebra|e187-2x5-126', 'idx': 187126, 'task': 'zebra', 'gold': {'header': ['House', 'Name', 'Birthday', 'HouseStyle', 'Cigar', 'CarModel'], 'rows': [['1', 'Carol', 'jan', 'victorian', 'yellow monster', 'ford f150'], ['2', 'Bob', 'feb', 'mediterranean', 'pall mall', 'toyota camry']]}, 'label': 'fresh', 'plan': 'HX1017', 'bin': None, 'level': 'zebra', 'subject': '2*5', 'arm': 'EX', 's': 0, 't': 549}
 
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; export D; python -B - <<'PY'
+import json,glob,numpy as np,os
+from tokenizers import Tokenizer
+D=os.environ['D']
+T=Tokenizer.from_file(D+'/../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+te=T.token_to_id('</think>')
+B=json.load(open('results/boundary187.json'))
+A=['EX','SW','ST','HX']; data={}; P={}; G={}
+for f in glob.glob(D+'/s6/s6_??.jsonl'):
+ for r in map(json.loads,open(f)):
+  i=r['group'];s=r['meta']['s'];a=A.index(r['meta']['arm']);t=r['t_b'];g=r['gen']; n=g[t:]
+  assert P.setdefault(i,g[:t])==g[:t] and t==B[i]['HX']['t'] and r['seed']==610000+1000*s+int(i[-3:])
+  assert te in n or len(n)==8192
+  data[i,s,a]=n[:n.index(te)] if te in n else n
+  G[i]=r['meta']['gold']
+I=sorted(P)
+X=np.array([[[len(data[i,s,a]) for a in range(4)] for s in range(3)] for i in I])
+ix=np.random.default_rng(0).integers(0,80,(10000,80))
+def ci(d):return np.round([d.mean(),*np.percentile(d[ix].mean(1),[2.5,97.5])],1)
+def dec(g):return T.decode(g,skip_special_tokens=False)
+M=X.mean(1)
+print(M.mean(0),(X<8192).sum((0,1)))
+for a,b in [(3,0),(3,2),(2,1),(1,0),(2,0)]:
+ d=M[:,a]-M[:,b];print(a,b,ci(d),(d>0).sum(),np.median(d), (X[:,:,a]-X[:,:,b]).mean(0))
+for k in ['EE','HX']:
+ Y=np.array([min(B[i][k]['rem'],8192) for i in I]);print(k,Y.mean(),ci(M[:,0]-Y),ci(M[:,3]-Y))
+ if k=='EE':E=Y
+print(ci(Y-E))
+for h in [2048,4096,6144,8192]:
+ Z=X.clip(max=h).mean(1);print(h,Z.mean(0),ci(Z[:,3]-Z[:,0]))
+for x in [0,1]:
+ for y in [0,1]:
+  mask=((X[:,:,0]==8192)==x)&((X[:,:,3]==8192)==y);print(x,y,mask.sum(),(X[:,:,3]-X[:,:,0])[mask].sum()/240)
+for j,s in [np.unravel_index(np.argmax(k*(X[:,:,3]-X[:,:,0])),(80,3)) for k in [1,-1]]:
+ i=I[j];print(i,s,X[j,s],dec(P[i][-80:]))
+ for a in [0,3]:print(dec(data[i,s,a][-145:]))
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ exited 1 in 2822ms:
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+AssertionError
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; export D; python -B - <<'PY'
+import json,glob,numpy as np,os
+from tokenizers import Tokenizer
+D=os.environ['D']
+T=Tokenizer.from_file(D+'/../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+te=T.token_to_id('</think>')
+B=json.load(open('results/boundary187.json'))
+A=['EX','SW','ST','HX']; data={}; P={}; G={}
+for f in glob.glob(D+'/s6/s6_??.jsonl'):
+ for r in map(json.loads,open(f)):
+  i=r['group'];s=r['meta']['s'];a=A.index(r['meta']['arm']);t=r['t_b'];g=r['gen']; n=g[t:]
+  assert P.setdefault(i,g[:t])==g[:t] and t==B[i]['HX']['t'] and r['seed']==610000+1000*s+int(i[-3:])
+  if te not in n and len(n)"'!=8192: print(r['"'rid'],len(n),r['stopped'],T.decode(n[-20:]))
+  data[i,s,a]=n[:n.index(te)] if te in n else [0]*8192
+  G[i]=r['meta']['gold']
+I=sorted(P)
+X=np.array([[[len(data[i,s,a]) for a in range(4)] for s in range(3)] for i in I])
+ix=np.random.default_rng(0).integers(0,80,(10000,80))
+def ci(d):return np.round([d.mean(),*np.percentile(d[ix].mean(1),[2.5,97.5])],1)
+def dec(g):return T.decode(g,skip_special_tokens=False)
+print(X.mean((0,1)))
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 5383ms:
+s2fz187132_HX_s1 8184 True Model": "ford f150"
+        }
+    }
+}
+```
+s2fz187268_HX_s2 6790 True ",
+            "Animal": "bird"
+        }
+    }
+}
+```
+s2fz187503_HX_s0 6330 True  "Name", "Occupation".
+Matches the example format.
+
+Ready to generate response.
+[3577.4        3579.94583333 3094.9125     4516.85      ]
+
+codex
+I found three HX continuations that stopped before 8,192 tokens without `</think>`. I’ll use the frozen scoring rule and check whether counting their actual lengths changes the conclusion.
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; export D; python -B - <<'PY'
+import json,glob,numpy as np,os
+from tokenizers import Tokenizer
+D=os.environ['D']
+T=Tokenizer.from_file(D+'/../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+te=T.token_to_id('</think>')
+B=json.load(open('results/boundary187.json'))
+A=['EX','SW','ST','HX']; data={}; P={}; G={}
+for f in glob.glob(D+'/s6/s6_??.jsonl'):
+ for r in map(json.loads,open(f)):
+  i=r['group'];s=r['meta']['s'];a=A.index(r['meta']['arm']);t=r['t_b'];g=r['gen']; n=g[t:]
+  assert P.setdefault(i,g[:t])==g[:t] and t==B[i]['HX']['t'] and r['seed']==610000+1000*s+int(i[-3:])
+  if te not in n and len(n)"'!=8192: print(r['"'rid'],len(n),r['stopped'],T.decode(n[-20:]))
+  data[i,s,a]=n[:n.index(te)] if te in n else [0]*8192
+  G[i]=r['meta']['gold']
+I=sorted(P)
+X=np.array([[[len(data[i,s,a]) for a in range(4)] for s in range(3)] for i in I])
+ix=np.random.default_rng(0).integers(0,80,(10000,80))
+def ci(d):return np.round([d.mean(),*np.percentile(d[ix].mean(1),[2.5,97.5])],1)
+def dec(g):return T.decode(g,skip_special_tokens=False)
+M=X.mean(1)
+print(M.mean(0),(X<8192).sum((0,1)))
+for a,b in [(3,0),(3,2),(2,1),(1,0),(2,0)]:
+ d=M[:,a]-M[:,b];print(a,b,ci(d),(d>0).sum(),np.median(d), (X[:,:,a]-X[:,:,b]).mean(0))
+for k in ['EE','HX']:
+ Y=np.array([min(B[i][k]['rem'],8192) for i in I]);print(k,Y.mean(),ci(M[:,0]-Y),ci(M[:,3]-Y))
+ if k=='EE':E=Y
+print(ci(Y-E))
+for h in [2048,4096,6144,8192]:
+ Z=X.clip(max=h).mean(1);print(h,Z.mean(0),ci(Z[:,3]-Z[:,0]))
+for x in [0,1]:
+ for y in [0,1]:
+  mask=((X[:,:,0]==8192)==x)&((X[:,:,3]==8192)==y);print(x,y,mask.sum(),(X[:,:,3]-X[:,:,0])[mask].sum()/240)
+for j,s in [np.unravel_index(np.argmax(k*(X[:,:,3]-X[:,:,0])),(80,3)) for k in [1,-1]]:
+ i=I[j];print(i,s,X[j,s],dec(P[i][-80:]))
+ for a in [0,3]:print(dec(data[i,s,a][-145:]))
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 5583ms:
+s2fz187132_HX_s1 8184 True Model": "ford f150"
+        }
+    }
+}
+```
+s2fz187268_HX_s2 6790 True ",
+            "Animal": "bird"
+        }
+    }
+}
+```
+s2fz187503_HX_s0 6330 True  "Name", "Occupation".
+Matches the example format.
+
+Ready to generate response.
+[3577.4        3579.94583333 3094.9125     4516.85      ] [238 237 239 213]
+3 0 [ 939.4  623.  1250.5] 60 914.3333333333336 [ 496.9875 1201.7125 1119.65  ]
+3 2 [1421.9 1091.1 1743. ] 67 1502.0 [1050.9875 1657.0625 1557.7625]
+2 1 [-485.  -759.9 -205.3] 21 -548.6666666666665 [-426.5125 -520.5375 -508.05  ]
+1 0 [   2.5 -245.7  246.9] 43 93.83333333333348 [-127.4875   65.1875   69.9375]
+2 0 [-482.5 -742.1 -224.2] 27 -474.16666666666663 [-554.     -455.35   -438.1125]
+EE 3690.6375 [-113.2 -551.7  314.5] [ 826.2  374.7 1279.4]
+HX 4531.2 [ -953.8 -1378.   -542.6] [ -14.3 -475.4  438.2]
+[ 840.6  327.3 1365.6]
+2048 [1902.57916667 1904.12083333 1816.8        1954.05416667] [ 51.5   3.4 104.4]
+4096 [3114.94583333 3055.41666667 2847.3875     3380.17916667] [265.2 108.2 428.7]
+6144 [3519.97916667 3491.79583333 3071.04166667 4176.3       ] [656.3 390.9 915.4]
+8192 [3577.4        3579.94583333 3094.9125     4516.85      ] [ 939.4  623.  1250.5]
+0 0 212 562.8583333333333
+0 1 26 382.8666666666667
+1 0 1 -6.275
+1 1 1 0.0
+s2fz187510 0 [1457 2698 2449 7265] :
+  - Peter must be > 5, but House 6 is Bob. No room for Peter. Impossible.
+- If Alice is in House 1:
+  - Clue 6 says Alice is not in House 1. So this is impossible.
+
+So the only valid assignment for names is:
+- House 1: Eric
+- House 4: Alice
+: Name=Eric, Birthday=May
+House 2: Name=Carol, Birthday=Feb
+House 3: Name=Arnold, Birthday=Sept
+House 4: Name=Alice, Birthday=Mar
+House 5: Name=Peter, Birthday=April
+House 6: Name=Bob, Birthday=Jan
+
+Just verifying the "Birthday" values are strings.
+Input list: `may`, `feb`, `sept`, `mar`, `april`, `jan`.
+My values match.
+Input list names: `Eric`, `Carol`, `Arnold`, `Alice`, `Peter`, `Bob`.
+My values match.
+
+Ready to write the response.
+
+4, H5: Eric, Alice, Peter.
+12. Alice != H1 (Clue 6).
+13. Peter > Alice (Clue 5).
+14. If Alice = H4, Peter = H5. If Alice = H5, Peter > 5 means Peter = H6 (taken by Bob). So Alice must be H4, Peter = H5.
+15. Eric = H1.
+
+Solution:
+H1: Eric, may
+H2: Carol, feb
+H3: Arnold, sept
+H4: Alice, mar
+H5: Peter, april
+H6: Bob, jan
+
+Seems perfect.
+
+s2fz187253 0 [7594 1466  762 1854]    This leaves Pall Mall for House 2.
+
+**Now let's check Clue 4 with this setup:**
+*   House 1 Cigar = Dunhill.
+*   Clue 4 says Dunhill (H1) and Green are next to each other.
+*   The neighbor of House 1 is House 2. So House 2 must be Green.
+ not H3).
+Then H2 is Blue.
+Then Green is neighbor of Dunhill (H3) -> H2.
+So H2 is Green.
+Contradiction (Blue vs Green).
+So Dunhill cannot be H3.
+So Dunhill is H1.
+This confirms the logic is sound.
+
+Final check: "The Dunhill smoker is not in the second house."
+If Dunhill is H1. Not in H2. OK.
+If Dunhill is H3. Not in H2. OK.
+But we ruled out Dunhill is H3.
+So Dunhill is H1.
+Consistent.
+
+Okay, writing the response.
+
+1. Summary: House 1 (Alice, Red, Dunhill), House 2 (Peter, Green, Pall Mall), House 3 (Bob, Blue, Blue Master).
+
+This reasoning path is logical and verifiable.
+
+Wait, let me double check the deduction of names again.
+Clue 1: Alice is in House 1.
+Clue 3: Bob is not in House 2.
+House 1 is Alice. House 2 is not Bob. So Bob is either House 2 or House 3. Since not House 2, Bob is House 3.
+Therefore House 2 is Peter. Correct.
+
+Let me write out the JSON response.
+
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; grep -nE '"'^[''^ ]|''^    (for|if|return)'"' code/textfail187.py | head -28; grep -nE 'prefill|mode|tk =|apply|decode' code/br185.py; grep -nE 'prefill|mode|eff_state' code/br184q.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 0ms:
+1:"""textfail187.py: what goes wrong in the text? CPU, existing Zebra generations (546 items x EE / HX / Q9 / A8), exploratory (ideas i3, T1).
+2:Per text: clue quotes ("Clue N: <quote>") matched to the prompt clue N (verbatim / of another clue / altered), one-line house-attribute assertions without hypothetical words checked
+3:against gold (first correct, repeat, false, flip = a cell last asserted correctly now asserted false), hesitation markers, and t_solve = first point where the running grid
+4:(last assertion per cell) has >= 80 % of cells and none false. Positions: characters scaled to tokens. Limits: regex; false assertions inside an open case branch are counted in every arm alike."""
+5:import json, re, sys
+6:import numpy as np
+7:from tokenizers import Tokenizer
+8:D = '/data-store1/leesangjun/SSD/SJ/actquant_rloop/'; ARMS = ('EE', 'HX', 'Q9', 'A8')
+9:T = Tokenizer.from_file(D + 'models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+10:norm = lambda s: re.sub(r'[^a-z0-9 ]+', '', s.lower().replace('-', ' ')).strip()
+11:HYP = re.compile(r"\b(if|assume|assuming|suppose|case|option|scenario|could|might|may|maybe|possib|either|or|cannot|can't|not|isn't|try|test|hypothes|would|should|unless|contradict|wait)\w*|≠|!=|\?|/", re.I)
+12:MARK = re.compile(r"\b(wait|but|alternatively|however|actually|hmm|let me re|let's re|re-?read|re-?check|double.?check)\b", re.I)
+13:QU = re.compile(r'clue\s*#?(\d+)\s*(?:\([^)]{0,30}\))?\**\s*[:：]\**\s*["“*]*([^\n"”*]{15,220})', re.I)
+14:def prompts():
+16:    for i in range(8):
+21:    return P
+22:def lev_ok(q, c):
+24:def feats(r, clues, gold):
+29:    for m in QU.finditer(t):
+40:    for line in t.split('\n'):
+58:    return o, alt
+59:if __name__ == '__main__':
+61:    for a in ARMS:
+68:    for nm, u, v in (('altered quote / quote', 'q_alt', 'quotes'), ('swapped quote / quote', 'q_swap', 'quotes'), ('false / 1K tok', 'false', 'n'), ('flip / 1K tok', 'flip', 'n'), ('repeat / 1K tok', 'repeat', 'n'), ('quotes / 1K tok', 'quotes', 'n'), ('marks / 1K tok', 'marks', 'n')):
+71:    for a in ('HX', 'Q9', 'A8'):
+75:    for a in ARMS:
+77:    for k in ('false', 'flip', 'q_alt', 'repeat', 'quotes', 'marks'): print('HX-EE per text', k, ci(A['HX'][k], A['EE'][k]))
+79:    if len(sys.argv) > 1:
+1:"""E-0185 branch driver = E-0184 br184q (HX1017 + quad, fixed dither decode in stopq / eff_from) + br184b's driver loop, extended with
+3:  (2) actions  inject:SRC:+1|-1@layers  target f32 slab (mode 0 rows) += s * (state(SRC) - f32(target)) on those layers, read before any
+4:               target is written (state = SRC's f32 slab where SRC is in mode 0, else its effective quad state O + PW terms, fixed decode);
+6:               perturb:SEED:EPS@layers  f32 slab += EPS * rms(row state) * N(0,1) (CPU generator (SEED, layer)) (G0a gate, mode-0 rows);
+8:               qperturb:SEED:EPS@layers (mode-1 rows, PW queue on) newest PW value vector v_7 += EPS rms N(0,1), re-packed fp8; the applied
+29:    return d['f32'][r].clone() if int(d['mode'][r]) == 0 else B.eff_state(ss, d, j, [r])[0]
+32:def apply185(eng, sl, todo, rid2row, hook):
+43:    if std: B.apply_actions(eng, sl, std, rid2row)
+48:            for j in LL: assert int(stA[j]['mode'][r]) == (1 if kind.startswith('q') else 0), ('E-0185', kind, 'wrong row mode', r, j)
+86:    model, tok, rt, wck = lib97.load(); att = H.Engine(model).att
+88:    eng, ctx = EI.build(model, tok, att, label, kv_pick, state, graph=not a.no_graph)
+98:        for j, d in sl.state['S'].items(): d['mode'] = d['mode'].clone()     # per-layer mode tensors (br184b)
+101:            assert x['kind'] == 'Q', 'E-0185: quad rows only (F prefill breaks d170)'
+104:            c1, lg = eng.prefill(it['ids']); sl.join(r, c1, len(it['ids'])); del c1
+105:            for d in sl.state['S'].values(): d['mode'][r] = 1
+107:            tk = smp(lg.view(1, -1), [(it, 0)])[0]
+108:            if x['hist'] and len(x['hist']) > 0 and (x['t_b'] > 0 or x['after'] == 'forced'): tk = int(x['hist'][0])
+141:            if todo: apply185(eng, sl, todo, rid2row, hook)
+152:            tk = smp(lg.reshape(MF, -1), [(sl.items[r], len(sl.items[r]['_gen'])) if sl.items[r] is not None else None for r in range(MF)])
+3: (1) d170.install() before the engine is built (as run170.py), so prefill encodes, join counters (TT) and the 2-bit dither phases exist;
+4: (2) ls126.step_ls passes d170.kw(j, d) to the S-plan (msel = 1) launch and calls d170.after(j), so mode-1 rows are encoded with the quad phase of
+6:Limits: F rows (no piece quantisation) break d170's prefill encode-count assertion -> Q rows only; reencode (fit_codes on the f32 slab) would use the
+7: prefill-time phase, not the row's TT -> not used (rescue arms only: stopq / stopq@layers).
+8:Parity check (required before use): E126_LS=0 (plain quad engine) vs LS on with every row in mode 1 must be bitwise equal at the same MF.
+21:    mode = d['mode']
+22:    GS.step(qc, kc, vc, gc, bc, o, L, d, SS, L.xcls, l2, m, Hh, Hk, DK, DV, MM, NW=NW, nw=NWC, per=PER, mode=mode, msel=1, **d170.kw(j, d))
+23:    L32, d32 = ls126.lay32(L, d, mode.shape[0])
+24:    GS.step(qc, kc, vc, gc, bc, o, L32, d32, SS, L32.xcls, l2, m, Hh, Hk, DK, DV, MM, NW=NW, nw=NWC, per=None, mode=mode, msel=0, qsh=0)
+30:# (3) stopq / eff_from / f32_from read the stored state in torch (br184b.eff_state -> engine98y._dec_torch), which decodes width-2 codes as plain
+33:#     state carrying a one-shot dither-sized error (bug found 2026-12-21 by the mode-0 / Rall < RJ investigation). E184_QDEC=0 restores the old decode.
+35:_eff0 = B.eff_state
+38:def eff_state_q(ss, d, j, rows):
+49:B.eff_state = eff_state_q
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; export D; python -B - <<'PY'
+import json,glob,numpy as np,os
+from tokenizers import Tokenizer
+D=os.environ['D']
+T=Tokenizer.from_file(D+'/../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+te=T.token_to_id('</think>')
+B=json.load(open('results/boundary187.json'))
+A=['EX','SW','ST','HX']; F={};data={}; P={}; G={}
+for f in glob.glob(D+'/s6/s6_??.jsonl'):
+ for r in map(json.loads,open(f)):
+  i=r['group'];s=r['meta']['s'];a=A.index(r['meta']['arm']);t=r['t_b'];g=r['gen']; n=g[t:]
+  assert P.setdefault(i,g[:t])==g[:t] and t==B[i]['HX']['t'] and r['seed']==610000+1000*s+int(i[-3:])
+  if te not in n and len(n)"'!=8192: print(r['"'rid'],len(n),r['stopped'],T.decode(n[-20:]))
+  data[i,s,a]=n[:n.index(te)] if te in n else n
+  F[i,s,a]=dec0=T.decode(n[n.index(te)+1:],skip_special_tokens=False) if te in n else ''
+  G[i]=r['meta']['gold']
+I=sorted(P)
+X=np.array([[[len(data[i,s,a]) if F[i,s,a] or len(data[i,s,a])<6000 else 8192 for a in range(4)] for s in range(3)] for i in I])
+ix=np.random.default_rng(0).integers(0,80,(10000,80))
+def ci(d):return np.round([d.mean(),*np.percentile(d[ix].mean(1),[2.5,97.5])],1)
+def dec(g):return T.decode(g,skip_special_tokens=False)
+print(F[I[0],0,0][:550]);print(X.mean((0,1)));print([dec(data[i,s,3][-65:]) for i,s,a in F if a==3 and len(data[i,s,a])==8192][:3])
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 6331ms:
+s2fz187132_HX_s1 8184 True Model": "ford f150"
+        }
+    }
+}
+```
+s2fz187268_HX_s2 6790 True ",
+            "Animal": "bird"
+        }
+    }
+}
+```
+s2fz187503_HX_s0 6330 True  "Name", "Occupation".
+Matches the example format.
+
+Ready to generate response.
+
+
+{
+    "reasoning": "There are 2 houses, numbered 1 (left) and 2 (right). Clue 1 states that the person whose mother's name is Sarah is somewhere to the left of Carol. Since there are only two houses, for one person to be to the left of another, the person with mother Sarah must occupy House 1, and Carol must occupy House 2. Since Carol is in House 2, the other person, Eric, must be in House 1. Because the person in House 1 has a mother named Sarah, Eric's mother is Sarah. This leaves Janelle as the mother for Carol in House 2.",
+    "solution
+[3577.4        3579.94583333 3094.9125     4516.85      ]
+[' specific brand. But in context of other puzzles (like the Einstein riddle variants), "smokes blends" is a standard category. Given the bullet list says `blends`, `prince`, `blue master`, `pall mall`, these are the 4 brands. So I will treat "blends" as', ' is Brit, and Carol (who is a specific person) must be somewhere...". Actually, it\'s simpler: House 1 is Carol, House 2 is Peter, House 3 is Bob. Nationalities: Swede, Dane, Brit. Since House 2 is Dane and House 3 is Brit, House', '`, `Peter`, `Bob`).\nNationalities: `swede`, `dane`, `brit` (lowercase in prompt list).\nMusic: `jazz`, `country`, `classical`.\nVacation: `cruise`, `beach`, `city`.\n\nOkay, proceeding with the output']
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; grep -nE 'solution|House ' code/*score*.py |head -15; grep -n 'EE\\|stopq' code/mkspecs187*.py |head -10" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 0ms:
+code/mkspecs187.py:5:  HX-plan jobs (plan HX1017):  EX (stopq@all at t_b = exact state from the deployed state at t_b), R0 (deployed, stats), Z1 (D p=1 force:
+code/mkspecs187.py:7:                               Q9 (stopq@all at t_b, boundary state encoded once (review v2), + Q p=9: queue re-purposed, 6,997,856 B), Q1 (same init, p=1)
+code/mkspecs187.py:41:SQ = [f'stopq@{ALL}']
+code/mkspecs187ex.py:1:"""mkspecs187ex.py: exact-state (EE) arm on the 634 fresh stage-2 items. Rows = the frozen s2 / s2f rows (same prompt, seed, cap) with
+code/mkspecs187ex.py:2:actions = the E-0185 dev-verdict EE action (stopq on all GDN layers); only the 88 fresh MATH of s2_00/01 and all s2f rows. + exsmoke (2 rows, 64 tokens)."""
+code/mkspecs187ex.py:6:act = {json.dumps(r['actions']) for r in R if r['meta'].get('arm') == 'EE'}; assert len(act) == 1, act; act = json.loads(act.pop())
+code/mkspecs187ex.py:7:sched = {json.dumps(r['sched']) for r in R if r['meta'].get('arm') == 'EE'}; assert sched == {'[]'}, sched
+code/mkspecs187ex.py:9:def ex(r): return dict(r, actions=act, rid=r['rid'] + '_EE', group=r['rid'], meta=dict(r['meta'], arm='EE'))
+code/mkspecs187r.py:2:Every history gets two rows, as stage 1: EX (stopq@all at t_b: exact state from the deployed boundary) and R0 (deployed HX1017+quad, hook187
+code/mkspecs187r.py:37:    ex = dict(base, rid=f'{g}_EX', actions=[f'stopq@{ALL}'], klref=None, meta=dict(meta, arm='EX'))
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; export D; python -B - <<'PY'
+import json,glob,numpy as np,os
+from tokenizers import Tokenizer
+D=os.environ['D']
+T=Tokenizer.from_file(D+'/../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+te=T.token_to_id('</think>')
+B=json.load(open('results/boundary187.json'))
+A=['EX','SW','ST','HX']; F={};data={}; P={}; G={}
+for f in glob.glob(D+'/s6/s6_??.jsonl'):
+ for r in map(json.loads,open(f)):
+  i=r['group'];s=r['meta']['s'];a=A.index(r['meta']['arm']);t=r['t_b'];g=r['gen']; n=g[t:]
+  assert P.setdefault(i,g[:t])==g[:t] and t==B[i]['HX']['t'] and r['seed']==610000+1000*s+int(i[-3:])
+  if te not in n and len(n)"'!=8192: print(r['"'rid'],len(n),r['stopped'],T.decode(n[-20:]))
+  data[i,s,a]=n[:n.index(te)] if te in n else n
+  F[i,s,a]=dec0=T.decode(n[n.index(te)+1:],skip_special_tokens=False) if te in n else ''
+  G[i]=r['meta']['gold']
+I=sorted(P)
+X=np.array([[[len(data[i,s,a]) if F[i,s,a] or len(data[i,s,a])<6000 else 8192 for a in range(4)] for s in range(3)] for i in I])
+ix=np.random.default_rng(0).integers(0,80,(10000,80))
+def ci(d):return np.round([d.mean(),*np.percentile(d[ix].mean(1),[2.5,97.5])],1)
+def dec(g):return T.decode(g,skip_special_tokens=False)
+import sys,re
+sys.path.insert(0,'code')
+import textfail187 as tf
+def feat(i,g):
+ o=tf.feats(dict(text=dec(g),n_gen=len(g),hit_cap=False),{},G[i])[0]
+ return np.array([o[k] for k in ['repeat','false','correct_new','marks']])
+print(F[I[0],0,0][535:],G[I[0]])
+Z=np.zeros((80,3,4,4));Q=np.zeros((80,3,4))
+for j,i in enumerate(I):
+ base=feat(i,P[i])
+ for s in range(3):
+  for a in range(4):
+   g=data[i,s,a];Z[j,s,a]=feat(i,P[i]+g)-base
+   try:
+    u=F[i,s,a]; sol=json.JSONDecoder().raw_decode(u[u.index('{'):])[0]['solution']
+    Q[j,s,a]=1+int(all(sol['House '+r[0]][k]==v for r in G[i]['rows'] for k,v in zip(G[i]['header'][1:],r[1:])))
+   except:pass
+print(Z.mean((0,1)),(Q>0).sum((0,1)),(Q==2).sum((0,1)))
+for a in range(4):
+ m=X[:,:,a]>6144;print(a,m.sum(),Z[:,:,a][m].mean(0))
+for k in range(4):print(ci((Z[:,:,3,k]-Z[:,:,0,k]).mean(1)))
+for k in ['EE','HX']:
+ ct=0
+ for r in map(json.loads,open(D+'/../results/rows_'+k+'_zebra.jsonl')):
+  i=r['id']
+  if i not in P:continue
+  g=r['gen_ids'];t=B[i][k]['t'];assert k"'!='"'HX' or P[i]==g[:t]
+  assert B[i][k]['rem']==(g.index(te) if te in g else len(g))-t
+  ct+=1
+ print(k,ct)
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
+ succeeded in 15869ms:
+s2fz187132_HX_s1 8184 True Model": "ford f150"
+        }
+    }
+}
+```
+s2fz187268_HX_s2 6790 True ",
+            "Animal": "bird"
+        }
+    }
+}
+```
+s2fz187503_HX_s0 6330 True  "Name", "Occupation".
+Matches the example format.
+
+Ready to generate response.
+,
+    "solution": {
+        "House 1": {
+            "Name": "Eric",
+            "Mother": "Sarah"
+        },
+        "House 2": {
+            "Name": "Carol",
+            "Mother": "Janelle"
+        }
+    }
+}<|im_end|> {'header': ['House', 'Name', 'Mother'], 'rows': [['1', 'Eric', 'Sarah'], ['2', 'Carol', 'Janelle']]}
+[[ 74.5125       3.84166667   1.14583333  21.3       ]
+ [ 77.65833333   4.4375       1.1375      20.56666667]
+ [ 68.80833333   3.42083333   1.14583333  17.7875    ]
+ [125.90833333   5.5125       1.15416667  22.85416667]] [238 234 239 207] [228 224 234 193]
+0 22 [129.68181818   5.68181818   1.40909091  46.72727273]
+1 22 [137.68181818  11.68181818   1.18181818  49.81818182]
+2 7 [128.14285714   9.           1.57142857  49.71428571]
+3 59 [196.6440678   11.91525424   1.15254237  43.40677966]
+[51.4 42.7 60.3]
+[1.7 0.7 2.9]
+[0. 0. 0.]
+[ 1.6 -1.   4.1]
+EE 80
+HX 80
+
+codex
+The paired results point to later writes. Keeping the stored GDN state and switching to exact updates actually shortened continuations. I’ll check whether the gap persists when both arms return a correct grid.
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out; export D; python -B - <<'PY'
+import json,glob,numpy as np,os
+from tokenizers import Tokenizer
+D=os.environ['D']
+T=Tokenizer.from_file(D+'/../../models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+te=T.token_to_id('</think>')
+B=json.load(open('results/boundary187.json'))
+A=['EX','SW','ST','HX']; F={};data={}; P={}; G={}
+for f in glob.glob(D+'/s6/s6_??.jsonl'):
+ for r in map(json.loads,open(f)):
+  i=r['group'];s=r['meta']['s'];a=A.index(r['meta']['arm']);t=r['t_b'];g=r['gen']; n=g[t:]
+  assert P.setdefault(i,g[:t])==g[:t] and t==B[i]['HX']['t'] and r['seed']==610000+1000*s+int(i[-3:])
+  if te not in n and len(n)"'!=8192: print(r['"'rid'],len(n),r['stopped'],T.decode(n[-20:]))
+  data[i,s,a]=n[:n.index(te)] if te in n else n
+  F[i,s,a]=dec0=T.decode(n[n.index(te)+1:],skip_special_tokens=False) if te in n else ''
+  G[i]=r['meta']['gold']
+I=sorted(P)
+X=np.array([[[len(data[i,s,a]) if F[i,s,a] or len(data[i,s,a])<6000 else 8192 for a in range(4)] for s in range(3)] for i in I])
+ix=np.random.default_rng(0).integers(0,80,(10000,80))
+def ci(d):return np.round([d.mean(),*np.percentile(d[ix].mean(1),[2.5,97.5])],1)
+def dec(g):return T.decode(g,skip_special_tokens=False)
+import sys,re
+sys.path.insert(0,'code')
+import textfail187 as tf
+def feat(i,g):
+ o=tf.feats(dict(text=dec(g),n_gen=len(g),hit_cap=False),{},G[i])[0]
+ return np.array([o[k] for k in ['repeat','false','correct_new','marks']])
+print(F[I[0],0,0][535:],G[I[0]])
+Z=np.zeros((80,3,4,4));Q=np.zeros((80,3,4))
+for j,i in enumerate(I):
+ base=feat(i,P[i])
+ for s in range(3):
+  for a in range(4):
+   pass
+   try:
+    u=F[i,s,a]; sol=json.JSONDecoder().raw_decode(u[u.index('{'):])[0]['solution']
+    Q[j,s,a]=1+int(all(sol['House '+r[0]][k]==v for r in G[i]['rows'] for k,v in zip(G[i]['header'][1:],r[1:])))
+   except:pass
+
+for a,b in [(3,0),(3,2),(2,1)]:
+ m=(Q[:,:,a]==2)&(Q[:,:,b]==2)
+ print(a,b,m.sum(),(X[:,:,a]-X[:,:,b])[m].mean(), ((Q[:,:,a]==2)&(Q[:,:,b]"'!=2)).sum(),((Q[:,:,a]!=2)&(Q[:,:,b]==2)).sum())
+print(Q[I.index("s2fz187510"),0])
+
+PY' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a4
