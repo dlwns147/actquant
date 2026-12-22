@@ -1,1 +1,406 @@
 Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v6
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a29dad-2853-7f70-bafe-da05cc0330b2
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll check the size of `PROMPT.md` first and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v6
+ succeeded in 0ms:
+  23 2029 PROMPT.md
+PROMPT.md
+codex.log
+ideas.txt
+review.md
+step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md; wc -lc ideas.txt review.md step.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v6
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+    1    28 ideas.txt
+    0     0 review.md
+  259 25801 step.md
+  260 25829 total
+
+exec
+/bin/bash -lc "cat ideas.txt; grep -nE '"'^#|goal sentence|''^'"\\*\\*' step.md; cd ../../../..; wc -lc CHARTER.md process/goal_sources.md experiments/E-0187/{log.md,results.jsonl}" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v6
+ succeeded in 0ms:
+experiments/E-0187/ideas/i3
+1:# E-0187 step 6b: why does the model go on after it has the right grid? (plan for review, 2026-12-22)
+4:## Hypotheses
+9:## Design (identical prefix; only the state differs)
+15:## Outcomes (freeze after review; bootstrap over items, 10,000)
+20:## What each result changes
+23:## Limits
+25:## Cost
+29:## Ideas round i3 (blind authors' answers)
+31:### decision
+32:## Evidence
+44:**Concrete case.** On Zebra `187175`, seed 349176, the correct grid assigns Carol to house 1 and Eric to house 2. HX produces a JSON grid with those names reversed, also reverses the vacation assignments, then continues generating. Exact finishes correctly at 11,734 tokens and A8 at 8,156. Both HX and Q9 reach 16,384. This establishes an incorrect binding before the cap. Whether the binding was previously correct remains unmeasured.
+48:## Gap
+50:**Does recurrent-state corruption make the model abandon a deduction it has already established correctly, forcing it to search the same logical alternatives again?**
+58:## Hypothesis
+64:### Cheapest discriminating measurement
+76:## Idea decision
+80:### design
+83:# Why state error makes answers run long — E-0187, structural-change angle
+85:**Already chosen by every method so far.** Each tried method stores a dense GDN state in a code that is re-encoded on writes. Each then picks the same thing: the bit width of each head, plus that code's rounding rule or commit period (HX1017, quad dither, PW, Q9 deferral, the Weyl dither from 2609.39185, stochastic rounding (SR)). `tried.md:31-34,47-49`, `question.md:3`. Head-group swaps are also out (`user_words.md:153`, `facts.md:2`).
+87:## 1. Evidence
+89:**Our records (634 fresh items, same seeds)**
+101:**Published**
+111:## 2. Gap
+113:**Question.** Does state error lengthen reasoning by damaging what the model can retrieve? Or does it add noise without regard to content, at the uncertain fork tokens where the model decides whether to hesitate?
+115:**Why the evidence leaves it open.**
+120:**Gain in goal units.** The ceiling is exact vs HX: +8.7 pp accuracy [6.3, 11.2] and −7.1 pp caps (`question.md:50`). The cheapest scorer, paired over 634 items, has a CI half-width of about ±2.4 pp. How much of the ceiling an equal-byte design can recover is unknown.
+122:## 3. Hypothesis
+124:**H (mine): lost recall of old content.**
+133:**R (rival): content-free noise at forks.**
+138:**T1 (CPU, existing texts, minutes; no GPU).**
+150:**T2 (GPU, the decisive intervention; about 3 GPU-h, matching the size of the exact-state arm run r40–r44).**
+156:## 4. Idea
+169:### outside
+170:# E-0187 ideas round, outside angle: state error as a restart process
+174:## 1. Evidence
+176:**Ours**
+184:**Published (abstracts opened only, no full text)**
+193:## 2. Gap
+195:**Question.** Why does a codec that halves the mean read error (Q9) produce longer texts and more caps? Is the damage an average (distortion per token) or an event process (faults that force re-derivation)?
+197:**Why it is open.** The published account (markers at high-KL positions) is a mean-shift account. It predicts Q9 ≤ HX in length, and the records contradict that (`question.md:50`). This is an observation of ours that the best published account cannot explain.
+199:**Gain.**
+205:## 3. Hypothesis
+207:**H, restart process.** Reasoning is a chain of segments. A segment of w tokens is a deduction that leans on bindings held in the GDN state. A read whose error crosses the recall's decision margin yields a wrong or missing fact. The attention path (the text itself) usually exposes it, and the model re-derives: the segment starts over.
+217:**Rival, uniform dilation (Lotfi).** Error raises hesitation at every uncertain token. No fact is wrong and nothing is rolled back; length scales by a constant factor.
+219:**Cheapest test (CPU only, existing files).**
+236:**H predicts**
+242:**Kills H:** F equal across exact and HX within its CI, or rework below 25 % of the excess. Then the dilation is diffuse and the rival stands.
+244:## 4. Idea
+255:**Relation to `tried.md`.**
+   187  19709 CHARTER.md
+   153  43920 process/goal_sources.md
+   174  64882 experiments/E-0187/log.md
+    50  15794 experiments/E-0187/results.jsonl
+   564 144305 total
+
+exec
+/bin/bash -lc "grep -nE '"'^.'"' step.md | grep -E '"'^([1-9]|1[0-9]|2[0-7]|7[678]|15[0-6]|24[5-9]):'"'; cd ../../../..; grep -nE '"'^#|GDN|E-0187'"' CHARTER.md; grep -nE 'E-0187|GDN' process/goal_sources.md | tail -4; cd experiments/E-0187; grep -nE 'grid|step 6' log.md | tail -7" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v6
+ succeeded in 0ms:
+1:# E-0187 step 6b: why does the model go on after it has the right grid? (plan for review, 2026-12-22)
+2:Known (step6a_text.md, exploratory): about 2/3 of HX's extra Zebra length comes after the running grid is already right; false statements are not more frequent; the
+3:extra text repeats cells already right. Closing (</think>) at the model's own close point is not suppressed in HX (step 4), so this is about the thousands of tokens before it.
+4:## Hypotheses
+5:- H-STORED: at the solved point the state already holds an error made earlier (what is settled / checked is not in the text as such). Exact updates from there on do not help.
+6:- H-ONGOING: errors of the writes after the solved point keep restarting the search. The state at the solved point is good enough.
+7:- H-TEXT (rival): the text written so far (messier under HX) causes it. Then even an exact state on the same HX text goes on for as long.
+8:- H-SAMPLE (rival): selection: texts chosen because they were long regress when resampled. Handled by resampling HX itself, on both HX and exact texts.
+9:## Design (identical prefix; only the state differs)
+10:Prefix = text up to the solved point (first point with >= 80 % of cells right and none wrong; code/textfail187.py). 30 Zebra items x 2 prefixes (HX's text and the exact
+11:arm's text of the same item), chosen at random among items solved in both arms with a solved point in [500, 8,000]; termination is not a criterion.
+12:Arms from the solved point, free generation, 4 sampling seeds shared across arms, horizon 4,096 new tokens:
+13:- EX: exact state all along the prefix and after. HX: the deployed state all along and after. ST: the deployed state up to the solved point, exact updates after (existing action stopq).
+14:240 rows per arm.
+15:## Outcomes (freeze after review; bootstrap over items, 10,000)
+16:R = tokens to </think>, truncated at 4,096 (mean), and the share closed. Per prefix source.
+17:- HX - EX <= 0 or CI across 0 on both prefixes: H-TEXT (state error after the prefix is given does not matter) -> the target is what makes the text messy before.
+18:- HX - EX > 0: state error matters at fixed text. Split: STORED share = (ST - EX) / (HX - EX); >= 0.67 with CI above 0.5 -> STORED; <= 0.33 with CI below 0.5 -> ONGOING; else both.
+19:- EX on HX text minus EX on exact text = the text's own effect.
+20:## What each result changes
+21:STORED: the error to price is the accumulated error in what is read (E-0186 addendum C: successive write errors add up, 1.7x), at reads after a conclusion; next, find which
+22:stored component, by the future-read decomposition at this point. ONGOING: per-write error matters; the write rule is the target. TEXT: go back to the first 2,000 tokens.
+23:## Limits
+24:Zebra only; solved point by regex; one plan (HX1017 + quad), one model. An allocation or codec follows only after this.
+25:## Cost
+26:720 rows x (prefix ~2,000 forced + up to 4,096) on L40S, ~2 GPU-h. Used ~32 of 36; raise to 40. Smoke 1 item first.
+76:## Idea decision
+78:Stop at measurement. The recorded case establishes a wrong grid, but does not yet establish loss of a previously correct deduction. A width-cost proposal based on that distinction would currently assume its central mechanism. No width swaps or codec changes are warranted (`facts.md:2,17–18`, `gap.md:28–34`).
+150:**T2 (GPU, the decisive intervention; about 3 GPU-h, matching the size of the exact-state arm run r40–r44).**
+151:- Run free generation with the exact state plus i.i.d. Gaussian logit noise. Match its per-position variance to HX's measured Var over the vocabulary of (z_HX − z_EX), taken from the stage-1 forced windows as a function of position.
+152:- Use the same 634 items and seeds.
+153:- **Result that kills H:** this arm caps at ≥ 12 % (inside HX's interval) with HX-like excess length. That would mean noise without content reproduces the damage.
+154:- **Result that kills R:** caps within 2.5 pp of exact (7.4 %).
+156:## 4. Idea
+246:None yet. H is untested, so I stop at T0 and T1.
+248:If T1 supports H, the right state quantity for a codec or width cost is the per-head rate at which read-subspace error exceeds the recall margin (events per write). Fault rates of separate sources superpose, and the item cost is (e^{λw} − 1)/λ.
+1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+6:## 1. Goal
+7:### 1.1 Main goal
+31:### 1.2 Areas
+36:### 1.3 How work is chosen
+40:### 1.4 Rules the user set for the research
+47:## 2. Mode
+50:## 3. Scope / Non-goals
+74:## 2a. Directions the user added
+77:## 2b. Weak for this project
+86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+100:## 4. Baseline (S0 calibration target)
+115:## 5. Resources & Constraints
+138:## 6. What I already know (tacit knowledge)
+158:## 7. Success criteria for this charter
+167:## 8. Direction-level kill criteria
+170:## 9. Human checkpoints
+179:## Changes
+39:  - acted on (PI 19:40): PI-12 to the value gate — an analytic error-propagation model of quantized GDN state (rounding bias / erasure + correlated rounding transported through the delta-rule transitions + KV write-through) used as the per-head allocation and codec-choice metric, tested against GGA and PACE.
+102:- G-67 · 12-17 19:5x · "아니 최종적으로는 kv3 을 고정해서 쓸게 아니잖아, 생성 길이 문제는 어케 해결할수 잇는데? 관련 연구는 뭐지? 지금 대부분의 선택을 pi가 하나 코덱스 없이?" -> Codex reading + decision review + literature reader started; PI hypothesis: GDN gate memory length (per-step rounding noise steady-state ~ 1/(1-a^2)) under-priced by 512-token windows.
+115:- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+153:- 2026-12-22 user: "그니까 왜 근본적인 원인을 안찾고 그냥 또 하나하나 바꿔서 돌려보는걸하냐고 왜 갑자기 이런걸 하는거지? state 오차쪽은 왜 진행안하고" -> reading: group-by-group width swaps (E-0187 step 5 P2 / PW) are not root-cause work; hold them; continue the state-error mechanism line (how the error forms, accumulates and reaches the text). [for: G-80; how to work, direction]
+57:- 2026-12-22 03:29 fresh Zebra (build agent): generator found = E-0172 code/p3/gen_zebra169.py (seed 172003, E169_MULT tuned in E-0169) + build_zebra_items169.py; inputs all on this filesystem (templates.json E-0169/results/lock, public 1,000 parquet + ZeroEval ZEBRA_GRID template in /data-store1 E-0099/data, z3 4.15.4 from the vllm venv run under python3.11). Copies code/gen_zebra187.py (id prefix e187) and build_zebra_items187.py (ZEBRA_FRESH187.json, idx 187000+k); prep code/zebra187f.py -> /data-store1/.../E-0187/zebra_fresh/{repro172,fresh187}. Plan: reproduce E-0172 byte-for-byte with seed 172003 (pipeline proof), then seed 187003 with the reused-546 grid mix.
+58:- 2026-12-22 03:35 fresh Zebra generated + audited (code/zebra187f.py, CPU Slurm job 1866595 on n1): (1) pipeline proof: gen_zebra169 (E-0172 copy) seed 172003 + build reproduces ZEBRA_MANIFEST172 BYTE-FOR-BYTE (gen sha 2267de39.., manifest sha256 da7abc4c.. = recorded), so templates/MULT/mix/tpl/generator are the E-0172 ones. (2) fresh: gen_zebra187.py seed 187003, reused-546 grid mix exactly (23 grids; cell classes small 200 / mid 295 / large 51 both), ids zebra|e187-*, idx 187000+k (row seed 162001+idx, disjoint from every idx on record); gen sha 072ab0bd.., ZEBRA_FRESH187 sha256 cfe5aa14... Builder checks: brute-force uniqueness 150/150 small puzzles unique, scorer 60/60. (3) overlap vs every Zebra puzzle on record (public 1,000 + E-0168 546 + smoke + Z169 546 + Z172 546 + E-0176 panel 183 + E-0180 zebra150 = 2,972; all 2,395 used Zebra ids of the items187 union incl. the E-0170..E-0188 scan resolve to a text): 0 hits on id, normalised prompt, normalised puzzle, order-free puzzle hash (sorted intro + clue lines) and solution+clue-set hash; 0 duplicates within; same-pipeline base rate Z169 vs Z172 = 0. (4) scorer tasks99.zebra_score on all 546 golds: gold right 546/546 (also through the </think> text path), permuted grid wrong 546/546, unparsable wrong 546/546. (5) distribution vs reused 546: prompt chars mean 2746 vs 2744 (p10/p50/p90 2204/2615/3241 vs 2207/2618/3203), clues 3639 vs 3620, clue-type mix within 0.015; same prompt skeleton. Zebra has no length bins on record (no A0 screen of Z172), so grid mix is the matched difficulty axis. -> results/items_stage2_fresh.json
+59:- 2026-12-22 03:37 s2f specs built (code/mkspecs187s2f.py in gs14 aqrl_e187, CPU, imports the frozen mkspecs187s2 ids_of/row/CAP/SEED0 unchanged): specs/s2f_00..06.json, 7 jobs x 78 rows, rows dealt round-robin over the grid-sorted list so every job has the same grid mix; rid s2fz<idx>, seed 162001+idx, cap 16,384, meta label fresh, task zebra; manifest results/s2f_manifest.json (items sha256 09255b4e..). Copies on gs14 assets and cluster /data-store1/.../E-0187/specs (sha256 verified). Prompt tokens fresh mean 760.0 p10/p50/p90/max 610/728/892/1543 vs reused 546 in s2 specs 759.8 611/727/903/1552; same chat-template tail. Scorer for these outputs: code/score187s2f.py = frozen score187s2.py with only the input glob (*_s2f_*) and output name changed. The 88 fresh MATH stay in s2_* (not duplicated). Fresh MATH search: no further in-bin fresh MATH on disk (2-4K/4-8K/8-12K 0; 12-16K 48 left, quota already met); 1,782 unused pool120 MATH-train items have no A0 length screen (bins unknown; a GPU A0 screen would be needed, E-0169 rates predict ~420 4-8K < 456 needed); MATH-500/AIME on disk are other splits and used earlier; hendrycks train/test arrow + DeepScaleR only on gs15 (not fetched). Est. cost s2f: 14 jobs x ~0.3-0.4 h = ~5 GPU-h (budget 24, 9.9 used before stage 2 + ~10 expected for s2: a budget raise is likely needed).
+65:- 2026-12-22 04:18 debug agent (r10 parity FAIL, CPU only): cause = the gate design, not a kernel/schedule bug (pending GPU confirmation by diag187). par187 compares two rows that each run their own forward pass (code/par187.py:112-147: E row engine, K row hook, untied), so after the first discrete flip (bf16 read rounding, KIVI K3 code, 2-bit dithered state code) the two rows' GDN INPUTS differ and the state error is trajectory divergence; the r2/r4 G2 tolerance (1.5e-3 / median 1e-3 / max 0.08) was measured on a shadow fed the arm row's OWN inputs (hook187.py:193-238). Evidence from r10 outputs: (a) layer 0 (inputs = token embedding only, identical in both rows; 9 two-bit heads) S_rel at step 64 = 7.7e-5 (gm) / 3.5e-3 (gz) vs layers 17-23 0.17-0.25, rising with depth; a dither-phase / commit-index / decode-start error would hit layer 0's 2-bit heads at codec size (>=0.05); (b) gz steps 1-2 S_rel 1.1e-7 / 1.4e-7 (all layers) with KL 0, then 1.0e-2 at step 3: a discrete onset, not phase-locked (gm onset at step 1 with KL 1.5e-3); a ph-dependent replay bug would start at the same ph in both prompts; (c) jumps exactly at steps 9,18,...,63 in both prompts and the log shows ph [0] at step 9 on the engine rows: commit indices aligned (hook187.py:83-84 with t0=1 == gen187/par187 ph==8); one jump per cycle, not two; (d) graph-vs-eager of the SAME engine arm (gen187 MF 2 LS=0 graph vs par187 MF 4 LS-on eager) has KL 5.0e-4 / 8.1e-4, the same size as engine-vs-hook KL 3.1e-4 / 8.2e-4: the two-row floor of this model, not a Q9 effect; dlp_max 6.9 is max over the full vocabulary (deep tail) at different MF; (e) qtest (b) on all 24 HX1017 layers (GPU, PASS) already checks the kernel against the float64 hook semantics over 2 cycles with per-row phases (X rel <= 1e-4, tuple bytes bitwise). Checked and excluded in code: (4) no fp8 key re-rounding on the NOQ path (gdn187k.py:299-305 and 332-355 are NOQ==0 only; keys stored bf16 raw at :406, normalised at replay :228-229); (3) decode start: kernel tp = TT-1 (:269) == stopq eff_state_q phase TT-1 (br184q.py:42); queue empty asserted in gen187 (:108-109).
+172:- 2026-12-22 21:15 result: Step 6a (CPU, exploratory, step6a_text.md; 546 Zebra texts per arm): the extra length is not wrong facts (false statements HX 14.1 vs exact 14.0 per text) but repeats of cells already right (+46 per text [40, 52]); of the HX - exact excess about 2/3 comes after the grid is already right (+588 tokens before, +1,043 [799, 1,290] after); 25 of 68 HX caps had the right grid earlier (exact 5 of 33); Q9 gets there sooner but spends +1,506 after
+
+exec
+/bin/bash -lc "cd ../../../..; grep -nE 'G-80|state|GPU-h' CHARTER.md | head -7; cd experiments/E-0187; find . -name step6a_text.md; grep -nE 'solv|point|token|80|split' code/textfail187.py; grep -n 'stopq' code/*.py | head -15; grep -nE 'stopq|step 4' log.md | tail -4 | cut -c1-550; grep -n '"'^'"' log.md | tail -2" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v6
+ succeeded in 0ms:
+8:(G-31, 2026-12-11) Weights are fixed first at the best available quantizer (our AWQ W4, awqclipstd on Qwen3.5; the AWQ table on dense), as a deployment does; given those weights, find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length: (a) dynamic KV allocation / quantization (per layer, per head, per token or over generation time) and (b) joint KV + recurrent-state optimization on hybrid linear-attention + full-attention models. Success = better long-generation benchmark results than the strongest published KV / state methods at equal measured runtime memory (§7). W / KV joint allocation is no longer the target (earlier verdicts E-0085..E-0094 stay as record).
+10:- D1 (G-31 b): a joint KV + recurrent-state allocation method for the hybrid (Qwen3.5-4B, W4 fixed) — acceptance: paired win in accuracy at
+11:  equal measured runtime memory over the best static KV x state cell and the strongest published KV / state methods (KIVI g128, GGA+PW,
+14:  (G-32, 2026-12-16) D1 also asks for a mathematical model of mixed-precision state (and KV) quantization cost:
+18:  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+19:  than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /
+27:  >= 6,000 generated tok/s per RTX PRO 6000 for every joint arm (the number is a PI reading of D-087 "vllm급 처리량", asked 12-20) — missing: state arms at 3.5-3.8K (engine98u) — in progress.
+./step6a_text.md
+3:against gold (first correct, repeat, false, flip = a cell last asserted correctly now asserted false), hesitation markers, and t_solve = first point where the running grid
+4:(last assertion per cell) has >= 80 % of cells and none false. Positions: characters scaled to tokens. Limits: regex; false assertions inside an open case branch are counted in every arm alike."""
+7:from tokenizers import Tokenizer
+9:T = Tokenizer.from_file(D + 'models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
+19:                t = T.decode(x['prompt_ids'], skip_special_tokens=False).split('# Puzzle to Solve')[1]; c = t.split('## Clues:')[1].split('# Instruction')[0]
+32:        words = set(norm(q).split()); cw = set(norm(clues[k]).split())
+33:        if len(words & cw) < 3 and not any(len(words & set(norm(c).split())) >= 5 for c in clues.values()): continue        # not a quotation
+40:    for line in t.split('\n'):
+43:        for s in re.split(r'(?<=[.;])\s|→|->', line):
+57:    o['solved'] = float(ts is not None); o['t_solve'] = ts if ts is not None else np.nan; o['after'] = n - ts if ts is not None else np.nan; o['closed'] = float(th >= 0)
+70:    both = np.array([all(F[a, i]['solved'] for a in ARMS) for i in ids]); print('solved in all arms', both.sum()); 
+72:        b = (A[a]['solved'] > 0) & (A['EE']['solved'] > 0); j = rng.integers(0, b.sum(), (4000, b.sum())); out = []
+73:        for k in ('t_solve', 'after', 'n'): d = (A[a][k] - A['EE'][k])[b]; m = d[j].mean(1); out.append(f'{k} {d.mean():+.0f} [{np.percentile(m, 2.5):+.0f}, {np.percentile(m, 97.5):+.0f}]')
+74:        print(a, '- EE, both solved', b.sum(), ' | '.join(out))
+76:        c = A[a]['cap'] > 0; print(a, 'caps', int(c.sum()), 'of which grid already right at some point', int((A[a]['solved'][c] > 0).sum()), 'false>0 before', int((A[a]['false'][c] > 0).sum()), 'mean tokens after', np.nanmean(A[a]['after'][c]).round())
+code/br184b.py:2:(f32_from / eff_from / q_from / stopq / reencode); without "@" all layers (= br184). Initial row mode is set on every layer.
+code/br184b.py:14:  stopq         target f32 slab := its own effective DB7 state, queue zeroed, mode 0 (stop quantising from t_b, keep past error)
+code/br184b.py:103:            elif k == 'stopq':
+code/br184q.py:7: prefill-time phase, not the row's TT -> not used (rescue arms only: stopq / stopq@layers).
+code/br184q.py:30:# (3) stopq / eff_from / f32_from read the stored state in torch (br184b.eff_state -> engine98y._dec_torch), which decodes width-2 codes as plain
+code/br185.py:1:"""E-0185 branch driver = E-0184 br184q (HX1017 + quad, fixed dither decode in stopq / eff_from) + br184b's driver loop, extended with
+code/br187.py:1:"""E-0187 driver = E-0185 br185 (br184q composition: HX1017 + quad, fixed dither decode in stopq / eff_from; forced / free rows; actions incl.
+code/br187.py:2:stopq@layers; KL(p_ref || p_row) per step with klref) with hook187 rows ('arm187': dict(kind D|Q|R, p, t0, nw, force, ex=<EX rid>, ref)).
+code/br187s4.py:2:modes, stopq via br184b actions) with hook187s4.Hook4 rows, forced along a stage-2 text from the first decode write to its end.
+code/hook187.py:19:  (driver action stopq@all at t_b: f32 := deployed effective state, queue zeroed). After each kernel write:
+code/hook187.py:110:                # review v2 (1): the queue bytes become the pending buffer, so the boundary state (stopq: deployed O + 8 PW terms) must itself be a
+code/hook187s4.py:4:  the row is in mode 0 (ls126 f32 slab, exact GDN step) from decode write t0 (driver action stopq@all at t_b = t0 = 1: f32 = the stored prompt-end
+code/hook187s4.py:75:            assert int(d['mode'][r]) == 0, ('E-0187 s4: QB row must be in mode 0 (stopq at t_b)', r, j)
+code/mkspecs187.py:5:  HX-plan jobs (plan HX1017):  EX (stopq@all at t_b = exact state from the deployed state at t_b), R0 (deployed, stats), Z1 (D p=1 force:
+code/mkspecs187.py:7:                               Q9 (stopq@all at t_b, boundary state encoded once (review v2), + Q p=9: queue re-purposed, 6,997,856 B), Q1 (same init, p=1)
+grep: write error: Broken pipe
+123:- 2026-12-22 17:15 build agent (step 4, closing-mechanism test): step4.md frozen before any output. CPU facts: on the 37 Q9-only-cap items HX closes </think> at median 11,999 tokens; Q9's capped text has no </think> in 31/37 (6 close at >=15,245 and run out in the answer); texts diverge at token median 35. Built code/mkspecs187s4.py (pairs results/pairs_s4.json; sets P 37 HX text x EX/HX/Q9/Q9x2/Q9xH/Q9fc, B 20 both-closed x both texts (sampling-selection control: the generator's p(</think>) at its own close is selected upward), M 16 mirror
+140:- 2026-12-22 19:3x ideas i2 (Codex, decision angle) read. Its gap: does state error change stopping by the closing probability on the same path, or by the path itself? Taken: (1) its zero-GPU feasibility bound, run now (code/feas187.py, results/feas187.json; diagnosis only, defined after step 4 was scored). On the 33 items HX won and Q9 lost (all Q9 caps), replacing only Q9's closing probability by HX's on Q9's own text would have closed an expected 10.3 of 33 earlier (upper version 11.7; exact state's closing probability 6.4), counting eve
+144:- 2026-12-22 19:27 result r40: Exact-state arm smoke: rc 0, 2 rows x 64 tokens, stopq on all 24 GDN layers applied. Full arm (634 items, 3 chained L40S jobs) launched.
+155:- 2026-12-22 20:20 review v5 answered: All taken. (1) BOTH_NEEDED / EITHER dropped; interaction I and conditional effects estimated with an additivity margin frozen. (2) A8 runs first; its gate means substantial recovery only. (3) L4 deferred (stopq keeps past error; prefix fallback mixed the comparison). (4) accuracy, caps, finished-wrong beside every contrast. (5) closing-swap sampler stays deferred. (6) Budget 36 instead of 40: 5.4 GPU-h leaves no room for smoke and scoring under 34. Noted: HX references mix L40S and RTXPro6000; new arms
+173:- 2026-12-22 21:15 review v6 started on step6b.md (Codex astra low)
+174:- 2026-12-22 21:3x ideas i3 taken: T0 / T1 on existing texts (done, step6a_text.md). Set aside: logit-noise arm (Opus T2; second in line if 6b says TEXT or ONGOING), restart-rate cost (Fable; its wrong-fact premise is not supported). Step 6b under review (v6).
+
+exec
+/bin/bash -lc "cd ../..; wc -c step6a_text.md; grep -nE 'ts |th |pos|for m|offset|len\\(' code/textfail187.py | tail -14; grep -nE 'HX|flip|repeat' step6a_text.md | head -10; grep -nE 'A8|step 4' results.jsonl | tail -4; grep -nE 'KV|kv' code/br184b.py |head" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v6
+ succeeded in 0ms:
+2160 step6a_text.md
+27:    o = dict(n=n, cap=float(r['hit_cap']), quotes=0, q_verb=0, q_swap=0, q_alt=0, correct_new=0, repeat=0, false=0, flip=0, marks=len(MARK.findall(t)))
+29:    for m in QU.finditer(t):
+33:        if len(words & cw) < 3 and not any(len(words & set(norm(c).split())) >= 5 for c in clues.values()): continue        # not a quotation
+39:    cur = {}; seen = set(); ts = None; th = t.find('</think>'); pos = 0; house = None
+41:        p0 = pos; pos += len(line) + 1
+42:        if th >= 0 and p0 > th: break
+45:            if len(hs) != 1 or HYP.search(s): continue
+49:                if len(vs) != 1 or (h, a) not in G or re.search(r'\b(left|right|next|between|neighbor)', s, re.I): continue
+56:        if ts is None and len(cur) >= .8 * len(G) and all(cur.values()): ts = p0 * sc
+57:    o['solved'] = float(ts is not None); o['t_solve'] = ts if ts is not None else np.nan; o['after'] = n - ts if ts is not None else np.nan; o['closed'] = float(th >= 0)
+63:    ids = sorted(P); assert len(ids) == 546; rng = np.random.default_rng(0); ix = rng.integers(0, 546, (4000, 546)); K = list(F['EE', ids[0]])
+70:    both = np.array([all(F[a, i]['solved'] for a in ARMS) for i in ids]); print('solved in all arms', both.sum()); 
+74:        print(a, '- EE, both solved', b.sum(), ' | '.join(out))
+79:    if len(sys.argv) > 1:
+2:Data: existing free generations, 546 Zebra items x exact (EE) / HX1017+quad (HX) / Q9 / all-8-bit (A8). Regex measures, not a frozen test.
+3:1. The excess is not wrong facts. False house-attribute statements per text: EE 14.0, HX 14.1 (diff +0.1 [-2.8, +2.9]), Q9 15.9; a correct cell later stated wrongly: 3.4 / 3.8 / 4.5
+4:   (HX - EE +0.4 [-0.2, +1.0]). The planned "misquoted clue" measure is INVALID (it mostly counts paraphrases) and is not used.
+5:2. It is repetition of what is already right: repeats of a cell already stated correctly 83 -> 129 per text (+46 [40, 52]); per 1K tokens 14.2 -> 17.4 (+3.2 [2.5, 3.9]).
+7:   HX - EE = +588 tokens to reach it, +1,043 [799, 1,290] after it. Q9 - EE = +345 before, +1,506 [1,226, 1,782] after. A8 - EE = +87, -313.
+9:4. Caps whose grid had been right earlier: EE 5 of 33, HX 25 of 68, Q9 36 of 83, A8 8 of 39. Read by eye (5 HX cases): one checks every clue against the right grid, all
+11:5. Q9 against HX: it reaches the grid sooner (+345 vs +588) but spends more after it. That is where its lower KL is lost.
+12:6. T0: on items both close, HX / EE length has median 1.26, no right skew (-0.20): a broad shift, not rare large restarts. Codex's / Fable's restart-by-wrong-fact account is not
+14:Not shown: why it repeats. Candidates: (a) the state carries "this is settled / checked" and loses it, while the facts stay readable from the text through attention;
+15:(b) logit noise at forks ("Wait", "try") restarts the search; HX markers per 1K tokens are only +0.2 [-0.1, 0.4], which speaks weakly against (b).
+46:{"t": "2026-12-22 20:53", "run": "r48", "result": "Step-5 A8 chain 3 (A8_05, A8_06) done rc 0; scored when all 634 rows are in"}
+47:{"t": "2026-12-22 21:03", "run": "r47", "result": "Step-5 A8 chain 2 (A8_02-04) done rc 0; scored when all 634 rows are in"}
+48:{"t": "2026-12-22 21:05", "run": "r46", "result": "Step-5 A8 chain 1 (A8_07, 00, 01) done rc 0; all 634 rows in"}
+49:{"t": "2026-12-22 21:05", "run": "r49", "result": "A8 (all 768 heads at 8 bit, NOT equal memory) vs HX1017+quad, 634 items, frozen rule: STRONG. Pooled length -1550 tokens [-1798, -1300] (exact: -1354), acc 90.7 vs 83.8 (+6.9 [4.4, 9.5]), caps 8.8 vs 14.5 (-5.7 [-8.0, -3.5]). A8 - exact: acc -1.7 [-3.5, 0.0], cap +1.4 [-0.3, 3.2], length -195 [-405, +10]. Per task: Zebra (546) acc 92.7 / HX 85.9 / exact 94.0; MATH (88) 78.4 / 70.5 / 83.0"}
+125:    label, kv_pick, state, entry = G98.resolve('K3P')
+126:    eng, ctx = EI.build(model, tok, att, label, kv_pick, state, graph=not a.no_graph)
+
+exec
+/bin/bash -lc "cd ../..; grep -nE 'eff_from|f32_from|src|stopq' code/br184b.py; grep -nE 'close|closing' results.jsonl | tail -3 |cut -c1-600; cat step6a_text.md | grep 'both\\|point'" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reviews/v6
+ succeeded in 0ms:
+2:(f32_from / eff_from / q_from / stopq / reencode); without "@" all layers (= br184). Initial row mode is set on every layer.
+11:  f32_from:SRC  target f32 slab := SRC f32 slab, PW queue zeroed, mode 0      (state-only swap to fp32, sustained)
+13:  eff_from:SRC  target f32 slab := effective DB7 state of SRC (O + sum_j p_j v_j^T), queue zeroed, mode 0
+14:  stopq         target f32 slab := its own effective DB7 state, queue zeroed, mode 0 (stop quantising from t_b, keep past error)
+79:    srcs = {}
+84:                k, src = a.split(':'); rs = rid2row[src]
+85:                if k == 'f32_from': srcs[(k, rs)] = {j: d['f32'][rs].clone() for j, d in stA.items()}
+86:                elif k == 'q_from': srcs[(k, rs)] = {j: {n: d[n][rs].clone() for n in ('codes', 'aux') + QN} for j, d in stA.items()}
+87:                elif k == 'eff_from': srcs[(k, rs)] = {j: eff_state(ss, d, j, [rs])[0] for j, d in stA.items()}
+91:            k, src = (a.split(':') + [None])[:2]
+92:            if k in ('f32_from', 'eff_from'):
+93:                X = srcs[(k, rid2row[src])]
+99:                X = srcs[(k, rid2row[src])]
+103:            elif k == 'stopq':
+37:{"t": "2026-12-22 18:34", "run": "r35", "result": "Step-4 tier a scored (ana187s4, 36 pairs where only Q9 capped, forced on HX text; 20 both-closed control pairs). Frozen verdict LOCAL + KL_BLIND, attribution NEITHER, no commit-phase effect. log p(</think>) at the HX close: Q9-HX -0.581 [-0.879,-0.318], selection-corrected -0.369 [-0.708,-0.052]; mean KL Q9-HX -0.025. BUT the reference changes the reading: Q9-EX -0.077 [-0.299,+0.130] (no deficit shown vs exact state), HX-EX +0.504 [+0.235,+0.800] (raw; includes selection s_hat +0.212). So the gap is mainly HX closing MORE readily than the 
+39:{"t": "2026-12-22 19:21", "run": "r38", "result": "Step-4 tier b scored (all 5 jobs; tier a numbers unchanged). Own text (31 items where Q9 capped without closing, forced on Q9's text): integrated closing log-hazard Q9-EX +0.097 [-0.236,+0.410] (not different from exact), HX-EX +0.953 [+0.616,+1.284] (HX closes ~2.6x more readily than exact). Mirror (16 HX-only-cap pairs, Q9's own closed text): Q9-HX -0.435 [-0.675,-0.229] at Q9's own sampled close, where selection alone predicts > 0. EX hazard on Q9 texts minus HX texts -1.21 [-2.82,+0.39] (trajectory account not established). Reading: in 
+44:{"t": "2026-12-22 20:16", "run": "r44", "result": "Exact-state arm verdict (step4_exact.md, 634 fresh items, frozen rule): Q9_ADDS_CAPS. Pooled acc EE 92.4 / HX 83.8 / Q9 82.0; caps 7.4 / 14.5 / 17.8 %; finished-wrong 0.2 / 1.7 / 0.2 %. Q9-EE cap +10.4 [8.0,12.9], acc -10.4 [-12.9,-8.0]; HX-EE cap +7.1 [4.9,9.3], acc -8.7 [-11.2,-6.3]; Q9-HX cap +3.3 [1.1,5.5]. MATH acc 83.0/70.5/64.8, Zebra 94.0/85.9/84.8. Of the 37 Q9-only caps the exact state solves 35. Descriptive: on the 501 items all three close, mean length EE 4,476, HX 5,590, Q9 5,755 tokens, accuracy 99.8/98.6/99.8: state error mai
+6. T0: on items both close, HX / EE length has median 1.26, no right skew (-0.20): a broad shift, not rare large restarts. Codex's / Fable's restart-by-wrong-fact account is not
+
+codex
+**Keep the fixed-prefix intervention, but change the boundary and add a state-only rescue.** This is the strongest next step toward G-80. It can distinguish accumulated recurrent-state damage from damage introduced by subsequent writes, which would lead to different mixed-precision cost models.
+
+### What the evidence establishes
+
+The existing results justify moving from codec comparisons to mechanism identification.
+
+- Exact state recovers 8.7 percentage points of accuracy over HX. A8 recovers 6.9 points despite retaining quantization (`results.jsonl`, r44, r49).
+- HX produces 46 more repetitions of correct cells, with little measured increase in false statements. The estimated excess after reaching the grid is 1,043 tokens [799, 1,290] (`step6a_text.md`).
+- The closing intervention already weakens the simple explanation that quantization suppresses closing directly (`results.jsonl`, r35, r38).
+
+Together these establish a promising location for intervention. They leave open whether the model loses progress information, whether subsequent writes perturb its decisions, or whether earlier errors have already changed the continuation through another channel.
+
+### Two changes that make 6b decisive
+
+**1. Locate the actual intervention boundary.** `code/textfail187.py:39–56` processes the entire line before declaring success, then assigns `ts = p0 * sc`, where `p0` is the **start** of that line and `sc` converts character positions approximately to tokens. The proposed branch can therefore precede the assertions that qualify it.
+
+Use the original generated token IDs to locate the end of the qualifying assertion or line. Reparse the truncated prefix independently and require that it passes the criterion before `</think>`. Recompute the paired excess, eligible count and 4,096-token restricted continuation lengths on existing texts. Inspect a small sample for hypothetical branches. Describe this population as having a consistent 80% grid, since the remaining deductions may still require work.
+
+**2. Separate recurrent-state history from attention-cache history.** Forcing identical tokens through HX and EX does not guarantee identical attention KV. Earlier GDN errors can change later-layer inputs and cached keys and values. Consequently, ST − EX includes both recurrent-state and KV history. The proposed STORED verdict could direct the next investigation toward the wrong component.
+
+Add a fourth arm using the existing `f32_from:SRC` action (`code/br184b.py:11–14,79–103`).
+
+| Arm | Prefix KV | GDN at boundary | Subsequent GDN updates |
+|---|---|---|---|
+| EX | EX | EX | Exact |
+| HX | HX | HX | Deployed |
+| ST | HX | HX | Exact |
+| SW | HX | EX | Exact |
+
+With the same forced tokens and paired continuation seeds, estimate three signed differences in restricted mean remaining tokens.
+
+- **HX − ST** measures the benefit of stopping subsequent quantization.
+- **ST − SW** measures the benefit of replacing accumulated GDN state while retaining HX KV.
+- **SW − EX** measures residual prefix-history damage through KV, assuming other persistent state is matched.
+
+These differences telescope exactly. They are conditional intervention effects and may interact or cancel. Report them separately before considering shares. A smoke test should verify matching token boundaries, the copied GDN state, unchanged target KV and the first free sampling position.
+
+### Decision rule
+
+Drop the rule that a confidence interval crossing zero establishes H-TEXT. Thirty items and a truncated horizon can yield an inconclusive result even with meaningful damage. Freeze a practically meaningful equivalence margin using the corrected historical restricted-length excess. Require evidence of equivalence before ruling out a material state effect. A positive EX-on-HX versus EX-on-EX difference then supports a prefix-history explanation, although prefix length and remaining puzzle work also differ.
+
+If the historical excess is largely beyond 4,096 tokens, change the horizon before launching. If it disappears after correcting the boundary, return to localization. If the state swap recovers substantial length, proceed to future-read decomposition. If stopping writes recovers it, investigate subsequent write errors. If the KV residual dominates, investigate how recurrent error propagates into attention memory.
+
+### Ideas round
+
+The decision to defer the restart-rate codec is justified. The measured flip difference is only +0.4 [−0.2, +1.0], and the paired length ratios show no right skew (`step6a_text.md`). This weakens the specific wrong-fact restart account without excluding lost verification progress.
+
+The Gaussian-noise arm is also correctly deferred. Matching vocabulary-wide logit variance does not match perturbations at competing high-probability tokens or their temporal correlation. A negative result would leave substantial content-independent noise explanations alive. The state-only intervention offers a more actionable distinction at comparable cost.
+
+```text
+next: change the step: correct and validate the solved-token boundary, add EX-GDN-on-HX-KV rescue, and replace the null-to-TEXT rule with equivalence or inconclusive outcomes.
+why: step6a_text.md shows excess repetition and apparent post-grid delay. results.jsonl r35/r38/r44/r49 establish state sensitivity without identifying the responsible memory channel. code/br184b.py already supports the missing swap.
+test: CPU-only historical boundary and horizon audit first, then a one-item four-arm smoke. Full four-arm design is 960 rows, approximately 2.7 GPU-h by the proposal's linear estimate. Alternatively use three seeds per prefix for 720 rows at roughly 2 GPU-h. Distinguish subsequent-write, stored-GDN and KV-history recovery before choosing the next cost model.
+blocker: code/textfail187.py:39–56 timestamps the beginning of the qualifying line using approximate token positions. step.md:13–19 conflates accumulated GDN and KV history and treats statistical uncertainty as evidence for TEXT. These prevent the proposed mechanistic verdicts.
+```
+tokens used
+15,859
+**Keep the fixed-prefix intervention, but change the boundary and add a state-only rescue.** This is the strongest next step toward G-80. It can distinguish accumulated recurrent-state damage from damage introduced by subsequent writes, which would lead to different mixed-precision cost models.
+
+### What the evidence establishes
+
+The existing results justify moving from codec comparisons to mechanism identification.
+
+- Exact state recovers 8.7 percentage points of accuracy over HX. A8 recovers 6.9 points despite retaining quantization (`results.jsonl`, r44, r49).
+- HX produces 46 more repetitions of correct cells, with little measured increase in false statements. The estimated excess after reaching the grid is 1,043 tokens [799, 1,290] (`step6a_text.md`).
+- The closing intervention already weakens the simple explanation that quantization suppresses closing directly (`results.jsonl`, r35, r38).
+
+Together these establish a promising location for intervention. They leave open whether the model loses progress information, whether subsequent writes perturb its decisions, or whether earlier errors have already changed the continuation through another channel.
+
+### Two changes that make 6b decisive
+
+**1. Locate the actual intervention boundary.** `code/textfail187.py:39–56` processes the entire line before declaring success, then assigns `ts = p0 * sc`, where `p0` is the **start** of that line and `sc` converts character positions approximately to tokens. The proposed branch can therefore precede the assertions that qualify it.
+
+Use the original generated token IDs to locate the end of the qualifying assertion or line. Reparse the truncated prefix independently and require that it passes the criterion before `</think>`. Recompute the paired excess, eligible count and 4,096-token restricted continuation lengths on existing texts. Inspect a small sample for hypothetical branches. Describe this population as having a consistent 80% grid, since the remaining deductions may still require work.
+
+**2. Separate recurrent-state history from attention-cache history.** Forcing identical tokens through HX and EX does not guarantee identical attention KV. Earlier GDN errors can change later-layer inputs and cached keys and values. Consequently, ST − EX includes both recurrent-state and KV history. The proposed STORED verdict could direct the next investigation toward the wrong component.
+
+Add a fourth arm using the existing `f32_from:SRC` action (`code/br184b.py:11–14,79–103`).
+
+| Arm | Prefix KV | GDN at boundary | Subsequent GDN updates |
+|---|---|---|---|
+| EX | EX | EX | Exact |
+| HX | HX | HX | Deployed |
+| ST | HX | HX | Exact |
+| SW | HX | EX | Exact |
+
+With the same forced tokens and paired continuation seeds, estimate three signed differences in restricted mean remaining tokens.
+
+- **HX − ST** measures the benefit of stopping subsequent quantization.
+- **ST − SW** measures the benefit of replacing accumulated GDN state while retaining HX KV.
+- **SW − EX** measures residual prefix-history damage through KV, assuming other persistent state is matched.
+
+These differences telescope exactly. They are conditional intervention effects and may interact or cancel. Report them separately before considering shares. A smoke test should verify matching token boundaries, the copied GDN state, unchanged target KV and the first free sampling position.
+
+### Decision rule
+
+Drop the rule that a confidence interval crossing zero establishes H-TEXT. Thirty items and a truncated horizon can yield an inconclusive result even with meaningful damage. Freeze a practically meaningful equivalence margin using the corrected historical restricted-length excess. Require evidence of equivalence before ruling out a material state effect. A positive EX-on-HX versus EX-on-EX difference then supports a prefix-history explanation, although prefix length and remaining puzzle work also differ.
+
+If the historical excess is largely beyond 4,096 tokens, change the horizon before launching. If it disappears after correcting the boundary, return to localization. If the state swap recovers substantial length, proceed to future-read decomposition. If stopping writes recovers it, investigate subsequent write errors. If the KV residual dominates, investigate how recurrent error propagates into attention memory.
+
+### Ideas round
+
+The decision to defer the restart-rate codec is justified. The measured flip difference is only +0.4 [−0.2, +1.0], and the paired length ratios show no right skew (`step6a_text.md`). This weakens the specific wrong-fact restart account without excluding lost verification progress.
+
+The Gaussian-noise arm is also correctly deferred. Matching vocabulary-wide logit variance does not match perturbations at competing high-probability tokens or their temporal correlation. A negative result would leave substantial content-independent noise explanations alive. The state-only intervention offers a more actionable distinction at comparable cost.
+
+```text
+next: change the step: correct and validate the solved-token boundary, add EX-GDN-on-HX-KV rescue, and replace the null-to-TEXT rule with equivalence or inconclusive outcomes.
+why: step6a_text.md shows excess repetition and apparent post-grid delay. results.jsonl r35/r38/r44/r49 establish state sensitivity without identifying the responsible memory channel. code/br184b.py already supports the missing swap.
+test: CPU-only historical boundary and horizon audit first, then a one-item four-arm smoke. Full four-arm design is 960 rows, approximately 2.7 GPU-h by the proposal's linear estimate. Alternatively use three seeds per prefix for 720 rows at roughly 2 GPU-h. Distinguish subsequent-write, stored-GDN and KV-history recovery before choosing the next cost model.
+blocker: code/textfail187.py:39–56 timestamps the beginning of the qualifying line using approximate token positions. step.md:13–19 conflates accumulated GDN and KV history and treats statistical uncertainty as evidence for TEXT. These prevent the proposed mechanistic verdicts.
+```

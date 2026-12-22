@@ -24,3 +24,16 @@ stored component, by the future-read decomposition at this point. ONGOING: per-w
 Zebra only; solved point by regex; one plan (HX1017 + quad), one model. An allocation or codec follows only after this.
 ## Cost
 720 rows x (prefix ~2,000 forced + up to 4,096) on L40S, ~2 GPU-h. Used ~32 of 36; raise to 40. Smoke 1 item first.
+## AMENDED DESIGN after review v6 (frozen before any output; replaces the design and outcomes above where they differ)
+Audit (code/boundary187.py, existing texts): boundary now = the token that ENDS the qualifying line, checked by reparsing the cut text (490 / 490 pass). It is a "consistent grid with >= 80 % of
+cells", not always a finished puzzle. HX - exact after it, to </think> (477 pairs): +319 [187, 452] within 4,096 tokens, +871 [655, 1,091] within 8,192, +1,006 without limit; within 2,048 only
++46 [-8, 100]. So the horizon is 8,192, and the damage appears late, not right at the boundary.
+- 80 items (rng 0 among those solved in both arms, boundary in [500, 8,000] in both; ending is not a criterion), HX's own text up to the boundary, 3 sampling seeds shared by the arms.
+- Arms, same forced tokens: EX (KV, GDN, later writes all exact), SW (HX's KV, exact GDN state put in at the boundary, exact after), ST (HX's KV and GDN state, exact after), HX (deployed).
+- HX - EX = (HX - ST: later writes) + (ST - SW: accumulated GDN state) + (SW - EX: what the earlier error left in the attention cache). Exact sum.
+Outcome R = tokens from the boundary to </think>, truncated at 8,192, mean over seeds, bootstrap over items 10,000 (rng 0). Also share closed.
+- TOTAL = HX - EX. CI lo > 0: state error matters at fixed text. CI inside +-290 (a third of 871): NO MATERIAL EFFECT -> the text already written carries it. Else INCONCLUSIVE.
+- Given TOTAL > 0, a component is NAMED if its CI lo > 0; all three are always reported. None named -> unresolved split. Shares are descriptive.
+- Text effect (descriptive): EX on HX's text minus the exact arm's own continuation from its own boundary (existing rows; prefix length differs).
+WRITES named -> the write rule is the target. GDN named -> price the accumulated read error. KV named -> the damage has moved into the attention cache, so a state-only cost misses it.
+GPU: RTXPro6000 (L40S slots are taken by E-0189); all arms of an item are in one batch. ~14 batches, ~2.5 GPU-h. Budget 40.

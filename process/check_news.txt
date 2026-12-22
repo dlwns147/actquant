@@ -1,4 +1,6 @@
 2026-12-22 20:45 hourly check
+ENDED 12-22 21:21 E-0187-r50 done rc=0: read its result and take the next step
+ENDED 12-22 21:16 review E-0187 v6: read reviews/v6/review.md whole, then `lab.py answer E-0187 v6 "..."`
 ENDED 12-22 21:13 read E-0186 a1: read reads/a1/read.md whole beside your own reading; one notebook line says where they differ and what decides it
 ENDED 12-22 21:12 E-0186-r67 done rc=0: read its result and take the next step
 ENDED 12-22 21:12 ideas E-0187 i3 (3 answers): read ideas/i3/*/answer.md, then write the plan
