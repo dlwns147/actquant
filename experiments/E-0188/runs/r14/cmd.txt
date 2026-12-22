@@ -1,0 +1,1 @@
+bash experiments/E-0188/code/gs14w188s2.sh T 2 5; bash experiments/E-0188/code/gs14w188s2.sh S 2 5

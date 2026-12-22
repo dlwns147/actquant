@@ -1,0 +1,52 @@
+[score168] math: 88 rows -> results/pu_HX_math.jsonl; mean value 0.7045; capped 24
+[score168] zebra: 546 rows -> results/pu_HX_zebra.jsonl; mean value 0.8590; capped 68
+[score168] math: 88 rows -> results/pu_Q9_math.jsonl; mean value 0.6477; capped 30
+[score168] zebra: 546 rows -> results/pu_Q9_zebra.jsonl; mean value 0.8480; capped 83
+{
+ "verdict": "INCONCLUSIVE",
+ "detail": {
+  "pooled_m": -1.7350157728706623,
+  "pooled_lo": -4.100946372239748,
+  "pooled_hi": 0.6309148264984227,
+  "task_guard_failed": {
+   "math": false,
+   "zebra": false
+  },
+  "n_pairs": 634,
+  "zebra_share": 0.861198738170347,
+  "note": "pooled verdict is 86 % Zebra; MATH n=88 underpowered (half-width ~8-9 pp)"
+ },
+ "by": {
+  "pooled": {
+   "m": -1.7350157728706623,
+   "lo": -4.100946372239748,
+   "hi": 0.6309148264984227,
+   "n": 634
+  },
+  "math": {
+   "m": -5.681818181818182,
+   "lo": -13.636363636363635,
+   "hi": 1.1363636363636365,
+   "n": 88
+  },
+  "zebra": {
+   "m": -1.098901098901099,
+   "lo": -3.47985347985348,
+   "hi": 1.282051282051282,
+   "n": 546
+  },
+  "math_bin_12-16K": {
+   "m": -13.513513513513514,
+   "lo": -29.72972972972973,
+   "hi": 0.0,
+   "n": 37
+  },
+  "math_bin_2-4K": {
+   "m": 0.0,
+   "lo": -5.88235294117647,
+   "hi": 5.88235294117647,
+   "n": 51
+  }
+ },
+ "tput": 1.2111413043478263
+}

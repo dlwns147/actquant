@@ -1,0 +1,280 @@
+{
+ "by": {
+  "pooled": {
+   "n": 634,
+   "acc_HX": 83.75394321766562,
+   "acc_Q9": 82.01892744479495,
+   "d_acc_pp": {
+    "m": -1.7350157728706623,
+    "lo": -4.100946372239748,
+    "hi": 0.6309148264984227,
+    "n": 634
+   },
+   "cap_HX": 14.511041009463725,
+   "cap_Q9": 17.823343848580443,
+   "d_cap_pp": {
+    "m": 3.3123028391167195,
+    "lo": 1.1041009463722398,
+    "hi": 5.520504731861198,
+    "n": 634
+   },
+   "fw_HX": 1.7350157728706623,
+   "fw_Q9": 0.15772870662460567,
+   "d_finished_wrong_pp": {
+    "m": -1.5772870662460567,
+    "lo": -2.6813880126182967,
+    "hi": -0.6309148264984227,
+    "n": 634
+   },
+   "discordant": {
+    "Q9_only": 22,
+    "HX_only": 33
+   }
+  },
+  "math": {
+   "n": 88,
+   "acc_HX": 70.45454545454545,
+   "acc_Q9": 64.77272727272727,
+   "d_acc_pp": {
+    "m": -5.681818181818182,
+    "lo": -13.636363636363635,
+    "hi": 1.1363636363636365,
+    "n": 88
+   },
+   "cap_HX": 27.27272727272727,
+   "cap_Q9": 34.090909090909086,
+   "d_cap_pp": {
+    "m": 6.8181818181818175,
+    "lo": 0.0,
+    "hi": 13.636363636363635,
+    "n": 88
+   },
+   "fw_HX": 2.272727272727273,
+   "fw_Q9": 1.1363636363636365,
+   "d_finished_wrong_pp": {
+    "m": -1.1363636363636365,
+    "lo": -3.4090909090909087,
+    "hi": 0.0,
+    "n": 88
+   },
+   "discordant": {
+    "Q9_only": 3,
+    "HX_only": 8
+   }
+  },
+  "zebra": {
+   "n": 546,
+   "acc_HX": 85.8974358974359,
+   "acc_Q9": 84.7985347985348,
+   "d_acc_pp": {
+    "m": -1.098901098901099,
+    "lo": -3.47985347985348,
+    "hi": 1.282051282051282,
+    "n": 546
+   },
+   "cap_HX": 12.454212454212454,
+   "cap_Q9": 15.2014652014652,
+   "d_cap_pp": {
+    "m": 2.7472527472527473,
+    "lo": 0.3663003663003663,
+    "hi": 5.128205128205128,
+    "n": 546
+   },
+   "fw_HX": 1.6483516483516485,
+   "fw_Q9": 0.0,
+   "d_finished_wrong_pp": {
+    "m": -1.6483516483516485,
+    "lo": -2.7472527472527473,
+    "hi": -0.7326007326007326,
+    "n": 546
+   },
+   "discordant": {
+    "Q9_only": 19,
+    "HX_only": 25
+   }
+  },
+  "math_bin_12-16K": {
+   "n": 37,
+   "acc_HX": 32.432432432432435,
+   "acc_Q9": 18.91891891891892,
+   "d_acc_pp": {
+    "m": -13.513513513513514,
+    "lo": -29.72972972972973,
+    "hi": 0.0,
+    "n": 37
+   },
+   "cap_HX": 64.86486486486487,
+   "cap_Q9": 78.37837837837837,
+   "d_cap_pp": {
+    "m": 13.513513513513514,
+    "lo": 0.0,
+    "hi": 29.72972972972973,
+    "n": 37
+   },
+   "fw_HX": 2.7027027027027026,
+   "fw_Q9": 2.7027027027027026,
+   "d_finished_wrong_pp": {
+    "m": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 37
+   },
+   "discordant": {
+    "Q9_only": 2,
+    "HX_only": 7
+   }
+  },
+  "math_bin_2-4K": {
+   "n": 51,
+   "acc_HX": 98.0392156862745,
+   "acc_Q9": 98.0392156862745,
+   "d_acc_pp": {
+    "m": 0.0,
+    "lo": -5.88235294117647,
+    "hi": 5.88235294117647,
+    "n": 51
+   },
+   "cap_HX": 0.0,
+   "cap_Q9": 1.9607843137254901,
+   "d_cap_pp": {
+    "m": 1.9607843137254901,
+    "lo": 0.0,
+    "hi": 5.88235294117647,
+    "n": 51
+   },
+   "fw_HX": 1.9607843137254901,
+   "fw_Q9": 0.0,
+   "d_finished_wrong_pp": {
+    "m": -1.9607843137254901,
+    "lo": -5.88235294117647,
+    "hi": 0.0,
+    "n": 51
+   },
+   "discordant": {
+    "Q9_only": 1,
+    "HX_only": 1
+   }
+  }
+ },
+ "verdict": "INCONCLUSIVE",
+ "verdict_detail": {
+  "pooled_m": -1.7350157728706623,
+  "pooled_lo": -4.100946372239748,
+  "pooled_hi": 0.6309148264984227,
+  "task_guard_failed": {
+   "math": false,
+   "zebra": false
+  },
+  "n_pairs": 634,
+  "zebra_share": 0.861198738170347,
+  "note": "pooled verdict is 86 % Zebra; MATH n=88 underpowered (half-width ~8-9 pp)"
+ },
+ "inputs": {
+  "src": "/SSD/actquant_rloop/E-0187/out/s2",
+  "s2_files": {
+   "HX": 2,
+   "Q9": 2
+  },
+  "s2f_files": {
+   "HX": 7,
+   "Q9": 7
+  },
+  "n_pairs": 634,
+  "n_math": 88,
+  "n_zebra": 546,
+  "bootstrap": {
+   "resamples": 10000,
+   "rng": "numpy default_rng(0) per interval",
+   "kind": "plain item resampling over pairs"
+  }
+ },
+ "throughput": {
+  "by_arm_gpu": {
+   "HX|NVIDIA L40S": {
+    "tokens": 3195205,
+    "wall": 5147.349753379822,
+    "sus_tok": 427711,
+    "sus_sec": 1152.28,
+    "jobs": 6,
+    "tok_s_overall": 620.7475988788179,
+    "tok_s_sustained_90live": 371.1866907348908
+   },
+   "HX|NVIDIA RTX PRO 6000 Blackwell Server Edition": {
+    "tokens": 1764356,
+    "wall": 1593.4874908924103,
+    "sus_tok": 234,
+    "sus_sec": 278.06,
+    "jobs": 3,
+    "tok_s_overall": 1107.2292754629013,
+    "tok_s_sustained_90live": 0.8415449902898655
+   },
+   "Q9|NVIDIA L40S": {
+    "tokens": 3364625,
+    "wall": 4353.622691869736,
+    "sus_tok": 261150,
+    "sus_sec": 1010.0,
+    "jobs": 6,
+    "tok_s_overall": 772.8333937351392,
+    "tok_s_sustained_90live": 258.56435643564356
+   },
+   "Q9|NVIDIA RTX PRO 6000 Blackwell Server Edition": {
+    "tokens": 1825313,
+    "wall": 1306.8875832557678,
+    "sus_tok": 234,
+    "sus_sec": 225.79,
+    "jobs": 3,
+    "tok_s_overall": 1396.6870780520474,
+    "tok_s_sustained_90live": 1.0363612206032153
+   }
+  },
+  "per_job_pair": {
+   "s2_00": {
+    "gpu": "NVIDIA L40S",
+    "q9_over_hx_sustained": 1.028951115329853,
+    "q9_over_hx_overall": 1.2680503066479232
+   },
+   "s2_01": {
+    "gpu": "NVIDIA L40S",
+    "q9_over_hx_sustained": 1.0181077108111722,
+    "q9_over_hx_overall": 1.3392359248657457
+   },
+   "s2f_00": {
+    "gpu": "NVIDIA L40S",
+    "q9_over_hx_sustained": 0.001056793697886695,
+    "q9_over_hx_overall": 1.177069662984458
+   },
+   "s2f_01": {
+    "gpu": "NVIDIA L40S",
+    "q9_over_hx_sustained": 1.2411791339462652,
+    "q9_over_hx_overall": 1.2410451720092688
+   },
+   "s2f_02": {
+    "gpu": "NVIDIA L40S",
+    "q9_over_hx_sustained": 1.22230395948239,
+    "q9_over_hx_overall": 1.2097745379975577
+   },
+   "s2f_03": {
+    "gpu": "NVIDIA L40S",
+    "q9_over_hx_sustained": 0.001052742520670902,
+    "q9_over_hx_overall": 1.2652246255704622
+   },
+   "s2f_04": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "q9_over_hx_sustained": 1.2486349206349208,
+    "q9_over_hx_overall": 1.3635357107451962
+   },
+   "s2f_05": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "q9_over_hx_sustained": 1.2111413043478263,
+    "q9_over_hx_overall": 1.279889199051416
+   },
+   "s2f_06": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "q9_over_hx_sustained": 1.2335239651416123,
+    "q9_over_hx_overall": 1.1567858075540176
+   }
+  },
+  "median_q9_over_hx_sustained": 1.2111413043478263,
+  "latency_limit_note": "deployment claim needs Q9 sustained tok/s >= HX / 1.10 (plan v2 +10 % limit), i.e. ratio >= 0.909"
+ }
+}

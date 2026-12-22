@@ -1,0 +1,14 @@
+slurmstepd-n2: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n2: error: Setting TMPDIR to /tmp
+ObQ   dKL +0.02899 [+0.02323, +0.03773]  /ObQ 1.000  bytes 65536 funded 73728  ret_read None  ret_frob None
+ObQo  dKL +0.02855 [+0.02300, +0.03697]  /ObQ 0.985  bytes 73728 funded 73728  ret_read None  ret_frob None
+B2f   dKL +0.00402 [-0.00120, +0.00973]  /ObQ 0.138  bytes 2048 funded 10240  ret_read 0.7634204542276504  ret_frob 0.7224599817850856
+B4f   dKL +0.00925 [+0.00524, +0.01443]  /ObQ 0.319  bytes 4096 funded 12288  ret_read 0.846209952624504  ret_frob 0.8001018767241084
+B2    dKL +0.00627 [+0.00366, +0.00928]  /ObQ 0.216  bytes 528 funded 8720  ret_read 0.7400267433894989  ret_frob 0.6882808133370779
+B4    dKL +0.01261 [+0.00928, +0.01780]  /ObQ 0.435  bytes 1056 funded 9248  ret_read 0.8110660434682322  ret_frob 0.7687105745999743
+B2w   dKL +0.01191 [-0.00238, +0.02245]  /ObQ 0.411  bytes 528 funded 8720  ret_read 0.7881924218406988  ret_frob 0.6037154606116832
+B4w   dKL +0.02232 [+0.01691, +0.02948]  /ObQ 0.770  bytes 1056 funded 9248  ret_read 0.8736599369162903  ret_frob 0.7039559959751249
+B2o   dKL +0.00350 [-0.00199, +0.00930]  /ObQ 0.121  bytes 8720 funded 8720  ret_read 0.7468492213633429  ret_frob 0.6871572400783248
+B4o   dKL +0.01161 [+0.00778, +0.01659]  /ObQ 0.400  bytes 9248 funded 9248  ret_read 0.8110221762261065  ret_frob 0.7678257004768223
+SC8c  dKL +0.01495 [+0.00983, +0.02171]  /ObQ 0.516  bytes 520 funded 520  ret_read None  ret_frob None
+decision {"RETAINED": false, "SWEEP": false, "reasons": ["rank bound (B4f < 0.7 ObQ: truncation alone loses the gain)"], "sc8c_dKL_per_kB": 0.02944076923076923, "bounded_dKL_per_kB_funded": {"B2o": 0.00041082568807339456, "B4o": 0.0012857698961937717}, "ring_free_per_kB": {"B2": 0.01215681818181818, "B4": 0.01222348484848485, "B2w": 0.02310530303030303, "B4w": 0.0216469696969697}}

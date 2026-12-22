@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/sjobcmd187.sh score_fresh 'CUDA_VISIBLE_DEVICES= python -u code/score187fresh.py results > logs/score187fresh.log 2>&1'

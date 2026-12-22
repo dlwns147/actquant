@@ -181,3 +181,9 @@
 {"run_id": "E-0187-r13", "event": "where", "where": "local"}
 {"run_id": "E-0187-r13", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797887252, "from": "log", "start": 1797882026, "gpu_h": 1.4517}
 {"run_id": "E-0187-r14", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797887224, "from": "log", "start": 1797882026, "gpu_h": 1.4439}
+{"run_id": "E-0187-r32", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T16:53:37", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "log": "experiments/E-0187/runs/r32/log.txt", "cmd": "bash experiments/E-0187/code/sjobcmd187.sh score_fresh 'CUDA_VISIBLE_DEVICES= python -u code/score187fresh.py results > logs/score187fresh.log 2>&1'", "code_rev": "198385ea78116770", "git": "67c268b24", "status": "running", "note": "stage-2 PRIMARY scoring: score187fresh (634 fresh pairs, frozen Addenda A-C) in the container (needs transformers/tokenizer)", "eta": "2026-12-22T17:11"}
+{"run_id": "E-0187-r32", "event": "started", "pid": 555129}
+{"run_id": "E-0187-slurm-score_fresh", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-22T16:53:59+09:00"}
+{"run_id": "E-0187-slurm-score_fresh", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 18, "at": "2026-12-22T16:54:17+09:00"}
+{"run_id": "E-0187-r32", "event": "where", "where": "local"}
+{"run_id": "E-0187-r32", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797926059, "from": "log", "start": 1797926017, "gpu_h": 0.0117}
