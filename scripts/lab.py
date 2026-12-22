@@ -5,7 +5,9 @@ checks; it decides nothing. Run from the project root.
 
   lab.py new "<question>" --goal "<charter sentence it serves>" --budget <GPU-h>   -> experiments/E-NNNN/log.md (prints the id)
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
-  lab.py run E-NNNN --gpus N --hours H [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted word = a shell line)
+  lab.py run E-NNNN --gpus N --hours H [--on host:gpu,...] [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted word = a shell line)
+                                 --on: the run owns those GPUs from start to end (a lock per host:gpu, shared by every project of this
+                                 user on this machine); queued behind the `--on` run holding one, it starts when that run ends
                                  starts the command detached with provenance (code snapshot + sha, git HEAD, command, GPUs, hours) in
                                  experiments/E-NNNN/runs/rK/, a jobs.jsonl line the wait follows, a keep.jsonl row until close; refused
                                  when the reserved GPU-h would pass the budget (`lab.py budget E-NNNN <GPU-h>` raises it, logged).
@@ -172,10 +174,18 @@ def snapshot(d: Path, to: Path) -> str:
     return h.hexdigest()[:16]
 
 
-def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
+GPU_LOCKS = Path(os.environ.get("KIT_GPU_LOCKS", Path.home() / ".cache" / "rloop" / "gpu_locks"))
+
+
+def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> int:
     d = exp(e)
     if not cmd:
         return die("lab.py run: give the command after --")
+    held = sorted({x.strip() for x in on.split(",") if x.strip()})   # --on host:gpu,...: owned for the whole run, not read from a gap
+    if any(not re.fullmatch(r"[\w.-]+:\d+", x) for x in held):
+        return die("lab.py run --on: <host>:<gpu>[,<host>:<gpu>...], e.g. gs11:0,gs11:1")
+    if held and gpus != len(held):
+        return die(f"lab.py run: --gpus {gpus} but --on names {len(held)} GPU(s); give the same count")
     if gpus and unreviewed(d):
         return die(unreviewed(d))
     if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:
@@ -191,10 +201,13 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
     logf = to / "log.txt"
     rec = shlex.join([sys.executable, str(Path(__file__).resolve().with_name("watch.py")), "--reconcile"])
     me = shlex.join([sys.executable, str(Path(__file__).resolve())])
-    sh = (f'echo "START $(date +%s)"; {line}; rc=$?; echo "EXIT $rc $(date +%s)"; {me} where {e} {rid} > /dev/null 2>&1; '
+    GPU_LOCKS.mkdir(parents=True, exist_ok=True)
+    wait = "".join(f'exec {9 + i}>{shlex.quote(str(GPU_LOCKS / x.replace(":", "_")))}.lock; flock {9 + i}; ' for i, x in enumerate(held))
+    wait = (f'echo "QUEUED {",".join(held)} $(date +%s)"; ' + wait) if held else ""
+    sh = (f'{wait}echo "START $(date +%s)"; {line}; rc=$?; echo "EXIT $rc $(date +%s)"; {me} where {e} {rid} > /dev/null 2>&1; '
           f'{rec} > /dev/null 2>&1; exit $rc')   # where it went (a Slurm job id), then its end row at once: never ended before its job id is on record
     row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
-           "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, "log": str(logf), "cmd": line,
+           "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, **({"on": held} if held else {}), "log": str(logf), "cmd": line,
            "code_rev": rev, "git": head, "status": "running", "note": note,
            "eta": time.strftime("%Y-%m-%dT%H:%M", time.localtime(time.time() + hours * 3600))}
     add(d / "jobs.jsonl", row)                         # recorded before it starts: a fast run's end row never precedes its launch
@@ -204,7 +217,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list) -> int:
     add(Path("process/keep.jsonl"), {"path": str(to), "for": f"{e} evidence until it closes", "until": "close", "added": now()})
     news(drop="IDLE")                                  # something runs again
     log(e, f"run {rid} started ({gpus} GPU x {hours:g} h, code {rev}){': ' + note if note else ''}")
-    print(f"{rid} started: pid {p.pid}; log {logf} (a Slurm job id goes on record when its submit ends)")
+    print(f"{rid} started: pid {p.pid}; log {logf} (a Slurm job id goes on record when its submit ends)"
+          + (f"; it starts when {', '.join(held)} {'are' if len(held) > 1 else 'is'} free of other `--on` runs (QUEUED / START in the log)" if held else ""))
     return 0
 
 
@@ -645,10 +659,10 @@ def main(a: list) -> int:
         i = r.index("--")
         head, cmd = r[:i], r[i + 1:]
         r = head
-        g, h, n = opt("--gpus", "0"), opt("--hours"), opt("--note", "")
+        g, h, n, on = opt("--gpus", "0"), opt("--hours"), opt("--note", ""), opt("--on", "")
         if h is None or not r:
-            return die("lab.py run E-NNNN --gpus N --hours H [--note \"<why>\"] -- <cmd...>")
-        return run(r[0], int(g), float(h), n, cmd)
+            return die("lab.py run E-NNNN --gpus N --hours H [--on host:gpu,...] [--note \"<why>\"] -- <cmd...>")
+        return run(r[0], int(g), float(h), n, cmd, on)
     if c == "result" and len(r) >= 2:
         rk = opt("--run", "")
         return result(r[0], " ".join(r[1:]), rk)

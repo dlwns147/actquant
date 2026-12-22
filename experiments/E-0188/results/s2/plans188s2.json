@@ -1,0 +1,40 @@
+{
+ "HX1017": {
+  "file": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt",
+  "sha256": "2bfaa41a07a2128ed73962f20735ec9d87107b3ca05a74e97d8ca1905c0e3fc5",
+  "bits_sha": "ff2b527bc9a31b00",
+  "ledger": 6997856,
+  "state": 5375744,
+  "queue": 1622016,
+  "state_plus_queue": 6997760,
+  "sidecar": 0,
+  "runtime_total": 6997760
+ },
+ "DPF": {
+  "file": "/SSD/actquant_rloop/E-0188/plans/DPF.pt",
+  "sha256": "0fcf5e4f11b70c166622989a8f9e15f580ae7deb4a32ccff730265fb5caaea43",
+  "bits_sha": "a9ba5dad908aa477",
+  "ledger": 6997856,
+  "state": 5375744,
+  "queue": 1622016,
+  "state_plus_queue": 6997760,
+  "sidecar": 0,
+  "runtime_total": 6997760,
+  "vs_HX1017_runtime": 0,
+  "heads_vs_HX": 140
+ },
+ "DPR": {
+  "file": "/SSD/actquant_rloop/E-0188/plans/DPR.pt",
+  "sha256": "edd0b89c60d0b15b53b4805a07f88a583b2fa201ecb20c66298bc5bf964e4982",
+  "bits_sha": "6fd518e4f1389e0c",
+  "ledger": 6598496,
+  "state": 4976384,
+  "queue": 1622016,
+  "state_plus_queue": 6598400,
+  "sidecar": 399360,
+  "runtime_total": 6997760,
+  "vs_HX1017_runtime": 0,
+  "heads_vs_HX": 162
+ },
+ "sidecar_per_row": 399360
+}

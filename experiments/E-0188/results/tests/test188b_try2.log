@@ -1,0 +1,17 @@
+slurmstepd-n1: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n1: error: Setting TMPDIR to /tmp
+FAIL B1 plain rank-2 truncation == exact SVD_r rel 4.8e-08; tail rel 1.4e-15
+FAIL B1 weighted rank-2 truncation == QERA optimum (lib188.qera exact) rel 5.0e-08
+FAIL B1 plain rank-4 truncation == exact SVD_r rel 1.8e-07; tail rel 1.2e-14
+FAIL B1 weighted rank-4 truncation == QERA optimum (lib188.qera exact) rel 1.8e-07
+PASS B2 rank-64 fp32 bounded row == dense ObQ row (reads o) max rel 7.2e-08 over 12 layer-steps
+PASS B2 its dense shadow == the dense D of the ObQ row max rel 1.8e-07
+PASS B2 retained read / Frobenius content == 1 1.000000000000 1.000000000000
+PASS B2 control: a rank-2 bounded row differs from the dense row max rel 3.6e-03
+PASS B3 own-query ring == record queries -> ObQo == ObQ bitwise 
+PASS B4 no future leak: bounded factors bitwise unchanged when the record after the writes is perturbed 
+PASS B4 control: the oracle statistics see the perturbation 
+PASS B5 fp8 e4m3 factor error <= 2^-4 |x| + subnormal floor max err/|x| 6.672e-02
+PASS B5 byte ledger rank-r fp8 factors = 264 r (r=2: 528, r=4: 1056) 
+PASS B6 rank-2 / rank-4 rows: finite reads, retained read in [0, 1], rank 4 >= rank 2 (fp32) B2f 0.125, B4f 0.260, B2 0.125, B4 0.260
+10/14 passed

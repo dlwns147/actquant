@@ -98,3 +98,17 @@
 - 2026-12-22 04:43 run E-0187-r29 started (1 GPU x 0.7 h, code 198385ea78116770): step3 recorder rec_ho_01
 - 2026-12-22 04:43 step3 changes per review v4 in place (exact-budget DP for all 7 price models; held-out allocation regret primary; Q9 own-input parity on 16 val histories; r12 root cause = 35/2872 codec level flips from fp32 summation order, fp64 pre-codec removes them). Note: DP on p69 alone reproduces E-0128 H7 (3/768 heads differ), which lost 18 pp to HX1017: the p69 currency is not accuracy evidence; any HXQ goes to the forced panel before accuracy.
 - 2026-12-22 04:44 result r21: r12 rerun ALL PASS on L40S: fp32 flip-invariant 960/960 (93 flip events / 2872), fp64 1.0000 within 1e-4, 0 flips, max rel 1.2e-15; identity codec 3.2e-14. Profile: fp64/fp32 time ratio 2.29 -> frozen rule G-R selects fp32 + flip-invariant criterion; replay cost 13 s per history (768 heads), 0.37 GPU-h total, peak 1.4 GiB.
+- 2026-12-22 04:54 result r25: recorder rec_val_03 done rc 0 (~10 min on Slurm L40S); per-head inputs + boundary states in out/rec
+- 2026-12-22 04:54 result r27: recorder rec_cal_01 done rc 0 (~10 min on Slurm L40S); per-head inputs + boundary states in out/rec
+- 2026-12-22 04:54 result r29: recorder rec_ho_01 done rc 0 (~10 min on Slurm L40S); per-head inputs + boundary states in out/rec
+- 2026-12-22 05:01 result r23: recorder rec_val_01 done rc 0
+- 2026-12-22 05:01 result r24: recorder rec_val_02 done rc 0
+- 2026-12-22 05:01 result r26: recorder rec_cal_00 done rc 0
+- 2026-12-22 05:01 result r28: recorder rec_ho_00 done rc 0
+- 2026-12-22 05:01 run E-0187-r30 started (1 GPU x 1.5 h, code 198385ea78116770): step3 replay cal+ho (fp32 + flip-invariant per G-R)
+- 2026-12-22 05:01 result r22: recorder rec_val_00 done rc 0; all 8 recorders done
+- 2026-12-22 05:01 run E-0187-r31 started (1 GPU x 1.5 h, code 198385ea78116770): step3 replay val (HX + Q9 parity; fp32 + flip-invariant per G-R)
+- 2026-12-22 05:15 result r30: replay cal+ho done rc 0 (48 histories x 768 heads x widths x layouts) -> out/replay; analysis waits for val replay (r31)
+- 2026-12-22 05:18 result r15: stage-2 fresh job s2f_04 HX done rc 0 (Slurm RTXPro6000); no reading before all 634 pairs land (frozen scorer)
+- 2026-12-22 05:20 result r31: val replay done rc 0; frozen validation gate (val187, results/val187.json) FAILS in both strata, only on criterion A3 at 2-bit heads: Q9/HX median ratio table 1.81 vs measured 0.94 (T), 2.37 vs 1.20 (S); all other widths within 1.25x (3b 0.69/0.66, 4b 0.44/0.46, 6b 0.20/0.25, 8b 0.12/0.13 T). Per-head A1/A2 pass for HX (0.051, 0.924 T) and Q9 (0.041, 0.977 T); replay arithmetic exact on own inputs (parity R0 A1 0.002; parity Q9 7e-5; determinism 0). Laws / plan / allocation analyses NOT run (gate failed). Root cause of the 2-bit discrepancy to be found first.
+- 2026-12-22 05:27 result r16: stage-2 fresh job s2f_04 Q9 done rc 0 (Slurm RTXPro6000); no reading before all 634 pairs land

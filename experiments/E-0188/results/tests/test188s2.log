@@ -1,0 +1,21 @@
+slurmstepd-n2: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n2: error: Setting TMPDIR to /tmp
+PASS S1 SCP (pack_init False) == stage-1 SC8c: reads o max abs diff 0.0e+00
+PASS S1 SCP (pack_init False) == stage-1 SC8c: stored M max abs diff 0.0e+00
+PASS S1 control: pack_init True changes the reads (the init rounding is visible) max abs diff 2.9e-03
+PASS S3 SCI == stage-1 SCc (ideal fp64 sidecar): reads and M 0.0e+00 / 0.0e+00
+PASS S1 the sidecar changes the reads (vs ideal) 2.8e-03
+PASS S2 unpack8(pack8(M)) == lib188.q8(M) bitwise dtypes torch.int8 torch.float16 shapes [7, 32, 128, 4] [7, 32, 1, 4]
+PASS S4 packed sidecar runtime bytes per row == 768 x 520 == 399,360 {"sc_codes": {"shape": [3, 32, 128, 4], "dtype": "torch.int8", "layers": 24}, "sc_scale": {"shape": [3, 32, 1, 4], "dtype": "torch.float16", "layers": 24}}
+PASS S5 DPF within budget, == alloc187.plan(c69) bytes 6997856
+PASS S5 DPR width ledger + sidecar == budget (slack 0) and <= 6598496 + 399360
+PASS S5 DP <= greedy at the same reduced budget (cost DPR <= HXG) 3250.11 vs 3283.55 e-6
+PASS S5 DPF ~ H7 (E-0187: 3 heads) 3 heads differ
+PASS S5 DPR <= DPF elementwise (the withheld bytes come from narrowing only) 149 heads narrower
+PASS S6 planted contrasts recovered (T) CB 0.0080 (8e-3) DD 0.0039 (4e-3) EXg 0.0041 (4e-3) INC 0.0059 (6e-3)
+PASS S6 verdict branch ADVANCE got ADVANCE 
+PASS S6 verdict branch RETIRE got RETIRE 
+PASS S6 verdict branch SELECTIVE got SELECTIVE 
+PASS S6 verdict branch EXCHANGE_NOT_INCUMBENT got EXCHANGE_NOT_INCUMBENT 
+PASS S6 verdict branch INCONCLUSIVE_reference_sensitive got INCONCLUSIVE_reference_sensitive 
+18/18 passed

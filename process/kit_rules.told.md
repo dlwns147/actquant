@@ -74,3 +74,8 @@
   lives in the notebook and the run records; advance other work meanwhile.
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
   delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
+  GPUs: only those this machine's block of process/sites.md gives the project; check they are free first. On named GPUs add
+  `--on <host>:<gpu>[,...]`: the run owns them from start to end, and a run given the same GPU queues behind it and starts when it
+  ends (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
+  started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
+  its own GPUs); someone else's job on the GPU is not seen.

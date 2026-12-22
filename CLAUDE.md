@@ -25,7 +25,11 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   claiming.
 - Every GPU run starts with `python3 scripts/lab.py run E-NNNN --gpus N --hours H --note "<what it tells>" -- <cmd>` (detached, with
   code snapshot and provenance; refused past the budget: `lab.py budget E-NNNN <GPU-h>` with a notebook line why). Never `nohup` or `&`.
-  GPUs: only those this machine's block of process/sites.md gives the project; check they are free first.
+  GPUs: only those this machine's block of process/sites.md gives the project; check they are free first. On named GPUs add
+  `--on <host>:<gpu>[,...]`: the run owns them from start to end, and a run given the same GPU queues behind it and starts when it
+  ends (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
+  started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
+  its own GPUs); someone else's job on the GPU is not seen.
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.
 - A finding you want to report or build on (a gain, a cause, a closed route): write it to a short file with its numbers and where
   they come from, then `lab.py check E-NNNN <file>`: Codex checks it from the raw records. It blocks nothing; report the finding with
@@ -103,5 +107,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   allocation rules.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; heavy CPU work as a CPU job (`- CPU jobs:` in process/sites.md).
 <!-- project:kit -->
-- Kit: 78d2165
+- Kit: 406905a
 <!-- /project:kit -->

@@ -1,0 +1,1 @@
+bash experiments/E-0188/code/gs14w188.sh 1 cmd b188 'E93_MF=13 python -u code/br188b.py --spec specs/b188.json --out out/b188.jsonl --no-graph'

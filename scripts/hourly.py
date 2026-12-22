@@ -122,6 +122,9 @@ def scratch() -> int:
         except (OSError, subprocess.TimeoutExpired) as e:
             print(f"run scratch {route}: not reached ({type(e).__name__}); nothing removed")
             continue
+        if r.returncode and re.search(r"container \S+ is not running|No such container", r.stderr):   # a stopped (paused) site:
+            print(f"run scratch {route}: container stopped, nothing to sweep")                     # nothing writes there, no failure
+            continue
         if r.returncode:
             print(f"run scratch {route}: not reached (rc {r.returncode} {r.stderr.strip()[:120]}); nothing removed")
             continue

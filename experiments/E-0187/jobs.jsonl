@@ -104,3 +104,80 @@
 {"run_id": "E-0187-r25", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882847, "from": "log", "start": 1797882196, "gpu_h": 0.1808}
 {"run_id": "E-0187-r27", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882847, "from": "log", "start": 1797882197, "gpu_h": 0.1806}
 {"run_id": "E-0187-r29", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797882847, "from": "log", "start": 1797882197, "gpu_h": 0.1806}
+{"run_id": "E-0187-gs14-s2_HX_s2_01", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 913, "at": "2026-12-22T04:55:39+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2_01", "event": "started", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:55:39+09:00"}
+{"run_id": "E-0187-gs14-s2_HX_s2_00", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 924, "at": "2026-12-22T04:55:50+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2_00", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-22T04:55:50+09:00"}
+{"run_id": "E-0187-slurm-rec_val_01", "event": "done", "where": "slurm n95", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1014, "at": "2026-12-22T05:00:22+09:00"}
+{"run_id": "E-0187-slurm-rec_val_02", "event": "done", "where": "slurm n97", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1020, "at": "2026-12-22T05:00:28+09:00"}
+{"run_id": "E-0187-r23", "event": "where", "where": "local"}
+{"run_id": "E-0187-r24", "event": "where", "where": "local"}
+{"run_id": "E-0187-slurm-rec_ho_00", "event": "done", "where": "slurm n97", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1023, "at": "2026-12-22T05:00:32+09:00"}
+{"run_id": "E-0187-r23", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797883230, "from": "log", "start": 1797882196, "gpu_h": 0.2872}
+{"run_id": "E-0187-r24", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797883230, "from": "log", "start": 1797882196, "gpu_h": 0.2872}
+{"run_id": "E-0187-slurm-rec_cal_00", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1032, "at": "2026-12-22T05:00:40+09:00"}
+{"run_id": "E-0187-r26", "event": "where", "where": "local"}
+{"run_id": "E-0187-r28", "event": "where", "where": "local"}
+{"run_id": "E-0187-r26", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797883263, "from": "log", "start": 1797882197, "gpu_h": 0.2961}
+{"run_id": "E-0187-r28", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797883263, "from": "log", "start": 1797882197, "gpu_h": 0.2961}
+{"run_id": "E-0187-slurm-rec_val_00", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1070, "at": "2026-12-22T05:01:18+09:00"}
+{"run_id": "E-0187-r22", "event": "where", "where": "local"}
+{"run_id": "E-0187-r22", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797883294, "from": "log", "start": 1797882196, "gpu_h": 0.305}
+{"run_id": "E-0187-r30", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T05:01:37", "host": "gsai-login-2", "gpus": 1, "hours": 1.5, "log": "experiments/E-0187/runs/r30/log.txt", "cmd": "bash experiments/E-0187/code/sjobcmd187.sh rp_calho 'A=$(python -c \"import json;print(\\\"--fp64\\\" if json.load(open(\\\"results/prof_replay187.json\\\"))[\\\"mode_selected\\\"]==\\\"fp64\\\" else \\\"\\\")\"); mkdir -p out/replay && python -u code/replay187.py --jobs specs/replay_calho.txt --heads all $A > logs/rp_calho.log 2>&1'", "code_rev": "198385ea78116770", "git": "23dec014b", "status": "running", "note": "step3 replay cal+ho (fp32 + flip-invariant per G-R)", "eta": "2026-12-22T06:31"}
+{"run_id": "E-0187-r30", "event": "started", "pid": 3487641}
+{"run_id": "E-0187-r31", "exp": "E-0187", "event": "launch", "launched": "2026-12-22T05:01:42", "host": "gsai-login-2", "gpus": 1, "hours": 1.5, "log": "experiments/E-0187/runs/r31/log.txt", "cmd": "bash experiments/E-0187/code/sjobcmd187.sh rp_val 'A=$(python -c \"import json;print(\\\"--fp64\\\" if json.load(open(\\\"results/prof_replay187.json\\\"))[\\\"mode_selected\\\"]==\\\"fp64\\\" else \\\"\\\")\"); mkdir -p out/replay && python -u code/replay187.py --jobs specs/replay_val.txt --heads all $A > logs/rp_val.log 2>&1'", "code_rev": "198385ea78116770", "git": "23dec014b", "status": "running", "note": "step3 replay val (HX + Q9 parity; fp32 + flip-invariant per G-R)", "eta": "2026-12-22T06:31"}
+{"run_id": "E-0187-r31", "event": "started", "pid": 3487867}
+{"run_id": "E-0187-slurm-rp_calho", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:02:00+09:00"}
+{"run_id": "E-0187-slurm-rp_val", "event": "started", "where": "slurm n95", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:02:00+09:00"}
+{"run_id": "E-0187-slurm-s2_HX_s2f_04", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T05:05:00+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2_01", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 777, "at": "2026-12-22T05:08:36+09:00"}
+{"run_id": "E-0187-gs14-s2_HX_s2f_02", "event": "started", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:08:36+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2_00", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 781, "at": "2026-12-22T05:08:51+09:00"}
+{"run_id": "E-0187-gs14-s2_HX_s2f_00", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:08:51+09:00"}
+{"run_id": "E-0187-slurm-rp_calho", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 780, "at": "2026-12-22T05:15:00+09:00"}
+{"run_id": "E-0187-r30", "event": "where", "where": "local"}
+{"run_id": "E-0187-r30", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797884107, "from": "log", "start": 1797883297, "gpu_h": 0.225}
+{"run_id": "E-0187-slurm-s2_HX_s2f_04", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 759, "at": "2026-12-22T05:17:39+09:00"}
+{"run_id": "E-0187-r15", "event": "where", "where": "local"}
+{"run_id": "E-0187-r15", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797884276, "from": "log", "start": 1797882026, "gpu_h": 0.625}
+{"run_id": "E-0187-slurm-s2_Q9_s2f_04", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T05:18:00+09:00"}
+{"run_id": "E-0187-slurm-s2_HX_s2f_05", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T05:18:00+09:00"}
+{"run_id": "E-0187-slurm-rp_val", "event": "done", "where": "slurm n95", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1011, "at": "2026-12-22T05:18:51+09:00"}
+{"run_id": "E-0187-r31", "event": "where", "where": "local"}
+{"run_id": "E-0187-r31", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797884337, "from": "log", "start": 1797883302, "gpu_h": 0.2875}
+{"run_id": "E-0187-gs14-s2_HX_s2f_02", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 909, "at": "2026-12-22T05:23:45+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2f_02", "event": "started", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:23:45+09:00"}
+{"run_id": "E-0187-gs14-s2_HX_s2f_00", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 915, "at": "2026-12-22T05:24:06+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2f_00", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:24:06+09:00"}
+{"run_id": "E-0187-slurm-s2_Q9_s2f_04", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 537, "at": "2026-12-22T05:26:57+09:00"}
+{"run_id": "E-0187-slurm-s2_Q9_s2f_05", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T05:27:00+09:00"}
+{"run_id": "E-0187-slurm-s2_HX_s2f_06", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T05:27:00+09:00"}
+{"run_id": "E-0187-r16", "event": "where", "where": "local"}
+{"run_id": "E-0187-r16", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797884820, "from": "log", "start": 1797882026, "gpu_h": 0.7761}
+{"run_id": "E-0187-slurm-s2_HX_s2f_05", "event": "done", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 626, "at": "2026-12-22T05:28:26+09:00"}
+{"run_id": "E-0187-slurm-s2_Q9_s2f_06", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T05:28:32+09:00"}
+{"run_id": "E-0187-r17", "event": "where", "where": "local"}
+{"run_id": "E-0187-r17", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797884918, "from": "log", "start": 1797882026, "gpu_h": 0.8033}
+{"run_id": "E-0187-slurm-s2_Q9_s2f_05", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 534, "at": "2026-12-22T05:35:54+09:00"}
+{"run_id": "E-0187-r18", "event": "where", "where": "local"}
+{"run_id": "E-0187-gs14-s2_Q9_s2f_02", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 819, "at": "2026-12-22T05:37:25+09:00"}
+{"run_id": "E-0187-slurm-s2_Q9_s2f_06", "event": "done", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 535, "at": "2026-12-22T05:37:27+09:00"}
+{"run_id": "E-0187-slurm-s2_HX_s2f_06", "event": "done", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 627, "at": "2026-12-22T05:37:27+09:00"}
+{"run_id": "E-0187-gs14-s2_HX_s2f_03", "event": "started", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:37:27+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2f_00", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 840, "at": "2026-12-22T05:38:06+09:00"}
+{"run_id": "E-0187-gs14-s2_HX_s2f_01", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:38:08+09:00"}
+{"run_id": "E-0187-r20", "event": "where", "where": "local"}
+{"run_id": "E-0187-r19", "event": "where", "where": "local"}
+{"run_id": "E-0187-r18", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797885376, "from": "log", "start": 1797882026, "gpu_h": 0.9306}
+{"run_id": "E-0187-r20", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797885476, "from": "log", "start": 1797882027, "gpu_h": 0.9581}
+{"run_id": "E-0187-r19", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797885477, "from": "log", "start": 1797882027, "gpu_h": 0.9583}
+{"run_id": "E-0187-gs14-s2_HX_s2f_03", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 961, "at": "2026-12-22T05:53:28+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2f_03", "event": "started", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:53:29+09:00"}
+{"run_id": "E-0187-gs14-s2_HX_s2f_01", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 947, "at": "2026-12-22T05:53:59+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2f_01", "event": "started", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "at": "2026-12-22T05:53:59+09:00"}
+{"run_id": "E-0187-gs14-s2_Q9_s2f_03", "event": "done", "where": "gs14 gpu 5", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 808, "at": "2026-12-22T06:06:59+09:00"}
+{"run_id": "E-0187-r14", "event": "where", "where": "local"}
+{"run_id": "E-0187-gs14-s2_Q9_s2f_01", "event": "done", "where": "gs14 gpu 2", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 811, "at": "2026-12-22T06:07:31+09:00"}
+{"run_id": "E-0187-r13", "event": "where", "where": "local"}
+{"run_id": "E-0187-r13", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797887252, "from": "log", "start": 1797882026, "gpu_h": 1.4517}
+{"run_id": "E-0187-r14", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797887224, "from": "log", "start": 1797882026, "gpu_h": 1.4439}

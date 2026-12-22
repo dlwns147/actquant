@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/sjobcmd187.sh rp_calho 'A=$(python -c "import json;print(\"--fp64\" if json.load(open(\"results/prof_replay187.json\"))[\"mode_selected\"]==\"fp64\" else \"\")"); mkdir -p out/replay && python -u code/replay187.py --jobs specs/replay_calho.txt --heads all $A > logs/rp_calho.log 2>&1'
