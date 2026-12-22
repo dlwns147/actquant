@@ -1,0 +1,419 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a29d92-c28b-74a3-899f-027dda5e2d6c
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll read `PROMPT.md` first and use targeted searches for large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; head -80 PROMPT.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+ succeeded in 0ms:
+  23 2029 PROMPT.md
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+
+exec
+/bin/bash -lc 'wc -lc step.md ../../{log.md,results.jsonl} ../../../../{CHARTER.md,process/goal_sources.md}; head -50 step.md' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+ succeeded in 0ms:
+   24  2190 step.md
+    8   513 ../../log.md
+wc: ../../results.jsonl: No such file or directory
+  187 19709 ../../../../CHARTER.md
+  151 43222 ../../../../process/goal_sources.md
+  370 65634 total
+# E-0189 plan (for review, before any output)
+Question (user): with a 3-bit width added, does GGA+PW close its 7 MB gap? How much of our win was the menu, how much the 32 forced FP16 heads?
+## Design: 2 x 2 at equal bytes, plus one codec-matched arm
+634 fresh items of E-0187 (88 MATH, 546 Zebra; same prompts, seeds, cap 16,384), same engine, W4, KV K3, PW queue, L40S. Only the 768 widths differ.
+| | {2,4,6,8} | + 3 bit |
+|---|---|---|
+| 32 FP16 heads (GGA+PW rule) | n-G7 | n-G7M3 |
+| none (one-stage Eq. 8 DP) | n-DPM4 | n-DB7 |
+n = nearest rounding (GGA+PW's own codec). q-G7M3 = the 3-bit GGA+PW plan with our quad dither, against the existing HX1017 + quad rows: same codec,
+allocation only. Existing exact-state rows are the ceiling.
+## Outcomes (paired item bootstrap 10,000, rng 0, 95 %, pooled; MATH and Zebra shown apart; acc with cap = 0, cap rate, finished-wrong, mean length)
+- MENU = n-G7M3 - n-G7. CI lo > 0: 3 bit helps the published rule. CI inside +-3 pp: no effect worth reporting. Else unresolved.
+- FP16 = n-DB7 - n-G7M3 (both have 3 bit). CI lo > 0: the forced FP16 heads cost accuracy at 7 MB even with the full menu.
+- ALLOC = HX1017q - q-G7M3. CI lo > 0: our allocation wins under one codec against the strengthened baseline.
+- Descriptive: n-DPM4 - n-G7, n-DB7 - n-DPM4 and the interaction.
+Forecast from Eq. 8 sums (12.6, 11.6, 2.0, 1.9), frozen: MENU small (< 5 pp), FP16 large (> 10 pp).
+## What each result changes
+From now on G7M3 stands beside published GGA+PW in every 7 MB table. If FP16 is large and MENU small, the earlier +22.7 is reported as "forced FP16 heads do not
+fit a 7 MB budget", not as a better cost. If MENU is large, the earlier claims are cut to the G7M3 gap.
+## Limits
+7 MB is below the budgets the paper reports, so G7 is their rule moved to our budget. Eq. 8 is their cost: DB7 is an allocator change, not our cost model.
+HX rows ran before these arms (same engine and GPU type). n-G7M3 is 1,792 B under the cap (nominal-bit search, as the paper's rule).
+## Cost
+5 arms x ~2 GPU-h = 10 of 14 GPU-h, 3-4 L40S jobs at a time; smoke 2 rows per arm first. No ideas round: the user fixed the comparison; it is a control, not a new method.
+
+exec
+/bin/bash -lc "cat ../../log.md; cd ../../../..; grep -inE 'GGA|7 MB|3.bit|0187|0189' process/goal_sources.md | tail -9; grep -inE '"'^#|GGA|7 MB|control'"' CHARTER.md; ls experiments/E-0187; ls experiments/E-0189/code" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+ succeeded in 0ms:
+# E-0189 (lab investigation)
+- Question: Does adding a 3-bit width to GGA+PW (published menu 2/4/6/8 plus 32 FP16 heads) at the same 7 MB close its gap to the pivot-free Eq. 8 DP and to HX1017, and how much of our earlier +22.7 pp win was the menu versus the forced FP16 heads?
+- Goal line: G-80: our per-head state width cost model beats published state methods at equal measured memory
+- Budget: 14 GPU-h
+- Opened: 2026-12-22 20:45
+
+## Notebook
+- 2026-12-22 20:46 review v1 started on plan.md (Codex astra low)
+25:  - acted on: a literature reader on sub-4-bit (1-3 bit) recurrent-state quantization of linear-attention / SSM / hybrid models (what exists, at which bits, with which fixes, what breaks); its answer decides whether {2, 3} enters the state menu.
+39:  - acted on (PI 19:40): PI-12 to the value gate — an analytic error-propagation model of quantized GDN state (rounding bias / erasure + correlated rounding transported through the delta-rule transitions + KV write-through) used as the per-head allocation and codec-choice metric, tested against GGA and PACE.
+41:  - acted on (PI 19:55): T-4 allocation menu = W {2,3,4} b (AWQ/GPTQ; note E-0061: 2B W2 g128 gave malformed outputs, so W2 needs a stronger quantizer or is a boundary arm), KV {2,3,4} b (KIVI); state width left open and decided by evidence: current menu {GGA@44 4.75 b, GGA@44+PW-S8 5.78 b, PACE48 6.44 b, 8 b} (E-0067: zero-byte Weyl fails below 8 b, buffered ~6 b reaches fp at 8K dev), with C-0155 (E-0072, 6 b anchored + Weyl) and the state-model candidates deciding the lower end.
+78:- G-43 (2026-12-16 18:3x) "아니 일단 DP state mixed 가 기존 ggwpw 보다 잘나오는지 확인해봐야지" / "여러 state 예산에서 좀 비교해봐" / "GGAPW도 DP 아닌가? 같은 gradient DP 아님? 같은 DP라도 비용을 실측 단위 비용으로 바꾼 DP 가 뭔데 JSD DP 임?"
+83:- G-48 (2026-12-17 01:5x) "GGA 정확도 원문 비교 해봐" -> exec_p59: reproduce GGA@4+PW-S8 and FP32-state accuracy on the paper protocol (AIME, HMMT, 100K cap) and compare with the published numbers.
+87:- G-52 (2026-12-17 06:1x) "gradient로 계속하면 GGA랑 차이점이 안나올수 있음" -> plans must rest on our measured JSD costs, not GGA Eq. 8; gradient only as comparator/diagnostic. p64 re-briefed: 2-bit-base head JSD gains at widths 3/4/6/8, no gradient fill-in.
+101:- G-66 · 12-17 19:5x · "768개 head 전부를 KV 3비트를 켠 상태로 ... 이걸 또 왜해 3비트 고정하고 재는게 목표인가?" -> PI answered: K3 = the KV of every state comparison so far (state-only contest vs gradient / GGA+PW at K3); p75 + p69 (KV off) = two KV levels per head = the measured KV x state interaction; not a goal to fix K3.
+116:- G-81 · 12-18 04:1x · "그 단기적인 목표로 state mixed precision 모델링이 기존 최신 최선 연구보다 더 좋게 나오는 거고" -> refines G-80: the short-term target is the STATE mixed-precision model beating the latest best published state modeling (GGA+PW / PACE / STEP); KV model second. Gate and first tests of G-79 candidates take the state candidate first.
+1:# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+6:## 1. Goal
+7:### 1.1 Main goal
+11:  equal measured runtime memory over the best static KV x state cell and the strongest published KV / state methods (KIVI g128, GGA+PW,
+19:  than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /
+29:**Component structure** (DRAFT, kit c1fee59; PI reading, asked 12-20): D1 parts: (a) KV cache, decision unit = layer x {K, V} width (KIVI g128); (b) recurrent state, decision unit = head group (96 groups of 8 heads) width (GGA+PW codec). Shared: runtime memory budget, stated as measured peak MB. Measure per part: KV - none validated yet (no matched KV-score test; E-0128 p33 step 4); state - gradient (Eq. 8) costs beat chunked JSD costs in accuracy at equal bytes while chunked JSD ranks the plans the other way (p27, p29), cause open (p33, p34, 2x2 score x corpus). Conversion to one objective: open - raw costs differ in scale (KV summed over T vs state per snapshot; p28 collapse); any conversion is checked by accuracy at equal measured memory. Interactions: the split acts mainly through state bytes (cliff ~7 MB); KV layout at fixed state is neutral (p22). Designs choose KV and state jointly and attribute one part with the other matched (prereg `Contrast:`).
+31:### 1.2 Areas
+36:### 1.3 How work is chosen
+40:### 1.4 Rules the user set for the research
+47:## 2. Mode
+50:## 3. Scope / Non-goals
+74:## 2a. Directions the user added
+77:## 2b. Weak for this project
+86:## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13; user directives D-066..D-088)
+94:  KV {4, 3, 2} x state {fp32, GGA+PW 5.78 b}; A0 = bf16 KV + fp32 state reference.
+100:## 4. Baseline (S0 calibration target)
+115:## 5. Resources & Constraints
+138:## 6. What I already know (tacit knowledge)
+158:## 7. Success criteria for this charter
+167:## 8. Direction-level kill criteria
+170:## 9. Human checkpoints
+179:## Changes
+code
+codeq
+ideas
+jobs.jsonl
+log.md
+plan.md
+plan_v2.md
+reads
+results
+results.jsonl
+reviews
+runs
+step2.md
+step3.md
+step4.md
+step4_exact.md
+step5.md
+bits_DB7.npy
+bits_DPM4.npy
+bits_G7.npy
+bits_G7M3.npy
+br184q.py
+mkbits189.py
+mkplan189.py
+mkspecs189.py
+run189.sh
+sjobcmd189.sh
+slurm189cmd.sbatch
+
+exec
+/bin/bash -lc "cd ../../../..; grep '"'^- G-80'"' process/goal_sources.md; cd experiments; grep -Ei '22.7|DB7|G7|HX1017' E-0187/log.md | tail -12; wc -l E-0189/code/*.py; cat E-0189/code/mkbits189.py; ls E-0187/results |tail -30" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+ succeeded in 0ms:
+- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+- 2026-12-22 02:46 review v3 answered: Taken all. (1) Blocker accepted: packed Q9 commit drops the ninth write (codeq/gdn187k.py:314-316, zero-queue bench kbench187.py:21-22); fix the commit path and any re-encode path, reconcile fp8 scale rounding order with hook187.py:52-58; deterministic test first (9-write cycle, zero init, only 9th value nonzero; then 2 cycles nonzero pending, all widths), then 2-prompt parity + packed allocation measurement (not the bench's arrays). (2) No accuracy forecast from KL; prereg states the 1,276-pair half-width ~2.3 pp and that a small positive is inconclusive. (3) Published controls dropped from stage 2: native STEP 9.1 MB / PACE 10.9 MB and different sampler; only GGA+PW at 7 MB, included later only after an exact byte match. (4) Item audit: 730/546 sets informed E-0178/E-0181 selection; audit unused ids, freeze fresh items; reused items labelled development evidence. (5) Run paired Q9 vs HX1017+quad first (~4 GPU-h), cap 16,384, paired seeds, K3/W4 fixed, decode-start checkpoint and phase convention frozen, sustained tok/s and packed allocations on the same GPU type for both arms; no staggering in this run. (6) Remaining budget: width-dependent read-error model vs incumbent price on held-out histories before any reallocation; 1/p price dropped; phase control kept for attribution; overlapping checkpoints deferred.
+- 2026-12-22 03:22 Stage-2 engine (code/gen187.py): free-generation driver = br185 loop minus hooks, one arm per job, E126_LS=0 (plain packed engine, no ls126 fp32 slab; E-0184 D1 parity), graph. HX = engine98y -> gdn126s.step; Q9 = engine98y.GS swapped for gdn187k.step7(noq, dyn, carved) + d170.after replaced (commit rows TT+=1, ph cycles 0..8). Frozen decode-start checkpoint = the join's prompt-end codes (phase TT0-1), queue storage empty (asserted), commit iff decode write % 9 == 0, consecutive commit phases; device-counter checks at steps 1,2,8,9,10,18,19,27. Logs: per-tensor allocation per row, sustained tok/s (60 s windows, >=90 % live), phases. CPU: engine state+queue tensors for HX1017 = 6,997,760 B/row = ledger 6,997,856 - its 96 B fixed constant (no engine tensor); Q9 allocates nothing extra but the 4 B/row ph counter.
+- 2026-12-22 03:22 PREREG S2 written results/prereg_s2.md (paired Q9+quad vs HX1017+quad, cap 16,384, paired seeds 162001+idx, K3/W4, primary pooled paired acc diff + item bootstrap CI; PASS = lower > 0 and no task < -2 pp; LOSS = upper < 0; else INCONCLUSIVE incl. small positive; half-width ~2.3 pp at 1,276 pairs; no published controls; items: 88 fresh MATH + 1,188 reused labelled development evidence (642 MATH, 546 Zebra; no fresh Zebra exists). Next: coordinator launches gate187 (gs14, 1 GPU ~0.4 h); stage-2 jobs only after gate PASS.
+- 2026-12-22 03:35 fresh Zebra generated + audited (code/zebra187f.py, CPU Slurm job 1866595 on n1): (1) pipeline proof: gen_zebra169 (E-0172 copy) seed 172003 + build reproduces ZEBRA_MANIFEST172 BYTE-FOR-BYTE (gen sha 2267de39.., manifest sha256 da7abc4c.. = recorded), so templates/MULT/mix/tpl/generator are the E-0172 ones. (2) fresh: gen_zebra187.py seed 187003, reused-546 grid mix exactly (23 grids; cell classes small 200 / mid 295 / large 51 both), ids zebra|e187-*, idx 187000+k (row seed 162001+idx, disjoint from every idx on record); gen sha 072ab0bd.., ZEBRA_FRESH187 sha256 cfe5aa14... Builder checks: brute-force uniqueness 150/150 small puzzles unique, scorer 60/60. (3) overlap vs every Zebra puzzle on record (public 1,000 + E-0168 546 + smoke + Z169 546 + Z172 546 + E-0176 panel 183 + E-0180 zebra150 = 2,972; all 2,395 used Zebra ids of the items187 union incl. the E-0170..E-0188 scan resolve to a text): 0 hits on id, normalised prompt, normalised puzzle, order-free puzzle hash (sorted intro + clue lines) and solution+clue-set hash; 0 duplicates within; same-pipeline base rate Z169 vs Z172 = 0. (4) scorer tasks99.zebra_score on all 546 golds: gold right 546/546 (also through the </think> text path), permuted grid wrong 546/546, unparsable wrong 546/546. (5) distribution vs reused 546: prompt chars mean 2746 vs 2744 (p10/p50/p90 2204/2615/3241 vs 2207/2618/3203), clues 3639 vs 3620, clue-type mix within 0.015; same prompt skeleton. Zebra has no length bins on record (no A0 screen of Z172), so grid mix is the matched difficulty axis. -> results/items_stage2_fresh.json
+- 2026-12-22 04:18 debug agent (r10 parity FAIL, CPU only): cause = the gate design, not a kernel/schedule bug (pending GPU confirmation by diag187). par187 compares two rows that each run their own forward pass (code/par187.py:112-147: E row engine, K row hook, untied), so after the first discrete flip (bf16 read rounding, KIVI K3 code, 2-bit dithered state code) the two rows' GDN INPUTS differ and the state error is trajectory divergence; the r2/r4 G2 tolerance (1.5e-3 / median 1e-3 / max 0.08) was measured on a shadow fed the arm row's OWN inputs (hook187.py:193-238). Evidence from r10 outputs: (a) layer 0 (inputs = token embedding only, identical in both rows; 9 two-bit heads) S_rel at step 64 = 7.7e-5 (gm) / 3.5e-3 (gz) vs layers 17-23 0.17-0.25, rising with depth; a dither-phase / commit-index / decode-start error would hit layer 0's 2-bit heads at codec size (>=0.05); (b) gz steps 1-2 S_rel 1.1e-7 / 1.4e-7 (all layers) with KL 0, then 1.0e-2 at step 3: a discrete onset, not phase-locked (gm onset at step 1 with KL 1.5e-3); a ph-dependent replay bug would start at the same ph in both prompts; (c) jumps exactly at steps 9,18,...,63 in both prompts and the log shows ph [0] at step 9 on the engine rows: commit indices aligned (hook187.py:83-84 with t0=1 == gen187/par187 ph==8); one jump per cycle, not two; (d) graph-vs-eager of the SAME engine arm (gen187 MF 2 LS=0 graph vs par187 MF 4 LS-on eager) has KL 5.0e-4 / 8.1e-4, the same size as engine-vs-hook KL 3.1e-4 / 8.2e-4: the two-row floor of this model, not a Q9 effect; dlp_max 6.9 is max over the full vocabulary (deep tail) at different MF; (e) qtest (b) on all 24 HX1017 layers (GPU, PASS) already checks the kernel against the float64 hook semantics over 2 cycles with per-row phases (X rel <= 1e-4, tuple bytes bitwise). Checked and excluded in code: (4) no fp8 key re-rounding on the NOQ path (gdn187k.py:299-305 and 332-355 are NOQ==0 only; keys stored bf16 raw at :406, normalised at replay :228-229); (3) decode start: kernel tp = TT-1 (:269) == stopq eff_state_q phase TT-1 (br184q.py:42); queue empty asserted in gen187 (:108-109).
+- 2026-12-22 04:21 incumbent allocator found: HX1017 = E-0128 p73/mkp73hyb.py (H7 DP on p69 + HG7 layers 10-17 + equal-byte greedy on p69). Per-head weights = measured single-head output JSD (p69), not gradient, not per-head accuracy; layer 10-17 structure accuracy-selected (p73 55.8 vs 37.9). Codec L.w origin unchecked
+- 2026-12-22 04:23 review v4 answered: Taken all. (1) Blocker: alloc187 greedy is a no-op at the exact starting budget (verified profitable swap 741 up / 466 down missed); replace with the H7-style multiple-choice knapsack DP with exact byte constraint, the SAME optimizer for p69, POW4, PACE, decomposition, swamping and EMP; HX1017 stays the deployed reference; CPU regression first (recover a profitable equal-byte exchange; match exhaustive search on a small instance). (2) G-P plan-level rerun kept independent of which law wins; if all prices still fail with measured width response, downstream/cross-layer pricing is prioritised. (3) Laws selected by the allocations they induce: held-out J_HO(b_f) improvement over HX1017 and regret vs HO-optimal, paired history bootstrap; EMP and SEP as competitors; contested-exchange score kept as diagnostic. (4) Add a small Q9 own-input parity sample (recorded with EX/R0) so Q9 arithmetic is separated from input drift; HX sensitivity excluding the boundary transient reported. Period-only / retained-write variants secondary.
+- 2026-12-22 04:42 review v4 taken (1): alloc187 greedy replaced by exact-byte multiple-choice knapsack DP (256-B units, 20,999-unit width budget), shared by P69/POW4/PACE/DECO/SWMP/SEP/EMP; test_alloc187: DP == exhaustive on 60 instances; review swap 741 up/466 down profitable (+4.5e-6); DP on p69 cost 1.687e-3 vs HX1017 1.970e-3, 0 slack. Found: DP(p69) = E-0128 H7 up to 3 heads (140 moved vs HX1017) -> the p69 currency prefers the plan that lost 18 pp; allocation-test wins are not accuracy evidence
+- 2026-12-22 04:42 review v4 taken (2)-(4): G-P plan187 reads no laws187 output (independent of the winner); laws187 PRIMARY = allocation-level HO test (one DP plan per competitor from CAL, J_HO = sum omega D_HO[Q9], improvement over HX1017, regret vs HO-optimal, paired history bootstrap 200), exchange score diagnostic; synthetic: SWMP 0.998 of attainable vs POW4 0.215, P69 -0.241. Q9 own-input parity: recorder records the stage-1 Q9 row for 16 val histories (10 T + 6 S; specs regenerated, cal/ho sha unchanged), replay rerr_parQ9, val187 parity_ok rule; transient sensitivity (writes >= 16) in val187 and laws187. step3.md updated (frozen) before any output
+- 2026-12-22 04:43 step3 changes per review v4 in place (exact-budget DP for all 7 price models; held-out allocation regret primary; Q9 own-input parity on 16 val histories; r12 root cause = 35/2872 codec level flips from fp32 summation order, fp64 pre-codec removes them). Note: DP on p69 alone reproduces E-0128 H7 (3/768 heads differ), which lost 18 pp to HX1017: the p69 currency is not accuracy evidence; any HXQ goes to the forced panel before accuracy.
+- 2026-12-22 16:55 result r32: Stage 2 primary (634 fresh pairs, Q9 vs HX1017+quad, equal 6,997,760 B): INCONCLUSIVE by prereg, leaning loss. Pooled -1.7 pp [-4.1, +0.6]; MATH (n=88) -5.7 [-13.6, +1.1]; Zebra (n=546) -1.1 [-3.5, +1.3]; no task guard fail. Decomposition (post hoc, not prereg): EVERY Q9 loss is a Q9 cap hit (MATH 8/8, Zebra 25/25); cap-discordant pairs Q9-only vs HX-only: Zebra 29 vs 14, MATH 8 vs 2, pooled 37 vs 16 (sign test p~0.005). On pairs where both arms terminate, Q9 is at least as accurate (Zebra 100.0 vs 98.9 % n=449; MATH 98.2 vs 96.4 % n=56). Capped outputs are not loops (no exact period in last 1000 tokens; 16-gram repeat median 0.01-0.03, same as HX). So deferred commit lowers forced KL ~2x but raises the failure-to-close hazard; forced-window KL does not see the closing decision. Files results/stage2_fresh.json, pu_*.jsonl.
+- 2026-12-22 19:47 read a1 started on E-0187-r35, E-0187-r36, E-0187-r37, E-0187-r38, E-0187-r39 (Codex astra, blind to our reading): Step 4 (step4.md): at given texts, is Q9's lower chance of emitting </think> than HX1017+quad a deficit of Q9 against the exact state (EX), or an excess of HX over EX? Raw files: out/s4/s4a_0{0,1,2},
+  53 E-0189/code/br184q.py
+  24 E-0189/code/mkbits189.py
+  12 E-0189/code/mkplan189.py
+   8 E-0189/code/mkspecs189.py
+  97 total
+# E-0189: GGA+PW rule (32 fp16 pivots by stage-1 risk, two-stage nominal-bit DP on Eq. 8 costs) with 3 added to the menu, at the 7 MB cap; first rebuilds G7 with the published menu (0 heads differ). Run from the project root.
+import numpy as np, re, time
+src=open('experiments/E-0156/code/mkplans156.py').read()
+g={}; exec(src[src.index('D = 128'):src.index('cal, stepf')],dict(np=np),g)
+ns=dict(np=np); exec(src[src.index('D = 128'):src.index('cal, stepf')],ns); dp,by,hist=ns['dp'],ns['by'],ns['hist']
+Z=np.load('experiments/E-0128/results/p52/calib152.npz'); W=[int(x) for x in Z['widths']]; c=Z['cost'].astype(float); col={w:i for i,w in enumerate(W)}; n=768; CAP=6998368
+def gga(menu,unit,cap,lo,P=32):
+    cm=c[:,[col[w] for w in menu]]; u=[w//unit for w in menu]; best=None
+    for B in range(lo,8*n//unit):
+        j=dp(cm,u,B); risk=cm[np.arange(n),j]; piv=np.argsort(-risk,kind='stable')[:P]; rest=np.setdiff1d(np.arange(n),piv)
+        R=B-8*P//unit
+        if R*unit<2*len(rest): continue
+        j2=dp(cm[rest],u,R); b=np.zeros(n,int); b[piv]=16; b[rest]=[menu[x] for x in j2]
+        if by(b)<=cap: best=(B,b)
+        else: break
+    return best
+def eq(b): return sum(c[h,col[int(b[h])]] for h in range(n))
+t=time.time()
+G7=np.load('experiments/E-0168/results/lock/bits_G7_E0159.npy').astype(int)
+a=gga([2,4,6,8],2,CAP,860); print('rebuild G7 diff',(a[1]!=G7).sum(),a[0],by(a[1]),time.time()-t)
+b=gga([2,3,4,6,8],1,CAP,2*a[0]-60); g3=b[1]; print('G7+3',b[0],by(g3),hist(g3),'diff',(g3!=G7).sum(),time.time()-t, 'pivots same',(set(np.where(g3==16)[0])==set(np.where(G7==16)[0])))
+DB=np.load('experiments/E-0168/results/lock/plans/DB7.npy').astype(int); M4=np.load('experiments/E-0156/plans/bits_EQ8DP_menu4_7MB.npy').astype(int)
+for nm,x in (('G7',G7),('G7+3',g3),('DPmenu4',M4),('DB7',DB)): print(nm,by(x),hist(x),'eq8',round(float(eq(x)),4))
+np.save('experiments/E-0189/code/bits_G7M3.npy',g3)
+items_stage2_fresh.json
+kbench187.json
+pairs_s4.json
+prereg.md
+prereg_code.sha256
+prereg_s2.md
+pu_EE_math.jsonl
+pu_EE_zebra.jsonl
+pu_HX_math.jsonl
+pu_HX_zebra.jsonl
+pu_Q9_math.jsonl
+pu_Q9_zebra.jsonl
+qtest187_cpu.json
+rec_manifest.json
+replay_calho.txt
+replay_val.txt
+s2_manifest.json
+s2f_manifest.json
+s4_manifest.json
+score187fresh.log
+stage1.json
+stage2_fresh.json
+step4.json
+step4_ab.json
+test_alloc187.log
+test_ana187.log
+test_ana187s4.log
+test_hook187s4.log
+test_replay187_cpu.log
+test_score187fresh.log
+
+exec
+/bin/bash -lc "cd ../../..; cat E-0189/code/{mkplan189.py,run189.sh}; grep -iE 'menu4|DPM4|22\\.7' E-0156/log.md E-0168/log.md E-0178/log.md E-0181/log.md |cut -c1-420 |tail -12; grep -nE 'by\\(|def dp|menu4|unit' E-0156/code/mkplans156.py; python -B -c \"import numpy as np,glob; a=[np.load(p) for p in sorted(glob.glob('E-0189/code/*.npy'))]; print([np.unique(b,return_counts=True) for b in a]);print(sum((a[2]==16)&(a[3]==16)))\"" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+ succeeded in 0ms:
+"""mkplan189.py (container, CPU): plans/{G7,G7M3,DPM4,DB7}.pt = the HX1017 template with the widths of code/bits_*.npy (only widths differ between arms)."""
+import torch, copy, numpy as np
+A = '/SSD/actquant_rloop/'; X = A + 'E-0189/'
+L = lambda f: torch.load(f, map_location='cpu', weights_only=False)
+def bits(e): return np.concatenate([np.asarray(e['plan'][k][0]) for k in sorted(e['plan'], key=int)]).astype(int)
+tm = L(A + 'E-0183/plans/HX1017.pt'); ks = sorted(tm['plan'], key=int); assert len(ks) == 24
+for nm in ('G7', 'G7M3', 'DPM4', 'DB7'):
+    w = np.load(X + f'code/bits_{nm}.npy').astype(int); assert w.shape == (768,); e = copy.deepcopy(tm)
+    for i, k in enumerate(ks): b, *rest = e['plan'][k]; e['plan'][k] = type(e['plan'][k])([torch.as_tensor(w[32 * i:32 * i + 32]).to(b.dtype), *rest])
+    assert (bits(e) == w).all(); torch.save(e, X + f'plans/{nm}.pt'); print(nm, {int(v): int((w == v).sum()) for v in np.unique(w)})
+for nm in ('G7', 'DB7'):   # reference plan files of E-0168
+    r = L(A + f'E-0168/plans/plan_{nm}.pt'); m = L(X + f'plans/{nm}.pt'); print('ref', nm, 'width diff', int((bits(r) != bits(m)).sum()), 'other fields equal', all(torch.equal(torch.as_tensor(a), torch.as_tensor(b)) for k in ks for a, b in zip(r['plan'][k][1:], m['plan'][k][1:])), 'keys', sorted(r) == sorted(m))
+#!/bin/bash
+# run189.sh TAG...: free generation; TAG = <n|q>-<PLAN>_<00..07|smoke>, n = nearest rounding (GGA+PW's codec), q = quad dither. Output out/TAG.jsonl.
+X=/SSD/actquant_rloop/E-0189
+for t in "$@"; do
+  c=${t%%-*}; s=${t#*-}; export E168_PLAN=$X/plans/${s%%_*}.pt; cd /SSD/actquant_rloop/E-0187; source code/env187.sh
+  [ $c = n ] && export E170_DM=0 || export E170_DM=1
+  export PYTHONPATH=$X/code:$PYTHONPATH; cd $X
+  export E93_MF=$(python3 -c "import json;print(len(json.load(open('specs/$s.json'))['rows']))") TRITON_CACHE_DIR=/tmp/triton_189_$t
+  python -u -c "import sys,runpy,br184q; assert br184q.__file__.startswith('$X'); sys.argv=['br185.py','--spec','specs/$s.json','--out','out/$t.jsonl']; runpy.run_path('/SSD/actquant_rloop/E-0187/code/br185.py',run_name='__main__')" > logs/$t.log 2>&1 || { tail -5 logs/$t.log; exit 1; }
+  echo "$t DM=$E170_DM ok"
+done
+grep: E-0156/log.md: No such file or directory
+grep: E-0168/log.md: No such file or directory
+grep: E-0178/log.md: No such file or directory
+13:def dp(cost, units, budget):
+17:        for j, u in enumerate(units):
+22:    for i in range(N - 1, -1, -1): j = back[i, rem]; out[i] = j; rem -= units[j]
+32:res['STEP4'] = dict(bytes=by(sb), bits_per_value=by(sb) * 8 / NVAL, hist=hist(sb), keys=[str(k) for k in keys][:3] + ['...'], eq8_cost=float(sum(c[h, col[int(sb[h])]] for h in range(n))))
+33:P579 = by(sb); P644 = int(6.44 * NVAL / 8); caps = {'P579': P579, 'P644': P644}; res['caps'] = caps
+34:MENU = [2, 3, 4, 6, 8, 16]; cm = c[:, [col[w] for w in MENU]]; units = np.array([hb(w) // 128 for w in MENU]); assert all(hb(w) % 128 == 0 for w in MENU)
+35:def dp_plan(cap, menu=MENU):
+39:        if by(b) <= cap: return b
+43:    for B in range(2 * n // 2, 8 * n // 2 + 1):                  # nominal integer budget in 2-bit units (sum of widths / 2)
+48:        if by(bits) <= cap: best = (B, bits)
+54:    g = gga_plan(cap); plans['GGA_' + tag] = g[1]; res['GGA_' + tag + '_nominal_units'] = g[0]
+62:    res[nm] = dict(bytes=by(b), bits_per_value=by(b) * 8 / NVAL, hist=hist(b), eq8_cost=float(sum(c[h, col[int(b[h])]] for h in range(n))))
+72:def dp_menu(cost, cap):
+75:        if by(b) <= cap: return b
+76:ad = {'ADAPT_STEP_7MB': dp_menu(stepc, CAP7), 'ADAPT_PACE_7MB': dp_menu(pacec, CAP7), 'EQ8DP_menu4_7MB': dp_menu(c[:, [col[w] for w in M4]], CAP7)}
+78:    np.save(f'{out}/bits_{nm}.npy', b); res[nm] = dict(bytes=by(b), hist=hist(b), eq8_cost=float(sum(c[h, col[int(b[h])]] for h in range(n))))
+80:res['ADAPT_STEP_vs_PACE_heads_differ'] = int((ad['ADAPT_STEP_7MB'] != ad['ADAPT_PACE_7MB']).sum()); res['ADAPT_STEP_vs_Eq8_menu4_heads_differ'] = int((ad['ADAPT_STEP_7MB'] != ad['EQ8DP_menu4_7MB']).sum()); res['ADAPT_PACE_vs_Eq8_menu4_heads_differ'] = int((ad['ADAPT_PACE_7MB'] != ad['EQ8DP_menu4_7MB']).sum())
+[(array([2, 3, 4, 6, 8], dtype=int8), array([491,  69, 113,  76,  19])), (array([2, 4, 6, 8]), array([525, 153,  73,  17])), (array([ 2,  4,  6, 16], dtype=int8), array([659,  49,  28,  32])), (array([ 2,  3,  4,  6, 16]), array([638,  37,  32,  29,  32]))]
+15
+
+exec
+/bin/bash -lc "cd ../../..; grep -nEi 'DM|quad|nearest|plan' E-0189/code/br184q.py E-0187/code/{br185.py,env187.sh}; grep -il '22\\.7' E-01{6,7,8}*/{*.md,results/*.md} 2>/dev/null |tail -12; grep -nE 'hb =|by =' E-0156/code/mkplans156.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+ succeeded in 714ms:
+E-0189/code/br184q.py:1:"""E-0184 br184q = br184b under the quad codec (E-0180 env170_quad.sh, E170_DM = 1), for Exp 3 (B2T / HX1017 plans of E-0183).
+E-0189/code/br184q.py:4: (2) ls126.step_ls passes d170.kw(j, d) to the S-plan (msel = 1) launch and calls d170.after(j), so mode-1 rows are encoded with the quad phase of
+E-0189/code/br184q.py:8:Parity check (required before use): E126_LS=0 (plain quad engine) vs LS on with every row in mode 1 must be bitwise equal at the same MF.
+E-0189/code/br184q.py:11:assert int(os.environ.get('E170_DM', '0')) in (0, 1)   # E-0189: 0 = nearest (published codec), 1 = quad
+E-0189/code/br184q.py:31:#     nearest levels; under quad the stored codes are SUBTRACTIVELY dithered, so the true reconstruction subtracts the dither of the row's phase
+E-0189/code/br184q.py:51:def _no_reencode(*a, **k): raise RuntimeError('br184q: reencode under quad would use the wrong dither phase (not supported)')
+E-0187/code/br185.py:1:"""E-0185 branch driver = E-0184 br184q (HX1017 + quad, fixed dither decode in stopq / eff_from) + br184b's driver loop, extended with
+E-0187/code/br185.py:4:               target is written (state = SRC's f32 slab where SRC is in mode 0, else its effective quad state O + PW terms, fixed decode);
+E-0187/code/br185.py:16:import br184q                                  # E-0184 quad composition (asserts E170_DM=1, E126_BP=0, chunk 128) + fixed eff_state
+E-0187/code/br185.py:82:    if spec.get('plan'): assert os.path.basename(os.environ['E168_PLAN']) == spec['plan'] + '.pt', ('E-0185: spec plan', spec['plan'], 'env', os.environ['E168_PLAN'])
+E-0187/code/br185.py:101:            assert x['kind'] == 'Q', 'E-0185: quad rows only (F prefill breaks d170)'
+E-0187/code/br185.py:111:        print(f'[br185] admitted {len(rows)} rows {time.time() - t0:.0f}s', flush=True)
+E-0187/code/br185.py:182:                ls=ls126.STATS, plan=os.environ['E168_PLAN'], graph=eng.graph_info if hasattr(eng, 'graph_info') else None, hook=need_hook)
+E-0187/code/env187.sh:1:# E-0187 engine env = E-0185 env185.sh (E-0184 env184q: E-0180 quad engine, E170_DM=1, chunk 128, HX1017 plan, auto_max classes) with the
+E-0187/code/env187.sh:3:source /SSD/actquant_rloop/E-0180/code/env170_quad.sh
+E-0187/code/env187.sh:5:export E169_KVW=3 E126_BP=0 E169_CHUNK=128 E168_PLAN=${E168_PLAN:-/SSD/actquant_rloop/E-0183/plans/HX1017.pt} E98T_MARGIN=4 E126_S=1 E126_AUTO=/SSD/actquant_rloop/E-0180/eng/auto159.json:auto_max E170_DM=1
+E-0169/report.md
+E-0177/report.md
+E-0177/results/p1_analysis.md
+E-0189/facts.md
+E-0189/log.md
+E-0189/plan.md
+E-0183/results/finding.md
+11:by = lambda b: int(sum(hb(int(x)) for x in b) + FIX)
+
+exec
+/bin/bash -lc "cd ../../..; wc -lc E-0189/facts.md; grep -Ei '22\\.7|DB7|G7|menu' E-0189/facts.md E-0183/results/finding.md |cut -c1-500 |head -15; cat E-0189/code/mkspecs189.py; grep 'E168_PLAN\\|E126_LS' E-0180/code/env170_quad.sh E-0187/code/env187.sh" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+ succeeded in 0ms:
+  12 1237 E-0189/facts.md
+E-0189/facts.md:  | G7 (published rule) | 659 | - | 49 | 28 | 0 | 32 | 6,998,368 | 12.63 |
+E-0189/facts.md:  | G7M3 (rule + 3 bit) | 638 | 37 | 32 | 29 | 0 | 32 | 6,996,576 | 11.63 |
+E-0189/facts.md:  | DB7 (no FP16 heads, 3 bit) | 491 | 69 | 113 | 76 | 19 | 0 | 6,998,368 | 1.87 |
+E-0189/facts.md:- Scored before (E-0156, 120 items x 4 seeds, nearest): DPM4 - DB7 = MATH -4.2 [-7.7, -0.4] (simultaneous [-8.4, +0.1]), Zebra -2.5 [-7.5, +2.5].
+E-0189/facts.md:- E-0177, 7 MB: DB7 - G7 = MATH +22.7 [17.2, 28.1] (nearest), +39.0 with quad on DB7 only. This mixes menu, FP16 heads and (second number) quad.
+E-0183/results/finding.md:RAN (9 lines): HX1017 MATH200 + Zebra546; B2T MATH200 + Zebra546; C5q MATH200 + Zebra150; DB7T MATH200 + Zebra150; B2cT MATH200.
+E-0183/results/finding.md:- Per-layer width diff (results/A.json): heads differing: B2 vs HX1017 359, B2 vs d7q (=DB7) 316, HX1017 vs d7q 229. B2 puts 32/32 heads at 2 bit in layers 8, 11, 14, 17, 20-23 and 28-31/32 in layers 2, 3, 13, 18-19; it gives layers 1, 6, 10, 12 (8-bit: 11, 12, 7, 17 heads) +66/+115/+168/+204 KB over HX1017. d7q stays within +-37 KB of HX1017 in every layer.
+E-0183/results/finding.md:- Ledger (engine bytes_per_seq + 96 counters; all verified by ledger170.py, results/ledger183.json): HX1017 6,997,856 B; old B1/B2/B2c/DB7 6,998,368 B (512 B above). All compared plans re-optimized by exact-budget DP at T = 6,997,856: B2T (3 heads differ from B2), B2cT (3 from B2c), DB7T (3 from DB7), C5q, C5n (not scored), 4 hybrids, CTRL. Plan shas in results/frozen183.md. B2 needed re-optimization, so B2T is its own parent here; the old B2 rows are not used.
+E-0183/results/finding.md:- DB7T 68.5 | 29.0 | 96.5 (142) | -12.0 [-18.0, -6.5]
+E-0183/results/finding.md:- C5q 84.7 | 15.3 | 100 | 84.7 / 100 ; DB7T 68.0 | 20.0 | 85.0 | 68.7 / 85.0
+E-0183/results/finding.md:- C5q - DB7T: acc +16.7 [+10.7, +23.3], retention(all) +16.0 [+10.0, +22.7], cap -4.7 [-9.3, -0.7]
+E-0183/results/finding.md:- The frozen HX1017 Zebra150 line was stopped. Indicative reference only (not the frozen arm): E-0180 quad HX1017 rerun on the same 150 items/seed/engine (acc 81.3, cap 16.7, retention 84.0), and the HX1017 Zebra546 rows restricted to those 150 (acc 81.3, retention 82.0; different batch). C5q - E-0180 quad: acc +3.3 [-0.7, +8.0], retention(all) +0.7 [-3.3, +4.7], cap -1.3 [-5.3, +2.0]; DB7T - E-0180 quad: acc -13.3 [-20.7, -6.0], retention -15.3 [-22.7, -8.0].
+E-0183/results/finding.md:- R2 (C5q vs BOTH DB7T and HX1017): C5q LOSES on MATH vs both (vs DB7T -14.5 [-21.5, -7.5]; vs HX1017 -26.5 [-33.0, -20.0]). Not a cost candidate for the published-method comparison; the "no Zebra loss" test against the frozen HX1017 Zebra150 arm could not be computed (stopped); against the indicative reference C5q shows no Zebra loss (acc lower bound -0.7 > -3; retention and cap not worse by CI), i.e. C5q keeps format retention and loses on MATH by capping (cap 44.5 vs
+E-0183/results/finding.md:3. Both label-gradient/Eq. 8 DP plans (C5q, DB7T) lose MATH against HX1017 through more caps, so a DP over these costs does not beat the hybrid incumbent; C5q is better than DB7T (+14.5 MATH, +16.7 Zebra).
+"""mkspecs189.py: E-0189 specs = the E-0187 exact-arm specs with no action, same prompts / seeds / caps; one set per plan."""
+import json
+A = '/SSD/actquant_rloop/'
+for pl in ('G7', 'G7M3', 'DPM4', 'DB7'):
+    for t in [f'0{i}' for i in range(8)] + ['smoke']:
+        R = [dict(r, actions=[], rid=r['group'] + '_' + pl, meta=dict(r['meta'], arm=pl)) for r in json.load(open(f'{A}E-0187/specs/ex_{t}.json'))['rows']]
+        json.dump(dict(plan=pl, rows=R), open(f'{A}E-0189/specs/{pl}_{t}.json', 'w'))
+print('specs ok')
+E-0187/code/env187.sh:export E169_KVW=3 E126_BP=0 E169_CHUNK=128 E168_PLAN=${E168_PLAN:-/SSD/actquant_rloop/E-0183/plans/HX1017.pt} E98T_MARGIN=4 E126_S=1 E126_AUTO=/SSD/actquant_rloop/E-0180/eng/auto159.json:auto_max E170_DM=1
+
+exec
+/bin/bash -lc "cd ../../..; grep -iE '22\\.7|G7|cap 16' E-0177/report.md |head -6 |cut -c1-380; cat E-0189/facts.md; grep -nE 'hb |FIX ' E-0156/code/mkplans156.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+ succeeded in 0ms:
+- 7 MB vs GGA+PW: MATH +22.7 [17.2, 28.1] nearest, +39.0 [33.0, 45.1] with quad; Zebra +50.8 / +51.9.
+# E-0189 facts (2026-12-22)
+- User: "GGAPW mixed precision 방법은 왜 3비트가 없지? 넣고 비교해야 할거 같은데" (why does GGA+PW have no 3-bit; add it and compare).
+- The paper (arXiv 2610.39931) uses widths {2,4,6,8} "following STEPQuant" and keeps 32 heads FP16; no reason or width ablation found in the text we read.
+- All plans at the 7 MB cap (6,998,368 B), costs = the same Eq. 8 table (calib152):
+  | plan | 2 | 3 | 4 | 6 | 8 | 16 | bytes | Eq. 8 sum |
+  | G7 (published rule) | 659 | - | 49 | 28 | 0 | 32 | 6,998,368 | 12.63 |
+  | G7M3 (rule + 3 bit) | 638 | 37 | 32 | 29 | 0 | 32 | 6,996,576 | 11.63 |
+  | DPM4 (no FP16 heads, no 3 bit) | 525 | - | 153 | 73 | 17 | 0 | 6,997,856 | 2.01 |
+  | DB7 (no FP16 heads, 3 bit) | 491 | 69 | 113 | 76 | 19 | 0 | 6,998,368 | 1.87 |
+- Scored before (E-0156, 120 items x 4 seeds, nearest): DPM4 - DB7 = MATH -4.2 [-7.7, -0.4] (simultaneous [-8.4, +0.1]), Zebra -2.5 [-7.5, +2.5].
+- E-0156, larger budgets, GGA+PW - DP: 9.1 MB MATH -1.5 [-5.6, 2.7], Zebra -3.5 [-6.7, -0.6]; 10.1 MB MATH +2.1 [-1.0, 5.0], Zebra +2.9 [0.2, 5.8].
+- E-0177, 7 MB: DB7 - G7 = MATH +22.7 [17.2, 28.1] (nearest), +39.0 with quad on DB7 only. This mixes menu, FP16 heads and (second number) quad.
+9:D = 128; QPH = 8 * (D + D + 8); n = 768; FIX = QPH * n + 96; NVAL = n * D * D
+56:# ---- PACE head ranking (quarter of heads per layer at 8 bit): bits 4/8 in OUR hb accounting (not PACE's codec) for the head-overlap statistic only
+
+exec
+/bin/bash -lc "cd ../../..; grep -iE 'G7|22\\.7|MATH.*[0-9]{3}' E-0177/results/p1_analysis.md |head -7 |cut -c1-350; sed -n '10p' E-0156/code/mkplans156.py" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v1
+ succeeded in 0ms:
+### math stratum all (n items 441, seeds [172001, 172002], sup-t crit 3.01)
+arm levels (accuracy / cap rate / finished acc, %): d109n 82.2/13.9/95.5; d109q 82.5/13.8/95.8; d7n 47.6/51.0/97.2; d7q 63.9/33.8/96.6; d91n 81.4/15.3/96.1; d91q 80.6/16.0/96.0; g7n 24.9/74.1/96.5; pc109 69.7/27.9/96.7; st91 67.3/29.8/96.0
+### math stratum 12-16K (n items 47, seeds [172001, 172002], sup-t crit 3.17)
+| 9.1MB: DPn-native | finished acc | +0.77 | [-21.21, +22.74] |
+### math stratum 2-4K (n items 118, seeds [172001, 172002], sup-t crit 2.99)
+### math stratum 4-8K (n items 109, seeds [172001, 172002], sup-t crit 3.10)
+### math stratum 8-12K (n items 167, seeds [172001, 172002], sup-t crit 3.14)
+def hb(b): return 4 * D * D if b == 32 else 2 * D * D if b == 16 else b * D * D // 8 + 2 * D + (2 * D * D // 32 if b == 2 else 2 * D)
+
+codex
+**Keep the 2×2 design, but add the missing G7M3 arm on the original E-0177 MATH panel.** That is the cheapest way to explain the earlier +22.7 pp result. The proposed fresh panel answers a useful generalization question, but cannot directly decompose that result.
+
+### What the evidence already says
+
+- `E-0177/results/p1_analysis.md` reports nearest-rounding accuracy of 24.9% for G7 and 47.6% for DB7 across 441 MATH items and two seeds. Their cap rates were 74.1% and 51.0%. Almost the entire accuracy gap corresponds to failure to finish.
+- `E-0189/facts.md` records an existing menu-only comparison without forced FP16 heads. Adding 3-bit gained 4.2 pp on MATH and 2.5 pp on Zebra in E-0156. This supports a modest menu effect under DP, while leaving its effect under GGA+PW unresolved.
+- The allocation evidence favors the proposed hypothesis. Adding 3-bit reduces GGA's Eq. 8 sum from 12.63 to 11.63. Removing the forced-head rule reduces it further to 1.87. Accuracy still needs measurement.
+
+### What to change before launch
+
+**1. Recover the historical decomposition directly.** Run nearest G7M3 on the original 882 MATH item-seed pairs, reproducing E-0177's engine and evaluation protocol. Reuse its G7 and DB7 outputs. Bootstrap paired items with both seeds together. This adds approximately 2.8 GPU-h at the proposed throughput, bringing the total to approximately 12.8 of 14 GPU-h. Confirm throughput in the smoke run.
+
+**2. Narrow the causal interpretation.** I checked `E-0189/code/bits_G7.npy` and `bits_G7M3.npy`. Only **15 of the 32 FP16 heads remain the same** after adding 3-bit. The MENU contrast therefore measures the full published rule's response to menu expansion, including pivot reselection. That is the right comparison for the user's question.
+
+The FP16 contrast also changes the optimizer from two-stage nominal-bit allocation to one-stage byte-aware DP (`E-0189/code/mkbits189.py`, `E-0156/code/mkplans156.py`). Call it the **residual allocation-rule gap**. To isolate forced FP16 specifically, first compute a byte-aware DP with G7M3's 32 pivots fixed. If it reproduces G7M3, the optimizer confound disappears for that contrast. Otherwise, reserve the stronger causal claim for a matched accuracy comparison.
+
+**3. Make the decision task-specific.** The fresh pool is 86% Zebra. E-0177's nearest advantage was +50.8 pp on Zebra versus +22.7 pp on MATH (`E-0177/report.md`). Report both decompositions separately, including cap-rate differences and the interaction. Define equivalence before superiority so a small significant gain inside ±3 pp has an unambiguous interpretation.
+
+Keep the quad-matched HX1017 comparison. Under G-80/G-81 in `process/goal_sources.md`, it establishes whether an allocation advantage survives a strengthened baseline. It cannot alone establish superior cost modeling, since HX1017 also incorporates accuracy-selected layer structure (`E-0187/log.md`).
+
+```text
+next: change the step: retain the fresh 2×2 and quad comparison, add G7M3 nearest on the original E-0177 MATH panel, and check fixed-pivot byte-aware DP before attributing the residual to FP16.
+why: E-0177/results/p1_analysis.md already supplies both historical endpoints. E-0189/code/bits_G7*.npy share only 15/32 pivots. E-0156/code/mkplans156.py and E-0189/code/mkbits189.py show the optimizer changes too.
+test: CPU fixed-pivot DP check, then one historical arm (~2.8 GPU-h estimated, ~12.8 total). If G7M3 approaches DB7, credit menu expansion. If it stays near G7, credit the residual allocation-rule change. An intermediate result quantifies both. Use the fresh factorial to test generalization and interaction.
+blocker: step.md's fresh pooled contrast cannot decompose the historical MATH +22.7 pp, and its FP16 contrast cannot independently identify the forced-head effect unless the optimizer check establishes equivalence.
+```
+tokens used
+18,254
+**Keep the 2×2 design, but add the missing G7M3 arm on the original E-0177 MATH panel.** That is the cheapest way to explain the earlier +22.7 pp result. The proposed fresh panel answers a useful generalization question, but cannot directly decompose that result.
+
+### What the evidence already says
+
+- `E-0177/results/p1_analysis.md` reports nearest-rounding accuracy of 24.9% for G7 and 47.6% for DB7 across 441 MATH items and two seeds. Their cap rates were 74.1% and 51.0%. Almost the entire accuracy gap corresponds to failure to finish.
+- `E-0189/facts.md` records an existing menu-only comparison without forced FP16 heads. Adding 3-bit gained 4.2 pp on MATH and 2.5 pp on Zebra in E-0156. This supports a modest menu effect under DP, while leaving its effect under GGA+PW unresolved.
+- The allocation evidence favors the proposed hypothesis. Adding 3-bit reduces GGA's Eq. 8 sum from 12.63 to 11.63. Removing the forced-head rule reduces it further to 1.87. Accuracy still needs measurement.
+
+### What to change before launch
+
+**1. Recover the historical decomposition directly.** Run nearest G7M3 on the original 882 MATH item-seed pairs, reproducing E-0177's engine and evaluation protocol. Reuse its G7 and DB7 outputs. Bootstrap paired items with both seeds together. This adds approximately 2.8 GPU-h at the proposed throughput, bringing the total to approximately 12.8 of 14 GPU-h. Confirm throughput in the smoke run.
+
+**2. Narrow the causal interpretation.** I checked `E-0189/code/bits_G7.npy` and `bits_G7M3.npy`. Only **15 of the 32 FP16 heads remain the same** after adding 3-bit. The MENU contrast therefore measures the full published rule's response to menu expansion, including pivot reselection. That is the right comparison for the user's question.
+
+The FP16 contrast also changes the optimizer from two-stage nominal-bit allocation to one-stage byte-aware DP (`E-0189/code/mkbits189.py`, `E-0156/code/mkplans156.py`). Call it the **residual allocation-rule gap**. To isolate forced FP16 specifically, first compute a byte-aware DP with G7M3's 32 pivots fixed. If it reproduces G7M3, the optimizer confound disappears for that contrast. Otherwise, reserve the stronger causal claim for a matched accuracy comparison.
+
+**3. Make the decision task-specific.** The fresh pool is 86% Zebra. E-0177's nearest advantage was +50.8 pp on Zebra versus +22.7 pp on MATH (`E-0177/report.md`). Report both decompositions separately, including cap-rate differences and the interaction. Define equivalence before superiority so a small significant gain inside ±3 pp has an unambiguous interpretation.
+
+Keep the quad-matched HX1017 comparison. Under G-80/G-81 in `process/goal_sources.md`, it establishes whether an allocation advantage survives a strengthened baseline. It cannot alone establish superior cost modeling, since HX1017 also incorporates accuracy-selected layer structure (`E-0187/log.md`).
+
+```text
+next: change the step: retain the fresh 2×2 and quad comparison, add G7M3 nearest on the original E-0177 MATH panel, and check fixed-pivot byte-aware DP before attributing the residual to FP16.
+why: E-0177/results/p1_analysis.md already supplies both historical endpoints. E-0189/code/bits_G7*.npy share only 15/32 pivots. E-0156/code/mkplans156.py and E-0189/code/mkbits189.py show the optimizer changes too.
+test: CPU fixed-pivot DP check, then one historical arm (~2.8 GPU-h estimated, ~12.8 total). If G7M3 approaches DB7, credit menu expansion. If it stays near G7, credit the residual allocation-rule change. An intermediate result quantifies both. Use the fresh factorial to test generalization and interaction.
+blocker: step.md's fresh pooled contrast cannot decompose the historical MATH +22.7 pp, and its FP16 contrast cannot independently identify the forced-head effect unless the optimizer check establishes equivalence.
+```

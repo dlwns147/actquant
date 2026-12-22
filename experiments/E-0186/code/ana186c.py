@@ -4,6 +4,7 @@ Per codec, bootstrap paired over histories (10,000, default_rng(0), 95 % percent
   coherence   acc_0 / ind_0 (< 1 = successive writes cancel in readout space, > 1 = they add up); same for the residual left by X, V, R
   d_acc[m]    sum_heads acc_m / sum_heads acc_0 - 1; d_ind[m] the same on ind_* (exact); d_sgn[m] on the random-sign control; d_live[m] on the
               live row's own accumulated effective state error
+  layer mean  per history the mean over layers of the layer's relative change, then the bootstrap over histories
   median head per history the median over heads of the per-head relative change, then the bootstrap over histories; per layer: point values
   beside the live KL ratios V/F and X/F and the gates of ana186.
 Sums over heads weigh a head by the size of its read error, NOT by how strongly the output depends on that head.
@@ -24,6 +25,11 @@ def med(a, b):
     v = [float(np.median(x[y > 0] / y[y > 0] - 1)) for x, y in zip(a, b)]; return dict(AN.boot(v), per_hist=v)
 
 
+def lay(a, b):
+    """a, b [hist, layer, head]: mean over layers of the layer's relative change (heads summed inside a layer; every layer weighs the same)"""
+    v = [float(np.mean(x.sum(-1) / y.sum(-1) - 1)) for x, y in zip(a, b)]; return dict(AN.boot(v), per_hist=v)
+
+
 def codec_score(rows):
     A = [r['accum'] for r in rows]; k = {n: i for i, n in enumerate(A[0]['keys'])}; ri = {n: i for i, n in enumerate(A[0]['rows'])}; wk = {n: i for i, n in enumerate(A[0]['wkeys'])}
     O = np.array([a['out'] for a in A]); L = np.array([a['live'] for a in A]); Wr = np.array([a['write'] for a in A]); rep = np.array([a['rep'] for a in A])
@@ -37,6 +43,7 @@ def codec_score(rows):
         d['coherence_median_head'] = med(o[:, :, k['acc_0']] + o[:, :, k['ind_0']], o[:, :, k['ind_0']])          # (acc + ind) / ind - 1 = acc / ind
         for fam in ('acc', 'ind', 'sgn'):
             d[f'd_{fam}'] = {m: rel(tot(f'{fam}_{m}'), tot(f'{fam}_0')) for m in ARMS}
+            if fam != 'sgn': d[f'd_{fam}_layer_mean'] = {m: lay(o[:, :, k[f'{fam}_{m}']], o[:, :, k[f'{fam}_0']]) for m in ARMS}
             if fam != 'sgn': d[f'd_{fam}_median_head'] = {m: med(o[:, :, k[f'{fam}_{m}']], o[:, :, k[f'{fam}_0']]) for m in ARMS}
         d['d_live'] = {m: rel(lt(m), lt('R0')) for m in ARMS + ('Xw', 'Xa')}
         d['heads_V_acc_up'] = float(np.mean(o[:, :, k['acc_V']] > o[:, :, k['acc_0']]))
@@ -51,7 +58,7 @@ def codec_score(rows):
     P = o.sum(0).sum(-1)              # [layer, key], histories pooled
     out['per_layer'] = dict(share_acc=(P[:, k['acc_0']] / P[:, k['acc_0']].sum()).tolist(), coherence=(P[:, k['acc_0']] / P[:, k['ind_0']]).tolist(),
                             **{f'd_{f}_{m}': (P[:, k[f'{f}_{m}']] / P[:, k[f'{f}_0']] - 1).tolist() for f in ('acc', 'ind') for m in ARMS})
-    h = o[:, :, k['acc_0']].mean(0).ravel(); out['top10_head_share_acc'] = float(np.sort(h)[::-1][:10].sum() / h.sum())
+    h = o[:, :, k['acc_0']].mean(0).ravel(); out['top10_head_share_acc'] = float(np.sort(h)[::-1][:10].sum() / h.sum()); out['top_head'] = dict(layer=int(h.argmax() // o.shape[-1]), head=int(h.argmax() % o.shape[-1]), share_acc=float(h.max() / h.sum()))
     w = Wr.sum((0, 1, 3)); out['removed_over_target'] = {m: float(w[wk[f'rem_{m}']] / w[wk['target']]) for m in ARMS}; out['removed_share'] = {m: float(w[wk[f'rem_{m}']] / w[wk['e2']]) for m in ARMS}
     rp = rep.sum((1, 2)); nr = rp.shape[1]                       # [hist, replica, 0/X/V/R]
     out['sign_control'] = dict(nrep=nr, rel_se_sgn_0=[float(x) for x in rp[..., 0].std(1, ddof=1) / np.sqrt(nr) / rp[..., 0].mean(1)],
@@ -94,8 +101,8 @@ def main():
     for n in ('rtn', 'hx'):
         s = S[n]; b = s['full']; print(f"== {n} n {s['n']} gates_ok {s['gates_ok']} {s['kl']['gates']} removed/target { {m: round(v, 3) for m, v in s['removed_over_target'].items()} } checks {s['checks']}")
         print('  coherence acc/ind', c(b['coherence']['0']), 'median head', c(b['coherence_median_head']), '| sign control / exact', c(b['coherence_sgn_control']), '| per history', np.round(b['coherence']['0']['per_hist'], 3).tolist())
-        for m in ARMS: print(f'  {m}: acc', c(b['d_acc'][m]), 'ind', c(b['d_ind'][m]), 'sgn', c(b['d_sgn'][m]), 'live', c(b['d_live'][m]), '| median head acc', c(b['d_acc_median_head'][m]), 'ind', c(b['d_ind_median_head'][m]))
-        print('  KL V/F', c(s['kl']['V_F']), 'X/F', c(s['kl']['X_F']), '| acc share of top 10 heads', round(s['top10_head_share_acc'], 3), '| heads with V acc up', round(b['heads_V_acc_up'], 3))
+        for m in ARMS: print(f'  {m}: acc', c(b['d_acc'][m]), 'ind', c(b['d_ind'][m]), 'sgn', c(b['d_sgn'][m]), 'live', c(b['d_live'][m]), '| layer mean acc', c(b['d_acc_layer_mean'][m]), 'ind', c(b['d_ind_layer_mean'][m]), '| median head acc', c(b['d_acc_median_head'][m]), 'ind', c(b['d_ind_median_head'][m]))
+        print('  KL V/F', c(s['kl']['V_F']), 'X/F', c(s['kl']['X_F']), '| acc share of top 10 heads', round(s['top10_head_share_acc'], 3), 'top head', s['top_head'], '| heads with V acc up', round(b['heads_V_acc_up'], 3))
         for g, x in s['segments'].items(): print(f"  reads {g}: coherence", c(x['coherence']['0']), 'V acc', c(x['d_acc']['V']), 'V ind', c(x['d_ind']['V']), 'KL V/F', c(x['kl_V_F']))
     print('READING:', S['reading'], S['facts'])
 

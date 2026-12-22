@@ -1,0 +1,47 @@
+PASS C1 accumulated and exact independent == brute-force pairs (140 writes, 3 segments)  worst relative error 3.6e-08 
+PASS C1 read counts 64 / 64 / 12
+PASS C1 live_R0 == acc_0
+PASS C2 mean over all 128 sign patterns == exact sum ||z_st||^2  3.6e-08
+PASS C2 random replicas unbiased (64 replicas, |z| < 4)  {'z': 0.64, 'rel_sd_one_replica': 0.0064, 'sd_dV_one_replica': 0.0018, 'rel_se': {8: 0.0023, 16: 0.0016}}
+PASS C3 rtn --accum changes no other output (byte identity)
+PASS C3 rtn layer 0 acc / accC / ind == explicit pairs on captured R0 tensors  worst relative error 3.3e-07 
+PASS C3 rtn layer 1 acc / accC / ind == explicit pairs on captured R0 tensors  worst relative error 2.1e-07 
+PASS C3 rtn layer 2 acc / accC / ind == explicit pairs on captured R0 tensors  worst relative error 1.7e-07 
+PASS C3 rtn accumulated error (R0) and live error (all 8 rows) == state read minus exact shadow of the raw inputs, to the fp32 rounding of the EX row  worst relative error 1.9e-07
+   shadow (|live - shadow| / R0, shadow / R0): {(0, 'R0'): ('1.9e-07', '1.0e+00'), (0, 'EX'): ('2.2e-14', '2.8e-14'), (0, 'V'): ('4.4e-08', '9.1e-01'), (1, 'R0'): ('2.3e-08', '1.0e+00'), (1, 'EX'): ('1.9e-14', '3.5e-14'), (1, 'V'): ('8.7e-08', '9.8e-01'), (2, 'R0'): ('4.8e-08', '1.0e+00'), (2, 'EX'): ('3.2e-14', '3.6e-14'), (2, 'V'): ('7.7e-08', '9.6e-01')}
+PASS C3 rtn live F, EX ~ 0
+PASS C3 hx --accum changes no other output (byte identity)
+PASS C3 hx layer 0 acc / accC / ind == explicit pairs on captured R0 tensors  worst relative error 1.6e-07 
+PASS C3 hx layer 1 acc / accC / ind == explicit pairs on captured R0 tensors  worst relative error 2.7e-07 
+PASS C3 hx layer 2 acc / accC / ind == explicit pairs on captured R0 tensors  worst relative error 3.2e-07 
+PASS C3 hx accumulated error (R0) and live error (all 8 rows) == state read minus exact shadow of the raw inputs, to the fp32 rounding of the EX row  worst relative error 1.6e-07
+   shadow (|live - shadow| / R0, shadow / R0): {(0, 'R0'): ('3.8e-08', '1.0e+00'), (0, 'EX'): ('1.4e-13', '2.6e-13'), (0, 'V'): ('3.0e-08', '8.9e-01'), (1, 'R0'): ('4.9e-08', '1.0e+00'), (1, 'EX'): ('1.3e-13', '1.8e-13'), (1, 'V'): ('3.8e-08', '8.5e-01'), (2, 'R0'): ('4.8e-08', '1.0e+00'), (2, 'EX'): ('2.1e-13', '3.1e-13'), (2, 'V'): ('6.5e-08', '9.0e-01')}
+PASS C3 hx live F, EX ~ 0
+PASS C4 flag off == code before --accum, byte for byte (rtn / hx x frac off / on)  30526 bytes
+PASS C5 frozen readings  ['CANCELLATION SUPPORTED', 'CANCELLATION RETIRED', 'CODEC ATTRIBUTION RETIRED', 'UNRESOLVED', 'UNRESOLVED', 'UNRESOLVED', 'UNRESOLVED (gate)']
+== rtn n 4 gates_ok True {'PAR': True, 'FLOOR': True, 'ENERGY': True, 'DEN': True} removed/target {'X': 1.0, 'V': 0.936, 'R': 1.0} checks {'live_R0_vs_acc_0': 0.0, 'live_F_over_R0': 0.0}
+  coherence acc/ind +1.233 [+1.180, +1.313] median head +1.178 [+1.124, +1.259] | sign control / exact +1.006 [+0.997, +1.015] | per history [1.231, 1.354, 1.202, 1.162]
+  X: acc -0.437 [-0.499, -0.379] ind -0.428 [-0.456, -0.404] sgn -0.422 [-0.460, -0.395] live -0.440 [-0.505, -0.379] | layer mean acc -0.448 [-0.504, -0.391] ind -0.437 [-0.456, -0.410] | median head acc -0.473 [-0.507, -0.431] ind -0.463 [-0.482, -0.430]
+  V: acc -0.077 [-0.094, -0.055] ind -0.071 [-0.083, -0.056] sgn -0.071 [-0.080, -0.056] live -0.073 [-0.097, -0.051] | layer mean acc -0.079 [-0.094, -0.060] ind -0.074 [-0.085, -0.060] | median head acc -0.081 [-0.092, -0.069] ind -0.063 [-0.072, -0.049]
+  R: acc -0.051 [-0.058, -0.045] ind -0.053 [-0.060, -0.046] sgn -0.057 [-0.065, -0.049] live -0.055 [-0.073, -0.046] | layer mean acc -0.047 [-0.057, -0.041] ind -0.052 [-0.062, -0.043] | median head acc -0.047 [-0.055, -0.032] ind -0.048 [-0.056, -0.041]
+  KL V/F +0.060 [+0.036, +0.085] X/F +0.408 [+0.281, +0.538] | acc share of top 10 heads 1.0 top head {'layer': 2, 'head': 1, 'share_acc': 0.33260673946003316} | heads with V acc up 0.042
+  reads 1-64: coherence +1.233 [+1.180, +1.313] V acc -0.077 [-0.094, -0.055] V ind -0.071 [-0.083, -0.056] KL V/F +0.060 [+0.036, +0.085]
+== hx n 4 gates_ok True {'PAR': True, 'FLOOR': True, 'ENERGY': True, 'DEN': True} removed/target {'X': 1.0, 'V': 0.982, 'R': 1.0} checks {'live_R0_vs_acc_0': 0.0, 'live_F_over_R0': 0.0}
+  coherence acc/ind +0.982 [+0.957, +0.994] median head +0.989 [+0.977, +1.001] | sign control / exact +1.002 [+0.997, +1.006] | per history [0.945, 0.994, 0.994, 0.994]
+  X: acc -0.950 [-0.961, -0.939] ind -0.949 [-0.961, -0.938] sgn -0.949 [-0.960, -0.936] live -0.950 [-0.962, -0.937] | layer mean acc -0.956 [-0.964, -0.945] ind -0.956 [-0.964, -0.946] | median head acc -0.962 [-0.975, -0.947] ind -0.963 [-0.976, -0.949]
+  V: acc -0.110 [-0.117, -0.106] ind -0.109 [-0.119, -0.100] sgn -0.108 [-0.117, -0.100] live -0.111 [-0.120, -0.105] | layer mean acc -0.106 [-0.116, -0.094] ind -0.108 [-0.113, -0.098] | median head acc -0.095 [-0.109, -0.080] ind -0.102 [-0.114, -0.093]
+  R: acc -0.078 [-0.084, -0.071] ind -0.078 [-0.080, -0.075] sgn -0.078 [-0.081, -0.076] live -0.078 [-0.084, -0.071] | layer mean acc -0.075 [-0.080, -0.071] ind -0.075 [-0.077, -0.073] | median head acc -0.076 [-0.083, -0.069] ind -0.074 [-0.082, -0.067]
+  KL V/F +0.137 [+0.125, +0.149] X/F +0.944 [+0.924, +0.958] | acc share of top 10 heads 1.0 top head {'layer': 1, 'head': 0, 'share_acc': 0.4241620807219956} | heads with V acc up 0.0
+  reads 1-64: coherence +0.982 [+0.957, +0.994] V acc -0.110 [-0.117, -0.106] V ind -0.109 [-0.119, -0.100] KL V/F +0.137 [+0.125, +0.149]
+READING: CODEC ATTRIBUTION RETIRED {'gates': True, 'reversal_reproduces': False, 'reversal_absent': True, 'hx_acc_up': False, 'hx_acc_down': True, 'hx_ind_down': True, 'rtn_acc_down': True, 'rtn_ind_down': True, 'hx_coherence_below_1': True}
+ 
+PASS C5 scorer end to end
+ALL PASS 20 / 20
+
+test186
+37/37 passed
+test186b
+ALL PASS 5 / 5
+testfrac186
+PASS
+READING: NOT SCORED (needs histories 9-12 under both codecs) {}

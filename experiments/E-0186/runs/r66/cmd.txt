@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/sjob186c.sh pilotC_qwen9_b8 L40S 'arms --model qwen9 --hist /work/out/hist_mt_qwen9.jsonl --out /work/out/pilotC_qwen9_b8.jsonl --bits 8 --idx 9,10,11,12 --prefix_bits 0 --frac_match --accum'

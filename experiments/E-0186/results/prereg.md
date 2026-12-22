@@ -1,3 +1,54 @@
+# Addendum C (frozen 2026-12-22, BEFORE any output on histories 9-12): does past-read removal V destroy cancellation between writes?
+Source: ideas i2 (Codex, decision angle), taken by the coordinator. Observation: on qwen9 V lowers the independent per-write read error by about the
+same share under both codecs (0.317 RTN 8 bit, 0.330 hx 3 bit), yet rescues KL under RTN (V/F +0.84) and harms under hx (V/F -2.40). That read
+error squares every write separately, so it cannot see writes cancelling each other in a read.
+Hypothesis: under hx successive residuals partly cancel in readout space and V removes the cancelling part. Rival: V lowers the accumulated error
+under both codecs, but what it leaves falls on heads / value directions the output is more sensitive to.
+
+What differs / what is the same between the two arms of the comparison
+- Same: model (qwen9, bf16), histories 9-12 (fresh: never run in any arm), exact pre-window history, 256 forced steps, all 8 rows, rank 8, bases,
+  exact fractional energy matching (--frac_match, now also under RTN), GPU type (L40S), code, scorer.
+- Differs: the codec AS A BUNDLE: RTN 8 bit (per read-axis row min-max, asymmetric) vs hx 3 bit (rank-1 scale, symmetric, 8-slot fp8 queue; no dither at
+  3 bit). A difference is credited to the bundle, not to width, scale structure or queue.
+- Not comparable one to one with the earlier pilots: A ran RTN without --frac_match; B2 ran hx on RTXPro6000.
+
+Measured (code/accum186.py, run186 --accum; default off, outputs without the flag unchanged). Per GDN layer and head, zero at t_b, on the R0 row's
+own transitions A_t, queries q_t and residuals E_t:
+  U <- A U + E;  C_m <- A C_m + P_m(E), m in {X, V, R};  read of step s = n0+1 .. n0+256 before its write: acc_0 = ||q^T A U||^2, acc_m = ||q^T A (U - C_m)||^2.
+  P_m = the live arm's matched removal on the R0 residual, one target per head and write T = min(rho ||E||^2, attainable by X, R, Xw) (the live rule).
+  V can fall short of T (removed / target 0.92-0.94 in the earlier pilots), as in the live arm; reported, not corrected.
+Independent-write counterpart, identical (read, write) pairs, full window: sum_t ||q_s^T A_s .. A_{t+1} (E_t - P_m(E_t))||^2, computed EXACTLY by the second
+moment M <- A M A^T + (E - P)(E - P)^T, read q^T M q (primary, ind_*). Control (sgn_*): the same recursions with one random sign per (write, layer, head),
+the same for residual and removal, 8 replicas; NOT scored. Variance check: one replica's relative sd of the sum is 0.6 % on synthetic heads but 9 % (RTN) and
+41 % (hx) on the real qwen9 CPU smoke, i.e. 14 % standard error for hx with 8 and 10 % with 16 replicas: too noisy to score. Hence the exact form (added by
+the builder; no sampling error, cheaper). It equals the mean over all 2^T sign patterns (test C2); on the smoke sgn / ind averages 1.00 / 0.99 over the 768 heads.
+Also: the live rows' own accumulated effective state error, G_i <- A_i G_i + E_i - dE_i, read with the row's query (= effective state minus an
+exact shadow driven by that row's inputs), relative to live R0. Descriptive.
+Quantities per codec (code/ana186c.py; paired bootstrap over histories, 10,000, rng 0, ratio of history means): coherence acc_0 / ind_0 (< 1 = cancellation);
+relative change of acc and of ind under V, X, R (sum over layers and heads = the scored value; also median head, per layer, reads 1-64 / 65-128 / 129-256);
+live KL V/F and X/F from the frozen ana186.
+Sums over heads weigh a head by the size of its read error, NOT by the output's sensitivity to it. Few heads carry the sum: in the smoke one head (layer 0,
+head 5) held 31 % (RTN) and 67 % (hx) of it. So the layer mean (each layer's relative change, layers equal) and the median head are printed beside the
+sum; the sum stays the scored value, but if V's acc change under hx has the opposite sign in the layer mean or the median head, the reading is reported as
+"carried by few heads" with the top head named.
+
+Frozen readings (on V; "up" = CI lower > 0, "down" = CI upper < 0; coded in ana186c.reading, tested):
+- Gates, both codecs: ana186's PAR, FLOOR, ENERGY, DEN; replay X and R removed / target within 5 %; live R0 == acc_0 within 1e-3; all four histories
+  present under both codecs. A failed gate -> UNRESOLVED (gate).
+- KL reversal REPRODUCES iff V/F is down under hx and up under RTN. It is ABSENT iff the two point estimates do not have the signs hx < 0 < RTN.
+- CANCELLATION SUPPORTED iff the reversal reproduces and V: acc up and ind down under hx, acc down and ind down under RTN.
+- CANCELLATION RETIRED iff the reversal reproduces and V's acc is down under both. Next then: downstream sensitivity.
+- CODEC ATTRIBUTION RETIRED iff the reversal is absent.
+- UNRESOLVED otherwise (including right signs with a CI across 0).
+Wording: "V destroys cancellation" is said only if hx coherence is also < 1 (CI). SUPPORTED with coherence >= 1 is worded "V makes the accumulated error larger
+although each write's own error is smaller", since the residuals then did not cancel on net before V.
+Predictions (Codex's): V ind down under both; V acc up under hx, down under RTN; X acc down under both. n = 4: the bootstrap interval is close to the
+range of the histories; one model, one width per codec, forced KL only. No further history or variant is added to this question after the output.
+CPU checks before freezing (gs14 container, no GPU): results/tests/test186c.txt (20 / 20), test186 37 / 37, test186b 5 / 5, testfrac186 PASS.
+Real-weight CPU smoke (qwen9, a Qwen3.5-4B calibration history, 64 prefix tokens, 16 window steps; plumbing only): both codecs run, live R0 = acc_0, F = EX = 0,
+removed / target X, R 1.000, V 0.94 / 0.93. Seen there: KL per arm and the sign-control ratios; accumulated V / X / R changes were not looked at.
+
+---
 # Addendum B2 (frozen 2026-12-22 19:0x, AFTER the B pilot output, BEFORE any output on histories 5-8)
 B pilot (qwen9, hx 3 bit, histories 0-3): INCONCLUSIVE by the frozen rule and it stays so. X/F 0.885 [0.835, 0.921], X-R +0.0173 [0.0146,
 0.0224], but gate ENERGY failed: removed / target X 0.998, R 0.953, Xw 0.947 (limit 0.95).
