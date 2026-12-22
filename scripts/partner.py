@@ -24,7 +24,7 @@ from pathlib import Path
 
 import lab
 
-SINCE = 1797948000            # 2026-12-22 23:00 KST: investigations opened before it keep review / read / check until they close
+SINCE = float(os.environ.get("KIT_PARTNER_SINCE", 1797948000))     # 2026-12-22 23:00 KST: investigations opened before it keep review / read / check until they close
 GAP, BIG, TRIES, AGAIN = 3600, 4.0, 2, 3000       # AGAIN: a failed follow or close is asked again after 50 min, whatever arrives meanwhile
 
 
@@ -154,7 +154,7 @@ def turn(d: Path, kind: str) -> bool:
     out, tmp = p / f"{n}.md", p / f"{n}.part"
     row = {"kind": kind, "jobs": u["jobs"], "results": u["at"], "revs": u["revs"]}   # what this call was given, not what is there when it ends
     (p / f"{n}.prompt").write_text(ask(d, kind, u, ts))
-    cmd = ["codex", "exec", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium", "--sandbox", "read-only", "--skip-git-repo-check", "--json",
+    cmd = ["codex", "exec", "-c", "web_search=\"live\"", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium", "--sandbox", "read-only", "--skip-git-repo-check", "--json",
            "--output-last-message", str(tmp.resolve()), "-"]
     if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
         cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str(tmp.resolve())]

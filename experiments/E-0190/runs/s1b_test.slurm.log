@@ -1,0 +1,26 @@
+START 1797953766 n99
+ok   B1 eps_B = inf == deployed codes, aux, queue, output in every row: 0 bytes differ
+ok   B2 HX rows, and aux / queue / output of BDR rows == deployed: 0 bytes differ; 0.033 to 0.139 of the BDR rows' code bytes change
+ok   B3 codes == replay190b bdr(): 0 of 18874368 differ; share switched by width {2: 0.0408, 3: 0.041, 4: 0.0386, 6: 0.0143, 8: 0.0039}
+ok   B4 s, d == replay190b expressions: largest relative difference 1.1e-07, 2.3e-07; 2 codes would differ with those s, d (sum order of k^T O; limit 1e-5 of the elements)
+ok   B3 the kernel's own count of switched codes is right
+ok   B5 state after the write == replay190b BDR on c000T_R0 (writes [0, 11, 99], 91 heads): 0 of 4472832 values differ where the scales agree; 0 of 273 encodes have another scale
+ok   T2 BDR adds 10.2 ms per step at 48 rows, 24 layers (limit 30 ms)
+ALL PASS
+[br190] bdr: 2 rows, 128 writes, codes changed 0.0324, error energy x 1.138
+bsmoke ok
+[br190] bdr: 2 rows, 128 writes, codes changed 0.0000, error energy x 1.000
+bsmoke_inf ok
+ok   4 + 4 rows, 2 items
+ok   s2fz187004 BDR: forced text and every statistic up to the first BDR write == HX (17 steps)
+ok   s2fz187004 BDR: statistics differ from HX afterwards
+ok   s2fz187004 BDR at eps_B = inf == HX of the same batch: 64 new tokens and all statistics
+ok   s2fz187004: the HX row does not depend on the rows beside it
+ok   s2fz187126 BDR: forced text and every statistic up to the first BDR write == HX (17 steps)
+ok   s2fz187126 BDR: statistics differ from HX afterwards
+ok   s2fz187126 BDR at eps_B = inf == HX of the same batch: 64 new tokens and all statistics
+ok   s2fz187126: the HX row does not depend on the rows beside it
+ok   eps_B 0.2: codes switched [0.0323, 0.0324] (offline at 0.2: 0.031), error energy x [1.1369999647140503, 1.1380000114440918] (offline 1.14)
+ok   eps_B inf: codes switched [0.0, 0.0] (offline at 0.2: 0.031), error energy x [1.0, 1.0] (offline 1.14)
+SMOKE PASS
+EXIT 0 1797954019

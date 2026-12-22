@@ -1,0 +1,95 @@
+{
+ "n": 80,
+ "arms": {
+  "EX": {
+   "acc": 99.2,
+   "finished": 99.2,
+   "acc_of_finished": 100.0,
+   "finished_wrong": 0
+  },
+  "SW": {
+   "acc": 97.5,
+   "finished": 97.5,
+   "acc_of_finished": 100.0,
+   "finished_wrong": 0
+  },
+  "ST": {
+   "acc": 99.6,
+   "finished": 99.6,
+   "acc_of_finished": 100.0,
+   "finished_wrong": 0
+  },
+  "HX": {
+   "acc": 86.2,
+   "finished": 86.7,
+   "acc_of_finished": 99.5,
+   "finished_wrong": 1
+  },
+  "RSR": {
+   "acc": 97.9,
+   "finished": 97.9,
+   "acc_of_finished": 100.0,
+   "finished_wrong": 0
+  },
+  "FLIP": {
+   "acc": 83.8,
+   "finished": 87.1,
+   "acc_of_finished": 96.2,
+   "finished_wrong": 8
+  }
+ },
+ "acc_diff": {
+  "RSR - HX": [
+   11.7,
+   7.1,
+   16.2
+  ],
+  "RSR - FLIP": [
+   14.2,
+   8.3,
+   20.4
+  ],
+  "RSR - ST": [
+   -1.7,
+   -4.2,
+   0.4
+  ],
+  "RSR - EX": [
+   -1.2,
+   -3.8,
+   0.8
+  ],
+  "FLIP - HX": [
+   -2.5,
+   -7.9,
+   2.9
+  ],
+  "ST - HX": [
+   13.3,
+   8.8,
+   18.3
+  ]
+ },
+ "rows_vs_HX": {
+  "EX": {
+   "gained": 32,
+   "lost": 1
+  },
+  "SW": {
+   "gained": 32,
+   "lost": 5
+  },
+  "ST": {
+   "gained": 32,
+   "lost": 0
+  },
+  "RSR": {
+   "gained": 31,
+   "lost": 3
+  },
+  "FLIP": {
+   "gained": 19,
+   "lost": 25
+  }
+ }
+}

@@ -26,3 +26,6 @@
 - 2026-12-22 22:2x r4 read: chunk 01 complete (row counts per arm checked), rc 0; not scored alone. Chunk 06 goes in when chunk 02 ends (4 per pool).
 - 2026-12-22 22:32 run E-0189-r9 started (1 GPU x 1.6 h, code 66b73d201d14af60): main: item chunk 06, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)
 - 2026-12-22 22:3x r5 read: chunk 02 complete (rows per arm checked), rc 0; not scored alone. Chunk 06, the last, launched; 03, 04, 05 in the queue.
+- 2026-12-23 00:19 r9 read: failed after 3,895 steps of its first arm, CUDA uncorrectable ECC error on n95 (hardware; no output written, nothing to discard). Relaunched whole on L40S without n95 (sjobcmd189x.sh).
+- 2026-12-23 00:19 run E-0189-r10 started (1 GPU x 1.6 h, code 771999a0ae3e42af): main: item chunk 06 again (r9 died of an ECC error on n95), six arms
+- 2026-12-23 00:36 r6 read: chunk 03 complete (6 arms x 78 rows, rc 0); not scored alone. Left: 04, 05, 06 (running).

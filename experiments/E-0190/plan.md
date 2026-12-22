@@ -57,3 +57,30 @@ both sizes reported. A term whose CI crosses 0 stays open. Replaces score190.py'
   read directions, while the single-write part is (RSR-W - FLIP: -0.611 single, +0.144 cross). The one-write theory explains the difference from FLIP, not the whole gain.
 - E[qq^T] alone does not work: the weight must carry erase and decay. This is the difference from the KV-cache methods, if it holds in generation.
 - BDR (2610.15709) offline at our widths runs beside stage 1's build, and is an arm of stage 1 if its read error is not worse than HX's.
+## BDR offline control: reading fixed before its GPU run (2026-12-22)
+Code replay190b.py / score190b.py. Rounding rule of BDR only (Eq. 9), at our cadence, widths, queue and grid; their low-rank bypass is absent, so this is not a comparison with their full method.
+Main layout = BDR (their split: s = decayed state, erase inside the update); BDR-R and BDR-N / HXN are variants, reported, never picked after the fact. eps_B from the fitting fold.
+- RSR-W / BDR total read error, CI hi < 1: the read covariance adds something the write direction alone does not give. CI crosses 1: no advantage over the published rule may be claimed. CI lo > 1: BDR replaces RSR as the stage-1 lead.
+- BDR enters stage 1 as an arm if BDR / HX CI lo <= 1 (not shown worse than HX).
+Seen before the run: a CPU smoke, 1 history x 12 heads, BDR / HX 0.88-1.04 over eps_B 0.1-0.4, 91 % of the error in one head. Not evidence.
+## After the BDR control (2026-12-23), before any generation
+- RSR-W / BDR 0.693 [0.660, 0.729]: reading met. BDR / HX CI lo <= 1: BDR (main layout, eps_B 0.2, quad kept) is a stage-1 arm. BDR-N had the lowest BDR-family read error; it is not swapped in (not picked after the fact).
+- Read error prefers nearest to quad at 2 bit (0.890), against the accuracy order on record. So the stage-0 PASS carries little weight for behaviour; the stage-1 length rule decides and is not relaxed. If RSR fails there,
+  the first suspect is its larger state error (1.284 x HX), which later re-encodes and scale fits see.
+## AMENDED after partner p3 (2026-12-23 00:3x; stage-1 files partly written, none opened or scored)
+Taken, and recomputed by me (code/cross190l32.py, 24 histories): stage 0 compared RSR at lam 32 with FLIP at its own pick, lam 2; generation runs both at lam 32. At lam 32: write-error energy 1.559 / 1.555, state error
+1.284 / 1.276 (RSR / FLIP, x HX), read error 0.647 / 1.289. RSR - FLIP over HX's accumulated error: single writes -1.224 [-1.353, -1.107], cross-write +0.571 [0.445, 0.704]. So FLIP is matched on state error and differs
+twofold in read error; the calibrated directions act through single writes, and cancellation favours FLIP. RSR - HX (-0.148 single, -0.234 cross) stands. This replaces the earlier RSR - FLIP numbers (-0.611, +0.144).
+Reading of stage 1 beside the frozen rule (which stays on HX - RSR alone):
+- RSR shorter than FLIP (CI lo > 0) but the gate missed: protecting read directions reaches behaviour, not enough; look at the shared cost, larger state error.
+- RSR and FLIP not separated, with a CI half-width < 470: read error does not predict closing; state error is NOT the first suspect (withdraws the line written after the BDR control). Wide CI: open.
+- Both shorter than HX by similar amounts: a shared rounding effect, no credit to the directions.
+Forced KL promised in stage 1 is not in these specs. If the gate is missed: a short replay of one common text after the solved grid (HX, RSR, FLIP, against ST) before any new design.
+## Stage 2 settings, frozen 2026-12-23 before any stage-2 output (stage 1 = CONTINUE; exploratory grid accuracy there was seen: RSR - HX +11.7 on prefixes where HX's grid was already right)
+- Items, seeds, chunks (88 MATH, 7 x 78 Zebra), cap 16,384 = the exact-state arm of E-0187 (ex_00..07) and E-0189. HX1017 + quad, 6,997,856 B. Prompt prefill as HX; RSR (r 8, lam 32, table of the 24 calibration
+  histories) from the first decode write, as the exact arm. 0 of the 48 calibration prompts are among the 634. L40S, the GPU type of the stored HX / exact rows.
+- Primary: RSR - HX accuracy, 634 items, paired item bootstrap (10,000, rng 0). WIN: CI lo > 0. LOSS: CI hi < 0. Else UNRESOLVED (no extra seeds; report it). MATH (88) and Zebra (546) always shown apart; a task with CI hi < 0
+  blocks a WIN. The pool is 86 % Zebra, and stage 1 was Zebra: a pooled WIN with MATH unresolved is a Zebra result.
+- Beside it: RSR - exact, cap hits, finished-but-wrong, tokens. Wrong early closing shows as finished-but-wrong going up.
+- BDR arm on the same items if its stage-1 length is not worse than HX's (CI hi of BDR - HX > 0 is allowed; excluded only if CI lo > 0). RSR - BDR is then the comparison with the nearest published rounding rule.
+- Published allocation: GGA+PW, 2/4/6/8 and with 3 bit, from E-0189 on the same items (both nearest rounding, G7M3 also with quad). RSR - each of them is reported as a whole-method difference: widths and rounding differ at once.

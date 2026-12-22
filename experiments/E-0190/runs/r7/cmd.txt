@@ -1,0 +1,1 @@
+bash experiments/E-0190/code/sjobcmd190.sh s1_test 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/gputest190s1.sh'

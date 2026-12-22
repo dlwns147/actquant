@@ -1,0 +1,8 @@
+START 1797952746 n100
+[br190] rsr: 24 rows, 104211 writes, codes changed 0.0643, error energy x 1.148
+[br190] rsrflip: 24 rows, 146797 writes, codes changed 0.0643, error energy x 1.148
+09 ok
+[br190] rsr: 24 rows, 95553 writes, codes changed 0.0644, error energy x 1.148
+[br190] rsrflip: 24 rows, 139281 writes, codes changed 0.0643, error energy x 1.148
+08 ok
+EXIT 0 1797953704

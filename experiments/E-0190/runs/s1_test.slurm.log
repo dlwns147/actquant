@@ -1,0 +1,40 @@
+START 1797952435 n98
+ok   K1 HX rows beside RSR rows == deployed launch: 0 bytes differ
+ok   K2 RSR / FLIP rows: aux, queue, output == deployed, 0 bytes differ; 0.171 to 0.332 of their code bytes change
+ok   K3 lam = 0 == deployed codes, aux, queue, output in every row: 0 bytes differ
+ok   K4 codes == replay190 rule (stored factors): 0 of 18874368 differ, 1152 heads; share changed by width {2: 0.1048, 3: 0.0926, 4: 0.1224, 6: 0.1196, 8: 0.1171}
+ok   K5 codes == replay190 with its own fit: 0 differ in heads with equal rf, c; 35 of 1152 heads have another rf or c (reduction order), 40 codes differ there
+ok   K6 array sizes and types unchanged; the kernel's own count of changed codes is right
+ok   R1 decoded state after the write == replay190 RSR-W / FLIP on c000T_R0 (writes [0, 11, 99], heads x arms x writes by width {2: 114, 3: 108, 4: 108, 6: 108, 8: 108}): 0 of 8945664 values differ where rf, c agree; 5 of 546 encodes have another rf or c, 582 values differ there
+ok   R1 the reference evaluated on the CPU == the state replay190 itself carried on cuda: 0 of 8945664 values differ (on a GPU: rounding ties of its own sum order, limit 0.1 %)
+     time per decode step, 24 layers, all 48 rows RSR: deployed state kernels 8.62 ms, RSR kernels 9.03 ms
+ok   T1 RSR adds 9.0 ms per step at 48 rows (limit 60 ms: 11 batches x ~10,300 steps stay under 3 GPU-h with the 28 ms deployed step)
+     time per decode step, 24 layers, no RSR row: deployed state kernels 8.51 ms, RSR kernels 1.06 ms
+ALL PASS
+[br190] rsr: 2 rows, 128 writes, codes changed 0.0656, error energy x 1.146
+[br190] rsrflip: 2 rows, 128 writes, codes changed 0.0653, error energy x 1.142
+smoke ok
+[br190] rsr: 2 rows, 128 writes, codes changed 0.0000, error energy x 1.000
+[br190] rsrflip: 2 rows, 128 writes, codes changed 0.0000, error energy x 1.000
+smoke_lam0 ok
+ok   6 + 6 rows, 2 items
+ok   s2fz187004 RSR: forced text and every statistic up to the first RSR write == HX (17 steps)
+ok   s2fz187004 RSR: statistics differ from HX after the boundary (largest |d log p| in the first 8 common steps 0.051)
+ok   s2fz187004 RSR at lam = 0 == HX of the same batch: 64 new tokens and all statistics
+ok   s2fz187004 FLIP: forced text and every statistic up to the first RSR write == HX (17 steps)
+ok   s2fz187004 FLIP: statistics differ from HX after the boundary (largest |d log p| in the first 8 common steps 0.095)
+ok   s2fz187004 FLIP at lam = 0 == HX of the same batch: 64 new tokens and all statistics
+ok   s2fz187004: the HX row is the same whether the rows beside it use lam 32 or lam 0
+ok   s2fz187004: RSR and FLIP differ
+ok   s2fz187126 RSR: forced text and every statistic up to the first RSR write == HX (17 steps)
+ok   s2fz187126 RSR: statistics differ from HX after the boundary (largest |d log p| in the first 8 common steps 3.046)
+ok   s2fz187126 RSR at lam = 0 == HX of the same batch: 64 new tokens and all statistics
+ok   s2fz187126 FLIP: forced text and every statistic up to the first RSR write == HX (17 steps)
+ok   s2fz187126 FLIP: statistics differ from HX after the boundary (largest |d log p| in the first 8 common steps 3.032)
+ok   s2fz187126 FLIP at lam = 0 == HX of the same batch: 64 new tokens and all statistics
+ok   s2fz187126: the HX row is the same whether the rows beside it use lam 32 or lam 0
+ok   s2fz187126: RSR and FLIP differ
+ok   lam 32: codes changed {'s2fz187126_RSR_s0': 0.0652, 's2fz187126_FLIP_s0': 0.0647, 's2fz187004_RSR_s0': 0.0659, 's2fz187004_FLIP_s0': 0.0659} (stage 0 at lam 32: 0.065), error energy x [1.1449999809265137, 1.1399999856948853, 1.1469999551773071, 1.1430000066757202] (stage 0: 1.56), writes [64, 64, 64, 64]
+ok   lam 0: codes changed {'s2fz187126_RSR_s0': 0.0, 's2fz187126_FLIP_s0': 0.0, 's2fz187004_RSR_s0': 0.0, 's2fz187004_FLIP_s0': 0.0} (stage 0 at lam 32: 0.065), error energy x [1.0, 1.0, 1.0, 1.0] (stage 0: 1.56), writes [64, 64, 64, 64]
+SMOKE PASS
+EXIT 0 1797952674
