@@ -325,7 +325,9 @@ def where(e: str, rid: str, rc: int) -> int:
     got = [x for x in ends.values() if x]
     if len(got) < len(js):
         print(f"Slurm job {', '.join(j for j in js if not ends[j])} left the queue and its exit code was not seen", flush=True)
-        return 0                                              # no EXIT stamp: the end row says unknown, never done
+        if rc:                                                # the command itself failed: that is known
+            print(f"EXIT {rc} {int(time.time())}", flush=True)
+        return 0                                              # else no EXIT stamp: the end row says unknown, never done
     end = int(max(x[3] or time.time() for x in got))
     bad = [x for x in got if x[0] != "COMPLETED" or x[1]]
     print(f"Slurm {' '.join(f'{j}={ends[j][0]}' for j in js)}\nSTART {end - max(x[2] for x in got)}\nEXIT {(bad[0][1] or 1) if bad else rc} {end}", flush=True)

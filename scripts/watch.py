@@ -331,6 +331,8 @@ def reconcile():
         sa = sacct(ids[rid]) if rid in ids else None
         if not sa and rid in ids:
             sa, src = scontrol(ids[rid]), "scontrol"
+        if sa and sa[0] == "COMPLETED" and sa[1] == 0 and le and le[0]:    # the job ended well, the command that submitted it did not
+            sa = (sa[0], le[0], *sa[2:])                                   # (issue 261223-0819): its own exit code is the run's
         if sa and sa[0] not in ("PENDING", "RUNNING"):
             line.update(status="done" if sa[0] == "COMPLETED" and sa[1] == 0 else "failed", rc=sa[1], slurm_state=sa[0],
                         **({"end": int(sa[3])} if sa[3] else {}), **({"start": int(sa[3]) - sa[2]} if sa[3] and sa[2] else {}),
@@ -346,7 +348,7 @@ def reconcile():
         if rid in ids and not sa and line.get("from") == "log" and line.get("end", 0) - line.get("start", 0) < 120:
             # a wrapper that ended within two minutes only submitted: its times are the submission's, not the job's
             line.pop("start", None)
-            line.update(status="unknown", hours_note="no Slurm accounting; the log is the submit wrapper's, not the job's")
+            line.update(status="failed" if line["rc"] else "unknown", hours_note="no Slurm accounting; the log is the submit wrapper's, not the job's")
         if g.isdigit() and line.get("start") and line.get("end"):
             line["gpu_h"] = round(int(g) * (line["end"] - line["start"]) / 3600, 4)
         with open(f, "a") as fh:

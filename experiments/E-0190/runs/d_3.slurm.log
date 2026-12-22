@@ -1,0 +1,8 @@
+START 1797979443 n98
+[br185] done {"wall": 1247.33238863945, "steps": 16383, "rows": 200, "MF": 200, "Tmax": 17408, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 45.57309103012085, "ls": {"switches": 
+RSR_0 ok
+[br185] done {"wall": 1169.6099882125854, "steps": 16383, "rows": 200, "MF": 200, "Tmax": 17408, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 45.57309103012085, "ls": {"switches"
+RSR_1 ok
+[br185] done {"wall": 888.291588306427, "steps": 16383, "rows": 200, "MF": 200, "Tmax": 17408, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 45.56478261947632, "ls": {"switches": 
+EE_0 ok
+EXIT 0 1797982847
