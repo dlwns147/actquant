@@ -1,0 +1,443 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v2
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a29d97-62b9-7f23-8629-94d96c04c52d
+--------
+user
+Read PROMPT.md and follow it. For large files grep first and read only the matching lines.
+codex
+I’ll read `PROMPT.md` first and use targeted searches for any large files.
+exec
+/bin/bash -lc 'wc -lc PROMPT.md; ls' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v2
+ succeeded in 0ms:
+  23 2029 PROMPT.md
+PROMPT.md
+codex.log
+ideas.txt
+review.md
+step.md
+
+exec
+/bin/bash -lc 'cat PROMPT.md; wc -lc *.md ideas.txt' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v2
+ succeeded in 0ms:
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+
+step.md (this folder) is the step. The project is at /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189 (log.md = the notebook, code/, runs/,
+results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
+
+What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
+including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
+the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
+hypothesis, and whether the reasons for taking or setting aside each idea hold.
+No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
+
+End with this block:
+```
+next: <proceed as proposed | change the step: <how> | do this instead: <what>>
+why: <the decisive evidence, with files>
+test: <the cheapest discriminating test, its cost, and what each outcome changes>
+blocker: <why the step cannot answer its question or breaks a constraint, with the file | none>
+```
+   23  2029 PROMPT.md
+    0     0 review.md
+  100 10745 step.md
+    1    28 ideas.txt
+  124 12802 total
+
+exec
+/bin/bash -lc 'cat ideas.txt; grep -nE "''^#|goal|E-0|test|cost|hypoth" step.md; cd ../../../..; wc -lc CHARTER.md process/goal_sources.md experiments/E-0189/{log.md,results.jsonl}' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v2
+ exited 1 in 0ms:
+experiments/E-0189/ideas/i1
+1:# E-0189 plan (for review, before any output)
+3:## Design: 2 x 2 at equal bytes, plus one codec-matched arm
+4:634 fresh items of E-0187 (88 MATH, 546 Zebra; same prompts, seeds, cap 16,384), same engine, W4, KV K3, PW queue, L40S. Only the 768 widths differ.
+11:## Outcomes (paired item bootstrap 10,000, rng 0, 95 %, pooled; MATH and Zebra shown apart; acc with cap = 0, cap rate, finished-wrong, mean length)
+13:- FP16 = n-DB7 - n-G7M3 (both have 3 bit). CI lo > 0: the forced FP16 heads cost accuracy at 7 MB even with the full menu.
+17:## What each result changes
+19:fit a 7 MB budget", not as a better cost. If MENU is large, the earlier claims are cut to the G7M3 gap.
+20:## Limits
+21:7 MB is below the budgets the paper reports, so G7 is their rule moved to our budget. Eq. 8 is their cost: DB7 is an allocator change, not our cost model.
+23:## Cost
+25:## Amendments after review v1 (frozen before any output)
+29:   and at most 0.25 with the optimizer. This is by the cost table, not by accuracy; the accuracy claim names "the forced-head rule" with this check beside it.
+33:4. Not taken now: G7M3 on E-0177's 882 MATH pairs. Items and per-item rows of E-0177 are on gs15, which the user asked us not to use for now. So this run does
+35:5. HX1017 carries accuracy-informed layer structure: ALLOC is an allocation gap, not evidence for a cost model.
+36:## Amendments after ideas i1 (Codex, decision angle; before any output)
+38:   differ from G7). F3 - G7 = the width effect at fixed FP16 heads; G7M3 - F3 = reselection (plus the nominal-bit solver). F3 is also the lower-cost baseline.
+41:9. Codex's stop: this is a stronger baseline and an attribution, not a cost-model result. Agreed.
+45:## Ideas round i1 (blind authors' answers)
+47:### decision
+48:# E-0189 — Does 3-bit availability explain the 7 MB advantage?
+50:## 1. Evidence
+60:| Plan | FP16 heads | 3-bit heads | 2-bit heads | Eq. 8 cost |
+69:Adding 3 bits with pivots closes **9.3% of the original Eq. 8 difference**, calculated as (12.63−11.63)/(12.63−1.87). Removing pivots with the expanded menu accounts for the remaining 90.7%. These are calibration-cost differences. Their accuracy equivalents remain unknown.
+71:The distinction matters because Eq. 8 already misorders important plans. On 930 MATH and 546 ZebraLogic items with two seeds, HX1017 beat DB7 by 14.09 and 9.80 percentage points respectively. Eq. 8’s MATH pair-ordering error was 0.633. `experiments/E-0169/results/probes/p5.md:4–17,25–37`.
+73:## 2. Gap
+79:The measured MATH deficit available to close against DB7 is **22.7 pp [17.2, 28.1]** in E-0177. The cheaper E-0156 comparison of 120 items × four seeds found a pivot-free menu benefit of **4.2 pp [0.4, 7.7]**, simultaneous interval [−0.1, 8.4]. ZebraLogic gained 2.5 pp [−2.5, 7.5]. This gives roughly 4–5 pp interval half-width as a planning reference. The corresponding menu benefit with pivots is unknown. `facts.md:10–12`.
+81:The separate E-0169 panel puts G7’s deficit against HX1017 at 39.25 pp MATH and 58.43 pp ZebraLogic. These are observed gaps to close on that panel, not predictions of menu recovery. `experiments/E-0169/results/probes/p5.md:23–31`.
+83:## 3. Hypothesis and decisive measurement
+87:**Strongest rival.** A small number of heads crossing from 2 to 3 bits disproportionately restores successful generation. Alternatively, the expanded preliminary menu selects better FP16 pivots. Either mechanism could produce a large accuracy recovery despite the modest Eq. 8 improvement. The observed HX1017 reversal makes proportional transfer from Eq. 8 especially doubtful. `tried.md:35`, `experiments/E-0169/results/probes/p5.md:35–37`.
+89:**Cheapest discriminating test.**
+92:2. Use common fresh items and seeds, initially 120 items × four seeds per task following E-0156. Hold W4 AWQ, K3, PW-S8, nearest rounding, sampler and 16,384-token cap fixed. Verify packed bytes, queue reservation, and throughput per arm. Use the same A100 or H200 type throughout and stage within 64 GPU-hours. `CHARTER.md:86–98,115–122`, `user_words.md:101`.
+94:4. Retire the hypothesis if the upper confidence bound for `(DB7−G7M3)−(G7M3−G7)` is below zero. A resolved positive bound supports reservation dominance. An interval spanning zero leaves attribution unresolved.
+96:Use the same-panel contrasts for attribution. Subtracting E-0156’s 4.2 pp directly from E-0177’s 22.7 pp would assume away the menu-by-reservation interaction.
+98:## 4. Decision
+100:**Stop at the measurement.** G7M3 has no recorded accuracy verdict (`question.md:6–7`). The available evidence supports testing the reservation mechanism, but identifies no new per-head criterion that demonstrably corrects a specific wrong decision beyond the existing pivot-free DP. Even a decisive reservation effect would establish a stronger baseline and clarify the earlier win. It would leave the G-80 cost-model contribution open. `gap.md:31–34`, `user_words.md:116,144`.
+  187 19709 CHARTER.md
+  152 43484 process/goal_sources.md
+   13  1515 experiments/E-0189/log.md
+wc: experiments/E-0189/results.jsonl: No such file or directory
+  352 64708 total
+
+exec
+/bin/bash -lc "grep -nE '"'^( |-|[0-9]|'"\\*|[A-Z])' step.md | head -38; cat ../../log.md; cd ../../../..; grep -nEi 'G-80|L40|64 GPU|gs15' CHARTER.md process/goal_sources.md | cut -c1-400; ls experiments/E-0189/ideas/i1; ls experiments/E-0187" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v2
+ succeeded in 0ms:
+2:Question (user): with a 3-bit width added, does GGA+PW close its 7 MB gap? How much of our win was the menu, how much the 32 forced FP16 heads?
+4:634 fresh items of E-0187 (88 MATH, 546 Zebra; same prompts, seeds, cap 16,384), same engine, W4, KV K3, PW queue, L40S. Only the 768 widths differ.
+12:- MENU = n-G7M3 - n-G7. CI lo > 0: 3 bit helps the published rule. CI inside +-3 pp: no effect worth reporting. Else unresolved.
+13:- FP16 = n-DB7 - n-G7M3 (both have 3 bit). CI lo > 0: the forced FP16 heads cost accuracy at 7 MB even with the full menu.
+14:- ALLOC = HX1017q - q-G7M3. CI lo > 0: our allocation wins under one codec against the strengthened baseline.
+15:- Descriptive: n-DPM4 - n-G7, n-DB7 - n-DPM4 and the interaction.
+16:Forecast from Eq. 8 sums (12.6, 11.6, 2.0, 1.9), frozen: MENU small (< 5 pp), FP16 large (> 10 pp).
+18:From now on G7M3 stands beside published GGA+PW in every 7 MB table. If FP16 is large and MENU small, the earlier +22.7 is reported as "forced FP16 heads do not
+21:7 MB is below the budgets the paper reports, so G7 is their rule moved to our budget. Eq. 8 is their cost: DB7 is an allocator change, not our cost model.
+22:HX rows ran before these arms (same engine and GPU type). n-G7M3 is 1,792 B under the cap (nominal-bit search, as the paper's rule).
+24:5 arms x ~2 GPU-h = 10 of 14 GPU-h, 3-4 L40S jobs at a time; smoke 2 rows per arm first. No ideas round: the user fixed the comparison; it is a control, not a new method.
+26:1. "FP16" is renamed RULE GAP: the rows of the 2 x 2 differ in the forced FP16 heads AND in the optimizer. CPU check (code/fixpiv189.py): with G7M3's 32 FP16
+27:   heads fixed, a byte-aware DP reaches Eq. 8 sum 11.38 against 11.63 for the rule's plan (27 heads differ); with G7's heads fixed and the {2,4,6,8} menu it
+28:   returns G7 exactly; a pivot-free DP in nominal bits reaches 1.90 against DB7's 1.87. So in Eq. 8 units about 9.5 of the 9.8 gap goes with the forced heads
+29:   and at most 0.25 with the optimizer. This is by the cost table, not by accuracy; the accuracy claim names "the forced-head rule" with this check beside it.
+30:2. MENU is the response of the whole rule: adding 3 bit also moves 17 of the 32 FP16 heads. Not a fixed-head width effect.
+31:3. Equivalence first: MENU CI inside +-3 pp = NO_EFFECT even when it excludes 0. MATH and Zebra get their own contrasts; the pooled value is 86 % Zebra and is
+32:   never quoted alone.
+33:4. Not taken now: G7M3 on E-0177's 882 MATH pairs. Items and per-item rows of E-0177 are on gs15, which the user asked us not to use for now. So this run does
+34:   NOT decompose the +22.7 itself; it repeats both endpoints (G7, DB7) on fresh items and decomposes that gap.
+35:5. HX1017 carries accuracy-informed layer structure: ALLOC is an allocation gap, not evidence for a cost model.
+37:6. Taken: sixth arm n-F3 = G7's exact 32 FP16 heads, the other 736 heads re-solved with {2,3,4,6,8} under the byte cap (6,998,112 B, Eq. 8 sum 10.92; 57 heads
+38:   differ from G7). F3 - G7 = the width effect at fixed FP16 heads; G7M3 - F3 = reselection (plus the nominal-bit solver). F3 is also the lower-cost baseline.
+39:7. Taken: DOM = RULE GAP - MENU, per task. CI > 0: the forced-head rule is the larger factor; < 0: retired; across 0: attribution unresolved.
+40:8. Not taken: 120 items x 4 seeds (we use 634 fresh items x 1 seed, which already have exact and HX1017 + quad rows); nearest HX1017 (its quad row is the incumbent).
+41:9. Codex's stop: this is a stronger baseline and an attribution, not a cost-model result. Agreed.
+42:Cost now 6 arms, ~12 GPU-h; budget 16.
+52:**Why GGA+PW has no 3-bit option.** Huang et al. inherit STEPQuant’s candidate quantizers. Their @4 and @5 menus are {2,4,6,8}, with 32 FP16 pivots. The preliminary integer allocation determines residual risks, the 32 highest-risk heads become pivots, and a second dynamic program allocates the remaining budget. I found no experimental justification for excluding 3 bits. [GGA, §§4.1 and 5.1](https://arxiv.org/pdf/2610.39931#page=6)
+54:Yao et al. specify the same @4 menu for Qwen3.8-27B and Kimi-Linear-48B-A3B, with 32 FP16 heads and 512 FP16 key rows respectively. Their Qwen allocator also uses dynamic programming. [STEPQuant, Appendix C.2, Table C2](https://arxiv.org/pdf/2609.38169#page=24)
+56:**The published operating point differs materially from ours.** GGA@4+PW-S8 on Qwen3.5-4B consumes 5.784 bits/value, including scales and reserved queues, with BF16 weights. Our 6,998,368-byte cap corresponds to approximately 4.45 bits/value across 768 matrices of 128×128 entries, with W4 AWQ weights. The paper’s evaluation therefore leaves this tighter allocation regime unresolved. [GGA, §5.1 and Table 3](https://arxiv.org/pdf/2610.39931#page=19), `CHARTER.md:87–98`, `facts.md:4–9`.
+58:The four existing plans share the calib152 Eq. 8 table.
+67:Source: `facts.md:4–9`.
+69:Adding 3 bits with pivots closes **9.3% of the original Eq. 8 difference**, calculated as (12.63−11.63)/(12.63−1.87). Removing pivots with the expanded menu accounts for the remaining 90.7%. These are calibration-cost differences. Their accuracy equivalents remain unknown.
+71:The distinction matters because Eq. 8 already misorders important plans. On 930 MATH and 546 ZebraLogic items with two seeds, HX1017 beat DB7 by 14.09 and 9.80 percentage points respectively. Eq. 8’s MATH pair-ordering error was 0.633. `experiments/E-0169/results/probes/p5.md:4–17,25–37`.
+75:**Does the two-stage FP16 reservation sacrifice more long-generation accuracy than excluding intermediate integer widths at a tight measured state budget?**
+77:The published procedure entangles two decisions. Adding 3 bits changes the feasible integer assignments and potentially the identities of the 32 heads selected for FP16. Consequently, G7M3−G7 measures the complete menu intervention, including any pivot reselection. It cannot independently identify the benefit of intermediate precision on the original nonpivot heads. [GGA, §4.1](https://arxiv.org/pdf/2610.39931#page=6)
+79:The measured MATH deficit available to close against DB7 is **22.7 pp [17.2, 28.1]** in E-0177. The cheaper E-0156 comparison of 120 items × four seeds found a pivot-free menu benefit of **4.2 pp [0.4, 7.7]**, simultaneous interval [−0.1, 8.4]. ZebraLogic gained 2.5 pp [−2.5, 7.5]. This gives roughly 4–5 pp interval half-width as a planning reference. The corresponding menu benefit with pivots is unknown. `facts.md:10–12`.
+81:The separate E-0169 panel puts G7’s deficit against HX1017 at 39.25 pp MATH and 58.43 pp ZebraLogic. These are observed gaps to close on that panel, not predictions of menu recovery. `experiments/E-0169/results/probes/p5.md:23–31`.
+grep: write error: Broken pipe
+# E-0189 (lab investigation)
+- Question: Does adding a 3-bit width to GGA+PW (published menu 2/4/6/8 plus 32 FP16 heads) at the same 7 MB close its gap to the pivot-free Eq. 8 DP and to HX1017, and how much of our earlier +22.7 pp win was the menu versus the forced FP16 heads?
+- Goal line: G-80: our per-head state width cost model beats published state methods at equal measured memory
+- Budget: 14 GPU-h
+- Opened: 2026-12-22 20:45
+
+## Notebook
+- 2026-12-22 20:46 review v1 started on plan.md (Codex astra low)
+- 2026-12-22 20:48 review v1 answered: 1 (G7M3 on E-0177 MATH) not taken now: its items and rows are on gs15, which the user asked not to use for now; the plan says it does not decompose the +22.7 itself but repeats both endpoints on fresh items. 2 taken: contrast renamed rule gap; CPU fixed-pivot byte DP done (11.38 vs 11.63, pivot-free nominal DP 1.90 vs 1.87): optimizer accounts for at most 0.25 of the 9.8 Eq. 8 gap; 17 of 32 pivots move, wording narrowed. 3 taken: equivalence first, MATH and Zebra separately, interaction reported. ALLOC wording narrowed.
+- 2026-12-22 20:48 ideas i1 started, blind, input only: decision=Codex astra -> experiments/E-0189/ideas/i1/<angle>/answer.md; note what you take, set aside and why
+- 2026-12-22 20:52 state: smoke (code/smoke189.sh, PART=RTXPro6000) waits for the ideas round and a second plan review (kit gate). User words recorded in goal_sources.
+- 2026-12-22 20:51 budget -> 16 GPU-h
+- 2026-12-22 20:51 review v2 started on plan.md (Codex astra low)
+CHARTER.md:18:  (G-80, 2026-12-18) Short term: a state mixed-precision model and, separately, a KV mixed-precision model, each better
+CHARTER.md:113:- Calibration is treated as passed. Every arm's verdict outputs are stored under `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/*/m_helmet200_a100`, `m_lb16k_a100`, and logit passes under `search/save/logit/`. Re-measurement on L40S reproduced the stored gold log-probs (−6.06 vs −6.10).
+CHARTER.md:118:  - Probes: L40S, QOS normal. The actquant docker image does NOT run on RTXPro6000.
+CHARTER.md:175:  - any experiment above 64 GPU-h;
+process/goal_sources.md:88:- G-53 (2026-12-17 11:0x) "아 그럼 answer length 를 늘려서 측정하든 stride를 줄여서 측정하든 하면되지 왜 계속 head를 묶어서 보려는 거임 대체" -> single-head costs by a longer measured answer window (and smaller non-1 stride) instead of bundles; exec_p67 pilot on gs15 5/7.
+process/goal_sources.md:115:- G-80 · 12-18 04:1x · "단기적으로는 state 및 KV mixed precision 이 각각에서 기존 최신 최선 연구보다 좋은 모델링을 얻는 거임" -> short-term goal: a mixed-precision cost model for the GDN state and, separately, one for attention KV, each better than the latest best published modeling on its own axis; joint split comes after. G-79 request re-scoped (Codex follow-up new_1 in scouts/261217-1851-req-pOCl).
+process/goal_sources.md:116:- G-81 · 12-18 04:1x · "그 단기적인 목표로 state mixed precision 모델링이 기존 최신 최선 연구보다 더 좋게 나오는 거고" -> refines G-80: the short-term target is the STATE mixed-precision model beating the latest best published state modeling (GGA+PW / PACE / STEP); KV model second. Gate and first tests of G-79 candidates take the state candidate first.
+process/goal_sources.md:128:- G-91 · 12-19 05:0x · "gradient 보다 더 좋은 수학적 모델링이 존재 안하나? gradient 의 단점은 뭐고 사용할만한 아이디어나 연구를 다양한 방면에서 찾으면 안되나? 관련 프로세스를 밟아봐" -> a question and a request: (a) what are the weaknesses of gradient-based state cost modelling, (b) is there a better mathematical model than the gradient, (c) search ideas and research in many fields and follow the process. Adds an area under G-8
+process/goal_sources.md:130:- G-93 · 12-19 15:1x · "왜 아무것도 제안을 안함" -> the PI had asked whether 6,000 tok/s is a condition without saying what it recommends. Reply: the PI's proposal next to Codex's. Not a yes to dropping the condition. [for: G-80; question]
+process/goal_sources.md:131:- G-94 · 12-19 15:4x · "왜 모델링안하냐고" -> the user asks for the modelling itself, not more engine checks or a yes/no question: new G-80 plan with this as its question; record analysis of the width law (experiments/E-0157/results/width_law.md). [for: G-80; direction]
+process/goal_sources.md:132:- G-95 · 12-19 21:5x · "숫자하나로만 매기는게 문제인가? 뭐 벡터로 재면 더 나아지나?" -> is one number per head the problem, and would a vector-valued cost do better; consult process/consults/1219-2150. [for: G-80; question]
+process/goal_sources.md:133:- G-96 · 12-19 22:2x · "압축 방식(코덱) 자체를 바꾸는 아이디어가 뭔데?" -> what codec-change ideas exist; answered from the records (PW queue, error feedback, Weyl rounding, low rank + ring, scale source). The PI asked whether codec change should enter the scope; answered by G-97. [for: G-80; question]
+process/goal_sources.md:134:- G-97 · 12-19 23:3x · "같은 비트에서 오차가 덜 쌓이도록 저장 방식 자체를 고치는 것 해도되는데 하드웨어 친화적이어야 됨" -> yes to changing the codec at equal bits, on the condition that it is hardware-friendly. The user gave no number for that condition; the existing D-151 bar (packed engine >= 6k tok/s per RTX PRO 6000) stays as the deployment condition. Adds to G-80, suspends nothing. Now answered by: remed
+process/goal_sources.md:136:- G-99 · 12-20 05:0x · "RULER 를 왜재는거지 긴 입력태스크라서? 긴입력은 성능 차이 없는거 알잖아. 긴입력 태스크는 잠시 미루고 긴출력에 집중" -> long-input tasks (RULER-hard, HELMET, LBv2) are deferred; scoring concentrates on long output (MATH, ZebraLogic). RULER had been run as a no-loss guard in the frozen criteria (E-0168: all arms 91.2-91.3). Acted at once: E-0169's 5 RULER lines claimed as deferred, E-0170's 2 
+process/goal_sources.md:137:- G-100 · 12-20 07:0x · "디더 가 왜 느려지는 거임? 커널 패킹 엔진 최적화 해봐 gs15 gpu 1개 써서" -> why the dither is slower (answered from E-0170 p1: about 60 extra integer operations per state element per token, the hash runs twice; state kernel +41 %), and optimize the state kernel / packed engine on one gs15 GPU: E-0171 p1 (bit-identical outputs, toward D-151's 6,000 tok/s). Beside the pla
+process/goal_sources.md:139:- G-102 · 12-20 07:1x · "최적화만하지말고 다른것도 진행해 계속" -> keep the research going beside the engine work: the inputs of the 1220-0646-G_80 S1 trial that do not wait for the remedies (fresh manifests, a common plan pool, the empty-history selector on it) start on gs15 GPUs 1-7 (E-0172 p1). [for: G-80; how to work]
+process/goal_sources.md:140:- G-103 · 12-20 07:1x · "디더가 정확히 멀 하는 거임?" -> what the dither does exactly; answered from E-0170 p1 and the scout record. [for: G-80; question]
+process/goal_sources.md:141:- G-104 · 12-20 07:3x · "다양한 라운딩 계산 아이디어도 더 시도해봐 프로세스를 밟아도 되고, 왜 디더 같은게 기존 weight kv 등 보다 state quant 에서 중요한지 이유가 있나?" -> (a) try more computed-rounding ideas for the state codec (dither variants and others) through the process: a codec idea cycle beside the width-cost cycle (needs the joint plan: `plan` once the user's words are 10+ min old); (b) question: why dither m
+process/goal_sources.md:142:- G-105 · 12-20 07:5x · "그럼 2609.39185를 반드시 테스트하고 이겨야겠네?" -> yes by the project rule (the strongest existing method runs faithfully in our setting before a contest): the published 2609.39185 Weyl dither and plain stochastic rounding run as arms at HX1017 widths beside E-0173 (E-0175 p1); E-0067 ran 2609.39185 only at 4.75 bit inside PW-S8 on the old engine. [for: G-80; 
+process/goal_sources.md:143:- G-106 · 12-20 08:2x · "그리고 뭔가 인과가 반대인거 같은데 state 나 kv의 오차로 답이 안끝나는 건지를 파악해야 하지 않나? 답이 안끝나는 걸로 스코어를 구해도 되긴하는데, 같이 논의하고 프로세스 밟아봐" -> establish causally whether state or KV error makes the answer not end (rather than only scoring by non-termination); discuss with Codex and go through the process (joint plan with the user's question). [for: G-80, G-81; direction]
+process/goal_sources.md:144:- G-107 · 12-20 13:3x · "그니까 그냥 기존 비트 분배에 디더만 갖다박은거잖아 왜 진전이 없냐고" -> complaint: the best result (HX1017 widths + quad dither) is an existing allocation plus an existing codec; no progress on our own width cost model (the G-80 deliverable). Answered with the causes; the next replan must put the model itself first (a width cost derived under subtractive dither, tested agai
+process/goal_sources.md:145:- G-108 · 12-20 13:4x · "아 코덱스랑 논의하셈 그리고 왜 쓸데없는 거에 집중을 해서 진전을 못만들어내는 거지? 같이 논의해서 템플릿 문제면 이슈에 올려라" -> (a) take the model-first direction (width cost derived under subtractive dither) to Codex; (b) find with Codex why the work drifted to non-model work (selectors, rounding variants, infra) instead of the G-80 model; if the cause is the kit/template, file a kit issue.
+process/goal_sources.md:147:- G-110 · 12-20 16:3x · "실험 병목이 뭐냐고 내말은" / "일단 16K 토큰 생산이 제일 큰 병목 같은데? PoC 수준이 아니잖아 이건" -> verdict runs are too heavy for PoC; size first tests to PoC. Check on existing rows (E-0157/E-0159, 116 MATH arm pairs, scratch capcut.py): cap 8K keeps 59% of tokens but sign agreement with 16K only 0.87 (corr 0.91), 4K 0.70; fp32 MATH 40% at 8K vs 66% at 16K: shortening the cap 
+process/goal_sources.md:148:- G-111 · 12-20 16:5x · "바꾸라고" -> yes to the PoC change of E-0178 scoring (see E-0178 report 16:5x). [for: G-80; how to work]
+process/goal_sources.md:149:- G-112 · 12-20 17:2x · "배분기도 휴리스틱하게 얻은 배분이잖아, 그래서 답이 끝까지 못가는게 가장 큰 원인인거야? 그에따라서 배분기나 비용을 설정하면 되는 거아님?" -> build the width cost on termination risk; consult process/consults/1220-1720-termcost (compare.md). [for: G-80; direction]
+process/goal_sources.md:151:- G-113 · 12-20 21:4x · "chat template 을 score 측정 같은데 사용안되나?" / "해봐도됨 JSD 도 해보든가" -> re-measure the Eq. 8-type cost under chat-template reasoning traces + W4 model (calib152 was WikiText-2 plain text, FP16 model), and a JSD (Fisher) per-head cost the same way; rank the 16 plans. [for: G-80; direction]
+process/goal_sources.md:152:- 2026-12-22 user: "추가로 GGAPW mixed precision 방법은 왜 3비트가 없지? 넣고 비교해야 할거 같은데" -> reading: explain the missing 3-bit width in GGA+PW and score GGA+PW with 3 bit added at the same bytes (E-0189). [for: G-80; direction]
+decision
+code
+codeq
+ideas
+jobs.jsonl
+log.md
+plan.md
+plan_v2.md
+reads
+results
+results.jsonl
+reviews
+runs
+step2.md
+step3.md
+step4.md
+step4_exact.md
+step5.md
+
+exec
+/bin/bash -lc "grep '"'^|'"' step.md | head -6; cd ../../../..; grep -nE '"'^  (than|each)|GPU|RTX'"' CHARTER.md | head -12; grep -iE 'L40|RTX|634|HX1017q' experiments/E-0187/log.md | tail -6 | cut -c1-320; grep -E 'HX1017|0.633|G7' experiments/E-0169/results/probes/p5.md | head -8; cd experiments/E-0189; ls code; grep -nE 'PART|arm|plan|GPU' code/smoke189.sh; ls ideas/i1/decision" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v2
+ succeeded in 0ms:
+| | {2,4,6,8} | + 3 bit |
+|---|---|---|
+| 32 FP16 heads (GGA+PW rule) | n-G7 | n-G7M3 |
+| none (one-stage Eq. 8 DP) | n-DPM4 | n-DB7 |
+| Plan | FP16 heads | 3-bit heads | 2-bit heads | Eq. 8 cost |
+|---|---:|---:|---:|---:|
+19:  than the latest best published modeling on its own axis (state: GGA+PW / PACE / STEP; KV: KIVI / PM-KVQ / KVmix /
+27:  >= 6,000 generated tok/s per RTX PRO 6000 for every joint arm (the number is a PI reading of D-087 "vllm급 처리량", asked 12-20) — missing: state arms at 3.5-3.8K (engine98u) — in progress.
+118:  - Probes: L40S, QOS normal. The actquant docker image does NOT run on RTXPro6000.
+119:  - Benchmarks: A100-80GB or H200, QOS add_hpgpu. Same GPU type within any comparison.
+121:- GPUs are plentiful (PI, 12-03): many Slurm GPUs may be used at once.
+122:- Max GPU-hours per single experiment: 64. Anything larger needs PI approval (blocking escalation).
+123:- Breadth is expected: run several independent hypotheses / PoCs in parallel threads (`split`), each with its own minimal PoC, instead of one serial chain. A pending diagnostic never blocks GPU PoCs of other threads.
+130:- Running a GPU job:
+175:  - any experiment above 64 GPU-h;
+176:  - benchmark runs on non-A100/H200 GPUs.
+- 2026-12-22 20:11 result r41: Exact-state arm chain 1 (ex_07, ex_00, ex_01) done rc 0; scored when all 634 are in.
+- 2026-12-22 20:15 read a2 started on E-0187-r41, E-0187-r42, E-0187-r43 (Codex astra, blind to our reading): step4_exact.md (frozen): 634 fresh items generated freely by the exact state (EE, out/ex/ex_00..07.jsonl, rid = item + _EE, group = item) against HX and Q9 (out/s2, scored in experiments/E-0187/result
+- 2026-12-22 20:15 result r42: Exact-state arm chain 2 (ex_02-04) done rc 0; all 634 rows in; scoring launched, Codex read a2 started beside it.
+- 2026-12-22 20:16 result r44: Exact-state arm verdict (step4_exact.md, 634 fresh items, frozen rule): Q9_ADDS_CAPS. Pooled acc EE 92.4 / HX 83.8 / Q9 82.0; caps 7.4 / 14.5 / 17.8 %; finished-wrong 0.2 / 1.7 / 0.2 %. Q9-EE cap +10.4 [8.0,12.9], acc -10.4 [-12.9,-8.0]; HX-EE cap +7.1 [4.9,9.3], acc -8.7 [-11.2,-6.3]; Q9
+- 2026-12-22 20:20 review v5 answered: All taken. (1) BOTH_NEEDED / EITHER dropped; interaction I and conditional effects estimated with an additivity margin frozen. (2) A8 runs first; its gate means substantial recovery only. (3) L4 deferred (stopq keeps past error; prefix fallback mixed the comparison). (4) accuracy,
+- 2026-12-22 20:26 result r45: Step-5 smoke: plans written (P2 421 heads, PW the wider ones, A8 all to 8 bit), 3 x 2 rows x 64 tokens rc 0, plan names verified in info. A8 full arm launched on 3 L40S jobs.
+Scored arms: 6 roles from 5 plans (A1 = DB7 plan by tie-break, A1c = HX1017, SHAM, RS, G7). 930 MATH and 546 ZebraLogic items × 2 seeds each, complete for every plan. **RULER-hard: not measured (deferred by the user, G-99)**; every RULER field is "not measured", not a pass.
+**The A1 remedy does not advance.** Decision flags: `advance=false`, `control_wins=true`, `gain_ge_4pp_vs_SHAM=false`. A1 is the DB7 plan, so A1−DB7 is exactly 0 by construction. The empty-history control A1c (HX1017) beat A1 by a wide margin on both tasks.
+| MATH | A1−G7 | +25.16 | 1.27 | [+21.89, +28.43] | −25.75 |
+| Zebra | A1−G7 | +48.63 | 1.79 | [+44.01, +53.24] | −45.51 |
+| G7 | 26.99 | 72.20 | 19.78 | 75.37 |
+| HX1017 (= A1c) | **66.24** | **31.67** | **78.21** | **20.15** |
+Ordering (15 pairs of 6 roles; pair A1/DB7 a structural tie, counted 0.5): MATH error eq8 0.633 (resolved pairs 0.545, n = 11), A.md order 0.300 (0.273), rival/prior-only 0.233 (0.273, 3 prediction ties). Zebra: eq8 0.500 (0.444, n = 9), A.md 0.433 (0.333), rival/prior-only 0.367 (0.333). The ordering gain over Eq. 8 is real in the flags (`ordering_improved_vs_eq8=true`) but matches the rival orders on resolved pairs.
+**Reading (PI, mine to check):** the only large effect is that HX1017, the plan the control selector picked, beats DB7 by +14.1 pp MATH and +9.8 pp Zebra with 15 pp / 10 pp fewer caps. Accuracy among finished items is the same for all non-G7 plans (96.7–97.4 % MATH, 97.5–97.9 % Zebra), so every difference here is cap share, as E-0168 found. The result does not test A1's mechanism, because A1's selection collapsed to DB7. It does say the empty-history selector (HX1017, a plan in the candidate set) is much better than the locked incumbent DB7 on these fresh items. That contradicts "DB7 remains the incumbent". Whether HX1017 meets the E-0168 winner constraints (bytes, throughput) is not checked here; the byte ledger says every candidate is ≤ the cap, per `eq8_candidates169.json`. A confirmation on an unread manifest would be needed before any claim. B1 was dropped by the gate in p1, so no B1 verdict exists.
+bits_DB7.npy
+bits_DPM4.npy
+bits_F3.npy
+bits_G7.npy
+bits_G7M3.npy
+br184q.py
+fixpiv189.py
+mkbits189.py
+mkplan189.py
+mkspecs189.py
+run189.sh
+score189.py
+sjobcmd189.sh
+slurm189cmd.sbatch
+smoke189.sh
+1:set -e; cd /SSD/actquant_rloop/E-0189; python code/mkplan189.py; python code/mkspecs189.py; bash code/run189.sh n-G7_smoke n-G7M3_smoke n-DPM4_smoke n-DB7_smoke n-F3_smoke q-G7M3_smoke
+6:    R=[json.loads(l) for l in open(f'out/{a}_smoke.jsonl')]; i=json.load(open(f'out/{a}_smoke.jsonl.info.json')); g[a]=[r['gen'] for r in R]; print(a,i['plan'],i['graph'],[len(r['gen']) for r in R],round(i['peak_gib'],1),i['steps'])
+7:print('n vs q G7M3 differ', g['n-G7M3']!=g['q-G7M3'], '| n arms all equal', all(g[a]==g['n-G7'] for a in g))
+CHARTER.md
+PROMPT.md
+answer.jsonl
+answer.md
+call.log
+ended
+facts.md
+gap.md
+question.md
+root.txt
+tried.md
+user_words.md
+
+exec
+/bin/bash -lc "cd ../../; cat code/score189.py ideas/i1/decision/facts.md; grep -nE 'F3|G7M3|dp\\(' code/mkbits189.py; grep -nE 'fresh|Zebra' ../E-0187/plan_v2.md | head -4" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v2
+ succeeded in 0ms:
+"""score189.py RESULTS_DIR (cwd E-0189, container, CPU): plan.md scorer, written before any output. Grades out/<ARM>_0?.jsonl with score169; HX (HX1017 + quad) and EE (exact)
+rows are the E-0187 files pu_{HX,EE}_{task}.jsonl copied into RESULTS_DIR. Paired item bootstrap 10,000 (rng 0)."""
+import sys, os, json, glob, subprocess
+import numpy as np
+od = sys.argv[1]; S169 = '/SSD/actquant_rloop/E-0169/p3/score169.py'; CAP = 16384; ARMS = ['n-G7', 'n-G7M3', 'n-DPM4', 'n-DB7', 'n-F3', 'q-G7M3']
+new = [a for a in ARMS if not os.path.exists(f'{od}/pu_{a}_zebra.jsonl')]
+if new:
+    from transformers import AutoTokenizer
+    T = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16')
+for a in new:
+    R = {}
+    for f in sorted(glob.glob(f'out/{a}_0?.jsonl')):
+        info = json.load(open(f + '.info.json')); assert info['plan'].endswith('/' + a[2:] + '.pt'), (f, info['plan'])
+        for r in map(json.loads, open(f)): assert r['group'] not in R and r['meta']['arm'] == a[2:]; R[r['group']] = r
+    assert len(R) == 634, (a, len(R))
+    for task in ('math', 'zebra'):
+        L = [dict(model='hybrid', bench=task, task=task, arm=a, seed=r['seed'], id=k, idx=r['meta']['idx'], gold=r['meta']['gold'], gen_ids=r['gen'], hit_cap=not r['stopped'], prompt_len=len(r['prompt_ids']),
+                  n_tokens=len(r['gen']), n_gen=len(r['gen']), text=T.decode(r['gen'], skip_special_tokens=False)) for k, r in sorted(R.items()) if r['meta']['task'] == task]
+        fn = f'{od}/rows_{a}_{task}.jsonl'; open(fn, 'w').write(''.join(json.dumps(o) + '\n' for o in L)); subprocess.run([sys.executable, S169, fn, '--task', task, '--out', f'{od}/pu_{a}_{task}.jsonl'], check=True)
+ALL = ARMS + ['HX', 'EE']
+sc = {(a, u['id']): (float(u['value']), float(u['hit_cap']), min(u['n_gen'], CAP), task, u['seed']) for a in ALL for task in ('math', 'zebra') for u in map(json.loads, open(f'{od}/pu_{a}_{task}.jsonl'))}
+ids0 = sorted(k for a, k in sc if a == 'EE'); assert len(ids0) == 634 and all(sc[a, k][4] == sc['EE', k][4] for a in ALL for k in ids0)
+def ci(d): b = d[np.random.default_rng(0).integers(0, len(d), (10000, len(d)))].mean(1); return dict(m=round(float(d.mean()), 2), lo=round(float(np.percentile(b, 2.5)), 2), hi=round(float(np.percentile(b, 97.5)), 2))
+CON = dict(DOM=lambda z: z['n-DB7'] - 2 * z['n-G7M3'] + z['n-G7'], width_fixed_pivots=lambda z: z['n-F3'] - z['n-G7'], reselection=lambda z: z['n-G7M3'] - z['n-F3'], MENU=lambda z: z['n-G7M3'] - z['n-G7'], FP16=lambda z: z['n-DB7'] - z['n-G7M3'], ALLOC=lambda z: z['HX'] - z['q-G7M3'], menu_nopivot=lambda z: z['n-DB7'] - z['n-DPM4'],
+           fp16_menu4=lambda z: z['n-DPM4'] - z['n-G7'], interaction=lambda z: z['n-DB7'] - z['n-DPM4'] - z['n-G7M3'] + z['n-G7'], total=lambda z: z['n-DB7'] - z['n-G7'], quad_G7M3=lambda z: z['q-G7M3'] - z['n-G7M3'])
+M = ('acc', 'cap', 'finished_wrong', 'len'); out = {}
+for name in ('pooled', 'math', 'zebra'):
+    ids = [k for k in ids0 if name in ('pooled', sc['EE', k][3])]; z = {}
+    for a in ALL: v = np.array([sc[a, k][:3] for k in ids], float); z[a] = np.stack([v[:, 0] * 100, v[:, 1] * 100, (1 - v[:, 0] - v[:, 1]) * 100, v[:, 2]], 1)
+    out[name] = dict(n=len(ids), arms={a: dict(zip(M, z[a].mean(0).round(2).tolist())) for a in ALL}, contrasts={c: {m: ci(f(z)[:, i]) for i, m in enumerate(M)} for c, f in CON.items()})
+C = {c: out['pooled']['contrasts'][c]['acc'] for c in CON}; pos = lambda c: 'POSITIVE' if c['lo'] > 0 else 'NEGATIVE' if c['hi'] < 0 else 'UNRESOLVED'
+out['verdict'] = dict(MENU='NO_EFFECT' if -3 < C['MENU']['lo'] and C['MENU']['hi'] < 3 else pos(C['MENU']), FP16=pos(C['FP16']), ALLOC=pos(C['ALLOC']), DOM={t: pos(out[t]['contrasts']['DOM']['acc']) for t in ('math', 'zebra')})
+json.dump(out, open(f'{od}/score189.json', 'w'), indent=1); print(json.dumps(out['verdict'])); print(json.dumps(out['pooled'], indent=1))
+# E-0189 facts (2026-12-22)
+- User: "GGAPW mixed precision 방법은 왜 3비트가 없지? 넣고 비교해야 할거 같은데" (why does GGA+PW have no 3-bit; add it and compare).
+- The paper (arXiv 2610.39931) uses widths {2,4,6,8} "following STEPQuant" and keeps 32 heads FP16; no reason or width ablation found in the text we read.
+- All plans at the 7 MB cap (6,998,368 B), costs = the same Eq. 8 table (calib152):
+  | plan | 2 | 3 | 4 | 6 | 8 | 16 | bytes | Eq. 8 sum |
+  | G7 (published rule) | 659 | - | 49 | 28 | 0 | 32 | 6,998,368 | 12.63 |
+  | G7M3 (rule + 3 bit) | 638 | 37 | 32 | 29 | 0 | 32 | 6,996,576 | 11.63 |
+  | DPM4 (no FP16 heads, no 3 bit) | 525 | - | 153 | 73 | 17 | 0 | 6,997,856 | 2.01 |
+  | DB7 (no FP16 heads, 3 bit) | 491 | 69 | 113 | 76 | 19 | 0 | 6,998,368 | 1.87 |
+- Scored before (E-0156, 120 items x 4 seeds, nearest): DPM4 - DB7 = MATH -4.2 [-7.7, -0.4] (simultaneous [-8.4, +0.1]), Zebra -2.5 [-7.5, +2.5].
+- E-0156, larger budgets, GGA+PW - DP: 9.1 MB MATH -1.5 [-5.6, 2.7], Zebra -3.5 [-6.7, -0.6]; 10.1 MB MATH +2.1 [-1.0, 5.0], Zebra +2.9 [0.2, 5.8].
+- E-0177, 7 MB: DB7 - G7 = MATH +22.7 [17.2, 28.1] (nearest), +39.0 with quad on DB7 only. This mixes menu, FP16 heads and (second number) quad.
+10:        j=dp(cm,u,B); risk=cm[np.arange(n),j]; piv=np.argsort(-risk,kind='stable')[:P]; rest=np.setdiff1d(np.arange(n),piv)
+13:        j2=dp(cm[rest],u,R); b=np.zeros(n,int); b[piv]=16; b[rest]=[menu[x] for x in j2]
+24:np.save('experiments/E-0189/code/bits_G7M3.npy',g3)
+28:Stage 2 (free generation vs HX1017+quad, GGA+PW, STEP, PACE on fresh items) only on the coordinator's order.
+
+exec
+/bin/bash -lc 'cat ../../code/fixpiv189.py; grep -nE "HX|quad|G7M3" step.md | head -4' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0189/reviews/v2
+ succeeded in 0ms:
+"""fixpiv189.py: is the FP16 contrast an optimizer artefact? Byte-aware one-stage DP over the other 736 heads with a plan's 32 FP16 heads fixed, menu +3, vs the nominal-bit two-stage plan; and a pivot-free nominal-bit DP."""
+import numpy as np
+src=open('experiments/E-0156/code/mkplans156.py').read(); ns=dict(np=np); exec(src[src.index('D = 128'):src.index('cal, stepf')],ns); dp,by,hb,hist,FIX=[ns[k] for k in ('dp','by','hb','hist','FIX')]
+Z=np.load('experiments/E-0128/results/p52/calib152.npz'); W=[int(x) for x in Z['widths']]; c=Z['cost'].astype(float); col={w:i for i,w in enumerate(W)}; n=768; CAP=6998368
+L=lambda s: np.load(f'experiments/E-0189/code/bits_{s}.npy').astype(int); eq=lambda b: float(sum(c[h,col[int(b[h])]] for h in range(n)))
+def bdp(piv,menu):
+    rest=np.setdiff1d(np.arange(n),piv); u=np.array([hb(w)//128 for w in menu]); B=(CAP-FIX-len(piv)*hb(16))//128; b=np.zeros(n,int); b[piv]=16
+    for dec in range(200):
+        b[rest]=np.array(menu)[dp(c[rest][:,[col[w] for w in menu]],u,B-dec)]
+        if by(b)<=CAP: return b
+g,g3=L('G7'),L('G7M3'); p,p3=np.where(g==16)[0],np.where(g3==16)[0]; print('shared pivots',len(set(p)&set(p3)))
+for nm,ref,piv,menu in (('G7 pivots, menu4',g,p,[2,4,6,8]),('G7 pivots, menu+3',g,p,[2,3,4,6,8]),('G7M3 pivots, menu+3',g3,p3,[2,3,4,6,8])):
+    b=bdp(piv,menu)
+    if nm=='G7 pivots, menu+3': np.save('experiments/E-0189/code/bits_F3.npy',b)
+    print(nm,'byte DP',by(b),hist(b),'eq8',round(eq(b),3),'| plan eq8',round(eq(ref),3),'heads differ',int((b!=ref).sum()))
+best=None
+for B in range(1600,2600):
+    b=np.array([2,3,4,6,8])[dp(c[:,[col[w] for w in (2,3,4,6,8)]],[2,3,4,6,8],B)]
+    if by(b)<=CAP: best=(B,b)
+    else: break
+b=best[1]; print('no pivots, nominal-bit DP',by(b),hist(b),'eq8',round(eq(b),3),'vs DB7 heads differ',int((b!=L('DB7')).sum()))
+7:| 32 FP16 heads (GGA+PW rule) | n-G7 | n-G7M3 |
+9:n = nearest rounding (GGA+PW's own codec). q-G7M3 = the 3-bit GGA+PW plan with our quad dither, against the existing HX1017 + quad rows: same codec,
+12:- MENU = n-G7M3 - n-G7. CI lo > 0: 3 bit helps the published rule. CI inside +-3 pp: no effect worth reporting. Else unresolved.
+13:- FP16 = n-DB7 - n-G7M3 (both have 3 bit). CI lo > 0: the forced FP16 heads cost accuracy at 7 MB even with the full menu.
+
+codex
+Keep the six arms, but add **DB7 − F3 as the primary attribution contrast** before launching. It answers the forced-head question more cleanly using plans already prepared, at zero additional GPU cost.
+
+### Why this matters
+
+The amended plan correctly separates the published rule’s response to adding 3 bits from the effect of changing widths while retaining the original pivots. It now has enough controls to go further.
+
+| Paired contrast | What it measures |
+|---|---|
+| G7M3 − G7 | Adding 3 bits to the published procedure |
+| F3 − G7 | Adding 3 bits with the original pivots fixed |
+| **DB7 − F3** | Removing the original FP16 reservation under the same byte-aware optimizer and expanded menu |
+| G7M3 − F3 | Pivot reselection plus optimizer differences |
+| HX1017q − q-G7M3 | Allocation advantage under matched rounding |
+
+`code/fixpiv189.py` establishes that the byte-aware optimizer reproduces G7 exactly with its original menu and pivots. Consequently, the following decomposition is available directly:
+
+**DB7 − G7 = (F3 − G7) + (DB7 − F3).**
+
+The current `code/score189.py` omits the second contrast. Its existing DOM instead compares the whole published procedure’s menu response with a residual that includes optimizer differences. Keep that as a separate operational question.
+
+### What the evidence supports
+
+The hypothesis that FP16 reservation dominates is plausible. The calibration costs fall from 12.63 to 11.63 when adding 3 bits under the published procedure, versus 1.87 without pivots. But E-0169 measured an Eq. 8 MATH ordering error of 0.633, and HX1017 beat DB7 by 14.1 pp despite the cost ranking (`experiments/E-0169/results/probes/p5.md`). The optimizer’s 0.25 calibration-cost difference therefore cannot bound its accuracy effect.
+
+E-0156 already measured the pivot-free menu benefit at +4.2 pp MATH and +2.5 pp Zebra. It leaves the fixed-pivot effect unknown (`ideas/i1/decision/facts.md`). F3 is worth running precisely because a few strategically promoted heads could reverse the calibration-based forecast.
+
+The fresh panel is a reasonable substitute given the gs15 restriction. Keep the explicit qualification that it cannot retrospectively decompose E-0177’s +22.7 pp. With only 88 MATH items, expect some attribution intervals to remain unresolved. The pooled result cannot settle those MATH questions.
+
+### Decision after measurement
+
+- If DB7 − F3 dominates F3 − G7, attribute the larger share to the original reservation constraint at 7 MB.
+- If F3 − G7 dominates, retire reservation dominance and strengthen the baseline accordingly.
+- If F3 performs well but G7M3 does poorly, investigate pivot reselection and optimizer differences before assigning blame to FP16 reservation generally.
+- If the intervals overlap zero, retain the strengthened baseline and leave attribution unresolved.
+
+The decision to stop at measurement is sound. G-80 and G-107 require a better width cost model. This experiment establishes which baseline that model must beat.
+
+```text
+next: change the step: add paired DB7−F3 and its dominance contrast (DB7−F3)−(F3−G7) per task before launch. Keep the existing six arms and operational DOM.
+why: code/fixpiv189.py reproduces G7 under byte-aware DP and constructs F3 with its original pivots. E-0169/results/probes/p5.md shows why Eq. 8 differences cannot substitute for accuracy attribution.
+test: zero additional GPU-hours beyond the planned ~12 of 16. Bootstrap both contrasts jointly by item. Positive dominance supports reservation dominance, negative supports width dominance, crossing zero leaves attribution unresolved.
+blocker: code/score189.py currently omits the available optimizer-matched reservation contrast. Its existing DOM alone cannot establish reservation dominance independently of optimizer and pivot-selection changes.
+```
+tokens used
+17,209
+Keep the six arms, but add **DB7 − F3 as the primary attribution contrast** before launching. It answers the forced-head question more cleanly using plans already prepared, at zero additional GPU cost.
+
+### Why this matters
+
+The amended plan correctly separates the published rule’s response to adding 3 bits from the effect of changing widths while retaining the original pivots. It now has enough controls to go further.
+
+| Paired contrast | What it measures |
+|---|---|
+| G7M3 − G7 | Adding 3 bits to the published procedure |
+| F3 − G7 | Adding 3 bits with the original pivots fixed |
+| **DB7 − F3** | Removing the original FP16 reservation under the same byte-aware optimizer and expanded menu |
+| G7M3 − F3 | Pivot reselection plus optimizer differences |
+| HX1017q − q-G7M3 | Allocation advantage under matched rounding |
+
+`code/fixpiv189.py` establishes that the byte-aware optimizer reproduces G7 exactly with its original menu and pivots. Consequently, the following decomposition is available directly:
+
+**DB7 − G7 = (F3 − G7) + (DB7 − F3).**
+
+The current `code/score189.py` omits the second contrast. Its existing DOM instead compares the whole published procedure’s menu response with a residual that includes optimizer differences. Keep that as a separate operational question.
+
+### What the evidence supports
+
+The hypothesis that FP16 reservation dominates is plausible. The calibration costs fall from 12.63 to 11.63 when adding 3 bits under the published procedure, versus 1.87 without pivots. But E-0169 measured an Eq. 8 MATH ordering error of 0.633, and HX1017 beat DB7 by 14.1 pp despite the cost ranking (`experiments/E-0169/results/probes/p5.md`). The optimizer’s 0.25 calibration-cost difference therefore cannot bound its accuracy effect.
+
+E-0156 already measured the pivot-free menu benefit at +4.2 pp MATH and +2.5 pp Zebra. It leaves the fixed-pivot effect unknown (`ideas/i1/decision/facts.md`). F3 is worth running precisely because a few strategically promoted heads could reverse the calibration-based forecast.
+
+The fresh panel is a reasonable substitute given the gs15 restriction. Keep the explicit qualification that it cannot retrospectively decompose E-0177’s +22.7 pp. With only 88 MATH items, expect some attribution intervals to remain unresolved. The pooled result cannot settle those MATH questions.
+
+### Decision after measurement
+
+- If DB7 − F3 dominates F3 − G7, attribute the larger share to the original reservation constraint at 7 MB.
+- If F3 − G7 dominates, retire reservation dominance and strengthen the baseline accordingly.
+- If F3 performs well but G7M3 does poorly, investigate pivot reselection and optimizer differences before assigning blame to FP16 reservation generally.
+- If the intervals overlap zero, retain the strengthened baseline and leave attribution unresolved.
+
+The decision to stop at measurement is sound. G-80 and G-107 require a better width cost model. This experiment establishes which baseline that model must beat.
+
+```text
+next: change the step: add paired DB7−F3 and its dominance contrast (DB7−F3)−(F3−G7) per task before launch. Keep the existing six arms and operational DOM.
+why: code/fixpiv189.py reproduces G7 under byte-aware DP and constructs F3 with its original pivots. E-0169/results/probes/p5.md shows why Eq. 8 differences cannot substitute for accuracy attribution.
+test: zero additional GPU-hours beyond the planned ~12 of 16. Bootstrap both contrasts jointly by item. Positive dominance supports reservation dominance, negative supports width dominance, crossing zero leaves attribution unresolved.
+blocker: code/score189.py currently omits the available optimizer-matched reservation contrast. Its existing DOM alone cannot establish reservation dominance independently of optimizer and pivot-selection changes.
+```

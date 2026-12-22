@@ -1,0 +1,1 @@
+bash experiments/E-0189/code/sjobcmd189.sh smoke 'bash code/smoke189.sh'

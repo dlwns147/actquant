@@ -33,3 +33,14 @@ HX rows ran before these arms (same engine and GPU type). n-G7M3 is 1,792 B unde
 4. Not taken now: G7M3 on E-0177's 882 MATH pairs. Items and per-item rows of E-0177 are on gs15, which the user asked us not to use for now. So this run does
    NOT decompose the +22.7 itself; it repeats both endpoints (G7, DB7) on fresh items and decomposes that gap.
 5. HX1017 carries accuracy-informed layer structure: ALLOC is an allocation gap, not evidence for a cost model.
+## Amendments after ideas i1 (Codex, decision angle; before any output)
+6. Taken: sixth arm n-F3 = G7's exact 32 FP16 heads, the other 736 heads re-solved with {2,3,4,6,8} under the byte cap (6,998,112 B, Eq. 8 sum 10.92; 57 heads
+   differ from G7). F3 - G7 = the width effect at fixed FP16 heads; G7M3 - F3 = reselection (plus the nominal-bit solver). F3 is also the lower-cost baseline.
+7. Taken: DOM = RULE GAP - MENU, per task. CI > 0: the forced-head rule is the larger factor; < 0: retired; across 0: attribution unresolved.
+8. Not taken: 120 items x 4 seeds (we use 634 fresh items x 1 seed, which already have exact and HX1017 + quad rows); nearest HX1017 (its quad row is the incumbent).
+9. Codex's stop: this is a stronger baseline and an attribution, not a cost-model result. Agreed.
+Cost now 6 arms, ~12 GPU-h; budget 16.
+## Amendments after review v2 (before any output)
+10. PRIMARY attribution, per task: RESERVE = n-DB7 - n-F3 (G7's FP16 reservation removed, same byte-aware optimizer and menu) and WIDTH = n-F3 - n-G7;
+    they sum to DB7 - G7 exactly. DOMF = RESERVE - WIDTH: CI > 0 reservation dominates, < 0 the width dominates, across 0 unresolved. DOM stays, as the
+    operational question about the published procedure. The Eq. 8 optimizer check (0.25) bounds nothing in accuracy (Eq. 8 misorders MATH pairs, E-0169).

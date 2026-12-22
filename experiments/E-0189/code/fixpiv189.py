@@ -10,7 +10,9 @@ def bdp(piv,menu):
         if by(b)<=CAP: return b
 g,g3=L('G7'),L('G7M3'); p,p3=np.where(g==16)[0],np.where(g3==16)[0]; print('shared pivots',len(set(p)&set(p3)))
 for nm,ref,piv,menu in (('G7 pivots, menu4',g,p,[2,4,6,8]),('G7 pivots, menu+3',g,p,[2,3,4,6,8]),('G7M3 pivots, menu+3',g3,p3,[2,3,4,6,8])):
-    b=bdp(piv,menu); print(nm,'byte DP',by(b),hist(b),'eq8',round(eq(b),3),'| plan eq8',round(eq(ref),3),'heads differ',int((b!=ref).sum()))
+    b=bdp(piv,menu)
+    if nm=='G7 pivots, menu+3': np.save('experiments/E-0189/code/bits_F3.npy',b)
+    print(nm,'byte DP',by(b),hist(b),'eq8',round(eq(b),3),'| plan eq8',round(eq(ref),3),'heads differ',int((b!=ref).sum()))
 best=None
 for B in range(1600,2600):
     b=np.array([2,3,4,6,8])[dp(c[:,[col[w] for w in (2,3,4,6,8)]],[2,3,4,6,8],B)]

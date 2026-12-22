@@ -274,3 +274,6 @@
 {"run_id": "E-0187-slurm-s5_A8_2", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-22T20:26:23+09:00"}
 {"run_id": "E-0187-slurm-s5_A8_1", "event": "started", "where": "slurm n93", "gpu": "NVIDIA L40S", "at": "2026-12-22T20:26:25+09:00"}
 {"run_id": "E-0187-slurm-s5_A8_3", "event": "started", "where": "slurm n97", "gpu": "NVIDIA L40S", "at": "2026-12-22T20:26:25+09:00"}
+{"run_id": "E-0187-slurm-s5_A8_3", "event": "done", "where": "slurm n97", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1567, "at": "2026-12-22T20:52:32+09:00"}
+{"run_id": "E-0187-r48", "event": "where", "where": "local"}
+{"run_id": "E-0187-r48", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797940352, "from": "log", "start": 1797938774, "gpu_h": 0.4383}

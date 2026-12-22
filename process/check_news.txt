@@ -1,4 +1,7 @@
 2026-12-22 20:45 hourly check
+ENDED 12-22 20:52 E-0187-r48 done rc=0: read its result and take the next step
+ENDED 12-22 20:52 review E-0189 v2: read reviews/v2/review.md whole, then `lab.py answer E-0189 v2 "..."`
+ENDED 12-22 20:50 ideas E-0189 i1 (1 answers): read ideas/i1/*/answer.md, then write the plan
 ENDED 12-22 20:47 review E-0189 v1: read reviews/v1/review.md whole, then `lab.py answer E-0189 v1 "..."`
 KIT RULES: the kit changed 5 line(s) of CLAUDE.md; they hold from now on: read process/kit_rules.told.md
 ENDED 12-22 17:59 E-0187-r37 done rc=0: read its result and take the next step
