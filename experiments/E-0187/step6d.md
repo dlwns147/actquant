@@ -39,3 +39,12 @@ HXs (hook, nothing removed: parity, HXs - HX inside +-470), -C, -I, -(C+I) (queu
 - CHURN: -C shortens by >= D/2 (CI lo > 0) and more than -I by CI. INCREMENT: the reverse. JOINT: neither alone reaches D/3, both together do. Else UNRESOLVED.
 CHURN -> LAZY to the engine at equal bytes. INCREMENT -> how the write is kept. JOINT -> the grid refit.
 6c result used here: stopping the later writes still helps 4,096 tokens on (+630 [458, 798]), so the boundary start of 6b is kept.
+## Added 2026-12-22 22:5x, before the full M0 run, AFTER seeing one CPU smoke (history c000T, 40 heads not in plan proportions)
+Seen there: on grid (b) the old content of 8-bit heads falls outside the full write's grid and is clamped (C and I 237 x the read error), which alone would make the total NOT_USABLE; C larger at 2 bit, I larger
+at 3+ bit; LAZY 11.4 x HX read error, LAZYN 1.4 (0.51 at 2 bit), HOLDQ 4.4; blocks saturate in 99.8 % of LAZY writes and their spacing only grows.
+- The total rule stays as frozen and its verdict is reported first. Cancellation < 0.5 is required on both grids (stricter reading).
+- Added: the same USABLE rule per width class. The churn hypothesis is about the 2-bit heads (fresh phase at each write); if the 2-bit class is USABLE while the total is not, stage G removes the parts in the
+  2-bit heads only, and any claim is about those heads. This choice was made after the smoke, so it is reported with c000T left out as well.
+- LAZY as built is a candidate only if its full-data read error is not worse than HX's by CI, or a variant with stated extra bytes / range removes the saturation; else it is dropped as a construction. Q9's
+  lesson (lower read error did not help) does not make a many-fold HIGHER read error acceptable. LAZYN at 2 bit is biased (loses small increments): report, do not promote on read error alone.
+Hardware: RTXPro6000 (offline replay on recorded inputs; HX parity against replay187 is tested on the same GPU).

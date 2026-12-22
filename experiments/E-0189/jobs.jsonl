@@ -36,3 +36,4 @@
 {"run_id": "E-0189-r5", "exp": "E-0189", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797946304, "from": "log", "start": 1797941558, "gpu_h": 1.3183}
 {"run_id": "E-0189-r9", "exp": "E-0189", "event": "launch", "launched": "2026-12-22T22:32:01", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0189/runs/r9/log.txt", "cmd": "bash experiments/E-0189/code/sjobcmd189.sh main_06 'bash code/run189.sh n-G7_06 n-G7M3_06 n-F3_06 n-DPM4_06 n-DB7_06 q-G7M3_06'", "code_rev": "66b73d201d14af60", "git": "6a7388920", "status": "running", "note": "main: item chunk 06, six arms (3-bit menu x forced FP16 heads, F3, quad G7M3)", "eta": "2026-12-23T00:08"}
 {"run_id": "E-0189-r9", "event": "started", "pid": 1392069}
+{"run_id": "E-0189-slurm-main_03", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-22T23:16:44+09:00"}

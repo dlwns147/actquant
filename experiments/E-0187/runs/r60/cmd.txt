@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0187/code/sjobcmd187.sh m0_0 'C=/SSD/actquant_rloop/work/rloop/experiments/E-0187/code; python -u $C/replay187d.py --jobs specs/replay_m0_0.txt --only rec_cal_ --outdir out/replay_m0 > logs/m0_cal_0.log 2>&1'
