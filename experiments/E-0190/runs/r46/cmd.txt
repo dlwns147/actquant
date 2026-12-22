@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0190/code/sjobcmd190x.sh w_long1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/run190w.sh long 1/2'

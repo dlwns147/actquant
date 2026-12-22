@@ -1,0 +1,18 @@
+START 1797967568 n92
+[brj190] KV U2 (was U3) arm rsr
+[br185] rows 88 MF 88 Tmax 17408 per_row 139 MiB free 34.3 GiB need 12.0 GiB hook False
+[br185] done {"wall": 1034.162457704544, "steps": 16383, "rows": 88, "MF": 88, "Tmax": 17408, "gpu": "NVIDIA L40S", "peak_gib": 22.704776287078857, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}
+RH2 07 ok
+[brj190] KV U2 (was U3) arm rsr
+[br185] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB hook False
+[br185] done {"wall": 876.3153665065765, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.598653316497803, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}
+RH2 00 ok
+[brj190] KV U2 (was U3) arm rsr
+[br185] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB hook False
+[br185] done {"wall": 882.31787109375, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.598653316497803, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}
+RH2 01 ok
+[brj190] KV U2 (was U3) arm rsr
+[br185] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB hook False
+[br185] done {"wall": 881.0865275859833, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.598653316497803, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}
+RH2 02 ok
+EXIT 0 1797971373

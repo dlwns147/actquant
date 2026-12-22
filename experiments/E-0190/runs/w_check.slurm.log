@@ -1,0 +1,23 @@
+START 1797969153 n98
+ok   W5 predicted and measured change == brute force: 1.1e-13
+ok   W5 planted O: choice O (O better on the disagreeing exchanges); disagree 0.515, O right 0.740 CI [0.736, 0.744]
+ok   W5 planted R: choice R (R better on the disagreeing exchanges); disagree 0.515, O right 0.260 CI [0.256, 0.264]
+ok   W5 planted same: choice R (R and O give the same plan: R kept); disagree 0.000
+ok   W5 768-head plan within 6,997,856 B
+ok   W5 ledger units (256 B) by width [21, 26, 34, 50, 66]
+ok   W5 long spec: ['h1_R0', 'h2_R0', 'h4_R0', 'h7_R0', 'h10_R0', 'h11_R0']
+ALL PASS
+w_test_gpu rc 0
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[replay190w] c000T_R0 (fold B) -> out/w_check/c000T.npz 22s, peak 2.22 GiB
+[replay190w] c012T_R0 (fold B) -> out/w_check/c012T.npz 19s, peak 2.22 GiB
+[replay190w] c016T_R0 (fold A) -> out/w_check/c016T.npz 19s, peak 2.22 GiB
+[replay190w] c029T_R0 (fold A) -> out/w_check/c029T.npz 20s, peak 2.22 GiB
+w_check_run rc 0
+c000T.npz: heads 768, largest relative difference 0.00e+00
+c012T.npz: heads 768, largest relative difference 0.00e+00
+c016T.npz: heads 768, largest relative difference 0.00e+00
+c029T.npz: heads 768, largest relative difference 0.00e+00
+{"files": 4, "head_histories": 3072, "max_rel": 0.0, "max_rel_by_hx_width": {"2": 0.0, "3": 0.0, "4": 0.0, "6": 0.0, "8": 0.0}, "width2_head_histories": 1684, "tol": 1e-05, "verdict": "PASS"}
+w_check rc 0
+EXIT 0 1797969246

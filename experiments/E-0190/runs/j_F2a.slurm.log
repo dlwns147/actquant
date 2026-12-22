@@ -1,0 +1,40 @@
+START 1797964527 n94
+[brj190] KV U2 (was U3) arm fp16
+[br184] rows 88 MF 88 Tmax 17408 per_row 139 MiB free 34.3 GiB need 12.0 GiB
+[brj190] step 0: |S| max 7.7, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 256: |S| max 8.9, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 4096: |S| max 13.3, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 8192: |S| max 14.5, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 12288: |S| max 15.5, share changed by FP16 1.000, state 25165824 B per request
+[br184] done {"wall": 1343.9783985614777, "steps": 16383, "rows": 88, "MF": 88, "Tmax": 17408, "gpu": "NVIDIA L40S", "peak_gib": 23.097504138946533, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}}
+F2 07 ok
+[brj190] KV U2 (was U3) arm fp16
+[br184] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB
+[brj190] step 0: |S| max 7.9, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 256: |S| max 8.7, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 4096: |S| max 13.0, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 8192: |S| max 13.7, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 12288: |S| max 14.9, share changed by FP16 1.000, state 25165824 B per request
+[br184] done {"wall": 1164.3256981372833, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.9459810256958, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}}
+F2 00 ok
+[brj190] KV U2 (was U3) arm fp16
+[br184] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB
+[brj190] step 0: |S| max 8.1, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 256: |S| max 8.8, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 4096: |S| max 13.1, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 8192: |S| max 13.5, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 12288: |S| max 13.8, share changed by FP16 1.000, state 25165824 B per request
+[br184] done {"wall": 1159.8857893943787, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.9459810256958, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}}
+F2 01 ok
+[brj190] KV U2 (was U3) arm fp16
+[br184] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB
+[brj190] step 0: |S| max 8.1, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 256: |S| max 8.7, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 4096: |S| max 13.4, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 8192: |S| max 14.0, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 12288: |S| max 15.2, share changed by FP16 1.000, state 25165824 B per request
+[br184] done {"wall": 1166.4614770412445, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.9459810256958, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}}
+F2 02 ok
+/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/runj.sh: line 8: syntax error near unexpected token `done'
+/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/runj.sh: line 8: `${T}_$c.log 2>&1 || { tail -15 logs/j_${T}_$c.log; exit 1; }; grep -a "^\[brj190\]\|need\|peak" logs/j_${T}_$c.log; echo "$T $c ok"; done'
+EXIT 2 1797969503

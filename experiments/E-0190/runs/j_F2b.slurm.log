@@ -1,0 +1,38 @@
+START 1797965754 n93
+[brj190] KV U2 (was U3) arm fp16
+[br184] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB
+[brj190] step 0: |S| max 8.2, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 256: |S| max 8.6, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 4096: |S| max 12.3, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 8192: |S| max 13.7, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 12288: |S| max 15.4, share changed by FP16 1.000, state 25165824 B per request
+[br184] done {"wall": 1222.4945776462555, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.9459810256958, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}}
+F2 03 ok
+[brj190] KV U2 (was U3) arm fp16
+[br184] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB
+[brj190] step 0: |S| max 8.2, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 256: |S| max 8.6, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 4096: |S| max 12.4, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 8192: |S| max 13.6, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 12288: |S| max 14.6, share changed by FP16 1.000, state 25165824 B per request
+[br184] done {"wall": 1163.1500022411346, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.9459810256958, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}}
+F2 04 ok
+[brj190] KV U2 (was U3) arm fp16
+[br184] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB
+[brj190] step 0: |S| max 8.0, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 256: |S| max 8.8, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 4096: |S| max 12.9, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 8192: |S| max 13.8, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 12288: |S| max 15.2, share changed by FP16 1.000, state 25165824 B per request
+[br184] done {"wall": 1161.333642244339, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.9459810256958, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}}
+F2 05 ok
+[brj190] KV U2 (was U3) arm fp16
+[br184] rows 78 MF 78 Tmax 18432 per_row 144 MiB free 34.3 GiB need 10.9 GiB
+[brj190] step 0: |S| max 8.3, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 256: |S| max 8.7, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 4096: |S| max 12.7, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 8192: |S| max 13.2, share changed by FP16 1.000, state 25165824 B per request
+[brj190] step 12288: |S| max 14.0, share changed by FP16 1.000, state 25165824 B per request
+[br184] done {"wall": 1166.28555226326, "steps": 16383, "rows": 78, "MF": 78, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 21.9459810256958, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}}
+F2 06 ok
+EXIT 0 1797970616

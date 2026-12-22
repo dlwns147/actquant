@@ -1,0 +1,28 @@
+START 1797971148 n99
+[rec190n] 8 rows, 257 steps, residual check 2.14e-03 over 480 calls; mean |h|^2 by layer [0.6, 5.5, 7.9, 15.4, 19.8, 26.5, 39.0, 39.5, 43.5, 58.4, 58.3, 65.2, 95.2, 106.3, 121.8, 254.0, 316.9, 388.8, 631.9, 717.8, 808.9, 1258.2, 1698.1, 2108.9]
+[rec187] wrote /SSD/actquant_rloop/E-0190/out/rec190n/rec_cal_00.jsonl.rec_c056T_R0.pt
+[rec187] wrote /SSD/actquant_rloop/E-0190/out/rec190n/rec_cal_00.jsonl.rec_c058T_R0.pt
+[rec187] wrote /SSD/actquant_rloop/E-0190/out/rec190n/rec_cal_00.jsonl.rec_c060T_R0.pt
+[rec187] wrote /SSD/actquant_rloop/E-0190/out/rec190n/rec_cal_00.jsonl.rec_c062T_R0.pt
+[rec187] wrote /SSD/actquant_rloop/E-0190/out/rec190n/rec_cal_00.jsonl.rec_c064T_R0.pt
+[rec187] wrote /SSD/actquant_rloop/E-0190/out/rec190n/rec_cal_00.jsonl.rec_c066T_R0.pt
+[rec187] wrote /SSD/actquant_rloop/E-0190/out/rec190n/rec_cal_00.jsonl.rec_c068T_R0.pt
+[rec187] wrote /SSD/actquant_rloop/E-0190/out/rec190n/rec_cal_00.jsonl.rec_c070T_R0.pt
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/rec190n.py", line 38, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/rec190n.py", line 33, in main
+    W.on_norm, W.register = on_norm, register; W.main()
+                                               ^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/rec190w.py", line 66, in main
+    torch.save(STORE, a.out + '.gdnw.pt'); print(f'[rec190w] wrote {a.out}.gdnw.pt', flush=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 1003, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 835, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: basic_ios::clear: iostream error
+[d170] DM 1 joins {"rows": 32, "layers_checked": 768} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+EXIT 1 1797972245

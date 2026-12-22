@@ -1,0 +1,10 @@
+START 1797969927 n98
+[replay190w] c000T_R0 (fold B) -> out/w/c000T.npz 21s, peak 3.43 GiB
+[replay190w] c016T_R0 (fold A) -> out/w/c016T.npz 20s, peak 3.43 GiB
+[replay190w] c033T_R0 (fold A) -> out/w/c033T.npz 20s, peak 3.43 GiB
+[replay190w] c052T_R0 (fold A) -> out/w/c052T.npz 20s, peak 3.43 GiB
+[replay190w] c056T_R0 (fold A) -> out/w/c056T.npz 20s, peak 3.43 GiB
+[replay190w] c060T_R0 (fold A) -> out/w/c060T.npz 21s, peak 3.43 GiB
+[replay190w] c064T_R0 (fold B) -> out/w/c064T.npz 21s, peak 3.43 GiB
+[replay190w] c068T_R0 (fold B) -> out/w/c068T.npz 21s, peak 3.43 GiB
+EXIT 0 1797970093

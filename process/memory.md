@@ -93,3 +93,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - Briefs that need text name its path: WikiText-2 and PG19 are in /SSD/huggingface/datasets (hub copy of wikitext in /SSD/huggingface/hub); an executor without it stops (E-0152 p1, 2026-12-18).
 - (12-18 20:4x) lesson: a published cost was called 'not shown to predict' from a proxy target (JSD on two-head swaps) before the stored accuracy records (110 plans) were scored; score the records against the acceptance metric first. Also: the slot gate reads load average, which stood at 70+ with the CPU 99% idle and kept a call waiting 11 min; RLOOP_MAX_LOAD=3 for that start.
 - 12-20 06:3x: user "한글로 답변해라" after short wake replies in English: every reply, even a one-line wake note, in Korean.
+- Never edit a script a queued or running job reads (bash reads it by offset; r30 of E-0190 died after its last chunk): new copy per change.

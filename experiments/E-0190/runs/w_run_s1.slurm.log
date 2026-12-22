@@ -1,0 +1,10 @@
+START 1797969885 n98
+[replay190w] d2001S_R0 (fold B) -> out/w/d2001S.npz 22s, peak 3.43 GiB
+[replay190w] d2003S_R0 (fold B) -> out/w/d2003S.npz 20s, peak 3.43 GiB
+[replay190w] d2006S_R0 (fold A) -> out/w/d2006S.npz 20s, peak 3.43 GiB
+[replay190w] d2009S_R0 (fold B) -> out/w/d2009S.npz 20s, peak 3.43 GiB
+[replay190w] d2011S_R0 (fold A) -> out/w/d2011S.npz 26s, peak 3.43 GiB
+[replay190w] d2016S_R0 (fold A) -> out/w/d2016S.npz 23s, peak 3.43 GiB
+[replay190w] d2020S_R0 (fold A) -> out/w/d2020S.npz 22s, peak 3.43 GiB
+[replay190w] d2022S_R0 (fold A) -> out/w/d2022S.npz 22s, peak 3.43 GiB
+EXIT 0 1797970062

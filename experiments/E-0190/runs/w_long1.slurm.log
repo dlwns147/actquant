@@ -1,0 +1,8 @@
+START 1797971148 n99
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[replay190w] c012T_R0 (fold B) -> out/wl/c012T.npz 117s, peak 2.92 GiB
+[replay190w] c029T_R0 (fold A) -> out/wl/c029T.npz 115s, peak 2.92 GiB
+[replay190w] c052T_R0 (fold A) -> out/wl/c052T.npz 118s, peak 2.92 GiB
+[replay190w] c058T_R0 (fold B) -> out/wl/c058T.npz 119s, peak 2.92 GiB
+w_long_1 rc 0
+EXIT 0 1797971620

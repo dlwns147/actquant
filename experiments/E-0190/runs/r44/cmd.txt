@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0190/code/sjobcmd190x.sh w_recn 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/run190n.sh rec_cal_01 rec_cal_00'
