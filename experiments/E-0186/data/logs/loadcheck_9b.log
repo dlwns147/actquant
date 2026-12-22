@@ -1,0 +1,4 @@
+qwen9 Qwen3_5ForConditionalGeneration arch gdn n_rec_layers 24 H 32 Kr 128 Vd 128 G 1 Hk 16 r 8 params_B 9.41 weights_GB 18.82 cfg qwen3_5
+qwen9 parity bitwise True calls 72 text 'Thinking' eos [248044, 248046] state dtype torch.float32 (1, 32, 128, 128)
+nemotron9 NemotronHForCausalLM arch mamba n_rec_layers 27 H 128 Kr 128 Vd 80 G 8 Hk 128 r 8 params_B 8.888 weights_GB 17.78 cfg nemotron_h
+nemotron9 parity bitwise True calls 81 text 'Okay' eos [2, 11, 12] state dtype torch.float32 (1, 128, 80, 128)

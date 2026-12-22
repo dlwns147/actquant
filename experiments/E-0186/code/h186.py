@@ -152,6 +152,7 @@ class Hook:
         s.mode = 'off'; s.cur = None; s.n = 0; s.rec_on = False; s.rec = {}; s.orig = None
         s.rows = None; s.n0 = None; s.W = None; s.D = {}; s.B = None; s.stats = {}; s.expA = None; s.expA_every = 4; s.seed = 0
         s.calls = 0; s.capture = False; s.last_o = {}; s.probe = False; s._write = None; s._la = None
+        s.codec = 'rtn'; s.hx = None; s._hxQ = None        # addendum B: codec 'hx' = E-0185 deployed codec (codec186.HX), GDN only
 
     # ----- bookkeeping
     def set_mode(s, mode, rows=None):
@@ -223,7 +224,11 @@ class Hook:
         returns (S_eff for the read, stored codec state)"""
         mode = s.mode
         if mode in ('off',): return Sp, Sp
-        if mode in ('prefix', 'record'): return Sp, rtn(Sp, s.bits)
+        if mode in ('prefix', 'record'):
+            if s.codec == 'hx':
+                if mode == 'prefix': assert not s.bits, 'codec hx needs an exact pre-window history (--prefix_bits 0)'; return Sp, Sp
+                return Sp, s._hxQ
+            return Sp, rtn(Sp, s.bits)
         # arms
         b = Sp.shape[0]; rows = s.rows; win = s.in_window()
         D = s.D.get(j)
@@ -232,9 +237,10 @@ class Hook:
         else:
             AD = None; Seff = Sp
         quant = [not (k == 'EX' and s.n >= s.n0) for k in rows]
-        Q = rtn(Sp, s.bits)
+        Q = s._hxQ if s.codec == 'hx' else rtn(Sp, s.bits)
         if not all(quant):
             qm = torch.tensor(quant, device=Sp.device)[:, None, None, None]; Q = torch.where(qm, Q, Sp)
+            if s.codec == 'hx': s.hx.set_exact(j, ~qm[:, 0, 0, 0], Sp)
         if not win: return Seff, Q
         E = Q - Sp
         if s.probe:     # swamping / stagnation probe (R0 row only; frozen definitions in log.md)
@@ -332,6 +338,9 @@ class Hook:
         la_t, be_t = decay[:, :, 0], beta[:, :, 0]
         s._record(j, q=q_t, k=k_t, la=la_t, b=be_t)
         s._write = k_t.unsqueeze(-1) * delta.unsqueeze(-2); s._la = la_t
+        if s.codec == 'hx' and s.mode in ('record', 'arms'):          # deployed write from the hook-held O + PW queue (codec186.HX)
+            if j not in s.hx.st: s.hx.init(j, initial_state.to(torch.float32))
+            s._hxQ = s.hx.write(j, k_t, v_t, la_t.exp(), be_t, s.n + 1)
         Seff, St = s._store(j, S, lambda D: gdn_apply_A(D, k_t, la_t, be_t), q_t)
         out = (Seff * q_t.unsqueeze(-1)).sum(dim=-2)
         if s.capture: s.last_o[j] = out.detach().clone()
@@ -340,6 +349,7 @@ class Hook:
 
     def mamba_step(s, state, hidden_states, dt, A, B, C, D=None, dt_bias=None, dt_softplus=False, z=None, **kw):
         if s.mode == 'native': return s.orig(state, hidden_states, dt, A, B, C, D, dt_bias=dt_bias, dt_softplus=dt_softplus, z=z, **kw)
+        assert s.codec == 'rtn', 'codec hx is GDN-only (Mamba-2 layout: see prereg addendum B design note)'
         s.calls += 1
         import torch.nn.functional as F
         j = s.j_of[s.cur]

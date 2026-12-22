@@ -1,0 +1,6 @@
+PASS B1 fit_codes == E-0067 statecodecs.fit_codes (bitwise, 4 trials x 10 heads)
+PASS B2 HX write == replay187 HX layout (bitwise decoded O' at 12 writes x widths 2/3/4/6/8, dither on width 2)  max abs diff 0.0
+PASS B3 tiny qwen hx 4 bit: parity, F == EX, R0 > 0, X/R/Xw removed/target within 5 % (ana186 ENERGY)  (4.008932436110324e-08, 4.3018852242586903e-16, {'X': 0.9993459582328796, 'R': 0.9998936057090759, 'Xw': 0.9999188184738159}, 'r0 batch vs record (not a gate; real RTN runs 6-16)', 4.217028617858887e-06)
+PASS B3 tiny qwen hx 3 bit: parity, F == EX, R0 > 0, X/R/Xw removed/target within 5 % (ana186 ENERGY)  (1.0925923055219399e-07, 4.986809984887211e-16, {'X': 0.999652624130249, 'R': 1.0001908540725708, 'Xw': 0.9999741911888123}, 'r0 batch vs record (not a gate; real RTN runs 6-16)', 2.086162567138672e-07)
+PASS B3 tiny qwen hx 2 bit: parity, F == EX, R0 > 0, X/R/Xw removed/target within 5 % (ana186 ENERGY)  (4.542925546804737e-07, 5.116234368779414e-16, {'X': 0.9994388818740845, 'R': 1.0002950429916382, 'Xw': 1.0013099908828735}, 'r0 batch vs record (not a gate; real RTN runs 6-16)', 1.4901161193847656e-07)
+ALL PASS 5 / 5

@@ -22,6 +22,7 @@ CPUS=$(grep Cpus_allowed_list /proc/self/status | awk '{print $2}')
 docker run --rm --name $NAME "${GPUFLAG[@]}" --cpuset-cpus $CPUS --ipc=host --user $(id -u):$(id -g) -e HOME=/tmp -e USER=leesangjun -e PYTHONDONTWRITEBYTECODE=1 \
   -e HF_HUB_OFFLINE=1 -e USE_HUB_KERNELS=NO -e E186_MODELS=/models -v $A:/work -v $HF/Qwen/Qwen3.5-4B:/models/Qwen3.5-4B:ro \
   -v $HF/ibm-granite/granite-4.0-h-1b-base:/models/granite-4.0-h-1b-base:ro -v $HF/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16:/models/NVIDIA-Nemotron-3-Nano-4B-BF16:ro \
+  -v $HF/Qwen/Qwen3.5-9B:/models/Qwen3.5-9B:ro -v $HF/nvidia/NVIDIA-Nemotron-Nano-9B-v2:/models/NVIDIA-Nemotron-Nano-9B-v2:ro \
   --entrypoint bash $IMAGE -c "mkdir -p /work/logs /work/out && cd /work/code && python -u run186.py $ARGS > /work/logs/$TAG.log 2>&1" &
 wait $!; rc=$?; e=$(date +%s); echo "EXIT $rc $e"
 echo "{\"run_id\": \"$RID\", \"event\": \"done\", \"where\": \"slurm $(hostname -s)\", \"gpu\": \"$GPU\", \"rc\": $rc, \"wall_s\": $((e-s)), \"at\": \"$(date -Iseconds)\"}" >> $J

@@ -16,7 +16,8 @@ def say(*a):
     if PROG: print('[prog]', time.strftime('%H:%M:%S'), *a, flush=True)
 
 ROOT = os.environ.get('E186_MODELS', '/models')
-MODELS = dict(qwen='Qwen3.5-4B', granite='granite-4.0-h-1b-base', nemotron='NVIDIA-Nemotron-3-Nano-4B-BF16')
+MODELS = dict(qwen='Qwen3.5-4B', granite='granite-4.0-h-1b-base', nemotron='NVIDIA-Nemotron-3-Nano-4B-BF16',
+              qwen9='Qwen3.5-9B', nemotron9='NVIDIA-Nemotron-Nano-9B-v2')     # 9B addendum (user 12-22): GDN / Mamba-2 hybrids
 ROWS = ['R0', 'EX', 'F', 'X', 'R', 'Xw', 'V', 'Xa']
 N0, W = 1024, 256
 TEMP, TOPP = 0.6, 0.95
@@ -27,7 +28,7 @@ def load(key, dev='cuda', dtype=torch.bfloat16):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     path = os.path.join(ROOT, MODELS[key])
     tok = AutoTokenizer.from_pretrained(path)
-    if key == 'qwen':
+    if key.startswith('qwen'):
         from transformers import AutoModelForImageTextToText
         model = AutoModelForImageTextToText.from_pretrained(path, dtype=dtype, device_map=dev, use_kernels=False)
     else:
@@ -80,7 +81,8 @@ def turn_insert(tok, user, eos_tok):
                                  add_generation_prompt=True, tokenize=False)
     suf = P2[P2.index('BXB') + 3:].replace('CXC', user)
     e = tok.decode([eos_tok]) if eos_tok is not None else ''
-    if e and suf.startswith(e): suf = suf[len(e):]
+    j = len(suf) - len(suf.lstrip())       # nemotron9's template closes a turn with '\n<SPECIAL_12>\n' (qwen / nemotron 4B: j = 0, unchanged)
+    if e and suf[j:].startswith(e): suf = suf[j + len(e):]
     return tok(suf, add_special_tokens=False)['input_ids']
 
 
@@ -166,6 +168,7 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
         del c
     # record pass (R0, batch 1): reads of steps n0 .. n0+Wn+HOR-1
     c = copy.deepcopy(snap); hk.mode = 'record'; hk.rec_on = True; L0 = []
+    if hk.hx is not None: hk.hx.st = {}
     for i in range(n0, n0 + Wn + HK.HOR):
         hk.n = i; lg, _ = fwd(model, g[i], c)
         if i <= n0 + Wn: L0.append(lg)
@@ -173,6 +176,7 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
     T['record'] = time.time() - t0; t0 = time.time(); say('record done', T)
     # arms pass
     B = len(rows); c = snap; c.reorder_cache(torch.zeros(B, dtype=torch.long, device=DEV))
+    if hk.hx is not None: hk.hx.st = {}
     hk.set_mode('arms', list(rows)); hk.n0 = n0; hk.W = Wn; iex = rows.index('EX'); KL = []; flips = []; LR0 = []
     for i in range(n0, n0 + Wn + 1):
         ta = time.time(); hk.n = i; hk.begin_step(); tb = time.time(); lg, _ = fwd(model, g[i], c, B)
@@ -197,6 +201,8 @@ def run_history(model, hk, h, bits, n0=N0, Wn=W, parity=False, seed=0, rows=ROWS
 def arms(a):
     model, tok = load(a.model)
     hk = HK.install(model, 'cuda', a.bits); hk.probe = os.environ.get('E186_PROBE', '0') == '1'
+    if a.codec == 'hx':      # addendum B: E-0185 deployed codec, uniform width a.bits, w = 1 (codec186)
+        import codec186; assert hk.arch == 'gdn' and a.prefix_bits == 0 and not a.sweep; hk.codec = 'hx'; hk.hx = codec186.HX(hk.H, hk.Kr, hk.Vd, a.bits, 'cuda')
     H = [json.loads(l) for l in open(a.hist)]; H = [h for h in H if h['usable']]
     if a.idx: H = [H[int(i)] for i in a.idx.split(',')]
     done = set()
@@ -207,19 +213,20 @@ def arms(a):
         for bits in [int(x) for x in a.sweep.split(',')] if a.sweep else [a.bits]:
           for pbits in ([bits] if a.prefix_bits < 0 else [a.prefix_bits]):
             res = run_history(model, hk, h, bits, n0=h.get('t_b') or N0, Wn=a.W, parity=a.parity or k == 0, seed=h['idx'], rows=a.rows.split(','), prefix_bits=pbits)
-            res['model'] = a.model; res['wall'] = 0.0
+            res['model'] = a.model; res['wall'] = 0.0; res['codec'] = a.codec
             if a.sweep: open(a.out, 'a').write(json.dumps(res) + '\n'); print(f"[sweep] {a.model} b{bits} prefix{pbits} kl {res['kl_mean']} rel_e2 {sum(x[0] for x in res.get('ser', [[0, 1]])) / max(sum(x[1] for x in res.get('ser', [[0, 1]])), 1e-30):.3e}", flush=True)
         if a.sweep: continue
         if 'asst_mask' in h: res['asst_frac_window'] = sum(h['asst_mask'][res['n0']:res['n0'] + W]) / W; res['t_b_moved'] = h.get('t_b_moved')
-        res['model'] = a.model; res['wall'] = time.time() - t0
+        res['model'] = a.model; res['wall'] = time.time() - t0; res['codec'] = a.codec
+        if DEV == 'cuda': res['peak_mem_gb'] = torch.cuda.max_memory_allocated() / 1e9
         open(a.out, 'a').write(json.dumps(res) + '\n')
-        print(f"[arms] {a.model} b{a.bits} {h['iid']} {res['wall']:.0f}s {res['time']} kl {dict((k_, round(v, 5)) for k_, v in res['kl_mean'].items())} parity {res.get('parity')}", flush=True)
+        print(f"[arms] {a.model} b{a.bits} {h['iid']} {res['wall']:.0f}s {res['time']} kl {dict((k_, round(v, 5)) for k_, v in res['kl_mean'].items())} parity {res.get('parity')} peak_mem_gb {res.get('peak_mem_gb')}", flush=True)
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--model', required=True); p.add_argument('--prompts'); p.add_argument('--hist')
     p.add_argument('--out', required=True); p.add_argument('--n', type=int, default=64); p.add_argument('--bs', type=int, default=8)
-    p.add_argument('--bits', type=int, default=4); p.add_argument('--idx', default=''); p.add_argument('--parity', action='store_true'); p.add_argument('--rows', default=','.join(ROWS)); p.add_argument('--W', type=int, default=W); p.add_argument('--sweep', default=''); p.add_argument('--prefix_bits', type=int, default=-1)
+    p.add_argument('--bits', type=int, default=4); p.add_argument('--idx', default=''); p.add_argument('--parity', action='store_true'); p.add_argument('--rows', default=','.join(ROWS)); p.add_argument('--W', type=int, default=W); p.add_argument('--sweep', default=''); p.add_argument('--prefix_bits', type=int, default=-1); p.add_argument('--codec', default='rtn', choices=['rtn', 'hx'])
     a = p.parse_args()
     if a.mode == 'gen':
         open(a.out, 'a').close(); gen(a)

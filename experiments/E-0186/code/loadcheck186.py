@@ -7,7 +7,8 @@ RU.DEV = 'cpu'
 for key in sys.argv[1:]:
     m, tok = RU.load(key, dev='cpu')
     hk = HK.install(m, 'cpu', 4)
-    print(key, type(m).__name__, 'arch', hk.arch, 'n_rec_layers', hk.NL, 'H', hk.H, 'Kr', hk.Kr, 'Vd', hk.Vd, 'G', hk.G, 'Hk', hk.Hk, 'r', hk.r, flush=True)
+    print(key, type(m).__name__, 'arch', hk.arch, 'n_rec_layers', hk.NL, 'H', hk.H, 'Kr', hk.Kr, 'Vd', hk.Vd, 'G', hk.G, 'Hk', hk.Hk, 'r', hk.r, 'params_B', round(sum(p.numel() for p in m.parameters()) / 1e9, 3),
+          'weights_GB', round(sum(p.numel() * p.element_size() for p in m.parameters()) / 1e9, 2), 'cfg', m.config.model_type, flush=True)
     ids = tok(RU.prompt_text(key, tok, 'What is 17 * 23? Think step by step.'), return_tensors='pt', add_special_tokens=(key == 'granite'))['input_ids']
     with torch.inference_mode():
         hk.mode = 'off'; lg, cache = RU.fwd(m, ids, None)

@@ -1,0 +1,1 @@
+bash experiments/E-0186/code/sjob186.sh genmt_qwen9 L40S 'gen_mt --model qwen9 --prompts /work/data/prompts_e/prompts.json --out /work/out/hist_mt_qwen9.jsonl --n 24 --bs 8'
