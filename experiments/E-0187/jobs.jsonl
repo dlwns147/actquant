@@ -307,3 +307,9 @@
 {"run_id": "E-0187-slurm-s6main_3", "event": "started", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:21:31+09:00"}
 {"run_id": "E-0187-slurm-s6main_0", "event": "started", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:21:31+09:00"}
 {"run_id": "E-0187-slurm-s6main_2", "event": "started", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-22T21:21:31+09:00"}
+{"run_id": "E-0187-slurm-s6main_0", "event": "done", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 1382, "at": "2026-12-22T21:44:33+09:00"}
+{"run_id": "E-0187-slurm-s6main_1", "event": "done", "where": "slurm n101", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 1395, "at": "2026-12-22T21:44:46+09:00"}
+{"run_id": "E-0187-r51", "event": "where", "where": "local"}
+{"run_id": "E-0187-r52", "event": "where", "where": "local"}
+{"run_id": "E-0187-r51", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797943503, "from": "log", "start": 1797942085, "gpu_h": 0.3939}
+{"run_id": "E-0187-r52", "exp": "E-0187", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797943503, "from": "log", "start": 1797942085, "gpu_h": 0.3939}
