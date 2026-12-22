@@ -1,0 +1,31 @@
+slurmstepd-n2: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n2: error: Setting TMPDIR to /tmp
+{
+ "n": 37,
+ "n_lost": 33,
+ "sum_lost": {
+  "R_mid": 10.25,
+  "R_up": 11.67,
+  "R_EX": 6.38,
+  "R_rev": 0.2
+ },
+ "sum_all": {
+  "R_mid": 11.47,
+  "R_up": 13.19,
+  "R_EX": 6.96
+ },
+ "cumhaz_all": {
+  "EX": 22.55,
+  "HX": 38.98,
+  "Q9": 18.99
+ },
+ "raw_all": {
+  "EX": 21.85,
+  "HX": 37.78,
+  "Q9": 18.51
+ },
+ "n_zero_HX": 16,
+ "n_zero_EX": 15,
+ "rule": "sum over lost <= 11 -> this route alone cannot reverse the deficit"
+}
+DONE
