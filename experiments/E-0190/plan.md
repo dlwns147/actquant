@@ -148,3 +148,25 @@ Falsifier before generation: held-out equal-byte exchanges BETWEEN layers (layer
 (Charter section 3 excludes KL as an allocation metric; Codex proposed KL itself as the unit: not taken for that reason, left open).
 
 Forecast test (written before W5O accuracy): absolute O predicts W5O better than DB7, residual-scaled O predicts it clearly worse. W5O's first 166 items decide between the two units. If W5O is not worse than DB7 + RSR (CI across 0 or above), attempt 2's unit is refuted and attempt 2 is not generated.
+
+Attempt 2 falsifier, fixed before any KL is read (plans from mkexch190.py; rebuilt once with all 24 residual norms): base W5S (attempt-2 plan); 10 equal-byte 64-unit blocks from an earlier to a later layer; on each, absolute O predicts less harm, scaled O more. Measured: teacher-forced KL per token to the plan's own exact decode state on the 18 long texts (6,144 tokens),
+exchange minus base, paired, bootstrap over texts. Scaled O passes if it has the right sign on the majority (>= 6 of 10) AND the summed change over the 10 is > 0 with CI lo > 0. Fails otherwise -> attempt 2 is not generated. DB7 and HX1017 run beside as a report. Limits: KL is a falsifier only; the reference carries each plan's own prefill error; texts are Zebra traces from HX and exact runs.
+Weakness to keep in view: a base chosen as the optimum of scaled O favours it on in-sample costs; the KL is out of sample.
+Pass -> W5S on chunks 07 and 00 with the same futility rule (stop if CI hi < 0 against DB7 + RSR), then all 634.
+
+ATTEMPT 2 OUTCOME (2026-12-23 06:33): FAIL, 3 of 10 right (rule: >= 6), summed change -0.0028 [-0.0082, +0.0023]. Attempt 2 stays failed whatever follows.
+
+POST HOC EXPLORATORY RUN, registered before any W5S accuracy, AFTER seeing the failed falsifier and the whole-plan forced KL (consult 1223-0635; Codex blind, same proposal). It departs from the line "fails -> W5S is not generated"; it is a new question, not a rescue: does lower EARLY forced error (tokens 0-1,024: W5S 0.016, HX1017 0.026, DB7 0.035; equal after 3,072) buy free-generation accuracy?
+Fixed: plans/W5S.pt and specs as built 06:01, RSR + quad, KV 3 bit, seeds and cap as DBR, all 634 items once, no interim reading, no variant of W5S made from the result.
+Primary: W5S - DB7+RSR, paired bootstrap 95 %: YES if >= +3 points with CI lo > 0; NO otherwise. Reported whatever comes: against HX1017+RSR, per task, tokens, caps, finished-wrong.
+Forecast: gain over DB7 (+3 to +8); not above HX1017+RSR. YES -> a candidate only; needs independent items and a second seed before any claim. NO -> early forced error is not what the widths buy; local-error width costs stop here.
+Count for any later claim: this is the third width plan taken to accuracy or a gate in stage 5 (W5O lost, W5S failed its gate, W5S exploratory).
+
+STAGE 4 REPLICATE (registered 2026-12-23 06:50, before any replicate output). Problem: on the 88 MATH items the FP16-state arm F3 (KV 3 bit, unquantized prefill) scores 69.3 against 83.0 for EE (FP32 decode state after the HX-quantized prefill) and 86.4 for HX1017 + RSR. A near-exact state should not lose 14 points to EE. 88 items, one seed per item: either seed noise or a real effect (FP16 storage, or the unquantized prefill). No MATH statement stands until this is settled.
+Runs: EE, RSR, DBR, F3 on the same 88 items with two NEW seeds per item (seed + 1e6, + 2e6), all else as the first runs. Order fixed, no interim reading; EE and F3 first.
+Read on the two NEW seeds only, item-clustered bootstrap: F3 - EE. CI below 0 -> real: next split FP16 storage from prefill (EE from an unquantized prefill). CI across 0 -> the first-seed gap is not confirmed; MATH conclusions are then stated on three seeds, never on the first alone.
+Also reported: RSR - EE, RSR - DBR, RSR - F3 on the new seeds (does the MATH part of the width gap, +18.2, repeat?). Forecast: F3 - EE shrinks to within +-6; RSR - DBR stays positive but below +18.
+
+AMENDMENT after partner p9 (2026-12-23, no W5S or replicate output read):
+(a) The pooled interaction rule stands (separate KV and state costs, provisional), but it is open for MATH: interaction -11.4 [-25.0, 2.3] there, -0.2 [-3.1, 2.6] on Zebra. If RSR - F3 > 0 with CI lo > 0 on the new MATH seeds, run F2 and RH2 on the same two seeds (88 items). Then, on the new seeds only: interaction <= -4 with CI hi < 0 -> costs conditional on the KV width for MATH; CI across 0 -> not shown, separate costs stay provisional.
+(b) A NO for W5S retires this allocation only. It does not refute early error as a mechanism: the 18 forced texts are 13 Zebra prompts, of which DB7 + RSR already solves 13 and HX1017 + RSR 12, so the texts that showed the early advantage had no accuracy to gain. This narrows the NO sentence written above.
