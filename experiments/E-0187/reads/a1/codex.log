@@ -151,3 +151,983 @@ python -u code/br187s4.py --spec specs/$TAG.json --out out/s4/$OT.jsonl --max-st
 rc=$?; e=$(date +%s); echo "{\"tag\": \"s4_$OT\", \"event\": \"end\", \"rc\": $rc, \"start\": $s, \"end\": $e, \"gpu\": \"$G\"}" >> jobs_remote.jsonl
 rm -rf $P/triton_s4_$TAG; exit $rc
 
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; wc -lc step4_exact.md; grep -nE '"'^#|EX|primary|bootstrap|threshold|estimand|decision|gate|equiv'"' step4*.md; cd "'$D/out/s4; cat s4b_00.jsonl.info.json; grep -m1 '"'Q9' s4b_00.jsonl; python -c \"import numpy as n;print(n.load('s4b_00.jsonl.npz').files[:20])\"" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 60ms:
+  12 1236 step4_exact.md
+step4.md:1:# E-0187 step 4: the closing-mechanism test (why Q9 hits the cap more often than HX1017+quad)
+step4.md:5:## Fact being explained (r32, stage 2 fresh, 634 pairs)
+step4.md:24:## Question
+step4.md:33:## Design
+step4.md:35:### Harness
+step4.md:44:  - KL(EX || row) against the EX row of the same text in the same batch;
+step4.md:59:### Arms (all at the deployed HX1017 widths)
+step4.md:63:| EX | `stopq@all` at write 1: exact fp32 recurrence from the stored prompt-end state | reference; teacher closing probability |
+step4.md:66:| Q9x2 | Q9, then after every write the 2-bit heads' state := EX's state of this step | H2: the closing deficit is carried by 2-bit heads. Q9 gives no error reduction there (stage-1 width ratio 0.94 at 2 b vs 0.13 at 8 b; G-V failed only at 2 b), and they are 421 of 768 heads |
+step4.md:67:| Q9xH | Q9, with the >2-bit heads := EX | complement of Q9x2; separates "2-bit specific" from "any error reduction helps" |
+step4.md:73:- **Q9xA:** every head := EX. It must reproduce EX.
+step4.md:75:### Sets (`code/mkspecs187s4.py`; list `results/pairs_s4.json`; specs on the cluster tree `specs/s4*.json`, manifest `results/s4_manifest.json`)
+step4.md:79:| P | 37 Q9-only-cap (36 with `</think>`; one HX text closes without it) | HX's (closed) | 6 | primary |
+step4.md:80:| B | 20 both-closed (5 MATH + 15 Zebra, rng 1874, both close points in [4000, 15600]) | **both** texts (Bh, Bq) | EX HX Q9 | sampling-selection control |
+step4.md:81:| M | 16 HX-only-cap | Q9's (closed) | EX HX Q9 | mirror |
+step4.md:82:| O | the 37 P items | Q9's own capped text | EX HX Q9 | missed closes on the failing trajectory |
+step4.md:84:**Why B exists (a confound of the requested primary).** At c, the generating arm *sampled* `</think>`. Its own probability there is therefore selected upward: it is a position where that arm's idiosyncratic deviation favoured closing.
+step4.md:91:- The unselected comparator Q9 - EX at c is reported beside it.
+step4.md:94:### Jobs (tier a decisive, tier b secondary; groups are kept whole and packed by length, at most 114 rows)
+step4.md:107:## Hypotheses, frozen predictions, decision rules (`code/ana187s4.py`)
+step4.md:109:All CIs use the pair bootstrap: 10,000 resamples, `default_rng(0)` per interval. c is the close index, predicted at array index c - 1.
+step4.md:111:### Primary
+step4.md:116:- **dKL(P)** = mean over all steps of KL(EX||Q9) minus mean of KL(EX||HX), on the same pairs.
+step4.md:125:| **KL_BLIND** | LOCAL and CI_hi(dKL) < 0: Q9 is closer to EX on average, yet less likely to close |
+step4.md:129:- **D_cand:** mean lpTE_Q9 - lpTE_HX over candidate positions, with the selection correction (D_cand_corr). Candidate positions are those before c with p_EX(`</think>`) >= 0.01, where the text did not close.
+step4.md:134:### Phase
+step4.md:142:### Interventions
+step4.md:157:### Tier-b readouts
+step4.md:161:  - on Q9's capped texts: log hazard of Q9 vs EX and of HX vs EX;
+step4.md:162:  - the number of missed closes (positions with p_EX >= 0.1 and >= 0.01);
+step4.md:163:  - Q9 - EX and HX - EX at those positions;
+step4.md:164:  - the EX hazard on O texts vs on the P texts of the same items. A negative value means the Q9 text is less closable even for the exact model: the trajectory account.
+step4.md:166:### Frozen predictions (mine)
+step4.md:172:- **Own text:** EX's hazard on O texts is below that on P texts (CI_hi < 0) with probability 0.6. Part of the effect is trajectory, whatever the local verdict.
+step4.md:174:### What each outcome changes
+step4.md:176:- **LOCAL + KL_BLIND:** mean forced KL is the wrong selection measure for this decision. Next:
+step4.md:181:- **SELECTION or NO_DEFICIT:** the closing decision is not locally impaired. The caps are a trajectory effect, so the O set is the next readout:
+step4.md:182:  - if EX hazard on Q9 texts is low, Q9's early state error changes the reasoning path into non-terminating states. Look at where along the text the EX hazard of Q9 and HX texts separates (position-binned EX hazard; this needs no new GPU run);
+step4.md:183:  - if EX hazard on Q9 texts is high while Q9's own is low, it is local suppression concentrated where Q9's own text offered closes. That is a LOCAL signal the HX texts could not show.
+step4.md:185:## Gates (smoke, `code/smoke187s4.py`; all must pass before the tier-a jobs)
+step4.md:187:| gate | requirement |
+step4.md:190:| **G-X** | Q9xA = EX: mean KL <= 1e-6, max <= 1e-4 |
+step4.md:197:## Tests (CPU, login node)
+step4.md:202:  - T3: the restore 2 / hi / all rows equal EX on their heads (0.0), and differ elsewhere.
+step4.md:205:  - The GPU-only parts are the Triton fp8 cast and the batched `fit_codes`; gate G-B covers them.
+step4.md:213:## Cost (estimate; the probe replaces it with measured numbers)
+step4.md:231:## Launch commands (project root `rloop/`; coordinator only; gs14 L40S via container aqrl_e187)
+step4.md:234:# 0) copy step-4 code + specs to the gs14 asset tree and verify sha256 (no GPU)
+step4.md:236:# 1) smoke (1 pair, 8 rows, full 2,695 steps) + timing/memory probe (s4a_00, 300 steps, 114 rows) on one GPU, in sequence
+step4.md:237:python3 scripts/lab.py run E-0187 --gpus 1 --hours 0.6 --on gs14:<G> --note "step4 smoke (gates G-B/G-X/G-P/G-C) + s4a_00 300-step probe (s/step, memory at 114 rows)" -- bash -c 'bash experiments/E-0187/code/gs14w187s4.sh <G> s4smoke_00 && bash experiments/E-0187/code/gs14w187s4.sh <G> s4a_00 300'
+step4.md:239:# 2) tier a (decisive), only after the smoke PASSES and the probe fits; one GPU each, in parallel
+step4.md:241:# 3) tier b (mirror + own text), coordinator's call on budget
+step4.md:243:# Slurm L40S alternative for any job (cluster tree already holds code + specs; no sync needed):
+step4.md:244:#   PART=L40S python3 scripts/lab.py run E-0187 --gpus 1 --hours 4 --note "..." -- bash experiments/E-0187/code/sjobcmd187.sh s4_<job> 'bash code/run187s4.sh <job> 0'
+step4.md:245:# 4) analysis (login node, numpy; tier a alone is accepted)
+step4.md:251:## Doubts / open issues
+step4.md:253:- **EX is exact from the stored prompt-end state.** The one prompt-end encode is shared by all arms; EX is not a full-precision prefill. It is the same EX as stage 1.
+step4.md:256:  - The HX row is eager with LS on, bitwise equal to the deployed path by the E-0184 D1 gate, but at a different batch composition.
+step4.md:258:- **The requested primary has a built-in selection bias.** The correction rests on the B set and assumes s_HX ≈ s_Q9 and similar selection at B's close lengths (median 9.1k vs P's 12.0k).
+step4.md:260:- **Restore arms copy EX's state after each write.** "2-bit heads exact" therefore also means "on the exact model's inputs". This is an intervention on the state, not on its codec alone.
+step4_exact.md:1:# E-0187: exact-state free arm on the 634 fresh items (frozen 2026-12-22, before any output)
+step4_exact.md:3:exact (step 4). Does the exact state, generating freely, cap like Q9 or less? step2.md planned an EX headroom reference; this runs it on all 634.
+step4_exact.md:5:Paired differences over items, bootstrap 10,000 (rng 0), task-pooled as score187fresh; caps and accuracy.
+step4_exact.md:7:- FIDELITY_EXPLAINS_CAPS: Q9 - EE CI contains 0 and HX - EE CI hi < 0. Capping is what the exact model does; HX is helped by early closing.
+{"wall": 2676.0481617450714, "decode_wall": 2635.838305234909, "steps": 16383, "s_per_step": 0.1608886226719715, "rows": 114, "MF": 114, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 31.011223316192627, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "checks": {"queue_nonzero_tensors_at_decode_start": 0}, "max_steps": 0, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "cols": ["lp_forced", "lp_think_end", "lp_im_end", "entropy", "kl_ref", "phase", "argmax_id", "lp_argmax", "sample_eq_forced"]}{"rid": "Oq_s2fz187084_EX", "group": "Oq_s2fz187084", "meta": {"set": "O", "pair": "s2fz187084", "text": "Q9", "task": "zebra", "arm": "EX", "c": 16159, "c_is_te": true, "n": 16384, "closed": false, "hx_cap": false, "q9_cap": true}, "arm187": null, "klref": null, "steps": 16383, "complete": true, "first_div": 101, "seed": 349085}
+['Oq_s2fz187084_EX', 'Oq_s2fz187084_HX', 'Oq_s2fz187084_Q9', 'Oq_s2fz187183_EX', 'Oq_s2fz187183_HX', 'Oq_s2fz187183_Q9', 'Oq_s2fz187192_EX', 'Oq_s2fz187192_HX', 'Oq_s2fz187192_Q9', 'Oq_s2fz187245_EX', 'Oq_s2fz187245_HX', 'Oq_s2fz187245_Q9', 'Oq_s2fz187289_EX', 'Oq_s2fz187289_HX', 'Oq_s2fz187289_Q9', 'Oq_s2fz187290_EX', 'Oq_s2fz187290_HX', 'Oq_s2fz187290_Q9', 'Oq_s2fz187296_EX', 'Oq_s2fz187296_HX']
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; grep -nE 'haz|D_|S_|s_|cap|close|sampl' step4.md | grep -E '"'^([1-9]|1[0-9]|8[5-9]|9[0-3]|11.|12.|13.|15.|25.):'"'; grep -nE 'haz|cand|\\bc\\b|lpTE|logsum' code/ana187s4.py; cat step4_exact.md; ls "'$D/out; grep -m1 '"'\"P\"' "'$D/out/s4/s4a_00.jsonl; python -c "import numpy as n; a=n.load('"'"'$D/out/s4/s4a_00.jsonl.npz'"');print(a[a.files[0]].shape)\"" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 255ms:
+1:# E-0187 step 4: the closing-mechanism test (why Q9 hits the cap more often than HX1017+quad)
+10:- **Every Q9 loss is a Q9 cap hit** (MATH 8/8, Zebra 25/25).
+11:- **Cap-discordant pairs:** 37 where only Q9 capped, 16 where only HX capped.
+12:- **When both arms close,** Q9 is at least as accurate.
+15:**CPU facts added here** (from `results/pairs_s4.json`, built from `rows_*` plus the `out/s2` prompts):
+17:- On the 37 Q9-only-cap items:
+18:  - HX closed thinking (`</think>`) at position median 11,999 (p10 6,680, p90 14,297).
+86:- So D_close(P) = lpTE_Q9(c) - lpTE_HX(c) is biased negative even if Q9 has no local effect.
+87:- On a both-closed pair:
+90:- Hence s_hat = (D(Bq) - D(Bh)) / 2 per pair, and D_close_corr(P) = D_close(P) + s_hat, with P and B resampled independently.
+92:- Before c, the generator sampled non-close tokens: a weak opposite selection, corrected the same way (u_hat).
+115:- **D_close(P)** = mean over the 36 P pairs of lpTE_Q9(c) - lpTE_HX(c), at HX's close point.
+122:| **LOCAL** | CI_hi(D_close) < 0 and CI_hi(D_close_corr) < 0 |
+123:| **SELECTION** | CI_hi(D_close) < 0 but CI_hi(D_close_corr) >= 0. The raw deficit is the generator's own selection; no local effect is shown |
+124:| **NO_DEFICIT** | CI_hi(D_close) >= 0 |
+125:| **KL_BLIND** | LOCAL and CI_hi(dKL) < 0: Q9 is closer to EX on average, yet less likely to close |
+129:- **D_cand:** mean lpTE_Q9 - lpTE_HX over candidate positions, with the selection correction (D_cand_corr). Candidate positions are those before c with p_EX(`</think>`) >= 0.01, where the text did not close.
+130:- Integrated hazard log-ratio before c.
+132:- D_end (`<|im_end|>`) and the answer-token log p.
+155:**PHASE_CAUSAL** is judged on D_close, since fc acts only from the close read on: CI(Delta_fc) excludes 0. The result is FC_HELPS or FC_HURTS; D_region (the close plus 8 answer tokens) is reported beside it.
+159:- **Mirror:** D_close(M). Selection alone predicts > 0.
+257:  - The sampler-agreement column measures how far the HX row replays the deployed generation.
+258:- **The requested primary has a built-in selection bias.** The correction rests on the B set and assumes s_HX ≈ s_Q9 and similar selection at B's close lengths (median 9.1k vs P's 12.0k).
+259:- **Power is limited.** With one close point per pair, D_close has 36 points; D_cand is the better-powered local readout.
+3:8 sample==forced). Array index i = decode step i + 1, predicting text[i + 1]; the close index c (first </think> of the text; for a closed text
+4:without one, its final <|im_end|>) is predicted at index c - 1.
+6:  PRIMARY  D_close(P)   = lpTE_Q9(c) - lpTE_HX(c) on the Q9-only-cap pairs, HX text (set P, c = HX's own close: </think> pairs only)
+11:  unselected comparators at c: D_QE = lpTE_Q9(c) - lpTE_EX(c), D_HE = lpTE_HX(c) - lpTE_EX(c)
+16:  SECONDARY: candidate positions (i < c - 1 with p_EX(</think>) >= THR, THR = 0.01; the text did not close there): per pair mean of
+17:           lpTE_Q9 - lpTE_HX (D_cand) and of lpTE_Q9 - lpTE_EX; integrated hazard log sum_i<c-1 p_Q9(TE) - log sum p_HX(TE) (logHR);
+18:           D_cand_corr = D_cand - u_hat (u_hat = (D_cand(Bh) - D_cand(Bq)) / 2: the generator's weak downward selection at its non-close candidates);
+19:           closing-window KL (i in [c - 65, c - 2]); answer end D_end = lp_Q9 - lp_HX of the final token; answer-token mean lp (c .. n - 2).
+20:  PHASE: on P candidate positions, per phase 0..8 (Q9 row's phase before the write), pair-clustered mean of lpTE_Q9 - lpTE_HX and of
+21:           KL_Q9 - KL_HX (all steps); contrast phase 0 minus phases 1-8 (pair bootstrap); D_close by the phase at c (descriptive, n per phase).
+22:  INTERVENTIONS (P): Delta_X = D_close(Q9X) - D_close(Q9) for X = x2 (2-bit heads := EX), xH (wider heads := EX), fc (forced commit at c - 1);
+23:           same for dKL, D_cand and D_region (mean lp of the forced tokens text[c .. c + 8]: the close and the first answer tokens).
+24:           Attribution rule (frozen; on D_cand, ~tens of candidate positions per pair, because one close point per pair is too noisy for a
+25:           difference of two arms (synthetic test: Delta_x2 at c alone missed a +0.25 effect)): 2BIT iff CI_lo(Delta_x2 D_cand) > 0 and
+26:           CI(Delta_xH D_cand) contains 0; WIDE iff the reverse; BOTH iff both CI_lo > 0; NEITHER otherwise.
+28:  MIRROR (set M, HX-only-cap pairs, Q9 text): D_close(M) = lpTE_Q9(c) - lpTE_HX(c) (selection predicts > 0).
+29:  OWN TEXT (set O, Q9's capped text of the P pairs): per pair EX hazard sum_i p_EX(TE), logHR Q9 vs EX and HX vs EX, count of positions with
+30:           p_EX(TE) >= 0.1 / 0.01 (missed closes), D at those positions (Q9 - EX, HX - EX); EX hazard on O texts vs on P texts of the same items
+80:    m = g['meta']; A = g['arms']; c = m['c']; n = A['EX'].shape[0] + 1; out = dict(set=m['set'], pair=m['pair'], text=m['text'], task=m['task'], c=c,
+83:    if c is not None:
+84:        assert 1 <= c <= n - 1
+85:        if m['c_is_te']: assert np.allclose(ex[c - 1, LP], ex[c - 1, TEc]), ('forced token at c is not </think>', m['pair'])
+86:        i = c - 1; cand = np.nonzero(np.exp(ex[:max(i, 0), TEc]) >= THR)[0]; w0 = max(0, i - WIN)
+87:        out['p_ex_c'] = float(np.exp(ex[i, TEc])); out['n_cand'] = int(cand.size); out['phase_c'] = int(A['Q9'][i, PH])
+89:            out[f'lpTE_c_{a}'] = float(x[i, TEc]); out[f'lp_end_{a}'] = float(x[-1, LP])
+91:            out[f'lp_ans_{a}'] = float(x[c:, LP].mean()) if n - 1 > c else None      # answer tokens text[c + 1 ..]
+92:            out[f'haz_{a}'] = lse(x[:i, TEc]) if i > 0 else None
+93:            out[f'cand_{a}'] = x[cand, TEc] if cand.size else None
+95:    else:                                   # capped text (set O): whole-text hazard and missed closes
+97:            out[f'haz_{a}'] = lse(x[:, TEc])
+102:    out['_A'] = A; out['_cand_idx'] = cand if c is not None else None
+107:    return [r[f'lpTE_c_{a}'] - r[f'lpTE_c_{b}'] for r in rows if r.get(f'lpTE_c_{a}') is not None and r.get(f'lpTE_c_{b}') is not None]
+110:def dcand(rows, a, b='HX'):
+111:    return [float((r[f'cand_{a}'] - r[f'cand_{b}']).mean()) for r in rows if r.get(f'cand_{a}') is not None]
+119:    """pair-clustered per-phase means of lpTE_Q9 - lpTE_HX on candidate positions and of KL_Q9 - KL_HX on all steps"""
+120:    out = dict(cand={}, kl={}); per_pair = []
+123:        ci = r['_cand_idx']; rec = dict(kl={p: d_kl[ph == p].mean() for p in range(9) if (ph == p).any()}, cand={})
+126:            rec['cand'] = {p: dd[pp == p].mean() for p in range(9) if (pp == p).any()}
+131:        out['cand'][p] = boot([q['cand'][p] for q in per_pair if p in q['cand']]); out['kl'][p] = boot([q['kl'][p] for q in per_pair if p in q['kl']])
+132:    out['cand_phase0_minus_rest'] = boot([q['c0'] for q in per_pair if 'c0' in q])
+136:        if r.get('lpTE_c_Q9') is not None: by.setdefault(r['phase_c'], []).append(r['lpTE_c_Q9'] - r['lpTE_c_HX'])
+159:        x2, xh, fc = I['x2']['d_cand'], I['xH']['d_cand'], I['fc']['d_close']
+176:    s_pp = [((Bq[p]['lpTE_c_Q9'] - Bq[p]['lpTE_c_HX']) - (Bh[p]['lpTE_c_Q9'] - Bh[p]['lpTE_c_HX'])) / 2 for p in bp]
+177:    t_pp = [((Bq[p]['lpTE_c_Q9'] - Bq[p]['lpTE_c_HX']) + (Bh[p]['lpTE_c_Q9'] - Bh[p]['lpTE_c_HX'])) / 2 for p in bp]
+186:    R['secondary'] = dict(d_cand=boot(dcand(P, 'Q9')), d_cand_QE=boot(dcand(P, 'Q9', 'EX')), d_cand_HE=boot(dcand(P, 'HX', 'EX')),
+187:                          logHR_Q9_HX=boot([r['haz_Q9'] - r['haz_HX'] for r in P if r.get('haz_Q9') is not None]),
+191:                          n_cand_median=float(np.median([r['n_cand'] for r in P])) if P else None)
+192:    # candidate positions lie BEFORE the generator's close: there the generating arm sampled a non-</think> token (downward selection, weak at small p);
+193:    # u_hat = (D_cand(Bh) - D_cand(Bq)) / 2 per B pair, D_cand_corr(P) = D_cand(P) - u_hat
+194:    u_pp = [(float((Bh[p]['cand_Q9'] - Bh[p]['cand_HX']).mean()) - float((Bq[p]['cand_Q9'] - Bq[p]['cand_HX']).mean())) / 2
+195:            for p in bp if Bh[p].get('cand_Q9') is not None and Bq[p].get('cand_Q9') is not None]
+196:    dc = dcand(P, 'Q9')
+197:    R['secondary']['u_hat_cand'] = boot(u_pp)
+198:    R['secondary']['d_cand_corr'] = boot2(dc, u_pp, lambda x, y: x - y) if dc and u_pp else dict(m=None, lo=None, hi=None)
+205:                        dkl=boot([u - v for u, v in zip(dkl(P, arm), dkl(P, 'Q9'))]), d_cand=boot([u - v for u, v in zip(dcand(P, arm), dcand(P, 'Q9'))]),
+211:    Ocap = [r for r in O if r['c'] is None]
+212:    R['own_text'] = dict(n_capped_no_close=len(Ocap), logHR_Q9_EX=boot([r['haz_Q9'] - r['haz_EX'] for r in Ocap]),
+213:                         logHR_HX_EX=boot([r['haz_HX'] - r['haz_EX'] for r in Ocap]),
+217:                         ex_hazard_O_minus_P=boot([r['haz_EX'] - Ph[r['pair']]['haz_EX'] for r in Ocap if r['pair'] in Ph and Ph[r['pair']].get('haz_EX') is not None]),
+221:    R['per_pair_P'] = [{k: v for k, v in r.items() if not k.startswith('_') and not k.startswith('cand_')} for r in S.get(('P', 'HX'), [])]
+226:    print('  Q9-EX at c', show(R['primary']['d_QE']), '| HX-EX at c', show(R['primary']['d_HE']), '| s_hat', show(R['selection_control']['s_hat']),
+228:    print('SECONDARY D_cand', show(R['secondary']['d_cand']), '| corrected', show(R['secondary']['d_cand_corr']), '| logHR', show(R['secondary']['logHR_Q9_HX']), '| D_end', show(R['secondary']['d_end']))
+231:            print(f'  Delta_{x} close', show(v['d_close']), '| cand', show(v['d_cand']), '| region', show(v['d_region']), '| vs HX', show(v['d_close_vs_HX']), '| dKL', show(v['dkl']))
+232:    if R['phase']: print('PHASE cand phase0-rest', show(R['phase']['cand_phase0_minus_rest']), '| KL phase0-rest', show(R['phase']['kl_phase0_minus_rest']))
+234:          '| EX hazard O-P', show(R['own_text']['ex_hazard_O_minus_P']))
+# E-0187: exact-state free arm on the 634 fresh items (frozen 2026-12-22, before any output)
+Question: Q9 has lower forced KL than HX1017+quad but hits the cap more often. Its closing hazard on given texts is near exact; HX's is ~2.6x
+exact (step 4). Does the exact state, generating freely, cap like Q9 or less? step2.md planned an EX headroom reference; this runs it on all 634.
+Arm EE = FP32 state, no state quantisation (E-0185 dev-verdict action), same W4 weights, KIVI K3, prompts, seeds and cap as the HX / Q9 rows. L40S.
+Paired differences over items, bootstrap 10,000 (rng 0), task-pooled as score187fresh; caps and accuracy.
+Readings (cap rate):
+- FIDELITY_EXPLAINS_CAPS: Q9 - EE CI contains 0 and HX - EE CI hi < 0. Capping is what the exact model does; HX is helped by early closing.
+- Q9_ADDS_CAPS: Q9 - EE CI lo > 0. Q9's remaining state error produces caps the exact model does not have; its local hazard on given texts
+  misses that, so the trajectory carries it.
+- otherwise UNRESOLVED.
+Prediction: Q9_ADDS_CAPS (E-0185: exact capped LESS than HX on 350 dev items, -4.3 pp [-8.0, -0.6]).
+Not separable here: which head group or which steps produce the caps. Seeds are paired but texts diverge early (median 35 tokens).
+ccheck187.json
+diag_HX_e.jsonl
+diag_HX_e.jsonl.info.json
+diag_HX_g.jsonl
+diag_HX_g.jsonl.info.json
+diag_Q9_e.jsonl
+diag_Q9_e.jsonl.info.json
+diag_Q9_g.jsonl
+diag_Q9_g.jsonl.info.json
+diag_cmp_HX_graph_vs_eager.json
+diag_cmp_Q9_graph_rerun.json
+diag_cmp_Q9_graph_vs_eager.json
+diag_par_HX.json
+diag_par_Q9.json
+ex
+fd_00.jsonl
+fd_00.jsonl.heads.npz
+fd_00.jsonl.info.json
+fd_01.jsonl
+fd_01.jsonl.heads.npz
+fd_01.jsonl.info.json
+fd_02.jsonl
+fd_02.jsonl.heads.npz
+fd_02.jsonl.info.json
+fd_03.jsonl
+fd_03.jsonl.heads.npz
+fd_03.jsonl.info.json
+gate187.json
+gate_hx.jsonl
+gate_hx.jsonl.info.json
+gate_par.json
+gate_q9.jsonl
+gate_q9.jsonl.info.json
+gate_q9.lsm.pt
+hx_00.jsonl
+hx_00.jsonl.heads.npz
+hx_00.jsonl.info.json
+hx_00.jsonl.lp_c001T_EX.pt
+hx_00.jsonl.lp_c002T_EX.pt
+hx_00.jsonl.lp_c003T_EX.pt
+hx_00.jsonl.lp_c004T_EX.pt
+hx_00.jsonl.lp_c005T_EX.pt
+hx_00.jsonl.lp_c006T_EX.pt
+hx_00.jsonl.lp_c007T_EX.pt
+hx_00.jsonl.lp_c008T_EX.pt
+hx_01.jsonl
+hx_01.jsonl.heads.npz
+hx_01.jsonl.info.json
+hx_01.jsonl.lp_c010T_EX.pt
+hx_01.jsonl.lp_c011T_EX.pt
+hx_01.jsonl.lp_c013T_EX.pt
+hx_01.jsonl.lp_c014T_EX.pt
+hx_01.jsonl.lp_c017T_EX.pt
+hx_01.jsonl.lp_c018T_EX.pt
+hx_01.jsonl.lp_c019T_EX.pt
+hx_01.jsonl.lp_c020T_EX.pt
+hx_02.jsonl
+hx_02.jsonl.heads.npz
+hx_02.jsonl.info.json
+hx_02.jsonl.lp_c021T_EX.pt
+hx_02.jsonl.lp_c022T_EX.pt
+hx_02.jsonl.lp_c024T_EX.pt
+hx_02.jsonl.lp_c025T_EX.pt
+hx_02.jsonl.lp_c026T_EX.pt
+hx_02.jsonl.lp_c027T_EX.pt
+hx_02.jsonl.lp_c028T_EX.pt
+hx_02.jsonl.lp_c030T_EX.pt
+hx_03.jsonl
+hx_03.jsonl.heads.npz
+hx_03.jsonl.info.json
+hx_03.jsonl.lp_c031T_EX.pt
+hx_03.jsonl.lp_c034T_EX.pt
+hx_03.jsonl.lp_c035T_EX.pt
+hx_03.jsonl.lp_c036T_EX.pt
+hx_03.jsonl.lp_c037T_EX.pt
+hx_03.jsonl.lp_c038T_EX.pt
+hx_03.jsonl.lp_c039T_EX.pt
+hx_03.jsonl.lp_c040T_EX.pt
+hx_04.jsonl
+hx_04.jsonl.heads.npz
+hx_04.jsonl.info.json
+hx_04.jsonl.lp_c041T_EX.pt
+hx_04.jsonl.lp_c042T_EX.pt
+hx_04.jsonl.lp_c043T_EX.pt
+hx_04.jsonl.lp_c044T_EX.pt
+hx_04.jsonl.lp_c045T_EX.pt
+hx_04.jsonl.lp_c047T_EX.pt
+hx_04.jsonl.lp_c050T_EX.pt
+hx_04.jsonl.lp_c051T_EX.pt
+hx_05.jsonl
+hx_05.jsonl.heads.npz
+hx_05.jsonl.info.json
+hx_05.jsonl.lp_d2008S_EX.pt
+hx_05.jsonl.lp_d2013S_EX.pt
+hx_05.jsonl.lp_d2018S_EX.pt
+hx_05.jsonl.lp_d2023S_EX.pt
+hx_05.jsonl.lp_d2033S_EX.pt
+hx_05.jsonl.lp_d2038S_EX.pt
+hx_05.jsonl.lp_d2048S_EX.pt
+hx_05.jsonl.lp_d2053S_EX.pt
+hx_06.jsonl
+hx_06.jsonl.heads.npz
+hx_06.jsonl.info.json
+hx_06.jsonl.lp_d2058S_EX.pt
+hx_06.jsonl.lp_d2062S_EX.pt
+hx_06.jsonl.lp_d2063S_EX.pt
+hx_06.jsonl.lp_d2098S_EX.pt
+hx_06.jsonl.lp_d2108S_EX.pt
+hx_06.jsonl.lp_d2113S_EX.pt
+hx_06.jsonl.lp_d2118S_EX.pt
+kbench187.json
+qtest187_cpu.json
+qtest187_gpu.json
+rec
+replay
+s2
+s4
+smoke_00.jsonl
+smoke_00.jsonl.heads.npz
+smoke_00.jsonl.info.json
+smoke_00.jsonl.lp_c001T_EX.pt
+smoke_00.jsonl.ref.json
+smokef_00.jsonl
+smokef_00.jsonl.heads.npz
+smokef_00.jsonl.info.json
+{"rid": "Ph_s2fz187533_EX", "group": "Ph_s2fz187533", "meta": {"set": "P", "pair": "s2fz187533", "text": "HX", "task": "zebra", "arm": "EX", "c": 14530, "c_is_te": true, "n": 15594, "closed": true, "hx_cap": false, "q9_cap": true}, "arm187": null, "klref": null, "steps": 15593, "complete": true, "first_div": 12, "seed": 349534}
+(16052, 9)
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; ls -lh $D/out/ex | head; ls $D/out/s2 | head; grep -nE '"'softmax|temp|sample|logp' code/br187s4.py; grep -m1 '\"EX\"' "'$D/out/s4/s4b_01.jsonl; grep '"'\"arm\": \"EX\"' "'$D/out/s4/s4b_0?.jsonl |grep '"'\"O\"'|grep -v 'null, \"c_is'|cut -c1-225 |head" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 0ms:
+total 32M
+-rw-r--r-- 1 leesangjun usercl 32M Dec 22 19:43 ex_07.jsonl
+-rw-r--r-- 1 leesangjun usercl 385 Dec 22 19:43 ex_07.jsonl.info.json
+-rw-r--r-- 1 leesangjun usercl 14K Dec 22 19:26 ex_smoke.jsonl
+-rw-r--r-- 1 leesangjun usercl 376 Dec 22 19:26 ex_smoke.jsonl.info.json
+HX_s2_00.jsonl
+HX_s2_00.jsonl.info.json
+HX_s2_01.jsonl
+HX_s2_01.jsonl.info.json
+HX_s2f_00.jsonl
+HX_s2f_00.jsonl.info.json
+HX_s2f_01.jsonl
+HX_s2f_01.jsonl.info.json
+HX_s2f_02.jsonl
+HX_s2f_02.jsonl.info.json
+6:  col 6 argmax token id       7 log p(argmax)     8 sampler pick == forced token (the row's own seeded stage-2 sampler; 1/0)
+7:Outputs: OUT (one json line per row: rid, group, meta, arm cfg, steps, first_div = first n where the sampler pick != the forced token),
+101:            lsm = torch.log_softmax(Lg, -1)
+131:                cols=['lp_forced', 'lp_think_end', 'lp_im_end', 'entropy', 'kl_ref', 'phase', 'argmax_id', 'lp_argmax', 'sample_eq_forced'])
+{"rid": "Mq_s2fz187411_EX", "group": "Mq_s2fz187411", "meta": {"set": "M", "pair": "s2fz187411", "text": "Q9", "task": "zebra", "arm": "EX", "c": 11007, "c_is_te": true, "n": 14906, "closed": true, "hx_cap": true, "q9_cap": false}, "arm187": null, "klref": null, "steps": 14905, "complete": true, "first_div": 24, "seed": 349412}
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s4/s4b_00.jsonl:{"rid": "Oq_s2fz187084_EX", "group": "Oq_s2fz187084", "meta": {"set": "O", "pair": "s2fz187084", "text": "Q9", "task": "zebra", "arm": "EX", "c": 16159,
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s4/s4b_00.jsonl:{"rid": "Oq_s2fz187290_EX", "group": "Oq_s2fz187290", "meta": {"set": "O", "pair": "s2fz187290", "text": "Q9", "task": "zebra", "arm": "EX", "c": 16291,
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s4/s4b_00.jsonl:{"rid": "Oq_s2fz187381_EX", "group": "Oq_s2fz187381", "meta": {"set": "O", "pair": "s2fz187381", "text": "Q9", "task": "zebra", "arm": "EX", "c": 15906,
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s4/s4b_00.jsonl:{"rid": "Oq_s2fz187478_EX", "group": "Oq_s2fz187478", "meta": {"set": "O", "pair": "s2fz187478", "text": "Q9", "task": "zebra", "arm": "EX", "c": 15852,
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s4/s4b_00.jsonl:{"rid": "Oq_s2fz187479_EX", "group": "Oq_s2fz187479", "meta": {"set": "O", "pair": "s2fz187479", "text": "Q9", "task": "zebra", "arm": "EX", "c": 16225,
+/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187/out/s4/s4b_00.jsonl:{"rid": "Oq_s2fz187533_EX", "group": "Oq_s2fz187533", "meta": {"set": "O", "pair": "s2fz187533", "text": "Q9", "task": "zebra", "arm": "EX", "c": 15245,
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; cd $D/out/s4; python -B - <<'"'PY'
+import numpy as np,json,glob,subprocess,collections
+G={}
+for f in sorted(glob.glob('s4[ab]_0?.jsonl')):
+ z=np.load(f+'.npz')
+ for l in subprocess.check_output(['grep','\"complete\": true',f]).splitlines():
+  r=json.loads(l);m=r['meta'];g=r['group'];a=m['arm'];x=z[r['rid']]; assert len(x)==m['n']-1
+  G.setdefault(g,dict(m=m))[a]=x
+D={}
+for g,v in sorted(G.items()):
+ m=v['m'];c=m['c'];i=c-1 if c else None
+ x=np.stack([v[a][:,1] for a in ['EX','Q9','HX']],1).astype(float)
+ if m['c_is_te']:assert np.isclose(x[i,0],v['EX'][i,0])
+ y=x[:i];b=y[y[:,0]>=np.log(.01)];h=np.log(np.exp(y).sum(0))
+ def dif(t):return np.array([t[1]-t[0],t[2]-t[0],t[1]-t[2]])
+ D[g]=dict(t=m['task'],c=c,te=m['c_is_te'],l=dif(x[i]) if m['c_is_te'] else None,b=dif(b.mean(0)) if len(b) else None,h=dif(h),e=h[0],n=len(b),high=sum(y[:,0]>=np.log(.1)),y=y,k=(v['Q9'][:,4]-v['HX'][:,4]).mean())
+def ci(x):
+ x=np.array(x);r=np.random.default_rng(0);return np.round(np.stack([x.mean(0),*np.percentile(x[r.integers(len(x),size=(10000,len(x)))].mean(1),[2.5,97.5],axis=0)]).T,4)
+P,B,C,M,O,L=[[g for g,v in D.items() if g.startswith(s) and fn(v)] for s,fn in [('P',lambda v:v['te']),('Bh',bool),('Bq',bool),('M',bool),('O',lambda v:not v['c']),('O',lambda v:v['c'])]]
+def get(S,k):return np.array([D[g][k] for g in S if D[g][k] is not None])
+for S in [P,B,C,M,O,L]:
+ print(S[0],len(S),collections.Counter(D[g]['t'] for g in S),get(S,'n').sum(),get(S,'high').sum())
+ for k in ['l','b','h']:
+  a=get(S,k)
+  if len(a):print(k,len(a),ci(a))
+print('kl',ci(get(P,'k')))
+print([g for g in D if g.startswith('P') and g not in P])
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 2212ms:
+Ph_s2fz187084 36 Counter({'zebra': 28, 'math': 8}) 77 36
+l 36 [[-0.0768 -0.2944  0.1253]
+ [ 0.5045  0.2323  0.7999]
+ [-0.5813 -0.8725 -0.323 ]]
+b 28 [[-9.3710e-01 -1.3460e+00 -5.5480e-01]
+ [-5.5400e-01 -1.1486e+00 -7.0000e-04]
+ [-3.8310e-01 -7.6760e-01  5.2100e-02]]
+h 36 [[-0.4284 -0.7376 -0.1479]
+ [ 0.2486 -0.1286  0.5996]
+ [-0.677  -0.8943 -0.4706]]
+Bh_s2fz187100 20 Counter({'zebra': 15, 'math': 5}) 37 6
+l 20 [[ 0.0041 -0.2429  0.2317]
+ [ 0.5769  0.1998  0.9621]
+ [-0.5727 -0.918  -0.2102]]
+b 14 [[-0.4136 -0.9418  0.0991]
+ [ 0.1957 -0.3742  0.7461]
+ [-0.6093 -1.0393 -0.1852]]
+h 20 [[-0.1333 -0.5092  0.2383]
+ [ 0.694   0.283   1.1005]
+ [-0.8273 -1.1471 -0.4871]]
+Bq_s2fz187100 20 Counter({'zebra': 15, 'math': 5}) 40 13
+l 20 [[ 0.2198  0.0922  0.4019]
+ [ 0.3685  0.2275  0.5444]
+ [-0.1487 -0.241  -0.066 ]]
+b 15 [[-0.5093 -0.9771  0.0094]
+ [ 0.3549 -0.2893  1.0218]
+ [-0.8642 -1.2498 -0.4631]]
+h 20 [[-0.0253 -0.348   0.2902]
+ [ 0.8807  0.5078  1.2905]
+ [-0.906  -1.1938 -0.6205]]
+Mq_s2fz187323 16 Counter({'zebra': 14, 'math': 2}) 30 14
+l 16 [[-1.724e-01 -3.706e-01 -2.000e-04]
+ [ 2.625e-01  1.184e-01  4.109e-01]
+ [-4.349e-01 -6.756e-01 -2.278e-01]]
+b 11 [[-0.7988 -1.3265 -0.3427]
+ [-0.2223 -1.247   0.5744]
+ [-0.5765 -1.2094  0.0852]]
+h 16 [[-0.1698 -0.5343  0.1815]
+ [ 0.6011  0.1505  1.1119]
+ [-0.7709 -1.1877 -0.3732]]
+Oq_s2fz187183 31 Counter({'zebra': 23, 'math': 8}) 89 38
+b 15 [[-1.3055 -2.0127 -0.7734]
+ [-0.4384 -1.485   0.2791]
+ [-0.8671 -1.2641 -0.43  ]]
+h 31 [[ 0.0972 -0.2363  0.4095]
+ [ 0.9527  0.6157  1.2837]
+ [-0.8555 -1.0221 -0.6973]]
+Oq_s2fz187084 6 Counter({'zebra': 6}) 25 10
+l 6 [[-0.2441 -0.5173  0.0206]
+ [ 0.1485 -0.0818  0.3541]
+ [-0.3926 -0.7633 -0.1076]]
+b 6 [[-1.6772 -2.5738 -1.0645]
+ [-0.4447 -1.4919  0.3672]
+ [-1.2325 -1.6677 -0.7627]]
+h 6 [[-0.9634 -1.4195 -0.5433]
+ [-0.0782 -0.5757  0.2743]
+ [-0.8853 -1.4491 -0.351 ]]
+kl [-0.0249 -0.0258 -0.024 ]
+['Ph_s2fz187516']
+
+codex
+The records show that six of the 37 capped Q9 texts emitted `</think>` before the cap. I’ll separate those from the 31 that never closed and check whether a few high-probability opportunities change the interpretation.
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; cd $D/out/s4; python -B - <<'"'PY'
+import numpy as np,json,glob,subprocess,collections
+G={}
+for f in sorted(glob.glob('s4[ab]_0?.jsonl')):
+ z=np.load(f+'.npz')
+ for l in subprocess.check_output(['grep','\"complete\": true',f]).splitlines():
+  r=json.loads(l);m=r['meta'];g=r['group'];a=m['arm'];x=z[r['rid']]; assert len(x)==m['n']-1
+  G.setdefault(g,dict(m=m))[a]=x
+D={}
+for g,v in sorted(G.items()):
+ m=v['m'];c=m['c'];i=c-1 if c else None
+ x=np.stack([v[a][:,1] for a in ['EX','Q9','HX']],1).astype(float)
+ if m['c_is_te']:assert np.isclose(x[i,0],v['EX'][i,0])
+ y=x[:i];b=y[y[:,0]>=np.log(.01)];h=np.log(np.exp(y).sum(0))
+ def dif(t):return np.array([t[1]-t[0],t[2]-t[0],t[1]-t[2]])
+ D[g]=dict(t=m['task'],c=c,te=m['c_is_te'],l=dif(x[i]) if m['c_is_te'] else None,b=dif(b.mean(0)) if len(b) else None,h=dif(h),e=h[0],n=len(b),high=sum(y[:,0]>=np.log(.1)),y=y,k=(v['Q9'][:,4]-v['HX'][:,4]).mean())
+def ci(x):
+ x=np.array(x);r=np.random.default_rng(0);return np.round(np.stack([x.mean(0),*np.percentile(x[r.integers(len(x),size=(10000,len(x)))].mean(1),[2.5,97.5],axis=0)]).T,4)
+P,B,C,M,O,L=[[g for g,v in D.items() if g.startswith(s) and fn(v)] for s,fn in [('P',lambda v:v['te']),('Bh',bool),('Bq',bool),('M',bool),('O',lambda v:not v['c']),('O',lambda v:v['c'])]]
+def get(S,k):return np.array([D[g][k] for g in S if D[g][k] is not None])
+for S in [P,O,M,B,C,L]:
+ print(S[0])
+ for g in S:
+  v=D[g];y=v['y'];p=np.exp(y);v['s']=p.sum(0);v['max']=p.max(0);v['inc']=np.log(np.exp(np.vstack((y,G[g]['EX'][0,1]*np.ones(3)))).sum(0))
+  if S is O and v['n']:print(g,v['t'],v['n'],v['high'],v['s'].round(3),v['max'].round(3))
+ for E in [S,[g for g in S if D[g]['n']],[g for g in S if not D[g]['n']],[g for g in S if D[g]['high']],[g for g in S if D[g]['t']=='math'],[g for g in S if D[g]['t']=='zebra']]:
+  if E:print(len(E),get(E,'s').mean(0).round(4),ci(get(E,'h'))[:2].flatten())
+for k in ['l','b']:
+ a=get(P,k)[:,2];u=np.array([(D[c][k][2]-D[b][k][2])/2 for b,c in zip(B,C) if D[c][k] is not None and D[b][k] is not None]);r=np.random.default_rng(0);print(k,len(u),a.mean()+u.mean(),np.percentile(r.choice(a,(10000,len(a))).mean(1)+r.choice(u,(10000,len(u))).mean(1),[2.5,97.5]))
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 2036ms:
+Ph_s2fz187084
+36 [0.4068 0.3108 0.4686] [-0.4284 -0.7376 -0.1479  0.2486 -0.1286  0.5996]
+28 [0.5219 0.3981 0.5949] [-0.6733 -1.0033 -0.3753 -0.0661 -0.4527  0.2864]
+8 [0.004  0.0051 0.0262] [0.4288 0.1425 0.6999 1.3499 0.8738 1.807 ]
+17 [0.8244 0.6435 0.9353] [-0.3241 -0.7148 -0.0271  0.0704 -0.2613  0.3616]
+8 [0.6958 0.7413 1.0877] [ 0.1638 -0.0459  0.3338  0.738   0.1748  1.3238]
+28 [0.3242 0.1878 0.2917] [-0.5976 -0.9608 -0.2525  0.1088 -0.3304  0.5195]
+Oq_s2fz187183
+Oq_s2fz187192 zebra 1 0 [0.015 0.002 0.003] [0.014 0.    0.   ]
+Oq_s2fz187245 zebra 8 5 [1.548 0.716 1.559] [0.552 0.328 0.637]
+Oq_s2fz187289 zebra 14 9 [3.923 3.481 6.152] [0.729 0.672 0.854]
+Oq_s2fz187302 zebra 14 10 [4.052 4.287 6.526] [0.746 0.717 0.846]
+Oq_s2fz187372 zebra 1 0 [0.02  0.006 0.025] [0.012 0.002 0.017]
+Oq_s2fz187397 zebra 7 4 [1.679 1.733 2.111] [0.843 0.877 0.913]
+Oq_s2fz187402 zebra 5 2 [1.32  1.199 2.095] [0.612 0.68  0.905]
+Oq_s2fz187409 zebra 3 2 [0.633 0.091 0.611] [0.348 0.06  0.293]
+Oq_s2fz187456 zebra 2 1 [0.181 0.11  0.648] [0.11  0.053 0.595]
+Oq_s2fz187461 zebra 5 1 [0.927 0.751 1.286] [0.645 0.652 0.88 ]
+Oq_s2fz187476 zebra 3 2 [0.622 0.411 0.719] [0.472 0.372 0.653]
+Oq_s2fz187483 zebra 1 0 [0.074 0.023 0.059] [0.071 0.014 0.048]
+Oq_s2fz187498 zebra 3 2 [0.994 0.766 1.279] [0.738 0.651 0.873]
+Oq_s2fz187516 zebra 3 0 [0.098 0.03  0.078] [0.063 0.014 0.059]
+Oq_s2m304898 math 19 0 [0.897 2.307 9.454] [0.077 0.227 0.311]
+31 [0.549  0.5152 1.056 ] [ 0.0972 -0.2363  0.4095  0.9527  0.6157  1.2837]
+15 [1.132  1.0607 2.1738] [-0.5937 -0.9905 -0.2172  0.2847 -0.0943  0.6812]
+16 [0.0024 0.0038 0.0081] [0.7448 0.4993 0.9741 1.5789 1.2797 1.8765]
+10 [1.5878 1.3543 2.2987] [-0.4223 -0.824  -0.1385  0.3591  0.172   0.6005]
+8 [0.1136 0.2912 1.19  ] [0.6889 0.3976 0.9326 1.8865 1.4991 2.2451]
+23 [0.7004 0.5931 1.0094] [-0.1086 -0.5091  0.2825  0.6279  0.2732  0.9705]
+Mq_s2fz187323
+16 [0.2983 0.1857 0.3904] [-0.1698 -0.5343  0.1815  0.6011  0.1505  1.1119]
+11 [0.4326 0.2675 0.5635] [-0.5373 -0.8813 -0.2076  0.2687 -0.1557  0.7283]
+5 [0.0028 0.0057 0.0098] [0.6388 0.4067 0.8765 1.3325 0.6086 2.3807]
+8 [0.5707 0.3589 0.7355] [-0.3686 -0.7051 -0.0377  0.2264 -0.1326  0.6006]
+2 [0.3244 0.269  0.6662] [ 0.3589 -0.1896  0.9074  2.013   0.7048  3.3211]
+14 [0.2945 0.1738 0.351 ] [-0.2453 -0.6314  0.1343  0.3994  0.0189  0.792 ]
+Bh_s2fz187100
+20 [0.1698 0.1247 0.2541] [-0.1333 -0.5092  0.2383  0.694   0.283   1.1005]
+14 [0.2398 0.1746 0.3532] [-0.2433 -0.6918  0.1943  0.5427  0.0565  1.0163]
+6 [0.0063 0.0084 0.0229] [ 0.1234 -0.5811  0.7194  1.047   0.3046  1.7409]
+4 [0.5757 0.313  0.5972] [-0.4187 -1.4865  0.5787  0.2079 -0.4685  1.2852]
+5 [0.0651 0.1099 0.3333] [ 0.235  -0.3783  0.8482  1.6666  1.2543  2.1203]
+15 [0.2047 0.1297 0.2277] [-0.2561 -0.7094  0.1834  0.3698 -0.0511  0.7877]
+Bq_s2fz187100
+20 [0.3047 0.2373 0.5133] [-0.0253 -0.348   0.2902  0.8807  0.5078  1.2905]
+15 [0.4052 0.315  0.6809] [-0.1677 -0.5568  0.2314  0.7847  0.3966  1.2347]
+5 [0.0031 0.004  0.0105] [0.4019 0.1486 0.671  1.1689 0.3192 2.1087]
+8 [0.7006 0.5244 1.0418] [-0.4328 -0.9432  0.0587  0.4304  0.1245  0.7644]
+5 [0.174  0.2719 0.6369] [0.5228 0.0821 1.1231 1.395  0.658  2.2913]
+15 [0.3483 0.2258 0.4721] [-0.208  -0.5576  0.1185  0.7093  0.3236  1.1565]
+Oq_s2fz187084
+6 [0.8058 0.4229 0.8412] [-0.9634 -1.4195 -0.5433 -0.0782 -0.5757  0.2743]
+6 [0.8058 0.4229 0.8412] [-0.9634 -1.4195 -0.5433 -0.0782 -0.5757  0.2743]
+6 [0.8058 0.4229 0.8412] [-0.9634 -1.4195 -0.5433 -0.0782 -0.5757  0.2743]
+6 [0.8058 0.4229 0.8412] [-0.9634 -1.4195 -0.5433 -0.0782 -0.5757  0.2743]
+l 20 -0.3692302285822936 [-0.71213009 -0.05889275]
+b 10 -0.3275245246577527 [-0.81102425  0.22316155]
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; grep -nE 'Lg|pick|sampl|temp|top_|gumbel' code/br187s4.py; grep -o '\"arm\": \"["'^"]*"'"' "'$D/out/s4/s4a_00.jsonl|sort -u; grep -m1 '"'s2f' "'$D/out/ex/ex_07.jsonl|cut -c1-450; grep -nE '"'temp|top.p|top.k' step2.md; ls "'$D/out/ex' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 0ms:
+6:  col 6 argmax token id       7 log p(argmax)     8 sampler pick == forced token (the row's own seeded stage-2 sampler; 1/0)
+7:Outputs: OUT (one json line per row: rid, group, meta, arm cfg, steps, first_div = first n where the sampler pick != the forced token),
+31:    label, kv_pick, state, entry = G98.resolve('K3P')
+32:    eng, ctx = EI.build(model, tok, att, label, kv_pick, state, graph=False)
+100:            Lg = lg.float().reshape(MF, -1)
+101:            lsm = torch.log_softmax(Lg, -1)
+131:                cols=['lp_forced', 'lp_think_end', 'lp_im_end', 'entropy', 'kl_ref', 'phase', 'argmax_id', 'lp_argmax', 'sample_eq_forced'])
+"arm": "EX"
+"arm": "HX"
+"arm": "Q9"
+"arm": "Q9fc"
+"arm": "Q9x2"
+"arm": "Q9xH"
+ex_02.jsonl
+ex_02.jsonl.info.json
+ex_07.jsonl
+ex_07.jsonl.info.json
+ex_smoke.jsonl
+ex_smoke.jsonl.info.json
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; cd $D/out/s4; python -B - <<'"'PY'
+import numpy as np,json,glob,subprocess,collections
+G={}
+for f in sorted(glob.glob('s4[ab]_0?.jsonl')):
+ z=np.load(f+'.npz')
+ for l in subprocess.check_output(['grep','\"complete\": true',f]).splitlines():
+  r=json.loads(l);m=r['meta'];g=r['group'];a=m['arm'];x=z[r['rid']]; assert len(x)==m['n']-1
+  G.setdefault(g,dict(m=m))[a]=x
+D={}
+for g,v in sorted(G.items()):
+ m=v['m'];c=m['c'];i=c-1 if c else None
+ x=np.stack([v[a][:,1] for a in ['EX','Q9','HX']],1).astype(float)
+ if m['c_is_te']:assert np.isclose(x[i,0],v['EX'][i,0])
+ y=x[:i];b=y[y[:,0]>=np.log(.01)];h=np.log(np.exp(y).sum(0))
+ def dif(t):return np.array([t[1]-t[0],t[2]-t[0],t[1]-t[2]])
+ D[g]=dict(t=m['task'],c=c,te=m['c_is_te'],l=dif(x[i]) if m['c_is_te'] else None,b=dif(b.mean(0)) if len(b) else None,h=dif(h),e=h[0],n=len(b),high=sum(y[:,0]>=np.log(.1)),y=y,k=(v['Q9'][:,4]-v['HX'][:,4]).mean())
+def ci(x):
+ x=np.array(x);r=np.random.default_rng(0);return np.round(np.stack([x.mean(0),*np.percentile(x[r.integers(len(x),size=(10000,len(x)))].mean(1),[2.5,97.5],axis=0)]).T,4)
+P,B,C,M,O,L=[[g for g,v in D.items() if g.startswith(s) and fn(v)] for s,fn in [('P',lambda v:v['te']),('Bh',bool),('Bq',bool),('M',bool),('O',lambda v:not v['c']),('O',lambda v:v['c'])]]
+def get(S,k):return np.array([D[g][k] for g in S if D[g][k] is not None])
+for S in [O,P,M,B,C]:
+ print(S[0])
+ for t in [.01,.1]:
+  a=[];b=[]
+  for g in S:
+   y=D[g]['y'];z=y[y.max(1)>=np.log(t)]
+   if len(z):a.append(z.mean(0)[1:]-z.mean(0)[0]);b.append(np.exp(z).sum(0))
+  print(t,len(a),ci(a),np.sum(b,0).round(3))
+for a in ['Q9x2','Q9xH','Q9fc']:
+ print(a,ci([(G[g][a][:len(D[g]['y']),1]-D[g]['y'][:,1])[D[g]['y'][:,0]>=np.log(.01)].mean() for g in P if D[g]['n']]),ci([G[g][a][D[g]['c']-1,1]-G[g]['Q9'][D[g]['c']-1,1] for g in P]))
+for E in [O,[g for g in O if D[g]['n']],[g for g in O if not D[g]['n']]]:
+ for inc in [0,1]:
+  vals=[]
+  for g in E:
+   f='Ph'+g[2:];i=D[f]['c']-1+inc; vals.append([D[g]['e']-D[f]['e'],np.log(np.exp(D[g]['y'][:i,0]).sum())-np.log(np.exp(G[f]['EX'][:i,1]).sum())])
+  print(len(E),inc,ci(vals))
+for g in O:
+ if D[g]['high']:
+  y=D[g]['y'];print(g,(np.where(y[:,0]>=np.log(.1))[0]+1).tolist())
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 2010ms:
+Oq_s2fz187183
+0.01 16 [[-1.001  -1.754  -0.3736]
+ [-0.0255 -1.0771  0.7622]] [16.77  15.629 31.841]
+0.1 11 [[-0.6628 -1.1487 -0.1956]
+ [ 0.3231 -0.1503  0.8275]] [15.882 14.509 27.057]
+Ph_s2fz187084
+0.01 29 [[-0.7673 -1.181  -0.3744]
+ [-0.1884 -0.8387  0.4176]] [14.403 10.917 16.32 ]
+0.1 21 [[-0.4101 -0.8481 -0.0381]
+ [ 0.2349 -0.3743  0.814 ]] [13.314 10.405 15.32 ]
+Mq_s2fz187323
+0.01 11 [[-0.7515 -1.2791 -0.3124]
+ [-0.1542 -1.2007  0.6731]] [4.705 2.865 6.051]
+0.1 10 [[-0.5367 -0.934  -0.1902]
+ [ 0.3719 -0.1064  0.8737]] [4.448 2.741 5.751]
+Bh_s2fz187100
+0.01 16 [[-0.0834 -0.5684  0.4132]
+ [ 0.7983  0.1869  1.4499]] [3.245 2.35  4.778]
+0.1 11 [[ 0.0562 -0.5107  0.591 ]
+ [ 0.9794  0.3295  1.5875]] [2.361 1.998 3.962]
+Bq_s2fz187100
+0.01 16 [[-0.2143 -0.5911  0.1926]
+ [ 0.9909  0.4793  1.5487]] [5.952 4.619 9.958]
+0.1 13 [[-0.1905 -0.7918  0.4412]
+ [ 1.1253  0.389   1.9561]] [5.49  4.335 9.317]
+Q9x2 [-0.3186 -0.5446 -0.066 ] [-0.469  -0.6014 -0.3409]
+Q9xH [1.3192 0.9151 1.7651] [0.3901 0.2099 0.592 ]
+Q9fc [0. 0. 0.] [-0.0067 -0.0415  0.0263]
+31 0 [[-1.2055 -2.8248  0.3905]
+ [-4.0176 -5.1918 -2.795 ]]
+31 1 [[-1.2055 -2.8248  0.3905]
+ [-6.1067 -6.9883 -5.136 ]]
+15 0 [[ 2.4101  0.8935  3.8294]
+ [-2.718  -4.3463 -0.9983]]
+15 1 [[ 2.4101  0.8935  3.8294]
+ [-4.7534 -6.21   -3.2536]]
+16 0 [[-4.5952 -6.0799 -3.0585]
+ [-5.236  -6.6801 -3.773 ]]
+16 1 [[-4.5952 -6.0799 -3.0585]
+ [-7.3754 -8.1559 -6.6565]]
+Oq_s2fz187245 [8921, 10111, 10383, 11006, 14849]
+Oq_s2fz187289 [10732, 11659, 11775, 11803, 11964, 12313, 12757, 14343, 14976]
+Oq_s2fz187302 [4392, 6158, 7597, 7607, 12958, 13837, 13980, 15539, 15830, 16331]
+Oq_s2fz187397 [11537, 12179, 12791, 14603]
+Oq_s2fz187402 [12169, 15254]
+Oq_s2fz187409 [15235, 16070]
+Oq_s2fz187456 [16131]
+Oq_s2fz187461 [13562]
+Oq_s2fz187476 [14320, 15065]
+Oq_s2fz187498 [16167, 16178]
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; grep -nE 'rand|draw|samp|gumb|next|tok|seed' code/br187s4.py; for f in "'$D/out/{ex/ex_07,s2/HX_s2f_00}.jsonl; do grep -m1 '"'{' "'$f |cut -c1-450; grep -m1 '"'{' "'$f|tail -c 400; done; ls $D/out/ex; grep -nE '"'TEMP|temp|TOP|sampl' code/br187*.py | head -20" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 0ms:
+5:  col 0 log p(forced token)   1 log p(</think>)   2 log p(<|im_end|>)   3 entropy   4 KL(klref || row)   5 Q9 phase before the write (-1: no arm)
+6:  col 6 argmax token id       7 log p(argmax)     8 sampler pick == forced token (the row's own seeded stage-2 sampler; 1/0)
+7:Outputs: OUT (one json line per row: rid, group, meta, arm cfg, steps, first_div = first n where the sampler pick != the forced token),
+30:    model, tok, rt, wck = lib97.load(); att = H.Engine(model).att
+32:    eng, ctx = EI.build(model, tok, att, label, kv_pick, state, graph=False)
+33:    TE = tok.convert_tokens_to_ids('</think>'); IM = M.IM_END; EOS = tok.eos_token_id
+34:    assert (TE, IM) == (TE_ID, IM_ID), ('token ids differ from the spec builder', TE, IM)
+49:            g = torch.Generator().manual_seed(int(x['seed']))
+56:            tk = int(x['hist'][0]); it['_gen'].append(tk); it['next'] = tk; its.append(it)
+95:            toks = torch.full((MF,), eng.pad_id, dtype=torch.long); toks[live] = torch.tensor([sl.items[r]['next'] for r in live], dtype=torch.long)
+96:            lg = eng.step(sl, toks, MF); steps += 1
+105:            samp = smp(lg.reshape(MF, -1), [(sl.items[r], len(sl.items[r]['_gen'])) if sl.items[r] is not None else None for r in range(MF)])
+111:                it = sl.items[r]; n = len(it['_gen']); ft = int(forced[r]); sp = int(samp[r])
+114:                it['_gen'].append(ft); it['next'] = ft
+126:                                    complete=len(it['_gen']) == x['n_end'], first_div=it['first_div'], seed=x['seed'])) + '\n')
+131:                cols=['lp_forced', 'lp_think_end', 'lp_im_end', 'entropy', 'kl_ref', 'phase', 'argmax_id', 'lp_argmax', 'sample_eq_forced'])
+{"rid": "s2m304467_EE", "group": "s2m304467", "t_b": 1, "after": "free", "kind": "Q", "actions": ["stopq@0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23"], "sched": [], "arm": null, "probe": 0, "prompt_ids": [248045, 846, 198, 34, 71735, 314, 10264, 220, 17, 321, 220, 18, 513, 66029, 66338, 321, 513, 4086, 6041, 16917, 539, 264, 4688, 12307, 11, 430, 6625, 303, 279, 6851, 13, 7145, 279, 2982, 314, 279, 88603, 5364, 13, 16888, 678, 4
+.2399, -22.068, 0.7393, 0.0], [-0.001, -25.7276, -25.751, 0.0096, 0.0], [-1.0476, -24.2703, -21.6648, 1.5928, 0.0], [-1.0279, -28.2623, -25.8629, 1.0844, 0.0]], "stopped": false, "arm_stats": null, "meta": {"item": "mathtrain|geometry|132", "idx": 304467, "task": "math", "gold": "12\\pi", "label": "fresh", "plan": "HX1017", "bin": "12-16K", "level": "Level 2", "subject": "geometry", "arm": "EE"}}
+{"rid": "s2fz187000", "group": "s2fz187000", "t_b": 1, "after": "free", "kind": "Q", "actions": [], "sched": [], "arm": null, "probe": 0, "prompt_ids": [248045, 846, 198, 2, 12996, 57986, 4558, 3733, 513, 220, 18, 14533, 11, 47193, 220, 16, 310, 220, 18, 494, 2047, 310, 1245, 11, 430, 3753, 494, 3808, 279, 8329, 13, 8618, 3626, 369, 23598, 539, 264, 2086, 1637, 13, 8618, 3626, 682, 264, 4752, 6816, 364, 1754, 314, 279, 2614, 16935, 25, 198, 471, 
+98, 285, 333, 198, 262, 333, 198, 92, 198, 71093, 248046], "stat_from": 0, "st": [], "stopped": true, "meta": {"item": "zebra|e187-2x2-0", "idx": 187000, "task": "zebra", "gold": {"header": ["House", "Name", "CarModel"], "rows": [["1", "Bob", "chevrolet silverado"], ["2", "Carol", "toyota camry"]]}, "label": "fresh", "plan": "HX1017", "bin": null, "level": "zebra", "subject": "2*2", "arm": "HX"}}
+ex_02.jsonl
+ex_02.jsonl.info.json
+ex_05.jsonl
+ex_05.jsonl.info.json
+ex_07.jsonl
+ex_07.jsonl.info.json
+ex_smoke.jsonl
+ex_smoke.jsonl.info.json
+code/br187s4.py:6:  col 6 argmax token id       7 log p(argmax)     8 sampler pick == forced token (the row's own seeded stage-2 sampler; 1/0)
+code/br187s4.py:7:Outputs: OUT (one json line per row: rid, group, meta, arm cfg, steps, first_div = first n where the sampler pick != the forced token),
+code/br187s4.py:131:                cols=['lp_forced', 'lp_think_end', 'lp_im_end', 'entropy', 'kl_ref', 'phase', 'argmax_id', 'lp_argmax', 'sample_eq_forced'])
+
+exec
+/bin/bash -lc "cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; grep -nE 'smp|TE_ID' code/br187s4.py; ls "'$D/out/s2 |grep '"'s2f.*jsonl"'$'"'|tail; grep -m1 '{' "'$D/out/s2/HX_s2f_00.jsonl |grep -oE '"'\"[a-zA-Z_]+\":' |head -25; grep -nE 'cap|stopped' code/mkspecs187s4.py |head" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 0ms:
+23:TE_ID, IM_ID = 248069, 248046
+34:    assert (TE, IM) == (TE_ID, IM_ID), ('token ids differ from the spec builder', TE, IM)
+35:    smp = ET.Sampler('prod')
+54:            tk = int(smp(lg.view(1, -1), [(it, 0)])[0])
+105:            samp = smp(lg.reshape(MF, -1), [(sl.items[r], len(sl.items[r]['_gen'])) if sl.items[r] is not None else None for r in range(MF)])
+HX_s2f_04.jsonl
+HX_s2f_05.jsonl
+HX_s2f_06.jsonl
+Q9_s2f_00.jsonl
+Q9_s2f_01.jsonl
+Q9_s2f_02.jsonl
+Q9_s2f_03.jsonl
+Q9_s2f_04.jsonl
+Q9_s2f_05.jsonl
+Q9_s2f_06.jsonl
+"rid":
+"group":
+"t_b":
+"after":
+"kind":
+"actions":
+"sched":
+"arm":
+"probe":
+"prompt_ids":
+"seed":
+"n_end":
+"gen":
+"stat_from":
+"st":
+"stopped":
+"meta":
+"item":
+"idx":
+"task":
+"gold":
+"header":
+"rows":
+"label":
+"plan":
+4:  results/rows_{HX,Q9}_{math,zebra}.jsonl  (r32 scorer rows: id, task, seed, gen_ids, hit_cap)
+10:  P  primary   Q9-only-cap pairs (Q9 hit the 16,384 cap, HX closed): forced text = the HX generation.         arms EX HX Q9 Q9x2 Q9xH Q9fc
+13:  M  mirror    HX-only-cap pairs (HX capped, Q9 closed): forced text = the Q9 generation.                     arms EX HX Q9
+14:  O  own       Q9-only-cap pairs, forced text = the Q9 (capped) generation: missed closes on the failing trajectory.  arms EX HX Q9
+72:    for i, d in R.items(): cat.setdefault((d['HX']['hit_cap'], d['Q9']['hit_cap']), []).append(i)
+91:                           closed=ti['closed'], hx_cap=d['HX']['hit_cap'], q9_cap=d['Q9']['hit_cap']))
+121:                              hx=dict(cap=R[i]['HX']['hit_cap'], n=len(R[i]['HX']['gen_ids']), c=first(R[i]['HX']['gen_ids'], TE)),
+122:                              q9=dict(cap=R[i]['Q9']['hit_cap'], n=len(R[i]['Q9']['gen_ids']), c=first(R[i]['Q9']['gen_ids'], TE)),
+124:    lst = dict(source=a.root, token_ids=dict(think_end=TE, im_end=IM, eos=EOT), counts_by_cap_HX_Q9=counts,
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; cd $D/out; ls ex; python -B - <<'"'PY'
+import subprocess,glob,json,collections
+A={}
+for f in glob.glob('s2/*_s2f_0?.jsonl')+glob.glob('ex/ex_0?.jsonl'):
+ for line in subprocess.Popen(['grep','\"label\": \"fresh\"',f],stdout=subprocess.PIPE).stdout:
+  x=json.loads(line);m=x['meta'];a=m['arm'];g=x['group'];t=x['gen'];A.setdefault(g,{})[a]=(len(t)==16384,248069 in t,m['task'],x['seed'])
+print(len(A))
+for task in ['math','zebra',None]:
+ V=[v for v in A.values() if not task or v['HX'][2]==task]
+ print(task,collections.Counter((v['HX'][0],v['Q9'][0]) for v in V))
+ W=[v for v in V if 'EE' in v];print(len(W),collections.Counter((v['HX'][0],v['Q9'][0],v['EE'][0]) for v in W))
+ print(collections.Counter(v['HX' if v['HX'][0] else 'Q9'][1] for v in V if v['HX'][0]"'!=v['"'Q9'][0] and v['HX'][0]))
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ exited 1 in 2501ms:
+ex_02.jsonl
+ex_02.jsonl.info.json
+ex_05.jsonl
+ex_05.jsonl.info.json
+ex_07.jsonl
+ex_07.jsonl.info.json
+ex_smoke.jsonl
+ex_smoke.jsonl.info.json
+634
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "<stdin>", line 8, in <listcomp>
+KeyError: 'HX'
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; cd $D/out; python -B - <<'"'PY'
+import subprocess,glob,json,collections
+A={}
+for f in glob.glob('s2/*_s2f_0?.jsonl')+glob.glob('ex/ex_0?.jsonl'):
+ for line in subprocess.Popen(['grep','\"label\": \"fresh\"',f],stdout=subprocess.PIPE).stdout:
+  x=json.loads(line);m=x['meta'];a=f.split('/')[1].split('_')[0] if f.startswith('s2') else 'EE';g=x['group'];t=x['gen'];A.setdefault(g,{})[a]=(len(t)==16384,248069 in t,m['task'],x['seed'])
+print(len(A))
+for task in ['math','zebra',None]:
+ V=[v for v in A.values() if not task or v['HX'][2]==task]
+ print(task,collections.Counter((v['HX'][0],v['Q9'][0]) for v in V))
+ W=[v for v in V if 'EE' in v];print(len(W),collections.Counter((v['HX'][0],v['Q9'][0],v['EE'][0]) for v in W))
+ print(collections.Counter(v['HX' if v['HX'][0] else 'Q9'][1] for v in V if v['HX'][0]"'!=v['"'Q9'][0] and v['HX'][0]))
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ exited 1 in 2457ms:
+634
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "<stdin>", line 8, in <listcomp>
+KeyError: 'HX'
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; cd $D/out; for f in s2/HX_s2f_0?.jsonl; do grep -c '"'\"label\": \"fresh\"' "'$f; grep -m1 '"'{' "'$f |tail -c 230; done; ls ex' in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 0ms:
+78
+ "gold": {"header": ["House", "Name", "CarModel"], "rows": [["1", "Bob", "chevrolet silverado"], ["2", "Carol", "toyota camry"]]}, "label": "fresh", "plan": "HX1017", "bin": null, "level": "zebra", "subject": "2*2", "arm": "HX"}}
+78
+1, "task": "zebra", "gold": {"header": ["House", "Name", "HairColor"], "rows": [["1", "Peter", "blonde"], ["2", "Carol", "red"]]}, "label": "fresh", "plan": "HX1017", "bin": null, "level": "zebra", "subject": "2*2", "arm": "HX"}}
+78
+7002, "task": "zebra", "gold": {"header": ["House", "Name", "Animal"], "rows": [["1", "Arnold", "horse"], ["2", "Alice", "cat"]]}, "label": "fresh", "plan": "HX1017", "bin": null, "level": "zebra", "subject": "2*2", "arm": "HX"}}
+78
+7003, "task": "zebra", "gold": {"header": ["House", "Name", "Food"], "rows": [["1", "Eric", "stew"], ["2", "Carol", "stir fry"]]}, "label": "fresh", "plan": "HX1017", "bin": null, "level": "zebra", "subject": "2*2", "arm": "HX"}}
+78
+04, "task": "zebra", "gold": {"header": ["House", "Name", "Mother"], "rows": [["1", "Eric", "Sarah"], ["2", "Carol", "Janelle"]]}, "label": "fresh", "plan": "HX1017", "bin": null, "level": "zebra", "subject": "2*2", "arm": "HX"}}
+78
+": 187005, "task": "zebra", "gold": {"header": ["House", "Name", "Pet"], "rows": [["1", "Arnold", "dog"], ["2", "Eric", "fish"]]}, "label": "fresh", "plan": "HX1017", "bin": null, "level": "zebra", "subject": "2*2", "arm": "HX"}}
+78
+06, "task": "zebra", "gold": {"header": ["House", "Name", "HairColor"], "rows": [["1", "Arnold", "red"], ["2", "Carol", "gray"]]}, "label": "fresh", "plan": "HX1017", "bin": null, "level": "zebra", "subject": "2*2", "arm": "HX"}}
+ex_02.jsonl
+ex_02.jsonl.info.json
+ex_05.jsonl
+ex_05.jsonl.info.json
+ex_07.jsonl
+ex_07.jsonl.info.json
+ex_smoke.jsonl
+ex_smoke.jsonl.info.json
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; ls $D/out/s2 |grep '"'HX.*jsonl"'$'"'; grep -nE 'fresh|s2_' code/score187fresh.py |head" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 0ms:
+HX_s2_00.jsonl
+HX_s2_01.jsonl
+HX_s2f_00.jsonl
+HX_s2f_01.jsonl
+HX_s2f_02.jsonl
+HX_s2f_03.jsonl
+HX_s2f_04.jsonl
+HX_s2f_05.jsonl
+HX_s2f_06.jsonl
+1:"""E-0187 stage-2 PRIMARY scorer (prereg_s2.md Addenda A + B, review 1222-0345 B1): the all-fresh paired set.
+2:Joins the s2 outputs (ONLY the 88 fresh MATH rows, identified by the items_stage2.json fresh_math idx list AND meta.label == 'fresh') and the s2f
+3:outputs (546 fresh generated Zebra, items_stage2_fresh.json) by arm (HX, Q9) and item id (rid); asserts exactly 634 paired items with both arms
+7:(unstratified) item resampling; a fresh generator per interval, so every interval is reproducible on its own).
+12:length bin, and sustained tok/s per arm and GPU type over the jobs whose rows enter (s2: only s2_00 (52 fresh MATH) and s2_01 (36) hold fresh rows;
+15:usage: score187fresh.py OUTDIR [--src DIR] [--items F] [--items-fresh F] [--score169 F] [--tok PATH|ids]
+16:  defaults are the container paths; --score169 / --tok exist for the unit test (code/test_score187fresh.py) only."""
+40:def select(items, items_fresh, s2, s2f):
+41:    """the 634 fresh pairs: {rid: (task, idx)}; asserts the exact sets in both arms"""
+42:    fm = {int(x['idx']): x for x in items['fresh_math']}; fz = {int(x['idx']): x for x in items_fresh['fresh_zebra']}
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; cd $D/out; python -B - <<'"'PY'
+import subprocess,glob,json,collections
+A={}
+for f in glob.glob('s2/*_s2*_0?.jsonl')+glob.glob('ex/ex_0?.jsonl'):
+ for line in subprocess.Popen(['grep','\"label\": \"fresh\"',f],stdout=subprocess.PIPE).stdout:
+  x=json.loads(line);m=x['meta'];a=f.split('/')[1].split('_')[0] if f.startswith('s2') else 'EE';g=x['group'];t=x['gen'];A.setdefault(g,{})[a]=(len(t)==16384,248069 in t,m['task'],x['seed'])
+print(len(A))
+for task in ['math','zebra',None]:
+ V=[v for v in A.values() if not task or v['HX'][2]==task]
+ print(task,collections.Counter((v['HX'][0],v['Q9'][0]) for v in V))
+ W=[v for v in V if 'EE' in v];print(len(W),collections.Counter((v['HX'][0],v['Q9'][0],v['EE'][0]) for v in W))
+ print(collections.Counter(v['HX' if v['HX'][0] else 'Q9'][1] for v in V if v['HX'][0]"'!=v['"'Q9'][0] and v['HX'][0]))
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 2695ms:
+634
+math Counter({(False, False): 56, (True, True): 22, (False, True): 8, (True, False): 2})
+88 Counter({(False, False, False): 53, (True, True, False): 13, (True, True, True): 9, (False, True, False): 6, (False, False, True): 3, (True, False, False): 2, (False, True, True): 2})
+Counter({False: 2})
+zebra Counter({(False, False): 449, (True, True): 54, (False, True): 29, (True, False): 14})
+156 Counter({(False, False, False): 128, (True, True, True): 9, (False, True, False): 8, (True, True, False): 7, (True, False, False): 4})
+Counter({False: 11, True: 3})
+None Counter({(False, False): 505, (True, True): 76, (False, True): 37, (True, False): 16})
+244 Counter({(False, False, False): 181, (True, True, False): 20, (True, True, True): 18, (False, True, False): 14, (True, False, False): 6, (False, False, True): 3, (False, True, True): 2})
+Counter({False: 13, True: 3})
+
+codex
+The average over all 31 texts hides a split. Q9 falls below EX on texts with plausible closing opportunities and exceeds EX where both probabilities are tiny. I also found partial exact-state free generations and will verify which items and seeds match.
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; cd $D/out; ls ex; cat ex/ex_07.jsonl.info.json; python -B - <<'"'PY'
+import subprocess,glob,json,collections
+A={}
+for f in glob.glob('s2/*_s2*_0?.jsonl')+glob.glob('ex/ex_0?.jsonl'):
+ for line in subprocess.Popen(['grep','\"label\": \"fresh\"',f],stdout=subprocess.PIPE).stdout:
+  x=json.loads(line);m=x['meta'];a=f.split('/')[1].split('_')[0] if f.startswith('s2') else 'EE';g=x['group'];t=x['gen'];A.setdefault(g,{})[a]=(len(t)==16384,248069 in t,m['task'],x['seed'],x['prompt_ids'])
+print(len(A))
+
+print(sum(v['EE'][3:]"'!=v['"'HX'][3:] or v['EE'][3:]"'!=v['"'Q9'][3:] for v in A.values() if 'EE' in v))
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 2906ms:
+ex_02.jsonl
+ex_02.jsonl.info.json
+ex_05.jsonl
+ex_05.jsonl.info.json
+ex_07.jsonl
+ex_07.jsonl.info.json
+ex_smoke.jsonl
+ex_smoke.jsonl.info.json
+{"wall": 858.0042209625244, "steps": 16383, "rows": 88, "MF": 88, "Tmax": 17408, "gpu": "NVIDIA L40S", "peak_gib": 25.619304180145264, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}634
+0
+
+exec
+/bin/bash -lc 'cd ../..; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0187; cd $D/out/s4; python -B - <<'"'PY'
+import numpy as np,json,glob,subprocess,collections
+G={}
+for f in sorted(glob.glob('s4[ab]_0?.jsonl')):
+ z=np.load(f+'.npz')
+ for l in subprocess.check_output(['grep','\"complete\": true',f]).splitlines():
+  r=json.loads(l);m=r['meta'];g=r['group'];a=m['arm'];x=z[r['rid']]; assert len(x)==m['n']-1
+  G.setdefault(g,dict(m=m))[a]=x
+D={}
+for g,v in sorted(G.items()):
+ m=v['m'];c=m['c'];i=c-1 if c else None
+ x=np.stack([v[a][:,1] for a in ['EX','Q9','HX']],1).astype(float)
+ if m['c_is_te']:assert np.isclose(x[i,0],v['EX'][i,0])
+ y=x[:i];b=y[y[:,0]>=np.log(.01)];h=np.log(np.exp(y).sum(0))
+ def dif(t):return np.array([t[1]-t[0],t[2]-t[0],t[1]-t[2]])
+ D[g]=dict(t=m['task'],c=c,te=m['c_is_te'],l=dif(x[i]) if m['c_is_te'] else None,b=dif(b.mean(0)) if len(b) else None,h=dif(h),e=h[0],n=len(b),high=sum(y[:,0]>=np.log(.1)),y=y,k=(v['Q9'][:,4]-v['HX'][:,4]).mean())
+def ci(x):
+ x=np.array(x);r=np.random.default_rng(0);return np.round(np.stack([x.mean(0),*np.percentile(x[r.integers(len(x),size=(10000,len(x)))].mean(1),[2.5,97.5],axis=0)]).T,4)
+P,B,C,M,O,L=[[g for g,v in D.items() if g.startswith(s) and fn(v)] for s,fn in [('P',lambda v:v['te']),('Bh',bool),('Bq',bool),('M',bool),('O',lambda v:not v['c']),('O',lambda v:v['c'])]]
+def get(S,k):return np.array([D[g][k] for g in S if D[g][k] is not None])
+for t in ['math','zebra']:
+ E=[g for g in P if D[g]['t']==t];print(t,ci(get(E,'l')))
+for g in ['Oq_s2fz187409','Oq_s2fz187302']:
+ y=D[g]['y'];i=y[:,0].argmax();print(g,i+1,np.exp(y[i]))
+print(sum((np.where(D[g]['y'][:,0]>=np.log(.1))[0]+1>D['Ph'+g[2:]]['c']).sum() for g in O))
+print(ci([D[g]['e']-D['Ph'+g[2:]]['e'] for g in O if 'Ph'+g[2:] in P]))
+print([g for g in P if D[g]['l'][1]>0].__len__())
+
+PY" in /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0187/reads/a1
+ succeeded in 1738ms:
+math [[ 0.3701  0.1385  0.6256]
+ [ 0.5302  0.0569  1.1171]
+ [-0.1602 -0.5007  0.099 ]]
+zebra [[-0.2045 -0.4575  0.0275]
+ [ 0.4971  0.1723  0.8415]
+ [-0.7016 -1.0481 -0.3923]]
+Oq_s2fz187409 15235 [0.34784093 0.02296003 0.26807442]
+Oq_s2fz187302 15830 [0.74560713 0.58466986 0.84559103]
+35
+[-1.2308 -2.9127  0.4506]
+29
+
+codex
+**Pursue the trajectory explanation first, while retaining a targeted closing-aware test.** HX1017+quad has a clear upward closing bias relative to EX. Q9 also suppresses some genuine closing opportunities. The aggregate comparison conceals that second mechanism.
+
+### What the paired records show
+
+Mean differences in log probability of `</think>`, with 95% item-bootstrap intervals:
+
+| Setting | Q9 − EX | HX − EX |
+|---|---:|---:|
+| HX close, 36 Q9-only caps | −0.077 [−0.294, 0.125] | +0.505 [0.232, 0.800] |
+| Q9 close, 16 HX-only caps | −0.172 [−0.371, −0.0002] | +0.263 [0.118, 0.411] |
+| Q9 capped texts, 31 without closure, log integrated hazard | +0.097 [−0.236, 0.410] | +0.953 [0.616, 1.284] |
+
+The mirror matters because Q9 generated those closing tokens, yet HX still assigns them higher probability. The primary Q9−HX deficit survives the both-closed selection correction at −0.369 [−0.712, −0.059].
+
+**Exploratory split by opportunity.** Among the 31 never-closing Q9 texts, 16 never reach even 1% EX closing probability. Their mean summed probabilities are EX 0.0024, Q9 0.0038, HX 0.0081. These negligible probabilities contribute strongly to the average log ratio.
+
+On the other 15 texts, Q9−EX log integrated hazard is −0.594 [−0.991, −0.217]. At Zebra 187409, position 15,235, EX assigns 34.8%, Q9 2.3%, HX 26.8%. The deficit survives selecting positions where **any** arm reaches 10%, reducing EX-selection bias.
+
+Timing also implicates trajectory. Of 38 positions reaching 10% EX probability on never-closing Q9 texts, 35 occur after the paired HX close. Six additional Q9 caps emitted `</think>` but exhausted the answer budget.
+
+The intervention supports a specific local mechanism. Restoring wider heads raises candidate log probability by 1.319 [0.915, 1.765], while restoring 2-bit heads lowers it by 0.319. This measures state replacement, including exact inputs.
+
+I also found partial free EX records, outside the five requested runs. Across the 244 available matched prompts and seeds, EX capped 23 times, HX 44 and Q9 54. This preliminary comparison favors additional trajectory error. The remaining 390 items were unavailable at inspection. Forced probabilities are raw softmax values, and EX starts from the shared stored prompt state.
+
+```text
+answer: HX excess dominates at observed closes (+0.505 vs Q9 −0.077 nats relative to EX), but Q9 suppresses closing on opportunity-bearing capped texts (−0.594 log hazard).
+from: out/s4/s4a_0[012], s4b_0[01] JSONL+NPZ, paired column 1 at c−1 and log sums before closure. 37 Q9-only caps = 6 late closes + 16 without EX≥1% + 15 with opportunities. Partial out/ex/ex_{02,05,07} paired against out/s2.
+rival: Generator and failure selection can magnify local suppression. Near-zero aggregate log hazard difference does not establish Q9 equivalence.
+next: Complete the 634-item free EX pairing. If Q9 caps significantly more than EX, prioritize trajectory diagnostics and wider-head restoration. If Q9 tracks EX and HX caps less, prioritize HX’s early-closing bias. Otherwise retain both mechanisms as unresolved.
+```
+tokens used
+32,265
+**Pursue the trajectory explanation first, while retaining a targeted closing-aware test.** HX1017+quad has a clear upward closing bias relative to EX. Q9 also suppresses some genuine closing opportunities. The aggregate comparison conceals that second mechanism.
+
+### What the paired records show
+
+Mean differences in log probability of `</think>`, with 95% item-bootstrap intervals:
+
+| Setting | Q9 − EX | HX − EX |
+|---|---:|---:|
+| HX close, 36 Q9-only caps | −0.077 [−0.294, 0.125] | +0.505 [0.232, 0.800] |
+| Q9 close, 16 HX-only caps | −0.172 [−0.371, −0.0002] | +0.263 [0.118, 0.411] |
+| Q9 capped texts, 31 without closure, log integrated hazard | +0.097 [−0.236, 0.410] | +0.953 [0.616, 1.284] |
+
+The mirror matters because Q9 generated those closing tokens, yet HX still assigns them higher probability. The primary Q9−HX deficit survives the both-closed selection correction at −0.369 [−0.712, −0.059].
+
+**Exploratory split by opportunity.** Among the 31 never-closing Q9 texts, 16 never reach even 1% EX closing probability. Their mean summed probabilities are EX 0.0024, Q9 0.0038, HX 0.0081. These negligible probabilities contribute strongly to the average log ratio.
+
+On the other 15 texts, Q9−EX log integrated hazard is −0.594 [−0.991, −0.217]. At Zebra 187409, position 15,235, EX assigns 34.8%, Q9 2.3%, HX 26.8%. The deficit survives selecting positions where **any** arm reaches 10%, reducing EX-selection bias.
+
+Timing also implicates trajectory. Of 38 positions reaching 10% EX probability on never-closing Q9 texts, 35 occur after the paired HX close. Six additional Q9 caps emitted `</think>` but exhausted the answer budget.
+
+The intervention supports a specific local mechanism. Restoring wider heads raises candidate log probability by 1.319 [0.915, 1.765], while restoring 2-bit heads lowers it by 0.319. This measures state replacement, including exact inputs.
+
+I also found partial free EX records, outside the five requested runs. Across the 244 available matched prompts and seeds, EX capped 23 times, HX 44 and Q9 54. This preliminary comparison favors additional trajectory error. The remaining 390 items were unavailable at inspection. Forced probabilities are raw softmax values, and EX starts from the shared stored prompt state.
+
+```text
+answer: HX excess dominates at observed closes (+0.505 vs Q9 −0.077 nats relative to EX), but Q9 suppresses closing on opportunity-bearing capped texts (−0.594 log hazard).
+from: out/s4/s4a_0[012], s4b_0[01] JSONL+NPZ, paired column 1 at c−1 and log sums before closure. 37 Q9-only caps = 6 late closes + 16 without EX≥1% + 15 with opportunities. Partial out/ex/ex_{02,05,07} paired against out/s2.
+rival: Generator and failure selection can magnify local suppression. Near-zero aggregate log hazard difference does not establish Q9 equivalence.
+next: Complete the 634-item free EX pairing. If Q9 caps significantly more than EX, prioritize trajectory diagnostics and wider-head restoration. If Q9 tracks EX and HX caps less, prioritize HX’s early-closing bias. Otherwise retain both mechanisms as unresolved.
+```

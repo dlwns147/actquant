@@ -3,9 +3,9 @@ score187fresh does, joins pu_{HX,Q9}_{task}.jsonl of r32 by item, paired bootstr
 import sys, os, json, glob, subprocess
 import numpy as np
 sys.path.insert(0, 'code'); import score187fresh as S
-A = [a for a in open('code/score187fresh.py').read().split("'") if 'score169' in a and a.endswith('.py')]; od = sys.argv[1]; S169 = A[0]
+od = sys.argv[1]; S169 = '/SSD/actquant_rloop/E-0169/p3/score169.py'
 from transformers import AutoTokenizer
-TK = [a for a in open('code/score187fresh.py').read().split("'") if 'Qwen3.5-4B' in a][0]; T = AutoTokenizer.from_pretrained(TK)
+TK = '/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'; T = AutoTokenizer.from_pretrained(TK)
 R = {}
 for f in sorted(glob.glob('out/ex/ex_0?.jsonl')):
     for r in map(json.loads, open(f)): assert r['group'] not in R; R[r['group']] = r
