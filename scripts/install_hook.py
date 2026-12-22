@@ -142,11 +142,10 @@ def guard(path: Path, undo=False) -> None:
 
 def status_hook(path: Path, undo=False) -> None:
     """The hourly status and the act lines in the open lab session (user 12-21; hooks/status-hook.py): SessionStart asks Claude Code to
-    watch process/status.txt and FileChanged shows it; a --watch entry (async, asyncRewake) at SessionStart and Stop puts a review or
-    failure line before the model at once. Idempotent; run with the guard at every session start."""
+    watch process/status.txt and FileChanged shows it; a --watch entry (async, asyncRewake) at Stop puts a review or
+    failure line before the model at once (not at SessionStart: a new session waits for the user's first message, user 12-22). Idempotent; run with the guard at every session start."""
     cmd, wcmd = f"python3 {STATUS}", f"python3 {STATUS} --watch"
-    want = {"SessionStart": [{"type": "command", "command": cmd, "timeout": 10},
-                             {"type": "command", "command": wcmd, "async": True, "asyncRewake": True, "timeout": 604800}],
+    want = {"SessionStart": [{"type": "command", "command": cmd, "timeout": 10}],
             "FileChanged": [{"type": "command", "command": cmd, "timeout": 10}],
             "Stop": [{"type": "command", "command": wcmd, "async": True, "asyncRewake": True, "timeout": 604800}]}
     try:
@@ -189,6 +188,21 @@ def cap_effort(path: Path) -> None:
         t.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
         os.replace(t, path)
     except (OSError, ValueError):
+        pass
+
+
+def agent_model(path: Path) -> None:
+    """An agent started without naming a model runs on Sonnet, not on its session's top model (user 12-22: 9 of 9 actquant agents
+    inherited Opus unsaid, 73% of its spend); a model named in the call still wins. A value already set is the user's. Idempotent."""
+    try:
+        s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
+        if "CLAUDE_CODE_SUBAGENT_MODEL" in s.setdefault("env", {}):
+            return
+        s["env"]["CLAUDE_CODE_SUBAGENT_MODEL"] = "sonnet"
+        t = path.with_name(path.name + ".rloop_tmp")
+        t.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
+        os.replace(t, path)
+    except (OSError, ValueError, AttributeError, TypeError):
         pass
 
 
@@ -254,6 +268,7 @@ def machine(root: str, cwd: str, a) -> int:
     guard(p)
     status_hook(p)
     cap_effort(p)
+    agent_model(p)
     no_push(p, Path(a.global_config).expanduser())
     session_hook(p)
     if root and os.path.isfile(os.path.join(root, "CHARTER.md")):
@@ -296,6 +311,7 @@ def main(argv=None) -> int:
         guard(Path(a.settings).expanduser())
         status_hook(Path(a.settings).expanduser())
         cap_effort(Path(a.settings).expanduser())
+        agent_model(Path(a.settings).expanduser())
         return 0
     ssh_reuse(Path(a.ssh_dir).expanduser(), a.quiet, a.uninstall)
     if a.ssh_only:
@@ -311,6 +327,7 @@ def main(argv=None) -> int:
     if not a.uninstall:
         no_push(p, Path(a.global_config).expanduser())
         cap_effort(p)
+        agent_model(p)
     s = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else {}
     groups = s.setdefault("hooks", {}).setdefault("SessionStart", [])
     mine = lambda h: "kit-hook.sh" in h.get("command", "")

@@ -82,3 +82,11 @@
 - Machine: never kill by pattern (`pkill -f`): the exact pid; anything that computes (over ~10 s, a pool, a loop of workers) as a
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
+- When runs a decision rests on have ended (a claim, a mechanism, which way to go next; not a smoke test), start
+  `lab.py read E-NNNN "<question, and what each outcome means>" --runs rK[,rL]` before you read them yourself: Codex reads the same raw
+  outputs at the same time, blind to your reading (user 12-22). Do not wait for it; when it lands, compare: where the two differ, the
+  records decide, and one notebook line says what changed. Output analysis goes there, not to an agent.
+  for its answer; the only review you wait for), a change of course, a large or irreversible run; while
+  run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (code, derivations; an agent
+  runs on Sonnet unless the call names a model: name opus or fable when that task's reasoning needs it): each agent returns its deliverable with the decisions and open issues needed to continue, then
+  wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's owner, process/owner.json, until it is closed; hooks/status-hook.py):

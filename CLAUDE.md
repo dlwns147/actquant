@@ -31,6 +31,10 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
   its own GPUs); someone else's job on the GPU is not seen.
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.
+- When runs a decision rests on have ended (a claim, a mechanism, which way to go next; not a smoke test), start
+  `lab.py read E-NNNN "<question, and what each outcome means>" --runs rK[,rL]` before you read them yourself: Codex reads the same raw
+  outputs at the same time, blind to your reading (user 12-22). Do not wait for it; when it lands, compare: where the two differ, the
+  records decide, and one notebook line says what changed. Output analysis goes there, not to an agent.
 - A finding you want to report or build on (a gain, a cause, a closed route): write it to a short file with its numbers and where
   they come from, then `lab.py check E-NNNN <file>`: Codex checks it from the raw records. It blocks nothing; report the finding with
   its verdict and level (consistent / problem / unclear; inspected / recomputed / rerun needed). A `problem` or `unclear`: answer it with
@@ -44,7 +48,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   (`--angle <one>` to reopen one direction); add experiments/E-NNNN/facts.md first (incumbent, measured deficit, raw cases) if the
   records do not hold them.
 - Before an important step, Codex astra reviews it (user 12-20): an investigation's plan before its first GPU run (`lab.py run` waits
-  for its answer; the only review you wait for), a change of course, a large or irreversible run, a conclusion you will report; while
+  for its answer; the only review you wait for), a change of course, a large or irreversible run; while
   it runs, go on with independent work. Write the step to a file (question, design,
   comparison, what each result changes, budget), `lab.py review E-NNNN <file>` (low; `--medium` for a large or irreversible step), read
   the answer and record each point taken or not, with why: `lab.py answer E-NNNN vN "<...>"`. It is advice: you decide, and say why.
@@ -63,8 +67,8 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   Fable for a hard derivation or proof, or a design you are stuck on: an Agent call with model "fable", or `CL_MODEL=fable cl
   <folder> <out.md> <log>`. Top models (Opus, Fable, astra) at effort medium or lower. One notebook line per use, with why.
 - You own each investigation: you launch its runs (`lab.py run`), read their results and decide what follows; independent conditions
-  run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (Sonnet agents for bulk code, agents for
-  derivations or independent analyses): each agent returns its deliverable with the decisions and open issues needed to continue, then
+  run at once wherever resources and budget allow. Delegate bounded work freely and in parallel (code, derivations; an agent
+  runs on Sonnet unless the call names a model: name opus or fable when that task's reasoning needs it): each agent returns its deliverable with the decisions and open issues needed to continue, then
   exits. An agent never owns an investigation, never starts a GPU run and never waits on one (sleep, Monitor, polling): a run's end
   reaches you (`ENDED`), not an agent, and an agent's waiting rereads its growing context at every poll. Between runs the investigation
   lives in the notebook and the run records; advance other work meanwhile.
@@ -93,7 +97,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   (id, question, where it stands), Running, Next, Results (checked findings with their level). Keep it current at every turn end; commit
   and push the records (`git add -A && git commit -m ... && git push`).
 - While runs, reviews or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
-  wait to arm. What needs you comes by itself to the session opened last (the project's owner, process/owner.json; hooks/status-hook.py):
+  wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's owner, process/owner.json, until it is closed; hooks/status-hook.py):
   `ENDED` (a run, check, review or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
@@ -109,5 +113,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 09dac08
+- Kit: 9bcc83d
 <!-- /project:kit -->

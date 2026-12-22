@@ -4,8 +4,8 @@ scripts/install_hook.py (no per-project step):
   SessionStart: gives the session's Bash commands the login node's shared limit (env(): scripts/login_cap.sh, 12-22);
   SessionStart: in a project it asks Claude Code to watch <root>/process/status.txt (watchPaths);
   FileChanged:  when the hourly check rewrites it, its lines are shown to the user as a terminal notification (no model turn).
-  --watch (async, asyncRewake; started at SessionStart and at every Stop, one per session): in the project's owning session
-                (owned(): one per project, 12-21) waits for an act line of process/check_news.txt (act()) not yet given, then exits 2 with it, which Claude Code puts before the model at
+  --watch (async, asyncRewake; started at every Stop, one per session, never at SessionStart: a session just opened or cleared does
+                nothing before the user's first message, user 12-22): in the project's owning session (owned(): one per project, 12-21) waits for an act line of process/check_news.txt (act()) not yet given, then exits 2 with it, which Claude Code puts before the model at
                 once: mid-turn, or by waking an idle session (12-21: the 03:45 reviews sat unanswered; the news reached only watch.py,
                 which the researchers did not run). Each line once per session (~/.cache/rloop/watch/<host>-<session>.told); the
                 watcher ends with its session. It runs the hook file as it is now: when the file changes it re-executes itself
@@ -93,15 +93,55 @@ def news(r: str, seen: str) -> str:
 LEASE_H = float(os.environ.get("KIT_OWNER_LEASE_H", "3"))
 
 
-def alive(pid) -> bool:
-    return str(pid).isdigit() and os.path.exists(f"/proc/{pid}")
+def born_at(pid) -> str:
+    """The start time of a process ("" when it is gone): a pid used again by another process is not the same one."""
+    try:
+        return open(f"/proc/{int(pid)}/stat").read().rsplit(")", 1)[1].split()[19]
+    except (OSError, ValueError, TypeError, IndexError):
+        return ""
 
 
-def owned(r: str, sid: str, pid: int, claim: bool, give) -> str:
+def cc_pid() -> int:
+    """The Claude Code process this hook runs under (its parent, or the parent of the shell between them)."""
+    if os.environ.get("KIT_CC_PID"):                    # tests: several sessions under one parent
+        return int(os.environ["KIT_CC_PID"])
+    parent = os.getppid()
+    try:
+        if "claude" in open(f"/proc/{parent}/comm").read().lower():
+            return parent
+        gp = int(open(f"/proc/{parent}/stat").read().rsplit(")", 1)[1].split()[1])
+        return gp if gp > 1 and "claude" in open(f"/proc/{gp}/comm").read().lower() else parent
+    except (OSError, ValueError, IndexError):
+        return parent
+
+
+def clean(sid) -> str:
+    return "".join(c for c in str(sid or "") if c.isalnum() or c in "-_")
+
+
+def current(pid: int, sid: str = "") -> str:
+    """"<session> <time>" a Claude Code process shows now: written at every start, clear and resume (sid given), read by the watchers. A
+    watcher ends when it changes: the session was left, or left and resumed, and waits for the user's message again (12-22)."""
+    import socket
+    f = os.path.join(LOCKS, f"{socket.gethostname().split('.')[0]}-pid{pid}.sid")
+    try:
+        if sid:
+            os.makedirs(LOCKS, exist_ok=True)
+            with open(f + ".tmp", "w") as o:
+                o.write(f"{sid} {time.time()}")
+            os.replace(f + ".tmp", f)
+            return sid
+        return open(f).read().strip()
+    except OSError:
+        return ""
+
+
+def owned(r: str, sid: str, pid: int, give) -> str:
     """One session owns a project's act lines (12-21: two actquant sessions answered the same review with D1 and D2). The lease
-    <root>/process/owner.json {host, sid, pid, renewed} is read, taken and used under one lock: the newest session opened by the user
-    claims it (SessionStart startup / resume / clear, not a compaction); any session takes it when the owner's Claude Code process is gone
-    (same host) or its lease was not renewed for LEASE_H hours (another host). Only the owner's watcher gives lines (give())."""
+    <root>/process/owner.json {host, sid, pid, renewed} is read, taken and used under one lock. It stays with its Claude Code process
+    while that lives (after /clear too); another session takes it, after its own first turn, only when that process is gone (same host)
+    or its lease was not renewed for LEASE_H hours (another host): a second window opened to ask something takes nothing (user 12-22).
+    Only the owner's watcher gives lines (give())."""
     import fcntl
     import socket
     host = socket.gethostname().split(".")[0]
@@ -113,14 +153,15 @@ def owned(r: str, sid: str, pid: int, claim: bool, give) -> str:
                 cur = json.load(open(f))
             except (OSError, ValueError):
                 cur = {}
-            mine = cur.get("sid") == sid and cur.get("host") == host
-            gone = (not cur or (cur.get("host") == host and not alive(cur.get("pid")))
-                    or time.time() - float(cur.get("renewed") or 0) > LEASE_H * 3600)
-            if not (mine or claim or gone):
+            here = cur.get("host") == host
+            born = born_at(cur.get("pid")) if here else ""
+            gone = (not born or cur.get("start", born) != born) if here else time.time() - float(cur.get("renewed") or 0) > LEASE_H * 3600
+            mine = here and not gone and cur.get("pid") == pid
+            if not (mine or gone):
                 return ""
             t = f"{f}.tmp{os.getpid()}"
             with open(t, "w") as o:
-                json.dump({"host": host, "sid": sid, "pid": pid, "renewed": time.time()}, o)
+                json.dump({"host": host, "sid": sid, "pid": pid, "start": born_at(pid), "renewed": time.time()}, o)
             os.replace(t, f)
             return give()
     except OSError:
@@ -135,7 +176,9 @@ def watch(e: dict) -> int:
     r = proj(e.get("cwd") or os.getcwd())
     if not r:
         return 0
-    sid = "".join(c for c in str(e.get("session_id") or os.getppid()) if c.isalnum() or c in "-_")
+    if e.get("hook_event_name") == "SessionStart" and not os.environ.get("KIT_WATCH_EVENT"):
+        return 0                                        # settings from before 12-22; a watcher already running goes on
+    sid = clean(e.get("session_id") or os.getppid())
     key = os.path.join(LOCKS, f"{socket.gethostname().split('.')[0]}-{sid}")
     os.makedirs(LOCKS, exist_ok=True)
     lk = open(key + ".lock", "a")
@@ -148,10 +191,10 @@ def watch(e: dict) -> int:
         gp = int(open(f"/proc/{parent}/stat").read().rsplit(")", 1)[1].split()[1])
     except (OSError, ValueError, IndexError):
         gp = 0
-    cc = gp if gp > 1 and "claude" in (open(f"/proc/{gp}/cmdline", "rb").read().decode(errors="replace").lower()
-                                       if os.path.exists(f"/proc/{gp}/cmdline") else "") else parent
-    claim = (e.get("hook_event_name") == "SessionStart" and e.get("source", "startup") in ("startup", "resume", "clear")
-             and not os.environ.get("KIT_WATCH_EVENT"))
+    cc = cc_pid()
+    shown = current(cc)
+    if shown and shown.split()[0] != sid:
+        return 0
     me = os.path.abspath(__file__)
     born = os.path.getmtime(me)
     while os.getppid() == parent and (gp <= 1 or os.path.exists(f"/proc/{gp}")):
@@ -162,8 +205,9 @@ def watch(e: dict) -> int:
                 os.execv(sys.executable, [sys.executable, me, "--watch"])
         except OSError:
             pass
-        msg = owned(r, sid, cc, claim, lambda: news(r, key + ".told"))
-        claim = False
+        if current(cc) != shown:
+            return 0                                    # /clear or /resume since: this session was left
+        msg = owned(r, sid, cc, lambda: news(r, key + ".told"))
         if msg:
             print(msg, file=sys.stderr)
             return 2
@@ -187,6 +231,8 @@ def main() -> int:
         if r or os.path.isfile(os.path.join(cwd, "UPGRADING.md")):       # a project's session, or the template's own
             env()
         if r:
+            if e.get("source") != "compact":            # a compaction is the same session going on: its watcher stays
+                current(cc_pid(), clean(e.get("session_id")))
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                                      "watchPaths": [os.path.join(os.path.abspath(r), "process", "status.txt")]}}))
     elif ev == "FileChanged":

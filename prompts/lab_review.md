@@ -1,5 +1,4 @@
-You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course,
-a conclusion). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
+You review one step a researcher is about to take: a plan, a start (a run or an investigation) or a decision (a change of course). You do not approve or block it: the researcher reads your answer, records the step chosen and why, and decides.
 
 step.md (this folder) is the step. The project is at @ROOT@; the investigation is @EXP@ (log.md = the notebook, code/, runs/,
 results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.md) and what the records already measured. Read only.
@@ -7,7 +6,7 @@ results.jsonl, checks/). Read the user's goal (CHARTER.md, process/goal_sources.
 What is the best next step toward the goal sentence the step names? Compare the step with the strongest feasible alternative,
 including answering it from results already on record. For a plan with an ideas round below it: whether the gap and hypothesis rest on
 the sources cited (open the ones that matter), the nearest prior and the rival explanation left untested, whether the test can kill the
-hypothesis, and whether the reasons for taking or setting aside each idea hold. For a conclusion: the strongest claim the records support.
+hypothesis, and whether the reasons for taking or setting aside each idea hold.
 No style points, no "more seeds" unless the noise on record makes the result unreadable without them.
 
 End with this block:

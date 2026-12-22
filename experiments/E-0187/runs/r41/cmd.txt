@@ -1,0 +1,1 @@
+bash experiments/E-0187/code/sjobcmd187.sh exfree_1 'bash code/run187ex.sh ex_07 ex_00 ex_01'

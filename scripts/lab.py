@@ -20,6 +20,8 @@ checks; it decides nothing. Run from the project root.
                                  else Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
                                  facts.md if you wrote one, closed investigations), not the notebook: where gain is possible and how to
                                  take it. Default all three angles; --angle for one. Input only: you decide and log what you take.
+  lab.py read E-NNNN "<question, and what each outcome means>" --runs r3,r4   when runs a decision rests on have ended: Codex astra reads
+                                 their raw outputs at the same time as you, blind to your reading (reads/aN/read.md); nothing waits for it.
   lab.py check E-NNNN <finding.md>  an independent check (Codex astra, read-only): consistent / problem / unclear, with the level it reached
                                  (inspected / recomputed / rerun needed). It blocks nothing; the finding is reported with its level.
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while a check runs or is unanswered
@@ -48,6 +50,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LAB_REVIEW_SINCE = 1797753600        # 2026-12-20 17:00 KST: investigations opened before it start without a review
 LAB_IDEAS_SINCE = 1797829200         # 2026-12-21 14:00 KST: investigations opened after it start after a plan review with an ideas round
+LAB_READ_SINCE = 1797935756          # 2026-12-22: runs that end after it get the `lab.py read` hint in their ENDED line (no old line is told again)
 KIT = HERE.parent
 
 
@@ -194,7 +197,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     k = 1 + max([int(m.group(1)) for r in runs(d) if (m := re.search(r"-r(\d+)$", r))] or [0])
     rid, to = f"{e}-r{k}", d / "runs" / f"r{k}"
     to.mkdir(parents=True, exist_ok=True)
-    rev = snapshot(d, to)
+    rev = "" if held else snapshot(d, to)                    # a queued run: taken when it starts (snap), the code may change before
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     line = cmd[0] if len(cmd) == 1 else shlex.join(cmd)        # one word = a shell line; several = argv, kept word for word
     (to / "cmd.txt").write_text(line + "\n")
@@ -204,7 +207,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     GPU_LOCKS.mkdir(parents=True, exist_ok=True)
     wait = "".join(f'exec {9 + i}>{shlex.quote(str(GPU_LOCKS / x.replace(":", "_")))}.lock; flock {9 + i}; ' for i, x in enumerate(held))
     wait = (f'echo "QUEUED {",".join(held)} $(date +%s)"; ' + wait) if held else ""
-    sh = (f'{wait}echo "START $(date +%s)"; {line}; rc=$?; echo "EXIT $rc $(date +%s)"; {me} where {e} {rid} > /dev/null 2>&1; '
+    body = f"if {me} snap {e} {rid}; then\n{line}\nrc=$?; else rc=97; fi" if held else f"{line}; rc=$?"
+    sh = (f'{wait}echo "START $(date +%s)"; {body}; echo "EXIT $rc $(date +%s)"; {me} where {e} {rid} > /dev/null 2>&1; '
           f'{rec} > /dev/null 2>&1; exit $rc')   # where it went (a Slurm job id), then its end row at once: never ended before its job id is on record
     row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, **({"on": held} if held else {}), "log": str(logf), "cmd": line,
@@ -216,9 +220,16 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     add(d / "jobs.jsonl", {"run_id": rid, "event": "started", "pid": p.pid})
     add(Path("process/keep.jsonl"), {"path": str(to), "for": f"{e} evidence until it closes", "until": "close", "added": now()})
     news(drop="IDLE")                                  # something runs again
-    log(e, f"run {rid} started ({gpus} GPU x {hours:g} h, code {rev}){': ' + note if note else ''}")
+    log(e, f"run {rid} started ({gpus} GPU x {hours:g} h, code {rev or 'taken when it starts'}){': ' + note if note else ''}")
     print(f"{rid} started: pid {p.pid}; log {logf} (a Slurm job id goes on record when its submit ends)"
           + (f"; it starts when {', '.join(held)} {'are' if len(held) > 1 else 'is'} free of other `--on` runs (QUEUED / START in the log)" if held else ""))
+    return 0
+
+
+def snap(e: str, rid: str) -> int:
+    """The code snapshot of a queued run (`--on`), taken by its wrapper once it holds its GPUs: the record is what runs (12-22)."""
+    d = exp(e)
+    add(d / "jobs.jsonl", {"run_id": rid, "event": "snapshot", "code_rev": snapshot(d, d / "runs" / rid.rsplit("-", 1)[1])})
     return 0
 
 
@@ -226,6 +237,25 @@ def result(e: str, text: str, rk: str) -> int:
     d = exp(e)
     add(d / "results.jsonl", {"t": now(), "run": rk, "result": text.strip()})
     log(e, f"result{' ' + rk if rk else ''}: {text}")
+    return 0
+
+
+def read(e: str, ask: str, rs: str) -> int:
+    d = exp(e)
+    ids = [f"{e}-{x.strip().rsplit('-', 1)[-1]}" for x in rs.split(",") if x.strip()]
+    have = runs(d)
+    bad = [x for x in ids if x not in have or run_state(have[x])[0] == "live"]
+    if not ask.strip() or not ids or bad:
+        return die(f'lab.py read E-NNNN "<question, and what each outcome means>" --runs rK[,rL]: ended runs of {e}' + (f" (not ended or unknown: {', '.join(bad)})" if bad else ""))
+    p = d / "reads" / f"a{1 + len(list((d / 'reads').glob('a*')))}"
+    p.mkdir(parents=True)
+    (p / "ask.md").write_text(f"# Question\n{ask.strip()}\n\n# Runs\n" + "".join(
+        f"- {x} ({have[x].get('status')}, launched {have[x].get('launched')}): {have[x].get('note') or ''}\n  log: {have[x].get('log')}\n  cmd: {have[x].get('cmd')}\n" for x in ids))
+    (p / "PROMPT.md").write_text(((KIT / "prompts" / "review_principle.md").read_text() + (KIT / "prompts" / "lab_read.md").read_text())
+                                 .replace("@ROOT@", str(Path.cwd().resolve())).replace("@EXP@", str(d.resolve())))
+    q, out = codex(p, "read.md", "medium", f"lab-read-{e}-{p.name}", ("read", e, p.name))
+    log(e, f"read {p.name} started on {', '.join(ids)} (Codex astra, blind to our reading): {ask.strip()[:200]}")
+    print(f"read {e}/{p.name} started: pid {q.pid}; do your own reading now, then compare with {out}")
     return 0
 
 
@@ -560,8 +590,11 @@ def news(line: str = "", drop: str = "") -> None:
 def ended_text(x: dict) -> str:
     """The ENDED line of a run's end row (the same text from reconcile at once and from the hourly check: told once)."""
     t = x.get("end") or time.time()
+    m = re.match(r"(E-.+)-(r\d+)$", str(x.get("run_id")))
+    both = (f" (a decision rests on it: first `lab.py read {m.group(1)} \"<question>\" --runs {m.group(2)}`, Codex reads it beside you)"
+            if m and x.get("status") == "done" and gpus(x) and float(t) >= LAB_READ_SINCE else "")
     return (f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(float(t)))} {x.get('run_id')} {x.get('status')} rc={x.get('rc')}: "
-            f"read its result and take the next step")
+            f"read its result and take the next step{both}")
 
 
 def recent_ends(hours: float = 3) -> list:
@@ -585,6 +618,8 @@ def ended(kind: str, e: str, k: str) -> None:
         owed = [c for c, _ in pending(d)]
         news(f"CHECK {e} {k} {v}: read checks/{k}/check.md whole, then answer it (lab.py answer {e} {k} \"...\" [--learned \"<corrected>\"])" if k in owed and v != "running"
              else f"ENDED {at} check {e} {k} {v}: read checks/{k}/check.md whole; report the finding with this verdict and level")
+    elif kind == "read":
+        news(f"ENDED {at} read {e} {k}: read reads/{k}/read.md whole beside your own reading; one notebook line says where they differ and what decides it")
     elif kind == "review":
         news(f"ENDED {at} review {e} {k}: read reviews/{k}/review.md whole, then `lab.py answer {e} {k} \"...\"`")
     elif kind == "ideas":
@@ -663,6 +698,8 @@ def main(a: list) -> int:
         if h is None or not r:
             return die("lab.py run E-NNNN --gpus N --hours H [--on host:gpu,...] [--note \"<why>\"] -- <cmd...>")
         return run(r[0], int(g), float(h), n, cmd, on)
+    if c == "snap" and len(r) == 2:                            # the wrapper of a queued run, never by hand
+        return snap(r[0], r[1])
     if c == "result" and len(r) >= 2:
         rk = opt("--run", "")
         return result(r[0], " ".join(r[1:]), rk)
@@ -681,6 +718,9 @@ def main(a: list) -> int:
         for e, ck, v in owed_checks():
             print(f"CHECK {e} {ck} {v}: answer it (lab.py answer {e} {ck} \"...\" [--learned \"<corrected>\"])")
         return 0
+    if c == "read" and r:
+        rs = opt("--runs", "")
+        return read(r[0], " ".join(r[1:]), rs)
     if c == "check" and len(r) == 2:
         return check(r[0], r[1])
     if c == "close" and len(r) >= 2:
