@@ -1,0 +1,7 @@
+START 1798032318 n98
+[test] kernels, 3 layer steps: zero constants + RSR == without: 0 bytes differ; aux, queue, rows of mode < 2 touched: 0 bytes; M0 scratch != torch decode: 0 values; X' against reference 1.9e-07 of max |T|; codes that differ 0 of 6291456; codes changed by comp 0.288; guard hits 93 of 384
+[test] kernels, 3 layer steps: zero constants + RSR == without: 0 bytes differ; aux, queue, rows of mode < 2 touched: 0 bytes; M0 scratch != torch decode: 0 values; X' against reference 1.8e-07 of max |T|; codes that differ 0 of 6291456; codes changed by comp 0.106; guard hits 186 of 384
+[test] kernels, 3 layer steps: zero constants + RSR == without: 0 bytes differ; aux, queue, rows of mode < 2 touched: 0 bytes; M0 scratch != torch decode: 0 values; X' against reference 2.6e-07 of max |T|; codes that differ 0 of 6291456; codes changed by comp 0.064; guard hits 194 of 384
+[ktest] extra time per decode step, 24 layers, 200 rows: 39.5 ms; extra scratch 400 MiB once
+[ktest] ALL PASS
+EXIT 0 1798032404

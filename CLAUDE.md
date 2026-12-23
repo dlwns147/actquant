@@ -109,7 +109,8 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
   delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records) and retries its own
-  failures; the user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.
+  failures. Closed investigations' files go by the `Run scratch:` lines of this machine's block in process/sites.md (explained at its top): a
+  new place that fills gets a line there. A file a later step needs and no open investigation names: a row in process/keep.jsonl (`{"path", "for", "until", "added"}`). The user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.
 - Kit problem (a kit file that misbehaves, a helper or rule you are about to add because the kit lacks it, a kit step that slows the
   research) -> `python3 scripts/issue.py report "title" --body-file f.md` (what happened, the file, the evidence, the smallest fix), then
   work around it locally; the template answers with `fixed`, adopted by the hourly kit sync; then `python3 scripts/issue.py done <id>`.
@@ -120,5 +121,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: cb0b7ec
+- Kit: 8a04926
 <!-- /project:kit -->

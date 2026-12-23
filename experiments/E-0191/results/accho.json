@@ -1,0 +1,452 @@
+{
+ "HX1017 512": {
+  "texts": 320,
+  "own": {
+   "right": 21.9,
+   "wrong": 12.5,
+   "unfinished": 65.6
+  },
+  "HX": {
+   "right": 23.4,
+   "wrong": 10.3,
+   "unfinished": 66.2
+  },
+  "diff": {
+   "right": [
+    1.6,
+    -2.2,
+    5.6
+   ],
+   "wrong": [
+    -2.2,
+    -5.0,
+    0.3
+   ],
+   "unfinished": [
+    0.6,
+    -3.1,
+    4.4
+   ]
+  }
+ },
+ "HX1017 2048": {
+  "texts": 313,
+  "own": {
+   "right": 21.1,
+   "wrong": 11.8,
+   "unfinished": 67.1
+  },
+  "HX": {
+   "right": 21.4,
+   "wrong": 10.5,
+   "unfinished": 68.1
+  },
+  "diff": {
+   "right": [
+    0.3,
+    -2.9,
+    3.5
+   ],
+   "wrong": [
+    -1.3,
+    -4.8,
+    2.2
+   ],
+   "unfinished": [
+    1.0,
+    -2.5,
+    4.5
+   ]
+  }
+ },
+ "HX1017 4096": {
+  "texts": 296,
+  "own": {
+   "right": 18.2,
+   "wrong": 11.1,
+   "unfinished": 70.6
+  },
+  "HX": {
+   "right": 18.6,
+   "wrong": 10.1,
+   "unfinished": 71.3
+  },
+  "diff": {
+   "right": [
+    0.3,
+    -3.4,
+    4.1
+   ],
+   "wrong": [
+    -1.0,
+    -4.0,
+    2.0
+   ],
+   "unfinished": [
+    0.7,
+    -2.7,
+    4.3
+   ]
+  }
+ },
+ "HX1017 6144": {
+  "texts": 276,
+  "own": {
+   "right": 14.9,
+   "wrong": 9.4,
+   "unfinished": 75.7
+  },
+  "HX": {
+   "right": 15.6,
+   "wrong": 8.3,
+   "unfinished": 76.1
+  },
+  "diff": {
+   "right": [
+    0.7,
+    -2.9,
+    4.6
+   ],
+   "wrong": [
+    -1.1,
+    -4.0,
+    1.8
+   ],
+   "unfinished": [
+    0.4,
+    -3.2,
+    4.0
+   ]
+  }
+ },
+ "HX1017 10240": {
+  "texts": 236,
+  "own": {
+   "right": 5.9,
+   "wrong": 5.5,
+   "unfinished": 88.6
+  },
+  "HX": {
+   "right": 6.4,
+   "wrong": 5.1,
+   "unfinished": 88.6
+  },
+  "diff": {
+   "right": [
+    0.4,
+    -2.2,
+    3.1
+   ],
+   "wrong": [
+    -0.4,
+    -3.0,
+    2.1
+   ],
+   "unfinished": [
+    0.0,
+    -3.4,
+    3.4
+   ]
+  }
+ },
+ "HX1017 13312": {
+  "texts": 219,
+  "own": {
+   "right": 2.3,
+   "wrong": 2.7,
+   "unfinished": 95.0
+  },
+  "HX": {
+   "right": 1.8,
+   "wrong": 0.9,
+   "unfinished": 97.3
+  },
+  "diff": {
+   "right": [
+    -0.5,
+    -1.4,
+    0.0
+   ],
+   "wrong": [
+    -1.8,
+    -3.7,
+    -0.4
+   ],
+   "unfinished": [
+    2.3,
+    0.5,
+    4.5
+   ]
+  }
+ },
+ "DB7 512": {
+  "texts": 320,
+  "own": {
+   "right": 13.8,
+   "wrong": 6.9,
+   "unfinished": 79.4
+  },
+  "HX": {
+   "right": 23.4,
+   "wrong": 9.1,
+   "unfinished": 67.5
+  },
+  "diff": {
+   "right": [
+    9.7,
+    5.0,
+    14.4
+   ],
+   "wrong": [
+    2.2,
+    -1.2,
+    5.6
+   ],
+   "unfinished": [
+    -11.9,
+    -16.6,
+    -7.2
+   ]
+  }
+ },
+ "DB7 2048": {
+  "texts": 317,
+  "own": {
+   "right": 13.2,
+   "wrong": 6.6,
+   "unfinished": 80.1
+  },
+  "HX": {
+   "right": 21.1,
+   "wrong": 7.9,
+   "unfinished": 71.0
+  },
+  "diff": {
+   "right": [
+    7.9,
+    3.8,
+    12.3
+   ],
+   "wrong": [
+    1.3,
+    -1.6,
+    4.1
+   ],
+   "unfinished": [
+    -9.1,
+    -13.3,
+    -5.3
+   ]
+  }
+ },
+ "DB7 4096": {
+  "texts": 308,
+  "own": {
+   "right": 11.4,
+   "wrong": 6.2,
+   "unfinished": 82.5
+  },
+  "HX": {
+   "right": 17.5,
+   "wrong": 8.4,
+   "unfinished": 74.0
+  },
+  "diff": {
+   "right": [
+    6.2,
+    2.9,
+    9.8
+   ],
+   "wrong": [
+    2.3,
+    -0.3,
+    4.9
+   ],
+   "unfinished": [
+    -8.4,
+    -12.0,
+    -5.2
+   ]
+  }
+ },
+ "DB7 6144": {
+  "texts": 297,
+  "own": {
+   "right": 9.4,
+   "wrong": 5.1,
+   "unfinished": 85.5
+  },
+  "HX": {
+   "right": 12.1,
+   "wrong": 7.4,
+   "unfinished": 80.5
+  },
+  "diff": {
+   "right": [
+    2.7,
+    0.3,
+    5.1
+   ],
+   "wrong": [
+    2.4,
+    -0.3,
+    5.1
+   ],
+   "unfinished": [
+    -5.1,
+    -8.3,
+    -2.0
+   ]
+  }
+ },
+ "W5S 512": {
+  "texts": 320,
+  "own": {
+   "right": 11.2,
+   "wrong": 5.6,
+   "unfinished": 83.1
+  },
+  "HX": {
+   "right": 22.8,
+   "wrong": 11.2,
+   "unfinished": 65.9
+  },
+  "diff": {
+   "right": [
+    11.6,
+    7.5,
+    16.2
+   ],
+   "wrong": [
+    5.6,
+    1.9,
+    9.4
+   ],
+   "unfinished": [
+    -17.2,
+    -22.8,
+    -11.9
+   ]
+  }
+ },
+ "W5S 2048": {
+  "texts": 316,
+  "own": {
+   "right": 10.4,
+   "wrong": 5.4,
+   "unfinished": 84.2
+  },
+  "HX": {
+   "right": 22.2,
+   "wrong": 10.4,
+   "unfinished": 67.4
+  },
+  "diff": {
+   "right": [
+    11.7,
+    7.6,
+    16.2
+   ],
+   "wrong": [
+    5.1,
+    1.3,
+    9.0
+   ],
+   "unfinished": [
+    -16.8,
+    -21.9,
+    -12.0
+   ]
+  }
+ },
+ "W5S 6144": {
+  "texts": 296,
+  "own": {
+   "right": 6.1,
+   "wrong": 4.1,
+   "unfinished": 89.9
+  },
+  "HX": {
+   "right": 17.9,
+   "wrong": 9.5,
+   "unfinished": 72.6
+  },
+  "diff": {
+   "right": [
+    11.8,
+    8.1,
+    15.9
+   ],
+   "wrong": [
+    5.4,
+    2.0,
+    9.1
+   ],
+   "unfinished": [
+    -17.2,
+    -22.2,
+    -12.6
+   ]
+  }
+ },
+ "W5S 10240": {
+  "texts": 278,
+  "own": {
+   "right": 2.5,
+   "wrong": 1.8,
+   "unfinished": 95.7
+  },
+  "HX": {
+   "right": 13.7,
+   "wrong": 3.2,
+   "unfinished": 83.1
+  },
+  "diff": {
+   "right": [
+    11.2,
+    7.1,
+    15.8
+   ],
+   "wrong": [
+    1.4,
+    -1.5,
+    4.4
+   ],
+   "unfinished": [
+    -12.6,
+    -17.4,
+    -8.3
+   ]
+  }
+ },
+ "W5S 13312": {
+  "texts": 268,
+  "own": {
+   "right": 0.7,
+   "wrong": 0.0,
+   "unfinished": 99.3
+  },
+  "HX": {
+   "right": 5.6,
+   "wrong": 1.1,
+   "unfinished": 93.3
+  },
+  "diff": {
+   "right": [
+    4.9,
+    2.2,
+    8.2
+   ],
+   "wrong": [
+    1.1,
+    0.0,
+    2.6
+   ],
+   "unfinished": [
+    -6.0,
+    -9.7,
+    -2.9
+   ]
+  }
+ }
+}

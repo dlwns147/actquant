@@ -148,3 +148,5 @@
   (when nothing published is close, only a notebook line says so). So write a chosen method as one plain
   sentence when you choose it: what it observes, what it decides from that. Say in the notebook what an answer changes. Advice: `ANSWERED` means take that answer or method, or say what
   is still open. `lab.py prior E-NNNN "<method>"` asks at once.
+  failures. Closed investigations' files go by the `Run scratch:` lines of this machine's block in process/sites.md (explained at its top): a
+  new place that fills gets a line there. A file a later step needs and no open investigation names: a row in process/keep.jsonl (`{"path", "for", "until", "added"}`). The user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.

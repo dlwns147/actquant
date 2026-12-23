@@ -191,3 +191,32 @@ As step 14: W5S at 10,240 and 13,312, DB7 at 4,096, HX1017 sham at all three. Ba
 - DB7 at 4,096 only places its loss between 0.29 (2,048) and 0.56 (6,144).
 - Forecast: W5S 0.2 at 10,240, 0.5 at 13,312; DB7 0.4.
 Cost: about 9 jobs x 0.3 GPU-h.
+
+## Step 17 (only if step 15 is valid and says LATER WRITES or BOTH): which direction of the width exchange helps? (review 1223-2145 D2; frozen 12-23 21:55 clock, before any step 15 output)
+HX1017 against W5S: 106 heads get more bits (promotions, mostly layers 1-6), 189 get fewer (demotions, mostly layers 5-16; 119 of them to 2 bit); mkpd.py. From the W5S state at 6,144 on the same 296 texts, seeds and loading as step 15, the run goes on with WP (promotions only) or WD (demotions only); WW and WH of step 15 are the other two corners. Unequal bytes (codes 5.19 / 4.21 MB against 4.75 W5S, 4.66 HX1017): a diagnosis, not a plan to deploy.
+Main endpoint: finished AND right (accho rule); beside it finished, wrong finished. full = WH - WW; dem = WD - WW, dem2 = WH - WP; pro = WP - WW, pro2 = WH - WD; interaction = WH - WP - WD + WW.
+- TAKING BITS AWAY HELPS if dem > 0 with CI off 0 and dem >= 1/3 of full: a cost must be signed (some heads are better with fewer bits).
+- PROTECTION CARRIES IT if pro has CI off 0 and >= 2/3 of full while dem does not pass: price protection only.
+- ONLY TOGETHER if neither passes and full has CI off 0.
+- Forecast: demotions help (0.6 of full), promotions 0.3 of full.
+Cost: 3 jobs x about 0.5 GPU-h.
+
+## Step 18 (frozen 12-23 about 22:31, before any output; an earlier header said 22:45, a guessed time): is the lower chance to leave visible in the next-token law on ONE text, near a close?
+Why: finishing differs by exits per statement / per window (exit2.py, haz191.py), at every number of statements (a constant offset of the log-odds, about -1.1 against exact for DB7, W5E, W5S), and every forced replay so far stopped at 4,096 tokens and averaged over ordinary tokens. No word list and no regex here.
+Texts: the 98 maths runs of the exact model that closed, forced to </think>. Readers: HX1017, W5S, DB7 deployed (RSR); exact's log-probs are saved. LLR = log p(plan) - log p(exact), summed over the last 64 tokens to and with </think> (64 chosen for noise: KL about 0.03 per token).
+Primary per plan P in (W5S, DB7): mean LLR(P) - LLR(HX1017), item bootstrap. Free-run gap per window: -1.43 (W5S), -1.37 (DB7).
+ LOCAL: <= -0.7 with CI below 0 -> the plan's state, given the same text, lowers the leaving sequence itself: next = which layers / which of a, b, c carry it on these stretches (cheap forced reads), and the price of a width = this quantity.
+ NOT LOCAL: lower CI > -0.7 -> the same text leaves as easily under both: the gap is made by what a plan writes before (route to the leaving point), next = where in W5S's own text the two laws part.
+ else UNDECIDED. Control: 64-token windows of the same texts before the last 512 tokens. Also shown: last 1, 4, 16, 128, 256, 512.
+Bias: texts are the exact model's, so every plan's own LLR is <= 0 on average; only plan - HX1017 is read. Texts with a close only: an easy subset. Limits: raw law, the sampler filters it.
+Forecast (mine): W5S -0.5, DB7 -0.9 (forced replays at 4,096 gave W5S MORE raw closing odds). Cost: 3 x about 0.6 GPU-h.
+
+## Step 17c, free runs (frozen 12-23 22:44, before any free output; review 1223-2145 D1)
+Arms, 200 prompts x 2 seeds as E-0190: WX = W5S, HX = HX1017, DX = DB7, each with the write law compensated towards the exact law (cmp191.py; the constants of the best measured pass). Same bytes but 3 constants per head. The CPU replay had a LARGER total state error with it, so error size and law point in opposite directions.
+Gate before free: signed sums of a, b, c each cut by >= 60 % on the measured law (heads weighted equally), brake median < 1 %. a may fail it (bound 0.10): then the run is still made for WX and HX if b and c pass, and is read as 'slow update removed', not 'law removed'.
+Primary: closed by 16,384 (all 200) and right (160 maths). Deployed: closed W5S 30.8, HX1017 47.2, DB7 33.8, exact 43.8.
+ SLOW UPDATE IS THE CAUSE: WX - W5S >= +6.5 closed with CI above 0, and right not lower.
+ NOT THE CAUSE: upper CI of WX - W5S < 6.5.
+ HX: if HX1017 owes its closing to its own law, HX - HX1017 falls towards exact (-3.4) or below; if HX rises, the law was harmful there too.
+ A blow-up (state above 3 x exact, or no finite text) makes the arm void, not a loss.
+WX and HX first; DX only if WX is not 'not the cause'.

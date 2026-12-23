@@ -9,7 +9,7 @@ gives it to the project's owning session) and the hourly status to process/statu
   python3 scripts/hourly.py            every fact in one block, for when the user asks for the state
 
 A part that fails or times out says so: a missing fact is never shown as a healthy one. The site's cleanup script (process/site_cleanup.
-<site>.sh, else process/site_cleanup.sh; user 12-15) deletes temporary files through scripts/unused.py.
+<site>.sh, else process/site_cleanup.sh; user 12-15) removes its temporary files, when the project has one; investigations' files are the sweep's (`scratch`).
 """
 from __future__ import annotations
 
@@ -64,6 +64,82 @@ for g in "$@"; do for p in $g; do [ -e "$p" ] || continue
   r=$(find "$p" -mmin -1440 -print -quit 2>/dev/null); k=$(du -sk "$p" 2>/dev/null | cut -f1)
   printf '%s\t%s\t%s\n' "$p" "${r:+recent}" "${k:-0}"; done; done
 '''
+# `:: <names>`: only the files of LARGE and more whose name is one of these; what else the folder holds (logs, scores, code) stays.
+LARGE = 51200                                          # KB
+LARGE_LIST = r'''
+n=$1; shift; names=("${@:1:n}"); shift "$n"; w=(); for x in "${names[@]}"; do w+=(-o -name "$x"); done; w=("${w[@]:1}")
+big() { find "$1" -xdev -type f -user "$(id -u)" -size +KBk \( "${w[@]}" \) "${@:2}"; }
+if [ "$DO" = remove ]; then                              # the folders as they were checked: never expanded again; the files as they were listed
+  for p in "$@"; do
+    l=$(mktemp) && big "$p" -printf '%s\t%TY-%Tm-%Td\t%P\0' > "$l" || exit 9
+    { date '+# removed %F %H:%M by the hourly check (investigation closed, no open one names it): bytes, date, path'; tr '\0' '\n' < "$l"; } >> "$p/REMOVED_LARGE_FILES.txt" || exit 9
+    while IFS=$'\t' read -r -d '' s d f; do [ "$(stat -c %s "$p/$f")" = "$s" ] && rm -f -- "$p/$f" || exit 9; done < "$l"
+    rm -f "$l"; done; exit 0; fi
+for g in "$@"; do for p in $g; do [ -d "$p" ] && [ ! -L "$p" ] || continue
+  k=$(big "$p" -printf '%k\n' 2>/dev/null | awk '{s+=$1} END {print s+0}'); [ "$k" -gt 0 ] || continue
+  r=$(find "$p" -mmin -1440 -print -quit 2>&1)           # an error counts as recent: not looked through, not removed
+  printf '%s\t%s\t%s\n' "$p" "${r:+recent}" "$k"; done; done
+'''.replace("KBk", f"{LARGE - 1}k")
+
+
+def roots() -> list:
+    """This project and every other registered one of this user (scripts/wake.py), for what they read of each other's files."""
+    sys.path.insert(0, str(HERE))
+    import wake
+    return list(dict.fromkeys([str(Path.cwd().resolve()), *(str(Path(r).resolve()) for r in wake.roots() if Path(r, "experiments").is_dir())]))
+
+
+def reads() -> list:
+    """[(this project?, code and commands, notebooks and plans)] of the open investigations of every project of this user. A closed investigation's
+    folder is still in use when an open one names it (12-23: E-0121 scored on the files of the closed E-0086; nobody had written a keep row)."""
+    here, out = str(Path.cwd().resolve()), []
+    for root in roots():
+        f = Path(root, "knowledge/outcomes.jsonl")
+        shut = {o.get("exp") for o in (json.loads(x) for x in (f.read_text(errors="replace").splitlines() if f.is_file() else []) if x.startswith("{")) if not o.get("amends")}
+        code, rest = [], []
+        for d in Path(root, "experiments").glob("E-*"):
+            if d.name in shut:
+                continue
+            for f in [*d.glob("code/**/*"), *d.glob("runs/*/cmd.txt"), *d.glob("*.md"), *d.glob("*.sh"), *d.glob("*.py")]:
+                if f.suffix in (".py", ".sh", ".md", ".txt", ".json", ".yaml", ".yml", ".sbatch", ".toml", ".cfg") and f.is_file() and f.stat().st_size < (
+                        100_000 if f.suffix == ".json" else 3_000_000):
+                    (rest if f.suffix == ".md" else code).append(f.read_text(errors="replace"))
+        f = Path(root, "process/keep.jsonl")
+        rest += [x for x in (f.read_text(errors="replace").splitlines() if f.is_file() and root != here else []) if '"released"' not in x]
+        out.append((root == here, "\n".join(code), "\n".join(rest)))
+    return out
+
+
+def named(path: str, texts: list) -> bool:
+    """`<parent>/<name>` anywhere; its name alone in this project's code, or beside the parent's in another's (paths are often put together from
+    parts; numbers repeat between projects)."""
+    p = Path(path)
+    end = r"(?![A-Za-z0-9])"
+    name, both = re.compile(re.escape(p.name) + end), re.compile(re.escape(f"{p.parent.name}/{p.name}") + end)
+    return any(both.search(code) or both.search(rest) or name.search(code) and (here or p.parent.name in code) for here, code, rest in texts)
+
+
+def room() -> list:
+    """[(mount, GB left, GB it must keep)] of this user's quota on each disk this project uses (its root, the `Assets:` and `Run scratch:` places of this site's block): df shows
+    a shared disk half empty while the quota is full (12-23: seven jobs died writing). Must keep: 2.5 % of the quota, at most 50 GB; 1 % on the disk of the root, which takes records only."""
+    try:
+        out = subprocess.run(["quota", "-w"], capture_output=True, text=True, timeout=20).stdout
+        mounts = {ln.split()[0]: ln.split()[1] for ln in Path("/proc/mounts").read_text().splitlines()}
+        import sites
+        text = "\n".join([str(Path.cwd().resolve())] + [ln.split("::", 1)[-1] for ln in sites.mine()[1] or [] if re.match(r"\s*-\s*(Assets|Run scratch):", ln)])
+    except (OSError, subprocess.TimeoutExpired, IndexError):
+        return []
+    got = []
+    for ln in out.splitlines():
+        x = ln.split()
+        m = mounts.get(x[0]) if x else None
+        if not m or len(x) < 4 or not re.fullmatch(r"\d+\*?", x[1]) or not x[3].isdigit() or not re.search(re.escape(m.rstrip("/")) + r"(/|\s|$)", text, re.M):
+            continue
+        cap = int(x[3]) or int(x[2])
+        if cap:
+            root = str(Path.cwd().resolve()).startswith(m.rstrip("/") + "/")
+            got.append((m, (cap - int(x[1].rstrip("*"))) / 1048576, min(50.0, cap * (0.01 if root else 0.025) / 1048576)))
+    return got
 
 
 def scratch_start() -> str:
@@ -85,8 +161,12 @@ def scratch() -> int:
     the check, gs14 /SSD filled to 98 %). Each `- Run scratch: <route> :: <glob>...` line of this site's block in process/sites.md
     (route: the command that reaches the host or container, e.g. `ssh gs14 docker exec -i box`; each glob names E-* folders) is
     listed there; a folder is removed only when its investigation is closed with no check owed, no run of any investigation is live
-    or names it, process/keep.jsonl does not keep it, nothing under it changed in 24 h and unused.py finds it unused there. Fails
-    closed: an unreachable host or an unknown folder stays. One line per route: removed, freed, kept."""
+    or names it, no open investigation names it (`reads`), process/keep.jsonl does not keep it, nothing under it changed in 24 h and unused.py finds
+    it unused there. A third part, `:: <file names>...` (kinds the user approved, e.g. model-*.safetensors), removes only the files of 50 MB and
+    more with such a name and writes them down in the folder: for shared disks, where the folder also holds records (route `bash -c`).
+    Fails closed: an unreachable host or an unknown folder stays. One line per route: removed, freed, kept. The one owner of investigations'
+    files; a project's own process/site_cleanup.sh is left with its machine's temporary files (12-23: those scripts asked for a report.md no lab
+    investigation has, so nothing closed since 12-20 was ever removed)."""
     import shlex
     sys.path.insert(0, str(HERE))
     import lab
@@ -110,15 +190,25 @@ def scratch() -> int:
             if lab.run_state(x)[0] != "ended":
                 names += [str(x.get(k, "")) for k in ("cmd", "log", "end_file")]
     names += [str(r.get("path", "")) for r in lab.jsonl(Path("process/keep.jsonl")) if "released" not in r]
+    texts: list = []
+
+    def wanted(path: str) -> bool:                     # read once, and only when something could go
+        if not texts:
+            try:
+                texts.extend(reads())
+            except (OSError, ValueError) as e:         # what is read is not known: nothing goes
+                print(f"run scratch: failed to read the open investigations ({type(e).__name__}); nothing removed")
+                texts.append(None)
+        return texts[0] is None or named(path, texts)
     for spec in decl:
-        route, _, globs = spec.partition("::")
-        route, globs = route.strip(), globs.split()
+        route, globs, files = ([x.strip() for x in re.split(r"\s::(?:\s|$)", spec)] + ["", ""])[:3]
+        globs, files = [g.rstrip(",") for g in globs.split()], files.split()
+        listing = ["bash -s -- " + " ".join(shlex.quote(g) for g in ([str(len(files)), *files] if files else []) + globs)]
         if not route or not globs:
             print(f"run scratch: unreadable line `{spec}` (`<route> :: <glob>...`)")
             continue
         try:
-            r = subprocess.run(shlex.split(route) + ["bash -s -- " + " ".join(shlex.quote(g) for g in globs)], input=SCRATCH_LIST,
-                               capture_output=True, text=True, timeout=300)
+            r = subprocess.run(shlex.split(route) + listing, input=LARGE_LIST if files else SCRATCH_LIST, capture_output=True, text=True, timeout=600)
         except (OSError, subprocess.TimeoutExpired) as e:
             print(f"run scratch {route}: not reached ({type(e).__name__}); nothing removed")
             continue
@@ -136,6 +226,8 @@ def scratch() -> int:
             why = ("not an investigation" if not e else "open" if e not in closed
                    else "check owed" if (Path("experiments") / e).is_dir() and lab.pending(Path("experiments") / e)
                    else "named by a live run or kept" if any(n and (path in n or n.rstrip("/") in path) for n in names if len(n) > 8)
+                   or any(re.search(re.escape("/".join(Path(path).parts[-2:])) + r"(?!\d)", n) for n in names)      # the same folder under another mount
+                   else "named by an open investigation" if not recent and wanted(path)
                    else "changed in 24 h" if recent else "")
             if why:
                 kept[why] = kept.get(why, 0) + 1
@@ -152,13 +244,14 @@ def scratch() -> int:
             if len(free) < len(go):
                 kept["in use there"] = len(go) - len(free)
             if free:
-                d = subprocess.run(shlex.split(route) + ["rm -rf -- " + " ".join(shlex.quote(x) for x, _ in free)], capture_output=True,
-                                   text=True, timeout=3600)
+                what = " ".join(shlex.quote(x) for x, _ in free)
+                d = subprocess.run(shlex.split(route) + ["DO=remove bash -s -- " + " ".join(shlex.quote(x) for x in [str(len(files)), *files]) + " " + what if files
+                                                         else "rm -rf -- " + what], input=LARGE_LIST if files else "", capture_output=True, text=True, timeout=3600)
                 if d.returncode:
                     kept["remove failed (rc %d)" % d.returncode] = len(free)
                 else:
                     removed, kb = len(free), sum(s for _, s in free)
-        print(f"run scratch {route}: {removed} removed, {kb / 1048576:.1f} GB freed; kept "
+        print(f"run scratch {route}{' (' + ' '.join(files) + ')' if files else ''}: {removed} removed, {kb / 1048576:.1f} GB freed; kept "
               + (", ".join(f"{n} {w}" for w, n in sorted(kept.items())) or "none"))
     Path("process/scratch.tmp").write_text(f"{time.strftime('%Y-%m-%d %H:%M')}\n" + "".join(x + "\n" for x in report))
     os.replace("process/scratch.tmp", "process/scratch.txt")
@@ -245,8 +338,6 @@ def check() -> int:
         part("cleanup", ["bash", cl], 120)
     elif cl:
         lines.append(f"CLEANUP NOT RUN: {cl} deletes without scripts/unused.py")
-    else:
-        lines.append("NO CLEANUP SCRIPT: write process/site_cleanup.sh from the template's templates/site_cleanup.example.sh")
     lines += [ln for ln in scratch_start().splitlines() if "not reached" in ln or "unreadable" in ln or "failed" in ln]
     part("run ends (watch.py --reconcile: the one writer of end rows)", [py, str(HERE / "watch.py"), "--reconcile"], 120)
     out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
@@ -260,6 +351,9 @@ def check() -> int:
     except OSError:
         pass
     sys.path.insert(0, str(HERE))
+    for m, left_, keep_ in room():                       # the same words every hour: told once
+        if left_ < 2 * keep_:
+            lines.insert(0, f"storage: less than {2 * keep_:g} GB of your quota is left on {m} (`quota -s`): free some before big outputs; under {keep_:g} GB no GPU run starts")
     import lab
     out = part("research review", [py, str(HERE / "review.py"), "tick"], 240) + part("reviews owed", [py, str(HERE / "review.py"), "owed"], 30)
     lines += [ln for ln in out.splitlines() if ln.startswith("REVIEW ")]

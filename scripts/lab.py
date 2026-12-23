@@ -342,7 +342,12 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
         return die("lab.py run --on: <host>:<gpu>[,<host>:<gpu>...], e.g. gs11:0,gs11:1")
     if held and gpus != len(held):
         return die(f"lab.py run: --gpus {gpus} but --on names {len(held)} GPU(s); give the same count")
+    import hourly
     import partner
+    for m, left, need in hourly.room() if gpus else []:
+        if left < need:
+            return die(f"{e}: {left:.0f} GB of your quota is left on {m}, under the {need:g} GB a run must find (`quota -s`): the outputs of the runs already open would "
+                       f"fill it and all would be lost. Free some first (closed investigations' large files: `Run scratch:` lines of process/sites.md)")
     if gpus and (why := partner.gate(d)):
         return die(why)
     if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:

@@ -3,7 +3,11 @@
 the block of the machine the session runs on (scripts/sites.py: $KIT_SITE, else the short host name; extra names after
 the first one also match, e.g. a container's id). Only machine facts here; research state stays in the other files.
 "Claude binary: auto" = the one found on the machine. "Download:" = how models and datasets are fetched on this
-machine (the kit guard prints it when it refuses a download on a capped login node). -->
+machine (the kit guard prints it when it refuses a download on a capped login node).
+"Run scratch: <route> :: <folders> [:: <file names>]" = what the hourly check removes of a CLOSED investigation once no open one (code, commands,
+notebook, any project of the user) names its folder: two parts, the WHOLE folder (copies on a run host); three parts, only the files of 50 MB and
+more with these names, written down in the folder (a shared disk that also holds records; route `bash -c`): only kinds that can be made again and
+the user approved. Nothing else on the line: every word is a folder or a name. -->
 
 ## login-a  login01 login02
 - Session opened at: /home/user/proj
@@ -16,6 +20,8 @@ machine (the kit guard prints it when it refuses a download on a capped login no
   there and copy only results back at the end; scheduler output too: `#SBATCH --output=/local/user/job_%j/%x_%j.out`)
 - Shared queue: p1 at most 4 jobs queued or running per user, p2 at most 2 (the cluster's limits; keep them filled)
 - Assets: /data/user/proj-assets (never > 1 GB under the project root)
+- Run scratch: ssh server-b docker exec -i box :: /ssd/user/proj/E-*
+- Run scratch: bash -c :: /data/user/proj-assets/E-* :: model-*.safetensors
 - Download: models and datasets never on this login node (shared; each user's memory is capped): a CPU Slurm job,
   `cd /data/user && MODEL=<org/name> sbatch /data/user/sbatch/download.sh` (CPU partition, no-GPU QOS; writes
   /data/user/models/<org>/<name>); a GPU job that needs it waits with --dependency=afterok

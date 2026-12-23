@@ -1,0 +1,22 @@
+START 1798030235 n98
+overlay         7.0T  3.1T  4.0T  44% /
+[brst191] saved 98 rows, state norm 1002
+[br190] rsr: 98 rows, 602112 writes, codes changed 0.0552, error energy x 1.144
+sd_2_W5S ok
+[brst191] saved 98 rows, state norm 1001
+[br190] rsr: 98 rows, 602112 writes, codes changed 0.0635, error energy x 1.149
+sd_2_HX1017 ok
+total 9633808
+drwxr-xr-x 2 9112 5001         49 Dec 23 13:03 .
+drwxrwxrwt 1 root root        124 Dec 23 12:58 ..
+-rw-r--r-- 1 9112 5001 4932509313 Dec 23 13:03 HX1017.pt
+-rw-r--r-- 1 9112 5001 4932509223 Dec 23 12:57 W5S.pt
+[brst191] encoded 196 rows, phases 6143-6148 (4 different), decode against fit 1.7e-08
+[brst191] encode: relative squared error, median / 99 % by (state, bits): {'HX1017 2b': (0.13345, 0.2949), 'HX1017 3b': (0.03875, 0.0885), 'HX1017 4b': (0.00879, 0.021), 'HX1017 6b': (0.00052, 0.001), 'HX1017 8b': (3e-05, 0.0001), 'W5S 2b': (0.13382, 0.2963), 'W5S 3b': (0.02475, 0.0679), 'W5S 4b': (
+[br190] rsr: 196 rows, 1849557 writes, codes changed 0.0553, error energy x 1.088
+sr_2_W5S ok
+[brst191] encoded 196 rows, phases 6143-6148 (4 different), decode against fit 1.1e-08
+[brst191] encode: relative squared error, median / 99 % by (state, bits): {'HX1017 2b': (0.13314, 0.2881), 'HX1017 3b': (0.02944, 0.0616), 'HX1017 4b': (0.00654, 0.0159), 'HX1017 6b': (0.00049, 0.001), 'HX1017 8b': (4e-05, 0.0001), 'W5S 2b': (0.13451, 0.2864), 'W5S 3b': (0.03303, 0.0773), 'W5S 4b': 
+[br190] rsr: 196 rows, 1724454 writes, codes changed 0.0633, error energy x 1.136
+sr_2_HX1017 ok
+EXIT 0 1798033468

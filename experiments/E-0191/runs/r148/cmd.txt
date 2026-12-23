@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh c17l2_HX1017 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191c17.sh law HX1017_p2'
