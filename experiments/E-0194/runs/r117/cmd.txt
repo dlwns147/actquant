@@ -1,0 +1,1 @@
+env PART=H200 EXCL=n95,n119 QOS=add_hpgpu bash experiments/E-0194/code/sjobcmd194h.sh w_xL221 'CFN=L22 SRC=2 bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194k.sh p12_L22_1 x_L22 x all22 80 160 8'

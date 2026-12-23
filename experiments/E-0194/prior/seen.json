@@ -1,1 +1,1 @@
-{"at": 24197, "last": "7: step 6a, a quarter of the arm; read with r30\n- 2026-12-24 06:45 result r28: step 6a, a quarter of the arm; read with r30\n- 2026-12-24 06:45 result r29: step 6a, a quarter of the arm; read with r30\n"}
+{"at": 48059, "last": "ed (1 GPU x 0.3 h, code d2674f0d2b188a7f): step 11: what (17,28) reads: keys, values, readout and gradient on the 32 texts [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]\n"}

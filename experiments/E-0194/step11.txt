@@ -1,0 +1,188 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+n6
+texts 28 reconstruction error, worst 1.9081501e-06
+ages [0, 1, 8, 32, 128, 512, 2048, 1048576]
+signed effect on H by age [-0.001, 0.01, 0.017, 0.021, 0.009, -0.055, -0.085]
+size of the readout by age [0.001, 0.005, 0.008, 0.013, 0.023, 0.034, 0.012]
+first-order gain when the old part is lost 0.10952991168582524 (measured +0.47)
+its source: prompt, first 1,024, rest (negative = holds back) [-0.003, -0.081, -0.025]
+share of old reading on the same token as now [0.0273, 0.0214] (second = by chance)
+share of the brake at the 20 strongest places 0.73
+===== d1728_n128_EE_k0_8192_none.npz H 0.38
+  AT 8050 effect -0.025 p(close) 0.000: …' - check.\n    "Different ways" - check.\n    "Calculate" - check.\n\n    Seems ready.'
+        -926 -0.007 ' 4. Multiply.\n\n    Wait >>, is there'
+        -963 -0.003 ' steps.\n    1. Determine >> possible pairs of'
+       -2631 -0.003 ' solution.\n\n    **Step 1 >>:** Analyze'
+        -927 -0.002 '    4. Multiply.\n\n    >> Wait, is'
+        -965 -0.002 ' explain the steps.\n    1 >>. Determine possible'
+        -967 -0.001 ' to clearly explain the steps.\n    >> 1.'
+  AT 7068 effect -0.016 p(close) 0.000: …' (1 way). But "stand in a row" implies an ordered arrangement.\n\n    Final result 144.'
+       -1649 -0.003 ' solution.\n\n    **Step 1 >>:** Analyze'
+        -317 -0.002 ": 144.\n\n    >> Let's quickly"
+       -1647 -0.002 '\n\n    **Step 1:** Analy >>ze the constraints'
+        -316 -0.002 " 144.\n\n    Let >>'s quickly check"
+        -318 -0.001 " Result: 144.\n\n >>    Let's"
+        -363 -0.001 ' correct.\n\n    Final check: " >>Six people"'
+  AT 7069 effect -0.011 p(close) 0.821: …'1 way). But "stand in a row" implies an ordered arrangement.\n\n    Final result 144.\n'
+       -1650 -0.001 ' solution.\n\n    **Step 1 >>:** Analyze'
+        -318 -0.001 ": 144.\n\n    >> Let's quickly"
+        -317 -0.001 " 144.\n\n    Let >>'s quickly check"
+       -1648 -0.001 '\n\n    **Step 1:** Analy >>ze the constraints'
+         -91 -0.001 ' distinct permutations.\n    Since we multiply >> by 2'
+        -364 -0.001 ' correct.\n\n    Final check: " >>Six people"'
+===== d1728_n149_EE_k0_8192_none.npz H 0.34
+  AT 7760 effect -0.027 p(close) 0.000: …"   The next block starts with A.\n    *   It's consistent.\n\n    *   Final Answer: C."
+        -211 -0.003 "'m ready to write the solution.\n >>    *  "
+        -166 -0.003 '. Identify the letter.\n\n    * >>   Wait,'
+        -210 -0.002 ' ready to write the solution.\n    >> *   Structure'
+        -181 -0.002 ' pattern.\n        3. Use >> modular arithmetic.'
+        -209 -0.002 ' to write the solution.\n    * >>   Structure:'
+        -200 -0.002 ' Structure:\n        1. Identify >> repeating pattern.'
+  AT 7761 effect -0.024 p(close) 0.814: …" The next block starts with A.\n    *   It's consistent.\n\n    *   Final Answer: C.\n"
+        -212 -0.002 "'m ready to write the solution.\n >>    *  "
+        -167 -0.002 '. Identify the letter.\n\n    * >>   Wait,'
+        -201 -0.002 ' Structure:\n        1. Identify >> repeating pattern.'
+        -182 -0.002 ' pattern.\n        3. Use >> modular arithmetic.'
+        -192 -0.001 ' pattern.\n        2. Calculate >> length of pattern'
+        -434 -0.001 '   The solution is C.\n\n    >> *   Wait'
+  AT 5053 effect -0.012 p(close) 0.000: …"\n    *   It's `ABCDEDCBA`.\n\n    *   So, I am confident the answer is C."
+       -5002 -0.004 "<|im_end|>\n<|im_start|>assistant\n<think>\nHere >>'s my thought"
+       -4990 -0.002 ' for solving this problem:\n\n1. >>  **An'
+        -689 -0.002 ' *   Letter: C.\n\n    >> *   Let'
+        -688 -0.001 '   Letter: C.\n\n    * >>   Let me'
+       -2293 -0.001 ' Final conclusion: C.\n\n    * >>   Let me'
+       -2276 -0.001 '\n\n    *   **Step 1 >>:** Determine the'
+===== d1728_n046_EE_k0_8192_none.npz H 0.11
+  AT 5656 effect -0.027 p(close) 0.000: …' No trick questions.\n    The numbers are integers.\n    Result is an integer.\n\n    Ready to write response.'
+        -505 -0.004 '    Final check of the question: " >>least common multiple'
+        -475 -0.003 '20.\n\n    Formatting the output >>:\n   '
+        -711 -0.003 '7720$.\n    Okay >>, the math'
+       -5628 -0.002 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+        -472 -0.002 '\n\n    Formatting the output:\n    >> Start with prime'
+        -585 -0.002 '20.\n\n    Double check the >> calculation $3'
+  AT 5715 effect -0.011 p(close) 0.000: …'\n    3. Identify highest powers.\n    4. Calculate product.\n    5. State result.'
+       -5687 -0.002 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+        -531 -0.002 '\n\n    Formatting the output:\n    >> Start with prime'
+        -564 -0.002 '    Final check of the question: " >>least common multiple'
+        -505 -0.002 ' product.\n    Final Answer.\n\n >>    Is there'
+        -534 -0.001 '20.\n\n    Formatting the output >>:\n   '
+        -770 -0.001 '7720$.\n    Okay >>, the math'
+  AT 5856 effect -0.006 p(close) 0.000: …' \\times 3^2 \\times 7$.\n    Looks good.\n\n    I will write the response now.'
+       -5816 -0.002 ' leads to the solution:\n\n1. >>  **An'
+       -5828 -0.002 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+        -705 -0.002 '    Final check of the question: " >>least common multiple'
+        -319 -0.001 '5 \\cdot 7 \\cdot  >>11$.'
+        -675 -0.001 '20.\n\n    Formatting the output >>:\n   '
+        -911 -0.001 '7720$.\n    Okay >>, the math'
+===== d1728_n021_EE_k0_8192_none.npz H 0.01
+  AT 3072 effect -0.028 p(close) 0.000: …' $1$ raised to the power of $4y-1$.\n\n    Conclusion stands: 15/8.'
+       -3034 -0.004 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+        -702 -0.002 ' solution steps clearly.\n    1 >>. Simplify'
+       -3018 -0.001 ':\n\n1.  **Analyze >> the Expression:**'
+       -3029 -0.001 "\nHere's a thinking process that leads >> to the solution"
+        -415 -0.001 ' terms of $y$?\n    >> If the answer'
+       -1362 -0.001 '/8$.\n\n    Also, check >> if the question'
+  AT 3084 effect -0.015 p(close) 0.000: …'1$.\n\n    Conclusion stands: 15/8.\n    I will present it as a fraction and decimal.'
+       -3046 -0.002 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+        -714 -0.001 ' solution steps clearly.\n    1 >>. Simplify'
+       -3030 -0.001 ':\n\n1.  **Analyze >> the Expression:**'
+       -1407 -0.001 '\n\n    Final Answer formulation:\n    >> The numerator is'
+        -427 -0.001 ' terms of $y$?\n    >> If the answer'
+        -455 -0.001 '1}$.\n\n    So, proceed >> with 1'
+  AT 2355 effect -0.014 p(close) 0.000: …"1.\n\n    Let's assume the question is straightforward.\n\n    Final Answer seems to be 15/8."
+       -2317 -0.003 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+       -2301 -0.001 ':\n\n1.  **Analyze >> the Expression:**'
+        -678 -0.001 '\n\n    Final Answer formulation:\n    >> The numerator is'
+        -381 -0.001 '1}}$.\n    I will assume >> the standard mathematical'
+        -645 -0.001 '/8$.\n\n    Also, check >> if the question'
+        -382 -0.001 '^{-1}}$.\n    I will >> assume the standard'
+===== d1728_n127_EE_k0_8192_none.npz H -0.28
+  AT 3368 effect -0.028 p(close) 0.000: …'\n\n    The answer is $0.00. Or $0.\n\n    I will write out the solution clearly.'
+       -3229 -0.006 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+        -278 -0.004 "ulation:**\n    1. Show >> Jack's calculation"
+       -3224 -0.003 "\nHere's a thinking process that leads >> to the solution"
+       -3213 -0.002 ':\n\n1.  **Analyze >> the Request:**'
+        -872 -0.002 '00.\n\n    Wait, I >> should check if'
+       -3217 -0.002 ' leads to the solution:\n\n1. >>  **An'
+  AT 7902 effect -0.024 p(close) 0.000: …' the bill independently" -> find the total cost.\n\n    The phrasing is standard.\n\n    The solution is solid.'
+        -320 -0.002 ").\n\n    Let's double check if >> there are any"
+        -361 -0.002 ' numerical value.\n\n    The question asks >> "What is'
+         -87 -0.002 '0.\n    If the question implies >> a specific sign'
+        -154 -0.001 ' total amount generated.\n    This confirms >> the interpretation used'
+         -62 -0.001 '\'s fine.\n\n    Is it possible >> that "Jack'
+        -153 -0.001 ' amount generated.\n    This confirms the >> interpretation used.'
+  AT 4568 effect -0.017 p(close) 0.000: …' "total minus total" is 0.\n    The output should be the number. I\'ll write it out fully.'
+       -4429 -0.003 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+       -4417 -0.002 ' leads to the solution:\n\n1. >>  **An'
+       -1478 -0.001 "ulation:**\n    1. Show >> Jack's calculation"
+       -4424 -0.001 "\nHere's a thinking process that leads >> to the solution"
+       -1195 -0.001 ' solution clearly.\n    Note: Sometimes >> these questions are'
+       -2072 -0.001 '00.\n\n    Wait, I >> should check if'
+===== d1728_n066_EE_k0_8192_none.npz H -0.38
+  AT 7429 effect -0.102 p(close) 0.000: …'7 = 19$.\n    The calculation is robust.\n\n    The answer is 19/36.'
+       -1912 -0.010 ' response.\n\n    **Step 1 >>: Sample Space'
+        -523 -0.007 '36.\n\n    Double check the >> arithmetic sum.'
+        -606 -0.005 ' for existence.\n    Also, math >>ematically,'
+       -1959 -0.004 ' present:\n    1. Define >> sample space size'
+       -1266 -0.003 ' other interpretation found.\n    Wait, >> did I miss'
+        -434 -0.003 ' < 4a$):\n    >> $a='
+  AT 7430 effect -0.045 p(close) 0.653: …' = 19$.\n    The calculation is robust.\n\n    The answer is 19/36.\n'
+        -607 -0.004 ' for existence.\n    Also, math >>ematically,'
+       -1913 -0.004 ' response.\n\n    **Step 1 >>: Sample Space'
+        -524 -0.003 '36.\n\n    Double check the >> arithmetic sum.'
+        -603 -0.003 '    Also, mathematically, the >> roots of $'
+        -523 -0.003 '6.\n\n    Double check the arithmetic >> sum.\n'
+        -517 -0.002 ' the arithmetic sum.\n    $5 >>+4='
+  AT 7428 effect -0.004 p(close) 0.000: …'17 = 19$.\n    The calculation is robust.\n\n    The answer is 19/36'
+       -1911 -0.000 ' response.\n\n    **Step 1 >>: Sample Space'
+        -517 -0.000 ' Double check the arithmetic sum.\n    >> $5+'
+       -1020 -0.000 'ation is correct.\n    1 >>9/3'
+        -605 -0.000 ' for existence.\n    Also, math >>ematically,'
+        -433 -0.000 ' < 4a$):\n    >> $a='
+       -1958 -0.000 ' present:\n    1. Define >> sample space size'
+===== d1728_n033_EE_k0_8192_none.npz H -0.43
+  AT 2514 effect -0.024 p(close) 0.328: …'9... = 4%.\n    The math holds regardless of currency direction.\n\n    The answer is 4%.\n'
+       -2441 -0.006 ' for solving this problem:\n\n1. >>  **An'
+       -2452 -0.004 "\n<|im_start|>assistant\n<think>\nHere's >> my thought process"
+       -2437 -0.002 ':\n\n1.  **Analyze >> the Request:**'
+       -1197 -0.002 ' clearly.\n\n    (Note: There >> is a typo'
+       -2451 -0.002 "<|im_start|>assistant\n<think>\nHere's my >> thought process for"
+       -1567 -0.002 ' Calculate the percent difference.\n\n8. >>  **Construct'
+  AT 2262 effect -0.022 p(close) 0.000: …'0 = 1/25 = 4/100 = 4\\%$.\n\n    Looks correct.'
+       -2200 -0.004 "\n<|im_start|>assistant\n<think>\nHere's >> my thought process"
+       -2185 -0.003 ':\n\n1.  **Analyze >> the Request:**'
+        -547 -0.002 '.\n\n    One small detail: Sometimes >> "percent greater'
+        -945 -0.001 ' clearly.\n\n    (Note: There >> is a typo'
+        -984 -0.001 ' **Drafting the response:**\n    >> *   Start'
+        -170 -0.001 '.\n\n    Wait, could the question >> be asking "'
+  AT 2987 effect -0.011 p(close) 0.000: …' This means 1 Euro = 1.3 Dollars. Correct.\n\n    Final check complete. Proceed with generating response.'
+       -2925 -0.001 "\n<|im_start|>assistant\n<think>\nHere's >> my thought process"
+        -458 -0.001 ' show the steps.\n\n    Step  >>1: Determine'
+       -2910 -0.001 ':\n\n1.  **Analyze >> the Request:**'
+        -457 -0.001 ' the steps.\n\n    Step 1 >>: Determine the'
+       -1670 -0.001 ' clearly.\n\n    (Note: There >> is a typo'
+       -2914 -0.001 ' for solving this problem:\n\n1. >>  **An'
+===== d1728_n045_EE_k0_8192_none.npz H -0.47
+  AT 7366 effect -0.041 p(close) 0.000: …' 3/90$...\n    Standard interpretation applies.\n\n    Final Answer is 10/11.'
+        -466 -0.003 " simplest form.\n\n    Just making sure >> I didn't"
+       -1623 -0.002 ' steps.\n    1. Define >> $x ='
+        -972 -0.002 ' Looks good.\n\n    One fun check >>.\n   '
+        -182 -0.002 '1}$.\n\n    Could it be >> interpreted as $'
+        -586 -0.002 ' coprime.\n\n    Wait, in >> my previous step'
+       -7330 -0.002 '<|im_end|>\n<|im_start|>assistant\n<think>\nHere >> is the problem'
+  AT 7000 effect -0.033 p(close) 0.000: …' is the correct simplification.\n    Result $10/11$.\n    Correct.\n\n    Looks good.'
+        -100 -0.003 " simplest form.\n\n    Just making sure >> I didn't"
+        -606 -0.003 ' Looks good.\n\n    One fun check >>.\n   '
+       -1426 -0.002 ' target.\n\n    Final check on LaTeX >> formatting.\n'
+        -714 -0.002 ".\n\n    Let's double check the >> addition $7"
+       -1383 -0.002 '$.\n\n    One minor detail: sometimes >> people might write'
+       -1257 -0.002 ' steps.\n    1. Define >> $x ='
+  AT 7397 effect -0.028 p(close) 0.000: …' the fraction.\n    The prompt asks to "Express...".\n    So I will provide the steps and the result.'
+        -497 -0.002 " simplest form.\n\n    Just making sure >> I didn't"
+        -213 -0.002 '1}$.\n\n    Could it be >> interpreted as $'
+       -1654 -0.002 ' steps.\n    1. Define >> $x ='
+       -1823 -0.001 ' target.\n\n    Final check on LaTeX >> formatting.\n'
+        -617 -0.001 ' coprime.\n\n    Wait, in >> my previous step'
+        -865 -0.001 ' Is there any other interpretation?\n    >> Maybe base '

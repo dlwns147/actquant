@@ -1,0 +1,7 @@
+n2
+prompts 200
+EX {'closed': 43.8, 'right': 20.0, 'wrong finished': 10.6, 'tokens': 12278.1}
+U1 {'closed': 48.5, 'right': 22.2, 'wrong finished': 14.1, 'tokens': 12166.6}
+L22 {'closed': 57.8, 'right': 30.3, 'wrong finished': 16.9, 'tokens': 10860.6}
+U1 - EX {'closed': [4.8, 1.2, 8.5], 'right': [2.2, -2.4, 6.7], 'wrong finished': [3.4, -0.6, 7.7], 'tokens': [-111.5, -365.4, 157.5]}
+L22 - EX {'closed': [14.0, 10.0, 18.5], 'right': [10.3, 5.2, 15.4], 'wrong finished': [6.2, 2.1, 10.5], 'tokens': [-1417.5, -1741.5, -1103.9]}

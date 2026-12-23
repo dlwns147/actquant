@@ -1,0 +1,97 @@
+n6
+texts 4 reconstruction error, worst 1.9081501e-06
+ages [0, 1, 8, 32, 128, 512, 2048, 1048576]
+signed effect on H by age [0.007, 0.017, 0.037, 0.026, 0.05, -0.099, -0.085]
+size of the readout by age [0.001, 0.005, 0.008, 0.014, 0.025, 0.03, 0.004]
+first-order gain when the old part is lost 0.09972304431441005 (measured +0.47)
+its source: prompt, first 1,024, rest (negative = holds back) [-0.006, -0.139, 0.046]
+share of old reading on the same token as now [0.0253, 0.0182] (second = by chance)
+share of the brake at the 20 strongest places 0.8
+===== d1728_n033_EE_k0_8192_none.npz H -0.43
+  AT 2514 effect -0.024 p(close) 0.328: …'9... = 4%.\n    The math holds regardless of currency direction.\n\n    The answer is 4%.\n'
+       -2441 -0.006 ' for solving this problem:\n\n1. >>  **An'
+       -2452 -0.004 "\n<|im_start|>assistant\n<think>\nHere's >> my thought process"
+       -2437 -0.002 ':\n\n1.  **Analyze >> the Request:**'
+       -1197 -0.002 ' clearly.\n\n    (Note: There >> is a typo'
+       -2451 -0.002 "<|im_start|>assistant\n<think>\nHere's my >> thought process for"
+       -1567 -0.002 ' Calculate the percent difference.\n\n8. >>  **Construct'
+  AT 2262 effect -0.022 p(close) 0.000: …'0 = 1/25 = 4/100 = 4\\%$.\n\n    Looks correct.'
+       -2200 -0.004 "\n<|im_start|>assistant\n<think>\nHere's >> my thought process"
+       -2185 -0.003 ':\n\n1.  **Analyze >> the Request:**'
+        -547 -0.002 '.\n\n    One small detail: Sometimes >> "percent greater'
+        -945 -0.001 ' clearly.\n\n    (Note: There >> is a typo'
+        -984 -0.001 ' **Drafting the response:**\n    >> *   Start'
+        -170 -0.001 '.\n\n    Wait, could the question >> be asking "'
+  AT 2987 effect -0.011 p(close) 0.000: …' This means 1 Euro = 1.3 Dollars. Correct.\n\n    Final check complete. Proceed with generating response.'
+       -2925 -0.001 "\n<|im_start|>assistant\n<think>\nHere's >> my thought process"
+        -458 -0.001 ' show the steps.\n\n    Step  >>1: Determine'
+       -2910 -0.001 ':\n\n1.  **Analyze >> the Request:**'
+        -457 -0.001 ' the steps.\n\n    Step 1 >>: Determine the'
+       -1670 -0.001 ' clearly.\n\n    (Note: There >> is a typo'
+       -2914 -0.001 ' for solving this problem:\n\n1. >>  **An'
+===== d1728_n035_EE_k0_8192_none.npz H -0.53
+  AT 2671 effect -0.062 p(close) 0.000: …' State inability to see image.\n    2. Explain the calculation method.\n    3. Ask for data.'
+       -2639 -0.014 'assistant\n<think>\nThinking Process:\n\n >>1. '
+       -2643 -0.011 '?<|im_end|>\n<|im_start|>assistant\n<think>\n >>Thinking Process:'
+       -2633 -0.008 ':\n\n1.  **Analyze >> the Request:**'
+        -113 -0.005 ' preferred blue?"\n    Model: " >>I can\'t'
+       -2641 -0.005 '\n<|im_start|>assistant\n<think>\nThinking Process >>:\n\n1'
+        -672 -0.005 ' attach it.\n    Response: " >>I cannot see'
+  AT 2672 effect -0.025 p(close) 0.575: …' inability to see image.\n    2. Explain the calculation method.\n    3. Ask for data.\n'
+       -2640 -0.023 'assistant\n<think>\nThinking Process:\n\n >>1. '
+       -2644 -0.007 '?<|im_end|>\n<|im_start|>assistant\n<think>\n >>Thinking Process:'
+       -2634 -0.005 ':\n\n1.  **Analyze >> the Request:**'
+       -2638 -0.003 '<think>\nThinking Process:\n\n1. >>  **An'
+       -2391 -0.003 ' the percentage for you."\n\n5. >>  **Final'
+        -137 -0.003 ' Final check:\n    User: " >>The bar graph'
+  AT 2572 effect -0.006 p(close) 0.000: …'. What percent preferred blue?"\n    Model: "I can\'t see the graph."\n\n    Okay, ready.\n\n'
+       -2540 -0.004 'assistant\n<think>\nThinking Process:\n\n >>1. '
+       -2544 -0.001 '?<|im_end|>\n<|im_start|>assistant\n<think>\n >>Thinking Process:'
+       -2538 -0.001 '<think>\nThinking Process:\n\n1. >>  **An'
+       -2534 -0.001 ':\n\n1.  **Analyze >> the Request:**'
+       -2532 -0.001 '1.  **Analyze the Request >>:**\n   '
+        -255 -0.000 ' cannot see it.\n\n    Wait! >> There is a'
+===== d1728_n004_EE_k0_8192_none.npz H -1.5
+  AT 1304 effect -0.014 p(close) 0.000: …'4: Perform the division/multiplication.\n    $$x = 9$$\n\n    The answer is 9.'
+       -1261 -0.021 "\n<|im_start|>assistant\n<think>\nHere's >> my thought process"
+       -1246 -0.009 ':\n\n1.  **Analyze >> the Request:**'
+       -1263 -0.008 "?<|im_end|>\n<|im_start|>assistant\n<think>\n >>Here's my"
+       -1250 -0.008 ' for solving this problem:\n\n1. >>  **An'
+        -782 -0.006 ' *Drafting the response:*\n        >> *   Given'
+        -437 -0.006 ' Looks correct.\n\n    The prompt asks >> "what is'
+  AT 1305 effect -0.012 p(close) 0.219: …': Perform the division/multiplication.\n    $$x = 9$$\n\n    The answer is 9.\n'
+       -1251 -0.020 ' for solving this problem:\n\n1. >>  **An'
+       -1262 -0.016 "\n<|im_start|>assistant\n<think>\nHere's >> my thought process"
+       -1253 -0.009 ' thought process for solving this problem:\n\n >>1. '
+       -1261 -0.007 "<|im_start|>assistant\n<think>\nHere's my >> thought process for"
+       -1193 -0.006 ' value of $x$.\n\n2. >>  **Step'
+        -135 -0.006 ' $$x = \\frac{1}{ >>3}(3'
+  AT 1303 effect -0.011 p(close) 0.000: …' 4: Perform the division/multiplication.\n    $$x = 9$$\n\n    The answer is 9'
+       -1260 -0.005 "\n<|im_start|>assistant\n<think>\nHere's >> my thought process"
+       -1249 -0.003 ' for solving this problem:\n\n1. >>  **An'
+       -1262 -0.002 "?<|im_end|>\n<|im_start|>assistant\n<think>\n >>Here's my"
+       -1245 -0.002 ':\n\n1.  **Analyze >> the Request:**'
+        -516 -0.002 ' the steps clearly.\n\n    *   >> Substitute $u'
+        -781 -0.002 ' *Drafting the response:*\n        >> *   Given'
+===== d1728_n044_EE_k0_8192_none.npz H -7.46
+  AT 2859 effect -0.076 p(close) 0.000: …" for each friend.\n    - Calculate individual amounts.\n    - Subtract from total to find the fourth friend's contribution."
+       -2766 -0.023 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+        -384 -0.016 ' clearly.\n    1. Define >> variables.\n'
+       -2761 -0.015 "\nHere's a thinking process that leads >> to the solution"
+        -135 -0.008 '65$.\n\n    Double check arithmetic >>.\n   '
+       -2754 -0.007 ' leads to the solution:\n\n1. >>  **Under'
+       -2750 -0.006 ':\n\n1.  **Understand >> the Goal:**'
+  AT 2813 effect -0.030 p(close) 0.000: …'\n    300 - 235 = 65.\n\n    The logic holds up perfectly.\n\n'
+       -2720 -0.024 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+       -2715 -0.006 "\nHere's a thinking process that leads >> to the solution"
+        -413 -0.005 'izing the Answer:**\n    *   >> Total = '
+        -338 -0.004 ' clearly.\n    1. Define >> variables.\n'
+       -1734 -0.003 ' = 65$\n\n5. >>  **Alternative'
+       -2714 -0.003 "Here's a thinking process that leads to >> the solution:"
+  AT 2513 effect -0.005 p(close) 0.000: …' total sum.\n    3. Solve for knowns.\n    4. Solve for the unknown remainder.\n\n'
+       -2420 -0.006 "\n<|im_start|>assistant\n<think>\nHere's >> a thinking process"
+       -2415 -0.002 "\nHere's a thinking process that leads >> to the solution"
+         -53 -0.001 "    Result is 65.\n\n >>    Let's"
+       -1434 -0.001 ' = 65$\n\n5. >>  **Alternative'
+       -2366 -0.001 ' £300.\n\n2. >>  **Ident'
+       -1901 -0.001 ' satisfy the sum equation.\n\n4. >>  **S'

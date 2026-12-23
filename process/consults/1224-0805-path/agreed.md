@@ -1,0 +1,4 @@
+# Agreed / open (researcher + Codex, blind; 2026-12-24 08:05)
+Agreed: forgetting changes what is written, not only the closing chance at the same text; best guess on both sides: the model REOPENS a finished problem less often (check again, alternative, redraft) and moves on to its end. (17,28) only hastens an exit already near. A rule must predict committing against reopening from common prefixes at a stated answer, on non-benchmark prompts, compared with native memory and forced hazard.
+Rival (Codex): direct, state-dependent stopping at the same decision points. Known obstacle: a model that ends sooner also has fewer restarts, so counts in finished texts prove nothing.
+Test: same prefix of exact, cut right after a stated answer, continued freely by exact, T1, L22, S77 (step 13): reopen or close. Step 12 runs beside it; it cannot prove mediation alone (Codex), only show where the closing chance sits.

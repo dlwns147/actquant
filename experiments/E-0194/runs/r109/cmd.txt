@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95,n119 QOS=normal bash experiments/E-0194/code/sjobcmd194h.sh w_oall 'SRC=1 bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194k.sh p11_all q_0,q_1,q_2,q_3 none all22 0 32 4'

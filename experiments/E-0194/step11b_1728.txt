@@ -1,0 +1,6 @@
+p11_1728 texts 32
+  full   log ratio +0.473 [+0.36, +0.59] up in 0.88 | mean log p(close) +0.005, own tokens -0.0001
+  open   log ratio +0.064 [+0.04, +0.09] up in 1.00 | share of full +0.14 [+0.10, +0.18] | mean log p(close) +0.001, own tokens -0.0000
+  early  log ratio +0.026 [+0.01, +0.04] up in 0.88 | share of full +0.06 [+0.03, +0.09] | mean log p(close) +0.001, own tokens +0.0000
+  late   log ratio +0.202 [+0.11, +0.29] up in 0.59 | share of full +0.43 [+0.24, +0.58] | mean log p(close) +0.004, own tokens +0.0000
+  allbut log ratio +0.262 [+0.18, +0.35] up in 0.69 | share of full +0.56 [+0.44, +0.66] | mean log p(close) +0.003, own tokens +0.0000

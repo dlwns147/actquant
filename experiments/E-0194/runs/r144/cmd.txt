@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0194/code/sjobcmd194.sh w_vS77pre 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194v2.sh v_S77_pre S77 pre'

@@ -10,19 +10,18 @@ def alt(q,k,v,g,be,co):
     for t in range(T): S,P,V,o[t]=G.step(S,P,V,r(q[t]),r(k[t]),r(v[t]),r(g[t]),r(be[t]),*c)
     return o.reshape(T,L,n,-1).transpose(0,1)
 class Tap(torch.autograd.Function):
+    """identity; D [L,B,T,32,V] goes through the checkpoint hooks (the node of the first pass is the one that runs backward: an attribute would keep the first pass's empty D)"""
     @staticmethod
-    def forward(ctx,y,D,j): ctx.D=D;ctx.j=j;return y.view_as(y)
+    def forward(ctx,y,D,j): ctx.save_for_backward(D);ctx.j=j;return y.view_as(y)
     @staticmethod
-    def backward(ctx,g):
-        if ctx.D is not None: E[ctx.j]=torch.stack([(g*d).sum(-1) for d in ctx.D])
-        ctx.D=None;return g,None,None
+    def backward(ctx,g): E[ctx.j]=torch.stack([(g*d).sum(-1) for d in ctx.saved_tensors[0]]);return g,None,None
 def fw(self,j,x):
     B,T,_=x.shape;C=self.conv_dim;m=self.in_proj_qkv(x).transpose(1,2);z=self.in_proj_z(x);be=self.in_proj_b(x).float().sigmoid();g=(-self.A_log.float().exp()*F.softplus(self.in_proj_a(x).float()+self.dt_bias)).exp()
     m=F.silu(F.conv1d(m,self.conv1d.weight,None,padding=self.conv1d.kernel_size[0]-1,groups=C)[...,:T]).transpose(1,2);q,k,v=torch.split(m,[self.key_dim,self.key_dim,self.value_dim],-1);rp=self.num_v_heads//self.num_k_heads
     n2=lambda y:G.MQ.l2norm(y.reshape(B,T,-1,self.head_k_dim).float(),dim=-1,eps=1e-6).repeat_interleave(rp,2);f=lambda y:y.transpose(0,1).reshape(T,B*32,*y.shape[3:]).contiguous();A=(f(n2(q)/self.head_k_dim**.5),f(n2(k)),f(v.reshape(B,T,32,-1).float()),f(g),f(be))
-    o=G.Scan.apply(*A,torch.zeros(3,B*32,device=x.device));nz=lambda o:self.norm(o.reshape(T,B,32,-1).transpose(0,1).reshape(-1,self.head_v_dim),z.reshape(-1,self.head_v_dim)).reshape(B,T,32,-1);y=nz(o);D=None
+    o=G.Scan.apply(*A,torch.zeros(3,B*32,device=x.device));nz=lambda o:self.norm(o.reshape(T,B,32,-1).transpose(0,1).reshape(-1,self.head_v_dim),z.reshape(-1,self.head_v_dim)).reshape(B,T,32,-1);y=nz(o);D=y.new_zeros(1).expand(len(LN),*y.shape)
     if j in SEEN:
-        with torch.no_grad(): co=torch.tensor(LAW[:,:,j],dtype=torch.float32,device=x.device)[:,:,None].expand(3,len(LN),B,32).reshape(3,len(LN),B*32);D=[(nz(a)-y).detach() for a in alt(*[u.detach() for u in A],co)]
+        with torch.no_grad(): co=torch.tensor(LAW[:,:,j],dtype=torch.float32,device=x.device)[:,:,None].expand(3,len(LN),B,32).reshape(3,len(LN),B*32);D=torch.stack([(nz(a)-y).detach() for a in alt(*[u.detach() for u in A],co)])
     SEEN.add(j);return self.out_proj(Tap.apply(y,D,j).reshape(B,T,-1))
 if __name__=='__main__':
     c=lambda n:np.stack([np.load(G.D+f'E-0191/out/coef/{n}_lin.npz')[x] for x in 'abc']).astype(np.float32);l=c('L22');l[0]=np.where(l[0]<-.01,l[0],-.05);LAW=np.stack([l]+[c(n) for n in LN[1:]],1);G.fw=fw

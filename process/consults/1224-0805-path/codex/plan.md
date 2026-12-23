@@ -1,0 +1,117 @@
+# E-0194 plan (frozen 2026-12-24 04:10, before any run; consult process/consults/1224-0405-why/agreed.md)
+User 12-24: solve WHY the best state plan is best before the dynamic goal; analyse with Codex; no loose plan comparisons. Widths are not changed: the exact model gets one measured part of a plan's error at a time.
+On record (E-0192, 200 non-benchmark prompts x 2 seeds, cap 16,384; closed / right of 160 maths): exact 43.8 / 20.0; exact + old-content loss of DB7 (LDa) 44.0 / 20.9, of HX1017 (LHa) 49.8 / 25.6, of the cured HX1017 (LUa) 58.2 / 33.1. E-0193 step 5: on MATH the plan's 13.6 points over the FP16 state vanish when both are forced to close.
+Found on CPU: 399 heads forget in both DB7 and HX1017 (losses correlate 0.99, sum -17.9 / -17.7); 84 heads forget only in DB7 (sum -3.6; 41 of them in layers 10-14); 22 only in HX1017. Forgetting heads already change by 0.195 of their size per write in the exact model, the others by 0.039.
+Prior work: faster decay shortens reasoning, raises accuracy (2611.40077); cannot forget, cannot stop (2612.29580). So 'forgetting helps finishing' is not ours; WHICH heads, and why the plan gets it right, is open.
+Step 1 (solving or finishing): exact and LUa maths texts still thinking at 14,336 cached tokens get </think>, then go on to 16,384; ended texts keep their score. FINISHING if forced LUa - exact < +3; ALSO SOLVING if >= +6.5 with CI above 0; else open.
+Step 2 (two-sided): LDs = DB7's loss on the 399 shared heads only; LDo = on its own 84 only. Free, 200 x 2. TWO-SIDED if LDs - exact > 0 with CI above 0, LDo - exact < 0 with CI below 0 (closed). NO HARMFUL HEADS if the lower CI of LDo - exact > -3. Else open.
+Step 3 (does it matter which): LUa's constants permuted inside each layer among 8 heads of like native change per write (one permutation per seed set, LP0, LP1; 333 of 416 forgetting heads stay, sizes move). SELECTIVE if LUa - LP >= +7 closed with CI above 0; GENERIC if the CI lies within +-5; else open. Weak on purpose at the head level: it moves mostly sizes, so SELECTIVE would be strong and GENERIC only says sizes among like heads do not matter.
+Forecasts: step 1 finishing (+1); LDs +6, LDo -4; LP 53.
+What follows: two-sided -> find what the 84 hold that later tokens need (signed effect of old content on the next token, no accuracy), and predict a held-out plan. Not two-sided -> the difference is size in a few heads (8,28; 0,31; 9,18): test those.
+Budget: 6 free runs x 0.8 + 2 forced x 0.5 = 5.8 GPU-h.
+
+## Amended 2026-12-24 04:12 after partner p1, before any run (all three points taken)
+- Step 1 FAULT fixed: my spec moved t_b to the end of the forced text and the switch to the exact state fires at t_b, so 14K tokens would have been replayed with the quantized state. Now the switch is in sched at 1, as in the saved runs. Must hold: the log-probabilities of the forced tokens equal those of the saved run up to the close (median difference < 0.05 nat); else not read.
+- Step 1 rule, forced LUa - exact (right): FINISHING if the CI holds 0 and lies inside +-6.5; ALSO SOLVING if >= +6.5 with CI above 0; SOLVING COST if the CI is below 0 (better finishing hides worse solving); else open.
+- Step 2: LDs replaced by LDp = DB7's loss with its own 84 heads protected, everything else kept (LDo + LDp = LDa; my LDs had left out 285 small coefficients). Rescue = LDp - LDa, harm alone = LDo - exact (closed). INDEPENDENT HARM: rescue CI above 0 and LDo - exact CI below 0. HARM ONLY IN THE BACKGROUND: rescue only. NOT THESE HEADS: rescue's upper CI < +3. Else open. Expected rescue if they explain the plan gap: about +5.8 (LHa - LDa).
+- If NOT THESE HEADS: not 'a few strong heads' (withdrawn as the default), but back to what the mean law leaves out: DB7's real codec loses 8.5 [4.8, 12.5] beyond it. Then the matched-text comparison of the residual of DB7 and HX1017 in what later queries read and in the exit logits (E-0192 partner p6), taken up again since the user put this question first.
+
+## Step 1b: was the answer already in hand? (frozen 2026-12-24 04:35, before any output; partner E-0193 p4, taken)
+A forced close still leaves room to reason inside the answer (rescued FP16 texts go on for a median 905 tokens), so step 5 of E-0193 shows that CLOSING repairs the score, not that the answer was in hand. A text search (held194.txt) finds the right proposal in only 10 of 62 rescued FP16 texts, but misses other spellings: a lower bound, no verdict.
+Test: the same texts (FP16 75, 7 MB 37), after </think> the answer box is opened at once, 64 tokens. IN HAND if >= 2/3 of the rescued texts (62, 26) give the right box; STILL TO DERIVE if <= 1/3; else MIXED. Reported per arm. Forecast: 65 %.
+What follows: in hand -> forgetting ends needless checking; still to derive -> closing changes the way of working and restores progress, and the state's part is keeping the text on a line that does not advance.
+
+## Step 1c: step 1 without the cut (frozen 2026-12-24 04:59, after reading step 1, before any output of 1c)
+Why: in step 1 the forced texts had only about 2,100 tokens left before the 16,384 cap: 150 of 234 exact and 124 of 180 LUa answers were cut while still working, so 'forced right' still mixes finishing with solving.
+Test: the same forced texts (g_EX, g_LUa) with the answer box opened at once after </think>, 64 tokens (code/mk194c.py). Texts that closed by themselves keep their score. Same rule on LUa - exact (right): FINISHING if the CI holds 0 and lies inside +-6.5; ALSO SOLVING if >= +6.5 with CI above 0; SOLVING COST if the CI is below 0; else open. Also reported: share of the opened boxes that are right, per arm. A box answer measures what is in hand at 14,336 tokens, not what more time would give. Forecast: +4, open or finishing.
+
+## Step 4: the write residual of the 84 heads, and HX1017's own 22 (frozen 2026-12-24 05:02, before any output; process/consults/1224-0505-why2/agreed.md)
+Widths of a class of heads are changed only as a switch for their error (not an allocation test, bytes unequal).
+4a, real codec, base DU (DB7 with the weak update cured, closed 33.2): N84 = only DB7's own forgetting heads near exact (8 bit); N407 = only the other two-bit heads near exact. Known: all 491 near exact +12.5. THE 84 CARRY IT if N84 - DU >= +6.2 closed (half) with CI above 0; NOT THE 84 if its upper CI < 5; PER HEAD if only N407 - DU >= +6.2 with CI above 0; else open / both. 200 prompts x 2 seeds each.
+4b, exact model with only the loss of old content, 2 x 2: 22 HX-only heads from HX1017 or DB7, every other head from HX1017 or DB7. Known corners LHa, LDa (5.8 apart); new LDf (DB7 + HX's 22), LHf (HX1017 with DB7's values in the 22). THE 22 if their main effect >= +2.9 closed with CI above 0 and the rest's CI holds 0; THE REST the other way round; else open.
+Forecasts: N84 +6, N407 +7; 22 heads +4.
+What follows: the 84 carry it -> test Codex's residual-only subtraction in deployed DB7, then the head property (residual x persistence x read) on a held-out plan. Not the 84 -> HX1017's advantage over DB7 is not protection of slow heads; look at the 407 shared heads through layers 10-17.
+Budget: 8 runs x 0.8 = 6.4 GPU-h.
+
+## Step 1d: when is the answer in hand, plan by plan? (frozen 2026-12-24 05:10, after reading 1b, before any output of 1d)
+Why: 1b says that at 14,336 tokens the answer is in hand in 95 / 92 % of the texts that never closed. If that also holds for DB7, the plan ranking on MATH is a ranking of STOPPING, not of solving. But 1b cannot tell when the answer came, nor whether the model knew it without thinking.
+Test: recorded MATH texts (88 items x 3 seeds) of HX1017+RSR, DB7+RSR and the FP16 state, KV 3 bit; at T = 0 (empty thinking), 2,048, 4,096, 8,192 and 14,336 cached tokens the thinking is closed and the box opened at once (64 tokens). A text that ended before T keeps its score. H(T) = share right.
+Rules: (i) HX1017 - DB7 at 14,336: STOPPING if the CI of the box gap holds 0 and the gap is at most a third of the natural gap; SOLVING TOO if the box gap is at least two thirds of it with CI above 0; else mixed. (ii) mean of H over 2,048-8,192: FASTER PROGRESS for the plan ahead if the gap is >= +5 with CI above 0; SAME PROGRESS if the CI lies inside +-5; else open. Same two for HX1017 - FP16. (iii) T = 0: if H(0) >= 80 % the items say nothing about solving (known without thinking).
+Forecasts: (i) stopping; (ii) same progress; (iii) H(0) about 45.
+What follows: stopping + same progress -> the root question becomes how the state error changes the probability of closing once the answer is in hand (E-0191 h), and the head property is its effect there. Faster progress -> forgetting changes the search itself.
+Budget: 6 runs x 0.4 = 2.4 GPU-h.
+
+## Amended 2026-12-24 05:16 after partner p3, before any output of 1d or 4 (both points taken)
+- 1d: a text that closed before T but is still writing its answer (no box yet) also gets the box opened at T (specs h_ARM_x), so no answer from after T is credited to H(T). Rules unchanged.
+- 4a: all four corners are used: N84 - DU (the 84 alone) and N8 - N407 (the 84 when the 407 are near exact), and their difference. The 84 are set aside only if BOTH upper CIs are < 5. Only the second >= +6.2 with CI above 0: the two groups hold recovery back together. The first: residual-only test in deployed DB7.
+
+## Step 5: is the gain of forgetting in three heads? (frozen 2026-12-24 05:29, before output; steps 3 and 4b not read)
+Seen: step 2 says 399 + 84 heads losing old content as in DB7 (sum -21.7) change nothing against exact (LDo +0.8, LDp +0.2, LDa +0.2 closed). LUa (sum -21.2) gives +14.5, LHa (-19.1) +6.0. LUa and LHa differ by more than 0.1 in three heads only: (8,28) -0.064 -> -0.250, (0,31) -0.118 -> -0.286, (9,18) -0.029 -> -0.188. So 'any forgetting shortens' is as unlikely as 'slow heads must remember'.
+Arm L3: exact model, only these three heads lose old content, at LUa's values; every other head exact. 200 prompts x 2 seeds.
+A FEW HEADS if L3 - exact >= +7.2 closed (half of LUa's) with CI above 0; NOT THESE THREE if its upper CI < 5; else open. The three were picked after LUa - LHa was seen, by size of loss only.
+Forecast: +7. What follows: a few heads -> what do they hold, and how does losing it raise the closing probability once the answer is in hand (replay on 1b texts, token by token).
+Budget 1.6 GPU-h.
+
+## Step 6: HX1017's own 22 heads (frozen 2026-12-24 06:20, after seed 0 of step 4b seen through partner p4: +14 closed in both backgrounds, the rest -8.5; seed 1 of 4b and L3 not read by me)
+6a. L22: exact model, ONLY the 22 HX-only heads lose old content, at HX1017's own values (about 0.05 per write each, sum -1.0 of -19.1). 200 prompts x 2 seeds. SUFFICIENT if L22 - exact >= +7.2 closed with CI above 0; NOT if its upper CI < 5; else open. Forecast +13.
+6b. Token by token on the SAME text (exact's own seed-0 maths texts, forced; exact against L22 law from the first token): at every token log p(</think>); for texts still thinking at 2,048 / 4,096 / 8,192 cached tokens the thinking is then closed, the box opened and the gold answer forced: its log-probability. Close hazard = sum of p(</think>) over the thinking of a text.
+ LOCAL STOPPING if the summed hazard after token 2,048, L22 over exact, is >= 1.3 with CI above 1 (free runs, exact 43.8 to 58 closed, would need about 1.5); THROUGH THE TEXT if its upper CI < 1.15; else open. RETRIEVAL if the gold answer gains >= 0.2 nat at 2,048-8,192 with CI above 0. Prompt bootstrap. Replay check: exact's replayed token log-probabilities equal its saved ones (median < 0.05).
+What follows: LOCAL -> which of the 22, and what they hold when the answer is in hand; THROUGH THE TEXT -> what the text does differently (checks again / moves on) after small changes. Then a rule for these heads without accuracy, and a held-out plan.
+Budget 1.6 + 1.2 = 2.8 GPU-h.
+
+## Step 6c: which of the 22 raise the closing probability? (frozen 2026-12-24 06:42, after the long replay of 6b was read)
+6b read (long part): on the same text the summed close hazard after token 2,048 is 1.99 [1.74, 2.28] times exact's, 96 % of texts up; gold answer -0.014 [-0.049, 0.022] nat; exact's own tokens -0.008 nat. LOCAL STOPPING, no RETRIEVAL.
+Test: the 32 texts with the largest exact hazard, forced, each under 24 head sets in one batch (none, all 22, each alone; code/lin194r.py). Effect = log ratio of summed hazard over the texts, text bootstrap. A head CARRIES if alone it gives >= 1/4 of the 22's log ratio with CI above 0. SPARSE if the carrying heads (at most 5) sum to >= 2/3 of it; SPREAD if no head reaches 1/4; else open. Control: row 'all' repeats 6b's ratio on these texts within 10 %, row 'none' repeats exact's saved log-probabilities (median < 0.05).
+Forecast: sparse, layers 16-23. Budget 4 x 0.5 = 2 GPU-h (L40S).
+
+## Step 6d: WHAT old content in the 22 heads keeps the thinking open? (frozen 2026-12-24 06:47, before output of 6c or 6d; process/consults/1224-0650-gate/agreed.md)
+Test: the 32 texts of 6c, forced; the 22 heads lose old content at the same rate, but only the content written by one source (shadow state, code/lin194s.py; the loss is linear in the source): prompt; doubt / checking sentences (12 % of the thinking tokens); conclusion sentences (5 %); ordinary sentences matched to the doubt ones in tokens and place; the first 1,024 thinking tokens; everything but prompt and doubt; everything (full); nothing. Labels by word lists, made before any output (code/mk194k.py).
+Share(X) = log hazard ratio of X / that of full (summed close hazard over the thinking; text bootstrap).
+ PROMPT if share(prompt) >= 1/2 with CI above 0. STALE DOUBT if share(doubt) >= 1/2 and doubt - matched > 0 with CI above 0. NOT THE CONTENT (sharpening, Codex's rival) if share(rest) >= 1/2 and doubt - matched holds 0. Else SPREAD, reported as measured.
+Checks: full = arm 'all' of 6c within 5 % in log hazard ratio; none = exact's saved values.
+Forecast: prompt 0.3, doubt 0.3, matched 0.1. Budget 2 x 0.5 = 1 GPU-h.
+
+## Step 7: the published rule against the 22 (frozen 2026-12-24 06:49, before output of 6c, 6d, 7)
+2612.29580 shortens the memory of the slowest 10 % of heads (77) without rounding: fewer budget hits, better accuracy, p(</think>) up at the same text. So those three facts are not ours. Arm S77: exact model, the 77 heads with the longest native memory in our own measurement (HX1017_ou moments, as who194.py) lose 0.05 of old content per write (the 22's typical value; their factor is not given). 200 prompts x 2 seeds free, and the long replay of 6b.
+ PUBLISHED RULE ENOUGH if S77 - exact >= L22 - exact (14.0) minus 4 by point estimate and the CI of L22 - S77 (closed) holds 0. WHICH SLOW HEADS MATTERS if L22 - S77 >= +5 with CI above 0. Else open. Also read: right, wrong finished.
+Forecast: S77 +5. Budget 1.6 + 0.5 = 2.1 GPU-h.
+
+## Step 8: ONE head? (frozen 2026-12-24 07:06, before any output of step 8; S77 not read)
+6c: head (17,28) alone gives 52 % of the 22's log hazard ratio on forced text. Seen afterwards: it forgets in every plan or arm that closes more (HX1017, HG7, LUa, LHa, L22, LDf) and in none that does not (DB7, W5S, LDa, LDo, LDp, LHf, L3, LP0, LP1). That is hindsight; this step tests it.
+Free arms, exact model, 200 prompts x 2 seeds: T1 = only (17,28) loses old content (-0.043); T21 = the other 21 of the 22.
+ ONE HEAD CARRIES if T1 - exact closed >= +5 with CI above 0. NOT IT ALONE if T21 - exact also has CI above 0 (then both parts are reported). Forecast: T1 +8, T21 +6 of the 22's +14.0; right T1 +5.
+Real codec, unseen plans, the cause as a forecast (8b): DB7 with (17,28) at HX1017's width (2 bit, fewer bytes) against DB7; HX1017 with (17,28) at DB7's width against HX1017. The write law of a width in this head is known (2 bit: loses 4.3 % of old content per write; DB7's width: none, but its writes are weakened 60 %). Forecast: closed +6 and -7. PREDICTED if both have the forecast sign with CI beyond 0.
+Budget 2 x 1.4 + 2 x 1.6 = 6 GPU-h.
+
+## Step 9: WHY these heads: the signed effect of every head's forgetting (frozen 2026-12-24 07:08, before any gradient)
+Measure (code/grad194.py): exact model, forced text, one backward pass through all tokens and layers: dH/da, dH/db, dH/dc for all 768 heads (H = log summed p(</think>) over the thinking; a, b, c = mean write law of a width: loss of old content, weakened writes, loss of the leaving write) and the same for N = the text's own log-likelihood. Texts: the 32 of 6c (check), then 64 fresh non-benchmark texts not used in 6c (rule).
+9a check: over the 22 heads, gradient x a against the measured single effects of 6c. USABLE if Spearman >= 0.8, (17,28) is first, and the sum is within a factor 1.5 of 0.773; else the gradient is averaged over the path 0 -> plan (3 points) and judged once more; else dropped.
+9b consistency (known arms, not a test): sum over heads of a x gradient orders L22, LUa, LHa, LDf above LDa, LDo, LDp, LHf, L3, LP0, LP1, S77.
+9c question it answers: is (17,28) exceptional among all 768 (rank), or is it one of many that happened to be cut? What share of all heads has a positive effect?
+9d the rule and its forecast on unseen plans are written after 9a-9c and before any run of such a plan.
+Forecast: 9a holds at a = 0 with some overshoot in slow heads; (17,28) in the first 5 of 768. Budget: check 0.8, fresh 1.5 GPU-h.
+
+## Step 10: does the old part of the readout act by WHAT it says or by being there? (frozen 2026-12-24 07:12, before any output; Codex 1224-0710)
+Head by head on the 32 texts of 6c (code/patch194.py): exact states; the readout r_X = r_Y + O (r_Y = readout after the loss of old content, O = what is lost) is replaced before the per-head RMSNorm. Arms: none (r_X), full (r_Y), rot0 / rot1 (r_Y + O turned by a fixed random rotation of the value space: same size, no meaning), other (r_Y + another text's O at the same place, scaled to |O|). Heads: (17,28); (18,18) (opposite sign); (10,12); all 22.
+Kept share K(arm) = 1 - log ratio(arm) / log ratio(full): how much of the closing brake survives when O is replaced.
+ DILUTION (its presence alone holds back) if K(rot, mean of two) >= 2/3 and CI above 1/3. ACTIVE CONTENT if K(rot) <= 1/3. Then K(other) >= 2/3 = a STANDING signal, the same in every text ('still working'); K(other) <= 1/3 = specific to the text. Else as measured.
+Check: full = 6c's single effect within 10 % for (17,28) (+0.367) although KV is fp here.
+Forecast: rot K 0.3, other K 0.7 for (17,28): a standing direction, not text content (6d: no source of content carries it). Budget 4 x 0.25 = 1 GPU-h (L40S).
+
+Amendment to steps 9 and 10 (12-24 07:27, after partner p5; 8 of 32 texts of (17,28) seen, no gradient seen): the reference is 6c without the text's own </think> position (step6c_nolast.txt), because grad194 / patch194 leave it out. 9d must beat a native-memory rule with the same write-law coefficients; a tie goes to native memory.
+
+## Step 11: WHAT of its own past does (17,28) read when it holds the closing back? (written 12-24 07:38, after step 10 on this head; exploratory, by reading tokens)
+The readout at token t is exactly a sum over earlier tokens i: be_i (u_ti . k_i) v_i, with u the query carried back through decay and overwriting. Multiply by dH/d readout (code/dump194.py, all later paths): every earlier token gets a signed share of the closing probability, split by age. Read: (a) the share by age and by position; (b) the words that hold back most and those that push, at the 20 most likely closing places of each text; (c) does the head read places SIMILAR to the present one (query-key overlap against text repetition)? A statement from this step is tested on fresh texts before it is told as a cause.
+
+Amendment to step 9 (12-24 07:39, after the gradient of 8 of the 32 texts): d/da at a = 0 has the right order and signs ((17,28) first, Spearman 0.74) but is 20-30 times too large: an infinitesimal loss acts on content of thousands of writes, a real one saturates. The once-allowed second form is therefore not three points along a but the finite change itself (code/tap194.py): effect of head h under a law = sum_t dH/dy_t . (y_law,t - y_exact,t), y after the head's RMSNorm. Same USABLE rule as 9a (Spearman >= 0.8, (17,28) first, sum within a factor 1.5 of the reference 0.943). If it fails, dropped. Laws: every head forgetting (F), and the measured laws of HX1017, DB7, W5S.
+
+## Step 11b: does (17,28) hold the closing back by reading the OPENING of the thinking? (frozen 12-24 07:50, after reading 4 of the 32 texts of step 11, which show the opening ('<think> Here's my thought process ... 1. **Analyze the Request:**') as the strongest brake at finished answers)
+Test (patch194.py SRC=1; the readout is linear in its sources): remove from the readout only the lost part that came from: open = last 4 prompt tokens and first 28 of the thinking; early = next to 1,024; late = the rest; allbut = everything but open. Same 32 texts, (17,28) and all 22.
+ OPENING if share(open) >= 1/2 with CI above 0 and allbut <= 2/3. NOT THE OPENING if share(open) <= 1/4. Else as measured. If OPENING: repeated once on 32 fresh texts before it is told as a cause.
+Against it stands 6d (first 1,024 tokens: only 0.12 of the 22's effect, prompt 0). Also noted: 'other' of step 10 takes the other text's readout at a moment that is not a closing moment, so its result says 'what THIS query reads', not 'content special to this text'. Forecast: share(open) 0.4 for (17,28).
+
+## Step 12: is the closing made by the STATE at the moment or by the TEXT written before? (frozen 12-24 07:58, before output)
+Facts that force it: T1 (17,28) alone gives nothing in free generation though 52 % of the forced hazard; on the 128 of 160 forced texts outside 6c's selected 32 the forgetting changes the chance of closing by +0.1 (L22) and +1.2 (S77) points up to 8,192, while free generation gains +8.4 and +20.6 by then (forced, all 160: +5.1 [3.3, 7.0], +7.9 [5.2, 10.9]). So 6b's LOCAL STOPPING explains a part only. Unfinished texts are not loops (0.3 %).
+Test, 2 x 2 on 64 random maths prompts: texts written freely by exact or by L22 (thinking, up to the cap), each read by the exact state and by the L22 state (patch194.py SRC=2). H = summed p(</think>), the text's own close left out, over tokens up to 16,384; S = chance to close somewhere.
+ TEXT share = [H(L22's text, exact state) - H(exact's text, exact state)] / [H(L22's text, L22 state) - H(exact's text, exact state)], prompt bootstrap (log scale also shown). PATH if >= 1/2 with CI above 0, STATE if <= 1/4, else BOTH. Checks: each writer read by itself = its saved values (median < 0.02).
+Forecast: BOTH, text share 0.4. Budget 2 GPU-h. If PATH: compare what is written (same prompt, first divergence, number of returns to a finished answer).

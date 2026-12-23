@@ -1,0 +1,12 @@
+n6
+long rows 160 | replay check: exact replayed against saved, median |difference|: median row 0.0002 worst row 0.0047
+  tokens 0-512: close hazard per text exact 0.0000 S77 0.0001 ratio 6.60 [4.95, 9.31] | mean change of log p(close) +0.378 nat, texts up 0.97 | largest share of one text 0.19
+  tokens 512-1024: close hazard per text exact 0.0000 S77 0.0038 ratio 202.18 [10.91, 602.35] | mean change of log p(close) +0.717 nat, texts up 0.99 | largest share of one text 0.20
+  tokens 1024-2048: close hazard per text exact 0.0064 S77 0.0400 ratio 6.27 [4.45, 32.68] | mean change of log p(close) +0.922 nat, texts up 0.99 | largest share of one text 0.47
+  tokens 2048-4096: close hazard per text exact 0.0289 S77 0.1460 ratio 5.05 [2.89, 10.85] | mean change of log p(close) +1.102 nat, texts up 0.99 | largest share of one text 0.23
+  tokens 4096-8192: close hazard per text exact 0.1295 S77 0.2965 ratio 2.29 [1.72, 3.03] | mean change of log p(close) +1.292 nat, texts up 0.94 | largest share of one text 0.11
+  tokens 2048-8192: close hazard per text exact 0.1584 S77 0.4425 ratio 2.79 [2.06, 3.74] | mean change of log p(close) +1.225 nat, texts up 0.96 | largest share of one text 0.09
+  tokens 0-8192: close hazard per text exact 0.1648 S77 0.4864 ratio 2.95 [2.17, 3.93] | mean change of log p(close) +1.095 nat, texts up 0.97 | largest share of one text 0.08
+  at the token where exact closed: log p(close) -0.97 -> -0.9 n 24
+  mean change of log p of exact's own token -0.0607 | entropy change -0.0004
+  gold answer after a close at 8192: n 136 exact median log p -7.22, share > -1 0.27 -> 0.28 | change mean -0.150 [-0.281, -0.025] median -0.000

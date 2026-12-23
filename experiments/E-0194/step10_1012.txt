@@ -1,0 +1,6 @@
+p10_1012 texts 32
+  full   log ratio +0.147 [+0.11, +0.19] up in 0.94 | mean log p(close) -0.007, own tokens -0.0012
+  rot0   log ratio +0.206 [+0.03, +0.44] up in 0.69 | share of full +1.40 [+0.26, +2.70] | mean log p(close) +0.424, own tokens -0.0504
+  rot1   log ratio +0.391 [+0.25, +0.54] up in 0.91 | share of full +2.66 [+2.05, +3.13] | mean log p(close) +0.886, own tokens -0.0358
+  other  log ratio +0.004 [-0.00, +0.01] up in 0.72 | share of full +0.03 [-0.02, +0.06] | mean log p(close) +0.002, own tokens -0.0001
+  rot    log ratio +0.303 [+0.17, +0.47] up in 0.88 | share of full +2.06 [+1.40, +2.75]

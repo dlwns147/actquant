@@ -1,0 +1,9 @@
+n6
+texts 320
+EX   closed 30.6 % | unfinished: loop 0.3 % of all texts, not loop 69.1 % | repeated share by 2,048 block, all still thinking [0.02, 0.04, 0.05, 0.05, 0.06, 0.07, 0.07, 0.08] | restarts per 1,000 tokens 6.57 | loop onset, median 12032
+T1   closed 30.6 % | unfinished: loop 0.3 % of all texts, not loop 69.1 % | repeated share by 2,048 block, all still thinking [0.02, 0.04, 0.05, 0.05, 0.07, 0.07, 0.07, 0.08] | restarts per 1,000 tokens 6.52 | loop onset, median 10496
+L22  closed 47.2 % | unfinished: loop 0.0 % of all texts, not loop 52.8 % | repeated share by 2,048 block, all still thinking [0.02, 0.04, 0.05, 0.05, 0.05, 0.05, 0.05, 0.06] | restarts per 1,000 tokens 5.25 | loop onset, median -1
+S77  closed 52.5 % | unfinished: loop 0.0 % of all texts, not loop 47.5 % | repeated share by 2,048 block, all still thinking [0.03, 0.05, 0.06, 0.07, 0.07, 0.09, 0.08, 0.09] | restarts per 1,000 tokens 5.74 | loop onset, median -1
+T1 exact looped -> closed 0.0 loop again 0.0 n 1 | exact open without loop -> closed 8.1 n 221 | exact closed -> closed 81.6
+L22 exact looped -> closed 100.0 loop again 0.0 n 1 | exact open without loop -> closed 26.2 n 221 | exact closed -> closed 93.9
+S77 exact looped -> closed 100.0 loop again 0.0 n 1 | exact open without loop -> closed 33.0 n 221 | exact closed -> closed 95.9

@@ -150,7 +150,8 @@ def main(a: list) -> None:
         out = want.get("output") or ("slurm-%A_%a.out" if arr else "slurm-%j.out")
         err = want.get("error") or out
         at = os.path.abspath(want.get("chdir") or ".")
-        disk = base.split("%")[0]
+        disk = "/" + base.split("/")[1] + "/"      # anywhere on the nodes' disk is local already (12-24: `%u` in one and the name in the other was read as another
+                                                  # place: the log was moved and the script's own copy at its end took a file a minute old)
         interp = re.match(r"#!\s*(?:/usr/bin/env\s+)?(\S+)", text)
         near = lambda p: p.startswith((disk, *LOCAL))
         shared = arr and not all(re.search(r"%\d*[ajJ]", f) for f in (out, err))      # one log of all elements: each copy would replace the last

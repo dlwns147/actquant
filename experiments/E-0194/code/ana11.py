@@ -16,7 +16,7 @@ def one(f):
     return os.path.basename(f),float(z['H']),e,by,sz,-float(L.sum()),rep,u,S,float(np.sort(et)[:20].sum()/et[et<0].sum()),[float(P[x]) for x in H]
 if __name__=='__main__':
     F=sorted(glob.glob(f'/SSD/actquant_rloop/E-0194/dump/{sys.argv[1]}_*.npz'))[:int(sys.argv[2]) if len(sys.argv)>2 else None]
-    with Pool(min(4,len(F))) as p: R=p.map(one,F,1)
+    with Pool(min(8,len(F))) as p: R=p.map(one,F,1)
     w=np.exp([r[1] for r in R]);w=w/w.sum();print('texts',len(R),'reconstruction error, worst',max(r[2] for r in R));av=lambda i:np.tensordot(w,np.array([r[i] for r in R]),1).round(3).tolist()
     print('ages',A);print('signed effect on H by age',av(3));print('size of the readout by age',np.mean([r[4] for r in R],0).round(3).tolist());print('first-order gain when the old part is lost',float(w@[r[5] for r in R]),'(measured +0.47)');print('its source: prompt, first 1,024, rest (negative = holds back)',av(7));print('share of old reading on the same token as now',np.mean([r[6] for r in R],0).round(4).tolist(),'(second = by chance)');print('share of the brake at the 20 strongest places',np.mean([r[9] for r in R]).round(2))
     for r in sorted(R,key=lambda r:-r[1])[:8]:

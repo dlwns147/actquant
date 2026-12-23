@@ -1,0 +1,4 @@
+# Mine, before Codex (2026-12-24 08:24)
+(1) Same text, so the difference is in the carried state or in what forgetting does during the next 1,024 tokens; it kills "L22 wins only because it writes another path before the answer". Reopening itself is not stopped: the check ends and is followed by a close instead of a further round.
+(2) 2 x 2 at the cut: prefix under {exact, L22} x continuation under {exact, L22}. If the CARRIED state does it (old thinking gone), prefix-only keeps the gain; if ONGOING forgetting does it (the just finished check is lost / does not build up), continuation-only keeps it.
+(3) Head effect on the closing chance summed over the places after a stated answer (tap194 on those places), sum over heads under the plan's write law; unseen equal-byte plan forecast against native memory with the same laws.

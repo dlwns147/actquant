@@ -1,9 +1,10 @@
 """patch194.py: step 10. Does the OLD part of a head's readout act by what it says or only by being there? Forced texts, exact fp32 states, forward only, readout of chosen heads replaced BEFORE the per-head RMSNorm.
 r_X = readout of the exact state, r_Y = readout of the state that loses old content (law a of L22), O = r_X - r_Y. Arms per text: none r_X | full r_Y | rot0, rot1: r_Y + R O, R a fixed random rotation of the value space (same size, no meaning) | other: r_Y + the O of another text at the same place, scaled to |O|.
+env SRC=1 (step 11b): only the lost part that came from one source is removed: open = the last 4 prompt tokens and the first 28 of the thinking | early = the next up to 1,024 | late = the rest | allbut = everything but open. env SRC=2 (step 12): only none and full.
 usage: patch194.py OUT.npz SPEC[,SPEC] SET HEADS LO HI [B]; HEADS = 17.28+18.18 or all22. Saves log p(</think>) and log p(own token) per arm, text, token."""
 import sys,os,time,json,numpy as np,torch,torch.nn.functional as F
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import grad194 as G
-ARM=['none','full','rot0','rot1','other'];NA=len(ARM);dev='cuda';CF=np.load(G.D+'E-0191/out/coef/L22_lin.npz')['a'];HS={};BL=[None];ROT={}
+SRC=os.environ.get('SRC')=='1';TWO=os.environ.get('SRC')=='2';ARM=['none','full'] if TWO else ['none','full','open','early','late','allbut'] if SRC else ['none','full','rot0','rot1','other'];NA=len(ARM);dev='cuda';CF=np.load(G.D+f"E-0191/out/coef/{os.environ.get('CFN','L22')}_lin.npz")['a'];HS={};BL=[None,None];ROT={}
 @torch.no_grad()
 def scan(q,k,v,g,be,a=None):
     T,n,K=q.shape;S=torch.zeros(n,K,v.shape[-1],device=dev);o=torch.empty_like(v)
@@ -22,6 +23,11 @@ class Sc:
         if H is None: return o
         T,n,_=q.shape;R=n//32;h=torch.tensor(H,device=dev);ix=(torch.arange(R,device=dev)[:,None]*32+h).reshape(-1);a=torch.tensor(CF[j,H],device=dev,dtype=torch.float32).repeat(R);y=scan(q[:,ix],k[:,ix],v[:,ix],g[:,ix],be[:,ix],a)
         x=o[:,ix];D=x-y;m=len(H);f=lambda z:z.reshape(T,NA,R//NA,m,-1);x,y,D=f(x),f(y),f(D);r=x.clone();r[:,1]=y[:,1]
+        if TWO: o[:,ix]=r.reshape(T,-1,r.shape[-1]);return o
+        if SRC:
+            B=R//NA;sel=lambda z:z[:,ix].reshape(T,NA,B*m,*z.shape[2:]);Q=[sel(z) for z in(q,k,v,g,be)];pos=torch.arange(T,device=dev)[:,None]-torch.tensor(BL[1],device=dev).repeat_interleave(m);op=(pos>=-4)&(pos<28);W=[op,(pos>=28)&(pos<1024),pos>=1024,~op];ar=torch.tensor(CF[j,H],device=dev,dtype=torch.float32).repeat(B)
+            for s_,w_ in enumerate(W): z=[Q[0][:,2+s_],Q[1][:,2+s_],Q[2][:,2+s_]*w_[...,None],Q[3][:,2+s_],Q[4][:,2+s_]];r[:,2+s_]=x[:,2+s_]-(scan(*z)-scan(*z,ar)).reshape(T,B,m,-1)
+            o[:,ix]=r.reshape(T,-1,r.shape[-1]);return o
         for s in(0,1): r[:,2+s]=y[:,2+s]+torch.einsum('tbhv,hvw->tbhw',D[:,2+s],torch.stack([ROT.setdefault((j,z,s),torch.linalg.qr(torch.randn(128,128,generator=torch.Generator().manual_seed(1000*j+10*z+s)))[0].to(dev)) for z in H]))
         d=D[:,4];B=R//NA;s=[b+1 if b+1<B else max(b-1,0) for b in range(B)];tt=torch.arange(T,device=dev)[:,None].expand(T,B).clone()
         for b in range(B): tt[:,b].clamp_(max=BL[0][s[b]]-1)
@@ -32,7 +38,7 @@ if __name__=='__main__':
     for j in range(24): G.CO[j]=None
     X=G.rows(sp,st)[int(lo):int(hi)];TM=int(os.environ.get('TMAX',0)) or 10**9;PC,OW,ID=[],[],[]
     for i in range(0,len(X),B):
-        t0=time.time();x=X[i:i+B];b=len(x);q=[(y['prompt_ids'],y['hist'][:min(y['meta']['think'] or len(y['hist']),TM)]) for y in x];BL[0]=[len(u)+len(w)-1 for u,w in q];T=max(BL[0])+1;I=torch.zeros(b,T,dtype=torch.long)
+        t0=time.time();x=X[i:i+B];b=len(x);q=[(y['prompt_ids'],y['hist'][:min(y['meta']['think'] or len(y['hist']),TM)]) for y in x];BL[0]=[len(u)+len(w)-1 for u,w in q];BL[1]=[len(u) for u,w in q];T=max(BL[0])+1;I=torch.zeros(b,T,dtype=torch.long)
         for r,(u,w) in enumerate(q): I[r,:len(u)+len(w)]=torch.tensor(u+w)
         I=I.repeat(NA,1).to(dev)
         for j in range(24): G.CO[j]=torch.full((3,NA*b,32),float(j),device=dev)
