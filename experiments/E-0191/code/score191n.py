@@ -1,0 +1,12 @@
+"""score191n.py PLAN...: step 6 (plan.md). out/rep/nr_PLAN_{0,1}.jsonl.norm.npz. TRAP: max over heads and time of |S_P|^2 / |S_EX|^2 > 30, share of unfinished against finished texts; finished texts limit the range, so unfinished are also cut at random finished lengths (equal range). Beside: match = cosine(S_P, S_EX) by layer, unfinished against finished at t <= 4,096; |M_P| part"""
+import json, sys, numpy as np
+D = '/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/out/rep/'; o = {}; rng = np.random.default_rng(0)
+for p in sys.argv[1:]:
+    Z = [np.load(D + f'nr_{p}_{h}.jsonl.norm.npz') for h in (0, 1)]; nt = max(len(z['t']) for z in Z); X = np.concatenate([np.concatenate([z['nrm'], np.full((nt - len(z['t']),) + z['nrm'].shape[1:], np.nan, np.float32)]) for z in Z], 1); ne = np.concatenate([z['n_end'] for z in Z]); un = ne >= 16384; T = 256 * np.arange(1, nt + 1)
+    with np.errstate(all='ignore'): r = X[..., 0] / X[..., 1]; c = X[..., 2] / np.sqrt(X[..., 0] * X[..., 1])
+    r[~np.isfinite(r)] = np.nan; big = np.nanmax(r, (2, 3)); hit = np.fmax.accumulate(np.nan_to_num(big, nan=0), 0) > 30; e = np.array([hit[max(0, min(nt, n // 256) - 1), i] for i, n in enumerate(ne)]); fl = ne[~un]
+    eq = np.mean([hit[max(0, min(nt, rng.choice(fl) // 256) - 1), i] for i in np.where(un)[0] for _ in range(50)]); H = np.argwhere(np.nanmax(r, 0) > 30)
+    top = {}; [top.__setitem__((int(l), int(h)), top.get((int(l), int(h)), 0) + 1) for _, l, h in H]; q = o[p] = dict(texts=len(ne), unfinished=int(un.sum()), trap_unfinished=round(100 * float(e[un].mean()), 1), trap_finished=round(100 * float(e[~un].mean()), 1), trap_unfinished_equal_range=round(100 * float(eq), 1), max_ratio_pct_over_texts=[round(float(v), 1) for v in np.nanpercentile(np.nanmax(big, 0), (10, 50, 90, 100))], heads=[[f'{l}.{h}', n] for (l, h), n in sorted(top.items(), key=lambda v: -v[1])[:8]])
+    m = T <= 4096; L = lambda s: np.round(np.nanmean(np.nanmean(c[m][:, s], (0, 3)), 0), 3).tolist(); q['match_layer_unfinished'], q['match_layer_finished'] = L(un), L(~un); q['match_by_time_unfinished'] = [round(float(np.nanmean(c[a:a + 8][:, un])), 3) for a in range(0, nt, 8)]; q['norm_ratio_layer_median'] = np.round(np.nanmedian(r, (0, 1, 3)), 3).tolist()
+    q['verdict'] = 'TRAP (then check its time against the exact reader)' if q['trap_unfinished_equal_range'] >= 50 and q['trap_finished'] < 10 else 'no trap'; print('##', p); [print('  ', k, v) for k, v in q.items()]
+json.dump(o, open('experiments/E-0191/results/step6.json', 'w'), indent=1)

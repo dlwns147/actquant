@@ -1,0 +1,6 @@
+START 1798010963 n92
+[br190] row 3: rsr from token 1
+[br190] rsr: 2 rows, 1598 writes, codes changed 0.0711, error energy x 1.142
+[brl191] resets [512]
+lfsmoke ok
+EXIT 0 1798011182

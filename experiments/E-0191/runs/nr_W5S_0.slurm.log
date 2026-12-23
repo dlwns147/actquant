@@ -1,0 +1,6 @@
+START 1798010369 n92
+[br190] row 78: rsr from token 1
+[br190] rsr: 40 rows, 585184 writes, codes changed 0.0553, error energy x 1.137
+[brn191] samples 63 last token 16128
+nr_W5S_0 ok
+EXIT 0 1798011647

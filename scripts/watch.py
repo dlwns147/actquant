@@ -197,15 +197,32 @@ def job(j):
         return None
 
 
+def bare_ids(text: str) -> set:
+    """The jobs `sbatch --parsable` named in a run's log: a line that is only a number (`N` or `N;cluster`) can be anything the run
+    printed, so it counts only when Slurm knows it as this user's job submitted since the run's START (actquant 12-23: every job was
+    submitted this way, none was seen and the wait in the queue was charged as GPU time)."""
+    ids, t0 = set(re.findall(r"^(\d+)(?:;\S+)?[ \t]*$", text, re.M)), re.search(r"^START (\d+)", text, re.M)
+    for _ in range(3 if ids and t0 else 0):
+        try:
+            r = subprocess.run(["squeue", "-u", str(os.getuid()), "-t", "all", "-h", "-o", "%A %V"], capture_output=True, text=True, timeout=30)
+            if r.returncode == 0:
+                return {j for j, v in (ln.split()[:2] for ln in r.stdout.splitlines() if len(ln.split()) > 1)
+                        if j in ids and v[:1].isdigit() and dt.datetime.fromisoformat(v).timestamp() >= int(t0.group(1)) - 5}
+        except (OSError, subprocess.TimeoutExpired, ValueError):
+            pass
+    return set()
+
+
 def see_jobs(run: Path) -> dict:
-    """One look at every Slurm job a run submitted (`Submitted batch job N` in runs/rK/log.txt), kept in runs/rK/slurm.json: {id: {state,
+    """One look at every Slurm job a run submitted (`Submitted batch job N` in runs/rK/log.txt, or bare_ids), kept in runs/rK/slurm.json: {id: {state,
     rc, start, end, gpus, seen, miss}}. Slurm forgets a job 5 minutes after its end and sacct can be closed, so each job is written down
     while it lives (a chain that waits for its own steps returned long after the first was forgotten: qtopics 12-23). `gone`: Slurm no
     longer knows it and its end was not seen."""
     import fcntl
     log_, f = run / "log.txt", run / "slurm.json"
-    ids = list(dict.fromkeys(re.findall(r"Submitted batch job (\d+)", log_.read_text(errors="replace")))) if log_.is_file() else []
-    if not ids or not shutil.which("scontrol"):
+    text = log_.read_text(errors="replace") if log_.is_file() and shutil.which("scontrol") else ""
+    said, bare = re.findall(r"Submitted batch job (\d+)", text), bare_ids(text)
+    if not said and not bare and not f.exists():
         return {}
     with (run / "slurm.lock").open("a") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
@@ -213,7 +230,7 @@ def see_jobs(run: Path) -> dict:
             kids = json.loads(f.read_text())
         except (OSError, ValueError):
             kids = {}
-        for j in ids:
+        for j in dict.fromkeys([*kids, *said, *sorted(bare)]):          # a bare number once seen as a job stays one after Slurm forgets it
             k = kids.setdefault(j, {"state": None, "miss": 0})
             if k["state"] in SLURM_END or k.get("gone"):
                 continue

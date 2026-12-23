@@ -1,0 +1,22 @@
+START 1798006521 n98
+[br185] 2274s steps 1763 live 96 0.78 steps/s
+[br185] 2334s steps 1812 live 96 0.78 steps/s
+[br185] 2395s steps 1861 live 96 0.78 steps/s
+[br185] 2455s steps 1910 live 96 0.78 steps/s
+[br185] 2515s steps 1959 live 96 0.78 steps/s
+[br185] 2576s steps 2008 live 96 0.78 steps/s
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/brrs191.py", line 33, in <module>
+    import brt191   # recorder wraps outside and runs main
+    ^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/brt191.py", line 18, in <module>
+    BN.install = install; BN.main()
+                          ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 170, in main
+    with open(a.out, 'w') as f:
+OSError: [Errno 122] Disk quota exceeded
+[d170] DM 1 joins {"rows": 96, "layers_checked": 2304} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+EXIT 1 1798009216

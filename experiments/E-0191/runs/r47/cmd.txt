@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh ftrim0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191m.sh fHT_0:trim-HX1017:HX1017 fDT_0:trim-DB7:DB7'

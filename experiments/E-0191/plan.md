@@ -96,3 +96,20 @@ Primary, closed by the cap (prompt bootstrap): add = GH - GD; trim = (RSR - DBR)
 Beside: required keys, tokens, cue frequency, closed and graded right where a key exists. GH much below EE -> gain is itself damage.
 Before the full runs: one write's gamma after the trim must fall to < 1/3 of its size (check).
 Forecast: add +8, trim 6 (half). If HT finishes less than HX1017, the incumbent's advantage is a bias and not better memory.
+
+## Step 6: do unfinished runs come from a trap in the plan's own state? (review 1223-1545 D1; frozen 12-23 before output)
+The plan's own free text (80 maths texts of step 3, full length) read by its own deployed state and by the exact state; every 256 tokens per head |S_P|^2, |S_EX|^2, their inner product, and the same for the rounded matrix. Plans W5S (primary), HX1017, DB7; HG7 for its known runaway head.
+ TRAP: some head has |S_P|^2 / |S_EX|^2 > 30 at some time in >= half of the unfinished texts and in < 10 % of the finished ones (finished texts are compared over the same token range), before the exact reader's closing probability falls. Else no trap.
+ Beside it (no verdict): match = cosine of S_P and S_EX per head and time; does it fall further in unfinished than in finished texts at equal time, and which layers separate W5S from HX1017.
+ Forecast: no trap in W5S, HX1017, DB7 (the two known runaways are one 3-bit head of HG7).
+Step 5 also gets GW (gain of W5S into the exact state, 200 prompts x 2 seeds): W5S shrinks least in layers 10-14, so if gain decides finishing GW must close about as rarely as W5S itself (30.8 %); if GW closes like exact or HX1017, gain does not explain W5S.
+ Step 6 amended before reading (partner p7): the verdict uses the equal-duration share of unfinished texts, and a trap counts only if its first crossing comes before the exact reader's closing probability falls.
+
+## Step 7: does the one-write shrink predict how long old content lives? (partner p7; frozen 12-23 before output)
+norm^2 ratio = 1 + 2g + eps is an identity, so g ~ -eps/2 only restates that the codec keeps the norm. A lifetime follows only if errors of successive writes do not restore or further erase the old content.
+Per head, S_P = c_old F + c_new W at lags 1..256 after a reset, F = the state at the reset carried exactly by the plan's own key / gate updates, W = what was written after it. 16 texts not used for the gains, 3 resets, plans HX1017, DB7, W5S.
+Prediction made from other texts (matrix gain g_h, gm_*): c_old(lag) = (1 + g_h)^(lag - 8) for lag > 8 (the queue is not rounded).
+ HOLDS per plan: over heads where F keeps > 1 % of the reset energy, at lags 16-128, slope of measured on predicted log c_old in 0.7-1.3 and correlation >= 0.8. Slope < 0.7 -> errors restore; > 1.3 -> forgets faster. Not holding -> no width cost from g.
+ Beside: how much of the old content each head keeps by itself (|F|^2 / |S0|^2), so loss that matters = heads that would have kept it.
+ Forecast: slope 0.9-1.0, correlation 0.95.
+ Amended before output: at the reset the state already holds matrix + queue, so the start of the shrink lies between lag 0 and 8. The rule is therefore read on increments: log c_old(l2) - log c_old(l1) against (l2 - l1) log(1 + g_h) for 16->32, 32->64, 64->128, pooled over heads.

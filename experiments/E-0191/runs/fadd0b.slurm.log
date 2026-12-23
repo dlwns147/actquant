@@ -1,0 +1,6 @@
+START 1798009634 n98
+[gain191] add HX1017 steps 16383 gamma mean -0.00568
+fGH_0 ok
+[gain191] add DB7 steps 16383 gamma mean -0.00739
+fGD_0 ok
+EXIT 0 1798011866

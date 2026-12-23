@@ -254,3 +254,85 @@
 {"run_id": "E-0191-slurm-mchk", "event": "started", "where": "slurm n97", "gpu": "NVIDIA L40S", "at": "2026-12-23T15:46:54+09:00"}
 {"run_id": "E-0191-slurm-rs_HX1017", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 2376, "at": "2026-12-23T15:47:57+09:00"}
 {"run_id": "E-0191-slurm-fadd1", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T15:47:59+09:00"}
+{"run_id": "E-0191-r39", "event": "where", "where": "local"}
+{"run_id": "E-0191-r39", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798008509, "from": "log", "start": 1798006099, "gpu_h": 0.6694}
+{"run_id": "E-0191-slurm-mchk", "event": "done", "where": "slurm n97", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 302, "at": "2026-12-23T15:51:56+09:00"}
+{"run_id": "E-0191-r47", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T15:52:09", "host": "gsai-login-2", "gpus": 1, "hours": 1.2, "log": "experiments/E-0191/runs/r47/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh ftrim0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191m.sh fHT_0:trim-HX1017:HX1017 fDT_0:trim-DB7:DB7'", "code_rev": "bbb89fbc0311c9a3", "git": "fcc67f50c", "status": "running", "note": "step 5 trim arms seed 0: deployed HX1017 / DB7 with its matrix gain taken out, 200 free runs each", "eta": "2026-12-23T17:04"}
+{"run_id": "E-0191-r47", "event": "started", "pid": 3585204}
+{"run_id": "E-0191-r46", "event": "where", "where": "local"}
+{"run_id": "E-0191-r46", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798008743, "from": "log", "start": 1798008413, "gpu_h": 0.0917}
+{"run_id": "E-0191-slurm-fadd0", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 1, "wall_s": 1160, "at": "2026-12-23T15:53:47+09:00"}
+{"run_id": "E-0191-slurm-ftrim0", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T15:53:48+09:00"}
+{"run_id": "E-0191-r42", "event": "where", "where": "local"}
+{"run_id": "E-0191-r42", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798008858, "from": "log", "start": 1798007664, "gpu_h": 0.3317}
+{"run_id": "E-0191-slurm-rs_DB7", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 1, "wall_s": 2695, "at": "2026-12-23T16:00:16+09:00"}
+{"run_id": "E-0191-r40", "event": "where", "where": "local"}
+{"run_id": "E-0191-r40", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798009245, "from": "log", "start": 1798006099, "gpu_h": 0.8739}
+{"run_id": "E-0191-r48", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:07:11", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0191/runs/r48/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh fadd0b 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191f.sh fGH_0:add-HX1017:HX1017 fGD_0:add-DB7:HX1017'", "code_rev": "bbb89fbc0311c9a3", "git": "fcc67f50c", "status": "running", "note": "step 5 add arms seed 0 again (r42 lost its output to the disk quota)", "eta": "2026-12-23T16:55"}
+{"run_id": "E-0191-r48", "event": "started", "pid": 3610159}
+{"run_id": "E-0191-r49", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:07:11", "host": "gsai-login-2", "gpus": 1, "hours": 1.0, "log": "experiments/E-0191/runs/r49/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh rs_DB7b 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191r.sh rs_DB7'", "code_rev": "bbb89fbc0311c9a3", "git": "fcc67f50c", "status": "running", "note": "step 4c a DB7 again (r40 lost its output to the disk quota)", "eta": "2026-12-23T17:07"}
+{"run_id": "E-0191-r49", "event": "started", "pid": 3610180}
+{"run_id": "E-0191-slurm-fadd0b", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T16:07:14+09:00"}
+{"run_id": "E-0191-r50", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:07:18", "host": "gsai-login-2", "gpus": 1, "hours": 0.2, "log": "experiments/E-0191/runs/r50/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh nrsmoke 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191n.sh nrsmoke'", "code_rev": "20b62a461da08f83", "git": "fcc67f50c", "status": "running", "note": "smoke of step 6 (state norm and match to exact on own text) and matrix gain of W5S", "eta": "2026-12-23T16:19"}
+{"run_id": "E-0191-r50", "event": "started", "pid": 3610356}
+{"run_id": "E-0191-r51", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:07:18", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "log": "experiments/E-0191/runs/r51/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh gm_W5S 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191k.sh gm_W5S'", "code_rev": "20b62a461da08f83", "git": "fcc67f50c", "status": "running", "note": "gain of the matrix part alone in W5S", "eta": "2026-12-23T16:31"}
+{"run_id": "E-0191-r51", "event": "started", "pid": 3610401}
+{"run_id": "E-0191-r52", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:07:18", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "log": "experiments/E-0191/runs/r52/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh gm_HG7 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191k.sh gm_HG7'", "code_rev": "20b62a461da08f83", "git": "fcc67f50c", "status": "running", "note": "gain of the matrix part alone in HG7", "eta": "2026-12-23T16:31"}
+{"run_id": "E-0191-r52", "event": "started", "pid": 3610421}
+{"run_id": "E-0191-slurm-rs_DB7b", "event": "started", "where": "slurm n101", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T16:08:18+09:00"}
+{"run_id": "E-0191-slurm-gm_W5S", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T16:09:49+09:00"}
+{"run_id": "E-0191-slurm-nrsmoke", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T16:09:49+09:00"}
+{"run_id": "E-0191-slurm-nrsmoke", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 217, "at": "2026-12-23T16:13:26+09:00"}
+{"run_id": "E-0191-slurm-gm_HG7", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T16:13:29+09:00"}
+{"run_id": "E-0191-r50", "event": "where", "where": "local"}
+{"run_id": "E-0191-r50", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798010032, "from": "log", "start": 1798009638, "gpu_h": 0.1094}
+{"run_id": "E-0191-r53", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:13:53", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "log": "experiments/E-0191/runs/r53/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh nr_W5S_0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191n.sh nr_W5S_0'", "code_rev": "689ed01b795f2b2c", "git": "fcc67f50c", "status": "running", "note": "step 6 own text, own state against exact, nr_W5S_0 (40 texts)", "eta": "2026-12-23T16:55"}
+{"run_id": "E-0191-r53", "event": "started", "pid": 3622109}
+{"run_id": "E-0191-r54", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:13:53", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "log": "experiments/E-0191/runs/r54/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh nr_W5S_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191n.sh nr_W5S_1'", "code_rev": "689ed01b795f2b2c", "git": "fcc67f50c", "status": "running", "note": "step 6 own text, own state against exact, nr_W5S_1 (40 texts)", "eta": "2026-12-23T16:55"}
+{"run_id": "E-0191-r54", "event": "started", "pid": 3622129}
+{"run_id": "E-0191-r55", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:13:54", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "log": "experiments/E-0191/runs/r55/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh nr_HX1017_0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191n.sh nr_HX1017_0'", "code_rev": "689ed01b795f2b2c", "git": "fcc67f50c", "status": "running", "note": "step 6 own text, own state against exact, nr_HX1017_0 (40 texts)", "eta": "2026-12-23T16:55"}
+{"run_id": "E-0191-r55", "event": "started", "pid": 3622151}
+{"run_id": "E-0191-slurm-gm_W5S", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 578, "at": "2026-12-23T16:19:27+09:00"}
+{"run_id": "E-0191-slurm-nr_W5S_0", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T16:19:29+09:00"}
+{"run_id": "E-0191-r51", "event": "where", "where": "local"}
+{"run_id": "E-0191-r51", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798010384, "from": "log", "start": 1798009638, "gpu_h": 0.2072}
+{"run_id": "E-0191-slurm-nr_W5S_1", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-23T16:20:11+09:00"}
+{"run_id": "E-0191-r56", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:21:11", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0191/runs/r56/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh fgw 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191f.sh fGW_0:add-W5S:HX1017 fGW_1:add-W5S:HX1017'", "code_rev": "a8c31db87a006b10", "git": "fcc67f50c", "status": "running", "note": "step 5 arm GW: exact state x gain of W5S, seeds 0 and 1, 200 free runs each", "eta": "2026-12-23T17:09"}
+{"run_id": "E-0191-r56", "event": "started", "pid": 3634930}
+{"run_id": "E-0191-slurm-fgw", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T16:21:13+09:00"}
+{"run_id": "E-0191-slurm-nr_HX1017_0", "event": "started", "where": "slurm n93", "gpu": "NVIDIA L40S", "at": "2026-12-23T16:21:16+09:00"}
+{"run_id": "E-0191-r47", "event": "where", "where": "local"}
+{"run_id": "E-0191-r47", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 143, "end": 1798010499, "from": "log", "start": 1798008729, "gpu_h": 0.4917}
+{"run_id": "E-0191-slurm-gm_HG7", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 624, "at": "2026-12-23T16:23:53+09:00"}
+{"run_id": "E-0191-r52", "event": "where", "where": "local"}
+{"run_id": "E-0191-r52", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798010640, "from": "log", "start": 1798009638, "gpu_h": 0.2783}
+{"run_id": "E-0191-r57", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:24:28", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "log": "experiments/E-0191/runs/r57/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh nr_HX1017_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191n.sh nr_HX1017_1'", "code_rev": "a8c31db87a006b10", "git": "fcc67f50c", "status": "running", "note": "step 6 own text, nr_HX1017_1 (40 texts)", "eta": "2026-12-23T17:06"}
+{"run_id": "E-0191-r57", "event": "started", "pid": 3641275}
+{"run_id": "E-0191-slurm-fadd1", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 2204, "at": "2026-12-23T16:24:43+09:00"}
+{"run_id": "E-0191-r43", "event": "where", "where": "local"}
+{"run_id": "E-0191-r43", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798010684, "from": "log", "start": 1798007665, "gpu_h": 0.8386}
+{"run_id": "E-0191-r58", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:25:25", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "log": "experiments/E-0191/runs/r58/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh nr_DB7 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191n.sh nr_DB7_0 nr_DB7_1'", "code_rev": "a8c31db87a006b10", "git": "fcc67f50c", "status": "running", "note": "step 6 own text, nr_DB7 (80 texts in two halves)", "eta": "2026-12-23T17:19"}
+{"run_id": "E-0191-r58", "event": "started", "pid": 3651243}
+{"run_id": "E-0191-slurm-nr_DB7", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T16:25:26+09:00"}
+{"run_id": "E-0191-slurm-nr_HX1017_1", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T16:28:59+09:00"}
+{"run_id": "E-0191-r59", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:29:08", "host": "gsai-login-2", "gpus": 1, "hours": 0.2, "log": "experiments/E-0191/runs/r59/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh lfsmoke 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191l.sh lfsmoke'", "code_rev": "4175e35caf577dce", "git": "fcc67f50c", "status": "running", "note": "smoke of step 7 (lifetime of old content), 2 texts x 800", "eta": "2026-12-23T16:41"}
+{"run_id": "E-0191-r59", "event": "started", "pid": 3667192}
+{"run_id": "E-0191-slurm-lfsmoke", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T16:29:23+09:00"}
+{"run_id": "E-0191-slurm-lfsmoke", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 219, "at": "2026-12-23T16:33:02+09:00"}
+{"run_id": "E-0191-r60", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T16:33:18", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "log": "experiments/E-0191/runs/r60/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh lf 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191l.sh lf_DB7 lf_HX1017 lf_W5S'", "code_rev": "b31b9d670c1fd52c", "git": "fcc67f50c", "status": "running", "note": "step 7: lifetime of old content in HX1017, DB7, W5S, 16 texts x 2,048", "eta": "2026-12-23T17:09"}
+{"run_id": "E-0191-r60", "event": "started", "pid": 3675465}
+{"run_id": "E-0191-r59", "event": "where", "where": "local"}
+{"run_id": "E-0191-r59", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798011214, "from": "log", "start": 1798010948, "gpu_h": 0.0739}
+{"run_id": "E-0191-slurm-nr_W5S_0", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1278, "at": "2026-12-23T16:40:47+09:00"}
+{"run_id": "E-0191-slurm-lf", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T16:41:13+09:00"}
+{"run_id": "E-0191-r53", "event": "where", "where": "local"}
+{"run_id": "E-0191-r53", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798011676, "from": "log", "start": 1798010033, "gpu_h": 0.4564}
+{"run_id": "E-0191-slurm-nr_W5S_1", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1292, "at": "2026-12-23T16:41:43+09:00"}
+{"run_id": "E-0191-r54", "event": "where", "where": "local"}
+{"run_id": "E-0191-r54", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798011708, "from": "log", "start": 1798010033, "gpu_h": 0.4653}
+{"run_id": "E-0191-slurm-nr_HX1017_0", "event": "done", "where": "slurm n93", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 1302, "at": "2026-12-23T16:42:57+09:00"}
+{"run_id": "E-0191-r55", "event": "where", "where": "local"}
+{"run_id": "E-0191-r55", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798011804, "from": "log", "start": 1798010034, "gpu_h": 0.4917}
+{"run_id": "E-0191-slurm-fadd0b", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 2232, "at": "2026-12-23T16:44:26+09:00"}
+{"run_id": "E-0191-r48", "event": "where", "where": "local"}
+{"run_id": "E-0191-r48", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798011881, "from": "log", "start": 1798009631, "gpu_h": 0.625}

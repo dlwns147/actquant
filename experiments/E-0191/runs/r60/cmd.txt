@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh lf 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191l.sh lf_DB7 lf_HX1017 lf_W5S'
