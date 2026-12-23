@@ -1,0 +1,2 @@
+Method: Observe, on forced non-benchmark reasoning text of the exact model, the gradient of the log summed probability of the end-of-thinking token with respect to each recurrent-state head's per-write retention (and write strength); decide which heads may take the widths whose rounding forgets old content, and forecast how often a low-bit plan finishes from its measured per-head write law times that gradient.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

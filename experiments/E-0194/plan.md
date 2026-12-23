@@ -63,3 +63,44 @@ Budget 1.6 + 1.2 = 2.8 GPU-h.
 6b read (long part): on the same text the summed close hazard after token 2,048 is 1.99 [1.74, 2.28] times exact's, 96 % of texts up; gold answer -0.014 [-0.049, 0.022] nat; exact's own tokens -0.008 nat. LOCAL STOPPING, no RETRIEVAL.
 Test: the 32 texts with the largest exact hazard, forced, each under 24 head sets in one batch (none, all 22, each alone; code/lin194r.py). Effect = log ratio of summed hazard over the texts, text bootstrap. A head CARRIES if alone it gives >= 1/4 of the 22's log ratio with CI above 0. SPARSE if the carrying heads (at most 5) sum to >= 2/3 of it; SPREAD if no head reaches 1/4; else open. Control: row 'all' repeats 6b's ratio on these texts within 10 %, row 'none' repeats exact's saved log-probabilities (median < 0.05).
 Forecast: sparse, layers 16-23. Budget 4 x 0.5 = 2 GPU-h (L40S).
+
+## Step 6d: WHAT old content in the 22 heads keeps the thinking open? (frozen 2026-12-24 06:47, before output of 6c or 6d; process/consults/1224-0650-gate/agreed.md)
+Test: the 32 texts of 6c, forced; the 22 heads lose old content at the same rate, but only the content written by one source (shadow state, code/lin194s.py; the loss is linear in the source): prompt; doubt / checking sentences (12 % of the thinking tokens); conclusion sentences (5 %); ordinary sentences matched to the doubt ones in tokens and place; the first 1,024 thinking tokens; everything but prompt and doubt; everything (full); nothing. Labels by word lists, made before any output (code/mk194k.py).
+Share(X) = log hazard ratio of X / that of full (summed close hazard over the thinking; text bootstrap).
+ PROMPT if share(prompt) >= 1/2 with CI above 0. STALE DOUBT if share(doubt) >= 1/2 and doubt - matched > 0 with CI above 0. NOT THE CONTENT (sharpening, Codex's rival) if share(rest) >= 1/2 and doubt - matched holds 0. Else SPREAD, reported as measured.
+Checks: full = arm 'all' of 6c within 5 % in log hazard ratio; none = exact's saved values.
+Forecast: prompt 0.3, doubt 0.3, matched 0.1. Budget 2 x 0.5 = 1 GPU-h.
+
+## Step 7: the published rule against the 22 (frozen 2026-12-24 06:49, before output of 6c, 6d, 7)
+2612.29580 shortens the memory of the slowest 10 % of heads (77) without rounding: fewer budget hits, better accuracy, p(</think>) up at the same text. So those three facts are not ours. Arm S77: exact model, the 77 heads with the longest native memory in our own measurement (HX1017_ou moments, as who194.py) lose 0.05 of old content per write (the 22's typical value; their factor is not given). 200 prompts x 2 seeds free, and the long replay of 6b.
+ PUBLISHED RULE ENOUGH if S77 - exact >= L22 - exact (14.0) minus 4 by point estimate and the CI of L22 - S77 (closed) holds 0. WHICH SLOW HEADS MATTERS if L22 - S77 >= +5 with CI above 0. Else open. Also read: right, wrong finished.
+Forecast: S77 +5. Budget 1.6 + 0.5 = 2.1 GPU-h.
+
+## Step 8: ONE head? (frozen 2026-12-24 07:06, before any output of step 8; S77 not read)
+6c: head (17,28) alone gives 52 % of the 22's log hazard ratio on forced text. Seen afterwards: it forgets in every plan or arm that closes more (HX1017, HG7, LUa, LHa, L22, LDf) and in none that does not (DB7, W5S, LDa, LDo, LDp, LHf, L3, LP0, LP1). That is hindsight; this step tests it.
+Free arms, exact model, 200 prompts x 2 seeds: T1 = only (17,28) loses old content (-0.043); T21 = the other 21 of the 22.
+ ONE HEAD CARRIES if T1 - exact closed >= +5 with CI above 0. NOT IT ALONE if T21 - exact also has CI above 0 (then both parts are reported). Forecast: T1 +8, T21 +6 of the 22's +14.0; right T1 +5.
+Real codec, unseen plans, the cause as a forecast (8b): DB7 with (17,28) at HX1017's width (2 bit, fewer bytes) against DB7; HX1017 with (17,28) at DB7's width against HX1017. The write law of a width in this head is known (2 bit: loses 4.3 % of old content per write; DB7's width: none, but its writes are weakened 60 %). Forecast: closed +6 and -7. PREDICTED if both have the forecast sign with CI beyond 0.
+Budget 2 x 1.4 + 2 x 1.6 = 6 GPU-h.
+
+## Step 9: WHY these heads: the signed effect of every head's forgetting (frozen 2026-12-24 07:08, before any gradient)
+Measure (code/grad194.py): exact model, forced text, one backward pass through all tokens and layers: dH/da, dH/db, dH/dc for all 768 heads (H = log summed p(</think>) over the thinking; a, b, c = mean write law of a width: loss of old content, weakened writes, loss of the leaving write) and the same for N = the text's own log-likelihood. Texts: the 32 of 6c (check), then 64 fresh non-benchmark texts not used in 6c (rule).
+9a check: over the 22 heads, gradient x a against the measured single effects of 6c. USABLE if Spearman >= 0.8, (17,28) is first, and the sum is within a factor 1.5 of 0.773; else the gradient is averaged over the path 0 -> plan (3 points) and judged once more; else dropped.
+9b consistency (known arms, not a test): sum over heads of a x gradient orders L22, LUa, LHa, LDf above LDa, LDo, LDp, LHf, L3, LP0, LP1, S77.
+9c question it answers: is (17,28) exceptional among all 768 (rank), or is it one of many that happened to be cut? What share of all heads has a positive effect?
+9d the rule and its forecast on unseen plans are written after 9a-9c and before any run of such a plan.
+Forecast: 9a holds at a = 0 with some overshoot in slow heads; (17,28) in the first 5 of 768. Budget: check 0.8, fresh 1.5 GPU-h.
+
+## Step 10: does the old part of the readout act by WHAT it says or by being there? (frozen 2026-12-24 07:12, before any output; Codex 1224-0710)
+Head by head on the 32 texts of 6c (code/patch194.py): exact states; the readout r_X = r_Y + O (r_Y = readout after the loss of old content, O = what is lost) is replaced before the per-head RMSNorm. Arms: none (r_X), full (r_Y), rot0 / rot1 (r_Y + O turned by a fixed random rotation of the value space: same size, no meaning), other (r_Y + another text's O at the same place, scaled to |O|). Heads: (17,28); (18,18) (opposite sign); (10,12); all 22.
+Kept share K(arm) = 1 - log ratio(arm) / log ratio(full): how much of the closing brake survives when O is replaced.
+ DILUTION (its presence alone holds back) if K(rot, mean of two) >= 2/3 and CI above 1/3. ACTIVE CONTENT if K(rot) <= 1/3. Then K(other) >= 2/3 = a STANDING signal, the same in every text ('still working'); K(other) <= 1/3 = specific to the text. Else as measured.
+Check: full = 6c's single effect within 10 % for (17,28) (+0.367) although KV is fp here.
+Forecast: rot K 0.3, other K 0.7 for (17,28): a standing direction, not text content (6d: no source of content carries it). Budget 4 x 0.25 = 1 GPU-h (L40S).
+
+Amendment to steps 9 and 10 (12-24 07:27, after partner p5; 8 of 32 texts of (17,28) seen, no gradient seen): the reference is 6c without the text's own </think> position (step6c_nolast.txt), because grad194 / patch194 leave it out. 9d must beat a native-memory rule with the same write-law coefficients; a tie goes to native memory.
+
+## Step 11: WHAT of its own past does (17,28) read when it holds the closing back? (written 12-24 07:38, after step 10 on this head; exploratory, by reading tokens)
+The readout at token t is exactly a sum over earlier tokens i: be_i (u_ti . k_i) v_i, with u the query carried back through decay and overwriting. Multiply by dH/d readout (code/dump194.py, all later paths): every earlier token gets a signed share of the closing probability, split by age. Read: (a) the share by age and by position; (b) the words that hold back most and those that push, at the 20 most likely closing places of each text; (c) does the head read places SIMILAR to the present one (query-key overlap against text repetition)? A statement from this step is tested on fresh texts before it is told as a cause.
+
+Amendment to step 9 (12-24 07:39, after the gradient of 8 of the 32 texts): d/da at a = 0 has the right order and signs ((17,28) first, Spearman 0.74) but is 20-30 times too large: an infinitesimal loss acts on content of thousands of writes, a real one saturates. The once-allowed second form is therefore not three points along a but the finite change itself (code/tap194.py): effect of head h under a law = sum_t dH/dy_t . (y_law,t - y_exact,t), y after the head's RMSNorm. Same USABLE rule as 9a (Spearman >= 0.8, (17,28) first, sum within a factor 1.5 of the reference 0.943). If it fails, dropped. Laws: every head forgetting (F), and the measured laws of HX1017, DB7, W5S.

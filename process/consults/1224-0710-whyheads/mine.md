@@ -1,0 +1,7 @@
+# My view before Codex's answer (2026-12-24 07:05)
+1. 6d: the kind of old content does not matter; its amount does. Each head's readout goes through a per-head RMSNorm, so losing old content cannot shrink a head's output: it turns it toward the recent content. A separate size-against-mix run would restate the norm; dropped.
+2. Why these 22: because of what turning their output toward recent content does DOWNSTREAM to log p(</think>). That is a signed derivative, not a property of memory length (S77, LP0, LP1 are the controls).
+3. Measure it for all 768 heads at once: teacher-forced exact text, L = log(sum over t of p(</think>)), G(t) = dL/dS(t+1); effect of head h's loss = sum_t <G_h(t), M0_h(t)> (M0 = content older than the 8-write queue). The same G gives the weak-update parts (b, c) of a plan's mean write law. One backward pass per text, all paths included.
+4. Check, in this order: rank and size against the 22 measured single-head effects (6c); sign and order over the plans with known free closing (L22, LUa, LHa, LDa, LDo, LDp, LDf, LHf, L3, LP0, LP1, S77). First order can overshoot in slow heads (loss saturates): gradient also at the midpoint of the plan.
+5. Then the rule needs the second part (write error slows solving), then a frozen forecast on an unseen equal-byte plan.
+6. (07:12, after 6c) One head, (17,28), carries half; its forgetting is present in every arm and plan that closes more and absent in every one that does not. Steps 8 and 8b freeze that as a forecast.

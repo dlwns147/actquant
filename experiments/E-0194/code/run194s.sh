@@ -1,0 +1,4 @@
+#!/bin/bash
+# run194s.sh NAME LAW: forced replay of specs/NAME.json, every row with its own head set (lin194s.py), statistics at every token -> out/f/NAME.jsonl
+set -u; export E191_RSR=0; cd /SSD/actquant_rloop/E-0191; C=/SSD/actquant_rloop/work/rloop/experiments; [ "$E170_DM" = 1 ] || exit 2; export E190_LAM=32 TRITON_CACHE_DIR=/tmp/triton_194s PYTHONPATH=$C/E-0194/code:$C/E-0190/code:$C/E-0191/code:${PYTHONPATH:-} E191_LIN=$2 E168_PLAN=/SSD/actquant_rloop/E-0183/plans/HX1017.pt
+export E93_MF=$(python3 -c "import json; print(len(json.load(open('specs/$1.json'))['rows']))"); python -u $C/E-0194/code/lin194s.py --spec specs/$1.json --out out/f/$1.jsonl --stat-from 100000 > logs/$1.log 2>&1 || { tail -n 20 logs/$1.log | cut -c1-600; exit 1; }; tail -n 5 logs/$1.log | cut -c1-200; echo "$1 ok"

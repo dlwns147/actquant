@@ -31,3 +31,19 @@ gq DB7N407 0; gl DB7N407 1a; gl DB7N407 1b
 gg() { [ -f $F/$1.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p L40S -o %j); grep -q "w_$1$" <<< "$q" && return; [ $(grep -c aqrl_ <<< "$q") -ge 4 ] && { echo "L40S full, w_$1 waits"; return; }
   python3 scripts/lab.py run E-0194 --gpus 1 --hours 0.5 --note "$3" -- env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh w_$1 "bash $W/E-0194/code/run194q.sh $1 $2" </dev/null 2>&1 | tail -2; sleep 3; }
 for c in 0 1 2 3; do gg q_$c L22 "step 6c: same text under each of the 22 heads alone, texts $c mod 4"; done
+for c in 0 1; do gr w_s$c 0.5 s_$c "step 6d: the 22 heads lose only content of one source, texts part $c" "bash $W/E-0194/code/run194s.sh s_$c L22"; done
+for k in 0a 0b 1a 1b; do gr w_S77_$k 0.5 fS77_$k "step 7: exact, the 77 slowest heads lose old content (rule of 2612.29580), seed set $k" "bash $W/E-0191/code/run191u.sh fS77_$k:S77:HX1017"; done
+gr w_pS77 0.7 "p_long_S77 p_short_S77" "step 7: exact's texts replayed token by token, the 77 slowest heads" "bash $W/E-0194/code/run194p.sh S77"
+for a in T1 T21; do for k in 0a 0b 1a 1b; do gr w_${a}_$k 0.5 f${a}_$k "step 8: exact, only head (17,28) loses old content (T1) or the other 21 (T21): $a, seed set $k" "bash $W/E-0191/code/run191u.sh f${a}_$k:$a:HX1017"; done; done
+for a in D1 H1; do for k in 0a 0b 1a 1b; do gr w_${a}_$k 0.5 f${a}_$k "step 8b: real codec, head (17,28) alone changed (D1 = DB7 with HX1017's 2 bit there, H1 = HX1017 with DB7's 3 bit there): $a, seed set $k" "bash $W/E-0194/code/run194d.sh $a $k"; done; done
+Y=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194
+gx() { [ -f $Y/$2 ] && return; PT=${6:-L40S}; q=$(squeue -h -u $USER -p $PT -o %j); grep -q "$1$" <<< "$q" && return; [ $(grep -c aqrl_ <<< "$q") -ge 4 ] && { echo "$PT full, $1 waits"; return; }
+  python3 scripts/lab.py run E-0194 --gpus 1 --hours $3 --note "$4" -- env PART=$PT EXCL=n95,n119 QOS=$([ $PT = L40S ] && echo normal || echo add_hpgpu) bash experiments/E-0194/code/sjobcmd194h.sh $1 "$5" </dev/null 2>&1 | tail -2; sleep 2; }
+Z=q_0,q_1,q_2,q_3
+# first form, judged on 8 texts: 20-30 times too large: for k in 0 1 2 3; do gx w_g9q$k g9_q$k.npz 0.5 "step 9a: close-hazard gradient of all heads, the 32 texts of 6c, part $k" "bash $W/E-0194/code/run194g.sh g9_q$k $Z none $((8*k)) $((8*k+8)) 4" A100-80GB; done
+gx w_p17 p10_1728.npz 0.4 "step 10: old part of the readout of (17,28) rotated or taken from another text" "bash $W/E-0194/code/run194k.sh p10_1728 $Z none 17.28 0 32 4"
+gx w_p18 p10_1818.npz 0.4 "step 10: same for (18,18)" "bash $W/E-0194/code/run194k.sh p10_1818 $Z none 18.18 0 32 4"
+gx w_p10 p10_1012.npz 0.4 "step 10: same for (10,12)" "bash $W/E-0194/code/run194k.sh p10_1012 $Z none 10.12 0 32 4"
+gx w_pall p10_all.npz 0.4 "step 10: same for all 22" "bash $W/E-0194/code/run194k.sh p10_all $Z none all22 0 32 4"
+gx w_d17 dump/d1728.done 0.3 "step 11: what (17,28) reads: keys, values, readout and gradient on the 32 texts" "bash $W/E-0194/code/run194u.sh d1728 $Z none 17 28 0 32 4" A100-80GB
+for k in 0 1 2 3; do gx w_t9q$k t9_q$k.npz 0.6 "step 9, second form: effect of real write laws of every head on the closing, the 32 texts, part $k" "bash $W/E-0194/code/run194t.sh t9_q$k $Z none $((8*k)) $((8*k+8)) 4" A100-80GB; done

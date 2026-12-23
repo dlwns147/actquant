@@ -1,0 +1,4 @@
+n6
+short rows 314 | replay check: exact replayed against saved, median |difference|: median row 0.0001 worst row 0.0047
+  gold answer after a close at 2048: n 159 exact median log p -7.86, share > -1 0.18 -> 0.18 | change mean -0.034 [-0.154, +0.093] median -0.016
+  gold answer after a close at 4096: n 155 exact median log p -6.99, share > -1 0.25 -> 0.24 | change mean -0.143 [-0.289, +0.002] median -0.005

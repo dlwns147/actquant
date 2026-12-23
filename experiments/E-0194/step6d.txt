@@ -1,0 +1,14 @@
+n6
+texts 32 sets 8
+replay check none vs saved: median 0.0001 worst 0.0029
+full    log ratio +0.706 [+0.577, +0.845] = x2.03 | share +1.00 [+1.00, +1.00] | mean over texts +0.730, up 1.00 | mean log p(close) -0.161 | own tokens -0.0086 | source tokens 6254
+rest    log ratio +0.486 [+0.408, +0.571] = x1.63 | share +0.69 [+0.65, +0.74] | mean over texts +0.517, up 1.00 | mean log p(close) -0.114 | own tokens -0.0056 | source tokens 5474
+early   log ratio +0.086 [+0.058, +0.123] = x1.09 | share +0.12 [+0.08, +0.17] | mean over texts +0.084, up 0.84 | mean log p(close) -0.032 | own tokens -0.0015 | source tokens 1024
+match   log ratio +0.032 [+0.015, +0.051] = x1.03 | share +0.04 [+0.02, +0.07] | mean over texts +0.029, up 0.69 | mean log p(close) -0.005 | own tokens -0.0000 | source tokens 780
+doubt   log ratio -0.003 [-0.025, +0.016] = x1.00 | share -0.00 [-0.03, +0.02] | mean over texts +0.006, up 0.53 | mean log p(close) +0.003 | own tokens -0.0001 | source tokens 780
+prompt  log ratio -0.005 [-0.015, +0.006] = x0.99 | share -0.01 [-0.02, +0.01] | mean over texts -0.007, up 0.47 | mean log p(close) -0.011 | own tokens -0.0000 | source tokens 0
+concl   log ratio -0.012 [-0.025, +0.002] = x0.99 | share -0.02 [-0.04, +0.00] | mean over texts -0.011, up 0.50 | mean log p(close) -0.002 | own tokens -0.0001 | source tokens 313
+share(doubt) - share(match) -0.05 [-0.08, -0.01]
+share(prompt) - share(match) -0.05 [-0.07, -0.03]
+share(rest) - share(doubt) +0.69 [+0.64, +0.75]
+prompt + doubt + rest 0.68 of full

@@ -1,0 +1,5 @@
+# Agreed / open (researcher + Codex, blind; 2026-12-24 06:50)
+Agreed: the 22 act on the stop decision at the same text; what they hold is old evidence that the work is not finished. A closing-only score cannot be the plan rule (W5S): the rule needs a second part, how much the plan's write error slows the solving. Known plans are only a consistency check; the real test is an unseen plan, frozen before.
+Different: I expected the prompt and the start of the thinking; Codex expects doubt / checking passages. Rival (Codex, taken): content-independent sharpening: removing any old background makes the recent text count more.
+Test (one design settles all three): the loss applied only to content from one source: prompt, doubt sentences, conclusion sentences, ordinary sentences matched to the doubt ones in number of tokens and age. Codex's sentence-by-sentence state surgery at single points is dropped for now: the per-source loss runs through the whole text at the cost of one replay.
+Taken from Codex E: long194 has no matched substitution; the gold answer check covers 136 texts at 8,192 only (short part adds 2,048 and 4,096).

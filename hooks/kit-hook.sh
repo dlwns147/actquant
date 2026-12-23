@@ -44,18 +44,22 @@ while time.time() - t0 < 26:
         pass
     time.sleep(0.2)
 if part == "2":
-    print("# Resume: the parts after the first were not ready in time; read them with the command at the end of part 1")
+    print("# Resume: the parts after the first were not ready in time; if no part 1 is above, or a part is missing: `bash hooks/session-start.sh . --all` at the project root")
 PY
 }
 [ "$PART" -gt 1 ] && { parts "$PART"; exit 0; }
 cwd=$(printf '%s' "$in" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("cwd",""))' 2>/dev/null)
 src=$(printf '%s' "$in" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("source","?"))' 2>/dev/null)
 cwd=${cwd:-$PWD}
+# The folder the session was opened at, not the one its commands have moved to: Claude Code loads settings (and so a project's own start hook) from
+# the first only (12-24: a session opened beside its project and working in it got no Resume at a compaction, this hook left it to settings nobody had loaded).
+at=${CLAUDE_PROJECT_DIR:-$cwd}
+[ -f "$at/.kit-root" ] || [ -f "$at/CHARTER.md" ] && cwd=$at
 T0=$(date +%s.%N)
 # the folder's own settings already run a session-start.sh that exists here (an old path from another machine does not count)
-for f in "$cwd/.claude/settings.json" "$cwd/.claude/settings.local.json"; do
-  for h in $(grep -hso '[^" ]*hooks/session-start\.sh' "$f" | sed "s#^\\\$CLAUDE_PROJECT_DIR#$cwd#; s#^\\\${CLAUDE_PROJECT_DIR}#$cwd#"); do
-    [ -f "$h" ] || h="$cwd/$h"; [ -f "$h" ] || continue
+for f in "$at/.claude/settings.json" "$at/.claude/settings.local.json"; do
+  for h in $(grep -hso '[^" ]*hooks/session-start\.sh' "$f" | sed "s#^\\\$CLAUDE_PROJECT_DIR#$at#; s#^\\\${CLAUDE_PROJECT_DIR}#$at#"); do
+    [ -f "$h" ] || h="$at/$h"; [ -f "$h" ] || continue
     grep -q KIT_HOOK_IN "$h" || parts none 2>/dev/null       # a copy from before the parts prints one text
     exit 0
   done
