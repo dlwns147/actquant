@@ -1,0 +1,18 @@
+START 1798014760 n99
+[br190] row 4: rsr from token 1
+[br190] rsr: 4 rows, 796 writes, codes changed 0.0714, error energy x 1.142
+[brn11] samples 9; twin max |log p diff| unsampled 0.0, in sampled steps 0.25; min |O-U|^2/|O|^2 8.23e-06
+sps ok
+[br190] row 46: rsr from token 1
+[br190] rsr: 32 rows, 65504 writes, codes changed 0.0624, error energy x 1.151
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 6.66; min |O-U|^2/|O|^2 7.59e-06
+sp_HX1017 ok
+[br190] row 46: rsr from token 1
+[br190] rsr: 32 rows, 65504 writes, codes changed 0.0676, error energy x 1.139
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 3.41; min |O-U|^2/|O|^2 5.56e-06
+sp_DB7 ok
+[br190] row 46: rsr from token 1
+[br190] rsr: 32 rows, 65504 writes, codes changed 0.0539, error energy x 1.151
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 10.3; min |O-U|^2/|O|^2 4.43e-06
+sp_W5S ok
+EXIT 0 1798016544

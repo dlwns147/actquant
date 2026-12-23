@@ -183,7 +183,7 @@ def idle_line() -> list:
     calls = Path("process/calls_running.txt").read_text(errors="replace") if Path("process/calls_running.txt").is_file() else ""
     if any((k := ln.split()[0].split("@")[0]).isdigit() and lab.alive(k) for ln in calls.splitlines() if ln.split()):
         return []
-    marks = [f.stat().st_mtime for d in opened for pat in ("jobs.jsonl", "checks/*/check.md", "reviews/*/review.md", "partner/p*.md", "ideas/*/*/answer.md")
+    marks = [f.stat().st_mtime for d in opened for pat in ("jobs.jsonl", "partner/p*.md", "ideas/*/*/answer.md")
              for f in d.glob(pat)]
     since = max(marks or [max((d / "log.md").stat().st_mtime for d in opened)])
     if time.time() - since < 3600:
@@ -192,7 +192,7 @@ def idle_line() -> list:
             f"theirs runs or is called: start the next step, or write in the notebook what it waits for"]
 
 
-MAINT_FAIL = re.compile(r"^(maint: (.+?) failed|(PUSH|COMMIT|GIT) FAILED|run scratch (\S+).*not reached|review inputs not read)")
+MAINT_FAIL = re.compile(r"^(maint: (.+?) failed|(PUSH|COMMIT|GIT) FAILED|run scratch (\S+).*not reached)")
 
 
 def lasting(found: list) -> list:
@@ -262,8 +262,7 @@ def check() -> int:
     sys.path.insert(0, str(HERE))
     import lab
     out = part("research review", [py, str(HERE / "review.py"), "tick"], 240) + part("reviews owed", [py, str(HERE / "review.py"), "owed"], 30)
-    now_ = [ln for ln in out.splitlines() if ln.startswith("REVIEW NOW")]
-    lines = now_ + lines + [ln for ln in out.splitlines() if ln.startswith("REVIEW ") and not ln.startswith("REVIEW NOW")]
+    lines += [ln for ln in out.splitlines() if ln.startswith("REVIEW ")]
     out = part("inbox", [py, str(HERE / "issue.py"), "list"], 60) if not __import__("os").environ.get("KIT_NO_INBOX") else ""
     lines += [f"INBOX {ln}" for ln in out.splitlines() if ln.strip()]
     lines += [ln for ln in part("checks owed", [py, str(HERE / "lab.py"), "pending"], 60).splitlines() if ln.startswith("CHECK ")]
@@ -318,18 +317,10 @@ def maintain(lines: list, gpu: str = "") -> int:
                 out.append("pushed" if p.returncode == 0 else f"PUSH FAILED: {(p.stderr or p.stdout).strip()[:200]}")
     except (OSError, subprocess.TimeoutExpired) as e:
         out.append(f"GIT FAILED ({type(e).__name__})")
-    if not __import__("os").environ.get("KIT_NO_INBOX"):     # the template analysts' points, shown at once (also checked by the next review)
-        try:
-            r = subprocess.run([sys.executable, str(HERE / "issue.py"), "inputs"], capture_output=True, text=True, timeout=120)
-            for i in (json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else []):
-                if isinstance(i, dict) and i.get("id"):
-                    lines.append(f"REVIEW INPUT {i['id']}: {str(i.get('title', ''))[:150]} (python3 scripts/issue.py show {i['id']}; advisory, the next review checks it)")
-        except (OSError, ValueError, subprocess.TimeoutExpired):
-            out.append("review inputs not read (inbox unreachable)")
     act, seen, done = [], set(), []
     for ln in lines:            # what needs an act, once each, reviews first (12-21: the Resume cut the news at 1200 chars; three equal
         if ln in seen:
-            continue            # TIDY lines and closed INBOX rows pushed the review inputs past it
+            continue            # TIDY lines and closed INBOX rows pushed the reviews past it
         seen.add(ln)
         if re.match(r"INBOX \S+ \[[^]]*fixed\]", ln):
             done.append(ln.split()[1])
@@ -358,11 +349,10 @@ def maintain(lines: list, gpu: str = "") -> int:
         b = subprocess.run([sys.executable, str(HERE / "lab.py"), "brief"], capture_output=True, text=True, timeout=60).stdout.strip()
     except (OSError, subprocess.TimeoutExpired):
         b = "lab.py brief failed"
-    n = {k: sum(1 for x in act if x.startswith(k) and (k != "REVIEW " or not x.startswith(("REVIEW INPUT", "REVIEW FAILED"))))
-         for k in ("REVIEW INPUT", "REVIEW ", "REVIEW FAILED")}
+    n = {k: sum(1 for x in act if x.startswith(k) and (k != "REVIEW " or not x.startswith("REVIEW FAILED")))
+         for k in ("REVIEW ", "REVIEW FAILED")}
     n["CHECK "] = sum(1 for x in act if x.startswith("CHECK "))
-    todo = [f"{t} {n[k]}" for k, t in (("REVIEW ", "답할 리뷰"), ("CHECK ", "답할 검증"), ("REVIEW INPUT", "리뷰 입력"),
-                                      ("REVIEW FAILED", "실패한 리뷰")) if n[k]]
+    todo = [f"{t} {n[k]}" for k, t in (("REVIEW ", "답할 리뷰"), ("CHECK ", "답할 검증"), ("REVIEW FAILED", "실패한 리뷰")) if n[k]]
     todo += [f"실패 {sum(1 for x in act + out if 'FAIL' in x and not x.startswith('REVIEW'))}"] if any('FAIL' in x and not x.startswith('REVIEW') for x in act + out) else []
     tmp = Path("process/status.txt.tmp")
     tmp.write_text(f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n")

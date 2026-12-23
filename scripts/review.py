@@ -90,20 +90,6 @@ def gemini_ok() -> str:
     return ""                                           # unknown: the call itself is skipped when capped
 
 
-def inputs() -> list:
-    """Open review inputs of the template analysts for this project (issue.py inputs); none when the inbox is not reachable or in a test."""
-    f = os.environ.get("REVIEW_INPUTS")
-    try:
-        if f:
-            return json.loads(Path(f).read_text())
-        if os.environ.get("KIT_NO_INBOX"):
-            return []
-        r = subprocess.run([sys.executable, str(HERE / "issue.py"), "inputs"], capture_output=True, text=True, timeout=180)
-        return json.loads(r.stdout) if r.returncode == 0 else []
-    except (OSError, ValueError, subprocess.TimeoutExpired):
-        return []
-
-
 def start(why: str, s: dict) -> str:
     n = int(s.get("count", 0))
     rid = datetime.fromtimestamp(now(), KST).strftime("%m%d-%H%M")
@@ -124,11 +110,6 @@ def start(why: str, s: dict) -> str:
         if last:
             ch = rows_answering().get(last[-1].parent.name)
             (P / "last.md").write_text(last[-1].read_text() + (f"\n## The researcher's choice\n{json.dumps(ch)}\n" if ch else ""))
-    got = [i for i in inputs() if isinstance(i, dict) and i.get("id")]
-    if got:                                             # one reviewer, in turn, checks them after its own reading (blindness of the others)
-        m = seats[n % len(seats)]
-        (d / m / "input.md").write_text("".join(f"## {i['id']}\n{i.get('title', '')}\n\n{i.get('body', '')}\n\n" for i in got))
-        (d / "inputs.json").write_text(json.dumps({"seat": m, "ids": [i["id"] for i in got]}) + "\n")
     s["count"] = n + 1
     s["started"] = now()
     day = datetime.fromtimestamp(now(), KST).strftime("%Y-%m-%d")
@@ -232,31 +213,10 @@ def merge(rid: str) -> int:
         out.append("No reviewer answered: the review failed (run.log)." if len(bad) == len(seats) else "No direction given (the analyses above).")
     (d / "findings.md").write_text("\n".join(out) + "\n")
     (d / "authors.json").write_text(json.dumps(who) + "\n")
-    close_inputs(d, got)
     if dirs or blocks:                                  # said at once (hooks/status-hook.py gives it on)
         import lab
         lab.news(owed_line(rid))
     return 0
-
-
-def close_inputs(d: Path, got: dict) -> None:
-    """Close the review inputs the reviewer gave a disposition; an unanswered one stays open and goes to the next review."""
-    f = d / "inputs.json"
-    if not f.is_file():
-        return
-    j = json.loads(f.read_text())
-    ans = (got.get(j["seat"]) or {}).get("inputs")
-    done = {}
-    for iid in j["ids"]:
-        v = ans.get(iid) if isinstance(ans, dict) else None
-        if v and not os.environ.get("KIT_NO_INBOX"):
-            r = subprocess.run([sys.executable, str(HERE / "issue.py"), "close-input", iid, "--note", f"review {d.name}: {' '.join(str(v).split())[:300]}"],
-                               capture_output=True, text=True, timeout=180)
-            if r.returncode == 0:
-                done[iid] = str(v)
-        elif v:
-            done[iid] = str(v)
-    (d / "inputs_closed.json").write_text(json.dumps(done) + "\n")
 
 
 def rows_answering() -> dict:
@@ -275,7 +235,9 @@ def rows_answering() -> dict:
 
 def owed_line(rid: str) -> str:
     """The one text of a review's act line (the merge says it at once, the hourly check while it is owed: told once)."""
-    return f"REVIEW {rid}: choose a direction with `python3 scripts/lab.py choose {rid} ...` (process/review/{rid}/findings.md)"
+    b = re.search(r"^## B\d+\b", (R / rid / "findings.md").read_text(errors="replace"), re.M)
+    return (f"REVIEW {rid}: {'a reviewer finds the running step may be invalid: check that first, at once; then ' if b else ''}choose a direction with "
+            f"`python3 scripts/lab.py choose {rid} ...` (process/review/{rid}/findings.md)")
 
 
 def owed() -> list:
@@ -314,12 +276,9 @@ def tick() -> int:
             merge(rid)
         s["running"] = ""
         save(s)
-        text = (d / "findings.md").read_text()
         if (d / "failed.txt").is_file():
             print(f"REVIEW FAILED {rid}: no usable answer from {(d / 'failed.txt').read_text().strip()} (process/review/{rid}/run.log)"
                   + ("" if rid in (s.get("retried") or []) else "; that seat runs once more, answer the merged findings then"))
-        if re.search(r"^## B\d+ \(blocker", text, re.M):
-            print(f"REVIEW NOW {rid}: a reviewer finds the running step may be invalid: check it in the files at once (process/review/{rid}/findings.md)")
     if not s.get("running") and retry(s):
         return 0
     why = due(s)

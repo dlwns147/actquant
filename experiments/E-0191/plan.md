@@ -144,3 +144,24 @@ T = the encoder's target read from the kernel scratch; em = stored matrix after 
 - QUEUE: share of <e,U> (the gains used in step 5) from eq; above 20 % in a class -> step 5's gain is partly the queue's there.
 - Checks: E equals r0 v0 (rank one) within 1e-3 of |T|; em + eq = e.
 - Forecast: above 2 bits c about -0.4, b about -0.4, a about 0; 2-bit a about -0.03, c about -0.1. Queue share < 10 %.
+
+## Step 11: does the LINEAR part of a write, in its proper form, give the plan differences, W5E included? (consult 1223-1815; frozen 12-23 18:30 clock, before output)
+Exact state kept as matrix + queue; after every token matrix M' = T + a M0 + b D + c E, per head a, b, c of step 10b (16 other texts, mklin.py; clipped to [-0.5, 0.02], [-1, 0.5], [-1, 0.5]; HG7 22.16 = 0). Queue untouched (its FP8 error left out). Checked: unit test against explicit matrix + queue 8e-16; largest net growth of stored content 4e-5 per write. Arms LH, LD, LW, LE, LG = laws of HX1017, DB7, W5S, W5E, HG7; same 200 prompts x 2 seeds; closed by 16,384. Mismatch of a pair = deployed gap - law gap, prompt bootstrap.
+- MEDIATOR HOLDS if in all ten pairs |mismatch| <= 5 and the four W5E pairs have CI over 0. (|.| <= 5 is the margin; a CI over 0 alone is not called equal.)
+- FORM WAS THE FAULT if LE - LW <= 4 with CI over 0 (gain-only: +8.0), whatever the rest.
+- KILLED as the reason for the plan order if LH - LD < 6.75 (half the deployed gap) or LE - LW >= 4 with CI off 0. Then the unsystematic error (87-98 % of the energy) has to carry it: next = its autocorrelation over 16-256 writes, one replay.
+- Beside: correct and finished, 160 maths; deployed minus law per plan (should be one constant if noise only adds a common cost).
+- Known gap in the law: 2-bit heads stop losing old content near 25 % (step 7); a constant a does not.
+- Forecast: LE - LW +1; LH - LD +11; LH - LW +13; holds 60 %.
+ Amended 12-23 18:37, before any step 11 output was read (partner p9): if killed, 'the unsystematic error has to carry it' is withdrawn. The one replay then measures both (i) read-direction autocorrelation of the residual over 16-256 writes against a time-shuffled baseline and (ii) its projection on the old content that survives, by age.
+
+## Step 12 (only if step 11's LH - LD passes): speed of the matrix or selective loss? (partner p9; frozen 12-23 18:37, before step 11 output)
+Per head s = (b + c) / 2 = common slowing of the matrix update. Arm LS = DB7's law with only s taken from HX1017: b = b_D + s_H - s_D, c = c_D + s_H - s_D, a = a_D. Exact state, same 200 prompts x 2 seeds; correct and finished beside.
+- SPEED CARRIES IT: LS - LD >= half of LH - LD with CI off 0. SELECTIVE LOSS (a, or b against c): LS - LD <= a quarter of it and CI over 0. Between: both.
+- Forecast: LS - LD about a quarter (I expect a, the loss of old content in 2-bit heads, to carry most).
+
+## Step 13: is the loss of a head specific to the task? (user question, 12-23 18:40; frozen before output)
+All 16 texts of step 10b are maths reasoning. Same probe (run191s.sh) on 16 other texts x 2,048 forced tokens, 4 each: structured puzzles (exact-state reasoning), prose (gov_report), code (lcc), meeting talk (qmsum); HX1017 and DB7; classes fixed by the maths texts.
+- NOT TASK-SPECIFIC if, for every kind, the class medians of a (2-bit) and b, c (slow) lie within 0.75-1.33 x maths and the head-by-head r with maths is >= 0.9 for b and c. Specific for a kind that breaks either. Small samples: 4 texts per kind; maths split into groups of 4 gives the spread to compare with.
+- This is the LOSS only. Whether the same loss harms another task's answers is a separate question (free runs).
+- Forecast: 2-bit a the same (+-5 %); slow b, c within 25 %, prose and talk nearer the edge.

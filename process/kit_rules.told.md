@@ -138,3 +138,8 @@
   `ENDED` (a run, check, review, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   its own GPUs; a run whose command submits Slurm jobs, one or a chain, ends when the last of them ends, with the GPU hours each was allocated; no `--wait` needed, but let `Submitted batch job N` reach the run's log); someone else's job on the GPU is not seen.
   delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records) and retries its own
+- Codex astra is your partner on every investigation, whenever it was opened, by itself (user 12-22, 12-23; there is no command for it): it reads the plan before the first GPU run, then changed
+  write in the notebook what you take or not and why. Its answers are partner/pN.md; one that ends `tell: no` found nothing that does and is not announced. It is
+  where you still differ (one checked with the retired `lab.py check` keeps its verdict).
+- While runs, calls or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
+  `ENDED` (a run, partner turn, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and

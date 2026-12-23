@@ -11,7 +11,7 @@ facts here; research state stays in the other files. -->
   server); shared = Slurm (jobs aqrl_*, pools in site notes; no sacct; 64 GPU-h per experiment, no total), used at
   the same time; gs14 (8x L40S, sm89) kernel tests; USER 12-21 21:3x: gs14 FIRST for runs (driver upgrade by user), gs15 NOT to be used for now, Slurm as much as needed (own container aqrl_e185, never touch others); never other servers
 - Shared queue: Slurm, per-user limits not readable (sacctmgr denied): keep up to 4 aqrl_ jobs queued or running per
-  pool, filled with gated work: 80 GB+ `-p A100-80GB,H200 -q add_hpgpu`; `-p H200-ZT,H200-PCIe-ZT,B200-ZT -q zt`;
+  pool (own rule, not the user's; RTXPro6000: 8 since 12-23 18:40, user "늘려봐"), filled with gated work: 80 GB+ `-p A100-80GB,H200 -q add_hpgpu`; `-p H200-ZT,H200-PCIe-ZT,B200-ZT -q zt`;
   `-p RTXPro6000 -q normal` (tf5 image via experiments/E-0098/code/slurm98.sbatch: bitwise equal to gs15); 48 GB pool only
   when nothing bigger fits. E-0098 exec_5: H200 does NOT reproduce gs15 (token splits at small margins, dNLL order flips):
   any run compared with gs15 rows goes to RTXPro6000 only

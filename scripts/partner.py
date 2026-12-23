@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """The partner of an investigation (user 12-22): Codex astra reads what the researcher is about to rely on, by itself, from the plan to
-the close; it replaces the step review, the reading beside the researcher and the finding check for investigations opened after SINCE.
+the close; it replaces the step review, the reading beside the researcher and the finding check on every investigation (12-23: also those that
+were under way before it: they join at their next run or hourly check, `p0`, with one turn at once when a run of theirs is open, and are read from there on; the backlog and closed ones are not).
 Nothing is queued: what is new is read from the investigation's own records (jobs.jsonl, results.jsonl, the closing row) past the point
 the last answer reached (partner/pN.json), so a crash loses nothing. One worker per investigation (a lock); lab.py starts it at a run,
 a run's end, a result and a close, and the hourly check starts it again when something is still unread.
 
 A turn is a new call every time (12-22: a resumed thread cost more at each turn and lives on one machine). When:
-  plan    before the first GPU run (the one turn the researcher waits for)
+  plan    before the first GPU run of an investigation that has none yet (the one turn the researcher waits for)
   close   at once: afresh, without the earlier answers; the conclusion is provisional and its evidence kept until it is settled
   follow  changed code, ended GPU runs and results together, at most one turn an hour; at once for the first code after the plan and
           for changed code that reserves BIG GPU-h or more
@@ -24,12 +25,8 @@ from pathlib import Path
 
 import lab
 
-SINCE = float(os.environ.get("KIT_PARTNER_SINCE", 1797948000))     # 2026-12-22 23:00 KST: investigations opened before it keep review / read / check until they close
+OFF = bool(os.environ.get("KIT_NO_PARTNER"))       # tests: never a real model
 GAP, BIG, TRIES, AGAIN = 3600, 4.0, 2, 3000       # AGAIN: a failed follow or close is asked again after 50 min, whatever arrives meanwhile
-
-
-def on(d: Path) -> bool:
-    return lab.opened(d) >= SINCE
 
 
 def turns(d: Path) -> list:
@@ -41,6 +38,36 @@ def turns(d: Path) -> list:
         except (OSError, ValueError):
             pass
     return sorted(out, key=lambda x: int(x["n"][1:]))
+
+
+def begun(ts: list) -> bool:
+    return any(t["kind"] in ("plan", "join") for t in ts)
+
+
+def ran(d: Path) -> bool:
+    return any(lab.gpus(r) for r in lab.runs(d).values())
+
+
+def meet(d: Path) -> None:
+    """Joins an open investigation that already measured before the partner followed it; called before a new row is written, never after."""
+    if not OFF and not turns(d) and (d / "log.md").is_file() and ran(d) and d.name not in lab.closed_exps():
+        join(d)
+
+
+def join(d: Path) -> None:
+    """First contact with an investigation that was under way without the partner (p0, no call): what is on record now is the baseline, what
+    comes after it is read (12-23: opening dates chose the second reader, and the two longest investigations stayed on the old one). One
+    with a GPU run open (`live`) gets its first turn at once, on what those runs rest on."""
+    u = unread(d)
+    live = [i for i, x in lab.runs(d).items() if lab.gpus(x) and lab.run_state(x)[0] == "live"]
+    (d / "partner").mkdir(exist_ok=True)
+    tmp = d / "partner" / f"join.{os.getpid()}"
+    tmp.write_text(json.dumps({"kind": "join", "jobs": u["jobs"], "results": u["at"], "revs": u["revs"], "live": live, "t": time.time(), "tell": False}) + "\n")
+    try:
+        os.link(tmp, d / "partner" / "p0.json")               # whole and once: two processes never move the baseline
+    except FileExistsError:
+        pass
+    tmp.unlink()
 
 
 def tail(f: Path, at: int) -> tuple:
@@ -80,9 +107,10 @@ def unread(d: Path) -> dict:
 
 
 def settled(d: Path) -> str:
-    """Of a closed investigation: '' settled, 'running' (its closing turn has not answered yet), else the turn that differs."""
-    c = [t for t in turns(d) if t["kind"] == "close"]
-    return "running" if not c else "" if c[-1].get("answered") or not c[-1]["tell"] else c[-1]["n"]
+    """Of a closed investigation: '' settled (or closed before the partner followed it), 'running' (its closing turn has not answered yet), else the turn that differs."""
+    ts = turns(d)
+    c = [t for t in ts if t["kind"] == "close"]
+    return "" if OFF or not ts else "running" if not c else "" if c[-1].get("answered") or not c[-1]["tell"] else c[-1]["n"]
 
 
 def due(d: Path) -> tuple:
@@ -99,8 +127,10 @@ def _due(d: Path) -> tuple:
     ts = turns(d)
     if d.name in lab.closed_exps():
         return ("close", 0) if settled(d) == "running" else ("", 0)
-    if not any(t["kind"] == "plan" for t in ts):
+    if not begun(ts):
         return ("plan", 0) if (d / "partner" / "asked").is_file() else ("", 0)
+    if ts[-1].get("live"):                                    # joined with runs open, no turn yet
+        return "follow", 0
     u = unread(d)
     if not (u["code"] or u["ended"] or u["results"]):
         return "", 0
@@ -141,7 +171,10 @@ def ask(d: Path, kind: str, u: dict, ts: list) -> str:
                    f"one message the strongest conclusion the records support and its limits. Then open experiments/{e}/partner/closing.txt (the researcher's sentence; no other file there) and "
                    "compare. `tell: yes` if that sentence claims more, less or something different than the records support. Give the supported sentence and the decisive evidence.")
     elif ts:
-        out.append("Your earlier answers (open them after your own reading): " + ", ".join(f"experiments/{e}/partner/{t['n']}.md" for t in ts))
+        mine = [t for t in ts if t["kind"] != "join"]
+        out.append("Your earlier answers (open them after your own reading): " + ", ".join(f"experiments/{e}/partner/{t['n']}.md" for t in mine) if mine else
+                   f"Your first turn on an investigation already under way: earlier runs are not listed. Open when you joined: {', '.join(ts[-1].get('live') or []) or 'none'}. Start with what the open and new "
+                   "runs rest on, whatever its age, and the last day's results: is each compared method what it is said to be (its code and settings against its source), and can this comparison answer the question?")
         new = elsewhere(d, ts[-1]["t"])
         if new:
             out.append("Results of other investigations since then:\n" + "\n".join(new))
@@ -210,8 +243,6 @@ def act(e: str, n: str) -> str:
 
 def work(e: str) -> int:
     d = lab.exp(e)
-    if not on(d):
-        return 0
     (d / "partner").mkdir(exist_ok=True)
     while due(d)[0]:
         with (d / "partner" / "lock").open("a") as lk:
@@ -229,7 +260,10 @@ def work(e: str) -> int:
 
 def wake(e: str) -> None:
     d = Path("experiments") / e
-    if on(d) and due(d)[0]:
+    if OFF:
+        return
+    meet(d)
+    if due(d)[0]:
         (d / "partner").mkdir(exist_ok=True)
         with (d / "partner" / "worker.log").open("a") as lf:
             subprocess.Popen([sys.executable, str(Path(__file__).resolve()), e], stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True)
@@ -237,9 +271,12 @@ def wake(e: str) -> None:
 
 def gate(d: Path) -> str:
     """'' when the investigation may start a GPU run; else why not. The first time it asks for the plan's reading."""
-    if any(t["kind"] == "plan" for t in turns(d)):
-        return ""
     e = d.name
+    if OFF or begun(turns(d)):
+        return ""
+    if ran(d):                                                # it already measures: joined before this run, so its code is new
+        meet(d)
+        return ""
     if not (d / "plan.md").is_file():
         return (f"{e}: write experiments/{e}/plan.md first (question, what is measured first and against what, what each result changes, budget; what you took from "
                 f"the prior-work check and from ideas, when there are any), then run this again: the partner (Codex) reads it before the first GPU run")

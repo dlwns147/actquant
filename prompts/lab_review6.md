@@ -20,10 +20,6 @@ strongest alternative you found, inside or outside the current investigations. U
 missed opportunity belongs in the answer only if it changes the recommendation. Continuing is a valid recommendation. Either way name, for the strongest alternative nobody has
 measured, the cheapest observation that could change it, or why none is worth buying.
 
-**Input from the template analysts** (`input.md`, only in one reviewer's folder): points found earlier that may matter here. Read it only after
-your own judgment stands. Check each point in the raw records yourself; one you confirm enters your recommendation, on your own evidence,
-when it changes it. Give every input id a disposition in the block (`inputs:`); leave the field out when you have no `input.md`.
-
 Return plain English Markdown; the researcher reads all of it. Lead with the recommendation, then the progress: what changed toward the
 goal in six hours and over three days, what the last chosen direction's test established, left open or never tested (judged against the goal,
 not as a grade of its `decide`), and the root cause where it stalled. State material uncertainties and cite files and run ids or times alongside claims.
@@ -32,6 +28,5 @@ End with exactly one block:
 direction: {next: "...", why: "...", evidence: "files, run ids, numbers", test: "the cheapest decisive comparison", cost: "...", decide: "if A then ...; otherwise ..."}
 blockers:
   - {claim: "the running step cannot answer its question or breaks a constraint", evidence: "file: number", fix: "the smallest correction"}
-inputs: {"<input id>": "confirmed | wrong | cannot tell: <file and number that decides it>"}
 ```
 `blockers` is empty (`[]`) unless a fact on file shows the running step invalid.

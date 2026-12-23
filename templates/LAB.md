@@ -34,19 +34,17 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
   its own GPUs; a run whose command submits Slurm jobs, one or a chain, ends when the last of them ends, with the GPU hours each was allocated; no `--wait` needed, but let `Submitted batch job N` reach the run's log); someone else's job on the GPU is not seen.
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.
-- Codex astra is your partner on every investigation, by itself (user 12-22): it reads the plan before the first GPU run, then changed
+- Codex astra is your partner on every investigation, whenever it was opened, by itself (user 12-22, 12-23; there is no command for it): it reads the plan before the first GPU run, then changed
   code, ended runs and results together (at most once an hour; at once for the first code and for changed code that reserves 4 GPU-h or
   more), and the closing sentence, each time from the raw records and before your reading of them. You wait only for the plan. An `ENDED ...
   partner` line comes when it would change a conclusion or the next step: read the file whole, let the records decide where you differ, and
-  write in the notebook what you take or not and why. Silence means it found nothing that does; its answers are partner/pN.md. It is
+  write in the notebook what you take or not and why. Its answers are partner/pN.md; one that ends `tell: no` found nothing that does and is not announced. It is
   advice: you decide.
 - `lab.py close` closes at once; the sentence stays provisional, and its evidence kept, until the partner has drawn its own conclusion
   from the records, without seeing yours first, and compared the two.
   A `CHECK` line says it reads the records differently: `lab.py close E-NNNN "<the sentence, corrected, or kept with why>"` once more is the
   last word. Only a finding whose runs a partner answer has read enters RESEARCH.md Results or claims.jsonl, with the narrower of the two statements
-  where you still differ.
-- An investigation opened before 12-22 23:00 keeps the old commands until it closes (`lab.py` lists them): an ideas round before the plan, `review` + `answer` for a plan or a
-  change of course, `read` when runs a decision rests on have ended, `check` + `answer` for a finding.
+  where you still differ (one checked with the retired `lab.py check` keeps its verdict).
 - `lab.py new` starts one separate check of whether published work already answers the question (Codex, about 3 minutes; `ENDED ... prior`): read it before the plan
   and say in the notebook what it changes. Advice: `ANSWERED` means take that answer or say what is still open. After rewriting the Question line: `lab.py prior E-NNNN`.
 - Write experiments/E-NNNN/plan.md: question, what is measured first and against what, what each result changes, budget. The first `lab.py run` with a GPU hands it to
@@ -65,7 +63,6 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   (one answer per review; a second is refused). Advice, not a vote:
   you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,
   which you take and what you will do (or why not); the 5-line limit does not apply to this report.
-  `REVIEW INPUT <id>`: a point from the template's analysts, advisory until a review confirms it (`python3 scripts/issue.py show <id>`).
 - Help when you want it, never a vote: other models give ideas, criticism or math, and you decide what to use.
   Codex: `source scripts/kit.sh; cxs <folder> <out.md> <log>` (gpt-6.2-sol; a folder with PROMPT.md and the files it needs).
   Fable for a hard derivation or proof, or a design you are stuck on: an Agent call with model "fable", or `CL_MODEL=fable cl
@@ -102,9 +99,9 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
 - RESEARCH.md Now: Goal status (the charter criterion, met / not, the best checked result against the reference), Investigations
   (id, question, where it stands), Running, Next, Results (checked findings with their level). Keep it current at every turn end; commit
   and push the records (`git add -A && git commit -m ... && git push`).
-- While runs, reviews or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
+- While runs, calls or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's owner, process/owner.json, until it is closed; hooks/status-hook.py):
-  `ENDED` (a run, check, review, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
+  `ENDED` (a run, partner turn, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
   delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records) and retries its own

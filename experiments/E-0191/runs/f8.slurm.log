@@ -1,0 +1,14 @@
+START 1798012480 n98
+[gain191] add H_w steps 16383 gamma mean -0.00433
+fHw_0 ok
+[gain191] add H_d steps 16383 gamma mean -0.00694
+fHd_0 ok
+[gain191] add H_wd steps 16383 gamma mean -0.00559
+fHb_0 ok
+[gain191] add H_w steps 16383 gamma mean -0.00433
+fHw_1 ok
+[gain191] add H_d steps 16383 gamma mean -0.00694
+fHd_1 ok
+[gain191] add H_wd steps 16383 gamma mean -0.00559
+fHb_1 ok
+EXIT 0 1798018810

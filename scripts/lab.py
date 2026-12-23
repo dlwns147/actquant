@@ -13,25 +13,16 @@ checks; it decides nothing. Run from the project root.
                                  experiments/E-NNNN/runs/rK/, a jobs.jsonl line the wait follows, a keep.jsonl row until close; refused
                                  when the reserved GPU-h would pass the budget (`lab.py budget E-NNNN <GPU-h>` raises it, logged).
   lab.py result E-NNNN "<numbers against what>" [--run rK]   every scored outcome, failures too (results.jsonl + notebook)
-  (Codex astra follows an investigation by itself: its plan before the first GPU run, changed code, ended runs, results, the close:
-                                 scripts/partner.py. review, read, check and answer are for investigations opened before 12-22 23:00.)
-  lab.py review E-NNNN <step.md> [--medium]   Codex astra (low; medium for a large or irreversible step) reviews a plan, a start or
-                                 a decision before it is taken; the researcher answers each point with `lab.py answer E-NNNN vN "<..>"`.
-                                 The first GPU run of an investigation opened after LAB_REVIEW_SINCE waits until a review is answered
-                                 (user 12-20); nothing waits for agreement.
+  (Codex astra follows every investigation by itself: its plan before the first GPU run, changed code, ended runs, results, the close:
+                                 scripts/partner.py)
   lab.py ideas E-NNNN [--angle decision|design|outside|problem]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon when on
                                  else Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
                                  facts.md if you wrote one, closed investigations), not the notebook: where gain is possible and how to
                                  take it. The first full round adds `problem`: one author with the goal but without the question looks for
                                  a better problem (prompts/lab_problem.md). Default all three angles; --angle for one. Input only: you decide and log what you take.
-  lab.py read E-NNNN "<question, and what each outcome means>" --runs r3,r4   when runs a decision rests on have ended: Codex astra reads
-                                 their raw outputs at the same time as you, blind to your reading (reads/aN/read.md); nothing waits for it.
-  lab.py check E-NNNN <finding.md>  an independent check (Codex astra, read-only): consistent / problem / unclear, with the level it reached
-                                 (inspected / recomputed / rerun needed). It blocks nothing; the finding is reported with its level.
-  lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while a check or the partner's closing turn is
+  lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while the partner's closing turn is
                                  open; said once more when that turn differs: the last word
                                  (its evidence kept until then)
-  lab.py answer E-NNNN vN|cK "<...>" [--learned "<corrected>"]   a review or a check answered; --learned amends what was learned
   lab.py choose <review id> <D1|D2|both|"own: ..."> --why ".." --test ".." [--blocker B1=".."]   the one answer to a 6-hour review
   lab.py news "<line>"           an act line to process/check_news.txt at once (the status hook gives it to the owning session)
   lab.py status [--resume]       open investigations: question, GPU-h used of budget, last entry age, runs, checks (--resume: and the
@@ -54,9 +45,6 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LAB_REVIEW_SINCE = 1797753600        # 2026-12-20 17:00 KST: investigations opened before it start without a review
-LAB_IDEAS_SINCE = 1797829200         # 2026-12-21 14:00 KST: investigations opened after it start after a plan review with an ideas round
-LAB_READ_SINCE = 1797935756          # 2026-12-22: runs that end after it get the `lab.py read` hint in their ENDED line (no old line is told again)
 KIT = HERE.parent
 
 
@@ -164,17 +152,6 @@ def prior(e: str) -> int:
     return 0
 
 
-def opened(d: Path) -> float:
-    m = re.search(r"^- Opened: (\d{4}-\d\d-\d\d \d\d:\d\d)", (d / "log.md").read_text(errors="replace"), re.M) if (d / "log.md").is_file() else None
-    return time.mktime(time.strptime(m.group(1), "%Y-%m-%d %H:%M")) if m else 0
-
-
-def by_partner(d: Path) -> bool:
-    """Whether Codex follows this investigation by itself (scripts/partner.py) instead of review / read / check / answer."""
-    import partner
-    return partner.on(d)
-
-
 def tell_partner(e: str) -> None:
     import partner
     partner.wake(e)
@@ -263,8 +240,9 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
         return die("lab.py run --on: <host>:<gpu>[,<host>:<gpu>...], e.g. gs11:0,gs11:1")
     if held and gpus != len(held):
         return die(f"lab.py run: --gpus {gpus} but --on names {len(held)} GPU(s); give the same count")
-    if gpus and unreviewed(d):
-        return die(unreviewed(d))
+    import partner
+    if gpus and (why := partner.gate(d)):
+        return die(why)
     if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:
         return die(f"{e}: {round(used(d), 2):g} GPU-h reserved of {budget_of(d):g}; this run adds {gpus * hours:g}. Raise it with "
                    f"`lab.py budget {e} <GPU-h>` (one notebook line says why) or shorten the run")
@@ -315,6 +293,8 @@ def where(e: str, rid: str, rc: int | None, pid: int = 0) -> int:
             while time.time() < t and Path(f"/proc/{pid}").exists() and not (r / "returned").exists():
                 time.sleep(min(2, gap))
         return 0
+    import partner
+    partner.meet(exp(e))                                                    # before its end row
     (r / "returned").write_text(f"{rc}\n")                                  # the watcher beside the command ends; this one goes on
     kids = watch.see_jobs(r)
     add(exp(e) / "jobs.jsonl", {"run_id": rid, "event": "where", "where": "slurm" if kids else "local"})
@@ -336,137 +316,37 @@ def snap(e: str, rid: str) -> int:
 
 
 def result(e: str, text: str, rk: str) -> int:
+    import partner
     d = exp(e)
+    partner.meet(d)
     add(d / "results.jsonl", {"t": now(), "run": rk, "result": text.strip()})
     log(e, f"result{' ' + rk if rk else ''}: {text}")
     tell_partner(e)
     return 0
 
 
-def read(e: str, ask: str, rs: str) -> int:
-    d = exp(e)
-    ids = [f"{e}-{x.strip().rsplit('-', 1)[-1]}" for x in rs.split(",") if x.strip()]
-    have = runs(d)
-    bad = [x for x in ids if x not in have or run_state(have[x])[0] == "live"]
-    if not ask.strip() or not ids or bad:
-        return die(f'lab.py read E-NNNN "<question, and what each outcome means>" --runs rK[,rL]: ended runs of {e}' + (f" (not ended or unknown: {', '.join(bad)})" if bad else ""))
-    p = d / "reads" / f"a{1 + len(list((d / 'reads').glob('a*')))}"
-    p.mkdir(parents=True)
-    (p / "ask.md").write_text(f"# Question\n{ask.strip()}\n\n# Runs\n" + "".join(
-        f"- {x} ({have[x].get('status')}, launched {have[x].get('launched')}): {have[x].get('note') or ''}\n  log: {have[x].get('log')}\n  cmd: {have[x].get('cmd')}\n" for x in ids))
-    (p / "PROMPT.md").write_text(((KIT / "prompts" / "review_principle.md").read_text() + (KIT / "prompts" / "lab_read.md").read_text())
-                                 .replace("@ROOT@", str(Path.cwd().resolve())).replace("@EXP@", str(d.resolve())))
-    q, out = codex(p, "read.md", "medium", f"lab-read-{e}-{p.name}", ("read", e, p.name))
-    log(e, f"read {p.name} started on {', '.join(ids)} (Codex astra, blind to our reading): {ask.strip()[:200]}")
-    print(f"read {e}/{p.name} started: pid {q.pid}; do your own reading now, then compare with {out}")
-    return 0
-
-
-def check(e: str, finding: str) -> int:
-    d = exp(e)
-    f = Path(finding)
-    if not f.is_file():
-        return die(f"{finding}: no such file")
-    n = 1 + len(list((d / "checks").glob("c*"))) if (d / "checks").is_dir() else 1
-    p = d / "checks" / f"c{n}"
-    p.mkdir(parents=True)
-    (p / "finding.md").write_text(f.read_text(errors="replace"))
-    (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
-    (p / "PROMPT.md").write_text(((KIT / "prompts" / "review_principle.md").read_text() + (KIT / "prompts" / "lab_check.md").read_text()).replace("@ROOT@", str(Path.cwd().resolve()))
-                                 .replace("@EXP@", str((d).resolve())))
-    q, out = codex(p, "check.md", "medium", f"lab-check-{e}-c{n}", ("check", e, f"c{n}"))
-    log(e, f"check c{n} started on {f.name} (Codex astra)")
-    print(f"check {e}/c{n} started: pid {q.pid}; answer in {out}")
-    return 0
-
-
-def codex(p: Path, name: str, effort: str, label: str, end: tuple = ()):
-    out = p / name
-    cmd = ["codex", "exec", "-m", "gpt-6.3-astra", "-c", f"model_reasoning_effort={effort}", "--sandbox", "read-only",
-           "--skip-git-repo-check", "-C", str(p.resolve()), "--output-last-message", str(out.resolve()),
-           "Read PROMPT.md and follow it. For large files grep first and read only the matching lines."]
-    if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
-        cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str(out.resolve())]
-    if end:
-        cmd = wrap(cmd, *end)
-    with (p / "codex.log").open("w") as lf:
-        q = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True)
-    with Path("process/calls_running.txt").open("a") as c:
-        c.write(f"{q.pid} {label} {out}\n")
-    return q, out
-
-
-def review(e: str, step: str, effort: str) -> int:
-    d = exp(e)
-    f = Path(step)
-    if not f.is_file():
-        return die(f"{step}: no such file")
-    n = 1 + len(list((d / "reviews").glob("v*"))) if (d / "reviews").is_dir() else 1
-    p = d / "reviews" / f"v{n}"
-    p.mkdir(parents=True)
-    (p / "step.md").write_text(f.read_text(errors="replace"))
-    r = ideas_done(d)
-    if r:
-        (p / "ideas.txt").write_text(f"{r}\n")
-        (p / "step.md").write_text(f.read_text(errors="replace") + f"\n\n## Ideas round {r.name} (blind authors' answers)\n" +
-                                   "".join(f"\n### {a.parent.name}\n{a.read_text(errors='replace')}\n" for a in sorted(r.glob("*/answer.md"))
-                                           if a.stat().st_size > 200))
-    (p / "PROMPT.md").write_text(((KIT / "prompts" / "review_principle.md").read_text() + (KIT / "prompts" / "lab_review.md").read_text()).replace("@ROOT@", str(Path.cwd().resolve()))
-                                 .replace("@EXP@", str(d.resolve())))
-    q, out = codex(p, "review.md", effort, f"lab-review-{e}-v{n}", ("review", e, f"v{n}"))
-    log(e, f"review v{n} started on {f.name} (Codex astra {effort})")
-    print(f"review {e}/v{n} started: pid {q.pid}; answer in {out}; then `lab.py answer {e} v{n} \"<each point: taken / not, why>\"`")
-    return 0
-
-
-def answer(e: str, v: str, text: str, learned: str = "") -> int:
-    """A review (vN) or a check (cK) answered; for a check, --learned "<corrected sentence>" amends what the investigation learned
-    (a new outcomes row; the latest one is what every reader shows)."""
-    d = exp(e)
-    kind, f = ("check", d / "checks" / v / "check.md") if v.startswith("c") else ("review", d / "reviews" / v / "review.md")
-    if not f.is_file():
-        return die(f"{e}/{v}: no {kind} answer yet ({f})")
-    f.with_name("answered.md").write_text(text.strip() + "\n")
-    log(e, f"{kind} {v} answered: {text}")
-    if learned and kind == "check":
-        add(Path("knowledge/outcomes.jsonl"), {"exp": e, "date": now(), "kind": "lab", "learned": learned.strip(), "amends": v})
-        log(e, f"learned amended after {v}: {learned}")
-    if e in closed_exps() and not pending(d):
-        release(d, e)
-    return 0
-
-
 def pending(d: Path) -> list:
-    """Checks of an investigation still owed an act: running, or a problem / unclear verdict without answered.md. Read from the check
-    folders every time (a stored list goes stale and misses a check started after the close)."""
-    out = []
-    if d.name in closed_exps() and by_partner(d):
-        import partner
-        v = partner.settled(d)
-        return [] if not v else [("partner", v)] if v == "running" else [(v, "differs")]
-    for c in sorted((d / "checks").glob("c*")) if (d / "checks").is_dir() else []:
-        v = verdict(c)
-        if (c / "answered.md").is_file() or v.startswith("consistent"):
-            continue
-        if v == "running" and time.time() - c.stat().st_mtime > 3600:
-            v = "failed (no answer after 1 h: run the check again or answer why not)"
-        out.append((c.name, v))
-    return out
+    """What a closed investigation still waits for: the partner's closing turn, running or differing. Read from its records every time."""
+    if d.name not in closed_exps():
+        return []
+    import partner
+    v = partner.settled(d)
+    return [] if not v else [("partner", v)] if v == "running" else [(v, "differs")]
 
 
 def learned(e: str) -> str:
-    """What an investigation learned: its latest outcomes row (a check answer may amend the closing one)."""
+    """What an investigation learned: its latest outcomes row (the last word may amend the closing one)."""
     rows = [o for o in jsonl(Path("knowledge/outcomes.jsonl")) if o.get("exp") == e and o.get("kind") == "lab" and o.get("learned")]
     return rows[-1]["learned"] if rows else ""
 
 
 def closed_exps() -> set:
-    """Investigations with a closing outcomes row (an amendment after a check answer is not a close)."""
+    """Investigations with a closing outcomes row (an amendment is not a close)."""
     return {o.get("exp") for o in jsonl(Path("knowledge/outcomes.jsonl")) if not o.get("amends")}
 
 
 def owed_checks() -> list:
-    """[(E, cK, verdict)] over every investigation, open or closed: the act lines of the hourly check (CHECK ...)."""
+    """[(E, pN, "differs")] over the closed investigations: the act lines of the hourly check (CHECK ...)."""
     return [(d.name, c, v) for d in sorted(Path("experiments").glob("E-*")) for c, v in pending(d) if v != "running"]
 
 
@@ -486,25 +366,6 @@ def ideas_done(d: Path):
         if not running and any(a.stat().st_size > 200 for a in r.glob("*/answer.md") if a.parent.name != "problem"):
             return r
     return None
-
-
-def unreviewed(d: Path) -> str:
-    """'' when the investigation may start a GPU run; else why not (user 12-20: a start is reviewed by Codex first; user 12-21: the
-    plan rests on an ideas round, gap -> hypothesis -> idea from the literature, attached to the review that is answered)."""
-    if by_partner(d):
-        import partner
-        return partner.gate(d)
-    if opened(d) < LAB_REVIEW_SINCE:
-        return ""
-    need = opened(d) >= LAB_IDEAS_SINCE
-    vs = sorted((d / "reviews").glob("v*")) if (d / "reviews").is_dir() else []
-    if any((v / "answered.md").is_file() and (not need or (v / "ideas.txt").is_file()) for v in vs):
-        return ""
-    first = "" if not need or ideas_done(d) else (f"`lab.py ideas {d.name}` and wait for its answers (gap -> hypothesis -> idea from "
-                                                  f"the literature; `no defensible gap` is an answer), then ")
-    return (f"{d.name}: its first GPU run waits for a Codex review of the plan, answered: {first}write the plan (question, design, "
-            f"comparison, what each result changes, budget; what you took from the ideas and why) to a file, `lab.py review {d.name} "
-            f"<file>` (the ideas round is attached), then `lab.py answer {d.name} vN \"...\"`")
 
 
 def keep(row: dict | None = None, d: Path | None = None) -> None:
@@ -530,10 +391,10 @@ def release(d: Path, e: str) -> None:
 
 
 def close(e: str, text: str) -> int:
-    """Closes at once (nothing waits); while a check is running or unanswered the conclusion is provisional and the evidence kept."""
+    """Closes at once (nothing waits); while the partner rebuilds the conclusion it is provisional and the evidence kept."""
+    import partner
     d = exp(e)
-    if e in closed_exps() and by_partner(d):             # said once more, after the partner's closing turn: the last word
-        import partner
+    if e in closed_exps() and partner.turns(d):          # said once more, after the partner's closing turn: the last word
         n = partner.settled(d)
         if n == "running":                               # the turn reads the first sentence: another one now would pass unread
             return die(f"{e}: the partner is still rebuilding the closing sentence from the records; when it ends, a CHECK line comes if it differs")
@@ -545,6 +406,8 @@ def close(e: str, text: str) -> int:
             news(drop=f"CHECK {e} ")
             release(d, e)
         return 0
+    if e not in closed_exps() and not partner.turns(d):
+        partner.join(d)                                  # never followed (no GPU run, or idle since before the partner): its close still is
     add(Path("knowledge/outcomes.jsonl"), {"exp": e, "date": now(), "kind": "lab", "learned": text.strip()})
     p = pending(d)
     if not p:
@@ -554,21 +417,8 @@ def close(e: str, text: str) -> int:
     return 0
 
 
-def owed_text(e: str, c: str, v: str) -> str:
-    if c.startswith("p"):
-        import partner
-        return partner.act(e, c)
-    return f"CHECK {e} {c} {v}: answer it (lab.py answer {e} {c} \"...\" [--learned \"<corrected>\"])"
-
-
-def verdict(c: Path) -> str:
-    t = (c / "check.md").read_text(errors="replace") if (c / "check.md").is_file() else ""
-    v = re.search(r"^\W*verdict:\s*(\w+)", t, re.M)
-    lv = re.search(r"^\W*level:\s*([\w -]+)", t, re.M)
-    return f"{v.group(1)} ({lv.group(1).strip()})" if v else ("running" if not t else "no verdict line")
-
-
 def status(resume: bool = False) -> int:
+    import partner
     closed = closed_exps()
     shown = 0
     for d in sorted(Path("experiments").glob("E-*")):
@@ -579,15 +429,10 @@ def status(resume: bool = False) -> int:
         age = (time.time() - (d / "log.md").stat().st_mtime) / 3600
         rs = runs(d)
         live = [r for r, x in rs.items() if run_state(x)[0] == "live"]
-        cs = [f"{c.name} {verdict(c)}" for c in sorted((d / "checks").glob("c*"))] if (d / "checks").is_dir() else []
-        cs += [f"{v.name} {'answered' if (v / 'answered.md').is_file() else 'to answer' if (v / 'review.md').is_file() else 'running'}"
-               for v in sorted((d / "reviews").glob("v*"))] if (d / "reviews").is_dir() else []
-        if by_partner(d):
-            import partner
-            cs += [f"{x['n']} {x['kind']}{' FAILED' if x.get('failed') else ' differs' if x['tell'] else ''}" for x in partner.turns(d)[-4:]]
+        cs = [f"{x['n']} {x['kind']}{' FAILED' if x.get('failed') else ' differs' if x['tell'] else ''}" for x in partner.turns(d)[-4:] if x['kind'] != 'join']
         print(f"{d.name}: {q.group(1)[:140] if q else '?'}\n  GPU-h {round(used(d), 2):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
               f"runs {len(rs)} ({len(live)} open: {' '.join(live) or '-'}); results {len(jsonl(d / 'results.jsonl'))}; "
-              f"checks / reviews: {'; '.join(cs) or '-'}")
+              f"partner: {'; '.join(cs) or '-'}")
         if resume:                                     # after a compaction: where the researcher stood, from the notebook itself
             for ln in [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")][-4:]:
                 print(f"  {ln[:320]}")
@@ -596,7 +441,7 @@ def status(resume: bool = False) -> int:
         print("no open investigation: `lab.py new \"<question>\" --goal \"<charter sentence>\" --budget <GPU-h>`")
     for e, c, v in owed_checks():
         if e in closed:
-            print(f"{e} (closed, provisional): {owed_text(e, c, v)}")
+            print(f"{e} (closed, provisional): {partner.act(e, c)}")
     return 0
 
 
@@ -642,7 +487,7 @@ def ideas(e: str, only: str = "") -> int:
     for x in sorted(closed_exps()):
         t, p_ = learned(x), pending(Path("experiments") / x) if (Path("experiments") / x).is_dir() else []
         if t:
-            known.append(f"- {x}: {t}" + (f" (provisional: check {', '.join(f'{c} {v}' for c, v in p_)})" if p_ else "") + "\n")
+            known.append(f"- {x}: {t}" + (f" (provisional: {', '.join(f'{c} {v}' for c, v in p_)})" if p_ else "") + "\n")
     learned_txt = "".join(known)
     template = (KIT / "prompts" / "lab_ideas.md").read_text()
     full = any(len(list(i.glob("*/PROMPT.md"))) >= len(ANGLES) for i in (d / "ideas").glob("i*"))
@@ -681,7 +526,7 @@ def ideas(e: str, only: str = "") -> int:
 
 def brief() -> list:
     """Two lines of the hourly status (user 12-21: the hourly check reports the state briefly; written by script, no model call):
-    the open investigations with their open runs and reviews to answer, and the newest notebook line."""
+    the open investigations with their open runs, and the newest notebook line."""
     closed = closed_exps()
     inv, last = [], (0.0, "")
     for d in sorted(Path("experiments").glob("E-*")):
@@ -689,9 +534,7 @@ def brief() -> list:
             continue
         t = (d / "log.md").read_text(errors="replace")
         live = [r for r, x in runs(d).items() if run_state(x)[0] == "live"]
-        todo = [v.name for v in sorted((d / "reviews").glob("v*")) if (v / "review.md").is_file() and not (v / "answered.md").is_file()] \
-            if (d / "reviews").is_dir() else []
-        inv.append(d.name + (f" 실행 {len(live)}" if live else "") + (f" 답할 리뷰 {len(todo)}" if todo else ""))
+        inv.append(d.name + (f" 실행 {len(live)}" if live else ""))
         m = (d / "log.md").stat().st_mtime
         nb = [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")]
         if nb and m > last[0]:
@@ -729,11 +572,8 @@ def news(line: str = "", drop: str = "") -> None:
 def ended_text(x: dict) -> str:
     """The ENDED line of a run's end row (the same text from reconcile at once and from the hourly check: told once)."""
     t = x.get("end") or time.time()
-    m = re.match(r"(E-.+)-(r\d+)$", str(x.get("run_id")))
-    both = (f" (a decision rests on it: first `lab.py read {m.group(1)} \"<question>\" --runs {m.group(2)}`, Codex reads it beside you)"
-            if m and x.get("status") == "done" and gpus(x) and float(t) >= LAB_READ_SINCE and not by_partner(Path("experiments") / m.group(1)) else "")
     return (f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(float(t)))} {x.get('run_id')} {x.get('status')} rc={x.get('rc')}: "
-            f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'read its result and take the next step'}{both}")
+            f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'read its result and take the next step'}")
 
 
 def recent_ends(hours: float = 3) -> list:
@@ -748,20 +588,10 @@ def recent_ends(hours: float = 3) -> list:
 
 
 def ended(kind: str, e: str, k: str) -> None:
-    """A model call of an investigation has ended (its wrapper runs this): one line to the news. A check owed an answer gives the CHECK line
-    the hourly check would give (one identity); an ideas round speaks when its last angle ends."""
+    """A model call of an investigation has ended (its wrapper runs this): one line to the news. An ideas round speaks when its last angle ends."""
     d = exp(e)
     at = time.strftime("%m-%d %H:%M")
-    if kind == "check":
-        v = verdict(d / "checks" / k)
-        owed = [c for c, _ in pending(d)]
-        news(f"CHECK {e} {k} {v}: read checks/{k}/check.md whole, then answer it (lab.py answer {e} {k} \"...\" [--learned \"<corrected>\"])" if k in owed and v != "running"
-             else f"ENDED {at} check {e} {k} {v}: read checks/{k}/check.md whole; report the finding with this verdict and level")
-    elif kind == "read":
-        news(f"ENDED {at} read {e} {k}: read reads/{k}/read.md whole beside your own reading; one notebook line says where they differ and what decides it")
-    elif kind == "review":
-        news(f"ENDED {at} review {e} {k}: read reviews/{k}/review.md whole, then `lab.py answer {e} {k} \"...\"`")
-    elif kind == "ideas":
+    if kind == "ideas":
         r, a = k.split("/", 1)
         (d / "ideas" / r / a / "ended").write_text(now() + "\n")
         if all((x / "ended").is_file() for x in (d / "ideas" / r).iterdir() if x.is_dir()):
@@ -772,6 +602,8 @@ def ended(kind: str, e: str, k: str) -> None:
         ok = prior_ok(f)
         news(f"ENDED {at} prior {e} {k}: read prior/{k}/answer.md (has published work answered the question?) before the plan; one notebook line says what it changes" if ok
              else f"ENDED {at} prior {e} {k} FAILED (prior/{k}/call.log): `lab.py prior {e}` asks again")
+    else:                                                # a read or check that was still out when those commands were retired (12-23)
+        news(f"ENDED {at} {kind} {e} {k}: read its answer ({kind}s/{k}/)")
 
 
 def wrap(cmd: list, kind: str, e: str, k: str) -> list:
@@ -847,33 +679,23 @@ def main(a: list) -> int:
     if c == "result" and len(r) >= 2:
         rk = opt("--run", "")
         return result(r[0], " ".join(r[1:]), rk)
-    if c in ("review", "read", "check", "answer") and r and by_partner(exp(r[0])):
-        return die(f"{r[0]}: Codex follows it by itself (partner/pN.md: the plan, changed code, ended runs, results, the close); write what you take in the notebook")
+    if c in ("review", "read", "check", "answer"):
+        return die(f"lab.py {c} is retired (12-23): Codex follows every investigation by itself (partner/pN.md: the plan, changed code, ended runs, results, the close); write what you take in the notebook")
     if c == "partner" and len(r) == 1:                  # a run's wrapper, after its end row
         tell_partner(r[0])
         return 0
-    if c == "review" and r:
-        eff = "medium" if "--medium" in r else "low"
-        r = [x for x in r if x != "--medium"]
-        if len(r) == 2:
-            return review(r[0], r[1], eff)
-    if c == "answer" and len(r) >= 3:
-        lr = opt("--learned", "")
-        return answer(r[0], r[1], " ".join(r[2:]), lr)
     if c == "pending":                                  # the hourly check's act lines (CHECK ...); evidence of a closed one
         for x in closed_exps():                          # whose checks are all settled is released here (the one transition)
             if (Path("experiments") / x).is_dir() and not pending(Path("experiments") / x):
                 release(Path("experiments") / x, x)
-        for e, ck, v in owed_checks():
-            print(owed_text(e, ck, v))
+        import partner
+        for e, ck, _ in owed_checks():
+            print(partner.act(e, ck))
+        shut = closed_exps()
         for d in sorted(Path("experiments").glob("E-*")):   # a worker that died, a call that failed: started again
-            tell_partner(d.name)
+            if d.name not in shut or (d / "partner").is_dir():
+                tell_partner(d.name)
         return 0
-    if c == "read" and r:
-        rs = opt("--runs", "")
-        return read(r[0], " ".join(r[1:]), rs)
-    if c == "check" and len(r) == 2:
-        return check(r[0], r[1])
     if c == "close" and len(r) >= 2:
         return close(r[0], " ".join(r[1:]))
     if c == "ideas" and r:
