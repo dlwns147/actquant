@@ -49,6 +49,13 @@
   "tokens": 13142.5,
   "looping tail": 1.2
  },
+ "N8": {
+  "closed": 45.8,
+  "right": 20.9,
+  "wrong finished": 16.2,
+  "tokens": 12364.0,
+  "looping tail": 0.2
+ },
  "WC": {
   "closed": 45.0,
   "right": 21.2,
@@ -83,6 +90,34 @@
   "wrong finished": 10.0,
   "tokens": 13505.3,
   "looping tail": 0.5
+ },
+ "LDa": {
+  "closed": 44.0,
+  "right": 20.9,
+  "wrong finished": 10.6,
+  "tokens": 12632.5,
+  "looping tail": 1.2
+ },
+ "LDb": {
+  "closed": 38.5,
+  "right": 15.0,
+  "wrong finished": 8.8,
+  "tokens": 12795.6,
+  "looping tail": 0.5
+ },
+ "LHa": {
+  "closed": 49.8,
+  "right": 25.6,
+  "wrong finished": 11.6,
+  "tokens": 11081.8,
+  "looping tail": 0.0
+ },
+ "LUa": {
+  "closed": 58.2,
+  "right": 33.1,
+  "wrong finished": 14.7,
+  "tokens": 10689.7,
+  "looping tail": 0.0
  },
  "WC - W5S": {
   "closed": [
@@ -381,6 +416,330 @@
    1.0
   ]
  },
+ "LDa - EX": {
+  "closed": [
+   0.2,
+   -3.5,
+   4.0
+  ],
+  "right": [
+   0.9,
+   -2.8,
+   4.8
+  ],
+  "wrong finished": [
+   0.0,
+   -4.1,
+   4.1
+  ],
+  "tokens": [
+   354.4,
+   57.3,
+   660.6
+  ],
+  "looping tail": [
+   0.8,
+   -0.5,
+   2.2
+  ]
+ },
+ "LDb - EX": {
+  "closed": [
+   -5.2,
+   -8.8,
+   -2.0
+  ],
+  "right": [
+   -5.0,
+   -8.8,
+   -1.5
+  ],
+  "wrong finished": [
+   -1.9,
+   -6.1,
+   2.2
+  ],
+  "tokens": [
+   517.5,
+   202.6,
+   862.6
+  ],
+  "looping tail": [
+   0.0,
+   -1.0,
+   1.0
+  ]
+ },
+ "LHa - EX": {
+  "closed": [
+   6.0,
+   2.5,
+   9.8
+  ],
+  "right": [
+   5.6,
+   1.3,
+   10.0
+  ],
+  "wrong finished": [
+   0.9,
+   -2.6,
+   4.7
+  ],
+  "tokens": [
+   -1196.3,
+   -1527.9,
+   -892.2
+  ],
+  "looping tail": [
+   -0.5,
+   -1.2,
+   0.0
+  ]
+ },
+ "LHa - LDa": {
+  "closed": [
+   5.8,
+   2.0,
+   9.8
+  ],
+  "right": [
+   4.7,
+   0.6,
+   9.0
+  ],
+  "wrong finished": [
+   0.9,
+   -3.3,
+   5.2
+  ],
+  "tokens": [
+   -1550.8,
+   -1962.9,
+   -1160.1
+  ],
+  "looping tail": [
+   -1.2,
+   -2.8,
+   -0.2
+  ]
+ },
+ "DU - LDa": {
+  "closed": [
+   -10.8,
+   -14.8,
+   -6.8
+  ],
+  "right": [
+   -5.6,
+   -9.4,
+   -1.9
+  ],
+  "wrong finished": [
+   -2.2,
+   -5.8,
+   1.6
+  ],
+  "tokens": [
+   510.0,
+   146.8,
+   869.7
+  ],
+  "looping tail": [
+   0.0,
+   -1.8,
+   1.8
+  ]
+ },
+ "N8 - DU": {
+  "closed": [
+   12.5,
+   8.2,
+   16.8
+  ],
+  "right": [
+   5.6,
+   1.3,
+   10.1
+  ],
+  "wrong finished": [
+   7.8,
+   3.2,
+   12.6
+  ],
+  "tokens": [
+   -778.5,
+   -1127.5,
+   -438.4
+  ],
+  "looping tail": [
+   -1.0,
+   -2.2,
+   0.0
+  ]
+ },
+ "N8 - EX": {
+  "closed": [
+   2.0,
+   -3.0,
+   6.8
+  ],
+  "right": [
+   0.9,
+   -3.7,
+   5.5
+  ],
+  "wrong finished": [
+   5.6,
+   1.5,
+   9.8
+  ],
+  "tokens": [
+   85.9,
+   -274.0,
+   467.0
+  ],
+  "looping tail": [
+   -0.2,
+   -1.0,
+   0.5
+  ]
+ },
+ "LDb - LD": {
+  "closed": [
+   3.5,
+   -0.2,
+   7.2
+  ],
+  "right": [
+   2.8,
+   -0.6,
+   6.2
+  ],
+  "wrong finished": [
+   -1.2,
+   -5.2,
+   2.4
+  ],
+  "tokens": [
+   -709.7,
+   -1054.6,
+   -362.7
+  ],
+  "looping tail": [
+   0.0,
+   -0.8,
+   0.8
+  ]
+ },
+ "HC - LHa": {
+  "closed": [
+   1.0,
+   -2.5,
+   4.8
+  ],
+  "right": [
+   0.3,
+   -3.3,
+   4.0
+  ],
+  "wrong finished": [
+   1.9,
+   -1.6,
+   5.6
+  ],
+  "tokens": [
+   1.2,
+   -282.6,
+   283.0
+  ],
+  "looping tail": [
+   0.8,
+   0.0,
+   1.8
+  ]
+ },
+ "LUa - EX": {
+  "closed": [
+   14.5,
+   10.5,
+   18.8
+  ],
+  "right": [
+   13.1,
+   8.2,
+   18.2
+  ],
+  "wrong finished": [
+   4.1,
+   0.3,
+   7.8
+  ],
+  "tokens": [
+   -1588.4,
+   -1943.6,
+   -1258.3
+  ],
+  "looping tail": [
+   -0.5,
+   -1.2,
+   0.0
+  ]
+ },
+ "LUa - LHU": {
+  "closed": [
+   1.5,
+   -1.8,
+   4.8
+  ],
+  "right": [
+   3.8,
+   -0.3,
+   7.9
+  ],
+  "wrong finished": [
+   -1.9,
+   -5.4,
+   1.6
+  ],
+  "tokens": [
+   -57.0,
+   -328.0,
+   207.3
+  ],
+  "looping tail": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "LDa - LD": {
+  "closed": [
+   9.0,
+   5.0,
+   13.0
+  ],
+  "right": [
+   8.8,
+   4.3,
+   13.3
+  ],
+  "wrong finished": [
+   0.6,
+   -3.5,
+   4.9
+  ],
+  "tokens": [
+   -872.8,
+   -1223.7,
+   -541.2
+  ],
+  "looping tail": [
+   0.8,
+   -0.2,
+   2.0
+  ]
+ },
  "DU - DB7": {
   "closed": [
    -0.5,
@@ -492,5 +851,8 @@
  },
  "plan difference": "CAUSE",
  "step 4": "MIXED",
- "DB7 cause": "ANOTHER"
+ "DB7 cause": "ANOTHER",
+ "step 5": "NOT",
+ "step 5b": "FORGETTING SUFFICES",
+ "heads": "DIFFERENT HEADS MATTER"
 }

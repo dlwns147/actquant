@@ -3,6 +3,7 @@
 facts here; research state stays in the other files. -->
 
 ## gsai-login-2
+- GPU order (user 12-21, 12-24): gs14 FIRST, then Slurm; gs15 not used. Before every run: `bash experiments/gs14_free.sh` (free GPUs). Connect only by `ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs14` (the plain name `gs14` does not resolve). Worker pattern: experiments/E-0187/code/gs14w187.sh; containers aqrl_e185..e188.
 - Download: never on this login node (14 GB user cap); fetch on gs15 inside aqrl_main to /SSD/huggingface and rsync / tar-over-ssh to /data-store1/leesangjun/SSD/huggingface, or a CPU Slurm job writing to /data-store1 (GPU jobs that need it: --dependency=afterok)
 - Session opened at: /login2-data/leesangjun/SJ/actquant/rloop from 2026-12-18 (before: search/ with .kit-root; a wake there could not read rloop/)
 - Project root: /login2-data/leesangjun/SJ/actquant/rloop (Python: .venv/bin/python); code + data: /login2-data/leesangjun/SJ/actquant/search, search_tf5

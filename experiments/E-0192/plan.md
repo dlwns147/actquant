@@ -52,3 +52,15 @@ W5S_c2 = the clean constants W5S_u2 with the decay part set to 0. Law run (gate:
  OLD CONTENT IS DB7's CAUSE (sufficient, in the law) if LDa - exact <= -5 closed with CI below 0. NOT if the lower CI of LDa - exact is above -5. LDb - exact reported: expected about 0 (DU found no gain); if LDb is also <= -5, the parts add or replace each other and neither is 'the' cause.
  LHa: DIFFERENT HEADS MATTER if LHa - LDa >= +5 with CI above 0 (nearly the same loss per head, other heads). LHa - exact > 0 with CI: forgetting itself makes HX1017 finish more.
  Limit: sufficiency in a noise-free model, not a rescue of the real codec. Forecast: LDa 36, LDb 43, LHa 46. About 4 GPU-h.
+
+#### Step 5b and 4c (frozen 2026-12-24, before their output and before LDa, LHa, LDb are read; partner p4)
+ LUa = exact model with only LHU's OWN a (LHa uses the deployed a, which differs in 167 heads). FORGETTING SUFFICES for HX1017's surplus if LUa - exact >= +6.5 closed (half of 13.0) with CI above 0; UPDATES NEEDED if LUa - exact upper CI < 6.5; else open. Forecast 50.
+ Step 4c: W5S_u2 (b and c restored; the same c constants as c2 in all heads) free from the prefixes of step 2c. BALANCE holds if c2 - u2 >= +7 closed within 1,024 with CI above 0: with the same write command, restoring the decay lowers leaving. Upper CI < 7: the balance reading is withdrawn. Forecast u2 54.
+ About 1.7 GPU-h.
+
+### Step 6 (frozen 2026-12-24, before any output; consult 1224-0155): which heads carry the damage that is left in DB7?
+Written reason for touching widths (user 12-23): NOT an allocation test; bytes are not equal. 8 bit stands for 'near exact' (b, c about 0.0002, a 0), the simplest way to switch the error of a class of heads off in the real codec. The base is DB7_u1 (DU: weak update cured, closed 33.2, right 15.3).
+ N8 = DU with its 491 two-bit heads near exact. H8 = DU with all OTHER heads near exact, two-bit heads as they are. Free, 200 x 2, cap 16,384.
+ THE 2-BIT HEADS ARE THE SOURCE if N8 - DU >= +5.4 closed (half of 10.8) with CI above 0 AND H8 - exact <= -5 with CI below 0.
+ THE OTHER HEADS if upper CI of N8 - DU < 5.4 and H8 - exact lower CI > -5. Otherwise BOTH / interaction.
+ Forecast: N8 43, H8 34. About 2.5 GPU-h.

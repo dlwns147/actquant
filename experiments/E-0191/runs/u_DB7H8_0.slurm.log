@@ -1,0 +1,8 @@
+START 1798046112 n101
+[cmp191] constants DB7H8: heads with a correction 485 of 768, kap 0.5, tau 0.05
+[cmp191] DB7H8: head-writes 288768; percentiles 50 95 100 over heads: guard share [0.0, 0.0133, 0.4707], codes changed before RSR [0.0086, 0.0343, 0.1202]; share of the correction let through by the grid, percentiles 5 50 95 [0.603, 0.745, 0.884]
+smoke ok
+[cmp191] constants DB7H8: heads with a correction 485 of 768, kap 0.5, tau 0.05
+[cmp191] DB7H8: head-writes 2061567744; percentiles 50 95 100 over heads: guard share [0.0001, 0.0194, 0.4625], codes changed before RSR [0.008, 0.0313, 0.1029]; share of the correction let through by the grid, percentiles 5 50 95 [0.6, 0.743, 0.826]
+DB7H8 0 ok
+EXIT 0 1798047901

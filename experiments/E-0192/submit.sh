@@ -21,3 +21,8 @@ go u_law_W5S_c2 0.3 $O/law_out/W5S_c2.jsonl.gain.npz "step 4b: law of one write,
 go u_p2 0.5 $O/px_out/py_W5S_c2.jsonl.info.json "step 4b: W5S_c2 free from the step 20 prefixes" "bash $W/E-0192/code/run192p.sh W5S_c2 W5S"
 # step 5
 for y in LDa:HX1017 LHa:HX1017 LDb:HX1017; do IFS=: read -r a p <<< "$y"; for k in 0 1; do go u_${a}_$k 0.8 $F/f${a}_$k.jsonl.info.json "step 5: exact model with one part of the law ($a), no noise, seed set $k" "bash $W/E-0191/code/run191u.sh f${a}_$k:$a:$p"; done; done
+# step 4c, 5b
+go u_p3 0.5 $O/px_out/py_W5S_u2.jsonl.info.json "step 4c: W5S_u2 free from the step 20 prefixes" "bash $W/E-0192/code/run192p.sh W5S_u2 W5S"
+for k in 0 1; do go u_LUa_$k 0.8 $F/fLUa_$k.jsonl.info.json "step 5b: exact model with only LHU's own a, seed set $k" "bash $W/E-0191/code/run191u.sh fLUa_$k:LUa:HX1017"; done
+# step 6
+for a in DB7N8 DB7H8; do for k in 0 1; do go u_${a}_$k 0.8 $O/c_out/${a}_$k.jsonl.info.json "step 6: DB7 weak update cured, one class of heads near exact ($a), seed set $k" "bash $W/E-0192/code/run192q.sh $a $k"; done; done

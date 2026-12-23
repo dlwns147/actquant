@@ -1,20 +1,21 @@
 # RESEARCH.md — actquant rloop (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-22 23:55 KST (PI on gsai-login-2, gs14 first + Slurm RTXPro6000; gs15 not used per user 12-21)
+Updated: 2026-12-24 02:31 KST
 
 ## Now
-- Goal status: NOT MET. At 7 MB on MATH + ZebraLogic: RSR (read-shaped rounding) 89.6 % vs HX1017 + quad 83.8, GGA+PW 25.4, exact 92.4 (634 items); STEP, PACE, LeapQuant not run on them. KV cost model not met.
-- Investigations: E-0192 main (root cause, widths fixed); E-0191 and E-0190 no new runs, to close; E-0187, E-0179, E-0180, E-0186, E-0188 waiting.
-- E-0192 (12-24): a low-bit write moves the state less than intended (weak update). Compensating only that, widths fixed, 200 prompts x 2 seeds: W5S closed 30.8 -> 48.8, right 11.2 -> 23.4; HX1017 47.2 -> 53.5, right 21.2 -> 30.3 (exact 43.8 / 20.0); closing gap 16.5 -> 4.8, right gap 10.0 -> 6.9 (change NOT shown). From the same exact texts W5S closes 26.5 -> 53.6. The entering write alone carries it (2.70 of 2.59 nats), decay alone does not (unlike bf16). 15-24 two-bit heads were overcorrected in those arms; with that removed W5S still closes 45.0, right 21.2 (+14.2 [9.8, 19.0], +10.0 [5.8, 14.4]), level with exact: W5S's CAUSE STANDS. HX1017 with it removed 50.8 / 25.9: gap 16.5 -> 5.8 (CAUSE of about two thirds of the closing gap); right gap 10.0 -> 4.7 (change not shown). HX1017 still closes 7.0 [2.8, 11.3] more than exact: unexplained.
-- E-0191: plans differ in LEAVING the reasoning, not in finding the answer; W5S's damage is made at every write (70 %) and sits just before the close; DB7 damages its own text early (0.56 of its gap by 6,144); from identical exact text it also closes less than HX1017 (-18.4 [-26.3, -10.4]), against exact not shown (-5.6 [-14.9, 3.6]). Failed explanations: counter, memory length, common random part, broken state, cue odds, KL.
-- Mechanisms (12-24, records): 3-4 bit: one token's change is 5-20 times smaller than the grid step, loss per head predicted without constants (rank r 0.92-1.00). 2 bit: 4 % of old content lost per write = clipping of the 6-8 % largest entries (scale fitted for nearest rounding, grid dithered). DB7 is NOT helped by curing the weak update (33.8 -> 33.2): another cause; clipping is the candidate, not tested.
-- HX1017's surplus over exact (12-24): the exact model with only its residual law, no noise, closes 56.8, right 29.4 (+13.0 [9.2, 17.0], +9.4 [5.1, 13.9]): a changed update is enough, rounding noise is not needed. Which part (old content forgotten / over-update) is open. Restoring only W5S's entering write takes it past exact (67.9 against 50.5 on fixed text): the balance of write and decay sets leaving.
-- Running: step 5 (exact + only the old-content loss of DB7 / HX1017, or only b, c of DB7).
-- Next: step 5 by its rule (score5.py): is lost old content DB7's cause, and do the heads matter? Widening the 2-bit range makes the state run away (the clipping is also its brake), so no repair by range. Then which heads need long memory (native retention against 1 + a), HX1017's surplus (noise alone), MATH / ZebraLogic against published remedies.
-- Published, not ours: stalled updates -> does not stop (2612.29580), lost updates and rounding direction (2610.15709), pre-encode correction (DAMP 2608.27513), scale runaway (2610.15139, 2611.01864).
-- Scope: long output only, cap 16,384; Gemini off; gs15 off, Slurm; no allocation swap without a written causal reason; no file deletion of records (HELD).
-- Waiting for the user: target = behave like exact or best accuracy at the cap; HG7's JSD cost (CHARTER 3).
-- Older Now: process/notes/now_before_1224-0025.md, now_before_1223-1705.md.
+- GOAL (user 12-24): at a fixed memory, shrink the recurrent state and the KV cache dynamically and optimally as tokens grow. Accept: at equal measured peak memory beat the best static plan that fits at the last token AND KV-only progressive narrowing (PM-KVQ style). Status: NOT MET, first run in preparation.
+- Investigations: E-0193 MAIN (this goal). E-0192 (why low-bit state writes stop texts from closing) finishes its last frozen step, then feeds the costs. E-0190, E-0191 to close. E-0187, E-0179, E-0180, E-0186, E-0188 waiting.
+- E-0193, no GPU: at 99 MB only 7 MB state + KV 2 bit fits every text (84.2 %, 634 items); KV 3 bit until 12.5K tokens then 2 bit has 84.5 secured and 89.6 if the switch is harmless. At 128 MB static has 89.6 of 90.2: no room pooled. Early FP16 state: ZebraLogic +3.5, MATH -17 (one seed).
+- E-0193 step 1 (frozen): 121 texts open at 12,544 tokens, real requantization; all layers at once / one by one from the first / from the last layer. Staggered arms need one shared KV pool to fit 99 MB (per-layer buffers: 112.8 MB, partner p1): quality readings until measured.
+- Results (E-0192, checked by partner turns): 3-4 bit state writes move the state less than intended (weak update); curing it at fixed widths lifts W5S's closing 30.8 -> 45.0 (+14.2 [9.8, 19.0]), right +10.0 [5.8, 14.4]; explains about 2/3 of the closing gap between HX1017 and W5S. DB7 has another cause (open).
+- New (E-0192 step 5b, partner has not read it): exact state + only the old-content loss of HX1017 closes 58.2 vs 43.8 (+14.5 [10.5, 18.8]), right 33.1 vs 20.0 (+13.1 [8.2, 18.2]): FORGETTING SUFFICES by the frozen rule. A more exact state is not always better before the cap.
+- Static 7 MB record: RSR 89.6 vs GGA+PW 25.4, exact 92.4; STEP, PACE, LeapQuant not run.
+- Running: E-0193 step 1 (r2-r5: no switch, all at once, from first, from last layer; recorded text forced to the switch); E-0192 step 6 (four jobs).
+- Next: three arms of step 1; joint arm (FP16 state / KV3 to 9.8K tokens, then 7 MB state, then KV 2 bit; 128 texts), whatever step 1 says; what to narrow next = damage per freed byte over the remaining life.
+- Published, not ours: KV narrowing when memory fills (PM-KVQ 2505.18610), across requests with a profiled layer order (Downshift 2612.18060); static KV + state grid (2611.38968); stalled updates (2612.29580).
+- GPUs: `bash experiments/gs14_free.sh` before every Slurm submission (gs14 first).
+- Scope: long output only, cap 16,384; no eviction, KV floor 2 bit; Gemini off; gs15 off, Slurm; records not deleted (HELD).
+- Older Now: process/notes/now_before_1224-0235.md.
 
 ## Queue (last progress)
 - [12-19 18:3x] G-91 better than the gradient: K4 and the width law retired; next = idea cycle 1219-1822-G_80-S1.

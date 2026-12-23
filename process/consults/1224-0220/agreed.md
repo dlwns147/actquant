@@ -1,0 +1,4 @@
+# Agreed / open (consult 1224-0220, shrinking KV and state during generation)
+AGREED (blind, both): possible; few switches (1-2 downward moves), not many small steps; joint gain unproven; KV saving grows with length, state saving is a constant; late writes must stay good, so the state may only drop to a plan whose writes hold; selection = path of plans under a byte limit at EVERY length, weighted by the chance a text is still open, costs as rates per write / per stored token, conversion peak charged.
+OPEN then: which cap and which switch first. Codex: 128 MB, FP16 -> S7 at fixed KV3. Mine: a cap where the static plan must use KV2.
+AFTER THE BOUND (1224-0230/bound.txt, no GPU): at 128 MB static S7/KV3 already has 89.6 of a harmless-switch ceiling of 90.2: no room. At 96 MB static 84.2 against a ceiling of 89.6. Taken to Codex again in 1224-0230.

@@ -230,7 +230,8 @@ def scratch() -> int:
             print(f"run scratch {route}: container stopped, nothing to sweep")                     # nothing writes there, no failure
             continue
         if r.returncode:
-            print(f"run scratch {route}: not reached (rc {r.returncode} {r.stderr.strip()[:120]}); nothing removed")
+            err = [x.strip() for x in r.stderr.splitlines() if x.strip() and not re.match(r"slurmstepd\S*: error: (Unable to create|Setting) TMPDIR", x)]
+            print(f"run scratch {route}: not reached (rc {r.returncode} {' '.join(err)[:200]}); nothing removed")
             continue
         go, kept, kb, foreign, whole = [], {}, 0, [], True
         for ln in r.stdout.splitlines():

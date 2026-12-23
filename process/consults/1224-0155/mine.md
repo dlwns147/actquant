@@ -1,0 +1,4 @@
+# Mine (before the Codex answer)
+DB7's codec with b, c cured differs from the exact model with DB7's a only by the rounding noise (and what the linear law misses: head-by-head fluctuation, clipping of particular entries). That costs 10.8 points in DB7, nothing in HX1017. Test: exact + DB7's a + injected noise of measured energy per head, white in time and entries. If it falls to about 33: plain noise in DB7's heads. If it stays at 44: the noise's structure (persistent in time, aligned with content) matters, not its size.
+Which heads: 2 bit in DB7 and not in HX1017. A per-head map without allocation swaps: noise put only there.
+General picture then: finishing = f(update speed): forgetting speeds, stalled write slows; noise damages text. DB7's text was worse early (step of 6,144), consistent with noise.

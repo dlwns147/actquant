@@ -130,3 +130,41 @@
 {"run_id": "E-0192-r27", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885660": "COMPLETED"}, "from": "slurm.json", "end": 1798042926, "start": 1798041370, "gpu_h": 0.4322}
 {"run_id": "E-0192-r24", "event": "where", "where": "slurm"}
 {"run_id": "E-0192-r24", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885533": "COMPLETED"}, "from": "slurm.json", "end": 1798042955, "start": 1798040560, "gpu_h": 0.6653}
+{"run_id": "E-0192-r37", "exp": "E-0192", "event": "launch", "launched": "2026-12-24T01:47:51", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "log": "experiments/E-0192/runs/r37/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_p3 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0192/code/run192p.sh W5S_u2 W5S'", "code_rev": "4b6277afd7b466e2", "git": "954a3c9be", "status": "running", "note": "step 4c: W5S_u2 free from the step 20 prefixes", "eta": "2026-12-24T02:17"}
+{"run_id": "E-0192-r37", "event": "started", "pid": 1168650}
+{"run_id": "E-0192-r38", "exp": "E-0192", "event": "launch", "launched": "2026-12-24T01:47:53", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0192/runs/r38/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_LUa_0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh fLUa_0:LUa:HX1017'", "code_rev": "4b6277afd7b466e2", "git": "954a3c9be", "status": "running", "note": "step 5b: exact model with only LHU's own a, seed set 0", "eta": "2026-12-24T02:35"}
+{"run_id": "E-0192-r38", "event": "started", "pid": 1168712}
+{"run_id": "E-0192-r30", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r30", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885787": "COMPLETED"}, "from": "slurm.json", "end": 1798044492, "start": 1798042287, "gpu_h": 0.6125}
+{"run_id": "E-0192-r31", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r31", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885789": "COMPLETED"}, "from": "slurm.json", "end": 1798044498, "start": 1798042292, "gpu_h": 0.6128}
+{"run_id": "E-0192-r39", "exp": "E-0192", "event": "launch", "launched": "2026-12-24T01:49:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0192/runs/r39/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_LUa_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh fLUa_1:LUa:HX1017'", "code_rev": "4b6277afd7b466e2", "git": "954a3c9be", "status": "running", "note": "step 5b: exact model with only LHU's own a, seed set 1", "eta": "2026-12-24T02:37"}
+{"run_id": "E-0192-r39", "event": "started", "pid": 1170583}
+{"run_id": "E-0192-r33", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r33", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885824": "COMPLETED"}, "from": "slurm.json", "end": 1798044621, "start": 1798042375, "gpu_h": 0.6239}
+{"run_id": "E-0192-r34", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r34", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885825": "COMPLETED"}, "from": "slurm.json", "end": 1798044640, "start": 1798042376, "gpu_h": 0.6289}
+{"run_id": "E-0192-r35", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r35", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885826": "COMPLETED"}, "from": "slurm.json", "end": 1798044813, "start": 1798042549, "gpu_h": 0.6289}
+{"run_id": "E-0192-r40", "exp": "E-0192", "event": "launch", "launched": "2026-12-24T01:54:47", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0192/runs/r40/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_DB7N8_0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0192/code/run192q.sh DB7N8 0'", "code_rev": "c2ae7002c2253d65", "git": "954a3c9be", "status": "running", "note": "step 6: DB7 weak update cured, one class of heads near exact (DB7N8), seed set 0", "eta": "2026-12-24T02:42"}
+{"run_id": "E-0192-r40", "event": "started", "pid": 1184415}
+{"run_id": "E-0192-r41", "exp": "E-0192", "event": "launch", "launched": "2026-12-24T01:54:49", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0192/runs/r41/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_DB7N8_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0192/code/run192q.sh DB7N8 1'", "code_rev": "c2ae7002c2253d65", "git": "954a3c9be", "status": "running", "note": "step 6: DB7 weak update cured, one class of heads near exact (DB7N8), seed set 1", "eta": "2026-12-24T02:42"}
+{"run_id": "E-0192-r41", "event": "started", "pid": 1184499}
+{"run_id": "E-0192-r42", "exp": "E-0192", "event": "launch", "launched": "2026-12-24T01:54:51", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0192/runs/r42/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_DB7H8_0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0192/code/run192q.sh DB7H8 0'", "code_rev": "c2ae7002c2253d65", "git": "954a3c9be", "status": "running", "note": "step 6: DB7 weak update cured, one class of heads near exact (DB7H8), seed set 0", "eta": "2026-12-24T02:42"}
+{"run_id": "E-0192-r42", "event": "started", "pid": 1184563}
+{"run_id": "E-0192-r43", "exp": "E-0192", "event": "launch", "launched": "2026-12-24T01:54:53", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0192/runs/r43/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_DB7H8_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0192/code/run192q.sh DB7H8 1'", "code_rev": "c2ae7002c2253d65", "git": "954a3c9be", "status": "running", "note": "step 6: DB7 weak update cured, one class of heads near exact (DB7H8), seed set 1", "eta": "2026-12-24T02:42"}
+{"run_id": "E-0192-r43", "event": "started", "pid": 1184665}
+{"run_id": "E-0192-r36", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r36", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885861": "COMPLETED"}, "from": "slurm.json", "end": 1798045177, "start": 1798042926, "gpu_h": 0.6253}
+{"run_id": "E-0192-r37", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r37", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885986": "COMPLETED"}, "from": "slurm.json", "end": 1798046081, "start": 1798044472, "gpu_h": 0.4469}
+{"run_id": "E-0192-r38", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r38", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885987": "COMPLETED"}, "from": "slurm.json", "end": 1798046690, "start": 1798044492, "gpu_h": 0.6106}
+{"run_id": "E-0192-r39", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r39", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1885995": "COMPLETED"}, "from": "slurm.json", "end": 1798046746, "start": 1798044548, "gpu_h": 0.6106}
+{"run_id": "E-0192-r40", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r40", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1886255": "COMPLETED"}, "from": "slurm.json", "end": 1798047538, "start": 1798045895, "gpu_h": 0.4564}
+{"run_id": "E-0192-r41", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r41", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1886259": "COMPLETED"}, "from": "slurm.json", "end": 1798047581, "start": 1798045914, "gpu_h": 0.4631}
+{"run_id": "E-0192-r42", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r42", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1886260": "COMPLETED"}, "from": "slurm.json", "end": 1798047901, "start": 1798046087, "gpu_h": 0.5039}
