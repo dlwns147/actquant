@@ -1,0 +1,5 @@
+START 1798050316 n99
+[br185] done {"wall": 519.4300231933594, "steps": 15781, "rows": 30, "MF": 30, "Tmax": 16384, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "re
+[brk193r] role KV: rows switched, by (K width, V width) told to the attention: {(2, 2): 30}
+fdBULK ok
+EXIT 0 1798050905

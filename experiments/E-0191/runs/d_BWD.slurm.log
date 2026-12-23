@@ -1,0 +1,6 @@
+START 1798047540 n99
+[br185] rows 121 MF 121 Tmax 18432 per_row 156 MiB free 84.7 GiB need 18.4 GiB hook False
+[br185] done {"wall": 951.8986759185791, "steps": 16383, "rows": 121, "MF": 121, "Tmax": 18432, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 29.52604341506958, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "
+[brk193] until [17152, 16256, 15488, 14720, 14080, 13568, 13056, 12544]: 749 layer switches with stored values requantized to 2 bit
+BWD ok
+EXIT 0 1798048566

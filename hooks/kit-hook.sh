@@ -9,7 +9,10 @@
 # Never upward (a packet folder inside a project must stay blind), never in `claude -p` calls (reviewers, checks,
 # idea authors load user settings too), never when KIT_NO_HOOK is set, and not where the folder's own settings already
 # install session-start.sh (no double output).
+# `--part K` (K = 2..10, one more hook command each, since Claude Code limits the output of one command, not of all): prints part K of what
+# part 1 of this same start made and left in the cache; it looks for no project and makes nothing. Where there is no Resume, part 1 says so (`none`).
 [ -n "$KIT_NO_HOOK" ] && exit 0
+PART=1; [ "$1" = --part ] && PART=$2
 p=$PPID
 for _ in 1 2 3 4 5 6; do
   [ -z "$p" ] || [ "$p" -le 1 ] && break
@@ -18,14 +21,44 @@ for _ in 1 2 3 4 5 6; do
   [ "$exe" = claude ] && { case " $a " in *" -p "*|*" --print "*) exit 0;; esac; break; }
   p=$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')
 done
-in=$(cat 2>/dev/null)
+in=$(cat 2>/dev/null); export KIT_HOOK_IN="${in:- }"
+parts() { python3 - "$1" "${KIT_WAKE_DIR:-$HOME/.cache/rloop/wake}/resume" <<'PY'
+import hashlib, json, os, sys, time
+part, d, t0 = sys.argv[1], sys.argv[2], time.time()
+try:
+    s = json.loads(os.environ["KIT_HOOK_IN"])
+    f = os.path.join(d, hashlib.sha256(f"{s['session_id']} {s.get('source')}".encode()).hexdigest()[:20])
+except (ValueError, KeyError, TypeError):
+    sys.exit()
+if part == "none":
+    os.makedirs(d, exist_ok=True)
+    open(f, "w").write("[]")
+    sys.exit()
+while time.time() - t0 < 26:
+    try:
+        if os.stat(f).st_mtime > t0 - 10:             # not the one of an earlier start of this session
+            p = json.load(open(f))
+            print(p[int(part) - 1] if int(part) <= len(p) else "", end="")
+            sys.exit()
+    except (OSError, ValueError):
+        pass
+    time.sleep(0.2)
+if part == "2":
+    print("# Resume: the parts after the first were not ready in time; read them with the command at the end of part 1")
+PY
+}
+[ "$PART" -gt 1 ] && { parts "$PART"; exit 0; }
 cwd=$(printf '%s' "$in" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("cwd",""))' 2>/dev/null)
 src=$(printf '%s' "$in" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("source","?"))' 2>/dev/null)
 cwd=${cwd:-$PWD}
 T0=$(date +%s.%N)
 # the folder's own settings already run a session-start.sh that exists here (an old path from another machine does not count)
 for f in "$cwd/.claude/settings.json" "$cwd/.claude/settings.local.json"; do
-  for h in $(grep -hso '[^" ]*hooks/session-start\.sh' "$f" | sed "s#^\\\$CLAUDE_PROJECT_DIR#$cwd#; s#^\\\${CLAUDE_PROJECT_DIR}#$cwd#"); do { [ -f "$h" ] || [ -f "$cwd/$h" ]; } && exit 0; done
+  for h in $(grep -hso '[^" ]*hooks/session-start\.sh' "$f" | sed "s#^\\\$CLAUDE_PROJECT_DIR#$cwd#; s#^\\\${CLAUDE_PROJECT_DIR}#$cwd#"); do
+    [ -f "$h" ] || h="$cwd/$h"; [ -f "$h" ] || continue
+    grep -q KIT_HOOK_IN "$h" || parts none 2>/dev/null       # a copy from before the parts prints one text
+    exit 0
+  done
 done
 KIT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   # the template clone's hook is always the newest one
 maint() {                                          # machine settings (idempotent), run after the Resume is printed
@@ -53,6 +86,7 @@ if [ -f "$cwd/.kit-root" ]; then                   # a pointer: the project root
   r=$(head -1 "$cwd/.kit-root" | tr -d '\r'); case "$r" in /*) ;; *) r="$cwd/$r";; esac
   r=$(cd "$r" 2>/dev/null && pwd)
   [ -n "$r" ] && [ -f "$r/CHARTER.md" ] && { reg "$r"; resume "$r" --with-rules; }
+  parts none 2>/dev/null
   echo "# .kit-root in $cwd does not name a project root (a folder with CHARTER.md)"; ( maint ) </dev/null >/dev/null 2>&1 & exit 0
 fi
 if [ -f "$cwd/CHARTER.md" ] && [ -f "$cwd/hooks/session-start.sh" ]; then
@@ -76,5 +110,6 @@ elif [ "$n" -gt 1 ]; then
   echo "# Research projects below this folder (open the one you work on, or run its hooks/session-start.sh):"
   printf '%s\n' "$roots" | head -10 | sed 's/^/- /'
 fi
+parts none 2>/dev/null
 ( maint ) </dev/null >/dev/null 2>&1 &
 exit 0

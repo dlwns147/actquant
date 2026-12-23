@@ -31,6 +31,8 @@ HOOK = Path(__file__).resolve().parent.parent / "hooks" / "kit-hook.sh"
 GUARD = HOOK.with_name("launch-guard.py")
 GUARDED = "Bash|Write|Edit|MultiEdit|NotebookEdit"
 STATUS = HOOK.with_name("status-hook.py")
+# one command per part of the Resume (PARTS of hooks/session-start.sh): Claude Code limits what one command may print, not what all print
+RESUME = [{"type": "command", "command": f"bash {HOOK}" + (f" --part {k}" if k > 1 else ""), "timeout": 30} for k in range(1, 11)]
 MARK = "# rloop: reuse one ssh connection per server (scripts/install_hook.py)"
 # git hosts are left out: a hung GitHub master stalled every git fetch/push on the machine (12-13).
 OLD_BLOCK = f"\n{MARK}\nHost *\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
@@ -288,12 +290,12 @@ def session_hook(path: Path) -> None:
     try:
         s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
         groups = s.setdefault("hooks", {}).setdefault("SessionStart", [])
-        if any(f"bash {HOOK}" == h.get("command") for g in groups for h in g.get("hooks", [])):
+        if [h.get("command") for g in groups for h in g.get("hooks", []) if "kit-hook.sh" in h.get("command", "")] == [x["command"] for x in RESUME]:
             return
         for g in groups:
             g["hooks"] = [h for h in g.get("hooks", []) if "kit-hook.sh" not in h.get("command", "")]
         groups[:] = [g for g in groups if g.get("hooks")]
-        groups.append({"hooks": [{"type": "command", "command": f"bash {HOOK}", "timeout": 30}]})
+        groups.append({"hooks": RESUME})
         path.parent.mkdir(parents=True, exist_ok=True)
         t = path.with_name(path.name + ".rloop_tmp")
         t.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
@@ -381,7 +383,7 @@ def main(argv=None) -> int:
     groups[:] = [g for g in groups if g.get("hooks")]
     if not a.uninstall:
         s["agentPushNotifEnabled"] = False
-        groups.append({"hooks": [{"type": "command", "command": f"bash {HOOK}", "timeout": 30}]})
+        groups.append({"hooks": RESUME})
     if not groups:
         del s["hooks"]["SessionStart"]
     if p.exists():

@@ -1,0 +1,7 @@
+n6
+all 63 forced right: {'NOSW': np.float64(31.7), 'BULK': np.float64(28.6)} natural right: {'NOSW': np.float64(0.0), 'BULK': np.float64(0.0)} answer unfinished: {'NOSW': np.float64(63.5), 'BULK': np.float64(68.3)}
+   forced NOSW - BULK [3.2, -4.6, 10.6] | BULK forced - natural [28.6, 15.5, 41.5] | NOSW forced - natural [31.7, 18.3, 44.9]
+math 22 forced right: {'NOSW': np.float64(81.8), 'BULK': np.float64(77.3)} natural right: {'NOSW': np.float64(0.0), 'BULK': np.float64(0.0)} answer unfinished: {'NOSW': np.float64(18.2), 'BULK': np.float64(22.7)}
+   forced NOSW - BULK [4.5, -10.5, 18.5] | BULK forced - natural [77.3, 56.5, 100.0] | NOSW forced - natural [81.8, 64.0, 100.0]
+zebra 41 forced right: {'NOSW': np.float64(4.9), 'BULK': np.float64(2.4)} natural right: {'NOSW': np.float64(0.0), 'BULK': np.float64(0.0)} answer unfinished: {'NOSW': np.float64(87.8), 'BULK': np.float64(92.7)}
+   forced NOSW - BULK [2.4, -4.9, 9.8] | BULK forced - natural [2.4, 0.0, 7.3] | NOSW forced - natural [4.9, 0.0, 12.2]

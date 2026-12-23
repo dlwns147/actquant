@@ -7,7 +7,7 @@
   (read its CLAUDE.md section you need; probes `tests/*.py`, judges `tests/analysis/*.py`). Write new scripts in
   `experiments/<E>/code/` (or new files under search/tests/rloop/); never edit an existing probe or shared helper in
   place — a change to a shared file of search/ is a prereg change: report `blocked`.
-- GPUs (D-023, D-033): Slurm AND gs15 (default). gs14 only for kernel tests (D-033). Never gs11 or other servers.
+- GPUs: the order is in process/sites.md (`First GPUs:` lines); this old line (gs15 default, gs14 only kernel tests) was replaced by the user 12-21. Never gs11 or other servers.
 - DEFAULT VENUE NOW (D-040, 12-09): Slurm is in maintenance; run everything on gs15 inside the one container
   aqrl_main (actquant:tf5-gs15; mounts /NAS:/NAS and /SSD:/SSD, D-041) with tools/gs15/run.sh (E-0052 makes run.sh use
   aqrl_main: docker exec, never docker run). Old-stack (4.x) code is

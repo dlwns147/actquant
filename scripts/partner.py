@@ -145,7 +145,7 @@ def elsewhere(d: Path, since: float) -> list:
     at = time.strftime("%Y-%m-%d %H:%M", time.localtime(since))
     out = [(str(x.get("t")), f.parent.name, x) for f in d.parent.glob("E-*/results.jsonl") if f.parent != d for x in lab.jsonl(f)
            if str(x.get("t") or "") >= at]
-    return [f"- {t} {e} {x.get('run') or ''}: {str(x.get('result'))[:240]}" for t, e, x in sorted(out, key=lambda y: y[:2])[-25:]]
+    return [f"- {t} {e} {x.get('run') or ''}: {x.get('result')}" for t, e, x in sorted(out, key=lambda y: y[:2])]
 
 
 def ask(d: Path, kind: str, u: dict, ts: list) -> str:

@@ -1,0 +1,27 @@
+tokens until the text first differs from NOSW: {'BULK': [5.0, 10.0, 23.0], 'FWD': [16.0, 28.0, 55.0], 'BWD': [7.0, 20.0, 44.0]}
+-- free tokens 0-256
+NOSW n 121 close hazard /1000 0.158 | places offering a close /1000 0.32 | p there 0.486 | entropy 0.384 | surprise 0.323 | share entropy>1 0.150
+BULK n 120 close hazard /1000 0.070 | places offering a close /1000 0.26 | p there 0.293 | entropy 0.426 | surprise 0.357 | share entropy>1 0.169
+FWD n 121 close hazard /1000 0.067 | places offering a close /1000 0.19 | p there 0.341 | entropy 0.402 | surprise 0.338 | share entropy>1 0.159
+BWD n 121 close hazard /1000 0.059 | places offering a close /1000 0.26 | p there 0.246 | entropy 0.381 | surprise 0.324 | share entropy>1 0.148
+   BULK - NOSW hazard -0.0895 [-0.194, 0.0134] offers -0.0651 [-0.323, 0.204] p there -0.275 [nan, nan] entropy 0.0381 [0.0168, 0.0598]
+   FWD - NOSW hazard -0.0908 [-0.18, -0.019] offers -0.129 [-0.328, 0.063] p there -0.274 [nan, nan] entropy 0.0178 [-0.000388, 0.0358]
+   BWD - NOSW hazard -0.0983 [-0.197, -0.0138] offers -0.0646 [-0.311, 0.195] p there -0.188 [nan, nan] entropy -0.00367 [-0.0204, 0.0136]
+-- free tokens 256-1024
+NOSW n 115 close hazard /1000 0.104 | places offering a close /1000 0.27 | p there 0.394 | entropy 0.406 | surprise 0.344 | share entropy>1 0.163
+BULK n 116 close hazard /1000 0.071 | places offering a close /1000 0.25 | p there 0.323 | entropy 0.423 | surprise 0.355 | share entropy>1 0.167
+FWD n 115 close hazard /1000 0.130 | places offering a close /1000 0.27 | p there 0.490 | entropy 0.402 | surprise 0.339 | share entropy>1 0.159
+BWD n 115 close hazard /1000 0.079 | places offering a close /1000 0.21 | p there 0.364 | entropy 0.372 | surprise 0.312 | share entropy>1 0.144
+   BULK - NOSW hazard -0.0386 [-0.114, 0.0298] offers -0.0243 [-0.217, 0.168] p there 0.0404 [nan, nan] entropy 0.0173 [-0.0043, 0.0386]
+   FWD - NOSW hazard 0.0262 [-0.0297, 0.0828] offers 0.00887 [-0.116, 0.131] p there 0.04 [-0.203, 0.247] entropy -0.00417 [-0.0247, 0.0163]
+   BWD - NOSW hazard -0.0249 [-0.0972, 0.0419] offers -0.0567 [-0.221, 0.103] p there 0.0234 [nan, nan] entropy -0.0337 [-0.0541, -0.0114]
+-- free tokens 1024-4096
+NOSW n 99 close hazard /1000 0.118 | places offering a close /1000 0.36 | p there 0.357 | entropy 0.389 | surprise 0.326 | share entropy>1 0.153
+BULK n 107 close hazard /1000 0.074 | places offering a close /1000 0.22 | p there 0.369 | entropy 0.418 | surprise 0.351 | share entropy>1 0.165
+FWD n 104 close hazard /1000 0.113 | places offering a close /1000 0.27 | p there 0.436 | entropy 0.412 | surprise 0.347 | share entropy>1 0.164
+BWD n 103 close hazard /1000 0.075 | places offering a close /1000 0.25 | p there 0.294 | entropy 0.414 | surprise 0.346 | share entropy>1 0.162
+   BULK - NOSW hazard -0.0607 [-0.109, -0.0119] offers -0.194 [-0.365, -0.0132] p there -0.373 [nan, nan] entropy 0.0407 [0.0174, 0.0639]
+   FWD - NOSW hazard -0.00904 [-0.0619, 0.047] offers -0.103 [-0.236, 0.0421] p there 0.0796 [-0.0754, 0.266] entropy 0.0329 [0.0165, 0.0511]
+   BWD - NOSW hazard -0.061 [-0.121, 0.00399] offers -0.169 [-0.347, 0.0133] p there -0.242 [nan, nan] entropy 0.0233 [0.000506, 0.0477]
+repeats itself {'NOSW': 0.1, 'BULK': 0.137, 'FWD': 0.121, 'BWD': 0.125} {'BULK': '0.0368 [0.0265, 0.0476]', 'FWD': '0.0212 [0.0129, 0.0293]', 'BWD': '0.0256 [0.0166, 0.0369]'}
+copies the old text {'NOSW': 0.207, 'BULK': 0.251, 'FWD': 0.217, 'BWD': 0.239} {'BULK': '0.0502 [0.0394, 0.0611]', 'FWD': '0.01 [0.000943, 0.0189]', 'BWD': '0.0324 [0.0207, 0.0442]'}

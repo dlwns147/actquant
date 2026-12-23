@@ -1,0 +1,8 @@
+START 1798048134 n95
+[chk193] row 1 layer 31 n 1280 stored 1024: K vs independent 1.16e-03 V 9.83e-04 | change K 0.328 V 0.469 | meta [2, 2, 2048]
+[chk193] row 2 layer 27 n 1280 stored 1024: K vs independent 1.17e-03 V 9.38e-04 | change K 0.324 V 0.436 | meta [2, 2, 2048]
+[chk193] row 2 layer 31 n 1280 stored 1024: K vs independent 1.15e-03 V 9.76e-04 | change K 0.331 V 0.470 | meta [2, 2, 2048]
+[chk193] row 0 layer 27 n 1280 stored 1024: K vs independent 1.17e-03 V 9.35e-04 | change K 0.323 V 0.436 | meta [2, 2, 2048]
+[chk193] row 0 layer 31 n 1280 stored 1024: K vs independent 1.14e-03 V 9.88e-04 | change K 0.335 V 0.462 | meta [2, 2, 2048]
+[chk193] 32 switches, worst K 1.19e-03 V 1.00e-03 PASS
+EXIT 0 1798048400

@@ -1,0 +1,22 @@
+START 1798048567 n95
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0193/code/brj193.py", line 34, in <module>
+    if __name__ == '__main__': BR.main(); print(f'[brj193] {len(C)} state conversions, worst relative error {max(C):.3f}, mean of row medians {sum(C5) / len(C5):.3f}; native codec at the prompt end: worst {max(N1):.3f}, mean of row medians {sum(N0) / len(N0):.3f}; steps {Q["n"]}', flush=True)
+                               ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0193/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 141, in main
+    if todo: apply185(eng, sl, todo, rid2row, hook)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0193/code/../../E-0190/code/br190.py", line 49, in apply190
+    if rest: _apply(eng, sl, rest, rid2row, hook)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 43, in apply185
+    if std: B.apply_actions(eng, sl, std, rid2row)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0193/code/brj193.py", line 25, in acts
+    d170.CUR.update(layer=j, t=int(d170.TT[j, r]) - 1, seed=int(d170.SB[r])); ls126._write(eng.state_store, {'S': {j: d}}, [ia])
+                                   ~~~~~~~^^^^^^
+IndexError: too many indices for tensor of dimension 1
+[d170] DM 1 joins {"rows": 4, "layers_checked": 96} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+EXIT 1 1798048831

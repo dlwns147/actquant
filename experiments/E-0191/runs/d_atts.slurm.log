@@ -1,0 +1,11 @@
+START 1798050969 n98
+[att193] (9, 8, 16, 11) rebuilt output against the kernel: median 5.93e-04, 99 % 1.71e-03
+[att193] layer 0 tv_K 0.190 err_K 0.674 err_V 0.618 err_KV 1.252 norm 5.961 ent 4.598 dent_K -0.121 top1_moved 0.319 mass_window 0.528 dmass_window -0.121 check 0.001
+[att193] layer 1 tv_K 0.209 err_K 1.001 err_V 0.663 err_KV 1.642 norm 7.137 ent 3.746 dent_K -0.116 top1_moved 0.410 mass_window 0.588 dmass_window -0.141 check 0.001
+[att193] layer 2 tv_K 0.242 err_K 1.039 err_V 0.765 err_KV 1.809 norm 6.756 ent 4.109 dent_K -0.262 top1_moved 0.431 mass_window 0.504 dmass_window -0.159 check 0.001
+[att193] layer 3 tv_K 0.229 err_K 1.223 err_V 0.850 err_KV 2.021 norm 6.873 ent 4.318 dent_K -0.264 top1_moved 0.535 mass_window 0.449 dmass_window -0.143 check 0.001
+[att193] layer 4 tv_K 0.227 err_K 1.653 err_V 1.071 err_KV 2.706 norm 9.446 ent 3.948 dent_K -0.223 top1_moved 0.424 mass_window 0.522 dmass_window -0.148 check 0.001
+[att193] layer 5 tv_K 0.219 err_K 1.430 err_V 1.108 err_KV 2.464 norm 10.158 ent 4.232 dent_K -0.243 top1_moved 0.438 mass_window 0.493 dmass_window -0.141 check 0.001
+[att193] layer 6 tv_K 0.249 err_K 2.277 err_V 2.592 err_KV 4.899 norm 19.571 ent 4.085 dent_K -0.463 top1_moved 0.424 mass_window 0.410 dmass_window -0.158 check 0.001
+[att193] layer 7 tv_K 0.199 err_K 2.091 err_V 5.502 err_KV 8.304 norm 49.019 ent 3.673 dent_K -0.182 top1_moved 0.312 mass_window 0.568 dmass_window -0.137 check 0.000
+EXIT 0 1798051148

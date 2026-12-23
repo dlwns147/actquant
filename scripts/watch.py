@@ -495,20 +495,6 @@ def github_main() -> str:
         return ""
 
 
-def resume_tidy() -> list:
-    """The `TIDY:` lines of this project's Resume (hooks/session-start.sh, the kit's copy next to this script): the
-    parts a session start cannot show whole. The Resume is the one place their limits live."""
-    hook = Path(__file__).resolve().parent.parent / "hooks" / "session-start.sh"
-    if not hook.exists() or not (Path("RESEARCH.md").exists() or Path("process").is_dir()):
-        return []
-    try:
-        out = subprocess.run(["bash", str(hook), "."], capture_output=True, text=True, timeout=60,
-                             env={**os.environ, "KIT_NO_MAINT": "1"}).stdout
-    except (OSError, subprocess.TimeoutExpired):
-        return []
-    return [ln for ln in out.splitlines() if ln.startswith("TIDY:")]
-
-
 def kit_behind() -> str:
     """One line when GitHub's template main is past CLAUDE.md's `Kit:` line, else '' (user 12-13: GitHub is the
     reference, not a local clone, which can be another project's copy). The count comes from the template clone when
@@ -546,7 +532,7 @@ def kit_behind() -> str:
 
 def lanes() -> int:
     """The GPU checker: one run of this machine's probe; idle lanes first. Exit 1 when the project has no probe. Also the kit when its
-    sync stopped, the TIDY lines of the Resume and the user memory cap holding model calls."""
+    sync stopped and the user memory cap holding model calls."""
     try:
         probe = sites().probe()
     except Exception:                                  # noqa: BLE001
@@ -565,8 +551,6 @@ def lanes() -> int:
     kb = kit_behind()
     if kb:
         print(kb)
-    for t in resume_tidy():                            # parts the Resume cannot show whole (user 12-18: no file caps)
-        print(t)
     if not probe:
         print("NO GPU PROBE: our lanes are unchecked -> write process/site_status.sh (templates/site_status.example.sh)")
         return 1

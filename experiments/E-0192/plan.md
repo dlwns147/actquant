@@ -64,3 +64,10 @@ Written reason for touching widths (user 12-23): NOT an allocation test; bytes a
  THE 2-BIT HEADS ARE THE SOURCE if N8 - DU >= +5.4 closed (half of 10.8) with CI above 0 AND H8 - exact <= -5 with CI below 0.
  THE OTHER HEADS if upper CI of N8 - DU < 5.4 and H8 - exact lower CI > -5. Otherwise BOTH / interaction.
  Forecast: N8 43, H8 34. About 2.5 GPU-h.
+
+## Step 7 (frozen 2026-12-24 02:55, before any output; partner p5): is the harm of DB7's 2-bit heads a systematic error or a fluctuating one?
+Step 6 read 2-BIT HEADS (H8 - exact -10.2 [-14.2, -6.5]; N8 - DU +12.5 [8.2, 16.8]). DU's correction looked clean only on average: its 485 corrected two-bit heads (491 in all) still under-write (sum of c -9.0), hidden by +8.8 in the others.
+Arm LU2: exact state + the measured mean law (a, b, c) of DB7_u1 on the 491 two-bit heads, nothing else, no noise. 200 prompts x 2 seeds, against exact and H8.
+SYSTEMATIC if LU2 - exact closed <= -5 with CI < 0; FLUCTUATING (what is left is the part of the write error the mean law does not hold) if the CI's lower end > -5; else OPEN. A partial deficit keeps both.
+Forecast: LU2 closes about 43 (FLUCTUATING).
+What follows: the price of putting a head at 2 bit is then either its mean lost update (cheap to predict) or the size / persistence of its rounding residual.

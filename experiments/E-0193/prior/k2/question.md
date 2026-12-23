@@ -1,0 +1,2 @@
+Method: During generation in a language model with a KV cache and recurrent state, track their combined memory use against a fixed cap. As memory fills, lower the precision of the cache and recurrent state in a chosen order to make room for more tokens.
+Goal it serves: at a FIXED runtime memory, as the token count grows during generation, shrink the recurrent state and the KV cache dynamically and optimally

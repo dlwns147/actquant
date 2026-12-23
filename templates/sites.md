@@ -10,14 +10,18 @@ more with these names, written down in the folder (a shared disk that also holds
 the user approved. The route must be the account that owns the files: those a container wrote as root go only through a container, e.g.
 `srun -Q --immediate=300 -p <cpu partitions> -q <no-GPU QOS> -c 1 docker run -i --rm -v /data/user:/data/user debian:stable-slim bash -c` (mounted at
 the same path, or the check cannot tell which folders an open investigation names; this small public image is fetched in seconds on any node, a
-project's own image is on some nodes only and the route then fails on the others). Nothing else on the line: every word is a folder or a name. -->
+project's own image is on some nodes only and the route then fails on the others). Nothing else on the line: every word is a folder or a name.
+"First GPUs: <host> :: <gpus> :: <ssh command> [:: paused <why>]" = our own GPUs, used before the shared queue; one line per server, in order.
+`lab.py run` runs the ssh command at every launch that names no GPU and refuses while enough are free (<host> is the name `--on` uses);
+`:: paused <why>` = the user took the server away for now: never connected to. The only record of the order: no copy in RESEARCH.md,
+memory or directives. -->
 
 ## login-a  login01 login02
 - Session opened at: /home/user/proj
 - Project root: /home/user/proj
 - Claude binary: auto
-- Compute: dedicated: our GPUs on server-b: 4-7 (via ssh), used first; shared: Slurm partitions p1, p2 (48 GB
-  cards); never another GPU
+- First GPUs: server-b :: 4-7 :: ssh -F /home/user/.ssh/cfg server-b
+- Compute: the First GPUs, then shared: Slurm partitions p1, p2 (48 GB cards); never another GPU
 - Ssh server-b: ssh -F /home/user/.ssh/cfg server-b (how watch.py reaches a server for ssh runs' end_file; default `ssh <host>`)
 - Job scratch: /local/user/job_<job id> on each compute node (the cluster's rule: queued jobs write logs and outputs
   there and copy only results back at the end; scheduler output too: `#SBATCH --output=/local/user/job_%j/%x_%j.out`)

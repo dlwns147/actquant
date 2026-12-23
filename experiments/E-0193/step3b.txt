@@ -1,0 +1,32 @@
+n2
+121 forked texts
+all 121 NOSW right 38.8 cap 61.2 tokens 15287
+all 121 BULK right 24.0 cap 71.9 tokens 15603
+all 121 rK right 31.4 cap 66.9 tokens 15447
+all 121 rV right 34.7 cap 65.3 tokens 15429
+all NOSW - BULK right [14.88, 8.41, 21.93] cap [-10.74, -17.21, -4.55]
+all NOSW - Konly right [7.44, 1.79, 13.39] cap [-5.79, -11.2, -0.81]
+all NOSW - Vonly right [4.13, -0.79, 8.94] cap [-4.13, -8.94, 0.79]
+all Vonly - Konly right [3.31, -2.27, 9.24] cap [-1.65, -6.96, 3.33]
+math 51 NOSW right 43.1 cap 56.9 tokens 15406
+math 51 BULK right 31.4 cap 68.6 tokens 15625
+math 51 rK right 37.3 cap 60.8 tokens 15479
+math 51 rV right 33.3 cap 66.7 tokens 15594
+math NOSW - BULK right [11.76, 1.96, 22.0] cap [-11.76, -22.0, -1.96]
+math NOSW - Konly right [5.88, -2.04, 14.29] cap [-3.92, -11.54, 3.78]
+math NOSW - Vonly right [9.8, 2.22, 18.18] cap [-9.8, -18.18, -2.22]
+math Vonly - Konly right [-3.92, -13.04, 5.36] cap [5.88, -1.96, 14.58]
+zebra 70 NOSW right 35.7 cap 64.3 tokens 15200
+zebra 70 BULK right 18.6 cap 74.3 tokens 15586
+zebra 70 rK right 27.1 cap 71.4 tokens 15424
+zebra 70 rV right 35.7 cap 64.3 tokens 15310
+zebra NOSW - BULK right [17.14, 8.57, 25.71] cap [-10.0, -18.57, -2.86]
+zebra NOSW - Konly right [8.57, 1.43, 17.14] cap [-7.14, -14.29, 0.0]
+zebra NOSW - Vonly right [0.0, -5.71, 5.71] cap [0.0, -5.71, 5.71]
+zebra Vonly - Konly right [8.57, 2.86, 15.71] cap [-7.14, -14.29, -1.43]
+634 items: static K2 84.2, recorded K3 89.6
+634 NOSW 89.9 - static [5.68, 3.31, 8.04]
+634 BULK 87.4 - static [3.15, 0.95, 5.36]
+634 rK 88.6 - static [4.42, 2.05, 6.78]
+634 rV 89.4 - static [5.21, 2.84, 7.57]
+3b shares of the loss: K 0.5 V 0.28 BOTH

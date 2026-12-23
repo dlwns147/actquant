@@ -75,9 +75,9 @@ def news(r: str, seen: str) -> str:
     for ln in dict.fromkeys(lines):
         if ln in told:
             continue
-        if give and size + min(len(ln), 1400) > 1400:
+        if give and size + len(ln) > 8000:        # the rest at the next turn end, whole
             break
-        give.append(ln); size += min(len(ln), 1400)
+        give.append(ln); size += len(ln)
     if not give:
         return ""
     try:
@@ -87,7 +87,7 @@ def news(r: str, seen: str) -> str:
         os.replace(t, seen)
     except OSError:
         return ""
-    return "From the hourly check (process/check_news.txt), act on it now, before going on:\n" + "\n".join(x[:1400] for x in give)
+    return "From the hourly check (process/check_news.txt), act on it now, before going on:\n" + "\n".join(give)
 
 
 LEASE_H = float(os.environ.get("KIT_OWNER_LEASE_H", "3"))

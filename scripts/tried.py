@@ -45,19 +45,15 @@ def first(x: dict, *keys) -> str:
     return next((" ".join(str(x[k]).split()) for k in keys if x.get(k)), "")
 
 
-def cut(s: str, n: int) -> str:
-    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " ..."
-
-
 def near(items: list, want: set, room: int) -> tuple:
-    """The lines that share the subject's rarer words, best first, up to `room` characters; (lines, how many left out)."""
+    """The lines that share the subject's rarer words, each whole, best first, up to `room` characters; (lines, how many left out)."""
     df = Counter(w for s in items for w in terms(s))
     def score(i):
         t = terms(items[i])
         return sum(math.log(1 + len(items) / df[w]) for w in t & want) / math.sqrt(len(t) + 10) + 0.6 * i / len(items)     # newer first when equal
     out, used = [], 0
     for i in sorted(range(len(items)), key=score, reverse=True):
-        if used + len(items[i]) > room:
+        if out and used + len(items[i]) > room:
             break
         out.append(items[i]); used += len(items[i])
     return out, len(items) - len(out)
@@ -69,19 +65,19 @@ def text(packet: Path, root: Path = Path(".")) -> str:
         subject = (root / "CHARTER.md").read_text(errors="replace")
     subject = re.sub(r"(?m)^(Root folder|Plan due because|Idea cycle|Theory stop):.*$|\(its text and criterion[^)]*\)", "", subject)
     want, K = terms(subject), root / "knowledge"
-    no = [cut(" ".join(" ".join(e).split()), 500) for e in entries((root / "process/directives.md").read_text(errors="replace"))
+    no = [" ".join(" ".join(e).split()) for e in entries((root / "process/directives.md").read_text(errors="replace"))
           if "rejected:" in " ".join(e)] if (root / "process/directives.md").is_file() else []
     if (root / "process/goal_card.md").is_file() and not (packet / "goal_card.md").is_file():
-        no += [cut(" ".join(s.split()), 900) for s in re.findall(r"^- Dropped:.*$", (root / "process/goal_card.md").read_text(errors="replace"), re.M)]
-    dead = [f"- {x.get('id', '?')}: {cut(first(x, 'summary', 'title', 'what', 'claim'), 220)} | failed: {cut(first(x, 'reason', 'why', 'why_dead'), 300)}"
-            + (f" | open again if: {cut(first(x, 'revive_if'), 200)}" if x.get("revive_if") else "") for x in rows(K / "graveyard.jsonl")]
-    der = [f"- {x['id']}: {cut(first(x, 'statement', 'claim', 'component'), 320)} | {cut(first(x, 'verdict', 'status'), 60)}; design: {cut(first(x, 'design') or 'none', 140)}"
+        no += [" ".join(s.split()) for s in re.findall(r"^- Dropped:.*$", (root / "process/goal_card.md").read_text(errors="replace"), re.M)]
+    dead = [f"- {x.get('id', '?')}: {first(x, 'summary', 'title', 'what', 'claim')} | failed: {first(x, 'reason', 'why', 'why_dead')}"
+            + (f" | open again if: {first(x, 'revive_if')}" if x.get("revive_if") else "") for x in rows(K / "graveyard.jsonl")]
+    der = [f"- {x['id']}: {first(x, 'statement', 'claim', 'component')} | {first(x, 'verdict', 'status')}; design: {first(x, 'design') or 'none'}"
            for x in rows(K / "derivations.jsonl") if x.get("id") and (x.get("verdict") or x.get("status")) and re.match(r"\W*(none|unsupported|$)", str(x.get("design", "")).lower())]
-    bad = [f"- {x.get('exp', '?')}{' ' + str(x['probe']) if x.get('probe') else ''}: {cut(first(x, 'computed_verdict', 'outcome', 'result'), 120)} | "
-           f"{cut(first(x, 'finding', 'note'), 320)}" for x in rows(K / "outcomes.jsonl")
+    bad = [f"- {x.get('exp', '?')}{' ' + str(x['probe']) if x.get('probe') else ''}: {first(x, 'computed_verdict', 'outcome', 'result')} | "
+           f"{first(x, 'finding', 'note')}" for x in rows(K / "outcomes.jsonl")
            if first(x, "finding", "note") and (MISSED.search(v := " ".join(str(x.get(k, "")) for k in ("outcome", "computed_verdict", "verdict", "result")))
                                                or OPEN.search(v) or NOREPEAT.search(first(x, "finding", "note")))]   # E-0098 'in between', diverged (261220-0757)
-    disp = [cut(" ".join(e.split()), 600) for e in re.findall(r"^- .*(?:\n(?!- ).+)*", (root / "process/disputes.md").read_text(errors="replace"), re.M)
+    disp = [" ".join(e.split()) for e in re.findall(r"^- .*(?:\n(?!- ).+)*", (root / "process/disputes.md").read_text(errors="replace"), re.M)
             if re.search(r"status:\s*open", e)] if (root / "process/disputes.md").is_file() else []
     unrun = []                                                       # remedies a selection excluded or left out: never tested
     for sf in sorted((root / "process/ideas").glob("*/select.md")) if (root / "process/ideas").is_dir() else []:
@@ -95,20 +91,20 @@ def text(packet: Path, root: Path = Path(".")) -> str:
                 continue
             rem = sf.parent / f"{x['id'][0]}.md"
             body = re.search(rf"^## {x['id']}\n(.*?)(?=^## |\Z)", rem.read_text(errors="replace"), re.M | re.S) if rem.is_file() else None
-            what = cut(" ".join((body.group(1) if body else "").split()), 260)
+            what = " ".join((body.group(1) if body else "").split())
             unrun.append(f"- {sf.parent.name} {x['id']} by {who.get(x['id'][0], '?')}: {what} | {x.get('reason') or 'left out'}: "
-                         f"{cut(first(x, 'evidence', 'arithmetic'), 220)}")
+                         f"{first(x, 'evidence', 'arithmetic')}")
     out = ["# Tried before (from the project's records; nearest to this subject first)", "",
            "Evidence, not a veto: a proposal that repeats a line says what is different now (the `open again if`, a changed assumption). An option the user rejected stays out "
            "unless their later words reopen it. A result that closed one design did not close its question. A remedy under 'Not run' was never tested: it may come again "
            "when the number that removed it is answered."]
-    for head, items, room, src in (("Disputed by the user, open (no decision rests on the disputed line)", disp, 3000, "process/disputes.md"),
-                                   ("Rejected by the user", no, 3000, "process/directives.md, process/goal_card.md"), ("Closed ideas", dead, 5000, "knowledge/graveyard.jsonl"),
-                                   ("Derivations that gave no design", der, 2500, "knowledge/derivations.jsonl"),
-                                   ("Tests that missed or did not pass", bad, 4000, "knowledge/outcomes.jsonl"),
-                                   ("Not run: remedies a selection excluded or left out", unrun, 2500, "process/ideas/*/select.md")):
+    for head, items, room, src in (("Disputed by the user, open (no decision rests on the disputed line)", disp, 10**6, "process/disputes.md"),
+                                   ("Rejected by the user", no, 10**6, "process/directives.md, process/goal_card.md"), ("Closed ideas", dead, 15000, "knowledge/graveyard.jsonl"),
+                                   ("Derivations that gave no design", der, 7500, "knowledge/derivations.jsonl"),
+                                   ("Tests that missed or did not pass", bad, 12000, "knowledge/outcomes.jsonl"),
+                                   ("Not run: remedies a selection excluded or left out", unrun, 7500, "process/ideas/*/select.md")):
         got, left = near(items, want, room) if items else ([], 0)
-        out += ["", f"## {head} ({src}; {left} more there)" if left else f"## {head} ({src})", *(got or ["none on record"])]
+        out += ["", f"## {head} ({src}; {left} less near ones only there)" if left else f"## {head} ({src})", *(got or ["none on record"])]
     return "\n".join(out) + "\n"
 
 

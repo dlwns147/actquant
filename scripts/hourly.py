@@ -278,7 +278,7 @@ def scratch() -> int:
     return 0
 
 
-NEEDS_ACT = re.compile(r"^(NO GPU PROBE|GPU PROBE FAILED|TIDY:|BLOCKED|KIT BEHIND)")     # the lines of watch.py --lanes the check carries
+NEEDS_ACT = re.compile(r"^(NO GPU PROBE|GPU PROBE FAILED|BLOCKED|KIT BEHIND)")     # the lines of watch.py --lanes the check carries
 
 
 def idle_line() -> list:
@@ -440,7 +440,7 @@ def maintain(lines: list, gpu: str = "") -> int:
     act, seen, done = [], set(), []
     for ln in lines:            # what needs an act, once each, reviews first (12-21: the Resume cut the news at 1200 chars; three equal
         if ln in seen:
-            continue            # TIDY lines and closed INBOX rows pushed the reviews past it
+            continue            # repeated lines and closed INBOX rows pushed the reviews past it
         seen.add(ln)
         if re.match(r"INBOX \S+ \[[^]]*fixed\]", ln):
             done.append(ln.split()[1])

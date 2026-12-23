@@ -1,1 +1,1 @@
-{"at": 0}
+{"at": 4656, "last": ".37-0.45). Suspect: my rule took one min-max over the whole head width instead of groups of 128 channels (see head_dim). Check rerun with that grouping (r7); step 1 is not interpreted until V passes.\n"}

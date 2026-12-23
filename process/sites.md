@@ -3,14 +3,14 @@
 facts here; research state stays in the other files. -->
 
 ## gsai-login-2
-- GPU order (user 12-21, 12-24): gs14 FIRST, then Slurm; gs15 not used. Before every run: `bash experiments/gs14_free.sh` (free GPUs). Connect only by `ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs14` (the plain name `gs14` does not resolve). Worker pattern: experiments/E-0187/code/gs14w187.sh; containers aqrl_e185..e188.
+- First GPUs: gs14 :: 0-7 :: ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs14
+- First GPUs: gs15 :: 0-7 :: ssh gs15 :: paused user 12-21: not used for now
+- gs14 runs: 8x L40S 46 GB; worker pattern experiments/E-0187/code/gs14w187.sh, containers aqrl_e185..e188; never touch other users' containers, no model copies to /SSD.
 - Download: never on this login node (14 GB user cap); fetch on gs15 inside aqrl_main to /SSD/huggingface and rsync / tar-over-ssh to /data-store1/leesangjun/SSD/huggingface, or a CPU Slurm job writing to /data-store1 (GPU jobs that need it: --dependency=afterok)
 - Session opened at: /login2-data/leesangjun/SJ/actquant/rloop from 2026-12-18 (before: search/ with .kit-root; a wake there could not read rloop/)
 - Project root: /login2-data/leesangjun/SJ/actquant/rloop (Python: .venv/bin/python); code + data: /login2-data/leesangjun/SJ/actquant/search, search_tf5
 - Claude binary: auto
-- Compute (D-064): dedicated first = gs15 via ssh (8x RTX PRO 6000 Blackwell; only GPUs free at launch; default ssh
-  server); shared = Slurm (jobs aqrl_*, pools in site notes; no sacct; 64 GPU-h per experiment, no total), used at
-  the same time; gs14 (8x L40S, sm89) kernel tests; USER 12-21 21:3x: gs14 FIRST for runs (driver upgrade by user), gs15 NOT to be used for now, Slurm as much as needed (own container aqrl_e185, never touch others); never other servers
+- Compute (D-064): the First GPUs, then shared = Slurm as much as needed (jobs aqrl_*, pools in site notes; no sacct; 64 GPU-h per experiment, no total); never other servers
 - Shared queue: Slurm, per-user limits not readable (sacctmgr denied): keep up to 4 aqrl_ jobs queued or running per
   pool (own rule, not the user's; RTXPro6000: 8 since 12-23 18:40, user "늘려봐"), filled with gated work: 80 GB+ `-p A100-80GB,H200 -q add_hpgpu`; `-p H200-ZT,H200-PCIe-ZT,B200-ZT -q zt`;
   `-p RTXPro6000 -q normal` (tf5 image via experiments/E-0098/code/slurm98.sbatch: bitwise equal to gs15); 48 GB pool only

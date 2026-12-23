@@ -29,7 +29,9 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   seeds or settings of a test that ran; more seeds and settings come when a result is worth claiming.
 - Every GPU run starts with `python3 scripts/lab.py run E-NNNN --gpus N --hours H --note "<what it tells>" -- <cmd>` (detached, with
   code snapshot and provenance; refused past the budget: `lab.py budget E-NNNN <GPU-h>` with a notebook line why). Never `nohup` or `&`.
-  GPUs: only those this machine's block of process/sites.md gives the project; check they are free first. On named GPUs add
+  GPUs: only those this machine's block of process/sites.md gives the project. Its `First GPUs:` lines are the only record of which come before the
+  shared queue: the command looks at them at every launch, so change the line when the user changes the order or pauses a server, keep no
+  copy of it elsewhere, and never write down "not reachable" as a state. A run anywhere else while they are free needs `--elsewhere "<why>"`. On named GPUs add
   `--on <host>:<gpu>[,...]`: the run owns them from start to end, and a run given the same GPU queues behind it and starts when it
   ends (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
@@ -97,7 +99,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
 ## Records and the wait
 - Your memory is the files, not the conversation: a compaction or a new session keeps only what is written. Before long work, a wait or
   the end of a turn, the notebook's last line of each open investigation says where it stands and the next step; RESEARCH.md Now says
-  the same in one line each. After a start or a compaction with no "# Resume" above: `bash hooks/session-start.sh .` (it prints Now, each
+  the same in one line each. After a start or a compaction with no "# Resume" above: `bash hooks/session-start.sh . --all` (every record whole: Now, each
   investigation's last notebook lines, directives with the user's rejections, open jobs, the goal and process/memory.md); act from
   those, read an investigation's whole log.md before changing its course, and never rebuild state from code or logs.
 - RESEARCH.md Now: Goal status (the charter criterion, met / not, the best checked result against the reference), Investigations
@@ -121,5 +123,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 9767c8f
+- Kit: 0a2bfca
 <!-- /project:kit -->

@@ -2,16 +2,19 @@
 # SessionStart hook (startup, resume, compact, clear): print what a fresh or compacted researcher session needs; Claude Code
 # adds this output to the session's context. Install in the settings of the folder the session is opened at:
 #   {"hooks": {"SessionStart": [{"hooks": [{"type": "command",
-#      "command": "bash /path/to/project/hooks/session-start.sh /path/to/project [--with-rules]"}]}]}}
+#      "command": "bash /path/to/project/hooks/session-start.sh /path/to/project [--with-rules] [--part K | --all]"}]}]}}
 # --with-rules: also print the project's CLAUDE.md (use it when the session is opened at a parent folder, whose
 # CLAUDE.md files below are loaded only when touched).
-# The whole output stays under LIMIT characters: Claude Code moves a longer hook output to a file and shows the
-# model only a 2 KB preview (measured 12-07: 5 of 6 compactions lost the Resume part that way). The live state comes
-# first; the rules come last and are replaced by a pointer when they do not fit.
+# No record is shortened. Claude Code shows about 10,000 characters of ONE hook command (a longer output goes to a file, with a 2 KB
+# preview), but every command whole (measured 12-24: six of 8,900 each), so the text is dealt out over PARTS commands of LIMIT
+# characters: this one prints part 1, the user-level kit-hook.sh --part 2..PARTS the rest (install_hook.py). `--all`: everything, by hand.
 # Read-only model calls are started with `--setting-sources user` and never see this.
 SITEPY="$(cd "$(dirname "${BASH_SOURCE[0]}")/../scripts" 2>/dev/null && pwd)/sites.py"   # the kit's copy next to this hook
 root="${1:-.}"; cd "$root" || exit 0
-RULES=0; [ "$2" = "--with-rules" ] && RULES=1
+RULES=0; PART=1; shift
+while [ $# -gt 0 ]; do case "$1" in --with-rules) RULES=1;; --all) PART=0;; --part) PART="$2"; shift;; esac; shift; done
+# which start this is (the hook's stdin; kit-hook.sh, which has read it, passes it on)
+[ -n "$KIT_HOOK_IN" ] || [ -t 0 ] || KIT_HOOK_IN=$(timeout 2 cat); export KIT_HOOK_IN
 # Machine settings from the template clone, every start (12-17: aqrl_main, qtopics_rl and subset819sb ran with no
 # launch guard, no effort cap and no wake: their sessions load this project hook, so the user-level kit hook that
 # installs them never ran there). install_hook.py --machine is idempotent and runs detached after the Resume.
@@ -23,16 +26,17 @@ try:
 except (OSError, ValueError):
     d = {}
 raise SystemExit(1 if isinstance(d, dict) and d.get("machine", True) is False else 0)'; }
-if [ -z "$KIT_NO_MAINT" ] && machine_on; then
+if [ "$PART" = 1 ] && [ -z "$KIT_NO_MAINT" ] && machine_on; then
   ( clone=$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import sites; print(sites.get("template clone") or sites.template_found())' \
       "$(dirname "$SITEPY")" 2>/dev/null)
     [ -f "$clone/scripts/install_hook.py" ] && [ ! -f "$clone/CHARTER.md" ] &&
       python3 "$clone/scripts/install_hook.py" --machine "$(pwd)" --cwd "${CLAUDE_PROJECT_DIR:-$(pwd)}" --quiet
   ) </dev/null >/dev/null 2>&1 &
 fi
-SITEPY="$SITEPY" ROOT="$root" RULES=$RULES LIMIT="${KIT_HOOK_LIMIT:-9000}" python3 - <<'PY' 2>/dev/null || echo "# Resume: hook failed; read RESEARCH.md Now, process/directives.md, decisions.jsonl"
-import datetime as dt, glob, json, os
-LIMIT = int(os.environ["LIMIT"]); root = os.environ["ROOT"]
+SITEPY="$SITEPY" ROOT="$root" RULES=$RULES PART="$PART" LIMIT="${KIT_HOOK_LIMIT:-9000}" PARTS=10 python3 - <<'PY' 2>/dev/null || echo "# Resume: hook failed; read RESEARCH.md Now, process/directives.md, decisions.jsonl"
+import datetime as dt, hashlib, json, os, re, subprocess, sys, time
+LIMIT, PART, PARTS = (int(os.environ[k]) for k in ("LIMIT", "PART", "PARTS"))
+root = os.path.abspath(".")
 
 def read(p):
     try:
@@ -40,126 +44,121 @@ def read(p):
     except OSError:
         return None
 
-def cap(text, n, where):
-    return text if len(text) <= n else text[:n].rsplit("\n", 1)[0] + f"\n... (cut: read {where})"
-
-def jsonl(p):
-    out = []
-    for ln in (read(p) or "").splitlines():
-        try:
-            out.append(json.loads(ln))
-        except ValueError:
-            pass
-    return out
-
-tidy = []
-out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these",
-       "You are the researcher (CLAUDE.md). A research review comes every 6 h (process/review/<id>/findings.md: read each analysis whole, "
-       "then `python3 scripts/lab.py choose <id> ...`). CronList: CronDelete any kit check job (the hourly check runs from cron by itself).",
-       "REPLIES: plain Korean, answer first, ids and terms in words; quiet wake: no text; result: at most 5 lines; summary: only when the user asks for the state (CLAUDE.md); files in English."]
-import re, subprocess, time
+def bare(text):                         # without the templates' <!-- notes -->
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
 
 def section(text, name):
     body, f = [], False
-    for ln in text.splitlines():
+    for ln in bare(text).splitlines():
         if ln.startswith("## "):
             f = ln[3:].strip().lower().startswith(name)
             continue
         if f:
             body.append(ln)
-    return "\n".join(ln for ln in body if not ln.lstrip().startswith(("<!--", "-->"))).strip()
+    return "\n".join(body).strip()
 
-# Order = what a compacted session must not lose: Now, the investigations, directives (rejections first), then goal, site and memory.
-# The total is capped at the end (the hook's output limit), so the last parts give way first.
-r = read("RESEARCH.md")
-if r is None:
-    out += ["", "(no RESEARCH.md: write it from templates/RESEARCH.md)"]
-else:
-    now = section(r, "now")
-    need = ["Goal status", "Investigations", "Running", "Next", "Results"]
-    miss = [k for k in need if not re.search(r"^\s*-\s*" + re.escape(k) + r"\b", now, re.M | re.I)]
-    if miss:
-        out += ["", f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now (CLAUDE.md, Records): write them first"]
-    out += ["", "## RESEARCH.md — Now", cap(now, 2600, "RESEARCH.md")]
-    try:                                # the open investigations, from their notebooks
-        st = subprocess.run(["python3", os.path.join(os.path.dirname(os.environ.get("SITEPY", "scripts/sites.py")), "lab.py"), "status", "--resume"],
-                            capture_output=True, text=True, timeout=20).stdout.strip()
+def tool(name, *a):
+    try:
+        c = subprocess.run(["python3", os.path.join(os.path.dirname(os.environ["SITEPY"]), name), *a], capture_output=True, text=True, timeout=10)
+        return c.stdout.strip() or (f"{name} failed: run python3 scripts/{name} {' '.join(a)}" if c.returncode else "")
     except (OSError, subprocess.TimeoutExpired):
-        st = "lab.py status failed: run it"
-    out += ["", "## Investigations (scripts/lab.py status)", cap(st, 2600, "python3 scripts/lab.py status --resume")]
-    if len(now) > 2600:   # TIDY lines: a part the Resume cannot show whole (the only size limit, user 12-18)
-        tidy.append(f"TIDY: RESEARCH.md Now is {len(now)} chars, the Resume shows 2600: rewrite it in place (merge, drop what is done)")
+        return f"{name} failed: run python3 scripts/{name} {' '.join(a)}"
 
-d = read("process/directives.md")
-if d is not None:
-    act = d.split("## Retired")[0].splitlines()
-    ents = []                                                         # whole entries: first line + continuations
-    for ln in act:
-        if ln.startswith("- "):
-            ents.append([ln])
-        elif ents and ln.strip() and ln[:1] in " \t" and "PI reading" not in ln:
-            ents[-1].append(ln)
-    items = ["\n".join(e) for e in ents]
-    rej = [e for e in items if re.search(r"\brejected:", e, re.I)]
-    rest = [e for e in items if e not in rej]
-    keep, n = [], 0
-    for e in rej + rest[::-1]:                                        # rejections always, then the newest first
-        if n + len(e) > 2300 and e not in rej:
-            continue
-        keep.append(e); n += len(e) + 1
-    keep = [e for e in items if e in keep]                            # file order
-    gone = [re.match(r"-\s*(\S+)", e).group(1) for e in items if e not in keep and re.match(r"-\s*(\S+)", e)]
-    out += ["", "## Active directives (whole entries, rejections always)"] + keep
-    if gone:
-        out.append(f"DIRECTIVES INCOMPLETE: {len(gone)} of {len(items)} active not shown ({', '.join(gone)[:300]}): "
-                   "grep those ids in process/directives.md before deciding")
-
-ch = read("CHARTER.md")                 # the goal and the research directions the user added drive the work
-if ch is not None:
-    sec, cur = {}, None
-    for ln in ch.splitlines():
-        if ln.startswith("## "):
-            cur = ln[3:].strip().lower()
-            sec[cur] = []
-        elif cur is not None and ln.strip() and not ln.lstrip().startswith(("<!--", "-->")):
-            sec[cur].append(ln)
-    goal = next((v for k, v in sec.items() if "goal" in k), [])
-    dirs = next((v for k, v in sec.items() if "directions the user added" in k), [])
-    out += ["", "## CHARTER.md — goal (section 1: main goal, areas, how work is chosen, rules)",
-            cap("\n".join(goal).strip(), 1500, "CHARTER.md")]
-    if dirs:
-        out += ["", "## CHARTER.md — directions the user added (act on them)",
-                cap("\n".join(dirs).strip(), 1000, "CHARTER.md")]
-
-try:                                    # this machine's block of process/sites.md, or a NEW SITE note (scripts/sites.py)
-    site = subprocess.run(["python3", os.environ["SITEPY"] if os.path.exists(os.environ.get("SITEPY", "")) else "scripts/sites.py"], capture_output=True, text=True, timeout=20).stdout.strip()
-except (OSError, subprocess.TimeoutExpired):
-    site = ""
-if site:
-    out += ["", "## Site", cap(site, 800, "process/sites.md")]
-
-m = read("process/memory.md")          # the project's portable memory (lessons, preferences, pointers): travels with git
-if m is not None:
-    items = [ln for ln in m.split("## Archive")[0].splitlines() if ln.startswith("- ")]   # Archive: merged originals
-    keep, n = [], 0
-    for ln in reversed(items):                                        # newest last in the file: keep the newest whole
-        if n + len(ln) > 1500 and keep:                               # the newest is always shown (Codex 12-18)
-            break
-        keep.insert(0, ln); n += len(ln) + 1
-    out += ["", "## Project memory (process/memory.md)"] + keep
-    if len(keep) < len(items):
-        out.append(f"... {len(items) - len(keep)} older items not shown: grep process/memory.md for the topic before a new design or a proposal")
-out += ["", "Lab: `python3 scripts/lab.py` (new, prior, log, run, result, ideas, review, check, close, choose, status). No wait: ends, reviews, "
-        "checks owed and IDLE come by themselves to the session opened last (process/owner.json)."]
-
-text = cap("\n".join(out[:3] + tidy + out[3:]), LIMIT - 200, "RESEARCH.md / process/directives.md")
-if os.environ["RULES"] == "1":
-    rules = read("CLAUDE.md") or ""
-    head = f"# Project rules ({root}/CLAUDE.md)\n"
-    if len(text) + len(head) + len(rules) + 2 <= LIMIT:
-        text += "\n\n" + head + rules
+def build():
+    """[(title, where it lives, whole text)] in the order a compacted session needs them."""
+    out = []
+    r = read("RESEARCH.md")
+    if r is None:
+        out.append(("RESEARCH.md", "RESEARCH.md", "(no RESEARCH.md: write it from templates/RESEARCH.md)"))
     else:
-        text += f"\n\n# Project rules: read {root}/CLAUDE.md now (too long to print here)"
-print(text)
+        now = section(r, "now")
+        need = ["Goal status", "Investigations", "Running", "Next", "Results"]
+        miss = [k for k in need if not re.search(r"^\s*-\s*" + re.escape(k) + r"\b", now, re.M | re.I)]
+        if miss:
+            now = f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now (CLAUDE.md, Records): write them first\n\n" + now
+        out.append(("RESEARCH.md — Now", "RESEARCH.md", now))
+        out.append(("Investigations (scripts/lab.py status)", "python3 scripts/lab.py status --resume", tool("lab.py", "status", "--resume")))
+    d = read("process/directives.md")
+    if d is not None:
+        ents = []                                                     # whole entries: first line + continuations
+        for ln in d.split("\n## Retired")[0].splitlines():
+            if ln.startswith("- "):
+                ents.append(ln)
+            elif ents and ln.strip() and ln[:1] in " \t" and "PI reading" not in ln:
+                ents[-1] += "\n" + ln
+        out.append(("Active directives", "process/directives.md", "\n".join(ents)))
+    ch = read("CHARTER.md")             # the goal and the research directions the user added drive the work
+    if ch is not None:
+        sec, cur = {}, None
+        for ln in bare(ch).splitlines():
+            if ln.startswith("## "):
+                cur = ln[3:].strip().lower()
+                sec[cur] = []
+            elif cur is not None and ln.strip():
+                sec[cur].append(ln)
+        goal = [k for k in sec if "goal" in k][:1]
+        for k in goal + [k for k in sec if "directions the user added" in k and k not in goal]:
+            out.append((f"CHARTER.md — {k}" + (" (act on them)" if k not in goal else ""), "CHARTER.md", "\n".join(sec[k])))
+    out.append(("Site", "process/sites.md", tool("sites.py")))         # this machine's block, or a NEW SITE note
+    m = read("process/memory.md")       # the project's portable memory: travels with git
+    if m is not None:
+        out.append(("Project memory", "process/memory.md", "\n".join(ln for ln in re.split(r"(?m)^## Archive", bare(m))[0].splitlines() if ln.strip() and not ln.startswith("# "))))
+    if os.environ["RULES"] == "1":
+        out.append((f"Project rules ({root}/CLAUDE.md)", f"{root}/CLAUDE.md", read("CLAUDE.md") or ""))
+    return [(a, b, c.strip()) for a, b, c in out if c.strip()]
+
+HEAD = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these",
+        "You are the researcher (CLAUDE.md). A research review comes every 6 h (process/review/<id>/findings.md: read each analysis whole, "
+        "then `python3 scripts/lab.py choose <id> ...`). CronList: CronDelete any kit check job (the hourly check runs from cron by itself).",
+        "REPLIES: plain Korean, answer first, ids and terms in words; quiet wake: no text; result: at most 5 lines; summary: only when the user asks for the state (CLAUDE.md); files in English.",
+        "Lab: `python3 scripts/lab.py` (new, prior, log, run, result, ideas, close, choose, status). No wait: ends, reviews and IDLE come by themselves to "
+        "the session opened last (process/owner.json)."]
+
+def deal(secs):
+    """The sections over at most PARTS texts of LIMIT characters, cut only between lines (a longer line goes on in the next part)."""
+    room, parts, cur, left = LIMIT - 500, [], "\n".join(HEAD) + "\n", []
+    cur, extra = cur, 700                                             # part 1 also says what the parts hold
+    for title, src, text in secs:
+        lines, here = [f"\n## {title}"], True
+        for ln in text.splitlines():
+            lines += [ln[k:k + room - 200] + (" [the line goes on in the next part]" if k + room - 200 < len(ln) else "") for k in range(0, max(1, len(ln)), room - 200)]
+        for n, ln in enumerate(lines):
+            need = len(ln) + 1 + (len(lines[1]) + 1 if n == 0 and len(lines) > 1 else 0)      # a heading never stands alone
+            if len(cur) + need + (extra if not parts else 900 if len(parts) == PARTS - 1 else 0) > room:      # the last part: room for the names
+                if len(parts) == PARTS - 1:                           # nothing is left out without its name
+                    left.append(f"{title}{'' if n == 0 else ' from: ' + repr(ln[:60])} ({src})")
+                    break
+                parts.append(cur)
+                cur = "" if n == 0 else f"## {title} (goes on)\n"
+            cur += ln + "\n"
+    parts.append(cur)
+    n = len(parts)
+    if left:
+        parts[-1] += "\nNOT SHOWN, read now: " + "; ".join(left) + "\n"
+    say = "" if n == 1 else (f"\nThis Resume has {n} parts, each its own block here, {'NOT every record whole (end of the last part)' if left else 'every record whole'}. A part 2-{n} not among "
+                            f"them, read now: `bash {root}/hooks/session-start.sh {root}{' --with-rules' if os.environ['RULES'] == '1' else ''} --part <k>`.\n")
+    return [(p if k == 0 else f"# Resume, part {k + 1} of {n}\n{p}").rstrip() + "\n" + (say if k == 0 else "") for k, p in enumerate(parts)]
+
+if PART == 0:
+    print("\n".join(HEAD + [f"\n## {a}\n{c}" for a, b, c in build()]))
+    sys.exit()
+got = deal(build())
+if PART == 1:
+    try:                                # kept for the commands that print the other parts of this start (kit-hook.sh --part K): one picture, one maker
+        start = json.loads(os.environ.get("KIT_HOOK_IN") or "{}")
+        if start.get("session_id"):
+            d = os.path.join(os.environ.get("KIT_WAKE_DIR") or os.path.expanduser("~/.cache/rloop/wake"), "resume")
+            os.makedirs(d, exist_ok=True)
+            for f in os.scandir(d):
+                if f.stat().st_mtime < time.time() - 3600:
+                    os.remove(f.path)
+            f = os.path.join(d, hashlib.sha256(f"{start['session_id']} {start.get('source')}".encode()).hexdigest()[:20])
+            with open(f"{f}.{os.getpid()}", "w") as o:
+                json.dump(got, o)
+            os.replace(f"{f}.{os.getpid()}", f)
+    except (OSError, ValueError, AttributeError):
+        pass
+if PART <= len(got):
+    print(got[PART - 1], end="")
 PY
 exit 0

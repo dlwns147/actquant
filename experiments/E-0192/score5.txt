@@ -1,6 +1,6 @@
 srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
-srun: job 1886572 queued and waiting for resources
-srun: job 1886572 has been allocated resources
+srun: job 1886921 queued and waiting for resources
+srun: job 1886921 has been allocated resources
 slurmstepd-n2: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n2: error: Setting TMPDIR to /tmp
 n2
@@ -12,6 +12,7 @@ WU {'closed': 48.8, 'right': 23.4, 'wrong finished': 14.7, 'tokens': 11472.0, 'l
 HU {'closed': 53.5, 'right': 30.3, 'wrong finished': 11.9, 'tokens': 10945.5, 'looping tail': 1.0}
 DU {'closed': 33.2, 'right': 15.3, 'wrong finished': 8.4, 'tokens': 13142.5, 'looping tail': 1.2}
 N8 {'closed': 45.8, 'right': 20.9, 'wrong finished': 16.2, 'tokens': 12364.0, 'looping tail': 0.2}
+H8 {'closed': 33.5, 'right': 13.1, 'wrong finished': 8.4, 'tokens': 13400.2, 'looping tail': 0.8}
 WC {'closed': 45.0, 'right': 21.2, 'wrong finished': 12.8, 'tokens': 11860.5, 'looping tail': 0.5}
 HC {'closed': 50.8, 'right': 25.9, 'wrong finished': 13.4, 'tokens': 11083.0, 'looping tail': 0.8}
 LH {'closed': 44.5, 'right': 18.4, 'wrong finished': 13.1, 'tokens': 12044.0, 'looping tail': 0.0}
@@ -21,6 +22,7 @@ LDa {'closed': 44.0, 'right': 20.9, 'wrong finished': 10.6, 'tokens': 12632.5, '
 LDb {'closed': 38.5, 'right': 15.0, 'wrong finished': 8.8, 'tokens': 12795.6, 'looping tail': 0.5}
 LHa {'closed': 49.8, 'right': 25.6, 'wrong finished': 11.6, 'tokens': 11081.8, 'looping tail': 0.0}
 LUa {'closed': 58.2, 'right': 33.1, 'wrong finished': 14.7, 'tokens': 10689.7, 'looping tail': 0.0}
+LU2 {'closed': 42.0, 'right': 21.6, 'wrong finished': 8.8, 'tokens': 12695.5, 'looping tail': 1.2}
 WC - W5S {'closed': [14.2, 9.8, 19.0], 'right': [10.0, 5.8, 14.4], 'wrong finished': [7.2, 3.1, 11.5], 'tokens': [-1116.7, -1493.8, -772.1], 'looping tail': [0.5, 0.0, 1.2]}
 HC - HX1017 {'closed': [3.5, -0.8, 7.8], 'right': [4.7, 0.3, 9.3], 'wrong finished': [0.0, -3.9, 4.1], 'tokens': [-570.2, -880.3, -259.9], 'looping tail': [-0.2, -1.5, 1.0]}
 WC - WU {'closed': [-3.8, -8.0, 0.2], 'right': [-2.2, -6.5, 1.9], 'wrong finished': [-1.9, -5.6, 1.7], 'tokens': [388.5, 74.4, 705.0], 'looping tail': [0.2, -0.5, 1.0]}
@@ -38,7 +40,11 @@ LHa - EX {'closed': [6.0, 2.5, 9.8], 'right': [5.6, 1.3, 10.0], 'wrong finished'
 LHa - LDa {'closed': [5.8, 2.0, 9.8], 'right': [4.7, 0.6, 9.0], 'wrong finished': [0.9, -3.3, 5.2], 'tokens': [-1550.8, -1962.9, -1160.1], 'looping tail': [-1.2, -2.8, -0.2]}
 DU - LDa {'closed': [-10.8, -14.8, -6.8], 'right': [-5.6, -9.4, -1.9], 'wrong finished': [-2.2, -5.8, 1.6], 'tokens': [510.0, 146.8, 869.7], 'looping tail': [0.0, -1.8, 1.8]}
 N8 - DU {'closed': [12.5, 8.2, 16.8], 'right': [5.6, 1.3, 10.1], 'wrong finished': [7.8, 3.2, 12.6], 'tokens': [-778.5, -1127.5, -438.4], 'looping tail': [-1.0, -2.2, 0.0]}
+H8 - DU {'closed': [0.2, -3.5, 3.8], 'right': [-2.2, -5.9, 1.3], 'wrong finished': [0.0, -3.5, 3.5], 'tokens': [257.7, -15.5, 553.2], 'looping tail': [-0.5, -2.0, 0.8]}
 N8 - EX {'closed': [2.0, -3.0, 6.8], 'right': [0.9, -3.7, 5.5], 'wrong finished': [5.6, 1.5, 9.8], 'tokens': [85.9, -274.0, 467.0], 'looping tail': [-0.2, -1.0, 0.5]}
+H8 - EX {'closed': [-10.2, -14.2, -6.5], 'right': [-6.9, -10.8, -3.3], 'wrong finished': [-2.2, -5.9, 1.5], 'tokens': [1122.1, 804.4, 1470.6], 'looping tail': [0.2, -0.5, 1.0]}
+LU2 - EX {'closed': [-1.8, -6.0, 2.8], 'right': [1.6, -2.7, 5.7], 'wrong finished': [-1.9, -6.0, 2.2], 'tokens': [417.4, 109.1, 735.7], 'looping tail': [0.8, -0.5, 2.0]}
+H8 - LU2 {'closed': [-8.5, -12.5, -4.8], 'right': [-8.4, -12.7, -4.7], 'wrong finished': [-0.3, -3.8, 3.2], 'tokens': [704.7, 405.2, 1023.1], 'looping tail': [-0.5, -2.0, 0.8]}
 LDb - LD {'closed': [3.5, -0.2, 7.2], 'right': [2.8, -0.6, 6.2], 'wrong finished': [-1.2, -5.2, 2.4], 'tokens': [-709.7, -1054.6, -362.7], 'looping tail': [0.0, -0.8, 0.8]}
 HC - LHa {'closed': [1.0, -2.5, 4.8], 'right': [0.3, -3.3, 4.0], 'wrong finished': [1.9, -1.6, 5.6], 'tokens': [1.2, -282.6, 283.0], 'looping tail': [0.8, 0.0, 1.8]}
 LUa - EX {'closed': [14.5, 10.5, 18.8], 'right': [13.1, 8.2, 18.2], 'wrong finished': [4.1, 0.3, 7.8], 'tokens': [-1588.4, -1943.6, -1258.3], 'looping tail': [-0.5, -1.2, 0.0]}
@@ -52,5 +58,7 @@ gap change {'closed': [10.8, 5.5, 16.5], 'right': [5.3, -0.3, 11.0], 'wrong fini
 step 4 MIXED
 DB7 cause ANOTHER
 step 5 NOT
+step 6 2-BIT HEADS
+step 7 open
 step 5b FORGETTING SUFFICES
 heads DIFFERENT HEADS MATTER

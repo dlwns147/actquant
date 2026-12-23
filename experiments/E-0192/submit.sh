@@ -26,3 +26,5 @@ go u_p3 0.5 $O/px_out/py_W5S_u2.jsonl.info.json "step 4c: W5S_u2 free from the s
 for k in 0 1; do go u_LUa_$k 0.8 $F/fLUa_$k.jsonl.info.json "step 5b: exact model with only LHU's own a, seed set $k" "bash $W/E-0191/code/run191u.sh fLUa_$k:LUa:HX1017"; done
 # step 6
 for a in DB7N8 DB7H8; do for k in 0 1; do go u_${a}_$k 0.8 $O/c_out/${a}_$k.jsonl.info.json "step 6: DB7 weak update cured, one class of heads near exact ($a), seed set $k" "bash $W/E-0192/code/run192q.sh $a $k"; done; done
+# step 7
+for k in 0 1; do go u_LU2_$k 0.8 $F/fLU2_$k.jsonl.info.json "step 7: exact model with only the mean law of DB7_u1's two-bit heads, seed set $k" "bash $W/E-0191/code/run191u.sh fLU2_$k:LU2:HX1017"; done

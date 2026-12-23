@@ -230,9 +230,9 @@ def main(argv=None) -> int:
           + (f", {len(gone)} the kit dropped removed (an edited one kept in process/kit_retired/)" if gone else ""))
     for r in new:
         t = re.search(r"\*\*(.+?)\*\*", r)
-        print("  new: " + (t.group(1) if t else r.split(" | ")[1][:160]))
+        print("  new: " + (t.group(1) if t else r.split(" | ")[1]))
     if rules:
-        print("CLAUDE.md lines that changed (they hold from now on):\n" + "\n".join(rules)[:5000])
+        print("CLAUDE.md lines that changed (they hold from now on):\n" + "\n".join(rules))
     print("\n".join(["TO DO (process/kit_todo.md; delete a line when done):"] + todo) if todo else "nothing left for the researcher")
     return 0
 

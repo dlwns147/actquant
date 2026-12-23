@@ -95,4 +95,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - 12-20 06:3x: user "한글로 답변해라" after short wake replies in English: every reply, even a one-line wake note, in Korean.
 - Never edit a script a queued or running job reads (bash reads it by offset; r30 of E-0190 died after its last chunk): new copy per change.
 - 2026-12-23: CPU scoring by srun can hang on a node where the container image is not loaded (docker load on n1, > 13 min): use -w n3 (loaded) or a node that ran before.
-- (12-24) lesson: gs14 stood unused from 12-22 17:18: its GPUs were full once, then one try of the plain name `gs14` failed and I took it as unreachable and never looked again. Run `bash experiments/gs14_free.sh` before every Slurm submission; a failed connection is retried over the recorded route before 'unreachable' is written.
+- (12-24) lesson: one failed connection by a wrong name was believed for 30 hours. A failed connection is looked up in process/sites.md and tried by the recorded command before anything is concluded.

@@ -1,0 +1,42 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+srun: job 1886708 queued and waiting for resources
+srun: job 1886708 has been allocated resources
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+n6
+121 forked texts
+all 121 NOSW right 38.8 cap 61.2 tokens 15287
+all 121 BULK right 24.0 cap 71.9 tokens 15603
+all 121 FWD right 34.7 cap 65.3 tokens 15385
+all 121 BWD right 26.4 cap 71.1 tokens 15464
+all FWD - BWD right [8.26, 1.77, 14.96] cap [-5.79, -12.04, 0.0]
+all spread - BULK right [6.61, 1.1, 12.5] cap [-3.72, -8.41, 1.18]
+all BULK - NOSW right [-14.88, -21.93, -8.41] cap [10.74, 4.55, 17.21]
+all FWD - NOSW right [-4.13, -10.57, 1.74] cap [4.13, -1.74, 10.57]
+all BWD - NOSW right [-12.4, -18.9, -6.09] cap [9.92, 4.07, 16.03]
+math 51 NOSW right 43.1 cap 56.9 tokens 15406
+math 51 BULK right 31.4 cap 68.6 tokens 15625
+math 51 FWD right 39.2 cap 60.8 tokens 15497
+math 51 BWD right 23.5 cap 74.5 tokens 15674
+math FWD - BWD right [15.69, 2.08, 29.41] cap [-13.73, -27.45, -1.69]
+math spread - BULK right [0.0, -8.82, 7.55] cap [-0.98, -8.16, 7.69]
+math BULK - NOSW right [-11.76, -22.0, -1.96] cap [11.76, 1.96, 22.0]
+math FWD - NOSW right [-3.92, -14.89, 6.98] cap [3.92, -6.98, 14.89]
+math BWD - NOSW right [-19.61, -31.37, -8.16] cap [17.65, 6.67, 29.41]
+zebra 70 NOSW right 35.7 cap 64.3 tokens 15200
+zebra 70 BULK right 18.6 cap 74.3 tokens 15586
+zebra 70 FWD right 31.4 cap 68.6 tokens 15303
+zebra 70 BWD right 28.6 cap 68.6 tokens 15311
+zebra FWD - BWD right [2.86, -2.86, 8.57] cap [0.0, -4.29, 4.29]
+zebra spread - BULK right [11.43, 4.29, 19.29] cap [-5.71, -12.14, -0.7]
+zebra BULK - NOSW right [-17.14, -25.71, -8.57] cap [10.0, 2.86, 18.57]
+zebra FWD - NOSW right [-4.29, -11.43, 2.86] cap [4.29, -2.86, 11.43]
+zebra BWD - NOSW right [-7.14, -14.29, 0.0] cap [4.29, -1.43, 11.43]
+634 items: static K2 84.2, recorded K3 89.6
+634 NOSW 89.9 - static [5.68, 3.31, 8.04]
+634 BULK 87.4 - static [3.15, 0.95, 5.36]
+634 FWD 89.1 - static [4.89, 2.52, 7.41]
+634 BWD 88.3 - static [4.1, 1.74, 6.47]
+READING 1: WIN
+READING 2 order: MATTERS
+READING 2 spreading: HELPS

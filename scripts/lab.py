@@ -8,7 +8,9 @@ checks; it decides nothing. Run from the project root.
                                  Input only. Starts by itself: at `new`, after the question is rewritten, and when the notebook settles on a
                                  method (the hourly check: `look`); by hand only to ask at once or again (kN: a failed one)
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
-  lab.py run E-NNNN --gpus N --hours H [--on host:gpu,...] [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted word = a shell line)
+  lab.py run E-NNNN --gpus N --hours H [--on host:gpu,... | --elsewhere "<why>"] [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted
+                                 word = a shell line). Without --on, the project's own GPUs (`First GPUs:` line of process/sites.md) are
+                                 looked at now: enough free -> refused with their names, unless --elsewhere says why not there
                                  --on: the run owns those GPUs from start to end (a lock per host:gpu, shared by every project of this
                                  user on this machine); queued behind the `--on` run holding one, it starts when that run ends
                                  starts the command detached with provenance (code snapshot + sha, git HEAD, command, GPUs, hours) in
@@ -159,9 +161,12 @@ def near(core: str, to: Path, n: int = 40) -> None:
     words = set(re.findall(r"[a-z]+", core.lower()))
     score = {i: sum(math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) * c[w] * 2.2 / (c[w] + 1.2 * (.25 + .75 * size[i] / mean))
                     for w in words if c[w]) for i, c in docs.items()}
-    to.write_text("# Papers the project already has on file, nearest first\n" + "".join(
-        f"- {i} | {recs[i].get('title')} | {recs[i].get('date')} | {recs[i].get('result')} | assumes: {recs[i].get('assumption')} | open: {recs[i].get('open')}\n"
-        for i in sorted(score, key=lambda x: -score[x])[:n]))
+    rank = [f"- {i} | {recs[i].get('title')} | {recs[i].get('date')} | {recs[i].get('result')} | assumes: {recs[i].get('assumption')} | open: {recs[i].get('open')}\n"
+            for i in sorted(score, key=lambda x: -score[x])]
+    to.write_text("# Papers the project already has on file, nearest first\n" + "".join(rank[:n])
+                  + (f"({len(rank) - n} more on file, less near by their words: near_rest.md beside this file)\n" if len(rank) > n else ""))
+    if len(rank) > n:
+        to.with_name("near_rest.md").write_text("".join(rank[n:]))
 
 
 def prior(e: str, what: str = "") -> int:
@@ -333,7 +338,54 @@ def snapshot(d: Path, to: Path) -> str:
 GPU_LOCKS = Path(os.environ.get("KIT_GPU_LOCKS", Path.home() / ".cache" / "rloop" / "gpu_locks"))
 
 
-def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> int:
+def first_gpus(n: int, elsewhere: str = "") -> tuple:
+    """(refusal, what was seen) for a run that names no GPU. The `First GPUs: <host> :: <gpus> :: <ssh command>` lines of this machine's block
+    are the one record of what comes before the shared queue; they are looked at at every launch, so one failed look is never believed
+    for a day (12-24: a wrong host name was, for 30 h, through 13 summaries). `:: paused <why>` = not connected to at all."""
+    import fcntl
+    import sites
+    seen = []
+    for ln in sites.mine()[1] or []:
+        if not (m := re.match(r"^\s*-\s*First GPUs\s*:\s*(.+)$", ln)):
+            continue
+        part = [x.strip().strip("`") for x in m.group(1).split("::")]
+        if part[-1].lower().startswith("paused"):
+            seen.append(f"{part[0]} {part[-1]}")
+            continue
+        ids = {i for a, b in re.findall(r"(\d+)(?:-(\d+))?", part[1] if len(part) > 1 else "") for i in range(int(a), int(b or a) + 1)}
+        if len(part) < 3 or not ids or not re.fullmatch(r"[\w.-]+", part[0]):
+            return f"process/sites.md, `First GPUs:` line not readable: {ln.strip()} (<host> :: <gpus, 0-3,5> :: <ssh command> [:: paused <why>])", ""
+        if elsewhere:
+            seen.append(f"{part[0]} passed over: {elsewhere}")
+            continue
+        try:
+            c = subprocess.run(["bash", "-c", f"{part[2]} nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits"], stdin=subprocess.DEVNULL,
+                               capture_output=True, text=True, timeout=float(os.environ.get("KIT_SSH_TIMEOUT", 30)))
+            mem = {int(a): int(b) for a, b in re.findall(r"^\s*(\d+)\s*,\s*(\d+)\s*$", c.stdout, re.M)}
+            err = "" if mem else (c.stderr or c.stdout).strip()[-300:] or f"rc {c.returncode}, no answer"
+        except subprocess.TimeoutExpired:
+            mem, err = {}, "no answer in time"
+        if err:
+            seen.append(f"{part[0]} not reached this time ({part[2]}: {err}); looked at again at the next run")
+            continue
+        free = []
+        for i in sorted(ids & {k for k, v in mem.items() if v < 1000}):
+            f = GPU_LOCKS / f"{part[0]}_{i}.lock"
+            if f.exists():                                     # a `--on` run may hold it between two steps
+                with f.open("a") as h:
+                    try:
+                        fcntl.flock(h, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except OSError:
+                        continue
+            free.append(i)
+        if len(free) >= n:
+            return (f"{part[0]} comes first and has GPU {', '.join(map(str, free))} free now (seen by `{part[2]} nvidia-smi`): start it there with "
+                    f"`--on {','.join(f'{part[0]}:{i}' for i in free[:n])}`, or say why not there: `--elsewhere \"<why>\"`"), ""
+        seen.append(f"{part[0]}: {len(free)} of {len(ids)} GPUs free, {n} needed")
+    return "", "; ".join(seen)
+
+
+def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", elsewhere: str = "") -> int:
     d = exp(e)
     if not cmd:
         return die("lab.py run: give the command after --")
@@ -353,6 +405,9 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:
         return die(f"{e}: {round(used(d), 2):g} GPU-h reserved of {budget_of(d):g}; this run adds {gpus * hours:g}. Raise it with "
                    f"`lab.py budget {e} <GPU-h>` (one notebook line says why) or shorten the run")
+    why, seen = first_gpus(gpus, elsewhere) if gpus and not held else ("", "")
+    if why:
+        return die(f"{e}: {why}")
     k = 1 + max([int(m.group(1)) for r in runs(d) if (m := re.search(r"-r(\d+)$", r))] or [0])
     rid, to = f"{e}-r{k}", d / "runs" / f"r{k}"
     to.mkdir(parents=True, exist_ok=True)
@@ -371,7 +426,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     sh = (f'{wait}echo "START $(date +%s)"; {see}{body}; {me} where {e} {rid} $rc 2> /dev/null || echo "EXIT $rc $(date +%s)"; '
           f'{rec} > /dev/null 2>&1; {me} partner {e} > /dev/null 2>&1; exit $rc')   # where: the Slurm jobs it submitted are waited for; only then the EXIT stamp and the end row
     row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
-           "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, **({"on": held} if held else {}), "log": str(logf), "cmd": line,
+           "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, **({"on": held} if held else {}), **({"first_gpus": seen} if seen else {}), "log": str(logf), "cmd": line,
            "code_rev": rev, "git": head, "status": "running", "note": note,
            "eta": time.strftime("%Y-%m-%dT%H:%M", time.localtime(time.time() + hours * 3600))}
     add(d / "jobs.jsonl", row)                         # recorded before it starts: a fast run's end row never precedes its launch
@@ -380,8 +435,10 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     add(d / "jobs.jsonl", {"run_id": rid, "event": "started", "pid": p.pid})
     keep({"path": str(to), "for": f"{e} evidence until it closes", "until": "close", "added": now()})
     news(drop="IDLE")                                  # something runs again
-    log(e, f"run {rid} started ({gpus} GPU x {hours:g} h, code {rev or 'taken when it starts'}){': ' + note if note else ''}")
+    log(e, f"run {rid} started ({gpus} GPU x {hours:g} h, code {rev or 'taken when it starts'}){': ' + note if note else ''}{f' [{seen}]' if seen else ''}")
     tell_partner(e)
+    if seen:
+        print(f"first GPUs: {seen}")
     print(f"{rid} started: pid {p.pid}; log {logf} (an sbatch command: it ends when its Slurm job ends)"
           + (f"; it starts when {', '.join(held)} {'are' if len(held) > 1 else 'is'} free of other `--on` runs (QUEUED / START in the log)" if held else ""))
     return 0
@@ -538,12 +595,12 @@ def status(resume: bool = False) -> int:
         rs = runs(d)
         live = [r for r, x in rs.items() if run_state(x)[0] == "live"]
         cs = [f"{x['n']} {x['kind']}{' FAILED' if x.get('failed') else ' differs' if x['tell'] else ''}" for x in partner.turns(d)[-4:] if x['kind'] != 'join']
-        print(f"{d.name}: {q.group(1)[:140] if q else '?'}\n  GPU-h {round(used(d), 2):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
+        print(f"{d.name}: {q.group(1) if q else '?'}\n  GPU-h {round(used(d), 2):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
               f"runs {len(rs)} ({len(live)} open: {' '.join(live) or '-'}); results {len(jsonl(d / 'results.jsonl'))}; "
               f"partner: {'; '.join(cs) or '-'}")
         if resume:                                     # after a compaction: where the researcher stood, from the notebook itself
             for ln in [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")][-4:]:
-                print(f"  {ln[:320]}")
+                print(f"  {ln}")
         shown += 1
     if not shown:
         print("no open investigation: `lab.py new \"<question>\" --goal \"<charter sentence>\" --budget <GPU-h>`")
@@ -786,9 +843,10 @@ def main(a: list) -> int:
         head, cmd = r[:i], r[i + 1:]
         r = head
         g, h, n, on = opt("--gpus", "0"), opt("--hours"), opt("--note", ""), opt("--on", "")
+        els = opt("--elsewhere", "")
         if h is None or not r:
-            return die("lab.py run E-NNNN --gpus N --hours H [--on host:gpu,...] [--note \"<why>\"] -- <cmd...>")
-        return run(r[0], int(g), float(h), n, cmd, on)
+            return die("lab.py run E-NNNN --gpus N --hours H [--on host:gpu,... | --elsewhere \"<why>\"] [--note \"<why>\"] -- <cmd...>")
+        return run(r[0], int(g), float(h), n, cmd, on, els)
     if c == "snap" and len(r) == 2:                            # the wrapper of a queued run, never by hand
         return snap(r[0], r[1])
     if c == "result" and len(r) >= 2:

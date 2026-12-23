@@ -150,3 +150,7 @@
   is still open. `lab.py prior E-NNNN "<method>"` asks at once.
   failures. Closed investigations' files go by the `Run scratch:` lines of this machine's block in process/sites.md (explained at its top): a
   new place that fills gets a line there. A file a later step needs and no open investigation names: a row in process/keep.jsonl (`{"path", "for", "until", "added"}`). The user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.
+  GPUs: only those this machine's block of process/sites.md gives the project. Its `First GPUs:` lines are the only record of which come before the
+  shared queue: the command looks at them at every launch, so change the line when the user changes the order or pauses a server, keep no
+  copy of it elsewhere, and never write down "not reachable" as a state. A run anywhere else while they are free needs `--elsewhere "<why>"`. On named GPUs add
+  the same in one line each. After a start or a compaction with no "# Resume" above: `bash hooks/session-start.sh . --all` (every record whole: Now, each

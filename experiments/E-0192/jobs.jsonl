@@ -168,3 +168,13 @@
 {"run_id": "E-0192-r41", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1886259": "COMPLETED"}, "from": "slurm.json", "end": 1798047581, "start": 1798045914, "gpu_h": 0.4631}
 {"run_id": "E-0192-r42", "event": "where", "where": "slurm"}
 {"run_id": "E-0192-r42", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1886260": "COMPLETED"}, "from": "slurm.json", "end": 1798047901, "start": 1798046087, "gpu_h": 0.5039}
+{"run_id": "E-0192-r43", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r43", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1886261": "COMPLETED"}, "from": "slurm.json", "end": 1798048167, "start": 1798046473, "gpu_h": 0.4706}
+{"run_id": "E-0192-r44", "exp": "E-0192", "event": "launch", "launched": "2026-12-24T02:51:10", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0192/runs/r44/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_LU2_0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh fLU2_0:LU2:HX1017'", "code_rev": "c2ae7002c2253d65", "git": "bea62ead2", "status": "running", "note": "step 7: exact model with only the mean law of DB7_u1's two-bit heads, seed set 0", "eta": "2026-12-24T03:39"}
+{"run_id": "E-0192-r44", "event": "started", "pid": 1349789}
+{"run_id": "E-0192-r45", "exp": "E-0192", "event": "launch", "launched": "2026-12-24T02:51:12", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0192/runs/r45/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_LU2_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh fLU2_1:LU2:HX1017'", "code_rev": "c2ae7002c2253d65", "git": "bea62ead2", "status": "running", "note": "step 7: exact model with only the mean law of DB7_u1's two-bit heads, seed set 1", "eta": "2026-12-24T03:39"}
+{"run_id": "E-0192-r45", "event": "started", "pid": 1349835}
+{"run_id": "E-0192-r44", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r44", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1886652": "COMPLETED"}, "from": "slurm.json", "end": 1798050594, "start": 1798048271, "gpu_h": 0.6453}
+{"run_id": "E-0192-r45", "event": "where", "where": "slurm"}
+{"run_id": "E-0192-r45", "exp": "E-0192", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1886653": "COMPLETED"}, "from": "slurm.json", "end": 1798050691, "start": 1798048445, "gpu_h": 0.6239}

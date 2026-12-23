@@ -1,0 +1,6 @@
+START 1798048164 n97
+[br185] rows 4 MF 4 Tmax 2048 per_row 72 MiB free 34.3 GiB need 0.3 GiB hook False
+[br185] done {"wall": 145.39826440811157, "steps": 1099, "rows": 4, "MF": 4, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1098}, "hook": false}
+[brj193] 4 state conversions, worst relative error 0.648; steps 1099
+SMK ok
+EXIT 0 1798048479
