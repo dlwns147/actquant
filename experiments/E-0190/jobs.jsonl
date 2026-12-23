@@ -388,3 +388,15 @@
 {"run_id": "E-0190-r63", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797985892, "from": "log", "start": 1797981306, "gpu_h": 1.2739}
 {"run_id": "E-0190-slurm-s5G_a", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T09:31:43+09:00"}
 {"run_id": "E-0190-slurm-s5G_b", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-23T09:32:26+09:00"}
+{"run_id": "E-0190-r67", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T09:50:56", "host": "gsai-login-2", "gpus": 1, "hours": 1.5, "log": "experiments/E-0190/runs/r67/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh r2_a 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/run190r2.sh c07 c00 c01 c02 c03'", "code_rev": "4d9459ecd619eaaf", "git": "8bd331608", "status": "running", "note": "plan x KV width: DB7 + RSR at KV2, 634 items, chunks 07 00 01 02 03", "eta": "2026-12-23T11:20"}
+{"run_id": "E-0190-r67", "event": "started", "pid": 2900929}
+{"run_id": "E-0190-r68", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T09:50:56", "host": "gsai-login-2", "gpus": 1, "hours": 1.5, "log": "experiments/E-0190/runs/r68/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh r2_b 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/run190r2.sh m1 m2 c04 c05 c06'", "code_rev": "4d9459ecd619eaaf", "git": "8bd331608", "status": "running", "note": "plan x KV width: DB7 + RSR at KV2, chunks 04 05 06 + 88 MATH items x 2 new seeds", "eta": "2026-12-23T11:20"}
+{"run_id": "E-0190-r68", "event": "started", "pid": 2900946}
+{"run_id": "E-0190-slurm-r2_b", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T10:10:49+09:00"}
+{"run_id": "E-0190-slurm-r2_a", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T10:10:50+09:00"}
+{"run_id": "E-0190-slurm-s5G_a", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 3784, "at": "2026-12-23T10:34:47+09:00"}
+{"run_id": "E-0190-slurm-s5G_b", "event": "done", "where": "slurm n94", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 3763, "at": "2026-12-23T10:35:09+09:00"}
+{"run_id": "E-0190-r65", "event": "where", "where": "local"}
+{"run_id": "E-0190-r66", "event": "where", "where": "local"}
+{"run_id": "E-0190-r65", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797989719, "from": "log", "start": 1797985676, "gpu_h": 1.1231}
+{"run_id": "E-0190-r66", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797989719, "from": "log", "start": 1797985676, "gpu_h": 1.1231}
