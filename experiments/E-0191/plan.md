@@ -74,3 +74,25 @@ Amended 12-23 before any step 3 / step 4 output (partner p5, all three points ta
  Step 4a: r21-r25 cancelled. The reference is now LOCAL: in every layer the twin reads the deployed row's own q, k, v, decay and gate, so e holds this layer's write error only. The first layer must be identical to the old recorder.
  Step 4a also splits e = gamma U + beta O_perp + mean + rest, with O_perp = the part of (O - U) orthogonal to U (resistance to updating). beta and gamma are estimated on half of the texts and their explained share is scored on the other half. A component with share < 1 % on held-out texts in every layer and |coefficient| not reproducible in sign is dropped.
  Step 4b injects gamma U, beta O_perp and the mean separately; "uncorrelated rest" may be concluded only if all three fail.
+
+## Step 4c: is the plan's push = systematic part + a common random part? (frozen 12-23 before output; suggested by step 4b, so post hoc until this passes)
+Step 4b, P minus A (all systematic parts): cue +0.32 (DB7) and +0.34 (HX1017), closing -0.74 and -0.71: the same leftover in both plans. HYPOTHESIS: the uncorrelated 98 % of the write error pushes every plan the same way (more re-check cues, less closing) and the systematic 2 % pushes back, twice as strongly in HX1017.
+(a) Direct: exact rows that receive F = the whole write error of the plan row, R = that error minus its systematic part, X = the rest taken from ANOTHER text's plan row (scaled to the head's size). Same 16 texts, 4,096 tokens.
+ Control: F must reproduce P (cue difference CI holds 0 or < 1/4 of |P - A|); else nothing below is read.
+ HOLDS if R's cue shift > 0 and closing shift < 0 with CI off 0 in both plans, and R(DB7) - R(HX1017) smaller than half of P(DB7) - P(HX1017) in both quantities. Else the additive picture is dropped.
+ X near R (within half) -> generic noise, not tied to the content; X absent or opposite -> content-tied.
+ Forecast: R cue +0.33, closing -0.7 in both; X same sign, larger.
+(b) Held-out plans W5S and HG7 (arms of step 4b; P known: cue 0.00 and -0.15, closing W5S +0.42): forecast for A = P minus the common leftover: W5S cue -0.33, closing +1.1; HG7 cue -0.48. PASSES if P - A of the cue is within 0.17-0.50 and of closing within -1.1 to -0.35 in both.
+Head 22.16 of HG7 (runaway) has its coefficients set to 0.
+Limit: forced text, maths; says what tilts the next token, not yet finishing.
+ Amended before output: (a) runs the first 2,048 tokens (1.2 steps/s with the per-step reference); P and A are cut to the same tokens for the comparison.
+
+## Step 5: does the GAIN decide who finishes, in free generation? (partner p6; frozen 12-23 before output)
+Why: the plan gap in the cue odds, DB7 - HX1017 +0.47, equals the gap of gain-only +0.47 (raw); plan minus gain-only is +0.245 (DB7), +0.245 (HX1017), +0.235 (HG7), +0.123 (W5S). So gain fails as the cause of each plan's absolute push but fits the DIFFERENCE between plans. Post hoc; forced text; every filtered closing probability there is 0.
+200 non-benchmark prompts x 2 seeds, cap 16,384, KV 3 bit. Arms: GH / GD = exact state x (1 + gamma_h) of HX1017 / DB7 at every write; HT / DT = deployed HX1017 / DB7 + RSR with its own gain taken out of the column scales (no bytes). References on the same prompts and seeds: EE (exact), RSR (HX1017), DBR (DB7); known closed: HX 47.2, DB7 33.8 %.
+Primary, closed by the cap (prompt bootstrap): add = GH - GD; trim = (RSR - DBR) - (HT - DT), the part of the plan gap that goes away.
+ GAIN CARRIES THE GAP: add > 0 with CI off 0 AND trim >= half of the gap (13.4) with CI off 0.
+ One of the two -> partial, with both numbers. Neither -> gain changes re-check odds, not finishing; dropped as a mediator.
+Beside: required keys, tokens, cue frequency, closed and graded right where a key exists. GH much below EE -> gain is itself damage.
+Before the full runs: one write's gamma after the trim must fall to < 1/3 of its size (check).
+Forecast: add +8, trim 6 (half). If HT finishes less than HX1017, the incumbent's advantage is a bias and not better memory.

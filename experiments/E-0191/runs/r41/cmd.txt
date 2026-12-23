@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95 bash experiments/E-0191/code/sjobcmd191.sh fsmoke 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191f.sh fs_add:add-HX1017:HX1017 fs_trim:trim-HX1017:HX1017 check'

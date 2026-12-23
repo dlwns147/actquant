@@ -1,0 +1,6 @@
+START 1798005868 n98
+[br190] rsr: 2 rows, 318 writes, codes changed 0.0737, error energy x 1.143
+[brt191] missing 0
+[brrs191] steps 159, |e|^2/|U|^2 0.0146, |rest|^2/|e|^2 1.0123, stored state reread max diff 0.0
+rssmoke ok
+EXIT 0 1798006075

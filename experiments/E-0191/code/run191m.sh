@@ -1,0 +1,7 @@
+#!/bin/bash
+# run191m.sh NAME:GAIN:ENGINEPLAN...: trim arms with the matrix gain (gainm191.py), specs/NAME.json -> out/f/NAME.jsonl; GAIN = add-PLAN | trim-PLAN. "check": gsmoke with DB7's gain trimmed, error of one write (brg191c.py)
+set -u; cd /SSD/actquant_rloop/E-0191; mkdir -p out/f logs; C=/SSD/actquant_rloop/work/rloop/experiments; [ "$E170_DM" = 1 ] || exit 2; export E190_LAM=32 TRITON_CACHE_DIR=/tmp/triton_191m PYTHONPATH=$C/E-0190/code:$C/E-0191/code:${PYTHONPATH:-}
+pl() { case $1 in DB7) echo /SSD/actquant_rloop/E-0189/plans/DB7.pt;; HX1017) echo /SSD/actquant_rloop/E-0183/plans/HX1017.pt;; *) echo /SSD/actquant_rloop/E-0190/plans/$1.pt;; esac; }
+for y in "$@"; do
+  if [ $y = check ]; then E93_MF=4 E168_PLAN=$(pl DB7) E191_GAIN=trim:DB7 python -u -c "import gainm191, runpy, sys; sys.argv = ['x', '--spec', 'specs/gsmoke.json', '--out', 'out/rep/gtrimm.jsonl']; runpy.run_path('$C/E-0191/code/brg191c.py', run_name='__main__')" > logs/gtrimm.log 2>&1 || { tail -n 20 logs/gtrimm.log | cut -c1-600; exit 1; }; grep "brg191c\|gainm191" logs/gtrimm.log; continue; fi
+  IFS=: read -r x g p <<< "$y"; export E93_MF=$(python3 -c "import json; print(len(json.load(open('specs/$x.json'))['rows']))"); E191_GAIN=${g/-/:} E168_PLAN=$(pl $p) python -u $C/E-0191/code/gainm191.py --spec specs/$x.json --out out/f/$x.jsonl > logs/f_$x.log 2>&1 || { tail -n 20 logs/f_$x.log | cut -c1-600; exit 1; }; grep "gainm191\|br190\]" logs/f_$x.log | tail -n 3 | cut -c1-250; echo "$x ok"; done

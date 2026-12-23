@@ -1,0 +1,10 @@
+START 1798007241 n92
+[gain191] add HX1017 steps 95 gamma mean -0.00568
+fs_add ok
+[gain191] layer 0: 32 heads trimmed
+[br190] rsr: 6 rows, 570 writes, codes changed 0.0677, error energy x 1.153
+[gain191] trim HX1017 steps 95 gamma mean -0.00568
+fs_trim ok
+[gain191] layer 0: 32 heads trimmed
+[brg191b] samples 6; twin max |log p diff| unsampled 0.0, in sampled steps 0.312; min |O-U|^2/|O|^2 2.94e-06
+EXIT 0 1798007623

@@ -1,0 +1,6 @@
+START 1798005084 n98
+[br190] rsr: 16 rows, 65520 writes, codes changed 0.0692, error energy x 1.138
+[brt191] missing 0
+[brin191] injected rows 64, steps 4095, |E|^2/|U|^2 2.15e-05
+in_DB7 ok
+EXIT 0 1798005745

@@ -1,0 +1,6 @@
+START 1798004927 n98
+[br190] rsr: 1 rows, 159 writes, codes changed 0.0734, error energy x 1.136
+[brt191] missing 0
+[brin191] injected rows 4, steps 159, |E|^2/|U|^2 0.000164
+insmoke ok
+EXIT 0 1798005072

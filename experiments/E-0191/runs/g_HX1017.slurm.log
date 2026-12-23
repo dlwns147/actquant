@@ -1,2 +1,6 @@
-START 1798003453 n92
-slurmstepd-n92: error: *** JOB 1878706 ON n92 CANCELLED AT 2026-12-23T14:24:39 ***
+START 1798003707 n92
+[br190] row 31: rsr from token 1
+[br190] rsr: 32 rows, 131040 writes, codes changed 0.0619, error energy x 1.150
+[brg191b] samples 252; twin max |log p diff| unsampled 0.0, in sampled steps 3.14; min |O-U|^2/|O|^2 5.23e-06
+g_HX1017 ok
+EXIT 0 1798004775
