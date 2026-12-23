@@ -1,0 +1,10 @@
+START 1797999135 n92
+[br190] row 125: rsr from token 1
+[br190] rsr: 80 rows, 327600 writes, codes changed 0.0556, error energy x 1.139
+[brt191] missing 0
+rep_DB7_1 ok
+[br190] row 125: rsr from token 1
+[br190] rsr: 80 rows, 327600 writes, codes changed 0.0519, error energy x 1.151
+[brt191] missing 0
+rep_HX1017_1 ok
+EXIT 0 1798000128

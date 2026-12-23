@@ -32,8 +32,28 @@ Primary, closed by the cap: cue effect = ((cHD - HD) + (HH - cDH)) / 2, prompt b
 Beside it: first stopping opportunity (first place either plan has h > 0; partner p3: r_H 214/400, r_D 163/400), tokens, realised cue frequency, entropy, fallbacks, required keys. Limit: C was named after a look at log p on these same prompts (not at outcomes per token).
 Forecast: cue effect about half the gap, neutral about 0. Cost about 5.4 GPU-h. No launch before the same-plan control of step 1 passes.
 
-## Step 2: sign
-Same prefixes also with layers 11/12/14 exact, layers 10-17 exact, and 19/20/22 exact as control; read the cue log-odds and the closing log-odds. Exact row + e and exact row - e, e = the plan's own accumulated state error, at shared prefixes; odd and even parts of the change in log-odds of </think> and in non-closing margins; then by layer group. Odd dominant -> a systematic push; even -> lost information.
+## Step 2: which layers' state error moves the cue and closing odds, and is it signed? (forced replay, frozen before output; independent of step 1b)
+32 non-benchmark maths prompts, one text each (16 written by r_H, 16 by r_D, thinking >= 4,096 tokens), 4,096 forced tokens. Plans HX1017 and DB7; KV 3 bit in every row. Arms: EX (exact decode state), P, P with layers 11/12/14, 10-17, 0-9, 19/20/22 exact, and EXp / EXm = exact row with the plan's own accumulated error added ONCE at token 2,048 with sign + / -.
+Read per token (code/brt191.py): raw log-odds of the cue set C, neutral set N, </think>; filtered masses; entropy; top 20.
+(a) shift: mean over tokens where C has log p > log 0.01 in EX of logit C (P - EX), per plan; D - H = the plan gap on identical text, prompt bootstrap. Same for N (control) and </think>.
+(b) place: share of DB7's cue shift removed when a block is made exact. PLACE = removes >= half with CI > 0 and more than the 19/20/22 control (CI > 0). Else distributed.
+(c) sign: over the 512 tokens after the injection, odd = (EXp - EXm) / 2, even = (EXp + EXm) / 2 - EX of the same logits. |odd| > |even| with odd CI off 0 -> a signed push that a width cost must carry; even larger -> loss of information, sign useless.
+Limits: long texts only (selected on >= 4,096 tokens); injection carries state error only, one time point; layers made exact change later layers' inputs.
+Forecast: DB7 raises the cue odds by about 0.1-0.2 over exact, HX1017 near 0; layers 10-17 carry most; odd part near 0, even part positive (loss of information).
+Cost about 1 GPU-h. Budget raised to 20 (10.6 used or reserved).
+
+## Step 2b: stored error, error that keeps arriving, or damaged history? (partner p4; frozen before its output; p4 had read one step 2 shard: P +0.297, +e -0.009, -e +0.007 on the cue odds for DB7)
+So the sign test of 2(c) may be read only where +e reproduces P's shift; otherwise it says nothing about sign, only that the one-time stored error does not produce the shift.
+2 x 2 at token 2,048, all arms holding the plan's accumulated state: history (KV cache and conv inputs) exact or the plan's x later writes exact or quantised: EXp, EXq, Ps, P, against EX. 32 texts, both plans.
+Read cue, neutral and closing log-odds shift from EX in 0-512, 512-1,024, 1,024-2,048 tokens after the switch. later-write effect = ((EXq - EXp) + (P - Ps)) / 2; history effect = ((Ps - EXp) + (P - EXq)) / 2; stored = EXp - EX. Primary: DB7, cue, 1,024-2,048. The largest with CI > 0 and >= half of P - EX is the driver; none -> shared.
+Forecast: later writes.
+Cue branch fallback (p4): report the mass moved outside the recipient's support before the first opportunity; if > 20 % of the moved mass and the cue swap wins, a shared-support swap comes before any claim on cue odds.
+
+## Step 2c: held-out plans (frozen before output)
+The cue account must order plans it was not built on. Known off-benchmark unfinished rates: HX1017 53.0, HG7 55.2, exact 56.0, DB7 67.5, W5E 68.8, W5S 69.2. Measure the cue shift from exact of HG7, W5S, W5E on the same 32 texts (EX and P rows).
+Forecast: HG7 cue shift below DB7's by >= 0.24 (half the D - H distance), CI off 0; W5S and W5E at least +0.10 and above HG7 with CI off 0.
+Both hold -> the cue shift orders all 5 plans. W5S or W5E near or below 0 -> the cue account does not cover them (another route to unfinished runs). HG7 near DB7 -> same.
+Beside it: closing odds, neutral, KL.
 
 ## Then
 A width rule only if the mediator is known, benchmark-free, and it predicts held-out joint interventions in sign and rough size. Budget 12 GPU-h.

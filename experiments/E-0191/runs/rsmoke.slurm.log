@@ -1,0 +1,6 @@
+START 1797998693 n92
+[br190] row 13: rsr from token 1
+[br190] rsr: 10 rows, 950 writes, codes changed 0.0583, error energy x 1.134
+[brt191] missing 0
+rsmoke ok
+EXIT 0 1797998988
