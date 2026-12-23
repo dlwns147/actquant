@@ -7,7 +7,9 @@ machine (the kit guard prints it when it refuses a download on a capped login no
 "Run scratch: <route> :: <folders> [:: <file names>]" = what the hourly check removes of a CLOSED investigation once no open one (code, commands,
 notebook, any project of the user) names its folder: two parts, the WHOLE folder (copies on a run host); three parts, only the files of 50 MB and
 more with these names, written down in the folder (a shared disk that also holds records; route `bash -c`): only kinds that can be made again and
-the user approved. Nothing else on the line: every word is a folder or a name. -->
+the user approved. The route must be the account that owns the files: those a container wrote as root go only through a container, e.g.
+`srun -Q --immediate=300 -p <cpu partitions> -q <no-GPU QOS> -c 1 docker run -i --rm -v /data/user:/data/user <image> bash -c` (mounted at the
+same path, or the check cannot tell which folders an open investigation names). Nothing else on the line: every word is a folder or a name. -->
 
 ## login-a  login01 login02
 - Session opened at: /home/user/proj

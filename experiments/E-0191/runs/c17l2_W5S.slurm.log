@@ -1,0 +1,8 @@
+START 1798033469 n98
+[cmp191] constants W5S_p2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 564.6312346458435, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 19.61006498336792, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0190/plans/W5S.pt", "graph": {"captured": 1, "failed": null, "replays": 2046}, "hook": false}
+[br190] rsr: 32 rows, 65504 writes, codes changed 0.0542, error energy x 1.117
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 11.1; min |O-U|^2/|O|^2 5.08e-06
+[cmp191] W5S_p2: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0022, 0.0828, 0.5796], codes changed before RSR [0.015, 0.059, 0.1708]; share of the correction let through by the grid, percentiles 5 50 95 [0.358, 0.635, 0.982]
+law W5S_p2 ok
+EXIT 0 1798034107

@@ -67,8 +67,8 @@ for g in "$@"; do for p in $g; do [ -e "$p" ] || continue
 # `:: <names>`: only the files of LARGE and more whose name is one of these; what else the folder holds (logs, scores, code) stays.
 LARGE = 51200                                          # KB
 LARGE_LIST = r'''
-n=$1; shift; names=("${@:1:n}"); shift "$n"; w=(); for x in "${names[@]}"; do w+=(-o -name "$x"); done; w=("${w[@]:1}")
-big() { find "$1" -xdev -type f -user "$(id -u)" -size +KBk \( "${w[@]}" \) "${@:2}"; }
+n=$1; shift; names=("${@:1:n}"); shift "$n"; OF="-user $(id -u)"; w=(); for x in "${names[@]}"; do w+=(-o -name "$x"); done; w=("${w[@]:1}")
+big() { find "$1" -xdev -type f $OF -size +KBk \( "${w[@]}" \) "${@:2}"; }
 if [ "$DO" = remove ]; then                              # the folders as they were checked: never expanded again; the files as they were listed
   for p in "$@"; do
     l=$(mktemp) && big "$p" -printf '%s\t%TY-%Tm-%Td\t%P\0' > "$l" || exit 9
@@ -76,7 +76,8 @@ if [ "$DO" = remove ]; then                              # the folders as they w
     while IFS=$'\t' read -r -d '' s d f; do [ "$(stat -c %s "$p/$f")" = "$s" ] && rm -f -- "$p/$f" || exit 9; done < "$l"
     rm -f "$l"; done; exit 0; fi
 for g in "$@"; do for p in $g; do [ -d "$p" ] && [ ! -L "$p" ] || continue
-  k=$(big "$p" -printf '%k\n' 2>/dev/null | awk '{s+=$1} END {print s+0}'); [ "$k" -gt 0 ] || continue
+  read -r k o < <(OF=; big "$p" -printf '%U %k\n' 2>/dev/null | awk -v u="$(id -u)" '$1 == u {k += $2; next} {o += $2} END {print k+0, o+0}')
+  if [ "$k" = 0 ]; then [ "$o" = 0 ] || printf '%s\tforeign\t%s\n' "$p" "$o"; continue; fi    # none this account may remove: said, not passed over
   r=$(find "$p" -mmin -1440 -print -quit 2>&1)           # an error counts as recent: not looked through, not removed
   printf '%s\t%s\t%s\n' "$p" "${r:+recent}" "$k"; done; done
 '''.replace("KBk", f"{LARGE - 1}k")
@@ -163,7 +164,7 @@ def scratch() -> int:
     listed there; a folder is removed only when its investigation is closed with no check owed, no run of any investigation is live
     or names it, no open investigation names it (`reads`), process/keep.jsonl does not keep it, nothing under it changed in 24 h and unused.py finds
     it unused there. A third part, `:: <file names>...` (kinds the user approved, e.g. model-*.safetensors), removes only the files of 50 MB and
-    more with such a name and writes them down in the folder: for shared disks, where the folder also holds records (route `bash -c`).
+    more with such a name and writes them down in the folder: for shared disks, where the folder also holds records (route `bash -c`; files a container wrote as root need a route that is root there).
     Fails closed: an unreachable host or an unknown folder stays. One line per route: removed, freed, kept. The one owner of investigations'
     files; a project's own process/site_cleanup.sh is left with its machine's temporary files (12-23: those scripts asked for a report.md no lab
     investigation has, so nothing closed since 12-20 was ever removed)."""
@@ -208,7 +209,7 @@ def scratch() -> int:
             print(f"run scratch: unreadable line `{spec}` (`<route> :: <glob>...`)")
             continue
         try:
-            r = subprocess.run(shlex.split(route) + listing, input=LARGE_LIST if files else SCRATCH_LIST, capture_output=True, text=True, timeout=600)
+            r = subprocess.run(shlex.split(route) + listing, input=LARGE_LIST if files else SCRATCH_LIST, capture_output=True, text=True, timeout=1800)
         except (OSError, subprocess.TimeoutExpired) as e:
             print(f"run scratch {route}: not reached ({type(e).__name__}); nothing removed")
             continue
@@ -218,7 +219,7 @@ def scratch() -> int:
         if r.returncode:
             print(f"run scratch {route}: not reached (rc {r.returncode} {r.stderr.strip()[:120]}); nothing removed")
             continue
-        go, kept, kb = [], {}, 0
+        go, kept, kb, foreign = [], {}, 0, []
         for ln in r.stdout.splitlines():
             path, recent, size = (ln.split("\t") + ["", "", "0"])[:3]
             m = re.match(r"(E-\d+)", Path(path).name)
@@ -227,8 +228,10 @@ def scratch() -> int:
                    else "check owed" if (Path("experiments") / e).is_dir() and lab.pending(Path("experiments") / e)
                    else "named by a live run or kept" if any(n and (path in n or n.rstrip("/") in path) for n in names if len(n) > 8)
                    or any(re.search(re.escape("/".join(Path(path).parts[-2:])) + r"(?!\d)", n) for n in names)      # the same folder under another mount
-                   else "named by an open investigation" if not recent and wanted(path)
-                   else "changed in 24 h" if recent else "")
+                   else "named by an open investigation" if recent != "recent" and wanted(path)
+                   else "of another account" if recent == "foreign" else "changed in 24 h" if recent else "")
+            if why == "of another account":
+                foreign.append(int(size))
             if why:
                 kept[why] = kept.get(why, 0) + 1
             else:
@@ -252,7 +255,9 @@ def scratch() -> int:
                 else:
                     removed, kb = len(free), sum(s for _, s in free)
         print(f"run scratch {route}{' (' + ' '.join(files) + ')' if files else ''}: {removed} removed, {kb / 1048576:.1f} GB freed; kept "
-              + (", ".join(f"{n} {w}" for w, n in sorted(kept.items())) or "none"))
+              + (", ".join(f"{n} {w}" for w, n in sorted(kept.items())) or "none")
+              + (f"; NOT removable by this route: {sum(foreign) / 1048576:.1f} GB of closed investigations, written by another account (a route that "
+                 "is that account: top of the template's templates/sites.md)" if foreign else ""))
     Path("process/scratch.tmp").write_text(f"{time.strftime('%Y-%m-%d %H:%M')}\n" + "".join(x + "\n" for x in report))
     os.replace("process/scratch.tmp", "process/scratch.txt")
     return 0

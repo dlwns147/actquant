@@ -220,3 +220,23 @@ Primary: closed by 16,384 (all 200) and right (160 maths). Deployed: closed W5S 
  HX: if HX1017 owes its closing to its own law, HX - HX1017 falls towards exact (-3.4) or below; if HX rises, the law was harmful there too.
  A blow-up (state above 3 x exact, or no finite text) makes the arm void, not a loss.
 WX and HX first; DX only if WX is not 'not the cause'.
+
+### Amendments after partner p13 (12-23 22:46, before any output of step 18 or free run of 17c was read)
+Step 18: LOCAL needs also: (last 64 minus the text's own mean control window), plan - HX1017, <= -0.7 with CI below 0, on texts that have a control window. If the last-64 contrast passes but this one does not: ORDINARY DEFICIT (no ending-specific price). A NOT LOCAL result covers this one ending, not other ways out. LOCAL is priced only after it predicts free closing from identical prefixes.
+Step 17c: decisive for the allocation question = (WX - W5S) - (HX - HX1017), closed and right, item bootstrap. SLOW UPDATE verdicts are renamed 'WRITE LAW' (a, b, c move together): GAP CLOSES if this is >= half of the deployed gap (16.4 closed) with CI above 0; both gain alike = codec improvement only, the allocation question stays; if the gap closes, next arm = the same with ah = 0. A null tests this correction only (its replay error is larger).
+
+### 2026-12-23 22:51 (user): step 17 is withdrawn unrun (an allocation swap; does not name a mechanism). Step 17c: arms WX and HX only.
+
+## Step 19 (frozen 2026-12-23 22:59, before any output; no free run of WX / HX read yet): which part of W5S's write error lowers the leaving on ONE text? Widths fixed.
+Step 18: on the exact model's own texts W5S gives the last 64 tokens before </think> -2.59 [-3.19, -1.99] nats against HX1017, beyond its ordinary windows. Same 98 texts, same batch, W5S widths, write law changed: W5S_p2 (all of a, b, c compensated), W5S_oa (only the loss of old content, ah), W5S_ou (only the weak update, bh, ch); HX1017_p2 beside it.
+Endpoint: d(arm) = (last 64 - own control windows), arm - HX1017 deployed; recovery = d(arm) - d(W5S), item bootstrap.
+ LAW: recovery(p2) >= 1.3 (half) with CI above 0. PART: the same for oa or ou alone (both may pass). NOT THE LAW: upper CI of recovery(p2) < 1.3: then the noise, or the heads' error in another form, carries it.
+ Link to free runs: LAW here must go with WX - W5S up in free closing; if one moves and the other does not, the last-64 quantity is not a cause measure.
+ Caveat: oa and ou are parts of constants fitted together; their own law was not measured. Forecast: p2 1.5, ou 1.2, oa 0.3.
+Cost 4 x 0.25 GPU-h.
+
+## Step 20 (frozen 2026-12-23 23:05, before any output): is the deficit of step 18 a real loss of leaving, or another wording? (Codex, consult 1223-2305)
+px3.py (exploratory, no reference token): expected closings on the forced texts, sum of raw p(</think>): W5S / HX1017 0.73 [0.65, 0.83], but W5S / exact 1.71 [1.26, 2.32], and at the true close p = 0.53 W5S, 0.54 exact, 0.65 HX1017. So the symbol itself is NOT lower than in the exact model; the deficit against exact is in the tokens that lead to it, which may be wording.
+The same 98 texts forced to 64 tokens before </think>, then free up to 1,024 tokens, 2 seeds, 4 readers: exact, HX1017, W5S, DB7. Endpoint: closed within 1,024 tokens, item bootstrap.
+ REAL: W5S - HX1017 <= -10 points, CI below 0, and W5S - exact CI below 0. AGAINST HX ONLY: the first but not the second (then HX1017 is the one that leaves too easily, and W5S's free-run fault is elsewhere). WORDING: lower CI of W5S - HX1017 > -10: the step 18 quantity is not a measure of leaving and is dropped as a price.
+Forecast: exact 75, HX 85, W5S 60, DB7 75. Cost 4 x 0.3 GPU-h.

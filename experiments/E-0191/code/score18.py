@@ -22,5 +22,6 @@ o['texts']=len(T)
 for p in ('HX1017','W5S','DB7'): o[p+' LLR last 64']=ci(seg(p,64)); o[p+' last token </think>']=ci(seg(p,1)); o[p+' control 64']=ci(np.nan_to_num(ctl(p,64)))
 for p in ('W5S','DB7'):
     o[p+' - HX1017']={f'last {w}':ci(seg(p,w)-seg('HX1017',w)) for w in (1,4,16,64,128,256,512)}; o[p+' - HX1017']['control 64']=ci(np.nan_to_num(ctl(p,64)-ctl('HX1017',64)))
-    q=o[p+' - HX1017']['last 64']; o[p+' verdict']='LOCAL' if q[0]<=-0.7 and q[2]<0 else 'NOT LOCAL' if q[1]>-0.7 else 'UNDECIDED'
+    u=np.isfinite(ctl(p,64)); x=np.where(u,(seg(p,64)-np.nan_to_num(ctl(p,64)))-(seg('HX1017',64)-np.nan_to_num(ctl('HX1017',64))),0); bb=[x[b].sum()/max(u[b].sum(),1) for b in BS]; f=[round(float(v),3) for v in (x.sum()/u.sum(),*np.percentile(bb,[2.5,97.5]))]; o[p+' last 64 minus control, against HX1017']=f+[int(u.sum())]
+    q=o[p+' - HX1017']['last 64']; o[p+' verdict']=('LOCAL' if f[0]<=-0.7 and f[2]<0 else 'ORDINARY DEFICIT') if q[0]<=-0.7 and q[2]<0 else 'NOT LOCAL' if q[1]>-0.7 else 'UNDECIDED'
 print(json.dumps(o,indent=1)); json.dump(o,open(O+'results/step18.json','w'),indent=1)

@@ -1,0 +1,4 @@
+# Mine before Codex: why does W5S lower 'this is finished'?
+1. The deficit sits on rare, decisive tokens that the state must raise after the work is complete. Ordinary tokens are better in W5S: an average output error buys many small gains and pays with few large losses. Cost should weigh the rare transition, not the mean.
+2. Mechanism candidates: (a) heads that carry a phase signal (derive -> done) are slow because large steps are lost in coarse grids (gain rises with step size): the phase switch is a small coherent change riding on a large old state; (b) old content (derivation mode) not decayed enough.
+3. Test at fixed widths: step 19 (law parts). Then restore ONE part of the state error (exact - W5S) in time: only the last 512 tokens' error, by exact writes from t = c - 512: tells memory length of the damage. Then per layer block.
