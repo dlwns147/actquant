@@ -1,0 +1,14 @@
+START 1798001002 n94
+[br190] row 8: rsr from token 49
+[br190] rsr: 6 rows, 474 writes, codes changed 0.0599, error energy x 1.133
+[brt191] missing 0
+swsmoke ok
+[br190] row 78: rsr from token 2049
+[br190] rsr: 48 rows, 163792 writes, codes changed 0.0576, error energy x 1.137
+[brt191] missing 0
+sw_DB7_0 ok
+[br190] row 78: rsr from token 2049
+[br190] rsr: 48 rows, 163792 writes, codes changed 0.0532, error energy x 1.150
+[brt191] missing 0
+sw_HX1017_0 ok
+EXIT 0 1798001840

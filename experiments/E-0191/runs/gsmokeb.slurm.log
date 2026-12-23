@@ -1,0 +1,6 @@
+START 1798003496 n92
+[br190] row 3: rsr from token 1
+[br190] rsr: 4 rows, 636 writes, codes changed 0.0708, error energy x 1.136
+[brg191b] samples 6; twin max |log p diff| unsampled 0.0, in sampled steps 0.352; min |O-U|^2/|O|^2 3.93e-06
+gsmoke ok
+EXIT 0 1798003683

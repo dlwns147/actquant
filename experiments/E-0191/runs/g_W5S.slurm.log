@@ -1,0 +1,6 @@
+START 1798003708 n92
+[br190] row 31: rsr from token 1
+[br190] rsr: 32 rows, 131040 writes, codes changed 0.0538, error energy x 1.147
+[brg191b] samples 252; twin max |log p diff| unsampled 0.0, in sampled steps 13.4; min |O-U|^2/|O|^2 4.6e-06
+g_W5S ok
+EXIT 0 1798004611

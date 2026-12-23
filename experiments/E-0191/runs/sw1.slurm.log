@@ -1,0 +1,10 @@
+START 1798001128 n97
+[br190] row 78: rsr from token 2049
+[br190] rsr: 48 rows, 163792 writes, codes changed 0.0576, error energy x 1.138
+[brt191] missing 0
+sw_DB7_1 ok
+[br190] row 78: rsr from token 2049
+[br190] rsr: 48 rows, 163792 writes, codes changed 0.0531, error energy x 1.150
+[brt191] missing 0
+sw_HX1017_1 ok
+EXIT 0 1798002036

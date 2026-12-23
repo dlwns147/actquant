@@ -55,5 +55,22 @@ Forecast: HG7 cue shift below DB7's by >= 0.24 (half the D - H distance), CI off
 Both hold -> the cue shift orders all 5 plans. W5S or W5E near or below 0 -> the cue account does not cover them (another route to unfinished runs). HG7 near DB7 -> same.
 Beside it: closing odds, neutral, KL.
 
+## Step 3: text or reader? (ideas i1, design author; frozen before output)
+Free texts of five plans (80 maths prompts each, seed 0, full length) are read by the EXACT state; each plan's own reading of its text is already saved. Quantity: expected closes per 1,000 thinking tokens = mean raw p(</think>), all tokens pooled, prompt bootstrap of the log ratio.
+TEXT DRIFT if the exact reader's rate on W5S text is below that on HX1017 text (CI of the log ratio off 0), same for DB7: the plans write texts that even an exact model would not close; every cost read on somebody else's text is blind to it.
+READING if the exact reader does not separate them and the plan's own reading does. Neither -> closing readiness is not the quantity.
+Known by construction: a text that closed has a high rate at its end, so rates are also reported without the last 32 tokens and in windows 0-2,048, 2,048-8,192, 8,192+. The primary excludes the last 32 tokens.
+Forecast: text drift for both; ratio about 0.6.
+
+## Step 4: is the renewed error a signed GAIN on the memory? (ideas i1, outside + decision authors; mine: a signed mean effect)
+At sampled writes, error of one write e = stored(after) - exact update of the stored state (twin row, same inputs). Per layer and head: gamma = <e, U> / <U, U> (U = exact update), share of |e|^2 explained by gamma U, by the time-mean of e, and the rest. Plans HX1017, HG7, DB7, W5S, W5E.
+Then inject into the exact row at every write only gamma_h U, or only the mean, and read the cue and closing shifts. GAIN holds if gamma-only gives >= half of DB7's +0.22 and of HX1017's -0.19. Else the uncorrelated rest.
+
 ## Then
 A width rule only if the mediator is known, benchmark-free, and it predicts held-out joint interventions in sign and rough size. Budget 12 GPU-h.
+
+Amended 12-23 before any step 3 / step 4 output (partner p5, all three points taken):
+ Step 3: the per-token recorder was bypassed (rows without RSR), so both readers use the ordinary record st[.][1] = raw log p(</think>); endpoint and rule unchanged. The 12 exact texts must agree between their own record and the exact reader (check).
+ Step 4a: r21-r25 cancelled. The reference is now LOCAL: in every layer the twin reads the deployed row's own q, k, v, decay and gate, so e holds this layer's write error only. The first layer must be identical to the old recorder.
+ Step 4a also splits e = gamma U + beta O_perp + mean + rest, with O_perp = the part of (O - U) orthogonal to U (resistance to updating). beta and gamma are estimated on half of the texts and their explained share is scored on the other half. A component with share < 1 % on held-out texts in every layer and |coefficient| not reproducible in sign is dropped.
+ Step 4b injects gamma U, beta O_perp and the mean separately; "uncorrelated rest" may be concluded only if all three fail.
