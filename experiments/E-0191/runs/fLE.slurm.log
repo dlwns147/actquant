@@ -1,0 +1,6 @@
+START 1798018268 n98
+[lin191] step 8000: median head norm 0.77, largest 30.3
+[lin191] step 16000: median head norm 0.777, largest 127
+[lin191] W5E layers 24
+fLE_0 ok
+slurmstepd-n98: error: *** JOB 1881904 ON n98 CANCELLED AT 2026-12-23T19:10:08 ***

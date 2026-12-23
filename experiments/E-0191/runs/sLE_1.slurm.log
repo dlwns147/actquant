@@ -1,0 +1,4 @@
+START 1798019141 n98
+grep: logs/f_fLE_1.log: binary file matches
+fLE_1 ok
+EXIT 0 1798021429

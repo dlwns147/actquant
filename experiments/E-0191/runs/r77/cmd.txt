@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh sLH_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh fLH_1:HX1017:HX1017'

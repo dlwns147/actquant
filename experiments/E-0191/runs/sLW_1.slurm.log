@@ -1,0 +1,6 @@
+START 1798019382 n98
+[lin191] step 8000: median head norm 0.78, largest 30.2
+[lin191] step 16000: median head norm 0.788, largest 431
+[lin191] W5S layers 24
+fLW_1 ok
+EXIT 0 1798021685

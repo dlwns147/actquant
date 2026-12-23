@@ -1,0 +1,10 @@
+START 1798017225 n99
+[lin191] step 200: median head norm 0.786, largest 19.5
+[lin191] step 1000: median head norm 0.757, largest 22.9
+[lin191] W5S layers 24
+fslin ok
+[lin191] step 8000: median head norm 0.784, largest 30.2
+[lin191] step 16000: median head norm 0.782, largest 465
+[lin191] W5S layers 24
+fLW_0 ok
+slurmstepd-n99: error: *** JOB 1881827 ON n99 CANCELLED AT 2026-12-23T18:52:09 ***

@@ -22,3 +22,13 @@ Failed as width costs: absolute and residual-scaled output error, gradient Eq. 8
 Tools: two-engine mixer with any split of the law; exact state per layer from any token; state copy / injection; per-token recorder; forced replay ~5 min per 128 rows x 4,096.
 Nearest published: 2606.00206 (weight quantisation, cue tokens), 2612.29580 (bf16 state, slow heads, lost decay), 2611.12127 (stochastic rounding removes bf16 lengthening), 2611.37751 RTAQ, 2610.19934.
 Questions for the authors: what single mechanism covers BOTH DB7 (cue shift) and W5S (none), and what cheap intervention separates it from its strongest rival?
+
+# Added 12-23 19:05 (after steps 3-10b; numbers = % finished by 16,384, 200 non-benchmark prompts x 2 seeds)
+Deployed: exact 43.8, HX1017 47.2, HG7 45.8, DB7 33.8, W5E 31.5, W5S 30.8. Finished AND right, 160 maths: 20.0, 21.9, 21.6, 13.8, 12.8, 11.2.
+8. Text, not reader: the exact state reading W5S's own text expects closing at 0.27 [0.08, 0.73] of the rate on HX1017's text. In unfinished texts it expects almost no close (0.006-0.039 per 16k tokens).
+9. No trap: unfinished runs are not runs whose state blew up.
+10. One write: 2-bit heads lose old content at 4 % per token (kept 0.60 / 0.42 / 0.28 after 16 / 32 / 64 tokens, then flat ~0.25). Slow heads (> 2 bit) keep old content whole for 256 tokens, but lose ~1/4 of each new write and of the decay (published: 2610.15709, 2612.29580). 87-98 % of the error energy is unsystematic.
+11. Gain-only (exact state x per-head shrink): HX1017 53.5, HG7 49.5, W5E 46.2, DB7 40.8, W5S 38.2. Gaps agree with deployed among four plans, not with W5E (forecast failed). Block test: HX1017's stronger forgetting in layers 7-10, 15, 16 carries 11.0 [7.5, 14.8] of its 15.3 over W5S; layers 4-6, 11-14 carry 0.0 of DB7's loss.
+12. W5S -> W5E: 43 slow early heads go from ~60 % of updates lost to ~5 %; deployed finishing +0.75 [-3.0, 4.5].
+13. Running: the linear law of a write (old content, decay, new write apart) in the exact state for all five plans.
+Never examined: WHICH information in the state is lost when a run goes on without end, and at which point of the text.

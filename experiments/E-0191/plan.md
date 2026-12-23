@@ -165,3 +165,12 @@ All 16 texts of step 10b are maths reasoning. Same probe (run191s.sh) on 16 othe
 - NOT TASK-SPECIFIC if, for every kind, the class medians of a (2-bit) and b, c (slow) lie within 0.75-1.33 x maths and the head-by-head r with maths is >= 0.9 for b and c. Specific for a kind that breaks either. Small samples: 4 texts per kind; maths split into groups of 4 gives the spread to compare with.
 - This is the LOSS only. Whether the same loss harms another task's answers is a separate question (free runs).
 - Forecast: 2-bit a the same (+-5 %); slow b, c within 25 %, prose and talk nearer the edge.
+
+## Step 14: WHERE in the text is the chance to finish lost? (consult 1223-1905; frozen 12-23 19:12 clock, before output)
+Plan P writes the text until token t, HX1017 (deployed) reads that text from the start and goes on with a fresh seed to 16,384. V_P(t) = % finished; V_P(0) = HX1017 deployed 47.2, V_P(16,384) = P deployed (DB7 33.8, W5S 30.8). The steps of V_P add up to the deployed gap. P = DB7, W5S, and HX1017 itself (sham); t = 512, 2,048, 6,144; the saved 200 prompts x 2 seeds; runs closed before t count as closed without a rerun.
+- VALID if the sham stays within 5 points of 47.2 at every t (its expected value is constant). Baseline for every comparison = the mean of 47.2 and the sham at the same t.
+- Share lost by t = (baseline - V_P(t)) / deployed gap. EARLY: >= 1/2 by 2,048 with CI off 0. LATE: <= 1/4 by 6,144. Else SPREAD: lost all along.
+- EARLY -> fine localisation in the first 2,048 tokens (which sentence). SPREAD -> no decisive moment assumed; events of one kind pooled over the text (re-opened branch, repeated check, re-derived result), not single drops. LATE -> what the state holds at 6,144+ (old results against abandoned branches).
+- Check: handover to the same plan with the ORIGINAL seed gives the original text back.
+- Forecast: SPREAD, about 1/4 lost by 2,048 and 1/2 by 6,144, both plans.
+- Amended 12-23 19:38, before any handover output was read (partner p10): the pooled verdict stays; beside it the same table per task (160 maths, 40 struct prompts; score14t.py), each with its own sham. Reason: 17 of HX1017's 19 extra closures over DB7 at 2,048 are puzzles, 40 of 54 at the end are maths. Maths lost by 2,048 -> look at early reasoning though nobody has closed; tasks with different verdicts -> located separately, no common mechanism assumed; both recovered -> late reasoning. Struct has 40 prompts: its CI is wide, no EARLY / LATE claim unless the CI allows it.

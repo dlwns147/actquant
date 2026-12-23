@@ -1,0 +1,9 @@
+START 1798020616 n99
+[linq191] gtest HK 32: state rel diff 6.92e-07, output rel diff 3.04e-03 (bf16 rounding 4e-3), queue 1.2e-07 0.0e+00, off row unchanged True, 0.21 ms per layer-step of 64 rows
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[linq191] step 200: median head norm 0.765, largest 18.9
+[linq191] step 1000: median head norm 0.797, largest 23.4
+[linq191] W5S layers 24
+fslinq ok
+EXIT 0 1798020784

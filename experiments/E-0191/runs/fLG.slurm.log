@@ -1,0 +1,6 @@
+START 1798018358 n99
+[lin191] step 8000: median head norm 0.714, largest 30.7
+[lin191] step 16000: median head norm 0.689, largest 365
+[lin191] HG7 layers 24
+fLG_0 ok
+slurmstepd-n99: error: *** JOB 1881905 ON n99 CANCELLED AT 2026-12-23T19:10:08 ***
