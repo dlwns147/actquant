@@ -295,7 +295,7 @@ def maintain(lines: list, gpu: str = "") -> int:
     lab researchers never ran watch.py, so the check inside the wait never ran: no kit from 16:05, records uncommitted). Wakes nobody.
     Besides check()'s parts: the records are committed and pushed (not while git is busy or the researcher has staged changes), and what needs an act goes to process/check_news.txt."""
     out = []
-    g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=100)
+    g = lambda *x, timeout=100: subprocess.run(["git", *x], capture_output=True, text=True, timeout=timeout)
     own = ["process/maint.lock", "process/reconcile.lock", "process/news.lock", "process/decisions.lock", "process/maint_fail.json",
            "process/owner.json", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", "process/maint_stamp", "process/check_news.txt", "process/status.txt"]
     try:
@@ -313,7 +313,13 @@ def maintain(lines: list, gpu: str = "") -> int:
                     c = g("commit", "-qm", f"records {time.strftime('%Y-%m-%d %H:%M')} (hourly)")
                     out.append("records committed" if c.returncode == 0 else f"COMMIT FAILED: {(c.stderr or c.stdout).strip()[:200]}")
             if g("rev-list", "--count", "@{u}..HEAD").stdout.strip() not in ("", "0"):
-                p = g("push", "-q")
+                for t in (30, 30, 100):                  # a connection to the remote that hangs is opened anew (12-23: three hours unpushed)
+                    try:
+                        p = g("push", "-q", timeout=t)
+                        break
+                    except subprocess.TimeoutExpired:
+                        if t == 100:
+                            raise
                 out.append("pushed" if p.returncode == 0 else f"PUSH FAILED: {(p.stderr or p.stdout).strip()[:200]}")
     except (OSError, subprocess.TimeoutExpired) as e:
         out.append(f"GIT FAILED ({type(e).__name__})")

@@ -1,0 +1,1 @@
+{"at": 67312, "last": "selection artefact; it does not test transfer to reads farther than the 64-read horizon or to other histories (the stab185 static/causal bases, which do that, capture much less). ana: results/fc.json\n"}

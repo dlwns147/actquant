@@ -1,0 +1,4 @@
+START 1798024353 n98
+/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh: line 7: logs/f_fLS_0.log: Disk quota exceeded
+tail: cannot open 'logs/f_fLS_0.log' for reading: No such file or directory
+EXIT 1 1798024355

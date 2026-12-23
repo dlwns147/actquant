@@ -1,0 +1,17 @@
+START 1798022182 n99
+[br185] 1054s steps 14370 live 130 13.86 steps/s
+[br185] 1114s steps 15217 live 129 13.88 steps/s
+[br185] 1174s steps 16078 live 123 13.90 steps/s
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/br190.py", line 87, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 170, in main
+    with open(a.out, 'w') as f:
+         ^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: 'out/ho/ho_7.jsonl'
+[d170] DM 1 joins {"rows": 200, "layers_checked": 4800} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+EXIT 1 1798023449

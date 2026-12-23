@@ -1,0 +1,17 @@
+START 1798023046 n98
+[br185] 1115s steps 14460 live 128 13.18 steps/s
+[br185] 1175s steps 15261 live 126 13.19 steps/s
+[br185] 1235s steps 16061 live 121 13.20 steps/s
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/br190.py", line 87, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 170, in main
+    with open(a.out, 'w') as f:
+         ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/ho/ho_11.jsonl'
+[d170] DM 1 joins {"rows": 200, "layers_checked": 4800} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+EXIT 1 1798024378

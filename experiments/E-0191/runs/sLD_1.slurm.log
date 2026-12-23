@@ -1,0 +1,6 @@
+START 1798020916 n98
+[lin191] step 8000: median head norm 0.709, largest 30
+[lin191] step 16000: median head norm 0.679, largest 247
+[lin191] DB7 layers 24
+fLD_1 ok
+EXIT 0 1798023195

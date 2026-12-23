@@ -4,7 +4,9 @@ from other models are input, never a gate; checks sit on results, not on intenti
 checks; it decides nothing. Run from the project root.
 
   lab.py new "<question>" --goal "<charter sentence it serves>" --budget <GPU-h>   -> experiments/E-NNNN/log.md (prints the id); starts `prior`
-  lab.py prior E-NNNN            one Codex call: has published work already answered its question (prior/kN/answer.md)? Input only; again after a rewrite
+  lab.py prior E-NNNN ["<method>" | kN]   one Codex call: has published work already answered its question, or done this method (prior/kN/answer.md)?
+                                 Input only. Starts by itself: at `new`, after the question is rewritten, and when the notebook settles on a
+                                 method (the hourly check: `look`); by hand only to ask at once or again (kN: a failed one)
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
   lab.py run E-NNNN --gpus N --hours H [--on host:gpu,...] [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted word = a shell line)
                                  --on: the run owns those GPUs from start to end (a lock per host:gpu, shared by every project of this
@@ -94,8 +96,9 @@ def new(q: str, goal: str, budget: float) -> int:
     ns = [int(m.group(1)) for p in Path("experiments").glob("E-*") if (m := re.fullmatch(r"E-(\d+)", p.name))]
     e = f"E-{(max(ns) if ns else 0) + 1:04d}"
     d = Path("experiments") / e
-    for s in ("code", "runs"):
+    for s in ("code", "runs", "prior"):
         (d / s).mkdir(parents=True, exist_ok=True)
+    (d / "prior" / "seen.json").write_text('{"at": 0}\n')      # look() reads the notebook from its first line
     (d / "log.md").write_text(f"# {e} (lab investigation)\n- Question: {q.strip()}\n- Goal line: {goal.strip()}\n"
                               f"- Budget: {budget:g} GPU-h\n- Opened: {now()}\n\n## Notebook\n")
     print(e)
@@ -138,18 +141,117 @@ def prior_done(d: Path) -> Path | None:
     return None
 
 
-def prior(e: str) -> int:
-    """Has published work already answered the question? One call with nothing else to do (12-23: asked alone it found the paper on 4 of 4
-    answered questions; beside other tasks it was skipped, work/1223-problem-test, work/1222-papers)."""
+def near(core: str, to: Path, n: int = 40) -> None:
+    """near.md: the papers the project has on file (knowledge/literature/map.jsonl) nearest to a sentence by its words (BM25), one row each
+    (12-23: the overlapping paper was on file and nobody read the file; 40 rows, since it ranked 8th to 19th)."""
+    import collections
+    import math
+    recs: dict = {}
+    for r in jsonl(Path("knowledge/literature/map.jsonl")):
+        if isinstance(r, dict):
+            recs.setdefault(str(r.get("id") or r.get("title")), {}).update({k: v for k, v in r.items() if v})
+    if not recs:
+        return
+    docs = {i: collections.Counter(re.findall(r"[a-z]+", json.dumps(r).lower())) for i, r in recs.items()}
+    df = collections.Counter(w for c in docs.values() for w in c)
+    size = {i: sum(c.values()) for i, c in docs.items()}
+    mean = sum(size.values()) / len(docs)
+    words = set(re.findall(r"[a-z]+", core.lower()))
+    score = {i: sum(math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) * c[w] * 2.2 / (c[w] + 1.2 * (.25 + .75 * size[i] / mean))
+                    for w in words if c[w]) for i, c in docs.items()}
+    to.write_text("# Papers the project already has on file, nearest first\n" + "".join(
+        f"- {i} | {recs[i].get('title')} | {recs[i].get('date')} | {recs[i].get('result')} | assumes: {recs[i].get('assumption')} | open: {recs[i].get('open')}\n"
+        for i in sorted(score, key=lambda x: -score[x])[:n]))
+
+
+def prior(e: str, what: str = "") -> int:
+    """Has published work already answered the question, or done the method `what` (kN: what kN asked)? One call with nothing else to do
+    (12-23: asked alone it found the paper on 4 of 4 answered questions; beside other tasks it was skipped, work/1223-problem-test, work/1222-papers)."""
     d = exp(e)
     q, g = asked(d)
-    p = d / "prior" / f"k{1 + len(list((d / 'prior').glob('k*')))}"
-    p.mkdir(parents=True)
-    (p / "question.md").write_text(f"Question: {q}\nGoal it serves: {g}\n")
+    head = f"Method: {' '.join(what.split())}" if what else f"Question: {q}"
+    if re.fullmatch(r"k\d+", what):
+        if not (d / "prior" / what / "question.md").is_file():
+            return die(f"{e}: no prior-work check {what}")
+        head = (d / "prior" / what / "question.md").read_text(errors="replace").partition("\n")[0]
+    n = 1 + max([int(k.name[1:]) for k in (d / "prior").glob("k*")] or [0])
+    while True:                                          # the number is taken by the folder: the researcher and the hourly check may ask at once
+        p = d / "prior" / f"k{n}"
+        try:
+            p.mkdir(parents=True)
+            break
+        except FileExistsError:
+            n += 1
+    (p / "question.md").write_text(f"{head}\nGoal it serves: {g}\n")
+    near(head, p / "near.md")
     (p / "PROMPT.md").write_text((KIT / "prompts" / "lab_prior.md").read_text())
     start(["bash", "-c", f'source scripts/kit.sh; cx "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.jsonl").resolve()}"'], p, "prior", e, p.name)
     print(f"prior-work check {p.name} started: {p}/answer.md in a few minutes (ENDED line); read it before the plan", file=sys.stderr)
     return 0
+
+
+LOOK = 24000                                              # characters of notebook one look reads; the rest at the next
+
+
+def look(e: str) -> int:
+    """What the investigation now rests on, checked against published work when it changes: the question rewritten, or a method the notebook has
+    settled on since the last look (one small Codex call on the new text, prompts/lab_move.md). Started by the hourly check; nothing waits for it.
+    prior/seen.json: how far the notebook was read; one under way before this began is read from its present end."""
+    import fcntl
+    d = exp(e)
+    (d / "prior").mkdir(exist_ok=True)
+    with (d / "prior" / "lock").open("a") as lk:
+        try:
+            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return 0
+        nb = (d / "log.md").read_text(errors="replace").partition("## Notebook\n")[2]
+        seen = d / "prior" / "seen.json"
+        mark = lambda n: seen.write_text(json.dumps({"at": n, "last": nb[max(0, n - 200):n]}) + "\n")
+        try:
+            s = json.loads(seen.read_text())
+            at, last = min(int(s["at"]), len(nb)), s.get("last") or ""
+            if last and nb[:at][-len(last):] != last and last in nb:      # an earlier line was edited: found again by the last words read
+                at = nb.rfind(last) + len(last)
+        except (OSError, ValueError, KeyError, TypeError):
+            at = len(nb)
+            mark(at)
+        heads = [f.read_text(errors="replace").partition("\n")[0] for f in sorted((d / "prior").glob("k*/question.md"), key=lambda f: int(f.parent.name[1:]))]
+        q = f"Question: {asked(d)[0]}"
+        if q not in heads and any(h.startswith("Question: ") for h in heads):     # one never asked about its question is not asked now
+            prior(e)
+        new_ = nb[at:at + LOOK]
+        if len(nb) > at + LOOK and "\n" in new_.strip():
+            new_ = new_[:new_.rstrip("\n").rfind("\n") + 1]
+        if not new_.strip():
+            return 0
+        ask = ((KIT / "prompts" / "lab_move.md").read_text() + f"\n# Question\n{q[10:]}\n\n# Methods already checked\n"
+               + ("".join(f"- {h.partition(': ')[2]}\n" for h in heads if h.startswith("Method: ")) or "(none)\n") + f"\n# New notebook text\n{new_}")
+        out = d / "prior" / "look.txt"
+        out.unlink(missing_ok=True)
+        cmd = ["codex", "exec", "-m", "gpt-6.2-sol", "-c", "model_reasoning_effort=low", "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(d / "prior"),
+               "--output-last-message", str(out.resolve()), "-"]
+        if os.environ.get("LAB_LOOK_CMD"):                    # tests: never a real model
+            cmd = ["bash", "-c", os.environ["LAB_LOOK_CMD"], "x", str(out.resolve())]
+        with (d / "prior" / "look.log").open("w") as lf:
+            try:
+                subprocess.run(cmd, input=ask, text=True, stdout=lf, stderr=lf, timeout=300)
+            except subprocess.TimeoutExpired:
+                pass
+        t = out.read_text(errors="replace").strip() if out.is_file() else ""
+        m = re.search(r"^\W*move: *(.+)", t, re.M | re.S)
+        if not m and not re.match(r"\W*none\b", t, re.I):
+            return 1                                          # no answer: the same text again at the next hourly check
+        if m:
+            prior(e, m.group(1))
+        mark(at + len(new_))
+    return 0
+
+
+def look_soon(e: str) -> None:
+    if not os.environ.get("KIT_NO_PRIOR"):
+        subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "look", e], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
 
 
 def tell_partner(e: str) -> None:
@@ -414,6 +516,7 @@ def close(e: str, text: str) -> int:
         release(d, e)
     log(e, f"closed: {text}" + (f" (provisional until answered: {', '.join(f'{c} {v}' for c, v in p)})" if p else ""))
     tell_partner(e)
+    look_soon(e)                                         # what was written since the last hourly check
     return 0
 
 
@@ -600,6 +703,13 @@ def ended(kind: str, e: str, k: str) -> None:
     elif kind == "prior":
         f = d / "prior" / k / "answer.md"
         ok = prior_ok(f)
+        if (d / "prior" / k / "question.md").read_text(errors="replace").startswith("Method: "):
+            if ok and re.search(r"ANSWERED|PARTLY|NO CONTRARY EVIDENCE", f.read_text(errors="replace")).group().startswith("NO"):
+                log(e, f"prior-work check {k} of the method settled on: no published work found that has it (prior/{k}/answer.md)")
+            else:
+                news(f"ENDED {at} prior {e} {k}: published work has, or partly has, the method the notebook settled on: read prior/{k}/ (question.md, answer.md) before more is built or run on it; "
+                     "one notebook line says what it changes" if ok else f"ENDED {at} prior {e} {k} FAILED (prior/{k}/call.log): `lab.py prior {e} {k}` asks again")
+            return
         news(f"ENDED {at} prior {e} {k}: read prior/{k}/answer.md (has published work answered the question?) before the plan; one notebook line says what it changes" if ok
              else f"ENDED {at} prior {e} {k} FAILED (prior/{k}/call.log): `lab.py prior {e}` asks again")
     else:                                                # a read or check that was still out when those commands were retired (12-23)
@@ -695,13 +805,17 @@ def main(a: list) -> int:
         for d in sorted(Path("experiments").glob("E-*")):   # a worker that died, a call that failed: started again
             if d.name not in shut or (d / "partner").is_dir():
                 tell_partner(d.name)
+            if d.name not in shut and (d / "log.md").is_file():
+                look_soon(d.name)
         return 0
     if c == "close" and len(r) >= 2:
         return close(r[0], " ".join(r[1:]))
     if c == "ideas" and r:
         return ideas(r[0], opt("--angle", "") or "")
-    if c == "prior" and len(r) == 1:
-        return prior(r[0])
+    if c == "prior" and r:
+        return prior(r[0], " ".join(r[1:]))
+    if c == "look" and len(r) == 1:                     # the hourly check, never by hand
+        return look(r[0])
     if c == "news" and r:
         news(" ".join(r))
         return 0

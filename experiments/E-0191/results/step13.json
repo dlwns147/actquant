@@ -1,0 +1,134 @@
+{
+ "HX1017": {
+  "maths, group 0 of 4": {
+   "a_2bit": 0.994,
+   "b_slow": 1.103,
+   "c_slow": 0.904,
+   "r_b": 0.975,
+   "r_c": 0.988,
+   "same": true
+  },
+  "maths, group 1 of 4": {
+   "a_2bit": 1.004,
+   "b_slow": 1.011,
+   "c_slow": 0.962,
+   "r_b": 0.989,
+   "r_c": 0.992,
+   "same": true
+  },
+  "maths, group 2 of 4": {
+   "a_2bit": 1.014,
+   "b_slow": 1.052,
+   "c_slow": 1.005,
+   "r_b": 0.983,
+   "r_c": 0.968,
+   "same": true
+  },
+  "maths, group 3 of 4": {
+   "a_2bit": 0.976,
+   "b_slow": 1.08,
+   "c_slow": 1.022,
+   "r_b": 0.98,
+   "r_c": 0.993,
+   "same": true
+  },
+  "struct": {
+   "a_2bit": 0.968,
+   "b_slow": 0.973,
+   "c_slow": 0.867,
+   "r_b": 0.986,
+   "r_c": 0.988,
+   "same": true
+  },
+  "prose": {
+   "a_2bit": 0.983,
+   "b_slow": 0.871,
+   "c_slow": 0.849,
+   "r_b": 0.951,
+   "r_c": 0.938,
+   "same": true
+  },
+  "code": {
+   "a_2bit": 0.967,
+   "b_slow": 0.929,
+   "c_slow": 0.897,
+   "r_b": 0.949,
+   "r_c": 0.931,
+   "same": true
+  },
+  "talk": {
+   "a_2bit": 0.95,
+   "b_slow": 1.101,
+   "c_slow": 0.948,
+   "r_b": 0.95,
+   "r_c": 0.934,
+   "same": true
+  }
+ },
+ "DB7": {
+  "maths, group 0 of 4": {
+   "a_2bit": 1.008,
+   "b_slow": 1.007,
+   "c_slow": 0.826,
+   "r_b": 0.974,
+   "r_c": 0.984,
+   "same": true
+  },
+  "maths, group 1 of 4": {
+   "a_2bit": 1.013,
+   "b_slow": 1.061,
+   "c_slow": 1.002,
+   "r_b": 0.992,
+   "r_c": 0.983,
+   "same": true
+  },
+  "maths, group 2 of 4": {
+   "a_2bit": 1.015,
+   "b_slow": 1.004,
+   "c_slow": 0.978,
+   "r_b": 0.993,
+   "r_c": 0.984,
+   "same": true
+  },
+  "maths, group 3 of 4": {
+   "a_2bit": 0.985,
+   "b_slow": 0.962,
+   "c_slow": 1.018,
+   "r_b": 0.993,
+   "r_c": 0.989,
+   "same": true
+  },
+  "struct": {
+   "a_2bit": 0.976,
+   "b_slow": 0.871,
+   "c_slow": 0.857,
+   "r_b": 0.972,
+   "r_c": 0.988,
+   "same": true
+  },
+  "prose": {
+   "a_2bit": 1.001,
+   "b_slow": 0.85,
+   "c_slow": 0.818,
+   "r_b": 0.935,
+   "r_c": 0.926,
+   "same": true
+  },
+  "code": {
+   "a_2bit": 0.975,
+   "b_slow": 0.829,
+   "c_slow": 0.707,
+   "r_b": 0.94,
+   "r_c": 0.929,
+   "same": false
+  },
+  "talk": {
+   "a_2bit": 0.968,
+   "b_slow": 1.02,
+   "c_slow": 0.937,
+   "r_b": 0.939,
+   "r_c": 0.921,
+   "same": true
+  }
+ }
+}

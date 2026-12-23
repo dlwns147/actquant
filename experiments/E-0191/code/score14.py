@@ -2,7 +2,7 @@
 import json, glob, numpy as np
 D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/'; V={}; TS=(512,2048,6144)
 for x in json.load(open(D+'E-0191/specs/ho_done.json')): V.setdefault((x['P'],x['t']),{}).setdefault(x['group'],[]).append(100.*x['closed'])
-for f in sorted(glob.glob(D+'E-0191/out/ho/ho_*.jsonl')):
+for f in sorted(glob.glob(D+'E-0191/out/ho_first/ho_*.jsonl')+glob.glob('experiments/E-0191/calls/ho_out/ho_*.jsonl')):
     for r in map(json.loads,open(f)): m=r['meta']; V.setdefault((m['P'],m['t']),{}).setdefault(r['group'],[]).append(100.*(248069 in r['gen']))
 dep={}
 for P,n in (('DB7','DBR'),('W5S','W5S'),('HX1017','RSR')):

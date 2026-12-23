@@ -22,7 +22,7 @@ facts here; research state stays in the other files. -->
 - Admin warning 12-21 20:1x (jobs 1863330, 1863355 wrote Slurm logs to /login2-data): EVERY sbatch uses -o /local-data/user-data/%u/job_%j/slurm/%x_%j.out and copies the log to the login disk once in its EXIT trap (pattern: E-0185 code/sjob185.sh + slurm185.sbatch); no streaming writes to /login2-data from jobs.
 - n95 (L40S) 12-23 00:18: job 1873209 died of a CUDA uncorrectable ECC error (one GPU, index not known). Exclude n95 for our jobs (--exclude=n95, E-0189 code/sjobcmd189x.sh) until a job of ours runs clean there.
 - Assets: /data-store1/leesangjun/SSD/SJ/actquant_rloop/<E> (files > 50 MB); images /data-store1/leesangjun/images (tf5:
-- /data-store1 has a 2,000 GB user quota (`quota -s`); it filled on 2026-12-23 05:44 and a job died in torch.save. Check it before writing records; large temporary files go to node-local /tmp.
+- /data-store1 has a 2,000 GB user quota (`quota -s`); it filled on 2026-12-23 05:44 and a job died in torch.save. Check it before writing records; large temporary files go to node-local /tmp. Again 12-23 19:56 (6 jobs lost): finished records are parked in /login2-home/leesangjun/actquant_rloop_parked/ (same relative path; home quota 100 GB).
   actquant_tf5_261208.tar); gs15 /SSD/actquant_rloop
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template (pull with GIT_SSH_COMMAND="ssh -i ~/.ssh/sj_key_2 -o IdentitiesOnly=yes")
 - CPU jobs: `bash scripts/cpu_job.sh <name> <log> '<command>' [-c 8 --mem 16G -t 30]` (tests, builds, analyses: never here; the log on a shared path)

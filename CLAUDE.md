@@ -46,8 +46,11 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   A `CHECK` line says it reads the records differently: `lab.py close E-NNNN "<the sentence, corrected, or kept with why>"` once more is the
   last word. Only a finding whose runs a partner answer has read enters RESEARCH.md Results or claims.jsonl, with the narrower of the two statements
   where you still differ (one checked with the retired `lab.py check` keeps its verdict).
-- `lab.py new` starts one separate check of whether published work already answers the question (Codex, about 3 minutes; `ENDED ... prior`): read it before the plan
-  and say in the notebook what it changes. Advice: `ANSWERED` means take that answer or say what is still open. After rewriting the Question line: `lab.py prior E-NNNN`.
+- What an investigation rests on is checked against published work by itself, the papers on file first (Codex, about 3 minutes; `ENDED ... prior`): its question at `lab.py new`
+  (read the answer before the plan) and after a rewrite of the Question line, and each method the notebook settles on, from the next hourly check
+  (when nothing published is close, only a notebook line says so). So write a chosen method as one plain
+  sentence when you choose it: what it observes, what it decides from that. Say in the notebook what an answer changes. Advice: `ANSWERED` means take that answer or method, or say what
+  is still open. `lab.py prior E-NNNN "<method>"` asks at once.
 - Write experiments/E-NNNN/plan.md: question, what is measured first and against what, what each result changes, budget. The first `lab.py run` with a GPU hands it to
   the partner and asks you to run again after its answer (about 2 minutes; go on with independent work). No idea is needed to start measuring.
 - Ideas come from `lab.py ideas E-NNNN` (user 12-21), when a loss, a failure or a cause is in hand, or earlier when you want them: blind authors on the angles of
@@ -117,5 +120,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: eab6501
+- Kit: cb0b7ec
 <!-- /project:kit -->

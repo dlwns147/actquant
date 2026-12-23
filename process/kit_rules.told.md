@@ -143,3 +143,8 @@
   where you still differ (one checked with the retired `lab.py check` keeps its verdict).
 - While runs, calls or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
   `ENDED` (a run, partner turn, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
+- What an investigation rests on is checked against published work by itself, the papers on file first (Codex, about 3 minutes; `ENDED ... prior`): its question at `lab.py new`
+  (read the answer before the plan) and after a rewrite of the Question line, and each method the notebook settles on, from the next hourly check
+  (when nothing published is close, only a notebook line says so). So write a chosen method as one plain
+  sentence when you choose it: what it observes, what it decides from that. Say in the notebook what an answer changes. Advice: `ANSWERED` means take that answer or method, or say what
+  is still open. `lab.py prior E-NNNN "<method>"` asks at once.

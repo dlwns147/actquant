@@ -159,6 +159,7 @@ Exact state kept as matrix + queue; after every token matrix M' = T + a M0 + b D
 Per head s = (b + c) / 2 = common slowing of the matrix update. Arm LS = DB7's law with only s taken from HX1017: b = b_D + s_H - s_D, c = c_D + s_H - s_D, a = a_D. Exact state, same 200 prompts x 2 seeds; correct and finished beside.
 - SPEED CARRIES IT: LS - LD >= half of LH - LD with CI off 0. SELECTIVE LOSS (a, or b against c): LS - LD <= a quarter of it and CI over 0. Between: both.
 - Forecast: LS - LD about a quarter (I expect a, the loss of old content in 2-bit heads, to carry most).
+- Amended 12-23 20:41, before any LS output existed (partner p11): the frozen verdict stays. Beside it score12.py reports WHEN the gap opens (cumulative closures by 512 / 2,048 / 6,144 / 16,384, all / maths / struct). If LS - LD adds mainly closures before 6,144, speed explains the law's early excess, not the deployed late advantage, and is not made the width cost whatever the verdict says.
 
 ## Step 13: is the loss of a head specific to the task? (user question, 12-23 18:40; frozen before output)
 All 16 texts of step 10b are maths reasoning. Same probe (run191s.sh) on 16 other texts x 2,048 forced tokens, 4 each: structured puzzles (exact-state reasoning), prose (gov_report), code (lcc), meeting talk (qmsum); HX1017 and DB7; classes fixed by the maths texts.
