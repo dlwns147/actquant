@@ -37,3 +37,8 @@ From an identical prefix, does recurrent-state quantization error change long re
 2026-12-23 23:53 STEP 20 READ (r161-r164; results/step20.json; 98 exact texts, free from 64 tokens before the exact close, 2 seeds). Closed within 1,024 tokens: exact 50.5, HX1017 63.3, W5S 26.5, DB7 44.9. W5S - exact -24.0 [-34.2, -13.4], W5S - HX1017 -36.7 [-45.3, -28.6]. FROZEN VERDICT: REAL: not a matter of wording; W5S leaves half as often as the exact model from the same text. DB7 - exact -5.6 [-14.9, 3.6]: not shown. HX1017 - exact +12.8 [0.5, 24.7]: HX1017 leaves MORE easily than exact, an error in its favour (lower end near 0).
  My levels were all too high (75 / 85 / 60 / 75), the order right. So px3's 'the symbol is not lower than exact' was no sign of health: the leaving takes a path of several tokens.
 
+codex
+none
+tokens used
+3,541
+none

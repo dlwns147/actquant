@@ -43,3 +43,12 @@ Found by reading the residual law per head (chk4b.py): the overshoot is not a un
  The W5S cause STANDS if WC - W5S >= +6.5 closed with CI above 0 and right not lower; FALLS if upper CI < 6.5; else open. The plan-difference rule of step 2 is computed again with WC and HC and replaces the old verdict.
  LHU uses the measured b, c up to 2 (the clip at 0.5 would have cut exactly these heads).
  Forecast: WC 44, HC 49, LHU 50.
+
+#### Step 4b (frozen before any output; partner p3): does the entering write alone restore LEAVING?
+W5S_c2 = the clean constants W5S_u2 with the decay part set to 0. Law run (gate: mean c within 0.03 at every width with 20 or more heads, at most 3 two-bit heads with c > 0.3, mean b per width within 0.05 of deployed). Then free from the prefixes of step 2c, same seeds: closed within 1,024 tokens. CONNECTS if c2 - W5S >= +12 with CI above 0; upper CI < 12: the likelihood gain of step 2b does not carry over to stopping. Forecast: +20.
+
+### Step 5 (frozen 2026-12-24, before any output; consult 1224-0110): is DB7's failure the lost OLD content? Widths fixed, exact model + one part of the measured law, no noise
+ LDa = only a of DB7's deployed law (all heads; about -0.04 in the 485 two-bit heads, under 0.003 elsewhere). LDb = only b, c. LHa = only a of HX1017's law. Free, 200 x 2, cap 16,384, harness lin191.py. On record: LD (a, b, c) 35.0 / 12.2, LH 44.5 / 18.4, exact 43.8 / 20.0.
+ OLD CONTENT IS DB7's CAUSE (sufficient, in the law) if LDa - exact <= -5 closed with CI below 0. NOT if the lower CI of LDa - exact is above -5. LDb - exact reported: expected about 0 (DU found no gain); if LDb is also <= -5, the parts add or replace each other and neither is 'the' cause.
+ LHa: DIFFERENT HEADS MATTER if LHa - LDa >= +5 with CI above 0 (nearly the same loss per head, other heads). LHa - exact > 0 with CI: forgetting itself makes HX1017 finish more.
+ Limit: sufficiency in a noise-free model, not a rescue of the real codec. Forecast: LDa 36, LDb 43, LHa 46. About 4 GPU-h.

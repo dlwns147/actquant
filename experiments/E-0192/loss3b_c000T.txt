@@ -1,2 +1,17 @@
 srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
 srun: job 1885601 queued and waiting for resources
+srun: job 1885601 has been allocated resources
+slurmstepd-n4: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n4: error: Setting TMPDIR to /tmp
+n4
+[replay187] codec fit = statecodecs(E-0067)
+rec_cal_00.jsonl.rec_c000T_R0.pt writes 257
+W5S 2 bit n 12 step / rms change [1.1 2.  5.8] | b measured -0.052 predicted -0.048 med |err| 0.072 rank r 0.89 | c measured -0.061 predicted -0.054 med |err| 0.054 rank r 0.91 | gauss -0.058 a -0.0413 pred 0.0102
+W5S 3 bit n 12 step / rms change [ 2.1  9.5 52. ] | b measured -0.265 predicted -0.301 med |err| 0.042 rank r 0.99 | c measured -0.161 predicted -0.176 med |err| 0.023 rank r 1.0 | gauss -0.285 a -0.0043 pred 0.0011
+W5S 4 bit n 12 step / rms change [ 1.4  5.4 13.7] | b measured -0.297 predicted -0.303 med |err| 0.017 rank r 0.99 | c measured -0.224 predicted -0.233 med |err| 0.015 rank r 1.0 | gauss -0.313 a -0.0008 pred 0.0005
+HX1017 2 bit n 12 step / rms change [1.  2.8 5.9] | b measured -0.058 predicted -0.066 med |err| 0.127 rank r 0.79 | c measured -0.053 predicted -0.078 med |err| 0.059 rank r 0.71 | gauss -0.111 a -0.0417 pred 0.0093
+HX1017 3 bit n 12 step / rms change [ 5.  12.1 22.2] | b measured -0.513 predicted -0.584 med |err| 0.085 rank r 0.87 | c measured -0.505 predicted -0.591 med |err| 0.074 rank r 0.86 | gauss -0.837 a -0.0007 pred 0.0004
+HX1017 4 bit n 12 step / rms change [ 2.2  7.  30.7] | b measured -0.336 predicted -0.404 med |err| 0.054 rank r 0.92 | c measured -0.301 predicted -0.367 med |err| 0.044 rank r 0.99 | gauss -0.527 a -0.0007 pred 0.0005
+DB7 2 bit n 12 step / rms change [1.6 2.5 5.8] | b measured -0.064 predicted -0.102 med |err| 0.057 rank r 0.44 | c measured -0.059 predicted -0.076 med |err| 0.036 rank r 0.84 | gauss -0.095 a -0.0459 pred 0.0069
+DB7 3 bit n 12 step / rms change [ 4.2  7.7 15. ] | b measured -0.418 predicted -0.521 med |err| 0.059 rank r 0.92 | c measured -0.369 predicted -0.384 med |err| 0.044 rank r 0.98 | gauss -0.566 a -0.0021 pred 0.0012
+DB7 4 bit n 12 step / rms change [ 8.  13.1 37.9] | b measured -0.421 predicted -0.506 med |err| 0.073 rank r 0.43 | c measured -0.42 predicted -0.478 med |err| 0.058 rank r 0.99 | gauss -0.709 a -0.0001 pred 0.0

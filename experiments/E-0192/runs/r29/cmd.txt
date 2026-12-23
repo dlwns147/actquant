@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh u_LDa_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh fLDa_1:LDa:DB7'

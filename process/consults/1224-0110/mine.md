@@ -1,0 +1,4 @@
+# Mine (before the Codex answer)
+DB7: its deployed linear law put into the EXACT model fails as DB7 does (closed 35.0 against 33.8), and curing b, c in the real codec does nothing. By elimination a, the lost old content. Direct test without touching the clipped grid: exact model + DB7's law split: LDa = only a, LDb = only b, c. Predict LDa 35, LDb 44. If LDa is not low, old content is not it, and the elimination fails (interaction).
+Then WHY DB7 and not HX1017 (same a per 2-bit head, 421 against 485 heads): which heads. Not by swaps: exact + a only in the heads that are 2 bit in DB7 and not in HX1017.
+HX1017 above exact: law alone gives 44.5, clean codec 50.8: so it is the noise (what the law leaves out), or the interaction. Test: exact + noise of HX1017's energy and direction, a = b = c = 0.

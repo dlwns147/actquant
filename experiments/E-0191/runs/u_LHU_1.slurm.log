@@ -1,0 +1,6 @@
+START 1798040572 n101
+[lin191] step 8000: median head norm 0.657, largest 30.7
+[lin191] step 16000: median head norm 0.333, largest 33.5
+[lin191] LHU layers 24
+fLHU_1 ok
+EXIT 0 1798042955

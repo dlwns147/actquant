@@ -1,0 +1,11 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+srun: job 1885629 queued and waiting for resources
+srun: job 1885629 has been allocated resources
+slurmstepd-n5: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n5: error: Setting TMPDIR to /tmp
+n5
+[replay187] codec fit = statecodecs(E-0067)
+rec_cal_00.jsonl.rec_c016T_R0.pt
+W5S n 12 a -0.0433 | <e,T>/|T|^2 by |T/s| <2, 2-3, >3: codec [-0.0011 -0.0166 -0.0461] after RSR [ 0.0015  0.0003 -0.0461] sum -0.0443 | share of |y|>2 1.033 | entries [0.727 0.199 0.075] | s / rms 0.538
+HX1017 n 12 a -0.0472 | <e,T>/|T|^2 by |T/s| <2, 2-3, >3: codec [-0.0057 -0.0146 -0.0521] after RSR [-0.0019  0.0003 -0.0521] sum -0.0537 | share of |y|>2 0.964 | entries [0.761 0.173 0.065] | s / rms 1.334
+DB7 n 12 a -0.0407 | <e,T>/|T|^2 by |T/s| <2, 2-3, >3: codec [-0.0013 -0.0165 -0.0426] after RSR [ 0.0008  0.0019 -0.0426] sum -0.0398 | share of |y|>2 1.02 | entries [0.699 0.221 0.08 ] | s / rms 0.525

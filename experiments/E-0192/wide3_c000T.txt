@@ -1,0 +1,13 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+srun: job 1885690 queued and waiting for resources
+srun: job 1885690 has been allocated resources
+slurmstepd-n1: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n1: error: Setting TMPDIR to /tmp
+n1
+[replay187] codec fit = statecodecs(E-0067)
+rec_cal_00.jsonl.rec_c000T_R0.pt
+range x 1.0 bit heads 24 | a b c [-0.0423 -0.0522 -0.0583] | write error energy 0.1042 | state error over the last 64 writes 0.184 p90 0.758
+range x 1.25 bit heads 24 | a b c [0.0205 0.0151 0.0054] | write error energy 0.1978 | state error over the last 64 writes 1.822 p90 1102129761.656
+range x 1.5 bit heads 24 | a b c [ 0.0014 -0.0695 -0.0353] | write error energy 0.3012 | state error over the last 64 writes 39971559.799 p90 2819346142636.44
+range x 1.75 bit heads 24 | a b c [-0.018  -0.082  -0.0028] | write error energy 0.2439 | state error over the last 64 writes 877997172656.816 p90 3819075857938.352
+range x 2.0 bit heads 24 | a b c [-0.0205 -0.0931 -0.0639] | write error energy 0.2388 | state error over the last 64 writes 1011336310022.542 p90 4395833114569.262

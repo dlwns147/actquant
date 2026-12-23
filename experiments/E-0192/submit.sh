@@ -16,3 +16,8 @@ go u_s1 0.7 $O/px_out/pc_W5S_ue.jsonl.info.json "step 2b: kernel check, then sca
 go u_s2 0.6 $O/px_out/pc_W5S_uc.jsonl.info.json "step 2b: whole decay change (ub), entering write (uc), forced text" "bash $W/E-0192/code/run192s.sh ub uc"
 go u_p1 0.5 $O/px_out/py_W5S_ou.jsonl.info.json "step 2c: W5S_ou free from the step 20 prefixes" "bash $W/E-0192/code/run192p.sh W5S_ou W5S"
 for k in 0 1; do go u_free_DB7_u1_$k 0.8 $O/c_out/DB7_u1_$k.jsonl.info.json "step 2 free DB7_u1 seed set $k" "bash $W/E-0191/code/run191c17.sh free DB7_u1 $k"; done
+# step 4b
+go u_law_W5S_c2 0.3 $O/law_out/W5S_c2.jsonl.gain.npz "step 4b: law of one write, entering write alone with clean constants W5S_c2" "bash $W/E-0191/code/run191c17.sh law W5S_c2"
+go u_p2 0.5 $O/px_out/py_W5S_c2.jsonl.info.json "step 4b: W5S_c2 free from the step 20 prefixes" "bash $W/E-0192/code/run192p.sh W5S_c2 W5S"
+# step 5
+for y in LDa:HX1017 LHa:HX1017 LDb:HX1017; do IFS=: read -r a p <<< "$y"; for k in 0 1; do go u_${a}_$k 0.8 $F/f${a}_$k.jsonl.info.json "step 5: exact model with one part of the law ($a), no noise, seed set $k" "bash $W/E-0191/code/run191u.sh f${a}_$k:$a:$p"; done; done
