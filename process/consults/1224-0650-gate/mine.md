@@ -1,0 +1,5 @@
+# My view before Codex's answer (2026-12-24 06:46)
+1. The 22 heads act as a gate on </think>: same text, twice the hazard, answer and ordinary tokens unchanged. Their old content is read at candidate closing points as 'not finished'. What is old in these heads after thousands of tokens: the start of the thinking (the prompt, the opened <think> block, the plan) rather than the recent text. Test: at closing candidates, remove from these heads only the content written in the first N tokens, or only the last N.
+2. Few heads in layers 16-23 carry it (6c decides).
+3. Accuracy-free rule: d(close hazard at natural closing candidates) / d(retention of head h), one backward or one replay per head; plan score = sum over heads of the plan's own loss x that sensitivity, minus damage of write error. Must predict LP0, LP1, LDa, LDo, LDp, LHf, LDf, L3 (closed % known, so only a consistency check) and then an unseen plan.
+4. Worry: W5S closed more than exact on forced text and still finished least; so this score alone fails for plans whose error slows the solving.

@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh w_DB7N84_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0192/code/run192q.sh DB7N84 1'

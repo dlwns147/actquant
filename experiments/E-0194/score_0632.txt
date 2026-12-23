@@ -1,0 +1,9 @@
+n6
+prompts 200
+EX {'closed': 43.8, 'right': 20.0, 'wrong finished': 10.6, 'tokens': 12278.1}
+LDa {'closed': 44.0, 'right': 20.9, 'wrong finished': 10.6, 'tokens': 12632.5}
+LHa {'closed': 49.8, 'right': 25.6, 'wrong finished': 11.6, 'tokens': 11081.8}
+LDf {'closed': 56.2, 'right': 31.6, 'wrong finished': 14.1, 'tokens': 11036.3}
+LHa - LDa {'closed': [5.8, 2.0, 9.8], 'right': [4.7, 0.6, 9.0], 'wrong finished': [0.9, -3.3, 5.2], 'tokens': [-1550.8, -1962.9, -1160.1]}
+LDf - LDa {'closed': [12.2, 8.5, 16.5], 'right': [10.6, 6.0, 15.4], 'wrong finished': [3.4, -0.7, 7.8], 'tokens': [-1596.2, -1976.5, -1240.8]}
+LDf - EX {'closed': [12.5, 8.5, 17.0], 'right': [11.6, 6.9, 16.6], 'wrong finished': [3.4, 0.0, 7.2], 'tokens': [-1241.8, -1563.7, -922.2]}

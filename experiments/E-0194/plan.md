@@ -51,3 +51,15 @@ Arm L3: exact model, only these three heads lose old content, at LUa's values; e
 A FEW HEADS if L3 - exact >= +7.2 closed (half of LUa's) with CI above 0; NOT THESE THREE if its upper CI < 5; else open. The three were picked after LUa - LHa was seen, by size of loss only.
 Forecast: +7. What follows: a few heads -> what do they hold, and how does losing it raise the closing probability once the answer is in hand (replay on 1b texts, token by token).
 Budget 1.6 GPU-h.
+
+## Step 6: HX1017's own 22 heads (frozen 2026-12-24 06:20, after seed 0 of step 4b seen through partner p4: +14 closed in both backgrounds, the rest -8.5; seed 1 of 4b and L3 not read by me)
+6a. L22: exact model, ONLY the 22 HX-only heads lose old content, at HX1017's own values (about 0.05 per write each, sum -1.0 of -19.1). 200 prompts x 2 seeds. SUFFICIENT if L22 - exact >= +7.2 closed with CI above 0; NOT if its upper CI < 5; else open. Forecast +13.
+6b. Token by token on the SAME text (exact's own seed-0 maths texts, forced; exact against L22 law from the first token): at every token log p(</think>); for texts still thinking at 2,048 / 4,096 / 8,192 cached tokens the thinking is then closed, the box opened and the gold answer forced: its log-probability. Close hazard = sum of p(</think>) over the thinking of a text.
+ LOCAL STOPPING if the summed hazard after token 2,048, L22 over exact, is >= 1.3 with CI above 1 (free runs, exact 43.8 to 58 closed, would need about 1.5); THROUGH THE TEXT if its upper CI < 1.15; else open. RETRIEVAL if the gold answer gains >= 0.2 nat at 2,048-8,192 with CI above 0. Prompt bootstrap. Replay check: exact's replayed token log-probabilities equal its saved ones (median < 0.05).
+What follows: LOCAL -> which of the 22, and what they hold when the answer is in hand; THROUGH THE TEXT -> what the text does differently (checks again / moves on) after small changes. Then a rule for these heads without accuracy, and a held-out plan.
+Budget 1.6 + 1.2 = 2.8 GPU-h.
+
+## Step 6c: which of the 22 raise the closing probability? (frozen 2026-12-24 06:42, after the long replay of 6b was read)
+6b read (long part): on the same text the summed close hazard after token 2,048 is 1.99 [1.74, 2.28] times exact's, 96 % of texts up; gold answer -0.014 [-0.049, 0.022] nat; exact's own tokens -0.008 nat. LOCAL STOPPING, no RETRIEVAL.
+Test: the 32 texts with the largest exact hazard, forced, each under 24 head sets in one batch (none, all 22, each alone; code/lin194r.py). Effect = log ratio of summed hazard over the texts, text bootstrap. A head CARRIES if alone it gives >= 1/4 of the 22's log ratio with CI above 0. SPARSE if the carrying heads (at most 5) sum to >= 2/3 of it; SPREAD if no head reaches 1/4; else open. Control: row 'all' repeats 6b's ratio on these texts within 10 %, row 'none' repeats exact's saved log-probabilities (median < 0.05).
+Forecast: sparse, layers 16-23. Budget 4 x 0.5 = 2 GPU-h (L40S).

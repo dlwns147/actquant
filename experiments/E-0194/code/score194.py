@@ -1,16 +1,28 @@
 """score194.py: steps 1-3 of plan.md; run from /SSD/actquant_rloop/E-0190. closed / right / wrong finished / tokens per prompt (mean of two seeds), prompt bootstrap. Step 1 only if the replay check holds"""
 import json,os,sys,numpy as np
 X='/SSD/actquant_rloop/work/rloop/experiments'; sys.argv=['x','0']; q=open(X+'/E-0191/code/acc191.py').read(); exec(q[q.index('import json, os'):q.index("for a in ('EE'")])
-Fd='../E-0191/out/f/';Q=X+'/E-0191/calls/c_out/';F=dict(EX='out/d/EE_%d.jsonl',LDa=Fd+'fLDa_%d.jsonl',LHa=Fd+'fLHa_%d.jsonl',LUa=Fd+'fLUa_%d.jsonl',LDo=Fd+'fLDo_%d.jsonl',LDp=Fd+'fLDp_%d.jsonl',LP=Fd+'fLP%d_%d.jsonl',LDf=Fd+'fLDf_%d.jsonl',LHf=Fd+'fLHf_%d.jsonl',L3=Fd+'fL3_%d.jsonl',DU=Q+'DB7_u1_%d.jsonl',N8=Q+'DB7N8_%d.jsonl',N84=Q+'DB7N84_%d.jsonl',N407=Q+'DB7N407_%d.jsonl');fn=lambda a,k:F[a]%((k,k) if a=='LP' else k)
+Fd='../E-0191/out/f/';Q=X+'/E-0191/calls/c_out/';F=dict(EX='out/d/EE_%d.jsonl',LDa=Fd+'fLDa_%d.jsonl',LHa=Fd+'fLHa_%d.jsonl',LUa=Fd+'fLUa_%d.jsonl',LDo=Fd+'fLDo_%d.jsonl',LDp=Fd+'fLDp_%d.jsonl',LP=Fd+'fLP%d_%d.jsonl',LDf=Fd+'fLDf_%d.jsonl',LHf=Fd+'fLHf_%d.jsonl',L3=Fd+'fL3_%d.jsonl',DU=Q+'DB7_u1_%d.jsonl',N8=Q+'DB7N8_%d.jsonl',N84=Q+'DB7N84_%d.jsonl',N407=Q+'DB7N407_%d.jsonl');L22=Fd+'fL22_%d.jsonl';F['L22']=L22;fn=lambda a,k:F[a]%((k,k) if a=='LP' else k)
+WANT=os.environ.get('ARMS','').split()
+def parts(a,k):
+    f=fn(a,k);h=[f[:-6]+x+'.jsonl' for x in 'ab'];return h if not os.path.exists(f) and all(os.path.exists(x+'.info.json') for x in h) else [f]
+
 def val(r,g=None):
     g=g or r['gen'];c=248069 in g;m=r['meta']['item'] in G;ok=c and m and r['stopped'] and right(T.decode(g,skip_special_tokens=False).split('</think>')[-1],G[r['meta']['item']]);return (100.*c,100.*ok if m else np.nan,100.*(c and not ok) if m else np.nan,float(len(g)))
 def one(x):
-    a,k=x;return a,k,{r['group']:(val(r),[s for s in r['st']] if a in('EX','LUa') else None) for r in map(json.loads,open(fn(a,k)))}
+    a,k=x;fs=parts(a,k);c=f'/SSD/actquant_rloop/E-0194/cache/{a}_{k}_{int(sum(os.path.getmtime(f) for f in fs))}.json'
+    if WANT and os.path.exists(c): return a,k,{g:(tuple(np.nan if q is None else q for q in v),None) for g,v in json.load(open(c)).items()}
+    if WANT:
+        o={}
+        for f in fs:
+            for l in open(f):
+                i=l.index('"st": [');e=l.rindex('"stopped"');r=json.loads(l[:i]+l[e:]);o[r['group']]=(val(r),None)
+        json.dump({g:[None if q!=q else q for q in v[0]] for g,v in o.items()},open(c,'w'));return a,k,o
+    return a,k,{r['group']:(val(r),[s for s in r['st']] if a in('EX','LUa') else None) for r in map(json.loads,open(fn(a,k)))}
 def frc(a):
     S={x['rid']:x for x in json.load(open(f'../E-0191/specs/g_{a}.json'))['rows']};return a,{(r['group'],S[r['rid']]['meta']['rep']):(val(r),r['st'],S[r['rid']]['t_b'],r['stopped']) for r in map(json.loads,open(Fd+f'g_{a}.jsonl'))}
 from multiprocessing import Pool
 ok=lambda f:os.path.exists(f) and (os.path.exists(f+'.info.json') or 'out/d/' in f)
-J=[(a,k) for a in F if all(ok(fn(a,k)) for k in(0,1)) for k in(0,1)];GF=[a for a in('EX','LUa') if ok(Fd+f'g_{a}.jsonl')];Z={}
+J=[(a,k) for a in F if (not WANT or a in WANT) and all(ok(parts(a,k)[0]) for k in(0,1)) for k in(0,1)];GF=[a for a in('EX','LUa') if not WANT and ok(Fd+f'g_{a}.jsonl')];Z={}
 with Pool(8) as p:
     r1=p.map_async(one,J,1);r2=p.map_async(frc,GF,1)
     for a,k,o in r1.get(): Z.setdefault(a,{})[k]=o
@@ -18,7 +30,7 @@ with Pool(8) as p:
 P=sorted(set.intersection(*[set(z[0])&set(z[1]) for z in Z.values()]));M={a:np.array([np.mean([Z[a][k][p][0] for k in(0,1)],0) for p in P]) for a in Z};B=np.random.default_rng(0).integers(0,len(P),(4000,len(P)));N=('closed','right','wrong finished','tokens')
 ci=lambda x:[round(float(v),1) for v in (np.nanmean(x),*np.percentile(np.nanmean(x[B],1),[2.5,97.5]))]
 print('prompts',len(P));[print(a,dict(zip(N,np.nanmean(m,0).round(1).tolist()))) for a,m in M.items()]
-for a,b in(('LDp','LDa'),('LDo','EX'),('LDp','EX'),('LHa','LDa'),('LUa','LP'),('LP','EX'),('LUa','EX'),('N84','DU'),('N407','DU'),('N8','DU'),('N84','N407'),('N8','N407'),('LDf','LDa'),('LHa','LHf'),('LHf','LDa'),('L3','EX'),('LUa','L3')):
+for a,b in(('LDp','LDa'),('LDo','EX'),('LDp','EX'),('LHa','LDa'),('LUa','LP'),('LP','EX'),('LUa','EX'),('N84','DU'),('N407','DU'),('N8','DU'),('N84','N407'),('N8','N407'),('LDf','LDa'),('LHa','LHf'),('LHf','LDa'),('L3','EX'),('L22','EX'),('LDf','EX'),('LUa','L22'),('LUa','L3')):
     if a in M and b in M: print(a,'-',b,{n:ci(M[a][:,i]-M[b][:,i]) for i,n in enumerate(N)})
 if all(a in M for a in('DU','N84','N407','N8')): m=M;print('4a interaction, (N8 - N407) - (N84 - DU)',{n:ci(m['N8'][:,i]-m['N407'][:,i]-m['N84'][:,i]+m['DU'][:,i]) for i,n in enumerate(N)})
 if 'LDf' in M and 'LHf' in M: m=M;print('2 x 2: the 22 heads',{n:ci((m['LDf'][:,i]-m['LDa'][:,i]+m['LHa'][:,i]-m['LHf'][:,i])/2) for i,n in enumerate(N)},'the rest',{n:ci((m['LHf'][:,i]-m['LDa'][:,i]+m['LHa'][:,i]-m['LDf'][:,i])/2) for i,n in enumerate(N)})

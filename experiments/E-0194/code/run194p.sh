@@ -1,0 +1,4 @@
+#!/bin/bash
+# run194p.sh LAW: step 6b, forced replay of specs/p_{long,short}.json under the linear law LAW (E-0191 lin191.py), statistics at every token -> out/f/p_{long,short}_LAW.jsonl
+set -u; export E191_RSR=0; cd /SSD/actquant_rloop/E-0191; C=/SSD/actquant_rloop/work/rloop/experiments; [ "$E170_DM" = 1 ] || exit 2; export E190_LAM=32 TRITON_CACHE_DIR=/tmp/triton_194p PYTHONPATH=$C/E-0190/code:$C/E-0191/code:${PYTHONPATH:-} E191_LIN=$1 E168_PLAN=/SSD/actquant_rloop/E-0183/plans/HX1017.pt
+for n in long short; do export E93_MF=$(python3 -c "import json; print(len(json.load(open('specs/p_$n.json'))['rows']))"); python -u $C/E-0191/code/lin191.py --spec specs/p_$n.json --out out/f/p_${n}_$1.jsonl --stat-from 100000 > logs/p_${n}_$1.log 2>&1 || { tail -n 20 logs/p_${n}_$1.log | cut -c1-600; exit 1; }; echo "$n $1 ok"; done

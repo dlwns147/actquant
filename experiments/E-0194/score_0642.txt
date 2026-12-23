@@ -1,0 +1,22 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+srun: job 1888579 queued and waiting for resources
+srun: job 1888579 has been allocated resources
+n2
+prompts 200
+EX {'closed': 43.8, 'right': 20.0, 'wrong finished': 10.6, 'tokens': 12278.1}
+LDa {'closed': 44.0, 'right': 20.9, 'wrong finished': 10.6, 'tokens': 12632.5}
+LHa {'closed': 49.8, 'right': 25.6, 'wrong finished': 11.6, 'tokens': 11081.8}
+LDf {'closed': 56.2, 'right': 31.6, 'wrong finished': 14.1, 'tokens': 11036.3}
+DU {'closed': 33.2, 'right': 15.3, 'wrong finished': 8.4, 'tokens': 13142.5}
+N8 {'closed': 45.8, 'right': 20.9, 'wrong finished': 16.2, 'tokens': 12364.0}
+N84 {'closed': 40.8, 'right': 21.6, 'wrong finished': 10.3, 'tokens': 12797.6}
+N407 {'closed': 39.5, 'right': 19.4, 'wrong finished': 10.9, 'tokens': 12834.5}
+LHa - LDa {'closed': [5.8, 2.0, 9.8], 'right': [4.7, 0.6, 9.0], 'wrong finished': [0.9, -3.3, 5.2], 'tokens': [-1550.8, -1962.9, -1160.1]}
+N84 - DU {'closed': [7.5, 3.2, 11.5], 'right': [6.2, 1.9, 10.7], 'wrong finished': [1.9, -1.6, 5.5], 'tokens': [-344.9, -687.1, 4.5]}
+N407 - DU {'closed': [6.2, 2.8, 10.2], 'right': [4.1, 0.3, 8.3], 'wrong finished': [2.5, -1.2, 6.3], 'tokens': [-308.0, -614.8, -2.8]}
+N8 - DU {'closed': [12.5, 8.2, 16.8], 'right': [5.6, 1.3, 10.1], 'wrong finished': [7.8, 3.2, 12.6], 'tokens': [-778.5, -1127.5, -438.4]}
+N84 - N407 {'closed': [1.2, -2.5, 4.8], 'right': [2.2, -1.6, 5.9], 'wrong finished': [-0.6, -4.3, 2.9], 'tokens': [-36.9, -390.2, 310.5]}
+N8 - N407 {'closed': [6.2, 2.2, 10.2], 'right': [1.6, -2.8, 6.1], 'wrong finished': [5.3, 1.0, 9.7], 'tokens': [-470.5, -787.4, -160.7]}
+LDf - LDa {'closed': [12.2, 8.5, 16.5], 'right': [10.6, 6.0, 15.4], 'wrong finished': [3.4, -0.7, 7.8], 'tokens': [-1596.2, -1976.5, -1240.8]}
+LDf - EX {'closed': [12.5, 8.5, 17.0], 'right': [11.6, 6.9, 16.6], 'wrong finished': [3.4, 0.0, 7.2], 'tokens': [-1241.8, -1563.7, -922.2]}
+4a interaction, (N8 - N407) - (N84 - DU) {'closed': [-1.2, -6.8, 4.5], 'right': [-4.7, -10.9, 1.8], 'wrong finished': [3.4, -1.5, 8.5], 'tokens': [-125.6, -554.1, 295.4]}

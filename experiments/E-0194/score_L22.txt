@@ -1,0 +1,6 @@
+EX {'closed': 43.8, 'right': 20.0, 'wrong finished': 10.6, 'tokens': 12278.1}
+LUa {'closed': 58.2, 'right': 33.1, 'wrong finished': 14.7, 'tokens': 10689.7}
+L22 {'closed': 57.8, 'right': 30.3, 'wrong finished': 16.9, 'tokens': 10860.6}
+LUa - EX {'closed': [14.5, 10.5, 18.8], 'right': [13.1, 8.2, 18.2], 'wrong finished': [4.1, 0.3, 7.8], 'tokens': [-1588.4, -1943.6, -1258.3]}
+L22 - EX {'closed': [14.0, 10.0, 18.5], 'right': [10.3, 5.2, 15.4], 'wrong finished': [6.2, 2.1, 10.5], 'tokens': [-1417.5, -1741.5, -1103.9]}
+LUa - L22 {'closed': [0.5, -2.8, 3.8], 'right': [2.8, -1.3, 7.4], 'wrong finished': [-2.2, -6.1, 1.5], 'tokens': [-170.9, -418.8, 58.8]}

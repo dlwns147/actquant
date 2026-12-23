@@ -1,0 +1,4 @@
+START 1798058788 n101
+[cmp191] constants DB7N84: heads with a correction 678 of 768, kap 0.5, tau 0.05
+[cmp191] DB7N84: head-writes 288768; percentiles 50 95 100 over heads: guard share [0.0, 0.0293, 0.4628], codes changed before RSR [0.0151, 0.0855, 0.1444]; share of the correction let through by the grid, percentiles 5 50 95 [0.615, 0.807, 1.061]
+smoke ok

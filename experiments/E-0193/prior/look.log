@@ -37,3 +37,8 @@ At a fixed memory cap, does narrowing the KV cache and the recurrent state durin
 # New notebook text
 - 2026-12-24 04:48 decision on prior k3 (Codex GO, Claude STOP): set aside as a method, no claim and no further runs on it: midpoint decoding is published (PM-KVQ modified shift, Downshift) and PM-KVQ avoids the inflation by halving widths. Kept only as the repair of our own 3 -> 2 bit conversion, so that later KV arms and rivals are not damaged by it; PM-KVQ's 4 -> 2 step stays the rival. A 3-bit stage must first show a gain at equal peak memory over 4 -> 2 before its conversion matters. E-0193 stays on hold until E-0194 is answered (user order)
 
+codex
+none
+tokens used
+3,497
+none

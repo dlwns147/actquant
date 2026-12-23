@@ -1,0 +1,15 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+srun: job 1888581 queued and waiting for resources
+srun: job 1888581 has been allocated resources
+n2
+long rows 160 | replay check: exact replayed against saved, median |difference|: median row 0.0002 worst row 0.0047
+  tokens 0-512: close hazard per text exact 0.0000 L22 0.0000 ratio 1.17 [1.11, 1.24] | mean change of log p(close) -0.201 nat, texts up 0.74 | largest share of one text 0.19
+  tokens 512-1024: close hazard per text exact 0.0000 L22 0.0000 ratio 2.27 [1.39, 3.72] | mean change of log p(close) -0.245 nat, texts up 0.88 | largest share of one text 0.20
+  tokens 1024-2048: close hazard per text exact 0.0064 L22 0.0192 ratio 3.01 [2.24, 11.97] | mean change of log p(close) -0.229 nat, texts up 0.91 | largest share of one text 0.47
+  tokens 2048-4096: close hazard per text exact 0.0289 L22 0.0760 ratio 2.63 [2.07, 3.65] | mean change of log p(close) -0.225 nat, texts up 0.92 | largest share of one text 0.23
+  tokens 4096-8192: close hazard per text exact 0.1295 L22 0.2386 ratio 1.84 [1.62, 2.14] | mean change of log p(close) -0.227 nat, texts up 0.93 | largest share of one text 0.11
+  tokens 2048-8192: close hazard per text exact 0.1584 L22 0.3147 ratio 1.99 [1.74, 2.28] | mean change of log p(close) -0.227 nat, texts up 0.96 | largest share of one text 0.09
+  tokens 0-8192: close hazard per text exact 0.1648 L22 0.3339 ratio 2.03 [1.77, 2.31] | mean change of log p(close) -0.227 nat, texts up 0.98 | largest share of one text 0.08
+  at the token where exact closed: log p(close) -0.97 -> -0.48 n 24
+  mean change of log p of exact's own token -0.0078 | entropy change -0.0046
+  gold answer after a close at 8192: n 136 exact median log p -7.22, share > -1 0.27 -> 0.27 | change mean -0.014 [-0.049, +0.022] median +0.000
