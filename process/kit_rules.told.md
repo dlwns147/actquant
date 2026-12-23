@@ -136,3 +136,5 @@
 - You own each investigation: you launch its runs (`lab.py run`), read their results and decide what follows. Delegate bounded work freely and in parallel (code, derivations). An agent
   when a principled one is in reach; an empirical model or theory is credited only after it predicted something measured.
   `ENDED` (a run, check, review, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
+  its own GPUs; a run whose command submits Slurm jobs, one or a chain, ends when the last of them ends, with the GPU hours each was allocated; no `--wait` needed, but let `Submitted batch job N` reach the run's log); someone else's job on the GPU is not seen.
+  delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records) and retries its own

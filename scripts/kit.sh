@@ -152,27 +152,6 @@ cxok1() { grep -q '^```' "$1" 2>/dev/null && return 0
     echo "Codex answer complete, without a fenced block: $1 (fine for prose; a reader that needs the block resumes the same thread for it)" >&2; return 0; fi
   echo "Codex call failed (no result block): $1: $(head -c 200 "$1" 2>/dev/null)" >&2; return 1; }
 cxs() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
-# dtidy / mtidy: tidy process/directives.md / process/memory.md in the background on Sonnet (user 12-15: housekeeping
-# is not the researcher's model; 12-18: a file has no size cap, but what the Resume shows of it must be whole). The call gets a
-# copy in process/tidy/; `directives.py --check[-memory]` verifies every entry line survived (merged originals move
-# verbatim to Retired / Archive) and the active part fits the Resume; only then the tidied file replaces the record;
-# otherwise process/tidy/check.txt says why and nothing changes. Run when the Resume or --lanes prints `TIDY:`.
-_tidy() { local name=$1 rec=$2 flag=$3 T; T=$PWD/process/tidy/$1;   # one folder per kind: dtidy and mtidy together clobbered one (261220-0656)
-  mkdir -p "$T" || return 1
-  local sha; sha=$(sha256sum "$rec" | cut -c1-16)                  # no second call on an input whose tidy already failed
-  if [ -f "$T/$name.failed" ] && [ "$(cat "$T/$name.failed")" = "$sha" ]; then
-    echo "${name:0:1}tidy: $rec unchanged since its tidy failed (process/tidy/$name/check.txt): merge by hand"; return 1; fi
-  rm -f "$T/$name.new.md" "$T/check.txt" &&
-  cp "$rec" "$T/$name.md" && cp "prompts/tidy_$name.md" "$T/PROMPT.md" || return 1
-  ( if CL_MODEL=sonnet cl "$T" "$T/$name.new.md" "$T/call.json" > "$T/call.err" 2>&1; then   # cl cds into $T: paths absolute
-      if python3 scripts/directives.py "$flag" "$rec" "$T/$name.new.md" > "$T/check.txt" 2>&1; then
-        if [ "$(sha256sum "$rec" | cut -c1-16)" = "$sha" ]; then cp "$T/$name.new.md" "$rec"; rm -f "$T/$name.failed"
-        else echo "$rec changed while the tidy ran: unchanged, tidied again next time" > "$T/check.txt"; fi
-      else echo "$sha" > "$T/$name.failed"; fi
-    else echo "call failed (see process/tidy/$name/call.err, call.json): $rec unchanged" > "$T/check.txt"; fi ) > /dev/null 2>&1 &
-  track "${name:0:1}tidy" "$T/check.txt"; echo "${name:0:1}tidy started (pid $!): process/tidy/$name/check.txt when done"; }
-dtidy() { _tidy directives process/directives.md --check; }
-mtidy() { _tidy memory process/memory.md --check-memory; }
 RO="--setting-sources user --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format stream-json --verbose --include-partial-messages"
 # cstamp <receipt> <start>: add the call's own times, model and folder to a Claude receipt (12-18: receipts had no time,
 # so cost.py windowed them by file mtime, which a copy or mass touch resets; $37-$120 a day were counted as untimed).
@@ -276,7 +255,7 @@ gm() { local role=${4:-idea_author} rnd=${5:-round1} m s r;
   GEMINI="$GEMINI" CL_ROOT="${CL_ROOT:-}" timeout $T $LOW bash -c 'source "$0"; d=$1; shift; agyro "$d" "$@"' "$KITSH" "$1" -p "$prompt" ${CL_ROOT:+--add-dir "$CL_ROOT"} \
     --model "$m" --sandbox --disable-slash-commands --print-timeout $((T - 30))s --output-format stream-json < /dev/null > "$3.stream"; r=$?
   sfin agy "$3.stream" "$3" "$2"; CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gresult "$3" "$2"; }
-cl() { local s CL_ROOT=${CL_ROOT:-}; s=$(date -u +%FT%T); [ -z "$CL_ROOT" ] && [ -s "$1/root.txt" ] && grep -qs "Records beyond this folder" "$1/PROMPT.md" && CL_ROOT=$(cat "$1/root.txt"); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}." \
+cl() { local s CL_ROOT=${CL_ROOT:-}; s=$(date -u +%FT%T); [ -z "$CL_ROOT" ] && [ -s "$1/root.txt" ] && grep -qs "Records beyond this folder" "$1/PROMPT.md" && CL_ROOT=$(cat "$1/root.txt"); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read only files in this folder${CL_ROOT:+, the records under $CL_ROOT that PROMPT.md allows, and the raw outputs those records name, wherever they are on this machine}." \
   ${CL_ROOT:+--add-dir "$CL_ROOT"} \
   --model "${CL_MODEL:-opus}" --effort medium --max-budget-usd "${CL_BUDGET:-5}" $RO < /dev/null > "$3.stream"); local r=$?; sfin claude "$3.stream" "$3" "$2"; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 KITSH="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/kit.sh"

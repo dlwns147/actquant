@@ -294,8 +294,7 @@ def gpu_line(probe: str) -> str:
 def maintain(lines: list, gpu: str = "") -> int:
     """`--maint`: the hourly check, run by scripts/wake.py from cron for every registered project, watched or not (its only owner; user 12-20:
     lab researchers never ran watch.py, so the check inside the wait never ran: no kit from 16:05, records uncommitted). Wakes nobody.
-    Besides check()'s parts: the records are committed and pushed (not while git is busy or the researcher has staged changes), a
-    `TIDY: ... dtidy` / `mtidy` line starts that tidy (at most once in 6 h each), and what needs an act goes to process/check_news.txt."""
+    Besides check()'s parts: the records are committed and pushed (not while git is busy or the researcher has staged changes), and what needs an act goes to process/check_news.txt."""
     out = []
     g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=100)
     own = ["process/maint.lock", "process/reconcile.lock", "process/news.lock", "process/decisions.lock", "process/maint_fail.json",
@@ -319,15 +318,6 @@ def maintain(lines: list, gpu: str = "") -> int:
                 out.append("pushed" if p.returncode == 0 else f"PUSH FAILED: {(p.stderr or p.stdout).strip()[:200]}")
     except (OSError, subprocess.TimeoutExpired) as e:
         out.append(f"GIT FAILED ({type(e).__name__})")
-    for name, rec in (("dtidy", "directives"), ("mtidy", "memory")):
-        st = Path(f"process/tidy/{rec}/started")
-        if any(ln.startswith("TIDY:") and ln.rstrip().endswith(name) for ln in lines) and \
-                (not st.exists() or time.time() - st.stat().st_mtime > 6 * 3600):          # _tidy also skips an input whose tidy failed
-            st.parent.mkdir(parents=True, exist_ok=True)
-            st.touch()
-            subprocess.Popen(["bash", "-c", f"source scripts/kit.sh; {name}"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                             stderr=subprocess.DEVNULL, start_new_session=True)
-            out.append(f"{name} started")
     if not __import__("os").environ.get("KIT_NO_INBOX"):     # the template analysts' points, shown at once (also checked by the next review)
         try:
             r = subprocess.run([sys.executable, str(HERE / "issue.py"), "inputs"], capture_output=True, text=True, timeout=120)
@@ -338,7 +328,7 @@ def maintain(lines: list, gpu: str = "") -> int:
             out.append("review inputs not read (inbox unreachable)")
     act, seen, done = [], set(), []
     for ln in lines:            # what needs an act, once each, reviews first (12-21: the Resume cut the news at 1200 chars; three equal
-        if ln in seen or (ln.startswith("TIDY:") and ln.rstrip().endswith(("dtidy", "mtidy"))):
+        if ln in seen:
             continue            # TIDY lines and closed INBOX rows pushed the review inputs past it
         seen.add(ln)
         if re.match(r"INBOX \S+ \[[^]]*fixed\]", ln):
@@ -403,9 +393,6 @@ def main() -> int:
     print("=== run-host scratch (sites.md Run scratch; the last sweep) ===\n" + ((Path("process/scratch.txt").read_text(errors="replace").strip()
                                                                               if Path("process/scratch.txt").is_file() else "") or "none yet"))
     run("storage (df)", ["df", "-h", "--output=pcent,avail,target", "."], 30)
-    for tidy in sorted(Path("process/tidy").glob("*/check.txt")):
-        print(f"=== last tidy of {tidy.parent.name} ({(time.time() - tidy.stat().st_mtime) / 3600:.1f} h ago) ===")
-        print(tidy.read_text(errors="replace").strip() or "(empty: still running?)")
     f = Path("process/check_news.txt")
     print("=== the last hourly check (process/check_news.txt) ===\n" + (f.read_text(errors="replace").strip() if f.is_file() else "none yet"))
     return 0

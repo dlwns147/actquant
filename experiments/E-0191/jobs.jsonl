@@ -16,3 +16,33 @@
 {"run_id": "E-0191-slurm-mix2", "event": "started", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T11:19:25+09:00"}
 {"run_id": "E-0191-r1", "event": "where", "where": "local"}
 {"run_id": "E-0191-r1", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797992385, "from": "log", "start": 1797992183, "gpu_h": 0.0561}
+{"run_id": "E-0191-slurm-mix1", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 3276, "at": "2026-12-23T12:13:58+09:00"}
+{"run_id": "E-0191-slurm-mix2", "event": "done", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 3284, "at": "2026-12-23T12:14:09+09:00"}
+{"run_id": "E-0191-r3", "event": "where", "where": "local"}
+{"run_id": "E-0191-r4", "event": "where", "where": "local"}
+{"run_id": "E-0191-r3", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797995668, "from": "log", "start": 1797992361, "gpu_h": 0.9186}
+{"run_id": "E-0191-r4", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797995668, "from": "log", "start": 1797992362, "gpu_h": 0.9183}
+{"run_id": "E-0191-slurm-mix3", "event": "done", "where": "slurm n100", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 3316, "at": "2026-12-23T12:14:40+09:00"}
+{"run_id": "E-0191-r5", "event": "where", "where": "local"}
+{"run_id": "E-0191-r5", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797995700, "from": "log", "start": 1797992362, "gpu_h": 0.9272}
+{"run_id": "E-0191-r6", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T12:21:27", "host": "gsai-login-2", "gpus": 1, "hours": 0.2, "log": "experiments/E-0191/runs/r6/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh csmoke 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191c.sh csmoke'", "code_rev": "8e8066b505ddf688", "git": "34506ff7f", "status": "running", "note": "smoke of the cue-mass mixer, 12 rows x 256 tokens", "eta": "2026-12-23T12:33"}
+{"run_id": "E-0191-r6", "event": "started", "pid": 3214019}
+{"run_id": "E-0191-slurm-csmoke", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T12:21:29+09:00"}
+{"run_id": "E-0191-slurm-csmoke", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 170, "at": "2026-12-23T12:24:19+09:00"}
+{"run_id": "E-0191-r6", "event": "where", "where": "local"}
+{"run_id": "E-0191-r6", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797996289, "from": "log", "start": 1797996087, "gpu_h": 0.0561}
+{"run_id": "E-0191-slurm-mix0", "event": "done", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 4755, "at": "2026-12-23T12:38:38+09:00"}
+{"run_id": "E-0191-r2", "event": "where", "where": "local"}
+{"run_id": "E-0191-r2", "exp": "E-0191", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797997140, "from": "log", "start": 1797992361, "gpu_h": 1.3275}
+{"run_id": "E-0191-r7", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T12:39:42", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0191/runs/r7/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh cue0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191c.sh c0_0 c0_1 c1_0'", "code_rev": "ae1ec6e7ef78fc5b", "git": "34506ff7f", "status": "running", "note": "cue-mass swap c0_0 c0_1 c1_0 (100 rows per job, cap 16,384)", "eta": "2026-12-23T14:15"}
+{"run_id": "E-0191-r7", "event": "started", "pid": 3245126}
+{"run_id": "E-0191-r8", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T12:39:42", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0191/runs/r8/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh cue1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191c.sh c0_2 c0_3 c1_1'", "code_rev": "ae1ec6e7ef78fc5b", "git": "34506ff7f", "status": "running", "note": "cue-mass swap c0_2 c0_3 c1_1 (100 rows per job, cap 16,384)", "eta": "2026-12-23T14:15"}
+{"run_id": "E-0191-r8", "event": "started", "pid": 3245143}
+{"run_id": "E-0191-r9", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T12:39:42", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0191/runs/r9/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh cue2 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191c.sh c0_4 c0_5 c1_2'", "code_rev": "ae1ec6e7ef78fc5b", "git": "34506ff7f", "status": "running", "note": "cue-mass swap c0_4 c0_5 c1_2 (100 rows per job, cap 16,384)", "eta": "2026-12-23T14:15"}
+{"run_id": "E-0191-r9", "event": "started", "pid": 3245160}
+{"run_id": "E-0191-r10", "exp": "E-0191", "event": "launch", "launched": "2026-12-23T12:39:42", "host": "gsai-login-2", "gpus": 1, "hours": 1.6, "log": "experiments/E-0191/runs/r10/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh cue3 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191c.sh c1_3 c1_4 c1_5'", "code_rev": "ae1ec6e7ef78fc5b", "git": "34506ff7f", "status": "running", "note": "cue-mass swap c1_3 c1_4 c1_5 (100 rows per job, cap 16,384)", "eta": "2026-12-23T14:15"}
+{"run_id": "E-0191-r10", "event": "started", "pid": 3245184}
+{"run_id": "E-0191-slurm-cue2", "event": "started", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T12:39:44+09:00"}
+{"run_id": "E-0191-slurm-cue0", "event": "started", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T12:39:45+09:00"}
+{"run_id": "E-0191-slurm-cue1", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T12:39:45+09:00"}
+{"run_id": "E-0191-slurm-cue3", "event": "started", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T12:39:45+09:00"}

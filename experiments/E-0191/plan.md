@@ -21,8 +21,19 @@ Amended before any output (partner p1, all three points taken):
 Codex asked for H = 1,024 from checkpoints; off benchmark only 3-4 % close in such a window, so whole runs are used instead.
 Forecast: both; h about half, r about half.
 
+Step 1 outcome (12-23 12:16, frozen rule; same-plan control pending): r dominates, h - r = -11.0 [-15.2, -7.0].
+
+## Step 1b: is it the chance to start a re-check? (consult 1223-1220, frozen before output)
+r splits into the mass m of a cue set C (Wait, wait, Actually, Alternatively, re, double, reconsider, Hmm; 22 token ids, specs/sets.json) and the conditionals r(.|C), r(.|not C). h always HX1017. New cells on the 200 prompts x 2 seeds: cHD = m from H, conditionals from D; cDH = m from D, conditionals from H; nHD = as cHD for a neutral word set N matched to C in frequency (6.4 vs 6.2 per 1,000), |log p difference| (0.34, 0.34) and entropy (1.53, 1.52). Existing ends: HH (closed 47.2), HD = h_H r_D (36.0), gap 11.2.
+Primary, closed by the cap: cue effect = ((cHD - HD) + (HH - cDH)) / 2, prompt bootstrap; neutral effect = nHD - HD.
+ CARRIES: cue effect >= half the gap with CI > 0 and cHD - nHD CI > 0 -> cue mass is a cause; it becomes the quantity to tie to state error.
+ SYMPTOM: cue frequency moved by at least half of the r_H / r_D difference, and the upper CI of the cue effect < one third of the gap (3.7) -> cue mass is dropped as pricing target (latent decision or diffuse loss).
+ Else partial / open, with the interval. Neutral as large as cue -> plain sampling sensitivity. The two halves differing by > half the gap -> depends on the text.
+Beside it: first stopping opportunity (first place either plan has h > 0; partner p3: r_H 214/400, r_D 163/400), tokens, realised cue frequency, entropy, fallbacks, required keys. Limit: C was named after a look at log p on these same prompts (not at outcomes per token).
+Forecast: cue effect about half the gap, neutral about 0. Cost about 5.4 GPU-h. No launch before the same-plan control of step 1 passes.
+
 ## Step 2: sign
-Exact row + e and exact row - e, e = the plan's own accumulated state error, at shared prefixes; odd and even parts of the change in log-odds of </think> and in non-closing margins; then by layer group. Odd dominant -> a systematic push; even -> lost information.
+Same prefixes also with layers 11/12/14 exact, layers 10-17 exact, and 19/20/22 exact as control; read the cue log-odds and the closing log-odds. Exact row + e and exact row - e, e = the plan's own accumulated state error, at shared prefixes; odd and even parts of the change in log-odds of </think> and in non-closing margins; then by layer group. Odd dominant -> a systematic push; even -> lost information.
 
 ## Then
 A width rule only if the mediator is known, benchmark-free, and it predicts held-out joint interventions in sign and rough size. Budget 12 GPU-h.

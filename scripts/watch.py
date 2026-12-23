@@ -17,6 +17,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import socket
 import subprocess
 import sys
@@ -174,15 +175,88 @@ SLURM_END = ("COMPLETED", "FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NO
 
 def scontrol(j):
     """(state, rc, elapsed_s, end_epoch) of a job that just ended, or None: sacct can be closed to users."""
+    k = job(j)
+    return k and (k["state"], k["rc"], int(k["end"] - k["start"]) if k["start"] and k["end"] else 0, k["end"])
+
+
+def job(j):
+    """{state, rc, start, end, gpus} of a job Slurm still knows, or None; gpus is what it was allocated (0 for a CPU job or one that
+    never started, None when Slurm does not say or for an array, whose `hurt` says that an element failed)."""
     try:
         t = subprocess.run(["scontrol", "show", "job", str(j)], capture_output=True, text=True, timeout=30).stdout
-        f = dict(re.findall(r"(JobState|ExitCode|StartTime|EndTime)=(\S+)", t))
-        ts = {k: dt.datetime.fromisoformat(f[k]).timestamp() if f.get(k, "")[:1].isdigit() else None
-              for k in ("StartTime", "EndTime")}
-        el = int(ts["EndTime"] - ts["StartTime"]) if ts["StartTime"] and ts["EndTime"] else 0
-        return f["JobState"], int(f["ExitCode"].split(":")[0]), el, ts["EndTime"]
+        f = dict(re.findall(r"\b(JobState|ExitCode|StartTime|EndTime|AllocTRES)=(\S*)", t))
+        ts = {k: dt.datetime.fromisoformat(f[k]).timestamp() if f.get(k, "")[:1].isdigit() else None for k in ("StartTime", "EndTime")}
+        out = {"state": f["JobState"], "rc": int(f["ExitCode"].split(":")[0]), "start": ts["StartTime"], "end": ts["EndTime"]}
+        if "ArrayJobId=" in t:                              # over when every element is
+            all_ = re.findall(r"\bJobState=(\S+)", t)
+            return {**out, "state": next((s for s in all_ if s not in SLURM_END), "COMPLETED"), "rc": 0, "gpus": None, "array": True,
+                    "hurt": any(s in SLURM_END and s != "COMPLETED" for s in all_) or bool(re.search(r"ExitCode=(?!0:)", t))}
+        g = re.search(r"gres/gpu=(\d+)", f.get("AllocTRES", ""))
+        return {**out, "gpus": int(g.group(1)) if g else 0 if "AllocTRES" in f else None}
     except (OSError, subprocess.TimeoutExpired, ValueError, KeyError):
         return None
+
+
+def see_jobs(run: Path) -> dict:
+    """One look at every Slurm job a run submitted (`Submitted batch job N` in runs/rK/log.txt), kept in runs/rK/slurm.json: {id: {state,
+    rc, start, end, gpus, seen, miss}}. Slurm forgets a job 5 minutes after its end and sacct can be closed, so each job is written down
+    while it lives (a chain that waits for its own steps returned long after the first was forgotten: qtopics 12-23). `gone`: Slurm no
+    longer knows it and its end was not seen."""
+    import fcntl
+    log_, f = run / "log.txt", run / "slurm.json"
+    ids = list(dict.fromkeys(re.findall(r"Submitted batch job (\d+)", log_.read_text(errors="replace")))) if log_.is_file() else []
+    if not ids or not shutil.which("scontrol"):
+        return {}
+    with (run / "slurm.lock").open("a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            kids = json.loads(f.read_text())
+        except (OSError, ValueError):
+            kids = {}
+        for j in ids:
+            k = kids.setdefault(j, {"state": None, "miss": 0})
+            if k["state"] in SLURM_END or k.get("gone"):
+                continue
+            s = job(j)
+            if s:
+                kids[j] = {**s, "seen": time.time(), "miss": 0, **({"hurt": True} if k.get("hurt") or s.get("hurt") else {})}   # an array forgets its failed element first
+            elif squeue([j]) == {}:                         # Slurm answers and does not know it
+                k["miss"] += 1
+                k["gone"] = k["miss"] > 2
+        tmp = run / f"slurm.json.{os.getpid()}"
+        tmp.write_text(json.dumps(kids) + "\n")
+        os.replace(tmp, f)
+    return kids
+
+
+def lab_gpus(x: dict) -> float:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import lab
+    return lab.gpus(x)
+
+
+def jobs_over(kids: dict) -> bool:
+    return all(k["state"] in SLURM_END or k.get("gone") for k in kids.values())
+
+
+def jobs_end(kids: dict, rc, gpus: float = 0) -> dict:
+    """The end of a run from its own command's exit code (None: not seen) and all its jobs: failed when any of them failed, done only
+    when every end was seen; gpu_h is the sum of what each job was allocated (a job cancelled before it started: 0). One job whose hours are
+    not known leaves out gpu_h and start: the run's reservation then counts, never a guess."""
+    bad = [k for k in kids.values() if k.get("hurt") or k["state"] in SLURM_END and (k["state"] != "COMPLETED" or k["rc"])]
+    lost = rc is None or any(k.get("gone") for k in kids.values())
+    row = {"status": "failed" if rc or bad else "unknown" if lost else "done", "rc": rc or (bad[0]["rc"] or 1 if bad else None if lost else 0),
+           "slurm": {j: "GONE" if k.get("gone") else k["state"] for j, k in kids.items()}, "from": "slurm.json",
+           "end": int(max([k["end"] for k in kids.values() if k.get("end") and not k.get("gone")] or [time.time()]))}
+    ran = [k for k in kids.values() if k.get("start") and k.get("end") and k["end"] > k["start"]]
+    if any(k.get("gone") or k.get("array") for k in kids.values()):
+        return row
+    if any(k.get("gpus") is None for k in kids.values()):   # this Slurm does not say how many GPUs: one job had the run's
+        if len(kids) > 1 or not gpus:
+            return row
+        ran = [{**k, "gpus": gpus} for k in ran]
+    return {**row, **({"start": int(min(k["start"] for k in ran))} if ran else {}),
+            "gpu_h": round(sum(k["gpus"] * (k["end"] - k["start"]) for k in ran) / 3600, 4)}
 
 
 def sacct(j):
@@ -293,6 +367,15 @@ def reconcile():
     if lk:
         fcntl.flock(lk, fcntl.LOCK_EX)                 # one writer at a time (a run's exit and the hourly check): no duplicate ends
     wrote, still = [], []
+
+    def tell(line: dict, f: str) -> None:
+        with open(f, "a") as fh:
+            fh.write(json.dumps(line) + "\n")
+        wrote.append(f"{line['exp']} {line['run_id']} -> {line['status']} rc={line.get('rc')} ({line['from']})")
+        if line.get("status") != "unknown" or line.get("slurm"):           # said at once to the owning session (hooks/status-hook.py)
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import lab
+            lab.news(lab.ended_text(line))
     runs = open_runs()      # every experiment: one with an outcomes row (a probe result) still has runs to close (261217-1040)
     ids = {}
     for exp, rid, x, f in runs:
@@ -311,6 +394,25 @@ def reconcile():
     for exp, rid, x, f in runs:
         w = str(x.get("where", ""))
         le = les[rid]
+        rd = Path(x["log"]).parent if x.get("log") else None
+        mine = ours(x.get("host"))
+        if rd and rd.parent.name == "runs" and not x.get("job_id"):   # a lab run that submitted jobs: its end is all of theirs
+            back = rd / "returned"                                    # the command's own exit code, written by its wrapper (an EXIT in the log can be a step's)
+            if mine and not back.exists() and group_alive(str(x.get("pid", ""))):
+                still.append(f"{exp} {rid}")
+                continue
+            try:
+                kids = see_jobs(rd) if mine else json.loads((rd / "slurm.json").read_text())
+            except (OSError, ValueError):
+                kids = {}
+            if kids and (mine or back.exists()):
+                if jobs_over(kids):
+                    rc = back.read_text().strip() if back.exists() else ""
+                    tell({"run_id": rid, "exp": exp, "event": "end", "by": "watch.py --reconcile",
+                          **jobs_end(kids, int(rc) if rc else None, lab_gpus(x))}, f)
+                else:
+                    still.append(f"{exp} {rid}")
+                continue
         if rid not in ids and not ours(x.get("host")) and not le:       # another machine's run: only its own EXIT stamp closes it here
             still.append(f"{exp} {rid} (on {x.get('host')}: check it there)")
             continue
@@ -351,13 +453,7 @@ def reconcile():
             line.update(status="failed" if line["rc"] else "unknown", hours_note="no Slurm accounting; the log is the submit wrapper's, not the job's")
         if g.isdigit() and line.get("start") and line.get("end"):
             line["gpu_h"] = round(int(g) * (line["end"] - line["start"]) / 3600, 4)
-        with open(f, "a") as fh:
-            fh.write(json.dumps(line) + "\n")
-        wrote.append(f"{exp} {rid} -> {line['status']} rc={line.get('rc')} ({line['from']})")
-        if line.get("status") != "unknown":           # said at once to the owning session (hooks/status-hook.py)
-            sys.path.insert(0, str(Path(__file__).resolve().parent))
-            import lab
-            lab.news(lab.ended_text(line))
+        tell(line, f)
     print("wrote:\n" + ("\n".join(f"- {w}" for w in wrote) or "- none"))
     print(f"still open ({len(still)}):\n" + "\n".join(f"- {s}" for s in still))
     return 0

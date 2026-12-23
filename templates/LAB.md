@@ -32,7 +32,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   `--on <host>:<gpu>[,...]`: the run owns them from start to end, and a run given the same GPU queues behind it and starts when it
   ends (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
-  its own GPUs; a run whose command is `sbatch ...` ends when its Slurm job ends, no `--wait` needed); someone else's job on the GPU is not seen.
+  its own GPUs; a run whose command submits Slurm jobs, one or a chain, ends when the last of them ends, with the GPU hours each was allocated; no `--wait` needed, but let `Submitted batch job N` reach the run's log); someone else's job on the GPU is not seen.
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.
 - Codex astra is your partner on every investigation, by itself (user 12-22): it reads the plan before the first GPU run, then changed
   code, ended runs and results together (at most once an hour; at once for the first code and for changed code that reserves 4 GPU-h or
@@ -107,7 +107,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   `ENDED` (a run, check, review, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
-  delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records, tidy) and retries its own
+  delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records) and retries its own
   failures; the user's hourly status goes to process/status.txt, shown to the user by a hook: write no status for it yourself.
 - Kit problem (a kit file that misbehaves, a helper or rule you are about to add because the kit lacks it, a kit step that slows the
   research) -> `python3 scripts/issue.py report "title" --body-file f.md` (what happened, the file, the evidence, the smallest fix), then

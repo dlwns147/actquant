@@ -45,6 +45,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import socket
 import subprocess
 import sys
@@ -226,6 +227,9 @@ def used(d: Path) -> float:
     """GPU-h of every run of the investigation: an ended run its measured hours, a running one its reservation."""
     s = 0.0
     for x in runs(d).values():
+        if run_state(x)[0] == "ended" and x.get("gpu_h") is not None:
+            s += float(x["gpu_h"])                       # what its jobs were allocated, whatever --gpus said
+            continue
         g = gpus(x)
         h = hours_used(x)
         s += g * (h if h is not None else float(x.get("hours") or 0))
@@ -277,9 +281,10 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     GPU_LOCKS.mkdir(parents=True, exist_ok=True)
     wait = "".join(f'exec {9 + i}>{shlex.quote(str(GPU_LOCKS / x.replace(":", "_")))}.lock; flock {9 + i}; ' for i, x in enumerate(held))
     wait = (f'echo "QUEUED {",".join(held)} $(date +%s)"; ' + wait) if held else ""
-    body = f"if {me} snap {e} {rid}; then\n{line}\nrc=$?; else rc=97; fi" if held else f"{line}; rc=$?"
-    sh = (f'{wait}echo "START $(date +%s)"; {body}; {me} where {e} {rid} $rc 2> /dev/null || echo "EXIT $rc $(date +%s)"; '
-          f'{rec} > /dev/null 2>&1; {me} partner {e} > /dev/null 2>&1; exit $rc')   # where: a submitted Slurm job goes on record and is waited for; only then the EXIT stamp and the end row
+    body = f"if {me} snap {e} {rid}; then\n(\n{line}\n); rc=$?; else rc=97; fi" if held else f"(\n{line}\n); rc=$?"     # its own shell: a `cd` or `exit` in it is not the wrapper's
+    see = f"( {me} where {e} {rid} --beside $$ > /dev/null 2>&1 & ); " if shutil.which("sbatch") else ""     # not a child: a `wait` in the command never waits for it
+    sh = (f'{wait}echo "START $(date +%s)"; {see}{body}; {me} where {e} {rid} $rc 2> /dev/null || echo "EXIT $rc $(date +%s)"; '
+          f'{rec} > /dev/null 2>&1; {me} partner {e} > /dev/null 2>&1; exit $rc')   # where: the Slurm jobs it submitted are waited for; only then the EXIT stamp and the end row
     row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, **({"on": held} if held else {}), "log": str(logf), "cmd": line,
            "code_rev": rev, "git": head, "status": "running", "note": note,
@@ -297,40 +302,28 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "") -> 
     return 0
 
 
-def where(e: str, rid: str, rc: int) -> int:
-    """After a run's command: the Slurm jobs it submitted go on record, then are waited for (one look a minute; Slurm keeps an ended
-    job's state 5 minutes), and their real START / EXIT are printed into the log. 1 when it submitted none: the wrapper stamps its own
-    EXIT. sbatch returns at once, and that return was told as the run's end while the job was pending (subset 12-22)."""
+def where(e: str, rid: str, rc: int | None, pid: int = 0) -> int:
+    """The Slurm jobs of a run, looked at once a minute from its start (watch.see_jobs writes each down while Slurm knows it). `pid`: beside
+    the command, while its wrapper lives; `rc`: after the command, until its last job has ended. 1 when there was none: the wrapper
+    stamps its own EXIT. The end row (status, GPU hours) is made from these jobs by watch.py --reconcile alone."""
     import watch
-    d = exp(e)
-    lf = d / "runs" / rid.rsplit("-", 1)[1] / "log.txt"
-    js = list(dict.fromkeys(re.findall(r"Submitted batch job (\d+)", lf.read_text(errors="replace")))) if lf.is_file() else []
-    add(d / "jobs.jsonl", {"run_id": rid, "event": "where", "where": "slurm" if js else "local", **({"job_id": js[-1]} if js else {})})
-    if not js:
+    r, gap = exp(e) / "runs" / rid.rsplit("-", 1)[1], float(os.environ.get("KIT_SLURM_POLL", 60))
+    if pid:
+        while Path(f"/proc/{pid}").exists() and not (r / "returned").exists():
+            watch.see_jobs(r)
+            t = time.time() + gap
+            while time.time() < t and Path(f"/proc/{pid}").exists() and not (r / "returned").exists():
+                time.sleep(min(2, gap))
+        return 0
+    (r / "returned").write_text(f"{rc}\n")                                  # the watcher beside the command ends; this one goes on
+    kids = watch.see_jobs(r)
+    add(exp(e) / "jobs.jsonl", {"run_id": rid, "event": "where", "where": "slurm" if kids else "local"})
+    if not kids:
         return 1
-    ends, miss = {}, dict.fromkeys(js, 0)
-    while len(ends) < len(js):
-        for j in [x for x in js if x not in ends]:
-            s = watch.scontrol(j)
-            if s and s[0] in watch.SLURM_END:
-                ends[j] = s
-            elif s:
-                miss[j] = 0
-            elif watch.squeue([j]) == {}:                    # Slurm answers and does not know it any more
-                miss[j] += 1
-                if miss[j] > 2:
-                    ends[j] = None
-        if len(ends) < len(js):
-            time.sleep(float(os.environ.get("KIT_SLURM_POLL", 60)))
-    got = [x for x in ends.values() if x]
-    if len(got) < len(js):
-        print(f"Slurm job {', '.join(j for j in js if not ends[j])} left the queue and its exit code was not seen", flush=True)
-        if rc:                                                # the command itself failed: that is known
-            print(f"EXIT {rc} {int(time.time())}", flush=True)
-        return 0                                              # else no EXIT stamp: the end row says unknown, never done
-    end = int(max(x[3] or time.time() for x in got))
-    bad = [x for x in got if x[0] != "COMPLETED" or x[1]]
-    print(f"Slurm {' '.join(f'{j}={ends[j][0]}' for j in js)}\nSTART {end - max(x[2] for x in got)}\nEXIT {(bad[0][1] or 1) if bad else rc} {end}", flush=True)
+    while not watch.jobs_over(kids):
+        time.sleep(gap)
+        kids = watch.see_jobs(r)
+    print("Slurm " + " ".join(f"{j}={'GONE (its end was not seen)' if k.get('gone') else k['state']}" for j, k in kids.items()) + f"\nEXIT {rc} {int(time.time())}", flush=True)
     return 0
 
 
@@ -740,7 +733,7 @@ def ended_text(x: dict) -> str:
     both = (f" (a decision rests on it: first `lab.py read {m.group(1)} \"<question>\" --runs {m.group(2)}`, Codex reads it beside you)"
             if m and x.get("status") == "done" and gpus(x) and float(t) >= LAB_READ_SINCE and not by_partner(Path("experiments") / m.group(1)) else "")
     return (f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(float(t)))} {x.get('run_id')} {x.get('status')} rc={x.get('rc')}: "
-            f"read its result and take the next step{both}")
+            f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'read its result and take the next step'}{both}")
 
 
 def recent_ends(hours: float = 3) -> list:
@@ -749,7 +742,7 @@ def recent_ends(hours: float = 3) -> list:
     out = []
     for f in Path("experiments").glob("E-*/jobs.jsonl"):
         for x in jsonl(f):
-            if x.get("event") == "end" and x.get("status") != "unknown" and time.time() - float(x.get("end") or 0) < hours * 3600:
+            if x.get("event") == "end" and (x.get("status") != "unknown" or x.get("slurm")) and time.time() - float(x.get("end") or 0) < hours * 3600:
                 out.append(ended_text(x))
     return sorted(out)
 
@@ -895,6 +888,8 @@ def main(a: list) -> int:
         return 0
     if c == "where" and len(r) == 3:                    # a run's wrapper, after its command (rc r[2])
         return where(r[0], r[1], int(r[2]))
+    if c == "where" and len(r) == 4 and r[2] == "--beside":    # beside a run's command (its wrapper's pid)
+        return where(r[0], r[1], None, int(r[3]))
     if c == "choose" and r:
         bl = {}
         while "--blocker" in r:

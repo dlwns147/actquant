@@ -1,11 +1,11 @@
-"""scoreans190.py: answer-phase rescue (plan.md, LETTER CASE). Official Zebra score (E-0099 tasks99) on the generated answer; failures sorted into key case / key whitespace / other. Cluster bootstrap over histories, rng 0. container, cwd D/E-0190"""
+"""scoreans190.py: answer-phase rescue (plan.md, LETTER CASE). Official Zebra score (E-0099 tasks99) on the generated answer; failures sorted into key case / key whitespace / other. Cluster bootstrap over histories, rng 0. container, cwd D/E-0190. 12-23 fix (partner p14): text after </think> only, capped = wrong, as score169.py"""
 import json, sys, numpy as np
 sys.path.insert(0, '/SSD/actquant_rloop/work/rloop/experiments/E-0099/code'); from tasks99 import zebra_score, last_json
 from transformers import AutoTokenizer
 T = AutoTokenizer.from_pretrained('/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); A = ('R0', 'L0', 'L1_9', 'L10_17', 'ALL'); V = {}; K = {}; C = {}
 for i in (0, 1):
     for r in map(json.loads, open(f'out/ans/ans_{i}_{i}.jsonl')):
-        m = r['meta']; t = T.decode(r['gen'], skip_special_tokens=False); v = zebra_score(t, m['gold'])['value']; V[r['group'], m['arm'], m['k']] = v; C[r['group']] = m['cohort']; k = 'right'
+        m = r['meta']; t = T.decode(r['gen'], skip_special_tokens=False).split('</think>')[-1]; v = float(r['stopped']) * zebra_score(t, m['gold'])['value']; V[r['group'], m['arm'], m['k']] = v; C[r['group']] = m['cohort']; k = 'right'
         if not v:
             p = last_json(t); s = p.get('solution') if isinstance(p, dict) else None; k = 'cap' if not r['stopped'] else 'unparsed'
             if isinstance(s, dict):

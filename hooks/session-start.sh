@@ -113,7 +113,6 @@ if d is not None:
     if gone:
         out.append(f"DIRECTIVES INCOMPLETE: {len(gone)} of {len(items)} active not shown ({', '.join(gone)[:300]}): "
                    "grep those ids in process/directives.md before deciding")
-        tidy.append(f"TIDY: directives Active does not fit the Resume ({len(gone)} entries not shown): dtidy")
 
 ch = read("CHARTER.md")                 # the goal and the research directions the user added drive the work
 if ch is not None:
@@ -149,8 +148,7 @@ if m is not None:
         keep.insert(0, ln); n += len(ln) + 1
     out += ["", "## Project memory (process/memory.md)"] + keep
     if len(keep) < len(items):
-        out.append(f"... {len(items) - len(keep)} older items not shown: read process/memory.md")
-        tidy.append(f"TIDY: memory has {len(items) - len(keep)} items the Resume cannot show: mtidy")
+        out.append(f"... {len(items) - len(keep)} older items not shown: grep process/memory.md for the topic before a new design or a proposal")
 out += ["", "Lab: `python3 scripts/lab.py` (new, prior, log, run, result, ideas, review, check, close, choose, status). No wait: ends, reviews, "
         "checks owed and IDLE come by themselves to the session opened last (process/owner.json)."]
 
