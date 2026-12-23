@@ -12,7 +12,7 @@ What is new is at the end. Read only: short read-only scripts on saved files are
 - New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
 - A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
   information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
-  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate prior-work checks (the question, each method settled on): use them, do not repeat them.
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
 - Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
   test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
 - You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.

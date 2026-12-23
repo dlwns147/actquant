@@ -154,3 +154,14 @@
   shared queue: the command looks at them at every launch, so change the line when the user changes the order or pauses a server, keep no
   copy of it elsewhere, and never write down "not reachable" as a state. A run anywhere else while they are free needs `--elsewhere "<why>"`. On named GPUs add
   the same in one line each. After a start or a compaction with no "# Resume" above: `bash hooks/session-start.sh . --all` (every record whole: Now, each
+  each compared with published work first (`lab.py prior new`, below),
+- What work rests on is compared with published work by Codex and Claude apart, papers on file first, each `STOP` (the core is published, what is left would change nobody's
+  decision) or `GO` (what is still lost with the best of it, and how much) (2 to 5 minutes; `ENDED ... prior`). Two moments:
+  - a candidate, before you recommend it to the user or open it: `lab.py prior new "<the question>"` (`lab.py new` with the same words takes the answer over);
+  - the question and method of an open investigation, by itself: at `lab.py new`, after a rewrite of the Question line, and when the notebook settles on a method (found at the
+    next hourly check, or when a run reserves 4 GPU-h or more; at once with `lab.py prior E-NNNN "<method>"`: do that before you build it). So write a chosen method as one plain sentence (what it observes, what it
+    decides from that), and rewrite the Question line when the claim changes. GPU runs of the investigation wait until it has ended.
+  Where the two are not both `GO` you weigh both and decide: `lab.py prior E-NNNN kN --decide "<take the published one / change the claim / set it aside / go on for the loss that
+  remains, and why>"`; a difference from the published work is not a reason, the loss that remains is. Ask the user only what is theirs: a change of the goal, the scope or a
+  direction they gave. What you recommend to the user names the loss with its source ("size unknown" when unmeasured), the closest work, and both verdicts; when nothing holds, say so.
+  `ENDED` (a run, partner turn, comparison with published work or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and

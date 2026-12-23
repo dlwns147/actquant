@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh w_LDo_0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh fLDo_0:LDo:HX1017'

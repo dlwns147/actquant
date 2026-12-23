@@ -4,7 +4,7 @@ B='/data-store1/leesangjun/SSD/SJ/actquant_rloop';E=f'{B}/E-0193';s=sys.argv[1];
 ck=g('check');print('n',A.shape,'CHECK rebuilt read vs kernel: median',np.nanmedian(ck),'by layer',np.nanmedian(ck,(0,2)).round(4),'p99',np.nanpercentile(ck,99),'nan',np.isnan(A).sum())
 q=lambda n:np.sqrt((g(n)**2).sum(2)/(g('norm')**2).sum(2));I=sorted(set(rid));V={k:np.array([v[rid==i].mean(0) for i in I]) for k,v in dict(K=q('err_K'),V=q('err_V'),KV=q('err_KV'),tvK=g('tv_K').mean(2),top1=g('top1_moved').mean(2),dent=g('dent_K').mean(2),ent=g('ent').mean(2),win=g('mass_window').mean(2)).items()}
 for k,v in V.items(): print(f'{k:5}',v.mean(0).round(4))
-if s!='att': sys.exit()
+if s!='attb': sys.exit()
 R={r['rid']:r for r in json.load(open(f'{E}/specs/fork.json'))['rows']};tk=np.array([R[i]['meta']['task'] for i in I]);G=np.array([str(R[i]['meta']['task'])+str(R[i]['meta']['idx']) for i in I])
 rd=lambda a:{u['id']:float(u['value'])>0 for t in('math','zebra') for u in map(json.loads,open(f'{E}/res/pu_{a}_{t}.jsonl'))};F,W=rd('FWD'),rd('BWD');f=np.array([F[i] for i in I]);b=np.array([W[i] for i in I]);w=np.array([4608,3200,1920,640]);rng=np.random.default_rng(0)
 for k in('KV','K','V'):

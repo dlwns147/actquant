@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh d_sPFWD 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0193/code/run193s.sh sPFWD fork pair [12544,13056,13568,14080,14720,15488,16256,17152]'

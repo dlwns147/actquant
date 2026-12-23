@@ -1,0 +1,6 @@
+n2
+RSR forced texts 37 right 34 not finished 3 | same texts naturally right 8
+RH2 forced texts 81 right 67 not finished 11 | same texts naturally right 2
+F3 forced texts 75 right 70 not finished 4 | same texts naturally right 8
+natural {'RSR': np.float64(86.4), 'RH2': np.float64(67.4), 'F3': np.float64(72.7)} KV3 - KV2 [18.9, 12.5, 25.8] | FP16 - 7 MB state [-13.6, -19.3, -8.0]
+forced {'RSR': np.float64(96.2), 'RH2': np.float64(92.0), 'F3': np.float64(96.2)} KV3 - KV2 [4.2, 0.8, 8.0] | FP16 - 7 MB state [0.0, -3.0, 3.0]

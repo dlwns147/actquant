@@ -13,7 +13,8 @@ Two ways in, compared side by side:
 - **Important but under-studied**: something many people decide or pay for where evidence is thin. Signals: costs and workarounds in real use (deployments, issues,
   defaults), a belief everyone acts on and nobody tested, two results in conflict, an order that reverses under other conditions, a metric or an average that hides the
   outcome, a variable left out, one cause behind methods treated as different, things that became possible recently, parts studied apart but used together. "Nobody
-  studied it" alone is a warning: it may be worthless, solved under another name, or impossible; say which of these is excluded and how. The strongest method there is what people do today, however simple.
+  studied it" alone is a warning: it may be worthless, solved under another name, or impossible; say which of these is excluded and how. Importance and thin evidence are each shown by a source or a
+  number, or written as unverified. The strongest method there is what people do today, however simple.
 
 A surprise in our own records counts when it meets the three; repeat it independently before much is spent on it. A problem needs no cause, method or size of gain yet.
 

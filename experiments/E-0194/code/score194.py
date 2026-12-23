@@ -1,0 +1,31 @@
+"""score194.py: steps 1-3 of plan.md; run from /SSD/actquant_rloop/E-0190. closed / right / wrong finished / tokens per prompt (mean of two seeds), prompt bootstrap. Step 1 only if the replay check holds"""
+import json,os,sys,numpy as np
+X='/SSD/actquant_rloop/work/rloop/experiments'; sys.argv=['x','0']; q=open(X+'/E-0191/code/acc191.py').read(); exec(q[q.index('import json, os'):q.index("for a in ('EE'")])
+Fd='../E-0191/out/f/';F=dict(EX='out/d/EE_%d.jsonl',LDa=Fd+'fLDa_%d.jsonl',LHa=Fd+'fLHa_%d.jsonl',LUa=Fd+'fLUa_%d.jsonl',LDo=Fd+'fLDo_%d.jsonl',LDp=Fd+'fLDp_%d.jsonl',LP=Fd+'fLP%d_%d.jsonl');fn=lambda a,k:F[a]%((k,k) if a=='LP' else k)
+def val(r,g=None):
+    g=g or r['gen'];c=248069 in g;m=r['meta']['item'] in G;ok=c and m and r['stopped'] and right(T.decode(g,skip_special_tokens=False).split('</think>')[-1],G[r['meta']['item']]);return (100.*c,100.*ok if m else np.nan,100.*(c and not ok) if m else np.nan,float(len(g)))
+def one(x):
+    a,k=x;return a,k,{r['group']:(val(r),[s for s in r['st']] if a in('EX','LUa') else None) for r in map(json.loads,open(fn(a,k)))}
+def frc(a):
+    S={x['rid']:x for x in json.load(open(f'../E-0191/specs/g_{a}.json'))['rows']};return a,{(r['group'],S[r['rid']]['meta']['rep']):(val(r),r['st'],S[r['rid']]['t_b'],r['stopped']) for r in map(json.loads,open(Fd+f'g_{a}.jsonl'))}
+from multiprocessing import Pool
+ok=lambda f:os.path.exists(f) and (os.path.exists(f+'.info.json') or 'out/d/' in f)
+J=[(a,k) for a in F if all(ok(fn(a,k)) for k in(0,1)) for k in(0,1)];GF=[a for a in('EX','LUa') if ok(Fd+f'g_{a}.jsonl')];Z={}
+with Pool(8) as p:
+    r1=p.map_async(one,J,1);r2=p.map_async(frc,GF,1)
+    for a,k,o in r1.get(): Z.setdefault(a,{})[k]=o
+    FR=dict(r2.get())
+P=sorted(set.intersection(*[set(z[0])&set(z[1]) for z in Z.values()]));M={a:np.array([np.mean([Z[a][k][p][0] for k in(0,1)],0) for p in P]) for a in Z};B=np.random.default_rng(0).integers(0,len(P),(4000,len(P)));N=('closed','right','wrong finished','tokens')
+ci=lambda x:[round(float(v),1) for v in (np.nanmean(x),*np.percentile(np.nanmean(x[B],1),[2.5,97.5]))]
+print('prompts',len(P));[print(a,dict(zip(N,np.nanmean(m,0).round(1).tolist()))) for a,m in M.items()]
+for a,b in(('LDp','LDa'),('LDo','EX'),('LDp','EX'),('LHa','LDa'),('LUa','LP'),('LP','EX'),('LUa','EX')):
+    if a in M and b in M: print(a,'-',b,{n:ci(M[a][:,i]-M[b][:,i]) for i,n in enumerate(N)})
+if len(FR)==2:
+    V={}
+    for a in FR:
+        d=[];st=0
+        for (g,k),(v,s,t,_) in FR[a].items():
+            o=Z[a][k][g][1];x=np.array([z[0] for z in s[:14]],float);y=np.array([z[0] for z in o[t-17:t-3]],float);assert len(x)==len(y)==14;d.append(np.median(abs(x-y)))      # partner p2: st[0] of a free run is generated token 1; the replay saves from t_b - 16
+        print('replay check',a,'rows',len(FR[a]),'median |difference| of the token log-probability over the 14 tokens before the close: median row',np.median(d).round(4),'worst row',np.max(d).round(4),'| forced right',sum(v[0][1]>0 for v in FR[a].values()),'not finished',sum(not v[3] for v in FR[a].values()))
+        V[a]=np.array([np.mean([FR[a].get((p,k),Z[a][k][p])[0][1] for k in(0,1)]) for p in P])
+    print('FORCED right',{a:round(float(np.nanmean(v)),1) for a,v in V.items()},'LUa - EX',ci(V['LUa']-V['EX']),'| natural',ci(M['LUa'][:,1]-M['EX'][:,1]))

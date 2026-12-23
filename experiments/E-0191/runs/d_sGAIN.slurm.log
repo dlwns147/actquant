@@ -1,0 +1,6 @@
+START 1798052439 n101
+[br185] done {"wall": 954.5430588722229, "steps": 16383, "rows": 121, "MF": 121, "Tmax": 18432, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 28.967700481414795, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, 
+[brk193s] gain: 2000 conversions; slope on the stored values: old way 1.156, this 1.000; squared error 0.194 -> 0.124; stored values off the 3-bit grid by at most 0.111 step
+[brk193s] arena check 32 switches: worst K 2.52e-03 V 2.82e-03 PASS
+sGAIN ok
+EXIT 0 1798053529

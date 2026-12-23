@@ -71,3 +71,25 @@ Seen in the smoke (r20, 3 texts, positions 512+; post hoc): the share of attenti
 Two candidate causes, told apart by columns added in att193b: (i) convexity: zero-mean score noise eps on old keys raises sum exp(s + eps) by about var/2, so old tokens as a whole gain; then half_var is about lse_old and mean_eps about 0. (ii) a systematic score shift or gain from the 2-bit grid: mean_eps about lse_old, gain away from 1.
 Prediction: the push is present at 12,544+ (window share falls by > 0.05 in >= 6 of 8 layers); (i) carries more than half of it. Restoring the window share by one number per head and step (err_K_fix) removes more than half of the squared read error from K, else misplacement AMONG old tokens is the larger part.
 What follows: if the push is the larger part -> causal test at FIXED allocation (same 121 texts, BULK): subtract the predictable push from old scores and see whether the lost answers come back. If not -> where among old tokens attention goes.
+
+## Step 5: is the MATH gap between static cells an answer held but not delivered? (review 1224-0345 D2; frozen 2026-12-24 03:50, before any step 5 output; step 3a's extended score was read: MATH lost texts 6 of 7 right when forced to close, ZebraLogic 5 of 8)
+Fixed: recorded texts of three static cells, 88 MATH items x 3 seeds: 7 MB state / KV3, 7 MB / KV2, FP16 state / KV3. Those still thinking at 14,336 cached tokens get </think> there and go on to 16,384. Texts that ended or were already answering keep their recorded score.
+Reading (natural and forced accuracy, paired, bootstrap by item): KV DELIVERY if the forced KV3 - KV2 gap is <= 1/3 of the natural one; STATE DELIVERY if forced FP16 - 7 MB rises above -6 points. A forced close is a diagnosis; it is a published control (budget forcing, 2501.19393) and enters the score only on the user's word.
+ZebraLogic not run: 35 of 38 answers forced to close do not finish at the limit, the reading would be empty.
+Then (D1): the FP16 gain on ZebraLogic, does it come before the switch, through the text, or through the carried state. From bound.txt: at 9,375 cached tokens FP16 has 81.7 right against the 7 MB state's 78.0 at 9,705, i.e. the whole +3.5 is already there; MATH 55.7 against 67.0, 11 of the 17 points.
+Forecast: KV DELIVERY yes, STATE DELIVERY yes (forced FP16 - 7 MB about -4).
+
+## Step 4 / 4b READ (r22, 120 texts with samples, positions 12,608-13,504; step4.txt, step4b.txt)
+- Frozen step 4 test FAILS: the late four layers have the larger relative read error in 42 % of the texts (needed > 67 %), exposure S > 0 in 6 %, AUC 0.15. A layer's own read error does not explain why narrowing from the first layer wins. My forecast was wrong; no per-layer cost is built on it.
+- Step 4b: the push out of the recent window is there in 8 of 8 layers (share falls 0.10-0.13). My prediction (convexity) is WRONG: half_var is 0.19-0.26 of a push of 0.8-1.1 nats; the rest is mean_eps (0.6-0.9), and the slope of new on old scores is 1.11-1.13. The 2-bit values are blown up, not only noisy. Restoring the window share removes 57 % of the squared K read error.
+- Why (arithmetic, checked on random numbers): 3-bit codes 0..7 put on a 2-bit grid of the same range: step 7/3 is not whole, so the two middle codes 3, 4 (0.5 steps from the middle) go to 2.33, 4.67 (1.17 steps). Rounding twice gives slope 1.14-1.16; straight from the original values 1.01-1.03; 4 -> 2 bit (15/3 whole) 1.01-1.03. So it is a fault of OUR 3 -> 2 conversion, in every narrowed arm of steps 1 and 3 and not in static KV2. PM-KVQ halves widths (16, 8, 4, 2), so it has no such push; Downshift cuts 8 -> 4 and reads the middle of the cell.
+
+## Step 6: does this conversion push cause the lost answers? (frozen 2026-12-24 04:00, before any output)
+Fixed: allocation, bytes, switch point, 121 texts, seeds. Only how STORED 3-bit values become 2 bit (brk193s.py), all layers at 12,544:
+- GAIN: the same 2-bit codes as BULK, stored scale divided by the group's own slope (push removed, every rounding choice kept). The causal arm.
+- PAIR: codes merged in pairs, read at the middle (no push, and smaller error: 0.19 against 0.28 of the variance on random numbers).
+- PAIR-FWD: PAIR with the one-layer-at-a-time schedule from the first layer: what it does to the best KV-only rival.
+Must hold: the arena check PASSES (stored values = intended, < 2 %).
+Reading, right answers on the 121 texts, bootstrap by group: the push is A CAUSE if GAIN - BULK has CI > 0; it is THE MAIN cause if GAIN recovers >= 2/3 of the 14.9 points NOSW - BULK. NOT the cause if GAIN - BULK < +4 with the CI's upper end < +9. PAIR - GAIN: the part of the scatter. PAIR-FWD - FWD: no claim unless CI > 0.
+Forecast: GAIN +7, PAIR +9, PAIR-FWD +2.
+What follows: if it is a cause, steps 1 and 3 are re-read as "narrowing + a conversion fault", the KV-only rival is raised to PAIR-FWD, and the same question (does converting add a systematic gain?) goes to the state switch. If not, the push is harmless and the scatter among old tokens is next.

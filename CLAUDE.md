@@ -18,6 +18,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   answered), then `lab.py close E-NNNN "<what was learned; the loss that remains and the cheapest experiment on it>"`: a loss still worth having becomes a candidate problem. Changing your mind, the design or the hypothesis inside it is normal: log it.
   Two or three investigations at once at most; finish before opening more.
 - Before `lab.py new`, choose the problem by prompts/gap.md: what the strongest methods still lose, and what is important but under-studied, side by side (RESEARCH.md Candidate problems),
+  each compared with published work first (`lab.py prior new`, below),
   within the search the charter allows. Then: size of the loss -> cause -> several ideas, one that makes the shared assumption unnecessary -> the crudest version
   against the strongest and the strongest with the simplest fix -> proof at equal tuning and cost, predicted in advance on a second model or task. A step whose answer is
   on record is not run again; where the charter's acceptance is not a win (a proof, a bound, an explanation), that is the end point.
@@ -48,11 +49,15 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   A `CHECK` line says it reads the records differently: `lab.py close E-NNNN "<the sentence, corrected, or kept with why>"` once more is the
   last word. Only a finding whose runs a partner answer has read enters RESEARCH.md Results or claims.jsonl, with the narrower of the two statements
   where you still differ (one checked with the retired `lab.py check` keeps its verdict).
-- What an investigation rests on is checked against published work by itself, the papers on file first (Codex, about 3 minutes; `ENDED ... prior`): its question at `lab.py new`
-  (read the answer before the plan) and after a rewrite of the Question line, and each method the notebook settles on, from the next hourly check
-  (when nothing published is close, only a notebook line says so). So write a chosen method as one plain
-  sentence when you choose it: what it observes, what it decides from that. Say in the notebook what an answer changes. Advice: `ANSWERED` means take that answer or method, or say what
-  is still open. `lab.py prior E-NNNN "<method>"` asks at once.
+- What work rests on is compared with published work by Codex and Claude apart, papers on file first, each `STOP` (the core is published, what is left would change nobody's
+  decision) or `GO` (what is still lost with the best of it, and how much) (2 to 5 minutes; `ENDED ... prior`). Two moments:
+  - a candidate, before you recommend it to the user or open it: `lab.py prior new "<the question>"` (`lab.py new` with the same words takes the answer over);
+  - the question and method of an open investigation, by itself: at `lab.py new`, after a rewrite of the Question line, and when the notebook settles on a method (found at the
+    next hourly check, or when a run reserves 4 GPU-h or more; at once with `lab.py prior E-NNNN "<method>"`: do that before you build it). So write a chosen method as one plain sentence (what it observes, what it
+    decides from that), and rewrite the Question line when the claim changes. GPU runs of the investigation wait until it has ended.
+  Where the two are not both `GO` you weigh both and decide: `lab.py prior E-NNNN kN --decide "<take the published one / change the claim / set it aside / go on for the loss that
+  remains, and why>"`; a difference from the published work is not a reason, the loss that remains is. Ask the user only what is theirs: a change of the goal, the scope or a
+  direction they gave. What you recommend to the user names the loss with its source ("size unknown" when unmeasured), the closest work, and both verdicts; when nothing holds, say so.
 - Write experiments/E-NNNN/plan.md: question, what is measured first and against what, what each result changes, budget. The first `lab.py run` with a GPU hands it to
   the partner and asks you to run again after its answer (about 2 minutes; go on with independent work). No idea is needed to start measuring.
 - Ideas come from `lab.py ideas E-NNNN` (user 12-21), when a loss, a failure or a cause is in hand, or earlier when you want them: blind authors on the angles of
@@ -107,7 +112,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   and push the records (`git add -A && git commit -m ... && git push`).
 - While runs, calls or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's owner, process/owner.json, until it is closed; hooks/status-hook.py):
-  `ENDED` (a run, partner turn, prior-work check or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
+  `ENDED` (a run, partner turn, comparison with published work or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
   delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records) and retries its own
@@ -123,5 +128,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 0a2bfca
+- Kit: 90898ac
 <!-- /project:kit -->

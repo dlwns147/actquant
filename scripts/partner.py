@@ -156,7 +156,7 @@ def ask(d: Path, kind: str, u: dict, ts: list) -> str:
     if kind == "plan":
         r = lab.ideas_done(d)
         k = lab.prior_done(d)
-        out.append(f"The plan, before the first GPU run: experiments/{e}/plan.md" + (f"; the blind authors' ideas it rests on: experiments/{e}/ideas/{r.name}/*/answer.md" if r else "") + (f"; the prior-work check: experiments/{e}/prior/{k.parent.name}/answer.md" if k else "") +
+        out.append(f"The plan, before the first GPU run: experiments/{e}/plan.md" + (f"; the blind authors' ideas it rests on: experiments/{e}/ideas/{r.name}/*/answer.md" if r else "") + (f"; the comparison with published work: experiments/{e}/prior/{k.parent.name}/answer.md" if k else "") +
                    ". The researcher waits for this answer.")
     if u["code"]:
         out.append("New or changed code behind a GPU run: " + ", ".join(f"{r} ({h:g} GPU-h)" for r, h in u["code"]) + " (code.tgz of the run; compare with the run before).")
@@ -279,7 +279,7 @@ def gate(d: Path) -> str:
         return ""
     if not (d / "plan.md").is_file():
         return (f"{e}: write experiments/{e}/plan.md first (question, what is measured first and against what, what each result changes, budget; what you took from "
-                f"the prior-work check and from ideas, when there are any), then run this again: the partner (Codex) reads it before the first GPU run")
+                f"the comparison with published work and from ideas, when there are any), then run this again: the partner (Codex) reads it before the first GPU run")
     (d / "partner").mkdir(exist_ok=True)
     (d / "partner" / "asked").touch()
     wake(e)

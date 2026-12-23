@@ -4,9 +4,12 @@ from other models are input, never a gate; checks sit on results, not on intenti
 checks; it decides nothing. Run from the project root.
 
   lab.py new "<question>" --goal "<charter sentence it serves>" --budget <GPU-h>   -> experiments/E-NNNN/log.md (prints the id); starts `prior`
-  lab.py prior E-NNNN ["<method>" | kN]   one Codex call: has published work already answered its question, or done this method (prior/kN/answer.md)?
-                                 Input only. Starts by itself: at `new`, after the question is rewritten, and when the notebook settles on a
-                                 method (the hourly check: `look`); by hand only to ask at once or again (kN: a failed one)
+  lab.py prior new "<question>"  the comparison with published work for a candidate, before it is recommended or opened (process/prior/kN/answer.md):
+                                 Codex astra and Claude Opus apart, each STOP or GO; `new` with the same words takes it over
+  lab.py prior E-NNNN ["<method>" | kN]   the same for its question, or for a method (prior/kN/answer.md). Starts by itself at `new`, after the
+                                 question is rewritten, and when the notebook settles on a method (the hourly check: `look`); by hand to ask
+                                 at once or again (kN: a failed one). GPU runs wait until it has ended
+  lab.py prior E-NNNN kN --decide "<what you do and why>"   your decision where the two are not both GO; GPU runs wait for it
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
   lab.py run E-NNNN --gpus N --hours H [--on host:gpu,... | --elsewhere "<why>"] [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted
                                  word = a shell line). Without --on, the project's own GPUs (`First GPUs:` line of process/sites.md) are
@@ -95,6 +98,7 @@ def log(e: str, text: str) -> None:
 def new(q: str, goal: str, budget: float) -> int:
     if not Path("CHARTER.md").exists():
         return die("lab.py: run it from the project root")
+    q = " ".join(q.split())
     ns = [int(m.group(1)) for p in Path("experiments").glob("E-*") if (m := re.fullmatch(r"E-(\d+)", p.name))]
     e = f"E-{(max(ns) if ns else 0) + 1:04d}"
     d = Path("experiments") / e
@@ -106,7 +110,11 @@ def new(q: str, goal: str, budget: float) -> int:
     print(e)
     print(f"next: experiments/{e}/plan.md (what is measured first, against what, what each result changes); the first GPU run hands it to the partner. "
           f"`lab.py ideas {e}` when a loss or a cause is in hand, or earlier if you want it", file=sys.stderr)
-    if not os.environ.get("KIT_NO_PRIOR"):
+    had = next((k for k in prior_dirs(PRIOR_NEW)[::-1] if head_of(k) == f"Question: {q}" and (k / "ended").is_file() and verdicts(k)), None)
+    if had:                                                   # compared as a candidate: not asked twice
+        shutil.copytree(had, d / "prior" / "k1")
+        print(f"its comparison {had} is prior/k1 here ({said(had)})", file=sys.stderr)
+    elif not os.environ.get("KIT_NO_PRIOR"):
         prior(e)
     return 0
 
@@ -129,18 +137,95 @@ def start(cmd: list, p: Path, kind: str, e: str, k: str) -> None:
         c.write(f"{proc.pid} lab-{kind}-{e}-{k.replace('/', '-')} {(p / 'answer.md')}\n")
 
 
-def prior_ok(f: Path) -> bool:
-    """An answer of the prior-work check, not an error message: its first lines carry one of the three verdicts of prompts/lab_prior.md."""
-    return f.is_file() and bool(re.search(r"ANSWERED|PARTLY|NO CONTRARY EVIDENCE", f.read_text(errors="replace")[:400]))
+PRIOR_NEW = Path("process/prior")                          # comparisons of candidates that have no investigation yet
+SEATS = {"codex": "Codex", "claude": "Claude"}
+PRIOR_DEAD = 1800                                         # s: a comparison with no end line after this was killed
+
+
+def prior_dirs(base: Path) -> list:
+    """The comparisons under base, oldest first. Only those with two seats: the one-call checks before 12-24 hold nothing back."""
+    return sorted((k for k in base.glob("k*") if (k / "codex").is_dir()), key=lambda k: int(k.name[1:]))
+
+
+def head_of(k: Path) -> str:
+    return (k / "question.md").read_text(errors="replace").partition("\n")[0] if (k / "question.md").is_file() else ""
+
+
+def verdicts(k: Path) -> dict:
+    """{"Codex": "STOP" | "GO"} of the seats that answered; an error message or an answer without a verdict is none."""
+    out = {}
+    for s, name in SEATS.items():
+        f = k / s / "answer.md"
+        if f.is_file() and (m := re.search(r"VERDICT\W+(STOP|GO)\b", f.read_text(errors="replace"))):
+            out[name] = m.group(1)
+    return out
+
+
+def said(k: Path) -> str:
+    v = verdicts(k)
+    return ", ".join(f"{n} {v.get(n, 'gave no answer')}" for n in SEATS.values())
+
+
+def prior_end(k: Path) -> None:
+    """The comparison is over: the answers of both seats in one file, and the end mark."""
+    v = verdicts(k)
+    if v:
+        (k / "answer.md").write_text("".join(f"# {n}: {v.get(n, 'no answer')}\n" + ((k / s / "answer.md").read_text(errors="replace").strip() + "\n\n" if n in v else "\n")
+                                             for s, n in SEATS.items()))
+    (k / "ended").write_text(now() + "\n")
 
 
 def prior_done(d: Path) -> Path | None:
-    """The newest answered check of the question as it is worded now; None while it runs, failed or the question was rewritten."""
-    q, g = asked(d)
-    for k in sorted((d / "prior").glob("k*"), key=lambda x: int(x.name[1:]), reverse=True):
-        if (k / "question.md").read_text(errors="replace") == f"Question: {q}\nGoal it serves: {g}\n":
-            return k / "answer.md" if prior_ok(k / "answer.md") else None
-    return None
+    """The answer of the newest comparison of the question as it is worded now; None while it runs, failed or the question was rewritten."""
+    ks = [k for k in prior_dirs(d / "prior") if head_of(k) == f"Question: {asked(d)[0]}"]
+    return ks[-1] / "answer.md" if ks and (ks[-1] / "answer.md").is_file() else None
+
+
+def prior_gate(d: Path) -> str:
+    """'' when a GPU run may start: every comparison (the present question, each method) has ended and, where the two are not both GO, the
+    researcher has written a decision. What failed or was killed is asked once more by itself; then that too is the researcher's decision."""
+    if os.environ.get("KIT_NO_PRIOR"):
+        return ""
+    e, q, last, n = d.name, f"Question: {asked(d)[0]}", {}, {}
+    heads = [head_of(k) for k in (d / "prior").glob("k*")]
+    if q not in heads and any(h.startswith("Question: ") for h in heads):
+        prior(e)                                              # rewritten since: compared now, not at the next hourly check
+    for k in prior_dirs(d / "prior"):
+        h = head_of(k)
+        if h.startswith("Method: ") or h == q:
+            last[h], n[h] = k, n.get(h, 0) + 1
+    for h, k in last.items():
+        if (k / "decision.md").is_file():
+            continue
+        if not (k / "ended").is_file() and time.time() - (k / "question.md").stat().st_mtime < PRIOR_DEAD:
+            (k / "waited").touch()
+            return f"{e}: Codex and Claude are comparing with published work (prior/{k.name}: {h}), 2 to 5 minutes; an ENDED line tells you when. Read it, then run this again"
+        if not (k / "ended").is_file():                        # killed (a reboot): what it wrote counts
+            prior_end(k)
+        v = verdicts(k)
+        if not v and n[h] < 2:
+            prior(e, k.name)
+            return f"{e}: the comparison prior/{k.name} failed; it is asked once more (an ENDED line tells you when), then run this again"
+        if not v:
+            return (f"{e}: the comparison prior/{k.name} failed twice ({h}): see prior/{k.name}/call.log; `lab.py prior {e} {k.name}` asks again, or "
+                    f'`lab.py prior {e} {k.name} --decide "<why it goes on without one>"`')
+        if set(v.values()) != {"GO"} or len(v) < len(SEATS):
+            return (f"{e}: prior/{k.name} ({said(k)}): {h}\nread prior/{k.name}/answer.md, weigh both and decide (take the published answer or method, change the claim, "
+                    f'set it aside, or go on for a loss that remains): `lab.py prior {e} {k.name} --decide "<what you do and why>"`, then run this again')
+    return ""
+
+
+def decide(e: str, k: str, what: str) -> int:
+    p = exp(e) / "prior" / k
+    if not re.fullmatch(r"k\d+", k) or not (p / "question.md").is_file():
+        return die(f"{e}: no comparison {k}")
+    if not what.strip():
+        return die(f'lab.py prior {e} {k} --decide "<what you do and why>"')
+    if not (p / "ended").is_file():
+        return die(f"{e} {k}: still being compared; decide with both answers in view (an ENDED line tells you when)")
+    (p / "decision.md").write_text(f"{now()} {what.strip()}\n")
+    log(e, f"decision on prior {k} ({said(p)}): {what.strip()}")
+    return 0
 
 
 def near(core: str, to: Path, n: int = 40) -> None:
@@ -170,28 +255,42 @@ def near(core: str, to: Path, n: int = 40) -> None:
 
 
 def prior(e: str, what: str = "") -> int:
-    """Has published work already answered the question, or done the method `what` (kN: what kN asked)? One call with nothing else to do
-    (12-23: asked alone it found the paper on 4 of 4 answered questions; beside other tasks it was skipped, work/1223-problem-test, work/1222-papers)."""
-    d = exp(e)
-    q, g = asked(d)
-    head = f"Method: {' '.join(what.split())}" if what else f"Question: {q}"
-    if re.fullmatch(r"k\d+", what):
-        if not (d / "prior" / what / "question.md").is_file():
-            return die(f"{e}: no prior-work check {what}")
-        head = (d / "prior" / what / "question.md").read_text(errors="replace").partition("\n")[0]
-    n = 1 + max([int(k.name[1:]) for k in (d / "prior").glob("k*")] or [0])
+    """The question, or the method `what` (kN: what kN asked), compared with published work: who already does it, and what is still lost with the
+    best of it? Codex and Claude apart, each with nothing else to do, STOP or GO (12-24, work/1224-verify: one call with a middle verdict gave the
+    middle one 22 of 25 times and stopped nothing). e "new": a candidate without an investigation."""
+    if e == "new":
+        base, g = PRIOR_NEW, ""
+        head = f"Question: {' '.join(what.split())}"
+        if not what.strip():
+            return die('lab.py prior new "<question>"')
+    else:
+        d = exp(e)
+        base, (q, g) = d / "prior", asked(d)
+        head = f"Method: {' '.join(what.split())}" if what else f"Question: {q}"
+    if re.fullmatch(r"k\d+", what.strip()):
+        if not head_of(base / what.strip()):
+            return die(f"{e}: no comparison {what}")
+        head = head_of(base / what.strip())
+    n = 1 + max([int(k.name[1:]) for k in base.glob("k*")] or [0])
     while True:                                          # the number is taken by the folder: the researcher and the hourly check may ask at once
-        p = d / "prior" / f"k{n}"
+        p = base / f"k{n}"
         try:
             p.mkdir(parents=True)
             break
         except FileExistsError:
             n += 1
-    (p / "question.md").write_text(f"{head}\nGoal it serves: {g}\n")
+    (p / "question.md").write_text(head + "\n" + (f"Goal it serves: {g}\n" if g else ""))
     near(head, p / "near.md")
-    (p / "PROMPT.md").write_text((KIT / "prompts" / "lab_prior.md").read_text())
-    start(["bash", "-c", f'source scripts/kit.sh; cx "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.jsonl").resolve()}"'], p, "prior", e, p.name)
-    print(f"prior-work check {p.name} started: {p}/answer.md in a few minutes (ENDED line); read it before the plan", file=sys.stderr)
+    for s in SEATS:                                       # a folder each: neither sees the other's answer
+        (p / s).mkdir()
+        for f in ("question.md", "near.md", "near_rest.md"):
+            if (p / f).is_file():
+                shutil.copy(p / f, p / s / f)
+        (p / s / "PROMPT.md").write_text((KIT / "prompts" / "lab_prior.md").read_text())
+    at = shlex.quote(str(p.resolve()))
+    start(["bash", "-c", f'source scripts/kit.sh; P={at}; CL_MODEL=opus cl "$P/claude" "$P/claude/answer.md" "$P/claude/answer.json" & '
+                         'cx "$P/codex" "$P/codex/answer.md" "$P/codex/answer.jsonl"; wait'], p, "prior", e, p.name)
+    print(f"comparison with published work {p.name} started (Codex and Claude, apart): {p}/answer.md in 2 to 5 minutes (ENDED line)", file=sys.stderr)
     return 0
 
 
@@ -200,7 +299,8 @@ LOOK = 24000                                              # characters of notebo
 
 def look(e: str) -> int:
     """What the investigation now rests on, checked against published work when it changes: the question rewritten, or a method the notebook has
-    settled on since the last look (one small Codex call on the new text, prompts/lab_move.md). Started by the hourly check; nothing waits for it.
+    settled on since the last look (one small Codex call on the new text, prompts/lab_move.md). Started by the hourly check; the comparison it starts
+    holds the next GPU run (prior_gate).
     prior/seen.json: how far the notebook was read; one under way before this began is read from its present end."""
     import fcntl
     d = exp(e)
@@ -400,7 +500,9 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
         if left < need:
             return die(f"{e}: {left:.0f} GB of your quota is left on {m}, under the {need:g} GB a run must find (`quota -s`): the outputs of the runs already open would "
                        f"fill it and all would be lost. Free some first (closed investigations' large files: `Run scratch:` lines of process/sites.md)")
-    if gpus and (why := partner.gate(d)):
+    if gpus * hours >= partner.BIG and not os.environ.get("KIT_NO_PRIOR"):
+        look(e)                                               # a method chosen since the last hourly look is compared before a large run rests on it
+    if gpus and (why := prior_gate(d) or partner.gate(d)):
         return die(why)
     if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:
         return die(f"{e}: {round(used(d), 2):g} GPU-h reserved of {budget_of(d):g}; this run adds {gpus * hours:g}. Raise it with "
@@ -754,7 +856,7 @@ def recent_ends(hours: float = 3) -> list:
 
 def ended(kind: str, e: str, k: str) -> None:
     """A model call of an investigation has ended (its wrapper runs this): one line to the news. An ideas round speaks when its last angle ends."""
-    d = exp(e)
+    d = exp(e) if e != "new" else Path()
     at = time.strftime("%m-%d %H:%M")
     if kind == "ideas":
         r, a = k.split("/", 1)
@@ -763,17 +865,18 @@ def ended(kind: str, e: str, k: str) -> None:
             got = sum(1 for x in (d / "ideas" / r).glob("*/answer.md") if x.stat().st_size > 200)
             news(f"ENDED {at} ideas {e} {r} ({got} answers): read ideas/{r}/*/answer.md; the notebook says what you take, set aside and why")
     elif kind == "prior":
-        f = d / "prior" / k / "answer.md"
-        ok = prior_ok(f)
-        if (d / "prior" / k / "question.md").read_text(errors="replace").startswith("Method: "):
-            if ok and re.search(r"ANSWERED|PARTLY|NO CONTRARY EVIDENCE", f.read_text(errors="replace")).group().startswith("NO"):
-                log(e, f"prior-work check {k} of the method settled on: no published work found that has it (prior/{k}/answer.md)")
-            else:
-                news(f"ENDED {at} prior {e} {k}: published work has, or partly has, the method the notebook settled on: read prior/{k}/ (question.md, answer.md) before more is built or run on it; "
-                     "one notebook line says what it changes" if ok else f"ENDED {at} prior {e} {k} FAILED (prior/{k}/call.log): `lab.py prior {e} {k}` asks again")
-            return
-        news(f"ENDED {at} prior {e} {k}: read prior/{k}/answer.md (has published work answered the question?) before the plan; one notebook line says what it changes" if ok
-             else f"ENDED {at} prior {e} {k} FAILED (prior/{k}/call.log): `lab.py prior {e}` asks again")
+        p = (PRIOR_NEW if e == "new" else d / "prior") / k
+        v, way = verdicts(p), f"{PRIOR_NEW if e == 'new' else 'prior'}/{k}"
+        prior_end(p)
+        go = len(v) == len(SEATS) and set(v.values()) == {"GO"}
+        if go and head_of(p).startswith("Method: ") and not (p / "waited").is_file():
+            log(e, f"prior {k}, the method settled on compared with published work: Codex GO, Claude GO ({way}/answer.md)")
+        elif not v:
+            news(f"ENDED {at} prior {e} {k} FAILED ({way}/call.log): `lab.py prior {e} {k}` asks again")
+        else:
+            news(f"ENDED {at} prior {e} {k} ({said(p)}): {head_of(p)}: read {way}/answer.md whole; "
+                 + ("one notebook line says what it changes" if go else "weigh both and decide before it is recommended or opened" if e == "new" else
+                    f'weigh both and decide: `lab.py prior {e} {k} --decide "<what you do and why>"` (GPU runs wait for it)'))
     else:                                                # a read or check that was still out when those commands were retired (12-23)
         news(f"ENDED {at} {kind} {e} {k}: read its answer ({kind}s/{k}/)")
 
@@ -876,6 +979,9 @@ def main(a: list) -> int:
     if c == "ideas" and r:
         return ideas(r[0], opt("--angle", "") or "")
     if c == "prior" and r:
+        if "--decide" in r:
+            w = opt("--decide", "")
+            return decide(r[0], r[1] if len(r) > 1 else "", w or "")
         return prior(r[0], " ".join(r[1:]))
     if c == "look" and len(r) == 1:                     # the hourly check, never by hand
         return look(r[0])

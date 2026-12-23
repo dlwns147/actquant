@@ -1,0 +1,49 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/prior
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2a46f-a4af-78d0-b6d6-bbfa2c741130
+--------
+user
+You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
+
+Below: the investigation's question, the methods already checked against published work, and the notebook text written since the last look. Use only this text; open nothing, search nothing.
+
+Report a **method**: a remedy, design or procedure of their own that would be used by others if it worked (what it observes, what it decides or changes from that, when).
+Report it when the new text settles on it: chosen as the line or question to pursue, even if a cheap gate comes first; a build of it asked for or started; or said to be new or not found elsewhere. When a choice names several remedies, describe them together in one line.
+The test: if a paper with the same method appeared today, would they have to change what they build or claim? If not, answer none.
+
+Answer none for: an experiment that finds a cause or explains a difference (swaps, injections, ablations, controls); a measurement, a predictor or statistic used only to analyse their own runs; a finding; a published method being reproduced; an idea listed but not chosen; a changed setting, a simpler or narrower form, or a next version of a method already checked.
+Most texts hold none.
+
+Answer with one line only: `none`, or `move: <one or two plain sentences: what is observed, what is decided or changed from it, in which kind of system. No project names, run ids, numbers or claims of novelty>`
+
+# Question
+Why is the best state bit plan (HX1017) best: which heads may forget and which must remember, does forgetting help solving or only finishing, and can that be told from a head without any accuracy?
+
+# Methods already checked
+(none)
+
+# New notebook text
+- 2026-12-24 04:12 Partner p1 read whole, all three points taken (plan.md amendment). Its point 1 was a real fault of my spec, caught before any run.
+- 2026-12-24 04:12 run E-0194-r1 started (1 GPU x 0.5 h, code d49c96d21eaf7ad3): step 1: exact maths texts forced to close at 14,336 [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]
+- 2026-12-24 04:12 run E-0194-r2 started (1 GPU x 0.5 h, code d49c96d21eaf7ad3): step 1: LUa maths texts forced to close at 14,336 [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]
+- 2026-12-24 04:12 run E-0194-r3 started (1 GPU x 0.8 h, code d49c96d21eaf7ad3): step 2: exact + DB7's old-content loss with its own 84 heads protected, seed set 0 [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]
+- 2026-12-24 04:12 run E-0194-r4 started (1 GPU x 0.8 h, code d49c96d21eaf7ad3): step 2: exact + DB7's old-content loss on its own 84 heads, seed set 0 [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]
+- 2026-12-24 04:12 run E-0194-r5 started (1 GPU x 0.8 h, code d49c96d21eaf7ad3): step 2: exact + DB7's old-content loss with its own 84 heads protected, seed set 1 [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]
+- 2026-12-24 04:13 Prior k1 PARTLY: decay ranks precision sensitivity without accuracy (2612.29580, DAMP 2608.27513: calibrated decay, protect persistent parts); faster decay helps mainly finishing (2611.40077). Open: which low-bit heads gain from forgetting. CPU (prop194.txt, no accuracy, exact state, 16 texts): the 84 heads only DB7 lets forget are slower by themselves than the 399 shared ones: median native shrink per write 0.032 against 0.115 (AUC 0.79, 0.81 within a layer), change per write 0.086 / 0.199, and their states are larger (31 / 8). All 84 are 2 bit in DB7; in HX1017 68 are 3 bit and 13 are 4 bit. A 2-bit write loses about 0.04 of the old content whatever the head: about a third of the shared heads' own shrink, more than the whole own shrink of the 84. HYPOTHESIS (post hoc, before step 2 output): what counts is the loss RELATIVE to the head's own forgetting; harmless or useful where the head forgets fast anyway, harmful where it holds. Against it already: 11 or more of the 22 heads only HX1017 lets forget are slow too (median shrink 0.012), and 2611.40077 speeds up ALL heads with a gain. NEXT: steps 1-3 (r1-r5 queued, submit.sh again for the rest).
+- 2026-12-24 04:14 Partner p2 read whole, TAKEN: it checked that all 234 + 180 replay rows match prompts, seeds, prefixes and switch to the exact state at token 1; my replay check was off by one token (saved statistics start at generated token 1; the replay saves 14 usable tokens before the close). score194.py now compares replay.st[:14] with original.st[t_b-17:t_b-3]. The check covers only that window.
+- 2026-12-24 04:18 run E-0194-r6 started (1 GPU x 0.8 h, code b400c250df71d751): step 2: exact + DB7's old-content loss on its own 84 heads, seed set 1 [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]
+- 2026-12-24 04:18 run E-0194-r7 started (1 GPU x 0.8 h, code b400c250df71d751): step 3: LUa's losses permuted among like heads in a layer, seed set 0 [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]
+- 2026-12-24 04:20 run E-0194-r8 started (1 GPU x 0.8 h, code b400c250df71d751): step 3: LUa's losses permuted among like heads in a layer, seed set 1 [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]
+- 2026-12-24 04:35 Partner E-0193 p4 read whole. TAKEN (1): 'answers already held' withdrawn until step 1b; closing repairs the score, what it repairs is open. TAKEN (2): PAIR and GAIN of E-0193 use the same codes (round(3r/7) = floor(r/2), checked for r = 0..7), so their difference says nothing on scatter; 'main cause' passes the frozen rule by point estimate only (GAIN share minus 2/3: +1.65 [-4.0, 7.4]), and GAIN also recentres each group: gain or offset stays open for when KV resumes.
+

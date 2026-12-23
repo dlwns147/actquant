@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh d_ssmk 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0193/code/run193s.sh ssmk_g smoke gain [768,768,1024,1024,1152,1152,1280,1280] && bash /SSD/actquant_rloop/work/rloop/experiments/E-0193/code/run193s.sh ssmk_p smoke pair [768,768,1024,1024,1152,1152,1280,1280]'

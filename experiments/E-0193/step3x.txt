@@ -1,0 +1,13 @@
+n2
+== math: texts 51, open at the forced close NOSW 34 BULK 38 both 32
+  all forced: NOSW 33/34 (not finished 1) BULK 31/38 (not finished 6)
+  open in both: NOSW 31/32 (not finished 1) BULK 26/32 (not finished 5)
+  LOST = right without narrowing, unfinished with it: 7, open at close in BULK 7: BULK forced right 6/7 (not finished 1)
+  CONTROL = open in both, right naturally without narrowing: NOSW forced 3/3 (not finished 0) | BULK forced 3/3 (not finished 0) | of them LOST: NOSW 3/3 (not finished 0) BULK 3/3 (not finished 0)
+  never end in either: 27/28 (not finished 1) | BULK 22/28 (not finished 5)
+== zebra: texts 70, open at the forced close NOSW 50 BULK 55 both 50
+  all forced: NOSW 9/50 (not finished 35) BULK 10/55 (not finished 41)
+  open in both: NOSW 9/50 (not finished 35) BULK 7/50 (not finished 40)
+  LOST = right without narrowing, unfinished with it: 8, open at close in BULK 8: BULK forced right 5/8 (not finished 3)
+  CONTROL = open in both, right naturally without narrowing: NOSW forced 5/5 (not finished 0) | BULK forced 3/5 (not finished 2) | of them LOST: NOSW 5/5 (not finished 0) BULK 3/5 (not finished 2)
+  never end in either: 4/44 (not finished 35) | BULK 3/44 (not finished 38)
