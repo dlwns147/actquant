@@ -1,0 +1,2 @@
+My position, written before the answer (not shown to Codex):
+Next = find which heads' forgetting helps and which hurts, by a designed set of random head subsets of gain in the exact state (not one block at a time), fit a signed additive per-head-group response, predict held-out plans. Then a width rule: choose widths so that forgetting falls on heads where it is harmless or helpful. Before that, check on benchmark items that a gain-only arm moves accuracy and not just finishing. Risk: we would be tuning a bias; test at a longer cap and by accuracy among finished.

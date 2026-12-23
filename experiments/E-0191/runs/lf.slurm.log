@@ -1,0 +1,14 @@
+START 1798011673 n92
+[br190] row 45: rsr from token 1
+[br190] rsr: 16 rows, 32752 writes, codes changed 0.0697, error energy x 1.139
+[brl191] resets [512, 1024, 1536]
+lf_DB7 ok
+[br190] row 45: rsr from token 1
+[br190] rsr: 16 rows, 32752 writes, codes changed 0.0643, error energy x 1.151
+[brl191] resets [512, 1024, 1536]
+lf_HX1017 ok
+[br190] row 45: rsr from token 1
+[br190] rsr: 16 rows, 32752 writes, codes changed 0.0556, error energy x 1.151
+[brl191] resets [512, 1024, 1536]
+lf_W5S ok
+EXIT 0 1798012409

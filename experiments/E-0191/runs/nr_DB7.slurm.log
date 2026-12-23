@@ -1,0 +1,10 @@
+START 1798010726 n98
+[br190] row 78: rsr from token 1
+[br190] rsr: 40 rows, 601096 writes, codes changed 0.0686, error energy x 1.134
+[brn191] samples 63 last token 16128
+nr_DB7_0 ok
+[br190] row 78: rsr from token 1
+[br190] rsr: 40 rows, 591967 writes, codes changed 0.0687, error energy x 1.135
+[brn191] samples 63 last token 16128
+nr_DB7_1 ok
+EXIT 0 1798012467

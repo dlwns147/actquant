@@ -1,0 +1,6 @@
+START 1798009698 n101
+[br190] rsr: 16 rows, 32752 writes, codes changed 0.0697, error energy x 1.139
+[brt191] missing 14546
+[brrs191] steps 2047, |e|^2/|U|^2 0.0044, |rest|^2/|e|^2 0.9950, stored state reread max diff 0.0
+rs_DB7 ok
+EXIT 0 1798012469

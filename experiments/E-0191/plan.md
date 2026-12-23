@@ -113,3 +113,34 @@ Prediction made from other texts (matrix gain g_h, gm_*): c_old(lag) = (1 + g_h)
  Beside: how much of the old content each head keeps by itself (|F|^2 / |S0|^2), so loss that matters = heads that would have kept it.
  Forecast: slope 0.9-1.0, correlation 0.95.
  Amended before output: at the reset the state already holds matrix + queue, so the start of the shrink lies between lag 0 and 8. The rule is therefore read on increments: log c_old(l2) - log c_old(l1) against (l2 - l1) log(1 + g_h) for 16->32, 32->64, 64->128, pooled over heads.
+
+## Step 5b: does the gain predict finishing for plans it was not looked at on? (frozen 12-23 17:55, before output)
+Seen: deployed minus gain-only, closed: HX1017 47.2 - 53.5 = -6.3, DB7 33.8 - 40.8 = -7.0, W5S 30.8 - 39.0 = -8.2 (one seed): a constant of about -7. Forecast for the gain-only arms of the two plans left: HG7 (deployed 45.8) 52.8; W5E (deployed 31.2) 38.2.
+PASSES if each arm lands within 5 points of its forecast and GG - GE > 0 with CI off 0. 200 prompts x 2 seeds each. HG7's runaway head 22.16 has gain 0.
+
+## Step 8: which heads' forgetting helps and which hurts? (consult 1223-1800; frozen 12-23 18:15 before output)
+Gain-only, exact state, base = HX1017's gains (GH). Two switches: HELP block (layers 7-10, 15, 16, where HX1017 forgets 2-7 x more than W5S) set to W5S's gains = Hw; HARM block (layers 4-6, 11-14, where DB7 forgets more than HX1017) set to DB7's gains = Hd; both = Hb. Same 200 prompts x 2 seeds; anchors GH, GW, GD, EE.
+ HELP LOCATED: GH - Hw > 0 with CI off 0 and >= half of GH - GW. HARM LOCATED: GH - Hd > 0 with CI off 0 and >= half of GH - GD. Interaction Hb - Hw - Hd + GH reported. One located -> carry that one only. None, with CIs excluding half -> localisation dropped, random-subset design next. CI holding both 0 and half -> add prompts.
+ Forecast: both located, about -10 each; interaction about +5 (floor).
+Correctness (all arms, 160 maths prompts, answers now matched from the source data set): correct AND finished by the cap; and wrong among finished. OBJECTION TEST 'gives up early': if GH - GD in correct-finished is < half of the finished gap, or GH's wrong share among finished is higher with CI off 0, finishing is not the target.
+
+## Step 9: is the shrink of a write forgetting, or the replacement of earlier noise? (frozen 12-23 17:10 clock, before output)
+Step 7 failed: old content is kept at ~1.0 in heads above 2 bits although each write shrinks them, and levels off near 0.25 in 2-bit heads. Hypothesis N: the matrix a write re-encodes is om = c X_M + n (X_M = exact content older than the queue, from a row exact since the start on the same layer inputs; n = noise of earlier writes, orthogonal to X_M). If a write REPLACES n by fresh noise n', e = n' - n, then <e, om> = -|n|^2 and |e|^2 = 2 |n|^2, so g = -eps / 2 with NO content lost. This gives the same identity as forgetting, so step 4 / 7 numbers could not tell them apart.
+Per head, 16 texts of step 7 x 2,048 tokens, every 16th write, plans HX1017, DB7: content loss rate r = <e, X_M> / <om, X_M>; noise share = <e, n> / <e, om>.
+- N HOLDS for a class if median noise share >= 0.8 and |r| <= 0.2 |g|. FORGETTING HOLDS if median noise share <= 0.2. Between: both, with the measured shares.
+- Forecast: heads with shrink 0.3-3 %: N holds. 2-bit heads: between, r about -2 % (step 7: log c_old falls 0.34 over lags 16-32), noise share ~0.55.
+- Consequence fixed now: step 5 put (1 + gamma)^t on the WHOLE exact state, content included. Where N holds, that is not what the deployed state does; the step 5 effect then is a fact about the intervention, and the claim 'the plans differ through forgetting' stays open for those heads until a gain-only arm with content loss r alone is run.
+
+## Step 10: does a write lose the matrix's NEW content or its old content? (frozen 12-23 17:40 clock, before output)
+Same probe, texts and rows as step 9; plus M0 = stored matrix before the write (stored state - its queue) and dm = om - M0 (what the matrix must take in: the write leaving the queue, decay, erase). Per head, least squares e = a M0 + b dm over all samples of 16 texts. a < 0 = old content is lost; b < 0 = the change is lost (b = -1: nothing is taken in). Plans HX1017, DB7, W5S.
+- LOST UPDATES HOLDS for a class if median b <= -0.2 with text-bootstrap CI off 0 AND the a part a <M0, om> is <= 20 % of <e, om>. FORGETTING OF OLD HOLDS if the a part is >= 80 %. Between: both, with shares.
+- Forecast: heads above 2 bits: lost updates (b about -0.5, a about 0). 2-bit: both, a about -2 %.
+- If lost updates holds above 2 bits: published mechanism (2610.15709), no claim of ours; the open point is then only which heads' losses change the plan order.
+
+## Step 10b: replaces step 10 (partner p8; frozen 12-23 17:40 clock, before output)
+T = the encoder's target read from the kernel scratch; em = stored matrix after the write - T (matrix error only); eq = the rest of e (queue FP8 rounding). A = a (M0 - b k k'M0) recomputed in torch; D = A - M0 (decay and erase of what is stored), E = T - A (the write leaving the queue). Per head, least squares em = a M0 + b D + c E, sums over 16 texts, every 16th write; HX1017, DB7, W5S. Classes by the matrix shrink <em,T>/<T,T>.
+- NEW CONTENT LOST: median c <= -0.2, CI off 0. FAILED DECAY: median b <= -0.2, CI off 0. OLD CONTENT LOST: share a <M0,T> / <em,T> >= 0.8. Each read on its own; shares of <em,T> reported for all three.
+- Step 9 redone without the leak: XM = X - (U - T); same rule as step 9.
+- QUEUE: share of <e,U> (the gains used in step 5) from eq; above 20 % in a class -> step 5's gain is partly the queue's there.
+- Checks: E equals r0 v0 (rank one) within 1e-3 of |T|; em + eq = e.
+- Forecast: above 2 bits c about -0.4, b about -0.4, a about 0; 2-bit a about -0.03, c about -0.1. Queue share < 10 %.

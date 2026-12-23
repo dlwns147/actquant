@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh f8 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191f.sh fHw_0:add-H_w:HX1017 fHd_0:add-H_d:HX1017 fHb_0:add-H_wd:HX1017 fHw_1:add-H_w:HX1017 fHd_1:add-H_d:HX1017 fHb_1:add-H_wd:HX1017'

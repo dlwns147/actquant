@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh sp 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191p.sh sps && bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191p.sh sp_HX1017 sp_DB7'
