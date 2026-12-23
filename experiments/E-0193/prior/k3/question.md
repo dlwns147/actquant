@@ -1,0 +1,2 @@
+Method: When requantizing a language model’s stored key and value cache to lower precision, use the scale inflation expected from rounding across the two grids to correct the readback scale while keeping the converted codes, or decode each lower-precision code at the midpoint of the original levels it represents.
+Goal it serves: at a FIXED runtime memory, as the token count grows during generation, shrink the recurrent state and the KV cache dynamically and optimally

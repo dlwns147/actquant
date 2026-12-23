@@ -1,0 +1,17 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+n6
+prompts 200
+EX {'closed': 43.8, 'right': 20.0, 'wrong finished': 10.6, 'tokens': 12278.1}
+LDa {'closed': 44.0, 'right': 20.9, 'wrong finished': 10.6, 'tokens': 12632.5}
+LHa {'closed': 49.8, 'right': 25.6, 'wrong finished': 11.6, 'tokens': 11081.8}
+LUa {'closed': 58.2, 'right': 33.1, 'wrong finished': 14.7, 'tokens': 10689.7}
+LDp {'closed': 44.0, 'right': 20.3, 'wrong finished': 11.2, 'tokens': 12630.7}
+LDp - LDa {'closed': [0.0, -3.8, 3.8], 'right': [-0.6, -4.7, 3.5], 'wrong finished': [0.6, -3.7, 5.2], 'tokens': [-1.8, -344.0, 347.0]}
+LDp - EX {'closed': [0.2, -3.5, 3.8], 'right': [0.3, -3.9, 4.6], 'wrong finished': [0.6, -3.7, 5.1], 'tokens': [352.6, 106.8, 604.8]}
+LHa - LDa {'closed': [5.8, 2.0, 9.8], 'right': [4.7, 0.6, 9.0], 'wrong finished': [0.9, -3.3, 5.2], 'tokens': [-1550.8, -1962.9, -1160.1]}
+LUa - EX {'closed': [14.5, 10.5, 18.8], 'right': [13.1, 8.2, 18.2], 'wrong finished': [4.1, 0.3, 7.8], 'tokens': [-1588.4, -1943.6, -1258.3]}
+replay check EX rows 234 median |difference| of the token log-probability over the 14 tokens before the close: median row 0.0 worst row 0.0 | forced right 60 not finished 150
+replay check LUa rows 180 median |difference| of the token log-probability over the 14 tokens before the close: median row 0.0005 worst row 0.0472 | forced right 40 not finished 124
+FORCED right {'EX': 38.1, 'LUa': 43.8} LUa - EX [5.6, 0.9, 10.6] | natural [13.1, 8.2, 18.2]

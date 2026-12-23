@@ -1,0 +1,5 @@
+# Agreed / open (researcher + Codex, blind; 2026-12-24 05:02)
+Agreed: what the 84 heads lose on average is not why DB7 is worse (rescue 0.0); useful forgetting and write error are two effects of one width decision; the 84 stay suspect through the part of the write error beyond the mean law. Codex measured it: DB7 / HX1017 squared residual in the 84 = 5.77 (cured plans 3.11), more on 16 of 16 texts; shared 399 = 1.01; 22 HX-only 0.15. HX1017's surplus must sit in its own 22 heads or in small differences of the rest: 2 x 2.
+Different: Codex wants the residual alone subtracted in deployed DB7 (new code); I take the near-exact swap in the cured plan first (existing code; a, b, c also go to 0 there, and a's protection alone was worth 0.0). If it rescues, Codex's arm follows.
+Taken from Codex: full mean laws give 44.5 against 35.0 closed (9.5 of the 13.5-point plan gap), so a cured-DB7 result does not carry over to deployed DB7 by itself. 'Residual' is not 'independent noise'. Held-out prediction still unmet.
+Property (both): write residual x how long it stays x how much later queries read it, signed; must beat plain decay (DAMP).

@@ -1,0 +1,6 @@
+START 1798053605 n98
+[lin191] step 8000: median head norm 0.733, largest 29.7
+[lin191] step 16000: median head norm 0.655, largest 105
+[lin191] LDp layers 24
+fLDp_1 ok
+EXIT 0 1798055845

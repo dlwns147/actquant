@@ -1,0 +1,8 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+n2
+EX boxes 234 not closed 2 right 86 36.8 %
+LUa boxes 180 not closed 2 right 58 32.2 %
+control, gold in the box graded right 160 of 160
+prompts 160
+natural {'EX': np.float64(20.0), 'LUa': np.float64(33.1)} [13.1, 8.1, 18.4]
+BOX     {'EX': np.float64(46.2), 'LUa': np.float64(49.4)} LUa - EX [3.1, -0.9, 7.5]

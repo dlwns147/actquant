@@ -533,7 +533,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
            "eta": time.strftime("%Y-%m-%dT%H:%M", time.localtime(time.time() + hours * 3600))}
     add(d / "jobs.jsonl", row)                         # recorded before it starts: a fast run's end row never precedes its launch
     with logf.open("a") as out:
-        p = subprocess.Popen(["bash", "-c", sh], stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True)
+        p = subprocess.Popen(["bash", "-c", sh], stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True,
+                             env={**os.environ, "KIT_ROOT": str(Path.cwd()), "PATH": f"{HERE / 'slurm'}{os.pathsep}{os.environ.get('PATH', '')}"})   # its sbatch: scripts/slurm/sbatch
     add(d / "jobs.jsonl", {"run_id": rid, "event": "started", "pid": p.pid})
     keep({"path": str(to), "for": f"{e} evidence until it closes", "until": "close", "added": now()})
     news(drop="IDLE")                                  # something runs again

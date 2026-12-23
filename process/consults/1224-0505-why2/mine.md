@@ -1,0 +1,6 @@
+# My view, written before the partner's answer (2026-12-24 05:05)
+Facts: DB7's own 84 forgetting heads, protected in the mean-law arm: rescue 0.0 [-3.8, 3.8]. So WHAT THESE HEADS LOSE ON AVERAGE is not why DB7 is worse. DB7's two-bit heads near exact: +12.5 in the real codec. Mean law alone explains little (-1.8 of -10.2).
+View: HX1017 differs from DB7 by lifting 81 of these 84 from 2 to 3-4 bit. If they matter, it is by the write residual (scatter), not by forgetting: they are slow (shrink 0.032 per write), so a fresh residual stays about 30 writes against 9 in the shared fast heads. HX's extra gain over exact (LHa +6, LUa +14.5) is then a separate bonus from the 22 HX-only heads or the size of the shared losses.
+Test at fixed allocation: DB7 real codec (DU as in step 6), (A) only the 81-84 heads near exact, (B) only the other 407 two-bit heads near exact. N8 (all 491) = +12.5 known. A carries it: HX is best because it moves the scatter out of slow heads. B carries it: the plan difference is not where the harm is, and HX must tolerate the same scatter for another reason (its other heads / layers 10-17).
+Property without accuracy: fresh residual energy x persistence x how much later queries read it; must beat plain decay (DAMP) on a held-out plan.
+Worry: partner p6 of E-0192: inherited / fresh error ratio is not larger in DB7 (25.9 against 35.8).

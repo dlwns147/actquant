@@ -1,0 +1,23 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+n2
+prompts 200
+EX {'closed': 43.8, 'right': 20.0, 'wrong finished': 10.6, 'tokens': 12278.1}
+LDa {'closed': 44.0, 'right': 20.9, 'wrong finished': 10.6, 'tokens': 12632.5}
+LHa {'closed': 49.8, 'right': 25.6, 'wrong finished': 11.6, 'tokens': 11081.8}
+LUa {'closed': 58.2, 'right': 33.1, 'wrong finished': 14.7, 'tokens': 10689.7}
+LDo {'closed': 44.5, 'right': 19.7, 'wrong finished': 12.2, 'tokens': 12617.6}
+LDp {'closed': 44.0, 'right': 20.3, 'wrong finished': 11.2, 'tokens': 12630.7}
+LP {'closed': 41.0, 'right': 16.9, 'wrong finished': 10.0, 'tokens': 12133.0}
+DU {'closed': 33.2, 'right': 15.3, 'wrong finished': 8.4, 'tokens': 13142.5}
+N8 {'closed': 45.8, 'right': 20.9, 'wrong finished': 16.2, 'tokens': 12364.0}
+LDp - LDa {'closed': [0.0, -3.8, 3.8], 'right': [-0.6, -4.7, 3.5], 'wrong finished': [0.6, -3.7, 5.2], 'tokens': [-1.8, -344.0, 347.0]}
+LDo - EX {'closed': [0.8, -2.8, 4.2], 'right': [-0.3, -4.2, 3.4], 'wrong finished': [1.6, -1.9, 5.2], 'tokens': [339.5, 81.3, 617.1]}
+LDp - EX {'closed': [0.2, -3.5, 3.8], 'right': [0.3, -3.9, 4.6], 'wrong finished': [0.6, -3.7, 5.1], 'tokens': [352.6, 106.8, 604.8]}
+LHa - LDa {'closed': [5.8, 2.0, 9.8], 'right': [4.7, 0.6, 9.0], 'wrong finished': [0.9, -3.3, 5.2], 'tokens': [-1550.8, -1962.9, -1160.1]}
+LUa - LP {'closed': [17.2, 12.8, 22.0], 'right': [16.2, 11.0, 21.5], 'wrong finished': [4.7, 0.3, 9.1], 'tokens': [-1443.4, -1799.7, -1093.2]}
+LP - EX {'closed': [-2.8, -6.2, 0.5], 'right': [-3.1, -6.7, 0.3], 'wrong finished': [-0.6, -4.5, 3.4], 'tokens': [-145.1, -461.7, 171.7]}
+LUa - EX {'closed': [14.5, 10.5, 18.8], 'right': [13.1, 8.2, 18.2], 'wrong finished': [4.1, 0.3, 7.8], 'tokens': [-1588.4, -1943.6, -1258.3]}
+N8 - DU {'closed': [12.5, 8.2, 16.8], 'right': [5.6, 1.3, 10.1], 'wrong finished': [7.8, 3.2, 12.6], 'tokens': [-778.5, -1127.5, -438.4]}
+replay check EX rows 234 median |difference| of the token log-probability over the 14 tokens before the close: median row 0.0 worst row 0.0 | forced right 60 not finished 150
+replay check LUa rows 180 median |difference| of the token log-probability over the 14 tokens before the close: median row 0.0005 worst row 0.0472 | forced right 40 not finished 124
+FORCED right {'EX': 38.1, 'LUa': 43.8} LUa - EX [5.6, 0.9, 10.6] | natural [13.1, 8.2, 18.2]

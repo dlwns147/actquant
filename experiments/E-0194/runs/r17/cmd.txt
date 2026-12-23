@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0191/code/sjobcmd191.sh w_hRSR 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194h.sh RSR_hi RSR_x RSR_0 RSR_1 RSR_2'

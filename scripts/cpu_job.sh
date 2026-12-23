@@ -32,7 +32,8 @@ if [ "${CPU_STAGE:-}" = gpu ]; then soonest "${G[@]}"; P=("${L[@]}"); gpu=1
 else soonest "${C[@]}"; w=$W P=("${L[@]}")
   if [ "$w" -gt "${CPU_WAIT_S:-600}" ] && [ ${#G[@]} -gt 0 ]; then soonest "${G[@]}"
     [ "$W" -lt "$w" ] && { P=("${L[@]}"); gpu=1; echo "cpu_job: the CPU partitions would wait $((w / 60)) min: a GPU node instead" >&2; }; fi; fi
-j=$(sbatch --parsable "${P[@]}" "${O[@]}" -J "$n" -o "$log" --wrap "$cmd") || exit 1; echo "$j"
+S=$H/slurm/sbatch; [ -x "$S" ] || S=sbatch     # the log is written on the node; <log> gets what is new once a minute
+j=$("$S" --parsable "${P[@]}" "${O[@]}" -J "$n" -o "$log" --wrap "$cmd") || exit 1; echo "$j"
 WS=${CPU_WATCH_S:-900}; [ "$WS" -gt 0 ] || exit 0
 next=local; [ $gpu = 0 ] && [ ${#G[@]} -gt 0 ] && next=gpu
 setsid nohup bash -c 'sleep "$1"; s=$(squeue -h -j "$2" -o "%T %r" 2>/dev/null); case $s in PENDING*Dependency*|"") exit 0;; PENDING*) ;; *) exit 0;; esac

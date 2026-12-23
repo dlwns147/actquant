@@ -35,7 +35,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   `--on <host>:<gpu>[,...]`: the run owns them from start to end, and a run given the same GPU queues behind it and starts when it
   ends (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
-  its own GPUs; a run whose command submits Slurm jobs, one or a chain, ends when the last of them ends, with the GPU hours each was allocated; no `--wait` needed, but let `Submitted batch job N` reach the run's log); someone else's job on the GPU is not seen.
+  its own GPUs; a run whose command submits Slurm jobs, one or a chain, ends when the last of them ends, with the GPU hours each was allocated; no `--wait` needed, but let `Submitted batch job N` reach the run's log; the job's own log is where `-o` asked, at most a minute behind; a job never appends to the project's records, `lab.py` writes its start and end); someone else's job on the GPU is not seen.
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.
 - Codex astra is your partner on every investigation, whenever it was opened, by itself (user 12-22, 12-23; there is no command for it): it reads the plan before the first GPU run, then changed
   code, ended runs and results together (at most once an hour; at once for the first code and for changed code that reserves 4 GPU-h or

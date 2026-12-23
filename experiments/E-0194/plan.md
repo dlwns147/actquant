@@ -20,3 +20,34 @@ Budget: 6 free runs x 0.8 + 2 forced x 0.5 = 5.8 GPU-h.
 A forced close still leaves room to reason inside the answer (rescued FP16 texts go on for a median 905 tokens), so step 5 of E-0193 shows that CLOSING repairs the score, not that the answer was in hand. A text search (held194.txt) finds the right proposal in only 10 of 62 rescued FP16 texts, but misses other spellings: a lower bound, no verdict.
 Test: the same texts (FP16 75, 7 MB 37), after </think> the answer box is opened at once, 64 tokens. IN HAND if >= 2/3 of the rescued texts (62, 26) give the right box; STILL TO DERIVE if <= 1/3; else MIXED. Reported per arm. Forecast: 65 %.
 What follows: in hand -> forgetting ends needless checking; still to derive -> closing changes the way of working and restores progress, and the state's part is keeping the text on a line that does not advance.
+
+## Step 1c: step 1 without the cut (frozen 2026-12-24 04:59, after reading step 1, before any output of 1c)
+Why: in step 1 the forced texts had only about 2,100 tokens left before the 16,384 cap: 150 of 234 exact and 124 of 180 LUa answers were cut while still working, so 'forced right' still mixes finishing with solving.
+Test: the same forced texts (g_EX, g_LUa) with the answer box opened at once after </think>, 64 tokens (code/mk194c.py). Texts that closed by themselves keep their score. Same rule on LUa - exact (right): FINISHING if the CI holds 0 and lies inside +-6.5; ALSO SOLVING if >= +6.5 with CI above 0; SOLVING COST if the CI is below 0; else open. Also reported: share of the opened boxes that are right, per arm. A box answer measures what is in hand at 14,336 tokens, not what more time would give. Forecast: +4, open or finishing.
+
+## Step 4: the write residual of the 84 heads, and HX1017's own 22 (frozen 2026-12-24 05:02, before any output; process/consults/1224-0505-why2/agreed.md)
+Widths of a class of heads are changed only as a switch for their error (not an allocation test, bytes unequal).
+4a, real codec, base DU (DB7 with the weak update cured, closed 33.2): N84 = only DB7's own forgetting heads near exact (8 bit); N407 = only the other two-bit heads near exact. Known: all 491 near exact +12.5. THE 84 CARRY IT if N84 - DU >= +6.2 closed (half) with CI above 0; NOT THE 84 if its upper CI < 5; PER HEAD if only N407 - DU >= +6.2 with CI above 0; else open / both. 200 prompts x 2 seeds each.
+4b, exact model with only the loss of old content, 2 x 2: 22 HX-only heads from HX1017 or DB7, every other head from HX1017 or DB7. Known corners LHa, LDa (5.8 apart); new LDf (DB7 + HX's 22), LHf (HX1017 with DB7's values in the 22). THE 22 if their main effect >= +2.9 closed with CI above 0 and the rest's CI holds 0; THE REST the other way round; else open.
+Forecasts: N84 +6, N407 +7; 22 heads +4.
+What follows: the 84 carry it -> test Codex's residual-only subtraction in deployed DB7, then the head property (residual x persistence x read) on a held-out plan. Not the 84 -> HX1017's advantage over DB7 is not protection of slow heads; look at the 407 shared heads through layers 10-17.
+Budget: 8 runs x 0.8 = 6.4 GPU-h.
+
+## Step 1d: when is the answer in hand, plan by plan? (frozen 2026-12-24 05:10, after reading 1b, before any output of 1d)
+Why: 1b says that at 14,336 tokens the answer is in hand in 95 / 92 % of the texts that never closed. If that also holds for DB7, the plan ranking on MATH is a ranking of STOPPING, not of solving. But 1b cannot tell when the answer came, nor whether the model knew it without thinking.
+Test: recorded MATH texts (88 items x 3 seeds) of HX1017+RSR, DB7+RSR and the FP16 state, KV 3 bit; at T = 0 (empty thinking), 2,048, 4,096, 8,192 and 14,336 cached tokens the thinking is closed and the box opened at once (64 tokens). A text that ended before T keeps its score. H(T) = share right.
+Rules: (i) HX1017 - DB7 at 14,336: STOPPING if the CI of the box gap holds 0 and the gap is at most a third of the natural gap; SOLVING TOO if the box gap is at least two thirds of it with CI above 0; else mixed. (ii) mean of H over 2,048-8,192: FASTER PROGRESS for the plan ahead if the gap is >= +5 with CI above 0; SAME PROGRESS if the CI lies inside +-5; else open. Same two for HX1017 - FP16. (iii) T = 0: if H(0) >= 80 % the items say nothing about solving (known without thinking).
+Forecasts: (i) stopping; (ii) same progress; (iii) H(0) about 45.
+What follows: stopping + same progress -> the root question becomes how the state error changes the probability of closing once the answer is in hand (E-0191 h), and the head property is its effect there. Faster progress -> forgetting changes the search itself.
+Budget: 6 runs x 0.4 = 2.4 GPU-h.
+
+## Amended 2026-12-24 05:16 after partner p3, before any output of 1d or 4 (both points taken)
+- 1d: a text that closed before T but is still writing its answer (no box yet) also gets the box opened at T (specs h_ARM_x), so no answer from after T is credited to H(T). Rules unchanged.
+- 4a: all four corners are used: N84 - DU (the 84 alone) and N8 - N407 (the 84 when the 407 are near exact), and their difference. The 84 are set aside only if BOTH upper CIs are < 5. Only the second >= +6.2 with CI above 0: the two groups hold recovery back together. The first: residual-only test in deployed DB7.
+
+## Step 5: is the gain of forgetting in three heads? (frozen 2026-12-24 05:29, before output; steps 3 and 4b not read)
+Seen: step 2 says 399 + 84 heads losing old content as in DB7 (sum -21.7) change nothing against exact (LDo +0.8, LDp +0.2, LDa +0.2 closed). LUa (sum -21.2) gives +14.5, LHa (-19.1) +6.0. LUa and LHa differ by more than 0.1 in three heads only: (8,28) -0.064 -> -0.250, (0,31) -0.118 -> -0.286, (9,18) -0.029 -> -0.188. So 'any forgetting shortens' is as unlikely as 'slow heads must remember'.
+Arm L3: exact model, only these three heads lose old content, at LUa's values; every other head exact. 200 prompts x 2 seeds.
+A FEW HEADS if L3 - exact >= +7.2 closed (half of LUa's) with CI above 0; NOT THESE THREE if its upper CI < 5; else open. The three were picked after LUa - LHa was seen, by size of loss only.
+Forecast: +7. What follows: a few heads -> what do they hold, and how does losing it raise the closing probability once the answer is in hand (replay on 1b texts, token by token).
+Budget 1.6 GPU-h.

@@ -1,0 +1,1 @@
+job 1887417 runs on n98; its log is there until it ends, then here: srun --overlap --jobid=1887417 tail -n 50 /local-data/user-data/leesangjun/job_1887417/slurm/1887417.out

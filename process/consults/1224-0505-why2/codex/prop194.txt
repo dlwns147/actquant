@@ -1,0 +1,14 @@
+n6
+widths
+DB7 {'both': {2: 399}, 'only_DB7': {2: 84}, 'only_HX': {2: 5, 3: 8, 4: 9}, 'neither': {2: 3, 3: 61, 4: 104, 6: 76, 8: 19}}
+HX1017 {'both': {2: 393, 3: 6}, 'only_DB7': {2: 3, 3: 68, 4: 13}, 'only_HX': {2: 22}, 'neither': {2: 3, 3: 89, 4: 85, 6: 68, 8: 18}}
+== HX1017_ou text sets 16
+change_per_write     {'both': [0.1108, 0.1986, 0.2979], 'only_DB7': [0.0547, 0.0855, 0.1161], 'only_HX': [0.0262, 0.0442, 0.1719], 'neither': [0.0201, 0.0314, 0.0522]} AUC only_DB7 > both 0.22 within layer 0.21
+entering_write       {'both': [0.2899, 0.4248, 0.5706], 'only_DB7': [0.0989, 0.1698, 0.2531], 'only_HX': [0.1299, 0.1533, 0.3806], 'neither': [0.028, 0.0439, 0.0798]} AUC only_DB7 > both 0.16 within layer 0.13
+size                 {'both': [1.5975, 8.257, 19.8786], 'only_DB7': [19.2563, 31.0499, 44.7442], 'only_HX': [5.283, 12.5976, 22.0649], 'neither': [35.8126, 54.4742, 126.9906]} AUC only_DB7 > both 0.82 within layer 0.87
+shrink_along_itself  {'both': [-0.2117, -0.1145, -0.0542], 'only_DB7': [-0.0508, -0.0322, -0.0176], 'only_HX': [-0.0803, -0.0122, -0.0064], 'neither': [-0.012, -0.0055, -0.0032]} AUC only_DB7 > both 0.79 within layer 0.81
+== DB7_u1 text sets 16
+change_per_write     {'both': [0.1091, 0.1989, 0.301], 'only_DB7': [0.0526, 0.0714, 0.098], 'only_HX': [0.0156, 0.0228, 0.1827], 'neither': [0.02, 0.0306, 0.0508]} AUC only_DB7 > both 0.2 within layer 0.18
+entering_write       {'both': [0.2917, 0.428, 0.5766], 'only_DB7': [0.164, 0.2042, 0.2661], 'only_HX': [0.0233, 0.0301, 0.3331], 'neither': [0.0276, 0.0432, 0.0799]} AUC only_DB7 > both 0.2 within layer 0.18
+size                 {'both': [1.5845, 8.0964, 19.4847], 'only_DB7': [15.62, 24.8494, 30.9374], 'only_HX': [8.0152, 89.736, 119.6256], 'neither': [38.2736, 56.9249, 126.5553]} AUC only_DB7 > both 0.77 within layer 0.8
+shrink_along_itself  {'both': [-0.2126, -0.1136, -0.0543], 'only_DB7': [-0.045, -0.0272, -0.0161], 'only_HX': [-0.0852, -0.0031, -0.002], 'neither': [-0.0124, -0.0054, -0.0032]} AUC only_DB7 > both 0.8 within layer 0.84

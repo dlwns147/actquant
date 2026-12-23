@@ -1,0 +1,6 @@
+START 1798055741 n98
+[lin191] step 8000: median head norm 0.674, largest 3.74e+12
+[lin191] step 16000: median head norm nan, largest nan
+[lin191] LP0 layers 24
+fLP0_0 ok
+EXIT 0 1798057979

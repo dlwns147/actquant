@@ -1,0 +1,7 @@
+n2
+F3 control, the gold itself in the box is graded right: 75 of 75
+F3 texts 75 boxes not closed in 64 tokens 0 | right: box 70 forced close with room 70 natural 8 | RESCUED texts 62 box right 59 95.2 % | box right where forced close was wrong 4
+   wrong boxes of rescued texts (box | gold): [('2', '\\sqrt{2}'), ('6\\pi', '12\\pi'), ('4\\sqrt{\\frac{14}{9}}', '\\tfrac{4\\sqrt{14}}{3}')]
+RSR control, the gold itself in the box is graded right: 37 of 37
+RSR texts 37 boxes not closed in 64 tokens 0 | right: box 33 forced close with room 34 natural 8 | RESCUED texts 26 box right 24 92.3 % | box right where forced close was wrong 3
+   wrong boxes of rescued texts (box | gold): [('4\\sqrt{14}/3', '\\tfrac{4\\sqrt{14}}{3}'), ('4\\sqrt{\\frac{14}{9}}', '\\tfrac{4\\sqrt{14}}{3}')]

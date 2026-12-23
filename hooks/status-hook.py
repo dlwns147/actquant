@@ -39,14 +39,17 @@ def proj(cwd: str) -> str:
     return r if r and os.path.isdir(os.path.join(r, "process")) else ""
 
 
-def env() -> None:
+def env(r: str = "") -> None:
     """Claude Code runs the lines of CLAUDE_ENV_FILE before every Bash command of the session, its agents' too: each command's shell first
-    joins the user's limited slice on a capped login node. It never fails or prints; elsewhere login_cap.sh does nothing. The file is read
+    joins the user's limited slice on a capped login node; in a project `sbatch` is the kit's (scripts/slurm/sbatch: the job log on the node, 12-24). It never fails or prints; elsewhere login_cap.sh does nothing. The file is read
     once per Claude Code process: it holds from a start or resume on, compactions included; a running process never takes a new line (12-22)."""
-    f, cap = os.environ.get("CLAUDE_ENV_FILE"), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "login_cap.sh")
+    f, sc = os.environ.get("CLAUDE_ENV_FILE"), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts")
+    cap, sb = os.path.join(sc, "login_cap.sh"), os.path.join(sc, "slurm")
     if not f or not os.path.isfile(cap):
         return
     ln = f"timeout 5 bash {shlex.quote(cap)} $$ > /dev/null 2>&1 < /dev/null || :\n"
+    if r and os.path.isfile(os.path.join(sb, "sbatch")):
+        ln += f"export KIT_ROOT={shlex.quote(r)}; case $PATH in {shlex.quote(sb)}:*) ;; *) PATH={shlex.quote(sb)}:$PATH;; esac\n"
     try:
         if not os.path.exists(f) or ln not in open(f).read():
             with open(f, "a") as o:
@@ -229,7 +232,7 @@ def main() -> int:
         cwd = e.get("cwd") or os.getcwd()
         r = proj(cwd)
         if r or os.path.isfile(os.path.join(cwd, "UPGRADING.md")):       # a project's session, or the template's own
-            env()
+            env(r)
         if r:
             if e.get("source") != "compact":            # a compaction is the same session going on: its watcher stays
                 current(cc_pid(), clean(e.get("session_id")))

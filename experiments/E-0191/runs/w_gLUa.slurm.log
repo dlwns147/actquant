@@ -1,0 +1,6 @@
+START 1798053245 n98
+[lin191] step 8000: median head norm 0.779, largest 31.9
+[lin191] step 16000: median head norm 0.705, largest 46.3
+[lin191] LUa layers 24
+g_LUa ok
+EXIT 0 1798055391
