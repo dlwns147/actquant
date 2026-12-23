@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh s5G_a 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/run190s5.sh HG7 07 00 01 02'

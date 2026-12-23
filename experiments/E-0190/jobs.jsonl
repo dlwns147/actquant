@@ -369,3 +369,22 @@
 {"run_id": "E-0190-slurm-d_3", "event": "done", "where": "slurm n98", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 3404, "at": "2026-12-23T08:40:47+09:00"}
 {"run_id": "E-0190-r60", "event": "where", "where": "local"}
 {"run_id": "E-0190-r60", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797982874, "from": "log", "start": 1797979440, "gpu_h": 0.9539}
+{"run_id": "E-0190-r64", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T08:46:50", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "log": "experiments/E-0190/runs/r64/log.txt", "cmd": "env PART=RTXPro6000 bash experiments/E-0190/code/sjobcmd190x.sh h_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/run190h.sh HG7_0 HG7_1'", "code_rev": "62c81e29936f36eb", "git": "3d2ebe2af", "status": "running", "note": "test of the account of HX1017: HG7 (no accuracy used) + RSR on 200 non-benchmark prompts, two seeds", "eta": "2026-12-23T09:34"}
+{"run_id": "E-0190-r64", "event": "started", "pid": 2794463}
+{"run_id": "E-0190-slurm-h_1", "event": "started", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "at": "2026-12-23T08:46:52+09:00"}
+{"run_id": "E-0190-slurm-m2_2", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T08:50:23+09:00"}
+{"run_id": "E-0190-slurm-m2_1", "event": "done", "where": "slurm n97", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 2547, "at": "2026-12-23T09:19:49+09:00"}
+{"run_id": "E-0190-r62", "event": "where", "where": "local"}
+{"run_id": "E-0190-r62", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797985220, "from": "log", "start": 1797981306, "gpu_h": 1.0872}
+{"run_id": "E-0190-slurm-h_1", "event": "done", "where": "slurm n99", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "rc": 0, "wall_s": 2323, "at": "2026-12-23T09:25:35+09:00"}
+{"run_id": "E-0190-r64", "event": "where", "where": "local"}
+{"run_id": "E-0190-r64", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797985556, "from": "log", "start": 1797983210, "gpu_h": 0.6517}
+{"run_id": "E-0190-r65", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T09:27:56", "host": "gsai-login-2", "gpus": 1, "hours": 1.2, "log": "experiments/E-0190/runs/r65/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh s5G_a 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/run190s5.sh HG7 07 00 01 02'", "code_rev": "c07cbe96b219aa68", "git": "3d2ebe2af", "status": "running", "note": "HG7 (accuracy-free widths) + RSR on the 634 items, once, chunks 07 00 01 02", "eta": "2026-12-23T10:39"}
+{"run_id": "E-0190-r65", "event": "started", "pid": 2857383}
+{"run_id": "E-0190-r66", "exp": "E-0190", "event": "launch", "launched": "2026-12-23T09:27:56", "host": "gsai-login-2", "gpus": 1, "hours": 1.2, "log": "experiments/E-0190/runs/r66/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0190/code/sjobcmd190x.sh s5G_b 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/run190s5.sh HG7 03 04 05 06'", "code_rev": "c07cbe96b219aa68", "git": "3d2ebe2af", "status": "running", "note": "HG7 (accuracy-free widths) + RSR on the 634 items, once, chunks 03 04 05 06", "eta": "2026-12-23T10:39"}
+{"run_id": "E-0190-r66", "event": "started", "pid": 2857400}
+{"run_id": "E-0190-slurm-m2_2", "event": "done", "where": "slurm n92", "gpu": "NVIDIA L40S", "rc": 0, "wall_s": 2469, "at": "2026-12-23T09:31:32+09:00"}
+{"run_id": "E-0190-r63", "event": "where", "where": "local"}
+{"run_id": "E-0190-r63", "exp": "E-0190", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1797985892, "from": "log", "start": 1797981306, "gpu_h": 1.2739}
+{"run_id": "E-0190-slurm-s5G_a", "event": "started", "where": "slurm n92", "gpu": "NVIDIA L40S", "at": "2026-12-23T09:31:43+09:00"}
+{"run_id": "E-0190-slurm-s5G_b", "event": "started", "where": "slurm n94", "gpu": "NVIDIA L40S", "at": "2026-12-23T09:32:26+09:00"}
