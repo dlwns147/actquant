@@ -1,0 +1,8 @@
+START 1798039607 n98
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 648.7706432342529, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 19.60975408554077, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 2046}, "hook": false}
+[br190] rsr: 32 rows, 65504 writes, codes changed 0.0634, error energy x 1.132
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 10.2; min |O-U|^2/|O|^2 6.15e-06
+[cmp191] HX1017_u2: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0006, 0.029, 0.5465], codes changed before RSR [0.0136, 0.046, 0.2989]; share of the correction let through by the grid, percentiles 5 50 95 [0.577, 0.774, 1.024]
+law HX1017_u2 ok
+EXIT 0 1798040331

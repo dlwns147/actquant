@@ -1,0 +1,5 @@
+# Agreed / open (consult 1224-0025)
+AGREED (written blind by both): the weak update is a cause of the closing gap, the RIGHT gap is not explained; the fear is over-updating (2-bit overshoot) as a helpful distortion of forgetting; the deciding test puts HX1017-probe's measured residual gains into the EXACT recurrence without rounding noise, widths fixed.
+MINE, kept: free runs instead of a forced read (closing is the claim; the free harness of E-0191 step 11 exists), and beside it HX1017 with the 2-bit overshoot removed.
+TAKEN from Codex: lost share for a Gaussian change of rms sigma on step s: L = 1 - (s/sigma) sum_j phi((j + 1/2) s / sigma), no fitted constant; predict b, c by head from input records, frozen before the check; DB7 changes head identities, so it cannot isolate overshoot.
+OPEN: repair: joint inversion of the measured gain (novelty unverified, DAMP is close) against fresh stochastic rounding and decay in the scale; width cost with coherent drift. After steps 2b, 2c the entering write alone carries it, so 'decay in the scale' is not expected to repair low bit.

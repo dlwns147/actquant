@@ -1,0 +1,2 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+srun: job 1885600 queued and waiting for resources

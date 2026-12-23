@@ -1,0 +1,28 @@
+srun: [36m[GSAI 안내][0m interactive job(srun/salloc)은 최대 6시간으로 제한됩니다.
+srun: job 1885398 queued and waiting for resources
+srun: job 1885398 has been allocated resources
+slurmstepd-n1: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n1: error: Setting TMPDIR to /tmp
+n1
+EE exit % per 512 tokens (windows) by elapsed 2,048 bins ['0.3(1273)', '0.9(1248)', '1.7(1189)', '1.6(1121)', '1.6(1047)', '0.8(984)', '0.8(954)', '1.3(921)']
+    by gold statements so far 0,1-2,3-5,6+, up to 8,192: ['0.3(3948)', '2.2(583)', '7.5(227)', '15.1(73)']  after: ['0.6(2489)', '1.0(773)', '2.3(399)', '5.7(245)']
+W5S exit % per 512 tokens (windows) by elapsed 2,048 bins ['0.3(1277)', '0.7(1251)', '0.9(1213)', '0.9(1173)', '0.6(1124)', '0.6(1103)', '0.4(1077)', '0.1(1068)']
+    by gold statements so far 0,1-2,3-5,6+, up to 8,192: ['0.3(4049)', '1.3(531)', '4.7(215)', '5.9(119)']  after: ['0.0(2655)', '0.4(739)', '0.6(489)', '2.5(489)']
+WU exit % per 512 tokens (windows) by elapsed 2,048 bins ['0.6(1271)', '1.4(1216)', '2.0(1137)', '2.4(1038)', '1.8(949)', '1.4(880)', '0.7(852)', '1.7(812)']
+    by gold statements so far 0,1-2,3-5,6+, up to 8,192: ['0.5(3833)', '3.8(559)', '12.4(217)', '9.4(53)']  after: ['0.5(2201)', '1.5(543)', '3.3(362)', '4.4(387)']
+RSR exit % per 512 tokens (windows) by elapsed 2,048 bins ['0.4(1275)', '1.4(1231)', '1.7(1159)', '2.1(1073)', '1.7(989)', '1.1(929)', '1.2(882)', '1.1(842)']
+    by gold statements so far 0,1-2,3-5,6+, up to 8,192: ['0.4(3951)', '4.2(546)', '9.4(171)', '11.4(70)']  after: ['0.4(2337)', '1.5(547)', '2.9(445)', '5.1(313)']
+HU exit % per 512 tokens (windows) by elapsed 2,048 bins ['0.6(1272)', '2.0(1205)', '2.6(1091)', '2.1(987)', '1.9(907)', '1.8(834)', '1.4(790)', '1.5(743)']
+    by gold statements so far 0,1-2,3-5,6+, up to 8,192: ['0.6(3798)', '4.6(526)', '12.0(175)', '25.0(56)']  after: ['0.6(2098)', '1.4(627)', '3.7(325)', '9.4(224)']
+WU - EE: log odds of exit per window 0.55 [0.14, 0.98] | only windows with 3+ gold statements 0.33 with 0-2 0.68
+HU - EE: log odds of exit per window 1.22 [0.78, 1.76] | only windows with 3+ gold statements 1.18 with 0-2 1.24
+W5S - EE: log odds of exit per window -1.13 [-1.75, -0.6] | only windows with 3+ gold statements -1.69 with 0-2 -0.8
+RSR - EE: log odds of exit per window 0.23 [-0.23, 0.66] | only windows with 3+ gold statements -0.28 with 0-2 0.55
+WU - W5S: log odds of exit per window 1.74 [1.23, 2.43] | only windows with 3+ gold statements 1.95 with 0-2 1.63
+HU - RSR: log odds of exit per window 0.72 [0.31, 1.16] | only windows with 3+ gold statements 0.91 with 0-2 0.58
+HU - WU: log odds of exit per window 0.53 [0.2, 0.87] | only windows with 3+ gold statements 0.92 with 0-2 0.32
+EE 3+ against 0-2 gold statements, item x elapsed held: 0.77 [-0.17, 1.81]
+W5S 3+ against 0-2 gold statements, item x elapsed held: 1.88 [0.79, 22.87]
+WU 3+ against 0-2 gold statements, item x elapsed held: 1.43 [0.59, 2.68]
+RSR 3+ against 0-2 gold statements, item x elapsed held: 1.27 [0.55, 2.18]
+HU 3+ against 0-2 gold statements, item x elapsed held: 1.97 [1.15, 3.41]

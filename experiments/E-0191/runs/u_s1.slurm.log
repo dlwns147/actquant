@@ -1,0 +1,13 @@
+START 1798037511 n98
+[test] kernels, 3 layer steps: zero constants + RSR == without: 0 bytes differ; aux, queue, rows of mode < 2 touched: 0 bytes; M0 scratch != torch decode: 0 values; X' against reference 3.0e-07 of max |T|; codes that differ 2 of 6291456; codes changed by comp 0.249; guard hits 60 of 384
+[test] kernels, 3 layer steps: zero constants + RSR == without: 0 bytes differ; aux, queue, rows of mode < 2 touched: 0 bytes; M0 scratch != torch decode: 0 values; X' against reference 2.6e-07 of max |T|; codes that differ 1 of 6291456; codes changed by comp 0.066; guard hits 108 of 384
+[test] kernels, 3 layer steps: zero constants + RSR == without: 0 bytes differ; aux, queue, rows of mode < 2 touched: 0 bytes; M0 scratch != torch decode: 0 values; X' against reference 3.0e-07 of max |T|; codes that differ 0 of 6291456; codes changed by comp 0.019; guard hits 132 of 384
+[ktest] extra time per decode step, 24 layers, 200 rows: 36.3 ms; extra scratch 400 MiB once
+[ktest] ALL PASS
+[cmp191] constants W5S_ud: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] W5S_ud: head-writes 622395648; percentiles 50 95 100 over heads: guard share [0.0, 0.0061, 0.5274], codes changed before RSR [0.0018, 0.0424, 0.1846]; share of the correction let through by the grid, percentiles 5 50 95 [0.026, 0.532, 0.799]
+ud ok
+[cmp191] constants W5S_ue: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] W5S_ue: head-writes 622395648; percentiles 50 95 100 over heads: guard share [0.0, 0.0079, 0.4666], codes changed before RSR [0.0022, 0.0067, 0.1929]; share of the correction let through by the grid, percentiles 5 50 95 [0.188, 0.839, 0.95]
+ue ok
+EXIT 0 1798039354

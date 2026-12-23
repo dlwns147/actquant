@@ -1,0 +1,8 @@
+START 1798037536 n99
+[cmp191] constants W5S_ub: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] W5S_ub: head-writes 622395648; percentiles 50 95 100 over heads: guard share [0.0, 0.0061, 0.5221], codes changed before RSR [0.0054, 0.0454, 0.1934]; share of the correction let through by the grid, percentiles 5 50 95 [0.186, 0.74, 0.893]
+ub ok
+[cmp191] constants W5S_uc: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] W5S_uc: head-writes 622395648; percentiles 50 95 100 over heads: guard share [0.0015, 0.0464, 0.4865], codes changed before RSR [0.0114, 0.0269, 0.0593]; share of the correction let through by the grid, percentiles 5 50 95 [0.371, 0.717, 0.973]
+uc ok
+EXIT 0 1798039351

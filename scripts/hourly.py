@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 import time
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -76,6 +77,7 @@ if [ "$DO" = remove ]; then                              # the folders as they w
     while IFS=$'\t' read -r -d '' s d f; do [ "$(stat -c %s "$p/$f")" = "$s" ] && rm -f -- "$p/$f" || exit 9; done < "$l"
     rm -f "$l"; done; exit 0; fi
 for g in "$@"; do for p in $g; do [ -d "$p" ] && [ ! -L "$p" ] || continue
+  [[ ${p##*/} =~ ^E-[0-9]+ && " $OK " != *" $BASH_REMATCH "* ]] && { printf '%s\t\t0\n' "$p"; continue; }             # open or unknown: not walked
   read -r k o < <(OF=; big "$p" -printf '%U %k\n' 2>/dev/null | awk -v u="$(id -u)" '$1 == u {k += $2; next} {o += $2} END {print k+0, o+0}')
   if [ "$k" = 0 ]; then [ "$o" = 0 ] || printf '%s\tforeign\t%s\n' "$p" "$o"; continue; fi    # none this account may remove: said, not passed over
   r=$(find "$p" -mmin -1440 -print -quit 2>&1)           # an error counts as recent: not looked through, not removed
@@ -185,6 +187,8 @@ def scratch() -> int:
     report = []
     print = lambda s: report.append(s)                 # noqa: A001  the result goes to process/scratch.txt
     closed = lab.closed_exps()
+    f = Path("process/scratch.txt")
+    before = f.read_text(errors="replace").splitlines() if f.is_file() else []
     names = []                                         # paths named by a live run of any investigation, or kept
     for d in Path("experiments").glob("E-*"):
         for x in lab.runs(d).values():
@@ -204,7 +208,16 @@ def scratch() -> int:
     for spec in decl:
         route, globs, files = ([x.strip() for x in re.split(r"\s::(?:\s|$)", spec)] + ["", ""])[:3]
         globs, files = [g.rstrip(",") for g in globs.split()], files.split()
-        listing = ["bash -s -- " + " ".join(shlex.quote(g) for g in ([str(len(files)), *files] if files else []) + globs)]
+        label = f"run scratch {route}{' (' + ' '.join(files) + ')' if files else ''}: "
+        # a shared disk once a day (12-24: a network disk lists ~100 files a second, the walk took 26 minutes of every hour); each hour while the
+        # quota is short, and the next hour after a check that could not be made. The stamp names the whole line: two lines may differ in folders only.
+        key = format(zlib.crc32(spec.encode()), "08x")
+        last = next((ln for ln in before if files and (m := re.search(rf"\[swept (\S+ \S+) {key}\]$", ln))
+                     and time.time() - time.mktime(time.strptime(m.group(1), "%Y-%m-%d %H:%M")) < 23.5 * 3600), "")
+        if last and not any(left < 2 * need for _, left, need in room()):
+            print(last)
+            continue
+        listing = [(f"OK={shlex.quote(' '.join(sorted(closed)))} " if files else "") + "bash -s -- " + " ".join(shlex.quote(g) for g in ([str(len(files)), *files] if files else []) + globs)]
         if not route or not globs:
             print(f"run scratch: unreadable line `{spec}` (`<route> :: <glob>...`)")
             continue
@@ -219,7 +232,7 @@ def scratch() -> int:
         if r.returncode:
             print(f"run scratch {route}: not reached (rc {r.returncode} {r.stderr.strip()[:120]}); nothing removed")
             continue
-        go, kept, kb, foreign = [], {}, 0, []
+        go, kept, kb, foreign, whole = [], {}, 0, [], True
         for ln in r.stdout.splitlines():
             path, recent, size = (ln.split("\t") + ["", "", "0"])[:3]
             m = re.match(r"(E-\d+)", Path(path).name)
@@ -242,7 +255,7 @@ def scratch() -> int:
                                text=True, timeout=300 + 60 * len(go))
             busy = set(re.findall(r"^in use: (\S+)", u.stdout, re.M))
             if u.returncode and not busy or "check failed" in u.stdout:
-                busy = {x for x, _ in go}
+                busy, whole = {x for x, _ in go}, False
             free = [(x, s) for x, s in go if x.rstrip("/") not in busy]
             if len(free) < len(go):
                 kept["in use there"] = len(go) - len(free)
@@ -254,10 +267,11 @@ def scratch() -> int:
                     kept["remove failed (rc %d)" % d.returncode] = len(free)
                 else:
                     removed, kb = len(free), sum(s for _, s in free)
-        print(f"run scratch {route}{' (' + ' '.join(files) + ')' if files else ''}: {removed} removed, {kb / 1048576:.1f} GB freed; kept "
+        print(f"{label}{removed} removed, {kb / 1048576:.1f} GB freed; kept "
               + (", ".join(f"{n} {w}" for w, n in sorted(kept.items())) or "none")
               + (f"; NOT removable by this route: {sum(foreign) / 1048576:.1f} GB of closed investigations, written by another account (a route that "
-                 "is that account: top of the template's templates/sites.md)" if foreign else ""))
+                 "is that account: top of the template's templates/sites.md)" if foreign else "")
+              + (time.strftime(f" [swept %Y-%m-%d %H:%M {key}]") if files and whole and None not in texts and not any("failed" in w for w in kept) else ""))
     Path("process/scratch.tmp").write_text(f"{time.strftime('%Y-%m-%d %H:%M')}\n" + "".join(x + "\n" for x in report))
     os.replace("process/scratch.tmp", "process/scratch.txt")
     return 0

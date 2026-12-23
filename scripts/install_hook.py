@@ -12,6 +12,7 @@ start, so it needs no step of its own): ~/.ssh/config and every ~/.ssh/*.conf wi
 `ssh -F`) get a marked `Host *` block with ControlMaster auto / ControlPersist 30m, unless they set ControlMaster
 already. Why: every poll of a remote GPU through jump hosts opened a new multi-hop connection; dozens per minute put
 the login node at load 18 (12-07). With reuse a check costs ~0.15 s and ~0.004 s CPU.
+GitHub gets a block of its own: over ssh.github.com port 443, where this machine reaches it.
 
 It also adds one crontab line (marked "# rloop-wake"; `--no-cron` skips it, --uninstall removes it) that runs
 scripts/wake.py tick every 15 min: the hourly check of every registered project. Where crontab is missing (most containers) it says so and goes on.
@@ -21,6 +22,7 @@ import json
 import re
 import os
 import shutil
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -33,6 +35,47 @@ MARK = "# rloop: reuse one ssh connection per server (scripts/install_hook.py)"
 # git hosts are left out: a hung GitHub master stalled every git fetch/push on the machine (12-13).
 OLD_BLOCK = f"\n{MARK}\nHost *\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
 BLOCK = f"\n{MARK}\nHost * !github.com !ssh.github.com\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
+
+
+# GitHub's port 22 leaves every connection hanging once about six open at the same moment (the hourly checks of three projects do: 12-23, fetch and
+# push failed in most hours); its port 443 took the same burst at once (12-24, work/1223-rootroute).
+GH_MARK = "# rloop: GitHub over its port 443 (scripts/install_hook.py)"
+GH_BLOCK = f"\n{GH_MARK}\nHost github.com\n  HostName ssh.github.com\n  Port 443\n  HostKeyAlias github.com\n"
+
+
+def answers_443() -> bool:
+    """Does this machine reach it (some networks close it)? KIT_GH443=0/1 says so without asking (tests)."""
+    if os.environ.get("KIT_GH443"):
+        return os.environ["KIT_GH443"] == "1"
+    try:
+        with socket.create_connection(("ssh.github.com", 443), 5) as c:
+            c.settimeout(5)
+            return c.recv(4) == b"SSH-"
+    except OSError:
+        return False
+
+
+def github_443(d: Path, quiet=False, undo=False):
+    f = d / "config"
+    t = f.read_text() if f.is_file() else ""
+    if undo:
+        if GH_MARK in t:
+            f.write_text(t.replace(GH_BLOCK.lstrip("\n") + "\n", "").replace(GH_BLOCK.lstrip("\n"), ""))
+        return
+    if not d.is_dir() or GH_MARK in t:
+        return
+    try:                                               # a route of the user's own stays
+        g = subprocess.run(["ssh", "-G", "-F", str(f) if t else "/dev/null", "github.com"], capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return
+    if "\nhostname github.com\n" not in f"\n{g}" or re.search(r"^proxy(jump|command) (?!none)", g, re.M) or not answers_443():
+        return
+    if t:
+        shutil.copy(f, f.with_name(f.name + ".bak_rloop443"))
+    f.write_text(GH_BLOCK.lstrip("\n") + ("\n" + t if t else ""))     # first: ssh takes the first value, and a `Host *` may set a port
+    f.chmod(0o600)
+    if not quiet:
+        print(f"GitHub goes over port 443: {f}")
 
 
 def ssh_reuse(d: Path, quiet=False, undo=False):
@@ -265,6 +308,7 @@ def machine(root: str, cwd: str, a) -> int:
     wake loop where cron does not work) and this root's wake registration."""
     p = Path(a.settings).expanduser()
     ssh_reuse(Path(a.ssh_dir).expanduser(), True)
+    github_443(Path(a.ssh_dir).expanduser(), True)
     guard(p)
     status_hook(p)
     cap_effort(p)
@@ -314,6 +358,7 @@ def main(argv=None) -> int:
         agent_model(Path(a.settings).expanduser())
         return 0
     ssh_reuse(Path(a.ssh_dir).expanduser(), a.quiet, a.uninstall)
+    github_443(Path(a.ssh_dir).expanduser(), a.quiet, a.uninstall)
     if a.ssh_only:
         return 0
     if not a.no_cron:

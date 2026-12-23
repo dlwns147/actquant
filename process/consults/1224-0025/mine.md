@@ -1,0 +1,6 @@
+# Mine (written before the Codex answer, 2026-12-24)
+1. Proven: at fixed widths the weak update causes W5S's failure and most of the closing gap. Not proven: that the gain is repair only (HU, WU leave before exact; 2-bit heads overshoot), nor that the RIGHT gap is explained.
+2. Rivals for HU above exact: (O) over-updating (gain > 1) makes the model leave early; (N) unbiased but noisy state leaves early by itself (HX1017 deployed already left early on exact's texts, step 20: 63.3 vs 50.5); (R) repair of a correct decision.
+3. Test: a second pass of the constants (b, c about 0, a as deployed) for HX1017 and W5S, and the EXACT model with the same small overshoot injected (gain 1 + b of HU, no quantization). O: exact + overshoot closes more than exact, clean HX falls back to about 47-50. N: clean HX stays about 53, exact + overshoot equals exact.
+4. Cause of the lost update: read-shaped rounding / deterministic rounding with dead zone: entry change below about half a step is lost; share lost = function of rms(change) / step. Predict b, c per head from that ratio only, one curve for all widths and plans; check on held-out plan DB7.
+5. Width cost then: lost share of update x how much the update matters, plus old-content loss at 2 bit; energy cannot see either.
