@@ -175,3 +175,19 @@ Plan P writes the text until token t, HX1017 (deployed) reads that text from the
 - Check: handover to the same plan with the ORIGINAL seed gives the original text back.
 - Forecast: SPREAD, about 1/4 lost by 2,048 and 1/2 by 6,144, both plans.
 - Amended 12-23 19:38, before any handover output was read (partner p10): the pooled verdict stays; beside it the same table per task (160 maths, 40 struct prompts; score14t.py), each with its own sham. Reason: 17 of HX1017's 19 extra closures over DB7 at 2,048 are puzzles, 40 of 54 at the end are maths. Maths lost by 2,048 -> look at early reasoning though nobody has closed; tasks with different verdicts -> located separately, no common mechanism assumed; both recovered -> late reasoning. Struct has 40 prompts: its CI is wide, no EARLY / LATE claim unless the CI allows it.
+
+## Step 15: W5S after 6,144: the state it carries, or the writes it goes on making? (consult 1223-2050; frozen 12-23 20:56 clock, before output)
+Texts: the 296 maths runs of W5S (200 prompts x 2 seeds) still open at 6,144. Two engine passes read the text to 6,144 with W5S / HX1017 (deployed) and save the stored state (matrix + queue, decoded). Then the text is read with the EXACT state (same KV and conv history in all arms); at 6,144 the saved state is put in, encoded once by the rule that goes on, and the run continues to 16,384. Arms state x rule: WW, HW (H state, W5S goes on), WH (W5S state, HX1017 goes on), HH. Same seed in all four arms of a text. % finished, bootstrap by prompt.
+- VALID if WW is within 6 points of 10.1 and HH within 7 of 29.7 (step 14: own KV history, other seeds). If not: history or the one encoding matters; no verdict.
+- total = HH - WW; RULE = mean(WH - WW, HH - HW); STATE = mean(HW - WW, HH - WH); interaction = HH - HW - WH + WW.
+- LATER WRITES if RULE >= 2/3 of total with CI off 0. CARRIED STATE if STATE >= 2/3 with CI off 0. Else BOTH (interaction named if its CI is off 0).
+- LATER WRITES -> which heads' writes, by handing blocks of heads to HX1017 from 6,144 on. A null for the state does not exclude damage that is forgotten quickly. CARRIED STATE -> which content by age (old / superseded against recent).
+- Forecast: LATER WRITES, RULE about 80 % (stored error is forgotten in 500-1,000 tokens, step 2b).
+Cost: 3 jobs x about 0.9 GPU-h.
+
+## Step 16: until when is W5S's text good to finish from; where does DB7's text lose? (consult 1223-2050; frozen 12-23 20:56 clock, before output)
+As step 14: W5S at 10,240 and 13,312, DB7 at 4,096, HX1017 sham at all three. Baseline = mean of 47.2 and the sham.
+- W5S TEXT GOES BAD LATE if share lost at 13,312 >= 1/2 with CI off 0. TEXT STAYS GOOD if <= 1/4 at 13,312 (then W5S fails to use a text that could be finished). Else partial. Note: at 13,312 only 3,072 tokens are left, and closures W5S has missed by then count as lost although the text is fine: the share is an upper bound of text damage.
+- DB7 at 4,096 only places its loss between 0.29 (2,048) and 0.56 (6,144).
+- Forecast: W5S 0.2 at 10,240, 0.5 at 13,312; DB7 0.4.
+Cost: about 9 jobs x 0.3 GPU-h.

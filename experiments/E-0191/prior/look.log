@@ -1,0 +1,67 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0191/prior
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2a2ef-26f2-77d3-8366-90f89207207b
+--------
+user
+You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
+
+Below: the investigation's question, the methods already checked against published work, and the notebook text written since the last look. Use only this text; open nothing, search nothing.
+
+Report a **method**: a remedy, design or procedure of their own that would be used by others if it worked (what it observes, what it decides or changes from that, when).
+Report it when the new text settles on it: chosen as the line or question to pursue, even if a cheap gate comes first; a build of it asked for or started; or said to be new or not found elsewhere. When a choice names several remedies, describe them together in one line.
+The test: if a paper with the same method appeared today, would they have to change what they build or claim? If not, answer none.
+
+Answer none for: an experiment that finds a cause or explains a difference (swaps, injections, ablations, controls); a measurement, a predictor or statistic used only to analyse their own runs; a finding; a published method being reproduced; an idea listed but not chosen; a changed setting, a simpler or narrower form, or a next version of a method already checked.
+Most texts hold none.
+
+Answer with one line only: `none`, or `move: <one or two plain sentences: what is observed, what is decided or changed from it, in which kind of system. No project names, run ids, numbers or claims of novelty>`
+
+# Question
+From an identical prefix, does recurrent-state quantization error change long reasoning by shifting the probability of closing the thinking (h) or by changing what is written instead (r), and is the effect signed (reverses with the error's sign)?
+
+# Methods already checked
+(none)
+
+# New notebook text
+2026-12-23 20:53 (clock) STEP 14 READ, all 17 jobs (results/step14.json, step14_math.json, step14_struct.json; look14.py exploratory). VALID: sham 47.2 / 46.0 / 46.8 against 47.2.
+  DB7: V = 45.0 / 42.8 / 39.5 at 512 / 2,048 / 6,144; share of the gap lost 0.17 / 0.29 / 0.56 [0.38, 0.75] -> SPREAD (forecast right: 1/4, 1/2).
+  W5S: V = 46.5 / 48.5 / 47.5; share lost at 6,144 -0.03 [-0.26, 0.15] -> LATE (forecast SPREAD: wrong). Its text to 6,144 is as good to finish from as HX1017's own.
+  Same verdicts on maths alone. Among texts still open at 6,144 (exploratory): W5S maths, 296 texts: W5S goes on 10.1 % close, HX1017 goes on 29.7 % (+19.6 [14.6, 25.0]); DB7 maths, 297 texts: 16.2 against 20.9 (+4.7 [1.3, 8.2]).
+  Reading: two different losses at the same final score. DB7 writes text that is harder to finish, and part of the rest is recoverable by the better widths. W5S's written text is not what is damaged up to 6,144; what goes wrong is in the run after it: the state it carries at 6,144, or the writes it goes on making. The handover replaces BOTH (HX1017 reads the text from the start), so step 14 cannot say which.
+  Limits: finishing, not correctness; the reader is HX1017, not the exact state; 6,144 is the last point tested.
+- 2026-12-23 20:57 run E-0191-r121 started (1 GPU x 0.4 h, code 31c2cb1727bab98c): step 16 later handover to HX1017: hq_0
+- 2026-12-23 20:57 run E-0191-r122 started (1 GPU x 0.4 h, code 31c2cb1727bab98c): step 16 later handover to HX1017: hq_1
+- 2026-12-23 20:57 run E-0191-r123 started (1 GPU x 0.4 h, code 10600b776e3d920f): step 16 later handover to HX1017: hq_2
+- 2026-12-23 20:58 run E-0191-r124 started (1 GPU x 0.4 h, code 10600b776e3d920f): step 16 later handover to HX1017: hq_3
+- 2026-12-23 20:58 run E-0191-r125 started (1 GPU x 0.4 h, code 10600b776e3d920f): step 16 later handover to HX1017: hq_4
+- 2026-12-23 20:58 run E-0191-r126 started (1 GPU x 0.2 h, code 65ce053009b086b3): step 15 smoke: state dump / load, exact row must not change
+2026-12-23 20:58 (clock) consult 1223-2050 answered and read whole; agreed.md; steps 15, 16 frozen; brst191.py + mkst.py + score15.py written before output; hq_0..8 submitted (orch16.sh).
+- 2026-12-23 21:00 run E-0191-r127 started (1 GPU x 0.2 h, code 594672f2e6d217d5): step 15 smoke again (spec field fixed)
+2026-12-23 21:05 (clock) step 15 smoke 1 (r127): dump / load / encode run; a row given its own exact state back leaves the untouched row's text after 161-332 tokens. The dump had 4 rows, the run 12 (batch arithmetic, as in 19:22); again with equal batches.
+- 2026-12-23 21:05 run E-0191-r128 started (1 GPU x 0.2 h, code b8ec68299f3c55c0): step 15 smoke, dump and run in equal batches
+2026-12-23 21:09 (clock) step 15 smoke PASS (r128): equal batches, own exact state saved and put back = identical text in 4 of 4 (400 tokens). One encoding of the loaded state changes it by 5 % of its energy (median head; W5S plan), the same step in all four arms. Main jobs st0..2 start. r126 rc=1: spec field plan='any' refused by br185, fixed.
+- 2026-12-23 21:09 run E-0191-r129 started (1 GPU x 1 h, code 22ebaadd105a3284): step 15 state x rule at 6,144, W5S texts, part 0
+- 2026-12-23 21:18 run E-0191-r130 started (1 GPU x 1 h, code 22ebaadd105a3284): step 15 state x rule at 6,144, W5S texts, part 1
+- 2026-12-23 21:18 run E-0191-r131 started (1 GPU x 1 h, code 22ebaadd105a3284): step 15 state x rule at 6,144, W5S texts, part 2
+2026-12-23 21:19 (clock) STEP 12 READ (r119, r120; results/step12.json): LS - LD -1.25 [-5.0, 2.5] against LH - LD +9.5: share -0.13 -> SELECTIVE LOSS (forecast about 1/4: roughly right). Giving DB7's law the common update speed of HX1017 changes nothing, at any time (by 6,144 -2.2 [-5.0, 0.5]), maths alone the same. So, inside the linear law, the HX1017 - DB7 gap comes from WHAT is lost (old content a, or decay against new write), not from how fast the matrix moves. Limits: the law itself mistimes this gap (p11) and fails on the W plans; the interval's upper end 2.5 is just above a quarter of 9.5. Not followed by a swap of a alone now: the backward chain (steps 15, 16) decides first where to look.
+2026-12-23 21:20 (clock) r121 (hq_0) written, not read.
+- 2026-12-23 21:20 run E-0191-r132 started (1 GPU x 0.4 h, code 22ebaadd105a3284): step 16 later handover to HX1017: hq_5
+- 2026-12-23 21:21 run E-0191-r133 started (1 GPU x 0.4 h, code 22ebaadd105a3284): step 16 later handover to HX1017: hq_6
+2026-12-23 21:21 (clock) r122, r123 (hq_1, hq_2) written, not read; score16.py written before any hq output was read.
+- 2026-12-23 21:21 run E-0191-r134 started (1 GPU x 0.4 h, code f598b95ce80d7622): step 16 later handover to HX1017: hq_7
+- 2026-12-23 21:22 run E-0191-r135 started (1 GPU x 0.4 h, code f598b95ce80d7622): step 16 later handover to HX1017: hq_8
+2026-12-23 21:40 (clock) r124, r125, r135 (hq jobs) rc=0, not read.
+- 2026-12-23 21:44 run E-0191-r136 started (1 GPU x 0.2 h, code 0c86e1562355a35e): step 15 smoke with the phase-aware write (partner p12), both plans, old path beside
+2026-12-23 21:46 (clock) partner p12 read whole, checked in the code: RIGHT. Step 15's 'reencode' (ls126._write) dithers the 2-bit codes with the phase left over from the last prefill, while the kernel decodes with the row's own phase TT - 1; br184q.py forbids re-encoding under quad for this reason, but br184b calls _write directly. The state put in was wrong in the 2-bit heads, differently for the two plans. The sign was on screen (99 % of the one-encoding error 0.92-0.985) and I passed it as 'the same step in all arms': my mistake. TAKEN: st0-2 (r129, r130, r131; rc=143 = my cancel) cancelled at about 25 min, sr_ outputs not written, nothing read; the state dumps are sound (decode with the row's phase) but lived in the container. New action 'encode' = brr190.write_fresh (row phase, RSR pass, stored code must decode to the fit). Smoke: both plans, prompts of different length, old path beside. Lost about 1.2 GPU-h.
+

@@ -1,0 +1,8 @@
+START 1798027513 n99
+overlay         7.0T  3.1T  4.0T  44% /
+[brst191] saved 12 rows, state norm 221.9
+sdx ok
+[brst191] loaded 8 encoded 4: relative squared error of the one encoding, median 0.048, 99 % 0.921
+[br190] rsr: 4 rows, 1344 writes, codes changed 0.0561, error energy x 1.156
+srx ok
+EXIT 0 1798027737

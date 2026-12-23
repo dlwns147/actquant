@@ -1,0 +1,14 @@
+START 1798028296 n98
+overlay         7.0T  3.1T  4.0T  44% /
+[brst191] saved 99 rows, state norm 1009
+[br190] rsr: 99 rows, 608256 writes, codes changed 0.0554, error energy x 1.144
+sd_0_W5S ok
+[brst191] saved 99 rows, state norm 1005
+[br190] rsr: 99 rows, 608256 writes, codes changed 0.0636, error energy x 1.149
+sd_0_HX1017 ok
+total 9732112
+drwxr-xr-x 2 9112 5001         49 Dec 23 12:31 .
+drwxrwxrwt 1 root root        124 Dec 23 12:26 ..
+-rw-r--r-- 1 9112 5001 4982841025 Dec 23 12:31 HX1017.pt
+-rw-r--r-- 1 9112 5001 4982840935 Dec 23 12:25 W5S.pt
+slurmstepd-n98: error: *** JOB 1883088 ON n98 CANCELLED AT 2026-12-23T21:43:46 ***
