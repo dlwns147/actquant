@@ -243,3 +243,48 @@ Amendment to step 25 (12-24 11:31, no output of D9u read; partner p9, taken): th
 HF = HX1017 7 MB, KV 3 bit + 5 % loss of old content in the 77 slowest heads, on the 88 MATH + 546 ZebraLogic items, cap 16,384, seeds of the record RSR (89.6 right in all; MATH 86.4 over three seeds). Paired by item, one seed.
  HARM on puzzles if ZebraLogic HF - RSR (right) has its CI below 0: then these heads must keep their memory there, and WHICH heads forget has to be chosen with that price. SAFE if the CI's lower bound is above -2. Else open. MATH: gain if CI above 0. Reported: cut at the cap, unparsed, wrong finished, tokens.
  Forecast: ZebraLogic -2 [-4, 0], MATH +4. Budget 8 x 0.35 = 2.8.
+
+## Step 27: is the cure of C9 a cure of WEAK WRITES or of three heads? (frozen 12-24 11:53, before any output)
+Laws of C9 before / after the cure (law194.py): weak writes gone everywhere (b median -.060 -> -.001), but forgetting is not left alone: in (8,28), (9,18), (0,31), 2 bits, own memory 1.2 to 1.5 writes, the coefficient a on the old matrix goes -.07, -.09, -.12 -> -.52, -.44, -.39 (HX1017 cured -.41, -.37, -.39). The same three are the largest differences between LUa (58.2) and LHa (49.8). C9u 51.2 against the law arm LC9a 42.2 is the contradiction they could explain. Partner p9 asked for exactly this split.
+C9v = C9 cured in all heads but these three; C9t = cured in these three only. Real codec, 200 x 2.
+ WEAK WRITES ARE THE SECOND CAUSE if C9v - C9 >= +7.5 (half of 15.0) closed with CI above 0. THREE HEADS if C9t - C9 >= +7.5 with CI above 0 and C9v - C9 is not. Both, or neither alone (interaction = C9u - C9v - C9t + C9): said so. Right answers reported.
+ Forecast: C9v +7, C9t +5. Budget 2.8. Step 21's and 25's words 'weak writes' are suspended until then.
+
+## Step 28: does the forgetting that makes the PLAN good hurt puzzles as the 77 slowest heads do? (frozen 12-24 11:58, before any output; after step 26: ZebraLogic HF - RSR -12.5 [-15.8, -9.2])
+D22 = DB7 7 MB, widths unchanged + HX1017's loss of old content in its 22 heads (res194.py, as step 20), on the same 634 items, against DBR (84.2 ZebraLogic, 68.2 MATH) and RSR (90.1, 86.4). One seed, paired.
+ THE 22 ARE SAFE if ZebraLogic D22 - DBR has its lower bound above -2, and THE CAUSE HOLDS ON THE BENCHMARK if MATH or pooled D22 - DBR has its CI above 0. HARM if ZebraLogic has its CI below 0: then HX1017's lead on puzzles has another source. Else open.
+ Forecast: ZebraLogic +2 [-1, 5], MATH +12. Budget 2.8.
+
+## Step 29: is the puzzle harm of forgetting the loss of the PROMPT or of the model's own work? (frozen 12-24 12:02, before any output; Codex blind process/consults/1224-1200-puzzleharm holds instruction loss, rival = lost deductions)
+Exact state, the 77 slowest heads lose 5 % of old content per write, by source (the loss is linear in the source; shadow state, lin194s.py): PA everything; PG only what the model's own tokens wrote, the prompt's part kept in full; PP only the prompt's part. Items: 200 random ZebraLogic (rng 0) + 88 MATH of step 26 (PP: puzzles only), one seed, paired by item with EE (FP16 state).
+ Needs the harm first: ZebraLogic right PA - EE with CI below 0; if not, the harm needs the low-bit codec and the same split is made there.
+ PROMPT LOSS if PG - PA >= half of EE - PA with CI above 0 (ZebraLogic right). OWN WORK if PP - EE has its CI above -5 and PG - PA is under a quarter of EE - PA. Else both, sizes reported. Delivery failures (ended inside the thinking, broken format, cut) reported per arm.
+ IT IS ALSO THE SOLUTION'S FORM (forget the old thinking, keep the prompt) only if PG also keeps the maths gain: MATH cut-at-cap PG - PA with upper bound below +8.
+ Forecast ZebraLogic right: PA -10, PG -3, PP -6 against EE; MATH PG = PA. Budget 3.6.
+
+## Step 30: do the heads that act on closing (E77) harm puzzles as the slowest ones do, and does keeping the prompt help there? (frozen 12-24 12:06, before any output of steps 28, 29, 30; after step 24: E77 beats S77 on maths)
+As step 29 with the 77 heads of largest E: EA everything, EG the model's own tokens only; same 288 items, exact state.
+ E77 IS A SAFER CHOICE if ZebraLogic right EA - PA has its CI above 0; WORSE if below 0. PROMPT PROTECTION WORKS HERE if EG - EA has its CI above 0 on ZebraLogic. A SOLUTION in the exact state = an arm among PA, PG, EA, EG with ZebraLogic right against EE of lower bound above -5 AND MATH right against EE with CI above 0; if none, forgetting at this dose is not a solution and the retention price must be measured per head (Codex's score).
+ Forecast ZebraLogic right against EE: EA -20, EG -8; MATH EA +8. Budget 2.4.
+
+## Step 31: do both causes together hold on the BENCHMARK, puzzles included? (frozen 12-24 12:15, before any output; after step 27: weak writes are the second cause)
+C9u = plan C9 (brake heads forget; built without accuracy, but with HX1017's number of heads at each width) with weak writes compensated; HC = HX1017 with the same compensation. Real codec, 7 MB, 634 items of step 26, one seed, paired by item with RSR (HX1017 as deployed: 89.6; MATH 86.4, ZebraLogic 90.1).
+ THE CAUSE BUILDS A PLAN AS GOOD if C9u - RSR pooled has its lower bound above -3 and ZebraLogic's above -4. FAILS ON PUZZLES if ZebraLogic C9u - RSR has its CI below 0: then a third condition (what puzzles need remembered) is missing. HC - RSR = what curing the writes does on the benchmark; C9u - HC = the plan alone.
+ Forecast: C9u ZebraLogic -5, MATH +2; HC ZebraLogic +1, MATH +4. Budget 5.6.
+
+## Step 32: is the harm made while the ANSWER is written? (frozen 12-24 12:28, after EA / EG of step 30 and their texts were read, before PA / PG / PP and before any output here)
+Read: E77 makes MATH 96.6 with 2,323 tokens and ZebraLogic 50.5 (EE 96.5); keeping the prompt does not help (EG 48.5). 63 of the 90 finished failures of EA write an answer without the "solution" key, 14 more have all cells right in broken JSON: the model ends the string / object too early, as it ends the thinking early. Hypothesis: these heads hold 'something is still open'; losing it helps in the thinking, where work is redone, and harms in the answer, where the structure is really open.
+ET / PT = the loss (E77 / S77) acts only until </think>, nothing is lost after it; 200 NEW puzzles + 88 MATH, exact state; EB = E77 throughout on the new puzzles.
+ ANSWER PHASE if ET - EB >= half of EE - EB with CI above 0 (ZebraLogic right). SOLUTION in the exact state if for ET or PT ZebraLogic right against EE has its lower bound above -5 AND MATH its CI above 0. If ET - EB is under a quarter: the harm is in the thinking (lost deductions).
+ Forecast ZebraLogic: EB 50, ET 80, PT 90; MATH ET 96. Budget 2.8.
+
+Amendment to step 32 (12-24 12:35, no output read; partner p10, taken): switching the loss off at </think> cannot bring back what was already lost, so a small ET - EB does NOT show lost deductions; the verdict 'harm is in the thinking (lost deductions)' is withdrawn, the reading then is 'not undone by protecting the answer phase', and the failed prefixes are replayed with the exact state up to the end of the reasoning string ("solution" against closing the object).
+
+## Step 33: does the cured law explain the cure? (frozen 12-24 12:35, before any output; partner p10 point 1)
+On file at fixed forgetting (a of C9): with weak writes 31.2 closed (LC9), without 42.2 (LC9a): b, c alone +11.0 [7.0, 15.2] closed, +7.8 [3.9, 12.2] right. So weak writes are a cost of their own in the exact-law model. Open is the second half: the cure also moved the forgetting (a) of 32 other heads.
+LC9v = exact state + the full measured law of the cured codec (a, b, c of C9u), the three fast heads as in C9; 200 x 2; against LC9a (a of C9, no weak writes) and the real codec C9v (50.0 / 26.6).
+ THE MOVED FORGETTING ADDS if LC9v - LC9a has its CI above 0 (closed); then 'weak writes' is credited with b, c only (+11.0) and the rest goes to forgetting. MEAN LAW MISSES PART if LC9v is below C9v by 5 or more with CI below 0: the change of the noise helps too. Forecast LC9v 46. Budget 1.4.
+
+## Step 34: the twin on the benchmark (frozen 12-24 12:40, before any output; after C9u of step 31: 91.3 of 634 right against 89.6, HC not read)
+D9u = the plan of the same bytes, the same number of heads at each width and the same writing strength as C9u, but its brake heads remember. Same 634 items, one seed. Needed because C9 took HX1017's width counts: if D9u is as good, the counts and the cure, not the choice of heads, make C9u good on the benchmark.
+ THE CHOICE OF HEADS DECIDES if pooled C9u - D9u has its CI above 0; ON PUZZLES TOO if ZebraLogic's has. NOT SHOWN otherwise. Forecast MATH +14, ZebraLogic +4. Budget 2.8.

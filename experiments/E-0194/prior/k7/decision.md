@@ -1,0 +1,1 @@
+2026-12-24 12:30 go on: decay edits that shorten thinking are published (2611.40077 all heads, 2612.29580 slowest heads) and act on every token; the loss that remains with them is the answer: -12.5 points on ZebraLogic in our 7 MB plan, -46 with E77. Switching the loss off at </think> tests whether that harm is made while the answer is written

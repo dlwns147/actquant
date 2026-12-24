@@ -1,0 +1,2 @@
+Method: During generation the chosen slow recurrent-state heads lose 5 % of the old content per write, but only the content written by the model's own generated tokens; the content written by the prompt is tracked separately and kept in full, so that the model stops re-checking finished work without losing the task instructions
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

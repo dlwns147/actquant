@@ -1,0 +1,9 @@
+START 1798081486 n92
+[lin194p] step 5: whole-source rows |C-S|/|S| max 3.71e-07; other rows |C|/|S| median 0.616
+[lin194p] step 100: whole-source rows |C-S|/|S| max 1.95e-05; other rows |C|/|S| median 0.007
+[lin191] step 200: median head norm 0.796, largest 21.9
+[lin194p] step 500: whole-source rows |C-S|/|S| max 1.72e-05; other rows |C|/|S| median 0.000
+[br185] done {"wall": 116.70863342285156, "steps": 599, "rows": 12, "MF": 12, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "j
+[lin194p] S77 rows 12 layers 24
+smoke ok
+EXIT 0 1798081687

@@ -1,0 +1,6 @@
+HF strict 77.7 lenient 82.2 {'right': 424, 'ended inside the thinking': 21, 'solution right, format broken': 25, 'solution wrong': 1, 'no solution found': 11, 'cut': 64}
+RSR strict 90.1 lenient 91.0 {'right': 492, 'no solution found': 3, 'ended inside the thinking': 1, 'cut': 45, 'solution right, format broken': 5}
+EE strict 94.0 lenient 94.0 {'right': 513, 'cut': 33}
+lenient HF - RSR -8.8 [-11.7, -6.0]
+lenient HF - EE -11.7 [-14.5, -9.0]
+lenient RSR - EE -2.9 [-4.8, -1.3]

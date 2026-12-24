@@ -1,0 +1,7 @@
+n6
+random texts 48: sum over the 22 +0.342, control +0.014, difference +0.328 [+0.176, +0.513]; S77 +1.104; AUC 22 v control 0.67, 22 v all other 0.67; rank of the 22 (1 = most helpful of 768) [5, 7, 10, 15, 20, 54, 67, 69, 78, 86, 92, 169, 314, 360, 361, 374, 379, 381, 614, 751, 763, 766]; control [2, 28, 44, 80, 88, 106, 138, 180, 228, 546, 631, 641, 669, 673, 677, 707, 728, 731, 735, 738, 762, 768]
+  top 22 by E: of the 22 5 of S77 12 sum 2.26 heads with |E| > 2 se 320
+selected texts 32: sum over the 22 +1.147, control +0.093, difference +1.054 [+0.867, +1.270]; S77 +1.823; AUC 22 v control 0.73, 22 v all other 0.65; rank of the 22 (1 = most helpful of 768) [3, 4, 11, 12, 16, 18, 19, 33, 54, 60, 92, 128, 407, 412, 416, 423, 427, 574, 653, 722, 745, 763]; control [8, 22, 116, 144, 147, 155, 186, 591, 593, 624, 631, 649, 661, 678, 680, 692, 702, 725, 730, 734, 736, 742]
+  top 22 by E: of the 22 7 of S77 12 sum 3.91 heads with |E| > 2 se 267
+memory median: 22 86.0 control 180.0 AUC 0.26
+write size / state size (log10) median: 22 -2.71 control -2.83 AUC 0.61

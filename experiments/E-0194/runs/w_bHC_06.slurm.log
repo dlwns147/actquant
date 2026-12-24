@@ -1,0 +1,5 @@
+START 1798082510 n97
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] HX1017_u2: head-writes 333352704; percentiles 50 95 100 over heads: guard share [0.0007, 0.0402, 0.6785], codes changed before RSR [0.0147, 0.0502, 0.3037]; share of the correction let through by the grid, percentiles 5 50 95 [0.547, 0.767, 1.007]
+ok
+EXIT 0 1798083822

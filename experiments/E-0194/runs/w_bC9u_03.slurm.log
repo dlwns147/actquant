@@ -1,0 +1,5 @@
+START 1798082189 n92
+[cmp191] constants C9u: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] C9u: head-writes 298390272; percentiles 50 95 100 over heads: guard share [0.0006, 0.0391, 0.672], codes changed before RSR [0.0136, 0.0504, 0.3034]; share of the correction let through by the grid, percentiles 5 50 95 [0.542, 0.762, 0.976]
+ok
+EXIT 0 1798083457
