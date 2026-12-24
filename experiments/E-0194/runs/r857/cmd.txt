@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14t66.sh 0 HU_0 HU_1 HU_2 HU_3

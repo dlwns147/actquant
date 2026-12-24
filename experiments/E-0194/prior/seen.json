@@ -1,1 +1,1 @@
-{"at": 411859, "last": " 64y (A2u, F1u sets in, HC with controls on gs14 GPU 1, r843).\n- 2026-12-25 00:40 r829 (rc 0): step 64y A2u, A2u2 in.\n- 2026-12-25 00:45 r830 (rc 0): step 64y F1u, F1u2 in; HC sets run on gs14 GPU 1.\n"}
+{"at": 415909, "last": "852 (m3, never started) stopped by its pid and sent to GPU 3.\n- 2026-12-25 01:40 r849 (rc 0): step 64m, arm HX1017 in, not scored (needs step 62's natural grades first); HC (r850), SW (r848) running.\n"}

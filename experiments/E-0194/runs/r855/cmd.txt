@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14hw.sh 2 F1uq0 F1uq1
