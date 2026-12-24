@@ -1,0 +1,2 @@
+Method: At a fixed recurrent-state memory, use two write rules per sequence and switch at the end-of-thinking token: while the model thinks, the bit map or write correction that lets the measured heads lose old content (so that it stops thinking); from the first answer token on, the one with the least measured loss of old content at the same bytes and bounded gradient damage (so that it keeps open obligations of the answer).
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

@@ -1,0 +1,6 @@
+START 1798097617 n94
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 395589888; percentiles 50 95 100 over heads: guard share [0.0005, 0.0369, 0.5045], codes changed before RSR [0.0127, 0.0465, 0.2219]; share of the correction let through by the grid, percentiles 5 50 95 [0.593, 0.762, 0.999]
+[rcmp194] rows 88, heads with loss 19, thinking ended 0; writes under the loss, graph minus wanted, over those rows: -1 at most
+ok
+EXIT 0 1798098995
