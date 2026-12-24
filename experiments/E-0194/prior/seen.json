@@ -1,1 +1,1 @@
-{"at": 319259, "last": "-15 is specific (same amount in 16-23 does nothing) and needs the tight bound (9 does nothing), but it is HALF the cause. Forecasts F3 2.5, F3m 4, F3p 9 % finished wrong: all wrong (6.0, 14.3, 14.1).\n"}
+{"at": 343258, "last": " step 58 (which layers hold 'the solution follows'), then ONE new map with all named needs, not one map per head. Fixed in advance: heads (18,8), (22,13) at a width whose measured loss is at most .2.\n"}

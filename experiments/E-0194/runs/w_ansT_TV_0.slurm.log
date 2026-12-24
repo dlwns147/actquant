@@ -1,0 +1,9 @@
+START 1798114283 n92
+[lin191] step 200: median head norm 0.817, largest 22.6
+[lin191] step 1000: median head norm 0.835, largest 24
+[lin191] step 2000: median head norm 0.784, largest 25.4
+[lin191] step 4000: median head norm 0.575, largest 26.3
+[lin191] step 8000: median head norm 0.463, largest 24.8
+[lin191] TV layers 24
+ok
+EXIT 0 1798115497

@@ -1,0 +1,2 @@
+Method: In a recurrent language model, use answer-writing tests to identify which heads prevent malformed strings and which layers keep the solution from being omitted. Use measured forgetting at candidate bit widths to build a single fixed state allocation that protects all of those requirements while allowing forgetting elsewhere to help end reasoning.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

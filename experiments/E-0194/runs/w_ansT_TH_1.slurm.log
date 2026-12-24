@@ -1,0 +1,9 @@
+START 1798114283 n97
+[lin191] step 200: median head norm 0.773, largest 22.4
+[lin191] step 1000: median head norm 0.783, largest 24
+[lin191] step 2000: median head norm 0.739, largest 25.4
+[lin191] step 4000: median head norm 0.5, largest 27.4
+[lin191] step 8000: median head norm 0.321, largest 34.4
+[lin191] TH layers 24
+ok
+EXIT 0 1798115450

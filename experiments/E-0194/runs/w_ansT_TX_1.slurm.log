@@ -1,20 +1,9 @@
-START 1798112512 n97
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-FileNotFoundError: [Errno 2] No such file or directory: 'specs/ansT_1.json'
-  File "/SSD/actquant_rloop/work/e98u_code/code/engine98k.py", line 16, in <module>
-    import engine98j as EJ                       # first: engine98i, KV group
-    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/SSD/actquant_rloop/work/e98u_code/code/engine98j.py", line 21, in <module>
-    import engine98i as EI
-  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 20, in <module>
-    import engine98g as EG
-  File "/SSD/actquant_rloop/work/e98u_code/code/engine98g.py", line 7, in <module>
-    import engine98f as EF
-  File "/SSD/actquant_rloop/work/e98u_code/code/engine98f.py", line 32, in <module>
-    import hyb93b as H
-  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/hyb93b.py", line 23, in <module>
-    MF = int(os.environ.get('E93_MF', 32))
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: ''
-EXIT 1 1798112514
+START 1798112567 n92
+[lin191] step 200: median head norm 0.774, largest 22.4
+[lin191] step 1000: median head norm 0.783, largest 24
+[lin191] step 2000: median head norm 0.739, largest 25.4
+[lin191] step 4000: median head norm 0.501, largest 27.4
+[lin191] step 8000: median head norm 0.321, largest 34.4
+[lin191] TX layers 24
+ok
+EXIT 0 1798113733

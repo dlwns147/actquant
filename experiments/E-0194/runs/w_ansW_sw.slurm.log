@@ -1,0 +1,18 @@
+START 1798115224 n98
+[sw194] re-encode into 6 bit, same width: 55 heads x 6 rows, relative squared error median 0.00001 p99 0.00006 max 0.00038
+[sw194] re-encode into 6 bit, from wider: 11 heads x 6 rows, relative squared error median 0.00058 p99 0.00133 max 0.00139
+[sw194] re-encode into 8 bit, same width: 10 heads x 6 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[sw194] writes under A 3617, under B 1049 (graph counter and kernel counter agree); under B: codes changed by RSR 0.0558, guard share, percentiles 50 95 100 over heads [0.0038, 0.0419, 0.8398]; queue entries that differ between the two stores at the end: 3751
+[sw194] heads x rows over the re-encode limit: 1 of 4608 [(4, 4, 29)]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/sw194.py", line 154, in <module>
+    BN.install = install; BN.main(); finish(arg('--out'), rows)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/sw194.py", line 148, in finish
+    x = over(E); print(f'[sw194] heads x rows over the re-encode limit: {int(x.sum())} of {x.size} {[tuple(map(int, i)) for i in np.argwhere(x)[:8]]}', flush=True); assert not x.any(), 'output is written; re-encode error over LIM'
+                                                                                                                                                                            ^^^^^^^^^^^
+AssertionError: output is written; re-encode error over LIM
+[d170] DM 1 joins {"rows": 6, "layers_checked": 144} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+FAIL: /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/sw194.py specs/ansW_s1.json
+EXIT 1 1798115503

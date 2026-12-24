@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14fz.sh 2 HX_02 HX_06 HC_03

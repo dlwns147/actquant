@@ -1,0 +1,34 @@
+START 1798114960 n98
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 148.31616878509521, "steps": 859, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/F1.pt", "graph": {"captured": 1, "failed": null, "replays": 858}, 
+[br190] rsr: 6 rows, 4660 writes, codes changed 0.0746, error energy x 1.141
+[cmp191] F1u: head-writes 3578880; percentiles 50 95 100 over heads: guard share [0.0009, 0.0352, 0.7077], codes changed before RSR [0.0164, 0.0491, 0.2201]; share of the correction let through by the grid, percentiles 5 50 95 [0.61, 0.777, 1.02]
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[sw194] plan B: 6.67 MiB per row beside A; heads narrower / same / wider in B [0, 768, 0]; copy True
+[sw194] row 0: plan B from token 550, phase 553, error median 0.00000 max 0.00000, 0.05 s
+[sw194] row 1: plan B from token 555, phase 554, error median 0.00000 max 0.00000, 0.04 s
+[sw194] row 2: plan B from token 567, phase 570, error median 0.00000 max 0.00000, 0.04 s
+[sw194] row 3: plan B from token 607, phase 610, error median 0.00000 max 0.00000, 0.04 s
+[sw194] row 4: plan B from token 645, phase 648, error median 0.00000 max 0.00000, 0.04 s
+[sw194] row 5: plan B from token 699, phase 702, error median 0.00000 max 0.00000, 0.04 s
+[br185] done {"wall": 32.39016580581665, "steps": 859, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/F1.pt", "graph": {"captured": 1, "failed": null, "replays": 858}, "
+[br190] rsr: 6 rows, 3617 writes, codes changed 0.0746, error energy x 1.142
+[cmp191] F1u: head-writes 2777856; percentiles 50 95 100 over heads: guard share [0.0006, 0.0357, 0.7089], codes changed before RSR [0.0162, 0.0489, 0.2227]; share of the correction let through by the grid, percentiles 5 50 95 [0.609, 0.775, 1.028]
+[sw194] rows asked 6, switched 6; graph {'captured': 1, 'failed': None, 'replays': 858}; kernel decode != torch decode in the first step under B: 0 of 3145728 values
+[sw194] re-encode into 2 bit, same width: 499 heads x 6 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[sw194] re-encode into 3 bit, same width: 74 heads x 6 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[sw194] re-encode into 4 bit, same width: 93 heads x 6 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[sw194] re-encode into 6 bit, same width: 81 heads x 6 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[sw194] re-encode into 8 bit, same width: 21 heads x 6 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[sw194] writes under A 3617, under B 1043 (graph counter and kernel counter agree); under B: codes changed by RSR 0.0744, guard share, percentiles 50 95 100 over heads [0.001, 0.0342, 0.7037]; queue entries that differ between the two stores at the end: 0
+[sw194] heads x rows over the re-encode limit: 0 of 4608 []
+[sw194] ALL CHECKS PASS
+s2fz187212_Wb switch at 550 tokens 750 750 free 200 first token that differs None steps with other log-probs 0 first None same
+s2m306391_Wb switch at 555 tokens 716 716 free 161 first token that differs None steps with other log-probs 0 first None same
+s2fz187046_Wb switch at 567 tokens 767 767 free 200 first token that differs None steps with other log-probs 0 first None same
+s2fz187015_Wb switch at 607 tokens 760 760 free 153 first token that differs None steps with other log-probs 0 first None same
+s2fz187039_Wb switch at 645 tokens 813 813 free 168 first token that differs None steps with other log-probs 0 first None same
+s2fz187016_Wb switch at 699 tokens 860 860 free 161 first token that differs None steps with other log-probs 0 first None same
+smokecopy PASS
+ok
+EXIT 0 1798115222
