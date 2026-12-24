@@ -1,6 +1,9 @@
-"""mk194m.py: step 7, S77 constants: a = -0.05 in the 77 heads of longest native memory; specs = halves of the L22 free runs"""
-import numpy as np
-R='/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0191/';D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/';C=D+'out/coef/'
-G=np.load(R+'calls/law_out/HX1017_ou.jsonl.gain.npz')['gram'].astype(float).sum(0);sh=-G[...,0,1]/G[...,0,0];o=np.argsort(sh.ravel())[:77];m=np.zeros(768,bool);m[o]=1;m=m.reshape(24,32);z=dict(np.load(C+'L22_lin.npz'));w=z['a']!=0
-print('77 slowest: native memory',(1/np.clip(sh[m],1e-4,None)).min().round(),'and more writes; by layer',{int(i):int(c) for i,c in enumerate(m.sum(1)) if c},'| shared with the 22:',[(int(i),int(j)) for i,j in zip(*np.where(m&w))]);z['a']=np.where(m,-.05,0).astype(z['a'].dtype);np.savez(C+'S77_lin.npz',**z)
-for k in('0a','0b','1a','1b'): open(D+f'specs/fS77_{k}.json','w').write(open(D+f'specs/fL22_{k}.json').read())
+"""mk194m.py: step 55 specs. The 112 F1 texts of step 43; forced text = F1's thinking + the answer written by exact writes (arm ALL, seed 0, right). Exact state + F1's measured loss of old content (LF1a); from </think> on the loss is off in: N none, R0 layers 0-10, R11 11-15, R16 16-23, RB 11-23, XT all -> ansM_{0..3}.json (texts dealt round-robin, all arms of a text together); smoke: ansM_s.json (2 shortest texts)"""
+import json
+R='/data-store1/leesangjun/SSD/SJ/actquant_rloop/';A=dict(N=[],R0=range(11),R11=range(11,16),R16=range(16,24),RB=range(11,24),XT=range(24));S={r['rid']:r for r in json.load(open(R+'E-0191/specs/ansF1_0.json'))['rows']};T=[]
+for g in map(json.loads,open(R+'E-0194/b/ansF1_0.jsonl')):
+    if g['meta']['arm']!='ALL': continue
+    x=S[g['rid']];h=g['gen'];assert g['stopped'] and h[:x['t_b']]==x['hist'] and h[x['t_b']-1]==248069;T.append([dict(rid=f"{g['group']}_{a}",group=g['group'],prompt_ids=x['prompt_ids'],hist=h,t_b=len(h),kind='Q',klref=None,actions=[],after='forced',seed=1,n_end=len(h),sched=[[1,['stopq@'+','.join(map(str,range(24)))]]],meta=dict(arm=a,off=list(o),t=x['t_b'],cohort=x['meta']['cohort'])) for a,o in A.items()])
+T.sort(key=lambda t:len(t[0]['hist']));assert len(T)==112
+for i in range(4): json.dump(dict(plan='HX1017',rows=sum(T[i::4],[])),open(R+f'E-0191/specs/ansM_{i}.json','w'))
+json.dump(dict(plan='HX1017',rows=sum(T[:2],[])),open(R+'E-0191/specs/ansM_s.json','w'));print(len(T),'texts, tokens',[len(t[0]['hist']) for t in T][::16],'answer tokens at most',max(len(t[0]['hist'])-t[0]['meta']['t'] for t in T))

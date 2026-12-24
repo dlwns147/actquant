@@ -1,0 +1,17 @@
+START 1798106369 n92
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/lin194h.py", line 32, in <module>
+    L1.BN.ls126.step_ls=step_lin;L1.BN.EI.build=build;L1.BN.main();acc=MK['acc'].cpu().numpy();w=W0*NS[1][None,:,None]+W1*NS[0][None,:,None];e=acc-w;print(f"[lin194h] {L1.PLAN} rows {n_}; thinking ended {int((~ON).sum())}; graph minus wanted: smallest {e.min():.0f}, largest {e.max():.0f} (rows that ended early go on idle); in heads that must never lose {acc[(W0==0)].max() if (W0==0).any() else 0:.0f}; heads kept only after </think>, rows, largest excess {(e[(W0==1)&(W1==0)].max() if ((W0==1)&(W1
+                                                      ^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 152, in main
+    tk = smp(lg.reshape(MF, -1), [(sl.items[r], len(sl.items[r]['_gen'])) if sl.items[r] is not None else None for r in range(MF)])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98t.py", line 214, in __call__
+    lp = torch.log_softmax(S_, -1); ent = -(lp.exp() * lp).sum(-1)
+                                            ~~~~~~~~~^~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 214.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 4.19 MiB is free. Including non-PyTorch memory, this process has 44.41 GiB memory in use. Of the allocated memory 43.64 GiB is allocated by PyTorch, with 8.00 MiB allocated in private pools (e.g., CUDA Graphs), and 218.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avo
+[d170] DM 1 joins {"rows": 224, "layers_checked": 5376} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+EXIT 1 1798106726

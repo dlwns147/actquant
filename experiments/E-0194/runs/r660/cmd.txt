@@ -1,0 +1,1 @@
+env PART=RTXPro6000,L40S QOS=normal EXCL=n95 bash experiments/E-0194/code/sjobcmd194b.sh w_e35_F3p 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194e7.sh e35_F3p'

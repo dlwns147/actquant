@@ -386,7 +386,8 @@ def check() -> int:
 
 def gpu_line(probe: str) -> str:
     """The GPU part of the hourly status, from the probe the check already ran (watch.py --lanes; templates/site_status.example.sh):
-    per server or queue the lanes seen busy / idle, a queue's `(k of n)`; what the probe does not report is said, never guessed."""
+    per server or queue the lanes seen busy / idle, a queue's `(k of n)` as use of our allowance (it says
+    nothing about free cards there); what the probe does not report is said, never guessed."""
     per = {}
     for ln in probe.splitlines():
         m = re.match(r"(busy|idle) (\S+)(.*)", ln.strip())
@@ -397,11 +398,11 @@ def gpu_line(probe: str) -> str:
         q = re.search(r"\((\d+) of (\d+)\)", rest)
         b, i, h = per.get(g, (0, 0, 0))
         stuck = k == "idle" and re.search(r"memory held|hung", rest) is not None
-        per[g] = (int(q.group(1)), int(q.group(2)) - int(q.group(1)), 0) if q else (b + (k == "busy"), i + (k == "idle" and not stuck), h + stuck)
+        per[g] = f"허용 {q.group(2)} 중 {q.group(1)} 사용" if q else (b + (k == "busy"), i + (k == "idle" and not stuck), h + stuck)
     if not per:
         return "GPU: 측정 없음 (프로브가 빈/사용 줄을 내지 않음)"
-    return "GPU: " + ", ".join(f"{g}{f' 사용 {b}' if b or g.startswith('shared:') else ''} 빔 {i}{f' 멈춤? {h}' if h else ''}"
-                               for g, (b, i, h) in sorted(per.items()))
+    say = lambda v: v if isinstance(v, str) else f"{f'사용 {v[0]} ' if v[0] else ''}빔 {v[1]}{f' 멈춤? {v[2]}' if v[2] else ''}"
+    return "GPU: " + ", ".join(f"{g} {say(v)}" for g, v in sorted(per.items()))
 
 
 def maintain(lines: list, gpu: str = "") -> int:

@@ -200,7 +200,6 @@ def prior_gate(d: Path) -> str:
         if (k / "decision.md").is_file():
             continue
         if not (k / "ended").is_file() and time.time() - (k / "question.md").stat().st_mtime < PRIOR_DEAD:
-            (k / "waited").touch()
             return f"{e}: Codex and Claude are comparing with published work (prior/{k.name}: {h}), 2 to 5 minutes; an ENDED line tells you when. Read it, then run this again"
         if not (k / "ended").is_file():                        # killed (a reboot): what it wrote counts
             prior_end(k)
@@ -873,13 +872,11 @@ def ended(kind: str, e: str, k: str) -> None:
         v, way = verdicts(p), f"{PRIOR_NEW if e == 'new' else 'prior'}/{k}"
         prior_end(p)
         go = len(v) == len(SEATS) and set(v.values()) == {"GO"}
-        if go and head_of(p).startswith("Method: ") and not (p / "waited").is_file():
-            log(e, f"prior {k}, the method settled on compared with published work: Codex GO, Claude GO ({way}/answer.md)")
-        elif not v:
+        if not v:
             news(f"ENDED {at} prior {e} {k} FAILED ({way}/call.log): `lab.py prior {e} {k}` asks again")
         else:
             news(f"ENDED {at} prior {e} {k} ({said(p)}): {head_of(p)}: read {way}/answer.md whole; "
-                 + ("one notebook line says what it changes" if go else f'weigh both and decide before it is recommended or opened: `lab.py prior new {k} --decide "<what you do and why>"`' if e == "new" else
+                 + ("one notebook line names what is already published (never claimed as new) and the rival still owed" if go else f'weigh both and decide before it is recommended or opened: `lab.py prior new {k} --decide "<what you do and why>"`' if e == "new" else
                     f'weigh both and decide: `lab.py prior {e} {k} --decide "<what you do and why>"` (GPU runs wait for it)'))
     else:                                                # a read or check that was still out when those commands were retired (12-23)
         news(f"ENDED {at} {kind} {e} {k}: read its answer ({kind}s/{k}/)")

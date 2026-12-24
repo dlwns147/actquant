@@ -1,6 +1,6 @@
-"""mk194n.py: step 8. T1 = only head (17,28) of L22's constants, T21 = L22 without it; specs = halves of the L22 free runs"""
-import numpy as np
-D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/';C=D+'out/coef/';z=dict(np.load(C+'L22_lin.npz'));w=np.zeros((24,32),bool);w[17,28]=1
-for n,m in(('T1',w),('T21',~w)):
-    y=dict(z);y['a']=np.where(m,z['a'],0).astype(z['a'].dtype);np.savez(C+n+'_lin.npz',**y);print(n,(y['a']!=0).sum(),y['a'].sum())
-    for k in('0a','0b','1a','1b'): open(D+f'specs/f{n}_{k}.json','w').write(open(D+f'specs/fL22_{k}.json').read())
+"""mk194n.py: step 56 specs from ansF1XA.json (112 F1 texts x 2 seeds, exact state + F1's measured loss of old content, free answer). keep = heads whose loss stops at </think>. Z8 Z18 Z20 Z23 one head, Z4 the four, C4 four control heads (same or next layer, memory over 40, lost by all F maps AND by DB7, F0 or C9), S4 = only the four lose old content, from the first token -> ansN_{arm}.json, smoke ansN_s"""
+import json
+R='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/';Q=[[8,16],[18,8],[20,27],[23,16]];C=[[7,12],[3,14],[22,12],[23,23]];B=json.load(open(R+'ansF1XA.json'));A=dict(N=([],None),Z8=(Q[:1],None),Z18=(Q[1:2],None),Z20=(Q[2:3],None),Z23=(Q[3:],None),Z4=(Q,None),C4=(C,None),S4=([],Q));o={}
+for a,(k,y) in A.items():
+    o[a]=[dict(r,rid=r['rid'].replace('_XA_',f'_{a}_'),meta=dict(r['meta'],arm=a,keep=k,only=y)) for r in B['rows']];assert len({r['rid'] for r in o[a]})==224;json.dump(dict(plan=B['plan'],rows=o[a]),open(R+f'ansN_{a}.json','w'))
+sh=sorted(range(224),key=lambda i:len(o['N'][i]['hist']))[:3];json.dump(dict(plan=B['plan'],rows=[dict(o[a][i],n_end=len(o[a][i]['hist'])+60) for i in sh for a in('N','Z4','S4')]),open(R+'ansN_s.json','w'));print({a:len(v) for a,v in o.items()})

@@ -49,7 +49,8 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   last word. Only a finding whose runs a partner answer has read enters RESEARCH.md Results or claims.jsonl, with the narrower of the two statements
   where you still differ (one checked with the retired `lab.py check` keeps its verdict).
 - What work rests on is compared with published work by Codex and Claude apart, papers on file first, each `STOP` (the core is published, what is left would change nobody's
-  decision) or `GO` (what is still lost with the best of it, and how much) (2 to 5 minutes; `ENDED ... prior`). Two moments:
+  decision) or `GO` (what is still lost with the best of it, and how much) (2 to 5 minutes; `ENDED ... prior`, whatever
+  the verdicts). What an answer finds published you claim to nobody as new, and the rival it names is owed, after a `GO` too. Two moments:
   - a candidate, before you recommend it to the user or open it: `lab.py prior new "<the question>"` (`lab.py new` with the same words takes the answer over);
   - the question and method of an open investigation, by itself: at `lab.py new`, after a rewrite of the Question line, and when the notebook settles on a method (found at the
     next hourly check, or when a run reserves 4 GPU-h or more; at once with `lab.py prior E-NNNN "<method>"`: do that before you build it). So write a chosen method as one plain sentence (what it observes, what it
