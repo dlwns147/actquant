@@ -1,0 +1,30 @@
+n2
+84 heads 87 at 2 bit in A 39 B 31
+selected 32 others 42
+texts 74
+plan HX1017 {'E': 3.64, 'slow': 6.17, 'noise': 189.98} {2: 421, 3: 163, 4: 98, 6: 68, 8: 18}
+plan DB7 {'E': -0.05, 'slow': 7.46, 'noise': 211.53} {2: 491, 3: 69, 4: 113, 6: 76, 8: 19}
+plan W5S {'E': -2.06, 'slow': 3.98, 'noise': 150.49} {2: 309, 3: 273, 4: 128, 6: 48, 8: 10}
+noise total 189.98, in the 84 13.863
+attainable over HX1017: E +3.05 points, slow score +0.36
+A: E +6.54 points of closing chance [4.99, 8.24], slow score 5.78, noise 183.38, in the 84 14.55, (10,12) [(np.int64(2), 'HX1017')], bits 2275, heads changed 155, widths {2: 421, 3: 163, 4: 98, 6: 68, 8: 18}
+B: E +1.28 points of closing chance [0.03, 2.49], slow score 6.51, noise 190.09, in the 84 14.53, (10,12) [(np.int64(2), 'HX1017')], bits 2275, heads changed 171, widths {2: 421, 3: 163, 4: 98, 6: 68, 8: 18}
+A - B: E +5.26 [3.72, 7.00] points; text halves +4.25 +6.26; heads that differ 208
+  5.30 memory 910 width A 8 B 6 HX 6 E A -0.03 B -0.32 a A +0.000 B +0.000
+  11.21 memory 266 width A 8 B 4 HX 8 E A +0.01 B -0.26 a A -0.000 B +0.000
+  18.18 memory 134 width A 3 B 2 HX 2 E A -0.04 B -0.29 a A -0.000 B -0.051
+  14.1 memory 881 width A 3 B 6 HX 6 E A +0.40 B +0.17 a A +0.000 B +0.000
+  14.23 memory 341 width A 4 B 3 HX 4 E A -0.02 B -0.23 a A -0.000 B +0.000
+  8.24 memory 477 width A 6 B 3 HX 6 E A +0.13 B -0.07 a A -0.000 B +0.000
+  12.14 memory 177 width A 6 B 3 HX 6 E A +0.03 B -0.16 a A -0.000 B +0.000
+  6.6 memory 232 width A 8 B 3 HX 4 E A +0.00 B -0.15 a A -0.000 B +0.000
+  23.16 memory 846 width A 4 B 3 HX 3 E A +0.14 B -0.00 a A -0.000 B +0.000
+  12.27 memory 2340 width A 3 B 6 HX 4 E A +0.13 B -0.01 a A +0.000 B -0.000
+  14.22 memory 290 width A 4 B 3 HX 4 E A -0.04 B -0.18 a A -0.000 B +0.000
+  1.13 memory 312 width A 6 B 3 HX 6 E A -0.01 B -0.12 a A -0.000 B -0.000
+  14.7 memory 73 width A 6 B 3 HX 4 E A +0.00 B -0.11 a A -0.000 B +0.001
+  21.1 memory 58 width A 3 B 2 HX 2 E A -0.02 B -0.12 a A -0.000 B -0.049
+  1.9 memory 570 width A 6 B 3 HX 6 E A -0.02 B -0.11 a A +0.000 B +0.000
+  5.9 memory 194 width A 6 B 3 HX 6 E A +0.00 B -0.09 a A -0.000 B +0.000
+saved A9
+saved B9

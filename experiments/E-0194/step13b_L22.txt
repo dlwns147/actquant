@@ -1,12 +1,10 @@
-n2
+n6
 L22 rows 176 prompts 44
-/usr/local/lib/python3.12/dist-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
-  return _methods._mean(a, axis=axis, dtype=dtype,
-/usr/local/lib/python3.12/dist-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
-  ret = ret.dtype.type(ret / rcount)
-prefix log p(close): pre against law, median over rows of the median abs difference nan, worst nan
-prefix log p(close): pre against exact, median over rows of the median abs difference nan, worst nan
-within 128: exact 5.7 | law 9.7 (+4.0 [0.6, 8.0]) | pre 8.0 (+2.3 [0.0, 5.1]) | share pre 0.57 [nan, nan]
-within 256: exact 6.2 | law 13.1 (+6.8 [2.8, 11.9]) | pre 10.2 (+4.0 [1.1, 7.4]) | share pre 0.58 [0.25, 1.08]
-within 512: exact 8.0 | law 16.5 (+8.5 [3.4, 14.8]) | pre 11.9 (+4.0 [0.6, 8.0]) | share pre 0.47 [nan, nan]
-within 1024: exact 11.9 | law 28.4 (+16.5 [9.1, 24.4]) | pre 18.2 (+6.2 [1.1, 11.9]) | share pre 0.38 [0.10, 0.67]
+prefix log p(close): post against exact, median over rows of the median abs difference 0.0000, worst 0.000 (only the last tokens before the cut are saved)
+prefix log p(close): pre against law, median over rows of the median abs difference 0.0000, worst 0.000 (only the last tokens before the cut are saved)
+prefix log p(close): pre against exact, median over rows of the median abs difference 0.2974, worst 0.535 (only the last tokens before the cut are saved)
+prefix log p(close): post against law, median over rows of the median abs difference 0.2974, worst 0.535 (only the last tokens before the cut are saved)
+within 128: exact 5.7 | law 9.7 (+4.0 [0.6, 8.0]) | pre 8.0 (+2.3 [0.0, 5.1]) | post 6.8 (+1.1 [-1.1, 4.0]) | share pre 0.57 [nan, nan] | share post 0.29 [nan, nan]
+within 256: exact 6.2 | law 13.1 (+6.8 [2.8, 11.9]) | pre 10.2 (+4.0 [1.1, 7.4]) | post 8.0 (+1.7 [-1.1, 5.1]) | share pre 0.58 [0.25, 1.08] | share post 0.25 [-0.29, 0.78]
+within 512: exact 8.0 | law 16.5 (+8.5 [3.4, 14.8]) | pre 11.9 (+4.0 [0.6, 8.0]) | post 13.1 (+5.1 [1.1, 9.7]) | share pre 0.47 [nan, nan] | share post 0.60 [nan, nan]
+within 1024: exact 11.9 | law 28.4 (+16.5 [9.1, 24.4]) | pre 18.2 (+6.2 [1.1, 11.9]) | post 21.0 (+9.1 [4.5, 14.2]) | share pre 0.38 [0.10, 0.67] | share post 0.55 [0.36, 0.78]

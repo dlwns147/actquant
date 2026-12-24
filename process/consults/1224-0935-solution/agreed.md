@@ -1,0 +1,7 @@
+# Agreed / open (2026-12-24 09:37)
+Agreed (blind): forgetting and storage precision must be separated: today 2 bits forget by accident. State starts precise and shrinks as the KV cache grows; heads are narrowed in the order of least harm (forgetting helps, few new-write errors); no accuracy, no eviction, KV >= 2 bits; both static and KV-only rivals must get the published forgetting too (2612.29580), else the win is only that rule.
+Taken from Codex: explicit decay min(1, d/r) (r = what the width already forgets, d = wanted); peak measured with conversions; its kill line: maths still loses > 5 points or ZebraLogic keeps < 2 points of the early-FP16 gain.
+Open: forget from token one (Codex) or only late (mine). Maths: before-only and after-only both keep ~100 % (77 heads), so waiting buys nothing there; ZebraLogic decides: does forgetting cost puzzles?
+First test, after C9 / D9: exact state, the 77 heads forgetting all along, ZebraLogic against exact (then late-only if it harms). No dynamic packing is built before that.
+Published-work check running: process/prior/k1.
+After the published-work check (k1: Codex GO, Claude STOP; 12-24 09:39): late forgetting is set aside; explicit forgetting is published and goes into every arm. First measurement of a solution is now the ROOM: exact + published forgetting against 7 MB plan + the same forgetting (maths, ZebraLogic). < 2 points apart = no room for state bit allocation. One reviewer's 1.4 % state share is for 32K and wide KV; ours is 7 of 99 MB (FP16 25 MB), so memory can matter here.

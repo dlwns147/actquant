@@ -1,0 +1,25 @@
+n2
+texts 48 laws [np.str_('F'), np.str_('HX1017'), np.str_('DB7'), np.str_('W5S'), np.str_('HG7')] log H here against replay, median abs difference 0.093 exact S 2.8
+(i) L22: dS predicted +2.4 [0.3, 5.2] measured +2.7 [0.4, 5.9] | mean dlogH predicted 0.34 measured 0.46, over texts r 0.96
+(i) S77: dS predicted +7.1 [1.8, 13.8] measured +6.6 [1.9, 12.2] | mean dlogH predicted 1.10 measured 1.78, over texts r 0.81
+  arm LUa: dS predicted +2.5 [0.2, 5.5] dlogH 0.35
+  arm LHa: dS predicted +2.5 [0.2, 5.6] dlogH 0.35
+  arm LDf: dS predicted +2.3 [0.2, 5.3] dlogH 0.38
+  arm LDa: dS predicted -0.0 [-0.1, 0.1] dlogH 0.03
+  arm LDo: dS predicted -0.1 [-0.3, -0.0] dlogH 0.03
+  arm LDp: dS predicted +0.1 [-0.1, 0.3] dlogH 0.00
+  arm LHf: dS predicted +0.1 [-0.1, 0.3] dlogH 0.00
+  arm L3: dS predicted -0.0 [-0.0, 0.0] dlogH 0.00
+  arm LP0: dS predicted +0.3 [0.0, 0.8] dlogH 0.37
+  arm LP1: dS predicted +0.9 [-0.1, 2.3] dlogH 0.58
+  arm T1: dS predicted +0.6 [-0.0, 1.6] dlogH 0.01
+  arm T21: dS predicted +1.7 [0.3, 3.7] dlogH 0.34
+  arm U1: dS predicted +0.5 [0.1, 0.9] dlogH 0.15
+  arm U21: dS predicted +1.8 [0.1, 4.1] dlogH 0.19
+  arm U76: dS predicted +6.1 [1.1, 12.5] dlogH 0.95
+(ii) plan F: dS predicted +7.7 [2.1, 14.3] dlogH 1.37
+(ii) plan HX1017: dS predicted +1.8 [0.0, 4.5] dlogH 0.19
+(ii) plan DB7: dS predicted -0.4 [-1.1, 0.2] dlogH 0.05
+(ii) plan W5S: dS predicted -1.1 [-2.5, -0.1] dlogH -0.37
+(ii) plan HG7: dS predicted +1.3 [0.0, 3.3] dlogH 0.18
+largest up [(23, 16, 0.32), (18, 8, 0.22), (3, 9, 0.18), (12, 14, 0.18), (10, 12, 0.15), (14, 23, 0.13), (16, 27, 0.1), (14, 22, 0.09), (9, 23, 0.09), (16, 6, 0.08), (13, 6, 0.08), (9, 2, 0.07)] down [(23, 19, -0.12), (4, 23, -0.11), (16, 10, -0.07), (1, 22, -0.07), (11, 15, -0.06), (18, 18, -0.06), (10, 25, -0.06), (15, 10, -0.06)]

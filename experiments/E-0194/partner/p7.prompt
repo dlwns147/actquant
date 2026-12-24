@@ -1,0 +1,74 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt, code.tgz, log.txt, results.jsonl).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md) and what the whole project has learned since your last answer, not only
+  this investigation: a reason written here may have been settled elsewhere.
+- Form your own explanation from the code, the raw records and the sources, and say it in one message before you open the researcher's
+  reading of the same runs. Look for the strongest alternative, including that the question or the comparison cannot give the answer the
+  user wants.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-24 09:23)
+
+New or changed code behind a GPU run: E-0194-r141 (0.4 GPU-h), E-0194-r144 (0.4 GPU-h), E-0194-r145 (0.4 GPU-h), E-0194-r147 (0.5 GPU-h), E-0194-r150 (0.5 GPU-h), E-0194-r157 (0.5 GPU-h), E-0194-r165 (0.5 GPU-h) (code.tgz of the run; compare with the run before).
+
+Ended runs, read their raw outputs first:
+- E-0194-r137 failed: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U21, seed set 1a | log experiments/E-0194/runs/r137/log.txt
+- E-0194-r139 failed: step 13b: same prefix, law L22 only before or only after the stated answer: pre | log experiments/E-0194/runs/r139/log.txt
+- E-0194-r140 failed: step 13b: same prefix, law L22 only before or only after the stated answer: post | log experiments/E-0194/runs/r140/log.txt
+- E-0194-r119 failed: step 12: text of S77 read by the exact and the S77 state, part 1 | log experiments/E-0194/runs/r119/log.txt
+- E-0194-r123 done: step 13: exact's prefix up to a stated answer, continued freely, arm S77 | log experiments/E-0194/runs/r123/log.txt
+- E-0194-r116 failed: step 12: text of L22 read by the exact and the L22 state, part 0 | log experiments/E-0194/runs/r116/log.txt
+- E-0194-r117 failed: step 12: text of L22 read by the exact and the L22 state, part 1 | log experiments/E-0194/runs/r117/log.txt
+- E-0194-r118 failed: step 12: text of S77 read by the exact and the S77 state, part 0 | log experiments/E-0194/runs/r118/log.txt
+- E-0194-r141 failed: step 13: exact's prefix up to a stated answer, continued freely, arm S77 | log experiments/E-0194/runs/r141/log.txt
+- E-0194-r126 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U1, seed set 0b | log experiments/E-0194/runs/r126/log.txt
+- E-0194-r124 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U1, seed set 0a | log experiments/E-0194/runs/r124/log.txt
+- E-0194-r125 done: step 9, second form: effect of real write laws of every head on the closing, the 32 texts, part 3 | log experiments/E-0194/runs/r125/log.txt
+- E-0194-r128 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U1, seed set 1b | log experiments/E-0194/runs/r128/log.txt
+- E-0194-r127 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U1, seed set 1a | log experiments/E-0194/runs/r127/log.txt
+- E-0194-r135 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U21, seed set 0a | log experiments/E-0194/runs/r135/log.txt
+- E-0194-r142 done: step 13b: same prefix, law L22 only before or only after the stated answer: pre | log experiments/E-0194/runs/r142/log.txt
+- E-0194-r143 done: step 13b: same prefix, law L22 only before or only after the stated answer: post | log experiments/E-0194/runs/r143/log.txt
+- E-0194-r130 done: step 9e: effect of the write laws of every head on the closing, 48 random texts, part 1 | log experiments/E-0194/runs/r130/log.txt
+- E-0194-r144 done: step 13b: same prefix, law S77 only before or only after the stated answer: pre | log experiments/E-0194/runs/r144/log.txt
+- E-0194-r138 done: step 9e: effect of the write laws of every head on the closing, 48 random texts, part 5 | log experiments/E-0194/runs/r138/log.txt
+- E-0194-r133 done: step 9e: effect of the write laws of every head on the closing, 48 random texts, part 3 | log experiments/E-0194/runs/r133/log.txt
+- E-0194-r145 done: step 13b: same prefix, law S77 only before or only after the stated answer: post | log experiments/E-0194/runs/r145/log.txt
+- E-0194-r111 done: step 11b: same for all 22 heads | log experiments/E-0194/runs/r111/log.txt
+- E-0194-r129 done: step 9e: effect of the write laws of every head on the closing, 48 random texts, part 0 | log experiments/E-0194/runs/r129/log.txt
+- E-0194-r146 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U21, seed set 0b | log experiments/E-0194/runs/r146/log.txt
+- E-0194-r148 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U21, seed set 1b | log experiments/E-0194/runs/r148/log.txt
+- E-0194-r147 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U21, seed set 1a | log experiments/E-0194/runs/r147/log.txt
+- E-0194-r149 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U76, seed set 0a | log experiments/E-0194/runs/r149/log.txt
+- E-0194-r132 done: step 9e: effect of the write laws of every head on the closing, 48 random texts, part 2 | log experiments/E-0194/runs/r132/log.txt
+- E-0194-r150 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U76, seed set 0b | log experiments/E-0194/runs/r150/log.txt
+- E-0194-r151 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U76, seed set 1a | log experiments/E-0194/runs/r151/log.txt
+- E-0194-r152 done: step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U76, seed set 1b | log experiments/E-0194/runs/r152/log.txt
+- E-0194-r134 done: step 9e: effect of the write laws of every head on the closing, 48 random texts, part 4 | log experiments/E-0194/runs/r134/log.txt
+- E-0194-r153 done: step 12, second form: text of L22 read by the exact and the L22 state, own close included, part 0 | log experiments/E-0194/runs/r153/log.txt
+- E-0194-r154 done: step 12, second form: exact's text read by the exact and the L22 state, part 0 | log experiments/E-0194/runs/r154/log.txt
+- E-0194-r155 done: step 12, second form: text of L22 read by the exact and the L22 state, own close included, part 1 | log experiments/E-0194/runs/r155/log.txt
+
+11 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md

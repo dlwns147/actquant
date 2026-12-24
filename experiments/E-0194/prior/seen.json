@@ -1,1 +1,1 @@
-{"at": 48059, "last": "ed (1 GPU x 0.3 h, code d2674f0d2b188a7f): step 11: what (17,28) reads: keys, values, readout and gradient on the 32 texts [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]\n"}
+{"at": 69348, "last": "6c872): step 14: exact, only head (10,12) forgets (U1), the 22 without it (U21), the 77 without it (U76): U76, seed set 0b [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]\n"}

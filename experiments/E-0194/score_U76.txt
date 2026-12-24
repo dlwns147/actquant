@@ -1,0 +1,9 @@
+n2
+prompts 200
+EX {'closed': 43.8, 'right': 20.0, 'wrong finished': 10.6, 'tokens': 12278.1}
+U76 {'closed': 63.5, 'right': 35.6, 'wrong finished': 19.7, 'tokens': 10147.6}
+S77 {'closed': 61.2, 'right': 33.1, 'wrong finished': 19.4, 'tokens': 9979.3}
+U76 - EX {'closed': [19.8, 14.2, 25.5], 'right': [15.6, 9.7, 21.6], 'wrong finished': [9.1, 4.5, 14.0], 'tokens': [-2130.5, -2605.9, -1661.1]}
+S77 - U76 {'closed': [-2.2, -6.0, 1.5], 'right': [-2.5, -6.7, 1.5], 'wrong finished': [-0.3, -4.6, 4.1], 'tokens': [-168.2, -461.6, 138.1]}
+S77 - EX {'closed': [17.5, 13.0, 22.2], 'right': [13.1, 7.9, 18.6], 'wrong finished': [8.8, 4.6, 13.0], 'tokens': [-2298.8, -2800.3, -1804.0]}
+S77 - EX {'closed': [17.5, 13.0, 22.2], 'right': [13.1, 7.9, 18.6], 'wrong finished': [8.8, 4.6, 13.0], 'tokens': [-2298.8, -2800.3, -1804.0]}

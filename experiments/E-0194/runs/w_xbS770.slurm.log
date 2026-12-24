@@ -1,0 +1,14 @@
+START 1798071370 n93
+all22 36 80 tokens 4985 76 s peak 22 GB log ratio to none {'none': 0.0, 'full': 1.138}
+all22 40 80 tokens 5320 81 s peak 23 GB log ratio to none {'none': 0.0, 'full': 0.989}
+all22 44 80 tokens 6472 100 s peak 24 GB log ratio to none {'none': 0.0, 'full': 1.134}
+all22 48 80 tokens 7159 111 s peak 25 GB log ratio to none {'none': 0.0, 'full': 1.188}
+all22 52 80 tokens 8190 127 s peak 26 GB log ratio to none {'none': 0.0, 'full': 0.978}
+all22 56 80 tokens 8190 127 s peak 26 GB log ratio to none {'none': 0.0, 'full': 2.41}
+all22 60 80 tokens 8190 127 s peak 26 GB log ratio to none {'none': 0.0, 'full': 2.282}
+all22 64 80 tokens 8190 127 s peak 26 GB log ratio to none {'none': 0.0, 'full': 4.145}
+all22 68 80 tokens 8190 127 s peak 26 GB log ratio to none {'none': 0.0, 'full': 1.931}
+all22 72 80 tokens 8190 127 s peak 26 GB log ratio to none {'none': 0.0, 'full': 2.7}
+all22 76 80 tokens 8190 127 s peak 26 GB log ratio to none {'none': 0.0, 'full': 2.837}
+ok
+EXIT 0 1798073029
