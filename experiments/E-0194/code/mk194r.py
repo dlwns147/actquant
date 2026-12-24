@@ -1,49 +1,23 @@
-"""mk194r.py: step 9d. Two unseen equal-byte plans from measured widths: A = largest summed effect on the closing chance on the RANDOM texts (r9_q*), B = the longest-lived heads lose old content most (rule of 2612.29580); same number of heads at every width as HX1017, residual matched; most disagreement at >= 95 % of each one's attainable gain over HX1017. Writes E-0194/A9.pt, B9.pt and a table; 'dry' = only prints"""
-import sys,glob,copy,collections,numpy as np,torch
-from scipy.optimize import milp,LinearConstraint,Bounds
-from scipy.sparse import lil_matrix,vstack,csr_matrix
-R='/SSD/actquant_rloop/';C=R+'E-0191/out/coef/';PF={'HX1017':R+'E-0183/plans/HX1017.pt','DB7':R+'E-0189/plans/DB7.pt','W5S':R+'E-0190/plans/W5S.pt','HG7':R+'E-0190/plans/HG7.pt'};PN=list(PF);TOL=.05
-P={n:torch.load(f,weights_only=False) for n,f in PF.items()};KY=sorted(P['HX1017']['plan']);W={n:np.stack([np.asarray(P[n]['plan'][k][0]) for k in KY]).astype(int) for n in PN}
-import json
-def ld(pt): Z=[np.load(f) for f in sorted(glob.glob(R+'E-0194/'+pt))];return np.concatenate([z['E'] for z in Z],1).astype(float),np.concatenate([z['H'] for z in Z]),[str(x) for z in Z for x in z['rid']],list(Z[0]['laws'])
-E1,H1,X1,L1=ld('t9_q*.npz');E2,H2,X2,L2=ld('r9_q*.npz');sel={x['meta']['src'] for c in range(4) for x in json.load(open(R+f'E-0191/specs/q_{c}.json'))['rows']};o=np.array([x not in sel for x in X2]);LN=['HX1017','DB7','W5S'];PN=LN
-# stratified over the 160 maths texts: the 32 of largest hazard are all computed, the other 128 are represented by the random draw
-E=np.concatenate([E1[[L1.index(n) for n in LN]],E2[[L2.index(n) for n in LN]][:,o]],1);H=np.concatenate([H1,H2[o]]);sw=np.concatenate([np.full(len(H1),32/160/len(H1)),np.full(o.sum(),128/160/o.sum())]);h=np.exp(H);w=h*np.exp(-h)*sw*100;print('selected',len(H1),'others',int(o.sum()))
-print('texts',len(H));e={n:np.tensordot(w,E[LN.index(n)],1) for n in PN};et={n:E[LN.index(n)]*w[:,None,None] for n in PN};BT=np.random.default_rng(0);n1=len(H1);J=np.concatenate([BT.integers(0,n1,(2000,n1)),BT.integers(n1,len(H),(2000,len(H)-n1))],1);a={};ns={}
-g0=np.load(R+'work/rloop/experiments/E-0191/calls/law_out/HX1017_ou.jsonl.gain.npz')['gram'].astype(float).sum(0);mem=1/np.clip(-g0[...,0,1]/g0[...,0,0],1e-4,None);rk=np.argsort(np.argsort(mem.ravel())).reshape(24,32)/767
-for n in PN:
-    z=np.load(C+n+'_lin.npz');c=np.stack([z[x] for x in 'abc'],-1);a[n]=z['a'];G=np.load(R+f'E-0191/out/rep/vsp_{n}.jsonl.gain.npz')['gram'].astype(float).sum(0);v=np.concatenate([c,-np.ones((24,32,1))],-1);r=np.maximum(np.einsum('lhi,lhij,lhj->lh',v,G,v),0)/np.maximum(G[...,0,0],1e-300);ns[n]=r/(2*(1/mem+np.maximum(-z['a'],0)))   # standing share of noise in the head
-ns={n:np.minimum(np.nan_to_num(x),1) for n,x in ns.items()};pr=lambda n:{k:round(float(v),2) for k,v in dict(E=e[n].sum(),slow=(rk*np.maximum(-a[n],0)).sum(),noise=ns[n].sum()).items()};[print('plan',n,pr(n),dict(sorted(collections.Counter(W[n].ravel().tolist()).items()))) for n in PN]
-V=[]                                        # options (layer, head, width, source plan)
-for l in range(24):
-    for i in range(32):
-        s={}
-        for n in PN: s.setdefault(W[n][l,i],n)
-        V+=[(l,i,b,n) for b,n in s.items()]
-N=len(V);col=lambda D:np.array([D[n][l,i] for l,i,b,n in V]);xe,xn=col(e),col(ns);xs=np.array([rk[l,i]*max(-a[n][l,i],0) for l,i,b,n in V]);x0=np.array([float(n=='HX1017') for *_,n in V]);S84=(W['DB7']==2)&(W['HX1017']>2);LS=[]
-def add(rows,lo,hi): LS.append(LinearConstraint(csr_matrix(np.atleast_2d(rows)),lo,hi))
-m=lil_matrix((768,N))
-for j,(l,i,b,n) in enumerate(V): m[l*32+i,j]=1
-LS.append(LinearConstraint(m.tocsr(),1,1))
-for b in(2,3,4,6,8): r=np.array([float(o[2]==b) for o in V]);add(r,r@x0,r@x0)
-nt=xn@x0;add(xn,(1-TOL)*nt,(1+TOL)*nt);r=xn*np.array([float(S84[o[0],o[1]]) for o in V]);print('noise total %.2f, in the 84 %.3f'%(nt,r@x0));r84=r;add(r,-np.inf,r@x0*(1+TOL))
-for t in range(4): r=xn*np.array([float(o[0]//6==t) for o in V]);q=r@x0;add(r,q-.05*nt,q+.05*nt)   # per quarter of the depth, within 5 % of the total
-def solve(c,ex=()):
-    s=milp(-c,constraints=LS+list(ex),integrality=np.ones(N),bounds=Bounds(0,1),options=dict(time_limit=20,mip_rel_gap=1e-3));assert s.x is not None,s.message;return np.round(s.x)
-ma,mb=solve(xe),solve(xs);ga,gb=xe@ma-xe@x0,xs@mb-xs@x0;print('attainable over HX1017: E %+.2f points, slow score %+.2f'%(ga,gb));ge=lambda c,v:[LinearConstraint(csr_matrix(c[None]),v,np.inf)]
-A=solve(-xs,ge(xe,xe@x0+.95*ga));B=solve(-xe,ge(xs,xs@x0+.95*gb))
-def rep(n,x):
-    o=[V[j] for j in np.where(x>.5)[0]];wd=np.zeros((24,32),int);sr=np.empty((24,32),object)
-    for l,i,b,s in o: wd[l,i]=b;sr[l,i]=s
-    d=wd!=W['HX1017'];t=np.array([sum(et[s][k,l,i] for l,i,b,s in o) for k in range(len(H))]);print(f'{n}: E {xe@x:+.2f} points of closing chance [%.2f, %.2f], slow score {xs@x:.2f}, noise {xn@x:.2f}, in the 84 {r84@x:.2f}, (10,12) {[(b,s) for l,i,b,s in o if (l,i)==(10,12)]}, bits {wd.sum()}, heads changed {d.sum()}, widths'%tuple(np.percentile(t[J].sum(1),[2.5,97.5])),dict(sorted(collections.Counter(wd.ravel().tolist()).items())));return wd,sr,t
-wa,sa,ta=rep('A',A);wb,sb,tb=rep('B',B);t=ta-tb;print('A - B: E %+.2f [%.2f, %.2f] points; text halves %+.2f %+.2f; heads that differ %d'%(t.sum(),*np.percentile(t[J].sum(1),[2.5,97.5]),2*t[::2].sum(),2*t[1::2].sum(),(wa!=wb).sum()))
-D=[(abs(e[sa[l,i]][l,i]-e[sb[l,i]][l,i]),l,i) for l in range(24) for i in range(32) if wa[l,i]!=wb[l,i]]
-for x,l,i in sorted(D,reverse=True)[:16]: print(f'  {l}.{i} memory {mem[l,i]:.0f} width A {wa[l,i]} B {wb[l,i]} HX {W["HX1017"][l,i]} E A {e[sa[l,i]][l,i]:+.2f} B {e[sb[l,i]][l,i]:+.2f} a A {a[sa[l,i]][l,i]:+.3f} B {a[sb[l,i]][l,i]:+.3f}')
-if len(sys.argv)<2:
-    for n,wd,sr in(('A9',wa,sa),('B9',wb,sb)):
-        y=copy.deepcopy(P['HX1017'])
-        for l,k in enumerate(KY):
-            for i in range(32):
-                q=P[sr[l,i]]['plan'][k]
-                for u,v in zip(y['plan'][k],q): u[i]=v[i]
-        assert all((np.asarray(y['plan'][k][0])==wd[l]).all() for l,k in enumerate(KY));torch.save(y,R+f'E-0194/{n}.pt');print('saved',n)
+"""mk194r.py: step 58. Where in HX1017 is 'the solution still has to follow' protected? S2's texts (compensated F1 thinking, DB7v answer) forced up to the token that ends the explanation: '.",' (10152, goes on) or '.\"' (1149, the comma is missing; the object is then closed or broken). All texts with 1149 there + 60 random right ones (seed 0). Each forced with either token. Plans: DB (DB7, DB7_u2), HC (HX1017, HX1017_u2), DHx = DB with HX1017's widths and constants in layers of band x only (0: 0, 1: 1-10, 2: 11-15, 3: 16-23), HDx = the reverse (HC with DB7's in band x). Bytes of the mixed plans are not equal: diagnosis only. Container"""
+import json,random,torch,copy,numpy as np
+R='/SSD/actquant_rloop/';B=R+'E-0194/b/';C=R+'E-0191/out/coef/';L=lambda f:map(json.loads,open(f))
+ld=lambda f:torch.load(R+f,weights_only=False,map_location='cpu');P=dict(DB=ld('E-0189/plans/DB7.pt'),HC=ld('E-0183/plans/HX1017.pt'));C2=R+'work/rloop/experiments/E-0191/calls/coef/';Z=dict(DB=dict(np.load(C2+'DB7_u2_cmp.npz')),HC=dict(np.load(C2+'HX1017_u2_cmp.npz')));assert all(Z['DB'][x]==Z['HC'][x] for x in('kap','tau'));K=sorted(P['DB']['plan']);assert K==sorted(P['HC']['plan']) and len(K)==24;BD=[range(0,1),range(1,11),range(11,16),range(16,24)];print({k:(v.shape if hasattr(v,'shape') and v.shape else str(v)) for k,v in Z['HC'].items()},{k:(v.shape if hasattr(v,'shape') and v.shape else str(v)) for k,v in Z['DB'].items()})
+for b,o,nm in(('DB','HC','DH'),('HC','DB','HD')):
+    for i,ls in enumerate(BD):
+        p=copy.deepcopy(P[b]);z={k:v.copy() for k,v in Z[b].items()}
+        for l in ls:
+            p['plan'][K[l]]=copy.deepcopy(P[o]['plan'][K[l]])
+            for x in('ah','bh','ch'): z[x][l]=Z[o][x][l]
+        z['plan']=np.array(f'{nm}{i}');torch.save(p,R+f'E-0194/{nm}{i}.pt');np.savez(C+f'{nm}{i}_cmp.npz',**z)
+S={};G={}
+for i in range(4):
+    S.update({r['group']:r for r in json.load(open(R+f'E-0191/specs/ansK_DB7vF1ub_{i}.json'))['rows']});G.update({r['group']:r for r in L(B+f'ansK_DB7vF1ub_{i}.jsonl')})
+V={u['id']:u for u in L(B+'results/pu_S2_zebra.jsonl')};I={0:[],1:[]};no=0
+for k in sorted(V):
+    if k not in G or V[k]['hit_cap']: continue
+    g=G[k]['gen'];t=S[k]['t_b'];d=[i for i in range(t,len(g)) if g[i]==10152];e=[i for i in range(t,len(g)-1) if g[i]==1149 and g[i+1]==198]
+    if V[k]['value']>0 and d: I[0].append((k,t,d[0]))
+    elif V[k]['value']<=0 and e and not d: I[1].append((k,t,e[-1]))
+    elif V[k]['value']<=0: no+=1
+random.seed(0);U=[(*x,1) for x in I[1]]+[(*x,0) for x in random.sample([x for x in I[0] if x[1]<=9000],60)];print('right with comma',len(I[0]),'broken with bare token',len(I[1]),'other wrong',no,'longest',max(x[2] for x in U))
+Q=[dict(rid=f'{k}_{tok}',group=k,prompt_ids=S[k]['prompt_ids'],hist=G[k]['gen'][:i]+[tok],t_b=i+1,kind='Q',klref=None,actions=[],after='forced',seed=1,n_end=i+1,sched=[[1,['rsr']]],meta=dict(tok=tok,broken=b,pos=i-t)) for k,t,i,b in U for tok in(10152,1149)];json.dump(dict(plan='HX1017',rows=Q),open(R+'E-0191/specs/ansR.json','w'));print(len(Q),'rows a plan')

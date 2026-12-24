@@ -1,0 +1,58 @@
+## all 112
+   N break chance per answer 57.1 %, summed 1.068; other tokens summed 36.423; log-odds at the picked token -1.42, all structural 8.68
+   R0 break chance per answer 55.8 %, summed 1.043; other tokens summed 36.371; log-odds at the picked token -1.15, all structural 8.68
+   R11 break chance per answer 40.4 %, summed 0.787; other tokens summed 35.465; log-odds at the picked token 1.01, all structural 8.74
+   R16 break chance per answer 23.1 %, summed 0.429; other tokens summed 36.391; log-odds at the picked token 2.96, all structural 8.77
+   RB break chance per answer 21.7 %, summed 0.433; other tokens summed 35.534; log-odds at the picked token 3.69, all structural 8.79
+   XT break chance per answer 20.6 %, summed 0.421; other tokens summed 35.487; log-odds at the picked token 3.86, all structural 8.79
+   N - XT summed break chance +0.65 [0.59, 0.71]
+   picked token gains {'R0': '+0.27 [0.19, 0.35]', 'R11': '+2.43 [2.20, 2.66]', 'R16': '+4.38 [4.05, 4.73]', 'RB': '+5.11 [4.76, 5.48]', 'XT': '+5.28 [4.91, 5.66]'}
+      share of RB: R11 0.48 [0.44, 0.52] R16 0.86 [0.82, 0.89] sum 1.33 [1.30, 1.37] R0 0.05 [0.04, 0.07]
+   all structural gains {'R0': '+0.00 [0.00, 0.00]', 'R11': '+0.06 [0.05, 0.06]', 'R16': '+0.09 [0.08, 0.10]', 'RB': '+0.11 [0.10, 0.12]', 'XT': '+0.11 [0.10, 0.12]'}
+      share of RB: R11 0.51 [0.48, 0.55] R16 0.82 [0.79, 0.85] sum 1.33 [1.30, 1.36] R0 0.02 [0.01, 0.04]
+   minus summed break chance gains {'R0': '+0.02 [0.01, 0.04]', 'R11': '+0.28 [0.24, 0.33]', 'R16': '+0.64 [0.58, 0.70]', 'RB': '+0.64 [0.58, 0.70]', 'XT': '+0.65 [0.59, 0.71]'}
+      share of RB: R11 0.44 [0.38, 0.51] R16 1.01 [0.97, 1.05] sum 1.45 [1.39, 1.52] R0 0.04 [0.02, 0.06]
+## fail 56
+   N break chance per answer 55.7 %, summed 1.031; other tokens summed 38.294; log-odds at the picked token -1.23, all structural 8.69
+   R0 break chance per answer 54.5 %, summed 1.014; other tokens summed 38.219; log-odds at the picked token -1.05, all structural 8.69
+   R11 break chance per answer 37.5 %, summed 0.740; other tokens summed 37.320; log-odds at the picked token 1.18, all structural 8.75
+   R16 break chance per answer 20.9 %, summed 0.401; other tokens summed 38.237; log-odds at the picked token 2.88, all structural 8.78
+   RB break chance per answer 19.4 %, summed 0.393; other tokens summed 37.366; log-odds at the picked token 3.64, all structural 8.80
+   XT break chance per answer 18.6 %, summed 0.385; other tokens summed 37.331; log-odds at the picked token 3.77, all structural 8.80
+   N - XT summed break chance +0.65 [0.57, 0.72]
+   picked token gains {'R0': '+0.18 [0.07, 0.28]', 'R11': '+2.40 [2.13, 2.69]', 'R16': '+4.10 [3.64, 4.55]', 'RB': '+4.87 [4.42, 5.33]', 'XT': '+5.00 [4.52, 5.49]'}
+      share of RB: R11 0.49 [0.45, 0.54] R16 0.84 [0.79, 0.89] sum 1.34 [1.29, 1.39] R0 0.04 [0.01, 0.06]
+   all structural gains {'R0': '+0.00 [-0.00, 0.00]', 'R11': '+0.06 [0.05, 0.07]', 'R16': '+0.08 [0.07, 0.10]', 'RB': '+0.11 [0.09, 0.12]', 'XT': '+0.11 [0.09, 0.12]'}
+      share of RB: R11 0.54 [0.50, 0.59] R16 0.78 [0.74, 0.82] sum 1.32 [1.28, 1.37] R0 0.00 [-0.02, 0.02]
+   minus summed break chance gains {'R0': '+0.02 [-0.00, 0.03]', 'R11': '+0.29 [0.24, 0.35]', 'R16': '+0.63 [0.55, 0.72]', 'RB': '+0.64 [0.56, 0.72]', 'XT': '+0.65 [0.57, 0.72]'}
+      share of RB: R11 0.46 [0.36, 0.56] R16 0.99 [0.96, 1.02] sum 1.44 [1.35, 1.54] R0 0.03 [-0.00, 0.06]
+## ok 56
+   N break chance per answer 58.5 %, summed 1.106; other tokens summed 34.552; log-odds at the picked token -1.62, all structural 8.67
+   R0 break chance per answer 57.1 %, summed 1.073; other tokens summed 34.523; log-odds at the picked token -1.26, all structural 8.67
+   R11 break chance per answer 43.2 %, summed 0.835; other tokens summed 33.611; log-odds at the picked token 0.84, all structural 8.72
+   R16 break chance per answer 25.2 %, summed 0.456; other tokens summed 34.546; log-odds at the picked token 3.05, all structural 8.77
+   RB break chance per answer 23.9 %, summed 0.473; other tokens summed 33.703; log-odds at the picked token 3.74, all structural 8.78
+   XT break chance per answer 22.6 %, summed 0.456; other tokens summed 33.643; log-odds at the picked token 3.95, all structural 8.79
+   N - XT summed break chance +0.65 [0.56, 0.74]
+   picked token gains {'R0': '+0.36 [0.25, 0.47]', 'R11': '+2.46 [2.10, 2.82]', 'R16': '+4.67 [4.18, 5.17]', 'RB': '+5.36 [4.84, 5.91]', 'XT': '+5.57 [5.04, 6.12]'}
+      share of RB: R11 0.46 [0.40, 0.52] R16 0.87 [0.82, 0.92] sum 1.33 [1.28, 1.39] R0 0.07 [0.05, 0.09]
+   all structural gains {'R0': '+0.00 [0.00, 0.01]', 'R11': '+0.06 [0.05, 0.06]', 'R16': '+0.10 [0.09, 0.11]', 'RB': '+0.12 [0.10, 0.13]', 'XT': '+0.12 [0.10, 0.14]'}
+      share of RB: R11 0.49 [0.44, 0.53] R16 0.85 [0.80, 0.90] sum 1.34 [1.29, 1.39] R0 0.04 [0.02, 0.06]
+   minus summed break chance gains {'R0': '+0.03 [0.02, 0.05]', 'R11': '+0.27 [0.21, 0.34]', 'R16': '+0.65 [0.57, 0.74]', 'RB': '+0.63 [0.54, 0.72]', 'XT': '+0.65 [0.56, 0.74]'}
+      share of RB: R11 0.43 [0.34, 0.52] R16 1.03 [0.96, 1.12] sum 1.46 [1.36, 1.56] R0 0.05 [0.03, 0.08]
+picked tokens, largest loss first: loss, before, token, log-odds ('N', 'R0', 'R11', 'R16', 'RB', 'XT')
+   -10.348034225238123 ' contain the remaining child, Bella' '.",' -4.2 -3.9 -2.0 5.7 6.0 6.2
+   -9.951954961714383 ' with the Huawei P50' '.",' -2.1 -2.2 0.6 6.3 8.1 7.8
+   -9.535398876919281 ' 4: Eric, Desert' '.",' -5.8 -5.5 -2.9 1.3 3.2 3.7
+   -9.525231573755793 ' the mother in House 2' '.",' -2.3 -1.7 0.6 5.5 7.1 7.3
+   -9.28209275269067 ' has Arnold and Kailyn' '.",' -1.2 -1.0 2.4 5.8 7.8 8.1
+   -9.066225863484327 ' the Google Pixel 6 phone' '.",' -6.9 -5.5 -3.6 0.6 1.5 2.2
+   -9.048670871872272 '2 (Alice) likes swimming' '.",' -4.1 -3.7 0.1 3.8 4.6 4.9
+   -8.891260625205788 ' Brit, Purple, Red hair' '.",' -1.8 -1.6 3.4 5.0 7.0 7.1
+   -8.888107458308589 ' and House 2 has Baseball' '.",' -6.9 -5.6 -4.4 0.6 1.2 2.0
+   -8.869715033805454 "4 is 'bachelor'." '",' -1.0 -0.9 3.2 5.8 7.8 7.8
+   -8.481412550270983 ' Carol (Auburn).' '",' 0.5 0.7 5.7 7.3 9.0 9.0
+   -8.31920655391869 ', Google Pixel 6).' '",' 0.7 1.0 5.1 8.5 9.0 9.0
+   -8.124794133276508 ' 1) has child Bella' '.",' -0.3 0.2 3.0 6.1 7.3 7.8
+   -8.107399964715515 ' and Tesla Model 3 car' '.",' -2.5 -2.1 -0.3 4.2 5.3 5.7
+   -7.891825185495448 ', Victorian, Knitting).' '",' 1.1 1.6 5.4 9.0 9.0 9.0

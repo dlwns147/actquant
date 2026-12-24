@@ -1,0 +1,20 @@
+START 1798112514 n97
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'specs/ansT_1.json'
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98k.py", line 16, in <module>
+    import engine98j as EJ                       # first: engine98i, KV group
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98j.py", line 21, in <module>
+    import engine98i as EI
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 20, in <module>
+    import engine98g as EG
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98g.py", line 7, in <module>
+    import engine98f as EF
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98f.py", line 32, in <module>
+    import hyb93b as H
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/hyb93b.py", line 23, in <module>
+    MF = int(os.environ.get('E93_MF', 32))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: ''
+EXIT 1 1798112516

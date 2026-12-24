@@ -1,0 +1,5 @@
+START 1798109690 n97
+[cmp191] constants HD1: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] HD1: head-writes 485655552; percentiles 50 95 100 over heads: guard share [0.0007, 0.042, 0.7007], codes changed before RSR [0.015, 0.0506, 0.2743]; share of the correction let through by the grid, percentiles 5 50 95 [0.584, 0.77, 1.012]
+ok
+EXIT 0 1798110952

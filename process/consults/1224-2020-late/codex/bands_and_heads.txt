@@ -1,0 +1,75 @@
+n5
+width 2 sum E +9.76 {'HX1017': '421 heads, own law +3.82, uniform law +3.80, r 1.00', 'DB7': '491 heads, own law +0.15, uniform law +0.15, r 1.00', 'W5S': '309 heads, own law +0.23, uniform law +0.23, r 1.00'}
+width 3 sum E -1.83 {'HX1017': '163 heads, own law +0.07, uniform law -0.03, r 0.79', 'DB7': '69 heads, own law -0.67, uniform law -0.69, r 1.00', 'W5S': '273 heads, own law -2.02, uniform law -1.71, r 0.99'}
+width 4 sum E -0.91 {'HX1017': '98 heads, own law -0.28, uniform law -0.20, r 0.99', 'DB7': '113 heads, own law +0.49, uniform law +0.41, r 0.99', 'W5S': '128 heads, own law -0.29, uniform law -0.27, r 0.99'}
+width 6 sum E +0.30 {'HX1017': '68 heads, own law +0.00, uniform law -0.04, r 1.00', 'DB7': '76 heads, own law -0.03, uniform law -0.01, r 0.99', 'W5S': '48 heads, own law +0.01, uniform law +0.02, r 0.94'}
+width 8 sum E +0.12 {'HX1017': '18 heads, own law +0.03, uniform law +0.03, r 0.98', 'DB7': '19 heads, own law +0.01, uniform law -0.02, r 0.94', 'W5S': '10 heads, own law +0.00, uniform law -0.00, r -0.91'}
+RES16 {'D22': (24, 32), 'D22c': (24, 32), 'mem': (24, 32)}
+lin {'a': (24, 32), 'b': (24, 32), 'c': (24, 32)}
+## layers 0-0
+  HX   mean bits 4.84 slow heads 6.14 | two-bit 9 | damage 0.135 | E +0.00 | loss slow 0.0 | weak b -0.062 c -0.041
+  DB7  mean bits 4.69 slow heads 6.57 | two-bit 11 | damage 0.102 | E +0.00 | loss slow 0.0 | weak b -0.063 c -0.041
+  F1   mean bits 4.75 slow heads 6.57 | two-bit 11 | damage 0.089 | E +0.00 | loss slow 0.0 | weak b -0.063 c -0.041
+  F3   mean bits 4.69 slow heads 6.57 | two-bit 11 | damage 0.102 | E +0.00 | loss slow 0.0 | weak b -0.063 c -0.041
+  A1   mean bits 4.16 slow heads 5.57 | two-bit 10 | damage 0.295 | E -0.02 | loss slow 0.0 | weak b -0.069 c -0.071
+## layers 1-10
+  HX   mean bits 3.27 slow heads 4.66 | two-bit 158 | damage 3.780 | E +0.13 | loss slow 14.0 | weak b -0.153 c -0.138
+  DB7  mean bits 3.29 slow heads 5.02 | two-bit 181 | damage 0.932 | E -0.04 | loss slow 14.2 | weak b -0.117 c -0.105
+  F1   mean bits 3.32 slow heads 5.05 | two-bit 181 | damage 1.120 | E +2.05 | loss slow 16.7 | weak b -0.112 c -0.099
+  F3   mean bits 3.20 slow heads 4.81 | two-bit 189 | damage 1.443 | E +2.21 | loss slow 21.2 | weak b -0.118 c -0.106
+  A1   mean bits 3.29 slow heads 4.72 | two-bit 132 | damage 1.360 | E +0.03 | loss slow 10.0 | weak b -0.163 c -0.141
+## layers 11-15
+  HX   mean bits 3.09 slow heads 3.93 | two-bit 59 | damage 0.619 | E +0.50 | loss slow 5.6 | weak b -0.202 c -0.179
+  DB7  mean bits 2.79 slow heads 3.69 | two-bit 99 | damage 0.391 | E +0.71 | loss slow 17.7 | weak b -0.177 c -0.161
+  F1   mean bits 2.70 slow heads 3.43 | two-bit 108 | damage 0.855 | E +3.74 | loss slow 29.0 | weak b -0.146 c -0.135
+  F3   mean bits 3.08 slow heads 4.24 | two-bit 80 | damage 0.445 | E +1.18 | loss slow 3.0 | weak b -0.171 c -0.164
+  A1   mean bits 2.94 slow heads 3.54 | two-bit 49 | damage 0.592 | E +0.42 | loss slow 5.7 | weak b -0.257 c -0.231
+## layers 16-23
+  HX   mean bits 2.27 slow heads 2.59 | two-bit 195 | damage 0.850 | E +2.92 | loss slow 60.6 | weak b -0.153 c -0.152
+  DB7  mean bits 2.34 slow heads 2.77 | two-bit 200 | damage 0.444 | E -0.84 | loss slow 59.3 | weak b -0.137 c -0.139
+  F1   mean bits 2.34 slow heads 2.78 | two-bit 199 | damage 0.738 | E +5.51 | loss slow 60.2 | weak b -0.140 c -0.133
+  F3   mean bits 2.29 slow heads 2.66 | two-bit 203 | damage 0.813 | E +5.46 | loss slow 63.7 | weak b -0.143 c -0.138
+  A1   mean bits 2.58 slow heads 3.08 | two-bit 116 | damage 0.555 | E -0.65 | loss slow 14.6 | weak b -0.233 c -0.213
+differ in 16-23 45 HX more bits 17
+(np.int64(23), np.int64(9)) mem 282 bits HX 2 DB7 4 F1 2 loss 1.00 0.00 damage 0.069 0.004 E +0.44 -0.01
+(np.int64(23), np.int64(5)) mem 104 bits HX 2 DB7 4 F1 4 loss 1.00 0.01 damage 0.036 0.002 E -0.02 -0.00
+(np.int64(16), np.int64(6)) mem 183 bits HX 2 DB7 4 F1 2 loss 1.00 0.02 damage 0.036 0.003 E +0.44 -0.00
+(np.int64(23), np.int64(14)) mem 63 bits HX 2 DB7 4 F1 2 loss 0.95 0.00 damage 0.033 0.003 E +0.36 +0.07
+(np.int64(16), np.int64(7)) mem 140 bits HX 2 DB7 4 F1 2 loss 1.00 0.03 damage 0.029 0.003 E +0.28 -0.01
+(np.int64(20), np.int64(28)) mem 373 bits HX 3 DB7 4 F1 4 loss 0.19 0.19 damage 0.037 0.012 E +0.04 +0.03
+(np.int64(16), np.int64(27)) mem 52 bits HX 2 DB7 4 F1 2 loss 0.93 0.00 damage 0.022 0.002 E +0.40 +0.03
+(np.int64(22), np.int64(3)) mem 162 bits HX 3 DB7 4 F1 4 loss 0.29 0.16 damage 0.021 0.002 E +0.01 +0.01
+(np.int64(23), np.int64(16)) mem 846 bits HX 3 DB7 4 F1 2 loss 0.00 0.25 damage 0.022 0.004 E +0.04 +0.14
+(np.int64(18), np.int64(9)) mem 744 bits HX 3 DB7 4 F1 4 loss 0.07 0.19 damage 0.018 0.004 E -0.13 +0.05
+(np.int64(18), np.int64(27)) mem 177 bits HX 3 DB7 4 F1 4 loss 0.04 0.01 damage 0.019 0.005 E -0.01 -0.00
+(np.int64(20), np.int64(29)) mem 367 bits HX 3 DB7 4 F1 4 loss 0.25 0.23 damage 0.019 0.005 E -0.01 -0.01
+(np.int64(21), np.int64(29)) mem 177 bits HX 3 DB7 4 F1 4 loss 0.11 0.12 damage 0.016 0.003 E -0.00 -0.00
+(np.int64(17), np.int64(28)) mem 148 bits HX 2 DB7 3 F1 2 loss 1.00 0.00 damage 0.021 0.008 E +1.33 -0.85
+(np.int64(18), np.int64(8)) mem 146 bits HX 3 DB7 4 F1 2 loss 0.10 0.03 damage 0.014 0.003 E +0.03 +0.00
+(np.int64(23), np.int64(20)) mem 385 bits HX 3 DB7 4 F1 4 loss 0.20 0.09 damage 0.016 0.005 E -0.00 -0.00
+(np.int64(21), np.int64(1)) mem 58 bits HX 2 DB7 3 F1 4 loss 0.93 0.02 damage 0.017 0.007 E -0.12 -0.04
+(np.int64(19), np.int64(30)) mem 233 bits HX 3 DB7 4 F1 4 loss 0.20 0.10 damage 0.013 0.004 E -0.05 -0.03
+(np.int64(22), np.int64(13)) mem 859 bits HX 3 DB7 4 F1 2 loss 0.47 0.19 damage 0.011 0.002 E -0.02 -0.03
+(np.int64(19), np.int64(9)) mem 212 bits HX 3 DB7 4 F1 4 loss 0.11 0.04 damage 0.011 0.003 E +0.00 +0.00
+(np.int64(21), np.int64(25)) mem 151 bits HX 3 DB7 4 F1 4 loss 0.20 0.19 damage 0.010 0.002 E +0.01 +0.01
+(np.int64(21), np.int64(28)) mem 186 bits HX 3 DB7 4 F1 4 loss 0.09 0.08 damage 0.010 0.002 E +0.00 +0.00
+(np.int64(22), np.int64(12)) mem 401 bits HX 3 DB7 4 F1 2 loss 0.05 0.00 damage 0.009 0.002 E +0.01 -0.01
+(np.int64(18), np.int64(25)) mem 228 bits HX 3 DB7 4 F1 4 loss 0.11 0.08 damage 0.009 0.002 E -0.01 -0.01
+(np.int64(16), np.int64(10)) mem 138 bits HX 2 DB7 3 F1 2 loss 1.00 0.00 damage 0.008 0.003 E +0.20 -0.03
+(np.int64(22), np.int64(31)) mem 161 bits HX 2 DB7 3 F1 2 loss 1.00 0.01 damage 0.008 0.002 E +0.07 +0.01
+(np.int64(18), np.int64(18)) mem 134 bits HX 2 DB7 3 F1 4 loss 1.00 0.03 damage 0.008 0.003 E -0.29 -0.06
+(np.int64(21), np.int64(11)) mem 158 bits HX 2 DB7 3 F1 2 loss 1.00 0.06 damage 0.009 0.004 E +0.01 +0.00
+(np.int64(17), np.int64(13)) mem 426 bits HX 3 DB7 2 F1 3 loss 0.43 1.00 damage 0.001 0.005 E -0.00 -0.01
+(np.int64(22), np.int64(2)) mem 185 bits HX 3 DB7 2 F1 3 loss 0.21 1.00 damage 0.002 0.005 E -0.00 -0.00
+(np.int64(18), np.int64(24)) mem 202 bits HX 3 DB7 2 F1 4 loss 0.14 1.00 damage 0.002 0.006 E -0.03 -0.05
+(np.int64(18), np.int64(21)) mem 379 bits HX 3 DB7 2 F1 3 loss 0.26 1.00 damage 0.002 0.005 E -0.00 -0.00
+(np.int64(17), np.int64(7)) mem 107 bits HX 3 DB7 2 F1 2 loss 0.07 1.00 damage 0.002 0.005 E +0.00 +0.01
+(np.int64(20), np.int64(13)) mem 334 bits HX 3 DB7 2 F1 3 loss 0.48 1.00 damage 0.001 0.004 E -0.01 -0.01
+(np.int64(17), np.int64(16)) mem 188 bits HX 3 DB7 2 F1 2 loss 0.10 1.00 damage 0.001 0.004 E -0.00 +0.01
+(np.int64(23), np.int64(3)) mem 17 bits HX 3 DB7 2 F1 2 loss 0.09 0.53 damage 0.001 0.004 E -0.00 -0.00
+(np.int64(20), np.int64(17)) mem 191 bits HX 3 DB7 2 F1 2 loss 0.23 1.00 damage 0.002 0.004 E -0.00 +0.00
+(np.int64(18), np.int64(20)) mem 396 bits HX 3 DB7 2 F1 3 loss 0.25 1.00 damage 0.001 0.003 E -0.00 -0.01
+(np.int64(16), np.int64(15)) mem 26 bits HX 3 DB7 2 F1 2 loss 0.05 0.77 damage 0.001 0.003 E -0.00 +0.01
+(np.int64(17), np.int64(17)) mem 183 bits HX 3 DB7 2 F1 2 loss 0.07 1.00 damage 0.001 0.003 E +0.00 +0.00
+(22, 13) {'HX': 3, 'DB7': 4, 'F1': 2, 'F3': 2, 'A1': 3} mem 859 loss by width [1.   0.47 0.19 0.   0.01] dmg [0.0217 0.0107 0.0023 0.0001 0.    ] E [ 0.072 -0.022 -0.025 -0.003  0.   ]
+(18, 8) {'HX': 3, 'DB7': 4, 'F1': 2, 'F3': 2, 'A1': 3} mem 146 loss by width [1.   0.1  0.03 0.01 0.  ] dmg [0.03   0.0143 0.0029 0.0001 0.    ] E [0.461 0.035 0.004 0.003 0.001]

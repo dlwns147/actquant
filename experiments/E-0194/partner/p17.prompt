@@ -1,0 +1,94 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt, code.tgz, log.txt, results.jsonl).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md) and what the whole project has learned since your last answer, not only
+  this investigation: a reason written here may have been settled elsewhere.
+- Form your own explanation from the code, the raw records and the sources, and say it in one message before you open the researcher's
+  reading of the same runs. Look for the strongest alternative, including that the question or the comparison cannot give the answer the
+  user wants.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-24 19:48)
+
+New or changed code behind a GPU run: E-0194-r653 (0.4 GPU-h), E-0194-r654 (0.4 GPU-h), E-0194-r665 (0.4 GPU-h), E-0194-r666 (0.4 GPU-h), E-0194-r688 (0.4 GPU-h) (code.tgz of the run; compare with the run before).
+
+Ended runs, read their raw outputs first:
+- E-0194-r632 done: step 54: benchmark items, uncured codec, F3 (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 04 | log experiments/E-0194/runs/r632/log.txt
+- E-0194-r633 done: step 54: benchmark items, uncured codec, F3 (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 05 | log experiments/E-0194/runs/r633/log.txt
+- E-0194-r634 done: step 54: benchmark items, uncured codec, F3 (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 06 | log experiments/E-0194/runs/r634/log.txt
+- E-0194-r636 done: step 54: benchmark items, uncured codec, F3p (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 00 | log experiments/E-0194/runs/r636/log.txt
+- E-0194-r637 done: step 54: benchmark items, uncured codec, F3p (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 01 | log experiments/E-0194/runs/r637/log.txt
+- E-0194-r639 done: step 54: benchmark items, uncured codec, F3p (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 03 | log experiments/E-0194/runs/r639/log.txt
+- E-0194-r640 done: step 54: benchmark items, uncured codec, F3p (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 04 | log experiments/E-0194/runs/r640/log.txt
+- E-0194-r642 done: step 54: benchmark items, uncured codec, F3p (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 06 | log experiments/E-0194/runs/r642/log.txt
+- E-0194-r644 done: step 54: benchmark items, uncured codec, F3m (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 00 | log experiments/E-0194/runs/r644/log.txt
+- E-0194-r645 done: step 54: benchmark items, uncured codec, F3m (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 01 | log experiments/E-0194/runs/r645/log.txt
+- E-0194-r646 done: step 54: benchmark items, uncured codec, F3m (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 02 | log experiments/E-0194/runs/r646/log.txt
+- E-0194-r647 done: step 54: benchmark items, uncured codec, F3m (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 03 | log experiments/E-0194/runs/r647/log.txt
+- E-0194-r648 done: step 54: benchmark items, uncured codec, F3m (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 04 | log experiments/E-0194/runs/r648/log.txt
+- E-0194-r649 done: step 54: benchmark items, uncured codec, F3m (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 05 | log experiments/E-0194/runs/r649/log.txt
+- E-0194-r650 done: step 54: benchmark items, uncured codec, F3m (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 06 | log experiments/E-0194/runs/r650/log.txt
+- E-0194-r635 done: step 54: benchmark items, uncured codec, F3 (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 07 | log experiments/E-0194/runs/r635/log.txt
+- E-0194-r641 done: step 54: benchmark items, uncured codec, F3p (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 05 | log experiments/E-0194/runs/r641/log.txt
+- E-0194-r643 done: step 54: benchmark items, uncured codec, F3p (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 07 | log experiments/E-0194/runs/r643/log.txt
+- E-0194-r651 done: step 54: benchmark items, uncured codec, F3m (F3 / F3m = F1's rule with the long memories of layers 11-15 protected, F3p = same protection in 16-23), chunk 07 | log experiments/E-0194/runs/r651/log.txt
+- E-0194-r652 done: step 35 end rule for steps 39, 40, e35_F1u | log experiments/E-0194/runs/r652/log.txt
+- E-0194-r653 done: step 55: margin of structural answer tokens under F1's forgetting law, switched off in one band after </think>, part s | log experiments/E-0194/runs/r653/log.txt
+- E-0194-r665 done: step 56: F1's forgetting law stopped in single heads while the answer is written: s | log experiments/E-0194/runs/r665/log.txt
+- E-0194-r658 done: step 35 end rule for step 54, e35_F3 | log experiments/E-0194/runs/r658/log.txt
+- E-0194-r659 done: step 35 end rule for step 54, e35_F3m | log experiments/E-0194/runs/r659/log.txt
+- E-0194-r667 failed: step 56: F1's forgetting law stopped in single heads while the answer is written: Z4 | log experiments/E-0194/runs/r667/log.txt
+- E-0194-r668 failed: step 56: F1's forgetting law stopped in single heads while the answer is written: C4 | log experiments/E-0194/runs/r668/log.txt
+- E-0194-r669 failed: step 56: F1's forgetting law stopped in single heads while the answer is written: S4 | log experiments/E-0194/runs/r669/log.txt
+- E-0194-r670 failed: step 56: F1's forgetting law stopped in single heads while the answer is written: Z8 | log experiments/E-0194/runs/r670/log.txt
+- E-0194-r671 failed: step 56: F1's forgetting law stopped in single heads while the answer is written: Z18 | log experiments/E-0194/runs/r671/log.txt
+- E-0194-r672 failed: step 56: F1's forgetting law stopped in single heads while the answer is written: Z20 | log experiments/E-0194/runs/r672/log.txt
+- E-0194-r673 failed: step 56: F1's forgetting law stopped in single heads while the answer is written: Z23 | log experiments/E-0194/runs/r673/log.txt
+- E-0194-r660 done: step 35 end rule for step 54, e35_F3p | log experiments/E-0194/runs/r660/log.txt
+- E-0194-r654 done: step 53, S2: compensated F1's benchmark thinking, answered by DB7v, part 0 | log experiments/E-0194/runs/r654/log.txt
+- E-0194-r655 done: step 53, S2: compensated F1's benchmark thinking, answered by DB7v, part 1 | log experiments/E-0194/runs/r655/log.txt
+- E-0194-r656 done: step 53, S2: compensated F1's benchmark thinking, answered by DB7v, part 2 | log experiments/E-0194/runs/r656/log.txt
+- E-0194-r657 done: step 53, S2: compensated F1's benchmark thinking, answered by DB7v, part 3 | log experiments/E-0194/runs/r657/log.txt
+- E-0194-r666 done: step 56: F1's forgetting law stopped in single heads while the answer is written: N | log experiments/E-0194/runs/r666/log.txt
+- E-0194-r661 done: step 55: margin of structural answer tokens under F1's forgetting law, switched off in one band after </think>, part 0 | log experiments/E-0194/runs/r661/log.txt
+- E-0194-r662 done: step 55: margin of structural answer tokens under F1's forgetting law, switched off in one band after </think>, part 1 | log experiments/E-0194/runs/r662/log.txt
+- E-0194-r663 done: step 55: margin of structural answer tokens under F1's forgetting law, switched off in one band after </think>, part 2 | log experiments/E-0194/runs/r663/log.txt
+- E-0194-r664 done: step 55: margin of structural answer tokens under F1's forgetting law, switched off in one band after </think>, part 3 | log experiments/E-0194/runs/r664/log.txt
+- E-0194-r675 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z4_1 | log experiments/E-0194/runs/r675/log.txt
+- E-0194-r677 done: step 56: F1's forgetting law stopped in single heads while the answer is written: C4_1 | log experiments/E-0194/runs/r677/log.txt
+- E-0194-r681 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z8_1 | log experiments/E-0194/runs/r681/log.txt
+- E-0194-r683 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z18_1 | log experiments/E-0194/runs/r683/log.txt
+- E-0194-r687 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z23_1 | log experiments/E-0194/runs/r687/log.txt
+- E-0194-r679 done: step 56: F1's forgetting law stopped in single heads while the answer is written: S4_1 | log experiments/E-0194/runs/r679/log.txt
+- E-0194-r680 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z8_0 | log experiments/E-0194/runs/r680/log.txt
+- E-0194-r674 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z4_0 | log experiments/E-0194/runs/r674/log.txt
+- E-0194-r678 done: step 56: F1's forgetting law stopped in single heads while the answer is written: S4_0 | log experiments/E-0194/runs/r678/log.txt
+- E-0194-r682 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z18_0 | log experiments/E-0194/runs/r682/log.txt
+- E-0194-r684 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z20_0 | log experiments/E-0194/runs/r684/log.txt
+- E-0194-r685 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z20_1 | log experiments/E-0194/runs/r685/log.txt
+- E-0194-r676 done: step 56: F1's forgetting law stopped in single heads while the answer is written: C4_0 | log experiments/E-0194/runs/r676/log.txt
+- E-0194-r686 done: step 56: F1's forgetting law stopped in single heads while the answer is written: Z23_0 | log experiments/E-0194/runs/r686/log.txt
+- E-0194-r688 done: step 57: log-odds of the bare quotation mark under F1's forgetting law, stopped by band or head, part 0 | log experiments/E-0194/runs/r688/log.txt
+
+4 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md
