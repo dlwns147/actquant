@@ -2,7 +2,7 @@
 import os,sys,json,subprocess,numpy as np
 B='/SSD/actquant_rloop';od=f'{B}/E-0194/b/results';S169=f'{B}/E-0169/p3/score169.py';J=lambda f:map(json.loads,open(f));T=None;PR=[]
 SRC={'EE':f'{B}/E-0187/results','DBR':None,'RSR':f'{B}/E-0190/results/s2'};import re;SRC['DBR']=f'{B}/'+re.search(r"'DBR':f'\{B\}/([^']+)'",open(f'{B}/work/rloop/experiments/E-0194/code/scoreb194.py').read())[1]
-A=['EE','DBR','RSR','D22','HC','C9u','D9u','HPT','HET','DB7u','DB7v','F0','F1','F1u','DBX','HC2','RSR2','DBX2','F3','F3m','F3p','F3u','ET','PT','K2'];ok={}
+A=['EE','DBR','RSR','D22','HC','C9u','D9u','HPT','HET','DB7u','DB7v','F0','F1','F1u','DBX','HC2','RSR2','DBX2','F3','F3m','F3p','F3u','A2u','ET','PT','K2'];ok={}
 for a in A:
     d=SRC.get(a,od)
     if not all(os.path.exists(f'{d}/pu_{a}_{t}.jsonl') for t in('math','zebra')): continue

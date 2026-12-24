@@ -1,0 +1,97 @@
+START 1798116209 n97
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[sw194] plan B: 6.67 MiB per row beside A; heads narrower / same / wider in B [83, 499, 186]; copy False
+[sw194] row 0: plan B from token 714, phase 717, error median 0.00963 max 0.09361, 0.10 s
+[sw194] row 1: plan B from token 773, phase 776, error median 0.01032 max 0.07399, 0.08 s
+[sw194] row 2: plan B from token 876, phase 879, error median 0.01082 max 0.07697, 0.08 s
+[sw194] row 3: plan B from token 963, phase 966, error median 0.00986 max 0.13117, 0.08 s
+[sw194] row 4: plan B from token 1034, phase 1037, error median 0.01130 max 0.09620, 0.08 s
+[sw194] row 5: plan B from token 1153, phase 1156, error median 0.00999 max 0.10831, 0.08 s
+[sw194] row 6: plan B from token 1179, phase 1183, error median 0.00972 max 0.09472, 0.08 s
+[sw194] row 7: plan B from token 1259, phase 1262, error median 0.01045 max 0.07291, 0.08 s
+[sw194] row 8: plan B from token 1340, phase 1343, error median 0.01040 max 0.08589, 0.08 s
+[sw194] row 9: plan B from token 1400, phase 1404, error median 0.01010 max 0.06719, 0.08 s
+[sw194] row 10: plan B from token 1458, phase 1461, error median 0.01098 max 0.07885, 0.08 s
+[sw194] row 11: plan B from token 1506, phase 1505, error median 0.01015 max 0.07207, 0.08 s
+[sw194] row 12: plan B from token 1567, phase 1570, error median 0.01070 max 0.08738, 0.08 s
+[sw194] row 13: plan B from token 1661, phase 1665, error median 0.01031 max 0.08045, 0.08 s
+[sw194] row 14: plan B from token 1721, phase 1725, error median 0.01003 max 0.09037, 0.08 s
+[sw194] row 15: plan B from token 1775, phase 1779, error median 0.01146 max 0.11122, 0.08 s
+[sw194] row 16: plan B from token 1887, phase 1890, error median 0.00992 max 0.14725, 0.08 s
+[sw194] row 17: plan B from token 1949, phase 1953, error median 0.00998 max 0.09441, 0.08 s
+[sw194] row 18: plan B from token 2046, phase 2050, error median 0.01056 max 0.13732, 0.08 s
+[sw194] row 19: plan B from token 2125, phase 2128, error median 0.01034 max 0.11615, 0.08 s
+[sw194] row 20: plan B from token 2187, phase 2191, error median 0.01083 max 0.20086, 0.08 s
+[sw194] row 21: plan B from token 2244, phase 2243, error median 0.01089 max 0.09347, 0.08 s
+[sw194] row 22: plan B from token 2309, phase 2308, error median 0.01019 max 0.09874, 0.08 s
+[sw194] row 23: plan B from token 2414, phase 2417, error median 0.00965 max 0.08492, 0.08 s
+[sw194] row 24: plan B from token 2493, phase 2497, error median 0.01037 max 0.10014, 0.08 s
+[sw194] row 25: plan B from token 2613, phase 2616, error median 0.01039 max 0.09262, 0.08 s
+[sw194] row 26: plan B from token 2710, phase 2709, error median 0.00983 max 0.08109, 0.08 s
+[sw194] row 27: plan B from token 2819, phase 2823, error median 0.01038 max 0.15258, 0.08 s
+[sw194] row 28: plan B from token 2966, phase 2969, error median 0.01002 max 0.07226, 0.08 s
+[sw194] row 29: plan B from token 3074, phase 3079, error median 0.00973 max 0.10505, 0.08 s
+[sw194] row 30: plan B from token 3189, phase 3193, error median 0.01020 max 0.09930, 0.08 s
+[sw194] row 31: plan B from token 3301, phase 3306, error median 0.01034 max 0.07608, 0.08 s
+[sw194] row 32: plan B from token 3390, phase 3394, error median 0.00996 max 0.08025, 0.08 s
+[sw194] row 33: plan B from token 3553, phase 3557, error median 0.00989 max 0.06387, 0.08 s
+[sw194] row 34: plan B from token 3645, phase 3649, error median 0.01046 max 0.08858, 0.08 s
+[sw194] row 35: plan B from token 3763, phase 3767, error median 0.01034 max 0.16578, 0.08 s
+[sw194] row 36: plan B from token 3852, phase 3855, error median 0.00993 max 0.14803, 0.08 s
+[sw194] row 37: plan B from token 3975, phase 3979, error median 0.01122 max 0.11681, 0.08 s
+[sw194] row 38: plan B from token 4189, phase 4193, error median 0.01044 max 0.15840, 0.08 s
+[sw194] row 39: plan B from token 4285, phase 4289, error median 0.01018 max 0.08330, 0.08 s
+[sw194] row 40: plan B from token 4411, phase 4410, error median 0.01038 max 0.10412, 0.08 s
+[sw194] row 41: plan B from token 4474, phase 4478, error median 0.01046 max 0.07691, 0.08 s
+[sw194] row 42: plan B from token 4605, phase 4608, error median 0.01054 max 0.08014, 0.08 s
+[sw194] row 43: plan B from token 4770, phase 4775, error median 0.01100 max 0.11105, 0.08 s
+[sw194] row 44: plan B from token 4910, phase 4915, error median 0.01116 max 0.10062, 0.08 s
+[sw194] row 45: plan B from token 4947, phase 4951, error median 0.01048 max 0.11636, 0.08 s
+[sw194] row 46: plan B from token 5135, phase 5138, error median 0.01068 max 0.16572, 0.08 s
+[sw194] row 47: plan B from token 5238, phase 5242, error median 0.00992 max 0.13589, 0.08 s
+[sw194] row 48: plan B from token 5314, phase 5319, error median 0.01074 max 0.13290, 0.08 s
+[sw194] row 49: plan B from token 5463, phase 5467, error median 0.01064 max 0.07631, 0.08 s
+[sw194] row 50: plan B from token 5640, phase 5644, error median 0.01055 max 0.07628, 0.08 s
+[sw194] row 51: plan B from token 5832, phase 5836, error median 0.01004 max 0.07863, 0.08 s
+[sw194] row 52: plan B from token 6034, phase 6038, error median 0.01003 max 0.09398, 0.09 s
+[sw194] row 53: plan B from token 6133, phase 6137, error median 0.01018 max 0.09290, 0.08 s
+[sw194] row 54: plan B from token 6364, phase 6369, error median 0.00977 max 0.11324, 0.08 s
+[sw194] row 55: plan B from token 6645, phase 6650, error median 0.01008 max 0.14475, 0.08 s
+[sw194] row 56: plan B from token 6716, phase 6721, error median 0.01003 max 0.10478, 0.08 s
+[sw194] row 57: plan B from token 6920, phase 6924, error median 0.00988 max 0.07522, 0.08 s
+[sw194] row 58: plan B from token 7217, phase 7221, error median 0.01110 max 0.09963, 0.08 s
+[sw194] row 59: plan B from token 7484, phase 7489, error median 0.01069 max 0.12393, 0.08 s
+[sw194] row 60: plan B from token 7746, phase 7752, error median 0.01031 max 0.14315, 0.08 s
+[sw194] row 61: plan B from token 8062, phase 8061, error median 0.01059 max 0.11507, 0.08 s
+[sw194] row 62: plan B from token 8380, phase 8384, error median 0.00999 max 0.11709, 0.08 s
+[sw194] row 63: plan B from token 8699, phase 8704, error median 0.01008 max 0.11033, 0.08 s
+[sw194] row 64: plan B from token 9119, phase 9124, error median 0.00996 max 0.08592, 0.08 s
+[sw194] row 65: plan B from token 9225, phase 9230, error median 0.01084 max 0.09268, 0.08 s
+[sw194] row 66: plan B from token 9639, phase 9644, error median 0.01084 max 0.13028, 0.08 s
+[sw194] row 67: plan B from token 9944, phase 9948, error median 0.00995 max 0.10729, 0.08 s
+[sw194] row 68: plan B from token 10482, phase 10481, error median 0.01074 max 0.09148, 0.08 s
+[sw194] row 69: plan B from token 11027, phase 11032, error median 0.01069 max 0.09073, 0.08 s
+[sw194] row 70: plan B from token 11571, phase 11570, error median 0.01035 max 0.13017, 0.08 s
+[sw194] row 71: plan B from token 12564, phase 12569, error median 0.01005 max 0.15450, 0.08 s
+[sw194] row 72: plan B from token 13554, phase 13562, error median 0.01003 max 0.08005, 0.08 s
+[br185] done {"wall": 1383.2704093456268, "steps": 14613, "rows": 73, "MF": 73, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 24.08400249481201, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/F1.pt", "graph": {"captured": 1, "failed": null, "replays": 14612}, "hook": false}
+[br190] rsr: 73 rows, 335548 writes, codes changed 0.0727, error energy x 1.134
+[cmp191] F1u: head-writes 257700864; percentiles 50 95 100 over heads: guard share [0.0006, 0.0351, 0.7691], codes changed before RSR [0.0139, 0.0482, 0.2208]; share of the correction let through by the grid, percentiles 5 50 95 [0.582, 0.766, 1.001]
+[sw194] rows asked 73, switched 73; graph {'captured': 1, 'failed': None, 'replays': 14612}; kernel decode != torch decode in the first step under B: 0 of 38273024 values
+[sw194] re-encode into 2 bit, same width: 314 heads x 73 rows, relative squared error median 0.01002 p99 0.04002 max 0.11122
+[sw194] re-encode into 2 bit, from wider: 1 heads x 73 rows, relative squared error median 0.09620 p99 0.17560 max 0.20086
+[sw194] re-encode into 3 bit, from narrower: 179 heads x 73 rows, relative squared error median 0.02530 p99 0.03983 max 0.05611
+[sw194] re-encode into 3 bit, same width: 72 heads x 73 rows, relative squared error median 0.00015 p99 0.00182 max 0.01966
+[sw194] re-encode into 3 bit, from wider: 48 heads x 73 rows, relative squared error median 0.03529 p99 0.06457 max 0.09361
+[sw194] re-encode into 4 bit, from narrower: 7 heads x 73 rows, relative squared error median 0.00374 p99 0.00673 max 0.00849
+[sw194] re-encode into 4 bit, same width: 48 heads x 73 rows, relative squared error median 0.00004 p99 0.00061 max 0.00527
+[sw194] re-encode into 4 bit, from wider: 23 heads x 73 rows, relative squared error median 0.01000 p99 0.01686 max 0.02044
+[sw194] re-encode into 6 bit, same width: 55 heads x 73 rows, relative squared error median 0.00001 p99 0.00005 max 0.00009
+[sw194] re-encode into 6 bit, from wider: 11 heads x 73 rows, relative squared error median 0.00060 p99 0.00128 max 0.00139
+[sw194] re-encode into 8 bit, same width: 10 heads x 73 rows, relative squared error median 0.00000 p99 0.00000 max 0.00001
+[sw194] writes under A 335548, under B 30295 (graph counter and kernel counter agree); under B: codes changed by RSR 0.0529, guard share, percentiles 50 95 100 over heads [0.0028, 0.0307, 0.8096]; queue entries that differ between the two stores at the end: 37724
+[sw194] heads x rows over the re-encode limit: 3 of 56064 [(0, 5, 24), (1, 2, 10), (30, 8, 25)]
+[sw194] over twice the worst plain one-shot encode of that width: 0
+[sw194] ALL CHECKS PASS
+ok
+EXIT 0 1798117681
