@@ -1,2 +1,11 @@
 QUEUED gs14:3 1798123276
 START 1798123276
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[cmp191] F1u: head-writes 359771136; percentiles 50 95 100 over heads: guard share [0.0006, 0.0369, 0.8081], codes changed before RSR [0.0141, 0.0488, 0.2201]; share of the correction let through by the grid, percentiles 5 50 95 [0.586, 0.767, 1.001]
+ok
+part F1u_02 rc 0
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[cmp191] F1u: head-writes 576864000; percentiles 50 95 100 over heads: guard share [0.0003, 0.0267, 0.5007], codes changed before RSR [0.0119, 0.0444, 0.2277]; share of the correction let through by the grid, percentiles 5 50 95 [0.56, 0.759, 0.999]
+ok
+part F1u_m2 rc 0
+EXIT 0 1798125630

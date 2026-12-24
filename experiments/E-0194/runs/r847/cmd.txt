@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14w2.sh 3 bfz_F1u_m2

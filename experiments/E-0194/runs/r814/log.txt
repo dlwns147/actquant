@@ -1,2 +1,11 @@
 QUEUED gs14:1 1798122813
 START 1798122813
+A2u ok
+part A2u rc 0
+[sw194] rows asked 43, switched 43; graph {'captured': 1, 'failed': None, 'replays': 16382}; kernel decode != torch decode in the first step under B: 0 of 22544384 values
+[sw194] ALL CHECKS PASS
+F1u ok
+part F1u rc 0
+HC ok
+part HC rc 0
+EXIT 0 1798126561
