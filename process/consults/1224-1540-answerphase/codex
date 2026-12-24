@@ -1,0 +1,13 @@
+You are the research partner of investigation E-0194 (rloop/experiments/E-0194: plan.md, log.md, code/). Read-only. Do not run GPU work, do not edit files. Answer in English, at most 900 words.
+Question under study: why is the state bit plan HX1017 the best at 7 MB, and what rule from the causes, without accuracy and with nothing from HX1017, builds a plan as good?
+New facts (check them in the records before you use them):
+- plan F1 (code/mk39.py: maximise E, the summed gradient effect of a head's forgetting on the closing hazard, at damage Eq. 8 <= 1.5 x least, 768 x 5 options from uniform maps): development maths closed 48.0 / right 24.4 against HX1017 47.2 / 21.2; benchmark MATH 92.0 against 86.4, but ZebraLogic 76.4 against 90.1. Plan F0 (same rule, options only from known plans, E +6.4 against F1's +11.3, same damage 2.8) has ZebraLogic 89.2.
+- code/readF1b.py (/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/b/results/rows_F1_zebra.jsonl): of F1's 77 finished wrong ZebraLogic answers none has a wrong cell; 28 omit the required "solution" part, 46 break the JSON, 3 end in the thinking. E77 (step 30) had failed the same way in the exact state.
+- step 41 / KX: in the exact state 61 slow heads whose loss of old content crosses zero carry all of the compensation's gain; it appears after 8K tokens.
+- step 43 (running, frozen) tests whether F1's loss is made while the answer is written.
+Give your own view, without waiting for mine:
+1. The mechanism that joins 'ends its thinking sooner' and 'drops a required part of the answer'. What would refute it, and the one cheapest test that separates it from 'more rounding noise in the answer'.
+2. The accuracy-free quantity F1's rule lacks. It must be measurable on calibration text without benchmark items; KL / JSD variants are excluded as allocation costs by the charter. Say exactly on which text and which tokens it is measured, and how it enters the rule without a fitted weight.
+3. Is one fixed plan the right object, or widths that change at </think> at equal bytes? What would each lose? Which test decides?
+4. Nearest published work for 2 and 3 (arXiv ids; say 'not checked' where you did not look it up).
+5. What in our reading of F1 or KX is wrong or overclaimed?

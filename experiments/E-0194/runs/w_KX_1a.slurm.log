@@ -1,0 +1,6 @@
+START 1798090778 n92
+[lin191] step 8000: median head norm 0.721, largest 29.8
+[lin191] step 16000: median head norm 0.356, largest 36.2
+[lin191] KX layers 24
+fKX_1a ok
+EXIT 0 1798093252

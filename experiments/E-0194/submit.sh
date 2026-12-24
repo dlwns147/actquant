@@ -116,3 +116,5 @@ if [ -f $Y/F1.pt ] && [ -f $Y/F1R.pt ]; then
 for a in F1 F1R; do for k in 0a 0b 1a 1b; do gz w_${a}_$k f${a}_$k "step 40: uncured codec, plan from the causes alone, nothing from HX1017 (F1) or its widths dealt to random heads (F1R): $a, development prompts $k" "bash $W/E-0194/code/run194d.sh $a $k"; done; done
 for k in 00 01 02 03 04 05 06 07; do [ -f $Y/b/F1_$k.jsonl.info.json ] || gz w_bF1_$k bF1_$k "step 40: benchmark items, uncured codec, plan F1 (nothing from HX1017), chunk $k" "bash $W/E-0194/code/run194bf.sh F1 $k"; done
 fi
+for n in e35_DB7v e35_F1 e35_F1u; do [ -f $Y/../E-0191/specs/$n.json ] || continue; [ -f $Y/b/$n.jsonl.info.json ] || gz w_$n $n "step 35 end rule for steps 39, 40, $n" "bash $W/E-0194/code/run194e5.sh $n"; done
+for a in KZ KO; do for k in 0a 0b 1a 1b; do gz w_${a}_$k f${a}_$k "step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): $a, seed set $k" "bash $W/E-0191/code/run191u.sh f${a}_$k:$a:HX1017"; done; done

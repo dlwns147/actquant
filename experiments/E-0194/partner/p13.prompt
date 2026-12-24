@@ -1,0 +1,104 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt, code.tgz, log.txt, results.jsonl).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md) and what the whole project has learned since your last answer, not only
+  this investigation: a reason written here may have been settled elsewhere.
+- Form your own explanation from the code, the raw records and the sources, and say it in one message before you open the researcher's
+  reading of the same runs. Look for the strongest alternative, including that the question or the comparison cannot give the answer the
+  user wants.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-24 15:38)
+
+New or changed code behind a GPU run: E-0194-r492 (0.4 GPU-h), E-0194-r525 (0.4 GPU-h), E-0194-r526 (0.4 GPU-h), E-0194-r534 (0.4 GPU-h) (code.tgz of the run; compare with the run before).
+
+Ended runs, read their raw outputs first:
+- E-0194-r458 done: step 39b: forgetting effect at 3, 4, 6, 8 bits, texts of largest hazard part 2 | log experiments/E-0194/runs/r458/log.txt
+- E-0194-r470 done: step 39b: same, the 32 texts of largest hazard, part 0 | log experiments/E-0194/runs/r470/log.txt
+- E-0194-r460 done: step 39b: random texts part 5 again (first copy hit n95's bad GPU) | log experiments/E-0194/runs/r460/log.txt
+- E-0194-r463 done: step 39b: largest hazard part 3 again (first copy hit n95's bad GPU) | log experiments/E-0194/runs/r463/log.txt
+- E-0194-r491 done: step 35 end rule for steps 39, 40, e35_F0 | log experiments/E-0194/runs/r491/log.txt
+- E-0194-r465 done: step 39b: effect of forgetting of every head at every width (uniform laws, as deployed) on the closing, 48 random texts, part 1 | log experiments/E-0194/runs/r465/log.txt
+- E-0194-r467 done: step 39b: effect of forgetting of every head at every width (uniform laws, as deployed) on the closing, 48 random texts, part 3 | log experiments/E-0194/runs/r467/log.txt
+- E-0194-r473 done: step 39b: same, the 32 texts of largest hazard, part 3 | log experiments/E-0194/runs/r473/log.txt
+- E-0194-r469 done: step 39b: effect of forgetting of every head at every width (uniform laws, as deployed) on the closing, 48 random texts, part 5 | log experiments/E-0194/runs/r469/log.txt
+- E-0194-r476 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KF), seed set 0b | log experiments/E-0194/runs/r476/log.txt
+- E-0194-r478 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KF), seed set 1b | log experiments/E-0194/runs/r478/log.txt
+- E-0194-r475 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KF), seed set 0a | log experiments/E-0194/runs/r475/log.txt
+- E-0194-r477 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KF), seed set 1a | log experiments/E-0194/runs/r477/log.txt
+- E-0194-r479 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (K5), seed set 0a | log experiments/E-0194/runs/r479/log.txt
+- E-0194-r481 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (K5), seed set 1a | log experiments/E-0194/runs/r481/log.txt
+- E-0194-r427 done: step 39b: law of one write of every head at 2 bits, as deployed and compensated (uniform map, no accuracy) | log experiments/E-0194/runs/r427/log.txt
+- E-0194-r497 done: step 41, partner p12: cured forgetting only in the heads whose a crosses zero (KX) or in all others (KC): KC, seed set 0b | log experiments/E-0194/runs/r497/log.txt
+- E-0194-r503 done: step 39a, partner p12: DB7 with second-pass compensation, benchmark chunk 03 | log experiments/E-0194/runs/r503/log.txt
+- E-0194-r504 done: step 39a, partner p12: DB7 with second-pass compensation, benchmark chunk 04 | log experiments/E-0194/runs/r504/log.txt
+- E-0194-r450 failed: step 39b: effect of forgetting of every head at 3, 4, 6, 8 bits on the closing, texts r:0 r:4 q:2, gs14 GPU 0 | log experiments/E-0194/runs/r450/log.txt
+- E-0194-r451 failed: step 39b: effect of forgetting of every head at 3, 4, 6, 8 bits on the closing, texts r:1 r:5 q:3, gs14 GPU 1 | log experiments/E-0194/runs/r451/log.txt
+- E-0194-r452 failed: step 39b: effect of forgetting of every head at 3, 4, 6, 8 bits on the closing, texts r:2 q:0, gs14 GPU 2 | log experiments/E-0194/runs/r452/log.txt
+- E-0194-r453 failed: step 39b: effect of forgetting of every head at 3, 4, 6, 8 bits on the closing, texts r:3 q:1, gs14 GPU 3 | log experiments/E-0194/runs/r453/log.txt
+- E-0194-r464 done: step 39b: effect of forgetting of every head at every width (uniform laws, as deployed) on the closing, 48 random texts, part 0 | log experiments/E-0194/runs/r464/log.txt
+- E-0194-r505 done: step 39a, partner p12: DB7 with second-pass compensation, benchmark chunk 05 | log experiments/E-0194/runs/r505/log.txt
+- E-0194-r506 done: step 39a, partner p12: DB7 with second-pass compensation, benchmark chunk 06 | log experiments/E-0194/runs/r506/log.txt
+- E-0194-r507 done: step 39a, partner p12: DB7 with second-pass compensation, benchmark chunk 07 | log experiments/E-0194/runs/r507/log.txt
+- E-0194-r468 done: step 39b: effect of forgetting of every head at every width (uniform laws, as deployed) on the closing, 48 random texts, part 4 | log experiments/E-0194/runs/r468/log.txt
+- E-0194-r472 done: step 39b: same, the 32 texts of largest hazard, part 2 | log experiments/E-0194/runs/r472/log.txt
+- E-0194-r488 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KS), seed set 0b | log experiments/E-0194/runs/r488/log.txt
+- E-0194-r490 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KS), seed set 1b | log experiments/E-0194/runs/r490/log.txt
+- E-0194-r466 done: step 39b: effect of forgetting of every head at every width (uniform laws, as deployed) on the closing, 48 random texts, part 2 | log experiments/E-0194/runs/r466/log.txt
+- E-0194-r500 done: step 39a, partner p12: DB7 with second-pass compensation, benchmark chunk 00 | log experiments/E-0194/runs/r500/log.txt
+- E-0194-r482 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (K5), seed set 1b | log experiments/E-0194/runs/r482/log.txt
+- E-0194-r484 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KN), seed set 0b | log experiments/E-0194/runs/r484/log.txt
+- E-0194-r486 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KN), seed set 1b | log experiments/E-0194/runs/r486/log.txt
+- E-0194-r489 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KS), seed set 1a | log experiments/E-0194/runs/r489/log.txt
+- E-0194-r501 done: step 39a, partner p12: DB7 with second-pass compensation, benchmark chunk 01 | log experiments/E-0194/runs/r501/log.txt
+- E-0194-r483 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KN), seed set 0a | log experiments/E-0194/runs/r483/log.txt
+- E-0194-r487 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KS), seed set 0a | log experiments/E-0194/runs/r487/log.txt
+- E-0194-r485 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (KN), seed set 1a | log experiments/E-0194/runs/r485/log.txt
+- E-0194-r502 done: step 39a, partner p12: DB7 with second-pass compensation, benchmark chunk 02 | log experiments/E-0194/runs/r502/log.txt
+- E-0194-r493 done: step 41, partner p12: cured forgetting only in the heads whose a crosses zero (KX) or in all others (KC): KX, seed set 0b | log experiments/E-0194/runs/r493/log.txt
+- E-0194-r509 done: step 40: uncured codec, plan from the causes alone, nothing from HX1017 (F1) or its widths dealt to random heads (F1R): F1, development prompts 0b | log experiments/E-0194/runs/r509/log.txt
+- E-0194-r511 done: step 40: uncured codec, plan from the causes alone, nothing from HX1017 (F1) or its widths dealt to random heads (F1R): F1, development prompts 1b | log experiments/E-0194/runs/r511/log.txt
+- E-0194-r492 done: step 41, partner p12: cured forgetting only in the heads whose a crosses zero (KX) or in all others (KC): KX, seed set 0a | log experiments/E-0194/runs/r492/log.txt
+- E-0194-r495 done: step 41, partner p12: cured forgetting only in the heads whose a crosses zero (KX) or in all others (KC): KX, seed set 1b | log experiments/E-0194/runs/r495/log.txt
+- E-0194-r494 done: step 41, partner p12: cured forgetting only in the heads whose a crosses zero (KX) or in all others (KC): KX, seed set 1a | log experiments/E-0194/runs/r494/log.txt
+- E-0194-r508 done: step 40: uncured codec, plan from the causes alone, nothing from HX1017 (F1) or its widths dealt to random heads (F1R): F1, development prompts 0a | log experiments/E-0194/runs/r508/log.txt
+- E-0194-r510 done: step 40: uncured codec, plan from the causes alone, nothing from HX1017 (F1) or its widths dealt to random heads (F1R): F1, development prompts 1a | log experiments/E-0194/runs/r510/log.txt
+- E-0194-r513 done: step 40: uncured codec, plan from the causes alone, nothing from HX1017 (F1) or its widths dealt to random heads (F1R): F1R, development prompts 0b | log experiments/E-0194/runs/r513/log.txt
+- E-0194-r496 done: step 41, partner p12: cured forgetting only in the heads whose a crosses zero (KX) or in all others (KC): KC, seed set 0a | log experiments/E-0194/runs/r496/log.txt
+- E-0194-r512 done: step 40: uncured codec, plan from the causes alone, nothing from HX1017 (F1) or its widths dealt to random heads (F1R): F1R, development prompts 0a | log experiments/E-0194/runs/r512/log.txt
+- E-0194-r514 done: step 40: uncured codec, plan from the causes alone, nothing from HX1017 (F1) or its widths dealt to random heads (F1R): F1R, development prompts 1a | log experiments/E-0194/runs/r514/log.txt
+- E-0194-r499 done: step 41, partner p12: cured forgetting only in the heads whose a crosses zero (KX) or in all others (KC): KC, seed set 1b | log experiments/E-0194/runs/r499/log.txt
+- E-0194-r498 done: step 41, partner p12: cured forgetting only in the heads whose a crosses zero (KX) or in all others (KC): KC, seed set 1a | log experiments/E-0194/runs/r498/log.txt
+- E-0194-r516 done: step 40: benchmark items, uncured codec, plan F1 (nothing from HX1017), chunk 00 | log experiments/E-0194/runs/r516/log.txt
+- E-0194-r517 done: step 40: benchmark items, uncured codec, plan F1 (nothing from HX1017), chunk 01 | log experiments/E-0194/runs/r517/log.txt
+- E-0194-r518 done: step 40: benchmark items, uncured codec, plan F1 (nothing from HX1017), chunk 02 | log experiments/E-0194/runs/r518/log.txt
+- E-0194-r519 done: step 40: benchmark items, uncured codec, plan F1 (nothing from HX1017), chunk 03 | log experiments/E-0194/runs/r519/log.txt
+- E-0194-r520 done: step 40: benchmark items, uncured codec, plan F1 (nothing from HX1017), chunk 04 | log experiments/E-0194/runs/r520/log.txt
+- E-0194-r521 done: step 40: benchmark items, uncured codec, plan F1 (nothing from HX1017), chunk 05 | log experiments/E-0194/runs/r521/log.txt
+- E-0194-r525 done: step 35 end rule for steps 39, 40, e35_DB7v | log experiments/E-0194/runs/r525/log.txt
+- E-0194-r515 done: step 40: uncured codec, plan from the causes alone, nothing from HX1017 (F1) or its widths dealt to random heads (F1R): F1R, development prompts 1b | log experiments/E-0194/runs/r515/log.txt
+- E-0194-r522 done: step 40: benchmark items, uncured codec, plan F1 (nothing from HX1017), chunk 06 | log experiments/E-0194/runs/r522/log.txt
+- E-0194-r523 done: step 40: benchmark items, uncured codec, plan F1 (nothing from HX1017), chunk 07 | log experiments/E-0194/runs/r523/log.txt
+
+7 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md

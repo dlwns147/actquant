@@ -1,0 +1,6 @@
+START 1798093324 n98
+[lin191] step 8000: median head norm 0.724, largest 29.8
+[lin191] step 16000: median head norm 0.632, largest 37.5
+[lin191] KZ layers 24
+fKZ_0a ok
+EXIT 0 1798094611

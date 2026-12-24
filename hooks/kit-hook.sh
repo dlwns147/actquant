@@ -9,7 +9,7 @@
 # Never upward (a packet folder inside a project must stay blind), never in `claude -p` calls (reviewers, checks,
 # idea authors load user settings too), never when KIT_NO_HOOK is set, and not where the folder's own settings already
 # install session-start.sh (no double output).
-# `--part K` (K = 2..10, one more hook command each, since Claude Code limits the output of one command, not of all): prints part K of what
+# `--part K` (K = 2..PARTS of session-start.sh, one more hook command each, since Claude Code limits the output of one command, not of all): prints part K of what
 # part 1 of this same start made and left in the cache; it looks for no project and makes nothing. Where there is no Resume, part 1 says so (`none`).
 [ -n "$KIT_NO_HOOK" ] && exit 0
 PART=1; [ "$1" = --part ] && PART=$2

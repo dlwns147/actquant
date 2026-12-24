@@ -31,8 +31,10 @@ HOOK = Path(__file__).resolve().parent.parent / "hooks" / "kit-hook.sh"
 GUARD = HOOK.with_name("launch-guard.py")
 GUARDED = "Bash|Write|Edit|MultiEdit|NotebookEdit"
 STATUS = HOOK.with_name("status-hook.py")
-# one command per part of the Resume (PARTS of hooks/session-start.sh): Claude Code limits what one command may print, not what all print
-RESUME = [{"type": "command", "command": f"bash {HOOK}" + (f" --part {k}" if k > 1 else ""), "timeout": 30} for k in range(1, 11)]
+# one command per part of the Resume (PARTS of hooks/session-start.sh, its only home): Claude Code limits what one command may print, not what all print
+_ss = HOOK.with_name("session-start.sh")
+_n = re.search(r" PARTS=(\d+) ", _ss.read_text()) if _ss.is_file() else None
+RESUME = [{"type": "command", "command": f"bash {HOOK}" + (f" --part {k}" if k > 1 else ""), "timeout": 30} for k in range(1, int(_n[1] if _n else 1) + 1)]
 MARK = "# rloop: reuse one ssh connection per server (scripts/install_hook.py)"
 # git hosts are left out: a hung GitHub master stalled every git fetch/push on the machine (12-13).
 OLD_BLOCK = f"\n{MARK}\nHost *\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"

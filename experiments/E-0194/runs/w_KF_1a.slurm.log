@@ -1,0 +1,6 @@
+START 1798089857 n101
+[lin191] step 8000: median head norm 0.745, largest 30.2
+[lin191] step 16000: median head norm 0.735, largest 115
+[lin191] KF layers 24
+fKF_1a ok
+EXIT 0 1798091152

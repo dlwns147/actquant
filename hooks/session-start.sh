@@ -33,7 +33,7 @@ if [ "$PART" = 1 ] && [ -z "$KIT_NO_MAINT" ] && machine_on; then
       python3 "$clone/scripts/install_hook.py" --machine "$(pwd)" --cwd "${CLAUDE_PROJECT_DIR:-$(pwd)}" --quiet
   ) </dev/null >/dev/null 2>&1 &
 fi
-SITEPY="$SITEPY" ROOT="$root" RULES=$RULES PART="$PART" LIMIT="${KIT_HOOK_LIMIT:-9000}" PARTS=10 python3 - <<'PY' 2>/dev/null || echo "# Resume: hook failed; read RESEARCH.md Now, process/directives.md, decisions.jsonl"
+SITEPY="$SITEPY" ROOT="$root" RULES=$RULES PART="$PART" LIMIT="${KIT_HOOK_LIMIT:-9000}" PARTS=20 python3 - <<'PY' 2>/dev/null || echo "# Resume: hook failed; read RESEARCH.md Now, process/directives.md, decisions.jsonl"
 import datetime as dt, hashlib, json, os, re, subprocess, sys, time
 LIMIT, PART, PARTS = (int(os.environ[k]) for k in ("LIMIT", "PART", "PARTS"))
 root = os.path.abspath(".")

@@ -1,0 +1,2 @@
+Method: For a recurrent language model, estimate how much forgetting at each candidate state bit width helps each head end reasoning, and score the expected quantization damage using a published gradient measure. Choose the per-head widths that maximize the estimated benefit of forgetting within the memory budget and a cap on quantization damage, without using task accuracy.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory
