@@ -6,3 +6,10 @@ START 1798147813
 [mix70] s specs/t71_C1.npz (heads law / codec / rand of all 24 layers: [76, 692, 0]) seed 0 entry auto law FU: freed head-writes 108326656, mean s +0.7031; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0131, 0.3067, 0.4174], cos(R, M0) [-0.0505, 0.0027, 0.0623], cos(R, R before) [-0.001, 0.0341, 0.332]
 C1_3 ok
 part C1_3 rc 0
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[mix70] entry auto: 1088 (row, layer) pairs freed, s = specs/t71_C2.npz
+[cmp191] F1u: head-writes 348821760; percentiles 50 95 100 over heads: guard share [0.0008, 0.0408, 0.6842], codes changed before RSR [0.0167, 0.0488, 0.2206]; share of the correction let through by the grid, percentiles 5 50 95 [0.582, 0.777, 0.98]
+[mix70] s specs/t71_C2.npz (heads law / codec / rand of all 24 layers: [180, 588, 0]) seed 0 entry auto law FU: freed head-writes 116239104, mean s +0.2969; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0249, 0.2816, 0.4233], cos(R, M0) [-0.0718, -0.0056, 0.0316], cos(R, R before) [-0.0287, 0.0349, 0.6062]
+C2_3 ok
+part C2_3 rc 0
+EXIT 0 1798149252

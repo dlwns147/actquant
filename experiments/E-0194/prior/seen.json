@@ -1,1 +1,1 @@
-{"at": 437900, "last": "6 heads with fewer bits, 35 with more; published damage 1.38 / 1.97, the wrong way round. Layers 0-7: 3.58 / 3.59, 16-23: 2.34 / 2.27. Step 71 frozen: free only those 76 heads, or only the other 180.\n"}
+{"at": 446640, "last": "run E-0194-r909 started (1 GPU x 0.4 h, code 37f2f6953b6e6a01): step 72 reader, never-used half, part 4 (gs14 queues full) [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]\n"}

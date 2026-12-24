@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14x.sh 2 run194r72.sh t72r_ dev4

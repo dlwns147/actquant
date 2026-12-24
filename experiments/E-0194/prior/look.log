@@ -1,0 +1,72 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/prior
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2aa3a-d92d-79a1-97b4-342787e755f7
+--------
+user
+You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
+
+Below: the investigation's question, the methods already checked against published work, and the notebook text written since the last look. Use only this text; open nothing, search nothing.
+
+Report a **method**: a remedy, design or procedure of their own that would be used by others if it worked (what it observes, what it decides or changes from that, when).
+Report it when the new text settles on it: chosen as the line or question to pursue, even if a cheap gate comes first; a build of it asked for or started; or said to be new or not found elsewhere. When a choice names several remedies, describe them together in one line.
+The test: if a paper with the same method appeared today, would they have to change what they build or claim? If not, answer none.
+
+Answer none for: an experiment that finds a cause or explains a difference (swaps, injections, ablations, controls); a measurement, a predictor or statistic used only to analyse their own runs; a finding; a published method being reproduced; an idea listed but not chosen; a changed setting, a simpler or narrower form, or a next version of a method already checked.
+Most texts hold none.
+
+Answer with one line only: `none`, or `move: <one or two plain sentences: what is observed, what is decided or changed from it, in which kind of system. No project names, run ids, numbers or claims of novelty>`
+
+# Question
+Why is the best state bit plan (HX1017) best: which heads may forget and which must remember, does forgetting help solving or only finishing, and can that be told from a head without any accuracy?
+
+# Methods already checked
+- During batched generation in a recurrent language model, remove sequences from the active batch when they finish and apply state decay only to heads configured to use it.
+- Observe, on forced non-benchmark reasoning text of the exact model, the gradient of the log summed probability of the end-of-thinking token with respect to each recurrent-state head's per-write retention (and write strength); decide which heads may take the widths whose rounding forgets old content, and forecast how often a low-bit plan finishes from its measured per-head write law times that gradient.
+- Measure how much low-bit quantization weakens new writes to recurrent-state heads, then strengthen those writes during generation while keeping each head’s bit width fixed.
+- On fixed reasoning text, estimate how forgetting in each recurrent-state head affects the chance of ending reasoning and how weaker writes hurt ordinary next-token prediction. Use both estimates to choose per-head state bit widths for generation in a recurrent language model.
+- During generation the chosen slow recurrent-state heads lose 5 % of the old content per write, but only the content written by the model's own generated tokens; the content written by the prompt is tracked separately and kept in full, so that the model stops re-checking finished work without losing the task instructions
+- Selected recurrent-state heads lose 5 % of old content per write only while the model is inside its thinking; from the end-of-thinking token on they keep everything, so that finished work is not re-checked but the answer's required structure is not dropped
+- Estimate how much forgetting in each recurrent-state head increases the chance that a language model ends its reasoning. During generation, apply state decay to the heads with the largest estimated increase.
+- In a recurrent language model with quantized state, rank heads by how much forgetting their old state raises the chance of ending reasoning. Apply extra decay to the highest-ranked heads until the end-of-thinking token, and compensate for writes weakened by quantization throughout generation.
+- For a recurrent language model, estimate how much forgetting at each candidate state bit width helps each head end reasoning, and score the expected quantization damage using a published gradient measure. Choose the per-head widths that maximize the estimated benefit of forgetting within the memory budget and a cap on quantization damage, without using task accuracy.
+- Method: choose the bit width of every recurrent-state head of a hybrid model at a fixed byte budget from three accuracy-free numbers measured per head and width on the full-precision model's own texts: the published gradient damage (bounded), the signed effect of the head's forgetting on the chance of ending the thinking (maximised), and the loss of margin of a still required part of a structured answer against ending it early (bounded by that of the least-damage plan); the write rounding must not retain old content longer than the exact update in slow heads.
+- At a fixed recurrent-state memory, use two write rules per sequence and switch at the end-of-thinking token: while the model thinks, the bit map or write correction that lets the measured heads lose old content (so that it stops thinking); from the first answer token on, the one with the least measured loss of old content at the same bytes and bounded gradient damage (so that it keeps open obligations of the answer).
+- In a recurrent language model, use answer-writing tests to identify layer bands whose long-lived state needs protection. Choose a fixed per-head bit allocation that caps forgetting in those bands while favoring widths elsewhere that help end reasoning, within the memory and quantization-damage budgets.
+- In a recurrent language model, use answer-writing tests to identify which heads prevent malformed strings and which layers keep the solution from being omitted. Use measured forgetting at candidate bit widths to build a single fixed state allocation that protects all of those requirements while allowing forgetting elsewhere to help end reasoning.
+- Use one retention-preserving recurrent-state bit allocation throughout generation. If the language model reaches a token deadline without emitting its end-of-thinking token, force it to end reasoning and begin answering.
+
+# New notebook text
+- 2026-12-25 06:54 run E-0194-r896 started (1 GPU x 0.35 h, code taken when it starts): step 71 control G1 part 2, moved from Slurm (pending) to gs14
+- 2026-12-25 06:54 run E-0194-r897 started (1 GPU x 0.35 h, code taken when it starts): step 71 control G1 part 3, moved from Slurm (pending) to gs14
+- 2026-12-25 07:14 result r896: step 71, closed by 4,096, 546 puzzles, layers 8-15, heads freed of the codec's error beyond the mean law: the 76 heads F1 cuts: F1u 47.3 -> 57.1 (+9.9 [6.0, 13.7]), the same 76 in HC 55.3 -> 55.7 (+0.4 [-3.5, 4.6]), difference +9.5 [3.7, 15.0] = 1.18 of the gap HC - F1u 8.1; the other 180 in F1u +5.5 [1.5, 9.5]. Frozen: CUT HEADS, CUTS EXPLAIN. 5-6 houses: +3.8 [-1.5, 9.1] / +2.3 / other 180 +7.6 [1.5, 13.6], not resolved. Forecasts +10 / +4 / +2
+- 2026-12-25 07:15 Step 71 read: CUTS EXPLAIN. who71.py (post hoc): F1's 76 cuts: Eq. 8 damage .83 / .13, median memory 47 writes, layers 11-15; HX1017's 35 cuts: 1.41 / .12, layer 9, memory 259, harmless for closing (J1 +0.2). My reading before Codex's (blind, c71): F1's objective credits these heads for forgetting (mean law), worth only 1.6 points there (step 66, FUm), and its damage bound does not charge the 10 points their rounding noise costs in closing; a price of noise ON CLOSING is missing. Guess for the price: change of the closing chance on forced text when the live residual of one head is removed (s = 0), i.e. the same E taps with the residual in place of the mean law.
+- 2026-12-25 07:17 run E-0194-r898 started (1 GPU x 0.35 h, code taken when it starts): step 72: 132 never-used puzzles of 5-6 houses, layers 8-15 per head, arm C1
+- 2026-12-25 07:17 run E-0194-r899 started (1 GPU x 0.35 h, code taken when it starts): step 72: 132 never-used puzzles of 5-6 houses, layers 8-15 per head, arm C2
+- 2026-12-25 07:17 run E-0194-r900 started (1 GPU x 0.35 h, code taken when it starts): step 72: 132 never-used puzzles of 5-6 houses, layers 8-15 per head, arm G1
+- 2026-12-25 07:17 Partner p28 and Codex c71 read whole. TAKEN from both: before any price is built, does the repair of the 76 give the SOLUTION on 5 to 6 houses? Step 72 frozen: 264 large puzzles, five arms, one exact reader opens the table at 4,096. TAKEN from p28: signs are interpreted from the fixed-input replay first, free generation after. TAKEN from c71 for later: price = closing chance on forced text with one head's live residual removed, tested on fresh equal-byte exchanges before a plan is built; HX1017's masks, counts and scores may not tune it; solved = at least HC's accuracy on fresh paired items (lower bound above -2) at measured peak. My blind guess for the price was the same as Codex's. NOT taken now: 132 puzzles to the full cap in natural generation, because F1's own answer map breaks answers and would hide the effect; only if step 72 says REPAIR.
+- 2026-12-25 07:18 run E-0194-r901 started (1 GPU x 0.8 h, code taken when it starts): step 72 reader, development half, parts 0 1
+- 2026-12-25 07:18 run E-0194-r902 started (1 GPU x 0.4 h, code taken when it starts): step 72 reader, development half, part dev2 (after the generation on this GPU)
+- 2026-12-25 07:18 run E-0194-r903 started (1 GPU x 0.4 h, code taken when it starts): step 72 reader, development half, part dev3 (after the generation on this GPU)
+- 2026-12-25 07:18 run E-0194-r904 started (1 GPU x 0.4 h, code taken when it starts): step 72 reader, development half, part dev4 (after the generation on this GPU)
+- 2026-12-25 07:33 run E-0194-r905 started (1 GPU x 0.4 h, code taken when it starts): step 72 reader, never-used half, part 0
+- 2026-12-25 07:33 run E-0194-r906 started (1 GPU x 0.4 h, code taken when it starts): step 72 reader, never-used half, part 1
+- 2026-12-25 07:33 run E-0194-r907 started (1 GPU x 0.4 h, code taken when it starts): step 72 reader, never-used half, part 2
+- 2026-12-25 07:33 run E-0194-r908 started (1 GPU x 0.4 h, code taken when it starts): step 72 reader, never-used half, part 3
+- 2026-12-25 07:33 run E-0194-r909 started (1 GPU x 0.4 h, code 37f2f6953b6e6a01): step 72 reader, never-used half, part 4 (gs14 queues full) [gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now]
+
+codex
+move: On fixed reasoning text, measure how the probability of ending reasoning changes when one recurrent-state head’s live rounding residual is removed. Use that change as a cost of rounding noise when choosing per-head state bit widths under a fixed memory budget.
+tokens used
+3,135
+move: On fixed reasoning text, measure how the probability of ending reasoning changes when one recurrent-state head’s live rounding residual is removed. Use that change as a cost of rounding noise when choosing per-head state bit widths under a fixed memory budget.
