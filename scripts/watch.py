@@ -184,7 +184,7 @@ def job(j):
     never started, None when Slurm does not say or for an array, whose `hurt` says that an element failed)."""
     try:
         t = subprocess.run(["scontrol", "show", "job", str(j)], capture_output=True, text=True, timeout=30).stdout
-        f = dict(re.findall(r"\b(JobState|ExitCode|StartTime|EndTime|AllocTRES)=(\S*)", t))
+        f = dict(re.findall(r"\b(JobState|ExitCode|StartTime|EndTime|AllocTRES|NumNodes)=(\S*)", t))
         ts = {k: dt.datetime.fromisoformat(f[k]).timestamp() if f.get(k, "")[:1].isdigit() else None for k in ("StartTime", "EndTime")}
         out = {"state": f["JobState"], "rc": int(f["ExitCode"].split(":")[0]), "start": ts["StartTime"], "end": ts["EndTime"]}
         if "ArrayJobId=" in t:                              # over when every element is
@@ -192,7 +192,7 @@ def job(j):
             return {**out, "state": next((s for s in all_ if s not in SLURM_END), "COMPLETED"), "rc": 0, "gpus": None, "array": True,
                     "hurt": any(s in SLURM_END and s != "COMPLETED" for s in all_) or bool(re.search(r"ExitCode=(?!0:)", t))}
         g = re.search(r"gres/gpu=(\d+)", f.get("AllocTRES", ""))
-        return {**out, "gpus": int(g.group(1)) if g else 0 if "AllocTRES" in f else None}
+        return {**out, "gpus": int(g.group(1)) if g else 0 if "AllocTRES" in f else None, **({"nodes": int(f["NumNodes"])} if f.get("NumNodes", "").isdigit() else {})}
     except (OSError, subprocess.TimeoutExpired, ValueError, KeyError):
         return None
 
@@ -244,6 +244,53 @@ def see_jobs(run: Path) -> dict:
         tmp.write_text(json.dumps(kids) + "\n")
         os.replace(tmp, f)
     return kids
+
+
+GPU_READ = "for i in 1 2 3 4 5 6 7 8 9 10; do nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits || exit 1; sleep 1; done"
+
+
+def gpu_idle(run: Path, kids: dict, rid: str) -> list:
+    """GPU IDLE lines: running jobs of a run whose GPUs did nothing in every reading for an hour (subset 12-25: a finished step that did not exit held
+    a GPU for 9.7 h; Slurm says RUNNING, and a silent log is normal for many programs). Every 5 minutes ten readings, a second apart, from a step
+    inside the job, which sees the job's own GPUs only; all jobs at once, nothing locked. A reading that fails says nothing, and three missed in a row begin the count anew. Once per
+    job; it ends nothing. runs/rK/gpu_idle.json keeps, per job, the present spell (since, last), the longest one in seconds (most) and what was said (line).
+    Jobs on one node, no arrays."""
+    look, need, f, now = float(os.environ.get("KIT_GPU_LOOK", 300)), float(os.environ.get("KIT_GPU_IDLE", 3600)), run / "gpu_idle.json", time.time()
+    try:
+        rec = json.loads(f.read_text())
+    except (OSError, ValueError):
+        rec = {}
+    due = [j for j, k in kids.items() if k["state"] == "RUNNING" and k.get("gpus") and k.get("nodes") == 1 and not k.get("array")
+           and now - max(rec.get(j, {}).get("asked", 0), k.get("start") or now) >= look]
+    if not due or not shutil.which("srun"):
+        return []
+    ps = {j: subprocess.Popen(["srun", f"--jobid={j}", "--overlap", "-N1", "-n1", "-c1", "-t1", "bash", "-c", GPU_READ], stdin=subprocess.DEVNULL,
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) for j in due}
+    out, end = [], now + 40
+    for j, p in ps.items():
+        r = rec.setdefault(j, {})
+        r["asked"] = now
+        try:
+            v = p.communicate(timeout=max(1, end - time.time()))[0].split()
+        except subprocess.TimeoutExpired:
+            p.terminate()
+            continue
+        if p.returncode or len(v) != 10 * kids[j]["gpus"] or not all(x.isdigit() for x in v):
+            continue
+        if any(int(x) for x in v):
+            r.pop("since", None)
+            continue
+        if "since" not in r or now - r["last"] > 3.5 * look:
+            r["since"] = now
+        r["last"], r["most"] = now, max(r.get("most", 0), int(now - r["since"]))
+        if now - r["since"] >= need and "line" not in r:
+            r["line"] = (f"GPU IDLE {rid} job {j}: Slurm says RUNNING, but its GPU did nothing in any reading since {time.strftime('%m-%d %H:%M', time.localtime(r['since']))}: a step may hang. "
+                         f"Look inside (`srun --jobid={j} --overlap ps aux`, its log) and end it, or let it go on if it is at work without the GPU")
+            out.append(r["line"])
+    tmp = run / f"gpu_idle.json.{os.getpid()}"
+    tmp.write_text(json.dumps(rec) + "\n")
+    os.replace(tmp, f)
+    return out
 
 
 def lab_gpus(x: dict) -> float:

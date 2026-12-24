@@ -1,2 +1,8 @@
 QUEUED gs14:0 1798137126
 START 1798137126
+[lin191] step 2000: median head norm 0.69, largest 26.3
+[lin191] step 4000: median head norm 0.328, largest 28.5
+[lin191] FUr layers 24
+t66_FUr_3 ok
+part FUr_3 rc 0
+EXIT 0 1798138043

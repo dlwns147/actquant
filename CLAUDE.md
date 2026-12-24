@@ -114,7 +114,8 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
 - While runs, calls or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's owner, process/owner.json, until it is closed; hooks/status-hook.py):
   `ENDED` (a run, partner turn, comparison with published work or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
-  nothing running for an hour: start the next step, or write in the notebook what it waits for), `MAINT` (a maintenance failure lasting
+  nothing running for an hour: start the next step, or write in the notebook what it waits for), `GPU IDLE` (a Slurm job runs and its GPUs did nothing
+  for an hour: look inside; end it, or let it go on if it is at work without them), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
   delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records) and retries its own
   failures. Closed investigations' files go by the `Run scratch:` lines of this machine's block in process/sites.md (explained at its top): a
@@ -129,5 +130,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 86caa5e
+- Kit: 926ebc6
 <!-- /project:kit -->

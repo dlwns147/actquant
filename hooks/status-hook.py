@@ -59,9 +59,9 @@ def env(r: str = "") -> None:
 
 
 def act(ln: str) -> bool:
-    """What needs the researcher (12-21): a review to choose or answer, a check owed, a run or call that ended, idleness, a maintenance
+    """What needs the researcher (12-21): a review to choose or answer, a check owed, a run or call that ended, idleness, a job whose GPUs do nothing, a maintenance
     failure lasting 6 h, full storage, CLAUDE.md lines the kit changed, a kit step only the researcher can do (KIT TO DO). A transient maintenance failure is the hourly check's own to retry (no line here)."""
-    return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "MAINT ", "storage over", "KIT RULES", "KIT TO DO")) and not ln.startswith("REVIEW FAILED")
+    return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "GPU IDLE ", "MAINT ", "storage over", "KIT RULES", "KIT TO DO")) and not ln.startswith("REVIEW FAILED")
 
 
 def news(r: str, seen: str) -> str:

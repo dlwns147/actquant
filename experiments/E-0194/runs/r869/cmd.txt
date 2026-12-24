@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14t68.sh 1 K1_0 K1_1 K1_2

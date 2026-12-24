@@ -1,0 +1,7 @@
+QUEUED gs14:1 1798138253
+START 1798138253
+bash: /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t68.sh: No such file or directory
+tar: E-0191/logs/f_t68_KN_c.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part KN_c rc 127
+EXIT 1 1798138254

@@ -168,3 +168,5 @@
   its own GPUs; a run whose command submits Slurm jobs, one or a chain, ends when the last of them ends, with the GPU hours each was allocated; no `--wait` needed, but let `Submitted batch job N` reach the run's log; the job's own log is where `-o` asked, at most a minute behind; a job never appends to the project's records, `lab.py` writes its start and end); someone else's job on the GPU is not seen.
   decision) or `GO` (what is still lost with the best of it, and how much) (2 to 5 minutes; `ENDED ... prior`, whatever
   the verdicts). What an answer finds published you claim to nobody as new, and the rival it names is owed, after a `GO` too. Two moments:
+  nothing running for an hour: start the next step, or write in the notebook what it waits for), `GPU IDLE` (a Slurm job runs and its GPUs did nothing
+  for an hour: look inside; end it, or let it go on if it is at work without them), `MAINT` (a maintenance failure lasting

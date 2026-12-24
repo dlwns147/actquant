@@ -3494,3 +3494,55 @@
 {"run_id": "E-0194-r859", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798137315, "from": "log", "start": 1798133648, "gpu_h": 1.0186}
 {"run_id": "E-0194-r860", "event": "where", "where": "local"}
 {"run_id": "E-0194-r860", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 137, "end": 1798137689, "from": "log", "start": 1798134920, "gpu_h": 0.7692}
+{"run_id": "E-0194-r861", "event": "where", "where": "local"}
+{"run_id": "E-0194-r861", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798138043, "from": "log", "start": 1798137126, "gpu_h": 0.2547}
+{"run_id": "E-0194-r862", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:50:53", "host": "gsai-login-2", "gpus": 1, "hours": 0.1, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r862/log.txt", "cmd": "bash experiments/E-0194/code/gs14t68.sh 0 KA_c", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68 check KA_c: 8 rows, 400 tokens", "eta": "2026-12-25T03:56"}
+{"run_id": "E-0194-r862", "event": "started", "pid": 1452410}
+{"run_id": "E-0194-r863", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:50:53", "host": "gsai-login-2", "gpus": 1, "hours": 0.1, "on": ["gs14:1"], "log": "experiments/E-0194/runs/r863/log.txt", "cmd": "bash experiments/E-0194/code/gs14t68.sh 1 KN_c", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68 check KN_c: 8 rows, 400 tokens", "eta": "2026-12-25T03:56"}
+{"run_id": "E-0194-r863", "event": "started", "pid": 1452430}
+{"run_id": "E-0194-r862", "event": "snapshot", "code_rev": "9333882ced8991ad"}
+{"run_id": "E-0194-r863", "event": "snapshot", "code_rev": "9333882ced8991ad"}
+{"run_id": "E-0194-r863", "event": "where", "where": "local"}
+{"run_id": "E-0194-r862", "event": "where", "where": "local"}
+{"run_id": "E-0194-r862", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798138254, "from": "log", "start": 1798138253, "gpu_h": 0.0003}
+{"run_id": "E-0194-r863", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798138254, "from": "log", "start": 1798138253, "gpu_h": 0.0003}
+{"run_id": "E-0194-r864", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:52:14", "host": "gsai-login-2", "gpus": 1, "hours": 0.1, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r864/log.txt", "cmd": "bash experiments/E-0194/code/gs14t68.sh 0 KA_c", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68 check KA_c: 8 rows, 400 tokens (resent: code was not on gs14)", "eta": "2026-12-25T03:58"}
+{"run_id": "E-0194-r864", "event": "started", "pid": 1456298}
+{"run_id": "E-0194-r865", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:52:14", "host": "gsai-login-2", "gpus": 1, "hours": 0.1, "on": ["gs14:1"], "log": "experiments/E-0194/runs/r865/log.txt", "cmd": "bash experiments/E-0194/code/gs14t68.sh 1 KN_c", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68 check KN_c: 8 rows, 400 tokens (resent: code was not on gs14)", "eta": "2026-12-25T03:58"}
+{"run_id": "E-0194-r865", "event": "started", "pid": 1456322}
+{"run_id": "E-0194-r864", "event": "snapshot", "code_rev": "9333882ced8991ad"}
+{"run_id": "E-0194-r865", "event": "snapshot", "code_rev": "9333882ced8991ad"}
+{"run_id": "E-0194-r864", "event": "where", "where": "local"}
+{"run_id": "E-0194-r864", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798138643, "from": "log", "start": 1798138334, "gpu_h": 0.0858}
+{"run_id": "E-0194-r865", "event": "where", "where": "local"}
+{"run_id": "E-0194-r865", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798138646, "from": "log", "start": 1798138335, "gpu_h": 0.0864}
+{"run_id": "E-0194-r866", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:58:12", "host": "gsai-login-2", "gpus": 1, "hours": 0.1, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r866/log.txt", "cmd": "bash experiments/E-0194/code/gs14c68.sh 0 cN", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68 bit check cN: cmp191 alone", "eta": "2026-12-25T04:04"}
+{"run_id": "E-0194-r866", "event": "started", "pid": 1473199}
+{"run_id": "E-0194-r867", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:58:12", "host": "gsai-login-2", "gpus": 1, "hours": 0.15, "on": ["gs14:1"], "log": "experiments/E-0194/runs/r867/log.txt", "cmd": "bash experiments/E-0194/code/gs14c68.sh 1 cL cM", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68 bit check cL, cM: lin191 alone, mix68 zero compensation", "eta": "2026-12-25T04:07"}
+{"run_id": "E-0194-r867", "event": "started", "pid": 1473217}
+{"run_id": "E-0194-r866", "event": "snapshot", "code_rev": "1cb0dc1d01ec7375"}
+{"run_id": "E-0194-r867", "event": "snapshot", "code_rev": "1cb0dc1d01ec7375"}
+{"run_id": "E-0194-r866", "event": "where", "where": "local"}
+{"run_id": "E-0194-r866", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798138730, "from": "log", "start": 1798138692, "gpu_h": 0.0106}
+{"run_id": "E-0194-r867", "event": "where", "where": "local"}
+{"run_id": "E-0194-r867", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798138767, "from": "log", "start": 1798138692, "gpu_h": 0.0208}
+{"run_id": "E-0194-r868", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:59:50", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r868/log.txt", "cmd": "bash experiments/E-0194/code/gs14t68.sh 0 K0_0 K0_1 K0_2", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68: real codec of F1u with one band of layers freed of the error beyond the mean law: K0_0 K0_1 K0_2", "eta": "2026-12-25T04:41"}
+{"run_id": "E-0194-r868", "event": "started", "pid": 1478601}
+{"run_id": "E-0194-r869", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:59:50", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14:1"], "log": "experiments/E-0194/runs/r869/log.txt", "cmd": "bash experiments/E-0194/code/gs14t68.sh 1 K1_0 K1_1 K1_2", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68: real codec of F1u with one band of layers freed of the error beyond the mean law: K1_0 K1_1 K1_2", "eta": "2026-12-25T04:41"}
+{"run_id": "E-0194-r869", "event": "started", "pid": 1478624}
+{"run_id": "E-0194-r870", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:59:50", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14:2"], "log": "experiments/E-0194/runs/r870/log.txt", "cmd": "bash experiments/E-0194/code/gs14t68.sh 2 K2_0 K2_1 K2_2", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68: real codec of F1u with one band of layers freed of the error beyond the mean law: K2_0 K2_1 K2_2", "eta": "2026-12-25T04:41"}
+{"run_id": "E-0194-r868", "event": "snapshot", "code_rev": "1cb0dc1d01ec7375"}
+{"run_id": "E-0194-r870", "event": "started", "pid": 1478641}
+{"run_id": "E-0194-r869", "event": "snapshot", "code_rev": "1cb0dc1d01ec7375"}
+{"run_id": "E-0194-r871", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:59:51", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14:3"], "log": "experiments/E-0194/runs/r871/log.txt", "cmd": "bash experiments/E-0194/code/gs14t68.sh 3 K0_3 K1_3 K2_3", "code_rev": "", "git": "e87168cf2", "status": "running", "note": "step 68: real codec of F1u with one band of layers freed of the error beyond the mean law: K0_3 K1_3 K2_3", "eta": "2026-12-25T04:41"}
+{"run_id": "E-0194-r871", "event": "started", "pid": 1478673}
+{"run_id": "E-0194-r870", "event": "snapshot", "code_rev": "d750a4c9d45ca1ab"}
+{"run_id": "E-0194-r871", "event": "snapshot", "code_rev": "d750a4c9d45ca1ab"}
+{"run_id": "E-0194-r872", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T04:08:05", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "first_gpus": "gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now", "log": "experiments/E-0194/runs/r872/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh w_t68KA_0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t68.sh KA_0'", "code_rev": "d750a4c9d45ca1ab", "git": "e87168cf2", "status": "running", "note": "step 68 control KA: all layers of F1u freed, same start as K0-K2, part 0", "eta": "2026-12-25T04:32"}
+{"run_id": "E-0194-r872", "event": "started", "pid": 1499028}
+{"run_id": "E-0194-r873", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T04:08:06", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "first_gpus": "gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now", "log": "experiments/E-0194/runs/r873/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh w_t68KA_1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t68.sh KA_1'", "code_rev": "d750a4c9d45ca1ab", "git": "e87168cf2", "status": "running", "note": "step 68 control KA: all layers of F1u freed, same start as K0-K2, part 1", "eta": "2026-12-25T04:32"}
+{"run_id": "E-0194-r873", "event": "started", "pid": 1499109}
+{"run_id": "E-0194-r874", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T04:08:06", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "first_gpus": "gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now", "log": "experiments/E-0194/runs/r874/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh w_t68KA_2 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t68.sh KA_2'", "code_rev": "d750a4c9d45ca1ab", "git": "e87168cf2", "status": "running", "note": "step 68 control KA: all layers of F1u freed, same start as K0-K2, part 2", "eta": "2026-12-25T04:32"}
+{"run_id": "E-0194-r874", "event": "started", "pid": 1499175}
+{"run_id": "E-0194-r875", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T04:08:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "first_gpus": "gs14: 0 of 8 GPUs free, 1 needed; gs15 paused user 12-21: not used for now", "log": "experiments/E-0194/runs/r875/log.txt", "cmd": "env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh w_t68KA_3 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t68.sh KA_3'", "code_rev": "d750a4c9d45ca1ab", "git": "e87168cf2", "status": "running", "note": "step 68 control KA: all layers of F1u freed, same start as K0-K2, part 3", "eta": "2026-12-25T04:32"}
+{"run_id": "E-0194-r875", "event": "started", "pid": 1499214}

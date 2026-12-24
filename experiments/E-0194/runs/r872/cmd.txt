@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh w_t68KA_0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t68.sh KA_0'

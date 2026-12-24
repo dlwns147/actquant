@@ -551,14 +551,15 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
 
 def where(e: str, rid: str, rc: int | None, pid: int = 0) -> int:
     """The Slurm jobs of a run, looked at once a minute from its start (watch.see_jobs writes each down while Slurm knows it). `pid`: beside
-    the command, while its wrapper lives; `rc`: after the command, until its last job has ended. 1 when there was none: the wrapper
+    the command, while its wrapper lives (both also say when a job's GPUs do nothing for an hour: watch.gpu_idle); `rc`: after the command, until its last job has ended. 1 when there was none: the wrapper
     stamps its own EXIT. The end row (status, GPU hours) is made from these jobs by watch.py --reconcile alone."""
     import watch
     r, gap = exp(e) / "runs" / rid.rsplit("-", 1)[1], float(os.environ.get("KIT_SLURM_POLL", 60))
     if pid:
         while Path(f"/proc/{pid}").exists() and not (r / "returned").exists():
-            watch.see_jobs(r)
             t = time.time() + gap
+            for ln in watch.gpu_idle(r, watch.see_jobs(r), rid):
+                news(ln)
             while time.time() < t and Path(f"/proc/{pid}").exists() and not (r / "returned").exists():
                 time.sleep(min(2, gap))
         return 0
@@ -570,8 +571,11 @@ def where(e: str, rid: str, rc: int | None, pid: int = 0) -> int:
     if not kids:
         return 1
     while not watch.jobs_over(kids):
+        for ln in watch.gpu_idle(r, kids, rid):
+            news(ln)
         time.sleep(gap)
         kids = watch.see_jobs(r)
+    news(drop=f"GPU IDLE {rid} ")
     print("Slurm " + " ".join(f"{j}={'GONE (its end was not seen)' if k.get('gone') else k['state']}" for j, k in kids.items()) + f"\nEXIT {rc} {int(time.time())}", flush=True)
     return 0
 
@@ -855,6 +859,20 @@ def recent_ends(hours: float = 3) -> list:
             if x.get("event") == "end" and (x.get("status") != "unknown" or x.get("slurm")) and time.time() - float(x.get("end") or 0) < hours * 3600:
                 out.append(ended_text(x))
     return sorted(out)
+
+
+def idle_gpus() -> list:
+    """The GPU IDLE lines of runs still open whose spell goes on, from their records: the hourly check writes the news anew."""
+    out = []
+    for f in Path("experiments").glob("E-*/runs/r*/gpu_idle.json"):
+        d = f.parents[2]
+        x = runs(d).get(f"{d.name}-{f.parent.name}")
+        if x and run_state(x)[0] == "live":
+            try:
+                out += [r["line"] for r in json.loads(f.read_text()).values() if r.get("line") and "since" in r and time.time() - r["last"] < 1800]
+            except (OSError, ValueError):
+                pass
+    return out
 
 
 def ended(kind: str, e: str, k: str) -> None:
