@@ -1,0 +1,4 @@
+slurmstepd-n2: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n2: error: Setting TMPDIR to /tmp
+pool 7257 used in pool 4259 left 2997 {'unscreened': (1782, {'Level 5': 802, 'Level 1': 124, 'Level 3': 275, 'Level 4': 325, 'Level 2': 256}), 'capped': (987, {'Level 5': 524, 'Level 3': 127, 'Level 4': 213, 'Level 2': 92, 'Level 1': 31}), 'short': (180, {'Level 2': 71, 'Level 1': 51, 'Level 4': 15, 'Level 3': 39, 'Level 5': 4}), '2-16K': (48, {'Level 5': 18, 'Level 2': 8, 'Level 3': 8, 'Level 4': 10, 'Level 1': 4})}
+written

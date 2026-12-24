@@ -4,3 +4,8 @@ START 1798118162
 [cmp191] F1u: head-writes 399671808; percentiles 50 95 100 over heads: guard share [0.0005, 0.0276, 0.5677], codes changed before RSR [0.0127, 0.0446, 0.227]; share of the correction let through by the grid, percentiles 5 50 95 [0.581, 0.762, 1.003]
 ok
 part 07 rc 0
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[cmp191] F1u: head-writes 369771264; percentiles 50 95 100 over heads: guard share [0.0006, 0.0379, 0.8144], codes changed before RSR [0.0142, 0.0493, 0.2205]; share of the correction let through by the grid, percentiles 5 50 95 [0.58, 0.766, 1.0]
+ok
+part 06 rc 0
+EXIT 0 1798120608

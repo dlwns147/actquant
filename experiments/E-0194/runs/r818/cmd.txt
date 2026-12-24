@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14fz2.sh 0 F1u_00 F1u_m0

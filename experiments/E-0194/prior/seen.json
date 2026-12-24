@@ -1,1 +1,1 @@
-{"at": 367124, "last": "A2, benchmark texts part 0 [gs14 passed over: gs14 GPUs free at 21:33: (none listed = all busy or held by our own runs); this arm is one of many run at once; gs15 paused user 12-21: not used for now]\n"}
+{"at": 401769, "last": "h references on the never-used items sent (HX 3 texts, HC 15). r828 ('chunk none') was my slip in submit.sh, cancelled before it ran. score62.py written before any grade; it runs once when all is in.\n"}

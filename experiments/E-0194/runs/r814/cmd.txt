@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14hy.sh 1 A2u F1u HC

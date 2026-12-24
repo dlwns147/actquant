@@ -1,0 +1,8 @@
+START 1798120794 n97
+[sw194] rows asked 7, switched 7; graph {'captured': 1, 'failed': None, 'replays': 14322}; kernel decode != torch decode in the first step under B: 0 of 3670016 values
+[sw194] ALL CHECKS PASS
+F1u ok
+[sw194] rows asked 10, switched 10; graph {'captured': 1, 'failed': None, 'replays': 14352}; kernel decode != torch decode in the first step under B: 0 of 5242880 values
+[sw194] ALL CHECKS PASS
+F1u2 ok
+EXIT 0 1798122228

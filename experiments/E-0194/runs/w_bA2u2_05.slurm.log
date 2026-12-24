@@ -1,0 +1,5 @@
+START 1798120597 n94
+[cmp191] constants A2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] A2: head-writes 389349888; percentiles 50 95 100 over heads: guard share [0.0014, 0.0362, 0.8301], codes changed before RSR [0.0165, 0.0514, 0.2198]; share of the correction let through by the grid, percentiles 5 50 95 [0.543, 0.788, 1.039]
+ok
+EXIT 0 1798121910

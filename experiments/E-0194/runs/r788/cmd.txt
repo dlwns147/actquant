@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14w2.sh 2 F1u2_02 F1u2_07

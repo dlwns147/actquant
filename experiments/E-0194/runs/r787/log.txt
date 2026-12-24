@@ -1,0 +1,25 @@
+QUEUED gs14:1 1798120092
+START 1798120092
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[sw194] plan B: 6.67 MiB per row beside A; heads narrower / same / wider in B [83, 499, 186]; copy False
+[br185] done {"wall": 1578.7140069007874, "steps": 14442, "rows": 75, "MF": 75, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 24.469894886016846, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/F1.pt", "graph": {"captured": 1, "failed": null, "replays": 14441}, "hook": false}
+[cmp191] F1u: head-writes 300143616; percentiles 50 95 100 over heads: guard share [0.0006, 0.0375, 0.7979], codes changed before RSR [0.014, 0.0491, 0.2207]; share of the correction let through by the grid, percentiles 5 50 95 [0.573, 0.766, 1.002]
+[sw194] rows asked 75, switched 75; graph {'captured': 1, 'failed': None, 'replays': 14441}; kernel decode != torch decode in the first step under B: 0 of 39321600 values
+[sw194] re-encode into 2 bit, same width: 314 heads x 75 rows, relative squared error median 0.01005 p99 0.04074 max 0.09721
+[sw194] re-encode into 2 bit, from wider: 1 heads x 75 rows, relative squared error median 0.09819 p99 0.19710 max 0.19730
+[sw194] re-encode into 3 bit, from narrower: 179 heads x 75 rows, relative squared error median 0.02544 p99 0.03974 max 0.05541
+[sw194] re-encode into 3 bit, same width: 72 heads x 75 rows, relative squared error median 0.00015 p99 0.00165 max 0.02098
+[sw194] re-encode into 3 bit, from wider: 48 heads x 75 rows, relative squared error median 0.03511 p99 0.06869 max 0.09018
+[sw194] re-encode into 4 bit, from narrower: 7 heads x 75 rows, relative squared error median 0.00369 p99 0.00702 max 0.00759
+[sw194] re-encode into 4 bit, same width: 48 heads x 75 rows, relative squared error median 0.00004 p99 0.00064 max 0.00679
+[sw194] re-encode into 4 bit, from wider: 23 heads x 75 rows, relative squared error median 0.00989 p99 0.01738 max 0.02167
+[sw194] re-encode into 6 bit, same width: 55 heads x 75 rows, relative squared error median 0.00001 p99 0.00005 max 0.00010
+[sw194] re-encode into 6 bit, from wider: 11 heads x 75 rows, relative squared error median 0.00061 p99 0.00132 max 0.00144
+[sw194] re-encode into 8 bit, same width: 10 heads x 75 rows, relative squared error median 0.00000 p99 0.00000 max 0.00001
+[sw194] writes under A 390812, under B 33400 (graph counter and kernel counter agree); under B: codes changed by RSR 0.0528, guard share, percentiles 50 95 100 over heads [0.0027, 0.0325, 0.809]; queue entries that differ between the two stores at the end: 39789
+[sw194] heads x rows over the re-encode limit: 4 of 57600 [(14, 10, 18), (52, 14, 17), (57, 12, 12), (64, 4, 29)]
+[sw194] over twice the worst plain one-shot encode of that width: 0
+[sw194] ALL CHECKS PASS
+ok
+part F1u2_01 rc 0
+EXIT 0 1798121692

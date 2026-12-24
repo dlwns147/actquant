@@ -1,0 +1,9 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+7257 Counter({'Level 5': 2193, 'Level 4': 1626, 'Level 3': 1524, 'Level 2': 1348, 'Level 1': 564, 'Level ?': 2})
+{'id': 'mathtrain|counting_and_probability|603', 'bench': 'math', 'idx': '300000', 'user': 'An 8 by 8 checkerboard has alternating black and white squar', 'gold': '73', 'level': 'Level 5', 'subject': 'counting_and_probability'}
+33469 files
+used 7257 fresh 0 Counter()
+listings skipped [('/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0120/results/gs15/items/pool120_info.json', 0), ('/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0120/results/gs15/items/pool120.json', 7257)]
+chosen 0 Counter()
+4f53cda18c2baa0c
