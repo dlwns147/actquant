@@ -3480,3 +3480,17 @@
 {"run_id": "E-0194-r855", "event": "where", "where": "local"}
 {"run_id": "E-0194-r855", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798133648, "from": "log", "start": 1798131568, "gpu_h": 0.5778}
 {"run_id": "E-0194-r859", "event": "snapshot", "code_rev": "464e03d7b6ce29cd"}
+{"run_id": "E-0194-r856", "event": "where", "where": "local"}
+{"run_id": "E-0194-r856", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798134919, "from": "log", "start": 1798131568, "gpu_h": 0.9308}
+{"run_id": "E-0194-r860", "event": "snapshot", "code_rev": "464e03d7b6ce29cd"}
+{"run_id": "E-0194-r858", "event": "where", "where": "local"}
+{"run_id": "E-0194-r858", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798137096, "from": "log", "start": 1798133283, "gpu_h": 1.0592}
+{"run_id": "E-0194-r857", "event": "where", "where": "local"}
+{"run_id": "E-0194-r857", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798137097, "from": "log", "start": 1798133283, "gpu_h": 1.0594}
+{"run_id": "E-0194-r861", "exp": "E-0194", "event": "launch", "launched": "2026-12-25T03:32:06", "host": "gsai-login-2", "gpus": 1, "hours": 0.25, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r861/log.txt", "cmd": "bash experiments/E-0194/code/gs14t66.sh 0 FUr_3", "code_rev": "", "git": "ef7b58d06", "status": "running", "note": "step 66: last part of FUr moved ahead to a free GPU (r860 is stopped after its part 2)", "eta": "2026-12-25T03:47"}
+{"run_id": "E-0194-r861", "event": "started", "pid": 1400001}
+{"run_id": "E-0194-r861", "event": "snapshot", "code_rev": "587f456f66c781a5"}
+{"run_id": "E-0194-r859", "event": "where", "where": "local"}
+{"run_id": "E-0194-r859", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798137315, "from": "log", "start": 1798133648, "gpu_h": 1.0186}
+{"run_id": "E-0194-r860", "event": "where", "where": "local"}
+{"run_id": "E-0194-r860", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 137, "end": 1798137689, "from": "log", "start": 1798134920, "gpu_h": 0.7692}

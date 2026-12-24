@@ -1,2 +1,23 @@
 QUEUED gs14:1 1798133283
 START 1798133283
+[lin191] step 2000: median head norm 0.668, largest 26.1
+[lin191] step 4000: median head norm 0.312, largest 28.3
+[lin191] FU layers 24
+t66_FU_0 ok
+part FU_0 rc 0
+[lin191] step 2000: median head norm 0.682, largest 26.2
+[lin191] step 4000: median head norm 0.312, largest 28.2
+[lin191] FU layers 24
+t66_FU_1 ok
+part FU_1 rc 0
+[lin191] step 2000: median head norm 0.671, largest 26.3
+[lin191] step 4000: median head norm 0.312, largest 28.4
+[lin191] FU layers 24
+t66_FU_2 ok
+part FU_2 rc 0
+[lin191] step 2000: median head norm 0.658, largest 26.3
+[lin191] step 4000: median head norm 0.309, largest 28.6
+[lin191] FU layers 24
+t66_FU_3 ok
+part FU_3 rc 0
+EXIT 0 1798137096

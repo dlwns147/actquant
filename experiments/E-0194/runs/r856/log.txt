@@ -2,3 +2,8 @@ QUEUED gs14:3 1798131568
 START 1798131568
 HCe ok
 part HCe rc 0
+[sw194] rows asked 183, switched 183; graph {'captured': 1, 'failed': None, 'replays': 8266}; kernel decode != torch decode in the first step under B: 0 of 95944704 values
+[sw194] ALL CHECKS PASS
+F1ue ok
+part F1ue rc 0
+EXIT 0 1798134919

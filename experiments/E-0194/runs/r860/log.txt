@@ -1,1 +1,18 @@
 QUEUED gs14:3 1798133283
+START 1798134920
+[lin191] step 2000: median head norm 0.711, largest 26.2
+[lin191] step 4000: median head norm 0.313, largest 28.3
+[lin191] FUr layers 24
+t66_FUr_0 ok
+part FUr_0 rc 0
+[lin191] step 2000: median head norm 0.697, largest 26.4
+[lin191] step 4000: median head norm 0.321, largest 28.4
+[lin191] FUr layers 24
+t66_FUr_1 ok
+part FUr_1 rc 0
+[lin191] step 2000: median head norm 0.693, largest 26.2
+[lin191] step 4000: median head norm 0.322, largest 28.2
+[lin191] FUr layers 24
+t66_FUr_2 ok
+bash: line 4: 1297444 Killed                  ( bash experiments/E-0194/code/gs14t66.sh 3 FUr_0 FUr_1 FUr_2 FUr_3 )
+EXIT 137 1798137689
