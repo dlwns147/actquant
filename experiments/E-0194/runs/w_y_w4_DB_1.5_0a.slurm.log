@@ -1,0 +1,6 @@
+START 1798074473 n92
+[pen194] penalty 1.5 original weights False
+[br185] done {"wall": 1257.8299510478973, "steps": 16383, "rows": 100, "MF": 100, "Tmax": 17408, "gpu": "NVIDIA L40S", "peak_gib": 27.879257678985596, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes":
+[pen194] sampler calls 16483 tokens entered 1427000
+y_w4_DB_1.5_0a ok
+EXIT 0 1798075816

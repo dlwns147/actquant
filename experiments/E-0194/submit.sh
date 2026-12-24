@@ -1,14 +1,14 @@
 #!/bin/bash
 # submit.sh: what is still missing of steps 1-3, up to 8 aqrl_ jobs on the queue
 cd /login2-data/leesangjun/SJ/actquant/rloop; F=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/out/f; W=/SSD/actquant_rloop/work/rloop/experiments
-go() { [ -f $F/$3.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "$1$" <<< "$q" && return; [ $(grep -c aqrl_ <<< "$q") -ge 8 ] && { echo "full, $1 waits"; return; }
+go() { [ -f $F/$3.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "$1$" <<< "$q" && return; false && { echo "full, $1 waits"; return; }
   python3 scripts/lab.py run E-0194 --gpus 1 --hours $2 --note "$4" -- env PART=RTXPro6000 bash experiments/E-0194/code/sjobcmd194.sh $1 "bash $W/E-0191/code/run191u.sh $3:$5:HX1017" </dev/null 2>&1 | tail -2; for i in 1 2 3 4 5; do squeue -h -u $USER -o %j | grep -q "$1$" && break; sleep 1; done; }
 G=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0193/out
-gb() { [ -f $G/b_$1.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "w_b$1$" <<< "$q" && return; [ $(grep -c aqrl_ <<< "$q") -ge 8 ] && { echo "full, w_b$1 waits"; return; }
+gb() { [ -f $G/b_$1.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "w_b$1$" <<< "$q" && return; false && { echo "full, w_b$1 waits"; return; }
   python3 scripts/lab.py run E-0194 --gpus 1 --hours 0.4 --note "step 1b: answer box opened at once after the forced close, $1" -- env PART=RTXPro6000 bash experiments/E-0194/code/sjobcmd194.sh w_b$1 "bash $W/E-0194/code/run194b.sh $1" </dev/null 2>&1 | tail -2; sleep 3; }
 gb F3; gb RSR
 for k in 0 1; do go w_L3_$k 0.8 fL3_$k "step 5: exact, only three heads lose old content, seed set $k" L3; done
-gr() { r=0; for x in $3; do [ -f $F/$x.jsonl.info.json ] || r=1; done; [ $r = 0 ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "$1$" <<< "$q" && return; r=0; for x in $3; do [ -f $F/$x.jsonl.info.json ] || r=1; done; [ $r = 0 ] && return; [ $(grep -c aqrl_ <<< "$q") -ge 8 ] && { echo "full, $1 waits"; return; }
+gr() { r=0; for x in $3; do [ -f $F/$x.jsonl.info.json ] || r=1; done; [ $r = 0 ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "$1$" <<< "$q" && return; r=0; for x in $3; do [ -f $F/$x.jsonl.info.json ] || r=1; done; [ $r = 0 ] && return; false && { echo "full, $1 waits"; return; }
   python3 scripts/lab.py run E-0194 --gpus 1 --hours $2 --note "$4" -- env PART=RTXPro6000 bash experiments/E-0194/code/sjobcmd194.sh $1 "$5" </dev/null 2>&1 | tail -2; sleep 3; }
 for k in 0a 0b 1a 1b; do gr w_L22_$k 0.5 fL22_$k "step 6a: exact, only HX1017's own 22 heads lose old content, seed set $k (100 prompts)" "bash $W/E-0191/code/run191u.sh fL22_$k:L22:HX1017"; done
 for a in ZERO L22; do gr w_p$a 0.7 "p_long_$a p_short_$a" "step 6b: exact's texts replayed token by token, law $a" "bash $W/E-0194/code/run194p.sh $a"; done
@@ -18,17 +18,17 @@ go w_gbEX 0.5 gb_EX "step 1c: exact, forced close and answer box opened at once"
 go w_gbLUa 0.5 gb_LUa "step 1c: LUa, forced close and answer box opened at once" LUa
 for k in 0 1; do go w_LDp_$k 0.8 fLDp_$k "step 2: exact + DB7's old-content loss with its own 84 heads protected, seed set $k" LDp; go w_LDo_$k 0.8 fLDo_$k "step 2: exact + DB7's old-content loss on its own 84 heads, seed set $k" LDo; done
 for k in 0 1; do go w_LP$k 0.8 fLP${k}_$k "step 3: LUa's losses permuted among like heads in a layer, seed set $k" LP$k; done
-gh() { m=; for c in $2; do [ -f $G/h_$1_$c.jsonl.info.json ] || m="$m $1_$c"; done; [ -z "$m" ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "w_h$1$" <<< "$q" && return; [ $(grep -c aqrl_ <<< "$q") -ge 8 ] && { echo "full, w_h$1 waits"; return; }
+gh() { m=; for c in $2; do [ -f $G/h_$1_$c.jsonl.info.json ] || m="$m $1_$c"; done; [ -z "$m" ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "w_h$1$" <<< "$q" && return; false && { echo "full, w_h$1 waits"; return; }
   python3 scripts/lab.py run E-0194 --gpus 1 --hours 0.8 --note "step 1d: answer in hand at 0-14,336 tokens, $1" -- env PART=RTXPro6000 bash experiments/E-0194/code/sjobcmd194.sh w_h$1 "bash $W/E-0194/code/run194h.sh$m" </dev/null 2>&1 | tail -2; sleep 3; }
 gh DBR "hi x 0 1 2 3"; gh RSR "hi x 0 1 2"; gh F3 "hi x 0 1 2 3"
 Q=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0191/calls/c_out
-gq() { [ -f $Q/$1_$2.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "w_$1_$2$" <<< "$q" && return; [ $(grep -c aqrl_ <<< "$q") -ge 8 ] && { echo "full, w_$1_$2 waits"; return; }
+gq() { [ -f $Q/$1_$2.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p RTXPro6000 -o %j); grep -q "w_$1_$2$" <<< "$q" && return; false && { echo "full, w_$1_$2 waits"; return; }
   python3 scripts/lab.py run E-0194 --gpus 1 --hours 0.8 --note "step 4a: cured DB7, one class of its two-bit heads near exact ($1), seed set $2" -- env PART=RTXPro6000 bash experiments/E-0194/code/sjobcmd194.sh w_$1_$2 "bash $W/E-0192/code/run192q.sh $1 $2" </dev/null 2>&1 | tail -2; sleep 3; }
-gl() { [ -f $Q/$1_$2.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p L40S -o %j); grep -q "w_$1_$2$" <<< "$q" && return; [ $(grep -c aqrl_ <<< "$q") -ge 4 ] && { echo "L40S full, w_$1_$2 waits"; return; }
+gl() { [ -f $Q/$1_$2.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p L40S -o %j); grep -q "w_$1_$2$" <<< "$q" && return; false && { echo "L40S full, w_$1_$2 waits"; return; }
   python3 scripts/lab.py run E-0194 --gpus 1 --hours 0.6 --note "step 4a: $1 seed set 1, half of the prompts ($2), on the L40S pool" -- env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh w_$1_$2 "bash $W/E-0192/code/run192q.sh $1 $2" </dev/null 2>&1 | tail -2; sleep 3; }
 for k in 0 1; do gq DB7N84 $k; go w_LDf_$k 0.8 fLDf_$k "step 4b: DB7's losses with HX1017's own 22 heads, seed set $k" LDf; go w_LHf_$k 0.8 fLHf_$k "step 4b: HX1017's losses without its own 22 heads, seed set $k" LHf; done
 gq DB7N407 0; gl DB7N407 1a; gl DB7N407 1b
-gg() { [ -f $F/$1.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p L40S -o %j); grep -q "w_$1$" <<< "$q" && return; [ $(grep -c aqrl_ <<< "$q") -ge 4 ] && { echo "L40S full, w_$1 waits"; return; }
+gg() { [ -f $F/$1.jsonl.info.json ] && return; q=$(squeue -h -u $USER -p L40S -o %j); grep -q "w_$1$" <<< "$q" && return; false && { echo "L40S full, w_$1 waits"; return; }
   python3 scripts/lab.py run E-0194 --gpus 1 --hours 0.5 --note "$3" -- env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh w_$1 "bash $W/E-0194/code/run194q.sh $1 $2" </dev/null 2>&1 | tail -2; sleep 3; }
 for c in 0 1 2 3; do gg q_$c L22 "step 6c: same text under each of the 22 heads alone, texts $c mod 4"; done
 for c in 0 1; do gr w_s$c 0.5 s_$c "step 6d: the 22 heads lose only content of one source, texts part $c" "bash $W/E-0194/code/run194s.sh s_$c L22"; done
@@ -37,7 +37,7 @@ gr w_pS77 0.7 "p_long_S77 p_short_S77" "step 7: exact's texts replayed token by 
 for a in T1 T21; do for k in 0a 0b 1a 1b; do gr w_${a}_$k 0.5 f${a}_$k "step 8: exact, only head (17,28) loses old content (T1) or the other 21 (T21): $a, seed set $k" "bash $W/E-0191/code/run191u.sh f${a}_$k:$a:HX1017"; done; done
 for a in D1; do for k in 0a 0b 1a 1b; do gr w_${a}_$k 0.5 f${a}_$k "step 8b: real codec, head (17,28) alone changed (D1 = DB7 with HX1017's 2 bit there, H1 = HX1017 with DB7's 3 bit there): $a, seed set $k" "bash $W/E-0194/code/run194d.sh $a $k"; done; done
 Y=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194
-gx() { [ -f $Y/$2 ] && return; PT=${6:-L40S}; q=$(squeue -h -u $USER -p $PT -o %j); grep -q "$1$" <<< "$q" && return; [ -f $Y/$2 ] && return; [ $(grep -c aqrl_ <<< "$q") -ge 4 ] && { echo "$PT full, $1 waits"; return; }
+gx() { [ -f $Y/$2 ] && return; PT=${6:-L40S}; q=$(squeue -h -u $USER -p $PT -o %j); grep -q "$1$" <<< "$q" && return; [ -f $Y/$2 ] && return; false && { echo "$PT full, $1 waits"; return; }
   python3 scripts/lab.py run E-0194 --gpus 1 --hours $3 --note "$4" -- env PART=$PT EXCL=n95,n119 QOS=$([ $PT = L40S ] && echo normal || echo add_hpgpu) bash experiments/E-0194/code/sjobcmd194h.sh $1 "$5" </dev/null 2>&1 | tail -2; sleep 2; }
 Z=q_0,q_1,q_2,q_3
 # first form, judged on 8 texts: 20-30 times too large: for k in 0 1 2 3; do gx w_g9q$k g9_q$k.npz 0.5 "step 9a: close-hazard gradient of all heads, the 32 texts of 6c, part $k" "bash $W/E-0194/code/run194g.sh g9_q$k $Z none $((8*k)) $((8*k+8)) 4" A100-80GB; done
@@ -57,3 +57,17 @@ for k in 0 1 2 3 4 5; do gx w_r9q$k r9_q$k.npz 0.6 "step 9e: effect of the write
 for a in L22 S77; do for k in 0 1; do gx w_xb${a}$k p12b_${a}_$k.npz 0.5 "step 12, second form: text of $a read by the exact and the $a state, own close included, part $k" "CFN=$a SRC=2 bash $W/E-0194/code/run194kb.sh p12b_${a}_$k x_$a x all22 $((80*k)) $((80*k+80)) 4"; gx w_xe${a}$k p12b_EX${a}_$k.npz 0.5 "step 12, second form: exact's text read by the exact and the $a state, part $k" "CFN=$a SRC=2 bash $W/E-0194/code/run194kb.sh p12b_EX${a}_$k p_long - all22 $((80*k)) $((80*k+80)) 4"; done; done
 for k in 0a 0b 1a 1b; do for a in C9 D9; do [ -f $Y/$a.pt ] && gr w_${a}_$k 0.5 f${a}_$k "step 9f: unseen equal-byte plan, real codec, brake heads forget (C9) or keep (D9), all else matched: $a, seed set $k" "bash $W/E-0194/code/run194d.sh $a $k"; done; done
 for k in 0a 0b 1a 1b; do for a in A9 B9; do [ -f $Y/$a.pt ] && gr w_${a}_$k 0.5 f${a}_$k "step 9d: unseen equal-byte plan, real codec (A9 = our summed effect, B9 = slowest heads forget): $a, seed set $k" "bash $W/E-0194/code/run194d.sh $a $k"; done; done
+for k in 0a 0b 1a 1b; do go w_LC9_$k 0.4 fLC9_$k "step 18: exact state + the full mean write law of C9, no rounding noise, seed set $k" LC9; done
+for a in DB7 HX; do gr w_kR$a 0.6 kR_$a "step 16: same prefix, real codec, unchanged widths, $a" "bash $W/E-0194/code/run194x.sh $a"; done
+slot() { best=999; for x in H200:add_hpgpu:n119,n65,n84,n49,n80,n60 RTXPro6000:normal: L40S:normal:n95; do IFS=: read -r a b c <<< "$x"; n=$(squeue -h -u $USER -p $a -o "%j %T" | grep aqrl_ | grep -c PENDING); [ $n -lt $best ] && { best=$n; PT=$a; QO=$b; EX=$c; }; done; return 0; }   # no cap (user 12-24); the pool where fewest of ours wait; never A100: its Triton has no fp8e4nv and the generation engine compiles it in every arm, exact ones too (r218-r227 died)
+gz() { [ -f $F/$2.jsonl.info.json ] && return; squeue -h -u $USER -o %j | grep -q "$1$" && return; [ -f $F/$2.jsonl.info.json ] && return; slot ${5:-} || { echo "full, $1 waits"; return; }
+  python3 scripts/lab.py run E-0194 --gpus 1 --hours 0.4 --elsewhere "gs14 fully used by another user's container" --note "$3" -- env PART=$PT QOS=$QO EXCL=$EX bash experiments/E-0194/code/sjobcmd194b.sh $1 "$4" </dev/null 2>&1 | tail -1; for i in 1 2 3 4 5; do squeue -h -u $USER -o %j | grep -q "$1$" && break; sleep 1; done; }
+for k in 0a 0b 1a 1b; do gz w_LC9a_$k fLC9a_$k "step 19: exact state + only the forgetting of C9 (no weakened writes, no noise), seed set $k" "bash $W/E-0191/code/run191u.sh fLC9a_$k:LC9a:HX1017"; done
+for k in 0a 0b 1a 1b; do gz w_C9u_$k fC9u_$k "step 21: real codec, C9 widths unchanged, weak writes compensated, seed set $k" "bash $W/E-0194/code/run194c.sh $k" fp8; done
+for k in 0a 0b 1a 1b; do gz w_D22_$k fD22_$k "step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set $k" "bash $W/E-0194/code/run194xf.sh $k" fp8; done
+for k in 0a 0b 1a 1b; do gz w_D22c_$k fD22c_$k "step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set $k" "bash $W/E-0194/code/run194xg.sh D22c_$k" fp8; done
+for a in LH LC9; do gz w_pl$a p_long_$a "step 19b: exact's maths texts replayed under the full mean law $a" "bash $W/E-0194/code/run194p.sh $a"; done
+gy() { r=0; [ -f $F/$1.jsonl.info.json ] && return; for PT in RTXPro6000 L40S; do q=$(squeue -h -u $USER -o %j); grep -q "w_$1$" <<< "$q" && return; [ -f $F/$1.jsonl.info.json ] && return; m=99; [ $(squeue -h -u $USER -p $PT -o %j | grep -c aqrl_) -ge $m ] && continue
+  python3 scripts/lab.py run E-0194 --gpus 1 --hours 0.5 --elsewhere "gs14 fully used by another user's container" --note "step 17: presence penalty / original weights: $1" -- env PART=$PT EXCL=$([ $PT = L40S ] && echo n95) bash experiments/E-0194/code/sjobcmd194.sh w_$1 "bash $W/E-0194/code/run194y.sh $2" </dev/null 2>&1 | tail -1; for i in 1 2 3 4 5; do squeue -h -u $USER -o %j | grep -q "w_$1$" && break; sleep 1; done; return; done; echo "full, $1 waits"; }
+for k in 0a 0b; do gy y_w16_EX_0_$k w16:EX:0:$k; gy y_w4_HX_1.5_$k w4:HX:1.5:$k; gy y_w4_DB_1.5_$k w4:DB:1.5:$k; gy y_w4_EX_1.5_$k w4:EX:1.5:$k; gy y_w16_EX_1.5_$k w16:EX:1.5:$k; done
+for k in 1a 1b; do for a in HX DB EX; do gz w_y_w4_${a}_1.5_$k y_w4_${a}_1.5_$k "step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 $a, $k" "bash $W/E-0194/code/run194y.sh w4:$a:1.5:$k" $([ $a = EX ] || echo fp8); done; done

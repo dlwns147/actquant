@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14w194.sh 0 'MFN=8 bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194w.sh EE 07'

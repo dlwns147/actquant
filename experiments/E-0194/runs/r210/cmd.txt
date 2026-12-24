@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh w_ref_w4 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194ref.sh w4'

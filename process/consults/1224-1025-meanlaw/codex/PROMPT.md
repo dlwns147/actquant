@@ -1,0 +1,7 @@
+You are the research partner; my view of the next step is in plan_tail.md (steps 19, 20), judge it freely. Question of the user: WHY is the bit plan HX1017 the best equal-byte state plan, and what solution follows?
+New: C9 (built to forget in the "brake" heads, noise sum matched) closes 36.2 against 47.2 of HX1017 in the real codec. In the EXACT state with only each plan's mean write law (a = loss of old content; b, c = writes land too weakly), no rounding noise: C9 31.2, HX1017 44.5. So noise placement (your first choice and mine) is not it; the mean law is. Step 9 predicted equal closing from summed gradients on forced exact-model texts.
+Also: same prefix in the real codec, step16.txt; A9 against B9, score_A9B9.txt.
+At most 400 words, plain:
+1. Most likely reason the summed effect misses 13 points: rank (a) weak writes hurt far more in free generation than on forced text (slower progress, other text), (b) forgetting effects do not add, (c) a law borrowed from W5S heads, (d) other. Use the numbers.
+2. Is step 19 the right separator? A better or cheaper one?
+3. If weak writes are the second factor: the solution that follows at equal bytes (we already have a compensation of weak writes at unchanged widths that raised W5S by 14 points closing; forgetting can be set apart from the width at no bytes). State the smallest decisive test against HX1017 and what published work is nearest.

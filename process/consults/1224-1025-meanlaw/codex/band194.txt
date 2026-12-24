@@ -1,0 +1,12 @@
+n2
+HX1017  closed  47.2 | cost by band  2.91  1.88  1.24  6.03 | widths changed from HX in 10-17: 0 bits in 10-17 729
+HG7     closed  45.8 | cost by band  2.42  1.88  0.79  5.09 | widths changed from HX in 10-17: 0 bits in 10-17 729
+DB7     closed  33.8 | cost by band  3.50  2.91  1.11  7.52 | widths changed from HX in 10-17: 100 bits in 10-17 679
+W5S     closed  30.8 | cost by band  6.67  2.34  1.80 10.81 | widths changed from HX in 10-17: 126 bits in 10-17 808
+W5E     closed  31.2 | cost by band  3.10  2.34  1.80  7.24 | widths changed from HX in 10-17: 126 bits in 10-17 808
+A9      closed  41.0 | cost by band  4.91  2.38  1.34  8.62 | widths changed from HX in 10-17: 70 bits in 10-17 748
+B9      closed  39.8 | cost by band  4.57  2.23  1.85  8.64 | widths changed from HX in 10-17: 81 bits in 10-17 759
+C9      closed  36.2 | cost by band  5.20  2.24  1.74  9.19 | widths changed from HX in 10-17: 64 bits in 10-17 754
+D9      closed  32.2 | cost by band  3.99  2.47  1.68  8.14 | widths changed from HX in 10-17: 80 bits in 10-17 739
+all nine {'0-9': (-0.47, -0.47), '10-17': (-0.61, -0.72), '18-23': (-0.54, -0.63), '0-23': (-0.48, -0.64)}
+four unseen {'0-9': (0.4, 0.56), '10-17': (-0.4, -0.53), '18-23': (-0.2, -0.34), '0-23': (0.2, 0.37)}

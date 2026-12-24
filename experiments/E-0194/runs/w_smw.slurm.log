@@ -1,0 +1,17 @@
+START 1798073823 n98
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[br185] admitted 8 rows 2s
+[conv126] first call (8, 8192, 1) (8, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[br185] 72s steps 1 live 8 0.01 steps/s
+[br185] done {"wall": 76.74029183387756, "steps": 299, "rows": 8, "MF": 8, "Tmax": 1024, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 298}, "hook": false}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/dec194.py", line 18, in <module>
+    BN.install=install;BN.EI.build=build;BN.main();c=[float(DL[j][1]) for j in DL];print(f'[dec194] layers {len(c)} steps {build.s.n} applied {min(c):.0f} to {max(c):.0f}',flush=True);assert len(c)==24 and min(c)>=build.s.n-2
+                                                                                                                                               ^^^^^^
+ValueError: min() iterable argument is empty
+[d170] DM 1 joins {"rows": 8, "layers_checked": 192} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+EXIT 1 1798073969

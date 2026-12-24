@@ -11,8 +11,7 @@ facts here; research state stays in the other files. -->
 - Project root: /login2-data/leesangjun/SJ/actquant/rloop (Python: .venv/bin/python); code + data: /login2-data/leesangjun/SJ/actquant/search, search_tf5
 - Claude binary: auto
 - Compute (D-064): the First GPUs, then shared = Slurm as much as needed (jobs aqrl_*, pools in site notes; no sacct; 64 GPU-h per experiment, no total); never other servers
-- Shared queue: Slurm, per-user limits not readable (sacctmgr denied): keep up to 4 aqrl_ jobs queued or running per
-  pool (own rule, not the user's; RTXPro6000: 8 since 12-23 18:40, user "늘려봐"), filled with gated work: 80 GB+ `-p A100-80GB,H200 -q add_hpgpu`; `-p H200-ZT,H200-PCIe-ZT,B200-ZT -q zt`;
+- Shared queue: Slurm: NO own cap on the number of aqrl_ jobs in any pool (user 12-24 10:38: "제한안해도 된다고"; replaces 4 / 8 / 12 per pool), filled with gated work: 80 GB+ `-p A100-80GB,H200 -q add_hpgpu`; `-p H200-ZT,H200-PCIe-ZT,B200-ZT -q zt`;
   `-p RTXPro6000 -q normal` (tf5 image via experiments/E-0098/code/slurm98.sbatch: bitwise equal to gs15); 48 GB pool only
   when nothing bigger fits. E-0098 exec_5: H200 does NOT reproduce gs15 (token splits at small margins, dNLL order flips):
   any run compared with gs15 rows goes to RTXPro6000 only
@@ -22,6 +21,7 @@ facts here; research state stays in the other files. -->
 - Job scratch: /local-data/user-data/leesangjun/job_<job id> on each compute node (cluster admin notice 12-16): Slurm jobs write logs, outputs and caches there (`#SBATCH --output=/local-data/user-data/%u/job_%j/slurm/%x_%j.out`, example /shared-data/example/sbatch_example.sh) and copy only the log and needed results back at exit (trap EXIT). gs15 runs are unaffected.
 - Admin warning 12-21 20:1x (jobs 1863330, 1863355 wrote Slurm logs to /login2-data): EVERY sbatch uses -o /local-data/user-data/%u/job_%j/slurm/%x_%j.out and copies the log to the login disk once in its EXIT trap (pattern: E-0185 code/sjob185.sh + slurm185.sbatch); no streaming writes to /login2-data from jobs.
 - n95 (L40S) 12-23 00:18: job 1873209 died of a CUDA uncorrectable ECC error (one GPU, index not known). Exclude n95 for our jobs (--exclude=n95, E-0189 code/sjobcmd189x.sh) until a job of ours runs clean there.
+- A100 (any node) 12-24: no fp8e4nv in Triton there: every run of the generation engine (br185 / br190 / lin191 / res194 / pen194), exact-state arms and token replays too, dies after 3 to 6 min. Use H200, RTXPro6000, L40S. The gradient / law replays of steps 9-12 (run194t, run194k) did run on A100.
 - n119 (A100-80GB) 12-24: two jobs of ours (r57 07:12, r80 07:28) died of a CUDA "invalid access of peer GPU memory over nvlink or a hardware error". Exclude n119 until a job of ours runs clean there.
 - Assets: /data-store1/leesangjun/SSD/SJ/actquant_rloop/<E> (files > 50 MB); images /data-store1/leesangjun/images (tf5:
 - /data-store1 has a 2,000 GB user quota (`quota -s`); it filled on 2026-12-23 05:44 and a job died in torch.save. Check it before writing records; large temporary files go to node-local /tmp. Again 12-23 19:56 (6 jobs lost): finished records are parked in /login2-home/leesangjun/actquant_rloop_parked/ (same relative path; home quota 100 GB).

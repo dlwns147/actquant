@@ -15,4 +15,5 @@ def build(*a,**k):
         step.n+=1;return st(sl,t,m)
     step.n=0;e.step=step;build.s=step;return e,c
 if __name__=='__main__':
+    if not any('rsr' in a for x in __import__('json').load(open(sys.argv[sys.argv.index('--spec')+1]))['rows'] for t in x.get('sched',[]) for a in t[1]): s0=BN.ls126.step_ls;BN.ls126.step_ls=step_dec   # exact rows only: br190 does not call install()
     BN.install=install;BN.EI.build=build;BN.main();c=[float(DL[j][1]) for j in DL];print(f'[dec194] layers {len(c)} steps {build.s.n} applied {min(c):.0f} to {max(c):.0f}',flush=True);assert len(c)==24 and min(c)>=build.s.n-2

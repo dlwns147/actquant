@@ -1,0 +1,6 @@
+START 1798075356 n98
+[pen194] penalty 1.5 original weights False
+[br185] done {"wall": 786.8882982730865, "steps": 16383, "rows": 100, "MF": 100, "Tmax": 17408, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 27.879257678985596, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0
+[pen194] sampler calls 16483 tokens entered 1105111
+y_w4_DB_1.5_0b ok
+EXIT 0 1798076215

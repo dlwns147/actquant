@@ -1,0 +1,1 @@
+env PART=L40S QOS=normal EXCL=n95 bash experiments/E-0194/code/sjobcmd194b.sh w_y_w4_HX_1.5_1b 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194y.sh w4:HX:1.5:1b'

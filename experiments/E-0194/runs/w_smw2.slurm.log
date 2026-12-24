@@ -1,0 +1,10 @@
+START 1798074124 n98
+[dec194] layer 0 gate log (256,) torch.float32 heads 0
+[dec194] layer 23 gate log (256,) torch.float32 heads 4
+[dec194] layers 24 steps 299 applied 299 to 299
+smoke_EE ok
+[dec194] layer 0 gate log (256,) torch.float32 heads 0
+[dec194] layer 23 gate log (256,) torch.float32 heads 4
+[dec194] layers 24 steps 299 applied 299 to 299
+smoke_RSR ok
+EXIT 0 1798074369

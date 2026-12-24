@@ -168,3 +168,51 @@ A9 - B9 rests to 86 % on heads above 2 bits (weakened writes): it judges the sum
 Run: as step 9d. PREDICTED if closed(C9) - closed(D9) has its CI above 0 and is >= +5; REFUTED if its CI is below +5; then the user is told that the forgetting account does not explain the plan in the real codec.
 Use: right answers per attempt C9 - D9, CI above 0. Forecast: closed +10, right +6; D9 near DB7 (34-38), C9 near HX1017 (45-50).
 Step 9d (A9 / B9) keeps its frozen rule but is read as a test of the calculation for weakened writes.
+
+## Step 15: first test of a solution: the ROOM left for bit allocation once forgetting is set on purpose (frozen 2026-12-24 09:50, before any scored output; user 09:29 'propose the solution too'; process/consults/1224-0935-solution, process/prior/k1)
+Forgetting as published (2612.29580, slowest 10 % of heads, factor not given there): decay 5 % per generated token in the 77 heads, no bytes, code/dec194.py, the same in both arms. EEf = exact state, RSRf = the 7 MB plan HX1017 (codec of its record, 'rsr'). Items: 88 MATH + 546 ZebraLogic, KV 3 bit, cap 16,384, one seed, paired with the recorded runs without it (EE, RSR). Runs on Slurm RTX PRO 6000 (gs14 was free for minutes only: balatro took all 8 GPUs back at 09:47).
+Read: right answers. ROOM = EEf - RSRf. NO ROOM for state bit allocation if its CI is below +2; ROOM if CI above 0 and >= +2; else open.
+ HARM on puzzles if EEf - EE on ZebraLogic has its CI below 0: then forgetting must wait or be chosen by head.
+ Also RSRf - RSR: what the published idea gives our best plan for free.
+Forecast: MATH EEf +8, RSRf +4; ZebraLogic EEf -2, RSRf -2; ROOM +2, open. Budget 16 x 0.35 = 5.6 GPU-h.
+Amendment to step 15 (12-24 09:52, before any scored output; review 1224-0945, B1, D2): what dec194.py does is OUR FIXED DECAY (5 % per token off the gate of the 77 slowest heads), not the published head-scaled decay and not arm S77 (which spares the 8-write queue); it is named so. Before scoring: the change of the readout against S77's law on identical writes, and the achieved retention per head in both arms (the 7 MB plan already forgets in 2-bit heads: double forgetting could hurt it, so only 'under 2 points' is safe to read from ROOM). Four cells, not two: FP16 / 7 MB state x KV 3 / 2 bit, per task, right answers also split at 9,728 tokens. NO ROOM must hold on each task. Runs after step 16.
+
+## Step 16: does forgetting rescue DB7 at UNCHANGED widths in the real codec? (frozen 2026-12-24 09:56, before any output; review 1224-0945 D1)
+Prefixes, samples, 1,024 free tokens of step 13 (44 maths prompts x 4). Real codec, DB7 + rsr: D0 unchanged; D22 = HX1017's own 22 heads lose a(HX1017) - a(DB7) more old content per write (column scales of the stored matrix, queue untouched, no bytes); D22c = the same amounts in control heads (same layer, nearest native memory, >2 bit in DB7; 6 of them among the 77 slowest and longer-lived in the median, 180 against 86 writes, so the control is not handicapped by the published rule). Reference HX = HX1017 + rsr. code/res194.py, mk194u.py.
+Check first (smoke, 12 rows): realised extra loss within 25 % of the asked one in the 22 / control heads, rest of the error not up by more than 10 %, else no reading.
+ RESCUE if closed(D22) - closed(D0) and closed(D22) - closed(D22c) both have CI above 0. Share of the gap = (D22 - D0) / (HX - D0). NOT if D22 - D0 has its CI below +5: then write precision, not forgetting, carries DB7's lack in the real codec.
+Forecast: D0 9, D22 21, D22c 13, HX 22. Budget 1.2 GPU-h. After RESCUE: free runs, right answers.
+
+## Step 17: the model card's presence penalty, and the original weights (frozen 2026-12-24 09:56, before any output; user question 09:53; Codex process/consults/1224-0955-presence/answer.md)
+200 development prompts (160 maths, 40 structured), first seed set, cap 16,384 unchanged. New: W4 exact state / HX1017 / DB7 with penalty 1.5 (code/pen194.py; generated tokens only, once per id); ORIGINAL BF16 weights, exact state, penalty 0 and 1.5. Zero runs of W4 are on file (same seeds).
+Primary: change of right answers HX1017 - DB7 from 0 to 1.5. Prompt bootstrap: SAMPLER MATTERS if its CI excludes 0 and the change is >= 5 points; ROBUST if the CI is inside +-5; else more seeds before a claim. Also: right, unfinished, broken answers, per arm; W4 against original weights (unfinished).
+Use: 1.5 becomes a second reported condition for the goal if right answers rise in the 7 MB arms with CI above 0 and no task falls; the records at 0 stay. Whatever the result, the cause question keeps its own condition (0).
+Forecast: unfinished on maths, original weights 45, W4 exact 69 -> 35 with 1.5, HX1017 65 -> 32, DB7 78 -> 42; gap in right answers halves. Budget 5 x 1.0 = 5 GPU-h.
+
+## Step 18: why does C9 stay 11 points below HX1017? (frozen 2026-12-24 10:00, before any output; agreed with Codex, process/consults/1224-1000-c9/answer.md)
+C9 (summed effect +3.9) should have equalled HX1017 (+3.6): 36.2 against 47.2 closed. Exact state + the FULL mean write law of C9 (a, b, c; no rounding noise), 200 prompts x 2 seeds; the same arm of HX1017 is on file (LH 44.5; DB7's LD 35.0: both within 3 points of the real codec). LC9's law is put together from the measured plans (HX1017, DB7, W5S), not measured inside C9.
+Contrast R = 11.0 - [closed(LH) - closed(LC9)], prompt bootstrap over all four arms.
+ NOISE (the rounding rest hits heads where it hurts, though its sum is matched) if R > 5.5 with CI above 0. MEAN LAW (the effects do not add up, or E was fitted to its 74 texts) if LH - LC9 > 5.5 with CI above 0. Else open.
+Limit: the law was too harsh for the W plans (LW 16.8 against 30.8 real), so a LC9 far below 36 is not read as MEAN LAW.
+Forecast: LC9 41 (gap 3.5): NOISE. Then LD9. Budget 1.4 GPU-h.
+
+## Step 19: which part of C9's mean law takes the closing away? (frozen 2026-12-24 10:23, after step 18: MEAN LAW, LH - LC9 +13.2 [9.2, 17.8], noise contrast -2.2 [-8.0, 3.2])
+The law has two parts: old content is lost (a; helps closing), writes land too weakly (b, c; 3-4 bit heads). HX1017: both 44.5, forgetting alone LHa (on file, E-0192). LC9a = exact state + only C9's forgetting. 200 prompts x 2.
+ WEAK WRITES (C9 forgets as well as HX1017 but pays more for weak writes) if |LHa - LC9a| CI upper bound < 7 and LC9a - LC9 is larger than LHa - LH with CI above 0. FORGETTING DOES NOT ADD UP if LHa - LC9a > 5.5 with CI above 0. Else open.
+Forecast: LC9a 54, i.e. WEAK WRITES (E-0192: curing weak writes gave W5S +14; C9 takes 102 heads from W5S). My step 18 forecast (noise) was wrong. Budget 1.4.
+
+## Step 20: DB7 + forgetting at unchanged widths, natural run (frozen 2026-12-24 10:23, after step 16, OPEN: D22 - D22c +10.2 [2.8, 18.8], D22 - D0 +5.1 [-1.1, 11.9], HX - D0 +5.7 [-1.1, 12.5])
+Step 16 shows no clear gap between DB7 and HX1017 from the same prefix, so DB7's lack is mostly made earlier. Real codec, DB7 + D22, 200 prompts x 2, against DBR (33.8 / 13.4) and RSR (47.2 / 21.2).
+ USEFUL if closed and right both rise with CI above 0. NOT if closed has its CI below +5. If USEFUL: the control heads D22c next. Forecast closed +7, right +4. Budget 1.4.
+Amendment to step 19 (12-24 10:25, no output of LC9a read; Codex process/consults/1224-1025-meanlaw): the reference on file is LHa 49.8 closed (I had 58 in mind, that is LUa), LH 44.5; my forecast for LC9a becomes 46. The rule's 5.5 and 7 overlap: the reading is the joint bootstrap split of 13.2 into the forgetting part (LHa - LC9a) and the rest (weak writes and interactions); a part is named the main one only if it is over half with CI above 0.
+Step 19b: exact's maths texts (p_long, 160) replayed under LH and LC9: forced difference of the closing chance. Step 9 predicted about 0 between HX1017 and C9. GRADIENT AT FAULT if LH - LC9 on the same texts is over 5 points with CI above 0; else the gap is made through the text (slower or other progress), then cross-reading as in step 12. Budget 1.4.
+Step 21 (after 19): C9 at unchanged widths with the known compensation of weak writes, real codec, against C9 and HX1017, by right answers.
+
+## Step 21: are weak writes the second factor in the REAL codec? (frozen 12-24 10:25, before output of 19, 19b, 21)
+Why needed: a law arm that agrees with the codec can agree by chance (DB7: law 35.0, codec 33.8, yet curing its weak writes gave 33.2). So the mean-law verdict of step 18 has to survive a cure. C9, widths and forgetting unchanged, weak writes compensated (constants of HX1017_u2 / DB7_u1 / W5S_u2 by head). On file: HX1017 cured 50.8 / 25.9, W5S cured 45.0 / 21.2 (uncured 30.8), C9 36.2 / 14.7. 200 prompts x 2.
+ SECOND FACTOR if C9u - C9 >= +5.5 closed (half the gap) with CI above 0. NOT if its CI is below +5.5. Use: right answers C9u - C9 CI above 0; C9u against HX1017.
+Forecast: C9u 47 / 22. Budget 1.5 GPU-h.
+Amendment to steps 19b and 21 (12-24 10:28, no output of either read; partner p8, both points taken): step 21 is judged by the change of the GAP, (C9u - C9) - (HX1017 cured - HX1017) (the cure also gives HX1017 +3.5): SECOND FACTOR if that is >= +5.5 closed with CI above 0; NOT if its CI is below +5.5; forecast +7. Same for right answers (reported). Step 19b: a large same-text gap means the gradient is at fault; a small one leaves the cause open until LH's and LC9's own texts are cross-read with step 12's calibration.
+Step 17: 'original' = original weights and state but KV at 3 bit: one more arm with an uncompressed KV cache is needed to answer the user's question.
+
+Amendment to step 17 (12-24 10:40, first seed set read): change of right answers HX1017 - DB7 from penalty 0 to 1.5 = -8.75 [-17.5, 0.0]: the CI touches 0 and is not inside +-5, so the frozen rule asks for more seeds. Second seed set (1a, 1b) for W4 HX1017, DB7, exact at 1.5; zero runs are on file. Verdict by the same rule on the per-prompt mean of both seed sets, read once, no third set.

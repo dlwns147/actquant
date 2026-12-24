@@ -1,0 +1,1 @@
+env PART=A100-80GB,H200 QOS=add_hpgpu EXCL=n119,n65,n84,n49,n80,n60 bash experiments/E-0194/code/sjobcmd194b.sh w_D22c_1a 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194xg.sh D22c_1a'

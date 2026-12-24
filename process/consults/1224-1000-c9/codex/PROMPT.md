@@ -1,0 +1,8 @@
+You are the research partner; my view is withheld. Files: plan.md (steps 9e, 9f, 12, 13, 13b, 14, 16), log.md, step9e.txt, step9f_plans.txt, score_C9D9.txt.
+The user's question: WHY is the bit plan HX1017 best among equal-byte state plans (its middle layers 10-17 were picked by accuracy)? Account so far: some heads hold old thinking and lower the chance of closing; HX1017's 2-bit heads make them forget.
+New: two unseen plans built from that account, same bytes, same number of heads per width, matched total standing noise. C9 has MORE predicted closing effect in its 2-bit heads (+5.0) than HX1017 (+3.8), total +3.9 against +3.6. Real codec, 200 prompts x 2: closed C9 36.2, D9 32.2 (+4.0 [0.5, 7.5]), DB7 33.8, HX1017 47.2 (C9 - HX1017 -11.0 [-15.8, -6.8]).
+So the account orders C9 over D9 but does not explain HX1017 over C9.
+Answer in at most 450 words, plain sentences:
+1. The most likely reasons C9 falls 11 points short of HX1017, ranked, each with what in the files supports or speaks against it (for instance: noise placed in harmful heads although its sum matches; a head's write law changing with the plan; the effects not adding up; selection of E on the same texts; HX1017 itself being a lucky draw among plans tried by accuracy).
+2. The ONE cheapest experiment that separates them at fixed allocation, with predicted numbers per reason, and a frozen rule. Exact-state arms with a plan's mean write law (no noise) cost 1.4 GPU-h per 200 x 2; real-codec arms the same; making a chosen set of heads near exact inside a plan is available.
+3. What may be told to the user now, in one sentence, without overclaiming.

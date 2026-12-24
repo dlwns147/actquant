@@ -1,0 +1,1 @@
+env PART=RTXPro6000 EXCL= bash experiments/E-0194/code/sjobcmd194.sh w_y_w16_EX_0_0b 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194y.sh w16:EX:0:0b'

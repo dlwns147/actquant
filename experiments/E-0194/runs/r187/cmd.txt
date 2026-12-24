@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95,n119 QOS=normal bash experiments/E-0194/code/sjobcmd194h.sh w_xeS770 'CFN=S77 SRC=2 bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194kb.sh p12b_EXS77_0 p_long - all22 0 80 4'

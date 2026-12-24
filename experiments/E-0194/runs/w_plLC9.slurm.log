@@ -1,0 +1,22 @@
+START 1798076163 n114
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 80, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 40:12:
+            s = tl.load(AUX32 + a32 + off2)
+            v_ = tl.load(Vp + pid * V + cc_).to(tl.float32)
+            st = s * a
+            kv = tl.sum(st * k[:, None], 0)
+            delta = (v_ - kv) * beta
+            st = st + k[:, None] * delta[None, :]
+            o = tl.sum(st * q[:, None], 0)
+            tl.store(O + pid * V + cc_, o.to(tl.bfloat16))
+            tl.store(AUX32 + a32 + off2, st)
+    else:
+        jj = tl.arange(0, M); qr = (r * M + jj) * H + h
+        P = tl.load(QP + qr[:, None] * K + kk[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qr)[:, None]
+            ^
+type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')
+[d170] DM 1 joins {"rows": 160, "layers_checked": 3840} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+EXIT 1 1798076533

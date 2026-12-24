@@ -1,0 +1,13 @@
+n2
+prompts 200
+C9 {'closed': 36.2, 'right': 14.7, 'wrong finished': 8.4, 'tokens': 12501.5}
+LC9 {'closed': 31.2, 'right': 11.6, 'wrong finished': 6.2, 'tokens': 12843.5}
+LH {'closed': 44.5, 'right': 18.4, 'wrong finished': 13.1, 'tokens': 12044.0}
+LD {'closed': 35.0, 'right': 12.2, 'wrong finished': 10.0, 'tokens': 13505.3}
+DBR {'closed': 33.8, 'right': 13.4, 'wrong finished': 8.8, 'tokens': 13191.1}
+RSR {'closed': 47.2, 'right': 21.2, 'wrong finished': 13.4, 'tokens': 11653.2}
+LH - LC9 {'closed': [13.2, 9.2, 17.8], 'right': [6.9, 3.1, 11.0], 'wrong finished': [6.9, 3.4, 10.7], 'tokens': [-799.5, -1177.6, -457.2]}
+LC9 - C9 {'closed': [-5.0, -8.5, -1.5], 'right': [-3.1, -6.5, 0.0], 'wrong finished': [-2.2, -5.4, 0.9], 'tokens': [342.0, 62.9, 614.5]}
+LH - RSR {'closed': [-2.8, -6.8, 1.2], 'right': [-2.8, -6.3, 0.6], 'wrong finished': [-0.3, -4.0, 3.7], 'tokens': [390.8, 88.0, 718.4]}
+C9 - RSR {'closed': [-11.0, -15.8, -6.8], 'right': [-6.6, -11.2, -2.2], 'wrong finished': [-5.0, -8.4, -1.6], 'tokens': [848.3, 454.5, 1262.5]}
+RSR - DBR {'closed': [13.5, 9.0, 18.0], 'right': [7.8, 3.6, 12.3], 'wrong finished': [4.7, 1.3, 8.3], 'tokens': [-1537.8, -1954.5, -1157.1]}
