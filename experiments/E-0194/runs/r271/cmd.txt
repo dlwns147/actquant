@@ -1,0 +1,1 @@
+env PART=RTXPro6000 QOS=normal EXCL= bash experiments/E-0194/code/sjobcmd194b.sh w_LP4_1b 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh fLP4_1b:LP4:HX1017'

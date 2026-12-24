@@ -1,0 +1,6 @@
+START 1798078206 n98
+[lin191] step 8000: median head norm 0.616, largest 29
+[lin191] step 16000: median head norm 0.318, largest 160
+[lin191] LP4 layers 24
+fLP4_0b ok
+EXIT 0 1798079469

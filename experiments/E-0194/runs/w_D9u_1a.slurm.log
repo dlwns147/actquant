@@ -1,0 +1,6 @@
+START 1798078709 n98
+smoke ok
+[cmp191] constants D9u: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] D9u: head-writes 1110498816; percentiles 50 95 100 over heads: guard share [0.0003, 0.0292, 0.5252], codes changed before RSR [0.0122, 0.0451, 0.2986]; share of the correction let through by the grid, percentiles 5 50 95 [0.474, 0.763, 0.987]
+ok
+EXIT 0 1798079969

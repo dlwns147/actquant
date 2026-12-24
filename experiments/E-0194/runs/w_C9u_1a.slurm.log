@@ -1,3 +1,6 @@
-START 1798076225 n116
-Loaded image: actquant:tf5-gs15
-slurmstepd-n116: error: *** JOB 1889976 ON n116 CANCELLED AT 2026-12-24T10:41:20 ***
+START 1798077216 n98
+smoke ok
+[cmp191] constants C9u: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] C9u: head-writes 1005322752; percentiles 50 95 100 over heads: guard share [0.0004, 0.0284, 0.5243], codes changed before RSR [0.0119, 0.0455, 0.2985]; share of the correction let through by the grid, percentiles 5 50 95 [0.471, 0.759, 0.982]
+ok
+EXIT 0 1798078416

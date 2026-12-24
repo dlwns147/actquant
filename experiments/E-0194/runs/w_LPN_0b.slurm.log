@@ -1,0 +1,6 @@
+START 1798078041 n100
+[lin191] step 8000: median head norm 0.574, largest 29.1
+[lin191] step 16000: median head norm 0.3, largest 319
+[lin191] LPN layers 24
+fLPN_0b ok
+EXIT 0 1798079303

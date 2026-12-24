@@ -1,2 +1,6 @@
-START 1798076450 n117
-slurmstepd-n117: error: *** JOB 1889998 ON n117 CANCELLED AT 2026-12-24T10:41:20 ***
+START 1798076729 n99
+[pen194] penalty 1.5 original weights False
+[br185] done {"wall": 814.4679017066956, "steps": 16383, "rows": 100, "MF": 100, "Tmax": 17408, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 27.879400730133057, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0
+[pen194] sampler calls 16483 tokens entered 1321492
+y_w4_HX_1.5_1a ok
+EXIT 0 1798077615

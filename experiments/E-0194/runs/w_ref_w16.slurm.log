@@ -1,0 +1,5 @@
+START 1798075762 n101
+smoke ok
+[ref17] w16 penalty 0.0: rows 200 mean 16837 at cap 44 2356 tok/s
+[ref17] w16 penalty 1.5: rows 200 mean 14829 at cap 28 2421 tok/s
+EXIT 0 1798078863

@@ -1,0 +1,18 @@
+n3
+prompts 200
+EX {'closed': 43.8, 'right': 20.0, 'wrong finished': 10.6, 'tokens': 12278.1}
+LHa {'closed': 49.8, 'right': 25.6, 'wrong finished': 11.6, 'tokens': 11081.8}
+LC9 {'closed': 31.2, 'right': 11.6, 'wrong finished': 6.2, 'tokens': 12843.5}
+LC9a {'closed': 42.2, 'right': 19.4, 'wrong finished': 9.7, 'tokens': 11638.1}
+LH {'closed': 44.5, 'right': 18.4, 'wrong finished': 13.1, 'tokens': 12044.0}
+L22 {'closed': 57.8, 'right': 30.3, 'wrong finished': 16.9, 'tokens': 10860.6}
+LH - LC9 {'closed': [13.2, 9.2, 17.8], 'right': [6.9, 3.1, 11.0], 'wrong finished': [6.9, 3.4, 10.7], 'tokens': [-799.5, -1177.6, -457.2]}
+LHa - LC9a {'closed': [7.5, 4.5, 10.8], 'right': [6.2, 2.7, 9.9], 'wrong finished': [1.9, -1.6, 5.5], 'tokens': [-556.3, -867.1, -264.8]}
+LC9a - LC9 {'closed': [11.0, 7.0, 15.2], 'right': [7.8, 3.9, 12.2], 'wrong finished': [3.4, 0.3, 6.8], 'tokens': [-1205.5, -1621.3, -819.8]}
+LHa - LH {'closed': [5.2, 1.5, 9.0], 'right': [7.2, 3.2, 11.4], 'wrong finished': [-1.6, -6.2, 3.0], 'tokens': [-962.2, -1294.5, -663.6]}
+LC9a - EX {'closed': [-1.5, -4.8, 1.5], 'right': [-0.6, -4.2, 3.0], 'wrong finished': [-0.9, -4.8, 2.9], 'tokens': [-640.0, -964.6, -316.5]}
+L22 - EX {'closed': [14.0, 10.0, 18.5], 'right': [10.3, 5.2, 15.4], 'wrong finished': [6.2, 2.1, 10.5], 'tokens': [-1417.5, -1741.5, -1103.9]}
+STEP 19 total, LH - LC9 {'closed': [13.2, 9.2, 17.8], 'right': [6.9, 3.1, 11.0], 'wrong finished': [6.9, 3.4, 10.7], 'tokens': [-799.5, -1177.6, -457.2]}
+  forgetting part, LHa - LC9a {'closed': [7.5, 4.5, 10.8], 'right': [6.2, 2.7, 9.9], 'wrong finished': [1.9, -1.6, 5.5], 'tokens': [-556.3, -867.1, -264.8]}
+  rest (weak writes, interactions) {'closed': [5.8, 0.8, 11.0], 'right': [0.6, -4.5, 5.8], 'wrong finished': [5.0, 0.6, 9.9], 'tokens': [-243.2, -720.6, 220.0]}
+  share of forgetting in the closed gap 0.57 [0.32 0.92] over half in 0.671 of draws

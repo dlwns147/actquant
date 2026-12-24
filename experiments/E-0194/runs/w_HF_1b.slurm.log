@@ -1,0 +1,5 @@
+START 1798078201 n92
+[br185] done {"wall": 1112.1769680976868, "steps": 16383, "rows": 100, "MF": 100, "Tmax": 17408, "gpu": "NVIDIA L40S", "peak_gib": 27.886135578155518, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_
+[res194] layers 24 steps 16383 scaled 16383 to 16383; arms {'HF': 100}
+ok
+EXIT 0 1798079396

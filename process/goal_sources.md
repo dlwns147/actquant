@@ -181,3 +181,4 @@
 - 2026-12-24 10:28 · user: "근본 원인을 계속 찾고 해결책도 그에 맞게 찾아" -> reading: keep on the root cause of the best plan until solved, and derive the solution from it (the presence-penalty question stays a side check) [for: D1; direction + how to work]
 - 2026-12-24 10:35 · user: "RTX 제한은 왜한거임" -> reading: the own cap of 8 is questioned; raised to 12 / 8 and the A100 / H200 pool opened [for: all; how to work]
 - 2026-12-24 10:36 · user: "제한안해도 된다고" -> reading: no own limit on the number of Slurm jobs [for: all; how to work]
+- 2026-12-24 10:47 · user: "근본 원인을 계속 찾고 해결책도 그에 맞게 찾아" (again) -> reading: unchanged order: keep on the root cause of the best plan, then the solution that follows from it [for: D1; direction + how to work]

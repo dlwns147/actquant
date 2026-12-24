@@ -1,0 +1,6 @@
+START 1798075434 n99
+[lin191] step 8000: median head norm 0.745, largest 29.8
+[lin191] step 16000: median head norm 0.749, largest 146
+[lin191] LC9a layers 24
+fLC9a_0a ok
+EXIT 0 1798076727

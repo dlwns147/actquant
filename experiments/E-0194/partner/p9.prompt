@@ -1,0 +1,99 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt, code.tgz, log.txt, results.jsonl).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md) and what the whole project has learned since your last answer, not only
+  this investigation: a reason written here may have been settled elsewhere.
+- Form your own explanation from the code, the raw records and the sources, and say it in one message before you open the researcher's
+  reading of the same runs. Look for the strongest alternative, including that the question or the comparison cannot give the answer the
+  user wants.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-24 11:28)
+
+New or changed code behind a GPU run: E-0194-r208 (0.4 GPU-h), E-0194-r209 (0.9 GPU-h), E-0194-r215 (0.4 GPU-h), E-0194-r221 (0.4 GPU-h), E-0194-r228 (0.4 GPU-h), E-0194-r252 (0.4 GPU-h), E-0194-r274 (0.4 GPU-h) (code.tgz of the run; compare with the run before).
+
+Ended runs, read their raw outputs first:
+- E-0194-r200 done: step 17: presence penalty / original weights: y_w16_EX_0_0b | log experiments/E-0194/runs/r200/log.txt
+- E-0194-r198 done: step 17: presence penalty / original weights: y_w4_EX_1.5_0a | log experiments/E-0194/runs/r198/log.txt
+- E-0194-r199 done: step 17: presence penalty / original weights: y_w16_EX_1.5_0a | log experiments/E-0194/runs/r199/log.txt
+- E-0194-r196 done: step 17: presence penalty / original weights: y_w4_HX_1.5_0a | log experiments/E-0194/runs/r196/log.txt
+- E-0194-r201 done: step 17: presence penalty / original weights: y_w4_HX_1.5_0b | log experiments/E-0194/runs/r201/log.txt
+- E-0194-r197 done: step 17: presence penalty / original weights: y_w4_DB_1.5_0a | log experiments/E-0194/runs/r197/log.txt
+- E-0194-r203 done: step 17: presence penalty / original weights: y_w4_EX_1.5_0b | log experiments/E-0194/runs/r203/log.txt
+- E-0194-r202 done: step 17: presence penalty / original weights: y_w4_DB_1.5_0b | log experiments/E-0194/runs/r202/log.txt
+- E-0194-r216 failed: step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set 0b | log experiments/E-0194/runs/r216/log.txt
+- E-0194-r217 failed: step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set 1a | log experiments/E-0194/runs/r217/log.txt
+- E-0194-r214 failed: step 21: real codec, C9 widths unchanged, weak writes compensated, seed set 1a | log experiments/E-0194/runs/r214/log.txt
+- E-0194-r218 failed: step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set 1b | log experiments/E-0194/runs/r218/log.txt
+- E-0194-r227 failed: step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set 1a | log experiments/E-0194/runs/r227/log.txt
+- E-0194-r221 failed: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 0a | log experiments/E-0194/runs/r221/log.txt
+- E-0194-r222 failed: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 0b | log experiments/E-0194/runs/r222/log.txt
+- E-0194-r223 failed: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 1a | log experiments/E-0194/runs/r223/log.txt
+- E-0194-r224 failed: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 1b | log experiments/E-0194/runs/r224/log.txt
+- E-0194-r228 failed: step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set 1a | log experiments/E-0194/runs/r228/log.txt
+- E-0194-r230 failed: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 0a | log experiments/E-0194/runs/r230/log.txt
+- E-0194-r231 failed: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 0b | log experiments/E-0194/runs/r231/log.txt
+- E-0194-r232 failed: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 1a | log experiments/E-0194/runs/r232/log.txt
+- E-0194-r225 failed: step 21: real codec, C9 widths unchanged, weak writes compensated, seed set 1a | log experiments/E-0194/runs/r225/log.txt
+- E-0194-r233 failed: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 1b | log experiments/E-0194/runs/r233/log.txt
+- E-0194-r234 failed: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 HX, 1a | log experiments/E-0194/runs/r234/log.txt
+- E-0194-r237 failed: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 HX, 1b | log experiments/E-0194/runs/r237/log.txt
+- E-0194-r220 failed: step 19b: exact's maths texts replayed under the full mean law LC9 | log experiments/E-0194/runs/r220/log.txt
+- E-0194-r238 failed: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 DB, 1b | log experiments/E-0194/runs/r238/log.txt
+- E-0194-r207 done: step 17: presence penalty / original weights: y_w16_EX_1.5_0b | log experiments/E-0194/runs/r207/log.txt
+- E-0194-r219 failed: step 19b: exact's maths texts replayed under the full mean law LH | log experiments/E-0194/runs/r219/log.txt
+- E-0194-r236 failed: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 EX, 1a | log experiments/E-0194/runs/r236/log.txt
+- E-0194-r205 done: step 19: exact state + only the forgetting of C9 (no weakened writes, no noise), seed set 0b | log experiments/E-0194/runs/r205/log.txt
+- E-0194-r211 done: step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set 0a | log experiments/E-0194/runs/r211/log.txt
+- E-0194-r204 done: step 19: exact state + only the forgetting of C9 (no weakened writes, no noise), seed set 0a | log experiments/E-0194/runs/r204/log.txt
+- E-0194-r208 done: step 19: exact state + only the forgetting of C9 (no weakened writes, no noise), seed set 1b | log experiments/E-0194/runs/r208/log.txt
+- E-0194-r206 done: step 19: exact state + only the forgetting of C9 (no weakened writes, no noise), seed set 1a | log experiments/E-0194/runs/r206/log.txt
+- E-0194-r212 done: step 21: real codec, C9 widths unchanged, weak writes compensated, seed set 0a | log experiments/E-0194/runs/r212/log.txt
+- E-0194-r215 done: step 21: real codec, C9 widths unchanged, weak writes compensated, seed set 1b | log experiments/E-0194/runs/r215/log.txt
+- E-0194-r226 done: step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set 0b | log experiments/E-0194/runs/r226/log.txt
+- E-0194-r251 done: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 EX, 1a | log experiments/E-0194/runs/r251/log.txt
+- E-0194-r243 done: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 0b | log experiments/E-0194/runs/r243/log.txt
+- E-0194-r246 done: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 HX, 1a | log experiments/E-0194/runs/r246/log.txt
+- E-0194-r250 failed: step 19b: exact's maths texts replayed under the full mean law LH | log experiments/E-0194/runs/r250/log.txt
+- E-0194-r235 done: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 DB, 1a | log experiments/E-0194/runs/r235/log.txt
+- E-0194-r213 done: step 21: real codec, C9 widths unchanged, weak writes compensated, seed set 0b | log experiments/E-0194/runs/r213/log.txt
+- E-0194-r229 done: step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set 1b | log experiments/E-0194/runs/r229/log.txt
+- E-0194-r239 done: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 EX, 1b | log experiments/E-0194/runs/r239/log.txt
+- E-0194-r252 done: step 23 smoke: realised loss of old content in HX1017 and DB7 with the 77 slowest heads at 5 % per write | log experiments/E-0194/runs/r252/log.txt
+- E-0194-r247 done: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 HX, 1b | log experiments/E-0194/runs/r247/log.txt
+- E-0194-r241 done: step 20: real codec, DB7 widths unchanged + forgetting in the 22 heads, free run, seed set 1a | log experiments/E-0194/runs/r241/log.txt
+- E-0194-r244 done: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 1a | log experiments/E-0194/runs/r244/log.txt
+- E-0194-r242 done: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 0a | log experiments/E-0194/runs/r242/log.txt
+- E-0194-r245 done: step 20 control: real codec, DB7 widths + the same forgetting in 22 other heads, free run, seed set 1b | log experiments/E-0194/runs/r245/log.txt
+- E-0194-r240 done: step 21: real codec, C9 widths unchanged, weak writes compensated, seed set 1a | log experiments/E-0194/runs/r240/log.txt
+- E-0194-r255 done: step 23: real codec, the same forgetting (77 slowest heads, 5 % per write) set in HX1017 (HF) and DB7 (DF): HF, seed set 0b | log experiments/E-0194/runs/r255/log.txt
+- E-0194-r253 done: step 23: real codec, the same forgetting (77 slowest heads, 5 % per write) set in HX1017 (HF) and DB7 (DF): DF, seed set 0a | log experiments/E-0194/runs/r253/log.txt
+- E-0194-r248 done: step 19b: exact's maths texts replayed under the full mean law LC9 | log experiments/E-0194/runs/r248/log.txt
+- E-0194-r249 done: step 17, second seed set (first: OPEN by the frozen rule): presence penalty 1.5, W4 DB, 1b | log experiments/E-0194/runs/r249/log.txt
+- E-0194-r209 done: step 17 reference: nothing compressed (vLLM, BF16 state and KV), weights w16, penalty 0 and 1.5, up to 32,768 tokens | log experiments/E-0194/runs/r209/log.txt
+- E-0194-r259 done: step 23: real codec, the same forgetting (77 slowest heads, 5 % per write) set in HX1017 (HF) and DB7 (DF): HF, seed set 1a | log experiments/E-0194/runs/r259/log.txt
+- E-0194-r254 done: step 22: exact state, C9's forgetting with the heads of HX1017 added (LPN), its own taken out (L00), only the 4 of the 22 added (LP4): LPN, seed set 0a | log experiments/E-0194/runs/r254/log.txt
+- E-0194-r257 done: step 23: real codec, the same forgetting (77 slowest heads, 5 % per write) set in HX1017 (HF) and DB7 (DF): DF, seed set 0b | log experiments/E-0194/runs/r257/log.txt
+
+1 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md

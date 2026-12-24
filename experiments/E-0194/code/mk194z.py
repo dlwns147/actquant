@@ -1,0 +1,6 @@
+"""mk194z.py: step 24. E77 = the 77 heads with the largest accuracy-free estimate E (mean over the 48 random exact-model texts of step 9e of the effect of 5 % loss of old content per write on the log closing hazard; E-0194/r9_q*.npz, law F), a = -.05 as in S77; b = c = 0. Specs = halves of the L22 / S77 runs"""
+import numpy as np,glob
+R='/data-store1/leesangjun/SSD/SJ/actquant_rloop/';C=R+'E-0191/out/coef/';F=sorted(glob.glob(R+'E-0194/r9_q*.npz'));assert len(F)==6;Z=[np.load(f) for f in F];assert Z[0]['laws'][0]=='F';print('law F',{k:np.unique(np.round(Z[0]['law'][i,0],4)).tolist()[:4] for i,k in enumerate('abc')})
+x=np.concatenate([z['E'][0] for z in Z]).astype(float).mean(0);o=np.argsort(-x.ravel())[:77];m=np.zeros(768,bool);m[o]=True;m=m.reshape(24,32);y=dict(np.load(C+'S77_lin.npz'));s=y['a']!=0;w=np.load(C+'L22_lin.npz')['a']!=0;mem=np.load(C+'RES16.npz')['mem'];assert not y['b'].any() and not y['c'].any()
+y['a']=np.where(m,-.05,0).astype(y['a'].dtype);np.savez(C+'E77_lin.npz',**y);print('E77: shared with S77',int((m&s).sum()),'with the 22',int((m&w).sum()),'| E sum',x[m].sum().round(2),'S77',x[s].sum().round(2),'| memory p10/50/90',np.percentile(mem[m],[10,50,90]).round(1),'| by layer',m.sum(1).tolist())
+for k in('0a','0b','1a','1b'): open(R+f'E-0191/specs/fE77_{k}.json','w').write(open(R+f'E-0191/specs/fS77_{k}.json').read())

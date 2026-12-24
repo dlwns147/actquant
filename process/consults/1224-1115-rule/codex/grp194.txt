@@ -1,0 +1,25 @@
+n3
+laws [np.str_('F'), np.str_('HX1017'), np.str_('DB7'), np.str_('W5S'), np.str_('HG7')] [np.str_('F'), np.str_('HX1017'), np.str_('DB7'), np.str_('W5S')]
+P HX1017 only: heads 16 in 22 4 | sum a HX -0.76 C9 -0.04 | memory (writes) p10/50/90 [24.0, 41.0, 155.9] >40: 8 >200: 1 | layers 0-5,6-11,12-17,18-23 [1, 4, 5, 6] | predicted dlogH law0 random -0.14, selected -0.21, positive 3
+N C9 only: heads 16 in 22 0 | sum a HX -0.06 C9 -0.69 | memory (writes) p10/50/90 [6.1, 29.0, 133.8] >40: 5 >200: 1 | layers 0-5,6-11,12-17,18-23 [3, 5, 7, 1] | predicted dlogH law0 random +0.04, selected +0.18, positive 10
+both forget: heads 403 in 22 18 | sum a HX -17.93 C9 -18.02 | memory (writes) p10/50/90 [2.6, 8.6, 62.0] >40: 52 >200: 11 | layers 0-5,6-11,12-17,18-23 [92, 80, 92, 139] | predicted dlogH law0 random +0.49, selected +1.40, positive 208
+the 22: heads 22 in 22 22 | sum a HX -1.02 C9 -0.82 | memory (writes) p10/50/90 [1.7, 85.9, 264.0] >40: 16 >200: 3 | layers 0-5,6-11,12-17,18-23 [3, 4, 6, 9] | predicted dlogH law0 random +0.34, selected +1.15, positive 16
+S77: heads 77 in 22 1 | sum a HX -0.22 C9 -0.21 | memory (writes) p10/50/90 [324.6, 508.8, 937.7] >40: 77 >200: 77 | layers 0-5,6-11,12-17,18-23 [13, 22, 23, 19] | predicted dlogH law0 random +1.10, selected +1.82, positive 36
+LHa   forgetting heads 421, long (>40) 60, lost share of memory summed: the 22 14.1, long others 49.3, 10-40 64.5, short 35.8 | predicted +0.35
+LC9a  forgetting heads 417, long (>40) 57, lost share of memory summed: the 22 11.1, long others 45.3, 10-40 62.0, short 36.3 | predicted +0.52
+LUa   forgetting heads 416, long (>40) 60, lost share of memory summed: the 22 14.4, long others 59.9, 10-40 66.0, short 38.4 | predicted +0.35
+LDa   forgetting heads 483, long (>40) 77, lost share of memory summed: the 22 0.0, long others 75.0, 10-40 82.2, short 37.5 | predicted +0.03
+LDo   forgetting heads 84, long (>40) 33, lost share of memory summed: the 22 0.0, long others 26.0, 10-40 20.8, short 1.2 | predicted +0.03
+LDp   forgetting heads 399, long (>40) 44, lost share of memory summed: the 22 0.0, long others 49.0, 10-40 61.5, short 36.2 | predicted +0.00
+LP0   forgetting heads 416, long (>40) 75, lost share of memory summed: the 22 8.4, long others 74.0, 10-40 64.1, short 36.0 | predicted +0.37
+LP1   forgetting heads 416, long (>40) 79, lost share of memory summed: the 22 6.3, long others 61.6, 10-40 60.9, short 36.3 | predicted +0.58
+LDf   forgetting heads 505, long (>40) 93, lost share of memory summed: the 22 14.1, long others 75.0, 10-40 82.2, short 37.5 | predicted +0.38
+LHf   forgetting heads 399, long (>40) 44, lost share of memory summed: the 22 0.0, long others 49.3, 10-40 64.5, short 35.8 | predicted +0.00
+L3    forgetting heads 3, long (>40) 0, lost share of memory summed: the 22 0.3, long others 0.0, 10-40 0.0, short 0.5 | predicted +0.00
+L22   forgetting heads 22, long (>40) 16, lost share of memory summed: the 22 14.1, long others 0.0, 10-40 0.0, short 0.0 | predicted +0.34
+S77   forgetting heads 77, long (>40) 77, lost share of memory summed: the 22 1.0, long others 73.0, 10-40 0.0, short 0.0 | predicted +1.10
+T1    forgetting heads 1, long (>40) 1, lost share of memory summed: the 22 0.9, long others 0.0, 10-40 0.0, short 0.0 | predicted +0.01
+T21   forgetting heads 21, long (>40) 15, lost share of memory summed: the 22 13.2, long others 0.0, 10-40 0.0, short 0.0 | predicted +0.34
+U1    forgetting heads 1, long (>40) 1, lost share of memory summed: the 22 1.0, long others 0.0, 10-40 0.0, short 0.0 | predicted +0.15
+U21   forgetting heads 21, long (>40) 15, lost share of memory summed: the 22 13.1, long others 0.0, 10-40 0.0, short 0.0 | predicted +0.19
+U76   forgetting heads 76, long (>40) 76, lost share of memory summed: the 22 0.0, long others 73.0, 10-40 0.0, short 0.0 | predicted +0.95

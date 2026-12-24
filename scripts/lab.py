@@ -113,6 +113,8 @@ def new(q: str, goal: str, budget: float) -> int:
     had = next((k for k in prior_dirs(PRIOR_NEW)[::-1] if head_of(k) == f"Question: {q}" and (k / "ended").is_file() and verdicts(k)), None)
     if had:                                                   # compared as a candidate: not asked twice
         shutil.copytree(had, d / "prior" / "k1")
+        if (had / "decision.md").is_file():
+            log(e, f"decision on prior k1 ({said(had)}), made as a candidate: {(had / 'decision.md').read_text(errors='replace').strip()}")
         print(f"its comparison {had} is prior/k1 here ({said(had)})", file=sys.stderr)
     elif not os.environ.get("KIT_NO_PRIOR"):
         prior(e)
@@ -216,7 +218,7 @@ def prior_gate(d: Path) -> str:
 
 
 def decide(e: str, k: str, what: str) -> int:
-    p = exp(e) / "prior" / k
+    p = (PRIOR_NEW if e == "new" else exp(e) / "prior") / k
     if not re.fullmatch(r"k\d+", k) or not (p / "question.md").is_file():
         return die(f"{e}: no comparison {k}")
     if not what.strip():
@@ -224,7 +226,8 @@ def decide(e: str, k: str, what: str) -> int:
     if not (p / "ended").is_file():
         return die(f"{e} {k}: still being compared; decide with both answers in view (an ENDED line tells you when)")
     (p / "decision.md").write_text(f"{now()} {what.strip()}\n")
-    log(e, f"decision on prior {k} ({said(p)}): {what.strip()}")
+    if e != "new":                                       # a candidate has no notebook yet: `new` writes the line when it takes the comparison over
+        log(e, f"decision on prior {k} ({said(p)}): {what.strip()}")
     return 0
 
 
@@ -876,7 +879,7 @@ def ended(kind: str, e: str, k: str) -> None:
             news(f"ENDED {at} prior {e} {k} FAILED ({way}/call.log): `lab.py prior {e} {k}` asks again")
         else:
             news(f"ENDED {at} prior {e} {k} ({said(p)}): {head_of(p)}: read {way}/answer.md whole; "
-                 + ("one notebook line says what it changes" if go else "weigh both and decide before it is recommended or opened" if e == "new" else
+                 + ("one notebook line says what it changes" if go else f'weigh both and decide before it is recommended or opened: `lab.py prior new {k} --decide "<what you do and why>"`' if e == "new" else
                     f'weigh both and decide: `lab.py prior {e} {k} --decide "<what you do and why>"` (GPU runs wait for it)'))
     else:                                                # a read or check that was still out when those commands were retired (12-23)
         news(f"ENDED {at} {kind} {e} {k}: read its answer ({kind}s/{k}/)")

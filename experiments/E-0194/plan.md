@@ -216,3 +216,30 @@ Amendment to steps 19b and 21 (12-24 10:28, no output of either read; partner p8
 Step 17: 'original' = original weights and state but KV at 3 bit: one more arm with an uncompressed KV cache is needed to answer the user's question.
 
 Amendment to step 17 (12-24 10:40, first seed set read): change of right answers HX1017 - DB7 from penalty 0 to 1.5 = -8.75 [-17.5, 0.0]: the CI touches 0 and is not inside +-5, so the frozen rule asks for more seeds. Second seed set (1a, 1b) for W4 HX1017, DB7, exact at 1.5; zero runs are on file. Verdict by the same rule on the per-prompt mean of both seed sets, read once, no third set.
+
+## Step 22: which of the 32 heads make the forgetting gap between HX1017 and C9? (frozen 12-24 10:50, before any output; Codex process/consults/1224-1050-forget32 chose the same cross blind)
+Step 19: exact state + forgetting only: HX1017 (LHa) 49.8, C9 (LC9a) 42.2, exact 43.8. Same 403 forgetting heads; P = 16 heads only HX1017 lets forget (4 of the 22), N = 16 only C9 lets forget. New arms (mk194x.py): L00 neither, LPN both, LP4 = LC9a + the 4 of the 22. 200 prompts x 2 seeds each.
+Effect of P = mean of (LHa - L00) and (LPN - LC9a); of N = mean of (LC9a - L00) and (LPN - LHa); interaction = LPN - LHa - LC9a + L00. Joint prompt bootstrap, closed; right answers reported.
+ MISSING GOOD FORGETTING if P >= +3.75 with CI above 0. HARMFUL FORGETTING if N <= -3.75 with CI below 0. Both can hold. SET EFFECT if the interaction's CI excludes 0. The 22 rule holds inside C9 if LP4 - LC9a has its CI above 0. Forecast: P +5, N -3, interaction 0, LP4 +4. Budget 4.2 GPU-h.
+
+## Step 23: is HX1017's lead over DB7 its forgetting? Set the forgetting of both to the same, in the real codec (frozen 12-24 10:50, before any output)
+Causal test by equalising the cause: HF = HX1017, DF = DB7, both with the 77 slowest heads (published rule, 2612.29580) brought to a loss of old content of 5 % per write in all (own loss + extra scale, res194b.py, no bytes, widths unchanged). 200 prompts x 2, against RSR 47.2 / 21.2 and DBR 33.8 / 13.4 (gap 13.5 closed, 7.8 right). Smoke with the realised-loss check first or beside.
+ THE LEAD IS MISSING FORGETTING if (HF - DF) - (RSR - DBR) <= -6.75 closed with CI below 0. NOT if its CI is above -6.75. Limit: a ceiling can shrink a gap too, so the same change is given in log odds and in right answers.
+ SOLUTION ROOM: HF - RSR closed and right, CI above 0; and HF against S77 (exact state, 61.2 / 33.1): what is left is the price of low bits once forgetting is set on purpose, i.e. what a bit plan still has to win.
+ Forecast: HF 58 / 29, DF 48 / 23: gap 10, change -3.5: NOT (DB7's write errors stay). Budget 2.8 GPU-h.
+
+## Step 24: an accuracy-free rule for WHICH heads forget (frozen 12-24 11:15, before any output; Codex process/consults/1224-1115-rule, taken as proposed)
+E77 (mk194z.py) = the 77 heads of largest E on the 48 random texts, 5 % loss of old content per write, exact state, nothing else; against S77 (published rule: slowest 10 %, same number and dose, on file 61.2 / 33.1) and exact 43.8 / 20.0. 24 heads are shared. 200 prompts x 2, no other count or score will be tried after the output.
+ OUR SELECTION BEATS THE PUBLISHED ONE only if right answers E77 - S77 have their CI above 0 and closed rises too. Otherwise no claim; if E77 - exact has its CI above 0 the estimate E is a working selector, no better than memory length. Forecast: E77 63 / 34, tie with S77. Budget 1.4.
+
+## Step 25: do both causes together order two UNSEEN plans? (frozen 12-24 11:15, before any output)
+Step 21: C9 cured 51.2 / 27.5 = HX1017 cured 50.8 / 25.9. C9 was built without accuracy so that the brake heads forget; D9 is its twin in everything (bytes, widths count, noise, slow score) except that they remember. Uncured C9 - D9 was +4.0 [0.5, 7.5]: weak writes covered it. D9u = D9 with the same compensation, widths unchanged, 200 x 2.
+ BOTH CAUSES HOLD ON UNSEEN PLANS if C9u - D9u >= +5 closed with CI above 0 and right answers CI above 0. FORGETTING IS NOT NEEDED once writes are cured if the CI is below +5: then DB7's case stays special and the account is one-sided. Forecast +9 / +6. Budget 1.4.
+
+Amendment to step 23 (12-24 11:31, no output of HF / DF read; partner p9, taken): the 77 slowest heads share ONE head with the 22 of step 20, so in HF / DF the 22 still forget in HX1017 (4.8 % per write) and not in DB7. The arms do NOT set equal the cause that step 20 found. The verdict 'the lead is / is not missing forgetting' is withdrawn; step 23 is read only as a test of a remedy (HF - RSR, DF - DBR, room left to S77) and whether the published remedy substitutes for the 22 in DB7 (change of the gap, no cause named).
+Amendment to step 25 (12-24 11:31, no output of D9u read; partner p9, taken): the compensation may move forgetting too. Laws before / after are refitted (law194.py). On file at unchanged widths: HX1017 a sum -19.9 -> -21.7, b median -.062 -> -.001 (forgetting heads a median -.042 -> -.045); DB7 -22.5 -> -23.3; W5S forgetting heads -13.9 -> -14.9: forgetting stays (slightly more), weak writes go. C9, D9 are being measured (run194l.sh). C9u - D9u is read as a contrast of forgetting only if a in the 22 stays apart by at least half of the uncured difference, and b, c medians are within .03 of 0 in both.
+
+## Step 26: does the remedy hurt puzzles? (frozen 12-24 11:37, before any output; replaces the first cell of step 15: same items, but the forgetting whose realised loss was measured in this codec, r252, which answers review B1)
+HF = HX1017 7 MB, KV 3 bit + 5 % loss of old content in the 77 slowest heads, on the 88 MATH + 546 ZebraLogic items, cap 16,384, seeds of the record RSR (89.6 right in all; MATH 86.4 over three seeds). Paired by item, one seed.
+ HARM on puzzles if ZebraLogic HF - RSR (right) has its CI below 0: then these heads must keep their memory there, and WHICH heads forget has to be chosen with that price. SAFE if the CI's lower bound is above -2. Else open. MATH: gain if CI above 0. Reported: cut at the cap, unparsed, wrong finished, tokens.
+ Forecast: ZebraLogic -2 [-4, 0], MATH +4. Budget 8 x 0.35 = 2.8.
