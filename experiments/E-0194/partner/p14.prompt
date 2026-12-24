@@ -1,0 +1,98 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt, code.tgz, log.txt, results.jsonl).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md) and what the whole project has learned since your last answer, not only
+  this investigation: a reason written here may have been settled elsewhere.
+- Form your own explanation from the code, the raw records and the sources, and say it in one message before you open the researcher's
+  reading of the same runs. Look for the strongest alternative, including that the question or the comparison cannot give the answer the
+  user wants.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-24 16:40)
+
+New or changed code behind a GPU run: E-0194-r535 (0.4 GPU-h), E-0194-r538 (0.4 GPU-h), E-0194-r539 (0.5 GPU-h), E-0194-r540 (0.4 GPU-h), E-0194-r549 (0.4 GPU-h), E-0194-r573 (0.3 GPU-h), E-0194-r574 (0.4 GPU-h), E-0194-r576 (0.7 GPU-h), E-0194-r586 (0.4 GPU-h), E-0194-r587 (0.4 GPU-h), E-0194-r592 (0.4 GPU-h) (code.tgz of the run; compare with the run before).
+
+Ended runs, read their raw outputs first:
+- E-0194-r537 failed: step 43, partner p13: F1 histories read by the exact state from the first token, then free | log experiments/E-0194/runs/r537/log.txt
+- E-0194-r526 done: step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): KZ, seed set 0a | log experiments/E-0194/runs/r526/log.txt
+- E-0194-r527 done: step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): KZ, seed set 0b | log experiments/E-0194/runs/r527/log.txt
+- E-0194-r529 done: step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): KZ, seed set 1b | log experiments/E-0194/runs/r529/log.txt
+- E-0194-r528 done: step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): KZ, seed set 1a | log experiments/E-0194/runs/r528/log.txt
+- E-0194-r534 done: step 35 end rule for steps 39, 40, e35_F1 | log experiments/E-0194/runs/r534/log.txt
+- E-0194-r480 done: step 41: exact state, forgetting of C9 as deployed with the cured value in a subset of heads (K5), seed set 0b | log experiments/E-0194/runs/r480/log.txt
+- E-0194-r536 done: step 43: F1 histories, answer written with F1's or exact writes, half 1 | log experiments/E-0194/runs/r536/log.txt
+- E-0194-r535 done: step 43: F1 histories, answer written with F1's or exact writes, half 0 | log experiments/E-0194/runs/r535/log.txt
+- E-0194-r531 done: step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): KO, seed set 0b | log experiments/E-0194/runs/r531/log.txt
+- E-0194-r533 done: step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): KO, seed set 1b | log experiments/E-0194/runs/r533/log.txt
+- E-0194-r532 done: step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): KO, seed set 1a | log experiments/E-0194/runs/r532/log.txt
+- E-0194-r530 done: step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): KO, seed set 0a | log experiments/E-0194/runs/r530/log.txt
+- E-0194-r524 done: step 40: law of plan F1 as deployed and compensated (does the forgetting it was built for appear inside the plan?) | log experiments/E-0194/runs/r524/log.txt
+- E-0194-r539 done: step 44: exact model writes answers with several required parts to 128 fresh prompts (texts for the third number) | log experiments/E-0194/runs/r539/log.txt
+- E-0194-r576 failed: step 44: effect of every head's law at every width on the required structure of the answer, texts part 0 | log experiments/E-0194/runs/r576/log.txt
+- E-0194-r577 failed: step 44: effect of every head's law at every width on the required structure of the answer, texts part 1 | log experiments/E-0194/runs/r577/log.txt
+- E-0194-r578 failed: step 44: effect of every head's law at every width on the required structure of the answer, texts part 2 | log experiments/E-0194/runs/r578/log.txt
+- E-0194-r579 failed: step 44: effect of every head's law at every width on the required structure of the answer, texts part 3 | log experiments/E-0194/runs/r579/log.txt
+- E-0194-r538 done: step 43, partner p13: F1 histories read by the exact state from the first token, then free (r537 lacked the switch to exact, cancelled before it wrote anything) | log experiments/E-0194/runs/r538/log.txt
+- E-0194-r540 done: step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: KZ, benchmark items z0 | log experiments/E-0194/runs/r540/log.txt
+- E-0194-r551 done: step 46: benchmark items, DBX (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 02 | log experiments/E-0194/runs/r551/log.txt
+- E-0194-r552 done: step 46: benchmark items, DBX (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 03 | log experiments/E-0194/runs/r552/log.txt
+- E-0194-r553 done: step 46: benchmark items, DBX (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 04 | log experiments/E-0194/runs/r553/log.txt
+- E-0194-r557 done: step 46: benchmark items, HC2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 00 | log experiments/E-0194/runs/r557/log.txt
+- E-0194-r549 done: step 46: benchmark items, DBX (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 00 | log experiments/E-0194/runs/r549/log.txt
+- E-0194-r550 done: step 46: benchmark items, DBX (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 01 | log experiments/E-0194/runs/r550/log.txt
+- E-0194-r554 done: step 46: benchmark items, DBX (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 05 | log experiments/E-0194/runs/r554/log.txt
+- E-0194-r555 done: step 46: benchmark items, DBX (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 06 | log experiments/E-0194/runs/r555/log.txt
+- E-0194-r556 done: step 46: benchmark items, DBX (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 07 | log experiments/E-0194/runs/r556/log.txt
+- E-0194-r558 done: step 46: benchmark items, HC2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 01 | log experiments/E-0194/runs/r558/log.txt
+- E-0194-r559 done: step 46: benchmark items, HC2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 02 | log experiments/E-0194/runs/r559/log.txt
+- E-0194-r566 done: step 46: benchmark items, RSR2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 01 | log experiments/E-0194/runs/r566/log.txt
+- E-0194-r567 done: step 46: benchmark items, RSR2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 02 | log experiments/E-0194/runs/r567/log.txt
+- E-0194-r548 done: step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: KX, benchmark items m | log experiments/E-0194/runs/r548/log.txt
+- E-0194-r568 done: step 46: benchmark items, RSR2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 03 | log experiments/E-0194/runs/r568/log.txt
+- E-0194-r565 done: step 46: benchmark items, RSR2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 00 | log experiments/E-0194/runs/r565/log.txt
+- E-0194-r561 done: step 46: benchmark items, HC2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 04 | log experiments/E-0194/runs/r561/log.txt
+- E-0194-r542 done: step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: KZ, benchmark items m | log experiments/E-0194/runs/r542/log.txt
+- E-0194-r560 done: step 46: benchmark items, HC2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 03 | log experiments/E-0194/runs/r560/log.txt
+- E-0194-r562 done: step 46: benchmark items, HC2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 05 | log experiments/E-0194/runs/r562/log.txt
+- E-0194-r545 done: step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: LMa0, benchmark items m | log experiments/E-0194/runs/r545/log.txt
+- E-0194-r563 done: step 46: benchmark items, HC2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 06 | log experiments/E-0194/runs/r563/log.txt
+- E-0194-r586 done: step 35 end rule for step 46, e35_DBX | log experiments/E-0194/runs/r586/log.txt
+- E-0194-r564 done: step 46: benchmark items, HC2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 07 | log experiments/E-0194/runs/r564/log.txt
+- E-0194-r547 done: step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: KX, benchmark items z1 | log experiments/E-0194/runs/r547/log.txt
+- E-0194-r541 done: step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: KZ, benchmark items z1 | log experiments/E-0194/runs/r541/log.txt
+- E-0194-r543 done: step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: LMa0, benchmark items z0 | log experiments/E-0194/runs/r543/log.txt
+- E-0194-r544 done: step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: LMa0, benchmark items z1 | log experiments/E-0194/runs/r544/log.txt
+- E-0194-r546 done: step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: KX, benchmark items z0 | log experiments/E-0194/runs/r546/log.txt
+- E-0194-r580 done: step 44: effect of every head's law at every width on the required structure of the answer, texts part 4 | log experiments/E-0194/runs/r580/log.txt
+- E-0194-r569 done: step 46: benchmark items, RSR2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 04 | log experiments/E-0194/runs/r569/log.txt
+- E-0194-r570 done: step 46: benchmark items, RSR2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 05 | log experiments/E-0194/runs/r570/log.txt
+- E-0194-r571 done: step 46: benchmark items, RSR2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 06 | log experiments/E-0194/runs/r571/log.txt
+- E-0194-r573 done: step 47: F1's own answers, the required transition into the solution supplied, F1's writes | log experiments/E-0194/runs/r573/log.txt
+- E-0194-r572 done: step 46: benchmark items, RSR2 (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk 07 | log experiments/E-0194/runs/r572/log.txt
+- E-0194-r581 done: step 44: effect of every head's law at every width on the required structure of the answer, texts part 5 | log experiments/E-0194/runs/r581/log.txt
+- E-0194-r585 done: step 44: effect of every head's law at every width on the required structure of the answer, texts part 3 (r576-r579 died: files not on gs14) | log experiments/E-0194/runs/r585/log.txt
+- E-0194-r584 done: step 44: effect of every head's law at every width on the required structure of the answer, texts part 2 (r576-r579 died: files not on gs14) | log experiments/E-0194/runs/r584/log.txt
+- E-0194-r583 done: step 44: effect of every head's law at every width on the required structure of the answer, texts part 1 (r576-r579 died: files not on gs14) | log experiments/E-0194/runs/r583/log.txt
+
+9 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md

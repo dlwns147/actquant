@@ -1,0 +1,7 @@
+START 1798094941 n94
+[lin191] step 8000: median head norm 0.316, largest 95.5
+[lin191] step 16000: median head norm 0.294, largest 5.42e+03
+[lin191] LMa0 layers 24
+p45_LMa0_z1 ok
+p45_LMa0_z1 copied
+EXIT 0 1798097367

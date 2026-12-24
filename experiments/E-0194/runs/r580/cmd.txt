@@ -1,0 +1,1 @@
+env PART=RTXPro6000,L40S QOS=normal EXCL=n95 bash experiments/E-0194/code/sjobcmd194b.sh w_a44q4 'LAWS='"'"'U2 U3 U4 U6 U8 E77 S77'"'"' bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194ta.sh a44_q4 s44_4 a 0 8 2'

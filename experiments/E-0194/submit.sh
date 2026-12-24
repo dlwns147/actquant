@@ -118,3 +118,7 @@ for k in 00 01 02 03 04 05 06 07; do [ -f $Y/b/F1_$k.jsonl.info.json ] || gz w_b
 fi
 for n in e35_DB7v e35_F1 e35_F1u; do [ -f $Y/../E-0191/specs/$n.json ] || continue; [ -f $Y/b/$n.jsonl.info.json ] || gz w_$n $n "step 35 end rule for steps 39, 40, $n" "bash $W/E-0194/code/run194e5.sh $n"; done
 for a in KZ KO; do for k in 0a 0b 1a 1b; do gz w_${a}_$k f${a}_$k "step 42: the 61 slow heads whose loss of old content crosses zero: set to zero (KZ) or alone with the cured value (KO): $a, seed set $k" "bash $W/E-0191/code/run191u.sh f${a}_$k:$a:HX1017"; done; done
+for a in KZ LMa0 KX; do for k in z0 z1 m; do gz w_p45_${a}_$k p45_${a}_$k "step 45: exact state, does removing the surplus retention of 61 slow heads cost puzzles: $a, benchmark items $k" "bash $W/E-0194/code/run194z.sh $a $k"; done; done
+for a in DBX HC2 RSR2 DBX2; do for k in 00 01 02 03 04 05 06 07; do [ -f $Y/b/${a}_$k.jsonl.info.json ] || gz w_b${a}_$k b${a}_$k "step 46: benchmark items, $a (DBX = DB7 widths with both causes put in; HC2, RSR2 = second seeds), chunk $k" "bash $W/E-0194/code/run194bxb.sh $a $k"; done; done
+for k in DBX_0 DBX_1 HC_0; do [ -f $Y/b/ansG_$k.jsonl.info.json ] || gz w_ansG_$k ansG_$k "step 49: broken puzzle answers of DB7's widths: the same thinking, answer written by DBX, exactly, or by HC: $k" "bash $W/E-0194/code/run194ansg.sh $k"; done
+for n in e35_DBX e35_HC2 e35_RSR2 e35_DBX2; do [ -f $Y/../E-0191/specs/$n.json ] || continue; [ -f $Y/b/$n.jsonl.info.json ] || gz w_$n $n "step 35 end rule for step 46, $n" "bash $W/E-0194/code/run194e6b.sh $n"; done

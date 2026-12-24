@@ -1,0 +1,7 @@
+START 1798094937 n92
+[lin191] step 8000: median head norm 0.316, largest 115
+[lin191] step 16000: median head norm 0.285, largest 6.51e+03
+[lin191] KZ layers 24
+p45_KZ_m ok
+p45_KZ_m copied
+EXIT 0 1798097098

@@ -1,7 +1,7 @@
 """score29.py: steps 28 to 30. Grades every complete arm (D22: all 634 items; PA PG PP EA EG: 288 items, exact state) with score169.py as scoreb194.py does, sorts puzzle failures with the lenient reader of read26b.py, pairs by item with EE (FP16 state), RSR (HX1017 7 MB), DBR (DB7 7 MB), HF; item bootstrap 10,000"""
 import sys,os,json,subprocess,re,numpy as np
 B='/SSD/actquant_rloop';od=f'{B}/E-0194/b/results';TK=('math','zebra');S169=f'{B}/E-0169/p3/score169.py';n_=lambda s:re.sub(r'[^a-z0-9]','',str(s).lower());T=None;PR=[]
-AR={'D22':[(f'bD22_{k:02d}',f'D22_{k:02d}') for k in range(8)],**{a:[(f'p29_{a}_{x}',)*2 for x in(('z0','z1') if a=='PP' else('m','z0','z1'))] for a in('PA','PG','PP','EA','EG')},**{a:[(f'p32_{a}_{x}',)*2 for x in(('z0','z1') if a=='EB' else('m','z0','z1'))] for a in('ET','PT','EB')},'K2':[(f'p37_K2_{x}',)*2 for x in('m','z0','z1')],**{a:[(f'b{a}_{k:02d}',f'{a}_{k:02d}') for k in range(8)] for a in('C9u','HC','D9u','HPT','HET','DB7u','DB7v','F0','F1','F1u')}};done=[]
+AR={'D22':[(f'bD22_{k:02d}',f'D22_{k:02d}') for k in range(8)],**{a:[(f'p29_{a}_{x}',)*2 for x in(('z0','z1') if a=='PP' else('m','z0','z1'))] for a in('PA','PG','PP','EA','EG')},**{a:[(f'p32_{a}_{x}',)*2 for x in(('z0','z1') if a=='EB' else('m','z0','z1'))] for a in('ET','PT','EB')},'K2':[(f'p37_K2_{x}',)*2 for x in('m','z0','z1')],**{a:[(f'p45_{a}_{x}',)*2 for x in('m','z0','z1')] for a in('LMa0','KZ','KX')},**{a:[(f'b{a}_{k:02d}',f'{a}_{k:02d}') for k in range(8)] for a in('C9u','HC','D9u','HPT','HET','DB7u','DB7v','F0','F1','F1u','DBX','HC2','RSR2','DBX2')}};done=[]
 for a,F in AR.items():
     if not all(os.path.exists(f'{B}/E-0194/b/{o}.jsonl.info.json') for _,o in F): continue
     done.append(a);tk=('zebra',) if a in('PP','EB') else TK
@@ -39,11 +39,11 @@ for a,d in SRC.items():
             sc[a,k]=(100*s,100*(s or fb),100*(c and not s),100*nt,100*fb,100*(not(s or c or nt or fb)),min(u['n_gen'],16384),t)
 rg=np.random.default_rng(0)
 for t in TK:
-    for grp in([a for a in('D22','C9u','HC','D9u','HPT','HET','DB7u','DB7v','F0','F1','F1u') if a in done],[a for a in('PA','PG','PP','EA','EG') if a in done],[a for a in('ET','PT','EB','K2') if a in done]):
+    for grp in([a for a in('D22','C9u','HC','D9u','HPT','HET','DB7u','DB7v','F0','F1','F1u','DBX','HC2','RSR2','DBX2') if a in done],[a for a in('PA','PG','PP','EA','EG') if a in done],[a for a in('ET','PT','EB','K2','LMa0','KZ','KX') if a in done]):
         grp=[a for a in grp if a in done and any(x==a and v[7]==t for (x,_),v in sc.items())]
         if not grp: continue
         I=sorted(set.intersection(*[{k for (x,k),v in sc.items() if x==a and v[7]==t} for a in grp]));z={a:np.array([sc[a,k][:7] for k in I],float) for a in grp+['EE','RSR','DBR','HF']};J=rg.integers(0,len(I),(10000,len(I)));print('##',t,len(I))
         for a in z: print(f'  {a:4}',dict(zip(M,z[a].mean(0).round(1).tolist())))
-        ps=[('DB7u','HC'),('DB7v','HC'),('DB7v','DB7u'),('DB7u','DBR'),('F0','RSR'),('F0','DBR'),('F1','RSR'),('F1','DBR'),('F1u','HC'),('F1u','DB7u'),('D22','DBR'),('D22','RSR'),('D22','EE'),('C9u','RSR'),('HC','RSR'),('C9u','HC'),('C9u','D9u'),('D9u','RSR'),('C9u','EE'),('HC','EE'),('HPT','HC'),('HET','HC'),('HET','HPT'),('K2','EE'),('K2','PT'),('ET','EE'),('PT','EE'),('EB','EE'),('ET','EB'),('PT','ET'),('PA','EE'),('PG','EE'),('PP','EE'),('EA','EE'),('EG','EE'),('PG','PA'),('PP','PA'),('EG','EA'),('EA','PA'),('EG','PG')]
+        ps=[('DB7u','HC'),('DB7v','HC'),('DBX','HC'),('DBX','DB7v'),('DBX','D22'),('DBX','RSR'),('HC2','RSR2'),('HC2','HC'),('RSR2','RSR'),('DBX2','HC2'),('DBX2','DBX'),('DB7v','DB7u'),('DB7u','DBR'),('F0','RSR'),('F0','DBR'),('F1','RSR'),('F1','DBR'),('F1u','HC'),('F1u','DB7u'),('D22','DBR'),('D22','RSR'),('D22','EE'),('C9u','RSR'),('HC','RSR'),('C9u','HC'),('C9u','D9u'),('D9u','RSR'),('C9u','EE'),('HC','EE'),('HPT','HC'),('HET','HC'),('HET','HPT'),('KZ','LMa0'),('KX','LMa0'),('KX','KZ'),('KZ','EE'),('LMa0','EE'),('KX','EE'),('K2','EE'),('K2','PT'),('ET','EE'),('PT','EE'),('EB','EE'),('ET','EB'),('PT','ET'),('PA','EE'),('PG','EE'),('PP','EE'),('EA','EE'),('EG','EE'),('PG','PA'),('PP','PA'),('EG','EA'),('EA','PA'),('EG','PG')]
         for a,b in ps:
             if a in z and b in z: d=z[a]-z[b];print(f'   {a} - {b}',{n:'%+.1f [%.1f, %.1f]'%(d[:,i].mean(),*np.percentile(d[J][:,:,i].mean(1),[2.5,97.5])) for i,n in enumerate(M)})

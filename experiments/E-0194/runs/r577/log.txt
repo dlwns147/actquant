@@ -1,0 +1,5 @@
+QUEUED gs14:1 1798096036
+START 1798096036
+bash: /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194ta.sh: No such file or directory
+part 1 rc 127
+EXIT 1 1798096036

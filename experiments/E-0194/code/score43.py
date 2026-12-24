@@ -16,16 +16,16 @@ def look(t,st,g):
     except Exception: J=False
     return dict(right=float(st)*float(zebra_score(a,g)['value']),json=float(J),solution=float(s is not None),cells=float(cells(s,g)))
 W={w['id']:w for w in map(json.loads,open(R+'E-0194/b/results/rows_F1_zebra.jsonl'))};V={};C={}
-for f in(R+'E-0194/b/ansF1_0.jsonl',R+'E-0194/b/ansF1_1.jsonl',R+'E-0191/out/f/ansF1Xs.jsonl'):
+for f in(R+'E-0194/b/ansF1_0.jsonl',R+'E-0194/b/ansF1_1.jsonl',R+'E-0194/b/ansF1_T.jsonl',R+'E-0191/out/f/ansF1Xs.jsonl',R+'E-0191/out/f/ansF1XL.jsonl',R+'E-0191/out/f/ansF1XA.jsonl'):
     if not os.path.exists(f+'.info.json'): print('missing',f);continue
     for l in open(f):
         r=json.loads(l);m=r['meta'];k=r['group'];V.setdefault((k,m['arm']),[]).append(look(T.decode(r['gen'],skip_special_tokens=False),r['stopped'],m['gold']))
         if m['cohort']=='ok': C[k]='matched right'
         else: C[k]='WRAPPER' if sol(W[k]['text'].split('</think>')[-1]) is not None else 'OMITTED'
-A=[a for a in('R0','L10_17','ALL','XH') if any(x[1]==a for x in V)];g0=np.random.default_rng(0)
-for c in('WRAPPER','OMITTED','matched right'):
-    G=[k for k in sorted(C) if C[k]==c];print('##',c,len(G));M={a:np.array([[np.mean([v[q] for v in V[k,a]]) for q in('right','json','solution','cells')] for k in G]) for a in A}
+A=[a for a in('R0','L10_17','ALL','XH','XL','XA','T') if any(x[1]==a for x in V)];g0=np.random.default_rng(0)
+for c in('WRAPPER','OMITTED','matched right','all'):
+    G=[k for k in sorted(C) if c in(C[k],'all')];print('##',c,len(G));M={a:np.array([[np.mean([v[q] for v in V[k,a]]) for q in('right','json','solution','cells')] for k in G]) for a in A}
     for a in A: print('  ',a,dict(zip(('right','json','solution','cells'),(100*M[a].mean(0)).round(1).tolist())))
     ix=g0.integers(0,len(G),(10000,len(G)))
-    for a,b in(('ALL','R0'),('L10_17','R0'),('XH','R0'),('XH','ALL')):
+    for a,b in(('T','R0'),('XL','XH'),('XA','XH'),('XL','R0'),('ALL','R0'),('L10_17','R0'),('XH','R0'),('XH','ALL')):
         if a in M and b in M: d=100*(M[a]-M[b])[:,0];q=np.percentile(d[ix].mean(1),(2.5,97.5));print('     %s - %s right %+.1f [%.1f, %.1f]'%(a,b,d.mean(),*q))

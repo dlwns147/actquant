@@ -1,22 +1,15 @@
-"""mk194g.py: step 1d, texts that closed the thinking before T but were still writing the answer, no box yet (partner p3): recorded tokens to T, then the opened box. specs/h_ARM_x.json; counts of those already boxed / ended"""
-import json
-from multiprocessing import Pool
-D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/';E=D+'E-0190/';X=json.load(open(D+'E-0193/specs/b_F3.json'))['rows'][0]['hist'];X=X[len(X)-X[::-1].index(248069)+1:]
-def go(z):
-    a,p,o=z;R=[];c={}
-    for s,f,k in [(p%c_,o%c_,0) for c_ in range(8)]+[(f'm{a}_{k}',f'm/{a}_{k}',k) for k in(1,2)]:
-        J=json.load(open(f'{E}specs/{s}.json'));S={x['rid']:x for x in J['rows']}
-        for l in open(f'{E}out/{f}.jsonl'):
-            if '"math"' not in l: continue
-            r=json.loads(l);x=S[r['rid']]
-            if x['meta']['task']!='math': continue
-            g=r['gen']
-            for T in(2048,4096,8192,14336):
-                n=T-len(x['prompt_ids'])-2
-                if len(g)<=n or 248069 not in g[:n]: continue
-                q=g[g.index(248069):n];b=any(q[i:i+2]==X[-2:] for i in range(len(q)));c[T,b]=c.get((T,b),0)+1
-                if b: continue
-                h=g[:n]+[271]+X;R.append(dict(x,rid=f"{x['rid']}@{T}x",hist=h,t_b=len(h),n_end=len(h)+64,meta=dict(x['meta'],rep=k,T=T,src=x['rid'])))
-    json.dump(dict(plan=J['plan'],rows=R),open(f'{D}E-0193/specs/h_{a}_x.json','w'));return a,len(R),'(T, box already open): texts',c
-if __name__=='__main__':
-    with Pool(3) as p: [print(*o) for o in p.map(go,(('RSR','s2RSR_%02d','s2/RSR_%02d'),('DBR','s3DBR_%02d','s3/DBR_%02d'),('F3','jF3_%02d','j/F3_%02d')))]
+"""mk194g.py: step 49 specs. ZebraLogic items that HC had right and DBX (DB7v) finished with an answer that does not parse; that arm's own text up to </think>, then free, 4 new seeds. DBX codec: DB (goes on), DBE (exact writes in all layers from the first answer token, no added loss from there on); HC codec from the first token: HCW. Matched: items both right, nearest thinking length, same text source. -> E-0191/specs/ansG_{DBX_0,DBX_1,HC_0}.json"""
+import json,collections
+R='/data-store1/leesangjun/SSD/SJ/actquant_rloop/';TE=248069;d=lambda f:{w['id']:w for w in map(json.loads,open(f))};B=R+'E-0194/b/';P={a:d(B+f'results/pu_{a}_zebra.jsonl') for a in('HC','DBX','DB7v')};S={r['group']:r for k in range(8) for r in json.load(open(R+f'E-0191/specs/bDBX_{k:02d}.json'))['rows']};Q=collections.defaultdict(list);n=0;U=[]
+for a in('DBX','DB7v'):
+    G={r['group']:r['gen'] for k in range(8) for r in map(json.loads,open(B+f'{a}_{k:02d}.jsonl'))};A=P[a];cut=lambda k:G[k].index(TE)+1 if TE in G[k] else None;ok=lambda k:k in A and not A[k]['hit_cap'] and cut(k)
+    F=[k for k in sorted(A) if ok(k) and A[k]['value']<1 and not A[k]['parsed'] and P['HC'][k]['value']==1];O=[k for k in sorted(A) if ok(k) and A[k]['value']==1 and P['HC'][k]['value']==1];M=[]
+    for k in F: M.append(min((o for o in O if o not in M),key=lambda o:abs(cut(o)-cut(k))))
+    print(a,'broken',len(F),'thinking',sorted(cut(k) for k in F),'matched',sorted(cut(k) for k in M));U+=F
+    for i,k in enumerate(F+M):
+        t=cut(k);x=S[k];n+=1
+        for s in range(4):
+            for arm,sp in(('DB','DBX'),('DBE','DBX'),('HCW','HC')):
+                q=dict(rid=f'{k}_{a}_{arm}_{s}',group=k,prompt_ids=x['prompt_ids'],hist=G[k][:t],t_b=t,kind='Q',klref=None,actions=[],after='free',seed=494900+10*n+s,n_end=t+3000,sched=[[1,['rsr']]]+([[t,['stopq@'+','.join(map(str,range(24)))]]] if arm=='DBE' else []),meta=dict(task='zebra',arm=arm,src=a,k=s,cohort='fail' if i<len(F) else 'ok',gold=x['meta']['gold'],res='DBX',gate=int(arm=='DBE')));Q['HC_0' if sp=='HC' else f'DBX_{s%2}'].append(q)
+for z,q in Q.items(): json.dump(dict(plan='HX1017' if z[0]=='H' else 'DB7',rows=q),open(R+f'E-0191/specs/ansG_{z}.json','w'));print(z,len(q),'longest',max(x['n_end'] for x in q))
+print('items broken in both',len(U)-len(set(U)),'meta.res of DBX rows',{r['meta'].get('res') for r in S.values()},{r['meta'].get('gate') for r in S.values()})
