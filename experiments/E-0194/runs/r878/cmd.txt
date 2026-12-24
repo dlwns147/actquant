@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14t69.sh 2 J1_2 J2_2

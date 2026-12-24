@@ -10,3 +10,9 @@ part K0_0 rc 0
 [mix68] law FU in the exact layers, layers seen 24
 K0_1 ok
 part K0_1 rc 0
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[cmp191] F1u: head-writes 238030848; percentiles 50 95 100 over heads: guard share [0.0, 0.0166, 0.7849], codes changed before RSR [0.0168, 0.1128, 0.438]; share of the correction let through by the grid, percentiles 5 50 95 [0.514, 0.768, 1.044]
+[mix68] law FU in the exact layers, layers seen 24
+K0_2 ok
+part K0_2 rc 0
+EXIT 0 1798141917

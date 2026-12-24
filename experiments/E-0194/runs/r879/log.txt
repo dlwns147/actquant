@@ -1,0 +1,13 @@
+QUEUED gs14:3 1798142258
+START 1798142258
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] HX1017_u2: head-writes 225267712; percentiles 50 95 100 over heads: guard share [0.0, 0.039, 0.9853], codes changed before RSR [0.0169, 0.1424, 0.4939]; share of the correction let through by the grid, percentiles 5 50 95 [0.342, 0.748, 1.07
+[mix68] law HU in the exact layers, layers seen 24
+J1_3 ok
+part J1_3 rc 0
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] HX1017_u2: head-writes 219565568; percentiles 50 95 100 over heads: guard share [0.0, 0.0249, 0.6283], codes changed before RSR [0.0187, 0.1801, 0.4533]; share of the correction let through by the grid, percentiles 5 50 95 [0.592, 0.829, 1.0
+[mix68] law HU in the exact layers, layers seen 24
+J2_3 ok
+part J2_3 rc 0
+EXIT 0 1798144644

@@ -1,0 +1,6 @@
+START 1798141047 n94
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[cmp191] F1u: head-writes 105216; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 1.0], codes changed before RSR [0.0364, 0.2616, 0.4851]; share of the correction let through by the grid, percentiles 5 50 95 [0.442, 0.826, 1.143]
+[mix68] law FU in the exact layers, layers seen 24
+KA_1 ok
+EXIT 0 1798142159
