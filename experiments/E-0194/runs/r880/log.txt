@@ -1,0 +1,93 @@
+QUEUED gs14:0 1798147196
+START 1798147196
+NVIDIA L40S
+[ktest] layer 0
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mix70.py", line 177, in <module>
+    else: (test if a[0] == 'test' else ktest)(*map(int, a[1:])); print(f'[{a[0]}] ALL PASS')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mix70.py", line 146, in ktest
+    print(f'[ktest] layer {ly}', flush=True); report(closed((GS, G9, K9, K7), dev, bt(ly), 4, 16, ly, 8), 8, False); o = closed((GS, G9, K9, K7), dev, bt(ly), 12, 16, ly, N, False); report(o, N, False); eq &= not any(o['B'].values())
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mix70.py", line 86, in closed
+    import test190s1 as TS, replay187 as RP, replay187d as RD; LN = refs()[1]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/../../E-0190/code/test190s1.py", line 13, in <module>
+    import calw190 as CW, replay190 as R9, fit190all as FA, replay187 as RP, replay187d as RD, packed98 as P, gdn126 as G
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/replay190.py", line 32, in <module>
+    import replay187 as RP, replay187d as RD
+ModuleNotFoundError: No module named 'replay187d'
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mix70.py", line 177, in <module>
+    else: (test if a[0] == 'test' else ktest)(*map(int, a[1:])); print(f'[{a[0]}] ALL PASS')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mix70.py", line 146, in ktest
+    print(f'[ktest] layer {ly}', flush=True); report(closed((GS, G9, K9, K7), dev, bt(ly), 4, 16, ly, 8), 8, False); o = closed((GS, G9, K9, K7), dev, bt(ly), 12, 16, ly, N, False); report(o, N, False); eq &= not any(o['B'].values())
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mix70.py", line 86, in closed
+    import test190s1 as TS, replay187 as RP, replay187d as RD; LN = refs()[1]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/../../E-0190/code/test190s1.py", line 13, in <module>
+    import calw190 as CW, replay190 as R9, fit190all as FA, replay187 as RP, replay187d as RD, packed98 as P, gdn126 as G
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0190/code/replay190.py", line 32, in <module>
+    import replay187 as RP, replay187d as RD
+ModuleNotFoundError: No module named 'replay187d'
+k FAIL
+zs bA not in
+z bA not in
+p bN not in
+p1 bN not in
+r1 r not in
+m0 zs not in
+m1 p not in
+m2 r not in
+r bN not in
+r bA not in
+part k rc 1
+bA ok
+zs bA not in
+z bA not in
+p bN not in
+p1 bN not in
+r1 r not in
+m0 zs not in
+m1 p not in
+m2 r not in
+r bN not in
+r bA not in
+part bA rc 0
+[mix70] entry auto: 192 (row, layer) pairs freed, s = 0
+[mix70] s 0 (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law FU: freed head-writes 2445312, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0224, 0.3749, 0.6843], cos(R, M0) [-0.1129, -0.0092, 0.0737], cos(R, R before) [-0.0083, 0.0451, 0.5673]
+[mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 1.39e-05; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 0 head-writes
+zs ok
+zs = bA: True; first differing token by row [None, None, None, None, None, None, None, None]
+z = bA: False; first differing token by row [176, None, None, 175, 47, 61, 21, 19]
+p bN not in
+p1 bN not in
+r1 r not in
+m0 zs not in
+m1 p not in
+m2 r not in
+r bN not in
+r bA not in
+zs | [mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 1.39e-05; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 0 head-writes
+part zs rc 0
+[mix70] entry auto: 192 (row, layer) pairs freed, s = specs/t70_map0.npz
+[mix70] s specs/t70_map0.npz (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law FU: freed head-writes 2445312, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0224, 0.3749, 0.6843], cos(R, M0) [-0.1129, -0.0092, 0.0737], cos(R, R before) [-0.0083, 0.0451, 0.5673]
+[mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 1.39e-05; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 0 head-writes
+m0 ok
+zs = bA: True; first differing token by row [None, None, None, None, None, None, None, None]
+z = bA: False; first differing token by row [176, None, None, 175, 47, 61, 21, 19]
+p = bN: True; first differing token by row [None, None, None, None, None, None, None, None]
+p1 bN not in
+r1 r not in
+m0 = zs: True; first differing token by row [None, None, None, None, None, None, None, None]
+m1 = p: True; first differing token by row [None, None, None, None, None, None, None, None]
+m2 r not in
+r bN not in
+r bA not in
+zs | [mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 1.39e-05; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 0 head-writes
+m0 | [mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 1.39e-05; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 0 head-writes
+mx | [mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 5.42e-06; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 407552 head-writes
+part m0 rc 0
+EXIT 1 1798147762

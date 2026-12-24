@@ -1,0 +1,49 @@
+QUEUED gs14:3 1798147221
+START 1798147221
+[mix70] entry auto: 192 (row, layer) pairs freed, s = 0
+[mix70] s 0 (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law FU: freed head-writes 2445312, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0223, 0.3748, 0.67], cos(R, M0) [-0.1129, -0.0095, 0.0711], cos(R, R before) [-0.0079, 0.0445, 0.5726]
+z ok
+zs bA not in
+z = bA: False; first differing token by row [176, None, None, 175, 47, 61, 21, 19]
+p bN not in
+p1 bN not in
+r1 r not in
+m0 zs not in
+m1 p not in
+m2 r not in
+r bN not in
+r bA not in
+part z rc 0
+[mix70] entry auto: 192 (row, layer) pairs freed, s = specs/t70_map1.npz
+[mix70] s specs/t70_map1.npz (heads law / codec / rand of all 24 layers: [0, 768, 0]) seed 0 entry auto law FU: freed head-writes 2445312, mean s +1.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0145, 0.2918, 0.6222], cos(R, M0) [-0.032, -0.0023, 0.0349], cos(R, R before) [-0.0332, 0.0192, 0.1609]
+m1 ok
+zs = bA: True; first differing token by row [None, None, None, None, None, None, None, None]
+z = bA: False; first differing token by row [176, None, None, 175, 47, 61, 21, 19]
+p bN not in
+p1 bN not in
+r1 r not in
+m0 zs not in
+m1 p not in
+m2 r not in
+r bN not in
+r bA not in
+zs | [mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 1.39e-05; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 0 head-writes
+part m1 rc 0
+[mix70] entry auto: 192 (row, layer) pairs freed, s = rand
+[mix70] s rand (heads law / codec / rand of all 24 layers: [0, 0, 768]) seed 1 entry auto law FU: freed head-writes 2445312, mean s +0.0004; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0193, 0.361, 0.5781], cos(R, M0) [-0.0472, -0.0143, 0.0263], cos(R, R before) [-0.0109, 0.022, 0.264]
+r1 ok
+zs = bA: True; first differing token by row [None, None, None, None, None, None, None, None]
+z = bA: False; first differing token by row [176, None, None, 175, 47, 61, 21, 19]
+p = bN: True; first differing token by row [None, None, None, None, None, None, None, None]
+p1 bN not in
+r1 r not in
+m0 = zs: True; first differing token by row [None, None, None, None, None, None, None, None]
+m1 = p: True; first differing token by row [None, None, None, None, None, None, None, None]
+m2 r not in
+r bN not in
+r bA not in
+zs | [mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 1.39e-05; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 0 head-writes
+m0 | [mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 1.39e-05; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 0 head-writes
+mx | [mix70] shadow: s = 0 heads, largest relative difference to the state of mix68 5.42e-06; s = 1 heads, values that differ from the deployed kernels on the same inputs: matrix 0, queue 0 + 0, output 0, in 407552 head-writes
+part r1 rc 0
+EXIT 0 1798147786

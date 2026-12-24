@@ -113,7 +113,7 @@ def closed(mods, dev, bits, m, Hk, ly, N, ref=True, rr=(0, 1, 2, 3), KAP=.5, TAU
                 for n, y in (('P', Pr), ('V', Vr)): y = y.transpose(0, 1); pq = max(pq, float(((b[n][r].cpu() - y).abs().amax(-1) / y.abs().amax(-1).clamp_min(1e-30)).max()))
                 so.append(so_); lg.append((r, i, Rr.flatten(1).norm(dim=1), old['M'][r].cpu().flatten(1).norm(dim=1)))
         tt += 1
-    out = dict(B=B, n1=int(c.sum()), n0=int(mg.sum()), law=law, M=mm, PV=pq, differ=nd, of=nn, refit=nf, heads=nh, second=float(torch.stack(so).mean()) if so else None, sign=torch.stack(sg), st=b['ST'].cpu(), qe=b['QE'].cpu(), guard=float((cs[..., 1] / cs[..., 0]).mean()), ms=[1000 * x / max(N - 3, 1) for x in tm], growth=float((S.flatten(2).norm(dim=2) / Fv.flatten(2).norm(dim=2)).max()))
+    out = dict(B=B, n1=int(c.sum()), n0=int(mg.sum()), law=law, M=mm, PV=pq, differ=nd, of=nn, refit=nf, heads=nh, second=float(torch.stack(so).mean()) if so else None, sign=torch.stack(sg), st=b['ST'].cpu(), qe=b['QE'].cpu(), guard=float((cs[..., 1] / cs[..., 0]).mean()), ms=[1000 * x / max(N - 3, 1) for x in tm], growth=[round(float((S.flatten(2).norm(dim=2) / Fv.flatten(2).norm(dim=2))[kind == i].max()), 3) for i in range(3)])
     if ref:                          # the kernel's own statistics against the reference residual
         a = {r: sum(x[2] / x[3] for x in lg if x[0] == r) / N for r in rr}; out['stat'] = max(float((b['ST'][r, :, 3].cpu() / N / a[r] - 1).abs().max()) for r in rr)
     return out
@@ -123,7 +123,7 @@ def report(o, N, need_bits=True):
     B, s = o['B'], o['sign'].double(); n = s.numel(); ac = lambda a, b: float((a * b).mean()); same = torch.equal
     print(f"  {o['n1']} (row, head) pairs with s = 1 against the deployed kernels, {N} writes: values that differ {B}")
     print(f"  {o['n0']} pairs with s = 0 against lin191.law on the total state: largest difference {o['law']:.1e} of the head's largest element")
-    print(f"  signs: {n} draws, mean {float(s.mean()):+.4f}, product with the next write {ac(s[1:], s[:-1]):+.4f}, next head {ac(s[..., 1:], s[..., :-1]):+.4f}, next row {ac(s[:, 1:], s[:, :-1]) if s.shape[1] > 1 else 0:+.4f} (1 / sqrt(n) = {n ** -.5:.4f}); guard share {o['guard']:.4f}; largest |state| / |law state| {o['growth']:.3f}")
+    print(f"  signs: {n} draws, mean {float(s.mean()):+.4f}, product with the next write {ac(s[1:], s[:-1]):+.4f}, next head {ac(s[..., 1:], s[..., :-1]):+.4f}, next row {ac(s[:, 1:], s[:, :-1]) if s.shape[1] > 1 else 0:+.4f} (1 / sqrt(n) = {n ** -.5:.4f}); guard share {o['guard']:.4f}; largest |state| / |law state| at the end, s = 0 / 1 / rand {o['growth']} (made-up constants)")
     if o['of']: print(f"  every write against the plain torch reference, rows 0 / 1 / rand / mixed: M' equal within {o['M']:.1e} of the head's largest element in all but {o['differ']} of {o['of']} elements; P', V' within {o['PV']:.1e}; own fit gave another scale in {o['refit']} of {o['heads']} head-writes; |R| / |M0| of the kernel against the reference: {o['stat']:.1e} relative; at s = -1 the new queue item misses law - R by {o['second']:.1e} of its size")
     assert o['law'] < 1e-4 and abs(float(s.mean())) < 5 * n ** -.5 and abs(ac(s[1:], s[:-1])) < 5 * n ** -.5 and set(s.unique().tolist()) == {-1., 1.}
     if o['of']: assert o['PV'] < 2e-6 and o['differ'] <= (1e-4 if need_bits else 1e-2) * o['of'] and o['stat'] < 1e-4
@@ -233,7 +233,7 @@ def apply70(eng, sl, todo, rid2row, hook):
     print(f'[mix70] entry {ENTRY}: {len(new)} (row, layer) pairs freed, s = {SMAP or MODE_S}', flush=True)
 
 
-i0 = BN.install
+i0 = BN.install; BN.EI.build = LN.build      # as mix68: prints the head norms of the slab (here the matrix without the queue) at steps 200, 1000, ..
 def install(): i0(); assert ls126.step_ls is CP.step_cmp; ls126.step_ls = step70; BN._apply = apply70
 
 
