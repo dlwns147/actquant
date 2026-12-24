@@ -1,0 +1,6 @@
+START 1798084759 n92
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] HX1017_u2: head-writes 655031808; percentiles 50 95 100 over heads: guard share [0.0007, 0.0536, 0.5302], codes changed before RSR [0.0149, 0.0641, 0.2986]; share of the correction let through by the grid, percentiles 5 50 95 [0.586, 0.775, 1.015]
+[rcmp194] rows 100, heads with loss 70, thinking ended 66; writes under the loss, graph minus wanted, over those rows: 0 at most
+ok
+EXIT 0 1798086400

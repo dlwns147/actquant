@@ -1,0 +1,117 @@
+n6
+[score168] zebra: 546 rows -> /SSD/actquant_rloop/E-0194/b/results/pu_HPT_zebra.jsonl; mean value 0.8626; capped 55
+[score168] math: 88 rows -> /SSD/actquant_rloop/E-0194/b/results/pu_HPT_math.jsonl; mean value 0.8977; capped 1
+## math 88
+  D22  {'right': 84.1, 'right lenient': 84.1, 'cut': 12.5, 'no answer, in thinking': 2.3, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 7091.9}
+  C9u  {'right': 89.8, 'right lenient': 89.8, 'cut': 5.7, 'no answer, in thinking': 3.4, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 6005.3}
+  HC   {'right': 90.9, 'right lenient': 90.9, 'cut': 4.5, 'no answer, in thinking': 3.4, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 5196.3}
+  D9u  {'right': 70.5, 'right lenient': 70.5, 'cut': 27.3, 'no answer, in thinking': 2.3, 'format broken': 0.0, 'other wrong': 0.0, 'tokens': 8722.0}
+  HPT  {'right': 89.8, 'right lenient': 89.8, 'cut': 1.1, 'no answer, in thinking': 8.0, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 2996.2}
+  HET  {'right': 69.3, 'right lenient': 69.3, 'cut': 1.1, 'no answer, in thinking': 27.3, 'format broken': 0.0, 'other wrong': 2.3, 'tokens': 2142.1}
+  EE   {'right': 83.0, 'right lenient': 83.0, 'cut': 15.9, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 7966.8}
+  RSR  {'right': 86.4, 'right lenient': 86.4, 'cut': 10.2, 'no answer, in thinking': 2.3, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 6718.4}
+  DBR  {'right': 68.2, 'right lenient': 68.2, 'cut': 31.8, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 0.0, 'tokens': 8990.9}
+  HF   {'right': 93.2, 'right lenient': 93.2, 'cut': 3.4, 'no answer, in thinking': 2.3, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 3586.7}
+   D22 - DBR {'right': '+15.9 [6.8, 25.0]', 'right lenient': '+15.9 [6.8, 25.0]', 'cut': '-19.3 [-28.4, -10.2]', 'no answer, in thinking': '+2.3 [0.0, 5.7]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+1.1 [0.0, 3.4]', 'tokens': '-1899.1 [-2621.7, -1245.4]'}
+   D22 - RSR {'right': '-2.3 [-10.2, 5.7]', 'right lenient': '-2.3 [-10.2, 5.7]', 'cut': '+2.3 [-3.4, 8.0]', 'no answer, in thinking': '+0.0 [-4.5, 4.5]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '+373.5 [-281.0, 1002.9]'}
+   D22 - EE {'right': '+1.1 [-8.0, 10.2]', 'right lenient': '+1.1 [-8.0, 10.2]', 'cut': '-3.4 [-11.4, 4.5]', 'no answer, in thinking': '+2.3 [0.0, 5.7]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-874.9 [-1722.8, -70.3]'}
+   C9u - RSR {'right': '+3.4 [-5.7, 12.5]', 'right lenient': '+3.4 [-5.7, 12.5]', 'cut': '-4.5 [-11.4, 2.3]', 'no answer, in thinking': '+1.1 [-3.4, 5.7]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-713.1 [-1240.6, -198.6]'}
+   HC - RSR {'right': '+4.5 [-2.3, 11.4]', 'right lenient': '+4.5 [-2.3, 11.4]', 'cut': '-5.7 [-11.4, -1.1]', 'no answer, in thinking': '+1.1 [-3.4, 5.7]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-1522.1 [-2161.8, -908.7]'}
+   C9u - HC {'right': '-1.1 [-10.2, 8.0]', 'right lenient': '-1.1 [-10.2, 8.0]', 'cut': '+1.1 [-5.7, 8.0]', 'no answer, in thinking': '+0.0 [-5.7, 5.7]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '+809.0 [168.0, 1474.3]'}
+   C9u - D9u {'right': '+19.3 [8.0, 30.7]', 'right lenient': '+19.3 [8.0, 30.7]', 'cut': '-21.6 [-31.8, -11.4]', 'no answer, in thinking': '+1.1 [-3.4, 5.7]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+1.1 [0.0, 3.4]', 'tokens': '-2716.8 [-3544.8, -1947.8]'}
+   D9u - RSR {'right': '-15.9 [-26.1, -5.7]', 'right lenient': '-15.9 [-26.1, -5.7]', 'cut': '+17.0 [8.0, 26.1]', 'no answer, in thinking': '+0.0 [-4.5, 4.5]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '-1.1 [-3.4, 0.0]', 'tokens': '+2003.6 [1231.6, 2815.6]'}
+   C9u - EE {'right': '+6.8 [-3.4, 17.0]', 'right lenient': '+6.8 [-3.4, 17.0]', 'cut': '-10.2 [-19.3, -1.1]', 'no answer, in thinking': '+3.4 [0.0, 8.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-1961.5 [-2854.1, -1092.5]'}
+   HC - EE {'right': '+8.0 [0.0, 15.9]', 'right lenient': '+8.0 [0.0, 15.9]', 'cut': '-11.4 [-19.3, -4.5]', 'no answer, in thinking': '+3.4 [0.0, 8.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-2770.5 [-3576.0, -2011.5]'}
+   HPT - HC {'right': '-1.1 [-9.1, 6.8]', 'right lenient': '-1.1 [-9.1, 6.8]', 'cut': '-3.4 [-8.0, 0.0]', 'no answer, in thinking': '+4.5 [-2.3, 11.4]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-2200.1 [-2890.2, -1537.8]'}
+   HET - HC {'right': '-21.6 [-33.0, -10.2]', 'right lenient': '-21.6 [-33.0, -10.2]', 'cut': '-3.4 [-9.1, 1.1]', 'no answer, in thinking': '+23.9 [13.6, 34.1]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+1.1 [0.0, 3.4]', 'tokens': '-3054.1 [-3805.8, -2343.4]'}
+   HET - HPT {'right': '-20.5 [-31.8, -9.1]', 'right lenient': '-20.5 [-31.8, -9.1]', 'cut': '+0.0 [-3.4, 3.4]', 'no answer, in thinking': '+19.3 [8.0, 30.7]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+1.1 [0.0, 3.4]', 'tokens': '-854.0 [-1415.2, -325.5]'}
+## math 88
+  PA   {'right': 95.5, 'right lenient': 95.5, 'cut': 3.4, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 4082.4}
+  PG   {'right': 93.2, 'right lenient': 93.2, 'cut': 5.7, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 4246.9}
+  EA   {'right': 96.6, 'right lenient': 96.6, 'cut': 0.0, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 3.4, 'tokens': 2323.2}
+  EG   {'right': 97.7, 'right lenient': 97.7, 'cut': 0.0, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 2.3, 'tokens': 2334.4}
+  EE   {'right': 83.0, 'right lenient': 83.0, 'cut': 15.9, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 7966.8}
+  RSR  {'right': 86.4, 'right lenient': 86.4, 'cut': 10.2, 'no answer, in thinking': 2.3, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 6718.4}
+  DBR  {'right': 68.2, 'right lenient': 68.2, 'cut': 31.8, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 0.0, 'tokens': 8990.9}
+  HF   {'right': 93.2, 'right lenient': 93.2, 'cut': 3.4, 'no answer, in thinking': 2.3, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 3586.7}
+   PA - EE {'right': '+12.5 [5.7, 20.5]', 'right lenient': '+12.5 [5.7, 20.5]', 'cut': '-12.5 [-20.5, -5.7]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-3884.4 [-4761.7, -3064.4]'}
+   PG - EE {'right': '+10.2 [2.3, 18.2]', 'right lenient': '+10.2 [2.3, 18.2]', 'cut': '-10.2 [-18.2, -2.3]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-3719.9 [-4699.5, -2823.0]'}
+   EA - EE {'right': '+13.6 [5.7, 21.6]', 'right lenient': '+13.6 [5.7, 21.6]', 'cut': '-15.9 [-23.9, -9.1]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+2.3 [0.0, 5.7]', 'tokens': '-5643.6 [-6635.6, -4698.2]'}
+   EG - EE {'right': '+14.8 [8.0, 22.7]', 'right lenient': '+14.8 [8.0, 22.7]', 'cut': '-15.9 [-23.9, -9.1]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+1.1 [0.0, 3.4]', 'tokens': '-5632.4 [-6597.1, -4714.1]'}
+   PG - PA {'right': '-2.3 [-8.0, 2.3]', 'right lenient': '-2.3 [-8.0, 2.3]', 'cut': '+2.3 [-2.3, 8.0]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '+164.4 [-399.3, 756.8]'}
+   EG - EA {'right': '+1.1 [-2.3, 4.5]', 'right lenient': '+1.1 [-2.3, 4.5]', 'cut': '+0.0 [0.0, 0.0]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '-1.1 [-4.5, 2.3]', 'tokens': '+11.1 [-255.2, 257.5]'}
+   EA - PA {'right': '+1.1 [-3.4, 5.7]', 'right lenient': '+1.1 [-3.4, 5.7]', 'cut': '-3.4 [-8.0, 0.0]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+2.3 [0.0, 5.7]', 'tokens': '-1759.2 [-2395.1, -1149.4]'}
+   EG - PG {'right': '+4.5 [1.1, 9.1]', 'right lenient': '+4.5 [1.1, 9.1]', 'cut': '-5.7 [-11.4, -1.1]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+1.1 [0.0, 3.4]', 'tokens': '-1912.5 [-2630.4, -1285.9]'}
+## math 88
+  ET   {'right': 98.9, 'right lenient': 98.9, 'cut': 0.0, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 2375.2}
+  PT   {'right': 95.5, 'right lenient': 95.5, 'cut': 3.4, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 3974.2}
+  K2   {'right': 86.4, 'right lenient': 86.4, 'cut': 12.5, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 7054.1}
+  EE   {'right': 83.0, 'right lenient': 83.0, 'cut': 15.9, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 7966.8}
+  RSR  {'right': 86.4, 'right lenient': 86.4, 'cut': 10.2, 'no answer, in thinking': 2.3, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 6718.4}
+  DBR  {'right': 68.2, 'right lenient': 68.2, 'cut': 31.8, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 0.0, 'tokens': 8990.9}
+  HF   {'right': 93.2, 'right lenient': 93.2, 'cut': 3.4, 'no answer, in thinking': 2.3, 'format broken': 0.0, 'other wrong': 1.1, 'tokens': 3586.7}
+   K2 - EE {'right': '+3.4 [-5.7, 12.5]', 'right lenient': '+3.4 [-5.7, 12.5]', 'cut': '-3.4 [-12.5, 5.7]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-912.8 [-1877.7, 113.1]'}
+   K2 - PT {'right': '-9.1 [-17.0, -2.3]', 'right lenient': '-9.1 [-17.0, -2.3]', 'cut': '+9.1 [2.3, 17.0]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '+3079.9 [2227.2, 3995.8]'}
+   ET - EE {'right': '+15.9 [9.1, 23.9]', 'right lenient': '+15.9 [9.1, 23.9]', 'cut': '-15.9 [-23.9, -9.1]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-5591.6 [-6551.1, -4652.2]'}
+   PT - EE {'right': '+12.5 [4.5, 20.5]', 'right lenient': '+12.5 [4.5, 20.5]', 'cut': '-12.5 [-20.5, -4.5]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-3992.6 [-4898.6, -3121.1]'}
+   PT - ET {'right': '-3.4 [-8.0, 0.0]', 'right lenient': '-3.4 [-8.0, 0.0]', 'cut': '+3.4 [0.0, 8.0]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '+1599.0 [974.8, 2270.1]'}
+## zebra 546
+  D22  {'right': 87.9, 'right lenient': 89.2, 'cut': 9.5, 'no answer, in thinking': 0.0, 'format broken': 1.3, 'other wrong': 1.3, 'tokens': 6876.7}
+  C9u  {'right': 91.6, 'right lenient': 92.5, 'cut': 5.7, 'no answer, in thinking': 1.1, 'format broken': 0.9, 'other wrong': 0.7, 'tokens': 5259.4}
+  HC   {'right': 93.0, 'right lenient': 93.2, 'cut': 5.9, 'no answer, in thinking': 0.7, 'format broken': 0.2, 'other wrong': 0.2, 'tokens': 5271.1}
+  D9u  {'right': 91.6, 'right lenient': 91.9, 'cut': 7.9, 'no answer, in thinking': 0.2, 'format broken': 0.4, 'other wrong': 0.0, 'tokens': 6507.7}
+  HPT  {'right': 86.3, 'right lenient': 86.6, 'cut': 10.1, 'no answer, in thinking': 3.1, 'format broken': 0.4, 'other wrong': 0.2, 'tokens': 4727.1}
+  HET  {'right': 73.6, 'right lenient': 75.3, 'cut': 6.0, 'no answer, in thinking': 16.7, 'format broken': 1.6, 'other wrong': 2.0, 'tokens': 3757.2}
+  EE   {'right': 94.0, 'right lenient': 94.0, 'cut': 6.0, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 0.0, 'tokens': 5851.0}
+  RSR  {'right': 90.1, 'right lenient': 91.0, 'cut': 8.2, 'no answer, in thinking': 0.2, 'format broken': 0.9, 'other wrong': 0.5, 'tokens': 6053.9}
+  DBR  {'right': 84.2, 'right lenient': 86.1, 'cut': 12.5, 'no answer, in thinking': 0.2, 'format broken': 1.8, 'other wrong': 1.3, 'tokens': 8723.0}
+  HF   {'right': 77.7, 'right lenient': 82.2, 'cut': 11.7, 'no answer, in thinking': 3.8, 'format broken': 4.6, 'other wrong': 2.2, 'tokens': 5218.3}
+   D22 - DBR {'right': '+3.7 [1.5, 6.0]', 'right lenient': '+3.1 [1.3, 5.1]', 'cut': '-2.9 [-4.6, -1.5]', 'no answer, in thinking': '-0.2 [-0.5, 0.0]', 'format broken': '-0.5 [-2.0, 0.7]', 'other wrong': '+0.0 [-1.3, 1.3]', 'tokens': '-1846.2 [-2054.8, -1635.8]'}
+   D22 - RSR {'right': '-2.2 [-4.4, 0.0]', 'right lenient': '-1.8 [-3.7, 0.2]', 'cut': '+1.3 [-0.2, 2.7]', 'no answer, in thinking': '-0.2 [-0.5, 0.0]', 'format broken': '+0.4 [-0.9, 1.6]', 'other wrong': '+0.7 [-0.4, 2.0]', 'tokens': '+822.8 [641.4, 1005.3]'}
+   D22 - EE {'right': '-6.0 [-8.2, -4.0]', 'right lenient': '-4.8 [-6.8, -2.9]', 'cut': '+3.5 [1.8, 5.3]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+1.3 [0.4, 2.4]', 'other wrong': '+1.3 [0.4, 2.4]', 'tokens': '+1025.7 [833.9, 1223.7]'}
+   C9u - RSR {'right': '+1.5 [-0.7, 3.8]', 'right lenient': '+1.5 [-0.5, 3.5]', 'cut': '-2.6 [-4.2, -1.1]', 'no answer, in thinking': '+0.9 [0.0, 1.8]', 'format broken': '+0.0 [-1.1, 1.1]', 'other wrong': '+0.2 [-0.7, 1.1]', 'tokens': '-794.6 [-977.1, -617.1]'}
+   HC - RSR {'right': '+2.9 [1.1, 4.9]', 'right lenient': '+2.2 [0.5, 4.0]', 'cut': '-2.4 [-3.8, -0.9]', 'no answer, in thinking': '+0.5 [-0.2, 1.5]', 'format broken': '-0.7 [-1.6, 0.0]', 'other wrong': '-0.4 [-1.1, 0.4]', 'tokens': '-782.8 [-973.3, -596.2]'}
+   C9u - HC {'right': '-1.5 [-3.3, 0.4]', 'right lenient': '-0.7 [-2.6, 1.1]', 'cut': '-0.2 [-1.6, 1.1]', 'no answer, in thinking': '+0.4 [-0.7, 1.5]', 'format broken': '+0.7 [-0.0, 1.6]', 'other wrong': '+0.5 [-0.2, 1.5]', 'tokens': '-11.7 [-190.3, 162.7]'}
+   C9u - D9u {'right': '+0.0 [-2.2, 2.2]', 'right lenient': '+0.5 [-1.5, 2.6]', 'cut': '-2.2 [-3.8, -0.7]', 'no answer, in thinking': '+0.9 [0.0, 1.8]', 'format broken': '+0.5 [-0.4, 1.5]', 'other wrong': '+0.7 [0.2, 1.5]', 'tokens': '-1248.3 [-1444.7, -1051.8]'}
+   D9u - RSR {'right': '+1.5 [-0.4, 3.3]', 'right lenient': '+0.9 [-0.7, 2.6]', 'cut': '-0.4 [-1.8, 1.1]', 'no answer, in thinking': '+0.0 [-0.5, 0.5]', 'format broken': '-0.5 [-1.5, 0.4]', 'other wrong': '-0.5 [-1.3, 0.0]', 'tokens': '+453.7 [264.6, 646.8]'}
+   C9u - EE {'right': '-2.4 [-4.2, -0.5]', 'right lenient': '-1.5 [-3.3, 0.4]', 'cut': '-0.4 [-1.6, 0.9]', 'no answer, in thinking': '+1.1 [0.4, 2.0]', 'format broken': '+0.9 [0.2, 1.8]', 'other wrong': '+0.7 [0.2, 1.5]', 'tokens': '-591.7 [-774.3, -411.5]'}
+   HC - EE {'right': '-0.9 [-2.4, 0.4]', 'right lenient': '-0.7 [-2.0, 0.5]', 'cut': '-0.2 [-1.5, 0.9]', 'no answer, in thinking': '+0.7 [0.2, 1.5]', 'format broken': '+0.2 [0.0, 0.5]', 'other wrong': '+0.2 [0.0, 0.5]', 'tokens': '-580.0 [-759.7, -399.4]'}
+   HPT - HC {'right': '-6.8 [-9.2, -4.4]', 'right lenient': '-6.6 [-9.0, -4.2]', 'cut': '+4.2 [2.6, 6.0]', 'no answer, in thinking': '+2.4 [0.7, 4.0]', 'format broken': '+0.2 [-0.4, 0.9]', 'other wrong': '+0.0 [-0.5, 0.5]', 'tokens': '-543.9 [-745.8, -336.1]'}
+   HET - HC {'right': '-19.4 [-23.3, -15.8]', 'right lenient': '-17.9 [-21.6, -14.5]', 'cut': '+0.2 [-1.3, 1.6]', 'no answer, in thinking': '+15.9 [12.8, 19.2]', 'format broken': '+1.5 [0.5, 2.6]', 'other wrong': '+1.8 [0.7, 3.1]', 'tokens': '-1513.8 [-1729.4, -1303.2]'}
+   HET - HPT {'right': '-12.6 [-16.7, -8.6]', 'right lenient': '-11.4 [-15.2, -7.5]', 'cut': '-4.0 [-6.0, -2.0]', 'no answer, in thinking': '+13.6 [10.3, 17.0]', 'format broken': '+1.3 [0.2, 2.6]', 'other wrong': '+1.8 [0.7, 3.1]', 'tokens': '-969.9 [-1191.2, -755.1]'}
+## zebra 200
+  PA   {'right': 88.0, 'right lenient': 89.5, 'cut': 8.5, 'no answer, in thinking': 1.0, 'format broken': 1.5, 'other wrong': 1.0, 'tokens': 5754.8}
+  PG   {'right': 89.0, 'right lenient': 90.0, 'cut': 8.5, 'no answer, in thinking': 0.0, 'format broken': 1.0, 'other wrong': 1.5, 'tokens': 4895.8}
+  PP   {'right': 94.5, 'right lenient': 95.0, 'cut': 4.5, 'no answer, in thinking': 0.0, 'format broken': 0.5, 'other wrong': 0.5, 'tokens': 6052.9}
+  EA   {'right': 50.5, 'right lenient': 57.5, 'cut': 4.5, 'no answer, in thinking': 5.5, 'format broken': 7.0, 'other wrong': 32.5, 'tokens': 3906.8}
+  EG   {'right': 48.5, 'right lenient': 57.5, 'cut': 4.0, 'no answer, in thinking': 0.5, 'format broken': 9.0, 'other wrong': 38.0, 'tokens': 3245.5}
+  EE   {'right': 96.5, 'right lenient': 96.5, 'cut': 3.5, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 0.0, 'tokens': 5981.7}
+  RSR  {'right': 89.0, 'right lenient': 90.5, 'cut': 9.0, 'no answer, in thinking': 0.0, 'format broken': 1.5, 'other wrong': 0.5, 'tokens': 6189.8}
+  DBR  {'right': 85.0, 'right lenient': 88.0, 'cut': 10.5, 'no answer, in thinking': 0.5, 'format broken': 3.0, 'other wrong': 1.0, 'tokens': 8913.3}
+  HF   {'right': 81.5, 'right lenient': 86.5, 'cut': 9.0, 'no answer, in thinking': 2.5, 'format broken': 5.0, 'other wrong': 2.0, 'tokens': 5366.9}
+   PA - EE {'right': '-8.5 [-12.5, -4.5]', 'right lenient': '-7.0 [-11.0, -3.5]', 'cut': '+5.0 [2.0, 8.5]', 'no answer, in thinking': '+1.0 [0.0, 2.5]', 'format broken': '+1.5 [0.0, 3.5]', 'other wrong': '+1.0 [0.0, 2.5]', 'tokens': '-226.8 [-606.7, 166.9]'}
+   PG - EE {'right': '-7.5 [-11.5, -3.5]', 'right lenient': '-6.5 [-10.5, -2.5]', 'cut': '+5.0 [1.5, 8.5]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+1.0 [0.0, 2.5]', 'other wrong': '+1.5 [0.0, 3.5]', 'tokens': '-1085.9 [-1497.4, -675.8]'}
+   PP - EE {'right': '-2.0 [-4.5, 0.0]', 'right lenient': '-1.5 [-4.0, 0.5]', 'cut': '+1.0 [-1.0, 3.0]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.5 [0.0, 1.5]', 'other wrong': '+0.5 [0.0, 1.5]', 'tokens': '+71.3 [-263.1, 394.7]'}
+   EA - EE {'right': '-46.0 [-53.0, -39.0]', 'right lenient': '-39.0 [-46.0, -32.0]', 'cut': '+1.0 [-1.5, 4.0]', 'no answer, in thinking': '+5.5 [2.5, 9.0]', 'format broken': '+7.0 [3.5, 11.0]', 'other wrong': '+32.5 [26.0, 39.0]', 'tokens': '-2074.8 [-2450.8, -1703.8]'}
+   EG - EE {'right': '-48.0 [-55.0, -41.0]', 'right lenient': '-39.0 [-46.0, -32.0]', 'cut': '+0.5 [-2.0, 3.0]', 'no answer, in thinking': '+0.5 [0.0, 1.5]', 'format broken': '+9.0 [5.5, 13.0]', 'other wrong': '+38.0 [31.5, 45.0]', 'tokens': '-2736.2 [-3115.7, -2370.8]'}
+   PG - PA {'right': '+1.0 [-3.0, 5.0]', 'right lenient': '+0.5 [-2.5, 3.5]', 'cut': '+0.0 [-2.5, 2.5]', 'no answer, in thinking': '-1.0 [-2.5, 0.0]', 'format broken': '-0.5 [-2.5, 1.5]', 'other wrong': '+0.5 [-1.5, 2.5]', 'tokens': '-859.0 [-1219.5, -500.4]'}
+   PP - PA {'right': '+6.5 [3.0, 10.5]', 'right lenient': '+5.5 [2.5, 8.5]', 'cut': '-4.0 [-7.0, -1.5]', 'no answer, in thinking': '-1.0 [-2.5, 0.0]', 'format broken': '-1.0 [-3.0, 1.0]', 'other wrong': '-0.5 [-2.5, 1.0]', 'tokens': '+298.1 [-72.5, 658.4]'}
+   EG - EA {'right': '-2.0 [-10.5, 7.0]', 'right lenient': '+0.0 [-9.0, 9.0]', 'cut': '-0.5 [-2.5, 1.5]', 'no answer, in thinking': '-5.0 [-8.5, -2.0]', 'format broken': '+2.0 [-3.5, 7.5]', 'other wrong': '+5.5 [-3.5, 14.5]', 'tokens': '-661.3 [-956.7, -384.7]'}
+   EA - PA {'right': '-37.5 [-45.0, -30.0]', 'right lenient': '-32.0 [-39.0, -24.5]', 'cut': '-4.0 [-7.0, -1.0]', 'no answer, in thinking': '+4.5 [1.0, 8.0]', 'format broken': '+5.5 [1.5, 9.5]', 'other wrong': '+31.5 [25.0, 38.5]', 'tokens': '-1848.0 [-2260.6, -1452.2]'}
+   EG - PG {'right': '-40.5 [-47.5, -33.5]', 'right lenient': '-32.5 [-39.5, -25.5]', 'cut': '-4.5 [-7.5, -2.0]', 'no answer, in thinking': '+0.5 [0.0, 1.5]', 'format broken': '+8.0 [4.0, 12.5]', 'other wrong': '+36.5 [29.5, 43.5]', 'tokens': '-1650.3 [-2060.7, -1268.2]'}
+## zebra 200
+  ET   {'right': 89.0, 'right lenient': 89.0, 'cut': 5.5, 'no answer, in thinking': 4.0, 'format broken': 0.0, 'other wrong': 1.5, 'tokens': 3572.6}
+  PT   {'right': 93.0, 'right lenient': 93.0, 'cut': 6.0, 'no answer, in thinking': 0.5, 'format broken': 0.0, 'other wrong': 0.5, 'tokens': 5043.6}
+  EB   {'right': 54.5, 'right lenient': 61.0, 'cut': 6.0, 'no answer, in thinking': 4.0, 'format broken': 6.5, 'other wrong': 29.0, 'tokens': 3660.6}
+  K2   {'right': 94.5, 'right lenient': 94.5, 'cut': 5.5, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 0.0, 'tokens': 5015.2}
+  EE   {'right': 93.0, 'right lenient': 93.0, 'cut': 7.0, 'no answer, in thinking': 0.0, 'format broken': 0.0, 'other wrong': 0.0, 'tokens': 5452.3}
+  RSR  {'right': 92.0, 'right lenient': 92.0, 'cut': 7.0, 'no answer, in thinking': 0.5, 'format broken': 0.0, 'other wrong': 0.5, 'tokens': 5766.0}
+  DBR  {'right': 87.0, 'right lenient': 87.5, 'cut': 11.0, 'no answer, in thinking': 0.0, 'format broken': 0.5, 'other wrong': 1.5, 'tokens': 8260.1}
+  HF   {'right': 78.5, 'right lenient': 82.0, 'cut': 12.5, 'no answer, in thinking': 3.0, 'format broken': 3.5, 'other wrong': 2.5, 'tokens': 4960.0}
+   K2 - EE {'right': '+1.5 [0.0, 3.5]', 'right lenient': '+1.5 [0.0, 3.5]', 'cut': '-1.5 [-3.5, 0.0]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.0 [0.0, 0.0]', 'tokens': '-437.2 [-710.6, -169.1]'}
+   K2 - PT {'right': '+1.5 [0.0, 3.5]', 'right lenient': '+1.5 [0.0, 3.5]', 'cut': '-0.5 [-2.0, 1.0]', 'no answer, in thinking': '-0.5 [-1.5, 0.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '-0.5 [-1.5, 0.0]', 'tokens': '-28.4 [-379.1, 319.1]'}
+   ET - EE {'right': '-4.0 [-7.5, -1.0]', 'right lenient': '-4.0 [-7.5, -1.0]', 'cut': '-1.5 [-4.0, 0.5]', 'no answer, in thinking': '+4.0 [1.5, 7.0]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+1.5 [0.0, 3.5]', 'tokens': '-1879.7 [-2181.7, -1585.3]'}
+   PT - EE {'right': '+0.0 [-1.5, 1.5]', 'right lenient': '+0.0 [-1.5, 1.5]', 'cut': '-1.0 [-2.5, 0.0]', 'no answer, in thinking': '+0.5 [0.0, 1.5]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '+0.5 [0.0, 1.5]', 'tokens': '-408.7 [-747.9, -66.9]'}
+   EB - EE {'right': '-38.5 [-45.0, -31.5]', 'right lenient': '-32.0 [-39.0, -25.5]', 'cut': '-1.0 [-3.0, 1.0]', 'no answer, in thinking': '+4.0 [1.5, 7.0]', 'format broken': '+6.5 [3.5, 10.0]', 'other wrong': '+29.0 [22.5, 35.5]', 'tokens': '-1791.7 [-2104.1, -1486.3]'}
+   ET - EB {'right': '+34.5 [28.0, 41.0]', 'right lenient': '+28.0 [22.0, 34.5]', 'cut': '-0.5 [-1.5, 0.0]', 'no answer, in thinking': '+0.0 [0.0, 0.0]', 'format broken': '-6.5 [-10.0, -3.5]', 'other wrong': '-27.5 [-34.0, -21.0]', 'tokens': '-88.0 [-149.8, -35.6]'}
+   PT - ET {'right': '+4.0 [0.5, 7.5]', 'right lenient': '+4.0 [0.5, 7.5]', 'cut': '+0.5 [-1.5, 3.0]', 'no answer, in thinking': '-3.5 [-6.5, -0.5]', 'format broken': '+0.0 [0.0, 0.0]', 'other wrong': '-1.0 [-3.0, 1.0]', 'tokens': '+1471.0 [1128.5, 1832.4]'}

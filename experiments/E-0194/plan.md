@@ -288,3 +288,22 @@ LC9v = exact state + the full measured law of the cured codec (a, b, c of C9u), 
 ## Step 34: the twin on the benchmark (frozen 12-24 12:40, before any output; after C9u of step 31: 91.3 of 634 right against 89.6, HC not read)
 D9u = the plan of the same bytes, the same number of heads at each width and the same writing strength as C9u, but its brake heads remember. Same 634 items, one seed. Needed because C9 took HX1017's width counts: if D9u is as good, the counts and the cure, not the choice of heads, make C9u good on the benchmark.
  THE CHOICE OF HEADS DECIDES if pooled C9u - D9u has its CI above 0; ON PUZZLES TOO if ZebraLogic's has. NOT SHOWN otherwise. Forecast MATH +14, ZebraLogic +4. Budget 2.8.
+
+## Step 36: the solution at 7 MB (frozen 12-24 12:53, before any output; after step 32 met its rule for the slowest heads in the exact state and step 31 gave HC 92.7)
+HX1017 at 7 MB, weak writes compensated (HC) + loss of old content brought to 5 % per write only until </think>, no state bytes: HPT = the 77 slowest heads (published choice), HET = the 77 of largest E (ours). 634 benchmark items, and the 200 development prompts x 2 (long maths, where finishing is hard). Reference HC.
+ WORKS AT 7 MB if ZebraLogic X - HC has its lower bound above -3 AND right answers on the development maths X - HC have their CI above 0. Tokens reported. OUR CHOICE BEATS THE PUBLISHED ONE only if HET - HPT has its CI above 0 on development maths with ZebraLogic's lower bound above -3.
+ Forecast: ZebraLogic HPT 0, HET -4; development right HC 26 -> HPT 33, HET 42; MATH HPT 95, HET 98. Budget 8.4 (5.6 benchmark, 2.8 development).
+
+## Step 35: one end rule for all arms (frozen 12-24 12:53, before any output)
+Texts that emit the end token <|im_end|> while the thinking is still open get </think> in its place and go on (same state, same seed), in EVERY arm (RSR, D22, HC, C9u, D9u, ET, PT, HPT, HET; EE has none), then graded on the text after </think> only. This is a decoding rule, not a method; it takes away the grader's exception for texts without </think>. Results are given with and without it.
+
+## Step 37: the other published rival, all decays doubled (2611.40077) (frozen 12-24 12:57, before any output)
+K2 = exact state, log decay of all 768 heads times 2 at every generated token; the 200 puzzles + 88 MATH of step 32 (against EE, ET, PT) and the 200 development prompts x 2 (against EX, S77, E77). Asked by prior k8 before any claim of a method.
+ K2 IS ENOUGH if ZebraLogic K2 - EE has its lower bound above -5 and development right K2 - S77 its lower bound above -3: then selecting heads and switching off for the answer buy nothing here and no method is claimed. Forecast: development 28 right, ZebraLogic -3, MATH 91. Budget 2.4.
+
+## Step 38: why does the cured law close so much more? (frozen 12-24 13:18, after LC9v was read: 68.2 closed / 37.5 right against LC9a 42.2 / 19.4 and the real codec C9v 50.0 / 26.6; before any output here)
+LC9v differs from LC9a in three things at once: a after the cure instead of before; the small b, c left after the cure (14 heads with b > .1) instead of 0; and a MEASURED in C9 instead of borrowed from the plans whose widths it took. 2 x 2 in the exact state with measured a only: LMa0 (a as deployed, b = c = 0), LVa0 (a cured, 0), LMar (a as deployed, b, c rest), LC9v on file. 200 x 2.
+ THE CURE WORKS THROUGH FORGETTING if the mean effect of a (V - M) is >= 10 closed with CI above 0; THROUGH THE WRITES' REST if the mean effect of b, c (r - 0) is; BORROWED LAW AT FAULT if LMa0 - LC9a is >= 10 with CI above 0 (then steps 19, 22 and the +11.0 of LC9a - LC9 need the measured law). More than one: all said.
+ Forecast: V - M +8, r - 0 +8, LMa0 - LC9a +8. Budget 4.2.
+
+Amendment to step 38 (12-24 13:36, no output of step 38 read; partner p11 point 2, taken): fifth arm LMau = the full MEASURED law of C9 as deployed (a, b, c, unclipped). UNTREATED WEAK WRITES COST if LMa0 - LMau >= 7.5 closed with CI above 0 (and LMar - LMau likewise); if its CI holds 0 the +11.0 of LC9a - LC9 came from the borrowed, clipped law and is withdrawn. Forecast +11. Budget 1.4.

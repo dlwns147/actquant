@@ -1,0 +1,6 @@
+START 1798083314 n93
+[lin191] step 8000: median head norm 0.722, largest 31.1
+[lin191] step 16000: median head norm 0.327, largest 34.9
+[lin191] LC9v layers 24
+fLC9v_1a ok
+EXIT 0 1798085788

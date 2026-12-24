@@ -1,0 +1,5 @@
+START 1798075752 n94
+smoke ok
+[ref17] w4 penalty 0.0: rows 200 mean 19520 at cap 71 885 tok/s
+[ref17] w4 penalty 1.5: rows 200 mean 17582 at cap 54 916 tok/s
+EXIT 0 1798084450

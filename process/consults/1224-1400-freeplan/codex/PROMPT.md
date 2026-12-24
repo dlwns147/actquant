@@ -1,0 +1,11 @@
+You are the research partner. The user's question: WHY is the bit plan HX1017 the best equal-byte plan (7 MB) of the recurrent state (Qwen3.5-4B, 768 heads of 128 x 128, widths 2/3/4/6/8), and what solution follows from the cause? We may call it solved only when a rule made from the causes, without seeing accuracy, builds a plan as good as HX1017.
+Known (files here; benchmark = 88 MATH + 546 ZebraLogic, one seed, one common end rule, step35.txt):
+- Cause 1, head-specific forgetting: DB7 at fixed widths + HX1017's forgetting in 22 heads +5.5 [3.3, 7.9]; twins C9u - D9u +3.3 [1.1, 5.5], all of it MATH.
+- 'Cause 2': curing weak writes (3 constants per head, no state bytes; "u", HC = HX1017 cured) HX1017 90.1 -> 93.8 (+3.8 [2.2, 5.5]). The cure also moves forgetting; a 2 x 2 is running (step 38).
+- C9u (heads placed by cause 1 without accuracy, then cured) 92.4 against HX1017 90.1 and HC 93.8. BUT C9 borrows from HX1017: its number of heads at each width, its noise in each quarter of the depth and in 84 heads, and its options are only widths some known plan (HX1017, DB7, W5S) gives that head (mk194t.py).
+- Forcing extra forgetting while thinking (HPT, HET) helps long maths (+11) and hurts long puzzles (step36b.txt, read36.txt): no solution at 7 MB.
+- Available without accuracy: per head E = gradient effect of forgetting on the closing chance; the one-write law (a, b, c) and the rounding rest per head at each measured plan; replays on calibration texts cost about 0.3 GPU-h per plan and give law and rest for any width map (uniform or random maps too).
+At most 500 words, plain:
+1. What is the smallest honest test that the causes ALONE build a plan as good as HX1017, with nothing borrowed? State the objective (which measured quantities, which constraint), how its coefficients are obtained for all 768 x 5 options, and which part you expect to fail.
+2. With the cure, does the plan still matter? HC 93.8, C9u 92.4, D9u 89.1, FP16 state 92.4. What control plan (simple, cured) would show that the rule earns its place, e.g. uniform width, the published gradient plan DB7 cured, a random plan with the same counts?
+3. What result would make you say: solved / not solved / the question was wrongly posed?
