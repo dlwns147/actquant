@@ -1,2 +1,8 @@
 QUEUED gs14:0 1798150726
 START 1798151444
+[lin191] step 2000: median head norm 0.652, largest 20.9
+[lin191] step 4000: median head norm 0.649, largest 21.1
+[lin191] ZERO layers 24
+t72r_dev2 ok
+part dev2 rc 0
+EXIT 0 1798152468

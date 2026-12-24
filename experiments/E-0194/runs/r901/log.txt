@@ -5,3 +5,9 @@ START 1798150726
 [lin191] ZERO layers 24
 t72r_dev0 ok
 part dev0 rc 0
+[lin191] step 2000: median head norm 0.647, largest 21.3
+[lin191] step 4000: median head norm 0.646, largest 21.3
+[lin191] ZERO layers 24
+t72r_dev1 ok
+part dev1 rc 0
+EXIT 0 1798152854

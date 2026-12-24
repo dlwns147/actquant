@@ -1,0 +1,50 @@
+QUEUED gs14:3 1798155456
+START 1798155456
+bN ok, 317 s
+p bN not in
+p1 bN not in
+zs bA not in
+m1 p not in
+m0 zs not in
+r1 r not in
+m2 r not in
+z bA not in
+r bN not in
+r bA not in
+r8 r not in
+7 REQUIRED CHECKS FAIL OR ARE MISSING
+part bN rc 0
+[mix70t] 192 (row, layer) pairs freed with a twin, e = 1, sign blocks of 1
+[mix70t] e 1 (heads law / codec / random of all 24 layers: [0, 768, 0]) seed 0 block 1 law FU: freed head-writes 2445312, mean e +1.0000; percentiles 5 50 95 over row-heads: |R_t| / |M_t| [0.0145, 0.2918, 0.6222], |D| / |M_t| [0.0, 0.0, 0.0], cos(R_t, M_t) [-0.032, -0.0023, 0.0349], cos(R_t, R_t before) [-0.0332, 0.0192, 0.1609]
+p ok, 52 s
+p = bN: True; first differing token by row [None, None, None, None, None, None, None, None]
+p1 bN not in
+zs bA not in
+m1 p not in
+m0 zs not in
+r1 r not in
+m2 r not in
+z bA not in
+r bN not in
+r bA not in
+r8 r not in
+p median over row-heads: |R_t| / |M_t| 0.2918, |D| / |M_t| 0.0000
+6 REQUIRED CHECKS FAIL OR ARE MISSING
+part p rc 0
+[mix70t] 64 (row, layer) pairs freed with a twin, e = 1, sign blocks of 1
+[mix70t] e 1 (heads law / codec / random of all 24 layers: [0, 768, 0]) seed 0 block 1 law FU: freed head-writes 815104, mean e +1.0000; percentiles 5 50 95 over row-heads: |R_t| / |M_t| [0.0171, 0.2765, 0.3649], |D| / |M_t| [0.0, 0.0, 0.0], cos(R_t, M_t) [-0.0233, -0.0025, 0.0203], cos(R_t, R_t before) [-0.0377, 0.0197, 0.1696]
+p1 ok, 43 s
+p = bN: True; first differing token by row [None, None, None, None, None, None, None, None]
+p1 = bN: True; first differing token by row [None, None, None, None, None, None, None, None]
+zs bA not in
+m1 p not in
+m0 zs not in
+r1 r not in
+m2 r not in
+z bA not in
+r bN not in
+r bA not in
+r8 r not in
+p median over row-heads: |R_t| / |M_t| 0.2918, |D| / |M_t| 0.0000
+5 REQUIRED CHECKS FAIL OR ARE MISSING
+part p1 rc 0

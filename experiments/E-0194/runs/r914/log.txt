@@ -1,0 +1,20 @@
+QUEUED gs14:0 1798154151
+START 1798154151
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/../../E-0098/code/packed98.py", line 114, in join
+    if e.state_store: e.state_store.join(s, r, c1)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0180/code/d170.py", line 65, in join
+    out = j0(s, sl, r, c1)
+          ^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0180/eng/e126/ls126.py", line 95, in join
+    _join(s, sl, r, c1)                    # S-plan codes of the prompt-end state
+    ^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0180/eng/e126/pre126.py", line 49, in vjoin
+    cr[cidx] = P.pack_codes(off, b).reshape(n, -1)
+    ~~^^^^^^
+RuntimeError: shape mismatch: value tensor of shape [2, 4096] cannot be broadcast to indexing result of shape [2, 6144]
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+C1 FAIL
+part C1 rc 1
+EXIT 1 1798154176
