@@ -1,0 +1,11 @@
+You are a blind co-researcher. Read plan.md (steps 39-53) and log.md (from 16:00 on; the last lines are the newest). Read only; run nothing; no advice on wording.
+Question of the investigation: WHY is the hand-found 7 MB state bit map HX1017 the best, shown by building an equally good map from the causes alone (no accuracy, nothing borrowed from HX1017).
+Where it stands (benchmark, 88 MATH + 546 ZebraLogic, one end rule): HX1017 90.3 (two seeds), HC = HX1017 + write compensation 93.6, FP16 state 92.4. F1 (largest closing effect E of forgetting at published damage <= 1.5 x least) MATH good, puzzles lost: answers break. S1 = think with F1, answer with DB7 + compensation: 88.0, NOT equal to HX1017 (-2.3 [-4.5, -0.2]). Rest of the loss, puzzles: answers broken 3.8 % (HX1017 1.4), cut while thinking 9.0 % (HX1017 7.8). Step 52: exact answer writes in layers 11-15 alone or in 16-23 alone repair F1; exact layer 0 alone repairs A1.
+Available, no GPU: measured per head x width {2,3,4,6,8}: closing effect e, published damage (Eq. 8), mean write law a,b,c, memory length. Sums per map (E / damage / layer 0 damage / loss of old content of long-memory heads (> 40 writes) in layers 11-15 / in 16-23):
+HX1017 3.55 / 5.38 / .135 / 5.6 / 60.6; DB7 -0.17 / 1.87 / .102 / 17.7 / 59.3; F1 11.30 / 2.80 / .089 / 29.0 / 60.2; F0 6.40 / 2.81 / .120 / 13.2 / 61.2; C9 3.89 / 29.0 / .131 / 6.9 / 55.0; D9 -1.94 / 8.18 / .079 / 8.9 / 53.4.
+Solving again with a bound LB on the loss in 11-15 (damage <= 1.5 x least, layer 0 at the least-damage map's level): LB 9: E 10.38; 7: 9.96; 5: 9.44; 4: 9.17; 3: 8.85.
+Answer in at most 500 words:
+1. The most likely reason why the answer map of least damage (DB7v) still breaks 3.8 %, and why F1 cuts more puzzles while thinking; what in the records speaks against it.
+2. The one next test that most separates a real cause from a story fitted afterwards. Is it one static map with 11-15 protected, a better answer map for the switch, or something else? Which value of the bound, chosen how, without borrowing from HX1017?
+3. The frozen rule (numbers), your forecast, and what each outcome changes.
+4. What a reviewer would call circular here, and the cheapest control against it.

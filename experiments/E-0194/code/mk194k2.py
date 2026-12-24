@@ -1,8 +1,9 @@
-"""mk194k2.py: step 41 second part (partner p12). KX = the heads where a crosses from positive to not positive after the cure, KN's heads left out; KC = cured a everywhere except in all crossing heads. Prints what the crossing means against the native decay"""
-import json,numpy as np
-C='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/out/coef/';m=np.load(C+'LMa0_lin.npz');v=np.load(C+'LVa0_lin.npz');M,V=m['a'],v['a'];mem=np.load(C+'RES16.npz')['mem'];S=np.load(C+'S77_lin.npz')['a']<-.01;x=(M>0)&(V<=0);kn=(M>.002)|(V>.002);print('positive in either',int(((M>0)|(V>0)).sum()),'crossing',int(x.sum()),'of memory > 40',int((x&(mem>40)).sum()),'in S77',int((x&S).sum()),'in KN',int((x&kn).sum()))
-r=M*mem;print('heads whose loss is overcome (a > native decay): deployed',int((r>1).sum()),'cured',int((V*mem>1).sum()),'| a x memory, S77 heads: deployed median %.2f, cured %.2f; positive %d -> %d'%(np.median(r[S]),np.median((V*mem)[S]),(M[S]>0).sum(),(V[S]>0).sum()),'| sum |change| x memory: memory<5 %.2f others %.2f'%((abs(V-M)*mem)[mem<5].sum(),(abs(V-M)*mem)[mem>=5].sum()))
-print('largest |change| x memory',[(int(i//32),int(i%32),int(mem.ravel()[i]),round(float(r.ravel()[i]),2),round(float((V*mem).ravel()[i]),2)) for i in np.argsort(-(abs(V-M)*mem).ravel())[:20]])
-for n,s in(('KX',x&~kn),('KC',~x)):
-    a=np.where(s,V,M);np.savez(C+n+'_lin.npz',**dict({k:m[k] for k in m.files},a=a));print(n,int((s&(V!=M)).sum()))
-    for k in('0a','0b','1a','1b'): open(C.replace('out/coef','specs')+f'f{n}_{k}.json','w').write(open(C.replace('out/coef','specs')+f'fLMa0_{k}.json').read())
+"""mk194k2.py ARM PLAN THINK (= mk194k.py with the thinking of THINK instead of F1; specs ansK_{ARM}{THINK}b_i): step 53 S2, after step 51, second part (only on GO). F1's 634 benchmark texts: those that reach </think> (with the end rule: an early end token is replaced by </think>) read and answered by ARM's codec, cap 16,384, seed of the item + 7,000,000 -> E-0191/specs/ansK_{ARM}b_{0..3}.json. Texts cut while thinking keep F1's row"""
+import json,sys
+A,P,TH=sys.argv[1:4];R='/data-store1/leesangjun/SSD/SJ/actquant_rloop/';TE=248069;S={r['group']:r for k in range(8) for r in json.load(open(R+f'E-0191/specs/b{TH}_{k:02d}.json'))['rows']};G={r['group']:r for k in range(8) for r in map(json.loads,open(R+f'E-0194/b/{TH}_{k:02d}.jsonl'))};E={r['group']:r['gen'] for r in map(json.loads,open(R+f'E-0194/b/e35_{TH}.jsonl'))};o=[];cut=0
+for k,r in sorted(G.items()):
+    g=E.get(k,r['gen'])
+    if TE not in g: cut+=1;assert not r['stopped'],k;continue
+    t=g.index(TE)+1;x=json.loads(json.dumps(S[k]));x.update(rid=f'{k}_{A}b',group=k,hist=g[:t],t_b=t,seed=S[k]['seed']+7000000,sched=[[1,['rsr']]],actions=[],after='free',n_end=16384);x['meta'].update(arm=A,t=t);o.append(x)
+o.sort(key=lambda x:len(x['hist']));print(len(G),'texts, closed',len(o),'cut while thinking',cut)
+for i in range(4): json.dump(dict(plan=P,rows=o[i::4]),open(R+f'E-0191/specs/ansK_{A}{TH}b_{i}.json','w'))
