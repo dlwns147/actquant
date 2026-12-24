@@ -1,0 +1,1 @@
+2026-12-24 13:48 go on for the loss that remains: the gated-forgetting method itself already failed at 7 MB (step 36), so nothing is claimed for it; the comparison asks for stochastic rounding as rival of the write compensation at equal width: taken, to be run before HC is claimed as ours

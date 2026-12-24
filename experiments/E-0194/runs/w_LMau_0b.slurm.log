@@ -1,0 +1,6 @@
+START 1798087154 n98
+[lin191] step 8000: median head norm 0.686, largest 29.6
+[lin191] step 16000: median head norm 0.673, largest 273
+[lin191] LMau layers 24
+fLMau_0b ok
+EXIT 0 1798088436

@@ -1,0 +1,5 @@
+import numpy as np,torch
+R='/SSD/actquant_rloop/';C=R+'E-0191/out/coef/';L={n:np.load(C+n+'_lin.npz')['a'].ravel() for n in('U2','HX1017','DB7','W5S')};PW=dict(HX1017='E-0183/plans/HX1017.pt',DB7='E-0189/plans/DB7.pt',W5S='E-0190/plans/W5S.pt');B={n:(lambda p:np.concatenate([np.asarray(p[k][0]) for k in sorted(p)]).astype(int))(torch.load(R+f,weights_only=False,map_location='cpu')['plan']) for n,f in PW.items()}
+for n in PW:
+    m=B[n]==2;d=L['U2']-L[n];o=[i for i in np.argsort(-abs(d)*m)[:10]];print(n,'largest differences (head, uniform, in plan)',[(int(i//32),int(i%32),round(float(L['U2'][i]),3),round(float(L[n][i]),3)) for i in o]);k=m.copy();k[o[:5]]=False;r=lambda x:np.argsort(np.argsort(x));print('  r without the 5 largest %.2f, rank r %.2f'%(np.corrcoef(L['U2'][k],L[n][k])[0,1],np.corrcoef(r(L['U2'][m]),r(L[n][m]))[0,1]),'median abs diff %.4f'%np.median(abs(d[m])))
+m=(B['HX1017']==2)&(B['DB7']==2);print('two plans against each other, both at 2 bit',int(m.sum()),'r %.2f'%np.corrcoef(L['HX1017'][m],L['DB7'][m])[0,1]);m=(B['HX1017']==2)&(B['W5S']==2);print('HX / W5S r %.2f'%np.corrcoef(L['HX1017'][m],L['W5S'][m])[0,1])

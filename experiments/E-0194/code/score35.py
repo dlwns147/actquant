@@ -2,7 +2,7 @@
 import os,sys,json,subprocess,numpy as np
 B='/SSD/actquant_rloop';od=f'{B}/E-0194/b/results';S169=f'{B}/E-0169/p3/score169.py';J=lambda f:map(json.loads,open(f));T=None;PR=[]
 SRC={'EE':f'{B}/E-0187/results','DBR':None,'RSR':f'{B}/E-0190/results/s2'};import re;SRC['DBR']=f'{B}/'+re.search(r"'DBR':f'\{B\}/([^']+)'",open(f'{B}/work/rloop/experiments/E-0194/code/scoreb194.py').read())[1]
-A=['EE','DBR','RSR','D22','HC','C9u','D9u','HPT','HET','ET','PT','K2'];ok={}
+A=['EE','DBR','RSR','D22','HC','C9u','D9u','HPT','HET','DB7u','DB7v','F0','F1','F1u','ET','PT','K2'];ok={}
 for a in A:
     d=SRC.get(a,od)
     if not all(os.path.exists(f'{d}/pu_{a}_{t}.jsonl') for t in('math','zebra')): continue
@@ -29,7 +29,7 @@ for a,(d,W,bad) in ok.items():
         if any(W[k]['task']==t for k in bad): U.update({u['id']:(100.*(u['value']>0),100.*bool(u['hit_cap']),min(u['n_gen'],16384),t) for u in J(f'{od}/pu_{a}_{t}_e35.jsonl')})
     V[a]=U;print(a,'items',len(U),'continued',len(bad),'right before %.0f %% after %.0f %%'%(old,np.mean([U[k][0] for k in bad]) if bad else 0))
 rg=np.random.default_rng(0)
-for G,P in((['EE','DBR','RSR','D22','HC','C9u','D9u','HPT','HET'],[('HC','RSR'),('D22','DBR'),('C9u','RSR'),('C9u','HC'),('C9u','D9u'),('HPT','HC'),('HET','HC'),('HET','HPT'),('HET','EE'),('HPT','EE'),('HC','EE')]),(['EE','ET','PT','K2'],[('ET','EE'),('PT','EE'),('ET','PT'),('K2','EE'),('K2','PT')])):
+for G,P in((['EE','DBR','RSR','D22','HC','C9u','D9u','HPT','HET','DB7u','DB7v','F0','F1','F1u'],[('DB7u','HC'),('DB7v','HC'),('DB7v','DB7u'),('DB7u','DBR'),('F0','RSR'),('F0','DBR'),('F0','HC'),('F1','RSR'),('F1','DBR'),('F1u','HC'),('F1u','DB7u'),('HC','RSR'),('D22','DBR'),('C9u','RSR'),('C9u','HC'),('C9u','D9u'),('HPT','HC'),('HET','HC'),('HET','HPT'),('HET','EE'),('HPT','EE'),('HC','EE')]),(['EE','ET','PT','K2'],[('ET','EE'),('PT','EE'),('ET','PT'),('K2','EE'),('K2','PT')])):
     G=[a for a in G if a in V];K=set.intersection(*[set(V[a]) for a in G])
     for t in('all','math','zebra'):
         I=sorted(k for k in K if t in('all',V['EE'][k][3]));j=rg.integers(0,len(I),(10000,len(I)));z={a:np.array([V[a][k][:3] for k in I]) for a in G};print('##',t,len(I),{a:dict(zip(N,z[a].mean(0).round(1).tolist())) for a in G})

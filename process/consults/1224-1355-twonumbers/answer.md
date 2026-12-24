@@ -1,0 +1,7 @@
+1. **Yes, but only partly.** Failure can refute the frozen construction. Success cannot establish that the two numbers alone explain HX1017. The rule was discovered using development accuracy, and the test reuses development prompts. More importantly, HX1017’s accuracy-selected decisions enter twice. They supply per-head width options and, in `fr39.py`, HX1017’s forgetting estimate takes precedence whenever plans share a width. F0 differs from HX1017 on 191 of 768 heads. That makes it a meaningful recombination, but leaves substantial inheritance. Also, the observed pattern concerns E on 2-bit heads, while F0 maximizes E across all widths.
+
+2. **Freeze a second construction now**, before seeing F0 accuracy. Use the full uniform-width table from 39b, with no HX1017-derived options or forgetting estimates. Keep the same objective, damage multiplier, byte ceiling and success criteria. Run F0 as frozen. The independent construction is the decisive test of “causes alone.”
+
+3. If F0 passes both margins, say that a frozen rule combining low damage and high predicted closing effect built an uncured plan matching HX1017 within the stated tolerances, using widths inherited from three existing plans. Claim superiority only for outcomes whose intervals support it. If F0 beats S0, say E improved on that particular alternative.
+
+Do not say we have explained why HX1017 is best, established either quantity as causal or necessary, or independently recovered its performance without accuracy-derived information.

@@ -1,0 +1,1 @@
+env PART=A100-80GB EXCL=n95,n119 QOS=add_hpgpu bash experiments/E-0194/code/sjobcmd194h.sh w_u2q2 'LAWS='"'"'U2'"'"' bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t.sh u2_q2 r48 - 16 24 2'

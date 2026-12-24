@@ -1,0 +1,5 @@
+START 1798087948 n98
+[cmp191] constants DB7_u1: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u1: head-writes 452444160; percentiles 50 95 100 over heads: guard share [0.0003, 0.0263, 0.6973], codes changed before RSR [0.0112, 0.0367, 0.0987]; share of the correction let through by the grid, percentiles 5 50 95 [0.577, 0.766, 1.002]
+ok
+EXIT 0 1798088899

@@ -1,0 +1,4 @@
+START 1798088183 n95
+[br185] done {"wall": 1156.2811207771301, "steps": 16383, "rows": 100, "MF": 100, "Tmax": 17408, "gpu": "NVIDIA L40S", "peak_gib": 27.763638973236084, "ls": {"switches": 0, "reencode_s": 0.0, "calls":
+F0 0b ok
+EXIT 0 1798089439

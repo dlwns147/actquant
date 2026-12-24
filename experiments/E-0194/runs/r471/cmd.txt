@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95,n119 QOS=normal bash experiments/E-0194/code/sjobcmd194h.sh w_v2q1 'LAWS='"'"'U2'"'"' bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t.sh v2_q1 q_0,q_1,q_2,q_3 none 8 16 2'

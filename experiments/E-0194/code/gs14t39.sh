@@ -1,0 +1,6 @@
+#!/bin/bash
+# gs14t39.sh GPU TAG "LAWS" JOB...: step 39b taps on one gs14 GPU (container aqrl_e187, ours), one after another; JOB = r:K (48 random texts, part K) or q:K (32 texts of largest hazard); output E-0194/TAG{u,v}_qK.npz, copied back. Refuses a busy GPU before every job
+G=$1; T=$2; L=$3; shift 3; F=/login2-data/leesangjun/.ssh/origin.conf; S="ssh -n -F $F gs02-gs14"; R=/SSD/actquant_rloop/e185/assets; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop; rc=0
+for j in "$@"; do k=${j#*:}; if [ ${j%%:*} = r ]; then n=${T}u_q$k; a="r48 -"; else n=${T}v_q$k; a="q_0,q_1,q_2,q_3 none"; fi
+ $S "docker exec aqrl_e187 bash -c 'u=\$(nvidia-smi -i $G --query-gpu=memory.used --format=csv,noheader,nounits); [ \$u -lt 100 ] || { echo GPU $G busy \$u; exit 3; }; mkdir -p /SSD/actquant_rloop/E-0191/logs; cd /SSD/actquant_rloop/work/rloop/experiments/E-0098 && source code/env.sh && cd /SSD/actquant_rloop/E-0187 && source code/env187.sh; export CUDA_VISIBLE_DEVICES=$G PYTHONDONTWRITEBYTECODE=1 LAWS=\"$L\"; bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t.sh $n $a $((8*k)) $((8*k+8)) 2'"; r=$?
+ [ $r = 0 ] && scp -q -F $F gs02-gs14:$R/E-0194/$n.npz $D/E-0194/ || { rc=1; [ $r = 3 ] && { echo "job $n not run"; break; }; }; echo "job $n rc $r"; done; exit $rc

@@ -1,0 +1,4 @@
+START 1798088305 n101
+[br185] done {"wall": 821.1330111026764, "steps": 16383, "rows": 100, "MF": 100, "Tmax": 17408, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 27.763638973236084, "ls": {"switches"
+F0 0a ok
+EXIT 0 1798089201

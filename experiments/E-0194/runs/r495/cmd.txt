@@ -1,0 +1,1 @@
+env PART=RTXPro6000,L40S QOS=normal EXCL=n95 bash experiments/E-0194/code/sjobcmd194b.sh w_KX_1b 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/run191u.sh fKX_1b:KX:HX1017'

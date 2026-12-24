@@ -1,0 +1,20 @@
+START 1798088042 n95
+plan U3 (array([3]), array([768]))
+[br185] done {"wall": 362.5529351234436, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 19.59711790084839, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-01
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 7.67; min |O-U|^2/|O|^2 8.79e-06
+[cmp191] ZERO: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0, 0.002, 0.0137], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+U3 ok
+U3 deployed mean a b c [-0.0053, -0.2694, -0.2477] bad 3
+/SSD/actquant_rloop/E-0191/out/coef/U3p1_cmp.npz
+[br185] done {"wall": 343.35575819015503, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 19.59711790084839, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 3.48; min |O-U|^2/|O|^2 5.33e-06
+[cmp191] U3p1: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0013, 0.0115, 0.2639], codes changed before RSR [0.0126, 0.0282, 0.0939]; share of the correction let through by the grid, percentiles 5 50 95 [0.47, 0.835, 1.055]
+U3p1 ok
+U3 deployed mean a b c [-0.0053, -0.2694, -0.2477] bad 3
+U3 pass 1 mean a b c [-0.0053, 0.0232, 0.0537]
+/SSD/actquant_rloop/E-0191/out/coef/U3u_cmp.npz
+[br185] done {"wall": 344.50945138931274, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 19.59711790084839, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 3.65; min |O-U|^2/|O|^2 7.15e-06
+[cmp191] U3u: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0013, 0.0126, 0.6089], codes changed before RSR [0.0138, 0.03, 0.1417]; share of the correction let through by the grid, percentiles 5 50 95 [0.483, 0.813, 1.054]
+U3u ok
+EXIT 0 1798089209

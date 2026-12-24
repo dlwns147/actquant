@@ -1,0 +1,19 @@
+START 1798088224 n94
+[br185] done {"wall": 336.11558413505554, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 19.67914915084839, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 4.5; min |O-U|^2/|O|^2 5.96e-06
+[cmp191] ZERO: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0016], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+U4 ok
+U4 deployed mean a b c [-0.0017, -0.1395, -0.1179] bad 2
+/SSD/actquant_rloop/E-0191/out/coef/U4p1_cmp.npz
+[br185] done {"wall": 310.679016828537, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 19.67914915084839, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-019
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 6.72; min |O-U|^2/|O|^2 4.16e-06
+[cmp191] U4p1: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0, 0.0012, 0.0568], codes changed before RSR [0.0078, 0.0227, 0.0795]; share of the correction let through by the grid, percentiles 5 50 95 [0.589, 0.834, 1.052]
+U4p1 ok
+U4 deployed mean a b c [-0.0017, -0.1395, -0.1179] bad 2
+U4 pass 1 mean a b c [-0.0017, -0.0005, 0.0174]
+/SSD/actquant_rloop/E-0191/out/coef/U4u_cmp.npz
+[br185] done {"wall": 311.4851305484772, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 19.67914915084839, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-01
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 11.2; min |O-U|^2/|O|^2 4.04e-06
+[cmp191] U4u: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0, 0.0011, 0.057], codes changed before RSR [0.0088, 0.0215, 0.109]; share of the correction let through by the grid, percentiles 5 50 95 [0.6, 0.827, 1.044]
+U4u ok
+EXIT 0 1798089288

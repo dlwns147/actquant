@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14t39.sh 3 w 'U3 U4 U6 U8' r:3 q:1

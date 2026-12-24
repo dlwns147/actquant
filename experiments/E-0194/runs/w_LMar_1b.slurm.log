@@ -1,0 +1,6 @@
+START 1798086737 n98
+[lin191] step 8000: median head norm 0.58, largest 28.7
+[lin191] step 16000: median head norm 0.319, largest 383
+[lin191] LMar layers 24
+fLMar_1b ok
+EXIT 0 1798088003

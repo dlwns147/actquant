@@ -1,0 +1,1 @@
+env PART=L40S,RTXPro6000 QOS=normal bash experiments/E-0194/code/sjobcmd194h.sh w_wvq3 'LAWS='"'"'U3 U4 U6 U8'"'"' bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194t.sh wv_q3 q_0,q_1,q_2,q_3 none 24 32 2'
