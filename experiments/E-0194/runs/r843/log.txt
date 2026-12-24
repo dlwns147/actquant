@@ -1,2 +1,9 @@
 QUEUED gs14:1 1798124952
 START 1798126563
+HC ok
+part HC rc 0
+HC2 ok
+part HC2 rc 0
+HCc ok
+part HCc rc 0
+EXIT 0 1798129394
