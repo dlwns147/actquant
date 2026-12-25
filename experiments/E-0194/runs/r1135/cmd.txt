@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 1 run194b92.sh n97_F16_00 n97_F16_01 n97_F16_02 n97_F16_03 n97_F16_04 n97_F16_05 n97_F16_06

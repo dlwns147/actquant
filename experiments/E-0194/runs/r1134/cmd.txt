@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 1 run194b92.sh n97_K56_00 n97_K56_01 n97_K56_02 n97_K56_03 n97_K56_04 n97_K56_05 n97_K56_06

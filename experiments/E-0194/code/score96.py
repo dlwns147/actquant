@@ -20,11 +20,12 @@ D={a:np.array([[(Z['ZERO'][k][:,0]-Z[a][k][:,0])[M[k]==q].sum() for q in range(4
 for a in L: print('%-4s'%a,'thinking',c(D[a][:,0]),'| structure, puzzles',c(D[a][zb,1]),'| values, puzzles',c(D[a][zb,2]),'| prose',c(D[a][:,3]),'| closing log-odds at the own </think>','%+.2f'%np.mean([Z[a][k][SP[k]['hist'].index(TE)-1,1]-Z['ZERO'][k][SP[k]['hist'].index(TE)-1,1] for k in I]))
 json.dump({a:D[a].tolist() for a in L},open(A+'E-0194/s96.json','w'))
 # targets: O = broken share of finished puzzle answers by 8,192 (natural); B = right among the texts forced both in the arm and in the exact state
-h=os.path.dirname(os.path.abspath(__file__));s_=open(h+'/score91d.py').read().replace("'K56','F16']","'K56','F16','Rac','Rbc']").replace("'K56','F16') if","'K56','F16','Rac','Rbc') if");sys.argv=['x','read'];q_=(L,D,zb,Z,M);exec(s_[:s_.index("for nm,I in(('all'")].replace('__file__',repr(h+'/score91d.py')));LL,DD_,zb,Z,M=q_
+h=os.path.dirname(os.path.abspath(__file__));s_=open(h+'/score91d.py').read().replace("'K56','F16']","'K56','F16','Rac','Rbc']").replace("'K56','F16') if","'K56','F16','Rac','Rbc') if");sys.argv=['x','read'];K96_=(L,D,zb,Z,M);exec(s_[:s_.index("for nm,I in(('all'")].replace('__file__',repr(h+'/score91d.py')));LL,DD_,zb,Z,M=K96_
 O={};B={};zI=[k for k in I0 if k[0]=='zebra']
 for a in LL:
     if a in P: J=[k for k in zI if P[a][k][1]<=8192 and not P[a][k][2]];O[a]=100*np.mean([one(a,k,8192,False)<=0 for k in J])
     if a in F: J=[k for k in I0 if k[0]+'|'+k[1] in F[a] and k[0]+'|'+k[1] in F['EE']];B[a]=(100*np.mean([F[a][k[0]+'|'+k[1]]-F['EE'][k[0]+'|'+k[1]] for k in J])/100,len(J))
+_c=[a for a in LL if a in F]+['EE'];JC=[k for k in I0 if all(k[0]+'|'+k[1] in F[a] for a in _c)];print('B on the items forced in every arm (n %d), right:'%len(JC),{a:round(float(np.mean([F[a][k[0]+'|'+k[1]] for k in JC])),1) for a in _c})
 rk=lambda v:np.argsort(np.argsort(v)).astype(float);sp=lambda x,y:np.corrcoef(rk(x),rk(y))[0,1]
 print('O, wrong among finished puzzle answers',{a:round(v,1) for a,v in O.items()});print('B, forced in both: arm - exact, points (n)',{a:(round(v,1),n) for a,(v,n) in B.items()})
 s={a:DD_[a][zb,1].mean() for a in LL};t={a:DD_[a][:,0].mean() for a in LL};o=[a for a in LL if a in O];b=[a for a in LL if a in B]

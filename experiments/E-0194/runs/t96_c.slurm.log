@@ -1,0 +1,28 @@
+START 1798208086 n93
+[lin191] step 200: median head norm 0.792, largest 22
+[lin191] step 1000: median head norm 0.746, largest 23.8
+[lin191] step 2000: median head norm 0.648, largest 25.4
+[lin191] step 4000: median head norm 0.326, largest 26.1
+[lin191] Ra layers 24
+0 Ra ok
+[lin191] step 200: median head norm 0.775, largest 22.2
+[lin191] step 1000: median head norm 0.78, largest 24.4
+[lin191] step 2000: median head norm 0.76, largest 26.1
+[lin191] step 4000: median head norm 0.757, largest 28.8
+[lin191] step 8000: median head norm 0.325, largest 43.1
+[lin191] Ra layers 24
+1 Ra ok
+[lin191] step 200: median head norm 0.763, largest 22
+[lin191] step 1000: median head norm 0.725, largest 23.8
+[lin191] step 2000: median head norm 0.625, largest 25.4
+[lin191] step 4000: median head norm 0.311, largest 26.1
+[lin191] Rb layers 24
+0 Rb ok
+[lin191] step 200: median head norm 0.759, largest 22.2
+[lin191] step 1000: median head norm 0.757, largest 24.4
+[lin191] step 2000: median head norm 0.743, largest 26.1
+[lin191] step 4000: median head norm 0.739, largest 28.8
+[lin191] step 8000: median head norm 0.305, largest 30.1
+[lin191] Rb layers 24
+1 Rb ok
+EXIT 0 1798210674

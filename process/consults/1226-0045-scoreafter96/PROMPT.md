@@ -1,0 +1,20 @@
+You are a blind co-researcher: give your own analysis before seeing mine (I do not state it). Answer in plain English, at most 700 words, no code, no file edits. Use only what is written here and your knowledge; say where you are unsure.
+
+SETTING. Qwen3.5-4B hybrid: 24 GatedDeltaNet layers x 32 heads = 768 recurrent matrix states (128x128), W4 weights, 8 attention layers with KV at 3 bit. State stored at 7 MB in 2/3/4/6/8 bit per head, rewritten every token. Tasks: maths and logic puzzles, texts up to 8,192 tokens, reasoning then answer (puzzles: a JSON object). Bits per head may not be chosen with accuracy. Goal: explain why the heuristic plan H is best, and derive a principled allocation from that cause. Costs based on KL/JSD of the output are excluded as allocation metric by the owner. Later goal: at a fixed total memory shrink state and KV as tokens grow.
+Plans: H (heuristic, best), D (gradient-squared residual cost + integer program, published cost). Same bytes.
+
+FACTS (634 development items, one seed, right answers in % within 8,192 tokens unless said)
+1. Deployed: H 74.0, D 52.2, exact state 77.0. With an enforced end of thinking at 7,392 tokens: H 90.7, D 87.1, exact 93.8. On 746 fresh items natural 59.0 / 36.9; enforced +5.9 for H.
+2. A quantised write = exact update + mean law (1+a) old content, (1+b),(1+c) on erase / new write + residual noise. Mean laws alone, no noise: H 76.3, D 54.3 (fresh: 59.9 / 39.0, exact 59.7). Transplant only a: 78.7; only b,c: 52.4. With b,c compensated: D 68.9, D with H's a 83.0, H 84.4.
+3. Where the plans differ: 16 heads (memory 66 to 166 writes) wiped by H (2 bit) and kept by D; 56 heads (memory 29 to 76) wiped by D and kept by H. a of the 16 only: 71.5, texts finish; a of the 56 only: 64.7, answers are no longer malformed. Malformed answers are common only without the noise (14 % against 2 % in deployed D).
+4. Real codec, D's bits unchanged, H's wiping added in 22 heads (the 16 inside): 52.2 -> 68.1. The same loss in 22 like heads elsewhere: nothing. The mirror test (wipe the 56 in H's real codec) is running.
+5. Enforced end, only the 95 items every noise-free arm had to be forced on, right: D's law 39, + a of the 16 42, + a of the 56 47, + all of H's a 48, H's law 53, exact 59.
+6. After compensation, enforced end: H's law without noise 93.7 = exact 93.8; H with noise 91.8; a plan with least wiping 91.7; D compensated 89.3.
+7. Fixed-text test (128 right texts written by the exact state, all tokens forced, exact state + mean law): rise of summed next-token loss: D's law +85 nat, + a of the 16 +113, + a of the 56 +50, H's law +90. It orders neither finishing, nor malformed answers (Spearman .67), nor solving (.50). Post hoc: (i) tokens the exact state is sure of (p > .9) that an arm loses by > 2 nat: 25 in D's law, 18 with the 16 let go, 5 with the 56 kept, 3 in H's law; by reading, most are the closing of something opened (quotation mark, $$, bracket), none a value or number; (ii) log-odds of </think> at the text's own end: about +.5 in every law that wipes the 16, -.4 to 0 in every law that keeps them.
+8. Known published: slow heads that forget help stopping (2612.29580), deadline (2501.19393), finite single-head perturbation as a diagnostic and the gradient cost (2610.39931), teacher-forced KL mis-orders head groups against free generation (2611.12127).
+
+QUESTIONS
+Q1. What is the root cause of H's lead, in one paragraph, and what in these facts still contradicts it?
+Q2. Average fixed-text loss fails. Which measurable quantity per head and width, without accuracy and not an average output divergence, should decide what may be forgotten? Say what it observes, why it does not penalise the harmless loss of the 16, and the one cheapest test that would kill it.
+Q3. With an enforced end the plans at 7 MB lie within 2 points of the exact state. Is a better 7 MB allocation still worth deriving, or does the cause imply another use (lower memory, state shrinking as tokens grow, a stop control)? What experiment decides?
+Q4. What would you stop doing?

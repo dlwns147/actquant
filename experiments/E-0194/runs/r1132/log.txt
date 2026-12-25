@@ -1,0 +1,11 @@
+QUEUED gs14:3 1798210730
+START 1798211600
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 78}
+bHK_00 ok
+part bHK_00 rc 0
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 78}
+bHK_01 ok
+part bHK_01 rc 0
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 78}
+bHK_02 ok
+part bHK_02 rc 0

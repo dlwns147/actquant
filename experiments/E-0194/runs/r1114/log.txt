@@ -20,3 +20,27 @@ part ZERO rc 0
 [lin191] step 4000: median head norm 0.309, largest 26.1
 [lin191] D0r layers 24
 0 D0r ok
+[lin191] step 200: median head norm 0.756, largest 22.2
+[lin191] step 1000: median head norm 0.758, largest 24.4
+[lin191] step 2000: median head norm 0.747, largest 26.1
+[lin191] step 4000: median head norm 0.732, largest 28.8
+[lin191] step 8000: median head norm 0.306, largest 30.1
+[lin191] D0r layers 24
+1 D0r ok
+part D0r rc 0
+[lin191] step 200: median head norm 0.794, largest 22
+[lin191] step 1000: median head norm 0.744, largest 23.8
+[lin191] step 2000: median head norm 0.649, largest 25.4
+[lin191] step 4000: median head norm 0.323, largest 26.1
+[lin191] H0r layers 24
+0 H0r ok
+[lin191] step 200: median head norm 0.776, largest 22.2
+[lin191] step 1000: median head norm 0.783, largest 24.4
+[lin191] step 2000: median head norm 0.762, largest 26.1
+[lin191] step 4000: median head norm 0.758, largest 28.8
+[lin191] step 8000: median head norm 0.324, largest 40.7
+[lin191] H0r layers 24
+1 H0r ok
+part H0r rc 0
+Terminated
+EXIT 143 1798211598

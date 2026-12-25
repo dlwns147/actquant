@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 3 run194b98.sh bHK_00 bHK_01 bHK_02 bHK_03 bHK_04 bHK_05 bHK_06 bHK_07
