@@ -1,0 +1,13 @@
+QUEUED gs14:2 1798156260
+START 1798157234
+[mix70] entry auto: 1096 (row, layer) pairs freed, s = specs/t73_A1.npz
+[mix70] s specs/t73_A1.npz (heads law / codec / rand of all 24 layers: [0, 768, 0]) seed 0 entry auto law HU: freed head-writes 115302144, mean s +1.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0121, 0.1437, 0.3669], cos(R, M0) [-0.0296, 0.0009, 0.0339], cos(R, R before) [-0.0021, 0.0345,
+[mix73] rows 137
+Hc ok
+part Hc rc 0
+[mix70] entry auto: 1096 (row, layer) pairs freed, s = specs/t71_C1.npz
+[mix70] s specs/t71_C1.npz (heads law / codec / rand of all 24 layers: [76, 692, 0]) seed 0 entry auto law HU: freed head-writes 115302144, mean s +0.7031; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0134, 0.2209, 0.3669], cos(R, M0) [-0.0774, -0.0012, 0.0313], cos(R, R before) [-0.0016, 0.072
+[mix73] rows 137
+G1 ok
+part G1 rc 0
+EXIT 0 1798158639

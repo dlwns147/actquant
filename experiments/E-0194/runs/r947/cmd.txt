@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14x.sh 1 run194t76.sh t76_ HD_1

@@ -1,0 +1,9 @@
+QUEUED gs14:2 1798156179
+START 1798156179
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[mix70t] 1088 (row, layer) pairs freed with a twin, e = rand, sign blocks of 1
+[cmp191] F1u: head-writes 349082112; percentiles 50 95 100 over heads: guard share [0.0006, 0.0363, 0.7829], codes changed before RSR [0.0142, 0.0491, 0.221]; share of the correction let through by the grid, percentiles 5 50 95 [0.592, 0.767, 1.002]
+[mix70t] e rand (heads law / codec / random of all 24 layers: [0, 0, 768]) seed 1 block 1 law FU: freed head-writes 116325888, mean e -0.0000; percentiles 5 50 95 over row-heads: |R_t| / |M_t| [0.0125, 0.2785, 0.3679], |D| / |M_t| [0.4275, 0.8802, 1.1838], cos(R_t, M_t) [-0.0207, -0.0004, 0.0244], cos(R_t, R_t before) [-0.0379, 0.0198, 0.2119]
+t70t_randb1_1_t68_K1_2 ok
+part 2 rc 0
+EXIT 0 1798157234
