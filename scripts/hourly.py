@@ -405,6 +405,39 @@ def gpu_line(probe: str) -> str:
     return "GPU: " + ", ".join(f"{g} {say(v)}" for g, v in sorted(per.items()))
 
 
+def unheard(act: list) -> str:
+    """'' or one line for the user's status: act lines wait and the owning session gets none (12-25: a researcher sat 14 h in an open window while every
+    hourly check wrote to it). From what is there: the lease its watcher renews (process/owner.json), the lines it has given (.told), and the session's
+    transcript, which grows while a turn is under way (no watcher runs then). A permission prompt or a question left open says the same: the window needs a look.
+    An owner on another host is not judged. First line of status.txt; the hook shows it in the windows of the other projects too."""
+    try:
+        o = json.loads(Path("process/owner.json").read_text())
+        host, sid, t = o["host"], o["sid"], float(o["renewed"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+    import socket
+    if host != socket.gethostname().split(".")[0] or time.time() - t < 3600:
+        return ""
+    import importlib.util
+    try:
+        sp = importlib.util.spec_from_file_location("status_hook", HERE.parent / "hooks" / "status-hook.py")
+        hook = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(hook)                       # which lines are act lines, and whether the process lives: its own words
+    except (OSError, ImportError, AttributeError):
+        return ""
+    if not o.get("start") or hook.born_at(o.get("pid")) != o["start"] or (hook.current(o["pid"]) or sid).split()[0] != sid:
+        return ""                                         # the window was closed, or cleared and not spoken to yet: nothing is owed there
+    home = Path.home()
+    for f in (home / ".claude/projects").glob(f"*/{sid}.jsonl"):
+        t = max(t, f.stat().st_mtime)
+    if time.time() - t < 3600:
+        return ""
+    f = home / f".cache/rloop/watch/{host}-{sid}.told"
+    told = set(f.read_text(errors="replace").splitlines()) if f.is_file() else set()
+    n = sum(1 for x in act if hook.act(x.strip()) and x.strip() not in told)
+    return f"{hook.QUIET} {'/'.join(Path.cwd().parts[-2:])}: {time.strftime('%m-%d %H:%M', time.localtime(t))}부터 PI가 조용하고 알림 {n}개를 못 받음 -> 그 창을 확인해 주세요" if n else ""
+
+
 def maintain(lines: list, gpu: str = "") -> int:
     """`--maint`: the hourly check, run by scripts/wake.py from cron for every registered project, watched or not (its only owner; user 12-20:
     lab researchers never ran watch.py, so the check inside the wait never ran: no kit from 16:05, records uncommitted). Wakes nobody.
@@ -476,7 +509,8 @@ def maintain(lines: list, gpu: str = "") -> int:
     todo = [f"{t} {n[k]}" for k, t in (("REVIEW ", "답할 리뷰"), ("CHECK ", "답할 검증"), ("REVIEW FAILED", "실패한 리뷰")) if n[k]]
     todo += [f"실패 {sum(1 for x in act + out if 'FAIL' in x and not x.startswith('REVIEW'))}"] if any('FAIL' in x and not x.startswith('REVIEW') for x in act + out) else []
     tmp = Path("process/status.txt.tmp")
-    tmp.write_text(f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n")
+    q = unheard(act)
+    tmp.write_text((q + "\n" if q else "") + f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n")
     tmp.replace("process/status.txt")
     print("\n".join(act + out))
     return 0

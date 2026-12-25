@@ -1,0 +1,34 @@
+START 1798196080 n94
+[lin191] step 200: median head norm 0.271, largest 17.8
+[lin191] step 1000: median head norm 0.254, largest 21.2
+[lin191] step 2000: median head norm 0.249, largest 23.8
+[lin191] step 4000: median head norm 0.229, largest 26.3
+[lin191] step 8000: median head norm 0.188, largest 29.2
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law D0r: freed head-writes 422952960, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0227, 0.3809, 0.6686], cos(R, M0) [-0.1739, -0.0398, 0.0236], cos(R, R before) [0.001, 0.0458, 0.5905]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 88, heads with loss 0, thinking ended 42; writes under the loss, graph minus wanted, over those rows: 0 at most
+bD0r_07 ok
+[lin191] step 200: median head norm 0.296, largest 18.2
+[lin191] step 1000: median head norm 0.284, largest 21
+[lin191] step 2000: median head norm 0.251, largest 23.5
+[lin191] step 4000: median head norm 0.184, largest 25.7
+[lin191] step 8000: median head norm 0.149, largest 27.8
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law H0r: freed head-writes 332494080, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0233, 0.3692, 0.6721], cos(R, M0) [-0.1749, -0.0511, 0.0157], cos(R, R before) [0.0009, 0.057, 0.6375]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 88, heads with loss 0, thinking ended 58; writes under the loss, graph minus wanted, over those rows: 0 at most
+bH0r_07 ok
+[lin191] step 200: median head norm 0.295, largest 18
+[lin191] step 1000: median head norm 0.276, largest 21.5
+[lin191] step 2000: median head norm 0.259, largest 23.9
+[lin191] step 4000: median head norm 0.244, largest 27.3
+[lin191] step 8000: median head norm 0.171, largest 30.3
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law D0c: freed head-writes 397489920, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0225, 0.3731, 0.6591], cos(R, M0) [-0.116, -0.0098, 0.0515], cos(R, R before) [0.0023, 0.0454, 0.6264]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 88, heads with loss 0, thinking ended 54; writes under the loss, graph minus wanted, over those rows: 0 at most
+bD0c_07 ok
+[lin191] step 200: median head norm 0.32, largest 18
+[lin191] step 1000: median head norm 0.284, largest 21.6
+[lin191] step 2000: median head norm 0.254, largest 23.7
+[lin191] step 4000: median head norm 0.175, largest 25.6
+[lin191] step 8000: median head norm 0.13, largest 26.4
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law H0c: freed head-writes 289815552, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.023, 0.3619, 0.6589], cos(R, M0) [-0.1248, -0.0164, 0.0475], cos(R, R before) [0.0017, 0.0565, 0.6637]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 88, heads with loss 0, thinking ended 70; writes under the loss, graph minus wanted, over those rows: 0 at most
+bH0c_07 ok
+EXIT 0 1798200226

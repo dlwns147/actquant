@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2ad04-f0ed-7f90-a7e5-a7cd73777495
+session id: 01a2ad3b-f7be-7363-888a-c3a99d63ee63
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -51,24 +51,15 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - While a reasoning model thinks, detect that a complete candidate answer has been stated and stays unrevised, and at that moment erase once the old content of the few recurrent-state heads that keep the thinking open (chosen by their measured effect on the closing probability), keeping every other head's content by a bit plan of least retention loss, so that the model closes its thinking itself and still writes a well-formed answer
 
 # New notebook text
-- 2026-12-25 20:32 r1074 done (step 91 chunk 4); D0r complete, not read: its deadline specs need its end-rule texts first (e35_D0r).
-- 2026-12-25 20:33 run E-0194-r1081 started (1 GPU x 0.8 h, code taken when it starts): step 91 deadline: d91_D0r_0 d91_D0r_1 d91_D0r_2
-- 2026-12-25 20:34 r1072, r1078 done (chunks 0 and 2, four arms each).
-- 2026-12-25 20:34 run E-0194-r1082 started (1 GPU x 0.8 h, code taken when it starts): step 91: d91_H0r_0 d91_H0r_1
-- 2026-12-25 20:35 r1080 done (exact state under the deadline, 156 texts). H0r graded and forced (148 texts still thinking at 7,392; D0r 244, DB7 318, HX1017 168, EE 156). score91d.py written before any right answer of step 91 was read.
-- 2026-12-25 20:37 r1073 done (chunk 1).
-- 2026-12-25 20:37 The two mean laws side by side (records, before any right answer of step 91): 229 of 768 heads differ. DB7 loses MORE old content than HX1017: 234 against 200 head-equivalents, the excess in memories of 10 to 200 writes (101.6 / 78.9 and 67.7 / 56.9); 56 heads are wiped in DB7 and kept in HX1017, 16 the other way (the brake heads). HX1017 writes WEAKER in the slow heads (b -.38 / -.28 at memory > 200). So 'HX1017 is best because it forgets' names only the 16; by count it is the plan that KEEPS more. If step 91 says LAW, the next cut is: the 56 kept, the 16 let go, or the weaker writes. Against the 56: step 2 (development maths, exact state) saw no harm from DB7's losses.
-- 2026-12-25 20:38 r1079 done (chunk 3).
-- 2026-12-25 20:43 STEP 91, RAW ARMS READ (len91_part.txt; partner p41 read them first and its numbers reproduce). MEAN LAW, both frozen readings: r = 2.05 / 24.8 = .08, g = 22.08 / 21.77 = 1.01. HX1017's mean law is harmless by itself (-0.6 [-3.2, 1.9] against the exact state), DB7's costs 22.7. My forecast (residual, D0r 72) was wrong: 54.3. Partner p41 taken whole: 50 more finished but unparsable puzzle answers in D0r; with the table read alone the law's share is .80 and the residual costs DB7 6.6 [2.7, 10.6]; both readings are told from now on. My 20:3x remark 'residual removal gives half of the stopping back' was about stopping only: in right answers it gives 2 to 7 of 25 points. Step 92 frozen and built.
-- 2026-12-25 20:43 budget -> 480 GPU-h
-- 2026-12-25 20:43 budget 440 -> 480: step 92 splits the confirmed cause (the mean law), about 9 GPU-h, and its deadline and reverse arms.
-- 2026-12-25 20:43 result r1079: step 91 raw arms, 634 items, one seed, right by 8,192: DB7's mean law alone (no residual) 54.3, HX1017's 76.3, exact state 77.0, DB7 52.2, HX1017 74.0: the mean law carries 1.01 of the lead; residual gives DB7 back +2.1 [-2.2, 6.3] (+6.6 [2.7, 10.6] with the solution table read alone)
-- 2026-12-25 20:43 run E-0194-r1083 started (1 GPU x 1.1 h, code taken when it starts): step 92: bRa_00 bRb_00 bK56_00 bF16_00
-- 2026-12-25 20:43 run E-0194-r1084 started (1 GPU x 1.1 h, code taken when it starts): step 92: bRa_01 bRb_01 bK56_01 bF16_01
-- 2026-12-25 20:43 run E-0194-r1085 started (1 GPU x 1.1 h, code taken when it starts): step 92: bRa_02 bRb_02 bK56_02 bF16_02
-- 2026-12-25 20:43 run E-0194-r1086 started (1 GPU x 1.1 h, code taken when it starts): step 92: bRa_03 bRb_03 bK56_03 bF16_03
-- 2026-12-25 20:43 run E-0194-r1087 started (1 GPU x 1.1 h, code 53f0ad6846d2a4ec): step 92 chunk 4 [gs14 passed over: gs14 0-3 hold chunks 0-3, 4-7 another user's; gs15 paused user 12-21: not used for now]
-- 2026-12-25 20:43 run E-0194-r1088 started (1 GPU x 1.1 h, code 53f0ad6846d2a4ec): step 92 chunk 5 [gs14 passed over: gs14 0-3 hold chunks 0-3, 4-7 another user's; gs15 paused user 12-21: not used for now]
-- 2026-12-25 20:43 run E-0194-r1089 started (1 GPU x 1.1 h, code 53f0ad6846d2a4ec): step 92 chunk 6 [gs14 passed over: gs14 0-3 hold chunks 0-3, 4-7 another user's; gs15 paused user 12-21: not used for now]
-- 2026-12-25 20:43 run E-0194-r1090 started (1 GPU x 1.1 h, code 53f0ad6846d2a4ec): step 92 chunk 7 [gs14 passed over: gs14 0-3 hold chunks 0-3, 4-7 another user's; gs15 paused user 12-21: not used for now]
+- 2026-12-25 20:47 r1075 done (chunk 5).
+- 2026-12-25 20:59 r1076 done (chunk 6).
+- 2026-12-25 20:59 run E-0194-r1091 started (1 GPU x 0.8 h, code taken when it starts): step 91: d91_D0c_0 d91_D0c_1
+- 2026-12-25 21:00 D0c READ (DB7's compensated law, no residual; D0c complete). Frozen reading 3: SOMETHING ELSE: D0c - EE -8.0 [-11.4, -4.7]. But texts complete by 8,192: 76.7 against 77.0: the WHOLE delay is gone (155 texts still thinking at 7,392, EE 156), and with the table read alone -2.5 [-5.4, 0.3]. What stays is 5.5 points of puzzle answers with the table right and the JSON broken: the loss of old content that compensation does not touch (sum a -23.9, a little more than deployed), as in steps 52 to 58. So, DB7: new content written too weakly = the delay (+14.7 [10.6, 18.9]); old content wiped = broken answers. PUZZLE: HX1017 writes even weaker (sum b -123 against -104) and is not delayed. Then weak writes harm only where the old content is wiped too (the head holds neither), or in certain heads: Ra / Rb / K56 of step 92 decide. Compensation also shifts a: limit. Its deadline arm queued (gs14:0).
+- 2026-12-25 21:00 result r1076: step 91: DB7's compensated mean law without residual, right by 8,192: 68.9 (deployed law 54.3, exact 77.0); complete by 8,192 76.7 vs exact 77.0; with the solution table read alone 74.4 vs 77.0 (-2.5 [-5.4, 0.3])
+- 2026-12-25 21:04 r1077 done (chunk 7).
+- 2026-12-25 21:04 run E-0194-r1092 started (1 GPU x 0.3 h, code taken when it starts): step 91: e35_H0c
+- 2026-12-25 21:09 r1082 done (H0r under the deadline, 148 texts).
+- 2026-12-25 21:32 STEP 91 UNDER THE DEADLINE, raw arms READ (step91d_part.txt; D0c, H0c still out). Frozen 4: NOT SHOWN that the residual harms solving in DB7 (D0r - DB7 -6.3 [-9.2, -3.5]; table read alone -1.9 [-4.3, 0.5]; my forecast +3 wrong). THE MEAN LAW CARRIES THE SOLVING PART TOO: H0r - D0r +11.7 [9.0, 14.5] (table +6.8 [4.6, 9.2]) against +3.6 deployed; H0r - exact -1.4 [-3.0, 0.2], D0r - exact -13.1 (table -8.0 [-10.4, -5.8]). So both damages, stopping and solving, come from DB7's mean law; HX1017's costs little of either. In HX1017 the residual costs 1.7 [0.2, 3.5] under the deadline: small, but there. Odd: without the residual DB7 breaks MORE JSON than with it (5.0 points against 0.6): noise hides a systematic fault, not understood. Maths alone: too few (88) to tell.
+- 2026-12-25 21:32 result r1081: step 91 under one deadline, 634 items, one seed: HX1017's mean law alone 92.4, DB7's 80.8 (table read alone 92.6 / 85.8), exact state 93.8; deployed 90.7 / 87.1: the law carries the solving part too
+- 2026-12-25 21:44 Partner p42 read whole, all taken. (1) On the 122 items all four arms were still thinking at 7,392: deployed 52 / 69, law alone 63 / 79 (lead 17 / 16): the law carries the solving gap on common items, and the residual costs BOTH plans about 10 items there; my 'residual removal does not help DB7' holds for the whole set only because of broken answers. (2) 24 D0r answers (H0r 1, D0c 14) close valid JSON with only 'reasoning': the table reading cannot credit them; counted from now on (score92.py). (3) b of the law acts on A - M (native decay and erasure by the key), c on the incoming write: an Rb win is 'the update', not 'new content too weak'. Applies to my 21:00 line too. (4) the winning arm gets the deadline and the exact reader.
 

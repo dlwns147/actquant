@@ -4,7 +4,7 @@ B='/data-store1/leesangjun/SSD/SJ/actquant_rloop/'
 def slim(f):
     for l in open(f): i,e=l.index('"st": ['),l.rindex('"stopped"');yield json.loads(l[:i]+l[e:])
 for a in sys.argv[1:]:
-    assert a in('D0r','D0c','H0r','H0c');o=[];n=0
+    assert a in('D0r','D0c','H0r','H0c','Ra','Rb','K56','F16');o=[];n=0
     for k in range(8):
         S=json.load(open(B+f'E-0191/specs/b{a}_{k:02d}.json'));open(B+f'E-0194/b/{a}_{k:02d}.jsonl.info.json');G={r['group']:r for r in slim(B+f'E-0194/b/{a}_{k:02d}.jsonl')};assert len(G)==len(S['rows']) and S['smap']=='b83_NA'
         for x in S['rows']:

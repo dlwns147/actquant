@@ -6,7 +6,7 @@ if sys.argv[1]=='grade':
     n_=lambda s:re.sub(r'[^a-z0-9]','',str(s).lower());W={};info={}
     for f in sorted(glob.glob(A+'E-0191/specs/d91_*.json')):
         j=os.path.basename(f)[:-5];g_=A+(f'E-0191/out/f/{j}.jsonl' if j.startswith('d91_E') else f'E-0194/b/{j}.jsonl')
-        if not os.path.exists(g_+'.info.json'): print('NOT IN:',j);continue
+        if not all(os.path.exists((A+(f'E-0191/out/f/{os.path.basename(q)[:-5]}.jsonl' if '/d91_E' in q else f'E-0194/b/{os.path.basename(q)[:-5]}.jsonl'))+'.info.json') for q in glob.glob(f.rsplit('_',1)[0]+'_*.json')): print('ARM NOT COMPLETE:',j);continue
         S={x['rid']:x for x in json.load(open(f))['rows']};n=0
         Gs={}
         for l in open(g_): i,e=l.index('"st": ['),l.rindex('"stopped"');r=json.loads(l[:i]+l[e:]);Gs[r['rid']]=r
@@ -27,13 +27,12 @@ if sys.argv[1]=='grade':
     json.dump(dict(forced=out,info={'|'.join(k):v for k,v in info.items()}),open(od+'/d91_forced.json','w'));print('graded',{a:len(v) for a,v in out.items()});sys.exit()
 
 h=os.path.dirname(os.path.abspath(__file__));import io,contextlib
-with contextlib.redirect_stdout(io.StringIO()): exec(open(h+'/len90.py').read().replace('__file__',repr(h+'/len90.py')))
-for n in('DB7v','HC','D0r','D0c','H0r','H0c'): P[n]=nat(n)
+with contextlib.redirect_stdout(io.StringIO()): sys.argv=['x'];exec(open(h+'/len91.py').read())
 G_=json.load(open(od+'/d91_forced.json'));print('forced, answers not closed',G_['info']);z=G_['forced'];F.update({('EE' if a=='E' else a):v for a,v in z.items()});F.update({k:v for k,v in json.load(open(od+'/d85_forced.json'))['forced'].items() if k=='HC'});F['DB7v']=json.load(open(od+'/d87_forced.json'))['forced']['DB7v']
-N=[n for n in('EE','DBR','DB7v','D0r','D0c','RSR','HC','H0r','H0c') if n in F]
+N=[n for n in S if n in F and n in('EE','DBR','DB7v','D0r','D0c','RSR','HC','H0r','H0c') if n in F]
 for nm,I in(('all',I0),('original <= 8192',[k for k in I0 if b(k)<=8192]),('original 8192-16384',[k for k in I0 if 8192<b(k)<=16384]),('longer',[k for k in I0 if b(k)>16384]),('maths',[k for k in I0 if k[0]=='math']),('puzzles',[k for k in I0 if k[0]=='zebra'])):
-    v={n:V((n,),I,force=True) for n in N};print('## deadline',nm,len(I),' | '.join('%s %.1f'%(n,v[n].mean()) for n in N))
+    v={n:V((n,),I,force=True) for n in N};w={n:np.array([one(n,k,8192,True) if k[0]+'|'+k[1] in F[n] else ln(n,k) for k in I]) for n in N};print('## deadline',nm,len(I),'official (table of unforced answers read alone)',' | '.join('%s %.1f (%.1f)'%(n,v[n].mean(),w[n].mean()) for n in N))
     for x,y in(('D0r','DBR'),('D0c','DB7v'),('D0c','D0r'),('D0r','EE'),('D0c','EE'),('RSR','DBR'),('H0r','D0r'),('H0c','D0c'),('H0r','RSR'),('H0c','HC'),('H0r','EE'),('H0c','EE'),('RSR','EE'),('DBR','EE')):
-        if x in v and y in v: t=c(v[x]-v[y]);print('   %-4s - %-4s %s'%(x,y,q(t)));
+        if x in v and y in v: t=c(v[x]-v[y]);print('   %-4s - %-4s %s | table %s'%(x,y,q(t),q(c(w[x]-w[y]))));
         if nm=='all' and (x,y)==('D0r','DBR'): R4=t
 print('FROZEN 4:','THE RESIDUAL HARMS SOLVING' if R4[1]>0 else 'not shown')

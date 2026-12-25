@@ -18,6 +18,7 @@ import shlex
 import sys
 import time
 
+QUIET = "[확인 필요]"                                      # how hourly.unheard starts its line, the first of a project's status.txt
 POLL_S = float(os.environ.get("KIT_STATUS_POLL_S", "30"))
 LOCKS = os.path.join(os.path.expanduser("~"), ".cache", "rloop", "watch")
 
@@ -98,6 +99,25 @@ def news(r: str, seen: str) -> str:
     except OSError:
         return ""
     return "From the hourly check (process/check_news.txt), act on it now, before going on:\n" + "\n".join(give)
+
+
+def quiet(own: str) -> list:
+    """The QUIET lines of the other registered projects (their own hourly check wrote them, within two hours): the user may be at work in another
+    window (12-25: 14 h). Shown to the user only, copied into no file."""
+    out = []
+    try:
+        roots = {os.path.realpath(ln.split("\t")[0]) for ln in open(os.path.join(os.environ.get("KIT_WAKE_DIR") or os.path.join(os.path.expanduser("~"), ".cache", "rloop", "wake"), "roots.txt")) if ln.strip()}
+    except OSError:
+        return out
+    for r in sorted(roots - {os.path.realpath(own)}):
+        f = os.path.join(r, "process", "status.txt")
+        try:
+            ln = open(f, errors="replace").readline().strip()
+            if ln.startswith(QUIET) and time.time() - os.path.getmtime(f) < 7800:
+                out.append(ln)
+        except OSError:
+            pass
+    return out
 
 
 LEASE_H = float(os.environ.get("KIT_OWNER_LEASE_H", "3"))
@@ -248,7 +268,7 @@ def main() -> int:
     elif ev == "FileChanged":
         f = e.get("file_path", "")
         if os.path.basename(f) == "status.txt" and e.get("event") != "unlink" and os.path.isfile(f):
-            t = open(f, errors="replace").read().strip()
+            t = "\n".join([*quiet(os.path.dirname(os.path.dirname(f))), open(f, errors="replace").read().strip()]).strip()
             if t:
                 print(json.dumps({"systemMessage": t[:600]}, ensure_ascii=False))
     return 0
