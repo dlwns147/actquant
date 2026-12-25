@@ -170,3 +170,4 @@
   the verdicts). What an answer finds published you claim to nobody as new, and the rival it names is owed, after a `GO` too. Two moments:
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `GPU IDLE` (a Slurm job runs and its GPUs did nothing
   for an hour: look inside; end it, or let it go on if it is at work without them), `MAINT` (a maintenance failure lasting
+  ends; `kill -- -<the pid it printed>` withdraws a queued one: nothing runs, 0 GPU-h (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs

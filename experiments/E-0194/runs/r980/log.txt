@@ -1,0 +1,5 @@
+QUEUED gs14:0 1798170519
+START 1798172252
+[rcmp194] rows 78, heads with loss 77, thinking ended 61; writes under the loss, graph minus wanted, over those rows: 0 at most
+bA2P_00 ok
+part bA2P_00 rc 0

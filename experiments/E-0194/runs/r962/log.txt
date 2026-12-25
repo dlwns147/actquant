@@ -15,3 +15,9 @@ part A2F_0 rc 0
 [rcmp194] rows 137, heads with loss 77, thinking ended 66; writes under the loss, graph minus wanted, over those rows: 0 at most
 A2P_0 ok
 part A2P_0 rc 0
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] HX1017_u2: head-writes 322696704; percentiles 50 95 100 over heads: guard share [0.001, 0.0642, 0.6932], codes changed before RSR [0.0169, 0.0624, 0.304]; share of the correction let through by the grid, percentiles 5 50 95 [0.574, 0.772, 1.01]
+[rcmp194] rows 137, heads with loss 121, thinking ended 85; writes under the loss, graph minus wanted, over those rows: 0 at most
+HCF_0 ok
+part HCF_0 rc 0
+EXIT 0 1798170427

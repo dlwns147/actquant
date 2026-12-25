@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 2 run194b80.sh bA2P_02 bA2F_02 bA2P_06 bA2F_06

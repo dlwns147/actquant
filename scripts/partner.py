@@ -101,7 +101,7 @@ def unread(d: Path) -> dict:
         if x.get("code_rev") and x["code_rev"] not in revs:
             revs.append(x["code_rev"])
             code.append((x["run_id"], lab.gpus(r) * float(r.get("hours") or 0)))
-        if x.get("event") == "end":
+        if x.get("event") == "end" and x.get("status") != "cancelled":      # withdrawn while queued: nothing to read
             ended.append(x["run_id"])
     return {"code": code, "ended": ended, "results": res, "jobs": ja, "at": ra, "revs": revs}
 

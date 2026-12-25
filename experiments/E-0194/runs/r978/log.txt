@@ -1,1 +1,15 @@
 QUEUED gs14:2 1798167705
+START 1798170404
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[mix70] entry auto: 1088 (row, layer) pairs freed, s = specs/t79_FD.npz
+[cmp191] F1u: head-writes 343018752; percentiles 50 95 100 over heads: guard share [0.0007, 0.0371, 0.779], codes changed before RSR [0.0149, 0.0492, 0.2208]; share of the correction let through by the grid, percentiles 5 50 95 [0.601, 0.77, 0.995]
+[mix70] s specs/t79_FD.npz (heads law / codec / rand of all 24 layers: [0, 724, 0]) seed 0 entry auto law FU: freed head-writes 114304768, mean s +0.8774; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0128, 0.2895, 0.3713], cos(R, M0) [-0.0271, 0.0014, 0.0466], cos(R, R before) [-0.0041, 0.03, 0.3366]
+FD_2 ok
+part FD_2 rc 0
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[mix70] entry auto: 1088 (row, layer) pairs freed, s = specs/t79_FC.npz
+[cmp191] F1u: head-writes 331656192; percentiles 50 95 100 over heads: guard share [0.0008, 0.0378, 0.7713], codes changed before RSR [0.0159, 0.0487, 0.2212]; share of the correction let through by the grid, percentiles 5 50 95 [0.586, 0.775, 1.003]
+[mix70] s specs/t79_FC.npz (heads law / codec / rand of all 24 layers: [0, 643, 0]) seed 0 entry auto law FU: freed head-writes 110517248, mean s +0.6762; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0128, 0.2837, 0.4015], cos(R, M0) [-0.0221, 0.0027, 0.0346], cos(R, R before) [-0.0316, 0.041, 0.2109]
+FC_2 ok
+part FC_2 rc 0
+EXIT 0 1798172242

@@ -33,7 +33,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   shared queue: the command looks at them at every launch, so change the line when the user changes the order or pauses a server, keep no
   copy of it elsewhere, and never write down "not reachable" as a state. A run anywhere else while they are free needs `--elsewhere "<why>"`. On named GPUs add
   `--on <host>:<gpu>[,...]`: the run owns them from start to end, and a run given the same GPU queues behind it and starts when it
-  ends (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
+  ends; `kill -- -<the pid it printed>` withdraws a queued one: nothing runs, 0 GPU-h (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
   its own GPUs; a run whose command submits Slurm jobs, one or a chain, ends when the last of them ends, with the GPU hours each was allocated; no `--wait` needed, but let `Submitted batch job N` reach the run's log; the job's own log is where `-o` asked, at most a minute behind; a job never appends to the project's records, `lab.py` writes its start and end); someone else's job on the GPU is not seen.
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.

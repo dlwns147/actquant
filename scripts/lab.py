@@ -523,7 +523,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
     rec = shlex.join([sys.executable, str(Path(__file__).resolve().with_name("watch.py")), "--reconcile"])
     me = shlex.join([sys.executable, str(Path(__file__).resolve())])
     GPU_LOCKS.mkdir(parents=True, exist_ok=True)
-    wait = "".join(f'exec {9 + i}>{shlex.quote(str(GPU_LOCKS / x.replace(":", "_")))}.lock; flock {9 + i}; ' for i, x in enumerate(held))
+    off = f'{{ echo "CANCELLED $(date +%s)"; {rec} > /dev/null 2>&1; exit 75; }}'     # its wait was stopped: it never starts (subset 12-25: it did, beside its replacement)
+    wait = "".join(f'exec {9 + i}>{shlex.quote(str(GPU_LOCKS / x.replace(":", "_")))}.lock; flock {9 + i} || {off}; ' for i, x in enumerate(held))
     wait = (f'echo "QUEUED {",".join(held)} $(date +%s)"; ' + wait) if held else ""
     body = f"if {me} snap {e} {rid}; then\n(\n{line}\n); rc=$?; else rc=97; fi" if held else f"(\n{line}\n); rc=$?"     # its own shell: a `cd` or `exit` in it is not the wrapper's
     see = f"( {me} where {e} {rid} --beside $$ > /dev/null 2>&1 & ); " if shutil.which("sbatch") else ""     # not a child: a `wait` in the command never waits for it
@@ -545,7 +546,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
     if seen:
         print(f"first GPUs: {seen}")
     print(f"{rid} started: pid {p.pid}; log {logf} (an sbatch command: it ends when its Slurm job ends)"
-          + (f"; it starts when {', '.join(held)} {'are' if len(held) > 1 else 'is'} free of other `--on` runs (QUEUED / START in the log)" if held else ""))
+          + (f"; it starts when {', '.join(held)} {'are' if len(held) > 1 else 'is'} free of other `--on` runs (QUEUED / START in the log); to withdraw it before that: kill -- -{p.pid}" if held else ""))
     return 0
 
 
@@ -847,7 +848,7 @@ def ended_text(x: dict) -> str:
     """The ENDED line of a run's end row (the same text from reconcile at once and from the hourly check: told once)."""
     t = x.get("end") or time.time()
     return (f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(float(t)))} {x.get('run_id')} {x.get('status')} rc={x.get('rc')}: "
-            f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'read its result and take the next step'}")
+            f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'it was withdrawn before it started: nothing ran, 0 GPU-h' if x.get('status') == 'cancelled' else 'read its result and take the next step'}")
 
 
 def recent_ends(hours: float = 3) -> list:

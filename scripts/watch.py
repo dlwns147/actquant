@@ -422,6 +422,16 @@ def remote_ends(runs, ages=None):
     return out
 
 
+def withdrawn(x: dict) -> bool:
+    """A run queued behind another `--on` run that ended before it got its GPUs: its wrapper said so, or is gone, and its log has no START."""
+    try:
+        t = open(x["log"], encoding="utf-8", errors="replace").read()
+    except (OSError, KeyError):
+        return False
+    return bool(re.match(r"QUEUED \S+ \d+$", t, re.M)) and not re.search(r"^START \d", t, re.M) and (
+        bool(re.search(r"^CANCELLED \d+$", t, re.M)) or ours(x.get("host")) and str(x.get("pid", "")).isdigit() and not group_alive(str(x["pid"])))
+
+
 def reconcile():
     """Append end lines for runs that have ended (Slurm job left the queue, local pid gone, or the log carries its EXIT
     stamp, or an ssh run's `end_file` on its server does), from sacct or the log stamps; nothing found -> "unknown".
@@ -460,6 +470,10 @@ def reconcile():
         le = les[rid]
         rd = Path(x["log"]).parent if x.get("log") else None
         mine = ours(x.get("host"))
+        if withdrawn(x):
+            t = int(time.time())
+            tell({"run_id": rid, "exp": exp, "event": "end", "by": "watch.py --reconcile", "status": "cancelled", "rc": 75, "start": t, "end": t, "gpu_h": 0, "from": "log: QUEUED, never START"}, f)
+            continue
         if rd and rd.parent.name == "runs" and not x.get("job_id"):   # a lab run that submitted jobs: its end is all of theirs
             back = rd / "returned"                                    # the command's own exit code, written by its wrapper (an EXIT in the log can be a step's)
             if mine and not back.exists() and group_alive(str(x.get("pid", ""))):

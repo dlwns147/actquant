@@ -39,6 +39,13 @@ def proj(cwd: str) -> str:
     return r if r and os.path.isdir(os.path.join(r, "process")) else ""
 
 
+def here(e: dict) -> str:
+    """The project of a hook event: from the folder the session was opened at, like kit-hook.sh; the event's own cwd moves with the session's commands
+    (12-24: a turn of qtopics ended in experiments/E-0572/code, no project was found there and its researcher got nothing for seven hours). That cwd
+    counts only where the opened folder has no project."""
+    return proj(os.environ.get("CLAUDE_PROJECT_DIR") or "") or proj(e.get("cwd") or os.getcwd())
+
+
 def env(r: str = "") -> None:
     """Claude Code runs the lines of CLAUDE_ENV_FILE before every Bash command of the session, its agents' too: each command's shell first
     joins the user's limited slice on a capped login node; in a project `sbatch` is the kit's (scripts/slurm/sbatch: the job log on the node, 12-24). It never fails or prints; elsewhere login_cap.sh does nothing. The file is read
@@ -176,7 +183,7 @@ def watch(e: dict) -> int:
     project's owning session gives news (owned())."""
     import fcntl
     import socket
-    r = proj(e.get("cwd") or os.getcwd())
+    r = here(e)
     if not r:
         return 0
     if e.get("hook_event_name") == "SessionStart" and not os.environ.get("KIT_WATCH_EVENT"):
@@ -230,7 +237,7 @@ def main() -> int:
     ev = e.get("hook_event_name", "")
     if ev == "SessionStart":
         cwd = e.get("cwd") or os.getcwd()
-        r = proj(cwd)
+        r = here(e)
         if r or os.path.isfile(os.path.join(cwd, "UPGRADING.md")):       # a project's session, or the template's own
             env(r)
         if r:
