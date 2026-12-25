@@ -3,3 +3,13 @@ START 1798172252
 [rcmp194] rows 78, heads with loss 77, thinking ended 61; writes under the loss, graph minus wanted, over those rows: 0 at most
 bA2P_00 ok
 part bA2P_00 rc 0
+[rcmp194] rows 78, heads with loss 187, thinking ended 73; writes under the loss, graph minus wanted, over those rows: 0 at most
+bA2F_00 ok
+part bA2F_00 rc 0
+[rcmp194] rows 78, heads with loss 77, thinking ended 60; writes under the loss, graph minus wanted, over those rows: 0 at most
+bA2P_04 ok
+part bA2P_04 rc 0
+[rcmp194] rows 78, heads with loss 187, thinking ended 69; writes under the loss, graph minus wanted, over those rows: 0 at most
+bA2F_04 ok
+part bA2F_04 rc 0
+EXIT 0 1798176771

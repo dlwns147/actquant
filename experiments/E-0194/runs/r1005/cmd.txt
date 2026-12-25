@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 0 run194b80h.sh bHCF2_00 bHCF2_01

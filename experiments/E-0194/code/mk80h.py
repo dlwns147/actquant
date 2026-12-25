@@ -2,7 +2,7 @@
 import json
 S='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/'
 for a in('HCF',):
-    for z in('',):
+    for z in('','2'):
         n=0
         for k in range(8):
             J=json.load(open(S+f'bHC{z}_{k:02d}.json'));J['plan']='HX1017'

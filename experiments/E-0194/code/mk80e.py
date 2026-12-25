@@ -12,4 +12,4 @@ for a in sys.argv[1:]:
             if not g['stopped'] or 248069 in h: continue
             assert h[-1] in(248046,248044),h[-3:];h[-1]=248069;x.update(rid=x['group']+'_'+a+'e',hist=h,t_b=len(h),after='free');o.append(x)
     assert n==634;print(a,len(o),'of',n,'ended inside the thinking, longest replay',max([r['t_b'] for r in o],default=0))
-    if o: json.dump(dict(plan='A2',rows=o),open(B+f'E-0191/specs/e35_{a}.json','w'))
+    if o: json.dump(dict(plan='HX1017' if a[:3]=='HCF' else 'A2',rows=o),open(B+f'E-0191/specs/e35_{a}.json','w'))
