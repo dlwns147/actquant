@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2ac29-37f6-7710-b0e7-b86dc1e06714
+session id: 01a2ac60-2822-7680-b574-df75b9b2856e
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -50,13 +50,24 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - Decouple forgetting from bit width: choose the widths of the recurrent-state heads so that rounding noise that lasts (one-write error power times the head's memory length) is least at the byte cap, and give the heads whose forgetting is measured to help the model finish that forgetting explicitly, as a fixed extra decay per write while thinking (off from the end of thinking), instead of letting a low bit width cause it
 
 # New notebook text
-- 2026-12-25 15:50 run E-0194-r1028 started (1 GPU x 1 h, code 068762b67b8a1fc2): step 85 one deadline: d85_A_0 d85_A_1 d85_A_2 [gs14 passed over: gs14 GPUs 0-3 busy and queued two deep, 4-7 another user's; gs15 paused user 12-21: not used for now]
-- 2026-12-25 15:50 run E-0194-r1029 started (1 GPU x 1 h, code 068762b67b8a1fc2): step 85 one deadline: d85_A_3 d85_A_4 d85_A_5 [gs14 passed over: gs14 GPUs 0-3 busy and queued two deep, 4-7 another user's; gs15 paused user 12-21: not used for now]
-- 2026-12-25 15:50 run E-0194-r1030 started (1 GPU x 1 h, code 068762b67b8a1fc2): step 85 one deadline: d85_A_6 d85_A_7 d85_A_8 [gs14 passed over: gs14 GPUs 0-3 busy and queued two deep, 4-7 another user's; gs15 paused user 12-21: not used for now]
-- 2026-12-25 15:50 run E-0194-r1031 started (1 GPU x 1 h, code 068762b67b8a1fc2): step 85 one deadline: d85_H_0 d85_H_1 d85_H_2 [gs14 passed over: gs14 GPUs 0-3 busy and queued two deep, 4-7 another user's; gs15 paused user 12-21: not used for now]
-- 2026-12-25 15:50 run E-0194-r1032 started (1 GPU x 1 h, code 068762b67b8a1fc2): step 85 one deadline: d85_H_3 d85_H_4 [gs14 passed over: gs14 GPUs 0-3 busy and queued two deep, 4-7 another user's; gs15 paused user 12-21: not used for now]
-- 2026-12-25 15:50 review 1225-1545 read whole, both directions chosen (decisions row). Step 85 (one deadline for all) frozen and launched; D1's bytes reading waits for step 83; the 5 MB test is replaced by it. Not taken: telling the user 'the cause is found' now (steps 83 to 85 decide what may be said).
-- 2026-12-25 16:34 partner p37 read whole, both points TAKEN (plan amended before grades). Its completion counts on 468 puzzles by 8,192: A2F 392, the shuffled A2R 331, no added forgetting 353: the shuffle seems not to help at all, grades decide. NM and NE finish alike (470 / 470), NA 480 of 546: no middle-layer preference in completion.
-- 2026-12-25 16:35 run E-0194-r1033 started (1 GPU x 0.5 h, code 2eef329b93e1e1a2): step 83 end rule e35_NM e35_NA [gs14 passed over: gs14 GPUs 0-3 run step 84 seed 2, 4-7 another user's; gs15 paused user 12-21: not used for now]
-- 2026-12-25 16:44 run E-0194-r1034 started (1 GPU x 0.5 h, code 2eef329b93e1e1a2): step 84 end rule A2R seed 1 [gs14 passed over: gs14 GPUs 0-3 run step 84 seed 2, 4-7 another user's; gs15 paused user 12-21: not used for now]
+- 2026-12-25 16:57 result r1033: step 83 (A2F with parts of the codec's residual removed, 634 items, seed 1, right by 8,192; A2F 82.0): layers 8-15 freed 84.4 (+2.4 [0.0, 4.7]), equal noise removed elsewhere 83.6 (+1.6 [-0.8, 3.9]), difference +0.8 [-1.4, 3.0]; all freed 86.0 (+3.9 [1.9, 6.2]): frozen OPEN. In tokens A2F needs 640 / 448 / 1,472 more to match
+- 2026-12-25 16:57 step 83 read (step83.txt, tok83.py), frozen OPEN. No second seed for NM - NE: it would narrow +-2.2 to about +-1.6 around +0.8 and decide nothing; the claim of place is given up instead. D1's map for layers 8-15 is NOT run (NM not above NE). What stays of D1: at most 1,472 tokens = 9.3 MB for a noise-free state, while 8 bits everywhere cost about 5.6 MB more: a small positive balance is possible, belongs to the fixed-memory goal.
+- 2026-12-25 17:05 run E-0194-r1035 started (1 GPU x 0.5 h, code taken when it starts): step 84 end rule A2R seed 2
+- 2026-12-25 17:10 run E-0194-r1036 started (1 GPU x 0.7 h, code taken when it starts): step 87 deadline: d87_X_0 d87_X_1
+- 2026-12-25 17:10 run E-0194-r1037 started (1 GPU x 0.7 h, code taken when it starts): step 87 deadline: d87_X_2 d87_X_3
+- 2026-12-25 17:10 run E-0194-r1038 started (1 GPU x 0.7 h, code taken when it starts): step 87 deadline: d87_D_0 d87_D_1
+- 2026-12-25 17:10 run E-0194-r1039 started (1 GPU x 0.7 h, code taken when it starts): step 87 deadline: d87_D_2 d87_D_3
+- 2026-12-25 17:10 run E-0194-r1040 started (1 GPU x 0.7 h, code d942ba0f40c37abd): step 87 deadline: d87_V_0 d87_V_1 d87_V_2 [gs14 passed over: gs14 0-3 taken by the other parts of step 87; gs15 paused user 12-21: not used for now]
+- 2026-12-25 17:10 run E-0194-r1041 started (1 GPU x 0.7 h, code d942ba0f40c37abd): step 87 deadline: d87_REF [gs14 passed over: gs14 0-3 taken by the other parts of step 87; gs15 paused user 12-21: not used for now]
+- 2026-12-25 17:10 result r1031: step 85, one enforced deadline for all arms (8,192 tokens, answer included), 634 items x 2 seeds, right: HC 91.6, HCF 91.4, A2F 90.9, A2u 91.7, A2P 88.4 vs natural 81.8 / 83.8 / 82.6 / 72.6 / 78.8. A2F - A2u -0.8 [-1.8, 0.2] (natural +9.9), A2u - HC +0.1 [-0.8, 1.0] (natural -9.2): frozen SIMPLE DEADLINE. Maths A2u - HC -3.4 [-6.8, -0.6]
+- 2026-12-25 17:10 step 85 read by the frozen rule, my forecast (A2F - A2u +3) wrong: SIMPLE DEADLINE. Consequence: step 86 (shuffle within native-forgetting class) is NOT run, its condition (A2F keeps its lead) failed; no fresh run of HCF. Step 87 frozen and launched. Next after it: with a deadline, how far can the state shrink before solving suffers? That is the state's own cost, and the way into the fixed-memory goal; to be weighed with Codex, the hold stays the user's.
+- 2026-12-25 17:13 result r1035: step 84 (same dose of added forgetting moved to other heads of the same layer and speed class, 634 items x 2 seeds): right by 8,192 A2F 82.6 vs A2R 69.8 (+12.8 [10.4, 15.2]), cap 93.8 vs 89.6 (+4.3 [2.8, 5.8]); A2R - no added forgetting -2.8 [-5.0, -0.6] by 8,192: frozen THE HEADS MATTER
+- 2026-12-25 17:13 step 84 read (step84.txt), my forecast +5 / +2, measured +12.8 / +4.3. With step 85: certain heads hold the thinking open; letting them forget ends it; it does not improve what has been solved. On maths moving the dose still helps (+7.4 over none), on puzzles it harms (-4.5). Step 86 stays not run (its condition failed). Waiting: step 87.
+- 2026-12-25 17:34 Codex blind (c88) on what follows if step 87 confirms: same root cause in its words (HC forgets in the heads that decide when the thinking stops), quality from now on = right answers under one deadline; next = 7 / 5 / 4 / 3.3 MB state plans under the deadline (its forecasts -0.5, -1.5, -3 points), then the bytes saved spent on tokens or KV bits, against KV-only narrowing. TAKEN as the draft of step 88 (state only first; the joint part stays under the user's hold). My note beside it: all of 7 -> 3.3 MB is worth 585 tokens, KV 3 -> 2 bit at 8,192 tokens about 18 MB: the state can add little to the fixed-memory goal unless context is short; to be told to the user with the closing report.
+- 2026-12-25 17:37 run E-0194-r1042 started (1 GPU x 0.4 h, code taken when it starts): step 87 exact reader part 0
+- 2026-12-25 17:37 run E-0194-r1043 started (1 GPU x 0.4 h, code taken when it starts): step 87 exact reader part 1
+- 2026-12-25 17:37 run E-0194-r1044 started (1 GPU x 0.4 h, code taken when it starts): step 87 exact reader part 2
+- 2026-12-25 17:37 run E-0194-r1045 started (1 GPU x 0.4 h, code taken when it starts): step 87 exact reader part 3
+- 2026-12-25 17:37 result r1039: step 87 primary, 634 items, seed 1, right within 8,192: HX1017 - DB7 (both as deployed, 7 MB) natural 73.9 (two seeds) / 52.2: +21.8 [18.5, 25.2]; one enforced deadline 90.5 / 87.1: +3.6 [1.9, 5.5]; change -18.1 [-21.9, -14.5]: frozen MORE THAN STOPPING, about 5/6 of the lead is stopping; the rest sits in 163 items both had to be forced on (109 vs 90)
+- 2026-12-25 17:37 partner p38 read whole, TAKEN (own answer codec could be mistaken for solving; split by who was forced; exact reader). Step 87 primary read from the complete HX and DB7 parts (step87a.txt); DB7v and REF still to come, read by the same script. Exact reader launched on gs14 0-3.
 

@@ -1,0 +1,8 @@
+START 1798183147 n92
+[rcmp194] rows 89, heads with loss 121, thinking ended 89; writes under the loss, graph minus wanted, over those rows: 0 at most
+d85_H_0 ok
+[rcmp194] rows 89, heads with loss 121, thinking ended 89; writes under the loss, graph minus wanted, over those rows: 0 at most
+d85_H_1 ok
+[rcmp194] rows 88, heads with loss 121, thinking ended 88; writes under the loss, graph minus wanted, over those rows: 0 at most
+d85_H_2 ok
+EXIT 0 1798185923

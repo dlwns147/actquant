@@ -253,7 +253,8 @@ def gpu_idle(run: Path, kids: dict, rid: str) -> list:
     """GPU IDLE lines: running jobs of a run whose GPUs did nothing in every reading for an hour (subset 12-25: a finished step that did not exit held
     a GPU for 9.7 h; Slurm says RUNNING, and a silent log is normal for many programs). Every 5 minutes ten readings, a second apart, from a step
     inside the job, which sees the job's own GPUs only; all jobs at once, nothing locked. A reading that fails says nothing, and three missed in a row begin the count anew. Once per
-    job; it ends nothing. runs/rK/gpu_idle.json keeps, per job, the present spell (since, last), the longest one in seconds (most) and what was said (line).
+    job; it ends nothing. runs/rK/gpu_idle.json keeps, per job, the present spell (since, last), the longest one in seconds (most), when it last worked (busy; `asked` alone: no reading
+    ever succeeded) and what was said (line).
     Jobs on one node, no arrays."""
     look, need, f, now = float(os.environ.get("KIT_GPU_LOOK", 300)), float(os.environ.get("KIT_GPU_IDLE", 3600)), run / "gpu_idle.json", time.time()
     try:
@@ -279,6 +280,7 @@ def gpu_idle(run: Path, kids: dict, rid: str) -> list:
             continue
         if any(int(x) for x in v):
             r.pop("since", None)
+            r["busy"] = now
             continue
         if "since" not in r or now - r["last"] > 3.5 * look:
             r["since"] = now

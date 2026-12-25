@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 3 run194b87.sh d87_D_0 d87_D_1

@@ -1,0 +1,7 @@
+#!/bin/bash
+# run194b87.sh SPEC...: step 87: d87_X_i (HX1017 deployed, br190.py), d87_D_i (DB7 deployed), d87_V_i (DB7 + compensation, cmp191.py), d87_REF (vLLM, uncompressed) -> E-0194/b/SPEC.jsonl. Settings of RSR
+set -u; A=/SSD/actquant_rloop; C=$A/work/rloop/experiments; cd $A/E-0191 || exit 2; [ "${E170_DM:-}" = 1 ] || exit 2; O=$A/E-0194/b; mkdir -p $O logs; rc=0
+for j in "$@"; do L=logs/$j.log; S=specs/$j.json
+if [ $j = d87_REF ]; then ( unset PYTHONPATH TRITON_CACHE_DIR; export VLLM_CACHE_ROOT=/tmp/vllm_cache TRITON_CACHE_DIR=/tmp/triton_ref HF_HUB_OFFLINE=1; $A/venvs/vllm/bin/python $C/E-0194/code/ref87.py > $L 2>&1 ) && { grep "ref87\]" $L; echo "$j ok"; } || { rc=1; tail -n 15 $L | cut -c1-400; echo "$j FAIL"; }; continue; fi
+unset E191_CMP; case $j in d87_X_*) P=$C/E-0190/code/br190.py; export E168_PLAN=$A/E-0183/plans/HX1017.pt;; d87_D_*) P=$C/E-0190/code/br190.py; export E168_PLAN=$A/E-0189/plans/DB7.pt;; d87_V_*) P=$C/E-0191/code/cmp191.py; export E168_PLAN=$A/E-0189/plans/DB7.pt E191_CMP=DB7_u2;; *) exit 3;; esac
+( export E190_LAM=32 E190_EPS=0.2 PYTHONPATH=$C/E-0194/code:$C/E-0191/code:$C/E-0190/code:${PYTHONPATH:-} TRITON_CACHE_DIR=/tmp/triton_194b87_${CUDA_VISIBLE_DEVICES:-0} E93_MF=$(python3 -c "import json;print(len(json.load(open('$S'))['rows']))"); python -u $P --spec $S --out $O/$j.jsonl > $L 2>&1 ) && { grep "cmp191\]\|br190\] done" $L | cut -c1-300; echo "$j ok"; } || { rc=1; tail -n 15 $L | cut -c1-500; echo "$j FAIL"; }; done; exit $rc

@@ -2,3 +2,8 @@ QUEUED gs14:2 1798180375
 START 1798183347
 [rcmp194] rows 78, heads with loss 187, thinking ended 71; writes under the loss, graph minus wanted, over those rows: 0 at most
 bA2R2_04 ok
+part bA2R2_04 rc 0
+[rcmp194] rows 78, heads with loss 187, thinking ended 71; writes under the loss, graph minus wanted, over those rows: 0 at most
+bA2R2_05 ok
+part bA2R2_05 rc 0
+EXIT 0 1798185853

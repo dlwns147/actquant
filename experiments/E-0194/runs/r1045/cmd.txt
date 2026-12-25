@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14x.sh 3 run194r87.sh t87r_ 3
