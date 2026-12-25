@@ -1,0 +1,7 @@
+START 1798166556 n97
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[mix70] entry auto: 48 (row, layer) pairs freed, s = specs/t79_HN.npz
+[cmp191] HX1017_u2: head-writes 2760192; percentiles 50 95 100 over heads: guard share [0.0, 0.0103, 0.5019], codes changed before RSR [0.0051, 0.0166, 0.3058]; share of the correction let through by the grid, percentiles 5 50 95 [0.542, 0.81, 1.014]
+[mix70] s specs/t79_HN.npz (heads law / codec / rand of all 24 layers: [0, 693, 0]) seed 0 entry auto law HU: freed head-writes 918528, mean s +1.5293; percentiles 5 50 95 over row-heads: |R| / |M0| [nan, nan, nan], cos(R, M0) [nan, nan, nan], cos(R, R before) [nan, nan, nan]
+smoke ok
+EXIT 0 1798166938

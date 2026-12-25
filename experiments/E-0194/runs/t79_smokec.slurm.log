@@ -1,0 +1,7 @@
+START 1798167279 n94
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[mix70] entry auto: 48 (row, layer) pairs freed, s = specs/t79_FD.npz
+[cmp191] F1u: head-writes 5131776; percentiles 50 95 100 over heads: guard share [0.0007, 0.0351, 0.6842], codes changed before RSR [0.0154, 0.0486, 0.2232]; share of the correction let through by the grid, percentiles 5 50 95 [0.597, 0.77, 1.006]
+[mix70] s specs/t79_FD.npz (heads law / codec / rand of all 24 layers: [0, 724, 0]) seed 0 entry auto law FU: freed head-writes 1709056, mean s +0.8774; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0152, 0.2884, 0.3708], cos(R, M0) [-0.0262, -0.0, 0.0455], cos(R, R before) [-0.0064, 0.0312, 0.3433]
+smokec ok
+EXIT 0 1798167659

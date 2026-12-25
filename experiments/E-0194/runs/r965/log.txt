@@ -1,1 +1,17 @@
 QUEUED gs14:3 1798166054
+START 1798168057
+[cmp191] constants A2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] A2: head-writes 337185792; percentiles 50 95 100 over heads: guard share [0.0027, 0.0673, 0.8333], codes changed before RSR [0.0195, 0.0593, 0.2205]; share of the correction let through by the grid, percentiles 5 50 95 [0.598, 0.803, 1.038]
+[rcmp194] rows 136, heads with loss 137, thinking ended 71; writes under the loss, graph minus wanted, over those rows: 0 at most
+A2H_3 ok
+part A2H_3 rc 0
+[cmp191] constants A2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] A2: head-writes 317313792; percentiles 50 95 100 over heads: guard share [0.0036, 0.0773, 0.8365], codes changed before RSR [0.0212, 0.0657, 0.2207]; share of the correction let through by the grid, percentiles 5 50 95 [0.608, 0.809, 1.023]
+[rcmp194] rows 136, heads with loss 187, thinking ended 86; writes under the loss, graph minus wanted, over those rows: 0 at most
+A2F_3 ok
+part A2F_3 rc 0
+[cmp191] constants A2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] A2: head-writes 301106688; percentiles 50 95 100 over heads: guard share [0.0024, 0.0621, 0.8478], codes changed before RSR [0.0194, 0.0949, 0.2211]; share of the correction let through by the grid, percentiles 5 50 95 [0.618, 0.812, 1.041]
+[rcmp194] rows 136, heads with loss 77, thinking ended 86; writes under the loss, graph minus wanted, over those rows: 0 at most
+A2P_3 ok
+part A2P_3 rc 0
