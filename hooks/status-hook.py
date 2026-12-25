@@ -5,7 +5,7 @@ scripts/install_hook.py (no per-project step):
   SessionStart: in a project it asks Claude Code to watch <root>/process/status.txt (watchPaths);
   FileChanged:  when the hourly check rewrites it, its lines are shown to the user as a terminal notification (no model turn).
   --watch (async, asyncRewake; started at every Stop, one per session, never at SessionStart: a session just opened or cleared does
-                nothing before the user's first message, user 12-22): in the project's owning session (owned(): one per project, 12-21) waits for an act line of process/check_news.txt (act()) not yet given, then exits 2 with it, which Claude Code puts before the model at
+                nothing before the user's first message, user 12-22): in the project's owning session, and in that of a track (owned(): one each, 12-21, 12-26), waits for an act line of process/check_news.txt (act()) not yet given, then exits 2 with it, which Claude Code puts before the model at
                 once: mid-turn, or by waking an idle session (12-21: the 03:45 reviews sat unanswered; the news reached only watch.py,
                 which the researchers did not run). Each line once per session (~/.cache/rloop/watch/<host>-<session>.told); the
                 watcher ends with its session. It runs the hook file as it is now: when the file changes it re-executes itself
@@ -14,6 +14,7 @@ The project root is found as kit-hook.sh finds it: the session folder, its .kit-
 import glob
 import json
 import os
+import re
 import shlex
 import sys
 import time
@@ -67,18 +68,48 @@ def env(r: str = "") -> None:
 
 
 def act(ln: str) -> bool:
-    """What needs the researcher (12-21): a review to choose or answer, a check owed, a run or call that ended, idleness, a job whose GPUs do nothing, a maintenance
+    """What needs the researcher (12-21): a review to choose or answer, a check owed, a run or call that ended, idleness, a job whose GPUs do nothing, a word from the project's other session, a maintenance
     failure lasting 6 h, full storage, CLAUDE.md lines the kit changed, a kit step only the researcher can do (KIT TO DO). A transient maintenance failure is the hourly check's own to retry (no line here)."""
-    return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "GPU IDLE ", "MAINT ", "storage over", "KIT RULES", "KIT TO DO")) and not ln.startswith("REVIEW FAILED")
+    return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "TOLD ", "GPU IDLE ", "MAINT ", "storage over", "KIT RULES", "KIT TO DO")) and not ln.startswith("REVIEW FAILED")
 
 
-def news(r: str, seen: str) -> str:
-    """Act lines of process/check_news.txt (a review to answer, a failure) not yet given to this session, once each. Only the lines given
+def tracks(r: str) -> dict:
+    """{name: {"what", "exps"}} of process/tracks.json: directions of work the user gave to a session of their own (user 12-26; scripts/lab.py track).
+    An investigation in none is the lead's (the session of process/owner.json)."""
+    try:
+        t = json.load(open(os.path.join(r, "process", "tracks.json")))
+        return t if isinstance(t, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def to(ts: dict, ln: str) -> str:
+    """Whose an act line is: a track's name, "" the lead's, "*" everybody's. From the line's own subject, never from an id its text mentions."""
+    if ln.startswith("KIT RULES"):
+        return "*"
+    m = re.match(r"(?:TOLD|IDLE|ENDED \d\d-\d\d \d\d:\d\d prior new k\d+) \[track ([\w-]+)\]", ln)
+    if m:
+        return m.group(1) if m.group(1) in ts else "" if not ln.startswith("TOLD") else "-"      # words to a track that has ended: nobody's
+    m = re.match(r"(?:ENDED \d\d-\d\d \d\d:\d\d (?:[a-z]+ )?|CHECK |GPU IDLE )(E-\d+)", ln)
+    return next((n for n, t in ts.items() if m and m.group(1) in t.get("exps", [])), "")
+
+
+def news(r: str, seen: str, who: set) -> str:
+    """Act lines of process/check_news.txt (a review to answer, a failure) not yet given to this session, once each: those of its roles (`who`:
+    "" the lead, a track's name); the lead also gets those of a track that has no session, but not the words said to it. Only the lines given
     are marked, whole (seen: the session's own file, so a dead session never takes a line from a live one); a partly written file loses
     nothing, it only delays."""
     f = os.path.join(r, "process", "check_news.txt")
     try:
-        lines = [ln.strip() for ln in open(f, errors="replace").read().splitlines()[1:] if act(ln.strip())]
+        ts, lost = tracks(r), {}
+        lines = []
+        for ln in (x.strip() for x in open(f, errors="replace").read().splitlines()[1:]):
+            t = to(ts, ln) if act(ln) else None
+            if t is not None and (t == "*" or t in who):
+                lines.append(ln)
+            elif t and t in ts and "" in who and not ln.startswith(("TOLD", "IDLE")) and not lives(lease(track_file(r, t))):
+                lines.append(ln)
+                lost[ln] = t
         told = set(open(seen).read().splitlines()) if os.path.exists(seen) else set()
     except OSError:
         return ""
@@ -98,7 +129,8 @@ def news(r: str, seen: str) -> str:
         os.replace(t, seen)
     except OSError:
         return ""
-    return "From the hourly check (process/check_news.txt), act on it now, before going on:\n" + "\n".join(give)
+    return "From the hourly check (process/check_news.txt), act on it now, before going on:\n" + "\n".join(
+        ln + (f"\n  (track {lost[ln]} has no session now: write this in the notebook and tell the user; its research waits for its session)" if ln in lost else "") for ln in give)
 
 
 def quiet(own: str) -> list:
@@ -166,34 +198,100 @@ def current(pid: int, sid: str = "") -> str:
         return ""
 
 
+def session_pid() -> int:
+    """The Claude Code process above this one, however many shells between them; 0 when there is none (cron, a run that outlived its session)."""
+    pid = os.environ.get("KIT_CC_PID") or os.environ.get("CLAUDE_PID") or ""
+    if pid:
+        return int(pid) if pid.isdigit() and born_at(pid) else 0
+    p = os.getppid()
+    try:
+        while p > 1:
+            if "claude" in open(f"/proc/{p}/comm").read().lower():
+                return p
+            p = int(open(f"/proc/{p}/stat").read().rsplit(")", 1)[1].split()[1])
+    except (OSError, ValueError, IndexError):
+        pass
+    return 0
+
+
+def lease(f: str) -> dict:
+    try:
+        cur = json.load(open(f))
+        return cur if isinstance(cur, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def lives(cur: dict) -> bool:
+    """The process of a lease is there (this host), or renewed it within LEASE_H hours (another host)."""
+    import socket
+    if cur.get("host") != socket.gethostname().split(".")[0]:
+        return time.time() - float(cur.get("renewed") or 0) <= LEASE_H * 3600
+    born = born_at(cur.get("pid"))
+    return bool(born) and cur.get("start", born) == born
+
+
+def is_pid(cur: dict, pid: int) -> bool:
+    import socket
+    return bool(pid) and cur.get("pid") == pid and cur.get("host") == socket.gethostname().split(".")[0] and lives(cur)
+
+
+def renew(f: str, sid: str, pid: int) -> None:
+    import socket
+    t = f"{f}.tmp{os.getpid()}"
+    with open(t, "w") as o:
+        json.dump({"host": socket.gethostname().split(".")[0], "sid": sid, "pid": pid, "start": born_at(pid), "renewed": time.time()}, o)
+    os.replace(t, f)
+
+
+def track_file(r: str, name: str) -> str:
+    return os.path.join(r, "process", f"track_{name}.json")
+
+
+def held(r: str, pid: int, sid: str) -> set:
+    """The tracks this session holds: those of its process (after /clear too), and those of the same conversation whose process is gone (the
+    window was closed and opened again). Any other session takes a track only by `lab.py track take`. Read only: claim() makes it so."""
+    out = set()
+    for n in tracks(r) if pid else ():
+        cur = lease(track_file(r, n))
+        if is_pid(cur, pid):
+            out.add(n)
+        elif cur and sid and cur.get("sid") == sid and not lives(cur):
+            out.add(n)
+    return out
+
+
+def claim(r: str, pid: int, sid: str) -> set:
+    """held(), with its leases renewed under the lock every taker uses."""
+    import fcntl
+    if not held(r, pid, sid):
+        return set()
+    with open(os.path.join(r, "process", "owner.lock"), "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        out = held(r, pid, sid)
+        for n in out:
+            renew(track_file(r, n), sid, pid)
+        return out
+
+
 def owned(r: str, sid: str, pid: int, give) -> str:
     """One session owns a project's act lines (12-21: two actquant sessions answered the same review with D1 and D2). The lease
     <root>/process/owner.json {host, sid, pid, renewed} is read, taken and used under one lock. It stays with its Claude Code process
     while that lives (after /clear too); another session takes it, after its own first turn, only when that process is gone (same host)
     or its lease was not renewed for LEASE_H hours (another host): a second window opened to ask something takes nothing (user 12-22).
-    Only the owner's watcher gives lines (give())."""
+    A session that holds a track never takes it. Only the watcher of the owner or of a track gives lines (give(roles))."""
     import fcntl
-    import socket
-    host = socket.gethostname().split(".")[0]
     f = os.path.join(r, "process", "owner.json")
     try:
         with open(os.path.join(r, "process", "owner.lock"), "a") as lk:
             fcntl.flock(lk, fcntl.LOCK_EX)
-            try:
-                cur = json.load(open(f))
-            except (OSError, ValueError):
-                cur = {}
-            here = cur.get("host") == host
-            born = born_at(cur.get("pid")) if here else ""
-            gone = (not born or cur.get("start", born) != born) if here else time.time() - float(cur.get("renewed") or 0) > LEASE_H * 3600
-            mine = here and not gone and cur.get("pid") == pid
-            if not (mine or gone):
-                return ""
-            t = f"{f}.tmp{os.getpid()}"
-            with open(t, "w") as o:
-                json.dump({"host": host, "sid": sid, "pid": pid, "start": born_at(pid), "renewed": time.time()}, o)
-            os.replace(t, f)
-            return give()
+            who, cur = held(r, pid, sid), lease(f)
+            for n in who:
+                renew(track_file(r, n), sid, pid)
+            if is_pid(cur, pid) or not (who or lives(cur)):
+                renew(f, sid, pid)
+                who.add("")
+            return give(who) if who else ""
     except OSError:
         return ""
 
@@ -237,7 +335,7 @@ def watch(e: dict) -> int:
             pass
         if current(cc) != shown:
             return 0                                    # /clear or /resume since: this session was left
-        msg = owned(r, sid, cc, lambda: news(r, key + ".told"))
+        msg = owned(r, sid, cc, lambda who: news(r, key + ".told", who))
         if msg:
             print(msg, file=sys.stderr)
             return 2

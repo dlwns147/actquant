@@ -759,3 +759,17 @@ References on record, over the cap: exact state + KV 3 bit (77.0 / 93.8), HX1017
 Order: ST, KO, JS first; then JP, PO, JA; then KV first (KV layers from 3,968, state at 5,760) as the order control.
 Reading (right by 8,192, both endings, paired bootstrap): DYNAMIC BEATS STATIC if KO or JS - ST has its interval above 0; JOINT BEATS KV ONLY if JS - KO does with the enforced end (that is D1's second condition), by task beside it; NO GAIN FROM THE STATE if its upper end < +1.5. Natural ending is told apart: a precise state finishes maths later (known).
 Forecast: ST 72 / 85; KO 81 / 91; JS 80 / 92.5 (+1.5 [0, 3] enforced, most on 5 to 6 houses). One seed; a win goes to the 746 fresh items and a second seed. Budget 12 GPU-h.
+
+### Step 106, amended 2026-12-26 05:00 before any grade was read (partner p49, taken)
+ST wastes room: the cap is set by the longest prompt, but the prompt length is known before generation. New arm SP, static: HX1017 + compensation from the first token; as many attention layers at KV 3 bit as fit at prompt + 8,192 tokens (0 / 1 / 2 / 3 layers on 20 / 185 / 341 / 88 items), always the LAST ones, because KO keeps those longest: SP has KO's final widths from the start, so KO - SP is the gain of changing widths over time and nothing else. No layer choice from accuracy.
+SP IS NOW THE STATIC RIVAL of the main reading: DYNAMIC BEATS STATIC if KO or JS - SP has its interval above 0 with both endings; - ST stays beside it (one layout for all). JOINT BEATS KV ONLY (JS - KO) is unchanged. Beside every enforced reading: the split into items forced in both arms, in one only, in none (p49, 2).
+Forecast: SP - ST +2 natural, +1.5 enforced; KO - SP +6 / +4.
+
+## Step 103, the joint panel (frozen 2026-12-26 05:02, before any price of the 32 texts and any panel damage was read)
+Question: which of G, I, S orders the damage of JOINT plans it has not seen, KV and state in one unit, at every switch time? (needs N1 to N3)
+Panel, 20 plans, chosen here without prices: state side 8 plans: HX1017, A2, DB7 (7.0 MB), S59, G59 (6.0 MB), all heads 2 bit, all 3 bit, all 4 bit, every one with the compensation constants of the uniform maps (what the prices assume); KV side 6 choices of units taken 3 -> 2 bit at s: none, all, layers 1-4, layers 5-8, K of all, V of all. Pairs: a fixed draw (numpy default_rng(103)) with every state plan at least twice and every KV choice at least three times. FP16 state + KV 3 bit until s, then all at once.
+Switch s = 2,048, 4,096, 6,144; the same 32 texts as the prices, so 'unseen' means the joint plan, not the text; beside it prices from one half of the texts against damage on the other half.
+Damage: mean forward KL to the exact state + KV 3 bit over the 2,048 tokens after s (diagnosis only, no accuracy, never a score).
+Price of a plan: G and I = sum over its units; S = (sum over its units of S1, signs kept)^2 per text; then the mean over texts.
+Reading: PASS at Spearman >= .7 at every s AND in the pairs of plans that trade KV for state (one has less KV damage bits, the other less state bits) >= 70 % ordered right. Default = simplest of G, I, S that passes; a more complex one only if better by >= .1 with its interval above 0 (bootstrap over texts). None passes: finite size or target is the fault, next test = the same units at half the error. Trivial rival: bytes freed alone must be beaten.
+Forecast: all three pass within the state side; across KV and state G misjudges the exchange, I and S pass. Budget 5 GPU-h.

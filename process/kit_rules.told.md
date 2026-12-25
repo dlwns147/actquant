@@ -174,3 +174,16 @@
 - A Slurm job of an investigation opened since 12-26 08:00 starts with `kjob` in place of sbatch and a job script (first on PATH in `lab.py run`, `kjob --help`; user 12-26): `kjob [sbatch options] --image NAME[=TAR] -- <command>`. You say what
   runs, on what, and what comes back; the kit writes the job script. In the job all disks are read-only except $KIT_OUT, $HOME and /tmp (on the node; $KIT_OUT is copied to runs/rK/out/ or `--out` once at the end, after a failure or a cancel too) and the storage disk
   (large outputs, and a queue several jobs share). A folder of many small files goes into one archive: the project's disk has a limit on the number of files. In older investigations a job script of your own keeps the same rule by hand.
+## Two sessions at once
+Only when the user gives a direction of work to a second window or tab opened at the same folder; otherwise one session has the whole project. That session
+takes it as a track before anything else: `python3 scripts/lab.py track take <name> "<what it covers>" [E-NNNN ...]`; every other session is or follows the lead.
+- The track's session owns its investigations like any researcher (those named, and each `lab.py new` it runs) and gets their news. It writes in their folders and in
+  process/goal_sources.md (the user's words to it), and nothing else of the project: not RESEARCH.md, CHARTER.md, the review answers, shared code (a copy in its investigation's
+  code/ instead) or git (the hourly check commits). What changes the project's picture (a checked result, a close, a change of course, a finding the other side could use) it says
+  once: `lab.py tell lead "<text>"`; what the user tells it that reaches beyond the track, at once.
+- The lead has everything else, the 6-hour reviews too: a review's part about the track goes there with `lab.py tell <name> "<text>"`, as do the user's words that change the
+  common goal, the GPUs or the shared code. It keeps the track in RESEARCH.md Now (`lab.py status`) and never continues its research, not when the track has no session either.
+- `TOLD` is such a word from the other session: weigh it, act on it, no reply unless it asks. GPUs are shared by what the user said about them.
+- A window opened again with the same conversation, and one after /clear, still has its track (what ended meanwhile is read from the records); a new conversation takes it again (`lab.py track take <name>`). When the user ends the
+  track: `lab.py track drop <name>`, and its investigations are the lead's.
+  wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's lead, process/owner.json, until it is closed; a track's to its own; hooks/status-hook.py):

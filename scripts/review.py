@@ -100,13 +100,15 @@ def start(why: str, s: dict) -> str:
     seats = [m for m in WHO if m != "gemini" or not gem]
     pr = "lab_review6.md"
     last = sorted(R.glob("*/findings.md"))
+    import lab
+    tracks = "".join(f"Track {n} is worked on by a session of its own beside the lead's: {t['what']} ({', '.join(t['exps']) or 'no investigation yet'})\n" for n, t in (lab.hook().tracks(".") if Path("process/tracks.json").is_file() else {}).items())
     for k, m in enumerate(seats):
         P = d / m
         P.mkdir(parents=True)
         (P / "PROMPT.md").write_text((HERE.parent / "prompts" / "review_principle.md").read_text() +
                                      next(f for f in (Path("prompts") / pr, HERE.parent / "prompts" / pr) if f.is_file()).read_text())
         (P / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
-        (P / "event.md").write_text(f"Why now: {why}.\nReviewers: {', '.join(seats)}" + (f" ({gem}: Gemini sits out)" if gem else "") + ".\n")
+        (P / "event.md").write_text(f"Why now: {why}.\nReviewers: {', '.join(seats)}" + (f" ({gem}: Gemini sits out)" if gem else "") + ".\n" + tracks)
         if last:
             ch = rows_answering().get(last[-1].parent.name)
             (P / "last.md").write_text(last[-1].read_text() + (f"\n## The researcher's choice\n{json.dumps(ch)}\n" if ch else ""))

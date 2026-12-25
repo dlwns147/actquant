@@ -31,12 +31,17 @@ checks; it decides nothing. Run from the project root.
                                  open; said once more when that turn differs: the last word
                                  (its evidence kept until then)
   lab.py choose <review id> <D1|D2|both|"own: ..."> --why ".." --test ".." [--blocker B1=".."]   the one answer to a 6-hour review
+  lab.py track take <name> "<what it covers>" [E-NNNN ...]   a direction of work the user gave to this window beside the lead's: its act lines and
+                                 its investigations (those named, and each `new` here) are this session's; again after a start that lost it.
+                                 `track` lists them; `track drop <name>`: its investigations go to the lead
+  lab.py tell <track | lead> "<text>"   to the project's other session, as an act line there (process/tracks_told.jsonl)
   lab.py news "<line>"           an act line to process/check_news.txt at once (the status hook gives it to the owning session)
   lab.py status [--resume]       open investigations: question, GPU-h used of budget, last entry age, runs, checks (--resume: and the
                                  last four notebook lines of each, for the session-start Resume)
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import io
 import json
@@ -100,8 +105,18 @@ def new(q: str, goal: str, budget: float) -> int:
         return die("lab.py: run it from the project root")
     q = " ".join(q.split())
     ns = [int(m.group(1)) for p in Path("experiments").glob("E-*") if (m := re.fullmatch(r"E-(\d+)", p.name))]
-    e = f"E-{(max(ns) if ns else 0) + 1:04d}"
-    d = Path("experiments") / e
+    n = (max(ns) if ns else 0) + 1
+    while True:                                               # the number is taken by the folder: two sessions may open one at once
+        e = f"E-{n:04d}"
+        d = Path("experiments") / e
+        try:
+            d.mkdir(parents=True)
+            break
+        except FileExistsError:
+            n += 1
+    for t in sorted(mine())[:1]:                              # before anything of it can end
+        with tracks_edit() as ts:
+            ts[t]["exps"].append(e)
     for s in ("code", "runs", "prior"):
         (d / s).mkdir(parents=True, exist_ok=True)
     (d / "prior" / "seen.json").write_text('{"at": 0}\n')      # look() reads the notebook from its first line
@@ -119,6 +134,142 @@ def new(q: str, goal: str, budget: float) -> int:
     elif not os.environ.get("KIT_NO_PRIOR"):
         prior(e)
     return 0
+
+
+def hook():
+    """hooks/status-hook.py, the home of who a session is (leases) and whose an act line is."""
+    import importlib.util
+    if "status_hook" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("status_hook", KIT / "hooks" / "status-hook.py")
+        m = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(m)
+        sys.modules["status_hook"] = m
+    return sys.modules["status_hook"]
+
+
+@contextlib.contextmanager
+def tracks_edit():
+    """process/tracks.json, read, changed and written under one lock."""
+    import fcntl
+    with open("process/owner.lock", "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        ts = hook().tracks(".")
+        yield ts
+        tmp = Path(f"process/tracks.json.tmp{os.getpid()}")
+        tmp.write_text(json.dumps(ts, indent=1, ensure_ascii=False) + "\n")
+        os.replace(tmp, "process/tracks.json")
+
+
+def mine() -> set:
+    """The tracks of the session this command runs in (none: the lead, or no session at all)."""
+    if not Path("process/tracks.json").is_file():
+        return set()
+    return hook().claim(".", hook().session_pid(), hook().clean(os.environ.get("CLAUDE_CODE_SESSION_ID")))
+
+
+def track_of(e: str) -> str:
+    return next((n for n, t in hook().tracks(".").items() if e in t.get("exps", [])), "") if Path("process/tracks.json").is_file() else ""
+
+
+def not_lead() -> bool:
+    """Another open session is the project's lead (two sessions answered one review with D1 and D2, 12-21)."""
+    pid, o = hook().session_pid(), hook().lease("process/owner.json")
+    return bool(pid and o) and hook().lives(o) and not hook().is_pid(o, pid)
+
+
+def not_yours(c: str, e: str) -> str:
+    """'' or why this session does not do `c` on that investigation: another living session has it (user 12-26)."""
+    if not Path("process/tracks.json").is_file() or not hook().session_pid():
+        return ""
+    t, me_ = track_of(e), mine()
+    if t in me_ or not t and not me_:
+        return ""
+    if not t:
+        return f'{e} is the lead\'s, this session has track {", ".join(sorted(me_))}: `lab.py tell lead "<what you ask>"`'
+    if hook().lives(hook().lease(hook().track_file(".", t))):
+        return f'{e} is of track {t}, which another session works on: `lab.py tell {t} "<what you ask>"`'
+    return (f"{e} is of track {t}, which has no session now: its research waits for one (`lab.py track take {t}` in the window the user gives it); "
+            f"only when the user says it comes back here: `lab.py track drop {t}`") if c in ("run", "ideas") else ""
+
+
+def tell(whom: str, text: str, by: str = "") -> int:
+    """A word to the project's other session: a record, and an act line there (the hourly check repeats it for TOLD_H hours, each session is given it once)."""
+    if whom != "lead" and whom not in hook().tracks(".") or not text.strip():
+        return die(f'lab.py tell <{" | ".join(["lead", *hook().tracks(".")])}> "<text>"')
+    r = {"t": time.time(), "to": "" if whom == "lead" else whom, "from": by or ", ".join(sorted(mine())), "text": " ".join(text.split())}
+    add(Path("process/tracks_told.jsonl"), r)
+    news(told_text(r))
+    return 0
+
+
+TOLD_H = 72
+
+
+def told_text(r: dict) -> str:
+    return (f"TOLD {'[track ' + r['to'] + '] ' if r['to'] else ''}{time.strftime('%m-%d %H:%M', time.localtime(r['t']))} "
+            f"(from {'track ' + r['from'] if r['from'] else 'the lead'}): {r['text']}")
+
+
+def told() -> list:
+    ts = hook().tracks(".")
+    return [told_text(r) for r in jsonl(Path("process/tracks_told.jsonl")) if time.time() - r["t"] < TOLD_H * 3600 and said_to(ts, r)]
+
+
+def said_to(ts: dict, r: dict) -> bool:
+    """To the lead, or to a track as it is now (not to an ended one of the same name)."""
+    return not r["to"] or r["to"] in ts and r["t"] >= ts[r["to"]].get("since", 0)
+
+
+def track(r: list) -> int:
+    """take / drop / list. The record (process/tracks.json) goes with git; who works on it now is a lease (process/track_<name>.json) like process/owner.json."""
+    h = hook()
+    if not r:
+        for n, t in h.tracks(".").items():
+            print(f"{n}: {t['what']}; {', '.join(t['exps']) or 'no investigation yet'}; {'its session is open' if h.lives(h.lease(h.track_file('.', n))) else 'no session now'}")
+        return 0
+    c, n = r[0], r[1] if len(r) > 1 else ""
+    if c not in ("take", "drop") or not re.fullmatch(r"[A-Za-z0-9][\w-]*", n) or n == "lead":
+        return die('lab.py track [take <name> "<what it covers>" [E-NNNN ...] | drop <name>]')
+    if not Path("CHARTER.md").exists():
+        return die("lab.py: run it from the project root")
+    pid, sid, f = h.session_pid(), h.clean(os.environ.get("CLAUDE_CODE_SESSION_ID")), h.track_file(".", n)
+    Path("process").mkdir(exist_ok=True)
+    es = [x for x in r[2:] if re.fullmatch(r"E-\d+", x)]
+    what = " ".join(x for x in r[2:] if x not in es).strip()
+    for e in es:
+        exp(e)
+    with tracks_edit() as ts:
+        cur = h.lease(f)
+        if cur and h.lives(cur) and not h.is_pid(cur, pid):
+            return die(f"track {n}: another open session has it")
+        if c == "drop":
+            if n not in ts:
+                return die(f"no track {n}")
+            gone = ts.pop(n)
+            Path(f).unlink(missing_ok=True)
+        else:
+            if not pid:
+                return die("lab.py track take: run it in the session that will work on it")
+            if h.is_pid(h.lease("process/owner.json"), pid):
+                return die("this session is the project's lead: open another window (or tab) at the same folder and take the track there")
+            if n not in ts and not what:
+                return die(f'lab.py track take {n} "<what it covers>" [E-NNNN ...]')
+            for o, t in ts.items():
+                if o != n and set(es) & set(t["exps"]):
+                    return die(f"{', '.join(sorted(set(es) & set(t['exps'])))}: of track {o}")
+            if other := h.held(".", pid, sid) - {n}:
+                return die(f"this session has track {', '.join(other)}: one each")
+            t = ts.setdefault(n, {"what": what, "exps": [], "since": time.time()})
+            t["what"], t["exps"] = what or t["what"], t["exps"] + [e for e in es if e not in t["exps"]]
+            h.renew(f, sid, pid)
+    if c == "drop":
+        news(drop=f"TOLD [track {n}]")
+        return tell("lead", f"track {n} ({gone['what']}) has ended; yours now: {', '.join(gone['exps']) or 'no investigation'}", by=n)
+    print(f"this session has track {n}: {t['what']}; {', '.join(t['exps']) or 'no investigation yet (`lab.py new` here adds its own)'}. CLAUDE.md, \"Two sessions at once\", says what is yours")
+    for x in jsonl(Path("process/tracks_told.jsonl")):
+        if x["to"] == n and said_to(hook().tracks("."), x):
+            print(told_text(x))
+    return tell("lead", f"another session works on track {n} from now on: {t['what']}; {', '.join(t['exps']) or 'no investigation yet'}. Leave it to that session", by=n)
 
 
 def asked(d: Path) -> tuple:
@@ -282,6 +433,8 @@ def prior(e: str, what: str = "") -> int:
         except FileExistsError:
             n += 1
     (p / "question.md").write_text(head + "\n" + (f"Goal it serves: {g}\n" if g else ""))
+    if e == "new" and mine():
+        (p / "track").write_text(sorted(mine())[0] + "\n")       # its end line goes to the session that asked
     near(head, p / "near.md")
     for s in SEATS:                                       # a folder each: neither sees the other's answer
         (p / s).mkdir()
@@ -550,7 +703,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
                              env={**os.environ, **job_env(d, to)})
     add(d / "jobs.jsonl", {"run_id": rid, "event": "started", "pid": p.pid})
     keep({"path": str(to), "for": f"{e} evidence until it closes", "until": "close", "added": now()})
-    news(drop="IDLE")                                  # something runs again
+    t = track_of(e)
+    news(drop=f"IDLE [track {t}]" if t else "IDLE since")     # something runs again
     log(e, f"run {rid} started ({gpus} GPU x {hours:g} h, code {rev or 'taken when it starts'}){': ' + note if note else ''}{f' [{seen}]' if seen else ''}")
     tell_partner(e)
     if seen:
@@ -715,7 +869,8 @@ def status(resume: bool = False) -> int:
         rs = runs(d)
         live = [r for r, x in rs.items() if run_state(x)[0] == "live"]
         cs = [f"{x['n']} {x['kind']}{' FAILED' if x.get('failed') else ' differs' if x['tell'] else ''}" for x in partner.turns(d)[-4:] if x['kind'] != 'join']
-        print(f"{d.name}: {q.group(1) if q else '?'}\n  GPU-h {round(used(d), 2):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
+        tr = track_of(d.name)
+        print(f"{d.name}{f' [track {tr}]' if tr else ''}: {q.group(1) if q else '?'}\n  GPU-h {round(used(d), 2):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
               f"runs {len(rs)} ({len(live)} open: {' '.join(live) or '-'}); results {len(jsonl(d / 'results.jsonl'))}; "
               f"partner: {'; '.join(cs) or '-'}")
         if resume:                                     # after a compaction: where the researcher stood, from the notebook itself
@@ -886,6 +1041,12 @@ def idle_gpus() -> list:
     return out
 
 
+def prior_track(k: str) -> str:
+    """The track whose session asked for a candidate's comparison ("" the lead)."""
+    f = PRIOR_NEW / k / "track"
+    return f.read_text().strip() if f.is_file() else ""
+
+
 def ended(kind: str, e: str, k: str) -> None:
     """A model call of an investigation has ended (its wrapper runs this): one line to the news. An ideas round speaks when its last angle ends."""
     d = exp(e) if e != "new" else Path()
@@ -900,13 +1061,14 @@ def ended(kind: str, e: str, k: str) -> None:
         p = (PRIOR_NEW if e == "new" else d / "prior") / k
         v, way = verdicts(p), f"{PRIOR_NEW if e == 'new' else 'prior'}/{k}"
         prior_end(p)
+        k += f" [track {prior_track(k)}]" if e == "new" and prior_track(k) else ""
         go = len(v) == len(SEATS) and set(v.values()) == {"GO"}
         if not v:
-            news(f"ENDED {at} prior {e} {k} FAILED ({way}/call.log): `lab.py prior {e} {k}` asks again")
+            news(f"ENDED {at} prior {e} {k} FAILED ({way}/call.log): `lab.py prior {e} {p.name}` asks again")
         else:
             news(f"ENDED {at} prior {e} {k} ({said(p)}): {head_of(p)}: read {way}/answer.md whole; "
-                 + ("one notebook line names what is already published (never claimed as new) and the rival still owed" if go else f'weigh both and decide before it is recommended or opened: `lab.py prior new {k} --decide "<what you do and why>"`' if e == "new" else
-                    f'weigh both and decide: `lab.py prior {e} {k} --decide "<what you do and why>"` (GPU runs wait for it)'))
+                 + ("one notebook line names what is already published (never claimed as new) and the rival still owed" if go else f'weigh both and decide before it is recommended or opened: `lab.py prior new {p.name} --decide "<what you do and why>"`' if e == "new" else
+                    f'weigh both and decide: `lab.py prior {e} {p.name} --decide "<what you do and why>"` (GPU runs wait for it)'))
     else:                                                # a read or check that was still out when those commands were retired (12-23)
         news(f"ENDED {at} {kind} {e} {k}: read its answer ({kind}s/{k}/)")
 
@@ -959,6 +1121,15 @@ def main(a: list) -> int:
             del r[i:i + 2]
             return v
         return default
+    if c == "track":
+        return track(r)
+    if c == "tell" and len(r) >= 2:
+        return tell(r[0], " ".join(r[1:]))
+    e = next((x for x in (r[:r.index("--")] if "--" in r else r) if re.fullmatch(r"E-\d+", x)), "")
+    if e and c in ("log", "budget", "run", "result", "close", "ideas", "prior") and (why := not_yours(c, e)):
+        return die(why)
+    if c == "choose" and (mine() or not_lead()):
+        return die('the project reviews are the lead\'s to answer; what you want it to weigh: `lab.py tell lead "<text>"`')
     if c == "new" and r:
         g, b = opt("--goal", ""), opt("--budget")
         if not g or b is None:

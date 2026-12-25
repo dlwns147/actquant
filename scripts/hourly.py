@@ -282,27 +282,31 @@ NEEDS_ACT = re.compile(r"^(NO GPU PROBE|GPU PROBE FAILED|BLOCKED|KIT BEHIND)")  
 
 
 def idle_line() -> list:
-    """Lab: open investigations and nothing of theirs runs or is called for an hour -> one IDLE line, the same text for the whole idle
+    """Lab: open investigations and nothing of theirs runs or is called for an hour -> one IDLE line for the lead and one per track with a session, the same text for the whole idle
     episode (told once); a launch drops it (lab.run). 12-21: two projects sat 3 h with ended runs unread and GPUs free."""
     sys.path.insert(0, str(HERE))
     import lab
     closed = lab.closed_exps()
     opened = [d for d in sorted(Path("experiments").glob("E-*")) if d.name not in closed and (d / "log.md").is_file()
               and "(lab investigation)" in (d / "log.md").read_text(errors="replace")[:200]]
-    if not opened:
-        return []
-    if any(lab.run_state(x)[0] == "live" for d in opened for x in lab.runs(d).values()):
-        return []
     calls = Path("process/calls_running.txt").read_text(errors="replace") if Path("process/calls_running.txt").is_file() else ""
-    if any((k := ln.split()[0].split("@")[0]).isdigit() and lab.alive(k) for ln in calls.splitlines() if ln.split()):
-        return []
-    marks = [f.stat().st_mtime for d in opened for pat in ("jobs.jsonl", "partner/p*.md", "ideas/*/*/answer.md")
-             for f in d.glob(pat)]
-    since = max(marks or [max((d / "log.md").stat().st_mtime for d in opened)])
-    if time.time() - since < 3600:
-        return []
-    return [f"IDLE since {time.strftime('%m-%d %H:%M', time.localtime(since))}: open {', '.join(d.name for d in opened)}; nothing of "
-            f"theirs runs or is called: start the next step, or write in the notebook what it waits for"]
+    calls = [ln for ln in calls.splitlines() if ln.split() and (k := ln.split()[0].split("@")[0]).isdigit() and lab.alive(k)]
+    h, out = lab.hook(), []
+    for t in ("", *h.tracks(".")):                          # the lead's and each track's apart: one at work does not hide that the other stands still
+        mine = [d for d in opened if lab.track_of(d.name) == t]
+        if not mine or t and not h.lives(h.lease(h.track_file(".", t))):
+            continue
+        if any(lab.run_state(x)[0] == "live" for d in mine for x in lab.runs(d).values()):
+            continue
+        whose = [lab.track_of(m.group(0)) if (m := re.search(r"E-\d+", ln)) else lab.prior_track(m.group(1)) if (m := re.search(r"lab-prior-new-(k\d+)", ln)) else "" for ln in calls]
+        if t in whose:
+            continue
+        marks = [f.stat().st_mtime for d in mine for pat in ("jobs.jsonl", "partner/p*.md", "ideas/*/*/answer.md") for f in d.glob(pat)]
+        since = max(marks or [max((d / "log.md").stat().st_mtime for d in mine)])
+        if time.time() - since >= 3600:
+            out.append(f"IDLE {f'[track {t}] ' if t else ''}since {time.strftime('%m-%d %H:%M', time.localtime(since))}: open {', '.join(d.name for d in mine)}; nothing of "
+                       f"theirs runs or is called: start the next step, or write in the notebook what it waits for")
+    return out
 
 
 MAINT_FAIL = re.compile(r"^(maint: (.+?) failed|(PUSH|COMMIT|GIT) FAILED|run scratch (\S+).*not reached)")
@@ -380,7 +384,7 @@ def check() -> int:
     out = part("inbox", [py, str(HERE / "issue.py"), "list"], 60) if not __import__("os").environ.get("KIT_NO_INBOX") else ""
     lines += [f"INBOX {ln}" for ln in out.splitlines() if ln.strip()]
     lines += [ln for ln in part("checks owed", [py, str(HERE / "lab.py"), "pending"], 60).splitlines() if ln.startswith("CHECK ")]
-    lines += lab.recent_ends(3) + lab.idle_gpus() + idle_line()
+    lines += lab.recent_ends(3) + lab.idle_gpus() + idle_line() + lab.told()
     return maintain(lines, gpu)
 
 
@@ -410,20 +414,24 @@ def unheard(act: list) -> str:
     hourly check wrote to it). From what is there: the lease its watcher renews (process/owner.json), the lines it has given (.told), and the session's
     transcript, which grows while a turn is under way (no watcher runs then). A permission prompt or a question left open says the same: the window needs a look.
     An owner on another host is not judged. First line of status.txt; the hook shows it in the windows of the other projects too."""
+    import lab
     try:
-        o = json.loads(Path("process/owner.json").read_text())
-        host, sid, t = o["host"], o["sid"], float(o["renewed"])
-    except (OSError, ValueError, KeyError, TypeError):
-        return ""
-    import socket
-    if host != socket.gethostname().split(".")[0] or time.time() - t < 3600:
-        return ""
-    import importlib.util
-    try:
-        sp = importlib.util.spec_from_file_location("status_hook", HERE.parent / "hooks" / "status-hook.py")
-        hook = importlib.util.module_from_spec(sp)
-        sp.loader.exec_module(hook)                       # which lines are act lines, and whether the process lives: its own words
+        hook = lab.hook()                                 # which lines are act lines and whose, whether the process lives: its own words
     except (OSError, ImportError, AttributeError):
+        return ""
+    ts = hook.tracks(".")
+    says = [s for n in ("", *ts) if (s := silent(hook, hook.lease(hook.track_file(".", n) if n else "process/owner.json"), n, [x.strip() for x in act if hook.act(x.strip()) and hook.to(ts, x.strip()) in (n, "*")]))]
+    return f"{hook.QUIET} {'/'.join(Path.cwd().parts[-2:])}: {'; '.join(says)} -> 그 창을 확인해 주세요" if says else ""
+
+
+def silent(hook, o: dict, track: str, act: list) -> str:
+    """One session of unheard(): its lease `o` and the act lines that are its own."""
+    import socket
+    try:
+        host, sid, t = o["host"], o["sid"], float(o["renewed"])
+    except (KeyError, TypeError, ValueError):
+        return ""
+    if host != socket.gethostname().split(".")[0] or time.time() - t < 3600:
         return ""
     if not o.get("start") or hook.born_at(o.get("pid")) != o["start"] or (hook.current(o["pid"]) or sid).split()[0] != sid:
         return ""                                         # the window was closed, or cleared and not spoken to yet: nothing is owed there
@@ -434,8 +442,8 @@ def unheard(act: list) -> str:
         return ""
     f = home / f".cache/rloop/watch/{host}-{sid}.told"
     told = set(f.read_text(errors="replace").splitlines()) if f.is_file() else set()
-    n = sum(1 for x in act if hook.act(x.strip()) and x.strip() not in told)
-    return f"{hook.QUIET} {'/'.join(Path.cwd().parts[-2:])}: {time.strftime('%m-%d %H:%M', time.localtime(t))}부터 PI가 조용하고 알림 {n}개를 못 받음 -> 그 창을 확인해 주세요" if n else ""
+    n = sum(1 for x in act if x not in told)
+    return f"{time.strftime('%m-%d %H:%M', time.localtime(t))}부터 {f'갈래 {track}의 세션이' if track else 'PI가'} 조용하고 알림 {n}개를 못 받음" if n else ""
 
 
 def maintain(lines: list, gpu: str = "") -> int:
@@ -445,7 +453,8 @@ def maintain(lines: list, gpu: str = "") -> int:
     out = []
     g = lambda *x, timeout=100: subprocess.run(["git", *x], capture_output=True, text=True, timeout=timeout)
     own = ["process/maint.lock", "process/reconcile.lock", "process/news.lock", "process/decisions.lock", "process/maint_fail.json",
-           "process/owner.json", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", "process/maint_stamp", "process/check_news.txt", "process/status.txt"]
+           "process/owner.json", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", "process/maint_stamp", "process/check_news.txt", "process/status.txt",
+           "process/owner.lock", *map(str, Path("process").glob("track_*.json"))]
     try:
         if g("rev-parse", "--git-dir").returncode == 0:
             gd = g("rev-parse", "--git-dir").stdout.strip()
@@ -455,6 +464,8 @@ def maintain(lines: list, gpu: str = "") -> int:
                 out.append("records not committed this hour: changes are staged (the researcher's own commit in progress)")
             else:
                 g("add", "-A", ".")
+                if keep := [f for f in ("process/tracks.json", "process/tracks_told.jsonl") if Path(f).is_file()]:
+                    g("add", "-f", "--", *keep)           # whose the investigations are: also where the project ignores process/*
                 for f in own:
                     g("reset", "-q", "--", f)
                 if g("diff", "--cached", "--quiet").returncode:
@@ -493,7 +504,7 @@ def maintain(lines: list, gpu: str = "") -> int:
             m = re.match(r"ENDED (\d\d-\d\d \d\d:\d\d) ", ln)
             if m and ln not in act and time.mktime(time.strptime(f"{time.strftime('%Y')}-{m.group(1)}", "%Y-%m-%d %H:%M")) > cut:
                 act.append(ln)
-        order = ("REVIEW", "CHECK ", "KIT RULES", "KIT TO DO", "GPU IDLE", "ENDED", "IDLE", "MAINT")
+        order = ("REVIEW", "TOLD", "CHECK ", "KIT RULES", "KIT TO DO", "GPU IDLE", "ENDED", "IDLE", "MAINT")
         act.sort(key=lambda x: next((i for i, k in enumerate(order) if x.startswith(k)), len(order)))
         tmp = Path(f"process/check_news.txt.tmp{os.getpid()}")   # whole or nothing: hooks/status-hook.py reads it at any tool call
         tmp.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))

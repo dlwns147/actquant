@@ -1,0 +1,39 @@
+QUEUED gs14:2 1798230487
+START 1798230914
+[br185] done {"wall": 353.1122007369995, "steps": 1479, "rows": 18, "MF": 18, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1478}, "hook": false}
+[n103] null lanes (no change) against F: largest KL difference 0.0e+00
+[n103] before the first s they differ by up to 7.8e-03 (0 would make the check empty)
+[n103] plan HX1017, 2 texts x 7 lanes x 2 switch times; KV conversions 192, stored against converted values at most 2.8e-03, slope of stored values 1.155 -> 1.000; state conversions 24; largest |state| in FP16 9.4; graph {'captured': 1, 'failed': None, 'replays': 1478}
+[n103] ALL CHECKS PASS
+n103_s ok
+[br185] done {"wall": 61.31568884849548, "steps": 1479, "rows": 18, "MF": 18, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1478}, "hook": false}
+[dyn106] 18 rows, plan state 6997856 B; largest ledger 42926080 of M 1099511627776 (0.0000); state conversions 16 (relative squared error, median 0.0830), largest |state| held in FP16 9.4; layer switches 64, slope of stored values 1.155 -> 1.000, arena check of 32: worst K 2.6e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 1478}
+[dyn106] ALL CHECKS PASS
+n103_t ok
+n011 lane none at s 512: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n011 lane all at s 512: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n011 lane L1-4 at s 512: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n011 lane L5-8 at s 512: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n011 lane none at s 1024: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n011 lane all at s 1024: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n011 lane L1-4 at s 1024: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n011 lane L5-8 at s 1024: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n011 lane F at s never: against its own row under dyn106.py, 1479 steps, with other log-probabilities (4 decimals) 0 PASS
+n018 lane none at s 512: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n018 lane all at s 512: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n018 lane L1-4 at s 512: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n018 lane L5-8 at s 512: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n018 lane none at s 1024: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n018 lane all at s 1024: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n018 lane L1-4 at s 1024: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n018 lane L5-8 at s 1024: against its own row under dyn106.py, 512 steps, with other log-probabilities (4 decimals) 0 PASS
+n018 lane F at s never: against its own row under dyn106.py, 1470 steps, with other log-probabilities (4 decimals) 0 PASS
+[br185] done {"wall": 50.71278262138367, "steps": 583, "rows": 9, "MF": 9, "Tmax": 1024, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 0, "failed": null, "replays": 0}, "hook": false}
+[n103] null lanes (no change) against F: largest KL difference 0.0e+00
+[n103] before the first s they differ by up to 7.8e-03 (0 would make the check empty)
+[n103] attention output against a dense softmax over the stored values, 9216 row-layer-steps, largest relative distance by lane {'E': 0.00276, 'F': 0.00273, 'null': 0.00273, 'none': 0.00287, 'all': 0.00274, 'L1-4': 0.00274, 'L5-8': 0.00294, 'K': 0.00303, 'V': 0.00266}
+[n103] plan HX1017, 1 texts x 7 lanes x 1 switch times; KV conversions 48, stored against converted values at most 2.8e-03, slope of stored values 1.155 -> 1.000; state conversions 6; largest |state| in FP16 7.8; graph {'captured': 0, 'failed': None, 'replays': 0}
+[n103] ALL CHECKS PASS
+n103_a ok
+run103r PASS
+part n103_s rc 0

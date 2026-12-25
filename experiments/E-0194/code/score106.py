@@ -3,7 +3,7 @@ grade: natural texts with the end rule by final194.grade (step 80's) -> b/result
 check: the natural grader on step 80's own arm HC must give its recorded grades again (written under the name d6chk)
 read: right by 8,192 generated tokens, answer included, natural and with the enforced end at 7,392 (forced answer for texts still thinking there); paired by item, 10,000 bootstrap draws; by task and puzzle size. HC (HX1017 + compensation, KV 3 bit) and EE (exact state, KV 3 bit) = references on record, over the cap"""
 import sys,os,json,re,glob,subprocess,numpy as np
-A=next(p for p in('/data-store1/leesangjun/SSD/SJ/actquant_rloop/','/SSD/actquant_rloop/') if os.path.exists(p+'E-0194/b/results'));od=A+'E-0194/b/results/';TK=('math','zebra');ORD=('ST','KO','JS','JP','PO','JA','KF');cmd=sys.argv[1]
+A=next(p for p in('/data-store1/leesangjun/SSD/SJ/actquant_rloop/','/SSD/actquant_rloop/') if os.path.exists(p+'E-0194/b/results'));od=A+'E-0194/b/results/';TK=('math','zebra');ORD=('ST','SP','KO','JS','JP','PO','JA','KF');cmd=sys.argv[1]
 if cmd=='check':
     from final194 import grade
     grade('d6chk',[f'HC_{k:02d}' for k in range(8)],['e35_HC'],True,634);o=[{},{}]
@@ -52,7 +52,7 @@ def c(d): j=rg.integers(0,len(d),(10000,len(d)));return d.mean(),*np.percentile(
 q=lambda t:'%+.1f [%.1f, %.1f]'%t
 for a in N[:-2]:
     z=[np.load(f) for f in sorted(glob.glob(A+f'E-0194/b/d6{a}_0?.jsonl.d106.npz'))];cat=lambda k:np.concatenate([x[k] for x in z]);la,st=cat('last'),cat('state');print(a,f'rows {len(la)}, largest ledger {cat("maxb").max()} of M {cat("M").min()}; texts whose state was converted {(st>0).sum()}, with KV layers narrowed {sum(len(set(x["lay"][:,0])) for x in z)}; forced',D['info'][a])
-PR=[('KO','ST'),('JS','ST'),('JS','KO'),('PO','ST'),('JP','PO'),('JS','JP'),('JA','KO'),('JA','JS'),('JS','KF'),('HC','KO'),('EE','JS')]
+PR=[('KO','SP'),('JS','SP'),('SP','ST'),('KO','ST'),('JS','ST'),('JS','KO'),('PO','ST'),('JP','PO'),('JS','JP'),('JA','KO'),('JA','JS'),('JS','KF'),('HC','KO'),('EE','JS')]
 for nm,I in(('all',I0),('maths',[k for k in I0 if k[0]=='math']),('puzzles',[k for k in I0 if k[0]=='zebra']),('2-4 houses',[k for k in I0 if k[0]=='zebra' and H[k[1]]<5]),('5-6 houses',[k for k in I0 if k[0]=='zebra' and H[k[1]]>=5])):
     v={(n,f):np.array([one(n,k,f) for k in I]) for n in N for f in(0,1)};print('##',nm,len(I),'right by 8,192, natural / enforced end:',' | '.join('%s %.1f / %.1f'%(n,v[n,0].mean(),v[n,1].mean()) for n in N),'| complete by 8,192',{n:round(100*float(np.mean([P[n][k][1]<=8192 and not P[n][k][2] for k in I])),1) for n in N})
     for a,b in PR:

@@ -1,0 +1,1 @@
+bash -c 'bash experiments/E-0194/code/gs14b.sh 2 run103r.sh n103_s && bash experiments/E-0194/code/gs14b.sh 2 run103r.sh n103_HX1017 n103_A2 n103_DB7 n103_S59b'

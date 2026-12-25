@@ -1,0 +1,9 @@
+START 1798229271 n101
+[br185] done {"wall": 152.70957612991333, "steps": 699, "rows": 5, "MF": 5, "Tmax": 2048, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 698}, "hook": false}
+[dyn106] 5 rows, plan state 6997856 B; largest ledger 22202208 of M 60245344 (0.3685); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 698}
+[dyn106] ALL CHECKS PASS
+s106p ok
+eight times 3 = width 3 699 steps, other log-probabilities 0 PASS
+eight times 2 = width 2 699 steps, other log-probabilities 0 PASS
+mixed row differs from both: True
+EXIT 0 1798229494

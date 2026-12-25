@@ -107,12 +107,44 @@ def build():
         out.append((f"Project rules ({root}/CLAUDE.md)", f"{root}/CLAUDE.md", read("CLAUDE.md") or ""))
     return [(a, b, c.strip()) for a, b, c in out if c.strip()]
 
+def role():
+    """What this session is, when the project has another one (CLAUDE.md, "Two sessions at once")."""
+    try:
+        import importlib.util as u
+        sp = u.spec_from_file_location("status_hook", os.path.join(os.path.dirname(os.environ["SITEPY"]), "..", "hooks", "status-hook.py"))
+        h = u.module_from_spec(sp)
+        sp.loader.exec_module(h)
+        if "def track(" not in (read("scripts/lab.py") or ""):          # the project's kit is older than this hook until its next hourly sync
+            return []
+        pid, ts = h.session_pid(), h.tracks(".")
+        try:
+            sid = h.clean(json.loads(os.environ.get("KIT_HOOK_IN") or "{}").get("session_id"))
+        except (ValueError, AttributeError):
+            sid = ""
+        me, lead = h.claim(".", pid, sid), h.lease("process/owner.json")
+        say = lambda n: f"{n} ({ts[n]['what']}; {', '.join(ts[n]['exps']) or 'no investigation yet'})"
+        if me:
+            HEAD[1] = "You are a researcher of this project (CLAUDE.md). RESEARCH.md Now (an incomplete one too), the charter and the 6-hour reviews are the lead's, not yours."
+            return [f"THIS SESSION HAS TRACK {'; '.join(say(n) for n in sorted(me))}, not the whole project: \"Two sessions at once\" in CLAUDE.md says what is yours and what is the lead's. "
+                    "First compare your investigations' runs, partner/ and prior/ answers with their notebooks: what is newer than the last line about it is still to be read."]
+        out = []
+        if pid and lead and h.lives(lead) and not h.is_pid(lead, pid):
+            out.append("ANOTHER OPEN SESSION IS THE PROJECT'S LEAD and gets its news: start nothing here on your own. What the user asks here you do; a direction of work they give "
+                       "to this session: `python3 scripts/lab.py track take <name> \"<what it covers>\" [E-NNNN ...]` first (CLAUDE.md, \"Two sessions at once\").")
+        if ts:
+            out.append("Tracks, each worked on by a session of its own (not by the lead): " + "; ".join(
+                say(n) + ("" if h.lives(h.lease(h.track_file(".", n))) else " NO SESSION NOW: tell the user") for n in ts))
+        return out
+    except Exception:
+        return []
+
 HEAD = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these",
         "You are the researcher (CLAUDE.md). A research review comes every 6 h (process/review/<id>/findings.md: read each analysis whole, "
         "then `python3 scripts/lab.py choose <id> ...`). CronList: CronDelete any kit check job (the hourly check runs from cron by itself).",
         "REPLIES: plain Korean, answer first, ids and terms in words; quiet wake: no text; result: at most 5 lines; summary: only when the user asks for the state (CLAUDE.md); files in English.",
         "Lab: `python3 scripts/lab.py` (new, prior, log, run, result, ideas, close, choose, status). No wait: ends, reviews and IDLE come by themselves to "
-        "the session opened last (process/owner.json)."]
+        "the session that has the work: the lead's (process/owner.json) or a track's."]
+HEAD += role()
 
 def deal(secs):
     """The sections over at most PARTS texts of LIMIT characters, cut only between lines (a longer line goes on in the next part)."""
