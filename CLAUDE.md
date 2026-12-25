@@ -37,6 +37,9 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   ends; `kill -- -<the pid it printed>` withdraws a queued one: nothing runs, 0 GPU-h (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
   its own GPUs; a run whose command submits Slurm jobs, one or a chain, ends when the last of them ends, with the GPU hours each was allocated; no `--wait` needed, but let `Submitted batch job N` reach the run's log; the job's own log is where `-o` asked, at most a minute behind; a job never appends to the project's records, `lab.py` writes its start and end); someone else's job on the GPU is not seen.
+- A Slurm job of an investigation opened since 12-26 08:00 starts with `kjob` in place of sbatch and a job script (first on PATH in `lab.py run`, `kjob --help`; user 12-26): `kjob [sbatch options] --image NAME[=TAR] -- <command>`. You say what
+  runs, on what, and what comes back; the kit writes the job script. In the job all disks are read-only except $KIT_OUT, $HOME and /tmp (on the node; $KIT_OUT is copied to runs/rK/out/ or `--out` once at the end, after a failure or a cancel too) and the storage disk
+  (large outputs, and a queue several jobs share). A folder of many small files goes into one archive: the project's disk has a limit on the number of files. In older investigations a job script of your own keeps the same rule by hand.
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.
 - Codex astra is your partner on every investigation, whenever it was opened, by itself (user 12-22, 12-23; there is no command for it): it reads the plan before the first GPU run, then changed
   code, ended runs and results together (at most once an hour; at once for the first code and for changed code that reserves 4 GPU-h or
@@ -130,5 +133,5 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: b6e4aff
+- Kit: cbdccb7
 <!-- /project:kit -->

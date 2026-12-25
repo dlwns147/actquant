@@ -20,3 +20,16 @@ part d101_A_0 rc 0
 [cmp191] A2: head-writes 584183808; percentiles 50 95 100 over heads: guard share [0.0008, 0.0269, 0.757], codes changed before RSR [0.0136, 0.0465, 0.2274]; share of the correction let through by the grid, percentiles 5 50 95 [0.519, 0.783, 1.041]
 d101_A_1 ok
 part d101_A_1 rc 0
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 602746368; percentiles 50 95 100 over heads: guard share [0.0003, 0.0299, 0.4649], codes changed before RSR [0.0116, 0.0417, 0.2222]; share of the correction let through by the grid, percentiles 5 50 95 [0.553, 0.759, 0.989]
+d101_V_0 ok
+part d101_V_0 rc 0
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 602528256; percentiles 50 95 100 over heads: guard share [0.0003, 0.0303, 0.4639], codes changed before RSR [0.0116, 0.0416, 0.2219]; share of the correction let through by the grid, percentiles 5 50 95 [0.553, 0.76, 0.991]
+d101_V_1 ok
+part d101_V_1 rc 0
+d101_D_0 ok
+part d101_D_0 rc 0
+d101_D_1 ok
+part d101_D_1 rc 0
+EXIT 0 1798227143

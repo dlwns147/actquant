@@ -171,3 +171,6 @@
   nothing running for an hour: start the next step, or write in the notebook what it waits for), `GPU IDLE` (a Slurm job runs and its GPUs did nothing
   for an hour: look inside; end it, or let it go on if it is at work without them), `MAINT` (a maintenance failure lasting
   ends; `kill -- -<the pid it printed>` withdraws a queued one: nothing runs, 0 GPU-h (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
+- A Slurm job of an investigation opened since 12-26 08:00 starts with `kjob` in place of sbatch and a job script (first on PATH in `lab.py run`, `kjob --help`; user 12-26): `kjob [sbatch options] --image NAME[=TAR] -- <command>`. You say what
+  runs, on what, and what comes back; the kit writes the job script. In the job all disks are read-only except $KIT_OUT, $HOME and /tmp (on the node; $KIT_OUT is copied to runs/rK/out/ or `--out` once at the end, after a failure or a cancel too) and the storage disk
+  (large outputs, and a queue several jobs share). A folder of many small files goes into one archive: the project's disk has a limit on the number of files. In older investigations a job script of your own keeps the same rule by hand.

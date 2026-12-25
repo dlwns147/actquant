@@ -1,0 +1,19 @@
+QUEUED gs14:0 1798226416
+START 1798226416
+[br185] done {"wall": 370.7223267555237, "steps": 1199, "rows": 4, "MF": 4, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+[dyn106] 4 rows, plan state 6997856 B; largest ledger 34406400 of M 60245344 (0.5711); state conversions 1 (relative squared error, median 0.0869), largest |state| held in FP16 6.5; layer switches 16, slope of stored values 1.156 -> 1.000, arena check of 16: worst K 2.6e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 1198}
+[dyn106] ALL CHECKS PASS
+s106 ok
+[br185] done {"wall": 44.74022030830383, "steps": 1199, "rows": 4, "MF": 4, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+s106h ok
+[br185] done {"wall": 44.630985260009766, "steps": 1199, "rows": 4, "MF": 4, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+s106t ok
+[dyn106] row 0 s2m304467_0JS: state FP16 -> codec at 300 cached tokens, phase 84, relative squared error median 0.08689 max 0.28409
+no switch, KV 3 bit: against the plain deployed driver, tokens equal True, steps 1199, with other log-probabilities (4 decimals) 0 PASS
+static KV 2 bit: against the plain deployed driver, tokens equal True, steps 1199, with other log-probabilities (4 decimals) 0 PASS
+part s106 rc 0
+[br185] done {"wall": 556.0141708850861, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 20.70389747619629, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 78 rows, plan state 6997856 B; largest ledger 59033440 of M 60245344 (0.9799); state conversions 53 (relative squared error, median 0.0834), largest |state| held in FP16 12.8; layer switches 119, slope of stored values 1.155 -> 1.000, arena check of 32: worst K 2.5e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+bd6JS_00 ok
+part bd6JS_00 rc 0

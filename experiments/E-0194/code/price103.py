@@ -3,25 +3,25 @@ Objective of a row (text, s): N = sum over output positions p = s .. s + HOR - 1
   or WEIGHTS = npz rid -> array of len(hist): N = sum_p w[p + 1 - len(prompt)] log p(own token p + 1) (w[i] belongs to hist[i]); signed, for value weights.
 An error put in at or after s acts only on tokens >= s, so: one exact forward without gradient to the last s (keeps the state before token s, 3 convolution inputs, all K and V), then the windows [s, s + HOR) of all s of B texts run as the rows
   of ONE batch with ONE backward pass. Token s (counted from 0) is the first one read under the new width = E-0194 replay104 and brk193's until = s.
-Reference run (where the gradient is taken): fp32 model, exact state, KV stored at KVREF bits (default 3 = the base of step 104; 16 = exact) with the engine's window: query p reads K, V at j < 128 (p // 128 - 1) stored, the rest exact; prompt
+Reference run (where the gradient is taken): fp32 model, exact state, KV stored at KREF bits (default 3 = the base of step 104, 4 with KVC = KVARN; 16 = exact) with the engine's window: query p reads K, V at j < 128 (p // 128 - 1) stored, the rest exact; prompt
   queries as in the chunked prefill. The gradient goes straight through the rounding of the reference (stored = exact + fixed offset). Rotated basis of the engine (x H) for K, V, their gradients and errors.
 STATE, widths W = 2 3 4 6 8 from the EXACT state: conversion at s = the engine's narrow(): whole state coded once at count TT - 1, no compensation, no RSR, queue emptied; then the deployed write (price102.write: compensation, refit, quad phase, RSR 32, FP8 queue
   of 8) in CLOSED LOOP over the window on the exact run's keys, values, gates. e_t = stored total after write t - exact write of the stored total before it, L_t = dN / dS after write t through later reads.
-KV, changes CHG a>b = 3>2 4>3 4>2 3>3 4>4: entries stored before s (j < s - 256): e = conv(Q_a(x), a, b) - Q_a(x); entries stored from s on (groups written at n = s, s + 128, ..): e = Q_b(x) - x (exact window value). a>a = 'stays at a': no conversion, new entries with their own
-  error at a. S1 is linear: S1(a>b) - S1(a>a) = the change itself; G and I are not. L = dN / d stored entry, summed over the reads p >= s that see it stored.
+KV, changes CHG a>b = 3>2 4>3 4>2 3>3 4>4. Errors are INCREMENTAL to a cache that stays at a, taken before any square: entries stored before s (j < s - 256): e = conv(Q_a(x), a, b) - Q_a(x); entries stored from s on (groups written at n = s, s + 128, ..): e = Q_b(x) - Q_a(x)
+  (x = exact window value). a>a gives exactly 0 (checked in every run). a = KREF (kv_at_ref) is the change of the reference run itself; the others use the gradient of the KREF run. L = dN / d stored entry, summed over the reads p >= s that see it stored.
 KVC = KIVI: min / max groups of 128 (K: tokens per channel, V: channels per token), conversion with the gain of E-0193 step 6 (brk193s.conv 'gain', here for any a > b). KVC = KVARN: E-0573's: first 128 tokens exact, 4 and 3 bit = min / max as KIVI, 2 bit = KVarN; 4>3
   neighbouring levels merged to their middle, 3>2 KVarN of the stored values with slope one, 4>2 = the chain of both.
 OUT.npz (NaN = text too short for this s). st_* [text, s, 24 layers, 32 heads, width], kv_* [text, s, 8 attention layers, (K, V), change]; last axis below where given:
   G [2]  sum over writes and coordinates of (L * e)^2; [conversion at s, writes after]     I [2]  sum of <L, e>^2, one inner product per write: state = one head's matrix, KV = one token's vector of one KV head
   IW [2] KV only: the same with one inner product per WRITE EVENT = group of 128 tokens, all 4 KV heads (state: IW = I)     S1 = sum of all <L, e>, signed; S = S1^2
-  S1w [5] S1 split by WRITE time: conversion, then the 4 quarters of the horizon      S1r [4] S1 split by READ time: the quarter of the read through which the error enters (both sum to S1)
+  S1w [1 + 4] S1 split by WRITE time: conversion, then the parts of the horizon (parts: tokens after s 0-64, 64-256, 256-1,024, 1,024-2,048; a KV group belongs to the part of its write n)      S1r [4] S1 split by READ time: the part of the read through which the error enters (both sum to S1)
   st_bytes [width], kv_bytes, kv_bytes_end [s, K / V, change]: bytes freed at s and at s + HOR (stored tokens x width with side data; state 32,768 B - codes - scales - queue)
-usage: price103.py OUT.npz SPEC[,SPEC] SET|- LO HI [B texts] | cpu | tiny.  SET = meta 'set' or 'arm'; one row per group, longest last.  env HOR 1024, S 2048,4096,6144, KVREF 3, KVC KIVI, LAB, WEIGHTS, SEED"""
+usage: price103.py OUT.npz SPEC[,SPEC] SET|- LO HI [B texts] | cpu | tiny.  SET = meta 'set' or 'arm'; one row per group, longest last.  env HOR 2048, PARTS 0,64,256,1024,2048 (= step 104's windows), S 2048,4096,6144, KREF 3, KVC KIVI, LAB, WEIGHTS, SEED"""
 import os,sys,json,time,zlib,types,numpy as np,torch,torch.nn.functional as F,torch.utils.checkpoint as ck
 import price102 as Q,grad194 as G
-E=os.environ.get;HOR=int(E('HOR',1024));SS=[int(x) for x in E('S','2048,4096,6144').split(',')];KVREF=int(E('KVREF',3));KVC=E('KVC','KIVI');LAB=E('LAB','draw');WF=E('WEIGHTS');W=Q.W;CHG=((3,2),(4,3),(4,2),(3,3),(4,4));K=V=128;SG=64
+E=os.environ.get;KVC=E('KVC','KIVI');HOR=int(E('HOR',2048));PB=tuple(int(x) for x in E('PARTS').split(',')) if E('PARTS') else tuple(x for x in(0,64,256,1024) if x<HOR)+(HOR,);SS=[int(x) for x in E('S','2048,4096,6144').split(',')];KREF=int(E('KREF') or(4 if KVC=='KVARN' else 3));LAB=E('LAB','draw');WF=E('WEIGHTS');W=Q.W;CHG=((3,2),(4,3),(4,2),(3,3),(4,4));K=V=128;SG=64
 C=types.SimpleNamespace(mode=None,cap=None,inj={},off={},frz=False,lab=None,only=None)      # only: state layers priced (tests)
-def chk(): assert KVC in('KIVI','KVARN') and LAB in('draw','own') and HOR%128==0 and (HOR//4%128==0 or 128%(HOR//4)==0) and all(s%128==0 and s>=256 for s in SS) and KVREF in(3,4,16)
+def chk(): assert KVC in('KIVI','KVARN') and LAB in('draw','own') and HOR%128==0 and PB[0]==0 and PB[-1]==HOR and list(PB)==sorted(set(PB)) and all(s%128==0 and s>=256 for s in SS) and KREF in(3,4,16)
 # ---------------------------------------------------------------- KV codecs: x [N, n, D], n a multiple of 128
 def mm(x,role,b):
     """e61.fq_asym (= score98._fqK / _fqV at group 128 = quant_pack arithmetic of the engine)"""
@@ -66,22 +66,24 @@ def had(n,like):
 def satt(q,Kx,Vx,M,sc): r=q.shape[1]//Kx.shape[1];f=lambda x:x.repeat_interleave(r,1);return torch.softmax((q@f(Kx).transpose(2,3)*sc).masked_fill(~M,-torch.inf),-1)@f(Vx)
 def offs(x,first):
     """stored minus exact of the reference run, whole groups; first [rows]: index of the text's token 0 (KVarN keeps its first 128 tokens)"""
-    n=x.shape[2]//128*128;j=torch.arange(n,device=x.device);o=[]
-    for y,r in zip(x.split(1),'KV'): z=y[0][:,:,:n].bfloat16();o.append(((on4(kvc,z,r,16,KVREF).to(y)-z.to(y))*keep(j,first))[None])
+    n=x.shape[3]//128*128;j=torch.arange(n,device=x.device);o=[]
+    for y,r in zip(x.split(1),'KV'): z=y[0][:,:,:n].bfloat16();o.append(((on4(kvc,z,r,16,KREF).to(y)-z.to(y))*keep(j,first))[None])
     return torch.cat(o)
 def keep(j,first): return ((j>=first[:,None]+(128 if KVC=='KVARN' else 0))[:,None,:,None])
 def attn(mod,q,k,v,mask,dropout=0.,scaling=None,**kw):
     H=had(q.shape[-1],q);q,k,v=q@H,k@H,v@H;li=C.ia[mod.layer_idx]
     if C.mode=='full':
         B,_,T,D=q.shape;o=torch.empty_like(q);first=torch.zeros(B,device=q.device,dtype=torch.long);kv=torch.stack([k,v]);of=torch.zeros_like(kv)
-        if KVREF<16: z=offs(kv,first);of[:,:,:,:z.shape[3]]=z
+        if KREF<16: z=offs(kv,first);of[:,:,:,:z.shape[3]]=z
         for b in range(B):
             L=C.plen[b];cut=sorted({*range(0,T,128),min(L,T),T})
             for a,e in zip(cut,cut[1:]): t=128*max(0,a//128-(2 if a<L else 1));x=kv[:,b:b+1,:,:e].clone();x[:,:,:,:t]+=of[:,b:b+1,:,:t];M=torch.ones(e-a,e,dtype=torch.bool,device=q.device).tril(a);o[b:b+1,:,a:e]=satt(q[b:b+1,:,a:e],x[0],x[1],M,scaling)
         C.KV[li]=(kv,of)
     else: o=AttW.apply(q,k,v,li,scaling)
     return (o@H.T).transpose(1,2).contiguous(),None
-def chunks(): w=min(128,HOR//4);return [(a,a+w,a//128*128-128) for a in range(0,HOR,w)]      # window queries a .. b - 1 read stored entries up to (end of the past) + tg
+def np_(): return len(PB)-1
+def part(t): return sum(t>=b for b in PB[1:-1])
+def chunks(): c=sorted({*range(0,HOR+1,128),*PB});return [(a,b,a//128*128-128) for a,b in zip(c,c[1:])]      # window queries a .. b - 1 read stored entries up to (end of the past) + tg
 class AttW(torch.autograd.Function):
     @staticmethod
     def mix(kv,of,li,a,b,tg):
@@ -91,31 +93,31 @@ class AttW(torch.autograd.Function):
     @staticmethod
     def forward(ctx,q,k,v,li,sc):
         kv=torch.cat([C.past[li][0],torch.stack([k,v])],3)
-        if KVREF>=16: of=torch.zeros_like(kv)
+        if KREF>=16: of=torch.zeros_like(kv)
         elif C.frz and li in C.off: of=C.off[li]
         else: of=torch.cat([C.past[li][1],offs(torch.stack([k,v]),C.first*0-999)],3)       # window tokens are never the text's first 128
         if C.frz: C.off[li]=of
         ctx.save_for_backward(q,kv,of);ctx.li,ctx.sc=li,sc;return torch.cat([satt(q[:,:,a:b],*AttW.mix(kv,of,li,a,b,t)[0].unbind(0),AttW.mix(kv,of,li,a,b,t)[1],sc) for a,b,t in chunks()],2)
     @staticmethod
     def backward(ctx,do):
-        q,kv,of=ctx.saved_tensors;P=C.Sx;dq=torch.zeros_like(q);dx=torch.zeros_like(kv[:,:,:,P:]);m=P+HOR-256;gp=torch.zeros(4,*kv.shape[:3],m,kv.shape[-1],device=kv.device,dtype=kv.dtype)
+        q,kv,of=ctx.saved_tensors;P=C.Sx;dq=torch.zeros_like(q);dx=torch.zeros_like(kv[:,:,:,P:]);m=P+HOR-256;gp=torch.zeros(np_(),*kv.shape[:3],m,kv.shape[-1],device=kv.device,dtype=kv.dtype)
         for a,b,t in chunks():
             x,M=AttW.mix(kv,of,ctx.li,a,b,t)
             with torch.enable_grad(): z=[y.detach().requires_grad_() for y in(q[:,:,a:b],x[0],x[1])];o=satt(*z,M,ctx.sc);gr=torch.autograd.grad(o,z,do[:,:,a:b])
             dq[:,:,a:b]=gr[0]
-            for r in(0,1): dx[r,:,:,:b]+=gr[1+r][:,:,P:];gp[a//(HOR//4),r,:,:,:P+t]+=gr[1+r][:,:,:P+t]
+            for r in(0,1): dx[r,:,:,:b]+=gr[1+r][:,:,P:];gp[part(a),r,:,:,:P+t]+=gr[1+r][:,:,:P+t]
         price_kv(ctx.li,gp,kv[:,:,:,:m]);return dq,dx[0],dx[1],None,None
 def price_kv(li,gp,kv):
-    P,R=C.Sx,kv.shape[1];n=kv.shape[3];dev=kv.device;j=torch.arange(n,device=dev);old=(j<P-256);kp=keep(j,C.first);sm=lambda z,d:z.sum(d,dtype=torch.float64);grp=lambda z:z.view(*z.shape[:-1],-1,128).sum(-1);q=((torch.arange(n//128,device=dev)*128-P+256).clamp_min(0)//(HOR//4))
+    P,R=C.Sx,kv.shape[1];n=kv.shape[3];dev=kv.device;j=torch.arange(n,device=dev);old=(j<P-256);kp=keep(j,C.first);sm=lambda z,d:z.sum(d,dtype=torch.float64);grp=lambda z:z.view(*z.shape[:-1],-1,128).sum(-1);q=torch.tensor([part(i*128-P+256) for i in range(n//128)],device=dev)
     for ro,role in enumerate('KV'):
         x=kv[ro].bfloat16();f=lambda *a:on4(kvc,a[0],role,*a[1:]).to(kv);Y={16:x}
         for a in(2,3,4): Y[a]=on4(kvc,x,role,16,a)
         for ic,(a,b) in enumerate(CHG):
-            e=torch.where(old[:,None],f(Y[a],a,b)-Y[a].to(kv),Y[b].to(kv)-x.to(kv))*kp;p=gp[:,ro]*e;s=sm(p,-1);T=C.kv
+            e=torch.where(old[:,None],f(Y[a],a,b)-Y[a].to(kv),Y[b].to(kv)-Y[a].to(kv))*kp;p=gp[:,ro]*e;s=sm(p,-1);T=C.kv
             T['S1r'][:,li,ro,ic]+=sm(s,(2,3)).T;s=s.sum(0);g=sm(p.sum(0).square(),(1,3));w=grp(s.sum(1));og=grp(old.double())>0
             for k,u in((0,old),(1,~old)): T['G'][:,li,ro,ic,k]+=(g*u).sum(-1);T['I'][:,li,ro,ic,k]+=(s.square()*u).sum((1,2));T['IW'][:,li,ro,ic,k]+=(w.square()*(og if k==0 else ~og)).sum(-1)
             T['S1w'][:,li,ro,ic,0]+=(w*og).sum(-1)
-            for k in range(4): T['S1w'][:,li,ro,ic,1+k]+=(w*(~og&(q==k))).sum(-1)
+            for k in range(np_()): T['S1w'][:,li,ro,ic,1+k]+=(w*(~og&(q==k))).sum(-1)
             if C.cap is not None:
                 for r in range(R):
                     if ('KV',li,ro,r,ic) in C.cap: C.cap['KV',li,ro,r,ic]=(gp[:,ro,r].clone(),e[r].clone())
@@ -165,14 +167,14 @@ def narrow(S,c,t):
     d=Q.phase(t,c['psi']);return torch.stack([Q.enc(S,b,c['w'],d)[0].to(S.dtype) for b in W])
 def price_state(j,q,k,v,g,be,S,do,Lw):
     if C.only and j not in C.only: return
-    n=len(S);R=n//32;h=torch.arange(32,device=S.device).repeat(R);c=C.const.rows(j,h);t0=C.tt.repeat_interleave(32);x2=Q.x2;T=C.st;V_=lambda z:z.view(len(W),R,32).permute(1,2,0)
+    n=len(S);R=n//32;h=torch.arange(32,device=S.device).repeat(R);c=Q.sel(C.const.rows(j,h),W);t0=C.tt.repeat_interleave(32);x2=Q.x2;T=C.st;V_=lambda z:z.view(len(W),R,32).permute(1,2,0)
     cp=[(z,z[2]*32+z[3],W.index(z[4])) for z in C.cap or () if z[0]=='S' and z[1]==j]
     def add(e,L,k_,p):
         z=L*e;s=V_(z.sum((-1,-2),dtype=torch.float64));T['G'][:,j,...,k_]+=V_(z.square().sum((-1,-2),dtype=torch.float64));T['I'][:,j,...,k_]+=s*s;T['S1w'][:,j,...,p]+=s
         for z,r,w in cp: C.cap[z].append((L[r].clone(),e[w,r].clone()))
     M=narrow(S,c,t0-1);add(M-S,Lw[0],0,0);P=torch.zeros(n,8,K,device=S.device,dtype=S.dtype);U=torch.zeros(n,8,V,device=S.device,dtype=S.dtype)
     for t in range(len(q)):
-        p=t//(HOR//4);d=M+P.transpose(1,2)@U-S;y=x2(g[t])*((q[t][:,None]@d)-((q[t]*k[t]).sum(1)*be[t])[:,None,None]*(k[t][:,None]@d));T['S1r'][:,j,...,p]+=V_((y[:,:,0]*do[t]).sum(-1,dtype=torch.float64))
+        p=part(t);d=M+P.transpose(1,2)@U-S;y=x2(g[t])*((q[t][:,None]@d)-((q[t]*k[t]).sum(1)*be[t])[:,None,None]*(k[t][:,None]@d));T['S1r'][:,j,...,p]+=V_((y[:,:,0]*do[t]).sum(-1,dtype=torch.float64))
         M,P,U,e,_,qe=Q.write(M,P,U,k[t],v[t],g[t],be[t],t0+t,W,c);S=adv(S,k[t],v[t],g[t],be[t]);add(e+qe,Lw[t+1],1,1+p)
 # ---------------------------------------------------------------- one batch of texts
 def install():
@@ -216,7 +218,7 @@ def window(m,grad=True,seed=0):
         for r,(i,s) in enumerate(C.rows): x=C.X[i];a=np.asarray(z[x['rid']]);assert len(a)==len(x['hist']),('weights',x['rid'],len(a),len(x['hist']));w[r]=torch.tensor(a[s+1-C.plen[i]:s+1-C.plen[i]+HOR]).to(w)
     C.u=[torch.tensor(np.random.default_rng([seed,zlib.crc32(C.X[i]['rid'].encode()),1]).random(len(ids(C.X[i]))+1)[s:s+HOR]) for i,s in C.rows]
     nl,na=24,len(C.ia);z=lambda *s:torch.zeros(R,*s,dtype=torch.float64,device=G.dev)
-    if grad: C.st=dict(G=z(nl,32,len(W),2),I=z(nl,32,len(W),2),S1w=z(nl,32,len(W),5),S1r=z(nl,32,len(W),4));C.kv=dict(G=z(na,2,len(CHG),2),I=z(na,2,len(CHG),2),IW=z(na,2,len(CHG),2),S1w=z(na,2,len(CHG),5),S1r=z(na,2,len(CHG),4))
+    if grad: C.st=dict(G=z(nl,32,len(W),2),I=z(nl,32,len(W),2),S1w=z(nl,32,len(W),1+np_()),S1r=z(nl,32,len(W),np_()));C.kv=dict(G=z(na,2,len(CHG),2),I=z(na,2,len(CHG),2),IW=z(na,2,len(CHG),2),S1w=z(na,2,len(CHG),1+np_()),S1r=z(na,2,len(CHG),np_()))
     C.mode='win'
     with torch.set_grad_enabled(grad):
         h=m.model.embed_tokens(I[:,:-1])
@@ -240,19 +242,23 @@ def batch(m,X,seed):
     prefix(m,X);o={}
     if C.rows: N=window(m,True,seed)
     na=len(C.ia);sh={'st':(24,32,len(W)),'kv':(na,2,len(CHG))}
-    for p,q in(('st',dict(G=2,I=2,S1w=5,S1r=4)),('kv',dict(G=2,I=2,IW=2,S1w=5,S1r=4))):
+    for p,q in(('st',dict(G=2,I=2,S1w=1+np_(),S1r=np_())),('kv',dict(G=2,I=2,IW=2,S1w=1+np_(),S1r=np_()))):
         for n,d in q.items():
             z=np.full((len(X),len(SS),*sh[p],d),np.nan)
             for r,(i,s) in enumerate(C.rows): z[i,SS.index(s)]=getattr(C,p)[n][r].cpu().numpy()
             o[f'{p}_{n}']=z
         o[p+'_S1']=o[p+'_S1w'].sum(-1)
+    for k in o:
+        if k[:2]=='kv': assert (np.nan_to_num(o[k][:,:,:,:,[a==b for a,b in CHG]])==0).all(),(k,'a change that changes nothing is not free')
     o['N']=np.full((len(X),len(SS)),np.nan)
     for r,(i,s) in enumerate(C.rows): o['N'][i,SS.index(s)]=N[r]
     return o
 # ---------------------------------------------------------------- tests
 def fp64():
     """the tests run in double: .float() keeps doubles, so that finite differences resolve one entry"""
-    f=torch.Tensor.float;torch.Tensor.float=lambda z,*a,**k:z.double();torch.set_default_dtype(torch.float64);return f
+    f=torch.Tensor.float;torch.Tensor.float=lambda z,*a,**k:z.double();torch.set_default_dtype(torch.float64);import inspect,textwrap
+    for c in [c for c in vars(G.MQ).values() if isinstance(c,type) and 'forward' in vars(c) and 'hidden_states.to(torch.float32)' in inspect.getsource(c)]: u=textwrap.dedent(inspect.getsource(c.forward)).replace('torch.float32','torch.float64');exec(u[u.index('def forward'):],vars(G.MQ),d:={});c.forward=d['forward'];print('double precision in',c.__name__)
+    return f
 def tcodec():
     torch.manual_seed(0);R=torch.randn;x=((R(4,1024,256)+.4*R(4,1,256))*(R(4,1024,1)*.3).exp()*(R(4,1,256)*.4).exp()).bfloat16();g=lambda z,r:(z.transpose(1,2) if r=='K' else z).float().reshape(-1,128)
     def sl(y,z,r): a,b=g(y,r),g(z,r);a=a-a.mean(1,keepdim=True);return float((a*b).sum()/(a*a).sum())
@@ -275,43 +281,51 @@ def cpu():
         for h in range(0,32,7):
             r=d170.fit_dither(S[None],torch.full((32,),b),c['w'],5,int(t[h]),0,SC.fit_codes)[0][0,h];d=(Y[i][h]-r).abs()/r.abs().max();assert (d>1e-5).float().mean()<1e-4,(b,h,float(d.max()))
     print('conversion = statecodecs.fit_codes (d170 phase at 2 bit), 5 widths x 5 heads')
-    fp64();scan();print('ALL PASS')
+    fp64();tatt();scan();print('ALL PASS')
 def scan():
     """state part alone: gradients against autograd, S1 of whole units against finite differences, by write = by read, sums against single writes"""
-    global HOR;h0,HOR=HOR,64;torch.manual_seed(0);R=2;n=32*R;T=HOR;r=torch.randn;k=r(T,n,K);k=k/k.norm(dim=-1,keepdim=True);x=[r(T,n,K)/K**.5,k,r(T,n,V),.85+.15*torch.rand(T,n),torch.rand(T,n)];S=r(n,K,6)@r(n,6,V)*.3+.2*r(n,K,V);u=r(T,n,V);J=lambda o:(u*torch.tanh(o)).sum()
+    global HOR,PB;h0,HOR,PB=(HOR,PB),64,(0,8,16,40,64);torch.manual_seed(0);R=2;n=32*R;T=HOR;r=torch.randn;k=r(T,n,K);k=k/k.norm(dim=-1,keepdim=True);x=[r(T,n,K)/K**.5,k,r(T,n,V),.85+.15*torch.rand(T,n),torch.rand(T,n)];S=r(n,K,6)@r(n,6,V)*.3+.2*r(n,K,V);u=r(T,n,V);J=lambda o:(u*torch.tanh(o)).sum()
     z=lambda *s:torch.zeros(R,24,32,5,*s);C.st=dict(G=z(2),I=z(2),S1w=z(5),S1r=z(4));C.tt=torch.tensor([300,411]);C.inj={};us=[(0,3,2),(1,30,2),(1,8,3),(0,17,6)];C.cap={('S',5,*q):[] for q in us};y=[a.clone().requires_grad_() for a in x];gr=torch.autograd.grad(J(ScanW.apply(*y,S,5)),y)
     y2=[a.clone().requires_grad_() for a in x];A=S;o=[]
     for t in range(T): A=adv(A,*(a[t] for a in y2[1:]));o.append((y2[0][t][:,None]@A)[:,0])
     g2=torch.autograd.grad(J(torch.stack(o)),y2);e=max(float((a-b).abs().max()/b.abs().max()) for a,b in zip(gr,g2));print('window scan: gradients against autograd',f'{e:.1e}');assert e<1e-9
     a,b=C.st['S1w'].sum(-1)[:,5],C.st['S1r'].sum(-1)[:,5];e=float((a-b).abs().max()/a.abs().max());print('S1 by write time = by read time, all heads and widths',f'{e:.1e}');assert e<1e-9;bad=0
     for r_,h,w in us: bad=max(bad,fds(('S',5,r_,h,w),lambda:float(J(ScanW.apply(*x,S,5)))))
-    assert bad<1e-5;C.cap=None;HOR=h0
+    assert bad<1e-5;C.cap=None;HOR,PB=h0
+def tatt():
+    """attention part alone: against plain autograd through the same mixture of stored and exact entries"""
+    global HOR,KREF,PB;h0,k0,HOR,KREF,PB=(HOR,PB),KREF,256,3,(0,32,64,128,256);torch.manual_seed(0);r=torch.randn;R,P,D=2,384,128;q,k,v=(r(R,h,HOR,D).requires_grad_() for h in(4,2,2));C.Sx,C.first,C.inj,C.frz=P,torch.tensor([0,128]),{},False;pk=r(2,R,2,P,D);pk[:,1,:,:128]=0;C.past={0:(pk,offs(pk,C.first))};z=lambda *s:torch.zeros(R,8,2,len(CHG),*s);C.kv=dict(G=z(2),I=z(2),IW=z(2),S1w=z(5),S1r=z(4));C.cap={('KV',0,ro,a,ic):None for ro in(0,1) for a in(0,1) for ic in(0,)}
+    o=AttW.apply(q,k,v,0,.3);u=r(o.shape);g=torch.autograd.grad((u*torch.tanh(o)).sum(),(q,k,v));of=torch.cat([C.past[0][1],offs(torch.stack([k,v]).detach(),C.first*0-999)],3);st=torch.zeros(2,R,2,P+HOR,D,requires_grad=True);x=torch.cat([pk,torch.stack([k,v])],3)+0;p=[]
+    for t in range(HOR):
+        n=P+t//128*128-128;y=torch.cat([x[:,:,:,:n]+of[:,:,:,:n]+st[:,:,:,:n],x[:,:,:,n:P+t+1]],3);f=lambda a:a.repeat_interleave(2,1);w=(q[:,:,t:t+1]@f(y[0]).transpose(2,3)*.3).masked_fill((torch.arange(P+t+1)<C.first[:,None])[:,None,None],-torch.inf);p.append(torch.softmax(w,-1)@f(y[1]))
+    p=torch.cat(p,2);g2=torch.autograd.grad((u*torch.tanh(p)).sum(),(q,k,v,st));e=[float((o-p).abs().max())]+[float((a-b).abs().max()/b.abs().max()) for a,b in zip(g,g2)]+[max(float((C.cap['KV',0,ro,a,0][0].sum(0)-g2[3][ro,a,:,:P]).abs().max()/g2[3].abs().max()) for ro in(0,1) for a in(0,1))];print('window attention against plain autograd: output, dq, dk, dv, gradient of the stored entries',[f'{y:.1e}' for y in e]);assert max(e)<1e-9;C.cap=None;(HOR,PB),KREF=h0,k0
 def fds(q,f):
     """all errors of one state unit put in at once: central difference against its S1; G, I, S1 against the single writes"""
-    _,j,r,h,w=q;z=C.cap[q];iw=W.index(w);n=max(float(e.norm()) for _,e in z);v=[];T={a:b[r,j,h,iw].clone() for a,b in C.st.items()}
-    for s in(1,-1): C.inj={('S',j):{t-1:[(r*32+h,s*1e-5/n*e)] for t,(_,e) in enumerate(z)}};v.append(f())
-    C.inj={};d=(v[0]-v[1])/2e-5*n;p=[(l*e) for l,e in z];g=torch.stack([sum((y*y).sum() for y in p[1:]),sum(y.sum()**2 for y in p[1:]),p[0].square().sum(),p[0].sum()**2,sum(y.sum() for y in p)]);t=torch.stack([T['G'][1],T['I'][1],T['G'][0],T['I'][0],T['S1w'].sum()]).cpu();e=float(((g.cpu()-t)/t).abs().max());S=float(T['S1w'].sum());r_=abs(d/S-1);print(f'state layer {j} row {r} head {h} {w} bit, {len(z)} errors at once: S1 {S:+.6e}, finite difference relative error {r_:.1e}; G, I, S1 against single writes {e:.1e}',flush=True);assert e<1e-6;return r_
+    _,j,r,h,w=q;z=C.cap[q];iw=W.index(w);v=[];T={a:b[r,j,h,iw].clone() for a,b in C.st.items()}
+    for s in(.1,-.1,.01,-.01,.001,-.001): C.inj={('S',j):{t-1:[(r*32+h,s*e)] for t,(_,e) in enumerate(z)}};v.append(f())
+    C.inj={};d=[(v[0]-v[1])/.2,(v[2]-v[3])/.02,(v[4]-v[5])/.002];p=[(l*e) for l,e in z];g=torch.stack([sum((y*y).sum() for y in p[1:]),sum(y.sum()**2 for y in p[1:]),p[0].square().sum(),p[0].sum()**2,sum(y.sum() for y in p)]);t=torch.stack([T['G'][1],T['I'][1],T['G'][0],T['I'][0],T['S1w'].sum()]).cpu();e=float(((g.cpu()-t)/t).abs().max());S=float(T['S1w'].sum());D_=[abs(y/S-1) for y in d];r_=min(D_);print(f'state layer {j} row {r} head {h} {w} bit, {len(z)} errors at once: S1 {S:+.6e}, finite difference relative error at .1, .01, .001 of the error {D_[0]:.1e} {D_[1]:.1e} {D_[2]:.1e}; G, I, S1 against single writes {e:.1e}',flush=True);assert e<1e-6;return r_
 def fdk(q,f):
-    _,li,ro,r,ic=q;gp,e=C.cap[q];T={a:b[r,li,ro,ic] for a,b in C.kv.items()};n=float(e.norm());v=[]
-    for s in(1,-1): C.inj={('KV',li):{(ro,r):s*1e-5/n*e}};v.append(f())
-    C.inj={};d=(v[0]-v[1])/2e-5*n;p=gp.sum(0)*e;P=C.Sx;o=P-256;s1=float(T['S1w'].sum());y=[p[:,:o],p[:,o:]];g=[];t=[]
+    _,li,ro,r,ic=q;gp,e=C.cap[q];T={a:b[r,li,ro,ic] for a,b in C.kv.items()};v=[]
+    for s in(.1,-.1,.01,-.01,.001,-.001): C.inj={('KV',li):{(ro,r):s*e}};v.append(f())
+    C.inj={};d=[(v[0]-v[1])/.2,(v[2]-v[3])/.02,(v[4]-v[5])/.002];p=gp.sum(0)*e;P=C.Sx;o=P-256;s1=float(T['S1w'].sum());y=[p[:,:o],p[:,o:]];g=[];t=[]
     for k in(0,1): g+=[sum(float((y[k][:,a]**2).sum()) for a in range(y[k].shape[1])),sum(float(y[k][h,a].sum())**2 for h in range(len(p)) for a in range(y[k].shape[1])),sum(float(y[k][:,a:a+128].sum())**2 for a in range(0,y[k].shape[1],128))];t+=[float(T[a][k]) for a in('G','I','IW')]
-    g+=[float(p.sum()),float(T['S1r'].sum())];t+=[s1,s1];x=max(abs(a/b-1) if b else abs(a) for a,b in zip(g,t));r_=abs(d/s1-1);print(f'KV layer {li} {"KV"[ro]} row {r} {CHG[ic]}: S1 {s1:+.6e} (conversion {float(T["S1w"][0]):+.3e}), finite difference relative error {r_:.1e}; G, I, IW, S1 against single entries {x:.1e}',flush=True);assert x<1e-6;return r_
+    g+=[float(p.sum()),float(T['S1r'].sum())];t+=[s1,s1];x=max(abs(a/b-1) if b else abs(a) for a,b in zip(g,t));D_=[abs(y/s1-1) for y in d];r_=min(D_);print(f'KV layer {li} {"KV"[ro]} row {r} {CHG[ic]}: S1 {s1:+.6e} (conversion {float(T["S1w"][0]):+.3e}), finite difference relative error at .1, .01, .001 of the error {D_[0]:.1e} {D_[1]:.1e} {D_[2]:.1e}; G, I, IW, S1 against single entries {x:.1e}',flush=True);assert x<1e-6;return r_
 def tiny():
-    """whole path on a random 32-layer model of width 48 in double"""
-    global HOR,SS,KVREF,KVC,WF,LAB;from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5ForCausalLM as M,Qwen3_5TextConfig as Cf
+    """whole path on a random 32-layer model of width 48 in double. tiny [0|1|2|3]: only this part (KV exact | 3 bit KIVI | 3 bit KVARN | batches, skipping, weights); about 20 min each on 8 cores"""
+    global HOR,SS,KREF,KVC,WF,LAB,W,PB;PB=(0,32,64,128,256);W=(2,3);from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5ForCausalLM as M,Qwen3_5TextConfig as Cf
     fp64();torch.manual_seed(1);G.dev='cpu';G.CL=299;c=Cf(vocab_size=300,hidden_size=48,intermediate_size=64,num_hidden_layers=32,num_attention_heads=2,num_key_value_heads=1,head_dim=128);c._attn_implementation='sdpa';md=M(c).double()
     with torch.no_grad(): md.lm_head.weight.mul_(8)
     G.AutoModelForCausalLM=types.SimpleNamespace(from_pretrained=lambda *a,**k:md);m=install();C.const=Q.Const(dev='cpu');C.const.z={a:b.double() for a,b in C.const.z.items()};HOR=256;SS=[384,512];chk();rn=np.random.default_rng(0);X=[dict(rid=f'r{i}',prompt_ids=rn.integers(0,298,(37,61,20)[i]).tolist(),hist=rn.integers(0,298,(760,640,300)[i]).tolist(),meta={}) for i in range(3)]
     assert [(i,s) for i,x in enumerate(X) for s in SS if valid(x,s)]==[(0,384),(0,512),(1,384)];lay=[l.linear_attn for l in m.model.layers if hasattr(getattr(l,'linear_attn',None),'_o')]
-    worst=0
-    for kv,cd in((16,'KIVI'),(3,'KIVI'),(3,'KVARN')):
-        KVREF,KVC=kv,cd;C.only={2,9,20} if kv==16 else {9};C.cap={('S',9,0,5,2):[],('S',20,1,11,3):[],('S',2,2,30,4):[]} if kv==16 else {('S',9,0,5,2):[]};C.cap.update({('KV',a,b,r,i):None for a,b,r,i in((0,0,0,0),(0,1,1,0),(3,0,2,2),(6,1,0,1),(5,0,1,3))});C.frz=False;t0=time.time();prefix(m,X);C.frz=True;N=window(m);a,b=C.st['S1w'].sum(-1),C.st['S1r'].sum(-1);e=float((a-b).abs().max()/a.abs().max());print(f'KVREF {kv} {cd}: rows {C.rows} N {N.round(4)} {time.time()-t0:.0f} s; state S1 by write = by read {e:.1e}',flush=True);assert e<1e-8
+    worst=0;part=sys.argv[2] if len(sys.argv)>2 else '0123'
+    for ip,(kv,cd) in enumerate(((16,'KIVI'),(3,'KIVI'),(3,'KVARN'))):
+        if str(ip) not in part: continue
+        KREF,KVC=kv,cd;C.only={2,20} if kv==16 else {9};C.cap={('S',2,2,30,2):[],('S',20,1,11,2):[]} if kv==16 else {('S',9,0,5,2):[]};C.cap.update({('KV',a,b,r,i):None for a,b,r,i in((0,0,0,0),(0,1,1,0),(3,0,2,2),(6,1,0,1),(5,0,1,2))});C.frz=False;t0=time.time();prefix(m,X);C.frz=True;N=window(m);a,b=C.st['S1w'].sum(-1),C.st['S1r'].sum(-1);e=float((a-b).abs().max()/a.abs().max());print(f'KREF {kv} {cd}: rows {C.rows} N {N.round(4)} {time.time()-t0:.0f} s; state S1 by write = by read {e:.1e}',flush=True);assert e<1e-8
         f=lambda r:window(m,False)[r]
         for q in list(C.cap):
             worst=max(worst,fds(q,lambda:f(q[2])) if q[0]=='S' else fdk(q,lambda:f(q[3])))
         if kv==16:      # the window continues the exact forward; and is the stock model
-            w=C.win.clone();s0=SS;SS=[640];C.X=X[:1];h=X[0];z=dict(h);prefix(m,[z]);k=C.full[0];SS=s0;e=float((k[384:640]-w[0]).abs().max()/k.abs().max())
+            w=C.win.clone();s0=SS;SS,HOR=[640],128;h=X[0];prefix(m,[h]);k=C.full[0];SS,HOR=s0,256;e=float((k[384:640]-w[0]).abs().max()/k.abs().max())
             from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS as AF
             AF['sdpa']=lambda mod,q,k,v,mask,dropout=0.,scaling=None,**kw:(F.scaled_dot_product_attention(q,k.repeat_interleave(q.shape[1]//k.shape[1],1),v.repeat_interleave(q.shape[1]//v.shape[1],1),is_causal=True,scale=scaling).transpose(1,2).contiguous(),None);fs=[l.forward for l in lay]
             for l in lay: l.forward=l._o
@@ -320,9 +334,11 @@ def tiny():
             for l,g in zip(lay,fs): l.forward=g
             AF['sdpa']=attn;e2=float((st-k).abs().max()/st.abs().max());print('window hidden states against one long exact forward',f'{e:.1e}','; that against the stock model',f'{e2:.1e}');assert e<1e-9 and e2<1e-5
         else:
-            w=C.win.clone();s0=SS;SS=[640];prefix(m,[X[0]]);e=float((C.full[0][384:640]-w[0]).abs().max()/C.full.abs().max());SS=s0;print('stored KV: window against one long forward',f'{e:.1e}');assert e<1e-9
+            w=C.win.clone();s0=SS;SS,HOR=[640],128;prefix(m,[X[0]]);e=float((C.full[0][384:640]-w[0]).abs().max()/C.full.abs().max());SS,HOR=s0,256;print('stored KV: window against one long forward',f'{e:.1e}');assert e<1e-9
     print('worst finite difference',f'{worst:.1e}');assert worst<1e-4
-    KVREF,KVC=3,'KIVI';C.cap=None;C.frz=False;o=batch(m,X,0);na=lambda i,s:bool(np.isnan(o['kv_S1'][i,s]).all() and np.isnan(o['st_S1'][i,s]).all() and np.isnan(o['N'][i,s]));fi=lambda i,s:bool(np.isfinite(o['kv_S1'][i,s]).all() and np.isfinite(o['st_G'][i,s]).all());assert fi(0,0) and fi(0,1) and fi(1,0) and na(1,1) and na(2,0) and na(2,1);o1=batch(m,X[1:2],0);e=max(float(np.nanmax(np.abs(o1[k][0]-o[k][1]))/np.nanmax(np.abs(o[k][1]))) for k in o);print('texts too short for an s are skipped (NaN); a text alone = in a batch of unequal texts',f'{e:.1e}');assert e<1e-8
+    if '3' not in part: return print('PART PASS')
+    C.only={9}
+    KREF,KVC=3,'KIVI';C.cap=None;C.frz=False;o=batch(m,X,0);z=[abs(o['kv_'+k][0,0][:,:,3:]).max() for k in('G','I','IW','S1','S1w','S1r')];print('3>3 and 4>4: largest |G|, |I|, |IW|, |S1|, parts',z,'; 3>2 S1',o['kv_S1'][0,0][:2,:,0].round(5).tolist());g=o['kv_G'][0,0][:,:,:3];print('smallest G of a real change',g.min(),np.argwhere(~(g>0))[:4].tolist());assert max(z)==0;assert (g>0).all();na=lambda i,s:bool(np.isnan(o['kv_S1'][i,s]).all() and np.isnan(o['st_S1'][i,s]).all() and np.isnan(o['N'][i,s]));fi=lambda i,s:bool(np.isfinite(o['kv_S1'][i,s]).all() and np.isfinite(o['st_G'][i,s]).all());print('priced',[[(fi(i,k),na(i,k)) for k in(0,1)] for i in range(3)]);assert fi(0,0) and fi(0,1) and fi(1,0) and na(1,1) and na(2,0) and na(2,1);o1=batch(m,X[1:2],0);e=max(float(np.nanmax(np.abs(o1[k][0]-o[k][1]))/np.nanmax(np.abs(o[k][1]))) for k in o);print('texts too short for an s are skipped (NaN); a text alone = in a batch of unequal texts',f'{e:.1e}');assert e<1e-8
     o2=batch(m,X[2:],0);assert not C.rows and np.isnan(o2['kv_S1']).all()
     import tempfile;f=tempfile.mkdtemp()+'/w.npz';np.savez(f,**{x['rid']:np.ones(len(x['hist'])) for x in X});LAB='own';a=batch(m,X[1:2],0);WF=f;b=batch(m,X[1:2],0);np.savez(f,**{x['rid']:-2*np.ones(len(x['hist'])) for x in X});d=batch(m,X[1:2],0);r=lambda u,v:float(np.nanmax(np.abs(u-v))/np.nanmax(np.abs(v)));e=max(r(b['kv_S1'],a['kv_S1']),r(d['st_S1'],-2*a['st_S1']),r(d['kv_S1'],-2*a['kv_S1']),r(d['kv_G'],4*a['kv_G']));print('weights 1 = own tokens, weights -2 = -2 x S1, 4 x G',f'{e:.1e}');assert e<1e-9;print('ALL PASS')
 def main():
@@ -332,6 +348,6 @@ def main():
     for i in range(0,len(X),B):
         x=X[i:i+B];t0=time.time();r=batch(m,x,seed);o.append(r);assert all(np.isfinite(r[k][n,SS.index(s)]).all() for k in r for n,s in C.rows),'not finite';a,b=(r['st_'+k].sum(-1) for k in('S1w','S1r'));ch=float(np.nanmax(np.abs(a-b))/np.nanmax(np.abs(a))) if C.rows else 0.
         print(i,len(X),'rows',len(C.rows),f'{time.time()-t0:.0f} s peak {gb():.0f} GB N',r['N'].round(1).tolist(),f'state S1 by write against by read {ch:.1e}','| mean S by width',np.nanmean(r['st_S1']**2,(0,1,2,3)).round(6).tolist(),'| KV',CHG,'K, V',np.nanmean(r['kv_S1']**2,(0,1,2)).round(4).tolist(),flush=True)
-        np.savez(out+'.tmp.npz',**{k:np.concatenate([q[k] for q in o]) for k in o[0]},rids=[q['rid'] for q in X[:i+B]],plen=[len(q['prompt_ids']) for q in X[:i+B]],s=SS,hor=HOR,widths=W,changes=CHG,roles=['K','V'],att_layers=list(C.ia),st_bytes=sb,kv_bytes=kb,kv_bytes_end=ke,kvref=KVREF,kvc=KVC,label='weights '+WF if WF else LAB,seed=seed,spec=sp,set=st);os.replace(out+'.tmp.npz',out)
+        np.savez(out+'.tmp.npz',**{k:np.concatenate([q[k] for q in o]) for k in o[0]},rids=[q['rid'] for q in X[:i+B]],plen=[len(q['prompt_ids']) for q in X[:i+B]],s=SS,hor=HOR,parts=PB,widths=W,changes=CHG,kv_at_ref=[a==KREF for a,_ in CHG],roles=['K','V'],att_layers=list(C.ia),st_bytes=sb,kv_bytes=kb,kv_bytes_end=ke,kref=KREF,kvc=KVC,label='weights '+WF if WF else LAB,seed=seed,spec=sp,set=st);os.replace(out+'.tmp.npz',out)
     print('ok')
 if __name__=='__main__': main()

@@ -487,6 +487,16 @@ def first_gpus(n: int, elsewhere: str = "") -> tuple:
     return "", "; ".join(seen)
 
 
+JOB_SINCE = "2026-12-26 08:00"                                 # investigations opened since then: their Slurm jobs start with kjob (scripts/slurm/kjob)
+
+
+def job_env(d: Path, to: Path) -> dict:
+    """What a run's command finds in its environment: the kit's sbatch and kjob first on PATH, and where this run's outputs go."""
+    m = re.search(r"^- Opened: (.*)", (d / "log.md").read_text(errors="replace"), re.M)
+    return {"KIT_ROOT": str(Path.cwd()), "KIT_RUN_DIR": str(to.resolve()), **({"KIT_JOB_ONLY": "1"} if m and m.group(1) >= JOB_SINCE else {}),
+            "PATH": f"{HERE / 'slurm'}{os.pathsep}{os.environ.get('PATH', '')}"}
+
+
 def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", elsewhere: str = "") -> int:
     d = exp(e)
     if not cmd:
@@ -537,7 +547,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
     add(d / "jobs.jsonl", row)                         # recorded before it starts: a fast run's end row never precedes its launch
     with logf.open("a") as out:
         p = subprocess.Popen(["bash", "-c", sh], stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True,
-                             env={**os.environ, "KIT_ROOT": str(Path.cwd()), "PATH": f"{HERE / 'slurm'}{os.pathsep}{os.environ.get('PATH', '')}"})   # its sbatch: scripts/slurm/sbatch
+                             env={**os.environ, **job_env(d, to)})
     add(d / "jobs.jsonl", {"run_id": rid, "event": "started", "pid": p.pid})
     keep({"path": str(to), "for": f"{e} evidence until it closes", "until": "close", "added": now()})
     news(drop="IDLE")                                  # something runs again

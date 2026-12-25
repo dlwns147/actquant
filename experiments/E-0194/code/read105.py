@@ -1,0 +1,30 @@
+"""read105.py [PREFIX] [--calls F.json]: step 105 part (a), frozen reading with the amendment of 12-26 03:57 (GAP instead of a hit rate). E-0194/b/j105_{0,1}.jsonl.j105.npz. 10,000 bootstrap draws over texts.
+SUM = mean KL to E over all tokens from the first release (the same token in both orders; both are one trajectory before it) to the end. ORDER MATTERS: the larger SUM of LzS / LzK is >= 1.15 x the smaller, interval of the difference off 0.
+HISTORY LASTS: LzS - LzK off 0 after both orders have met (same widths, same bytes), told by window; tokens beyond 1,024 only from texts that have them.
+GAP = SUM of the better fixed order - mean over texts of the lower of the two. That is >= 0 by construction (choosing on noise), so the verdict uses split halves: tokens dealt to two halves in alternating stretches of 128; order per text and fixed order chosen on one half, both read on the other, two directions averaged.
+ Interval of the split-half GAP reaches 0, or GAP under 5 % of the better order: the fixed order, no score needed. Otherwise --calls {"score": {"text": "S" | "K"}} (written BEFORE this script is run) gives the share of GAP each score wins back"""
+import sys,glob,json,numpy as np
+D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/b/';a=sys.argv[1:];CL=json.load(open(a[a.index('--calls')+1])) if '--calls' in a else {};pre=a[0] if a and a[0][:2]!='--' else 'j105_[01]';F=[np.load(f) for f in sorted(glob.glob(D+pre+'.jsonl.j105.npz'))];assert F
+K=F[0]['kl'].shape[1];j=F[0]['j'][:K].tolist();L=max(z['kl'].shape[2] for z in F);pad=lambda x:np.pad(x.astype(float),[(0,0),(0,0),(0,L-x.shape[2])]+[(0,0)]*(x.ndim-3),constant_values=np.nan);cat=lambda k:np.concatenate([pad(z[k]) for z in F]);kl=cat('kl');n=len(kl);tx=sum((z['texts'].tolist() for z in F),[]);assert len(set(tx))==n
+per=lambda k:np.concatenate([z[k].reshape(-1,K) for z in F]);fr,sx,p,la,M,mx=(per(k) for k in('first','state','plen','last','M','maxb'));met=np.concatenate([z['met'] for z in F]);f0=fr[:,2];end=la[:,0];iS,iK=j.index('LzS'),j.index('LzK');assert (f0==fr[:,3]).all() and (met>0).all();ix=np.random.default_rng(105).integers(0,n,(10000,n))
+q=lambda x:f'{int(np.median(x))} [{int(x.min())}, {int(x.max())}]';left=end-met;print(f'texts {n}; budget {q(M[:,2])} B, largest ledger LzS {mx[:,2].max()} LzK {mx[:,3].max()}, St {mx[:,1].max()}; first release at token {q(f0)}; state narrowed LzS {q(sx[:,2])}, LzK {q(sx[:,3])}; both met at {q(met)}; tokens left after that {q(left)}, texts with >= 1,024: {(left>=1024).sum()}')
+def win(x,lo,hi,need=0):
+    """mean over tokens [lo, hi) of each text; NaN where the text has not `need` tokens there"""
+    return np.stack([np.nanmean(x[t][:,lo[t]:hi[t]],1) if hi[t]-lo[t]>=max(need,1) else np.full(x.shape[1],np.nan) for t in range(n)])
+def ci(f): z=np.array([f(i) for i in ix]);return np.nanpercentile(z,(2.5,97.5))
+def pair(t,y):
+    ok=np.isfinite(y[:,iS]);m=lambda i,a:np.nanmean(y[i,a]);al=np.arange(n);d,r=m(al,iS)-m(al,iK),m(al,iS)/m(al,iK);l,h=ci(lambda i:m(i,iS)-m(i,iK));u,v=ci(lambda i:m(i,iS)/m(i,iK));print(f'{t:34s} texts {ok.sum():2d}  '+'  '.join(f'{b} {np.nanmean(y[:,k]):.5f}' for k,b in enumerate(j) if k)+f'  | S - K {d:+.5f} [{l:+.5f}, {h:+.5f}]  S / K {r:.3f} [{u:.3f}, {v:.3f}]');return d,r,l,h
+A=[('first release to meeting',f0,met,1),('0 to 256 after the meeting',met,met+256,256),('256 to 1,024 after it',met+256,met+1024,768),('beyond 1,024 after it',met+1024,end,64)];print('mean KL to E');w=[pair(t,win(kl,lo,np.minimum(hi,end) if x<256 else hi if (hi<=end).all() else np.where(hi<=end,hi,lo),x)) for t,lo,hi,x in A];y=win(kl,f0,end);T=pair('SUM: first release to the end',y);pair('all tokens from the prompt on',win(kl,p[:,0],end))
+for k,t in(('tot','state read, relative squared error'),('ka','attention output, same')):
+    x=np.concatenate([np.nanmean(pad(z[k]),-1) for z in F]);print(t);[pair(a,win(x,lo,np.minimum(hi,end),1)) for a,lo,hi,_ in A[:1]+[('after the meeting',met,end,1)]]
+if K>4:
+    s=int(j[4][1:-1]);z=[win(kl,np.full(n,s+u),np.full(n,s+v)) for u,v in((0,64),(64,256),(256,1024),(1024,2048))];print(f'{j[4]} / St by tokens after {s} (St has KV 2 bit: for step 104\'s ratio divide by its row P, KV 3 bit): mean KL',[round(float(np.nanmean(x[:,4])),5) for x in z],'; before it',round(float(np.nanmean(win(kl,p[:,0],np.full(n,s))[:,4])),6))
+S,Q=y[:,iS],y[:,iK];gap=lambda i:min(S[i].mean(),Q[i].mean())-np.minimum(S[i],Q[i]).mean();al=np.arange(n);best=min(S.mean(),Q.mean());h=np.stack([np.stack([np.nanmean(np.where(((np.arange(L)-f0[t])//128%2==b)&(np.arange(L)>=f0[t])&(np.arange(L)<end[t]),kl[t][[iS,iK]],np.nan),1) for b in(0,1)]) for t in range(n)])     # [text, half, order]
+def split(i):
+    o=0
+    for b in(0,1): c,r=h[i,b],h[i,1-b];o+=(r[:,c.mean(0).argmin()].mean()-np.take_along_axis(r,c.argmin(1)[:,None],1).mean())/2
+    return o
+g,(gl,gh),sp,(sl,sh)=gap(al),ci(gap),split(al),ci(split);print(f'better fixed order: {"LzS" if S.mean()<Q.mean() else "LzK"} ({best:.5f}). GAP {g:.5f} [{gl:.5f}, {gh:.5f}] = {g/best:.1%} of it; by split halves {sp:.5f} [{sl:.5f}, {sh:.5f}] = {sp/best:.1%}; same order cheaper in both halves of a text: {(h[:,0].argmin(1)==h[:,1].argmin(1)).mean():.0%} of texts')
+o=['ORDER MATTERS' if max(T[1],1/T[1])>=1.15 and T[2]*T[3]>0 else 'ORDER: not shown (under 15 % or 0 inside)'];z=[a for (a,*_),v in zip(A[1:],w[1:]) if v[2]*v[3]>0];o.append('HISTORY LASTS: '+'; '.join(z) if z else 'NO HISTORY after the meeting');small=g/best<.05 or sl<=0;o.append('GAP SMALL: the fixed order, no score needed for this choice' if small else 'GAP: a choice per text is worth a score');print('VERDICT:',' | '.join(o))
+for c,v in CL.items(): assert set(v)==set(tx),c;x=np.array([S[i] if v[t]=='S' else Q[i] for i,t in enumerate(tx)]);f=lambda i:(min(S[i].mean(),Q[i].mean())-x[i].mean())/max(gap(i),1e-12);print(f'score {c}: mean KL {x.mean():.5f}, share of GAP won back {f(al):.2f} [{ci(f)[0]:.2f}, {ci(f)[1]:.2f}]; orders chosen S {sum(u=="S" for u in v.values())} K {sum(u=="K" for u in v.values())}')
+if not CL: print('per-text winners are not printed: a score must name them first (--calls)')

@@ -1,0 +1,19 @@
+```
+VERDICT: GO — No published work changes KV-cache and recurrent-state bit widths during one generation under one combined cap, or prices how earlier precision choices affect later reads. The best static joint split (K4 + 6-bit state ≈ 32% of the bf16 cache on Qwen3.5-4B, arXiv:2611.38968) has never been compared with a length-driven schedule. Size unknown, so that comparison is the first measurement.
+
+Closest works (full text opened unless marked):
+- arXiv:2611.38968 (2026-11), Joint KV/Recurrent-State Quantization. §4.5 Eq. 14 sets one total bit budget but measures a fixed (bKV, bS) grid. §6.3: "at long context the KV cache dominates memory and the state bits should be the last to go". T* ≈ 768 tokens. §7.1: interaction "only weakly super-additive", +0.029 nats. Static, uniform widths, simulated quantization. Shares: hybrid, joint budget, length crossover. Differs at: when to change widths and the cost to future reads (absent).
+- arXiv:2505.18610 PM-KVQ (2025-05, ICLR'26). §3.1: "Once the memory budget is fully utilized, we apply a bit-width shrinking strategy", 16→8→4→2. Final widths are fixed offline with a first-order sensitivity integer program. Accumulated error is motivation only, not a model. Shares: precision that falls as tokens grow, under a cap. Differs at: KV only, dense models, no recurrent state, fixed order.
+- arXiv:2603.08727 ARKV (2026-03). §IV-F: retiering is "triggered when the KV cache reaches the limit" (BF16/FP8/evict, ranked by attention score). Downstream effect not modelled. KV only.
+- arXiv:2612.18060 Downshift (2026-12). §3.4: demotes requests when allocation fails or step time is over 60% of TPOT. Layer demotion order comes from an offline damage profile. Transformers only, no recurrent state.
+- MultiAlloc arXiv:2610.18642 (abstract only; PDF would not decode): offline policy, KV only.
+
+Ids:
+2611.38968 part (no schedule) | 2505.18610 part (KV only) | 2603.08727 part | 2612.18060 part | 2610.18642 part (abstract) | 2510.01290 ThinKV part (KV-only adaptive bits; notes only) | 2611.29497 Gossamer part (KV quant/evict controller; notes only) | 2609.07966 MetaKV part (chosen once at admission) | 2609.37988 KV-Kaizen part (learned, fine-tuned) | 2612.21564 LoopDelta different (anchor coupling, not state) | 2609.02029 HeadWiseKV different (state left native) | 2610.15139 different (state codec only) | 2610.29545 PACE different | 2610.15709 BDR different | 2612.29580 / 2611.12127 different (16-bit state) | 2510.10964 & OpenReview:b6qQmQ2F13 different (dense, static) | 2605.06675 RateQuant different (static) | 2610.06479 different (eviction) | 2607.16184 PagedWeight different (weights) | 2611.14418 different (weights per step) | 2611.07552 SPARE / 2612.28739 FastRebase different (rank, not bits) | rStation/1,4,8,9 different (static KV).
+
+Is the need real: yes. vLLM and SGLang give hybrids separate fixed state and KV pools. SGLang's elastic pool shifts the pool ratio, not precision. NVIDIA's ReplaySSM blog notes Qwen3.5-122B ships with an FP8 KV cache and an FP32 state. 2611.38968 shows the memory-dominant cache flips at T*, so the right split moves during long decodes. Nobody serves a schedule today; practitioners pick one static pair.
+
+Baseline to beat: the best static joint pair from 2611.38968 (K4 + S6/S8, with error feedback whose residual is charged to the budget). Add PM-KVQ-style progressive KV shrinking with the state held fixed. Compare at matched packed peak memory on 16K generated answers.
+```
+
+Sources: [2611.38968](https://arxiv.org/html/2611.38968v1), [PM-KVQ](https://arxiv.org/html/2505.18610v1), [ARKV](https://arxiv.org/html/2603.08727v1), [Downshift](https://arxiv.org/html/2612.18060), [MultiAlloc](https://arxiv.org/abs/2610.18642), [SGLang hybrid blog](https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/), [ReplaySSM blog](https://developer.nvidia.com/blog/replayssm-rethinking-state-storage-for-faster-hybrid-model-decoding/)

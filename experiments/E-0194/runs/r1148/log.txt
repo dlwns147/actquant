@@ -16,3 +16,20 @@ part bG59_02 rc 0
 [cmp191] G59b: head-writes 429278208; percentiles 50 95 100 over heads: guard share [0.0008, 0.0377, 0.8881], codes changed before RSR [0.0125, 0.0539, 0.2208]; share of the correction let through by the grid, percentiles 5 50 95 [0.56, 0.744, 0.92]
 bG59_03 ok
 part bG59_03 rc 0
+[cmp191] constants G59b: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[cmp191] G59b: head-writes 419377920; percentiles 50 95 100 over heads: guard share [0.0007, 0.0369, 0.8818], codes changed before RSR [0.0124, 0.0535, 0.2204]; share of the correction let through by the grid, percentiles 5 50 95 [0.561, 0.743, 0.916]
+bG59_04 ok
+part bG59_04 rc 0
+[cmp191] constants G59b: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[cmp191] G59b: head-writes 413589504; percentiles 50 95 100 over heads: guard share [0.0007, 0.0381, 0.8887], codes changed before RSR [0.0125, 0.054, 0.2206]; share of the correction let through by the grid, percentiles 5 50 95 [0.563, 0.744, 0.921]
+bG59_05 ok
+part bG59_05 rc 0
+[cmp191] constants G59b: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[cmp191] G59b: head-writes 427098624; percentiles 50 95 100 over heads: guard share [0.0007, 0.0373, 0.8898], codes changed before RSR [0.0125, 0.0537, 0.22]; share of the correction let through by the grid, percentiles 5 50 95 [0.563, 0.745, 0.919]
+bG59_06 ok
+part bG59_06 rc 0
+[cmp191] constants G59b: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[cmp191] G59b: head-writes 395742720; percentiles 50 95 100 over heads: guard share [0.0007, 0.0297, 0.8651], codes changed before RSR [0.0116, 0.0503, 0.2223]; share of the correction let through by the grid, percentiles 5 50 95 [0.568, 0.746, 0.922]
+bG59_07 ok
+part bG59_07 rc 0
+EXIT 0 1798226892

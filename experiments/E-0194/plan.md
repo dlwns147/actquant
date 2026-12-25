@@ -733,3 +733,29 @@ Step 103 changed accordingly before any output: the panel = joint plans mixing K
 MAIN LINE: score for the dynamic joint choice -> rule (what to narrow, when) -> joint method against the best static plan and KV-only narrowing at equal measured peak.
 Step 102 has no run or verdict of its own any more: its sums (G, I, S; every write of a window) are columns of step 103's one panel. A question about the gradient is followed only if the panel fails and the answer changes the choice. Step 104 (does early precision last) stays: the rule needs it.
 Build now: price103 = price102's adjoint with KV taps (per attention layer, K and V, conversion error of narrowing at token s and of new entries), same objective and unit as the state heads.
+
+## Step 105: state first or KV first? and how much room is there at all? (frozen 12-26 03:48, before any output; review 1226-0345, both directions)
+Budget M = bytes of (7.0 MB state + all-2-bit KV at the last token, 8,192 + prompt), about 46 MB, computed by the byte ledger; exact state (25.2 MB) + 3-bit KV fills it at about 3K tokens. Conversion of KV 3 -> 2 bit with the gain put right (E-0193 step 6).
+Arms: E = exact state, KV 3 bit, no limit; St = 7 MB state (HX1017 + compensation) + KV 2 bit from the first token (the only static plan of our widths that fits at the end); Lz-S = all precise until full, then the state goes to 7 MB, then KV 3 -> 2 oldest first whenever full; Lz-K = KV oldest first down to all 2 bit, then the state. Lz-S and Lz-K end with the same widths at the same bytes.
+(a) REPLAY, no accuracy, runs now: the 32 texts of step 104, forward KL to E by position: between the first and last switch; 0-256, 256-1,024 and beyond 1,024 tokens after both have met. ORDER MATTERS if the summed KL of Lz-S and Lz-K differs by >= 15 % with the interval off 0; HISTORY LASTS if they still differ after they have met. Without either: two separate costs with one byte price, no history. Scores (G, I, S) must name the cheaper order per text BEFORE it is compared: share of texts right, >= 70 %.
+(b) LADDER, accuracy, 634 development items, seed 1, 8,192, enforced end: ROOM FOR A SCORE = E - best lazy; DYNAMIC GAIN = best lazy - St (known in kind: PM-KVQ); EXCHANGE = Lz-S - Lz-K. Room under 2 points with 0 inside: no score is needed at this budget. WAITS FOR THE USER'S WORD (hold of 12-24 on dynamic / joint accuracy arms).
+Forecast: Lz-S better than Lz-K in KL (KV errors stay, state errors fade), St worst; room 2 to 4 points. Step 103's panel stays; a score that passes KL but misses the sign of EXCHANGE is dropped.
+
+### Step 105, amended 12-26 03:57 before any output (partner p48, all taken)
+1. The precise state of Lz-S, Lz-K is FP16 (25.2 MB, every write rounded to FP16 as in E-0193 brj193.py), not the engine's FP32 (50.3 MB); E stays FP32 as reference. Step 104 used FP32: if FP16 loses the late benefit, step 104's result does not pay for an early state under a cap. The ledger counts the exact KV window (up to 8.4 MB) and prints per text the token where both orders meet and what is left after it.
+2. price103: errors are taken against what arm E holds: Q_b(x) - Q_3(x), before squaring; 'no change' must give exactly 0 (test).
+3. '>= 70 % of texts right' is dropped (a constant choice can pass). Instead: GAP = mean KL of the better fixed order - mean over texts of the lower of the two. GAP small (under 5 % of the better order's KL, or 0 inside its interval by split halves): use the fixed order, no score is needed for this choice. Else a score is judged by the share of GAP it wins back with what is known at the switch.
+
+## Step 106: THE BENCHMARK OF REAL DYNAMIC ALLOCATION (frozen 12-26 04:02, before any output; user 12-26: measure it now, with known good allocations as stages; lifts the hold of 12-24)
+Cap M = 60.3 MB = the least that lets a static plan of our widths reach the longest text (1,543 + 8,192 tokens): 7.0 state + 8.4 exact window + 44.9 KV at 2 bit. Live bytes by the ledger, at every token; measured peak later.
+Switch times by cached tokens (prompt included): FP16 state + KV 3 bit until 3,968; 7 MB state + KV 3 bit until 6,656; then KV 3 -> 2 bit one attention layer at a time from the first whenever full (6656, 6912, 7296, 7552, 7936, 8320, 8704, 9216), slope put right (gain).
+Arms, 634 development items, seed 1, 8,192 tokens, end rule, then the enforced end at 7,392:
+ ST   static: HX1017 + compensation, KV 2 bit from the first token (the best static plan of the menu that fits)
+ KO   KV only: the same state from the start, KV narrowed when full (PM-KVQ / Downshift idea; our widths)
+ JS   joint: FP16 state until full, then HX1017 + compensation, then KV as KO
+ JP   joint with the published allocation (DB7 widths + compensation) as the state stage; PO = KV only with it
+ JA   joint with our score's allocation (A2u) as the state stage
+References on record, over the cap: exact state + KV 3 bit (77.0 / 93.8), HX1017 + compensation + KV 3 bit (81.8 / 91.6).
+Order: ST, KO, JS first; then JP, PO, JA; then KV first (KV layers from 3,968, state at 5,760) as the order control.
+Reading (right by 8,192, both endings, paired bootstrap): DYNAMIC BEATS STATIC if KO or JS - ST has its interval above 0; JOINT BEATS KV ONLY if JS - KO does with the enforced end (that is D1's second condition), by task beside it; NO GAIN FROM THE STATE if its upper end < +1.5. Natural ending is told apart: a precise state finishes maths later (known).
+Forecast: ST 72 / 85; KO 81 / 91; JS 80 / 92.5 (+1.5 [0, 3] enforced, most on 5 to 6 houses). One seed; a win goes to the 746 fresh items and a second seed. Budget 12 GPU-h.

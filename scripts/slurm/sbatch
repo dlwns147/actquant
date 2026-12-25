@@ -8,7 +8,8 @@ that folder, and once a minute what is new in it is appended to the place it ask
 rest when the script has ended. A job killed hard loses at most the last minute there.
 The script itself runs unchanged, as a child: its own traps, exit code, arguments and signals stay its own. Left alone: a job whose log is already on
 a local disk, a script that is no shell script, an array whose elements
-share one log, a machine without that line. Not covered: what the job itself writes to a network disk."""
+share one log, a machine without that line. What the job itself writes: kjob, beside this file, writes the whole job script; for an investigation opened since then
+(KIT_JOB_ONLY, set by `lab.py run`) this one takes no other (user 12-26)."""
 import os
 import re
 import shlex
@@ -128,6 +129,16 @@ def main(a: list) -> None:
         base = scratch() if not {"help", "usage", "version", "test-only"} & set(o) else ""
         if not base:
             go()
+        if os.environ.get("KIT_JOB_ONLY") and not os.environ.get("KIT_JOB"):
+            why = os.environ.get("KIT_OWN_JOB", "").strip()
+            say = (f"kit: a job script of its own, because: {why}" if why else "kit: NOT SUBMITTED. The Slurm jobs of this investigation start with `kjob [sbatch options] --image NAME -- <command>` in place of sbatch and a "
+                   "job script (`kjob --help`): the job then works on the node's disk and the kit brings $KIT_OUT back. Only where it cannot do the job: KIT_OWN_JOB=\"<why>\" before the command")
+            print(say, file=sys.stderr)
+            if os.path.isdir(os.environ.get("KIT_RUN_DIR", "")):   # a submit script that keeps only `Submitted` of what sbatch says
+                with open(os.path.join(os.environ["KIT_RUN_DIR"], "log.txt"), "a") as f:
+                    f.write(say + "\n")
+            if not why:
+                sys.exit(2)
         if "wrap" in o:
             text, name = "#!/bin/sh\n" + o["wrap"] + "\n", "wrap"
         elif i < len(a):

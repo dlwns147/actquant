@@ -16,3 +16,24 @@ r104_s ok
 r104_d ok
 P against the plain deployed driver: steps 1479 with other log-probabilities (own token, </think>, <|im_end|>, entropy, 4 decimals) 0 PASS
 part r104_s rc 0
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 692.4969503879547, "steps": 8164, "rows": 80, "MF": 80, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 20.422710418701172, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[cmp191] HX1017_u2: head-writes 250595328; percentiles 50 95 100 over heads: guard share [0.0004, 0.0288, 0.5239], codes changed before RSR [0.0127, 0.0457, 0.2981]; share of the correction let through by the grid, percentiles 5 50 95 [0.486, 0.764, 1.019]
+[r104] texts 16, positions to 8192; mean KL per arm {'E': 0.0, 'P': 0.042169999331235886, 'W2048': 0.028270000591874123, 'W4096': 0.015300000086426735, 'W6144': 0.006099999882280827} graph {'captured': 1, 'failed': None, 'replays': 8163}
+[r104] W2048 before the switch: mean KL to E 0.00e+00 (P 4.22e-02), largest read difference 0.0e+00
+[r104] W4096 before the switch: mean KL to E 0.00e+00 (P 4.22e-02), largest read difference 0.0e+00
+[r104] W6144 before the switch: mean KL to E 0.00e+00 (P 4.22e-02), largest read difference 0.0e+00
+[r104] ALL CHECKS PASS
+r104_0 ok
+part r104_0 rc 0
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 688.3757944107056, "steps": 8156, "rows": 80, "MF": 80, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 20.422710418701172, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8155}, "hook": false}
+[cmp191] HX1017_u2: head-writes 250540800; percentiles 50 95 100 over heads: guard share [0.0004, 0.0292, 0.5068], codes changed before RSR [0.013, 0.0459, 0.2991]; share of the correction let through by the grid, percentiles 5 50 95 [0.492, 0.764, 1.024]
+[r104] texts 16, positions to 8192; mean KL per arm {'E': 0.0, 'P': 0.042089998722076416, 'W2048': 0.028039999306201935, 'W4096': 0.016300000250339508, 'W6144': 0.006169999949634075} graph {'captured': 1, 'failed': None, 'replays': 8155}
+[r104] W2048 before the switch: mean KL to E 0.00e+00 (P 4.21e-02), largest read difference 0.0e+00
+[r104] W4096 before the switch: mean KL to E 0.00e+00 (P 4.21e-02), largest read difference 0.0e+00
+[r104] W6144 before the switch: mean KL to E 0.00e+00 (P 4.21e-02), largest read difference 0.0e+00
+[r104] ALL CHECKS PASS
+r104_1 ok
+part r104_1 rc 0
+EXIT 0 1798225643

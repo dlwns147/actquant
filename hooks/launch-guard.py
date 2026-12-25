@@ -20,7 +20,7 @@ from pathlib import Path
 
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2(?=\n|$)", re.S)
 DL = re.compile(r"\b(?:hf|huggingface-cli)\s+download\b|snapshot_download|HF_XET_HIGH_PERFORMANCE")
-ELSEWHERE = re.compile(r"\b(?:srun|sbatch|salloc|ssh)\b")
+ELSEWHERE = re.compile(r"\b(?:srun|sbatch|kjob|salloc|ssh)\b")
 HIGH = re.compile(r"(?:--effort[=\s]+|model_reasoning_effort\s*=\s*\\?[\"']?|EFFORT(?:_LEVEL)?=[\"']?)(?:high|xhigh|max)\b", re.I)
 TOP = re.compile(r"opus|fable|mythos|astra", re.I)
 LOWER = re.compile(r"sonnet|haiku|gpt-6\.2-sol|\bsol\b", re.I)

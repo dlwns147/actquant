@@ -206,3 +206,7 @@
 - 2026-12-26 03:20 user: "gradient 가 못보는 걸 분석하는 거는 그거를 하는 과정중의 하나일뿐이고" -> reading: the analysis of what the gradient misses is one step inside choosing the score for the dynamic joint goal, not a line of its own [for: D1; how to work]
 
 - 2026-12-26 03:26 user: "@/login2-data/leesangjun/SJ/qtopics/qtopics/ 에서 KV 만 따로 진행하는걸 확인했냐고" -> reading: KV-only dynamic work is done there (E-0573); check it and build on it, no duplicate KV-only runs here [for: D1; how to work]
+
+- 2026-12-26 03:55 user: "KV와 state의 고정 배분: 2611.38968 <- 이거는 기여점을 너무 크게 안봐도 될듯 벤치마크 정확도를 보여준 것도 아니고 그냥 nll만 찍어서 보여준거면" -> reading: do not let this paper narrow our contribution much; its evidence for the joint allocation is NLL only. (Checked: it has GSM8K on 200 items, one seed, and needle retrieval, but none for the joint frontier or the interaction) [for: D1; how to work]
+
+- 2026-12-26 04:01 user: "그리고 기존 관련 연구나 우리가 알고잇는 어떤 최적 분배를 적절히 맞춰서 정해진 메모리에서 실제로 동적으로 할당할 떄의 벤치마크를 측정해봐, 지금 가정은 처음부터 해당 분배로 측정한거잖아" -> reading: RUN the benchmark (accuracy) of real dynamic allocation at a fixed memory now, with known good allocations (published ones and ours) as the stages, narrowed during generation; so far each allocation was measured as fixed from the first token. This lifts the hold of 12-24 on dynamic / joint accuracy arms (E-0193) [for: D1; direction]

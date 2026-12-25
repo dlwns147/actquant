@@ -1,1 +1,1 @@
-{"at": 574680, "last": "B = 187 tokens). DIFFERENCE: it stays with squared read error, unweighted; I doubt that (no link to the answer; its own point 2). Step 102 written: where the gradient fails (summing / size / target).\n"}
+{"at": 583988, "last": "ied while saving (a dict of layers read as a list); nothing measured is read. Fixed, resent. Its lines so far: one conversion of the whole state has median relative squared error .08 to .09 per head.\n"}

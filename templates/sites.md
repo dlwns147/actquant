@@ -24,8 +24,10 @@ memory or directives. -->
 - Compute: the First GPUs, then shared: Slurm partitions p1, p2 (48 GB cards); never another GPU
 - Ssh server-b: ssh -F /home/user/.ssh/cfg server-b (how watch.py reaches a server for ssh runs' end_file; default `ssh <host>`)
 - Job scratch: /local/user/job_<job id> on each compute node (a path first, `<user>` and `<job id>` filled in: `sbatch` of a run, of cpu_job.sh and of your own
-  commands then writes the job's log there and once a minute adds what is new to where `-o` asked, by itself, scripts/slurm/sbatch. What the job writes
-  itself is yours: outputs and caches there too, results copied back once at the end, no line appended to a record on the shared disk while it runs)
+  commands then writes the job's log there and once a minute adds what is new to where `-o` asked, by itself, scripts/slurm/sbatch; `kjob` puts the job's
+  outputs, home and temporary files there too and brings the outputs back)
+- Job storage: /data/user (what a `kjob` job may write besides its own folder on the node, never the project's disk; without this line the user's folder on the disk of `Assets:`)
+- Job defaults: --image name=/data/user/images/name.tar --mount /data/user/assets:/assets (put before the options of every `kjob`; may be left out)
 - Shared queue: p1 at most 4 jobs queued or running per user, p2 at most 2 (the cluster's limits; keep them filled)
 - Assets: /data/user/proj-assets (never > 1 GB under the project root)
 - Run scratch: ssh server-b docker exec -i box :: /ssd/user/proj/E-*

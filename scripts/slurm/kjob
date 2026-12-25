@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""One Slurm job of an investigation: you give the command, the image and the resources, the kit owns the rest of the job script (user 12-26: the
+cluster's rule against jobs writing to the login servers' disks was broken four times, because each investigation copied its own job script).
+
+  kjob [sbatch options] [--image NAME[=TAR]] [--mount SRC:DST]... [--env K[=V]]... [--out FOLDER] [--root] -- <command>
+
+Inside the job everything is READ-ONLY except
+  $KIT_OUT          on the node's disk: what you write there is copied once, when the job has ended (failed, cancelled and out of time too), to FOLDER
+                    (default runs/rK/out/<job name>_<job id>; a job that failed: FOLDER.failed). Nothing is overwritten; with --out the job fails (74) when
+                    FOLDER has not got its outputs, so an afterok job never reads others.
+                    A folder in it with over 200 files arrives as one .tar (the disks count files)
+  $HOME, /tmp       on the node's disk, empty at the start, gone at the end: caches belong there
+  the storage disk  the `Job storage:` folders of process/sites.md (without that line: the user's folder on the disk of `Assets:`): large outputs, a
+                    queue several jobs share. Never the disk the project is on
+A write elsewhere fails at once with "Read-only file system". What the command prints is the job's log: with you once a minute, in runs/rK/ unless -o says.
+--image: docker, one container (as you; --root: as root), GPUs, cores and shared memory set; the project, your home and the storage at their own
+paths, --mount for other names (read-only outside the storage). Without --image: the node itself. One word after -- is a shell line, several are argv.
+`- Job defaults:` of process/sites.md is put before your options (an image, mounts). 3 minutes before the time limit your command
+gets TERM and the copy starts; with a --signal=B:USR1@<seconds> of yours it gets USR1 then, and goes on. Arrays (%a, %A in FOLDER) and dependencies are sbatch's own. A node that dies takes $KIT_OUT with it."""
+import importlib.machinery
+import importlib.util
+import os
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+_l = importlib.machinery.SourceFileLoader("kit_sbatch", str(HERE / "sbatch"))
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE.parent))
+sb = importlib.util.module_from_spec(importlib.util.spec_from_loader("kit_sbatch", _l))
+_l.exec_module(sb)
+
+BODY = r'''#!/bin/bash
+# made by the research kit (scripts/slurm/kjob): %(what)s
+set -u; id=$SLURM_JOB_ID${SLURM_RESTART_COUNT:+.$SLURM_RESTART_COUNT}
+W=%(scratch)s/kjob${SLURM_RESTART_COUNT:+.$SLURM_RESTART_COUNT}; TO=%(to)s; ROOT=%(root)s; IMG=%(image)s; TAR=%(tar)s; AS_ROOT=%(as_root)s; NAMED=%(named)s; KEEP=0
+RW=(%(storage)s); MNT=(%(mounts)s); ENVS=(%(envs)s); CMD=(%(cmd)s)
+unset TMPDIR XDG_CACHE_HOME; mkdir -p "$W"/{out,home,tmp} || { echo "kjob: no folder on this node's disk: $W"; exit 5; }
+W=$(realpath "$W"); export KIT_OUT=$W/out; N=kjob_$(id -un)_$id
+K=(); for d in "${RW[@]}"; do [ -d "$d" ] && K+=("$(realpath "$d")"); done
+mode() { local r k; r=$(realpath -m "$1"); for k in "$W" "${K[@]}"; do case $r/ in "$k"/*) echo rw; return;; esac; done; echo ro; }
+send() { if [ -n "$IMG" ]; then docker kill -s "$1" "$N"; else kill -"$1" -- -"$p"; fi > /dev/null 2>&1; }
+stop() { trap '' TERM INT HUP; why=" (stopped: cancelled or out of time)"
+  if [ -n "$IMG" ]; then docker stop -t 10 "$N" > /dev/null 2>&1; else send TERM; for _ in $(seq 20); do kill -0 -- -"$p" 2> /dev/null || break; sleep 0.5; done; send KILL; fi; }
+copy() {   # to: whole or not at all, a copy beside it, compared, then named; never over another
+  local part=$1.part.$id
+  mkdir -p "$(dirname "$1")" && rm -rf "$part" && cp -r --preserve=timestamps "$KIT_OUT" "$part" &&
+    cmp -s <(cd "$KIT_OUT" && find . ! -type d -printf '%%P %%s\n' | sort) <(cd "$part" && find . ! -type d -printf '%%P %%s\n' | sort) &&
+    [ ! -e "$1" ] && mv -T "$part" "$1" && { echo "kjob: $(du -sh "$KIT_OUT" | cut -f1) in $n files and folders -> $1"; return 0; }
+  rm -rf "$part"; return 1; }
+publish() {   # 0: the outputs are where the caller was told
+  local d n to=$TO i ok=0
+  for d in "$KIT_OUT"/*/; do d=${d%%/}; [ -d "$d" ] && [ ! -L "$d" ] && [ ! -e "$d.tar" ] && [ "$(find "$d" -type f | wc -l)" -gt 200 ] || continue
+    tar -C "$KIT_OUT" -cf "$d.tar" "${d##*/}" && rm -rf "$d" || rm -f "$d.tar"; done
+  n=$(find "$KIT_OUT" -mindepth 1 | wc -l); [ "$n" -gt 0 ] || { echo "kjob: nothing in \$KIT_OUT"; return $NAMED; }
+  [ "$1" = 0 ] || to=$to.failed
+  [ ! -e "$to" ] || { echo "kjob: $to is there already (another job's): these outputs go beside it"; to=$to.$id; ok=$NAMED; }
+  for i in 1 2 3; do copy "$to" && return $ok; sleep $((i * 5)); done
+  echo "kjob: NOT COPIED to $to"; for d in "${K[@]}"; do copy "$d/kjob_rescue/${to##*/}.$id" && return 1; done
+  echo "kjob: the outputs are only on $(hostname -s):$KIT_OUT"; KEEP=1; return 1; }
+p=; why=; rc=; trap 'stop; rc=143' TERM INT HUP; trap %(usr1)s USR1
+if [ -n "$IMG" ]; then
+  V=(); add() { local a=$1 b=$2 m; m=$(mode "$a"); [ "$b" = "${b%%:ro}" ] || m=ro; b=${b%%:ro}; b=${b%%:rw}
+    grep -q " ${a%%/}/" <(cut -d' ' -f1-2 /proc/mounts) && { echo "kjob: --mount $a holds other disks: name the folder you need"; exit 5; }
+    [ -e "$a" ] || { echo "kjob: --mount $a: not on this node"; exit 5; }; V+=(-v "$a:$b:$m"); }
+  for d in "$ROOT" "$(getent passwd "$(id -u)" | cut -d: -f6)" "${K[@]}"; do [ -d "$d" ] && add "$d" "$d"; done
+  for m in "${MNT[@]}"; do add "${m%%%%:*}" "${m#*:}"; done
+  exec 8> /tmp/kjob_image_$(id -u).lock; flock 8
+  docker image inspect "$IMG" > /dev/null 2>&1 || if [ -n "$TAR" ]; then docker load -i "$TAR"; else docker pull -q "$IMG"; fi > /dev/null && docker image inspect "$IMG" > /dev/null || { echo "kjob: no image $IMG on this node, and ${TAR:-a pull} did not bring it (--image NAME=TAR)"; exit 5; }; exec 8>&-
+  g=$(nvidia-smi -L 2> /dev/null | sed -n 's/.*UUID: \(GPU-[^)]*\)).*/\1/p' | paste -sd,)
+  E=(-e "HOME=$W/home" -e TMPDIR=/tmp -e "USER=$(id -un)" -e "LOGNAME=$(id -un)"); for v in $(compgen -e SLURM_) "${ENVS[@]}"; do E+=(-e "$v"); done; E+=(-e "KIT_OUT=$KIT_OUT")
+  U=(--user "$(id -u):$(id -g)"); [ $AS_ROOT = 0 ] || U=()
+  setsid docker run --rm --init --name "$N" "${U[@]}" ${g:+--gpus "\"device=$g\""} --cpuset-cpus "$(awk '/Cpus_allowed_list/ {print $2}' /proc/self/status)" --ipc=host \
+    "${V[@]}" -v "$W:$W" -v "$W/tmp:/tmp" "${E[@]}" -w "$ROOT" --entrypoint "${CMD[0]}" "$IMG" "${CMD[@]:1}" & p=$!
+else
+  B=(--ro-bind / / --dev-bind /dev /dev --dev-bind /proc /proc); for k in "${K[@]}"; do B+=(--bind "$k" "$k"); done; B+=(--bind "$W/tmp" /tmp --bind "$W" "$W")
+  s=$(realpath -e /var/run/docker.sock 2> /dev/null) && B+=(--ro-bind /dev/null "$s")      # a container started from here would write anywhere
+  E=(); for v in "${ENVS[@]}"; do case $v in *=*) E+=("$v");; esac; done      # the command's alone: a W= or TO= here would steer this script (Codex)
+  setsid bwrap "${B[@]}" --chdir "$ROOT" env "HOME=$W/home" TMPDIR=/tmp "${E[@]}" "KIT_OUT=$KIT_OUT" "${CMD[@]}" & p=$!
+fi
+[ -z "$rc" ] || stop      # stopped before it began
+while :; do wait $p; r=$?; kill -0 $p 2> /dev/null || break; done; wait $p 2> /dev/null; q=$?; [ $q = 127 ] || r=$q; rc=${rc:-$r}
+trap '' TERM INT HUP USR1; [ -z "$IMG" ] || docker rm -f "$N" > /dev/null 2>&1
+[ $AS_ROOT = 0 ] || docker run --rm -v "$W:$W" --entrypoint chmod "$IMG" -R a+rwX "$W" > /dev/null 2>&1
+echo "kjob: the command ended with $rc$why"
+publish $rc || [ $rc != 0 ] || rc=74      # a job after this one (afterok) starts only when the outputs are where they were asked for
+[ $KEEP = 1 ] || rm -rf "$W" 2> /dev/null
+exit $rc
+'''
+
+
+def site(key: str) -> str:
+    """The whole value of a line of this machine's block in process/sites.md."""
+    import sites
+    for ln in sites.mine()[1] or []:
+        if m := re.match(r"^\s*-\s*" + key + r"\s*:\s*(.*)$", ln, re.I):
+            return m.group(1).strip()
+    return ""
+
+
+def storage(root: str) -> list:
+    """The folders a job may write besides $KIT_OUT: `Job storage:`, else the user's folder on the disk of `Assets:`; never the project's own disk."""
+    me = os.environ.get("USER") or os.popen("id -un").read().strip()
+    given = [w for w in site("Job storage").replace("`", " ").replace(",", " ").replace("<user>", me).split(" (")[0].split() if w.startswith("/")]
+    if not given and (m := re.search(r"(?<![\w/.])/[\w.-]+(?:/[\w.-]+)*", site("Assets"))) and f"/{me}/" in m.group(0) + "/":
+        given = [m.group(0).split(f"/{me}")[0] + f"/{me}"]
+    return [w for w in given if os.path.isdir(w) and os.stat(w).st_dev != os.stat(root).st_dev]
+
+
+def main(a: list) -> int:
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    root = os.path.abspath(os.environ.get("KIT_ROOT") or ".")
+    os.chdir(root)
+    if "--" not in a or not a[a.index("--") + 1:]:
+        return die("give the command after --")
+    k = a.index("--")
+    a, cmd = [*shlex.split(re.sub(r"^`|`$", "", site("Job defaults"))), *a[:k]], a[k + 1:]
+    own: dict = {"image": "", "mount": [], "env": [], "out": "", "root": False}
+    rest, i = [], 0
+    while i < len(a):
+        n, eq, v = a[i].partition("=")
+        n = n[2:] if n.startswith("--") else ""
+        if n == "root":
+            own["root"] = True
+        elif n in own:
+            if not eq:
+                i += 1
+                if i >= len(a):
+                    return die(f"--{n} needs a value")
+                v = a[i]
+            own[n] = [*own[n], v] if isinstance(own[n], list) else v
+        else:
+            rest.append(a[i])
+        i += 1
+    o, n = sb.options(rest)
+    if n < len(rest):
+        return die(f"`{rest[n]}` is no option; the command goes after --")
+    if bad := {"wrap", "chdir", "ntasks", "n", "nodes", "N"} & {x for x, v in o.items() if v != "1"}:
+        return die(f"{', '.join(sorted(bad))}: not with kjob (one command on one node)")
+    base, run = sb.scratch(), os.environ.get("KIT_RUN_DIR", "")
+    if not base:
+        return die("no `- Job scratch:` line for this machine in process/sites.md")
+    if not (own["out"] or run):
+        return die("--out FOLDER is needed outside `lab.py run`")
+    for m in own["mount"]:
+        if not re.fullmatch(r"/[^:]*:/[^:]*(:r[ow])?", m):
+            return die(f"--mount {m}: SRC:DST, both from /")
+    arr = "array" in o or "a" in o
+    to = os.path.join(root, own["out"] or f"{run}/out/%x_" + ("%A_%a" if arr else "%j"))
+    if arr and not re.search(r"%\d*[aj]", to):
+        return die("--out of an array needs %a (one folder per element)")
+    if own["out"] and "%" not in to and os.path.exists(to):
+        return die(f"--out {to} exists already: another name (%j is the job id), so that nothing takes the old outputs for these")
+    image, _, tar = own["image"].partition("=")
+    q = lambda xs: " ".join(shlex.quote(str(x)) for x in xs)
+    text = BODY % {"what": " ".join(shlex.join(cmd).split())[:200], "scratch": sb.shell(base), "to": sb.shell(to), "root": shlex.quote(root), "image": shlex.quote(image),
+                   "tar": shlex.quote(tar), "as_root": int(own["root"]), "named": int(bool(own["out"])), "usr1": "'send USR1'" if "signal" in o else "'stop; rc=143'", "storage": q(storage(root)), "mounts": q(own["mount"]), "envs": q(own["env"]),
+                   "cmd": q(["bash", "-c", cmd[0]] if len(cmd) == 1 else cmd)}
+    if "output" not in o:
+        rest += ["-o", f"{run}/%x_" + ("%A_%a" if arr else "%j") + ".log" if run else to + ".log"]
+    if "signal" not in o:
+        rest += ["--signal=B:USR1@180"]                        # not TERM: this Slurm stalls the script that gets an early TERM (tried 12-26)
+    if "job-name" not in o:
+        rest += ["-J", Path(run).parent.parent.name + "-" + Path(run).name if run else "kjob"]
+    with tempfile.TemporaryDirectory() as t:
+        f = Path(t) / "kjob.sh"
+        f.write_text(text)
+        return subprocess.run([str(HERE / "sbatch"), *rest, "-N", "1", "-n", "1", str(f)], env={**os.environ, "KIT_JOB": "1"}).returncode
+
+
+def die(why: str) -> int:
+    print(f"kjob: {why} (kjob --help)", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

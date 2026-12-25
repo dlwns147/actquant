@@ -1,0 +1,2 @@
+Method: As a hybrid language model generates tokens, use the current token count and the deployed codecs’ estimated effects on future reads and answer quality to decide when and where to change the bit widths of its attention cache and recurrent state. Keep their combined memory within a fixed budget and account for how earlier precision choices affect later reads.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

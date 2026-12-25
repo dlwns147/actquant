@@ -8,3 +8,23 @@ part bS59_00 rc 0
 [cmp191] S59b: head-writes 441434880; percentiles 50 95 100 over heads: guard share [0.0006, 0.0338, 0.8686], codes changed before RSR [0.0115, 0.0505, 0.2184]; share of the correction let through by the grid, percentiles 5 50 95 [0.537, 0.748, 0.88]
 bS59_01 ok
 part bS59_01 rc 0
+[cmp191] constants S59b: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] S59b: head-writes 429632256; percentiles 50 95 100 over heads: guard share [0.0007, 0.0339, 0.8742], codes changed before RSR [0.0118, 0.0509, 0.2191]; share of the correction let through by the grid, percentiles 5 50 95 [0.539, 0.748, 0.886]
+bS59_02 ok
+part bS59_02 rc 0
+[cmp191] constants S59b: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] S59b: head-writes 431562240; percentiles 50 95 100 over heads: guard share [0.0007, 0.034, 0.8781], codes changed before RSR [0.0117, 0.0506, 0.2192]; share of the correction let through by the grid, percentiles 5 50 95 [0.534, 0.748, 0.887]
+bS59_03 ok
+part bS59_03 rc 0
+[cmp191] constants S59b: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] S59b: head-writes 435738624; percentiles 50 95 100 over heads: guard share [0.0006, 0.0332, 0.8806], codes changed before RSR [0.0116, 0.0504, 0.2197]; share of the correction let through by the grid, percentiles 5 50 95 [0.539, 0.748, 0.887]
+bS59_04 ok
+part bS59_04 rc 0
+[cmp191] constants S59b: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] S59b: head-writes 452780544; percentiles 50 95 100 over heads: guard share [0.0006, 0.0339, 0.874], codes changed before RSR [0.0116, 0.0509, 0.2193]; share of the correction let through by the grid, percentiles 5 50 95 [0.542, 0.747, 0.889]
+bS59_05 ok
+part bS59_05 rc 0
+[cmp191] constants S59b: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] S59b: head-writes 446829312; percentiles 50 95 100 over heads: guard share [0.0007, 0.0343, 0.8769], codes changed before RSR [0.0118, 0.0514, 0.2196]; share of the correction let through by the grid, percentiles 5 50 95 [0.543, 0.747, 0.884]
+bS59_06 ok
+part bS59_06 rc 0

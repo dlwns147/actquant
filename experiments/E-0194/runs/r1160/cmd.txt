@@ -1,0 +1,1 @@
+bash -c 'bash experiments/E-0194/code/gs14b.sh 0 run106.sh s106 && bash experiments/E-0194/code/gs14b.sh 0 run106.sh bd6JS_00 bd6JS_01 bd6JS_02 bd6JS_03 bd6JS_04 bd6JS_05 bd6JS_06 bd6JS_07 '
