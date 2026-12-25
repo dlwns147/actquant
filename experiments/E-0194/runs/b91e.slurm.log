@@ -1,0 +1,10 @@
+START 1798196323 n94
+[lin191] step 4000: median head norm 0.841, largest 28
+[lin191] step 8000: median head norm 0.63, largest 29
+[lin191] ZERO layers 24
+d91_E_0 ok
+[lin191] step 4000: median head norm 0.842, largest 27.7
+[lin191] step 8000: median head norm 0.756, largest 29
+[lin191] ZERO layers 24
+d91_E_1 ok
+EXIT 0 1798198433
