@@ -1,0 +1,19 @@
+START 1798231735 n101
+[br185] done {"wall": 646.1211476325989, "steps": 8164, "rows": 160, "MF": 160, "Tmax": 9216, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.494221210479736, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G59b.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan G59b, 32 texts x 3 lanes x 3 switch times; KV conversions 1536, stored against converted values at most 2.8e-03, slope of stored values 1.155 -> 1.000; state conversions 288; largest |state| in FP16 13.9; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n103_G59b ok
+[br185] done {"wall": 557.8555436134338, "steps": 8164, "rows": 160, "MF": 160, "Tmax": 9216, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.455257892608643, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U2.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan U2, 32 texts x 3 lanes x 3 switch times; KV conversions 3072, stored against converted values at most 2.8e-03, slope of stored values 1.156 -> 1.000; state conversions 288; largest |state| in FP16 13.9; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n103_U2 ok
+[br185] done {"wall": 420.19433856010437, "steps": 8164, "rows": 128, "MF": 128, "Tmax": 9216, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 26.510820865631104, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U3.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan U3, 32 texts x 2 lanes x 3 switch times; KV conversions 1536, stored against converted values at most 2.8e-03, slope of stored values 1.156 -> 1.000; state conversions 192; largest |state| in FP16 13.9; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n103_U3 ok
+[br185] done {"wall": 510.1380293369293, "steps": 8164, "rows": 160, "MF": 160, "Tmax": 9216, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.857346057891846, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U4.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan U4, 32 texts x 3 lanes x 3 switch times; KV conversions 3072, stored against converted values at most 2.8e-03, slope of stored values 1.155 -> 1.000; state conversions 288; largest |state| in FP16 13.9; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n103_U4 ok
+run103r PASS
+EXIT 0 1798233973

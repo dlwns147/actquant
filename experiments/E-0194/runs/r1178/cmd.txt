@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194.sh e106JS 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run106.sh d106_JS_0 d106_JS_1 e35_d6JS '

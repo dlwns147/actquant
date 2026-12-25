@@ -1,0 +1,18 @@
+QUEUED gs14:1 1798232637
+START 1798232637
+[br185] done {"wall": 633.316876411438, "steps": 8191, "rows": 60, "MF": 60, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 18.35900592803955, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 60 rows, plan state 6997856 B; largest ledger 59623264 of M 60245344 (0.9897); state conversions 0; layer switches 363, slope of stored values 1.155 -> 1.000, arena check of 32: worst K 2.5e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+d106_KO_0 ok
+part d106_KO_0 rc 0
+[br185] done {"wall": 633.4415559768677, "steps": 8191, "rows": 60, "MF": 60, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 18.31017780303955, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 60 rows, plan state 6997856 B; largest ledger 59033440 of M 60245344 (0.9799); state conversions 0; layer switches 369, slope of stored values 1.155 -> 1.000, arena check of 32: worst K 2.5e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+d106_KO_1 ok
+part d106_KO_1 rc 0
+[br185] done {"wall": 317.1244547367096, "steps": 8191, "rows": 15, "MF": 15, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 15 rows, plan state 6997856 B; largest ledger 58738528 of M 60245344 (0.9750); state conversions 0; layer switches 34, slope of stored values 1.155 -> 1.000, arena check of 32: worst K 2.5e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+e35_d6KO ok
+part e35_d6KO rc 0
+EXIT 0 1798234284

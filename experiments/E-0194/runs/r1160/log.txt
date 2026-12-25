@@ -47,3 +47,9 @@ part bd6JS_05 rc 0
 [dyn106] ALL CHECKS PASS
 bd6JS_06 ok
 part bd6JS_06 rc 0
+[br185] done {"wall": 596.5363702774048, "steps": 8191, "rows": 88, "MF": 88, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 21.54122018814087, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 88 rows, plan state 6997856 B; largest ledger 58738528 of M 60245344 (0.9750); state conversions 63 (relative squared error, median 0.0845), largest |state| held in FP16 12.8; layer switches 185, slope of stored values 1.155 -> 1.000, arena check of 32: worst K 2.5e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+bd6JS_07 ok
+part bd6JS_07 rc 0
+EXIT 0 1798231609

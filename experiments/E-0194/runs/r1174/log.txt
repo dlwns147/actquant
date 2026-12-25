@@ -37,3 +37,21 @@ n018 lane F at s never: against its own row under dyn106.py, 1470 steps, with ot
 n103_a ok
 run103r PASS
 part n103_s rc 0
+[br185] done {"wall": 1036.21320271492, "steps": 8164, "rows": 160, "MF": 160, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 30.651419162750244, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan HX1017, 32 texts x 3 lanes x 3 switch times; KV conversions 2304, stored against converted values at most 2.8e-03, slope of stored values 1.155 -> 1.000; state conversions 288; largest |state| in FP16 13.9; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n103_HX1017 ok
+run103r PASS
+part n103_HX1017 rc 0
+[br185] done {"wall": 1093.5551471710205, "steps": 8164, "rows": 128, "MF": 128, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 26.543485164642334, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/A2.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan A2, 32 texts x 2 lanes x 3 switch times; KV conversions 1536, stored against converted values at most 2.8e-03, slope of stored values 1.156 -> 1.000; state conversions 192; largest |state| in FP16 13.9; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n103_A2 ok
+run103r PASS
+part n103_A2 rc 0
+[br185] done {"wall": 1101.819384098053, "steps": 8164, "rows": 128, "MF": 128, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 26.54298448562622, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan DB7, 32 texts x 2 lanes x 3 switch times; KV conversions 768, stored against converted values at most 2.8e-03, slope of stored values 1.156 -> 1.000; state conversions 192; largest |state| in FP16 13.9; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n103_DB7 ok
+run103r PASS
+part n103_DB7 rc 0

@@ -1,0 +1,23 @@
+START 1798230955 n101
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 255.23305797576904, "steps": 3911, "rows": 5, "MF": 5, "Tmax": 4096, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 3910}, "hook": false}
+[cmp191] HX1017_u2: head-writes 10278144; percentiles 50 95 100 over heads: guard share [0.0003, 0.0274, 0.5597], codes changed before RSR [0.0123, 0.0435, 0.2987]; share of the correction let through by the grid, percentiles 5 50 95 [0.504, 0.764, 1.036]
+[j105] E: rows 1, largest ledger 59113472 B (budget 36110336 to 36110336; largest share 1.6370), first release never, state under the plan from never, 2-bit blocks at the end 0 [0, 0] of 30 [30, 30]
+[j105] St: rows 1, largest ledger 33081184 B (budget 36110336 to 36110336; largest share 0.9161), first release never, state under the plan from 57 [57, 57], 2-bit blocks at the end 30 [30, 30] of 30 [30, 30]
+[j105] LzS: rows 1, largest ledger 36110336 B (budget 36110336 to 36110336; largest share 1.0000), first release 640 [640, 640], state under the plan from 640 [640, 640], 2-bit blocks at the end 19 [19, 19] of 30 [30, 30], KV 3 -> 2 relative squared error K 0.1211 V 0.1286
+[j105] LzK: rows 1, largest ledger 36110336 B (budget 36110336 to 36110336; largest share 1.0000), first release 640 [640, 640], state under the plan from 768 [768, 768], 2-bit blocks at the end 19 [19, 19] of 30 [30, 30], KV 3 -> 2 relative squared error K 0.1213 V 0.1285
+[j105] W1024h: rows 1, largest ledger 40945504 B (budget 36110336 to 36110336; largest share 1.1339), first release 1024 [1024, 1024], state under the plan from 1024 [1024, 1024], 2-bit blocks at the end 0 [0, 0] of 30 [30, 30]
+[j105] met at [3456] ; mean KL {'E': 0.0, 'St': 0.053630001842975616, 'LzS': 0.028750000521540642, 'LzK': 0.030899999663233757, 'W1024h': 0.025340000167489052} graph {'captured': 1, 'failed': None, 'replays': 3910}
+[j105] FP16 state before the first release: mean KL to the FP32 state 4.44e-04, largest 8.40e-03 (St 5.36e-02)
+[j105] n011: prompt 57, budget 36110336 B, first release 640, state LzS 640 LzK 768, met at 3456, tokens left after it 512
+[j105] largest |state| held in FP16 8.6; stored widths read back 5 times; ALL CHECKS PASS
+j105_s ok
+[br184] done {"wall": 102.09222602844238, "steps": 3911, "rows": 5, "MF": 5, "Tmax": 4096, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 3910}}
+j105_e ok
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[brj190] KV U2 (was U3) arm rsr
+[br185] done {"wall": 117.31905817985535, "steps": 3911, "rows": 5, "MF": 5, "Tmax": 4096, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 3910}, "hook": false}
+j105_t ok
+E against the plain driver: steps 3911 3911 with other log-probabilities (own token, </think>, <|im_end|>, entropy, 4 decimals) 0 PASS
+St against the plain driver: steps 3911 3911 with other log-probabilities (own token, </think>, <|im_end|>, entropy, 4 decimals) 0 PASS
+EXIT 0 1798231515

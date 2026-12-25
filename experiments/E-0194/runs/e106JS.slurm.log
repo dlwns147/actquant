@@ -1,0 +1,14 @@
+START 1798231736 n101
+[br185] done {"wall": 485.9276089668274, "steps": 8191, "rows": 62, "MF": 62, "Tmax": 10240, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 18.58361005783081, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 62 rows, plan state 6997856 B; largest ledger 59033440 of M 60245344 (0.9799); state conversions 62 (relative squared error, median 0.0839), largest |state| held in FP16 12.7; layer switches 373, slope of stored values 1.155 -> 1.000, arena check of 32: worst K 2.5e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+d106_JS_0 ok
+[br185] done {"wall": 352.6253807544708, "steps": 8191, "rows": 61, "MF": 61, "Tmax": 10240, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 18.44983959197998, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 61 rows, plan state 6997856 B; largest ledger 59033440 of M 60245344 (0.9799); state conversions 61 (relative squared error, median 0.0842), largest |state| held in FP16 12.8; layer switches 360, slope of stored values 1.155 -> 1.000, arena check of 32: worst K 2.5e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+d106_JS_1 ok
+[br185] done {"wall": 128.51119089126587, "steps": 6385, "rows": 1, "MF": 1, "Tmax": 9216, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 6384}, "hook": false}
+[dyn106] 1 rows, plan state 6997856 B; largest ledger 58640224 of M 60245344 (0.9734); state conversions 1 (relative squared error, median 0.0838), largest |state| held in FP16 10.1; layer switches 2, slope of stored values 1.155 -> 1.000, arena check of 2: worst K 2.5e-03 V 2.8e-03; graph {'captured': 1, 'failed': None, 'replays': 6384}
+[dyn106] ALL CHECKS PASS
+e35_d6JS ok
+EXIT 0 1798232792
