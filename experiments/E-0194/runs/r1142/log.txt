@@ -9,3 +9,48 @@ START 1798215572
 [rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 50, heads with loss 0, thinking ended 6; writes under the loss, graph minus wanted, over those rows: 0 at most
 n97_Ra_m0 ok
 part n97_Ra_m0 rc 0
+[lin191] step 200: median head norm 0.294, largest 18.6
+[lin191] step 1000: median head norm 0.276, largest 21.5
+[lin191] step 2000: median head norm 0.268, largest 24.1
+[lin191] step 4000: median head norm 0.273, largest 26.8
+[lin191] step 8000: median head norm 0.278, largest 29.6
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law Ra: freed head-writes 302236416, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0228, 0.3809, 0.6578], cos(R, M0) [-0.1873, -0.0493, 0.0261], cos(R, R before) [0.0016, 0.0492, 0.6352]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 50, heads with loss 0, thinking ended 7; writes under the loss, graph minus wanted, over those rows: 0 at most
+n97_Ra_m1 ok
+part n97_Ra_m1 rc 0
+[lin191] step 200: median head norm 0.308, largest 18.5
+[lin191] step 1000: median head norm 0.28, largest 22
+[lin191] step 2000: median head norm 0.283, largest 24.3
+[lin191] step 4000: median head norm 0.26, largest 26.9
+[lin191] step 8000: median head norm 0.273, largest 30.3
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law Ra: freed head-writes 306142464, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0228, 0.3816, 0.6578], cos(R, M0) [-0.1882, -0.0491, 0.0264], cos(R, R before) [0.0017, 0.0498, 0.6349]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 50, heads with loss 0, thinking ended 4; writes under the loss, graph minus wanted, over those rows: 0 at most
+n97_Ra_m2 ok
+part n97_Ra_m2 rc 0
+[lin191] step 200: median head norm 0.286, largest 18.7
+[lin191] step 1000: median head norm 0.282, largest 21.9
+[lin191] step 2000: median head norm 0.273, largest 24
+[lin191] step 4000: median head norm 0.271, largest 27
+[lin191] step 8000: median head norm 0.284, largest 29.9
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law Ra: freed head-writes 303121152, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0228, 0.3812, 0.6518], cos(R, M0) [-0.1875, -0.0498, 0.0258], cos(R, R before) [0.0012, 0.0492, 0.6312]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 50, heads with loss 0, thinking ended 4; writes under the loss, graph minus wanted, over those rows: 0 at most
+n97_Ra_m3 ok
+part n97_Ra_m3 rc 0
+[lin191] step 200: median head norm 0.303, largest 18.4
+[lin191] step 1000: median head norm 0.274, largest 21.7
+[lin191] step 2000: median head norm 0.311, largest 23.8
+[lin191] step 4000: median head norm 0.294, largest 26.7
+[lin191] step 8000: median head norm 0.283, largest 30.2
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law K56: freed head-writes 306527232, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0227, 0.3803, 0.6509], cos(R, M0) [-0.1873, -0.0447, 0.013], cos(R, R before) [0.0017, 0.0486, 0.6262]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 50, heads with loss 0, thinking ended 3; writes under the loss, graph minus wanted, over those rows: 0 at most
+n97_K56_m0 ok
+part n97_K56_m0 rc 0
+[lin191] step 200: median head norm 0.29, largest 18.4
+[lin191] step 1000: median head norm 0.308, largest 22.2
+[lin191] step 2000: median head norm 0.324, largest 24
+[lin191] step 4000: median head norm 0.299, largest 26.8
+[lin191] step 8000: median head norm 0.265, largest 29.6
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law K56: freed head-writes 309424128, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0228, 0.3803, 0.6555], cos(R, M0) [-0.188, -0.045, 0.0127], cos(R, R before) [0.0014, 0.0483, 0.6292]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 50, heads with loss 0, thinking ended 2; writes under the loss, graph minus wanted, over those rows: 0 at most
+n97_K56_m1 ok
+part n97_K56_m1 rc 0

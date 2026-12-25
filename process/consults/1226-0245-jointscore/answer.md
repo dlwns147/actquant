@@ -1,0 +1,26 @@
+**1. Use expected squared error in what the model reads, accumulated over a shared future horizon.** I would test this as a joint allocation score. Its derivation establishes a common unit for KV and state errors. Whether it ranks allocations by downstream usefulness is an empirical question.
+
+For a candidate bit allocation \(b\), replay the same prefixes and continuations with the 4-bit weights fixed, using exact KV and state as the reference. Let \(r_{\ell t}\) be the memory read after the layer’s output projection, where it enters the residual stream. Define
+\[
+D_H(b)=\mathbb E\!\left[\frac1H\sum_{t=1}^H\sum_\ell
+ \frac{\|\hat r_{\ell t}(b)-r_{\ell t}\|_2^2}{s_\ell^2}\right],
+ \qquad s_\ell^2=\mathbb E_{\rm ref}\|r_{\ell t}\|_2^2 .
+\]
+Freeze the normalization on calibration data. The score is dimensionless, in units of squared fractional read error summed over layers per future token. Minimize it under the byte cap. A bit upgrade’s marginal value is the reduction in \(D_H\) per added byte, conditional on the current allocation.
+
+For one attention head with \(p=\mathrm{softmax}(Kq/\sqrt d)\) and \(r=\sum_i p_i v_i\), the direct first-order error at a fixed query is
+\[
+\delta r=\sum_i p_i\delta v_i+
+ \sum_i p_i(v_i-r)\frac{q^\top\delta k_i}{\sqrt d}.
+\]
+A value shift shared by the whole block contributes that shift times the block’s attention mass. For a state head with read \(Mq\), the direct error is \(\delta Mq\). A write injects \(aM+b(A-M)+cE+\epsilon\) using the prompt’s codec coefficients. Propagating that injection through subsequent state updates gives its future read errors. These expressions are signed and first order. The leading score is second order, with both squared mean and variance, \(\mathbb E\|x\|^2=\|\mathbb Ex\|^2+\operatorname{tr}\operatorname{Cov}(x)\). Preserve cross terms when errors reach the same read. Softmax curvature and key–value products also enter the read at second order. Use the linearization to propose allocations and actual paired replays to compare finalists, allowing queries and hidden states to change.
+
+**2. The strongest counterexample is beneficial forgetting.** Exact-state fidelity penalizes extra forgetting even when it improves natural stopping. Enforced-end results support exact state as a reference for solving, with an important exception on hard maths where compensated compression scored 55 versus 53.5 for exact state. Also, the failed squared-gradient and fixed-text loss scores show that plausible local proxies can rank plans poorly. Read error can still overweight changes the rest of the network tolerates and miss effects that emerge only after generated trajectories diverge.
+
+**3. Correct predictable read error first.** The measured state result favors correcting retention gain \(a\) before spending bits. The measured KV result favors correcting common value offsets and checking that the correction transfers across data. Fit constants on calibration data and charge any actual storage overhead. Spend bits on the remaining errors that cause large future read disturbances. This may include residual bias as well as variance. The measured key–value asymmetry is a reason to test value upgrades first.
+
+**4. Replan at block boundaries.** At calibration time, estimate read costs and actual bytes for candidate widths by context length and block age. At runtime, reserve space for new tokens and any conversion workspace, then choose widths for new KV blocks, existing blocks eligible for downshifting, and recurrent heads. Include the effect of requantizing already compressed data. Use a horizon covering the next replanning interval and sample longer lags for recurrent retention. Once the cap cannot fit all entries at minimum width, the no-eviction policy has reached its maximum length.
+
+**5. Try to falsify the approximation cheaply.** Proposed thresholds are experimental choices. On 32 held-out traces, compare predicted and measured \(D_H\) for 12 equal-byte joint allocations, including corrected and uncorrected codecs and different KV–state splits. Reject the allocator if Spearman rank correlation falls below 0.7 or its pick has over 10% more measured error than the best tested candidate. Then run paired generation against the strongest equal-byte baseline, with natural and enforced endings, separately scoring answer correctness and completion. Require at least a two-point enforced-end accuracy gain with a paired 95% confidence interval excluding zero, and rule out natural-end accuracy and completion regressions larger than two points. Accuracy stays outside the allocation score.
+
+**6. At 8,192 tokens, joint bit allocation is a low priority.** The state lever buys about 187 tokens at KV3, while KV3→KV2 frees about 18 MB with a substantial measured quality cost. Joint allocation is worth testing near the memory boundary where a 1.25 MB state change can keep consequential KV blocks at 3 bits, or at shorter contexts where state is a larger share of cache memory. With independent states per sequence, batching multiplies both costs, so the relevant quantity is memory per active sequence and how close its context is to that boundary.

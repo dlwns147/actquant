@@ -1,0 +1,10 @@
+QUEUED gs14:0 1798218519
+START 1798218677
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 572749056; percentiles 50 95 100 over heads: guard share [0.0004, 0.0366, 0.5577], codes changed before RSR [0.0127, 0.044, 0.2186]; share of the correction let through by the grid, percentiles 5 50 95 [0.572, 0.762, 0.99]
+d88_V_0 ok
+part d88_V_0 rc 0
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 573486336; percentiles 50 95 100 over heads: guard share [0.0004, 0.0357, 0.5437], codes changed before RSR [0.0126, 0.044, 0.2186]; share of the correction let through by the grid, percentiles 5 50 95 [0.569, 0.761, 0.993]
+d88_V_1 ok
+part d88_V_1 rc 0

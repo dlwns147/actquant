@@ -1,1 +1,6 @@
 QUEUED gs14:0 1798216037
+START 1798218439
+[res194] layers 24 steps 6788 scaled 6788 to 6788; arms {'K56': 6}
+e35_HK ok
+part e35_HK rc 0
+EXIT 0 1798218676

@@ -190,3 +190,9 @@
 - 2026-12-26 01:27 user: "그니까 아직도 휴리스틱 방법말고는 해결책이 없나? 왜지? 지금 좀 오래 여기 묶였는데" -> reading: too long on 7 MB head by head; say what the non-heuristic solution is and why it does not beat, and move to where a method can win [for: D1; question, how to work]
 
 - 2026-12-26 01:41 user: "그니까 이렇게 답을 길게 하냐 여부만 가지고 결정해도 되는거냐고" ; "너무 출력을 길게 한다에 집중이 된 해결방법인데 이거만 문제인게 아니잖아" -> reading: finishing / output length must not be the axis of the cause or of the solution; solving, constraint keeping and answer writing count by themselves; judge under one enforced end and by failure type [for: D1; direction]
+
+- 2026-12-26 02:39 user: "그니까 kv state joint quant 에서 어떤 근본적인 score 나 방법을 사용할지를 찾는게 근본적인 목표고, state 쪽 근본원인을 찾으라 한것도 그런 요인으로 계속 시간 쓰게 한거임, 근데 지금 단순히 출력을 긴게 한다는 요인 하나만으로 이런 score, 방법을 결정하는 건 조금 휴리스틱함, KV 쪽 진행은 actquant/subset 쪽에 진행을 맞겼는데 확인해봐 한번" -> reading: the main goal is a principled score / method for JOINT KV + state quantization; the state cause was asked for as its ground; output length alone must not decide the score. The KV side is run in actquant/subset (another session): read it, do not edit it [for: D1; direction]
+
+- 2026-12-26 02:41 user: "내가보기엔 gradient 가 사실 recurrent 한 움직임을 반영하는데 가장 간단하고 효과적이여서 score 로 쓰잖아, 근데 gradient 를 쓰지 않는다면 어떤게 문제라서 쓰지 않고 그에 따라 우리는 해결책으로 이걸 쓴다고 보이는것도 중요할듯" -> reading: the argument of the method must be: gradient is the natural score for a recurrence -> its measured failure and why -> our quantity repairs exactly that; if gradient does not fail, use it [for: D1; direction]
+
+- 2026-12-26 02:44 user: "출력을 끝내지 못한다 자체로 어떤 score 나 탐색 방법을 만드는 건 좀 휴리스틱할 수 잇음 물론 그게 중요한 원인일 순 있겠지만 어떤 근본적이고 수학적인 모델링 같은게 제얀되어야 함" / "아 SJqtopics 쪽이 KV 쪽 진행임" -> reading: the score / search must come from a mathematical model of the error in KV and state, not from the symptom 'does not end' (which stays evidence to explain); the KV side is /login2-data/leesangjun/SJ/qtopics (E-0572), read only [for: D1; direction]

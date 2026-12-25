@@ -9,7 +9,7 @@ def nat(a):
     for k in KS: J=json.load(open(R+f'fz8_{a}_{k}.json'));S.update({x['group']:x for x in J['rows']});G.update({r['group']:r for r in slim(E+f'fz8_{a}_{k}.jsonl')})
     assert len(S)==len(G)==746,(a,len(S),len(G));return S,G,J['plan']
 if sys.argv[1]=='end':
-    for a in('D','A'):
+    for a in(sys.argv[2:] or('D','A')):
         S,G,p=nat(a);o=[]
         for k,g in G.items():
             h=list(g['gen'])
@@ -21,7 +21,7 @@ from transformers import AutoTokenizer
 T=AutoTokenizer.from_pretrained(B+'models/q35_4b_w4awqclipstd_bf16')
 def tail(m): return [TE]+T.encode('\n\n{\n    "reasoning": "As worked out above.",\n    "solution": {\n        "House 1": {\n            "'+m['gold']['header'][1]+'": "',add_special_tokens=False)
 SP={x['group']:x for k in KS for x in json.load(open(R+f'fz8_D_{k}.json'))['rows']};assert len(SP)==746
-for q,n,p in(('X','fzHX','HX1017'),('H','fzHC','HX1017'),('D','fzDB7','DB7'),('A','fzA2u','A2')):
+for q,n,p in(('X','fzHX','HX1017'),('H','fzHC','HX1017'),('D','fzDB7','DB7'),('A','fzA2u','A2'),('V','fzDB7v','DB7')):
     if q not in sys.argv[2:]: continue
     if q in'XH': g={r['id']:(r['gen_ids'],r['seed']) for t in('math','zebra') for r in map(json.loads,open(E+f'results/rows_{n}_{t}.jsonl'))}
     else:

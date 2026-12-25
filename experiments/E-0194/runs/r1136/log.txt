@@ -12,3 +12,12 @@ part fz8_V_01 rc 0
 [cmp191] DB7_u2: head-writes 333972480; percentiles 50 95 100 over heads: guard share [0.0005, 0.0406, 0.7128], codes changed before RSR [0.0138, 0.0474, 0.216]; share of the correction let through by the grid, percentiles 5 50 95 [0.585, 0.765, 0.996]
 fz8_V_02 ok
 part fz8_V_02 rc 0
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 351903744; percentiles 50 95 100 over heads: guard share [0.0005, 0.0403, 0.7028], codes changed before RSR [0.0138, 0.0478, 0.2159]; share of the correction let through by the grid, percentiles 5 50 95 [0.586, 0.765, 0.995]
+fz8_V_03 ok
+part fz8_V_03 rc 0
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 343149312; percentiles 50 95 100 over heads: guard share [0.0005, 0.0396, 0.6834], codes changed before RSR [0.0136, 0.0472, 0.2157]; share of the correction let through by the grid, percentiles 5 50 95 [0.587, 0.764, 0.994]
+fz8_V_04 ok
+part fz8_V_04 rc 0
+EXIT 0 1798218438
