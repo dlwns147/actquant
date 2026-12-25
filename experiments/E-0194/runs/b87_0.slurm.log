@@ -1,0 +1,11 @@
+START 1798187481 n97
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 448094976; percentiles 50 95 100 over heads: guard share [0.0004, 0.0388, 0.6411], codes changed before RSR [0.013, 0.0463, 0.2163]; share of the correction let through by the grid, percentiles 5 50 95 [0.58, 0.762, 0.994]
+d87_V_0 ok
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 446817024; percentiles 50 95 100 over heads: guard share [0.0004, 0.039, 0.6408], codes changed before RSR [0.0129, 0.0462, 0.2165]; share of the correction let through by the grid, percentiles 5 50 95 [0.579, 0.76, 0.992]
+d87_V_1 ok
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 442563072; percentiles 50 95 100 over heads: guard share [0.0004, 0.0392, 0.6701], codes changed before RSR [0.0131, 0.0466, 0.2159]; share of the correction let through by the grid, percentiles 5 50 95 [0.578, 0.762, 0.993]
+d87_V_2 ok
+EXIT 0 1798189919

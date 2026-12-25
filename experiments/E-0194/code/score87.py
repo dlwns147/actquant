@@ -26,7 +26,7 @@ if sys.argv[1]=='grade':
         v={u['id']:100.*(u['value']>0) for u in map(json.loads,open(f'{od}/pu_d87{a}_{t}.jsonl'))};assert len(v)==len(w);out.setdefault(a,{}).update({t+'|'+k:x for k,x in v.items()})
     json.dump(dict(forced=out,info={'|'.join(k):v for k,v in info.items()}),open(od+'/d87_forced.json','w'));print('graded',{a:len(v) for a,v in out.items()});sys.exit()
 f=os.path.dirname(os.path.abspath(__file__))+'/score80.py';s=S0=open(f).read();sys.argv=['x','read'];exec(s[s.index('import sys'):s.index("G={a:arm(")].replace('__file__',repr(f)));exec(S0[S0.index('def c(d)'):S0.index('for n,I in(')])
-F=json.load(open(od+'/d87_forced.json'));print('forced: number, answers not closed',F['info']);F=F['forced'];F.update({k:v for k,v in json.load(open(od+'/d85_forced.json'))['forced'].items() if k in('HC','HC2')});AR={a:z for a,z in AR.items() if all(n in F for n in z)}
+F=json.load(open(od+'/d87_forced.json'));print('forced: number, answers not closed',F['info']);F=F['forced'];F.update({k:v for k,v in json.load(open(od+'/d85_forced.json'))['forced'].items() if k in('HC','HC2')});AR={a:z for a,z in AR.items() if all(n in F for n in z) and (a!='DB7v' or len(F['DB7v'])==224)};[F.pop(n) for n in ('DB7v',) if n in F and len(F[n])<224]
 def nat(n):
     o={};dd=dict(RSR=A+'E-0190/results/s2',DBR=A+'E-0190/results/s3').get(n,od)
     for z in('','_e35'):

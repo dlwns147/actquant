@@ -1,0 +1,11 @@
+QUEUED gs14:2 1798189151
+START 1798189151
+fz8_D_02 ok
+part fz8_D_02 rc 0
+[cmp191] constants A2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] A2: head-writes 307463424; percentiles 50 95 100 over heads: guard share [0.0015, 0.037, 0.835], codes changed before RSR [0.0166, 0.0513, 0.2204]; share of the correction let through by the grid, percentiles 5 50 95 [0.55, 0.79, 1.036]
+fz8_A_02 ok
+part fz8_A_02 rc 0
+fz8_D_m1 ok
+part fz8_D_m1 rc 0
+EXIT 0 1798191105

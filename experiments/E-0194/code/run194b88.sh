@@ -1,0 +1,6 @@
+#!/bin/bash
+# run194b88.sh SPEC...: step 88, never-used items to 8,192 tokens: fz8_D_k (DB7 deployed, br190.py), fz8_A_k (A2 + compensation = A2u, cmp191.py); d88_{X,H,D,A}_i forced answers (HX1017, HC, DB7, A2u); e88_{D,A} end rule -> E-0194/b/SPEC.jsonl. Settings of RSR
+set -u; A=/SSD/actquant_rloop; C=$A/work/rloop/experiments; cd $A/E-0191 || exit 2; [ "${E170_DM:-}" = 1 ] || exit 2; O=$A/E-0194/b; mkdir -p $O logs; rc=0
+for j in "$@"; do L=logs/$j.log; S=specs/$j.json; unset E191_CMP; q=${j#*_}; q=${q%%_*}
+case $q in X) P=$C/E-0190/code/br190.py; export E168_PLAN=$A/E-0183/plans/HX1017.pt;; H) P=$C/E-0191/code/cmp191.py; export E168_PLAN=$A/E-0183/plans/HX1017.pt E191_CMP=HX1017_u2;; D) P=$C/E-0190/code/br190.py; export E168_PLAN=$A/E-0189/plans/DB7.pt;; A) P=$C/E-0191/code/cmp191.py; export E168_PLAN=$A/E-0194/A2.pt E191_CMP=A2;; *) exit 3;; esac
+( export E190_LAM=32 E190_EPS=0.2 PYTHONPATH=$C/E-0194/code:$C/E-0191/code:$C/E-0190/code:${PYTHONPATH:-} TRITON_CACHE_DIR=/tmp/triton_194b88_${CUDA_VISIBLE_DEVICES:-0} E93_MF=$(python3 -c "import json;print(len(json.load(open('$S'))['rows']))"); python -u $P --spec $S --out $O/$j.jsonl > $L 2>&1 ) && { grep "cmp191\]\|br190\] done" $L | tail -n 2 | cut -c1-300; echo "$j ok"; } || { rc=1; tail -n 15 $L | cut -c1-500; echo "$j FAIL"; }; done; exit $rc

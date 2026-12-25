@@ -1,2 +1,8 @@
 QUEUED gs14:3 1798187865
 START 1798187865
+[lin191] step 4000: median head norm 0.651, largest 21
+[lin191] step 8000: median head norm 0.608, largest 35.4
+[lin191] ZERO layers 24
+t87r_3 ok
+part 3 rc 0
+EXIT 0 1798188930

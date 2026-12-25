@@ -1716,3 +1716,22 @@
 - 2026-12-25 17:37 run E-0194-r1045 started (1 GPU x 0.4 h, code taken when it starts): step 87 exact reader part 3
 - 2026-12-25 17:37 result r1039: step 87 primary, 634 items, seed 1, right within 8,192: HX1017 - DB7 (both as deployed, 7 MB) natural 73.9 (two seeds) / 52.2: +21.8 [18.5, 25.2]; one enforced deadline 90.5 / 87.1: +3.6 [1.9, 5.5]; change -18.1 [-21.9, -14.5]: frozen MORE THAN STOPPING, about 5/6 of the lead is stopping; the rest sits in 163 items both had to be forced on (109 vs 90)
 - 2026-12-25 17:37 partner p38 read whole, TAKEN (own answer codec could be mistaken for solving; split by who was forced; exact reader). Step 87 primary read from the complete HX and DB7 parts (step87a.txt); DB7v and REF still to come, read by the same script. Exact reader launched on gs14 0-3.
+- 2026-12-25 17:59 run E-0194-r1046 started (1 GPU x 0.8 h, code taken when it starts): step 88 never-used, to 8,192: fz8_D_00 fz8_A_00 fz8_D_01
+- 2026-12-25 17:59 run E-0194-r1047 started (1 GPU x 0.8 h, code taken when it starts): step 88 never-used, to 8,192: fz8_D_m0 fz8_A_m0 fz8_A_01
+- 2026-12-25 17:59 run E-0194-r1048 started (1 GPU x 0.8 h, code taken when it starts): step 88 never-used, to 8,192: fz8_D_02 fz8_A_02 fz8_D_m1
+- 2026-12-25 17:59 run E-0194-r1049 started (1 GPU x 0.8 h, code taken when it starts): step 88 never-used, to 8,192: fz8_D_03 fz8_A_03 fz8_A_m1
+- 2026-12-25 17:59 run E-0194-r1050 started (1 GPU x 0.8 h, code 04f364fea1ae2fea): step 88 never-used, to 8,192: fz8_D_04 fz8_A_04 [gs14 passed over: gs14 0-3 hold the other parts of step 88; gs15 paused user 12-21: not used for now]
+- 2026-12-25 17:59 run E-0194-r1051 started (1 GPU x 0.8 h, code 04f364fea1ae2fea): step 88 never-used, to 8,192: fz8_D_05 fz8_A_05 [gs14 passed over: gs14 0-3 hold the other parts of step 88; gs15 paused user 12-21: not used for now]
+- 2026-12-25 17:59 run E-0194-r1052 started (1 GPU x 0.8 h, code 04f364fea1ae2fea): step 88 never-used, to 8,192: fz8_D_06 fz8_A_06 [gs14 passed over: gs14 0-3 hold the other parts of step 88; gs15 paused user 12-21: not used for now]
+- 2026-12-25 17:59 run E-0194-r1053 started (1 GPU x 0.8 h, code 04f364fea1ae2fea): step 88 never-used, to 8,192: fz8_D_m2 fz8_A_m2 [gs14 passed over: gs14 0-3 hold the other parts of step 88; gs15 paused user 12-21: not used for now]
+- 2026-12-25 17:59 run E-0194-r1054 started (1 GPU x 0.8 h, code 04f364fea1ae2fea): step 88 never-used, to 8,192: fz8_D_m3 fz8_A_m3 [gs14 passed over: gs14 0-3 hold the other parts of step 88; gs15 paused user 12-21: not used for now]
+- 2026-12-25 17:59 result r1045: step 87: exact reader on the 163 items both forced: HX1017 - DB7 +15 items [7, 23] (own codecs +19 [11, 28]): frozen THE THINKING. Uncompressed original under the same deadline 93.8: HC -2.2 [-3.4, -1.1], HX1017 -3.4 [-4.8, -2.1], 5 to 6 houses HC -9.9 [-14.8, -5.3]
+- 2026-12-25 17:59 exact reader and REF read (step87r.txt, step87b.txt; DB7v's row of the first print was partial, two of three parts missing, and is not used; score87.py now leaves it out until complete). Step 88 frozen (never-used items: cause and remedy) and launched on gs14 0-3 and Slurm.
+- 2026-12-25 18:13 result r1040: step 87, DB7 + compensation (one seed) against HC, right within 8,192: natural -14.7 [-17.7, -11.7], one deadline -2.5 [-4.1, -0.9] (89.3 / 91.8): with compensated writes too about five sixths of the lead is stopping
+- 2026-12-25 18:13 DB7v read (step87.txt): natural -14.7, deadline -2.5 against HC. mk88.py (end rule, forced specs) ready for step 88.
+- 2026-12-25 18:32 run E-0194-r1055 started (1 GPU x 0.7 h, code taken when it starts): step 88 deadline: d88_X_0 d88_X_1 d88_X_2 d88_X_3
+- 2026-12-25 18:32 run E-0194-r1056 started (1 GPU x 0.7 h, code taken when it starts): step 88 deadline: d88_H_0 d88_H_1
+- 2026-12-25 18:32 run E-0194-r1057 started (1 GPU x 0.7 h, code taken when it starts): step 88 deadline: d88_H_2
+- 2026-12-25 18:38 run E-0194-r1058 started (1 GPU x 0.5 h, code taken when it starts): step 87 corrected exact reader parts 0 1
+- 2026-12-25 18:38 run E-0194-r1059 started (1 GPU x 0.5 h, code taken when it starts): step 87 corrected exact reader parts 2 3
+- 2026-12-25 18:38 partner p39 read whole, TAKEN after checking the driver: my slip (mk77.py's pattern copied into mk87r.py). Corrected reader launched (gs14 3 and 1). Step 88 unchanged.

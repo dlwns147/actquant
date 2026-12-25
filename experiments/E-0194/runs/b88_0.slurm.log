@@ -1,0 +1,6 @@
+START 1798189650 n97
+fz8_D_04 ok
+[cmp191] constants A2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] A2: head-writes 325234944; percentiles 50 95 100 over heads: guard share [0.0015, 0.0364, 0.8331], codes changed before RSR [0.0165, 0.0511, 0.2209]; share of the correction let through by the grid, percentiles 5 50 95 [0.553, 0.79, 1.037]
+fz8_A_04 ok
+EXIT 0 1798191060

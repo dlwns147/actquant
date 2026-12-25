@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 1 run194b88.sh fz8_D_m0 fz8_A_m0 fz8_A_01
