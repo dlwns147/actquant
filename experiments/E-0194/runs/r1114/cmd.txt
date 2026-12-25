@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14x.sh 3 run194t96b.sh 't96_?_' ZERO D0r H0r K56 F16 Ra Rb D0c H0c Rac Rbc
