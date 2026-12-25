@@ -184,3 +184,9 @@
 - 2026-12-24 10:47 · user: "근본 원인을 계속 찾고 해결책도 그에 맞게 찾아" (again) -> reading: unchanged order: keep on the root cause of the best plan, then the solution that follows from it [for: D1; direction + how to work]
 - 2026-12-25 12:58 · user: "16k, 32k에 맞춘느거 로 나눠서 보면되지 않나? 32k도 많으니까 지금은 더 적은 거 위주로 분석하고" -> reading: class items by whether the original model finishes within 16K or needs 32K, analyse the shorter class first, no 32K runs now [for: D1; how to work]
 - 2026-12-25 user: "그니까 그런 헤드를 어떤 스코어 혹은 탐색 방법으로 찾을 건데" ; "근본적인 원인을 찾고 거기에 대한 근본적인 해결책을 찾아야지" -> reading: a head score plus a deadline is a work-around; the solution must act on the cause itself. [for: D1; direction]
+
+- 2026-12-26 01:06 user: "기존 연구에서 나왔던 거를 우리만의 스코어 , 방법 등을 사용할 수 있으면 기여가 될수 있지 않나? 연구 진행 상황 설명해봐" -> reading: a known phenomenon or part may be used if our own score / method on it wins; the contribution is then the score and what it gains at equal memory over the published one [for: all; question]
+
+- 2026-12-26 01:27 user: "그니까 아직도 휴리스틱 방법말고는 해결책이 없나? 왜지? 지금 좀 오래 여기 묶였는데" -> reading: too long on 7 MB head by head; say what the non-heuristic solution is and why it does not beat, and move to where a method can win [for: D1; question, how to work]
+
+- 2026-12-26 01:41 user: "그니까 이렇게 답을 길게 하냐 여부만 가지고 결정해도 되는거냐고" ; "너무 출력을 길게 한다에 집중이 된 해결방법인데 이거만 문제인게 아니잖아" -> reading: finishing / output length must not be the axis of the cause or of the solution; solving, constraint keeping and answer writing count by themselves; judge under one enforced end and by failure type [for: D1; direction]

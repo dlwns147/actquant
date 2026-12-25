@@ -1,0 +1,2 @@
+Method: On fixed text from a full-precision recurrent language model, measure which head and bit-width choices cause large drops in probability for tokens the model was confident about, especially tokens that close open structures. If held-out tests with the deployed quantizer confirm that these drops track failures, use them as a cost when choosing per-head state bit widths under a memory budget, with a separate rule for ending reasoning.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

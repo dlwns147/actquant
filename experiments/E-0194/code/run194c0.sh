@@ -1,0 +1,5 @@
+#!/bin/bash
+# run194c0.sh SPEC... (step 100; = the A2 case of run194b99.sh): bS64_KK bG64_KK bS59_KK bG59_KK, e35_ARM, d100_ARM_i: plan E-0194/ARMb.pt + compensation ARMb -> E-0194/b/NAME.jsonl. Settings of RSR
+set -u; A=/SSD/actquant_rloop; C=$A/work/rloop/experiments; cd $A/E-0191 || exit 2; [ "${E170_DM:-}" = 1 ] || exit 2; O=$A/E-0194/b; mkdir -p $O logs; rc=0
+for j in "$@"; do L=logs/$j.log; S=specs/$j.json; q=$(echo $j | grep -o "[SG]\(64\|59\)"); [ -n "$q" ] || exit 3; export E168_PLAN=$A/E-0194/${q}b.pt E191_CMP=${q}b
+( export E190_LAM=32 E190_EPS=0.2 PYTHONPATH=$C/E-0194/code:$C/E-0191/code:$C/E-0190/code:${PYTHONPATH:-} TRITON_CACHE_DIR=/tmp/triton_194c0_${q}_${CUDA_VISIBLE_DEVICES:-0} E93_MF=$(python3 -c "import json;print(len(json.load(open('$S'))['rows']))"); python -u $C/E-0191/code/cmp191.py --spec $S --out $O/${j#b}.jsonl > $L 2>&1 ) && { grep "cmp191\]\|br190\] done" $L | tail -n 2 | cut -c1-300; echo "$j ok"; } || { rc=1; tail -n 15 $L | cut -c1-500; echo "$j FAIL"; }; done; exit $rc

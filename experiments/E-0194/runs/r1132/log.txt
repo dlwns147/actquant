@@ -9,3 +9,19 @@ part bHK_01 rc 0
 [res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 78}
 bHK_02 ok
 part bHK_02 rc 0
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 78}
+bHK_03 ok
+part bHK_03 rc 0
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 78}
+bHK_04 ok
+part bHK_04 rc 0
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 78}
+bHK_05 ok
+part bHK_05 rc 0
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 78}
+bHK_06 ok
+part bHK_06 rc 0
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 88}
+bHK_07 ok
+part bHK_07 rc 0
+EXIT 0 1798215876

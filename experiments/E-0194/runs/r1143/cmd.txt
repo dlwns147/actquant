@@ -1,0 +1,1 @@
+bash -c 'bash experiments/E-0194/code/gs14b.sh 3 run194b99.sh fz8_V_m1 fz8_V_m2 fz8_V_m3; a=$?; bash experiments/E-0194/code/gs14b.sh 3 run194b92.sh n97_F16_m0 n97_F16_m1 n97_F16_m2 n97_F16_m3 && exit $a'

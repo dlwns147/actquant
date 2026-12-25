@@ -1,1 +1,1 @@
-{"at": 549402, "last": "E-0194-r1123 started (1 GPU x 0.8 h, code 9123b0a37499a52b): step 93 deadline: n93_ZERO_d2 n93_ZERO_d3 [gs14 passed over: gs14:0-3 taken by steps 92, 93, 96; gs15 paused user 12-21: not used for now]\n"}
+{"at": 559587, "last": "-12-26 00:42 My slip: r1134 doubled K56 of step 97, which had just started on Slurm (r1126, r1127); stopped within a minute, no output. F16 moved instead (r1128, r1129 withdrawn unstarted) to gs14:1.\n"}

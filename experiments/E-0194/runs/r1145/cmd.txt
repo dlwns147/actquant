@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 0 run194c0.sh bS64_00 bS64_01 bS64_02 bS64_03 bS64_04 bS64_05 bS64_06 bS64_07

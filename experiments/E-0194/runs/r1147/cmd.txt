@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 2 run194c0.sh bS59_00 bS59_01 bS59_02 bS59_03 bS59_04 bS59_05 bS59_06 bS59_07

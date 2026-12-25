@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 1 run194c0.sh bG64_00 bG64_01 bG64_02 bG64_03 bG64_04 bG64_05 bG64_06 bG64_07
