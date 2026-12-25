@@ -1,0 +1,6 @@
+START 1798181154 n94
+[rcmp194] rows 78, heads with loss 187, thinking ended 68; writes under the loss, graph minus wanted, over those rows: 0 at most
+bA2R_02 ok
+[rcmp194] rows 78, heads with loss 187, thinking ended 71; writes under the loss, graph minus wanted, over those rows: 0 at most
+bA2R_03 ok
+EXIT 0 1798183554

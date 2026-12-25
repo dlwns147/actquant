@@ -1,0 +1,29 @@
+START 1798180314 n94
+[lin191] step 200: median head norm 0.546, largest 20.7
+[lin191] step 1000: median head norm 0.543, largest 20.7
+[lin191] step 2000: median head norm 0.543, largest 20.7
+[lin191] step 4000: median head norm 0.542, largest 20.7
+[lin191] step 8000: median head norm 0.533, largest 20.7
+[mix70] s b83_NM (heads law / codec / rand of all 24 layers: [256, 512, 0]) seed 0 entry auto law A2U: freed head-writes 79489024, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0916, 0.2343, 0.4245], cos(R, M0) [-0.0891, -0.0346, 0.0268], cos(R, R before) [0.0126, 0.1737, 0.6481]
+[rmix83] map b83_NM: heads s = 0 / between / 1: 256 0 512; rows 78, heads with loss 187, thinking ended 68; writes under the loss, graph minus wanted, over those rows: 0 at most
+[rmix83] mean loss applied per write to the column scales, heads with s = 0: sum per row -3.492 (wanted -3.492), largest miss of a head 2.2e-04; the others: sum per row -4.722 (wanted -4.722), largest miss of a head 5.3e-05
+bNM_05 ok
+[lin191] step 200: median head norm 0.359, largest 20.4
+[lin191] step 1000: median head norm 0.381, largest 24.3
+[lin191] step 2000: median head norm 0.365, largest 27.7
+[lin191] step 4000: median head norm 0.377, largest 31.5
+[lin191] step 8000: median head norm 0.377, largest 32.7
+[mix70] s b83_NE (heads law / codec / rand of all 24 layers: [256, 512, 0]) seed 0 entry auto law A2U: freed head-writes 158540800, mean s +0.5000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0132, 0.2773, 0.8056], cos(R, M0) [-0.118, -0.0105, 0.0255], cos(R, R before) [-0.0039, 0.0374, 0.6262]
+[rmix83] map b83_NE: heads s = 0 / between / 1: 256 0 512; rows 78, heads with loss 187, thinking ended 71; writes under the loss, graph minus wanted, over those rows: 0 at most
+[rmix83] mean loss applied per write to the column scales, heads with s = 0: sum per row -3.559 (wanted -3.559), largest miss of a head 5.0e-05; the others: sum per row -4.655 (wanted -4.655), largest miss of a head 2.3e-04
+bNE_05 ok
+[lin191] step 200: median head norm 0.257, largest 20
+[lin191] step 1000: median head norm 0.247, largest 22.4
+[lin191] step 2000: median head norm 0.234, largest 24.3
+[lin191] step 4000: median head norm 0.208, largest 26.4
+[lin191] step 8000: median head norm 0.203, largest 26.5
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law A2U: freed head-writes 237149184, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0243, 0.2576, 0.7261], cos(R, M0) [-0.112, -0.0254, 0.025], cos(R, R before) [-0.0004, 0.1202, 0.6589]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 78, heads with loss 187, thinking ended 68; writes under the loss, graph minus wanted, over those rows: 0 at most
+[rmix83] mean loss applied per write to the column scales, heads with s = 0: sum per row -8.214 (wanted -8.214), largest miss of a head 2.2e-04; the others: sum per row 0.000 (wanted 0.000), largest miss of a head 0.0e+00
+bNA_05 ok
+EXIT 0 1798183394
