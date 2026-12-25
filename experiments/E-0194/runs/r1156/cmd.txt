@@ -1,0 +1,1 @@
+env PART=RTX6000ADA EXCL= bash experiments/E-0194/code/sjobcmd194.sh p102t 'WIN=64 bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run102p.sh p75_t-0-2'

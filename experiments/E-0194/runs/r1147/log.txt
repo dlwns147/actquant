@@ -1,1 +1,10 @@
 QUEUED gs14:2 1798216038
+START 1798222031
+[cmp191] constants S59b: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] S59b: head-writes 456237312; percentiles 50 95 100 over heads: guard share [0.0007, 0.0354, 0.8818], codes changed before RSR [0.0119, 0.0515, 0.2203]; share of the correction let through by the grid, percentiles 5 50 95 [0.541, 0.748, 0.89]
+bS59_00 ok
+part bS59_00 rc 0
+[cmp191] constants S59b: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] S59b: head-writes 441434880; percentiles 50 95 100 over heads: guard share [0.0006, 0.0338, 0.8686], codes changed before RSR [0.0115, 0.0505, 0.2184]; share of the correction let through by the grid, percentiles 5 50 95 [0.537, 0.748, 0.88]
+bS59_01 ok
+part bS59_01 rc 0

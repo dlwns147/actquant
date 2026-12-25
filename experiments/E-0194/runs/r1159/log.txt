@@ -1,0 +1,18 @@
+QUEUED gs14:0 1798224048
+START 1798224048
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 58.47343373298645, "steps": 1479, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1478}, "hook": false}
+[cmp191] HX1017_u2: head-writes 4434432; percentiles 50 95 100 over heads: guard share [0.0003, 0.0266, 0.5412], codes changed before RSR [0.0133, 0.0425, 0.2967]; share of the correction let through by the grid, percentiles 5 50 95 [0.554, 0.768, 1.033]
+[r104] texts 1, positions to 1536; mean KL per arm {'E': 0.0, 'P': 0.031980000436306, 'W0': 0.031980000436306, 'W256': 0.02490999922156334, 'W512': 0.019009999930858612, 'W1024': 0.005289999768137932} graph {'captured': 1, 'failed': None, 'replays': 1478}
+[r104] W256 before the switch: mean KL to E 0.00e+00 (P 3.20e-02), largest read difference 0.0e+00
+[r104] W512 before the switch: mean KL to E 0.00e+00 (P 3.20e-02), largest read difference 0.0e+00
+[r104] W1024 before the switch: mean KL to E 0.00e+00 (P 3.20e-02), largest read difference 0.0e+00
+[r104] W0: bytes that differ from the prefill's own codes [0]; mean |KL W0 - KL P| 0.00e+00
+[r104] ALL CHECKS PASS
+r104_s ok
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 54.944196701049805, "steps": 1479, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1478}, "hook": false}
+[cmp191] HX1017_u2: head-writes 6815232; percentiles 50 95 100 over heads: guard share [0.0007, 0.0264, 0.5423], codes changed before RSR [0.0136, 0.043, 0.2967]; share of the correction let through by the grid, percentiles 5 50 95 [0.578, 0.776, 1.036]
+r104_d ok
+P against the plain deployed driver: steps 1479 with other log-probabilities (own token, </think>, <|im_end|>, entropy, 4 decimals) 0 PASS
+part r104_s rc 0

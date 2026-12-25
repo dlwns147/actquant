@@ -1,0 +1,28 @@
+START 1798220695 n83
+Loaded image: actquant:tf5-gs15
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:01<12:54,  1.82s/it]Loading weights:  11%|█         | 45/426 [00:01<00:11, 31.93it/s]Loading weights:  15%|█▌        | 66/426 [00:02<00:12, 28.09it/s]Loading weights:  19%|█▉        | 80/426 [00:03<00:10, 31.80it/s]Loading weights:  22%|██▏       | 93/426 [00:03<00:09, 35.90it/s]Loading weights:  24%|██▎       | 101/426 [00:03<00:09, 34.88it/s]Loading weights:  27%|██▋       | 115/426 [00:03<00:06, 45.06it/s]Loading weights:  29%|██▉       | 124/426 [00:03<00:07, 41.86it/s]Loading weights:  31%|███       | 133/426 [00:04<00:06, 47.23it/s]Loadi
+objective N labels draw J [-167.00637817 -119.29534912] places of Wait [1, 0] 57 s, peak 19.4 GB, samples [31.0, 30.0]
+layer 15 text 0 write 216 head 21 2 bit: <L,R> +0.66802; central differences at eps [(0.03, np.float64(0.67342)), (0.1, np.float64(0.66757)), (0.3, np.float64(0.66826)), (1.0, np.float64(0.66812))]
+layer 15 text 0 write 216 head 21 2 bit: <L,e> +0.69524; central differences at eps [(0.03, np.float64(0.69784)), (0.1, np.float64(0.69611)), (0.3, np.float64(0.6955)), (1.0, np.float64(0.6953))]
+layer 14 text 0 write 200 head 1 3 bit: <L,R> -0.18266; central differences at eps [(0.03, np.float64(-0.18692)), (0.1, np.float64(-0.18288)), (0.3, np.float64(-0.18318)), (1.0, np.float64(-0.1824))]
+layer 14 text 0 write 200 head 1 3 bit: <L,e> -0.17710; central differences at eps [(0.03, np.float64(-0.1826)), (0.1, np.float64(-0.17708)), (0.3, np.float64(-0.17766)), (1.0, np.float64(-0.17706))]
+layer 16 text 1 write 88 head 16 4 bit: <L,R> +0.08965; central differences at eps [(0.03, np.float64(0.08926)), (0.1, np.float64(0.08987)), (0.3, np.float64(0.0899)), (1.0, np.float64(0.08958))]
+layer 16 text 1 write 88 head 16 4 bit: <L,e> +0.08907; central differences at eps [(0.03, np.float64(0.08698)), (0.1, np.float64(0.08995)), (0.3, np.float64(0.08926)), (1.0, np.float64(0.08903))]
+test-p75_t ok
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py", line 512, in checkpoint
+    ret = function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price75.py", line 116, in <lambda>
+    G.fw=fw;G.tail=lambda m,h,y:tail(G,m,h,y);G.Scan=types.SimpleNamespace(apply=lambda *a:Scan.apply(*a,cur[0]));return Scan
+                                ^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price75.py", line 127, in tail
+    for a in range(0,y.shape[1],64): c=l[b,a:a+64].double().exp().cumsum(-1);n=len(c);z[b,a:a+n]=torch.searchsorted(c,(u[i+a:i+a+n].to(c)*c[:,-1])[:,None])[:,0].clamp(max=l.shape[-1]-1)
+                                                                                                                       ~~~~~~~~~~~~~~~~~~^~~~~~~~
+RuntimeError: The size of tensor a (38) must match the size of tensor b (64) at non-singleton dimension 0
+p75_t-0-2 FAIL
+EXIT 1 1798221583

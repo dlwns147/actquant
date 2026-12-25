@@ -1,0 +1,2 @@
+Method: In a hybrid language model, measure how quantization changes what layers read from both the attention cache and recurrent state, separating systematic error from residual variation. Use the systematic error to guide codec corrections and the residual variation to allocate bits jointly across both kinds of memory.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

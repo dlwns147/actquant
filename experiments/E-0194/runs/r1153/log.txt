@@ -1,1 +1,9 @@
 QUEUED gs14:0 1798218748
+START 1798222485
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 78}
+d91_HK_0 ok
+part d91_HK_0 rc 0
+[res194] layers 24 steps 8191 scaled 8191 to 8191; arms {'K56': 77}
+d91_HK_1 ok
+part d91_HK_1 rc 0
+EXIT 0 1798223593

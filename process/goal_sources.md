@@ -196,3 +196,13 @@
 - 2026-12-26 02:41 user: "내가보기엔 gradient 가 사실 recurrent 한 움직임을 반영하는데 가장 간단하고 효과적이여서 score 로 쓰잖아, 근데 gradient 를 쓰지 않는다면 어떤게 문제라서 쓰지 않고 그에 따라 우리는 해결책으로 이걸 쓴다고 보이는것도 중요할듯" -> reading: the argument of the method must be: gradient is the natural score for a recurrence -> its measured failure and why -> our quantity repairs exactly that; if gradient does not fail, use it [for: D1; direction]
 
 - 2026-12-26 02:44 user: "출력을 끝내지 못한다 자체로 어떤 score 나 탐색 방법을 만드는 건 좀 휴리스틱할 수 잇음 물론 그게 중요한 원인일 순 있겠지만 어떤 근본적이고 수학적인 모델링 같은게 제얀되어야 함" / "아 SJqtopics 쪽이 KV 쪽 진행임" -> reading: the score / search must come from a mathematical model of the error in KV and state, not from the symptom 'does not end' (which stays evidence to explain); the KV side is /login2-data/leesangjun/SJ/qtopics (E-0572), read only [for: D1; direction]
+
+- 2026-12-26 02:54 user: "qtopics 쪽 진행을 계속 참고하도록 하셈" -> reading: standing order: read SJ/qtopics (E-0572, KV) regularly and use it in the joint model; read only [for: D1; how to work]
+
+- 2026-12-26 02:57 user: "글고 말했잖아 최종 목표는 정해진 메모리 제약에서 출력이 늴어날수록 KV와 state를 동적으로 조절하는게" -> reading: the FINAL goal, restated: under a fixed memory limit, adjust KV and state dynamically as the output grows. The joint score must therefore be a function of the token count from the start; a static joint plan is only its special case. Accuracy arms of the joint method: hold of 12-24 not said to be lifted [for: D1; direction]
+
+- 2026-12-26 03:20 user: "기울기 점수 자체를 이긴다가 목표가 아니라 우리의 연구 목표에 적합한 점수를 고르는게 목표임" -> reading: beating the gradient score is not a goal; choose the score that FITS the research goal (KV and state adjusted dynamically at a fixed memory as the output grows). Gradient is a candidate on equal terms and may be the answer; state-only contests are no longer the measure [for: D1; direction]
+
+- 2026-12-26 03:20 user: "gradient 가 못보는 걸 분석하는 거는 그거를 하는 과정중의 하나일뿐이고" -> reading: the analysis of what the gradient misses is one step inside choosing the score for the dynamic joint goal, not a line of its own [for: D1; how to work]
+
+- 2026-12-26 03:26 user: "@/login2-data/leesangjun/SJ/qtopics/qtopics/ 에서 KV 만 따로 진행하는걸 확인했냐고" -> reading: KV-only dynamic work is done there (E-0573); check it and build on it, no duplicate KV-only runs here [for: D1; how to work]

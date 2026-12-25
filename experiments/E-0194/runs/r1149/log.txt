@@ -8,3 +8,16 @@ part d88_V_0 rc 0
 [cmp191] DB7_u2: head-writes 573486336; percentiles 50 95 100 over heads: guard share [0.0004, 0.0357, 0.5437], codes changed before RSR [0.0126, 0.044, 0.2186]; share of the correction let through by the grid, percentiles 5 50 95 [0.569, 0.761, 0.993]
 d88_V_1 ok
 part d88_V_1 rc 0
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 572585472; percentiles 50 95 100 over heads: guard share [0.0004, 0.0364, 0.551], codes changed before RSR [0.0126, 0.0445, 0.2188]; share of the correction let through by the grid, percentiles 5 50 95 [0.567, 0.761, 0.991]
+d88_V_2 ok
+part d88_V_2 rc 0
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 569200896; percentiles 50 95 100 over heads: guard share [0.0004, 0.0365, 0.5619], codes changed before RSR [0.0125, 0.0442, 0.2183]; share of the correction let through by the grid, percentiles 5 50 95 [0.569, 0.762, 0.992]
+d88_V_3 ok
+part d88_V_3 rc 0
+[cmp191] constants DB7_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cmp191] DB7_u2: head-writes 3934464; percentiles 50 95 100 over heads: guard share [0.0006, 0.041, 0.6682], codes changed before RSR [0.0139, 0.0478, 0.2144]; share of the correction let through by the grid, percentiles 5 50 95 [0.57, 0.767, 1.006]
+e88_V ok
+part e88_V rc 0
+EXIT 0 1798222485

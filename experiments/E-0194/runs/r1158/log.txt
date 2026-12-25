@@ -1,0 +1,24 @@
+QUEUED gs14:0 1798223482
+START 1798223595
+[r104] row 2 n011_W0: narrowed after 57 tokens, phase 0, relative squared error median 0.09181 max 0.48283
+[r104] row 3 n011_W256: narrowed after 256 tokens, phase 199, relative squared error median 0.08201 max 0.26362
+[r104] row 4 n011_W512: narrowed after 512 tokens, phase 455, relative squared error median 0.08532 max 0.28307
+[r104] row 5 n011_W1024: narrowed after 1024 tokens, phase 967, relative squared error median 0.08007 max 0.25984
+[br190] rsr: 5 rows, 5774 writes, codes changed 0.0654, error energy x 1.134
+[cmp191] HX1017_u2: head-writes 4434432; percentiles 50 95 100 over heads: guard share [0.0003, 0.0266, 0.5412], codes changed before RSR [0.0133, 0.0425, 0.2967]; share of the correction let through by the grid, percentiles 5 50 95 [0.554, 0.768, 1.033]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/replay104.py", line 173, in <module>
+    if __name__=='__main__': (cpu(),glue()) if CPUT else main()
+                                                         ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/replay104.py", line 105, in main
+    BN.install=lambda:install(rows);BN.main();finish(arg('--out'),rows)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/replay104.py", line 91, in finish
+    np.savez_compressed(out+'.r104.npz',kl=kl,tot=rd[...,0],loc=rd[...,1],arms=ar,s=s,plen=pl,rids=tx,tasks=[x['meta']['task'] for x in rows[::m]],err=np.stack([T.err[r] for r in sorted(T.err)]).reshape(len(tx),-1,24,32),err_arms=[ar[r] for r in sorted(T.err) if r<m],bits=np.array([L.bits for L in T.eng.state_store.lay]))
+                                                                                                                                                                                                                                                                                           ^^^^^^
+AttributeError: 'int' object has no attribute 'bits'
+[d170] DM 1 joins {"rows": 6, "layers_checked": 144} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+r104_s FAIL
+part r104_s rc 1
+EXIT 1 1798224016

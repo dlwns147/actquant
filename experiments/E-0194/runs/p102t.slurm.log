@@ -1,0 +1,6 @@
+START 1798222770 n91
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:02<16:31,  2.33s/it]Loading weights:  15%|█▌        | 66/426 [00:02<00:10, 33.56it/s]Loading weights:  19%|█▊        | 79/426 [00:02<00:08, 39.45it/s]Loading weights:  21%|██▏       | 91/426 [00:03<00:08, 40.09it/s]Loading weights:  23%|██▎       | 100/426 [00:03<00:10, 31.17it/s]Loading weights:  27%|██▋       | 114/426 [00:03<00:07, 39.74it/s]Loading weights:  29%|██▊       | 122/426 [00:04<00:08, 36.18it/s]Loading weights:  31%|███       | 132/426 [00:04<00:07, 39.15it/s]Loading weights:  32%|███▏      | 138/426 [00:04<00:07, 36.60it/s
+0 2 tokens 4155 288 s peak 30 GB J [-1656.92, -1145.57] places of Wait [13, 5] samples [64.0, 64.0] sum <L,R>^2 by width [202.11, 13.956, 3.516, 0.636, 0.118]
+ok
+p75_t-0-2 ok
+EXIT 0 1798223079

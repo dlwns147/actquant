@@ -4783,3 +4783,32 @@
 {"run_id": "E-0194-r1151", "event": "snapshot", "code_rev": "0818dee721739b07"}
 {"run_id": "E-0194-r1155", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T02:42:20", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "first_gpus": "gs14 passed over: gs14:0-3 taken by steps 97m, 99, 100, 101; next step of the main question; gs15 paused user 12-21: not used for now", "log": "experiments/E-0194/runs/r1155/log.txt", "cmd": "env PART=RTX6000ADA EXCL= bash experiments/E-0194/code/sjobcmd194.sh p75t2 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194p75.sh test-p75_t p75_t-0-2'", "code_rev": "86dc0144d9699793", "git": "bb66a9b45", "status": "running", "note": "step 102, first check: adjoint of the thinking loss against finite differences", "eta": "2026-12-26T03:06"}
 {"run_id": "E-0194-r1155", "event": "started", "pid": 192566}
+{"run_id": "E-0194-r1143", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1143", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798220886, "from": "log", "start": 1798215877, "gpu_h": 1.3914}
+{"run_id": "E-0194-r1148", "event": "snapshot", "code_rev": "86dc0144d9699793"}
+{"run_id": "E-0194-r1155", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1155", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "slurm": {"1908055": "FAILED"}, "from": "slurm.json", "end": 1798221583, "start": 1798220693, "gpu_h": 0.2472}
+{"run_id": "E-0194-r1142", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1142", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798222030, "from": "log", "start": 1798215572, "gpu_h": 1.7939}
+{"run_id": "E-0194-r1147", "event": "snapshot", "code_rev": "b84e92640ebce300"}
+{"run_id": "E-0194-r1156", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T03:12:51", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "first_gpus": "gs14 passed over: gs14:0-3 taken by steps 97m, 98, 99, 100, 101; gs15 paused user 12-21: not used for now", "log": "experiments/E-0194/runs/r1156/log.txt", "cmd": "env PART=RTX6000ADA EXCL= bash experiments/E-0194/code/sjobcmd194.sh p102t 'WIN=64 bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run102p.sh p75_t-0-2'", "code_rev": "384ff1620b8ed97a", "git": "4921a12d9", "status": "running", "note": "step 102 smoke: every write of a 64-write window, two unequal texts: runs, memory, seconds per write", "eta": "2026-12-26T03:36"}
+{"run_id": "E-0194-r1156", "event": "started", "pid": 283967}
+{"run_id": "E-0194-r1157", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T03:14:11", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14:3"], "log": "experiments/E-0194/runs/r1157/log.txt", "cmd": "bash experiments/E-0194/code/gs14b.sh 3 run194b92.sh n97_Ra_d0 n97_Ra_d1 n97_K56_d0 n97_K56_d1 n97_F16_d0 n97_F16_d1", "code_rev": "", "git": "4921a12d9", "status": "running", "note": "step 97m: enforced end at 7,392 on 200 hard maths, laws Ra K56 F16 (which heads carry the solving lead)", "eta": "2026-12-26T03:44"}
+{"run_id": "E-0194-r1157", "event": "started", "pid": 287460}
+{"run_id": "E-0194-r1149", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1149", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798222485, "from": "log", "start": 1798218677, "gpu_h": 1.0578}
+{"run_id": "E-0194-r1153", "event": "snapshot", "code_rev": "513ae42f69df0490"}
+{"run_id": "E-0194-r1156", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1156", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1908360": "COMPLETED"}, "from": "slurm.json", "end": 1798223079, "start": 1798222768, "gpu_h": 0.0864}
+{"run_id": "E-0194-r1158", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T03:31:22", "host": "gsai-login-2", "gpus": 1, "hours": 1.0, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r1158/log.txt", "cmd": "bash -c 'bash experiments/E-0194/code/gs14b.sh 0 run104.sh r104_s && bash experiments/E-0194/code/gs14b.sh 0 run104.sh r104_0 r104_1'", "code_rev": "", "git": "4921a12d9", "status": "running", "note": "step 104: does early exact state survive the later narrowing (forward KL on fixed texts); smoke first, full only if P equals the plain deployed driver bit for bit", "eta": "2026-12-26T04:31"}
+{"run_id": "E-0194-r1158", "event": "started", "pid": 332493}
+{"run_id": "E-0194-r1153", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1152", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "cancelled", "rc": 75, "start": 1798223594, "end": 1798223594, "gpu_h": 0, "from": "log: QUEUED, never START"}
+{"run_id": "E-0194-r1153", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798223593, "from": "log", "start": 1798222485, "gpu_h": 0.3078}
+{"run_id": "E-0194-r1154", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "cancelled", "rc": 75, "start": 1798223594, "end": 1798223594, "gpu_h": 0, "from": "log: QUEUED, never START"}
+{"run_id": "E-0194-r1158", "event": "snapshot", "code_rev": "322c6e74472a89bc"}
+{"run_id": "E-0194-r1158", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1158", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798224016, "from": "log", "start": 1798223595, "gpu_h": 0.1169}
+{"run_id": "E-0194-r1159", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T03:40:48", "host": "gsai-login-2", "gpus": 1, "hours": 1.0, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r1159/log.txt", "cmd": "bash -c 'bash experiments/E-0194/code/gs14b.sh 0 run104.sh r104_s && bash experiments/E-0194/code/gs14b.sh 0 run104.sh r104_0 r104_1'", "code_rev": "", "git": "4921a12d9", "status": "running", "note": "step 104 again (r1158 died while saving: layer list read by key): smoke, then full only if P equals the plain deployed driver", "eta": "2026-12-26T04:40"}
+{"run_id": "E-0194-r1159", "event": "started", "pid": 355992}
+{"run_id": "E-0194-r1159", "event": "snapshot", "code_rev": "2d7611612b825748"}

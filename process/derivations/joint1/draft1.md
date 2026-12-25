@@ -12,3 +12,44 @@ Notation: item i = (a KV layer's K or V) or (a state head); b_i its width; e_{i,
 8. Predictions that can fail: (P1) the model explains 'does not end' without using it: state lead in mu (seen: .95 to 1.0 of it), KV half in the block-common 9 % of energy (seen). Both were known before this draft: no test. (P2) scaling: random signs per WRITE of the same e_t cut the cost by about n in slow heads and not in fast ones. AGAINST: step 70: random signs of the error in layers 8-15 kept 69 % [40, 100] of the harm there: at least in that band the residual acts by size. (P3) measured read error of unseen joint plans is ordered by C with Spearman >= .7. (P4) accuracy at equal bytes.
 Known against: extra forgetting improves natural ending (reference state not optimal for it; under an enforced end it is); A2's -6 on hard maths; A1 is violated for 2-bit codecs (residuals of successive writes correlated, 2611.01864).
 Nearest work: GGA+PW 2610.39931 (adjoint x raw residual, DP), DAMP 2608.27513 (decay), 2611.01864 Prop 3 (errors reinforce across steps: the coherent sum is known), SealKV 2612.02036 (centring), PM-KVQ, Downshift, 2611.38968 (KV x state grid).
+
+## Review 1 (Codex, 12-26, process/consults/1226-jointmodel/answer.md), read whole; taken:
+- 1: e_t = stored state - F_t(stored previous state) (one write's own error), else history is counted twice. K and V errors together add a product term.
+- 3: for KV the weights sum to 1: a common shift stays constant, independent noise FALLS as sum alpha^2; the n^2 / n growth holds for state only (aligned means). A common KEY shift cancels exactly (softmax): so keys need no centring for it.
+- 3: general cost = |sum u|^2_G + all covariances of the rest (A1 fails for 2-bit codecs): covariance terms are kept, not assumed away.
+- 4: right for squares of whole inner products per snapshot; Eq. 8 also drops products between coordinates inside one write. The write adjoint already holds future reads.
+- 5: our score S follows from the model only for one mode with constant a and G = 1: a special case, not the derived score.
+- 7: item costs do not simply add (|sum_i d_i|^2 has products between items). Widths of state need NOT fall as T grows; only the relative price of KV bytes rises. 'all widths fall' is WITHDRAWN.
+- G stays open. Its proposal (sampled answer requirements, finite replay) is costly and needs requirements per prompt: not adopted yet.
+Kill test taken (step 103): G = 1, real codecs, unseen equal-byte joint plans, held-out texts, predicted against measured squared read error; dead if the bootstrap upper bound of Spearman is below .70. It tests propagation and summing only, not the link to answers.
+
+## From the KV side (qtopics E-0572 model.md, model_fable.md; read whole 12-26 02:54; read only)
+Same read form there, found apart from this draft. It fills the open weight G: by the performance difference lemma (Kakade-Langford 2002, published) E_Q Y - E_P Y = sum_t E_{h~Q} sum_a (q - p)(a|h) V(h, a), V = expected outcome when the exact model goes on. First order:
+  g_c = E_P sum_t delta_t W_{T,t}^T J_t^T (1_{a_t} - p_t),  delta_t = V(h_{t+1}) - V(h_t);  damage(c) = - g_c . mu_c + (second order for xi_c).
+One backward pass from sum_t delta_t log p(a_t) gives g for KV and state heads together.
+TAKEN: (1) weight = CHANGE OF VALUE at a step, not next-token loss, not ending. (2) the first term is SIGNED: |.|^2_G above is replaced; a loss of old content that helps comes out as negative damage (our 22 heads), which no squared cost can say. (3) what the squared gradient drops: value change, sign, linear term, cross terms.
+NOT KNOWN: whether V can be estimated (gate there: same-question AUC >= .65 on unseen questions, jitter ~ .01 a token; draft step 42, not run). Without V there is no score. No measured result yet on either side. V must be label-free / non-benchmark (charter: accuracy is verdict only).
+WHAT THE STATE SIDE CAN TEST AND KV CANNOT: many head groups with known mean errors and measured outcome changes of BOTH signs (22 heads: helps; 17 or 56: harms or nothing; 77 slowest: helps maths, harms puzzles). Signed g . mu must order them; squared costs cannot. Those outcomes are known already: a retrodiction, so unseen groups must follow. Tool: price75.py's adjoint (check r1155) with the objective sum_t delta_t log p(a_t).
+Limit: 2-bit wipes are large, first order may fail: use the trapezoid form (exact and deployed texts).
+
+## The dynamic problem (PI, 12-26 02:57; user: the final goal is dynamic; NOT checked)
+Choose widths b(t) for t = 1 .. L, L unknown, with B_S(b_S(t)) + t B_K(b_K(t)) <= M at EVERY t; minimise the total damage sum_{t<=L} D_t(b up to t).
+D1. The two memories age differently. State: each write re-encodes it, an error put in at s fades with the head's memory tau; so D_t depends on widths of about the last tau writes, and precision can be given up late (or even regained, new content only). KV: an entry's error stays until the end, precision once given up is gone, but every read before the change was precise.
+D2. If the damage at t depends on the current widths only (tau << t, conversion cost 0: ASSUMPTIONS), the best policy is, at each t, the best static joint plan for the budget at t. KV widths may only fall. If the pointwise optima are monotone, the pointwise policy is optimal for every L at once: L need not be known. This is the reason to go dynamic: a static plan must be the plan of the last token.
+D3. Gain over the best static plan = sum_t [D_t(static plan of L) - D_t(b(t))]: only damage done BEFORE the end can be won. KV-only narrowing wins the KV part; ours can add only the state part and the exchange between the two.
+D4. Order: at token t give up the unit with least (future damage) / (bytes freed); KV bytes grow with t, state bytes are constant: narrowing the state frees the same bytes at any t, narrowing KV frees more the later.
+D5. Bytes: FP16 state 25.2 MB, best plan 7.0 MB: 18.2 MB = 2,730 tokens of 3-bit KV. On record at 99 MB: 3-bit KV fits to 12.5K tokens beside 7 MB, to 9,728 beside FP16. So the exact state is free until about 9.7K.
+D6. Fails if: long memories (tau ~ t) carry the damage (17 to 77 slow heads do matter), conversion costs, damage is signed (natural end: exact state costs MATH -17, forced end 0.0), or a switch hurts more than it saves.
+D7. Room seen so far (enforced end 8,192, development, one seed): exact state 93.8, best 7 MB 91.6 (+2.2; puzzles of 5 to 6 houses +9.9). An upper bound for the state part, not a result.
+
+## Dynamic problem: Codex blind answer (12-26 02:59, process/consults/1226-dynamic/answer.md, read whole) against mine
+AGREED: 'best static joint plan at every t' is optimal only without carry-over and with a reachable path; KV cannot be undone, state only for new content; score = signed change of final value of an action at time t, by the adjoint with value weights; the state gap before the end is the opportunity at 99 MB, open whether it survives the later narrowing.
+CORRECTED: D7 is NOT an upper bound (exchange with KV can add, a late switch can lose); D2 is a special case, the general form is the Bellman choice; the score must also charge given-up future widths and use the residual of the STORED code (KV conversion) and of the current write (state). D5's fit counts come from our byte ledger with its overheads, not from the two numbers alone.
+OPEN: value estimate V (sister project's gate); carry-over (step 104).
+
+## qtopics E-0573 (dynamic KV) read whole 12-26 03:26: what it fixes for the joint problem
+- Same goal words from the user there (D190): KV half there, state half here, ONE cost unit.
+- Their first test: 159 MB KV budget, 32K tokens, all blocks 4 bit, then lowered 4 -> 3 -> 2 when full: oldest first / youngest first / published plain re-rounding / never. It answers the KV half's room and 'which block'; our KV-only rival and KV rule come from it. No KV-only accuracy run here.
+- Their finding of tonight: re-rounding STORED codes with a new min / max pushes values outward (slope 1.065 at 3 bit), the same fault as our E-0193 step 6 (15 %); slope-one rule there .997 / 1.000. They judged it published (PM-KVQ, Downshift, EDEN).
+- Their point: at 32K tokens the state (6 to 7 MB) is under 5 % of memory, 'nearly free, keep it'. In OUR words: the exact state costs 18.2 MB more than 7 MB = 11 % of 159 MB, about 4,000 tokens of 2-bit KV, and 18 % at 99 MB. So the state matters most at tight budgets / shorter outputs; at long ones the KV decides. The joint price must show this by itself.
+- MISMATCH to settle before any joint number: KV codec (KVarN 4 / 3 / 2 bit there, KIVI g128 3 bit here), presence penalty (1.5 there, 0 here), length (32K / 16K), state (exact there, 7 MB here).
