@@ -231,7 +231,9 @@ def scratch() -> int:
             continue
         if r.returncode:
             err = [x.strip() for x in r.stderr.splitlines() if x.strip() and not re.match(r"slurmstepd\S*: error: (Unable to create|Setting) TMPDIR", x)]
-            print(f"run scratch {route}: not reached (rc {r.returncode} {' '.join(err)[:200]}); nothing removed")
+            print(f"run scratch {route}: not reached (rc {r.returncode} {' '.join(err)[:200]}); nothing removed"
+                  + (" (137 = killed: some clusters end a container whose name does not start with the user's: `docker run --name <user>_...`, top of templates/sites.md)"
+                     if r.returncode == 137 and "docker run" in route else ""))
             continue
         go, kept, kb, foreign, whole = [], {}, 0, [], True
         for ln in r.stdout.splitlines():
@@ -331,7 +333,7 @@ def lasting(found: list) -> list:
         f.write_text(json.dumps(now_) + "\n")
     except OSError:
         pass
-    return [f"MAINT {k} failing since {time.strftime('%m-%d %H:%M', time.localtime(s))}: {keys[k][:200]}"
+    return [f"MAINT {k} failing since {time.strftime('%m-%d %H:%M', time.localtime(s))}: {keys[k]}"
             for k, s in now_.items() if time.time() - s >= 6 * 3600]
 
 

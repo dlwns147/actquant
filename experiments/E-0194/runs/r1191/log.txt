@@ -1,0 +1,9 @@
+QUEUED gs14:3 1798236626
+START 1798236626
+[br185] done {"wall": 585.9457175731659, "steps": 8164, "rows": 96, "MF": 96, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 22.562735080718994, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U4.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan U4, 32 texts x 1 lanes x 3 switch times; KV conversions 0, stored against converted values at most 0.0e+00, slope of stored values 0.000 -> 0.000; state conversions 96; largest |state| in FP16 13.9; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n103_U4_none ok
+run103r PASS
+part n103_U4_none rc 0
+EXIT 0 1798237235

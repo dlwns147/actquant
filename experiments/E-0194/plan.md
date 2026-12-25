@@ -782,3 +782,14 @@ Arms, block by block (joint105.py's policy: new blocks of 128 tokens at 3 bit, t
 Reading: JOINT BEATS KV ONLY if JB - KB has its interval above 0 with the enforced end; NO GAIN FROM THE STATE if its upper end < +1.5; else OPEN. JB, KB - SP beside it (dynamic against static). Step 106's frozen reading JS - KO stays as it is and is told first; JS and KO are now 'early by 256 tokens' in both arms alike, so JS - KO is still a fair contrast, KO - SP is not (it favours SP).
 A win of either is a development result: 746 fresh items and a second seed follow, with the arm fixed beforehand.
 Forecast: JB - KB +1.0 enforced, +1 natural; KB - SP +2. Budget 6 GPU-h.
+
+## Step 103c: why is a wide state worse, and cheaper in price, than a mixed 7 MB one? (frozen 2026-12-26 07:05, before any output)
+Fact: all heads at 4 bit (8.3 MB of state) damages 3 times more than HX1017 at 7 MB and the first-order price sees a fifth of it. The damage grows after the switch. Hypothesis: a few heads, those all three good 7 MB plans give at least 6 bits (58 heads, mostly layers 0 to 7), run away at 4 bit; the sum of first-order effects misses it.
+Arms (32 texts of step 103, no KV narrowing, no accuracy): U4S (those 58 at 6 bit, rest 4), U4R (58 others at 6 bit, same layers as far as possible), U6 (all 6 bit). References on record: U4, HX1017.
+Reading at s = 2,048, 4,096, 6,144 (mean KL over 2,048 tokens): FEW HEADS if U4S takes away >= 70 % of U4's damage at every s and U4R <= 30 %. Then a quiet intermediate state stage near 8.5 MB exists and the price needs a guard for these heads only. Otherwise the wide stage is dropped from the ladder.
+Forecast: U4S takes away 75 %, U4R 10 %, U6 90 %. Budget 1 GPU-h.
+
+## Step 106, one more static rival: SU (frozen 2026-12-26 07:40, before any grade of steps 106 and 107)
+Why: the charter asks to beat the BEST static plan that fits at the last token. Step 103c found a quieter state at 8.54 MB (4 bit, 58 heads at 6; KL 12 against 26), which fits the same cap for all but the longest prompts. SU = that state from the first token (constants of the uniform maps, not of the plan: differs from ST / SP there) + the last KV layers at 3 bit where the prompt leaves room; items with no room take SP's result. 634 items, seed 1, end rule and enforced end as the others.
+Reading: SU - SP, natural and enforced. The static rival of steps 106 and 107 is the better of ST, SP, SU by the enforced end (chosen on these items: said with it).
+Forecast: natural -3 (a quieter state forgets less and ends later), enforced +1.5.

@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 1 run106u.sh bd6SU_00 bd6SU_01 bd6SU_02

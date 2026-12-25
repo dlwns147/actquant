@@ -1,0 +1,63 @@
+START 1798234231 n98
+[br185] done {"wall": 169.7841796875, "steps": 1199, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+s107n ok
+s107f 6 rows
+[br185] done {"wall": 37.78285074234009, "steps": 1199, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+[j107] LzO: rows 3, largest ledger 21350240 B (budget 21384704 to 21384704; largest share 0.9984), first release 1152 [1152, 1152], state under the plan from 217 [217, 217], 2-bit blocks at the end 10 [10, 10] of 10 [10, 10], KV 3 -> 2 relative squared error K 0.1202 V 0.1286
+[j107] LzK: rows 3, largest ledger 35913728 B (budget 36013728 to 36013728; largest share 0.9972), first release 512 [512, 512], state under the plan from 768 [768, 768], 2-bit blocks at the end 5 [5, 5] of 10 [10, 10], KV 3 -> 2 relative squared error K 0.1192 V 0.1283
+[j107] largest |state| held in FP16 7.8; stored widths read back 33 times; ALL CHECKS PASS
+s107f ok
+s107 ledger, 2-bit blocks and switch counts equal the formula at every token
+  0_KB: 1199 tokens, first block to 2 bit at -1, state converted at -1, largest ledger 23906144 of 1099511627776
+  1_JB: 1199 tokens, first block to 2 bit at -1, state converted at -1, largest ledger 42074112 of 1099511627776
+  2_KB: 1199 tokens, first block to 2 bit at 1152, state converted at -1, largest ledger 21350240 of 21384704
+  3_JB: 1199 tokens, first block to 2 bit at 512, state converted at 768, 3-bit blocks 0 -> 5 after it, narrowing again from -1, largest ledger 35913728 of 36013728
+  4_KB: 3399 tokens, first block to 2 bit at 2560, state converted at -1, largest ledger 31377248 of 31411712
+  5_JB: 3399 tokens, first block to 2 bit at 512, state converted at 768, 3-bit blocks 0 -> 20 after it, narrowing again from 3456, largest ledger 35964768 of 36013728 PASS
+s107f ledger, 2-bit blocks and switch counts equal the formula at every token
+  2_KB_f0: 1199 tokens, first block to 2 bit at 1152, state converted at -1, largest ledger 21350240 of 21384704
+  3_JB_f1: 1199 tokens, first block to 2 bit at 512, state converted at 768, 3-bit blocks 0 -> 5 after it, narrowing again from -1, largest ledger 35913728 of 36013728
+  2_KB_f2: 1199 tokens, first block to 2 bit at 1152, state converted at -1, largest ledger 21350240 of 21384704
+  3_JB_f3: 1199 tokens, first block to 2 bit at 512, state converted at 768, 3-bit blocks 0 -> 5 after it, narrowing again from -1, largest ledger 35913728 of 36013728
+  2_KB_f4: 1199 tokens, first block to 2 bit at 1152, state converted at -1, largest ledger 21350240 of 21384704
+  3_JB_f5: 1199 tokens, first block to 2 bit at 512, state converted at 768, 3-bit blocks 0 -> 5 after it, narrowing again from -1, largest ledger 35913728 of 36013728 PASS
+KB, unreachable cap = plain deployed driver, KV 3 bit: tokens equal True (1200), steps with other log-probabilities (4 decimals) 0 of 1199 PASS
+JB, unreachable cap = dyn106.py, FP16 state, no switch: tokens equal True (1200), steps with other log-probabilities (4 decimals) 0 of 1199 PASS
+2_KB: like the same arm with an unreachable cap until its first switch (after 935 steps); first other log-probability at step 935 PASS
+3_JB: like the same arm with an unreachable cap until its first switch (after 295 steps); first other log-probability at step 295 PASS
+2_KB_f0, prefix of 1000 forced = free run: tokens equal True (1200), steps with other log-probabilities (4 decimals) 0 of 1199 PASS
+3_JB_f1, prefix of 1000 forced = free run: tokens equal True (1200), steps with other log-probabilities (4 decimals) 0 of 1199 PASS
+s107 SMOKE PASS
+[br185] done {"wall": 393.7063660621643, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 20.545231819152832, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 78, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 730 [557, 1439], 2-bit blocks at the end 0 [0, 70] of 34 [10, 74], KV 3 -> 2 relative squared error K 0.1201 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 16 times; ALL CHECKS PASS
+bd7KB_00 ok
+[br185] done {"wall": 397.33082580566406, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 20.545231819152832, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 78, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 727 [561, 1377], 2-bit blocks at the end 0 [0, 67] of 38 [10, 73], KV 3 -> 2 relative squared error K 0.1202 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 19 times; ALL CHECKS PASS
+bd7KB_01 ok
+[br185] done {"wall": 389.654034614563, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 20.545231819152832, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 78, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 728 [548, 1515], 2-bit blocks at the end 0 [0, 70] of 31 [10, 74], KV 3 -> 2 relative squared error K 0.1202 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 17 times; ALL CHECKS PASS
+bd7KB_02 ok
+[br185] done {"wall": 396.96174025535583, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 20.545231819152832, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 78, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 722 [556, 1520], 2-bit blocks at the end 0 [0, 70] of 38 [10, 74], KV 3 -> 2 relative squared error K 0.1202 V 0.1286
+[j107] largest |state| held in FP16 0.0; stored widths read back 17 times; ALL CHECKS PASS
+bd7KB_03 ok
+[br185] done {"wall": 390.63059878349304, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 20.545231819152832, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 78, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 723 [560, 1444], 2-bit blocks at the end 0 [0, 70] of 35 [9, 74], KV 3 -> 2 relative squared error K 0.1201 V 0.1286
+[j107] largest |state| held in FP16 0.0; stored widths read back 16 times; ALL CHECKS PASS
+bd7KB_04 ok
+[br185] done {"wall": 398.978262424469, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 20.545231819152832, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 78, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 722 [555, 1416], 2-bit blocks at the end 0 [0, 70] of 39 [10, 74], KV 3 -> 2 relative squared error K 0.1201 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 19 times; ALL CHECKS PASS
+bd7KB_05 ok
+[br185] done {"wall": 393.0869553089142, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 20.545231819152832, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 78, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 733 [565, 1543], 2-bit blocks at the end 0 [0, 73] of 35 [9, 75], KV 3 -> 2 relative squared error K 0.1201 V 0.1286
+[j107] largest |state| held in FP16 0.0; stored widths read back 13 times; ALL CHECKS PASS
+bd7KB_06 ok
+[br185] done {"wall": 396.9957900047302, "steps": 8191, "rows": 88, "MF": 88, "Tmax": 9216, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 21.331048011779785, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 88, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 69 [33, 251], 2-bit blocks at the end 0 [0, 37] of 23 [4, 64], KV 3 -> 2 relative squared error K 0.1203 V 0.1287
+[j107] largest |state| held in FP16 0.0; stored widths read back 4 times; ALL CHECKS PASS
+bd7KB_07 ok
+EXIT 0 1798237747

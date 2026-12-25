@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 0 run106s.sh d106_SP_0 d106_SP_1 e35_d6SP

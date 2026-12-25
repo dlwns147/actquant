@@ -55,3 +55,10 @@ part n103_A2 rc 0
 n103_DB7 ok
 run103r PASS
 part n103_DB7 rc 0
+[br185] done {"wall": 982.7227783203125, "steps": 8164, "rows": 128, "MF": 128, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 26.415876865386963, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/S59b.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan S59b, 32 texts x 2 lanes x 3 switch times; KV conversions 768, stored against converted values at most 2.8e-03, slope of stored values 1.156 -> 1.000; state conversions 192; largest |state| in FP16 13.9; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n103_S59b ok
+run103r PASS
+part n103_S59b rc 0
+EXIT 0 1798235739

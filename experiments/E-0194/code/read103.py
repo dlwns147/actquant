@@ -13,7 +13,7 @@ def load(R,seeds,np_=20,nt=32):
     miss=[];Pz=[]
     for s in seeds:
         q=[R+f'E-0191/out/f/p103_KIVI_s{s}_{k}.npz' for k in PARTS];miss+=[f for f in q if not os.path.exists(f)];Pz.append(q)
-    F=[f for f in sorted(glob.glob(R+'E-0194/b/n103_*.jsonl.n103.npz')) if not os.path.basename(f).startswith(('n103_s.','n103_a.','n103_t.'))];cell={};bits={};unit={};W=s_=None;pl=[]
+    F=[f for f in sorted(glob.glob(R+'E-0194/b/n103_*.jsonl.n103.npz')) if not os.path.basename(f).startswith(('n103_s.','n103_a.','n103_t.','n103_U4S','n103_U4R','n103_U6','n103_U4_none'))];cell={};bits={};unit={};W=s_=None;pl=[]
     for f in F:
         z=np.load(f);p=str(z['plan']);assert bool(z['ok']),f;s=z['s'].tolist();assert s_ in(None,s) and int(z['hor'])==2048;s_=s;W=z['windows'].tolist();b=z['bits'];assert p not in bits or (bits[p]==b).all();bits[p]=b
         for l,k in enumerate(z['lanes'].tolist()):

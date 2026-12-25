@@ -5,3 +5,19 @@ START 1798234285
 [dyn106] ALL CHECKS PASS
 bd6ST_04 ok
 part bd6ST_04 rc 0
+[br185] done {"wall": 645.0430853366852, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 20.533380031585693, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 78 rows, plan state 6997856 B; largest ledger 59033440 of M 60245344 (0.9799); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+bd6ST_05 ok
+part bd6ST_05 rc 0
+[br185] done {"wall": 645.2465531826019, "steps": 8191, "rows": 78, "MF": 78, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 20.533380031585693, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 78 rows, plan state 6997856 B; largest ledger 59623264 of M 60245344 (0.9897); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+bd6ST_06 ok
+part bd6ST_06 rc 0
+[br185] done {"wall": 645.7068197727203, "steps": 8191, "rows": 88, "MF": 88, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 21.33104658126831, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 88 rows, plan state 6997856 B; largest ledger 53135200 of M 60245344 (0.8820); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+bd6ST_07 ok
+part bd6ST_07 rc 0
+EXIT 0 1798236945

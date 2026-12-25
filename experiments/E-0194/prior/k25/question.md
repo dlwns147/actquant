@@ -1,0 +1,2 @@
+Method: In a hybrid language model, track the growing attention cache against a fixed memory budget and lower the precision of cache blocks only when needed to make room. In the joint version, lower cache precision before lowering recurrent-state precision, and use the freed memory for new low-precision cache blocks.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

@@ -8,8 +8,8 @@ machine (the kit guard prints it when it refuses a download on a capped login no
 notebook, any project of the user) names its folder: two parts, the WHOLE folder (copies on a run host); three parts, only the files of 50 MB and
 more with these names, written down in the folder (a shared disk that also holds records; route `bash -c`): only kinds that can be made again and
 the user approved. The route must be the account that owns the files: those a container wrote as root go only through a container, e.g.
-`srun -Q --immediate=300 -p <cpu partitions> -q <no-GPU QOS> -c 1 docker run -i --rm -v /data/user:/data/user debian:stable-slim bash -c` (mounted at
-the same path, or the check cannot tell which folders an open investigation names; this small public image is fetched in seconds on any node, a
+`srun -Q --immediate=300 -p <cpu partitions> -q <no-GPU QOS> -c 1 docker run -i --rm --name <user>_sweep -v /data/user:/data/user debian:stable-slim bash -c` (the name starts with
+the user's: some clusters end every other container after minutes, exit 137; mounted at the same path, or the check cannot tell which folders an open investigation names; this small public image is fetched in seconds on any node, a
 project's own image is on some nodes only and the route then fails on the others). Nothing else on the line: every word is a folder or a name.
 "First GPUs: <host> :: <gpus> :: <ssh command> [:: paused <why>]" = our own GPUs, used before the shared queue; one line per server, in order.
 `lab.py run` runs the ssh command at every launch that names no GPU and refuses while enough are free (<host> is the name `--on` uses);

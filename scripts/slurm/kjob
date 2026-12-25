@@ -40,7 +40,7 @@ set -u; id=$SLURM_JOB_ID${SLURM_RESTART_COUNT:+.$SLURM_RESTART_COUNT}
 W=%(scratch)s/kjob${SLURM_RESTART_COUNT:+.$SLURM_RESTART_COUNT}; TO=%(to)s; ROOT=%(root)s; IMG=%(image)s; TAR=%(tar)s; AS_ROOT=%(as_root)s; NAMED=%(named)s; KEEP=0
 RW=(%(storage)s); MNT=(%(mounts)s); ENVS=(%(envs)s); CMD=(%(cmd)s)
 unset TMPDIR XDG_CACHE_HOME; mkdir -p "$W"/{out,home,tmp} || { echo "kjob: no folder on this node's disk: $W"; exit 5; }
-W=$(realpath "$W"); export KIT_OUT=$W/out; N=kjob_$(id -un)_$id
+W=$(realpath "$W"); export KIT_OUT=$W/out; N=$(id -un)_kjob_$id      # the user first: a cluster may end every container that is not named so (gsai, 12-26: after 2 to 4 minutes, exit 137)
 K=(); for d in "${RW[@]}"; do [ -d "$d" ] && K+=("$(realpath "$d")"); done
 mode() { local r k; r=$(realpath -m "$1"); for k in "$W" "${K[@]}"; do case $r/ in "$k"/*) echo rw; return;; esac; done; echo ro; }
 send() { if [ -n "$IMG" ]; then docker kill -s "$1" "$N"; else kill -"$1" -- -"$p"; fi > /dev/null 2>&1; }
@@ -85,7 +85,7 @@ fi
 [ -z "$rc" ] || stop      # stopped before it began
 while :; do wait $p; r=$?; kill -0 $p 2> /dev/null || break; done; wait $p 2> /dev/null; q=$?; [ $q = 127 ] || r=$q; rc=${rc:-$r}
 trap '' TERM INT HUP USR1; [ -z "$IMG" ] || docker rm -f "$N" > /dev/null 2>&1
-[ $AS_ROOT = 0 ] || docker run --rm -v "$W:$W" --entrypoint chmod "$IMG" -R a+rwX "$W" > /dev/null 2>&1
+[ $AS_ROOT = 0 ] || docker run --rm --name "${N}_end" -v "$W:$W" --entrypoint chmod "$IMG" -R a+rwX "$W" > /dev/null 2>&1
 echo "kjob: the command ended with $rc$why"
 publish $rc || [ $rc != 0 ] || rc=74      # a job after this one (afterok) starts only when the outputs are where they were asked for
 [ $KEEP = 1 ] || rm -rf "$W" 2> /dev/null
