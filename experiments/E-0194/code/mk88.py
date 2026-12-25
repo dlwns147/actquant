@@ -25,8 +25,7 @@ for q,n,p in(('X','fzHX','HX1017'),('H','fzHC','HX1017'),('D','fzDB7','DB7'),('A
     if q not in sys.argv[2:]: continue
     if q in'XH': g={r['id']:(r['gen_ids'],r['seed']) for t in('math','zebra') for r in map(json.loads,open(E+f'results/rows_{n}_{t}.jsonl'))}
     else:
-        _,G,_=nat(q);g={k:(r['gen'],SP[k]['seed']) for k,r in G.items()};f=E+f'e88_{q}.jsonl'
-        if os.path.exists(R+f'e88_{q}.json'): g.update({r['group']:(r['gen'],SP[r['group']]['seed']) for r in slim(f)})
+        _,G,_=nat(q);g={k:(r['gen'],SP[k]['seed']) for k,r in G.items()}  # a text of e88 is closed from its </think> on: never forced, so e88 is not needed here
     assert set(g)==set(SP),(n,len(g));o=[]
     for k in sorted(g):
         h,sd=g[k];assert sd==SP[k]['seed'],k

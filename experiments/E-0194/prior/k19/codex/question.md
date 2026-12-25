@@ -1,0 +1,2 @@
+Method: While a reasoning model thinks, detect that a complete candidate answer has been stated and stays unrevised, and at that moment erase once the old content of the few recurrent-state heads that keep the thinking open (chosen by their measured effect on the closing probability), keeping every other head's content by a bit plan of least retention loss, so that the model closes its thinking itself and still writes a well-formed answer
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

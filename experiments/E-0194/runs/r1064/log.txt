@@ -1,0 +1,7 @@
+QUEUED gs14:0 1798192331
+START 1798193023
+[cmp191] constants A2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[cmp191] A2: head-writes 480307200; percentiles 50 95 100 over heads: guard share [0.0011, 0.0291, 0.7828], codes changed before RSR [0.0147, 0.0486, 0.2241]; share of the correction let through by the grid, percentiles 5 50 95 [0.531, 0.785, 1.035]
+d88_A_1 ok
+part d88_A_1 rc 0
+EXIT 0 1798193812

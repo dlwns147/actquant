@@ -183,3 +183,4 @@
 - 2026-12-24 10:36 · user: "제한안해도 된다고" -> reading: no own limit on the number of Slurm jobs [for: all; how to work]
 - 2026-12-24 10:47 · user: "근본 원인을 계속 찾고 해결책도 그에 맞게 찾아" (again) -> reading: unchanged order: keep on the root cause of the best plan, then the solution that follows from it [for: D1; direction + how to work]
 - 2026-12-25 12:58 · user: "16k, 32k에 맞춘느거 로 나눠서 보면되지 않나? 32k도 많으니까 지금은 더 적은 거 위주로 분석하고" -> reading: class items by whether the original model finishes within 16K or needs 32K, analyse the shorter class first, no 32K runs now [for: D1; how to work]
+- 2026-12-25 user: "그니까 그런 헤드를 어떤 스코어 혹은 탐색 방법으로 찾을 건데" ; "근본적인 원인을 찾고 거기에 대한 근본적인 해결책을 찾아야지" -> reading: a head score plus a deadline is a work-around; the solution must act on the cause itself. [for: D1; direction]

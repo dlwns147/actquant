@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh b91_7 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run194b91.sh bD0r_07 bH0r_07 bD0c_07 bH0c_07'

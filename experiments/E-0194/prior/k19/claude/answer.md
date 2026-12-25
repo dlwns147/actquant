@@ -1,0 +1,20 @@
+```
+VERDICT: STOP
+The core is published. Detect a stated answer and end thinking, on the same Qwen3.5 hybrid, without touching the recurrent state: DualGate does this. Two more pieces are published as well: recurrent heads made to forget faster so the model closes its own thinking (Forget Faster), and the measured malformed-answer cost of forced </think> with its fix (EAB). No paper measures a loss that a one-time head erase would recover. The erase also frees no state bytes, so it does not serve the memory-allocation goal.
+
+Steps: (1) detect a complete, unrevised answer; (2) rank recurrent heads by their effect on log p(</think>); (3) erase those heads once; (4) keep the other heads under a least-retention-loss bit plan; (5) the model closes by itself and writes a well-formed answer.
+
+Closest works:
+- DualGate, arxiv.org/abs/2612.41054 (Dec 2026). On Qwen3.5-9B it does "Inject </think> in place (0 rollback)", "never touching or overwriting the 24 GDN recurrent layers" (§3.1–3.2). Table 2: MATH-500 87.4% vs 86.0% reference with 43.1% fewer tokens; GSM8K 72.1% fewer; AIME 13.8% fewer. Shares steps 1 and 5. It differs at 2–3: it forces the close instead of erasing heads.
+- Forget Faster, Think Shorter, arxiv.org/abs/2611.40077 (Nov 2026). "For every recurrent head in every recurrent layer we set Ah ← Ah + ln κ". Thinking falls 12–23% (Table 1), and the effect holds in all but 1 of 54 settings. Shares the mechanism: recurrent memory decides when thinking closes. It differs at 2–3: all heads, always on, no trigger, fp32 state.
+- </think> Doesn't Stop Reasoning, arxiv.org/abs/2609.03633 (Sep 2026). Measures the malformed-answer loss after a forced exit: an end-of-think token reappears in the answer phase in 16.3–33.9% of samples. EAB cuts this from 16.3% to 3.8% and raises accuracy from 73.3% to 75.1% (Table 1). Covers step 5. No hybrid model tested.
+- To Reason but Not to Stop, arxiv.org/abs/2610.19934 (Oct 2026). Pruned models often fail to stop after the right answer: 41.4% of non-terminating traces already contain it (§3.1). A residual steering vector, added "at every token position", raises the average by 1.3–3.7 points. Decoder-only models.
+
+ids: 2612.29580 part (step 4: bf16 stall; fp32 for the slowest heads; abstract only) | 2610.19934 part (5) | 2609.03633 part (5) | 2612.12635 part (forced terminator) | 2611.37751 part (2: parts active before </think>, on weights) | 2606.00206 part (1) | 2612.11997 part (1, 5) | 2606.02011 part (loop rescue) | 2605.05561 part (5) | 2607.11317 part (1) | 2611.21946 part (1) | 2609.06473 part (5) | 2601.17668 part (early stop) | 2612.08134 part (3: one-time recurrent-state clear) | 2609.04434 part (3: channel reset) | github inside-deltanet part (3: memory wipe cost) | 2606.26472 different (eviction) | 2610.15709 different | 2611.38968 different | 2609.38166 different | 2605.22791 different | 2611.34051 different | 2607.05316 different | 2611.01864 different | 2612.28739 different | 2611.07552 different | 2510.01290 different
+
+Is the need real? Partly. Thinking that goes on after the answer is stated is measured: 39–41% of non-terminating pruned traces contain the answer, and bf16 state causes cap hits. Today people force </think> once an answer is detected (DEER, DualGate), sometimes with EAB, or keep the slow heads in fp32 / use stochastic rounding. On Qwen3.5 the forced close loses nothing measured: accuracy is at or above the reference. The one open gap is that nobody has measured forced-close malformation under a 2–3-bit state. That is a measurement for the existing method, not a reason to build a new one.
+
+Strongest baseline: DualGate or DEER with in-place </think> injection plus EAB, on top of a state that does not stall (fp32 slow heads or stochastic rounding).
+
+Not opened: 2612.10965 (PDF unreadable; seen only in a search listing); LessWrong "termination circuit" (listing only); 2612.29580 (abstract only); the last 35–55% of the HTML text of 2611.40077, 2609.03633 and 2610.19934.
+```
