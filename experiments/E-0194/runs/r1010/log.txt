@@ -1,0 +1,50 @@
+QUEUED gs14:0 1798179193
+START 1798179193
+[rcmp194] rows 8, heads with loss 187, thinking ended 3; writes under the loss, graph minus wanted, over those rows: 0 at most
+s83_ref ok
+[lin191] step 200: median head norm 0.318, largest 19.4
+[lin191] step 1000: median head norm 0.308, largest 23.8
+[mix70] s b83_ONE (heads law / codec / rand of all 24 layers: [0, 768, 0]) seed 0 entry auto law A2U: freed head-writes 6735360, mean s +1.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0151, 0.175, 0.6392], cos(R, M0) [-0.0484, -0.0018, 0.03], cos(R, R before) [-0.0062, 0.0319, 0.2231]
+[rmix83] map b83_ONE: heads s = 0 / between / 1: 0 0 768; rows 8, heads with loss 187, thinking ended 3; writes under the loss, graph minus wanted, over those rows: 0 at most
+[rmix83] mean loss applied per write to the column scales, heads with s = 0: sum per row 0.000 (wanted 0.000), largest miss of a head 0.0e+00; the others: sum per row -8.214 (wanted -8.214), largest miss of a head 2.3e-04; measured on the FP32 slab, s = 0: sum per row 0.000 (wanted 0.000), largest miss of a head 0.0e+00; freed s = 1: sum per row -8.214 (wanted -8.214), largest miss of a head 2.8e-04
+s83_one ok
+[lin191] step 200: median head norm 0.623, largest 20.1
+[lin191] step 1000: median head norm 0.581, largest 20.1
+[mix70] s 0 (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law A2U: freed head-writes 2374912, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0915, 0.2357, 0.4229], cos(R, M0) [-0.0868, -0.039, 0.0232], cos(R, R before) [0.0105, 0.2565, 0.6496]
+s83_m79 ok
+[lin191] step 200: median head norm 0.623, largest 20.1
+[lin191] step 1000: median head norm 0.581, largest 20.1
+[mix70] s b83_NM (heads law / codec / rand of all 24 layers: [256, 512, 0]) seed 0 entry auto law A2U: freed head-writes 2374912, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0915, 0.2357, 0.4229], cos(R, M0) [-0.0868, -0.039, 0.0232], cos(R, R before) [0.0105, 0.2565, 0.6496]
+[rmix83] map b83_NM: heads s = 0 / between / 1: 256 0 512; rows 8, heads with loss 0, thinking ended 2; writes under the loss, graph minus wanted, over those rows: 0 at most
+s83_off ok
+[lin191] step 200: median head norm 0.562, largest 20.1
+[lin191] step 1000: median head norm 0.534, largest 20.1
+[mix70] s b83_NM (heads law / codec / rand of all 24 layers: [256, 512, 0]) seed 0 entry auto law A2U: freed head-writes 2274048, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0918, 0.2338, 0.4237], cos(R, M0) [-0.0868, -0.0353, 0.0303], cos(R, R before) [0.012, 0.1719, 0.5977]
+[rmix83] map b83_NM: heads s = 0 / between / 1: 256 0 512; rows 8, heads with loss 187, thinking ended 3; writes under the loss, graph minus wanted, over those rows: 0 at most
+[rmix83] mean loss applied per write to the column scales, heads with s = 0: sum per row -3.492 (wanted -3.492), largest miss of a head 2.1e-04; the others: sum per row -4.722 (wanted -4.722), largest miss of a head 4.7e-05; measured on the FP32 slab, s = 0: sum per row -3.492 (wanted -3.492), largest miss of a head 2.5e-04; freed s = 1: sum per row 0.000 (wanted 0.000), largest miss of a head 0.0e+00
+s83_nm ok
+[lin191] step 200: median head norm 0.359, largest 20
+[lin191] step 1000: median head norm 0.349, largest 24
+[mix70] s b83_NE (heads law / codec / rand of all 24 layers: [256, 512, 0]) seed 0 entry auto law A2U: freed head-writes 4637696, mean s +0.5000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0153, 0.2773, 0.7839], cos(R, M0) [-0.118, -0.011, 0.0224], cos(R, R before) [-0.0071, 0.0389, 0.5978]
+[rmix83] map b83_NE: heads s = 0 / between / 1: 256 0 512; rows 8, heads with loss 187, thinking ended 2; writes under the loss, graph minus wanted, over those rows: 0 at most
+[rmix83] mean loss applied per write to the column scales, heads with s = 0: sum per row -3.559 (wanted -3.559), largest miss of a head 4.6e-05; the others: sum per row -4.655 (wanted -4.655), largest miss of a head 2.2e-04; measured on the FP32 slab, s = 0: sum per row -3.559 (wanted -3.559), largest miss of a head 2.6e-04; freed s = 1: sum per row -1.163 (wanted -1.163), largest miss of a head 1.0e-05
+s83_ne ok
+[lin191] step 200: median head norm 0.211, largest 18.9
+[lin191] step 1000: median head norm 0.232, largest 22.2
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law A2U: freed head-writes 7069440, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0239, 0.2565, 0.7019], cos(R, M0) [-0.1117, -0.0257, 0.0256], cos(R, R before) [-0.0021, 0.1195, 0.6259]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 8, heads with loss 187, thinking ended 3; writes under the loss, graph minus wanted, over those rows: 0 at most
+[rmix83] mean loss applied per write to the column scales, heads with s = 0: sum per row -8.214 (wanted -8.214), largest miss of a head 2.1e-04; the others: sum per row 0.000 (wanted 0.000), largest miss of a head 0.0e+00; measured on the FP32 slab, s = 0: sum per row -8.214 (wanted -8.214), largest miss of a head 2.5e-04; freed s = 1: sum per row 0.000 (wanted 0.000), largest miss of a head 0.0e+00
+s83_na ok
+s83_one = s83_ref: True, first differing token by row [None, None, None, None, None, None, None, None] 
+s83_off = s83_m79: True, first differing token by row [None, None, None, None, None, None, None, None] 
+ref against A2F on file, first differing token (None = equal to 1,200) [22, 78, 293, 30, 167, 15, 38, 28] | lengths [937, 1200, 786, 1063, 1200, 1200, 1200, 1200] | </think> at [770, None, 625, 827, None, None, None, None]
+one against A2F on file, first differing token (None = equal to 1,200) [22, 78, 293, 30, 167, 15, 38, 28] | lengths [937, 1200, 786, 1063, 1200, 1200, 1200, 1200] | </think> at [770, None, 625, 827, None, None, None, None]
+m79 against A2F on file, first differing token (None = equal to 1,200) [12, 36, 17, 56, 53, 15, 30, 28] | lengths [1200, 1200, 893, 1200, 1200, 1200, 1200, 1200] | </think> at [None, None, 743, None, None, None, None, 953]
+off against A2F on file, first differing token (None = equal to 1,200) [12, 36, 17, 56, 53, 15, 30, 28] | lengths [1200, 1200, 893, 1200, 1200, 1200, 1200, 1200] | </think> at [None, None, 743, None, None, None, None, 953]
+nm against A2F on file, first differing token (None = equal to 1,200) [12, 36, 17, 200, 53, 15, 30, 26] | lengths [655, 1200, 1044, 1200, 1200, 1200, 1200, 1200] | </think> at [501, 1138, 872, None, None, None, None, None]
+ne against A2F on file, first differing token (None = equal to 1,200) [26, 83, 26, 181, 53, 155, 30, 28] | lengths [1200, 1200, 674, 1200, 1200, 1200, 1200, 1200] | </think> at [None, 1086, 518, None, None, None, None, None]
+na against A2F on file, first differing token (None = equal to 1,200) [26, 36, 17, 30, 53, 15, 38, 26] | lengths [1200, 1188, 833, 1200, 1200, 1200, 1200, 1200] | </think> at [None, 1023, 664, None, None, None, None, 1024]
+tar: E-0191/logs/smoke.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part smoke rc 0
+EXIT 0 1798180097

@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 3 run194b83.sh bNM_03 bNE_03 bNA_03
