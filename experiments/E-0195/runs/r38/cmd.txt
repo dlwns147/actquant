@@ -1,0 +1,1 @@
+bash experiments/E-0195/code/job.sh z_5 3:00:00 z_5

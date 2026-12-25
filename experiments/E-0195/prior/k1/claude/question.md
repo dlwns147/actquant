@@ -1,0 +1,2 @@
+Question: On Qwen3.5-4B with KV lowered from 4 bit only when a fixed memory is full, how much of the measured benefit over the same widths from the first token is left when no text is restarted at a cut, and why does a text continued from a cut finish more often than the uninterrupted one?
+Goal it serves: at a FIXED runtime memory, as the token count grows during generation, shrink the recurrent state and the KV cache dynamically and optimally

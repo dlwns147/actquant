@@ -5,3 +5,14 @@ START 1798237241
 [dyn106] ALL CHECKS PASS
 d106_SP_0 ok
 part d106_SP_0 rc 0
+[br185] done {"wall": 792.1348843574524, "steps": 8191, "rows": 84, "MF": 84, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 21.34714698791504, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 84 rows, plan state 6997856 B; largest ledger 60213088 of M 60245344 (0.9995); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+d106_SP_1 ok
+part d106_SP_1 rc 0
+[br185] done {"wall": 267.16066312789917, "steps": 6946, "rows": 16, "MF": 16, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 6945}, "hook": false}
+[dyn106] 16 rows, plan state 6997856 B; largest ledger 53397344 of M 60245344 (0.8863); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 6945}
+[dyn106] ALL CHECKS PASS
+e35_d6SP ok
+part e35_d6SP rc 0
+EXIT 0 1798239161

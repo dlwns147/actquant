@@ -1,1 +1,18 @@
 QUEUED gs14:3 1798237802
+START 1798238818
+[br185] done {"wall": 662.7875778675079, "steps": 8191, "rows": 64, "MF": 64, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 18.672364711761475, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 64, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 848 [43, 1543], 2-bit blocks at the end 44 [15, 70] of 66 [57, 74], KV 3 -> 2 relative squared error K 0.1202 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 52 times; ALL CHECKS PASS
+d107_KB_0 ok
+part d107_KB_0 rc 0
+[br185] done {"wall": 663.5040855407715, "steps": 8191, "rows": 64, "MF": 64, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 18.672364711761475, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 64, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 835 [51, 1520], 2-bit blocks at the end 48 [15, 70] of 67 [57, 74], KV 3 -> 2 relative squared error K 0.1202 V 0.1286
+[j107] largest |state| held in FP16 0.0; stored widths read back 52 times; ALL CHECKS PASS
+d107_KB_1 ok
+part d107_KB_1 rc 0
+[br185] done {"wall": 216.46085810661316, "steps": 5727, "rows": 12, "MF": 12, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 5726}, "hook": false}
+[j107] LzO: rows 12, largest ledger 57132896 B (budget 60245344 to 60245344; largest share 0.9483), first release never, state under the plan from 705 [51, 786], 2-bit blocks at the end 0 [0, 0] of 25 [10, 49]
+[j107] largest |state| held in FP16 0.0; stored widths read back 0 times; ALL CHECKS PASS
+e35_d7KB ok
+part e35_d7KB rc 0
+EXIT 0 1798240430

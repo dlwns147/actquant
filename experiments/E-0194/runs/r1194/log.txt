@@ -5,3 +5,9 @@ START 1798237252
 [j107] largest |state| held in FP16 13.5; stored widths read back 200 times; ALL CHECKS PASS
 d107_JB_0 ok
 part d107_JB_0 rc 0
+[br185] done {"wall": 607.661557674408, "steps": 8191, "rows": 72, "MF": 72, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 19.779698371887207, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzK: rows 72, largest ledger 60227584 B (budget 60245344 to 60245344; largest share 0.9997), first release 4224 [4224, 4224], state under the plan from 6016 [6016, 6016], 2-bit blocks at the end 50 [46, 73] of 68 [57, 75], KV 3 -> 2 relative squared error K 0.1199 V 0.1286
+[j107] largest |state| held in FP16 13.4; stored widths read back 197 times; ALL CHECKS PASS
+d107_JB_1 ok
+part d107_JB_1 rc 0
+EXIT 0 1798238818

@@ -1,0 +1,12 @@
+QUEUED gs14:0 1798241020
+START 1798241020
+[br185] done {"wall": 149.65938138961792, "steps": 6918, "rows": 1, "MF": 1, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U4S.pt", "graph": {"captured": 1, "failed": null, "replays": 6917}, "hook": false}
+[dyn106] 1 rows, plan state 8544352 B; largest ledger 53665888 of M 60245344 (0.8908); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 6917}
+[dyn106] ALL CHECKS PASS
+e35_d6SU ok
+part e35_d6SU rc 0
+[br185] done {"wall": 753.0242719650269, "steps": 8191, "rows": 89, "MF": 89, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 22.166130542755127, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U4S.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[dyn106] 89 rows, plan state 8544352 B; largest ledger 59990112 of M 60245344 (0.9958); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 8190}
+[dyn106] ALL CHECKS PASS
+d106_SU_1 ok
+part d106_SU_1 rc 0

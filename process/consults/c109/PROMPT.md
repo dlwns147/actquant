@@ -1,0 +1,10 @@
+You are asked blind: say what YOU would do next, before seeing our plan. Answer in at most 500 words, numbers first, no code.
+Goal (user): at a fixed memory cap, adjust the KV cache and the recurrent state while the output grows; beat at equal peak memory (a) the best static plan that fits at the last token and (b) KV-only narrowing with a fixed state.
+Model: Qwen3.5-4B hybrid, weights 4 bit fixed; 24 recurrent layers x 32 heads (state 25.2 MB in FP16), 8 attention layers. KV 3 bit = 6,656 B per token, 2 bit = 4,608, floor 2 bit, no eviction; exact KV window 8.4 MB. State codec 2/3/4/6/8 bit per head, any width change is a one-way conversion.
+Measured (634 maths and puzzle items, one seed, right within 8,192 tokens; first number natural stop, second with an enforced end at 7,392 tokens), cap 60.2 MB:
+- static, 7.0 MB state, KV 2 bit: 69.6 / 88.6; static with the last 0 to 3 KV layers at 3 bit: 74.9 / 90.1
+- 7.0 MB state, KV layers lowered 3 to 2 bit as memory fills: 81.4 / 91.8
+- FP16 state until 3,968 tokens, then 7.0 MB, KV as before: 80.3 / 91.5 (difference -0.3 [-1.7, 1.1])
+- references over the cap: 7.0 MB state + KV 3 bit throughout 80.9 / 91.8; exact state + KV 3 bit 77.0 / 93.8. Puzzles of 5 to 6 houses (132): 46.2 / 64.4 for the KV-lowered arm, 40.9 / 62.9, and 43.2 / 75.0 exact state.
+Damage (KL to the exact state over 2,048 tokens after conversion, x 1,000): 7.0 MB mixed plan 26; all heads 4 bit (8.3 MB) 87; 4 bit with 58 sensitive heads at 6 bit (8.54 MB) 12; all 6 bit (11.45 MB) 3.7; 6.0 MB plans 180 to 210; KV 3 to 2 bit on all old tokens adds 9. Damage of a state conversion builds up over more than 2,048 tokens. KV first, state later beat the reverse order in replay.
+Questions: (1) What do these numbers say about where the memory should go during generation, and what is the most the state can still give? (2) The one next benchmark arm (or two) you would run, with a forecast. (3) What would make you give up the 'joint' part of the goal at this cap, and at which cap or output length would the joint schedule have real room? Compute it.

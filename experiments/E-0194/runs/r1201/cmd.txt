@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194.sh b109K60 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run109.sh bd9K6_00 bd9K6_01 bd9K6_02 bd9K6_03 '

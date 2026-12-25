@@ -1,0 +1,99 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0195/prior
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2af98-293d-7363-a409-931e8bf47fad
+--------
+user
+You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
+
+Below: the investigation's question, the methods already checked against published work, and the notebook text written since the last look. Use only this text; open nothing, search nothing.
+
+Report a **method**: a remedy, design or procedure of their own that would be used by others if it worked (what it observes, what it decides or changes from that, when).
+Report it when the new text settles on it: chosen as the line or question to pursue, even if a cheap gate comes first; a build of it asked for or started; or said to be new or not found elsewhere. When a choice names several remedies, describe them together in one line.
+The test: if a paper with the same method appeared today, would they have to change what they build or claim? If not, answer none.
+
+Answer none for: an experiment that finds a cause or explains a difference (swaps, injections, ablations, controls); a measurement, a predictor or statistic used only to analyse their own runs; a finding; a published method being reproduced; an idea listed but not chosen; a changed setting, a simpler or narrower form, or a next version of a method already checked.
+Most texts hold none.
+
+Answer with one line only: `none`, or `move: <one or two plain sentences: what is observed, what is decided or changed from it, in which kind of system. No project names, run ids, numbers or claims of novelty>`
+
+# Question
+On Qwen3.5-4B with KV lowered from 4 bit only when a fixed memory is full, how much of the measured benefit over the same widths from the first token is left when no text is restarted at a cut, and why does a text continued from a cut finish more often than the uninterrupted one?
+
+# Methods already checked
+(none)
+
+# New notebook text
+- 2026-12-26 08:25 Step 0, no GPU (code/restart0.py, restart0.txt), qtopics records, math, texts still thinking at the cut, continued (Z) minus uninterrupted (REC), 4 bit both, thinking ended by the cap: cut 17,920 +5.9 [-0.7, 13.3] (135 texts), cut 20,992 +11.4 [4.1, 19.0] (123). In the first tokens after the cut, where both read the same text (median 3 to 4 tokens only), entropy and token log p agree (-0.0001 / -0.004 nat) and log p of </think> is slightly LOWER in Z (-0.02 / -0.03): no immediate push to end; the gap builds over thousands of tokens. The selection rule adds no bias (0 texts). CAUTION: both cuts share one REC draw, so they are not independent and luck in REC is not excluded. Science / code not read (their record files are not in the script). NEXT: read prior k1; write plan.md: (1) PM-KVQ-width dynamic arm from the original prompts, no restart, against recorded 4 bit and static; (2) forced replay to the cut, KV exact / 4 bit x state FP16 / FP32, in the ENGINE's own decode path too.
+- 2026-12-26 08:26 budget -> 18 GPU-h
+- 2026-12-26 08:26 User: use Slurm mainly, as many GPUs as needed. All independent sets of step 1 go out at once after the smoke gate; --elsewhere names this order.
+- 2026-12-26 08:27 Prior k1 read (GO / GO). PUBLISHED, not ours: lowering in place when memory is full (PM-KVQ 2505.18610; also ARKV 2603.08727, Downshift 2612.18060); rebuilding by prefill makes texts end more often because it erases the state's accumulated rounding error (2612.29580, 4.5, Table 3, bf16 state); decode and prefill KV differ on the same text (2607.28495). NOT FOUND: the size of the benefit over the same widths from token 0 without a restart, on a hybrid. RIVAL OWED: PM-KVQ whole (4 > 2 halving, its byte count); stochastic rounding as state baseline if the state proves to be the cause.
+- 2026-12-26 08:29 User asks whether the published dynamic KV baselines were measured: NO, only parts (PM-KVQ widths, forced halving). Step 2 drafted in plan.md: PM-KVQ whole and Downshift, without a restart; token-dropping methods as reference only.
+- 2026-12-26 08:29 Partner p1 read whole, ALL TAKEN: penalty missing on a restart's first token (Z2 corrected, Z3 = old form), interaction term added, 185 MB = stored blocks only. plan.md amendment 2.
+- 2026-12-26 08:30 run E-0195-r1 started (1 GPU x 0.8 h, code f99f91e501584cbb): smoke and gate: forced prefix with the recorded seed gives the recorded text back [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:31 budget -> 34 GPU-h
+- 2026-12-26 08:32 run E-0195-r2 started (1 GPU x 0.2 h, code 6981984af5990fe1): smoke of PM-KVQ whole: all halvings on 6 short rows, errors and slopes checked [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 result r2: PM-KVQ smoke, 6 rows x 900 tokens, horizon 9 blocks: 16 > 8 > 4 > 2 halvings in place all seen, final widths kept, slope of new on stored values 1.000 / 1.000 / 1.003 (K), 1.009 (V), peak within the layer memories
+- 2026-12-26 08:36 run E-0195-r3 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 185 MB, set 0 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r4 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 185 MB, set 1 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r5 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 185 MB, set 2 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r6 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 185 MB, set 3 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r7 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 185 MB, set 4 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r8 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 185 MB, set 5 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r9 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 159 MB, set 0 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r10 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 159 MB, set 1 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r11 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 159 MB, set 2 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r12 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 159 MB, set 3 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r13 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 159 MB, set 4 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:36 run E-0195-r14 started (1 GPU x 0.7 h, code a906f4d9ad80df4e): step 2: PM-KVQ whole at 159 MB, set 5 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 budget -> 40 GPU-h
+- 2026-12-26 08:42 result r1: Gate FAILED: forced prefix + recorded seed leaves the recorded text after 0 / 16 / 41 / 84 tokens. Same forced 20.7K tokens: |entropy difference| .008 a token from the first step, signed mean under .001, no growth (4 texts); with exact KV .009 (2 texts). Batch-size / card arithmetic, not the random draws
+- 2026-12-26 08:42 run E-0195-r15 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 00 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r16 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 01 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r17 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 02 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r18 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 03 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r19 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 04 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r20 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 05 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r21 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 06 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r22 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 07 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r23 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 08 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r24 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 09 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r25 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 10 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r26 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 11 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r27 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 12 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r28 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 13 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r29 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 14 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r30 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 15 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r31 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 16 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r32 started (1 GPU x 0.8 h, code 445a0efa663b47e4): step 1: 7 texts x R1 R2 M1 M2 X1 X2, set 17 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r33 started (1 GPU x 0.35 h, code 445a0efa663b47e4): step 1: restarts Z2 (penalty right) and Z3 (old form), set 0 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r34 started (1 GPU x 0.35 h, code 445a0efa663b47e4): step 1: restarts Z2 (penalty right) and Z3 (old form), set 1 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r35 started (1 GPU x 0.35 h, code 445a0efa663b47e4): step 1: restarts Z2 (penalty right) and Z3 (old form), set 2 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r36 started (1 GPU x 0.35 h, code 445a0efa663b47e4): step 1: restarts Z2 (penalty right) and Z3 (old form), set 3 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r37 started (1 GPU x 0.35 h, code 445a0efa663b47e4): step 1: restarts Z2 (penalty right) and Z3 (old form), set 4 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r38 started (1 GPU x 0.35 h, code 445a0efa663b47e4): step 1: restarts Z2 (penalty right) and Z3 (old form), set 5 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r39 started (1 GPU x 0.75 h, code 445a0efa663b47e4): step 2: by age at 185 MB without a restart, set 0 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r40 started (1 GPU x 0.75 h, code 445a0efa663b47e4): step 2: by age at 185 MB without a restart, set 1 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r41 started (1 GPU x 0.75 h, code 445a0efa663b47e4): step 2: by age at 185 MB without a restart, set 2 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r42 started (1 GPU x 0.75 h, code 445a0efa663b47e4): step 2: by age at 185 MB without a restart, set 3 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r43 started (1 GPU x 0.75 h, code 445a0efa663b47e4): step 2: by age at 159 MB without a restart, set 0 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r44 started (1 GPU x 0.75 h, code 445a0efa663b47e4): step 2: by age at 159 MB without a restart, set 1 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r45 started (1 GPU x 0.75 h, code 445a0efa663b47e4): step 2: by age at 159 MB without a restart, set 2 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:42 run E-0195-r46 started (1 GPU x 0.75 h, code 445a0efa663b47e4): step 2: by age at 159 MB without a restart, set 3 [gs14 passed over: user 12-26: track kv uses Slurm mainly; gs15 paused user 12-21: not used for now]
+- 2026-12-26 08:43 All sets out on Slurm at once: PM-KVQ whole (r3 to r14), step 1 (r15 to r32), restarts (r33 to r38), by age without a restart (r39 to r46); pending ones may also take RTXA6000. NEXT: when they end, code/rd195.py (CPU job, with and without FR), read by plan.md; meanwhile Downshift (2612.18060): read the paper, write its note, build it as drv3's next rule.
+
+codex
+none
+tokens used
+6,645
+none

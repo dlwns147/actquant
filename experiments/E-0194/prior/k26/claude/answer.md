@@ -1,0 +1,23 @@
+```
+VERDICT: GO
+What is still open: no published allocator measures how each head's state error actually grows over many steps at each candidate width and drops the widths that diverge. GGA, STEPQuant, DAMP and QBitDelta all predict persistence from one-step residuals weighted by decay or an adjoint. How many of GGA's chosen low widths (e.g. 369 INT2 heads at 4B, 2610.39931 Table 2) would fail such a test is unmeasured (size unknown). That count is the first measurement.
+
+Closest works (all full text opened unless marked):
+- GGA+PW, arXiv 2610.39931 (2026-10), https://arxiv.org/html/2610.39931 (read up to character 100k). Shares per-head widths and a global DP under a byte budget. Differs at the stability step: its cost is the "single-perturbation quantization residuals ... into an approximate head-level risk" (§4.2.2). It has no width-exclusion test, and App. A notes that finite-precision deployment does not guarantee that errors decrease.
+- STEPQuant, arXiv 2609.38169 (2026-09), https://arxiv.org/html/2609.38169 (the PDF would not parse; read the HTML up to 100k). Persistence is analytic: "error retention factor after j updates ... exp(jℓ_u)" (Eq. 6), weight L_u (Eq. 7), budgeted Eq. 8. It never runs a closed-loop error test.
+- Scale-state feedback, arXiv 2610.15139 (2026-10), https://arxiv.org/html/2610.15139. Shows instability depends on width: "INT8 is safe at every horizon measured, INT5 degrades gradually, INT4 collapses, and INT3 fails immediately" (§4). Uses the state norm only as a diagnostic and works per layer, not per head. Its remedy is a scale ceiling or persistent scales, not width selection.
+- Easier Than You Think, arXiv 2611.01864 (2026-11). Prop. 3: RTN errors "reinforce one another" across steps. It injects one INT4 error per decay group (Fig. 3c). Its allocation promotes the slowest-decaying half of heads from INT4 to INT6. No instability threshold.
+- DAMP, arXiv 2608.27513 (2026-08). Eq. 15 is an analytic decay-weighted risk over 256 steps. It chooses only between FP16 and INT8+SR. 4-bit is "impractical" (§6.2).
+- QBitDelta, Research Square rs-12098009. Seen only as a search abstract (the page would not open). Per-head widths scored by error persisting until later queries. No stability test is mentioned.
+
+Ids from the files:
+2610.39931 part (cost step) | 2609.38169 part (persistence step) | 2608.27513 part (persistence, INT8/FP16 only) | 2610.15139 = NeurIPS2026-LCFM-173810 part (instability per width, per layer, not used for allocation) | 2611.01864 part (accumulation, decay-based allocation) | 2609.30950 part (Gramian weight, analytic) | 2610.29545 part (one-rounding retained error per head) | 2612.29580 part (protects slow heads, only at 16-bit) | 2208.11580 part (measured cost at each width + DP, no recurrence) | chao-dyn/9606014 part (finite-size error-growth rate = the proposed test, in another field) | 2611.34051 different (erase norm >1 → expansive heads possible, no quantization) | 2605.07755 different | 2611.38968 different | 2610.15709 different | 2611.12127 different | 2609.04098 different | 2609.04490 different | 1901.06588 different | doi:10.1109/9.948475 different | doi:10.23919/ECC.2003.7085032 different | doi:10.1109/TAC.1966.1098316 different
+
+Is the need real: yes. Every allocator that goes below 6 bits (GGA, STEPQuant, QBitDelta) assigns 2–4-bit heads using single-step proxies, and 2610.15139 shows 3–4-bit state can collapse over a long decode. Today practitioners avoid the risk with persistent calibrated scales, by protecting the first recurrent layer (2610.15139 §10), and with FP16 pivots (GGA, STEPQuant). The analogous old practice, word-length optimization of fixed-point recursive filters with a stability constraint (Hilaire et al.; Garcia & Volkova), was seen only in search listings.
+
+Risk to note: with static scales, 2610.15139 finds the state norm stays near the reference. So the screen may exclude almost nothing under the GGA+PW codec. Measure that before building on it.
+
+Baseline a plan must beat: GGA+PW (adjoint-weighted cost, global DP, FP16 pivots) at equal packed bytes, plus the persistent-scale rule from 2610.15139.
+```
+
+Sources: [GGA](https://arxiv.org/html/2610.39931) · [STEPQuant](https://arxiv.org/html/2609.38169) · [Scale-state feedback](https://arxiv.org/html/2610.15139) · [Easier Than You Think](https://arxiv.org/html/2611.01864) · [DAMP](https://arxiv.org/html/2608.27513) · [QBitDelta](https://www.researchsquare.com/article/rs-12098009/v1) · [Garcia & Volkova IIR ILP](https://arxiv.org/pdf/2108.01565) · [Hilaire et al. word-length](https://hal.sorbonne-universite.fr/hal-01076043/document)

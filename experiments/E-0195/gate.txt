@@ -1,0 +1,11 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+G_mt63_0_s1 recorded on NVIDIA RTX 6000 Ada Generation | first other token 16 | |entropy difference| by 4,096 tokens [0.0094, 0.009, 0.0081, 0.0065, 0.0075, 0.0065] signed [0.0003, 0.0002, 0.0, 0.0001, 0.0002, -0.0006] | sum p(</think>) [0.0, 0.0] | exact steps 1 of 20813
+G_mt63_233_s1 recorded on NVIDIA L40S | first other token 0 | |entropy difference| by 4,096 tokens [0.0092, 0.0091, 0.0079, 0.0088, 0.009, 0.0085] signed [0.0001, 0.0006, 0.0, -0.0003, 0.0, 0.0009] | sum p(</think>) [0.0, 0.0] | exact steps 1 of 20612
+G_mt63_155_s2 recorded on NVIDIA RTX 6000 Ada Generation | first other token 84 | |entropy difference| by 4,096 tokens [0.0096, 0.0064, 0.0086, 0.0082, 0.0081, 0.0113] signed [0.0002, 0.0004, -0.0, 0.0006, 0.0, 0.0002] | sum p(</think>) [0.0, 0.0] | exact steps 2 of 20804
+G_mt63_81_s2 recorded on NVIDIA RTX A6000 | first other token 41 | |entropy difference| by 4,096 tokens [0.0064, 0.0078, 0.0065, 0.0068, 0.0065, 0.008] signed [0.0005, 0.0, 0.0001, -0.0002, -0.0004, 0.0015] | sum p(</think>) [0.0, 0.0] | exact steps 1 of 20717
+X1_mt63_0_s1_w recorded on NVIDIA RTX 6000 Ada Generation | first other token 15 | |entropy difference| by 4,096 tokens [0.0107, 0.0102, 0.0088, 0.0071, 0.0083, 0.0076] signed [-0.0, -0.0004, -0.0001, 0.0, -0.0003, -0.0017] | sum p(</think>) [0.0, 0.0] | exact steps 0 of 20813
+M1_mt63_0_s1_w recorded on NVIDIA RTX 6000 Ada Generation | first other token 16 | |entropy difference| by 4,096 tokens [0.0094, 0.009, 0.0081, 0.0065, 0.0075, 0.0065] signed [0.0003, 0.0002, 0.0, 0.0001, 0.0002, -0.0006] | sum p(</think>) [0.0, 0.0] | exact steps 1 of 20813
+X1_mt63_233_s1_w recorded on NVIDIA L40S | first other token 0 | |entropy difference| by 4,096 tokens [0.0107, 0.0109, 0.009, 0.0101, 0.0108, 0.0079] signed [-0.0002, -0.0004, -0.0009, -0.0005, -0.0004, 0.001] | sum p(</think>) [0.0, 0.0] | exact steps 1 of 20612
+M1_mt63_233_s1_w recorded on NVIDIA L40S | first other token 0 | |entropy difference| by 4,096 tokens [0.0092, 0.0091, 0.0079, 0.0088, 0.009, 0.0085] signed [0.0001, 0.0006, 0.0, -0.0003, 0.0, 0.0009] | sum p(</think>) [0.0, 0.0] | exact steps 1 of 20612
+END

@@ -1,0 +1,1 @@
+bash experiments/E-0195/code/job.sh psmoke 0:30:00 psmoke

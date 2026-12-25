@@ -1,0 +1,1 @@
+bash experiments/E-0195/code/job.sh p185_3 3:00:00 p185_3

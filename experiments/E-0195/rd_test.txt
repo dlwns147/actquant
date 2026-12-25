@@ -1,0 +1,40 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+KV2    right  45.7  not ended  44.1
+REC    right  60.5  not ended  28.9
+S      right  51.6  not ended  38.7
+oldM   right  63.3  not ended  26.2
+oldQ   right  62.5  not ended  26.6
+oldU   right  64.5  not ended  24.2
+oldW   right  64.8  not ended  21.5
+oldZ   right  64.5  not ended  23.4
+oldbO  right  60.9  not ended  25.4
+oldbP  right  56.6  not ended  31.2
+oldbY  right  62.1  not ended  25.8
+oldbZ  right  63.7  not ended  25.8
+
+== step 1
+1 BENEFIT mean(M1, M2) - S: waits for ['M1', 'M2']
+  M1 - S (recorded seed both): waits for ['M1']
+2 LOSS mean(M1 - REC, M2 - R1): waits for ['M1', 'M2', 'R1']
+3 RESTART Z2 - mean(R1, R2): waits for ['Z2', 'R1', 'R2']
+  LUCK mean(R1, R2) - REC: waits for ['R1', 'R2']
+  old form: mean(old Z, Z3) - mean(R1, R2): waits for ['Z3', 'R1', 'R2']
+  PENALTY Z3 - Z2: waits for ['Z3', 'Z2']
+4 CAUSE mean(X1, X2) - mean(R1, R2): waits for ['X1', 'X2', 'R1', 'R2']
+  Z2 - mean(X1, X2): waits for ['Z2', 'X1', 'X2']
+INTERACTION (old M - old Z) - mean(M1 - REC, M2 - R1): waits for ['M1', 'M2', 'R1']
+
+== step 2
+U185 - P185 by age against PM-KVQ whole: waits for ['U185', 'P185']
+  P185 - recorded 4 bit: waits for ['P185']
+  U185 - recorded 4 bit: waits for ['U185']
+U159 - P159 by age against PM-KVQ whole: waits for ['U159', 'P159']
+  P159 - recorded 4 bit: waits for ['P159']
+  U159 - recorded 4 bit: waits for ['U159']
+P185 - S: waits for ['P185']
+M1 - P185: waits for ['M1', 'P185']
+U185 - S: waits for ['U185']
+P159 - 2 bit from the start (KVarN): waits for ['P159']
+U159 - 2 bit from the start (KVarN): waits for ['U159']
+END

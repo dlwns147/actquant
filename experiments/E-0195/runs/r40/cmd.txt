@@ -1,0 +1,1 @@
+bash experiments/E-0195/code/job.sh u185_1 3:00:00 u185_1

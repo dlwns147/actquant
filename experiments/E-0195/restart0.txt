@@ -1,0 +1,40 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+recorded texts 260 {'math5': 260}
+
+== step 1, cut at 17,920: Z texts 141, still thinking at the cut 135, no record 0
+  thinking ended within   128 tokens of the cut: Z   1.5 %, REC   0.7 %, difference +0.7407 [+0.0000, +2.3256]
+  thinking ended within   256 tokens of the cut: Z   3.0 %, REC   0.7 %, difference +2.2222 [+0.0000, +5.1095]
+  thinking ended within   512 tokens of the cut: Z   5.2 %, REC   2.2 %, difference +2.9630 [+0.0000, +6.6176]
+  thinking ended within  1024 tokens of the cut: Z   5.9 %, REC   3.7 %, difference +2.2222 [-2.1587, +6.6176]
+  thinking ended within  2048 tokens of the cut: Z  12.6 %, REC   6.7 %, difference +5.9259 [+1.4925, +11.0294]
+  thinking ended within  4096 tokens of the cut: Z  18.5 %, REC  13.3 %, difference +5.1852 [+0.0000, +10.9378]
+  thinking ended within  6144 tokens of the cut: Z  25.9 %, REC  20.0 %, difference +5.9259 [+0.7407, +11.3636]
+  thinking ended within  8192 tokens of the cut: Z  32.6 %, REC  26.7 %, difference +5.9259 [+0.0000, +12.4088]
+  thinking ended within 11000 tokens of the cut: Z  39.3 %, REC  34.8 %, difference +4.4444 [-2.9202, +11.9403]
+  thinking ended within 32767 tokens of the cut: Z  51.1 %, REC  45.2 %, difference +5.9259 [-0.7407, +13.3333]
+  B: left out though thinking at the cut (finished within 128 tokens after it): 0 -> credit to Z of about 0.0 points of 256 texts
+  C: common tokens after the cut, median / mean / texts with none 4.0 8.7 35
+     entropy         Z - REC, mean of a text: -0.0001 [-0.0033, +0.0034] | absolute 0.0104
+     log p </think>  Z - REC, mean of a text: -0.0219 [-0.0444, -0.0001] | absolute 0.0786
+     log p token     Z - REC, mean of a text: -0.0003 [-0.0016, +0.0010] | absolute 0.0031
+
+== step 2, cut at 20,992: Z texts 126, still thinking at the cut 123, no record 0
+  thinking ended within   128 tokens of the cut: Z   0.8 %, REC   0.8 %, difference +0.0000 [-2.4390, +2.4194]
+  thinking ended within   256 tokens of the cut: Z   0.8 %, REC   0.8 %, difference +0.0000 [-2.4390, +2.3810]
+  thinking ended within   512 tokens of the cut: Z   3.3 %, REC   2.4 %, difference +0.8130 [-2.5641, +4.2373]
+  thinking ended within  1024 tokens of the cut: Z   7.3 %, REC   4.9 %, difference +2.4390 [-2.4390, +7.2000]
+  thinking ended within  2048 tokens of the cut: Z  11.4 %, REC   8.1 %, difference +3.2520 [-2.4390, +8.8710]
+  thinking ended within  4096 tokens of the cut: Z  21.1 %, REC  14.6 %, difference +6.5041 [+0.7998, +12.7119]
+  thinking ended within  6144 tokens of the cut: Z  25.2 %, REC  21.1 %, difference +4.0650 [-2.3077, +10.1695]
+  thinking ended within  8192 tokens of the cut: Z  37.4 %, REC  30.1 %, difference +7.3171 [+1.6000, +13.1148]
+  thinking ended within 11000 tokens of the cut: Z  47.2 %, REC  37.4 %, difference +9.7561 [+4.0984, +15.9672]
+  thinking ended within 32767 tokens of the cut: Z  51.2 %, REC  39.8 %, difference +11.3821 [+4.0984, +19.0083]
+  B: left out though thinking at the cut (finished within 128 tokens after it): 0 -> credit to Z of about 0.0 points of 256 texts
+  C: common tokens after the cut, median / mean / texts with none 3.0 6.7 23
+     entropy         Z - REC, mean of a text: -0.0040 [-0.0095, +0.0013] | absolute 0.0149
+     log p </think>  Z - REC, mean of a text: -0.0294 [-0.0497, -0.0088] | absolute 0.0906
+     log p token     Z - REC, mean of a text: +0.0021 [-0.0008, +0.0060] | absolute 0.0058
+
+== science and code: Z texts 107, still thinking at the cut 0, no record 107
+END

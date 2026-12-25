@@ -210,3 +210,11 @@
 - 2026-12-26 03:55 user: "KV와 state의 고정 배분: 2611.38968 <- 이거는 기여점을 너무 크게 안봐도 될듯 벤치마크 정확도를 보여준 것도 아니고 그냥 nll만 찍어서 보여준거면" -> reading: do not let this paper narrow our contribution much; its evidence for the joint allocation is NLL only. (Checked: it has GSM8K on 200 items, one seed, and needle retrieval, but none for the joint frontier or the interaction) [for: D1; how to work]
 
 - 2026-12-26 04:01 user: "그리고 기존 관련 연구나 우리가 알고잇는 어떤 최적 분배를 적절히 맞춰서 정해진 메모리에서 실제로 동적으로 할당할 떄의 벤치마크를 측정해봐, 지금 가정은 처음부터 해당 분배로 측정한거잖아" -> reading: RUN the benchmark (accuracy) of real dynamic allocation at a fixed memory now, with known good allocations (published ones and ours) as the stages, narrowed during generation; so far each allocation was measured as fixed from the first token. This lifts the hold of 12-24 on dynamic / joint accuracy arms (E-0193) [for: D1; direction]
+
+- 2026-12-26 08:3x user (track kv, new session): "/login2-data/leesangjun/SJ/actquant/rloop 에서 KV 캐시 쪽만 맡아 진행해. 먼저 .../1226-kv-to-actquant.md 를 끝까지 읽고, 12번 \"First steps\"대로 kv 트랙을 잡은 뒤 6번의 첫 항목부터 시작해. qtopics 폴더는 읽기만 해." -> reading: the KV-only work moves here as track kv; start with 6.1 (the restart effect and the dynamic arm without a restart), then 6.2; qtopics is read only [for: D1; direction]
+
+- 2026-12-26 08:4x user (track kv): "slurm 위주로 GPU 를 사용, GPU를 필요하면 최대한 사용해도 됨" -> reading: track kv runs on Slurm (not gs14 first), as many useful jobs at once as needed; no own cap [for: track kv; how to work]
+
+- 2026-12-26 08:4x user (track kv): "기존 KV 동적할당 연구, 베이스라인들을 측정했나?" -> reading: the published dynamic KV methods must be measured as baselines on our benchmark, whole, not only their parts [for: track kv; question + direction]
+
+- 2026-12-26 08:4x user: "이거하는거랑 별개로 우리만의 score, 탐색 방법이 뭔데" / "그니까 그걸 찾는 거는 왜 진행안함" -> reading: finding OUR OWN score and search method for the joint KV + state allocation must run now, in parallel with the benchmark, not after it [for: D1; direction, how to work]

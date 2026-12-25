@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 2 run109.sh bd9KU_02 bd9KU_03 bd9KU_04 bd9KU_05

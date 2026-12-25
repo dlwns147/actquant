@@ -1,0 +1,91 @@
+20 plans, 32 texts, switch at [2048, 4096, 6144]; exchange pairs 44 of 190, pairs with equal KV bytes and other state bytes 73; label draws 2
+
+Spearman of price and damage over the plans [bootstrap over texts]
+  G           s 2048 +0.74 [+0.71, +0.84]  s 4096 +0.72 [+0.71, +0.78]  s 6144 +0.71 [+0.69, +0.72]  mean +0.72 [+0.71, +0.76]
+  I           s 2048 +0.79 [+0.74, +0.89]  s 4096 +0.75 [+0.72, +0.85]  s 6144 +0.72 [+0.70, +0.75]  mean +0.75 [+0.73, +0.80]
+  S           s 2048 +0.91 [+0.63, +0.95]  s 4096 +0.91 [+0.72, +0.95]  s 6144 +0.79 [+0.67, +0.87]  mean +0.87 [+0.72, +0.90]
+  bytes freed s 2048 +0.59 [+0.56, +0.59]  s 4096 +0.53 [+0.50, +0.53]  s 6144 +0.53 [+0.50, +0.54]  mean +0.55 [+0.53, +0.55]
+exchange pairs ordered right (KV against state)
+  G           s 2048 75%  s 4096 73%  s 6144 68%  all 72% [+0.68, +0.74]   | equal KV bytes, state side only 79%
+  I           s 2048 82%  s 4096 77%  s 6144 70%  all 77% [+0.73, +0.81]   | equal KV bytes, state side only 80%
+  S           s 2048 95%  s 4096 95%  s 6144 86%  all 92% [+0.81, +0.94]   | equal KV bytes, state side only 86%
+  bytes freed s 2048 48%  s 4096 27%  s 6144 27%  all 34% [+0.34, +0.34]   | equal KV bytes, state side only 82%
+split half (price from 16 texts, damage on the other 16): median over random splits [2.5, 97.5 %]
+  G           s 2048 +0.75 [+0.71, +0.82]  s 4096 +0.73 [+0.71, +0.75]  s 6144 +0.71 [+0.69, +0.71]  exchange pairs 71%
+  I           s 2048 +0.82 [+0.72, +0.87]  s 4096 +0.77 [+0.72, +0.80]  s 6144 +0.72 [+0.70, +0.76]  exchange pairs 78%
+  S           s 2048 +0.86 [+0.61, +0.95]  s 4096 +0.85 [+0.72, +0.94]  s 6144 +0.77 [+0.66, +0.88]  exchange pairs 89%
+  bytes freed s 2048 +0.59 [+0.56, +0.59]  s 4096 +0.53 [+0.50, +0.53]  s 6144 +0.53 [+0.50, +0.54]  exchange pairs 34%
+against bytes freed alone, and among the three (Spearman, mean over s)
+  G - bytes +0.17 [+0.16, +0.22] BEATEN
+  I - bytes +0.20 [+0.18, +0.26] BEATEN
+  S - bytes +0.32 [+0.18, +0.36] BEATEN
+  I - G +0.03 [+0.02, +0.05] not better by .1
+  S - G +0.15 [-0.01, +0.18] not better by .1
+
+VERDICT: G PASS; I PASS; S PASS. DEFAULT: G
+
+s = 2048: mean KL x 1,000 (all 2,048 tokens; by window [[0, 64], [64, 256], [256, 1024], [1024, 2048]]); prices / 4,096 x 1,000; MB freed at s
+  U2      KV all   measured  253.966  ( 74.238 190.440 253.287 277.619)  G 1114.3076  I  617.5047  S   94.3797  freed state 19.42 KV  3.93
+  U2      KV V     measured  245.248  ( 72.349 180.150 245.491 268.079)  G 1109.3302  I  612.6587  S   81.4034  freed state 19.42 KV  1.97
+  U2      KV K     measured  243.474  ( 70.650 181.221 244.381 265.268)  G 1111.9410  I  615.0223  S   73.1133  freed state 19.42 KV  1.97
+  G59b    KV L5-8  measured  217.821  ( 48.690 102.954 176.812 280.685)  G  661.5592  I  360.8550  S   65.7110  freed state 19.17 KV  1.97
+  G59b    KV V     measured  217.628  ( 47.897 102.813 175.453 281.395)  G  661.3155  I  360.6837  S   76.3310  freed state 19.17 KV  1.97
+  G59b    KV none  measured  209.703  ( 41.892  98.161 169.864 270.986)  G  658.9489  I  358.2013  S   61.4956  freed state 19.17 KV  0.00
+  S59b    KV L5-8  measured  190.364  ( 37.828  67.722 136.605 263.212)  G  473.2420  I  222.5784  S   65.0837  freed state 19.17 KV  1.97
+  S59b    KV none  measured  183.001  ( 32.674  63.011 130.352 254.382)  G  470.6317  I  219.9247  S   59.1766  freed state 19.17 KV  0.00
+  U4      KV all   measured   92.819  (  8.440  11.951  51.362 144.347)  G   32.2719  I   21.5829  S   30.6940  freed state 16.86 KV  3.93
+  U4      KV L1-4  measured   87.963  (  4.753   8.812  47.068 138.675)  G   29.6616  I   18.9292  S   28.2975  freed state 16.86 KV  1.97
+  U4      KV V     measured   86.606  (  4.653   8.099  46.688 136.386)  G   27.2945  I   16.7369  S   23.0574  freed state 16.86 KV  1.97
+  U3      KV K     measured   61.485  (  9.135  16.392  54.665  78.327)  G   51.8121  I   33.6051  S   45.7497  freed state 18.43 KV  1.97
+  U3      KV L1-4  measured   61.410  (  7.808  16.616  54.676  78.209)  G   51.5685  I   33.4338  S   46.0475  freed state 18.43 KV  1.97
+  HX1017  KV all   measured   36.033  ( 14.161  22.415  32.711  42.445)  G   44.6158  I   25.3223  S   27.9643  freed state 18.17 KV  3.93
+  DB7     KV L5-8  measured   35.663  ( 16.656  26.109  34.419  39.574)  G   80.4667  I   37.4532  S   22.4787  freed state 18.17 KV  1.97
+  HX1017  KV L1-4  measured   30.811  ( 10.685  18.657  27.805  36.601)  G   42.0055  I   22.6686  S   24.1610  freed state 18.17 KV  1.97
+  DB7     KV none  measured   30.611  ( 12.183  22.573  29.447  34.142)  G   77.8564  I   34.7995  S   20.0088  freed state 18.17 KV  0.00
+  HX1017  KV none  measured   26.509  (  8.282  15.844  23.687  31.764)  G   37.2717  I   17.9939  S   14.4216  freed state 18.17 KV  0.00
+  A2      KV L5-8  measured   21.705  (  9.870  12.917  20.001  25.371)  G   31.0724  I   17.7012  S   22.5756  freed state 18.17 KV  1.97
+  A2      KV K     measured   21.470  (  8.700  12.722  19.937  25.059)  G   33.4395  I   19.8936  S   25.3647  freed state 18.17 KV  1.97
+
+s = 4096: mean KL x 1,000 (all 2,048 tokens; by window [[0, 64], [64, 256], [256, 1024], [1024, 2048]]); prices / 4,096 x 1,000; MB freed at s
+  U2      KV all   measured  247.237  ( 82.452 194.366 251.276 264.420)  G  835.3482  I  469.3178  S   66.3828  freed state 19.42 KV  8.13
+  U2      KV V     measured  239.141  ( 75.891 187.779 243.457 255.738)  G  830.5417  I  464.6975  S   61.4781  freed state 19.42 KV  4.06
+  U2      KV K     measured  237.959  ( 76.811 182.930 241.362 255.797)  G  833.1841  I  467.3041  S   61.3660  freed state 19.42 KV  4.06
+  G59b    KV L5-8  measured  222.816  ( 53.074 112.660 179.635 286.465)  G  561.2344  I  325.5637  S   64.1996  freed state 19.17 KV  4.06
+  G59b    KV V     measured  221.099  ( 47.507 112.390 178.695 284.134)  G  560.9632  I  325.0229  S   64.4786  freed state 19.17 KV  4.06
+  G59b    KV none  measured  213.155  ( 47.709 104.909 170.547 275.748)  G  558.7992  I  323.0093  S   57.7395  freed state 19.17 KV  0.00
+  S59b    KV L5-8  measured  188.257  ( 39.312  77.403 138.915 255.358)  G  387.7139  I  193.8944  S   63.0050  freed state 19.17 KV  4.06
+  S59b    KV none  measured  181.413  ( 34.012  71.495 132.644 247.812)  G  385.2787  I  191.3400  S   59.5693  freed state 19.17 KV  0.00
+  U4      KV all   measured   96.608  (  8.872  13.553  55.907 148.190)  G   26.7965  I   18.1470  S   35.4916  freed state 16.86 KV  8.13
+  U4      KV L1-4  measured   92.203  (  4.850  10.059  51.539 143.562)  G   24.3613  I   15.5926  S   31.7058  freed state 16.86 KV  4.06
+  U4      KV V     measured   90.961  (  4.884   9.980  50.568 141.819)  G   21.9900  I   13.5268  S   28.9776  freed state 16.86 KV  4.06
+  U3      KV L1-4  measured   60.032  (  8.809  19.304  53.743  75.586)  G   41.0866  I   26.7069  S   40.9734  freed state 18.43 KV  4.06
+  U3      KV K     measured   59.867  ( 10.062  20.352  53.046  75.504)  G   41.3577  I   27.2477  S   38.1537  freed state 18.43 KV  4.06
+  HX1017  KV all   measured   33.989  ( 14.322  24.474  30.812  39.385)  G   40.6048  I   22.9309  S   29.3769  freed state 18.17 KV  8.13
+  DB7     KV L5-8  measured   33.146  ( 17.342  27.990  30.469  37.108)  G   73.0976  I   34.2725  S   21.0984  freed state 18.17 KV  4.06
+  HX1017  KV L1-4  measured   29.017  ( 10.194  20.277  25.923  34.153)  G   38.1696  I   20.3764  S   23.8748  freed state 18.17 KV  4.06
+  DB7     KV none  measured   28.433  ( 12.787  23.837  25.915  32.161)  G   70.6624  I   31.7180  S   15.5659  freed state 18.17 KV  0.00
+  HX1017  KV none  measured   25.515  (  8.121  18.134  22.333  30.372)  G   33.6342  I   16.2970  S   19.0445  freed state 18.17 KV  0.00
+  A2      KV L5-8  measured   20.242  (  9.395  14.277  19.057  22.928)  G   27.9891  I   16.2209  S   22.7369  freed state 18.17 KV  4.06
+  A2      KV K     measured   20.154  (  9.370  13.325  18.735  23.172)  G   30.3604  I   18.2867  S   23.1354  freed state 18.17 KV  4.06
+
+s = 6144: mean KL x 1,000 (all 2,048 tokens; by window [[0, 64], [64, 256], [256, 1024], [1024, 2048]]); prices / 4,096 x 1,000; MB freed at s
+  U2      KV all   measured  261.283  ( 87.623 192.737 262.723 283.910)  G  663.6125  I  381.4605  S   80.6673  freed state 19.42 KV 12.32
+  U2      KV V     measured  251.795  ( 85.813 186.781 254.681 272.194)  G  659.7998  I  377.6124  S   76.7786  freed state 19.42 KV  6.16
+  U2      KV K     measured  250.586  ( 82.027 186.274 249.632 273.894)  G  661.7136  I  379.6710  S   76.5822  freed state 19.42 KV  6.16
+  G59b    KV L5-8  measured  227.481  ( 55.396 105.750 176.246 299.488)  G  511.8045  I  303.4706  S   59.9703  freed state 19.17 KV  6.16
+  G59b    KV V     measured  227.060  ( 53.466 105.049 177.180 298.196)  G  511.4444  I  302.9574  S   64.7165  freed state 19.17 KV  6.16
+  G59b    KV none  measured  219.323  ( 49.962  99.619 169.313 289.860)  G  509.5455  I  301.1679  S   60.0029  freed state 19.17 KV  0.00
+  S59b    KV L5-8  measured  189.686  ( 39.276  70.035 139.241 259.355)  G  353.0899  I  177.3188  S   64.0279  freed state 19.17 KV  6.16
+  S59b    KV none  measured  182.684  ( 34.777  63.771 132.589 251.795)  G  350.8310  I  175.0162  S   63.0505  freed state 19.17 KV  0.00
+  U4      KV all   measured  101.455  (  8.305  10.829  51.968 161.383)  G   20.5977  I   13.9883  S   16.9642  freed state 16.86 KV 12.32
+  U4      KV L1-4  measured   97.330  (  4.598   7.235  48.167 156.891)  G   18.3387  I   11.6857  S   13.8533  freed state 16.86 KV  6.16
+  U4      KV V     measured   95.767  (  4.901   7.492  47.719 154.034)  G   16.7850  I   10.1402  S   15.3043  freed state 16.86 KV  6.16
+  U3      KV L1-4  measured   61.478  (  8.731  20.351  49.437  81.517)  G   31.4836  I   20.0581  S   29.4394  freed state 18.43 KV  6.16
+  U3      KV K     measured   61.216  (  9.686  20.852  49.621  80.701)  G   31.8437  I   20.5712  S   25.7715  freed state 18.43 KV  6.16
+  HX1017  KV all   measured   34.671  ( 14.560  22.269  30.765  41.183)  G   35.5919  I   20.1455  S   17.2847  freed state 18.17 KV 12.32
+  DB7     KV L5-8  measured   31.999  ( 17.200  23.272  31.434  34.983)  G   66.6324  I   31.0212  S   31.8051  freed state 18.17 KV  6.16
+  HX1017  KV L1-4  measured   30.077  ( 10.995  18.350  26.228  36.355)  G   33.3329  I   17.8429  S   13.0211  freed state 18.17 KV  6.16
+  DB7     KV none  measured   27.735  ( 12.806  19.862  26.950  30.733)  G   64.3734  I   28.7186  S   29.1939  freed state 18.17 KV  0.00
+  HX1017  KV none  measured   26.344  (  7.452  16.594  22.990  31.868)  G   29.8803  I   14.5079  S   11.6425  freed state 18.17 KV  0.00
+  A2      KV L5-8  measured   19.573  (  9.970  13.174  18.758  21.985)  G   24.5801  I   14.1074  S   15.9764  freed state 18.17 KV  6.16
+  A2      KV K     measured   19.310  ( 10.329  12.184  18.606  21.736)  G   26.1338  I   15.6529  S   16.8253  freed state 18.17 KV  6.16
