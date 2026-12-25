@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14x.sh 2 run194t78.sh t78_ A2H_2 A2F_2 A2P_2 HCF_2

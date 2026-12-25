@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14x.sh 1 run194t79b.sh t79_ HN_1 FQ_1

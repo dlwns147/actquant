@@ -1,0 +1,18 @@
+START 1798166076 n93
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mix79.py", line 248, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mix79.py", line 242, in main
+    BN.install = install; BN.main(); CP.finish(out); st = torch.stack([FREE[j]['ST'] for j in range(24)], 1).cpu().numpy(); qe = torch.stack([FREE[j]['QE'] for j in range(24)], 1).cpu().numpy()
+                          ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 82, in main
+    if spec.get('plan'): assert os.path.basename(os.environ['E168_PLAN']) == spec['plan'] + '.pt', ('E-0185: spec plan', spec['plan'], 'env', os.environ['E168_PLAN'])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('E-0185: spec plan', 'F1', 'env', '/SSD/actquant_rloop/E-0183/plans/HX1017.pt')
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+smoke FAIL
+EXIT 1 1798166152

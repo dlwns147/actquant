@@ -5,3 +5,9 @@ START 1798162357
 [mix76] bias 0.24 row-steps 421553 thinking open 396493 Wait drawn 669
 KU_0 ok
 part KU_0 rc 0
+[mix70] entry auto: 1096 (row, layer) pairs freed, s = specs/t73_K0.npz
+[mix70] s specs/t73_K0.npz (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law FU: freed head-writes 104827904, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0252, 0.3635, 0.4329], cos(R, M0) [-0.079, -0.0033, 0.0628], cos(R, R before) [0.0109, 0.0472, 
+[mix76] bias 0.24 row-steps 409758 thinking open 379224 Wait drawn 571
+KU_1 ok
+part KU_1 rc 0
+EXIT 0 1798163737

@@ -1,0 +1,2 @@
+Method: Decouple forgetting from bit width: choose the widths of the recurrent-state heads so that rounding noise that lasts (one-write error power times the head's memory length) is least at the byte cap, and give the heads whose forgetting is measured to help the model finish that forgetting explicitly, as a fixed extra decay per write while thinking (off from the end of thinking), instead of letting a low bit width cause it
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

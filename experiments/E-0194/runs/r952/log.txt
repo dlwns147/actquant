@@ -1,2 +1,9 @@
 QUEUED gs14:1 1798159794
 START 1798162063
+[cmp191] constants F1u: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[mix70] entry auto: 1056 (row, layer) pairs freed, s = specs/t73_K0.npz
+[cmp191] F1u: head-writes 680517888; percentiles 50 95 100 over heads: guard share [0.0013, 0.0458, 0.6968], codes changed before RSR [0.0175, 0.0519, 0.22]; share of the correction let through by the grid, percentiles 5 50 95 [0.596, 0.786, 0.971]
+[mix70] s specs/t73_K0.npz (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law FU: freed head-writes 226805504, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0252, 0.3621, 0.432], cos(R, M0) [-0.0777, -0.0033, 0.0591], cos(R, R before) [0.012, 0.0457, 0.6392]
+K1_1 ok
+part K1_1 rc 0
+EXIT 0 1798163344
