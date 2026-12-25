@@ -27,12 +27,13 @@ if sys.argv[1]=='grade':
     json.dump(dict(forced=out,info={'|'.join(k):v for k,v in info.items()}),open(od+'/d91_forced.json','w'));print('graded',{a:len(v) for a,v in out.items()});sys.exit()
 
 h=os.path.dirname(os.path.abspath(__file__));import io,contextlib
-with contextlib.redirect_stdout(io.StringIO()): sys.argv=['x'];exec(open(h+'/len91.py').read())
+with contextlib.redirect_stdout(io.StringIO()): sys.argv=['x'];exec(open(h+'/len91.py').read().replace("'H0r','H0c']","'H0r','H0c','Ra','Rb','K56','F16']"))
 G_=json.load(open(od+'/d91_forced.json'));print('forced, answers not closed',G_['info']);z=G_['forced'];F.update({('EE' if a=='E' else a):v for a,v in z.items()});F.update({k:v for k,v in json.load(open(od+'/d85_forced.json'))['forced'].items() if k=='HC'});F['DB7v']=json.load(open(od+'/d87_forced.json'))['forced']['DB7v']
-N=[n for n in S if n in F and n in('EE','DBR','DB7v','D0r','D0c','RSR','HC','H0r','H0c') if n in F]
+N=[n for n in S if n in F and n in('EE','DBR','DB7v','D0r','D0c','RSR','HC','H0r','H0c','Ra','Rb','K56','F16') if n in F]
 for nm,I in(('all',I0),('original <= 8192',[k for k in I0 if b(k)<=8192]),('original 8192-16384',[k for k in I0 if 8192<b(k)<=16384]),('longer',[k for k in I0 if b(k)>16384]),('maths',[k for k in I0 if k[0]=='math']),('puzzles',[k for k in I0 if k[0]=='zebra'])):
     v={n:V((n,),I,force=True) for n in N};w={n:np.array([one(n,k,8192,True) if k[0]+'|'+k[1] in F[n] else ln(n,k) for k in I]) for n in N};print('## deadline',nm,len(I),'official (table of unforced answers read alone)',' | '.join('%s %.1f (%.1f)'%(n,v[n].mean(),w[n].mean()) for n in N))
-    for x,y in(('D0r','DBR'),('D0c','DB7v'),('D0c','D0r'),('D0r','EE'),('D0c','EE'),('RSR','DBR'),('H0r','D0r'),('H0c','D0c'),('H0r','RSR'),('H0c','HC'),('H0r','EE'),('H0c','EE'),('RSR','EE'),('DBR','EE')):
+    for x,y in(('D0r','DBR'),('D0c','DB7v'),('D0c','D0r'),('D0r','EE'),('D0c','EE'),('RSR','DBR'),('H0r','D0r'),('H0c','D0c'),('H0r','RSR'),('H0c','HC'),('H0r','EE'),('H0c','EE'),('RSR','EE'),('DBR','EE'),('Ra','D0r'),('Rb','D0r'),('K56','D0r'),('F16','D0r'),('H0r','Ra'),('H0r','Rb'),('Ra','EE'),('K56','F16')):
         if x in v and y in v: t=c(v[x]-v[y]);print('   %-4s - %-4s %s | table %s'%(x,y,q(t),q(c(w[x]-w[y]))));
         if nm=='all' and (x,y)==('D0r','DBR'): R4=t
+    if all(n in v for n in('H0r','Ra','Rb','D0r')): print('   interaction H0r - Ra - Rb + D0r',q(c(v['H0r']-v['Ra']-v['Rb']+v['D0r'])),'| table',q(c(w['H0r']-w['Ra']-w['Rb']+w['D0r'])))
 print('FROZEN 4:','THE RESIDUAL HARMS SOLVING' if R4[1]>0 else 'not shown')

@@ -27,3 +27,13 @@ part bRb_01 rc 0
 [rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 78, heads with loss 0, thinking ended 57; writes under the loss, graph minus wanted, over those rows: 0 at most
 bK56_01 ok
 part bK56_01 rc 0
+[lin191] step 200: median head norm 0.232, largest 20
+[lin191] step 1000: median head norm 0.209, largest 22.1
+[lin191] step 2000: median head norm 0.186, largest 24.1
+[lin191] step 4000: median head norm 0.124, largest 26.5
+[lin191] step 8000: median head norm 0.099, largest 27.2
+[mix70] s b83_NA (heads law / codec / rand of all 24 layers: [768, 0, 0]) seed 0 entry auto law F16: freed head-writes 281133312, mean s +0.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.023, 0.3835, 0.7272], cos(R, M0) [-0.1814, -0.0429, 0.0317], cos(R, R before) [-0.0023, 0.0419, 0.5858]
+[rmix83] map b83_NA: heads s = 0 / between / 1: 768 0 0; rows 78, heads with loss 0, thinking ended 64; writes under the loss, graph minus wanted, over those rows: 0 at most
+bF16_01 ok
+part bF16_01 rc 0
+EXIT 0 1798202765

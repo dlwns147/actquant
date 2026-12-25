@@ -2,7 +2,7 @@
 import sys,os,json
 if sys.argv[1]=='grade':
     from final194 import grade
-    for a in sys.argv[2:]: assert a in('Ra','Rb','K56','F16');grade(a,[f'{a}_{k:02d}' for k in range(8)],[f'e35_{a}'] if os.path.exists(f'/SSD/actquant_rloop/E-0191/specs/e35_{a}.json') else [],True,634)
+    for a in sys.argv[2:]: assert a in('Ra','Rb','K56','F16'),a;grade(a,[f'{a}_{k:02d}' for k in range(8)],[f'e35_{a}'] if os.path.exists(f'/SSD/actquant_rloop/E-0191/specs/e35_{a}.json') else [],True,634)
     sys.exit()
 import io,contextlib;h_=os.path.dirname(os.path.abspath(__file__));src=open(h_+'/len91.py').read().replace("'H0r','H0c']","'H0r','H0c','Ra','Rb','K56','F16']");sys.argv=['x']
 with contextlib.redirect_stdout(io.StringIO()): exec(src)

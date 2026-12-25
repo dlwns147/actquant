@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 0 run194b92.sh d91_K56_0 d91_K56_1 d91_K56_2 d91_Ra_0 d91_Ra_1

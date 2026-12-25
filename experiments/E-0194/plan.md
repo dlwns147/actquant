@@ -650,3 +650,15 @@ Measure: right and complete by 8,192, official, and with the solution table read
 Reading: OLD CONTENT if Ra's share >= 2/3; NEW CONTENT if Rb's; else BOTH / INTERACTION. Within old content: WIPED WORKING MEMORY if K56's share >= 2/3 or its lower bound is above F16's point; BRAKE HEADS if F16's is >= 2/3; both told.
 Then (not frozen) the reverse on HX1017 (wipe the 56 there), the deadline for the arms that count, and the rule for widths that follows.
 Forecast (points over D0r): Ra +18, Rb +1, K56 +11, F16 +9. Against K56: step 2 saw no harm of DB7's losses on development maths. Heads were picked by comparing with HX1017 (hindsight): this explains, it is not a rule. Budget 9.
+
+## Step 93: does 'the lead is in the mean law' hold on the never-used items, and on hard maths? (frozen 12-25 21:46, before any output and before step 92 is read)
+Why: step 91 is on development items, one seed, 88 easy maths. On the 200 hard maths of the 746 the lead is solving (+11.0 under the deadline), not stopping.
+Arms on the 746 items, seeds of step 88, cap 8,192, end rule, natural and under the deadline (7,392): D0r, H0r (mean laws alone, no residual) and the exact state (zero law, same engine); DB7 and HX1017 on record.
+Reading, natural right by 8,192: THE LAW CONFIRMED if (H0r - D0r) / (HX1017 - DB7) >= 2/3 with H0r - D0r's interval above 0; same under the deadline; maths told apart. H0r HARMLESS if exact - H0r has its upper bound under 3.
+Forecast: natural ratio .95; deadline H0r - D0r +8 (maths +9); exact - H0r +1.5. No width rule is judged here; the items stay unread for any later 'better than' claim only in the sense already spent by step 88. Budget 11.
+Amended to step 92 (12-25 21:49, before any right answer of it; review 1225-2145 D2): Ra AND Rb go under the deadline and to the exact reader whichever wins naturally; interaction I = H0r - Ra - Rb + D0r is told for natural and deadline, all and the 78 items of 8K to 16K.
+
+## Step 94: a rule from the cause: can one number per head and width, from its measured mean law alone, order the arms? (frozen 12-25 21:49, before it is computed; review 1225-2145 D1; no GPU)
+Per head, native retention per write d = exp(-1 / m) (m = native memory in writes). Under the law the head keeps d' = d + a + b (d - 1) per write and stores a write at (1 + c). Response to a write n writes ago: exact d^n, law (1 + c) d'^n. MISMATCH E = sum over n = 0 .. 8191 of ((1 + c) d'^n - d^n)^2, divided by sum of d^(2n): two-sided (too short and too long both cost), no weight, no fitted number. A plan's number = sum of E over 768 heads. (d' capped at 1.)
+Check: over EE (0), H0r, H0c, D0r, D0c, then Ra, Rb, K56, F16: rank order against right by 8,192 (table reading) and under the deadline. USABLE if it puts D0r worst, H0r, H0c above D0c, and Spearman over the nine arms is at least .8 in both; one-sided rival on file: loss of old content alone (A2's cost), told beside it. If USABLE: a 7 MB plan by the integer program on E, no HX1017.
+Known before it is computed: right answers of EE, H0r, D0r, D0c. Forecast: D0r worst, D0c second; .8 met; risk: H0r's weaker b in slow heads costs it more than it should.
