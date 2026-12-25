@@ -1,0 +1,7 @@
+#!/bin/bash
+# run194t77.sh ARM_PART...: step 77, ARM K1 (F1u) or J1 (HC) with layers 8-15 freed, large puzzles to 8,200 tokens -> E-0191/out/f/t77_ARM_PART.jsonl
+set -u; A=/SSD/actquant_rloop; C=$A/work/rloop/experiments; cd $A/E-0191 || exit 2; [ "${E170_DM:-}" = 1 ] || exit 2; mkdir -p out/f logs; rc=0
+export E190_LAM=32 E190_EPS=0.2 PYTHONPATH=$C/E-0194/code:$C/E-0191/code:$C/E-0190/code:${PYTHONPATH:-} TRITON_CACHE_DIR=/tmp/triton_194t70_${CUDA_VISIBLE_DEVICES:-0} E194_SEED=0
+for j in "$@"; do case $j in K1_*|J1_*) ;; *) exit 3;; esac; case $j in K*) export E168_PLAN=$A/E-0194/F1.pt E191_CMP=F1u E191_LIN=FU;; J*) export E168_PLAN=$A/E-0183/plans/HX1017.pt E191_CMP=HX1017_u2 E191_LIN=HU;; esac
+export E194_SMAP=specs/t73_K0.npz; [ -f $E194_SMAP ] || exit 4; S=specs/t77_$j.json; L=logs/f_t77_$j.log; export E93_MF=$(python3 -c "import json;print(len(json.load(open('$S'))['rows']))")
+python -u $C/E-0194/code/mix70.py --spec $S --out out/f/t77_$j.jsonl > $L 2>&1 && { grep "^\[mix70\]\|^\[cmp191\]" $L | cut -c1-400; echo "$j ok"; } || { rc=1; tail -n 15 $L | cut -c1-500; echo "$j FAIL"; }; done; exit $rc

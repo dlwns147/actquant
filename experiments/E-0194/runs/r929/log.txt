@@ -10,3 +10,9 @@ part 0 rc 0
 [lin191] ZERO layers 24
 t74r_1 ok
 part 1 rc 0
+[lin191] step 1000: median head norm 0.648, largest 20.6
+[lin191] step 2000: median head norm 0.578, largest 23.7
+[lin191] ZERO layers 24
+t74r_2 ok
+part 2 rc 0
+EXIT 0 1798160340

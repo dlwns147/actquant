@@ -1,1 +1,1 @@
-{"1899803": {"state": "PENDING", "rc": 0, "start": null, "end": null, "gpus": 0, "seen": 1798159479.6072066, "miss": 0}}
+{"1899803": {"state": "CANCELLED", "rc": 0, "start": 1798162357.0, "end": 1798162357.0, "gpus": 0, "nodes": 1, "seen": 1798162363.7925727, "miss": 0}}

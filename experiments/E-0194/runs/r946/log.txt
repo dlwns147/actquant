@@ -1,1 +1,8 @@
 QUEUED gs14:0 1798159421
+START 1798161372
+[mix70] entry auto: 1096 (row, layer) pairs freed, s = specs/t73_A1.npz
+[mix70] s specs/t73_A1.npz (heads law / codec / rand of all 24 layers: [0, 768, 0]) seed 0 entry auto law HU: freed head-writes 110511360, mean s +1.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0123, 0.1422, 0.3681], cos(R, M0) [-0.0296, 0.0007, 0.0359], cos(R, R before) [-0.0025, 0.034, 
+[mix76] bias -0.24 row-steps 431959 thinking open 409273 Wait drawn 581
+HD_0 ok
+part HD_0 rc 0
+EXIT 0 1798162058

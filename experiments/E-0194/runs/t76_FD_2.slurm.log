@@ -1,0 +1,6 @@
+START 1798161472 n93
+[mix70] entry auto: 1088 (row, layer) pairs freed, s = specs/t73_A1.npz
+[mix70] s specs/t73_A1.npz (heads law / codec / rand of all 24 layers: [0, 768, 0]) seed 0 entry auto law FU: freed head-writes 114522112, mean s +1.0000; percentiles 5 50 95 over row-heads: |R| / |M0| [0.0126, 0.2785, 0.3673], cos(R, M0) [-0.0205, -0.0002, 0.024], cos(R, R before) [-0.0381, 0.0196,
+[mix76] bias -0.24 row-steps 447624 thinking open 424977 Wait drawn 721
+FD_2 ok
+EXIT 0 1798162452
