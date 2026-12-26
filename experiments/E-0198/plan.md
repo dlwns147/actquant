@@ -94,3 +94,18 @@ Now: seed 2 (parts 04 to 07), H_KK and C_KK in ONE job on ONE card, same batch. 
 Reading, right by 12,288, mean of the two seeds an item, items resampled, words and thresholds of step 3; the paired seed alone is told beside it. After two seeds no third: if OPEN, it is told as OPEN with its size.
 If ROOM: the cause comes next, not a rule: which stage costs (3 bit, or 2 bit), read from the same fork (3 bit throughout from the same texts). If NO ROOM: the KV rule line ends at this cap.
 Cost about 3 GPU-h.
+
+## Step 3b READ (12-27 07:0x)
+By the letter: ROOM, C - H +4.2 [0.2, 8.2] (mean of two seeds). I read it as "at most small": the paired seed, the only one whose texts are equal up to the lowering, has +1.5 [-3.0, 6.0]; with the chance before the lowering taken out of both seeds (post hoc) +3.9 [-0.2, 7.9]. This is the gain of KV 4 bit throughout, over the cap: a rule at the cap can win only a part. On record beside it (step 1e, 183 items of 8K to 16K): 4 -> 3 bit costs 1.3, lowering to 2.31 bit 0.5.
+CHANGE to step 3b's "if ROOM: 3 bit throughout from the same texts": set aside for now. A loss of about 2 to 4 points split in two parts is below what 200 items x 2 can tell (interval half-width 4), and step 1e holds the split already. What can still change the decision is the length: below.
+
+## Step 4 (N16, the longest class), frozen 12-27 before any output
+Question: does the cost of lowering KV grow with length? (Corrected 07:1x before any output: with this kind of cap the lowering starts at the same share of the limit in every class: here to 3 bit after about 13,030 written tokens, to 2 bit after 17,130; it is NOT true that most of the text is lived at 2 bit.) If the room is not there, no KV rule can be worth building at this cap, at any length of the panels.
+Items: panel140/N16.json, 200 the original ends in 12,288 to 20,480 tokens, limit 24,576 new tokens, cap a text = all KV at 2 bit at prompt + 24,576. Arms H and C (4 bit throughout, over the cap), seed 1, one job and one card a pair, 25 texts a batch, checks as in step 3b (pair.py).
+Reading, right by 24,576, items resampled, words of step 3: NO ROOM if the upper end of C - H < +3; ROOM if the lower end > 0; else OPEN, then seed 2. Paired, so one seed is worth more than in step 3.
+What follows: ROOM and at least +5 -> the cause on these texts (which stage, which tokens), then a rule from it; NO ROOM, or OPEN after two seeds under +5 -> the KV rule line ends, H is the KV part of the joint method, told to the user.
+Forecast: C - H +4. Cost about 10 GPU-h a seed. S and P on N16 are the lead's to choose.
+
+## Step 5 (asked by the lead 12-27 07:44: the comparison of the KV rule with PM-KVQ is this track's), frozen before PM-KVQ's N8 seed 2 and K's seed 2
+Arm K (4 > 3 > 2 bit a block, oldest first, when full; L40S) against P (PM-KVQ as published, L40S) on N8, 200 items, two seeds, right by 12,288, the same cap. K has seed 1 on file (81.5 against 74.0), seen: so seed 2 alone is told beside the mean.
+Reading, mean of two seeds an item, items resampled: BETTER if the lower end > 0; LEVEL if the interval lies inside +-3; else OPEN. H's draws on other cards are not used in the verdict. Differs between the arms: start 16 / 4 bit, unit layer / block, order, 3-bit step, 2-bit code: a comparison of two whole methods, no single factor gets the credit. Forecast +5.

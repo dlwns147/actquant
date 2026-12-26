@@ -168,3 +168,34 @@
 - 2026-12-27 06:37 run E-0198-r97 started (1 GPU x 0.4 h, code 79eeded6e94548f2): step 3b: end rule of H and C, seed 2 [gs14: 0 of 8 GPUs free, 1 needed; 8 of ours wait there]
 - 2026-12-27 06:37 run E-0198-r98 started (0 GPU x 0.2 h, code 79eeded6e94548f2): step 3b: seed 2 arm bH, bounds while the end rule runs (CPU node)
 - 2026-12-27 06:37 run E-0198-r99 started (0 GPU x 0.2 h, code 79eeded6e94548f2): step 3b: seed 2 arm bC, bounds while the end rule runs (CPU node)
+- 2026-12-27 06:50 run E-0198-r100 started (1 GPU x 0.3 h, code 58521b1e114956ca): arm K (H on L40S) N4: end rule [gs14: 1 of 8 GPUs free (0), 1 needed; 23 of ours wait there]
+- 2026-12-27 06:50 run E-0198-r101 started (0 GPU x 0.2 h, code 58521b1e114956ca): step 3b: seed 2 arm bH, full grading (CPU node)
+- 2026-12-27 06:50 run E-0198-r102 started (0 GPU x 0.2 h, code 58521b1e114956ca): step 3b: seed 2 arm bC, full grading (CPU node)
+- 2026-12-27 06:55 result r101: N8, step 3b, two seeds, right by 12,288: KV 4 bit throughout (over the cap) 83.2, H (4 > 3 > 2) 79.0; C - H +4.2 [0.2, 8.2], ROOM by the letter of the frozen rule but small: the paired seed (200 of 200 texts equal up to the first lowering) has 84.0 / 82.5, +1.5 [-3.0, 6.0]; before-lowering chance removed in both, post hoc, +3.9 [-0.2, 7.9]. Of 150 texts alive at the first lowering 121 / 118 right. The same arm disagrees with its own second seed on 37 (C) and 50 (H) of 200 items
+- 2026-12-27 06:56 budget -> 64 GPU-h
+- 2026-12-27 06:56 Budget 40 -> 64: step 4 (N16, H and C paired, seed 1, 8 jobs of about 1.3 GPU-h); 12 parts of K were reserved twice.
+- 2026-12-27 06:56 run E-0198-r103 started (1 GPU x 1.6 h, code 82c4404d6cdc329f): step 4: N16 seed 1 part 00, H and C on one card (paired) [gs14: 1 of 8 GPUs free (7), 1 needed; 20 of ours wait there]
+- 2026-12-27 06:56 run E-0198-r104 started (1 GPU x 1.6 h, code 82c4404d6cdc329f): step 4: N16 seed 1 part 01, H and C on one card (paired) [gs14: 1 of 8 GPUs free (7), 1 needed; 20 of ours wait there]
+- 2026-12-27 06:56 run E-0198-r105 started (1 GPU x 1.6 h, code 82c4404d6cdc329f): step 4: N16 seed 1 part 02, H and C on one card (paired) [gs14: 1 of 8 GPUs free (7), 1 needed; 20 of ours wait there]
+- 2026-12-27 06:56 run E-0198-r106 started (1 GPU x 1.6 h, code 82c4404d6cdc329f): step 4: N16 seed 1 part 03, H and C on one card (paired) [gs14: 1 of 8 GPUs free (7), 1 needed; 20 of ours wait there]
+- 2026-12-27 06:56 run E-0198-r107 started (1 GPU x 1.6 h, code 82c4404d6cdc329f): step 4: N16 seed 1 part 04, H and C on one card (paired) [gs14: 1 of 8 GPUs free (7), 1 needed; 20 of ours wait there]
+- 2026-12-27 06:56 run E-0198-r108 started (1 GPU x 1.6 h, code 82c4404d6cdc329f): step 4: N16 seed 1 part 05, H and C on one card (paired) [gs14: 1 of 8 GPUs free (7), 1 needed; 20 of ours wait there]
+- 2026-12-27 06:56 run E-0198-r109 started (1 GPU x 1.6 h, code 82c4404d6cdc329f): step 4: N16 seed 1 part 06, H and C on one card (paired) [gs14: 1 of 8 GPUs free (7), 1 needed; 20 of ours wait there]
+- 2026-12-27 06:56 run E-0198-r110 started (1 GPU x 1.6 h, code 82c4404d6cdc329f): step 4: N16 seed 1 part 07, H and C on one card (paired) [gs14: 0 of 8 GPUs free, 1 needed; 20 of ours wait there]
+- 2026-12-27 06:58 run E-0198-r111 started (0 GPU x 0.2 h, code 82c4404d6cdc329f): arm K (H on L40S) N4, both seeds: grading (CPU node)
+- 2026-12-27 06:59 result r111: N4 with H repeated on L40S (arm K, the same card kind as O, P, S; both seeds): K 88.2, H 86.8 (K - H +1.5 [-2.8, 6.0], a repeat). K - PM-KVQ +5.5 [1.0, 9.8], K - O (3 > 2 bit) +4.5 [0.5, 8.5], K - S +18.8 [13.8, 24.0]. H and K together, post hoc: (H + K) / 2 - O +3.8 [0.2, 7.2];(H + K) / 2 - P +4.8 [0.9, 8.8];(H + K) / 2 - S +18.0 [13.2, 22.8];
+- 2026-12-27 07:02 run E-0198-r112 started (1 GPU x 0.4 h, code 76889e84e140fca6): arm K (H on L40S) N8 seed 1: end rule [gs14: 1 of 8 GPUs free (3), 1 needed; 17 of ours wait there]
+- 2026-12-27 07:39 run E-0198-r113 started (0 GPU x 0.2 h, code f02de17350f0df3b): arm K N8 seed 1: grading (CPU node)
+- 2026-12-27 07:39 result r113: N8 seed 1 with H repeated on L40S (arm K, card kind of S and P), right by 12,288: K 81.5 (H's first run 75.5, seed 2 82.5: the first run was the low draw). K - PM-KVQ +7.5 [0.5, 14.0], K - S +27.5 [20.0, 35.0]. All three draws of H, post hoc: H - PM-KVQ +5.8 [0.0, 11.8] (PM-KVQ has one seed), C - H (KV 4 bit throughout over the cap) +3.4 [-0.2, 6.8], H - S +25.8 [19.5, 32.3]
+- 2026-12-27 07:40 run E-0198-r114 started (1 GPU x 0.7 h, code 991f7154f9a391b2): arm K (H on L40S) N8 seed 2 part 04, asked by the lead (rival of step 144): Slurm twin [gs14: 0 of 8 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 07:40 run E-0198-r115 started (1 GPU x 0.7 h, code taken when it starts): arm K N8 seed 2 part 04 on gs14; withdraws its Slurm twin, or runs nothing if that one runs
+- 2026-12-27 07:40 run E-0198-r116 started (1 GPU x 0.7 h, code 991f7154f9a391b2): arm K (H on L40S) N8 seed 2 part 05, asked by the lead (rival of step 144): Slurm twin [gs14: 0 of 8 GPUs free, 1 needed; 5 of ours wait there]
+- 2026-12-27 07:40 run E-0198-r117 started (1 GPU x 0.7 h, code taken when it starts): arm K N8 seed 2 part 05 on gs14; withdraws its Slurm twin, or runs nothing if that one runs
+- 2026-12-27 07:40 run E-0198-r118 started (1 GPU x 0.7 h, code 991f7154f9a391b2): arm K (H on L40S) N8 seed 2 part 06, asked by the lead (rival of step 144): Slurm twin [gs14: 0 of 8 GPUs free, 1 needed; 6 of ours wait there]
+- 2026-12-27 07:40 run E-0198-r119 started (1 GPU x 0.7 h, code taken when it starts): arm K N8 seed 2 part 06 on gs14; withdraws its Slurm twin, or runs nothing if that one runs
+- 2026-12-27 07:40 run E-0198-r120 started (1 GPU x 0.7 h, code 991f7154f9a391b2): arm K (H on L40S) N8 seed 2 part 07, asked by the lead (rival of step 144): Slurm twin [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
+- 2026-12-27 07:40 run E-0198-r121 started (1 GPU x 0.7 h, code taken when it starts): arm K N8 seed 2 part 07 on gs14; withdraws its Slurm twin, or runs nothing if that one runs
+- 2026-12-27 07:44 run E-0198-r122 started (1 GPU x 0.8 h, code f40a1cf41d09129d): step 5: PM-KVQ N8 seed 2 part 04 on L40S [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
+- 2026-12-27 07:44 run E-0198-r123 started (1 GPU x 0.8 h, code f40a1cf41d09129d): step 5: PM-KVQ N8 seed 2 part 05 on L40S [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
+- 2026-12-27 07:44 run E-0198-r124 started (1 GPU x 0.8 h, code f40a1cf41d09129d): step 5: PM-KVQ N8 seed 2 part 06 on L40S [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
+- 2026-12-27 07:44 run E-0198-r125 started (1 GPU x 0.8 h, code f40a1cf41d09129d): step 5: PM-KVQ N8 seed 2 part 07 on L40S [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]

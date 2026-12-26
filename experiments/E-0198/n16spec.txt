@@ -1,0 +1,26 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+N16 200 items, tokens to 24576 ; limit 129640288 to 135620448 B; every plan fits at every token
+ written tokens at the first lowering: O 16898 to 17367, median 17129, 200 items | U KV 15746 to 16215, median 15977, 200 items | U state 22913 to 23040, median 22963, 200 items | P all layers <= 8 bit 2517 to 3584, median 3177, 200 items | P all layers <= 4 bit 5845 to 6871, median 6415, 200 items | P all layers <= 2 bit 12418 to 13143, median 12815, 200 items
+bd40cS_00..15 [25, 25, 25, 25, 25, 25, 25, 25] rows a part, twice
+bd40cO_00..15 [25, 25, 25, 25, 25, 25, 25, 25] rows a part, twice
+bd40cP_00..15 [25, 25, 25, 25, 25, 25, 25, 25] rows a part, twice
+bd40cU_00..15 [25, 25, 25, 25, 25, 25, 25, 25] rows a part, twice
+bd40cH 400 texts, fits at every token; written tokens at the first lowering to 3 bit 12629 to 13312, median 13033, 400 items | to 2 bit 16898 to 17367, median 17129, 400 items | all at 2 bit 24449 to 24576, median 24499, 400 items
+bd40cK 400 texts, fits at every token; written tokens at the first lowering to 3 bit 12629 to 13312, median 13033, 400 items | to 2 bit 16898 to 17367, median 17129, 400 items | all at 2 bit 24449 to 24576, median 24499, 400 items
+bd40cC_00.json 25 {'math': 13, 'zebra': 12} {'1'}
+bd40cC_01.json 25 {'math': 13, 'zebra': 12} {'1'}
+bd40cC_02.json 25 {'math': 13, 'zebra': 12} {'1'}
+bd40cC_03.json 25 {'math': 13, 'zebra': 12} {'1'}
+bd40cC_04.json 25 {'math': 12, 'zebra': 13} {'1'}
+bd40cC_05.json 25 {'math': 12, 'zebra': 13} {'1'}
+bd40cC_06.json 25 {'math': 12, 'zebra': 13} {'1'}
+bd40cC_07.json 25 {'math': 12, 'zebra': 13} {'1'}
+bd40cC_08.json 25 {'math': 13, 'zebra': 12} {'2'}
+bd40cC_09.json 25 {'math': 13, 'zebra': 12} {'2'}
+bd40cC_10.json 25 {'math': 13, 'zebra': 12} {'2'}
+bd40cC_11.json 25 {'math': 13, 'zebra': 12} {'2'}
+bd40cC_12.json 25 {'math': 12, 'zebra': 13} {'2'}
+bd40cC_13.json 25 {'math': 12, 'zebra': 13} {'2'}
+bd40cC_14.json 25 {'math': 12, 'zebra': 13} {'2'}
+bd40cC_15.json 25 {'math': 12, 'zebra': 13} {'2'}

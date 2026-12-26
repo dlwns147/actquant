@@ -1,0 +1,6 @@
+ seed 1 C 82.5 H 75.5 C - H +7.0 [0.5, 13.5]
+ seed 2 C 84.0 H 82.5 C - H +1.5 [-3.0, 6.0]
+ FROZEN, mean of two seeds: ROOM +4.2 [0.2, 8.2]
+   math 91 two seeds +2.2 [-3.6, 8.3] paired seed +0.0 [-6.6, 6.9]
+   zebra 109 two seeds +6.0 [0.5, 11.2] paired seed +2.8 [-3.6, 9.4]
+   paired seed: only C right 13 only H right 10
