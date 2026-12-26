@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b0e1-bae1-7f00-ad0c-85df4d975840
+session id: 01a2b118-b534-70c0-bf5b-4a4ebaea908b
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -34,12 +34,11 @@ On maths questions not used so far, with the same strong 2-bit code (KVarN with 
 - During language model decoding, track how much memory the key-value cache uses. When the cache reaches its memory limit, lower the precision of stored blocks in steps to make room for new tokens.
 
 # New notebook text
-- 2026-12-26 14:29 run E-0196-r5 started (36 GPU x 0.7 h, code 5e764dcb848a53ed): stage 2: second seed of the same 512 questions x D S F (36 jobs) [gs14: 0 of 8 GPUs free, 36 needed]
-- 2026-12-26 14:30 Partner p4 read whole: same counts as mine (226 / 207 / 207 of 512, OPEN). TAKEN: the lead sits wholly in questions where only one arm boxes an answer (both box: D 169, S 172 of 206; D 181, F 182 of 218; selected subsets, a place, not a cause), so for now the gain is DELIVERY, and the enforced end (r4, running) decides what follows: both leads survive -> what is kept of the solution, and the tuned static rival; they vanish -> timing is no evidence for a solution-quality score, only for finishing. NOT TAKEN: only RTX PRO 6000 for stage 2: all its cards are in use with 46 jobs waiting, so the 36 jobs keep the four card kinds. Cost: projected near 77 GPU-h, over the charter's 64 an experiment; done on the user's word of 12-26 for this track (Slurm, as many GPUs as needed), told to them.
-- 2026-12-26 14:33 Partner p5 read whole and taken before any forced answer was read: the enforced end only touches texts still thinking at 32,640, so it leaves the answers lost AFTER the thinking closed (no box: D 14, S 22, F 8) and prompts only one of the pair in 107 (S) and 87 (F) questions. So 'enforced lead survives = solution kept' is withdrawn as a rule (my p4 line). rd96.py now also splits the enforced difference by both / neither / one forced and by missing boxes, in points of all texts. The frozen verdicts stand unchanged. If still mixed: one common answer instruction at a fixed history length for every arm on the same questions (every text alive there), no new natural run needed.
+- 2026-12-26 15:41 result r4: Enforced end at 32,640 of 32,768 tokens, seed 1, 512 questions, 726 forced texts (all boxes closed, replay equal to the natural run: entropy change 0.000): right D 67.4, S 67.0, F 66.2; D - S +0.4 [-3.1, 4.1], D - F +1.2 [-2.1, 4.7] (natural +3.7 / +3.7). Not ROBUST on this seed. Change of the lead natural - enforced +3.3 [-0.4, 7.0] and +2.5 [-1.2, 6.2]: shrinkage itself not resolved. Fractions normalised: +1.6 [-2.0, 5.1], +0.4 [-2.9, 3.7]
+- 2026-12-26 15:41 r4 read; partner p6 read whole, same counts (345 / 343 / 339). On seed 1 no lead of lowering late is shown once every text must answer; one forced answer is worth more (+23 to +27 points in every arm) than any timing (at most +3.7). Not said: 'forcing removes the lead' (paired change crosses 0), nor 'equal' (upper bounds 4.1 / 4.7). TAKEN from p6: paired change added to rd96.py after seeing its numbers, verdicts unchanged. The two rivals catch up differently (pairs forced together: D - S -0.8, D - F +1.8 points), so no single mechanism is claimed. Next: r5 ends -> rd96.py on both seeds, then enforced end of seed 2 (mkf96.py seed 2), final verdict on both; common-length instruction only if the rivals still disagree.
 
 codex
 none
 tokens used
-3,778
+3,264
 none

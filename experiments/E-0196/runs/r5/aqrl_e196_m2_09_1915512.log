@@ -1,0 +1,10 @@
+slurmstepd-n85: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n85: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-687a5b88-ddaa-c8e5-af47-c78ba76cd85c)
+[br184] rows 42 MF 42 Tmax 33792 per_row 607 MiB free 37.3 GiB need 24.9 GiB
+[drv] state FP16, no codec
+[br184] done {"wall": 2032.9906902313232, "steps": 32767, "rows": 42, "MF": 42, "Tmax": 33792, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 35.65394449234009, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 32766}}
+ok m2_09
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

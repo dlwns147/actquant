@@ -1,0 +1,75 @@
+slurmstepd-n3: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n3: error: Setting TMPDIR to /tmp
+complete seeds [1] rows 1806
+D right 44.1  not ended 43.9 | right and over before the first lowering 23.8, over by then 28.7
+S right 40.4  not ended 46.7 | right and over before the first lowering 21.5, over by then 25.4
+F right 40.4  not ended 49.6 | right and over before the first lowering 22.7, over by then 27.0
+D - S: right +3.7 [-0.2, +7.6] | not ended -2.7 [-6.6, +1.2] | right before lowering +2.3 [-1.0, +5.9] | right after it +1.4 [-2.9, +5.7]
+D - F: right +3.7 [+0.2, +7.2] | not ended -5.7 [-9.4, -2.1] | right before lowering +1.2 [-1.6, +3.9] | right after it +2.5 [-1.6, +6.6]
+F - S: right +0.0 [-3.7, +3.9] | not ended +2.9 [-0.8, +6.6]
+VERDICT natural: OPEN | futility after stage 1: False
+D enforced end right 67.4, forced 226, box not closed 0
+S enforced end right 67.0, forced 245, box not closed 0
+F enforced end right 66.2, forced 255, box not closed 0
+D - S enforced +0.4 [-3.1, +4.1]
+D - F enforced +1.2 [-2.1, +4.7]
+F - S enforced -0.8 [-4.3, +2.9]
+  D - S both forced                  pairs  182  part -0.8 [-2.7, +1.2]
+  D - S   both forced, both boxed    pairs  182  part -0.8 [-2.7, +1.2]
+  D - S neither forced               pairs  223  part +1.4 [-0.6, +3.7]
+  D - S   neither forced, both boxed pairs  206  part -0.6 [-2.0, +1.0]
+  D - S only D forced                pairs   44  part -0.6 [-2.0, +0.8]
+  D - S only S forced                pairs   63  part +0.4 [-1.4, +2.1]
+  D - S a box missing                pairs   36  part +1.2 [-0.8, +3.3]
+  D - S all both boxed               pairs  476  part -0.8 [-3.7, +2.1]
+  D - F both forced                  pairs  197  part +1.8 [-0.4, +4.1]
+  D - F   both forced, both boxed    pairs  197  part +1.8 [-0.4, +4.1]
+  D - F neither forced               pairs  228  part +0.6 [-1.2, +2.5]
+  D - F   neither forced, both boxed pairs  218  part -0.2 [-1.6, +1.2]
+  D - F only D forced                pairs   29  part -0.6 [-1.6, +0.4]
+  D - F only F forced                pairs   58  part -0.6 [-2.1, +1.0]
+  D - F a box missing                pairs   22  part -0.8 [-2.5, +1.0]
+  D - F all both boxed               pairs  490  part +2.0 [-1.0, +4.9]
+  lead of D over S, natural - enforced (partner p6): +3.3 [-0.4, +7.0]
+  lead of D over F, natural - enforced (partner p6): +2.5 [-1.2, +6.2]
+ROBUST: False
+END
+FRACTION FORMS NORMALISED
+complete seeds [1] rows 1806
+D right 48.2  not ended 43.9 | right and over before the first lowering 25.6, over by then 28.7
+S right 43.6  not ended 46.7 | right and over before the first lowering 22.9, over by then 25.4
+F right 44.5  not ended 49.6 | right and over before the first lowering 24.0, over by then 27.0
+D - S: right +4.7 [+1.0, +8.6] | not ended -2.7 [-6.6, +1.2] | right before lowering +2.7 [-0.6, +6.2] | right after it +2.0 [-2.5, +6.4]
+D - F: right +3.7 [+0.2, +7.2] | not ended -5.7 [-9.4, -2.1] | right before lowering +1.6 [-1.4, +4.5] | right after it +2.1 [-2.1, +6.4]
+F - S: right +1.0 [-2.5, +4.9] | not ended +2.9 [-0.8, +6.6]
+VERDICT natural: WIN | futility after stage 1: False
+D enforced end right 75.0, forced 226, box not closed 0
+S enforced end right 73.4, forced 245, box not closed 0
+F enforced end right 74.6, forced 255, box not closed 0
+D - S enforced +1.6 [-2.0, +5.1]
+D - F enforced +0.4 [-2.9, +3.7]
+F - S enforced +1.2 [-2.1, +4.7]
+  D - S both forced                  pairs  182  part -0.8 [-2.9, +1.2]
+  D - S   both forced, both boxed    pairs  182  part -0.8 [-2.9, +1.2]
+  D - S neither forced               pairs  223  part +1.6 [-0.4, +3.5]
+  D - S   neither forced, both boxed pairs  206  part -0.4 [-1.6, +0.6]
+  D - S only D forced                pairs   44  part +0.4 [-0.8, +1.6]
+  D - S only S forced                pairs   63  part +0.4 [-1.4, +2.1]
+  D - S a box missing                pairs   36  part +1.4 [-0.8, +3.5]
+  D - S all both boxed               pairs  476  part +0.2 [-2.5, +3.1]
+  D - F both forced                  pairs  197  part +1.8 [-0.6, +4.1]
+  D - F   both forced, both boxed    pairs  197  part +1.8 [-0.6, +4.1]
+  D - F neither forced               pairs  228  part +0.6 [-1.0, +2.1]
+  D - F   neither forced, both boxed pairs  218  part -0.2 [-1.2, +0.8]
+  D - F only D forced                pairs   29  part -0.8 [-2.0, +0.2]
+  D - F only F forced                pairs   58  part -1.2 [-2.7, +0.4]
+  D - F a box missing                pairs   22  part -0.8 [-2.5, +1.0]
+  D - F all both boxed               pairs  490  part +1.2 [-1.6, +4.1]
+  lead of D over S, natural - enforced (partner p6): +3.1 [-1.0, +7.0]
+  lead of D over F, natural - enforced (partner p6): +3.3 [-0.6, +7.2]
+ROBUST: False
+END
+D texts 226 | entropy change +0.0000 [+0.0000, +0.0000] of 0.446, size 0.000 | summed chance of closing x 100 +0.00 [+0.00, +0.00] of 0.00
+S texts 245 | entropy change +0.0000 [+0.0000, +0.0000] of 0.417, size 0.000 | summed chance of closing x 100 +0.00 [+0.00, +0.00] of 0.09
+F texts 255 | entropy change +0.0000 [+0.0000, +0.0000] of 0.443, size 0.000 | summed chance of closing x 100 +0.00 [+0.00, +0.00] of 0.27
+END

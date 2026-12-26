@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14p.sh 1 run122.sh p122_ own_8-16

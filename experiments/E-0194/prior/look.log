@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b0e1-badf-7123-b4ab-85e74b48fd4d
+session id: 01a2b118-b4e3-7f23-b5da-b9d8b3a0524d
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -63,27 +63,17 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - In a recurrent language model, replay its own texts at candidate state bit widths and measure how much each change lowers the probability of tokens the full-precision model predicted confidently. Use the largest losses across texts to guide bit allocation, with first-order estimates used only for screening.
 
 # New notebook text
-- 2026-12-26 13:57 run E-0194-r1320 started (1 GPU x 0.5 h, code taken when it starts): step 115 AP (static, last layers at 3 bit): smoke
-- 2026-12-26 13:58 result r1316: step 117, 128 whole forced texts, frozen THE 55 CARRY IT: slip x100 a text HXp 7.0, I7 39.4; I7 with HX1017's widths in 55 heads (3 bit -> 4 to 8) 7.0 (I7 - I55 +32.4 [19.4, 47.8] = 100 % of the gap), in 57 other heads 43.5 (-13 %); HX1017 with I7's widths in the 55: 46.9 (+39.8 [25.0, 57.2]), in the 57: 9.9 (+2.8). All broken field names go with the 55. I55 7.27 MB also has the least thinking loss (65 nat against I7 94, HXp 127)
-- 2026-12-26 13:58 run E-0194-r1321 started (1 GPU x 0.5 h, code d94fdb7926e68da6): step 115 AP: smoke (r1320 lacked an input on gs14) [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; not there: stack: the smoke reads old generations that only the shared disk has]
-- 2026-12-26 14:01 run E-0194-r1322 started (1 GPU x 0.6 h, code taken when it starts): step 118: I7 from the start, after the prompt, at the price's switch
-- 2026-12-26 14:02 Step 117 read whole: THE 55 CARRY IT, both ways (100 % of I7's slip gap goes when they get HX1017's widths, HX1017 gets 123 % of it when they get I7's; the 57 control heads -13 / +9 %). All broken field names with them. I55 (7.27 MB) is also the best in thinking loss (65 against 94, 127), so I7 was not even the least-damage plan: .27 MB in the right heads. Post hoc (why117.py): the published cost Eq. 8 as we ran it before prices I7's 55 heads at 35 of its 47 (3 bit / 6 bit ratio about 90), our closed-loop prices G, I at 5 of 53, 3.5 of 29 (ratio 5 to 6): partly circular, the good plans come from the Eq. 8 family. why117b.py: over texts, I7's slip goes with the MEASURED shift (.79), not with the predicted one (-.29). So the price is wrong about WHERE, not only pooled wrongly (against Codex's rival). Step 118 (r1322): damage written before the price's window, or first order blind. LIMIT: the 55 were read off plans; fixed texts, no generation.
-- 2026-12-26 14:19 run E-0194-r1323 started (1 GPU x 0.7 h, code taken when it starts): step 115 AP (static, last layers at 3 bit): bd15AP_00 bd15AP_01
-- 2026-12-26 14:19 run E-0194-r1324 started (1 GPU x 0.7 h, code taken when it starts): step 115 AP (static, last layers at 3 bit): bd15AP_02 bd15AP_03
-- 2026-12-26 14:19 run E-0194-r1325 started (1 GPU x 0.7 h, code taken when it starts): step 115 AP (static, last layers at 3 bit): bd15AP_04 bd15AP_05
-- 2026-12-26 14:19 run E-0194-r1326 started (1 GPU x 0.7 h, code taken when it starts): step 115 AP (static, last layers at 3 bit): bd15AP_06
-- 2026-12-26 14:20 run E-0194-r1327 started (1 GPU x 0.4 h, code taken when it starts): step 119 s, r: I7 again, rows reversed
-- 2026-12-26 14:20 run E-0194-r1328 started (1 GPU x 0.4 h, code taken when it starts): step 119 o: I7 in the same order under dyn106
-- 2026-12-26 14:20 run E-0194-r1329 started (1 GPU x 0.4 h, code taken when it starts): step 119 r: HXp reversed
-- 2026-12-26 14:20 Step 118 read: BOTH by the frozen rule (share .57), but the lanes are single draws with a few huge texts (start 31.0, after the prompt 69.6, at s 16.1; intervals overlap), so neither rival is shown. FOUND: the same plan on the same texts fails on OTHER texts in another batch (why118.py). My line of 14:01 'the price is wrong about where' rests on one draw a text and is open again. Level is stable: I7-like plans 16 to 70, HXp / I55 about 5 to 7 in every run. Step 119 (three controls) queued behind arm AP on gs14. Smoke of AP PASS (r1321); AP runs r1323 to r1326.
-- 2026-12-26 14:21 run E-0194-r1330 started (1 GPU x 0.7 h, code 374b78c0ae6db12f): step 120: price103 with the text's own labels, texts 0-8 [gs14: 0 of 8 GPUs free, 1 needed]
-- 2026-12-26 14:21 run E-0194-r1331 started (1 GPU x 0.7 h, code 374b78c0ae6db12f): step 120: price103 with the text's own labels, texts 8-16 [gs14: 0 of 8 GPUs free, 1 needed]
-- 2026-12-26 14:21 decision on prior k31 (Codex GO, Claude GO): set aside as worded until steps 119 and 120 are read: step 116's failure may come from drawn labels, not from first order. Published and claimed by nobody here: gradient cost with own labels and dynamic programming (GGA 2610.39931), loss at measured candidate widths (OBC 2208.11580; QBitDelta), replayed log-probability drop (2612.29580), candidate evaluation for KV (KVTuner 2502.04420). Owed rival of any score: GGA+PW at equal packed bytes. Taken as a warning: LoopDelta, KL-best choices did not raise accuracy
-- 2026-12-26 14:22 Partner p57, p58 and prior k31 read whole. TAKEN p57.2: the squared rival with random signs (why119.py): Spearman .79, last two DB7 and G7: fails too, so no pass was hidden, but the contrast ones / random signs is the find: 3.81 against 1.13 per byte for the 55. TAKEN p58: which TEXTS fail and which WIDTHS prevent it are different questions; per byte is the right measure for an allocation. TAKEN p57.1 as a caution: step 111's curvature may sit in the softmax, not in the network; the injection test keeps logits when it is run. NOT NOW: I55 / I57 at the switch (p58), because one draw a text is too noisy (step 118); after step 119.
-- 2026-12-26 14:22 CORRECTION of steps 109 to 115: 'the published per-write squared cost' (I7, G7, G8) is a wrong name: labels were drawn from the model there (a KL estimate), GGA's Eq. 8 uses the text's own next tokens. The published form in our records is DB7 (older run, WikiText-2), which keeps 50 of the 55. What was dropped at 7 MB is the KL-like form. Step 120 (r1330, r1331) changes only the labels.
+- 2026-12-26 14:53 run E-0194-r1332 started (1 GPU x 1.2 h, code d1c9e3d36d2bcfe4): step 115 AP: enforced end and grading [gs14: 1 of 8 GPUs free (1), 1 needed; not there: stack: grading reads records that only the shared disk has]
+- 2026-12-26 15:03 result r1328: step 119, 50 puzzles, I7 on the same 64-row batch again / rows reversed / under dyn106: bit-identical in all 50; so step 118's other failing texts (Pearson -.02) come from the batch SIZE (108 rows) alone; HXp on L40S against RTX 6000 Ada: 9.5 / 8.1, one text 86. Which text breaks is decided by last-digit arithmetic; the level is not (I7 58.0 on these 50, HXp 8 to 10)
+- 2026-12-26 15:03 Step 119 read. The frozen labels do not fit exactly (r and o both repeat, which I had called TEXT), because I had not thought of batch size as the factor: by elimination (GPU type, driver, order, seeds equal) it is the last digits of the matrix products. So for a plan with the 55 heads at 3 bit a tiny nudge at the start grows into another text breaking: a broken answer is a DRAW with a rate set by the plan. Consequences: (1) 'the price cannot tell which text' (-.29) was no fair test, withdrawn; (2) lanes and arms are compared by means over texts, or in one batch size on one GPU type; step 117 was (I7, I55, I57, H55, H57 on gs14, 64 rows), except HXp; (3) a score should give an expected value over draws. Not shown: that the size alone does it was not run as its own test (elimination).
+- 2026-12-26 15:43 run E-0194-r1333 started (1 GPU x 0.8 h, code taken when it starts): step 122 TEXT: per-write price on WikiText-2, own_0-8
+- 2026-12-26 15:43 run E-0194-r1334 started (1 GPU x 0.8 h, code taken when it starts): step 122 TEXT: per-write price on WikiText-2, own_8-16
+- 2026-12-26 15:43 run E-0194-r1335 started (1 GPU x 0.8 h, code taken when it starts): step 122 TEXT: per-write price on WikiText-2, draw_0-8
+- 2026-12-26 15:43 run E-0194-r1336 started (1 GPU x 0.8 h, code taken when it starts): step 122 TEXT: per-write price on WikiText-2, draw_8-16
+- 2026-12-26 15:43 result r1331: step 120 (16 of 16 texts both arms, frozen): NOT LABELS: per byte the 55 heads cost .84 / .83 (G drawn / own labels) and 1.01 / .99 (I) of 57 controls; 7 MB plans keep 0 to 3 of 55. Post hoc split (p59): one open-loop coding of the state alone 1.85 to 2.30 and keeps 30 to 31; deployed writes (93 to 96 % of the price) .74 to .90, keep 0 to 3
 
 codex
 none
 tokens used
-7,170
+6,062
 none

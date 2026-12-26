@@ -1,1 +1,8 @@
 QUEUED gs14:2 1798262413
+START 1798264096
+[br185] done {"wall": 880.7449433803558, "steps": 8103, "rows": 64, "MF": 64, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 18.228617191314697, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/I7.pt", "graph": {"captured": 1, "failed": null, "replays": 8102}, "hook": false}
+[dyn106] 64 rows, plan state 6997856 B; largest ledger 72468320 of M 1099511627776 (0.0001); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 8102}
+[dyn106] ALL CHECKS PASS
+t118_I7o ok
+part t118_I7o rc 0
+EXIT 0 1798265002

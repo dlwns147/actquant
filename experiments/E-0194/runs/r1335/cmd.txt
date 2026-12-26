@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14p.sh 2 run122.sh p122_ draw_0-8

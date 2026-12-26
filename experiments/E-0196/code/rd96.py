@@ -35,5 +35,6 @@ else:
     for q in 'SF':
         d = Y['D'] - Y[q]; fD, fQ = (np.array([[late[a, s, u] for s in SE] for u in U]) for a in ('D', q)); bb = np.array([[BX['D', s, u] and BX[q, s, u] for s in SE] for u in U])
         for n, w in (('both forced', fD & fQ), ('  both forced, both boxed', fD & fQ & bb), ('neither forced', ~fD & ~fQ), ('  neither forced, both boxed', ~fD & ~fQ & bb), ('only D forced', fD & ~fQ), (f'only {q} forced', ~fD & fQ), ('a box missing', ~bb), ('all both boxed', bb)): print(f'  D - {q} {n:28s} pairs {w.sum():4d}  part {ci((d * w).mean(1))}')
+    for q in 'SF': print(f'  lead of D over {q}, natural - enforced (partner p6): {ci(((X["D"] - X[q])[..., 0] - (Y["D"] - Y[q])).mean(1))}')
     print('ROBUST:', all(B((Y['D'] - Y[b]).mean(1))[0] > 0 for b in 'SF'))
 print('END')
