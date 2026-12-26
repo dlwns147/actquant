@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b1ba-6443-7bd0-96dc-2f9a0c35c938
+session id: 01a2b1f4-5f4a-7962-ad1e-3b598b707ad6
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -34,10 +34,13 @@ At a fixed memory, can the damage of storing a KV block at a lower width be pred
 (none)
 
 # New notebook text
-- 2026-12-26 18:41 Plan frozen, prior k1 taken from new-question k4 (GO / GO; what is published is in plan.md). Specs built: 109 of the 128 texts (19 maths, 90 puzzles; the others have under 16 blocks or a prompt too long for the static windows). Step 1 uses the deployed driver of E-0197 unchanged; no accuracy is measured. Note: plain adding over time predicts AL far ahead of PF, accuracy says level: this step can refute the user-facing hypothesis as I told it.
+- 2026-12-26 18:48 Partner p1 read whole, TAKEN in full: texts now = the exact state's own continuations on the 410 judged prompts, E-0197's cap and widths (45 finished, 64 still thinking at 8,192; AL lowers in 83 of 109); PM dropped (driver cannot store 2 -> 3 -> 2); decision rule split: step 1 measures damage only, on three measures, and cannot refute the law; law = step 2. Rescaled cap set aside as a stress test. Only 13 finished maths texts exist: slip and close are mostly puzzles.
+- 2026-12-26 18:49 run E-0198-r1 started (2 GPU x 1.8 h, code c17d41bc1f8cadc4): step 1: damage of five KV plans on 109 fixed texts of the judged prompts, no accuracy [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 2 needed; not there: user: 12-26 track kv uses Slurm mainly]
+- 2026-12-26 18:50 TOLD by lead 18:50 (state score moves to probability lost at tokens the exact run is sure of): log p of every token is already kept in step 1. Added to read198.py before any output, as a description only (no verdict): 'sure' = that loss over the thinking tokens; 'slip' = the same in the answer (already one of the three frozen measures).
+- 2026-12-26 18:52 Partner p2 read whole, TAKEN in full (plan.md amended, read198.py: three length groups, thinking loss split at AL's first lowering; dry run on made-up numbers). Frozen verdict unchanged. Its counts: 7 of the 9 net wins of PF over PE sit in 19 finished texts that reach pressure: few texts, so step 1 can say little with certainty there.
 
 codex
 none
 tokens used
-3,383
+3,696
 none

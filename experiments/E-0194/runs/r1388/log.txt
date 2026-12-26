@@ -1,2 +1,8 @@
 QUEUED gs14 1798278142
 START 1798278152
+texts ['w00'] rows ['zero', 'HX', 'DB7', 'A2', 'E32', 'W32', 'W16b', 'P32', 'V32', 'I7', 'G7', 'V7', 'O7', 'C7', 'I7_55', 'I7_57', 'zero2']
+PASS 0 w00 294 s peak 18 GB, largest KL row zero against exact run 5.2e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'HX': 28.68, 'DB7': 42.43, 'A2': 26.59, 'E32': 27.89, 'W32': 28.68, 'W16b': 30.16, 'P32': 41.68, 'V32': 45.65, 'I7': 28.92, 'G7': 31.02, 'V7': 48.73, 'O7': 24.12, 'C7': 39.86, 'I7_55': 7.44, 'I7_57': 5.04, 'zero2': 0.0}
+ALL CHECKS PASS
+smoke ok
+part smoke rc 0
+EXIT 0 1798278483

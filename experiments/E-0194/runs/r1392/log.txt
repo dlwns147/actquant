@@ -1,0 +1,10 @@
+QUEUED gs14 1798278554
+START 1798278601
+texts ['w09', 'w10', 'w11'] rows ['zero', 'HX', 'DB7', 'A2', 'E32', 'W32', 'W16b', 'P32', 'V32', 'I7', 'G7', 'V7', 'O7', 'C7', 'I7_55', 'I7_57', 'zero2']
+PASS 0 w09 928 s peak 26 GB, largest KL row zero against exact run 3.4e-09, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'HX': 49.53, 'DB7': 59.73, 'A2': 47.08, 'E32': 51.52, 'W32': 61.65, 'W16b': 53.29, 'P32': 62.05, 'V32': 69.24, 'I7': 62.39, 'G7': 86.51, 'V7': 67.78, 'O7': 91.82, 'C7': 82.38, 'I7_55': 23.38, 'I7_57': 14.82, 'zero2': 0.0}
+PASS 1 w10 898 s peak 26 GB, largest KL row zero against exact run 6.0e-09, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'HX': 33.36, 'DB7': 43.6, 'A2': 34.3, 'E32': 39.52, 'W32': 43.02, 'W16b': 37.27, 'P32': 44.79, 'V32': 48.23, 'I7': 32.75, 'G7': 36.52, 'V7': 49.67, 'O7': 39.74, 'C7': 55.66, 'I7_55': 16.51, 'I7_57': 6.74, 'zero2': 0.0}
+PASS 2 w11 900 s peak 26 GB, largest KL row zero against exact run 1.8e-08, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'HX': 44.04, 'DB7': 54.71, 'A2': 37.33, 'E32': 39.57, 'W32': 43.04, 'W16b': 39.79, 'P32': 54.53, 'V32': 60.03, 'I7': 43.42, 'G7': 42.62, 'V7': 59.6, 'O7': 47.47, 'C7': 68.74, 'I7_55': 17.1, 'I7_57': 8.07, 'zero2': 0.0}
+ALL CHECKS PASS
+w122_9-12 ok
+part w122_9-12 rc 0
+EXIT 0 1798281354

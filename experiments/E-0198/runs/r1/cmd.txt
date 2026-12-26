@@ -1,0 +1,1 @@
+bash -c 'bash experiments/E-0198/code/job.sh a 03:00:00 R3_0 R3_1 PF_0 PF_1 PE_0; bash experiments/E-0198/code/job.sh b 03:00:00 AL_0 AL_1 AS_0 AS_1 PE_1'

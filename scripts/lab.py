@@ -595,7 +595,7 @@ def code_rev(d: Path, line: str) -> str:
     for n in [d.name, *sorted({x for x in re.findall(r"([\w.-]+)/code\b", line) if x != d.name})]:
         c = d.parent / n / "code"
         for p in sorted(c.rglob("*")) if c.is_dir() else []:
-            if p.is_file():
+            if p.is_file() and os.access(p, os.R_OK):
                 h.update(("" if n == d.name else n + "/").encode() + str(p.relative_to(c)).encode() + b"\0" + p.read_bytes())
     return h.hexdigest()[:16]
 
@@ -612,8 +612,9 @@ def code_at() -> str:
         ref, ix = f"refs/kit/code/{slug}", os.path.abspath(git("rev-parse", "--git-path", f"kit-code-{slug}.index").decode().strip())
         with open(ix + ".flock", "a") as lk:
             fcntl.flock(lk, fcntl.LOCK_EX)
-            files = {os.fsencode(p) for c in Path("experiments").glob("*/code") for a, _, fs in os.walk(c) if "__pycache__" not in a
-                     for p in (Path(a, f) for f in fs) if not p.is_symlink() and p.is_file() and p.stat().st_size < 20_000_000}
+            files = {os.fsencode(p) for c in Path("experiments").glob("*/code") if not (c.is_symlink() or c.parent.is_symlink())      # git takes nothing behind a link:
+                     for a, _, fs in os.walk(c) if not {"__pycache__", ".git"} & set(Path(a).parts)                                    # what it names is kept at its own place
+                     for p in (Path(a, f) for f in fs if f != ".git") if not p.is_symlink() and p.is_file() and os.access(p, os.R_OK) and p.stat().st_size < 20_000_000}
             gone = set(git("ls-files", "-z", GIT_INDEX_FILE=ix).split(b"\0")) - {b""} - files          # deleted, or grown past what is kept
             for how, fs in (("--force-remove", gone), ("--add", files)):
                 if fs:

@@ -1,0 +1,251 @@
+START 1798270116 n90
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 785.142872095108, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.731281757354736, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 59, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [0, 54] of 63 [31, 72]; rows with dropped blocks 45, dropped a row 9 [0, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2281 slope 1.0000, V relative squared error 0.2891 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2333 slope 1.0072, V relative squared error 0.2923 slope 1.0078
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.39e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.83e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 160 times, largest relative error 0.00e+00, bit for bit 160
+[j107] check window K: error of the code against the exact block: 10 times, largest relative error 3.51e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 10 times, largest relative error 1.06e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 10 times, largest relative error 5.75e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 10 times, largest relative error 4.19e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 73 times; ALL CHECKS PASS
+bd23D7_00 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 581.6908891201019, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.731281757354736, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 59, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [0, 54] of 63 [32, 72]; rows with dropped blocks 45, dropped a row 9 [0, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2279 slope 1.0000, V relative squared error 0.2903 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2318 slope 1.0070, V relative squared error 0.2933 slope 1.0086
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.65e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.82e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 240 times, largest relative error 0.00e+00, bit for bit 240
+[j107] check window K: error of the code against the exact block: 15 times, largest relative error 3.59e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 15 times, largest relative error 1.40e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 15 times, largest relative error 5.66e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 15 times, largest relative error 2.14e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 74 times; ALL CHECKS PASS
+bd23D7_01 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 574.9679424762726, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.731281757354736, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 59, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [0, 54] of 63 [17, 72]; rows with dropped blocks 46, dropped a row 9 [0, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2281 slope 1.0000, V relative squared error 0.2894 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2317 slope 1.0069, V relative squared error 0.2949 slope 1.0081
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.35e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.98e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 144 times, largest relative error 0.00e+00, bit for bit 144
+[j107] check window K: error of the code against the exact block: 9 times, largest relative error 3.60e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 9 times, largest relative error 1.45e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 9 times, largest relative error 5.71e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 9 times, largest relative error 5.45e-04, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 73 times; ALL CHECKS PASS
+bd23D7_02 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 569.0153172016144, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.59812593460083, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 59, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [0, 54] of 63 [6, 72]; rows with dropped blocks 46, dropped a row 9 [0, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2279 slope 1.0000, V relative squared error 0.2892 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2313 slope 1.0067, V relative squared error 0.2953 slope 1.0094
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.41e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.70e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 72 times; ALL CHECKS PASS
+bd23D7_03 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 558.9147520065308, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.26950454711914, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 58, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [0, 54] of 63 [10, 72]; rows with dropped blocks 42, dropped a row 9 [0, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2280 slope 1.0000, V relative squared error 0.2899 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2333 slope 1.0069, V relative squared error 0.2952 slope 1.0089
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.38e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 4.03e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 144 times, largest relative error 0.00e+00, bit for bit 144
+[j107] check window K: error of the code against the exact block: 9 times, largest relative error 3.54e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 9 times, largest relative error 1.50e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 9 times, largest relative error 5.86e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 9 times, largest relative error 1.77e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 59 times; ALL CHECKS PASS
+bd23D7_04 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 563.1569006443024, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.26950454711914, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 58, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [0, 54] of 63 [23, 72]; rows with dropped blocks 41, dropped a row 9 [0, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2279 slope 1.0000, V relative squared error 0.2897 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2322 slope 1.0069, V relative squared error 0.2951 slope 1.0085
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.43e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 4.29e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 144 times, largest relative error 0.00e+00, bit for bit 144
+[j107] check window K: error of the code against the exact block: 9 times, largest relative error 3.57e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 9 times, largest relative error 1.56e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 9 times, largest relative error 5.93e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 9 times, largest relative error 5.22e-04, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 70 times; ALL CHECKS PASS
+bd23D7_05 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 551.9757168292999, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.316256046295166, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 58, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [0, 54] of 63 [20, 72]; rows with dropped blocks 39, dropped a row 9 [0, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2280 slope 1.0000, V relative squared error 0.2894 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2333 slope 1.0072, V relative squared error 0.2953 slope 1.0092
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.41e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 4.48e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 144 times, largest relative error 0.00e+00, bit for bit 144
+[j107] check window K: error of the code against the exact block: 9 times, largest relative error 3.59e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 9 times, largest relative error 1.42e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 9 times, largest relative error 5.49e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 9 times, largest relative error 1.19e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 58 times; ALL CHECKS PASS
+bd23D7_06 ok
+D7 8 ended inside the thinking
+e35_d23D7 8 rows
+[j107] second arena: BF16, 9216 tokens a row, 2.2 GiB (true bytes are in the ledger)
+[br185] done {"wall": 249.10586142539978, "steps": 7341, "rows": 8, "MF": 8, "Tmax": 9216, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 7340}, "hook": false}
+[j107] LzD: rows 8, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 35 [0, 54] of 48 [29, 62]; rows with dropped blocks 2, dropped a row 0 [0, 8], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2273 slope 1.0000, V relative squared error 0.2887 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2304 slope 1.0068, V relative squared error 0.2975 slope 1.0095
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 15 times, largest relative error 3.46e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 15 times, largest relative error 0.00e+00, bit for bit 15
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 15 times, largest relative error 4.08e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 15 times, largest relative error 0.00e+00, bit for bit 15
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 4 times; ALL CHECKS PASS
+e35_d23D7 ok
+D7 forced 254
+d123_D7_0 64 rows
+d123_D7_1 64 rows
+d123_D7_2 63 rows
+d123_D7_3 63 rows
+[j107] second arena: BF16, 9216 tokens a row, 18.0 GiB (true bytes are in the ledger)
+[br185] done {"wall": 612.842830657959, "steps": 8191, "rows": 64, "MF": 64, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 36.759652614593506, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 64, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [54, 54] of 58 [57, 70]; rows with dropped blocks 64, dropped a row 4 [3, 16], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2280 slope 1.0000, V relative squared error 0.2897 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2333 slope 1.0072, V relative squared error 0.2923 slope 1.0078
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.39e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.83e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 80 times, largest relative error 0.00e+00, bit for bit 80
+[j107] check window K: error of the code against the exact block: 5 times, largest relative error 3.51e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 5 times, largest relative error 1.00e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 5 times, largest relative error 5.66e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 5 times, largest relative error 4.19e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 83 times; ALL CHECKS PASS
+d123_D7_0 ok
+[j107] second arena: BF16, 9216 tokens a row, 18.0 GiB (true bytes are in the ledger)
+[br185] done {"wall": 614.4698505401611, "steps": 8191, "rows": 64, "MF": 64, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 36.759652614593506, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 64, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [54, 54] of 58 [57, 72]; rows with dropped blocks 64, dropped a row 4 [3, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2281 slope 1.0000, V relative squared error 0.2899 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2325 slope 1.0073, V relative squared error 0.2970 slope 1.0092
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.45e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 4.80e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 48 times, largest relative error 0.00e+00, bit for bit 48
+[j107] check window K: error of the code against the exact block: 3 times, largest relative error 3.58e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 3 times, largest relative error 9.47e-04, bit for bit 0
+[j107] check window V: error of the code against the exact block: 3 times, largest relative error 5.44e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 3 times, largest relative error 1.13e-04, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 83 times; ALL CHECKS PASS
+d123_D7_1 ok
+[j107] second arena: BF16, 9216 tokens a row, 17.7 GiB (true bytes are in the ledger)
+[br185] done {"wall": 607.1575543880463, "steps": 8191, "rows": 63, "MF": 63, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 36.344632148742676, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 63, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [54, 54] of 58 [57, 72]; rows with dropped blocks 63, dropped a row 4 [3, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2282 slope 1.0000, V relative squared error 0.2898 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2330 slope 1.0075, V relative squared error 0.2950 slope 1.0086
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.41e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.95e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 48 times, largest relative error 0.00e+00, bit for bit 48
+[j107] check window K: error of the code against the exact block: 3 times, largest relative error 3.61e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 3 times, largest relative error 9.35e-04, bit for bit 0
+[j107] check window V: error of the code against the exact block: 3 times, largest relative error 5.56e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 3 times, largest relative error 1.45e-04, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 82 times; ALL CHECKS PASS
+d123_D7_2 ok
+[j107] second arena: BF16, 9216 tokens a row, 17.7 GiB (true bytes are in the ledger)
+[br185] done {"wall": 606.942652463913, "steps": 8191, "rows": 63, "MF": 63, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 36.344632148742676, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzD: rows 63, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 54 [54, 54] of 58 [57, 72]; rows with dropped blocks 63, dropped a row 4 [3, 18], first drop 7168 [7168, 7168]; 3 -> signed 2 bit (slope) K relative squared error 0.2283 slope 1.0000, V relative squared error 0.2898 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2317 slope 1.0070, V relative squared error 0.2980 slope 1.0091
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.44e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 4.45e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check window K: error of the code against the exact block: 4 times, largest relative error 3.58e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 4 times, largest relative error 1.03e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 4 times, largest relative error 5.77e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 4 times, largest relative error 1.46e-04, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 81 times; ALL CHECKS PASS
+d123_D7_3 ok
+bd23D7_00 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 9
+bd23D7_01 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 9
+bd23D7_02 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 9
+bd23D7_03 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 9
+bd23D7_04 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 9
+bd23D7_05 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 9
+bd23D7_06 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 9
+e35_d23D7 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_D7_0 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 4
+d123_D7_1 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 4
+d123_D7_2 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 4
+d123_D7_3 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 4
+d23D7 410 texts, replaced 8 not stopped 253
+D7 forced 254 right 53.1 % number, answers not closed {'math': [175, 2], 'zebra': [79, 0]}
+D7 GRADED
+E7: thinking still open at its end in 307 texts; ended inside the thinking before it 5
+e35_d23E7 5 rows
+e35_d23E7 5 texts, cut from e35_d23D7
+d23E7_00 59 texts, cut from d23D7_00
+d23E7_01 59 texts, cut from d23D7_01
+d23E7_02 59 texts, cut from d23D7_02
+d23E7_03 59 texts, cut from d23D7_03
+d23E7_04 58 texts, cut from d23D7_04
+d23E7_05 58 texts, cut from d23D7_05
+d23E7_06 58 texts, cut from d23D7_06
+E7 forced 307
+d123_E7_0 62 rows
+d123_E7_1 62 rows
+d123_E7_2 61 rows
+d123_E7_3 61 rows
+d123_E7_4 61 rows
+[j107] second arena: BF16, 7168 tokens a row, 13.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 465.5951495170593, "steps": 6391, "rows": 62, "MF": 62, "Tmax": 8192, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 31.18109369277954, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 6390}, "hook": false}
+[j107] LzO: rows 62, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 36 [33, 53] of 49 [48, 54]; 3 -> signed 2 bit (slope) K relative squared error 0.2281 slope 1.0000, V relative squared error 0.2894 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2332 slope 1.0073, V relative squared error 0.2929 slope 1.0065
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 10 times, largest relative error 3.39e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 10 times, largest relative error 0.00e+00, bit for bit 10
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 10 times, largest relative error 3.69e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 10 times, largest relative error 0.00e+00, bit for bit 10
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 62 times; ALL CHECKS PASS
+d123_E7_0 ok
+[j107] second arena: BF16, 7168 tokens a row, 13.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 464.52733278274536, "steps": 6416, "rows": 62, "MF": 62, "Tmax": 8192, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 31.18109369277954, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 6415}, "hook": false}
+[j107] LzO: rows 62, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 36 [33, 53] of 49 [48, 54]; 3 -> signed 2 bit (slope) K relative squared error 0.2280 slope 1.0000, V relative squared error 0.2893 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2325 slope 1.0072, V relative squared error 0.2977 slope 1.0098
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.42e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 4.80e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 62 times; ALL CHECKS PASS
+d123_E7_1 ok
+[j107] second arena: BF16, 7168 tokens a row, 13.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 462.53150701522827, "steps": 6421, "rows": 61, "MF": 61, "Tmax": 8192, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 30.84126853942871, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 6420}, "hook": false}
+[j107] LzO: rows 61, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 36 [33, 53] of 49 [48, 54]; 3 -> signed 2 bit (slope) K relative squared error 0.2282 slope 1.0000, V relative squared error 0.2893 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2331 slope 1.0075, V relative squared error 0.2948 slope 1.0089
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.38e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.95e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 61 times; ALL CHECKS PASS
+d123_E7_2 ok
+[j107] second arena: BF16, 7168 tokens a row, 13.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 464.15371108055115, "steps": 6434, "rows": 61, "MF": 61, "Tmax": 8192, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 30.84126853942871, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 6433}, "hook": false}
+[j107] LzO: rows 61, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 36 [33, 53] of 49 [48, 54]; 3 -> signed 2 bit (slope) K relative squared error 0.2280 slope 1.0000, V relative squared error 0.2892 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2319 slope 1.0070, V relative squared error 0.2976 slope 1.0095
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.42e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 4.45e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 61 times; ALL CHECKS PASS
+d123_E7_3 ok
+[j107] second arena: BF16, 7168 tokens a row, 13.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 462.6937918663025, "steps": 6418, "rows": 61, "MF": 61, "Tmax": 8192, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 30.84126853942871, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 6417}, "hook": false}
+[j107] LzO: rows 61, largest ledger 47990624 B (budget 48000000 to 48000000; largest share 0.9998), first 2-bit block 5120 [5120, 5120], 2-bit blocks at the end 36 [33, 53] of 49 [48, 54]; 3 -> signed 2 bit (slope) K relative squared error 0.2280 slope 1.0000, V relative squared error 0.2898 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2322 slope 1.0071, V relative squared error 0.2972 slope 1.0101
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.37e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.84e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 61 times; ALL CHECKS PASS
+d123_E7_4 ok
+d123_E7_0 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_E7_1 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_E7_2 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_E7_3 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_E7_4 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d23E7 410 texts, replaced 5 not stopped 307
+E7 forced 307 right 56.7 % number, answers not closed {'math': [182, 0], 'zebra': [125, 0]}
+E7 GRADED
+EXIT 0 1798279684

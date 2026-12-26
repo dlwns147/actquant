@@ -1,0 +1,7 @@
+START 1798279723 n90
+texts ['w20', 'w21'] rows ['zero', 'HX', 'DB7', 'A2', 'E32', 'W32', 'W16b', 'P32', 'V32', 'I7', 'G7', 'V7', 'O7', 'C7', 'I7_55', 'I7_57', 'zero2']
+PASS 0 w20 1020 s peak 26 GB, largest KL row zero against exact run 9.5e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'HX': 49.48, 'DB7': 69.29, 'A2': 54.5, 'E32': 54.51, 'W32': 61.11, 'W16b': 57.5, 'P32': 69.89, 'V32': 71.86, 'I7': 50.92, 'G7': 62.29, 'V7': 75.09, 'O7': 67.36, 'C7': 76.17, 'I7_55': 20.57, 'I7_57': 6.24, 'zero2': 0.0}
+PASS 1 w21 1015 s peak 26 GB, largest KL row zero against exact run 4.3e-09, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'HX': 38.6, 'DB7': 58.35, 'A2': 42.88, 'E32': 37.09, 'W32': 47.34, 'W16b': 39.77, 'P32': 57.23, 'V32': 61.37, 'I7': 38.81, 'G7': 50.94, 'V7': 64.55, 'O7': 43.04, 'C7': 54.79, 'I7_55': 13.84, 'I7_57': 8.75, 'zero2': 0.0}
+ALL CHECKS PASS
+w125_4-6 ok
+EXIT 0 1798281768

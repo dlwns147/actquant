@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14p.sh '{gpu}' run130.sh p130_ w122_0-3

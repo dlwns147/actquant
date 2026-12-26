@@ -1,0 +1,24 @@
+slurmstepd-n82: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n82: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-ca96f958-ba84-dc98-fe19-8dd772fc17fe)
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 793.3596062660217, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.13359355926514, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPb: rows 58, largest ledger 60204896 B (budget 60245344 to 60245344; largest share 0.9993), first 2-bit block 3840 [1253, 3840], 2-bit blocks at the end 30 [29, 62] of 58 [57, 70]
+[j107] check window K: error of the code against the exact block: 29 times, largest relative error 3.69e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 29 times, largest relative error 1.67e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 29 times, largest relative error 5.90e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 29 times, largest relative error 5.28e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 145 times; ALL CHECKS PASS
+f_QF_0 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 443.88796305656433, "steps": 6526, "rows": 58, "MF": 58, "Tmax": 9216, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 33.76542949676514, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 6525}, "hook": false}
+[j107] SPb: rows 58, largest ledger 52430688 B (budget 60245344 to 60245344; largest share 0.8703), first 2-bit block 2048 [2048, 2048], 2-bit blocks at the end 28 [18, 42] of 42 [32, 56]
+[j107] check window K: error of the code against the exact block: 18 times, largest relative error 3.66e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 18 times, largest relative error 1.32e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 18 times, largest relative error 5.81e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 18 times, largest relative error 1.98e-04, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 135 times; ALL CHECKS PASS
+e35_QF_0 ok
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

@@ -1000,3 +1000,9 @@ Reading: ORDERS if Spearman(M, puzzle slip) >= .8 AND HX1017 is among the best t
 KILLED on WikiText if HX1017 is not among the best four or Spearman < .5: then the calibration text lacks the content, not the formula: no single-head sweep is run.
 Limits: plans E32, W32, P32, V32, W7, V7 were built on these windows (in-sample for the gradient, which helps the rival, not M). Slip is fixed text; no generation. No benchmark text enters M.
 Forecast: Spearman .75, HX1017 third. Budget 7 GPU-h (step 121 took about 10 min a window).
+
+## Step 131: is the injected loss the live loss? (partner p63; frozen 12-26 19:3x, before output)
+Step 121: injected excess I7 - HX1017 6.1 of live 11.6, and no text broken in both. But step 119: WHICH text breaks changes with the last digits, so the per-text miss may be a draw. Partner's test plus a repeat of the live run as ceiling.
+Rows on step 121's 36 puzzle texts, I7 and HX1017 each: injected (f 1 and .99), injected + live KV rerounding (f 1 and .99), live codec three times (state at the switch times 1, 1 + 1e-5, 1 - 1e-5).
+Reading, slip, excess I7 - HX1017 a text, mean over the repeats of a kind, bootstrap over texts: INJECTION SERVES if injected / live >= .67; KV COMES FIRST if (injected + KV) - injected has its interval above 0; STATE FEEDBACK if live - (injected + KV) has its interval above 0; else OPEN with the sizes. Per text: correlation injected-live told only beside live-live; if live-live is itself under .3, no score can name the text and only means are priced (the tail mean of c117 is dropped).
+Then: KV or FEEDBACK -> the measured price runs that part live; SERVES -> step 130's path stays. Budget 9 GPU-h. Forecast: live-live correlation .3, injected / live .6, OPEN.
