@@ -45,3 +45,9 @@ Reading, N4 - AL, right by 8,192, mean of two seeds an item, main group:
 - OPEN else: told as such; no third seed. The 90 items of 8,192 to 16,384 and all 245 beside it.
 LIMIT: 4 bit is not exact KV; the uncompressed original's own rate is not a ceiling for N4 (other weights, state).
 Forecast +3 on the main group. Cost about 3 GPU-h.
+On record already (for step 1d): E-0194 step 106, 634 easier development items, one seed, weak 2-bit code: KV lowered when full equals KV 3 bit throughout, which is over the cap. Left for the test: these hard items, two seeds, the strong code, and more bits than 3 (3 bit itself was never compared with a wider KV at this state plan). E-0197: AL 86.1 on the 155 items; the uncompressed original answers all 155 in time by construction, so its rate is no reference.
+
+## Step 1d, amended 2026-12-26 21:1x after partner p4, before any grade of N4 (thresholds and reader unchanged; only what a verdict may be used for)
+- N4 is a REFERENCE at uniform 4 bit, not a ceiling. On record (E-0194, 634 items): KV 3 bit throughout and lowering when full differ by -0.47 points in all but on 41 items (19 / 22), so more bits do not raise every item, and a selective plan above uniform 4 bit is not excluded by logic.
+- NO ROOM then reads: storing KV more exactly everywhere is not worth 3 points at this cap; the KV line at 60 MB ends as a matter of PRIORITY (no loss of that size to explain), not as proof that no allocation can win.
+- ROOM reads: KV error costs answers. Before any block is credited, uniform 3 bit (U3) on the 155 main items, same driver, card kind and batches as N4: N4 > U3 = the step 3 -> 4 pays; U3 > AL with N4 about U3 = the lowering to 2 bit is what costs. Run only after ROOM.

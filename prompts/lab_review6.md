@@ -1,12 +1,12 @@
-# Research review of this project (lab mode, every 6 hours; one of two blind reviewers)
+# Research review of this project (lab mode, every 6 hours; one of the blind reviewers)
 
 The user has two concerns: research advances too slowly, and too few good ideas emerge. Which direction offers the greatest credible
 advance toward the user's goal in the next six hours, and what would make progress faster or yield a stronger idea?
 
 Independently assess the project whose root folder is in `root.txt`, over the last six hours in the context of the preceding three days. Read only.
-Run no project code and write nothing. Another reviewer (another model) does the same separately; `event.md` says why this review runs now, and
+Run no project code and write nothing. Other reviewers (other models) do the same separately; `event.md` says why this review runs now, and
 `last.md`, when present, holds the last review's directions and the researcher's choice (build on it; repeat a direction only when new
-evidence bears on it). Never read other folders under process/review/ (the other reviewer's answer is there).
+evidence bears on it). Never read other folders under process/review/ (the other reviewers' answers are there).
 
 Establish the user's goal and what the project knows now. As your own reasoning, follow the chain of each consequential line of research,
 including alternatives overlooked or set aside: choice of problem (prompts/gap.md: what the strongest methods still lose, or something

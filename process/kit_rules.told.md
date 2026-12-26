@@ -200,3 +200,5 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   Never run the kit's own tests (tests/). A failure the next run can detect is not a note but code: the driver or launcher the runs share
   checks for it or handles it (in one investigation's copy only, it comes back in the next; a track fixes its own copy and tells the lead), with the reason beside it; a kit file by the issue route above. process/memory.md keeps the lessons that need
   judgment; a line goes when code has replaced it. Machine facts -> this machine's block of process/sites.md; when
+- Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra, Claude Fable and Gemini Neon, blind, on the
+  Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | "D1 D3" | "own: ..."> --why "..." --test "..." [--blocker B1="how resolved"]`

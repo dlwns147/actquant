@@ -168,8 +168,8 @@ if isinstance(j, dict):
 PY
 }
 # Gemini slot via Antigravity CLI (`agy`, since `@google/gemini-cli` consumer OAuth ended 2026-06-18).
-# Off unless kit.json says {"gemini": {"on": true}} (user 12-20: its weekly quota ran out in a day and a half; the old "enabled" key is ignored,
-# so an earlier opt-in does not turn it back on). Only Neon (gemini-4-neon-low / -medium) ever runs: every role, any model in kit.json
+# On by default (user 12-26); kit.json {"gemini": {"on": false}} turns it off, a block without "on" (the old form) is ignored. Callers ask lab.py gemini_off first
+# (installed, quota left), so a role that cannot have it goes to another model. Only Neon (gemini-4-neon-low / -medium) ever runs: every role, any model in kit.json
 # becomes gemini-4-neon-medium (user 12-20: no Carbon call of an idea author ever returned an answer). Optional in kit.json: {"gemini":
 # {"on": true, "model": "<neon id>", "models": {"<role>": "<neon id>"}, "daily_cap": N, "global_daily_cap": N, "round2": false,
 # "roles": ["idea_author", "idea_select", "scout"]}}.
@@ -180,7 +180,9 @@ role, mode, rnd = sys.argv[1], sys.argv[2], sys.argv[4]
 try:
     need = max(1, int(sys.argv[3]))
     cfg = (json.loads(open("kit.json", encoding="utf-8").read()) if os.path.isfile("kit.json") else {}).get("gemini") or {}
-    if not isinstance(cfg, dict) or cfg.get("on") is not True:         # off unless asked for (user 12-20, quota)
+    if not isinstance(cfg, dict) or "on" not in cfg:                    # the old form says nothing (user 12-26: on by default)
+        cfg = {}
+    elif cfg["on"] is not True:
         sys.exit(7)
     roles = cfg.get("roles")
     if roles is not None and role not in roles:                         # e.g. ["idea_author", "idea_select"]: no Gemini scout (261220-0502)

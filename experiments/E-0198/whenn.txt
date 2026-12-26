@@ -1,0 +1,31 @@
+tokens generated before the first lowering: min median max 5636 6129.0 6868
+## MAIN 155
+2048 4 bit 3.9 | - lowered -0.3 [-2.9, 2.3] | - prefix +0.3 [-1.9, 2.9] | items already lowered by then 0 %
+3072 4 bit 14.5 | - lowered -0.3 [-5.2, 4.2] | - prefix +3.9 [-0.3, 8.1] | items already lowered by then 0 %
+4096 4 bit 28.4 | - lowered +4.5 [-0.6, 9.7] | - prefix +6.5 [1.3, 11.6] | items already lowered by then 0 %
+5120 4 bit 47.7 | - lowered +7.1 [0.6, 13.5] | - prefix +8.1 [2.3, 13.9] | items already lowered by then 0 %
+6144 4 bit 65.2 | - lowered +3.9 [-2.9, 10.6] | - prefix +9.4 [3.5, 15.2] | items already lowered by then 74 %
+7168 4 bit 78.1 | - lowered +1.3 [-3.9, 6.5] | - prefix +7.1 [1.9, 12.3] | items already lowered by then 100 %
+8192 4 bit 88.1 | - lowered +1.9 [-1.9, 6.1] | - prefix +5.8 [1.0, 10.6] | items already lowered by then 100 %
+both closed: [127, 123] right among them 4 bit / lowered [(np.float64(99.2), np.float64(100.0)), (np.float64(98.4), np.float64(100.0))]
+discordant: only 4 bit 26 only lowered 20 | seed-to-seed discordant within 4 bit 23 within lowered 25
+## 8K-16K 90
+2048 4 bit 0.0 | - lowered -0.6 [-1.7, 0.0] | - prefix +0.0 [0.0, 0.0] | items already lowered by then 0 %
+3072 4 bit 2.2 | - lowered +1.1 [0.0, 2.8] | - prefix +0.6 [0.0, 1.7] | items already lowered by then 0 %
+4096 4 bit 5.6 | - lowered +1.7 [-1.7, 5.0] | - prefix +1.1 [-1.7, 4.4] | items already lowered by then 0 %
+5120 4 bit 8.9 | - lowered +1.7 [-3.3, 7.2] | - prefix +2.2 [-2.2, 7.2] | items already lowered by then 0 %
+6144 4 bit 15.6 | - lowered +2.2 [-3.3, 7.8] | - prefix +1.7 [-2.8, 6.1] | items already lowered by then 52 %
+7168 4 bit 25.0 | - lowered +3.9 [-3.3, 11.1] | - prefix +5.6 [0.0, 11.1] | items already lowered by then 100 %
+8192 4 bit 38.3 | - lowered +10.0 [2.2, 17.8] | - prefix +11.7 [4.4, 18.9] | items already lowered by then 100 %
+both closed: [21, 14] right among them 4 bit / lowered [(np.float64(100.0), np.float64(100.0)), (np.float64(92.9), np.float64(100.0))]
+discordant: only 4 bit 35 only lowered 17 | seed-to-seed discordant within 4 bit 25 within lowered 23
+## all 245
+2048 4 bit 2.4 | - lowered -0.4 [-2.0, 1.2] | - prefix +0.2 [-1.2, 1.8] | items already lowered by then 0 %
+3072 4 bit 10.0 | - lowered +0.2 [-2.7, 3.1] | - prefix +2.7 [0.0, 5.3] | items already lowered by then 0 %
+4096 4 bit 20.0 | - lowered +3.5 [0.0, 6.9] | - prefix +4.5 [1.0, 8.0] | items already lowered by then 0 %
+5120 4 bit 33.5 | - lowered +5.1 [0.6, 9.6] | - prefix +5.9 [1.8, 10.2] | items already lowered by then 0 %
+6144 4 bit 46.9 | - lowered +3.3 [-1.4, 7.8] | - prefix +6.5 [2.4, 10.6] | items already lowered by then 66 %
+7168 4 bit 58.6 | - lowered +2.2 [-1.8, 6.3] | - prefix +6.5 [2.4, 10.6] | items already lowered by then 100 %
+8192 4 bit 69.8 | - lowered +4.9 [1.0, 8.8] | - prefix +8.0 [4.1, 12.0] | items already lowered by then 100 %
+both closed: [148, 137] right among them 4 bit / lowered [(np.float64(99.3), np.float64(100.0)), (np.float64(97.8), np.float64(100.0))]
+discordant: only 4 bit 61 only lowered 37 | seed-to-seed discordant within 4 bit 48 within lowered 48

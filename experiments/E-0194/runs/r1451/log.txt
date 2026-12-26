@@ -1,0 +1,8 @@
+QUEUED gs14 1798286833
+START 1798286856
+[br185] done {"wall": 741.4376547336578, "steps": 8191, "rows": 72, "MF": 72, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 19.742416381835938, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 72, largest ledger 60213600 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 802 [40, 1520], 2-bit blocks at the end 41 [15, 70] of 65 [57, 74], KV 3 -> 2 relative squared error K 0.1203 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 56 times; ALL CHECKS PASS
+d113_EC_1 ok
+part d113_EC_1 rc 0
+EXIT 0 1798287623

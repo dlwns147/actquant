@@ -1,0 +1,13 @@
+slurmstepd-n86: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n86: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-10a83a5c-ff77-c50a-2271-31212bfa62c1)
+[brj190] KV U4 (was U3) arm rsr
+E4_0 ok
+N4a math 47 graded
+N4a zebra 198 graded
+N4b math 47 graded
+N4b zebra 198 graded
+JOB DONE
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

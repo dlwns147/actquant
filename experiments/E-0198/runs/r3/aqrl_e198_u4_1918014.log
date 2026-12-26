@@ -3,3 +3,10 @@ slurmstepd-n97: error: Setting TMPDIR to /tmp
 GPU 0: NVIDIA L40S (UUID: GPU-65dc4a7b-f1c6-f762-57a3-57cc52dc1936)
 [brj190] KV U3 (was U3) arm rsr
 U3_1 ok
+[brj190] KV U4 (was U3) arm rsr
+U4_0 ok
+[brj190] KV U4 (was U3) arm rsr
+U4_1 ok
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

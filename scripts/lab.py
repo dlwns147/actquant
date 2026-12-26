@@ -25,15 +25,15 @@ checks; it decides nothing. Run from the project root.
   lab.py result E-NNNN "<numbers against what>" [--run rK]   every scored outcome, failures too (results.jsonl + notebook)
   (Codex astra follows every investigation by itself: its plan before the first GPU run, changed code, ended runs, results, the close:
                                  scripts/partner.py)
-  lab.py ideas E-NNNN [--angle decision|design|outside|problem]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon when on
-                                 else Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
+  lab.py ideas E-NNNN [--angle decision|design|outside|problem]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon, or
+                                 without it Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
                                  facts.md if you wrote one, closed investigations), not the notebook: where gain is possible and how to
                                  take it. The first full round adds `problem`: one author with the goal but without the question looks for
                                  a better problem (prompts/lab_problem.md). Default all three angles; --angle for one. Input only: you decide and log what you take.
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while the partner's closing turn is
                                  open; said once more when that turn differs: the last word
                                  (its evidence kept until then)
-  lab.py choose <review id> <D1|D2|both|"own: ..."> --why ".." --test ".." [--blocker B1=".."]   the one answer to a 6-hour review
+  lab.py choose <review id> <D1|D2|both|"D1 D3"|"own: ..."> --why ".." --test ".." [--blocker B1=".."]   the one answer to a 6-hour review
   lab.py track take <name> "<what it covers>" [E-NNNN ...]   a direction of work the user gave to this window beside the lead's: its act lines and
                                  its investigations (those named, and each `new` here) are this session's; again after a start that lost it.
                                  `track` lists them; `track drop <name>`: its investigations go to the lead
@@ -928,15 +928,26 @@ def status(resume: bool = False) -> int:
 ANGLES = ("decision", "design", "outside")
 
 
-def gemini_on() -> bool:
-    """Gemini authors only when kit.json says {"gemini": {"on": true}} (user 12-20: off by default, its weekly quota)."""
-    if os.environ.get("KIT_NO_GEMINI"):
-        return False
+def gemini_off(role: str, floor: int = 1) -> str:
+    """'' when Gemini takes this role (idea_author, review), else why not: turned off in kit.json, not installed, or less than `floor` % of its weekly
+    quota left. On by default (user 12-26); kit.json {"gemini": {"on": false}} turns it off. A block without "on" is of the old form and says nothing."""
     try:
         cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
     except (OSError, ValueError, AttributeError):
         cfg = {}
-    return isinstance(cfg, dict) and cfg.get("on") is True
+    if isinstance(cfg, dict) and "on" in cfg and (cfg["on"] is not True or (cfg.get("roles") is not None and role not in cfg["roles"])):
+        return "Gemini is off in kit.json"
+    g = os.environ.get("GEMINI") or shutil.which("agy") or str(Path.home() / ".gemini/bin/agy")
+    try:
+        r = subprocess.run([g, "usage"], capture_output=True, text=True, timeout=25, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return "agy not reachable"
+    if r.returncode:
+        return "agy does not answer (not logged in?)"
+    left = {k: int(v) for k, v in re.findall(r"^Gemini Models\t(Weekly|Five Hour) Limit Remaining\t(\d+)%", r.stdout, re.M)}
+    if left.get("Weekly", 100) < floor or left.get("Five Hour", 100) < 1:
+        return f"Gemini's quota left: {left} % (needs {floor} % of the week)"
+    return ""                                           # unknown: the call itself is skipped when capped
 
 
 def angle_text(a: str) -> str:
@@ -948,7 +959,7 @@ def angle_text(a: str) -> str:
 
 def ideas(e: str, only: str = "") -> int:
     """Blind authors, one per angle (prompts/idea_angles.md), each in its own call (user 12-21: the idea roles back in lab mode, all three
-    by default, one when the researcher picks it). Codex astra, Claude Opus and a third (Gemini Neon when kit.json turns it on, else
+    by default, one when the researcher picks it). Codex astra, Claude Opus and a third (Gemini Neon, or where it is off, absent or out of quota
     Claude Fable) rotate over the angles with each full call (process/lab_ideas_turn). Each reads a frozen packet, not the notebook
     (Codex review 12-21: the notebook anchors them on the researcher's favourite). Input only: nothing selects or votes."""
     d = exp(e)
@@ -956,7 +967,7 @@ def ideas(e: str, only: str = "") -> int:
         return die(f"--angle: one of {', '.join(ANGLES)}, problem")
     turn_f = Path("process/lab_ideas_turn")
     turn = int(turn_f.read_text().strip() or 0) if turn_f.is_file() else 0
-    third = "gemini" if gemini_on() else "fable"
+    third = "fable" if gemini_off("idea_author") else "gemini"
     models = ("codex", "claude", third)                     # model k takes angle (turn + k) % 3
     pick = {ANGLES[(turn + k) % 3]: m for k, m in enumerate(models)} | {"problem": "codex"}
     n = 1 + len(list((d / "ideas").glob("i*"))) if (d / "ideas").is_dir() else 1
@@ -993,7 +1004,7 @@ def ideas(e: str, only: str = "") -> int:
         call = {"codex": f'cx "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.jsonl").resolve()}"',
                 "claude": f'CL_ROOT="$PWD" cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
                 "fable": f'CL_ROOT="$PWD" CL_MODEL=fable cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
-                "gemini": f'CL_ROOT="$PWD" gm "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}" idea_author'}[m]
+                "gemini": f'CL_ROOT="$PWD" gm "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}" idea_author || CL_ROOT="$PWD" CL_MODEL=fable cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"'}[m]
         start(["bash", "-c", f"source scripts/kit.sh; {call}"], p, "ideas", e, f"i{n}/{a}")
         started.append(f"{a}={'Codex astra' if m == 'codex' else 'Claude Opus' if m == 'claude' else 'Claude Fable' if m == 'fable' else 'Gemini Neon'}")
     if not only:
@@ -1131,9 +1142,9 @@ def choose(rid: str, pick: str, why: str, test: str, blockers: dict) -> int:
     import review
     text = f.read_text(errors="replace")
     ds, ids = set(re.findall(r"^## (D\d+)\b", text, re.M)), set(re.findall(r"^## (B\d+)\b", text, re.M))
-    if not why or not test or not (set(re.findall(r"\bD\d+\b", pick)) <= ds and (re.search(r"\bD\d+\b|^both$", pick) and ds
+    if not why or not test or not (set(re.findall(r"\bD\d+\b", pick)) <= ds and (re.search(r"\bD\d+\b" + ("|^both$" if len(ds) == 2 else ""), pick) and ds
                                                                                    or pick.startswith("own:"))):
-        return die(f'lab.py choose {rid} <{" | ".join(sorted(ds)) or "no D id"} | both | "own: ..."> --why "..." --test "<the next decisive '
+        return die(f'lab.py choose {rid} <{" | ".join(sorted(ds)) or "no D id"} | {"both" if len(ds) == 2 else "several as one (D1 D3)"} | "own: ..."> --why "..." --test "<the next decisive '
                    f'test>" [--blocker B1="..."]')
     if ids - set(blockers) or set(blockers) - ids:
         miss = " ".join(f'--blocker {b}="..."' for b in sorted(ids - set(blockers)))

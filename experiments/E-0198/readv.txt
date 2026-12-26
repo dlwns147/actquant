@@ -1,0 +1,7 @@
+control: texts equal in every step 54 of 54
+largest log p difference 0.0
+all 109 distance, nat a text +3.3 [+0.1, +6.3] | at sure tokens x 100 +113.1 [+103.6, +123.2]
+finished 45 distance, nat a text +6.2 [+2.0, +10.4] | at sure tokens x 100 +72.2 [+64.0, +80.6]
+still thinking 64 distance, nat a text +1.2 [-3.1, +5.4] | at sure tokens x 100 +141.9 [+131.4, +153.0]
+maths 45 distance, nat a text +1.6 [-2.9, +6.0] | at sure tokens x 100 +117.6 [+105.4, +130.1]
+puzzles 64 distance, nat a text +4.4 [+0.2, +8.6] | at sure tokens x 100 +110.0 [+96.4, +124.3]

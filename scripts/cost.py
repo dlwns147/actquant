@@ -312,12 +312,12 @@ def _parse_iso_ts(val) -> float | None:
 
 
 def gemini_receipts(root: Path, cut: float) -> dict:
-    """Aggregate Antigravity CLI (`agy`) / Gemini JSON receipts (`gemini*.json`) under root changed after cut."""
+    """Aggregate Antigravity CLI (`agy`) / Gemini JSON receipts (`gemini*.json`, and the answer.json of a review seat or an idea author) under root changed after cut."""
     out = {"calls": 0, "fresh": 0, "cached": 0, "output": 0, "thinking": 0}
     for dp, dns, fns in os.walk(root):
         dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(".")]
         for fn in fns:
-            if not (fn.startswith("gemini") and fn.endswith(".json")):
+            if not (fn.endswith(".json") and (fn.startswith("gemini") or fn == "answer.json")):
                 continue
             f = Path(dp) / fn
             try:
@@ -327,7 +327,7 @@ def gemini_receipts(root: Path, cut: float) -> dict:
                 text = f.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
-            if '"response"' not in text or '"usage"' not in text or '"total_cost_usd"' in text:
+            if '"response"' not in text or '"usage"' not in text or (fn == "answer.json" and '"kit_model": "gemini' not in text) or '"total_cost_usd"' in text:
                 continue
             objs = []
             try:

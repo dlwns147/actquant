@@ -8,7 +8,11 @@ R,E,CAP,T0,TE,X,M=Q.R,Q.E,Q.CAP,Q.T0,Q.TE,Q.X,Q.M
 Q.PBS['KD']=6998368;Q.ARM['KD']=Q.ARM['KI']      # DB7 holds 512 B more than the 7 MB budget; same cap, its own bytes in the ledger
 PL=dict(EA=('E32','P124_E32','KI'),EB=('D32e','P124_D32e','KI'),EC=('DB7','P103_DB7','KD'),KC=('HX1017','P103_HX1017','KI'),E7=('I7','P110_I7','K8'),PB=('HX1017','HX1017_u2','KI'),PI=('I7','P110_I7','KI'),P8=('G8','P110_G8','K8'))      # plan, constants, arm of Q.sim that has its state bytes
 rd=lambda n:json.load(open(R+n+'.json'))
-def out(a,n,rows): json.dump(dict(plan=PL[a][0],cmp=PL[a][1],mode='gen',pb=Q.PBS[PL[a][2]],rows=rows),open(R+n+'.json','w'));print(n,len(rows),'rows')
+def held(plan):      # state bytes the plan really holds; step 132 lost two launches to a wrong name and to 512 B that only the engine checked
+    import torch
+    f={'DB7':'E-0189/plans/DB7.pt','HX1017':'E-0183/plans/HX1017.pt'}.get(plan,f'E-0194/{plan}.pt');b=[int(x) for q in torch.load(Q.A+f,weights_only=False)['plan'].values() for x in q[0].tolist()];assert len(b)==768
+    return sum(x*2048+256+(1024 if x==2 else 256) for x in b)+8*264*768+96
+def out(a,n,rows): assert a=='E7' or held(PL[a][0])==Q.PBS[PL[a][2]],(a,'plan bytes',held(PL[a][0]),Q.PBS[PL[a][2]]);assert os.path.exists(Q.A+f'E-0191/out/coef/{PL[a][1]}_cmp.npz'),PL[a][1];json.dump(dict(plan=PL[a][0],cmp=PL[a][1],mode='gen',pb=Q.PBS[PL[a][2]],rows=rows),open(R+n+'.json','w'));print(n,len(rows),'rows')
 def items(a):
     if a in('EA','EB','EC','KC'): r=[x for k in range(8) for x in rd(f'bHC_{k:02d}')['rows']];assert len(r)==634;return r
     if a=='E7':

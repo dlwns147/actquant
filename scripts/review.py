@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The project's own research review (user 12-20; prompts/lab_review6.md): two blind reviewers, Codex astra medium and Claude Fable medium
-(Gemini Neon a third when kit.json turns it on and its weekly quota allows), read the project from its raw records every 6 hours (fixed
+"""The project's own research review (user 12-20; prompts/lab_review6.md): blind reviewers, Codex astra medium and Claude Fable medium
+(Gemini Neon a third while its weekly quota is above FLOOR %: lab.py gemini_off), read the project from its raw records every 6 hours (fixed
 windows from LAB_FIRST) and each recommends one direction (D ids), with blockers (B ids) only for an invalid running step. The merge
 puts each reviewer's whole analysis under its direction, authors hidden; the researcher answers with `lab.py choose`. No decision is made here.
 
@@ -71,36 +71,17 @@ def due(s: dict) -> str:
     return "" if last_start(s) >= slot else f"lab review window {datetime.fromtimestamp(slot, KST).strftime('%m-%d %H:%M')}"
 
 
-def gemini_ok() -> str:
-    """Empty when Gemini takes a seat, else why not: off in kit.json (the default, user 12-20) or its weekly quota left under FLOOR %."""
-    try:
-        cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
-    except (OSError, ValueError, AttributeError):
-        cfg = {}
-    if not isinstance(cfg, dict) or cfg.get("on") is not True or (cfg.get("roles") is not None and "review" not in cfg["roles"]):
-        return "Gemini is off in kit.json"
-    g = os.environ.get("GEMINI") or str(Path.home() / ".gemini/bin/agy")
-    try:
-        out = subprocess.run([g, "usage"], capture_output=True, text=True, timeout=25, stdin=subprocess.DEVNULL).stdout
-    except (OSError, subprocess.TimeoutExpired):
-        return "agy not reachable"
-    m = re.search(r"^Gemini Models\tWeekly Limit Remaining\t(\d+)%", out, re.M)
-    if m and int(m.group(1)) < FLOOR:
-        return f"Gemini's weekly quota is at {m.group(1)} % (under {FLOOR} %): kept for the idea authors"
-    return ""                                           # unknown: the call itself is skipped when capped
-
-
 def start(why: str, s: dict) -> str:
     n = int(s.get("count", 0))
     rid = datetime.fromtimestamp(now(), KST).strftime("%m%d-%H%M")
     d = R / rid
     if d.exists():
         return ""
-    gem = gemini_ok()
+    import lab
+    gem = lab.gemini_off("review", FLOOR)      # under the floor what is left is kept for the idea authors
     seats = [m for m in WHO if m != "gemini" or not gem]
     pr = "lab_review6.md"
     last = sorted(R.glob("*/findings.md"))
-    import lab
     tracks = "".join(f"Track {n} is worked on by a session of its own beside the lead's: {t['what']} ({', '.join(t['exps']) or 'no investigation yet'})\n" for n, t in (lab.hook().tracks(".") if Path("process/tracks.json").is_file() else {}).items())
     for k, m in enumerate(seats):
         P = d / m
@@ -140,7 +121,11 @@ def retry(s: dict) -> str:
         rid = d.parent.name
         if rid in done or rid in (s.get("retried") or []) or now() - d.stat().st_mtime > GAP_H * 3600:
             continue
-        for m in d.read_text().split():
+        import lab
+        again = [m for m in d.read_text().split() if m != "gemini" or not lab.gemini_off("review", FLOOR)]
+        if not again:
+            continue
+        for m in again:
             for f in ("answer.md", "answer.json"):
                 (R / rid / m / f).unlink(missing_ok=True)
         for f in ("failed.txt", "findings.md", "authors.json"):
@@ -193,7 +178,7 @@ def merge(rid: str) -> int:
     bad = [m for m in seats if m not in got or got[m].get("unreadable")]
     if bad:
         (d / "failed.txt").write_text(" ".join(bad) + "\n")
-    ask = (f'Choose on the wake that shows it: `python3 scripts/lab.py choose {rid} <D1 | D2 | both | "own: ..."> --why "..." '
+    ask = (f'Choose on the wake that shows it: `python3 scripts/lab.py choose {rid} <{" | ".join(f"D{k}" for k in range(1, len(dirs) + 1))}{" | both" if len(dirs) == 2 else " | several: " + chr(34) + "D1 D3" + chr(34) if len(dirs) > 2 else ""} | "own: ..."> --why "..." '
            f'--test "<the next decisive test>"' + "".join(f' --blocker B{k}="<how it is resolved>"' for k in range(1, len(blocks) + 1)) +
            '` (one answer per review, the root decisions.jsonl). Read each whole analysis first; then tell the user '
            "each reviewer's account of the progress and its root cause, each direction, and what you do.")

@@ -71,12 +71,12 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   adds a fourth author who gets the goal without your question and looks for a better problem: take it, or keep it as a candidate. Your question is provisional until then. The
   notebook says what you take, set aside and why. When a design dies and a worthwhile loss remains, run them again with the raw failure in
   facts.md, and choose between the authors' explanations by the cheapest intervention on which their predictions differ (`--angle <one>` for one direction).
-- Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable, blind, on the
+- Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra, Claude Fable and Gemini Neon, blind, on the
   chain problem -> cause -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
   status hook; also the Resume and process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
   (the progress toward the goal, its root cause, the comparisons) under its direction (D ids: what to do next, why, the decisive test), and a
   blocker (B id) only when the running step cannot answer its question.
-  Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | both | "own: ..."> --why "..." --test "..." [--blocker B1="how resolved"]`
+  Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | "D1 D3" | "own: ..."> --why "..." --test "..." [--blocker B1="how resolved"]`
   (one answer per review; a second is refused). Advice, not a vote:
   you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,
   which you take and what you will do (or why not); the 5-line limit does not apply to this report.
@@ -152,5 +152,5 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: adeeb46
+- Kit: 015f11e
 <!-- /project:kit -->

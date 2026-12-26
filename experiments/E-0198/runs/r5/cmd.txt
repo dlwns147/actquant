@@ -1,0 +1,1 @@
+PARTS=RTX6000ADA bash experiments/E-0198/code/jobv.sh va 1:00:00 U3a_1; PARTS=L40S bash experiments/E-0198/code/jobv.sh vb 1:00:00 U3_0

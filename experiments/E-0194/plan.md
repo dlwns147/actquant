@@ -1015,3 +1015,10 @@ Rivals, same bytes, codec, compensation (assembled constants), KV rule and seeds
 634 development items (their original lengths are on file), cap 8,192, KB's rule at 60.2 MB. PRIMARY NOW NATURAL (user 18:33), enforced beside it; told in bins of the original's own length: by 4,096 / 4,096 to 8,192 / later.
 Reading, paired bootstrap over items: OUR ERROR PAYS if E32 - D32e natural has its interval above 0 and enforced is not below 0 by its interval; REACHES THE HAND-MADE PLAN if E32 - KC natural has its lower end above -3; BEATS THE PUBLISHED PLAN if E32 - DB7 natural above 0 and enforced not below. If D32e = E32 in more than 97 % of heads it is not run and the error gives no plan of its own.
 Forecast natural / enforced: KC 81.9 / 92.6 (known), E32 74 / 91, D32e 69 / 90, DB7 66 / 89. Budget 10 GPU-h.
+
+## Step 133: does E32's win over the published recipe hold on other items? (frozen 12-26 21:25, before output)
+On record: step 132 (634 development items, one seed): E32 - DB7 natural +5.7 [2.7, 8.7], enforced +2.1 [0.2, 4.1]; E32 and DB7 were priced on WikiText, no benchmark item was used. Left to decide: is it real on other items and another seed.
+Items: the second pool (746 of step 62: 546 puzzles, 200 hard maths), seeds of step 88, those that fit under the cap of 60,245,344 B at 8,192 new tokens. Arms: E32, DB7 (its own bytes), HX1017 (assembled constants), one KV rule, one codec. The pool has been used by steps 62, 88, 93, 99, never with E32.
+Reading, natural first, by the original's whole text where on record: CONFIRMED if E32 - DB7 natural has its 95 % interval above 0 and enforced is not below 0 (upper end > 0); REFUTED if the natural interval lies below 0 or includes 0 with a point under +2; else OPEN. HX1017 told beside it, no verdict. Pooled with step 132 as mean of both sets.
+If CONFIRMED: owed next the published recipe rebuilt on E32's own 32 windows and places (D32, weights as published) in generated answers, then prior check of QBitDelta, then a second model. If not: the score is not claimed.
+Budget 9 GPU-h. Forecast: natural +5, enforced +2, CONFIRMED.
