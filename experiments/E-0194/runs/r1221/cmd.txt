@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 1 run110.sh n110_H7 n110_H8

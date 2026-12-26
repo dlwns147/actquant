@@ -1,0 +1,43 @@
+## all 634 natural / enforced: SP 74.9 / 90.1 | KO 81.4 / 91.8 | KB 80.1 / 92.0 | JB 78.2 / 91.6 | SU 72.7 / 89.7 | KU 77.4 / 91.3 | HC 80.9 / 91.8 | EE 77.0 / 93.8
+   KU - KB natural -2.7 [-5.2, -0.2] | enforced -0.6 [-2.2, 0.9]
+   SU - SP natural -2.2 [-5.0, 0.6] | enforced -0.3 [-1.9, 1.3]
+   KU - SU natural +4.7 [2.2, 7.3] | enforced +1.6 [0.0, 3.2]
+   KB - SU natural +7.4 [4.9, 10.1] | enforced +2.2 [0.5, 3.9]
+   EE - KU natural -0.5 [-3.0, 2.1] | enforced +2.5 [1.1, 4.1]
+## maths 88 natural / enforced: SP 69.3 / 96.6 | KO 71.6 / 96.6 | KB 77.3 / 96.6 | JB 60.2 / 96.6 | SU 54.5 / 95.5 | KU 63.6 / 94.3 | HC 77.3 / 97.7 | EE 59.1 / 95.5
+   KU - KB natural -13.6 [-21.6, -5.7] | enforced -2.3 [-6.8, 2.3]
+   SU - SP natural -14.8 [-23.9, -6.8] | enforced -1.1 [-5.7, 2.3]
+   KU - SU natural +9.1 [1.1, 17.0] | enforced -1.1 [-5.7, 3.4]
+   KB - SU natural +22.7 [14.8, 31.8] | enforced +1.1 [-3.4, 5.7]
+   EE - KU natural -4.5 [-12.5, 3.4] | enforced +1.1 [-3.4, 5.7]
+## puzzles 546 natural / enforced: SP 75.8 / 89.0 | KO 83.0 / 91.0 | KB 80.6 / 91.2 | JB 81.1 / 90.8 | SU 75.6 / 88.8 | KU 79.7 / 90.8 | HC 81.5 / 90.8 | EE 79.9 / 93.6
+   KU - KB natural -0.9 [-3.5, 1.6] | enforced -0.4 [-2.0, 1.3]
+   SU - SP natural -0.2 [-3.1, 2.7] | enforced -0.2 [-2.0, 1.5]
+   KU - SU natural +4.0 [1.5, 6.6] | enforced +2.0 [0.4, 3.7]
+   KB - SU natural +4.9 [2.2, 7.7] | enforced +2.4 [0.5, 4.2]
+   EE - KU natural +0.2 [-2.6, 2.9] | enforced +2.7 [1.3, 4.4]
+## 5-6 houses 132 natural / enforced: SP 33.3 / 60.6 | KO 46.2 / 64.4 | KB 39.4 / 67.4 | JB 40.9 / 65.2 | SU 33.3 / 56.8 | KU 39.4 / 66.7 | HC 40.9 / 62.9 | EE 43.2 / 75.0
+   KU - KB natural +0.0 [-6.8, 6.8] | enforced -0.8 [-6.1, 4.5]
+   SU - SP natural +0.0 [-7.6, 7.6] | enforced -3.8 [-9.8, 1.5]
+   KU - SU natural +6.1 [-0.8, 12.9] | enforced +9.8 [4.5, 15.9]
+   KB - SU natural +6.1 [-0.8, 12.9] | enforced +10.6 [4.5, 16.7]
+   EE - KU natural +3.8 [-3.8, 11.4] | enforced +8.3 [3.0, 14.4]
+## 198 long-prompt puzzles 198 natural / enforced: SP 48.0 / 74.7 | KO 62.1 / 79.8 | KB 55.6 / 79.3 | JB 57.1 / 79.8 | SU 48.0 / 73.7 | KU 55.1 / 78.8 | X6 55.6 / 82.3 | HC 58.6 / 78.8 | EE 57.1 / 86.4
+   KU - KB natural -0.5 [-6.6, 5.6] | enforced -0.5 [-5.1, 4.0]
+   SU - SP natural +0.0 [-6.6, 6.6] | enforced -1.0 [-5.6, 3.5]
+   KU - SU natural +7.1 [1.0, 13.1] | enforced +5.1 [1.0, 9.6]
+   KB - SU natural +7.6 [2.0, 13.1] | enforced +5.6 [0.5, 10.6]
+   X6 - KU natural +0.5 [-6.1, 7.6] | enforced +3.5 [0.0, 7.1]
+   X6 - KB natural +0.0 [-6.6, 6.6] | enforced +3.0 [-1.0, 7.6]
+   EE - KU natural +2.0 [-4.0, 8.1] | enforced +7.6 [3.5, 12.1]
+   EE - X6 natural +1.5 [-5.6, 8.6] | enforced +4.0 [0.5, 8.1]
+## 198, 5-6 houses 97 natural / enforced: SP 23.7 / 53.6 | KO 38.1 / 60.8 | KB 29.9 / 62.9 | JB 30.9 / 61.9 | SU 24.7 / 48.5 | KU 32.0 / 61.9 | X6 32.0 / 67.0 | HC 32.0 / 57.7 | EE 34.0 / 73.2
+   KU - KB natural +2.1 [-5.2, 9.3] | enforced -1.0 [-8.2, 6.2]
+   SU - SP natural +1.0 [-7.2, 10.3] | enforced -5.2 [-13.4, 2.1]
+   KU - SU natural +7.2 [-1.0, 15.5] | enforced +13.4 [6.2, 20.6]
+   KB - SU natural +5.2 [-3.1, 13.4] | enforced +14.4 [6.2, 23.7]
+   X6 - KU natural +0.0 [-9.3, 9.3] | enforced +5.2 [-1.0, 12.4]
+   X6 - KB natural +2.1 [-6.2, 10.3] | enforced +4.1 [-3.1, 11.3]
+   EE - KU natural +2.1 [-6.2, 10.3] | enforced +11.3 [4.1, 18.6]
+   EE - X6 natural +2.1 [-7.2, 11.3] | enforced +6.2 [-1.0, 13.4]
+FROZEN, 198, X6 - KU enforced +3.5 [0.0, 7.1] : OPEN

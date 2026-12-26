@@ -2,3 +2,4 @@
 - 591260d: only where run outputs on the shared disk are root's: use that route in the `Run scratch:` line of 01afa86, with file kinds the user agreed to
 - 00ee7e9: only where a `Run scratch:` line runs a project's own image through srun: put `debian:stable-slim` in its place and drop `--pull never`
 - cc5396b: a failed job since 05:45 whose log is nearly empty: read it there (`srun -w <node> ...`) before you conclude from it
+- d32744c: delete from process/site_status*.sh the lines that look at the GPUs of your own servers, a paused one's too (keep the queue and run-end lines), and from your submit scripts and notes any own check or sentence that such a server is full or not reachable; try `--on <host>` with one run first

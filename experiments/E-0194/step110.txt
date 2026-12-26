@@ -1,0 +1,28 @@
+G7      KL x 1000: mean   11.1  by s 12.1 10.5 10.6  median text 10.5  worst text 18.2
+I7      KL x 1000: mean   10.2  by s 11.0 9.8 9.7  median text 9.2  worst text 18.1
+H7      KL x 1000: mean   32.0  by s 33.3 28.8 33.9  median text 30.6  worst text 71.0
+H7g     KL x 1000: mean   33.4  by s 34.7 32.4 33.2  median text 30.2  worst text 63.8
+HX1017  KL x 1000: mean   25.5  by s 27.2 23.8 25.7  median text 25.5  worst text 33.9
+A2      KL x 1000: mean   15.4  by s 16.4 15.0 14.8  median text 15.1  worst text 21.6
+G8      KL x 1000: mean    3.8  by s 4.0 3.6 3.7  median text 3.6  worst text 6.6
+H8      KL x 1000: mean    9.8  by s 10.3 9.6 9.4  median text 8.9  worst text 17.7
+H8g     KL x 1000: mean    9.0  by s 9.2 8.9 8.9  median text 8.2  worst text 17.0
+U4S     KL x 1000: mean   12.0  by s 12.6 11.3 11.9  median text 11.3  worst text 21.4
+  H7 / G7  2.89 [2.66, 3.17]  texts where the first is better 0 of 32
+  I7 / G7  0.92 [0.90, 0.93]  texts where the first is better 31 of 32
+  H7 / I7  3.15 [2.91, 3.45]  texts where the first is better 0 of 32
+  H7g / G7  3.02 [2.87, 3.17]  texts where the first is better 0 of 32
+  H7g / H7  1.04 [0.96, 1.13]  texts where the first is better 12 of 32
+  H7 / HX1017  1.25 [1.12, 1.41]  texts where the first is better 10 of 32
+  H7g / HX1017  1.31 [1.19, 1.43]  texts where the first is better 4 of 32
+  G7 / HX1017  0.43 [0.40, 0.46]  texts where the first is better 32 of 32
+  H7 / A2  2.08 [1.86, 2.34]  texts where the first is better 0 of 32
+  H8 / G8  2.58 [2.47, 2.69]  texts where the first is better 0 of 32
+  H8g / G8  2.38 [2.28, 2.48]  texts where the first is better 0 of 32
+  H8g / H8  0.92 [0.90, 0.94]  texts where the first is better 31 of 32
+  H8 / U4S  0.82 [0.70, 0.94]  texts where the first is better 21 of 32
+  H8g / U4S  0.75 [0.64, 0.87]  texts where the first is better 24 of 32
+  G8 / U4S  0.32 [0.28, 0.36]  texts where the first is better 32 of 32
+  H7 / G7  2.89 [2.66, 3.17]  texts where the first is better 0 of 32
+  H7g / G7  3.02 [2.87, 3.17]  texts where the first is better 0 of 32
+FROZEN: NOT SHOWN AT BOTH BUDGETS

@@ -187,3 +187,8 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
 - A window opened again with the same conversation, and one after /clear, still has its track (what ended meanwhile is read from the records); a new conversation takes it again (`lab.py track take <name>`). When the user ends the
   track: `lab.py track drop <name>`, and its investigations are the lead's.
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's lead, process/owner.json, until it is closed; a track's to its own; hooks/status-hook.py):
+  shared queue; which of their cards are free is only ever looked at (`python3 scripts/gpus.py`; every launch and the hourly check look by themselves), never
+  remembered, written into a script or a note, or taken from an earlier look. Change the line when the user changes the order or pauses a server; a server they took away is not named or asked about.
+  A one-GPU run that belongs on such a server gets `--on <host>` (any card; `{gpu}` in the command, or $KIT_GPU in its script, is its number): when all are in use it waits in line there and takes the first card that comes free,
+  before others do; that is the way when our servers are full, not only the shared queue. While cards are free a run elsewhere needs `--elsewhere "<memory | pair | stack | share | user>: <why>"`. On named GPUs
+  nothing running for an hour: start the next step, or write in the notebook what it waits for; `IDLE GPUs <host>`: cards of ours empty for an hour beside the work that runs: start what is ready, or write what keeps them free), `GPU WAIT` (a run 6 h in line for a card), `GPU IDLE` (a Slurm job runs and its GPUs did nothing

@@ -31,8 +31,10 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
 - Every GPU run starts with `python3 scripts/lab.py run E-NNNN --gpus N --hours H --note "<what it tells>" -- <cmd>` (detached, with
   code snapshot and provenance; refused past the budget: `lab.py budget E-NNNN <GPU-h>` with a notebook line why). Never `nohup` or `&`.
   GPUs: only those this machine's block of process/sites.md gives the project. Its `First GPUs:` lines are the only record of which come before the
-  shared queue: the command looks at them at every launch, so change the line when the user changes the order or pauses a server, keep no
-  copy of it elsewhere, and never write down "not reachable" as a state. A run anywhere else while they are free needs `--elsewhere "<why>"`. On named GPUs add
+  shared queue; which of their cards are free is only ever looked at (`python3 scripts/gpus.py`; every launch and the hourly check look by themselves), never
+  remembered, written into a script or a note, or taken from an earlier look. Change the line when the user changes the order or pauses a server; a server they took away is not named or asked about.
+  A one-GPU run that belongs on such a server gets `--on <host>` (any card; `{gpu}` in the command, or $KIT_GPU in its script, is its number): when all are in use it waits in line there and takes the first card that comes free,
+  before others do; that is the way when our servers are full, not only the shared queue. While cards are free a run elsewhere needs `--elsewhere "<memory | pair | stack | share | user>: <why>"`. On named GPUs
   `--on <host>:<gpu>[,...]`: the run owns them from start to end, and a run given the same GPU queues behind it and starts when it
   ends; `kill -- -<the pid it printed>` withdraws a queued one: nothing runs, 0 GPU-h (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
@@ -130,7 +132,7 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
 - While runs, calls or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's lead, process/owner.json, until it is closed; a track's to its own; hooks/status-hook.py):
   `ENDED` (a run, partner turn, comparison with published work or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
-  nothing running for an hour: start the next step, or write in the notebook what it waits for), `GPU IDLE` (a Slurm job runs and its GPUs did nothing
+  nothing running for an hour: start the next step, or write in the notebook what it waits for; `IDLE GPUs <host>`: cards of ours empty for an hour beside the work that runs: start what is ready, or write what keeps them free), `GPU WAIT` (a run 6 h in line for a card), `GPU IDLE` (a Slurm job runs and its GPUs did nothing
   for an hour: look inside; end it, or let it go on if it is at work without them), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
   delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records) and retries its own
@@ -146,5 +148,5 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 33dc0c2
+- Kit: 05cf102
 <!-- /project:kit -->

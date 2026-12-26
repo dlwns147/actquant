@@ -16,14 +16,14 @@ for a, s, p in (('REC', 1, 'kn_c?'), ('REC', 2, 'kk_e?'), ('KV2', 1, 'kn_1?'), (
 assert len(GEN) == 256
 for p, pre in (('dy_e[0-9][0-9]', ''), ('dy_b[0-9][0-9]', 'b')):      # qtopics' branch arms: old restart
     for r in rows(O, p): m = r['meta']; k = (m['seed_no'], m['unit']); add(('old' + pre + m['arm'][1], *k), sc(m, GEN[k][:m['cut']] + r['gen']))
-for p in ('a_[0-9][0-9]', 'z_?', 'p185_?', 'p159_?', 'u185_?', 'u159_?'):
+for p in ('a_[0-9][0-9]', 'z_?', 'p185_?', 'p159_?', 'u185_?', 'u159_?', 'w17_?', 'w8_?'):
     for r in rows(D, p):
         m = r['meta']; k = (m['seed_no'], m['unit']); g = r['gen']
         if m['arm'] in ('Z2', 'Z3'): g = GEN[k][:m['cut']] + g[m.get('skip', 0):]
-        elif m['arm'][0] != 'P': assert g[:m['cut']] == GEN[k][:m['cut']], ('forced prefix differs', r['rid'])
+        elif m['arm'][0] not in 'PA': assert g[:m['cut']] == GEN[k][:m['cut']], ('forced prefix differs', r['rid'])
         add((m['arm'], *k), sc(m, g))
 U = sorted({k[1] for k in GEN}); want = lambda a: {k for k in GEN if len(GEN[k]) > 0}; ok = []; ix = np.random.default_rng(0).integers(0, 128, (4000, 128)); X = {}
-need = dict(REC=256, S=256, KV2=256, P185=256, P159=256, U159=141, oldbZ=141, oldbO=141, oldbY=141, oldbP=141)
+need = dict(REC=256, S=256, KV2=256, P185=256, P159=256, A17=256, A8=256, U159=141, oldbZ=141, oldbO=141, oldbY=141, oldbP=141)
 for a in sorted({k[0] for k in Z}):
     n = sum(k[0] == a for k in Z)
     if n != need.get(a, 126): print('NOT COMPLETE, left out:', a, n, 'of', need.get(a, 126)); continue
@@ -43,4 +43,6 @@ show('INTERACTION (old M - old Z) - mean(M1 - REC, M2 - R1)', lambda m, z, a, r,
 print('\n== step 2')
 for b in ('185', '159'): show(f'U{b} - P{b} by age against PM-KVQ whole', lambda u, p: u - p, 'U' + b, 'P' + b); show(f'  P{b} - recorded 4 bit', lambda a, r: a - r, 'P' + b, 'REC'); show(f'  U{b} - recorded 4 bit', lambda a, r: a - r, 'U' + b, 'REC')
 show('P185 - S', lambda a, s: a - s, 'P185', 'S'); show('M1 - P185', lambda a, s: a - s, 'M1', 'P185'); show('U185 - S', lambda a, s: a - s, 'U185', 'S'); show('P159 - 2 bit from the start (KVarN)', lambda a, s: a - s, 'P159', 'KV2'); show('U159 - 2 bit from the start (KVarN)', lambda a, s: a - s, 'U159', 'KV2')
+print('\n== step 3')
+for n, a, b in (('CODE A17 - P159', 'A17', 'P159'), ('TIMING U159 - A17', 'U159', 'A17'), ('A17 - A8', 'A17', 'A8'), ('A8 - 2 bit from the start', 'A8', 'KV2'), ('A17 - 2 bit from the start', 'A17', 'KV2'), ('A17 - 4 bit', 'A17', 'REC')): show(n, lambda x, y: x - y, a, b)
 print('END')

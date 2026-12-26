@@ -1,0 +1,15 @@
+QUEUED gs14:1 1798242525
+START 1798242525
+[br185] done {"wall": 965.0263068675995, "steps": 8164, "rows": 96, "MF": 96, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 22.43483304977417, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/H7.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan H7, 32 texts x 1 lanes x 3 switch times; KV conversions 0, stored against converted values at most 0.0e+00, slope of stored values 0.000 -> 0.000; state conversions 96; largest |state| in FP16 14.5; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n110_H7 ok
+run103r PASS
+part n110_H7 rc 0
+[br185] done {"wall": 982.7159502506256, "steps": 8164, "rows": 96, "MF": 96, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 22.585017681121826, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/H8.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan H8, 32 texts x 1 lanes x 3 switch times; KV conversions 0, stored against converted values at most 0.0e+00, slope of stored values 0.000 -> 0.000; state conversions 96; largest |state| in FP16 14.5; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n110_H8 ok
+run103r PASS
+part n110_H8 rc 0
+EXIT 0 1798244524

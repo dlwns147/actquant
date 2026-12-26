@@ -311,6 +311,62 @@ def idle_line() -> list:
     return out
 
 
+def spare(probe: str, idle: list) -> list:
+    """Cards of our own servers free for an hour while other work runs (idle_line speaks only when nothing does): one line per server and episode, the
+    same words while it lasts (told once), from the lines of the look every hourly check makes (scripts/gpus.py). subset 12-26: three of four cards stood empty for
+    seven hours beside one run, eight jobs waited in Slurm. And runs in line for a card for 6 h."""
+    import lab
+    f, now = Path("process/gpus.json"), time.time()
+    try:
+        was = json.loads(f.read_text())
+    except (OSError, ValueError):
+        was = {}
+    free: dict = {}
+    for h, i in re.findall(r"^idle ([\w.-]+):(\d+) \(free\)$", probe, re.M):
+        free.setdefault(h, []).append(i)
+    closed, wait, out = lab.closed_exps(), {}, []
+    opened = [d for d in sorted(Path("experiments").glob("E-*")) if d.name not in closed and (d / "log.md").is_file()]
+    for d in opened:
+        for rid, x in lab.runs(d).items():
+            if lab.run_state(x)[0] != "live":
+                continue
+            r = d / "runs" / rid.rsplit("-", 1)[1]
+            try:
+                n = sum(k.get("state") == "PENDING" for k in json.loads((r / "slurm.json").read_text()).values())
+            except (OSError, ValueError, AttributeError):
+                n = 0
+            if n:
+                wait[rid] = n
+            t = (r / "log.txt").read_text(errors="replace")[:4000] if x.get("on") and (r / "log.txt").is_file() else ""
+            if (m := re.search(r"^QUEUED (\S+) (\d+)$", t, re.M)) and not re.search(r"^START \d", t, re.M) and now - int(m.group(2)) > 6 * 3600:
+                out.append(f"GPU WAIT {rid} in line for {m.group(1)} since {time.strftime('%m-%d %H:%M', time.localtime(int(m.group(2))))}: let it wait, or, while {r / 'log.txt'} "
+                           f"still has no START line, withdraw it (kill -- -{x.get('pid')}) and start it elsewhere")
+    state = {}
+    for h in {*free, *was}:
+        o = was.get(h, {})
+        if h not in free:
+            if f"{h} not reached" in probe:
+                state[h] = o                                  # not seen this time: nothing is known, nothing begins anew
+                out += [o["line"]] if o.get("line") else []
+            continue
+        since = {i: (o.get("free") or {}).get(i, now) for i in free[h]}
+        long = [i for i in free[h] if now - since[i] >= 3300]
+        ln = o.get("line", "")
+        if ln and not set(re.findall(r"\d+", ln.split(": ", 1)[1].split(" free since")[0])) & set(free[h]):
+            ln = ""                                           # every card it names is in use again
+        if long and not ln and opened and not any(x.startswith("IDLE since") for x in idle):
+            ln = (f"IDLE GPUs {h}: {', '.join(long)} free since {time.strftime('%m-%d %H:%M', time.localtime(min(since[i] for i in long)))} while other work runs"
+                  + (f"; waiting in Slurm: {', '.join(f'{r} ({n} job' + ('s' if n > 1 else '') + ')' for r, n in wait.items())}" if wait else "")
+                  + f": look now (python3 scripts/gpus.py), start what is ready there (`--on {h}`), take back a waiting job that fits there, or write in the notebook what keeps them free; never more seeds or settings to fill them")
+        state[h] = {"free": since, **({"line": ln} if ln else {})}
+        out += [ln] if ln else []
+    try:
+        f.write_text(json.dumps(state) + "\n")
+    except OSError:
+        pass
+    return out
+
+
 MAINT_FAIL = re.compile(r"^(maint: (.+?) failed|(PUSH|COMMIT|GIT) FAILED|run scratch (\S+).*not reached)")
 
 
@@ -366,7 +422,7 @@ def check() -> int:
         lines.append(f"CLEANUP NOT RUN: {cl} deletes without scripts/unused.py")
     lines += [ln for ln in scratch_start().splitlines() if "not reached" in ln or "unreadable" in ln or "failed" in ln]
     part("run ends (watch.py --reconcile: the one writer of end rows)", [py, str(HERE / "watch.py"), "--reconcile"], 120)
-    out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
+    probe = out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
     lines += [ln for ln in out.splitlines() if NEEDS_ACT.search(ln)]
     gpu = gpu_line(out)
     try:
@@ -386,7 +442,7 @@ def check() -> int:
     out = part("inbox", [py, str(HERE / "issue.py"), "list"], 60) if not __import__("os").environ.get("KIT_NO_INBOX") else ""
     lines += [f"INBOX {ln}" for ln in out.splitlines() if ln.strip()]
     lines += [ln for ln in part("checks owed", [py, str(HERE / "lab.py"), "pending"], 60).splitlines() if ln.startswith("CHECK ")]
-    lines += lab.recent_ends(3) + lab.idle_gpus() + idle_line() + lab.told()
+    lines += lab.recent_ends(3) + lab.idle_gpus() + (idle := idle_line()) + spare(probe, idle) + lab.told()
     return maintain(lines, gpu)
 
 
@@ -394,7 +450,7 @@ def gpu_line(probe: str) -> str:
     """The GPU part of the hourly status, from the probe the check already ran (watch.py --lanes; templates/site_status.example.sh):
     per server or queue the lanes seen busy / idle, a queue's `(k of n)` as use of our allowance (it says
     nothing about free cards there); what the probe does not report is said, never guessed."""
-    per = {}
+    per, ids = {}, {}
     for ln in probe.splitlines():
         m = re.match(r"(busy|idle) (\S+)(.*)", ln.strip())
         if not m:
@@ -404,11 +460,14 @@ def gpu_line(probe: str) -> str:
         q = re.search(r"\((\d+) of (\d+)\)", rest)
         b, i, h = per.get(g, (0, 0, 0))
         stuck = k == "idle" and re.search(r"memory held|hung", rest) is not None
+        n = lane.rpartition(":")[2]
+        if k == "idle" and not stuck and not q and n.isdigit():
+            ids.setdefault(g, []).append(n)
         per[g] = f"허용 {q.group(2)} 중 {q.group(1)} 사용" if q else (b + (k == "busy"), i + (k == "idle" and not stuck), h + stuck)
     if not per:
         return "GPU: 측정 없음 (프로브가 빈/사용 줄을 내지 않음)"
-    say = lambda v: v if isinstance(v, str) else f"{f'사용 {v[0]} ' if v[0] else ''}빔 {v[1]}{f' 멈춤? {v[2]}' if v[2] else ''}"
-    return "GPU: " + ", ".join(f"{g} {say(v)}" for g, v in sorted(per.items()))
+    say = lambda v, g: v if isinstance(v, str) else f"{f'사용 {v[0]} ' if v[0] else ''}빔 {'·'.join(ids[g]) + '번' if len(ids.get(g, [])) == v[1] > 0 else v[1]}{f' 멈춤? {v[2]}' if v[2] else ''}"
+    return "GPU: " + ", ".join(f"{g} {say(v, g)}" for g, v in sorted(per.items()))
 
 
 def unheard(act: list) -> str:
@@ -455,7 +514,7 @@ def maintain(lines: list, gpu: str = "") -> int:
     out = []
     g = lambda *x, timeout=100: subprocess.run(["git", *x], capture_output=True, text=True, timeout=timeout)
     own = ["process/maint.lock", "process/reconcile.lock", "process/news.lock", "process/decisions.lock", "process/maint_fail.json",
-           "process/owner.json", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", "process/maint_stamp", "process/check_news.txt", "process/status.txt",
+           "process/owner.json", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", "process/maint_stamp", "process/check_news.txt", "process/status.txt", "process/gpus.json",
            "process/owner.lock", *map(str, Path("process").glob("track_*.json"))]
     try:
         if g("rev-parse", "--git-dir").returncode == 0:

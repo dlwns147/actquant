@@ -4,7 +4,7 @@
 F=/login2-data/leesangjun/.ssh/origin.conf; S="ssh -F $F gs02-gs14"; RC=/SSD/actquant_rloop/e185/rloop; R=/SSD/actquant_rloop/e185/assets; L=/login2-data/leesangjun/SJ/actquant/rloop; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop; rc=0
 if [ "${1:-}" = send ]; then
  put() { ( cd $1; ls -d $3 2>/dev/null | tar cf - -T - ) | $S "tar xf - -C $2 --skip-old-files"; ( cd $1; md5sum $(ls -d $3 2>/dev/null) ) | $S "cd $2 && md5sum -c --quiet" && echo "$2 ok" || rc=1; }
- put $L $RC "$(cd $L; echo experiments/E-0194/code/{run108.sh,runaway108.py,read108.py,price102.py,price103.py,grad194.py,mix70.py,panel103.py,replay104.py,sw194.py} experiments/E-0187/code/replay187.py)"
+ put $L $RC "$(cd $L; echo experiments/E-0194/code/{run108.sh,runaway108.py,read108.py,price102.py,price103.py,grad194.py,mix70.py,panel103.py,replay104.py,sw194.py} experiments/E-0187/code/replay187.py experiments/E-0187/code/replay187d.py)"
  put $D $R "$(cd $D; echo E-0191/out/coef/P75_const.npz E-0191/specs/r104_{0,1}.json E-0191/specs/n108_U4{A,B}.json E-0191/out/coef/P108_U4{A,B}_cmp.npz E-0194/U4{A,B}.pt)"; exit $rc; fi
 G=$1; shift; S="ssh -n -F $F gs02-gs14"
 for j in "$@"; do case $j in n108_*) l=logs/$j.log; o="E-0194/b/$j.jsonl*";; smoke) l=logs/f_p108_$j.log; o=E-0191/out/f/s108_smoke.npz;; *) l=logs/f_p108_$j.log; o="E-0191/out/f/p108_$j.npz";; esac

@@ -1,0 +1,3 @@
+slurmstepd-n92: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n92: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA L40S (UUID: GPU-c5d67328-8daa-d265-5073-c9ec778b981f)

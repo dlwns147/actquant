@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 2 run112b.sh bd9K8_06 bd9K8_07

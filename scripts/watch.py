@@ -614,6 +614,11 @@ def lanes() -> int:
     kb = kit_behind()
     if kb:
         print(kb)
+    import gpus
+    own, ours = gpus.lanes()                           # our servers: looked at here, a project's own probe never speaks for them
+    if not probe and own:
+        print("\n".join(sorted(own, key=lambda ln: not ln.startswith("idle"))))
+        return 0
     if not probe:
         print("NO GPU PROBE: our lanes are unchecked -> write process/site_status.sh (templates/site_status.example.sh)")
         return 1
@@ -622,7 +627,7 @@ def lanes() -> int:
     except (OSError, subprocess.TimeoutExpired) as e:
         print(f"GPU PROBE FAILED ({probe}): {e}")
         return 1
-    ls = [ln.strip() for ln in out.splitlines() if ln.strip()]
+    ls = own + [ln.strip() for ln in out.splitlines() if ln.strip() and not ((m := re.match(r"\s*(?:idle|busy) ([\w.-]+):", ln)) and ours(m.group(1)))]
     if not ls:                                        # 261213-1940 / 261218-0028: say that nothing was listed
         print(f"all our lanes busy (the probe {probe} printed no lane line: print `busy <lane>` for each busy lane, "
               "templates/site_status.example.sh, so a probe that checks no GPU cannot pass as busy)")

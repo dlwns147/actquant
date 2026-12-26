@@ -70,7 +70,7 @@ def env(r: str = "") -> None:
 def act(ln: str) -> bool:
     """What needs the researcher (12-21): a review to choose or answer, a check owed, a run or call that ended, idleness, a job whose GPUs do nothing, a word from the project's other session, a maintenance
     failure lasting 6 h, full storage, CLAUDE.md lines the kit changed, a kit step only the researcher can do (KIT TO DO). A transient maintenance failure is the hourly check's own to retry (no line here)."""
-    return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "TOLD ", "GPU IDLE ", "MAINT ", "storage over", "KIT RULES", "KIT TO DO")) and not ln.startswith("REVIEW FAILED")
+    return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "TOLD ", "GPU IDLE ", "GPU WAIT ", "MAINT ", "storage over", "KIT RULES", "KIT TO DO")) and not ln.startswith("REVIEW FAILED")
 
 
 def tracks(r: str) -> dict:
@@ -90,7 +90,7 @@ def to(ts: dict, ln: str) -> str:
     m = re.match(r"(?:TOLD|IDLE|ENDED \d\d-\d\d \d\d:\d\d prior new k\d+) \[track ([\w-]+)\]", ln)
     if m:
         return m.group(1) if m.group(1) in ts else "" if not ln.startswith("TOLD") else "-"      # words to a track that has ended: nobody's
-    m = re.match(r"(?:ENDED \d\d-\d\d \d\d:\d\d (?:[a-z]+ )?|CHECK |GPU IDLE )(E-\d+)", ln)
+    m = re.match(r"(?:ENDED \d\d-\d\d \d\d:\d\d (?:[a-z]+ )?|CHECK |GPU IDLE |GPU WAIT )(E-\d+)", ln)
     return next((n for n, t in ts.items() if m and m.group(1) in t.get("exps", [])), "")
 
 

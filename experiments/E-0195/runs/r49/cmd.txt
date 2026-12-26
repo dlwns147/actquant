@@ -1,0 +1,1 @@
+bash experiments/E-0195/code/job.sh w17_1 3:00:00 w17_1

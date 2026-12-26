@@ -1,0 +1,30 @@
+QUEUED gs14:3 1798242935
+START 1798244593
+[kern] same scales, layer 14 width 8 write 0 head 5: 2 values in 1 columns, 1.000 to 1.000 code steps apart; first choice that differs in each column: distance from a tie [1.8e-06], median of all choices 5.3e-01
+[kern] same scales, layer 14 width 8 write 0 head 7: 2 values in 1 columns, 1.000 to 1.000 code steps apart; first choice that differs in each column: distance from a tie [2.1e-05], median of all choices 6.5e-01
+[kern] layer 14 width 8, 6 writes, 131072 stored values: conversion bit for bit other 128; each write from the kernel's own state: 132 values other, in 3 of 48 head-writes, 2 of them with the same stored scales (0 not explained by a tie in the sweep), scales within 6.8e-04 (last bit of half precision 9.8e-4); queue within 1.1e-01; own chain, values other after each write [530, 2678, 13798, 38022, 53199, 58521], relative squared difference at the end 7.0e-05; closed-loop error against the kernel's, per head, within 0.91 %
+[kern] FAIL [(0, 2), (0, 3), (0, 4), (0, 6), (0, 8), (14, 2), (14, 3), (14, 4), (14, 6), (14, 8)]
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/runaway108.py", line 142, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/runaway108.py", line 73, in main
+    if a[0] in('cpu','kern'): return globals()[a[0]](*a[1:])
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/runaway108.py", line 141, in kern
+    print('[kern] '+('PASS' if not bad else f'FAIL {bad}'));assert not bad
+                                                                   ^^^^^^^
+AssertionError
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+kern FAIL
+part kern rc 1
+texts 32 taken 2 widths [2, 3, 4, 6, 8] open ['raw', 'pure', 'grid']
+0 2 117 s peak 22.6 GB; exact state against the forward 0.0e+00; closed - open at 0: 0.0e+00; not finite 0; median relative squared error at the last mark, closed [0.22576, 0.08268, 0.0263, 0.00437, 0.0026] open [[1.92803, 1.95623, 1.51501], [0.57197, 0.60686, 0.12881], [0.06152, 0.06008, 0.03135], [0.00632, 0.00631, 0.00431], [0.00409, 0.00409, 0.00262]]
+1 2 116 s peak 22.6 GB; exact state against the forward 0.0e+00; closed - open at 0: 0.0e+00; not finite 0; median relative squared error at the last mark, closed [0.33162, 0.10458, 0.03762, 0.00631, 0.00303] open [[3.05077, 2.98603, 2.33468], [0.98333, 1.07601, 0.21934], [0.09999, 0.10012, 0.055], [0.00792, 0.00796, 0.00667], [0.00435, 0.00436, 0.00317]]
+ALL CHECKS PASS
+smoke ok
+part smoke rc 0
+EXIT 1 1798244915

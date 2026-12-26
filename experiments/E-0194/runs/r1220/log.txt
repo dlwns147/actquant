@@ -1,0 +1,21 @@
+QUEUED gs14:0 1798242525
+START 1798242755
+[br185] done {"wall": 1001.2842679023743, "steps": 8164, "rows": 96, "MF": 96, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 22.584993839263916, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/H8g.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan H8g, 32 texts x 1 lanes x 3 switch times; KV conversions 0, stored against converted values at most 0.0e+00, slope of stored values 0.000 -> 0.000; state conversions 96; largest |state| in FP16 14.5; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n110_H8g ok
+run103r PASS
+part n110_H8g rc 0
+[br185] done {"wall": 1009.9924252033234, "steps": 8164, "rows": 96, "MF": 96, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 22.58522653579712, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan G8, 32 texts x 1 lanes x 3 switch times; KV conversions 0, stored against converted values at most 0.0e+00, slope of stored values 0.000 -> 0.000; state conversions 96; largest |state| in FP16 14.5; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n110_G8 ok
+run103r PASS
+part n110_G8 rc 0
+[br185] done {"wall": 655.0950689315796, "steps": 8164, "rows": 96, "MF": 96, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 22.58575677871704, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U4S.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[n103] plan U4S, 32 texts x 1 lanes x 3 switch times; KV conversions 0, stored against converted values at most 0.0e+00, slope of stored values 0.000 -> 0.000; state conversions 96; largest |state| in FP16 14.5; graph {'captured': 1, 'failed': None, 'replays': 8163}
+[n103] ALL CHECKS PASS
+n110_U4S ok
+run103r PASS
+part n110_U4S rc 0
+EXIT 0 1798245502
