@@ -1,0 +1,9 @@
+START 1798302153 n97
+[j107] second arena: BF16, 17408 tokens a row, 12.2 GiB (true bytes are in the ledger)
+[br185] done {"wall": 718.0437388420105, "steps": 13104, "rows": 23, "MF": 23, "Tmax": 17408, "gpu": "NVIDIA L40S", "peak_gib": 26.510286331176758, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 13103}, "hook": false}
+[j107] PMK: rows 23, largest ledger 96749408 B (budget 98510688 to 98510688; largest share 0.9821), first 2-bit block 9600 [9600, 9600], 2-bit blocks at the end 0 [0, 108] of 40 [9, 108]; PM-KVQ {'fin': [2, 2, 2, 2, 2, 2, 2, 2], 'nb': 139}, codec 6456ad4932b9a834, cached tokens at which a layer reaches 8, 4, 2 bit: 2688 [2688, 2688], 4992 [4992, 4992], 9600 [9600, 9600], relative squared error and slope of each halving {('K', 8): (2e-05, 1.0), ('V', 8): (4e-05, 1.0), ('K', 4): (0.00473, 1.0002), ('V', 4): (0.01015, 1.0004), ('K', 2): (0.1123, 1.0036), ('V', 2): (0.24591, 1.0092)}
+[j107] check PMK new block K at 16 bit: stored = drv3.fq of the exact block: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check PMK new block V at 16 bit: stored = drv3.fq of the exact block: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 59 times; ALL CHECKS PASS
+bd38P_00a ok
+EXIT 0 1798302955

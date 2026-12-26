@@ -1,0 +1,9 @@
+QUEUED gs14 1798300516
+START 1798301490
+[j107] second arena: BF16, 17408 tokens a row, 12.2 GiB (true bytes are in the ledger)
+[br185] done {"wall": 494.4834039211273, "steps": 12018, "rows": 23, "MF": 23, "Tmax": 17408, "gpu": "NVIDIA L40S", "peak_gib": 26.413305282592773, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 12017}, "hook": false}
+[j107] LzO: rows 23, largest ledger 98461536 B (budget 98510688 to 98510688; largest share 0.9995), first 2-bit block 12672 [12672, 12672], 2-bit blocks at the end 0 [0, 9] of 32 [11, 100]; 3 -> signed 2 bit (slope) K relative squared error 0.2256 slope 1.0000, V relative squared error 0.2872 slope 1.0000
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 0 times; ALL CHECKS PASS
+bd38D_06a ok
+part bd38D_06a rc 0
+EXIT 0 1798302006

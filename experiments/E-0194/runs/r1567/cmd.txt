@@ -1,0 +1,1 @@
+env PART=RTXPro6000,RTX6000ADA,L40S EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194.sh s138J 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run138.sh s138J'

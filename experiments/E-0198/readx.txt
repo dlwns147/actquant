@@ -1,0 +1,5 @@
+B, all 366: right 3 bit kept 83.1, lowered 82.5 | cost of the lowering +0.5 [-1.4, 2.5] READING SMALL
+among the 95 exposed attempts: right 3 bit kept 36.8, lowered 34.7 | cost +2.1 [-5.0, 9.2] | ended 42.1 / 36.8 +5.3 [-2.0, 12.6]
+only 3 bit kept right 7 only lowered right 5 | both ended 31 right among them 90.3 93.5
+control, replay at equal KV, HC - H3, all: -0.8 [-3.0, 1.4] exposed -3.2 [-11.7, 5.2]
+END

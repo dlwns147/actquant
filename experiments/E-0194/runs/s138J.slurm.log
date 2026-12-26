@@ -1,0 +1,44 @@
+START 1798301007 n98
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 183.7696053981781, "steps": 1499, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1498}, "hook": false}
+[j107] LzJ: rows 4, largest ledger 30721888 B (budget 22990336 to 1099511627776; largest share 0.9996), first 2-bit block 512 [512, 768], 2-bit blocks at the end 9 [0, 11] of 12 [12, 12]; state FP16 (12109664 B) at the start, converted in 3 rows, at 768 [768, 1024] cached tokens; 3 -> signed 2 bit (slope) K relative squared error 0.2274 slope 1.0000, V relative squared error 0.2849 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2309 slope 1.0070, V relative squared error 0.2900 slope 1.0072
+[j107] LzO: rows 2, largest ledger 23906144 B (budget 22662656 to 1099511627776; largest share 0.9988), first 2-bit block 1280 [1280, 1280], 2-bit blocks at the end 6 [0, 12] of 11 [10, 12]; 3 -> signed 2 bit (slope) K relative squared error 0.2271 slope 1.0000, V relative squared error 0.2856 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2308 slope 1.0072, V relative squared error 0.2905 slope 1.0070
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 14 times, largest relative error 3.51e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 14 times, largest relative error 0.00e+00, bit for bit 14
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 14 times, largest relative error 3.69e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 14 times, largest relative error 0.00e+00, bit for bit 14
+[j107] check attention against dense torch, rows with 2-bit blocks: 256 times, largest relative error 7.80e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 304 times, largest relative error 5.70e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 96 times, largest relative error 0.00e+00, bit for bit 96
+[j107] check newest 3-bit block after the move = its code, bytes: 400 times, largest relative error 0.00e+00, bit for bit 400
+[j107] check older 3-bit blocks after the move = before, bytes: 320 times, largest relative error 0.00e+00, bit for bit 320
+[j107] check window K: error of the code against the exact block: 7 times, largest relative error 3.56e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 7 times, largest relative error 2.03e-04, bit for bit 0
+[j107] check window V: error of the code against the exact block: 7 times, largest relative error 5.73e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 7 times, largest relative error 1.33e-04, bit for bit 0
+[j107] largest |state| held in FP16 8.6
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 32 times; ALL CHECKS PASS
+s138J ok
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 47.33187413215637, "steps": 1499, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1498}, "hook": false}
+[j107] LzO: rows 6, largest ledger 23906144 B (budget 22662656 to 1099511627776; largest share 0.9988), first 2-bit block 1280 [1280, 1280], 2-bit blocks at the end 0 [0, 12] of 10 [10, 12]; 3 -> signed 2 bit (slope) K relative squared error 0.2271 slope 1.0000, V relative squared error 0.2856 slope 1.0000
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 0 times; ALL CHECKS PASS
+s138Jb ok
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/dyn106.py", line 130, in <module>
+    if __name__=='__main__': cpu() if CPUT else main()
+                                                ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/dyn106.py", line 87, in main
+    BN.install=lambda:install(rows);BN.main();finish(arg('--out'))
+                                    ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 81, in main
+    k = sorted(S.done); st = np.stack([S.done[r] for r in k]); w = np.array([S.writes[r] for r in k]); np.savez(arg('--out') + '.rsr.npz', rids=np.array([rows[r]['rid'] for r in k]), kind=np.array([S.kind[r] for r in k]), writes=w, st=st, lam=LAM, table=TAB)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/numpy/_core/shape_base.py", line 454, in stack
+    raise ValueError('need at least one array to stack')
+ValueError: need at least one array to stack
+[d170] DM 1 joins {"rows": 6, "layers_checked": 144} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+s138Jn FAIL
+s138J SMOKE FAIL
+EXIT 1 1798301353

@@ -45,3 +45,8 @@
 {"run_id": "E-0198-r12", "event": "started", "pid": 407987}
 {"run_id": "E-0198-r12", "event": "where", "where": "slurm"}
 {"run_id": "E-0198-r11", "exp": "E-0198", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1919352": "COMPLETED", "1919353": "COMPLETED"}, "from": "slurm.json", "end": 1798298891, "start": 1798296178, "gpu_h": 1.2856}
+{"run_id": "E-0198-r12", "exp": "E-0198", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1919879": "COMPLETED", "1919880": "COMPLETED"}, "from": "slurm.json", "end": 1798300691, "start": 1798298643, "gpu_h": 1.0856}
+{"run_id": "E-0198-r13", "exp": "E-0198", "event": "launch", "launched": "2026-12-27T00:59:48", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "first_gpus": "gs14: 0 of 8 GPUs free, 1 needed; 10 of ours wait there", "log": "experiments/E-0198/runs/r13/log.txt", "cmd": "export CPUS=4 MEM=80G QOS=zt PARTS=H200-PCIe-ZT; bash experiments/E-0198/code/joby.sh y 1:00:00", "code_rev": "00f296749209b71a", "code_at": "667709cc5d5113b852a4f08f0e20c21da93c80d6", "git": "71c6479ba", "status": "running", "note": "step 1e, B: end rule for one text, then grading of lowered against 3 bit kept", "eta": "2026-12-27T01:35"}
+{"run_id": "E-0198-r13", "event": "started", "pid": 507501}
+{"run_id": "E-0198-r13", "event": "where", "where": "slurm"}
+{"run_id": "E-0198-r13", "exp": "E-0198", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1920314": "COMPLETED"}, "from": "slurm.json", "end": 1798302600, "start": 1798301506, "gpu_h": 0.3039}

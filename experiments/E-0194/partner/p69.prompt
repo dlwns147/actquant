@@ -1,0 +1,108 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md). For runs under review form your own explanation from the code, the raw records and the
+  sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
+  comparison cannot give the answer the user wants.
+- Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
+  its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
+  experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-27 01:42)
+
+The plan changed since an answer last read it: experiments/E-0194/partner/p69.plan.diff (whole: p69.plan). For each new or changed step: which earlier result already answers it or changes how it will be read?
+
+New or changed code behind a GPU run: E-0194-r1507 (0.35 GPU-h, code_at ace024b8c03c), E-0194-r1535 (0.35 GPU-h, code_at cf0934bce792), E-0194-r1555 (0.35 GPU-h, code_at cf0934bce792), E-0194-r1547 (0.35 GPU-h, code_at c0e2535dab49), E-0194-r1567 (0.3 GPU-h, code_at 1b7eceddd8c8). Read what ran at its code_at: `git show <code_at>:./experiments/E-0194/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/E-0194/code` (the same for another investigation's code/ that the command calls).
+
+Ended runs, read their raw outputs first:
+- E-0194-r1507 failed: step 138 arm S part 00: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1507/log.txt
+- E-0194-r1508 failed: step 138 arm D part 00: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1508/log.txt
+- E-0194-r1509 failed: step 138 arm S part 01: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1509/log.txt
+- E-0194-r1510 failed: step 138 arm D part 01: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1510/log.txt
+- E-0194-r1513 failed: step 138 arm S part 03: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1513/log.txt
+- E-0194-r1514 failed: step 138 arm D part 03: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1514/log.txt
+- E-0194-r1528 failed: step 138 arm D part 10: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1528/log.txt
+- E-0194-r1527 failed: step 138 arm S part 10: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1527/log.txt
+- E-0194-r1529 failed: step 138 arm S part 11: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1529/log.txt
+- E-0194-r1530 failed: step 138 arm D part 11: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1530/log.txt
+- E-0194-r1515 failed: step 138 arm S part 04: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1515/log.txt
+- E-0194-r1516 failed: step 138 arm D part 04: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1516/log.txt
+- E-0194-r1522 done: step 138 arm D part 07: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1522/log.txt
+- E-0194-r1524 done: step 138 arm D part 08: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1524/log.txt
+- E-0194-r1536 done: step 138 arm D part 00 half a (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1536/log.txt
+- E-0194-r1526 done: step 138 arm D part 09: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1526/log.txt
+- E-0194-r1548 done: step 138 arm D part 05 half a (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1548/log.txt
+- E-0194-r1521 done: step 138 arm S part 07: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1521/log.txt
+- E-0194-r1523 done: step 138 arm S part 08: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1523/log.txt
+- E-0194-r1525 done: step 138 arm S part 09: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1525/log.txt
+- E-0194-r1547 done: step 138 arm S part 05 half a (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1547/log.txt
+- E-0194-r1567 failed: step 138 smoke of arm J (joint138.py) | log experiments/E-0194/runs/r1567/log.txt
+- E-0194-r1512 done: step 138 arm D part 02: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1512/log.txt
+- E-0194-r1535 done: step 138 arm S part 00 half a (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1535/log.txt
+- E-0194-r1537 done: step 138 arm S part 00 half b (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1537/log.txt
+- E-0194-r1538 done: step 138 arm D part 00 half b (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1538/log.txt
+- E-0194-r1511 done: step 138 arm S part 02: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1511/log.txt
+- E-0194-r1539 done: step 138 arm S part 01 half a (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1539/log.txt
+- E-0194-r1568 done: step 138 smoke of arm P (joint138.py) | log experiments/E-0194/runs/r1568/log.txt
+- E-0194-r1549 done: step 138 arm S part 05 half b (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1549/log.txt
+- E-0194-r1552 done: step 138 arm D part 06 half a (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1552/log.txt
+- E-0194-r1550 done: step 138 arm D part 05 half b (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1550/log.txt
+- E-0194-r1551 done: step 138 arm S part 06 half a (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1551/log.txt
+- E-0194-r1540 done: step 138 arm D part 01 half a (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1540/log.txt
+- E-0194-r1541 done: step 138 arm S part 01 half b (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1541/log.txt
+- E-0194-r1542 done: step 138 arm D part 01 half b (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1542/log.txt
+- E-0194-r1533 done: step 138 arm S part 13: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1533/log.txt
+- E-0194-r1543 done: step 138 arm S part 03 half a (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1543/log.txt
+- E-0194-r1532 done: step 138 arm D part 12: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1532/log.txt
+- E-0194-r1544 done: step 138 arm D part 03 half a (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1544/log.txt
+- E-0194-r1545 done: step 138 arm S part 03 half b (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1545/log.txt
+- E-0194-r1546 done: step 138 arm D part 03 half b (46 rows did not fit 44 GB) | log experiments/E-0194/runs/r1546/log.txt
+- E-0194-r1531 done: step 138 arm S part 12: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1531/log.txt
+- E-0194-r1554 done: step 138 arm D part 06 half b (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1554/log.txt
+- E-0194-r1553 done: step 138 arm S part 06 half b (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1553/log.txt
+- E-0194-r1563 done: step 138 arm S part 04 half a (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1563/log.txt
+- E-0194-r1564 done: step 138 arm D part 04 half a (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1564/log.txt
+- E-0194-r1582 done: step 138 arm P piece 00a | log experiments/E-0194/runs/r1582/log.txt
+- E-0194-r1583 done: step 138 arm J piece 00a | log experiments/E-0194/runs/r1583/log.txt
+- E-0194-r1534 done: step 138 arm D part 13: static / KV lowered when full, 98.5 MB, 16K | log experiments/E-0194/runs/r1534/log.txt
+- E-0194-r1585 done: step 138 arm J piece 00b | log experiments/E-0194/runs/r1585/log.txt
+- E-0194-r1587 done: step 138 arm J piece 01a | log experiments/E-0194/runs/r1587/log.txt
+- E-0194-r1589 done: step 138 arm J piece 01b | log experiments/E-0194/runs/r1589/log.txt
+- E-0194-r1591 done: step 138 arm J piece 03a | log experiments/E-0194/runs/r1591/log.txt
+- E-0194-r1593 done: step 138 arm J piece 03b | log experiments/E-0194/runs/r1593/log.txt
+- E-0194-r1584 done: step 138 arm P piece 00b | log experiments/E-0194/runs/r1584/log.txt
+- E-0194-r1586 done: step 138 arm P piece 01a | log experiments/E-0194/runs/r1586/log.txt
+- E-0194-r1588 done: step 138 arm P piece 01b | log experiments/E-0194/runs/r1588/log.txt
+- E-0194-r1590 done: step 138 arm P piece 03a | log experiments/E-0194/runs/r1590/log.txt
+- E-0194-r1592 done: step 138 arm P piece 03b | log experiments/E-0194/runs/r1592/log.txt
+- E-0194-r1594 done: step 138 arm P piece 10a | log experiments/E-0194/runs/r1594/log.txt
+- E-0194-r1556 done: step 138 arm D part 10 half a (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1556/log.txt
+- E-0194-r1557 done: step 138 arm S part 10 half b (45 rows do not fit 44 GB) | log experiments/E-0194/runs/r1557/log.txt
+
+2 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md, experiments/E-0194/partner/p17.md, experiments/E-0194/partner/p18.md, experiments/E-0194/partner/p19.md, experiments/E-0194/partner/p20.md, experiments/E-0194/partner/p21.md, experiments/E-0194/partner/p22.md, experiments/E-0194/partner/p23.md, experiments/E-0194/partner/p24.md, experiments/E-0194/partner/p25.md, experiments/E-0194/partner/p26.md, experiments/E-0194/partner/p27.md, experiments/E-0194/partner/p28.md, experiments/E-0194/partner/p29.md, experiments/E-0194/partner/p30.md, experiments/E-0194/partner/p31.md, experiments/E-0194/partner/p32.md, experiments/E-0194/partner/p33.md, experiments/E-0194/partner/p34.md, experiments/E-0194/partner/p35.md, experiments/E-0194/partner/p36.md, experiments/E-0194/partner/p37.md, experiments/E-0194/partner/p38.md, experiments/E-0194/partner/p39.md, experiments/E-0194/partner/p40.md, experiments/E-0194/partner/p41.md, experiments/E-0194/partner/p42.md, experiments/E-0194/partner/p43.md, experiments/E-0194/partner/p44.md, experiments/E-0194/partner/p45.md, experiments/E-0194/partner/p46.md, experiments/E-0194/partner/p47.md, experiments/E-0194/partner/p48.md, experiments/E-0194/partner/p49.md, experiments/E-0194/partner/p50.md, experiments/E-0194/partner/p51.md, experiments/E-0194/partner/p52.md, experiments/E-0194/partner/p53.md, experiments/E-0194/partner/p54.md, experiments/E-0194/partner/p55.md, experiments/E-0194/partner/p56.md, experiments/E-0194/partner/p57.md, experiments/E-0194/partner/p58.md, experiments/E-0194/partner/p59.md, experiments/E-0194/partner/p60.md, experiments/E-0194/partner/p61.md, experiments/E-0194/partner/p62.md, experiments/E-0194/partner/p63.md, experiments/E-0194/partner/p64.md, experiments/E-0194/partner/p65.md, experiments/E-0194/partner/p66.md, experiments/E-0194/partner/p67.md, experiments/E-0194/partner/p68.md
+
+Results of other investigations since then:
+- 2026-12-27 00:59 E-0198 r12: Step 1e, A: 183 items the original answers at 8K-16K, natural, right by 16,384, two seeds: KV 4 bit throughout 85.2 vs 3 bit throughout 83.9, +1.4 [-2.7, 5.5]: frozen OPEN; 3 bit answers later by 455 tokens [153, 765] (censored at 16,384); right among attempts both ended 98.3 / 99.3
+- 2026-12-27 01:30 E-0198 r13: Step 1e, B: lowering the oldest KV blocks from 3 to 2 bit when full (2.31 mean bits at token 16,384) vs staying at 3 bit, same forced text and batch, natural, right by 16,384, 183 items x 2: 82.5 vs 83.1, cost +0.5 [-1.4, 2.5]: frozen SMALL. Among the 95 attempts that reach the lowering 34.7 vs 36.8, +2.1 [-5.0, 9.2]

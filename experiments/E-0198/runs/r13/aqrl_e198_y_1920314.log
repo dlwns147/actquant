@@ -1,0 +1,20 @@
+slurmstepd-n120: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n120: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA H200 NVL (UUID: GPU-fbce188b-d349-f16b-8e5e-3ca873b677c0)
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 27 times, largest relative error 3.98e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 27 times, largest relative error 0.00e+00, bit for bit 27
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 48 times; ALL CHECKS PASS
+E_X ok
+JOB DONE
+own texts 95
+HL 0 math 61 graded
+HL 0 zebra 122 graded
+HL 1 math 61 graded
+HL 1 zebra 122 graded
+HC 0 math 61 graded
+HC 0 zebra 122 graded
+HC 1 math 61 graded
+HC 1 zebra 122 graded
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

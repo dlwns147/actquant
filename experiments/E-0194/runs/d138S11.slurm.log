@@ -1,0 +1,19 @@
+START 1798300164 n94
+[j107] second arena: BF16, 18432 tokens a row, 25.3 GiB (true bytes are in the ledger)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint123.py", line 326, in <module>
+    if __name__=='__main__': (cpu(),glue()) if CPUT else main()
+                                                         ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint123.py", line 234, in main
+    else: BN.main()
+          ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 151, in main
+    ent = -(lsm.exp() * lsm).sum(-1)
+            ~~~~~~~~~~^~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 44.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 30.19 MiB is free. Including non-PyTorch memory, this process has 44.38 GiB memory in use. Of the allocated memory 43.62 GiB is allocated by PyTorch, with 51.37 MiB allocated in private pools (e.g., CUDA Graphs), and 182.61 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to av
+[d170] DM 1 joins {"rows": 45, "layers_checked": 1080} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+bd38S_11 FAIL
+EXIT 1 1798300438

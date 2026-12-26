@@ -1,0 +1,38 @@
+START 1798301399 n94
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 228.8273630142212, "steps": 1499, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1498}, "hook": false}
+[j107] PMK: rows 6, largest ledger 65750880 B (budget 24856416 to 317409120; largest share 0.9798), first 2-bit block 1280 [1280, 1280], 2-bit blocks at the end 0 [0, 12] of 12 [12, 12]; PM-KVQ {'fin': [2, 2, 2, 2, 2, 2, 2, 2], 'nb': 512}, codec 6456ad4932b9a834, cached tokens at which a layer reaches 8, 4, 2 bit: 512 [512, 768], 768 [768, 1280], 1280 [1280, 1280], relative squared error and slope of each halving {('K', 8): (2e-05, 1.0), ('V', 8): (4e-05, 1.0), ('K', 4): (0.00496, 1.0002), ('V', 4): (0.01016, 1.0005), ('K', 2): (0.11837, 1.0035), ('V', 2): (0.243, 1.0091)}
+[j107] check PMK halved to 2 bit K: stored = drv3.fq of the stored values, first token kept: 23 times, largest relative error 0.00e+00, bit for bit 23
+[j107] check PMK halved to 2 bit V: stored = drv3.fq of the stored values, first token kept: 23 times, largest relative error 0.00e+00, bit for bit 23
+[j107] check PMK halved to 4 bit K: stored = drv3.fq of the stored values, first token kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check PMK halved to 4 bit V: stored = drv3.fq of the stored values, first token kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check PMK halved to 8 bit K: stored = drv3.fq of the stored values, first token kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check PMK halved to 8 bit V: stored = drv3.fq of the stored values, first token kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check PMK new block K at 16 bit: stored = drv3.fq of the exact block: 298 times, largest relative error 0.00e+00, bit for bit 298
+[j107] check PMK new block K at 2 bit: stored = drv3.fq of the exact block: 69 times, largest relative error 0.00e+00, bit for bit 69
+[j107] check PMK new block K at 4 bit: stored = drv3.fq of the exact block: 135 times, largest relative error 0.00e+00, bit for bit 135
+[j107] check PMK new block K at 8 bit: stored = drv3.fq of the exact block: 74 times, largest relative error 0.00e+00, bit for bit 74
+[j107] check PMK new block V at 16 bit: stored = drv3.fq of the exact block: 298 times, largest relative error 0.00e+00, bit for bit 298
+[j107] check PMK new block V at 2 bit: stored = drv3.fq of the exact block: 69 times, largest relative error 0.00e+00, bit for bit 69
+[j107] check PMK new block V at 4 bit: stored = drv3.fq of the exact block: 135 times, largest relative error 0.00e+00, bit for bit 135
+[j107] check PMK new block V at 8 bit: stored = drv3.fq of the exact block: 74 times, largest relative error 0.00e+00, bit for bit 74
+[j107] check PMK stored K before a halving = the chain of drv3.fq since the exact blocks: 87 times, largest relative error 0.00e+00, bit for bit 87
+[j107] check PMK stored V before a halving = the chain of drv3.fq since the exact blocks: 87 times, largest relative error 0.00e+00, bit for bit 87
+[j107] check attention against dense torch, rows with 2-bit blocks: 576 times, largest relative error 6.35e-04
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 72 times; ALL CHECKS PASS
+s138P ok
+s138P ledger, widths and switch counts equal the formula at every token
+  0_PMK: prompt 217, 1499 tokens, layers x width from cached tokens [], largest ledger 65750880 of 317409120
+  1_PMK: prompt 217, 1499 tokens, layers x width from cached tokens [(512, [8, 8, 8, 8, 8, 8, 8, 8]), (768, [4, 4, 4, 4, 4, 4, 4, 4]), (1280, [2, 2, 2, 2, 2, 2, 2, 2])], largest ledger 24332128 of 24856416
+  2_PMK: prompt 217, 1499 tokens, layers x width from cached tokens [(512, [8, 8, 8, 8, 8, 8, 8, 16]), (768, [4, 4, 4, 4, 4, 4, 4, 8]), (1280, [2, 2, 2, 2, 2, 2, 2, 4])], largest ledger 25380704 of 25904992
+  3_PMK: prompt 217, 1499 tokens, layers x width from cached tokens [], largest ledger 65750880 of 97404768
+  4_PMK: prompt 217, 1499 tokens, layers x width from cached tokens [(640, [8, 8, 8, 8, 8, 8, 8, 8]), (1024, [4, 4, 4, 4, 4, 4, 4, 4])], largest ledger 28788576 of 29575008
+  5_PMK: prompt 217, 1499 tokens, layers x width from cached tokens [(512, [8, 8, 8, 8, 8, 8, 8, 8]), (768, [4, 4, 4, 4, 4, 4, 4, 4]), (1280, [2, 2, 2, 2, 2, 2, 2, 2])], largest ledger 24332128 of 24856416 PASS
+P, row 1 = P at 16 bit throughout, before its first halving: equal in the first 295 steps (1499 in both), first other step 295 PASS
+P, row 2 = P at 16 bit throughout, before its first halving: equal in the first 295 steps (1499 in both), first other step 295 PASS
+P, row 4 = P at 16 bit throughout, before its first halving: equal in the first 423 steps (1499 in both), first other step 423 PASS
+P, real horizon = 16 bit throughout (short text): equal in the first 1499 steps (1499 in both), first other step -1 PASS
+two P rows of one budget: equal in the first 1499 steps (1499 in both), first other step -1 PASS
+widths passed by row 1 [2, 4, 8, 16]
+s138P SMOKE PASS
+EXIT 0 1798301715

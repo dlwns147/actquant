@@ -1,0 +1,3 @@
+all 183 | thinking tokens before the lowering 3 bit 8971 4 bit 8608, diff +363 [+107, +623] | repeated (span 32) 70 / 49, diff +21 [+0, +51] | (span 16) 317 / 281 +36 [+6, +72] | new (32) +342 [+82, +600]
+puzzles 122 | thinking tokens before the lowering 3 bit 8661 4 bit 8293, diff +368 [+78, +662] | repeated (span 32) 40 / 31, diff +9 [-5, +23] | (span 16) 167 / 143 +24 [+4, +44] | new (32) +358 [+69, +649]
+maths 61 | thinking tokens before the lowering 3 bit 9591 4 bit 9237, diff +355 [-154, +873] | repeated (span 32) 131 / 87, diff +45 [-5, +128] | (span 16) 617 / 558 +59 [-19, +157] | new (32) +310 [-193, +836]

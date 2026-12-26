@@ -1,0 +1,15 @@
+START 1798300133 n90
+[j107] second arena: BF16, 18432 tokens a row, 25.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 1008.8365569114685, "steps": 16383, "rows": 45, "MF": 45, "Tmax": 18432, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 43.759788513183594, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}
+[j107] SPs: rows 45, largest ledger 97314656 B (budget 98510688 to 98510688; largest share 0.9879), first 2-bit block 705 [256, 1319], 2-bit blocks at the end 46 [10, 137] of 46 [10, 137]
+[j107] check prompt K: error of the code against the exact block: 8 times, largest relative error 3.73e-01
+[j107] check prompt K: stored = kvarn.signed of the exact block: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check prompt V: error of the code against the exact block: 8 times, largest relative error 5.68e-01
+[j107] check prompt V: stored = kvarn.signed of the exact block: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check window K: error of the code against the exact block: 9 times, largest relative error 3.68e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 9 times, largest relative error 1.30e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 9 times, largest relative error 5.80e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 9 times, largest relative error 1.30e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 121 times; ALL CHECKS PASS
+bd38S_08 ok
+EXIT 0 1798301282

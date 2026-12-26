@@ -1,0 +1,21 @@
+QUEUED gs14 1798300116
+START 1798300295
+[j107] second arena: BF16, 18432 tokens a row, 25.3 GiB (true bytes are in the ledger)
+                                                         ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint123.py", line 234, in main
+    else: BN.main()
+          ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 152, in main
+    tk = smp(lg.reshape(MF, -1), [(sl.items[r], len(sl.items[r]['_gen'])) if sl.items[r] is not None else None for r in range(MF)])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98t.py", line 214, in __call__
+    lp = torch.log_softmax(S_, -1); ent = -(lp.exp() * lp).sum(-1)
+                                            ~~~~~~~~~^~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 44.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 32.38 MiB is free. Including non-PyTorch memory, this process has 44.40 GiB memory in use. Of the allocated memory 43.66 GiB is allocated by PyTorch, with 51.37 MiB allocated in private pools (e.g., CUDA Graphs), and 160.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to av
+[d170] DM 1 joins {"rows": 45, "layers_checked": 1080} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+bd38D_04 FAIL
+part bd38D_04 rc 1
+EXIT 1 1798300635

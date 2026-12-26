@@ -1,0 +1,19 @@
+(1) A, by 16,384, 183 items: 4 bit 85.2, 3 bit 83.9, difference +1.4 [-2.7, 5.5] READING 3 bit itself: OPEN
+(2) 90 hard items by 8,192: 4 bit N4 38.3 (H4 33.3), 3 bit 27.2, lowered when full 28.3
+    3 bit itself, N4 - H3 +11.1 [3.9, 18.3] READING COSTS
+    3 bit itself, same cards, H4 - H3 +6.1 [-0.6, 12.8] READING OPEN
+    the lowering, H3 - AL -1.1 [-7.2, 5.0] READING OPEN
+    card control H4 - N4 -5.0 [-12.8, 2.8] | of 180 attempts only H4 21 only N4 30
+    the lowering with the execution shift taken out, (N4 - AL) - (H4 - H3): +3.9 [-6.7, 14.4] READING OPEN
+    ATTRIBUTION of the +10: LOWERING LEFT OPEN: the change of card and batch moves a verdict; H4 - H3 is the matched estimate; matched continuations (mk198x.py) decide (partner p7, p8)
+## all 183 | by 8192: 4 bit 36.6 3 bit 33.9 diff +2.7 [-2.2, 7.7], tokens 3 - 4 bit +197.9 [74.1, 323.1] | by 16384: 4 bit 85.2 3 bit 83.9 diff +1.4 [-2.7, 5.5], tokens 3 - 4 bit +455.0 [152.8, 765.1]
+## hard 90 | by 8192: 4 bit 33.3 3 bit 27.2 diff +6.1 [-0.6, 13.3], tokens 3 - 4 bit +169.1 [-1.8, 346.9] | by 16384: 4 bit 80.0 3 bit 77.2 diff +2.8 [-3.3, 8.9], tokens 3 - 4 bit +495.5 [40.6, 949.4]
+## development 93 | by 8192: 4 bit 39.8 3 bit 40.3 diff -0.5 [-7.5, 5.9], tokens 3 - 4 bit +225.8 [51.4, 409.0] | by 16384: 4 bit 90.3 3 bit 90.3 diff +0.0 [-5.4, 5.4], tokens 3 - 4 bit +415.7 [-15.5, 837.4]
+## original beyond 8,192 in both runs 91 | by 8192: 4 bit 18.7 3 bit 19.2 diff -0.5 [-6.6, 5.5], tokens 3 - 4 bit +172.2 [30.0, 326.0] | by 16384: 4 bit 75.3 3 bit 73.6 diff +1.6 [-5.5, 8.8], tokens 3 - 4 bit +527.5 [55.3, 1009.7]
+## in only one 92 | by 8192: 4 bit 54.3 3 bit 48.4 diff +6.0 [-1.6, 13.1], tokens 3 - 4 bit +223.3 [18.2, 420.2] | by 16384: 4 bit 95.1 3 bit 94.0 diff +1.1 [-2.7, 4.9], tokens 3 - 4 bit +383.3 [-2.0, 779.9]
+by 8192, 90 items: ended 4 bit 33.9 3 bit 27.8 | right among the 36 attempts both ended: 97.2 / 97.2
+by 16384, 183 items: ended 4 bit 86.6 3 bit 85.0 | right among the 289 attempts both ended: 98.3 / 99.3
+H3 texts under the end rule (ended inside the thinking, went on after </think>) 7 of 366
+H4 texts under the end rule (ended inside the thinking, went on after </think>) 5 of 366
+H3 texts that reach the first lowering of HL: [48, 47] of 183 each; right among them [np.float64(41.7), np.float64(38.3)]
+END

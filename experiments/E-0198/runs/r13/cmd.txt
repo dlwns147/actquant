@@ -1,0 +1,1 @@
+export CPUS=4 MEM=80G QOS=zt PARTS=H200-PCIe-ZT; bash experiments/E-0198/code/joby.sh y 1:00:00
