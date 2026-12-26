@@ -1,0 +1,21 @@
+QUEUED gs14 1798291072
+START 1798291606
+Terminated
+[br190] row 83: rsr from token 1
+[br190] row 84: rsr from token 1
+[br190] row 85: rsr from token 1
+[br190] row 86: rsr from token 1
+[br190] row 87: rsr from token 1
+[conv126] first call (88, 8192, 1) (88, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[br185] 330s steps 1 live 88 0.00 steps/s
+[br185] 390s steps 618 live 88 1.75 steps/s
+[br185] 450s steps 1257 live 88 3.05 steps/s
+[br185] 510s steps 1892 live 88 4.01 steps/s
+[br185] 570s steps 2522 live 88 4.74 steps/s
+[br185] 630s steps 3149 live 88 5.32 steps/s
+[br185] 690s steps 3773 live 88 5.78 steps/s
+d113_FH_2 FAIL
+part d113_FH_2 rc 1
+EXIT 1 1798292380

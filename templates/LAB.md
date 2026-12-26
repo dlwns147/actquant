@@ -22,6 +22,10 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   against the strongest and the strongest with the simplest fix -> proof at equal tuning and cost, predicted in advance on a second model or task. A step whose answer is
   on record is not run again; where the charter's acceptance is not a win (a proof, a bound, an explanation), that is the end point.
 - How far the search may go is the user's (CHARTER.md `Search for problems`). No answer of theirs written there: ask them once (inside the goal / adjacent areas / anywhere) and write it; until then inside the goal.
+  Where the user chooses the topic, the choice waits for them, the first useful measurement does not (user 12-26): for the one or two strongest candidates you put before them, after the usual comparison with
+  published work and within the usual number of open investigations, open one for the measurement alone (`lab.py new ... --budget 2`: at most 2 GPU-h each, `--hours` to match) and run the cheapest test of the candidate's
+  weakest side that could change the choice, on code that exists. The number goes to the user with the candidate, and that investigation closes. No test fits, or the answer is on record: say so instead. Nothing more is
+  built or run on a topic they have not chosen, and what they say against running holds.
 - Keep questions in flight: get to a measured number fast, on the goal's own measure and code that exists, before building anything large. The first
   runs may only measure: the strongest methods tuned, or a grid of conditions with the raw outputs read; say in the plan what ends the tuning. Run independent conditions at once wherever compatible GPUs and
   the budget allow; one after another only for a real dependency (an earlier result changes a later run) or a resource limit (disk,

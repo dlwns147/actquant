@@ -242,11 +242,11 @@ sys.exit(1) if bad_st or j.get("error") or j.get("is_error") or not r else open(
 PY
 }
 # agyro <folder> <agy arguments>: agy where only <folder> (and its own ~/.gemini) can be written. Its --sandbox and --mode plan do not stop its file tool:
-# it wrote outside its folder in a test (12-19). Keys and the other models' logins are hidden. No bwrap here -> 7, the call is skipped.
+# it wrote outside its folder in a test (12-19). SSH_CONNECTION: lab.py gemini_off says why. Keys and the other models' logins are hidden. No bwrap here -> 7, the call is skipped.
 agyro() { local d h=(); d=$(cd "$1" && pwd) || return 1; shift
   bwrap --ro-bind / / true 2>/dev/null || { echo "agyro: no working bwrap here: a Gemini call could write anywhere, skipped" >&2; return 7; }
   for x in "$HOME/.ssh" "$HOME/.codex" "$HOME/.claude"; do [ -d "$x" ] && h+=(--tmpfs "$x"); done
-  (cd "$d" && bwrap --ro-bind / / --dev-bind /dev /dev --proc /proc --tmpfs /tmp "${h[@]}" --bind "$HOME/.gemini" "$HOME/.gemini" --bind "$d" "$d" \
+  (cd "$d" && SSH_CONNECTION="${SSH_CONNECTION:-cron}" bwrap --ro-bind / / --dev-bind /dev /dev --proc /proc --tmpfs /tmp "${h[@]}" --bind "$HOME/.gemini" "$HOME/.gemini" --bind "$d" "$d" \
     --chdir "$d" --die-with-parent "$GEMINI" "$@"); }
 gm() { local role=${4:-idea_author} rnd=${5:-round1} m s r;
   [ -n "$GEMINI" ] && [ -x "$GEMINI" ] || { echo "gm: agy binary not found (install Antigravity CLI)" >&2; return 7; }

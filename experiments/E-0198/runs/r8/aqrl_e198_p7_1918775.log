@@ -1,0 +1,7 @@
+slurmstepd-n126: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n126: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA B200 (UUID: GPU-5fda54b7-52cd-7c13-beb7-db43d87550c1)
+GPU 0: NVIDIA B200 (UUID: GPU-5fda54b7-52cd-7c13-beb7-db43d87550c1)
+slurmstepd-n126: error: *** JOB 1918775 ON n126 CANCELLED AT 2026-12-26T22:24:16 ***
+kjob: the command ended with 143 (stopped: cancelled or out of time)
+kjob: nothing in $KIT_OUT

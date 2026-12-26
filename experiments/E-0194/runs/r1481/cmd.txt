@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14b.sh '{gpu}' run133.sh e35_d13FH d113_FH_0

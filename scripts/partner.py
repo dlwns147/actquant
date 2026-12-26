@@ -269,8 +269,12 @@ def act(e: str, n: str) -> str:
             f"or kept with why>\"` once more")
 
 
+def code() -> list:
+    return [f.stat().st_mtime_ns for f in (Path(__file__).resolve(), Path(lab.__file__).resolve())]
+
+
 def work(e: str) -> int:
-    d = lab.exp(e)
+    d, born = lab.exp(e), code()
     (d / "partner").mkdir(exist_ok=True)
     while due(d)[0]:
         with (d / "partner" / "lock").open("a") as lk:
@@ -281,6 +285,8 @@ def work(e: str) -> int:
             while (k := due(d))[0]:
                 if k[1] > 0:
                     time.sleep(min(20, k[1]))                 # looks again: a close or a large run does not wait for the hour
+                elif born != code():                          # the kit was updated while it waited: an old worker read new prompts (12-26)
+                    os.execv(sys.executable, [sys.executable, str(Path(__file__).resolve()), e])
                 elif not turn(d, k[0]):
                     return 1
     return 0

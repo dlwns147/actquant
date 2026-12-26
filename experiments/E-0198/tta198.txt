@@ -1,0 +1,12 @@
+## answered by 8,192: 155 | mean tokens, censored: 4 bit 5286 lowered 5481 prefix 5688
+   lowered - 4 bit tokens +195 [+0, +395] | both finished: 250 pairs, median +188
+   prefix - lowered tokens +207 [+7, +411] | both finished: 235 pairs, median +27
+   prefix - 4 bit tokens +403 [+231, +581] | both finished: 240 pairs, median +270
+## 8K-16K: 90 | mean tokens, censored: 4 bit 7440 lowered 7562 prefix 7579
+   lowered - 4 bit tokens +122 [-69, +324] | both finished: 35 pairs, median +134
+   prefix - lowered tokens +17 [-126, +166] | both finished: 34 pairs, median -130
+   prefix - 4 bit tokens +139 [+0, +286] | both finished: 37 pairs, median +28
+## all 245 | mean tokens, censored: 4 bit 6077 lowered 6246 prefix 6383
+   lowered - 4 bit tokens +169 [+24, +318] | both finished: 285 pairs, median +181
+   prefix - lowered tokens +137 [-2, +275] | both finished: 269 pairs, median +4
+   prefix - 4 bit tokens +306 [+179, +432] | both finished: 277 pairs, median +242

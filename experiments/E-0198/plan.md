@@ -51,3 +51,22 @@ On record already (for step 1d): E-0194 step 106, 634 easier development items, 
 - N4 is a REFERENCE at uniform 4 bit, not a ceiling. On record (E-0194, 634 items): KV 3 bit throughout and lowering when full differ by -0.47 points in all but on 41 items (19 / 22), so more bits do not raise every item, and a selective plan above uniform 4 bit is not excluded by logic.
 - NO ROOM then reads: storing KV more exactly everywhere is not worth 3 points at this cap; the KV line at 60 MB ends as a matter of PRIORITY (no loss of that size to explain), not as proof that no allocation can win.
 - ROOM reads: KV error costs answers. Before any block is credited, uniform 3 bit (U3) on the 155 main items, same driver, card kind and batches as N4: N4 > U3 = the step 3 -> 4 pays; U3 > AL with N4 about U3 = the lowering to 2 bit is what costs. Run only after ROOM.
+
+## Step 1e: where does the loss come from in the long class: 3 bit itself, or the lowering to 2 bit? (frozen 2026-12-26 22:2x, before any output; user: yes to it, as fast as possible)
+On record: step 1d at an 8,192 cut, 90 items: KV 4 bit - lowered +10.0 [2.2, 18.3], exploratory; whenn.txt cannot tell 3 -> 4 bit from the lowering; review 1226-2145 (both reviewers) asks for this split and for a 16,384 budget. Left for the test: the split, at a budget the original fits.
+Items: ALL items the uncompressed original has answered (whole answer, both runs) after 8,192 and by 16,384 tokens: 90 of the 410 hard ones + 93 of the 634 development ones (the review's 78 counted the close of the thinking) = 183. Two sampling seeds, cap 16,384, natural, state HX1017 + HX1017_u2 in all arms.
+Arms, mean stored KV bits (exact window not counted): H4 = 4.00 throughout; H3 = 3.00 throughout; HL = 3.00, the oldest block to signed 2 bit when full, 2.31 at token 16,384 for EVERY item (so the byte cap differs by item; the lowering starts near .79 of the stored length). H4 and H3 are over HL's memory: references. No static prefix arm: this asks for the cause, not for the best allocation.
+Differs: H4 - H3: KV width 4 / 3 and driver (bit-identical at 3 bit on one card, r5). H3 - HL: only the lowering; same driver, batches and card kind, so texts are equal up to the first lowering.
+Reading, right by 16,384, mean of two seeds an item, 10,000 draws over items; each of A = H4 - H3 (error of 3 bit itself) and B = H3 - HL (cost of lowering): COSTS if >= 3 with the interval above 0; SMALL if the upper end < 3; else OPEN. Beside it, no verdict: C = H4 - HL; tokens to the answer censored at 16,384; the 90 and the 93 apart; B among texts that reach their first lowering.
+B COSTS -> step 2 (which block, when). A COSTS -> the code, not the allocation. Both SMALL -> the KV line ends at this bit level as a priority. No third seed.
+Forecast: A +2, B +3. Limit: texts that end before their first lowering cannot show B.
+Cost about 9 to 12 GPU-h; 24 jobs at once to shorten the wall time.
+
+## Step 1e, amended 22:2x after partner p5, before any output (no job had started)
+Partner p5: on earlier uniform 3-bit runs only 41 of 186 attempts (22 %) live to their first lowering at 2.31 bits / 16,384; the others are the same text in H3 and HL by construction. So:
+- NOW: H3 and H4 on all 183 x 2 (same batch k on the same card, side by side): A as frozen.
+- HL is run only for the attempts whose H3 text reaches its first lowering, from that text (forced up to there), in one batch with the H3 continuation of the same attempts. B over all 366 = the exposed difference x their share; it is told together with the difference AMONG the exposed. B SMALL over all then says 'at this rule and length the lowering costs little', NOT 'lowering is harmless'.
+- Harm of the lowering with full exposure comes free from the same H3 texts: on the 90 hard items H3 cut at 8,192 is the uniform 3-bit arm at step 1d's budget and seeds: N4 - H3(8K) and H3(8K) - AL split the +10.0 there (frozen reading: same words and thresholds as A and B; other card kinds than N4 / AL: last digits only). This answers 'which of the two' for the loss that was actually seen.
+
+## Step 1e, amended 22:4x after partner p7, before any output was read
+Reading (2) crosses card kinds (N4, AL on 48 GB cards; H3, H4 on H200). H4 against N4 at 8,192 on the 90 hard items is the control, with its discordant attempts. If N4 - H3 and H4 - H3 do not get the same word, H4 - H3 is the estimate for '3 bit itself' and the attribution to the lowering stays OPEN until matched H3 / AL runs. readh.py does this.

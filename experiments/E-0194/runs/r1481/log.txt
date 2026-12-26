@@ -1,0 +1,26 @@
+QUEUED gs14 1798291072
+START 1798291281
+[br185] done {"wall": 603.3625767230988, "steps": 8191, "rows": 11, "MF": 11, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 11, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 694 [80, 1134], 2-bit blocks at the end 0 [0, 54] of 25 [11, 69], KV 3 -> 2 relative squared error K 0.1201 V 0.1286
+[j107] largest |state| held in FP16 0.0; stored widths read back 3 times; ALL CHECKS PASS
+e35_d13FH ok
+part e35_d13FH rc 0
+Terminated
+[br190] row 81: rsr from token 1
+[br190] row 82: rsr from token 1
+[br190] row 83: rsr from token 1
+[br190] row 84: rsr from token 1
+[br190] row 85: rsr from token 1
+[br190] row 86: rsr from token 1
+[br190] row 87: rsr from token 1
+[br190] row 88: rsr from token 1
+[conv126] first call (89, 8192, 1) (89, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+[br185] 97s steps 618 live 89 10.30 steps/s
+[br185] 157s steps 1250 live 89 10.41 steps/s
+[br185] 217s steps 1879 live 89 10.44 steps/s
+[br185] 277s steps 2503 live 89 10.42 steps/s
+[br185] 337s steps 3123 live 89 10.40 steps/s
+[br185] 397s steps 3740 live 89 10.38 steps/s
+d113_FH_0 FAIL
+part d113_FH_0 rc 1
+EXIT 1 1798292381

@@ -202,3 +202,7 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   judgment; a line goes when code has replaced it. Machine facts -> this machine's block of process/sites.md; when
 - Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra, Claude Fable and Gemini Neon, blind, on the
   Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | "D1 D3" | "own: ..."> --why "..." --test "..." [--blocker B1="how resolved"]`
+  Where the user chooses the topic, the choice waits for them, the first useful measurement does not (user 12-26): for the one or two strongest candidates you put before them, after the usual comparison with
+  published work and within the usual number of open investigations, open one for the measurement alone (`lab.py new ... --budget 2`: at most 2 GPU-h each, `--hours` to match) and run the cheapest test of the candidate's
+  weakest side that could change the choice, on code that exists. The number goes to the user with the candidate, and that investigation closes. No test fits, or the answer is on record: say so instead. Nothing more is
+  built or run on a topic they have not chosen, and what they say against running holds.

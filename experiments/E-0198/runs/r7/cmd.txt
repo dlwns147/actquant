@@ -1,0 +1,1 @@
+for k in 0 1 2 3 4 5 6 7; do PARTS=RTX6000ADA bash experiments/E-0198/code/jobh.sh H3_$k 2:00:00 H3_$k; PARTS=RTX6000ADA bash experiments/E-0198/code/jobh.sh HL_$k 2:00:00 HL_$k; bash experiments/E-0198/code/jobh.sh H4_$k 2:00:00 H4_$k; done

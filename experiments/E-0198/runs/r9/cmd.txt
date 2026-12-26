@@ -1,0 +1,1 @@
+export CPUS=4 MEM=100G; for k in 1 3; do QOS=zt PARTS=H200-PCIe-ZT bash experiments/E-0198/code/jobp.sh p$k 1:15:00 H3_$k H4_$k; done; for k in 5 7; do QOS=add_hpgpu PARTS=H200 bash experiments/E-0198/code/jobp.sh p$k 1:15:00 H3_$k H4_$k; done

@@ -1,0 +1,38 @@
+slurmstepd-n126: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n126: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA B200 (UUID: GPU-5fda54b7-52cd-7c13-beb7-db43d87550c1)
+GPU 0: NVIDIA B200 (UUID: GPU-5fda54b7-52cd-7c13-beb7-db43d87550c1)
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/hyb93hp.py", line 299, in fn
+    return e.attend(module, q, k, v, scaling), None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 288, in attend
+    return (o @ Hm.t()).to(q.dtype).unsqueeze(1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device
+Search for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+[d170] DM 1 joins {"rows": 46, "layers_checked": 1104} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+H4_5 FAIL
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0197/code/joint197.py", line 103, in attend
+    ns2=(J.T2+SPL-1)//SPL;M2,L2,O2=new(ns2),new(ns2),new(ns2,D);k2,v2=J.ov[Ly.li];KN['split'](qf,k2[:N],v2[:N],J.meta2[:N],a2,M2,L2,O2,sc,ns2,ns2)      # a part past the end is not written: masked below
+                                                     ^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0197/code/joint197.py", line 102, in <lambda>
+    a2=torch.minimum(J.a2[J.z[Ly.li],:N],done);d3=done-a2;new=lambda k,*s:torch.empty(N*H*k*16,*s,device=dev,dtype=torch.float32);MO,LO,OO=new(nst),new(nst),new(nst,D);KN['split'](qf,Ly.ak,Ly.av,meta,d3,MO,LO,OO,sc,nst,nsp);KN['ring'](qf,Ly,done,lens,MO,LO,OO,sc,nsp,nst,nrp);out=torch.empty(N,Hh,D,device=dev,dtype=torch.float32);KN['merge'](MO,LO,OO,d3,out,nsp,nst,nrp,SPL)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device
+Search for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+[d170] DM 1 joins {"rows": 46, "layers_checked": 1104} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+H3_5 FAIL
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

@@ -939,7 +939,8 @@ def gemini_off(role: str, floor: int = 1) -> str:
         return "Gemini is off in kit.json"
     g = os.environ.get("GEMINI") or shutil.which("agy") or str(Path.home() / ".gemini/bin/agy")
     try:
-        r = subprocess.run([g, "usage"], capture_output=True, text=True, timeout=25, stdin=subprocess.DEVNULL)
+        r = subprocess.run([g, "usage"], capture_output=True, text=True, timeout=25, stdin=subprocess.DEVNULL,
+                           env={"SSH_CONNECTION": "cron", **os.environ})       # agy reads its login file only in an ssh session, else a desktop keyring: from cron it was "not signed in" (12-26)
     except (OSError, subprocess.TimeoutExpired):
         return "agy not reachable"
     if r.returncode:
