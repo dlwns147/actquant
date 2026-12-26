@@ -1,0 +1,115 @@
+# Research review 1226-0945
+
+## Recommendation
+
+**Stop testing methods on the pooled 634-item benchmark at 60 MB / 8,192 tokens. Move the joint question to the items where memory actually decides the answer, and read step 112 there first.**
+
+Six hours of well-run tests show that the pooled benchmark cannot separate any state idea from KV-only narrowing:
+
+- **The whole room is 1.8 points.** Exact state 93.8 against KV-only block-wise narrowing (KB) 92.0, one seed, about 11 items (`step107.txt` line 3).
+- **The interval is as wide as the room.** Paired comparisons have a half-width of about 1.6 points.
+- **Most items are saturated.** 463 of 634 items are right 99.6 % of the time in both arms, and only 181 texts ever lower KV at all (`step107.txt` lines 1 and 5).
+
+Five arms have now returned "no gain" or "open" at this point: JS, JB, KU, SU and X6. Step 112 (KI and K8, r1230 to r1233) is a sixth and seventh on the same scale. Its own forecast is +1.0 to +1.5 against a win threshold that needs nearly the whole room.
+
+The room is on file, in one stratum, under the enforced end (`step109.txt`):
+
+| Stratum | n | Exact state (EE) | KV-only (KB) | Best static (SP) | Exact minus 8.5 MB state (KU) |
+|---|---|---|---|---|---|
+| All items | 634 | 93.8 | 92.0 | 90.1 | +2.5 [1.1, 4.1] |
+| 5 to 6 houses | 132 | 75.0 | 67.4 | 60.6 | +8.3 [3.0, 14.4] |
+| 198 long-prompt puzzles | 198 | 86.4 | 79.3 | 74.7 | +7.6 [3.5, 12.1] |
+| 2 to 4 houses | 414 | 99.5 | 98.8 | 98.1 | not reported |
+| Maths | 88 | 95.5 | 96.6 | 96.6 | +1.1 [-3.4, 5.7] |
+
+On the hard stratum the state effect is 7 to 8 points, and dynamic against static is 5 to 7. The 198 long-prompt set is also the only place a state arm has moved: X6 (11.45 MB, over the cap) was +3.5 [0.0, 7.1] over KU.
+
+### The test
+
+1. **Build a hard panel.** Take every 5-to-6-house and long-prompt puzzle from the 634 development items and the 746 never-used items, add hard maths, and run 2 to 3 seeds. Aim for at least 500 item-seeds; I did not count how many the never-used pool holds.
+2. **Freeze the room before any method arm.** Room = EE minus KB on that panel. The 132- and 198-item sets were picked after reading step 109, so re-measure the room on the never-used part.
+3. **Run four arms under the enforced end:** EE, KB, K8 (the 8.54 MB plan G8 from the published cost and integer program, paid for by KV) and KI (the 7 MB plan I7).
+4. **Read step 112's pooled result as secondary.** Its 198-item line is the one that matters, at about ±4.5.
+
+K8 is the arm with a real argument behind it. G8 is as quiet at 8.54 MB (KL 3.8) as all heads at 6 bit at 11.45 MB (3.7), and that 6-bit state is what recovered half the gap in X6 (`step110.txt`; log 09:31). KU's "no gain" tested the poor 8.54 MB state U4S (KL 12.0), not the budget.
+
+### What each outcome changes
+
+- **K8 recovers 3 points or more of the room, interval off 0.** This is the first in-cap joint gain: KV narrowing pays for a better state on long hard problems. Next come the true dynamic arm (J6 at a cap of 54.7 to 57.6 MB, log 08:04) and the owed rivals at equal bytes (GGA+PW state with the PM-KVQ schedule, the strong 2-bit code).
+- **KI and K8 are both flat while EE keeps its 7 points.** Then KL on fixed text does not buy answers even where the room is. This would be the fourth such failure after 12-22, step 96 and step 110, and the project should stop choosing plans by any KL price. The question becomes what the exact state holds on long puzzles that a 0.43x-KL plan still loses; step 29 says it is the model's own earlier work.
+- **The room itself shrinks on fresh items and seeds.** Then the joint problem on this model at 8K is too small. The honest result is "a fixed compensated 7 MB state plus lazy KV suffices", and the effort should go to long outputs with the KV track.
+
+Cost: about 1.5 GPU-h per arm per 634 items on record, so 4 arms on about 500 hard item-seeds is 6 to 10 GPU-h. No new code is needed beyond the item list.
+
+### Against continuing unchanged
+
+Step 112 is valid and cheap, so let it finish. But steps 108, 110 and 111 show the pattern the last review named. Step 110 was a clean, fast kill of the researcher's own score H (2.89 times the published cost's damage, worse in 32 of 32 texts). Step 111 now asks why H failed. That is mechanism work on a dropped score, and it buys nothing toward the goal unless a KL-chosen plan first wins answers. I would park step 111 until the hard panel is read.
+
+### The strongest alternative nobody has measured
+
+**Both memories may lose answers the same way: by not stopping.** If so, the two tracks are measuring one thing with two endpoints.
+
+- The KV track's 32K result at 159 MB is "about 5 points [0, 10], all in ending", with no difference among pairs where both ended (E-0195 log 09:41).
+- The lead's maths differences also vanish under the enforced end: JB minus KB is -17.0 natural and 0.0 enforced (`step107.txt` line 19).
+- The KV track reads natural endings at 32K; the lead reads an enforced end at 7,392. Their verdicts cannot be combined as they stand.
+
+The cheapest observation is to apply the lead's enforced-end reader to the KV track's recorded 32K texts for three arms: 4 bit, static KF and PM-KVQ at 159 MB. That is roughly 0.5 to 1 GPU-h per arm.
+
+- If the 5-to-7-point KV loss vanishes, KV precision at 32K is a stopping problem. The common currency for a joint score is then the signed effect on closing, not squared distortion, and the user's 01:41 instruction (do not centre on length) needs a decision on which endpoint defines the goal.
+- If the loss stays, 32K maths is a second operating point with real room, and the lead's state arms should be run there.
+
+I would buy this now. It is cheaper than any arm running and it sets the endpoint for both tracks.
+
+One byte fact limits the joint lever at long outputs. FP16 state is 25.2 MB and the best plan 7.0 MB, so the state can free at most 18.2 MB (`joint1/draft1.md` D5). That is about 10 % of the KV track's 159 to 185 MB. At 32K the joint decision is mostly "which fixed state"; the exchange only matters between about 8K and 16K.
+
+## Progress
+
+### Six hours (03:45 to 09:45)
+
+About 75 runs across steps 103 to 112, plus the KV track's first 70. The last review's two directions were both taken and both answered.
+
+| Step | Finding | Run |
+|---|---|---|
+| 104 | Early state precision lasts: KL share .17 just after narrowing, .67 [.62, .73] at 1,024 to 2,048 tokens later. The switch itself costs nothing. | r1159 |
+| 105 | KV first beats state first by 1.26 [1.21, 1.31] in KL. No history after the two orders meet. The same order wins in every text, so this choice needs no score. | r1175 |
+| 106 | Dynamic beats static: KO minus SP +6.5 [3.9, 9.0] natural, +1.7 [0.0, 3.5] enforced. No gain from the state stage: JS minus KO -0.3 [-1.7, 1.1]. | r1192 |
+| 107 | Same with the better order: JB minus KB -0.3 [-2.1, 1.4]. The stage "FP16 early, 7 MB late" is dropped. | r1195 |
+| 109 | KV paying for an 8.5 MB state: -0.6 [-2.2, 0.9]. No gain. | r1218 |
+| 103 | With two label draws, G, I and S all pass; the default is the published cost G. The earlier "G fails" was noise in the draw and was withdrawn. | r1174, r1187 |
+| 103c | 58 heads carry 86 % of the damage of an all-4-bit state. | r1188 |
+| 100 | At 6.0 MB the project's own "loss of old content" score loses by 14.5 [10.6, 18.5]. Step 99's win holds at 7 MB only. | r1165 |
+| 110 | Own score H dropped. Plans from the published kind of cost are 0.43 times HX1017's KL at the same bytes. | r1221 |
+
+The KV track (E-0195) found that PM-KVQ as published loses 7.4 [3.1, 12.1] to 4 bit at 185 MB (r8). It then withdrew its own "dynamic beats static by 8.2" within five minutes: against a stronger static 2-bit code the gap is -1.6 [-5.9, 2.7] (r14, `read_static.txt`). That limit now applies to the lead's "dynamic beats static" too, since every lead arm uses KIVI at 2 bit (log 09:42).
+
+### Three days
+
+- 12-23 to 12-24: why HX1017 is best (forgetting, stopping).
+- 12-25: the mean law and retention.
+- 12-26 early: the 7 MB head line ends with about 2 points of room.
+- 12-26 morning: the first real dynamic benchmark. The dynamic and joint goal has its first measured facts: lazy KV narrowing is worth 5 to 7 points over static (KIVI code only), and no state schedule adds to it.
+
+### What the last direction's test established
+
+- **Established:** the room over lazy narrowing at this cap is 1.8 points; order of release is a constant (KV first); no score is needed for it.
+- **Left open:** whether a better state at the same or slightly more bytes wins where the room is (K8, KI); the strong 2-bit code on both sides; measured peak memory instead of the ledger.
+- **Not acted on:** the last review's rule was "if the room is about 2 points, lower the budget or lengthen outputs before more score work". The room came in at 1.8. The work went on to steps 108, 110 and 111 at the same point. The user's 08:4x order to look for an own score explains part of this.
+
+## Root cause
+
+The work is not slow and not short of ideas; seven arms and a score were built and killed in six hours. **The tests are uninformative because the endpoint is saturated.** Two thirds of the items are at ceiling, the pooled room equals the confidence interval, and the same pattern now repeats at a third operating point: 7 MB static (about 2 points), 99 MB on 12-24 (0.8 points), 60 MB today (1.8 points). KL panels then fill the gap because they do separate plans, and they have failed to predict answers each time they were checked. The fix is the evaluation set, not another score.
+
+## Uncertainties
+
+- The hard strata were chosen after seeing step 109; their 7-to-8-point room may shrink on fresh items.
+- Every accuracy number here is one seed, bytes are from the ledger, and the 2-bit KV code is the weak one.
+- I7 and G8 use the uniform maps' compensation constants; KB's HX1017 uses its own. A flat KI minus KB cannot be pinned on the plan alone. I did not confirm which constants KB carries beyond `plan.md` step 112.
+- Step 112 had no output when I read (log ends 09:42).
+- I read E-0194 `log.md` from 03:40, `plan.md` steps 106 to 112, `step107.txt`, `step109.txt`, `step110.txt`, all of E-0195's log and plan, the charter goal and `gap.md`. I opened no raw generation files and ran nothing.
+
+Source: [PM-KVQ, arXiv 2505.18610](https://arxiv.org/abs/2505.18610) (abstract opened: KV cache only, no recurrent state; "up to 8 %" at equal memory on 7B to 70B long-CoT models).
+
+```review
+direction: {next: "Move the joint benchmark to the items where memory decides the answer: a hard panel (5-6-house and long-prompt puzzles plus hard maths from the 634 development and 746 never-used items, 2-3 seeds, at least 500 item-seeds). Freeze room = EE - KB there, then run K8 and KI against KB under the enforced end. Read step 112 on its 198-item line first; park step 111. Beside it, apply the enforced-end reader to track kv's recorded 32K texts (4 bit, KF, PM-KVQ at 159 MB).", why: "On the pooled 634 items the whole room over KV-only narrowing is 1.8 points with a 1.6-point half-width, 463 items are at 99.6 % in both arms, and five state arms returned no gain; a sixth and seventh are running on the same scale. The room on file is in the hard stratum (7-8 points), where the only state arm that moved was read. KL panels separate plans but have failed to predict answers four times.", evidence: "E-0194 step107.txt lines 1-5, 19, 63 (EE 93.8, KB 92.0, JB - KB -0.3 [-2.1, 1.4]; maths natural -17.0, enforced 0.0); step109.txt (5-6 houses EE 75.0 / KB 67.4 / SP 60.6; 198 long-prompt EE - KU +7.6 [3.5, 12.1], X6 - KU +3.5 [0.0, 7.1]; KU - KB -0.6 [-2.2, 0.9]); step110.txt (G7 11.1, I7 10.2, HX1017 25.5, G8 3.8, U4S 12.0, H7 / G7 2.89); log r1159, r1175, r1192, r1195, r1218, r1221; E-0195 log r8, r14 and read_static.txt (PM-KVQ - KF -1.6 [-5.9, 2.7], room about 5 [0, 10] all in ending); joint1/draft1.md D5 (state can free 18.2 MB).", test: "On the hard panel, enforced end, paired: EE, KB, K8 (G8 8.54 MB, KV pays), KI (I7 7 MB); room re-measured on the never-used part before any method arm is read. Separately: enforced end on track kv's recorded 32K texts for 4 bit, KF, PM-KVQ.", cost: "6-10 GPU-h for four arms on about 500 hard item-seeds (1.5 GPU-h per arm per 634 items on record); 2-3 GPU-h for the three 32K enforced-end reads; no new code beyond the item list.", decide: "if K8 (or KI) recovers 3 points or more of the room with the interval off 0 then build the true dynamic arm J6 at 54.7-57.6 MB and run the owed rivals at equal bytes (GGA+PW + PM-KVQ schedule, strong 2-bit code); otherwise, if EE keeps its room and both are flat, stop choosing plans by any KL price and ask what the exact state holds on long puzzles; if the room itself shrinks on fresh items, report that a fixed compensated 7 MB state plus lazy KV suffices at 8K and move the lead's state arms to the 32K point. If the 32K KV loss vanishes under the enforced end, the common currency is the signed effect on closing and the user must choose the endpoint."}
+blockers: []
+```

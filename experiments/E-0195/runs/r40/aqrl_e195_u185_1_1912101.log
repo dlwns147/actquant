@@ -1,3 +1,10 @@
 slurmstepd-n98: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n98: error: Setting TMPDIR to /tmp
 GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-b840ba04-df10-142d-35da-6e02f116854d)
+[br184] rows 32 MF 32 Tmax 33792 per_row 607 MiB free 84.7 GiB need 19.0 GiB
+[drv] state FP16, no codec
+[br184] done {"wall": 1080.3608231544495, "steps": 32767, "rows": 32, "MF": 32, "Tmax": 33792, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 29.645153999328613, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "rep
+ok u185_1
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

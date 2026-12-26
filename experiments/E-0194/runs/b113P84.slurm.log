@@ -1,0 +1,10 @@
+START 1798247757 n85
+[br185] done {"wall": 843.1841583251953, "steps": 8191, "rows": 70, "MF": 70, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 19.587980270385742, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 70, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 733 [51, 1309], 2-bit blocks at the end 40 [0, 73] of 63 [28, 73], KV 3 -> 2 relative squared error K 0.1201 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 33 times; ALL CHECKS PASS
+bd13P8_04 ok
+[br185] done {"wall": 591.7882223129272, "steps": 8191, "rows": 70, "MF": 70, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 19.587980270385742, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 70, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 751 [44, 1338], 2-bit blocks at the end 40 [0, 73] of 63 [6, 73], KV 3 -> 2 relative squared error K 0.1202 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 24 times; ALL CHECKS PASS
+bd13P8_05 ok
+EXIT 0 1798249327

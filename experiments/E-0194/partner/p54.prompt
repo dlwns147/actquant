@@ -1,0 +1,53 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt, code.tgz, log.txt, results.jsonl).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md) and what the whole project has learned since your last answer, not only
+  this investigation: a reason written here may have been settled elsewhere.
+- Form your own explanation from the code, the raw records and the sources, and say it in one message before you open the researcher's
+  reading of the same runs. Look for the strongest alternative, including that the question or the comparison cannot give the answer the
+  user wants.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-26 10:07)
+
+New or changed code behind a GPU run: E-0194-r1223 (0.5 GPU-h), E-0194-r1227 (0.6 GPU-h), E-0194-r1230 (0.8 GPU-h), E-0194-r1234 (0.7 GPU-h) (code.tgz of the run; compare with the run before).
+
+Ended runs, read their raw outputs first:
+- E-0194-r1221 done: step 110: H without guard | log experiments/E-0194/runs/r1221/log.txt
+- E-0194-r1222 done: step 110: I7, A2 | log experiments/E-0194/runs/r1222/log.txt
+- E-0194-r1223 failed: step 108 kernel check + smoke | log experiments/E-0194/runs/r1223/log.txt
+- E-0194-r1224 failed: step 112: KV rule + state plan I7, bd9KI_00 bd9KI_01 bd9KI_02 | log experiments/E-0194/runs/r1224/log.txt
+- E-0194-r1225 failed: step 112: KV rule + state plan I7, bd9KI_03 bd9KI_04 bd9KI_05 | log experiments/E-0194/runs/r1225/log.txt
+- E-0194-r1227 failed: step 112: KV rule + state plan G8, bd9K8_00 bd9K8_01 bd9K8_02 | log experiments/E-0194/runs/r1227/log.txt
+- E-0194-r1228 failed: step 112: KV rule + state plan G8, bd9K8_03 bd9K8_04 bd9K8_05 | log experiments/E-0194/runs/r1228/log.txt
+- E-0194-r1219 done: step 110: plans from our score H against the published cost, KL on fresh texts | log experiments/E-0194/runs/r1219/log.txt
+- E-0194-r1220 done: step 110: 8.54 MB plans and references | log experiments/E-0194/runs/r1220/log.txt
+
+1 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md, experiments/E-0194/partner/p17.md, experiments/E-0194/partner/p18.md, experiments/E-0194/partner/p19.md, experiments/E-0194/partner/p20.md, experiments/E-0194/partner/p21.md, experiments/E-0194/partner/p22.md, experiments/E-0194/partner/p23.md, experiments/E-0194/partner/p24.md, experiments/E-0194/partner/p25.md, experiments/E-0194/partner/p26.md, experiments/E-0194/partner/p27.md, experiments/E-0194/partner/p28.md, experiments/E-0194/partner/p29.md, experiments/E-0194/partner/p30.md, experiments/E-0194/partner/p31.md, experiments/E-0194/partner/p32.md, experiments/E-0194/partner/p33.md, experiments/E-0194/partner/p34.md, experiments/E-0194/partner/p35.md, experiments/E-0194/partner/p36.md, experiments/E-0194/partner/p37.md, experiments/E-0194/partner/p38.md, experiments/E-0194/partner/p39.md, experiments/E-0194/partner/p40.md, experiments/E-0194/partner/p41.md, experiments/E-0194/partner/p42.md, experiments/E-0194/partner/p43.md, experiments/E-0194/partner/p44.md, experiments/E-0194/partner/p45.md, experiments/E-0194/partner/p46.md, experiments/E-0194/partner/p47.md, experiments/E-0194/partner/p48.md, experiments/E-0194/partner/p49.md, experiments/E-0194/partner/p50.md, experiments/E-0194/partner/p51.md, experiments/E-0194/partner/p52.md, experiments/E-0194/partner/p53.md
+
+Results of other investigations since then:
+- 2026-12-26 09:22 E-0195 r8: PM-KVQ whole, 185 MB (173.9 used), from the first token, 128 math x 2 seeds, right / not ended %: 53.1 / 35.5; recorded 4 bit 60.5 / 28.9; PM-KVQ minus 4 bit -7.4 [-12.1, -3.1] right, +6.6 [2.0, 11.3] not ended (fractions normalised -7.4 [-12.1, -2.7]). Against the qtopics static arm (3-bit widths from the first token, 185 MB) 51.6: +1.6 [-3.1, 6.6] right
+- 2026-12-26 09:36 E-0195 r14: PM-KVQ whole, 159 MB, from the first token, right / not ended %: 53.9 / 35.9; minus recorded 4 bit -6.6 [-11.7, -1.6] right, +7.0 [2.3, 12.1] not ended; minus 2 bit from the first token (KVarN, same final bytes) +8.2 [3.1, 13.7] right, -8.2 [-12.9, -3.9] not ended (no restart in any arm)
+- 2026-12-26 09:41 E-0195 r14: 128 math x 2 seeds, 159 MB, right / not ended: PM-KVQ whole 53.9 / 35.9 against STRONGER static 2-bit codes KT 51.6 / 37.1, KS 54.3 / 35.2, KF 55.5 / 34.4: P159 - KF -1.6 [-5.9, 2.7], - KS -0.4 [-5.5, 4.7], - KT +2.3 [-2.3, 7.0]; only over ordinary KVarN +8.2 [3.1, 13.7]. P185 - KF -2.3 [-7.0, 2.4] with more memory. 4 bit - KF +5.1 [0.0, 10.2]. Among pairs where both ended no difference shown
+- 2026-12-26 10:04 E-0195 r39: U185 (oldest blocks lowered first, 4 > 3 > 2 bit, only while over 185 MB, no restart), 128 math x 2 seeds, right / not ended: 59.0 / 29.7; 4 bit 60.5 / 28.9 (-1.6 [-4.7, 2.0]); PM-KVQ whole 53.1 / 35.5 (+5.9 [1.2, 10.9] right, -5.9 [-10.2, -1.6] not ended); static plan S with KVarN 51.6 / 38.7 (+7.4 [2.3, 12.9]). Against S with the strong 2-bit code: SF running

@@ -1,0 +1,7 @@
+slurmstepd-n3: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n3: error: Setting TMPDIR to /tmp
+REC texts 256 still thinking at 32640 74
+KV2 texts 256 still thinking at 32640 113
+KF texts 256 still thinking at 32640 88
+P159 texts 256 still thinking at 32640 92
+rows 367 sets 9

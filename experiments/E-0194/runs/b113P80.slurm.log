@@ -1,0 +1,10 @@
+START 1798247682 n97
+[br185] done {"wall": 869.34530210495, "steps": 8191, "rows": 71, "MF": 71, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 19.72319507598877, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 71, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 746 [54, 1353], 2-bit blocks at the end 40 [0, 73] of 63 [9, 73], KV 3 -> 2 relative squared error K 0.1201 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 28 times; ALL CHECKS PASS
+bd13P8_00 ok
+[br185] done {"wall": 696.1058065891266, "steps": 8191, "rows": 71, "MF": 71, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 19.72319507598877, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 71, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 745 [50, 1391], 2-bit blocks at the end 40 [0, 73] of 63 [23, 73], KV 3 -> 2 relative squared error K 0.1201 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 31 times; ALL CHECKS PASS
+bd13P8_01 ok
+EXIT 0 1798249342

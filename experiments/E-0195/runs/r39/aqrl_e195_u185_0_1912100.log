@@ -1,3 +1,10 @@
 slurmstepd-n92: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n92: error: Setting TMPDIR to /tmp
 GPU 0: NVIDIA L40S (UUID: GPU-c5d67328-8daa-d265-5073-c9ec778b981f)
+[br184] rows 32 MF 32 Tmax 33792 per_row 607 MiB free 34.3 GiB need 19.0 GiB
+[drv] state FP16, no codec
+[br184] done {"wall": 1905.209410905838, "steps": 32767, "rows": 32, "MF": 32, "Tmax": 33792, "gpu": "NVIDIA L40S", "peak_gib": 29.645153999328613, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 32766}}
+ok u185_0
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

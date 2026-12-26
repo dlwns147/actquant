@@ -58,3 +58,17 @@ Forecast: A17F - KF +2, A17F - A17 +3.
 ### Step 3c FROZEN (12-26 09:5x, before its runs; no U185, A17 or A17F output exists): the static rival at 185 MB with the strong 2-bit code
  SF  static plan S unchanged (layers 1 to 3 of the eight at 3 bit, the rest 2 bit from token 128 on, 256 texts, recorded seeds), its 2-bit blocks coded as KF (signs a block) in place of KVarN. Same bytes as S.
 Read, right first: SF - S = the code in a mixed plan; P185 - SF and U185 - SF = does lowering when full beat the best static plan at 185 MB (only this, not '- S', may be told as a win); SF - KF = what the extra 26 MB buy. Forecast: SF - S +4, U185 - SF about 0.
+### Step 4 FROZEN (12-26 09:5x, before its runs; asked by review 1226-0945 D2, taken): is the KV loss stopping or solving?
+Texts of 4 bit (REC), KF, PM-KVQ at 159 MB (P159) and KVarN (KV2) still thinking after 32,640 generated tokens: the arm's own text replayed under its own KV rule, then </think> and an opened box (the lead's token string, E-0194 mk109.py X), at most 64 answer tokens, all inside the 32,768 cap. Everything else counts as recorded. Same rule for every arm; the rule itself is published (budget forcing, 2501.19393).
+Read, paired by question, right: gap to 4 bit natural and with the enforced end, for KV2, P159, KF, and the change of the gap.
+ STOPPING if the enforced gap is at most half the natural one AND the change has its lower bound above 0; SOLVING if the enforced gap has its lower bound above 0; both can hold (partly each); neither = open.
+Then: STOPPING -> right answers under the enforced end become the first endpoint of this track beside the natural one, and lowering late has to win there too. SOLVING -> the KV error harms the reasoning, and the mechanism work goes on on that part.
+Not separated: an answer opened by force is given by the arm's own damaged cache, so a gap left may also be answering. Unclosed boxes counted wrong, number told.
+Forecast: KV2 gap 14.8 -> 5; P159 6.6 -> 2; KF 5.1 -> 1.
+Step 4, before any forced outcome was scored: the forced answer is the FIRST box after the forced end, and only a closed one (the grader of natural texts takes the last box; some forced texts go on and open a second).
+### Step 5 FROZEN (12-26 10:3x, before its runs): the restart effect is real and sits in the path; is it the state's rounding, token by token?
+Read (read_1022.txt): Z2 - mean(R1, R2) right +3.9 [1.0, 7.0], not ended -5.1 [-8.4, -1.9]; luck 0; exact KV history 0; first-draw penalty 0; prefix words count in the presence penalty in Z too. So reading the prefix at once makes texts end more often. Published account (2612.29580, 4.5): a rebuild erases the rounding error a state gathers when it is stored in half precision at every token.
+ T1, T2  R1, R2 (same seeds, same forced tokens) with ONE change: the state is kept in FP32 until the cut (20,992), FP16 after it (drv5.py, meta st32).
+Read, not ended first here: T - R = STATE ROUNDING if it is off 0 and at least half of -5.1. If instead Z2 - T is off 0 and T - R holds 0: another part of the path (prefill arithmetic). Both or neither: open.
+Then: rounding -> 'FP16 state' is not a neutral reference for either track (told to the lead), and the KV losses here are measured on a damaged state; prefill arithmetic -> an engine matter. No claim of ours either way.
+Forecast: T - R -3 not ended.

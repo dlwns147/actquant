@@ -1,0 +1,1 @@
+env PARTS=L40S,RTX6000ADA,RTXPro6000,RTXA6000 bash experiments/E-0195/code/job5.sh s32_1 3:00:00 s32_1

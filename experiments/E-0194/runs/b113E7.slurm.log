@@ -1,0 +1,14 @@
+START 1798246598 n94
+[br185] done {"wall": 814.3156099319458, "steps": 8191, "rows": 66, "MF": 66, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 18.940202713012695, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/I7.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 66, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 805 [768, 1327], 2-bit blocks at the end 60 [0, 73] of 69 [15, 73], KV 3 -> 2 relative squared error K 0.1201 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 42 times; ALL CHECKS PASS
+bd13E7_00 ok
+[br185] done {"wall": 640.4092772006989, "steps": 8191, "rows": 66, "MF": 66, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 18.940202713012695, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/I7.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 66, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 812 [768, 1378], 2-bit blocks at the end 58 [0, 73] of 68 [19, 73], KV 3 -> 2 relative squared error K 0.1201 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 39 times; ALL CHECKS PASS
+bd13E7_01 ok
+[br185] done {"wall": 633.5511951446533, "steps": 8191, "rows": 66, "MF": 66, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 18.940202713012695, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/I7.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 66, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 806 [768, 1357], 2-bit blocks at the end 60 [0, 73] of 69 [17, 73], KV 3 -> 2 relative squared error K 0.1200 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 36 times; ALL CHECKS PASS
+bd13E7_02 ok
+EXIT 0 1798248810

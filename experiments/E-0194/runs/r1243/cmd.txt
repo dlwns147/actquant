@@ -1,0 +1,1 @@
+env PART=RTX6000ADA,L40S EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194.sh b113P84 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run113.sh bd13P8_04 bd13P8_05'

@@ -1,0 +1,28 @@
+START 1798247758 n86
+texts ['n003'] 2-bit heads [421, 325, 421, 421, 421]
+PASS finite
+PASS float noise: f = 0 against f = 0 in another row, mean KL 0.0e+00, against the exact window run alone, largest KL 3.8e-10; smallest mean KL at f = 0.125 is 3.2e-05
+PASS f = 0 with every head's errors made and added times 0, against no injection, same rows: hidden states bit for bit equal, KL between them 0
+PASS errors made again = price_state's, layer 0 head 1 2 bit, 257 errors: other values 4178004 of 4210688, relative squared difference 9.4e-04
+PASS errors made again = price_state's, layer 23 head 0 2 bit, 257 errors: other values 4192825 of 4210688, relative squared difference 6.9e-04
+FAIL errors made again = price_state's, layer 12 head 7 3 bit, 257 errors: other values 4181273 of 4210688, relative squared difference 6.5e-01
+PASS one head, layer 23 head 19 3 bit: S1 +1.0894e+00, change of the labels' log-probability / f at 1/8, 1/32: +1.0998e+00 +1.1007e+00
+PASS one head, layer 3 head 12 2 bit: S1 -8.0258e-01, change of the labels' log-probability / f at 1/8, 1/32: -6.1594e-01 -8.0561e-01
+FAIL one head, layer 1 head 5 2 bit: S1 +7.8798e-01, change of the labels' log-probability / f at 1/8, 1/32: +9.1271e-01 +9.2488e-01
+1 texts, 27 rows each: prices 146 s, exact 2 s, injected 125 s peak 20.2 GB
+['n003'] KL x 1000 by subset and f [[0.10000000149011612, 0.4099999964237213, 1.7699999809265137, 11.949999809265137], [0.05999999865889549, 0.25, 1.0, 4.199999809265137], [0.07999999821186066, 0.3400000035762787, 1.4199999570846558, 13.4399995803833], [0.029999999329447746, 0.15000000596046448, 0.7599999904632568, 10.520000457763672], [0.029999999329447746, 0.12999999523162842, 0.5099999904632568, 1.8700000047683716]] live [11.949999809265137, 4.199999809265137, 13.4399995803833, 10.520000457763672, 1.8700000047683716]
+FAIL ["errors made again = price_state's, layer 12 head 7 3 bit, 25", 'one head, layer 1 head 5 2 bit: S1 +7.8798e-01, change of th']
+FAIL one head, layer 1 head 5 2 bit: S1 +7.8798e-01, change of the labels' log-probability / f at 1/8, 1/32: +9.1271e-01 +9.2488e-01
+1 texts, 27 rows each: prices 146 s, exact 2 s, injected 125 s peak 20.2 GB
+['n003'] KL x 1000 by subset and f [[0.10000000149011612, 0.4099999964237213, 1.7699999809265137, 11.949999809265137], [0.05999999865889549, 0.25, 1.0, 4.199999809265137], [0.07999999821186066, 0.3400000035762787, 1.4199999570846558, 13.4399995803833], [0.029999999329447746, 0.15000000596046448, 0.7599999904632568, 10.520000457763672], [0.029999999329447746, 0.12999999523162842, 0.5099999904632568, 1.8700000047683716]] live [11.949999809265137, 4.199999809265137, 13.4399995803833, 10.52000045776
+FAIL ["errors made again = price_state's, layer 12 head 7 3 bit, 25", 'one head, layer 1 head 5 2 bit: S1 +7.8798e-01, change of th']
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/inject111.py", line 96, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/inject111.py", line 82, in main
+    print('ALL CHECKS PASS' if not bad else f'FAIL {bad}');assert not bad
+                                                                  ^^^^^^^
+AssertionError
+smoke FAIL
+EXIT 1 1798248194
