@@ -1,0 +1,19 @@
+QUEUED gs14 1798296685
+START 1798296695
+check: prefix run alone against memory taken at the cut 3.0e-04 (relative) | against the unchanged model 2.2e-05
+batch 1/4 texts 2 tokens 458 cut 420 7 s peak 17 GB | mixed run against uninterrupted 4.6e-05 | right 1.00
+batch 2/4 texts 2 tokens 465 cut 427 3 s peak 18 GB | mixed run against uninterrupted 5.3e-05 | right 1.00
+batch 3/4 texts 2 tokens 1654 cut 1616 12 s peak 20 GB | mixed run against uninterrupted 5.6e-05 | right 0.50
+batch 4/4 texts 2 tokens 1663 cut 1625 11 s peak 20 GB | mixed run against uninterrupted 5.4e-05 | right 0.50
+ok /SSD/actquant_rloop/E-0194/b/smoke137.jsonl.npz texts 8 33 s
+smoke137 ok
+part smoke137 rc 0
+check: prefix run alone against memory taken at the cut 1.8e-05 (relative) | against the unchanged model 3.6e-05
+batch 36/39 texts 2 tokens 1671 cut 1633 11 s peak 30 GB | mixed run against uninterrupted 5.6e-05 | right 1.00
+batch 37/39 texts 2 tokens 1672 cut 1634 12 s peak 30 GB | mixed run against uninterrupted 5.1e-05 | right 1.00
+batch 38/39 texts 2 tokens 1673 cut 1635 11 s peak 30 GB | mixed run against uninterrupted 5.5e-05 | right 1.00
+batch 39/39 texts 2 tokens 1675 cut 1637 12 s peak 30 GB | mixed run against uninterrupted 5.1e-05 | right 0.50
+ok /SSD/actquant_rloop/E-0194/b/all137.jsonl.npz texts 128 355 s
+all137 ok
+part all137 rc 0
+EXIT 0 1798297134

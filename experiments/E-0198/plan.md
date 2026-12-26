@@ -73,3 +73,6 @@ Reading (2) crosses card kinds (N4, AL on 48 GB cards; H3, H4 on H200). H4 again
 
 ## Step 1e, amended 23:2x after partner p8, before any grade
 H4 and N4 differ in card AND batch size (46 / 62). The attribution of the 8K loss to the lowering also needs the same word from (N4 - AL) - (H4 - H3); otherwise OPEN. Even then it is provisional: it assumes the shift is the same at both widths. The matched continuations HL / HC decide the lowering at 16K.
+
+## Step 1e, amended 2026-12-27 00:3x after partner p9, before any grade
+HC (3 bit kept, replayed) - H3 is reported as the control for the replay in another batch size; B = HC - HL only, never H3 - HL. Continuations that stop inside the thinking get the same end rule. Reader readx.py, grader grade198x.py.

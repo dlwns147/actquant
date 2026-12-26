@@ -1,0 +1,4 @@
+slurmstepd-n120: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n120: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA H200 NVL (UUID: GPU-24486bdb-452a-7e8b-1d1d-f7dc20b9efbc)
+GPU 0: NVIDIA H200 NVL (UUID: GPU-24486bdb-452a-7e8b-1d1d-f7dc20b9efbc)

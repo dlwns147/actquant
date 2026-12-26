@@ -42,7 +42,7 @@ if __name__ == '__main__':
                     for n in range(p + 1, int(q['last'][r]) + 1): t = K.blk(n); w = low(t, M); assert (q['n2l'][r, :, n] == w).all() and q['ledger'][r, n] == K.PB + K.WIN + t * K.B3 - w * (K.B3 - K.B2) <= M, (x['rid'], n)
                 print(a, k, 'widths and ledger PASS')
     else:
-        for a in ARMS:
+        for a in ('H4', 'H3'):
             V = []
             for k in range(NP):
                 J = {x['rid']: x for x in json.load(open(K.S + f'{a}_{k}.json'))['rows']}; G = [json.loads(l) for l in open(K.O + f'{a}_{k}.jsonl')]; assert {r['rid'] for r in G} == set(J) and len(G) == len(J)

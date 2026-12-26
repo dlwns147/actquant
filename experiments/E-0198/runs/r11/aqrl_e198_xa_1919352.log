@@ -2,3 +2,16 @@ slurmstepd-n120: error: Unable to create TMPDIR [/login-scratch]: Permission den
 slurmstepd-n120: error: Setting TMPDIR to /tmp
 GPU 0: NVIDIA H200 NVL (UUID: GPU-24486bdb-452a-7e8b-1d1d-f7dc20b9efbc)
 GPU 0: NVIDIA H200 NVL (UUID: GPU-24486bdb-452a-7e8b-1d1d-f7dc20b9efbc)
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 8 times, largest relative error 3.71e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 23 times; ALL CHECKS PASS
+X_a_0 ok
+JOB DONE
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 27 times, largest relative error 4.14e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 27 times, largest relative error 0.00e+00, bit for bit 27
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 23 times; ALL CHECKS PASS
+X_a_1 ok
+JOB DONE
+PAIR DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

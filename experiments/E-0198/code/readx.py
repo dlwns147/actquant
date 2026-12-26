@@ -1,0 +1,12 @@
+"""readx.py (host): step 1e, B = HC - HL (3 bit kept against lowered to 2.31 bits, same forced text, batch, card), right by 16,384, natural; frozen 2026-12-27 before any grade. All 183 items x 2 (words COSTS / SMALL / OPEN as in readh.py) and AMONG the exposed attempts (draws over items, no verdict word). Control (partner p9): HC - H3 = what replaying in another batch changes at equal KV"""
+import json, os, numpy as np, mk198 as K, mk198h as Z
+R = K.O + 'results/'; I = [(x['meta']['task'], x['group']) for x in Z.items()]; rg = np.random.default_rng(0); V = {}
+for a in ('H3', 'HL', 'HC'):
+    for s in (0, 1): y = {(t, u['id']): (u['value'] > 0 and not u['hit_cap'], not u['hit_cap'], u['n_gen']) for t in ('math', 'zebra') for u in map(json.loads, open(R + f'pu_{a}{s}_{t}.jsonl'))}; V[a, s] = np.array([y[k] for k in I], float)
+X = {tuple(x) for x in json.load(open(R + 'exposed.json'))}; e = np.array([[(s, g) in X for s in (0, 1)] for _, g in I]); D = lambda a, b, c=0: np.stack([V[a, s][:, c] - V[b, s][:, c] for s in (0, 1)], 1); assert (D('HL', 'H3')[~e] == 0).all()
+ix = rg.integers(0, len(I), (10000, len(I))); ci = lambda d: (100 * d.mean(), *np.percentile(100 * d.mean(1)[ix].mean(1), (2.5, 97.5))); q = lambda x: '%+.1f [%.1f, %.1f]' % tuple(x)
+def among(d): n = e.sum(1); m = (d * e).sum(1); return 100 * m.sum() / n.sum(), *np.percentile(100 * m[ix].sum(1) / n[ix].sum(1), (2.5, 97.5))
+b = ci(D('HC', 'HL')); print('B, all 366: right 3 bit kept %.1f, lowered %.1f | cost of the lowering' % tuple(100 * np.mean([V[a, s][:, 0].mean() for s in (0, 1)]) for a in ('HC', 'HL')), q(b), 'READING', 'COSTS' if b[0] >= 3 and b[1] > 0 else 'SMALL' if b[2] < 3 else 'OPEN')
+f = lambda a, c: 100 * np.concatenate([V[a, s][e[:, s], c] for s in (0, 1)]).mean(); print('among the', int(e.sum()), 'exposed attempts: right 3 bit kept %.1f, lowered %.1f' % (f('HC', 0), f('HL', 0)), '| cost', q(among(D('HC', 'HL'))), '| ended %.1f / %.1f' % (f('HC', 1), f('HL', 1)), q(among(D('HC', 'HL', 1))))
+u, v = (np.concatenate([V[a, s][e[:, s], 0] > 0 for s in (0, 1)]) for a in ('HC', 'HL')); o = np.concatenate([(V['HC', s][:, 1] > 0) & (V['HL', s][:, 1] > 0) & e[:, s] for s in (0, 1)]); print('only 3 bit kept right', int((u & ~v).sum()), 'only lowered right', int((v & ~u).sum()), '| both ended', int(o.sum()), 'right among them', *('%.1f' % (100 * np.concatenate([V[a, s][:, 0] for s in (0, 1)])[o].mean()) for a in ('HC', 'HL')))
+print('control, replay at equal KV, HC - H3, all:', q(ci(D('HC', 'H3'))), 'exposed', q(among(D('HC', 'H3')))); print('END')

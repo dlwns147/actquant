@@ -6308,3 +6308,13 @@
 {"run_id": "E-0194-r1504", "event": "snapshot", "on": ["gs14:0"], "code_rev": "ef13bc6dc5f6a369", "code_at": "22d0a65e40980f8a6744e2e9ed2495bf12ae71fc"}
 {"run_id": "E-0194-r1504", "event": "where", "where": "local"}
 {"run_id": "E-0194-r1504", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798296125, "from": "log", "start": 1798294311, "gpu_h": 0.5039}
+{"run_id": "E-0194-r1505", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T23:51:25", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r1505/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh '{gpu}' run137.sh smoke137 all137", "code_rev": "", "git": "0ab6d9918", "status": "running", "note": "step 137 gate (a): who carries a still valid fact, KV cache or recurrent state (smoke, then all 128 texts)", "eta": "2026-12-27T00:27"}
+{"run_id": "E-0194-r1505", "event": "started", "pid": 330888}
+{"run_id": "E-0194-r1505", "event": "snapshot", "on": ["gs14:0"], "code_rev": "72c8ac031a1a9062", "code_at": "1a06d17d24a38c9a24f1be68cc793b8d67f08138"}
+{"run_id": "E-0194-r1505", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1505", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798297134, "from": "log", "start": 1798296695, "gpu_h": 0.1219}
+{"run_id": "E-0194-r1506", "exp": "E-0194", "event": "launch", "launched": "2026-12-27T00:20:31", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "on": ["gs14"], "log": "experiments/E-0194/runs/r1506/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh '{gpu}' run137b.sh smoke137b", "code_rev": "", "git": "0ab6d9918", "status": "running", "note": "step 137 (b) smoke: state codec against compiled kernels, 4 texts", "eta": "2026-12-27T00:38"}
+{"run_id": "E-0194-r1506", "event": "started", "pid": 398932}
+{"run_id": "E-0194-r1506", "event": "snapshot", "on": ["gs14:0"], "code_rev": "8b84695333e64ac3", "code_at": "967dbeef2e87a073d9ac701891ca2a60685b0b60"}
+{"run_id": "E-0194-r1506", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1506", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798298493, "from": "log", "start": 1798298442, "gpu_h": 0.0142}

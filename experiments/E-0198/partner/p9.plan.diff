@@ -1,0 +1,9 @@
+--- p8.plan
++++ p9.plan
+@@ -70,3 +70,6 @@
+ 
+ ## Step 1e, amended 22:4x after partner p7, before any output was read
+ Reading (2) crosses card kinds (N4, AL on 48 GB cards; H3, H4 on H200). H4 against N4 at 8,192 on the 90 hard items is the control, with its discordant attempts. If N4 - H3 and H4 - H3 do not get the same word, H4 - H3 is the estimate for '3 bit itself' and the attribution to the lowering stays OPEN until matched H3 / AL runs. readh.py does this.
++
++## Step 1e, amended 23:2x after partner p8, before any grade
++H4 and N4 differ in card AND batch size (46 / 62). The attribution of the 8K loss to the lowering also needs the same word from (N4 - AL) - (H4 - H3); otherwise OPEN. Even then it is provisional: it assumes the shift is the same at both widths. The matched continuations HL / HC decide the lowering at 16K.

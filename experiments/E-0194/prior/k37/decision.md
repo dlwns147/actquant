@@ -1,0 +1,1 @@
+2026-12-26 23:47 Claude's STOP weighs more: overlap of the two memories is reported small. Only the cheap gate (a) is run on our own model at our gaps, because our record holds an 11-point interaction of plan and KV width that a 3 % interaction does not explain; no method before it, claimed to nobody. NIL ends the route

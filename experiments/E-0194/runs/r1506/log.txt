@@ -1,0 +1,23 @@
+QUEUED gs14 1798298431
+START 1798298442
+exact state and KV against the unchanged model 1.7e-05 PASS
+deployed kernels against the write used here, layer 17, 64 writes, 32 heads {2: 24, 3: 7, 4: 1}, real inputs: stored values that differ 527645 of 33554432 (in 560 of 2048 head-writes), queue 5.5e-02, output (BF16) 5.8e-03 FAIL
+    ok=bad<=1e-3*tot and mq<1e-5 and mo<1e-2;print(f'deployed kernels against the write used here, layer {ly}, {N} writes, {H} heads {dict(zip(*(z.tolist() for z in np.unique(b,return_counts=True))))}, '+('real inputs' if rec else 'random inputs')+f': stored values that differ {bad} of {tot} (in {hb} of {N*H} head-writes), queue {mq:.1e}, output (BF16) {mo:.1e}','PASS' if ok else 'FAIL',flush=True);assert ok
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+exact state and KV against the unchanged model 1.7e-05 PASS
+deployed kernels against the write used here, layer 17, 64 writes, 32 heads {2: 24, 3: 7, 4: 1}, real inputs: stored values that differ 527645 of 33554432 (in 560 of 2048 head-writes), queue 5.5e-02, output (BF16) 5.8e-03 FAIL
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/probe137b.py", line 193, in <module>
+    if m=='run': run(sys.argv[2],int(sys.argv[3]) if len(sys.argv)>3 else 10**6)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/probe137b.py", line 110, in run
+    for n_ in PL: kernels(G.dev,MO['plan'].p[n_]['b'][17].tolist(),17,64,(k,v,g,be),MO['plan'].p[n_])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/probe137b.py", line 138, in kernels
+    ok=bad<=1e-3*tot and mq<1e-5 and mo<1e-2;print(f'deployed kernels against the write used here, layer {ly}, {N} writes, {H} heads {dict(zip(*(z.tolist() for z in np.unique(b,return_counts=True))))}, '+('real inputs' if rec else 'random inputs')+f': stored values that differ {bad} of {tot} (in {hb} of {N*H} head-writes), queue {mq:.1e}, output (BF16) {mo:.1e}','PASS' if ok else 'FAIL',flush=True);assert ok
+                                                                                                                                                                                                                                                                                                                                                                                                                         ^^
+AssertionError
+smoke137b FAIL
+part smoke137b rc 1
+EXIT 1 1798298493
