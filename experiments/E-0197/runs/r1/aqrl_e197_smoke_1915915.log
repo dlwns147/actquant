@@ -1,0 +1,29 @@
+slurmstepd-n86: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n86: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-10a83a5c-ff77-c50a-2271-31212bfa62c1)
+[cpu] K: all units at once against kvarn.signed, relative 0.0e+00, equal True; toy data, squared error on the exact values: KIVI 2 bit 0.3462 (slope 1.018), signed 0.2430 (slope 1.011), 3 bit 0.0625 (slope 1.002), 3 -> signed plain 0.3220 (slope 1.013), slope one 0.3149 (slope 1.002); on the stored 3-bit values: plain 0.2420 (slope 1.011), slope one 0.2366 (slope 1.000)
+[cpu] V: all units at once against kvarn.signed, relative 0.0e+00, equal True; toy data, squared error on the exact values: KIVI 2 bit 0.4325 (slope 0.998), signed 0.2849 (slope 1.007), 3 bit 0.0810 (slope 1.002), 3 -> signed plain 0.3911 (slope 1.010), slope one 0.3850 (slope 1.002); on the stored 3-bit values: plain 0.2850 (slope 1.008), slope one 0.2805 (slope 1.000)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0197/code/joint197.py", line 290, in <module>
+    if __name__=='__main__': (cpu(),glue()) if CPUT else main()
+                              ^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0197/code/joint197.py", line 236, in cpu
+    hm=EF.HP.hadamard(D,X.device).float();n=600;q,k,v=torch.randn(1,16,n,D,generator=g).to(BF),(data(g,n).float()@hm).to(BF)[None],(data(g,n).float()@hm).to(BF)[None];md=types.SimpleNamespace(layer_idx=7,num_key_value_groups=4,training=False);J.cur=0;J.sg=0;J.z={7:1};J.L=[7];fn=sdpa(AF['sdpa']);u=fn(md,q,k,v,None,scaling=1/16)[0];assert J.sg==0 and torch.equal(u,AF['sdpa'](md,q,k,v,None,scaling=1/16)[0]);J.L=[6];o=fn(md,q,k,v,None,scaling=1/16)[0];J.cur=None;assert J.sg==2 and not torch.equal(o,u);ko,vo=k[0].float(),v[0].float();S={}
+                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0197/code/joint197.py", line 128, in fn
+    try: return prev(module,q,k,v,mask,scaling=scaling,**kw)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0176/code/chunk169.py", line 59, in fn
+    c, mx, mn = Q.qpack(Kr.transpose(1, 2).contiguous(), w); Kd = Q.qunpack(c, mx, mn, w).transpose(1, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0197/code/joint197.py", line 124, in qp
+    role=next(ro);X=x.transpose(1,2) if role=='K' else x;n=X.shape[1]//128;assert X.shape==(H,n*128,D);y=enc(X.reshape(H,n,128,D).transpose(0,1),role,[key(r,li,role,b) for b in range(n)]).transpose(0,1).flatten(1,2);J.sg+=1;c=min(pre(r),n)
+                                                                                                                                                                                                                                      ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0197/code/joint197.py", line 117, in pre
+    def pre(r): B=J.rows[r]['meta'].get('blk') if J.rows[r]['meta']['j']=='SPb' else None;return B[1] if B and B[0]==0 else 0
+                                                  ~~~~~~~~~^^^^^^^^
+KeyError: 'meta'
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

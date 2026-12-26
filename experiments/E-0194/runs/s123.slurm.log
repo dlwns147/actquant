@@ -1,0 +1,122 @@
+START 1798269211 n90
+text s2fz187083 prompt 664 ; first drop in rows 2, 5 after 1000 tokens, in row 4 after 1640
+dropped blocks at the end, by row [0, 0, 4, 0, 14, 4]
+s123 6 rows
+s123b 6 rows
+s123n 6 rows
+[j107] second arena: BF16, 4096 tokens a row, 0.8 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 1 of 6 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 326.16470742225647, "steps": 3399, "rows": 6, "MF": 6, "Tmax": 4096, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 3398}, "hook": false}
+[j107] LzD: rows 4, largest ledger 26462048 B (budget 22264640 to 1099511627776; largest share 0.9982), first 2-bit block 1280 [1280, 1664], 2-bit blocks at the end 11 [0, 16] of 15 [13, 30]; rows with dropped blocks 3, dropped a row 4 [0, 14], first drop 1664 [1664, 2304]; 1 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 40386560 B; 3 -> signed 2 bit (slope) K relative squared error 0.2279 slope 1.0000, V relative squared error 0.2872 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2314 slope 1.0068, V relative squared error 0.2928 slope 1.0083
+[j107] LzO: rows 2, largest ledger 26462048 B (budget 22264640 to 1099511627776; largest share 0.9979), first 2-bit block 1280 [1280, 1280], 2-bit blocks at the end 5 [0, 10] of 12 [11, 13]; 3 -> signed 2 bit (slope) K relative squared error 0.2286 slope 1.0000, V relative squared error 0.2842 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2321 slope 1.0068, V relative squared error 0.2897 slope 1.0081
+[j107] check (for scale) mass the dropped tokens would have: 176 times, largest relative error 4.82e-01
+[j107] check (must be large) the same without the mask: 176 times, largest relative error 9.44e-02
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.46e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.78e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check attention against dense torch over all blocks, dropped ones at -inf: 176 times, largest relative error 7.51e-04
+[j107] check attention against dense torch, rows with 2-bit blocks: 288 times, largest relative error 8.24e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 296 times, largest relative error 5.59e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 352 times, largest relative error 0.00e+00, bit for bit 352
+[j107] check mass on dropped tokens in it = 0: 176 times, largest relative error 0.00e+00, bit for bit 176
+[j107] check newest 3-bit block after the move = its code, bytes: 224 times, largest relative error 0.00e+00, bit for bit 224
+[j107] check older 3-bit blocks after the move = before, bytes: 160 times, largest relative error 0.00e+00, bit for bit 160
+[j107] check window K: error of the code against the exact block: 22 times, largest relative error 3.64e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 22 times, largest relative error 1.47e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 22 times, largest relative error 5.65e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 22 times, largest relative error 4.05e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 36 times; ALL CHECKS PASS
+s123 ok
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 43.79969263076782, "steps": 1199, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+[j107] LzO: rows 6, largest ledger 26462048 B (budget 22264640 to 1099511627776; largest share 0.9979), first 2-bit block 1280 [1280, 1280], 2-bit blocks at the end 0 [0, 10] of 13 [11, 13]; 3 -> signed 2 bit (slope) K relative squared error 0.2286 slope 1.0000, V relative squared error 0.2842 slope 1.0000
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 0 times; ALL CHECKS PASS
+s123b ok
+[br185] done {"wall": 41.23900842666626, "steps": 1199, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+[dyn106] 6 rows, plan state 6997856 B; largest ledger 44630016 of M 1099511627776 (0.0000); state conversions 0; layer switches 0, slope of stored values 0.000 -> 0.000, arena check of 0: worst K 0.0e+00 V 0.0e+00; graph {'captured': 1, 'failed': None, 'replays': 1198}
+[dyn106] ALL CHECKS PASS
+s123n ok
+s123f 6 rows
+s123x 6 rows
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 62.53308343887329, "steps": 1499, "rows": 6, "MF": 6, "Tmax": 3072, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1498}, "hook": false}
+[j107] LzD: rows 6, largest ledger 22218592 B (budget 22264640 to 22264640; largest share 0.9979), first 2-bit block 1280 [1280, 1280], 2-bit blocks at the end 11 [11, 11] of 15 [15, 15]; rows with dropped blocks 6, dropped a row 4 [4, 4], first drop 1664 [1664, 1664]; 3 -> signed 2 bit (slope) K relative squared error 0.2286 slope 1.0000, V relative squared error 0.2860 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2320 slope 1.0068, V relative squared error 0.2919 slope 1.0087
+[j107] check (for scale) mass the dropped tokens would have: 192 times, largest relative error 3.12e-01
+[j107] check (must be large) the same without the mask: 192 times, largest relative error 2.91e-02
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 24 times, largest relative error 3.45e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 24 times, largest relative error 0.00e+00, bit for bit 24
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 24 times, largest relative error 3.78e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 24 times, largest relative error 0.00e+00, bit for bit 24
+[j107] check attention against dense torch over all blocks, dropped ones at -inf: 192 times, largest relative error 6.75e-04
+[j107] check attention against dense torch, rows with 2-bit blocks: 336 times, largest relative error 6.75e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 192 times, largest relative error 2.31e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 384 times, largest relative error 0.00e+00, bit for bit 384
+[j107] check mass on dropped tokens in it = 0: 192 times, largest relative error 0.00e+00, bit for bit 192
+[j107] check newest 3-bit block after the move = its code, bytes: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check older 3-bit blocks after the move = before, bytes: 192 times, largest relative error 0.00e+00, bit for bit 192
+[j107] check window K: error of the code against the exact block: 24 times, largest relative error 3.51e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 24 times, largest relative error 1.92e-04, bit for bit 0
+[j107] check window V: error of the code against the exact block: 24 times, largest relative error 5.61e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 24 times, largest relative error 8.93e-04, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 42 times; ALL CHECKS PASS
+s123f ok
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 6 of 6 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 39.777082443237305, "steps": 1499, "rows": 6, "MF": 6, "Tmax": 3072, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1498}, "hook": false}
+[j107] LzD: rows 6, largest ledger 22218592 B (budget 22264640 to 22264640; largest share 0.9979), first 2-bit block 1280 [1280, 1280], 2-bit blocks at the end 11 [11, 11] of 15 [15, 15]; rows with dropped blocks 6, dropped a row 4 [4, 4], first drop 1664 [1664, 1664]; 6 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 40386560 B; 3 -> signed 2 bit (slope) K relative squared error 0.2274 slope 1.0000, V relative squared error 0.2883 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2310 slope 1.0069, V relative squared error 0.2934 slope 1.0074
+[j107] check (for scale) mass the dropped tokens would have: 192 times, largest relative error 1.74e-01
+[j107] check (must be large) the same without the mask: 192 times, largest relative error 1.67e-02
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 24 times, largest relative error 3.46e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 24 times, largest relative error 0.00e+00, bit for bit 24
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 24 times, largest relative error 3.72e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 24 times, largest relative error 0.00e+00, bit for bit 24
+[j107] check attention against dense torch over all blocks, dropped ones at -inf: 192 times, largest relative error 5.61e-04
+[j107] check attention against dense torch, rows with 2-bit blocks: 336 times, largest relative error 5.61e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 192 times, largest relative error 3.36e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check kept blocks at a drop = before, bytes; the dropped one gone: 384 times, largest relative error 0.00e+00, bit for bit 384
+[j107] check mass on dropped tokens in it = 0: 192 times, largest relative error 0.00e+00, bit for bit 192
+[j107] check newest 3-bit block after the move = its code, bytes: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check older 3-bit blocks after the move = before, bytes: 192 times, largest relative error 0.00e+00, bit for bit 192
+[j107] check window K: error of the code against the exact block: 24 times, largest relative error 3.57e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 24 times, largest relative error 1.58e-04, bit for bit 0
+[j107] check window V: error of the code against the exact block: 24 times, largest relative error 5.65e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 24 times, largest relative error 6.25e-04, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 42 times; ALL CHECKS PASS
+s123x ok
+s123 ledger, 2-bit and dropped blocks equal the formula at every token
+  0_LzD: prompt 664, 1199 tokens, first 2-bit block at -1, first drop at -1, at the end 0 blocks at 2 bit, 0 dropped of 13, largest ledger 26462048 of 1099511627776
+  1_LzO: prompt 664, 1199 tokens, first 2-bit block at -1, first drop at -1, at the end 0 blocks at 2 bit, 0 dropped of 13, largest ledger 26462048 of 1099511627776
+  2_LzD: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640
+  3_LzO: prompt 664, 998 tokens, first 2-bit block at 1280, first drop at -1, at the end 10 blocks at 2 bit, 0 dropped of 11, largest ledger 22218592 of 22264640
+  4_LzD: prompt 664, 3399 tokens, first 2-bit block at 1664, first drop at 2304, at the end 16 blocks at 2 bit, 14 dropped of 30, largest ledger 25208672 of 25254720
+  5_LzDx: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640, exact state: really 40386560 PASS
+s123f ledger, 2-bit and dropped blocks equal the formula at every token
+  2_LzD_f0: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640
+  2_LzD_f1: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640
+  2_LzD_f2: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640
+  2_LzD_f3: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640
+  2_LzD_f4: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640
+  2_LzD_f5: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640 PASS
+s123x ledger, 2-bit and dropped blocks equal the formula at every token
+  5_LzDx_f0: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640, exact state: really 40386560
+  5_LzDx_f1: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640, exact state: really 40386560
+  5_LzDx_f2: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640, exact state: really 40386560
+  5_LzDx_f3: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640, exact state: really 40386560
+  5_LzDx_f4: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640, exact state: really 40386560
+  5_LzDx_f5: prompt 664, 1499 tokens, first 2-bit block at 1280, first drop at 1664, at the end 11 blocks at 2 bit, 4 dropped of 15, largest ledger 22218592 of 22264640, exact state: really 40386560 PASS
+(1) LzD, far cap = LzO of joint115b.py: tokens equal True (1200), steps with other log-probabilities (4 decimals) 0 of 1199 PASS
+(1) the same inside joint123.py: tokens equal True (1200), steps with other log-probabilities (4 decimals) 0 of 1199 PASS
+(1) LzO, small cap = joint115b.py: tokens equal True (999), steps with other log-probabilities (4 decimals) 0 of 998 PASS
+(1) LzO, far cap = the deployed driver, KV 3 bit (dyn106.py): tokens equal True (1200), steps with other log-probabilities (4 decimals) 0 of 1199 PASS
+(2) LzD, small cap = LzO, same cap, to the last token before the first drop (E7 = D7 cut): equal in the first 998 steps; first other step -1 PASS
+    the 999 tokens of the short text = the first of the long one PASS
+(3) exact state = dyn106.py exact, KV 3 bit, before its first 2-bit block: equal in the first 616 steps; first other step 616 PASS
+    its ledger = row 2's (state charged at 6,997,856 B) PASS
+2_LzD_f0, prefix of 1300 forced, drops replayed = free run: tokens equal True (1500), steps with other log-probabilities (4 decimals) 0 of 1499 PASS
+5_LzDx_f0, prefix of 1300 forced, drops replayed = free run: tokens equal True (1500), steps with other log-probabilities (4 decimals) 0 of 1499 PASS
+s123 SMOKE PASS
+EXIT 0 1798269948

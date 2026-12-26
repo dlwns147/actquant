@@ -1,0 +1,2 @@
+Method: In a language model with a fixed cache budget, a static rule uses each key-value cache block’s position to choose its precision. It spends spare capacity on higher precision for the prompt and earliest generated tokens and uses lower precision for later blocks.
+Goal it serves: at equal measured PEAK memory, better long-output accuracy (MATH, ZebraLogic) than the best static plan that fits at the last token

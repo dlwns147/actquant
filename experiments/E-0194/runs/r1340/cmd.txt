@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14p.sh 0 run121c.sh p121b_ smoke

@@ -1,0 +1,45 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0197/prior
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2b14f-c73a-7471-a0e4-8deb683dc9ad
+--------
+user
+You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
+
+Below: the investigation's question, the methods already checked against published work, and the notebook text written since the last look. Use only this text; open nothing, search nothing.
+
+Report a **method**: a remedy, design or procedure of their own that would be used by others if it worked (what it observes, what it decides or changes from that, when).
+Report it when the new text settles on it: chosen as the line or question to pursue, even if a cheap gate comes first; a build of it asked for or started; or said to be new or not found elsewhere. When a choice names several remedies, describe them together in one line.
+The test: if a paper with the same method appeared today, would they have to change what they build or claim? If not, answer none.
+
+Answer none for: an experiment that finds a cause or explains a difference (swaps, injections, ablations, controls); a measurement, a predictor or statistic used only to analyse their own runs; a finding; a published method being reproduced; an idea listed but not chosen; a changed setting, a simpler or narrower form, or a next version of a method already checked.
+Most texts hold none.
+
+Answer with one line only: `none`, or `move: <one or two plain sentences: what is observed, what is decided or changed from it, in which kind of system. No project names, run ids, numbers or claims of novelty>`
+
+# Question
+At a small cap (60 MB of KV and recurrent state, 8,192 new tokens, hard maths and puzzles), does lowering KV blocks only when memory is full still beat a static plan that uses the same strong 2-bit code and spends its spare bytes on the first blocks (the prompt and the first own tokens at 3 bit), rather than on whole layers?
+
+# Methods already checked
+- In a language model with a fixed cache budget, a static rule uses each key-value cache block’s position to choose its precision. It spends spare capacity on higher precision for the prompt and earliest generated tokens and uses lower precision for later blocks.
+
+# New notebook text
+- 2026-12-26 16:37 run E-0197-r3 started (19 GPU x 0.3 h, code 20f8ebfca9963f1a): natural PF and PE (7 parts each) and AL's enforced end built again (5 parts, L40S = its own card) [gs14: 0 of 8 GPUs free, 19 needed; 7 of ours wait there]
+- 2026-12-26 16:40 Partner p3 read whole and taken before any output of PF or PE: read197.py now also splits every difference at AL's first lowering (cached length 6,912; 52 blocks at 3 bit fit): right answers of texts over before it, and the rest, over all 410 items, natural and enforced. Tested on the arms on file (AL 111, AS 67, AP 64 early, as p3 counts): 44 of AL's 46 extra natural right answers over AS come before anything is lowered. Frozen verdict unchanged. Reading fixed now: PF takes the early lead away -> which early blocks deserve lasting precision; AL leads early only -> temporary use of free memory, the lowering rule itself without value shown; AL leads after it too -> the 3 -> 2 coding control of plan point 3.
+- 2026-12-26 16:40 Order of work, stated: the 16:40 line said 'tested' before the test had run (the first try stopped on a slip of mine); run now, it gives p3's counts (111 / 67 / 64). AL - AS: right before the first lowering +10.7 [7.1, 14.6], after it natural +0.5 [-4.1, 4.9]; enforced +4.4 [1.0, 7.8] in all (old replays). LIMIT: which texts are 'early' depends on the arm, so 'after' holds different items (enforced after -6.3 is AS catching up on items AL had already closed). The split says where the lead arises, not what lowering does to a text that goes on; my word to the lead said more than that and is corrected.
+
+codex
+none
+tokens used
+3,788
+none

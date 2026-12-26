@@ -1,0 +1,36 @@
+slurmstepd-n3: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n3: error: Setting TMPDIR to /tmp
+FRACTION FORMS NORMALISED
+complete seeds [1, 2] rows 3072
+D right 47.2  not ended 44.3 | right and over before the first lowering 25.8, over by then 28.2
+S right 43.5  not ended 48.4 | right and over before the first lowering 22.5, over by then 24.7
+F right 45.0  not ended 48.6 | right and over before the first lowering 24.0, over by then 26.9
+D - S: right +3.7 [+1.0, +6.5] | not ended -4.1 [-6.9, -1.2] | right before lowering +3.3 [+1.0, +5.8] | right after it +0.4 [-2.7, +3.6]
+D - F: right +2.1 [-0.5, +4.8] | not ended -4.3 [-6.7, -1.8] | right before lowering +1.8 [-0.4, +3.9] | right after it +0.4 [-2.6, +3.5]
+F - S: right +1.6 [-1.0, +4.2] | not ended +0.2 [-2.3, +2.6]
+VERDICT natural: EXACT PREFIX IS ENOUGH? | futility after stage 1: False
+enforced end waits for 733 texts
+END
+SET L40S f2_00 MF 42 rows 29
+SET L40S f2_01 MF 42 rows 28
+SET RTX6000ADA f2_02 MF 42 rows 30
+SET RTX6000ADA f2_03 MF 42 rows 29
+SET RTX6000ADA f2_04 MF 42 rows 29
+SET RTXA6000 f2_05 MF 42 rows 39
+SET RTXA6000 f2_06 MF 42 rows 39
+SET RTXA6000 f2_07 MF 42 rows 39
+SET RTXA6000 f2_08 MF 42 rows 39
+SET RTXA6000 f2_09 MF 42 rows 39
+SET RTXA6000 f2_10 MF 42 rows 39
+SET RTXA6000 f2_11 MF 42 rows 39
+SET RTXA6000 f2_12 MF 42 rows 38
+SET RTXA6000 f2_13 MF 42 rows 38
+SET RTXA6000 f2_14 MF 42 rows 38
+SET RTXPro6000 f2_15 MF 42 rows 35
+SET L40S f2_16 MF 45 rows 20
+SET RTX6000ADA f2_17 MF 45 rows 25
+SET RTXA6000 f2_18 MF 45 rows 41
+SET RTXA6000 f2_19 MF 45 rows 40
+SET RTXA6000 f2_20 MF 45 rows 40
+forced 733 sets 21
+MK DONE

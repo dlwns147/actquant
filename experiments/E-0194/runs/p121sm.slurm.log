@@ -1,0 +1,7 @@
+START 1798267611 n90
+Loaded image: actquant:tf5-gs15
+texts ['s2fz187041@EE96'] rows ['zero', 'I7_all_0.25', 'I7_all_0.5', 'I7_all_1.0', 'I7_55_0.25', 'I7_55_0.5', 'I7_55_1.0', 'I7_57_0.25', 'I7_57_0.5', 'I7_57_1.0', 'I7_55_conv', 'I7_55_write', 'I7_no55_1', 'HX_all_1', 'HX_55_1', 'HX_57_1', 'I7_live', 'HX_live', 'zero2']
+PASS 0 s2fz187041@EE96 525 s peak 20 GB, largest KL row zero against exact run 3.9e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'I7_all_0.25': 0.37, 'I7_all_0.5': 1.52, 'I7_all_1.0': 6.38, 'I7_55_0.25': 0.07, 'I7_55_0.5': 0.28, 'I7_55_1.0': 1.15, 'I7_57_0.25': 0.04, 'I7_57_0.5': 0.15, 'I7_57_1.0': 0.57, 'I7_55_conv': 0.19, 'I7_55_write': 1.05, 'I7_no55_1': 5.55, 'HX_all_1': 19.63, 'HX_55_1': 0.34, 'HX_57_1': 0.29, 'I7_live': 6.92, 'HX_live': 20.21, 'zero2': 0.0}
+ALL CHECKS PASS
+smoke ok
+EXIT 0 1798268437

@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b118-b534-70c0-bf5b-4a4ebaea908b
+session id: 01a2b14f-ca31-7d70-86e4-cd5a07722451
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -32,13 +32,14 @@ On maths questions not used so far, with the same strong 2-bit code (KVarN with 
 
 # Methods already checked
 - During language model decoding, track how much memory the key-value cache uses. When the cache reaches its memory limit, lower the precision of stored blocks in steps to make room for new tokens.
+- Before language model decoding, use the prompt length, planned generation length, and cache budget to decide how many of the earliest key-value blocks to store at higher precision. Keep that assignment fixed during decoding and store the remaining blocks at lower precision.
 
 # New notebook text
-- 2026-12-26 15:41 result r4: Enforced end at 32,640 of 32,768 tokens, seed 1, 512 questions, 726 forced texts (all boxes closed, replay equal to the natural run: entropy change 0.000): right D 67.4, S 67.0, F 66.2; D - S +0.4 [-3.1, 4.1], D - F +1.2 [-2.1, 4.7] (natural +3.7 / +3.7). Not ROBUST on this seed. Change of the lead natural - enforced +3.3 [-0.4, 7.0] and +2.5 [-1.2, 6.2]: shrinkage itself not resolved. Fractions normalised: +1.6 [-2.0, 5.1], +0.4 [-2.9, 3.7]
-- 2026-12-26 15:41 r4 read; partner p6 read whole, same counts (345 / 343 / 339). On seed 1 no lead of lowering late is shown once every text must answer; one forced answer is worth more (+23 to +27 points in every arm) than any timing (at most +3.7). Not said: 'forcing removes the lead' (paired change crosses 0), nor 'equal' (upper bounds 4.1 / 4.7). TAKEN from p6: paired change added to rd96.py after seeing its numbers, verdicts unchanged. The two rivals catch up differently (pairs forced together: D - S -0.8, D - F +1.8 points), so no single mechanism is claimed. Next: r5 ends -> rd96.py on both seeds, then enforced end of seed 2 (mkf96.py seed 2), final verdict on both; common-length instruction only if the rivals still disagree.
+- 2026-12-26 16:27 run E-0196-r6 started (21 GPU x 0.65 h, code 722cefe825fe4a83): enforced end of seed 2 (733 texts, 21 jobs), own batch size and card kind [gs14: 0 of 8 GPUs free, 21 needed; 9 of ours wait there]
+- 2026-12-26 16:32 Partner p7 read whole, same counts (450 / 408 / 422 of 1,024). TAKEN: the fraction forms are real errors of the string scorer (it read all 72 rescued D and F answers), so the frozen WIN stands as frozen but what is built on uses the corrected numbers: D - S +3.7 [1.0, 6.5], D - F +2.1 [-0.5, 4.8]: no lead over the strong static shown. Working explanation, not shown: more precision early in the thinking earns the gain, and a static prefix may buy the same; E-0197 (running) is that comparison at 60 MB with the lead's items. No code issue for r6.
 
 codex
 none
 tokens used
-3,264
+3,602
 none

@@ -3,7 +3,8 @@
   "what": "KV cache precision under fixed memory as the output grows; E-0572 / E-0573 of qtopics continue here",
   "exps": [
    "E-0195",
-   "E-0196"
+   "E-0196",
+   "E-0197"
   ],
   "since": 1798240935.7821918
  }

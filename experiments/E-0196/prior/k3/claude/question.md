@@ -1,0 +1,2 @@
+Method: Before language model decoding, use the prompt length, planned generation length, and cache budget to decide how many of the earliest key-value blocks to store at higher precision. Keep that assignment fixed during decoding and store the remaining blocks at lower precision.
+Goal it serves: at equal measured PEAK memory, better long-output accuracy (MATH, ZebraLogic) than the best static plan that fits at the last token AND than progressive KV alone (PM-KVQ style)

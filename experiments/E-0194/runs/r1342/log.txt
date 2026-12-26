@@ -1,0 +1,13 @@
+QUEUED gs14:1 1798269297
+START 1798269297
+[cmp191] constants P124_O7: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 557.6104557514191, "steps": 4173, "rows": 64, "MF": 64, "Tmax": 5120, "gpu": "NVIDIA L40S", "peak_gib": 16.60370683670044, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/O7.pt", "graph": {"captured": 1, "failed": null, "replays": 4172}, "hook": false}
+[cmp191] P124_O7: head-writes 124362240; percentiles 50 95 100 over heads: guard share [0.0013, 0.0327, 0.8106], codes changed before RSR [0.0157, 0.052, 0.2211]; share of the correction let through by the grid, percentiles 5 50 95 [0.566, 0.782, 0.997]
+t117_O7_0 ok
+part t117_O7_0 rc 0
+[cmp191] constants P124_O7: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 576.4569981098175, "steps": 8103, "rows": 64, "MF": 64, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 18.22870683670044, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/O7.pt", "graph": {"captured": 1, "failed": null, "replays": 8102}, "hook": false}
+[cmp191] P124_O7: head-writes 297049344; percentiles 50 95 100 over heads: guard share [0.0009, 0.0344, 0.8244], codes changed before RSR [0.0155, 0.0517, 0.2221]; share of the correction let through by the grid, percentiles 5 50 95 [0.519, 0.779, 0.998]
+t117_O7_1 ok
+part t117_O7_1 rc 0
+EXIT 0 1798270477

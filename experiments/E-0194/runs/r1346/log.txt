@@ -1,0 +1,18 @@
+QUEUED gs14 1798269564
+START 1798269575
+texts ['s2fz187163@EE96', 's2fz187168@EE96', 's2fz187228@EE96', 's2fz187340@EE96'] rows ['zero', 'I7_all_0.25', 'I7_all_0.5', 'I7_all_1.0', 'I7_55_0.25', 'I7_55_0.5', 'I7_55_1.0', 'I7_57_0.25', 'I7_57_0.5', 'I7_57_1.0', 'I7_55_conv', 'I7_55_write', 'I7_no55_1', 'HX_all_1', 'HX_55_1', 'HX_57_1', 'I7_live', 'HX_live', 'zero2']
+    if X.mode!='inj': return AW.apply(q,k,v,li,sc)
+                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 596, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price103.py", line 100, in forward
+    ctx.save_for_backward(q,kv,of);ctx.li,ctx.sc=li,sc;return torch.cat([satt(q[:,:,a:b],*AttW.mix(kv,of,li,a,b,t)[0].unbind(0),AttW.mix(kv,of,li,a,b,t)[1],sc) for a,b,t in chunks()],2)
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price103.py", line 66, in satt
+    def satt(q,Kx,Vx,M,sc): r=q.shape[1]//Kx.shape[1];f=lambda x:x.repeat_interleave(r,1);return torch.softmax((q@f(Kx).transpose(2,3)*sc).masked_fill(~M,-torch.inf),-1)@f(Vx)
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The size of tensor a (3072) must match the size of tensor b (2816) at non-singleton dimension 3
+1024_4-8 FAIL
+part 1024_4-8 rc 1
+EXIT 1 1798269600

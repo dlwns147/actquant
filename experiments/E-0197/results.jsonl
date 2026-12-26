@@ -1,0 +1,1 @@
+{"t": "2026-12-26 16:34", "run": "r2", "result": "Smoke PASS: CPU test of ledger, storage and attention; on the GPU no 3-bit block = the lead's all-2-bit rule in every step, all blocks 3 bit = its 3-bit rule in every step, prefix forced = free run in every step (1,200 and 3,400 tokens), ledger equal to the formula at every token"}

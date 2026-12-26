@@ -1,0 +1,1 @@
+Question: At a small cap (60 MB of KV and recurrent state, 8,192 new tokens, hard maths and puzzles), does lowering KV blocks only when memory is full still beat a static plan that uses the same strong 2-bit code and spends its spare bytes on the first blocks (the prompt and the first own tokens at 3 bit), rather than on whole layers?

@@ -1,0 +1,2 @@
+Method: In a hybrid language model whose attention cache drops its oldest blocks when a fixed memory is full, spend more bits on the recurrent state from the start, because the state is then the only memory of the dropped tokens, and choose the split of memory between kept tokens and state precision by the output length.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

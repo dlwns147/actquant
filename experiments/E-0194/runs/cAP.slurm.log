@@ -1,0 +1,90 @@
+START 1798264466 n87
+bd15AP_00 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 2, tokens equal to AS 0
+bd15AP_01 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 2, tokens equal to AS 0
+bd15AP_02 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 3, tokens equal to AS 3
+bd15AP_03 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 3, tokens equal to AS 3
+bd15AP_04 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 1, tokens equal to AS 0
+bd15AP_05 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 1, tokens equal to AS 0
+bd15AP_06 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 1, tokens equal to AS 0
+AP 5 ended inside the thinking
+e35_d15AP 5 rows
+[j107] second arena: BF16, 9216 tokens a row, 1.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 476.16949915885925, "steps": 7870, "rows": 5, "MF": 5, "Tmax": 9216, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 7869}, "hook": false}
+[j107] SPl: rows 5, layers at 3 bit (L: rows) {1: 5}, largest ledger 56950624 B (budget 60245344 to 60245344; largest share 0.9453), first 2-bit block 791 [743, 812], 2-bit blocks at the end 55 [41, 66] of 55 [41, 66]
+[j107] check prompt K: error of the code against the exact block: 7 times, largest relative error 3.77e-01
+[j107] check prompt K: stored = kvarn.signed of the exact block: 7 times, largest relative error 2.29e-04, bit for bit 0
+[j107] check prompt V: error of the code against the exact block: 7 times, largest relative error 5.43e-01
+[j107] check prompt V: stored = kvarn.signed of the exact block: 7 times, largest relative error 3.78e-03, bit for bit 0
+[j107] check window K: error of the code against the exact block: 61 times, largest relative error 3.73e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 61 times, largest relative error 1.56e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 61 times, largest relative error 5.36e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 61 times, largest relative error 2.21e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 15 times; ALL CHECKS PASS
+e35_d15AP ok
+AP forced 294
+d115_AP_0 59 rows
+d115_AP_1 59 rows
+d115_AP_2 59 rows
+d115_AP_3 59 rows
+d115_AP_4 58 rows
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 615.2392239570618, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.56916952133179, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPl: rows 59, layers at 3 bit (L: rows) {0: 1, 1: 22, 2: 6, 3: 30}, largest ledger 59469664 B (budget 60245344 to 60245344; largest share 0.9871), first 2-bit block 256 [256, 1226], 2-bit blocks at the end 59 [57, 70] of 59 [57, 70]
+[j107] check window K: error of the code against the exact block: 59 times, largest relative error 3.66e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 59 times, largest relative error 1.69e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 59 times, largest relative error 5.41e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 59 times, largest relative error 2.59e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 198 times; ALL CHECKS PASS
+d115_AP_0 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 614.4361391067505, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.56916952133179, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPl: rows 59, layers at 3 bit (L: rows) {0: 3, 1: 19, 2: 3, 3: 34}, largest ledger 60099424 B (budget 60245344 to 60245344; largest share 0.9976), first 2-bit block 256 [256, 1253], 2-bit blocks at the end 58 [57, 72] of 58 [57, 72]
+[j107] check window K: error of the code against the exact block: 57 times, largest relative error 3.60e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 57 times, largest relative error 1.64e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 57 times, largest relative error 5.40e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 57 times, largest relative error 2.90e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 198 times; ALL CHECKS PASS
+d115_AP_1 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 618.8822951316833, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.56916952133179, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPl: rows 59, layers at 3 bit (L: rows) {0: 6, 1: 18, 2: 5, 3: 30}, largest ledger 60099424 B (budget 60245344 to 60245344; largest share 0.9976), first 2-bit block 256 [256, 1276], 2-bit blocks at the end 58 [57, 72] of 58 [57, 72]
+[j107] check window K: error of the code against the exact block: 57 times, largest relative error 3.68e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 57 times, largest relative error 1.74e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 57 times, largest relative error 5.40e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 57 times, largest relative error 2.11e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 201 times; ALL CHECKS PASS
+d115_AP_2 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 614.2321171760559, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.56916952133179, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPl: rows 59, layers at 3 bit (L: rows) {0: 3, 1: 21, 2: 3, 3: 32}, largest ledger 60099424 B (budget 60245344 to 60245344; largest share 0.9976), first 2-bit block 256 [256, 1273], 2-bit blocks at the end 58 [57, 72] of 58 [57, 72]
+[j107] check window K: error of the code against the exact block: 58 times, largest relative error 3.72e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 58 times, largest relative error 2.18e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 58 times, largest relative error 5.41e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 58 times, largest relative error 2.76e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 196 times; ALL CHECKS PASS
+d115_AP_3 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 603.6974949836731, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.15414381027222, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPl: rows 58, layers at 3 bit (L: rows) {1: 19, 2: 4, 3: 35}, largest ledger 58839904 B (budget 60245344 to 60245344; largest share 0.9767), first 2-bit block 256 [256, 1141], 2-bit blocks at the end 58 [57, 69] of 58 [57, 69]
+[j107] check window K: error of the code against the exact block: 57 times, largest relative error 3.64e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 57 times, largest relative error 2.23e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 57 times, largest relative error 5.42e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 57 times, largest relative error 2.80e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 189 times; ALL CHECKS PASS
+d115_AP_4 ok
+bd15AP_00 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 2, tokens equal to AS 0
+bd15AP_01 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 2, tokens equal to AS 0
+bd15AP_02 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 3, tokens equal to AS 3
+bd15AP_03 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 3, tokens equal to AS 3
+bd15AP_04 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 1, tokens equal to AS 0
+bd15AP_05 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 1, tokens equal to AS 0
+bd15AP_06 ledger and 2-bit blocks of every layer equal the formula at every token PASS ; texts with L = 0: 1, tokens equal to AS 0
+d115_AP_0 ledger and 2-bit blocks of every layer equal the formula at every token PASS
+d115_AP_1 ledger and 2-bit blocks of every layer equal the formula at every token PASS
+d115_AP_2 ledger and 2-bit blocks of every layer equal the formula at every token PASS
+d115_AP_3 ledger and 2-bit blocks of every layer equal the formula at every token PASS
+d115_AP_4 ledger and 2-bit blocks of every layer equal the formula at every token PASS
+e35_d15AP ledger and 2-bit blocks of every layer equal the formula at every token PASS
+d15AP 410 texts, replaced 5 not stopped 292
+AP forced 294 right 51.0 % number, answers not closed {'math': [183, 0], 'zebra': [111, 0]}
+EXIT 0 1798268257

@@ -1,0 +1,1 @@
+env bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194.sh p121sm3 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run121c.sh smoke'
