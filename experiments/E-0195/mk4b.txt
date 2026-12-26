@@ -1,0 +1,7 @@
+slurmstepd-n5: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n5: error: Setting TMPDIR to /tmp
+M1 texts 126 still thinking at 32640 73
+M2 texts 126 still thinking at 32640 75
+U185 texts 126 still thinking at 32640 76
+SF texts 256 still thinking at 32640 88
+rows 312 sets 8

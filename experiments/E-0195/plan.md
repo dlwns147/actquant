@@ -72,3 +72,9 @@ Read (read_1022.txt): Z2 - mean(R1, R2) right +3.9 [1.0, 7.0], not ended -5.1 [-
 Read, not ended first here: T - R = STATE ROUNDING if it is off 0 and at least half of -5.1. If instead Z2 - T is off 0 and T - R holds 0: another part of the path (prefill arithmetic). Both or neither: open.
 Then: rounding -> 'FP16 state' is not a neutral reference for either track (told to the lead), and the KV losses here are measured on a damaged state; prefill arithmetic -> an engine matter. No claim of ours either way.
 Forecast: T - R -3 not ended.
+### Step 4b FROZEN (12-26 11:3x, before its runs; asked by partner p5, taken): does the lead of late lowering over the STRONG static plan survive an enforced end?
+Why: mean(M1, M2) - SF, a comparison nobody froze, is +4.5 [0.2, 9.2] by the partner's recount (checked by code/rd4b.py); U185 - SF (frozen) +3.5 [-1.6, 8.6]. M lowers when 185 MB is full but keeps three layers at 3 bit, U takes all to 2.
+Same enforced end as step 4 on the unended texts of M1, M2, U185 and SF.
+Read, right with the enforced end: MAIN mean(M1, M2) - SF; beside it U185 - SF. SURVIVES if the lower bound is above 0 -> late lowering is tested with the strong code on both sides on new questions; GONE if the point value is at most a third of the natural one -> KV timing is dropped at 2 bit and above, and the static strong code goes to the joint track; else OPEN, told with its half width.
+M - SF was seen before this was written: a surviving result needs new questions before it is a claim. M and SF differ in moment, code and unit of lowering.
+Forecast: +1.5.

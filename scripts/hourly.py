@@ -413,8 +413,8 @@ def check() -> int:
         kr.unlink()
     todo = Path("process/kit_todo.md")
     t = todo.read_text(errors="replace").strip() if todo.exists() else ""
-    if t:
-        lines.append(f"KIT TO DO: {t.splitlines()[0][:200]} (process/kit_todo.md: do it, then delete its line)")
+    for x in re.split(r"\n(?=- )", t) if t else []:                      # one line a step, whole: a step held at the top never hides a newer one (actquant 12-26)
+        lines.append(f"KIT TO DO: {' '.join(x.split())} (process/kit_todo.md: do it, then delete its line)")
     cl = cleanup_script()
     if cl and "unused.py" in Path(cl).read_text(errors="replace"):
         part("cleanup", ["bash", cl], 120)

@@ -1,0 +1,7 @@
+QUEUED gs14:2 1798251910
+START 1798251910
+[br185] done {"wall": 966.3223528862, "steps": 8191, "rows": 71, "MF": 71, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 19.608802318572998, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 71, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 746 [54, 1353], 2-bit blocks at the end 34 [0, 67] of 63 [10, 73], KV 3 -> 2 relative squared error K 0.1204 V 0.1286
+[j107] largest |state| held in FP16 0.0; stored widths read back 25 times; ALL CHECKS PASS
+bd13PBb_00 ok
+part bd13PBb_00 rc 0

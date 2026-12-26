@@ -1,0 +1,1 @@
+env PARTS=L40S,RTX6000ADA,RTXPro6000,RTXA6000 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0195/code/job.sh pendb_0 3:00:00 pendb_0

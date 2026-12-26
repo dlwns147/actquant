@@ -1,0 +1,19 @@
+hard panel: same seed and prompt as the exact arm 422 of 422
+## hard panel all 422 natural / enforced: EE 33.9 / 71.6 | PB 40.0 / 68.0 | P8 36.5 / 71.6
+   EE - PB natural -6.2 [-9.7, -2.6] | enforced +3.6 [0.0, 7.1]
+   P8 - PB natural -3.6 [-7.1, 0.0] | enforced +3.6 [0.2, 6.9]
+   EE - P8 natural -2.6 [-5.9, 0.7] | enforced +0.0 [-3.3, 3.3]
+## hard panel maths 200 natural / enforced: EE 7.0 / 53.5 | PB 12.0 / 53.0 | P8 8.5 / 56.0
+   EE - PB natural -5.0 [-9.0, -1.0] | enforced +0.5 [-5.5, 6.5]
+   P8 - PB natural -3.5 [-8.0, 0.5] | enforced +3.0 [-2.5, 9.0]
+   EE - P8 natural -1.5 [-5.0, 1.5] | enforced -2.5 [-8.5, 3.5]
+## hard panel puzzles 222 natural / enforced: EE 58.1 / 87.8 | PB 65.3 / 81.5 | P8 61.7 / 85.6
+   EE - PB natural -7.2 [-13.1, -1.4] | enforced +6.3 [2.7, 9.9]
+   P8 - PB natural -3.6 [-9.0, 1.8] | enforced +4.1 [0.0, 8.1]
+   EE - P8 natural -3.6 [-9.5, 2.3] | enforced +2.3 [-0.9, 5.9]
+## hard panel 5-6 houses 125 natural / enforced: EE 43.2 / 79.2 | PB 52.8 / 69.6 | P8 46.4 / 74.4
+   EE - PB natural -9.6 [-16.0, -3.2] | enforced +9.6 [4.0, 15.2]
+   P8 - PB natural -6.4 [-13.6, 0.8] | enforced +4.8 [-1.6, 11.2]
+   EE - P8 natural -3.2 [-10.4, 4.0] | enforced +4.8 [-0.8, 10.4]
+FROZEN room +3.6 [0.0, 7.1] room stands or open
+FROZEN P8 +3.6 [0.2, 6.9] OPEN

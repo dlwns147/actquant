@@ -1,0 +1,10 @@
+START 1798250878 n87
+[cmp191] constants P110_G8: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 497.4253478050232, "steps": 4173, "rows": 64, "MF": 64, "Tmax": 5120, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 16.707650661468506, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 4172}, "hook": false}
+[cmp191] P110_G8: head-writes 124362240; percentiles 50 95 100 over heads: guard share [0.0002, 0.0329, 0.8167], codes changed before RSR [0.0096, 0.0515, 0.2211]; share of the correction let through by the grid, percentiles 5 50 95 [0.61, 0.82, 0.954]
+t114_G8_0 ok
+[cmp191] constants P110_G8: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 530.6749687194824, "steps": 8103, "rows": 64, "MF": 64, "Tmax": 9216, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 18.332650661468506, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8102}, "hook": false}
+[cmp191] P110_G8: head-writes 297049344; percentiles 50 95 100 over heads: guard share [0.0001, 0.0334, 0.8243], codes changed before RSR [0.0089, 0.0509, 0.2222]; share of the correction let through by the grid, percentiles 5 50 95 [0.572, 0.811, 0.949]
+t114_G8_1 ok
+EXIT 0 1798252051

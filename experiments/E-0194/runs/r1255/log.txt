@@ -1,1 +1,13 @@
 QUEUED gs14:1 1798249511
+START 1798251392
+[br185] done {"wall": 1138.7587316036224, "steps": 8191, "rows": 93, "MF": 93, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 22.568066596984863, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/I7.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 93, largest ledger 60213088 B (budget 60245344 to 60245344; largest share 0.9995), first release 6912 [6912, 6912], state under the plan from 188 [56, 1288], 2-bit blocks at the end 18 [15, 67] of 58 [57, 73], KV 3 -> 2 relative squared error K 0.1203 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 34 times; ALL CHECKS PASS
+d113_PI_0 ok
+part d113_PI_0 rc 0
+[br185] done {"wall": 201.00661778450012, "steps": 5622, "rows": 3, "MF": 3, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/I7.pt", "graph": {"captured": 1, "failed": null, "replays": 5621}, "hook": false}
+[j107] LzO: rows 3, largest ledger 57132896 B (budget 60245344 to 60245344; largest share 0.9483), first release never, state under the plan from 773 [755, 825], 2-bit blocks at the end 0 [0, 0] of 45 [42, 49]
+[j107] largest |state| held in FP16 0.0; stored widths read back 0 times; ALL CHECKS PASS
+e35_d13PI ok
+part e35_d13PI rc 0
+EXIT 0 1798252778

@@ -1,0 +1,1 @@
+Question: On long outputs with all tokens kept and a KV budget under what 2-bit keys and values need at the last token, does keeping 2-bit KV with random signs a block and lowering only the VALUES of the oldest blocks to 1 bit when memory is full keep more right answers than the best static plan of the same bytes?

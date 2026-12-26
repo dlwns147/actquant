@@ -1,1 +1,1 @@
-move: During uninterrupted language model generation, track the memory used by the key-value cache. When it exceeds a fixed budget, lower the precision of the oldest blocks first in stages until the cache fits.
+none

@@ -1,0 +1,49 @@
+slurmstepd-n5: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n5: error: Setting TMPDIR to /tmp
+A17    right  53.9  not ended  35.5
+A8     right  50.0  not ended  41.8
+KV2    right  45.7  not ended  44.1
+M1     right  61.7  not ended  28.1
+M2     right  58.2  not ended  29.3
+P159   right  53.9  not ended  35.9
+P185   right  53.1  not ended  35.5
+R1     right  61.3  not ended  27.7
+R2     right  59.8  not ended  29.3
+REC    right  60.5  not ended  28.9
+S      right  51.6  not ended  38.7
+U159   right  57.4  not ended  30.5
+U185   right  59.0  not ended  29.7
+X1     right  59.8  not ended  27.7
+X2     right  57.8  not ended  29.7
+Z2     right  64.5  not ended  23.4
+Z3     right  64.1  not ended  23.4
+oldM   right  63.3  not ended  26.2
+oldQ   right  62.5  not ended  26.6
+oldU   right  64.5  not ended  24.2
+oldW   right  64.8  not ended  21.5
+oldZ   right  64.5  not ended  23.4
+oldbO  right  60.9  not ended  25.4
+oldbP  right  56.6  not ended  31.2
+oldbY  right  62.1  not ended  25.8
+oldbZ  right  63.7  not ended  25.8
+KV2 seed 1: spec rows equal to the 4-bit record in everything but meta: 128 of 128 
+KV2 seed 2: spec rows equal to the 4-bit record in everything but meta: 128 of 128 
+KT seed 1: spec rows equal to the 4-bit record in everything but meta: 128 of 128 
+KT seed 2: spec rows equal to the 4-bit record in everything but meta: 128 of 128 
+KS seed 1: spec rows equal to the 4-bit record in everything but meta: 128 of 128 
+KS seed 2: spec rows equal to the 4-bit record in everything but meta: 128 of 128 
+KF seed 1: spec rows equal to the 4-bit record in everything but meta: 128 of 128 
+KF seed 2: spec rows equal to the 4-bit record in everything but meta: 128 of 128 
+natural mean(M1, M2) - SF +4.5 [+0.2, +9.2]
+example '\n\n**Final Answer**\n\n$$\n\\boxed{121 \\frac{2}{3}}'
+KF     right natural  55.5  enforced end  74.6 | forced 88, right among them  55.7, box not closed 0
+KV2    right natural  45.7  enforced end  68.0 | forced 113, right among them  50.4, box not closed 0
+P159   right natural  53.9  enforced end  73.8 | forced 92, right among them  55.4, box not closed 1
+REC    right natural  60.5  enforced end  75.8 | forced 74, right among them  52.7, box not closed 0
+REC - KV2: natural +14.8 [+9.4, +20.7] | enforced +7.8 [+2.7, +12.9] | change +7.0 [+2.0, +12.1]
+REC - P159: natural +6.6 [+1.6, +11.7] | enforced +2.0 [-2.7, +6.6] | change +4.7 [+0.0, +9.4]
+REC - KF: natural +5.1 [+0.0, +10.2] | enforced +1.2 [-3.5, +6.2] | change +3.9 [-1.2, +9.0]
+KF - KV2: natural +9.8 [+5.1, +14.8] | enforced +6.6 [+2.0, +11.3] | change +3.1 [-1.2, +7.4]
+P159 - KV2: natural +8.2 [+3.1, +13.7] | enforced +5.9 [+1.2, +10.9] | change +2.3 [-2.3, +7.0]
+P159 - KF: natural -1.6 [-5.9, +2.7] | enforced -0.8 [-5.1, +3.5] | change -0.8 [-5.1, +3.5]
+END

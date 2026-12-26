@@ -1,0 +1,1 @@
+bash experiments/E-0194/code/gs14b.sh 0 run114.sh t114_HXu_0 t114_I7_0 t114_HXu_1 t114_I7_1

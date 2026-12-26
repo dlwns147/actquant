@@ -1,3 +1,10 @@
 slurmstepd-n78: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n78: error: Setting TMPDIR to /tmp
 GPU 0: NVIDIA RTX A6000 (UUID: GPU-7fd72330-d031-f976-d9a2-f2d7299caf76)
+[br184] rows 42 MF 42 Tmax 33792 per_row 607 MiB free 37.5 GiB need 24.9 GiB
+[drv] state FP16, no codec
+[br184] done {"wall": 2612.8821053504944, "steps": 32767, "rows": 42, "MF": 42, "Tmax": 33792, "gpu": "NVIDIA RTX A6000", "peak_gib": 35.43881368637085, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 32766}}
+ok s32_0
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT
