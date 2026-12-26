@@ -1,0 +1,12 @@
+slurmstepd-n85: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n85: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-687a5b88-ddaa-c8e5-af47-c78ba76cd85c)
+f_AL_0 ledger PASS
+f_AL_1 ledger PASS
+f_AL_2 ledger PASS
+f_AL_3 ledger PASS
+f_AL_4 ledger PASS
+AL forced 238 right 50.0 % number, answers not closed {'math': [172, 2], 'zebra': [66, 0]}
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

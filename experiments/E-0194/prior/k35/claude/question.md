@@ -1,0 +1,2 @@
+Method: On calibration text that requires recall, inject full-size codec write errors from individual recurrent-state heads and groups into a low-damage baseline. If the resulting probability drops at tokens the full-precision model predicts confidently identify which heads are vulnerable, use those drops to choose head bit widths under a fixed memory budget.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

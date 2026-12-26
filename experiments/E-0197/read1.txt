@@ -1,0 +1,106 @@
+## all 410 | natural / not ended / enforced / forced: AL 42.0 / 57.8 / 70.5 / 58.0 | PF 39.5 / 60.2 / 70.0 / 61.0 | PE 30.2 / 68.5 / 65.4 / 69.3 | AS 30.7 / 69.0 / 66.6 / 71.0 | AP 28.5 / 71.2 / 64.4 / 71.7
+   right and over before AL lowers anything (number): AL 111 | PF 103 | PE 68 | AS 67 | AP 64
+   AL - PF right before +2.0 [-2.0, 5.9] | right after, natural +0.5 [-3.9, 4.9], enforced -1.5 [-6.3, 3.7]
+   AL - PF natural: rows AL E L 0, columns PF E L 0 [[74, 24, 13], [24, 19, 18], [5, 16, 217]] | extra right, winner early +2.0 [0.0, 3.9], winner late +0.5 [-2.2, 3.2] | both right, AL early PF late 24, reverse 24
+   AL - PF enforced: rows AL E L 0, columns PF E L 0 [[74, 36, 1], [28, 126, 24], [1, 22, 98]] | extra right, winner early +0.0 [-0.7, 0.7], winner late +0.5 [-2.7, 3.7] | both right, AL early PF late 36, reverse 28
+   AL - PF natural +2.4 [-1.0, 5.9] | enforced +0.5 [-2.7, 3.7]
+   AL - PE right before +10.5 [6.8, 14.4] | right after, natural +1.2 [-3.2, 5.6], enforced -5.4 [-10.5, -0.2]
+   AL - PE natural: rows AL E L 0, columns PE E L 0 [[56, 27, 28], [8, 18, 35], [4, 11, 223]] | extra right, winner early +5.9 [3.2, 8.5], winner late +5.9 [2.7, 9.0] | both right, AL early PE late 27, reverse 8
+   AL - PE enforced: rows AL E L 0, columns PE E L 0 [[56, 50, 5], [12, 132, 34], [0, 18, 103]] | extra right, winner early +1.2 [0.2, 2.4], winner late +3.9 [0.5, 7.3] | both right, AL early PE late 50, reverse 12
+   AL - PE natural +11.7 [7.6, 15.9] | enforced +5.1 [1.5, 8.8]
+   PF - AS right before +8.8 [4.9, 12.7] | right after, natural +0.0 [-4.1, 4.1], enforced -5.4 [-10.5, -0.2]
+   PF - AS natural: rows PF E L 0, columns AS E L 0 [[50, 31, 22], [13, 21, 25], [4, 7, 237]] | extra right, winner early +4.4 [2.0, 6.8], winner late +4.4 [1.7, 7.1] | both right, PF early AS late 31, reverse 13
+   PF - AS enforced: rows PF E L 0, columns AS E L 0 [[50, 50, 3], [17, 135, 32], [0, 21, 102]] | extra right, winner early +0.7 [0.0, 1.7], winner late +2.7 [-0.7, 6.1] | both right, PF early AS late 50, reverse 17
+   PF - AS natural +8.8 [5.4, 12.4] | enforced +3.4 [-0.2, 6.8]
+   PE - AS right before +0.2 [-2.2, 2.7] | right after, natural -0.7 [-4.4, 2.9], enforced -1.5 [-5.4, 2.4]
+   PE - AS natural: rows PE E L 0, columns AS E L 0 [[53, 8, 7], [7, 28, 21], [7, 23, 256]] | extra right, winner early +0.0 [-1.7, 1.7], winner late -0.5 [-3.7, 2.7] | both right, PE early AS late 8, reverse 7
+   PE - AS enforced: rows PE E L 0, columns AS E L 0 [[53, 14, 1], [13, 171, 16], [1, 21, 120]] | extra right, winner early +0.0 [-0.7, 0.7], winner late -1.2 [-4.1, 1.7] | both right, PE early AS late 14, reverse 13
+   PE - AS natural -0.5 [-4.1, 3.2] | enforced -1.2 [-4.1, 1.7]
+   PF - PE right before +8.5 [4.6, 12.4] | right after, natural +0.7 [-3.7, 5.1], enforced -3.9 [-9.0, 1.2]
+   PF - PE natural: rows PF E L 0, columns PE E L 0 [[49, 27, 27], [13, 16, 30], [6, 13, 229]] | extra right, winner early +5.1 [2.4, 7.8], winner late +4.1 [1.0, 7.3] | both right, PF early PE late 27, reverse 13
+   PF - PE enforced: rows PF E L 0, columns PE E L 0 [[49, 47, 7], [19, 135, 30], [0, 18, 105]] | extra right, winner early +1.7 [0.5, 3.2], winner late +2.9 [-0.5, 6.3] | both right, PF early PE late 47, reverse 19
+   PF - PE natural +9.3 [5.1, 13.4] | enforced +4.6 [1.2, 8.0]
+   PF - AP right before +9.5 [5.9, 13.4] | right after, natural +1.5 [-2.9, 5.9], enforced -3.9 [-8.8, 1.0]
+   PF - AP natural: rows PF E L 0, columns AP E L 0 [[50, 25, 28], [10, 14, 35], [4, 14, 230]] | extra right, winner early +5.9 [3.2, 8.5], winner late +5.1 [2.0, 8.5] | both right, PF early AP late 25, reverse 10
+   PF - AP enforced: rows PF E L 0, columns AP E L 0 [[50, 48, 5], [14, 139, 31], [0, 13, 110]] | extra right, winner early +1.2 [0.2, 2.4], winner late +4.4 [1.2, 7.6] | both right, PF early AP late 48, reverse 14
+   PF - AP natural +11.0 [6.8, 15.1] | enforced +5.6 [2.2, 8.8]
+## maths 200 | natural / not ended / enforced / forced: AL 13.5 / 86.0 / 51.5 / 86.0 | PF 13.0 / 87.0 / 52.5 / 86.5 | PE 7.5 / 92.0 / 49.5 / 91.5 | AS 8.5 / 91.5 / 48.0 / 91.0 | AP 9.0 / 91.0 / 46.0 / 91.5
+   right and over before AL lowers anything (number): AL 15 | PF 17 | PE 12 | AS 11 | AP 15
+   AL - PF right before -1.0 [-4.5, 2.5] | right after, natural +1.5 [-2.5, 5.5], enforced +0.0 [-6.5, 6.5]
+   AL - PF natural: rows AL E L 0, columns PF E L 0 [[9, 2, 4], [5, 2, 5], [3, 5, 165]] | extra right, winner early +0.5 [-2.0, 3.0], winner late +0.0 [-3.0, 3.0] | both right, AL early PF late 2, reverse 5
+   AL - PF enforced: rows AL E L 0, columns PF E L 0 [[9, 6, 0], [7, 65, 16], [1, 17, 79]] | extra right, winner early -0.5 [-1.5, 0.0], winner late -0.5 [-6.0, 5.0] | both right, AL early PF late 6, reverse 7
+   AL - PF natural +0.5 [-3.5, 4.5] | enforced -1.0 [-7.0, 4.5]
+   AL - PE right before +1.5 [-2.5, 5.5] | right after, natural +4.5 [1.0, 8.0], enforced +0.5 [-6.0, 7.0]
+   AL - PE natural: rows AL E L 0, columns PE E L 0 [[6, 1, 8], [3, 1, 8], [3, 1, 169]] | extra right, winner early +2.5 [-0.5, 5.5], winner late +3.5 [1.0, 6.5] | both right, AL early PE late 1, reverse 3
+   AL - PE enforced: rows AL E L 0, columns PE E L 0 [[6, 7, 2], [6, 66, 16], [0, 14, 83]] | extra right, winner early +1.0 [0.0, 2.5], winner late +1.0 [-4.5, 6.5] | both right, AL early PE late 7, reverse 6
+   AL - PE natural +6.0 [2.0, 10.5] | enforced +2.0 [-3.5, 7.5]
+   PF - AS right before +3.0 [0.0, 6.0] | right after, natural +1.5 [-1.5, 4.5], enforced +1.5 [-5.0, 8.0]
+   PF - AS natural: rows PF E L 0, columns AS E L 0 [[9, 4, 4], [1, 2, 6], [1, 0, 173]] | extra right, winner early +1.5 [-0.5, 4.0], winner late +3.0 [1.0, 5.5] | both right, PF early AS late 4, reverse 1
+   PF - AS enforced: rows PF E L 0, columns AS E L 0 [[9, 7, 1], [2, 64, 22], [0, 14, 81]] | extra right, winner early +0.5 [0.0, 1.5], winner late +4.0 [-1.5, 10.0] | both right, PF early AS late 7, reverse 2
+   PF - AS natural +4.5 [1.5, 8.0] | enforced +4.5 [-1.5, 10.5]
+   PE - AS right before +0.5 [-2.0, 3.0] | right after, natural -1.5 [-4.0, 0.5], enforced +1.0 [-4.5, 6.5]
+   PE - AS natural: rows PE E L 0, columns AS E L 0 [[8, 0, 4], [0, 2, 1], [3, 4, 178]] | extra right, winner early +0.5 [-2.0, 3.0], winner late -1.5 [-4.0, 0.5] | both right, PE early AS late 0, reverse 0
+   PE - AS enforced: rows PE E L 0, columns AS E L 0 [[8, 4, 0], [3, 69, 15], [0, 12, 89]] | extra right, winner early +0.0 [0.0, 0.0], winner late +1.5 [-3.5, 6.5] | both right, PE early AS late 4, reverse 3
+   PE - AS natural -1.0 [-4.5, 2.5] | enforced +1.5 [-3.5, 6.5]
+   PF - PE right before +2.5 [-1.0, 6.0] | right after, natural +3.0 [0.0, 6.0], enforced +0.5 [-6.0, 6.5]
+   PF - PE natural: rows PF E L 0, columns PE E L 0 [[8, 1, 8], [1, 1, 7], [3, 1, 170]] | extra right, winner early +2.5 [-0.5, 6.0], winner late +3.0 [0.5, 6.0] | both right, PF early PE late 1, reverse 1
+   PF - PE enforced: rows PF E L 0, columns PE E L 0 [[8, 7, 2], [4, 67, 17], [0, 13, 82]] | extra right, winner early +1.0 [0.0, 2.5], winner late +2.0 [-3.5, 7.5] | both right, PF early PE late 7, reverse 4
+   PF - PE natural +5.5 [1.5, 10.0] | enforced +3.0 [-2.5, 8.5]
+   PF - AP right before +1.0 [-1.5, 4.0] | right after, natural +3.0 [-0.5, 6.5], enforced +5.5 [0.0, 11.0]
+   PF - AP natural: rows PF E L 0, columns AP E L 0 [[12, 1, 4], [1, 0, 8], [2, 2, 170]] | extra right, winner early +1.0 [-1.5, 3.5], winner late +3.0 [0.0, 6.0] | both right, PF early AP late 1, reverse 1
+   PF - AP enforced: rows PF E L 0, columns AP E L 0 [[12, 3, 2], [3, 66, 19], [0, 8, 87]] | extra right, winner early +1.0 [0.0, 2.5], winner late +5.5 [0.5, 10.5] | both right, PF early AP late 3, reverse 3
+   PF - AP natural +4.0 [0.0, 8.0] | enforced +6.5 [1.5, 12.0]
+## puzzles 210 | natural / not ended / enforced / forced: AL 69.0 / 31.0 / 88.6 / 31.4 | PF 64.8 / 34.8 / 86.7 / 36.7 | PE 51.9 / 46.2 / 80.5 / 48.1 | AS 51.9 / 47.6 / 84.3 / 51.9 | AP 47.1 / 52.4 / 81.9 / 52.9
+   right and over before AL lowers anything (number): AL 96 | PF 86 | PE 56 | AS 56 | AP 49
+   AL - PF right before +4.8 [-1.9, 11.4] | right after, natural -0.5 [-8.1, 7.1], enforced -2.9 [-10.0, 4.8]
+   AL - PF natural: rows AL E L 0, columns PF E L 0 [[65, 22, 9], [19, 17, 13], [2, 11, 52]] | extra right, winner early +3.3 [0.5, 6.7], winner late +1.0 [-3.3, 5.7] | both right, AL early PF late 22, reverse 19
+   AL - PF enforced: rows AL E L 0, columns PF E L 0 [[65, 30, 1], [21, 61, 8], [0, 5, 19]] | extra right, winner early +0.5 [0.0, 1.4], winner late +1.4 [-1.9, 4.8] | both right, AL early PF late 30, reverse 21
+   AL - PF natural +4.3 [-1.0, 9.5] | enforced +1.9 [-1.4, 5.2]
+   AL - PE right before +19.0 [12.9, 25.2] | right after, natural -1.9 [-9.5, 5.7], enforced -11.0 [-18.6, -2.9]
+   AL - PE natural: rows AL E L 0, columns PE E L 0 [[50, 26, 20], [5, 17, 27], [1, 10, 54]] | extra right, winner early +9.0 [5.2, 13.3], winner late +8.1 [2.9, 13.8] | both right, AL early PE late 26, reverse 5
+   AL - PE enforced: rows AL E L 0, columns PE E L 0 [[50, 43, 3], [6, 66, 18], [0, 4, 20]] | extra right, winner early +1.4 [0.0, 3.3], winner late +6.7 [2.4, 11.0] | both right, AL early PE late 43, reverse 6
+   AL - PE natural +17.1 [10.5, 23.8] | enforced +8.1 [3.8, 12.9]
+   PF - AS right before +14.3 [7.6, 21.4] | right after, natural -1.4 [-9.0, 6.2], enforced -11.9 [-20.0, -4.3]
+   PF - AS natural: rows PF E L 0, columns AS E L 0 [[41, 27, 18], [12, 19, 19], [3, 7, 64]] | extra right, winner early +7.1 [3.3, 11.4], winner late +5.7 [1.0, 10.5] | both right, PF early AS late 27, reverse 12
+   PF - AS enforced: rows PF E L 0, columns AS E L 0 [[41, 43, 2], [15, 71, 10], [0, 7, 21]] | extra right, winner early +1.0 [0.0, 2.4], winner late +1.4 [-2.4, 5.2] | both right, PF early AS late 43, reverse 15
+   PF - AS natural +12.9 [6.7, 19.0] | enforced +2.4 [-1.9, 6.7]
+   PE - AS right before +0.0 [-4.3, 4.3] | right after, natural +0.0 [-6.7, 6.7], enforced -3.8 [-9.0, 1.4]
+   PE - AS natural: rows PE E L 0, columns AS E L 0 [[45, 8, 3], [7, 26, 20], [4, 19, 78]] | extra right, winner early -0.5 [-2.9, 1.9], winner late +0.5 [-5.2, 6.2] | both right, PE early AS late 8, reverse 7
+   PE - AS enforced: rows PE E L 0, columns AS E L 0 [[45, 10, 1], [10, 102, 1], [1, 9, 31]] | extra right, winner early +0.0 [-1.4, 1.4], winner late -3.8 [-6.7, -1.0] | both right, PE early AS late 10, reverse 10
+   PE - AS natural +0.0 [-6.2, 6.2] | enforced -3.8 [-7.1, -1.0]
+   PF - PE right before +14.3 [7.1, 21.4] | right after, natural -1.4 [-9.5, 6.2], enforced -8.1 [-16.2, 0.0]
+   PF - PE natural: rows PF E L 0, columns PE E L 0 [[41, 26, 19], [12, 15, 23], [3, 12, 59]] | extra right, winner early +7.6 [3.3, 11.9], winner late +5.2 [-0.0, 10.5] | both right, PF early PE late 26, reverse 12
+   PF - PE enforced: rows PF E L 0, columns PE E L 0 [[41, 40, 5], [15, 68, 13], [0, 5, 23]] | extra right, winner early +2.4 [0.5, 4.8], winner late +3.8 [0.0, 8.1] | both right, PF early PE late 40, reverse 15
+   PF - PE natural +12.9 [6.2, 19.5] | enforced +6.2 [1.9, 11.0]
+   PF - AP right before +17.6 [11.0, 24.3] | right after, natural +0.0 [-8.1, 8.1], enforced -12.9 [-20.5, -5.2]
+   PF - AP natural: rows PF E L 0, columns AP E L 0 [[38, 24, 24], [9, 14, 27], [2, 12, 60]] | extra right, winner early +10.5 [6.2, 15.2], winner late +7.1 [1.4, 12.9] | both right, PF early AP late 24, reverse 9
+   PF - AP enforced: rows PF E L 0, columns AP E L 0 [[38, 45, 3], [11, 73, 12], [0, 5, 23]] | extra right, winner early +1.4 [0.0, 3.3], winner late +3.3 [-0.5, 7.1] | both right, PF early AP late 45, reverse 11
+   PF - AP natural +17.6 [10.5, 24.8] | enforced +4.8 [0.5, 9.0]
+## 5-6 houses 113 | natural / not ended / enforced / forced: AL 52.2 / 47.8 / 80.5 / 47.8 | PF 45.1 / 54.0 / 77.0 / 56.6 | PE 39.8 / 59.3 / 68.1 / 58.4 | AS 39.8 / 60.2 / 74.3 / 63.7 | AP 33.6 / 66.4 / 73.5 / 67.3
+   right and over before AL lowers anything (number): AL 33 | PF 30 | PE 20 | AS 22 | AP 14
+   AL - PF right before +2.7 [-6.2, 10.6] | right after, natural +4.4 [-5.3, 14.2], enforced +0.9 [-8.8, 10.6]
+   AL - PF natural: rows AL E L 0, columns PF E L 0 [[20, 8, 5], [8, 8, 10], [2, 5, 47]] | extra right, winner early +2.7 [-1.8, 7.1], winner late +4.4 [-1.8, 11.5] | both right, AL early PF late 8, reverse 8
+   AL - PF enforced: rows AL E L 0, columns PF E L 0 [[20, 12, 1], [10, 41, 7], [0, 4, 18]] | extra right, winner early +0.9 [0.0, 2.7], winner late +2.7 [-2.7, 8.8] | both right, AL early PF late 12, reverse 10
+   AL - PF natural +7.1 [-0.9, 15.0] | enforced +3.5 [-2.7, 9.7]
+   AL - PE right before +11.5 [4.4, 18.6] | right after, natural +0.9 [-8.8, 10.6], enforced +0.9 [-9.7, 11.5]
+   AL - PE natural: rows AL E L 0, columns PE E L 0 [[17, 8, 8], [2, 9, 15], [1, 8, 45]] | extra right, winner early +6.2 [1.8, 11.5], winner late +6.2 [-1.8, 14.2] | both right, AL early PE late 8, reverse 2
+   AL - PE enforced: rows AL E L 0, columns PE E L 0 [[17, 15, 1], [3, 39, 16], [0, 3, 19]] | extra right, winner early +0.9 [0.0, 2.7], winner late +11.5 [4.4, 18.6] | both right, AL early PE late 15, reverse 3
+   AL - PE natural +12.4 [2.7, 22.1] | enforced +12.4 [5.3, 20.4]
+   PF - AS right before +7.1 [-0.9, 15.9] | right after, natural -1.8 [-10.6, 7.1], enforced -4.4 [-15.0, 6.2]
+   PF - AS natural: rows PF E L 0, columns AS E L 0 [[14, 11, 5], [5, 8, 8], [3, 4, 55]] | extra right, winner early +1.8 [-2.7, 7.1], winner late +3.5 [-2.7, 9.7] | both right, PF early AS late 11, reverse 5
+   PF - AS enforced: rows PF E L 0, columns AS E L 0 [[14, 16, 0], [8, 40, 9], [0, 6, 20]] | extra right, winner early +0.0 [0.0, 0.0], winner late +2.7 [-3.5, 9.7] | both right, PF early AS late 16, reverse 8
+   PF - AS natural +5.3 [-2.7, 13.3] | enforced +2.7 [-3.5, 9.7]
+   PE - AS right before -1.8 [-6.2, 2.7] | right after, natural +1.8 [-7.1, 9.7], enforced -4.4 [-10.6, 0.9]
+   PE - AS natural: rows PE E L 0, columns AS E L 0 [[18, 2, 0], [2, 12, 11], [2, 9, 57]] | extra right, winner early -1.8 [-4.4, 0.0], winner late +1.8 [-6.2, 9.7] | both right, PE early AS late 2, reverse 2
+   PE - AS enforced: rows PE E L 0, columns AS E L 0 [[18, 2, 0], [3, 54, 0], [1, 6, 29]] | extra right, winner early -0.9 [-2.7, 0.0], winner late -5.3 [-9.7, -1.8] | both right, PE early AS late 2, reverse 3
+   PE - AS natural +0.0 [-8.0, 8.0] | enforced -6.2 [-11.5, -1.8]
+   PF - PE right before +8.8 [0.9, 16.8] | right after, natural -3.5 [-13.3, 7.1], enforced +0.0 [-10.6, 10.6]
+   PF - PE natural: rows PF E L 0, columns PE E L 0 [[13, 9, 8], [4, 6, 11], [3, 10, 49]] | extra right, winner early +4.4 [-0.9, 10.6], winner late +0.9 [-7.1, 8.8] | both right, PF early PE late 9, reverse 4
+   PF - PE enforced: rows PF E L 0, columns PE E L 0 [[13, 15, 2], [7, 38, 12], [0, 4, 22]] | extra right, winner early +1.8 [0.0, 4.4], winner late +7.1 [0.0, 14.2] | both right, PF early PE late 15, reverse 7
+   PF - PE natural +5.3 [-4.4, 15.0] | enforced +8.8 [1.8, 15.9]
+   PF - AP right before +14.2 [6.2, 22.1] | right after, natural -2.7 [-12.4, 7.1], enforced -10.6 [-21.2, 0.0]
+   PF - AP natural: rows PF E L 0, columns AP E L 0 [[10, 10, 10], [3, 6, 12], [1, 8, 53]] | extra right, winner early +8.0 [2.7, 14.2], winner late +3.5 [-4.4, 11.5] | both right, PF early AP late 10, reverse 3
+   PF - AP enforced: rows PF E L 0, columns AP E L 0 [[10, 20, 0], [4, 44, 9], [0, 5, 21]] | extra right, winner early +0.0 [0.0, 0.0], winner late +3.5 [-2.7, 10.6] | both right, PF early AP late 20, reverse 4
+   PF - AP natural +11.5 [1.8, 21.2] | enforced +3.5 [-2.7, 9.7]
+VERDICT enforced: OPEN
+END

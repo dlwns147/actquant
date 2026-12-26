@@ -19,7 +19,7 @@ checks; it decides nothing. Run from the project root.
                                  takes a card within a minute or two of its release, by us or by others; {gpu} in the command (or $KIT_GPU in its script) is its number
                                  --on: the run owns those GPUs from start to end (a lock per host:gpu, shared by every project of this
                                  user on this machine); queued behind the `--on` run holding one, it starts when that run ends
-                                 starts the command detached with provenance (code snapshot + sha, git HEAD, command, GPUs, hours) in
+                                 starts the command detached with provenance (code_at: all investigations' code as it is, in git: `git show <code_at>:./experiments/...`; git HEAD, command, GPUs, hours) in
                                  experiments/E-NNNN/runs/rK/, a jobs.jsonl line the wait follows, a keep.jsonl row until close; refused
                                  when the reserved GPU-h would pass the budget (`lab.py budget E-NNNN <GPU-h>` raises it, logged).
   lab.py result E-NNNN "<numbers against what>" [--run rK]   every scored outcome, failures too (results.jsonl + notebook)
@@ -46,7 +46,6 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
-import io
 import json
 import os
 import re
@@ -55,7 +54,6 @@ import shutil
 import socket
 import subprocess
 import sys
-import tarfile
 import time
 from pathlib import Path
 
@@ -180,12 +178,24 @@ def not_lead() -> bool:
     return bool(pid and o) and hook().lives(o) and not hook().is_pid(o, pid)
 
 
+def stands() -> bool:
+    """This session's track answers for the project while its lead has no session (hooks/status-hook.py stand)."""
+    return hook().stand(".") in mine()
+
+
+def not_answerer() -> str:
+    """'' or why this session does not answer the project's reviews."""
+    return 'the project reviews are the lead\'s to answer; what you want it to weigh: `lab.py tell lead "<text>"`' if mine() and not stands() or not_lead() else ""
+
+
 def not_yours(c: str, e: str) -> str:
     """'' or why this session does not do `c` on that investigation: another living session has it (user 12-26)."""
     if not Path("process/tracks.json").is_file() or not hook().session_pid():
         return ""
     t, me_ = track_of(e), mine()
     if t in me_ or not t and not me_:
+        return ""
+    if not t and c in ("log", "result", "close") and stands():     # what is owed on it, not its research
         return ""
     if not t:
         return f'{e} is the lead\'s, this session has track {", ".join(sorted(me_))}: `lab.py tell lead "<what you ask>"`'
@@ -578,19 +588,46 @@ def used(d: Path) -> float:
     return s
 
 
-def snapshot(d: Path, to: Path) -> str:
-    code = d / "code"
-    buf = io.BytesIO()
-    with tarfile.open(fileobj=buf, mode="w:gz") as t:
-        for p in sorted(code.rglob("*")) if code.is_dir() else []:
-            if p.is_file() and p.stat().st_size < 20_000_000:
-                t.add(p, arcname=str(p.relative_to(d)))
-    (to / "code.tgz").write_bytes(buf.getvalue())
+def code_rev(d: Path, line: str) -> str:
+    """Which code a run stands on: its own code/ and that of every other investigation its command names (qtopics 12-26: 29 runs of E-0573 ran
+    E-0572's scripts and had an empty record). The partner reads new code when this changes."""
     h = hashlib.sha256()
-    for p in sorted(code.rglob("*")) if code.is_dir() else []:
-        if p.is_file():
-            h.update(str(p.relative_to(code)).encode() + b"\0" + p.read_bytes())
+    for n in [d.name, *sorted({x for x in re.findall(r"([\w.-]+)/code\b", line) if x != d.name})]:
+        c = d.parent / n / "code"
+        for p in sorted(c.rglob("*")) if c.is_dir() else []:
+            if p.is_file():
+                h.update(("" if n == d.name else n + "/").encode() + str(p.relative_to(c)).encode() + b"\0" + p.read_bytes())
     return h.hexdigest()[:16]
+
+
+def code_at() -> str:
+    """The project's code as it is now, every experiments/*/code, kept in its own git (user 12-26): a commit on refs/kit/code/<host>-<folder>, beside the
+    branch and the index of the researcher, so the same file is stored once and `git show` / `git diff` read it. The hourly commit alone misses what ran
+    and changed within the hour. Never pushed (a project may ignore its experiments/ on purpose). "" = not kept, said on stderr."""
+    import fcntl
+    git = lambda *a, inp=None, **env: subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.safecrlf=false", *a], input=inp, capture_output=True, check=True, timeout=300,
+                                                     env={**os.environ, **{f"GIT_{w}_{k}": v for w in ("AUTHOR", "COMMITTER") for k, v in (("NAME", "kit"), ("EMAIL", "kit@localhost"))}, **env}).stdout
+    try:
+        slug = re.sub(r"[^\w-]+", "-", f"{socket.gethostname().split('.')[0]}-{git('rev-parse', '--show-prefix').decode().strip().strip('/') or 'root'}")
+        ref, ix = f"refs/kit/code/{slug}", os.path.abspath(git("rev-parse", "--git-path", f"kit-code-{slug}.index").decode().strip())
+        with open(ix + ".flock", "a") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            files = {os.fsencode(p) for c in Path("experiments").glob("*/code") for a, _, fs in os.walk(c) if "__pycache__" not in a
+                     for p in (Path(a, f) for f in fs) if not p.is_symlink() and p.is_file() and p.stat().st_size < 20_000_000}
+            gone = set(git("ls-files", "-z", GIT_INDEX_FILE=ix).split(b"\0")) - {b""} - files          # deleted, or grown past what is kept
+            for how, fs in (("--force-remove", gone), ("--add", files)):
+                if fs:
+                    git("update-index", how, "-z", "--stdin", inp=b"\0".join(sorted(fs)) + b"\0", GIT_INDEX_FILE=ix)
+            tree = git("write-tree", GIT_INDEX_FILE=ix).decode().strip()
+            had = subprocess.run(["git", "rev-parse", "-q", "--verify", ref], capture_output=True, text=True).stdout.strip()
+            if had and git("rev-parse", f"{had}^{{tree}}").decode().strip() == tree:
+                return had
+            c = git("commit-tree", tree, *(["-p", had] if had else []), "-m", f"code at the start of a run, {now()}").decode().strip()
+            git("update-ref", ref, c)
+            return c
+    except (OSError, subprocess.SubprocessError) as x:
+        print(f"lab.py: the code of this run is NOT kept: {(getattr(x, 'stderr', b'') or str(x).encode()).decode(errors='replace').strip()[-300:]}", file=sys.stderr)
+        return ""
 
 
 WHY_NOT = ("memory", "pair", "stack", "user")      # what can keep a run off a free card; "busy" is never said, it is looked at
@@ -664,9 +701,15 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
     if why:
         return die(f"{e}: {why}")
     k = 1 + max([int(m.group(1)) for r in runs(d) if (m := re.search(r"-r(\d+)$", r))] or [0])
-    rid, to = f"{e}-r{k}", d / "runs" / f"r{k}"
-    to.mkdir(parents=True, exist_ok=True)
-    rev = "" if held else snapshot(d, to)                    # a queued run: taken when it starts (snap), the code may change before
+    (d / "runs").mkdir(parents=True, exist_ok=True)
+    while True:                                               # the folder is the claim: two launches at once never share a number
+        try:
+            (to := d / "runs" / f"r{k}").mkdir()
+            break
+        except FileExistsError:
+            k += 1
+    rid = f"{e}-r{k}"
+    at, rev = ("", "") if held else (code_at(), code_rev(d, line))     # a queued run: taken when it starts (snap), the code may change before
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     (to / "cmd.txt").write_text(line + "\n")
     logf = to / "log.txt"
@@ -687,7 +730,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
           f'{rec} > /dev/null 2>&1; {me} partner {e} > /dev/null 2>&1; exit $rc')   # where: the Slurm jobs it submitted are waited for; only then the EXIT stamp and the end row
     row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, **({"on": held} if held else {}), **({"first_gpus": seen} if seen else {}), "log": str(logf), "cmd": line,
-           "code_rev": rev, "git": head, "status": "running", "note": note,
+           "code_rev": rev, **({"code_at": at} if at else {}), "git": head, "status": "running", "note": note,
            "eta": time.strftime("%Y-%m-%dT%H:%M", time.localtime(time.time() + hours * 3600))}
     add(d / "jobs.jsonl", row)                         # recorded before it starts: a fast run's end row never precedes its launch
     with logf.open("a") as out:
@@ -742,7 +785,9 @@ def where(e: str, rid: str, rc: int | None, pid: int = 0) -> int:
 def snap(e: str, rid: str, on: str = "") -> int:
     """The code snapshot of a queued run (`--on`), taken by its wrapper once it holds its GPUs: the record is what runs (12-22)."""
     d = exp(e)
-    add(d / "jobs.jsonl", {"run_id": rid, "event": "snapshot", **({"on": [on]} if on else {}), "code_rev": snapshot(d, d / "runs" / rid.rsplit("-", 1)[1])})
+    at = code_at()                                            # before code_rev: an edit made while it waits for its turn is in both
+    add(d / "jobs.jsonl", {"run_id": rid, "event": "snapshot", **({"on": [on]} if on else {}), "code_rev": code_rev(d, (d / "runs" / rid.rsplit("-", 1)[1] / "cmd.txt").read_text()),
+                             **({"code_at": at} if at else {})})
     tell_partner(e)
     return 0
 
@@ -1094,6 +1139,8 @@ def choose(rid: str, pick: str, why: str, test: str, blockers: dict) -> int:
         return die(f"resolve every blocker and only those ({', '.join(sorted(ids)) or 'none'}): {miss}")
     with open("process/decisions.lock", "a") as lk:     # read, check and append as one (two sessions at once)
         fcntl.flock(lk, fcntl.LOCK_EX)
+        if why_not := not_answerer():                    # a lead that opened while this one waited
+            return die(why_not)
         had = review.rows_answering().get(rid)
         if had:
             return die(f"review {rid} already answered: {json.dumps(had)[:400]}")
@@ -1122,8 +1169,8 @@ def main(a: list) -> int:
     e = next((x for x in (r[:r.index("--")] if "--" in r else r) if re.fullmatch(r"E-\d+", x)), "")
     if e and c in ("log", "budget", "run", "result", "close", "ideas", "prior") and (why := not_yours(c, e)):
         return die(why)
-    if c == "choose" and (mine() or not_lead()):
-        return die('the project reviews are the lead\'s to answer; what you want it to weigh: `lab.py tell lead "<text>"`')
+    if c == "choose" and (why := not_answerer()):
+        return die(why)
     if c == "new" and r:
         g, b = opt("--goal", ""), opt("--budget")
         if not g or b is None:

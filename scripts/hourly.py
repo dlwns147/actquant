@@ -481,7 +481,9 @@ def unheard(act: list) -> str:
     except (OSError, ImportError, AttributeError):
         return ""
     ts = hook.tracks(".")
-    says = [s for n in ("", *ts) if (s := silent(hook, hook.lease(hook.track_file(".", n) if n else "process/owner.json"), n, [x.strip() for x in act if hook.act(x.strip()) and hook.to(ts, x.strip()) in (n, "*")]))]
+    st = hook.stand(".")                                  # the track that answers for a lead that is gone: the lead's lines count there
+    says = [s for n in ("", *ts) if (s := silent(hook, hook.lease(hook.track_file(".", n) if n else "process/owner.json"), n, [
+        x.strip() for x in act if hook.act(x.strip()) and (hook.to(ts, x.strip()) in (n, "*") or n and n == st and hook.to(ts, x.strip()) == "" and not x.startswith(("TOLD", "IDLE since")))]))]
     return f"{hook.QUIET} {'/'.join(Path.cwd().parts[-2:])}: {'; '.join(says)} -> 그 창을 확인해 주세요" if says else ""
 
 

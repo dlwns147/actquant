@@ -8,11 +8,11 @@ import json, sys, os, glob, collections, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.append(os.path.join(HERE, '..', '..', 'E-0194', 'code'))
 import mk115b as B
 Q, CAP, T0, TE, X, M, WIN, blk, NR = B.Q, B.CAP, B.T0, B.TE, B.X, B.M, B.WIN, B.blk, B.NR; B3, B2, PB = 851968, 598016, 6997856; INF = 1 << 30
-assert (CAP, T0, M, WIN) == (8192, 7392, 60245344, 8388608); R = Q.A + 'E-0197/specs/'; E = Q.A + 'E-0197/out/'; ARMS = ('PF', 'PE', 'AL')
+assert (CAP, T0, M, WIN) == (8192, 7392, 60245344, 8388608); R = Q.A + 'E-0197/specs/'; E = Q.A + 'E-0197/out/'; ARMS = ('PF', 'PE', 'AL', 'QF', 'QL', 'HP')      # QF, QL = PF, AL with the second sampling seed (seed + 1,000,003, as E-0194 step 113c)
 rd = lambda n: json.load(open(R + n + '.json')); old = lambda n: json.load(open(B.R + n + '.json'))
 def spare(p, n=CAP, m=M): N = blk(p + n); return N, max(0, min(N, (m - PB - WIN - N * B2) // (B3 - B2)))
 def place(a, p):
-    N, m = spare(p); assert N - m >= blk(p); return [0, m] if a == 'PF' else [N - m, INF]
+    N, m = spare(p); assert N - m >= blk(p); return [0, m] if a[1] == 'F' else [N - m, INF]
 def sim(j, pb, p, end, m, b=None):
     """{n: (signed blocks, bytes)}, closed formula written apart from joint197.Row"""
     if j != 'SPb': return {n: v and (v[1], v[2]) for n, v in B.sim(j, pb, p, end, m).items()}
@@ -27,7 +27,7 @@ def check(q, rows, pb=PB):
         o.append(f"{x['rid']}: 3-bit blocks {m.get('blk')}, prompt {p}, {la - p} tokens, signed blocks at the end {F[la][0]} of {blk(la)}, largest ledger {max(v[1] for v in F.values())} of {m['M']}")
     return '\n  '.join(['ledger and signed blocks equal the formula at every token'] + o)
 def out(n, rows): json.dump(dict(plan='HX1017', cmp='HX1017_u2', mode='gen', pb=PB, kv2='signed', cvt='slope', rows=rows), open(R + n + '.json', 'w')); print(n, len(rows), 'rows')
-def parts(a): return [f'{a}_{k:02d}' for k in range(7)]
+def parts(a): return [f'{a}_{k:02d}' for k in range(4 if a == 'HP' else 7)]
 def nat(a):
     for n in parts(a):
         f = E + n + '.jsonl'; open(f + '.info.json'); S = {x['group']: x for x in rd(n)['rows']}; G = {r['group']: r for r in Q.slim(f)}; assert set(G) == set(S), n
@@ -36,6 +36,18 @@ def smoke():
     s = old('s115c')['rows']; p = len(s[0]['prompt_ids']); F = Q.FAR; b0 = blk(p); H = s[3]['hist']; assert len(H) == 3300 and b0 >= 3; print('text', s[0]['group'], 'prompt', p, 'blocks', b0, 'its spare by the rule (N, m)', spare(p))
     def g(i, j, b, n, h=()): m = {k: v for k, v in s[0]['meta'].items() if k not in ('L', 'blk')}; m.update(arm='s' + j, j=j, M=F, last=p + n, **({'blk': b} if b else {})); return dict(s[0], rid=f'{i}_{j}', hist=list(h), t_b=max(1, len(h)), n_end=n, meta=m)
     out('s197', [g(0, 'SPb', [0, 0], 1200), g(1, 'SPb', [0, INF], 1200), g(2, 'SPb', [0, 3], 1200), g(3, 'SPb', [b0 + 3, INF], 3400, H), g(4, 'SPs', None, 1200), g(5, 'LzO', None, 1200)])
+def smokeb():
+    """partner p5's arm: the prompt's own attention apart from the stored widths. Rows: 0 PE's kind of storage, prompt read with 3 blocks at 3 bit; 1 the same with none = 2 the plain rule; 3 stored prefix 3 and read 3 = 4 the plain prefix rule; 5 = 0 again"""
+    s = rd('s197')['rows']; g = lambda i, b, pre: dict(s[0], rid=f'{i}_b', meta=dict(s[0]['meta'], j='SPb', blk=b, **({} if pre is None else {'pre': pre}))); L = [blk(len(s[0]['prompt_ids'])) + 3, INF]
+    out('s197b', [g(0, L, 3), g(1, L, 0), g(2, L, None), g(3, [0, 3], 3), g(4, [0, 3], None), g(5, L, 3)])
+def sameb():
+    a = [json.loads(l) for l in open(E + 's197b.jsonl')]; e = lambda i, k: a[i]['gen'] == a[k]['gen'] and a[i]['st'] == a[k]['st']; print(check(np.load(E + 's197b.jsonl.j107.npz'), rd('s197b')['rows']))
+    old_ = {r['rid']: r for r in map(json.loads, open(E + 's197.jsonl'))}['2_SPb']; n = min(len(old_['st']), len(a[4]['st'])); T = [('read at 0 blocks = plain rule', e(1, 2)), ('stored and read 3 = plain prefix', e(3, 4)), ('repeat', e(0, 5)), ('read at 3 differs from read at 0', not e(0, 1)), ('read at 3 differs from stored 3', not e(0, 3)), ('plain prefix = joint197.py of the first smoke', a[4]['st'][:n] == old_['st'][:n])]
+    [print(t, 'PASS' if v else 'FAIL') for t, v in T]; return sum(not v for _, v in T)
+def goh():
+    """HP: 210 puzzles, stored as PE, the prompt's own attention as PF"""
+    P = [x for n in parts('PE') for x in rd(n)['rows'] if x['meta']['task'] == 'zebra']; F = {x['group']: x['meta']['blk'][1] for n in parts('PF') for x in rd(n)['rows']}; assert len(P) == 210
+    P = [dict(x, rid=x['group'] + '_HP', meta=dict(x['meta'], arm='HP', pre=F[x['group']])) for x in P]; [out(n, P[k::4]) for k, n in enumerate(parts('HP'))]
 def prefix():
     S = rd('s197')['rows']; r = {x['rid']: x for x in Q.slim(E + 's197.jsonl')}; o = []
     for i in (2, 3): h = r[S[i]['rid']]['gen']; n = min(1000, len(h) - 100) if i == 2 else min(3350, len(h) - 20); assert n > 300; o.append(dict(S[i], rid=S[i]['rid'] + '_f', hist=h[:n], t_b=n))
@@ -51,7 +63,7 @@ def same():
     return bad
 if __name__ == '__main__':
     cmd, arms = sys.argv[1], sys.argv[2:]; os.makedirs(R, exist_ok=True); os.makedirs(E + 'results', exist_ok=True)
-    if cmd in ('smoke', 'prefix', 'same'): sys.exit(1 if globals()[cmd]() else 0)
+    if cmd in ('smoke', 'prefix', 'same', 'smokeb', 'sameb', 'goh'): sys.exit(1 if globals()[cmd]() else 0)
     if cmd == 'scheck': [print(n, check(np.load(E + n + '.jsonl.j107.npz'), rd(n)['rows']), 'PASS') for n in ('s197', 's197f')]; sys.exit()
     assert set(arms) <= set(ARMS) and arms, __doc__
     for a in arms:
@@ -63,7 +75,7 @@ if __name__ == '__main__':
                 for x in d['rows']:
                     p = len(x['prompt_ids']); b = place(a, p); N, m = spare(p); F = sim('SPb', PB, p, p + CAP, M, b); assert x['meta']['M'] == M and x['n_end'] == CAP and None not in F.values(); U.append(max(v[1] for v in F.values())); V.append((x['meta']['task'], p, blk(p), m))
                     assert F[p + CAP][0] == N - m == B.sim('LzO', PB, p, p + CAP, M)[p + CAP][1]      # AL's own number of 2-bit blocks at the last token
-                    o.append(dict(x, rid=x['group'] + '_' + a, meta=dict({k_: v for k_, v in x['meta'].items() if k_ != 'L'}, arm=a, j='SPb', blk=b)))
+                    m_ = {k_: v for k_, v in x['meta'].items() if k_ != 'L'}; m_.update(dict(arm=a, j='LzO') if a == 'QL' else dict(arm=a, j='SPb', blk=b)); o.append(dict(x, rid=x['group'] + '_' + a, seed=x['seed'] + 1000003 * (a[0] == 'Q'), meta=m_))
                 out(f'{a}_{k:02d}', o)
             for t in ('math', 'zebra'): v = np.array([y[1:] for y in V if y[0] == t]); print(a, t, len(v), 'prompt tokens / its blocks / spare blocks m, min median max:', *[(int(c.min()), int(np.median(c)), int(c.max())) for c in v.T], '| whole prompt inside m: %d' % (v[:, 2] <= v[:, 1] + 0).sum() if 0 else '| whole prompt inside m: %d' % (v[:, 1] <= v[:, 2]).sum())
             print(a, 'largest ledger', max(U), 'of', M, 'unused median', M - sorted(U)[len(U) // 2])
@@ -75,7 +87,7 @@ if __name__ == '__main__':
         elif cmd == 'force':      # on the host, after all natural parts; partner p1: a replay keeps the batch size (padded with copies) and the kind of card of its own natural run; AL's forced answers are built again the same way from its natural texts on file
             from tokenizers import Tokenizer
             T = Tokenizer.from_file(Q.A + 'models/q35_4b_w4awqclipstd_bf16/tokenizer.json'); tail = lambda m: [TE] + T.encode('\n\n{\n    "reasoning": "As worked out above.",\n    "solution": {\n        "House 1": {\n            "' + m['gold']['header'][1] + '": "', add_special_tokens=False).ids; G = collections.defaultdict(list); V = collections.defaultdict(list); nz = 0
-            for k in range(7):
+            for k in range(len(parts(a))):
                 f = (B.E + f'd15AL_{k:02d}' if a == 'AL' else E + f'{a}_{k:02d}') + '.jsonl'; J = {x['group']: x for x in (old(f'bd15AL_{k:02d}') if a == 'AL' else rd(f'{a}_{k:02d}'))['rows']}; card = (json.load(open(f + '.info.json'))['gpu'], len(J)); seen = 0
                 for r in Q.slim(f):
                     x = json.loads(json.dumps(J[r['group']])); h = list(r['gen']); seen += 1; assert r['seed'] == x['seed'] and (r['stopped'] or len(h) == CAP); x['meta'].update(src=os.path.relpath(f, Q.A), arm85=a); src = r['group']

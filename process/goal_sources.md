@@ -218,3 +218,9 @@
 - 2026-12-26 08:4x user (track kv): "기존 KV 동적할당 연구, 베이스라인들을 측정했나?" -> reading: the published dynamic KV methods must be measured as baselines on our benchmark, whole, not only their parts [for: track kv; question + direction]
 
 - 2026-12-26 08:4x user: "이거하는거랑 별개로 우리만의 score, 탐색 방법이 뭔데" / "그니까 그걸 찾는 거는 왜 진행안함" -> reading: finding OUR OWN score and search method for the joint KV + state allocation must run now, in parallel with the benchmark, not after it [for: D1; direction, how to work]
+
+- 2026-12-26 18:5x user (track kv): "왜 또 배분 바꿔보고 측정하는 일을하고있지? 이게 진짜 필요한일인가? 근본적인 원인이나 해결책을 위해서 하는거임?" -> reading: comparing one more allocation is not wanted as the main line; the work must go at the root cause (how KV error becomes a wrong or missing answer) and at a solution that follows from it [for: track kv; question + how to work]
+
+- 2026-12-26 18:33 user: "글고 강제로 끊어서 채점하는게 올바른 비교용인가?" / "그니까 원본 모델이 어느정도까지 길이를 내놓고 답을 내놓은지에 대해서 나누고 그거를 비교하는게 낫지 않나?" -> reading: compare arms inside groups made by how many tokens the uncompressed original needs before it answers (repeats 12-25: split by the original's length); the forced end is not the main score [for: D1; how to work]
+
+- 2026-12-26 18:4x user: "그리고 score 로는 gradient 기반을 계속 쓰나? JSD나 다른 방법에 대해서도 고려하고 있나?" -> reading: keep JSD and non-gradient scores open as candidates for the score, not only the gradient family (CHARTER 3 excluded J variants as metric; the user's question reopens it for discussion) [for: D1; question + direction]

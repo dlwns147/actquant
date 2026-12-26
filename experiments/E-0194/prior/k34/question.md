@@ -1,0 +1,2 @@
+Method: Measure, instead of a gradient price or a mean KL / JSD, the probability lost at tokens the exact model is sure of when one recurrent-state head carries the codec's own full-size write errors through a calibration text, add these losses over heads inside each text with equal weight per text, and choose head bit widths by an integer program under a byte cap
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

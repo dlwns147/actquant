@@ -1,0 +1,1 @@
+Question: At a fixed memory, can the damage of storing a KV block at a lower width be predicted without accuracy as (its rounding error) x (how strongly later tokens read it) x (how long it stays at that width), well enough to order static and lowered-when-full KV plans, and to derive which block to lower and when?

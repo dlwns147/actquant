@@ -159,7 +159,11 @@ def ask(d: Path, kind: str, u: dict, ts: list) -> str:
         out.append(f"The plan, before the first GPU run: experiments/{e}/plan.md" + (f"; the blind authors' ideas it rests on: experiments/{e}/ideas/{r.name}/*/answer.md" if r else "") + (f"; the comparison with published work: experiments/{e}/prior/{k.parent.name}/answer.md" if k else "") +
                    ". The researcher waits for this answer.")
     if u["code"]:
-        out.append("New or changed code behind a GPU run: " + ", ".join(f"{r} ({h:g} GPU-h)" for r, h in u["code"]) + " (code.tgz of the run; compare with the run before).")
+        kept = lambda r: (f"code_at {runs[r]['code_at'][:12]}" if runs[r].get("code_at") else "its code.tgz" if (d / "runs" / r.rsplit("-", 1)[1] / "code.tgz").is_file()
+                          else "its code was not kept: read code/ as it is now, and say so")
+        out.append("New or changed code behind a GPU run: " + ", ".join(f"{r} ({h:g} GPU-h, {kept(r)})" for r, h in u["code"])
+                   + f". Read what ran at its code_at: `git show <code_at>:./experiments/{e}/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/{e}/code` "
+                     "(the same for another investigation's code/ that the command calls).")
     if u["ended"]:
         out.append("Ended runs, read their raw outputs first:\n" + "\n".join(f"- {r} {runs[r].get('status')}{'' if kind == 'close' else ': ' + (runs[r].get('note') or '')} | log {runs[r].get('log')}" for r in dict.fromkeys(u["ended"])))
     if u["results"]:

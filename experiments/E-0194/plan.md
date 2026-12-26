@@ -980,3 +980,23 @@ price127.py = price103 + plain coding error of the exact state after every 64th 
 Reading, slip as before: DEPLOYED ERROR if slip(P32) - slip(W32) has its paired interval above 0; PLACES if P32's interval against W32 lies within +-5; else OPEN. DB7 stays an arm of any generation run.
 If W32 misses HX1017: before 'structure and closing' is blamed, compare W16b and a price with equal weight per window (two windows, w07 and w17, give 82 % of the summed benefit; without them 48 widths change).
 Forecast: P32 22, so PLACES. Budget 3 GPU-h.
+
+## Step 128: equal weight per window (named in step 127 before its output; rule frozen 12-26 18:2x, before the plan is built)
+Step 127 read DEPLOYED ERROR (W32 18.8, P32 24.1) and W32 still misses HX1017 (7.0). Before the objective is blamed: two of the 32 windows give 82 % of W32's summed benefit. Plan E32 = W32's deployed price, each window divided by its own total benefit (sum over heads of cost at 2 bit minus cost at 8 bit), then the mean, integer program, 7 MB; slip as before. One arm, no other weightings will be tried.
+Reading: ENOUGH if slip(E32) - slip(HXp) has its upper end < 5; WEIGHTS HELP if E32 - W32 has its interval below 0; NOT THE WEIGHTS else: the sum over windows is not what is missing, and what is goes to step 121's answer (size / feedback / company).
+Forecast: E32 16, WEIGHTS HELP not shown. Budget 0.5 GPU-h.
+
+## Step 129: the published error at EVERY write (partner p62; frozen 12-26 18:3x, before any output)
+Step 127 is NOT at equal places: W32 prices the conversion and all 2,048 writes, P32 only every 64th (31 useful snapshots) and not the conversion. w07 carries 68 % of W32's benefit, 31 % of P32's. So the 5.4 points may be density of places, not the deployed error.
+price127.py with SN=1, same 32 windows, labels, adjoints. Plan D32 = conversion (index 0) + plain coding error after every write (index 2); integer program, 7 MB; the deployed channels must repeat price103's. Same widths as W32: no slip run, the error does not matter.
+Reading, slip as before: DEPLOYED ERROR if D32 - W32 has its paired interval above 0; DENSITY if its interval lies within +-3 (then the simpler price is used and the closed-loop attribution is withdrawn); else OPEN, told as such with D32 - P32.
+Forecast: D32 20, OPEN or DENSITY. Budget 4 GPU-h.
+
+## Step 130: does the MEASURED full-size loss on calibration text order the plans at all? (Codex c117 and I, blind; frozen 12-26 18:4x, before any output)
+Before 768 x 5 single-head measurements: the ceiling of such a score. If the measured loss of WHOLE plans on the calibration text does not order them as the puzzle answers do, no way of adding heads can.
+inject130.py = inject121d.py on the 32 WikiText windows (w122, w125; s = 512, 2,048 tokens): the price's own error trajectories at full size, all heads of twelve 7 MB plans whose slip on the 96 puzzles is on file (HX1017, A2, E32, W32, W16b, DB7, P32, V32, I7, G7, V7, O7, C7: thirteen), and I7's widths in the 55 alone and in the 57 alone.
+Measure M = probability lost at the text's own next tokens the exact run gives p >= .99, x 100, mean over windows of equal weight. Rivals on the same windows, same plans: the gradient price with equal weight a window (E32's), and the mean KL.
+Reading: ORDERS if Spearman(M, puzzle slip) >= .8 AND HX1017 is among the best two by M. BETTER THAN THE GRADIENT only if its Spearman is higher than the gradient price's by >= .1 with the interval (windows, bootstrap) above 0. SEES THE 55 if M of the 55 is over twice that of the 57 with the ratio's interval above 1.
+KILLED on WikiText if HX1017 is not among the best four or Spearman < .5: then the calibration text lacks the content, not the formula: no single-head sweep is run.
+Limits: plans E32, W32, P32, V32, W7, V7 were built on these windows (in-sample for the gradient, which helps the rival, not M). Slip is fixed text; no generation. No benchmark text enters M.
+Forecast: Spearman .75, HX1017 third. Budget 7 GPU-h (step 121 took about 10 min a window).

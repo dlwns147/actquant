@@ -1,0 +1,42 @@
+slurmstepd-n97: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n97: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA L40S (UUID: GPU-cec119ca-bed0-10e1-2d4e-b4ae75659852)
+PF_00 ledger PASS
+PF_01 ledger PASS
+PF_02 ledger PASS
+PF_03 ledger PASS
+PF_04 ledger PASS
+PF_05 ledger PASS
+PF_06 ledger PASS
+e35_PF_0 ledger PASS
+e35_PF_1 ledger PASS
+f_PF_0 ledger PASS
+f_PF_1 ledger PASS
+f_PF_2 ledger PASS
+f_PF_3 ledger PASS
+f_PF_4 ledger PASS
+f_PF_5 ledger PASS
+PF 410 texts, replaced 2 not stopped 247
+PF forced 250 right 52.0 % number, answers not closed {'math': [173, 0], 'zebra': [77, 0]}
+PE_00 ledger PASS
+PE_01 ledger PASS
+PE_02 ledger PASS
+PE_03 ledger PASS
+PE_04 ledger PASS
+PE_05 ledger PASS
+PE_06 ledger PASS
+e35_PE_0 ledger PASS
+e35_PE_1 ledger PASS
+e35_PE_2 ledger PASS
+f_PE_0 ledger PASS
+f_PE_1 ledger PASS
+f_PE_2 ledger PASS
+f_PE_3 ledger PASS
+f_PE_4 ledger PASS
+f_PE_5 ledger PASS
+f_PE_6 ledger PASS
+PE 410 texts, replaced 5 not stopped 281
+PE forced 284 right 52.5 % number, answers not closed {'math': [183, 0], 'zebra': [101, 0]}
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

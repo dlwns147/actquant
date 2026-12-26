@@ -96,21 +96,33 @@ def to(ts: dict, ln: str) -> str:
 
 def news(r: str, seen: str, who: set) -> str:
     """Act lines of process/check_news.txt (a review to answer, a failure) not yet given to this session, once each: those of its roles (`who`:
-    "" the lead, a track's name); the lead also gets those of a track that has no session, but not the words said to it. Only the lines given
+    "" the lead, a track's name, STAND the lead's while it has no session); the lead also gets those of a track that has no session, but not the words
+    said to it, and the other way round. Only the lines given
     are marked, whole (seen: the session's own file, so a dead session never takes a line from a live one); a partly written file loses
     nothing, it only delays."""
     f = os.path.join(r, "process", "check_news.txt")
     try:
         ts, lost = tracks(r), {}
-        lines = []
+        lines, rest = [], []
         for ln in (x.strip() for x in open(f, errors="replace").read().splitlines()[1:]):
             t = to(ts, ln) if act(ln) else None
             if t is not None and (t == "*" or t in who):
                 lines.append(ln)
-            elif t and t in ts and "" in who and not ln.startswith(("TOLD", "IDLE")) and not lives(lease(track_file(r, t))):
+            elif t == "" and STAND in who and not ln.startswith(("TOLD", "IDLE since")):
+                lines.append(ln)
+                lost[ln] = ""
+            elif t and t in ts and who & {"", STAND} and not ln.startswith(("TOLD", "IDLE")) and not lives(lease(track_file(r, t))):
                 lines.append(ln)
                 lost[ln] = t
+            else:
+                rest.append(ln)
         told = set(open(seen).read().splitlines()) if os.path.exists(seen) else set()
+        gone = (told & set(rest)) - set(lines)            # given to this session while it stood in, another's now: said again if it comes back here unanswered
+        if gone:
+            told -= gone
+            with open(f"{seen}.tmp{os.getpid()}", "w") as o:
+                o.write("\n".join(sorted(told)) + "\n")
+            os.replace(f"{seen}.tmp{os.getpid()}", seen)
     except OSError:
         return ""
     give, size = [], 0
@@ -130,7 +142,8 @@ def news(r: str, seen: str, who: set) -> str:
     except OSError:
         return ""
     return "From the hourly check (process/check_news.txt), act on it now, before going on:\n" + "\n".join(
-        ln + (f"\n  (track {lost[ln]} has no session now: write this in the notebook and tell the user; its research waits for its session)" if ln in lost else "") for ln in give)
+        ln + ("" if ln not in lost else f"\n  (track {lost[ln]} has no session now: write this in the notebook and tell the user; its research waits for its session)" if lost[ln] else
+              "\n  (the project's lead has no session now: this is yours to answer until one is open again; its own research waits)") for ln in give)
 
 
 def quiet(own: str) -> list:
@@ -153,6 +166,7 @@ def quiet(own: str) -> list:
 
 
 LEASE_H = float(os.environ.get("KIT_OWNER_LEASE_H", "3"))
+STAND, STAND_H = "=", float(os.environ.get("KIT_STAND_H", "1"))
 
 
 def born_at(pid) -> str:
@@ -261,6 +275,21 @@ def held(r: str, pid: int, sid: str) -> set:
     return out
 
 
+def stand(r: str) -> str:
+    """The track whose session answers what is the lead's while no lead is there ("" = none): the oldest of those with a live session, once the lead's
+    window is gone and its lease STAND_H old (qtopics 12-26: the lead was closed, two reviews and two checks reached nobody for nine hours). Read from
+    the leases, written nowhere: a lead that opens again has everything back at once."""
+    cur, ts = lease(os.path.join(r, "process", "owner.json")), tracks(r)
+    if lives(cur) or time.time() - float(cur.get("renewed") or 0) < STAND_H * 3600:
+        return ""
+    try:                                                  # this hook is live in every project at once, its lab.py only from the next hourly sync
+        if "def stands(" not in open(os.path.join(r, "scripts", "lab.py")).read():
+            return ""
+    except OSError:
+        return ""
+    return next((n for n in sorted(ts, key=lambda n: (ts[n].get("since") or 0, n)) if lives(lease(track_file(r, n)))), "")
+
+
 def claim(r: str, pid: int, sid: str) -> set:
     """held(), with its leases renewed under the lock every taker uses."""
     import fcntl
@@ -279,7 +308,7 @@ def owned(r: str, sid: str, pid: int, give) -> str:
     <root>/process/owner.json {host, sid, pid, renewed} is read, taken and used under one lock. It stays with its Claude Code process
     while that lives (after /clear too); another session takes it, after its own first turn, only when that process is gone (same host)
     or its lease was not renewed for LEASE_H hours (another host): a second window opened to ask something takes nothing (user 12-22).
-    A session that holds a track never takes it. Only the watcher of the owner or of a track gives lines (give(roles))."""
+    A session that holds a track never takes it; one of them stands in while there is no lead (stand()). Only the watcher of the owner or of a track gives lines (give(roles))."""
     import fcntl
     f = os.path.join(r, "process", "owner.json")
     try:
@@ -291,6 +320,8 @@ def owned(r: str, sid: str, pid: int, give) -> str:
             if is_pid(cur, pid) or not (who or lives(cur)):
                 renew(f, sid, pid)
                 who.add("")
+            elif stand(r) in who:
+                who.add(STAND)
             return give(who) if who else ""
     except OSError:
         return ""

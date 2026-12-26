@@ -1,0 +1,144 @@
+START 1798271099 n94
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 59 of 59 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 503.4069426059723, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.59812593460083, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 59, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 35 [0, 65] of 63 [17, 72]; 59 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2278 slope 1.0000, V relative squared error 0.2892 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2325 slope 1.0070, V relative squared error 0.2967 slope 1.0079
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 12 times, largest relative error 3.40e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 12 times, largest relative error 0.00e+00, bit for bit 12
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 12 times, largest relative error 3.89e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 12 times, largest relative error 0.00e+00, bit for bit 12
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 22 times; ALL CHECKS PASS
+bd23XL_00 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 59 of 59 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 332.4976704120636, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.59812593460083, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 59, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 35 [0, 65] of 63 [32, 72]; 59 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2276 slope 1.0000, V relative squared error 0.2899 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2321 slope 1.0071, V relative squared error 0.2921 slope 1.0081
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.58e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 4.04e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 26 times; ALL CHECKS PASS
+bd23XL_01 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 59 of 59 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 330.13661551475525, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.59812593460083, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 59, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 35 [0, 65] of 63 [17, 72]; 59 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2276 slope 1.0000, V relative squared error 0.2895 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2308 slope 1.0070, V relative squared error 0.2952 slope 1.0083
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.39e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 4.02e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 26 times; ALL CHECKS PASS
+bd23XL_02 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 59 of 59 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 330.2583944797516, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.59812593460083, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 59, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 35 [0, 65] of 63 [19, 72]; 59 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2275 slope 1.0000, V relative squared error 0.2891 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2298 slope 1.0068, V relative squared error 0.2981 slope 1.0097
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.42e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 4.10e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 26 times; ALL CHECKS PASS
+bd23XL_03 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 58 of 58 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 323.9467713832855, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.18310022354126, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 58, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 35 [0, 65] of 63 [34, 72]; 58 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2275 slope 1.0000, V relative squared error 0.2902 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2311 slope 1.0069, V relative squared error 0.2977 slope 1.0088
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.39e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 4.12e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 17 times; ALL CHECKS PASS
+bd23XL_04 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 58 of 58 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 324.90730810165405, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.18310022354126, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 58, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 35 [0, 65] of 63 [25, 72]; 58 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2275 slope 1.0000, V relative squared error 0.2898 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2313 slope 1.0067, V relative squared error 0.2944 slope 1.0080
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.39e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.99e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 23 times; ALL CHECKS PASS
+bd23XL_05 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 58 of 58 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 318.2861840724945, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.18310022354126, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 58, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 35 [0, 65] of 63 [25, 72]; 58 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2276 slope 1.0000, V relative squared error 0.2893 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2322 slope 1.0070, V relative squared error 0.2975 slope 1.0094
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.39e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.79e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 15 times; ALL CHECKS PASS
+bd23XL_06 ok
+XL 0 ended inside the thinking
+XL forced 270
+d123_XL_0 54 rows
+d123_XL_1 54 rows
+d123_XL_2 54 rows
+d123_XL_3 54 rows
+d123_XL_4 54 rows
+[j107] second arena: BF16, 9216 tokens a row, 15.2 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 54 of 54 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 304.85172629356384, "steps": 8191, "rows": 54, "MF": 54, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 32.522998332977295, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 54, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 18 [15, 65] of 58 [57, 72]; 54 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2279 slope 1.0000, V relative squared error 0.2894 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2330 slope 1.0071, V relative squared error 0.2956 slope 1.0077
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 7 times, largest relative error 3.34e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 7 times, largest relative error 0.00e+00, bit for bit 7
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 7 times, largest relative error 3.72e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 7 times, largest relative error 0.00e+00, bit for bit 7
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 14 times; ALL CHECKS PASS
+d123_XL_0 ok
+[j107] second arena: BF16, 9216 tokens a row, 15.2 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 54 of 54 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 304.58528208732605, "steps": 8191, "rows": 54, "MF": 54, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 32.522998332977295, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 54, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 18 [15, 65] of 58 [57, 72]; 54 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2276 slope 1.0000, V relative squared error 0.2894 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2319 slope 1.0072, V relative squared error 0.2939 slope 1.0097
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.37e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.94e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 14 times; ALL CHECKS PASS
+d123_XL_1 ok
+[j107] second arena: BF16, 9216 tokens a row, 15.2 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 54 of 54 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 306.73700189590454, "steps": 8191, "rows": 54, "MF": 54, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 32.522998332977295, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 54, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 18 [15, 65] of 58 [57, 72]; 54 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2277 slope 1.0000, V relative squared error 0.2896 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2321 slope 1.0072, V relative squared error 0.2971 slope 1.0080
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.40e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 4.11e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 15 times; ALL CHECKS PASS
+d123_XL_2 ok
+[j107] second arena: BF16, 9216 tokens a row, 15.2 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 54 of 54 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 308.4170038700104, "steps": 8191, "rows": 54, "MF": 54, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 32.522998332977295, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 54, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 18 [15, 65] of 58 [57, 72]; 54 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2276 slope 1.0000, V relative squared error 0.2892 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2310 slope 1.0067, V relative squared error 0.2908 slope 1.0084
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 6 times, largest relative error 3.37e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 6 times, largest relative error 3.71e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 17 times; ALL CHECKS PASS
+d123_XL_3 ok
+[j107] second arena: BF16, 9216 tokens a row, 15.2 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 54 of 54 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 308.3293387889862, "steps": 8191, "rows": 54, "MF": 54, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 32.522998332977295, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 54, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 18 [15, 65] of 58 [57, 72]; 54 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 78397440 B; 3 -> signed 2 bit (slope) K relative squared error 0.2277 slope 1.0000, V relative squared error 0.2896 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2313 slope 1.0070, V relative squared error 0.2978 slope 1.0098
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.38e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.69e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 16 times; ALL CHECKS PASS
+d123_XL_4 ok
+bd23XL_00 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+bd23XL_01 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+bd23XL_02 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+bd23XL_03 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+bd23XL_04 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+bd23XL_05 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+bd23XL_06 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_XL_0 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_XL_1 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_XL_2 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_XL_3 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d123_XL_4 ledger, 2-bit and dropped blocks equal the formula at every token PASS; dropped blocks at the end, median 0
+d23XL 410 texts, replaced 0 not stopped 268
+XL forced 270 right 58.9 % number, answers not closed {'math': [192, 0], 'zebra': [78, 0]}
+XL GRADED
+EXIT 0 1798275323

@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b186-84aa-7ec0-94fe-4aa9d24ecadc
+session id: 01a2b1bd-77b4-7ad2-b2bc-1104b94d6689
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -34,11 +34,15 @@ At a small cap (60 MB of KV and recurrent state, 8,192 new tokens, hard maths an
 - In a language model with a fixed cache budget, a static rule uses each key-value cache block’s position to choose its precision. It spends spare capacity on higher precision for the prompt and earliest generated tokens and uses lower precision for later blocks.
 
 # New notebook text
-- 2026-12-26 17:38 run E-0197-r4 started (13 GPU x 0.4 h, code 881ea1efb82cdf18): enforced end of PF and PE (534 texts) and the 7 texts that ended inside the thinking, own batch size and card [gs14: 0 of 8 GPUs free, 13 needed; 2 of ours wait there]
-- 2026-12-26 17:45 Partner p4 read whole and taken before any grade of PF or PE: read197.py adds the table early right / late right / wrong for each pair, natural and enforced; extra right answers = pairs where one arm alone is right, put to the time the winner ended. On file it gives p4's counts: of AL's 46 extra natural answers over AS 20 end before and 26 after the first lowering (+4.9 [2.7, 7.3], +6.3 [3.2, 9.5]); enforced +0.7 [0.0, 1.7] and +3.7 [0.2, 7.1]. So my 16:40 reading '44 of 46 before anything is lowered' was mostly the same answers given sooner: withdrawn. For PF and PE this table is what is read for the place, not the earlier split; the verdict is unchanged.
+- 2026-12-26 18:28 run E-0197-r7 started (14 GPU x 0.32 h, code 6b64eea357f5e9db): second seed, natural: QF (static prefix) and QL (lowered when full), 7 parts each [gs14: 0 of 8 GPUs free, 14 needed]
+- 2026-12-26 18:29 Candidate next step, not started: WHY first blocks beat last ones at the same bytes. Two readings differ: the PROMPT must stay readable (puzzle prompts are 4 to 8 of the 7 to 16 blocks held at 3 bit), or the EARLY OWN tokens / early time matters. Cheapest intervention, 210 puzzles: 3 bit on the prompt blocks only, the spare rest on the LAST blocks (same bytes as PF and PE). Near PF = the prompt; near PE = own early tokens. Maths cannot tell (prompts of 0 to 5 blocks, median 0). Needs a two-interval rule in the driver; waits for the partner's reading of r6 and the second seed.
+- 2026-12-26 18:30 Partner p5 read whole: OPEN is right, r7 goes on. TAKEN: its intervention HP (prompt read as in PF, everything stored as in PE) in place of my prompt-only arm as the next step, because mine would change reading and storage together; and its count that 13 puzzles can afford only 7 of 8 prompt blocks. Built as joint197b.py (joint197.py untouched: queued jobs read it). Rule frozen in plan.md, smoke now.
+- 2026-12-26 18:30 run E-0197-r8 started (1 GPU x 0.2 h, code 2827da16b3654654): smoke of the arm that reads the prompt at 3 bit and stores it at 2 bit [gs14: 0 of 8 GPUs free, 1 needed]
+- 2026-12-26 18:35 User 18:5x asked why allocations are being varied and measured again and whether that serves a root cause or a solution. Honest answer: mostly not. PF was needed (it took away the claim 'dynamic beats static'); HP only splits a gap between two static plans and gives no rule: smoke cancelled before it ran (r8), arm SET ASIDE. The second seed (r7) stays: it closes the user's own criterion against the best static; no arm after it. Next to be worked out, no new allocation arm: one error model, damage = error of a block x how much later tokens read it x how long it stays at that width, taken from replays of fixed texts, that must order the arms already measured (AL, PF, PE, AS, AP; E-0196's D, S, F) without accuracy; first the room: at 60 MB lowering when full already equalled 3 bit all the way in E-0194 step 106, so a better allocation has little to win there.
+- 2026-12-26 18:39 prior k4 read whole (Codex GO, Claude GO; size of the loss unknown). PUBLISHED, never ours: read strength x rounding error as block price (Geodesia-KV 2608.23599 Eq. 3, RDKV 2605.08317 Eq. 6, PM-KVQ 2505.18610 gradient x error), lowering when full (PM-KVQ), profiled demotion order (Downshift 2612.18060). Not found: a check that such a price orders static and lowered-when-full plans, or a forecast of remaining exposure. Rivals owed: PM-KVQ's gradient price, Geodesia's mass x error, Downshift's profiled order. TAKEN from Codex: MEAN read strength x duration, since summed attention x duration counts exposure twice; reads known afterwards (oracle) and reads forecast at decision time are kept apart. r8 'failed' = my own cancel, nothing ran.
 
 codex
 none
 tokens used
-3,611
+4,190
 none

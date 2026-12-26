@@ -29,7 +29,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   memory, a stack only one machine has), said in the notebook. Free GPUs buy another useful question, design or first test, never more
   seeds or settings of a test that ran; more seeds and settings come when a result is worth claiming.
 - Every GPU run starts with `python3 scripts/lab.py run E-NNNN --gpus N --hours H --note "<what it tells>" -- <cmd>` (detached, with
-  code snapshot and provenance; refused past the budget: `lab.py budget E-NNNN <GPU-h>` with a notebook line why). Never `nohup` or `&`.
+  the code kept as it is, every investigation's, in the project's git: `git show <the run's code_at in jobs.jsonl>:./experiments/...`; refused past the budget: `lab.py budget E-NNNN <GPU-h>` with a notebook line why). Never `nohup` or `&`.
   GPUs: only those this machine's block of process/sites.md gives the project. Its `First GPUs:` lines are the only record of which come before the
   shared queue; which of their cards are free is only ever looked at (`python3 scripts/gpus.py`; every launch and the hourly check look by themselves), never
   remembered, written into a script or a note, or taken from an earlier look. Change the line when the user changes the order or pauses a server; a server they took away is not named or asked about.
@@ -116,6 +116,8 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   once: `lab.py tell lead "<text>"`; what the user tells it that reaches beyond the track, at once.
 - The lead has everything else, the 6-hour reviews too: a review's part about the track goes there with `lab.py tell <name> "<text>"`, as do the user's words that change the
   common goal, the GPUs or the shared code. It keeps the track in RESEARCH.md Now (`lab.py status`) and never continues its research, not when the track has no session either.
+- While the lead has no session (its window closed for an hour), the oldest track with one stands in: reviews, checks and kit steps reach it by themselves, and it answers them (`choose`, `close`, a line in those notebooks) and
+  keeps RESEARCH.md Now; what a review asks of its own work it does, the lead's research waits. A lead that opens again has all of it back.
 - `TOLD` is such a word from the other session: weigh it, act on it, no reply unless it asks. GPUs are shared by what the user said about them.
 - A window opened again with the same conversation, and one after /clear, still has its track (what ended meanwhile is read from the records); a new conversation takes it again (`lab.py track take <name>`). When the user ends the
   track: `lab.py track drop <name>`, and its investigations are the lead's.
@@ -148,5 +150,5 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: ee32b37
+- Kit: 27d16e2
 <!-- /project:kit -->

@@ -1,7 +1,7 @@
 """fid197.py: partner p1's condition for the enforced verdict. Last 128 steps before token 7,392, same text: entropy and p(</think>) in the forced run against the natural run, by arm. An arm is FAITHFUL when every text repeats bit for bit, or its mean entropy change has 0 inside its interval and differs from no other arm's beyond the interval"""
 import json, glob, os, numpy as np
 A = '/data-store1/leesangjun/SSD/SJ/actquant_rloop/'; T0 = 7392; rng = np.random.default_rng(0); nat = {}; V = {}
-for a in ('AL', 'PF', 'PE'):
+for a in ('AL', 'PF', 'PE', 'QL', 'QF', 'HP'):
     v = []
     for f in sorted(glob.glob(A + f'E-0197/out/f_{a}_[0-9].jsonl')):
         for r in map(json.loads, open(f)):
