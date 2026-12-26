@@ -1,0 +1,17 @@
+START 1798304115 n98
+[j107] second arena: BF16, 18432 tokens a row, 25.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 739.7595386505127, "steps": 16383, "rows": 45, "MF": 45, "Tmax": 18432, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 43.81029033660889, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}
+[j107] PMK: rows 45, largest ledger 97404768 B (budget 98510688 to 98510688; largest share 0.9888), first 2-bit block 9600 [9600, 9600], 2-bit blocks at the end 0 [0, 139] of 38 [9, 139]; PM-KVQ {'fin': [2, 2, 2, 2, 2, 2, 2, 2], 'nb': 139}, codec 6456ad4932b9a834, cached tokens at which a layer reaches 8, 4, 2 bit: 2688 [2688, 2688], 4992 [4992, 4992], 9600 [9600, 9600], relative squared error and slope of each halving {('K', 8): (2e-05, 1.0), ('V', 8): (4e-05, 1.0), ('K', 4): (0.00473, 1.0002), ('V', 4): (0.01018, 1.0004), ('K', 2): (0.11173, 1.0035), ('V', 2): (0.24634, 1.0094)}
+[j107] check PMK halved to 4 bit K: stored = drv3.fq of the stored values, first token kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check PMK halved to 4 bit V: stored = drv3.fq of the stored values, first token kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check PMK halved to 8 bit K: stored = drv3.fq of the stored values, first token kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check PMK halved to 8 bit V: stored = drv3.fq of the stored values, first token kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check PMK new block K at 16 bit: stored = drv3.fq of the exact block: 136 times, largest relative error 0.00e+00, bit for bit 136
+[j107] check PMK new block K at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 0.00e+00, bit for bit 24
+[j107] check PMK new block K at 8 bit: stored = drv3.fq of the exact block: 144 times, largest relative error 0.00e+00, bit for bit 144
+[j107] check PMK new block V at 16 bit: stored = drv3.fq of the exact block: 136 times, largest relative error 0.00e+00, bit for bit 136
+[j107] check PMK new block V at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 0.00e+00, bit for bit 24
+[j107] check PMK new block V at 8 bit: stored = drv3.fq of the exact block: 144 times, largest relative error 0.00e+00, bit for bit 144
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 95 times; ALL CHECKS PASS
+bd38P_12 ok
+EXIT 0 1798304931

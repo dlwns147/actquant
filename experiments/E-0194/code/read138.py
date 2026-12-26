@@ -19,3 +19,9 @@ r = g('D', 'P')
 if r: print('D - P (KV lowered when full against PM-KVQ as published; no claim)', q(r))
 r = g('J', 'D')
 if r: print('FROZEN 138:', 'JOINT PAYS' if r[1] > 0 else 'NOTHING IN THE STATE' if r[2] < 1.5 else 'joint OPEN', q(r))
+# partner p69, added 12-27 01:5x before any grade: right / ended counts, all items kept, by cached tokens (prompt + text) at J's first KV lowering 9,984, D's 12,672, J's state conversion 14,080
+SP = '/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/'; PL = {x['group']: len(x['prompt_ids']) for k in range(14) for x in json.load(open(SP + f'bd38S_{k:02d}.json'))['rows']}; pl = np.array([PL[k[1]] for k in I]); cb = lambda a, c: (V[a][:, 0] > 0) & (V[a][:, 1] + pl <= c); eb = lambda a, c: V[a][:, 1] + pl <= c
+for x, y in (('J', 'D'), ('D', 'S'), ('D', 'P')):
+    if x in V and y in V:
+        print('## by cached tokens', x, '/', y)
+        for nm, j in (('all', B > 0), ('maths', T), ('puzzles', ~T), ('<=4,096', B <= 4096), ('4,096-8,192', (B > 4096) & (B <= 8192)), ('8,192-16,384', (B > 8192) & (B <= 16384)), ('not in 16,384', B > 16384)): print('  %-14s %3d' % (nm, j.sum()), ' | '.join('%s: right %d / %d (%s), ended %d / %d' % (lb, cb(x, c)[j].sum(), cb(y, c)[j].sum(), q(ci(100. * (cb(x, c).astype(float) - cb(y, c))[j])), eb(x, c)[j].sum(), eb(y, c)[j].sum()) for lb, c in (('9,984', 9984), ('12,672', 12672), ('14,080', 14080), ('end', 10 ** 5))))

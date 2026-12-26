@@ -1,0 +1,2 @@
+Method: KV cache under a fixed memory cap: every block of tokens is written at 3 bit; when memory is full the oldest block after a protected prefix of m blocks is requantized to 2 bit, so that at the last token the widths equal a given good static plan (prefix 3 bit, rest 2 bit); tested against that static plan at equal memory
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

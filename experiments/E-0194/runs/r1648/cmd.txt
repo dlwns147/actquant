@@ -1,0 +1,1 @@
+env PART=RTX6000ADA EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194.sh dCG_03 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run139.sh bdCG_03'

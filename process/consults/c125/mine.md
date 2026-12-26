@@ -1,0 +1,8 @@
+# Mine, written 12-27 02:45 before reading Codex c125
+FINDING (step 104): after the state is lowered in mid-text, the damage is not there at once; it grows: .17 of the static plan's in the first 64 tokens, .37, .49, .67 at 1K to 2K tokens. KV: rounded once, the damage of a block is there in full from its first read.
+DIFFICULTY: the cost of a width is therefore a function of the tokens still to come, different for the two memories. State head h with decay per write a_h: error variance n writes after lowering V_h(n) = V_h(inf) (1 - a_h^(2n)); memory length tau_h = -1 / ln a_h. Published prices (GGA's adjoint x error, static grids, halving a layer when full) take V(inf): the static price.
+CONSEQUENCE: the static order turns round. Slow heads have the largest V(inf), so a static plan gives them bits; late in the text they reach only about 2 r / tau_h of it with r tokens left, so they are the CHEAPEST to lower late. Fast heads pay in full at once.
+SOLUTION: when memory is full, lower next the unit (state head group or KV block) with the least damage still to come per byte freed: state D_h x sum over the remaining r of (1 - a_h^(2n)) + one conversion error x its survival; KV block D_k x reads to come. Prices from calibration text, no accuracy.
+PREDICTION: at equal bytes, lowering slow heads at s does less damage over the next 512 to 2,048 tokens than lowering fast heads, though from the first token it does more. Published prices say the same order at both.
+FIRST TEST, no GPU: does sum_h D_h (1 - a_h^(2n)) / sum_h D_h with D_h, a_h on file give .17 / .37 / .49 / .67 without a fitted number?
+AGAINST: KL damage did not choose the best plan (step 114); a finer state is not better for right answers (step 135); the state gives its bytes once; r is unknown.

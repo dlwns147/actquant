@@ -1,0 +1,12 @@
+START 1798303081 n97
+[j107] second arena: BF16, 18432 tokens a row, 12.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 700.495153427124, "steps": 16383, "rows": 22, "MF": 22, "Tmax": 18432, "gpu": "NVIDIA L40S", "peak_gib": 26.578466415405273, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}
+[j107] LzJ: rows 22, largest ledger 98508800 B (budget 98510688 to 98510688; largest share 1.0000), first 2-bit block 9984 [9984, 9984], 2-bit blocks at the end 0 [0, 136] of 38 [11, 138]; state FP16 (25165824 B) at the start, converted in 2 rows, at 14080 [14080, 14080] cached tokens; 3 -> signed 2 bit (slope) K relative squared error 0.2266 slope 1.0000, V relative squared error 0.2919 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2302 slope 1.0069, V relative squared error 0.2944 slope 1.0070
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.47e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.62e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] largest |state| held in FP16 15.8
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 9 times; ALL CHECKS PASS
+bd38J_11b ok
+EXIT 0 1798303865
