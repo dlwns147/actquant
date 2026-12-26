@@ -887,3 +887,12 @@ Reading, enforced (natural beside it), paired: TIMING = mean of (AL - AS, BL - B
 Against the KIVI arms on the same items (PB = AL's twin, P8 = BL's): what the code itself is worth.
 LIMITS: KVarN blocks are read from a fake-quantised second arena, bytes by ledger; 'three layers held at 3 bit' (track kv's rule, +4.5 [0.2, 9.2] at 185 MB) does not fit here beside the state and is owed; no score of ours in any arm; one seed.
 Forecast: TIMING +1, STATE +3, code +2 on AL - PB. Budget 12 GPU-h.
+
+## Step 116: own score, does a price of the LOG-ODDS of sure answer tokens order the plans? (frozen 12-26 12:1x, before any output)
+Model of the error: a slip is a crossing, so a token's loss is not its KL but the chance that the summed change of its log-odds, over all heads, all writes and with sign, eats the margin the exact state has there. d_t = sum over heads of <adjoint of log-odds_t, error>, d ~ N(mu, sd^2) over the sure tokens; loss = E[sigmoid(m) - sigmoid(m + d)]. log p itself has slope 1 - p, almost 0 there: why the published objective cannot see these heads (mine and both priors' warning).
+Measured: price116.py (price103 with that objective), 36 puzzle texts of step 96, one switch a text so that the window of 2,048 tokens holds the whole answer, 8,785 sure tokens; weights ones and two random-sign draws. Reading: read116.py, written before output.
+Test (retrodiction, seven plans with known slip): ORDERS if Spearman >= .8 and I7, G7 are the two worst. The same rule for SQ (same tokens, one squared product a write, the published kind) and for the prices of step 103 (thinking texts).
+ ORDERS, SQ too: what matters is WHICH TOKENS are priced, not the signed model: the simple one is taken, and the choice of tokens is near LongPPL (2410.23771) and TASA (2607.00908): no claim on it by itself.
+ ORDERS, SQ not: the crossing model is kept. FAILS: first-order prices from a switch do not see it; next = where in depth and time the slip enters (intervention), not another formula.
+Limits, said before: texts are benchmark puzzles, so this validates only: no plan is built from these prices; calibration for a plan = own prompts with recall, never benchmark items. The price is of a switch at s from the exact state, the slip of a plan from the prompt on. n = 7 plans, picked by other criteria.
+Forecast: MODEL .85, SQ .7. Budget 3 GPU-h.

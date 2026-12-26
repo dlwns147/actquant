@@ -1,0 +1,17 @@
+QUEUED gs14:0 1798254298
+START 1798254298
+    x=X[i:i+B];t0=time.time();r=batch(m,x,seed);o.append(r);assert all(np.isfinite(r[k][n,SS.index(s)]).all() for k in r for n,s in C.rows),'not finite';a,b=(r['st_'+k].sum(-1) for k in('S1w','S1r'));ch=float(np.nanmax(np.abs(a-b))/np.nanmax(np.abs(a))) if C.rows else 0.
+                                ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price116.py", line 245, in batch
+    if C.rows: N=window(m,True,seed)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price116.py", line 219, in window
+    z=np.load(WF)
+      ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0194/w116_smoke.npz'
+smoke_1024 FAIL
+part smoke_1024 rc 1
+EXIT 1 1798254324

@@ -1,0 +1,18 @@
+START 1798251725 n85
+[cmp191] constants P103_A2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 434.95787811279297, "steps": 4173, "rows": 64, "MF": 64, "Tmax": 5120, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 16.60367250442505, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/A2.pt", "graph": {"captured": 1, "failed": null, "replays": 4172}, "hook": false}
+[cmp191] P103_A2: head-writes 124362240; percentiles 50 95 100 over heads: guard share [0.0017, 0.0342, 0.8104], codes changed before RSR [0.0169, 0.0515, 0.2211]; share of the correction let through by the grid, percentiles 5 50 95 [0.612, 0.796, 1.035]
+t114_A2p_0 ok
+[cmp191] constants P103_A2: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 502.30198431015015, "steps": 8103, "rows": 64, "MF": 64, "Tmax": 9216, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 18.22867250442505, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/A2.pt", "graph": {"captured": 1, "failed": null, "replays": 8102}, "hook": false}
+[cmp191] P103_A2: head-writes 297049344; percentiles 50 95 100 over heads: guard share [0.0014, 0.0353, 0.8203], codes changed before RSR [0.0165, 0.0511, 0.2222]; share of the correction let through by the grid, percentiles 5 50 95 [0.564, 0.79, 1.036]
+t114_A2p_1 ok
+[cmp191] constants P103_DB7: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 441.78388357162476, "steps": 4173, "rows": 64, "MF": 64, "Tmax": 5120, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 16.603179454803467, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 4172}, "hook": false}
+[cmp191] P103_DB7: head-writes 124362240; percentiles 50 95 100 over heads: guard share [0.0006, 0.0347, 0.8116], codes changed before RSR [0.0139, 0.0515, 0.2211]; share of the correction let through by the grid, percentiles 5 50 95 [0.614, 0.772, 1.001]
+t114_DBp_0 ok
+[cmp191] constants P103_DB7: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[br185] done {"wall": 521.4243626594543, "steps": 8103, "rows": 64, "MF": 64, "Tmax": 9216, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 18.228179454803467, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0189/plans/DB7.pt", "graph": {"captured": 1, "failed": null, "replays": 8102}, "hook": false}
+[cmp191] P103_DB7: head-writes 297049344; percentiles 50 95 100 over heads: guard share [0.0005, 0.0342, 0.8216], codes changed before RSR [0.0135, 0.0509, 0.2222]; share of the correction let through by the grid, percentiles 5 50 95 [0.594, 0.767, 0.995]
+t114_DBp_1 ok
+EXIT 0 1798253786

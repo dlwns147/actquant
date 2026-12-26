@@ -1,0 +1,2 @@
+Method: Price each recurrent-state head and width (and each KV block) by the signed first-order change, carried back from the end, of the log-probability of tokens the full-precision model is sure of when it writes out content recalled from the prompt or its own earlier text, measured on calibration texts that contain such recall, and divide a fixed memory by an integer program on these prices instead of on average output divergence.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory
