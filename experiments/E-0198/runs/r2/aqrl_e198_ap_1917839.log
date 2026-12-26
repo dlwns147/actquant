@@ -1,0 +1,26 @@
+slurmstepd-n88: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n88: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-4d20bda6-9a66-8ccd-0da4-ee1d30ef9524)
+[j107] second arena: BF16, 9216 tokens a row, 15.5 GiB (true bytes are in the ledger)
+[br185] done {"wall": 801.6876087188721, "steps": 8191, "rows": 55, "MF": 55, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 32.90906620025635, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPl: rows 55, layers at 3 bit (L: rows) {0: 4, 1: 28, 2: 1, 3: 22}, largest ledger 60099424 B (budget 60245344 to 60245344; largest share 0.9976), first 2-bit block 759 [256, 1226], 2-bit blocks at the end 63 [28, 72] of 63 [28, 72]
+[j107] check window K: error of the code against the exact block: 37 times, largest relative error 3.64e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 37 times, largest relative error 1.43e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 37 times, largest relative error 5.41e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 37 times, largest relative error 2.60e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 175 times; ALL CHECKS PASS
+AP_0 ok
+[j107] second arena: BF16, 9216 tokens a row, 15.2 GiB (true bytes are in the ledger)
+[br185] done {"wall": 573.7140271663666, "steps": 8191, "rows": 54, "MF": 54, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 32.494041442871094, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPl: rows 54, layers at 3 bit (L: rows) {0: 3, 1: 29, 3: 22}, largest ledger 60099424 B (budget 60245344 to 60245344; largest share 0.9976), first 2-bit block 761 [256, 1268], 2-bit blocks at the end 63 [31, 72] of 63 [31, 72]
+[j107] check window K: error of the code against the exact block: 49 times, largest relative error 3.67e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 49 times, largest relative error 1.84e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 49 times, largest relative error 5.43e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 49 times, largest relative error 2.36e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 178 times; ALL CHECKS PASS
+AP_1 ok
+AP 0 texts, widths and ledger PASS
+AP 1 texts, widths and ledger PASS
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

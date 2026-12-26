@@ -1,0 +1,8 @@
+AS +131.8 [+121.8, +142.4]
+PF +43.7 [+37.2, +50.7]
+PE +125.2 [+115.1, +135.7]
+AL +10.2 [+7.9, +12.7]
+AP +116.7 [+106.4, +127.5]
+AP - PF +73.0 [+66.7, +79.2] | AP - AS -15.2 [-17.4, -13.1] | share of the way from PF to AS 0.83
+accuracy forecast from the line of the other four: 31.7 (on file 28.5)
+FROZEN: HELD: AP sits with the bad plans

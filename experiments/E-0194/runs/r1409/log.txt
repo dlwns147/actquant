@@ -1,1 +1,10 @@
 QUEUED gs14 1798281893
+START 1798282301
+texts ['s2fz187098@EE96', 's2fz187111@EE96', 's2fz187213@EE96'] rows ['zero', 'I7_inj', 'I7_inj99', 'I7_kv', 'I7_kv99', 'I7_live', 'I7_live_b', 'I7_live_c', 'HX_inj', 'HX_inj99', 'HX_kv', 'HX_kv99', 'HX_live', 'HX_live_b', 'HX_live_c', 'zero2']
+PASS 0 s2fz187098@EE96 565 s peak 24 GB, largest KL row zero against exact run 4.2e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'I7_inj': 6.8, 'I7_inj99': 6.66, 'I7_kv': 6.52, 'I7_kv99': 6.42, 'I7_live': 6.22, 'I7_live_b': 6.99, 'I7_live_c': 5.89, 'HX_inj': 14.78, 'HX_inj99': 14.09, 'HX_kv': 14.26, 'HX_kv99': 13.52, 'HX_live': 13.25, 'HX_live_b': 13.66, 'HX_live_c': 15.02, 'zero2': 0.0}
+PASS 1 s2fz187111@EE96 835 s peak 26 GB, largest KL row zero against exact run 5.9e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'I7_inj': 14.84, 'I7_inj99': 14.4, 'I7_kv': 15.17, 'I7_kv99': 14.65, 'I7_live': 8.78, 'I7_live_b': 8.54, 'I7_live_c': 9.22, 'HX_inj': 17.19, 'HX_inj99': 16.51, 'HX_kv': 17.6, 'HX_kv99': 17.04, 'HX_live': 19.61, 'HX_live_b': 18.85, 'HX_live_c': 18.78, 'zero2': 0.0}
+PASS 2 s2fz187213@EE96 511 s peak 26 GB, largest KL row zero against exact run 3.7e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'I7_inj': 7.11, 'I7_inj99': 6.95, 'I7_kv': 6.94, 'I7_kv99': 6.76, 'I7_live': 7.57, 'I7_live_b': 7.86, 'I7_live_c': 7.64, 'HX_inj': 17.8, 'HX_inj99': 17.09, 'HX_kv': 17.88, 'HX_kv99': 17.18, 'HX_live': 19.74, 'HX_live_b': 19.49, 'HX_live_c': 20.51, 'zero2': 0.0}
+ALL CHECKS PASS
+4096_0-3 ok
+part 4096_0-3 rc 0
+EXIT 0 1798284232

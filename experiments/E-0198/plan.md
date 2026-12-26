@@ -24,3 +24,24 @@ Forecast: thinking loss PF much worse than AL (AL is R3 until about 6,900 cached
 
 ## Amended 2026-12-26 18:5x after partner p2, before any output
 The frozen reading stays; beside it three groups by the reference text's length, and the thinking loss split at AL's first lowering. Accuracy on record (AL / PF / PE right, p2's count): finished before pressure 26 texts 23 / 23 / 20, finished after pressure 19 texts 16 / 15 / 8, still thinking at 8,192 64 texts 8 / 5 / 6: the gap to be explained sits in the 19. An order that comes chiefly from the unfinished texts does not choose a measure: then the common-prefix continuation test comes next. PF's advantage before the lowering -> do early reads leave damage that lasts; mainly after it -> continued access to the protected early blocks. These prompts are judged ones: they may show the mechanism, a score is confirmed on independent calibration texts before it is relied on.
+
+## Step 1b (frozen 2026-12-26 20:1x, before any output of it; after step 1 was read)
+Seen post hoc in step 1: the loss while thinking (AL 10.2, PF 43.7, PE 125.2, AS 131.8 nat a text) lies on one line with the natural accuracy on record (42.0, 39.5, 30.2, 30.7): 43.35 - .0997 x loss, all four within 1 point. Four points, two numbers fitted. Held-out check: AP of E-0194 (last 1 to 3 LAYERS at 3 bit, about the same bytes), accuracy on file 28.5, not used. No new accuracy, no new plan.
+HELD if AP - PF is above 0 and |AP - AS| is under half of AS - PF; else BROKEN (precision by layer lowers the loss but not the errors). It can fail: AP spends its bytes on the same kind of blocks as PF but in few layers. Forecast: AP loss 100 to 135.
+
+## Step 1c: is there room above KV 3 bit at all? (frozen 2026-12-26 20:3x, before any output)
+All losses so far are against KV 3 bit throughout, whose own damage is unknown. KV 4 bit throughout (KIVI, over the cap, a reference only, no plan) on the same 109 texts. Control: the same route at 3 bit repeats R3_1 bit for bit.
+CAUTION: the texts were written under KV 3 bit, so R3 is favoured and the loss of 4 bit is a DISTANCE (about the KL between the two), not a sign that 4 bit is worse. 4 bit has about a fifth of 3 bit's squared rounding error, so the distance is close to that of 3 bit from exact KV.
+Reading: distance under 15 nats a text (AL's is 10, AS's 132) -> on this measure at most about 1.5 points separate KV 3 bit from exact KV: with AL at 10 there is no room of 3 points for any KV allocation at 60 MB and 8,192 tokens; the KV line at this cap ends. Over 30 -> room is possible, and accuracy of KV 4 bit against 3 bit decides. Between: open. The scale of .1 point a nat is post hoc and needs step 1b to hold.
+Forecast 15.
+
+## Step 1c, amended 20:5x after partner p8 of E-0197, before any output of it: the fixed-text distance guides, it does NOT close the KV direction at this cap. The closing comparison is step 1d.
+## Step 1d: how much could ANY KV allocation still give at 60 MB? (frozen 2026-12-26 20:5x, before any output)
+N4 = KV 4 bit (KIVI) throughout, over the cap: a CEILING, no plan and no method. Against AL (lowered when full; AL and QL on record), same state plan and constants, items, two sampling seeds, 8,192 tokens, natural, end rule as in E-0197. Items: the 245 of the 410 that the uncompressed original has answered by 16,384 tokens in both runs (chosen by the original only); main group the 155 it answers by 8,192.
+Differs: KV width at every moment (4 bit against 3, then partly 2), its code, batch size. Same: all else.
+Reading, N4 - AL, right by 8,192, mean of two seeds an item, main group:
+- ROOM: >= 3 points with the interval above 0 -> KV error does cost answers in time that more bits give back; then step 2 (which blocks, by read strength) has something to win, and the target size is known.
+- NO ROOM: upper end under 3 -> no KV allocation can win 3 points at this cap and length; the KV line at 60 MB ends and is told so.
+- OPEN else: told as such; no third seed. The 90 items of 8,192 to 16,384 and all 245 beside it.
+LIMIT: 4 bit is not exact KV; the uncompressed original's own rate is not a ceiling for N4 (other weights, state).
+Forecast +3 on the main group. Cost about 3 GPU-h.

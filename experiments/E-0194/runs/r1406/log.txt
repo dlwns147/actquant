@@ -1,2 +1,11 @@
 QUEUED gs14 1798281892
 START 1798281903
+texts ['s2fz187015@EE96', 's2fz187039@EE96', 's2fz187088@EE96', 's2fz187109@EE96'] rows ['zero', 'I7_inj', 'I7_inj99', 'I7_kv', 'I7_kv99', 'I7_live', 'I7_live_b', 'I7_live_c', 'HX_inj', 'HX_inj99', 'HX_kv', 'HX_kv99', 'HX_live', 'HX_live_b', 'HX_live_c', 'zero2']
+PASS 0 s2fz187015@EE96 222 s peak 20 GB, largest KL row zero against exact run 3.7e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'I7_inj': 6.79, 'I7_inj99': 6.65, 'I7_kv': 6.7, 'I7_kv99': 6.63, 'I7_live': 5.63, 'I7_live_b': 6.39, 'I7_live_c': 7.09, 'HX_inj': 14.92, 'HX_inj99': 14.24, 'HX_kv': 15.0, 'HX_kv99': 14.3, 'HX_live': 10.29, 'HX_live_b': 10.75, 'HX_live_c': 10.91, 'zero2': 0.0}
+PASS 1 s2fz187039@EE96 493 s peak 22 GB, largest KL row zero against exact run 4.6e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'I7_inj': 9.6, 'I7_inj99': 9.4, 'I7_kv': 10.28, 'I7_kv99': 10.16, 'I7_live': 11.27, 'I7_live_b': 10.24, 'I7_live_c': 11.79, 'HX_inj': 19.85, 'HX_inj99': 19.22, 'HX_kv': 20.26, 'HX_kv99': 19.65, 'HX_live': 19.29, 'HX_live_b': 21.57, 'HX_live_c': 20.62, 'zero2': 0.0}
+PASS 2 s2fz187088@EE96 545 s peak 22 GB, largest KL row zero against exact run 6.6e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'I7_inj': 10.93, 'I7_inj99': 10.54, 'I7_kv': 11.34, 'I7_kv99': 10.86, 'I7_live': 9.77, 'I7_live_b': 9.59, 'I7_live_c': 10.41, 'HX_inj': 15.92, 'HX_inj99': 15.41, 'HX_kv': 16.63, 'HX_kv99': 16.07, 'HX_live': 17.4, 'HX_live_b': 16.89, 'HX_live_c': 17.15, 'zero2': 0.0}
+PASS 3 s2fz187109@EE96 600 s peak 23 GB, largest KL row zero against exact run 4.2e-10, zero2 against zero 0.0e+00 (log-odds 0.0e+00); KL x 1000 {'zero': 0.0, 'I7_inj': 14.72, 'I7_inj99': 14.52, 'I7_kv': 14.52, 'I7_kv99': 14.27, 'I7_live': 9.98, 'I7_live_b': 18.43, 'I7_live_c': 8.78, 'HX_inj': 13.05, 'HX_inj99': 12.62, 'HX_kv': 13.3, 'HX_kv99': 12.97, 'HX_live': 14.74, 'HX_live_b': 14.43, 'HX_live_c': 14.09, 'zero2': 0.0}
+ALL CHECKS PASS
+1024_0-4 ok
+part 1024_0-4 rc 0
+EXIT 0 1798283783

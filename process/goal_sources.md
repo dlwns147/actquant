@@ -224,3 +224,5 @@
 - 2026-12-26 18:33 user: "글고 강제로 끊어서 채점하는게 올바른 비교용인가?" / "그니까 원본 모델이 어느정도까지 길이를 내놓고 답을 내놓은지에 대해서 나누고 그거를 비교하는게 낫지 않나?" -> reading: compare arms inside groups made by how many tokens the uncompressed original needs before it answers (repeats 12-25: split by the original's length); the forced end is not the main score [for: D1; how to work]
 
 - 2026-12-26 18:4x user: "그리고 score 로는 gradient 기반을 계속 쓰나? JSD나 다른 방법에 대해서도 고려하고 있나?" -> reading: keep JSD and non-gradient scores open as candidates for the score, not only the gradient family (CHARTER 3 excluded J variants as metric; the user's question reopens it for discussion) [for: D1; question + direction]
+
+- 2026-12-26 20:31 user: "어떤 기존의 방법을 받아들일거면 단순히 받아들이는게 아니라 다른부분에서 우리의 기여점을 확실하게 하고 확장하는 형태로 하는 건 알지?" -> reading: when we take over a published method (e.g. the gradient price, lowering KV when memory is full), it is a base, never the result: say which part is theirs, and make a clear contribution of our own in another part that extends it, shown by a measured loss of the published method that our part removes [for: all; how to work + direction]

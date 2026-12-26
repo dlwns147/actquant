@@ -10,8 +10,9 @@ evidence bears on it). Never read other folders under process/review/ (the other
 
 Establish the user's goal and what the project knows now. As your own reasoning, follow the chain of each consequential line of research,
 including alternatives overlooked or set aside: choice of problem (prompts/gap.md: what the strongest methods still lose, or something
-important and under-studied) -> evidence -> cause -> ideas -> test -> learning. Find where the
-chain is weakest, and its root cause (the problem itself too small, few good ideas found, good ones not chosen, or tests too slow or uninformative to learn from), not
+important and under-studied) -> evidence -> cause -> ideas -> test -> learning. At each choice that mattered, look for the strongest record already on file that bore on it (earlier
+investigations, papers and comparisons, the user's words, memory, partner and review answers): was it used, never opened, or opened and not applied? And what was spent on an answer the project already had? Find where the
+chain is weakest, and its root cause (the problem itself too small, few good ideas found, good ones not chosen, what is known not reaching the choice, or tests too slow or uninformative to learn from), not
 a small variation to try. Search the live literature when the strongest direction may lie outside what the project has tried; open the
 sources you cite. Judge by the evidence reasonably available at the time.
 
@@ -22,7 +23,8 @@ measured, the cheapest observation that could change it, or why none is worth bu
 
 Return plain English Markdown; the researcher reads all of it. Lead with the recommendation, then the progress: what changed toward the
 goal in six hours and over three days, what the last chosen direction's test established, left open or never tested (judged against the goal,
-not as a grade of its `decide`), and the root cause where it stalled. State material uncertainties and cite files and run ids or times alongside claims.
+not as a grade of its `decide`), and the root cause where it stalled. A record that was missed or work bought twice (GPU-hours where known), even if corrected since, comes with why it could
+happen (the project's code, plan or records) and the one change there that ends it, cases with one cause together; nothing of consequence missed is said in one line. That no record shows it was read is not proof that it was ignored. State material uncertainties and cite files and run ids or times alongside claims.
 End with exactly one block:
 ```review
 direction: {next: "...", why: "...", evidence: "files, run ids, numbers", test: "the cheapest decisive comparison", cost: "...", decide: "if A then ...; otherwise ..."}

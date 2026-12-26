@@ -124,7 +124,7 @@ def new(q: str, goal: str, budget: float) -> int:
     (d / "log.md").write_text(f"# {e} (lab investigation)\n- Question: {q.strip()}\n- Goal line: {goal.strip()}\n"
                               f"- Budget: {budget:g} GPU-h\n- Opened: {now()}\n\n## Notebook\n")
     print(e)
-    print(f"next: experiments/{e}/plan.md (what is measured first, against what, what each result changes); the first GPU run hands it to the partner. "
+    print(f"next: experiments/{e}/plan.md (what is on record already and what is left to decide, what is measured first, against what, what each result changes); the first GPU run hands it to the partner. "
           f"`lab.py ideas {e}` when a loss or a cause is in hand, or earlier if you want it", file=sys.stderr)
     had = next((k for k in prior_dirs(PRIOR_NEW)[::-1] if head_of(k) == f"Question: {q}" and (k / "ended").is_file() and verdicts(k)), None)
     if had:                                                   # compared as a candidate: not asked twice

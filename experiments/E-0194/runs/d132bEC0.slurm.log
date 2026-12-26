@@ -1,0 +1,34 @@
+START 1798284419 n87
+                                                         ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint132.py", line 173, in main
+    BN.install=lambda:install(rows,S['mode']=='replay');BN.main();finish(arg('--out'))
+                                                        ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 88, in main
+    eng, ctx = EI.build(model, tok, att, label, kv_pick, state, graph=not a.no_graph)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint132.py", line 111, in build
+    eng,ctx=b0(*a,**k);T.eng=eng;dev=eng.dev;A=len(eng.att);bits=[int(b) for q in range(24) for b in eng.state_store.lay[q].bits];assert sum(map(HB,bits))+8*264*768+96==(6997856 if json.load(open(sys.argv[sys.argv.index("--spec")+1]))["plan"]=="I7" else PB),'plan bytes'
+                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: plan bytes
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+bd13EC_00 FAIL
+                                                         ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint132.py", line 173, in main
+    BN.install=lambda:install(rows,S['mode']=='replay');BN.main();finish(arg('--out'))
+                                                        ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 88, in main
+    eng, ctx = EI.build(model, tok, att, label, kv_pick, state, graph=not a.no_graph)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint132.py", line 111, in build
+    eng,ctx=b0(*a,**k);T.eng=eng;dev=eng.dev;A=len(eng.att);bits=[int(b) for q in range(24) for b in eng.state_store.lay[q].bits];assert sum(map(HB,bits))+8*264*768+96==(6997856 if json.load(open(sys.argv[sys.argv.index("--spec")+1]))["plan"]=="I7" else PB),'plan bytes'
+                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: plan bytes
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+bd13EC_01 FAIL
+EXIT 1 1798284567

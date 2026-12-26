@@ -63,7 +63,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   Where the two are not both `GO` you weigh both and decide: `lab.py prior E-NNNN kN --decide "<take the published one / change the claim / set it aside / go on for the loss that
   remains, and why>"`; a difference from the published work is not a reason, the loss that remains is. Ask the user only what is theirs: a change of the goal, the scope or a
   direction they gave. What you recommend to the user names the loss with its source ("size unknown" when unmeasured), the closest work, and both verdicts; when nothing holds, say so.
-- Write experiments/E-NNNN/plan.md: question, what is measured first and against what, what each result changes, budget. The first `lab.py run` with a GPU hands it to
+- Write experiments/E-NNNN/plan.md: question, what is on record already that bears on it (run or paper) and what is left for a test to decide, what is measured first and against what, what each result changes, budget. Before a step changes the question, the comparison or its reading, update what changes there, with the run or paper it rests on: the partner's next answer reads what changed. The first `lab.py run` with a GPU hands it to
   the partner and asks you to run again after its answer (about 2 minutes; go on with independent work). No idea is needed to start measuring.
 - Ideas come from `lab.py ideas E-NNNN` (user 12-21), when a loss, a failure or a cause is in hand, or earlier when you want them: blind authors on the angles of
   prompts/idea_angles.md. Write experiments/E-NNNN/facts.md first (the strongest methods with our numbers, the measured loss, raw failures): they start from it. The first round
@@ -142,7 +142,9 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
 - Kit problem (a kit file that misbehaves, a helper or rule you are about to add because the kit lacks it, a kit step that slows the
   research) -> `python3 scripts/issue.py report "title" --body-file f.md` (what happened, the file, the evidence, the smallest fix), then
   work around it locally; the template answers with `fixed`, adopted by the hourly kit sync; then `python3 scripts/issue.py done <id>`.
-  Never run the kit's own tests (tests/). Lessons -> process/memory.md. Machine facts -> this machine's block of process/sites.md; when
+  Never run the kit's own tests (tests/). A failure the next run can detect is not a note but code: the driver or launcher the runs share
+  checks for it or handles it (in one investigation's copy only, it comes back in the next; a track fixes its own copy and tells the lead), with the reason beside it; a kit file by the issue route above. process/memory.md keeps the lessons that need
+  judgment; a line goes when code has replaced it. Machine facts -> this machine's block of process/sites.md; when
   what you observe contradicts it (a disk, a stack, which GPUs a workload can use), correct that block at once, keeping the user's
   allocation rules.
 - Machine: never kill by pattern (`pkill -f`): the exact pid; anything that computes (over ~10 s, a pool, a loop of workers) as a

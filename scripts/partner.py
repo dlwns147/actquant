@@ -14,6 +14,7 @@ A turn is a new call every time (12-22: a resumed thread cost more at each turn 
 """
 from __future__ import annotations
 
+import difflib
 import fcntl
 import json
 import os
@@ -148,7 +149,25 @@ def elsewhere(d: Path, since: float) -> list:
     return [f"- {t} {e} {x.get('run') or ''}: {x.get('result')}" for t, e, x in sorted(out, key=lambda y: y[:2])]
 
 
-def ask(d: Path, kind: str, u: dict, ts: list) -> str:
+def replanned(d: Path, n: str, ts: list) -> str:
+    """The plan this turn reads: partner/<n>.plan, a copy (the file may change meanwhile), beside what changed since the plan an answer last had
+    (12-26: a new step was read only once its code ran or its result was in). The answer's row names its copy, so a failed or killed turn moves nothing."""
+    if not (d / "plan.md").is_file():
+        return ""
+    t, p = (d / "plan.md").read_text(errors="replace"), d / "partner"
+    was = next((p / x["plan"] for x in reversed(ts) if x.get("plan") and (p / x["plan"]).is_file()), None)
+    b = was.read_text(errors="replace") if was else ""
+    if was and b == t:
+        return ""
+    (p / f"{n}.plan").write_text(t)
+    if not was:
+        return f"The plan as it stands: experiments/{d.name}/partner/{n}.plan (a copy of plan.md; its open steps matter)."
+    (p / f"{n}.plan.diff").write_text("".join(ln if ln.endswith("\n") else ln + "\n" for ln in difflib.unified_diff(b.splitlines(True), t.splitlines(True), was.name, f"{n}.plan")))
+    return (f"The plan changed since an answer last read it: experiments/{d.name}/partner/{n}.plan.diff (whole: {n}.plan). For each new or changed step: "
+            "which earlier result already answers it or changes how it will be read?")
+
+
+def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p") -> str:
     """The turn's prompt: the principle, the partner's question, and what is new (paths and ids, never the researcher's reading)."""
     e, runs = d.name, lab.runs(d)
     p = "".join((lab.KIT / "prompts" / f).read_text() + "\n" for f in ("review_principle.md", "lab_partner.md"))
@@ -156,14 +175,17 @@ def ask(d: Path, kind: str, u: dict, ts: list) -> str:
     if kind == "plan":
         r = lab.ideas_done(d)
         k = lab.prior_done(d)
-        out.append(f"The plan, before the first GPU run: experiments/{e}/plan.md" + (f"; the blind authors' ideas it rests on: experiments/{e}/ideas/{r.name}/*/answer.md" if r else "") + (f"; the comparison with published work: experiments/{e}/prior/{k.parent.name}/answer.md" if k else "") +
+        replanned(d, n, ts)
+        out.append(f"The plan, before the first GPU run: experiments/{e}/partner/{n}.plan (a copy of plan.md)" + (f"; the blind authors' ideas it rests on: experiments/{e}/ideas/{r.name}/*/answer.md" if r else "") + (f"; the comparison with published work: experiments/{e}/prior/{k.parent.name}/answer.md" if k else "") +
                    ". The researcher waits for this answer.")
+    if kind == "follow" and (x := replanned(d, n, ts)):
+        out.append(x)
     if u["code"]:
         kept = lambda r: (f"code_at {runs[r]['code_at'][:12]}" if runs[r].get("code_at") else "its code.tgz" if (d / "runs" / r.rsplit("-", 1)[1] / "code.tgz").is_file()
                           else "its code was not kept: read code/ as it is now, and say so")
         out.append("New or changed code behind a GPU run: " + ", ".join(f"{r} ({h:g} GPU-h, {kept(r)})" for r, h in u["code"])
-                   + f". Read what ran at its code_at: `git show <code_at>:./experiments/{e}/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/{e}/code` "
-                     "(the same for another investigation's code/ that the command calls).")
+                   + ("" if not any(runs[r].get("code_at") for r, _ in u["code"]) else f". Read what ran at its code_at: `git show <code_at>:./experiments/{e}/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/{e}/code` "
+                     "(the same for another investigation's code/ that the command calls)."))
     if u["ended"]:
         out.append("Ended runs, read their raw outputs first:\n" + "\n".join(f"- {r} {runs[r].get('status')}{'' if kind == 'close' else ': ' + (runs[r].get('note') or '')} | log {runs[r].get('log')}" for r in dict.fromkeys(u["ended"])))
     if u["results"]:
@@ -191,7 +213,7 @@ def turn(d: Path, kind: str) -> bool:
     p = d / "partner"
     out, tmp = p / f"{n}.md", p / f"{n}.part"
     row = {"kind": kind, "jobs": u["jobs"], "results": u["at"], "revs": u["revs"]}   # what this call was given, not what is there when it ends
-    (p / f"{n}.prompt").write_text(ask(d, kind, u, ts))
+    (p / f"{n}.prompt").write_text(ask(d, kind, u, ts, n))
     cmd = ["codex", "exec", "-c", "web_search=\"live\"", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium", "--sandbox", "read-only", "--skip-git-repo-check", "--json",
            "--output-last-message", str(tmp.resolve()), "-"]
     if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
@@ -220,6 +242,8 @@ def turn(d: Path, kind: str) -> bool:
     tell = not t or re.findall(r"^\W*tell:\W*(yes|no)\b", t, re.M | re.I)[-1].lower() == "yes"
     if t:
         os.replace(tmp, out)
+        if kind != "close" and (p / f"{n}.plan").is_file():
+            row["plan"] = f"{n}.plan"                         # what the next turn's plan is compared with
         lg = p / f"{n}.log"                                   # its own messages and its tokens stay (megabytes of file reads do not go into git)
         lg.write_text("".join(ln + "\n" for ln in lg.read_text(errors="replace").splitlines() if '"agent_message"' in ln or '"turn.completed"' in ln))
     else:
@@ -282,7 +306,7 @@ def gate(d: Path) -> str:
         meet(d)
         return ""
     if not (d / "plan.md").is_file():
-        return (f"{e}: write experiments/{e}/plan.md first (question, what is measured first and against what, what each result changes, budget; what you took from "
+        return (f"{e}: write experiments/{e}/plan.md first (question, what is on record already and what is left to decide, what is measured first and against what, what each result changes, budget; what you took from "
                 f"the comparison with published work and from ideas, when there are any), then run this again: the partner (Codex) reads it before the first GPU run")
     (d / "partner").mkdir(exist_ok=True)
     (d / "partner" / "asked").touch()

@@ -4,11 +4,12 @@ question: what are we about to rely on, does it hold, and what would you do?
 The project is @ROOT@; the investigation is @EXP@ (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
 What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
 
-- Read the user's own words (CHARTER.md, process/goal_sources.md) and what the whole project has learned since your last answer, not only
-  this investigation: a reason written here may have been settled elsewhere.
-- Form your own explanation from the code, the raw records and the sources, and say it in one message before you open the researcher's
-  reading of the same runs. Look for the strongest alternative, including that the question or the comparison cannot give the answer the
-  user wants.
+- Read the user's own words (CHARTER.md, process/goal_sources.md). For runs under review form your own explanation from the code, the raw records and the
+  sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
+  comparison cannot give the answer the user wants.
+- Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
+  its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
+  experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
 - New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
 - A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
   information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,

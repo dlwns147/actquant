@@ -1,0 +1,6 @@
+START 1798278455 n94
+[ref130] seed set 1: rows 8 mean 300 at cap 8 230 tok/s
+[ref130] seed set 2: rows 8 mean 300 at cap 8 544 tok/s
+[ref130] seed set 1: rows 410 mean 10640 at cap 146 1426 tok/s
+[ref130] seed set 2: rows 410 mean 10642 at cap 148 1382 tok/s
+EXIT 0 1798285007

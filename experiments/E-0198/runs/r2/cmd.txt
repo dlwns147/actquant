@@ -1,0 +1,1 @@
+bash experiments/E-0198/code/job.sh ap 02:00:00 AP_0 AP_1 checkAP

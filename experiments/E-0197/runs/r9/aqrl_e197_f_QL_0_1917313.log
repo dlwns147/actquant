@@ -1,0 +1,20 @@
+slurmstepd-n84: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n84: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-8d97b612-adc5-0e39-7a4d-27d102fd9647)
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 752.0979120731354, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.18310308456421, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 58, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 18 [15, 59] of 58 [57, 70]; 3 -> signed 2 bit (slope) K relative squared error 0.2283 slope 1.0000, V relative squared error 0.2894 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2341 slope 1.0072, V relative squared error 0.2918 slope 1.0084
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.35e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 5 times, largest relative error 3.77e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 14 times; ALL CHECKS PASS
+f_QL_0 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 308.4380314350128, "steps": 4852, "rows": 58, "MF": 58, "Tmax": 9216, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 33.76518535614014, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 4851}, "hook": false}
+[j107] LzO: rows 58, largest ledger 51169120 B (budget 60245344 to 60245344; largest share 0.8493), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 33 [25, 42]
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 0 times; ALL CHECKS PASS
+e35_QL_0 ok
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT
