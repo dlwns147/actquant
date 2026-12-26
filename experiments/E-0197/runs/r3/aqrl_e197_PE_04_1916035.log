@@ -1,0 +1,15 @@
+slurmstepd-n93: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n93: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA L40S (UUID: GPU-d1bd9412-4002-44e5-d7da-e81b42316650)
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 834.1382615566254, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.13359355926514, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPb: rows 58, largest ledger 60221280 B (budget 60245344 to 60245344; largest share 0.9996), first 2-bit block 735 [256, 1253], 2-bit blocks at the end 41 [7, 65] of 63 [7, 72]
+[j107] check window K: error of the code against the exact block: 35 times, largest relative error 3.62e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 35 times, largest relative error 1.79e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 35 times, largest relative error 5.81e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 35 times, largest relative error 2.39e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 183 times; ALL CHECKS PASS
+PE_04 ok
+JOB DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b14f-ca31-7d70-86e4-cd5a07722451
+session id: 01a2b180-7be8-7962-8b4b-fc3fc51f238d
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -35,11 +35,13 @@ On maths questions not used so far, with the same strong 2-bit code (KVarN with 
 - Before language model decoding, use the prompt length, planned generation length, and cache budget to decide how many of the earliest key-value blocks to store at higher precision. Keep that assignment fixed during decoding and store the remaining blocks at lower precision.
 
 # New notebook text
-- 2026-12-26 16:27 run E-0196-r6 started (21 GPU x 0.65 h, code 722cefe825fe4a83): enforced end of seed 2 (733 texts, 21 jobs), own batch size and card kind [gs14: 0 of 8 GPUs free, 21 needed; 9 of ours wait there]
-- 2026-12-26 16:32 Partner p7 read whole, same counts (450 / 408 / 422 of 1,024). TAKEN: the fraction forms are real errors of the string scorer (it read all 72 rescued D and F answers), so the frozen WIN stands as frozen but what is built on uses the corrected numbers: D - S +3.7 [1.0, 6.5], D - F +2.1 [-0.5, 4.8]: no lead over the strong static shown. Working explanation, not shown: more precision early in the thinking earns the gain, and a static prefix may buy the same; E-0197 (running) is that comparison at 60 MB with the lead's items. No code issue for r6.
+- 2026-12-26 17:31 result r6: FINAL, both seeds, 512 new maths questions, 185 MB of KV, same 2-bit code, enforced end at 32,640 (1,459 forced texts, all boxes closed, seed-2 replays exact): right D (lowered when full) 68.8, S (its last widths from the start) 66.8, F (first blocks 4 bit) 67.6; D - S +2.0 [-0.5, 4.4], D - F +1.2 [-1.3, 3.5]: NOT ROBUST. Natural WIN by the frozen rule (+4.1 [1.3, 6.9], +2.7 [0.2, 5.4]); with fraction forms normalised natural +3.7 [1.0, 6.5], +2.1 [-0.5, 4.8], enforced +1.9 [-0.5, 4.2], +0.5 [-1.9, 2.7]. Natural - enforced lead +2.1 [-0.7, 4.8], +1.6 [-1.0, 4.0]: shrinkage not resolved
+- 2026-12-26 17:31 r6 read, both seeds: the natural lead stands by the frozen rule, the enforced one is not shown (a lead of 3 points not excluded either: upper ends 4.4 and 3.5). Every enforced end gives +25 to +27 points to every arm. The question is answered at this cap as far as the design can; the close waits for partner p8, reading r6 now. The common-instruction test at a fixed length is not run here: E-0197 decides first whether there is a lead over a static by blocks to explain (p7's order).
+- 2026-12-26 17:38 Partner p8 read whole: same counts (704 / 684 / 692), 'close'. TAKEN: with fraction forms counted right, a 3-point enforced gain over F is excluded (upper end 2.7), not over S (4.2); my r6 line spoke of the frozen scorer only. Closing.
+- 2026-12-26 17:38 closed: At 185 MB of KV, 32,768 tokens, 512 new maths questions x 2 seeds and one strong 2-bit code on all sides, lowering stored blocks from 4 bit only when memory is full gives more right answers when texts end by themselves: +4.1 [1.3, 6.9] over a static plan with its own last widths and +2.7 [0.2, 5.4] over a static plan that keeps the first 51 to 56 blocks at 4 bit (frozen WIN; with equivalent fractions counted right +3.7 [1.0, 6.5] and +2.1 [-0.5, 4.8]). With one enforced end no lead is shown: +2.0 [-0.5, 4.4] and +1.2 [-1.3, 3.5] (fractions right: +1.9 [-0.5, 4.2], +0.5 [-1.9, 2.7]). The enforced end itself gives every arm 25 to 27 points. The lead arises mostly in texts that end before anything is lowered. Bytes by ledger, one model, one task. Loss that remains: whether a static plan that protects early blocks takes the whole gain at a tight cap; cheapest experiment: E-0197, running. (provisional until answered: partner running)
 
 codex
 none
 tokens used
-3,602
+4,152
 none

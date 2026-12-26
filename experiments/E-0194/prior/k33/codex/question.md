@@ -1,0 +1,2 @@
+Method: Choose recurrent-state bit widths per head by an integer program on a gradient price in which the squared product of each write's gradient is taken with the error the deployed state codec really makes in closed loop (compensated writes, refits, queue), on general text that makes the model recall names, not on reasoning traces or on the plain rounding error of a state snapshot.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

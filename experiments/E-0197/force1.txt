@@ -1,0 +1,37 @@
+slurmstepd-n2: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n2: error: Setting TMPDIR to /tmp
+PF_00 ledger PASS
+PF_01 ledger PASS
+PF_02 ledger PASS
+PF_03 ledger PASS
+PF_04 ledger PASS
+PF_05 ledger PASS
+PF_06 ledger PASS
+PE_00 ledger PASS
+PE_01 ledger PASS
+PE_02 ledger PASS
+PE_03 ledger PASS
+PE_04 ledger PASS
+PE_05 ledger PASS
+PE_06 ledger PASS
+SET L40S e35_PF_0 59 rows
+SET RTX6000ADA e35_PF_1 58 rows
+SET L40S f_PF_0 59 rows
+SET L40S f_PF_1 59 rows
+SET RTX6000ADA f_PF_2 58 rows
+SET RTX6000ADA f_PF_3 58 rows
+SET RTX6000ADA f_PF_4 59 rows
+SET RTX6000ADA f_PF_5 59 rows
+PF forced 250 ended inside the thinking 2
+SET L40S e35_PE_0 58 rows
+SET L40S e35_PE_1 59 rows
+SET RTX6000ADA e35_PE_2 58 rows
+SET L40S f_PE_0 58 rows
+SET L40S f_PE_1 59 rows
+SET L40S f_PE_2 59 rows
+SET L40S f_PE_3 59 rows
+SET RTX6000ADA f_PE_4 58 rows
+SET RTX6000ADA f_PE_5 58 rows
+SET RTX6000ADA f_PE_6 59 rows
+PE forced 284 ended inside the thinking 5
+MK DONE

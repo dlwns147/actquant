@@ -1,0 +1,1 @@
+bash -c 'while read p j rest; do PARTS=$p bash experiments/E-0197/code/job.sh $j 2:00:00 $j $rest < /dev/null; done < experiments/E-0197/sets2.txt'

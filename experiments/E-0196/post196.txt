@@ -1,0 +1,25 @@
+slurmstepd-n2: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n2: error: Setting TMPDIR to /tmp
+complete seeds [1, 2] rows 3072
+D right 43.9  not ended 44.3 | right and over before the first lowering 24.5, over by then 28.2
+S right 39.8  not ended 48.4 | right and over before the first lowering 20.7, over by then 24.7
+F right 41.2  not ended 48.6 | right and over before the first lowering 22.6, over by then 26.9
+D - S: right +4.1 [+1.3, +6.9] | not ended -4.1 [-6.9, -1.2] | right before lowering +3.8 [+1.5, +6.2] | right after it +0.3 [-2.7, +3.4]
+D - F: right +2.7 [+0.2, +5.4] | not ended -4.3 [-6.7, -1.8] | right before lowering +2.0 [-0.2, +4.0] | right after it +0.8 [-2.1, +3.8]
+F - S: right +1.4 [-1.3, +4.0] | not ended +0.2 [-2.3, +2.6]
+VERDICT natural: WIN | futility after stage 1: False
+D - S: extra right, winner early +1.9 [+0.4, +3.3], winner late +2.2 [-0.1, +4.7] | both right, D early S late 55 reverse 35
+D - F: extra right, winner early +1.1 [-0.1, +2.2], winner late +1.7 [-0.7, +4.0] | both right, D early F late 52 reverse 43
+PH END
+FRACTION FORMS NORMALISED
+complete seeds [1, 2] rows 3072
+D right 47.2  not ended 44.3 | right and over before the first lowering 25.8, over by then 28.2
+S right 43.5  not ended 48.4 | right and over before the first lowering 22.5, over by then 24.7
+F right 45.0  not ended 48.6 | right and over before the first lowering 24.0, over by then 26.9
+D - S: right +3.7 [+1.0, +6.5] | not ended -4.1 [-6.9, -1.2] | right before lowering +3.3 [+1.0, +5.8] | right after it +0.4 [-2.7, +3.6]
+D - F: right +2.1 [-0.5, +4.8] | not ended -4.3 [-6.7, -1.8] | right before lowering +1.8 [-0.4, +3.9] | right after it +0.4 [-2.6, +3.5]
+F - S: right +1.6 [-1.0, +4.2] | not ended +0.2 [-2.3, +2.6]
+VERDICT natural: EXACT PREFIX IS ENOUGH? | futility after stage 1: False
+D - S: extra right, winner early +1.5 [+0.2, +2.8], winner late +2.2 [-0.2, +4.7] | both right, D early S late 58 reverse 39
+D - F: extra right, winner early +0.6 [-0.4, +1.7], winner late +1.6 [-0.9, +4.0] | both right, D early F late 60 reverse 48
+PH END

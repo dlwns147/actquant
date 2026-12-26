@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b14f-c73a-7471-a0e4-8deb683dc9ad
+session id: 01a2b186-84aa-7ec0-94fe-4aa9d24ecadc
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -34,12 +34,11 @@ At a small cap (60 MB of KV and recurrent state, 8,192 new tokens, hard maths an
 - In a language model with a fixed cache budget, a static rule uses each key-value cache block’s position to choose its precision. It spends spare capacity on higher precision for the prompt and earliest generated tokens and uses lower precision for later blocks.
 
 # New notebook text
-- 2026-12-26 16:37 run E-0197-r3 started (19 GPU x 0.3 h, code 20f8ebfca9963f1a): natural PF and PE (7 parts each) and AL's enforced end built again (5 parts, L40S = its own card) [gs14: 0 of 8 GPUs free, 19 needed; 7 of ours wait there]
-- 2026-12-26 16:40 Partner p3 read whole and taken before any output of PF or PE: read197.py now also splits every difference at AL's first lowering (cached length 6,912; 52 blocks at 3 bit fit): right answers of texts over before it, and the rest, over all 410 items, natural and enforced. Tested on the arms on file (AL 111, AS 67, AP 64 early, as p3 counts): 44 of AL's 46 extra natural right answers over AS come before anything is lowered. Frozen verdict unchanged. Reading fixed now: PF takes the early lead away -> which early blocks deserve lasting precision; AL leads early only -> temporary use of free memory, the lowering rule itself without value shown; AL leads after it too -> the 3 -> 2 coding control of plan point 3.
-- 2026-12-26 16:40 Order of work, stated: the 16:40 line said 'tested' before the test had run (the first try stopped on a slip of mine); run now, it gives p3's counts (111 / 67 / 64). AL - AS: right before the first lowering +10.7 [7.1, 14.6], after it natural +0.5 [-4.1, 4.9]; enforced +4.4 [1.0, 7.8] in all (old replays). LIMIT: which texts are 'early' depends on the arm, so 'after' holds different items (enforced after -6.3 is AS catching up on items AL had already closed). The split says where the lead arises, not what lowering does to a text that goes on; my word to the lead said more than that and is corrected.
+- 2026-12-26 17:38 run E-0197-r4 started (13 GPU x 0.4 h, code 881ea1efb82cdf18): enforced end of PF and PE (534 texts) and the 7 texts that ended inside the thinking, own batch size and card [gs14: 0 of 8 GPUs free, 13 needed; 2 of ours wait there]
+- 2026-12-26 17:45 Partner p4 read whole and taken before any grade of PF or PE: read197.py adds the table early right / late right / wrong for each pair, natural and enforced; extra right answers = pairs where one arm alone is right, put to the time the winner ended. On file it gives p4's counts: of AL's 46 extra natural answers over AS 20 end before and 26 after the first lowering (+4.9 [2.7, 7.3], +6.3 [3.2, 9.5]); enforced +0.7 [0.0, 1.7] and +3.7 [0.2, 7.1]. So my 16:40 reading '44 of 46 before anything is lowered' was mostly the same answers given sooner: withdrawn. For PF and PE this table is what is read for the place, not the earlier split; the verdict is unchanged.
 
 codex
 none
 tokens used
-3,788
+3,611
 none
