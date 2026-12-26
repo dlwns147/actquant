@@ -76,3 +76,9 @@ H4 and N4 differ in card AND batch size (46 / 62). The attribution of the 8K los
 
 ## Step 1e, amended 2026-12-27 00:3x after partner p9, before any grade
 HC (3 bit kept, replayed) - H3 is reported as the control for the replay in another batch size; B = HC - HL only, never H3 - HL. Continuations that stop inside the thinking get the same end rule. Reader readx.py, grader grade198x.py.
+
+## Step 2 (for E-0194 step 140, class N4), frozen 12-27 04:0x before any output of R; asked by the lead from review 1227-0345
+On record: fixed texts, oldest blocks cost about .5 nats per 512 tokens a block at 2 bit, blocks after a prefix .15 (hist198.txt, post hoc, two arms). Published: mass x error a block with the same .9 decay (Geodesia-KV 2608.23599, assigned once, perplexity only), lowering when full (PM-KVQ), lowest priority first (Gossamer 2611.29497). No claim of ours; prior k2 GO / GO: unmeasured is only whether the ORDER earns right answers at identical bytes.
+H: 4 > 3 > 2 bit, oldest block first (joint140h.py). R: the same ledger, number of blocks a width and moments at every token; the block lowered is the one with the least (decayed attention mass) x (relative squared error of this step on K + on V), summed over the 8 layers (joint140r.py). Differs from H in the order only.
+Launch of R only after H, O and P are read (the lead's word). Reading, right by 5,120, items resampled over 2 seeds: R - H: ORDER PAYS if the interval is above 0, NOT if its upper end < +1.5, else OPEN. R - P: two whole methods, told beside it.
+Limit known beforehand: all blocks are at 2 bit at about 5,065 written tokens in both, and only texts past about 2,500 tokens can differ; the originals of N4 end at 2K to 4K, so few texts carry the test. If H leaves under 5 points of room, R goes to N8 instead. Forecast R - H +0.5 on N4.

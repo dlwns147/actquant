@@ -1,0 +1,72 @@
+FROZEN 139 (b), CF - PF +1.3 [-1.1, 3.8]: OPEN
+## all 410 items, maths 200 | right / ended: CF 40.5 / 40.7 | PF 39.1 / 39.3 | AL 40.5 / 40.9
+   CF - PF +1.3 [-1.1, 3.8] | ended +1.5 [-1.0, 3.9] | texts where both ended 280: right 279 / 279
+   CF - AL +0.0 [-2.1, 2.1] | ended -0.1 [-2.1, 1.8] | texts where both ended 303: right 301 / 301
+   AL - PF +1.3 [-1.0, 3.8] | ended +1.6 [-0.9, 4.0] | texts where both ended 279: right 279 / 278
+   seed 1: CF - PF +1.2 [-2.0, 4.6] | CF - AL -1.2 [-4.1, 2.0] | AL - PF +2.4 [-1.0, 5.9]
+   seed 2: CF - PF +1.5 [-2.0, 4.9] | CF - AL +1.2 [-1.0, 3.4] | AL - PF +0.2 [-2.9, 3.4]
+## maths 200 items, maths 200 | right / ended: CF 12.0 / 12.2 | PF 13.0 / 13.0 | AL 12.2 / 13.0
+   CF - PF -1.0 [-3.2, 1.0] | ended -0.8 [-3.0, 1.5] | texts where both ended 40: right 40 / 40
+   CF - AL -0.2 [-2.2, 1.8] | ended -0.8 [-2.8, 1.2] | texts where both ended 43: right 42 / 41
+   AL - PF -0.8 [-3.0, 1.5] | ended +0.0 [-2.5, 2.5] | texts where both ended 39: right 39 / 39
+## puzzles 210 items, maths 0 | right / ended: CF 67.6 / 67.9 | PF 64.0 / 64.3 | AL 67.4 / 67.4
+   CF - PF +3.6 [-1.0, 8.1] | ended +3.6 [-1.0, 8.1] | texts where both ended 240: right 239 / 239
+   CF - AL +0.2 [-3.1, 3.6] | ended +0.5 [-2.9, 3.8] | texts where both ended 260: right 259 / 260
+   AL - PF +3.3 [-0.7, 7.6] | ended +3.1 [-1.0, 7.1] | texts where both ended 240: right 240 / 239
+
+By the original's whole text, later of its two runs (as split133.py)
+## by 4,096 24 items, maths 3 | right / ended: CF 100.0 / 100.0 | PF 95.8 / 95.8 | AL 97.9 / 97.9
+   CF - PF +4.2 [0.0, 10.4] | ended +4.2 [0.0, 10.4] | texts where both ended 46: right 46 / 46 (few items: no conclusion)
+   CF - AL +2.1 [0.0, 6.2] | ended +2.1 [0.0, 6.2] | texts where both ended 47: right 47 / 47 (few items: no conclusion)
+   AL - PF +2.1 [-4.2, 8.3] | ended +2.1 [-4.2, 8.3] | texts where both ended 45: right 45 / 45 (few items: no conclusion)
+## 4,096-8,192 131 items, maths 6 | right / ended: CF 83.2 / 84.0 | PF 79.8 / 79.8 | AL 84.0 / 84.7
+   CF - PF +3.4 [-2.3, 9.2] | ended +4.2 [-1.5, 9.9] | texts where both ended 190: right 189 / 190
+   CF - AL -0.8 [-5.0, 3.4] | ended -0.8 [-5.0, 3.4] | texts where both ended 206: right 204 / 205
+   AL - PF +4.2 [-1.1, 9.5] | ended +5.0 [-0.8, 10.7] | texts where both ended 190: right 190 / 190
+## 8,192-16,384 90 items, maths 38 | right / ended: CF 30.0 / 30.0 | PF 26.7 / 27.2 | AL 28.3 / 28.9
+   CF - PF +3.3 [-3.9, 10.6] | ended +2.8 [-4.4, 10.0] | texts where both ended 34: right 34 / 33
+   CF - AL +1.7 [-3.9, 7.8] | ended +1.1 [-4.4, 6.7] | texts where both ended 41: right 41 / 40
+   AL - PF +1.7 [-4.4, 7.8] | ended +1.7 [-4.4, 7.8] | texts where both ended 34: right 34 / 33
+## not in 16,384 165 items, maths 153 | right / ended: CF 3.6 / 3.6 | PF 5.5 / 5.5 | AL 4.2 / 4.2
+   CF - PF -1.8 [-3.6, 0.0] | ended -1.8 [-3.6, 0.0] | texts where both ended 10: right 10 / 10
+   CF - AL -0.6 [-2.4, 0.9] | ended -0.6 [-2.4, 0.9] | texts where both ended 9: right 9 / 9
+   AL - PF -1.2 [-3.3, 0.9] | ended -1.2 [-3.3, 0.6] | texts where both ended 10: right 10 / 10
+
+Prompt longer than m blocks (PF reads and stores part of the prompt at 2 bit from the start), apart
+## prompt blocks > m 13 items, maths 0 | right / ended: CF 0.0 / 0.0 | PF 0.0 / 0.0 | AL 0.0 / 0.0
+   CF - PF +0.0 [0.0, 0.0] | ended +0.0 [0.0, 0.0] | texts where both ended 0: right 0 / 0 (few items: no conclusion)
+   CF - AL +0.0 [0.0, 0.0] | ended +0.0 [0.0, 0.0] | texts where both ended 0: right 0 / 0 (few items: no conclusion)
+   AL - PF +0.0 [0.0, 0.0] | ended +0.0 [0.0, 0.0] | texts where both ended 0: right 0 / 0 (few items: no conclusion)
+## prompt inside m 397 items, maths 200 | right / ended: CF 41.8 / 42.1 | PF 40.4 / 40.6 | AL 41.8 / 42.2
+   CF - PF +1.4 [-1.1, 3.9] | ended +1.5 [-1.1, 4.0] | texts where both ended 280: right 279 / 279
+   CF - AL +0.0 [-2.0, 2.1] | ended -0.1 [-2.1, 1.9] | texts where both ended 303: right 301 / 301
+   AL - PF +1.4 [-1.1, 3.9] | ended +1.6 [-0.9, 4.2] | texts where both ended 279: right 279 / 278
+
+By whether CF's text ended before its own first lowering. TOLD BESIDE, NOT A VERDICT: the split is made by CF's own outcome (short texts are mostly right ones), so CF - PF and CF - AL inside a group are tilted in favour of CF among the early ones and against it among the others
+## ended before it in both seeds 80 items, maths 11 | right / ended: CF 99.4 / 100.0 | PF 93.8 / 93.8 | AL 99.4 / 99.4
+   CF - PF +5.6 [1.9, 9.4] | ended +6.2 [3.1, 10.0] | texts where both ended 150: right 149 / 150
+   CF - AL +0.0 [-1.9, 1.9] | ended +0.6 [0.0, 1.9] | texts where both ended 159: right 158 / 159
+   AL - PF +5.6 [1.9, 9.4] | ended +5.6 [1.9, 9.4] | texts where both ended 149: right 149 / 149
+## in one seed 60 items, maths 16 | right / ended: CF 80.8 / 80.8 | PF 75.0 / 75.8 | AL 78.3 / 78.3
+   CF - PF +5.8 [-2.5, 15.0] | ended +5.0 [-3.3, 14.2] | texts where both ended 79: right 79 / 78
+   CF - AL +2.5 [-3.3, 9.2] | ended +2.5 [-4.2, 8.3] | texts where both ended 88: right 88 / 88
+   AL - PF +3.3 [-5.0, 12.5] | ended +2.5 [-6.7, 11.7] | texts where both ended 77: right 77 / 76
+## reached it in both seeds 270 items, maths 173 | right / ended: CF 14.1 / 14.3 | PF 15.0 / 15.0 | AL 14.6 / 15.2
+   CF - PF -0.9 [-3.9, 2.0] | ended -0.7 [-3.7, 2.2] | texts where both ended 51: right 51 / 51
+   CF - AL -0.6 [-3.1, 2.0] | ended -0.9 [-3.5, 1.7] | texts where both ended 56: right 55 / 54
+   AL - PF -0.4 [-3.1, 2.4] | ended +0.2 [-2.8, 3.1] | texts where both ended 53: right 53 / 53
+   texts that ended before it: 220 (seeds 108, 112) | CF - PF +8.6 [4.9, 12.8], share of the whole difference +2.32 points | CF - AL +1.4 [-0.5, 3.5], share of the whole difference +0.37 points | AL - PF +7.3 [3.3, 11.5], share of the whole difference +1.95 points
+   texts that reached it: 600 (seeds 302, 298) | CF - PF -1.3 [-4.4, 1.7], share of the whole difference -0.98 points | CF - AL -0.5 [-3.1, 2.0], share of the whole difference -0.37 points | AL - PF -0.8 [-3.7, 2.0], share of the whole difference -0.61 points
+
+CF against AL up to the item's first lowering (own natural runs; the same kind of card and batch only)
+   dCF_00: identical 59 of 59, card NVIDIA L40S / NVIDIA L40S, batch 59 / 59
+   dCF_02: identical 59 of 59, card NVIDIA L40S / NVIDIA L40S, batch 59 / 59
+   dCG_00: identical 59 of 59, card NVIDIA RTX 6000 Ada Generation / NVIDIA RTX 6000 Ada Generation, batch 59 / 59
+   dCG_01: identical 59 of 59, card NVIDIA RTX 6000 Ada Generation / NVIDIA RTX 6000 Ada Generation, batch 59 / 59
+   dCG_02: identical 59 of 59, card NVIDIA RTX 6000 Ada Generation / NVIDIA RTX 6000 Ada Generation, batch 59 / 59
+   dCG_03: identical 59 of 59, card NVIDIA RTX 6000 Ada Generation / NVIDIA RTX 6000 Ada Generation, batch 59 / 59
+   dCG_04: identical 58 of 58, card NVIDIA RTX 6000 Ada Generation / NVIDIA RTX 6000 Ada Generation, batch 58 / 58
+   dCG_05: identical 58 of 58, card NVIDIA RTX 6000 Ada Generation / NVIDIA RTX 6000 Ada Generation, batch 58 / 58
+   dCG_06: identical 58 of 58, card NVIDIA RTX 6000 Ada Generation / NVIDIA RTX 6000 Ada Generation, batch 58 / 58
+   all: 528 528 PASS
+END

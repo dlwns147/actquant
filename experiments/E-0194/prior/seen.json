@@ -1,1 +1,1 @@
-{"at": 829915, "last": "step 140 N4 arm S part 03 (moved from Slurm)\n- 2026-12-27 03:44 r1705 to r1710, r1725, r1726 'failed' = the eight pending Slurm jobs I cancelled at 03:44 (moved to gs14, r1731 to r1738); nothing ran.\n"}
+{"at": 840239, "last": "h, code taken when it starts): step 140 N4 end rule, arm O, both seeds\n- 2026-12-27 04:44 run E-0194-r1768 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm P, both seeds\n"}

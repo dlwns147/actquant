@@ -1,0 +1,147 @@
+texts 32 s [4096, 5760] ; bytes freed: state 2621440 KV 2539520 m 10
+conversion error at 3 bit, median {'SL': 0.055530913174152374, 'FA': 0.03362073004245758, 'NP': 0.04271700978279114}
+KL(E || U) x 1,000 in the three batches [2.2651, 2.2396, 2.2341] ; largest difference between batches 0.43379074335098267 (U is the same run in each if 0)
+
+===== reference U (8 bit): THE READING
+--- pooled: KL x 1,000 in ((0, 64), (64, 256), (256, 1024), (1024, 2048)) and 0-2,048
+  SL late          2.745     6.765    12.604    19.517    15.205
+  SL from start   42.215    39.450    40.011    40.838    40.441
+  FA late          0.701     0.939     1.321     1.688     1.449
+  FA from start    2.729     2.622     2.612     2.617     2.619
+  NP late          1.955     3.902     9.917    13.389    10.840
+  NP from start   21.304    19.633    26.261    19.056    21.882
+  KV late          5.410     5.894     6.315     6.538     6.359
+  KV from start    8.496     8.064     7.756     7.580     7.720
+  KC late          1.980     2.496     2.254     2.500     2.391
+P1 FAILS: SL / FA late 10.493 [9.566, 11.577], from the start 15.440 [14.009, 16.957]
+P2 SL share 0.065 [0.054, 0.077]  0.171 [0.145, 0.202]  0.315 [0.267, 0.374]  0.478 [0.439, 0.524]
+     predicted 0.265  0.711  0.958  0.998 | difference -0.200  -0.539  -0.643  -0.520 | within .15 no no no no | aligned 0.042  0.317  0.780  0.962 | damage predicted x 1,000 18.39  13.75  11.67  11.34
+P2 FA share 0.257 [0.224, 0.291]  0.358 [0.336, 0.379]  0.506 [0.486, 0.526]  0.645 [0.623, 0.669]
+     predicted 0.904  1.000  1.000  1.000 | difference -0.647  -0.642  -0.494  -0.355 | within .15 no no no no | aligned 0.734  0.998  1.000  1.000 | damage predicted x 1,000 0.47  0.44  0.44  0.44
+P2 NP share 0.092 [0.057, 0.146]  0.199 [0.156, 0.255]  0.378 [0.199, 0.774]  0.703 [0.483, 0.965]
+     predicted 0.323  0.751  0.958  0.996 | difference -0.231  -0.552  -0.580  -0.294 | within .15 no no no no | damage predicted x 1,000 6.73  6.26  6.00  5.97
+P2 FAILS (largest miss of SL, FA 0.647)
+P3 NO ONLINE CHOICE NEEDED: best single FA, gain of the best a text 0.003 [-0.000, 0.010]; by split halves 0.001 [-0.005, 0.009]; winners a text {'SL': 0, 'FA': 31, 'NP': 0, 'KV': 0, 'KC': 1}
+   raw, bytes unequal (diagnostic): 8.449 [6.605, 11.093]
+P4 KV CHEAPER: NP - better of KV, KC (KC), KL x 1,000: 8.372 [6.526, 11.017]
+   NP - KV: 4.481 [2.442, 7.346]; ratio 1.705 [1.360, 2.216]; NP lower in 6 of 32 texts; by window -3.455 [-4.115, -2.805]  -1.993 [-2.711, -1.302]  3.601 [0.614, 8.451]  6.851 [4.478, 9.537]
+   NP - KC: 8.449 [6.605, 11.093]; ratio 4.534 [3.597, 5.848]; NP lower in 0 of 32 texts; by window -0.025 [-0.366, 0.297]  1.406 [0.858, 2.048]  7.662 [4.876, 12.241]  10.889 [8.695, 13.373]
+--- s 4096: KL x 1,000 in ((0, 64), (64, 256), (256, 1024), (1024, 2048)) and 0-2,048
+  SL late          2.812     7.346    13.502    19.794    15.737
+  SL from start   44.326    39.260    40.595    38.885    39.731
+  FA late          0.746     0.991     1.369     1.757     1.508
+  FA from start    3.006     2.696     2.575     2.645     2.635
+  NP late          2.068     3.950     7.581    14.835    10.695
+  NP from start   16.838    18.409    14.634    17.743    16.611
+  KV late          5.928     6.775     6.615     6.869     6.735
+  KV from start    9.426     8.942     7.938     7.914     8.066
+  KC late          2.460     3.208     2.615     2.860     2.788
+P1 FAILS: SL / FA late 10.436 [9.368, 11.751], from the start 15.080 [13.358, 17.162]
+P2 SL share 0.063 [0.045, 0.084]  0.187 [0.156, 0.225]  0.333 [0.256, 0.430]  0.509 [0.448, 0.580]
+     predicted 0.265  0.711  0.958  0.998 | difference -0.202  -0.524  -0.626  -0.489 | within .15 no no no no | aligned 0.042  0.317  0.780  0.962 | damage predicted x 1,000 18.39  13.75  11.67  11.34
+P2 FA share 0.248 [0.209, 0.291]  0.368 [0.339, 0.397]  0.532 [0.503, 0.561]  0.664 [0.631, 0.702]
+     predicted 0.904  1.000  1.000  1.000 | difference -0.655  -0.632  -0.468  -0.336 | within .15 no no no no | aligned 0.734  0.998  1.000  1.000 | damage predicted x 1,000 0.47  0.44  0.44  0.44
+P2 NP share 0.123 [0.090, 0.162]  0.215 [0.157, 0.290]  0.518 [0.431, 0.624]  0.836 [0.569, 1.186]
+     predicted 0.323  0.751  0.958  0.996 | difference -0.200  -0.536  -0.440  -0.160 | within .15 no no no no | damage predicted x 1,000 6.73  6.26  6.00  5.97
+P2 FAILS (largest miss of SL, FA 0.655)
+P3 NO ONLINE CHOICE NEEDED: best single FA, gain of the best a text 0.008 [-0.000, 0.024]; by split halves 0.004 [-0.011, 0.023]; winners a text {'SL': 0, 'FA': 31, 'NP': 0, 'KV': 0, 'KC': 1}
+   raw, bytes unequal (diagnostic): 7.908 [6.232, 9.872]
+P4 KV CHEAPER: NP - better of KV, KC (KC), KL x 1,000: 7.818 [6.140, 9.784]
+   NP - KV: 3.960 [2.031, 6.174]; ratio 1.588 [1.281, 1.995]; NP lower in 8 of 32 texts; by window -3.859 [-5.011, -2.853]  -2.825 [-3.969, -1.864]  0.965 [-0.342, 2.410]  7.967 [4.357, 12.285]
+   NP - KC: 7.908 [6.232, 9.872]; ratio 3.836 [3.101, 4.779]; NP lower in 0 of 32 texts; by window -0.392 [-0.859, 0.044]  0.743 [0.155, 1.324]  4.966 [3.853, 6.209]  11.976 [8.614, 16.066]
+--- s 5760: KL x 1,000 in ((0, 64), (64, 256), (256, 1024), (1024, 2048)) and 0-2,048
+  SL late          2.678     6.185    11.707    19.241    14.674
+  SL from start   40.105    39.640    39.427    42.791    41.150
+  FA late          0.655     0.886     1.273     1.619     1.390
+  FA from start    2.452     2.549     2.649     2.589     2.604
+  NP late          1.841     3.853    12.253    11.943    10.985
+  NP from start   25.771    20.857    37.889    20.370    27.154
+  KV late          4.892     5.014     6.016     6.208     5.983
+  KV from start    7.567     7.186     7.573     7.246     7.373
+  KC late          1.500     1.785     1.894     2.140     1.994
+P1 FAILS: SL / FA late 10.556 [9.563, 11.702], from the start 15.805 [14.307, 17.318]
+P2 SL share 0.067 [0.054, 0.082]  0.156 [0.121, 0.197]  0.297 [0.262, 0.335]  0.450 [0.385, 0.533]
+     predicted 0.265  0.711  0.958  0.998 | difference -0.199  -0.555  -0.661  -0.548 | within .15 no no no no | aligned 0.042  0.317  0.780  0.962 | damage predicted x 1,000 18.39  13.75  11.67  11.34
+P2 FA share 0.267 [0.228, 0.307]  0.348 [0.321, 0.376]  0.480 [0.460, 0.501]  0.625 [0.602, 0.649]
+     predicted 0.904  1.000  1.000  1.000 | difference -0.637  -0.652  -0.520  -0.375 | within .15 no no no no | aligned 0.734  0.998  1.000  1.000 | damage predicted x 1,000 0.47  0.44  0.44  0.44
+P2 NP share 0.071 [0.035, 0.151]  0.185 [0.131, 0.260]  0.323 [0.139, 0.955]  0.586 [0.381, 0.852]
+     predicted 0.323  0.751  0.958  0.996 | difference -0.251  -0.566  -0.634  -0.410 | within .15 no no no no | damage predicted x 1,000 6.73  6.26  6.00  5.97
+P2 FAILS (largest miss of SL, FA 0.661)
+P3 OPEN: best single FA, gain of the best a text 0.026 [0.006, 0.050]; by split halves 0.009 [-0.012, 0.033]; winners a text {'SL': 0, 'FA': 27, 'NP': 0, 'KV': 0, 'KC': 5}
+   raw, bytes unequal (diagnostic): 8.991 [6.006, 13.732]
+P4 KV CHEAPER: NP - better of KV, KC (KC), KL x 1,000: 8.926 [5.938, 13.669]
+   NP - KV: 5.002 [1.889, 9.929]; ratio 1.836 [1.300, 2.753]; NP lower in 7 of 32 texts; by window -3.051 [-4.167, -2.086]  -1.160 [-2.084, -0.215]  6.237 [0.790, 15.764]  5.735 [3.047, 8.952]
+   NP - KC: 8.991 [6.006, 13.732]; ratio 5.508 [3.875, 8.300]; NP lower in 0 of 32 texts; by window 0.341 [0.005, 0.684]  2.069 [1.313, 2.994]  10.358 [5.122, 19.625]  9.803 [7.187, 12.963]
+
+===== reference E (exact state), beside
+--- pooled: KL x 1,000 in ((0, 64), (64, 256), (256, 1024), (1024, 2048)) and 0-2,048
+  SL late          4.547     8.039    13.901    20.515    16.366
+  SL from start   42.946    40.052    40.855    41.862    41.349
+  FA late          2.682     2.841     3.018     3.098     3.031
+  FA from start    3.069     3.107     3.156     3.183     3.162
+  NP late          3.797     5.594    11.217    14.521    12.110
+  NP from start   21.370    19.892    26.614    19.591    22.309
+  KV late          7.657     7.714     7.885     7.967     7.903
+  KV from start    9.120     8.172     8.092     8.162     8.167
+  KC late          4.076     4.433     3.976     3.954     4.011
+P1 FAILS: SL / FA late 5.399 [4.963, 5.915], from the start 13.076 [11.844, 14.360]
+P2 SL share 0.106 [0.088, 0.126]  0.201 [0.172, 0.233]  0.340 [0.292, 0.398]  0.490 [0.452, 0.536]
+     predicted 0.265  0.711  0.958  0.998 | difference -0.159  -0.510  -0.618  -0.508 | within .15 no no no no | aligned 0.042  0.317  0.780  0.962 | damage predicted x 1,000 18.39  13.75  11.67  11.34
+P2 FA share 0.874 [0.823, 0.922]  0.914 [0.865, 0.963]  0.957 [0.932, 0.982]  0.973 [0.958, 0.990]
+     predicted 0.904  1.000  1.000  1.000 | difference -0.030  -0.086  -0.043  -0.027 | within .15 yes yes yes yes | aligned 0.734  0.998  1.000  1.000 | damage predicted x 1,000 0.47  0.44  0.44  0.44
+P2 NP share 0.178 [0.110, 0.281]  0.281 [0.227, 0.352]  0.421 [0.224, 0.837]  0.741 [0.518, 1.004]
+     predicted 0.323  0.751  0.958  0.996 | difference -0.145  -0.469  -0.536  -0.255 | within .15 yes no no no | damage predicted x 1,000 6.73  6.26  6.00  5.97
+P2 FAILS (largest miss of SL, FA 0.618)
+P3 NO ONLINE CHOICE NEEDED: best single FA, gain of the best a text 0.000 [-0.000, 0.000]; by split halves -0.005 [-0.014, 0.000]; winners a text {'SL': 0, 'FA': 32, 'NP': 0, 'KV': 0, 'KC': 0}
+   raw, bytes unequal (diagnostic): 8.099 [6.240, 10.747]
+P4 KV CHEAPER: NP - better of KV, KC (KC), KL x 1,000: 7.969 [6.110, 10.619]
+   NP - KV: 4.207 [2.140, 7.070]; ratio 1.532 [1.255, 1.941]; NP lower in 5 of 32 texts; by window -3.860 [-4.540, -3.228]  -2.119 [-2.911, -1.382]  3.332 [0.343, 8.264]  6.554 [4.153, 9.262]
+   NP - KC: 8.099 [6.240, 10.747]; ratio 3.019 [2.487, 3.764]; NP lower in 0 of 32 texts; by window -0.279 [-0.811, 0.229]  1.161 [0.606, 1.790]  7.240 [4.446, 11.875]  10.567 [8.377, 13.026]
+--- s 4096: KL x 1,000 in ((0, 64), (64, 256), (256, 1024), (1024, 2048)) and 0-2,048
+  SL late          4.407     8.340    14.752    20.788    16.846
+  SL from start   45.377    39.469    41.248    39.707    40.440
+  FA late          2.785     2.942     2.984     3.092     3.028
+  FA from start    3.254     3.385     3.088     3.106     3.130
+  NP late          3.837     5.609     8.860    15.759    11.848
+  NP from start   17.214    18.739    15.107    18.118    17.019
+  KV late          7.866     8.458     8.015     8.209     8.149
+  KV from start    9.637     8.780     8.179     8.437     8.410
+  KC late          4.929     5.141     4.264     4.205     4.338
+P1 FAILS: SL / FA late 5.564 [5.036, 6.188], from the start 12.919 [11.427, 14.722]
+P2 SL share 0.097 [0.069, 0.129]  0.211 [0.178, 0.248]  0.358 [0.280, 0.454]  0.524 [0.462, 0.595]
+     predicted 0.265  0.711  0.958  0.998 | difference -0.168  -0.500  -0.601  -0.474 | within .15 no no no no | aligned 0.042  0.317  0.780  0.962 | damage predicted x 1,000 18.39  13.75  11.67  11.34
+P2 FA share 0.856 [0.784, 0.931]  0.869 [0.803, 0.939]  0.966 [0.930, 1.003]  0.995 [0.969, 1.026]
+     predicted 0.904  1.000  1.000  1.000 | difference -0.048  -0.131  -0.034  -0.005 | within .15 yes yes yes yes | aligned 0.734  0.998  1.000  1.000 | damage predicted x 1,000 0.47  0.44  0.44  0.44
+P2 NP share 0.223 [0.164, 0.288]  0.299 [0.224, 0.391]  0.586 [0.497, 0.692]  0.870 [0.602, 1.217]
+     predicted 0.323  0.751  0.958  0.996 | difference -0.100  -0.451  -0.371  -0.127 | within .15 yes no no yes | damage predicted x 1,000 6.73  6.26  6.00  5.97
+P2 FAILS (largest miss of SL, FA 0.601)
+P3 NO ONLINE CHOICE NEEDED: best single FA, gain of the best a text 0.004 [-0.000, 0.011]; by split halves -0.000 [-0.001, 0.000]; winners a text {'SL': 0, 'FA': 31, 'NP': 0, 'KV': 0, 'KC': 1}
+   raw, bytes unequal (diagnostic): 7.510 [5.836, 9.478]
+P4 KV CHEAPER: NP - better of KV, KC (KC), KL x 1,000: 7.370 [5.692, 9.341]
+   NP - KV: 3.699 [1.765, 5.926]; ratio 1.454 [1.202, 1.780]; NP lower in 8 of 32 texts; by window -4.029 [-5.072, -3.101]  -2.849 [-4.144, -1.783]  0.845 [-0.429, 2.236]  7.549 [3.915, 11.889]
+   NP - KC: 7.510 [5.836, 9.478]; ratio 2.731 [2.280, 3.297]; NP lower in 0 of 32 texts; by window -1.091 [-1.853, -0.363]  0.467 [-0.178, 1.089]  4.596 [3.487, 5.815]  11.553 [8.193, 15.638]
+--- s 5760: KL x 1,000 in ((0, 64), (64, 256), (256, 1024), (1024, 2048)) and 0-2,048
+  SL late          4.688     7.739    13.050    20.242    15.887
+  SL from start   40.516    40.635    40.462    44.018    42.258
+  FA late          2.579     2.740     3.053     3.104     3.034
+  FA from start    2.884     2.829     3.223     3.260     3.194
+  NP late          3.756     5.580    13.573    13.283    12.372
+  NP from start   25.527    21.046    38.121    21.064    27.598
+  KV late          7.448     6.970     7.754     7.725     7.657
+  KV from start    8.603     7.564     8.006     7.887     7.924
+  KC late          3.223     3.725     3.689     3.703     3.685
+P1 FAILS: SL / FA late 5.236 [4.750, 5.812], from the start 13.230 [12.034, 14.430]
+P2 SL share 0.116 [0.097, 0.137]  0.190 [0.152, 0.234]  0.323 [0.287, 0.362]  0.460 [0.396, 0.542]
+     predicted 0.265  0.711  0.958  0.998 | difference -0.150  -0.520  -0.636  -0.538 | within .15 yes no no no | aligned 0.042  0.317  0.780  0.962 | damage predicted x 1,000 18.39  13.75  11.67  11.34
+P2 FA share 0.894 [0.838, 0.950]  0.969 [0.919, 1.019]  0.947 [0.921, 0.976]  0.952 [0.930, 0.976]
+     predicted 0.904  1.000  1.000  1.000 | difference -0.010  -0.031  -0.053  -0.048 | within .15 yes yes yes yes | aligned 0.734  0.998  1.000  1.000 | damage predicted x 1,000 0.47  0.44  0.44  0.44
+P2 NP share 0.147 [0.072, 0.310]  0.265 [0.191, 0.367]  0.356 [0.154, 1.018]  0.631 [0.420, 0.899]
+     predicted 0.323  0.751  0.958  0.996 | difference -0.176  -0.485  -0.602  -0.366 | within .15 no no no no | damage predicted x 1,000 6.73  6.26  6.00  5.97
+P2 FAILS (largest miss of SL, FA 0.636)
+P3 NO ONLINE CHOICE NEEDED: best single FA, gain of the best a text 0.008 [0.001, 0.019]; by split halves 0.002 [-0.003, 0.008]; winners a text {'SL': 0, 'FA': 27, 'NP': 0, 'KV': 0, 'KC': 5}
+   raw, bytes unequal (diagnostic): 8.687 [5.696, 13.423]
+P4 KV CHEAPER: NP - better of KV, KC (KC), KL x 1,000: 8.569 [5.576, 13.309]
+   NP - KV: 4.715 [1.536, 9.674]; ratio 1.616 [1.191, 2.328]; NP lower in 9 of 32 texts; by window -3.692 [-5.070, -2.500]  -1.390 [-2.296, -0.413]  5.819 [0.283, 15.501]  5.558 [2.819, 8.783]
+   NP - KC: 8.687 [5.696, 13.423]; ratio 3.358 [2.497, 4.790]; NP lower in 0 of 32 texts; by window 0.533 [0.032, 1.039]  1.855 [1.086, 2.763]  9.884 [4.650, 19.193]  9.581 [6.955, 12.755]
+
+VERDICT (reference U, pooled over s): P1 FAILS | P2 FAILS | P3 NO ONLINE CHOICE NEEDED | P4 KV CHEAPER ; the same with reference E: P1 FAILS | P2 FAILS | P3 NO ONLINE CHOICE NEEDED | P4 KV CHEAPER

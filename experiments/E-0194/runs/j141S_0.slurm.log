@@ -1,0 +1,21 @@
+START 1798310332 n86
+[j107] second arena: BF16, 2048 tokens a row, 5.5 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 11 of 88 rows hold the EXACT state (FP32 here; 14598240 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 11976800 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 652.0645172595978, "steps": 7761, "rows": 88, "MF": 88, "Tmax": 8192, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 28.225393772125244, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 7760}, "hook": false}
+[two139u] rows LzU 77, converted 22, LzO 11; writes in the 8-bit store 445110, in the end plan's 148105, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 11534336 values
+[two139u] re-encode into 3 bit, from wider: 256 heads x 22 rows, relative squared error median 0.05570 p99 0.10540 max 0.13544
+[two139u] re-encode into 8 bit, same width: 512 heads x 22 rows, relative squared error median 0.00000 p99 0.00002 max 0.03911
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 15 of 16896
+[j107] E: rows 11, largest ledger 74104928 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]; 11 rows with the exact state: OVER THE CAP, ledger - 11976800 + 14598240 (FP16) = up to 76726368 B
+[j107] U: rows 11, largest ledger 74104928 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]
+[j107] S4096: rows 11, largest ledger 71483488 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]; state 8 bit + queue (14598240 B) at the start, converted in 11 rows, at 4096 [4096, 4096] cached tokens
+[j107] S5760: rows 11, largest ledger 71483488 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]; state 8 bit + queue (14598240 B) at the start, converted in 11 rows, at 5760 [5760, 5760] cached tokens
+[j107] S0: rows 11, largest ledger 71483488 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]
+[j107] K4096: rows 11, largest ledger 71565408 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block 4096 [4096, 4096], 2-bit blocks at the end 10 [10, 10] of 60 [60, 60]; 3 -> signed 2 bit (slope) K relative squared error 0.2283 slope 1.0000, V relative squared error 0.2881 slope 1.0000
+[j107] K5760: rows 11, largest ledger 71565408 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block 5760 [5760, 5760], 2-bit blocks at the end 10 [10, 10] of 60 [60, 60]; 3 -> signed 2 bit (slope) K relative squared error 0.2283 slope 1.0000, V relative squared error 0.2881 slope 1.0000
+[j107] K0: rows 11, largest ledger 71565408 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block 256 [256, 256], 2-bit blocks at the end 10 [10, 10] of 60 [60, 60]
+[r141] texts 11, arms ['E', 'U', 'S4096', 'S5760', 'S0', 'K4096', 'K5760', 'K0'], m 10; bytes freed: state 2621440, KV 2539520 (-3.125%); conversion 8 -> 3 bit, relative squared error, median [0.055699922144412994]; mean KL to U {'E': 0.002400000113993883, 'U': 0.0, 'S4096': 0.009600000455975533, 'S5760': 0.003819999983534217, 'S0': 0.03734999895095825, 'K4096': 0.003370000049471855, 'K5760': 0.0015899999998509884, 'K0': 0.009929999709129333}; to E {'E': 0.0, 'U': 0.0023900000378489494, 'S4096': 0.011180000379681587, 'S5760': 0.005789999850094318, 'S0': 0.038029998540878296, 'K4096': 0.005090000107884407, 'K5760': 0.0036899999249726534, 'K0': 0.01013999991118908}
+[r141] replay checks pass
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 66 times; ALL CHECKS PASS
+j141S_0 ok
+EXIT 0 1798311104

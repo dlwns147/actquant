@@ -1,0 +1,16 @@
+START 1798310271 n83
+NVIDIA RTX 6000 Ada Generation
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 742.5932061672211, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 9216, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.22361707687378, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzP: rows 59, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 32 [0, 55] of 62 [28, 69]; 3 -> signed 2 bit (slope) K relative squared error 0.2280 slope 1.0000, V relative squared error 0.2888 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2317 slope 1.0072, V relative squared error 0.2960 slope 1.0089
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.32e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.89e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 17 times, largest relative error 0.00e+00, bit for bit 17
+[j107] check window K: error of the code against the exact block: 1 times, largest relative error 3.46e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 1 times, largest relative error 2.12e-04, bit for bit 0
+[j107] check window V: error of the code against the exact block: 1 times, largest relative error 5.52e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 1 times, largest relative error 5.70e-05, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 24 times; ALL CHECKS PASS
+e35_dCG_1 ok
+EXIT 0 1798311131

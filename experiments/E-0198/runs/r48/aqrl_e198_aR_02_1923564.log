@@ -1,0 +1,13 @@
+slurmstepd-n101: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n101: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-72ce7026-0a71-9e7c-bed3-db91ea4df0ef)
+[j107] second arena: BF16, 6144 tokens a row, 9.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 444.81564354896545, "steps": 5119, "rows": 50, "MF": 50, "Tmax": 6144, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 25.84361505508423, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 5118}, "hook": false}
+[j107] HKr: rows 50, largest ledger 42321760 B (budget 38741856 to 42329952; largest share 1.0000), first 2-bit block 4096 [4096, 4224], 2-bit blocks at the end 0 [0, 45] of 23 [8, 45]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 3200 [2816, 3328], 4096 [4096, 4224], blocks at 4 / 3 / 2 bit at the end 14 [0, 23] / 0 [0, 26] / 0 [0, 45], relative squared error and slope of each lowering {('K', 3): (0.01453, 0.9968), ('V', 3): (0.03083, 0.9933), ('K', 2): (0.12042, 1.0), ('V', 2): (0.28751, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 64 times, largest relative error 7.33e-02, bit for bit 64
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 64 times, largest relative error 1.03e-01, bit for bit 64
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 55 times; ALL CHECKS PASS
+bd40aR_02 ok
+bd40aR_02 ledger and widths equal the formula at every token PASS
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

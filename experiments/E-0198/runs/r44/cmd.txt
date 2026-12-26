@@ -1,0 +1,1 @@
+env PARTS=L40S,RTX6000ADA,RTXPro6000 bash experiments/E-0198/code/jobr.sh s140R 0:30:00 s140R

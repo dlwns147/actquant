@@ -1,0 +1,20 @@
+START 1798310572 n93
+[j107] second arena: BF16, 2048 tokens a row, 4.8 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 11 of 77 rows hold the EXACT state (FP32 here; 14598240 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 11976800 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 686.2502274513245, "steps": 7776, "rows": 77, "MF": 77, "Tmax": 8192, "gpu": "NVIDIA L40S", "peak_gib": 26.003257751464844, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 7775}, "hook": false}
+[two139u] rows LzU 66, converted 22, LzO 11; writes in the 8-bit store 361440, in the end plan's 148320, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 11534336 values
+[two139u] re-encode into 3 bit, from wider: 256 heads x 22 rows, relative squared error median 0.03413 p99 0.06440 max 0.24051
+[two139u] re-encode into 8 bit, same width: 512 heads x 22 rows, relative squared error median 0.00000 p99 0.00000 max 0.00002
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 0 of 16896
+[j107] E: rows 11, largest ledger 74104928 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]; 11 rows with the exact state: OVER THE CAP, ledger - 11976800 + 14598240 (FP16) = up to 76726368 B
+[j107] U: rows 11, largest ledger 74104928 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]
+[j107] S4096: rows 11, largest ledger 71483488 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]; state 8 bit + queue (14598240 B) at the start, converted in 11 rows, at 4096 [4096, 4096] cached tokens
+[j107] S5760: rows 11, largest ledger 71483488 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]; state 8 bit + queue (14598240 B) at the start, converted in 11 rows, at 5760 [5760, 5760] cached tokens
+[j107] S0: rows 11, largest ledger 71483488 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 60 [60, 60]
+[j107] C4096: rows 11, largest ledger 71565408 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block 4096 [4096, 4096], 2-bit blocks at the end 10 [10, 10] of 60 [60, 60]; 3 -> signed 2 bit (slope) K relative squared error 0.2282 slope 1.0000, V relative squared error 0.2905 slope 1.0000
+[j107] C5760: rows 11, largest ledger 71565408 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block 5760 [5760, 5760], 2-bit blocks at the end 10 [10, 10] of 60 [60, 60]; 3 -> signed 2 bit (slope) K relative squared error 0.2282 slope 1.0000, V relative squared error 0.2905 slope 1.0000
+[r141] texts 11, arms ['E', 'U', 'S4096', 'S5760', 'S0', 'C4096', 'C5760'], m 10; bytes freed: state 2621440, KV 2539520 (-3.125%); conversion 8 -> 3 bit, relative squared error, median [0.034132689237594604]; mean KL to U {'E': 0.002199999988079071, 'U': 0.0, 'S4096': 0.000750000006519258, 'S5760': 0.00033999999868683517, 'S0': 0.002409999957308173, 'C4096': 0.0012199999764561653, 'C5760': 0.0004799999878741801}; to E {'E': 0.0, 'U': 0.002199999988079071, 'S4096': 0.002420000033453107, 'S5760': 0.002300000051036477, 'S0': 0.00279000005684793, 'C4096': 0.0028800000436604023, 'C5760': 0.0024399999529123306}
+[r141] replay checks pass
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 33 times; ALL CHECKS PASS
+j141F_1 ok
+EXIT 0 1798311344

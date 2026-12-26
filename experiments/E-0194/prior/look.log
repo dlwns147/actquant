@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b3ab-fa11-7ab0-bf73-364ab0b629bc
+session id: 01a2b3e2-c4eb-7143-bead-73ef5d15f634
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -70,116 +70,59 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - KV cache under a fixed memory cap: every block of tokens is written at 3 bit; when memory is full the oldest block after a protected prefix of m blocks is requantized to 2 bit, so that at the last token the widths equal a given good static plan (prefix 3 bit, rest 2 bit); tested against that static plan at equal memory
 - Under a fixed memory cap, when memory is full during generation, choose the next downgrade among recurrent-state heads and KV blocks by the predicted damage over the tokens still to come per byte freed: state damage after a downgrade builds up with each head's own retention, V_h (1 - a_h^(2n)) plus a decaying conversion error, while KV damage is immediate; prices calibrated on text without answers; prediction: heads that a static plan protects most (slow memory) are the cheapest to lower late
 - When memory is fixed and the recurrent state and the KV cache are lowered in bits during generation, hold each state head's mean retention of old content at one fixed law at every bit width (by constants in the write), so that changing bits changes only rounding noise; damage then falls with bits and state heads and KV blocks are lowered from one queue by damage per byte.
+- At a fixed memory limit, choose for every recurrent-state head group and every KV block the token count at which it is lowered in bits: score = the loss it causes over the rest of the output (squared gradient times the codec's real error as it grows after the switch, each token weighted by the probability that generation is still running there), with each head's retention law held at every width; search = Lagrangian dual over switch times with the memory limit enforced at every token.
+- Price each lowering of a recurrent-state head or a KV block by the signed change of KL to the uncompressed original model (FP16 weights) instead of to the quantized-weight model with exact state, so that a lowering whose loss of old content offsets the drift caused by quantized weights gets a negative price; allocate state and KV widths over time by that price.
 
 # New notebook text
-- 2026-12-27 02:48 Partner p70 and prior k39 (GO / GO) read whole. TAKEN: the reversal (slow heads cheapest late) contradicts step 103c and the algebra: dropped as the core, step 141 changed before any run; forks at 5,760; a queue that protects the 58; N8 / N16 budgets that force an exchange before typical completion; FH against AL is the comparison that counts. Published: DAMP, STEPQuant, 2609.30950 (decay-weighted damage), 2612.29580 (protect slow heads), PM-KVQ / Downshift (when full). Owed: best static per-head plan, KV-only, plain KV-first. NOT TAKEN: nothing.
-- 2026-12-27 02:57 run E-0194-r1652 started (1 GPU x 0.2 h, code taken when it starts): step 139 (b) end rule CF 0
-- 2026-12-27 02:58 run E-0194-r1653 started (1 GPU x 0.2 h, code 9ab5a20a3ef0c86b): step 139 (b) end rule CF 1 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; not there: pair: same card kind as the part]
-- 2026-12-27 02:58 run E-0194-r1654 started (1 GPU x 0.2 h, code 9ab5a20a3ef0c86b): step 139 (b) end rule CF 2 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; not there: pair: same card kind as the part]
-- 2026-12-27 03:04 TOLD by kv 03:04, taken: KC control in step 141; KV damage follows what is stored now (equal final widths, equal loss in the last 512 tokens +0.44 [-1.08, 2.03]); rivals to name GateSight 2610.14754, DeltaS 2609.27470. AIME question withdrawn there.
-- 2026-12-27 03:08 run E-0194-r1655 started (1 GPU x 0.4 h, code taken when it starts): step 139 (c) smoke, signed KV code, end plan HX1017
-- 2026-12-27 03:08 run E-0194-r1656 started (1 GPU x 0.4 h, code taken when it starts): step 139 (c) smoke, end plan E32
-- 2026-12-27 03:08 run E-0194-r1657 started (1 GPU x 0.4 h, code taken when it starts): step 139 (c) FH part 00: state 8 bit + PW then HX1017, 410 hard items
-- 2026-12-27 03:08 run E-0194-r1658 started (1 GPU x 0.4 h, code taken when it starts): step 139 (c) FH part 01: state 8 bit + PW then HX1017, 410 hard items
-- 2026-12-27 03:08 run E-0194-r1659 started (1 GPU x 0.4 h, code taken when it starts): step 139 (c) FH part 02: state 8 bit + PW then HX1017, 410 hard items
-- 2026-12-27 03:08 run E-0194-r1660 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FH_03 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1661 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FH_04 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1662 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FH_05 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1663 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FH_06 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1664 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FA_00 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1665 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FA_01 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1666 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FA_02 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1667 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FA_03 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1668 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FA_04 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1669 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FA_05 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1670 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FA_06 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 run E-0194-r1671 started (1 GPU x 0.4 h, code a28575b1e7392b2a): step 139 (c) part FA_07 [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; 5 of ours wait there]
-- 2026-12-27 03:09 Step 139 (c) driver ready (opus agent; joint139u.py / joint139us.py, two width tables in one engine, no hidden exact state; CPU checks pass). Launched: smokes s139us, s139u and FH 00-02 on gs14, FH 03-06 and FA 00-07 on Slurm; parts are cancelled if a smoke fails. FC not run (reason in plan.md).
-- 2026-12-27 03:10 run E-0194-r1672 started (1 GPU x 0.2 h, code b711e4529e385d3b): step 139 (b) end rule CG 0 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:10 run E-0194-r1673 started (1 GPU x 0.2 h, code b711e4529e385d3b): step 139 (b) end rule CG 1 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 run E-0194-r1674 started (1 GPU x 0.4 h, code fef716c4f4ed788a): step 141 fixed-text test, s141 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 run E-0194-r1675 started (1 GPU x 0.4 h, code fef716c4f4ed788a): step 141 fixed-text test, j141S_0 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 run E-0194-r1676 started (1 GPU x 0.4 h, code fef716c4f4ed788a): step 141 fixed-text test, j141S_1 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 run E-0194-r1677 started (1 GPU x 0.4 h, code fef716c4f4ed788a): step 141 fixed-text test, j141S_2 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 run E-0194-r1678 started (1 GPU x 0.4 h, code fef716c4f4ed788a): step 141 fixed-text test, j141F_0 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 run E-0194-r1679 started (1 GPU x 0.4 h, code fef716c4f4ed788a): step 141 fixed-text test, j141F_1 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 run E-0194-r1680 started (1 GPU x 0.4 h, code fef716c4f4ed788a): step 141 fixed-text test, j141F_2 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 run E-0194-r1681 started (1 GPU x 0.4 h, code fef716c4f4ed788a): step 141 fixed-text test, j141N_0 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 run E-0194-r1682 started (1 GPU x 0.4 h, code fef716c4f4ed788a): step 141 fixed-text test, j141N_1 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:11 Step 141 built (opus agent). Retrodiction: the retention formula fails on steps 104 and 103c (plan.md); dropped; the queue will rest on measured growth curves. Smoke and 8 parts launched on Slurm; parts are void if the smoke fails.
-- 2026-12-27 03:12 budget -> 800 GPU-h
-- 2026-12-27 03:12 Budget 720 -> 800: step 140's reference lengths cost 11 to 13 GPU-h (1,611 items x 2 seeds to 24,576), steps 139 (c) and 141 about 9, the N4 / N8 / N16 arms the rest. Step 140 pool built (opus agent): 700 maths (MATH train; seen before only by length screens of the uncompressed state), 700 puzzles of 5 to 6 houses, 211 reopened; overlap 0 with used items. N4.json ready (200: 25 maths, 175 puzzles).
-- 2026-12-27 03:12 run E-0194-r1683 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 00 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1684 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 01 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1685 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 02 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1686 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 03 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1687 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 04 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1688 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 05 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1689 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 06 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1690 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 07 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1691 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 08 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1692 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 09 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1693 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 10 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1694 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 11 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1695 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 12 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:12 run E-0194-r1696 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 13 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:13 run E-0194-r1697 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 14 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:13 run E-0194-r1698 started (1 GPU x 0.9 h, code 14ffbac287e9a3f3): step 140 reference lengths, shard 15 [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
-- 2026-12-27 03:16 Step 140 N4 arms built (mk140.py, run140.sh; drivers joint138.py, joint139us.py unchanged), reading frozen in plan.md; limit is now per text (lowest plan at its own prompt + 5,120 tokens), so it binds for every item. S, O, P start now; U waits for smoke s139us.
-- 2026-12-27 03:16 run E-0194-r1699 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 00
-- 2026-12-27 03:16 run E-0194-r1700 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 00
-- 2026-12-27 03:16 run E-0194-r1701 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 00
-- 2026-12-27 03:16 run E-0194-r1702 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 01
-- 2026-12-27 03:16 run E-0194-r1703 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 01
-- 2026-12-27 03:16 run E-0194-r1704 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 01
-- 2026-12-27 03:16 run E-0194-r1705 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm O part 02 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1706 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm P part 02 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1707 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm S part 02 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1708 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm O part 03 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1709 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm P part 03 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1710 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm S part 03 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1711 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm O part 04 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1712 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm P part 04 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1713 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm S part 04 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1714 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm O part 05 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1715 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm P part 05 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1716 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm S part 05 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1717 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm O part 06 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1718 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm P part 06 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1719 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm S part 06 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1720 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm O part 07 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1721 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm P part 07 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:16 run E-0194-r1722 started (1 GPU x 0.25 h, code ef0f2a10a5cd276b): step 140 N4 arm S part 07 [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
-- 2026-12-27 03:17 Step 140: grade140.py, read140.py written before any output (frozen reading in plan.md). Slip: I removed code/__pycache__ by a relative path (byte-code cache only, Python writes it again; the rule is literal absolute paths).
-- 2026-12-27 03:22 User asked why our KV starts at 3 bit: no measured reason (carried over from the static runs). Arm H (8 > 4 > 2 bit, block by block, oldest first) added to step 140 in plan.md before any output; build asked of track kv (idle, offered; KV-only work is its part).
-- 2026-12-27 03:23 User: KV search space is 2, 3, 4 bit, start at 4. Arm H of step 140 changed from 8 > 4 > 2 to 4 > 3 > 2 (oldest first), before any output; told track kv.
-- 2026-12-27 03:23 run E-0194-r1723 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm U part 00
-- 2026-12-27 03:23 run E-0194-r1724 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm U part 01
-- 2026-12-27 03:24 run E-0194-r1725 started (1 GPU x 0.25 h, code 710448b7fa6b9084): step 140 N4 arm U part 02 [gs14: 1 of 8 GPUs free (0), 1 needed; 9 of ours wait there]
-- 2026-12-27 03:24 run E-0194-r1726 started (1 GPU x 0.25 h, code 710448b7fa6b9084): step 140 N4 arm U part 03 [gs14: 0 of 8 GPUs free, 1 needed; 8 of ours wait there]
-- 2026-12-27 03:24 run E-0194-r1727 started (1 GPU x 0.25 h, code 710448b7fa6b9084): step 140 N4 arm U part 04 [gs14: 0 of 8 GPUs free, 1 needed; 8 of ours wait there]
-- 2026-12-27 03:24 run E-0194-r1728 started (1 GPU x 0.25 h, code 710448b7fa6b9084): step 140 N4 arm U part 05 [gs14: 0 of 8 GPUs free, 1 needed; 8 of ours wait there]
-- 2026-12-27 03:24 run E-0194-r1729 started (1 GPU x 0.25 h, code 710448b7fa6b9084): step 140 N4 arm U part 06 [gs14: 0 of 8 GPUs free, 1 needed; 8 of ours wait there]
-- 2026-12-27 03:24 run E-0194-r1730 started (1 GPU x 0.25 h, code 710448b7fa6b9084): step 140 N4 arm U part 07 [gs14: 0 of 8 GPUs free, 1 needed; 8 of ours wait there]
-- 2026-12-27 03:24 Step 139 (c): smokes s139us and s139u read; FH parts 03 to 06 back. Accuracy not read until 00 to 02 (gs14) and the end rule are in. U arm of N4 launched (r1723 to r1730).
-- 2026-12-27 03:27 Track kv built arm H as 8 > 4 > 2 (messages crossed); asked for 4 > 3 > 2 before any part runs. Its point taken: H uses LzO's signed 2-bit code, so H - O is start width and path; control G with the plain code for PM-KVQ.
-- 2026-12-27 03:37 result r1659: Step 139 (c) FH, 410 hard items, 60.2 MB by ledger, natural, one seed, right by 8,192: state 8 bit + PW first, then once to HX1017 34.1 vs KV-only with HX1017 from the start 42.0 (-7.8 [-11.7, -3.9]; maths -8.5, puzzles -7.1); right among texts both ended 121 / 121; behind already at 5,760 cached tokens, before either arm lowers anything (-5.9 [-9.8, -2.0])
-- 2026-12-27 03:37 Step 139 (c) FH: NOT, a clear loss; the loss comes from the 8-bit stage before any lowering. Step 142 proposed: one retention law at every width, bits only for noise; prior and Codex asked before the build.
-- 2026-12-27 03:39 result r1671: Step 139 (c) FA, 634 development items, 60.2 MB by ledger, natural, one seed, right by 8,192: state 8 bit + PW first, then once to E32 76.3 vs E32 from the start 71.0 (+5.4 [2.5, 8.2]; puzzles +7.7 [4.8, 10.6], maths -9.1 [-19.3, 0.0]); frozen PAYS against that plan only: HX1017 from the start is on record at 81.9 with the same items
-- 2026-12-27 03:40 Prior k40 read whole: GO / GO. Published, claimed to nobody: rounding biases retention per head and its repair by stochastic rounding (2612.29580, 2611.01864), joint state + KV budget with uniform widths and error feedback (2611.38968), decay-weighted per-head bits (2609.38169, 2608.27513), gradient price + DP (2610.39931), online KV demotion (2608.23599, 2505.18610). Not found: one chosen retention law held at every width from 8 to 2 bit, and one queue of state heads and KV blocks. Difference to stochastic rounding: that keeps the EXACT model's retention, which our records say ends later than HX1017's law; the law we hold is a chosen one. Rivals owed: stochastic rounding and error feedback (residual counted) at equal bytes, STEPQuant or GGA+PW state + best KV grid. Codex's point taken: mean matching does not prove damage falls with bits; it is measured (step 141), not assumed. Size unknown.
-- 2026-12-27 03:44 N4: parts 02, 03 of all four arms (they complete seed 1) moved from the Slurm queue (estimated start tomorrow) to gs14: my own pending jobs 1922505-1922510, 1922563, 1922564 cancelled before they ran.
-- 2026-12-27 03:44 run E-0194-r1731 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 02 (moved from Slurm)
-- 2026-12-27 03:44 run E-0194-r1732 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm U part 02 (moved from Slurm)
-- 2026-12-27 03:44 run E-0194-r1733 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 02 (moved from Slurm)
-- 2026-12-27 03:44 run E-0194-r1734 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 02 (moved from Slurm)
-- 2026-12-27 03:44 run E-0194-r1735 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 03 (moved from Slurm)
-- 2026-12-27 03:44 run E-0194-r1736 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm U part 03 (moved from Slurm)
-- 2026-12-27 03:44 run E-0194-r1737 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 03 (moved from Slurm)
-- 2026-12-27 03:44 run E-0194-r1738 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 03 (moved from Slurm)
-- 2026-12-27 03:44 r1705 to r1710, r1725, r1726 'failed' = the eight pending Slurm jobs I cancelled at 03:44 (moved to gs14, r1731 to r1738); nothing ran.
+- 2026-12-27 03:50 Review 1227-0345 answered (D1 + D2, plan.md). N4 arm U parts 04 to 07 (r1727 to r1730) cancelled while pending: seed 1 is enough for a baseline that starts in the losing 8-bit stage; its 'failed' lines are that.
+- 2026-12-27 03:51 Partner p71 read whole. TAKEN: (1) the 84.4 of step 95 is on the easier 634 and promises nothing for the hard panel; on the 410, exact 143, HX1017's uncompensated mean law alone 140, real codec 137 / compensated 176 right by 8,192; so S8L - AL is reported at 5,760 cached and at 8,192, and early recovery alone counts as timing only, not as room. S8L uses the COMPENSATED law (HX1017_u2), the promising one. (2) With a 4-bit start the first pressure in the 60.2 MB case is at 4,480 cached tokens and the first exchange is 4 > 3 bit KV (10 blocks = 2,621,440 B, equal to the state group): the exchange test starts there if a law-held state has room. NOT TAKEN: FL inside the cap first (review: ceiling first).
+- 2026-12-27 03:54 result r1673: Step 139 (b), 410 hard items, 60.2 MB by ledger, natural, two seeds, right by 8,192: KV 3 bit lowered when full, ending exactly at the prefix static plan (CF) 40.5 vs that plan from the start (PF) 39.1: +1.3 [-1.1, 3.8], frozen OPEN; against plain oldest-first (AL) 40.5: +0.0 [-2.1, 2.1]
+- 2026-12-27 03:55 ideas i1 started, blind, input only: decision=Claude Opus, design=Gemini Neon, outside=Codex astra, problem=Codex astra -> experiments/E-0194/ideas/i1/<angle>/answer.md; note what you take, set aside and why
+- 2026-12-27 03:56 Codex c126 / prior k41 / review were asked before; the score + search text itself was written by me alone at the user's demand, so blind authors were started at once (ideas i1: Claude Opus, Gemini, Codex astra twice) from facts.md, which does not show my proposal. PoC poc143.py run on step 141's curves: search picks fast heads first, KV next, slow heads never; 6 to 24 % less predicted damage than the best simple order. Not a result: post hoc, KL, additive.
+- 2026-12-27 03:58 Prior k41 read whole: GO / GO. Published parts: Lagrangian split of KV widths (Geodesia-KV 2608.23599, RDKV 2605.08317), gradient x codec error and lowering when full (PM-KVQ 2505.18610), static joint widths (2611.38968). Not found: a chosen switch time for each state head group AND KV block, weighted by the chance that the text goes on. Owed rivals: PM-KVQ's fill rule with its score extended to state heads; a static per-head map that protects slow heads, equal measured peak. Decision: go on; no claim on the Lagrangian or the gradient form.
+- 2026-12-27 04:07 result r1679: Step 141, 32 texts, frozen: P1 FAILS, P2 FAILS, P3 NO ONLINE CHOICE NEEDED (0.8 % [0.1, 1.9]), P4 KV CHEAPER (256 unprotected heads 8 > 3 bit against KV blocks after the first 14, same bytes: KL x 1,000 +8.7 [5.7, 13.4], 3.4 times [2.5, 4.8])
+- 2026-12-27 04:07 PoC corrected: the fast heads it lowers first are already 2 bit in HX1017 (243 of 256), E32 and DB7; it shows no gain over HX1017 fixed + KV lowered. Ideas i1 read whole: two blind authors propose step 142 by themselves; the price against the original (Claude Opus) taken as step 143, prior asked before the build; the rest set aside with reasons in plan.md.
+- 2026-12-27 04:08 N4, before any score is read: arm U exists for seed 1 only (decided 03:50), so U - O and U - P are read once on seed 1 of all arms (200 items); O - S, P - S, H - O, H - P keep their frozen two-seed reading, whatever seed 1 shows, and seed 2 runs in any case (moved from Slurm, estimated start 12-28, to gs14, 4 cards free).
+- 2026-12-27 04:09 N4 seed 2 (O, P, S parts 04 to 07) moved from the Slurm queue to gs14; my twelve pending jobs 1922511 to 1922522 cancelled before they ran: 'failed' lines of r1711 to r1722 are that.
+- 2026-12-27 04:11 run E-0194-r1739 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm S, seed 1
+- 2026-12-27 04:11 run E-0194-r1740 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm O, seed 1
+- 2026-12-27 04:11 run E-0194-r1741 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm P, seed 1
+- 2026-12-27 04:11 run E-0194-r1742 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 04, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1743 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 04, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1744 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 04, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1745 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 05, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1746 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 05, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1747 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 05, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1748 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 06, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1749 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 06, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1750 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 06, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1751 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 07, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1752 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 07, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 run E-0194-r1753 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 07, seed 2 (moved from Slurm)
+- 2026-12-27 04:11 Prior k42 read: GO / GO. Published parts, claimed to nobody: signed price against the FP model that rewards cancellation (CLADO 2307.05657, weights, negative terms clamped), FP target that absorbs drift (GPTAQ 2504.02692), KL to the original in a compression search (EvoPress 2410.14649), marginal KL refinement (2610.06479). Claude's warning taken: the KV x state and W x KV interactions on record are small, so step 143 measures first whether any price is negative at all. Decision: measure, about 1 GPU-h.
+- 2026-12-27 04:13 run E-0194-r1754 started (1 GPU x 0.8 h, code taken when it starts): step 142 smoke of arm S8L: 8 bit state with HX1017's mean law; parity, ledger, law and gain measured
+- 2026-12-27 04:13 run E-0194-r1755 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S_04, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 run E-0194-r1756 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O_05, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 run E-0194-r1757 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P_05, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 run E-0194-r1758 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S_05, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 run E-0194-r1759 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O_06, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 run E-0194-r1760 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P_06, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 run E-0194-r1761 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S_06, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 run E-0194-r1762 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O_07, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 run E-0194-r1763 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P_07, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 run E-0194-r1764 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S_07, seed 2 (again, behind the smoke of step 142)
+- 2026-12-27 04:13 Step 142: S8L smoke sent (r1754); S35L dropped by arithmetic (at most 0.74 MB, about 360 tokens of KV). r1744 to r1753 withdrawn before start and sent again behind the smoke as r1755 to r1764. CPU nodes are full, so grading runs in our gs14 container (gr140s.sh, same scorer).
+- 2026-12-27 04:16 result r1739: Step 140 N4 seed 1, 200 items (original ends at 2K to 4K), cap that binds for each text (38.7 to 42.3 MB by ledger), natural + end rule, right by 5,120: state 8 bit first then HX1017 (U) 76.0 vs KV lowered when full with HX1017 fixed (O) 82.0 (-6.0 [-14.0, 1.5]) and vs PM-KVQ (P) 81.5 (-5.5 [-13.0, 2.5]): frozen OPEN, no gain. Interim, seed 1 only: static all 2 bit 68.5; O - S +13.5 [5.5, 21.0], P - S +13.0 [6.0, 20.0]
+- 2026-12-27 04:16 ENDED lines to 04:15 answered: r1711 to r1722 = my cancelled Slurm jobs, r1744 to r1753 withdrawn before start; r1739 to r1741 read (N4 seed 1); r1683, r1684, r1692 = references for the N8 / N16 panels, read by select140.py when all 16 are in. Step 143 (price against the original) given to a builder; no GPU run by it.
+- 2026-12-27 04:32 TOLD by track kv: N4 arm H (KV 4 > 3 > 2, HX1017) seed 1 85.5: H - O +3.5 [-3.0, 9.5], H - P +4.0 [-2.5, 10.5], H - S +17.0 [10.0, 24.0], U - H -9.5 [-17.0, -2.0]. H is the KV-only rival of every joint arm from now on; O / P seed 2 due, then the two-seed verdict. Its read-weighted arm R runs.
+- 2026-12-27 04:37 run E-0194-r1765 started (1 GPU x 0.35 h, code taken when it starts): step 143 smoke: original against itself, parity of weight paths, HX1017 and its law
+- 2026-12-27 04:37 Step 143 built (dev143.md), read and amended before any run; assets and code on gs14 by md5; smoke sent. gs14's /SSD has 6.2 GB free (other users' data): our outputs there stay small. r1757 to r1762 of N4 seed 2 in, not graded yet.
+- 2026-12-27 04:44 run E-0194-r1766 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm S, both seeds
+- 2026-12-27 04:44 run E-0194-r1767 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm O, both seeds
+- 2026-12-27 04:44 run E-0194-r1768 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm P, both seeds
 
 codex
 none
 tokens used
-14,093
+9,830
 none

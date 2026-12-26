@@ -1,0 +1,17 @@
+damage of one KV block 3 -> 2 bit 0.636 a token (KL x 1,000); a state group after 128, 512, 1,024, 2,048 tokens: {'NP': [2.7, 8.2, 13.3, 16.8], 'FA': [0.8, 1.2, 1.6, 1.7], 'SL': [4.5, 9.8, 15.9, 21.5]} ; KV of the same bytes 6.6
+memory is first full at 5760 cached tokens; steps 21
+static damage of a group at 3 bit from the first token {'FA': 2.6, 'SL': 40.4}
+
+KV lowered: oldest KV blocks, 0.636 a block, 6.6 for the bytes of a state group
+ mean tokens left | KV first, state last | state first | FA at 3 bit from the first token, then KV | OURS (switches) | OURS by dual | OURS lower than the best of the others by
+              500 |   7.95 (8192) |  12.63 |   6.12 |   4.65 (FA 5760, SL never) |   4.74 | 24 %
+             1000 |  13.29 (8192) |  18.66 |  10.55 |   9.24 (FA 5760, SL never) |   9.31 | 12 %
+             2000 |  17.52 (8192) |  23.53 |  14.25 |  13.04 (FA 5760, SL never) |  13.13 | 8 %
+     to the limit |  22.56 (8192) |  29.33 |  18.76 |  17.65 (FA 5760, SL never) |  17.78 | 6 %
+
+KV lowered: KV blocks after the first 14, 0.239 a block, 2.5 for the bytes of a state group
+ mean tokens left | KV first, state last | state first | FA at 3 bit from the first token, then KV | OURS (switches) | OURS by dual | OURS lower than the best of the others by
+              500 |   3.00 (8192) |  11.68 |   3.94 |   2.33 (FA 5888, SL never) |   2.55 | 22 %
+             1000 |   5.09 (8192) |  15.83 |   5.60 |   4.20 (FA 5888, SL never) |   4.35 | 17 %
+             2000 |   6.79 (8192) |  18.92 |   6.99 |   5.72 (FA 5888, SL never) |   5.83 | 16 %
+     to the limit |   8.88 (8192) |  22.43 |   8.69 |   7.53 (FA 5888, SL never) |   7.60 | 13 %

@@ -260,3 +260,6 @@
 - 2026-12-27 03:22 user: "그리고 왜 우리는 시작을 3에서 하는거지 굳이?" -> reading: no reason to start KV at 3 bit when the limit is not reached yet; the dynamic arms should start higher [for: D1; question, criticism]
 - 2026-12-27 03:23 user: "4에서 하면 되지 않나? 애초에 우리 kv 탐색공간은 2 3 4 이지 않나" -> reading: KV widths of our arms are 2, 3, 4 bit only; dynamic KV starts at 4 bit, not 3 and not 8 [for: D1; direction]
 - 2026-12-27 03:45 user: "그래서 우리만의 방법을 어떻게 제안해서 할건데" -> reading: state our own method as one concrete proposal and how it will be built and tested [for: D1; question, criticism]
+- 2026-12-27 03:52 user: "그니까 어떤 score, 탐색방법으로 할거냐고 누가 우리만의 방법이 뭔지 모른데?" -> reading: name the score (formula) and the search procedure of our method, not its motivation [for: D1; question, criticism]
+- 2026-12-27 03:52 user: "뭐 간단한 poc라도 내놓든가" -> reading: a simple working proof of concept of our score + search now, before more theory [for: D1; direction]
+- 2026-12-27 03:55 user: "글고 제안을 너혼자만 하나? 다른 모델들도 같이 제안하나? 어떤 시작 결정 계획 같은데 다른 모델들도 사용하나?" -> reading: are the method proposal and the starting decisions made by me alone; other models should propose too [for: D1; question, how to work]

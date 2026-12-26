@@ -1,0 +1,27 @@
+slurmstepd-n101: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n101: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-17da04a2-3bd1-cda6-e67d-fba77729a51e)
+[j107] check HK stored K before a lowering = what was written last: 94 times, largest relative error 0.00e+00, bit for bit 94
+[j107] check HK stored V before a lowering = what was written last: 94 times, largest relative error 0.00e+00, bit for bit 94
+[j107] check attention against dense torch, rows with 2-bit blocks: 576 times, largest relative error 6.69e-04
+[j107] check attention mass of the blocks against dense torch: 576 times, largest relative error 6.78e-02
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 72 times; FAIL (output written), 1: [('mass', 7, 1, 0.06778483837842941)]
+[j107] check attention against dense torch, rows with 2-bit blocks: 576 times, largest relative error 6.69e-04
+[j107] check attention mass of the blocks against dense torch: 576 times, largest relative error 6.78e-02
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 72 times; FAIL (output written), 1: [('mass', 7, 1, 0.06778483837842941)]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0198/code/joint140r.py", line 446, in <module>
+    if __name__=='__main__': (cpu(),glue()) if CPUT else main()
+                                                         ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0198/code/joint140r.py", line 341, in main
+    finish(out)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0198/code/joint140r.py", line 330, in finish
+    np.savez_compressed(out+'.j107.npz',nd=J.nd,fdrop=[l.fd or -1 for l in L],exact=J.ex,real=[int(m)-LS+XB if e else int(m) for m,e in zip(mx,J.ex)],j=j,rids=[x['rid'] for x in rows],plen=p,M=M,maxb=mx,first=first,state=sx,pw=J.pw if {'PMK',*HK}&set(j) else np.zeros(0),xb=XB,last=la,ledger=J.by,n2=J.n2,ks=ks,ksha=KSHA,cvt=CVT);print(f'[j107] signed 2-bit code {KSHA}; stored blocks read back {J.chk} times; '+('ALL CHECKS PASS' if not bad else f'FAIL (output written), {len(bad)}: {bad[:6]}'),flus
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+AssertionError
+[d170] DM 1 joins {"rows": 6, "layers_checked": 144} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+s140R FAIL
+s140R SMOKE FAIL
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

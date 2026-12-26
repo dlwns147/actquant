@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14b.sh '{gpu}' run140.sh bd40aO_04

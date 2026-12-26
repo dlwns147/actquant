@@ -1,0 +1,2 @@
+Method: KV cache under a fixed memory cap, 4 > 3 > 2 bit a block of 128 tokens: when a new block does not fit, lower by one step the stored block with the least attention mass (share of attention it received from the generated tokens, averaged online with decay) x coding error of that step, instead of the oldest block; compared with oldest first at identical bytes and widths at every token, and with PM-KVQ
+Goal it serves: at a FIXED runtime memory, as the token count grows during generation, shrink the recurrent state and the KV cache dynamically and optimally

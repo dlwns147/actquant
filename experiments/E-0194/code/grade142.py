@@ -1,7 +1,7 @@
-"""grade142.py FL (container, CPU): step 142, copy of grade139u.py. As grade139.py grade: refuses until all parts + end rule are on file, ledger check (mk142 = mk139u.checkq), results/pu_d42FL_{math,zebra}.jsonl by score169.py. Prints no score"""
+"""grade142.py S8|S35 (container, CPU): step 142, copy of grade139u.py. As grade139.py grade: refuses until all parts + end rule are on file, ledger check (mk142 = mk139u.checkq), results/pu_d42ARM_{math,zebra}.jsonl by score169.py. Prints no score"""
 import os,sys,json,glob,subprocess,collections
 import numpy as np,mk142 as M
-R,E=M.R,M.E;A=E[:-len('E-0194/b/')];a='FL';TE=M.K7.TE;N='d42FL';n0=410;np_=7;G={}
+R,E=M.R,M.E;A=E[:-len('E-0194/b/')];a=sys.argv[1];TE=M.K7.TE;N='d42'+a;n0=410;np_=7;G={}
 P=[f'{N}_{k:02d}' for k in range(np_)];miss=[n for n in P if not(os.path.exists(E+n+'.jsonl.info.json') and os.path.exists(E+n+'.jsonl.j107.npz'))]
 if miss: sys.exit(f'NOT COMPLETE, nothing is graded: {miss}')
 for n in P:

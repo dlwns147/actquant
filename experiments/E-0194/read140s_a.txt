@@ -1,0 +1,11 @@
+S all: right 68.5 ended 69.0 mean tokens 3636 | math: right 76.0 ended 76.0 mean tokens 2900 | zebra: right 67.4 ended 68.0 mean tokens 3741 |
+O all: right 82.0 ended 82.0 mean tokens 3307 | math: right 84.0 ended 84.0 mean tokens 2787 | zebra: right 81.7 ended 81.7 mean tokens 3382 |
+P all: right 81.5 ended 82.0 mean tokens 3027 | math: right 100.0 ended 100.0 mean tokens 2144 | zebra: right 78.9 ended 79.4 mean tokens 3153 |
+U all: right 76.0 ended 76.0 mean tokens 3770 | math: right 64.0 ended 64.0 mean tokens 3958 | zebra: right 77.7 ended 77.7 mean tokens 3743 |
+O - S: right +13.5 [5.5, 21.0] | ended +13.0 [5.5, 20.5] | math +8.0 [-10.7, 28.0] | zebra +14.3 [6.1, 22.5] | both ended 120: 120 / 119
+P - S: right +13.0 [6.0, 20.0] | ended +13.0 [6.0, 20.0] | math +24.0 [8.0, 42.9] | zebra +11.4 [3.9, 18.9] | both ended 126: 125 / 125
+O - P: right +0.5 [-7.0, 8.0] | ended +0.0 [-7.5, 7.5] | math -16.0 [-31.8, -3.4] | zebra +2.9 [-5.1, 10.9] | both ended 138: 138 / 137
+U - O: right -6.0 [-14.0, 1.5] | ended -6.0 [-14.0, 1.5] | math -20.0 [-40.0, 0.0] | zebra -4.0 [-12.7, 4.2] | both ended 127: 127 / 127
+U - P: right -5.5 [-13.0, 2.5] | ended -6.0 [-13.5, 1.5] | math -36.0 [-56.0, -17.4] | zebra -1.1 [-9.2, 7.0] | both ended 129: 129 / 128
+U - S: right +7.5 [-0.5, 15.5] | ended +7.0 [-0.5, 14.5] | math -12.0 [-34.8, 12.5] | zebra +10.3 [1.7, 18.3] | both ended 114: 114 / 113
+FROZEN: OPEN

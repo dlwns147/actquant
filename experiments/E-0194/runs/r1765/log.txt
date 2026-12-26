@@ -1,0 +1,28 @@
+QUEUED gs14 1798313845
+START 1798313856
+[k143] weights orig: plain BF16 linears; against the packed W4 values {'n': 200, 'linears_differ': 200, 'values_differ': 3516388310}; W4 modules in the model 0
+[br185] done {"wall": 321.48610615730286, "steps": 1172, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 9.824347019195557, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1171}, "hook": false}
+[k143] texts 2 positions to 1280 steps 1172 arms ['E', 'E2', 'E3'] | KL x 1,000: {'kl_e': {'E': 0.0, 'E2': 0.0, 'E3': 0.0}, 'kl_ek': {'E': 0.0, 'E2': 0.0, 'E3': 0.0}}
+[k143] E2 against E (another slot, same run): KL x 1,000 mean 0.00e+00, largest 0.00e+00
+[k143] E3 against E (another slot, same run): KL x 1,000 mean 0.00e+00, largest 0.00e+00
+[k143] entropy of E against the record of the run that wrote the texts: mean |difference| 0.0057, median 0.0004, mean +0.0003, 2178 tokens
+[k143] ALL CHECKS PASS
+s143o ok
+[k143] weights orig: plain BF16 linears; against the packed W4 values {'n': 200, 'linears_differ': 200, 'values_differ': 3516388310}; W4 modules in the model 0
+[k143] reference O: /SSD/actquant_rloop/E-0194/b/s143o.jsonl.ref143.npz, weights orig
+[br185] done {"wall": 28.338452577590942, "steps": 1172, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 9.824347019195557, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1171}, "hook": false}
+[k143] texts 2 positions to 1280 steps 1172 arms ['E', 'E2', 'E3'] | KL x 1,000: {'kl_e': {'E': 0.0, 'E2': 0.0, 'E3': 0.0}, 'kl_ek': {'E': 0.0, 'E2': 0.0, 'E3': 0.0}, 'kl_O': {'E': 0.0, 'E2': 0.0, 'E3': 0.0}}
+[k143] E2 against E (another slot, same run): KL x 1,000 mean 0.00e+00, largest 0.00e+00
+[k143] E3 against E (another slot, same run): KL x 1,000 mean 0.00e+00, largest 0.00e+00
+[k143] entropy of E against the record of the run that wrote the texts: mean |difference| 0.0057, median 0.0004, mean +0.0003, 2178 tokens
+[k143] ALL CHECKS PASS
+s143r ok
+[k143] weights w4dense: plain BF16 linears; against the packed W4 values {'n': 200, 'linears_differ': 0, 'values_differ': 0}; W4 modules in the model 0
+[k143] reference O: /SSD/actquant_rloop/E-0194/b/s143o.jsonl.ref143.npz, weights orig
+[br185] done {"wall": 29.29389262199402, "steps": 1172, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1171}, "hook": false}
+[k143] texts 2 positions to 1280 steps 1172 arms ['E', 'E2', 'E3'] | KL x 1,000: {'kl_e': {'E': 0.0, 'E2': 0.0, 'E3': 0.0}, 'kl_ek': {'E': 0.0, 'E2': 0.0, 'E3': 0.0}, 'kl_O': {'E': 24.6202, 'E2': 24.6202, 'E3': 24.6202}}
+[k143] E2 against E (another slot, same run): KL x 1,000 mean 0.00e+00, largest 0.00e+00
+[k143] E3 against E (another slot, same run): KL x 1,000 mean 0.00e+00, largest 0.00e+00
+[k143] entropy of E against the record of the run that wrote the texts: mean |difference| 0.0621, median 0.0062, mean +0.0148, 2178 tokens
+[k143] ALL CHECKS PASS
+s143d ok

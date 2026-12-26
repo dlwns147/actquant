@@ -1,0 +1,2 @@
+Method: Price each lowering of a recurrent-state head or a KV block by the signed change of KL to the uncompressed original model (FP16 weights) instead of to the quantized-weight model with exact state, so that a lowering whose loss of old content offsets the drift caused by quantized weights gets a negative price; allocate state and KV widths over time by that price.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

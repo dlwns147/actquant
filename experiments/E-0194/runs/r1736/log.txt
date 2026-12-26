@@ -1,1 +1,17 @@
 QUEUED gs14 1798310649
+START 1798311440
+[j107] second arena: BF16, 6144 tokens a row, 9.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 626.1023082733154, "steps": 5119, "rows": 50, "MF": 50, "Tmax": 6144, "gpu": "NVIDIA L40S", "peak_gib": 25.672810077667236, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 5118}, "hook": false}
+[two139u] rows LzU 50, converted 29, LzO 0; writes in the 8-bit store 151576, in the end plan's 30765, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 15204352 values
+[two139u] re-encode into 2 bit, from wider: 421 heads x 29 rows, relative squared error median 0.12410 p99 0.24444 max 70235.43750
+[two139u] re-encode into 3 bit, from wider: 163 heads x 29 rows, relative squared error median 0.05027 p99 0.09417 max 0.11211
+[two139u] re-encode into 4 bit, from wider: 98 heads x 29 rows, relative squared error median 0.01025 p99 0.02464 max 0.03244
+[two139u] re-encode into 6 bit, from wider: 68 heads x 29 rows, relative squared error median 0.00055 p99 0.00132 max 0.00159
+[two139u] re-encode into 8 bit, same width: 18 heads x 29 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 0 of 22272
+[j107] LzU: rows 50, largest ledger 42328160 B (budget 38741856 to 42329952; largest share 1.0000), first 2-bit block 3072 [2560, 3072], 2-bit blocks at the end 31 [0, 45] of 33 [10, 45]; state 8 bit + queue (14598240 B) at the start, converted in 29 rows, at 4224 [3584, 4352] cached tokens; 3 -> signed 2 bit (slope) K relative squared error 0.2267 slope 1.0000, V relative squared error 0.2886 slope 1.0000
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 27 times; ALL CHECKS PASS
+bd40aU_03 ok
+bd40aU_03 ledger, widths and switches equal the formulas at every token, never over the limit PASS
+part bd40aU_03 rc 0
+EXIT 0 1798312091

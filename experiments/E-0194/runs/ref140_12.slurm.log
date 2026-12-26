@@ -1,0 +1,4 @@
+START 1798311358 n84
+[ref140] shard 12 smoke: texts 8 mean 300 at cap 8 224 tok/s 11 s
+[ref140] shard 12 DONE: texts 200 mean 16854 at cap 62 1277 tok/s 2639 s
+EXIT 0 1798314233

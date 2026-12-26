@@ -1,6 +1,16 @@
-"""joint142.py (step 142) = joint139us.py + first-stage constants U8h beside U8u; if the constants file has an array ph [24, 32], the target of every 8-bit encode of the PROMPT is multiplied by ph head by head (the step constants ah, bh, ch act only from the first decoded token on); slopes of all prompt encodes -> OUT.ph.npz. With U8u nothing differs from joint139us.py. Its text: joint138.py (signed 2-bit KV code of arm AL) with the rules LzO and
-  LzU  KV as LzO; state first at 8 bit in every head + FP8 queue + compensation (two139u.py), charged spec 'ub'; converted once to plan2 when every stored block is at 2 bit and a new one does not fit
-usage: joint142.py --spec S --out O | joint142.py cpu142 (needs specs/s142.json)"""
+"""joint142.py (step 142, arms S8L, S35L) = joint138.py (not edited; its text follows) with
+  - a state plan of other size than the ledger charges: spec 'pb' = bytes CHARGED (HX1017's 6,997,856), spec 'real' = bytes the plan takes (checked against the layout). KV schedule = that of the charged bytes = arm AL's
+  - constants files with an array ph [24, 32]: the target of every encode of the PROMPT is multiplied by ph head by head (ah, bh, ch act only from the first decoded token on). Slopes of all prompt encodes -> OUT.ph.npz
+usage: joint142.py --spec S --out O | joint142.py cpu142 (needs specs/s142.json)
+joint138.py = joint123.py (copied; its docstring holds for SPs, LzO, LzD, exact rows) + the two arms of step 138 it lacked. joint123.py is not edited.
+  LzJ  (arm J, joint) KV as LzO (3-bit KIVI, oldest block to signed 2 bit when a new one does not fit), state as joint107.py's LzK: exact FP16 state from the first prompt token, charged 25,165,824 B; when every stored block is 2 bit and nothing fits, the state is converted once
+       (last write rounded to FP16, replay104.narrow, then rsr + compensation) and the freed bytes take new blocks at 3 bit, lowered again when full. The block whose arrival forces the conversion is itself stored at 2 bit (joint107's policy)
+  PMK  (arm P, PM-KVQ 2505.18610 as published; codec = E-0195 drv3.fq, byte table = drv3.PB, both taken from its source, hash pinned) HX1017 state from the first prompt token as SPs. meta.pmk = {fin: [2 | 4 a layer], nb: stored blocks at the horizon}: every layer owns nb x (bytes of a block at its final width);
+       new blocks come in at the layer's width, then the whole layer is halved in place (16 > 8 > 4 > 2, min / max codes of the stored values, group 128, ends kept) while it is over that memory. Prompt attention unquantized (the prompt is at 16 bit; a prompt that would not fit at 16 bit is refused).
+       Exact: the first TOKEN (paper; drv3 kept the first 128) = 32,768 B, outside the K groups' min / max, and the engine's window (charged 8,388,608 B as in every arm). Stored values lie in the second arena in BF16, so the 16-bit stage is really 16 bit (drv3: 8-bit container)
+  OUT.j107.npz also: state (LzJ: cached tokens at the conversion, -1 never; else the prompt), pw [row, cached tokens, layer] widths of PMK rows. n2 of a PMK row = its blocks once all layers are at 2 bit, else 0.
+  spec 'xb' (with 'smoke': 1 only) = bytes charged for the FP16 state, so that a short text passes every stage.
+usage: joint138.py --spec S --out O  |  joint138.py cpu138J | cpu138P (needs specs/s138J.json, s138P.json)"""
 import os,sys,json,types,hashlib,inspect,zlib,importlib.util,numpy as np
 CPUT=sys.argv[1:]==['cpu142'];CPS='s142'
 if CPUT: sys.argv=sys.argv[:1];os.environ['E93_MF']='6'
@@ -9,7 +19,7 @@ import torch
 import score98 as S8     # the engine's; E-0194/code has a scorer of the same name, so it is loaded before this folder is on the path
 assert hasattr(S8,'stage_of'),S8.__file__
 sys.path.append(D0)
-import replay104 as R,two139u as V2
+import replay104 as R
 import engine98f as EF,engine98i as EI,engine93hq as Q,packed98 as P,chunk169,attn126c as AC,engine98t as ET,engine98j as EJ
 C,BN,BR,T,d170=R.C,R.BN,R.BR,R.T,R.d170
 _s=importlib.util.spec_from_file_location('kvarn195',os.path.join(D0,'..','..','E-0195','code','kvarn.py'));kvarn=importlib.util.module_from_spec(_s);_s.loader.exec_module(kvarn)
@@ -17,14 +27,14 @@ KSHA=hashlib.sha256(''.join(inspect.getsource(f) for f in(kvarn.imb,kvarn.varn,k
 SPEC=json.load(open(os.path.join(R.SD,CPS+'.json') if CPUT else sys.argv[sys.argv.index('--spec')+1]))
 WIN,B3=8388608,851968;D,H,BF=256,4,torch.bfloat16
 B2=8*sum(H*(D*128*2//8+2*x) for x in(2*D+128,2*128+D));assert B2==598016      # K: rows = channels, V: rows = tokens
-PB=SPEC['pb'];CVT=SPEC.get('cvt','slope');CHK=os.environ.get('J115_CHK')=='1';ARMS=('LzO','LzU');LS=SPEC.get('ledger_state',PB);XB,XF=SPEC['ub'],50331648;NEVER=1<<30      # bytes the ledger charges for the state; the exact state at FP16, at FP32
+PB=SPEC['pb'];CVT=SPEC.get('cvt','slope');CHK=os.environ.get('J115_CHK')=='1';ARMS=('SPs','LzO','LzD','LzJ','PMK');LS=SPEC.get('ledger_state',PB);XB,XF=SPEC.get('xb',25165824),50331648;assert XB==25165824 or SPEC.get('smoke');NEVER=1<<30      # bytes the ledger charges for the state; the exact state at FP16, at FP32
 tgt=lambda n:(n-128)//128 if n>128 else 0
 _d=open(os.path.join(D0,'..','..','E-0195','code','drv3.py')).read();_f=_d[_d.index('def fq('):_d.index('ST = {}')];_b=_d[_d.index('PQ = {}; PB = {'):];_b=_b[:_b.index('#')];_n=dict(torch=torch,Q=Q);exec(_f+_b,_n);FQ,PQB=_n['fq'],_n['PB'];DSHA=hashlib.sha256((_f+_b).encode()).hexdigest()[:16];assert DSHA=='6456ad4932b9a834',('E-0195/code/drv3.py fq / PB were edited',DSHA)
 T1=2*8*H*D*2;assert T1==32768 and all(PQB[w]==H*2*(128*D*w//8+(2*D*2 if w<16 else 0)) for w in PQB),PQB      # first token, K + V, 8 layers, 16 bit; a block of one layer: codes + two 16-bit ends a group of 128
 class Row:
     """ledger of one row: b = width of every block (0 = dropped), a = number of leading blocks that are 2 bit or dropped, slot = block at each place of the second arena, np = blocks with prompt tokens"""
     def __init__(s,j,nb,M,p=0,pmk=None):
-        s.j,s.M,s.np=j,M,-(-p//128);s.x=j=='LzU';s.sx=None;s.pm=pmk;s.w=[16]*8;s.w0=s.w;s.ev=[];s.log=[];assert (j=='PMK')==bool(pmk) and (not pmk or len(pmk['fin'])==8 and nb*PQB[16]<=min(PQB[f] for f in pmk['fin'])*pmk['nb']),('the prompt does not fit at 16 bit',nb,pmk)
+        s.j,s.M,s.np=j,M,-(-p//128);s.x=j=='LzJ';s.sx=None;s.pm=pmk;s.w=[16]*8;s.w0=s.w;s.ev=[];s.log=[];assert (j=='PMK')==bool(pmk) and (not pmk or len(pmk['fin'])==8 and nb*PQB[16]<=min(PQB[f] for f in pmk['fin'])*pmk['nb']),('the prompt does not fit at 16 bit',nb,pmk)
         s.all=j in('SPs','PMK');s.b=[2 if s.all else 3]*nb;s.a=nb if s.all else 0;s.slot=list(range(s.a));s.nd=0;s.first=s.fd=None;s.mx=s.now()
     def n2(s): return len(s.slot) if s.j!='PMK' or max(s.w)==2 else 0
     def now(s): return LS+WIN+T1+len(s.b)*sum(PQB[w] for w in s.w) if s.j=='PMK' else (XB if s.x else LS)+WIN+sum({3:B3,2:B2,0:0}[w] for w in s.b)
@@ -159,8 +169,15 @@ def sdpa(prev):
         try: return prev(module,q,k,v,mask,scaling=scaling,**kw)
         finally: Q.qpack,Q.qunpack=f
     return fn
+def phook(bs,ph,dev,N):
+    """wrap base.quantize: one call a piece of 128 prompt tokens and layer; J.pr = row of the prompt being read, None outside"""
+    q0=bs.quantize;J.pl=torch.zeros(N,24,32,2,device=dev,dtype=torch.float64);J.pr=None;ph=None if ph is None else torch.tensor(np.asarray(ph),dtype=torch.float32,device=dev)
+    def quantize(S,layer):
+        if J.pr is None: return q0(S,layer)
+        assert S.shape==(1,32,128,128),S.shape;o=q0(S if ph is None else (S.float()*ph[layer].view(1,-1,1,1)).to(S.dtype),layer);x=S[0].double();J.pl[J.pr,layer]+=torch.stack([(o[0].double()*x).sum((1,2)),x.square().sum((1,2))],-1);return o
+    bs.quantize=quantize
 def install(rows):
-    V2.install0(rows);b0,P0,pa0=EI.build,EF.EngineF._pack_rows,P.ArenaLayer.put_all;J.f0=EI.attend_arena_i;assert CPUT or J.f0 is AC.attend_arena_c;N=len(rows);j=[x['meta']['j'] for x in rows];plen=[len(x['prompt_ids']) for x in rows];J.rows=rows;J.ex=ex=[bool(x['meta'].get('x')) for x in rows];jt=[a=='LzJ' for a in j];T.ex=xs=[a or b for a,b in zip(ex,jt)];assert not(any(ex) and any(jt)),'FP32 and FP16 states in one batch';assert set(j)<=set(ARMS) and all(x['sched']==[[1,['exact' if e else 'rsr']]]+[[NEVER,['rsr']]]*t for x,e,t in zip(rows,xs,jt)) and (not any(ex) or 'ledger_state' in SPEC) and LS==PB;ap0=BR.apply185;M=[x['meta']['M'] for x in rows]
+    R.inst0();R.ls126.step_ls=C.step_cmp;b0,P0,pa0=EI.build,EF.EngineF._pack_rows,P.ArenaLayer.put_all;J.f0=EI.attend_arena_i;assert CPUT or J.f0 is AC.attend_arena_c;N=len(rows);j=[x['meta']['j'] for x in rows];plen=[len(x['prompt_ids']) for x in rows];J.rows=rows;J.ex=ex=[bool(x['meta'].get('x')) for x in rows];jt=[a=='LzJ' for a in j];T.ex=xs=[a or b for a,b in zip(ex,jt)];assert not(any(ex) and any(jt)),'FP32 and FP16 states in one batch';assert set(j)<=set(ARMS) and all(x['sched']==[[1,['exact' if e else 'rsr']]]+[[NEVER,['rsr']]]*t for x,e,t in zip(rows,xs,jt)) and (not any(ex) or 'ledger_state' in SPEC) and LS==PB;ap0=BR.apply185;M=[x['meta']['M'] for x in rows]
     def apply(eng,sl,todo,rid2row,hook):
         for r,a in todo:
             assert a==['exact' if xs[r] else 'rsr'] and len(sl.items[r]['_gen'])==1,(r,a)
@@ -201,9 +218,10 @@ def install(rows):
             if a1<n1 and a1: pack3(s,sl,r,n0,n1,a0,a1,CHK)
             J.a2[r]=128*len(L.slot);J.dr[r]=128*L.nd;u=len(L.slot)
             if cx:      # = joint107.py
-                e=T.err[r]=V2.convert(s,sl,r,ap0);print(f'[j107] row {r} {rows[r]["rid"]}: state converted at {int(sl.lens[r])} tokens, {L.a} of {n1} KV blocks at 2 bit, ledger {L.now()}, relative squared error median {np.median(e):.5f} max {e.max():.5f}',flush=True)
+                for d in sl.state['S'].values(): d['f32'][r]=d['f32'][r].half().float()
+                e=R.narrow(s.state_store,sl.state['S'],r);T.err[r]=e;ap0(s,sl,[(r,['rsr'])],None,None);print(f'[j107] row {r} {rows[r]["rid"]}: state converted at {int(sl.lens[r])} tokens, {L.a} of {n1} KV blocks at 2 bit, ledger {L.now()}, relative squared error median {np.median(e):.5f} max {e.max():.5f}',flush=True)
             if (L.first or L.j=='PMK') and (CHK or n1%16==0):      # what is stored against the ledger
-                J.chk+=1;ok=V2.okmode(sl,r,L.x) and all(int(sl.done[r])==128*n1 and sl.rows[r][i][0][0][:2]==(3,3) for i in s.att)
+                J.chk+=1;ok=all(int(d['mode'][r])==(0 if ex[r] or L.x else 2) for d in sl.state['S'].values()) and all(int(sl.done[r])==128*n1 and sl.rows[r][i][0][0][:2]==(3,3) for i in s.att)
                 for i in s.att:
                     for role in 'KV':
                         x=oget(i,r,role,0,u).float();ok&=bool((x.reshape(H,u,-1).abs().amax((0,2))>0).all()) and not bool(oget(i,r,role,u,J.T2//128).any())
@@ -216,16 +234,11 @@ def install(rows):
         dn=any(e[4] for e in ev.values())
         if ev and CHK and (J.nk<40 or dn and J.nkd<60) and J.arg: J.nk+=1;J.nkd+=dn;kcheck(s,sl)
     def build(*a,**k):
-        eng,ctx=b0(*a,**k);T.eng=eng;dev=eng.dev;A=len(eng.att);assert V2.nbytes(eng.state_store.lay)==XB and V2.nbytes(V2.W.L)==PB,('plan bytes',V2.nbytes(eng.state_store.lay),V2.nbytes(V2.W.L))
+        eng,ctx=b0(*a,**k);T.eng=eng;dev=eng.dev;A=len(eng.att);HB=lambda b:b*2048+256+(1024 if b==2 else 256);bits=[int(b) for q in range(24) for b in eng.state_store.lay[q].bits];assert sum(map(HB,bits))+8*264*768+96==SPEC.get('real',PB),'plan bytes'
         assert (A,eng.nkv,eng.hd)==(8,H,D) and 2*A*H*P.part_bytes(3,128,D)==B3 and 2*A*H*EF.W*D*2==WIN and all(eng._target(n)==128*tgt(n) for n in(100,128,129,255,256,257,1000)),'KV bytes'
         end=max(p+x['n_end'] for p,x in zip(plen,rows))+1;J.by=np.zeros((N,end),np.int64);J.n2=np.zeros((N,end),np.int16);J.nd=np.zeros((N,end),np.int16);J.pw=np.zeros((N,end,8),np.uint8);J.ks=torch.zeros(N,2,2,3,device=dev,dtype=torch.float64)
-        J.T2=P.up(128*max(tgt(end),1),1024);J.ov={i:tuple(torch.zeros(EF.MF,H*D*J.T2*2,dtype=torch.uint8,device=dev) for _ in 'KV') for i in eng.att};J.a2=torch.zeros(EF.MF,dtype=torch.long,device=dev);J.dr=torch.zeros_like(J.a2);J.meta2=torch.tensor([[16,16,J.T2]]*EF.MF,dtype=torch.int32,device=dev);print(f'[j107] second arena: BF16, {J.T2} tokens a row, {EF.MF*16*2*H*D*J.T2/2**30:.1f} GiB (true bytes are in the ledger)',flush=True);c=[0];any(ex) and print(f'[j107] OVER THE CAP: {sum(ex)} of {N} rows hold the EXACT state (FP32 here; {XB} B at FP16, {XF} B at FP32); ledger and KV schedule charge {LS} B for it. Room only, not an arm inside the cap',flush=True);pf,st=eng.prefill,eng.step;ph=torch.tensor(np.asarray(C.Z['ph']),dtype=torch.float32,device=dev) if 'ph' in C.Z.files else None;J.pl=torch.zeros(N,24,32,2,device=dev,dtype=torch.float64);J.pr=None;bs=eng.state_store.base;assert CPUT or hasattr(bs,'quantize')
-        if hasattr(bs,'quantize'):
-            q0=bs.quantize
-            def quantize(S,layer):      # prompt encodes only: one call a piece of 128 tokens
-                if J.pr is None: return q0(S,layer)
-                assert S.shape==(1,32,128,128),S.shape;T_=S if ph is None or j[J.pr]!='LzU' else (S.float()*ph[layer].view(1,-1,1,1)).to(S.dtype);o=q0(T_,layer);x=S[0].double();J.pl[J.pr,layer]+=torch.stack([(o[0].double()*x).sum((1,2)),x.square().sum((1,2))],-1);return o
-            bs.quantize=quantize
+        J.T2=P.up(128*max(tgt(end),1),1024);J.ov={i:tuple(torch.zeros(EF.MF,H*D*J.T2*2,dtype=torch.uint8,device=dev) for _ in 'KV') for i in eng.att};J.a2=torch.zeros(EF.MF,dtype=torch.long,device=dev);J.dr=torch.zeros_like(J.a2);J.meta2=torch.tensor([[16,16,J.T2]]*EF.MF,dtype=torch.int32,device=dev);print(f'[j107] second arena: BF16, {J.T2} tokens a row, {EF.MF*16*2*H*D*J.T2/2**30:.1f} GiB (true bytes are in the ledger)',flush=True);c=[0];any(ex) and print(f'[j107] OVER THE CAP: {sum(ex)} of {N} rows hold the EXACT state (FP32 here; {XB} B at FP16, {XF} B at FP32); ledger and KV schedule charge {LS} B for it. Room only, not an arm inside the cap',flush=True);pf,st=eng.prefill,eng.step;print(f"[j142] plan {SPEC['plan']}, constants {C.NAME}, kap {C.KAP}, prompt scale {'ph' in C.Z.files}; the state takes {SPEC.get('real',PB)} B, the ledger charges {LS} B",flush=True)
+        if not CPUT: phook(eng.state_store.base,C.Z['ph'] if 'ph' in C.Z.files else None,dev,N)
         if not CPUT: from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS as AF;AF['sdpa']=sdpa(AF['sdpa'])
         def prefill(ids,*b,**q):
             r=c[0];c[0]+=1;assert list(ids)==rows[r]['prompt_ids'] and chunk169.CK['w']==3;J.cur=r if j[r]=='SPs' else None;J.pr=r;J.sg=0;BR.B.FP['on']=xs[r];chunk169.CK['w']=16 if j[r]=='PMK' else 3
@@ -237,7 +250,7 @@ def install(rows):
                 for r in range(N):
                     L=J.led[r]=Row(j[r],sl.done[r]//128,M[r],plen[r],rows[r]['meta'].get('pmk'));J.a2[r]=128*L.a;L.first=plen[r] if L.a and j[r]!='PMK' else None;assert sl.done[r]==128*tgt(plen[r]) and all(sl.rows[r][i][0][0][:2]==(3,3) for i in eng.att)
                     if L.now()>M[r]: J.bad.append(('the prompt does not fit',r))
-            hf=[]      # no exact state
+            hf=[r for r in range(N) if J.led[r].x and sl.items[r] is not None]
             if hf:      # what the step reads is an FP16 value (= joint107.py: the whole slab in place; slabs of codec and ended rows are idle)
                 for d in sl.state['S'].values():
                     x=d['f32'];y=x.half();x.copy_(y)
@@ -246,14 +259,17 @@ def install(rows):
         eng.prefill,eng.step=prefill,step;return eng,ctx
     EI.build,EF.EngineF._pack_rows,P.ArenaLayer.put_all,EI.attend_arena_i=build,pack,put_all,attend
 def finish(out):
-    C.finish(out);u=J.pl.cpu().numpy();np.savez(out+'.ph.npz',s=u,j=[x['meta']['j'] for x in J.rows],plen=[len(x['prompt_ids']) for x in J.rows]);print(f"[j142] constants {C.NAME}, kap {C.KAP}, prompt scale {'ph' in C.Z.files}; mean slope of the prompt encodes on their exact target, by rule",*[f'{a} {np.mean([u[r,...,0].sum()/max(u[r,...,1].sum(),1e-300) for r in range(len(J.rows)) if J.rows[r]["meta"]["j"]==a] or [-1]):.4f}' for a in('LzU','LzO')],flush=True);CPUT or (u[...,1]>0).all() or J.bad.append('a prompt encode was not seen');rows=J.rows;N=len(rows);bad=J.bad;j=[x['meta']['j'] for x in rows];p=[len(x['prompt_ids']) for x in rows];g=T.eng.graph_info;L=[J.led[r] for r in range(N)];first=np.array([l.first or -1 for l in L]);la=np.array([J.last.get(r,p[r]) for r in range(N)]);M=np.array([l.M for l in L]);mx=np.array([l.mx for l in L]);ks=J.ks.cpu().numpy();sx=np.array([(L[r].sx or -1) if j[r]=='LzU' else p[r] for r in range(N)]);bad+=V2.finish(out,np.array(p),la,np.array([-1 if l.sx is None else l.sx for l in L]))
+    if not CPUT: u=J.pl.cpu().numpy();np.savez(out+'.ph.npz',s=u,plen=[len(x['prompt_ids']) for x in J.rows]);(u[...,1]>0).all() or J.bad.append('a prompt encode was not seen');print(f'[j142] mean slope of the prompt encodes on their exact target {(u[...,0]/u[...,1].clip(1e-300)).mean():.4f}',flush=True)
+    C.finish(out);rows=J.rows;N=len(rows);bad=J.bad;j=[x['meta']['j'] for x in rows];p=[len(x['prompt_ids']) for x in rows];g=T.eng.graph_info;L=[J.led[r] for r in range(N)];first=np.array([l.first or -1 for l in L]);la=np.array([J.last.get(r,p[r]) for r in range(N)]);M=np.array([l.M for l in L]);mx=np.array([l.mx for l in L]);w=torch.stack([C.CS[q][1][...,0] for q in range(24)],1).cpu().numpy();ks=J.ks.cpu().numpy();sx=np.array([(L[r].sx or -1) if j[r]=='LzJ' else p[r] for r in range(N)])
     if '--no-graph' not in sys.argv and not(g['failed'] is None and g['replays']>0): bad.append(('graph',g))
     for r in range(N):
+        n=0 if J.ex[r] or sx[r]<0 else la[r]-sx[r]
+        if not (w[r]==n).all(): bad.append(('codec writes',rows[r]['rid'],n,w[r].min(),w[r].max()))
         if mx[r]>M[r]: bad.append(('over M',rows[r]['rid'],mx[r],M[r]))
     f=lambda x:(lambda x:f'{int(np.median(x))} [{x.min()}, {x.max()}]' if len(x) else 'never')(np.array([v for v in x if v>=0]))
     for a in dict.fromkeys(j):
         i=[r for r in range(N) if j[r]==a];k=ks[i].sum(0);q=lambda z,c:f'relative squared error {k[z,c,0]/k[z,c,2]:.4f} slope {k[z,c,1]/k[z,c,2]:.4f}'
-        print(f'[j107] {a}: rows {len(i)}, largest ledger {mx[i].max()} B (budget {M[i].min()} to {M[i].max()}; largest share {(mx[i]/M[i]).max():.4f}), first 2-bit block {f(first[i])}, 2-bit blocks at the end {f([L[r].n2() for r in i])} of {f([len(L[r].b) for r in i])}'+(f'; rows with dropped blocks {sum(L[r].nd>0 for r in i)}, dropped a row {f([L[r].nd for r in i])}, first drop {f([L[r].fd or -1 for r in i])}' if a=='LzD' else '')+(f'; state 8 bit + queue ({XB} B) at the start, converted in {sum(sx[r]>0 for r in i)} rows, at {f(sx[i])} cached tokens' if a=='LzU' else '')+(f'; PM-KVQ {rows[i[0]]["meta"]["pmk"]}, codec {DSHA}, cached tokens at which a layer reaches 8, 4, 2 bit: '+', '.join(f([n for r in i for n,z,w in L[r].log if w==v]) for v in(8,4,2))+', relative squared error and slope of each halving '+str({k:(round(float(v[0]/v[2]),5),round(float(v[1]/v[2]),4)) for k,v in J.pq.items()}) if a=='PMK' else '')+(lambda x:f'; {len(x)} rows with the exact state: OVER THE CAP, ledger - {LS} + {XB} (FP16) = up to {mx[x].max()-LS+XB} B' if x else '')([r for r in i if J.ex[r]])+(f'; 3 -> signed 2 bit ({CVT}) K {q(0,0)}, V {q(1,0)}'+(f'; the same blocks without slope one (checked rows) K {q(0,1)}, V {q(1,1)}' if k[0,1,2]>0 else '') if k[0,0,2]>0 else ''),flush=True)
+        print(f'[j107] {a}: rows {len(i)}, largest ledger {mx[i].max()} B (budget {M[i].min()} to {M[i].max()}; largest share {(mx[i]/M[i]).max():.4f}), first 2-bit block {f(first[i])}, 2-bit blocks at the end {f([L[r].n2() for r in i])} of {f([len(L[r].b) for r in i])}'+(f'; rows with dropped blocks {sum(L[r].nd>0 for r in i)}, dropped a row {f([L[r].nd for r in i])}, first drop {f([L[r].fd or -1 for r in i])}' if a=='LzD' else '')+(f'; state FP16 ({XB} B) at the start, converted in {sum(sx[r]>0 for r in i)} rows, at {f(sx[i])} cached tokens' if a=='LzJ' else '')+(f'; PM-KVQ {rows[i[0]]["meta"]["pmk"]}, codec {DSHA}, cached tokens at which a layer reaches 8, 4, 2 bit: '+', '.join(f([n for r in i for n,z,w in L[r].log if w==v]) for v in(8,4,2))+', relative squared error and slope of each halving '+str({k:(round(float(v[0]/v[2]),5),round(float(v[1]/v[2]),4)) for k,v in J.pq.items()}) if a=='PMK' else '')+(lambda x:f'; {len(x)} rows with the exact state: OVER THE CAP, ledger - {LS} + {XB} (FP16) = up to {mx[x].max()-LS+XB} B' if x else '')([r for r in i if J.ex[r]])+(f'; 3 -> signed 2 bit ({CVT}) K {q(0,0)}, V {q(1,0)}'+(f'; the same blocks without slope one (checked rows) K {q(0,1)}, V {q(1,1)}' if k[0,1,2]>0 else '') if k[0,0,2]>0 else ''),flush=True)
     for n,(c,e,o) in sorted(J.ck.items()): print(f'[j107] check {n}: {c} times, largest relative error {e:.2e}'+(f', bit for bit {o}' if '=' in n else ''),flush=True)
     c=lambda n:max([v[1] for k,v in J.ck.items() if n in k] or [0])
     if CHK and any(l.nd for l in L) and not(J.nkd and c('without the mask')>10*c('dropped ones at -inf')): bad.append(('the reference does not see the dropped blocks',J.nkd,c('without the mask')))
@@ -261,10 +277,15 @@ def finish(out):
     if 'LzJ' in j: print(f'[j107] largest |state| held in FP16 {float(J.hmax):.1f}',flush=True)
     np.savez_compressed(out+'.j107.npz',nd=J.nd,fdrop=[l.fd or -1 for l in L],exact=J.ex,real=[int(m)-LS+XB if e else int(m) for m,e in zip(mx,J.ex)],j=j,rids=[x['rid'] for x in rows],plen=p,M=M,maxb=mx,first=first,state=sx,pw=J.pw if 'PMK' in j else np.zeros(0),xb=XB,last=la,ledger=J.by,n2=J.n2,ks=ks,ksha=KSHA,cvt=CVT);print(f'[j107] signed 2-bit code {KSHA}; stored blocks read back {J.chk} times; '+('ALL CHECKS PASS' if not bad else f'FAIL (output written), {len(bad)}: {bad[:6]}'),flush=True);assert not bad
 def main():
-    out=sys.argv[sys.argv.index('--out')+1];S,rows=SPEC,SPEC['rows'];assert S['mode']=='gen' and S['plan']=='U8' and S['cmp'] in('U8u','U8h') and C.NAME==S['cmp'] and (S['plan2'],S['cmp2']) in (('E32','P124_E32'),('DB7','P103_DB7'),('HX1017','HX1017_u2'),('HX1017','P103_HX1017')) and os.path.basename(os.environ['E194_PLANB'])==S['plan2']+'.pt' and os.environ['E194_CMPB']==S['cmp2'] and all(x['sched']==[[1,['rsr']]] and x['meta']['j'] in('LzU','LzO') for x in rows) and CVT=='slope' and BN.EI.MF==len(rows),(C.NAME,BN.EI.MF)
+    out=sys.argv[sys.argv.index('--out')+1];S,rows=SPEC,SPEC['rows'];assert S['mode']=='gen' and C.NAME==S['cmp'] and (S['plan'],S['cmp']) in(('HX1017','HX1017_u2'),('U8','U8u'),('U8','U8h'),('S35','S35h')) and BN.EI.MF==len(rows) and all(x['meta']['j']=='LzO' and not x['meta'].get('x') for x in rows) and CVT in('slope','plain'),(C.NAME,BN.EI.MF)
     if '--stat-from' not in sys.argv: sys.argv+=['--stat-from','16']
     BN.install=lambda:install(rows)
-    BN.main()
+    if all(x['meta'].get('x') for x in rows): BN.install();BR.main()      # br190.main sums up its rsr rows: there are none
+    elif any(x['meta']['j']=='LzJ' for x in rows):      # = br190.main, which fails when no row was ever under the codec
+        BN.install();BR.main();Z=BN.S
+        for r in list(Z.active): BN.retire(r,Z.active[r])
+        k=sorted(Z.done);k and np.savez(out+'.rsr.npz',rids=np.array([rows[r]['rid'] for r in k]),kind=np.array([Z.kind[r] for r in k]),writes=np.array([Z.writes[r] for r in k]),st=np.stack([Z.done[r] for r in k]),lam=BN.LAM,table=BN.TAB)
+    else: BN.main()
     finish(out)
 # ---------------------------------------------------------------- CPU test
 def st_split(qf,ak,av,meta,done,MO,LO,OO,sc,nst,nsp):
@@ -291,6 +312,83 @@ def st_f0(qr,Ly,meta,done,lens,sc,nsp_in):
     """attn126c.attend_arena_c on the twins"""
     SPL=512*AC.NWARP;nsp=(nsp_in*EF.SPLIT+SPL-1)//SPL;nrp=EF.W//EJ.RING_PART;nst=nsp+nrp;N=qr.shape[0];MO,LO=(torch.empty(N*H*nst*16) for _ in'ab');OO=torch.empty(N*H*nst*16,D);st_split(qr,Ly.ak,Ly.av,meta,done,MO,LO,OO,sc,nst,nsp);st_ring(qr,Ly,done,lens,MO,LO,OO,sc,nsp,nst,nrp);out=torch.empty(N,16,D);st_merge(MO,LO,OO,done,out,nsp,nst,nrp,SPL);return out
 def data(g,n,h=H): return ((torch.randn(h,n,D,generator=g)*torch.randn(h,1,D,generator=g).mul(.7).exp()*torch.randn(h,n,1,generator=g).mul(.3).exp()+1.5*torch.randn(h,1,D,generator=g))).to(BF)      # channels of unequal size and mean
-if __name__=='__main__':
-    if CPUT: import cpu139u;cpu139u.signed(sys.modules['__main__'])
-    else: main()
+def cpu():
+    torch.set_grad_enabled(False);g=torch.Generator().manual_seed(0);import mk138b as MK;ran=sw=0
+    X=data(g,1280)
+    def plain(x,role,w):      # min / max codes written out
+        t=(x.transpose(1,2) if role=='K' else x).float();t=t.reshape(*t.shape[:2],-1,128);lo,hi=t.amin(-1,keepdim=True),t.amax(-1,keepdim=True);c=((t-lo)/((hi-lo)/(2**w-1)).clamp_min(1e-10)).round().clamp(0,2**w-1);lo,hi=lo.to(BF).float(),hi.to(BF).float();y=(c*((hi-lo)/(2**w-1)).clamp_min(1e-10)+lo).to(BF).flatten(-2);return y.transpose(1,2) if role=='K' else y
+    for role in 'KV':
+        x=X;o=[]
+        for w in(8,4,2):
+            y=pm0(x,role,w,True);assert torch.equal(FQ(x,role,w),plain(x,role,w)) and torch.equal(y[:,0],X[:,0]) and torch.equal(y[:,128:],FQ(x[:,128:],role,w));d=pm0(X,role,w,True);e=lambda a:float((a.float()-X.float()).square().sum()/X.float().square().sum());o.append(f'{w} bit: error {e(y):.5f}, straight from the exact values {e(d):.5f}, values that differ {float((y!=d).float().mean()):.4f}');x=y
+        print(f'[cpu] PM-KVQ codec {role} = drv3.fq = the plain formula, bit for bit; halving chain on toy data:','; '.join(o),flush=True)
+    for m in(MK.M,60245344,52000000):
+        for p in(28,128,129,217,568,1543):
+            for xb in {XB,25165824}:
+                if xb!=XB: continue
+                end=p+16384 if m==MK.M else p+1500;L=Row('LzJ',tgt(p),m,p);F=MK.simJ(p,end,m,xb)
+                if None in F.values() or L.now()>m: continue
+                ran+=1
+                for n in range(p+1,end+1):
+                    if tgt(n)-len(L.b): L.add(tgt(n)-len(L.b),n)
+                    assert (L.x,L.n2(),L.now())==F[n] and L.now()<=m,(p,n,L.x,L.n2(),L.now(),F[n])
+                sw+=not L.x
+    for fin in([2]*8,[2]*7+[4],[4]*8):
+        for nb in(139,64,16):
+            for p in(28,217,568,1543):
+                end=min(p+16384,128*nb+255)
+                if tgt(p)*PQB[16]>nb*PQB[2]: continue
+                L=Row('PMK',tgt(p),1<<40,p,dict(fin=fin,nb=nb));F=MK.simP(p,end,fin,nb);assert None not in F.values();ran+=1
+                for n in range(p+1,end+1):
+                    if tgt(n)-len(L.b): L.add(tgt(n)-len(L.b),n)
+                    assert (L.w,L.now())==F[n],(p,n,L.w,L.now(),F[n])
+    print('[cpu] ledger, widths and state of LzJ and PMK = the closed formulas of mk138b.py at every token,',ran,'cases, states converted',sw);assert ran>20 and (sw>3 or CPS!='s138J' or XB!=25165824)
+def glue():
+    """install, prompts, packing, policy, all switches, both arenas, attention, checks and finish on the smoke spec (stubs as in joint107.glue and joint123.glue: model, prefill, layer steps, br185's loop, the three attention kernels as torch twins); real: Row, arenas, window, the state's conversion"""
+    import tempfile,gdn126 as G,trishim190 as TR,fitref168;f0=TR.fake
+    def fake():
+        m=f0();tl=m['triton.language'];t=TR.T;tl.exp2=TR.f1(torch.exp2);tl.sqrt_rn=TR.f1(torch.sqrt);tl.broadcast_to=lambda x,s:t(x.t.expand(s),x.d);tl.extra.cuda=types.SimpleNamespace(libdevice=tl.extra.libdevice);m['triton'].next_power_of_2=lambda n:1<<(n-1).bit_length();return m
+    TR.fake=fake;fitref168._RF=TR.load_mods(('statequant.kernels._stepquant_triton','ref163')).ref163
+    torch.set_grad_enabled(False);cp=torch.device('cpu');global CHK;CHK=True;rows=SPEC['rows'];N=len(rows);tmp=tempfile.mkdtemp();pl=torch.load(os.environ['E168_PLAN'],map_location='cpu',weights_only=False)['plan'];pl={q:(torch.as_tensor(np.asarray(pl[q][0])),torch.as_tensor(np.asarray(pl[q][1])).float()) for q in pl};z=lambda *s,t=torch.float32:torch.zeros(*s,dtype=t);u8=torch.uint8
+    lay={q:G.Lay(*pl[q],cp) for q in range(24)};st={q:dict(codes=z(N,L.NB,t=u8),aux=z(N,L.NA,t=torch.float16),qp=z(N,8,32,128,t=u8),qps=z(N,8,32),qv=z(N,8,32,128,t=u8),qvs=z(N,8,32),f32=z(N,32,128,128),mode=torch.ones(N,dtype=torch.int32)) for q,L in lay.items()};ss=types.SimpleNamespace(lay=lay,dev=cp,base=types.SimpleNamespace(plan=pl,_pd={},group=32))
+    d170.TT=d170.SB=z(N,t=torch.int32);C.CS.clear();T.o1.clear();torch.cuda.synchronize=lambda *a:None;g=torch.Generator().manual_seed(0);end=max(len(x['prompt_ids'])+x['n_end'] for x in rows)+1;Tc=P.up(end,1024);att=list(range(3,32,4))
+    e0=types.SimpleNamespace(probe={i:dict(kind='static',bk=3,bv=3) for i in att},nkv=4,hd=256,dev=cp,capture=None);lys={i:P.ArenaLayer(e0,i,Tc) for i in att};sl=types.SimpleNamespace(state={'S':st},items=[None]*N,lens=torch.zeros(N,dtype=torch.long),done={},rows=[None]*N,cache=types.SimpleNamespace(layers=lys),meta_h=torch.tensor([3,3,Tc],dtype=torch.int32).expand(8,N,3),set_meta=lambda r:None);KN.update(split=st_split,ring=st_ring,merge=st_merge);EI.attend_arena_i=st_f0
+    base=data(g,1999);col=lambda r,n:base[:,(n*7+13*r)%1999];seen=[];SL=dict(ok=True,n=0)
+    class Eng:
+        _target=staticmethod(lambda n:128*tgt(n))
+        def step(s,sl_,toks,m=None):
+            for q in range(24): C.CS[q][1][torch.tensor([x is not None for x in sl_.items])&(st[q]['mode']==2),:,0]+=1
+            for r in range(N):
+                if sl_.items[r] and int(st[7]['mode'][r])==0: x=st[7]['f32'][r];SL['n']+=1;SL['ok']&=torch.equal(x.half().float(),x)      # what the step reads is an FP16 value
+            st[7]['f32'].mul_(1.0001);d170.TT.add_(1)
+            for r in range(N):
+                n=int(sl_.lens[r])
+                if sl_.items[r]:
+                    for k,i in enumerate(att): lys[i].wk[r][:,n%256]=col(r,n+k);lys[i].wv[r][:,n%256]=col(r+5,n+k)
+            for r in range(N): sl_.lens[r]+=sl_.items[r] is not None
+            EF.EngineF._pack_rows(s,sl_);return torch.zeros(N,50)
+    def pf(ids): seen.append((BR.B.FP['on'],chunk169.CK['w']));d170.TC.clear();d170.TC.update({q:1 if BR.B.FP['on'] else -(-len(ids)//128) for q in range(24)})
+    for q in range(24): C.CS[q]=(None,torch.zeros(N,32,5))
+    eng=Eng();vars(eng).update(state_store=ss,dev=cp,prefill=pf,att=att,nkv=4,hd=256,graph_info=dict(failed=None,replays=1));EF.EngineF._pack_rows=lambda s,sl_:P.EngineArena._pack_rows(s,sl_);BN.EI.build=lambda *a,**k:(eng,None);BR.apply185=lambda e,s_,td,a,b:[d['mode'].__setitem__(r,2) for r,_ in td for d in st.values()]
+    def loop():
+        e,_=EI.build();J.arg.update({i:(1/16,(Tc+1023)//1024) for i in att})
+        for r,x in enumerate(rows):
+            L=len(x['prompt_ids']);e.prefill(list(x['prompt_ids']));t=e._target(L);sl.rows[r]={i:[[(3,3,Tc)],[],0] for i in att};sl.lens[r]=L;sl.done[r]=t;sl.items[r]=dict(x=x,_gen=[0]);d170.TT[r]=d170.TC[0]
+            for q in range(24): st[q]['f32'][r]=torch.randn(32,128,128,generator=torch.Generator().manual_seed(q))
+            for k,i in enumerate(att):
+                f=lambda o,a,b:torch.stack([col(r+o,n+k) for n in range(a,b)],1)
+                if t: lys[i].put_all(r,'K',3,Tc,f(0,0,t));lys[i].put_all(r,'V',3,Tc,f(5,0,t))
+                p=torch.arange(t,L)%256;lys[i].wk[r][:,p]=f(0,t,L);lys[i].wv[r][:,p]=f(5,t,L)
+        BR.apply185(e,sl,[(r,x['sched'][0][1]) for r,x in enumerate(rows)],None,None)
+        while any(sl.items):
+            e.step(sl,None,N)
+            for r,it in enumerate(sl.items):
+                if it: it['_gen'].append(0);sl.items[r]=it if len(it['_gen'])<it['x']['n_end'] else None
+            for r in range(N):
+                if sl.items[r] is None: sl.lens[r]=0;sl.done.pop(r,None)
+    out=tmp+'/o';BR.main=loop;C.finish=lambda o:None;BN.main=lambda:(BN.install(),loop());sys.argv+=['--out',out];main();q=np.load(out+'.j107.npz');import mk138b as MK
+    print('[cpu] glue:',MK.check(q,rows,XB));assert seen==[(x['meta']['j']=='LzJ',16 if x['meta']['j']=='PMK' else 3) for x in rows] and SL['ok'],(seen,SL);assert J.nk and any('with 2-bit' in k for k in J.ck);c=lambda k:any(k in n for n in J.ck)
+    assert c('3 -> 2')
+    import statecodecs as SC;b,w=pl[5];x=torch.randn(1,32,128,128,generator=g)*torch.randn(1,32,128,1,generator=g).exp();f=np.asarray(C.Z['ph']);bs=types.SimpleNamespace(quantize=lambda S,l:SC.fit_codes(S,b,w,32,None)[0]);d170.CUR.update(layer=5,t=0);a=bs.quantize(x,5);phook(bs,f,cp,N);assert torch.equal(bs.quantize(x,5),a);J.pr=2;bs.quantize(x,5);J.pr=None;y=(J.pl[2,5,:,0]/J.pl[2,5,:,1]).numpy();assert np.abs(y-f[5]).max()<1e-3 and not J.pl[[0,1,3]].any(),np.abs(y-f[5]).max();print(f'[cpu] prompt encodes: slope at 8 bit = ph within {np.abs(y-f[5]).max():.1e}, outside a prompt nothing changes')
+    print('[cpu] ALL PASS')
+if __name__=='__main__': (cpu(),glue()) if CPUT else main()

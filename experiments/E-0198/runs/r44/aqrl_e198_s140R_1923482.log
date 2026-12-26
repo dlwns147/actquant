@@ -1,0 +1,30 @@
+slurmstepd-n98: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n98: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-b840ba04-df10-142d-35da-6e02f116854d)
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 182.460871219635, "steps": 1499, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1498}, "hook": false}
+[j107] HKr: rows 5, largest ledger 28755808 B (budget 22562656 to 1099511627776; largest share 1.0000), first 2-bit block 1344 [1280, 1664], 2-bit blocks at the end 8 [0, 12] of 12 [12, 12]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 1088 [1024, 1408], 1344 [1280, 1664], blocks at 4 / 3 / 2 bit at the end 0 [0, 12] / 0 [0, 11] / 8 [0, 12], relative squared error and slope of each lowering {('K', 3): (0.01457, 0.9969), ('V', 3): (0.03045, 0.9934), ('K', 2): (0.12059, 1.0), ('V', 2): (0.2866, 1.0)}
+[j107] HKs: rows 1, largest ledger 22562656 B (budget 22562656 to 22562656; largest share 1.0000), first 2-bit block 1280 [1280, 1280], 2-bit blocks at the end 12 [12, 12] of 12 [12, 12]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 1024 [1024, 1024], 1280 [1280, 1280], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 0 [0, 0] / 12 [12, 12], relative squared error and slope of each lowering {('K', 3): (0.01451, 0.9969), ('V', 3): (0.03047, 0.9933), ('K', 2): (0.12239, 1.0), ('V', 2): (0.28721, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 45 times, largest relative error 3.58e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 45 times, largest relative error 4.18e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 45 times, largest relative error 3.76e-01, bit for bit 45
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 45 times, largest relative error 5.58e-01, bit for bit 45
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 49 times, largest relative error 1.30e-01, bit for bit 49
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 49 times, largest relative error 1.76e-01, bit for bit 49
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 88 times, largest relative error 1.60e-01, bit for bit 88
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 488 times, largest relative error 7.71e-02, bit for bit 488
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 88 times, largest relative error 2.21e-01, bit for bit 88
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 488 times, largest relative error 1.04e-01, bit for bit 488
+[j107] check HK stored K before a lowering = what was written last: 94 times, largest relative error 0.00e+00, bit for bit 94
+[j107] check HK stored V before a lowering = what was written last: 94 times, largest relative error 0.00e+00, bit for bit 94
+[j107] check attention against dense torch, rows with 2-bit blocks: 576 times, largest relative error 6.69e-04
+[j107] check attention mass of the blocks against dense torch: 576 times, largest relative error 1.65e-02
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 72 times; ALL CHECKS PASS
+s140R ok
+s140R ledger and widths equal the formula at every token PASS
+rows 0 and 5: the same 1500 first tokens; must be 1500: PASS
+rows 0 and 1: the same 821 first tokens; must be 807: PASS
+rows 0 and 4: the same 821 first tokens; must be 807: PASS
+s140R SMOKE PASS
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT
