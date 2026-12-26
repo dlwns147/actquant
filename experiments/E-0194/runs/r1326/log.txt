@@ -1,2 +1,13 @@
 QUEUED gs14:3 1798262365
 START 1798262365
+[j107] second arena: BF16, 9216 tokens a row, 16.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 986.1131043434143, "steps": 8191, "rows": 58, "MF": 58, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.15414381027222, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPl: rows 58, layers at 3 bit (L: rows) {0: 1, 1: 29, 2: 2, 3: 26}, largest ledger 60099424 B (budget 60245344 to 60245344; largest share 0.9976), first 2-bit block 721 [256, 1205], 2-bit blocks at the end 63 [22, 72] of 63 [22, 72]
+[j107] check window K: error of the code against the exact block: 63 times, largest relative error 3.62e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 63 times, largest relative error 1.86e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 63 times, largest relative error 5.41e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 63 times, largest relative error 2.42e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 188 times; ALL CHECKS PASS
+bd15AP_06 ok
+part bd15AP_06 rc 0
+EXIT 0 1798263378

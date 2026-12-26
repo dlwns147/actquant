@@ -1,0 +1,3 @@
+slurmstepd-n76: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n76: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX A6000 (UUID: GPU-b69addd6-dadd-d0ee-2be3-fc304ea4991b)

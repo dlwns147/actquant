@@ -1,0 +1,1 @@
+bash -c 'for j in $(seq -w 0 35); do PARTS=L40S,RTX6000ADA,RTXPro6000,RTXA6000 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0196/code/job.sh m2_$j 3:00:00 m2_$j; done'

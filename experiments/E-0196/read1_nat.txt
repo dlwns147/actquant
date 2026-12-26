@@ -1,0 +1,46 @@
+slurmstepd-n3: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n3: error: Setting TMPDIR to /tmp
+complete seeds [1] rows 1536
+D right 44.1  not ended 43.9 | right and over before the first lowering 23.8, over by then 28.7
+S right 40.4  not ended 46.7 | right and over before the first lowering 21.5, over by then 25.4
+F right 40.4  not ended 49.6 | right and over before the first lowering 22.7, over by then 27.0
+D - S: right +3.7 [-0.2, +7.6] | not ended -2.7 [-6.6, +1.2] | right before lowering +2.3 [-1.0, +5.9] | right after it +1.4 [-2.9, +5.7]
+D - F: right +3.7 [+0.2, +7.2] | not ended -5.7 [-9.4, -2.1] | right before lowering +1.2 [-1.6, +3.9] | right after it +2.5 [-1.6, +6.6]
+F - S: right +0.0 [-3.7, +3.9] | not ended +2.9 [-0.8, +6.6]
+VERDICT natural: OPEN | futility after stage 1: False
+enforced end waits for 726 texts
+END
+
+FR
+FRACTION FORMS NORMALISED
+complete seeds [1] rows 1536
+D right 48.2  not ended 43.9 | right and over before the first lowering 25.6, over by then 28.7
+S right 43.6  not ended 46.7 | right and over before the first lowering 22.9, over by then 25.4
+F right 44.5  not ended 49.6 | right and over before the first lowering 24.0, over by then 27.0
+D - S: right +4.7 [+1.0, +8.6] | not ended -2.7 [-6.6, +1.2] | right before lowering +2.7 [-0.6, +6.2] | right after it +2.0 [-2.5, +6.4]
+D - F: right +3.7 [+0.2, +7.2] | not ended -5.7 [-9.4, -2.1] | right before lowering +1.6 [-1.4, +4.5] | right after it +2.1 [-2.1, +6.4]
+F - S: right +1.0 [-2.5, +4.9] | not ended +2.9 [-0.8, +6.6]
+VERDICT natural: WIN | futility after stage 1: False
+enforced end waits for 726 texts
+END
+SET RTX6000ADA f1_00 MF 42 rows 31
+SET RTX6000ADA f1_01 MF 42 rows 31
+SET RTX6000ADA f1_02 MF 42 rows 31
+SET RTXA6000 f1_03 MF 42 rows 40
+SET RTXA6000 f1_04 MF 42 rows 40
+SET RTXA6000 f1_05 MF 42 rows 40
+SET RTXA6000 f1_06 MF 42 rows 40
+SET RTXA6000 f1_07 MF 42 rows 40
+SET RTXA6000 f1_08 MF 42 rows 40
+SET RTXA6000 f1_09 MF 42 rows 40
+SET RTXA6000 f1_10 MF 42 rows 40
+SET RTXA6000 f1_11 MF 42 rows 39
+SET RTXPro6000 f1_12 MF 42 rows 38
+SET RTXPro6000 f1_13 MF 42 rows 38
+SET RTXPro6000 f1_14 MF 42 rows 38
+SET RTXA6000 f1_15 MF 45 rows 40
+SET RTXA6000 f1_16 MF 45 rows 40
+SET RTXA6000 f1_17 MF 45 rows 40
+SET RTXA6000 f1_18 MF 45 rows 40
+forced 726 sets 19
+MK DONE

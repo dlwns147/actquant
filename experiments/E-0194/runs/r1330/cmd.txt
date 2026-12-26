@@ -1,0 +1,1 @@
+env bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194.sh p120_0-8 'TAG=own LAB=own bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run103p.sh KIVI_s0_0-8'
