@@ -1,3 +1,21 @@
 slurmstepd-n98: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n98: error: Setting TMPDIR to /tmp
 GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-e0d4b381-9b5c-72dd-2928-c45bfe13053a)
+[j107] second arena: BF16, 26624 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 998.1655609607697, "steps": 24575, "rows": 25, "MF": 25, "Tmax": 26624, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 36.43168878555298, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 24574}, "hook": false}
+[j107] HKs: rows 25, largest ledger 135579488 B (budget 129640288 to 135620448; largest share 1.0000), first 2-bit block 17856 [17408, 18176], 2-bit blocks at the end 0 [0, 200] of 131 [63, 200]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 13440 [13312, 13952], 17856 [17408, 18176], blocks at 4 / 3 / 2 bit at the end 12 [0, 104] / 2 [0, 135] / 0 [0, 200], relative squared error and slope of each lowering {('K', 3): (0.01411, 0.9969), ('V', 3): (0.03031, 0.9933), ('K', 2): (0.11736, 1.0), ('V', 2): (0.28966, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 504 times, largest relative error 7.63e-02, bit for bit 504
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 504 times, largest relative error 1.04e-01, bit for bit 504
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 193 times; ALL CHECKS PASS
+bd40cH_07 ok
+bd40cH_07 ledger and widths equal the formula at every token, never over the limit PASS
+[j107] second arena: BF16, 26624 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 848.8510403633118, "steps": 24575, "rows": 25, "MF": 25, "Tmax": 26624, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 36.431686878204346, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 24574}, "hook": false}
+[j107] HKs: rows 25, largest ledger 237094752 B (budget 1099511627776 to 1099511627776; largest share 0.0002), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 137 [63, 199]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 137 [63, 199] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 504 times, largest relative error 7.63e-02, bit for bit 504
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 504 times, largest relative error 1.04e-01, bit for bit 504
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 193 times; ALL CHECKS PASS
+bd40cC_07 ok
+bd40cC_07 ledger and widths equal the formula at every token, never over the limit PASS
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

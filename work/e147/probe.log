@@ -1,0 +1,17 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+n6
+/usr/bin/docker
+/login2-home/leesangjun/.local/bin/python3.12
+/usr/bin/python3.11
+/usr/bin/python3
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+actquant:tf5-gs15    a78a5702154d       50.3GB         24.9GB   U    
+debian:stable-slim   09afc6087a44        118MB         31.9MB        
+subset:260819        1c449f089469       73.8GB         36.8GB        
+ubuntu:22.04         f8094bc50f64        117MB         31.9MB        
+A1.pt
+A2.pt
+A9.pt
+Python 3.9.23

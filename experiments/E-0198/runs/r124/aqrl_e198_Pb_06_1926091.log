@@ -1,0 +1,2 @@
+slurmstepd-n93: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n93: error: Setting TMPDIR to /tmp

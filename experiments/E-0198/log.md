@@ -199,3 +199,27 @@
 - 2026-12-27 07:44 run E-0198-r123 started (1 GPU x 0.8 h, code f40a1cf41d09129d): step 5: PM-KVQ N8 seed 2 part 05 on L40S [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
 - 2026-12-27 07:44 run E-0198-r124 started (1 GPU x 0.8 h, code f40a1cf41d09129d): step 5: PM-KVQ N8 seed 2 part 06 on L40S [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
 - 2026-12-27 07:44 run E-0198-r125 started (1 GPU x 0.8 h, code f40a1cf41d09129d): step 5: PM-KVQ N8 seed 2 part 07 on L40S [gs14: 0 of 8 GPUs free, 1 needed; 7 of ours wait there]
+- 2026-12-27 08:02 run E-0198-r126 started (1 GPU x 0.5 h, code 55f4a6bc833d539a): step 4: N16 seed 1, end rule of H and C [gs14: 0 of 8 GPUs free, 1 needed; 1 of ours wait there]
+- 2026-12-27 08:02 run E-0198-r127 started (0 GPU x 0.2 h, code 55f4a6bc833d539a): step 4: N16 seed 1 arm cH, bounds while the end rule runs (CPU node)
+- 2026-12-27 08:02 run E-0198-r128 started (0 GPU x 0.2 h, code 55f4a6bc833d539a): step 4: N16 seed 1 arm cC, bounds while the end rule runs (CPU node)
+- 2026-12-27 08:02 run E-0198-r129 started (0 GPU x 0.2 h, code 16646a3506e03f8f): step 4: N16 seed 1 arm cH, bounds (again: parts 00 to 07)
+- 2026-12-27 08:02 run E-0198-r130 started (0 GPU x 0.2 h, code 16646a3506e03f8f): step 4: N16 seed 1 arm cC, bounds (again: parts 00 to 07)
+- 2026-12-27 08:13 run E-0198-r131 started (1 GPU x 0.8 h, code taken when it starts): step 5: PM-KVQ N8 seed 2 part 05 on gs14; withdraws its Slurm twin
+- 2026-12-27 08:13 run E-0198-r132 started (1 GPU x 0.8 h, code taken when it starts): step 5: PM-KVQ N8 seed 2 part 06 on gs14; withdraws its Slurm twin
+- 2026-12-27 08:13 run E-0198-r133 started (1 GPU x 0.8 h, code taken when it starts): step 5: PM-KVQ N8 seed 2 part 07 on gs14; withdraws its Slurm twin
+- 2026-12-27 08:14 run E-0198-r134 started (1 GPU x 0.4 h, code taken when it starts): arm K N8: end rule, both seeds (rival of step 144)
+- 2026-12-27 08:23 run E-0198-r135 started (1 GPU x 0.4 h, code 4f70ace3c8129a0c): arm K N8: end rule, both seeds (rival of step 144) [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
+- 2026-12-27 08:23 run E-0198-r136 started (0 GPU x 0.2 h, code 4f70ace3c8129a0c): step 4: N16 seed 1 arm cH, full grading (CPU node)
+- 2026-12-27 08:23 run E-0198-r137 started (0 GPU x 0.2 h, code 4f70ace3c8129a0c): step 4: N16 seed 1 arm cC, full grading (CPU node)
+- 2026-12-27 08:29 run E-0198-r138 started (0 GPU x 0.2 h, code 4f70ace3c8129a0c): step 4: N16 seed 1 arm cC, full grading (CPU node)
+- 2026-12-27 08:34 run E-0198-r139 started (0 GPU x 0.2 h, code 4f70ace3c8129a0c): arm K N8, both seeds: grading (CPU node)
+- 2026-12-27 08:35 result r138: N16, step 4 (200 items the original ends at 12K to 20K, limit 24,576, seed 1, all texts equal up to the first lowering): KV 4 bit throughout, over the cap, 62.0; H (4 > 3 > 2) 62.5; C - H -0.5 [-5.0, 4.0], OPEN by the letter; the two exactly paired sets (N8 seed 2, N16) together, post hoc, +0.5 [-2.8, 3.8]
+- 2026-12-27 08:35 The KV rule line (which block, when) ENDS: at most a few points are left to it at any of the three lengths; reasons for not running N16 seed 2 in plan.md. Left: step 5, PM-KVQ N8 seed 2 (r122 to r125 on Slurm), then end rule, grade, read K - P, then close E-0198.
+- 2026-12-27 08:36 run E-0198-r140 started (1 GPU x 0.7 h, code 7e05f5238d098224): arm K (H on L40S) N16 seed 1 part 00, asked by the lead (rival of the joint arm) [gs14: 0 of 4 GPUs free, 1 needed; 1 of ours wait there]
+- 2026-12-27 08:36 run E-0198-r141 started (1 GPU x 0.7 h, code 7e05f5238d098224): arm K (H on L40S) N16 seed 1 part 01, asked by the lead (rival of the joint arm) [gs14: 0 of 4 GPUs free, 1 needed; 1 of ours wait there]
+- 2026-12-27 08:36 run E-0198-r142 started (1 GPU x 0.7 h, code 7e05f5238d098224): arm K (H on L40S) N16 seed 1 part 02, asked by the lead (rival of the joint arm) [gs14: 0 of 4 GPUs free, 1 needed; 1 of ours wait there]
+- 2026-12-27 08:36 run E-0198-r143 started (1 GPU x 0.7 h, code 7e05f5238d098224): arm K (H on L40S) N16 seed 1 part 03, asked by the lead (rival of the joint arm) [gs14: 0 of 4 GPUs free, 1 needed; 1 of ours wait there]
+- 2026-12-27 08:36 run E-0198-r144 started (1 GPU x 0.7 h, code 7e05f5238d098224): arm K (H on L40S) N16 seed 1 part 04, asked by the lead (rival of the joint arm) [gs14: 0 of 4 GPUs free, 1 needed; 1 of ours wait there]
+- 2026-12-27 08:36 run E-0198-r145 started (1 GPU x 0.7 h, code 7e05f5238d098224): arm K (H on L40S) N16 seed 1 part 05, asked by the lead (rival of the joint arm) [gs14: 0 of 4 GPUs free, 1 needed; 1 of ours wait there]
+- 2026-12-27 08:36 run E-0198-r146 started (1 GPU x 0.7 h, code 7e05f5238d098224): arm K (H on L40S) N16 seed 1 part 06, asked by the lead (rival of the joint arm) [gs14: 0 of 4 GPUs free, 1 needed; 1 of ours wait there]
+- 2026-12-27 08:36 run E-0198-r147 started (1 GPU x 0.7 h, code 7e05f5238d098224): arm K (H on L40S) N16 seed 1 part 07, asked by the lead (rival of the joint arm) [gs14: 0 of 4 GPUs free, 1 needed; 1 of ours wait there]

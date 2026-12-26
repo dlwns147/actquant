@@ -1,0 +1,14 @@
+class N8 200 items, seeds 1 ; rival K
+   K ran on {'NVIDIA L40S': 4} (parts)
+   JS ran on {'NVIDIA L40S': 7} (parts)
+   JK ran on {'NVIDIA L40S': 6} (parts)
+K all: right 81.5 ended 86.0 mean tokens 8256 | math: right 76.9 ended 82.4 mean tokens 7675 | zebra: right 85.3 ended 89.0 mean tokens 8740 |
+JS all: right 83.0 ended 85.5 mean tokens 7599 | math: right 79.1 ended 83.5 mean tokens 7267 | zebra: right 86.2 ended 87.2 mean tokens 7876 |
+JK all: right 87.0 ended 91.0 mean tokens 7432 | math: right 82.4 ended 87.9 mean tokens 7158 | zebra: right 90.8 ended 93.6 mean tokens 7660 |
+JS - K: right +1.5 [-5.0, 8.0] | ended -0.5 [-6.5, 5.5] | math +2.2 [-7.4, 12.1] | zebra +0.9 [-7.6, 9.4] | both ended 151: right 146 / 143, mean tokens 6604 / 7438
+JK - K: right +5.5 [-0.5, 11.5] | ended +5.0 [-0.5, 10.5] | math +5.5 [-3.3, 14.9] | zebra +5.5 [-2.0, 13.0] | both ended 160: right 153 / 152, mean tokens 6737 / 7516
+JK - JS: right +4.0 [-0.5, 8.5] | ended +5.5 [1.5, 9.5] | math +3.3 [-3.2, 9.8] | zebra +4.6 [-1.0, 10.4] | both ended 167: right 160 / 162, mean tokens 6696 / 6722
+right and ended by the rival's first lowering (median 6341 written tokens): K 53 JS 71 JK 71 of 200 | JS - K +9.0 [2.0, 16.0] | JK - K +9.0 [2.0, 16.0] | JK - JS +0.0 [-1.5, 1.5] | still running then K 145 JS 126 JK 126
+right and ended by the conversion of JS (median 5445 written tokens): K 36 JS 44 JK 44 of 200 | JS - K +4.0 [-1.5, 9.5] | JK - K +4.0 [-1.5, 9.5] | JK - JS +0.0 [0.0, 0.0] | still running then K 162 JS 154 JK 154
+right and ended by the conversion of JK (median 7365 written tokens): K 77 JS 100 JK 101 of 200 | JS - K +11.5 [4.0, 19.0] | JK - K +12.0 [4.5, 19.5] | JK - JS +0.5 [-4.5, 5.5] | still running then K 120 JS 97 JK 96
+FROZEN (JS - K): OPEN +1.5 [-5.0, 8.0] 

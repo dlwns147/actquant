@@ -3002,3 +3002,36 @@
 - 2026-12-27 07:35 run E-0194-r1840 started (1 GPU x 0.4 h, code taken when it starts): step 144 N8 seed 2 arm JK part 06
 - 2026-12-27 07:35 run E-0194-r1841 started (1 GPU x 0.4 h, code taken when it starts): step 144 N8 seed 2 arm JS part 07
 - 2026-12-27 07:35 run E-0194-r1842 started (1 GPU x 0.4 h, code taken when it starts): step 144 N8 seed 2 arm JK part 07
+- 2026-12-27 07:46 Arm JR (joint145.py etc., CPU tests pass) stands by: differs from JK over about 1,080 tokens only; runs on N8 seed 1 after N8 is read. FOUND for the peak: KV blocks are charged at 4 / 3 / 2 bit but held at BF16 in our engine; the state and its queue and the window are held at charged bytes; a whole-state conversion would pass the cap by up to 7.0 MB, layer by layer it need not. STEP 146 (being built): true packed storage and measured peak of JS, JK, K, S, PM-KVQ on one N4 and one N8 text; the cap covers stored bytes, working memory told beside.
+- 2026-12-27 07:47 run E-0194-r1843 started (1 GPU x 0.25 h, code taken when it starts): step 144 N8 seed 1 JS and JK, end rule (3 texts)
+- 2026-12-27 07:57 result r1843: step 144 N8 seed 1 (200 items the original ends at 6K-10K, natural, right by 12,288, equal cap by ledger, L40S), FROZEN OPEN: JS 83.0 vs KV only (K) 81.5: +1.5 [-5.0, 8.0]; JK 87.0, +5.5 [-0.5, 11.5]; JK - JS +4.0 [-0.5, 8.5]. Right at JK's conversion (median 7,365 tokens): JS +11.5 [4.0, 19.0], JK +12.0 [4.5, 19.5] over K: the lead is early and shrinks by the limit
+- 2026-12-27 07:57 run E-0194-r1844 started (1 GPU x 0.3 h, code taken when it starts): step 145 smoke, arm JR
+- 2026-12-27 08:01 Partner p75 read whole, all three points taken (plan.md): isolating arm JI conditional, JR read as a change of coding history, read144j.py written before seed 2 is graded.
+- 2026-12-27 08:04 run E-0194-r1845 started (1 GPU x 0.4 h, code taken when it starts): step 144 N8 both seeds JS and JK, end rule
+- 2026-12-27 08:12 run E-0194-r1846 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 00
+- 2026-12-27 08:12 run E-0194-r1847 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 01
+- 2026-12-27 08:12 run E-0194-r1848 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 02
+- 2026-12-27 08:12 run E-0194-r1849 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 03
+- 2026-12-27 08:12 run E-0194-r1850 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 04
+- 2026-12-27 08:12 run E-0194-r1851 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 05
+- 2026-12-27 08:12 run E-0194-r1852 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 06
+- 2026-12-27 08:12 run E-0194-r1853 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 07
+- 2026-12-27 08:12 Smoke s145 PASS (r1844). JR N8, parts 00 to 07 (both seeds) sent r1846 to r1853. JS, JK N8 two seeds graded, NOT read until K's second seed is graded. Step 147 (fresh items for the N4 win) frozen, being built.
+- 2026-12-27 08:14 gs14 cards 5 and 7 were used today (at least r1794 to r1843 in part) although 4 to 7 are another user's and the user had been told we leave them alone: sites.md listed 0-7. Line set to 0-3; user told and asked.
+- 2026-12-27 08:23 run E-0194-r1854 started (1 GPU x 0.3 h, code taken when it starts): step 146 smoke: true packed storage, six arms
+- 2026-12-27 08:23 run E-0194-r1855 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 04 (behind s146)
+- 2026-12-27 08:23 run E-0194-r1856 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 05 (behind s146)
+- 2026-12-27 08:23 run E-0194-r1857 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 06 (behind s146)
+- 2026-12-27 08:23 run E-0194-r1858 started (1 GPU x 0.4 h, code taken when it starts): step 145 N8 arm JR part 07 (behind s146)
+- 2026-12-27 08:23 Step 146 (measured peak, true packed storage) built, CPU checks pass, frozen in plan.md; smoke r1854 in line ahead of JR's second seed (r1850 to r1853 withdrawn by me while in line, sent again r1855 to r1858).
+- 2026-12-27 08:28 budget -> 900 GPU-h
+- 2026-12-27 08:28 run E-0194-r1859 started (1 GPU x 0.6 h, code 550aed67c799c1d1): step 147 reference lengths of the original, shard 0 [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 08:28 run E-0194-r1860 started (1 GPU x 0.6 h, code 550aed67c799c1d1): step 147 reference lengths of the original, shard 1 [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 08:28 run E-0194-r1861 started (1 GPU x 0.6 h, code 550aed67c799c1d1): step 147 reference lengths of the original, shard 2 [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 08:28 run E-0194-r1862 started (1 GPU x 0.6 h, code 550aed67c799c1d1): step 147 reference lengths of the original, shard 3 [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 08:28 run E-0194-r1863 started (1 GPU x 0.6 h, code 550aed67c799c1d1): step 147 reference lengths of the original, shard 4 [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 08:28 run E-0194-r1864 started (1 GPU x 0.6 h, code 550aed67c799c1d1): step 147 reference lengths of the original, shard 5 [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 08:28 Step 147 pool built (817 new puzzles, 274 maths; overlap checks pass); rule amended in plan.md before any length is on file (mean of two runs, as N4; maths taken as they are if under 100). Reference lengths r1859 to r1864 in Slurm (any 48 GB+ card: lengths only). Budget raised to 900 GPU-h for steps 144 to 147.
+- 2026-12-27 08:36 result r1845: step 144 N8 TWO SEEDS (200 items the original ends at 6K-10K, natural, right by 12,288, equal cap by ledger, all L40S), frozen: JS 83.5 vs KV only K 78.2 +5.2 [0.8, 9.8] PAYS; JK 88.0 vs K +9.8 [5.2, 14.8] at 97.5 % PAYS (seed 2 alone +14.0 [8.0, 20.5]); JK - JS +4.5 [1.2, 7.8]. JK - K maths +10.4 [3.3, 17.8], puzzles +9.2 [4.9, 13.9]. Beside: KV 4 bit throughout with the 4.4-bit state, over the cap, 83.2 (kv)
+- 2026-12-27 08:37 run E-0194-r1865 started (1 GPU x 0.5 h, code taken when it starts): step 146 smoke again, all layers coded together
+- 2026-12-27 08:37 Smoke s146 (r1854) stopped by me after two arms: sizes right (stored peak requested = ledger, 23,054,176 B; every width exact), 2-bit signed values differ from the accuracy run's in the last digits when one layer is coded at a time (largest .34 in one block): sent again with all 8 layers coded together (run146u.sh). 3 and 4 bit bit for bit, conversion within limits.

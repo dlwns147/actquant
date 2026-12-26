@@ -1,0 +1,9 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0198/code/mk140h.py", line 73, in <module>
+    assert v[0][0]!='c'
+           ^^^^^^^^^^^^
+AssertionError
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

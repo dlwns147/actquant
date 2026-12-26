@@ -70,14 +70,17 @@ if __name__=='__main__':
     if w=='grade': sys.argv=['grade140.py',v[0]];sys.modules['mk140']=M;exec(compile(open(os.path.join(L,'grade140.py')).read(),'grade140.py','exec'),dict(__name__='__main__'));sys.exit()
     if w=='gradep' or w=='gradep2':      # BOUNDS, while the end rule cannot run: as grade1, texts that owe the end rule stay as they are (= wrong), listed in results/owe_ARM1.json; out pu_d40ARM1p_*
         s=open(os.path.join(L,'grade140s.py')).read()
+        assert not(v[0][0]=='c' and w[-1]=='2');s=s.replace('0[0-3]','0[0-7]') if v[0][0]=='c' else s
         if w[-1]=='2': assert s.count('0[0-3]')==1 and s.count("N='d40'+a+'1'")==1;s=s.replace('0[0-3]','0[4-7]').replace("N='d40'+a+'1'","N='d40'+a+'2'")
         def sub(a,b):
             nonlocal_=s.count(a);assert nonlocal_==1,a;return s.replace(a,b)
         s=sub("assert g0 not in Z or","assert g0 not in Z or q is r or");i=s.index("if I:\n");j=s.index("from transformers import");s=s[:i]+"json.dump(sorted(G[g]['group']+'#'+g[-1] for g in I),open(E+f'results/owe_{N}.json','w'));N+='p'\n"+s[j:]
         sys.argv=['gradep',v[0]];sys.modules['mk140']=M;exec(compile(s,'gradep','exec'),dict(__name__='__main__',__file__=os.path.join(L,'grade140s.py')));sys.exit()
+    if w in('end2','grade2') and v[0][0]=='c': sys.exit('N16 seed 2 = parts 08 to 15: not written yet')
     if w in('end2','grade2'):      # seed 2 alone (parts 04 to 07) -> e35_d40ARM2, pu_d40ARM2_*
         f=dict(end2='end140s.py',grade2='grade140s.py')[w];s=open(os.path.join(L,f)).read();q=dict(end2="{a}1.json",grade2="N='d40'+a+'1'")[w];assert s.count('0[0-3]')==1 and s.count(q)==1;s=s.replace('0[0-3]','0[4-7]').replace(q,q.replace('1','2'))
         sys.argv=[f,v[0]];sys.modules['mk140']=M;exec(compile(s,f,'exec'),dict(__name__='__main__',__file__=os.path.join(L,f)));sys.exit()
     if w in('end1','grade1'):      # seed 1 only (parts 00 to 03), arm C = H without a limit: the lead's end140s.py / grade140s.py -> e35_d40ARM1, pu_d40ARM1_*
-        f=dict(end1='end140s.py',grade1='grade140s.py')[w];sys.argv=[f,v[0]];sys.modules['mk140']=M;exec(compile(open(os.path.join(L,f)).read(),f,'exec'),dict(__name__='__main__',__file__=os.path.join(L,f)));sys.exit()
+        f=dict(end1='end140s.py',grade1='grade140s.py')[w];s=open(os.path.join(L,f)).read();assert s.count('0[0-3]')==1;s=s.replace('0[0-3]','0[0-7]') if v[0][0]=='c' else s      # N16: 8 parts a seed
+        sys.argv=[f,v[0]];sys.modules['mk140']=M;exec(compile(s,f,'exec'),dict(__name__='__main__',__file__=os.path.join(L,f)));sys.exit()
     dict(go=go,smoke=smoke,ledger=ledger,same=same,end=M.end)[w](*v)
