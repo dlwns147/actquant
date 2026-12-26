@@ -1732,55 +1732,55 @@
 {"path": "experiments/E-0194/runs/r1213", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 08:07"}
 {"path": "experiments/E-0194/runs/r1214", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 08:23"}
 {"path": "experiments/E-0194/runs/r1215", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 08:23"}
-{"path": "experiments/E-0195/runs/r1", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:30"}
-{"path": "experiments/E-0195/runs/r2", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:32"}
+{"path": "experiments/E-0195/runs/r1", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:30", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r2", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:32", "released": "2026-12-26 12:22, E-0195 closed"}
 {"path": "experiments/E-0194/runs/r1216", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 08:34"}
 {"path": "experiments/E-0194/runs/r1217", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 08:34"}
 {"path": "experiments/E-0194/runs/r1218", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 08:34"}
-{"path": "experiments/E-0195/runs/r3", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r4", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r5", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r6", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r7", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r8", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r9", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r10", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r11", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r12", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r13", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r14", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36"}
-{"path": "experiments/E-0195/runs/r15", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r16", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r17", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r18", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r19", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r20", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r21", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r22", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r23", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r24", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r25", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r26", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r27", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r28", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r29", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r30", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r31", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r32", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r33", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r34", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r35", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r36", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r37", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r38", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r39", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r40", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r41", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r42", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r43", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r44", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r45", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
-{"path": "experiments/E-0195/runs/r46", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42"}
+{"path": "experiments/E-0195/runs/r3", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r4", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r5", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r6", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r7", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r8", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r9", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r10", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r11", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r12", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r13", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r14", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r15", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r16", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r17", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r18", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r19", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r20", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r21", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r22", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r23", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r24", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r25", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r26", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r27", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r28", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r29", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r30", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r31", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r32", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r33", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r34", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r35", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r36", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r37", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r38", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r39", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r40", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r41", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r42", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r43", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r44", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r45", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r46", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 08:42", "released": "2026-12-26 12:22, E-0195 closed"}
 {"path": "experiments/E-0194/runs/r1219", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 08:48"}
 {"path": "experiments/E-0194/runs/r1220", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 08:48"}
 {"path": "experiments/E-0194/runs/r1221", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 08:48"}
@@ -1796,30 +1796,30 @@
 {"path": "experiments/E-0194/runs/r1231", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:32"}
 {"path": "experiments/E-0194/runs/r1232", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:32"}
 {"path": "experiments/E-0194/runs/r1233", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:32"}
-{"path": "experiments/E-0195/runs/r47", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r48", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r49", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r50", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r51", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r52", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r53", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r54", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r55", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r56", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r57", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r58", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36"}
-{"path": "experiments/E-0195/runs/r59", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41"}
-{"path": "experiments/E-0195/runs/r60", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41"}
-{"path": "experiments/E-0195/runs/r61", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41"}
-{"path": "experiments/E-0195/runs/r62", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41"}
-{"path": "experiments/E-0195/runs/r63", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41"}
-{"path": "experiments/E-0195/runs/r64", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41"}
-{"path": "experiments/E-0195/runs/r65", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42"}
-{"path": "experiments/E-0195/runs/r66", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42"}
-{"path": "experiments/E-0195/runs/r67", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42"}
-{"path": "experiments/E-0195/runs/r68", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42"}
-{"path": "experiments/E-0195/runs/r69", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42"}
-{"path": "experiments/E-0195/runs/r70", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42"}
+{"path": "experiments/E-0195/runs/r47", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r48", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r49", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r50", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r51", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r52", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r53", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r54", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r55", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r56", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r57", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r58", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:36", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r59", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r60", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r61", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r62", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r63", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r64", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:41", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r65", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r66", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r67", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r68", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r69", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r70", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:42", "released": "2026-12-26 12:22, E-0195 closed"}
 {"path": "experiments/E-0194/runs/r1234", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:50"}
 {"path": "experiments/E-0194/runs/r1235", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:50"}
 {"path": "experiments/E-0194/runs/r1236", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:50"}
@@ -1830,26 +1830,26 @@
 {"path": "experiments/E-0194/runs/r1241", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:50"}
 {"path": "experiments/E-0194/runs/r1242", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:50"}
 {"path": "experiments/E-0194/runs/r1243", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:50"}
-{"path": "experiments/E-0195/runs/r71", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52"}
-{"path": "experiments/E-0195/runs/r72", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52"}
-{"path": "experiments/E-0195/runs/r73", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52"}
-{"path": "experiments/E-0195/runs/r74", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52"}
-{"path": "experiments/E-0195/runs/r75", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52"}
-{"path": "experiments/E-0195/runs/r76", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52"}
-{"path": "experiments/E-0195/runs/r77", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52"}
-{"path": "experiments/E-0195/runs/r78", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52"}
-{"path": "experiments/E-0195/runs/r79", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52"}
+{"path": "experiments/E-0195/runs/r71", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r72", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r73", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r74", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r75", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r76", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r77", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r78", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r79", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 09:52", "released": "2026-12-26 12:22, E-0195 closed"}
 {"path": "experiments/E-0194/runs/r1244", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 09:59"}
 {"path": "experiments/E-0194/runs/r1245", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 10:23"}
 {"path": "experiments/E-0194/runs/r1246", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 10:23"}
 {"path": "experiments/E-0194/runs/r1247", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 10:23"}
 {"path": "experiments/E-0194/runs/r1248", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 10:23"}
-{"path": "experiments/E-0195/runs/r80", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26"}
-{"path": "experiments/E-0195/runs/r81", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26"}
-{"path": "experiments/E-0195/runs/r82", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26"}
-{"path": "experiments/E-0195/runs/r83", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26"}
-{"path": "experiments/E-0195/runs/r84", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26"}
-{"path": "experiments/E-0195/runs/r85", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26"}
+{"path": "experiments/E-0195/runs/r80", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r81", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r82", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r83", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r84", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r85", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 10:26", "released": "2026-12-26 12:22, E-0195 closed"}
 {"path": "experiments/E-0194/runs/r1249", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 10:40"}
 {"path": "experiments/E-0194/runs/r1250", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 10:40"}
 {"path": "experiments/E-0194/runs/r1251", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 10:40"}
@@ -1882,14 +1882,14 @@
 {"path": "experiments/E-0194/runs/r1278", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 11:20"}
 {"path": "experiments/E-0194/runs/r1279", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
 {"path": "experiments/E-0194/runs/r1280", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
-{"path": "experiments/E-0195/runs/r86", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
-{"path": "experiments/E-0195/runs/r87", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
-{"path": "experiments/E-0195/runs/r88", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
-{"path": "experiments/E-0195/runs/r89", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
-{"path": "experiments/E-0195/runs/r90", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
-{"path": "experiments/E-0195/runs/r91", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
-{"path": "experiments/E-0195/runs/r92", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
-{"path": "experiments/E-0195/runs/r93", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25"}
+{"path": "experiments/E-0195/runs/r86", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r87", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r88", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r89", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r90", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r91", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r92", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25", "released": "2026-12-26 12:22, E-0195 closed"}
+{"path": "experiments/E-0195/runs/r93", "for": "E-0195 evidence until it closes", "until": "close", "added": "2026-12-26 11:25", "released": "2026-12-26 12:22, E-0195 closed"}
 {"path": "experiments/E-0194/runs/r1281", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 11:27"}
 {"path": "experiments/E-0194/runs/r1282", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 11:28"}
 {"path": "experiments/E-0194/runs/r1283", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 11:42"}
@@ -1912,3 +1912,16 @@
 {"path": "experiments/E-0194/runs/r1300", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:09"}
 {"path": "experiments/E-0194/runs/r1301", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:10"}
 {"path": "experiments/E-0194/runs/r1302", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:10"}
+{"path": "experiments/E-0194/runs/r1303", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:19"}
+{"path": "experiments/E-0194/runs/r1304", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:19"}
+{"path": "experiments/E-0194/runs/r1305", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:19"}
+{"path": "experiments/E-0194/runs/r1306", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:19"}
+{"path": "experiments/E-0194/runs/r1307", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:19"}
+{"path": "experiments/E-0194/runs/r1308", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:19"}
+{"path": "experiments/E-0194/runs/r1309", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:19"}
+{"path": "experiments/E-0194/runs/r1310", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:19"}
+{"path": "experiments/E-0194/runs/r1311", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:19"}
+{"path": "experiments/E-0194/runs/r1312", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:27"}
+{"path": "experiments/E-0194/runs/r1313", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:34"}
+{"path": "experiments/E-0194/runs/r1314", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:34"}
+{"path": "experiments/E-0194/runs/r1315", "for": "E-0194 evidence until it closes", "until": "close", "added": "2026-12-26 12:34"}

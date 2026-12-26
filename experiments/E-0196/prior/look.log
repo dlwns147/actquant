@@ -1,0 +1,46 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0196/prior
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2b073-d8b9-7301-8630-00a6940a11e7
+--------
+user
+You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
+
+Below: the investigation's question, the methods already checked against published work, and the notebook text written since the last look. Use only this text; open nothing, search nothing.
+
+Report a **method**: a remedy, design or procedure of their own that would be used by others if it worked (what it observes, what it decides or changes from that, when).
+Report it when the new text settles on it: chosen as the line or question to pursue, even if a cheap gate comes first; a build of it asked for or started; or said to be new or not found elsewhere. When a choice names several remedies, describe them together in one line.
+The test: if a paper with the same method appeared today, would they have to change what they build or claim? If not, answer none.
+
+Answer none for: an experiment that finds a cause or explains a difference (swaps, injections, ablations, controls); a measurement, a predictor or statistic used only to analyse their own runs; a finding; a published method being reproduced; an idea listed but not chosen; a changed setting, a simpler or narrower form, or a next version of a method already checked.
+Most texts hold none.
+
+Answer with one line only: `none`, or `move: <one or two plain sentences: what is observed, what is decided or changed from it, in which kind of system. No project names, run ids, numbers or claims of novelty>`
+
+# Question
+On maths questions not used so far, with the same strong 2-bit code (KVarN with random signs a block) on both sides and 185 MB of KV, does lowering the stored blocks from 4 bit only when memory is full give more right answers than the best static plan of the same bytes, naturally and with one enforced end?
+
+# Methods already checked
+(none)
+
+# New notebook text
+- 2026-12-26 12:23 Opened from E-0195's OPEN result (enforced +2.7 [-1.4, 7.4], natural +4.5 [0.2, 9.2]). Questions: MATH train level 5 not used by any earlier set, drawn as qtopics E-0563 mk_s2_data.py does (same prompt form), about 500 for a half width near 2. To settle in plan.md before any run: ONE dynamic arm fixed beforehand (lowered when full, last widths as SF, 4 > 3 from stored levels, 2 bit = signed() from the STORED values, so deployable), static SF, 4 bit as reference; both endpoints; the state's rounding (FP16) equal in all arms. NEXT: prior k1, then plan.md, codec path for lowered blocks, smoke.
+- 2026-12-26 12:27 Prior k1 read whole: GO / GO. Published: the schedule (PM-KVQ), pressure lowering (Downshift), the code (KVarN). Owed and taken as the two arms: static with the same code and final widths; the published idea run with the strong code (D, by age). A searched static plan (MultiAlloc kind) stays owed if D wins. plan.md frozen; items.py: 512 new questions, 130 of 130 recorded prompts rebuilt; drv96.py = drv3 + one branch (rr signed). NEXT: smoke.
+- 2026-12-26 12:36 budget -> 64 GPU-h
+- 2026-12-26 12:36 Partner p1 read whole, all three points taken (plan.md, Amended): 66 of the 512 first drawn questions had been used before, so new draw against today's scan of every json of this project; signs keyed by logical block, the same in all arms and replays; third arm F (static, first 50 blocks at 4 bit, rest 2 bit, no rewriting) because an exact prefix alone may give the gain. Budget 40 -> 64 for the third arm. Nothing has run. NEXT: items_c.json, specs, smoke.
+
+codex
+none
+tokens used
+3,732
+none

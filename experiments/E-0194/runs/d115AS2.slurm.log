@@ -1,0 +1,20 @@
+START 1798253414 n93
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 859.781316280365, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.55046606063843, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPs: rows 59, largest ledger 58443616 B (budget 60245344 to 60245344; largest share 0.9701), first 2-bit block 743 [256, 1246], 2-bit blocks at the end 63 [4, 72] of 63 [4, 72]
+[j107] check window K: error of the code against the exact block: 63 times, largest relative error 3.65e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 63 times, largest relative error 1.58e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 63 times, largest relative error 5.86e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 63 times, largest relative error 1.70e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 194 times; ALL CHECKS PASS
+bd15AS_02 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 686.4202587604523, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.55046606063843, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPs: rows 59, largest ledger 58443616 B (budget 60245344 to 60245344; largest share 0.9701), first 2-bit block 732 [256, 1273], 2-bit blocks at the end 64 [7, 72] of 64 [7, 72]
+[j107] check window K: error of the code against the exact block: 57 times, largest relative error 3.68e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 57 times, largest relative error 1.82e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 57 times, largest relative error 5.95e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 57 times, largest relative error 1.75e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 198 times; ALL CHECKS PASS
+bd15AS_03 ok
+EXIT 0 1798255057

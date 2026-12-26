@@ -896,3 +896,4 @@ Test (retrodiction, seven plans with known slip): ORDERS if Spearman >= .8 and I
  ORDERS, SQ not: the crossing model is kept. FAILS: first-order prices from a switch do not see it; next = where in depth and time the slip enters (intervention), not another formula.
 Limits, said before: texts are benchmark puzzles, so this validates only: no plan is built from these prices; calibration for a plan = own prompts with recall, never benchmark items. The price is of a switch at s from the exact state, the slip of a plan from the prompt on. n = 7 plans, picked by other criteria.
 Forecast: MODEL .85, SQ .7. Budget 3 GPU-h.
+Amended 12:20 after partner p56, before any output; the rule is unchanged: ORDERS means the order only. The Gaussian over pooled tokens is known to overshoot and most margins are capped in the record, so MODEL sets no KV-state exchange until loss by confidence and by role (field name, value, reasoning) is predicted from uncapped log-odds.

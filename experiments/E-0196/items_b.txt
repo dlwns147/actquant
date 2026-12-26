@@ -1,0 +1,6 @@
+slurmstepd-n3: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n3: error: Setting TMPDIR to /tmp
+used question texts 1702
+recorded prompts rebuilt exactly: 130 of 130 '<|im_start|>user\n' '<|im_end|>\n<|im_start|>assistant\n<think>\n'
+pool 2304 taken 512 left out {'used': 250, 'mix': 0, 'noref': 0, 'long': 7} prompt tokens max 570
+ITEMS DONE

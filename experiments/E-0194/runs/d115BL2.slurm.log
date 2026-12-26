@@ -1,0 +1,20 @@
+START 1798253805 n85
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 804.0121583938599, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.69523477554321, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 59, largest ledger 60244064 B (budget 60245344 to 60245344; largest share 1.0000), first 2-bit block 6656 [6656, 6656], 2-bit blocks at the end 41 [0, 71] of 63 [12, 72]; 3 -> signed 2 bit (slope) K relative squared error 0.2278 slope 1.0000, V relative squared error 0.2892 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2321 slope 1.0072, V relative squared error 0.2938 slope 1.0080
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 13 times, largest relative error 3.39e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 13 times, largest relative error 0.00e+00, bit for bit 13
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 13 times, largest relative error 3.84e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 13 times, largest relative error 0.00e+00, bit for bit 13
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 27 times; ALL CHECKS PASS
+bd15BL_02 ok
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 564.0956687927246, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 34.69523477554321, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 59, largest ledger 60244064 B (budget 60245344 to 60245344; largest share 1.0000), first 2-bit block 6656 [6656, 6656], 2-bit blocks at the end 41 [0, 71] of 63 [9, 72]; 3 -> signed 2 bit (slope) K relative squared error 0.2277 slope 1.0000, V relative squared error 0.2892 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2302 slope 1.0069, V relative squared error 0.2960 slope 1.0095
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 8 times, largest relative error 3.45e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 8 times, largest relative error 3.80e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 27 times; ALL CHECKS PASS
+bd15BL_03 ok
+EXIT 0 1798255322

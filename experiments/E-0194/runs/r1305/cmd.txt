@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14p.sh 3 run116b.sh p116_ m_5120 m_6144

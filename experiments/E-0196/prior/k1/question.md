@@ -1,0 +1,2 @@
+Question: On maths questions not used so far, with the same strong 2-bit code (KVarN with random signs a block) on both sides and 185 MB of KV, does lowering the stored blocks from 4 bit only when memory is full give more right answers than the best static plan of the same bytes, naturally and with one enforced end?
+Goal it serves: at equal measured PEAK memory, better long-output accuracy (MATH, ZebraLogic) than the best static plan that fits at the last token AND than progressive KV alone (PM-KVQ style)
