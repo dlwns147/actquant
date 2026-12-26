@@ -1,0 +1,23 @@
+missing A2u
+missing E32
+missing I7
+missing W32
+missing DB7
+missing D32e
+texts 32, tokens 127439; W4 exact rows of the 2 runs: largest difference of a token 0.0e+00, of the mean x 1,000 0.0e+00
+256 + rest keeps of the full KL to W4 exact: {'HX': 0.9995, 'law': 0.9996} (KL to the original is such a lower bound)
+
+plan   constants    acc  KV of that run      KL x 1,000 to ORIGINAL      to W4 exact             original, plan - W4 exact   texts below
+law    HX1017_u2    84.4 3 bit                 35.38 [33.27, 37.60]    13.71 [13.03, 14.40]   +14.24 [+13.40, +15.07]   0 of 32
+HX     HX1017_u2    81.8 3 bit                 56.05 [52.95, 59.30]    32.50 [30.50, 34.60]   +34.91 [+32.83, +37.05]   0 of 32
+exact  -            77.0 3 bit                 21.15 [19.66, 22.70]     0.00 [0.00, 0.00]
+
+ALL (3 plans): order by KL to the original -0.50 [-0.50, -0.50], to W4 exact -0.50 [-0.50, -0.50]; difference +0.00 [+0.00, +0.00]
+beside, one KV setting at a time (accuracies of two settings are mixed above):
+  KV 3 bit (3 plans): order by KL to the original -0.50 [-0.50, -0.50], to W4 exact -0.50 [-0.50, -0.50]; difference +0.00 [+0.00, +0.00]
+beside, by position (tokens read, prompt in): KL x 1,000 to the original / to W4 exact
+  0-1024: exact 21.11 / 0.00  HX 43.73 / 21.15  law 31.06 / 10.40
+  1024-2048: exact 21.65 / 0.00  HX 56.49 / 32.35  law 36.40 / 14.05
+  2048-4096: exact 20.91 / 0.00  HX 61.32 / 37.62  law 36.80 / 15.02
+
+NOT COMPLETE, no verdict

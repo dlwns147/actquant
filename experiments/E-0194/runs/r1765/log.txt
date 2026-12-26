@@ -26,3 +26,32 @@ s143r ok
 [k143] entropy of E against the record of the run that wrote the texts: mean |difference| 0.0621, median 0.0062, mean +0.0148, 2178 tokens
 [k143] ALL CHECKS PASS
 s143d ok
+[k143] weights W4, packed; packed against fake values {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+[k143] reference O: /SSD/actquant_rloop/E-0194/b/s143o.jsonl.ref143.npz, weights orig
+[k143] reference D: /SSD/actquant_rloop/E-0194/b/s143d.jsonl.ref143.npz, weights w4dense
+[br185] done {"wall": 46.9267897605896, "steps": 1172, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1171}, "hook": false}
+[k143] texts 2 positions to 1280 steps 1172 arms ['E', 'P', 'E2'] | KL x 1,000: {'kl_e': {'E': 0.0, 'P': 25.1756, 'E2': 0.0}, 'kl_ek': {'E': 0.0, 'P': 25.1373, 'E2': 0.0}, 'kl_O': {'E': 24.6202, 'P': 51.7249, 'E2': 24.6202}, 'kl_D': {'E': 0.0, 'P': 25.1373, 'E2': 0.0}}
+[k143] P: 256 + rest keeps 0.9985 of the full KL to E
+[k143] E2 against E (another slot, same run): KL x 1,000 mean 0.00e+00, largest 0.00e+00
+[k143] entropy of E against the record of the run that wrote the texts: mean |difference| 0.0621, median 0.0062, mean +0.0148, 2178 tokens
+[k143] ALL CHECKS PASS
+s143p ok
+[k143] weights W4, packed; packed against fake values {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+[k143] reference O: /SSD/actquant_rloop/E-0194/b/s143o.jsonl.ref143.npz, weights orig
+[k143] reference D: /SSD/actquant_rloop/E-0194/b/s143d.jsonl.ref143.npz, weights w4dense
+[br185] done {"wall": 32.29433989524841, "steps": 1172, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1171}, "hook": false}
+[k143] texts 2 positions to 1280 steps 1172 arms ['E', 'L', 'E2'] | KL x 1,000: {'kl_e': {'E': 0.0, 'L': 13.0034, 'E2': 0.0}, 'kl_ek': {'E': 0.0, 'L': 12.992, 'E2': 0.0}, 'kl_O': {'E': 24.6202, 'L': 38.6371, 'E2': 24.6202}, 'kl_D': {'E': 0.0, 'L': 12.992, 'E2': 0.0}}
+[k143] L: 256 + rest keeps 0.9991 of the full KL to E
+[k143] E2 against E (another slot, same run): KL x 1,000 mean 0.00e+00, largest 0.00e+00
+[k143] entropy of E against the record of the run that wrote the texts: mean |difference| 0.0621, median 0.0062, mean +0.0148, 2178 tokens
+[k143] ALL CHECKS PASS
+s143l ok
+[s143] KL x 1,000 original || original, second process 0.000e+00 (largest 0.00e+00), exactly 0: True PASS
+[s143] parity of the paths: KL x 1,000 W4 loaded like the original || W4 packed 0.000e+00 (largest 0.00e+00), exactly 0: True; for scale, to HX1017 25.137, original || W4 24.620 PASS
+[s143] entropy against the record of the run that wrote the texts, mean |difference|: original 0.0057, W4 0.0621 PASS
+[s143] E rows of the plan run and of the law run: mean |difference| of KL x 1,000 0.00e+00 PASS
+[s143] KL x 1,000 to W4 exact: HX1017 25.176, its law 13.003; to the original: W4 exact 24.620, HX1017 51.725, law 38.637 (2 texts, no reading) PASS
+[s143] another slot of the batch: KL x 1,000 {'o': '0.000e+00 (largest 0.00e+00)', 'p': '0.000e+00 (largest 0.00e+00)', 'l': '0.000e+00 (largest 0.00e+00)'}
+s143 SMOKE PASS
+part s143 rc 0
+EXIT 0 1798314401

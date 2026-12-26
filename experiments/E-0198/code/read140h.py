@@ -5,6 +5,9 @@ s=open(X.L+'/'+('read140s.py' if '1' in sys.argv[2:] else 'read140.py')).read()
 def sub(a,b):
     global s
     assert s.count(a)==1,a;s=s.replace(a,b)
-sub("for a in 'SOPU':","for a in 'SOPUH':");sub("for x,y in('OS','PS','OP','UO','UP','US'):","for x,y in('HO','HP','HS','UH'):")
+sub("for a in 'SOPU':","for a in 'SOPUHRC':");sub("for x,y in('OS','PS','OP','UO','UP','US'):","for x,y in('HO','HP','HS','UH','RH','RP','RO','CH','CS'):")
 sys.modules['mk140']=X.M;i=s.index("if 'U' in V: u,w=");exec(compile(s[:i],'read140.py','exec'))
 if 'HO' in D: v=D['HO'];print('FROZEN:','HIGH START PAYS' if v[1]>0 else 'NOT' if v[2]<1.5 else 'OPEN',P(v))
+if 'RH' in D:
+    v=D['RH'];print('FROZEN (plan.md step 2):','ORDER PAYS' if v[1]>0 else 'NOT' if v[2]<1.5 else 'OPEN',P(v));k=[i for i in K if max(V['H'][i][2],V['R'][i][2])>2535];print('texts where either arm passed 2,535 tokens',len(k),'right R',sum(V['R'][i][0] for i in k),'H',sum(V['H'][i][0] for i in k))
+if 'CH' in D: v=D['CH'];print('FROZEN (plan.md step 3): C - H','NO ROOM' if v[2]<3 else 'ROOM' if v[1]>0 else 'OPEN',P(v))

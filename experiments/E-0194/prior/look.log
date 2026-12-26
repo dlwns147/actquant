@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b3e2-c4eb-7143-bead-73ef5d15f634
+session id: 01a2b419-b678-7a90-ae25-5fae6a43e016
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -74,55 +74,36 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - Price each lowering of a recurrent-state head or a KV block by the signed change of KL to the uncompressed original model (FP16 weights) instead of to the quantized-weight model with exact state, so that a lowering whose loss of old content offsets the drift caused by quantized weights gets a negative price; allocate state and KV widths over time by that price.
 
 # New notebook text
-- 2026-12-27 03:50 Review 1227-0345 answered (D1 + D2, plan.md). N4 arm U parts 04 to 07 (r1727 to r1730) cancelled while pending: seed 1 is enough for a baseline that starts in the losing 8-bit stage; its 'failed' lines are that.
-- 2026-12-27 03:51 Partner p71 read whole. TAKEN: (1) the 84.4 of step 95 is on the easier 634 and promises nothing for the hard panel; on the 410, exact 143, HX1017's uncompensated mean law alone 140, real codec 137 / compensated 176 right by 8,192; so S8L - AL is reported at 5,760 cached and at 8,192, and early recovery alone counts as timing only, not as room. S8L uses the COMPENSATED law (HX1017_u2), the promising one. (2) With a 4-bit start the first pressure in the 60.2 MB case is at 4,480 cached tokens and the first exchange is 4 > 3 bit KV (10 blocks = 2,621,440 B, equal to the state group): the exchange test starts there if a law-held state has room. NOT TAKEN: FL inside the cap first (review: ceiling first).
-- 2026-12-27 03:54 result r1673: Step 139 (b), 410 hard items, 60.2 MB by ledger, natural, two seeds, right by 8,192: KV 3 bit lowered when full, ending exactly at the prefix static plan (CF) 40.5 vs that plan from the start (PF) 39.1: +1.3 [-1.1, 3.8], frozen OPEN; against plain oldest-first (AL) 40.5: +0.0 [-2.1, 2.1]
-- 2026-12-27 03:55 ideas i1 started, blind, input only: decision=Claude Opus, design=Gemini Neon, outside=Codex astra, problem=Codex astra -> experiments/E-0194/ideas/i1/<angle>/answer.md; note what you take, set aside and why
-- 2026-12-27 03:56 Codex c126 / prior k41 / review were asked before; the score + search text itself was written by me alone at the user's demand, so blind authors were started at once (ideas i1: Claude Opus, Gemini, Codex astra twice) from facts.md, which does not show my proposal. PoC poc143.py run on step 141's curves: search picks fast heads first, KV next, slow heads never; 6 to 24 % less predicted damage than the best simple order. Not a result: post hoc, KL, additive.
-- 2026-12-27 03:58 Prior k41 read whole: GO / GO. Published parts: Lagrangian split of KV widths (Geodesia-KV 2608.23599, RDKV 2605.08317), gradient x codec error and lowering when full (PM-KVQ 2505.18610), static joint widths (2611.38968). Not found: a chosen switch time for each state head group AND KV block, weighted by the chance that the text goes on. Owed rivals: PM-KVQ's fill rule with its score extended to state heads; a static per-head map that protects slow heads, equal measured peak. Decision: go on; no claim on the Lagrangian or the gradient form.
-- 2026-12-27 04:07 result r1679: Step 141, 32 texts, frozen: P1 FAILS, P2 FAILS, P3 NO ONLINE CHOICE NEEDED (0.8 % [0.1, 1.9]), P4 KV CHEAPER (256 unprotected heads 8 > 3 bit against KV blocks after the first 14, same bytes: KL x 1,000 +8.7 [5.7, 13.4], 3.4 times [2.5, 4.8])
-- 2026-12-27 04:07 PoC corrected: the fast heads it lowers first are already 2 bit in HX1017 (243 of 256), E32 and DB7; it shows no gain over HX1017 fixed + KV lowered. Ideas i1 read whole: two blind authors propose step 142 by themselves; the price against the original (Claude Opus) taken as step 143, prior asked before the build; the rest set aside with reasons in plan.md.
-- 2026-12-27 04:08 N4, before any score is read: arm U exists for seed 1 only (decided 03:50), so U - O and U - P are read once on seed 1 of all arms (200 items); O - S, P - S, H - O, H - P keep their frozen two-seed reading, whatever seed 1 shows, and seed 2 runs in any case (moved from Slurm, estimated start 12-28, to gs14, 4 cards free).
-- 2026-12-27 04:09 N4 seed 2 (O, P, S parts 04 to 07) moved from the Slurm queue to gs14; my twelve pending jobs 1922511 to 1922522 cancelled before they ran: 'failed' lines of r1711 to r1722 are that.
-- 2026-12-27 04:11 run E-0194-r1739 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm S, seed 1
-- 2026-12-27 04:11 run E-0194-r1740 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm O, seed 1
-- 2026-12-27 04:11 run E-0194-r1741 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm P, seed 1
-- 2026-12-27 04:11 run E-0194-r1742 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 04, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1743 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 04, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1744 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 04, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1745 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 05, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1746 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 05, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1747 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 05, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1748 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 06, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1749 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 06, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1750 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 06, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1751 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O part 07, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1752 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P part 07, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 run E-0194-r1753 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S part 07, seed 2 (moved from Slurm)
-- 2026-12-27 04:11 Prior k42 read: GO / GO. Published parts, claimed to nobody: signed price against the FP model that rewards cancellation (CLADO 2307.05657, weights, negative terms clamped), FP target that absorbs drift (GPTAQ 2504.02692), KL to the original in a compression search (EvoPress 2410.14649), marginal KL refinement (2610.06479). Claude's warning taken: the KV x state and W x KV interactions on record are small, so step 143 measures first whether any price is negative at all. Decision: measure, about 1 GPU-h.
-- 2026-12-27 04:13 run E-0194-r1754 started (1 GPU x 0.8 h, code taken when it starts): step 142 smoke of arm S8L: 8 bit state with HX1017's mean law; parity, ledger, law and gain measured
-- 2026-12-27 04:13 run E-0194-r1755 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S_04, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 run E-0194-r1756 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O_05, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 run E-0194-r1757 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P_05, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 run E-0194-r1758 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S_05, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 run E-0194-r1759 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O_06, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 run E-0194-r1760 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P_06, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 run E-0194-r1761 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S_06, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 run E-0194-r1762 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm O_07, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 run E-0194-r1763 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm P_07, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 run E-0194-r1764 started (1 GPU x 0.25 h, code taken when it starts): step 140 N4 arm S_07, seed 2 (again, behind the smoke of step 142)
-- 2026-12-27 04:13 Step 142: S8L smoke sent (r1754); S35L dropped by arithmetic (at most 0.74 MB, about 360 tokens of KV). r1744 to r1753 withdrawn before start and sent again behind the smoke as r1755 to r1764. CPU nodes are full, so grading runs in our gs14 container (gr140s.sh, same scorer).
-- 2026-12-27 04:16 result r1739: Step 140 N4 seed 1, 200 items (original ends at 2K to 4K), cap that binds for each text (38.7 to 42.3 MB by ledger), natural + end rule, right by 5,120: state 8 bit first then HX1017 (U) 76.0 vs KV lowered when full with HX1017 fixed (O) 82.0 (-6.0 [-14.0, 1.5]) and vs PM-KVQ (P) 81.5 (-5.5 [-13.0, 2.5]): frozen OPEN, no gain. Interim, seed 1 only: static all 2 bit 68.5; O - S +13.5 [5.5, 21.0], P - S +13.0 [6.0, 20.0]
-- 2026-12-27 04:16 ENDED lines to 04:15 answered: r1711 to r1722 = my cancelled Slurm jobs, r1744 to r1753 withdrawn before start; r1739 to r1741 read (N4 seed 1); r1683, r1684, r1692 = references for the N8 / N16 panels, read by select140.py when all 16 are in. Step 143 (price against the original) given to a builder; no GPU run by it.
-- 2026-12-27 04:32 TOLD by track kv: N4 arm H (KV 4 > 3 > 2, HX1017) seed 1 85.5: H - O +3.5 [-3.0, 9.5], H - P +4.0 [-2.5, 10.5], H - S +17.0 [10.0, 24.0], U - H -9.5 [-17.0, -2.0]. H is the KV-only rival of every joint arm from now on; O / P seed 2 due, then the two-seed verdict. Its read-weighted arm R runs.
-- 2026-12-27 04:37 run E-0194-r1765 started (1 GPU x 0.35 h, code taken when it starts): step 143 smoke: original against itself, parity of weight paths, HX1017 and its law
-- 2026-12-27 04:37 Step 143 built (dev143.md), read and amended before any run; assets and code on gs14 by md5; smoke sent. gs14's /SSD has 6.2 GB free (other users' data): our outputs there stay small. r1757 to r1762 of N4 seed 2 in, not graded yet.
-- 2026-12-27 04:44 run E-0194-r1766 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm S, both seeds
-- 2026-12-27 04:44 run E-0194-r1767 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm O, both seeds
-- 2026-12-27 04:44 run E-0194-r1768 started (1 GPU x 0.15 h, code taken when it starts): step 140 N4 end rule, arm P, both seeds
+- 2026-12-27 04:51 run E-0194-r1769 started (1 GPU x 0.5 h, code taken when it starts): step 143, deciding half first: original, HX1017's law, HX1017 (32 texts)
+- 2026-12-27 04:51 result r1766: Step 140 N4, two seeds, 200 items (original ends at 2K to 4K), a cap that binds each text (38.7 to 42.3 MB by ledger), HX1017 state, natural + end rule, right by 5,120: static KV 2 bit 69.5; KV 3 > 2 oldest first 83.8 (+14.2 [9.0, 19.5]); PM-KVQ 82.8 (+13.2 [8.0, 18.8]); KV 4 > 3 > 2 86.8 (E-0198; +17.2 [11.8, 22.8]). H - O +3.0 [-1.5, 7.2], H - P +4.0 [-1.0, 8.8]: frozen OPEN
+- 2026-12-27 04:51 N4 closed (two seeds). r1754 (smoke 142) and step 143's first half on gs14. References N8 / N16 on Slurm.
+- 2026-12-27 04:52 run E-0194-r1770 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm P part 00, seed 1
+- 2026-12-27 04:52 run E-0194-r1771 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm S part 00, seed 1
+- 2026-12-27 04:52 run E-0194-r1772 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm P part 01, seed 1
+- 2026-12-27 04:52 run E-0194-r1773 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm S part 01, seed 1
+- 2026-12-27 04:52 run E-0194-r1774 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm P part 02, seed 1
+- 2026-12-27 04:52 run E-0194-r1775 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm S part 02, seed 1
+- 2026-12-27 04:52 run E-0194-r1776 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm P part 03, seed 1
+- 2026-12-27 04:52 run E-0194-r1777 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm S part 03, seed 1
+- 2026-12-27 04:52 References for N8 / N16 complete (r1683 to r1698), panels drawn; N8 S and P seed 1 sent to gs14, H asked of track kv.
+- 2026-12-27 04:54 result r1679: CORRECTION of the step 141 line (I had copied the block 'reference exact, s 5760' in place of the pooled frozen one): fast heads best in 31 of 32 texts, choosing per text gains 0.3 % [-0.0, 1.0]; unprotected heads against KV after the first 14 blocks 4.5 times raw [3.6, 5.8]. Verdicts unchanged; poc143.py reads the arrays themselves (reference 8 bit, both switch points), so its table stands
+- 2026-12-27 04:54 Partner p72 read whole; all three points taken (plan.md): gain of dynamic KV arises before the first lowering; step 143 ends only the global price; step 141 figures corrected.
+- 2026-12-27 05:06 TOLD by track kv: N4 arm R (KV block with least read x error first) 86.2 against H 86.8 (-0.5 [-4.5, 3.5], OPEN, no gain seen): order of the KV blocks buys nothing shown; H stays the KV-only bar. On N8 it runs H and C (KV 4 bit throughout, over the cap): C - H bounds the room of any KV rule, NO ROOM if upper end < +3. Taken: no new KV rule and no joint queue is built before that number and S8L.
+- 2026-12-27 05:09 run E-0194-r1778 started (1 GPU x 0.6 h, code taken when it starts): step 142 arm S8L part 00: 8 bit state with HX1017's mean law, extra bytes free, KV schedule of AL (ceiling)
+- 2026-12-27 05:09 run E-0194-r1779 started (1 GPU x 0.6 h, code taken when it starts): step 142 arm S8L part 01: 8 bit state with HX1017's mean law, extra bytes free, KV schedule of AL (ceiling)
+- 2026-12-27 05:09 run E-0194-r1780 started (1 GPU x 0.6 h, code taken when it starts): step 142 arm S8L part 02: 8 bit state with HX1017's mean law, extra bytes free, KV schedule of AL (ceiling)
+- 2026-12-27 05:09 run E-0194-r1781 started (1 GPU x 0.6 h, code taken when it starts): step 142 arm S8L part 03: 8 bit state with HX1017's mean law, extra bytes free, KV schedule of AL (ceiling)
+- 2026-12-27 05:09 run E-0194-r1782 started (1 GPU x 0.6 h, code taken when it starts): step 142 arm S8L part 04: 8 bit state with HX1017's mean law, extra bytes free, KV schedule of AL (ceiling)
+- 2026-12-27 05:09 run E-0194-r1783 started (1 GPU x 0.6 h, code taken when it starts): step 142 arm S8L part 05: 8 bit state with HX1017's mean law, extra bytes free, KV schedule of AL (ceiling)
+- 2026-12-27 05:10 run E-0194-r1784 started (1 GPU x 0.6 h, code taken when it starts): step 142 arm S8L part 06: 8 bit state with HX1017's mean law, extra bytes free, KV schedule of AL (ceiling)
+- 2026-12-27 05:10 run E-0194-r1785 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm P part 03, seed 1 (again, behind S8L)
+- 2026-12-27 05:10 run E-0194-r1786 started (1 GPU x 0.6 h, code taken when it starts): step 140 N8 arm S part 03, seed 1 (again, behind S8L)
+- 2026-12-27 05:10 result r1769: Step 143, deciding half, 32 maths texts of the original, 4,096 tokens, KV exact, KL x 1,000 to the original (FP16 weights): W4 + exact state 21.1; HX1017's noise-free law 35.4 (+14.2 [13.4, 15.1]); HX1017 56.1 (+34.9 [32.8, 37.0]); farther in 32 of 32 texts, though both answer better (84.4, 81.8 against 77.0): FAILS
+- 2026-12-27 05:10 result r1754: Step 142 smoke PASS: 8 bit + PW with constants U8h holds HX1017's retention: summed difference 3.27 against 20.15 for the plain 8-bit constants (ratio .16, limit .25), median head .0005; one head (0,21) off by .96; gain of new content level in the median, 28 heads off by more than .1 (as before)
+- 2026-12-27 05:10 N8 P_00 and S_00 in (r1770, r1771; not graded). r1776, r1777 withdrawn before start and sent again behind S8L.
 
 codex
 none
 tokens used
-9,830
+6,064
 none

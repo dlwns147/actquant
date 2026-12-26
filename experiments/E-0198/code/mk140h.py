@@ -68,4 +68,6 @@ if __name__=='__main__':
             except AssertionError as e: print(n,'against the formula FAIL',e);bad=1
         sys.exit(bad)
     if w=='grade': sys.argv=['grade140.py',v[0]];sys.modules['mk140']=M;exec(compile(open(os.path.join(L,'grade140.py')).read(),'grade140.py','exec'),dict(__name__='__main__'));sys.exit()
+    if w in('end1','grade1'):      # seed 1 only (parts 00 to 03), arm C = H without a limit: the lead's end140s.py / grade140s.py -> e35_d40ARM1, pu_d40ARM1_*
+        f=dict(end1='end140s.py',grade1='grade140s.py')[w];sys.argv=[f,v[0]];sys.modules['mk140']=M;exec(compile(open(os.path.join(L,f)).read(),f,'exec'),dict(__name__='__main__',__file__=os.path.join(L,f)));sys.exit()
     dict(go=go,smoke=smoke,ledger=ledger,same=same,end=M.end)[w](*v)

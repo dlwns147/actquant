@@ -1231,3 +1231,23 @@ U - O -6.0 [-14.0, 1.5], U - P -5.5 [-13.0, 2.5]: OPEN by the letter, no sign of
 
 ### Step 143, amended before any run, 12-27 04:37 (builder's report, dev143.md)
 The rule '+.20 in Spearman' cannot be reached if the order by KL to the W4 exact state is already above .80 (that state has KL 0 to itself by definition). Then the rank half reads OPEN, not FAILS. Added, decided now: the same two Spearmans WITHOUT the W4 exact state (8 plans), told beside it; the deciding half is the paired one: is HX1017's law without noise, and is HX1017, closer to the original than the W4 exact state (interval off 0)? If neither is, the original is not the reference that explains why more bits do not help, and no score is built on it. Accuracies come from two KV settings (4 plans / 5 plans): each is told alone too.
+
+### Step 140 N4 COMPLETE, two seeds, 12-27 04:51 (read140_a.txt; arm H from track kv)
+DYNAMIC KV beats the only static plan that fits (all 2 bit): O - S +14.2 [9.0, 19.5], P - S +13.2 [8.0, 18.8], H - S +17.2 [11.8, 22.8]. H - O +3.0 [-1.5, 7.2], H - P +4.0 [-1.0, 8.8], O - P +1.0 [-4.0, 6.0]: OPEN. Right among texts both ended is level everywhere: who ends in time decides. LIMITS: bytes by ledger; the static rival holds this one state plan; staged lowering is PM-KVQ's idea. Acceptance (a) is met in kind on N4 for the KV part, (b) is not: no joint arm beats KV only.
+
+### Step 143, smoke PASS (r1765); order of the main runs: original, HX1017's law, HX1017 first (they decide the paired half); the other six plans only if that half passes. Two smoke texts (no reading): KL x 1,000 original to W4 exact 24.6, to HX1017 51.7, about the sum of 24.6 and 25.2: no sign of cancellation.
+
+### Step 140, class N8: arms and reading, frozen 12-27 04:52 before any output
+References complete (16 parts, two runs an item). N8.json: 200 items (91 maths, 39 of them on file; 109 new puzzles) whose original text is 6K to 10K tokens; at most 12,288 new tokens; limit per text as in N4 (lowest plan at its own prompt + 12,288).
+Arms, seed 1 first: S (all 2 bit), P (PM-KVQ), H (4 > 3 > 2, asked of track kv). O is not run: H replaced it. U is not run: it lost to H on N4 (-9.5 [-17.0, -2.0]) and starts in the 8-bit stage that loses; a joint arm enters here only with a law-held state (step 142).
+Reading: P - S and H - S against 0; H - P PAYS if the interval is above 0, NOT if its upper end < +1.5, else OPEN and seed 2 runs. Forecast: H - S +8, H - P +2. This gives the KV-only bar for the joint arm where the state's share of memory is smaller than in N4.
+
+### Partner p72 read, 12-27 04:54
+TAKEN: (1) N4: the lead of the dynamic arms is made BEFORE the first lowering (at H's first lowering H 179, O 154, S 95 right of 400; at 5,120 347, 335, 278; only 221 of 400 H texts reach a lowering). So the gain is 'more bits while they fit', and the step down costs little; the cap binds at the horizon, not in every realized text. U is behind O (40 / 63, seed 1) while its KV is still the same as O's: the loss is the 8-bit stage itself, not earlier KV lowering. Consequence for S8L: only a state that is better EARLY, at KV 4 bit, can pay; it is read before and after the first lowering, and the in-cap test is against H.
+(2) step 143 stops at 4,096 tokens in texts still thinking: a negative result ends the GLOBAL KL price only; the closing part is not tested by it. Reopened only if S8L earns an allocation test.
+(3) numbers of step 141 corrected (wrong block copied): best single choice in 31 of 32 texts, .3 %, 4.5 times. Same verdicts.
+
+### Step 143 read, 12-27 05:10: FAILS on the deciding half; the other six plans are not run
+The W4 model with exact state is the closest to the original; HX1017's law and HX1017 are farther in all 32 texts, by about the sum of the two damages (21.1 + 32.5 against 56.1): no cancellation of the weight error. So the original is not the reference that explains why the 4.4-bit state answers more; no price is built on it. Not tested: the closing part of texts (p72). Fits what is on record: the gain is in ending in time, not in being nearer to a reference on fixed text.
+
+### Step 142, S8L sent 12-27 05:10 (r1778 to r1784), after S8 LAW PASS. Limit known before: head (0,21) keeps its own law; b and c agree in the median only. Read against AL seed 1 at 5,760 cached tokens and by 8,192, and against FH, rule as frozen.

@@ -1,0 +1,27 @@
+QUEUED gs14 1798314679
+START 1798314690
+[k143] weights orig: plain BF16 linears; against the packed W4 values {'n': 200, 'linears_differ': 200, 'values_differ': 3516388310}; W4 modules in the model 0
+[br185] done {"wall": 201.46137356758118, "steps": 4050, "rows": 64, "MF": 64, "Tmax": 5120, "gpu": "NVIDIA L40S", "peak_gib": 23.15672016143799, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 4049}, "hook": false}
+[k143] texts 32 positions to 4096 steps 4050 arms ['E', 'E2'] | KL x 1,000: {'kl_e': {'E': 0.0, 'E2': 0.0}, 'kl_ek': {'E': 0.0, 'E2': 0.0}}
+[k143] E2 against E (another slot, same run): KL x 1,000 mean 0.00e+00, largest 0.00e+00
+[k143] entropy of E against the record of the run that wrote the texts: mean |difference| 0.0051, median 0.0004, mean +0.0000, 127439 tokens
+[k143] ALL CHECKS PASS
+k143_O ok
+part k143_O rc 0
+[k143] weights W4, packed; packed against fake values {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+[k143] reference O: /SSD/actquant_rloop/E-0194/b/k143_O.jsonl.ref143.npz, weights orig
+[br185] done {"wall": 421.3153147697449, "steps": 4050, "rows": 64, "MF": 64, "Tmax": 5120, "gpu": "NVIDIA L40S", "peak_gib": 25.325984001159668, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 4049}, "hook": false}
+[k143] texts 32 positions to 4096 steps 4050 arms ['E', 'L'] | KL x 1,000: {'kl_e': {'E': 0.0, 'L': 13.7124}, 'kl_ek': {'E': 0.0, 'L': 13.7068}, 'kl_O': {'E': 21.1461, 'L': 35.3836}}
+[k143] L: 256 + rest keeps 0.9996 of the full KL to E
+[k143] ALL CHECKS PASS
+k143_law ok
+part k143_law rc 0
+[k143] weights W4, packed; packed against fake values {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+[k143] reference O: /SSD/actquant_rloop/E-0194/b/k143_O.jsonl.ref143.npz, weights orig
+[br185] done {"wall": 292.83470821380615, "steps": 4050, "rows": 64, "MF": 64, "Tmax": 5120, "gpu": "NVIDIA L40S", "peak_gib": 24.950434684753418, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 4049}, "hook": false}
+[k143] texts 32 positions to 4096 steps 4050 arms ['E', 'P'] | KL x 1,000: {'kl_e': {'E': 0.0, 'P': 32.501}, 'kl_ek': {'E': 0.0, 'P': 32.4848}, 'kl_O': {'E': 21.1461, 'P': 56.0548}}
+[k143] P: 256 + rest keeps 0.9995 of the full KL to E
+[k143] ALL CHECKS PASS
+k143_HX ok
+part k143_HX rc 0
+EXIT 0 1798315685

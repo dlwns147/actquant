@@ -1,0 +1,14 @@
+S all: right 69.5 ended 69.8 mean tokens 3719 | math: right 80.0 ended 80.0 mean tokens 2915 | zebra: right 68.0 ended 68.3 mean tokens 3834 |
+O all: right 83.8 ended 84.0 mean tokens 3234 | math: right 84.0 ended 84.0 mean tokens 2824 | zebra: right 83.7 ended 84.0 mean tokens 3292 |
+P all: right 82.8 ended 83.0 mean tokens 3081 | math: right 98.0 ended 98.0 mean tokens 2387 | zebra: right 80.6 ended 80.9 mean tokens 3180 |
+H all: right 86.8 ended 87.5 mean tokens 2983 | math: right 96.0 ended 96.0 mean tokens 2542 | zebra: right 85.4 ended 86.3 mean tokens 3046 |
+R all: right 86.2 ended 86.5 mean tokens 2976 | math: right 94.0 ended 94.0 mean tokens 2592 | zebra: right 85.1 ended 85.4 mean tokens 3031 |
+H - O: right +3.0 [-1.5, 7.2] | ended +3.5 [-1.0, 7.8] | math +12.0 [3.8, 21.1] | zebra +1.7 [-3.2, 6.3] | both ended 305: 302 / 304
+H - P: right +4.0 [-1.0, 8.8] | ended +4.5 [-0.2, 9.2] | math -2.0 [-9.1, 4.5] | zebra +4.9 [-0.6, 10.3] | both ended 300: 298 / 299
+H - S: right +17.2 [11.8, 22.8] | ended +17.8 [12.2, 23.2] | math +16.0 [5.0, 29.3] | zebra +17.4 [11.3, 23.3] | both ended 258: 257 / 257
+R - H: right -0.5 [-4.5, 3.5] | ended -1.0 [-5.0, 3.0] | math -2.0 [-10.9, 6.8] | zebra -0.3 [-4.6, 4.2] | both ended 314: 313 / 311
+R - P: right +3.5 [-1.2, 8.2] | ended +3.5 [-1.2, 8.2] | math -4.0 [-12.0, 3.7] | zebra +4.6 [-0.9, 9.9] | both ended 293: 292 / 292
+R - O: right +2.5 [-2.0, 7.0] | ended +2.5 [-2.0, 7.0] | math +10.0 [-2.4, 22.9] | zebra +1.4 [-3.4, 6.2] | both ended 298: 297 / 298
+FROZEN: OPEN +3.0 [-1.5, 7.2]
+FROZEN (plan.md step 2): OPEN -0.5 [-4.5, 3.5]
+texts where either arm passed 2,535 tokens 253 right R 198.0 H 200.0

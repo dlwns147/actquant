@@ -1,0 +1,17 @@
+QUEUED gs14 1798315798
+START 1798316532
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[j142] plan U8, constants U8h, kap 127.0, prompt scale True; the state takes 14598240 B, the ledger charges 6997856 B
+[br185] done {"wall": 562.0407526493073, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 35.07418441772461, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j142] mean slope of the prompt encodes on their exact target 0.9605
+[j107] LzO: rows 59, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 35 [0, 65] of 63 [20, 72]; 3 -> signed 2 bit (slope) K relative squared error 0.2281 slope 1.0000, V relative squared error 0.2888 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2328 slope 1.0071, V relative squared error 0.2937 slope 1.0076
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 12 times, largest relative error 3.35e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 12 times, largest relative error 0.00e+00, bit for bit 12
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 12 times, largest relative error 3.84e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 12 times, largest relative error 0.00e+00, bit for bit 12
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 16 times; ALL CHECKS PASS
+bd42S8_00 ok
+bd42S8_00 ledger, 2-bit blocks and both switches equal the formula at every token, never over the cap PASS
+bd42S8_00 KV lowering equal to d15AL as run, 387014 tokens PASS
+part bd42S8_00 rc 0
+EXIT 0 1798317122

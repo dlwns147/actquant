@@ -7,6 +7,6 @@ run() { local j=$1 o=$O/${1#b}.jsonl p; shift; p=($(python3 -c "import json;d=js
  "$@" --spec specs/$j.json --out $o > logs/$j.log 2>&1 && { grep "^\[j107\] [^r]\|br185\] done" logs/$j.log | cut -c1-1500; echo "$j ok"; } || { grep "^\[j107\]" logs/$j.log | tail -n 5 | cut -c1-900; tail -n 15 logs/$j.log | cut -c1-500; echo "$j FAIL"; return 1; }; }
 for j in "$@"; do case $j in
  s140H) J115_CHK=1 run $j python -u $C/joint140h.py --stat-from 100000 && python3 $C/mk140h.py check $j && python3 $C/mk140h.py same && echo "s140H SMOKE PASS" || { echo "s140H SMOKE FAIL"; rc=1; };;
- bd40[abc]H_[0-9][0-9]|e35_d40[abc]H) o=$O/${j#b}.jsonl
+ bd40[abc][HC]_[0-9][0-9]|e35_d40[abc][HC]|e35_d40[abc][HC]1) o=$O/${j#b}.jsonl
   if [ $o.j107.npz -nt specs/$j.json ] && [ -f $o.info.json ] && grep -q "^\[j107\].*ALL CHECKS PASS" logs/$j.log; then echo "$j complete, kept"; else run $j python -u $C/joint140h.py && python3 $C/mk140h.py check $j || rc=1; fi;;
  *) echo "$j unknown"; rc=3;; esac; done; exit $rc

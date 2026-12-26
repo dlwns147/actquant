@@ -1,0 +1,115 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md). For runs under review form your own explanation from the code, the raw records and the
+  sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
+  comparison cannot give the answer the user wants.
+- Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
+  its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
+  experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-27 04:51)
+
+The plan changed since an answer last read it: experiments/E-0194/partner/p72.plan.diff (whole: p72.plan). For each new or changed step: which earlier result already answers it or changes how it will be read?
+
+New or changed code behind a GPU run: E-0194-r1733 (0.25 GPU-h, code_at ee54a9108d21), E-0194-r1734 (0.25 GPU-h, code_at ecb8939ba55f), E-0194-r1735 (0.25 GPU-h, code_at 890322ba9abf), E-0194-r1736 (0.25 GPU-h, code_at a7b388a59d53), E-0194-r1737 (0.25 GPU-h, code_at 1db2caeff126), E-0194-r1739 (0.15 GPU-h, code_at eb0ed80b86c6), E-0194-r1743 (0.25 GPU-h, code_at c2bfb9d1f813), E-0194-r1758 (0.25 GPU-h, code_at dbe8b3e0c920), E-0194-r1759 (0.25 GPU-h, code_at 8709c223554c), E-0194-r1760 (0.25 GPU-h, code_at ad6a9d6633a0), E-0194-r1761 (0.25 GPU-h, code_at 17c33e7a759e), E-0194-r1763 (0.25 GPU-h, code_at e40bf7044e2b). Read what ran at its code_at: `git show <code_at>:./experiments/E-0194/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/E-0194/code` (the same for another investigation's code/ that the command calls).
+
+Ended runs, read their raw outputs first:
+- E-0194-r1731 done: step 140 N4 arm O part 02 (moved from Slurm) | log experiments/E-0194/runs/r1731/log.txt
+- E-0194-r1672 done: step 139 (b) end rule CG 0 | log experiments/E-0194/runs/r1672/log.txt
+- E-0194-r1677 done: step 141 fixed-text test, j141S_2 | log experiments/E-0194/runs/r1677/log.txt
+- E-0194-r1723 done: step 140 N4 arm U part 00 | log experiments/E-0194/runs/r1723/log.txt
+- E-0194-r1727 failed: step 140 N4 arm U part 04 | log experiments/E-0194/runs/r1727/log.txt
+- E-0194-r1728 failed: step 140 N4 arm U part 05 | log experiments/E-0194/runs/r1728/log.txt
+- E-0194-r1729 failed: step 140 N4 arm U part 06 | log experiments/E-0194/runs/r1729/log.txt
+- E-0194-r1730 failed: step 140 N4 arm U part 07 | log experiments/E-0194/runs/r1730/log.txt
+- E-0194-r1675 done: step 141 fixed-text test, j141S_0 | log experiments/E-0194/runs/r1675/log.txt
+- E-0194-r1676 done: step 141 fixed-text test, j141S_1 | log experiments/E-0194/runs/r1676/log.txt
+- E-0194-r1673 done: step 139 (b) end rule CG 1 | log experiments/E-0194/runs/r1673/log.txt
+- E-0194-r1682 done: step 141 fixed-text test, j141N_1 | log experiments/E-0194/runs/r1682/log.txt
+- E-0194-r1724 done: step 140 N4 arm U part 01 | log experiments/E-0194/runs/r1724/log.txt
+- E-0194-r1678 done: step 141 fixed-text test, j141F_0 | log experiments/E-0194/runs/r1678/log.txt
+- E-0194-r1680 done: step 141 fixed-text test, j141F_2 | log experiments/E-0194/runs/r1680/log.txt
+- E-0194-r1679 done: step 141 fixed-text test, j141F_1 | log experiments/E-0194/runs/r1679/log.txt
+- E-0194-r1733 done: step 140 N4 arm P part 02 (moved from Slurm) | log experiments/E-0194/runs/r1733/log.txt
+- E-0194-r1681 done: step 141 fixed-text test, j141N_0 | log experiments/E-0194/runs/r1681/log.txt
+- E-0194-r1734 done: step 140 N4 arm S part 02 (moved from Slurm) | log experiments/E-0194/runs/r1734/log.txt
+- E-0194-r1732 done: step 140 N4 arm U part 02 (moved from Slurm) | log experiments/E-0194/runs/r1732/log.txt
+- E-0194-r1735 done: step 140 N4 arm O part 03 (moved from Slurm) | log experiments/E-0194/runs/r1735/log.txt
+- E-0194-r1737 done: step 140 N4 arm P part 03 (moved from Slurm) | log experiments/E-0194/runs/r1737/log.txt
+- E-0194-r1738 done: step 140 N4 arm S part 03 (moved from Slurm) | log experiments/E-0194/runs/r1738/log.txt
+- E-0194-r1736 done: step 140 N4 arm U part 03 (moved from Slurm) | log experiments/E-0194/runs/r1736/log.txt
+- E-0194-r1711 failed: step 140 N4 arm O part 04 | log experiments/E-0194/runs/r1711/log.txt
+- E-0194-r1712 failed: step 140 N4 arm P part 04 | log experiments/E-0194/runs/r1712/log.txt
+- E-0194-r1713 failed: step 140 N4 arm S part 04 | log experiments/E-0194/runs/r1713/log.txt
+- E-0194-r1714 failed: step 140 N4 arm O part 05 | log experiments/E-0194/runs/r1714/log.txt
+- E-0194-r1715 failed: step 140 N4 arm P part 05 | log experiments/E-0194/runs/r1715/log.txt
+- E-0194-r1716 failed: step 140 N4 arm S part 05 | log experiments/E-0194/runs/r1716/log.txt
+- E-0194-r1717 failed: step 140 N4 arm O part 06 | log experiments/E-0194/runs/r1717/log.txt
+- E-0194-r1718 failed: step 140 N4 arm P part 06 | log experiments/E-0194/runs/r1718/log.txt
+- E-0194-r1719 failed: step 140 N4 arm S part 06 | log experiments/E-0194/runs/r1719/log.txt
+- E-0194-r1720 failed: step 140 N4 arm O part 07 | log experiments/E-0194/runs/r1720/log.txt
+- E-0194-r1721 failed: step 140 N4 arm P part 07 | log experiments/E-0194/runs/r1721/log.txt
+- E-0194-r1722 failed: step 140 N4 arm S part 07 | log experiments/E-0194/runs/r1722/log.txt
+- E-0194-r1683 done: step 140 reference lengths, shard 00 | log experiments/E-0194/runs/r1683/log.txt
+- E-0194-r1684 done: step 140 reference lengths, shard 01 | log experiments/E-0194/runs/r1684/log.txt
+- E-0194-r1740 done: step 140 N4 end rule, arm O, seed 1 | log experiments/E-0194/runs/r1740/log.txt
+- E-0194-r1741 done: step 140 N4 end rule, arm P, seed 1 | log experiments/E-0194/runs/r1741/log.txt
+- E-0194-r1692 done: step 140 reference lengths, shard 09 | log experiments/E-0194/runs/r1692/log.txt
+- E-0194-r1739 done: step 140 N4 end rule, arm S, seed 1 | log experiments/E-0194/runs/r1739/log.txt
+- E-0194-r1742 done: step 140 N4 arm O part 04, seed 2 (moved from Slurm) | log experiments/E-0194/runs/r1742/log.txt
+- E-0194-r1743 done: step 140 N4 arm P part 04, seed 2 (moved from Slurm) | log experiments/E-0194/runs/r1743/log.txt
+- E-0194-r1755 done: step 140 N4 arm S_04, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1755/log.txt
+- E-0194-r1756 done: step 140 N4 arm O_05, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1756/log.txt
+- E-0194-r1757 done: step 140 N4 arm P_05, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1757/log.txt
+- E-0194-r1758 done: step 140 N4 arm S_05, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1758/log.txt
+- E-0194-r1759 done: step 140 N4 arm O_06, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1759/log.txt
+- E-0194-r1697 done: step 140 reference lengths, shard 14 | log experiments/E-0194/runs/r1697/log.txt
+- E-0194-r1698 done: step 140 reference lengths, shard 15 | log experiments/E-0194/runs/r1698/log.txt
+- E-0194-r1760 done: step 140 N4 arm P_06, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1760/log.txt
+- E-0194-r1689 done: step 140 reference lengths, shard 06 | log experiments/E-0194/runs/r1689/log.txt
+- E-0194-r1687 done: step 140 reference lengths, shard 04 | log experiments/E-0194/runs/r1687/log.txt
+- E-0194-r1762 done: step 140 N4 arm O_07, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1762/log.txt
+- E-0194-r1686 done: step 140 reference lengths, shard 03 | log experiments/E-0194/runs/r1686/log.txt
+- E-0194-r1761 done: step 140 N4 arm S_06, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1761/log.txt
+- E-0194-r1690 done: step 140 reference lengths, shard 07 | log experiments/E-0194/runs/r1690/log.txt
+- E-0194-r1763 done: step 140 N4 arm P_07, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1763/log.txt
+- E-0194-r1685 done: step 140 reference lengths, shard 02 | log experiments/E-0194/runs/r1685/log.txt
+- E-0194-r1691 done: step 140 reference lengths, shard 08 | log experiments/E-0194/runs/r1691/log.txt
+- E-0194-r1764 done: step 140 N4 arm S_07, seed 2 (again, behind the smoke of step 142) | log experiments/E-0194/runs/r1764/log.txt
+- E-0194-r1688 done: step 140 reference lengths, shard 05 | log experiments/E-0194/runs/r1688/log.txt
+- E-0194-r1695 done: step 140 reference lengths, shard 12 | log experiments/E-0194/runs/r1695/log.txt
+- E-0194-r1765 done: step 143 smoke: original against itself, parity of weight paths, HX1017 and its law | log experiments/E-0194/runs/r1765/log.txt
+- E-0194-r1693 done: step 140 reference lengths, shard 10 | log experiments/E-0194/runs/r1693/log.txt
+- E-0194-r1767 done: step 140 N4 end rule, arm O, both seeds | log experiments/E-0194/runs/r1767/log.txt
+- E-0194-r1766 done: step 140 N4 end rule, arm S, both seeds | log experiments/E-0194/runs/r1766/log.txt
+- E-0194-r1694 done: step 140 reference lengths, shard 11 | log experiments/E-0194/runs/r1694/log.txt
+- E-0194-r1768 done: step 140 N4 end rule, arm P, both seeds | log experiments/E-0194/runs/r1768/log.txt
+
+3 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md, experiments/E-0194/partner/p17.md, experiments/E-0194/partner/p18.md, experiments/E-0194/partner/p19.md, experiments/E-0194/partner/p20.md, experiments/E-0194/partner/p21.md, experiments/E-0194/partner/p22.md, experiments/E-0194/partner/p23.md, experiments/E-0194/partner/p24.md, experiments/E-0194/partner/p25.md, experiments/E-0194/partner/p26.md, experiments/E-0194/partner/p27.md, experiments/E-0194/partner/p28.md, experiments/E-0194/partner/p29.md, experiments/E-0194/partner/p30.md, experiments/E-0194/partner/p31.md, experiments/E-0194/partner/p32.md, experiments/E-0194/partner/p33.md, experiments/E-0194/partner/p34.md, experiments/E-0194/partner/p35.md, experiments/E-0194/partner/p36.md, experiments/E-0194/partner/p37.md, experiments/E-0194/partner/p38.md, experiments/E-0194/partner/p39.md, experiments/E-0194/partner/p40.md, experiments/E-0194/partner/p41.md, experiments/E-0194/partner/p42.md, experiments/E-0194/partner/p43.md, experiments/E-0194/partner/p44.md, experiments/E-0194/partner/p45.md, experiments/E-0194/partner/p46.md, experiments/E-0194/partner/p47.md, experiments/E-0194/partner/p48.md, experiments/E-0194/partner/p49.md, experiments/E-0194/partner/p50.md, experiments/E-0194/partner/p51.md, experiments/E-0194/partner/p52.md, experiments/E-0194/partner/p53.md, experiments/E-0194/partner/p54.md, experiments/E-0194/partner/p55.md, experiments/E-0194/partner/p56.md, experiments/E-0194/partner/p57.md, experiments/E-0194/partner/p58.md, experiments/E-0194/partner/p59.md, experiments/E-0194/partner/p60.md, experiments/E-0194/partner/p61.md, experiments/E-0194/partner/p62.md, experiments/E-0194/partner/p63.md, experiments/E-0194/partner/p64.md, experiments/E-0194/partner/p65.md, experiments/E-0194/partner/p66.md, experiments/E-0194/partner/p67.md, experiments/E-0194/partner/p68.md, experiments/E-0194/partner/p69.md, experiments/E-0194/partner/p70.md, experiments/E-0194/partner/p71.md
+
+Results of other investigations since then:
+- 2026-12-27 04:31 E-0198 r45: step 140 N4, seed 1 (200 items, 5,120 tokens, KV limit binds), right: H (KV 4 > 3 > 2 bit when full, oldest first) 85.5, O (3 > 2) 82.0, PM-KVQ 81.5, static 2 bit 68.5, joint U 76.0. H - O +3.5 [-3.0, 9.5] OPEN by the frozen rule; H - P +4.0 [-2.5, 10.5]; H - S +17.0 [10.0, 24.0]; U - H -9.5 [-17.0, -2.0]. Texts both ended are level (147 / 149): all of it is who ends by 5,120. H on both seeds 86.8; O, P, S second seed running with the lead
+- 2026-12-27 04:31 E-0198 r44: smoke s140R (read-weighted order) passes at the third try: attention mass within 1.7 % of dense torch, ledger = the formula, equal rows identical, the same as H until the first lowering

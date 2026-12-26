@@ -1,2 +1,14 @@
 QUEUED gs14 1798314242
 START 1798314252
+[j107] second arena: BF16, 6144 tokens a row, 4.7 GiB (true bytes are in the ledger)
+[br185] done {"wall": 239.53877806663513, "steps": 5119, "rows": 25, "MF": 25, "Tmax": 6144, "gpu": "NVIDIA L40S", "peak_gib": 17.398727893829346, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 5118}, "hook": false}
+[j107] SPs: rows 25, largest ledger 42297184 B (budget 38741856 to 42329952; largest share 0.9992), first 2-bit block 716 [256, 810], 2-bit blocks at the end 27 [9, 45] of 27 [9, 45]
+[j107] check window K: error of the code against the exact block: 11 times, largest relative error 3.60e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 11 times, largest relative error 1.24e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 11 times, largest relative error 5.53e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 11 times, largest relative error 2.81e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 33 times; ALL CHECKS PASS
+e35_d40aS ok
+e35_d40aS ledger, widths and switches equal the formulas at every token, never over the limit PASS
+part e35_d40aS rc 0
+EXIT 0 1798314513

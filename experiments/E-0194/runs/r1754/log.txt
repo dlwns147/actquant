@@ -47,3 +47,49 @@ s142c ok
 [j107] LzO: rows 2, largest ledger 25028448 B (budget 25054720 to 1099511627776; largest share 0.9990), first 2-bit block 1664 [1664, 1664], 2-bit blocks at the end 8 [0, 16] of 13 [10, 16]; 3 -> signed 2 bit (slope) K relative squared error 0.2284 slope 1.0000, V relative squared error 0.2867 slope 1.0000
 [j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 4 times; ALL CHECKS PASS
 s142b ok
+[br185] done {"wall": 1309.8628084659576, "steps": 1391, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 19.60975408554077, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1390}, "hook": false}
+[brn11] samples 166; twin max |log p diff| unsampled 0.0, in sampled steps 13.6; min |O-U|^2/|O|^2 5.92e-06
+s142lh ok
+[br185] done {"wall": 442.12042021751404, "steps": 1391, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 20.00727415084839, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1390}, "hook": false}
+[brn11] samples 166; twin max |log p diff| unsampled 0.0, in sampled steps 3.56; min |O-U|^2/|O|^2 2.22e-06
+s142lu ok
+[br185] done {"wall": 441.18523836135864, "steps": 1391, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 20.00727415084839, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1390}, "hook": false}
+[brn11] samples 166; twin max |log p diff| unsampled 0.0, in sampled steps 4.86; min |O-U|^2/|O|^2 3.03e-06
+s142lw ok
+s142 ledger, 2-bit blocks and both switches equal the formula at every token, never over the cap
+  0_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  1_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  2_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  3_LzO: prompt 217, 2059 tokens, KV lowered from 1664, state converted at -, KV again from -, largest ledger 25028448 of 25054720
+  4_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  5_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776 PASS
+s142a ledger, 2-bit blocks and both switches equal the formula at every token, never over the cap
+  0_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  1_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  2_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  3_LzO: prompt 217, 2059 tokens, KV lowered from 1664, state converted at -, KV again from -, largest ledger 25028448 of 25054720
+  4_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  5_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776 PASS
+s142c ledger, 2-bit blocks and both switches equal the formula at every token, never over the cap
+  0_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  1_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  2_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  3_LzO: prompt 217, 2059 tokens, KV lowered from 1664, state converted at -, KV again from -, largest ledger 25028448 of 25054720
+  4_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  5_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776 PASS
+U8 + U8u, 8 bit throughout: joint142.py = joint139us.py 1200 tokens and all log-probabilities PASS
+HX1017, unreachable cap: joint142.py = joint139us.py 1200 tokens and all log-probabilities PASS
+HX1017, small cap: joint142.py = joint139us.py 2060 tokens and all log-probabilities PASS
+U8h changes the run against U8u: True
+prompt encodes of this text, slope on the exact target: sum over heads |U8h - HX1017| 16.42, |U8u - HX1017| 37.04; sum of 1 - slope U8h 30.34, HX1017 33.93 PASS
+a (retention - 1): U8u against HX1017_u2: r 0.699, |difference| sum 20.15 median 0.02997 largest 0.5944 at (9, 18); U8h against HX1017_u2: r 0.789, |difference| sum 3.27 median 0.00051 largest 0.9605 at (0, 21)
+  summed |difference| of a: ratio 0.162, limit .25 PASS
+b (gain of the decay part - 1): U8u against HX1017_u2: r 0.578, |difference| sum 16.03 median 0.00753 largest 0.5546 at (9, 18); U8h against HX1017_u2: r 0.589, |difference| sum 15.99 median 0.00670 largest 0.8882 at (0, 21)
+c (gain of new content - 1): U8u against HX1017_u2: r 0.781, |difference| sum 10.23 median 0.00500 largest 0.2508 at (22, 20); U8h against HX1017_u2: r 0.819, |difference| sum 9.22 median 0.00465 largest 0.2339 at (12, 20)
+  gain of new content (b, c), U8h - HX1017: median |difference|, mean difference [[0.0067, -0.00278], [0.00465, -0.00328]] limit .01 each; heads further than .1 apart [28, 7] (U8u: [28, 8] ) PASS
+S8 LAW PASS | S8 GAIN PASS
+law measured with U8h against its own target (codec error alone): sums a b c [3.21, 3.857, 3.147]
+share of writes in which the brake put the deployed codes back, U8h: mean 0.00024, largest head 0.0980
+s142 SMOKE PASS
+part s142 rc 0
+EXIT 0 1798315732
