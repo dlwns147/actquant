@@ -1,0 +1,64 @@
+START 1798256099 n91
+[j107] second arena: BF16, 8192 tokens a row, 0.2 GiB (true bytes are in the ledger)
+[br185] done {"wall": 414.20525789260864, "steps": 5764, "rows": 1, "MF": 1, "Tmax": 9216, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 5763}, "hook": false}
+[j107] SPs: rows 1, largest ledger 43245664 B (budget 60245344 to 60245344; largest share 0.7178), first 2-bit block 256 [256, 256], 2-bit blocks at the end 44 [44, 44] of 44 [44, 44]
+[j107] check window K: error of the code against the exact block: 44 times, largest relative error 3.62e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 44 times, largest relative error 1.35e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 44 times, largest relative error 5.72e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 44 times, largest relative error 5.44e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 2 times; ALL CHECKS PASS
+e35_d15BS ok
+BS forced 316
+d115_BS_0 64 rows
+d115_BS_1 63 rows
+d115_BS_2 63 rows
+d115_BS_3 63 rows
+d115_BS_4 63 rows
+[j107] second arena: BF16, 9216 tokens a row, 18.0 GiB (true bytes are in the ledger)
+[br185] done {"wall": 669.1900660991669, "steps": 8191, "rows": 64, "MF": 64, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 36.73915195465088, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPs: rows 64, largest ledger 59990112 B (budget 60245344 to 60245344; largest share 0.9958), first 2-bit block 256 [256, 1251], 2-bit blocks at the end 58 [57, 72] of 58 [57, 72]
+[j107] check window K: error of the code against the exact block: 58 times, largest relative error 3.64e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 58 times, largest relative error 1.24e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 58 times, largest relative error 5.98e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 58 times, largest relative error 4.30e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 213 times; ALL CHECKS PASS
+d115_BS_0 ok
+[j107] second arena: BF16, 9216 tokens a row, 17.7 GiB (true bytes are in the ledger)
+[br185] done {"wall": 663.8815877437592, "steps": 8191, "rows": 63, "MF": 63, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 36.32084083557129, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPs: rows 63, largest ledger 59990112 B (budget 60245344 to 60245344; largest share 0.9958), first 2-bit block 256 [256, 1268], 2-bit blocks at the end 58 [57, 72] of 58 [57, 72]
+[j107] check window K: error of the code against the exact block: 57 times, largest relative error 3.58e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 57 times, largest relative error 1.84e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 57 times, largest relative error 5.78e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 57 times, largest relative error 4.01e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 213 times; ALL CHECKS PASS
+d115_BS_1 ok
+[j107] second arena: BF16, 9216 tokens a row, 17.7 GiB (true bytes are in the ledger)
+[br185] done {"wall": 659.4698915481567, "steps": 8191, "rows": 63, "MF": 63, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 36.32084083557129, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPs: rows 63, largest ledger 59392096 B (budget 60245344 to 60245344; largest share 0.9858), first 2-bit block 256 [256, 1199], 2-bit blocks at the end 58 [57, 71] of 58 [57, 71]
+[j107] check window K: error of the code against the exact block: 57 times, largest relative error 3.65e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 57 times, largest relative error 1.52e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 57 times, largest relative error 5.74e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 57 times, largest relative error 4.22e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 209 times; ALL CHECKS PASS
+d115_BS_2 ok
+[j107] second arena: BF16, 9216 tokens a row, 17.7 GiB (true bytes are in the ledger)
+[br185] done {"wall": 661.7505776882172, "steps": 8191, "rows": 63, "MF": 63, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 36.32084083557129, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPs: rows 63, largest ledger 59990112 B (budget 60245344 to 60245344; largest share 0.9958), first 2-bit block 256 [256, 1273], 2-bit blocks at the end 59 [57, 72] of 59 [57, 72]
+[j107] check window K: error of the code against the exact block: 57 times, largest relative error 3.67e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 57 times, largest relative error 2.16e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 57 times, largest relative error 5.87e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 57 times, largest relative error 1.41e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 212 times; ALL CHECKS PASS
+d115_BS_3 ok
+[j107] second arena: BF16, 9216 tokens a row, 17.7 GiB (true bytes are in the ledger)
+[br185] done {"wall": 658.5961222648621, "steps": 8191, "rows": 63, "MF": 63, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 36.32084083557129, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] SPs: rows 63, largest ledger 59990112 B (budget 60245344 to 60245344; largest share 0.9958), first 2-bit block 256 [256, 1276], 2-bit blocks at the end 58 [57, 72] of 58 [57, 72]
+[j107] check window K: error of the code against the exact block: 57 times, largest relative error 3.63e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 57 times, largest relative error 1.40e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 57 times, largest relative error 5.91e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 57 times, largest relative error 4.21e-03, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 212 times; ALL CHECKS PASS
+d115_BS_4 ok
+d15BS 410 texts, replaced 1 not stopped 312
+BS forced 316 right 54.4 % number, answers not closed {'math': [192, 0], 'zebra': [124, 0]}
+EXIT 0 1798260044

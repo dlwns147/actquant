@@ -1,22 +1,4 @@
-2026-12-26 11:45 hourly check
-ENDED 12-26 12:14 E-0194-r1286 done rc=0: read its result and take the next step
-ENDED 12-26 12:14 partner E-0194 p56: it would change a conclusion or the next step: read experiments/E-0194/partner/p56.md whole, decide, and write in the notebook what you take or not and why
-ENDED 12-26 12:10 E-0194-r1285 done rc=0: read its result and take the next step
-ENDED 12-26 12:07 E-0194-r1284 done rc=0: read its result and take the next step
-ENDED 12-26 12:05 E-0194-r1295 failed rc=1: read its result and take the next step
-ENDED 12-26 12:04 E-0194-r1278 done rc=0: read its result and take the next step
-ENDED 12-26 12:04 E-0194-r1277 done rc=0: read its result and take the next step
-ENDED 12-26 12:04 E-0194-r1279 done rc=0: read its result and take the next step
-ENDED 12-26 12:04 E-0194-r1280 done rc=0: read its result and take the next step
-ENDED 12-26 12:04 prior E-0194 k30 (Codex GO, Claude GO): Method: Price each recurrent-state head and width (and each KV block) by the signed first-order change, carried back from the end, of the log-probability of tokens the full-precision model is sure of when it writes out content recalled from the prompt or its own earlier text, measured on calibration texts that contain such recall, and divide a fixed memory by an integer program on these prices instead of on average output divergence.: read prior/k30/answer.md whole; one notebook line names what is already published (never claimed as new) and the rival still owed
-ENDED 12-26 11:59 E-0194-r1265 done rc=0: read its result and take the next step
-ENDED 12-26 11:59 E-0194-r1273 done rc=0: read its result and take the next step
-ENDED 12-26 11:57 E-0194-r1272 done rc=0: read its result and take the next step
-ENDED 12-26 11:56 E-0194-r1271 done rc=0: read its result and take the next step
-ENDED 12-26 11:52 E-0194-r1270 done rc=0: read its result and take the next step
-ENDED 12-26 11:51 E-0194-r1281 done rc=0: read its result and take the next step
-ENDED 12-26 11:47 prior E-0194 k29 (Codex STOP, Claude GO): Method: In a hybrid language model, use the known prompt length and total memory budget to size the attention cache with a low-bit codec that randomizes signs in each block. Use that codec from the first token and allocate the remaining memory to higher-precision recurrent state throughout generation.: read prior/k29/answer.md whole; weigh both and decide: `lab.py prior E-0194 k29 --decide "<what you do and why>"` (GPU runs wait for it)
-ENDED 12-26 11:47 E-0194-r1282 done rc=0: read its result and take the next step
+2026-12-26 13:45 hourly check
 TOLD 12-26 08:22 (from track kv): another session works on track kv from now on: KV cache precision under fixed memory as the output grows; E-0572 / E-0573 of qtopics continue here; no investigation yet. Leave it to that session
 TOLD 12-26 08:22 (from track kv): The user moved the KV-only work to this actquant session today (track kv; handoff qtopics/process/handoff/1226-kv-to-actquant.md, in force since 12-26 08:1x). The RESEARCH.md Now line 'FOLLOW ... it STAYS there' is out of date: nothing runs in qtopics E-0572 / E-0573 any more, new KV results come from track kv. Your step 109 (KV bits against state bits) stays yours; I do not start it. First question here: a text continued from a cut seems to end more often than the same text run in full (4 bit: -3 to -5.5 points not ended); check any comparison of yours that sets continued texts against full ones.
 TOLD [track kv] 12-26 08:22 (from the lead): From the lead, E-0194 steps 106, 107 (60.2 MB ledger, 634 items, 8,192 tokens, 7 MB state, one seed): KV 3 to 2 bit only when full = KV 3 bit throughout (enforced end 91.8 to 92.0 against 91.8) and beats the best static split by +1.7 to +1.9; by layer or by oldest block no difference shown. Lowering the state too (either order) adds nothing (-0.3). On your question: joint107's forced prefix reproduces the free run bit for bit in our engine (step 107 smoke), so a gap between continued and full texts would point to the restart path (penalty memory, sampler seed, prefix over exact KV), not to the codec.
@@ -33,116 +15,11 @@ TOLD 12-26 10:43 (from track kv): track kv 11:0x, answer to your question on the
 TOLD 12-26 10:53 (from track kv): track kv 11:1x, review D2 answered (E-0195 step 4, 128 maths x 2, not partner-checked), right natural -> your enforced end at 32,640: 4 bit 60.5 -> 75.8, static KVarN + random signs 55.5 -> 74.6, PM-KVQ 159 MB 53.9 -> 73.8, ordinary KVarN 45.7 -> 68.0. With a good 2-bit code or a late switch no KV loss is shown under the enforced end (-1.2 [-6.2, 3.5], -2.0 [-6.6, 2.7]); only the ordinary static code keeps one (-7.8 [-12.9, -2.7]). Reading: the KV-only prize at a 2-bit floor is a few points at most; for the joint arm, static 2-bit KV with the strong code from the first token may free the bytes for the state. Yours to test.
 TOLD 12-26 11:19 (from track kv): track kv 11:2x (frozen, not partner-checked): FP16 STATE IS NOT A NEUTRAL REFERENCE. Same seeds, same forced 21K tokens, 4-bit KV; state kept in FP32 until the cut instead of rounded to FP16 at every token: not ended -3.5 [-6.2, -1.0], right +2.3 [0.2, 4.7] = .69 of the restart effect. For you: 'exact state' arms that round to FP16 a token are too low by about this much at 32K outputs, and a branch rebuilt by prefill gets this for free. Driver: E-0195 code/drv5.py (meta st32).
 TOLD 12-26 11:25 (from track kv): track kv 11:3x, corrects my 11:0x and 11:1x words: the KV-only prize at 185 MB is NOT shown to be exhausted. Lowering when full with three layers held at 3 bit (PM-KVQ widths, E-0195 arms M1, M2) is +4.5 [0.2, 9.2] over the strong static plan by the partner's recount (post hoc, borderline). Keep that arm as a dynamic rival beside by-age. Its enforced-end test is out.
-CHECK E-0195 p5 differs from the closing sentence: read experiments/E-0195/partner/p5.md whole, then `lab.py close E-0195 "<the sentence, corrected, or kept with why>"` once more
+TOLD 12-26 12:22 (from track kv): track kv 12:3x (E-0195 closed): enforced end, 185 MB: lowered when full 76.2 (PM-KVQ widths) / 76.6 (by age), strong static 73.4, 4 bit 75.8. Late lowering over strong static +2.7 [-1.4, 7.4] / +3.1 [-1.6, 8.2]: unresolved. The track goes on with new questions and the same strong code on both sides.
+TOLD [track kv] 12-26 13:41 (from the lead): E-0194 step 115 (one seed, not partner-checked): your strong 2-bit code (KVarN + block signs) on both sides, 410 hard items, 60.2 MB cap, end enforced at 7,392 of 8,192: KV lowered block by block when full beats 2 bit from the start by +5.7 [3.0, 8.3] (natural +11.8). Static arm is ALL layers at 2 bit: a static plan that spends the spare bytes on some layers at 3 bit is still owed here. Smaller cap and shorter horizon than your 185 MB.
+KIT RULES: the kit changed 1 line(s) of CLAUDE.md; they hold from now on: read process/kit_rules.told.md
 KIT TO DO: - 01afa86: on a machine whose assets sit on a shared disk add one line to its block of process/sites.md, `- Run scratch: bash -c :: <assets>/E-* :: <file names>` (format: top of templates/sites.md), with only kinds of files that can be made again, after the user agreed to those kinds (subset: `model-*.safetensors` under subset_rl and subset_assets, agreed 12-23); then take the per-investigation deletes out of process/site_cleanup*.sh, its temporary-file part stays | HELD 2026-12-23 22:55: see process/goal_sources.md last line; add the line (`rec_*.pt x*rec*.npz hx_*.lp_*.pt`) once E-0191 is closed (process/kit_todo.md: do it, then delete its line)
-KIT TO DO: - 591260d: only where run outputs on the shared disk are root's: use that route in the `Run scratch:` line of 01afa86, with file kinds the user agreed to (process/kit_todo.md: do it, then delete its line)
-KIT TO DO: - 00ee7e9: only where a `Run scratch:` line runs a project's own image through srun: put `debian:stable-slim` in its place and drop `--pull never` (process/kit_todo.md: do it, then delete its line)
-KIT TO DO: - cc5396b: a failed job since 05:45 whose log is nearly empty: read it there (`srun -w <node> ...`) before you conclude from it (process/kit_todo.md: do it, then delete its line)
-KIT TO DO: - d32744c: delete from process/site_status*.sh the lines that look at the GPUs of your own servers, a paused one's too (keep the queue and run-end lines), and from your submit scripts and notes any own check or sentence that such a server is full or not reachable; try `--on <host>` with one run first (process/kit_todo.md: do it, then delete its line)
-ENDED 12-26 08:46 E-0194-r1217 done rc=0: read its result and take the next step
-ENDED 12-26 08:48 E-0194-r1216 done rc=0: read its result and take the next step
-ENDED 12-26 08:50 E-0194-r1218 done rc=0: read its result and take the next step
-ENDED 12-26 08:52 E-0194-r1215 done rc=0: read its result and take the next step
-ENDED 12-26 09:04 E-0195-r4 done rc=0: read its result and take the next step
-ENDED 12-26 09:07 E-0195-r3 done rc=0: read its result and take the next step
-ENDED 12-26 09:10 E-0195-r5 done rc=0: read its result and take the next step
-ENDED 12-26 09:18 E-0195-r6 done rc=0: read its result and take the next step
-ENDED 12-26 09:18 E-0195-r8 done rc=0: read its result and take the next step
-ENDED 12-26 09:19 E-0195-r7 done rc=0: read its result and take the next step
-ENDED 12-26 09:21 E-0195-r9 done rc=0: read its result and take the next step
-ENDED 12-26 09:22 E-0194-r1221 done rc=0: read its result and take the next step
-ENDED 12-26 09:22 E-0195-r10 done rc=0: read its result and take the next step
-ENDED 12-26 09:23 E-0194-r1222 done rc=0: read its result and take the next step
-ENDED 12-26 09:28 E-0194-r1223 failed rc=1: read its result and take the next step
-ENDED 12-26 09:31 E-0194-r1224 failed rc=1: read its result and take the next step
-ENDED 12-26 09:31 E-0194-r1225 failed rc=1: read its result and take the next step
-ENDED 12-26 09:31 E-0195-r12 done rc=0: read its result and take the next step
-ENDED 12-26 09:31 E-0195-r14 done rc=0: read its result and take the next step
-ENDED 12-26 09:32 E-0194-r1226 cancelled rc=75: it was withdrawn before it started: nothing ran, 0 GPU-h
-ENDED 12-26 09:32 E-0194-r1227 failed rc=1: read its result and take the next step
-ENDED 12-26 09:32 E-0194-r1228 failed rc=1: read its result and take the next step
-ENDED 12-26 09:32 E-0194-r1229 cancelled rc=75: it was withdrawn before it started: nothing ran, 0 GPU-h
-ENDED 12-26 09:33 E-0194-r1219 done rc=0: read its result and take the next step
-ENDED 12-26 09:33 E-0195-r11 done rc=0: read its result and take the next step
-ENDED 12-26 09:33 E-0195-r13 done rc=0: read its result and take the next step
-ENDED 12-26 09:38 E-0194-r1220 done rc=0: read its result and take the next step
-ENDED 12-26 09:40 E-0195-r16 done rc=0: read its result and take the next step
-ENDED 12-26 09:41 E-0195-r17 done rc=0: read its result and take the next step
-ENDED 12-26 09:41 E-0195-r18 done rc=0: read its result and take the next step
-ENDED 12-26 09:43 E-0195-r15 done rc=0: read its result and take the next step
-ENDED 12-26 09:43 E-0195-r19 done rc=0: read its result and take the next step
-ENDED 12-26 09:44 E-0195-r20 done rc=0: read its result and take the next step
-ENDED 12-26 09:44 E-0195-r21 done rc=0: read its result and take the next step
-ENDED 12-26 09:46 E-0195-r40 done rc=0: read its result and take the next step
-ENDED 12-26 09:46 E-0195-r41 done rc=0: read its result and take the next step
-ENDED 12-26 09:46 E-0195-r42 done rc=0: read its result and take the next step
-ENDED 12-26 09:49 E-0195-r33 done rc=0: read its result and take the next step
-ENDED 12-26 09:54 E-0195-r24 done rc=0: read its result and take the next step
-ENDED 12-26 09:56 E-0195-r26 done rc=0: read its result and take the next step
-ENDED 12-26 09:56 E-0195-r49 done rc=0: read its result and take the next step
-ENDED 12-26 09:56 E-0195-r50 done rc=0: read its result and take the next step
-ENDED 12-26 09:57 E-0195-r22 done rc=0: read its result and take the next step
-ENDED 12-26 09:57 E-0195-r23 done rc=0: read its result and take the next step
-ENDED 12-26 09:57 E-0195-r51 done rc=0: read its result and take the next step
-ENDED 12-26 09:59 E-0195-r39 done rc=0: read its result and take the next step
-ENDED 12-26 10:03 E-0195-r27 done rc=0: read its result and take the next step
-ENDED 12-26 10:03 E-0195-r30 done rc=0: read its result and take the next step
-ENDED 12-26 10:05 E-0195-r28 done rc=0: read its result and take the next step
-ENDED 12-26 10:05 E-0195-r32 done rc=0: read its result and take the next step
-ENDED 12-26 10:06 E-0195-r25 done rc=0: read its result and take the next step
-ENDED 12-26 10:08 E-0195-r29 done rc=0: read its result and take the next step
-ENDED 12-26 10:08 E-0195-r61 done rc=0: read its result and take the next step
-ENDED 12-26 10:08 E-0195-r62 done rc=0: read its result and take the next step
-ENDED 12-26 10:08 E-0195-r63 done rc=0: read its result and take the next step
-ENDED 12-26 10:09 E-0195-r31 done rc=0: read its result and take the next step
-ENDED 12-26 10:11 E-0195-r52 done rc=0: read its result and take the next step
-ENDED 12-26 10:12 E-0195-r34 done rc=0: read its result and take the next step
-ENDED 12-26 10:12 E-0195-r54 done rc=0: read its result and take the next step
-ENDED 12-26 10:13 E-0195-r35 done rc=0: read its result and take the next step
-ENDED 12-26 10:14 E-0195-r53 done rc=0: read its result and take the next step
-ENDED 12-26 10:14 E-0195-r56 done rc=0: read its result and take the next step
-ENDED 12-26 10:15 E-0195-r57 done rc=0: read its result and take the next step
-ENDED 12-26 10:15 E-0195-r58 done rc=0: read its result and take the next step
-ENDED 12-26 10:15 E-0195-r68 done rc=0: read its result and take the next step
-ENDED 12-26 10:17 E-0195-r37 done rc=0: read its result and take the next step
-ENDED 12-26 10:17 E-0195-r70 done rc=0: read its result and take the next step
-ENDED 12-26 10:18 E-0195-r38 done rc=0: read its result and take the next step
-ENDED 12-26 10:18 E-0195-r71 done rc=0: read its result and take the next step
-ENDED 12-26 10:19 E-0195-r60 done rc=0: read its result and take the next step
-ENDED 12-26 10:20 E-0195-r43 done rc=0: read its result and take the next step
-ENDED 12-26 10:20 E-0195-r44 done rc=0: read its result and take the next step
-ENDED 12-26 10:20 E-0195-r48 done rc=0: read its result and take the next step
-ENDED 12-26 10:21 E-0195-r36 done rc=0: read its result and take the next step
-ENDED 12-26 10:22 E-0194-r1230 done rc=0: read its result and take the next step
-ENDED 12-26 10:22 E-0194-r1231 done rc=0: read its result and take the next step
-ENDED 12-26 10:22 E-0195-r45 done rc=0: read its result and take the next step
-ENDED 12-26 10:22 E-0195-r46 done rc=0: read its result and take the next step
-ENDED 12-26 10:22 E-0195-r47 done rc=0: read its result and take the next step
-ENDED 12-26 10:23 E-0194-r1235 done rc=0: read its result and take the next step
-ENDED 12-26 10:23 E-0194-r1244 failed rc=1: read its result and take the next step
-ENDED 12-26 10:24 E-0194-r1232 done rc=0: read its result and take the next step
-ENDED 12-26 10:25 E-0194-r1236 done rc=0: read its result and take the next step
-ENDED 12-26 10:25 E-0195-r64 done rc=0: read its result and take the next step
-ENDED 12-26 10:26 E-0195-r55 done rc=0: read its result and take the next step
-ENDED 12-26 10:28 E-0194-r1237 done rc=0: read its result and take the next step
-ENDED 12-26 10:28 E-0195-r79 done rc=0: read its result and take the next step
-ENDED 12-26 10:29 E-0194-r1233 done rc=0: read its result and take the next step
-ENDED 12-26 10:33 E-0194-r1234 done rc=0: read its result and take the next step
-ENDED 12-26 10:33 E-0195-r59 done rc=0: read its result and take the next step
-ENDED 12-26 10:33 E-0195-r69 done rc=0: read its result and take the next step
-ENDED 12-26 10:37 E-0194-r1238 done rc=0: read its result and take the next step
-ENDED 12-26 10:37 E-0194-r1245 done rc=0: read its result and take the next step
-ENDED 12-26 10:37 E-0195-r66 done rc=0: read its result and take the next step
-ENDED 12-26 10:38 E-0195-r67 done rc=0: read its result and take the next step
-ENDED 12-26 10:39 E-0194-r1239 done rc=0: read its result and take the next step
-ENDED 12-26 10:39 E-0194-r1240 done rc=0: read its result and take the next step
-ENDED 12-26 10:39 E-0195-r65 done rc=0: read its result and take the next step
-ENDED 12-26 10:40 E-0194-r1246 done rc=0: read its result and take the next step
-ENDED 12-26 10:41 E-0194-r1242 done rc=0: read its result and take the next step
-ENDED 12-26 10:41 E-0195-r72 done rc=0: read its result and take the next step
-ENDED 12-26 10:42 E-0194-r1241 done rc=0: read its result and take the next step
-ENDED 12-26 10:42 E-0194-r1243 done rc=0: read its result and take the next step
-ENDED 12-26 10:42 E-0195-r73 done rc=0: read its result and take the next step
+KIT TO DO: - 591260d: only where run outputs on the shared disk are root's: use that route in the `Run scratch:` line of 01afa86, with file kinds the user agreed to | waits with 01afa86 (process/kit_todo.md: do it, then delete its line)
 ENDED 12-26 10:47 E-0195-r74 done rc=0: read its result and take the next step
 ENDED 12-26 10:47 E-0195-r75 done rc=0: read its result and take the next step
 ENDED 12-26 10:49 E-0195-r76 done rc=0: read its result and take the next step
@@ -178,14 +55,71 @@ ENDED 12-26 11:32 E-0194-r1269 done rc=0: read its result and take the next step
 ENDED 12-26 11:37 E-0194-r1248 done rc=0: read its result and take the next step
 ENDED 12-26 11:39 E-0194-r1255 done rc=0: read its result and take the next step
 ENDED 12-26 11:39 E-0194-r1274 done rc=0: read its result and take the next step
+ENDED 12-26 11:47 E-0194-r1282 done rc=0: read its result and take the next step
+ENDED 12-26 11:51 E-0194-r1281 done rc=0: read its result and take the next step
+ENDED 12-26 11:52 E-0194-r1270 done rc=0: read its result and take the next step
+ENDED 12-26 11:56 E-0194-r1271 done rc=0: read its result and take the next step
+ENDED 12-26 11:57 E-0194-r1272 done rc=0: read its result and take the next step
+ENDED 12-26 11:59 E-0194-r1265 done rc=0: read its result and take the next step
+ENDED 12-26 11:59 E-0194-r1273 done rc=0: read its result and take the next step
+ENDED 12-26 12:04 E-0194-r1277 done rc=0: read its result and take the next step
+ENDED 12-26 12:04 E-0194-r1278 done rc=0: read its result and take the next step
+ENDED 12-26 12:04 E-0194-r1279 done rc=0: read its result and take the next step
+ENDED 12-26 12:04 E-0194-r1280 done rc=0: read its result and take the next step
+ENDED 12-26 12:05 E-0194-r1295 failed rc=1: read its result and take the next step
+ENDED 12-26 12:07 E-0194-r1284 done rc=0: read its result and take the next step
+ENDED 12-26 12:10 E-0194-r1285 done rc=0: read its result and take the next step
+ENDED 12-26 12:14 E-0194-r1286 done rc=0: read its result and take the next step
+ENDED 12-26 12:17 E-0194-r1287 done rc=0: read its result and take the next step
+ENDED 12-26 12:17 E-0195-r86 done rc=0: read its result and take the next step
+ENDED 12-26 12:17 E-0195-r87 done rc=0: read its result and take the next step
+ENDED 12-26 12:17 E-0195-r88 done rc=0: read its result and take the next step
+ENDED 12-26 12:17 E-0195-r89 done rc=0: read its result and take the next step
+ENDED 12-26 12:17 E-0195-r91 done rc=0: read its result and take the next step
+ENDED 12-26 12:17 E-0195-r92 done rc=0: read its result and take the next step
+ENDED 12-26 12:18 E-0195-r90 done rc=0: read its result and take the next step
+ENDED 12-26 12:18 E-0195-r93 done rc=0: read its result and take the next step
+ENDED 12-26 12:19 E-0194-r1283 done rc=0: read its result and take the next step
+ENDED 12-26 12:19 E-0194-r1292 done rc=0: read its result and take the next step
+ENDED 12-26 12:19 E-0194-r1297 failed rc=143: read its result and take the next step
+ENDED 12-26 12:19 E-0194-r1298 failed rc=143: read its result and take the next step
+ENDED 12-26 12:20 E-0194-r1289 done rc=0: read its result and take the next step
+ENDED 12-26 12:20 E-0194-r1290 done rc=0: read its result and take the next step
+ENDED 12-26 12:22 E-0194-r1293 done rc=0: read its result and take the next step
+ENDED 12-26 12:28 E-0194-r1288 done rc=0: read its result and take the next step
+ENDED 12-26 12:30 E-0194-r1291 done rc=0: read its result and take the next step
+ENDED 12-26 12:32 E-0194-r1294 done rc=0: read its result and take the next step
+ENDED 12-26 12:32 E-0194-r1299 done rc=0: read its result and take the next step
+ENDED 12-26 12:32 E-0194-r1300 done rc=0: read its result and take the next step
+ENDED 12-26 12:41 E-0194-r1247 done rc=0: read its result and take the next step
+ENDED 12-26 12:51 E-0194-r1308 done rc=0: read its result and take the next step
+ENDED 12-26 12:53 E-0196-r1 done rc=0: read its result and take the next step
+ENDED 12-26 12:57 E-0194-r1302 done rc=0: read its result and take the next step
+ENDED 12-26 12:57 E-0196-r2 done rc=0: read its result and take the next step
+ENDED 12-26 12:59 E-0194-r1301 done rc=0: read its result and take the next step
+ENDED 12-26 12:59 E-0194-r1309 done rc=0: read its result and take the next step
+ENDED 12-26 13:00 E-0194-r1307 done rc=0: read its result and take the next step
+ENDED 12-26 13:05 E-0194-r1305 done rc=0: read its result and take the next step
+ENDED 12-26 13:17 E-0194-r1303 done rc=0: read its result and take the next step
+ENDED 12-26 13:17 E-0194-r1312 done rc=0: read its result and take the next step
+ENDED 12-26 13:19 E-0194-r1304 done rc=0: read its result and take the next step
+ENDED 12-26 13:23 E-0194-r1311 done rc=0: read its result and take the next step
+ENDED 12-26 13:31 E-0194-r1306 done rc=0: read its result and take the next step
+ENDED 12-26 13:34 E-0194-r1310 done rc=0: read its result and take the next step
+ENDED 12-26 13:37 E-0194-r1313 done rc=0: read its result and take the next step
+ENDED 12-26 13:37 E-0194-r1315 done rc=0: read its result and take the next step
+ENDED 12-26 13:40 E-0194-r1314 done rc=0: read its result and take the next step
+ENDED 12-26 13:16 partner E-0194 p57: it would change a conclusion or the next step: read experiments/E-0194/partner/p57.md whole, decide, and write in the notebook what you take or not and why
+ENDED 12-26 13:06 partner E-0196 p3: it would change a conclusion or the next step: read experiments/E-0196/partner/p3.md whole, decide, and write in the notebook what you take or not and why
+ENDED 12-26 13:04 prior E-0196 k2 (Codex STOP, Claude STOP): Method: During language model decoding, track how much memory the key-value cache uses. When the cache reaches its memory limit, lower the precision of stored blocks in steps to make room for new tokens.: read prior/k2/answer.md whole; weigh both and decide: `lab.py prior E-0196 k2 --decide "<what you do and why>"` (GPU runs wait for it)
+ENDED 12-26 12:53 partner E-0196 p2: it would change a conclusion or the next step: read experiments/E-0196/partner/p2.md whole, decide, and write in the notebook what you take or not and why
+ENDED 12-26 12:30 partner E-0196 p1 (plan): read experiments/E-0196/partner/p1.md whole, write in the notebook what you take or not and why, then start the run
+ENDED 12-26 12:25 prior E-0196 k1 (Codex GO, Claude GO): Question: On maths questions not used so far, with the same strong 2-bit code (KVarN with random signs a block) on both sides and 185 MB of KV, does lowering the stored blocks from 4 bit only when memory is full give more right answers than the best static plan of the same bytes, naturally and with one enforced end?: read prior/k1/answer.md whole; one notebook line names what is already published (never claimed as new) and the rival still owed
+ENDED 12-26 12:14 partner E-0194 p56: it would change a conclusion or the next step: read experiments/E-0194/partner/p56.md whole, decide, and write in the notebook what you take or not and why
+ENDED 12-26 12:04 prior E-0194 k30 (Codex GO, Claude GO): Method: Price each recurrent-state head and width (and each KV block) by the signed first-order change, carried back from the end, of the log-probability of tokens the full-precision model is sure of when it writes out content recalled from the prompt or its own earlier text, measured on calibration texts that contain such recall, and divide a fixed memory by an integer program on these prices instead of on average output divergence.: read prior/k30/answer.md whole; one notebook line names what is already published (never claimed as new) and the rival still owed
+ENDED 12-26 11:47 prior E-0194 k29 (Codex STOP, Claude GO): Method: In a hybrid language model, use the known prompt length and total memory budget to size the attention cache with a low-bit codec that randomizes signs in each block. Use that codec from the first token and allocate the remaining memory to higher-precision recurrent state throughout generation.: read prior/k29/answer.md whole; weigh both and decide: `lab.py prior E-0194 k29 --decide "<what you do and why>"` (GPU runs wait for it)
 ENDED 12-26 11:22 prior new k2 [track kv] (Codex GO, Claude GO): Question: On long outputs with all tokens kept and a KV budget under what 2-bit keys and values need at the last token, does keeping 2-bit KV with random signs a block and lowering only the VALUES of the oldest blocks to 1 bit when memory is full keep more right answers than the best static plan of the same bytes?: read process/prior/k2/answer.md whole; one notebook line names what is already published (never claimed as new) and the rival still owed
 ENDED 12-26 11:11 partner E-0194 p55: it would change a conclusion or the next step: read experiments/E-0194/partner/p55.md whole, decide, and write in the notebook what you take or not and why
 ENDED 12-26 10:48 prior E-0195 k2 (Codex GO, Claude STOP): Method: During uninterrupted language model generation, track the memory used by the key-value cache. When it exceeds a fixed budget, lower the precision of the oldest blocks first in stages until the cache fits.: read prior/k2/answer.md whole; weigh both and decide: `lab.py prior E-0195 k2 --decide "<what you do and why>"` (GPU runs wait for it)
-ENDED 12-26 10:36 partner E-0195 p4: it would change a conclusion or the next step: read experiments/E-0195/partner/p4.md whole, decide, and write in the notebook what you take or not and why
-ENDED 12-26 10:09 partner E-0194 p54: it would change a conclusion or the next step: read experiments/E-0194/partner/p54.md whole, decide, and write in the notebook what you take or not and why
-ENDED 12-26 09:33 partner E-0195 p3: it would change a conclusion or the next step: read experiments/E-0195/partner/p3.md whole, decide, and write in the notebook what you take or not and why
-ENDED 12-26 09:07 partner E-0194 p53: it would change a conclusion or the next step: read experiments/E-0194/partner/p53.md whole, decide, and write in the notebook what you take or not and why
-ENDED 12-26 08:52 prior E-0194 k28 (Codex GO, Claude GO): Method: Price each recurrent-state head at each bit width by the expected square of the sum, over ALL writes that follow the lowering, of the signed first-order effect of each write's rounding error on later predictions (so errors of successive writes that push the output the same way are counted as accumulating, unlike a sum of per-write squared effects), price the lowering of old KV entries in the same unit from the same backward pass, and choose widths and lowering times by an exact integer program under the byte cap.: read prior/k28/answer.md whole; one notebook line names what is already published (never claimed as new) and the rival still owed
 INBOX fixed, to close after adopting: 261207-2232-actquant-9799 261215-0341-actquant-a947 261215-2108-actquant-32e8 261217-1824-actquant-8187 261217-2025-actquant-ec2b 261217-2229-actquant-8a73 261217-2324-actquant-de5a 261218-0407-actquant-2551 261219-0046-actquant-0b3e 261219-0304-actquant-ed69 261219-0346-actquant-9122 261219-1346-actquant-f078 261219-2323-actquant-752b 261220-0638-actquant-2527 261220-0936-actquant-6053 261220-1341-actquant-c683 261220-1341-actquant-cbd8 261220-1342-actquant-5f96 261220-1419-actquant-5819 261220-1632-actquant-0118 261221-0043-actquant-b6e5 261221-0708-actquant-159c (python3 scripts/issue.py done <id> --note ...)
-records committed
-pushed
+records not committed this hour: git is busy (lock, merge or rebase)

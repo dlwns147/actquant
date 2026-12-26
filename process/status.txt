@@ -1,4 +1,4 @@
-[11:45 매시 점검] 조사 14개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184, E-0185, E-0186, E-0187, E-0188, E-0190, E-0191, E-0193, E-0194 실행 24; 답할 검증: E-0195 p5
-최근 (11:42): E-0194 2026-12-26 11:42 run E-0194-r1294 started (1 GPU x 1.4 h, code 63519b5e130cb043): step 115 BL parts 4 5 6 [gs14: 0 of 8 GPUs free, 1 needed]
-GPU: gs14 사용 8 빔 0, shared:A100-80GB,H200 허용 4 중 0 사용, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 허용 4 중 0 사용, shared:RTXPro6000 허용 4 중 0 사용
-할 일: 답할 검증 1 (process/check_news.txt)
+[12:45 매시 점검] 조사 15개: E-0179, E-0180, E-0181, E-0182, E-0183, E-0184, E-0185, E-0186, E-0187, E-0188, E-0190, E-0191, E-0193, E-0194 실행 15, E-0196
+최근 (12:42): E-0194 2026-12-26 12:44 Step 111 read whole: CURVATURE. Why score H failed: it gave 2 bits to heads whose large errors cancel over time to first order; at full size they do not (KL / f^2 x 8.8 in thos
+GPU: gs14 사용 7 빔 1번, shared:A100-80GB,H200 허용 4 중 0 사용, shared:H200-ZT,H200-PCIe-ZT,B200-ZT 허용 4 중 0 사용, shared:RTXPro6000 허용 4 중 0 사용
+할 일: 없음 (process/check_news.txt)

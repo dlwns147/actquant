@@ -1,0 +1,3 @@
+slurmstepd-n101: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n101: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-17da04a2-3bd1-cda6-e67d-fba77729a51e)

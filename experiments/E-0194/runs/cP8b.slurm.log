@@ -1,0 +1,20 @@
+START 1798254862 n89
+P8b forced 280
+d113_P8b_0 94 rows
+d113_P8b_1 93 rows
+d113_P8b_2 93 rows
+[br185] done {"wall": 959.560715675354, "steps": 8191, "rows": 94, "MF": 94, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 22.85092830657959, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 94, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 145 [50, 1391], 2-bit blocks at the end 24 [21, 73] of 58 [57, 73], KV 3 -> 2 relative squared error K 0.1202 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 28 times; ALL CHECKS PASS
+d113_P8b_0 ok
+[br185] done {"wall": 723.8694550991058, "steps": 8191, "rows": 93, "MF": 93, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 22.7138671875, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 93, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 151 [57, 1313], 2-bit blocks at the end 24 [21, 73] of 58 [57, 73], KV 3 -> 2 relative squared error K 0.1202 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 30 times; ALL CHECKS PASS
+d113_P8b_1 ok
+[br185] done {"wall": 727.1083309650421, "steps": 8191, "rows": 93, "MF": 93, "Tmax": 10240, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 22.7138671875, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/G8.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzO: rows 93, largest ledger 60186720 B (budget 60245344 to 60245344; largest share 0.9990), first release 6656 [6656, 6656], state under the plan from 148 [52, 1338], 2-bit blocks at the end 24 [21, 73] of 58 [57, 73], KV 3 -> 2 relative squared error K 0.1201 V 0.1285
+[j107] largest |state| held in FP16 0.0; stored widths read back 29 times; ALL CHECKS PASS
+d113_P8b_2 ok
+d13P8b 422 texts, replaced 0 not stopped 272
+P8b forced 280 right 55.0 % number, answers not closed {'math': [187, 1], 'zebra': [93, 0]}
+EXIT 0 1798257460

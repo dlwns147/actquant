@@ -24,3 +24,5 @@ Cost: stage 1 24 x .65 + forced 8 x .6 = 20 GPU-h; stage 2 the same. Budget 40.
 WIN now needs D - S and D - F both with the lower bound above 0. If D beats S only: 'an exact prefix is enough', no credit to lowering. NO USE: D - S or D - F has its upper bound under +3. Futility after stage 1: either natural difference +1 or less.
 Also reported: right answers among all questions ended before D's first lowering (D is 4 bit until then) and at the end, so the part from the early exact period is seen.
 Limit: D in the lowered layers is coded twice; the contrast includes that. Cost: 36 sets x .65 + enforced end about 8 = 31 GPU-h a seed; budget 64.
+
+4. (partner p2, before stage 1) S = D's widths at the token cap, block by block, from the driver's own planner for each prompt length: D ends with 12 to 29 of the newest blocks still at 3 bit in the 2-bit layers, which the first S did not have. So D - S = timing only, the same plan and bytes at the last token. F spends all spare bytes for its prompt length too (4-bit blocks from the first on). First lowering at 21,120 total tokens (planner + the 128 tokens the engine holds back), used by rd96.py.

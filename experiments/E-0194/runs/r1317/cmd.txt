@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14b.sh 1 run114.sh t117_I57_0 t117_I57_1

@@ -34,7 +34,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   shared queue; which of their cards are free is only ever looked at (`python3 scripts/gpus.py`; every launch and the hourly check look by themselves), never
   remembered, written into a script or a note, or taken from an earlier look. Change the line when the user changes the order or pauses a server; a server they took away is not named or asked about.
   A one-GPU run that belongs on such a server gets `--on <host>` (any card; `{gpu}` in the command, or $KIT_GPU in its script, is its number): when all are in use it waits in line there and takes the first card that comes free,
-  before others do; that is the way when our servers are full, not only the shared queue. While cards are free a run elsewhere needs `--elsewhere "<memory | pair | stack | share | user>: <why>"`. On named GPUs
+  before others do; that is the way when our servers are full, not only the shared queue. While cards are free a run elsewhere needs `--elsewhere "<memory | pair | stack | user>: <why>"`, written for that run (one that finds no card free needs none). On named GPUs
   `--on <host>:<gpu>[,...]`: the run owns them from start to end, and a run given the same GPU queues behind it and starts when it
   ends; `kill -- -<the pid it printed>` withdraws a queued one: nothing runs, 0 GPU-h (no shell wait loop: a free-memory check fires in the gap between two steps of another job). It guards only `--on` runs
   started from this machine whose command stays in the foreground until the work ends (ssh / docker exec, not sbatch: Slurm owns
@@ -148,5 +148,5 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: c6911d7
+- Kit: ee32b37
 <!-- /project:kit -->

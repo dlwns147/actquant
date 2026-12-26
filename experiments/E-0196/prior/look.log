@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b073-d8b9-7301-8630-00a6940a11e7
+session id: 01a2b0aa-ca89-7d90-a7af-5b202dc38f90
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -31,16 +31,16 @@ Answer with one line only: `none`, or `move: <one or two plain sentences: what i
 On maths questions not used so far, with the same strong 2-bit code (KVarN with random signs a block) on both sides and 185 MB of KV, does lowering the stored blocks from 4 bit only when memory is full give more right answers than the best static plan of the same bytes, naturally and with one enforced end?
 
 # Methods already checked
-(none)
+- During language model decoding, track how much memory the key-value cache uses. When the cache reaches its memory limit, lower the precision of stored blocks in steps to make room for new tokens.
 
 # New notebook text
-- 2026-12-26 12:23 Opened from E-0195's OPEN result (enforced +2.7 [-1.4, 7.4], natural +4.5 [0.2, 9.2]). Questions: MATH train level 5 not used by any earlier set, drawn as qtopics E-0563 mk_s2_data.py does (same prompt form), about 500 for a half width near 2. To settle in plan.md before any run: ONE dynamic arm fixed beforehand (lowered when full, last widths as SF, 4 > 3 from stored levels, 2 bit = signed() from the STORED values, so deployable), static SF, 4 bit as reference; both endpoints; the state's rounding (FP16) equal in all arms. NEXT: prior k1, then plan.md, codec path for lowered blocks, smoke.
-- 2026-12-26 12:27 Prior k1 read whole: GO / GO. Published: the schedule (PM-KVQ), pressure lowering (Downshift), the code (KVarN). Owed and taken as the two arms: static with the same code and final widths; the published idea run with the strong code (D, by age). A searched static plan (MultiAlloc kind) stays owed if D wins. plan.md frozen; items.py: 512 new questions, 130 of 130 recorded prompts rebuilt; drv96.py = drv3 + one branch (rr signed). NEXT: smoke.
-- 2026-12-26 12:36 budget -> 64 GPU-h
-- 2026-12-26 12:36 Partner p1 read whole, all three points taken (plan.md, Amended): 66 of the 512 first drawn questions had been used before, so new draw against today's scan of every json of this project; signs keyed by logical block, the same in all arms and replays; third arm F (static, first 50 blocks at 4 bit, rest 2 bit, no rewriting) because an exact prefix alone may give the gain. Budget 40 -> 64 for the third arm. Nothing has run. NEXT: items_c.json, specs, smoke.
+- 2026-12-26 13:04 run E-0196-r3 started (36 GPU x 0.65 h, code 8f4f63e4dd738371): stage 1: 512 new maths questions x arms D S F, one seed, 185 MB, same 2-bit code (36 jobs) [gs14: 1 of 8 GPUs free (1), 36 needed]
+- 2026-12-26 13:05 Prior k2 STOP / STOP on the method, decided: measurement only, no method claim. Stage 1 submitted as r3 (36 Slurm jobs). NEXT at its end: rd96.py OUT TOK (natural), mkf96.py OUT SPECS 1, enforced end jobs f1_*, rd96.py again, tell the lead.
+- 2026-12-26 13:07 Partner p3 read whole and taken: natural run r3 unchanged (D, S, F share every batch). The same R spec differs between r1 (16 rows) and r2 (8 rows) from token 46 to 202 on: batch size moves the numbers. So the enforced end runs at the text's own batch size and on the same kind of GPU (mkf96.py groups by both, run196.sh reads 'mf'), and fid96.py compares replay and natural on the last 128 history tokens by arm. Rule: if an arm's change of entropy or of the closing chance differs from another's beyond its interval, the natural verdict stands alone and the enforced one is told as 'answered from a rebuilt history'. r2 read (12:5x line).
+- 2026-12-26 13:41 TOLD by the lead 13:41 (E-0194 step 115, one seed, not partner-checked): strong code on both sides, 410 hard items, 60.2 MB, end enforced at 7,392: lowering when full - all layers 2 bit from the start +5.7 [3.0, 8.3], natural +11.8. Not the same contrast as here: their static leaves the spare bytes unspent (our S and F spend them), smaller cap, shorter horizon. No change of plan or rule.
 
 codex
 none
 tokens used
-3,732
+3,778
 none

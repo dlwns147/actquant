@@ -1,0 +1,5 @@
+cpu_job: job 1914808 still pending after 8 s (PENDING None): cancelled, next: local
+cpu_job: mk96s ran on gsai-login-2 under nice 19 / 4 cores (Slurm kept it pending)
+stored blocks (255, 259) D = S bytes (184882176, 184998912) F: 4-bit blocks (51, 56) bytes (184557568, 184991744) first lowering at total tokens (21120, 21120) blocks above the final widths at the cap (12, 29)
+sets 2 x 36, rows 3072 base keys ['actions', 'after', 'group', 'hist', 'kind', 'klref', 'meta', 'n_end', 'prompt_ids', 'rid', 'sched', 'seed', 't_b']
+MK DONE

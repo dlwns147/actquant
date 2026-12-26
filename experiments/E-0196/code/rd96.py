@@ -3,7 +3,7 @@ import json, sys, glob, re, os, numpy as np
 from tokenizers import Tokenizer
 here = os.path.dirname(os.path.abspath(__file__)); src = open(here + '/t3.py').read(); exec(src[src.index('sq = lambda'):src.index('for k in (2, 3, 16):')])
 s73 = open(here + '/rd73.py').read(); exec(s73[s73.index('fr = lambda'):s73.index('O = sys.argv[1];')])
-D = sys.argv[1]; T = Tokenizer.from_file(sys.argv[2]); TE = 248069; C = 32768; T0 = 32640; LOW = 162 * 128; ARMS = 'DSF'
+D = sys.argv[1]; T = Tokenizer.from_file(sys.argv[2]); TE = 248069; C = 32768; T0 = 32640; LOW = 21120; ARMS = 'DSF'
 rows = lambda p: (json.loads(l) for f in sorted(glob.glob(f'{D}/{p}.jsonl')) for l in open(f))
 def first(t):      # forced answer = the first box, only when it is closed
     i = t.find('\\boxed{'); d, j = 1, i + 7

@@ -1,0 +1,11 @@
+cpu_job: job 1914681 still pending after 8 s (PENDING None): cancelled, next: local
+cpu_job: items96d ran on gsai-login-2 under nice 19 / 4 cores (Slurm kept it pending)
+used lists 9 ids 4744 -> 4913
+texts used by this project 4720 ids 4913 pool texts 7255
+used question texts 1702
+recorded prompts rebuilt exactly: 130 of 130 '<|im_start|>user\n' '<|im_end|>\n<|im_start|>assistant\n<think>\n'
+check against the three sets the partner named: 2022 texts, overlap 0
+pool 2304 taken 512 left out {'here': 785, 'nopool': 75, 'used': 250, 'mix': 0, 'noref': 0, 'long': 5} prompt tokens max 618
+ITEMS DONE
+sets 2 x 36, rows 3072 base keys ['actions', 'after', 'group', 'hist', 'kind', 'klref', 'meta', 'n_end', 'prompt_ids', 'rid', 'sched', 'seed', 't_b']
+MK DONE

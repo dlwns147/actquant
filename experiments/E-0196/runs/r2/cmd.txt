@@ -1,0 +1,1 @@
+env PARTS=L40S,RTX6000ADA,RTXPro6000,RTXA6000 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0196/code/job.sh smokeF 1:00:00 smokeF

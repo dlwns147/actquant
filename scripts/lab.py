@@ -13,7 +13,7 @@ checks; it decides nothing. Run from the project root.
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
   lab.py run E-NNNN --gpus N --hours H [--on host:gpu,... | --on host | --elsewhere "<kind>: <why>"] [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted
                                  word = a shell line). Without --on, the project's own GPUs (`First GPUs:` line of process/sites.md) are
-                                 looked at now (scripts/gpus.py): enough free -> refused with their names, unless --elsewhere "<memory | pair | stack | share |
+                                 looked at now (scripts/gpus.py): enough free -> refused with their names, unless --elsewhere "<memory | pair | stack |
                                  user>: <why>" says what keeps it off a free card
                                  --on <host>: any one card of that server: the run waits in line (first come, first served, all projects of this user) and
                                  takes a card within a minute or two of its release, by us or by others; {gpu} in the command (or $KIT_GPU in its script) is its number
@@ -593,7 +593,7 @@ def snapshot(d: Path, to: Path) -> str:
     return h.hexdigest()[:16]
 
 
-WHY_NOT = ("memory", "pair", "stack", "share", "user")      # what can keep a run off a free card; "busy" is never said, it is looked at
+WHY_NOT = ("memory", "pair", "stack", "user")      # what can keep a run off a free card; "busy" is never said, it is looked at
 
 
 def first_gpus(n: int, elsewhere: str = "") -> tuple:
@@ -606,16 +606,16 @@ def first_gpus(n: int, elsewhere: str = "") -> tuple:
     said, seen = elsewhere.split(":")[0].strip().lower() in WHY_NOT and ":" in elsewhere, []
     for s in gpus.look():
         free, h = s["free"], s["host"]
+        q = len(gpus.line(h))                                  # runs of ours in line there take a free card within a minute: theirs, not this one's
         if s["err"]:
             seen.append(s["err"] + "; looked at again at the next run")
-        elif len(free) >= n and not said:
+        elif len(free) - q >= n and not said:
             return (f"{h} comes first and has GPU {', '.join(map(str, free))} free now: start it there with `--on {','.join(f'{h}:{i}' for i in free[:n])}`"
                     + (f" (or `--on {h}`: any card)" if n == 1 else "") + ', or say what keeps it off a free card: `--elsewhere "<kind>: <why>"`, kind = memory (needs more than '
-                    "the card has), pair (its comparison runs on another GPU type), stack (does not run there), share (it goes beside a run of yours there), user (their word)"), ""
+                    "the card has), pair (its comparison runs on another GPU type), stack (does not run there), user (their word); that its cards are taken is never one: this look just saw them"), ""
         else:
-            q = len(gpus.line(h))
             seen.append(f"{h}: {len(free)} of {len(free + s['ours'] + s['other'])} GPUs free" + (f" ({', '.join(map(str, free))})" if free else "") + f", {n} needed"
-                        + (f"; not there: {elsewhere}" if len(free) >= n else f"; {q} of ours wait there" if q else ""))
+                        + (f"; not there: {elsewhere}" if len(free) - q >= n else f"; {q} of ours wait there" if q else ""))
     return "", "; ".join(seen)
 
 

@@ -5469,3 +5469,45 @@
 {"run_id": "E-0194-r1315", "event": "started", "pid": 1970424}
 {"run_id": "E-0194-r1247", "event": "where", "where": "slurm"}
 {"run_id": "E-0194-r1247", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1913738": "COMPLETED"}, "from": "slurm.json", "end": 1798256509, "start": 1798248237, "gpu_h": 2.2978}
+{"run_id": "E-0194-r1308", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1308", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914507": "COMPLETED"}, "from": "slurm.json", "end": 1798257083, "start": 1798255223, "gpu_h": 0.5167}
+{"run_id": "E-0194-r1302", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1302", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914450": "COMPLETED"}, "from": "slurm.json", "end": 1798257460, "start": 1798254861, "gpu_h": 0.7219}
+{"run_id": "E-0194-r1301", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1301", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914449": "COMPLETED"}, "from": "slurm.json", "end": 1798257553, "start": 1798254657, "gpu_h": 0.8044}
+{"run_id": "E-0194-r1309", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1309", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914508": "COMPLETED"}, "from": "slurm.json", "end": 1798257577, "start": 1798255223, "gpu_h": 0.6539}
+{"run_id": "E-0194-r1307", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1307", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914506": "COMPLETED"}, "from": "slurm.json", "end": 1798257631, "start": 1798255193, "gpu_h": 0.6772}
+{"run_id": "E-0194-r1305", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1305", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798257955, "from": "log", "start": 1798255177, "gpu_h": 0.7717}
+{"run_id": "E-0194-r1303", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1303", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798258645, "from": "log", "start": 1798255176, "gpu_h": 0.9636}
+{"run_id": "E-0194-r1312", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1312", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914553": "COMPLETED"}, "from": "slurm.json", "end": 1798258652, "start": 1798255796, "gpu_h": 0.7933}
+{"run_id": "E-0194-r1304", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1304", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798258760, "from": "log", "start": 1798255177, "gpu_h": 0.9953}
+{"run_id": "E-0194-r1311", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1311", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914510": "COMPLETED"}, "from": "slurm.json", "end": 1798259000, "start": 1798255706, "gpu_h": 0.915}
+{"run_id": "E-0194-r1306", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1306", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914505": "COMPLETED"}, "from": "slurm.json", "end": 1798259493, "start": 1798255193, "gpu_h": 1.1944}
+{"run_id": "E-0194-r1310", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1310", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914509": "COMPLETED"}, "from": "slurm.json", "end": 1798259669, "start": 1798255344, "gpu_h": 1.2014}
+{"run_id": "E-0194-r1316", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T13:36:50", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r1316/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 0 run114.sh t117_I55_0 t117_I55_1", "code_rev": "", "git": "27ea7b3e3", "status": "running", "note": "step 117: 128 whole forced texts, I55", "eta": "2026-12-26T14:12"}
+{"run_id": "E-0194-r1316", "event": "started", "pid": 2148048}
+{"run_id": "E-0194-r1317", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T13:36:50", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14:1"], "log": "experiments/E-0194/runs/r1317/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 1 run114.sh t117_I57_0 t117_I57_1", "code_rev": "", "git": "27ea7b3e3", "status": "running", "note": "step 117: 128 whole forced texts, I57", "eta": "2026-12-26T14:12"}
+{"run_id": "E-0194-r1317", "event": "started", "pid": 2148075}
+{"run_id": "E-0194-r1318", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T13:36:51", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14:2"], "log": "experiments/E-0194/runs/r1318/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 2 run114.sh t117_H55_0 t117_H55_1", "code_rev": "", "git": "27ea7b3e3", "status": "running", "note": "step 117: 128 whole forced texts, H55", "eta": "2026-12-26T14:12"}
+{"run_id": "E-0194-r1318", "event": "started", "pid": 2148100}
+{"run_id": "E-0194-r1319", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T13:36:51", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14:3"], "log": "experiments/E-0194/runs/r1319/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 3 run114.sh t117_H57_0 t117_H57_1", "code_rev": "", "git": "27ea7b3e3", "status": "running", "note": "step 117: 128 whole forced texts, H57", "eta": "2026-12-26T14:12"}
+{"run_id": "E-0194-r1319", "event": "started", "pid": 2148117}
+{"run_id": "E-0194-r1316", "event": "snapshot", "code_rev": "0f8ff7e6cb1043b5"}
+{"run_id": "E-0194-r1317", "event": "snapshot", "code_rev": "0f8ff7e6cb1043b5"}
+{"run_id": "E-0194-r1318", "event": "snapshot", "code_rev": "0f8ff7e6cb1043b5"}
+{"run_id": "E-0194-r1319", "event": "snapshot", "code_rev": "0f8ff7e6cb1043b5"}
+{"run_id": "E-0194-r1313", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1313", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914598": "COMPLETED"}, "from": "slurm.json", "end": 1798259857, "start": 1798256068, "gpu_h": 1.0525}
+{"run_id": "E-0194-r1315", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1315", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914600": "COMPLETED"}, "from": "slurm.json", "end": 1798259879, "start": 1798256520, "gpu_h": 0.9331}
+{"run_id": "E-0194-r1314", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1314", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914599": "COMPLETED"}, "from": "slurm.json", "end": 1798260045, "start": 1798256098, "gpu_h": 1.0964}
