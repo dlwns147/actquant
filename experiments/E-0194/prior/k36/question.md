@@ -1,0 +1,2 @@
+Method: Price each unit of a fixed memory shared by the KV cache and the recurrent state by the error it makes in still-needed content plus the influence it keeps of superseded content (content the text has since replaced), both measured in what later tokens read, so that a head whose old content is superseded is given few bits on purpose; no closing token and no output length in the score
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

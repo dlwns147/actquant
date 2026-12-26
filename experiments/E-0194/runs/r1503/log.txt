@@ -1,0 +1,9 @@
+QUEUED gs14 1798294150
+START 1798294161
+batch 1/2 rows 48 tokens 465 23 s peak 19 GB | base gives the current value 1.00 | change / readout, median head: self 0.0e+00 exchanged 1.3e-02
+against the unchanged model: largest log-probability difference 5.4e-05 PASS
+batch 2/2 rows 48 tokens 1663 87 s peak 28 GB | base gives the current value 0.75 | change / readout, median head: self 0.0e+00 exchanged 1.2e-02
+ok /SSD/actquant_rloop/E-0194/b/smoke.jsonl.npz texts 16 110 s
+smoke ok
+part smoke rc 0
+EXIT 0 1798294291

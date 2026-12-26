@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b299-2a7a-70f3-b327-771f6c2f11e6
+session id: 01a2b2d0-1972-7830-96c4-b8da16e43251
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -34,15 +34,15 @@ At a fixed memory, can the damage of storing a KV block at a lower width be pred
 (none)
 
 # New notebook text
-- 2026-12-26 22:19 run E-0198-r8 started (8 GPU x 1 h, code 703ca84015965564): step 1e: KV 3 against 4 bit throughout, 183 items x 2 seeds, cap 16,384; 8 pairs on H200-PCIe / B200 [gs14: 0 of 8 GPUs free, 8 needed; 3 of ours wait there]
-- 2026-12-26 22:21 r7 'failed' = withdrawn by me before any job started. Partner p6 read whole, TAKEN: its first point (H3 cut at 8,192 splits step 1d's +10.0 on the 90 hard items) was already in plan.md since p5; its CORRECTION holds: the class is 'the LATER of the original's two runs ends between 8,192 and 16,384', not both: both beyond 8,192 in 50 hard + 41 development items, only one in 40 + 52. My lines of 20:4x to 22:2x that say 'in both runs' mean 'answered by 16,384 in both, later run after 8,192'. Reported apart in the reader. READER AND GRADER FROZEN before any output: readh.py, grade198h.py.
-- 2026-12-26 22:24 r8: the B200 pairs (k = 1, 3, 5; 7 withdrawn) died at the first decode step: 'no kernel image is available' (our compiled kernels do not cover the B200): no output written. jobp.sh now refuses B200. Those four pairs resent to H200-PCIe-ZT and H200.
-- 2026-12-26 22:24 run E-0198-r9 started (4 GPU x 0.9 h, code 6134656737fca38a): step 1e: the four pairs that could not run on B200, on H200 [gs14: 0 of 8 GPUs free, 4 needed; 5 of ours wait there]
-- 2026-12-26 22:35 Partner p7 read whole, TAKEN: H4 against N4 at 8,192 is the control for the change of card kind; when it moves the verdict the lowering stays OPEN (plan.md, readh.py changed before any r8 output was read). Its count: 154 of 180 attempts of AL / QL on the 90 hard items did meet the lowering, so the 8K comparison has full enough exposure. State 22:4x: three pairs (k = 0, 2, 4) run on H200 at about 8 steps/s, end about 23:05; five pairs wait for cards. NEXT: mk198h.py check + end, jobg.sh (end rule, grading), readh.py; then HL for exposed texts.
-- 2026-12-26 22:39 TOLD by lead 22:39, the user at 22:37: a forced end without a criterion has no meaning. HOLDS HERE: from now natural answers only, in groups of the original's whole length, plus right among texts both arms ended (added to readh.py before any H3 / H4 grade). E-0197's enforced numbers stay on file and are not quoted any more. The end rule for texts that stop inside the thinking is kept for equality with AL / N4, its count is printed.
+- 2026-12-26 22:53 TOLD by lead 22:52: E-0194's read135.py needs out/results/pu_HL{0,1}_{math,zebra}.jsonl for all 366 attempts: HL's own text where it reaches the lowering, the H3 text elsewhere. TAKEN, to do when HL is graded. Builder ready before H3 is read: mk198x.py (exposed attempts: H3 text forced up to the token before the first lowering, then free; rows HL and, same batch, 3 bit again as control HC; about 80 attempts by partner p5's count).
+- 2026-12-26 23:25 Partner p8 read whole, TAKEN: residual (N4 - AL) - (H4 - H3) added to readh.py as a condition of the attribution, before any grade. Its early look (completion only, 68 hard attempts, same KV precision, other card and batch): ended by 8,192 only in N4 13, only in H4 6: single attempts are draws. r8: k = 0, 2, 4 done; k = 1, 3, 6 at 6,400 to 6,900 of 16,384 tokens; k = 5, 7 moved from the H200 line (start 00:36 by estimate) to H200-PCIe, whose three cards come free about 23:45.
+- 2026-12-26 23:25 budget -> 32 GPU-h
+- 2026-12-26 23:25 run E-0198-r10 started (2 GPU x 0.9 h, code 5d829c394f365e6c): step 1e: last two pairs, moved to the pool that frees first [gs14: 3 of 8 GPUs free (1, 2, 3), 2 needed; not there: user: 12-26 track kv uses Slurm mainly, as fast as possible]
+- 2026-12-26 23:42 r8 ended: 'failed' is only the B200 jobs. Batches k = 0, 1, 2, 3, 4, 6 of H3 and H4 complete (276 of 366 attempts), H3 widths and ledger PASS (chk3.py). 70 of 276 reach HL's first lowering (25 %; p5 forecast 22 %). HL started at once on these (mk198x.py go a: X_a_0..3, HL and HC side by side in each batch), before any grade.
+- 2026-12-26 23:42 run E-0198-r11 started (2 GPU x 1 h, code f30450062654eb6d): step 1e, B: lowering to 2.31 bits against staying at 3 bit, from the same forced text, 70 attempts [gs14: 4 of 8 GPUs free (0, 1, 2, 3), 2 needed; not there: user: 12-26 track kv uses Slurm mainly, as fast as possible]
 
 codex
 none
 tokens used
-4,030
+3,946
 none

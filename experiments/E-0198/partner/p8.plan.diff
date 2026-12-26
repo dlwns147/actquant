@@ -1,0 +1,9 @@
+--- p7.plan
++++ p8.plan
+@@ -67,3 +67,6 @@
+ - NOW: H3 and H4 on all 183 x 2 (same batch k on the same card, side by side): A as frozen.
+ - HL is run only for the attempts whose H3 text reaches its first lowering, from that text (forced up to there), in one batch with the H3 continuation of the same attempts. B over all 366 = the exposed difference x their share; it is told together with the difference AMONG the exposed. B SMALL over all then says 'at this rule and length the lowering costs little', NOT 'lowering is harmless'.
+ - Harm of the lowering with full exposure comes free from the same H3 texts: on the 90 hard items H3 cut at 8,192 is the uniform 3-bit arm at step 1d's budget and seeds: N4 - H3(8K) and H3(8K) - AL split the +10.0 there (frozen reading: same words and thresholds as A and B; other card kinds than N4 / AL: last digits only). This answers 'which of the two' for the loss that was actually seen.
++
++## Step 1e, amended 22:4x after partner p7, before any output was read
++Reading (2) crosses card kinds (N4, AL on 48 GB cards; H3, H4 on H200). H4 against N4 at 8,192 on the 90 hard items is the control, with its discordant attempts. If N4 - H3 and H4 - H3 do not get the same word, H4 - H3 is the estimate for '3 bit itself' and the attribution to the lowering stays OPEN until matched H3 / AL runs. readh.py does this.

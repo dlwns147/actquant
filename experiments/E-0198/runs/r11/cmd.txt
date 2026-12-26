@@ -1,0 +1,1 @@
+export CPUS=4 MEM=100G QOS=zt PARTS=H200-PCIe-ZT; bash experiments/E-0198/code/jobp.sh xa 1:15:00 X_a_0 X_a_1; bash experiments/E-0198/code/jobp.sh xb 1:15:00 X_a_2 X_a_3

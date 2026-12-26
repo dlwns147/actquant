@@ -1,0 +1,8 @@
+START 1798292040 n83
+[j107] second arena: BF16, 17408 tokens a row, 24.4 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 46 of 46 rows hold the EXACT state (FP32 here; 25165824 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 6997856 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 681.5044195652008, "steps": 16383, "rows": 46, "MF": 46, "Tmax": 18432, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 43.081303119659424, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 16382}, "hook": false}
+[j107] LzO: rows 46, largest ledger 106784608 B (budget 101238624 to 107382624; largest share 1.0000), first 2-bit block 13056 [13056, 13952], 2-bit blocks at the end 0 [0, 93] of 89 [40, 135]; 46 rows with the exact state: OVER THE CAP, ledger - 6997856 + 25165824 (FP16) = up to 124952576 B; 3 -> signed 2 bit (slope) K relative squared error 0.2273 slope 1.0000, V relative squared error 0.2900 slope 1.0000
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 16 times; ALL CHECKS PASS
+bd35SX_04 ok
+EXIT 0 1798292845

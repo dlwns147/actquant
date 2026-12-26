@@ -18,7 +18,8 @@ h = hd; print('(2) 90 hard items by 8,192: 4 bit N4 %.1f (H4 %.1f), 3 bit %.1f, 
 c = {}
 for nm, a, b in (('3 bit itself, N4 - H3', 'N4', 'H3'), ('3 bit itself, same cards, H4 - H3', 'H4', 'H3'), ('the lowering, H3 - AL', 'H3', 'AL')): x = ci((r(a, 8192) - r(b, 8192))[h]); c[nm[:12] + a] = w(x); print('   ', nm, q(x), 'READING', w(x))
 u, v = (np.concatenate([((V[x + s][:, 0] > 0) & (V[x + s][:, 1] <= 8192))[h] for s in '01']) for x in ('N4', 'H4')); print('    card control H4 - N4', q(ci((r('H4', 8192) - r('N4', 8192))[h])), '| of 180 attempts only H4', int((v & ~u).sum()), 'only N4', int((u & ~v).sum()))
-print('    ATTRIBUTION of the +10:', 'as read above' if c['3 bit itselfN4'] == c['3 bit itselfH4'] else 'LOWERING LEFT OPEN: the card change moves the verdict; H4 - H3 is the matched estimate (partner p7)')
+y = ci((r('N4', 8192) - r('AL', 8192) - r('H4', 8192) + r('H3', 8192))[h]); print('    the lowering with the execution shift taken out, (N4 - AL) - (H4 - H3):', q(y), 'READING', w(y))
+ok = c['3 bit itselfN4'] == c['3 bit itselfH4'] and w(y) == c['the loweringH3']; print('    ATTRIBUTION of the +10:', 'as read above, provisional' if ok else 'LOWERING LEFT OPEN: the change of card and batch moves a verdict; H4 - H3 is the matched estimate; matched continuations (mk198x.py) decide (partner p7, p8)')
 L = []
 for i in (1, 2): L.append({z['group']: len(z['gen']) if z['stopped'] and K.TE in z['gen'] else 10 ** 6 for z in map(json.loads, open(K.A + f'E-0194/b/ref130_{i}.jsonl'))})
 for i, n in enumerate(('REF', 'REF2')):

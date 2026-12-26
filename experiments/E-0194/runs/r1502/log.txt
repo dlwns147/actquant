@@ -1,2 +1,13 @@
 QUEUED gs14 1798292288
 START 1798292429
+[br185] done {"wall": 476.2955536842346, "steps": 4391, "rows": 2, "MF": 2, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/W32.pt", "graph": {"captured": 1, "failed": null, "replays": 4390}, "hook": false}
+[j107] LzO: rows 2, largest ledger 48613216 B (budget 60245344 to 60245344; largest share 0.8069), first release never, state under the plan from 453 [153, 754], 2-bit blocks at the end 0 [0, 0] of 30 [21, 39]
+[j107] largest |state| held in FP16 0.0; stored widths read back 0 times; ALL CHECKS PASS
+e35_d13GW ok
+part e35_d13GW rc 0
+[br185] done {"wall": 374.2531669139862, "steps": 2678, "rows": 1, "MF": 1, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/D32.pt", "graph": {"captured": 1, "failed": null, "replays": 2677}, "hook": false}
+[j107] LzO: rows 1, largest ledger 32425824 B (budget 60245344 to 60245344; largest share 0.5382), first release never, state under the plan from 37 [37, 37], 2-bit blocks at the end 0 [0, 0] of 20 [20, 20]
+[j107] largest |state| held in FP16 0.0; stored widths read back 0 times; ALL CHECKS PASS
+e35_d13GD ok
+part e35_d13GD rc 0
+EXIT 0 1798293334

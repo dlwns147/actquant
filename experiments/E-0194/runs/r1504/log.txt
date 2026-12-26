@@ -1,0 +1,11 @@
+QUEUED gs14 1798294300
+START 1798294311
+batch 20/24 rows 48 tokens 1664 87 s peak 28 GB | base gives the current value 1.00 | change / readout, median head: self 0.0e+00 exchanged 8.3e-03
+batch 21/24 rows 48 tokens 1666 87 s peak 28 GB | base gives the current value 0.75 | change / readout, median head: self 0.0e+00 exchanged 8.0e-03
+batch 22/24 rows 48 tokens 1670 87 s peak 28 GB | base gives the current value 1.00 | change / readout, median head: self 0.0e+00 exchanged 8.8e-03
+batch 23/24 rows 48 tokens 1672 87 s peak 28 GB | base gives the current value 1.00 | change / readout, median head: self 0.0e+00 exchanged 1.2e-02
+batch 24/24 rows 48 tokens 1675 87 s peak 28 GB | base gives the current value 0.88 | change / readout, median head: self 0.0e+00 exchanged 8.7e-03
+ok /SSD/actquant_rloop/E-0194/b/all.jsonl.npz texts 256 1790 s
+all ok
+part all rc 0
+EXIT 0 1798296125

@@ -1,0 +1,1 @@
+export CPUS=4 MEM=100G QOS=zt PARTS=H200-PCIe-ZT; for k in 5 7; do bash experiments/E-0198/code/jobp.sh p$k 1:15:00 H3_$k H4_$k; done
