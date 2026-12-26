@@ -63,7 +63,7 @@ def run(Mo,rows,extra=None,signed=False):
         t=int(d170.TT[r])-1;old={q:({n:stA[q][n][r].clone() for n in('codes','aux',*QN)},SW.mat(lay[q],stA[q],r,q,t)) for q in(0,11,23)};E=tb(ss_,stA,r);chkpend.append(r);W.converted+=1
         for q,(o,M) in old.items():
             L=W.L[q];d={n:torch.zeros_like(W.d[q][n][:1]) for n in('codes','aux')};d['f32']=M[None].clone();k=dict(d170.CUR);d170.CUR.update(layer=q,t=t);R.ls126._write(W.stub,{'S':{q:d}},[torch.tensor([0])]);d170.CUR.update(k)
-            assert all(torch.equal(d[n][0].reshape(-1).view(u8),W.d[q][n][r].reshape(-1).view(u8)) for n in d) and all(torch.equal(W.d[q][n][r],o[n]) for n in QN) and all(torch.equal(stA[q][n][r],o[n]) for n in o)
+            assert all(torch.equal(d[n][0].reshape(-1).view(u8),W.d[q][n][r].reshape(-1).view(u8)) for n in('codes','aux')) and all(torch.equal(W.d[q][n][r],o[n]) for n in QN) and all(torch.equal(stA[q][n][r],o[n]) for n in o)
         return E
     SW.to_b=to_b
     def loop():
@@ -71,7 +71,7 @@ def run(Mo,rows,extra=None,signed=False):
         for r,x in enumerate(rows):
             L=len(x['prompt_ids']);e.prefill(list(x['prompt_ids']));c1=types.SimpleNamespace(layers=[types.SimpleNamespace(recurrent_states={0:X[q][None]}) for q in range(24)]);ss.join(sl,r,c1);t=e._target(L);d170.TT[r]=d170.TC[0];sl.lens[r]=L;sl.done[r]=t;sp=e.specs_of(L);sl.rows[r]={i:[P.stages_of(sp[i],Tc)[0],[],0] for i in att};sl.items[r]=dict(x=x,_gen=[0])
             for q in(0,11,23):      # the joined codes against the plan's own encode
-                D,Ly=(st[q],lay[q]) if x['meta']['j']=='LzU' else (W.d[q],W.L[q]);s2=ss if x['meta']['j']=='LzU' else W.stub;d={n:torch.zeros_like(D[n][:1]) for n in('codes','aux')};d['f32']=X[q][None].clone();d170.CUR.update(layer=q,t=int(d170.TT[r])-1);R.ls126._write(s2,{'S':{q:d}},[torch.tensor([0])]);assert all(torch.equal(d[n][0].reshape(-1).view(u8),D[n][r].reshape(-1).view(u8)) for n in d),('joined codes',r,q);O=W.d[q] if D is st[q] else st[q];assert not O['codes'][r].any()
+                D,Ly=(st[q],lay[q]) if x['meta']['j']=='LzU' else (W.d[q],W.L[q]);s2=ss if x['meta']['j']=='LzU' else W.stub;d={n:torch.zeros_like(D[n][:1]) for n in('codes','aux')};d['f32']=X[q][None].clone();d170.CUR.update(layer=q,t=int(d170.TT[r])-1);R.ls126._write(s2,{'S':{q:d}},[torch.tensor([0])]);df={n:(int((d[n][0].reshape(-1).view(u8)!=D[n][r].reshape(-1).view(u8)).sum()),d[n][0].numel(),int(D[n][r].count_nonzero()),int(d[n][0].count_nonzero())) for n in('codes','aux')};assert not any(v[0] for v in df.values()),('joined codes',r,q,df);O=W.d[q] if D is st[q] else st[q];assert not O['codes'][r].any()
                 for n in QN: D[n][r]=torch.randint(0,100,D[n][r].shape,generator=g).to(D[n].dtype)
             f=lambda o,k,a,b:torch.stack([col(r+o,n+k) for n in range(a,b)],1)
             for k,i in enumerate(att):
@@ -87,6 +87,7 @@ def run(Mo,rows,extra=None,signed=False):
                     if len(it['_gen'])>=it['x']['n_end']: sl.items[r]=None;sl.lens[r]=0;sl.done.pop(r,None)
     out=tmp+'/o';BR.main=loop
     if '--out' not in sys.argv: sys.argv+=['--out',out]
+    if '--spec' not in sys.argv: sys.argv+=['--spec',R.SD+Mo.CPS+'.json']
     sys.argv+=['--no-graph'];Mo.main();q={k:v for k,v in np.load(out+'.j107.npz').items()};print('[cpu] run:',MK.checkq(q,json.load(open(sys.argv[sys.argv.index('--spec')+1])) if '--spec' in sys.argv else Mo.SPEC));lz=[x['meta']['j']=='LzU' for x in rows];assert seen==[(not a,False) for a in lz] and W.converted==3,(seen,W.converted);print('[cpu] prompt codes of both plans = their own encode; conversions',W.converted,'from the 8-bit codes alone (exact slab NaN), queue kept; ALL PASS')
 PART=os.environ.get('CPU139','ledger run')      # the two halves can go to two jobs
 def old(Mo):

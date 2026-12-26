@@ -1,0 +1,1 @@
+env PARTS=H200-PCIe-ZT QOS=zt bash experiments/E-0198/code/jobq.sh s140H 0:40:00 s140H

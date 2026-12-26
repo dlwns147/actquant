@@ -1,0 +1,1 @@
+env PARTS=L40S,RTX6000ADA,RTXPro6000 bash experiments/E-0198/code/jobq.sh aH_07 0:40:00 bd40aH_07

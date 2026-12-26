@@ -1,0 +1,2 @@
+Method: When memory is fixed and the recurrent state and the KV cache are lowered in bits during generation, hold each state head's mean retention of old content at one fixed law at every bit width (by constants in the write), so that changing bits changes only rounding noise; damage then falls with bits and state heads and KV blocks are lowered from one queue by damage per byte.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

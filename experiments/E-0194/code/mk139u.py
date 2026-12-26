@@ -1,6 +1,6 @@
 """mk139u.py (host or container): step 139 (c), rule LzU (state 8 bit + queue + compensation first, then once to the end plan). Drivers joint139u.py (FA, FC), joint139us.py (FH).
   go: bd39FA_{00..07} (end plan E32) from bd39EA_*, bd39FC_{00..07} (DB7) from bd39EC_*, bd39FH_{00..06} (HX1017, 410 hard items, signed KV code) from bd15AL_*: rows, order, seeds, caps, parts unchanged; only j, sched, rid, arm and the plan fields differ. Walks the ledger of every row first
-  smoke: s139u (E32, 6 rows of one text), s139ua (plain cmp191.py, plan U8 + U8u), s139ub (joint134.py, E32, LzO); s139us (HX1017, signed code), s139uc (joint123.py, LzO)
+  smoke: s139u (E32, 6 rows of one text), s139ua (plain cmp191.py, plan U8 + U8u), s139ub (joint134.py, E32, LzO); s139us (HX1017, signed code), s139ud (= s139ua, own copy: the two smokes may run at once), s139uc (joint123.py, LzO)
   num: the ledger numbers    check SPEC..: OUT.j107.npz against simU at every token    same: s139u against its references    sames: s139us
   end ARM (FA FC FH): texts that ended inside the thinking, tokens replayed, end token -> </think>, then free to the cap -> e35_d39ARM (= mk134.py end)
 simU = mk107.sim, the closed formula written apart from the drivers' Row, with the bytes of the first stage in place of the FP16 state's"""
@@ -26,7 +26,7 @@ def smoke():
         for x in S: F=simU(x['meta']['j'],p,p+x['n_end'],x['meta']['M'],pb,b2);assert None not in F.values(),x['rid'];print(' ',x['rid'],'2 bit from, converted at, lowered again',*ev(F)[:1],ev(F)[1],again(F))
         F=simU('LzU',p,p+2060,c,pb,b2);assert 0<ev(F)[0]<ev(F)[1]<again(F)<p+1960;out(nm,S,a)
         r=[dict(S[3 if i==1 else 2],rid=f'b{i}') for i in range(6)];q=dict(plan=pl,cmp=cm,mode='gen',pb=pb,rows=r,**(dict(kv2='signed',cvt='slope') if a=='FH' else {}));json.dump(q,open(R+('s139ub' if a=='FA' else 's139uc')+'.json','w'))
-        if a=='FA': json.dump(dict(plan='U8',cmp='U8u',mode='gen',rows=[dict(S[0],rid=f'a{i}') for i in range(6)]),open(R+'s139ua.json','w'))
+        json.dump(dict(plan='U8',cmp='U8u',mode='gen',rows=[dict(S[0],rid=f'a{i}') for i in range(6)]),open(R+('s139ua' if a=='FA' else 's139ud')+'.json','w'))
 def num():
     n=768*128*128;print(f'first stage {UB} B = codes {768*16384} + FP16 scales {768*512} + queue 8 x 264 x 768 = {8*264*768} + counters 96; {UB*8/n:.3f} bits a value ({(UB-8*264*768-96)*8/n:.3f} without the queue); end plan HX1017 / E32 6997856 B = {6997856*8/n:.3f} (same queue inside: codes + scales {(6997856-1622112)*8/n:.3f}); FP16 {XB} B = 16')
     for p in(100,512,1543):
@@ -52,7 +52,7 @@ def G(n): d={r['rid']:r for r in map(json.loads,open(E+n+'.jsonl'))};return [d[x
 def whole(s,x,y,k,ln=0):
     u,v=x['st'],y['st'];m=min(len(u),len(v));t=next((t for t in range(m) if u[t]!=v[t]),-1);ok=k>0 and m>=k and (t<0 or t>=k) and x['gen'][:k]==y['gen'][:k] and (not ln or x['gen'][:ln]==y['gen'][:ln]);V.bad+=not ok;print(f'{s}: tokens and log-probabilities equal in the first {k} steps ({m} in both), first other step {t}','PASS' if ok else 'FAIL');return t
 def same(n,o):
-    a,u,b=G(n),G('s139ua'),G(o);q=npz(n);p=len(a[0]['prompt_ids']);L=lambda *x:min(len(y['st']) for y in x);f=int(q['first'][1])-p;c=int(q['state'][1]);j='joint134.py' if o=='s139ub' else 'joint123.py'
+    a,u,b=G(n),G('s139ua' if o=='s139ub' else 's139ud'),G(o);q=npz(n);p=len(a[0]['prompt_ids']);L=lambda *x:min(len(y['st']) for y in x);f=int(q['first'][1])-p;c=int(q['state'][1]);j='joint134.py' if o=='s139ub' else 'joint123.py'
     whole('LzU, unreachable cap = plain driver (cmp191.py), plan U8 + U8u, KV 3 bit',a[0],u[0],max(800,L(a[0],u[0])),1200);t=whole('LzU, small cap = LzU, unreachable cap, before its first lowering',a[1],a[0],f)
     if t<0: V.bad+=1;print('  and never different: the switches did nothing FAIL')
     whole('LzU, larger cap = small cap, before the first switch of the smaller',a[4],a[1],f);whole('repeated row',a[1],a[5],max(800,L(a[1],a[5])),2060);whole(f'LzO, unreachable cap = {j}, end plan from the first token',a[2],b[0],max(800,L(a[2],b[0])),1200);whole(f'LzO, small cap = {j}',a[3],b[1],max(800,L(a[3],b[1])),2060)

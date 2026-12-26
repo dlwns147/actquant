@@ -8,3 +8,18 @@ NVIDIA L40S
 NVIDIA L40S
 NVIDIA L40S
 NVIDIA L40S
+[j107] second arena: BF16, 9216 tokens a row, 16.6 GiB (true bytes are in the ledger)
+[br185] done {"wall": 930.0803153514862, "steps": 8191, "rows": 59, "MF": 59, "Tmax": 10240, "gpu": "NVIDIA L40S", "peak_gib": 34.59812879562378, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8190}, "hook": false}
+[j107] LzP: rows 59, largest ledger 60229472 B (budget 60245344 to 60245344; largest share 0.9997), first 2-bit block 6912 [6912, 6912], 2-bit blocks at the end 35 [0, 65] of 63 [9, 72]; 3 -> signed 2 bit (slope) K relative squared error 0.2280 slope 1.0000, V relative squared error 0.2895 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2298 slope 1.0067, V relative squared error 0.2932 slope 1.0086
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.46e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 11 times, largest relative error 3.79e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check window K: error of the code against the exact block: 1 times, largest relative error 3.44e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 1 times, largest relative error 1.48e-04, bit for bit 0
+[j107] check window V: error of the code against the exact block: 1 times, largest relative error 5.67e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 1 times, largest relative error 4.18e-05, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 23 times; ALL CHECKS PASS
+bdCF_02 ok
+part bdCF_02 rc 0
+EXIT 0 1798307752

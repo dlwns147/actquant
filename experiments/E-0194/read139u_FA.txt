@@ -1,0 +1,4 @@
+d39FA against d13EA
+all              634 right 76.3 / 71.0: +5.4 [2.5, 8.2] | ended 76.5 / 71.1: +5.4 [2.5, 8.2] | both ended 426: right 425 / 425, mean tokens 3830 / 4137
+maths             88 right 51.1 / 60.2: -9.1 [-19.3, 0.0] | ended 52.3 / 60.2: -8.0 [-17.0, 1.1] | both ended 41: right 40 / 41, mean tokens 3535 / 3185
+puzzles          546 right 80.4 / 72.7: +7.7 [4.8, 10.6] | ended 80.4 / 72.9: +7.5 [4.6, 10.4] | both ended 385: right 385 / 384, mean tokens 3862 / 4239

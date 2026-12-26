@@ -1,0 +1,52 @@
+QUEUED gs14 1798308537
+START 1798308548
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 393.679238319397, "steps": 2059, "rows": 6, "MF": 6, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 2058}, "hook": false}
+[two139u] rows LzU 4, converted 3, LzO 2; writes in the 8-bit store 3108, in the end plan's 7526, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 1572864 values
+[two139u] re-encode into 2 bit, from wider: 421 heads x 3 rows, relative squared error median 0.12059 p99 0.24630 max 69484.85156
+[two139u] re-encode into 3 bit, from wider: 163 heads x 3 rows, relative squared error median 0.04925 p99 0.09583 max 0.10958
+[two139u] re-encode into 4 bit, from wider: 98 heads x 3 rows, relative squared error median 0.01013 p99 0.02392 max 0.03708
+[two139u] re-encode into 6 bit, from wider: 68 heads x 3 rows, relative squared error median 0.00055 p99 0.00121 max 0.00140
+[two139u] re-encode into 8 bit, same width: 18 heads x 3 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 0 of 2304
+[j107] LzU: rows 4, largest ledger 31506528 B (budget 25478912 to 1099511627776; largest share 0.9994), first 2-bit block 512 [512, 768], 2-bit blocks at the end 12 [0, 14] of 16 [10, 16]; state 8 bit + queue (14598240 B) at the start, converted in 3 rows, at 768 [768, 1024] cached tokens; 3 -> signed 2 bit (slope) K relative squared error 0.2284 slope 1.0000, V relative squared error 0.2857 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2319 slope 1.0068, V relative squared error 0.2899 slope 1.0059
+[j107] LzO: rows 2, largest ledger 25028448 B (budget 25054720 to 1099511627776; largest share 0.9990), first 2-bit block 1664 [1664, 1664], 2-bit blocks at the end 8 [0, 16] of 13 [10, 16]; 3 -> signed 2 bit (slope) K relative squared error 0.2284 slope 1.0000, V relative squared error 0.2867 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2320 slope 1.0070, V relative squared error 0.2912 slope 1.0068
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 18 times, largest relative error 3.50e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 18 times, largest relative error 0.00e+00, bit for bit 18
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 18 times, largest relative error 3.64e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 18 times, largest relative error 0.00e+00, bit for bit 18
+[j107] check attention against dense torch, rows with 2-bit blocks: 360 times, largest relative error 6.96e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 312 times, largest relative error 4.59e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 88 times, largest relative error 0.00e+00, bit for bit 88
+[j107] check newest 3-bit block after the move = its code, bytes: 608 times, largest relative error 0.00e+00, bit for bit 608
+[j107] check older 3-bit blocks after the move = before, bytes: 560 times, largest relative error 0.00e+00, bit for bit 560
+[j107] check window K: error of the code against the exact block: 7 times, largest relative error 3.57e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 7 times, largest relative error 1.24e-03, bit for bit 0
+[j107] check window V: error of the code against the exact block: 7 times, largest relative error 5.83e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 7 times, largest relative error 1.64e-04, bit for bit 0
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 45 times; ALL CHECKS PASS
+s139us ok
+[br185] done {"wall": 49.02489447593689, "steps": 1199, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+s139ud ok
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[br185] done {"wall": 377.80823254585266, "steps": 2059, "rows": 6, "MF": 6, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 2058}, "hook": false}
+[j107] LzO: rows 6, largest ledger 25028448 B (budget 25054720 to 1099511627776; largest share 0.9990), first 2-bit block 1664 [1664, 1664], 2-bit blocks at the end 0 [0, 16] of 10 [10, 16]; 3 -> signed 2 bit (slope) K relative squared error 0.2284 slope 1.0000, V relative squared error 0.2867 slope 1.0000
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 1 times; ALL CHECKS PASS
+s139uc ok
+s139us ledger, 2-bit blocks and both switches equal the formula at every token, never over the cap
+  0_LzU: prompt 217, 1199 tokens, KV lowered from -1, state converted at -1, KV again from -1, largest ledger 31506528 of 1099511627776
+  1_LzU: prompt 217, 2059 tokens, KV lowered from 512, state converted at 768, KV again from 1920, largest ledger 25462624 of 25478912
+  2_LzO: prompt 217, 1199 tokens, KV lowered from -1, state converted at -, KV again from -, largest ledger 23906144 of 1099511627776
+  3_LzO: prompt 217, 2059 tokens, KV lowered from 1664, state converted at -, KV again from -, largest ledger 25028448 of 25054720
+  4_LzU: prompt 217, 2059 tokens, KV lowered from 768, state converted at 1024, KV again from 2176, largest ledger 26574944 of 26674944
+  5_LzU: prompt 217, 2059 tokens, KV lowered from 512, state converted at 768, KV again from 1920, largest ledger 25462624 of 25478912 PASS
+LzU, unreachable cap = plain driver (cmp191.py), plan U8 + U8u, KV 3 bit: tokens and log-probabilities equal in the first 1199 steps (1199 in both), first other step -1 PASS
+LzU, small cap = LzU, unreachable cap, before its first lowering: tokens and log-probabilities equal in the first 295 steps (1199 in both), first other step 295 PASS
+LzU, larger cap = small cap, before the first switch of the smaller: tokens and log-probabilities equal in the first 295 steps (2059 in both), first other step 295 PASS
+repeated row: tokens and log-probabilities equal in the first 2059 steps (2059 in both), first other step -1 PASS
+LzO, unreachable cap = joint123.py, end plan from the first token: tokens and log-probabilities equal in the first 1199 steps (1199 in both), first other step -1 PASS
+LzO, small cap = joint123.py: tokens and log-probabilities equal in the first 2059 steps (2059 in both), first other step -1 PASS
+state converted after 551 steps, 1508 tokens after it, mean log-probability of the drawn tokens before -0.431, after -0.425, mean entropy 0.532 / 0.503
+s139us SMOKE PASS
+part s139us rc 0
+EXIT 0 1798309425

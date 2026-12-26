@@ -1,0 +1,58 @@
+START 1798310279 n84
+[j107] second arena: BF16, 1024 tokens a row, 0.6 GiB (true bytes are in the ledger)
+[j107] OVER THE CAP: 2 of 20 rows hold the EXACT state (FP32 here; 14598240 B at FP16, 50331648 B at FP32); ledger and KV schedule charge 11976800 B for it. Room only, not an arm inside the cap
+[br185] done {"wall": 96.44842982292175, "steps": 1543, "rows": 20, "MF": 20, "Tmax": 2048, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1542}, "hook": false}
+[two139u] rows LzU 18, converted 4, LzO 2; writes in the 8-bit store 21512, in the end plan's 5857, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 2097152 values
+[two139u] re-encode into 3 bit, from wider: 256 heads x 4 rows, relative squared error median 0.05455 p99 0.10154 max 0.12703
+[two139u] re-encode into 8 bit, same width: 512 heads x 4 rows, relative squared error median 0.00000 p99 0.00001 max 0.00071
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 2 of 3072
+[j107] E: rows 2, largest ledger 32358496 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 11 [11, 11]; 2 rows with the exact state: OVER THE CAP, ledger - 11976800 + 14598240 (FP16) = up to 34979936 B
+[j107] U: rows 2, largest ledger 32358496 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 11 [11, 11]
+[j107] S640: rows 2, largest ledger 29737056 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 11 [11, 11]; state 8 bit + queue (14598240 B) at the start, converted in 2 rows, at 640 [640, 640] cached tokens
+[j107] S1152: rows 2, largest ledger 29737056 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 11 [11, 11]; state 8 bit + queue (14598240 B) at the start, converted in 2 rows, at 1152 [1152, 1152] cached tokens
+[j107] S0: rows 2, largest ledger 29737056 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 11 [11, 11]
+[j107] K640: rows 2, largest ledger 31850592 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block 640 [640, 640], 2-bit blocks at the end 2 [2, 2] of 11 [11, 11]; 3 -> signed 2 bit (slope) K relative squared error 0.2315 slope 1.0000, V relative squared error 0.2914 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2352 slope 1.0072, V relative squared error 0.2945 slope 1.0043
+[j107] K1152: rows 2, largest ledger 31850592 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block 1152 [1152, 1152], 2-bit blocks at the end 2 [2, 2] of 11 [11, 11]; 3 -> signed 2 bit (slope) K relative squared error 0.2315 slope 1.0000, V relative squared error 0.2914 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2352 slope 1.0072, V relative squared error 0.2945 slope 1.0043
+[j107] K0: rows 2, largest ledger 31850592 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block 256 [256, 256], 2-bit blocks at the end 2 [2, 2] of 11 [11, 11]
+[j107] C640: rows 2, largest ledger 31850592 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block 640 [640, 640], 2-bit blocks at the end 2 [2, 2] of 11 [11, 11]; 3 -> signed 2 bit (slope) K relative squared error 0.2283 slope 1.0000, V relative squared error 0.3014 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2320 slope 1.0072, V relative squared error 0.3033 slope 1.0026
+[j107] C1152: rows 2, largest ledger 31850592 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block 1152 [1152, 1152], 2-bit blocks at the end 2 [2, 2] of 11 [11, 11]; 3 -> signed 2 bit (slope) K relative squared error 0.2283 slope 1.0000, V relative squared error 0.3014 slope 1.0000; the same blocks without slope one (checked rows) K relative squared error 0.2320 slope 1.0072, V relative squared error 0.3033 slope 1.0026
+[j107] check 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 8 times, largest relative error 3.37e-02
+[j107] check 3 -> 2 bit K: stored = coded values: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 8 times, largest relative error 3.84e-02
+[j107] check 3 -> 2 bit V: stored = coded values: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check attention against dense torch, rows with 2-bit blocks: 1080 times, largest relative error 6.61e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 2440 times, largest relative error 6.72e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 176 times, largest relative error 0.00e+00, bit for bit 176
+[j107] check newest 3-bit block after the move = its code, bytes: 1056 times, largest relative error 0.00e+00, bit for bit 1056
+[j107] check older 3-bit blocks after the move = before, bytes: 992 times, largest relative error 0.00e+00, bit for bit 992
+[j107] check protected 3-bit blocks after the move = before, bytes: 384 times, largest relative error 0.00e+00, bit for bit 384
+[j107] check window K: error of the code against the exact block: 4 times, largest relative error 3.53e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 4 times, largest relative error 1.44e-04, bit for bit 0
+[j107] check window V: error of the code against the exact block: 4 times, largest relative error 5.59e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 4 times, largest relative error 7.37e-04, bit for bit 0
+[r141] texts 2, arms ['E', 'U', 'S640', 'S1152', 'S0', 'K640', 'K1152', 'K0', 'C640', 'C1152'], m 2; bytes freed: state 2621440, KV 507904 (-80.625%); conversion 8 -> 3 bit, relative squared error, median [0.05454632267355919]; mean KL to U {'E': 0.001610000035725534, 'U': 0.0, 'S640': 0.010520000010728836, 'S1152': 0.0029899999499320984, 'S0': 0.02435999922454357, 'K640': 0.006479999981820583, 'K1152': 0.002309999894350767, 'K0': 0.010850000195205212, 'C640': 0.003060000017285347, 'C1152': 0.0010600000387057662}; to E {'E': 0.0, 'U': 0.0016299999551847577, 'S640': 0.01143999956548214, 'S1152': 0.004410000052303076, 'S0': 0.024970000609755516, 'K640': 0.007670000195503235, 'K1152': 0.0037899999879300594, 'K0': 0.011099999770522118, 'C640': 0.00395999988541007, 'C1152': 0.0024399999529123306}
+[r141] replay checks pass
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 70 times; ALL CHECKS PASS
+s141 ok
+[br185] done {"wall": 56.207685232162476, "steps": 1543, "rows": 20, "MF": 20, "Tmax": 2048, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1542}, "hook": false}
+s141u ok
+[br185] done {"wall": 72.00016617774963, "steps": 1543, "rows": 20, "MF": 20, "Tmax": 2048, "gpu": "NVIDIA RTX 6000 Ada Generation", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/S141S.pt", "graph": {"captured": 1, "failed": null, "replays": 1542}, "hook": false}
+s141p ok
+n011_U against the plain driver : steps 1543 first other step -1  PASS
+n011_S640 against row U : steps 1543 first other step 583 (switch at step 583) PASS
+n011_S1152 against row U : steps 1543 first other step 1095 (switch at step 1095) PASS
+n011_S0 against the plain driver : steps 1543 first other step -1  PASS
+n011_K640 against row U : steps 1543 first other step 583 (switch at step 583) PASS
+n011_K1152 against row U : steps 1543 first other step 1095 (switch at step 1095) PASS
+n011_C640 against row U : steps 1543 first other step 583 (switch at step 583) PASS
+n011_C1152 against row U : steps 1543 first other step 1095 (switch at step 1095) PASS
+n026_U against the plain driver : steps 1498 first other step -1  PASS
+n026_S640 against row U : steps 1498 first other step 538 (switch at step 538) PASS
+n026_S1152 against row U : steps 1498 first other step 1050 (switch at step 1050) PASS
+n026_S0 against the plain driver : steps 1498 first other step -1  PASS
+n026_K640 against row U : steps 1498 first other step 538 (switch at step 538) PASS
+n026_K1152 against row U : steps 1498 first other step 1050 (switch at step 1050) PASS
+n026_C640 against row U : steps 1498 first other step 538 (switch at step 538) PASS
+n026_C1152 against row U : steps 1498 first other step 1050 (switch at step 1050) PASS
+s141 SMOKE PASS
+EXIT 0 1798310646
