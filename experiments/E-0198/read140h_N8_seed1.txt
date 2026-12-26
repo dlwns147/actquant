@@ -1,0 +1,9 @@
+S all: right 54.0 ended 57.5 mean tokens 10113 | math: right 51.6 ended 57.1 mean tokens 9314 | zebra: right 56.0 ended 57.8 mean tokens 10780 |
+P all: right 74.0 ended 77.5 mean tokens 8845 | math: right 65.9 ended 71.4 mean tokens 8469 | zebra: right 80.7 ended 82.6 mean tokens 9159 |
+H all: right 75.5 ended 79.5 mean tokens 8536 | math: right 68.1 ended 74.7 mean tokens 7994 | zebra: right 81.7 ended 83.5 mean tokens 8988 |
+C all: right 82.5 ended 85.5 mean tokens 8249 | math: right 72.5 ended 78.0 mean tokens 7672 | zebra: right 90.8 ended 91.7 mean tokens 8731 |
+H - P: right +1.5 [-6.0, 9.0] | ended +2.0 [-5.0, 9.5] | math +2.2 [-9.7, 13.9] | zebra +0.9 [-8.6, 10.4] | both ended 129: 122 / 124
+H - S: right +21.5 [14.0, 29.0] | ended +22.0 [14.0, 30.0] | math +16.5 [5.3, 27.3] | zebra +25.7 [14.9, 36.3] | both ended 101: 97 / 95
+C - H: right +7.0 [0.5, 13.5] | ended +6.0 [-0.5, 12.5] | math +4.4 [-5.8, 14.8] | zebra +9.2 [0.0, 17.6] | both ended 143: 138 / 136
+C - S: right +28.5 [20.5, 36.0] | ended +28.0 [20.0, 35.5] | math +20.9 [9.5, 32.2] | zebra +34.9 [24.1, 45.5] | both ended 104: 99 / 97
+FROZEN (plan.md step 3): C - H ROOM +7.0 [0.5, 13.5]

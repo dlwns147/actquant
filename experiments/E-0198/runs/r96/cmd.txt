@@ -1,0 +1,1 @@
+env PARTS=cpu-max10 QOS=nogpu GRES= bash experiments/E-0198/code/jobgr.sh H bC grade1

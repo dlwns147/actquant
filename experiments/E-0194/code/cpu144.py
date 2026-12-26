@@ -1,0 +1,5 @@
+"""cpu144.py: CPU test of joint144.py on specs/s144.json = cpu139u.run (its text read at run time: stubs for model, prefill, layer step, br185's loop; real: Row, ledger, install, both arenas, 4 > 3 > 2 bit, both state stores, prompt codes and join of both plans, sw194.to_b from the 8-bit codes with the exact slab spoiled, modes, checks, finish) with the kinds of step 144. Prompt scale ph is NOT covered (the prompt is a stub)"""
+import os,sys,torch,mk144 as MK
+def go(Mo):
+    torch.set_grad_enabled(False);s=open(os.path.join(Mo.D0,'cpu139u.py')).read();n=s.count("x['meta']['j']=='LzU'");assert n==3 and s.count("W.converted==3")==1 and s.count("import mk139u as MK,")==1
+    s=s.replace("x['meta']['j']=='LzU'","x['meta']['j'] in('HjS','HjK')").replace("import mk139u as MK,","import mk144 as MK,").replace("MK.checkq(","MK.check(");ns=dict(__name__='cpu139u',__file__=os.path.join(Mo.D0,'cpu139u.py'));exec(compile(s,'cpu139u.py','exec'),ns);ns['fits']();Mo.CHK=False;Mo.EI.attend_arena_i=lambda *a:None;ns['run'](Mo,Mo.SPEC['rows'],signed=True)

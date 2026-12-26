@@ -5,7 +5,7 @@ s=open(X.L+'/'+('read140s.py' if '1' in sys.argv[2:] else 'read140.py')).read()
 def sub(a,b):
     global s
     assert s.count(a)==1,a;s=s.replace(a,b)
-sub("for a in 'SOPU':","for a in 'SOPUHRC':");sub("for x,y in('OS','PS','OP','UO','UP','US'):","for x,y in('HO','HP','HS','UH','RH','RP','RO','CH','CS'):")
+sub("for a in 'SOPU':","for a in 'SOPUHRCK':");sub("for x,y in('OS','PS','OP','UO','UP','US'):","for x,y in('HO','HP','HS','UH','RH','RP','RO','CH','CS'):")
 sys.modules['mk140']=X.M;i=s.index("if 'U' in V: u,w=");exec(compile(s[:i],'read140.py','exec'))
 if 'HO' in D: v=D['HO'];print('FROZEN:','HIGH START PAYS' if v[1]>0 else 'NOT' if v[2]<1.5 else 'OPEN',P(v))
 if 'RH' in D:

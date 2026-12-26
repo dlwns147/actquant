@@ -1,0 +1,2 @@
+Method: In a hybrid language model, track memory use as the attention cache grows and start with higher-precision recurrent state that preserves the established forgetting rates. When more room is needed, either lower state precision first or compress older cache blocks first and write new blocks at higher precision after the conversion.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

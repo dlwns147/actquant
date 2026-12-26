@@ -1,0 +1,1 @@
+env PARTS=L40S bash experiments/E-0198/code/jobq.sh Ka_01 00:30:00 bd40aK_01

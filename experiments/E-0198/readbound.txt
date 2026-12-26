@@ -1,0 +1,16 @@
+C all 200 right 79.5 to 82.5 ended 85.5 mean tokens 8230
+C math 91 right 70.3 to 72.5 ended 78.0 mean tokens 7655
+C zebra 109 right 87.2 to 90.8 ended 91.7 mean tokens 8710
+H all 200 right 73.5 to 75.5 ended 79.5 mean tokens 8522
+H math 91 right 68.1 to 68.1 ended 74.7 mean tokens 7994
+H zebra 109 right 78.0 to 81.7 ended 83.5 mean tokens 8962
+C - H, owed: both wrong +6.0 [-1.0, 13.0]
+C - H, owed: both right +7.0 [0.5, 13.5]
+C - H, worst for C +4.0 [-2.5, 11.0]
+C - H, best for C +9.0 [2.5, 16.0]
+right by 4096 C 8.0 H 8.0 C - H +0.0 [-4.0, 4.0]
+right by 6340 C 27.5 H 23.5 C - H +4.0 [-2.0, 10.0]
+right by 8440 C 51.0 H 44.5 C - H +6.5 [-0.5, 13.5]
+right by 10240 C 69.0 H 63.5 C - H +5.5 [-2.0, 13.0]
+right by 12288 C 82.5 H 75.5 C - H +7.0 [0.5, 13.5]
+both ended 135 right C 130.0 H 129.0

@@ -1,0 +1,6 @@
+alive at the first lowering to 3 bit all 72.2 %; right among them C 77.1, H 68.5; effect over all +6.3 [-0.2, 13.0]; right before it C - H +4.0 (noise)
+alive at the first lowering to 3 bit math 56.0 %; right among them C 56.0, H 48.1; effect over all +4.4 [-5.9, 14.4]; right before it C - H +1.1 (noise)
+alive at the first lowering to 3 bit zebra 85.8 %; right among them C 88.9, H 79.4; effect over all +8.2 [-0.4, 16.8]; right before it C - H +6.4 (noise)
+alive at the first lowering to 2 bit all 49.5 %; right among them C 66.3, H 58.5; effect over all +3.9 [-2.1, 10.2]; right before it C - H +7.5 (noise)
+alive at the first lowering to 2 bit math 41.2 %; right among them C 38.2, H 36.6; effect over all +0.7 [-8.0, 9.5]; right before it C - H +6.6 (noise)
+alive at the first lowering to 2 bit zebra 56.4 %; right among them C 82.8, H 72.3; effect over all +5.9 [-2.3, 14.0]; right before it C - H +8.3 (noise)

@@ -1251,3 +1251,19 @@ TAKEN: (1) N4: the lead of the dynamic arms is made BEFORE the first lowering (a
 The W4 model with exact state is the closest to the original; HX1017's law and HX1017 are farther in all 32 texts, by about the sum of the two damages (21.1 + 32.5 against 56.1): no cancellation of the weight error. So the original is not the reference that explains why the 4.4-bit state answers more; no price is built on it. Not tested: the closing part of texts (p72). Fits what is on record: the gain is in ending in time, not in being nearer to a reference on fixed text.
 
 ### Step 142, S8L sent 12-27 05:10 (r1778 to r1784), after S8 LAW PASS. Limit known before: head (0,21) keeps its own law; b and c agree in the median only. Read against AL seed 1 at 5,760 cached tokens and by 8,192, and against FH, rule as frozen.
+
+### Step 142, S8L READ 12-27 06:09: ROOM ABOVE (forecast had been 20 %)
+S8L - AL +5.6 [2.2, 9.0]; by 4,096 / 5,760 / 6,912 cached tokens +4.1, +10.0, +9.3. S8L - FH +13.4 [10.0, 17.1]; by 5,760, where neither has lowered anything and KV is the same, +15.9 [11.7, 20.0]: the ONLY difference there is the held law (constants), so the loss of the 8-bit stage was the forgetting that moved with the width. With the law held, more state bits pay. Limits: one seed; not at equal memory (7.6 MB free); gain is ending sooner, both-ended texts equal; one head's law not held.
+
+### Step 144, the JOINT arm at equal memory, frozen 12-27 06:09 before it is built
+Rival: H (HX1017 fixed, KV 4 > 3 > 2, oldest first), the best KV-only arm on record. Same caps, items, seeds, KV code. State starts at 8 bit + PW with the held law (U8h) and goes ONCE to HX1017 + HX1017_u2.
+ JS (state first): at the first token where the ledger would pass the cap the state is lowered; from then on bytes and KV schedule are H's at every token. It can never hold less KV than H: the 8-bit stage costs nothing but the one conversion.
+ JK (KV 4 > 3 first): blocks go 4 > 3 while the state stays at 8 bit; the state is lowered when no 4-bit block (outside the window) is left; then 3 > 2. Longer precise state, paid by KV.
+Panel: N4 (200 items, 2 seeds), then N8 seed 1. Primary: JS - H right by the limit, items resampled. JOINT PAYS if the interval is above 0; DEAD if the upper end < +1.5; else OPEN. JK - JS says which goes first (the choice the score has to make). Told beside: right at the first lowering of H and at the state's conversion (does the early gain last?), ended, both ended.
+Forecast: JS - H +3 (PAYS 35 %), JK - JS -1. Bytes by ledger with the queue; measured peak owed before any claim on D1.
+
+### Partner p73 and track kv's word on cards, 12-27 06:18
+p73, before any grade, proposes the same joint arm by itself (KV 4 bit, U8h, to HX1017 when the next block would overflow, then H) = JS of step 144. TAKEN: every arm of step 144 is read against an H run on the SAME kind of card (L40S, gs14): H parts that ran elsewhere are run again there before JS - H is read. On other cards last digits differ and texts part early: no known bias, but four points of C - H on N8 stood before any lowering. So N8 numbers across card kinds (H against P, S) are not quoted.
+
+### Step 142, S8L second seed READ 12-27 06:4x: ROOM ABOVE stands on two seeds
+47.4 vs 40.5, +7.0 [4.6, 9.4] (read142t.txt; script written before the grade, rule unchanged). Puzzles +11.4 [7.9, 15.0]; maths +2.2 [-0.5, 5.0] OPEN. Texts both ended are right alike (308 of 309 vs 308 of 309): the gain is texts that end in time, about 900 tokens sooner. A ceiling: the extra 7.6 MB is free here. Whether a dynamic arm keeps any of it at equal memory is step 144.

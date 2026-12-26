@@ -1,0 +1,1 @@
+bash experiments/E-0198/code/gs14k.sh '{gpu}' bd40aK_06

@@ -87,3 +87,10 @@ Limit known beforehand: all blocks are at 2 bit at about 5,065 written tokens in
 H on N8, seed 1 (200 items the original ends in 6K to 10K tokens, 12,288 new tokens), as asked by the lead; first lowering to 3 bit after about 6,340 written tokens, to 2 bit after 8,440.
 C, a reference over the cap, no arm: KV 4 bit throughout, same items, seed, batch and driver (H with an unreachable limit; the same tokens as H until its first lowering). C - H = what ANY rule that lowers 4-bit KV can still win at this cap. Why: R - H was -0.5 [-4.5, 3.5] on N4 and CF - AL 0.0; before a KV allocation rule is thought of at all, the room must be known.
 Reading (right by 12,288, items resampled, one seed): NO ROOM for a KV allocation rule if the upper end of C - H < +3; ROOM if its lower end > 0; else OPEN (second seed). Forecast C - H +2.
+
+## Step 3b (second seed, PAIRED), frozen 12-27 before any output of it
+Seed 1 (bounds: 10 texts still owe the end rule): C - H +6.0 to +7.0 [-1.0, 13.5] = OPEN. FAULT OF MINE in it: H ran on RTX 6000 Ada / PRO 6000 and C on PRO 6000 / L40S, so the two texts of an item part after about 17 tokens; "the same tokens as H until its first lowering" (step 3) did NOT hold. +4.0 of the difference is there before H lowers anything, i.e. it is chance of the draw. With the common part pooled (post hoc, readcond.py) the effect after the first lowering is +6.3 [-0.2, 13.0]; after the first 2-bit block +3.9 [-2.1, 10.2].
+Now: seed 2 (parts 04 to 07), H_KK and C_KK in ONE job on ONE card, same batch. Check before reading: in every item the two texts are equal up to H's first lowering (or to the end when it comes first); a part that fails it is not read as paired.
+Reading, right by 12,288, mean of the two seeds an item, items resampled, words and thresholds of step 3; the paired seed alone is told beside it. After two seeds no third: if OPEN, it is told as OPEN with its size.
+If ROOM: the cause comes next, not a rule: which stage costs (3 bit, or 2 bit), read from the same fork (3 bit throughout from the same texts). If NO ROOM: the KV rule line ends at this cap.
+Cost about 3 GPU-h.
