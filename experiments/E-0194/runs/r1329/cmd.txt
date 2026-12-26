@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14b.sh 0 run114.sh t119r_HXp

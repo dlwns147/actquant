@@ -1,0 +1,21 @@
+QUEUED gs14:0 1798261046
+START 1798261046
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk115c.py", line 56, in <module>
+    if cmd in one: sys.exit(1 if one[cmd]() else 0)
+                                 ^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk115c.py", line 24, in smoke
+    G=min((r for k in range(8) for r in Q.slim(E+f'HC_{k:02d}.jsonl') if 640<len(r['prompt_ids'])<900 and len(r['gen'])>4000),key=lambda r:r['group']);s=next(x for x in B.items('GS') if x['group']==G['group']);p=len(s['prompt_ids']);assert G['prompt_ids']==s['prompt_ids'];print('text',s['group'],'prompt',p,'its L by the rule',fit(p));H=G['gen'][:3300]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk115c.py", line 24, in <genexpr>
+    G=min((r for k in range(8) for r in Q.slim(E+f'HC_{k:02d}.jsonl') if 640<len(r['prompt_ids'])<900 and len(r['gen'])>4000),key=lambda r:r['group']);s=next(x for x in B.items('GS') if x['group']==G['group']);p=len(s['prompt_ids']);assert G['prompt_ids']==s['prompt_ids'];print('text',s['group'],'prompt',p,'its L by the rule',fit(p));H=G['gen'][:3300]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk112b.py", line 38, in slim
+    for l in open(f): i,e=l.index('"st": ['),l.rindex('"stopped"');yield json.loads(l[:i]+l[e:])
+             ^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0194/b/HC_00.jsonl'
+s115c SMOKE FAIL
+tar: E-0191/logs/s115c.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s115c rc 1
+EXIT 1 1798261050

@@ -28,7 +28,7 @@ def smoke():
 def prefix():
     S=rd('s115c')['rows'];r={x['rid']:x for x in Q.slim(E+'s115c.jsonl')};o=[]
     for i in(2,3):
-        h=r[S[i]['rid']]['gen'];n=min(1000,len(h)-100) if i==2 else 3350;assert 300<n<len(h),'the text ended too early: choose another';o.append(dict(S[i],rid=S[i]['rid']+'_f',hist=h[:n],t_b=n,after='free'))
+        h=r[S[i]['rid']]['gen'];n=min(1000,len(h)-100) if i==2 else min(3350,len(h)-20);assert n>300,'the text ended too early: choose another';o.append(dict(S[i],rid=S[i]['rid']+'_f',hist=h[:n],t_b=n,after='free'))
     out('AP','s115cf',[dict(o[i%2],rid=o[i%2]['rid']+str(i)) for i in range(6)])
 def scheck():
     import numpy as np;bad=0

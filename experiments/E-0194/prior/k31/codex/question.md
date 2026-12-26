@@ -1,0 +1,2 @@
+Method: In a recurrent language model, replay its own texts at candidate state bit widths and measure how much each change lowers the probability of tokens the full-precision model predicted confidently. Use the largest losses across texts to guide bit allocation, with first-order estimates used only for screening.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

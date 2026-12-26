@@ -5511,3 +5511,43 @@
 {"run_id": "E-0194-r1315", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914600": "COMPLETED"}, "from": "slurm.json", "end": 1798259879, "start": 1798256520, "gpu_h": 0.9331}
 {"run_id": "E-0194-r1314", "event": "where", "where": "slurm"}
 {"run_id": "E-0194-r1314", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1914599": "COMPLETED"}, "from": "slurm.json", "end": 1798260045, "start": 1798256098, "gpu_h": 1.0964}
+{"run_id": "E-0194-r1318", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1318", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798261000, "from": "log", "start": 1798259811, "gpu_h": 0.3303}
+{"run_id": "E-0194-r1319", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1319", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798261027, "from": "log", "start": 1798259811, "gpu_h": 0.3378}
+{"run_id": "E-0194-r1316", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1316", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798261033, "from": "log", "start": 1798259810, "gpu_h": 0.3397}
+{"run_id": "E-0194-r1320", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T13:57:26", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r1320/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 0 run115c.sh s115c", "code_rev": "", "git": "fe6387c17", "status": "running", "note": "step 115 AP (static, last layers at 3 bit): smoke", "eta": "2026-12-26T14:27"}
+{"run_id": "E-0194-r1320", "event": "started", "pid": 2195507}
+{"run_id": "E-0194-r1320", "event": "snapshot", "code_rev": "8ae9ed4a19228e1b"}
+{"run_id": "E-0194-r1320", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1320", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798261050, "from": "log", "start": 1798261046, "gpu_h": 0.0011}
+{"run_id": "E-0194-r1317", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1317", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798261055, "from": "log", "start": 1798259810, "gpu_h": 0.3458}
+{"run_id": "E-0194-r1321", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T13:58:25", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "first_gpus": "gs14: 4 of 8 GPUs free (0, 1, 2, 3), 1 needed; not there: stack: the smoke reads old generations that only the shared disk has", "log": "experiments/E-0194/runs/r1321/log.txt", "cmd": "env PART=RTX6000ADA,L40S EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194.sh d115cs 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run115c.sh s115c'", "code_rev": "d94fdb7926e68da6", "git": "fe6387c17", "status": "running", "note": "step 115 AP: smoke (r1320 lacked an input on gs14)", "eta": "2026-12-26T14:28"}
+{"run_id": "E-0194-r1321", "event": "started", "pid": 2197950}
+{"run_id": "E-0194-r1322", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T14:01:00", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r1322/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 0 run118.sh t118_I7", "code_rev": "", "git": "fe6387c17", "status": "running", "note": "step 118: I7 from the start, after the prompt, at the price's switch", "eta": "2026-12-26T14:37"}
+{"run_id": "E-0194-r1322", "event": "started", "pid": 2202453}
+{"run_id": "E-0194-r1322", "event": "snapshot", "code_rev": "d0af0106d69297c0"}
+{"run_id": "E-0194-r1321", "event": "where", "where": "slurm"}
+{"run_id": "E-0194-r1321", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1915313": "COMPLETED"}, "from": "slurm.json", "end": 1798261872, "start": 1798261110, "gpu_h": 0.2117}
+{"run_id": "E-0194-r1322", "event": "where", "where": "local"}
+{"run_id": "E-0194-r1322", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798262339, "from": "log", "start": 1798261260, "gpu_h": 0.2997}
+{"run_id": "E-0194-r1323", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T14:19:24", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r1323/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 0 run115c.sh bd15AP_00 bd15AP_01", "code_rev": "", "git": "fe6387c17", "status": "running", "note": "step 115 AP (static, last layers at 3 bit): bd15AP_00 bd15AP_01", "eta": "2026-12-26T15:01"}
+{"run_id": "E-0194-r1323", "event": "started", "pid": 2239564}
+{"run_id": "E-0194-r1324", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T14:19:24", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14:1"], "log": "experiments/E-0194/runs/r1324/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 1 run115c.sh bd15AP_02 bd15AP_03", "code_rev": "", "git": "fe6387c17", "status": "running", "note": "step 115 AP (static, last layers at 3 bit): bd15AP_02 bd15AP_03", "eta": "2026-12-26T15:01"}
+{"run_id": "E-0194-r1324", "event": "started", "pid": 2239589}
+{"run_id": "E-0194-r1325", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T14:19:24", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14:2"], "log": "experiments/E-0194/runs/r1325/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 2 run115c.sh bd15AP_04 bd15AP_05", "code_rev": "", "git": "fe6387c17", "status": "running", "note": "step 115 AP (static, last layers at 3 bit): bd15AP_04 bd15AP_05", "eta": "2026-12-26T15:01"}
+{"run_id": "E-0194-r1325", "event": "started", "pid": 2239607}
+{"run_id": "E-0194-r1323", "event": "snapshot", "code_rev": "d0af0106d69297c0"}
+{"run_id": "E-0194-r1326", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T14:19:25", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14:3"], "log": "experiments/E-0194/runs/r1326/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 3 run115c.sh bd15AP_06", "code_rev": "", "git": "fe6387c17", "status": "running", "note": "step 115 AP (static, last layers at 3 bit): bd15AP_06", "eta": "2026-12-26T15:01"}
+{"run_id": "E-0194-r1326", "event": "started", "pid": 2239629}
+{"run_id": "E-0194-r1324", "event": "snapshot", "code_rev": "d0af0106d69297c0"}
+{"run_id": "E-0194-r1325", "event": "snapshot", "code_rev": "b1f9b6e39e381d2c"}
+{"run_id": "E-0194-r1326", "event": "snapshot", "code_rev": "b1f9b6e39e381d2c"}
+{"run_id": "E-0194-r1327", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T14:20:12", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "on": ["gs14:3"], "log": "experiments/E-0194/runs/r1327/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 3 run114.sh t119s_I7 t119r_I7", "code_rev": "", "git": "fe6387c17", "status": "running", "note": "step 119 s, r: I7 again, rows reversed", "eta": "2026-12-26T14:44"}
+{"run_id": "E-0194-r1327", "event": "started", "pid": 2241183}
+{"run_id": "E-0194-r1328", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T14:20:13", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "on": ["gs14:2"], "log": "experiments/E-0194/runs/r1328/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 2 run118.sh t118_I7o", "code_rev": "", "git": "fe6387c17", "status": "running", "note": "step 119 o: I7 in the same order under dyn106", "eta": "2026-12-26T14:44"}
+{"run_id": "E-0194-r1328", "event": "started", "pid": 2241198}
+{"run_id": "E-0194-r1329", "exp": "E-0194", "event": "launch", "launched": "2026-12-26T14:20:13", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "on": ["gs14:0"], "log": "experiments/E-0194/runs/r1329/log.txt", "cmd": "env bash experiments/E-0194/code/gs14b.sh 0 run114.sh t119r_HXp", "code_rev": "", "git": "fe6387c17", "status": "running", "note": "step 119 r: HXp reversed", "eta": "2026-12-26T14:44"}
+{"run_id": "E-0194-r1329", "event": "started", "pid": 2241219}

@@ -1,5 +1,5 @@
 """score117.py (host): step 117, frozen reading in plan.md, written before any output of its arms; measures of score114.py and roles of role114.py, arms I55 I57 H55 H57 beside I7, HXp"""
-import io,contextlib,os,numpy as np
+import io,contextlib,os,re,numpy as np
 s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'score114.py')).read();N_="N='HXu HXp I7 G7 G8 A2 A2p DBu DBp U4S'.split()";assert N_ in s
 s=s.replace(N_,"N='HXp I7 I55 I57 H55 H57'.split()").replace("f'E-0194/b/t114_{a}_{i}.jsonl'","('E-0194/b/t117_%s_%d.jsonl' if a[1:] in('55','57') else 'E-0194/b/t114_%s_%d.jsonl')%(a,i)")
 s=s[:s.index("if 'HXu' in D:")];exec(s);assert set(N)<=set(D),'arms missing'

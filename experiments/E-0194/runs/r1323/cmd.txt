@@ -1,0 +1,1 @@
+env bash experiments/E-0194/code/gs14b.sh 0 run115c.sh bd15AP_00 bd15AP_01
