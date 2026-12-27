@@ -317,9 +317,9 @@ ZERO = {}; HL = {}; META = {}
 
 
 def lists(hl, only):
-    k = (tuple(hl.tolist()), tuple(only), str(hl.device))      # made in the first, eager step
-    if k not in HL: HL[k] = torch.tensor([h for h in k[0] if h in set(only)], dtype=hl.dtype, device=hl.device)
-    return HL[k]
+    k = (hl.data_ptr(), hl.numel(), tuple(only), str(hl.device))      # by address: reading hl on the CPU is not allowed while a CUDA graph is captured. Made in the first, eager step; hl is kept, so its address stays its own
+    if k not in HL: HL[k] = (hl, torch.tensor([h for h in hl.tolist() if h in set(only)], dtype=hl.dtype, device=hl.device))
+    return HL[k][1]
 
 
 def gate(mode, at, m, H):

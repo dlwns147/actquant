@@ -13,7 +13,7 @@ def guard():
 def load(S):
     """-> module, names of the driver with the taps on (the steps of refill162c.py's last lines)"""
     guard();import refill179w as M;d=S['driver'];M.RF.driver=d;M.plan(S);assert M.RF.MF==len(S['rows']) and M.RF.order==list(range(len(S['rows']))),'fixed texts: every row its own slot, in the order of the spec';assert not M.RF.saved and not os.environ.get('RF_SAVE')
-    t,F=M.text(d);g=vars(M);g.update(__name__='refill182_driver',__file__=F);exec(compile(t,f'refill182({d}.py)','exec'),g);M.setup(g);return M,g
+    import chk182;t,F=M.text(d);t=chk182.adapt(t);g=vars(M);g.update(__name__='refill182_driver',__file__=F);exec(compile(t,f'refill182({d}.py)','exec'),g);M.setup(g);return M,g
 def tap(g): import tap182;tap182.wrap(g);return tap182.T
 if __name__=='__main__':
     i=sys.argv.index('--driver');d=sys.argv[i+1];del sys.argv[i:i+2];S=json.load(open(sys.argv[sys.argv.index('--spec')+1]));assert S['driver']==d;M,g=load(S);T=tap(g);g['main']();assert T.done

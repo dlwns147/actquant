@@ -1,0 +1,10 @@
+graded q179b60U: 400 texts, ledger = the formula at every token, end rule 0
+STEP 179, cap .60 of the memory with nothing lowered, N8, 200 items x 2 seeds
+R ours                 right 89.8 | not ended 6.8 (full memory 0.0, at the target length 6.8) | right among ended 96.2 of 373 | mean tokens 7099 | maths 84.1 (not ended 9.3) | puzzles 94.5 (not ended 4.6) | seeds 91.5 / 88.0 | end rule 0
+PM-KVQ, state 8 bit    right 89.8 | not ended 8.0 (full memory 8.0, at the target length 0.0) | right among ended 97.6 of 368 | mean tokens 7402 | maths 83.5 (not ended 11.5) | puzzles 95.0 (not ended 5.0) | seeds 90.0 / 89.5 | end rule 0
+GGA+PW + KV 2 bit      right 37.2 | not ended 61.5 (full memory 0.0, at the target length 61.5) | right among ended 96.8 of 154 | mean tokens 11138 | maths 31.9 (not ended 65.9) | puzzles 41.7 (not ended 57.8) | seeds 35.0 / 39.5 | end rule 0
+2611.38968             right 0.0 | not ended 100.0 (full memory 0.0, at the target length 100.0) | right among ended nan of 0 | mean tokens 12288 | maths 0.0 (not ended 100.0) | puzzles 0.0 (not ended 100.0) | seeds 0.0 / 0.0 | end rule 0
+R - PM-KVQ, state 8 bit  right +0.0 [-4.3, 4.3] simultaneous | not ended -1.2 [-4.5, 2.0] | full -8.0 [-11.0, -5.2] | tokens -303.6 [-540.3, -62.9] | maths +0.5 [-6.2, 7.1] | puzzles -0.5 [-4.1, 3.2] | texts both ended 350: right 96.3 against 97.4 | right in one arm only 24 / 24
+R - GGA+PW + KV 2 bit    right +52.5 [45.7, 59.3] simultaneous | not ended -54.8 [-60.2, -49.2] | full +0.0 [0.0, 0.0] | tokens -4039.5 [-4329.4, -3758.2] | maths +52.2 [43.8, 60.7] | puzzles +52.8 [44.8, 60.5] | texts both ended 151: right 96.0 against 96.7 | right in one arm only 215 / 5
+R - 2611.38968           right +89.8 [85.5, 94.0] simultaneous | not ended -93.2 [-95.8, -90.5] | full +0.0 [0.0, 0.0] | tokens -5189.3 [-5500.0, -4880.8] | maths +84.1 [77.2, 90.0] | puzzles +94.5 [90.8, 97.7] | texts both ended 0: right nan against nan | right in one arm only 359 / 0
+one length or a pair of arms: told beside, no word

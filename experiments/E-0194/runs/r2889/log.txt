@@ -1,0 +1,33 @@
+QUEUED gs14 1798401810
+START 1798402752
+texts 32 long enough per s {1152: 32} taken 1
+0 1 rows 1 839 s peak 22 GB N [[-941.1]] state S1 by write against by read 1.0e-06 | mean S by width [0.59821, 0.190225, 0.117614, 0.029614, 0.005758] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[5.4692, 1.4032, 4.7821, 0.0, 0.0], [1.5386, 0.3045, 1.1406, 0.0, 0.0]]
+ok
+s0_0-1 ok
+== replay181 against the same batch
+cut 1152 log p of the drawn labels, largest relative difference 1.8e-03
+  S1 2 bit: r 0.93507, energy ratio 1.0174, relative rms 0.3622 MISS
+  S1 3 bit: r 0.92237, energy ratio 1.0361, relative rms 0.3979 MISS
+  S1 4 bit: r 0.74806, energy ratio 1.5161, relative rms 0.8209 MISS
+  S1 6 bit: r 0.86107, energy ratio 0.9317, relative rms 0.5191 MISS
+  S1 8 bit: r 0.89381, energy ratio 0.9527, relative rms 0.4558 MISS
+  I after the cut 2 bit: r 0.99974, energy ratio 0.9953, relative rms 0.0228 
+  I after the cut 3 bit: r 0.99961, energy ratio 0.9904, relative rms 0.0270 
+  I after the cut 4 bit: r 0.99916, energy ratio 1.0752, relative rms 0.0550 MISS
+  I after the cut 6 bit: r 0.99787, energy ratio 1.0414, relative rms 0.0657 
+  I after the cut 8 bit: r 0.99945, energy ratio 1.0032, relative rms 0.0301 
+REPLAY181 PARITY FAIL
+== price164h batch 1 against its own file of 6 rows
+N -941.1013793945312 -936.965087890625
+st_S1 0 r 0.59846 energy 1.2062
+st_S1 1 r 0.47386 energy 0.8349
+st_S1 2 r 0.37848 energy 0.8976
+st_S1 3 r 0.61532 energy 1.1157
+st_S1 4 r 0.67860 energy 1.1145
+st_I 0 r 0.99613 energy 0.8894
+st_I 1 r 0.99319 energy 1.1296
+st_I 2 r 0.99034 energy 0.8861
+st_I 3 r 0.99752 energy 1.0899
+st_I 4 r 0.99632 energy 1.0966
+part s0_0-1_b1 rc 0
+EXIT 0 1798403620

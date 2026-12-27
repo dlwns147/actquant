@@ -1,1 +1,20 @@
 QUEUED gs14 1798399887
+START 1798401211
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+texts 32 taken 1 cuts [1152] pieces (0, 64, 256, 1024, 2048)
+0 1 370 s peak 30 GB N [[[-18.4, -78.6, -334.6, -511.2]]] | mean (e)^2 of a head by width, summed over pieces [0.7085070013999939, 0.18817199766635895, 0.1487780064344406, 0.028510000556707382, 0.005224000196903944]
+p181_smoke ok
+cut 1152 log p of the drawn labels, largest relative difference 6.3e-03
+  S1 2 bit: r 0.56262, energy ratio 1.2273, relative rms 0.9903 MISS
+  S1 3 bit: r 0.49692, energy ratio 0.8650, relative rms 0.9699 MISS
+  S1 4 bit: r 0.59485, energy ratio 1.3608, relative rms 0.9861 MISS
+  S1 6 bit: r 0.63863, energy ratio 1.0395, relative rms 0.8593 MISS
+  S1 8 bit: r 0.66034, energy ratio 1.0619, relative rms 0.8369 MISS
+  I after the cut 2 bit: r 0.99627, energy ratio 0.8852, relative rms 0.1024 MISS
+  I after the cut 3 bit: r 0.99134, energy ratio 1.1187, relative rms 0.1415 MISS
+  I after the cut 4 bit: r 0.99383, energy ratio 0.9527, relative rms 0.1093 
+  I after the cut 6 bit: r 0.99645, energy ratio 1.1350, relative rms 0.1049 MISS
+  I after the cut 8 bit: r 0.99638, energy ratio 1.1001, relative rms 0.0925 MISS
+REPLAY181 PARITY FAIL
+part smoke rc 1
+EXIT 1 1798401606

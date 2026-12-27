@@ -1,0 +1,32 @@
+QUEUED gs14 1798402589
+START 1798403557
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[refill] 18 rows in 18 slots: 1535 steps, occupancy 1.000, 27648 tokens, 113 tokens/s; prompts of refills 0 s
+[r157] 2 texts, 18 rows, 1535 steps; mean KL x 1,000 by arm {'REF': 0.0, 'F60': 0.499, 'R60': 1.151, 'Q60': 0.907, 'A60': 0.906, 'F50': 0.634, 'R50': 2.984, 'Q50': 2.384, 'A50': 2.492} ; records complete
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 26721 V tokens left it one by one; 1280 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 18
+[w179] memory: torch peak from the decode slice on 14.07 GiB | ledger: largest row 33276000 B, the 18 largest rows together 0.42 GiB | not packed: KV values lie in BF16 arenas of 1.12 GiB, engine 3-bit arena (unused) 0.23, ring of 256 0.14
+[chk182] 7078 samples x 32 heads: values read != codes x half(s (1 + x)): 0 of 3710910464; heads outside the rounding bound 0; largest miss / bound 0.860; over the old limit 2e-3: 7, largest miss elsewhere 2.0e-03
+[chk182] row 3 tokens 486 head 31 store 2: energy 8.36e-16 = 8.7e-08 of its median; slope 0.981463 want 0.978810 bound 7.6e-03; largest scale 1.44e-05 = 241 FP16 steps, 122 of 128 scales unchanged
+[chk182] row 3 tokens 488 head 31 store 2: energy 8.61e-19 = 8.9e-11 of its median; slope 0.981263 want 0.978810 bound 3.8e-02; largest scale 2.92e-06 = 49 FP16 steps, 126 of 128 scales unchanged
+[chk182] row 3 tokens 492 head 31 store 2: energy 8.95e-21 = 9.3e-13 of its median; slope 1.000000 want 0.978810 bound 1.5e-01; largest scale 7.15e-07 = 12 FP16 steps, 128 of 128 scales unchanged
+[chk182] row 4 tokens 492 head 12 store 2: energy 2.71e-17 = 7.1e-09 of its median; slope 0.943780 want 0.940753 bound 2.5e-02; largest scale 3.28e-06 = 55 FP16 steps, 110 of 128 scales unchanged
+[chk182] row 3 tokens 496 head 31 store 2: energy 1.07e-17 = 1.1e-09 of its median; slope 0.986337 want 0.978810 bound 3.2e-02; largest scale 3.40e-06 = 57 FP16 steps, 126 of 128 scales unchanged
+[chk182] row 12 tokens 504 head 31 store 2: energy 1.28e-18 = 1.0e-07 of its median; slope 0.982754 want 0.978810 bound 3.3e-02; largest scale 3.16e-06 = 53 FP16 steps, 126 of 128 scales unchanged
+[chk182] row 12 tokens 508 head 31 store 2: energy 1.29e-21 = 1.0e-10 of its median; slope 1.000000 want 0.978810 bound 2.0e-01; largest scale 3.58e-07 = 6 FP16 steps, 128 of 128 scales unchanged
+[j149] head-writes under the extra loss: first store 14608945, second 1900569, middle [1130641, 885952, 1033189, 1660544], as counted in the graph for every head: True; rows whose thinking ended 0 of 18; matrix read by the kernel = stored x (1 + x) in 7078 samples with the loss (largest difference of slope 2.1e-02, smallest slope 0.9449), = stored in 0 without
+[s159] 18 rows, 382 conversions of head groups; heads that arrived in the last / middle stores [6, 4, 3, 2]: [2403, 3819, 3258, 2787, 2034]; writes by the kernels, stores first / last / middle [14608945, 1900569, 1130641, 885952, 1033189, 1660544] head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 68157440 values
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 216 times; ALL CHECKS PASS
+[verify179] s182b: bytes and widths = the table at all 27630 row-tokens, never over the cap; 0 of 18 rows ended by full memory: PASS
+[mk182] s182b: every path = REF bit for bit before its first lowering (256 to 512 cached tokens), off it afterwards: PASS
+s182b SMOKE PASS
+part s182b rc 0
+EXIT 0 1798403824

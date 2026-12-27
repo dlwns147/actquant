@@ -1,0 +1,2 @@
+Method: When a recurrent-state head is lowered in bits during generation, its forgetting rate is chosen again together with the width: for every head and width the decay correction that minimises the KL over the original model's own whole texts, trading rounding noise that accumulates in the state against old content that is lost; the pair (width, forgetting) is one move, priced per freed byte in one queue with KV-cache heads under a fixed memory cap.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

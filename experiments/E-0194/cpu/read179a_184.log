@@ -1,0 +1,27 @@
+a missing part -> NOT COMPLETE, nothing is read: ['q179a60U1']
+no end rule -> 60 a R: end rule not run (3 texts): gr179a.sh end 60 a R, then run179w.sh e179a60R
+e179a60R: 3 of 400 ended inside the thinking
+e179a60P: 0 of 400 ended inside the thinking, nothing to run
+e179a60G: 0 of 400 ended inside the thinking, nothing to run
+e179a60U: 0 of 400 ended inside the thinking, nothing to run
+e179a60V: 10 of 400 ended inside the thinking
+graded q179a60R: 400 texts, ledger = the formula at every token, end rule 3
+graded q179a60P: 400 texts, ledger = the formula at every token, end rule 0
+graded q179a60G: 400 texts, ledger = the formula at every token, end rule 0
+graded q179a60U: 400 texts, ledger = the formula at every token, end rule 0
+graded q179a60V: 400 texts, ledger = the formula at every token, end rule 10
+STEP 179, cap .60 of the memory with nothing lowered, N4, 200 items x 2 seeds
+  N4, 2611.38968 U = KV 2 + state 6 bit: right 0.0 (maths 0.0, puzzles 0.0), not ended 100.0, full memory 98.5, mean tokens 5063; R - U +98.2 [96.8, 99.5]
+  N4, 2611.38968 V = KV 2 + state 4 bit: right 82.8 (maths 98.0, puzzles 80.6), not ended 17.0, full memory 0.0, mean tokens 3081; R - V +15.5 [11.8, 19.5]
+  the rival for N4 is V = state 4 bit, the one with more right answers (0 against 331 of 400)
+R ours                 right 98.2 | not ended 1.5 (full memory 0.0, at the target length 1.5) | right among ended 99.7 of 394 | mean tokens 2269 | maths 100.0 (not ended 0.0) | puzzles 98.0 (not ended 1.7) | seeds 97.5 / 99.0 | end rule 3
+PM-KVQ, state 8 bit    right 79.5 | not ended 20.5 (full memory 20.5, at the target length 0.0) | right among ended 100.0 of 318 | mean tokens 2491 | maths 82.0 (not ended 18.0) | puzzles 79.1 (not ended 20.9) | seeds 77.0 / 82.0 | end rule 0
+GGA+PW + KV 2 bit      right 11.8 | not ended 88.2 (full memory 0.0, at the target length 88.2) | right among ended 100.0 of 47 | mean tokens 4919 | maths 42.0 (not ended 58.0) | puzzles 7.4 (not ended 92.6) | seeds 11.5 / 12.0 | end rule 0
+2611.38968 (N4: V)     right 82.8 | not ended 17.0 (full memory 0.0, at the target length 17.0) | right among ended 99.7 of 332 | mean tokens 3081 | maths 98.0 (not ended 2.0) | puzzles 80.6 (not ended 19.1) | seeds 81.5 / 84.0 | end rule 10
+R - PM-KVQ, state 8 bit  right +18.8 [13.0, 24.5] simultaneous | not ended -19.0 [-23.8, -14.2] | full -20.5 [-25.2, -15.8] | tokens -221.2 [-317.0, -123.9] | maths +18.0 [7.7, 30.0] | puzzles +18.9 [13.8, 24.0] | texts both ended 315: right 100.0 against 100.0 | right in one arm only 78 / 3
+R - GGA+PW + KV 2 bit    right +86.5 [81.5, 91.5] simultaneous | not ended -86.8 [-90.5, -82.5] | full +0.0 [0.0, 0.0] | tokens -2649.4 [-2768.5, -2525.9] | maths +58.0 [43.2, 72.7] | puzzles +90.6 [86.6, 94.2] | texts both ended 47: right 100.0 against 100.0 | right in one arm only 346 / 0
+R - 2611.38968 (N4: V)   right +15.5 [10.7, 20.3] simultaneous | not ended -15.5 [-19.5, -11.8] | full +0.0 [0.0, 0.0] | tokens -811.7 [-951.7, -674.8] | maths +2.0 [0.0, 6.8] | puzzles +17.4 [13.1, 22.0] | texts both ended 330: right 100.0 against 99.7 | right in one arm only 64 / 2
+one length or a pair of arms: told beside, no word
+{'R': 98.25, 'P': 79.5, 'G': 11.75, 'U': 82.75}
+on record {'R': 98.25, 'P': 79.5, 'G': 11.75, 'V': 82.75}
+read179a TEST PASS

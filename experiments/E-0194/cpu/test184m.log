@@ -1,0 +1,10 @@
+[mk179] m_a.jsonl: bytes and widths = the formula at all 5466 row-tokens, never over the cap; 1 of 12 rows ended by full memory, each at the last token that fits: PASS
+[test184] m: 3 slots = 12 slots, 41 states and caches, 38 record arrays: the same PASS
+[test184] m: 3 slots = killed and started again, 41 states and caches, 38 record arrays: the same PASS
+[test184] m: against arm P's own run: bytes, widths, tokens, records at 5466 row-tokens and stored KV at 41 block ends: the same PASS
+[test184] m: 1935 head-writes against arm R's own step (row 2: R lowers 9 heads a layer before write 5, only heads still at 8 bit are looked at from there): 0 differ in codes, scales, queue or read value; prompt: 0 of 9 differ (scale 'ph' of U8a up to 1.7e-01 off 1): PASS
+[j166] codec quad + RSR + constants U8a, U8a while the extra loss is on (heads that differ 0); extra loss A2F: 187 heads, sum -8.21 a row, off at a row's own </think>
+[j166] writes under the extra loss and under U8a: 4456, as counted in the graph in all 24 layers: True; rows whose thinking ended 3 of 12; matrix read = stored x (1 + x) in 1143 samples (largest difference 6.2e-05, smallest slope 0.9451), = stored in 262 without
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 41 times; ALL CHECKS PASS
+[test184] m ALL PASS
+rc 0

@@ -1,0 +1,194 @@
+QUEUED gs14 1798400842
+START 1798401475
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+NVIDIA L40S
+[path] 60 rows, 50 writes, 2089 moves; heads by store at the end [444, 773, 149, 169, 188, 197]; writes and guard hits a store [(32500, 8973), (24390, 4037), (7355, 2094), (8060, 1596), (9420, 1369), (9475, 241)]; writes under the loss 46400: 0 of 18261106400 bytes differ {} (121 s)
+[row] 60 rows, 30 writes, 8 bit: 0 of 8470179840 bytes differ {}; writes, guard hits [54720.0, 13457.0] (81 s)
+[row] 60 rows, 30 writes, 6 bit: 0 of 8234250240 bytes differ {}; writes, guard hits [54720.0, 13117.0] (85 s)
+[row] 60 rows, 30 writes, 4 bit: 0 of 7998320640 bytes differ {}; writes, guard hits [54720.0, 9646.0] (85 s)
+[row] 60 rows, 30 writes, 3 bit: 0 of 7880355840 bytes differ {}; writes, guard hits [54720.0, 5600.0] (83 s)
+[row] 60 rows, 30 writes, 2 bit: 0 of 7806627840 bytes differ {}; writes, guard hits [54720.0, 127.0] (87 s)
+/usr/local/lib/python3.12/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+[speed] path, 50 rows, before 180: 44.1 ms a step; launches 3148; [('_sts', 17.31, 264), ('_comp', 9.72, 240), ('_rsr', 8.96, 240), ('_m0', 3.71, 240), ('void at::native::vectorized_', 1.05, 288), ('void at::native::unrolled_el', 0.59, 144), ('void at::native::index_eleme', 0.58, 144)]
+[speed] path, 50 rows, 180: 31.6 ms a step; launches 2665; [('_k2', 16.47, 240), ('_k1', 10.7, 240), ('void at::native::vectorized_', 1.06, 288), ('void at::native::unrolled_el', 0.63, 144), ('void at::native::index_eleme', 0.58, 144), ('void at::native::elementwise', 0.38, 144), ('void at::native::vectorized_', 0.32, 287)]
+/usr/local/lib/python3.12/dist-packages/torch/cuda/graphs.py:126: UserWarning: The CUDA Graph is empty. This usually means that the graph was attempted to be captured on wrong device or stream. (Triggered internally at /pytorch/aten/src/ATen/cuda/CUDAGraph.cpp:147.)
+  super().capture_end()
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/gpu183.py", line 150, in <module>
+    if not CPU: speed(50,False);torch.cuda.empty_cache();speed(100,False);torch.cuda.empty_cache();speed(100,True)
+                ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/gpu183.py", line 126, in speed
+    with torch.cuda.graph(gr): step()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/gpu183.py", line 123, in step
+    (S158.step183 if nm=='183' else OLD)(*a)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/state183.py", line 73, in step_
+    for w, ks, only in (*mids(j), (W, 1, None)): N['direct'] += 1; go(w.L[j], w.d[j], inp, o, Y, w.d[j]['mode'], T, ks, R.TT, j, w.co[j], w.cs[j], w.kap, w.tau, ut, w.st[j], BN.LAM, R.DM, PER, l2, Hk, MM, only, loss(ks, j))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/state183.py", line 35, in go
+    for f, g, a, k in Q.launches(L, d, inp, o, scratch(mode.shape[0], L.H, mode.device), Y, mode, at, ks, tt, ly, co, cs, kap, tau, ut, st, lam, dm, per, l2, Hk, M, last(ly), only, loss): N['launches'] += 1; f[g](*a, **k)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/kern183.py", line 341, in launches
+    if only is not None: hl = lists(hl, only)
+                              ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/kern183.py", line 320, in lists
+    k = (tuple(hl.tolist()), tuple(only), str(hl.device))      # made in the first, eager step
+               ^^^^^^^^^^^
+RuntimeError: Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned. Please use tensor.pin_memory() or allocate the tensor with pin_memory=True.
+gpu183 FAIL
+part unit183 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (13248, 6464) = 0.057 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+[refill] 16 rows in 8 slots: 1998 steps, occupancy 0.819, 13103 tokens, 131 tokens/s; prompts of refills 4 s
+[w179] KVSIGN 0; window: K n % 128, V 128 tokens; 12932 V tokens left it one by one; 916 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9953; rows ended by full memory 0 of 16
+[pkv179k] pools 58.1 MiB for 8 rows (7.26 a row), least free pages (code, side) [1088, 384] of [13248, 6464]; held now 53.4 MiB; beside it table 0.19, exact first tokens 0.25 MiB; BF16 arenas would be 512 MiB
+[p163] packed store, 16 rows x 2048 tokens: allocated before the slice 9.69, peak from there on 10.98 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.98 GiB (weights in it) | ledger: largest row 26493024 B, the 8 largest rows together 0.20 GiB | allocated: KV pages 0.06 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.000, engine arena left 0.006
+[j107] check attention against dense torch, rows with 2-bit blocks: 4376 times, largest relative error 1.56e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 104 times, largest relative error 1.31e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check pkv179k new K block: pages = its codes: 102 times, largest relative error 0.00e+00, bit for bit 102
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 458 times, largest relative error 0.00e+00, bit for bit 458
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 458 times, largest relative error 0.00e+00, bit for bit 458
+[j107] check w179 bytes held, counted token by token, <= the ledger: 13087 times, largest relative error 0.00e+00, bit for bit 13087
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 102 times; ALL CHECKS PASS
+[mk179] n183_s179kp.jsonl: bytes and widths = the formula at all 13087 row-tokens, never over the cap; 0 of 16 rows ended by full memory, each at the last token that fits: PASS
+[k183] coded writes: kern183.py, two launches a width class and store
+[k183] launched by python: {'fused': 0, 'fused_row': 48, 'old': 0, 'f32': 48, 'launches': 144, 'direct': 0}
+[cmp180] 16 rows, 13103 tokens, 288 fields, differ 0 []; step records: largest distance 0.0, unequal 0 of 65435
+[cmp180] .cmp.npz arrays 7 differ [] crc of codes, scales, queue -
+[cmp180] .j107.npz arrays 19 differ [] crc of codes, scales, queue -
+[cmp180] .ph.npz arrays 1 differ [] crc of codes, scales, queue -
+[cmp180] .rsr.npz arrays 6 differ [] crc of codes, scales, queue -
+[cmp180] .w179.npz arrays 6 differ [] crc of codes, scales, queue -
+cmp180 PASS
+n183_s179kp PASS
+part n183_s179kp rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (22675, 6464) = 0.093 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+[refill] 16 rows in 8 slots: 1998 steps, occupancy 0.831, 13300 tokens, 45 tokens/s; prompts of refills 4 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 13131 V tokens left it one by one; 892 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 16
+[pkv179k] pools 94.9 MiB for 8 rows (11.86 a row), least free pages (code, side) [382, 384] of [22675, 6464]; held now 93.0 MiB; beside it table 0.19, exact first tokens 0.03 MiB; BF16 arenas would be 512 MiB
+[p163] packed store, 16 rows x 2048 tokens: allocated before the slice 10.04, peak from there on 11.50 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.50 GiB (weights in it) | ledger: largest row 27710048 B, the 8 largest rows together 0.20 GiB | allocated: KV pages 0.09 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.000, engine arena left 0.006
+[j107] check attention against dense torch, rows with 2-bit blocks: 4376 times, largest relative error 1.97e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 104 times, largest relative error 8.98e-05
+[j107] check attention of rows without a 2-bit block = the engine, bits: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 37 times, largest relative error 0.00e+00, bit for bit 37
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 26 times, largest relative error 0.00e+00, bit for bit 26
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 38 times, largest relative error 0.00e+00, bit for bit 38
+[j107] check pkv179k new K block: pages = its codes: 104 times, largest relative error 0.00e+00, bit for bit 104
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 446 times, largest relative error 0.00e+00, bit for bit 446
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 136 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 446 times, largest relative error 0.00e+00, bit for bit 446
+[j107] check w179 bytes held, counted token by token, <= the ledger: 13284 times, largest relative error 0.00e+00, bit for bit 13284
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 38 times, largest relative error 0.00e+00, bit for bit 38
+[j107] check pkv179k new K block: pages = its codes: 104 times, largest relative error 0.00e+00, bit for bit 104
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check state head: codes = those of the whole conversion, whatever the other heads hold, bytes: 4908 times, largest relative error 0.00e+00, bit for bit 4908
+[j107] check state heads left alone at a conversion, and all other rows = before; the other stores not written, bytes: 4908 times, largest relative error 0.00e+00, bit for bit 4908
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 446 times, largest relative error 0.00e+00, bit for bit 446
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 136 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 446 times, largest relative error 0.00e+00, bit for bit 446
+[j107] check w179 bytes held, counted token by token, <= the ledger: 13284 times, largest relative error 0.00e+00, bit for bit 13284
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 104 times; FAIL (output written), 1: [('graph', {'captured': 0, 'failed': "RuntimeError('Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned. Please use tensor.pin_memory() or allocate the tensor with pin_memory=True.')", 'replays': 0})]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go183.py", line 16, in <module>
+    sys.argv = sys.argv[1:]; __file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[0]); exec(compile(open(__file__).read(), __file__, 'exec'), globals())
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint179w.py)", line 433, in main
+  File "refill162c(joint179w.py)", line 373, in finish
+AssertionError
+[d170] DM 1 joins {"rows": 16, "layers_checked": 384} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k183] launched by python: {'fused': 47952, 'fused_row': 0, 'old': 0, 'f32': 47952, 'launches': 871128, 'direct': 239761, 'loss_in_kernel': 1}
+[k183] coded writes: kern183.py, two launches a width class and store
+[k183] launched by python: {'fused': 47952, 'fused_row': 0, 'old': 0, 'f32': 47952, 'launches': 871128, 'direct': 239761, 'loss_in_kernel': 1}
+[cmp180] 16 rows, 13300 tokens, 288 fields, differ 0 []; step records: largest distance 0.0, unequal 0 of 66420
+[cmp180] .cmp.npz arrays 7 differ [] crc of codes, scales, queue -
+[cmp180] .j107.npz arrays 19 differ [] crc of codes, scales, queue -
+[cmp180] .loss.npz arrays 6 differ [] crc of codes, scales, queue -
+[cmp180] .ph.npz arrays 2 differ [] crc of codes, scales, queue -
+[cmp180] .rsr.npz arrays 6 differ [] crc of codes, scales, queue -
+[cmp180] .s159.npz arrays 9 differ [] crc of codes, scales, queue (0,)
+[cmp180] .u164.npz arrays 3 differ [] crc of codes, scales, queue -
+[cmp180] .w179.npz arrays 6 differ [] crc of codes, scales, queue -
+cmp180 PASS
+n183_s179w FAIL
+part n183_s179w rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (20820, 6464) = 0.086 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 654, in forward
+    core_attn_out, last_recurrent_state = torch_recurrent_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/state98f.py", line 261, in fn
+    try: return s._decode_op(cur, args, kw)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98k.py", line 47, in _decode_op
+    return s._fused(args, kw)
+           ^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0180/eng/e126/engine98y.py", line 150, in _fused_y
+    ls126.step_ls(GS, s, j, qc, kc, vc, gc, bc, o, L, d, SS, l2, m, Hh, Hk, DK, DV, SF.M_PW, NW, NWC, PER)
+  File "refill162c(joint179.py)", line 392, in step_l
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/state183.py", line 72, in step_
+    Y, inp, ut = C.BUF['Y'], (qc, kc, vc, gc, bc), BN.S.ut[j]; T = table(j)
+                                                                   ^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/state183.py", line 112, in <lambda>
+    if m is not None and not hasattr(m, 'step183'): m.step183 = m.step158 = direct(m, lambda j: (), lambda j: m.X.hb[j].view(torch.uint8)); take(m)
+                                                                                                              ^^^
+AttributeError: 'NoneType' object has no attribute 'X'
+[d170] DM 1 joins {"rows": 8, "layers_checked": 192} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k183] launched by python: {'fused': 0, 'fused_row': 0, 'old': 0, 'f32': 0, 'launches': 0, 'direct': 0, 'loss_in_kernel': 1}
+[k183] coded writes: kern183.py, two launches a width class and store
+[k183] launched by python: {'fused': 0, 'fused_row': 0, 'old': 0, 'f32': 0, 'launches': 0, 'direct': 0, 'loss_in_kernel': 1}
+n183_s179kj FAIL
+part n183_s179kj rc 1
+EXIT 1 1798402695

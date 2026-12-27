@@ -1,1 +1,48 @@
 QUEUED gs14 1798399757
+START 1798401139
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 6144 tokens, pages (569344, 284672) = 2.443 GiB (the most the 100 hungriest rows can hold together) in place of 18.8 GiB BF16
+[refill] 200 rows in 100 slots: 8249 steps, occupancy 0.590, 486679 tokens, 320 tokens/s; prompts of refills 38 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 484991 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 32 of 200
+[pkv179k] pools 2502.0 MiB for 100 rows (25.02 a row), least free pages (code, side) [183680, 91840] of [569344, 284672]; held now 1694.8 MiB; beside it table 7.06, exact first tokens 0.03 MiB; BF16 arenas would be 19200 MiB
+[p163] packed store, 200 rows x 6144 tokens: allocated before the slice 12.09, peak from there on 19.82 GiB (model load 17.43)
+[pkv179k] memory: torch peak from the decode slice on 19.82 GiB (weights in it) | ledger: largest row 34275328 B, the 100 largest rows together 2.49 GiB | allocated: KV pages 2.44 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.007, engine arena left 0.079
+[j107] check pkv179k new K block: pages = its codes: 39 times, largest relative error 0.00e+00, bit for bit 39
+[w179] row 75 s2m306035_79a50U2: memory full, ends with 5119 cached tokens; ledger 30736384 of 31121456, the next block does not fit
+[w179] row 31 s2fz187223_79a50U2: memory full, ends with 5631 cached tokens; ledger 33095680 of 33480752, the next block does not fit
+[br185] 1482s steps 8030 live 1 5.57 steps/s, last minute 5.86, waiting 0
+[w179] row 8 s2m305675_79a50U2: memory full, ends with 5119 cached tokens; ledger 30736384 of 31121456, the next block does not fit
+[refill] 200 rows in 100 slots: 8249 steps, occupancy 0.590, 486679 tokens, 320 tokens/s; prompts of refills 38 s
+[br185] done {"wall": 1519.5065796375275, "steps": 8249, "rows": 200, "MF": 100, "Tmax": 6144, "gpu": "NVIDIA L40S", "peak_gib": 19.822667598724365, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 8248}, "hook": false}
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 484991 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 32 of 200
+[pkv179k] pools 2502.0 MiB for 100 rows (25.02 a row), least free pages (code, side) [183680, 91840] of [569344, 284672]; held now 1694.8 MiB; beside it table 7.06, exact first tokens 0.03 MiB; BF16 arenas would be 19200 MiB
+[p163] packed store, 200 rows x 6144 tokens: allocated before the slice 12.09, peak from there on 19.82 GiB (model load 17.43)
+[pkv179k] memory: torch peak from the decode slice on 19.82 GiB (weights in it) | ledger: largest row 34275328 B, the 100 largest rows together 2.49 GiB | allocated: KV pages 2.44 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.007, engine arena left 0.079
+[j166u] {'b': 2, 'kv': 2, 'ef': 0}: state 3538944 B, levels of the stored state counted 34 times
+[cmp191] HX1017_u2: head-writes 0; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[j107] SPs: rows 200, largest ledger 34275328 B (budget 31121456 to 34660400; largest share 0.9889), first 2-bit block 702 [128, 839], 2-bit blocks at the end 19 [5, 45] of 19 [5, 45]
+[j107] check pkv179k new K block: pages = its codes: 39 times, largest relative error 0.00e+00, bit for bit 39
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 198 times; FAIL (output written), 4: [('stored blocks', 57, 32, 32), ('state levels', 23, 128), ('state levels', 23, 128), ('stored blocks', 66, 32, 32)]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint179u.py)", line 303, in main
+  File "refill162c(joint179u.py)", line 292, in finish
+AssertionError
+[d170] DM 1 joins {"rows": 200, "layers_checked": 4800} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+q179a50U1 FAIL
+tar: E-0191/logs/q179a50U1.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179a50U1 rc 1
+EXIT 1 1798402681

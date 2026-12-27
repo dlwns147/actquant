@@ -1,0 +1,1 @@
+env bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh '{gpu}' run183.sh unit183 n183_s179kj n183_s179kp n183_s179w

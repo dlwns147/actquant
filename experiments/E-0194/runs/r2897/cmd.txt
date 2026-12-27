@@ -1,0 +1,1 @@
+env bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14p.sh '{gpu}' run186.sh f186_ c0-2

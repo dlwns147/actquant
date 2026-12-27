@@ -1,1 +1,40 @@
 QUEUED gs14 1798400567
+START 1798401283
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 216 times; FAIL (output written), 1: [('matrix read against 1 + x', np.float64(0.02119002677500248), None)]
+AssertionError
+[j107] check attention against dense torch, rows without 2-bit blocks: 360 times, largest relative error 9.45e-05
+[j107] check attention of rows without a 2-bit block = the engine, bits: 40 times, largest relative error 0.00e+00, bit for bit 40
+[j107] check state head: codes = those of the whole conversion, whatever the other heads hold, bytes: 6001 times, largest relative error 0.00e+00, bit for bit 6001
+[j107] check state heads left alone at a conversion, and all other rows = before; the other stores not written, bytes: 6001 times, largest relative error 0.00e+00, bit for bit 6001
+[j107] check w179 K to 2 bit: stored = coded values, other heads and exact tokens untouched, levels counted: 151 times, largest relative error 0.00e+00, bit for bit 151
+[j107] check w179 K to 3 bit: stored = coded values, other heads and exact tokens untouched, levels counted: 270 times, largest relative error 0.00e+00, bit for bit 270
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 640 times, largest relative error 0.00e+00, bit for bit 640
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 252 times, largest relative error 0.00e+00
+[j107] check w179 V to 2 bit: stored = coded values, other heads and exact tokens untouched, levels counted: 214 times, largest relative error 0.00e+00, bit for bit 214
+[j107] check w179 V to 3 bit: stored = coded values, other heads and exact tokens untouched, levels counted: 236 times, largest relative error 0.00e+00, bit for bit 236
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 640 times, largest relative error 0.00e+00, bit for bit 640
+[j107] check w179 bytes held, counted token by token, <= the ledger: 27630 times, largest relative error 0.00e+00, bit for bit 27630
+[j107] check w179 prompt K: stored = its codes, exact tail kept: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] check w179 prompt V: stored = its codes, exact tail kept: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 216 times; FAIL (output written), 1: [('matrix read against 1 + x', np.float64(0.02119002677500248), None)]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill182.py", line 19, in <module>
+    i=sys.argv.index('--driver');d=sys.argv[i+1];del sys.argv[i:i+2];S=json.load(open(sys.argv[sys.argv.index('--spec')+1]));assert S['driver']==d;M,g=load(S);T=tap(g);g['main']();assert T.done
+                                                                                                                                                                        ^^^^^^^^^^^
+  File "refill182(joint179w.py)", line 433, in main
+  File "tap182(tap157.py)", line 75, in fin
+  File "refill182(joint179w.py)", line 373, in finish
+AssertionError
+[d170] DM 1 joins {"rows": 18, "layers_checked": 432} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+s182 FAIL
+part s182 rc 1
+EXIT 1 1798401490

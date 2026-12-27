@@ -1,0 +1,3 @@
+[verify179] s182: bytes and widths = the table at all 27630 row-tokens, never over the cap; 0 of 18 rows ended by full memory: PASS
+[mk182] s182: every path = REF bit for bit before its first lowering (256 to 512 cached tokens), off it afterwards: PASS
+rc 0

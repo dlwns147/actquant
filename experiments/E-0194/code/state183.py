@@ -109,7 +109,7 @@ def stepN(S9):
 
 def drivers():
     m = sys.modules.get('state158')
-    if m is not None and not hasattr(m, 'step183'): m.step183 = m.step158 = direct(m, lambda j: (), lambda j: m.X.hb[j].view(torch.uint8)); take(m)
+    if m is not None and not hasattr(m, 'step183'): m.step183 = m.step158 = direct(m, lambda j: (), lambda j, m=m: m.X.hb[j].view(torch.uint8)); take(m)
     m = sys.modules.get('state179')
     if m is not None and not hasattr(m, 'step183'): m.step183 = m.step159 = stepN(m); take(m)
 

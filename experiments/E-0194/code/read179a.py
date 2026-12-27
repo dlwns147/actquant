@@ -1,5 +1,5 @@
 """read179a.py (container aqrl_e187, CPU; from the host: gr179a.sh): end rule, grading and the FROZEN READING of step 179 (plan.md). Written before any score of these arms was seen
-  end RATIO CLASS [ARMS]     RATIO 60 | 50 | 70, CLASS a N4 | b N8 | c N16, ARMS default R,P,G,U. Texts that stopped by themselves inside the thinking: the stop token becomes </think> and the model writes on, under the arm's own memory rule -> spec e179<class><ratio><arm> (both seeds), run by run179w.sh; none = nothing to run
+  end RATIO CLASS [ARMS]     RATIO 60 | 50 | 70, CLASS a N4 | b N8 | c N16, ARMS default R,P,G,U; also Q, N, M (PM-KVQ on a plain 8-bit state; on R's 8-bit state), Z (R without added forgetting, --arms R,Z,P). Texts that stopped by themselves inside the thinking: the stop token becomes </think> and the model writes on, under the arm's own memory rule -> spec e179<class><ratio><arm> (both seeds), run by run179w.sh; none = nothing to run
   grade RATIO CLASS [ARMS]   bytes and widths against the formula at every token (mk179.py | verify179.py), prompts, seeds, limits against the spec, then score169.py -> results/pu_q179.. (N16 pu24_: maths scored with its own limit 24,576, score169.py passes 16,384). Prints no score
   read RATIO [CLASS] [--lead R] [--arms R,P,G,U]   refuses until every part, end-rule run and grade of EVERY arm (and class) is whole. RATIO alone = the three lengths pooled = the frozen reading; with a class = that length, told beside, NO word
   At .60, N4 the published uniform cell has two arms: U = KV 2 + state 6 bit (least loss, but it stops up to 128 tokens before the limit), V = KV 2 + state 4 bit (least loss that reaches 5,120; partner p93, set before any score). end, grade take both; read prints both, and the rival of the words is, for N4, the one with more right answers (a tie: U). Picked on the same answers, so it can only favour the rival
@@ -12,7 +12,7 @@ right among ended: two arms end different texts, so the number on the texts BOTH
 import os,sys,json,subprocess,collections,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.append(HERE);A='/SSD/actquant_rloop/';ALT=os.environ.get('READ179_DIR');SP,E=(ALT+'/specs/',ALT+'/b/') if ALT else (A+'E-0191/specs/',A+'E-0194/b/');RES=E+'results/'
 CL=dict(a=('N4',5120,50),b=('N8',12288,50),c=('N16',24576,25));SIDE=('.info.json','.j107.npz','.w179.npz');STOP=(248046,248044)
-NAME=dict(R='R ours',Q='Q ours, path',F='F ours, path + floor',L='L state last',P='PM-KVQ, state 8 bit',G='GGA+PW + KV 2 bit',U='2611.38968',V='2611.38968, V')
+NAME=dict(R='R ours',Q='Q ours, path',F='F ours, path + floor',L='L state last',P='PM-KVQ, state 8 bit',G='GGA+PW + KV 2 bit',U='2611.38968',V='2611.38968, V',N='PM-KVQ, plain 8 bit',M='PM-KVQ, 8 bit, law R',Z='Z ours, nothing added')      # N, M: step 184 (joint184.py), Z: step 185 (joint185.py: R with the original's write law), rows beside; the words' rivals stay P, G, U
 def slim(f):
     import mk107;return mk107.slim(f)
 def te():
@@ -52,7 +52,7 @@ def grade(r,c,a):
     from transformers import AutoTokenizer
     V=both(r,c,a);I=inside(V);n=endn(r,c,a);Z={}
     if I:
-        if not(os.path.exists(SP+n+'.json') and whole(n)): sys.exit(f'{r} {c} {a}: end rule not run ({len(I)} texts): gr179a.sh end {r} {c} {a}, then run179w.sh {n}')
+        if not(os.path.exists(SP+n+'.json') and whole(n)): sys.exit(f'{r} {c} {a}: end rule not run ({len(I)} texts): gr179a.sh end {r} {c} {a}, then {"run184w.sh" if a in "NM" else "run185w.sh" if a=="Z" else "run179w.sh"} {n}')
         Z={g[:-1]:v for g,v in load(n).items()};assert set(Z)==I,(n,'end rule of other texts')
     for m in parts(r,c,a)+[n]*bool(I): ledger(m)
     T=AutoTokenizer.from_pretrained(A+'models/q35_4b_w4awqclipstd_bf16');W=collections.defaultdict(list);S={}

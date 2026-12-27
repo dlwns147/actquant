@@ -1,0 +1,19 @@
+12c12
+<  python -u $C/refill179w.py --driver ${h[4]} --spec specs/$j.json --out $O/$n.jsonl --stat-from 100000 > logs/$n.log 2>&1 || { tail -n 25 logs/$n.log | cut -c1-600; return 1; }
+---
+>  python -u $C/refill184.py --driver ${h[4]} --spec specs/$j.json --out $O/$n.jsonl --stat-from 100000 > logs/$n.log 2>&1 || { tail -n 25 logs/$n.log | cut -c1-600; return 1; }
+14c14
+< for j in "$@"; do case $j in s179[wf]) export J115_CHK=1 W179_ROWS=3 W179_LAYERS=0,7;; *) unset J115_CHK;; esac
+---
+> for j in "$@"; do case $j in s179[wfnm]) export J115_CHK=1 W179_ROWS=3 W179_LAYERS=0,7;; *) unset J115_CHK;; esac
+syntax ok
+15c15
+<  python -u $C/refill179kq.py --base refill179w.py --driver ${h[4]} --spec specs/$j.json --out $O/$n.jsonl --stat-from 100000 > logs/$n.log 2>&1; local r=$?
+---
+>  python -u $C/refill179kq.py --base refill184.py --driver ${h[4]} --spec specs/$j.json --out $O/$n.jsonl --stat-from 100000 > logs/$n.log 2>&1; local r=$?
+20c20
+<  s179k[jpsufw]) a=${j#s179k}; [[ $a != [fw] ]] || [ -s $O/s179$a.jsonl ] || bash $C/run179w.sh s179$a || r=1; export FULL179_CHECK=1 J115_CHK=1 W179_ROWS=3 W179_LAYERS=0,7; { python3 $C/mk179kq.py forced $a && run $j $j 8 && chk $j $j && python3 $C/mk179kq.py agree $a; } || r=1; unset J115_CHK FULL179_CHECK; [ $r = 0 ] && echo "$j SMOKE PASS" || { echo "$j SMOKE FAIL"; bad=1; };;
+---
+>  s179k[jpsufwnm]) a=${j#s179k}; [[ $a != [fwnm] ]] || [ -s $O/s179$a.jsonl ] || bash $C/run184w.sh s179$a || r=1; export FULL179_CHECK=1 J115_CHK=1 W179_ROWS=3 W179_LAYERS=0,7; { python3 $C/mk179kq.py forced $a && run $j $j 8 && chk $j $j && python3 $C/mk179kq.py agree $a; } || r=1; unset J115_CHK FULL179_CHECK; [ $r = 0 ] && echo "$j SMOKE PASS" || { echo "$j SMOKE FAIL"; bad=1; };;
+syntax ok
+rc 0

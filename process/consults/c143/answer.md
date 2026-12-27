@@ -1,0 +1,15 @@
+**The end-of-thinking token is a defensible diagnostic for deadline misses.** Its probability is the conditional hazard of leaving the thinking phase. F1’s log-odds objective therefore measures whether a write-law change makes the model more likely to switch phases at prefixes it visits. Accuracy by a deadline also requires enough reasoning before the switch and a complete, usable answer afterward. Step 43 showed the latter directly: replaying with exact writes from the first answer token recovered puzzle answers from the same thinking histories. [E-0194 log](../../../experiments/E-0194/log.md#L877)
+
+**Use sequence KL under a hard peak-memory constraint.** For a causal policy \(\pi\) choosing KV widths, state widths and write laws, solve
+\[
+\min_{\pi:\,\sup_{x,h,t} M_\pi(x,h,t)\le B}
+D(\pi),\qquad
+D(\pi)=\mathbb E_{x,\,Y\sim P_0(\cdot\mid x)}
+\sum_{t\le T(Y)}
+\log\frac{P_0(Y_t\mid x,Y_{<t})}{P_\pi(Y_t\mid x,Y_{<t})}.
+\]
+\(P_0\) is the original model, \(x\) comes from calibration prompts, and \(Y\) is its own sampled text through EOS or a common horizon. Replay those prefixes under both models to measure the log ratios. The runtime ledger supplies \(M_\pi\), including conversion peaks, and the cap must hold on every served prefix \(h\). Compare feasible byte exchanges by downstream nats saved per byte at the binding step. This prices KV and state in the same currency. At thinking prefixes, the KL chain rule splits token loss into Bernoulli KL for close versus continue, plus reference continuation probability times KL over nonclosing tokens. Closing pressure follows the reference hazard in either direction. The closest published criterion is [Hinton et al.’s soft-target distillation](https://arxiv.org/abs/1503.02531), here with a hard runtime byte budget.
+
+**The ranking should change.** A head that boosts closure but damages downstream answer tokens can lose to one with zero closure effect. Start with F1’s 80 calibration texts, write-law tables and existing KV/state replay prices. Use saved scores where available to nominate equal-byte exchanges where the rankings disagree. Then budget roughly **1–2 GPU-h** for paired, full-horizon replay on fresh model texts. Kill the proposed ranking if the paired 95% interval for nats saved fails to clear zero.
+
+**Drop prescribed extra forgetting as the default.** Natural 8,192-token accuracy was 82.6% for chosen heads, 78.8% for slow heads, 72.6% without the dose and 69.8% with the dose moved. Under the common enforced deadline the chosen-head advantage disappeared, 90.9% versus 91.7% without it. Exact original-law fidelity has zero KL. Under compression, extra decay remains eligible only if it lowers held-out sequence KL against the same-byte, native-law-targeting control. Step 85 decides the current default. That paired replay decides whether compressed-state compensation earns an exception. [Steps 80–85](../../../experiments/E-0194/log.md#L1664)

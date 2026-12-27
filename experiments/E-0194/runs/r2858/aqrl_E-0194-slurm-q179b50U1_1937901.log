@@ -1,1 +1,40 @@
-/data-store1/leesangjun/kit_jobs/job/1228-043353-5d3b5875/log/aqrl_E-0194-slurm-q179b50U1_1937901.log
+slurmstepd-n98: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n98: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-b840ba04-df10-142d-35da-6e02f116854d)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 14336 tokens, pages (1268608, 634304) = 5.444 GiB (the most the 100 hungriest rows can hold together) in place of 43.8 GiB BF16
+[refill] 200 rows in 100 slots: 14881 steps, occupancy 0.460, 683989 tokens, 469 tokens/s; prompts of refills 16 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 679574 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 29 of 200
+[pkv179k] pools 5574.9 MiB for 100 rows (55.75 a row), least free pages (code, side) [699776, 349888] of [1268608, 634304]; held now 2499.8 MiB; beside it table 16.43, exact first tokens 0.03 MiB; BF16 arenas would be 44800 MiB
+[p163] packed store, 200 rows x 14336 tokens: allocated before the slice 15.10, peak from there on 22.83 GiB (model load 20.44)
+[pkv179k] memory: torch peak from the decode slice on 22.83 GiB (weights in it) | ledger: largest row 66125824 B, the 100 largest rows together 3.32 GiB | allocated: KV pages 5.44 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.016, engine arena left 0.079
+[j107] check pkv179k new K block: pages = its codes: 92 times, largest relative error 0.00e+00, bit for bit 39
+[w179] row 64 p4m301605_79b50U2: memory full, ends with 11903 cached tokens; ledger 61997056 of 62316592, the next block does not fit
+[refill] 200 rows in 100 slots: 14881 steps, occupancy 0.460, 683989 tokens, 469 tokens/s; prompts of refills 16 s
+[br185] done {"wall": 1458.17156457901, "steps": 14881, "rows": 200, "MF": 100, "Tmax": 14336, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 22.832738399505615, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 14880}, "hook": false}
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 679574 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 29 of 200
+[pkv179k] pools 5574.9 MiB for 100 rows (55.75 a row), least free pages (code, side) [699776, 349888] of [1268608, 634304]; held now 2499.8 MiB; beside it table 16.43, exact first tokens 0.03 MiB; BF16 arenas would be 44800 MiB
+[p163] packed store, 200 rows x 14336 tokens: allocated before the slice 15.10, peak from there on 22.83 GiB (model load 20.44)
+[pkv179k] memory: torch peak from the decode slice on 22.83 GiB (weights in it) | ledger: largest row 66125824 B, the 100 largest rows together 3.32 GiB | allocated: KV pages 5.44 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.016, engine arena left 0.079
+[j166u] {'b': 2, 'kv': 2, 'ef': 0}: state 3538944 B, levels of the stored state counted 60 times
+[cmp191] HX1017_u2: head-writes 0; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[j107] SPs: rows 200, largest ledger 66125824 B (budget 62316592 to 67625008; largest share 0.9952), first 2-bit block 827 [128, 1243], 2-bit blocks at the end 20 [1, 99] of 20 [1, 99]
+[j107] check pkv179k new K block: pages = its codes: 92 times, largest relative error 0.00e+00, bit for bit 39
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 288 times; FAIL (output written), 163: [('stored blocks', 14, 32, 32), ('stored blocks', 50, 32, 32), ('stored blocks', 52, 32, 32), ('pkv179k new block', 0, 39), ('state levels', 23, 128), ('pkv179k new block', 0, 40)]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint179u.py)", line 303, in main
+  File "refill162c(joint179u.py)", line 292, in finish
+AssertionError
+[d170] DM 1 joins {"rows": 200, "layers_checked": 4800} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+q179b50U1 FAIL
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

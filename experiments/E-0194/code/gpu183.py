@@ -33,7 +33,7 @@ class Side:
     def __init__(s,m,nl,seed,f32=None):
         g=torch.Generator().manual_seed(seed);s.lay=[[G.Lay(torch.tensor(MIX if w is None else [w]*H),torch.rand(H,K,generator=g)+.5,dev) for w in WIDE] for _ in range(nl)];s.d=[];s.cs=[];s.st=[];co=lambda w:((torch.rand(H,3,generator=g)-.5)*torch.tensor([.06,.8,.8])*(1+3*(torch.arange(H)%5==0))[:,None]).contiguous();s.co=[[co(w) for w in WIDE] for _ in range(nl)]
         for j in range(nl):
-            s.d.append([{q:t.to(dev) for q,t in TS.make_layer(L.bits,m,cpu,seed*100+j*7+k)[1].items()} for k,L in enumerate(s.lay[j])]);s.cs.append([z(m,H,5) for _ in WIDE]);s.st.append([z(m,H,3) for _ in WIDE])
+            s.d.append([{q:t.clone() for q,t in x.items() if q!='mode' and q!='f32'} for x in s.d[0]] if j else [{q:t.to(dev) for q,t in TS.make_layer(L.bits,m,cpu,seed*100+k)[1].items()} for k,L in enumerate(s.lay[0])]);s.cs.append([z(m,H,5) for _ in WIDE]);s.st.append([z(m,H,3) for _ in WIDE])
             for k in range(6): s.d[j][k]['mode']=torch.full((m,),-1,dtype=torch.int32,device=dev)
             s.d[j][0]['f32']=(torch.randn(m,H,K,V,generator=g)*.3).to(dev) if f32 is None else f32
         s.nl=nl;s.dA={};s.acc=torch.zeros(6,24,m,H,device=dev);s.cnt=z(m,t=torch.int32);s.Y=None;s.SS=z(m,H,K,V)

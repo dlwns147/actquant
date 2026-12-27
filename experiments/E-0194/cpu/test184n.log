@@ -1,0 +1,9 @@
+[mk179] n_a.jsonl: bytes and widths = the formula at all 5466 row-tokens, never over the cap; 1 of 12 rows ended by full memory, each at the last token that fits: PASS
+[test184] n: 3 slots = 12 slots, 41 states and caches, 32 record arrays: the same PASS
+[test184] n: 3 slots = killed and started again, 41 states and caches, 32 record arrays: the same PASS
+[test184] n: against arm P's own run: bytes, widths, tokens, records at 5466 row-tokens and stored KV at 41 block ends: the same PASS
+[test184] n: 33030144 stored codes (3 layers x 32 heads x 3 rows x 7 writes). (1) nearest level of the kernel's own target on the stored scales: all but 19, those within 8e-06 of a tie. (2) against the fresh computation: targets agree to 1e-07; 2007 of 2016 head fits have the same FP16 scales (the others: one row factor or column factor lay on an FP16 tie, columns follow it; 1 or 2 steps, 1.5e-03); in the same ones 3 codes differ, within 1e-05 of a tie, 73 in all. Queue: 173 of 4128768 bytes differ (largest 0.111 of the value, one FP8 level). Prompt: codes and scales = plain rounding of the unscaled matrix, 0 differ: PASS
+[j166] codec nearest rounding + FP8 queue of 8 writes (E-0189 n-*), no quad phase, no RSR, no constants
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 41 times; ALL CHECKS PASS
+[test184] n ALL PASS
+rc 0

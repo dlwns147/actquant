@@ -1,0 +1,21 @@
+[chk182 test] right read: values off 0, heads outside the bound 0; miss of heads 29, 30, 31: [0.000125 0.002087 0.02119 ], the rest 4.0e-05: PASS
+[chk182 test] head 3 not scaled: values off 16114, heads outside the bound 1; miss of heads 29, 30, 31: [0.000125 0.002087 0.02119 ], the rest 2.3e-02: PASS
+[chk182 test] nearly empty head scaled by .5: values off 16106, heads outside the bound 1; miss of heads 29, 30, 31: [1.25000e-04 2.08700e-03 4.81598e-01], the rest 4.0e-05: PASS
+[chk182 test] codes of another head: values off 16141, heads outside the bound 1; miss of heads 29, 30, 31: [0.000125 0.002087 0.02119 ], the rest 9.4e-01: PASS
+[chk182 test] one value off: values off 1, heads outside the bound 0; miss of heads 29, 30, 31: [0.000125 0.002087 0.02119 ], the rest 4.0e-05: PASS
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+e14683571223a3b062e520a209277a45  specs/s182.json
+e14683571223a3b062e520a209277a45  specs/s182b.json
+-rw-r--r--  1 1002 1002    260415 Dec 27 19:58 s182.jsonl
+-rw-r--r--  1 1002 1002     41644 Dec 27 19:58 s182.jsonl.cmp.npz
+-rw-r--r--  1 1002 1002       824 Dec 27 19:58 s182.jsonl.info.json
+-rw-r--r--  1 1002 1002      6197 Dec 27 19:58 s182.jsonl.j107.npz
+-rw-r--r--  1 1002 1002    143475 Dec 27 19:58 s182.jsonl.loss.npz
+-rw-r--r--  1 1002 1002       137 Dec 27 19:58 s182.jsonl.p163.json
+-rw-r--r--  1 1002 1002    221824 Dec 27 19:58 s182.jsonl.ph.npz
+-rw-r--r--  1 1002 1002    418257 Dec 27 19:58 s182.jsonl.r157.npz
+-rw-r--r--  1 1002 1002    168526 Dec 27 19:58 s182.jsonl.rsr.npz
+-rw-r--r--  1 1002 1002     84447 Dec 27 19:58 s182.jsonl.s159.npz
+-rw-r--r--  1 1002 1002      1603 Dec 27 19:58 s182.jsonl.u164.npz
+-rw-r--r--  1 1002 1002      2410 Dec 27 19:58 s182.jsonl.w179.npz
+rc 0

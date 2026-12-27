@@ -1,0 +1,43 @@
+QUEUED gs14 1798401519
+START 1798402741
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+Terminated
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 26624 tokens, pages (2918743, 1281344) = 12.356 GiB (the most the 100 hungriest rows can hold together) in place of 81.2 GiB BF16
+[br190] row 59: rsr from token 1
+[refill] step 10040: slots [84] to rows [40], waiting 82
+[br190] row 84: rsr from token 1
+[br185] 935s steps 10051 live 100 11.16 steps/s, last minute 10.39, waiting 82
+[refill] step 10137: slots [58] to rows [105], waiting 81
+[br190] row 58: rsr from token 1
+[refill] step 10190: slots [61] to rows [87], waiting 80
+[br190] row 61: rsr from token 1
+[refill] step 10201: slots [40] to rows [192], waiting 79
+[br190] row 40: rsr from token 1
+[refill] step 10204: slots [71] to rows [50], waiting 78
+[br190] row 71: rsr from token 1
+[refill] step 10269: slots [42] to rows [97], waiting 77
+[br190] row 42: rsr from token 1
+[refill] step 10328: slots [17] to rows [38], waiting 76
+[br190] row 17: rsr from token 1
+[refill] step 10353: slots [43] to rows [115], waiting 75
+[br190] row 43: rsr from token 1
+[refill] step 10444: slots [97] to rows [133], waiting 74
+[br190] row 97: rsr from token 1
+[br185] 995s steps 10654 live 100 11.09 steps/s, last minute 10.04, waiting 74
+[refill] step 10775: slots [64] to rows [63], waiting 73
+[br190] row 64: rsr from token 1
+[refill] step 10877: slots [65] to rows [41], waiting 72
+[br190] row 65: rsr from token 1
+q179c60Q1 FAIL
+tar: E-0191/logs/q179c60Q1.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179c60Q1 rc 143
+EXIT 1 1798403785
