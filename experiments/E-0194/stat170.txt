@@ -1,0 +1,6 @@
+N4 one KV head | state mean 3.01 bit (7.00 MB with queue), heads at 2 3 4 6 8: [320, 273, 107, 59, 9] | KV mean 2.000 bit, units above 2: 0 of 64 | price: all KV 2 bit 16.8203, best split 16.8203 (per 1,000 tokens, nats)
+N4 a whole layer (K or V) | state mean 3.01 bit (7.00 MB with queue), heads at 2 3 4 6 8: [320, 273, 107, 59, 9] | KV mean 2.000 bit, units above 2: 0 of 16 | price: all KV 2 bit 16.8203, best split 16.8203 (per 1,000 tokens, nats)
+N8 one KV head | state mean 3.01 bit (7.00 MB with queue), heads at 2 3 4 6 8: [320, 273, 107, 59, 9] | KV mean 2.000 bit, units above 2: 0 of 64 | price: all KV 2 bit 16.8203, best split 16.8203 (per 1,000 tokens, nats)
+N8 a whole layer (K or V) | state mean 3.01 bit (7.00 MB with queue), heads at 2 3 4 6 8: [320, 273, 107, 59, 9] | KV mean 2.000 bit, units above 2: 0 of 16 | price: all KV 2 bit 16.8203, best split 16.8203 (per 1,000 tokens, nats)
+N16 one KV head | state mean 3.01 bit (7.00 MB with queue), heads at 2 3 4 6 8: [320, 273, 107, 59, 9] | KV mean 2.000 bit, units above 2: 0 of 64 | price: all KV 2 bit 16.8203, best split 16.8203 (per 1,000 tokens, nats)
+N16 a whole layer (K or V) | state mean 3.01 bit (7.00 MB with queue), heads at 2 3 4 6 8: [320, 273, 107, 59, 9] | KV mean 2.000 bit, units above 2: 0 of 16 | price: all KV 2 bit 16.8203, best split 16.8203 (per 1,000 tokens, nats)

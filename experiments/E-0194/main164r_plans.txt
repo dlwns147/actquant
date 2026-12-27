@@ -1,0 +1,20 @@
+slurmstepd-n5: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n5: error: Setting TMPDIR to /tmp
+N4 5 classes of prompts, 400 rows; forecast nats a text, mean over the rows: {'greedy': 2.6, 'four': 3.02, 'SL': 5.76, 'JKu': 5.4, 'JK': 14.81, 'fixed4224': 2.6, 'fixed8192': 2.68} ; over greedy, %: {'greedy': 0.0, 'four': 16.2, 'SL': 121.4, 'JKu': 107.6, 'JK': 469.1, 'fixed4224': 0.0, 'fixed8192': 3.1}
+  largest class, 206 rows, prompt 703 : written tokens of the first, 25 %, median, 75 %, last unit {'heads': [1601, 1985, 3009, 4289, None], 'K43': [1729, 2241, 2497, 2753, 3137], 'V43': [1729, 1985, 2113, 2369, 2881], 'K32': [1985, 3521, 4033, 4417, 4929], 'V32': [1985, 3137, 3521, 3777, 4673], 'never': 13, 'by_plan': 10, 'bytes_left': 0.003503216896284569, 'end': {'K': [0, 0, 32], 'V': [0, 0, 32]}} state, 4>3, 3>2 nats [np.float64(0.73), np.float64(0.62), np.float64(1.32)]
+  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/plan164r_a.json, 1 s
+bd64aG_00..07 = greedy: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 1639 [1537, 2011]
+N8 7 classes of prompts, 400 rows; forecast nats a text, mean over the rows: {'greedy': 3.24, 'four': 3.93, 'SL': 4.65, 'JKu': 10.19, 'JK': 22.95, 'fixed4224': 3.39, 'fixed8192': 3.25} ; over greedy, %: {'greedy': 0.0, 'four': 21.3, 'SL': 43.4, 'JKu': 214.4, 'JK': 607.7, 'fixed4224': 4.7, 'fixed8192': 0.3}
+  largest class, 162 rows, prompt 73 : written tokens of the first, 25 %, median, 75 %, last unit {'heads': [5815, 6839, 9783, 11703, None], 'K43': [5815, 6711, 7223, 7735, 8375], 'V43': [5815, 6327, 6583, 6967, 7863], 'K32': [6199, 9143, 10167, 11063, 11831], 'V32': [6199, 8503, 9143, 9783, 11319], 'never': 13, 'by_plan': 10, 'bytes_left': 0.003503216896284569, 'end': {'K': [0, 0, 32], 'V': [0, 0, 32]}} state, 4>3, 3>2 nats [np.float64(0.39), np.float64(0.88), np.float64(1.76)]
+  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/plan164r_b.json, 1 s
+bd64bG_00..07 = greedy: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 5445 [5249, 5850]
+N16 10 classes of prompts, 400 rows; forecast nats a text, mean over the rows: {'greedy': 3.13, 'four': 4.2, 'SL': 3.72, 'JKu': 14.3, 'JK': 28.27, 'fixed4224': 3.51, 'fixed8192': 3.21} ; over greedy, %: {'greedy': 0.0, 'four': 34.3, 'SL': 18.9, 'JKu': 356.8, 'JK': 803.2, 'fixed4224': 12.0, 'fixed8192': 2.6}
+  largest class, 142 rows, prompt 80 : written tokens of the first, 25 %, median, 75 %, last unit {'heads': [12336, 16176, 22832, 24240, None], 'K43': [12336, 14128, 15024, 16176, 17456], 'V43': [12464, 13232, 13744, 14512, 16432], 'K32': [12976, 18864, 20784, 22320, 23856], 'V32': [13232, 17584, 18736, 20016, 22960], 'never': 13, 'by_plan': 10, 'bytes_left': 0.003503216896284569, 'end': {'K': [0, 0, 32], 'V': [0, 0, 32]}} state, 4>3, 3>2 nats [np.float64(0.15), np.float64(1.08), np.float64(1.75)]
+  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/plan164r_c.json, 2 s
+bd64cG_00..15 = greedy: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 12137 [11778, 12416]
+bd64aX_00..07 = exact: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 0 [0, 0] (not written)
+bd64aH_00..07 = HAND: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 1639 [1537, 2011] (not written)
+bd64bX_00..07 = exact: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 0 [0, 0] (not written)
+bd64bH_00..07 = HAND: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 5445 [5249, 5850] (not written)
+bd64cX_00..15 = exact: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 0 [0, 0] (not written)
+bd64cH_00..15 = HAND: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 12137 [11778, 12416] (not written)

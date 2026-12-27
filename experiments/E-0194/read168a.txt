@@ -1,0 +1,7 @@
+K8  right 82.0 (maths 86.0, puzzles 81.4) | ended 82.0 | median tokens 2248
+JK  right 93.2 (maths 92.0, puzzles 93.4) | ended 93.2 | median tokens 2248
+K   right 88.2 (maths 98.0, puzzles 86.9) | ended 88.2 | median tokens 2816
+P   right 82.8 (maths 98.0, puzzles 80.6) | ended 83.0 | median tokens 2772
+K8 - JK: -11.2 [-15.0, -7.5] | maths -6.0 [-12.0, 0.0] | puzzles -12.0 [-16.3, -8.0]
+K8 - K: -6.2 [-10.5, -2.2] | maths -12.0 [-22.0, -2.0] | puzzles -5.4 [-10.0, -0.9]
+K8 - P: -0.8 [-5.8, 4.2] | maths -12.0 [-20.0, -4.0] | puzzles +0.9 [-4.9, 6.6]

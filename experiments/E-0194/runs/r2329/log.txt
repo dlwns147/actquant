@@ -1,0 +1,28 @@
+QUEUED gs14:4 1798373326
+START 1798373598
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 24576 tokens a row, 18.8 GiB (true bytes are in the ledger)
+[br185] done {"wall": 865.5621371269226, "steps": 23026, "rows": 25, "MF": 25, "Tmax": 24576, "gpu": "NVIDIA L40S", "peak_gib": 34.76361608505249, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 23025}, "hook": false}
+[j107] HKs: rows 25, largest ledger 127387488 B (budget 122039904 to 128020064; largest share 1.0000), first 2-bit block 16320 [16256, 17024], 2-bit blocks at the end 0 [0, 180] of 113 [34, 180]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 12800 [12416, 13056], 16320 [16256, 17024], blocks at 4 / 3 / 2 bit at the end 44 [0, 98] / 0 [0, 114] / 0 [0, 180], relative squared error and slope of each lowering {('K', 3): (0.01406, 0.997), ('V', 3): (0.03028, 0.9933), ('K', 2): (0.11737, 1.0), ('V', 2): (0.28902, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 178 times, largest relative error 3.52e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 178 times, largest relative error 4.71e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 178 times, largest relative error 3.65e-01, bit for bit 178
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 178 times, largest relative error 5.80e-01, bit for bit 178
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 125 times, largest relative error 1.26e-01, bit for bit 125
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 125 times, largest relative error 1.75e-01, bit for bit 125
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 424 times, largest relative error 1.58e-01, bit for bit 424
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 1000 times, largest relative error 7.54e-02, bit for bit 1000
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 424 times, largest relative error 2.21e-01, bit for bit 424
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 1000 times, largest relative error 1.03e-01, bit for bit 1000
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 156 times; ALL CHECKS PASS
+bd68cK8_01 ok
+bd68cK8_01 KV widths and bytes equal the formula at every token (331416), 8-bit state charged, never over the limit PASS
+part bd68cK8_01 rc 0
+EXIT 0 1798374487

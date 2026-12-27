@@ -1,0 +1,15 @@
+FROZEN 2026-12-27 21:30:43, no f169 output on file
+pair169.py (host): step 169, THE TEST OF OUR OWN PART OF THE SCORE on 16 fresh texts (those of f164f; prices come from 32 other texts). Two sets of 90 state heads (sel169.py, pair169.json): the same widths, the same bytes freed, the same sum over writes of squared effects (what GGA+PW 2610.39931 adds up: 4.90 and 4.91 nats); in X the rounding errors of successive writes push the same way, in Y they do not.
+ROWS     4 a text, event prompt + 1,024, then to 8,192 tokens: R | F8 | X | Y. 4 parts of 16, about .35 GPU-h
+FORECAST X over Y above F8: published kind of price 1.00; ours (R = max of sum of squares and squared sum) 1.5 to 1.7 (held-out halves 1.52, 1.60; in sample 1.67)
+VERDICT  damage above F8, sum over the 2,048 tokens priced, texts resampled 10,000 times, 95 %: PASS if the ratio X / Y has its lower end above 1; KILL if its upper end is below 1.25; else OPEN. Told beside it: measured / forecast of X and Y under each price, texts with X > Y, the whole 7k tokens
+LIMITS   fixed texts, one model, damage and not accuracy. A pass credits counting reinforcement in the ORDER of heads; not the choice of last widths
+  spec | read [DIR]
+5ac93affebcc3b8e4955fe1b624d1e78886b950052127a76acd9b94215a2faf1  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/pair169.py
+61edf09834e9a91b6905c14d520f9d31ed2231e6c80a435c7010adf2537965a5  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/pair169.json
+ac947a77227ebfbc076bc7c22786133f8923ca66b3c4d3cfe4718b94ed3dc6ee  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sel169.py
+59c98452ac2047a18dc43926c5f2cb65261213db90aa8a010fe59ea7d25feaf6  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/coh169b.py
+99e2d28d8aae48be2052a78737ac63879483efc40fae61825cbd3ea45f9b8d4b  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/f169_00.json
+9dc5c65d776be35b48ad65ddb36f39fa5ea0734d7928c05de8c7cafe0dba0cf7  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/f169_01.json
+391d37e403b30cce0acc5aef41f8d3934738d42e4d1092eb92ec160dc7c32c5a  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/f169_02.json
+0b0e90c04deb23e9c9f2ff9d7ba2124c7103b62cefb65247405137a5e346838e  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/f169_03.json

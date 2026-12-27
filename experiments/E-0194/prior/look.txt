@@ -1,1 +1,1 @@
-move: In a hybrid language model, estimate how rounding from the deployed codecs affects later token predictions for each recurrent-state head and for each attention head’s keys and values separately. During generation, use fixed rankings within each memory and the estimated damage at the current token count to decide which memory takes the next precision cut under a shared memory cap.
+none

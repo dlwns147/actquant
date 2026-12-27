@@ -1,0 +1,42 @@
+slurmstepd-n5: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n5: error: Setting TMPDIR to /tmp
+KV S/I: 4>3 total 1.05, 3>2 total 1.05 | IW/I [1.01 1.03]
+sums of squares = refit164.npz PASS; price R over I, sum over heads by memory {'fast': 1.09, 'middle': 1.123, 'slow': 1.221} median head {'fast': 1.0, 'middle': 1.004, 'slow': 1.215} KV 4>3, 3>2 [1.098, 1.093]
+N4 5 classes of prompts; damage under price R, nats a text, mean of the 400 rows: {'greedy': 3.04, 'G': 3.21, 'SL': 5.88, 'JKu': 7.47, 'KVO': 50.7, 'fixed4224': 3.04, 'fixed8192': 3.07} ; over R, %: {'greedy': 0.0, 'G': 5.4, 'SL': 93.6, 'JKu': 145.6, 'KVO': 1568.0, 'fixed4224': 0.2, 'fixed8192': 0.9}
+   R against G, times of lowering: rank correlation heads 0.989, KV cuts 0.987, all 0.986; moved by over 1,000 tokens: heads 1.1 %, KV cuts 0.0 %; median move of a head 128 tokens; mean move (R - G) fast -52, middle +253, slow +193
+   prompt 703: first, median, last lowering: heads [1601, 3265, 5057], K 4>3 [1729, 2625, 3393], V 4>3 [1729, 2113, 2881], K 3>2 [1857, 3905, 4801], V 3>2 [1985, 3393, 4545]; heads never lowered 4 of 758
+bd64aR_00..07 = greedy: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 1639 [1537, 2011]
+peak about 23 GiB with 50 slots of 5959 tokens
+q64aR0 200 rows, slots 50 joint164
+order: longest original first
+peak about 23 GiB with 50 slots of 5959 tokens
+q64aR1 200 rows, slots 50 joint164
+order: longest original first
+N8 7 classes of prompts; damage under price R, nats a text, mean of the 400 rows: {'greedy': 3.8, 'G': 3.93, 'SL': 5.15, 'JKu': 13.19, 'KVO': 130.51, 'fixed4224': 3.99, 'fixed8192': 3.81} ; over R, %: {'greedy': 0.0, 'G': 3.4, 'SL': 35.7, 'JKu': 247.4, 'KVO': 3337.4, 'fixed4224': 5.0, 'fixed8192': 0.4}
+   R against G, times of lowering: rank correlation heads 0.988, KV cuts 0.989, all 0.989; moved by over 1,000 tokens: heads 9.6 %, KV cuts 0.0 %; median move of a head 128 tokens; mean move (R - G) fast -106, middle +436, slow +243
+   prompt 73: first, median, last lowering: heads [5815, 10807, 12215], K 4>3 [5943, 7351, 9143], V 4>3 [5815, 6583, 7991], K 3>2 [6071, 10039, 11703], V 3>2 [6071, 9015, 11319]; heads never lowered 4 of 758
+bd64bR_00..07 = greedy: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 5445 [5249, 5850]
+peak about 38 GiB with 50 slots of 13531 tokens
+q64bR0 200 rows, slots 50 joint164
+order: longest original first
+peak about 38 GiB with 50 slots of 13531 tokens
+q64bR1 200 rows, slots 50 joint164
+order: longest original first
+N16 10 classes of prompts; damage under price R, nats a text, mean of the 400 rows: {'greedy': 3.91, 'G': 4.02, 'SL': 4.52, 'JKu': 17.45, 'KVO': 250.8, 'fixed4224': 4.34, 'fixed8192': 4.0} ; over R, %: {'greedy': 0.0, 'G': 2.8, 'SL': 15.6, 'JKu': 346.6, 'KVO': 6317.0, 'fixed4224': 11.1, 'fixed8192': 2.4}
+   R against G, times of lowering: rank correlation heads 0.987, KV cuts 0.988, all 0.989; moved by over 1,000 tokens: heads 17.8 %, KV cuts 8.1 %; median move of a head 128 tokens; mean move (R - G) fast -272, middle +574, slow +233
+   prompt 80: first, median, last lowering: heads [12336, 23344, 24496], K 4>3 [12464, 15408, 18864], V 4>3 [12464, 13744, 16688], K 3>2 [12720, 20528, 23728], V 3>2 [12848, 18608, 23088]; heads never lowered 4 of 758
+bd64cR_00..15 = greedy: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 12137 [11778, 12416]
+peak about 38 GiB with 25 slots of 25899 tokens
+q64cR0 200 rows, slots 25 joint164
+order: longest original first
+peak about 38 GiB with 25 slots of 25899 tokens
+q64cR1 200 rows, slots 25 joint164
+order: longest original first
+a 400 rows = the rows of bd44aJK and K8 (items, seeds, order, caps); bytes by a second count at every token: largest minus cap 0 PASS
+b 400 rows = the rows of bd49bJA and K8 (items, seeds, order, caps); bytes by a second count at every token: largest minus cap 0 PASS
+c 400 rows = the rows of bd44cJK and K8 (items, seeds, order, caps); bytes by a second count at every token: largest minus cap -256 PASS
+a queues: every row once; {'driver': 'joint164', 'mf': 50, 'store': None, 'plan': 'U8', 'cmp': 'U8a', 'plan2': 'A2', 'cmp2': 'A2'}
+b queues: every row once; {'driver': 'joint164', 'mf': 50, 'store': None, 'plan': 'U8', 'cmp': 'U8a', 'plan2': 'A2', 'cmp2': 'A2'}
+c queues: every row once; {'driver': 'joint164', 'mf': 25, 'store': None, 'plan': 'U8', 'cmp': 'U8a', 'plan2': 'A2', 'cmp2': 'A2'}
+AUDIT PASS
+rc 0

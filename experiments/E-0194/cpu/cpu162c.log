@@ -1,0 +1,117 @@
+== cpu162c.py (gs14, 12-27), refill162c.py. joint164 case e ran again after a fault it found (class of a kept row's ledger) was repaired; joint164+p case f after a fault of the test's stub
+[cpu162] text joint159 43144 PASS
+[cpu162] text joint161 48101 PASS
+[cpu162] text joint159m 43416 PASS
+[cpu162] text joint164 52471 PASS
+[cpu162] text joint164m 53444 PASS
+[cpu162] text joint144 41200 PASS
+[cpu162] text joint138 44083 PASS
+[cpu162] joint164 3 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, -1, 512, 768, 384, 217, -1, -1, -1, -1, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0, 2, 1], steps 2737, occupancy 0.90; 58 states and caches, 47 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint164 11 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, -1, 512, 768, 384, 217, -1, -1, -1, -1, 227]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], steps 1099, occupancy 0.61; 58 states and caches, 47 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint164 3 slots, longest first: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, -1, 512, 768, 384, 217, -1, -1, -1, -1, 227]; slots of the rows [0, 0, 2, 2, 1, 1, 2, 1, 0, 2, 0], steps 2607, occupancy 0.94; 58 states and caches, 47 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 58 times; ALL CHECKS PASS
+[cpu162] joint164 e 58 states and caches, 47 arrays; rows taken over 5 store bf16 the same PASS
+[cpu162] joint164+p f 58 states and caches, 47 arrays; rows taken over 0 store packed the same PASS
+[cpu162] joint164m 3 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, -1, 512, -1, 384, 217, -1, -1, -1, -1, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0, 2, 1], steps 2737, occupancy 0.90; 58 states and caches, 50 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint164m 11 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, -1, 512, -1, 384, 217, -1, -1, -1, -1, 227]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], steps 1099, occupancy 0.61; 58 states and caches, 50 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint164m 3 slots, longest first: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, -1, 512, -1, 384, 217, -1, -1, -1, -1, 227]; slots of the rows [0, 0, 2, 2, 1, 1, 2, 1, 0, 2, 0], steps 2607, occupancy 0.94; 58 states and caches, 50 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint164m stopped and started again: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, -1, 512, -1, 384, 217, -1, -1, -1, -1, 227]; slots of the rows [0, 1, 2, 2, 0, 0, 1, 2, 2, 2, 0], steps 1638, occupancy 0.82; 58 states and caches, 50 record arrays against br185.main with 11 slots; rows taken over 5: the same PASS
+[cpu162] ALL PASS
+[cpu162] joint164+p 3 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [-1, -1, -1, 768, -1, -1, -1, -1, -1, -1, -1]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0, 2, 1], steps 2737, occupancy 0.90; 58 states and caches, 47 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint164+p 11 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [-1, -1, -1, 768, -1, -1, -1, -1, -1, -1, -1]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], steps 1099, occupancy 0.61; 58 states and caches, 47 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint164+p 3 slots, longest first: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [-1, -1, -1, 768, -1, -1, -1, -1, -1, -1, -1]; slots of the rows [0, 0, 2, 2, 1, 1, 2, 1, 0, 2, 0], steps 2607, occupancy 0.94; 58 states and caches, 47 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint164+p stopped and started again: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [-1, -1, -1, 768, -1, -1, -1, -1, -1, -1, -1]; slots of the rows [0, 1, 2, 2, 0, 0, 1, 2, 2, 2, 0], steps 1638, occupancy 0.82; 58 states and caches, 47 record arrays against br185.main with 11 slots; rows taken over 5: the same PASS
+== specs up to the engine
+[cpu162 dry] s162z.json joint164 7 rows in 4 slots PASS
+[cpu162 dry] s162zm.json joint164m 7 rows in 4 slots PASS
+[cpu162 dry] s162zu.json joint164 7 rows in 4 slots PASS
+[cpu162 dry] s162za.json joint164 4 rows in 4 slots PASS
+[cpu162 dry] s162zmb.json joint164m 4 rows in 4 slots PASS
+rc 0
+== mk162c.py check / split / same on the CPU outputs; last run: one unit's token changed by 128 in the records
+/tmp/cpu162c/chk162c.py:13: DeprecationWarning: Please import `R` from the `scipy.constants` namespace; the `scipy.constants.constants` namespace is deprecated and will be removed in SciPy 2.0.0.
+  if isinstance(getattr(m,n,None),str) and 'actquant_rloop' in getattr(m,n): setattr(m,n,D)
+qq 6 rows written
+pp 5 rows written
+[chk] joint164 split PASS
+sb bytes and block widths = the table at all 3786 row-tokens, never over the cap; 2065 state heads down at their token and no other; 18 table entries done PASS
+sb 295 cuts of KV units at their token and no other PASS
+sb extra loss A2F on in all 4427 writes before a row's own </think>, off after it in 7 of 11 rows; split between the stores head by head as the table says PASS
+  sb 3567 row-tokens of arms H, JS, JK: bytes, widths, conversion = the formulas PASS
+[chk] joint164 check of the whole mixed output PASS
+pp bytes and block widths = the table at all 3786 row-tokens, never over the cap; 2065 state heads down at their token and no other; 18 table entries done PASS
+pp 295 cuts of KV units at their token and no other PASS
+pp extra loss A2F on in all 1366 writes before a row's own </think>, off after it in 5 of 5 rows; split between the stores head by head as the table says PASS
+[chk] joint164 check of the table rows after split PASS
+r0_HKs first fill, slot 0; batch zza slot 0: the same 400 tokens of 400 / 400, conversion at 217, differs in nothing PASS
+r0_HKs first fill, slot 0; batch zzb slot 0: the same 400 tokens of 400 / 400, conversion at 217, differs in nothing PASS
+r1_Tab first fill, slot 1; batch zza slot 1: the same 1100 tokens of 1100 / 1100, conversion at -1, differs in nothing PASS
+r1_Tab first fill, slot 1; batch zzb slot 1: the same 1100 tokens of 1100 / 1100, conversion at -1, differs in nothing PASS
+r2_HjK first fill, slot 2; batch zza slot 2: the same 213 tokens of 213 / 213, conversion at 512, differs in nothing PASS
+r2_HjK first fill, slot 2; batch zzb slot 2: the same 213 tokens of 213 / 213, conversion at 512, differs in nothing PASS
+r3_Tab first fill, slot 3; batch zza slot 3: the same 700 tokens of 700 / 700, conversion at 768, differs in nothing PASS
+r3_Tab first fill, slot 3; batch zzb slot 3: the same 700 tokens of 700 / 700, conversion at 768, differs in nothing PASS
+r4_HjS first fill, slot 4; batch zza slot 4: the same 900 tokens of 900 / 900, conversion at 384, differs in nothing PASS
+r4_HjS first fill, slot 4; batch zzb slot 4: the same 900 tokens of 900 / 900, conversion at 384, differs in nothing PASS
+r5_HKs first fill, slot 5; batch zza slot 5: the same 1000 tokens of 1000 / 1000, conversion at 217, differs in nothing PASS
+r5_HKs first fill, slot 5; batch zzb slot 5: the same 1000 tokens of 1000 / 1000, conversion at 217, differs in nothing PASS
+r6_Tab first fill, slot 6; batch zza slot 6: the same 1000 tokens of 1000 / 1000, conversion at -1, differs in nothing PASS
+r6_Tab first fill, slot 6; batch zzb slot 6: the same 1000 tokens of 1000 / 1000, conversion at -1, differs in nothing PASS
+r7_HjS first fill, slot 7; batch zza slot 7: the same 420 tokens of 420 / 420, conversion at -1, differs in nothing PASS
+r7_HjS first fill, slot 7; batch zzb slot 7: the same 420 tokens of 420 / 420, conversion at -1, differs in nothing PASS
+r8_Tab first fill, slot 8; batch zza slot 8: the same 471 tokens of 471 / 471, conversion at -1, differs in nothing PASS
+r8_Tab first fill, slot 8; batch zzb slot 8: the same 471 tokens of 471 / 471, conversion at -1, differs in nothing PASS
+r9_Tab first fill, slot 9; batch zza slot 9: the same 520 tokens of 520 / 520, conversion at -1, differs in nothing PASS
+r9_Tab first fill, slot 9; batch zzb slot 9: the same 520 tokens of 520 / 520, conversion at -1, differs in nothing PASS
+r10_HKs first fill, slot 10; batch zza slot 10: the same 640 tokens of 640 / 640, conversion at 227, differs in nothing PASS
+r10_HKs first fill, slot 10; batch zzb slot 10: the same 640 tokens of 640 / 640, conversion at 227, differs in nothing PASS
+too little was seen: rows in the same slot 22, of them by refill 0, with a conversion 0 FAIL
+zz: refill = the unchanged driver, 22 rows (0 by refill); occupancy 0.61, 1099 steps, peak 0.0 GiB: FAIL
+[chk] joint164 same returned True
+/tmp/cpu162c/chk162c.py:13: DeprecationWarning: Please import `R` from the `scipy.constants` namespace; the `scipy.constants.constants` namespace is deprecated and will be removed in SciPy 2.0.0.
+  if isinstance(getattr(m,n,None),str) and 'actquant_rloop' in getattr(m,n): setattr(m,n,D)
+qq 6 rows written
+pp 5 rows written
+[chk] joint164m split PASS
+pp bytes and widths = the table at all 3786 row-tokens, never over the cap; 4903 moves of single heads (6, 4, last) at their token and no other PASS
+pp 295 cuts of KV units at their token and no other PASS
+pp extra loss A2F on in all 1366 writes before a row's own </think>, off after it in 5 of 5 rows; split between the 4 stores head by head as the table says PASS
+[chk] joint164m check of the table rows after split PASS
+r0_HKs first fill, slot 0; batch zza slot 0: the same 400 tokens of 400 / 400, conversion at 217, differs in nothing PASS
+r0_HKs first fill, slot 0; batch zzb slot 0: the same 400 tokens of 400 / 400, conversion at 217, differs in nothing PASS
+r1_Tab first fill, slot 1; batch zza slot 1: the same 1100 tokens of 1100 / 1100, conversion at -1, differs in nothing PASS
+r1_Tab first fill, slot 1; batch zzb slot 1: the same 1100 tokens of 1100 / 1100, conversion at -1, differs in nothing PASS
+r2_HjK first fill, slot 2; batch zza slot 2: the same 213 tokens of 213 / 213, conversion at 512, differs in nothing PASS
+r2_HjK first fill, slot 2; batch zzb slot 2: the same 213 tokens of 213 / 213, conversion at 512, differs in nothing PASS
+r3_Tab first fill, slot 3; batch zza slot 3: the same 700 tokens of 700 / 700, conversion at -1, differs in nothing PASS
+r3_Tab first fill, slot 3; batch zzb slot 3: the same 700 tokens of 700 / 700, conversion at -1, differs in nothing PASS
+r4_HjS first fill, slot 4; batch zza slot 4: the same 900 tokens of 900 / 900, conversion at 384, differs in nothing PASS
+r4_HjS first fill, slot 4; batch zzb slot 4: the same 900 tokens of 900 / 900, conversion at 384, differs in nothing PASS
+r5_HKs first fill, slot 5; batch zza slot 5: the same 1000 tokens of 1000 / 1000, conversion at 217, differs in nothing PASS
+r5_HKs first fill, slot 5; batch zzb slot 5: the same 1000 tokens of 1000 / 1000, conversion at 217, differs in nothing PASS
+r6_Tab first fill, slot 6; batch zza slot 6: the same 1000 tokens of 1000 / 1000, conversion at -1, differs in nothing PASS
+r6_Tab first fill, slot 6; batch zzb slot 6: the same 1000 tokens of 1000 / 1000, conversion at -1, differs in nothing PASS
+r7_HjS first fill, slot 7; batch zza slot 7: the same 420 tokens of 420 / 420, conversion at -1, differs in nothing PASS
+r7_HjS first fill, slot 7; batch zzb slot 7: the same 420 tokens of 420 / 420, conversion at -1, differs in nothing PASS
+r8_Tab first fill, slot 8; batch zza slot 8: the same 471 tokens of 471 / 471, conversion at -1, differs in nothing PASS
+r8_Tab first fill, slot 8; batch zzb slot 8: the same 471 tokens of 471 / 471, conversion at -1, differs in nothing PASS
+r9_Tab first fill, slot 9; batch zza slot 9: the same 520 tokens of 520 / 520, conversion at -1, differs in nothing PASS
+r9_Tab first fill, slot 9; batch zzb slot 9: the same 520 tokens of 520 / 520, conversion at -1, differs in nothing PASS
+r10_HKs first fill, slot 10; batch zza slot 10: the same 640 tokens of 640 / 640, conversion at 227, differs in nothing PASS
+r10_HKs first fill, slot 10; batch zzb slot 10: the same 640 tokens of 640 / 640, conversion at 227, differs in nothing PASS
+too little was seen: rows in the same slot 22, of them by refill 0, with a conversion 0 FAIL
+zz: refill = the unchanged driver, 22 rows (0 by refill); occupancy 0.61, 1099 steps, peak 0.0 GiB: FAIL
+[chk] joint164m same returned True
+/tmp/cpu162c/chk162c.py:13: DeprecationWarning: Please import `R` from the `scipy.constants` namespace; the `scipy.constants.constants` namespace is deprecated and will be removed in SciPy 2.0.0.
+  if isinstance(getattr(m,n,None),str) and 'actquant_rloop' in getattr(m,n): setattr(m,n,D)
+qq 6 rows written
+pp 5 rows written
+[chk] joint164 split PASS
+sb bytes and block widths = the table at all 3786 row-tokens, never over the cap; 2065 state heads down at their token and no other; 18 table entries done PASS
+sb 295 cuts of KV units at their token and no other PASS
+sb extra loss A2F on in all 4427 writes before a row's own </think>, off after it in 7 of 11 rows; split between the stores head by head as the table says PASS
+  sb 3567 row-tokens of arms H, JS, JK: bytes, widths, conversion = the formulas PASS
+[chk] joint164 check of the whole mixed output PASS
+pp bytes and block widths = the table at all 3786 row-tokens, never over the cap; 2065 state heads down at their token and no other; 18 table entries done PASS
+[chk] joint164 check of the table rows after split FAIL AssertionError ('r1_Tab', 'a KV unit went down at another token')
+rc 0

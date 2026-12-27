@@ -298,3 +298,21 @@
 - 12-27 20:10 user: "KV도 민감도가 레이어별 내의 헤드 단위로도 다르나?" -> reading: is a per-head KV unit justified; answered with the 2-text table, 32 texts owed. [for: D1; question]
 - 12-27 20:38 user: "왜근데 3비트에서 내린걸로 하지 4비트에서 낼린걸로 해도되지 않나? state 는 어디서 내린걸로 잿는ㄷ0" -> reading: base width of the KV and state prices; answered (KV 4>3, 3>2, 4>2 from 4 bit; state from the exact state). [for: D1; question]
 - 12-27 20:38 user: "민감도 언제 다 재지? 그냥 gs14 4~7 메모리 제한도 풀어봐" -> reading: our 36 GB limit on gs14 cards 4 to 7 is lifted; use them for the sensitivity runs. [for: D1; how to work]
+- 12-27 20:52 user: "그니까 기존 연구들 성능 측정은 언제하지?" -> reading: the unmeasured published methods are to be measured now, not after the main run. [for: D1; direction]
+- 12-27 20:55 user: "breath kv 는 지금 잴이유가 있나? 나중에 토큰단위로 했을때 재면 되지 않나?" -> reading: BreadthKV (evicts tokens) moves to the token-level stage; not built or run now. [for: D1; direction]
+- 12-27 20:56 user: "여유가있으면 지금재는데 없으면 지금안해도될거같은데" -> reading: BreadthKV only with spare capacity. Mine: none tonight (fresh-text test, f164h, static rival, main arms fill gs14); taken up when cards stand idle with nothing ready. [for: D1; direction]
+- 12-27 20:57 user: "PMKVQ랑 GGAPW는 어케 할거지? PMKVQ는 state 8비트 고정하고 KV만 하나? 지금 모든 측정에 state PW 도 하고 잇는거지?" -> reading: how the state is set in the rival arms; answered: P had HX1017 (2.96 mean bits, our constants), PW in every arm. [for: D1; question]
+
+- 2026-12-27 21:06 user: "pmkvq를 state 8로 고정하고 kv 4 3 2로 하는 식으로 해야 하나?" ; "그니까 gga pw kv는 어케 하지? 그냥 메모리에 딱맞게 state 및 kv 고정배분 써야 하나?" -> reading: rivals of the main run = (1) state 8 bit fixed + KV lowered as it fills, (2) GGA+PW state + static KV, both fixed so that they just fit the cap at the last token. [for: D1; question]
+
+- 2026-12-27 21:10 user: "재봐 빨리 저거들, 다른 재야하는 기존 연구가 뭐가있지 또?" -> reading: measure K8 and GGA+PW static at once; list the other published methods still owed. [for: D1; direction]
+
+- 2026-12-27 21:20 user: "그니까 1 2 3 을 왜 재지? 기존 연구임? 기존 kv state 동시 양자화를 재야 하잖아" -> reading: the published JOINT KV + state quantization (2611.38968) is the first rival to measure; combinations we put together from separate papers are controls, not published rivals, and come after. [for: D1; direction]
+
+- 2026-12-27 21:28 user: "참고용은 그만재고 재라는거만 재고 이제 우리방법에 대해서 더 진행하라고" -> reading: stop the reference combinations (GGA+PW + static KV, PM-KVQ on a GGA+PW state, RateQuant + Downshift); measure only what they asked for (published joint quantization; 8-bit state + KV 4 > 3 > 2) and put the work into our own method. [for: D1; direction]
+
+- 2026-12-27 21:32 user: "GGAPW KV 고정 분배는 재고있냐고 아" ; "베이스라인 뭘재야할지 몰라?" -> reading: GGA+PW state + fixed KV that just fills the cap IS a baseline and must be measured; my stopping it as a "reference" was wrong. Baselines: (1) GGA+PW + fixed KV, (2) published joint quantization 2611.38968, (3) PM-KVQ, (4) 8-bit state fixed + KV 4 > 3 > 2. [for: D1; direction]
+
+- 2026-12-27 21:35 user: "GGAPW 에서 KV를 2비트로 고정하는거임? 메모리에 맞춰서 그냥 배분한다 하지 않았나?" ; "왜 갑자기 이전에 설명한거를 다 까먹고 있냐고" -> reading: the baseline is a fixed split of the cap between GGA+PW state and KV, fitted at the last token; 2 bit is its outcome, not its setting. Do not relabel settled baselines. [for: D1; direction]
+
+- 2026-12-27 21:40 user: "State 8비트 고정 + KV 4>3>2 <- 이건 뭔데? 내가 PMKVQ 말고 state 8비트 고정에 PMKVQ 4 3 2 를 하라고 했잖아" -> reading: baseline 4 is PM-KVQ itself (its rule and quantizer) with the widths 4 > 3 > 2 on a state fixed at 8 bit, not our oldest-block-first lowering (K8). [for: D1; direction]

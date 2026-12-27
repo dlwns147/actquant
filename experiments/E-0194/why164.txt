@@ -1,0 +1,26 @@
+fit texts, measured over price (state k and profile for all rows: 1 = one constant would do)
+  K.cheap 4>3        0.65 [0.47, 0.82]   measured 0.48 nats, price 0.73
+  K.cheap 3>2 alone  2.88 [2.34, 3.39]   measured 9.41 nats, price 3.27
+  K.dear 4>3         0.98 [0.84, 1.11]   measured 1.29 nats, price 1.32
+  K.dear 3>2 alone   2.11 [1.87, 2.35]   measured 10.45 nats, price 4.95
+  V.cheap 4>3        -0.81 [-1.28, -0.30]   measured -0.22 nats, price 0.27
+  V.cheap 3>2 alone  3.63 [3.06, 4.10]   measured 4.71 nats, price 1.30
+  V.dear 4>3         1.08 [0.88, 1.30]   measured 0.57 nats, price 0.53
+  V.dear 3>2 alone   2.38 [2.10, 2.62]   measured 6.14 nats, price 2.58
+  state A            1.29 [1.11, 1.46]   measured 4.69 nats, price 3.63
+  state B            1.52 [1.33, 1.68]   measured 5.48 nats, price 3.60
+  state C            2.58 [2.34, 2.86]   measured 4.44 nats, price 1.72
+  F8 over 2 x price at 8 bit: median text 1.01 [0.88, 1.05], inside 15 %: 11 of 16
+test texts, measured over price (state k and profile for all rows: 1 = one constant would do)
+  K.cheap 4>3        0.81 [0.59, 1.07]   measured 0.59 nats, price 0.73
+  K.cheap 3>2 alone  2.95 [2.43, 3.51]   measured 9.62 nats, price 3.26
+  K.dear 4>3         1.17 [0.98, 1.37]   measured 1.54 nats, price 1.31
+  K.dear 3>2 alone   2.19 [1.82, 2.56]   measured 10.84 nats, price 4.94
+  V.cheap 4>3        -0.70 [-1.26, -0.06]   measured -0.19 nats, price 0.27
+  V.cheap 3>2 alone  3.73 [3.14, 4.32]   measured 4.83 nats, price 1.30
+  V.dear 4>3         1.44 [1.22, 1.64]   measured 0.76 nats, price 0.53
+  V.dear 3>2 alone   2.50 [2.13, 2.87]   measured 6.45 nats, price 2.58
+  state A            1.44 [1.17, 1.67]   measured 5.21 nats, price 3.62
+  state B            1.60 [1.34, 1.81]   measured 5.72 nats, price 3.59
+  state C            2.21 [1.93, 2.49]   measured 3.79 nats, price 1.72
+  F8 over 2 x price at 8 bit: median text 1.09 [0.85, 1.17], inside 15 %: 6 of 16

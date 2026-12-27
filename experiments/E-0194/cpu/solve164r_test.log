@@ -1,0 +1,4 @@
+N4, one profile: exact 1.9295 against the dynamic program 1.9297 ; state last 4.215 4.2154
+four stages in their order, all plans under the cap, turns {'pairs': 0.12234086411609499, 'heads': 0.8337730870712401, 'cuts43': 64, 'cuts32': 64, 'bytes': 0.533263718125779, 'used': 0.01539825197889182} 
+solve164r TEST PASS
+rc 0

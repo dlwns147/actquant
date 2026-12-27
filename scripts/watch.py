@@ -525,7 +525,7 @@ def reconcile():
             if le[2]:
                 line["start"] = le[2]
         else:
-            line.update(status="unknown", **{"from": "nothing: no sacct record, no EXIT stamp in the log"})
+            line.update(status="unknown", seen=time.time(), **{"from": "nothing: no sacct record, no EXIT stamp in the log"})
         g = str(x.get("gpus", ""))
         if rid in ids and not sa and line.get("from") == "log" and line.get("end", 0) - line.get("start", 0) < 120:
             # a wrapper that ended within two minutes only submitted: its times are the submission's, not the job's

@@ -1,12 +1,20 @@
 """main164.py: step 164, main specs with answers the model writes, KV units (one KV head's K or V) and state heads going down by a table a prompt; driver joint164.py
-  CLASS b = N8 (12,288 written tokens, 8 parts of 50, items, seeds, order, caps of bd49bJA) | c = N16 (24,576; 16 parts of 25; of bd44cJK)
+  CLASS a = N4 (5,120 written tokens, 8 parts of 50; of bd44aJK) | b = N8 (12,288 written tokens, 8 parts of 50, items, seeds, order, caps of bd49bJA) | c = N16 (24,576; 16 parts of 25; of bd44cJK)
   plans CLASS [--price F] [--out DIR] [--tl S] [--jobs N] [--timed] [--kk X]      (numpy, scipy; not on the login node) solve164.one() for every class of prompts with the same finished blocks at both ends and the same cap, at the median length -> DIR/plan164_CLASS.json
   plans CLASS --mid [--out DIR] [--jobs N]   the same from solve164m.one(): head stages 8 > 6 > 4 > last -> plan164m_CLASS.json, names exact_m, greedy_m, SL_m .. (_L: 8 > last alone); one go takes names of one file
-  go CLASS ARM=PLAN .. [--out DIR]     specs bd64<class><ARM>_NN. ARM = one capital letter, PLAN = a name of the plan file (exact, greedy, fixed, SL, KVO, JKu, VK, ..) or HAND = arm JKA (all blocks, state once) by table.
+  plansr CLASS [--price refit164.npz] [--out DIR] [--jobs N]   THE MAIN RUN: solve164r.py with the refitted price, model mem -> plan164r_CLASS.json, names greedy (arm G: when the cap is reached, the unit with the least damage a byte freed at the present token count), four, SL, JKu, JK, fixed4224, fixed8192
+  go CLASS ARM=PLAN .. [--refit] [--out DIR]     specs bd64<class><ARM>_NN. ARM = one capital letter, PLAN = a name of the plan file (exact, greedy, fixed, SL, KVO, JKu, VK, ..; --refit: of plan164r) or HAND = arm JKA (all blocks, state once) by table.
         Every table: bytes by mk164.uwalk never over the cap at any token up to the limit; a spec on file with other content is not written over
   end CLASS ARM | grade CLASS ARM      end rule: texts that ended inside the thinking -> e35_d64..; grading (container, CPU) -> results/pu_d64.._{math,zebra}.jsonl, class c also pu24_.. (score24.py). Prints no score
   Tables may lower state heads by stages: {"m": [[6 | 4, [x ..]] ..], "s": [[x ..] ..], "l": [..]} (mk164m.py); such a spec has head 'mid' and runs on joint164m.py, all others on joint164.py
   check SPEC..                          mk164's units + bytes, widths, heads at every token, never over the cap; extra loss of every head
+MAIN RUN, arm G = greedy of plansr (price p164h, refit164.npz 366400ee7a4e399f, model mem). What the order looks like, written tokens after the prompt, most frequent class of prompts (N4 / N8 / N16: prompt 703 / 73 / 80 tokens):
+    the first state head goes when the cap is reached, 1,601 / 5,815 / 12,336; the median head 3,009 / 9,783 / 22,832; the last one 5,057 / 12,215 / 24,496, a few steps before the limit. 3 of the 758 heads that could go down never do (.35 % of the bytes); 10 more are 8 bit in A2 itself
+    KV 4 > 3 starts at the same time as the state (V first): median head V 2,113 / 6,583 / 13,744, K 2,497 / 7,223 / 14,960, the last 3,137 / 8,375 / 17,456; 3 > 2 starts 384 to 896 tokens after the first cut, median V 3,521 / 9,079 / 18,672, K 4,033 / 10,103 / 20,720; at the limit every KV head is at 2 bit
+    so all three run side by side: 380 / 278 / 231 heads are gone before the last 4 > 3, 172 / 129 / 102 before the first 3 > 2; the cheap heads lead, the dear ones are kept to the end
+    FORECAST over G, mean over the 400 rows (nats a text, floor apart, G = 2.60 / 3.24 / 3.13): state last (best timing) +121 / +43 / +19 %; order of JK (KV to 3, state, KV to 2) taken unit by unit +108 / +214 / +357 %, in whole memories +469 / +608 / +803 % (the JK on file lowers KV block by block: not priced)
+    ONE FIXED RANKING, price a byte read once at 4,224 tokens: +0 / +5 / +12 %; at 8,192: +3 / +0.3 / +3 %. So by this forecast nearly all of the gain is the joint price of single units, little is its change with time; no accuracy forecast, constants fitted post hoc, fresh164 is the test
+  QUEUES (refill162c.py through run162c.sh, driver joint164): q64<class>G0, q64<class>G1 = 200 rows each (seed 1, seed 2), q64cGp0 = q64cG0 on the packed store for its peak memory, never split into the parts; gr164.sh = split, end rule, grade; readmain164.py reads
   test                                  synthetic plans, both classes, nothing written to the specs folder"""
 import json,os,sys,glob,statistics
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.append(HERE)
@@ -14,7 +22,7 @@ import as161
 as161.P['mk159']+=[("and (q['n2'][r,c]==w[:,2]).all()","and (q['n2'][r,c]==(np.array([blk(k) for k in range(p+1,la+1)])*w[:,2] if len(v[0])>3 else w[:,2])).all()",1)]
 import mk164m as MM;M4=MM.M4
 M9=as161.load('mk159');M8=M4.M8;Z,M,K,R,E,rd,blk,HEAD=M8.Z,M8.Z.M,M8.Z.K,M8.Z.R,M8.E,M8.rd,M8.blk,as161.HEAD
-CL=dict(b=('N8',12288,8,50,'bd49bJA'),c=('N16',24576,16,25,'bd44cJK'));files=lambda a:sorted(glob.glob(R+f'bd64{a}_[0-9][0-9].json'))
+CL=dict(a=('N4',5120,8,50,'bd44aJK'),b=('N8',12288,8,50,'bd49bJA'),c=('N16',24576,16,25,'bd44cJK'));files=lambda a:sorted(glob.glob(R+f'bd64{a}_[0-9][0-9].json'))
 def base(c):
     k,h,n,m,f=CL[c];o={}
     for i in range(n):
@@ -39,9 +47,21 @@ def plansm(c,out,jobs):
     with mp.get_context('fork').Pool(jobs) as q:
         for (k,p),(t,r) in zip(J,q.imap(S.one,[(CL[c][0],p,0.) for _,p in J],1)): print(f'{len(G[k])} texts, blocks {k[0]} -> {k[1]}:',t,flush=True);o.append(dict(key=list(k),p=p,tab={f"{x['plan']}_{x['kind']}":x['tab'] for x in r},cost={f"{x['plan']}_{x['kind']}":x['cost'] for x in r}));assert 'exact_m' in o[-1]['tab'],k
     n=os.path.join(out,f'plan164m_{c}.json');json.dump(dict(price=str(src)+' '+hashlib.sha256(open(S.P4.OUT,'rb').read()).hexdigest()[:16],plans=o),open(n+'.new','w'),default=float);os.replace(n+'.new',n);print(n,len(o),'plans')
+def oner(a):
+    """refitted price: G and its rivals for one class of prompts; every table walked with the solver's own count"""
+    import numpy as np,solve164r as S,solve164 as S4;f,k,p=a;P=S.RF.load(f);c,w,M_,H=S.case(P,k,p,'mem');q=S.ratio(c,int(np.argmin(abs(c.n-4224))));u=q/q.max();o=dict(greedy=S4.greedy(c),four=S.four(c),SL=S4.last(c)[0],JKu=S4.greedy(c,u+np.r_[np.full(c.S,2.),np.zeros(64),np.full(64,4.)]),JK=S4.stages(c,'3s2'),fixed4224=S4.greedy(c,q),fixed8192=S4.greedy(c,S.ratio(c,int(np.argmin(abs(c.n-8192))))));T={n:c.table(t) for n,t in o.items()}
+    for n in T: assert (S4.walk(T[n],p,p+H,w)[0]<=M_).all(),n
+    t=o['greedy'];at=lambda v:[int(c.n[x]-p) if x<c.K else None for x in np.sort(v)[[0,len(v)//4,len(v)//2,3*len(v)//4,-1]]];h=t[:c.S];a_,b_=t[c.a],t[c.b]
+    return dict(p=p,cap=M_,tab=T,cost={n:c.cost(x) for n,x in o.items()},parts=c.cost(t,True),order=dict(heads=at(h),K43=at(a_[:32]),V43=at(a_[32:]),K32=at(b_[:32]),V32=at(b_[32:]),never=768-int((h<c.K).sum()),by_plan=768-c.S,bytes_left=float(c.B[h==c.K].sum()/c.B.sum()),end={r:[int(((b_[i:i+32]==c.K)&(a_[i:i+32]==c.K)).sum()),int(((a_[i:i+32]<c.K)&(b_[i:i+32]==c.K)).sum()),int((b_[i:i+32]<c.K).sum())] for r,i in(('K',0),('V',32))}))
+def plansr(c,f,out,jobs):
+    import multiprocessing as mp,hashlib,time;t0=time.time();G=groups(c);J=[(k,statistics.median_low(sorted(v))) for k,v in sorted(G.items())];o=[];N=sum(map(len,G.values()));assert N==400
+    with mp.get_context('fork').Pool(jobs) as q:
+        for (k,p),r in zip(J,q.imap(oner,[(f,CL[c][0],p) for _,p in J],1)): assert r['cap']==k[2];o.append(dict(key=list(k),n=len(G[k]),**r))
+    n=os.path.join(out,f'plan164r_{c}.json');json.dump(dict(price=hashlib.sha256(open(f,'rb').read()).hexdigest()[:16],file=f,model='mem',plans=o),open(n+'.new','w'),default=float);os.replace(n+'.new',n);m={a:sum(x['n']*x['cost'][a] for x in o)/N for a in o[0]['cost']};print(CL[c][0],len(o),'classes of prompts,',N,'rows; forecast nats a text, mean over the rows:',{a:round(v,2) for a,v in m.items()},'; over greedy, %:',{a:round(100*(v/m['greedy']-1),1) for a,v in m.items()})
+    x=max(o,key=lambda x:x['n']);print('  largest class,',x['n'],'rows, prompt',x['p'],': written tokens of the first, 25 %, median, 75 %, last unit',x['order'],'state, 4>3, 3>2 nats',[round(v,2) for v in x['parts']]);print(f'  {n}, {time.time()-t0:.0f} s')
 def table(T,p0,p): return [[p if n==p0 else n,e] for n,e in T]      # entries at the prompt's end stay there; all others are at multiples of 128 and hold for every prompt with the same number of blocks
-def go(c,arms,out,PF=None):
-    B=base(c);h=CL[c][1];D=PF or (json.load(open(os.path.join(out,f'plan164{"m" if any(v[-2:] in("_m","_L") for _,v in arms) else ""}_{c}.json'))) if any(v!='HAND' for _,v in arms) else dict(plans=[]));Q={tuple(q['key']):q for q in D['plans']}
+def go(c,arms,out,PF=None,kind=''):
+    B=base(c);h=CL[c][1];D=PF or (json.load(open(os.path.join(out,f'plan164{kind or "m" if kind or any(v[-2:] in("_m","_L") for _,v in arms) else ""}_{c}.json'))) if any(v!='HAND' for _,v in arms) else dict(plans=[]));Q={tuple(q['key']):q for q in D['plans']}
     for a,pl in arms:
         assert len(a)==1 and a.isupper();n=0;S={};fst=[];mid=any('m' in e for q in Q.values() for _,e in q['tab'].get(pl,[]))
         for i,r in B.items():
@@ -91,7 +111,7 @@ def grade(a):
     if a[0]=='c': sys.argv=['score24.py','d64'+a];g=os.path.join(HERE,'score24.py');exec(compile(open(g).read(),g,'exec'),dict(__name__='__main__',__file__=g))
 def test():
     import random
-    for c in 'bc':
+    for c in 'abc':
         P=[]
         for k,v in sorted(groups(c).items()):      # units in random order, one at a time as the cap asks; own ledger here
             p=statistics.median_low(sorted(v));r=random.Random(p);h=CL[c][1];U=list(range(64));r.shuffle(U);q=[('l',M4.ev(u,w)) for w in(3,2) for u in U];H=M8.ALL[:];r.shuffle(H);s=[('s',H[i::48]) for i in range(48)];o=[]
@@ -114,6 +134,7 @@ if __name__=='__main__':
         sys.exit(bad)
     if w=='plans' and '--mid' in v: plansm(v[0],g('--out',R),int(g('--jobs',8)))
     elif w=='plans': plans(v[0],g('--price',os.path.join(HERE,'price164.npz')),g('--out',R),float(g('--tl',200)),int(g('--jobs',8)),'--timed' in v,float(g('--kk',1)))
-    elif w=='go': go(v[0],[x.split('=') for x in v[1:] if '=' in x],g('--out',R))
+    elif w=='plansr': plansr(v[0],g('--price',os.path.join(HERE,'refit164.npz')),g('--out',R),int(g('--jobs',8)))
+    elif w=='go': go(v[0],[x.split('=') for x in v[1:] if '=' in x],g('--out',R),kind='r' if '--refit' in v else '')
     elif w in('end','grade'): globals()[w](v[0]+v[1])
     else: test()

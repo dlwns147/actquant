@@ -1,0 +1,9 @@
+slurmstepd-n3: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n3: error: Setting TMPDIR to /tmp
+a 400 rows = the rows of bd44aJK and K8 (items, seeds, order, caps); bytes by a second count at every token: largest minus cap 0 PASS
+b 400 rows = the rows of bd49bJA and K8 (items, seeds, order, caps); bytes by a second count at every token: largest minus cap -256 PASS
+c 400 rows = the rows of bd44cJK and K8 (items, seeds, order, caps); bytes by a second count at every token: largest minus cap 0 PASS
+a queues: every row once; {'driver': 'joint164', 'mf': 50, 'store': None, 'plan': 'U8', 'cmp': 'U8a', 'plan2': 'A2', 'cmp2': 'A2'}
+b queues: every row once; {'driver': 'joint164', 'mf': 50, 'store': None, 'plan': 'U8', 'cmp': 'U8a', 'plan2': 'A2', 'cmp2': 'A2'}
+c queues: every row once; {'driver': 'joint164', 'mf': 25, 'store': None, 'plan': 'U8', 'cmp': 'U8a', 'plan2': 'A2', 'cmp2': 'A2'}
+AUDIT PASS

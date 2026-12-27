@@ -1,0 +1,12 @@
+28 texts of p164h. Nats in 2,048 tokens (1/2 I), mean of the three s
+  Ka.cheap 4>3 new 0.601 old 0.680 (0.88) | 3>2 new 3.931 old 2.960 (1.33) | 3>2 over 4>3 new 6.5 old 4.4
+  Ka.dear  4>3 new 1.160 old 1.450 (0.80) | 3>2 new 6.998 old 5.588 (1.25) | 3>2 over 4>3 new 6.0 old 3.9
+  Kb.cheap 4>3 new 0.847 old 0.871 (0.97) | 3>2 new 5.391 old 3.965 (1.36) | 3>2 over 4>3 new 6.4 old 4.6
+  Kb.dear  4>3 new 0.915 old 1.259 (0.73) | 3>2 new 5.537 old 4.584 (1.21) | 3>2 over 4>3 new 6.1 old 3.6
+  Va.cheap 4>3 new 0.262 old 0.272 (0.96) | 3>2 new 2.258 old 1.285 (1.76) | 3>2 over 4>3 new 8.6 old 4.7
+  Va.dear  4>3 new 0.482 old 0.556 (0.87) | 3>2 new 4.013 old 2.772 (1.45) | 3>2 over 4>3 new 8.3 old 5.0
+  Vb.cheap 4>3 new 0.299 old 0.307 (0.97) | 3>2 new 2.569 old 1.456 (1.76) | 3>2 over 4>3 new 8.6 old 4.7
+  Vb.dear  4>3 new 0.445 old 0.520 (0.85) | 3>2 new 3.702 old 2.601 (1.42) | 3>2 over 4>3 new 8.3 old 5.0
+  state A: new 3.895 old 3.989
+  state B: new 3.800 old 3.932
+  state C: new 1.893 old 1.866

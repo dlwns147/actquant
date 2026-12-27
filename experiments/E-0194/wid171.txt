@@ -1,0 +1,11 @@
+A2 bytes 5376256.0 5376256
+half nats per 2,048 tokens on the other 16 texts:
+  widths by A2: sum of squares  25.54 | squared sum  27.01 | R  30.06 | heads at 2 3 4 6 8 [315, 299, 78, 66, 10] | other width than I: 324
+  widths by I : sum of squares  13.33 | squared sum  16.02 | R  17.23 | heads at 2 3 4 6 8 [315, 283, 101, 60, 9] | other width than I: 0
+  widths by R : sum of squares  13.83 | squared sum  15.43 | R  16.87 | heads at 2 3 4 6 8 [323, 274, 100, 62, 9] | other width than I: 64
+  widths by S : sum of squares  32.41 | squared sum  14.25 | R  34.29 | heads at 2 3 4 6 8 [411, 185, 86, 65, 21] | other width than I: 195
+other half nats per 2,048 tokens on the other 16 texts:
+  widths by A2: sum of squares  30.07 | squared sum  31.71 | R  35.96 | heads at 2 3 4 6 8 [315, 299, 78, 66, 10] | other width than I: 315
+  widths by I : sum of squares  14.94 | squared sum  18.50 | R  19.87 | heads at 2 3 4 6 8 [323, 270, 105, 62, 8] | other width than I: 0
+  widths by R : sum of squares  15.71 | squared sum  17.64 | R  19.41 | heads at 2 3 4 6 8 [331, 263, 104, 59, 11] | other width than I: 75
+  widths by S : sum of squares  36.33 | squared sum  16.15 | R  38.80 | heads at 2 3 4 6 8 [419, 168, 92, 73, 16] | other width than I: 205

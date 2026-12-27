@@ -1077,9 +1077,9 @@ READ_SINCE = time.mktime(time.strptime("2026-12-27T22:00:00", "%Y-%m-%dT%H:%M:%S
 
 def ended_text(x: dict) -> str:
     """The ENDED line of a run's end row (the same text from reconcile at once and from the hourly check: told once)."""
-    t = x.get("end") or time.time()
+    t = x.get("end") or x.get("seen") or time.time()
     return (f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(float(t)))} {x.get('run_id')} {x.get('status')} rc={x.get('rc')}: "
-            f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'it was withdrawn before it started: nothing ran, 0 GPU-h' if x.get('status') == 'cancelled' else READ if float(t) >= READ_SINCE else 'read its result and take the next step'}")
+            f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'it is gone and left no exit code (killed, or its machine went down): check its log and outputs' if x.get('seen') and x.get('status') == 'unknown' else 'it was withdrawn before it started: nothing ran, 0 GPU-h' if x.get('status') == 'cancelled' else READ if float(t) >= READ_SINCE else 'read its result and take the next step'}")
 
 
 GROUP_S, GROUP_SINCE = 60, os.environ.get("KIT_GROUP_SINCE", "2026-12-27T18:00:00")      # runs launched before it are told one by one
@@ -1125,8 +1125,8 @@ def short(ids: list) -> str:
 def group_ends(g: dict, hourly: bool = False) -> list:
     """[(when, ENDED line)] of a group, the same from the end row at once and from the hourly check. Alone: its end. Together: a run that did not end well at once,
     the others in one line with the last end (actquant 12-26: 768 runs in a day woke the researcher 349 times; so about 170). `hourly`: what is done of a group still open, so nothing is held over an hour."""
-    ends, at = g["ends"], lambda x: float(x.get("end") or 0)
-    said = [x for x in ends if x.get("status") != "unknown" or x.get("slurm")]
+    ends, at = g["ends"], lambda x: float(x.get("end") or x.get("seen") or 0)      # seen: when a run that left no exit code was found gone (12-27: five such ends told nobody, or "01-01 09:00")
+    said = [x for x in ends if x.get("status") != "unknown" or x.get("slurm") or x.get("seen")]
     if len(g["runs"]) == 1:
         return [(at(x), ended_text(x)) for x in said]
     whole = len(ends) == len(g["runs"])
@@ -1139,7 +1139,7 @@ def group_ends(g: dict, hourly: bool = False) -> list:
     by = {}
     for x in ends:
         by.setdefault("done" if x.get("status") == "done" else f"{x.get('status')} rc={x.get('rc')}", []).append(x["run_id"])
-    text = f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(t))} {e} {len(g['runs'])} runs launched together ({short(g['runs'])})"
+    text = f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(t or time.time()))} {e} {len(g['runs'])} runs launched together ({short(g['runs'])})"
     text += (", all ended: " + "; ".join(f"{s} {short(i)}" for s, i in by.items()) + ": " + (READ.replace("its result", "their results together") if t >= READ_SINCE else "read their results together and take the next step")) if whole else \
         f", done so far: {short(done)}; the others are still open, one line comes when the last has ended"
     return out + [(t, text)]

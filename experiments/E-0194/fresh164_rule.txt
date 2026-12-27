@@ -1,0 +1,23 @@
+FROZEN 2026-12-27 21:12:18, no f164f output on file
+fresh164.py (host): step 164 F, THE REFITTED PRICE (refit164.py, model 'mem') ON 16 FRESH TEXTS. FROZEN 12-27 before any f164f output; constants, sets and texts are fixed by `spec`, which writes their hashes to ../fresh164_rule.txt
+TEXTS   16 of the natural long answers (own_*.json, non-benchmark prompts) with 8,193 tokens whose prompt is not among the 32 texts of steps 104 to 164 and in no law specification; written under HX1017's state (src RSR). Drawn by seed 1642, 8 with the event at prompt + 1,024, 8 at prompt + 4,096
+ROWS    12 a text, one event, then to 8,192 tokens: R | F8 | K, V x cheap, dear (4 layers each, ranked by p164h) x 3, 2 bit | C (the 450 state heads of f164's set C, unchanged: sets164_f164.json) | C1 = the cheaper part of C, half of its bytes, by the refitted price. C2 = C - C1 (the dearer half on top of the cheaper one; F8 cancels). 4 parts of 48 rows, about 1.0 GPU-h at f161's .25 a part
+VERDICTS (damage above F8, weight S, per byte freed; texts resampled inside each event time, 10,000 draws, 95 %)
+  F1 FIRST CUT, WHO GOES FIRST   C1 and C2 against the four rows 4 > 3: 8 contrasts a text, 128. PASS if the price is right in > 60 %, lower end above 50 %, AND beats BOTH constant rules (KV's 4 > 3 always first; these heads always first) with the interval of the difference above 0
+  F2 CENTRE                      C against the four rows 4 > 3 together: (nats a byte of C) over (nats a byte of the four, summed), measured over forecast. PASS if the interval lies inside 1/1.5 to 1.5
+  F3 SIZE                        measured over forecast of three classes: 4 > 3 (four rows summed), 3 > 2 alone (four differences), C. Each CALIBRATED if the ratio lies inside 1/1.5 to 1.5 with its interval inside 1/2 to 2
+  F4 SECOND CUT ALONE            C against the four 3 > 2 steps: price right > 60 %, lower end > 50 %; the constant rule 'cheap heads first' is told beside it: a tie with it is said, no credit
+FOLLOWS  F1 passes: the price may set the order of cheap heads and 4 > 3 in the main run. F1 fails and F4 passes: one fixed order (KV to 3, cheap heads, KV to 2, dear heads). Sizes are quoted as accuracy forecasts only if all of F3 are calibrated
+RIVALS told, no verdict: 'one' (no constant), 'abc' (three constants). Limits: one model, fixed texts, not accuracy; F8 as the floor may be up to .3 nats too high (V cheap at 3 bit lay below it in f164)
+  spec [--dry]   |   read [--dir B]   |   test DIR
+
+sha256
+1eb64b547d2f0374740ea0de1dd1cecb061e3c079bd2f3703ccf8433af300bae  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/fresh164.py
+cea55479e736e91c12c041c66fc8ee4d4fcec76ff646c17a7ccaf43b74be7c11  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/refit164.py
+366400ee7a4e399ffe888225759daeaa7b0e6bc77d0d84238e2ebf436cb6bc18  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/refit164.npz
+7fbae9d423210730321922c89f6f92af24e3c87293db0e18951e32987342c188  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/price164.py
+2a6a15bf411ba4cf8bf19eb3ed33baae60333e3f5db2a75d29faaf9a56665e2f  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/fresh164.json
+f09016f8b5da16c873e1bfc23b1af0d1d00e0ee799ec236668d82acc21a23440  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/f164f_00.json
+7a8ba90b3f233ddd91d8eeb5072ed2e542f3d5ee8a1ec3b586028423a31560ab  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/f164f_01.json
+68b2e23787259a68d73f937f95c2537c25c5eb3e25a976ecce32bd4431ab88ad  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/f164f_02.json
+682df59b7e3bd98de8ae0a59a95a804ada2a766c0b7a9ba67b4c087e30d0f071  /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/f164f_03.json

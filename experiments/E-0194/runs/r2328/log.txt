@@ -1,0 +1,20 @@
+QUEUED gs14 1798373326
+START 1798373781
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 5120 tokens a row, 7.8 GiB (true bytes are in the ledger)
+[br185] done {"wall": 210.6492404937744, "steps": 3579, "rows": 50, "MF": 50, "Tmax": 5120, "gpu": "NVIDIA L40S", "peak_gib": 23.373667240142822, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 3578}, "hook": false}
+[j107] HKs: rows 50, largest ledger 34727776 B (budget 31141472 to 34729568; largest share 0.9999), first 2-bit block 3072 [3072, 3072], 2-bit blocks at the end 0 [0, 32] of 21 [7, 32]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 2304 [2048, 2432], 3072 [3072, 3072], blocks at 4 / 3 / 2 bit at the end 1 [0, 16] / 0 [0, 22] / 0 [0, 32], relative squared error and slope of each lowering {('K', 3): (0.01471, 0.9968), ('V', 3): (0.03091, 0.9933), ('K', 2): (0.12175, 1.0), ('V', 2): (0.28655, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 88 times, largest relative error 7.36e-02, bit for bit 88
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 88 times, largest relative error 1.03e-01, bit for bit 88
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 44 times; ALL CHECKS PASS
+bd68aK8_07 ok
+bd68aK8_07 KV widths and bytes equal the formula at every token (117052), 8-bit state charged, never over the limit PASS
+part bd68aK8_07 rc 0
+EXIT 0 1798374013
