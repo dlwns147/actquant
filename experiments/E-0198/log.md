@@ -243,3 +243,7 @@
 - 2026-12-27 10:01 run E-0198-r159 started (1 GPU x 0.7 h, code 570bfd1ce55477e2): arm K N16 seed 2 part 15, asked by the lead (rival of JK seed 2) [gs14: 0 of 4 GPUs free, 1 needed; 2 of ours wait there]
 - 2026-12-27 10:02 result r151: CORRECTION of N16 seed 1 (scorer cut maths at 16,384 tokens; now 24,576), right: KV 4 bit throughout 73.0, H 72.0, K (H on L40S) 70.0; C - H +1.0 [-4.5, 6.5], OPEN (was -0.5 [-5.0, 4.0]); two exactly paired sets pooled, post hoc, +1.2 [-2.2, 4.8] (was +0.5 [-2.8, 3.8]). N4 and N8 not affected
 - 2026-12-27 10:02 The closing sentence is corrected by the line above: read '+1.2 [-2.2, 4.8] in the two exactly paired sets' and 'a cost under about 5 points is not excluded'. Its conclusion is unchanged. RUNNING: arm K N16 seed 2 (r152 to r159, L40S) for the lead's step 144; then check, end rule for seed 2 (parts 08 to 15; mk140h.py is frozen: new file), grade, score24.py, tell the lead.
+- 2026-12-27 11:20 run E-0198-r160 started (1 GPU x 0.5 h, code 2c513af066f360e0): arm K N16 seed 2: end rule (1 text) [gs14: 0 of 4 GPUs free, 1 needed]
+- 2026-12-27 11:39 run E-0198-r161 started (0 GPU x 0.2 h, code 03d5326d058aeac9): arm K N16 seed 2: grading with the 24,576-token scorer (CPU node)
+- 2026-12-27 11:40 result r161: Arm K (KV 4 > 3 > 2 bit, L40S) on N16, seed 2, right by 24,576 with the corrected scorer: 74.0 (maths 68.0, puzzles 80.0; ended 79.0); seed 1 70.0; mean 72.0
+- 2026-12-27 11:40 Closed; nothing runs. Waits for: the user's word on the test of which difference from PM-KVQ earns the gain, or a request of the lead.

@@ -1,0 +1,73 @@
+QUEUED gs14 1798338198
+START 1798338209
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br185] done {"wall": 359.78052949905396, "steps": 1199, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+[two139u] rows LzU 6, converted 6, LzO 0; writes in the 8-bit store 1386, in the end plan's 5808, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 3145728 values
+[two139u] re-encode into 2 bit, from wider: 421 heads x 6 rows, relative squared error median 0.12078 p99 0.40758 max 69679.86719
+[two139u] re-encode into 3 bit, from wider: 163 heads x 6 rows, relative squared error median 0.04958 p99 0.09406 max 0.10132
+[two139u] re-encode into 4 bit, from wider: 98 heads x 6 rows, relative squared error median 0.01011 p99 0.02913 max 0.03343
+[two139u] re-encode into 6 bit, from wider: 68 heads x 6 rows, relative squared error median 0.00050 p99 0.00113 max 0.00140
+[two139u] re-encode into 8 bit, same width: 18 heads x 6 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 0 of 4608
+[j107] HjL: rows 2, largest ledger 25542752 B (budget 23086848 to 25543752; largest share 1.0000), first 2-bit block 448 [256, 640], 2-bit blocks at the end 4 [4, 5] of 10 [10, 10]; state 8 bit + queue (14598240 B) at the start, converted in 2 rows, at 512 [256, 768] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 384 [256, 512], 448 [256, 640], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 5 [5, 6] / 4 [4, 5], relative squared error and slope of each lowering {('K', 3): (0.01524, 0.9966), ('V', 3): (0.03053, 0.9939), ('K', 2): (0.12522, 0.9999), ('V', 2): (0.28455, 1.0)}
+[j107] HjS: rows 2, largest ledger 25479008 B (budget 23086848 to 25543752; largest share 0.9986), first 2-bit block 1408 [1408, 1408], 2-bit blocks at the end 2 [0, 4] of 10 [10, 10]; state 8 bit + queue (14598240 B) at the start, converted in 2 rows, at 384 [256, 512] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 1216 [1024, 1408], 1408 [1408, 1408], blocks at 4 / 3 / 2 bit at the end 3 [0, 6] / 5 [4, 6] / 2 [0, 4], relative squared error and slope of each lowering {('K', 3): (0.01513, 0.9967), ('V', 3): (0.03056, 0.9935), ('K', 2): (0.12643, 0.9999), ('V', 2): (0.28489, 1.0001)}
+[j107] HjK: rows 2, largest ledger 25542752 B (budget 23086848 to 25543752; largest share 1.0000), first 2-bit block 1408 [1408, 1408], 2-bit blocks at the end 2 [0, 4] of 10 [10, 10]; state 8 bit + queue (14598240 B) at the start, converted in 2 rows, at 448 [256, 640] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 384 [256, 512], 1408 [1408, 1408], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 8 [6, 10] / 2 [0, 4], relative squared error and slope of each lowering {('K', 3): (0.01524, 0.9966), ('V', 3): (0.03053, 0.9939), ('K', 2): (0.12892, 1.0), ('V', 2): (0.27839, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.64e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 17 times, largest relative error 3.61e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 17 times, largest relative error 3.77e-01, bit for bit 17
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 17 times, largest relative error 5.51e-01, bit for bit 17
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 21 times, largest relative error 1.30e-01, bit for bit 21
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 21 times, largest relative error 1.76e-01, bit for bit 21
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 264 times, largest relative error 1.65e-01, bit for bit 264
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 216 times, largest relative error 7.72e-02, bit for bit 216
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 264 times, largest relative error 2.23e-01, bit for bit 264
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 216 times, largest relative error 1.04e-01, bit for bit 216
+[j107] check HK stored K before a lowering = what was written last: 38 times, largest relative error 0.00e+00, bit for bit 38
+[j107] check HK stored V before a lowering = what was written last: 38 times, largest relative error 0.00e+00, bit for bit 38
+[j107] check attention against dense torch, rows with 2-bit blocks: 480 times, largest relative error 5.14e-04
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 60 times; ALL CHECKS PASS
+s152 ok
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br185] done {"wall": 47.76879572868347, "steps": 1199, "rows": 6, "MF": 6, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1198}, "hook": false}
+[two139u] rows LzU 6, converted 6, LzO 0; writes in the 8-bit store 1258, in the end plan's 5936, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 3145728 values
+[two139u] re-encode into 2 bit, from wider: 421 heads x 6 rows, relative squared error median 0.12009 p99 0.35258 max 69679.86719
+[two139u] re-encode into 3 bit, from wider: 163 heads x 6 rows, relative squared error median 0.04943 p99 0.09222 max 0.10132
+[two139u] re-encode into 4 bit, from wider: 98 heads x 6 rows, relative squared error median 0.01015 p99 0.02666 max 0.03343
+[two139u] re-encode into 6 bit, from wider: 68 heads x 6 rows, relative squared error median 0.00051 p99 0.00110 max 0.00126
+[two139u] re-encode into 8 bit, same width: 18 heads x 6 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 0 of 4608
+[j107] HjK: rows 4, largest ledger 25542752 B (budget 23086848 to 25543752; largest share 1.0000), first 2-bit block 1408 [1408, 1408], 2-bit blocks at the end 2 [0, 4] of 10 [10, 10]; state 8 bit + queue (14598240 B) at the start, converted in 4 rows, at 448 [256, 640] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 384 [256, 512], 1408 [1408, 1408], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 8 [6, 10] / 2 [0, 4], relative squared error and slope of each lowering {('K', 3): (0.01524, 0.9966), ('V', 3): (0.03053, 0.9939), ('K', 2): (0.12892, 1.0), ('V', 2): (0.27839, 1.0)}
+[j107] HjS: rows 2, largest ledger 25479008 B (budget 23086848 to 25543752; largest share 0.9986), first 2-bit block 1408 [1408, 1408], 2-bit blocks at the end 2 [0, 4] of 10 [10, 10]; state 8 bit + queue (14598240 B) at the start, converted in 2 rows, at 384 [256, 512] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 1216 [1024, 1408], 1408 [1408, 1408], blocks at 4 / 3 / 2 bit at the end 3 [0, 6] / 5 [4, 6] / 2 [0, 4], relative squared error and slope of each lowering {('K', 3): (0.01513, 0.9967), ('V', 3): (0.03056, 0.9935), ('K', 2): (0.12643, 0.9999), ('V', 2): (0.28489, 1.0001)}
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 3 times, largest relative error 1.30e-01, bit for bit 3
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 3 times, largest relative error 1.75e-01, bit for bit 3
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 56 times, largest relative error 1.60e-01, bit for bit 56
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 7.72e-02, bit for bit 24
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 56 times, largest relative error 2.21e-01, bit for bit 56
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 1.03e-01, bit for bit 24
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 0 times; ALL CHECKS PASS
+s152k ok
+s152 bytes, widths and the conversion of the state equal the formula at every token (7194), never over the limit PASS
+s152k bytes, widths and the conversion of the state equal the formula at every token (7194), never over the limit PASS
+HjS in this driver = joint144.py: ('s152', 1) ('s152k', 1): the same 1200 tokens, 1199 step records of 1200 / 1200; must be the same for 1200: PASS
+HjK in this driver = joint144.py: ('s152', 2) ('s152k', 2): the same 1200 tokens, 1199 step records of 1200 / 1200; must be the same for 1200: PASS
+HjS in this driver = joint144.py: ('s152', 4) ('s152k', 4): the same 1200 tokens, 1199 step records of 1200 / 1200; must be the same for 1200: PASS
+HjK in this driver = joint144.py: ('s152', 5) ('s152k', 5): the same 1200 tokens, 1199 step records of 1200 / 1200; must be the same for 1200: PASS
+row 0: JL converted at 768 = the formula 768; JK at 640, never before JK: PASS
+JL = JK up to the first other width at 640 cached tokens: ('s152', 0) ('s152', 2): the same 437 tokens, 423 step records of 1200 / 1200; must be the same for 423: PASS
+row 3: JL converted at 256 = the formula 256; JK at 256, never before JK: PASS
+JL = JK up to the first other width at 256 cached tokens: ('s152', 3) ('s152', 5): the same 112 tokens, 39 step records of 1200 / 1200; must be the same for 39: PASS
+row 0: tokens with a 2-bit block beside the 8-bit state 128: the arm does something: PASS
+conversions a row {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1} PASS
+s152 SMOKE PASS
+part s152 rc 0
+EXIT 0 1798338655

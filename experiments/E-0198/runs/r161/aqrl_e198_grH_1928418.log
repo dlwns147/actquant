@@ -1,0 +1,10 @@
+slurmstepd-n3: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n3: error: Setting TMPDIR to /tmp
+d40cK2 200 texts, ledger equals the formula at every token PASS
+graded cK 200 with end rule 1
+[score168] math: 100 rows -> /SSD/actquant_rloop/E-0194/b/results/pu24_d40cK2_math.jsonl; mean value 0.6800; capped 25
+d40cK2 math 100 texts, scores changed 29 , all of them maths that ended after 16,384 tokens
+[score168] zebra: 100 rows -> /SSD/actquant_rloop/E-0194/b/results/pu24_d40cK2_zebra.jsonl; mean value 0.8000; capped 17
+d40cK2 zebra 100 texts, scores changed 0 , all of them maths that ended after 16,384 tokens
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

@@ -16,3 +16,17 @@ s149lf ok
 [brn11] samples 166; twin max |log p diff| unsampled 0.0, in sampled steps 15.1; min |O-U|^2/|O|^2 3.48e-06
 [law149] extra loss A2F, sum -8.21, on in every write
 s149lg ok
+[br185] done {"wall": 1090.2820756435394, "steps": 1391, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 20.392512321472168, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/A2.pt", "graph": {"captured": 1, "failed": null, "replays": 1390}, "hook": false}
+[brn11] samples 166; twin max |log p diff| unsampled 0.0, in sampled steps 8.91; min |O-U|^2/|O|^2 3.17e-06
+[law149] extra loss NONE, sum 0.00, on in every write
+s149ln ok
+s149lm complete, kept
+while thinking (extra loss on): summed |a - A2F's a|: 8-bit stage 4.705, U8u 25.441; sum of a -24.25 / -24.24; r 0.537; largest 1.0505 at (0, 21); ratio 0.185, limit .25 LAW PASS | b, c: median |difference|, mean difference [[0.01484, -0.04106], [0.01086, -0.0272]] limit .01 each GAIN FAIL
+after </think> (off): summed |a - A2F's a|: 8-bit stage 4.389, U8u 17.098; sum of a -16.04 / -15.67; r 0.536; largest 1.0505 at (0, 21); ratio 0.257, limit .25 LAW FAIL | b, c: median |difference|, mean difference [[0.00976, -0.00051], [0.00604, -0.00022]] limit .01 each GAIN PASS
+A2: a with the loss against (1 + a without)(1 + x) - 1: summed difference 1.483 of 8.21
+8-bit stage: a with the loss against (1 + a without)(1 + x) - 1: summed difference 0.043 of 8.21
+S149 LAW FAIL
+tar: E-0191/logs/s149l.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s149l rc 1
+EXIT 1 1798336467
