@@ -1,1 +1,113 @@
 QUEUED gs14 1798339431
+START 1798340428
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[p146n] in the base, not in the ledger: sign table of the 2-bit code 262144 B
+[br185] done {"wall": 1322.730396747589, "steps": 5119, "rows": 1, "MF": 1, "Tmax": 6144, "gpu": "NVIDIA L40S", "peak_gib": 9.711612224578857, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 0, "failed": null, "replays": 0}, "hook": false}
+[p146n] 5118 steps, cap 38741856: most held 38733664 at 3712, most persistent beyond the constant part 38733664 at 3712, least room 8192; steps held != ledger 0, persistent != ledger 0 [0, 0], held > cap 0, persistent > cap 0; most working memory in a step 39136256 at 5119; constant part before / after the conversion 41732565 / 40531413; seconds a step, start / end 0.059 / 0.416
+[p146n] outside the ledger, across steps: 41732565 B in 2465 steps, 95 to 2559
+[p146n]    named below 41732565 B; rest 0 B (below 0: tensors of the base freed since; above 0: not named)
+[p146n]    33554432 B in 1: no tensor object  | engine98i.py:47 _w4_forward < modeling_qwen3_5.py:616 forward < deprecation.py:178 wrapped_func
+[p146n]    2097152 B in 1: step scratches (logical state, its copy, matrix before the write)
+[p146n]    2097152 B in 1: (1, 32, 128, 128) float32 | engine98u.py:27 _scratch_u < state98f.py:299 _before < packed98.py:237 <lambda> | held by [SS] < FastStoreK.None < [state_store] < EngineI.None < [eng] < type.None
+[p146n]    1572864 B in 24: GDN convolution state
+[p146n]    993280 B in 1: (1, 248320) float32 | br185.py:149 main < br190.py:78 main < peak146p.py:69 <module> | held by 
+[p146n]    993280 B in 1: (1, 248320) float32 | engine98t.py:240 _step_t < ls126.py:140 step < br190.py:69 step | held by 
+[p146n]    393216 B in 24: (32, 128) float32 | statecodecs.py:124 quantize < packed98.py:252 quant_rec < packed98.py:375 quant_keep | held by [] < [(4, device(type='cuda', index=0))] < GGACodec._pd < [base] < FastStoreK.None < [state_store]
+[p146n]    15360 B in 24: statistics
+[p146n]    9216 B in 24: (32, 3) float32 | engine98y.py:150 _fused_y < engine98k.py:47 _decode_op < state98f.py:261 fn | held by [] < [2] < [CS] < module cmp191
+[p146n]    6144 B in 24: (32,) int64 | statecodecs.py:124 quantize < packed98.py:252 quant_rec < packed98.py:375 quant_keep | held by [] < [(0, device(type='cuda', index=0))] < [_pd] < GGACodec.None < [base] < FastStoreK.None
+[p146n]    192 B in 24: () int64 | engine93hq.py:299 _join_rec < packed98.py:115 join < ls126.py:90 aj | held by [cumulative_length_linear] < LinearAttentionLayer.None < [] < [layers] < DynamicCache.None < RowView.cache
+[p146n]    128 B in 16: (1, 8) uint8 | packed98.py:98 __init__ < engine98f.py:234 __init__ < engine98i.py:247 __init__ | held by [ak] < ArenaLayer.None < [] < [layers] < DynamicCache.None < SliceI.cache
+[p146n]    96 B in 1: (8, 1, 3) int32 | engine98f.py:237 __init__ < engine98i.py:247 __init__ < br185.py:97 main
+[p146n]    16 B in 2: (1,) int64 | engine98i.py:248 __init__ < br185.py:97 main < br190.py:78 main
+[p146n] outside the ledger, across steps: 40531413 B in 2653 steps, 2560 to 5212
+[p146n]    named below 41333205 B; rest -801792 B (below 0: tensors of the base freed since; above 0: not named)
+[p146n]    33554432 B in 1: no tensor object  | engine98i.py:47 _w4_forward < modeling_qwen3_5.py:616 forward < deprecation.py:178 wrapped_func
+[p146n]    2097152 B in 1: step scratches (logical state, its copy, matrix before the write)
+[p146n]    2097152 B in 1: (1, 32, 128, 128) float32 | engine98u.py:27 _scratch_u < state98f.py:299 _before < packed98.py:237 <lambda> | held by [SS] < FastStoreK.None < [state_store] < EngineI.None < [eng] < type.None
+[p146n]    1572864 B in 24: GDN convolution state
+[p146n]    993280 B in 1: (1, 248320) float32 | br185.py:149 main < br190.py:78 main < peak146p.py:69 <module> | held by 
+[p146n]    993280 B in 1: (1, 248320) float32 | engine98t.py:240 _step_t < ls126.py:140 step < br190.py:69 step | held by 
+[p146n]    15360 B in 24: statistics
+[p146n]    9216 B in 24: (32, 3) float32 | engine98t.py:249 _step_t < ls126.py:140 step < br190.py:69 step | held by [] < [0] < [CS] < module cmp191
+[p146n]    192 B in 24: () int64 | engine93hq.py:299 _join_rec < packed98.py:115 join < ls126.py:90 aj | held by [cumulative_length_linear] < LinearAttentionLayer.None < [] < [layers] < DynamicCache.None < [cache]
+[p146n]    128 B in 16: (1, 8) uint8 | packed98.py:98 __init__ < engine98f.py:234 __init__ < engine98i.py:247 __init__ | held by [ak] < ArenaLayer.None < [] < [layers] < DynamicCache.None < [cache]
+[p146n]    96 B in 1: (8, 1, 3) int32 | engine98f.py:237 __init__ < engine98i.py:247 __init__ < br185.py:97 main | held by [meta_d] < SliceI.None < [sl] < type.None < [S146] < module __main__
+[p146n]    16 B in 2: (1,) int64 | engine98i.py:248 __init__ < br185.py:97 main < br190.py:78 main | held by [lens_dev] < SliceI.None < [sl] < type.None < [S146] < module __main__
+[p146n]    8 B in 1: (1,) int64 | packed98.py:99 __init__ < engine98f.py:234 __init__ < engine98i.py:247 __init__
+[p146n]    8 B in 1: (1,) int64 | br185.py:126 main < br190.py:78 main < peak146p.py:69 <module>
+[p146n] one layer, one block, 2 bit signed, K: 11441 of 40894464 values differ from the accuracy run's, largest 0.03125, relative norm 3.81e-05
+[p146n] one layer, one block, 2 bit signed, V: 16646 of 40894464 values differ from the accuracy run's, largest 0.0625, relative norm 4.13e-05
+[p146n] one layer, one block, 3 bit, K: 0 of 39845888 values differ from the accuracy run's, largest 0, relative norm 0.00e+00
+[p146n] one layer, one block, 3 bit, V: 0 of 39845888 values differ from the accuracy run's, largest 0, relative norm 0.00e+00
+[p146n] one layer, one block, 4 bit, K: 0 of 18874368 values differ from the accuracy run's, largest 0, relative norm 0.00e+00
+[p146n] one layer, one block, 4 bit, V: 0 of 18874368 values differ from the accuracy run's, largest 0, relative norm 0.00e+00
+[p146n] read of this run, up to 1 blocks, 2 bit signed, K: 11441 of 40894464 values differ from the accuracy run's, largest 0.03125, relative norm 3.81e-05
+[p146n] read of this run, up to 1 blocks, 2 bit signed, V: 16646 of 40894464 values differ from the accuracy run's, largest 0.0625, relative norm 4.13e-05
+[p146n] ALL CHECKS PASS
+p46aJK formula at 40 new blocks and 5118 steps; held = ledger and nothing between steps over the cap PASS; steps in which torch's count beyond the constant part is not the ledger: 0
+
+=== p46aJK: HjK, text s2m304553, prompt 94, read to 5213, blocks a read 1, coded 8 layers together; NVIDIA L40S
+cap 38741856 | most held 38733664 at 3712 | most between steps, torch's requested bytes beyond the constant part 38733664 at 3712 | least room 8192 B | steps 5118: held != ledger 0, torch != ledger 0 [0, 0], over the cap 0 / 0
+between steps: HOLDS, equal to the ledger at every step
+outside the ledger, least to most: before the conversion 41732565 to 41732565, after it 40531413 to 40531413 B; sign table of the 2-bit code, in the base: 262144 B
+working memory in a step (allocated, MB = 1e6 B): most 39.136 at 5119, median 2.204; by tokens 95:1.987 734:1.987 1373:1.987 2012:1.987 2651:2.205 3290:2.205 3929:2.242 4568:2.242 5207:2.242 | seconds a step 0.059 at the start, 0.416 at the end
+conversion at 2560: working memory of that step 36.480 MB; most of any other step 39.136 at 5119; by layer 0 to 23: 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7 35.7
+conversion error by head: median 0.0843, over 1 in 2 of 768; largest:
+   layer 11 head 5: 6.989e+04, 8 to 2 bit, squared content 0 = 0.0e+00 of the layer's median head
+   layer 6 head 30: 6.927e+04, 8 to 2 bit, squared content 0 = 0.0e+00 of the layer's median head
+   layer 0 head 20: 0.8618, 8 to 2 bit, squared content 1.65e-25 = 6.9e-27 of the layer's median head
+   layer 14 head 16: 0.2019, 8 to 2 bit, squared content 0.00326 = 1.6e-02 of the layer's median head
+   layer 18 head 2: 0.2009, 8 to 2 bit, squared content 0.00113 = 6.1e-03 of the layer's median head
+   layer 22 head 16: 0.1976, 8 to 2 bit, squared content 0.0305 = 3.0e+00 of the layer's median head
+  by event: step 2.242 at 5120, new block 38.651 at 5120, block to 3 bit 6.074 at 2560, state layer to the end plan 35.686 at 2560, block to 2 bit 36.143 at 5120
+outside the ledger, across steps: 41.733 in 2465 steps (95 to 2559)
+       33.554 in    1: no tensor object  | engine98i.py:47 _w4_forward < modeling_qwen3_5.py:616 forward < deprecation.py:178 wrapped_func
+        2.097 in    1: step scratches (logical state, its copy, matrix before the write)
+        2.097 in    1: (1, 32, 128, 128) float32 | engine98u.py:27 _scratch_u < state98f.py:299 _before < packed98.py:237 <lambda> | held by [SS] < FastStoreK.None < [state_store] < EngineI.None < [eng] < type.None
+        1.573 in   24: GDN convolution state
+        0.993 in    1: (1, 248320) float32 | br185.py:149 main < br190.py:78 main < peak146p.py:69 <module> | held by 
+        0.993 in    1: (1, 248320) float32 | engine98t.py:240 _step_t < ls126.py:140 step < br190.py:69 step | held by 
+        0.393 in   24: (32, 128) float32 | statecodecs.py:124 quantize < packed98.py:252 quant_rec < packed98.py:375 quant_keep | held by [] < [(4, device(type='cuda', index=0))] < GGACodec._pd < [base] < FastStoreK.None < [state_store]
+        0.015 in   24: statistics
+        0.009 in   24: (32, 3) float32 | engine98y.py:150 _fused_y < engine98k.py:47 _decode_op < state98f.py:261 fn | held by [] < [2] < [CS] < module cmp191
+        0.006 in   24: (32,) int64 | statecodecs.py:124 quantize < packed98.py:252 quant_rec < packed98.py:375 quant_keep | held by [] < [(0, device(type='cuda', index=0))] < [_pd] < GGACodec.None < [base] < FastStoreK.None
+        0.000 in   24: () int64 | engine93hq.py:299 _join_rec < packed98.py:115 join < ls126.py:90 aj | held by [cumulative_length_linear] < LinearAttentionLayer.None < [] < [layers] < DynamicCache.None < RowView.cache
+        0.000 in   16: (1, 8) uint8 | packed98.py:98 __init__ < engine98f.py:234 __init__ < engine98i.py:247 __init__ | held by [ak] < ArenaLayer.None < [] < [layers] < DynamicCache.None < SliceI.cache
+outside the ledger, across steps: 40.531 in 2653 steps (2560 to 5212); not named, or base freed since (below 0): -801792 B
+       33.554 in    1: no tensor object  | engine98i.py:47 _w4_forward < modeling_qwen3_5.py:616 forward < deprecation.py:178 wrapped_func
+        2.097 in    1: step scratches (logical state, its copy, matrix before the write)
+        2.097 in    1: (1, 32, 128, 128) float32 | engine98u.py:27 _scratch_u < state98f.py:299 _before < packed98.py:237 <lambda> | held by [SS] < FastStoreK.None < [state_store] < EngineI.None < [eng] < type.None
+        1.573 in   24: GDN convolution state
+        0.993 in    1: (1, 248320) float32 | br185.py:149 main < br190.py:78 main < peak146p.py:69 <module> | held by 
+        0.993 in    1: (1, 248320) float32 | engine98t.py:240 _step_t < ls126.py:140 step < br190.py:69 step | held by 
+        0.015 in   24: statistics
+        0.009 in   24: (32, 3) float32 | engine98t.py:249 _step_t < ls126.py:140 step < br190.py:69 step | held by [] < [0] < [CS] < module cmp191
+        0.000 in   24: () int64 | engine93hq.py:299 _join_rec < packed98.py:115 join < ls126.py:90 aj | held by [cumulative_length_linear] < LinearAttentionLayer.None < [] < [layers] < DynamicCache.None < [cache]
+        0.000 in   16: (1, 8) uint8 | packed98.py:98 __init__ < engine98f.py:234 __init__ < engine98i.py:247 __init__ | held by [ak] < ArenaLayer.None < [] < [layers] < DynamicCache.None < [cache]
+        0.000 in    1: (8, 1, 3) int32 | engine98f.py:237 __init__ < engine98i.py:247 __init__ < br185.py:97 main | held by [meta_d] < SliceI.None < [sl] < type.None < [S146] < module __main__
+        0.000 in    2: (1,) int64 | engine98i.py:248 __init__ < br185.py:97 main < br190.py:78 main | held by [lens_dev] < SliceI.None < [sl] < type.None < [S146] < module __main__
+one layer, one block, 2 bit signed, K: 11441 of 40894464 values differ from the accuracy run's, largest 0.03125, relative norm 3.8e-05
+one layer, one block, 2 bit signed, V: 16646 of 40894464 values differ from the accuracy run's, largest 0.0625, relative norm 4.1e-05
+one layer, one block, 3 bit, K: 0 of 39845888 values differ from the accuracy run's, largest 0, relative norm 0.0e+00
+one layer, one block, 3 bit, V: 0 of 39845888 values differ from the accuracy run's, largest 0, relative norm 0.0e+00
+one layer, one block, 4 bit, K: 0 of 18874368 values differ from the accuracy run's, largest 0, relative norm 0.0e+00
+one layer, one block, 4 bit, V: 0 of 18874368 values differ from the accuracy run's, largest 0, relative norm 0.0e+00
+read of this run, up to 1 blocks, 2 bit signed, K: 11441 of 40894464 values differ from the accuracy run's, largest 0.03125, relative norm 3.8e-05
+read of this run, up to 1 blocks, 2 bit signed, V: 16646 of 40894464 values differ from the accuracy run's, largest 0.0625, relative norm 4.1e-05
+part p46aJK rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)

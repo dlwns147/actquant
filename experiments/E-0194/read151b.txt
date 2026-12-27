@@ -1,0 +1,9 @@
+K all 240 right 95.0 ended 97.1 mean tokens 6398 by seed [92.5, 97.5]
+K math 40 right 100.0 ended 100.0 mean tokens 3456 by seed [100.0, 100.0]
+K zebra 200 right 94.0 ended 96.5 mean tokens 6986 by seed [91.0, 97.0]
+JK all 240 right 98.8 ended 98.8 mean tokens 5458 by seed [99.2, 98.3]
+JK math 40 right 97.5 ended 97.5 mean tokens 3279 by seed [100.0, 95.0]
+JK zebra 200 right 99.0 ended 99.0 mean tokens 5894 by seed [99.0, 99.0]
+JK - K right +3.8 [0.8, 7.1] | ended +1.7 [-0.8, 4.2] | math -2.5 [-8.3, 0.0] | zebra +5.0 [1.5, 8.6]
+both ended 230 right JK / K [230.0, 225.0] tokens [5304, 6200] | only JK ended 7 only K 3
+FROZEN: CONFIRMED

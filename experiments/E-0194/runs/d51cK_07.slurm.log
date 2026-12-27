@@ -1,0 +1,19 @@
+START 1798341202 n97
+GPU 0: NVIDIA L40S (UUID: GPU-e1729e81-06ec-f8ea-fe40-cbaa9cec0cac)
+[j107] second arena: BF16, 26624 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 1417.2306888103485, "steps": 24575, "rows": 25, "MF": 25, "Tmax": 26624, "gpu": "NVIDIA L40S", "peak_gib": 36.43193292617798, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 24574}, "hook": false}
+[j107] HKs: rows 25, largest ledger 135579488 B (budget 133826400 to 135620448; largest share 1.0000), first 2-bit block 18048 [18048, 18176], 2-bit blocks at the end 0 [0, 200] of 128 [72, 200]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 13824 [13824, 13952], 18048 [18048, 18176], blocks at 4 / 3 / 2 bit at the end 38 [0, 100] / 27 [0, 134] / 0 [0, 200], relative squared error and slope of each lowering {('K', 3): (0.01392, 0.997), ('V', 3): (0.03057, 0.9933), ('K', 2): (0.11481, 1.0), ('V', 2): (0.28897, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 198 times, largest relative error 3.53e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 198 times, largest relative error 4.61e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 198 times, largest relative error 3.74e-01, bit for bit 198
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 198 times, largest relative error 5.75e-01, bit for bit 198
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 139 times, largest relative error 1.30e-01, bit for bit 139
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 139 times, largest relative error 1.77e-01, bit for bit 139
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 472 times, largest relative error 1.58e-01, bit for bit 472
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 1072 times, largest relative error 7.60e-02, bit for bit 1072
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 472 times, largest relative error 2.21e-01, bit for bit 472
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 1072 times, largest relative error 1.05e-01, bit for bit 1072
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 206 times; ALL CHECKS PASS
+bd51cK_07 ok
+bd51cK_07 bytes, widths and the conversion of the state equal the formula at every token (415944), never over the limit PASS
+EXIT 0 1798342703

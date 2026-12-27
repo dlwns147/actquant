@@ -1,0 +1,8 @@
+slurmstepd-n5: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n5: error: Setting TMPDIR to /tmp
+[cpu153] row 0 mode 2 loss on: = single launch with set r: True; differs from the other set: True (must be True); rows of mode < 2 untouched: True
+[cpu153] row 1 mode 2 loss off: = single launch with set a: True; differs from the other set: True (must be True); rows of mode < 2 untouched: True
+[cpu153] row 2 mode 2 loss on: = single launch with set r: True; differs from the other set: True (must be True); rows of mode < 2 untouched: True
+[cpu153] row 3 mode 1 loss on: = single launch with set r: True; differs from the other set: False (must be False); rows of mode < 2 untouched: True
+[cpu153] both sets equal: two launches = one, codes, X' and counters bit for bit: True
+[cpu153] split PASS

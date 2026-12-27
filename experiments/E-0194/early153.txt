@@ -1,0 +1,15 @@
+deadline median 5442.5
+K by the deadline 63.0 at the limit 313.0 of 400
+JK by the deadline 83.0 at the limit 352.0 of 400
+JKA by the deadline 119.0 at the limit 359.0 of 400
+KA by the deadline 86.0 at the limit 324.0 of 400
+JKA - KA by the deadline +8.2 [4.0, 12.8]
+JKA - KA at the limit +8.8 [4.5, 13.5]
+JKA - JK by the deadline +9.0 [4.2, 14.0]
+JKA - JK at the limit +1.8 [-1.5, 5.5]
+JKA - K by the deadline +14.0 [10.0, 18.0]
+JKA - K at the limit +11.5 [7.5, 15.8]
+KA - K by the deadline +5.8 [1.8, 9.8]
+KA - K at the limit +2.8 [-2.5, 8.0]
+JK - K by the deadline +5.0 [1.0, 9.0]
+JK - K at the limit +9.8 [5.8, 13.8]

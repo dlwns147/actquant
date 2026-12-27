@@ -1367,3 +1367,18 @@ Taken (2): step 149 is told as a test of the RECIPE; read149.py's line 'joint us
 
 ### Step 151, F16 arms, settled 12-27 11:23, before any arm output on F16
 F16 = panel151/F16.json as written by select151b.py (puzzles only). Arms K and JK, two seeds, L40S, N16's limit and cap rule; primary JK - K right by 24,576, natural with the end rule. CONFIRMED if the 95 % interval is above 0; REFUTED if the upper end is below +3; else OPEN.
+
+### Steps 153 (corrected fixed rival) and 150 (rival of published parts), rules frozen 12-27 12:06, before any code or output
+Why: JKA - KA +8.8 [4.2, 13.2] (step 149) is no proof of joint use, because A2 with the added forgetting over-writes new content by about 12 % in 187 heads while thinking, and JKA's 8-bit stage does not (p78).
+STEP 153. Constants A2r = A2's constants refitted WITH the added loss on, so that b and c match those of the 8-bit stage (U8a under the same loss) and a stays at A2F's; used while thinking; A2's own constants after the row's </think>, where the loss is off. No bytes. Arm KAr = KA with A2r, nothing else changed.
+LAW CHECK first, on law149's 16 texts split in two halves: fit on 8, check on the other 8. Over the 187 heads with added loss the mean difference of b and of c to the 8-bit stage at most .03 in size (now -.16, -.10), distance of a at most .25. Not met: refit once more, then stop and report; no accuracy arm before it passes.
+Accuracy: N8, two seeds, K's items, seeds, KV widths, cap by ledger, L40S, right by 12,288, natural with the end rule, 95 % paired.
+ PRIMARY JKA - KAr: JOINT USE STANDS if above 0; GONE if the upper end is below +3; else OPEN. JKA keeps its uncorrected last stage, so a win is told as 'JKA as it is beats the corrected fixed state', not as the size of joint use at equal constants.
+ KAr - KA: told as the worth of the correction. If above 0, JKAr (corrected last stage) becomes due.
+ Forecast: KAr - KA +2; JKA - KAr +6.5, STANDS 85 %.
+STEP 150. Arm KD = static state from published parts only: DB7's widths (GGA kind, 2610.39931) with the decay held by compensation constants (2612.29580 3.3 kind), one doubled decay for all heads (2611.40077) on for the whole text as published, KV as K (PM-KVQ kind lowering). Same items, cap, seeds, card kind as step 153.
+ PRIMARY JK - KD: BEATS THE PUBLISHED PARTS if above 0; NOT SHOWN BETTER else. JKA - KD told beside it. It is our assembly, not one published system, and is told so.
+ Forecast: KD 74; JK - KD +14.
+Budget 12 GPU-h for both, checks included.
+Added 12-27 12:14, before any output of KAr (partner p79, taken): SECOND, frozen contrast for step 153: right by each item's first KV lowering in JK (early153.py), JKA - KAr. EARLY LEAD SURVIVES if its 95 % interval is above 0: spending spare memory on state pays even with corrected writes; EXPLAINED BY THE WRITES if it is not and KAr - KA by that deadline is above 0; else OPEN. The final comparison stays primary.
+JKAr is due if JOINT USE STANDS is not reached (OPEN or GONE), or if KAr - KA is above 0: a correction may help the joint arm alone. (Its corrected stage touches only the 116 of 400 texts that get added forgetting after conversion.)

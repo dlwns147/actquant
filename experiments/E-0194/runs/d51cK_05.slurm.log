@@ -1,0 +1,11 @@
+START 1798339923 n93
+GPU 0: NVIDIA L40S (UUID: GPU-dee7f5b8-50b3-0ff8-36f5-a787398e4645)
+[j107] second arena: BF16, 26624 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 1363.0720267295837, "steps": 24575, "rows": 25, "MF": 25, "Tmax": 26624, "gpu": "NVIDIA L40S", "peak_gib": 36.43168878555298, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 24574}, "hook": false}
+[j107] HKs: rows 25, largest ledger 135620448 B (budget 133228384 to 135620448; largest share 1.0000), first 2-bit block 18048 [18048, 18304], 2-bit blocks at the end 0 [0, 201] of 115 [39, 201]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 13824 [13824, 13952], 18048 [18048, 18304], blocks at 4 / 3 / 2 bit at the end 72 [0, 105] / 0 [0, 132] / 0 [0, 201], relative squared error and slope of each lowering {('K', 3): (0.01394, 0.997), ('V', 3): (0.03054, 0.9933), ('K', 2): (0.11511, 1.0), ('V', 2): (0.28845, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 280 times, largest relative error 7.56e-02, bit for bit 280
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 280 times, largest relative error 1.05e-01, bit for bit 280
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 181 times; ALL CHECKS PASS
+bd51cK_05 ok
+bd51cK_05 bytes, widths and the conversion of the state equal the formula at every token (372966), never over the limit PASS
+EXIT 0 1798341370

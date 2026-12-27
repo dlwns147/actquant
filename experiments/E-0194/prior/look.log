@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b563-48f1-7943-b93a-26db7c193058
+session id: 01a2b59a-3896-7e62-9439-9252941332d9
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -76,72 +76,27 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - Lower KV cache and recurrent state of a hybrid model during generation under one fixed memory limit, with the state's forgetting rate per head chosen beforehand from how each head's forgetting changes the chance of ending the thinking (no benchmark answers), held at that same rate by constants at every state bit width, final state widths chosen by an integer program for least loss of old content under it, KV lowered first and the state once when full
 
 # New notebook text
-- 12-27 10:46 Kit: {gpu} is now filled with named cards (--on gs14:N) too, as asked in issue abb6; closed.
-- 2026-12-27 10:54 run E-0194-r1971 started (1 GPU x 0.6 h, code taken when it starts): bd49bKA_05 moved from Slurm (pending 1927724 cancelled by me) to our own cards
-- 2026-12-27 10:54 run E-0194-r1972 started (1 GPU x 0.6 h, code taken when it starts): bd51bJK_02 moved from Slurm (pending 1927968 cancelled by me) to our own cards
-- 2026-12-27 10:54 run E-0194-r1973 started (1 GPU x 0.6 h, code taken when it starts): bd51bK_02 moved from Slurm (pending 1927972 cancelled by me) to our own cards
-- 2026-12-27 10:54 run E-0194-r1974 started (1 GPU x 0.6 h, code taken when it starts): bd51bJK_03 moved from Slurm (pending 1927969 cancelled by me) to our own cards
-- 2026-12-27 10:54 run E-0194-r1975 started (1 GPU x 0.6 h, code taken when it starts): bd51bK_03 moved from Slurm (pending 1927973 cancelled by me) to our own cards
-- 12-27 10:54 F8 JK part 00 done (ungraded). KA 05 and F8 parts 02, 03 of both arms moved from the Slurm queue to gs14: their Slurm runs end as 'failed' by my own scancel.
-- 2026-12-27 10:56 result r1909: step 149 law check, frozen limits: FAIL. Decay while thinking .185 (limit .25) pass, after </think> .257 fail by .007 (reference's own noise between two text sets is .237); new writes while thinking -.041 / -.027 (limit .01) fail: the 4.4-bit stage over-writes by about 12 % in the 187 forgetting heads
-- 2026-12-27 10:56 run E-0194-r1976 started (1 GPU x 0.6 h, code taken when it starts): step 149 N8 arm JKA part 00, under the amendment of 12-27 10:56
-- 2026-12-27 10:56 run E-0194-r1977 started (1 GPU x 0.6 h, code b2129f1833a75d98): step 149 N8 arm JKA part 01, under the amendment of 12-27 10:56 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 10:56 run E-0194-r1978 started (1 GPU x 0.6 h, code b2129f1833a75d98): step 149 N8 arm JKA part 02, under the amendment of 12-27 10:56 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 10:56 run E-0194-r1979 started (1 GPU x 0.6 h, code b2129f1833a75d98): step 149 N8 arm JKA part 03, under the amendment of 12-27 10:56 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 10:56 run E-0194-r1980 started (1 GPU x 0.6 h, code b2129f1833a75d98): step 149 N8 arm JKA part 04, under the amendment of 12-27 10:56 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 10:56 run E-0194-r1981 started (1 GPU x 0.6 h, code b2129f1833a75d98): step 149 N8 arm JKA part 05, under the amendment of 12-27 10:56 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 10:56 run E-0194-r1982 started (1 GPU x 0.6 h, code b2129f1833a75d98): step 149 N8 arm JKA part 06, under the amendment of 12-27 10:56 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 10:56 run E-0194-r1983 started (1 GPU x 0.6 h, code b2129f1833a75d98): step 149 N8 arm JKA part 07, under the amendment of 12-27 10:56 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 12-27 10:56 Step 149: law check failed as frozen; cause found and rule amended in plan.md before any answer is graded; the eight JKA parts sent at risk were cancelled by me (r1946 to r1953 end as 'failed') and sent again. Seen beside it: the A2F plan's low-bit stage over-writes new content by about 12 % in forgetting heads while thinking: a fault in A2F's own constants, possible later gain.
-- 2026-12-27 10:59 run E-0194-r1984 started (1 GPU x 0.8 h, code taken when it starts): step 146p smoke: JK, JS and K with the conversion's memory repaired; held bytes at most the cap at every step?
-- 12-27 10:59 STEP 146p built by the agent (cause of JK's extra bytes in r1954, matched to the byte: the engine's row view kept the old codes of all 24 layers for one step, 12,976,128 B; a closure in packed98 kept the last fit, 6,307,872 B, ever after). Released now; cap, thresholds, constant part and empty_cache rule unchanged; codes byte-equal on CPU for JK, JS, JB. Expected working memory of the conversion about 42 MB, K's worst step 38.7. GPU smoke in line.
-- 2026-12-27 11:23 run E-0194-r1985 started (1 GPU x 0.4 h, code taken when it starts): step 152 smoke: arm JL (state lowered last), 6 rows, against JK's driver
-- 12-27 11:23 Partner p78 taken (plan.md step 152): JL built (joint152.py, mk152.py; 8 parts of bd52bJL ready), formulas = ledger in 438 cases; the CPU test of the driver was stopped by its time limit after one correct conversion, so the GPU smoke is the test. The wrong statement of step 148 ('JC bounds a later switch') is withdrawn.
-- 12-27 11:23 STEP 151b: 408 new puzzles run by the original: 123 qualify, 100 taken into F16 (0 maths). K and JK, 8 parts each, sent to Slurm L40S. F8 parts done: JK 00, 01, 04, 05?, K 00, 01 (see runs).
-- 2026-12-27 11:24 run E-0194-r1986 started (1 GPU x 0.8 h, code taken when it starts): step 151 fresh items F16, part JK_00
-- 2026-12-27 11:24 run E-0194-r1987 started (1 GPU x 0.8 h, code taken when it starts): step 151 fresh items F16, part K_00
-- 2026-12-27 11:24 run E-0194-r1988 started (1 GPU x 0.8 h, code taken when it starts): step 151 fresh items F16, part JK_01
-- 2026-12-27 11:24 run E-0194-r1989 started (1 GPU x 0.8 h, code taken when it starts): step 151 fresh items F16, part K_01
-- 2026-12-27 11:24 run E-0194-r1990 started (1 GPU x 0.8 h, code taken when it starts): step 151 fresh items F16, part JK_02
-- 2026-12-27 11:24 run E-0194-r1991 started (1 GPU x 0.8 h, code taken when it starts): step 151 fresh items F16, part K_02
-- 2026-12-27 11:24 run E-0194-r1992 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part JK_03 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r1993 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part K_03 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r1994 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part JK_04 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r1995 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part K_04 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r1996 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part JK_05 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r1997 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part K_05 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r1998 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part JK_06 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r1999 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part K_06 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r2000 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part JK_07 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r2001 started (1 GPU x 0.8 h, code 6f4aac394597ef99): step 151 fresh items F16, part K_07 [gs14: 1 of 4 GPUs free (1), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:24 run E-0194-r2002 started (1 GPU x 0.2 h, code 6f4aac394597ef99): end rule of F8 (K 7 texts, JK 1) and of KA N8 (4 texts) [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 12-27 11:24 F8: all 12 parts done; 7 texts of K and 1 of JK owe the end rule, sent (with 4 of KA). KA N8: 8 of 8 parts. read151.py written before grading.
-- 2026-12-27 11:31 run E-0194-r2003 started (1 GPU x 0.6 h, code taken when it starts): step 152 N8 arm JL (state lowered last) part 0
-- 2026-12-27 11:31 run E-0194-r2004 started (1 GPU x 0.6 h, code taken when it starts): step 152 N8 arm JL (state lowered last) part 1
-- 2026-12-27 11:31 run E-0194-r2005 started (1 GPU x 0.6 h, code e7eba1cfa9e01702): step 152 N8 arm JL part 2 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 11:31 run E-0194-r2006 started (1 GPU x 0.6 h, code e7eba1cfa9e01702): step 152 N8 arm JL part 3 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 11:31 run E-0194-r2007 started (1 GPU x 0.6 h, code e7eba1cfa9e01702): step 152 N8 arm JL part 4 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 11:31 run E-0194-r2008 started (1 GPU x 0.6 h, code e7eba1cfa9e01702): step 152 N8 arm JL part 5 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 11:31 run E-0194-r2009 started (1 GPU x 0.6 h, code e7eba1cfa9e01702): step 152 N8 arm JL part 6 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 2026-12-27 11:31 run E-0194-r2010 started (1 GPU x 0.6 h, code e7eba1cfa9e01702): step 152 N8 arm JL part 7 [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
-- 12-27 11:31 s152 SMOKE PASS (r1985: JL = JK token for token up to the first other width; 2-bit blocks beside the 8-bit state; ledger = formula at 7,194 tokens). JL N8, 8 parts sent.
-- 2026-12-27 11:35 result r1984: step 146p smoke, measured memory, one text of prompt 217, limits of its own: JK (1,198 steps), JS (1,198), K (498): bytes counted by torch = ledger at every step, 0 steps over the cap, conversion included; constant part 41.7 MB in all, 40.5 after the conversion; most working memory in a step 36.5 (JK), 36.9 (JS), 39.1 MB (K)
-- 12-27 11:35 STEP 146p SMOKE (r1984): HOLDS FOR ALL THREE. JK and JS stay at or under the cap at every step through the conversion (least room 1,000 B), torch's count = the ledger at every step; outside the ledger 41.7 MB in every arm (40.5 after the conversion). Working memory of the conversion 36.5 MB, below K's own worst step (39.1): my forecast of 42 against 38.7 was wrong. Limits: one text, short caps made for the smoke; the prompt's own pass (357 MB) dominates the absolute peak in every arm. Sent: N4 and N8 texts at their real caps, JK and K.
-- 2026-12-27 11:35 run E-0194-r2011 started (1 GPU x 1.2 h, code taken when it starts): step 146p, measured memory at N4's real cap: JK, K
-- 2026-12-27 11:35 run E-0194-r2012 started (1 GPU x 1.5 h, code e7eba1cfa9e01702): step 146p, measured memory at N8's real cap: JK, 8 blocks a read [gs14: 1 of 4 GPUs free (3), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:35 run E-0194-r2013 started (1 GPU x 1.5 h, code e7eba1cfa9e01702): step 146p, measured memory at N8's real cap: K, 8 blocks a read [gs14: 1 of 4 GPUs free (3), 1 needed; 6 of ours wait there]
-- 2026-12-27 11:43 result r1925: step 144 N16, both seeds, 200 items (original 12K to 20K), L40S, equal cap by ledger, natural, right by 24,576: JK 86.2 vs KV only 72.0: +14.2 [9.2, 19.5], frozen PAYS; maths +19.5 [12.4, 27.0], puzzles +9.0 [2.0, 16.0]; ended 91.0 / 78.0; both ended 290: 275 / 267
-- 12-27 11:43 STEP 144 N16, TWO SEEDS (read144d_2.txt; partner has not read it), frozen PAYS: JK 86.2, K 72.0, +14.2 [9.2, 19.5]; maths +19.5 [12.4, 27.0], puzzles +9.0 [2.0, 16.0]. Seed 2 alone +9.0, less than half of seed 1's +19.5: quote the two-seed number only. p77's frozen contrast, seed 2: right by JK's first KV lowering 77 against 41 of 200, +18.0 [10.5, 25.5]: EARLY LEAD REPEATS. So the lead is made while memory is still spare, by an 8-bit state in place of a 4.4-bit one; after that it narrows (+20.5 at K's first lowering, +14.2 at the limit). Both ended 290: 275 / 267, 2,373 tokens shorter. Limits: development items, maths included; one model; cap by ledger (measured peak at N16 not run).
-- 2026-12-27 11:43 run E-0194-r2014 started (1 GPU x 0.1 h, code taken when it starts): end rule F8, K
-- 2026-12-27 11:43 run E-0194-r2015 started (1 GPU x 0.1 h, code taken when it starts): end rule KA N8
-- 2026-12-27 11:43 run E-0194-r2016 started (1 GPU x 1.2 h, code taken when it starts): step 146p, measured memory at N4's real cap: JK, K (sent again)
-- 2026-12-27 11:43 run E-0194-r2017 started (1 GPU x 0.6 h, code taken when it starts): step 152 N8 arm JL part 0 (sent again)
-- 2026-12-27 11:43 run E-0194-r2018 started (1 GPU x 0.6 h, code taken when it starts): step 152 N8 arm JL part 1 (sent again)
-- 2026-12-27 11:43 run E-0194-r2019 started (1 GPU x 0.8 h, code taken when it starts): step 151 F16 K part 2 (sent again)
-- 12-27 11:43 Order on gs14 changed: the end rule runs (they hold back two verdicts) go first; r1991, r2003, r2004, r2011 withdrawn while queued and sent again behind them, r2002's Slurm job cancelled (all 'failed' by my hand).
+- 2026-12-27 12:04 result r2014: step 151 FRESH items F8 (100 puzzles, 20 maths, original 6K to 10K, never used), two seeds, L40S, equal cap by ledger, natural, right by 12,288: JK 98.8 vs KV only 95.0: +3.8 [0.8, 7.1], frozen CONFIRMED; puzzles +5.0 [1.5, 8.6], maths -2.5 [-8.3, 0.0] (20 items)
+- 2026-12-27 12:04 result r2015: step 149 N8, two seeds, 200 items, L40S, equal cap by ledger, natural, right by 12,288: JKA (recipe without the hand-made plan) 89.8 vs KV only K 78.2: +11.5 [7.2, 15.8], frozen EARNS IT; vs its KV-only twin KA 81.0: +8.8 [4.2, 13.2]; vs JK 88.0: +1.8 [-1.8, 5.2]
+- 12-27 12:04 STEP 151 F8 GRADED (read151b.txt; partner has not read it), FRESH items, frozen CONFIRMED: JK 98.8, K 95.0, +3.8 [0.8, 7.1]; puzzles +5.0 [1.5, 8.6], maths -2.5 [-8.3, 0.0] (20 items, one text). SMALLER THAN N8's +9.8 because these items leave no room: K is right in 95 %. F8 comes from a pool made for short answers (small grids, maths of level 3 to 5 at its long end); K's mean is 6,398 tokens under a limit of 12,288. So F8 confirms the sign, not N8's size. Both ended 230: 230 / 225.
+- 12-27 12:04 STEP 149 GRADED (read149b.txt; partner has not read it), N8, frozen EARNS IT: JKA 89.8 against K 78.2, +11.5 [7.2, 15.8] (maths +14.8, puzzles +8.7); my forecast +6. Against KA +8.8 [4.2, 13.2]; KA - K +2.8 [-2.2, 8.0]; JKA - JK +1.8 [-1.8, 5.2], not worse by the margin of 3. So the win of the joint arm does not need the plan made by hand and picked on accuracy: forgetting measured from the closing chance on the model's own texts, last widths by least loss of old content. LIMITS: the law check had failed as frozen (amended before grading); new writes differ in strength between JKA's first stage and KA in 187 heads, so JKA - KA is no clean proof of joint use; A2F was one of several arms seen on development items, and N8 is made of them: fresh items owed.
+- 12-27 12:06 Steps 153 (A2's constants refitted with the added forgetting on, arm KAr) and 150 (KD, rival of published parts) frozen in plan.md; build given to an agent.
+- 12-27 12:14 Partner p79 read whole. TAKEN: the early contrast JKA - KAr frozen in plan.md; my recount (early153.txt); JKAr's condition widened. KD kept as a comparison of published parts, KAr as the rival that decides. NOT TAKEN: nothing.
+- 2026-12-27 12:19 run E-0194-r2020 started (1 GPU x 0.6 h, code taken when it starts): step 152 N8 arm JL part 3 (moved from Slurm: start there only tomorrow)
+- 2026-12-27 12:19 run E-0194-r2021 started (1 GPU x 0.6 h, code taken when it starts): step 152 N8 arm JL part 4 (moved from Slurm: start there only tomorrow)
+- 2026-12-27 12:19 run E-0194-r2022 started (1 GPU x 0.6 h, code taken when it starts): step 152 N8 arm JL part 5 (moved from Slurm: start there only tomorrow)
+- 2026-12-27 12:19 run E-0194-r2023 started (1 GPU x 0.6 h, code taken when it starts): step 152 N8 arm JL part 6 (moved from Slurm: start there only tomorrow)
+- 2026-12-27 12:19 run E-0194-r2024 started (1 GPU x 0.6 h, code taken when it starts): step 152 N8 arm JL part 7 (moved from Slurm: start there only tomorrow)
+- 2026-12-27 12:19 run E-0194-r2025 started (1 GPU x 1.5 h, code taken when it starts): step 146p, measured memory at N8's real cap: JK (moved from Slurm)
+- 2026-12-27 12:19 run E-0194-r2026 started (1 GPU x 1.5 h, code taken when it starts): step 146p, measured memory at N8's real cap: K (moved from Slurm)
+- 12-27 12:19 JL parts 00, 01 PASS (same tokens as JK up to its conversion). JL 03 to 07 and the N8 memory runs moved from Slurm (start estimated 12-28, 12-29) to gs14; r2006 to r2010, r2012, r2013 cancelled by me.
+- 2026-12-27 12:39 run E-0194-r2027 started (1 GPU x 0.2 h, code taken when it starts): step 151 F16: end rule for K and JK (1 text each)
+- 2026-12-27 12:39 run E-0194-r2028 started (1 GPU x 1.5 h, code taken when it starts): step 146p, measured memory at N8's real cap: JK (sent again, behind the end rule of F16)
+- 2026-12-27 12:39 run E-0194-r2029 started (1 GPU x 1.5 h, code taken when it starts): step 146p, measured memory at N8's real cap: K (sent again, behind the end rule of F16)
+- 12-27 12:39 F16: 16 parts complete (K, JK); one text in each ended inside the thinking: end rule = r2027. r2025, r2026 withdrawn by me while queued and sent again behind it.
 
 codex
 none
 tokens used
-11,115
+7,796
 none

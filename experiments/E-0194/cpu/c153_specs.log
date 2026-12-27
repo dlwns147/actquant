@@ -1,0 +1,19 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+s153lA2r A2 A2r 48 rows, extra loss on
+s153ld DB7 DB7_u2 dbl 1 48 rows
+s153lb DB7 DB7_u2 dbl 0 48 rows
+bd53bKr_00..07 rows [50, 50, 50, 50, 50, 50, 50, 50], end plan A2 6998368 B, limits of arm K; block widths of K (HX1017's bytes 6997856) at all but 52224 of 4915200 tokens; every text fits at every token | first lowering to 2 bit at written token 8321 to 8700, median 8442, 400 items
+bd53bKD_00..07 rows [50, 50, 50, 50, 50, 50, 50, 50], end plan DB7 6998368 B, limits of arm K; block widths of K (HX1017's bytes 6997856) at all but 52224 of 4915200 tokens; every text fits at every token | first lowering to 2 bit at written token 8321 to 8700, median 8442, 400 items
+0_HKs prompt 143 forced 936 steps 966 limit 1099511627776 blocks at 4 / 3 / 2 bit at the end: KAr [7, 0, 0] KD [7, 0, 0]
+1_HKs prompt 143 forced 936 steps 966 limit 20499784 blocks at 4 / 3 / 2 bit at the end: KAr [0, 3, 4] KD [0, 3, 4]
+2_HKs prompt 143 forced 936 steps 966 limit 20172104 blocks at 4 / 3 / 2 bit at the end: KAr [0, 2, 5] KD [0, 2, 5]
+3_HKs prompt 143 forced 936 steps 966 limit 1099511627776 blocks at 4 / 3 / 2 bit at the end: KAr [7, 0, 0] KD [7, 0, 0]
+Traceback (most recent call last):
+  File "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/mk153.py", line 171, in <module>
+    else: dict(const=const,const2=const2,lawspec=lawspec,go=go,smoke=smoke,ledger=ledger,same=same,law=law)[w](*v)
+  File "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/mk153.py", line 105, in smoke
+    F=fits(x,'Kr',PA2);G=fits(x,'KD',head('KD')['pb']);v=list(F.values())[-1];print(x['rid'],'prompt',len(x['prompt_ids']),'forced',len(x['hist']),'steps',x['n_end'],'limit',x['meta']['M'],'blocks at 4 / 3 / 2 bit at the end: KAr',v[0],'KD',list(G.values())[-1][0])
+  File "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/mk153.py", line 86, in fits
+    p=len(x['prompt_ids']);F=MK.simJ('HKs',p,p+x['n_end'],x['meta']['M'],pb);assert None not in F.values(),(x['rid'],'does not fit with',pb);return F
+AssertionError: ('4_HKs', 'does not fit with', 6998368)

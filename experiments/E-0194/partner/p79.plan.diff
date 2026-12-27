@@ -1,0 +1,27 @@
+--- p78.plan
++++ p79.plan
+@@ -1359,3 +1359,24 @@
+ Cause 1, the decay: 2.3 of the 4.4 to 4.7 units sit in three heads, (0,21), (6,30), (0,31), whose old content is next to nothing (energy 1e-19 to 1e-4 against about 50 in (12,20)), so their decay cannot be measured; the 8-bit stage does what its constants ask there. A2's own law differs between the two text sets by 4.05 units: the limit (.25 x 17.1 = 4.3) stood at the noise of the reference. The three heads are NOT taken out of the number.
+ Cause 2, the writes: in the 187 heads that are made to forget, the real 4.4-bit codec then writes new content about 12 % too strongly (its constants were fitted without the loss); the 8-bit stage writes it at its true strength. This is a fault of the low-bit stage; the 8-bit stage is not made to copy it.
+ Amended: JKA runs as built. It may be told as 'the decay of old content is held as far as it can be measured', NOT as 'the law is held': the strength of new writes changes at the conversion. The verdict rules on accuracy stay as frozen. If JKA fails against K, the strength of the writes after the conversion is a named suspect.
++
++### Partner p78 read whole; step 152 (arm JL), frozen 12-27 11:23 before any output
++Taken (1): JC is no bound on a later switch (other KV history, and more state precision need not be monotone), and the gain of JK over JI shows only after the interval in which they differ; 'late arm not built' of step 148 is withdrawn. JL = JK, but the state stays at 8 bit until every block is at 2 bit and the next does not fit; so KV 4 > 3 > 2 first, state last. By formula the conversion moves from about 7,365 to 10,680 written tokens (N8). Same items, seeds, batches, cap, L40S; whole parts are run (partner: only the 197 texts that reach JK's conversion), because another batch changes last digits; texts before JK's conversion should be JK's token for token and count as ties.
++Read: JL - JK right by 12,288 at 95 %. LATER IS BETTER if above 0: JL is then the joint arm for later work (F8 / F16 confirmation stays with JK). SEARCH CLOSED if the upper end is below +2: the order KV 4 to 3, state, KV 3 to 2 stays. LATER IS WORSE if below 0. Else OPEN, JK stays (fewer 2-bit tokens). My forecast +1. Budget 5 GPU-h.
++Taken (2): step 149 is told as a test of the RECIPE; read149.py's line 'joint use under the automatic law' is not told as proof of joint use, since the strength of new writes differs between JKA's 8-bit stage and KA in 187 heads. After 149 is read: refit A2's constants with the forgetting on (b, c and a checked), then KA alone with them against KA, before any claim that the joint arm beats the best fixed state of this law.
++
++### Step 151, F16 arms, settled 12-27 11:23, before any arm output on F16
++F16 = panel151/F16.json as written by select151b.py (puzzles only). Arms K and JK, two seeds, L40S, N16's limit and cap rule; primary JK - K right by 24,576, natural with the end rule. CONFIRMED if the 95 % interval is above 0; REFUTED if the upper end is below +3; else OPEN.
++
++### Steps 153 (corrected fixed rival) and 150 (rival of published parts), rules frozen 12-27 12:06, before any code or output
++Why: JKA - KA +8.8 [4.2, 13.2] (step 149) is no proof of joint use, because A2 with the added forgetting over-writes new content by about 12 % in 187 heads while thinking, and JKA's 8-bit stage does not (p78).
++STEP 153. Constants A2r = A2's constants refitted WITH the added loss on, so that b and c match those of the 8-bit stage (U8a under the same loss) and a stays at A2F's; used while thinking; A2's own constants after the row's </think>, where the loss is off. No bytes. Arm KAr = KA with A2r, nothing else changed.
++LAW CHECK first, on law149's 16 texts split in two halves: fit on 8, check on the other 8. Over the 187 heads with added loss the mean difference of b and of c to the 8-bit stage at most .03 in size (now -.16, -.10), distance of a at most .25. Not met: refit once more, then stop and report; no accuracy arm before it passes.
++Accuracy: N8, two seeds, K's items, seeds, KV widths, cap by ledger, L40S, right by 12,288, natural with the end rule, 95 % paired.
++ PRIMARY JKA - KAr: JOINT USE STANDS if above 0; GONE if the upper end is below +3; else OPEN. JKA keeps its uncorrected last stage, so a win is told as 'JKA as it is beats the corrected fixed state', not as the size of joint use at equal constants.
++ KAr - KA: told as the worth of the correction. If above 0, JKAr (corrected last stage) becomes due.
++ Forecast: KAr - KA +2; JKA - KAr +6.5, STANDS 85 %.
++STEP 150. Arm KD = static state from published parts only: DB7's widths (GGA kind, 2610.39931) with the decay held by compensation constants (2612.29580 3.3 kind), one doubled decay for all heads (2611.40077) on for the whole text as published, KV as K (PM-KVQ kind lowering). Same items, cap, seeds, card kind as step 153.
++ PRIMARY JK - KD: BEATS THE PUBLISHED PARTS if above 0; NOT SHOWN BETTER else. JKA - KD told beside it. It is our assembly, not one published system, and is told so.
++ Forecast: KD 74; JK - KD +14.
++Budget 12 GPU-h for both, checks included.

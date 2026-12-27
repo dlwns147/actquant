@@ -1,0 +1,21 @@
+class N8 200 items, seeds 12
+   K ran on {'NVIDIA L40S': 8} (parts)
+   JK ran on {'NVIDIA L40S': 8} (parts)
+   JA ran on {'NVIDIA L40S': 8} (parts)
+   KA ran on {'NVIDIA L40S': 8} (parts)
+K all: right 78.2 ended 82.0 mean tokens 8390 | math: right 72.5 ended 78.0 mean tokens 7887 | zebra: right 83.0 ended 85.3 mean tokens 8809 | by seed 81.5 75.0
+JK all: right 88.0 ended 91.0 mean tokens 7517 | math: right 83.0 ended 87.9 mean tokens 7361 | zebra: right 92.2 ended 93.6 mean tokens 7647 | by seed 87.0 89.0
+JA all: right 89.8 ended 92.5 mean tokens 6978 | math: right 87.4 ended 92.3 mean tokens 6601 | zebra: right 91.7 ended 92.7 mean tokens 7293 | by seed 87.5 92.0
+KA all: right 81.0 ended 86.0 mean tokens 7919 | math: right 78.6 ended 85.7 mean tokens 7075 | zebra: right 83.0 ended 86.2 mean tokens 8625 | by seed 80.0 82.0
+JA - K: right +11.5 [7.2, 15.8] | ended +10.5 [6.5, 14.8] | math +14.8 [8.3, 21.3] | zebra +8.7 [3.1, 14.5] 
+     both ended 313: right 303 / 299, mean tokens 6291 / 7413 | only JA ended 57: right 56, tokens 7959 | only K ended 15: right 14, tokens 10048 | neither 15
+JA - KA: right +8.8 [4.2, 13.2] | ended +6.5 [2.5, 10.8] | math +8.8 [2.3, 15.5] | zebra +8.7 [2.8, 14.9] 
+     both ended 325: right 314 / 307, mean tokens 6364 / 7092 | only JA ended 45: right 45, tokens 7873 | only KA ended 19: right 17, tokens 9195 | neither 11
+KA - K: right +2.8 [-2.2, 8.0] | ended +4.0 [-0.8, 8.8] | math +6.0 [-1.1, 13.6] | zebra +0.0 [-7.3, 7.3] 
+     both ended 290: right 272 / 275, mean tokens 6987 / 7334 | only KA ended 54: right 52, tokens 8396 | only K ended 38: right 38, tokens 9058 | neither 18
+JA - JK: right +1.8 [-1.8, 5.2] | ended +1.5 [-2.0, 5.0] | math +4.4 [-1.6, 10.4] | zebra -0.5 [-4.8, 4.0] 
+     both ended 343: right 332 / 333, mean tokens 6437 / 6907 | only JA ended 27: right 27, tokens 7962 | only JK ended 21: right 19, tokens 9299 | neither 9
+FROZEN RECIPE (JKA - K): EARNS IT +11.5 [7.2, 15.8] 
+FROZEN JOINT RECIPE AGAINST ITS KV-ONLY TWIN (JKA - KA; new writes differ in strength in 187 heads, p78: no proof of joint use): PAYS +8.8 [4.2, 13.2] 
+told: size of the forgetting (KA - K):  +2.8 [-2.2, 8.0] 
+told: JKA against JK, margin -3: not worse +1.8 [-1.8, 5.2] 

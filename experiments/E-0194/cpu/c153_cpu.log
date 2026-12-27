@@ -1,0 +1,18 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+[cpu153] row 0 mode 2 loss on: = single launch with set r: True; differs from the other set: True (must be True); rows of mode < 2 untouched: True
+[cpu153] row 1 mode 2 loss off: = single launch with set a: True; differs from the other set: True (must be True); rows of mode < 2 untouched: True
+[cpu153] row 2 mode 2 loss on: = single launch with set r: True; differs from the other set: True (must be True); rows of mode < 2 untouched: True
+[cpu153] row 3 mode 1 loss on: = single launch with set r: True; differs from the other set: False (must be False); rows of mode < 2 untouched: True
+[cpu153] both sets equal: two launches = one, codes, X' and counters bit for bit: True
+[cpu153] split PASS
+W1227 03:26:01.393000 125 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[cmp191] constants U8a: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[j153] constants while the extra loss is on: A2r, after: A2; heads that differ 184 of 768, mean change of bh, ch over them [-0.16276685893535614, -0.10031864792108536]
+[j153] rows with the doubled decay: 0 of 6 (decode only)
+[br190] table /SSD/actquant_rloop/E-0190/out/basis_all/rsr_table_all.npz: 24 histories, 6.8 MiB shared by all rows, lam 32.0
+[sw194] plan B: 6.67 MiB per row beside A; heads narrower / same / wider in B [758, 10, 0]; copy False
+[j107] second arena: BF16, 2048 tokens a row, 0.4 GiB (true bytes are in the ledger)
+[j144] first stage U8a, kap 127.0, prompt scale True, second A2 + A2; charged 14598240, then 6998368 B
+slurmstepd-n6: error: *** JOB 1928933 ON n6 CANCELLED AT 2026-12-27T12:38:49 ***
