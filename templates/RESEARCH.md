@@ -23,7 +23,7 @@ published one its paper; "unmeasured" where it is so. One the partner has not re
 - Results: (checked findings that hold now, one line each with its level)
 
 ## Queue
-<!-- What the user asked for or is owed, across investigations, most important first, one line each: their words' date (process/goal_sources.md) | who has it (investigation, track) | what would answer it | last progress and time |
+<!-- What the user asked for or is owed, across investigations, most important first, one line each: "their words", quoted, with the date (process/goal_sources.md) | who has it (investigation, track) | what would answer it | last progress and time |
 what stands in the way, or the investigation whose Open decisions has the test. Written when they say it, rewritten when they change direction, removed when answered. -->
 
 ## Candidate problems

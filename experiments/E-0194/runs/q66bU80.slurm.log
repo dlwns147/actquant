@@ -1,0 +1,25 @@
+START 1798382644 n94
+GPU 0: NVIDIA L40S (UUID: GPU-249a4ce3-feb7-183d-e8c4-faae3cc4853b)
+[j107] check window K: error of the code against the exact block: 381 times, largest relative error 0.00e+00
+[j107] check window K: stored = the uniform code of the block: 381 times, largest relative error 0.00e+00, bit for bit 381
+[j107] check window V: error of the code against the exact block: 381 times, largest relative error 0.00e+00
+[j107] check window V: stored = the uniform code of the block: 381 times, largest relative error 0.00e+00, bit for bit 381
+[j107] uniform code; stored blocks read back 1119 times; FAIL (output written), 1: [('KV in the window is not at its width', 0, 1634, 0.49996843934059143)]
+[j107] check window V: error of the code against the exact block: 381 times, largest relative error 0.00e+00
+[j107] check window V: stored = the uniform code of the block: 381 times, largest relative error 0.00e+00, bit for bit 381
+[j166u] {'b': 8, 'kv': 2, 'ef': 0}: state 12976128 B, KV 4608 B a token, levels counted 192 times
+[j107] uniform code; stored blocks read back 1119 times; FAIL (output written), 1: [('KV in the window is not at its width', 0, 1634, 0.49996843934059143)]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill166u.py", line 5, in <module>
+    exec(compile(_q,_f,'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162b.py", line 241, in <module>
+    _t,__file__=text(RF.driver);__name__='refill162_driver';exec(compile(_t,f'refill162b({RF.driver}.py)','exec'),globals());setup(globals());main()
+                                                                                                                                              ^^^^^^
+  File "refill162b(joint166u.py)", line 318, in main
+  File "refill162b(joint166u.py)", line 307, in finish
+AssertionError
+[d170] DM 1 joins {"rows": 200, "layers_checked": 4800} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[part] 200 finished rows kept in /SSD/actquant_rloop/E-0194/part162/q66bU80.506e26cd_bf16.1798388171_5e4c243ddd8a_1.tar: the same command goes on from there
+q66bU80 FAIL (rc 1)
+EXIT 1 1798388172

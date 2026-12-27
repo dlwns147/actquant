@@ -1,0 +1,6 @@
+Second round of a blind exchange on how to set the memory cap. Read process/consults/c131/PROMPT.md, your answer process/consults/c131/answer.md and the other researcher's own proposal process/consults/c131/mine.md (both in /login2-data/leesangjun/SJ/actquant/rloop). Read only.
+Where we agree: budgets fixed from outside the method, round numbers, prompt charged inside, stop at exhaustion counts as wrong, a curve over budgets.
+Where we differ: you give a budget to each output tier (5,120 / 12,288 / 24,576). The other proposal gives ONE budget to every request whatever its length, since a server does not know the length, and mixes the items of all lengths.
+A possible union: budgets 40, 76, 136 MB (then 48, 84, 144); at each budget ALL 600 items run with the same 24,576-token limit and no knowledge of the class; reported pooled and by length. Cells where no arm reaches the cap are shared or need one run; cells where the texts are far longer than any arm reaches are cut in every arm.
+Consequence to weigh: our score uses expected remaining tokens from a survival curve, now of the class; it would have to come from the mixed lengths.
+Answer in under 300 words: (1) union, yours or the other, and why; (2) the exact first run (budget, arms, items, GPU-h) ; (3) the one thing that would make you reject the union.

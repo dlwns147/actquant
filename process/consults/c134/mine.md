@@ -1,0 +1,2 @@
+# Mine, before Codex
+Criterion: the two ends of the width menu, no method in it. For a service length L: Mmin(L) = everything at the lowest menu width (KV 2, state 2 bit), Mmax(L) = everything at the start width (KV 4, state 8 bit + queue). Cap = Mmin + r (Mmax - Mmin). r = 0 tightest possible, r = 1 no lowering ever needed. Same r at every L, e.g. .05, .25, .5. Today's caps are r = .02 to .04: always the tightest corner.

@@ -1,0 +1,49 @@
+check against priceR164: state at A2 0.015239810271311976 0.015834539008555797 KV [0.00138991 0.00956123] [0.00138991 0.00956123]
+N4 cap -0.0 MB A2       nats a text 2.74 = state 0.76 + KV 1.97 | heads at 2 3 4 6 8 [315, 298, 77, 64, 14], mean code width 3.03, half of the state bytes gone at token 3200
+N4 cap -0.0 MB FREE     nats a text 2.18 = state 0.55 + KV 1.63 | heads at 2 3 4 6 8 [323, 270, 100, 65, 10], mean code width 3.03, half of the state bytes gone at token 2560
+N4 cap -0.0 MB SL_A2    nats a text 5.54 = state 0.26 + KV 5.28 | heads at 2 3 4 6 8 [315, 298, 77, 64, 14], mean code width 3.03, half of the state bytes gone at token 4352
+N4 cap -0.0 MB SL_FREE  nats a text 5.41 = state 0.12 + KV 5.28 | heads at 2 3 4 6 8 [323, 270, 100, 65, 10], mean code width 3.03, half of the state bytes gone at token 4352
+N4 cap -0.5 MB A2       does not fit from token 5120
+N4 cap -0.5 MB FREE     nats a text 2.49 = state 0.67 + KV 1.82 | heads at 2 3 4 6 8 [386, 295, 62, 23, 2], mean code width 2.68, half of the state bytes gone at token 2688
+N4 cap -0.5 MB SL_A2    does not fit from token 5120
+N4 cap -0.5 MB SL_FREE  nats a text 6.01 = state 0.21 + KV 5.80 | heads at 2 3 4 6 8 [386, 295, 62, 23, 2], mean code width 2.68, half of the state bytes gone at token 4224
+N4 cap -1.0 MB A2       does not fit from token 4992
+N4 cap -1.0 MB FREE     nats a text 2.94 = state 0.89 + KV 2.04 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 2688
+N4 cap -1.0 MB SL_A2    does not fit from token 4992
+N4 cap -1.0 MB SL_FREE  nats a text 6.73 = state 0.39 + KV 6.33 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 4224
+N4 cap -1.5 MB A2       does not fit from token 4864
+N4 cap -1.5 MB FREE     does not fit from token 5120
+N4 cap -1.5 MB SL_A2    does not fit from token 4864
+N4 cap -1.5 MB SL_FREE  does not fit from token 5120
+N8 cap -0.0 MB A2       nats a text 3.59 = state 0.42 + KV 3.17 | heads at 2 3 4 6 8 [315, 298, 77, 64, 14], mean code width 3.03, half of the state bytes gone at token 9728
+N8 cap -0.0 MB FREE     nats a text 3.20 = state 0.37 + KV 2.84 | heads at 2 3 4 6 8 [323, 270, 100, 65, 10], mean code width 3.03, half of the state bytes gone at token 7680
+N8 cap -0.0 MB SL_A2    nats a text 4.95 = state 0.12 + KV 4.82 | heads at 2 3 4 6 8 [315, 298, 77, 64, 14], mean code width 3.03, half of the state bytes gone at token 11520
+N8 cap -0.0 MB SL_FREE  nats a text 4.88 = state 0.06 + KV 4.82 | heads at 2 3 4 6 8 [323, 270, 100, 65, 10], mean code width 3.03, half of the state bytes gone at token 11520
+N8 cap -0.5 MB A2       does not fit from token 12288
+N8 cap -0.5 MB FREE     nats a text 3.43 = state 0.43 + KV 3.01 | heads at 2 3 4 6 8 [386, 295, 62, 23, 2], mean code width 2.68, half of the state bytes gone at token 7936
+N8 cap -0.5 MB SL_A2    does not fit from token 12288
+N8 cap -0.5 MB SL_FREE  nats a text 5.21 = state 0.10 + KV 5.11 | heads at 2 3 4 6 8 [386, 295, 62, 23, 2], mean code width 2.68, half of the state bytes gone at token 11392
+N8 cap -1.0 MB A2       does not fit from token 12160
+N8 cap -1.0 MB FREE     nats a text 3.72 = state 0.53 + KV 3.19 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 8192
+N8 cap -1.0 MB SL_A2    does not fit from token 12160
+N8 cap -1.0 MB SL_FREE  nats a text 5.58 = state 0.19 + KV 5.38 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 11392
+N8 cap -1.5 MB A2       does not fit from token 12032
+N8 cap -1.5 MB FREE     does not fit from token 12288
+N8 cap -1.5 MB SL_A2    does not fit from token 12032
+N8 cap -1.5 MB SL_FREE  does not fit from token 12288
+N16 cap -0.0 MB A2       nats a text 3.79 = state 0.16 + KV 3.64 | heads at 2 3 4 6 8 [315, 298, 77, 64, 14], mean code width 3.03, half of the state bytes gone at token 22784
+N16 cap -0.0 MB FREE     nats a text 3.61 = state 0.21 + KV 3.40 | heads at 2 3 4 6 8 [323, 270, 100, 65, 10], mean code width 3.03, half of the state bytes gone at token 17408
+N16 cap -0.0 MB SL_A2    nats a text 4.42 = state 0.01 + KV 4.41 | heads at 2 3 4 6 8 [315, 298, 77, 64, 14], mean code width 3.03, half of the state bytes gone at token 23808
+N16 cap -0.0 MB SL_FREE  nats a text 4.41 = state 0.00 + KV 4.41 | heads at 2 3 4 6 8 [323, 270, 100, 65, 10], mean code width 3.03, half of the state bytes gone at token 23808
+N16 cap -0.5 MB A2       does not fit from token 24576
+N16 cap -0.5 MB FREE     nats a text 3.73 = state 0.22 + KV 3.51 | heads at 2 3 4 6 8 [386, 295, 62, 23, 2], mean code width 2.68, half of the state bytes gone at token 18176
+N16 cap -0.5 MB SL_A2    does not fit from token 24576
+N16 cap -0.5 MB SL_FREE  nats a text 4.57 = state 0.01 + KV 4.56 | heads at 2 3 4 6 8 [386, 295, 62, 23, 2], mean code width 2.68, half of the state bytes gone at token 23680
+N16 cap -1.0 MB A2       does not fit from token 24448
+N16 cap -1.0 MB FREE     nats a text 3.88 = state 0.24 + KV 3.64 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 19072
+N16 cap -1.0 MB SL_A2    does not fit from token 24448
+N16 cap -1.0 MB SL_FREE  nats a text 4.72 = state 0.01 + KV 4.71 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 23680
+N16 cap -1.5 MB A2       does not fit from token 24320
+N16 cap -1.5 MB FREE     does not fit from token 24576
+N16 cap -1.5 MB SL_A2    does not fit from token 24320
+N16 cap -1.5 MB SL_FREE  does not fit from token 24576

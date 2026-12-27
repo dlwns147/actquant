@@ -1,0 +1,8 @@
+6 bit, round 1, fit texts: 702 cells, |d| mean a b c [0.0029, 0.039, 0.0231], median [0.0003, 0.0174, 0.0019], b or c off by > .05 130, > .1 62
+s178g6 V178w6 V178bw6 48 rows
+4 bit, round 1, fit texts: 690 cells, |d| mean a b c [0.003, 0.0348, 0.0236], median [0.0006, 0.0127, 0.0044], b or c off by > .05 167, > .1 62
+s178g4 V178w4 V178bw4 48 rows
+3 bit, round 1, fit texts: 469 cells, |d| mean a b c [0.0053, 0.0442, 0.0296], median [0.0009, 0.0129, 0.0091], b or c off by > .05 100, > .1 47
+s178g3 V178w3 V178bw3 48 rows
+2 bit, round 1, fit texts: 453 cells, |d| mean a b c [0.0298, 0.025, 0.0177], median [0.044, 0.0105, 0.0098], b or c off by > .05 50, > .1 14
+s178g2 V178w2 V178bw2 48 rows

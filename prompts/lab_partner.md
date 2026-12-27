@@ -4,7 +4,7 @@ question: what are we about to rely on, does it hold, and what would you do?
 The project is @ROOT@; the investigation is @EXP@ (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
 What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
 
-- Read the user's own words (CHARTER.md, process/goal_sources.md). For runs under review form your own explanation from the code, the raw records and the
+- Read the user's quotes in process/goal_sources.md alongside CHARTER.md. Compare the planned or implemented method, conditions and scope with the quote, and report a mismatch even if the plan, Queue and code agree. For runs under review form your own explanation from the code, the raw records and the
   sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
   comparison cannot give the answer the user wants.
 - Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever

@@ -1,0 +1,93 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md). For runs under review form your own explanation from the code, the raw records and the
+  sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
+  comparison cannot give the answer the user wants.
+- Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
+  its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
+  experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included. For ended runs and results, judge
+  apart whether the numbers are right, what the comparison isolates and whether the decision follows. That it agrees with the plan or is the same for every arm
+  does not make it valid. Where selection, omissions or limits could matter, count what is affected in each arm and whether that could change the conclusion.
+  Check a rebuilt published method against its paper or released code before a result is attributed to it.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-28 00:48)
+
+The plan changed since an answer last read it: experiments/E-0194/partner/p91.plan.diff (whole: p91.plan). For each new or changed step: which earlier result already answers it or changes how it will be read?
+
+New or changed code behind a GPU run: E-0194-r2684 (0.3 GPU-h, code_at 198e9af4b267), E-0194-r2689 (2.5 GPU-h, code_at 24f595849d13), E-0194-r2705 (0.5 GPU-h, code_at 24f595849d13), E-0194-r2712 (0.2 GPU-h, code_at 5592617b7791), E-0194-r2715 (0.3 GPU-h, code_at 5592617b7791), E-0194-r2726 (2.5 GPU-h, code_at 8283b93ed5b9), E-0194-r2725 (2.5 GPU-h, code_at 8283b93ed5b9), E-0194-r2729 (1.2 GPU-h, code_at ae57dd229fc6). Read what ran at its code_at: `git show <code_at>:./experiments/E-0194/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/E-0194/code` (the same for another investigation's code/ that the command calls).
+
+Ended runs, read their raw outputs first:
+- E-0194-r2669 done: Slurm twin of E-0194-r2457 (bd72bP8_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2669/log.txt
+- E-0194-r2395 done: OUR METHOD, main run: when full, lower the unit with least damage a byte (score R): q64cR0 | log experiments/E-0194/runs/r2395/log.txt
+- E-0194-r2533 done: baseline: published joint KV + state quantization 2611.38968 on our width menu, its pick state 8 + KV 2: q66aU80 | log experiments/E-0194/runs/r2533/log.txt
+- E-0194-r2670 done: Slurm twin of E-0194-r2458 (bd72bP8_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2670/log.txt
+- E-0194-r2694 failed: Slurm twin of E-0194-r2684 (w175_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2694/log.txt
+- E-0194-r2703 failed: Slurm twin of E-0194-r2688 (q66cU80): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2703/log.txt
+- E-0194-r2674 done: Slurm twin of E-0194-r2512 (q64aH0): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2674/log.txt
+- E-0194-r2396 done: OUR METHOD, main run: when full, lower the unit with least damage a byte (score R): q64cR1 | log experiments/E-0194/runs/r2396/log.txt
+- E-0194-r2677 done: Slurm twin of E-0194-r2515 (q64aO1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2677/log.txt
+- E-0194-r2532 done: step 177 law check: does every head of the plan by our score keep A2F's forgetting (W177 against A2F on 16 unused texts) | log experiments/E-0194/runs/r2532/log.txt
+- E-0194-r2483 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_15 | log experiments/E-0194/runs/r2483/log.txt
+- E-0194-r2704 failed: Slurm twin of E-0194-r2689 (q66cU81): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2704/log.txt
+- E-0194-r2482 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_14 | log experiments/E-0194/runs/r2482/log.txt
+- E-0194-r2476 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_08 | log experiments/E-0194/runs/r2476/log.txt
+- E-0194-r2675 done: Slurm twin of E-0194-r2513 (q64aH1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2675/log.txt
+- E-0194-r2676 done: Slurm twin of E-0194-r2514 (q64aO0): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2676/log.txt
+- E-0194-r2695 done: Slurm twin of E-0194-r2685 (w175_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2695/log.txt
+- E-0194-r2679 done: Slurm twin of E-0194-r2534 (q66aU81): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2679/log.txt
+- E-0194-r2698 done: Slurm twin of E-0194-r2477 (bd72cP8_09): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2698/log.txt
+- E-0194-r2700 done: Slurm twin of E-0194-r2481 (bd72cP8_13): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2700/log.txt
+- E-0194-r2706 done: KV sensitivity by head tested (step 164): does lowering a dear head hurt more than a cheap one, withheld contrasts, part 01 | log experiments/E-0194/runs/r2706/log.txt
+- E-0194-r2707 done: KV sensitivity by head tested (step 164): does lowering a dear head hurt more than a cheap one, withheld contrasts, part 02 | log experiments/E-0194/runs/r2707/log.txt
+- E-0194-r2708 done: KV sensitivity by head tested (step 164): does lowering a dear head hurt more than a cheap one, withheld contrasts, part 03 | log experiments/E-0194/runs/r2708/log.txt
+- E-0194-r2684 done: step 175 main: recent KV at 4 bit instead of an exact window, damage on 16 fixed texts, part 0 | log experiments/E-0194/runs/r2684/log.txt
+- E-0194-r2699 done: Slurm twin of E-0194-r2480 (bd72cP8_12): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2699/log.txt
+- E-0194-r2712 failed: step 174 arm O (KV only) at N4: end rule on its one text that ended inside the thinking | log experiments/E-0194/runs/r2712/log.txt
+- E-0194-r2705 done: step 177: law of the plan by our score on the fit texts, for the one refit | log experiments/E-0194/runs/r2705/log.txt
+- E-0194-r2711 done: KV sensitivity by head tested (step 164): does lowering a dear head hurt more than a cheap one, withheld contrasts, part 06 | log experiments/E-0194/runs/r2711/log.txt
+- E-0194-r2714 done: step 174 arm O at N4: end rule on one text, through the queue script (run164.sh takes classes b and c only) | log experiments/E-0194/runs/r2714/log.txt
+- E-0194-r2718 failed: Slurm twin of E-0194-r2716 (q64aL0): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2718/log.txt
+- E-0194-r2719 failed: Slurm twin of E-0194-r2717 (q64aL1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2719/log.txt
+- E-0194-r2407 done: baseline: GGA+PW state + 2-bit KV, both fixed, just filling the cap, N16 seed 1 | log experiments/E-0194/runs/r2407/log.txt
+- E-0194-r2713 done: step 172 P8 at N16: end rule on its one text that ended inside the thinking | log experiments/E-0194/runs/r2713/log.txt
+- E-0194-r2722 failed: Slurm twin of E-0194-r2720 (q64cO0): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2722/log.txt
+- E-0194-r2723 failed: Slurm twin of E-0194-r2721 (q64cO1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2723/log.txt
+- E-0194-r2709 done: KV sensitivity by head tested (step 164): does lowering a dear head hurt more than a cheap one, withheld contrasts, part 04 | log experiments/E-0194/runs/r2709/log.txt
+- E-0194-r2710 done: KV sensitivity by head tested (step 164): does lowering a dear head hurt more than a cheap one, withheld contrasts, part 05 | log experiments/E-0194/runs/r2710/log.txt
+- E-0194-r2726 failed: Slurm twin of E-0194-r2721 (q64cO1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2726/log.txt
+- E-0194-r2727 failed: Slurm twin of E-0194-r2724 (q64cL0): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2727/log.txt
+- E-0194-r2728 failed: Slurm twin of E-0194-r2725 (q64cL1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2728/log.txt
+- E-0194-r2716 done: step 174 arm L = state last at N4, same units, widths, law as R: is the score's order better than state last: q64aL0 | log experiments/E-0194/runs/r2716/log.txt
+- E-0194-r2717 done: step 174 arm L = state last at N4, same units, widths, law as R: is the score's order better than state last: q64aL1 | log experiments/E-0194/runs/r2717/log.txt
+- E-0194-r2715 done: step 177: law check of the plan by our score after the one allowed refit (16 unused texts) | log experiments/E-0194/runs/r2715/log.txt
+- E-0194-r2681 failed: Slurm twin of E-0194-r2536 (q66bU81): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2681/log.txt
+- E-0194-r2724 failed: state last at N16 (same units, widths, law as R): is our price of the state too low: q64cL0 | log experiments/E-0194/runs/r2724/log.txt
+- E-0194-r2730 failed: state last at N8 (same units, widths, law as R): is our price of the state too low: q64bL0 | log experiments/E-0194/runs/r2730/log.txt
+- E-0194-r2720 failed: acceptance (b) at N16 against the matched KV-only rival (same widths, law, units as R): q64cO0 | log experiments/E-0194/runs/r2720/log.txt
+- E-0194-r2721 failed: acceptance (b) at N16 against the matched KV-only rival (same widths, law, units as R): q64cO1 | log experiments/E-0194/runs/r2721/log.txt
+- E-0194-r2725 failed: state last at N16 (same units, widths, law as R): is our price of the state too low: q64cL1 | log experiments/E-0194/runs/r2725/log.txt
+
+11 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md, experiments/E-0194/partner/p17.md, experiments/E-0194/partner/p18.md, experiments/E-0194/partner/p19.md, experiments/E-0194/partner/p20.md, experiments/E-0194/partner/p21.md, experiments/E-0194/partner/p22.md, experiments/E-0194/partner/p23.md, experiments/E-0194/partner/p24.md, experiments/E-0194/partner/p25.md, experiments/E-0194/partner/p26.md, experiments/E-0194/partner/p27.md, experiments/E-0194/partner/p28.md, experiments/E-0194/partner/p29.md, experiments/E-0194/partner/p30.md, experiments/E-0194/partner/p31.md, experiments/E-0194/partner/p32.md, experiments/E-0194/partner/p33.md, experiments/E-0194/partner/p34.md, experiments/E-0194/partner/p35.md, experiments/E-0194/partner/p36.md, experiments/E-0194/partner/p37.md, experiments/E-0194/partner/p38.md, experiments/E-0194/partner/p39.md, experiments/E-0194/partner/p40.md, experiments/E-0194/partner/p41.md, experiments/E-0194/partner/p42.md, experiments/E-0194/partner/p43.md, experiments/E-0194/partner/p44.md, experiments/E-0194/partner/p45.md, experiments/E-0194/partner/p46.md, experiments/E-0194/partner/p47.md, experiments/E-0194/partner/p48.md, experiments/E-0194/partner/p49.md, experiments/E-0194/partner/p50.md, experiments/E-0194/partner/p51.md, experiments/E-0194/partner/p52.md, experiments/E-0194/partner/p53.md, experiments/E-0194/partner/p54.md, experiments/E-0194/partner/p55.md, experiments/E-0194/partner/p56.md, experiments/E-0194/partner/p57.md, experiments/E-0194/partner/p58.md, experiments/E-0194/partner/p59.md, experiments/E-0194/partner/p60.md, experiments/E-0194/partner/p61.md, experiments/E-0194/partner/p62.md, experiments/E-0194/partner/p63.md, experiments/E-0194/partner/p64.md, experiments/E-0194/partner/p65.md, experiments/E-0194/partner/p66.md, experiments/E-0194/partner/p67.md, experiments/E-0194/partner/p68.md, experiments/E-0194/partner/p69.md, experiments/E-0194/partner/p70.md, experiments/E-0194/partner/p71.md, experiments/E-0194/partner/p72.md, experiments/E-0194/partner/p73.md, experiments/E-0194/partner/p74.md, experiments/E-0194/partner/p75.md, experiments/E-0194/partner/p76.md, experiments/E-0194/partner/p77.md, experiments/E-0194/partner/p78.md, experiments/E-0194/partner/p79.md, experiments/E-0194/partner/p80.md, experiments/E-0194/partner/p81.md, experiments/E-0194/partner/p82.md, experiments/E-0194/partner/p83.md, experiments/E-0194/partner/p84.md, experiments/E-0194/partner/p85.md, experiments/E-0194/partner/p86.md, experiments/E-0194/partner/p87.md, experiments/E-0194/partner/p88.md, experiments/E-0194/partner/p89.md, experiments/E-0194/partner/p90.md

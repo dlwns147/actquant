@@ -111,9 +111,10 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
 
 ## The user steers
 - The user sets goals, budgets and stops, and reads results. Record their words at once: research words verbatim in
-  process/goal_sources.md (`user: "<words>" -> reading: <yours>`, mark `[for: <goal ids | all>; direction | question | answer | how to work]`),
-  folded into CHARTER.md section 1; how to work -> process/directives.md. A reading that narrows the goal is asked back first. What they ask for or are owed an answer to is a line in RESEARCH.md Queue at once,
-  until it is answered or they change it (a track tells the lead: the request, its change, its answer); their newest words win over every older summary of what they want.
+  process/goal_sources.md (`user: "<words>" -> reading: <only what the words leave open>`, mark `[for: <goal ids | all>; direction | question | answer | how to work]`),
+  folded into CHARTER.md section 1; how to work -> process/directives.md. A reading that narrows the goal is asked back first. What they ask for or are owed an answer to is a line in RESEARCH.md Queue at once, in their own words:
+  the quote, not your version of it, is what the plan, the code and the run are held against, name by name (the method, widths, conditions, what they ruled out). A question stays a question: answer it first. Slips and choices left open
+  are settled from the goal and the context; ask before the work starts only when an open choice changes what the answer would mean. A named condition you cannot meet is said up front; a comparison of your own goes under another name and does not answer the request. The line stands until it is answered or they change it (a track tells the lead: the request, its change, its answer); their newest words win over every older summary of what they want.
 - Ask the user only what you cannot decide from the goal: one question, plain Korean, what each answer changes; the rest goes on.
 - Replies: plain Korean, answer first, terms in words, numbers with what they compare to; a result in at most 5 lines; the state
   (`lab.py status` + RESEARCH.md Now) only when asked. Files in English. Write little.
@@ -164,5 +165,5 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: c81a418
+- Kit: ccfa62e
 <!-- /project:kit -->

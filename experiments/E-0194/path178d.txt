@@ -1,0 +1,13 @@
+check against priceR164: state at A2 0.015239810271311976 0.015834539008555797 KV [0.00138991 0.00956123] [0.00138991 0.00956123]
+N4 cap -0.0 MB FLAT     nats a text 2.11 = state 0.45 + KV 1.66 | heads at 2 3 4 6 8 [323, 270, 100, 65, 10], mean code width 3.03, half of the state bytes gone at token 2560
+N4 cap -0.0 MB TIME     nats a text 2.07 = state 0.56 + KV 1.51 | heads at 2 3 4 6 8 [340, 286, 90, 45, 7], mean code width 2.95, half of the state bytes gone at token 2688
+N4 cap -1.0 MB FLAT     nats a text 2.81 = state 0.69 + KV 2.12 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 2688
+N4 cap -1.0 MB TIME     nats a text 2.76 = state 0.82 + KV 1.95 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 2688
+N8 cap -0.0 MB FLAT     nats a text 3.03 = state 0.31 + KV 2.72 | heads at 2 3 4 6 8 [323, 270, 100, 65, 10], mean code width 3.03, half of the state bytes gone at token 7680
+N8 cap -0.0 MB TIME     nats a text 2.97 = state 0.36 + KV 2.61 | heads at 2 3 4 6 8 [314, 283, 96, 65, 10], mean code width 3.03, half of the state bytes gone at token 7808
+N8 cap -1.0 MB FLAT     nats a text 3.50 = state 0.42 + KV 3.08 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 8192
+N8 cap -1.0 MB TIME     nats a text 3.44 = state 0.48 + KV 2.96 | heads at 2 3 4 6 8 [563, 201, 2, 2, 0], mean code width 2.28, half of the state bytes gone at token 8192
+N16 cap -0.0 MB FLAT     nats a text 3.19 = state 0.18 + KV 3.01 | heads at 2 3 4 6 8 [417, 169, 93, 67, 22], mean code width 2.98, half of the state bytes gone at token 17536
+N16 cap -0.0 MB TIME     nats a text 3.11 = state 0.20 + KV 2.91 | heads at 2 3 4 6 8 [409, 179, 91, 68, 21], mean code width 2.99, half of the state bytes gone at token 17152
+N16 cap -1.0 MB FLAT     nats a text 3.45 = state 0.20 + KV 3.25 | heads at 2 3 4 6 8 [612, 131, 19, 5, 1], mean code width 2.25, half of the state bytes gone at token 19200
+N16 cap -1.0 MB TIME     nats a text 3.35 = state 0.22 + KV 3.13 | heads at 2 3 4 6 8 [609, 132, 22, 5, 0], mean code width 2.25, half of the state bytes gone at token 18816
