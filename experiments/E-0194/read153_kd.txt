@@ -1,0 +1,21 @@
+N8 200 items, seeds 12
+K all: right 78.2 ended 82.0 mean tokens 8390 | math: right 72.5 ended 78.0 mean tokens 7887 | zebra: right 83.0 ended 85.3 mean tokens 8809 | by seed 81.5 75.0 | parts ran on {'NVIDIA L40S': 8}
+JK all: right 88.0 ended 91.0 mean tokens 7517 | math: right 83.0 ended 87.9 mean tokens 7361 | zebra: right 92.2 ended 93.6 mean tokens 7647 | by seed 87.0 89.0 | parts ran on {'NVIDIA L40S': 8}
+JKA all: right 89.8 ended 92.5 mean tokens 6978 | math: right 87.4 ended 92.3 mean tokens 6601 | zebra: right 91.7 ended 92.7 mean tokens 7293 | by seed 87.5 92.0 | parts ran on {'NVIDIA L40S': 8}
+KA all: right 81.0 ended 86.0 mean tokens 7919 | math: right 78.6 ended 85.7 mean tokens 7075 | zebra: right 83.0 ended 86.2 mean tokens 8625 | by seed 80.0 82.0 | parts ran on {'NVIDIA L40S': 8}
+KAr all: right 83.0 ended 87.8 mean tokens 8056 | math: right 80.2 ended 87.9 mean tokens 7405 | zebra: right 85.3 ended 87.6 mean tokens 8600 | by seed 80.5 85.5 | parts ran on {'NVIDIA L40S': 8}
+KD all: right 59.2 ended 65.2 mean tokens 9708 | math: right 46.2 ended 51.1 mean tokens 9900 | zebra: right 70.2 ended 77.1 mean tokens 9547 | by seed 57.5 61.0 | parts ran on {'NVIDIA L40S': 8}
+JKA - KAr: right +6.8 [3.0, 10.8] | ended +4.8 [1.5, 8.2] | math +7.1 [1.9, 12.9] | zebra +6.4 [1.3, 12.2] | seed 1 +7.0 | seed 2 +6.5 
+     both ended 335: right 324 / 318, mean tokens 6368 / 7408 | only JKA ended 35: right 35, tokens 8265 | only KAr ended 16: right 14, tokens 8663 | neither 14
+KAr - KA: right +2.0 [-2.5, 6.5] | ended +1.8 [-2.5, 6.0] | math +1.6 [-4.4, 7.7] | zebra +2.3 [-4.3, 8.8] | seed 1 +0.5 | seed 2 +3.5 
+     both ended 314: right 297 / 295, mean tokens 7289 / 7052 | only KAr ended 37: right 35, tokens 8967 | only KA ended 30: right 29, tokens 8840 | neither 19
+JK - KD: right +28.7 [23.5, 34.0] | ended +25.8 [20.8, 31.0] | math +36.8 [28.8, 45.1] | zebra +22.0 [15.3, 28.6] | seed 1 +29.5 | seed 2 +28.0 
+     both ended 250: right 244 / 227, mean tokens 6698 / 8303 | only JK ended 114: right 108, tokens 7806 | only KD ended 11: right 10, tokens 9036 | neither 25
+JKA - KD: right +30.5 [25.0, 36.0] | ended +27.3 [22.0, 32.5] | math +41.2 [33.0, 49.5] | zebra +21.6 [14.9, 28.1] | seed 1 +30.0 | seed 2 +31.0 
+     both ended 250: right 244 / 226, mean tokens 6069 / 8272 | only JKA ended 120: right 115, tokens 7546 | only KD ended 11: right 11, tokens 9729 | neither 19
+KD - K: right -19.0 [-24.8, -13.2] | ended -16.8 [-22.5, -11.0] | math -26.4 [-35.6, -17.0] | zebra -12.8 [-19.8, -5.7] | seed 1 -24.0 | seed 2 -14.0 
+     both ended 230: right 206 / 223, mean tokens 8161 / 7264 | only KD ended 31: right 31, tokens 9614 | only K ended 98: right 90, tokens 8167 | neither 41
+FROZEN 153 (JKA as it is against the corrected fixed state, JKA - KAr): JOINT USE STANDS +6.8 [3.0, 10.8] 
+told: worth of the correction (KAr - KA):  +2.0 [-2.5, 6.5] 
+FROZEN 150 (JK - KD; KD is our assembly of published parts): BEATS THE PUBLISHED PARTS +28.7 [23.5, 34.0] 
+told: JKA - KD:  +30.5 [25.0, 36.0] 

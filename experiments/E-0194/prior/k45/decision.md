@@ -1,0 +1,1 @@
+2026-12-27 15:44 go on for the loss that remains: the order in which KV and state go down is set by hand in our best arm; nobody measured a timed joint search at a hard cap. Published parts (PM-KVQ's integer program and shrinking, future-damage state weights of STEPQuant / 2609.30950) are taken as such and named; first the kill test 157a

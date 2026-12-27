@@ -1,0 +1,2 @@
+Method: One search decides, for a hybrid model at a fixed memory cap, when each recurrent-state head and each KV block is lowered to fewer bits during generation: each unit's score is its measured output damage still to come after a lowering at that time, weighted by the chance that the text is still running, with every head's forgetting held equal at all widths; an integer program assigns lowering times so that bytes fit at every token.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

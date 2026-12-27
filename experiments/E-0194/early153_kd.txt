@@ -1,0 +1,29 @@
+deadline median 5442.5
+K by the deadline 63.0 at the limit 313.0 of 400
+JK by the deadline 83.0 at the limit 352.0 of 400
+JKA by the deadline 119.0 at the limit 359.0 of 400
+KA by the deadline 86.0 at the limit 324.0 of 400
+KAr by the deadline 64.0 at the limit 332.0 of 400
+KD by the deadline 24.0 at the limit 237.0 of 400
+JKA - KA by the deadline +8.2 [4.0, 12.8]
+JKA - KA at the limit +8.8 [4.5, 13.5]
+JKA - JK by the deadline +9.0 [4.2, 14.0]
+JKA - JK at the limit +1.8 [-1.5, 5.5]
+JKA - K by the deadline +14.0 [10.0, 18.0]
+JKA - K at the limit +11.5 [7.5, 15.8]
+KA - K by the deadline +5.8 [1.8, 9.8]
+KA - K at the limit +2.8 [-2.5, 8.0]
+JK - K by the deadline +5.0 [1.0, 9.0]
+JK - K at the limit +9.8 [5.8, 13.8]
+JKA - KAr by the deadline +13.8 [9.8, 18.2]
+JKA - KAr at the limit +6.8 [3.0, 10.8]
+KAr - KA by the deadline -5.5 [-9.0, -2.2]
+KAr - KA at the limit +2.0 [-2.5, 6.5]
+KAr - K by the deadline +0.2 [-3.5, 3.8]
+KAr - K at the limit +4.8 [0.0, 9.2]
+JKA - KD by the deadline +23.8 [19.0, 28.8]
+JKA - KD at the limit +30.5 [25.0, 35.8]
+KD - KA by the deadline -15.5 [-19.8, -11.5]
+KD - KA at the limit -21.8 [-27.2, -16.2]
+KD - K by the deadline -9.8 [-13.5, -6.0]
+KD - K at the limit -19.0 [-24.8, -13.2]

@@ -1,1 +1,28 @@
 QUEUED gs14 1798349119
+START 1798351790
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+    exec(compile(src,f,'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/brn11_191.py", line 50, in <module>
+    BN.install = install; BN.main(); n = G['n']; s = G['sum']; eb = (s[0].double() * s[1].double()).sum((-1, -2)) / (n - n // 2) / (n // 2)
+                          ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 146, in main
+    lg = eng.step(sl, toks, MF); steps += 1
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/brn11_191.py", line 42, in step
+    XT = d['f32'][torch.as_tensor(XR, device=eng.dev)] - (U - T); G['ct'][:, z] += torch.stack([q(em, XT), q(T, XT), q(XT, XT), q(em, T - XT), q(T - XT, T - XT)], -1); G['qe'][:, z] += torch.stack([q(eq, U), q(e, U), q(U, U), q(eq, eq), q(e, e), q(em, T), q(T, T)], -1); rs = E - hou(W0[j]); G['rk'][:, z, :, 0] = torch.maximum(G['rk'][:, z, :, 0], q(rs, rs) / q(T, T).clamp_min(1e-30)); assert all(int(d['mode'][t]) == 0 for t in XR); X = d['f32'][torch.as_tensor(XR, device=eng.dev)]; XM = X - Q; n
+                                                                                                                                                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[d170] DM 1 joins {"rows": 48, "layers_checked": 1152} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+s153lA2ru FAIL
+part s153lA2ru rc 1
+EXIT 1 1798351826

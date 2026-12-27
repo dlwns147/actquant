@@ -1,0 +1,4 @@
+b: signed mean -0.0054, mean absolute 0.0339 (limit .03 each); without head (12,20) 0.0264, that head +1.423; heads over .03: 56 of 187
+c: signed mean -0.0061, mean absolute 0.0252 (limit .03 each); without head (12,20) 0.0218, that head +0.665; heads over .03: 51 of 187
+a: mean absolute 0.0022
+UNUSED-TEXT LAW: NOT SHOWN TO BE MATCHED

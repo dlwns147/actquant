@@ -5,7 +5,7 @@ if sys.argv[1]=='spec':
     d=json.load(open(R+'s149lg.json'))['rows'];used=set()
     for f in glob.glob(R+'*.json'):
         n=f.split('/')[-1][:-5]
-        if n[:3] in('s14','s15','law') or 'law' in n or 'brn' in n:
+        if n not in('s153lA2ru','s153lA2rg') and (n[:3] in('s14','s15','law') or 'law' in n or 'brn' in n):
             z=json.load(open(f));used|={x.get('group') for x in z.get('rows',[]) if x.get('meta',{}).get('inj')} if isinstance(z,dict) else set()
     used|={x['group'] for x in d};S={}
     for f in sorted(glob.glob(R+'own_[0-9]*.json')):
@@ -13,7 +13,7 @@ if sys.argv[1]=='spec':
             if x['meta'].get('src') in('EE','RSR') and len(x['hist'])>=1392 and x['group'] not in used: S.setdefault((x['meta']['src'],x['group']),x)
     e=sorted(t for q,t in S if q=='EE');w=sorted(t for q,t in S if q=='RSR' and t not in e);print(len(used),'groups in law specs; free: exact-state',len(e),', HX1017',len(w));S={t:S[('EE',t)] if t in e else S[('RSR',t)] for t in e+w};g=sorted(e[:16]+random.Random(153).sample(w,max(0,16-len(e))));rows=[]
     for t in g:
-        for a in 'PTX': rows.append(dict(d[0],rid=f'{t}_{a}',group=t,prompt_ids=S[t]['prompt_ids'],hist=S[t]['hist'][:1392],meta=dict(d[0]['meta'],arm=a,text=t)))
+        for i,a in enumerate('PTX'): rows.append(dict(d[i],rid=f'{t}_{a}',group=t,prompt_ids=S[t]['prompt_ids'],hist=S[t]['hist'][:1392],meta=dict(d[i]['meta'],arm=a,text=t)))
     assert len(rows)==48 and all(set(x)==set(d[0]) for x in rows)
     for n,p,c in(('s153lA2ru','A2','A2r2'),('s153lA2rg','U8','U8a')): json.dump(dict(plan=p,cmp=c,rows=rows),open(R+n+'.json','w'));print(n,p,c,48)
     print(g)

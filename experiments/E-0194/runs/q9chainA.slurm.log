@@ -1,0 +1,5 @@
+START 1798352154 n98
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[q9exact] FAIL [{"hid": "n073", "tokens": 300, "free_first_difference": 66, "free_margin_there": 0.125, "forced_argmax_differences": [[66, 0.125], [105, 0.0], [143, 0.0], [167, 0.0], [207, 0.0], [271, 0.0]], "n_differences": 6, "mean_abs_logp_diff": 0.006408895949940303, "max_abs_logp_diff": 0.08790184917449961}, {"hid": "n077", "tokens": 300, "free_first_difference": 93, "free_margin_there": 0.0, "forced_argmax_differences": [[93, 0.0], [193, 0.125]], "n_differences": 2, "mean_abs_logp_diff": 0.0037195060315550286, "max_abs_logp_diff": 0.0778702857017517}]
+exact gate FAIL: stop
+EXIT 7 1798352271

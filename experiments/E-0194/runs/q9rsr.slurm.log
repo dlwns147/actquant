@@ -1,0 +1,31 @@
+START 1798351699 n99
+[q9mk] law: replaced 0 of 16; rsr: replaced 1 of 24; gate: ['n001', 'n002', 'n003', 'n005', 'n006', 'n007', 'n008', 'n009'] {'math'}
+[q9mk] specs law 48 rows, gate 24, rsr 24
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 41.42896509170532, "steps": 1280, "rows": 24, "MF": 24, "Tmax": 2048, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 22.417614936828613, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0},
+[q9rsr] c000_R0 stats 0.8s
+[q9rsr] c012_R0 stats 0.6s
+[q9rsr] c016_R0 stats 0.6s
+[q9rsr] c029_R0 stats 0.6s
+[q9rsr] c033_R0 stats 0.6s
+[q9rsr] c048_R0 stats 0.6s
+[q9rsr] c052_R0 stats 0.6s
+[q9rsr] c054_R0 stats 0.6s
+[q9rsr] c056_R0 stats 0.6s
+[q9rsr] c058_R0 stats 0.6s
+[q9rsr] c060_R0 stats 0.6s
+[q9rsr] c062_R0 stats 0.6s
+[q9rsr] c066_R0 stats 0.7s
+[q9rsr] c068_R0 stats 0.6s
+[q9rsr] c070_R0 stats 0.6s
+[q9rsr] d2001_R0 stats 0.6s
+[q9rsr] d2003_R0 stats 0.6s
+[q9rsr] d2006_R0 stats 0.6s
+[q9rsr] d2009_R0 stats 0.7s
+[q9rsr] d2011_R0 stats 0.6s
+[q9rsr] d2016_R0 stats 0.6s
+[q9rsr] d2020_R0 stats 0.6s
+[q9rsr] d2022_R0 stats 0.6s
+[q9rsr] n000_R0 stats 0.9s
+[q9rsr] DONE: table (2, 24, 32, 128, 9) from 24 histories; share of the reads 33..64 in W, mean over heads 0.238
+EXIT 0 1798351918
