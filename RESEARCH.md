@@ -9,10 +9,11 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 |---|---|---|
 | ceiling: 8-bit state never lowered (7.6 MB OVER the cap), KV as KV only | N8 89.8; N16 89.2 (+3.0 [0.8, 5.2] over JK, +17.2 [12.5, 22.2] over KV only) | step 150a, read150.txt; r2298, read165.txt |
 | best static plan that fits (all KV 2 bit, 4.4-bit state) | N8 54.0 (one seed, other card); N4 69.5 | step 140 |
-| GGA+PW state + KV, fixed split fitted to the cap (KV comes out 2 bit; DB7 widths, nearest) | N4 11.8 (texts solve, then do not end); N8, N16 running | step 166, r2409, r2410 |
-| published joint KV + state quantization 2611.38968, uniform widths, static; without error feedback 8-bit state + 2-bit KV and 4-bit + 2-bit fit N16 (it keeps no exact KV window) | being built (cU8, cU4) | 2611.38968 |
+| GGA+PW state + KV, fixed split fitted to the cap (KV comes out 2 bit; DB7 widths, nearest) | N4 11.8, N8 4.0 (texts solve, then do not end; no loops); N16 running | step 166, r2409 to r2412 |
+| published joint KV + state quantization 2611.38968 on our width menu, one width a memory, static, no error feedback (does not fit), no exact KV window (U8) | its loss grid picks KV 2 bit + state 8 bit at N4, N8, N16 (+.274 nats a token); accuracy not measured yet | step 173, r2503; 2611.38968 |
 | published progressive KV, PM-KVQ (our port, no learned K scaling) | N8 72.0; N4 82.8; N16 64.5 (-7.5 [-13.2, -1.8] against KV only, -21.8 [-27.5, -16.0] against JK) | steps 140, 160 / E-0198; r2199, read160.txt; 2505.18610 |
 | rival assembled from published parts (KD; weak, 19 below KV only) | N8 59.2 | step 150, r2076 |
+| PM-KVQ 4 > 3 > 2 with the state fixed at 8 bit (P8, the user's baseline) | N4 79.5 (R +18.8 [14.2, 23.5]); all misses are texts cut at about 3,500 tokens because the memory is full, ended texts 100 % right; depends on the 8.4 MB exact window (step 175); N8, N16 running | step 172, r2504 to r2508, r2520 to r2522 |
 | 8-bit state fixed for ever, KV 4 > 3 > 2 under the cap (K8) | N4 82.0 (-11.2 [-15.0, -7.5] against JK, -6.2 [-10.5, -2.2] against KV only); N8, N16 running | read168a.txt |
 | KV only, 4 > 3 > 2 oldest first (K) | N8 78.2; N4 88.2; N16 72.0; fresh F4 90.2, F8 95.0, F16 76.0 | steps 144, 147, 151 |
 | KV only with the automatic plan and corrected writes (KAr), the rival that counts | N8 83.0; fresh F16 74.0 | step 153, r2072; step 156 |
@@ -22,7 +23,7 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 | JKA against KAr | N8 +6.8 [3.0, 10.8]; fresh F16 (100 puzzles x 2 seeds) +10.5 [3.0, 18.0]: won on both; writes not shown matched | steps 153, 156; r2072, r2082, r2138 |
 | JK against STATE LAST | -1.0 [-3.8, 1.8]: open | step 152 |
 | score + search against STATE LAST and against JK (KV by token blocks, hand state plan) | N8 89.0: +0.2 [-2.8, 3.2] over gradual state last (88.8), +1.0 [-2.2, 4.2] over JK: OPEN, no room under the ceiling 89.8; the forecast percentages are withdrawn (floor counted once per unit) | step 159, read159.txt, r2244 |
-| OUR METHOD (R): score + search, single state heads and KV heads one by one, widths A2, law A2F | N4 98.2: +5.0 [2.5, 7.8] over JK, +10.0 [6.8, 13.2] over KV only (K), +15.5 [11.8, 19.5] over PM-KVQ; order, units, widths and law not yet separated (step 174); N8, N16 running | step 164, r2393, r2394 |
+| OUR METHOD (R): score + search, single state heads and KV heads one by one, widths A2, law A2F | N4 98.2: +5.0 [2.5, 7.8] over JK, +10.0 [6.8, 13.2] over KV only (K), +15.5 [11.8, 19.5] over PM-KVQ; N8 91.5: +3.5 [0.0, 7.2] over JK (open), +13.2 [8.8, 17.8] over KV only (K), +19.5 [14.5, 24.5] over PM-KVQ low state, +1.8 [-0.2, 3.8] over JKA (same widths and law, hand order: open), level with the ceiling 89.8; order, units, widths and law not yet separated at N4 (step 174); the reinforcement term in the score is NOT the reason: the sum of squares alone gives the same order (step 176, .99); N16 running | step 164, r2393, r2394; same176.txt |
 | does output damage (KL at held law, 32 fixed texts) order lowering times? | yes: JS/JK 1.83 [1.65, 2.02] at equal bytes, JI/JK 1.87, Spearman .964; not better than the trivial rivals STATE LAST .982, bytes .964 | step 157a, r2114 to r2117, read157.txt |
 
 ## Now

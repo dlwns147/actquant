@@ -1,0 +1,7 @@
+N4 5 classes | rank corr. heads 0.990 KV 0.995 | moved > 1,000 tokens heads 0.5 % KV 0.0 % | state bytes freed that differ: mean 2.2 %, worst token 3.7 % | KV cuts of 128 that differ at a token 1.2
+   damage nats a text, price R: order R 3.04, order I 3.09 (+1.8 %, largest class difference 0.06 nats) | price I: order R 2.77, order I 2.74
+N8 7 classes | rank corr. heads 0.990 KV 0.997 | moved > 1,000 tokens heads 3.1 % KV 0.1 % | state bytes freed that differ: mean 2.2 %, worst token 4.0 % | KV cuts of 128 that differ at a token 0.9
+   damage nats a text, price R: order R 3.80, order I 3.85 (+1.3 %, largest class difference 0.06 nats) | price I: order R 3.50, order I 3.49
+N16 10 classes | rank corr. heads 0.989 KV 0.997 | moved > 1,000 tokens heads 5.2 % KV 0.8 % | state bytes freed that differ: mean 2.2 %, worst token 5.3 % | KV cuts of 128 that differ at a token 0.8
+   damage nats a text, price R: order R 3.91, order I 3.94 (+0.9 %, largest class difference 0.04 nats) | price I: order R 3.63, order I 3.61
+rc 0

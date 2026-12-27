@@ -1,0 +1,51 @@
+QUEUED gs14 1798379703
+START 1798380234
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 1024 tokens a row, 0.5 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br185] done {"wall": 356.58706283569336, "steps": 1143, "rows": 16, "MF": 16, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1142}, "hook": false}
+[r157] 2 texts, 16 rows, 1143 steps; mean KL x 1,000 by arm {'R': 0.0, 'F8': 1.034, 'W0': 2.68, 'W0x': 2.292, 'W128': 1.661, 'W2': 55.16, 'W16': 0.0, 'Y16': 0.0} ; records complete
+[s158] 16 rows, 2 conversions of head groups, 0 heads went down; rows that end with heads in both stores 2; writes by the kernels, store 1 12515418 store 2 36774 head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 1048576 values
+[s158] 8 bit: 36 encodes, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[j107] HkR: rows 14, largest ledger 31899744 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 8 [8, 8]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 8 [8, 8] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] Tab: rows 2, largest ledger 31899744 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 8 [8, 8]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 8 [8, 8] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 1024 times, largest relative error 7.90e-02, bit for bit 1024
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 1024 times, largest relative error 1.04e-01, bit for bit 1024
+[j107] check attention against dense torch, rows with 2-bit blocks: 1728 times, largest relative error 5.66e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 64 times, largest relative error 2.77e-05
+[j107] check attention of rows without a 2-bit block = the engine, bits: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check recent KV of a row with an exact window = what the engine wrote, bits: 562 times, largest relative error 0.00e+00, bit for bit 562
+[j107] check recent KV {'keep': 0, 'b': 16, 'src': 'stored'}: stored = its own code, kept tokens and token 0 exact, count of coded tokens = formula, bits: 281 times, largest relative error 0.00e+00, bit for bit 281
+[j107] check recent KV {'keep': 0, 'b': 2, 'src': 'stored'}: stored = its own code, kept tokens and token 0 exact, count of coded tokens = formula, bits: 281 times, largest relative error 0.00e+00, bit for bit 281
+[j107] check recent KV {'keep': 0, 'b': 4, 'src': 'exact'}: stored = its own code, kept tokens and token 0 exact, count of coded tokens = formula, bits: 281 times, largest relative error 0.00e+00, bit for bit 281
+[j107] check recent KV {'keep': 0, 'b': 4, 'src': 'stored'}: stored = its own code, kept tokens and token 0 exact, count of coded tokens = formula, bits: 281 times, largest relative error 0.00e+00, bit for bit 281
+[j107] check recent KV {'keep': 128, 'b': 16, 'src': 'exact'}: stored = its own code, kept tokens and token 0 exact, count of coded tokens = formula, bits: 281 times, largest relative error 0.00e+00, bit for bit 281
+[j107] check recent KV {'keep': 128, 'b': 4, 'src': 'stored'}: stored = its own code, kept tokens and token 0 exact, count of coded tokens = formula, bits: 281 times, largest relative error 0.00e+00, bit for bit 281
+[j107] check state head: codes = those of the whole conversion, whatever the other heads hold, bytes: 14 times, largest relative error 0.00e+00, bit for bit 14
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 14 times, largest relative error 0.00e+00, bit for bit 14
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 120 times; ALL CHECKS PASS
+s175 ok
+s175o complete, kept
+s175 ledger = formula at all 16344 row-tokens; every head went down at its token; bytes of the state = 96 + sum over heads: PASS
+s175 row = R bit for bit before its first event, and not after it; first events {'n011_F8': 57, 'n026_F8': 300} : PASS
+s175 stored codes by head (crc): 0 heads x blocks untouched at the token of another head's conversion = R; 0 converted heads differ from R; 405 untouched heads in layers that see no change = R to the end; 0 heads of layer 0 lowered at the same token in two rows (alone, by groups or with all) have equal codes at every later block: PASS
+s175 CHECK PASS
+s175 real bytes and recent tokens = formula at all 16344 row-tokens; share of the first attention layer's blocks [K, V] equal to R's {'W0': [0.0, 1.0], 'W0x': [1.0, 1.0], 'W128': [0.0, 1.0], 'W2': [0.0, 0.0], 'W16': [1.0, 1.0], 'Y16': [1.0, 1.0]} (1 = made from the same exact values); W rows = R until a token is coded; 16 bit = R bit for bit: PASS
+s175o ledger = formula at all 16344 row-tokens; every head went down at its token; bytes of the state = 96 + sum over heads: PASS
+s175o row = R bit for bit before its first event, and not after it; first events {'n011_F8': 57, 'n026_F8': 300} : PASS
+s175o stored codes by head (crc): 0 heads x blocks untouched at the token of another head's conversion = R; 0 converted heads differ from R; 405 untouched heads in layers that see no change = R to the end; 0 heads of layer 0 lowered at the same token in two rows (alone, by groups or with all) have equal codes at every later block: PASS
+s175o CHECK PASS
+n011_R on joint175.py = joint158.py: log p, KL, stored state and KV, bytes the same bit for bit PASS
+n011_F8 on joint175.py = joint158.py: log p, KL, stored state and KV, bytes the same bit for bit PASS
+n026_R on joint175.py = joint158.py: log p, KL, stored state and KV, bytes the same bit for bit PASS
+n026_F8 on joint175.py = joint158.py: log p, KL, stored state and KV, bytes the same bit for bit PASS
+s175 SMOKE PASS
+part s175 rc 0
+EXIT 0 1798380611

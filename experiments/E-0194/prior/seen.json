@@ -1,1 +1,1 @@
-{"at": 1072874, "last": " fixed for 4k and 32k. ITS OWN 2-bit KV + 8-bit state cell without EF on 4B: GSM8K .030 (bf16 .600), dNLL +.258: the cell cU8 that fits our cap is one it reports as failing; say so beside our number.\n"}
+{"at": 1096782, "last": " started (1 GPU x 0.5 h, code b1febe3dcbaab6f0): Slurm twin of E-0194-r1623 (bd39EA_03): whichever starts first runs, the other is taken back [gs14: 0 of 8 GPUs free, 1 needed; 10 of ours wait there]\n"}

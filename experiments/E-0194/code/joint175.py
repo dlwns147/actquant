@@ -40,7 +40,7 @@ def w5_start(s,sl):
         for i in s.att:
             for o,w in(('K','wk'),('V','wv')):
                 x=getattr(sl.cache.layers[i],w)[r];W5.sh[i,o][r].copy_(x)
-                if m: p=torch.arange(max(1,sl.done.get(r,0)),max(1,sl.done.get(r,0),n-m['keep']),device=s.dev)%EF.W;x[:,p]=tcode(x[:,p],m['b'])
+                if m: p=torch.arange(max(1,sl.done.get(r,0)),max(1,sl.done.get(r,0),n-m['keep']),device=s.dev)%EF.W;x[:,p]=tcode(x[:,p],m['b']) if len(p) else x[:,p]      # a prompt may leave no tail to code (smoke r2517)
 def split(r,n,d): m=WN[r];c=max(0,n-m['keep']-max(1,d)) if m else 0;return n-d-c,c
 def w5_look(s,sl):
     """what is stored, before a block is made of it"""

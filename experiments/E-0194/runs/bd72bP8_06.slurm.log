@@ -1,0 +1,11 @@
+START 1798381911 n94
+GPU 0: NVIDIA L40S (UUID: GPU-249a4ce3-feb7-183d-e8c4-faae3cc4853b)
+[j107] second arena: BF16, 12288 tokens a row, 18.8 GiB (true bytes are in the ledger)
+[br185] done {"wall": 620.206723690033, "steps": 10837, "rows": 50, "MF": 50, "Tmax": 12288, "gpu": "NVIDIA L40S", "peak_gib": 36.72951126098633, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 10836}, "hook": false}
+[j107] PMK: rows 50, largest ledger 77283424 B (budget 72230752 to 77612896; largest share 0.9965), first 2-bit block 8064 [7552, 8320], 2-bit blocks at the end 62 [0, 92] of 62 [19, 92]; PM-KVQ {'fin': [2, 2, 2, 2, 2, 2, 2, 2], 'nb': 83}, codec 6456ad4932b9a834, cached tokens at which a layer reaches 8, 4, 2 bit: never, never, 8064 [7552, 8320], relative squared error and slope of each halving {('K', 3): (0.01437, 0.9969), ('V', 3): (0.03054, 0.9933), ('K', 2): (0.05847, 0.9935), ('V', 2): (0.12349, 0.9906)}
+[j107] check PMK new block K at 4 bit: stored = drv3.fq of the exact block: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check PMK new block V at 4 bit: stored = drv3.fq of the exact block: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 167 times; ALL CHECKS PASS
+bd72bP8_06 ok
+bd72bP8_06 widths of every layer and bytes = the formula at every token, 8-bit state charged, never over the cap PASS 363836
+EXIT 0 1798382642

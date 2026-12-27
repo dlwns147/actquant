@@ -1,0 +1,203 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's own words (CHARTER.md, process/goal_sources.md). For runs under review form your own explanation from the code, the raw records and the
+  sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
+  comparison cannot give the answer the user wants.
+- Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
+  its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
+  experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included. For ended runs and results, judge
+  apart whether the numbers are right, what the comparison isolates and whether the decision follows. That it agrees with the plan or is the same for every arm
+  does not make it valid. Where selection, omissions or limits could matter, count what is affected in each arm and whether that could change the conclusion.
+  Check a rebuilt published method against its paper or released code before a result is attributed to it.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-27 23:44)
+
+The plan changed since an answer last read it: experiments/E-0194/partner/p90.plan.diff (whole: p90.plan). For each new or changed step: which earlier result already answers it or changes how it will be read?
+
+New or changed code behind a GPU run: E-0194-r2516 (0.4 GPU-h, code_at b177c60069b2), E-0194-r2520 (0.2 GPU-h, code_at c8608325196e), E-0194-r2521 (0.2 GPU-h, code_at d10b85238cf3), E-0194-r2543 (0.4 GPU-h, code_at a7ca35589d20), E-0194-r2472 (0.45 GPU-h, code_at 9b06138c3d89), E-0194-r2696 (2 GPU-h, code_at 792767a5bceb). Read what ran at its code_at: `git show <code_at>:./experiments/E-0194/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/E-0194/code` (the same for another investigation's code/ that the command calls).
+
+Ended runs, read their raw outputs first:
+- E-0194-r2506 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72aP8_02 | log experiments/E-0194/runs/r2506/log.txt
+- E-0194-r2507 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72aP8_03 | log experiments/E-0194/runs/r2507/log.txt
+- E-0194-r2518 failed: s166u on Slurm (gs14 full): smoke | log experiments/E-0194/runs/r2518/log.txt
+- E-0194-r2519 failed: s175 on Slurm (gs14 full): smoke | log experiments/E-0194/runs/r2519/log.txt
+- E-0194-r2508 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72aP8_04 | log experiments/E-0194/runs/r2508/log.txt
+- E-0194-r2398 done: OUR METHOD, main run: when full, lower the unit with least damage a byte (score R): q64bR1 | log experiments/E-0194/runs/r2398/log.txt
+- E-0194-r2411 done: baseline: GGA+PW state + 2-bit KV, both fixed, just filling the cap, N8 seed 1 | log experiments/E-0194/runs/r2411/log.txt
+- E-0194-r2468 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_00 | log experiments/E-0194/runs/r2468/log.txt
+- E-0194-r2412 done: baseline: GGA+PW state + 2-bit KV, both fixed, just filling the cap, N8 seed 2 | log experiments/E-0194/runs/r2412/log.txt
+- E-0194-r2517 failed: smoke: recent KV at 4 bit instead of an exact window | log experiments/E-0194/runs/r2517/log.txt
+- E-0194-r2520 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72aP8_05 (put back behind the smokes) | log experiments/E-0194/runs/r2520/log.txt
+- E-0194-r2516 done: smoke of the published joint quantization port (2611.38968) | log experiments/E-0194/runs/r2516/log.txt
+- E-0194-r2521 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72aP8_06 (put back behind the smokes) | log experiments/E-0194/runs/r2521/log.txt
+- E-0194-r2522 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72aP8_07 (put back behind the smokes) | log experiments/E-0194/runs/r2522/log.txt
+- E-0194-r2470 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_02 | log experiments/E-0194/runs/r2470/log.txt
+- E-0194-r2546 failed: Slurm twin of E-0194-r1490 (d113_GW_1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2546/log.txt
+- E-0194-r2624 failed: Slurm twin of E-0194-r2353 (f164h_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2624/log.txt
+- E-0194-r2547 failed: Slurm twin of E-0194-r1491 (d113_GW_2): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2547/log.txt
+- E-0194-r2586 failed: Slurm twin of E-0194-r2026 (p46bK): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2586/log.txt
+- E-0194-r2625 failed: Slurm twin of E-0194-r2354 (f164h_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2625/log.txt
+- E-0194-r2548 failed: Slurm twin of E-0194-r1493 (d113_GD_1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2548/log.txt
+- E-0194-r2587 failed: Slurm twin of E-0194-r2035 (bd53bKD_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2587/log.txt
+- E-0194-r2626 failed: Slurm twin of E-0194-r2355 (f164h_04): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2626/log.txt
+- E-0194-r2549 failed: Slurm twin of E-0194-r1494 (d113_GD_2): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2549/log.txt
+- E-0194-r2588 failed: Slurm twin of E-0194-r2036 (bd53bKD_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2588/log.txt
+- E-0194-r2627 failed: Slurm twin of E-0194-r2356 (f164h_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2627/log.txt
+- E-0194-r2550 failed: Slurm twin of E-0194-r1517 (bd38S_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2550/log.txt
+- E-0194-r2589 failed: Slurm twin of E-0194-r2037 (bd53bKD_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2589/log.txt
+- E-0194-r2628 failed: Slurm twin of E-0194-r2357 (f164h_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2628/log.txt
+- E-0194-r2551 failed: Slurm twin of E-0194-r1518 (bd38D_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2551/log.txt
+- E-0194-r2590 failed: Slurm twin of E-0194-r2038 (bd53bKD_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2590/log.txt
+- E-0194-r2629 failed: Slurm twin of E-0194-r2359 (f164f_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2629/log.txt
+- E-0194-r2671 failed: Slurm twin of E-0194-r2460 (bd72aP8_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2671/log.txt
+- E-0194-r2552 failed: Slurm twin of E-0194-r1519 (bd38S_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2552/log.txt
+- E-0194-r2630 failed: Slurm twin of E-0194-r2360 (f164f_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2630/log.txt
+- E-0194-r2672 failed: Slurm twin of E-0194-r2461 (bd72aP8_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2672/log.txt
+- E-0194-r2553 failed: Slurm twin of E-0194-r1520 (bd38D_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2553/log.txt
+- E-0194-r2591 failed: Slurm twin of E-0194-r2099 (bd56cKr_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2591/log.txt
+- E-0194-r2592 failed: Slurm twin of E-0194-r2104 (bd56cJA_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2592/log.txt
+- E-0194-r2631 failed: Slurm twin of E-0194-r2361 (f164f_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2631/log.txt
+- E-0194-r2673 failed: Slurm twin of E-0194-r2462 (bd72aP8_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2673/log.txt
+- E-0194-r2593 failed: Slurm twin of E-0194-r2105 (bd56cKr_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2593/log.txt
+- E-0194-r2632 failed: Slurm twin of E-0194-r2362 (f164f_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2632/log.txt
+- E-0194-r2554 failed: Slurm twin of E-0194-r1621 (bd39EA_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2554/log.txt
+- E-0194-r2633 failed: Slurm twin of E-0194-r2363 (s166pub): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2633/log.txt
+- E-0194-r2555 failed: Slurm twin of E-0194-r1622 (bd39EC_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2555/log.txt
+- E-0194-r2594 failed: Slurm twin of E-0194-r2106 (bd56cJA_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2594/log.txt
+- E-0194-r2634 failed: Slurm twin of E-0194-r2367 (q64aG0): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2634/log.txt
+- E-0194-r2556 failed: Slurm twin of E-0194-r1623 (bd39EA_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2556/log.txt
+- E-0194-r2595 failed: Slurm twin of E-0194-r2107 (bd56cKr_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2595/log.txt
+- E-0194-r2635 failed: Slurm twin of E-0194-r2368 (q64aG1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2635/log.txt
+- E-0194-r2557 failed: Slurm twin of E-0194-r1624 (bd39EC_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2557/log.txt
+- E-0194-r2596 failed: Slurm twin of E-0194-r2133 (f158_12): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2596/log.txt
+- E-0194-r2636 failed: Slurm twin of E-0194-r2369 (q64cG0): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2636/log.txt
+- E-0194-r2558 failed: Slurm twin of E-0194-r1744 (bd40aS_04): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2558/log.txt
+- E-0194-r2597 failed: Slurm twin of E-0194-r2134 (f158_13): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2597/log.txt
+- E-0194-r2637 failed: Slurm twin of E-0194-r2370 (q64cG1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2637/log.txt
+- E-0194-r2559 failed: Slurm twin of E-0194-r1745 (bd40aO_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2559/log.txt
+- E-0194-r2598 failed: Slurm twin of E-0194-r2135 (f158_14): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2598/log.txt
+- E-0194-r2638 failed: Slurm twin of E-0194-r2371 (q64bG0): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2638/log.txt
+- E-0194-r2560 failed: Slurm twin of E-0194-r1746 (bd40aP_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2560/log.txt
+- E-0194-r2599 failed: Slurm twin of E-0194-r2136 (f158_15): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2599/log.txt
+- E-0194-r2639 failed: Slurm twin of E-0194-r2372 (q64bG1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2639/log.txt
+- E-0194-r2561 failed: Slurm twin of E-0194-r1747 (bd40aS_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2561/log.txt
+- E-0194-r2600 failed: Slurm twin of E-0194-r2137 (f158_16): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2600/log.txt
+- E-0194-r2640 failed: Slurm twin of E-0194-r2399 (f164h_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2640/log.txt
+- E-0194-r2562 failed: Slurm twin of E-0194-r1748 (bd40aO_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2562/log.txt
+- E-0194-r2601 failed: Slurm twin of E-0194-r2140 (s159): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2601/log.txt
+- E-0194-r2563 failed: Slurm twin of E-0194-r1749 (bd40aP_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2563/log.txt
+- E-0194-r2602 failed: Slurm twin of E-0194-r2203 (smoke): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2602/log.txt
+- E-0194-r2642 failed: Slurm twin of E-0194-r2429 (bd72aP8_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2642/log.txt
+- E-0194-r2564 failed: Slurm twin of E-0194-r1750 (bd40aS_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2564/log.txt
+- E-0194-r2603 failed: Slurm twin of E-0194-r2205 (s162): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2603/log.txt
+- E-0194-r2643 failed: Slurm twin of E-0194-r2430 (bd72aP8_04): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2643/log.txt
+- E-0194-r2565 failed: Slurm twin of E-0194-r1751 (bd40aO_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2565/log.txt
+- E-0194-r2604 failed: Slurm twin of E-0194-r2224 (e35_d59bG): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2604/log.txt
+- E-0194-r2644 failed: Slurm twin of E-0194-r2431 (bd72aP8_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2644/log.txt
+- E-0194-r2566 failed: Slurm twin of E-0194-r1752 (bd40aP_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2566/log.txt
+- E-0194-r2605 failed: Slurm twin of E-0194-r2253 (f163m_11): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2605/log.txt
+- E-0194-r2645 failed: Slurm twin of E-0194-r2432 (bd72aP8_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2645/log.txt
+- E-0194-r2567 failed: Slurm twin of E-0194-r1753 (bd40aS_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2567/log.txt
+- E-0194-r2606 failed: Slurm twin of E-0194-r2254 (f163m_12): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2606/log.txt
+- E-0194-r2646 failed: Slurm twin of E-0194-r2433 (bd72aP8_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2646/log.txt
+- E-0194-r2568 failed: Slurm twin of E-0194-r1776 (bd40bP_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2568/log.txt
+- E-0194-r2607 failed: Slurm twin of E-0194-r2255 (f163m_13): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2607/log.txt
+- E-0194-r2647 failed: Slurm twin of E-0194-r2435 (bd72cP8_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2647/log.txt
+- E-0194-r2569 failed: Slurm twin of E-0194-r1777 (bd40bS_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2569/log.txt
+- E-0194-r2608 failed: Slurm twin of E-0194-r2256 (f163m_14): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2608/log.txt
+- E-0194-r2648 failed: Slurm twin of E-0194-r2436 (bd72cP8_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2648/log.txt
+- E-0194-r2570 failed: Slurm twin of E-0194-r1814 (bd44bJS_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2570/log.txt
+- E-0194-r2609 failed: Slurm twin of E-0194-r2257 (f163m_15): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2609/log.txt
+- E-0194-r2649 failed: Slurm twin of E-0194-r2437 (bd72cP8_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2649/log.txt
+- E-0194-r2571 failed: Slurm twin of E-0194-r1815 (bd44bJK_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2571/log.txt
+- E-0194-r2610 failed: Slurm twin of E-0194-r2277 (f163m_10): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2610/log.txt
+- E-0194-r2650 failed: Slurm twin of E-0194-r2438 (bd72cP8_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2650/log.txt
+- E-0194-r2572 failed: Slurm twin of E-0194-r1816 (bd44bJS_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2572/log.txt
+- E-0194-r2611 failed: Slurm twin of E-0194-r2333 (bd68cK8_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2611/log.txt
+- E-0194-r2573 failed: Slurm twin of E-0194-r1817 (bd44bJK_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2573/log.txt
+- E-0194-r2612 failed: Slurm twin of E-0194-r2334 (bd68cK8_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2612/log.txt
+- E-0194-r2574 failed: Slurm twin of E-0194-r1818 (bd44bJS_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2574/log.txt
+- E-0194-r2653 failed: Slurm twin of E-0194-r2441 (bd72cP8_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2653/log.txt
+- E-0194-r2613 failed: Slurm twin of E-0194-r2341 (bd68cK8_13): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2613/log.txt
+- E-0194-r2575 failed: Slurm twin of E-0194-r1819 (bd44bJK_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2575/log.txt
+- E-0194-r2614 failed: Slurm twin of E-0194-r2342 (bd68cK8_14): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2614/log.txt
+- E-0194-r2576 failed: Slurm twin of E-0194-r1820 (bd44bJS_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2576/log.txt
+- E-0194-r2615 failed: Slurm twin of E-0194-r2343 (bd68cK8_15): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2615/log.txt
+- E-0194-r2577 failed: Slurm twin of E-0194-r1821 (bd44bJK_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2577/log.txt
+- E-0194-r2578 failed: Slurm twin of E-0194-r1850 (bd45bJR_04): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2578/log.txt
+- E-0194-r2616 failed: Slurm twin of E-0194-r2344 (bd68bK8_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2616/log.txt
+- E-0194-r2617 failed: Slurm twin of E-0194-r2345 (bd68bK8_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2617/log.txt
+- E-0194-r2579 failed: Slurm twin of E-0194-r1851 (bd45bJR_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2579/log.txt
+- E-0194-r2618 failed: Slurm twin of E-0194-r2346 (bd68bK8_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2618/log.txt
+- E-0194-r2580 failed: Slurm twin of E-0194-r1852 (bd45bJR_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2580/log.txt
+- E-0194-r2619 failed: Slurm twin of E-0194-r2347 (bd68bK8_04): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2619/log.txt
+- E-0194-r2581 failed: Slurm twin of E-0194-r1853 (bd45bJR_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2581/log.txt
+- E-0194-r2620 failed: Slurm twin of E-0194-r2348 (bd68bK8_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2620/log.txt
+- E-0194-r2582 failed: Slurm twin of E-0194-r1991 (bd51cK_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2582/log.txt
+- E-0194-r2621 failed: Slurm twin of E-0194-r2349 (bd68bK8_06): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2621/log.txt
+- E-0194-r2543 failed: Slurm twin of E-0194-r1485 (d113_FC_1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2543/log.txt
+- E-0194-r2544 failed: Slurm twin of E-0194-r1486 (d113_FC_2): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2544/log.txt
+- E-0194-r2583 failed: Slurm twin of E-0194-r2003 (bd52bJL_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2583/log.txt
+- E-0194-r2622 failed: Slurm twin of E-0194-r2350 (bd68bK8_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2622/log.txt
+- E-0194-r2584 failed: Slurm twin of E-0194-r2004 (bd52bJL_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2584/log.txt
+- E-0194-r2623 failed: Slurm twin of E-0194-r2352 (f164h_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2623/log.txt
+- E-0194-r2545 failed: Slurm twin of E-0194-r1487 (d113_FC_3): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2545/log.txt
+- E-0194-r2585 failed: Slurm twin of E-0194-r2025 (p46bJK): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2585/log.txt
+- E-0194-r2469 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_01 | log experiments/E-0194/runs/r2469/log.txt
+- E-0194-r2471 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_03 | log experiments/E-0194/runs/r2471/log.txt
+- E-0194-r2651 failed: Slurm twin of E-0194-r2439 (bd72cP8_04): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2651/log.txt
+- E-0194-r2654 failed: Slurm twin of E-0194-r2442 (bd72cP8_07): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2654/log.txt
+- E-0194-r2527 done: smoke s175 again after the empty-tail fix: recent KV at 4 bit instead of an exact window | log experiments/E-0194/runs/r2527/log.txt
+- E-0194-r2678 failed: Slurm twin of E-0194-r2533 (q66aU80): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2678/log.txt
+- E-0194-r2475 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_07 | log experiments/E-0194/runs/r2475/log.txt
+- E-0194-r2474 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_06 | log experiments/E-0194/runs/r2474/log.txt
+- E-0194-r2472 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_04 | log experiments/E-0194/runs/r2472/log.txt
+- E-0194-r2658 failed: Slurm twin of E-0194-r2446 (bd72cP8_11): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2658/log.txt
+- E-0194-r2652 failed: Slurm twin of E-0194-r2440 (bd72cP8_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2652/log.txt
+- E-0194-r2657 failed: Slurm twin of E-0194-r2445 (bd72cP8_10): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2657/log.txt
+- E-0194-r2663 done: Slurm twin of E-0194-r2451 (bd72bP8_00): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2663/log.txt
+- E-0194-r2664 done: Slurm twin of E-0194-r2452 (bd72bP8_01): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2664/log.txt
+- E-0194-r2666 done: Slurm twin of E-0194-r2454 (bd72bP8_03): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2666/log.txt
+- E-0194-r2655 failed: Slurm twin of E-0194-r2443 (bd72cP8_08): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2655/log.txt
+- E-0194-r2656 failed: Slurm twin of E-0194-r2444 (bd72cP8_09): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2656/log.txt
+- E-0194-r2659 failed: Slurm twin of E-0194-r2447 (bd72cP8_12): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2659/log.txt
+- E-0194-r2660 failed: Slurm twin of E-0194-r2448 (bd72cP8_13): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2660/log.txt
+- E-0194-r2661 failed: Slurm twin of E-0194-r2449 (bd72cP8_14): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2661/log.txt
+- E-0194-r2662 failed: Slurm twin of E-0194-r2450 (bd72cP8_15): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2662/log.txt
+- E-0194-r2665 done: Slurm twin of E-0194-r2453 (bd72bP8_02): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2665/log.txt
+- E-0194-r2682 failed: Slurm twin of E-0194-r2537 (q66cU80): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2682/log.txt
+- E-0194-r2641 failed: Slurm twin of E-0194-r2408 (q66cSG1): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2641/log.txt
+- E-0194-r2683 failed: Slurm twin of E-0194-r2538 (q66cU81): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2683/log.txt
+- E-0194-r2667 done: Slurm twin of E-0194-r2455 (bd72bP8_04): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2667/log.txt
+- E-0194-r2478 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_10 | log experiments/E-0194/runs/r2478/log.txt
+- E-0194-r2479 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_11 | log experiments/E-0194/runs/r2479/log.txt
+- E-0194-r2473 done: baseline PM-KVQ 4>3>2, state fixed at 8 bit: bd72cP8_05 | log experiments/E-0194/runs/r2473/log.txt
+- E-0194-r2697 failed: Slurm twin of E-0194-r2476 (bd72cP8_08): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2697/log.txt
+- E-0194-r2701 failed: Slurm twin of E-0194-r2482 (bd72cP8_14): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2701/log.txt
+- E-0194-r2702 failed: Slurm twin of E-0194-r2483 (bd72cP8_15): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2702/log.txt
+- E-0194-r2668 done: Slurm twin of E-0194-r2456 (bd72bP8_05): whichever starts first runs, the other is taken back | log experiments/E-0194/runs/r2668/log.txt
+
+5 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md, experiments/E-0194/partner/p17.md, experiments/E-0194/partner/p18.md, experiments/E-0194/partner/p19.md, experiments/E-0194/partner/p20.md, experiments/E-0194/partner/p21.md, experiments/E-0194/partner/p22.md, experiments/E-0194/partner/p23.md, experiments/E-0194/partner/p24.md, experiments/E-0194/partner/p25.md, experiments/E-0194/partner/p26.md, experiments/E-0194/partner/p27.md, experiments/E-0194/partner/p28.md, experiments/E-0194/partner/p29.md, experiments/E-0194/partner/p30.md, experiments/E-0194/partner/p31.md, experiments/E-0194/partner/p32.md, experiments/E-0194/partner/p33.md, experiments/E-0194/partner/p34.md, experiments/E-0194/partner/p35.md, experiments/E-0194/partner/p36.md, experiments/E-0194/partner/p37.md, experiments/E-0194/partner/p38.md, experiments/E-0194/partner/p39.md, experiments/E-0194/partner/p40.md, experiments/E-0194/partner/p41.md, experiments/E-0194/partner/p42.md, experiments/E-0194/partner/p43.md, experiments/E-0194/partner/p44.md, experiments/E-0194/partner/p45.md, experiments/E-0194/partner/p46.md, experiments/E-0194/partner/p47.md, experiments/E-0194/partner/p48.md, experiments/E-0194/partner/p49.md, experiments/E-0194/partner/p50.md, experiments/E-0194/partner/p51.md, experiments/E-0194/partner/p52.md, experiments/E-0194/partner/p53.md, experiments/E-0194/partner/p54.md, experiments/E-0194/partner/p55.md, experiments/E-0194/partner/p56.md, experiments/E-0194/partner/p57.md, experiments/E-0194/partner/p58.md, experiments/E-0194/partner/p59.md, experiments/E-0194/partner/p60.md, experiments/E-0194/partner/p61.md, experiments/E-0194/partner/p62.md, experiments/E-0194/partner/p63.md, experiments/E-0194/partner/p64.md, experiments/E-0194/partner/p65.md, experiments/E-0194/partner/p66.md, experiments/E-0194/partner/p67.md, experiments/E-0194/partner/p68.md, experiments/E-0194/partner/p69.md, experiments/E-0194/partner/p70.md, experiments/E-0194/partner/p71.md, experiments/E-0194/partner/p72.md, experiments/E-0194/partner/p73.md, experiments/E-0194/partner/p74.md, experiments/E-0194/partner/p75.md, experiments/E-0194/partner/p76.md, experiments/E-0194/partner/p77.md, experiments/E-0194/partner/p78.md, experiments/E-0194/partner/p79.md, experiments/E-0194/partner/p80.md, experiments/E-0194/partner/p81.md, experiments/E-0194/partner/p82.md, experiments/E-0194/partner/p83.md, experiments/E-0194/partner/p84.md, experiments/E-0194/partner/p85.md, experiments/E-0194/partner/p86.md, experiments/E-0194/partner/p87.md, experiments/E-0194/partner/p88.md, experiments/E-0194/partner/p89.md

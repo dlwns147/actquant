@@ -1124,13 +1124,13 @@ def short(ids: list) -> str:
 
 def group_ends(g: dict, hourly: bool = False) -> list:
     """[(when, ENDED line)] of a group, the same from the end row at once and from the hourly check. Alone: its end. Together: a run that did not end well at once,
-    the others in one line with the last end (actquant 12-26: 768 runs in a day woke the researcher 349 times; so about 170). `hourly`: what is done of a group still open, so nothing is held over an hour."""
+    the others, what the session itself withdrew too (12-27: 132 lines in three hours told it so), in one line with the last end (actquant 12-26: 768 runs in a day woke the researcher 349 times; so about 170). `hourly`: what is done of a group still open, so nothing is held over an hour."""
     ends, at = g["ends"], lambda x: float(x.get("end") or x.get("seen") or 0)      # seen: when a run that left no exit code was found gone (12-27: five such ends told nobody, or "01-01 09:00")
     said = [x for x in ends if x.get("status") != "unknown" or x.get("slurm") or x.get("seen")]
     if len(g["runs"]) == 1:
         return [(at(x), ended_text(x)) for x in said]
     whole = len(ends) == len(g["runs"])
-    out = [(at(x), ended_text(x)) for x in said if x.get("status") != "done" and not (whole and x is ends[-1])]
+    out = [(at(x), ended_text(x)) for x in said if x.get("status") not in ("done", "cancelled") and not (whole and x is ends[-1])]
     done = [x["run_id"] for x in ends if x.get("status") == "done"]
     if not (whole or hourly and done):
         return out

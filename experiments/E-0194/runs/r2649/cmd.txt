@@ -1,0 +1,1 @@
+env PART=H200-PCIe-ZT,H200-ZT QOS=zt bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194q.sh bd72cP8_02 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run172.sh bd72cP8_02'

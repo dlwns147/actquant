@@ -1,1 +1,100 @@
 QUEUED gs14 1798377640
+START 1798379513
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 3072 tokens a row, 0.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 324.3250205516815, "steps": 1499, "rows": 3, "MF": 3, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1498}, "hook": false}
+[j107] SPs: rows 3, largest ledger 27912192 B (budget 22628864 to 33717760; largest share 0.9997), first 2-bit block 256 [256, 883], 2-bit blocks at the end 8 [7, 12] of 8 [7, 12]
+[j107] check attention against dense torch, rows with 2-bit blocks: 352 times, largest relative error 5.32e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 24 times, largest relative error 5.96e-05
+[j107] check attention of rows without a 2-bit block = the engine, bits: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check prompt K: error of the code against the exact block: 8 times, largest relative error 1.55e-01
+[j107] check prompt K: stored = the uniform code of the block: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check prompt V: error of the code against the exact block: 8 times, largest relative error 1.71e-01
+[j107] check prompt V: stored = the uniform code of the block: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check window K: error of the code against the exact block: 22 times, largest relative error 0.00e+00
+[j107] check window K: stored = the uniform code of the block: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j107] check window V: error of the code against the exact block: 22 times, largest relative error 0.00e+00
+[j107] check window V: stored = the uniform code of the block: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j166u] {'b': 8, 'kv': 4, 'ef': 0}: state 12976128 B, KV 8704 B a token, levels counted 2998 times
+[j107] uniform code; stored blocks read back 22 times; ALL CHECKS PASS
+s166vk ok
+[seed] wrote joint166u_HX1017_-_NVIDIAL40S.262.tar.gz, 33 MB
+[j107] second arena: BF16, 3072 tokens a row, 0.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 38.987062215805054, "steps": 1499, "rows": 3, "MF": 3, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1498}, "hook": false}
+[j107] SPs: rows 3, largest ledger 53078016 B (budget 47794688 to 58883584; largest share 0.9998), first 2-bit block 256 [256, 883], 2-bit blocks at the end 8 [7, 12] of 8 [7, 12]
+[j107] check attention against dense torch, rows with 2-bit blocks: 352 times, largest relative error 5.09e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 24 times, largest relative error 7.57e-05
+[j107] check attention of rows without a 2-bit block = the engine, bits: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check prompt K: error of the code against the exact block: 8 times, largest relative error 1.55e-01
+[j107] check prompt K: stored = the uniform code of the block: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check prompt V: error of the code against the exact block: 8 times, largest relative error 1.71e-01
+[j107] check prompt V: stored = the uniform code of the block: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check window K: error of the code against the exact block: 22 times, largest relative error 0.00e+00
+[j107] check window K: stored = the uniform code of the block: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j107] check window V: error of the code against the exact block: 22 times, largest relative error 0.00e+00
+[j107] check window V: stored = the uniform code of the block: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j166u] {'b': 8, 'kv': 4, 'ef': 1}: state 38141952 B, KV 8704 B a token, levels counted 2998 times
+[j107] uniform code; stored blocks read back 22 times; ALL CHECKS PASS
+s166ve ok
+[j107] second arena: BF16, 3072 tokens a row, 0.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 38.10866975784302, "steps": 1499, "rows": 3, "MF": 3, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 1498}, "hook": false}
+[j107] SPs: rows 3, largest ledger 20883456 B (budget 18086400 to 23956992; largest share 0.9998), first 2-bit block 256 [256, 883], 2-bit blocks at the end 8 [7, 12] of 8 [7, 12]
+[j107] check attention against dense torch, rows with 2-bit blocks: 352 times, largest relative error 5.33e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 24 times, largest relative error 2.87e-05
+[j107] check attention of rows without a 2-bit block = the engine, bits: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check prompt K: error of the code against the exact block: 8 times, largest relative error 6.22e-01
+[j107] check prompt K: stored = the uniform code of the block: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check prompt V: error of the code against the exact block: 8 times, largest relative error 6.01e-01
+[j107] check prompt V: stored = the uniform code of the block: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check window K: error of the code against the exact block: 22 times, largest relative error 0.00e+00
+[j107] check window K: stored = the uniform code of the block: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j107] check window V: error of the code against the exact block: 22 times, largest relative error 0.00e+00
+[j107] check window V: stored = the uniform code of the block: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j166u] {'b': 8, 'kv': 2, 'ef': 0}: state 12976128 B, KV 4608 B a token, levels counted 2998 times
+[j107] uniform code; stored blocks read back 22 times; ALL CHECKS PASS
+s166v8 ok
+s166vk {'b': 8, 'kv': 4, 'ef': 0}
+   bytes, 2-bit blocks and layer widths = the formula at every one of 2744 tokens, never over the limit; 3 of 3 rows all KV 2 bit from the start PASS
+s166ve {'b': 8, 'kv': 4, 'ef': 1}
+   bytes, 2-bit blocks and layer widths = the formula at every one of 2734 tokens, never over the limit; 3 of 3 rows all KV 2 bit from the start PASS
+s166v8 {'b': 8, 'kv': 2, 'ef': 0}
+   bytes, 2-bit blocks and layer widths = the formula at every one of 2750 tokens, never over the limit; 3 of 3 rows all KV 2 bit from the start PASS
+[text] s166vk 0_UK: 966 tokens, ended False, </think> True, different tokens in the last 200: 54
+   first: 'Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A word problem about ages.\n    *   Task: Determine who is the oldest and calculate the sum of the three ages.\n    *   Output format: A single JSON object with specific keys ("'
+   last: '.  **Comparison:**\n    *   Dara: 33\n    *   Boris: 35\n    *   Farah: 62\n    *   Farah is the oldest.\n5.  **Sum of Ages:**\n    *   Sum = 33 (Dara) + 35 (Boris) + 62 (Farah)\n    *   Sum = 68'
+[text] s166vk 1_UK: 281 tokens, ended True, </think> False, different tokens in the last 200: 75
+   first: " problem, I will first calculate the ages of each person based on the relationships provided and then compare them to find the oldest. Finally, I will sum the three ages.\n\n1.  **Dara's Age:** We are given that Dara is 33 years old.\n2. "
+   last: '35 + 62 = 130$.\n\nHere is the final answer in the requested JSON format:\n\n```json\n{\n  "answer_name": "Farah",\n  "result_value": 130,\n  "short_explanation": "Farah is 62 years old, making her the oldest, and the sum of all three ages is 130."\n}\n```<|im_end|>'
+[text] s166vk 2_UK: 1500 tokens, ended False, </think> False, different tokens in the last 200: 62
+   first: "The problem asks for the area of the shaded region.\nLet's analyze the configuration described.\nWe have three circles.\n1. Two smaller circles, let's call them $C_1$ and $C_2$.\n   - Circle 1 has radius $r_1 ="
+   last: "Wait, $d_1 + r_1 = 2 + 3 = 5$. This matches the radius of $C_3$, which is $R=5$.\nSo Circle 1 is tangent internally to Circle 3 at the point $(-6, 0)$.\nWait, let's re-verify.\n$O_1$ is at $(-3, 0)$. $O$ is at"
+[text] s166ve 0_UE: 966 tokens, ended False, </think> True, different tokens in the last 200: 54
+   first: 'Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A word problem about ages.\n    *   Task: Determine who is the oldest and calculate the sum of the three ages.\n    *   Output format: A single JSON object with specific keys ("'
+   last: '.  **Comparison:**\n    *   Dara: 33\n    *   Boris: 35\n    *   Farah: 62\n    *   Farah is the oldest.\n5.  **Sum of Ages:**\n    *   Sum = 33 (Dara) + 35 (Boris) + 62 (Farah)\n    *   Sum = 68'
+[text] s166ve 1_UE: 271 tokens, ended True, </think> False, different tokens in the last 200: 68
+   first: " problem, I will first calculate the ages of each person based on the relationships provided and then compare them to find the oldest. Finally, I will sum the three ages.\n\n1.  **Dara's Age:** We are given that Dara is 33 years old.\n2. "
+   last: ' 33 (Dara) + 35 (Boris) + 62 (Farah) = 130.\n\n```json\n{\n  "answer_name": "Farah",\n  "result_value": 130,\n  "short_explanation": "Farah is the oldest at 62, and the sum of their ages is 130."\n}\n```<|im_end|>'
+[text] s166ve 2_UE: 1500 tokens, ended False, </think> False, different tokens in the last 200: 81
+   first: "The problem asks for the area of the shaded region.\nLet's analyze the configuration described.\nWe have three circles.\n1. A circle with radius 2. Let's call it $C_1$. Center $O_1$, radius $r_1 = 2$.\n"
+   last: ' between centers is 5, sum of radii 5.\nThe third circle $C_3$ circumscribes them.\nSince $C_1$ is tangent to $C_3$ at $(4,0)$ and $C_2$ is tangent to $C_3$ at $(-6,0)$, the configuration is such that the two small circles are side-by-side inside the large circle, touching each'
+[text] s166v8 0_U8: 966 tokens, ended False, </think> True, different tokens in the last 200: 55
+   first: 'Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A word problem about ages.\n    *   Task: Determine who is the oldest and calculate the sum of the three ages.\n    *   Output format: A single JSON object with specific keys ("'
+   last: '.  **Comparison:**\n    *   Dara: 33\n    *   Boris: 35\n    *   Farah: 62\n    *   Farah is the oldest.\n5.  **Sum of Ages:**\n    *   Sum = 33 (Dara) + 35 (Boris) + 62 (Farah) = 130 years.\n\nThe'
+[text] s166v8 1_U8: 287 tokens, ended True, </think> False, different tokens in the last 200: 78
+   first: " problem, we first determine the ages of the three individuals based on the relationships provided and Dara's age.\n\n1.  **Dara's Age:** We are given that Dara is **33** years old.\n2.  **Boris's Age:** Boris is 2 years older"
+   last: '\n{\n  "answer_name": "Farah",\n  "total_age_sum": 130\n}\n```\n\n```json\n{\n  "answer_name": "Farah",\n  "result_value": 130,\n  "short_explanation": "Farah is 62 years old, making him the oldest with a combined age sum of 130."\n}\n```<|im_end|>'
+[text] s166v8 2_U8: 1500 tokens, ended False, </think> False, different tokens in the last 200: 73
+   first: "The user wants to find the area of the shaded region in the provided diagram.\n\n**1. Analyze the problem description:**\n*   There are two circles. Let's call their radii $r_1 = 3$ and $r_2 = 3$. Wait, let"
+   last: " [/asy]` - Wait, I am hallucinating the code.\n    \n    Let's look at the provided text in the prompt.\n    `[asy]\n    fill(Circle((-1,0),5),gray(0.7));\n    fill(Circle((-3,0),3),white);\n    `\n    This seems to be a copy-paste error in my interpretation of the prompt or the prompt text itself"
+s166u SMOKE PASS
+tar: E-0191/logs/s166u.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s166u rc 0
+EXIT 0 1798379977
